@@ -1,0 +1,211 @@
+--- a/ship.js
++++ b/ship.js
+@@ -307,7 +307,7 @@
+  const weldYs=Array.from({length:13},(_,j)=>L+(U-L)*j/12).concat(sections.map(s=>s[0]).filter(y=>y>-1.50&&y<.26)).sort((a,b)=>a-b);const weldMat=mat(0x516166,.86,.12);weldMat.side=T.DoubleSide;for(let side of [-1,1])for(let x of [-15.8,-12.9,-9.7,-6.5,-3.3,0,3.2,6.4,9.6,12.8,15.2]){let v=[],uv=[],ii=[];for(let j=0;j<weldYs.length;j++){let yy=weldYs[j];for(let k of [-1,1]){let p=skin(x+k*.006,yy,side,.004);v.push(...p.toArray());uv.push((k+1)/2,(yy-L)/(U-L));}}for(let j=0;j<weldYs.length-1;j++){let i=j*2;ii.push(i,i+1,i+2,i+1,i+3,i+2);}mesh(geo(v,uv,ii),weldMat,null,shell);}
+  // Physical fore and stern hardware used for mooring and crew. No fictitious display items.
+  const sternGear=named('ship.stern_gear',shell);rod([-17.7,-1.30,0],[-18.98,-1.30,0],.11,M.steel,sternGear);let prop=cyl(.16,.35,-19.02,-1.30,0,M.brass,sternGear);prop.rotation.z=Math.PI/2;for(let i=0;i<3;i++){let b=named('propeller.blade',sternGear);b.position.set(-19.12,-1.30,0);b.rotation.x=i*2*Math.PI/3;let q=box(.095,.64,.18,0,.34,0,M.brass,b);q.rotation.y=.37;}
+- const gateCabin=[],gateRail=[],passengerGates=[],passengerPlates=[],layers=[],lightDoors=[],candidatePhones={A:[],B:[]};
++ const gateCabin=[],gateRail=[],passengerGates=[],passengerPlates=[],alternatePassengerPlates=[],layers=[],lightDoors=[],candidatePhones={A:[],B:[]};
+  function wallX(a,b,z,par,w=[],interior=true){openWallX(a,b,0,H,z,.13,w,par,interior);}
+  function transverse(x,z0,z1,par,door=null,m=M.innerDark){
+   if(!door){box(.13,H,z1-z0,x,H/2,(z0+z1)/2,m,par);return;}
+@@ -436,7 +436,7 @@
+    phonePrototype=p.clone(true);return p;
+  }
+  function rail(par,face){function foot(x,side){return [x,Math.abs(deckHeightAt(x,face)-(face==='A'?U:L)),side*(deckWidthAt(x,face)-.095)];}
+-  for(let side of [-1,1])for(let i=0;i<st.length-1;i+=5){let a=st[i][0],b=st[Math.min(i+5,st.length-1)][0];if(b-a<.06)continue;let segments=side>0?[[a,Math.min(ex0,b)],[Math.max(ex1,a),Math.min(2.95,b)],[Math.max(4.75,a),b]]:face==='A'?[[a,Math.min(-1.47,b)],[Math.max(1.47,a),b]]:[[a,b]];
++  for(let side of [-1,1])for(let i=0;i<st.length-1;i+=5){let a=st[i][0],b=st[Math.min(i+5,st.length-1)][0];if(b-a<.06)continue;let segments=side>0?[[a,Math.min(ex0,b)],[Math.max(ex1,a),Math.min(2.95,b)],[Math.max(4.75,a),Math.min(6.20,b)],[Math.max(8.00,a),b]]:face==='A'?[[a,Math.min(-1.47,b)],[Math.max(1.47,a),b]]:[[a,b]];
+    for(let [u,v0] of segments){let v=face==='A'?Math.min(v0,13.10):v0;if(v-u<.08)continue;let p=foot(u,side),q=foot(v,side);for(let y of [.50,.98])rod([p[0],p[1]+y,p[2]],[q[0],q[1]+y,q[2]],.027,M.steel,par);rod(p,[p[0],p[1]+1.02,p[2]],.033,M.dark,par);box(.11,.028,.11,p[0],p[1]+.014,p[2],M.dark,par);}
+   }
+  }
+@@ -520,7 +520,15 @@
+   // real exterior promenade, then two physical hinged safety leaves. Not the x0 key window.
+   const access=named(id+'.passenger_landing',l);passengerPlates.push(access);box(1.80,.105,.73,3.85,-.0525,4.295,M.deck,access,'passenger.actual_landing_plate');
+   for(let xx of [3.02,4.68]){rod([xx,-.105,4.23],[xx,-.32,3.95],.055,M.dark,access);box(.15,.038,.16,xx,-.12,4.21,M.steel,access);}
+-  for(let side of [-1,1]){let x=3.85+side*.90,z=4.31;rod([x,0,z],[x,1.08,z],.055,M.dark,access);box(.14,.03,.15,x,.016,z,M.dark,access);const g=named(id+'.passenger_gate_leaf_'+side,l);g.position.set(x,0,z);const dx=-side;box(.88,.10,.075,dx*.44,.08,0,M.dark,g);for(let h of [.48,.96])rod([dx*.02,h,0],[dx*.88,h,0],.032,M.steel,g);for(let xx of [dx*.065,dx*.87])rod([xx,.10,0],[xx,.96,0],.028,M.dark,g);for(let hh of [.19,.78])cyl(.045,.12,0,hh,0,M.mattSteel,g,.045,12);passengerGates.push({g,face,side});}
++  for(let side of [-1,1]){let x=3.85+side*.90,z=4.31;rod([x,0,z],[x,1.08,z],.055,M.dark,access);box(.14,.03,.15,x,.016,z,M.dark,access);const g=named(id+'.passenger_gate_leaf_'+side,l);g.position.set(x,0,z);const dx=-side;box(.88,.10,.075,dx*.44,.08,0,M.dark,g);for(let h of [.48,.96])rod([dx*.02,h,0],[dx*.88,h,0],.032,M.steel,g);for(let xx of [dx*.065,dx*.87])rod([xx,.10,0],[xx,.96,0],.028,M.dark,g);for(let hh of [.19,.78])cyl(.045,.12,0,hh,0,M.mattSteel,g,.045,12);passengerGates.push({g,face,side,port:"standard"});}
++  // Permanent secondary service berth on the SAME ship, in both physical layers.
++  // Standard aperture remains; alt opens only for the stage-four LOWER passenger lane.
++  const alternate=named(id+'.alternate_passenger_landing',l);alternatePassengerPlates.push(alternate);box(1.80,.105,.73,7.10,-.0525,4.295,M.deck,alternate,'passenger.actual_alternate_landing_plate');
++  for(let xx of [6.27,7.93]){rod([xx,-.105,4.23],[xx,-.32,3.95],.055,M.dark,alternate);box(.15,.038,.16,xx,-.12,4.21,M.steel,alternate);}
++  for(let side of [-1,1]){let x=7.10+side*.90,z=4.31;rod([x,0,z],[x,1.08,z],.055,M.dark,alternate);box(.14,.03,.15,x,.016,z,M.dark,alternate);const g=named(id+'.alternate_passenger_gate_leaf_'+side,l);g.position.set(x,0,z);const dx=-side;box(.88,.10,.075,dx*.44,.08,0,M.dark,g);for(let h of [.48,.96])rod([dx*.02,h,0],[dx*.88,h,0],.032,M.steel,g);for(let xx of [dx*.065,dx*.87])rod([xx,.10,0],[xx,.96,0],.028,M.dark,g);for(let hh of [.19,.78])cyl(.045,.12,0,hh,0,M.mattSteel,g,.045,12);passengerGates.push({g,face,side,port:"alternate"});}
++  // Connect outer rail endpoints to the true access posts at deck level.
++  for(let x of [6.20,8.00]){let z=deckWidthAt(x,face)-.095;for(let h of [.50,.98])rod([x,h,z],[x,h,4.31],.027,M.steel,alternate);}
++  walkGroups.push(alternate);
+   // Small real bearing plates reach the unchanged bridge world coordinate: local +4.75, root +7.00.
+   box(2.88,.16,.47,0,-.08,4.53,M.deck,l);for(let x of [-1.42,1.42])rod([x,0,4.62],[x,.99,4.71],.031,M.dark,l);
+   if(face==='A'){box(2.85,.16,.38,0,-.08,-4.45,M.deck,l);for(let side of [-1,1]){let g=named('return.rail_gate.leaf_'+side,l);g.position.set(side*.70,0,-4.46);box(1.43,.61,.08,0,.335,0,M.paint,g);for(let x of [-.64,.64])rod([x,.65,0],[x,1.0,0],.031,M.dark,g);rod([-.70,1.0,0],[.70,1.0,0],.031,M.steel,g);gateRail.push({s:side,g});}}
+@@ -672,28 +680,28 @@
+  upperCorridor:[-11.92,U,RZ(0)],lowerCorridor:[-11.92,L,RZ(0)],candidateUpper:upper.candidate,candidateLower:lower.candidate,candidateDoorsUpper:upper.roomDoors,candidateDoorsLower:lower.roomDoors,candidatePathUpper:upper.path,candidatePathLower:lower.path,
+  keyStation:[-17.25,U+.865,RZ(2.15)],keyStationFeet:[[-17.96,deckHeightAt(-17.96),RZ(1.81)],[-17.96,deckHeightAt(-17.96),RZ(2.49)],[-16.54,deckHeightAt(-16.54),RZ(1.81)],[-16.54,deckHeightAt(-16.54),RZ(2.49)]],
+  sternEntrance:[-18.31,deckHeightAt(-18.31),RZ(0)],pilotUpper:[7.75,U,RZ(0)],pilotLower:[9,L,RZ(0)],returnGate:[0,U,RZ(-4.5)],returnGateDeck:[0,U,RZ(-4.46)],returnGateCabin:[0,U,RZ(-Z)],returnMerge:[0,U,RZ(0)],
+- terminalGate:[gateX,gateY+U,RZ(0)],terminalLine:[lineX,deckHeightAt(lineX,'A'),RZ(0)],terminalLaneAnchors:laneAnchors,terminalClearWidth:5.4,terminalGateOpen:false,terminalDepartureGate:[departX,departY+U,RZ(0)],terminalDepartureOpen:false,terminalDepartureClearWidth:5.0,returnPath:[[0,U,RZ(0)],[0,U,RZ(-C)],[0,U,RZ(-Z)],[0,U,RZ(-4.5)]],returnGateOpen:false,sternGateOpen:false,passengerGateOpen:false,passengerUpper:[3.85,U,6.70],passengerLower:[3.85,L,6.70],passengerAccessPathUpper:[[3.75,U,2.25],[3.75,U,5.40],[3.85,U,6.15],[3.85,U,6.70]],passengerAccessPathLower:[[3.75,L,2.25],[3.75,L,5.40],[3.85,L,6.15],[3.85,L,6.70]],geometryRevision:0,
++ terminalGate:[gateX,gateY+U,RZ(0)],terminalLine:[lineX,deckHeightAt(lineX,'A'),RZ(0)],terminalLaneAnchors:laneAnchors,terminalClearWidth:5.4,terminalGateOpen:false,terminalDepartureGate:[departX,departY+U,RZ(0)],terminalDepartureOpen:false,terminalDepartureClearWidth:5.0,returnPath:[[0,U,RZ(0)],[0,U,RZ(-C)],[0,U,RZ(-Z)],[0,U,RZ(-4.5)]],returnGateOpen:false,sternGateOpen:false,passengerGateOpen:false,passengerStandardLowerOpen:false,passengerAlternateLowerOpen:false,passengerUpper:[3.85,U,6.70],passengerLower:[3.85,L,6.70],passengerAccessPathUpper:[[3.75,U,2.25],[3.75,U,5.40],[3.85,U,6.15],[3.85,U,6.70]],passengerAccessPathLower:[[3.75,L,2.25],[3.75,L,5.40],[3.85,L,6.15],[3.85,L,6.70]],geometryRevision:0,
+  roomCount:12,shipLength:37.5,shipBeam:8.8,corridorClearWidth:2*C-.13,roomClearSize:[2*rh-.13,Z-C-.13,H-.13],physicalCenterLocal:[0,0,OFFSET],referenceOpenSternLength:6.70,
+  previewCameras:{corridor:{eye:[-12.45,U+1.59,RZ(0)],target:[0,U+1.59,RZ(0)],horizontalFov:98},cabin:{eye:[-11.78,2.76,4.69],target:[-10.08,2.17,3.68]},keys:{eye:[-17.05,2.92,2.20],target:[-16.80,1.94,4.50]}}};
+  function setCabinetDoor(face,index,p){let d=storageDoors.find(q=>q.face===face&&q.index===index);if(!d)return false;p=T.MathUtils.clamp(+p||0,0,1);d.leaf.rotation.y=d.side*p*1.43;if(d.progress!==p)anchor.geometryRevision++;d.progress=p;return p;}
+- const animation={setCabinetDoor,storageDoors,setAftSeparation,setLightlock,phonePose,candidatePhones,lightDoors,splitSlides,splitPanel,setTerminalState,setPassengerGate(open){open=!!open;for(let {g,side} of passengerGates)g.rotation.y=open?side*Math.PI/2:0;if(anchor.passengerGateOpen!==open)anchor.geometryRevision++;anchor.passengerGateOpen=open;return open;},setReturnGate(open){for(let {s,g} of gateCabin)g.position.x=s*(open?2.1:.66);for(let {s,g} of gateRail)g.position.x=s*(open?2.15:.7);if(anchor.returnGateOpen!==!!open)anchor.geometryRevision++;anchor.returnGateOpen=!!open;return !!open;},setSternGate(open){if(sternOpen!==!!open)anchor.geometryRevision++;sternOpen=!!open;anchor.sternGateOpen=sternOpen;apron.rotation.z=sternOpen?Math.PI/2:0;for(let {s,g} of sternLeaves)g.rotation.y=sternOpen?s*Math.PI*.44:0;return sternOpen;},setCutaway(mode){upper.roof.visible=mode!=='upper'&&mode!=='both';lower.roof.visible=mode!=='lower'&&mode!=='both';},upper,lower};
++ const animation={setCabinetDoor,storageDoors,setAftSeparation,setLightlock,phonePose,candidatePhones,lightDoors,splitSlides,splitPanel,setTerminalState,setPassengerGate(open,station=0){open=!!open;const alt=open&&station===4,stdLower=open&&!alt;for(let {g,side,face,port} of passengerGates){const v=port==="alternate"?face==="B"&&alt:face==="A"?open:stdLower;g.rotation.y=v?side*Math.PI/2:0;}if(anchor.passengerGateOpen!==open||anchor.passengerAlternateLowerOpen!==alt)anchor.geometryRevision++;anchor.passengerGateOpen=open;anchor.passengerAlternateLowerOpen=alt;anchor.passengerStandardLowerOpen=stdLower;return open;},setReturnGate(open){for(let {s,g} of gateCabin)g.position.x=s*(open?2.1:.66);for(let {s,g} of gateRail)g.position.x=s*(open?2.15:.7);if(anchor.returnGateOpen!==!!open)anchor.geometryRevision++;anchor.returnGateOpen=!!open;return !!open;},setSternGate(open){if(sternOpen!==!!open)anchor.geometryRevision++;sternOpen=!!open;anchor.sternGateOpen=sternOpen;apron.rotation.z=sternOpen?Math.PI/2:0;for(let {s,g} of sternLeaves)g.rotation.y=sternOpen?s*Math.PI*.44:0;return sternOpen;},setCutaway(mode){upper.roof.visible=mode!=='upper'&&mode!=='both';lower.roof.visible=mode!=='lower'&&mode!=='both';},upper,lower};
+  // Collision bounds derived from real meshes in the original fixed docking datum (not the physical hull centre).
+  function boundsFor(o,face,out,dynamic=false,force=false){const bb=new T.Box3(),inv=root.matrixWorld.clone().invert(),sign=face==='A'?1:-1,base=face==='A'?U:L;
+   o.traverse(q=>{if(!q.isMesh||!q.geometry?.attributes?.position)return;if(!q.geometry.boundingBox)q.geometry.computeBoundingBox();let m=new T.Matrix4().multiplyMatrices(inv,q.matrixWorld);bb.union(q.geometry.boundingBox.clone().applyMatrix4(m));});if(bb.isEmpty())return;let low=Math.min(sign*(bb.min.y-base),sign*(bb.max.y-base)),high=Math.max(sign*(bb.min.y-base),sign*(bb.max.y-base));if(!force&&(high<.11||low>2.35||bb.max.x-bb.min.x<.018||bb.max.z-bb.min.z<.018))return;out.push({face,dynamic,id:(o.parent?.name||'ship')+'::'+o.id,xMin:bb.min.x,xMax:bb.max.x,zMin:bb.min.z,zMax:bb.max.z,yMin:bb.min.y,yMax:bb.max.y,active:high>=.11&&low<=2.35});}
+  function phoneBounds(o,face,out){let m=new T.Matrix4().multiplyMatrices(root.matrixWorld.clone().invert(),o.matrixWorld),base=face==='A'?U:L,sign=face==='A'?1:-1;
+  for(let i=0;i<o.userData.telephoneCollision.length;i++){let p=o.userData.telephoneCollision[i],b=new T.Box3(new T.Vector3(...p.min),new T.Vector3(...p.max)).applyMatrix4(m),lo=Math.min(sign*(b.min.y-base),sign*(b.max.y-base)),hi=Math.max(sign*(b.min.y-base),sign*(b.max.y-base));if(hi<.11||lo>2.35||b.max.x-b.min.x<.018||b.max.z-b.min.z<.018)continue;out.push({face,id:'phone:'+o.id+':'+i,dynamic:false,active:true,xMin:b.min.x,xMax:b.max.x,yMin:b.min.y,yMax:b.max.y,zMin:b.min.z,zMax:b.max.z});}
+  }
+- root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}
++ root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel||passengerGates.some(q=>q.g===p))return;boundsFor(o,face,stat);});}
+  function getWalkObstacles(){root.updateMatrixWorld(true);const a=stat.slice();for(let {g} of gateCabin.concat(gateRail).concat(sternLeaves))boundsFor(g,'A',a,true,true);boundsFor(apron,'A',a,true,true);a[a.length-1].active=!sternOpen;for(let {g,face} of passengerGates)boundsFor(g,face,a,true,true);for(let {leaf} of gateLeaves.concat(departLeaves))boundsFor(leaf,'A',a,true,true);if(terminalIsText)boundsFor(bank,'A',a,true,true);for(let d of lightDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of storageDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of splitSlides)boundsFor(d.slide,'A',a,true,true);if(separationProgress>.42)boundsFor(splitPanel,'A',a,true,true);return a;}
+  function getWalkSurfaces(){let out=[];for(let face of ['A','B']){const b=face==='A'?U:L;
+   function strip(a,c){let mid=(a+c)*.5,ww=Math.min(deckWidthAt(a,face),deckWidthAt(c,face),deckWidthAt(mid,face))-.09,yy=deckHeightAt(mid,face),y0=deckHeightAt(a,face),y1=deckHeightAt(c,face);if(ww<.16)return;out.push({face,id:'deck_strip',xMin:a,xMax:c,zMin:RZ(-ww),zMax:RZ(ww),y:yy,yMin:Math.min(y0,y1)-.01,yMax:Math.max(y0,y1)+.01});}
+   for(let a=-18.45;a< -14.0-1e-5;a+=.16)strip(a,Math.min(-14,a+.16));strip(-14,-4.15);strip(-4.15,3.05);strip(3.05,9.8);for(let a=9.8;a<18.3-1e-5;a+=.16)strip(a,Math.min(18.3,a+.16));
+-  for(let [xMin,xMax,zMin,zMax] of [[ex0,ex1,4.20,4.60],[-1.43,1.43,4.28,4.76]])out.push({face,id:'quay_platform',xMin,xMax,zMin:RZ(zMin),zMax:RZ(zMax),y:b,yMin:b-.03,yMax:b+.03});out.push({face,id:'actual_passenger_inboard_deck',active:true,xMin:2.95,xMax:4.75,zMin:5.80,zMax:6.53,y:b,yMin:b-.015,yMax:b+.015});out.push({face,id:'actual_passenger_landing',active:anchor.passengerGateOpen,xMin:2.95,xMax:4.75,zMin:6.18,zMax:6.91,y:b,yMin:b-.015,yMax:b+.015});if(face==='A')out.push({face,id:'return_extension',xMin:-1.39,xMax:1.39,zMin:RZ(-4.64),zMax:RZ(-4.28),y:b,yMin:b-.03,yMax:b+.03});
++  for(let [xMin,xMax,zMin,zMax] of [[ex0,ex1,4.20,4.60],[-1.43,1.43,4.28,4.76]])out.push({face,id:'quay_platform',xMin,xMax,zMin:RZ(zMin),zMax:RZ(zMax),y:b,yMin:b-.03,yMax:b+.03});out.push({face,id:'actual_passenger_inboard_deck',active:true,xMin:2.95,xMax:4.75,zMin:5.80,zMax:6.53,y:b,yMin:b-.015,yMax:b+.015});out.push({face,id:'actual_passenger_landing',active:face==='A'?anchor.passengerGateOpen:anchor.passengerStandardLowerOpen,xMin:2.95,xMax:4.75,zMin:6.18,zMax:6.91,y:b,yMin:b-.015,yMax:b+.015});out.push({face,id:'actual_alternate_passenger_landing',active:face==='B'&&anchor.passengerAlternateLowerOpen,xMin:6.20,xMax:8.00,zMin:6.18,zMax:6.91,y:b,yMin:b-.015,yMax:b+.015});if(face==='A')out.push({face,id:'return_extension',xMin:-1.39,xMax:1.39,zMin:RZ(-4.64),zMax:RZ(-4.28),y:b,yMin:b-.03,yMax:b+.03});
+  }{const y=deckHeightAt(-18.31,'A')+.06;out.push({face:'A',id:'actual_stern_boarding_apron',active:sternOpen,xMin:-18.97,xMax:-18.29,zMin:RZ(-1.17),zMax:RZ(1.17),y,yMin:y-.015,yMax:y+.015});}return out;}
+  // Static batching is local to actual functional groups; doors/gate/interaction identities remain independent.
+  function batch(g){for(let ch of g.children.slice())if(ch.isGroup)batch(ch);let groups=new Map();for(let ch of g.children.slice()){if(!ch.isMesh||ch.name||ch.isInstancedMesh||Array.isArray(ch.material)||!ch.geometry?.attributes?.normal)continue;let k=ch.material.uuid+'|'+ch.castShadow+'|'+ch.receiveShadow;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(ch);}
+   for(let a of groups.values()){if(a.length<3)continue;let v=[],n=[],uv=[],idx=[],off=0;for(let o of a){o.updateMatrix();let at=o.geometry.attributes,nm=new T.Matrix3().getNormalMatrix(o.matrix);for(let i=0;i<at.position.count;i++){v.push(...new T.Vector3().fromBufferAttribute(at.position,i).applyMatrix4(o.matrix).toArray());n.push(...new T.Vector3().fromBufferAttribute(at.normal,i).applyMatrix3(nm).normalize().toArray());uv.push(at.uv?at.uv.getX(i):0,at.uv?at.uv.getY(i):0);}if(o.geometry.index)for(let j=0;j<o.geometry.index.count;j++)idx.push(off+o.geometry.index.getX(j));else for(let j=0;j<at.position.count;j++)idx.push(off+j);off+=at.position.count;}
+    let ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(v,3));ge.setAttribute('normal',new T.Float32BufferAttribute(n,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(idx);ge.computeBoundingSphere();let q=new T.Mesh(ge,a[0].material);q.castShadow=a[0].castShadow;q.receiveShadow=a[0].receiveShadow;q.name='static_batch';for(let o of a){g.remove(o);o.geometry.dispose();}g.add(q);
+   }
+- }batch(root);const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,passengerGates};
++ }batch(root);const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,alternatePassengerPlates,passengerGates};
+ };})();
+--- a/mechanisms.js
++++ b/mechanisms.js
+@@ -1180,8 +1180,8 @@
+ const marineBeam=M(0x56625f,.78,.66,{name:'passenger galvanized box girder'});
+ const bearingTone=M(0x454c4a,.65,.7,{name:'passenger bearing steel'});
+ for(const [name,base,face] of [['upper',1.25,'A'],['lower',-2.45,'B']]){
+- const theta=id===4&&face==='B'?.235:0;
+- const lane=obj('passenger_'+name,passengerGroup,PX-Math.sin(theta)*shipEnd,base,shipEnd-Math.cos(theta)*shipEnd);lane.rotation.order='YXZ';lane.rotation.y=theta;if(face==='B')lane.rotation.z=Math.PI;
++ const theta=0,centerX=id===4&&face==='B'?7.10:PX;
++ const lane=obj('passenger_'+name,passengerGroup,centerX-Math.sin(theta)*shipEnd,base,shipEnd-Math.cos(theta)*shipEnd);lane.rotation.order='YXZ';lane.rotation.y=theta;if(face==='B')lane.rotation.z=Math.PI;
+  const landing=obj('actual_fixed_passenger_landing_'+name,lane,0,0,20.72);
+  const deck=box(landing,0,-.032,0,1.88,.088,1.02,marinePlate);deck.name='passenger_landing_real_plate';
+  for(const sx of [-1,1]){
+@@ -1236,7 +1236,7 @@
+  // Rails and plates remain solid in the actual walk mesh. Stowed telescoping
+  // bodies sit below the independent concrete quay; no open walk surface.
+  passageLanes[name]={group:lane,landing,gate:shoreGate,moving,pieces,face,base,
+-  theta,start:[PX,base,shipEnd],end:[PX+Math.sin(theta)*(20.65-shipEnd),base,shipEnd+Math.cos(theta)*(20.65-shipEnd)]};
++  theta,centerX,start:[centerX,base,shipEnd],end:[centerX+Math.sin(theta)*(20.65-shipEnd),base,shipEnd+Math.cos(theta)*(20.65-shipEnd)]};
+  const P=passageLanes[name];P.localWalkSurfaces=()=>{const sign=P.face==='A'?1:-1;const out=[{id:'passenger_'+P.face+'_shoreLanding',face:P.face,xMin:-.85,xMax:.85,zMin:20.21,zMax:21.23,y:sign*.012,active:true}];for(let i=0;i<3;i++){const q=P.pieces[i];out.push({id:'passenger_'+P.face+'_bridge'+i,face:P.face,xMin:-.80,xMax:.80,zMin:q.position.z-segLen/2,zMax:q.position.z+segLen/2,y:sign*q.position.y,active:passageReady});}return out;};
+  P.localWalkObstacles=()=>{const sign=P.face==='A'?1:-1,yr=[0,sign*1.1].sort((a,b)=>a-b),out=[];for(const z of [-1,1])out.push({id:'passenger_'+P.face+'_rail'+z,face:P.face,xMin:z*.84-.042,xMax:z*.84+.042,zMin:shipEnd,zMax:20.5,yMin:yr[0],yMax:yr[1],active:passageReady});if(!passageReady)out.push({id:'passenger_'+P.face+'_closed_shore_gate',face:P.face,xMin:-.87,xMax:.87,zMin:20.45,zMax:20.55,yMin:yr[0],yMax:yr[1],active:true});return out;};
+  P.worldFrame=()=>{lane.updateWorldMatrix(true,false);const q=lane.getWorldPosition(new T.Vector3()),d=new T.Vector3(0,0,1).transformDirection(lane.matrixWorld);return {x:q.x,y:q.y,z:q.z,yaw:Math.atan2(d.x,d.z)};};
+@@ -1260,14 +1260,14 @@
+ }
+ function passengerSurfaces(){let list=[];for(const l of Object.values(passageLanes)){if(l.theta!==0)continue;
+  const sign=l.face==='A'?1:-1;
+- list.push({id:'passenger_'+l.face+'_shoreLanding',face:l.face,xMin:PX-.85,xMax:PX+.85,zMin:20.21,zMax:21.23,y:l.base+sign*.012,active:true});
+- for(let i=0;i<3;i++){const q=l.pieces[i];list.push({id:'passenger_'+l.face+'_bridge'+i,face:l.face,xMin:PX-.80,xMax:PX+.80,zMin:q.position.z-segLen/2,zMax:q.position.z+segLen/2,y:l.base+sign*q.position.y,active:passageReady});}
++ list.push({id:'passenger_'+l.face+'_shoreLanding',face:l.face,xMin:l.centerX-.85,xMax:l.centerX+.85,zMin:20.21,zMax:21.23,y:l.base+sign*.012,active:true});
++ for(let i=0;i<3;i++){const q=l.pieces[i];list.push({id:'passenger_'+l.face+'_bridge'+i,face:l.face,xMin:l.centerX-.80,xMax:l.centerX+.80,zMin:q.position.z-segLen/2,zMax:q.position.z+segLen/2,y:l.base+sign*q.position.y,active:passageReady});}
+  }return list;}
+ function passengerObstacles(){let list=[];for(const l of Object.values(passageLanes)){if(l.theta!==0)continue;const yy=l.base,sign=l.face==='A'?1:-1,yr=[yy,yy+sign*1.10].sort((a,b)=>a-b);
+  // Keep the physical side rails and closed transverse shore gate in the
+  // rectangle-based ship inspection adapter too.
+- for(const s of [-1,1])list.push({id:'passenger_'+l.face+'_rail'+s,face:l.face,xMin:PX+s*.84-.042,xMax:PX+s*.84+.042,zMin:shipEnd,zMax:20.50,yMin:yr[0],yMax:yr[1],active:passageReady});
+- if(!passageReady)list.push({id:'passenger_'+l.face+'_closed_shore_gate',face:l.face,xMin:PX-.87,xMax:PX+.87,zMin:20.45,zMax:20.55,yMin:yr[0],yMax:yr[1],active:true});
++ for(const s of [-1,1])list.push({id:'passenger_'+l.face+'_rail'+s,face:l.face,xMin:l.centerX+s*.84-.042,xMax:l.centerX+s*.84+.042,zMin:shipEnd,zMax:20.50,yMin:yr[0],yMax:yr[1],active:passageReady});
++ if(!passageReady)list.push({id:'passenger_'+l.face+'_closed_shore_gate',face:l.face,xMin:l.centerX-.87,xMax:l.centerX+.87,zMin:20.45,zMax:20.55,yMin:yr[0],yMax:yr[1],active:true});
+  }return list;}
+ const passenger={group:passengerGroup,upper:passageLanes.upper,lower:passageLanes.lower,setAuthorized:setPassengerAuthorized,update:updatePassenger,active:()=>passageReady,get progress(){return passageProgress;},get authorized(){return passageAuthorized;},getWalkSurfaces:passengerSurfaces,getWalkObstacles:passengerObstacles};
+ updatePassenger({docked:false,dockProgress:0});
+--- a/main.js
++++ b/main.js
+@@ -114,7 +114,7 @@
+ function formalSenderSeat(kind=sessionKind,walk=window.ep07?.walk){return kind!=='formal'||(walk?.active===true&&walk.playerSeat?.()==='sender');}
+ function enterScope(kind,opts={}){
+  stopPrivateReplay();$('toast').classList.add('hide');
+- if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active)window.ep07.islandWalk.exit();
++ if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active||window.ep07?.islandWalk?.pending)window.ep07.islandWalk.exit();
+  stopEquipment(true);stopCabinPhonePreview();stopStage3Preview();stopStage5Preview();inspectionPlayback=null;inspectionDirector?.reset();inspectionCarrier?.reset();paperDirector?.stop();stopStage2Preview();cancelMirrorTour();playing=false;
+  sessionStore.set(sessionKey(),game.checkpoint());sessionKind=kind;automatic=kind==='director';
+  const saved=!opts.fresh&&sessionStore.get(sessionKey());
+@@ -484,8 +484,8 @@
+ 
+ let eventIdentity='',visualStart=0,departureVisualStart=null;function syncWorld(s,t){let p=shipPos(s);ship.position.set(p.x,0,p.z);ship.rotation.y=p.yaw;shipFrame.position.copy(ship.position);shipFrame.rotation.copy(ship.rotation);if(camKey==='terminal'&&version==='text'&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)applyTerminalCamera();const current=getStation(s),elapsed=s.elapsed??0;inspectionCarrier?.setVariant(s.variant==='text');if(stage2Preview&&(!stage2Allowed()||current!==2||s.visit!==1||elapsed<180||elapsed>200.8+.001))stopStage2Preview();for(const q of waistClips)q.group.visible=stage2Preview&&stage2Allowed()&&current===2&&s.variant==='text';const localT=elapsed-Math.floor(elapsed/180)*180;const solved=s.solved||[],end=Array.isArray(solved)&&solved.filter(Boolean).length>=6;whiteBoat.visible=s.variant==='v3'&&elapsed>=1620&&(!s.failed||s.whiteShipDeparted);shipObj.animation?.setReturnGate?.(s.variant==='v3'&&!!s.whiteShipReady&&elapsed<1800);shipObj.animation?.setTerminalState?.(s);
+ boardRoute.visible=routeOn&&!!s.whiteShipReady&&elapsed<1800;if(whiteBoat.visible){let approach=Math.max(0,Math.min(1,(elapsed-1620)/24));if(s.whiteShipDeparted&&departureVisualStart===null)departureVisualStart=t;if(!s.whiteShipDeparted)departureVisualStart=null;let d=departureVisualStart===null?0:Math.min(1,(t-departureVisualStart)/12),depart=28*d*d*(3-2*d);whiteBoat.position.copy(V(-35*(1-approach)+depart,0,whiteDockZ-7*(1-approach)-depart*.15).applyAxisAngle(V(0,1,0),p.yaw).add(ship.position));whiteBoat.rotation.y=p.yaw;whiteObj.animation?.setGangwayVisible?.(!!s.whiteShipReady&&elapsed<1800);whiteObj.animation?.setBoardingDoor?.(!!s.whiteShipReady&&elapsed<1800)}
+-for(let j=0;j<6;j++){let a=st[j];if(!a.loaded)continue;a.mg.visible=(j+1===current||j+1===selected)&&camKey!=='overview';if(a.guides)a.guides.visible=routeOn&&j+1===selected&&j+1===current&&!!s.docked;let active=j+1===current&&!!s.docked;a.mooring?.update(active,localT);a.m.passenger?.setAuthorized?.(automatic&&active&&!window.ep07?.walk?.active); if(!active&&a.mInactive&&!a.m.mirrorEgress?.needsUpdate?.(s)){continue}a.mInactive=!active;let rt=s.correctRoute||'down',route=rt==='up'?'upper':'lower',selectedRoute=s.selectedRoute==='up'?'upper':s.selectedRoute==='down'?'lower':null;let activeLock=(s.locks||[])[j]||0;let originalEvents=(s.events||[]).filter(e=>(e.side||'original')==='original'),event=originalEvents.at(-1),eventT=event?.time??event?.t??-100,eventName=String(event?.type||event?.kind||''),identity=String(eventT)+'|'+eventName+'|'+String(event?.station??'')+'|'+originalEvents.length;if(active&&identity!==eventIdentity){eventIdentity=identity;visualStart=t}let keyP=window.ep07?.walk?.active?(window.ep07.captureVisual||0):0,pending=s.pending?.find(q=>(q.side||'original')==='original');if(active&&pending)keyP=Math.max(.15,Math.min(1,1-(pending.confirmAt-elapsed)/Math.max(1,pending.confirmAt-(pending.acceptedAt??pending.startedAt??pending.time??elapsed))));else if(active&&eventT>=elapsed-2&&eventName.match(/submit|correct|accept|reject|success|wrong|pending|pass|key_/i)){let v=Math.max(0,Math.min(1,(t-visualStart)/1.5));keyP=eventName.match(/wrong|reject/i)?(v<.45?v/.45:(1-v)/.55):v;}a.m.update?.({...s,directorCutaway:automatic&&mode==="section"&&!window.ep07?.walk?.active,activeStation:current,station:current,dockProgress:active?Math.min(1,localT/1.4,(30-localT)/1.3):0,route,selected:selectedRoute,locked:activeLock>elapsed,solved:Array.isArray(s.solved)?s.solved[j]:false,keyProgress:keyP,evidence:active&&(j!==0||s.visit===2)?Math.min(1,Math.max(0,(localT-5)/8)):0,active},t)}
+-let cur=st[current-1];shipObj.animation?.setPassengerGate?.(!!cur?.m?.passenger?.active?.()&&automatic&&!window.ep07?.walk?.active);if(cur.loaded){
++for(let j=0;j<6;j++){let a=st[j];if(!a.loaded)continue;a.mg.visible=(j+1===current||j+1===selected)&&camKey!=='overview';if(a.guides)a.guides.visible=routeOn&&j+1===selected&&j+1===current&&!!s.docked;let active=j+1===current&&!!s.docked;a.mooring?.update(active,localT);a.m.passenger?.setAuthorized?.(sessionKind!=='formal'&&automatic&&active&&!window.ep07?.walk?.active); if(!active&&a.mInactive&&!a.m.mirrorEgress?.needsUpdate?.(s)){continue}a.mInactive=!active;let rt=s.correctRoute||'down',route=rt==='up'?'upper':'lower',selectedRoute=s.selectedRoute==='up'?'upper':s.selectedRoute==='down'?'lower':null;let activeLock=(s.locks||[])[j]||0;let originalEvents=(s.events||[]).filter(e=>(e.side||'original')==='original'),event=originalEvents.at(-1),eventT=event?.time??event?.t??-100,eventName=String(event?.type||event?.kind||''),identity=String(eventT)+'|'+eventName+'|'+String(event?.station??'')+'|'+originalEvents.length;if(active&&identity!==eventIdentity){eventIdentity=identity;visualStart=t}let keyP=window.ep07?.walk?.active?(window.ep07.captureVisual||0):0,pending=s.pending?.find(q=>(q.side||'original')==='original');if(active&&pending)keyP=Math.max(.15,Math.min(1,1-(pending.confirmAt-elapsed)/Math.max(1,pending.confirmAt-(pending.acceptedAt??pending.startedAt??pending.time??elapsed))));else if(active&&eventT>=elapsed-2&&eventName.match(/submit|correct|accept|reject|success|wrong|pending|pass|key_/i)){let v=Math.max(0,Math.min(1,(t-visualStart)/1.5));keyP=eventName.match(/wrong|reject/i)?(v<.45?v/.45:(1-v)/.55):v;}a.m.update?.({...s,directorCutaway:automatic&&mode==="section"&&!window.ep07?.walk?.active,activeStation:current,station:current,dockProgress:active?Math.min(1,localT/1.4,(30-localT)/1.3):0,route,selected:selectedRoute,locked:activeLock>elapsed,solved:Array.isArray(s.solved)?s.solved[j]:false,keyProgress:keyP,evidence:active&&(j!==0||s.visit===2)?Math.min(1,Math.max(0,(localT-5)/8)):0,active},t)}
++let cur=st[current-1];shipObj.animation?.setPassengerGate?.(sessionKind!=='formal'&&!!cur?.m?.passenger?.active?.()&&automatic&&!window.ep07?.walk?.active,current);if(cur.loaded){
+  // Director staging only. Runtime true contact is handled by walkActors below.
+  // The original/mirror use identical costume/face meshes, never color-coded by truth.
+  const activeVisible=peopleOn&&!window.ep07?.walk?.active;
+@@ -651,10 +651,10 @@
+ }
+ if(window.EP07IslandWalkUI&&window.EP07IslandNav){
+  window.ep07.islandWalk=EP07IslandWalkUI.mount({
+-  T,camera:cam,canvas:renderer.domElement,Nav:EP07IslandNav,getStation:()=>selected,getMode:()=>mode,getWalkSpec,findIslandSpawn:walkSpawnIsland,
++  T,camera:cam,canvas:renderer.domElement,Nav:EP07IslandNav,canInspect:()=>sessionKind!=='formal',getStation:()=>selected,getMode:()=>mode,getWalkSpec,findIslandSpawn:walkSpawnIsland,
+   getShipGroup(face){return (face==='B'?shipObj.lower:shipObj.upper).layer;},
+-  createShipNav(face,spec){const n=spec?.station||selected,a=st[n-1],passenger=automatic&&getStation(readState())===n&&a?.m?.passenger?.active?.()?a.m.passenger:null;return window.EP07FreeShipNav?.create(T,shipObj,face,{darkboxes,whiteObj,passenger,passengerFrame:a?.mg,passengerLane:passenger?.[face==='B'?'lower':'upper']});},
+-  getPassengerLink(selection){const n=selection?.station||selected,a=st[n-1],p=a?.m?.passenger;if(!automatic||window.ep07?.walk?.active||getStation(readState())!==n||!p?.active?.()||!shipObj.anchors.passengerGateOpen)return null;return {station:n,face:selection?.face,frame:a.mg,provider:p,lane:p[selection?.face==='B'?'lower':'upper'],open:()=>p.active()&&shipObj.anchors.passengerGateOpen};},
++  createShipNav(face,spec){if(sessionKind==='formal')return null;const n=spec?.station||selected,a=st[n-1],passenger=automatic&&getStation(readState())===n&&a?.m?.passenger?.active?.()?a.m.passenger:null;return window.EP07FreeShipNav?.create(T,shipObj,face,{darkboxes,whiteObj,passenger,passengerFrame:a?.mg,passengerLane:passenger?.[face==='B'?'lower':'upper']});},
++  getPassengerLink(selection){if(sessionKind==='formal')return null;const n=selection?.station||selected,a=st[n-1],p=a?.m?.passenger;if(!automatic||window.ep07?.walk?.active||getStation(readState())!==n||!p?.active?.()||!shipObj.anchors.passengerGateOpen)return null;return {station:n,face:selection?.face,frame:a.mg,provider:p,lane:p[selection?.face==='B'?'lower':'upper'],open:()=>p.active()&&shipObj.anchors.passengerGateOpen};},
+   onContinuousCross(){walkOrdinaryKey='passenger';camKey='islandwalk';lastInput=performance.now();refresh();},
+   getIsland(id,face){loadStation(id);return st[id-1][face]?.group||null;},
+   getExtraGroups(id,face){
+@@ -662,7 +662,7 @@
+   // Actual docking geometry only. No invisible bridge, no pass-through window.
+   const fullyDocked=!!lane?.moving?.visible&&lane.pieces?.length===3&&lane.pieces.every((p,i)=>Math.abs(p.position.y)<.01&&Math.abs(p.position.z+(13/3)*(i+.5))<.025);
+   if(fullyDocked){groups.push(...lane.pieces);if(m.shipHardware)groups.push(m.shipHardware);}
+-  const passenger=m?.passenger;if(automatic&&getStation(readState())===id&&passenger?.active?.()&&shipObj.anchors.passengerGateOpen){const q=passenger[face==='B'?'lower':'upper'];if(q?.group)groups.push(q.group);const plate=shipObj.passengerPlates?.[face==='B'?1:0];if(plate)groups.push(plate);for(const g of shipObj.passengerGates||[])if(g.face===face&&g.g)groups.push(g.g);}
++  const passenger=m?.passenger;if(automatic&&getStation(readState())===id&&passenger?.active?.()&&shipObj.anchors.passengerGateOpen){const q=passenger[face==='B'?'lower':'upper'];if(q?.group)groups.push(q.group);const plate=(id===4&&face==='B'?shipObj.alternatePassengerPlates:shipObj.passengerPlates)?.[face==='B'?1:0];if(plate)groups.push(plate);for(const g of shipObj.passengerGates||[])if(g.face===face&&g.g)groups.push(g.g);}
+   // Other real solid mechanism groups at the shore: static gear/ladder,
+   // real ice cart (only when docked), and the unique B-side sign.
+   const separate=new Set(['bank_upper','bank_lower','bridge_upper','bridge_lower','dock_side_ship_hardware']);
+--- a/passenger-camera.js
++++ b/passenger-camera.js
+@@ -8,9 +8,9 @@
+  ship.updateWorldMatrix(true,true);lane.group.updateWorldMatrix(true,true);
+  const s=face==='B'?-1:1,base=face==='B'?-2.45:1.25;
+  const S=(x,y,z)=>ship.localToWorld(new T.Vector3(x,y,z));const L=(x,y,z)=>lane.group.localToWorld(new T.Vector3(x,y,z));
+- const towardShip=view==='towardShip';
+- const foot=towardShip?L(0,.012,20.72):S(3.85,base,5.40),eye=foot.clone().add(new T.Vector3(0,s*1.66,0));
+- const target=towardShip?S(3.85,base+s*1.30,5.80):L(0,1.30,19.60);
++ const towardShip=view==='towardShip',cx=lane.centerX??3.85;
++ const foot=towardShip?L(0,.012,20.72):S(cx,base,cx===3.85?5.40:5.92),eye=foot.clone().add(new T.Vector3(0,s*1.66,0));
++ const target=towardShip?S(cx,base+s*1.30,cx===3.85?5.80:5.92):L(0,1.30,19.60);
+  return {ok:true,face,view:towardShip?'towardShip':'towardShore',kind:towardShip?'island':'ship',eye:eye.toArray(),target:target.toArray(),foot:foot.toArray(),up:s,fov:53};
+ }};
+ })(typeof window!=='undefined'?window:globalThis);
+--- a/island_walk_ui.js
++++ b/island_walk_ui.js
+@@ -52,17 +52,18 @@
+   const q=actual.worldToLocal(new T.Vector3(...spec.eye));for(let [x,y,z] of [[q.x,q.y-1.66,q.z],[0,.0235,20.6]]){let a=candidate.legal(x,y,z,true);if(a.ok)return a;}return {ok:false,code:'no_climbable_support'};
+  }
+  async function relocate(input={},first=false){
++  if(api.canInspect?.()===false){api.toast?.('正式试炼不开放普通勘景步行。');return false;}
+   if(pending||(!active&&!first))return false;if(api.shipActive?.()||api.tourActive?.()){api.toast?.('请先结束剧情交接或连续穿水，再自由步行。');return false;}
+   const spec=specFrom(input),station=spec.station,face=spec.face,kind=spec.kind,scope=kind==='ship'?{bounds:[-18.75,18.75,-2.15,7.05],label:'船内、实际舱门及甲板'}:SCOPES[station];if(!scope)return false;
+   const old=active?{nav,group,selection,yaw,pitch,saved}:null;if(!old)saved=api.captureView();const id=++ticket;keys.clear();drag=null;api.pauseView?.();pending=true;button.disabled=true;notice('正在定位真实可站脚点…');api.invalidate?.();
+-  await new Promise(r=>setTimeout(r,0));if(id!==ticket)return false;
++  await new Promise(r=>setTimeout(r,0));if(id!==ticket)return false;if(api.canInspect?.()===false){exit();return false;}
+   try{
+    const actual=kind==='ship'?api.getShipGroup?.(face):api.getIsland(station,face);if(!actual)throw Error('未找到该地点实际场景');actual.updateMatrixWorld(true);
+    const seaY=actual.worldToLocal(new T.Vector3(0,0,0)).y;
+    const candidate=kind==='ship'?api.createShipNav?.(face,spec):Nav.create(T,actual,{minHeight:seaY+.035,radius:.25,height:1.79,step:.205,maxSlope:38,extraGroups:api.getExtraGroups?.(station,face)||[]});if(!candidate)throw Error('未加载实际动线');
+    let found=kind==='ship'?candidate.findSpawn?.(spec):api.findIslandSpawn?await api.findIslandSpawn(candidate,actual,spec):localDefaultSpawn(candidate,actual,spec);if(!found?.ok)throw Error(found?.code||'没有满足真实地面与人体碰撞的脚点');
+    if(kind==='island'&&!candidate.position){let p=found.position;if(!Array.isArray(p))throw Error('找不到合法脚点坐标');let sp=candidate.spawn(p[0],p[2],p[1]);if(!sp.ok)throw Error(sp.code);}
+-   if(kind==='ship'&&!candidate.position)throw Error('船体脚点未初始化');if(id!==ticket)return false;
++   if(kind==='ship'&&!candidate.position)throw Error('船体脚点未初始化');if(id!==ticket)return false;if(api.canInspect?.()===false){exit();return false;}
+    selection={station,face,scope,kind,cameraKey:spec.cameraKey||null};group=actual;nav=candidate;const ang=viewAngles(spec,actual);yaw=reachableHeading(candidate,ang.yaw,kind);pitch=ang.pitch;drag=null;keys.clear();
+    // Only a committed destination changes scene and preserves the one active walk mode.
+    api.beginView(face,kind,spec);if(spec.ordinaryView)saved=spec.ordinaryView;pending=false;active=true;camera.fov=65;camera.updateProjectionMatrix();activateUI();updatePose();return true;
+@@ -76,6 +77,7 @@
+  // not across the sealed key exchange glass. A director camera relocation is separate.
+  let lastCross=0;
+  function crossPassenger(){
++  if(api.canInspect?.()===false)return false;
+   if(!active||pending||!selection||Date.now()-lastCross<350)return false;
+   const link=api.getPassengerLink?.(selection);if(!link||!link.provider?.active?.()||Number(link.station)!==Number(selection.station)||!link.frame)return false;
+   const oldPose=nav.worldPose();if(!oldPose)return false;const foot=oldPose.position.clone(),local=link.frame.worldToLocal(foot.clone());
+@@ -92,6 +94,7 @@
+   }catch(e){api.toast?.('当前接驳未能形成安全步行连通：'+e.message);return false;}
+  }
+  function update(dt){
++  if(api.canInspect?.()===false){if(active||pending)exit();return false;}
+   if(!active||pending||!nav)return;
+   let n=Number(keys.has('W'))-Number(keys.has('S')),e=Number(keys.has('D'))-Number(keys.has('A'));
+   const length=Math.hypot(n,e);if(length>0){
