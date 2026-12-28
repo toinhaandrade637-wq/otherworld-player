@@ -1,0 +1,54 @@
+--- a/islands.js
++++ b/islands.js
+@@ -1138,7 +1138,50 @@
+ }
+ // All primary walking surfaces are explicitly constructed. No whole island rescale.
+ // deckAt top is exactly y (local A/B datum), with piles extending to actual terrain or the bedrock base.
+-function deckAt(x,z,wx,wz,y=0,wood=false){let top=wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet);box(x,y-.275,z,wx,.37,wz,wood?(s===1?coastalFinish("pile"):m.darkwood):(s===4||s===6)?portMasonry():m.stone);box(x,y-.045,z,wx,.09,wz,top);
++function deckAt(x,z,wx,wz,y=0,wood=false){let top=wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet);
++ // V16 island1 working waterfront, only main quay and the three village
++ // benches. Their old 0.37m solid timber block was a display podium with
++ // unsupported 9–12m spans. Keep the identical walkable top but form an
++ // actual drained pile/beam/joist structure underneath. No walkway growth.
++ const framed=s===1&&wood&&((z===24.5&&wx===46)||[37.15,37.5,51.9].includes(z)&&wx>=14.8);
++ if(framed){
++  const raw=coastalFinish('pile'),wet=coastalFinish('wet'),sea=B?-2.45:-1.25;
++  const nx=Math.ceil((wx-.88)/3.25),nz=Math.ceil((wz-.88)/2.65);
++  const rowX=Array.from({length:nx+1},(_,i)=>x-wx/2+.44+(wx-.88)*i/nx);
++  const rowZ=Array.from({length:nz+1},(_,i)=>z-wz/2+.44+(wz-.88)*i/nz);
++  // Horizontal timber decking transfers into transverse joists every 0.64m,
++  // then longitudinal girders at most 2.65m apart, 3.25m pier spans.
++  box(x,y-.045,z,wx,.09,wz,top);
++  let NJ=Math.ceil((wx-.12)/.64);
++  for(let i=0;i<=NJ;i++)box(x-wx/2+.06+(wx-.12)*i/NJ,y-.20,z,.104,.22,wz-.11,raw);
++  for(let Z of rowZ)box(x,y-.38,Z,wx-.10,.17,.225,raw);
++  // Header closes only the board ends, not the full depth of the subfloor.
++  for(let Z of [z-wz/2+.075,z+wz/2-.075])box(x,y-.18,Z,wx,.18,.135,raw);
++  for(let X of [x-wx/2+.075,x+wx/2-.075])box(X,y-.18,z,.135,.18,wz,raw);
++  for(let Z of rowZ)for(let X of rowX){
++   const q=surface(X,Z,false,true),ground=q?.y??(B?-3.2:-2.8);
++   const low=Math.min(ground-.10,y-.56),high=y-.465;
++   box(X,(low+high)/2,Z,.28,high-low,.28,raw);
++   if(ground>sea+.36&&high-ground>.12){
++    // Isolated dry stone/concrete pier socket, real post bearing; not a
++    // solid retaining wall trapping water beneath a marine platform.
++    const bot=ground-.09,end=Math.min(high-.04,ground+.12);
++    if(end>bot+.03)box(X,(bot+end)/2,Z,.43,end-bot,.43,m.stone);
++   }else if(low<sea+.22){
++    const end=Math.min(high,sea+.22);
++    if(end>low)box(X,(low+end)/2,Z,.286,end-low,.286,wet);
++   }
++  }
++  // Longitudinal lateral braces only at the seaward row, high enough to
++  // contact the upper girder. Every brace terminates on a real post.
++  for(let i=0;i<nx;i+=2){
++   let A=rowX[i],B0=rowX[i+1],Z=rowZ[0],low=Math.min(surface(A,Z,false,true)?.y??-2.8,y-.78);
++   if(y-.48-low>.23)beam([A,low+.12,Z],[B0,y-.48,Z],.105,raw);
++  }
++  for(let j=1;j<wz;j+=.72)box(x,y+.004,z-wz/2+j,wx,.008,.014,m.darkwood);
++  return;
++ }
++ box(x,y-.275,z,wx,.37,wz,wood?(s===1?coastalFinish("pile"):m.darkwood):(s===4||s===6)?portMasonry():m.stone);box(x,y-.045,z,wx,.09,wz,top);
+  for(let j=1;j<wz;j+=wood?.72:2.4)box(x,y+.004,z-wz/2+j,wx,.008,.014,wood?m.darkwood:m.stone);
+  for(let i=-wx/2+.55;i<wx/2;i+=3.3)for(let zz of [z-wz/2+.43,z+wz/2-.43]){let q=surface(x+i,zz),gy=q?Math.min(q.y,y-.55):B?-3.2:-2.8,ht=Math.max(.34,y-.25-gy+.12);box(x+i,y-.25-ht*.5,zz,.31,ht,.31,wood?(s===1?coastalFinish("pile"):m.darkwood):m.stone);if(s===1&&wood&&gy<(B?-2.45:-1.25)+.35){let wetTop=Math.min(y-.25,(B?-2.45:-1.25)+.35);if(wetTop>gy)box(x+i,(wetTop+gy)*.5,zz,.318,wetTop-gy,.318,coastalFinish("wet"));}}
+  if(wood)for(let i=-wx/2+.6;i<wx/2-2.2;i+=3.3){let zz=z-wz/2+.48,q=surface(x+i,zz),low=q?Math.min(q.y-.10,y-.7):B?-3.2:-2.8;beam([x+i,low,zz],[x+i+2.0,y-.35,zz],.125,m.darkwood);}}

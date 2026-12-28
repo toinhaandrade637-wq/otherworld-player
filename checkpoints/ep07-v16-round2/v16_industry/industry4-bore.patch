@@ -1,0 +1,41 @@
+--- a/islands.js
++++ b/islands.js
+@@ -2060,6 +2060,9 @@
+  // Close machine geometry uses actual smooth machined sections rather
+  // than the legacy shared 10-segment architectural pipe.
+  const machineCylinder=cache.__factoryMachined48||(cache.__factoryMachined48=new T.CylinderGeometry(1,1,1,48)),machineBolt=cache.__factoryHex||(cache.__factoryHex=new T.CylinderGeometry(1,1,1,6));
++ // Actual hollow concentric bearing sleeves: the shaft has a physical
++ // bore, not an overlapping solid cylinder. Profiles retain old envelopes.
++ function bearingRing(r,bore){const key='__factoryBearing_'+r+'_'+bore;if(!cache[key]){let a=bore/r,e=Math.min(.018,(1-a)*.22),P=[[a,-.5],[1-e,-.5],[1,-.5+e],[1,.5-e],[1-e,.5],[a,.5],[a,-.5]].map(q=>new T.Vector2(...q));cache[key]=new T.LatheGeometry(P,48);}return cache[key];}
+  function machineAxle(A,B,r,mat,G=machineCylinder){let a=new T.Vector3(...A),b=new T.Vector3(...B),d=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()),c=a.clone().add(b).multiplyScalar(.5);inst(G,mat,c.x,c.y,c.z,r,d.length(),r,q);}
+  // Load is carried by two shaft-aligned bearing towers with bolted plinths;
+  // pedestal top meets true bearing axis, no floating hub or side beam.
+@@ -2067,8 +2070,8 @@
+   retaining(wx,Z,3.8,2.1,.32);box(wx,1.02,Z,3.6,1.4,2.05,concrete);box(wx,2.05,Z,2.75,.60,1.8,baseSteel);
+   box(wx,5.92,Z,1.55,7.14,1.44,baseSteel);
+   for(let side of [-1,1]){beam([wx+side*1.17,2.31,Z],[wx+side*.66,9.14,Z],.23,railSteel,.41);box(wx+side*1.26,2.48,Z,.24,.20,1.40,cast);}
+-  machineAxle([wx,cy0,Z-.65],[wx,cy0,Z+.65],1.12,cast);
+-  machineAxle([wx,cy0,Z-.70],[wx,cy0,Z+.70],.84,railSteel);
++  machineAxle([wx,cy0,Z-.65],[wx,cy0,Z+.65],1.12,cast,bearingRing(1.12,.58));
++  machineAxle([wx,cy0,Z-.70],[wx,cy0,Z+.70],.84,railSteel,bearingRing(.84,.58));
+   // Real end covers with fasteners sunk into the actual cast housing end
+   // face. A longitudinal split flange seats the upper/lower bearing shells.
+   for(let a of [-1,1])for(let j=0;j<12;j++){let q=(j+.5)*Math.PI/6,X=wx+.977*Math.cos(q),Y=cy0+.977*Math.sin(q);
+@@ -2268,7 +2271,7 @@
+  // rear shaft passes above the 8m worker platform, through its service bay,
+  // and drives the transverse roller line via a guarded step-up transmission.
+  // Do not connect this landscape plant to the separate rule gear at z19.4.
+- pipe([wx,cy0,53.0],[wx,cy0,65.80],.24,railSteel);
++ machineAxle([wx,cy0,53.0],[wx,cy0,65.80],.24,railSteel);
+  for(let sg of [-1,1]){
+   // Longitudinal hanger girder is anchored to existing 16.15m drive
+   // frame at z54.35 and to the rear wall above its 13.64m opening.
+@@ -2277,7 +2280,7 @@
+   box(X,14.05,62.57,.54,.45,.38,cast);
+  }
+  for(let Z of [56.85,60.25,63.05]){
+-  pipe([wx,cy0,Z-.23],[wx,cy0,Z+.23],.39,cast);
++  machineAxle([wx,cy0,Z-.23],[wx,cy0,Z+.23],.39,cast,bearingRing(.39,.25));
+   // Suspended split bearings hang from actual crossbeam/roof framing;
+   // leave full 8m gallery head clearance, no added feet in pedestrian lane.
+   box(wx,11.22,Z,.79,.28,.68,baseSteel);

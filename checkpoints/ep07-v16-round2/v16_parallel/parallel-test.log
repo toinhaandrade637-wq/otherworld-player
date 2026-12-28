@@ -1,0 +1,17 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+REAL_RETURN 15.316933 {"x":-7.601788046516469,"y":1.25,"z":3.6503910975659433} same object true
+PROGRESS 1652.0002 [
+  [ 'orig:cheng', 6, 6.72, 5.81 ],
+  [ 'orig:lin', 6, 4.49, 5.8 ],
+  [ 'orig:zhou', 5, 3.75, 5.8 ],
+  [ 'orig:chen', 5, 3.74, 3.9 ],
+  [ 'orig:aye', 5, 3.74, 3.13 ],
+  [ 'orig:ji', 4, 2.72, 2.25 ]
+]
+CROSS 1 1659.367014 cheng
+CROSS 2 1660.16703 zhou
+CROSS 3 1660.217031 lin
+CROSS 4 1660.850377 chen
+CROSS 5 1660.883711 aye
+CROSS 6 1661.783729 ji
+FINAL {"keys":6,"crossed":6,"successAt":1661.783729,"failed":false,"frames":1187,"minDistance":0.5150232824816752,"tracks":{"orig:aye":{"distance":30.801775125175446,"maxStep":0.02750055000007101},"orig:zhou":{"distance":29.619165120974476,"maxStep":0.027500550000059045},"orig:cheng":{"distance":28.628072550000756,"maxStep":0.02750055000005877},"orig:ji":{"distance":30.388107750000295,"maxStep":0.027500550000061647},"orig:chen":{"distance":28.84807694999904,"maxStep":0.027500550000064277},"orig:lin":{"distance":27.80305605000182,"maxStep":0.027500550000061498},"mirror:aye":{"distance":0,"maxStep":0},"mirror:zhou":{"distance":0,"maxStep":0},"mirror:cheng":{"distance":0,"maxStep":0},"mirror:ji":{"distance":0,"maxStep":0},"mirror:chen":{"distance":0,"maxStep":0},"mirror:lin":{"distance":0,"maxStep":0}}}

@@ -1,0 +1,1018 @@
+[
+  {
+    "mode": "day",
+    "skySha": "de453743e5c3e209431fb5ce892586e031a10ab41e0ceeced590768eb702a142",
+    "peakDirection": [
+      -0.5638706089032779,
+      0.8158144108067338,
+      0.12843980510382472
+    ],
+    "solarDeviationDeg": 2.1754038227080694,
+    "peakLuminance": 9.8518140625,
+    "meanLinearSky": 0.43310162208029007,
+    "minLinearSky": 0.23519414062500002,
+    "blueAreaFraction": 0,
+    "elevation": 56.613186558163534,
+    "azimuth": 168.89425689501437,
+    "results": [
+      {
+        "name": "deck",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "skyDiffuse": [
+          0.43082379260770826,
+          0.47021487950299684,
+          0.489464493904548
+        ],
+        "direct": 0.5013013423258035,
+        "ambient": 0.4927770192988599,
+        "ratio": 2.0172985400964363,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              199,
+              200,
+              193
+            ],
+            "shadow": [
+              150,
+              155,
+              150
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              148,
+              137,
+              116
+            ],
+            "shadow": [
+              94,
+              88,
+              74
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              105,
+              130,
+              137
+            ],
+            "shadow": [
+              60,
+              82,
+              91
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              105,
+              120,
+              109
+            ],
+            "shadow": [
+              61,
+              74,
+              69
+            ]
+          }
+        ]
+      },
+      {
+        "name": "front island1",
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "skyDiffuse": [
+          0.35541168886830327,
+          0.39926540660265747,
+          0.42536052452406825
+        ],
+        "direct": 0.08811992911301933,
+        "ambient": 0.40354862049877405,
+        "ratio": 1.218362607717766,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              149,
+              155,
+              151
+            ],
+            "shadow": [
+              134,
+              141,
+              136
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              93,
+              88,
+              74
+            ],
+            "shadow": [
+              80,
+              76,
+              63
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              59,
+              82,
+              91
+            ],
+            "shadow": [
+              50,
+              71,
+              79
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              60,
+              74,
+              69
+            ],
+            "shadow": [
+              50,
+              64,
+              59
+            ]
+          }
+        ]
+      },
+      {
+        "name": "west",
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "skyDiffuse": [
+          0.46295083171855606,
+          0.5062238966558029,
+          0.5215835440771774
+        ],
+        "direct": 0.3320967741471453,
+        "ambient": 0.491485635128542,
+        "ratio": 1.6756998585732612,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              188,
+              189,
+              182
+            ],
+            "shadow": [
+              150,
+              155,
+              149
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              133,
+              123,
+              103
+            ],
+            "shadow": [
+              94,
+              88,
+              73
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              92,
+              116,
+              123
+            ],
+            "shadow": [
+              60,
+              82,
+              90
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              92,
+              107,
+              96
+            ],
+            "shadow": [
+              61,
+              74,
+              68
+            ]
+          }
+        ]
+      },
+      {
+        "name": "east",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "skyDiffuse": [
+          0.33008582379771806,
+          0.372912326548814,
+          0.4012950927700943
+        ],
+        "direct": 0,
+        "ambient": 0.382066628640253,
+        "ratio": 1,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              130,
+              137,
+              133
+            ],
+            "shadow": [
+              130,
+              137,
+              133
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              77,
+              73,
+              61
+            ],
+            "shadow": [
+              77,
+              73,
+              61
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              47,
+              68,
+              76
+            ],
+            "shadow": [
+              47,
+              68,
+              76
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              48,
+              61,
+              57
+            ],
+            "shadow": [
+              48,
+              61,
+              57
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rear",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "skyDiffuse": [
+          0.394687280528169,
+          0.4379764226765053,
+          0.46047634543653154
+        ],
+        "direct": 0.06317526083764027,
+        "ambient": 0.4354549419326764,
+        "ratio": 1.1450787550079233,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              151,
+              156,
+              150
+            ],
+            "shadow": [
+              140,
+              146,
+              141
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              95,
+              89,
+              73
+            ],
+            "shadow": [
+              86,
+              81,
+              67
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              61,
+              83,
+              91
+            ],
+            "shadow": [
+              54,
+              75,
+              83
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              61,
+              75,
+              68
+            ],
+            "shadow": [
+              54,
+              67,
+              62
+            ]
+          }
+        ]
+      },
+      {
+        "name": "steep front",
+        "normal": [
+          -0.441054277135977,
+          0.6064496310619685,
+          -0.6615814157039654
+        ],
+        "skyDiffuse": [
+          0.41059139019508617,
+          0.453822677155027,
+          0.4748611812076141
+        ],
+        "direct": 0.45788494851311407,
+        "ambient": 0.4667782115543907,
+        "ratio": 1.9809475617731562,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              194,
+              196,
+              190
+            ],
+            "shadow": [
+              146,
+              151,
+              146
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              142,
+              132,
+              111
+            ],
+            "shadow": [
+              90,
+              85,
+              71
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              100,
+              125,
+              132
+            ],
+            "shadow": [
+              57,
+              79,
+              88
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              100,
+              115,
+              105
+            ],
+            "shadow": [
+              58,
+              71,
+              66
+            ]
+          }
+        ]
+      },
+      {
+        "name": "down slab",
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "skyDiffuse": [
+          0.4308237926077325,
+          0.47021487950299296,
+          0.48946449390450814
+        ],
+        "direct": 0.0452412888502827,
+        "ambient": 0.4324509709465581,
+        "ratio": 1.104615995545709,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              149,
+              153,
+              146
+            ],
+            "shadow": [
+              141,
+              146,
+              139
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              93,
+              86,
+              70
+            ],
+            "shadow": [
+              86,
+              80,
+              66
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              59,
+              80,
+              87
+            ],
+            "shadow": [
+              54,
+              74,
+              82
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              60,
+              72,
+              66
+            ],
+            "shadow": [
+              55,
+              67,
+              61
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "sun",
+    "skySha": "766c5d669cdbb4d0fab8ae59b86d46793146c0ec864f4cef75658765a4909230",
+    "peakDirection": [
+      -0.5121859051593678,
+      0.6917592583641577,
+      -0.5090527743010046
+    ],
+    "solarDeviationDeg": 0.13254376910325627,
+    "peakLuminance": 21.85866875,
+    "meanLinearSky": 0.2774526179379134,
+    "minLinearSky": 0.18277653808593747,
+    "blueAreaFraction": 0.7699759868310746,
+    "elevation": 43.731521777866305,
+    "azimuth": -135,
+    "results": [
+      {
+        "name": "deck",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "skyDiffuse": [
+          0.14835425256770407,
+          0.2542653438399861,
+          0.40343547700042104
+        ],
+        "direct": 0.6104929690941097,
+        "ambient": 0.28365901277631483,
+        "ratio": 3.152207198068219,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              192,
+              192,
+              187
+            ],
+            "shadow": [
+              91,
+              114,
+              130
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              139,
+              127,
+              109
+            ],
+            "shadow": [
+              49,
+              57,
+              59
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              97,
+              119,
+              129
+            ],
+            "shadow": [
+              26,
+              52,
+              75
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              98,
+              110,
+              102
+            ],
+            "shadow": [
+              28,
+              47,
+              55
+            ]
+          }
+        ]
+      },
+      {
+        "name": "front island1",
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "skyDiffuse": [
+          0.21621912635176654,
+          0.313370967512998,
+          0.4426068631389603
+        ],
+        "direct": 0.46251478202021146,
+        "ambient": 0.29630201126272376,
+        "ratio": 2.560957281555915,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              182,
+              182,
+              177
+            ],
+            "shadow": [
+              99,
+              117,
+              127
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              127,
+              115,
+              97
+            ],
+            "shadow": [
+              54,
+              59,
+              57
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              86,
+              108,
+              117
+            ],
+            "shadow": [
+              30,
+              54,
+              72
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              86,
+              99,
+              91
+            ],
+            "shadow": [
+              32,
+              48,
+              53
+            ]
+          }
+        ]
+      },
+      {
+        "name": "west",
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "skyDiffuse": [
+          0.20693288680927333,
+          0.3049988670800385,
+          0.4355005517946509
+        ],
+        "direct": 0.46251478202021146,
+        "ambient": 0.29063389351869756,
+        "ratio": 2.591400013331398,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              181,
+              181,
+              176
+            ],
+            "shadow": [
+              97,
+              115,
+              126
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              126,
+              114,
+              97
+            ],
+            "shadow": [
+              53,
+              58,
+              56
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              86,
+              107,
+              116
+            ],
+            "shadow": [
+              30,
+              53,
+              72
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              86,
+              98,
+              91
+            ],
+            "shadow": [
+              31,
+              48,
+              53
+            ]
+          }
+        ]
+      },
+      {
+        "name": "east",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "skyDiffuse": [
+          0.1983820979182862,
+          0.2977657863252479,
+          0.43038132247846544
+        ],
+        "direct": 0,
+        "ambient": 0.2857111206066596,
+        "ratio": 1,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              95,
+              114,
+              126
+            ],
+            "shadow": [
+              95,
+              114,
+              126
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              52,
+              57,
+              56
+            ],
+            "shadow": [
+              52,
+              57,
+              56
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              29,
+              53,
+              71
+            ],
+            "shadow": [
+              29,
+              53,
+              71
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              30,
+              47,
+              52
+            ],
+            "shadow": [
+              30,
+              47,
+              52
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rear",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "skyDiffuse": [
+          0.19992896122796328,
+          0.2991856256452189,
+          0.4317212224406124
+        ],
+        "direct": 0,
+        "ambient": 0.2866749102280883,
+        "ratio": 1,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              96,
+              114,
+              126
+            ],
+            "shadow": [
+              96,
+              114,
+              126
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              52,
+              57,
+              56
+            ],
+            "shadow": [
+              52,
+              57,
+              56
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              29,
+              53,
+              71
+            ],
+            "shadow": [
+              29,
+              53,
+              71
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              30,
+              47,
+              52
+            ],
+            "shadow": [
+              30,
+              47,
+              52
+            ]
+          }
+        ]
+      },
+      {
+        "name": "steep front",
+        "normal": [
+          -0.441054277135977,
+          0.6064496310619685,
+          -0.6615814157039654
+        ],
+        "skyDiffuse": [
+          0.19952754380584112,
+          0.29884753736485037,
+          0.4333903616137834
+        ],
+        "direct": 0.870962712097793,
+        "ambient": 0.3030137834264467,
+        "ratio": 3.8743336433380753,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              208,
+              206,
+              200
+            ],
+            "shadow": [
+              99,
+              118,
+              131
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              162,
+              147,
+              125
+            ],
+            "shadow": [
+              54,
+              60,
+              59
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              119,
+              139,
+              145
+            ],
+            "shadow": [
+              30,
+              55,
+              75
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              119,
+              129,
+              118
+            ],
+            "shadow": [
+              32,
+              49,
+              55
+            ]
+          }
+        ]
+      },
+      {
+        "name": "down slab",
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "skyDiffuse": [
+          0.1483542525677526,
+          0.25426534384004584,
+          0.40343547700015453
+        ],
+        "direct": 0.015262324227352743,
+        "ambient": 0.22931957004357983,
+        "ratio": 1.0665548266310299,
+        "approxNotRender": [
+          {
+            "label": "light wall",
+            "lit": [
+              84,
+              103,
+              115
+            ],
+            "shadow": [
+              78,
+              99,
+              112
+            ]
+          },
+          {
+            "label": "weathered wood",
+            "lit": [
+              45,
+              50,
+              49
+            ],
+            "shadow": [
+              41,
+              48,
+              48
+            ]
+          },
+          {
+            "label": "grey steel paint",
+            "lit": [
+              24,
+              46,
+              63
+            ],
+            "shadow": [
+              21,
+              44,
+              61
+            ]
+          },
+          {
+            "label": "dark rock",
+            "lit": [
+              25,
+              41,
+              46
+            ],
+            "shadow": [
+              23,
+              39,
+              44
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

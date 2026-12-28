@@ -1,0 +1,5 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"id":1,"face":"A","homes":7,"routes":12,"samples":963,"supportMiss":0,"clearFail":0,"detail":[]}
+{"id":1,"face":"B","homes":7,"routes":12,"samples":961,"supportMiss":0,"clearFail":0,"detail":[]}
+{"id":3,"face":"A","homes":8,"routes":6,"samples":1447,"supportMiss":0,"clearFail":0,"detail":[]}
+{"id":3,"face":"B","homes":8,"routes":6,"samples":1474,"supportMiss":0,"clearFail":0,"detail":[]}

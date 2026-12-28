@@ -1,0 +1,115 @@
+--- a/characters.js
++++ b/characters.js
+@@ -131,7 +131,7 @@
+         }
+       }
+       // Radius may be overridden at a path vertex. Parallel-transport the section.
+-      tube(points,r,c,n=5,closedEnds=false) {
++      tube(points,r,c,n=5,closedEnds=false,hairFlow=false) {
+         const d=new V(),u=new V(),v=new V(); let prev;
+         for (let j=0; j<points.length; j++) {
+           const a=points[Math.max(0,j-1)],b=points[Math.min(j+1,points.length-1)],p=points[j];
+@@ -142,8 +142,16 @@
+           v.crossVectors(d,u);
+           const first=this.p.length/3, rad=p[3]===undefined?r:p[3];
+           for (let i=0;i<n;i++) {
+-            const x=rad*cos(TAU*i/n),y=rad*sin(TAU*i/n);
+-            this.v(p[0]+u.x*x+v.x*y, p[1]+u.y*x+v.y*y, p[2]+u.z*x+v.z*y, c);
++            const a=TAU*i/n,t=j/Math.max(1,points.length-1);
++            // Broad coherent longitudinal locks plus smaller connected channels.
++            // Transport follows the sculpted strand direction, not world-space noise.
++            const phase=a+.42*sin(t*PI)+.21*t;
++            const lock=cos(5*phase+.43*sin(3*phase)),rib=cos(9*phase-.37*sin(2*phase));
++            const fade=clamp(rad/.012,0,1)*(.65+.35*sin(PI*t));
++            const dr=hairFlow?fade*Math.min(.00115,rad*.065)*(.72*lock+.28*rib):0;
++            const x=(rad+dr)*cos(a),y=(rad+dr)*sin(a);
++            const tone=hairFlow?1+fade*(.075*lock+.025*rib):1;
++            this.v(p[0]+u.x*x+v.x*y, p[1]+u.y*x+v.y*y, p[2]+u.z*x+v.z*y, c,tone);
+           }
+           if (j) this.link(prev,first,n); else if (closedEnds) this.end(first,n,true);
+           prev=first;
+@@ -160,7 +168,7 @@
+           sampled.push([q.x,q.y,q.z,mix(points[j][3]??r,points[j+1][3]??r,f)]);
+         }
+         // Slightly rounded cross-section, no flyaway additions or new silhouettes.
+-        return this.tube(sampled,r,c,Math.max(12,n),closedEnds);
++        return this.tube(sampled,r,c,Math.max(24,n),closedEnds,true);
+       }
+       geometry() {
+         const geo=new T.BufferGeometry();
+@@ -378,12 +386,21 @@
+         const r=width*nape*(1+.021*sin(a*5+2*t));
+         return [(bob?.004:0)*t+.004*sin(t*PI)+(.090+volume)*r*shape(sin(a),.91),y,-.008+(.108+volume)*r*shape(cos(a),.91)];
+       };
+-      const n=o.player?40:28, rings=o.player?12:8;
++      const n=o.player?88:28, rings=o.player?18:8;
+       for (let j=0;j<=rings;j++) {
+-        const a0=b.p.length/3;
++        const a0=b.p.length/3,t=j/rings;
+         for (let i=0;i<n;i++) {
+-          const a=i*TAU/n, p=ringPoint(a,j/rings);
+-          b.v(p[0],p[1],p[2],hair,(.92+.11*j/rings)*(1+.031*cos(i*4)));
++          const a=i*TAU/n, p=ringPoint(a,t);
++          // Taper flow near the crown. Individual channels deliberately vary in width
++          // and turn with the original side part instead of making a regular comb.
++          const flow=a+(waves?.27:.43)*sin(t*PI)+.09*t*sin(a*2+.3);
++          const broad=cos(17*flow+.91*sin(3*flow)+.47*sin(7*flow));
++          const fine=cos(33*flow+.61*sin(5*flow)+.4*sin(11*flow));
++          const fade=(o.player?1:0)*Math.pow(Math.max(0,cos(t*PI*.5)),.63);
++          const relief=fade*(.00135*broad+.00045*fine);
++          p[0]+=relief*sin(a);p[2]+=relief*cos(a);
++          const tone=1+fade*(.095*broad+.035*fine);
++          b.v(p[0],p[1],p[2],hair,(.92+.11*t)*(o.player?tone:1+.031*cos(i*4)));
+         }
+         if (j) b.link(a0-n,a0,n);
+         if (j===rings) b.end(a0,n,false);
+@@ -494,7 +511,28 @@
+         [.274,w-.017,d,0,.003],[.372,w-.010,d,0,.003],[y-.062,w+.003,d-.006,0,0],
+         [y-.015,w,.094,0,-.005],[y+.016,w-.028,.077,0,-.005],[y+.041,.065,.056,0,0]];
+       b.loft([[y,.054,.050,0,.005,.78],[y+.035,.047,.045,0,.006],[neckY+.026,.041,.042,0,.006],[neckY+.056,.044,.046,0,.006]],skin,14);
+-      b.loft(rows,coat,o.player?36:24,.8);
++      if(o.player){
++        // Real shell relief: shallower than the sewn piping, strongest around the
++        // compressed waist, disappearing at the hem/shoulder and front/back bibs.
++        // Nonnegative relief avoids newly crossing the repaired inner waistband.
++        const dense=[];
++        for(let k=0;k<rows.length-1;k++){
++          const a=rows[k],z=rows[k+1],steps=Math.max(1,Math.ceil((z[0]-a[0])/.031));
++          for(let j=0;j<steps;j++){const t=j/steps;dense.push(Array.from({length:6},(_,i)=>mix(a[i]??(i===5?1:0),z[i]??(i===5?1:0),t)));}
++        }dense.push(rows[rows.length-1]);
++        const n=36;let last=0;
++        for(let k=0;k<dense.length;k++){
++          const [h,w,depth,x=0,z=0,l=1]=dense[k],a0=b.p.length/3;
++          const hBand=Math.exp(-Math.pow((h-.142)/.092,2))*sin(PI*clamp((h-hem)/.095,0,1)*.5);
++          for(let j=0;j<n;j++){
++            const a=j*TAU/n,side=Math.pow(Math.abs(sin(a)),1.7);
++            const f=.5+.5*cos(7*a-45*h+.8*sin(3*a+9*h));
++            const r=hBand*side*.0018*f;
++            b.v(x+w*shape(sin(a),.8)+r*sin(a),h,z+depth*shape(cos(a),.8)+r*cos(a),coat,l*(1-hBand*side*.035*(1-f)));
++          }
++          if(k)b.link(last,a0,n);else b.end(a0,n,true);last=a0;
++        }b.end(last,n,false);
++      }else b.loft(rows,coat,24,.8);
+       // Sample the same superellipse as the tailoring, including the deeper chest on Ji.
+       function seam(x,h,side=1,lift=.002) {
+         let i=1;
+@@ -1448,16 +1486,16 @@
+     const m=o.material;if(!o.isMesh||!m?.isMeshStandardMaterial||calibrated.has(m))return;
+     calibrated.add(m);
+     const n=o.name.split('/').at(-1);
+-    if(m.userData.ep07Hair){m.roughness=.69;m.envMapIntensity=.56;}
++    if(m.userData.ep07Hair){m.roughness=.77;m.envMapIntensity=.53;m.bumpScale=.00012;}
+     else if(m.bumpMap){
+      // Keep measured textile bump, source vertex colors, and all original geometry.
+      // High-chroma cloth dies look toy-like under daylight. Compress *only* highly
+      // saturated fabric dyes by a small linear-light luma-preserving blend. The
+      // neutral trim and identity number contrasts are not tinted or darkened.
+-     m.envMapIntensity=.77; m.roughness=.92;
++     m.envMapIntensity=.67; m.roughness=.88;
+      // Original 32 mm UV tile with 8 threads: tighten to ~1.25 mm spacing,
+      // reduce relief from 0.55 to 0.18 mm (now a fine rugged woven fabric).
+-     m.bumpMap.repeat.set(3.2,3.2);m.bumpScale=.00018;
++     m.bumpMap.repeat.set(3.2,3.2);m.bumpScale=.00029;
+      const previous=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m);
+      m.onBeforeCompile=function(shader,renderer){
+       previous.call(this,shader,renderer);

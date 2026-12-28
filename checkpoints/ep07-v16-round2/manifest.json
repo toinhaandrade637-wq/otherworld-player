@@ -1,0 +1,26 @@
+{
+  "baseCheckpoint": "3a9da02e0d1addd8aaec9357cd12074003940d89",
+  "baseRawSHA256": "60cb9583f17d7df9f4bf10254d1b425064d58d6ea1d26300e0779a7784caa58d",
+  "sunCandidateRawSHA256": "b947c2e54d5071228ea45dbf02cfc3a2efa675c4ee0049669651de6a5354da1b",
+  "files": [
+    {
+      "target": "islands.js",
+      "patch": "islands.js.patch",
+      "sha256": "edd4c07f509045aaf39ed9cc11a7581ec8e7426a067131c8374552dd47b26158",
+      "patchSHA256": "04a4f99db80458cbe55067e3094c2b612c9a17c722fe4d5784e77a578ecd4848"
+    },
+    {
+      "target": "characters.js",
+      "patch": "characters.js.patch",
+      "sha256": "b515df2a1f1d82c5275875a1d45a395e5ff8cf9319bd93bc78decf01327ae230",
+      "patchSHA256": "cb4238416ee3d543b60dee3cbccd59a4fb7ee8f7982db29728f4e338b933080c"
+    },
+    {
+      "target": "ep07-lighting-v10.js",
+      "patch": "ep07-lighting-v10.js.patch",
+      "sha256": "085075c8d203f9bcbd5a5f6d644ac8022fd0eaf693b99d5073237e8ba98911c0",
+      "patchSHA256": "74b19ca802ff82db361bcb8279e4596e4aca16b92c04babb44038783e1956d0b"
+    }
+  ],
+  "note": "Visual-only delta after V16 first gallery 18 native frames zero JS/HTTP (actual gallery first-source). New sun/terrain/character-second raw not yet rendered. Additional camera/bore/parallel are isolated candidates not automatically integrated. Actual concurrent six actors crossing from cruise time1642s to1661.784s at normal speed, moving ship, no overlap, 6 keys provided from replay fixture not full campaign. Camera slope work still in progress, do not treat camera patches as final."
+}

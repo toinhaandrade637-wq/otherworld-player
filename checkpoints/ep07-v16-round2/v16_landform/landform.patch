@@ -1,0 +1,81 @@
+--- a/islands.js
++++ b/islands.js
+@@ -362,8 +362,33 @@
+      const strain=mass+.23*X-.12*Z+1.7*(noise2(X*.067+19,Z*.056)-.5),unit=strain/7.4,fr=unit-Math.floor(unit);
+      const beds=(smooth(.09,.23,fr)-smooth(.38,.51,fr))*.58+(smooth(.62,.75,fr)-smooth(.88,.96,fr))*.52;
+      const macro=macroBed(X,Z,mass,B?37:17,1.70,B?-.31:.24);
+-     const broad=B?Math.max(foldedMassField(X,Z,11,102,.51,31,24,43,7),foldedMassField(X,Z,-25,100,-.44,20,27,31,19)):Math.max(foldedMassField(X,Z,-10,105,.47,41,26,45,11),foldedMassField(X,Z,24,101,-.40,25,22,28,23));
+-     const geology=foldedErosion(X,Z,apron+broad,B?19:11,B?-.49:.42);
++     // V16 field geology: one connected, fault-rotated headland. A sharp crown
++     // is structured by an explicit longitudinal divide, not a rounded
++     // Gaussian dome. Back slope, talus foot and short cliff face are distinct.
++     // A and B have independent crest/fault patterns, retaining the exact
++     // shoreline, all homes and the entire existing rear trail.
++     const crest=B?[[-48,95,4,16,17],[-37,101,17,19,17],[-28,105,32,22,15],[-19,104,31,22,17],[-10,105,23,20,17],[0,108,29,21,15],[11,113,41,23,14],[20,112,38,24,16],[30,105,28,22,15],[41,96,9,14,15],[52,90,0,10,12]]:
++                  [[-51,89,0,14,13],[-39,98,12,18,14],[-27,103,25,21,15],[-18,112,42,24,16],[-9,113,47,24,14],[-1,111,44,23,14],[8,108,35,19,15],[16,111,32,22,15],[24,104,23,20,17],[36,100,11,18,16],[49,91,0,12,13]];
++     function ridgeFace(x,z){
++      if(x<crest[0][0]||x>crest[crest.length-1][0])return 0;
++      let j=0;while(j<crest.length-2&&x>crest[j+1][0])j++;
++      const a=crest[j],b=crest[j+1],f=(x-a[0])/(b[0]-a[0]);
++      // Nearly linear interpolation retains a structural angular skyline.
++      // Lower talus slope broadens into the actual strandflat.
++      const C=mix(a[1],b[1],f)+.55*(noise2(x*.13+71,z*.1)-.5);
++      const H=mix(a[2],b[2],mix(f,smooth(0,1,f),.20));
++      const F=mix(a[3],b[3],f),R=mix(a[4],b[4],f);
++      const dist=z-C,q=Math.abs(dist)/(dist<0?F:R);
++      if(q>1.60)return 0;
++      const k=(B?.30:.19)+.06*noise2(x*.16+3,C*.1);
++      let rel=q<k?mix(1,.87,q/k):q<.68?mix(.87,.30,(q-k)/(.68-k)):q<1.10?mix(.30,.11,(q-.68)/.42):mix(.11,0,smooth(1.10,1.60,q));
++      // Directly carved short, downslope fracture corridor, not a row of pillars.
++      const g=x-(B?-5:10)-.39*(z-97)-1.6*Math.sin(z*.09);
++      const chute=(1-smooth(1.1,5.8,Math.abs(g)))*smooth(80,91,z)*(1-smooth(115,124,z));
++      return Math.max(0,H*rel-4.1*chute*smooth(9,23,H*rel));
++     }
++     const angularMass=apron*.56+ridgeFace(X,Z)*(B?.98:.88);
++     const geology=foldedErosion(X,Z,angularMass,B?19:11,B?-.49:.42);
+      let fractured=Math.max(0,mass-(2.5*joint+1.4*fault)*smooth(8,23,mass)+beds*smooth(7,19,mass)+macro.relief*smooth(5.5,15,mass)*smooth(72,86,z));
+      // Preserve all original shoulder/road datum. The old pillar-like macro
+      // relief fades out behind the rear village path.
+@@ -431,21 +456,28 @@
+       const side=faultRidge(xx,zz,[[-35,zc-10,0,15,22],[-18,zc-6,14,16,20],[0,zc-4,18,19,25],[20,zc-9,16,17,24],[39,zc-13,0,17,23]],17);
+       target=foldedErosion(xx,zz,skirt+Math.max(main,side),53,-.54);
+     }else if(s===3&&!B){
+-      // A: two recognizable unequal rock stacks, each a longitudinal fractured spine
+-      // with a weathered asymmetrical cliff flank. Lower saddle stays connected.
+       const skirt=4.8*field(0,zc-2,57,38);
+-      const west=Math.max(spine(-31,zc-14,-23,zc+3,20,16,9,28.3,.80),spine(-23,zc+3,-17,zc+17,16,12,28.3,19.5,1.18),spine(-23,zc+1,-7,zc+13,10.5,9.2,25.7,11.8,1.27),spine(-33,zc-9,-27,zc+8,8.5,6.1,6.3,19.6,.75));
+-      const east=Math.max(spine(12,zc-15,22,zc+4,18,12.5,8,19.6,1.22),spine(22,zc+4,32,zc+15,12.5,9.4,19.6,13.3,.77),spine(20,zc+1,36,zc+4,10.2,7.4,18,8.3,1.17));
+-      const saddle=spine(-20,zc+1,20,zc+5,13,12,6.5,7.8,.92);
+-      // AGY 03A: twin cliffs are eroded stacks of unequal ridge/fissure strata,
+-      // not round hills. Several continuous subsidiary fins rise off their
+-      // same parent bed; the valley keeps its connected lower saddle.
+-      const fractureWest=spine(-35,zc-12,-20,zc+4,5.2,7.6,8.4,27.6,.76),fractureEast=spine(11,zc-11,21,zc+2,5.6,8.1,5.5,20.7,1.27);
+-      const butt=6.6*field(-10,zc-18,34,20);
+-      const mass=skirt+Math.max(west*1.18,east*1.22,saddle,fractureWest,fractureEast);
+-      const jointCut=smooth(.54,.80,noise2(xx*.17+zz*.037+59,zz*.058+19))*smooth(8,23,mass);
+-      const broadA=Math.max(foldedMassField(xx,zz,-25,zc+2,.58,25,19,32,17),foldedMassField(xx,zz,22,zc+6,-.39,21,20,25,31),foldedMassField(xx,zz,-3,zc+9,.19,28,13,13,9));
+-      target=foldedErosion(xx,zz,skirt+broadA+butt*.65,17,.53);
++      // V16 one connected eroded fault block. Unequal cliff spurs flank
++      // the oblique shoulder rather than two separate rounded rock domes.
++      // The central saddle retains a real high saddle (~18m), but is not
++      // a pointed cone at either end. Broad tilted talus ties the rock face
++      // into the lower occupied foreland; all docking and net work remain.
++      const chain=[[-58,zc-7,0,17,18],[-46,zc-3,8,22,20],[-35,zc+2,20,23,19],[-26,zc+5,36,23,17],[-19,zc+8,38,22,15],[-10,zc+12,34,22,16],[0,zc+10,26,25,19],[9,zc+10,26,24,19],[19,zc+14,27.5,24,18],[28,zc+9,26.5,24,18],[39,zc+3,15,21,17],[53,zc-1,0,16,18]];
++      let crestMass=0;
++      if(xx>=chain[0][0]&&xx<=chain[chain.length-1][0]){
++       let j=0;while(j<chain.length-2&&xx>chain[j+1][0])j++;
++       const a=chain[j],b=chain[j+1],f=(xx-a[0])/(b[0]-a[0]);
++       const C=mix(a[1],b[1],f)+.5*(noise2(xx*.12+14,zz*.11)-.5);
++       const H=mix(a[2],b[2],mix(f,smooth(0,1,f),.25));
++       const d=zz-C,q=Math.abs(d)/mix(d<0?a[3]:a[4],d<0?b[3]:b[4],f);
++       const lip=.25+.06*noise2(xx*.17+9,C*.12);
++       let rel=q<lip?mix(1,.89,q/lip):q<.61?mix(.89,.36,(q-lip)/(.61-lip)):q<1.0?mix(.36,.13,(q-.61)/.39):.13*(1-smooth(1.0,1.49,q));
++       const ravine=(1-smooth(.9,5.0,Math.abs(xx-3-.32*(zz-zc)-1.25*Math.sin(zz*.075))))*smooth(80,91,zz)*(1-smooth(114,130,zz));
++       crestMass=Math.max(0,H*rel-3.0*ravine*smooth(7,18,H*rel));
++      }
++      const faceMass=skirt*.58+crestMass*.82;
++      target=foldedErosion(xx,zz,faceMass,17,.53);
++
+     }else if(s===3&&B){
+       // AGY 3B is a broad layered headland, NOT a second pointed island.
+       // Four displaced erosion benches with nonparallel scarp lips, broken

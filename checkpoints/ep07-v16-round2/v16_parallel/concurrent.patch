@@ -1,0 +1,36 @@
+--- a/walk.js
++++ b/walk.js
+@@ -24,7 +24,9 @@
+  _makeGrid(){let grid=new Map();for(let o of this.obstacles){if(!this.active(o))continue;let r=this.rect(o);if(!r)continue;let key=o.layer+'|'+o.frame,g=grid.get(key);if(!g){g={frame:o.frame,layer:o.layer,cells:new Map()};grid.set(key,g);}let ix0=Math.floor(r.x0),ix1=Math.floor(r.x1),iz0=Math.floor(r.z0),iz1=Math.floor(r.z1);if((ix1-ix0+1)*(iz1-iz0+1)>1000){(g.global??=[]).push({o,r});continue;}for(let x=ix0;x<=ix1;x++)for(let z=iz0;z<=iz1;z++){let k=x+'|'+z,a=g.cells.get(k);if(!a){a=[];g.cells.set(k,a);}a.push({o,r});}}return this.grid=grid;}
+  obstructed(world,layer,radius=this.radius,height=this.height,ignore=null){let sign=layers[layer],grid=this.grid||this._makeGrid();for(let g of grid.values()){if(g.layer!==layer)continue;let f=this.frames.get(g.frame);if(!f)continue;let p=worldToLocal(f,world),low=Math.min(p.y,p.y+sign*height),high=Math.max(p.y,p.y+sign*height);let seen=new Set();const query=(list)=>{for(let {o,r} of list||[]){if(seen.has(o)||o.id===ignore)continue;seen.add(o);let lo=r.y0??-Infinity,hi=r.y1??Infinity;if(high<=lo+EPS||low>=hi-EPS)continue;let dx=p.x-clamp(p.x,r.x0,r.x1),dz=p.z-clamp(p.z,r.z0,r.z1);if(dx*dx+dz*dz<radius*radius-EPS)return o.id;}return null;};let hit=query(g.global);if(hit)return hit;for(let x=Math.floor(p.x-radius);x<=Math.floor(p.x+radius);x++)for(let z=Math.floor(p.z-radius);z<=Math.floor(p.z+radius);z++){hit=query(g.cells.get(x+'|'+z));if(hit)return hit;}}return null;}
+  
+- move(id,dx,dz,dt){let a=this.actors.get(id);if(!a)return false;let length=Math.hypot(dx,dz);if(!Number.isFinite(length)||!Number.isFinite(dt)||length<=EPS||dt<=0)return false;let scale=Math.min(1,1/length)*this.speed*clamp(dt,0,.25);dx*=scale;dz*=scale;let n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.035));let moved=false;for(let i=0;i<n;i++){let w=this.world(a);for(let d of [[dx/n,dz/n],[dx/n,0],[0,dz/n]]){if(Math.hypot(...d)<EPS)continue;let q=vec(w.x+d[0],w.y,w.z+d[1]),hit=this.support(q,a.layer,a.frame);if(!hit)continue;let p=localToWorld(this.frames.get(hit.s.frame),hit.p);if(this.obstructed(p,a.layer,a.radius,a.height))continue;if(a.frame!==hit.s.frame){a.yaw+=framePose(this.frames.get(a.frame)).yaw-framePose(this.frames.get(hit.s.frame)).yaw;}a.frame=hit.s.frame;a.foot=hit.p;moved=true;break;}}if(moved&&a.hold&&!this.inReach(id,a.hold))a.hold=null;return moved;}
++ move(id,dx,dz,dt,opts={}){let a=this.actors.get(id);if(!a)return false;let length=Math.hypot(dx,dz);if(!Number.isFinite(length)||!Number.isFinite(dt)||length<=EPS||dt<=0)return false;let scale=Math.min(1,1/length)*this.speed*clamp(dt,0,.25);dx*=scale;dz*=scale;let n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.035));let moved=false;for(let i=0;i<n;i++){let w=this.world(a);for(let d of [[dx/n,dz/n],[dx/n,0],[0,dz/n]]){if(Math.hypot(...d)<EPS)continue;let q=vec(w.x+d[0],w.y,w.z+d[1]),hit=this.support(q,a.layer,a.frame);if(!hit)continue;let p=localToWorld(this.frames.get(hit.s.frame),hit.p);if(this.obstructed(p,a.layer,a.radius,a.height))continue;
++ if(opts.peerCollision&&[...this.actors.values()].some(b=>{if(b===a||b.exited||b.layer!==a.layer)return false;let w=this.world(b);return Math.abs(w.y-p.y)<Math.max(a.height,b.height)&&Math.hypot(w.x-p.x,w.z-p.z)<a.radius+b.radius+.015;}))continue;
++ if(a.frame!==hit.s.frame){a.yaw+=framePose(this.frames.get(a.frame)).yaw-framePose(this.frames.get(hit.s.frame)).yaw;}a.frame=hit.s.frame;a.foot=hit.p;moved=true;break;}}if(moved&&a.hold&&!this.inReach(id,a.hold))a.hold=null;return moved;}
+  inReach(id,aid){let a=this.actors.get(id),b=this.anchors.get(aid);if(!a||!b||a.layer!==b.layer||!this.active(b))return false;let p=this.world(a),q=localToWorld(this.frames.get(b.frame),this.pos(b)),height=layers[a.layer]*(q.y-p.y);if(height<.30||height>1.90)return false;if(Math.hypot(p.x-q.x,p.z-q.z)>(b.radius??.78)+EPS)return false; // Ray between chest/hand and anchor must stay on its own side of glazing.
+   let start=vec(p.x,p.y+layers[a.layer]*Math.min(1.24,height),p.z),dist=Math.hypot(start.x-q.x,start.y-q.y,start.z-q.z),n=Math.max(2,Math.ceil(dist/.045));for(let i=0;i<n;i++){let v=i/n,point=vec(start.x+(q.x-start.x)*v,start.y+(q.y-start.y)*v,start.z+(q.z-start.z)*v);if(this.obstructed(point,a.layer,.025,.025,b.ignoreObstacle))return false;}return true;}
+  setHold(id,anchor,on){let a=this.actors.get(id);if(!a)return false;if(!on){a.hold=null;return true;}if(!this.inReach(id,anchor))return false;a.hold=anchor;return true;}
+@@ -187,6 +189,22 @@
+   if(!lane||!nav.support(nav.world(a),'upper','ship')||nav.obstructed(nav.world(a),'upper',a.radius,a.height))return false;
+   let f=nav.frames.get('ship'),to=v=>{let w=localToWorld(f,v);return [w.x,w.y,w.z];},anchor=to(lane.at),ahead=to(vec(lane.at.x+1,lane.at.y,lane.at.z)),normal=ahead.map((v,i)=>v-anchor[i]);let r=api.game.cross({id:a.id,position:to(p),previousPosition:to(prev),boardingAnchor:anchor,crossingNormal:normal,side:'original',present:true,lane:lane.i});if(!r.ok){notify(r);return false;}a.exited=true;nav.clearHolds();shipObj.animation?.setTerminalState?.(get());notify(r);api.onRoles?.(controller.getRoles());api.onTerminalCross?.(a,r);return true;
+  }
++ // Independent simultaneous control input from a test/multiplayer driver.
++ // Does not choose a destination or score automatically. Each input is
++ // camera-independent, ship-local and limited to normal NavWorld speed.
++ controller.stepTerminalConcurrent=(dt,inputs)=>{
++  let s=get();if(!persistent()||!terminal||!controller.active||s.complete||s.failed||!s.solved?.every(Boolean)||!(dt>0&&dt<=1/60+.000001))return false;
++  if(!s.docked&&!s.gateOpen)return false;
++  nav.refreshGeometry();const byId=new Map(Object.entries(inputs||{}));const list=[...roster.values()].filter(a=>a.original&&!a.exited&&a.frame==='ship'&&a.layer==='upper');
++  for(const actor of list.sort((a,b)=>b.foot.x-a.foot.x||a.id.localeCompare(b.id))){
++   const v=byId.get(actor.id);if(!Array.isArray(v)||v.length!==2||!v.every(Number.isFinite))continue;
++   const h=Math.hypot(v[0],v[1]);if(h<=EPS)continue;
++   const frame=nav.frames.get(actor.frame),c=Math.cos(framePose(frame).yaw),d=Math.sin(framePose(frame).yaw);
++   const dx=(v[0]*c+v[1]*d)/Math.max(1,h),dz=(-v[0]*d+v[1]*c)/Math.max(1,h),prev={...actor.foot};
++   nav.move(actor.id,dx,dz,dt,{peerCollision:true});actor.yaw=Math.atan2(v[0],v[1]);detectTerminal(actor,prev);
++  }
++  return true;
++ };
+  controller.update=(dt)=>{if(!controller.active)return;if(terminal){let a=controller.actor;if(!a||a.exited)return;let prev={...a.foot};origUpdate(dt);detectTerminal(a,prev);return;}let s=get(),token=s.station+'|'+s.visit;if(token!==scenarioToken){origExit();notify('下一班靠泊：本单站验证结束，重新进入该班。');return;}origUpdate(dt);};
+  
+  controller.resetPersistentRoster=()=>{if(controller.active)return false;roster=null;scenarioToken='';return true;};
