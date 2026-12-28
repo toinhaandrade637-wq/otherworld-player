@@ -1,0 +1,71 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+FOLD_OBB 1 0 0 0 0 broad 0
+FOLD_OBB 2 0 0 0 0 broad 0
+FOLD_OBB 3 0 0 0 0 broad 0
+FOLD_OBB 4 0 0 0 0 broad 27
+FOLD_OBB 5 0 0 0 0 broad 0
+FOLD_OBB 6 0 0 0 0 broad 0
+{
+  "results": [
+    {
+      "station": 1,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 2,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 3,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 4,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 27,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 5,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 6,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    }
+  ]
+}

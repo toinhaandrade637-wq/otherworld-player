@@ -1,0 +1,19 @@
+--- a/ship.js
++++ b/ship.js
+@@ -503,8 +503,14 @@
+   const drainage=named(id+'.roof_real_drainage',roof);
+   for(let side of [-1,1]){
+    let z=side*(Z+.112);
+-   rod([x0-.085,H+.124,z],[pilot0+.06,H+.124,z],.026,M.frame,drainage);
+-   rod([x0-.085,H+.098,z],[pilot0+.06,H+.098,z],.016,M.paint,drainage);
++   // Folded 3mm steel open U-channel; three walls, deliberately NO top
++   // face. Existing roof edge feeds it and the pipe outlet meets its end.
++   let cross=[[-.026,.148],[-.026,.104],[-.023,.101],[.023,.101],[.026,.104],[.026,.148],[.023,.148],[.023,.106],[.021,.104],[-.021,.104],[-.023,.106],[-.023,.148]],verts=[],tex=[],tri=[];
++   for(let X of [x0-.085,pilot0+.06])for(let [q,y] of cross){verts.push(X,H+y,z+side*q);tex.push(X,q);}
++   for(let j=0;j<cross.length;j++){let a=j,b=(j+1)%cross.length,c=a+cross.length,d=b+cross.length;tri.push(a,b,c,b,d,c);}
++   const gm=M.frame.clone();gm.side=T.DoubleSide;gm.name='EP07 folded steel gutter open channel';
++   mesh(geo(verts,tex,tri),gm,null,drainage,'roof.eave_open_gutter');
++
+    // pipe discharge above weather deck, not a blind hose disappearing into
+    // room. Actual tuck around aft outer corner; no doorway overlap.
+    tube([[x0-.095,H+.126,z],[x0-.13,H+.09,z],[x0-.148,H-.01,side*(Z-.04)],[x0-.148,.25,side*(Z-.04)],[x0-.19,.18,side*(Z-.04)],[x0-.23,.18,side*(Z-.04)]],.022,M.frame,drainage,false,30);

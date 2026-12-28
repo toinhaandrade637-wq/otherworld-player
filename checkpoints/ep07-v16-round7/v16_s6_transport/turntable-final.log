@@ -1,0 +1,20 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+actual native same Ji hand red/stamp and actual same bucket rub {
+  owner: 5,
+  progress: 0,
+  pigment: true,
+  entity: '54762e0b-c5ba-4f09-a51a-70309e3982f6',
+  trace: [
+    {
+      kind: 'paint_contact',
+      station: 5,
+      entity: '54762e0b-c5ba-4f09-a51a-70309e3982f6',
+      distance: 0.001260137267515001,
+      point: [Array]
+    }
+  ],
+  nonScoring: true,
+  interIslandRouteModeled: false
+}
+PASS actual wheel-supported 90deg rail switch original UUID with contact paint, unchanged center during rotation; wheel samples 664 max gap 0.0004999992698430586 clock 748.8375 new exit world [ -368.44679869090567, -2.4499999999999993, -222.28288018286366 ]
+rotating rail actual steel triangle intersections (candidate requires gaps) {}

@@ -1,0 +1,190 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "triangles": 216394,
+  "paths": 54,
+  "samplePerPath": 61,
+  "bodySphereSamples": 7,
+  "clearPaths": 0,
+  "best": [
+    {
+      "x0": -12,
+      "zc": 2.25,
+      "sign": -1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -11.813333333333333,
+          1.2095730613575406,
+          1.8653633719871452
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -12,
+      "zc": 2.25,
+      "sign": 1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -11.813333333333333,
+          1.2095730613575406,
+          2.6346366280128546
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -9,
+      "zc": 2.25,
+      "sign": -1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -8.813333333333333,
+          1.2095730613575406,
+          1.8653633719871452
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -9,
+      "zc": 2.25,
+      "sign": 1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -8.813333333333333,
+          1.2095730613575406,
+          2.6346366280128546
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -6,
+      "zc": 2.25,
+      "sign": -1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -5.8133333333333335,
+          1.2095730613575406,
+          1.8653633719871452
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -6,
+      "zc": 2.25,
+      "sign": 1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -5.8133333333333335,
+          1.2095730613575406,
+          2.6346366280128546
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -3,
+      "zc": 1.6,
+      "sign": 1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -2.8133333333333335,
+          1.2095730613575406,
+          1.984636628012855
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -3,
+      "zc": 2.25,
+      "sign": -1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -2.8133333333333335,
+          1.2095730613575406,
+          1.8653633719871452
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": -3,
+      "zc": 2.25,
+      "sign": 1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          -2.8133333333333335,
+          1.2095730613575406,
+          2.6346366280128546
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": 0,
+      "zc": 2.25,
+      "sign": -1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          0.18666666666666665,
+          1.2095730613575406,
+          1.8653633719871452
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": 0,
+      "zc": 2.25,
+      "sign": 1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          0.18666666666666665,
+          1.2095730613575406,
+          2.6346366280128546
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    },
+    {
+      "x0": 3,
+      "zc": 2.25,
+      "sign": -1,
+      "blocked": 34,
+      "first": {
+        "u": 0.06666666666666667,
+        "foot": [
+          3.1866666666666665,
+          1.2095730613575406,
+          1.8653633719871452
+        ],
+        "responsible": "ship.v6.physical_hull_center"
+      }
+    }
+  ]
+}
