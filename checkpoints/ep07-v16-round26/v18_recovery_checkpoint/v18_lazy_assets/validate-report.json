@@ -1,0 +1,43 @@
+{
+  "sourceDataAllKeysExact": 3,
+  "hdrSourceExact": true,
+  "actualDrape": [
+    {
+      "face": "A",
+      "drapeMeshes": 3,
+      "geometryIdentical": true,
+      "anchorsIdentical": true
+    },
+    {
+      "face": "B",
+      "drapeMeshes": 3,
+      "geometryIdentical": true,
+      "anchorsIdentical": true
+    }
+  ],
+  "originalShaderAndMaterialIdentity": true,
+  "mockTexture": {
+    "initialRequests": 0,
+    "decodeFailureRequests": 6,
+    "disposedOnFailure": 5,
+    "afterRetryActualKeys": 2,
+    "afterFutureKey": 3,
+    "decodeAttempts": 15,
+    "unchangedMaterial": true,
+    "sameSourceURI": true
+  },
+  "mockScriptLoader": {
+    "scripts": 6,
+    "retry": 1,
+    "duplicateRequestSuppressed": true
+  },
+  "mockHDRHandler": {
+    "actualHandlerExtracted": true,
+    "loads": 2,
+    "apply": 2,
+    "restore": 2,
+    "refresh": 4,
+    "formalCancellation": true
+  },
+  "limits": "CPU actual meshes, mocked asynchronous Image/DOM/PMREM (not real decode or WebGL). No hardware speed claim."
+}

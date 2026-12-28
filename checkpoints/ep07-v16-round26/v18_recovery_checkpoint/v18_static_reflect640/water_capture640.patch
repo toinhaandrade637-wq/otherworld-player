@@ -1,0 +1,7 @@
+--- a/water.js
++++ b/water.js
+@@ -172,3 +172,3 @@
+  const nearFloor=nearRT?(opts.nearReflectionFloor??.91):0;
+- const req=Math.max((opts.reflectionScale||1.0)*dw,cssW*nearFloor),maxW=softGL&&!captureMode?Math.min(384,opts.maxReflection||1280):(opts.maxReflection||1280);
++ const req=Math.max((opts.reflectionScale||1.0)*dw,cssW*nearFloor),maxW=softGL?Math.min(captureMode?640:384,opts.maxReflection||1280):(opts.maxReflection||1280);
+  let w=Math.max(192,Math.round(Math.min(req,maxW))),h=Math.max(108,Math.round(w*dh/dw));

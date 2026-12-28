@@ -1,0 +1,7 @@
+--- a/ep07-lighting-v10.js
++++ b/ep07-lighting-v10.js
+@@ -12,3 +12,3 @@
+  // 188°→228°. The daylight key follows this broad real bright region.
+- day:{label:'日光',photo:true,photoLevel:.43,photoContrast:.56,photoAzimuth:228,key:1.96,keyColor:0xf1f0e8,dir:[-.54,.835,.106],hemi:.52,oppositeKey:.10,oppositeHemi:.18,hemiSky:0xc4d2da,hemiGround:0x727971,exposure:1.07,fog:.00096,water:0x1b3942,horizon:[.235,.321,.367],zenith:[.10,.21,.34],cloudShade:[.35,.46,.58],cloudWhite:[.82,.90,.98],cloudCover:[.45,.68],cloudScale:1.03,cloudGain:.68,glow:[.48,.42,.27],glowPower:16,disk:13,skyEnv:.94,practicalOutside:.48,practicalInside:.91,lamp:0,seed:17},
++ day:{label:'日光',photo:true,photoLevel:.43,photoContrast:.56,photoAzimuth:228,key:1.96,keyColor:0xf1f0e8,dir:[-.54,.835,.106],hemi:.66,oppositeKey:.10,oppositeHemi:.18,hemiSky:0xc4d2da,hemiGround:0x81857b,exposure:1.07,fog:.00096,water:0x1b3942,horizon:[.235,.321,.367],zenith:[.10,.21,.34],cloudShade:[.35,.46,.58],cloudWhite:[.82,.90,.98],cloudCover:[.45,.68],cloudScale:1.03,cloudGain:.68,glow:[.48,.42,.27],glowPower:16,disk:13,skyEnv:.94,practicalOutside:.48,practicalInside:.91,lamp:0,seed:17},
+  // A separate sunny-day coastal option, NOT a color grade of overcast.
