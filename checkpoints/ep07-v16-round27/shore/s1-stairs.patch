@@ -1,0 +1,61 @@
+--- a/islands.js
++++ b/islands.js
+@@ -2536,12 +2536,55 @@
+   }
+  }
+ 
+- thresholdRamp([-4.43,.10,34],[-8.02,L1,34],3.4,'compact village west access');
+- thresholdRamp([4.43,.10,34],[8.02,R1,34.6],3.4,'compact village east access');
++ // V18 candidate: the two raised village benches are a real level-to-level
++ // access, not a 21–26% slanted timber slab across the shore approach.
++ // Keep original central deck, bench datums, endpoints, homes and door marks.
++ // Standardized orthogonal short timber flights with full horizontal landings.
++ function villageSideStair(sign,target,N,endZ){
++  const z=34,W=3.4,x0=4.50,x1=8.00,span=x1-x0,start=.65,tread=.32,run=N*tread,rise=(target-.10)/N,end=start+run,deck=coastalFinish('deck'),wood=coastalFinish('pile'),trim=coastalFinish('trim'),X=u=>sign*(x0+u);
++  const yy=u=>u<start?.10:u>=end?target:.10+(Math.floor((u-start)/tread)+1)*rise;
++  // Horizontal actual bearing decks meet both original timber platforms,
++  // without overlaying a fake roof/sloped collision floor. Each small stair
++  // tread is its own horizontal 70mm load-bearing timber member.
++  function slab(a,b,y){box(X((a+b)/2),y-.035,z,b-a+.002,.070,W,deck);}
++  slab(0,start,.10);slab(end,span,target);
++  for(let k=0;k<N;k++){
++   const a=start+k*tread,b=a+tread,y=.10+(k+1)*rise;
++   slab(a,b,y);box(X(a+.036),y-rise*.5-.035,z,.055,rise,W-.12,wood);
++  }
++  // Real three stringers carry all treads. No full solid wedge underneath;
++  // retain an open drained base on timber posts; landings have their own beams.
++  for(let zz of [z-W*.5+.23,z,z+W*.5-.23]){
++   beam([X(0),.10-.15,zz],[X(start),.10-.15,zz],.15,wood,.16);
++   beam([X(start+.04),.10+rise-.16,zz],[X(end-.04),target-.16,zz],.15,wood,.18);
++   beam([X(end),target-.15,zz],[X(span),target-.15,zz],.15,wood,.16);
++  }
++  for(let u of [.18,start+.09,end-.09,span-.18])for(let q of [-1,1]){
++   const zz=z+q*(W*.5-.23),x=X(u),y=yy(u),h=y-.20,low=Math.min(surface(x,zz,false,true)?.y??-.22,h-.24)-.08;
++   box(x,(low+h)/2,zz,.22,h-low,.22,wood);box(x,h+.04,zz,.30,.08,.30,wood);
++  }
++  // Continuous timber handrails parallel to stair pitch; horizontal ends
++  // identify landings. A person does not need to walk across a diagonal edge.
++  for(let q of [-1,1]){
++   const zz=z+q*(W*.5-.13);
++   for(let [u,y] of [[.02,.10],[start,.10+rise],[start+run*.5,yy(start+run*.5)],[end,target],[span-.02,target]])beam([X(u),y,zz],[X(u),y+1.03,zz],.085,trim);
++   for(let h of [.51,1.03]){
++    beam([X(.02),.10+h,zz],[X(start),.10+h,zz],.075,trim);
++    beam([X(start),.10+h,zz],[X(end),target+h,zz],.075,trim);
++    beam([X(end),target+h,zz],[X(span-.02),target+h,zz],.075,trim);
++   }
++  }
++  const path=[[sign*4.43,.10,z],[X(start*.5),.10,z],[X(start-.04),.10,z]];
++  for(let k=0;k<N;k++)path.push([X(start+(k+.5)*tread),.10+(k+1)*rise,z]);
++  path.push([X((end+span)*.5),target,z],[sign*8.02,target,z]);if(endZ!==z)path.push([sign*8.02,target,endZ]);
++  return{path,risers:N,rise,tread,clearWidth:W-.26-.085,landingY:[.10,target],axis:[X(0),X(span)],stairStart:X(start),stairEnd:X(end)};
++ }
++ const westAccess=villageSideStair(-1,L1,5,34),eastAccess=villageSideStair(1,R1,6,34.6);
++ anchors.s1VillageAccessV18={west:westAccess,east:eastAccess,sharedCenter:[0,.10,34]};
+  const upperStart=37.8,top=stairUp(0,upperStart,3.2,.10,H2,15);
+  walk([0,H2,top],[0,H2,47.55],3.2,true,true);
+  // Exposed timber decking uses purposeful stairs and a small circulation route, no massive display pads.
+- const westRoute=[[0,.10,34],[-4.43,.10,34],[-8.02,L1,34]],eastRoute=[[0,.10,34],[4.43,.10,34],[8.02,R1,34.6]],highRoute=[[0,.10,34],[0,.10,upperStart]];
++ const westRoute=[[0,.10,34],...westAccess.path],eastRoute=[[0,.10,34],...eastAccess.path],highRoute=[[0,.10,34],[0,.10,upperStart]];
+  for(let i=1;i<=15;i++)highRoute.push([0,.10+(H2-.10)*i/15,upperStart+(i-.5)*.30]);
+  highRoute.push([0,H2,top],[0,H2,47.55],[0,H2,50.5]);
+  anchors.paths[3]=[0,.10,33.5];
