@@ -1,0 +1,48 @@
+--- a/photo_planks.js
++++ b/photo_planks.js
+@@ -33,7 +33,13 @@
+  // Real 2×2 m capture. UV fixed to island coordinates across wall segmentation; no grain stretch on instanced scaled unit boxes.
+  // Along a vertical wall V=height and U=wall distance; top faces have boards along island X.
+  m.onBeforeCompile=shader=>{
+- shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
++ shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
++ varying vec3 vV16WoodP,vV16WoodN;`).replace('#include <begin_vertex>',`#include <begin_vertex>
++ vV16WoodP=position;vV16WoodN=normalize(normal);
++ #ifdef USE_INSTANCING
++ vV16WoodP=(instanceMatrix*vec4(position,1.)).xyz;
++ vV16WoodN=normalize(mat3(instanceMatrix)*(normal/vec3(dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz),dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz),dot(instanceMatrix[2].xyz,instanceMatrix[2].xyz))));
++ #endif`).replace('#include <uv_vertex>',`#include <uv_vertex>
+  #ifdef USE_INSTANCING
+  vec3 epPlankP=(instanceMatrix*vec4(position,1.)).xyz;
+  vec3 epPlankN=abs(normalize(mat3(instanceMatrix)*normal));
+@@ -49,8 +55,29 @@
+  vRoughnessMapUv=epPlankUV;
+  #endif
+  #endif`);
++ shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
++ varying vec3 vV16WoodP,vV16WoodN;
++ float v16WoodHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++ float v16WoodNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(v16WoodHash(i),v16WoodHash(i+vec2(1.,0.)),f.x),mix(v16WoodHash(i+vec2(0.,1.)),v16WoodHash(i+vec2(1.,1.)),f.x),f.y);}
++ `).replace('#include <roughnessmap_fragment>',`
++ // Existing physical boards. Their exposure differs: wet pier decking
++ // is subdued/cooler; sheltered dry facings keep wood colour, upper
++ // facings silver in sun. Use broad local-metre field, not random pixels.
++ float v16WoodTop=smoothstep(.66,.94,abs(normalize(vV16WoodN).y));
++ float v16WoodTide=(1.-smoothstep(.12,1.6,abs(vV16WoodP.y)))*(1.-smoothstep(25.,48.,vV16WoodP.z));
++ float v16WoodPatch=v16WoodNoise(vV16WoodP.xz*.19+vec2(8.6,17.2));
++ float v16WoodDamp=clamp(v16WoodTide*(.35+.45*v16WoodPatch)*(.50+.50*v16WoodTop),0.,.67);
++ float v16WoodSilver=(1.-v16WoodTop)*smoothstep(1.8,5.8,vV16WoodP.y)*smoothstep(.45,.83,v16WoodPatch);
++ float v16WoodWarm=(1.-v16WoodDamp)*(1.-v16WoodSilver)*(.5+.5*v16WoodPatch);
++ diffuseColor.rgb*=mix(vec3(1.),vec3(1.08,1.025,.91),v16WoodWarm);
++ diffuseColor.rgb*=mix(vec3(1.),vec3(.72,.79,.86),v16WoodDamp);
++ float v16WoodLum=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
++ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(v16WoodLum)*vec3(1.025,1.015,.99),v16WoodSilver*.24);
++ #include <roughnessmap_fragment>
++ roughnessFactor=clamp(roughnessFactor+.036*v16WoodSilver-.13*v16WoodDamp,.50,.99);
++ `);
+  };
+- m.customProgramCacheKey=()=> 'EP07-OldPlanks02-photo-metre-v1';m.needsUpdate=true;return m;
++ m.customProgramCacheKey=()=> 'EP07-OldPlanks02-photo-metre-v16-exposure';m.needsUpdate=true;return m;
+ }
+ window.EP07PhotoPlanks={source:{...A,images:Object.fromEntries(Object.entries(A.images).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([n])=>n!=='data'))]))},
+  async apply(root,opt={}){

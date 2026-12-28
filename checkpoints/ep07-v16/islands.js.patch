@@ -1,0 +1,207 @@
+--- a/islands.js
++++ b/islands.js
+@@ -73,6 +73,11 @@
+      pfHeight=.0014*(pfGrain-.5)+.0025*(pfMid-.5)-.0020*pore;
+      pfR=clamp(.86-.37*pfWet+.10*pore+.08*pfSalt,.41,.97);pfM=.0;
+      vec3 pfb=diffuseColor.rgb*pfShade;
++     ${kind==='slab'?`
++     // Dry aggregate has a slightly warmer intrinsic mineral tint than
++     // adjacent blue-gray structural paint. Wetness suppresses that lift.
++     pfb*=mix(vec3(1.),vec3(1.055,1.015,.94),(1.-pfWet)*.65);
++     `:''}
+      pfb=mix(pfb,vec3(.28,.29,.255),min(.43,pfSalt*.55));pfb=mix(pfb,vec3(.105,.063,.039),pfOx*.52);
+      diffuseColor.rgb=pfb;
+      `}
+@@ -111,8 +116,15 @@
+      pfSalt=pfBase*(1.-pfWet*.45)*pfRun*.30;
+      pfHeight=.0011*(pfGrain-.5)+.0022*pfOx*(pfMid-.5)-.0010*pfEdge;
+      vec3 pfb=diffuseColor.rgb*pfShade;
++     ${kind==='coat'?`
++     // Gray-blue intact paint has its own intrinsic color. Do not tint
++     // rust/salt/chips, which are applied separately below.
++     pfb*=mix(vec3(1.),vec3(.92,1.025,1.12),(1.-pfOx)*.67);
++     `:''}
+      pfb=mix(pfb,vec3(.175,.088,.044)*(.78+.36*pfMid),pfOx*.68);
+-     pfb=mix(pfb,vec3(.27,.31,.32),pfBare*.72);
++     // Exposed conductor at existing actual edges reflects more than
++     // oxide/paint. pfBare and the corresponding metalness remain bounded.
++     pfb=mix(pfb,vec3(.38,.41,.42),pfBare*.72);
+      pfb=mix(pfb,vec3(.28,.29,.265),pfSalt*.49);
+      diffuseColor.rgb=pfb;
+   `);
+@@ -124,7 +136,7 @@
+      vec3 pfGrad=sign(pfDet)*(dFdx(pfHeight)*pfA+dFdy(pfHeight)*pfB);
+      normal=normalize(max(abs(pfDet),.000001)*normal-pfGrad);`);
+  };
+- mat.customProgramCacheKey=()=> 'EP07_portWeatherV11_'+kind;
++ mat.customProgramCacheKey=()=> 'EP07_portWeatherV16_'+kind;
+  portFinishes.set(key,mat);return mat;
+ }
+ function portPaving(){return portFinish('slab',s===6?0x777d77:0x7c7e78,'EP07 V11 wet worn working concrete');}
+@@ -789,6 +801,67 @@
+    };mat.customProgramCacheKey=()=> 'ep07v10-macro-coast-1.39m';cache[gKey]=mat;
+  }
+ }
++// V16: geological *material* pass on the closed bedrock only.
++// No displacement, topology, terrain/support height, shoreline or object changes.
++// Existing vertex albedo remains the base. Distinct mineral facies, discontinuous
++// joints and sheltered growth use local metres and the geometric normal, rather
++// than an all-over uniform noise texture. All masks smoothly vanish at yards.
++if(!cache[gKey].userData.ep07V16Facies){
++ const mat=cache[gKey],prev=mat.onBeforeCompile,prevKey=mat.customProgramCacheKey.bind(mat);
++ mat.userData.ep07V16Facies=true;
++ mat.onBeforeCompile=function(sh,r){
++  prev.call(this,sh,r);
++  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
++ varying vec3 vV16BedP,vV16BedN;`).replace('#include <begin_vertex>',`#include <begin_vertex>
++ vV16BedP=position;vV16BedN=normal;`);
++  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++ varying vec3 vV16BedP,vV16BedN;
++ float v16Hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++ float v16Noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(v16Hash(i),v16Hash(i+vec2(1.,0.)),f.x),mix(v16Hash(i+vec2(0.,1.)),v16Hash(i+vec2(1.,1.)),f.x),f.y);}
++ `).replace('#include <roughnessmap_fragment>',`
++ // Maintain separate rock, earth and vegetation in natural local space. A
++ // crosscut face must not look like a blanket pasted over the hill.
++ vec3 v16P=vV16BedP;vec3 v16N=normalize(vV16BedN);
++ float v16Foot=max(length(dFdx(v16P)),length(dFdy(v16P)));
++ float v16Vis=1.-smoothstep(.045,.40,v16Foot);
++ float v16MidVis=1.-smoothstep(.30,2.0,v16Foot);
++ float v16High=smoothstep(6.,15.,v16P.y)*smoothstep(69.,90.,v16P.z);
++ float v16Steep=1.-smoothstep(.35,.82,abs(v16N.y));
++ float v16Broad=v16Noise(v16P.xz*.073+vec2(17.3,9.1));
++ float v16Domain=v16Noise(v16P.xz*.29+vec2(2.25,81.5));
++ float v16Facies=smoothstep(.25,.72,v16Broad*.66+v16Domain*.34);
++ float v16Bend=(v16Broad-.5)*2.9+(v16Domain-.5)*.82;
++ // Nonperiodic geological joints: no repeating full-length horizontal
++ // bands. Oblique bedding appears only in exposed isolated facies; its
++ // width is filtered in screen space so it does not shimmer on approach.
++ float v16Plane=(v16P.y+.31*v16P.x-.19*v16P.z+v16Bend)/5.6;
++ float v16D=abs(fract(v16Plane+.5)-.5);
++ float v16AA=clamp(fwidth(v16Plane)*.62,.003,.08);
++ float v16Joint=(1.-smoothstep(.018-v16AA,.052+v16AA,v16D))*v16Steep*v16MidVis*smoothstep(.40,.69,v16Domain)*smoothstep(.22,.58,v16Broad);
++ float v16Joint2=(1.-smoothstep(.037,.112,abs(v16Noise(vec2(v16P.x*.41+v16P.z*.19,v16P.y*.13)+5.7)-.51)))*v16Steep*v16MidVis*smoothstep(.38,.81,v16Broad);
++ float v16Lichen=smoothstep(.54,.80,v16Noise(v16P.xz*.56+vec2(31.9,57.1)))*smoothstep(.34,.76,v16Broad)*(1.-v16Steep);
++ float v16Grain=mix(.5,v16Noise(vec2(v16P.x*.72+v16P.z*.31,v16P.y*.75)+29.1),v16Vis);
++ float v16Shade=clamp(.90+.25*v16Facies+.13*(v16Grain-.5)-.21*v16Joint-.15*v16Joint2,.63,1.24);
++ vec3 v16Mineral=mix(vec3(.88,1.005,1.05),vec3(1.13,1.04,.90),v16Facies);
++ vec3 v16Layer=diffuseColor.rgb*v16Shade*v16Mineral;
++ // muted yellow-green crust, not bright artificial moss; blend with
++ // actual base albedo rather than produce an unlit green overlay.
++ v16Layer=mix(v16Layer,v16Layer*vec3(1.13,1.16,.79),v16Lichen*.50);
++ diffuseColor.rgb=mix(diffuseColor.rgb,v16Layer,v16High);
++ float v16Relief=v16High*v16Steep*(.013*(v16Grain-.5)-.012*v16Joint-.007*v16Joint2);
++ #include <roughnessmap_fragment>
++ float v16R=clamp(.92-.12*v16Joint-.075*v16Joint2+.04*v16Lichen,.76,.97);
++ roughnessFactor=mix(roughnessFactor,v16R,v16High);
++ `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++ // Metre-scale surface-gradient bump, never vertex displacement or fake
++ // silhouettes. Only the exposed high slope contributes.
++ vec3 v16Q0=dFdx(-vViewPosition),v16Q1=dFdy(-vViewPosition);
++ vec3 v16R1=cross(v16Q1,normal),v16R2=cross(normal,v16Q0);
++ float v16Den=dot(v16Q0,v16R1);
++ normal=normalize(max(abs(v16Den),1.e-8)*normal-sign(v16Den)*(dFdx(v16Relief)*v16R1+dFdy(v16Relief)*v16R2));`);
++ };
++ mat.customProgramCacheKey=()=>prevKey()+'.V16-local-facies';
++}
+ let terrain=mesh(tg,cache[gKey],'V2 continuous coastal bedrock');terrain.updateMatrixWorld(true);
+ if(s<=2){
+  // Real metre-scale mineral grain on the existing shore boulders. Their exact
+@@ -2057,18 +2130,31 @@
+  // Rigid upper tie beams & rear bracing; no ceiling on the mechanism's readable front.
+  for(let Z of [wz-1.8,wz+5.35]){beam([wx-10.25,16.15,Z],[wx+10.25,16.15,Z],.44,baseSteel,.86);for(let side of [-1,1])beam([wx+side*9.5,13.45,Z],[wx+side*6.75,16.15,Z],.25,railSteel,.36);}
+  for(let X of [wx-9.75,wx+9.75])beam([X,16.15,wz-1.8],[X,16.15,wz+5.35],.36,railSteel,.56);
++ // Close machine geometry uses actual smooth machined sections rather
++ // than the legacy shared 10-segment architectural pipe.
++ const machineCylinder=cache.__factoryMachined48||(cache.__factoryMachined48=new T.CylinderGeometry(1,1,1,48)),machineBolt=cache.__factoryHex||(cache.__factoryHex=new T.CylinderGeometry(1,1,1,6));
++ function machineAxle(A,B,r,mat,G=machineCylinder){let a=new T.Vector3(...A),b=new T.Vector3(...B),d=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()),c=a.clone().add(b).multiplyScalar(.5);inst(G,mat,c.x,c.y,c.z,r,d.length(),r,q);}
+  // Load is carried by two shaft-aligned bearing towers with bolted plinths;
+  // pedestal top meets true bearing axis, no floating hub or side beam.
+  for(let Z of [wz-2.75,wz+2.95]){
+   retaining(wx,Z,3.8,2.1,.32);box(wx,1.02,Z,3.6,1.4,2.05,concrete);box(wx,2.05,Z,2.75,.60,1.8,baseSteel);
+   box(wx,5.92,Z,1.55,7.14,1.44,baseSteel);
+   for(let side of [-1,1]){beam([wx+side*1.17,2.31,Z],[wx+side*.66,9.14,Z],.23,railSteel,.41);box(wx+side*1.26,2.48,Z,.24,.20,1.40,cast);}
+-  pipe([wx,cy0,Z-.65],[wx,cy0,Z+.65],1.12,cast);
+-  pipe([wx,cy0,Z-.70],[wx,cy0,Z+.70],.84,railSteel);
++  machineAxle([wx,cy0,Z-.65],[wx,cy0,Z+.65],1.12,cast);
++  machineAxle([wx,cy0,Z-.70],[wx,cy0,Z+.70],.84,railSteel);
++  // Real end covers with fasteners sunk into the actual cast housing end
++  // face. A longitudinal split flange seats the upper/lower bearing shells.
++  for(let a of [-1,1])for(let j=0;j<12;j++){let q=(j+.5)*Math.PI/6,X=wx+.977*Math.cos(q),Y=cy0+.977*Math.sin(q);
++   machineAxle([X,Y,Z+a*.647],[X,Y,Z+a*.726],.071,railSteel,machineBolt);}
++  for(let a of [-1,1])box(wx+a*1.065,cy0,Z,.22,.15,1.30,baseSteel);
++  // Welded box pedestal with edge returns and visible foundation fasteners.
++  for(let a of [-1,1])for(let d of [-1,1]){box(wx+a*.72,5.92,Z+d*.74,.145,7.14,.105,baseSteel);
++   machineAxle([wx+a*1.30,2.348,Z+d*.81],[wx+a*1.30,2.432,Z+d*.81],.072,railSteel,machineBolt);}
++
+   box(wx,9.28,Z,2.35,.43,1.72,baseSteel);
+   for(let X of [-1,1])for(let dz of [-.66,.66])cyl(wx+X*.97,9.56,Z+dz,.075,.16,railSteel);
+  }
+- pipe([wx,cy0,wz-3.75],[wx,cy0,wz+4.0],.56,railSteel);
++ machineAxle([wx,cy0,wz-3.75],[wx,cy0,wz+4.0],.56,railSteel);
+  // The installed wheel is a real rotating flywheel, on the existing
+  // double-supported longitudinal shaft. Retain its exact dynamic envelope.
+  // Its outer lugs are balanced rim structure, not invented meshing teeth.
+@@ -2080,8 +2166,13 @@
+  // independent bodies. No visual, collision or local pose loss.
+  function movingBatch(parent,geo,mat,name,poses){const o=new T.InstancedMesh(geo,mat,poses.length);o.name=name;o.castShadow=true;o.receiveShadow=true;const M=new T.Matrix4();poses.forEach((v,i)=>{M.compose(new T.Vector3(...v[0]),v[1],v[2]||new T.Vector3(1,1,1));o.setMatrixAt(i,M);});o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();parent.add(o);return o;}
+  const rotZ=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a);
+- movingBatch(driveWheel,new T.BoxGeometry(.59,.45,.62),cast,'flywheel balanced rim lugs',Array.from({length:40},(_,j)=>{const a=j*2*Math.PI/40;return[[(rr0+.27)*Math.cos(a),(rr0+.27)*Math.sin(a),0],rotZ(a)];}));
++ const chamferLug=(()=>{let P=new T.Shape(),poly=[[-.295,-.17],[-.24,-.225],[.24,-.225],[.295,-.17],[.295,.17],[.24,.225],[-.24,.225],[-.295,.17]];P.moveTo(...poly[0]);for(let i=1;i<poly.length;i++)P.lineTo(...poly[i]);P.closePath();let h=new T.ExtrudeGeometry(P,{depth:.62,bevelEnabled:false});h.translate(0,0,-.31);return h;})();
++ movingBatch(driveWheel,chamferLug,cast,'flywheel balanced rim lugs',Array.from({length:40},(_,j)=>{const a=j*2*Math.PI/40;return[[(rr0+.27)*Math.cos(a),(rr0+.27)*Math.sin(a),0],rotZ(a)];}));
++ // A machined lip runs continuously on the exposed rim edge. Balance
++ // weights receive recessed fasteners; the outer silhouette is unchanged.
++ for(let Z of [-.31,.31])moving(driveWheel,new T.TorusGeometry(rr0+.14,.050,8,80),railSteel,'flywheel machined rim edge',[0,0,Z]);
+  const axisZ=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(0,0,1));
++ movingBatch(driveWheel,new T.CylinderGeometry(.038,.038,.036,6),railSteel,'balance weight end fasteners',Array.from({length:80},(_,j)=>{let a=Math.floor(j/2)*2*Math.PI/40,Z=j%2?.320:-.320;return[[(rr0+.27)*Math.cos(a),(rr0+.27)*Math.sin(a),Z],axisZ];}));
+  moving(driveWheel,new T.CylinderGeometry(1.15,1.15,1.17,48),cast,'flywheel hub',[0,0,-.005],axisZ);
+  const spokes=[];
+  for(let j=0;j<10;j++){let a=j*Math.PI/5;for(let Z of [-.27,.27]){
+@@ -2976,7 +3067,7 @@
+  // Real static cargo bucket on the elevated side path; not the game evidence trolley.
+  let bx0=sx*50,bz0=B?26:30,by=yRail;
+  if(window.EP07CargoDemo?.create){
+-  cargoDemo=EP07CargoDemo.create({THREE:T,parent:g,side:sx,path,left,right,yRail,gauge:railGauge,sourceZ:bz0,materials:{coat,head,oxide,wood:m.wood,darkwood:m.darkwood,skip:industrial('paint',0x78817c,'S6 V9 oxidized skip movable wall')}});
++  cargoDemo=EP07CargoDemo.create({THREE:T,parent:g,side:sx,path,left,right,yRail,gauge:railGauge,sourceZ:bz0,materials:{coat,head,oxide,wood:m.wood,darkwood:m.darkwood,rubber:m.rubber,skip:industrial('paint',0x78817c,'S6 V9 oxidized skip movable wall')}});
+  }else{
+  // Legacy fallback for old offline geometry-only tools without cargo-demo.js.
+  // The production pack must include EP07CargoDemo and verify demoReady.
+@@ -3014,7 +3105,7 @@
+  box(tx,.28,loadZ,1.9,.10,1.3,m.darkwood);for(let dx of [-.65,.65])box(tx+dx,.19,loadZ,.18,.12,1.32,m.wood);}
+  // Clear marked unloading rectangle; freight load may occupy it without
+  // sacrificing the separate 2.65m staff/warehouse walkway.
+- anchors.cargoTerminal={railEnd:[sx*10,yRail,52],unload:[tx,.12,loadZ],warehouseDoor:[doorX,.20,59],demoReady:!!cargoDemo,demoDuration:cargoDemo?.duration??0,sourceTable:[sx*50,.03,bz0-3.05],receipt:[sx*8.86,.24,64.05],access:[ [sx*13,.10,40.95],[sx*13,.12,50],[sx*12.4,.12,50],[sx*12.4,.12,55.45],[doorX,.12,57.65] ]};
++ anchors.cargoTerminal={railEnd:[sx*10,yRail,52],unload:[tx,.12,loadZ],warehouseDoor:[doorX,.20,59],demoReady:!!cargoDemo,demoDuration:cargoDemo?.duration??0,sourceTable:[sx*50,.03,bz0-3.05],receipt:[sx*8.86,.24,65.90],cartPark:[sx*8.86,.24,64.05],access:[ [sx*13,.10,40.95],[sx*13,.12,50],[sx*12.4,.12,50],[sx*12.4,.12,55.45],[doorX,.12,57.65] ]};
+  // Industrial loading hall: honest clear cargo apertures, deepset shutters, concrete splash zone.
+  const cargoGlass=M('v6CargoClearGlass',0x93a7a5,null,.24,.04);
+  cargoGlass.name='V6 cargo hall translucent clerestory';cargoGlass.transparent=true;cargoGlass.opacity=.43;cargoGlass.depthWrite=false;
+@@ -3063,6 +3154,30 @@
+   crateStack(x-ww*.38,z+dd*.24,y,2);
+  }
+  cargoHall(sx*13,65,18,12,7.8,.20);cargoHall(sx*34,64.0,14.2,10.5,6.2,.22);
++ // Working warehouse: clear receiving lane at x ±8.86; pedestrian
++ // passage beside it; low manual packing bench with real shelves and
++ // small stock accessible by hand, not a fictitious full industrial rack.
++ const wx=sx*13.20,wz=69.04,Y=.24;
++ const safety=M('S6Safety',0xb89c4f,null,.82,.0);safety.name='S6 worn yellow floor safety paint';safety.userData={ep07PBR:'fixedLoadStripe',ep07Texture:'fixedLoadStripe'};
++ // Mark only outside the cart/receiver running envelope, with no raised
++ // collider. Gapped edge stripes distinguish the active material bay.
++ for(let a of [-1,1])for(let z=63.05;z<67.5;z+=.75)box(sx*8.86+a*1.13,Y+.0007,z,.062,.0014,.49,safety);
++ for(let x of [-.72,-.24,.24,.72])box(sx*8.86+x,Y+.0007,67.07,.24,.0014,.065,safety);
++ // Real low hand-packing workstation, rear centre. Staff reach it from
++ // either side, and neither original front/rear doorway is obstructed.
++ for(let x of [-1.17,1.17])for(let z of [-.48,.48]){
++  box(wx+x,Y+.42,wz+z,.075,.84,.075,coat);box(wx+x,Y+.0175,wz+z,.19,.035,.19,head);
++ }
++ for(let h of [.20,.84]){box(wx,Y+h,wz,2.48,.060,1.05,m.darkwood);for(let z of [-.48,.48])box(wx,Y+h-.061,wz+z,2.42,.075,.07,coat);}
++ for(let z of [.48])for(let side of [-1,1])beam([wx+side*1.17,Y+.07,wz+z],[wx-side*1.17,Y+.78,wz+z],.035,oxide);
++ // Light packaging material, separated from the moving hero crate.
++ for(let k=0;k<7;k++)box(wx-.65,Y+.241+k*.022,wz,.74,.022,.56,m.lightwood);
++ for(let k=0;k<3;k++)box(wx+.63,Y+.285+k*.11,wz,.62,.11,.56,m.darkwood);
++ // Removable packing tray with aligned leather/steel straps; actual
++ // contact surface is the bench top, all tools remain reachable.
++ for(let k=0;k<3;k++)box(wx-.65,Y+.8915,wz+(k-1)*.20,.63,.043,.14,head);
++ box(wx+.55,Y+.912,wz,.65,.084,.50,oxide);
++
+  // Actual load-bearing shallow ramp; bottom extends into the quay/soil,
+  // summit meets the warehouse structural foundation and finished floor.
+  if(cargoDemo){

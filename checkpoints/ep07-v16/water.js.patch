@@ -1,0 +1,39 @@
+--- a/water.js
++++ b/water.js
+@@ -51,10 +51,20 @@
+  float filterA=waveWeight(a),filterB=waveWeight(b),filterC=waveWeight(c),filterE=waveWeight(e);
+  float waveA=cos(a)*filterA,waveB=cos(b)*filterB,waveC=cos(c)*filterC,waveE=cos(e)*filterE;
+  float shortGain=windZone*fade*(.20+.80*nearSurface);
++ // A bounded extra wind field is strongest beside the camera and softly
++ // disables during the physically important membrane cross-section.
++ float v16WaterGain=(1.-uSection)*(1.-uCross)*uMembranePresence*windZone*fade*(.32+.68*nearSurface);
+  vec2 slope=(w1*.00145*waveA+w2*.00180*waveB+w3*.00115*waveC+w4*.00048*waveE)*shortGain;
+  // The resolved spectral slope above remains exactly the old one; keep the
+  // variance of its discarded subpixel part rather than losing it to a mirror.
+  float lostVar=shortGain*shortGain*(unresolvedSlope(.00145,filterA)+unresolvedSlope(.00180,filterB)+unresolvedSlope(.00115,filterC)+unresolvedSlope(.00048,filterE));
++ // Shared resolved/amplitude budget and unresolved covariance: no hard
++ // phase switch, no extra reflection samples, no true Y displacement.
++ slope+=v16WaterGain*(w1*.00165*waveA+w2*.00215*waveB+w3*.00110*waveC);
++ lostVar+=v16WaterGain*v16WaterGain*(unresolvedSlope(.00165,filterA)+unresolvedSlope(.00215,filterB)+unresolvedSlope(.00110,filterC));
++ // The added waves use the same phases, so include the cross covariance
++ // when both the original and additional components are unresolved.
++ lostVar+=shortGain*v16WaterGain*(.00145*.00165*(1.-filterA*filterA)+.00180*.00215*(1.-filterB*filterB)+.00115*.00110*(1.-filterC*filterC));
+  // Long, very low slope open-water swell remains beyond the short-ripple fade.
+  // It only perturbs the reflection normals by milliradians; the traversable
+  // membrane and two actual gravity-side reflection sources remain unchanged.
+@@ -81,13 +91,13 @@
+  float rZone=.47+.35*sin(along*.78+uTime*.16)+.16*cos(along*1.57-uTime*.29);
+  float ripple=sampledSin(rPhase)*rZone;
+  vec2 sideN=vec2(-uWake.w,uWake.z)*sign(side);
+- slope+=sideN*ripple*.0034*hullRip;
++ slope+=sideN*ripple*(.0034+.00135*(1.-uSection)*(1.-uCross))*hullRip;
+  // Local reflected wind breaks and run-up along real contact only. The
+  // existing contact field has graded metre widths: suppress the exact dry seam
+  // and concentrate broken short glints just outside it. No new texture reads.
+  float littoral=smoothstep(.035,.24,shoreBand)*(1.-smoothstep(.38,.80,shoreBand));
+  float chop=smoothstep(.18,.72,.52+.30*waveB+.18*waveC);
+- slope*=1.+shoreBand*.23+littoral*.64*chop;
++ slope*=1.+shoreBand*.23+littoral*(.64+.16*(1.-uSection)*(1.-uCross))*chop;
+  float astern=-along-uWakeInfo.y;
+  float spread=uWakeInfo.z+max(0.,astern)*.255;
+  float wx=(across-spread)/(.38+max(0.,astern)*.018);

@@ -1,0 +1,51 @@
+{
+  "base": "47847e9b028f756e19bb68fb2fdac0cc45205802",
+  "basePath": "episodes/ep07/v15/src",
+  "visualCandidateOnly": true,
+  "rawSHA256": "60cb9583f17d7df9f4bf10254d1b425064d58d6ea1d26300e0779a7784caa58d",
+  "files": [
+    {
+      "target": "islands.js",
+      "patch": "islands.js.patch",
+      "sha256": "b59f645d62a3c4cee87a5b75b99a671f1b94fe20b41928f714e15c3c7d962482",
+      "baseSHA256": "b9e0760ea4d1a3e15a9b58f9222982a8ec1eaefa8ed4409d3f56b82b74c38dc8",
+      "patchSHA256": "ee1d3242b2e87859b0ddb5aea5c91e48abeb09cc9ac7655802c8a6b92c607717"
+    },
+    {
+      "target": "photo_planks.js",
+      "patch": "photo_planks.js.patch",
+      "sha256": "e7de82f13696307abb5cf4285ad72f2ce1d5a48f65bd36ff50c572d6ef0d7c24",
+      "baseSHA256": "0651eb535fff8f5caea0bd6b98a841c20c3c06036459392faf24b59f468d4a81",
+      "patchSHA256": "67b99f72f35157bf28cc8fd00e41df98f1c6b29f9dc52546a72de82dab82d552"
+    },
+    {
+      "target": "water.js",
+      "patch": "water.js.patch",
+      "sha256": "550aa4f3ef9a526d8685506faffc7c189bdd5f256a2d330ae53e2e94fbe01a72",
+      "baseSHA256": "e1bf4c66da9565807148074539e92c4192f0faad50396560ef12dd8c1da54c84",
+      "patchSHA256": "44254b18c68b995993e7407c13cf1624c28bc51b96b976de057cd732be194485"
+    },
+    {
+      "target": "cargo-demo.js",
+      "patch": "cargo-demo.js.patch",
+      "sha256": "c160e7f995cb733b6e92f1fad8264487a9ecf6e299b1e65b7392281acb94e442",
+      "baseSHA256": "4d352f630d7fdcb93af7122a025bf79890a31d9fa3bef40d8183ebc3946dab44",
+      "patchSHA256": "89f8b941c128474eb9d802a60f67bdede1e40ccf9e5fdfe80ef9de3f812d63e4"
+    },
+    {
+      "target": "main.js",
+      "patch": "main.js.patch",
+      "sha256": "93c918b67e2819baccc7167d72605d7ab2a3ade20dcf0d09f7c0760e0bbde5e4",
+      "baseSHA256": "6eb8ffe825a3365fca2bcbe863c849b75c6d00f8fe0781f9617c535b6835f433",
+      "patchSHA256": "1772d4ade50577beb573b49dcb1df54649278efd82396cdafcf50ba81f45c81d"
+    },
+    {
+      "target": "characters.js",
+      "patch": "characters.js.patch",
+      "sha256": "b3c37a477d5431e3caa1702e4a61d4ce569b6d125f29a7714dff85d5e0f61609",
+      "baseSHA256": "961baf59e56c31f6e3c20db7882aa793bb6587c6ebbbb585b9a1ae6628199ac2",
+      "patchSHA256": "814a53dab2100297ad25c69af66942b381398f18268209470ad64f417651dd16"
+    }
+  ],
+  "notes": "Pure visual candidate includes industry4/6 and characters, environment. No roster or S6 optics production change; isolated candidate only. Need same-source actual rendering, tests, independent critique. V15 main remains published. Roster real moving ship test exposed only five reached before 1800s; no fake successful game. Direct S6 optical path unproven. GPU and Windows validation outstanding."
+}

@@ -1,0 +1,17 @@
+--- a/main.js
++++ b/main.js
+@@ -166,6 +166,14 @@
+ // physical gravity inspection above its own walking deck and outside the
+ // bridge railing; only the explicit cutaway shows the complete coupled shaft.
+ else if(key==='detail'&&selected===4){let pose=mode==='section'?[V(5.4,.75,13.8),V(2.4,-.53,19.8)]:lower?[V(4.8,-4.03,15.1),V(2.65,-1.72,19.62)]:[V(4.8,2.83,15.1),V(2.65,.76,19.62)];cam.position.copy(local(s,pose[0]));target.copy(local(s,pose[1]));cam.up.set(0,sign,0)}
++else if(key==='detail'&&selected===5&&lower&&sessionKind==='director'&&version==='text'&&s.m?.stationSign&&stage5Preview?.beat!=='film'){
++ // A real human-eye inspection on the lower bank, not a floating
++ // overhead sign shot. Same place for both sides of the turning board,
++ // preserving physical red/grey orientation and the existing work view.
++ const g=s.B.group;g.updateWorldMatrix(true,false);
++ cam.position.copy(g.localToWorld(V(6.5,1.65,23.9)));target.copy(g.localToWorld(V(4.2,1.925,21.6)));
++ cam.up.set(0,-1,0);cam.fov=51;cam.updateProjectionMatrix();
++}
+ else if(key==='detail'&&selected===5&&lower&&sessionKind==='director'&&stage5Preview&&s.m?.stationSign){
+  const panel=s.m.stationSign.panel,beat=stage5Preview.beat,p=beat==='red'?-1:1,eye=beat==='stamp'?V(-1.2,.75,3.2):V(-2.4,.75,p*2.6);panel.updateWorldMatrix(true,false);cam.position.copy(panel.localToWorld(eye));target.copy(panel.localToWorld(V(0,-.12,p*.051)));cam.up.set(0,-1,0);cam.fov=50;cam.updateProjectionMatrix();
+ }
