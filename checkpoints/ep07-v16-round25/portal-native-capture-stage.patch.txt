@@ -1,0 +1,40 @@
+--- stage.py.orig
++++ stage.py
+@@ -220,6 +220,12 @@
+   idx=read('index.html').decode();checked('existing published lighting selector','tools/ep07-lighting-v16.js' in idx)
+   idx=idx.replace('tools/ep07-lighting-v16.js','tools/ep07-lighting-v17.js').replace('ep07-v16-20261228','ep07-v17-'+rawsha[:10]).replace('light-v16-20261228','light-v17-'+rawsha[:10])
+   put('index.html',idx.encode())
++  # V17 portal one-click exports the actual currently displayed native drawing
++  # buffer without a second high-cost reflection promotion. Preserve all legacy
++  # EP07 versions, EP02 and props. Root binding MUST include this changed file.
++  capture=read('portal-capture.js').decode();oldcall="if(typeof p.capture==='function')return p.capture();";newcall="if(typeof p.capture==='function')return /\\/episodes\\/ep07\\/v17(?:\\/|$)/.test(w.location.pathname)?p.capture(false):p.capture();"
++  checked('scoped native screenshot adapter exact single call',capture.count(oldcall)==1)
++  put('portal-capture.js',capture.replace(oldcall,newcall,1).encode())
+   md=read('README.md').decode();old='[EP07 镜像群岛 V16 在制](episodes/ep07/v16/index.html)：[V16 模块源码](episodes/ep07/v16/src/)'
+   assert old in md
+   put('README.md',md.replace(old,'[EP07 镜像群岛 V17 勘景](episodes/ep07/v17/index.html)：[V17 模块源码](episodes/ep07/v17/src/) · [V16 历史](episodes/ep07/v16/index.html)',1).encode())
+---ARCHIVE---
+--- stage.py.orig
++++ stage.py
+@@ -196,6 +196,8 @@
+  if a.archive_release:
+   from fresh_release import cpu_fresh,motion_fresh
+   freshcore=cpu_fresh(a.fresh_cpu_report,rawsha);freshmotion=motion_fresh(a.motion_report,rawsha,lightsha)
++  historical_hashes={q['test']:q['SHA'] for q in jread(a.cpu_report)['runs']}
++  freshcore['matchingHistoricalLogHashes']=sum(historical_hashes.get(n)==x for n,x in freshcore['actualLogSHA256'].items())
+   checked('fresh actual core CPU and actual motion evidence complete',freshcore['passedProcesses']==3 and any(q['actualAdjacentMainSubmissions'] for q in freshmotion['items']) and any(q['actualCrossesWaterPlane']for q in freshmotion['items']))
+  accept={'sourceSHA256':rawsha,'wrapperSHA256':wsha,'lightSHA256':lightsha,'stageOnly':True,'cpu':cpu,'gpuGallery':render_public(gallery),'frontend':front,'status':'在制美术勘景；不是正式完整玩法验收','windowsHardware':'未提供独立Windows硬件验收数据，不给出分数或FPS','formallyIntegrated':'本版没有整合仍独立的K2/K5新证据机关及K6正式新机制；不得据此宣称正式完整版'}
+  if archive_provenance:accept['gpuGallery']={**accept['gpuGallery'],'status':'archived_webp_only','archiveProvenance':archive_provenance,'note':'历史实际56张原PNG的SHA保留、原PNG已遗失，112个原WebP衍生文件按Git blob哈希验证；未重新生成、未把WebP当原PNG。'}
+@@ -235,6 +237,12 @@
+   idx=read('index.html').decode();checked('existing published lighting selector','tools/ep07-lighting-v16.js' in idx)
+   idx=idx.replace('tools/ep07-lighting-v16.js','tools/ep07-lighting-v17.js').replace('ep07-v16-20261228','ep07-v17-'+rawsha[:10]).replace('light-v16-20261228','light-v17-'+rawsha[:10])
+   put('index.html',idx.encode())
++  # V17 portal one-click exports the actual currently displayed native drawing
++  # buffer without a second high-cost reflection promotion. Preserve all legacy
++  # EP07 versions, EP02 and props. Root binding MUST include this changed file.
++  capture=read('portal-capture.js').decode();oldcall="if(typeof p.capture==='function')return p.capture();";newcall="if(typeof p.capture==='function')return /\\/episodes\\/ep07\\/v17(?:\\/|$)/.test(w.location.pathname)?p.capture(false):p.capture();"
++  checked('scoped native screenshot adapter exact single call',capture.count(oldcall)==1)
++  put('portal-capture.js',capture.replace(oldcall,newcall,1).encode())
+   md=read('README.md').decode();old='[EP07 镜像群岛 V16 在制](episodes/ep07/v16/index.html)：[V16 模块源码](episodes/ep07/v16/src/)'
+   assert old in md
+   put('README.md',md.replace(old,'[EP07 镜像群岛 V17 勘景](episodes/ep07/v17/index.html)：[V17 模块源码](episodes/ep07/v17/src/) · [V16 历史](episodes/ep07/v16/index.html)',1).encode())
