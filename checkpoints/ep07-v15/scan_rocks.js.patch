@@ -1,0 +1,5 @@
+--- a/scan_rocks.js
++++ b/scan_rocks.js
+@@ -3 +3 @@
+-const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
++const dec=s=>{const raw=atob(s),a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return a.buffer;};

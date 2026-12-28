@@ -1,0 +1,8 @@
+--- a/pack.py
++++ b/pack.py
+@@ -2 +2 @@
+-names=['three.min.js','materials.js','photo_pbr.js','photo_rock.js','sky_hdr.js','scan_rocks.js','photo_planks.js','cargo-demo.js','islands.js','ship.js','hero.js','return.js','inspection-carrier.js','paper-return.js','director-paper.js','stage2_blocking.js','director-inspection.js','mechanisms.js','darkbox.js','central_transfer.js','state.js','water.js','walk.js','contact.js','characters.js','preflight_story.js','mirror_tour.js','hero_camera.js','island_nav.js','walk-spawns.js','connected_spawn12.js','free_ship_nav.js','island_walk_ui.js','phone-instances.js','far-static.js','far-static-mechanism.js','outer-coast.js','mooring.js','main.js']
++names=['three.min.js','materials.js','photo_pbr.js','photo_rock.js','sky_hdr.js','scan_rocks.js','photo_planks.js','cargo-demo.js','islands.js','ship.js','hero.js','return.js','inspection-carrier.js','paper-return.js','director-paper.js','stage2_blocking.js','director-inspection.js','mechanisms.js','darkbox.js','central_transfer.js','exact-local-batch.js','state.js','water.js','walk.js','contact.js','characters.js','preflight_story.js','mirror_tour.js','hero_camera.js','island_nav.js','walk-spawns.js','connected_spawn12.js','free_ship_nav.js','island_walk_ui.js','phone-instances.js','far-static.js','far-static-mechanism.js','outer-coast.js','mooring.js','main.js']
+@@ -6 +6 @@
+-Path('EP07_镜像群岛_V10.html').write_text(s.replace('<!--SCRIPTS-->','<script>\n'+js+'\n</script>'))
++Path('EP07_镜像群岛_V15_candidate.html').write_text(s.replace('<!--SCRIPTS-->','<script>\n'+js+'\n</script>'))

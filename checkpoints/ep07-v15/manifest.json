@@ -1,0 +1,55 @@
+{
+  "base_commit": "4f26e5e3aa18d29104827167fce9049e2f5e90a5",
+  "status": "work in progress, not production release",
+  "changes": [
+    {
+      "file": "exact-local-batch.js",
+      "checkpoint": "exact-local-batch.js",
+      "sha256": "c510d5fcdc42cfb70f5a5b8e15e516af05dec66e09eb477d11d6b4ee47274304",
+      "bytes": 3950,
+      "kind": "direct"
+    },
+    {
+      "file": "islands.js",
+      "checkpoint": "islands.js.patch",
+      "sha256": "ff544b54c897ddc7eb93d555a9228b2b0ca41846197bbe52fd97dfa899e9285c",
+      "bytes": 11360,
+      "kind": "patch"
+    },
+    {
+      "file": "main.js",
+      "checkpoint": "main.js.patch",
+      "sha256": "59691bc42468da19a287fa0759396f7ced8c6102c22142aa46fb5f82036214d4",
+      "bytes": 10566,
+      "kind": "patch"
+    },
+    {
+      "file": "pack.py",
+      "checkpoint": "pack.py.patch",
+      "sha256": "2fad0b640933398abe4ca9b4761450bd2b5d26fb4c55e4ea06b42cd5ab0cb000",
+      "bytes": 1599,
+      "kind": "patch"
+    },
+    {
+      "file": "photo_rock.js",
+      "checkpoint": "photo_rock.js.patch",
+      "sha256": "028a933f0932d3281a98f6c8488f63e3eb75713da29f38fac04004c5b1e33480",
+      "bytes": 1227,
+      "kind": "patch"
+    },
+    {
+      "file": "scan_rocks.js",
+      "checkpoint": "scan_rocks.js.patch",
+      "sha256": "8dde759f4da011c603af6b2e4c05088c5ceac0646070a776317642ee47fb4c81",
+      "bytes": 251,
+      "kind": "patch"
+    },
+    {
+      "file": "verify_exact_local_batch.js",
+      "checkpoint": "verify_exact_local_batch.js",
+      "sha256": "49c78246598b4cb8338ecefeb6d6a6c5e18edf6e2680e0ae64bc84b4ccb948f6",
+      "bytes": 2064,
+      "kind": "direct"
+    }
+  ]
+}

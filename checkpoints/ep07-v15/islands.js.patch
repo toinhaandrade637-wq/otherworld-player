@@ -1,0 +1,149 @@
+--- a/islands.js
++++ b/islands.js
+@@ -203,0 +204,22 @@
++// V15 coherent erosion domains: irregularly inclined broad bedrock ribs/benches.
++// Metres, one terrain surface; geological domains are not cloned pillar meshes.
++function foldedMassField(x,z,cx,cz,angle,rx,rz,H,seed){
++ let dx=x-cx,dz=z-cz,U=dx*Math.cos(angle)+dz*Math.sin(angle),V=-dx*Math.sin(angle)+dz*Math.cos(angle);
++ let u=U/rx,v=V/rz;
++ let q=Math.pow(Math.pow(Math.abs(u),2.6)+Math.pow(Math.abs(v),2.1),1/2.4);
++ let shoulder=1-smooth(.70,1.30,q),core=1-smooth(.22,1.05,q);
++ let cap=core*(.77+.13*Math.sin(U*.063+seed)+.09*Math.cos(V*.087+seed));
++ return H*(.24*shoulder+.76*cap);
++}
++function foldedErosion(x,z,Y,seed,angle){
++ const U=x*Math.cos(angle)+z*Math.sin(angle),V=-x*Math.sin(angle)+z*Math.cos(angle);
++ // Wide domains and a broad asymmetric fault; alternating thick competent beds
++ // and thin erodible seams share a single warped inclination.
++ const fold=.86*Math.sin(U*.082+seed)+1.60*Math.sin(V*.071+seed*.23);
++ const phase=(Y+.36*V+fold)/5.9,fr=phase-Math.floor(phase);
++ const ledge=(smooth(.10,.26,fr)-smooth(.60,.83,fr))*2.1;
++ const seam=(1-smooth(.035,.13,Math.abs(fr-.85)))*.88;
++ const fault=1-smooth(1.2,4.7,Math.abs(U-(seed%13)-8*Math.sin(V*.055+seed)));
++ const cut=fault*smooth(5,17,Y)*(1.4+1.2*smooth(.15,.85,noise2(U*.11+seed,V*.09)));
++ return Math.max(0,Y+(ledge-seam-.38)*smooth(4,14,Y)-cut);
++}
+@@ -283 +305,6 @@
+-     const fractured=Math.max(0,mass-(2.5*joint+1.4*fault)*smooth(8,23,mass)+beds*smooth(7,19,mass)+macro.relief*smooth(5.5,15,mass)*smooth(72,86,z));
++     const broad=B?Math.max(foldedMassField(X,Z,11,102,.51,31,24,43,7),foldedMassField(X,Z,-25,100,-.44,20,27,31,19)):Math.max(foldedMassField(X,Z,-10,105,.47,41,26,45,11),foldedMassField(X,Z,24,101,-.40,25,22,28,23));
++     const geology=foldedErosion(X,Z,apron+broad,B?19:11,B?-.49:.42);
++     let fractured=Math.max(0,mass-(2.5*joint+1.4*fault)*smooth(8,23,mass)+beds*smooth(7,19,mass)+macro.relief*smooth(5.5,15,mass)*smooth(72,86,z));
++     // Preserve all original shoulder/road datum. The old pillar-like macro
++     // relief fades out behind the rear village path.
++     fractured=mix(fractured,geology,smooth(74,83,z));
+@@ -388 +415,2 @@
+-      target=jointed(mass+butt-2.0*jointCut,3);
++      const broadA=Math.max(foldedMassField(xx,zz,-25,zc+2,.58,25,19,32,17),foldedMassField(xx,zz,22,zc+6,-.39,21,20,25,31),foldedMassField(xx,zz,-3,zc+9,.19,28,13,13,9));
++      target=foldedErosion(xx,zz,skirt+broadA+butt*.65,17,.53);
+@@ -418 +446,3 @@
+-      target=Math.max(0,mass-erosion+lipMask*(ribs-seams-.24));
++      const brokenCap=foldedMassField(xx,zz,3,zc+3,.30,47,27,25.5,29);
++      const flank=foldedMassField(xx,zz,-28,zc-2,-.35,28,24,19,13);
++      target=foldedErosion(xx,zz,skirt*.52+Math.max(brokenCap,flank),29,-.25);
+@@ -625,0 +656,8 @@
++}
++if((s===1||s===3)&&z>75&&y>7){
++ const angle=s===1?(B?-.49:.42):(B?-.25:.53),seed=s===1?(B?19:11):(B?29:17);
++ const U=x*Math.cos(angle)+z*Math.sin(angle),V=-x*Math.sin(angle)+z*Math.cos(angle);
++ const p=(y+.36*V+.86*Math.sin(U*.082+seed)+1.60*Math.sin(V*.071+seed*.23))/5.9,fr=p-Math.floor(p);
++ const shade=1-smooth(.026,.145,Math.abs(fr-.85)),steep=smooth(.30,1.05,slope),mask=smooth(75,86,z)*smooth(7,15,y);
++ const mineral=new T.Color(0x74736c),weak=new T.Color(0x535752),lichen=new T.Color(0x777c60);
++ co.lerp(mineral,mask*(.68+.20*steep));co.lerp(weak,mask*shade*.62);co.lerp(lichen,mask*(1-steep)*smooth(.56,.81,noise2(x*.10+31,z*.11+11))*.33);
+@@ -946 +984 @@
+-     drape('coastal_cliff_01',i,x,z,wx,wz,ry,1.30);
++     drape('coastal_cliff_01',i,x,z,wx,wz,ry,.43);
+@@ -950 +988,2 @@
+-     drape('rock_face_01',0,x,z,wx,wz,ry,1.6);
++     // V15: no repeated steep rock-face drapes on the same continuous hill.
++     // The coherent bedrock mesh carries the full geological form.
+@@ -1240 +1279 @@
+- const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=heroStone?sampleWallWeather(wallBase,x,z,y,H,false):wallBase,stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
++ const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=sampleWallWeather(wallBase,x,z,y,H,false),stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
+@@ -1257,0 +1297 @@
++ if(i===3)fronts[0]=[x+w*.22,1.82,1.30]; if(i===4)fronts.splice(0,2,[x+w*.17,1.62,1.28],[x+w*.39,.54,.76]);
+@@ -1273 +1313 @@
+- for(let [X,W,Q] of fronts)aperture('z',F,-1,X,y+1.61,W,Q,i===2?3:2,(i===1||i===4)&&W>1.0);
++ for(let [X,W,Q] of fronts)aperture('z',F,-1,X,y+1.61,W,Q,i===2||i===3?3:2,i===1);
+@@ -1276 +1316,8 @@
+- box(doorX,y+2.04,F-.12,1.13,.16,.22,stone);box(doorX-.42,y+1.025,F+.43,.065,1.86,.83,door);box(doorX-.42,y+1.075,F+.73,.10,.08,.06,m.steel);
++ box(doorX,y+2.04,F-.12,1.13,.16,.22,stone);
++ // Actual period-specific door overhang, fixed ledger and diagonal bracing.
++ if(i===1||i===3||i===4){const [WW,depth]=i===1?[1.94,.78]:i===3?[2.66,1.12]:[1.56,.44],drop=depth*.19,ang=Math.atan2(drop,depth),Y=y+2.38;
++  box(doorX,Y-drop*.5,F-depth*.5,WW,.12,Math.hypot(drop,depth),slate,-ang,0,0);
++  box(doorX,Y-.12,F-.14,WW,.13,.17,timber);
++  for(let a of [-1,1])beam([doorX+a*(WW*.5-.12),Y-.48,F-.18],[doorX+a*(WW*.5-.12),Y-drop-.08,F-depth+.08],.07,timber);
++  box(doorX,Y-drop-.055,F-depth,WW,.12,.09,lead);
++ }box(doorX-.42,y+1.025,F+.43,.065,1.86,.83,door);box(doorX-.42,y+1.075,F+.73,.10,.08,.06,m.steel);
+@@ -1279 +1326 @@
+-  skin('x',X,F+D/2,K-D/2,y+.05,y+.42,[],stone);skin('x',X,F+D/2,K-D/2,y+.42,y+H,[[Z-W/2,Z+W/2,y+1.61-ht/2,y+1.61+ht/2]]);
++  skin('x',X,F+D/2,K-D/2,y+.05,y+.42,[],stone);skin('x',X,F+D/2,K-D/2,y+.42,y+H,[[Z-W/2,Z+W/2,y+1.61-ht/2,y+1.61+ht/2]],i===3&&s0===-1?chalkFinish('slate',3):wall);
+@@ -1605 +1652 @@
+-function fishingRack(x,z,w,H,base,variant){
++function fishingRack(x,z,w,H,base,variant,workState=0){
+@@ -1615,0 +1663,17 @@
++  // Wet gear is loaded slack; repair rack uses only one half and opposite
++  // working table; stored gear remains folded on the rack's supported rail.
++  if(workState===3){
++   if(side===1){box(x,a+.055,z+side*dep*.39,w*.82,.09,.42,beamMat);for(let j=0;j<4;j++)for(let k=0;k<13;k++){
++    const X=x-w*.38+k*w*.76/13,Y=a+.12+j*.085,Z=z+side*dep*.39;
++    rope([X,Y,Z-.13],[X+w*.76/13,Y+.027,Z+.13],.026,ropeMat);
++    rope([X,Y+.027,Z+.13],[X+w*.76/13,Y,Z-.13],.026,lineMat);
++   }}}
++  if(workState===3||workState===2&&side===1){
++   beam([x-w/2-.18,a,z+side*dep*.39],[x+w/2+.18,a,z+side*dep*.39],.105,beamMat);
++   if(workState===2){const pz=z+1.0;box(x,lo+.92,pz,2.2,.13,.76,beamMat);
++    for(let q of [-1,1])for(let k of [-1,1])box(x+q*.92,lo+.43,pz+k*.27,.11,.86,.11,beamMat);
++    for(let j=0;j<9;j++)rope([x-.83+j*.17,lo+1.0,pz-.29],[x-.78+j*.17,lo+1.0,pz+.29],.012,ropeMat);
++    for(let j=0;j<5;j++)rope([x-.83,lo+1.0,pz-.29+j*.14],[x+.76,lo+1.0,pz-.29+j*.14],.012,lineMat);
++   }
++   continue;
++  }
+@@ -1617 +1681 @@
+-  function netPoint(u,v){let ss=Math.sin(Math.PI*u),f=Math.sin(Math.PI*v),yy=mix(b-(.15+.065*(variant%3))*ss,a-(.22+.07*(variant%3))*ss,v),zz=z+side*(.03+dep*.36*v+.16*ss*f*(variant%2?1:.73)),xx=x+(u-.5)*w+.037*f*Math.sin(u*5.5+variant);return[xx,yy,zz];}
++  function netPoint(u,v){let ss=Math.sin(Math.PI*u),f=Math.sin(Math.PI*v),yy=mix(b-(.15+.065*(variant%3)+(workState===0?.12:0))*ss,a-(.22+.07*(variant%3)+(workState===0?.13:0))*ss,v),zz=z+side*(.03+dep*.36*v+.16*ss*f*(variant%2?1:.73)),xx=x+(u-.5)*w+.037*f*Math.sin(u*5.5+variant);return[xx,yy,zz];}
+@@ -1842 +1906,5 @@
+- staging.forEach(([x,z,w,h],i)=>fishingRack(x,z,w,h,.16,i+(B?2:0)));
++ staging.forEach(([x,z,w,h],i)=>fishingRack(x,z,w,h,.16,i+(B?2:0),i%4));
++ // Real clear worker approach at the north side of both repair stations,
++ // from the same central quay through the inter-row passage.
++ anchors.netWorkAreas=staging.map(([x,z,w,h],i)=>({position:[x,.16,z],state:['wet-unfold','air-dry','repair','stored'][i%4],neutral:true}));
++
+@@ -1886,0 +1955,2 @@
++ for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
++
+@@ -2218 +2288,34 @@
+- for(let x of [-60,60]){crane(x,43.5,17,14,.12,x<0?1:-1);for(let i=0;i<2;i++)tank(x+i*(x<0?7:-7),68,2.4,.25,5.1);}
++ // Only the connected cooling-return receiver belongs in this open yard.
++ // The former seven disconnected drums looked like faceted props. Face A's
++ // enclosed equipment is not a second invented exterior fluid process.
++ for(let x of [-60,60])crane(x,43.5,17,14,.12,x<0?1:-1);
++ if(B){
++   const X=53,Z=68,r=2.4,base=.25;
++   const coat=M('S4 receiver marine neutral utility coat',0x667976,null,.58,.30);
++   const weld=M('S4 receiver dark weld steel',0x485657,null,.55,.52);
++   const flange=M('S4 receiver flange steel',0x657476,null,.42,.60);
++   const concreteTank=M('S4 receiver concrete support',0x858882,'stone',.85,.0);
++   const group=new T.Group();group.name='factory.cooling_return_receiver_B';group.position.set(X,0,Z);g.add(group);
++   function actual(geo,mat,name,pos,axis=null){const o=new T.Mesh(geo,mat);o.name=name;o.position.set(...pos);if(axis)o.quaternion.copy(axis);o.castShadow=true;o.receiveShadow=true;group.add(o);return o;}
++   function ring(rad,height,Y,mat,name){return actual(new T.CylinderGeometry(rad,rad,height,64,1,false),mat,name,[0,Y,0]);}
++   // Cylindrical foundation meets ground below the old foot plane; the full
++   // closed steel shell sits on a continuous annular support, not four pegs.
++   ring(2.39,.34,.13,concreteTank,'receiver full concrete foundation');
++   ring(2.37,.105,.3525,flange,'receiver base annular weld');
++   let prof=[[0,.30],[2.28,.30],[2.37,.34],[r,.42],[r,4.75],[2.39,4.86],[2.33,4.94],[2.10,5.04],[1.63,5.20],[.64,5.31],[.34,5.34],[0,5.34]].map(([a,b])=>new T.Vector2(a,b));
++   actual(new T.LatheGeometry(prof,64),coat,'receiver rounded welded steel shell',[0,0,0]);
++   // Low relief welds use the same curved axis, not a square metal cage.
++   for(let yy of [1.40,2.63,3.87]){let o=actual(new T.TorusGeometry(r+.003,.022,6,64),weld,'receiver circumferential weld',[0,yy,0]);o.rotation.x=Math.PI/2;}
++   // Existing return line ends at y=5.34 and overlaps this actual inlet.
++   ring(.31,.09,5.295,flange,'receiver connected top inlet flange');
++   ring(.37,.045,5.355,weld,'receiver connected top inlet gasket');
++   // Closed inspection manway and atmospheric vent (no climb/entry claim).
++   actual(new T.CylinderGeometry(.36,.36,.08,40),flange,'receiver closed inspection hatch',[.93,5.235,.14]);
++   actual(new T.CylinderGeometry(.10,.10,.38,24),weld,'receiver atmospheric vent neck',[-.90,5.36,0]);
++   actual(new T.CylinderGeometry(.16,.16,.055,24),flange,'receiver vent rain cap',[-.90,5.58,0]);
++   // Maintenance drain projects only to z70.76; rear route z~73 remains clear.
++   const axis=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(0,0,1));
++   actual(new T.CylinderGeometry(.14,.14,.52,32),flange,'receiver drain nozzle',[0,.69,2.48],axis);
++   actual(new T.CylinderGeometry(.21,.21,.07,32),weld,'receiver sealed service drain cap',[0,.69,2.735],axis);
++   anchors.factoryReceiverV15={center:[X,base,Z],radius:r,top:5.34,inlet:[X,5.34,Z],inspection:[X,.30,71.65],drain:[X,.69,Z+2.77],nonScoring:true};
++ }
