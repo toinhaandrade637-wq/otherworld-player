@@ -11,7 +11,9 @@
  html.ow-studio-ep07,html.ow-studio-ep07 body{margin:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
  html.ow-studio-ep07 #view{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important}
  html.ow-studio-ep07 .toolbar,html.ow-studio-ep07 #unfold,html.ow-studio-ep07 #capture,html.ow-studio-ep07 #help,html.ow-studio-ep07 .caption,html.ow-studio-ep07 .hud{display:none!important}
- html.ow-studio-ep07 #toast{display:none!important}
+ html.ow-studio-ep07 body.ow-studio-islandwalk .hud{display:none!important}
+ html.ow-studio-ep07 #toast.hide{display:none!important}
+ html.ow-studio-ep07 #toast:not(.hide){display:block!important;left:10px!important;bottom:12px!important;max-width:min(75vw,440px)!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud{display:block!important;top:10px!important;left:10px!important;right:auto!important;width:128px!important;min-width:0!important;padding:6px 8px!important;background:#12221fe0!important;border-radius:6px!important;box-shadow:none!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud #phase{display:none!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud .clock{font-size:21px!important;margin:0!important}
@@ -28,7 +30,7 @@
  html.ow-studio-ep07 body.ow-studio-controls-open .hud{opacity:.84}
  @media(max-width:720px){
   html.ow-studio-ep07 body.ow-studio-controls-open #scenePanel{top:8px!important;bottom:8px!important;right:var(--ow-studio-edge,8px)!important;left:auto!important;width:min(335px,calc(100vw - var(--ow-studio-edge,8px) - 8px))!important;max-width:calc(100vw - 16px)!important}
-  html.ow-studio-ep07 body.ow-studio-controls-open #drawerBackdrop{display:block!important}
+  html.ow-studio-ep07 body.ow-studio-controls-open:not(.ow-studio-gameplay) #drawerBackdrop{display:block!important}
   html.ow-studio-ep07 body.ow-studio-gameplay .hud{top:8px!important;left:8px!important}
  }`;
  const options={
@@ -49,13 +51,13 @@
   html.classList.add('ow-studio-ep07');
   const nativeOpen=()=>!body.classList.contains('collapsed')&&(w.innerWidth>720||body.classList.contains('panelOpen'));
   function autoPlaying(){
-    return !!w.ep07?.walk?.active||!!(el('walkControls')&&!el('walkControls').classList.contains('hide'))||/^Ⅱ/.test(el('play')?.textContent?.trim()||'');
+    return !!w.ep07?.walk?.active||!!w.ep07?.islandWalk?.active||!!(el('walkControls')&&!el('walkControls').classList.contains('hide'))||/^Ⅱ/.test(el('play')?.textContent?.trim()||'');
   }
   function setClass(key,on){if(body.classList.contains(key)!==!!on)body.classList.toggle(key,!!on);}
   function state(){return {kind:'ep07',available:true,open:nativeOpen(),gameplay:forced===null?autoPlaying():!!forced,category:cat};}
   function sync(){
     if(disposed)return;
-    let v=state();setClass('ow-studio-controls-open',v.open);setClass('ow-studio-gameplay',v.gameplay);
+    let v=state();setClass('ow-studio-controls-open',v.open);setClass('ow-studio-gameplay',v.gameplay);setClass('ow-studio-islandwalk',!!w.ep07?.islandWalk?.active);
     const s=JSON.stringify(v);if(s!==last){last=s;try{notifier?.(v)}catch(e){}}
   }
   function scrollToTarget(q){
@@ -84,7 +86,7 @@
     let x=new w.MutationObserver(sync);x.observe(node,{attributes:true,attributeFilter:['class'],childList:true,subtree:true,characterData:true});obs.push(x);
   }
   w.addEventListener('resize',sync);
-  const api={open,close,state,gameplay,clean,setNotifier,detach(){disposed=true;obs.forEach(x=>x.disconnect());w.removeEventListener('resize',sync);html.classList.remove('ow-studio-ep07');body.classList.remove('ow-studio-gameplay','ow-studio-controls-open');style.remove();delete w.__OWStudioEp07Native;}};
+  const api={open,close,state,gameplay,clean,setNotifier,detach(){disposed=true;obs.forEach(x=>x.disconnect());w.removeEventListener('resize',sync);html.classList.remove('ow-studio-ep07');body.classList.remove('ow-studio-gameplay','ow-studio-controls-open','ow-studio-islandwalk');style.remove();delete w.__OWStudioEp07Native;}};
   w.__OWStudioEp07Native=api;
   // Close any inherited native open state exactly once at initial embed.
   clean();return api;

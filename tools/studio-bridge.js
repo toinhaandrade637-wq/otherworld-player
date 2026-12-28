@@ -36,7 +36,7 @@ const CAM_GROUP={
 };
 function ep07Adapter(where,outerFrame){
  const w=where.win,d=where.doc,$=id=>d.getElementById(id);
- let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;let lightingInit=false;
+ let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;let lightingInit=false,islandError=null;
  const modeModule=()=>window.OWStudioMode;
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
  attachMode();
@@ -66,7 +66,7 @@ function ep07Adapter(where,outerFrame){
   const active=camKey==='dock'&&mode==='lower'?'dock-lower':camKey;
   const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null;
   let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=(id==='hero'&&!!meta?.stationHeroes?.[station+':'+mode])||(station===1&&mode==='upper'),thumb=id==='hero'?(meta?.stationHeroes?.[station+':'+mode]||thumbFor(id,allow)):thumbFor(id,allow);
-    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V7 已验证实景机位'}:{})};});
+    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V8 已验证实景机位'}:{})};});
   // A real compound preset: native lower gravity button then native dock camera.
   // It is not a fabricated data-cam or duplicated island model.
   if(d.querySelector('[data-mode="lower"]')&&cameraButton('dock')){
@@ -117,7 +117,27 @@ function ep07Adapter(where,outerFrame){
   const space=group('space','空间与重力');
   for(const e of d.querySelectorAll('button[data-mode]'))add(space,'mode:'+e.dataset.mode,e,{type:'toggle',disabled:walkActive()||isDisabled(e)});
   add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
-  add(space,'space:islandwalk',$('islandWalk'),{label:w.ep07?.islandWalk?.active?'退出岛岸实走':'岛岸实走',type:'toggle',active:!!w.ep07?.islandWalk?.active,disabled:!!w.ep07?.walk?.active||isDisabled($('islandWalk'))});
+  add(space,'space:islandwalk',$('islandWalk'),{label:w.ep07?.islandWalk?.active?'退出岛岸实走':'岛岸实走',type:'toggle',active:!!w.ep07?.islandWalk?.active,disabled:!!w.ep07?.walk?.active||!!w.ep07?.islandWalk?.pending||isDisabled($('islandWalk'))});
+  add(space,'space:shipwalk',$('shipWalk'),{label:'船内／甲板实走',type:'toggle',active:w.ep07?.islandWalk?.getState?.()?.kind==='ship',disabled:walkActive()||!!w.ep07?.islandWalk?.pending||isDisabled($('shipWalk'))});
+  if(w.ep07?.islandWalk){
+   // Await real native result: fake DOM click cannot confirm async BVH/spawn success.
+   actions.set('space:islandwalk',async()=>{
+     const iw=w.ep07.islandWalk;islandError=null;if(iw.pending||w.ep07.walk?.active){islandError='请先退出船内实走或等待当前步行建立完成。';return false;}
+     if(iw.active){const ok=w.ep07.closeIslandWalk?.()??iw.exit?.();modeModule()?.setGameplay?.(null);return ok===true;}
+     toggleNativePanel(false); // Close while still inactive; native walk owns clicks afterwards.
+     const task=w.ep07.openIslandWalk?.()??iw.enter?.();publish();const ok=await task;
+     if(ok!==true)islandError=iw.getState?.()?.error||cleanText($('toast'))||'岛岸实体地面或起点建立未成功。';
+     if(ok===true){modeModule()?.setGameplay?.(true);const canvas=w.ep07.renderer?.domElement;try{canvas.tabIndex=0;canvas.focus({preventScroll:true});}catch(_){}}
+     return ok===true;
+   });
+   actions.set('space:shipwalk',async()=>{
+     const iw=w.ep07.islandWalk;islandError=null;if(iw.pending||walkActive()){islandError='请先退出当前实走。';return false;}
+     toggleNativePanel(false);const task=w.ep07.openShipWalk?.();publish();const ok=await task;
+     if(ok!==true)islandError=cleanText($('toast'))||'船内实体地面未建立。';
+     if(ok===true){modeModule()?.setGameplay?.(true);const canvas=w.ep07.renderer?.domElement;try{canvas.tabIndex=0;canvas.focus({preventScroll:true});}catch(_){}}
+     return ok===true;
+   });
+  }
   add(space,'space:interior',$('interior'),{disabled:walkActive()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});
   add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
   const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit){lightingInit=true;if(L.getMode(w)==='original'){try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}}}const active=L.getMode(w);for(const [mode,label] of [['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']]){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
@@ -134,11 +154,11 @@ function ep07Adapter(where,outerFrame){
   return {groups:G.filter(x=>x.items.length),actions};
  }
  function snapshot(){
-  attachMode();let wa=walkActive();if(wa!==prevWalk){prevWalk=wa;modeModule()?.setGameplay?.(w.ep07?.walk?.active?true:null);}
+  attachMode();let wa=walkActive();if(wa!==prevWalk){prevWalk=wa;modeModule()?.setGameplay?.(wa?true:null);}
   const {groups}=collect(),cameras=cameraRows(),activeCamera=cameras.find(c=>c.active)?.id||null;
   const st=d.querySelector('#stations .current,#stations .active'),mode=d.querySelector('[data-mode].active');
   return {cameras,activeCamera,cameraModified:modified,groups,nativePanel:{available:!!$('unfold'),open:modeOpen()},
-   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,islandWalking:!!w.ep07?.islandWalk?.active}};
+   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,islandWalking:!!w.ep07?.islandWalk?.active,islandWalkPending:!!w.ep07?.islandWalk?.pending,islandWalkError:w.ep07?.islandWalk?.getState?.()?.error||islandError||null}};
  }
  function invoke(id,value){const a=collect().actions.get(id);return a?a(value):false;}
  function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}

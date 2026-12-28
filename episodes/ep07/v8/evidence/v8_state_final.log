@@ -1,0 +1,10 @@
+PASS default formal text and explicit art V3
+PASS strict sender, key, station, recipient and touch
+PASS pending loses contact without scoring or lock
+PASS wrong 4th only deletes 4th recording and lock cannot override dock
+PASS private mirror selection and submission never score
+PASS cannot settle at departure boundary
+PASS formal lamp and gate times; actual plane crossing mandatory
+PASS graphic white boat strict crossing, cutoff and departure
+PASS formal return cannot submit until track is joined
+TOTAL 9

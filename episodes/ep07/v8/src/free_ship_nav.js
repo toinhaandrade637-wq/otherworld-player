@@ -1,0 +1,18 @@
+/* Non-scoring, single-person ship inspection. Uses the exact ship metre-space
+ * walk provider (including V8 transfer penetrations and actual dynamic doors).
+ * Separate actors/nav, never reads or mutates game state or scoring roles. */
+(function(G){'use strict';function create(T,shipObj,face,extras={}){const W=G.EP07Walk,ship=shipObj.group;if(!W||!T||!ship)throw Error('缺少真实船体动线');const layer=face==='B'?'lower':'upper',sign=face==='B'?-1:1,base=shipObj.anchors[layer+'Deck'][1];
+ const nav=new W.NavWorld();nav.supportMargin=.25;nav.speed=2.15;W.bindGeometry(nav,{id:'ship',object:ship,provider:shipObj});ship.updateMatrixWorld(true);const inv=ship.matrixWorld.clone().invert();let n=0;
+ function bindMesh(o,prefix){if(!o?.isMesh||!o.geometry?.attributes?.position||o.material?.transparent||o.userData?.visualOnly)return;let b=o.geometry.boundingBox;if(!b){o.geometry.computeBoundingBox();b=o.geometry.boundingBox;}b=b.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));let lo=sign*(b.min.y-base),hi=sign*(b.max.y-base);if(Math.max(lo,hi)<.025||Math.min(lo,hi)>1.79||b.max.x-b.min.x<.016||b.max.z-b.min.z<.016)return;nav.obstacle(prefix+':'+n++,'ship',layer,{x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z,y0:b.min.y,y1:b.max.y});}
+ // Real darkbox counter and structural panels, not a blanket AABB over the room.
+ const box=extras.darkboxes?.[face==='B'?1:0];if(box){box.group.updateMatrixWorld(true);const desk=box.group.getObjectByName('continuous_steel_counter');desk?.traverse(o=>bindMesh(o,'darkbox-counter'));
+ // Other darkbox fittings live within the real receiving table / back-wall area;
+ // their precise mesh intersections remain in visual-only transfer inspection.
+ }
+ if(face!=='B')for(let name of ['hero.key_table','hero.storage_cabinet','hero.stool']){let g=ship.getObjectByName(name);g?.updateWorldMatrix(true,true);g?.traverse(o=>bindMesh(o,name));}
+ const local=shipObj.anchors[layer+'Corridor'];if(!local)throw Error('缺少真实船内起点');let a=nav.actor('inspection-only','ship',layer,W.vec(...local),{height:1.79,eye:1.66});let last=null;
+ function spawn(x=local[0],z=local[2],unused=0){const y=shipObj.deckHeightAt?.(x,face)??base,old={...a.foot};a.foot=W.vec(x,y,z);nav.refreshGeometry();const w=nav.world(a),h=nav.support(w,layer,'ship',.25),blocked=nav.obstructed(w,layer,a.radius,a.height);if(!h||blocked){a.foot=old;return {ok:false,code:blocked?'mesh_capsule_collision':'unsupported_footprint'};}a.foot=h.p;return{ok:true,position:[a.foot.x,a.foot.y,a.foot.z]};}
+ function move(dx,dz){if(!Number.isFinite(dx)||!Number.isFinite(dz))return{ok:false};nav.refreshGeometry();let yaw=ship.rotation.y,c=Math.cos(yaw),s=Math.sin(yaw),before={...a.foot},len=Math.hypot(dx,dz),ok=false;if(len>1e-7){ok=nav.move(a.id,(c*dx+s*dz)/len,(-s*dx+c*dz)/len,Math.min(.12,len/nav.speed));}if(ok){last={ok:true};return last;}let q=W.localToWorld(nav.frames.get('ship'),W.vec(before.x+dx,before.y,before.z+dz));last={ok:false,blocked:{code:nav.obstructed(q,layer,a.radius,a.height)?'mesh_capsule_collision':'unsupported_footprint'}};return last;}
+ function worldPose(){const p=nav.world(a),up=new T.Vector3(0,sign,0),pos=new T.Vector3(p.x,p.y,p.z);return{position:pos,eye:pos.clone().addScaledVector(up,a.eye),up};}
+ return{spawn,move,worldPose,nav,actor:a,get position(){return[a.foot.x,a.foot.y,a.foot.z]},get last(){return last},stats:{triangles:0,obstacles:nav.obstacles.length,surfaces:nav.surfaces.length},profile:{radius:.25,height:1.79,step:.085}};}
+G.EP07FreeShipNav={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07FreeShipNav;})(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,214 @@
+{
+  "checks": [
+    {
+      "station": 1,
+      "mode": "upper",
+      "kind": "island",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0,
+            0.023500001057982445,
+            20.6
+          ],
+          "triangles": 442572,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0,
+            0.023500001057982445,
+            22.104784999999975
+          ],
+          "triangles": 442572,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "same": true,
+        "up": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "station": 6,
+      "mode": "lower",
+      "kind": "island",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 6,
+          "face": "B",
+          "scope": "主岸、侧石埠、货仓门内与四段梯至13.625m全弯轨维护道已实走；动态吊斗未验",
+          "position": [
+            0,
+            0.023500001057982445,
+            20.6
+          ],
+          "triangles": 132567,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          -6.123233995736767e-17,
+          -1,
+          -1.0605752387249068e-16
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 6,
+          "face": "B",
+          "scope": "主岸、侧石埠、货仓门内与四段梯至13.625m全弯轨维护道已实走；动态吊斗未验",
+          "position": [
+            0,
+            0.023500001057982445,
+            22.14068999999997
+          ],
+          "triangles": 132567,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "same": true,
+        "up": [
+          -6.123233995736767e-17,
+          -1,
+          -1.0605752387249068e-16
+        ]
+      }
+    },
+    {
+      "station": 3,
+      "mode": "upper",
+      "kind": "ship",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 3,
+          "face": "A",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            -11.92,
+            1.25,
+            2.249999999999999
+          ],
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 3,
+          "face": "A",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            -10.414785000000006,
+            1.25,
+            2.2499999999999996
+          ],
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "same": true,
+        "up": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "station": 3,
+      "mode": "lower",
+      "kind": "ship",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 3,
+          "face": "B",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            -11.92,
+            -2.45,
+            2.249999999999999
+          ],
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 3,
+          "face": "B",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            -10.415215000000023,
+            -2.45,
+            2.2499999999999996
+          ],
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "same": true,
+        "up": [
+          0,
+          -1,
+          0
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "http": []
+}

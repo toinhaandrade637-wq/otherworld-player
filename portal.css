@@ -26,3 +26,8 @@ body:has(#stage-poster:not([hidden])) .shot-actions .hint{visibility:hidden}
 .preview-hint{font-size:11px;padding:8px 12px;gap:7px;box-shadow:0 4px 18px #0002}
 
 .light-control{position:relative;display:flex;flex:none}.light-menu{position:absolute;z-index:8;top:calc(100% + 11px);right:0;min-width:clamp(144px,11vw,210px);padding:6px;border:1px solid var(--edge);border-radius:18px;background:#14262ef3;backdrop-filter:blur(16px);box-shadow:0 8px 28px #0610194d}.light-choice{display:flex;width:100%;align-items:center;gap:11px;padding:10px 13px;border:0;border-radius:11px;background:transparent;color:#e6eeea;font-size:14px;white-space:nowrap;text-align:left}.light-choice:hover,.light-choice.selected{color:var(--gold);background:#f8d58c16}.light-choice svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}.light-label{flex:1}.light-check{min-width:12px;color:var(--gold)}.light-choice:disabled{opacity:.38}@media(max-width:440px){.light-menu{min-width:132px;right:-5px}.light-choice{min-height:43px;font-size:12px}}
+
+/* During true island walking, keep an always visible entry/exit but remove
+   root filmstrip/tool overlays; actual child controls own pointer/keys. */
+.studio-island-walk .studio-footer,.studio-island-walk .tool-rail,.studio-island-walk .studio-shade,.studio-island-walk #studio-panel{display:none!important}
+.studio-island-walk #portal-island-exit{display:inline-flex!important}
