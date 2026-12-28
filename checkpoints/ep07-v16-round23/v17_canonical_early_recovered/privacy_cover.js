@@ -1,0 +1,4 @@
+'use strict';
+// Rebuilt real opaque side shutters. Both markers remain physical; doors
+// move only by mechanical mode, never by answer visibility.
+module.exports=function(T,c){const mat=new T.MeshStandardMaterial({color:0x536163,metalness:.67,roughness:.68}),out={};for(let f of ['A','B']){let sg=f==='A'?-1:1,seat=f==='A'?c.source.seatA:c.source.seatB,g=new T.Group();g.name='actual_marker_privacy_slide_'+f;seat.add(g);let cover=new T.Mesh(new T.BoxGeometry(.008,.126,.128),mat);cover.name='actual_opaque_marker_cover';cover.position.set(sg*.040,0,0);g.add(cover);for(let y of [-.071,.071]){let rail=new T.Mesh(new T.BoxGeometry(.015,.011,.31),mat);rail.name='mark_privacy_slide_real_guide';rail.position.set(sg*.037,y,.075);g.add(rail);}out[f]={cover,set(v){cover.position.z=.15*Math.max(0,Math.min(1,v));g.updateWorldMatrix(true,true);}};}return out;};
