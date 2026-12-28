@@ -1,0 +1,4 @@
+r07_v10_test 0
+walk26_v10_test 0
+terminal_lanes_v10_test 0
+full-campaign-clock-order 0

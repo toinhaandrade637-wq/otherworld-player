@@ -1,0 +1,201 @@
+--- a/ship.js
++++ b/ship.js
+@@ -249,58 +249,15 @@
+  function skin(x,y,side,out=0){let p=hp(x,y,factorAt(y),side);p.z+=side*out;return p;}
+  function stripe(y,w,side,m){let v=[],uv=[],idx=[];for(let [x] of st)for(let e of [-1,1]){let p=skin(x,y+e*w/2,side,.012);v.push(...p.toArray());uv.push((x-XL)/2,(e+1)/2)}for(let i=0;i<st.length-1;i++){let a=i*2;idx.push(...(side>0?[a,a+2,a+1,a+1,a+2,a+3]:[a,a+1,a+2,a+1,a+3,a+2]));}m.side=T.DoubleSide;mesh(geo(v,uv,idx),m,null,shell);}
+  const rub=M.rubber.clone(),mark=mat(0xbfc8c3,.80,.018);mark.side=T.DoubleSide;
+- let fenderMat=null,fenderBead=null;
+- function cacheTyre(){if(!fenderMat){fenderMat=mat(0x444a47,.89,.0);fenderMat.vertexColors=true;fenderMat.name='EP07 naturally worn black marine tyre rubber';fenderMat.userData={ep07PBR:'marineTyreV16',ep07Texture:'marineTyreV16'};}return fenderMat;}
+- function tyreBeadMat(){if(!fenderBead){fenderBead=mat(0x303532,.84,.0);fenderBead.name='EP07 worn tyre sidewall compression bead';fenderBead.userData={ep07PBR:'marineTyreV16',ep07Texture:'marineTyreV16'};}return fenderBead;}
+- // Query the ACTUAL loft triangles near a fender; bounded local X index,
+- // no full scene ray loop during startup. Returns lateral surface at x/y.
+- function fenderPlateZ(x,y,side){
+-  const p=shell.getObjectByName('hull.curved_plates_'+side).geometry.attributes.position,n=sections.length;
+-  let k=0,h=st.length-1;while(h-k>1){let m=(h+k)>>1;if(st[m][0]<x)k=m;else h=m;}
+-  function tri(a,b,c){let ax=p.getX(a),ay=p.getY(a),bx=p.getX(b),by=p.getY(b),cx=p.getX(c),cy=p.getY(c),d=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(d)<1e-10)return null;let u=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/d,v=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/d,w=1-u-v;return Math.min(u,v,w)<-1e-6?null:u*p.getZ(a)+v*p.getZ(b)+w*p.getZ(c);}
+-  for(let i=Math.max(0,k-7);i<=Math.min(st.length-2,k+9);i++)for(let j=0;j<n-1;j++){let a=i*n+j,b=a+n,q=tri(a,b,a+1);if(q!==null)return q;q=tri(a+1,b,b+1);if(q!==null)return q;}return null;
+- }
+-
+-
+  for(let side of [-1,1]){stripe(.96,.105,side,rub);stripe(-2.30,.07,side,rub);stripe(.22,.09,side,M.under);
+   let v=[],uv=[],idx=[];for(let j=0;j<=120;j++){let t=j/120*2*Math.PI,x=3.22*Math.sin(t)-.8,y=.38+.48*Math.sin(2*t),dx=3.22*Math.cos(t),dy=.96*Math.cos(2*t),l=Math.hypot(dx,dy);for(let e of [-1,1]){let d=.073*e,p=skin(x-dy/l*d,y+dx/l*d,side,.016);v.push(...p.toArray());uv.push(j/120,(e+1)/2)}}for(let j=0;j<120;j++){let i=j*2;idx.push(i,i+2,i+1,i+1,i+2,i+3)}mesh(geo(v,uv,idx),mark,null,shell);
+   for(let x of [-15.4,-10.4,5.7,12.4,16.5]){let p=skin(x,.70,side,.095),sl=(halfW(x+.04)-halfW(x-.04))/.08,f=named('hull.actual_tire_fender',shell);f.position.copy(p);f.rotation.y=-side*Math.atan(sl);
+-   // V16 worn real used tyre, not a black uniform donut. The existing
+-   // 0.88m physical envelope and suspension centre are unchanged.
+-   const pp=[[.240,-.065],[.259,-.086],[.283,-.093],[.323,-.089],[.361,-.082],[.401,-.067],[.424,-.045],[.438,-.026],[.438,0],[.438,.026],[.424,.045],[.401,.067],[.361,.082],[.323,.089],[.283,.093],[.259,.086],[.240,.065],[.240,0],[.240,-.065]].map(v=>new T.Vector2(...v));
+-   const tyreMat=cacheTyre(),tg=new T.LatheGeometry(pp,84),tp=tg.attributes.position,tc=[];
+-   // A shallow alternating tread groove is cut into the tread surface, not
+-   // little oversized bricks pasted on it. The worn raised shoulders remain.
+-   for(let i=0;i<tp.count;i++){let a=Math.atan2(tp.getZ(i),tp.getX(i)),rr=Math.hypot(tp.getX(i),tp.getZ(i)),ay=tp.getY(i);
+-    let groove=(.5+.5*Math.cos(a*28+(ay<0?.55:-.55)))>.68?1:0;
+-    let cut=rr>.409?.0045*groove*(1-Math.min(1,Math.abs(ay)/.069)) : 0;
+-    if(cut)tp.setXYZ(i,tp.getX(i)*(rr-cut)/rr,ay,tp.getZ(i)*(rr-cut)/rr);
+-    // Compress only the aft-facing rubber sidewall wherever the original
+-    // freely hung tyre would otherwise pass through the steel plate. This
+-    // recess stays inside the tyre's prior outer axial envelope; outer
+-    // rolling surface/width and the mooring zone never expand.
+-    if(ay*side<=.038){let A=tp.getX(i),B0=tp.getZ(i),z0=ay,cos=Math.cos(f.rotation.y);
+-     for(let k=0;k<3;k++){let p0=new T.Vector3(A,-B0,z0).applyQuaternion(f.quaternion).add(p),Z=fenderPlateZ(p0.x,p0.y,side);if(Z===null)break;let delta=.0015-side*(p0.z-Z);if(delta<=0)break;z0+=side*Math.min(delta/Math.max(.55,cos),.078);}
+-     tp.setY(i,z0);
+-    }
+-    let worn=.74+.11*Math.sin(a*3+.8)+.10*Math.sin(a*7+rr*53),tread=rr>.405?1:0;
+-    let col=(tread?.74:.95)*worn+(groove&&tread?-.09:0);
+-    tc.push(col,col*.985,col*.96);
+-   }
+-   tg.setAttribute('color',new T.Float32BufferAttribute(tc,3));tg.computeVertexNormals();
+-   let tyre=mesh(tg,tyreMat,[0,0,0],f,'fender.true_recessed_tread');tyre.rotation.x=Math.PI/2;
+-   // Compression sidewall witness rings and inner bead have different
+-   // reflectance, both lie inside the original physical tyre envelope.
+-   for(let z of [-.082,.082]){ring(.306,.005,0,0,z,tyreBeadMat(),f,'z');ring(.268,.004,0,0,z,tyreBeadMat(),f,'z');}
+-   // Existing hanging points gain real welded backing plates and padeyes,
+-   // with a doubled line through the upper inner bead. Actual steel hull
+-   // contact remains at the same fender location; no width growth.
+-   let ends=[];
+-   for(let a of [-1,1]){let xx=x+a*.112,h=skin(xx,1.085,side,.006),plate=box(.112,.138,.019,h.x,h.y,h.z,M.steel,shell,'fender.welded_eye_backing');
+-    plate.rotation.y=f.rotation.y;const eyeP=skin(xx,1.085,side,.020);let eye=ring(.038,.010,eyeP.x,eyeP.y,eyeP.z,M.steel,shell,'z');eye.rotation.y=f.rotation.y;ends.push([eyeP.x,eyeP.y,eyeP.z]);}
+-   const Q=(a,b,c)=>new T.Vector3(a,b,c).applyQuaternion(f.quaternion).add(p).toArray();
+-   tube([ends[0],Q(-.10,.421,side*.059),Q(-.09,.326,side*.102),Q(-.075,.215,side*.064),Q(.075,.215,side*.064),Q(.09,.326,side*.102),Q(.10,.421,side*.059),ends[1]],.014,M.rope,shell,false,32);
+-
++   // Real tire profile: hollow bead, broad near-flat running tread, rounded shoulders;
++   // envelope matches the prior Ø.88m fender, no modification to dock physics.
++   let pp=[[.245,-.067],[.28,-.093],[.34,-.093],[.408,-.067],[.438,-.037],[.438,.037],[.408,.067],[.34,.093],[.28,.093],[.245,.067],[.24,0],[.245,-.067]].map(v=>new T.Vector2(...v));let tyre=mesh(new T.LatheGeometry(pp,48),M.rubber,[0,0,0],f);tyre.rotation.x=Math.PI/2;
++   for(let z of [-.079,.079])ring(.308,.008,0,0,z,M.rubber,f,'z');
++   for(let k=0;k<28;k++){let a=k*2*Math.PI/28,b=box(.069,.021,.108,.432*Math.cos(a),.432*Math.sin(a),0,M.rubber,f);b.rotation.z=a-Math.PI/2;}
++   let h=skin(x,1.08,side,.045);tube([[h.x,h.y,h.z],[p.x,p.y+.41,p.z+side*.10],[p.x,p.y+.24,p.z+side*.115],[p.x,p.y+.22,p.z-side*.07]],.018,M.rope,shell,false,20);
+   }
+  }
+  // Welded steel plate butt lines, subtle discoloration only where plates meet; not decorative ribs.
+@@ -486,10 +443,14 @@
+   phone(ex1-.12,1.55,-1,exchange);lamp(-1.35,2.35,exchange);lamp(1.50,2.35,exchange);
+   // Port-side return room. Direct corridor→side door→exterior gate, never via handoff bay.
+   wallX(ex0,ex1,-Z,walls,[[-3.85,-2.0,1.0,2.05,false,M.steel],[-1.35,1.35,.02,2.23,true,M.steel]],false);
+-  for(let x of [ex0,ex1])transverse(x,-Z,-C,walls);wallX(ex0,ex1,-C,walls,[[-1.40,1.40,.02,2.20,true,M.steel]],true);
++  // Candidate internal gravity cell: original exterior gate/wall unchanged.
++  const returnEditable=named(id+'.gravity_editable_return_partition',walls);
++  for(let x of [ex0,ex1])transverse(x,-Z,-C,returnEditable);
++  // Reposition only inner vestibule door to the aft approach; preserves the original port exit via a side bypass.
++  wallX(ex0,ex1,-C,returnEditable,[[-3.20,-1.55,.02,2.20,true,M.steel]],true);
+   if(face==='A'){for(let side of [-1,1]){let d=named('return.cabin_gate.leaf_'+side,l);d.position.set(side*.66,0,-Z);box(1.34,1.10,.085,0,.58,0,M.inner,d);box(1.34,.21,.085,0,2.12,0,M.inner,d);for(let x of [-.61,.61])box(.12,.90,.085,x,1.59,0,M.inner,d);windowX(0,1.59,.012,1.08,.83,d,M.steel);gateCabin.push({s:side,g:d});}box(5.38,.07,.12,0,2.26,-Z,M.dark,l);}
+   for(let side of [-1,1])wallX(ex1,pilot0,side*Z,walls,[[3.20,4.35,.02,2.10,true,M.steel],[4.65,6.48,1.02,2.08,false,M.steel]],false);
+-  transverse(ex1,-C,C,walls,[-.79,.79,2.14]);transverse(pilot0,-Z,Z,walls,[-.74,.74,2.14]);
++  const forwardEditable=named(id+'.gravity_editable_forward_port_jamb',walls);transverse(ex1,-C,C,forwardEditable,[-.79,.79,2.14]);transverse(pilot0,-Z,Z,walls,[-.74,.74,2.14]);
+   const pil=named(id+'.wheelhouse',l),PZ=2.62,PH=H+.56;for(let side of [-1,1])openWallX(pilot0,10.62,0,PH,side*PZ,.12,[[7.03,8.15,1.03,2.47,false,M.steel],[8.32,9.36,1.03,2.47,false,M.steel],[9.51,10.43,1.03,2.47,false,M.steel]],pil);
+   const contour=[[-PZ,10.62],[-2.10,10.95],[-1.38,11.32],[0,pilot1],[1.38,11.32],[2.10,10.95],[PZ,10.62]];
+   for(let j=0;j<contour.length-1;j++){let [z0,x0]=contour[j],[z1,x1]=contour[j+1],dx=x1-x0,dz=z1-z0,w=Math.hypot(dx,dz),p=named('pilot.curved.front_pane',pil);p.position.set((x0+x1)/2,0,(z0+z1)/2);p.rotation.y=Math.atan2(dx,dz);box(.13,1.03,w+.02,0,.515,0,M.paint,p);box(.13,PH-2.53,w+.02,0,(PH+2.53)/2,0,M.paint,p);box(.018,1.50,w-.065,0,1.78,0,M.glass,p).castShadow=false;for(let zz of [-w/2,w/2])box(.14,1.53,.06,0,1.78,zz,M.steel,p);}
+@@ -497,20 +458,6 @@
+   box(.72,.72,3.35,10.30,.37,0,M.inner,pil);box(.80,.08,3.40,10.20,.76,0,M.dark,pil);let wh=ring(.29,.032,9.82,1.12,0,M.wood,pil,'x');for(let k=0;k<6;k++){let a=k*Math.PI/3;rod([9.82,1.12,0],[9.82,1.12+.27*Math.cos(a),.27*Math.sin(a)],.013,M.steel,pil);}
+   if(face==='A'){const sx=.50;pil.scale.x=sx;pil.position.x=pilot0*(1-sx);cap.scale.x=sx;cap.position.x=pilot0*(1-sx);}
+   transverse(x0,-Z,Z,walls,[-.82,.82,2.12]);roofCamber(roof);
+-  // Thin welded eave gutters collect actual cambered roof runoff; drainage
+-  // pipe follows aft bulkhead outside, entirely clear of the central door.
+-  // Mirrored underside uses the existing gravity-relative roof transform.
+-  const drainage=named(id+'.roof_real_drainage',roof);
+-  for(let side of [-1,1]){
+-   let z=side*(Z+.112);
+-   rod([x0-.085,H+.124,z],[pilot0+.06,H+.124,z],.026,M.frame,drainage);
+-   rod([x0-.085,H+.098,z],[pilot0+.06,H+.098,z],.016,M.paint,drainage);
+-   // pipe discharge above weather deck, not a blind hose disappearing into
+-   // room. Actual tuck around aft outer corner; no doorway overlap.
+-   tube([[x0-.095,H+.126,z],[x0-.13,H+.09,z],[x0-.148,H-.01,side*(Z-.04)],[x0-.148,.25,side*(Z-.04)],[x0-.19,.18,side*(Z-.04)],[x0-.23,.18,side*(Z-.04)]],.022,M.frame,drainage,false,30);
+-   for(let y of [.55,1.5,2.20])rod([x0-.08,y,side*(Z-.04)],[x0-.14,y,side*(Z-.04)],.012,M.steel,drainage);
+-  }
+-
+   // Structural transverse beams and lamps aligned with these actual coordinates, compact humane headroom.
+   for(let x=x0+.30;x<pilot0;x+=1.15)box(.09,.105,2*Z-.06,x,H-.0525,0,M.dark,roof);
+   for(let z of [-.74,.74])rod([x0,H-.10,z],[pilot0,H-.10,z],.024,M.dark,roof);
+@@ -617,34 +564,7 @@
+  function bulwark(start,end,profile,parent,name){const xs=[start,...st.filter((_,i)=>i%5===0).map(x=>x[0]).filter(x=>x>start&&x<end),end];
+   for(let side of [-1,1])for(let i=0;i<xs.length-1;i++){let x=xs[i],x1=xs[i+1];if(x1-x<.015)continue;
+    function section(xx){const d=deckWidthAt(xx,'A'),outer=Math.max(.026,d-.042),inner=Math.max(.010,outer-.015),y=deckHeightAt(xx,'A')-U,h=profile(xx);return [[xx,y,side*outer],[xx,y+h,side*outer],[xx,y,side*inner],[xx,y+h,side*inner]];}
+-   let q=section(x),r=section(x1);
+-   // Actual openings cut through the steel bulwark, never dark rectangles
+-   // pasted onto a solid wall. Fore/aft outer geometry and collision AABB
+-   // stay the same; 0.1m drainage slots cannot admit a person.
+-   const drainTargets=name==='stern'?[-17.10,-15.85,-14.35]:[13.55,16.80],leadTargets=name==='stern'?[-17.70,-13.42]:[15.95];
+-   const hit=a=>a.find(t=>t>=x&&t<x1),lead=hit(leadTargets),drain=hit(drainTargets),target=lead??drain;
+-   if(target!==undefined&&x1-x>.22){
+-    const wide=Math.min(lead!==undefined?.26:.30,(x1-x)*.52),f0=T.MathUtils.clamp((target-wide*.5-x)/(x1-x),.13,.64),f1=T.MathUtils.clamp(f0+wide/(x1-x),f0+.16,.87);
+-    const H=Math.min(profile(x),profile(x1)),low=lead!==undefined?Math.min(.20,H*.39):.025,high=lead!==undefined?Math.min(.365,H*.77):.125;
+-    const h0=low/H,h1=Math.max(h0+.12,high/H),X=[0,f0,f1,1],Y=[0,h0,h1,1],v=[],uv=[],ix=[];
+-    const P=(t,h,inset)=>{const k=inset?2:0;let a=q[k].map((z,i)=>T.MathUtils.lerp(z,r[k][i],t)),b=q[k+1].map((z,i)=>T.MathUtils.lerp(z,r[k+1][i],t));return a.map((z,i)=>T.MathUtils.lerp(z,b[i],h));};
+-    const quad=(a,b,c,d,reverse=false)=>{let k=v.length/3;for(let p of [a,b,c,d]){v.push(...p);uv.push(p[0]-XL,p[1]);}ix.push(...(reverse?[k,k+2,k+1,k+2,k+3,k+1]:[k,k+1,k+2,k+2,k+1,k+3]));};
+-    for(let k=0;k<2;k++)for(let u=0;u<3;u++)for(let h=0;h<3;h++)if(!(u===1&&h===1)){
+-     quad(P(X[u],Y[h],k),P(X[u+1],Y[h],k),P(X[u],Y[h+1],k),P(X[u+1],Y[h+1],k),!!(k^(side<0)));
+-    }
+-    // Complete top/bottom/end caps and all four true through-thickness reveals.
+-    for(let h of [0,1])quad(P(0,h,0),P(1,h,0),P(0,h,1),P(1,h,1),!!(h^(side<0)));
+-    for(let u of [0,1])quad(P(u,0,0),P(u,1,0),P(u,0,1),P(u,1,1),!!(u^(side<0)));
+-    for(let h of [h0,h1])quad(P(f0,h,0),P(f1,h,0),P(f0,h,1),P(f1,h,1),!!((h===h1)^(side<0)));
+-    for(let u of [f0,f1])quad(P(u,h0,0),P(u,h1,0),P(u,h0,1),P(u,h1,1),!!((u===f1)^(side<0)));
+-    // Exact historic segment vertices retained in bounds; still real mesh,
+-    // no independent enlarged nav obstacle or fake closed interior plate.
+-    for(let p of q.concat(r)){v.push(...p);uv.push(p[0]-XL,p[1]);}
+-    const m=mesh(geo(v,uv,ix),M.paint,null,parent,name+(lead!==undefined?'.through_fairlead.':'.through_scupper.')+side+'.'+i);
+-    m.userData.aperture={kind:lead!==undefined?'fairlead':'scupper',outer:P((f0+f1)/2,(h0+h1)/2,0),inner:P((f0+f1)/2,(h0+h1)/2,1),edge:P(f0,h0,0),end:P(f1,h1,0)};
+-   }else{
+-    let pts=q.concat(r),v=pts.flat(),uv=pts.flatMap(p=>[p[0]-XL,p[1]]),ix=[0,4,1,1,4,5,2,3,6,3,7,6,1,5,3,3,5,7,0,2,4,2,6,4,0,1,2,1,3,2,4,6,5,5,6,7];if(side<0)for(let k=0;k<ix.length;k+=3)[ix[k+1],ix[k+2]]=[ix[k+2],ix[k+1]];mesh(geo(v,uv,ix),M.paint,null,parent);
+-   }
++   let q=section(x),r=section(x1),pts=q.concat(r),v=pts.flat(),uv=pts.flatMap(p=>[p[0]-XL,p[1]]),ix=[0,4,1,1,4,5,2,3,6,3,7,6,1,5,3,3,5,7,0,2,4,2,6,4,0,1,2,1,3,2,4,6,5,5,6,7];if(side<0)for(let k=0;k<ix.length;k+=3)[ix[k+1],ix[k+2]]=[ix[k+2],ix[k+1]];mesh(geo(v,uv,ix),M.paint,null,parent);
+    const top=[q[1][0],q[1][1],(q[1][2]+q[3][2])*.5],top1=[r[1][0],r[1][1],(r[1][2]+r[3][2])*.5];rod(top,top1,.032,M.dark,parent);
+   }
+  }
+@@ -683,17 +603,57 @@
+  function phoneBounds(o,face,out){let m=new T.Matrix4().multiplyMatrices(root.matrixWorld.clone().invert(),o.matrixWorld),base=face==='A'?U:L,sign=face==='A'?1:-1;
+  for(let i=0;i<o.userData.telephoneCollision.length;i++){let p=o.userData.telephoneCollision[i],b=new T.Box3(new T.Vector3(...p.min),new T.Vector3(...p.max)).applyMatrix4(m),lo=Math.min(sign*(b.min.y-base),sign*(b.max.y-base)),hi=Math.max(sign*(b.min.y-base),sign*(b.max.y-base));if(hi<.11||lo>2.35||b.max.x-b.min.x<.018||b.max.z-b.min.z<.018)continue;out.push({face,id:'phone:'+o.id+':'+i,dynamic:false,active:true,xMin:b.min.x,xMax:b.max.x,yMin:b.min.y,yMax:b.max.y,zMin:b.min.z,zMax:b.max.z});}
+  }
++ // Geometry-only correctly split prototype: all calculations in original ship root datum.
++ const gravityCutStats=[];
++ function gravitySubtract(mesh0,lo,hi,kind){
++  mesh0.updateWorldMatrix(true,false);const at=mesh0.geometry.attributes,idx=mesh0.geometry.index;
++  const inv=root.matrixWorld.clone().invert(),m=new T.Matrix4().multiplyMatrices(inv,mesh0.matrixWorld),nm=new T.Matrix3().getNormalMatrix(m),geo=mesh0.geometry;
++  const b0=new T.Box3().setFromBufferAttribute(at.position).applyMatrix4(m);if(!b0.intersectsBox(new T.Box3(new T.Vector3(...lo),new T.Vector3(...hi))))return;
++  const read=i=>({p:new T.Vector3().fromBufferAttribute(at.position,i),n:new T.Vector3().fromBufferAttribute(at.normal,i),uv:at.uv?new T.Vector2().fromBufferAttribute(at.uv,i):new T.Vector2()});
++  const mix=(a,b,t)=>({p:a.p.clone().lerp(b.p,t),n:a.n.clone().lerp(b.n,t).normalize(),uv:a.uv.clone().lerp(b.uv,t)});
++  function planes(poly,axis,limit,sg){let yes=[],no=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],av=(a.p.clone().applyMatrix4(m).getComponent(axis)-limit)*sg,bv=(b.p.clone().applyMatrix4(m).getComponent(axis)-limit)*sg,ai=av>=-1e-7,bi=bv>=-1e-7;(ai?yes:no).push(a);if(ai!==bi){let v=mix(a,b,av/(av-bv));yes.push(v);no.push(v);}}return [yes,no];}
++  let outputs=Array.from({length:6},()=>({p:[],n:[],uv:[]})),removed=0,kept=0;
++  const write=(P,o)=>{for(let j=1;j<P.length-1;j++)for(let a of [P[0],P[j],P[j+1]]){o.p.push(...a.p.toArray());o.n.push(...a.n.toArray());o.uv.push(...a.uv.toArray());}};
++  const count=idx?idx.count:at.position.count;
++  for(let i=0;i<count;i+=3){let P=[read(idx?idx.getX(i):i),read(idx?idx.getX(i+1):i+1),read(idx?idx.getX(i+2):i+2)];for(let axis=0;axis<3&&P.length>=3;axis++){for(let k=0;k<2&&P.length>=3;k++){const [inside,outside]=planes(P,axis,k?hi[axis]:lo[axis],k?-1:1);if(outside.length>=3){write(outside,outputs[axis*2+k]);kept++;}P=inside;}}if(P.length>=3)removed++;}
++  if(!removed)return;
++  let parent=mesh0.parent,name=mesh0.name||kind;
++  const pieces=[];
++  for(let o of outputs){if(!o.p.length)continue;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(o.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(o.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(o.uv,2));g.computeBoundingBox();g.computeBoundingSphere();const piece=new T.Mesh(g,mesh0.material);piece.name=name+'_actual_cut_piece_'+pieces.length;piece.position.copy(mesh0.position);piece.quaternion.copy(mesh0.quaternion);piece.scale.copy(mesh0.scale);piece.castShadow=mesh0.castShadow;piece.receiveShadow=mesh0.receiveShadow;parent.add(piece);pieces.push(piece);}
++  // Central transfer later expects a single named connected deck mesh. Merge its clipped triangles without altering transform.
++  if(kind==='deck'||kind==='service_skin'){let p=[],n=[],uv=[];for(let o of outputs){p.push(...o.p);n.push(...o.n);uv.push(...o.uv);}let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeBoundingBox();g.computeBoundingSphere();mesh0.geometry=g;for(let q of pieces)parent.remove(q);}
++  else parent.remove(mesh0);
++  gravityCutStats.push({name,kind,removed,pieces:pieces.length,kept});geo.dispose();
++ }
++ root.updateMatrixWorld(true);
++ // Deck opening sized to actual spherical-section curved shell at deck plane,
++ // not the entire bounding rectangle. z accommodates .8m shifted lanes.
++ const gravityHole={x0:-.61,x1:2.99,z0:-.065,z1:1.665};
++ for(let face of ['upper','lower']){const deck=root.getObjectByName('deck.'+face+'.walk');gravitySubtract(deck,[gravityHole.x0,-9,gravityHole.z0],[gravityHole.x1,9,gravityHole.z1],'deck');}
++ for(let layer of layers){for(let name of [layer===upper?'upper.gravity_editable_return_partition':'lower.gravity_editable_return_partition',layer===upper?'upper.gravity_editable_forward_port_jamb':'lower.gravity_editable_forward_port_jamb']){let g=root.getObjectByName(name);if(!g)throw Error('gravity editable wall missing');let original=[];g.traverse(o=>{if(o.isMesh)original.push(o)});for(let o of original)gravitySubtract(o,[-1.80,-4.63,-.065],[3.42,3.43,1.665],'editable_wall');}}
++ // Actual trimmed steel opening frame. Side members sit outside the cut;
++ // actual track supports at end connect to retained deck, not hidden collider.
++ for(let [L,base,sign] of [[upper.layer,U,1],[lower.layer,-2.45,-1]]){
++  const frame=named('gravity.actual_deck_cut_steel_frame',L);
++  for(let z of [gravityHole.z0-.055,gravityHole.z1+.055])box(gravityHole.x1-gravityHole.x0+.22,.15,.11,(gravityHole.x0+gravityHole.x1)/2,-.095,z-OFFSET,M.steel,frame);
++  for(let x of [gravityHole.x0-.055,gravityHole.x1+.20])box(.11,.15,gravityHole.z1-gravityHole.z0+.22,x,-.095,(gravityHole.z1+gravityHole.z0)/2-OFFSET,M.steel,frame);
++ }
++ // Independent service-hatch trial: crop only original outer skin triangles
++ // in measured port-facing loading envelope, preserve all fender group UUIDs.
++ root.updateMatrixWorld(true);
++ const serviceHole={x0:.665,x1:5.255,y0:-1.72,y1:.53,z0:5.20,z1:7.20};
++ for(let o of shell.children.slice())if(o.isMesh)gravitySubtract(o,[serviceHole.x0,serviceHole.y0,serviceHole.z0],[serviceHole.x1,serviceHole.y1,serviceHole.z1],'service_skin');
+  root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}
+  function getWalkObstacles(){root.updateMatrixWorld(true);const a=stat.slice();for(let {g} of gateCabin.concat(gateRail).concat(sternLeaves))boundsFor(g,'A',a,true,true);boundsFor(apron,'A',a,true,true);a[a.length-1].active=!sternOpen;for(let {g,face} of passengerGates)boundsFor(g,face,a,true,true);for(let {leaf} of gateLeaves.concat(departLeaves))boundsFor(leaf,'A',a,true,true);if(terminalIsText)boundsFor(bank,'A',a,true,true);for(let d of lightDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of storageDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of splitSlides)boundsFor(d.slide,'A',a,true,true);if(separationProgress>.42)boundsFor(splitPanel,'A',a,true,true);return a;}
+  function getWalkSurfaces(){let out=[];for(let face of ['A','B']){const b=face==='A'?U:L;
+   function strip(a,c){let mid=(a+c)*.5,ww=Math.min(deckWidthAt(a,face),deckWidthAt(c,face),deckWidthAt(mid,face))-.09,yy=deckHeightAt(mid,face),y0=deckHeightAt(a,face),y1=deckHeightAt(c,face);if(ww<.16)return;out.push({face,id:'deck_strip',xMin:a,xMax:c,zMin:RZ(-ww),zMax:RZ(ww),y:yy,yMin:Math.min(y0,y1)-.01,yMax:Math.max(y0,y1)+.01});}
+   for(let a=-18.45;a< -14.0-1e-5;a+=.16)strip(a,Math.min(-14,a+.16));strip(-14,-4.15);strip(-4.15,3.05);strip(3.05,9.8);for(let a=9.8;a<18.3-1e-5;a+=.16)strip(a,Math.min(18.3,a+.16));
+   for(let [xMin,xMax,zMin,zMax] of [[ex0,ex1,4.20,4.60],[-1.43,1.43,4.28,4.76]])out.push({face,id:'quay_platform',xMin,xMax,zMin:RZ(zMin),zMax:RZ(zMax),y:b,yMin:b-.03,yMax:b+.03});out.push({face,id:'actual_passenger_inboard_deck',active:true,xMin:2.95,xMax:4.75,zMin:5.80,zMax:6.53,y:b,yMin:b-.015,yMax:b+.015});out.push({face,id:'actual_passenger_landing',active:anchor.passengerGateOpen,xMin:2.95,xMax:4.75,zMin:6.18,zMax:6.91,y:b,yMin:b-.015,yMax:b+.015});if(face==='A')out.push({face,id:'return_extension',xMin:-1.39,xMax:1.39,zMin:RZ(-4.64),zMax:RZ(-4.28),y:b,yMin:b-.03,yMax:b+.03});
+- }{const y=deckHeightAt(-18.31,'A')+.06;out.push({face:'A',id:'actual_stern_boarding_apron',active:sternOpen,xMin:-18.97,xMax:-18.29,zMin:RZ(-1.17),zMax:RZ(1.17),y,yMin:y-.015,yMax:y+.015});}return out;}
++ }{const y=deckHeightAt(-18.31,'A')+.06;out.push({face:'A',id:'actual_stern_boarding_apron',active:sternOpen,xMin:-18.97,xMax:-18.29,zMin:RZ(-1.17),zMax:RZ(1.17),y,yMin:y-.015,yMax:y+.015});}const clipped=[];for(let d of out){if(d.id!=='deck_strip'||d.xMax<=gravityHole.x0||d.xMin>=gravityHole.x1||d.zMax<=gravityHole.z0||d.zMin>=gravityHole.z1){clipped.push(d);continue;}const q=(xMin,xMax,zMin,zMax)=>{if(xMax>xMin+1e-6&&zMax>zMin+1e-6)clipped.push({...d,xMin,xMax,zMin,zMax})};let a=Math.max(d.xMin,gravityHole.x0),b=Math.min(d.xMax,gravityHole.x1);q(d.xMin,a,d.zMin,d.zMax);q(b,d.xMax,d.zMin,d.zMax);q(a,b,d.zMin,gravityHole.z0);q(a,b,gravityHole.z1,d.zMax);}return clipped;}
+  // Static batching is local to actual functional groups; doors/gate/interaction identities remain independent.
+  function batch(g){for(let ch of g.children.slice())if(ch.isGroup)batch(ch);let groups=new Map();for(let ch of g.children.slice()){if(!ch.isMesh||ch.name||ch.isInstancedMesh||Array.isArray(ch.material)||!ch.geometry?.attributes?.normal)continue;let k=ch.material.uuid+'|'+ch.castShadow+'|'+ch.receiveShadow;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(ch);}
+   for(let a of groups.values()){if(a.length<3)continue;let v=[],n=[],uv=[],idx=[],off=0;for(let o of a){o.updateMatrix();let at=o.geometry.attributes,nm=new T.Matrix3().getNormalMatrix(o.matrix);for(let i=0;i<at.position.count;i++){v.push(...new T.Vector3().fromBufferAttribute(at.position,i).applyMatrix4(o.matrix).toArray());n.push(...new T.Vector3().fromBufferAttribute(at.normal,i).applyMatrix3(nm).normalize().toArray());uv.push(at.uv?at.uv.getX(i):0,at.uv?at.uv.getY(i):0);}if(o.geometry.index)for(let j=0;j<o.geometry.index.count;j++)idx.push(off+o.geometry.index.getX(j));else for(let j=0;j<at.position.count;j++)idx.push(off+j);off+=at.position.count;}
+    let ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(v,3));ge.setAttribute('normal',new T.Float32BufferAttribute(n,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(idx);ge.computeBoundingSphere();let q=new T.Mesh(ge,a[0].material);q.castShadow=a[0].castShadow;q.receiveShadow=a[0].receiveShadow;q.name='static_batch';for(let o of a){g.remove(o);o.geometry.dispose();}g.add(q);
+   }
+- }batch(root);const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,passengerGates};
++ }batch(root);const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,gravityCutStats,gravityHole,serviceHole,hullSkin:(x,y,side)=>skin(x,y,side).add(new T.Vector3(0,0,OFFSET)),getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,passengerGates};
+ };})();

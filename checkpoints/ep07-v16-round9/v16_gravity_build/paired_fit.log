@@ -1,0 +1,66 @@
+{
+  "total": 100.26526803190927,
+  "order": [
+    {
+      "id": "B",
+      "from": 0,
+      "to": 30.741975511965975,
+      "duration": 30.741975511965975,
+      "start": 0
+    },
+    {
+      "id": "A",
+      "from": 0,
+      "to": 26.371975511965974,
+      "duration": 26.371975511965974,
+      "start": 30.741975511965975
+    },
+    {
+      "id": "A",
+      "from": 26.371975511965974,
+      "to": 45.76263401595464,
+      "duration": 19.390658503988664,
+      "start": 57.113951023931946
+    },
+    {
+      "id": "B",
+      "from": 30.741975511965975,
+      "to": 54.50263401595464,
+      "duration": 23.760658503988665,
+      "start": 76.5046095279206
+    }
+  ],
+  "frames": 6017,
+  "coarseOverlapFrames": 418,
+  "firstOverlap": 546,
+  "lastOverlap": 5470,
+  "hits": [],
+  "max": {
+    "A": 0.031249277305359868,
+    "B": 0.03124941588942498
+  },
+  "ids": [
+    {
+      "same": true,
+      "parentSame": true
+    },
+    {
+      "same": true,
+      "parentSame": true
+    },
+    {
+      "same": true,
+      "parentSame": true
+    },
+    {
+      "same": true,
+      "parentSame": true
+    },
+    {
+      "same": true,
+      "parentSame": true
+    }
+  ],
+  "clock": 1080,
+  "route": "down"
+}

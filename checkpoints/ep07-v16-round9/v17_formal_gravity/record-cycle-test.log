@@ -1,0 +1,5 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+FIRST_REAL_RECORDER {"elapsed":4.583425,"frames":275,"handError":5.687116766346677e-14,"tag":"机关拟音样本 · 非人物录音","sha":"1a69e1ebe0e83bf5d7d810d9bd3e3fba1e04de47f38ff02931863ab623033bdc","sourceUUID":"9c05d3d5-2239-49ec-8b99-effffb1bd4ed","source":[-0.3099999999999743,-2.0500000000000003,418.7366666666667],"actor":"orig:chen","distance":5.650997945299399}
+FIRST_HOME 9.150183 274
+SECOND_REAL_RECORDER_READ {"elapsed":1084.583425,"originalVisit":1,"sha":"1a69e1ebe0e83bf5d7d810d9bd3e3fba1e04de47f38ff02931863ab623033bdc","sourceUUID":"9c05d3d5-2239-49ec-8b99-effffb1bd4ed","markerUUID":"7d903e92-2d96-49c4-9d35-d8d921fee50d","score":0,"recordingUnchanged":true,"bridgeTransportVerified":false,"authorAudioVerified":false}
+EVIDENCE_DRY_STOP 1129.850397 original actor recording state persisted, no key submitted: actual author audio and same bridge marker carrier route not proved

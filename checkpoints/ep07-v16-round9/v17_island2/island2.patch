@@ -1,0 +1,141 @@
+--- a/islands.js
++++ b/islands.js
+@@ -442,19 +442,32 @@
+ 
+     let target=y;
+     if(s===2&&!B){
+-      // Low windswept chalk moor: elongated gentle ridge, exposed shallow beds, never a new peak.
+-      const low=10.4*field(-7,zc-2,59,36)+1.1*field(27,zc+7,30,24);
+-      const wash=smooth(.55,.88,noise2(xx*.10+zz*.025+17,zz*.046+33))*smooth(2,8,low);
+-      const bed=low+.06*xx-.045*zz,unit=bed/2.0,fr=unit-Math.floor(unit);
+-      target=low-1.0*wash+.65*(smooth(.14,.80,fr)-fr)*smooth(3,7,low)+.38*(noise2(xx*.079,zz*.068)-.5);
++      // V17: asymmetrical low open moor, with drainage swale between grass-covered shoulders.
++      const low=7.6*field(-22,zc-3,48,39)+4.0*field(27,zc+8,29,31);
++      const wash=(1-smooth(2.0,9.5,Math.abs(xx-8-.30*(zz-zc))))*smooth(74,86,zz);
++      const bed=(low+.08*xx-.044*zz)/2.0,fr=bed-Math.floor(bed);
++      target=low-1.25*wash+.48*(smooth(.12,.78,fr)-fr)*smooth(3,7,low)+.38*(noise2(xx*.079,zz*.068)-.5);
+     }else if(s===2&&B){
+-      // White-chalk view: one inclined long fault scarp and a shorter
+-      // oblique lower shoulder, sharing a broad foot behind the village.
+-      // Remove the six independent superposed fins and groove grid entirely.
+-      const skirt=5.4*field(-4,zc-3,49,34)+2.1*field(10,zc+9,31,28);
+-      const main=faultRidge(xx,zz,[[-50,zc-4,0,20,26],[-36,zc+2,19,19,27],[-19,zc+8,35,20,26],[-4,zc+10,39,19,28],[12,zc+4,31,23,27],[30,zc-4,20,22,25],[49,zc-8,0,21,27]],53);
+-      const side=faultRidge(xx,zz,[[-35,zc-10,0,15,22],[-18,zc-6,14,16,20],[0,zc-4,18,19,25],[20,zc-9,16,17,24],[39,zc-13,0,17,23]],17);
+-      target=foldedErosion(xx,zz,skirt+Math.max(main,side),53,-.54);
++      // V17 connected oblique chalk scarp: three unequal summits, two real saddles
++      // and one low foreground buttress. Linear crest interpolation avoids the
++      // smoothed bell/identical fins seen in V16. No disconnected rock props.
++      const skirt=4.2*field(-12,zc-5,52,36)+1.2*field(24,zc+7,35,30);
++      const pts=[[-59,zc-8,0,19,20],[-48,zc-4,12,17,22],[-38,zc+3,31,19,20],[-30,zc+9,40,20,17],[-23,zc+11,35,20,18],[-14,zc+5,23,16,22],[-3,zc+8,33,18,20],[6,zc+8,44,18,19],[14,zc+13,37,18,17],[21,zc+7,21,19,20],[31,zc+1,29,20,22],[38,zc+1,25,21,21],[53,zc-6,0,20,22]];
++      let H=0,profile=0;
++      if(xx>=pts[0][0]&&xx<=pts[pts.length-1][0]){
++        let k=0;while(k<pts.length-2&&xx>pts[k+1][0])k++;
++        const a=pts[k],b=pts[k+1],t=(xx-a[0])/(b[0]-a[0]),u=mix(t,smooth(0,1,t),.11);
++        H=mix(a[2],b[2],u);
++        const C=mix(a[1],b[1],t)+.65*(noise2(xx*.11+8,zz*.085)-.5);
++        const D=zz-C,q=Math.abs(D)/mix(D<0?a[3]:a[4],D<0?b[3]:b[4],t);
++        const lip=.085+.04*noise2(xx*.14+17,C*.12);
++        profile=H*(q<lip?mix(1,.96,q/lip):q<.57?mix(.96,.50,(q-lip)/(.57-lip)):q<.94?mix(.50,.17,(q-.57)/.37):.17*(1-smooth(.94,1.48,q)));
++        const gull=(1-smooth(1.15,4.9,Math.abs(xx+14-.30*(zz-zc))))*smooth(77,86,zz)*(1-smooth(107,121,zz));
++        profile=Math.max(0,profile-3.5*gull*smooth(8,18,profile));
++      }
++      const bed=(profile+.18*xx-.095*zz)/4.8,fr=bed-Math.floor(bed);
++      const slab=(smooth(.17,.27,fr)-smooth(.48,.55,fr))*.90;
++      target=foldedErosion(xx,zz,skirt+profile,53,-.54)+slab*smooth(6,16,profile);
+     }else if(s===3&&!B){
+       const skirt=4.8*field(0,zc-2,57,38);
+       // V16 one connected eroded fault block. Unequal cliff spurs flank
+@@ -552,6 +565,12 @@
+     y=Math.max(1.2,mix(y,Math.max(1.2,target),blend));
+    }
+  }
++ if(s===2&&terrainReliefEnabled&&z>56&&z<78){
++   const back=smooth(56,62,z)*(1-smooth(72,78,z))*(1-smooth(.76,.95,r));
++   const bank=(B?2.15:1.12)*back*(.65+.35*noise2(X*.09+14,Z*.065));
++   const hollow=(1-smooth(2,8,Math.abs(X-(B?17:-14)-.13*(Z-64))))*back;
++   if(back>0){terrainReliefTouched=true;y+=bank-.35*hollow;}
++ }
+  if(r>.955)y=mix(y,-.14,smooth(.955,1.02,r));
+  const gradeRect=(x0,x1,z0,z1,top,feather=1.5)=>{let dx=Math.max(x0-x,0,x-x1),dz=Math.max(z0-z,0,z-z1),inside=1-smooth(.15,feather,Math.hypot(dx,dz)),target=top-.15;if(inside>0&&y>target)y=mix(y,target,inside);};
+  const gradeLine=(ax,az,bx,bz,lo,hi,width)=>{let dx=bx-ax,dz=bz-az,t=cl(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1),d0=Math.hypot(x-(ax+t*dx),z-(az+t*dz)),w0=1-smooth(width*.5+.35,width*.5+1.65,d0),target=mix(lo,hi,t)-.15;if(w0>0&&y>target)y=mix(y,target,w0);};
+@@ -1441,7 +1460,10 @@
+ function whiteCottage(x,z,w,d,H,ground,stilt,gableFront,accent){
+  const y=ground+stilt,F=z-d/2,K=z+d/2,D=.30,doorX=x-w*.25,i=x<-25?0:x<-9?1:x<8?2:x<25?3:4;
+  // Existing older low service cottage vs taller repaired workshop roofline.
+- H+=i===1?-.43:i===3?.37:0;
++ // V17 distinct occupied house types: modest single-storey, low service
++ // cottage, tall central residence, broad lower home, hipped corner house.
++ // The original wall envelope, entrance coordinates and all floor datums stay.
++ H=[3.35,2.88,H,3.22,3.05][i];
+  const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=sampleWallWeather(wallBase,x,z,y,H,false),stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
+  let glass=cache.__chalkGlass;if(!glass){glass=cache.__chalkGlass=new T.MeshPhysicalMaterial({name:'EP07 chalk cottage glazing',color:0x7e9392,roughness:.15,metalness:.05,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide,ior:1.5,envMapIntensity:.65});glass.userData={ep07Glass:true};}
+  foundation(x,z,w,d,y+.05);box(x,y-.05,z,w+.18,.20,d+.17,stone);
+@@ -1491,10 +1513,20 @@
+  box(doorX,y+2.04,F-.12,1.13,.16,.22,stone);
+  // Actual period-specific door overhang, fixed ledger and diagonal bracing.
+  if(i===1||i===3||i===4){const [WW,depth]=i===1?[1.94,.78]:i===3?[2.66,1.12]:[1.56,.44],drop=depth*.19,ang=Math.atan2(drop,depth),Y=y+2.38;
+-  box(doorX,Y-drop*.5,F-depth*.5,WW,.12,Math.hypot(drop,depth),slate,-ang,0,0);
++  box(doorX,Y-drop*.5,F-depth*.5,WW,.12,Math.hypot(drop,depth),slate,0,-ang,0);
+   box(doorX,Y-.12,F-.14,WW,.13,.17,timber);
+   for(let a of [-1,1])beam([doorX+a*(WW*.5-.12),Y-.48,F-.18],[doorX+a*(WW*.5-.12),Y-drop-.08,F-depth+.08],.07,timber);
+   box(doorX,Y-drop-.055,F-depth,WW,.12,.09,lead);
++  if(i===3){
++   // A real open porch shelter for coastal rain: two square stone piers
++   // bear under the eave, not a new detached house or obstructing threshold.
++   const px=WW*.5-.20,Z=F-depth+.14,capY=Y-drop+.035,baseY=y;
++   for(let sg of [-1,1]){
++    box(doorX+sg*px,(capY+baseY)*.5,Z,.24,capY-baseY,.24,stone);
++    box(doorX+sg*px,baseY+.085,Z,.36,.17,.36,stone);
++    box(doorX+sg*px,capY-.055,Z,.35,.11,.35,stone);
++   }
++  }
+  }box(doorX-.42,y+1.025,F+.43,.065,1.86,.83,door);box(doorX-.42,y+1.075,F+.73,.10,.08,.06,m.steel);
+  // Side and rear glazing, with genuine thickness and independent reveals.
+  for(let s0 of [-1,1]){let X=x+s0*(w/2-D/2),Z=z+(i%2?.9:-.6),W=i===2?1.0:1.21,ht=1.05;
+@@ -1504,7 +1536,24 @@
+  let bw=i===4?1.45:1.14,bx=x+(i%2?1.4:-1.1);
+  skin('z',K,x-w/2,x+w/2,y+.05,y+.42,[],stone);skin('z',K,x-w/2,x+w/2,y+.42,y+H,[[bx-bw/2,bx+bw/2,y+1.03,y+2.19]]);aperture('z',K,1,bx,y+1.61,bw,1.16,2);
+  // Thick, slate-shingled roof volumes, ridge and eaves. (No thin decorative strips on tile faces.)
+- const rise=(gableFront?w:d)*((i===2?.37:.30)+rr(0,.07)),U=w/2+.25,V=d/2+.27,run=gableFront?U:V,ang=Math.atan2(rise,run),L=Math.hypot(rise,run);
++ const rand=rr(0,.07),rise=(gableFront?w:d)*([.29,.23,.37,.26,.24][i]+rand*.32),U=w/2+.25,V=d/2+.27,run=gableFront?U:V,ang=Math.atan2(rise,run),L=Math.hypot(rise,run);
++ const hip=i===4,hipHalf=Math.max(.6,V-U*.82);
++ // i4: closed four-sided hipped slate roof, no attic gable pretending to
++ // open into empty air. Each actual roof panel is a shallow solid prism.
++ if(hip){
++   const Y=y+H,pt=(a,b,c)=>[x+a,Y+b,z+c],A=pt(-U,0,-V),B0=pt(U,0,-V),C=pt(U,0,V),D0=pt(-U,0,V),E=pt(0,rise,-hipHalf),F0=pt(0,rise,hipHalf);
++   const quad=(points)=>{
++    const n=points.length,v=[],uv=[],index=[],add=(p,h)=>{v.push(p[0],p[1]+h,p[2]);uv.push(p[0]*.30,p[2]*.30);};
++    for(const q of points)add(q,0);for(const q of points)add(q,-.13);
++    for(let q=1;q<n-1;q++){index.push(0,q,q+1,n,n+q+1,n+q);}
++    for(let q=0;q<n;q++){let next=(q+1)%n;index.push(q,next,n+next,q,n+next,n+q);}
++    const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(v,3));gg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));gg.setIndex(index);gg.computeVertexNormals();mesh(gg,slate,'Island 2 hipped solid slate panel');
++   };
++   // Vertex order gives upward roof face normals.
++   quad([A,E,B0]);quad([B0,E,F0,C]);quad([C,F0,D0]);quad([D0,F0,E,A]);
++   for(let S of [[A,B0],[B0,C],[C,D0],[D0,A]])beam(S[0],S[1],.10,lead);
++   for(let S of [[A,E],[B0,E],[C,F0],[D0,F0],[E,F0]])beam(S[0],S[1],.10,slate);
++ }else{
+  for(let sg of [-1,1]){
+   if(gableFront)box(x+sg*U*.5,y+H+rise*.5,z,L,.135,V*2,slate,0,0,-sg*ang);
+   else box(x,y+H+rise*.5,z+sg*V*.5,U*2,.135,L,slate,0,sg*ang,0);
+@@ -1523,9 +1572,10 @@
+   let wm=mesh(ge,wall,'Island 2 solid chalk gable');if(gableFront)wm.position.set(x,y+H,z+sg*d/2);else{wm.position.set(x+sg*w/2,y+H,z);wm.rotation.y=Math.PI/2;}
+   if(attic){if(gableFront)aperture('z',z+sg*d/2,sg,x,y+H+gy,gw,gh,2);else aperture('x',x+sg*w/2,sg,z,y+H+gy,gw,gh,2);}
+  }
++ } // original gables are retained on four houses
+  // Actual double chimney variants, seated below the slope, independent from house roof orientation.
+  const chCount=i===1||i===2?2:1;
+- for(let c=0;c<chCount;c++){let cx=x+(c?-.23:.22)*w,cz=z+(i%2?.18:-.14)*d,rel=gableFront?Math.abs(cx-x)/U:Math.abs(cz-z)/V,seat=y+H+rise*(1-rel)-.16,top=seat+(i===2?1.55:1.24),CW=c?.50:.66;box(cx,(seat+top)*.5,cz,CW,top-seat,.59,stone);box(cx,top+.057,cz,CW+.19,.115,.78,lead);for(let sg of [-1,1])cyl(cx+sg*.16,top+.22,cz,.094,.34,lead);}
++ for(let c=0;c<chCount;c++){let cx=x+(c?-.23:.22)*w,cz=z+(i%2?.18:-.14)*d,rel=hip?Math.max(Math.abs(cx-x)/U,Math.max(0,(Math.abs(cz-z)-hipHalf)/(V-hipHalf))):gableFront?Math.abs(cx-x)/U:Math.abs(cz-z)/V,seat=y+H+rise*(1-rel)-.16,top=seat+(i===2?1.55:1.24),CW=c?.50:.66;box(cx,(seat+top)*.5,cz,CW,top-seat,.59,stone);box(cx,top+.057,cz,CW+.19,.115,.78,lead);for(let sg of [-1,1])cyl(cx+sg*.16,top+.22,cz,.094,.34,lead);}
+  // Drain each roof end to the foundation. Pairs of clips physically tie downpipe back to wall.
+  let gutterX=gableFront?x+U:x+w*.42,gutterZ=gableFront?z-d*.42:F-.27;
+  pipe([gutterX,y+H-.12,gutterZ],[gutterX,y+.27,gutterZ],.042,lead);
+@@ -2081,7 +2131,7 @@
+  });
+  for(let x of [-22,-7.5,7.5,22])lamp(x,29.6,0,3.5);
+  // The inland grass is a living moor, not raised exhibition beds. No sixth white house.
+- for(let x of [-26,-13,0,13,26])for(let j=0;j<3;j++)shrub(x-2.3+j*2.3,56.8,rr(.55,.92));
++ for(let [x,z0,scale] of [[-32,54.8,.60],[-29.5,57.1,.91],[-24,59.4,.74],[-17.7,56.2,.47],[-16,58.8,.67],[-6.7,57.8,.54],[-5.4,60.4,.88],[7.3,55.6,.64],[9.2,58.5,.60],[11.4,60.0,.87],[22.4,56.3,.62],[23.6,59.8,.81],[29.7,57.3,.53],[33.1,56.1,.76],[34.6,59.2,.91]]){rr(.55,.92);shrub(x,z0,scale);}
+  // No sixth detached building: this is exactly a five-cottage settlement.
+  anchors.landmark='五栋白屋';anchors.boatSide=B?'west':'east';
+ }

@@ -1,0 +1,92 @@
+{
+  "oldPortGateApproach": {
+    "count": 528,
+    "max": 0.02750000000000008,
+    "end": {
+      "x": 0,
+      "y": 1.25,
+      "z": -0.5
+    }
+  },
+  "oldPortGateReturn": {
+    "count": 528,
+    "max": 0.02750000000000008,
+    "end": {
+      "x": -10.25,
+      "y": 1.25,
+      "z": 0.8500000000000001
+    }
+  },
+  "clockBefore": 0,
+  "clockAfter": 0,
+  "rejectedWrongActor": true,
+  "score": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "frames": 347,
+  "out": [
+    {
+      "id": "orig:aye",
+      "start": "upper",
+      "dest": "lower",
+      "approach": {
+        "count": 393,
+        "max": 0.02750000000000008,
+        "end": {
+          "x": -1.6599999999999986,
+          "y": 1.25,
+          "z": 1.2499999999999993
+        }
+      },
+      "return": {
+        "count": 393,
+        "max": 0.02750000000000008,
+        "end": {
+          "x": -10.25,
+          "y": -2.45,
+          "z": 0.8500000000000001
+        }
+      },
+      "boardSupportMiss": 0,
+      "gateHits": 0,
+      "transitionMaxStep": 0.020473342793573542,
+      "identitySame": true,
+      "exitSupport": true,
+      "exitBlock": null
+    },
+    {
+      "id": "mirror:aye",
+      "start": "lower",
+      "dest": "upper",
+      "approach": {
+        "count": 429,
+        "max": 0.02750000000000008,
+        "end": {
+          "x": -1.6599999999999995,
+          "y": -2.45,
+          "z": 0.3499999999999995
+        }
+      },
+      "return": {
+        "count": 429,
+        "max": 0.02750000000000008,
+        "end": {
+          "x": -10.25,
+          "y": 1.25,
+          "z": 0.8500000000000001
+        }
+      },
+      "boardSupportMiss": 0,
+      "gateHits": 0,
+      "transitionMaxStep": 0.020473342793573542,
+      "identitySame": true,
+      "exitSupport": true,
+      "exitBlock": null
+    }
+  ]
+}

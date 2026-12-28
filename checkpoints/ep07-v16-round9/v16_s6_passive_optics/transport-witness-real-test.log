@@ -1,0 +1,22 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+actual native same Ji hand red/stamp and actual same bucket rub {
+  owner: 5,
+  progress: 0,
+  pigment: true,
+  entity: 'ba224a09-931b-479b-9201-7b7bca0c7d85',
+  trace: [
+    {
+      kind: 'paint_contact',
+      station: 5,
+      entity: 'ba224a09-931b-479b-9201-7b7bca0c7d85',
+      distance: 0.001260137267515001,
+      point: [Array]
+    }
+  ],
+  nonScoring: true,
+  interIslandRouteModeled: false
+}
+source candidate branch movement done 754.46858 same entity ba224a09-931b-479b-9201-7b7bca0c7d85 wheel samples 1708 max gap 0.00064564666223315
+PASS candidate same UUID across actual game clock, no score/no cut; wheel samples 11344 max gap 0.00064564666223315 arrival 896.966025 max sea speed 4.763945732127721 min blue hull conservative horizontal gap 0.9187090621038321 support OBB flags 1 [{"time":889.912572,"mesh":"clear foot-supported portal column","body":"adult load bearing floor","support":[-6.763349739999995,-5.16,27.245271849999995],"bucket":[-5.461859081373575,-2.4499999999999993,26.901648886839837],"realOBB":false}]
+actual arrival proof on actual open dock 742 889.390094 900 ba224a09-931b-479b-9201-7b7bca0c7d85
+PASS scope switch fails closed, no aged proof reuse

@@ -1,0 +1,57 @@
+{
+  "sourceSHA256": "6cfca61dc16550a8b3f1e4b2fd899fc14dac7d45b9f1ca759496113e4d55d3a4",
+  "nativeSourceBytes": 22964706,
+  "exitCodes": {
+    "r07_v10_test": 0,
+    "walk26_v10_test": 0,
+    "terminal_lanes_v10_test": 0,
+    "full-campaign-clock-order": 0,
+    "ramp-walk-current": 0,
+    "ramp-negative-current": 0,
+    "phone-stance-current": 0,
+    "passenger12-current": 0,
+    "cabinet-stand-current": 0,
+    "vessel-current-qa": 0,
+    "handoff-current": 0,
+    "handoff-dense": 0,
+    "carrier-actual-contact-current": 0,
+    "carrier-lin-transition-current": 0,
+    "lin-real-current": 0
+  },
+  "ruleCases": 29,
+  "walkCases": 26,
+  "continuousOracle": {
+    "ticks": 14381,
+    "keys": 6,
+    "crossed": 6,
+    "elapsedSeconds": 1743.952439,
+    "fixture": "known answer oracle; not free human play, not a 6-player persistent physical cross-world game"
+  },
+  "actualPassengerRoutes": {
+    "faces": 12,
+    "moveTicks": 6863,
+    "eyeHighRays": 24,
+    "waterlineAdjacentRays": 3039,
+    "maxFootErrorM": 1.65403e-09,
+    "closedDoorsRejected": 12
+  },
+  "mirrorRamp": {
+    "walkSteps": 2370,
+    "maxStepRiseM": 0.029083,
+    "supportMiss": 0
+  },
+  "ship": {
+    "fenderCount": 10,
+    "priorEnvelopeIdentical": true,
+    "throughOpenings": 14,
+    "mooringRayCount": 196,
+    "walkSurfaces": 174,
+    "obstacles": 2130,
+    "dynamicStates": 8
+  },
+  "limitations": [
+    "full six-player continuous roster and physical cross-world transitions are independent engineering candidates, not integrated",
+    "formal sixth clue visibility not validated",
+    "visual and hardware performance require browser test"
+  ]
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "version": 0,
+    "face": "A",
+    "anchorEqual": true,
+    "forelandMaxDelta": 0,
+    "vertexCount": 9956,
+    "peak": 10.627,
+    "crest8m": [
+      6.208,
+      7.845,
+      8.054,
+      8.318,
+      10.419,
+      10.627,
+      10.548,
+      10.461,
+      10.426,
+      10.012,
+      9.036,
+      7.769,
+      5.563,
+      4.81
+    ],
+    "houses": [
+      {
+        "i": 0,
+        "w": 7.8,
+        "d": 7.1,
+        "Y": 0.17,
+        "top": 6.858,
+        "bottom": 4.636,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 1,
+        "w": 8.2,
+        "d": 7.8,
+        "Y": 0.245,
+        "top": 6.732,
+        "bottom": 4.589,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 2,
+        "w": 8.8,
+        "d": 7.7,
+        "Y": 0.32,
+        "top": 8.129,
+        "bottom": 5.562,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07 worn natural slate roof",
+          "EP07.ChalkHouse.lead",
+          "EP07.ChalkHouse.slate"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 3,
+        "w": 8,
+        "d": 6.9,
+        "Y": 0.17,
+        "top": 6.882,
+        "bottom": 4.909,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 4,
+        "w": 7.7,
+        "d": 7.6,
+        "Y": 0.245,
+        "top": 7.118,
+        "bottom": 4.98,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 0,
+    "face": "B",
+    "anchorEqual": true,
+    "forelandMaxDelta": 0,
+    "vertexCount": 9956,
+    "peak": 46.126,
+    "crest8m": [
+      3.409,
+      19.268,
+      23.587,
+      33.351,
+      40.523,
+      44.539,
+      46.126,
+      44.692,
+      40.052,
+      36.942,
+      29.776,
+      23.474,
+      7.973,
+      4.623
+    ],
+    "houses": [
+      {
+        "i": 0,
+        "w": 7.8,
+        "d": 7.5,
+        "Y": 0.17,
+        "top": 7.09,
+        "bottom": 4.744,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 1,
+        "w": 8.25,
+        "d": 7.1,
+        "Y": 0.245,
+        "top": 6.794,
+        "bottom": 4.604,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 2,
+        "w": 8.8,
+        "d": 8,
+        "Y": 0.32,
+        "top": 8.424,
+        "bottom": 5.57,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07 worn natural slate roof",
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 3,
+        "w": 7.8,
+        "d": 7,
+        "Y": 0.17,
+        "top": 6.999,
+        "bottom": 4.954,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 4,
+        "w": 7.6,
+        "d": 7.5,
+        "Y": 0.245,
+        "top": 6.715,
+        "bottom": 4.807,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "face": "A",
+    "anchorEqual": true,
+    "forelandMaxDelta": 0,
+    "vertexCount": 9956,
+    "peak": 7.975,
+    "crest8m": [
+      5.728,
+      6.799,
+      7.132,
+      7.586,
+      7.844,
+      7.975,
+      7.919,
+      7.572,
+      7.055,
+      7.257,
+      6.945,
+      5.815,
+      4.27,
+      3.541
+    ],
+    "houses": [
+      {
+        "i": 0,
+        "w": 7.8,
+        "d": 7.1,
+        "Y": 0.17,
+        "top": 6.275,
+        "bottom": 4.138,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 1,
+        "w": 8.2,
+        "d": 7.8,
+        "Y": 0.245,
+        "top": 5.491,
+        "bottom": 3.691,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 2,
+        "w": 8.8,
+        "d": 7.7,
+        "Y": 0.32,
+        "top": 8.054,
+        "bottom": 5.535,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07 worn natural slate roof",
+          "EP07.ChalkHouse.lead",
+          "EP07.ChalkHouse.slate"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 3,
+        "w": 8,
+        "d": 6.9,
+        "Y": 0.17,
+        "top": 5.785,
+        "bottom": 3.93,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 4,
+        "w": 7.7,
+        "d": 7.6,
+        "Y": 0.245,
+        "top": 5.671,
+        "bottom": 3.796,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "face": "B",
+    "anchorEqual": true,
+    "forelandMaxDelta": 0,
+    "vertexCount": 9956,
+    "peak": 49.148,
+    "crest8m": [
+      13.511,
+      31.254,
+      39.443,
+      42.922,
+      40.372,
+      33.142,
+      40.888,
+      49.148,
+      47.832,
+      40.226,
+      32.917,
+      32.997,
+      19.783,
+      7.812
+    ],
+    "houses": [
+      {
+        "i": 0,
+        "w": 7.8,
+        "d": 7.5,
+        "Y": 0.17,
+        "top": 6.39,
+        "bottom": 4.173,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 1,
+        "w": 8.25,
+        "d": 7.1,
+        "Y": 0.245,
+        "top": 5.506,
+        "bottom": 3.698,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 2,
+        "w": 8.8,
+        "d": 8,
+        "Y": 0.32,
+        "top": 8.084,
+        "bottom": 5.484,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07 worn natural slate roof",
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 3,
+        "w": 7.8,
+        "d": 7,
+        "Y": 0.17,
+        "top": 5.833,
+        "bottom": 3.948,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      },
+      {
+        "i": 4,
+        "w": 7.6,
+        "d": 7.5,
+        "Y": 0.245,
+        "top": 5.572,
+        "bottom": 3.755,
+        "roofSamples": 81,
+        "misses": [],
+        "roofMaterials": [
+          "EP07.ChalkHouse.slate",
+          "EP07.ChalkHouse.lead"
+        ],
+        "frontSights": [
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          },
+          {
+            "first": "EP07 chalk cottage glazing",
+            "dist": 1.506
+          }
+        ]
+      }
+    ]
+  }
+]

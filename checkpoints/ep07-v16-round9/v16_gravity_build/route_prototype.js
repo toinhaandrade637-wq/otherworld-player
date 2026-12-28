@@ -1,0 +1,39 @@
+const path=require('path'),base=path.resolve(__dirname+'/../v16_station_candidate'),T=require(base+'/three.min.js');global.window=global;global.THREE=T;
+for(const f of ['hero','darkbox','central_transfer','walk','characters','state'])require(base+'/'+f+'.js');require('./ship.prototype.js');
+const V=(...a)=>new T.Vector3(...a),s=buildShip({THREE:T}),root=s.group;upgradeShipProps({THREE:T},s);let ds=[];for(let i=0;i<2;i++){let d=buildDarkBox({THREE:T,darkboxBackWall:true});d.group.position.set(-2.4,i?-2.45:1.25,5.9);d.group.rotation.y=Math.PI;if(i)d.group.scale.y=-1;root.add(d.group);ds.push(d);}const ct=EP07CentralTransfer.build({THREE:T},s,ds);
+let c=require('./central_candidate')(T),quat=new T.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI/2),offset=V(-.6,0,.8).sub(V(0,0,c.cz).applyQuaternion(quat));c.group.position.copy(offset);c.group.quaternion.copy(quat);root.add(c.group);let gates=require('./gate_board')(T,c);root.updateMatrixWorld(true);
+const pos=v=>c.group.localToWorld(v.clone()),dir=v=>v.clone().transformDirection(c.group.matrixWorld),nav=new EP07Walk.NavWorld();EP07Walk.bindGeometry(nav,{id:'ship',object:root,provider:s});
+// Fixed-layer navigation cannot enter solid cell sides or cut deck. Dedicated
+// transition controller owns the actual boarding route from x=-1.66.
+for(let layer of ['upper','lower'])for(let z of [-.05,1.65])nav.obstacle('prototype_cell_side_'+layer+'_'+z,'ship',layer,{x0:-1.15,x1:3.4,z0:z-.015,z1:z+.015,y0:layer==='upper'?1.25:-4.60,y1:layer==='upper'?3.4:-2.45});
+const playerGame=new EP07Game({auto:true,variant:'text'});playerGame.seek(0,{replay:true});const state=playerGame.directorState(),clock=playerGame.currentState().elapsed;const target=state.correctRoute==='up'?'upper':'lower';if(target!=='lower')throw Error('initial expected assignment differs');
+const C=EP07Characters.create(T);
+const seats=[{id:'orig:aye',lane:0,start:'upper',dest:target},{id:'mirror:aye',lane:1,start:'lower',dest:target==='lower'?'upper':'lower'}];
+for(let x of seats){let cabin=s.anchors[x.start==='upper'?'candidateUpper':'candidateLower'][0];x.actor=nav.actor(x.id,'ship',x.start,{x:cabin[0],y:cabin[1],z:cabin[2]},{original:!x.id.startsWith('mirror')});x.rig=C.make(x.id);root.add(x.rig);x.uuid=x.rig.uuid;}
+const step=.05,grid=p=>[Math.round(p.x/step),Math.round(p.z/step)],key=(x,z)=>x+','+z;
+function route(a,goal){let y=a.foot.y,lr=a.layer;const free=(x,z)=>{let q={x:x*step,y,z:z*step};return !!nav.support(q,lr,'ship')&&!nav.obstructed(q,lr,.25,1.72)};
+const st=grid(a.foot),gd=grid(goal),visited=new Map([[key(...st),null]]),q=[st];for(let i=0;i<q.length;i++){let p=q[i];if(key(...p)===key(...gd))break;for(let d of [[1,0],[-1,0],[0,1],[0,-1]]){let b=[p[0]+d[0],p[1]+d[1]],k=key(...b);if(visited.has(k)||!free(...b))continue;visited.set(k,p);q.push(b);}}
+if(!visited.has(key(...gd)))throw Error('no real nav route '+a.id+' to '+JSON.stringify(goal));let points=[];for(let p=gd;p;p=visited.get(key(...p)))points.push({x:p[0]*step,y,z:p[1]*step});points.reverse();points.push(goal);return points;}
+const arr=v=>V(v.x,v.y,v.z);
+let frames=0;
+function follow(a,goal){let count=0,max=0,rig=seats.find(x=>x.actor===a)?.rig;for(let p of route(a,goal)){for(let i=0;i<20;i++){let dx=p.x-a.foot.x,dz=p.z-a.foot.z,l=Math.hypot(dx,dz);if(l<.0001)break;let dt=Math.min(1/60,l/nav.speed),before=arr(a.foot);if(!nav.move(a.id,dx/l,dz/l,dt))throw Error('actual nav blocked '+a.id+' '+JSON.stringify(a.foot)+' goal '+JSON.stringify(p));max=Math.max(max,before.distanceTo(arr(a.foot)));a.yaw=Math.atan2(dx,dz);if(rig)C.updateFromNav(rig,nav,a,{kind:"walk",time:count/60,force:true});count++;}}return {count,max,end:a.foot};}
+let out=[];
+for(let x of seats){let q=c.sample(x.lane,0,x.start==='upper'?1:-1),foot=pos(q.foot),forward=dir(q.forward),start=foot.clone().addScaledVector(forward,-.51);x.approach=follow(x.actor,{x:start.x,y:start.y,z:start.z});C.updateFromNav(x.rig,nav,x.actor,{kind:'idle',force:true});}
+function permit(x,actor){return seats.find(y=>y===x&&actor===y.actor&&y.start!==y.dest)&&actor.layer===x.start&&!actor.hold;}
+let rejected=!permit(seats[0],seats[1].actor);if(!rejected)throw Error('wrong actor accepted');
+for(let x of seats){if(!permit(x,x.actor))throw Error('authorized denied');gates.get(x.lane,x.start).set(1);gates.get(x.lane,x.dest).set(0); // Only ingress opens initially; actual destination remains sealed during transit.
+ let dirSign=x.start==='upper'?1:-1;c.moveTread(x.lane,0,dirSign);
+ const q=c.sample(x.lane,0,dirSign),p=pos(q.foot),fw=dir(q.forward),up=dir(q.up),boardStart=p.clone().addScaledVector(fw,-.51),rig=x.rig;
+ const eye=C.profile(x.id).eye;x.prev=arr(x.actor.foot);x.maxStep=0;x.maxBoardGap=0;x.miss=0;x.boardT=0;
+ function nativeFoot(f,u,forw){let d=f.distanceTo(x.prev);x.maxStep=Math.max(x.maxStep,d);x.prev=f.clone();rig.position.copy(f);rig.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V().crossVectors(u,forw).normalize(),u,forw));rig.updateMatrixWorld(true);x.actor.foot={x:f.x,y:f.y,z:f.z};}
+ x.pose=nativeFoot;x.gateHits=0;
+ x.gateProbe=(f,up,fw)=>{let side=V().crossVectors(up,fw).normalize(),mesh=[];for(let g of gates.gates)g.root.traverse(o=>{if(o.isMesh&&o.name!=='actual_46mm_boarding_ramp')mesh.push(o)});for(let dx of [-.25,0,.25]){let from=f.clone().addScaledVector(side,dx).addScaledVector(up,.03);if(new T.Raycaster(from,up,0,Math.max(1.7,C.profile(x.id).height)).intersectObjects(mesh,false)[0])x.gateHits++;}};
+ for(let i=0;i<=31;i++){let d=.51*i/31,h=.046*Math.min(1,d/.28),f=boardStart.clone().addScaledVector(fw,d).addScaledVector(up,h);for(let dx of [-.20,0,.20]){let side=V().crossVectors(up,fw).normalize(),ray=new T.Raycaster(f.clone().addScaledVector(side,dx).addScaledVector(up,.025),up.clone().negate(),0,.06);if(!ray.intersectObjects([...gates.ramps,c.treads[x.lane],root.getObjectByName("deck.upper.walk"),root.getObjectByName("deck.lower.walk")],false)[0])x.miss++;}nativeFoot(f,up,fw);x.gateProbe(f,up,fw);}
+ x.actor.layer='transition';}
+let n=Math.ceil(c.total/1.2*60);for(let i=0;i<=n;i++)for(let x of seats){let d=c.total*i/n;gates.get(x.lane,x.start).set(1-Math.max(0,Math.min(1,(d-.65)/.60)));gates.get(x.lane,x.dest).set(Math.max(0,Math.min(1,(d-(c.total-1.25))/.60)));let q=c.moveTread(x.lane,c.total*i/n,x.start==='upper'?1:-1),f=pos(q.foot).addScaledVector(dir(q.up),.046);x.pose(f,dir(q.up),dir(q.forward));x.gateProbe(f,dir(q.up),dir(q.forward));}
+for(let x of seats){let q=c.sample(x.lane,c.total,x.start==='upper'?1:-1),p=pos(q.foot),fw=dir(q.forward),up=dir(q.up),f=p.clone();for(let i=0;i<=31;i++){let d=.51*i/31,h=.046*Math.min(1,(.51-d)/.28),p0=f.clone().addScaledVector(fw,d).addScaledVector(up,h);x.pose(p0,up,fw);x.gateProbe(p0,up,fw);}
+ x.actor.layer=x.dest;x.actor.yaw=Math.atan2(fw.x,fw.z);let end=arr(x.actor.foot),support=!!nav.support(x.actor.foot,x.dest,'ship'),block=nav.obstructed(x.actor.foot,x.dest,.25,1.72);if(!support||block)throw Error('exit fixed nav invalid '+x.id+JSON.stringify({support,block,end}));
+ // Physically walk to former corresponding candidate cabin position; no respawn.
+ let cabin=s.anchors[x.dest==='upper'?'candidateUpper':'candidateLower'][0];x.return=follow(x.actor,{x:cabin[0],y:cabin[1],z:cabin[2]});C.updateFromNav(x.rig,nav,x.actor,{kind:'idle',force:true});out.push({id:x.id,start:x.start,dest:x.dest,approach:x.approach,return:x.return,boardSupportMiss:x.miss,gateHits:x.gateHits,transitionMaxStep:x.maxStep,identitySame:nav.actors.get(x.id)===x.actor&&x.rig.uuid===x.uuid,exitSupport:support,exitBlock:block});}
+let ret=seats.find(x=>x.actor.layer==='upper'),saved={...ret.actor.foot};let gateRoute=follow(ret.actor,{x:0,y:1.25,z:-.50});let gateReturn=follow(ret.actor,saved);
+console.log(JSON.stringify({oldPortGateApproach:gateRoute,oldPortGateReturn:gateReturn,clockBefore:clock,clockAfter:playerGame.currentState().elapsed,rejectedWrongActor:rejected,score:playerGame.currentState().solved,frames:n+1,out},null,2));

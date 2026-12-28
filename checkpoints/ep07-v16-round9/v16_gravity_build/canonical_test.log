@@ -1,0 +1,95 @@
+{
+  "before": {
+    "original": "actual_moving_underbeam_marker_seat_B",
+    "mirror": "actual_moving_underbeam_marker_seat_A",
+    "board": "upper_telescoping_2",
+    "rivet": "lower_telescoping_2",
+    "uuid": [
+      "b49587d7-4300-48ba-b215-11b4d689bde5",
+      "cb8a1934-1f8f-4d5e-99a7-9186e8277e2c",
+      "3fe631ac-69a3-43f1-a4f2-a36f3903a402",
+      "31dc1e8d-7372-4906-a6e1-09383ffeaf21"
+    ]
+  },
+  "after": {
+    "original": "actual_moving_underbeam_marker_seat_A",
+    "mirror": "actual_moving_underbeam_marker_seat_B",
+    "board": "upper_telescoping_2",
+    "rivet": "upper_telescoping_2",
+    "surfaceMesh": "upper_telescoping_2",
+    "surfaceY": 0.008000000268221008,
+    "holeCuts": [
+      {
+        "uuid": "5f9aa171-a0cd-4428-ac2b-b78ff57c4ddc",
+        "removed": 1
+      },
+      {
+        "uuid": "13ffecf6-c97b-4b42-91dc-9bbdd2318516",
+        "removed": 2
+      },
+      {
+        "uuid": "fb3ee450-30bf-4bb9-b74c-f0b2860c6848",
+        "removed": 2
+      }
+    ],
+    "deckHoleEmpty": true,
+    "studProudHeight": 0.0069999993294477675,
+    "studUUIDSame": true,
+    "uuid": [
+      "b49587d7-4300-48ba-b215-11b4d689bde5",
+      "cb8a1934-1f8f-4d5e-99a7-9186e8277e2c",
+      "3fe631ac-69a3-43f1-a4f2-a36f3903a402",
+      "31dc1e8d-7372-4906-a6e1-09383ffeaf21"
+    ]
+  },
+  "phase0": {
+    "original": [
+      -1.26,
+      1.13,
+      11.6
+    ],
+    "dryBoard": [
+      0,
+      1.25,
+      9.166666666666668
+    ],
+    "stud": [
+      0.4,
+      1.235000000268221,
+      7.606666666666667
+    ],
+    "deckUp": [
+      0,
+      1,
+      0
+    ]
+  },
+  "phase1": {
+    "original": [
+      1.26,
+      -2.3300000000000005,
+      11.6
+    ],
+    "dryBoard": [
+      0,
+      -2.45,
+      9.166666666666668
+    ],
+    "stud": [
+      -0.4,
+      -2.435000000268221,
+      7.606666666666667
+    ],
+    "deckUp": [
+      -1.2246467991473532e-16,
+      -1,
+      0
+    ],
+    "originalFootGap": 0.21262904578422778
+  },
+  "maxStep": 0.0027970035728940965,
+  "parentsSame": true,
+  "uuidSame": true,
+  "correctRoute": "down",
+  "clock": 1080
+}
