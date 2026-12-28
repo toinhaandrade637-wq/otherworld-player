@@ -93,6 +93,15 @@
 +   fittedSlab(.43,.035,.38,0,.815,0,M.hardwood,g,.018);
 +   let grip=new T.Object3D();grip.name='candidate.storage.grip';grip.position.set(.28,.455,-side*.048);leaf.add(grip);
 +   storageDoors.push({face,index,leaf,side,progress:0});return g;}
+@@ -317 +349 @@
+-    let hook=named('phone.cradle_hook',p);for(let xx of [hx-.021,hx+.021]){tube([[xx,yy,.057],[xx,yy,.081],[xx,yy+.012,.107],[xx,yy+.023,.112]],.007,PM.edge,hook,false,12);}
++    let hook=named('phone.cradle_hook',p);for(let xx of [hx-.041,hx+.041]){tube([[xx,yy,.057],[xx,yy,.081],[xx,yy+.012,.107],[xx,yy+.023,.112]],.0055,PM.edge,hook,false,12);}
+@@ -342 +374 @@
+-   const from=new T.Vector3(hx,-.126,hz),to=new T.Vector3(.087,-.147,.042),start=new T.Vector3(hx,-.159,hz+.010),end=new T.Vector3(.082,-.191,.075),curve=new T.CatmullRomCurve3([start,new T.Vector3(-.090,-.224,.123),new T.Vector3(-.041,-.266,.129),new T.Vector3(.054,-.236,.096),end]),coil=[from.toArray(),start.toArray()];
++   const from=new T.Vector3(hx,-.145,hz+.007),to=new T.Vector3(.087,-.147,.042),start=new T.Vector3(hx,-.159,hz+.010),end=new T.Vector3(.082,-.191,.075),curve=new T.CatmullRomCurve3([start,new T.Vector3(-.090,-.224,.123),new T.Vector3(-.041,-.266,.129),new T.Vector3(.054,-.236,.096),end]),coil=[from.toArray(),start.toArray()];
+@@ -346 +378 @@
+-   rod([hx,-.125,hz],[hx,-.145,hz+.007],.009,PM.bakeliteWorn,p);
++   rod([hx,-.125,hz],[hx,-.145,hz+.007],.009,PM.bakeliteWorn,hand);
 @@ -376 +408 @@
 -   desk(x-.33,side*2.825,g);bench(x-.33,side*2.075,-side,g);storage(a+.24,side*1.43,side,g);candidatePhones[face].push(phone(b-.074,side*2.42,-1,g));lamp(x,side*2.06,g);
 +   desk(x-.33,side*2.825,g);bench(x-.33,side*2.075,-side,g);storage(a+.24,side*1.43,side,g,face,candidate.length-1);candidatePhones[face].push(phone(b-.074,side*2.42,-1,g));lamp(x,side*2.06,g);
@@ -121,6 +130,9 @@
 @@ -515 +554 @@
 - const slots=[];for(let i=0;i<6;i++){let zz=bankZ-.55+i*.22;box(.28,.025,.165,bankX+.025,bankY+.773,zz,M.mattSteel,bank);let m=mat(0x4b5252,.57,.04);box(.025,.06,.115,bankX-.126,bankY+.88,zz,m,bank);slots.push(m);}
 + const slots=[];for(let i=0;i<6;i++){let zz=bankZ-.55+i*.22;box(.28,.025,.165,bankX+.025,bankY+.773,zz,M.mattSteel,bank);let m=mat(0x4b5252,.57,.04);let lens=box(.025,.06,.115,bankX-.178,bankY+.88,zz,m,bank);lens.name='terminal.public_lens_'+i;slots.push(m);}
+@@ -540 +579 @@
+-   if(t===0)cord.geometry=base.cord;else{let from=new T.Vector3(.087,-.139,.045),to=new T.Vector3(-.074,-.109,.115).applyEuler(hand.rotation).add(hand.position),pts=[];for(let i=0;i<=64;i++){let u=i/64,a=u*Math.PI*14,b=from.clone().lerp(to,u),r=.013*Math.sin(Math.PI*u);b.x+=Math.cos(a)*r;b.y-=.13*Math.sin(Math.PI*u);b.z+=Math.sin(a)*r;pts.push(b);}cord.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(pts),68,.0038,5,false);base.owned=cord.geometry;}
++   if(t===0)cord.geometry=base.cord;else{let from=new T.Vector3(.087,-.139,.045),to=new T.Vector3(-.074,-.145,.122).applyEuler(hand.rotation).add(hand.position),pts=[];for(let i=0;i<=64;i++){let u=i/64,a=u*Math.PI*14,b=from.clone().lerp(to,u),r=.013*Math.sin(Math.PI*u);b.x+=Math.cos(a)*r;b.y-=.13*Math.sin(Math.PI*u);b.z+=Math.sin(a)*r;pts.push(b);}cord.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(pts),68,.0038,5,false);base.owned=cord.geometry;}
 @@ -555 +594,2 @@
 - const animation={setAftSeparation,setLightlock,phonePose,candidatePhones,lightDoors,splitSlides,splitPanel,setTerminalState,setPassengerGate(open){open=!!open;for(let {g,side} of passengerGates)g.rotation.y=open?side*Math.PI/2:0;if(anchor.passengerGateOpen!==open)anchor.geometryRevision++;anchor.passengerGateOpen=open;return open;},setReturnGate(open){for(let {s,g} of gateCabin)g.position.x=s*(open?2.1:.66);for(let {s,g} of gateRail)g.position.x=s*(open?2.15:.7);if(anchor.returnGateOpen!==!!open)anchor.geometryRevision++;anchor.returnGateOpen=!!open;return !!open;},setSternGate(open){if(sternOpen!==!!open)anchor.geometryRevision++;sternOpen=!!open;anchor.sternGateOpen=sternOpen;apron.rotation.z=sternOpen?Math.PI/2:0;for(let {s,g} of sternLeaves)g.rotation.y=sternOpen?s*Math.PI*.44:0;return sternOpen;},setCutaway(mode){upper.roof.visible=mode!=='upper'&&mode!=='both';lower.roof.visible=mode!=='lower'&&mode!=='both';},upper,lower};
 + function setCabinetDoor(face,index,p){let d=storageDoors.find(q=>q.face===face&&q.index===index);if(!d)return false;p=T.MathUtils.clamp(+p||0,0,1);d.leaf.rotation.y=d.side*p*1.43;if(d.progress!==p)anchor.geometryRevision++;d.progress=p;return p;}

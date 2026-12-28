@@ -117,8 +117,8 @@
     {
       "file": "ship.js",
       "checkpoint": "ship.js.patch",
-      "sha256": "1d3c500413bd1f2d9e897cefa3aec6884ba66fcfb3fdffeff21667938d5676c1",
-      "bytes": 18191,
+      "sha256": "5862f093f23821757f998842afd02744b32d68ff46433d8fb3f3d8cbb442ab93",
+      "bytes": 20310,
       "kind": "patch"
     },
     {
@@ -157,6 +157,6 @@
       "kind": "patch"
     }
   ],
-  "review_candidate_raw_sha256": "cf8c3356b042043aff1a280b8e193dd8f214f2371e932b17eeace6e671a3a93f",
-  "review_status": "actual high-resolution gallery in progress; formal 6 optical view and cross-stop actor continuity not proven"
+  "review_candidate_raw_sha256": "eac4209888ad4ea9e459aa90a4a036842d8d328af8e826a3d311f8557f1756af",
+  "review_status": "final inspection gallery in progress, not final release; formal six-island optical evidence and continuous cross-stop roster not fully validated"
 }
