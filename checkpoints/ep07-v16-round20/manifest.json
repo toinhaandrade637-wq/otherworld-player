@@ -1,0 +1,5 @@
+{
+  "parentCheckpoint": "637c1f58d7a63d4b90dc6ea27c0026ae776053b3",
+  "finalArtRaw": "55972cf128e5c9beb459afb3359a53ffd28e31517a9d2fe9f4e3ab9e6a8b9a74",
+  "notes": "Final art actual all24 independent CPU passed and exact source 43. Actual gallery running sole GPU42410, first22 native frames. V18 lazy assets separate code build candidate only. Exact initial network parse reduction 12.388MB\u21928.400MB noncompressed; actual speed/GPU not measured. Public local-stage validation tools strict actual frontend evidence, not published. No private material/log of hidden answers copied into public acceptance."
+}

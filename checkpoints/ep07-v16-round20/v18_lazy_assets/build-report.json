@@ -1,0 +1,13 @@
+{
+  "baseline": "55972cf128e5c9beb459afb3359a53ffd28e31517a9d2fe9f4e3ab9e6a8b9a74",
+  "candidate": "b2ee2045351d00e5700657091747f65672de36a02945037d4b2f4ae2c9aa7306",
+  "oldFirstScriptBytes": 12388566,
+  "newFirstScriptBytes": 8400741,
+  "reductionBytes": 3987825,
+  "oldScanBytes": 6792080,
+  "newGeometryScanBytes": 4373527,
+  "newScanTextureBytes": 2421027,
+  "deferredHDRBytes": 1569968,
+  "newWrapperSHA256": "2939b24e267b960639b30419ca8ff68537092f60eb2d55ee2d695e6b2c6a0686",
+  "notes": "actual uncompressed script payload totals; no real performance claim; monolithic includes payload bytes and has no network-size reduction."
+}

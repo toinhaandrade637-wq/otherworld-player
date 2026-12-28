@@ -1,0 +1,176 @@
+{
+  "sourceSHA256": "55972cf128e5c9beb459afb3359a53ffd28e31517a9d2fe9f4e3ab9e6a8b9a74",
+  "runs": [
+    {
+      "test": "camera-validate",
+      "actualExit": 0,
+      "seconds": 43.318,
+      "log": "logs/camera-validate.log",
+      "SHA": "e277313a18e4373a1d1777111aceb7209aa5e0b89b89632600e9a34d8e51c939"
+    },
+    {
+      "test": "material-validate",
+      "actualExit": 0,
+      "seconds": 25.543,
+      "log": "logs/material-validate.log",
+      "SHA": "993fa074e2cdb97ca5d9d812dc124b5829873926bcbffff240cc1b8e166e3d9d"
+    },
+    {
+      "test": "receiving-qa",
+      "actualExit": 0,
+      "seconds": 10.825,
+      "log": "logs/receiving-qa.log",
+      "SHA": "b34f4172658e200ea3d42679bf7add21496d38e06ffd6a6f473b8a109cb7e5cf"
+    },
+    {
+      "test": "sweep-cart",
+      "actualExit": 0,
+      "seconds": 5.139,
+      "log": "logs/sweep-cart.log",
+      "SHA": "26dd6d1b73ae2ad09910ce9d04209893251174507f35ec91270a80cd18f98a40"
+    },
+    {
+      "test": "nav",
+      "actualExit": 0,
+      "seconds": 6.86,
+      "log": "logs/nav.log",
+      "SHA": "32de83bdaa161316e58b7331899ed12f7bc34f85dc2a4fc2bef578a34a471e21"
+    },
+    {
+      "test": "terrain-clip-world",
+      "actualExit": 0,
+      "seconds": 14.378,
+      "log": "logs/terrain-clip-world.log",
+      "SHA": "41aae01247ddcbe8d9f8ed5489b7d219a13fb8bd24a0199b2a0f8035d904a9e1"
+    },
+    {
+      "test": "qa-route-walk-refine",
+      "actualExit": 0,
+      "seconds": 107.319,
+      "log": "logs/qa-route-walk-refine.log",
+      "SHA": "7601d3ad96c4218eb8e0886b88ea382ded2b3d2b5ca6b589feedb153b9ef2804"
+    },
+    {
+      "test": "r07_v10_test",
+      "actualExit": 0,
+      "seconds": 6.662,
+      "log": "logs/r07_v10_test.log",
+      "SHA": "d6f625f559da37b188ba13523cff340647f61bc4c1b6052d709c47fc661e2c2e"
+    },
+    {
+      "test": "walk26_v10_test",
+      "actualExit": 0,
+      "seconds": 74.845,
+      "log": "logs/walk26_v10_test.log",
+      "SHA": "b21dd774cdf68086361d12568fecbb44f40373e60106c03363b8aaf77e30b0ce"
+    },
+    {
+      "test": "terminal_lanes_v10_test",
+      "actualExit": 0,
+      "seconds": 32.565,
+      "log": "logs/terminal_lanes_v10_test.log",
+      "SHA": "b8596196219b0ca21a12a20369aa7fafa6478449db7e095976d05661c752698e"
+    },
+    {
+      "test": "full-campaign-clock-order",
+      "actualExit": 0,
+      "seconds": 49.3,
+      "log": "logs/full-campaign-clock-order.log",
+      "SHA": "a6abb09e1713450bc9b5e7a32ecdef51c5063c0c0c24e54cd70c9898ced7ded5"
+    },
+    {
+      "test": "ramp-walk-current",
+      "actualExit": 0,
+      "seconds": 5.403,
+      "log": "logs/ramp-walk-current.log",
+      "SHA": "fb34ac0651276b9764880107db7c5585f3ddf6cd0ade56b7b8e0b0de90a961eb"
+    },
+    {
+      "test": "ramp-negative-current",
+      "actualExit": 0,
+      "seconds": 0.568,
+      "log": "logs/ramp-negative-current.log",
+      "SHA": "f05de561670b584d6c4c53bf8835849342e5552b543dc1f493ff55e0ae853dd9"
+    },
+    {
+      "test": "phone-stance-current",
+      "actualExit": 0,
+      "seconds": 3.045,
+      "log": "logs/phone-stance-current.log",
+      "SHA": "93024eccd7279be905466ab6f4336a196a070ca7a325dc025323250cbff7ddcd"
+    },
+    {
+      "test": "passenger12-current",
+      "actualExit": 0,
+      "seconds": 31.788,
+      "log": "logs/passenger12-current.log",
+      "SHA": "a886c68cd9db71efe00b5552dc6b0e00d90e27e5c424ad11cce9eaca3ce138e0"
+    },
+    {
+      "test": "cabinet-stand-current",
+      "actualExit": 0,
+      "seconds": 3.444,
+      "log": "logs/cabinet-stand-current.log",
+      "SHA": "a8efc20d396a46c474d81281fe538ad14b286d869f85262017b0791015df5b76"
+    },
+    {
+      "test": "vessel-current-qa",
+      "actualExit": 0,
+      "seconds": 6.466,
+      "log": "logs/vessel-current-qa.log",
+      "SHA": "28bf199a68b902c8338ba271f8e58cc1d8b6ffc1f19f6c7d9a6222801556e4a2"
+    },
+    {
+      "test": "handoff-current",
+      "actualExit": 0,
+      "seconds": 7.903,
+      "log": "logs/handoff-current.log",
+      "SHA": "f07bece136a44726051d5a0575fe2921b21ff0c3c501ce3ada10d06ab02c93f4"
+    },
+    {
+      "test": "handoff-dense",
+      "actualExit": 0,
+      "seconds": 12.042,
+      "log": "logs/handoff-dense.log",
+      "SHA": "2d93c2f02865324ca09417f484681a09b1018d5c1a180408c7414482e8e4ba93"
+    },
+    {
+      "test": "carrier-actual-contact-current",
+      "actualExit": 0,
+      "seconds": 0.83,
+      "log": "logs/carrier-actual-contact-current.log",
+      "SHA": "d30c46e1176ff3390c50cb46a5f3b16c5efdbdb96dfee1ea2b56ee7e95847f3c"
+    },
+    {
+      "test": "carrier-lin-transition-current",
+      "actualExit": 0,
+      "seconds": 2.037,
+      "log": "logs/carrier-lin-transition-current.log",
+      "SHA": "b0e2adcca46039d1a19c6f13bb5ee0bbf6de67db23c453fd5fecab9f883682d1"
+    },
+    {
+      "test": "lin-real-current",
+      "actualExit": 0,
+      "seconds": 1.274,
+      "log": "logs/lin-real-current.log",
+      "SHA": "be97aaf9dc54df634f7b0c9dd02ebb70cff8a58b6ec9741caf936d7f494d4845"
+    },
+    {
+      "test": "ferry-clearance",
+      "actualExit": 0,
+      "seconds": 10.964,
+      "log": "logs/ferry-clearance.log",
+      "SHA": "42a8369541dbf28e3a9962f8e7fe666546b4966d439347d72820c0af619b71a7"
+    },
+    {
+      "test": "wood-verify",
+      "actualExit": 0,
+      "seconds": 8.305,
+      "log": "logs/wood-verify.log",
+      "SHA": "0ccba59c4101671ab9afaad28fb7ce456a06c3621b9e2c2420640721fae30c21"
+    }
+  ],
+  "notes": "All key 15 tests are literal earlier scripts, not reused exits. Exact formal oracle preconfigured answers. No new formal K5/K6; source untouched. Node preload exact UMD clip; additional route/camera/material harness path-only adapts.",
+  "complete": true,
+  "sourceFrozen": true
+}

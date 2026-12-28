@@ -1,0 +1,68 @@
+{
+  "sourceSHA256": "55972cf128e5c9beb459afb3359a53ffd28e31517a9d2fe9f4e3ab9e6a8b9a74",
+  "wrapperSHA256": "c00637410ac21251f2921f099a24f0c8d7e4ca46fa3955ef5bf8dfa363c92a5f",
+  "lightSHA256": "89e2ff82d468d93cfb5302d80281bfa98c89090eca4d8c6853f0bd140bb0d20a",
+  "scope": "actual-split-portal-runtime-local-stage",
+  "checks": [
+    {
+      "id": "split_boot_order",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "split_photo_ready",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "split_actual_native_capture",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "split_face_station_switch",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "portal_scene_switch_return",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "portal_capture_button",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "portal_viewport_resize",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "portal_real_input",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "portal_mobile_layout",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "id": "portal_no_runtime_errors",
+      "actual": false,
+      "passed": false,
+      "artifacts": []
+    }
+  ]
+}
