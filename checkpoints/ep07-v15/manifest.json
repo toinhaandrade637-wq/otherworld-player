@@ -12,8 +12,8 @@
     {
       "file": "characters.js",
       "checkpoint": "characters.js.patch",
-      "sha256": "f6d7d070add545bb659e78b96aadad11c0f38595caeadaf42b166e0d4d74fce0",
-      "bytes": 2046,
+      "sha256": "961baf59e56c31f6e3c20db7882aa793bb6587c6ebbbb585b9a1ae6628199ac2",
+      "bytes": 2819,
       "kind": "patch"
     },
     {
@@ -31,6 +31,13 @@
       "kind": "direct"
     },
     {
+      "file": "inspection-carrier.js",
+      "checkpoint": "inspection-carrier.js.patch",
+      "sha256": "19dec4f577072c24030ccc81986a783db64c15d6be2e0e4e543c0d9cbd12356d",
+      "bytes": 13369,
+      "kind": "patch"
+    },
+    {
       "file": "islands.js",
       "checkpoint": "islands.js.patch",
       "sha256": "e439f9bfd276527263436371f9a6483006e5fd64fc7bb62d3723a9df7aed1120",
@@ -40,8 +47,8 @@
     {
       "file": "main.js",
       "checkpoint": "main.js.patch",
-      "sha256": "8725f6e4d541ec97d171db45e338dd23d2c7eec3bd258c25649979b8c6bf3a38",
-      "bytes": 79564,
+      "sha256": "5236188b5a0a9b55e31d363bff9801c9bbdbc492f974b0037ea532e6056fe726",
+      "bytes": 79920,
       "kind": "patch"
     },
     {

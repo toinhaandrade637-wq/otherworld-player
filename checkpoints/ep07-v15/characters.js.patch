@@ -1,6 +1,14 @@
 --- a/characters.js
 +++ b/characters.js
-@@ -1427,5 +1427,24 @@
+@@ -1418,3 +1418,4 @@
+-  // EP07 optional finish: preserve the exact original source, geometry, both
+-  // gravity rigs, vertex colors, original woven bump and all identity cues.
+-  // No textures/meshes, material variants or draw calls are added.
++  // EP07 finish: preserve the exact geometry of the native cast including
++  // eye and ear positions, both gravity rigs, contact hands/feet, costume and
++  // identity cues. Only existing material finish and texture repeat are refined.
++  // No additional textures, geometry, mesh instances or draw calls.
+@@ -1427,5 +1428,27 @@
 -    if(m.bumpMap){m.envMapIntensity=.85;} // original textile texture and roughness unchanged
 -    else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){m.roughness=.75;m.envMapIntensity=.85;}
 -    else if(n==='hair'){m.roughness=.79;m.envMapIntensity=.82;}
@@ -11,7 +19,10 @@
 +     // High-chroma cloth dies look toy-like under daylight. Compress *only* highly
 +     // saturated fabric dyes by a small linear-light luma-preserving blend. The
 +     // neutral trim and identity number contrasts are not tinted or darkened.
-+     m.envMapIntensity=.88; m.roughness=.87;
++     m.envMapIntensity=.77; m.roughness=.92;
++     // Original 32 mm UV tile with 8 threads: tighten to ~1.25 mm spacing,
++     // reduce relief from 0.55 to 0.18 mm (now a fine rugged woven fabric).
++     m.bumpMap.repeat.set(3.2,3.2);m.bumpScale=.00018;
 +     const previous=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m);
 +     m.onBeforeCompile=function(shader,renderer){
 +      previous.call(this,shader,renderer);
@@ -21,12 +32,12 @@
 + float epFabricMax=max(max(epFabric.r,epFabric.g),epFabric.b);
 + float epFabricMin=min(min(epFabric.r,epFabric.g),epFabric.b);
 + float epSat=(epFabricMax-epFabricMin)/max(.0001,epFabricMax);
-+ float epWear=.17*smoothstep(.37,.83,epSat)*smoothstep(.018,.125,epFabricL);
++ float epWear=.25*smoothstep(.37,.83,epSat)*smoothstep(.018,.125,epFabricL);
 + diffuseColor.rgb=mix(epFabric,vec3(epFabricL),epWear);`);
 +     };
-+     m.customProgramCacheKey=()=>cache()+'.ep07-material-v15-textile';
++     m.customProgramCacheKey=()=>cache()+'.ep07-material-v15-textile-fine';
 +    }
-+    else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){m.roughness=.63;m.envMapIntensity=.92;}
-+    else if(n==='hair'){m.roughness=.65;m.envMapIntensity=.93;}
++    else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){m.roughness=.72;m.envMapIntensity=.70;}
++    else if(n==='hair'){m.roughness=.80;m.envMapIntensity=.66;}
 +    else if(n.endsWith(' shoe')||n.endsWith(' sandal')){m.roughness=.82;m.envMapIntensity=.86;}
 +    // Hardware and basic wrist lights are untouched. No invented skin or hair maps.
