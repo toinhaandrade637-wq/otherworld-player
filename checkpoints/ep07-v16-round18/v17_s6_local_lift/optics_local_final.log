@@ -1,0 +1,208 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+assignment {"original":{"senderLayer":"upper","physicalCircuit":"original","recipientLayer":"lower"},"mirror":{"senderLayer":"lower","physicalCircuit":"mirror","recipientLayer":"upper"}}
+actual Ji profile and true eye { id: 'ji', name: '纪衡', height: 1.83, eye: 1.7000000000000002 } [ -6, 2.95, 6.25 ] original window UUID f832d845-0283-46b6-a17b-0b0334e29caf
+actual original window group UUID unchanged after one relocation f832d845-0283-46b6-a17b-0b0334e29caf candidates all 5 27 [{"length":0.43000000000000016,"sy":1,"roll":-0.19999999999999998,"gap":0.2528164045770849,"position":[-5.941435274226233,2.723655249036523,6.610885337200509],"rotation":[-0.0738352327023469,0.9561288989647986,0.2791035404224005,-0.04966991745346348],"bb":[[-6.288980177299934,2.58292980159281,6.502816404577085],[-5.602501755172688,2.8970689374853738,6.711158051045389]]},{"length":0.44000000000000017,"sy":1,"roll":-0.19999999999999998,"gap":0.26120908683756205,"position":[-5.940073303859402,2.7183914176187676,6.619278019460986],"rotation":[-0.0738352327023469,0.9561288989647986,0.2791035404224005,-0.04966991745346348],"bb":[[-6.287618206933103,2.5776659701750546,6.511209086837562],[-5.601139784805857,2.8918051060676184,6.719550733305867]]},{"length":0.4500000000000002,"sy":1,"roll":-0.19999999999999998,"gap":0.26960176909803923,"position":[-5.938711333492569,2.7131275862010122,6.627670701721463],"rotation":[-0.0738352327023469,0.9561288989647986,0.2791035404224005,-0.04966991745346348],"bb":[[-6.28625623656627,2.5724021387572993,6.519601769098039],[-5.599777814439024,2.886541274649863,6.727943415566344]]},{"length":0.4500000000000002,"sy":1,"roll":-0.09999999999999998,"gap":0.2588026371449921,"position":[-5.938711333492569,2.7131275862010122,6.627670701721463],"rotation":[-0.02595642980184293,0.9586242104056155,0.27627227246196223,-0.0635572060812599],"bb":[[-6.279840553537855,2.5991151976933313,6.508802637144992],[-5.604345691224444,2.8598475305096374,6.745031918815322]]},{"length":0.4600000000000002,"sy":1,"roll":-0.09999999999999998,"gap":0.26719531940546837,"position":[-5.937349363125738,2.707863754783257,6.63606338398194],"rotation":[-0.02595642980184293,0.9586242104056155,0.27627227246196223,-0.0635572060812599],"bb":[[-6.278478583171023,2.593851366275576,6.517195319405468],[-5.602983720857613,2.854583699091882,6.753424601075798]]},{"length":0.4700000000000002,"sy":1,"roll":-0.09999999999999998,"gap":0.27558800166594555,"position":[-5.935987392758906,2.702599923365502,6.644456066242417],"rotation":[-0.02595642980184293,0.9586242104056155,0.27627227246196223,-0.0635572060812599],"bb":[[-6.277116612804192,2.588587534857821,6.5255880016659455],[-5.601621750490781,2.849319867674127,6.761817283336275]]},{"length":0.4700000000000002,"sy":1,"roll":2.7755575615628914e-17,"gap":0.2598804449215262,"position":[-5.935987392758906,2.702599923365502,6.644456066242417],"rotation":[0.021987250655318327,0.9587234605622561,0.2727504677001871,-0.07728563479380622],"bb":[[-6.273903016186409,2.6161517197698676,6.509880444921526],[-5.598071769331403,2.8220063573257943,6.778192417636434]]},{"length":0.4800000000000002,"sy":1,"roll":-0.09999999999999998,"gap":0.28398068392642273,"position":[-5.934625422392074,2.6973360919477467,6.652848748502894],"rotation":[-0.02595642980184293,0.9586242104056155,0.27627227246196223,-0.0635572060812599],"bb":[[-6.275754642437359,2.583323703440066,6.533980683926423],[-5.600259780123949,2.844056036256372,6.770209965596752]]},{"length":0.4800000000000002,"sy":1,"roll":2.7755575615628914e-17,"gap":0.26827312718200336,"position":[-5.934625422392074,2.6973360919477467,6.652848748502894],"rotation":[0.021987250655318327,0.9587234605622561,0.2727504677001871,-0.07728563479380622],"bb":[[-6.272541045819577,2.6108878883521123,6.518273127182003],[-5.596709798964571,2.816742525908039,6.786585099896911]]},{"length":0.4900000000000002,"sy":1,"roll":-0.09999999999999998,"gap":0.2923733661868999,"position":[-5.933263452025242,2.6920722605299914,6.661241430763371],"rotation":[-0.02595642980184293,0.9586242104056155,0.27627227246196223,-0.0635572060812599],"bb":[[-6.274392672070528,2.5780598720223105,6.5423733661869],[-5.598897809757117,2.8387922048386165,6.778602647857229]]},{"length":0.4900000000000002,"sy":1,"roll":2.7755575615628914e-17,"gap":0.27666580944248054,"position":[-5.933263452025242,2.6920722605299914,6.661241430763371],"rotation":[0.021987250655318327,0.9587234605622561,0.2727504677001871,-0.07728563479380622],"bb":[[-6.271179075452745,2.605624056934357,6.5266658094424805],[-5.595347828597739,2.8114786944902836,6.794977782157388]]},{"length":0.4500000000000002,"sy":1.25,"roll":-0.19999999999999998,"gap":0.2565488726800851,"position":[-5.938711333492569,2.7131275862010122,6.627670701721463],"rotation":[-0.0738352327023469,0.9561288989647986,0.2791035404224005,-0.04966991745346348],"bb":[[-6.288852617762215,2.558284432757612,6.506548872680085],[-5.597848894036415,2.906486558164636,6.737109899201462]]}]
+selected actual slit geometry {
+  length: 0.4700000000000002,
+  sy: 1,
+  roll: 2.7755575615628914e-17,
+  gap: 0.2598804449215262,
+  position: [ -5.935987392758906, 2.702599923365502, 6.644456066242417 ],
+  rotation: [
+    0.021987250655318327,
+    0.9587234605622561,
+    0.2727504677001871,
+    -0.07728563479380622
+  ],
+  bb: [
+    [ -6.273903016186409, 2.6161517197698676, 6.509880444921526 ],
+    [ -5.598071769331403, 2.8220063573257943, 6.778192417636434 ]
+  ]
+} bounds [ 0.6758312468550063, 0.2058546375559267, 0.2683119727149075 ] real clear 5 [
+  [ 'solidRound', [] ],
+  [ 'redTrace', [] ],
+  [ 'actualFlange0.2', [] ],
+  [ 'actualFlange0.5', [] ],
+  [ 'actualFlange0.8', [] ]
+]
+actual scene direct before water solidRound {
+  hitPos: [ -1.2654999999701986, -2.323873417754715, 11.593792194126465 ],
+  hitObjectPos: [ -1.26, -2.33, 11.6 ],
+  geometry: true,
+  visible: true,
+  hit: 'unique_physical_original_solid_round',
+  intersectionY0: [ -3.352, 0, 9.239 ],
+  externalSea: true
+}
+actual scene direct before water redTrace {
+  hitPos: [ -3.154870461095608, -5.0324000000202105, 20.386290581606012 ],
+  hitObjectPos: [ -3.154585320840347, -5.0332, 20.387707327469357 ],
+  geometry: true,
+  visible: true,
+  hit: 'contact acquired red trace only',
+  intersectionY0: [ -4.949, 0, 11.474 ],
+  externalSea: true
+}
+actual scene direct before water actualFlange0.2 {
+  hitPos: [ -5.5221534944245025, -7.413499999269842, 25.80932190325033 ],
+  hitObjectPos: [ -5.521162159429617, -7.434999999999999, 25.849899452845627 ],
+  geometry: true,
+  visible: true,
+  hit: 'inspection_running_flange',
+  intersectionY0: [ -5.864, 0, 11.818 ],
+  externalSea: true
+}
+actual scene direct before water actualFlange0.5 {
+  hitPos: [ -5.5877876814535075, -7.413499999269842, 23.386632173976583 ],
+  hitObjectPos: [ -5.586932510406048, -7.434999999999999, 23.422183638663114 ],
+  geometry: true,
+  visible: true,
+  hit: 'inspection_running_flange',
+  intersectionY0: [ -5.883, 0, 11.128 ],
+  externalSea: true
+}
+actual scene direct before water actualFlange0.8 {
+  hitPos: [ -4.2464151460809205, -7.413499999269842, 21.65934498362325 ],
+  hitObjectPos: [ -4.242777178633408, -7.434999999999999, 21.691313037699814 ],
+  geometry: true,
+  visible: true,
+  hit: 'inspection_running_flange',
+  intersectionY0: [ -5.501, 0, 10.636 ],
+  externalSea: true
+}
+actual near eye foot legal {
+  ok: true,
+  foot: { x: -6, y: 1.25, z: 6.25 },
+  frame: 'ship',
+  point: { x: -6, y: 1.25, z: 6.25 }
+}
+actual true Ji near-window booth aperture {
+  x0: -6.293903016186409,
+  x1: -5.5780717693314035,
+  y0: 2.5500502964937333,
+  y1: 2.8420063573257943
+} mirror ray at outer plane [ -5.663327102803739, 2.820728971962617, 6.63 ]
+five real rays with booth opaque walls [
+  [ 'solidRound', [] ],
+  [ 'redTrace', [] ],
+  [ 'actualFlange0.2', [] ],
+  [ 'actualFlange0.5', [] ],
+  [ 'actualFlange0.8', [] ]
+] mirror [ 'opaque actual original-window adapter flange 2' ]
+booth panel actual existing triangles booth inner opaque wall {}
+booth panel actual existing triangles booth end opaque wall {}
+booth panel actual existing triangles booth roof {}
+booth panel actual existing triangles outboard wall left {}
+booth panel actual existing triangles outboard wall right {}
+booth panel actual existing triangles outboard wall bottom {}
+booth panel actual existing triangles outboard wall top {}
+booth panel actual existing triangles entry jamb inner {}
+booth panel actual existing triangles entry jamb outboard {}
+booth panel actual existing triangles entry lintel {}
+relocated actual window conservative scene box {}
+door sweep conservative actual triangles 0 [
+  0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0,
+  0, 0, 0
+] clear width 0.7600000000000007
+real V17 Ji dry-shaft geometry {
+  xmin: -6.0582358339842415,
+  xmax: -4.947452686150255,
+  zmin: 7.200138995551076,
+  zmax: 8.331694215261233,
+  y: 1.9
+} {
+  xmin: -5.968741192521902,
+  xmax: -2.9062798707579427,
+  zmin: 9.450436843160523,
+  zmax: 12.57818181939245,
+  y: -0.35
+} only local dry membrane opening {
+  y: 0,
+  xmin: -5.982662581193821,
+  xmax: -3.2237956420411913,
+  zmin: 9.100390511310165,
+  zmax: 11.917617080972038
+}
+actual existing tri volume inside V17 dry well and V17 bridge head {}
+actual hinged lid old structure conserv volume sweep [{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]
+physical combined actual original slit/booth/shaft exact true rays false [
+  [
+    'solidRound',
+    [
+      'opaque physical shutter defaul closed',
+      'opaque physical shutter defaul closed'
+    ]
+  ],
+  [
+    'redTrace',
+    [
+      'opaque physical shutter defaul closed',
+      'opaque physical shutter defaul closed'
+    ]
+  ],
+  [
+    'actualFlange0.2',
+    [
+      'opaque physical shutter defaul closed',
+      'opaque physical shutter defaul closed'
+    ]
+  ],
+  [
+    'actualFlange0.5',
+    [
+      'opaque physical shutter defaul closed',
+      'opaque physical shutter defaul closed'
+    ]
+  ],
+  [
+    'actualFlange0.8',
+    [
+      'opaque physical shutter defaul closed',
+      'opaque physical shutter defaul closed'
+    ]
+  ]
+] mirror [ 'opaque actual original-window adapter flange 2' ]
+physical combined actual original slit/booth/shaft exact true rays true [
+  [ 'solidRound', [] ],
+  [ 'redTrace', [] ],
+  [ 'actualFlange0.2', [] ],
+  [ 'actualFlange0.5', [] ],
+  [ 'actualFlange0.8', [] ]
+] mirror [ 'opaque actual original-window adapter flange 2' ]
+unauthorized sampled actual cross-water rays open shaft 50 leaks []
+actual guard privacy wing old scene overlap 0 {}
+actual guard privacy wing old scene overlap 1 {}
+actual guard privacy wing old scene overlap 2 {}
+original true rays after actual privacy wing [
+  [ 'solidRound', [] ],
+  [ 'redTrace', [] ],
+  [ 'actualFlange0.2', [] ],
+  [ 'actualFlange0.5', [] ],
+  [ 'actualFlange0.8', [] ]
+] mirror [ 'opaque actual original-window adapter flange 2' ]
+actual float shape 0 [ -6.420000076293945, -0.3800000095367412, 9.029999732971191 ] [ -6.019999980926514, 0.3600000000000028, 12.739999771118164 ]
+actual float shape 1 [ -2.8499999046325684, -0.3800000095367412, 9.029999732971191 ] [ -1.75, 0.3600000000000028, 12.739999771118164 ]
+actual support structure existing triangle clip sealed displacement pontoon observation well 0 {
+  'actual pontoon underside hanger': 20,
+  'bolted lower pontoon bearing plate': 20
+}
+actual support structure existing triangle clip sealed displacement pontoon observation well 1 {
+  'actual pontoon underside hanger': 20,
+  'bolted lower pontoon bearing plate': 20
+}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip real outside shaft-to-pontoon structural brace {}
+actual support structure existing triangle clip bottom glass support rim {}
+actual support structure existing triangle clip bottom glass support rim {}
+actual support structure existing triangle clip bottom glass support rim {}
+actual support structure existing triangle clip bottom glass support rim {}
+actual radius stay collision before anchored shore 0 []
+actual 4 share anchor deck nine top/bottom probes 72 miss 0
+actual 4 face shoes nine shore-normal contacts 36 miss 0 minmax 20.00200080871582 20.00200080871582

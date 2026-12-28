@@ -1,0 +1,24 @@
+--- ../v17_formal_bridge/transfer-driver.js	2026-12-28 03:25:29.696747726 -0800
++++ transfer-driver.js	2026-12-28 03:55:58.337662259 -0800
+@@ -2,12 +2,12 @@
+ // Clocked physical human-only adapter. Uses actual camera-agent ship/cell
+ // prototype and existing NavWorld. No Game score calls or answer UI.
+ // Explicit commands are private stage authorisations, not player solutions.
+-module.exports=function make({T,game,Game,W,nav,ship,shipObj,cell,gates,cast,rigs,shipPose,phaseClock=null}){
++module.exports=function make({T,game,Game,W,nav,ship,shipObj,cell,gates,cast,rigs,shipPose,phaseClock=null,onTick=null}){
+  const V=(...v)=>new T.Vector3(...v),dt=1/60,grid=.05,refs=new Map(nav.actors),uuids=new Map([...rigs].map(([id,r])=>[id,r.uuid]));
+  let stats={steps:0,navSteps:0,boardSteps:0,maxNav:0,maxBoard:0,supportMiss:0,gateHits:0,pairMin:Infinity,probeCount:0};
+  let physicalElapsed=game.elapsed;
+  function clockNow(){return phaseClock?phaseClock.now():game.elapsed;}
+- function tick(fn){if(phaseClock){if(fn&&!phaseClock.permitsMotion())throw Error('physical preparation closed during countdown');phaseClock.advance(dt);}else game.advance(dt);physicalElapsed+=dt;shipPose(game.currentState());stats.steps++;if(fn)fn();}
++ function tick(fn){if(phaseClock){if(fn&&!phaseClock.permitsMotion())throw Error('physical preparation closed during countdown');phaseClock.advance(dt);}else game.advance(dt);physicalElapsed+=dt;shipPose(game.currentState());stats.steps++;if(onTick)onTick();if(fn)fn();}
+  function same(id){let a=nav.actors.get(id);if(!a||a!==refs.get(id)||rigs.get(id)?.uuid!==uuids.get(id))throw Error('actor/rig identity reset '+id);return a;}
+  const toWorld=p=>W.localToWorld(nav.frames.get('ship'),p);
+  const localWorld=p=>W.worldToLocal(nav.frames.get('ship'),p);
+@@ -74,5 +74,5 @@
+   return {begin,end:clockNow(),gameElapsed:game.elapsed,approachFrames:approach.frames,boardFrames:2*(boardN+1)+n+1,actors:rows.map(x=>({id:x.id,from:x.from,to:x.to,boardUUID:x.boardUUID,rigUUID:uuids.get(x.id),maxStep:x.maxStep,supportMiss:x.miss,gateHits:x.gateHits,foot:{...same(x.id).foot}}))};
+  }
+  function cabinGoal(id,layer){let who=id.split(':')[1],i=['aye','zhou','cheng','ji','chen','lin'].indexOf(who),p=shipObj.anchors[layer==='upper'?'candidateUpper':'candidateLower'][i];return{x:p[0],y:p[1],z:p[2]};}
+- return{followMany,transferPair,cabinGoal,tick,stats,same};
++ return{followMany,transferPair,cabinGoal,tick,stats,same,buildRoute};
+ };

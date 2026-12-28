@@ -1,0 +1,24 @@
+--- a/cargo-demo.js
++++ b/cargo-demo.js
+@@ -253,8 +253,19 @@
+    return{eye:[sx*12,3.1,54.2],target:[q[0],.85,q[1]],fov:48};
+   }
+   if(k>=7&&k<=9)return{eye:[c[0]+sx*9,4.5,c[1]-4],target:[c[0]+sx*1.25,1.15,c[1]],fov:45};
+-  if(k>=1&&k<=3)return{eye:[c[0]+sx*9,6,c[1]-8],target:[c[0],1.50,c[1]-1.3],fov:45};
+-  if(k===5)return{eye:[c[0]-sx*6,32,c[1]-6],target:[c[0],11,c[1]],fov:48};
++  if(k>=1&&k<=3){
++   // B's actual source frame otherwise blocks its own roller and gate.
++   // Fixed clear observer outside that frame; keep A's original clear cut.
++   if(sx===-1)return{eye:[c[0]-sx*5,9,c[1]-8],target:[c[0],1.50,c[1]-1.3],fov:45};
++   return{eye:[c[0]+sx*9,6,c[1]-8],target:[c[0],1.50,c[1]-1.3],fov:45};
++  }
++  if(k===5){
++   // One real side-follow shot for the actual raised skip+running trolley.
++   // The previous overhead eye looked down through the longitudinal
++   // oxide rail. Stay below/aside the rail and follow the same physical
++   // centre through its curve. A and B have different real clear passages.
++   return{eye:[c[0]-sx*12,10,c[1]-(sx===-1?10:16)],target:[c[0],11.40,c[1]],fov:60};
++  }
+   if(k===0||k===4)return{eye:[c[0]+sx*18,13,c[1]+12],target:[c[0],7,c[1]],fov:52};
+   return{eye:[c[0]+sx*18,13,c[1]-12],target:[c[0],7,c[1]],fov:52};
+  }

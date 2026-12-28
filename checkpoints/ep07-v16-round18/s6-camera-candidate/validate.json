@@ -1,0 +1,319 @@
+[
+  {
+    "face": "A",
+    "oldUnchanged": 1361,
+    "phaseCameraChanged": 673,
+    "continuityErrors": [],
+    "staticNewRegressions": [],
+    "failures": [],
+    "stats": {
+      "lower_empty": {
+        "total": 85,
+        "aimClear": 85,
+        "oldAimClear": 85,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "open_source_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 25,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "load_roller_transfer": {
+        "total": 79,
+        "aimClear": 79,
+        "oldAimClear": 79,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "close_loaded_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 25,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "raise_loaded": {
+        "total": 84,
+        "aimClear": 84,
+        "oldAimClear": 84,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "rail_transport": {
+        "total": 673,
+        "aimClear": 512,
+        "oldAimClear": 0,
+        "objectStatic": 673,
+        "objectDynamicTests": 135,
+        "objectDynamicPass": 135,
+        "objects": {
+          "skip": {
+            "checks": 135,
+            "visible": 135
+          },
+          "trolley": {
+            "checks": 135,
+            "visible": 135
+          }
+        }
+      },
+      "lower_loaded": {
+        "total": 84,
+        "aimClear": 84,
+        "oldAimClear": 84,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "open_receiving_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 25,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "unload_roller_transfer": {
+        "total": 80,
+        "aimClear": 80,
+        "oldAimClear": 80,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "close_empty_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 25,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "raise_empty": {
+        "total": 84,
+        "aimClear": 84,
+        "oldAimClear": 84,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "cart_to_warehouse": {
+        "total": 671,
+        "aimClear": 671,
+        "oldAimClear": 671,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "receiver_roller_transfer": {
+        "total": 76,
+        "aimClear": 76,
+        "oldAimClear": 76,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "received": {
+        "total": 18,
+        "aimClear": 18,
+        "oldAimClear": 18,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      }
+    }
+  },
+  {
+    "face": "B",
+    "oldUnchanged": 1232,
+    "phaseCameraChanged": 849,
+    "continuityErrors": [],
+    "staticNewRegressions": [],
+    "failures": [],
+    "stats": {
+      "lower_empty": {
+        "total": 85,
+        "aimClear": 85,
+        "oldAimClear": 85,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "open_source_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 0,
+        "objectStatic": 25,
+        "objectDynamicTests": 5,
+        "objectDynamicPass": 5,
+        "objects": {
+          "gate": {
+            "checks": 5,
+            "visible": 5
+          },
+          "payload": {
+            "checks": 5,
+            "visible": 5
+          }
+        }
+      },
+      "load_roller_transfer": {
+        "total": 79,
+        "aimClear": 79,
+        "oldAimClear": 0,
+        "objectStatic": 79,
+        "objectDynamicTests": 16,
+        "objectDynamicPass": 16,
+        "objects": {
+          "gate": {
+            "checks": 16,
+            "visible": 16
+          },
+          "payload": {
+            "checks": 16,
+            "visible": 16
+          }
+        }
+      },
+      "close_loaded_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 0,
+        "objectStatic": 25,
+        "objectDynamicTests": 5,
+        "objectDynamicPass": 5,
+        "objects": {
+          "gate": {
+            "checks": 5,
+            "visible": 5
+          },
+          "payload": {
+            "checks": 5,
+            "visible": 5
+          }
+        }
+      },
+      "raise_loaded": {
+        "total": 84,
+        "aimClear": 84,
+        "oldAimClear": 84,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "rail_transport": {
+        "total": 720,
+        "aimClear": 491,
+        "oldAimClear": 0,
+        "objectStatic": 720,
+        "objectDynamicTests": 144,
+        "objectDynamicPass": 144,
+        "objects": {
+          "skip": {
+            "checks": 144,
+            "visible": 144
+          },
+          "trolley": {
+            "checks": 144,
+            "visible": 144
+          }
+        }
+      },
+      "lower_loaded": {
+        "total": 84,
+        "aimClear": 84,
+        "oldAimClear": 84,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "open_receiving_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 25,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "unload_roller_transfer": {
+        "total": 80,
+        "aimClear": 80,
+        "oldAimClear": 80,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "close_empty_gate": {
+        "total": 25,
+        "aimClear": 25,
+        "oldAimClear": 25,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "raise_empty": {
+        "total": 84,
+        "aimClear": 84,
+        "oldAimClear": 84,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "cart_to_warehouse": {
+        "total": 671,
+        "aimClear": 671,
+        "oldAimClear": 671,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "receiver_roller_transfer": {
+        "total": 76,
+        "aimClear": 76,
+        "oldAimClear": 76,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      },
+      "received": {
+        "total": 18,
+        "aimClear": 18,
+        "oldAimClear": 18,
+        "objectStatic": 0,
+        "objectDynamicTests": 0,
+        "objectDynamicPass": 0,
+        "objects": {}
+      }
+    }
+  }
+]

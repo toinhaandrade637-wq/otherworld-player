@@ -1,0 +1,38 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+well exports [ 'create', 'U', 'D', 'FLOATS', 'POSTS' ]
+GEOMETRY ONLY staged old source/cut not provenance
+local path length 7.620683981372645 6.870683981372645 0.75 geometry old loading landing removed 44
+actual scene obstacle boxes + fixed support 224
+actual obstacle triangle count 3589
+geometric endpoint [ -2.85, -2.4499999999999997, 13.68 ] body UUID 5f44d77e-ef94-401b-b988-fb1920147e12
+all local route+lift exact triangles vs conservative body mesh overlaps 0 [] sample 768 groups []
+actual physical root contact [ -3.8, -2.2499999999999996, 20.9 ] [
+  [ 'shared deck anchor steel post 3', 0.07999999821186066 ],
+  [ 'shore load tie right aft diagonal', 0.08888888690206675 ],
+  [ 'flush deck structural cap 3', 0.2000000001490121 ],
+  [ 'flush deck structural cap 3', 0.12999999985098887 ],
+  [ 'shared deck anchor steel post 3', 0.07999999821186066 ],
+  [ 'shared deck anchor steel post 3', 0.07999999821186066 ]
+]
+actual physical root contact [ -2.15, -2.28, 12.95 ] [
+  [ 'longitudinal carrying lower chord', 0.07500000298023224 ],
+  [ 'longitudinal carrying lower chord', 0.07500000298023224 ],
+  [ 'lower direct exit connector', 0.17000000298023243 ],
+  [ 'longitudinal carrying lower chord', 0.10000000149011568 ],
+  [ 'longitudinal carrying lower chord', 0.044999971389771076 ]
+]
+actual physical root contact [ -4.32, -2.2499999999999996, 20.9 ] [
+  [ 'shore load tie left', 0.08039941015746699 ],
+  [ 'shared deck anchor steel post 2', 0.07999999821186066 ],
+  [ 'flush deck structural cap 2', 0.2000000001490121 ],
+  [ 'flush deck structural cap 2', 0.12999999985098887 ],
+  [ 'shared deck anchor steel post 2', 0.07999999821186066 ],
+  [ 'shared deck anchor steel post 2', 0.07999999821186066 ]
+]
+actual physical root contact [ -4.91, -2.2799999999999994, 12.95 ] [
+  [ 'longitudinal carrying lower chord', 0.07500000298023224 ],
+  [ 'shore load tie left', 0.11078792871252396 ],
+  [ 'longitudinal carrying lower chord', 0.10000000149011656 ],
+  [ 'shore load tie left', 0.1483070902561492 ],
+  [ 'longitudinal carrying lower chord', 0.044999971389771076 ]
+]

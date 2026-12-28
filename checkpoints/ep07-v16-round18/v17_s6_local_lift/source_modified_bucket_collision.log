@@ -1,0 +1,6 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+actual ship/new pier/sign/shore triangles in carrier slab 714
+p0 same physical contact exact 1.2560739669470201e-15
+actual sign sweep with body at contact conservative [] poses 0
+real body mesh bounding volume vs original ship/new pier/sign/shore during whole branch 0 [] []
+true support roots 36 pier deck contacts miss 0

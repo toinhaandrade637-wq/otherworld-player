@@ -1,0 +1,38 @@
+{
+  "elapsed": 1080,
+  "sourceRoute": "down",
+  "formalScored": false,
+  "total": 11.042476685806841,
+  "transformFrames": 2652,
+  "allTriangleQueryFrames": 2652,
+  "pairCount": 8574,
+  "triQueries": 625488,
+  "instanceCandidates": 0,
+  "hits": {},
+  "bearingContacts": {
+    "lower_lock | actual_retractable_support_pad/ship_head_ship_fixed_bearings_B/ship.one_hull <- ship_head_underside_channel/persistent_ship_bridge_head_A/ship_owned_twin_bridge_head_assembly/ship.one_hull": 140,
+    "lower_lock | actual_retractable_support_pad/shore_head_pocket_bearings_B/lower_telescoping_2/bridge_lower/EP07_Mechanisms_1 <- ship_head_underside_channel/persistent_ship_bridge_head_A/ship_owned_twin_bridge_head_assembly/ship.one_hull": 140
+  },
+  "bearingMaxVerticalOverlap": 4.470348535789981e-9,
+  "examples": [],
+  "sourceIdentity": [
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "pressureVerified": false,
+  "continuousIntervalCertified": false
+}

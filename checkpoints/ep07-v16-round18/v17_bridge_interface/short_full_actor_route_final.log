@@ -1,0 +1,87 @@
+{
+  "fixture": "same-native-rig from source-verified staging foot; not whole-game replay; fixed dock supports only",
+  "started": 1091.0424766858068,
+  "readyAt": 1095.4424766858028,
+  "submitTimeBudget": 4.077523314197169,
+  "actor": "orig:aye",
+  "rigUUID": "b3d3e763-d187-4e19-9e39-9fb5b0f0a4f4",
+  "headUUID": "7148469f-1c4c-41a7-843c-ef7adb6a22b0",
+  "rivetUUID": "cdd89a58-f221-43de-b234-5cbfb2efc7b8",
+  "go": true,
+  "scuff": true,
+  "grip": true,
+  "back": true,
+  "backAt": 1110.1999999999962,
+  "steps": 516,
+  "miss": 0,
+  "maxStep": 0.07707301732772598,
+  "touches": 26,
+  "firstTouch": 1095.3258100191363,
+  "legs": [
+    {
+      "goal": {
+        "x": -0.45,
+        "z": 7.82
+      },
+      "from": 1091.0424766858068,
+      "to": 1095.0758100191365,
+      "points": 122,
+      "foot": {
+        "x": -0.45,
+        "y": -2.45,
+        "z": 7.800000000000001
+      },
+      "grip": true
+    },
+    {
+      "goal": {
+        "x": -0.3,
+        "z": 7.81
+      },
+      "from": 1095.0758100191365,
+      "to": 1095.1758100191364,
+      "points": 4,
+      "foot": {
+        "x": -0.30000000000000004,
+        "y": -2.45,
+        "z": 7.800000000000001
+      },
+      "grip": true
+    },
+    {
+      "goal": {
+        "x": -0.3,
+        "z": 7.4
+      },
+      "from": 1095.1758100191364,
+      "to": 1095.4424766858028,
+      "points": 9,
+      "foot": {
+        "x": -0.30000000000000004,
+        "y": -2.45,
+        "z": 7.4
+      },
+      "grip": true
+    },
+    {
+      "goal": {
+        "x": 3.85,
+        "z": 6.25
+      },
+      "from": 1106,
+      "to": 1110.1999999999962,
+      "points": 127,
+      "foot": {
+        "x": 3.85,
+        "y": -2.45,
+        "z": 6.25
+      },
+      "grip": false
+    }
+  ],
+  "historicalScoreBefore": 4,
+  "historicalScoreAfter": 4,
+  "addedScore": 0,
+  "formalPressureVerified": false,
+  "warning": "back interval 1106-1110 crosses authored bridge retract; fixed-support diagnostic only, not valid campaign"
+}

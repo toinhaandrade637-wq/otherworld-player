@@ -1,0 +1,24 @@
+--- ../v17_formal_bridge/bridge-runtime.js	2026-12-28 03:26:17.563508152 -0800
++++ bridge-runtime.js	2026-12-28 04:05:45.940892877 -0800
+@@ -22,10 +22,10 @@
+  function verify(){for(let [o,uuid,p] of ids)if(o.uuid!==uuid||o.parent.uuid!==p)throw Error('source object reparent/reset');}
+  function update(ms){let g=game.currentState(),t=g.elapsed;verify();if(state.lastTime===t)return;state.lastTime=t;let idx=Math.min(9,Math.floor((t+1e-6)/180)),local=t-idx*180,dock=local>=0&&local<30,stIndex=idx%6;
+   // normalized author 4/6; no dock reach before completion and all bridges retracted in sailing.
+-  let p=dock?Math.max(0,Math.min(1,local/4,(28-local)/6)):0;
++  let closeAt=stIndex===1||stIndex===4?24:22,stowEnd=closeAt+6;let p=dock?Math.max(0,Math.min(1,local/4,(stowEnd-local)/6)):0;
+   if(dock||state.prevDock!==idx){for(let i=0;i<6;i++)if(i===stIndex||state.prevDock!==idx)st[i].m.update({...g,active:i===stIndex&&dock,activeStation:stIndex+1,station:stIndex+1,docked:i===stIndex&&dock,dockProgress:i===stIndex?p:0,route:g.correctRoute==='up'?'upper':'lower',selected:null,evidence:0},t);state.prevDock=idx;}
+   if(!dock&&state.lastDocked){st[stIndex].m.update({...g,active:false,activeStation:stIndex+1,station:stIndex+1,docked:false,dockProgress:0},t);}state.lastDocked=dock;
+-  let safe=dock&&local>=4&&local<=22;
++  let safe=dock&&local>=4&&local<=closeAt;
+   if(state.lastSafe!==safe||state.lastDock!==stIndex){if(occupancy()&&!safe)throw Error('head occupied at close');lock(stIndex,safe,{aligned:safe,shoreLocked:safe,moving:false,occupied:occupancy()});state.lastSafe=safe;state.lastDock=stIndex;}
+   // The source head actually traverses its own cell on the first departure.
+   // Neither visual route nor player identity is inferred from the state answer.
+@@ -43,7 +43,7 @@
+     state.ticks++;
+     if(localMotion>=total){state.active=false;state.done=true;state.ended=t;}
+   }
+-  if(state.done&&local>=4&&local<=22&&stIndex===0&&idx===6)c.setDryReveal(1);
++  if(state.done&&local>=4&&local<=closeAt&&stIndex===0&&idx===6)c.setDryReveal(1);
+   if(experimental&&state.active&&safe)throw Error('service overlap dock');
+  }
+  return {state,update,setSceneNav,formalDenied,total,shoreSupports,navRefs,verify,experimental};

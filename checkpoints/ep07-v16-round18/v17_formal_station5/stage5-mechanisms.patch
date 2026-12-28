@@ -1,0 +1,64 @@
+--- ../v17_formal_bridge/mechanisms.short+head.candidate.js	2026-12-28 03:29:19.364033177 -0800
++++ mechanisms.formal-film-candidate.js	2026-12-28 03:58:39.668112325 -0800
+@@ -1041,10 +1041,10 @@
+  for(let y of [-hh*.5+.058,hh*.5-.058])cyl(rot,0,y,0,.044,.085,edge,16).name='red_sign.vertical_hub_sleeve';
+  // Edge turning handle has unpainted structural metal. It does not become
+  // a pigment source; an operator walks outside the real 1.54m swept disk.
+- point(rot,[1.405,-.58,0],[1.505,-.58,0],.021,edge);
+- point(rot,[1.505,-.58,0],[1.505,-.34,0],.022,pivotMat);
+- point(rot,[1.505,-.34,0],[1.405,-.34,0],.021,edge);
+- const turnHandle=anchor(rot,'red_sign_vertical_turn_handle',1.505,-.46,0);
++ point(rot,[-1.405,-.58,0],[-1.505,-.58,0],.021,edge);
++ point(rot,[-1.505,-.58,0],[-1.505,-.34,0],.022,pivotMat);
++ point(rot,[-1.505,-.34,0],[-1.405,-.34,0],.021,edge);
++ const turnHandle=anchor(rot,'red_sign_vertical_turn_handle',-1.505,-.46,0);
+  for(let u of [-1.27,1.27])for(let y of [-.57,.57]){for(let z of [-.052,.052]){let v=cyl(rot,u,y,z,.013,.008,pivotMat,8);v.rotation.x=Math.PI/2;}}
+  function arr(cx,dir){const p=[[-.47,-.095],[.125,-.095],[.125,-.223],[.46,0],[.125,.223],[.125,.095],[-.47,.095]],s=new T.Shape();for(let i=0;i<p.length;i++){let [x,y]=p[i];if(i===0)s.moveTo(dir*x+cx,y);else s.lineTo(dir*x+cx,y);}s.closePath();let geo=new T.ShapeGeometry(s);mesh(rot,geo,arrowMat,0,0,.051).name='grey_reverse_arrow';}
+  arr(-.65,-1);arr(.65,1);
+@@ -1079,9 +1079,9 @@
+     col.setXYZ(i,col.getX(i)*(1-w)+wetPaintColor.r*w,col.getY(i)*(1-w)+wetPaintColor.g*w,col.getZ(i)*(1-w)+wetPaintColor.b*w);n++;}
+   }if(n<4){geo.dispose();return false;}col.needsUpdate=true;paintedMeshes.set(palm,old);palm.geometry=geo;return true;
+  }
+- function flip(p){signState.flip=clamp(p);rot.rotation.set(0,(1+signState.flip)*Math.PI,0);G.updateMatrixWorld(true);return signState.flip;}
++ function flip(p){signState.flip=clamp(p);rot.rotation.set(0,(1-signState.flip)*Math.PI,0);G.updateMatrixWorld(true);return signState.flip;}
+  function safeTurnPose(p){
+-  const a=(1+clamp(p))*Math.PI,side=new T.Vector3(Math.cos(a),0,-Math.sin(a));
++  const a=(1-clamp(p))*Math.PI,side=new T.Vector3(-Math.cos(a),0,Math.sin(a));
+   const foot=sign.localToWorld(side.clone().multiplyScalar(1.90).setY(0));
+   const hand=sign.localToWorld(side.clone().multiplyScalar(1.505).setY(pivotY-.46));
+   return {foot,hand,axis:sign.localToWorld(new T.Vector3(0,pivotY+1,0)).sub(sign.localToWorld(new T.Vector3(0,pivotY,0))).normalize(),radius:1.90};
+@@ -1126,9 +1126,10 @@
+   const film=mesh(hand,filmGeometry.clone(),filmMat,0,-.018,-.016);film.scale.set(.055,.082,1);film.castShadow=false;film.name='real_clipped_film_55x82mm';film.userData.actualClippedFilm=true;
+   return film;
+  }
+- function showFilmProjection(film,roots,waterY=0){
++ let formalFilm=null;const actualFilmPermit=Object.freeze({});
++ function showFilmProjection(film,roots,waterY=0,actualAuthorized=false){
+   projection.visible=false;
+-  if(!signState.text||!signState.opticalBeat||!film?.userData.actualClippedFilm||!film.parent?.visible||!film.parent?.name.match(/^hand[LR]$/))return {ok:false,reason:'requires_director_text_actual_hand_and_film'};
++  if(!signState.text||(!signState.opticalBeat&&actualAuthorized!==actualFilmPermit)||!film?.userData.actualClippedFilm||!film.parent?.visible||!film.parent?.name.match(/^hand[LR]$/))return {ok:false,reason:'requires_director_text_actual_hand_and_film'};
+   const targets=[[0,.22],[-.15,.055],[.15,.055],[-.15,.385],[.087,.385]];
+   const rays=targets.map(([x,y])=>traceFilmRay(film,roots,waterY,new T.Vector3(x,y,.052)));
+   if(rays.some(r=>!r.ok))return {ok:false,reason:'projection_clipped_by_real_geometry',rays};
+@@ -1137,7 +1138,20 @@
+   const r=rays[0],q=r.points,waterDistance=q.length===3?new T.Vector3(...q[2]).distanceTo(new T.Vector3(...q[1])):0;
+   silhouetteMat.opacity=.43*r.cos*Math.exp(-.055*waterDistance);projection.visible=true;return {ok:true,rays,opacity:silhouetteMat.opacity};
+  }
+- stationSign={group:sign,panel:rot,redGrip,redPaintContact:redGrip,backGrip,imprintPoint,paintEdge,turnHandle,safeTurnPose,tryTurn,verticalAxis:true,sweepRadius:1.54,state:signState,traceFilmRay,createFilm,showFilmProjection,hideFilmProjection(){projection.visible=false;},
++ // Manual player ability is an observed physical event, not an automatic
++ // director beat. Existing original K5 ownership and 30s formal dock only;
++ // one source film/native hand, no route choice or score inside this method.
++ function showFormalFilmProjection(film,roots,ctx){
++  const s=ctx?.game?.currentState?.(),a=ctx?.actor,nav=ctx?.nav,rig=ctx?.rig;
++  if(!s||s.station!==5||!s.docked||s.failed||s.complete||a?.id!=='orig:cheng'||a.layer!=='upper'||a.frame!=='ship'||nav?.actors?.get(a.id)!==a||s.keys?.[4]?.holder!=='cheng'||!rig?.isObject3D||!film?.parent||film.parent!==ctx.hand||!film.parent.name.match(/^hand[LR]$/))return {ok:false,reason:'actual native original ability actor required'};
++  let o=film.parent;while(o&&o!==rig)o=o.parent;if(!o)return {ok:false,reason:'film attached to another actor'};
++  const w=nav.world(a),p=rig.getWorldPosition(new T.Vector3());if(p.distanceTo(new T.Vector3(w.x,w.y,w.z))>.03)return{ok:false,reason:'native actor not at physical foot point'};
++  const proof=ctx.layeredProbe?.(film);if(!proof?.ok||proof.uuid!==film.uuid||proof.rows?.length!==5||proof.rows.some(r=>!r.ok))return {ok:false,reason:'actual layered geometric beam unavailable'};
++  if(!formalFilm){formalFilm={source:film.uuid,actor:a.id,start:s.elapsed,used:true};}else if(formalFilm.source!==film.uuid||formalFilm.actor!==a.id||s.elapsed-formalFilm.start>.9||formalFilm.ended)return{ok:false,reason:'same original last-use film session spent'};
++  let result=showFilmProjection(film,roots,0,actualFilmPermit);return{...result,actualUse:true,actor:a.id,source:film.uuid,remaining:0,visible:projection.visible};
++ }
++ function endFormalFilm(){if(formalFilm)formalFilm.ended=true;projection.visible=false;}
++ stationSign={group:sign,panel:rot,redGrip,redPaintContact:redGrip,backGrip,imprintPoint,paintEdge,turnHandle,safeTurnPose,tryTurn,verticalAxis:true,sweepRadius:1.54,state:signState,traceFilmRay,createFilm,showFilmProjection,showFormalFilmProjection,endFormalFilm,hideFilmProjection(){projection.visible=false;},
+   previewFlip(p){if(!signState.text)return false;signState.manual=clamp(p);flip(p);return true;},
+   touchRed(hand){return stationSign.touchPaintedPalm(hand);},
+   // Production call: must be the real rig's named skin palm, no helper-marker

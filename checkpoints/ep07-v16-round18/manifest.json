@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "377ebff264ea87442e9fbfe5f0dae5ce48ae5c17",
+  "artLocalRaw": "d2dfcaa99cfc5adb028a0a70531544bfa40ee7ae1933e4469045c60938038c1e",
+  "artCameraRaw": "e5b017a84684a4b846e00c8123cbb47443aa416e6e4f57ad1b904451eff5b566",
+  "applyArt": "S6 camera-only s6-source-rail-camera.patch -p1 to d2d then pack. No actual GPU yet.",
+  "notes": "K5 v5 independent real scored1 739.993 and each original actor returns own cabin782.234. Exact V5 gangway file included but dynamic fold own railing collision remains under repair, not release. K1 isolated full actual triangle and original rig eye/step evidence; still timing support conflict, score0. S6 same bucket true transport and real optics/lift, latest dynamic bridge/return passenger not yet proven. All formal candidates stand alone, not merged into art. No private reference media."
+}
