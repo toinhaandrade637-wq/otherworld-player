@@ -1,0 +1,11 @@
+ramp-walk-current 0
+ramp-negative-current 0
+phone-stance-current 0
+passenger12-current 0
+cabinet-stand-current 0
+vessel-current-qa 0
+handoff-current 0
+handoff-dense 0
+carrier-actual-contact-current 0
+carrier-lin-transition-current 0
+lin-real-current 0

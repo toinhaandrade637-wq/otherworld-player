@@ -1,0 +1,75 @@
+{
+  "baseSha": "f0db312c7787bcdc214161e159b496206d4d892002834d1aff85fdb742be3dbc",
+  "sourceSha": "3405eef0e732770b7e1ece86c2ca25395fad7862d6352bb2b4a2b608c1b581a4",
+  "standalone": [
+    {
+      "owner": "S1",
+      "patch": "v17_island1/island1.patch",
+      "patchSha": "b4fe7346169dcb73150555dfb78ed1aaa27a4d349e63682a271d81d962558dd5",
+      "standaloneSha": "a1a1704afc69677c338340c481dd2b0d1da69251a0b0157add69e69986320968",
+      "ops": 7,
+      "output": "patching file islands.js"
+    },
+    {
+      "owner": "S2",
+      "patch": "v17_island2/island2.patch",
+      "patchSha": "3b8ac1f9fb746afcf621d8ffb891a549a213139f3e83c803455a542b7edff6ae",
+      "standaloneSha": "ecc1d1868a7f4255d9c08fe920eb5904290686f3e250662a0f8924a965e1b508",
+      "ops": 10,
+      "output": "patching file islands.js"
+    },
+    {
+      "owner": "S3",
+      "patch": "v17_island3/island3.patch",
+      "patchSha": "1c61b785ae90bbc0b21ed962e25c8bbf9e06a58cb040ceaf5c846fa89607255c",
+      "standaloneSha": "be12799710a25a8bc64868c8133779489bb6d57f01aff81cd11f0590eab79e0f",
+      "ops": 14,
+      "output": "patching file islands.js"
+    },
+    {
+      "owner": "S4",
+      "patch": "v17_industry_layout/islands_s4.patch",
+      "patchSha": "89c3ecc0002c7608a35ff3dc63b4d6c426bde429e6eccff97339efc9aa6307ac",
+      "standaloneSha": "259f3b03864e84eec6fd601f38b8983558ea9adbbfbd1f00fc16986b0866312f",
+      "ops": 1,
+      "output": "patching file islands.js\nHunk #1 succeeded at 2506 (offset -11 lines)."
+    },
+    {
+      "owner": "S5",
+      "patch": "v17_industry_layout/islands_s5.patch",
+      "patchSha": "72bba285faa7ab699d1064da2c7ef571800e36926c07abf30650db939901aff7",
+      "standaloneSha": "2486cf4f5882fd299dab3e984cef2b4153d4b48fad5659002c86b6a97d7f6e20",
+      "ops": 2,
+      "output": "patching file islands.js"
+    },
+    {
+      "owner": "S6",
+      "patch": "v17_island6/island6.patch",
+      "patchSha": "78f5b152daccb9e3f70d69242c4b4fbda045457061d8539e1cb3aac4d7bd5a64",
+      "standaloneSha": "91620c3784eeb44348e269128a11ea62f2b0206ed1a022fda6c32b21b819ae0d",
+      "ops": 4,
+      "output": "patching file islands.js"
+    }
+  ],
+  "resolutions": [
+    {
+      "owners": [
+        "S3",
+        "S6"
+      ],
+      "baseLines": [
+        1650,
+        1650
+      ],
+      "resolution": "OR disjoint station predicates only; preserve both actual-window implementations",
+      "line": "const shed=s===1||s===3||s===6,shedGlass=shed?(cache.__shedGlass||(cache.__shedGlass=new T.MeshPhysicalMaterial({name:'EP07 net shed true glazing',color:0x819391,roughness:.20,transparent:true,opacity:.40,depthWrite:false,side:T.DoubleSide,ior:1.5}))):m.glass,openings=[[x-pw/2,x+pw/2,y+.001,y+H*.68]];"
+    }
+  ],
+  "ops": 37,
+  "storage": {
+    "patch": "qa/s3-storage-clearance.patch",
+    "sha": "aafa3282285e05523aa8115fc4c16de0bbba9c6508f12601f022277208c527bd",
+    "preStorageSha": "0183a38f565cf6d8add42182164fa697c2e9f8d60ac099a535ad48b1d88d1841",
+    "scope": "root authorized narrow non-scoring S3 physical net rack and actual operator path correction"
+  }
+}

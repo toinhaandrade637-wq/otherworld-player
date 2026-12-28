@@ -1,0 +1,696 @@
+--- islands.js
++++ islands.js
+@@ -442,19 +442,32 @@
+ 
+     let target=y;
+     if(s===2&&!B){
+-      // Low windswept chalk moor: elongated gentle ridge, exposed shallow beds, never a new peak.
+-      const low=10.4*field(-7,zc-2,59,36)+1.1*field(27,zc+7,30,24);
+-      const wash=smooth(.55,.88,noise2(xx*.10+zz*.025+17,zz*.046+33))*smooth(2,8,low);
+-      const bed=low+.06*xx-.045*zz,unit=bed/2.0,fr=unit-Math.floor(unit);
+-      target=low-1.0*wash+.65*(smooth(.14,.80,fr)-fr)*smooth(3,7,low)+.38*(noise2(xx*.079,zz*.068)-.5);
++      // V17: asymmetrical low open moor, with drainage swale between grass-covered shoulders.
++      const low=7.6*field(-22,zc-3,48,39)+4.0*field(27,zc+8,29,31);
++      const wash=(1-smooth(2.0,9.5,Math.abs(xx-8-.30*(zz-zc))))*smooth(74,86,zz);
++      const bed=(low+.08*xx-.044*zz)/2.0,fr=bed-Math.floor(bed);
++      target=low-1.25*wash+.48*(smooth(.12,.78,fr)-fr)*smooth(3,7,low)+.38*(noise2(xx*.079,zz*.068)-.5);
+     }else if(s===2&&B){
+-      // White-chalk view: one inclined long fault scarp and a shorter
+-      // oblique lower shoulder, sharing a broad foot behind the village.
+-      // Remove the six independent superposed fins and groove grid entirely.
+-      const skirt=5.4*field(-4,zc-3,49,34)+2.1*field(10,zc+9,31,28);
+-      const main=faultRidge(xx,zz,[[-50,zc-4,0,20,26],[-36,zc+2,19,19,27],[-19,zc+8,35,20,26],[-4,zc+10,39,19,28],[12,zc+4,31,23,27],[30,zc-4,20,22,25],[49,zc-8,0,21,27]],53);
+-      const side=faultRidge(xx,zz,[[-35,zc-10,0,15,22],[-18,zc-6,14,16,20],[0,zc-4,18,19,25],[20,zc-9,16,17,24],[39,zc-13,0,17,23]],17);
+-      target=foldedErosion(xx,zz,skirt+Math.max(main,side),53,-.54);
++      // V17 connected oblique chalk scarp: three unequal summits, two real saddles
++      // and one low foreground buttress. Linear crest interpolation avoids the
++      // smoothed bell/identical fins seen in V16. No disconnected rock props.
++      const skirt=4.2*field(-12,zc-5,52,36)+1.2*field(24,zc+7,35,30);
++      const pts=[[-59,zc-8,0,19,20],[-48,zc-4,12,17,22],[-38,zc+3,31,19,20],[-30,zc+9,40,20,17],[-23,zc+11,35,20,18],[-14,zc+5,23,16,22],[-3,zc+8,33,18,20],[6,zc+8,44,18,19],[14,zc+13,37,18,17],[21,zc+7,21,19,20],[31,zc+1,29,20,22],[38,zc+1,25,21,21],[53,zc-6,0,20,22]];
++      let H=0,profile=0;
++      if(xx>=pts[0][0]&&xx<=pts[pts.length-1][0]){
++        let k=0;while(k<pts.length-2&&xx>pts[k+1][0])k++;
++        const a=pts[k],b=pts[k+1],t=(xx-a[0])/(b[0]-a[0]),u=mix(t,smooth(0,1,t),.11);
++        H=mix(a[2],b[2],u);
++        const C=mix(a[1],b[1],t)+.65*(noise2(xx*.11+8,zz*.085)-.5);
++        const D=zz-C,q=Math.abs(D)/mix(D<0?a[3]:a[4],D<0?b[3]:b[4],t);
++        const lip=.085+.04*noise2(xx*.14+17,C*.12);
++        profile=H*(q<lip?mix(1,.96,q/lip):q<.57?mix(.96,.50,(q-lip)/(.57-lip)):q<.94?mix(.50,.17,(q-.57)/.37):.17*(1-smooth(.94,1.48,q)));
++        const gull=(1-smooth(1.15,4.9,Math.abs(xx+14-.30*(zz-zc))))*smooth(77,86,zz)*(1-smooth(107,121,zz));
++        profile=Math.max(0,profile-3.5*gull*smooth(8,18,profile));
++      }
++      const bed=(profile+.18*xx-.095*zz)/4.8,fr=bed-Math.floor(bed);
++      const slab=(smooth(.17,.27,fr)-smooth(.48,.55,fr))*.90;
++      target=foldedErosion(xx,zz,skirt+profile,53,-.54)+slab*smooth(6,16,profile);
+     }else if(s===3&&!B){
+       const skirt=4.8*field(0,zc-2,57,38);
+       // V16 one connected eroded fault block. Unequal cliff spurs flank
+@@ -462,20 +475,20 @@
+       // The central saddle retains a real high saddle (~18m), but is not
+       // a pointed cone at either end. Broad tilted talus ties the rock face
+       // into the lower occupied foreland; all docking and net work remain.
+-      const chain=[[-58,zc-7,0,17,18],[-46,zc-3,8,22,20],[-35,zc+2,20,23,19],[-26,zc+5,36,23,17],[-19,zc+8,38,22,15],[-10,zc+12,34,22,16],[0,zc+10,26,25,19],[9,zc+10,26,24,19],[19,zc+14,27.5,24,18],[28,zc+9,26.5,24,18],[39,zc+3,15,21,17],[53,zc-1,0,16,18]];
++      const chain=[[-62,zc-9,0,18,20],[-49,zc-5,9,20,23],[-38,zc+2,22,21,20],[-28,zc+8,40,22,17],[-20,zc+12,47,20,17],[-12,zc+9,32,21,20],[-1,zc+5,17,23,23],[8,zc+6,22,22,21],[18,zc+13,34,21,18],[24,zc+15,31,20,18],[34,zc+7,21,24,20],[44,zc+1,10,20,19],[57,zc-4,0,18,20]];
+       let crestMass=0;
+       if(xx>=chain[0][0]&&xx<=chain[chain.length-1][0]){
+        let j=0;while(j<chain.length-2&&xx>chain[j+1][0])j++;
+        const a=chain[j],b=chain[j+1],f=(xx-a[0])/(b[0]-a[0]);
+        const C=mix(a[1],b[1],f)+.5*(noise2(xx*.12+14,zz*.11)-.5);
+-       const H=mix(a[2],b[2],mix(f,smooth(0,1,f),.25));
++       const H=mix(a[2],b[2],mix(f,smooth(0,1,f),.12));
+        const d=zz-C,q=Math.abs(d)/mix(d<0?a[3]:a[4],d<0?b[3]:b[4],f);
+-       const lip=.25+.06*noise2(xx*.17+9,C*.12);
+-       let rel=q<lip?mix(1,.89,q/lip):q<.61?mix(.89,.36,(q-lip)/(.61-lip)):q<1.0?mix(.36,.13,(q-.61)/.39):.13*(1-smooth(1.0,1.49,q));
++       const lip=.105+.065*noise2(xx*.17+9,C*.12);
++       let rel=q<lip?mix(1,.95,q/lip):q<.58?mix(.95,.43,(q-lip)/(.58-lip)):q<1.0?mix(.43,.13,(q-.58)/.42):.13*(1-smooth(1.0,1.49,q));
+        const ravine=(1-smooth(.9,5.0,Math.abs(xx-3-.32*(zz-zc)-1.25*Math.sin(zz*.075))))*smooth(80,91,zz)*(1-smooth(114,130,zz));
+-       crestMass=Math.max(0,H*rel-3.0*ravine*smooth(7,18,H*rel));
++       crestMass=Math.max(0,H*rel-4.8*ravine*smooth(7,18,H*rel));
+       }
+-      const faceMass=skirt*.58+crestMass*.82;
++      const faceMass=skirt*.68+crestMass*.92;
+       target=foldedErosion(xx,zz,faceMass,17,.53);
+ 
+     }else if(s===3&&B){
+@@ -509,7 +522,11 @@
+       const seams=(1-smooth(.018,.087,Math.min(Math.abs(fr-.31),Math.abs(fr-.78))))*.47;
+       const brokenCap=foldedMassField(xx,zz,3,zc+3,.30,47,27,25.5,29);
+       const flank=foldedMassField(xx,zz,-28,zc-2,-.35,28,24,19,13);
+-      target=foldedErosion(xx,zz,skirt*.52+Math.max(brokenCap,flank),29,-.25);
++      // Use the real staggered bedding/bench profile as the final mass,
++      // not the unused computed ledges followed by a separate rounded cap.
++      // Broad top, asymmetric lower shoulder and weathered actual scarp.
++      const notch=(1-smooth(1.0,5.5,Math.abs(xx+26+.29*(zz-zc))))*smooth(79,88,zz)*(1-smooth(103,119,zz));
++      target=Math.max(0,mass-erosion+lipMask*(ribs-seams*.7)-2.4*notch*lipMask);
+     }else if(s===4&&!B){
+       // Long rough quarry crag behind works, tall asymmetric connected rock ridge.
+       const apron=6.7*field(0,zc-1,67,40);
+@@ -552,6 +569,12 @@
+     y=Math.max(1.2,mix(y,Math.max(1.2,target),blend));
+    }
+  }
++ if(s===2&&terrainReliefEnabled&&z>56&&z<78){
++   const back=smooth(56,62,z)*(1-smooth(72,78,z))*(1-smooth(.76,.95,r));
++   const bank=(B?2.15:1.12)*back*(.65+.35*noise2(X*.09+14,Z*.065));
++   const hollow=(1-smooth(2,8,Math.abs(X-(B?17:-14)-.13*(Z-64))))*back;
++   if(back>0){terrainReliefTouched=true;y+=bank-.35*hollow;}
++ }
+  if(r>.955)y=mix(y,-.14,smooth(.955,1.02,r));
+  const gradeRect=(x0,x1,z0,z1,top,feather=1.5)=>{let dx=Math.max(x0-x,0,x-x1),dz=Math.max(z0-z,0,z-z1),inside=1-smooth(.15,feather,Math.hypot(dx,dz)),target=top-.15;if(inside>0&&y>target)y=mix(y,target,inside);};
+  const gradeLine=(ax,az,bx,bz,lo,hi,width)=>{let dx=bx-ax,dz=bz-az,t=cl(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1),d0=Math.hypot(x-(ax+t*dx),z-(az+t*dz)),w0=1-smooth(width*.5+.35,width*.5+1.65,d0),target=mix(lo,hi,t)-.15;if(w0>0&&y>target)y=mix(y,target,w0);};
+@@ -586,6 +609,17 @@
+    smooth(50.0,52.9,z)*(1-smooth(76,85,z));
+   const rib=.72*noise2(x*.35+z*.07,z*.14+71)+.28*noise2(x*.81+11,z*.4);
+   let flank=(3.95+2.8*smooth(54,64,z)+1.55*rib+.38*Math.sin(z*.41+ax*.16))*side;
++  // V17: join the *outside* flanks of both civil terraces to a thicker
++  // continuous rock shoulder. The courtyard footprint, low street, stairs,
++  // sea edge and original ground datum remain untouched.
++  if(terrainReliefEnabled&&z>42.3&&z<86&&ax>edge+.20){
++   const foot=smooth(edge+.20,edge+3.0,ax)*(1-smooth(edge+15,edge+25,ax));
++   const gate=smooth(42.3,49.3,z)*(1-smooth(75,85.8,z));
++   const ridge=4.7+3.8*smooth(46,62,z)+2.1*smooth(60,72,z)+
++     1.15*(noise2(ax*.125+z*.031+19,z*.11+(x<0?13:41)+(B?7:0))-.5);
++   const rockJoin=foot*gate;
++   if(rockJoin>.001){flank=Math.max(flank,ridge*rockJoin);terrainReliefTouched=true;}
++  }
+   // Rock bedding has an oblique seam structure, not an isolated smooth hill.
+   let blendRock=Math.max(rear*(1-smooth(12,18.8,Math.abs(ax-cx))),side);
+   let centralShoulder=7.7*peak(x,z,B?3:-2,73.2,18,10.6)*smooth(65.8,69.6,z);let shelf=Math.max(ridgeFoot,flank,centralShoulder);blendRock=Math.max(blendRock,smooth(.12,1.5,centralShoulder));
+@@ -727,6 +761,19 @@
+   const fx=macroBed(wx,wz,y,B?117:103,1,B?-.18:.21),cliff=smooth(.35,.95,slope),mask=smooth(4,10,y)*smooth(81,94,z);
+   co.lerp(new T.Color(0x67756b),mask*cliff*(.45+.22*fx.face));
+   co.lerp(new T.Color(0x3e5148),mask*cliff*fx.joint*.46);
++ }
++if(s===1){
++ const inside=(cx,cz,W,D)=> (1-smooth(W*.5-.35,W*.5+.85,Math.abs(x-cx)))*(1-smooth(D*.5-.35,D*.5+.85,Math.abs(z-cz)));
++ const sheltered=Math.max(inside(-15.4,37.15,14.8,12.3),inside(15.4,37.5,14.8,12.5),inside(0,51.9,33,9));
++ const granular=.6+.4*noise2(x*.39+11,z*.35+17);
++ co.lerp(new T.Color(0x59604e),sheltered*.39*granular);
++ // This is the actual x=6 natural rear path after the original walkable wedge.
++ // Its surface is compacted soil, not a newly implied unverified travel route.
++ const trail=(1-smooth(.78,1.48,Math.abs(x-6)))*smooth(57.9,58.6,z)*(1-smooth(60.0,60.65,z));
++ co.lerp(new T.Color(0x817968),trail*.72);
++ const ledges=smooth(73,85,z)*smooth(5,15,y)*(1-smooth(.36,.87,slope));
++ const damp=smooth(.38,.72,noise2(x*.10+61,z*.075+13));
++ co.lerp(new T.Color(0x59664c),ledges*damp*.46);
+ }co.multiplyScalar(.90+.20*nn+.08*(n-.5));colors.push(co.r,co.g,co.b);if(j<rings&&i<seg){let k=j*(seg+1)+i,k2=k+seg+1;idx.push(k,k+1,k2,k+1,k2+1,k2);}}
+ // Weathered coastal bedrock skirt: 3/4 receive an actual continuous
+ // stepped eroded shore, aligned to original top vertices and seabed.
+@@ -1286,6 +1333,11 @@
+  return cache[key]=mat;
+ }
+ function coastalHouse(x,z,ww,dd,H,style,ground,stilt,gableFront,accent){
++ const oldH=H,slot=s===1?(z<50?(x<-15?0:x<0?1:x<15?2:3):(x<-5?4:x<5?5:6)):-1;
++ // Inherited two-storey homes keep exact ceiling and stair geometry.
++ // Other original cottages are distinct compact single-storey forms rather
++ // than almost equal-height tall display blocks. Ground/footprint unchanged.
++ if(s===1&&H<=4.9)H=[3.68,3.12,3.68,3.28,3.75,3.64,3.40][slot];
+  const y=ground+stilt,front=z-dd/2,back=z+dd/2,D=.18,dx=x-ww*.25,wwin=Math.min(1.24,ww*.23),wx=x+ww*.23;
+  const heroWood=s===1&&x<-17&&x>-22&&z<48;const hash=Math.abs(Math.round(x*17+z*11)),v=hash%4,tall=H>4.9,boardKind=v===1?'horizontal':'vertical',wallBase=coastalFinish(style==='red'?'red':boardKind,v),wall=heroWood?sampleWallWeather(wallBase,x,z,y,H,true):wallBase,trim=coastalFinish('trim',v%3),pile=coastalFinish('pile'),wet=coastalFinish('wet'),roofMat=coastalFinish(v===3?'roofwood':'slate',v%3);
+  let upstairs=null;let glazing=cache.__coastalGlass;if(!glazing){glazing=cache.__coastalGlass=new T.MeshPhysicalMaterial({name:'coastal sealed glazing',color:0x98a7a2,roughness:.17,metalness:.05,transparent:true,opacity:.50,depthWrite:false,side:T.DoubleSide,ior:1.5,envMapIntensity:.55});glazing.userData={ep07Glass:true};}
+@@ -1318,6 +1370,24 @@
+  // Door leaf remains open to interior as in original; no changes to floor/threshold/approach.
+  for(let a of [-1,1])box(dx+a*.49,y+1.0,front-.04,.10,2.02,.18,trim);
+  box(dx,y+2.01,front-.04,1.06,.09,.18,trim);box(dx-.42,y+1.03,front+.43,.065,1.86,.83,pile);box(dx-.42,y+1.07,front+.73,.10,.08,.06,m.steel);
++ if(s===1&&!tall&&[0,1,3,4,6].includes(slot)){
++   // Open sided entrance shelter: roof projects only 0.54–0.85m from
++   // the existing home face, supported by a wall ledger and kneebraces.
++   const depth=slot===1?.83:slot===4?.72:.54,wide=slot===1?1.76:1.52,drop=.22*depth,YY=y+2.43,ang=Math.atan2(drop,depth);
++   box(dx,YY-drop*.5,front-depth*.5,wide,.105,Math.hypot(drop,depth),roofMat,0,-ang,0);
++   box(dx,YY-.11,front-.12,wide,.14,.18,pile);box(dx,YY-drop-.055,front-depth,wide,.115,.08,trim);
++   for(let side of [-1,1]){
++    const XX=dx+side*(wide*.5-.10);beam([XX,YY-.36,front-.12],[XX,YY-drop-.075,front-depth+.06],.075,pile);
++   }
++ }
++ if(s===1&&!tall&&(slot===0||slot===3||slot===6)){
++   // Existing window gains a genuine open storm shutter, hinged out against the
++   // load-bearing wall; never overlaps the real clear glazing.
++   for(let side of [-1,1]){
++    const XX=wx+side*(wwin*.5+.20);box(XX,y+1.575,front-.145,.32,1.10,.075,trim);
++    for(let hy of [-.36,.36])box(XX,y+1.575+hy,front-.19,.30,.055,.024,pile);
++   }
++ }
+  if(tall){const left=x-ww*.25,right=x+ww*.27;
+   // Balcony has a real upper door vs V4 window opening above an inaccessible platform.
+   if(s===1){
+@@ -1382,18 +1452,50 @@
+  for(let sg of [-1,1])box(x+sg*ww/2,y+.28,z,.07,.12,dd+.055,pile);
+  for(let [a,b] of [[x-ww/2,dx-.46],[dx+.46,x+ww/2]])if(b>a+.001)box((a+b)/2,y+.28,front,b-a,.12,.07,pile);
+  // Roof pitch, ridge and gable envelope retain V4 shape and RNG. Real rim/soffit thickness; tilt texture stops broad stretched UV.
+- let rise=(gableFront?ww:dd)*(.30+rr(0,.08)),U=ww/2+.30,V=dd/2+.28;
++ const roofRand=rr(0,.08),originalRise=(gableFront?ww:dd)*(.30+roofRand);
++ let rise=s===1&&!heroWood?(gableFront?ww:dd)*([.29,.21,.31,.24,.27,.33,.23][slot]+roofRand*.40):originalRise,U=ww/2+.30,V=dd/2+.28;
++ const v17Solid=s===1&&!heroWood;
++ if(v17Solid){
++   // Proper continuous 140mm timber/slate roof build-up instead of an
++   // infinitely thin single-sided roof wedge. Ridge, gable wall and fascia
++   // meet the same slope; no added inhabitable storey.
++   const run=gableFront?U:V,ang=Math.atan2(rise,run),len=Math.hypot(rise,run),r0=gableFront?ww*.5:dd*.5;
++   for(let sg of [-1,1]){
++    if(gableFront)box(x+sg*U*.5,y+H+rise*.5-.065,z,len,.14,V*2,roofMat,0,0,-sg*ang);
++    else box(x,y+H+rise*.5-.065,z+sg*V*.5,U*2,.14,len,roofMat,0,sg*ang,0);
++   }
++   const shoulder=Math.max(0,rise*(1-r0/run)-.09),top=rise-.08,gap=top-shoulder;
++   for(let sg of [-1,1]){
++    const sh=new T.Shape();sh.moveTo(-r0,0);sh.lineTo(r0,0);sh.lineTo(0,gap);sh.closePath();
++    const vent=!tall&&slot%2===1&&gap>.95,ventW=.58,ventH=.33,ventY=.49;
++    if(vent){let h=new T.Path();h.moveTo(-ventW/2,ventY-ventH/2);h.lineTo(-ventW/2,ventY+ventH/2);h.lineTo(ventW/2,ventY+ventH/2);h.lineTo(ventW/2,ventY-ventH/2);h.closePath();sh.holes.push(h);}
++    let ge=new T.ExtrudeGeometry(sh,{depth:D,steps:1,bevelEnabled:false});ge.translate(0,0,-D/2);
++    let wm=mesh(ge,wall,'S1 real timber gable and eave');if(gableFront)wm.position.set(x,y+H+shoulder,z+sg*dd/2);else{wm.position.set(x+sg*ww/2,y+H+shoulder,z);wm.rotation.y=Math.PI/2;}
++    if(shoulder>.002){
++     if(gableFront)box(x,y+H+shoulder*.5,z+sg*dd/2,ww,shoulder,D,wall);else box(x+sg*ww/2,y+H+shoulder*.5,z,D,shoulder,dd,wall);
++    }
++    if(vent){const YY=y+H+shoulder+ventY;
++     if(gableFront){for(let j=0;j<4;j++)box(x,YY-ventH*.35+j*ventH*.24,z+sg*dd/2,.58,.022,.10,trim);}
++     else for(let j=0;j<4;j++)box(x+sg*ww/2,YY-ventH*.35+j*ventH*.24,z,.10,.022,.58,trim);
++    }
++   }
++   if(gableFront)beam([x,y+H+rise+.02,z-V],[x,y+H+rise+.02,z+V],.14,trim);else beam([x-U,y+H+rise+.02,z],[x+U,y+H+rise+.02,z],.14,trim);
++ }
+  if(gableFront){
+-  gable(x,y+H,z,ww,dd,rise,roofMat,wall,heroWood);
++  if(!v17Solid)gable(x,y+H,z,ww,dd,rise,roofMat,wall,heroWood);
+   for(let sz of [-1,1]){let Z=z+sz*V;beam([x-U,y+H-.034,Z],[x,y+H+rise-.034,Z],.14,trim);beam([x,y+H+rise-.034,Z],[x+U,y+H-.034,Z],.14,trim);}
+   for(let sg of [-1,1]){beam([x+sg*U,y+H-.06,z-V],[x+sg*U,y+H-.06,z+V],.13,pile);if(v!==1)pipe([x+sg*U,y+H-.035,z-V],[x+sg*U,y+H-.035,z+V],.055,m.iron);}
+  }else{
+-  roof(x,y+H,z,ww,dd,rise,roofMat);for(let sg of [-1,1]){beam([x-U,y+H-.055,z+sg*V],[x+U,y+H-.055,z+sg*V],.12,pile);if(v!==1)pipe([x-U,y+H-.025,z+sg*V],[x+U,y+H-.025,z+sg*V],.055,m.iron);}
++  if(!v17Solid)roof(x,y+H,z,ww,dd,rise,roofMat);for(let sg of [-1,1]){beam([x-U,y+H-.055,z+sg*V],[x+U,y+H-.055,z+sg*V],.12,pile);if(v!==1)pipe([x-U,y+H-.025,z+sg*V],[x+U,y+H-.025,z+sg*V],.055,m.iron);}
+  }
+  if(heroWood)sampleRoofCover(x,y+H,z,U,V,rise,gableFront,true,pile);
+  // Roof supports physically drained to side wall, no pipe suspended off eave.
+  if(v!==1){let Z=gableFront?front+.3:front-.26,X=gableFront?x+U:x+ww*.44;pipe([X,y+H-.03,Z],[X,y+.22,Z],.036,m.iron);for(let Y of [y+.80,y+H*.58]){let wallX=gableFront?x+ww*.5:X,wallZ=gableFront?Z:front;pipe([wallX,Y,wallZ],[X,Y,Z],.026,m.iron);}}
+- if(v%3===0||tall){let ch=x+ww*.21,cz=z+dd*.20;box(ch,y+H+rise*.62+.58,cz,.5,1.35,.46,m.stone);box(ch,y+H+rise*.62+1.29,cz,.64,.16,.60,trim);}
++ if(v%3===0||tall){let ch=x+ww*.21,cz=z+dd*.20;
++  if(s===1){const fraction=gableFront?Math.abs(ch-x)/U:Math.abs(cz-z)/V,seat=y+H+rise*(1-fraction)-.19,top=seat+(tall?1.45:1.19);
++   box(ch,(seat+top)*.5,cz,.5,top-seat,.46,m.stone);box(ch,top+.07,cz,.64,.14,.60,trim);
++  }else{box(ch,y+H+rise*.62+.58,cz,.5,1.35,.46,m.stone);box(ch,y+H+rise*.62+1.29,cz,.64,.16,.60,trim);}
++ }
+  // Interior minimal furnishing visible through openings, varied with existing use.
+  const tableX=x+ww*(tall&&s===1?.07:.18);box(tableX,y+.72,z-.11,1.10,.07,.60,pile);for(let a of [-1,1])for(let b of [-1,1])box(tableX+a*.46,y+.35,z-.11+b*.24,.05,.69,.05,pile);box(x-ww*.22,y+.47,z+dd*.25,.92,.94,.49,trim);
+  deckAt(x,front-.60,ww+.34,1.23,y,true);if(stilt>.1)stairUp(dx,front-1.22-Math.ceil(stilt/.17)*.30,1.22,ground,y);
+@@ -1441,7 +1543,10 @@
+ function whiteCottage(x,z,w,d,H,ground,stilt,gableFront,accent){
+  const y=ground+stilt,F=z-d/2,K=z+d/2,D=.30,doorX=x-w*.25,i=x<-25?0:x<-9?1:x<8?2:x<25?3:4;
+  // Existing older low service cottage vs taller repaired workshop roofline.
+- H+=i===1?-.43:i===3?.37:0;
++ // V17 distinct occupied house types: modest single-storey, low service
++ // cottage, tall central residence, broad lower home, hipped corner house.
++ // The original wall envelope, entrance coordinates and all floor datums stay.
++ H=[3.35,2.88,H,3.22,3.05][i];
+  const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=sampleWallWeather(wallBase,x,z,y,H,false),stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
+  let glass=cache.__chalkGlass;if(!glass){glass=cache.__chalkGlass=new T.MeshPhysicalMaterial({name:'EP07 chalk cottage glazing',color:0x7e9392,roughness:.15,metalness:.05,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide,ior:1.5,envMapIntensity:.65});glass.userData={ep07Glass:true};}
+  foundation(x,z,w,d,y+.05);box(x,y-.05,z,w+.18,.20,d+.17,stone);
+@@ -1491,10 +1596,20 @@
+  box(doorX,y+2.04,F-.12,1.13,.16,.22,stone);
+  // Actual period-specific door overhang, fixed ledger and diagonal bracing.
+  if(i===1||i===3||i===4){const [WW,depth]=i===1?[1.94,.78]:i===3?[2.66,1.12]:[1.56,.44],drop=depth*.19,ang=Math.atan2(drop,depth),Y=y+2.38;
+-  box(doorX,Y-drop*.5,F-depth*.5,WW,.12,Math.hypot(drop,depth),slate,-ang,0,0);
++  box(doorX,Y-drop*.5,F-depth*.5,WW,.12,Math.hypot(drop,depth),slate,0,-ang,0);
+   box(doorX,Y-.12,F-.14,WW,.13,.17,timber);
+   for(let a of [-1,1])beam([doorX+a*(WW*.5-.12),Y-.48,F-.18],[doorX+a*(WW*.5-.12),Y-drop-.08,F-depth+.08],.07,timber);
+   box(doorX,Y-drop-.055,F-depth,WW,.12,.09,lead);
++  if(i===3){
++   // A real open porch shelter for coastal rain: two square stone piers
++   // bear under the eave, not a new detached house or obstructing threshold.
++   const px=WW*.5-.20,Z=F-depth+.14,capY=Y-drop+.035,baseY=y;
++   for(let sg of [-1,1]){
++    box(doorX+sg*px,(capY+baseY)*.5,Z,.24,capY-baseY,.24,stone);
++    box(doorX+sg*px,baseY+.085,Z,.36,.17,.36,stone);
++    box(doorX+sg*px,capY-.055,Z,.35,.11,.35,stone);
++   }
++  }
+  }box(doorX-.42,y+1.025,F+.43,.065,1.86,.83,door);box(doorX-.42,y+1.075,F+.73,.10,.08,.06,m.steel);
+  // Side and rear glazing, with genuine thickness and independent reveals.
+  for(let s0 of [-1,1]){let X=x+s0*(w/2-D/2),Z=z+(i%2?.9:-.6),W=i===2?1.0:1.21,ht=1.05;
+@@ -1504,7 +1619,24 @@
+  let bw=i===4?1.45:1.14,bx=x+(i%2?1.4:-1.1);
+  skin('z',K,x-w/2,x+w/2,y+.05,y+.42,[],stone);skin('z',K,x-w/2,x+w/2,y+.42,y+H,[[bx-bw/2,bx+bw/2,y+1.03,y+2.19]]);aperture('z',K,1,bx,y+1.61,bw,1.16,2);
+  // Thick, slate-shingled roof volumes, ridge and eaves. (No thin decorative strips on tile faces.)
+- const rise=(gableFront?w:d)*((i===2?.37:.30)+rr(0,.07)),U=w/2+.25,V=d/2+.27,run=gableFront?U:V,ang=Math.atan2(rise,run),L=Math.hypot(rise,run);
++ const rand=rr(0,.07),rise=(gableFront?w:d)*([.29,.23,.37,.26,.24][i]+rand*.32),U=w/2+.25,V=d/2+.27,run=gableFront?U:V,ang=Math.atan2(rise,run),L=Math.hypot(rise,run);
++ const hip=i===4,hipHalf=Math.max(.6,V-U*.82);
++ // i4: closed four-sided hipped slate roof, no attic gable pretending to
++ // open into empty air. Each actual roof panel is a shallow solid prism.
++ if(hip){
++   const Y=y+H,pt=(a,b,c)=>[x+a,Y+b,z+c],A=pt(-U,0,-V),B0=pt(U,0,-V),C=pt(U,0,V),D0=pt(-U,0,V),E=pt(0,rise,-hipHalf),F0=pt(0,rise,hipHalf);
++   const quad=(points)=>{
++    const n=points.length,v=[],uv=[],index=[],add=(p,h)=>{v.push(p[0],p[1]+h,p[2]);uv.push(p[0]*.30,p[2]*.30);};
++    for(const q of points)add(q,0);for(const q of points)add(q,-.13);
++    for(let q=1;q<n-1;q++){index.push(0,q,q+1,n,n+q+1,n+q);}
++    for(let q=0;q<n;q++){let next=(q+1)%n;index.push(q,next,n+next,q,n+next,n+q);}
++    const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(v,3));gg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));gg.setIndex(index);gg.computeVertexNormals();mesh(gg,slate,'Island 2 hipped solid slate panel');
++   };
++   // Vertex order gives upward roof face normals.
++   quad([A,E,B0]);quad([B0,E,F0,C]);quad([C,F0,D0]);quad([D0,F0,E,A]);
++   for(let S of [[A,B0],[B0,C],[C,D0],[D0,A]])beam(S[0],S[1],.10,lead);
++   for(let S of [[A,E],[B0,E],[C,F0],[D0,F0],[E,F0]])beam(S[0],S[1],.10,slate);
++ }else{
+  for(let sg of [-1,1]){
+   if(gableFront)box(x+sg*U*.5,y+H+rise*.5,z,L,.135,V*2,slate,0,0,-sg*ang);
+   else box(x,y+H+rise*.5,z+sg*V*.5,U*2,.135,L,slate,0,sg*ang,0);
+@@ -1523,9 +1655,10 @@
+   let wm=mesh(ge,wall,'Island 2 solid chalk gable');if(gableFront)wm.position.set(x,y+H,z+sg*d/2);else{wm.position.set(x+sg*w/2,y+H,z);wm.rotation.y=Math.PI/2;}
+   if(attic){if(gableFront)aperture('z',z+sg*d/2,sg,x,y+H+gy,gw,gh,2);else aperture('x',x+sg*w/2,sg,z,y+H+gy,gw,gh,2);}
+  }
++ } // original gables are retained on four houses
+  // Actual double chimney variants, seated below the slope, independent from house roof orientation.
+  const chCount=i===1||i===2?2:1;
+- for(let c=0;c<chCount;c++){let cx=x+(c?-.23:.22)*w,cz=z+(i%2?.18:-.14)*d,rel=gableFront?Math.abs(cx-x)/U:Math.abs(cz-z)/V,seat=y+H+rise*(1-rel)-.16,top=seat+(i===2?1.55:1.24),CW=c?.50:.66;box(cx,(seat+top)*.5,cz,CW,top-seat,.59,stone);box(cx,top+.057,cz,CW+.19,.115,.78,lead);for(let sg of [-1,1])cyl(cx+sg*.16,top+.22,cz,.094,.34,lead);}
++ for(let c=0;c<chCount;c++){let cx=x+(c?-.23:.22)*w,cz=z+(i%2?.18:-.14)*d,rel=hip?Math.max(Math.abs(cx-x)/U,Math.max(0,(Math.abs(cz-z)-hipHalf)/(V-hipHalf))):gableFront?Math.abs(cx-x)/U:Math.abs(cz-z)/V,seat=y+H+rise*(1-rel)-.16,top=seat+(i===2?1.55:1.24),CW=c?.50:.66;box(cx,(seat+top)*.5,cz,CW,top-seat,.59,stone);box(cx,top+.057,cz,CW+.19,.115,.78,lead);for(let sg of [-1,1])cyl(cx+sg*.16,top+.22,cz,.094,.34,lead);}
+  // Drain each roof end to the foundation. Pairs of clips physically tie downpipe back to wall.
+  let gutterX=gableFront?x+U:x+w*.42,gutterZ=gableFront?z-d*.42:F-.27;
+  pipe([gutterX,y+H-.12,gutterZ],[gutterX,y+.27,gutterZ],.042,lead);
+@@ -1645,9 +1778,9 @@
+  };
+  mat.customProgramCacheKey=()=> 'industrialV9:'+kind+':'+variant;return cache[key]=mat;
+ }
+-function serviceShed(x,z,ww,dd,H,y=0,wood=false,crossLane=null){let wall=s===4?worksFinish('wall',Math.abs(Math.round(x))%3):wood?m.wood:m.concrete,front=z-dd*.5,pw=ww*.43;
++function serviceShed(x,z,ww,dd,H,y=0,wood=false,crossLane=null){let wall=s===4?worksFinish('wall',Math.abs(Math.round(x))%3):s===3&&wood?coastalFinish('vertical',Math.abs(Math.round(x))%3):wood?m.wood:m.concrete,front=z-dd*.5,pw=ww*.43;
+  foundation(x,z,ww,dd,y+.02);box(x,y-.03,z,ww+.2,.14,dd+.2,m.stone);
+- const shed=s===1,shedGlass=shed?(cache.__shedGlass||(cache.__shedGlass=new T.MeshPhysicalMaterial({name:'EP07 net shed true glazing',color:0x819391,roughness:.20,transparent:true,opacity:.40,depthWrite:false,side:T.DoubleSide,ior:1.5}))):m.glass,openings=[[x-pw/2,x+pw/2,y+.001,y+H*.68]];
++ const shed=s===1||s===3||s===6,shedGlass=shed?(cache.__shedGlass||(cache.__shedGlass=new T.MeshPhysicalMaterial({name:'EP07 net shed true glazing',color:0x819391,roughness:.20,transparent:true,opacity:.40,depthWrite:false,side:T.DoubleSide,ior:1.5}))):m.glass,openings=[[x-pw/2,x+pw/2,y+.001,y+H*.68]];
+  const band=y+H*.84-.32;
+  openWall(x-ww*.5,x+ww*.5,y,shed?band:y+H,front,.18,wall,openings);
+  if(shed){let holes=[];for(let j=0;j<7;j++){let X=x-ww*.37+j*ww*.12;holes.push([X-ww*.036,X+ww*.036,band,y+H*.84+.32]);}openWall(x-ww*.5,x+ww*.5,band,y+H,front,.18,wall,holes);}
+@@ -1671,7 +1804,7 @@
+  box(X,y+H*.83,z,.09,.07,dd*.60,m.iron);
+  }
+  for(let a of [-1,1])box(x+a*pw/2,y+H*.34,front-.04,.16,H*.68,.24,m.iron);box(x,y+H*.68,front-.035,pw+.2,.16,.20,m.iron);
+- roof(x,y+H,z,ww,dd,dd*.13,s===4?worksFinish('roof',Math.abs(Math.round(x))%2):m.roof);for(let j=0;j<7;j++){let xx=x-ww*.37+j*ww*.12;box(xx,y+H*.84,shed?front:front-.025,shed?ww*.072:ww*.065,.64,.035,shedGlass);if(shed){for(let a of [-1,1]){box(xx+a*ww*.036,y+H*.84,front-.09,.045,.71,.12,m.iron);box(xx,y+H*.84+a*.32,front-.09,ww*.072+.04,.045,.12,m.iron);}}else box(xx,y+H*.84,front-.05,.055,.64,.05,m.iron);}
++ roof(x,y+H,z,ww,dd,dd*(s===3?(z>65?.195:.16):.13),s===4?worksFinish('roof',Math.abs(Math.round(x))%2):s===3?coastalFinish('slate',Math.abs(Math.round(x))%3):m.roof);for(let j=0;j<7;j++){let xx=x-ww*.37+j*ww*.12;box(xx,y+H*.84,shed?front:front-.025,shed?ww*.072:ww*.065,.64,.035,shedGlass);if(shed){for(let a of [-1,1]){box(xx+a*ww*.036,y+H*.84,front-.09,.045,.71,.12,m.iron);box(xx,y+H*.84+a*.32,front-.09,ww*.072+.04,.045,.12,m.iron);}}else box(xx,y+H*.84,front-.05,.055,.64,.05,m.iron);}
+  // Shell has genuine cargo clearance; visible support columns inside.
+  for(let a of [-1,1])for(let b of [-1,1]){
+   let Z=z+b*dd*.30;if(crossLane&&Math.abs(Z-crossLane.z)<crossLane.width/2+.65)Z=crossLane.z+Math.sign(Z-crossLane.z||1)*(crossLane.width/2+1.20);
+@@ -1831,6 +1964,20 @@
+  let aa=new T.Vector3(...a),bb=new T.Vector3(...b),dv=bb.clone().sub(aa),L=dv.length(),N=Math.ceil(L/.22),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),dv.normalize());
+  for(let i=0;i<N;i++){let t=(i+.5)/N,p=aa.clone().lerp(bb,t);p.y-=.016;inst(bx,fishingTimber('board',(i*3)%5),p.x,p.y,p.z,width,.038,L/N-.005,q)}
+ }
++const v17DryNetBatches=new Map();
++function v17RackTwine(a,b,r,mat){
++ let K=v17DryNetBatches.get(mat);if(!K){K={p:[],idx:[]};v17DryNetBatches.set(mat,K);}
++ const A=new T.Vector3(...a),B=new T.Vector3(...b),D=B.clone().sub(A);if(D.lengthSq()<1e-10)return;D.normalize();
++ // Two perpendicular solid-width crossed ribbons. The true grid remains
++ // open air, rather than an opaque cloth plane; no per-strand draw call.
++ const N=new T.Vector3().crossVectors(D,Math.abs(D.y)<.91?up:new T.Vector3(1,0,0)).normalize().multiplyScalar(r);
++ const O=new T.Vector3().crossVectors(D,N).normalize().multiplyScalar(r);
++ for(const V of [N,O]){const i=K.p.length/3;for(let q of [A.clone().add(V),A.clone().sub(V),B.clone().add(V),B.clone().sub(V)])K.p.push(q.x,q.y,q.z);K.idx.push(i,i+1,i+2,i+2,i+1,i+3);}
++}
++function flushV17RackTwine(){
++ for(let [mat,K] of v17DryNetBatches){let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(K.p,3));geo.setIndex(K.idx);geo.computeVertexNormals();let ob=mesh(geo,mat,'S3 actual open fishing twine mesh');ob.userData.neutralWorkOnly=true;}
++ v17DryNetBatches.clear();
++}
+ function fishingRack(x,z,w,H,base,variant,workState=0){
+  const dep=2.85,lo=base,hi=lo+H,beamMat=fishingTimber('beam',variant%3),ropeMat=M('v6net'+variant%3,[0x777765,0x666b59,0x5e6860][variant%3],null,.94,0),lineMat=M('v6line',0x776f5a,null,.95,0),weightMat=M('v6lead',0x747b73,null,.82,.12);
+  const pole=cache.__v6Rope||(cache.__v6Rope=new T.CylinderGeometry(1,1,1,4,1,true));
+@@ -1841,12 +1988,17 @@
+  }
+  beam([x-w/2-.25,hi,z],[x+w/2+.25,hi,z],.16,beamMat,.20);
+  for(let side of [-1,1]){
+-  const a=lo+.61,b=hi-.12,C=18+(variant%3)*2,K=10;
++  const a=lo+.61,b=hi-.12,C=32+(variant%3)*3,K=15;
++  // Old drying nets disappeared at modest overview distance. Use a real
++  // approximately 0.18-0.23m fishing mesh and coarse 14-20mm wet rope,
++  // not bigger frames or an opaque decal. Hemp tones contrast with gray decking.
++  const twine=M('v17S3Grid'+workState+'_'+(variant%3),workState===0?[0x435650,0x4c5b4f,0x4a564c][variant%3]:workState===1?[0x84735a,0x736b54,0x777d5d][variant%3]:[0x646a53,0x796b54,0x68735d][variant%3],null,workState===0?.77:.93,0);
++  twine.side=T.DoubleSide;const twineR=workState===0?.0095:workState===1?.008:.0075;
+   // Wet gear is loaded slack; repair rack uses only one half and opposite
+   // working table; stored gear remains folded on the rack's supported rail.
+   if(workState===3){
+-   if(side===1){box(x,a+.055,z+side*dep*.39,w*.82,.09,.42,beamMat);for(let j=0;j<4;j++)for(let k=0;k<13;k++){
+-    const X=x-w*.38+k*w*.76/13,Y=a+.12+j*.085,Z=z+side*dep*.39;
++   if(side===1){box(x,a+.055,z+side*dep*.39,w*.82,.09,.42,beamMat);for(let j=0;j<6;j++)for(let k=0;k<13;k++){
++    const X=x-w*.38+k*w*.76/13,Y=a+.12+j*.063,Z=z+side*dep*.39;
+     rope([X,Y,Z-.13],[X+w*.76/13,Y+.027,Z+.13],.026,ropeMat);
+     rope([X,Y+.027,Z+.13],[X+w*.76/13,Y,Z-.13],.026,lineMat);
+    }}}
+@@ -1863,7 +2015,7 @@
+   function netPoint(u,v){let ss=Math.sin(Math.PI*u),f=Math.sin(Math.PI*v),yy=mix(b-(.15+.065*(variant%3)+(workState===0?.12:0))*ss,a-(.22+.07*(variant%3)+(workState===0?.13:0))*ss,v),zz=z+side*(.03+dep*.36*v+.16*ss*f*(variant%2?1:.73)),xx=x+(u-.5)*w+.037*f*Math.sin(u*5.5+variant);return[xx,yy,zz];}
+   // The diamond grid is a real series of connected segments with open air cells.
+   let grid=[];for(let j=0;j<=K;j++){let row=[];for(let i=0;i<=C;i++){let u=cl((i+(j%2)*.5)/C,0,1);row.push(netPoint(u,j/K));}grid.push(row);}
+-  for(let j=0;j<K;j++)for(let i=0;i<=C;i++){if(j%2===0){rope(grid[j][i],grid[j+1][i],.0060);if(i>0)rope(grid[j][i],grid[j+1][i-1],.0060);}else{rope(grid[j][i],grid[j+1][i],.0060);if(i<C)rope(grid[j][i],grid[j+1][i+1],.0060);}}
++  for(let j=0;j<K;j++)for(let i=0;i<=C;i++){if(j%2===0){v17RackTwine(grid[j][i],grid[j+1][i],twineR,twine);if(i>0)v17RackTwine(grid[j][i],grid[j+1][i-1],twineR,twine);}else{v17RackTwine(grid[j][i],grid[j+1][i],twineR,twine);if(i<C)v17RackTwine(grid[j][i],grid[j+1][i+1],twineR,twine);}}
+   // Continuous perimeter ropes; lower weighted hem hangs in an arc between tied ends.
+   for(let i=0;i<C;i++){rope(netPoint(i/C,0),netPoint((i+1)/C,0),.012,lineMat);rope(netPoint(i/C,1),netPoint((i+1)/C,1),.014,lineMat);}
+   for(let j=0;j<K;j++)for(let u of [0,1])rope(netPoint(u,j/K),netPoint(u,(j+1)/K),.010,lineMat);
+@@ -2081,7 +2233,7 @@
+  });
+  for(let x of [-22,-7.5,7.5,22])lamp(x,29.6,0,3.5);
+  // The inland grass is a living moor, not raised exhibition beds. No sixth white house.
+- for(let x of [-26,-13,0,13,26])for(let j=0;j<3;j++)shrub(x-2.3+j*2.3,56.8,rr(.55,.92));
++ for(let [x,z0,scale] of [[-32,54.8,.60],[-29.5,57.1,.91],[-24,59.4,.74],[-17.7,56.2,.47],[-16,58.8,.67],[-6.7,57.8,.54],[-5.4,60.4,.88],[7.3,55.6,.64],[9.2,58.5,.60],[11.4,60.0,.87],[22.4,56.3,.62],[23.6,59.8,.81],[29.7,57.3,.53],[33.1,56.1,.76],[34.6,59.2,.91]]){rr(.55,.92);shrub(x,z0,scale);}
+  // No sixth detached building: this is exactly a five-cottage settlement.
+  anchors.landmark='五栋白屋';anchors.boatSide=B?'west':'east';
+ }
+@@ -2168,6 +2320,7 @@
+  const staging=B?[[-10,42.6,6.2,3.7],[-29,43.1,7.2,3.4],[-12,49.6,6.5,3.8],[-32,50.0,6.5,3.5],[10,43.4,6.5,3.6],[30,43.3,7.1,3.4],[13,50.0,6.4,3.6],[31,50.4,6.1,3.3]]:
+  [[-10,43.0,6.6,3.5],[-30,43.2,7.1,3.65],[-13,49.6,6.4,3.4],[-33,49.8,6.0,3.7],[10,43.5,6.2,3.5],[29,43.7,7.2,3.4],[12,50.1,6.6,3.8],[31,50.2,6.2,3.6]];
+  staging.forEach(([x,z,w,h],i)=>fishingRack(x,z,w,h,.16,i+(B?2:0),i%4));
++ flushV17RackTwine();
+  // Real clear worker approach at the north side of both repair stations,
+  // from the same central quay through the inter-row passage.
+  anchors.netWorkAreas=staging.map(([x,z,w,h],i)=>({position:[x,.16,z],state:['wet-unfold','air-dry','repair','stored'][i%4],neutral:true}));
+@@ -2208,12 +2361,18 @@
+  // Real dry gear storage inside the existing service shed; raised shelves
+  // protect folded nets from wet flooring, with centre bay/cargo door clear.
+  const storeX=cargoX+2.7,storeZ=56.9,storeY=.23+.04,storeW=1.5,storeD=2.4,sm=fishingTimber('beam',0);
++ // V17 full-capsule correction: the original .95m centre offset left
++ // only .20m at the physical .75m shelf edge. A real adult requires
++ // .25m radius. Keep all four bundles, move stock 80mm toward the
++ // operator while retaining 140mm shelf margin, and leave .37m clear
++ // from the new walking centre to the true shelf edge.
++ const storeStockX=storeX-.08,storeStandX=storeX-1.12,storePickZ=storeZ+.55-.72*.48;
+  for(let a of [-1,1])for(let b of [-1,1])box(storeX+a*.65,storeY+.85,storeZ+b*1.05,.095,1.70,.095,sm);
+  for(let level of [.36,1.12]){
+   box(storeX,storeY+level,storeZ,storeW,.09,storeD,sm);
+-  for(let k of [-1,1])gearBundle(storeX,storeY+level+.045,storeZ+k*.55,1.06,.72,0,2+k);
++  for(let k of [-1,1])gearBundle(storeStockX,storeY+level+.045,storeZ+k*.55,1.06,.72,0,2+k);
+  }
+- anchors.netFishingWorkflow.dryStorage={shelf:[storeX,storeY,storeZ],door:[cargoX,.27,52.98],access:[cargoX,.27,56.8],reachableFace:[storeX-.95,.27,storeZ]};
++ anchors.netFishingWorkflow.dryStorage={shelf:[storeX,storeY,storeZ],door:[cargoX,.27,52.98],access:[cargoX,.27,56.8],reachableFace:[storeStandX,.27,storePickZ]};
+ 
+  fishingWalk([cargoSide*42,.10,34],[cargoX,.16,34],2.75);
+  fishingWalk([cargoX,.16,34],[cargoX,.23,52.92],2.8);
+@@ -2237,7 +2396,7 @@
+  for(let t of [.13,.62,.73]){let p=PP(t,sx*1.87);fishingCoil(p[0],p[1]+.02,p[2],.32,3);}
+  anchors.landmark='晒网场长栈桥';anchors.boatSide=B?'west':'east';anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,PP(.985)],[[0,.10,37],[0,.16,52],[0,.22,55.55]]);anchors.pierV8={x:px,width:5.4,start:A,end:E,length:pL,landing:qQuay,apron:qApron,routeEnd:PP(.985),minimumZ:Math.min(PP(1,-2.7)[2],PP(1,2.7)[2])};
+  
+- anchors.netFishingWorkflow.paths={boatToReceiver:[D.entry,PP(.985),qQuay,qApron,[sx*42,.10,34],[recvX,.10,34],workFront],receiverToWet:[workFront,[recvX,.10,34],[wetArea[0],.10,34],wetApproach],wetToDry:[wetApproach,[wetArea[0],.16,40.1],[dryArea[0],.16,40.1],dryApproach],dryToRepair:[dryApproach,[dryArea[0],.16,40.1],[0,.10,37],[0,.16,52],[mendArea[0],.16,52],[mendArea[0],.16,mendArea[1]+2.05]],foldToStorage:[[foldArea[0],.16,foldArea[1]+2.05],[foldArea[0],.22,55.55],[0,.22,55.55],[0,.10,37],[0,.10,34],[cargoSide*42,.10,34],[cargoX,.16,34],[cargoX,.23,52.92],[cargoX,.27,56.8],[storeX-.95,.27,storeZ]]};
++ anchors.netFishingWorkflow.paths={boatToReceiver:[D.entry,PP(.985),qQuay,qApron,[sx*42,.10,34],[recvX,.10,34],workFront],receiverToWet:[workFront,[recvX,.10,34],[wetArea[0],.10,34],wetApproach],wetToDry:[wetApproach,[wetArea[0],.16,40.1],[dryArea[0],.16,40.1],dryApproach],dryToRepair:[dryApproach,[dryArea[0],.16,40.1],[0,.10,37],[0,.16,52],[mendArea[0],.16,52],[mendArea[0],.16,mendArea[1]+2.05]],foldToStorage:[[foldArea[0],.16,foldArea[1]+2.05],[foldArea[0],.22,55.55],[0,.22,55.55],[0,.10,37],[0,.10,34],[cargoSide*42,.10,34],[cargoX,.16,34],[cargoX,.23,52.92],[cargoX,.27,56.8],[storeStandX,.27,storeZ],[storeStandX,.27,storePickZ]]};
+  for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
+  for(let Q of boatAccess){const detour=!B&&Q.t>1?[pos(endT-.42/pL,landingOff-.34,low),pos(Q.boardT,5.20-.34,low)]:[];anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,D.entry,D.top,D.head,D.bottom,D.bottomExit,D.landing,...detour,Q.boardFrom,Q.boardStep,Q.boardEnd,Q.step,Q.drySole]);}
+ 
+@@ -2506,6 +2665,72 @@
+  // behind the powerhouse, separate from rule bridge and wheel.
+  for(let x of [-59,-38,-17,17,38,59])trestle(x,64.5,4.8,13.2,4.6);
+  truss([-61,13.2,64.5],[-14,13.2,64.5],3.4,2.35);truss([-14,13.2,64.5],[14,13.2,64.5],3.4,2.35);truss([14,13.2,64.5],[62,13.2,64.5],3.4,2.35);
++ // V17: an open-sided weather canopy turns the actual freight conveyor
++ // into a continuous industrial building section. It uses the six existing
++ // trestle heads (same x,z load path), not new columns on public routes.
++ // The original rear gallery remains outside the canopy supports;
++ // the moving crate, lift, wheel, bearing and motor are not modified.
++ {
++  const group=new T.Group();group.name='V17 S4 supported conveyor weather hall';g.add(group);
++  const records=new Map(),unit=new T.BoxGeometry(1,1,1);
++  const add=(mat,p,sc,q=new T.Quaternion())=>{
++   let rec=records.get(mat);if(!rec){rec=[];records.set(mat,rec);}
++   rec.push(new T.Matrix4().compose(new T.Vector3(...p),q,new T.Vector3(...sc)));
++  };
++  const bar=(mat,A,B,w,d=w)=>{let a=new T.Vector3(...A),b=new T.Vector3(...B),u=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u.clone().normalize());add(mat,a.add(b).multiplyScalar(.5).toArray(),[w,u.length(),d],q);};
++  const xx=[-59,-38,-17,17,38,59].flatMap(x=>[x-2.4,x+2.4]),z0=62.20,z1=66.80,zMid=64.50,
++    eave=B?16.72:16.98,peak=eave+(B?.92:.73),lower=eave-1.64;
++  // Original trestle leg centre is exactly x±2.4,z±2.30; base plates
++  // seat on its original y13.2 head. No new vertical member beneath this.
++  for(const x of xx){
++   for(const z of [z0,z1]){
++    add(sill,[x,13.255,z],[.46,.11,.46]);
++    add(col,[x,(13.31+eave)*.5,z],[.23,eave-13.31,.23]);
++    add(baseSteel,[x,(13.34+eave)*.5,z-.12],[.36,eave-13.34,.065]);
++   }
++   bar(col,[x,lower,z0],[x,lower,z1],.21,.28);
++   bar(col,[x,eave,z0],[x,peak,zMid],.22,.27);
++   bar(col,[x,peak,zMid],[x,eave,z1],.22,.27);
++   bar(baseSteel,[x,lower,z0],[x,peak,zMid],.14,.20);
++   bar(baseSteel,[x,peak,zMid],[x,lower,z1],.14,.20);
++  }
++  // Longitudinal open web eave trusses resolve the 16–29m spans. The
++  // cross-ties are above max real freight at 14.35, below roof.
++  for(const z of [z0,z1]){
++   for(let i=1;i<xx.length;i++){
++    const L=xx[i-1],R=xx[i],n=Math.max(2,Math.ceil((R-L)/3.8));
++    bar(col,[L,eave,z],[R,eave,z],.24,.30);
++    bar(baseSteel,[L,lower,z],[R,lower,z],.20,.27);
++    for(let j=0;j<n;j++){
++     const a=L+(R-L)*j/n,b=L+(R-L)*(j+1)/n;
++     bar(col,[a,j%2?eave:lower,z],[b,j%2?lower:eave,z],.12,.16);
++    }
++   }
++   // A closed rain fascia and actual collecting gutter, above the open
++   // viewing bay. The underside still reveals actual freight rollers.
++   add(sheet,[0,eave-.28,z+(z<zMid?-.08:.08)],[123.3,.46,.10]);
++   const Z=z+(z<zMid?-.25:.25);for(const sg of [-1,1])bar(rust,[0,eave-.20,Z],[sg*61.65,eave-.43,Z],.14,.20);
++  }
++  const zRun=2.54,roofA=Math.atan2(peak-eave,zRun),len=Math.hypot(peak-eave,zRun);
++  for(const sg of [-1,1]){
++   const q=new T.Quaternion().setFromEuler(new T.Euler(sg*roofA,0,0));
++   add(sheet,[0,(eave+peak)*.5,zMid+sg*zRun*.5],[123.3,.13,len],q);
++   for(let x=-61.1;x<61.2;x+=2.10)bar(col,[x,eave+.06,zMid+sg*zRun],[x,peak+.06,zMid],.038,.04);
++   for(let t of [.25,.75])bar(col,[-61.55,eave+(peak-eave)*t,zMid+sg*zRun*(1-t)],[61.55,eave+(peak-eave)*t,zMid+sg*zRun*(1-t)],.12,.14);
++  }
++  bar(col,[-61.7,peak+.055,zMid],[61.7,peak+.055,zMid],.15,.16);
++  // Gutters drain outward along the original outer trestle support and
++  // do not cross the freight line, moving lift, stair or maintenance lane.
++  for(const x of [-61.4,61.4])for(const Z of [z0,z1]){
++   const z=Z+(Z<zMid?-.25:.25),ground=surface(x,z,false,true)?.y??.03,outlet=Math.max(.24,ground+.18);
++   bar(rust,[x,eave-.43,z],[x,outlet,z],.095,.095);
++   // Real outlet elbow drains away from the ground post and existing
++   // high gallery/stair, into the original open ground inboard of its head.
++   bar(rust,[x,outlet,z],[x-Math.sign(x)*.25,outlet-.09,z],.10,.10);
++  }
++  for(let [mat,matrices] of records){const o=new T.InstancedMesh(unit,mat,matrices.length);o.name='V17 S4 structural canopy '+mat.name;o.castShadow=o.receiveShadow=true;matrices.forEach((m,i)=>o.setMatrixAt(i,m));o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();group.add(o);}
++  group.userData.structure={function:'protect original rollers and freight from coastal rain; fully open actual working sides',trestles:[-59,-38,-17,17,38,59],span:[-61.65,61.65],z:[z0,z1],eave,peak,lower,existingSupportY:13.2,nonScoring:true};
++ }
+  // Actual steel conveyor deck spanning the engineered trestles. Do not
+  // invoke quay deckAt here: it would drop dozens of fictitious 13m piles
+  // through the rear sheds. Existing truss rails and bents carry the deck.
+@@ -3040,6 +3265,44 @@
+    quad(...sections[0]);quad(...sections[sections.length-1].slice().reverse());
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.computeVertexNormals();mesh(geo,batter,'S5 continuous battered limestone retaining wing');
+   }
++  // V17: four real land-filled retaining cheeks make the original two stairs
++  // read as passages CUT INTO the stone terraces instead of freestanding steps.
++  // Keep the original 3.8m stair + side drains + handrails. The inner faces
++  // remain 3.15m from the tread centre; the solid cheeks tie in only into the
++  // *already occupied* podium front, without crossing the upper court rail.
++  for(const ss of [-1,1]){
++   const sign=ss,inner=x+ss*3.15,outer=x+ss*11.62;
++   const isOuter=ss===side;
++   const cuts=[
++    [39.65,1.95,2.70,.34], [41.25,3.00,3.82,.16],
++    [43.55,3.75,4.42,0], [45.35,4.23,5.05,0],
++    [47.65,4.95,5.69,0], [50.22,5.24,5.24,0]];
++   const sections=cuts.map(([z,yi,yo,setback],j)=>{
++    // Inner stair face is separated from original side drainage by >= .62m.
++    // Outside shoulder is slightly uneven, while the civil face stays true.
++    const ox=outer-ss*(setback+(isOuter?.12:0));
++    const ox0=ox-ss*(j===0?.56:.30),ix0=inner-ss*.22;
++    const base=-.70;
++    return [[ix0,base,z],[inner,yi,z],[ox,yo,z],[ox0,base,z]];
++   });
++   let P=[],U=[];
++   function tri(a,b,c){let n=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).cross(new T.Vector3(c[0]-a[0],c[1]-a[1],c[2]-a[2]));let abs=[Math.abs(n.x),Math.abs(n.y),Math.abs(n.z)],axis=abs.indexOf(Math.max(...abs));for(let p of [a,b,c]){P.push(...p);let uv=axis===0?[p[2],p[1]]:axis===1?[p[0],p[2]]:[p[0],p[1]];U.push(uv[0]/1.78,uv[1]/1.78);}}
++   function quad(a,b,c,d){if(sign<0){tri(a,c,b);tri(a,d,c);}else{tri(a,b,c);tri(a,c,d);}}
++   for(let j=1;j<sections.length;j++)for(let k=0;k<4;k++){let kk=(k+1)%4;quad(sections[j-1][k],sections[j][k],sections[j][kk],sections[j-1][kk]);}
++   // Front and rear are sealed load-bearing fills, not open panels.
++   quad(...sections[0]);quad(...sections.at(-1).slice().reverse());
++   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.computeVertexNormals();
++   const wall=mesh(geo,ash,'V17 S5 solid retaining stair cheek '+side+' '+ss);
++   wall.userData.civilFunction='existing terrace continuous filled masonry retaining shoulder; no new access tier';
++   // Dressed lower front face (actual 3D relief, original stone family).
++   const front=39.65,lo=Math.min(inner,outer)+.22,hi=Math.max(inner,outer)-.32;
++   const savedSeed=seed;facade(lo,hi,front,-.55,1.88);seed=savedSeed;
++   // Level drip cap / internal face courses follow existing rise, not a second
++   // rail or arbitrary red marking. Use one narrow stone edge atop side face.
++   for(let j=1;j<cuts.length;j++){
++    const a=cuts[j-1],b=cuts[j];beam([inner+ss*.10,a[1]+.03,a[0]],[inner+ss*.10,b[1]+.03,b[0]],.21,coping,.14);
++   }
++  }
+   // Continuous retaining podium: stair opening spans full 3.8m. Front and lateral
+   // walls are real solid fills with dressed faces, not disconnected feature-boxes.
+   {let q=surface(x,58.15),low=q?Math.min(q.y-.18,4.8):-1.6,ht=5.20-low;box(x,low+ht*.5,58.15,23.5,ht,16.1,ash);box(x,5.115,58.15,23.55,.17,16.15,coping);}
+@@ -3132,13 +3395,50 @@
+  const splashQuay=industrial('rock',0x69766d,'S6 V10 salt-stained seawall');
+  const jointQuay=industrial('concrete',0x626e6d,'S6 V9 expansion joint');
+  function stonePier(x,z,w,d,y,base,toe=false){
+-  const tide=Math.min(.70,Math.max(.16,y-.15-base));
+-  box(x,(base+y-.15)/2,z,w,y-.15-base,d,wetQuay);box(x,y-.075,z,w,.15,d,grayQuay);
+-  // Damped toe, salt splash and irregular dressed stone face: actual shoreline
+-  // front wall, no striped giant checkerboard on deck.
+-  for(let xx=x-w/2+.36,i=0;xx<x+w/2-.12;){let l=Math.min(.72+.66*noise2(xx*.32+7,z*.27+i),x+w/2-xx);let hh=Math.min(.45,y-.16-base),off=.055+.017*noise2(xx*.21,z*.19);
+-   if(l>.11){box(xx+l*.5,y-.15-hh*.5,z-d/2-off*.45,l-.014,hh-.012,off,splashQuay);if(base<y-.65)box(xx+l*.5,y-.15-hh-(tide*.5),z-d/2-.02,l-.022,tide,.055,wetQuay);}
+-   xx+=l;i++;
++  const tide=Math.min(.70,Math.max(.16,y-.15-base)),marine=base<-2;
++  // Marine gravity wall: recessed mortar behind tightly fitted cut stone.
++  // Outer faces remain within the original vertical 116x9m / 10.3x26.5m
++  // envelope. Nothing extends into the retained ferry/brow/boat sweep.
++  if(marine){box(x,(base+y-.15)/2,z+.038,w,y-.15-base,d-.076,wetQuay);}
++  else box(x,(base+y-.15)/2,z,w,y-.15-base,d,wetQuay);
++  box(x,y-.075,z,w,.15,d,grayQuay);
++  if(marine){
++   const P=[],C=[],UV=[],I=[],front=z-d/2,wallTop=y-.15;
++   const sea=B?-2.45:-1.25,courses=Math.ceil((wallTop-base)/.44),H=(wallTop-base)/courses;
++   // Low relief ashlar units, individually staggered/dressed, continuous
++   // bearing on core. Each has bottom/top/side returns and recessed seams.
++   function cutBlock(l,r,b,t,seed){
++    const gap=.009,bevel=.019+noise2(seed*.61,7)*.010,depth=.042+.018*noise2(seed*1.31,18);
++    l+=gap;r-=gap;b+=gap;t-=gap;
++    if(r-l<.10||t-b<.05)return;
++    const X=[l,r,r,l],Y=[b,b,t,t],k=P.length/3,shade=.87+.22*noise2(seed,7.4),damp=1-smooth(sea-.15,sea+.43,(t+b)*.5);
++    // Back ring reaches inside structural core; front chamfer lies no
++    // farther seaward than inherited wall (front). 2-mm tolerance inward.
++    for(let layer=0;layer<2;layer++)for(let j=0;j<4;j++){
++     const px=X[j]+(layer?(j===0||j===3?bevel:-bevel):0),py=Y[j]+(layer?(j<2?bevel:-bevel):0);
++     P.push(px,py,front+(layer?.002:depth+.058));UV.push(px*.48,py*.48);
++     C.push(shade*(1-.18*damp),shade*(1-.14*damp),shade*(1-.10*damp));
++    }
++    I.push(k+4,k+7,k+6,k+4,k+6,k+5);
++    for(let j=0;j<4;j++){let n=(j+1)%4;I.push(k+j,k+n,k+4+n,k+j,k+4+n,k+4+j);}
++   }
++   for(let row=0;row<courses;row++){
++    let left=x-w/2,xx=left,b=base+H*row,t=b+H,i=0;
++    while(xx<x+w/2-.10){
++     let size=.85+.72*noise2(i*.66+row*2.71,z*.18+3);
++     if(i===0&&row%2===1)size*=.50;
++     let next=Math.min(x+w/2,xx+size);if(x+w/2-next<.22)next=x+w/2;
++     cutBlock(xx,next,b,t,i+row*127+z*.89);xx=next;i++;
++    }
++   }
++   const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(P,3));geom.setAttribute('color',new T.Float32BufferAttribute(C,3));geom.setAttribute('uv',new T.Float32BufferAttribute(UV,2));geom.setIndex(I);geom.computeVertexNormals();
++   let mat=(cache.__s6V17CoursedStone||(cache.__s6V17CoursedStone=(()=>{let a=splashQuay.clone();a.onBeforeCompile=splashQuay.onBeforeCompile;a.customProgramCacheKey=splashQuay.customProgramCacheKey;a.name='S6 V17 fitted marine ashlar';a.vertexColors=true;a.roughness=.91;return a;})()));
++   const obj=mesh(geom,mat,'S6 V17 true fitted ashlar face');obj.userData.ep07V17S6='quay';
++  }else{
++   for(let xx=x-w/2+.36,i=0;xx<x+w/2-.12;){let l=Math.min(.72+.66*noise2(xx*.32+7,z*.27+i),x+w/2-xx);let hh=Math.min(.45,y-.16-base),off=.055+.017*noise2(xx*.21,z*.19);
++    if(l>.11){box(xx+l*.5,y-.15-hh*.5,z-d/2-off*.45,l-.014,hh-.012,off,splashQuay);if(base<y-.65)box(xx+l*.5,y-.15-hh-(tide*.5),z-d/2-.02,l-.022,tide,.055,wetQuay);}
++    xx+=l;i++;
++   }
+   }
+   if(toe){
+    // Real continuous marine pier side gravity toe and irregular block joins.
+@@ -3254,6 +3554,32 @@
+   for(const edge of [min,max])if(k!==3||Math.abs(edge-sx*51.82)>1){pipe([edge,yB+1,zL-.65],[edge,yB+1,zL+.65],.035,coat);box(edge,yB+.50,zL+dir*.62,.045,1,.045,coat);}
+   flat([sx*52.85,zL],[sx*56.0,zL],yB-.22,.18,.30,coat);
+  }
++ // Maintenance access roof: no invented storeys. Cantilever frame bears
++ // onto extensions of the OUTER existing stair tower posts, leaves the
++ // catwalk rail/last landing and actual hoist envelope open.
++ const roofSteel=portFinish('coat',0x596f72,'S6 V17 maintenance tower steel');
++ const roofSheet=portFinish('wall',0x718280,'S6 V17 maintenance weather shield');
++ const roofLo=16.18,roofHi=16.77;
++ for(const Z of [startZ-1.1,endZ+1.1]){
++  box(sx*56.0,(topY+roofHi)/2,Z,.18,roofHi-topY,.23,roofSteel);
++  box(sx*56.0,topY+.065,Z,.40,.13,.40,head);
++  beam([sx*56.0,roofHi-.25,Z],[sx*52.42,roofLo+.06,Z],.16,roofSteel,.24);
++  beam([sx*56.0,roofHi-1.50,Z],[sx*52.42,roofLo+.03,Z],.12,roofSteel);
++ }
++ for(const U of [52.45,54.22,56.0]){
++  const yy=mix(roofLo,roofHi,(U-52.42)/(56.0-52.42));
++  beam([sx*U,yy,34.07],[sx*U,yy,42.32],.10,roofSteel,.14);
++ }
++ const roofPts=[sx*52.4,roofLo,34.0,sx*56.6,roofHi+.10,34.0,sx*56.6,roofHi+.10,42.4,sx*52.4,roofLo,42.4];
++ // Double-skin actual weather sheet with thickness, edge gutter on low side.
++ const rg0=new T.BufferGeometry();let rp=[...roofPts,...roofPts.map((v,i)=>i%3===1?v+.085:v)];
++ rg0.setAttribute('position',new T.Float32BufferAttribute(rp,3));rg0.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1],2));rg0.setIndex(sx>0?[0,1,2,0,2,3,4,6,5,4,7,6,0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0]:[0,2,1,0,3,2,4,5,6,4,6,7,0,5,4,0,1,5,1,6,5,1,2,6,2,7,6,2,3,7,3,4,7,3,0,4]);
++ rg0.computeVertexNormals();const canopy=mesh(rg0,roofSheet,'S6 V17 actual stair tower shelter');
++ canopy.userData.ep07V17S6='canopy';
++ box(sx*52.40,roofLo-.05,38.20,.14,.14,8.4,roofSteel);
++ // Drains at outer rear post rather than onto the protected stairs.
++ pipe([sx*52.4,roofLo-.1,42.3],[sx*56.4,roofLo-.58,42.3],.048,roofSteel);
++ pipe([sx*56.4,roofLo-.58,42.3],[sx*56.4,.31,42.3],.048,roofSteel);
+  // Real static cargo bucket on the elevated side path; not the game evidence trolley.
+  let bx0=sx*50,bz0=B?26:30,by=yRail;
+  if(window.EP07CargoDemo?.create){
+@@ -3423,10 +3749,61 @@
+  // Other unused decorative cranes/tanks removed; the connected hoist and cargo hall define this work chain.
+  // Redundant disconnected decorative rail cart removed: a single connected freight chain is presented.
+  for(let x of [-45,-23,-8,14,32,44.5])lamp(x,29.6,0,5);
+- // Keep existing independent land support tower, now keyed into the cargo quay.
+- let xt=-sx*49,zt=70,yy=.25;for(let i of [-1,1])for(let j of [-1,1]){const X=xt+i*2.0,Z=zt+j*1.7,ground=surface(X,Z,false,true)?.y??-.14,low=Math.min(ground-.25,yy-.25),top=yy+.11;box(X,(low+top)/2,Z,.72,top-low,.72,wallPlinth);box(X,top+.035,Z,.43,.07,.43,oxide);for(let dx of [-.13,.13])for(let dz of [-.13,.13])cyl(X+dx,top+.085,Z+dz,.027,.035,head);beam([X,yy,Z],[xt+i*.6,yy+18,zt+j*.60],.20,m.iron);}
+- for(let j=0;j<6;j++){let y=yy+j*3;beam([xt-1.8,y,zt-1.6],[xt+1.55,y+3,zt-1.6],.14,m.rust);beam([xt+1.8,y,zt-1.6],[xt-1.55,y+3,zt-1.6],.14,m.iron);}
+- box(xt,yy+18.0,zt,2.3,.27,2.3,m.steel);cyl(xt,yy+18.65,zt,.57,1.21,m.steel);cyl(xt,yy+19.31,zt,.77,.15,m.roof);
++ // Harbor signal / electrical service structure. Keep original mast
++ // position and height, replace bare decorative inaccessible tower with a
++ // grounded service room reached from original signalBase. The mast has
++ // a sealed lamp housing, not another fictitious human activity storey.
++ const xt=-sx*49,zt=70,yy=.20,tw=4.0,td=3.4,TH=3.25;
++ const sigWall=hallConcrete,sigTrim=roofSteel,sigDoor=1.14;
++ foundation(xt,zt,tw+.05,td+.05,yy-.02);box(xt,yy-.075,zt,tw+.12,.15,td+.12,hallFloor);
++ // Door faces original signalBase to the industrial-coordinate positive u.
++ const doorU=xt+sx*tw/2,front=zt-td/2;
++ for(const sg of [-1,1]){
++  box(doorU,yy+TH/2,zt+sg*(td+sigDoor)/4,.21,TH,(td-sigDoor)/2,sigWall);
++  box(doorU,yy+1.11,zt+sg*sigDoor/2,.24,2.22,.08,sigTrim);
++ }
++ box(doorU,yy+(TH+2.22)/2,zt,.21,TH-2.22,sigDoor,sigWall);
++ box(xt-sx*tw/2,yy+TH/2,zt,.20,TH,td,sigWall);
++ // Actual harbor-facing window, 1.96m wide, counter and frame inset.
++ const win=1.96,wlo=1.10,whi=2.27;
++ openWall(xt-tw/2,xt+tw/2,yy,yy+TH,front,.20,sigWall,[[xt-win/2,xt+win/2,yy+wlo,yy+whi]]);
++ box(xt,yy+(wlo+whi)/2,front,win-.07,whi-wlo-.07,.025,cargoGlass);
++ for(const X of [-win/2,0,win/2])box(xt+X,yy+(wlo+whi)/2,front-.02,.06,whi-wlo,.09,sigTrim);
++ for(const Y0 of [wlo,whi])box(xt,yy+Y0,front-.02,win,.065,.10,sigTrim);
++ box(xt,yy+TH/2,zt+td/2,tw,TH,.20,sigWall);
++ box(xt,yy+TH+.11,zt,tw+.30,.22,td+.30,wallPlinth);
++ // Real reachable service bench: front window at eye level, terminals on
++ // the far wall, no new puzzle, state or score. Controls are scenery.
++ box(xt-sx*1.49,yy+.57,zt+.63,.52,1.14,1.60,roofSteel);
++ box(xt-sx*1.47,yy+1.17,zt+.63,.58,.08,1.68,head);
++ box(xt-sx*1.65,yy+1.68,zt+.63,.36,.78,1.46,sigTrim);
++ for(const dz of [-.47,0,.47]){box(xt-sx*1.455,yy+1.79,zt+.63+dz,.025,.18,.26,m.glass);cyl(xt-sx*1.43,yy+1.47,zt+.63+dz,.045,.055,oxide);}
++ // Floor/ramp joins the retained signal-base point to the real threshold.
++ // At .20m top, local ground .06-.12: low enough for approved 205mm step.
++ box(xt+sx*3.05,yy-.095,zt,2.25,.19,1.38,grayQuay);
++ // Four embedded mast shoes over load-bearing perimeter, no fictitious
++ // platforms or cabin at elevation. Mast structure remains legible.
++ const mastBase=yy+TH+.22;
++ for(let i of [-1,1])for(let j of [-1,1]){
++  const X=xt+i*1.63,Z=zt+j*1.36;box(X,mastBase+.08,Z,.48,.16,.48,wallPlinth);box(X,mastBase+.17,Z,.36,.035,.36,oxide);
++  beam([X,mastBase+.17,Z],[xt+i*.60,yy+18,zt+j*.60],.20,roofSteel);
++ }
++ for(let j=0;j<5;j++){
++  let a=mix(mastBase+.17,yy+18,j/5),b=mix(mastBase+.17,yy+18,(j+1)/5);
++  let t0=j/5,t1=(j+1)/5,u0=mix(1.63,.60,t0),u1=mix(1.63,.60,t1),v0=mix(1.36,.60,t0),v1=mix(1.36,.60,t1);
++  for(let sign of [-1,1]){
++   beam([xt-u0,a,zt+sign*v0],[xt+u1,b,zt+sign*v1],.12,oxide);
++   beam([xt+u0,a,zt+sign*v0],[xt-u1,b,zt+sign*v1],.12,roofSteel);
++   beam([xt+sign*u0,a,zt-v0],[xt+sign*u1,b,zt+v1],.11,roofSteel);
++   beam([xt+sign*u0,a,zt+v0],[xt+sign*u1,b,zt-v1],.11,oxide);
++   beam([xt-u1,b,zt+sign*v1],[xt+u1,b,zt+sign*v1],.13,roofSteel);
++  }
++ }
++ box(xt,yy+18,zt,1.67,.18,1.67,head);
++ cyl(xt,yy+18.33,zt,.45,.50,roofSteel,32);
++ cyl(xt,yy+18.76,zt,.37,.43,m.glass,32);
++ cyl(xt,yy+19.06,zt,.52,.16,roofSteel,32);
++ pipe([xt,yy+3.22,zt+td*.47],[xt,yy+18.07,zt+.60],.047,roofSteel);
+  anchors.landmark='吊斗轨道高架港';anchors.boatSide=B?'right':'left';anchors.clearMechanism=[-7,0,20,7,0,33];
+  const sideWalk=sx*(50-1.25);
+  anchors.servicePaths.push([[0,.10,32.5],[sideWalk,.10,32.5],[sideWalk,.03,16]],[[0,.10,35],[sx*13,.10,35],[sx*13,.10,40.95],[sx*13,.12,50],[sx*12.4,.12,50],[sx*12.4,.12,55.45],[doorX,.12,57.65],[doorX,.20,59.3],[doorX,.20,60.4]]);
