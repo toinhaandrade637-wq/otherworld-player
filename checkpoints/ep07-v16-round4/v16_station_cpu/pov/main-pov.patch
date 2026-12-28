@@ -1,0 +1,11 @@
+--- v16_station_cpu/snapshot/main.js	2026-12-28 02:39:03.085461150 -0800
++++ v16_station_cpu/pov/main.js	2026-12-28 02:39:36.302929519 -0800
+@@ -564,7 +564,7 @@
+ const walkActors=new T.Group();scene.add(walkActors);let walker;
+ const povArms=new WeakMap();
+ function restorePOVArms(model){let prev=povArms.get(model);if(prev){for(const [o,v] of prev)o.visible=v;povArms.delete(model);}}
+-function showActualPOVArm(model){let prev=new Map();model.traverse(o=>{if(!o.isMesh)return;prev.set(o,o.visible);let own=false;for(let p=o;p;p=p.parent)if(['upper arm.R','forearm.R','hand.R'].includes(p.name)){own=true;break;}if(!own)o.visible=false;});povArms.set(model,prev);}
++function showActualPOVArm(model){let prev=new Map();model.traverse(o=>{if(!o.isMesh)return;prev.set(o,o.visible);let own=o.userData?.jointShell===true&&o.name.endsWith('/R articulated sleeve');for(let p=o;p;p=p.parent)if(['upper arm.R','forearm.R','hand.R'].includes(p.name)){own=true;break;}if(!own)o.visible=false;});povArms.set(model,prev);}
+ function poses(){
+  if(!walker?.active){walkActors.visible=false;return}walkActors.visible=peopleOn;let ids=new Set();
+  for(let [id,a] of walker.nav.actors){ids.add(id);let model=walkActors.getObjectByName(id);if(!model){model=person(0,id);model.name=id;walkActors.add(model)}

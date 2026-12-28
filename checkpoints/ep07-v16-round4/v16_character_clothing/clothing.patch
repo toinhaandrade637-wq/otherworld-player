@@ -1,0 +1,232 @@
+--- ../v16_character_refine/characters.js	2026-12-28 02:22:43.329741611 -0800
++++ characters.js	2026-12-28 02:31:28.353100960 -0800
+@@ -170,6 +170,12 @@
+         // Slightly rounded cross-section, no flyaway additions or new silhouettes.
+         return this.tube(sampled,r,c,Math.max(24,n),closedEnds,true);
+       }
++      shellLoft(rows,c,n,p,join) {
++        if(!join)return this.loft(rows,c,n,p);
++        // Store original shell profile only. Distinct cuffs, badges, skin and
++        // all other local detail keep their original geometry and transforms.
++        this.shell={rows,c,n,p};
++      }
+       geometry() {
+         const geo=new T.BufferGeometry();
+         const uv=[];
+@@ -179,7 +185,7 @@
+         geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+         geo.setAttribute('position',new T.Float32BufferAttribute(this.p,3));
+         geo.setAttribute('color',new T.Float32BufferAttribute(this.c,3));
+-        geo.setIndex(this.i); geo.computeVertexNormals(); geo.computeBoundingSphere();
++        geo.setIndex(this.i); geo.computeVertexNormals(); geo.computeBoundingSphere(); if(this.shell)geo.userData.jointShell=this.shell;
+         return geo;
+       }
+     }
+@@ -933,33 +939,33 @@
+       }
+       const wide=(id==='ji'||id==='pupil'||id==='porter'||old)?1.085:1;
+       if (upper) {
+-        b.loft([[-thigh-.034,.038,.046,0,0,.87],[-thigh-.013,.057,.063,0,.000],[-thigh+.020,.060,.065,0,0],[-thigh+.043,.061,.062,0,.004,.93],[-thigh+.065,.059,.063,0,.001],[-.232,.066*wide,.075*wide,0,0],[-.145,.073*wide,.084*wide,0,0],[-.066,.077*wide,.092*wide,0,-.002],[.012,.074,.091,0,-.002],[.051,.059,.073,0,0]],pants,12,.86);
+-        b.tube([[s*.074,.011,.005],[s*.078*wide,-.100,0],[s*.068*wide,-.219,0],[s*.062,-thigh+.069,.002],[s*.057,-thigh,.008]],.0026,player?piping:light,6);
++        b.shellLoft([[-thigh-.034,.038,.046,0,0,.87],[-thigh-.013,.057,.063,0,.000],[-thigh+.020,.060,.065,0,0],[-thigh+.043,.061,.062,0,.004,.93],[-thigh+.065,.059,.063,0,.001],[-.232,.066*wide,.075*wide,0,0],[-.145,.073*wide,.084*wide,0,0],[-.066,.077*wide,.092*wide,0,-.002],[.012,.074,.091,0,-.002],[.051,.059,.073,0,0]],pants,12,.86,player);
++        b.tube([[s*.074,.011,.005],[s*.078*wide,-.100,0],[s*.068*wide,-.219,0],[s*.062,-thigh+(player?.094:.069),.002],[s*.057,-thigh+(player?.082:0),.008]],.0026,player?piping:light,6);
+         if(player)for(let j=0;j<17;j++){
+           const t=j/17,h=mix(-.025,-thigh+.09,t),x=s*mix(.076*wide,.062,t);
+           b.tube([[x,h,.003],[x,h-.006,.0035]],.0006,tint(pants,1.09),4,true);
+         }
+         b.tube([[-s*.022,-.064,.094],[s*.030,-.091,.086],[s*.062,-.110,.062]],.0025,seam,4);
+-        b.tube([[-s*.044,-thigh+.08,.045,.0004],[s*.011,-thigh+.068,.065,.0028],[s*.043,-thigh+.058,.049,.00025]],.002,light,4);
++        if(!player)b.tube([[-s*.044,-thigh+.08,.045,.0004],[s*.011,-thigh+.068,.065,.0028],[s*.043,-thigh+.058,.049,.00025]],.002,light,4);
+         if (id==='ji'||id==='mechanic'||id==='pupil') {
+           b.tab(s*.069,-.197,.016,.028,.120,.095,seam,.008);
+           b.tab(s*.081,-.164,.016,.016,.043,.104,light,.004);
+           b.tab(s*.090,-.168,.016,.004,.013,.013,metal,.001);
+         }
+-        if (id==='chen') b.tube([[0,.019,.093],[0,-.092,.090],[0,-.222,.077],[0,-thigh+.049,.069],[0,-thigh,.066]],.0018,light,4);
++        if (id==='chen') b.tube([[0,.019,.093],[0,-.092,.090],[0,-.222,.077],[0,-thigh+.104,.069],[0,-thigh+.082,.066]],.0018,light,4);
+       } else {
+         const short=id==='porter', hem=-shin+(short?.084:id==='chen'?.001:.024);
+         b.loft([[-shin-.006,.034,.039,0,0],[hem+.029,.039,.047,0,-.004]],ivory,10);
+         if(id==='chen') {
+-          b.loft([[hem,.049,.056],[hem+.017,.051,.060],[-.178,.056,.064,0,-.009],[-.058,.056,.066,0,-.001],[.012,.059,.066],[.035,.045,.049]],pants,14,.83);
+-          b.tube([[0,hem,.059],[0,-.19,.058],[0,-.062,.065],[0,.007,.068]],.0018,light,4);
++          b.shellLoft([[hem,.049,.056],[hem+.017,.051,.060],[-.178,.056,.064,0,-.009],[-.058,.056,.066,0,-.001],[.012,.059,.066],[.035,.045,.049]],pants,14,.83,player);
++          b.tube([[0,hem,.059],[0,-.19,.058],[0,-.092,.065],[0,-.082,.068]],.0018,light,4);
+           return;
+         }
+         if(id==='ji') b.loft([[hem,.054,.065],[hem+.016,.064,.074],[hem+.034,.059,.071,.005,0,.88],[hem+.054,.061,.072],[hem+.069,.057,.067,-.004,0,.88],[-.188,.068,.073,0,-.006],[-.071,.059,.064]],pants,12,.83,false);
+-        b.loft([[hem,.044,.052,0,-.003,.8],[hem+.014,.049,.058,0,-.005],[hem+.032,.050,.054,0,-.003,.92],[hem+.048,.048,.054,0,-.004],[-.214,.051*wide,.060*wide,0,-.010],[-.145,.056*wide,.066*wide,0,-.011],[-.078,.055,.065,0,-.004],[-.045,.054,.060,0,.002,.85],[-.029,.059,.066,0,.001],[.006,.058,.063,0,0],[.034,.047,.053,0,.001]],pants,12,.88);
++        b.shellLoft([[hem,.044,.052,0,-.003,.8],[hem+.014,.049,.058,0,-.005],[hem+.032,.050,.054,0,-.003,.92],[hem+.048,.048,.054,0,-.004],[-.214,.051*wide,.060*wide,0,-.010],[-.145,.056*wide,.066*wide,0,-.011],[-.078,.055,.065,0,-.004],[-.045,.054,.060,0,.002,.85],[-.029,.059,.066,0,.001],[.006,.058,.063,0,0],[.034,.047,.053,0,.001]],pants,12,.88,player);
+         b.loft([[hem-.002,.046,.055,0,-.003],[hem+.023,.051,.059,0,-.004]],short?light:seam,12,.88,false);
+         b.tube([[s*.047,hem+.019,.002],[s*.051,-.222,0],[s*.056,-.155,0],[s*.055,-.08,.006]],.0017,light,4);
+-        b.tube([[-s*.046,-.064,.039,.0003],[s*.011,-.054,.065,.003],[s*.046,-.042,.042,.0005]],.002,seam,4);
++        if(!player)b.tube([[-s*.046,-.064,.039,.0003],[s*.011,-.054,.065,.003],[s*.046,-.042,.042,.0005]],.002,seam,4);
+         b.tube([[-s*.044,hem+.055,.025,.00045],[0,hem+.041,.054,.0026],[s*.041,hem+.035,.028,.0003]],.002,light,4);
+       }
+     }
+@@ -1066,7 +1072,7 @@
+         return;
+       }
+       if (upper) {
+-        b.loft([[-arm-.029,.039,.043],[-arm+.004,.050,.057],[-arm+.026,.048,.052,0,.003,.9],[-arm+.048,.051,.056,0,.003],[-.161,.053,.060],[-.098,.058,.067],[-.035,.061,.071],[.004,.055,.064],[.029,.044,.051,-s*.004,0],[.040,.019,.034,-s*.01,0]],coat,12,.92);
++        b.shellLoft([[-arm-.029,.039,.043],[-arm+.004,.050,.057],[-arm+.026,.048,.052,0,.003,.9],[-arm+.048,.051,.056,0,.003],[-.161,.053,.060],[-.098,.058,.067],[-.035,.061,.071],[.004,.055,.064],[.029,.044,.051,-s*.004,0],[.040,.019,.034,-s*.01,0]],coat,12,.92,player);
+         if(player) {
+           b.loft([[-.130,.058,.066],[-.111,.060,.069]],trim,12,.92,false);
+           b.loft([[-.140,.057,.065],[-.135,.058,.066]],piping,12,.92,false);
+@@ -1076,14 +1082,18 @@
+           b.loft([[-.113,.0605,.0685],[-.108,.061,.069]],lighter,12,.92,false);
+         }
+         b.tube([[s*.049,.003,.028],[s*.056,-.049,.031],[s*.051,-.102,.033]],.0021,lighter,4);
+-        b.tube([[-s*.041,-arm+.075,.031,.0005],[s*.009,-arm+.053,.059,.0035],[s*.042,-arm+.042,.032,.0003]],.002,shade,4);
++        if(!player)b.tube([[-s*.041,-arm+.075,.031,.0005],[s*.009,-arm+.053,.059,.0035],[s*.042,-arm+.042,.032,.0003]],.002,shade,4);
+       } else {
+         const hem=rolled?-.105:-fore+(id==='lin'?.080:.055);
+-        b.loft([[-fore-.013,.025,.022],[-fore+.038,.029,.027],[-.143,.034,.037],[-.066,.039,.044],[0,.037,.041],[.017,.025,.028]],skin,10);
++        const skinRows=[[-fore-.013,.025,.022],[-fore+.038,.029,.027],[-.143,.034,.037],[-.066,.039,.044],[0,.037,.041],[.017,.025,.028]];
++        if(player&&!short){
++          const cut=hem+.026,keep=skinRows.filter(r=>r[0]<cut),a=keep[keep.length-1],b0=skinRows[keep.length],f=(cut-a[0])/(b0[0]-a[0]);
++          keep.push([cut,mix(a[1],b0[1],f),mix(a[2],b0[2],f)]);b.loft(keep,skin,10);
++        }else b.loft(skinRows,skin,10);
+         if(!short) {
+-          b.loft([[hem,.037,.042],[hem+.018,.042,.047],[hem+.036,.040,.045,0,.002,.88],[Math.max(-.109,hem+.048),.045,.05,0,.003],[-.044,.049,.055],[.001,.049,.053],[.025,.034,.044]],coat,10);
++          b.shellLoft([[hem,.037,.042],[hem+.018,.042,.047],[hem+.036,.040,.045,0,.002,.88],[Math.max(-.109,hem+.048),.045,.05,0,.003],[-.044,.049,.055],[.001,.049,.053],[.025,.034,.044]],coat,10,1,player);
+           b.loft([[hem-.008,.038,.042],[hem-.002,.043,.047],[hem+.015,.044,.048],[hem+.024,.042,.046]],rolled?lighter:shade,10,.94,false);
+-          b.tube([[s*.038,-.038,.035,.0003],[0,-.045,.056,.0033],[-s*.036,-.068,.037,.0005]],.002,shade,4);
++          if(!player)b.tube([[s*.038,-.038,.035,.0003],[0,-.045,.056,.0033],[-s*.036,-.068,.037,.0005]],.002,shade,4);
+           const cuffBase=-fore+(s===1?.058:.012);
+           if(!rolled) b.loft([[cuffBase,.037,.041],[hem+.004,.038,.043]],id==='ji'?coat:trim,10,.89,false);
+           if(player) b.loft([[hem+.006,.045,.049],[hem+.011,.045,.049]],piping,12,.92,false);
+@@ -1161,6 +1171,92 @@
+       nz.crossVectors(side,foreDir).normalize();
+       q.setFromRotationMatrix(basis.makeBasis(side,foreDir,nz));
+     }
++    function jointShell(model,upper,lower,length,name) {
++      const src=g=>g.children.find(m=>m.isMesh&&m.geometry.userData.jointShell);
++      const up=src(upper),lo=src(lower);
++      if(!up||!lo)return null;
++      const U=up.geometry.userData.jointShell,L=lo.geometry.userData.jointShell;
++      const blend=name.includes('trousers')?.100:.086,n=16;
++      const radius=(S,y)=>{
++        const r=S.rows;let i=1;while(i<r.length-1&&y>r[i][0])i++;
++        const a=r[i-1],b=r[i],t=clamp((y-a[0])/(b[0]-a[0]),0,1);
++        return Array.from({length:6},(_,k)=>mix(a[k]??(k===5?1:0),b[k]??(k===5?1:0),t));
++      };
++      const rings=[];
++      for(const r of [...U.rows].reverse())if(r[0]>-length+blend)rings.push({type:0,r});
++      const r0=radius(U,-length+blend),r1=radius(L,-blend);
++      // 9 rows on a tangent-continuous quadratic fairing, including both joins.
++      for(let i=0;i<=8;i++)rings.push({type:1,t:i/8,r:r0.map((v,k)=>mix(v,r1[k],i/8))});
++      for(const r of [...L.rows].reverse())if(r[0]<-blend)rings.push({type:2,r});
++      const pos=new Float32Array(rings.length*n*3),col=new Float32Array(pos.length),uv=new Float32Array(rings.length*n*2),indices=[];
++      const hue=color(U.c);
++      for(let j=0;j<rings.length;j++)for(let k=0;k<n;k++){
++        const i=j*n+k,r=rings[j].r,l=r[5]??1;
++        col[3*i]=hue.r*l;col[3*i+1]=hue.g*l;col[3*i+2]=hue.b*l;
++        uv[2*i]=(k/n-.5)*TAU*Math.max(r[1],r[2])/.032;uv[2*i+1]=(r[0]+(rings[j].type===2?-length:0))/.032;
++        if(j){const a=(j-1)*n+k,b=(j-1)*n+(k+1)%n,c=j*n+k,d=j*n+(k+1)%n;indices.push(a,c,b,b,c,d);}
++      }
++      // End caps are ONLY at the original garment's proximal/distal limits,
++      // never duplicated around the elbow/knee.
++      for(let k=1;k<n-1;k++)indices.push(0,k,k+1,(rings.length-1)*n,(rings.length-1)*n+k+1,(rings.length-1)*n+k);
++      const geo=new T.BufferGeometry();
++      geo.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));geo.setAttribute('color',new T.BufferAttribute(col,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setIndex(indices);
++      const mesh=new T.Mesh(geo,cloth);mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=true;
++      // Dynamic shell is the ONLY main clothing skin in this chain, not a covering.
++      model.add(mesh);mesh.userData={jointShell:true,rings:rings.length,radial:n};
++      const J=new V(),A=new V(),B=new V(),C=new V(),d1=new V(),d2=new V(),tangent=new V(),xaxis=new V(),zaxis=new V(),center=new V(),point=new V(),normal=new V(),corner=new V();
++      const ringCenters=rings.map(()=>new V()),radialPoint=new V(),otherDelta=new V();
++      function update(){
++        J.copy(lower.position);
++        A.set(0,-length+blend,0).applyQuaternion(upper.quaternion).add(upper.position);
++        B.copy(J);C.set(0,-blend,0).applyQuaternion(lower.quaternion).add(lower.position);
++        d2.copy(A).add(C).addScaledVector(B,-2).multiplyScalar(2);
++        for(let j=0;j<rings.length;j++){
++          const o=rings[j],r=o.r;
++          let bendLimit=Infinity,inside=0;
++          if(o.type===1){
++            const t=o.t,u=1-t;
++            center.copy(A).multiplyScalar(u*u).addScaledVector(B,2*u*t).addScaledVector(C,t*t);
++            d1.copy(B).sub(A).multiplyScalar(2*u).addScaledVector(corner.copy(C).sub(B),2*t);
++            const speed=d1.length();tangent.copy(d1).normalize().negate();xaxis.set(1,0,0).applyQuaternion(upper.quaternion);zaxis.crossVectors(xaxis,tangent).normalize();
++            const kappa=normal.crossVectors(d1,d2).length()/Math.max(1e-8,speed*speed*speed);
++            // Limit only the concave side at deep joint compression; convex
++            // fabric stays at its original radius. Avoid offset-curve cusps.
++            bendLimit=.80/Math.max(.0001,kappa);inside=Math.sign(d2.dot(zaxis));
++            center.addScaledVector(xaxis,r[3]||0).addScaledVector(zaxis,r[4]||0);
++          }else{
++            const g=o.type===0?upper:lower;center.set(r[3]||0,r[0],r[4]||0).applyQuaternion(g.quaternion).add(g.position);
++            xaxis.set(1,0,0).applyQuaternion(g.quaternion);zaxis.set(0,0,1).applyQuaternion(g.quaternion);
++          }
++          for(let k=0;k<n;k++){
++            const angle=TAU*k/n,x=r[1]*shape(sin(angle),mix(U.p,L.p,o.type===1?o.t:o.type===2?1:0));
++            let z=r[2]*shape(cos(angle),mix(U.p,L.p,o.type===1?o.t:o.type===2?1:0));
++            if(o.type===1&&z*inside>0)z=inside*Math.min(Math.abs(z),bendLimit*Math.abs(cos(angle))+.002);
++            point.copy(center).addScaledVector(xaxis,x).addScaledVector(zaxis,z);
++            const i=(j*n+k)*3;pos[i]=point.x;pos[i+1]=point.y;pos[i+2]=point.z;
++          }
++          ringCenters[j].copy(center);
++        }
++        // At deep bends the two straight sections themselves may touch well
++        // beyond the rounded elbow. Compress only radial vectors approaching a
++        // non-adjacent centreline section to the local bisector; distinct
++        // rings cannot protrude into one another's inboard territory.
++        for(let j=0;j<rings.length;j++)for(let k=0;k<n;k++){
++          const i=(j*n+k)*3,center=ringCenters[j];radialPoint.set(pos[i],pos[i+1],pos[i+2]).sub(center);
++          let f=1;
++          for(let q=0;q<rings.length;q++){
++            if(Math.abs(q-j)<2)continue;
++            otherDelta.subVectors(ringCenters[q],center);
++            const dot=radialPoint.dot(otherDelta);
++            if(dot<=1e-8)continue;
++            f=Math.min(f,.92*otherDelta.lengthSq()/(2*dot));
++          }
++          if(f<1){radialPoint.multiplyScalar(Math.max(.12,f)).add(center);pos[i]=radialPoint.x;pos[i+1]=radialPoint.y;pos[i+2]=radialPoint.z;}
++        }
++        geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
++      }
++      return update;
++    }
+     function makeActor(parent,id) {
+       if(!Object.prototype.hasOwnProperty.call(COSTUME,id)) throw new Error('Unknown EP02 actor: '+id);
+       const [name,skin,hair,coat,pants,trim,shoe,shoulder,phase]=COSTUME[id];
+@@ -1179,7 +1275,7 @@
+       model.scale.setScalar(scale); head.position.set(0,neckY,.012); head.scale.setScalar(headScale);
+       const part=(p,n,f,material=cloth)=>mesh(p,id+'/'+n,f,material);
+       part(hips,'seat',b=>{
+-        b.loft([[-.084,.085,.063,0,0,.78],[-.058,.132,.091,0,-.004],[-.009,.152,.105,0,-.004],[.060,id==='zhou'?.124:.146,id==='zhou'?.079:.098],[.095,id==='zhou'?.115:.138,id==='zhou'?.074:.091]],pants,14,.86);
++        b.loft([[player?-.054:-.084,player?.058:.085,player?.043:.063,0,0,player?.88:.78],[player?-.038:-.058,player?.118:.132,player?.079:.091,0,-.004],[-.009,.152,.105,0,-.004],[.060,id==='zhou'?.124:.146,id==='zhou'?.079:.098],[.095,id==='zhou'?.115:.138,id==='zhou'?.074:.091]],pants,14,.86);
+         if(player) {
+           if(id==='zhou') b.loft([[.035,.132,.087],[.052,.127,.082],[.079,.120,.078]],trim,16,.83,false);
+           else b.loft([[.035,.153,.106],[.052,.150,.103],[.079,.146,.101]],graphite,16,.83,false);
+@@ -1211,6 +1307,13 @@
+         a.mark=g(a.hand,'hand'+tag); a.mark.position.copy(wristOffset);
+         sides.push(a);
+       }
++      const clothes=[];
++      if(player)for(const a of sides){
++        const p=jointShell(model,a.thigh,a.calf,thigh,id+'/'+a.tag+' articulated trousers');
++        const j=jointShell(model,a.arm,a.fore,arm,id+'/'+a.tag+' articulated sleeve');
++        if(p)clothes.push(p);if(j)clothes.push(j);
++      }
++      const updateClothes=()=>{for(const fn of clothes)fn();};
+       let lastCharge=-1,wasOut=null;
+       const right=sides[1],left=sides[0];
+       // External contact overrides use metres in root space and remain until cleared.
+@@ -1357,7 +1460,7 @@
+           solve(a.arm,a.fore,upperOrigin,desired,elbow,arm,fore,true);
+           a.hand.position.copy(tip); a.fingers.rotation.x=mix(.26,curl,A);
+         }
+-        return actor;
++        updateClothes();return actor;
+       }
+       // A17 dual pressure stations. Call last, after place(...), e.g.
+       // a.panel({both:s.both,after:s.after,time:s.time}); for an earlier attempt pass both:0.
+@@ -1450,7 +1553,7 @@
+           desired.sub(tmp.copy(wristOffset).applyQuaternion(handQ));
+           solve(a.arm,a.fore,upperOrigin,desired,elbow,arm,fore,true);a.hand.position.copy(tip);
+         }
+-        return actor;
++        updateClothes();return actor;
+       }
+       const actor={root,height,pose,handL:left.mark,handR:right.mark,foldR:right.fingers,target,setSlipper,slipperR,slipperL,head,footL:left.foot,footR:right.foot};
+       if(id==='ji'||id==='zhou')actor.panel=panel;

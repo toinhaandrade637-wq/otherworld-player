@@ -1,0 +1,51 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const portal=fs.readFileSync('portal.js','utf8'),inline=fs.readFileSync('inline.js','utf8');
+function section(a,b){const i=inline.indexOf(a),j=inline.indexOf(b,i);if(i<0||j<=i)throw Error(a);return inline.slice(i,j);}
+function harness({elementTiming=true}={}){
+ let t=10000,tid=0,rid=0,queue=new Map(),rafs=new Map(),observer=null,iframes=[],imgs=[],events=[],els=new Map();
+ class Target{constructor(){this.events=new Map()}addEventListener(n,fn,o){let a=this.events.get(n)||[];a.push({fn,once:!!o?.once});this.events.set(n,a)}removeEventListener(n,fn){this.events.set(n,(this.events.get(n)||[]).filter(a=>a.fn!==fn))}dispatchEvent(e){for(let x of [...(this.events.get(e.type)||[])]){if(x.once)this.removeEventListener(e.type,x.fn);x.fn(e)}return true}}
+ const doc=new Target(),w=new Target();
+ class E extends Target{constructor(tag='div',id=''){super();this.tagName=tag.toUpperCase();this.id=id;this.children=[];this.dataset={};this.style={};this.attrs=new Map();this.hidden=false;this.complete=false;this.naturalWidth=0;this.naturalHeight=0;this.contentWindow={location:{href:'about:blank'}};this.classList={toggle(){},add(){},remove(){},contains(){return false}};if(tag==='iframe')iframes.push(this);if(tag==='img'){imgs.push(this);let resolve,reject;this.p=new Promise((a,b)=>{resolve=a;reject=b});this.resolve=()=>{this.complete=true;this.naturalWidth=1280;this.naturalHeight=800;resolve()};this.reject=reject;this.decode=()=>this.p;}}
+  setAttribute(k,v){this.attrs.set(k,String(v));}getAttribute(k){return this.attrs.get(k)??null}removeAttribute(k){this.attrs.delete(k);if(k.startsWith('data-'))delete this.dataset[k.slice(5).replace(/-([a-z])/g,(_,a)=>a.toUpperCase())]}
+  set src(v){this.setAttribute('src',v);if(this.tagName==='IFRAME'){events.push({kind:'launch',url:v,t});this.contentWindow.location.href=v;}}get src(){return this.getAttribute('src')||''}
+  appendChild(e){e.parent=this;this.children.push(e);return e}remove(){if(this.parent){this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null;}if(els.get(this.id)===this)els.delete(this.id)}
+  replaceWith(e){if(this.parent){let p=this.parent,i=p.children.indexOf(this);p.children[i]=e;e.parent=p;this.parent=null;}els.set(e.id,e);}
+  querySelectorAll(s){if(s==='iframe[data-portal-frame]')return this.children.filter(e=>e.tagName==='IFRAME'&&e.dataset.portalFrame);return []}
+ }
+ const get=id=>{if(!els.has(id))els.set(id,new E('div',id));return els.get(id)};
+ const initial=new E('img','stage-preview');els.set('stage-preview',initial);get('stage-poster').appendChild(initial);get('stage-poster').hidden=true;
+ const catalog=[{id:'a',title:'A',status:'ready',src:'a.html',version:'V16',poster:'a.webp'},{id:'b',title:'B',status:'ready',src:'b.html',version:'V16',poster:'b.webp'},{id:'n',title:'N',status:'ready',src:'n.html',version:'V16'},{id:'h',title:'H',status:'ready',src:'h.html',version:'V16',poster:'h.webp'}];
+ const thumbs=Object.fromEntries(catalog.filter(x=>x.poster).map(x=>[x.id,{poster:x.poster,posterCamera:'main',entries:[{id:'main',preview:x.poster,previewWidth:1280,previewHeight:800,version:x.id==='h'?'V15':'V16'}]}]));
+ const location={hash:'#a',href:'http://localhost/index.html#a',origin:'http://localhost',protocol:'http:'};
+ Object.assign(doc,{getElementById:get,createElement:tag=>new E(tag),querySelectorAll:()=>[],body:get('body'),documentElement:get('html'),readyState:'loading',title:'test'});
+ Object.assign(w,{SCENE_CATALOG:catalog,OW_THUMBNAILS:thumbs,location,history:{replaceState(_,__,hash){location.hash=hash}},document:doc});
+ class PO{constructor(fn){observer=fn}observe(){}static supportedEntryTypes=elementTiming?['element']:[]}
+ w.PerformanceObserver=PO;
+ const context={window:w,document:doc,location,performance:{now:()=>t},PerformanceObserver:PO,URL,Promise,Map,Math,console,CustomEvent:class{constructor(type,o){this.type=type;this.detail=o?.detail}},setTimeout:(fn,ms)=>{let id=++tid;queue.set(id,{fn,at:t+ms});return id},clearTimeout:id=>queue.delete(id),requestAnimationFrame:fn=>{let id=++rid;rafs.set(id,fn);return id},cancelAnimationFrame:id=>rafs.delete(id)};
+ const code=section(' const $=id',' const api=')+section(' function cameraMeta(c)',' function chooseCamera(id)')+section(' function sceneChange(ev)',' function clean(on)')+`
+ let lightSig='';
+ function closeLight(){} function renderLight(){} function toggleNav(){} function showPanel(){} function renderFilm(){} function updateStudio(){}
+ window.addEventListener('otherworld:scenechange',sceneChange);
+ window.mockPreview={showPoster,hide(){endPreviewAttempt();settlePreviewGate('live-ready');$('stage-poster').hidden=true;},epoch:()=>previewEpoch};`;
+ vm.runInNewContext(code,context);vm.runInNewContext(portal,context);doc.dispatchEvent({type:'DOMContentLoaded'});
+ const drain=async()=>{for(let i=0;i<7;i++)await Promise.resolve()};
+ const advance=async ms=>{let to=t+ms;while(true){let pending=[...queue.entries()].filter(([_,z])=>z.at<=to).sort((a,b)=>a[1].at-b[1].at);if(!pending.length)break;let [id,k]=pending[0];queue.delete(id);t=k.at;k.fn();await drain()}t=to;await drain()};
+ const frame=async()=>{await advance(16);let pending=[...rafs.entries()];rafs.clear();for(let [_,fn] of pending)fn(t);await drain()};
+ const nav=async id=>{location.hash='#'+id;location.href='http://localhost/index.html#'+id;w.dispatchEvent({type:'hashchange'});await drain()};
+ const emit=(im,when=t)=>{if(observer)observer({getEntries:()=>[{identifier:im.getAttribute('elementtiming'),element:im,renderTime:when}]});};
+ return {w,doc,get,events,imgs,iframes,advance,frame,nav,drain,emit,time:()=>t,poster:()=>get('stage-preview'),perf:w.OWPortalTiming};
+}
+(async()=>{
+ let r=harness();A.equal(r.events.length,0);let img=r.poster();await r.advance(100);img.resolve();await r.drain();A.equal(r.events.length,0);A.equal(r.perf.previewDecodeReady,100);await r.frame();A.equal(r.events.length,0);let painted=r.time();await r.frame();A.equal(r.events.length,1);A.equal(r.perf.iframeLaunch,132);A.equal(r.perf.previewPaintOpportunity,132);A.equal(r.perf.previewFirstPaint,null);A.equal(img.dataset.staticCapture,'true');r.emit(img,painted);A.equal(r.perf.previewFirstPaint,116);A.equal(r.perf.previewFirstPaintSource,'element-timing');A.equal(r.w.OtherworldPortal.getState().phase,'loading');console.log('PASS decode then 2 independent RAF opportunities precede iframe; actual paint timestamp independent of callback, no false live ready');
+ r=harness();await r.nav('n');A.equal(r.events.length,1);A(r.events[0].url.endsWith('/n.html'));A.equal(r.perf.previewGateOutcome,'no-preview');A.equal(r.perf.iframeLaunch,0);A.equal(r.w.OtherworldPortal.getState().frameCount,1);console.log('PASS no poster immediately launches only current frame');
+ r=harness();r.poster().reject(Error('decode error'));await r.drain();A.equal(r.events.length,1);A.equal(r.perf.previewGateOutcome,'preview-error');A.equal(r.poster().dataset.staticCapture,undefined);A.equal(r.perf.previewFirstPaint,null);console.log('PASS failed image does not block nor become screenshot');
+ r=harness();await r.advance(649);A.equal(r.events.length,0);await r.advance(1);A.equal(r.events.length,1);A.equal(r.perf.previewGateOutcome,'preview-deadline');A.equal(r.perf.iframeLaunch,650);r.poster().resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,1);console.log('PASS pending image timeout 650ms, late decode cannot restart child');
+ r=harness();r.poster().resolve();await r.drain();await r.advance(650);A.equal(r.events.length,1);A.equal(r.perf.previewPaintOpportunity,null);A.equal(r.perf.previewGateOutcome,'preview-deadline');await r.frame();await r.frame();A.equal(r.events.length,1);console.log('PASS paused/background RAF deadline');
+ r=harness();let prev=r.poster();await r.advance(100);await r.nav('b');A.equal(r.events.length,0);prev.resolve();await r.drain();r.emit(prev);await r.frame();A.equal(r.events.length,0);A.equal(r.perf.previewFirstPaint,null);let cur=r.poster();cur.resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,1);A(r.events[0].url.endsWith('/b.html'));await r.advance(1000);A.equal(r.events.length,1);A.equal(r.w.OtherworldPortal.getState().frameCount,1);console.log('PASS old scene decode, RAF, deadline and observer cannot launch stale frame or set new metrics');
+ r=harness();prev=r.poster();r.w.mockPreview.showPoster('camera.webp',true);cur=r.poster();prev.resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,0);cur.resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,1);A.equal(cur.dataset.staticCapture,'true');A.equal(prev.dataset.staticCapture,undefined);console.log('PASS same-scene camera poster changes are guarded and wait for the current image');
+ r=harness();prev=r.poster();r.w.OtherworldPortal.reload();await r.drain();cur=r.poster();A.notEqual(prev,cur);prev.resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,0);cur.resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,1);console.log('PASS same-scene reload has fresh epoch/unique image and no old frame');
+ r=harness({elementTiming:false});r.poster().resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,1);A.equal(r.perf.previewFirstPaint,null);A.notEqual(r.perf.previewPaintOpportunity,null);A.equal(r.perf.elementTimingSupported,false);console.log('PASS unsupported Element Timing explicitly unknown, not RAF as paint');
+ r=harness();await r.nav('h');r.poster().resolve();await r.drain();await r.frame();await r.frame();A.equal(r.events.length,1);A.equal(r.poster().dataset.staticCapture,undefined);console.log('PASS historical poster visible but not represented as current static capture');
+ r=harness();r.poster().resolve();await r.drain();await r.frame();const im=r.poster(),paint=r.time();await r.frame();r.w.mockPreview.hide();await r.advance(30);r.emit(im,paint);A.equal(r.perf.previewFirstPaint,16);console.log('PASS late observer records actual timestamp inside prior visible interval after live hide');
+})().catch(e=>{console.error(e);process.exitCode=1});

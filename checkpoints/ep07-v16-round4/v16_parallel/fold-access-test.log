@@ -1,0 +1,5 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+FOLD_ACCESS_RETURN 1 upper 3.65 7.3
+FOLD_ACCESS_RETURN 1 lower 3.65 7.3
+FOLD_ACCESS_RETURN 4 upper 3.65 7.3
+FOLD_ACCESS_RETURN 4 lower 3.816666666666667 7.633333333333334

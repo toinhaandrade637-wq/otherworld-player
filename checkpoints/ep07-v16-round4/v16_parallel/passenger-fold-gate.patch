@@ -1,0 +1,22 @@
+--- a/mechanisms.js
++++ b/mechanisms.js
+@@ -1209,12 +1209,16 @@
+     let tab=box(q,sx*(Math.abs(bx)+.83)*.5,-.0425,zz,Math.abs(bx)-.83+half,.035,.23,marineBeam);tab.name='passenger_welded_deck_flange';
+     let axle=cyl(q,bx,-.245,zz,.047,.080,bearingTone,12);axle.rotation.z=Math.PI/2;axle.name='passenger_girder_guide'; 
+    }
+-   for(let z of [-segLen*.5+.19,0,segLen*.5-.19]){
++   const receiverFold=i===2&&sx===(face==='A'?-1:1),foldLo=-1.92,foldHi=-.42;
++   const postZ=receiverFold?[-segLen*.5+.19,foldLo,foldHi,0,segLen*.5-.19]:[-segLen*.5+.19,0,segLen*.5-.19];
++   for(let z of postZ){
+     point(q,[x,.00,z],[x,1.04,z],.033,mat.steel);
+-    // The side stringer is supported by telescoping chords, not the water.
++    // Retain actual below-deck support struts, custom leaves attach hinge
++    // to the new gap endposts. Side gate/leaf itself is the closed guard.
+     point(q,[x,-.28,z-.14],[x,-.08,z+.14],.024,mat.iron);
+    }
+-   for(const h of [.48,1.04])point(q,[x,h,-segLen*.5+.10],[x,h,segLen*.5-.10],.028,mat.steel);
++   const spans=receiverFold?[[-segLen*.5+.10,foldLo],[foldHi,segLen*.5-.10]]:[[-segLen*.5+.10,segLen*.5-.10]];
++   for(const h of [.48,1.04])for(let [a,b] of spans)if(b-a>.01)point(q,[x,h,a],[x,h,b],.028,mat.steel);
+   }
+   // Inner ship end retains its exact deck threshold and gets a low-profile
+   // bearing shoe on the final segment, not another platform or collision.

@@ -1,0 +1,11 @@
+PASS decode then 2 independent RAF opportunities precede iframe; actual paint timestamp independent of callback, no false live ready
+PASS no poster immediately launches only current frame
+PASS failed image does not block nor become screenshot
+PASS pending image timeout 650ms, late decode cannot restart child
+PASS paused/background RAF deadline
+PASS old scene decode, RAF, deadline and observer cannot launch stale frame or set new metrics
+PASS same-scene camera poster changes are guarded and wait for the current image
+PASS same-scene reload has fresh epoch/unique image and no old frame
+PASS unsupported Element Timing explicitly unknown, not RAF as paint
+PASS historical poster visible but not represented as current static capture
+PASS late observer records actual timestamp inside prior visible interval after live hide

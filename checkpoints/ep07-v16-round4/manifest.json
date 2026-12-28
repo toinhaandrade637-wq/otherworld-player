@@ -1,0 +1,5 @@
+{
+  "baseCheckpoint": "5bce4b4f8528b26d2484d212731adb67d5df6ba1",
+  "rawSourceAfterCharactersAndLight": "a486dc5bd193ee46bb08687d5409247cd2e968427759d82fdb29bbb73c709b6c",
+  "note": "Third station candidate includes this character source and light patch; root QA on a486 proved actual first frame/input/photography completion, mobile paused resize compositor pending, first test locator timeout. POV fix independent, apply afterward and retest. Preview paint root fix independent (11 mock cases pass; actual not yet). Fold interface candidate not validated all mesh deployment, do not enable. Key global visibility fixture corrected by actual NDC/ray proof; rerun on same final candidate. No release."
+}
