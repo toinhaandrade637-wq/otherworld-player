@@ -4,15 +4,14 @@
 
 ## 统一在线制作台
 
-[在线场景入口](https://toinhaandrade637-wq.github.io/otherworld-player/)（GitHub Pages 启用、构建成功后可用）；[制作台说明与维护](docs/portal.md)。本地下载完整仓库后也能双击根 index.html 使用同一套导航。
+[在线场景入口](https://toinhaandrade637-wq.github.io/otherworld-player/)（GitHub Pages 启用、构建成功后可用）；[制作台说明与维护](docs/portal.md)。可由本地 HTTP 静态服务器打开克隆仓库中的根 index.html；原模型查看需通过 HTTP/HTTPS。
 
 ## 场景与资产入口
 
 - [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
 - [EP02 重力倒置城市 · 山城水厂 V18](episodes/ep02/index.html)：当前存档，隔音双舱与实际通行专项。
 - [EP07 镜像群岛 V3 在制](episodes/ep07/v3/index.html)：[V3 模块源码](episodes/ep07/v3/src/) · [V2 历史](episodes/ep07/index.html) · [剧本](episodes/ep07/spec/script-20261226.txt) · [V1 历史](episodes/ep07/history/v1.html)。
-- [公共道具台 A24/A14/A16](assets/props/index.html)：[资产说明](assets/props/notes/asset-state-spec.md) · [审查](assets/props/notes/review.md)。
-- [八卦八面骰](assets/d8/index.html)：[造型一览](assets/d8/overview.jpg) · [原始模型下载](assets/d8/source/index.html)。
+- [公共道具](index.html#props)：仅展示用户指定原版红色八卦骰 Bagua_Red.glb；其它道具、旧造型与独立骰子入口已从制作台移除，历史原档保留可恢复。
 - [资产台账及校验](docs/asset-manifest.json) · [制作标准](docs/production-standard.md) · [历史版本策略](CHANGELOG.md) · [全场景与公共资产台账](docs/scene-registry.md) · [长期维护流程](docs/maintenance.md)。
 
 这些原交付均完整保留。GitHub 插件单次传输有限制，因此较大 HTML/模型以可逆、分卷 gzip 保存，并提供浏览器一键恢复入口。请下载完整仓库 ZIP 或克隆后打开根 index.html；大型页面自动解包并直接显示三维场景，不在网页工作台堆叠下载HTML按钮；原始交付由仓库校验和恢复工具保留。EP07 V2 等较小文件直接是原始 HTML。BLEND/GLB 可在 [模型恢复页](assets/d8/source/index.html) 下载。另可运行 python3 tools/restore_assets.py --output restored，将全部逻辑路径恢复成原始字节并逐件验证 SHA-256。docs/SHA256SUMS 记录的是恢复后原始内容，不是浏览器解包壳。仓库不使用大小作为质量指标。

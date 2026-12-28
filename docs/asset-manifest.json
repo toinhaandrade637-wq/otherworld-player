@@ -28,7 +28,7 @@
     "bytes": 24099891,
     "sha256": "cb02d7343be4293540e258a08b019fbf7b531dbfdfe173af646416470972fa79",
     "origin": "A24/A14/A16 已交付道具资产台",
-    "role": "current delivery",
+    "role": "archived original; old URL forwards to unified current prop",
     "storage": {
       "kind": "gzip-js-parts",
       "encoding": "gzip/base64",
@@ -42,7 +42,7 @@
       "compressed_bytes": 16357860,
       "compressed_sha256": "4423d7b6db97e73909408dc96764509ad7cad5ec9b3c531f779f0a87887fcb1f",
       "entrypoint": "assets/props/index.html",
-      "wrapper_sha256": "dbd4b55ae0f46a315b5a6fa0f253403ef5c6282e4d92db3bbe1e5d174cb9c813"
+      "wrapper_sha256": "74d2d73407e223b7a564787e097634ed7476c351e0c8cb6adb3a457b9d52c3b3"
     }
   },
   {
@@ -50,7 +50,7 @@
     "bytes": 19287205,
     "sha256": "7d84ab22584907609020f95c8516a636a609047c04818e01af2f0d6c44a9dc74",
     "origin": "珍藏级道具设计台已交付HTML",
-    "role": "current delivery",
+    "role": "archived original; old URL forwards to unified current prop",
     "storage": {
       "kind": "gzip-js-parts",
       "encoding": "gzip/base64",
@@ -63,7 +63,7 @@
       "compressed_bytes": 12679761,
       "compressed_sha256": "3757462f55c94b32d024d82e9a11646fe7824d8b4c554fd54f91bc7c285ee4b5",
       "entrypoint": "assets/d8/index.html",
-      "wrapper_sha256": "facfd48ffbe0116e30b2366c5b6582f84a8455d5c5dda8ccf9d3ddb6699722ab"
+      "wrapper_sha256": "74d2d73407e223b7a564787e097634ed7476c351e0c8cb6adb3a457b9d52c3b3"
     }
   },
   {
@@ -894,6 +894,35 @@
     "storage": {
       "kind": "direct",
       "path": "episodes/ep07/v3/evidence/one-click-ep07.png"
+    }
+  },
+  {
+    "path": "assets/props/bagua-red/Bagua_Red.glb",
+    "bytes": 19613764,
+    "sha256": "638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c",
+    "origin": "用户指定上传的 Bagua_Red.glb 原始模型",
+    "role": "current authoritative public prop",
+    "storage": {
+      "kind": "raw-binary-parts",
+      "parts": [
+        "assets/props/bagua-red/part-000.bin",
+        "assets/props/bagua-red/part-001.bin",
+        "assets/props/bagua-red/part-002.bin",
+        "assets/props/bagua-red/part-003.bin"
+      ],
+      "partBytes": [
+        5242880,
+        5242880,
+        5242880,
+        3885124
+      ],
+      "partSha256": [
+        "7c05ee407ac67f5c22d589afe61b0aefd961f712cc86bac6800a3833b4bea152",
+        "a20329a222e422d550d653c9d37f94a46e6e018944a29311e31527ed920c1921",
+        "db571a00dc6128e7f8cf72221d51bc64c1003ce7cce29fd8abd799d56a14bf7e",
+        "91c9264c67bf8527abafd171819b49024cabe1705fa0af50c578a57b7e1da8f1"
+      ],
+      "entrypoint": "assets/props/bagua.html"
     }
   }
 ]

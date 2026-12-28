@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#132527"><title>异界玩家 · 三维场景</title><link rel="stylesheet" href="portal.css?v=studio-20261227"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#132527"><title>异界玩家 · 三维场景</title><link rel="stylesheet" href="portal.css?v=bagua-20261228"></head>
 <body>
 <main id="portal-stage" aria-label="异界玩家三维制作台">
  <section id="portal-view" class="viewport" aria-label="三维实时渲染">
@@ -30,7 +30,7 @@
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=studio-20261227"></script><script src="tools/studio-shots.js?v=studio-20261228-assets"></script><script src="portal.js?v=studio-20261227"></script><script src="portal-capture.js?v=studio-20261227"></script><script src="tools/studio-mode.js?v=studio-20261227"></script><script src="tools/studio-legacy.js?v=studio-20261227"></script><script src="tools/studio-bridge.js?v=studio-20261227"></script>
+<script src="scene-catalog.js?v=bagua-20261228"></script><script src="tools/studio-shots.js?v=bagua-20261228"></script><script src="portal.js?v=bagua-20261228"></script><script src="portal-capture.js?v=bagua-20261228"></script><script src="tools/studio-mode.js?v=bagua-20261228"></script><script src="tools/studio-legacy.js?v=bagua-20261228"></script><script src="tools/studio-bridge.js?v=bagua-20261228"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -38,7 +38,7 @@
  const perf=window.OWPortalTiming={previewFirstPaint:null,liveReady:null,scene:null};
  const api=()=>window.OWStudio||window.OtherworldStudio;
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x}
- function entry(s,cls){const short={props:'公共道具',d8:'八卦骰'};const a=el('a',cls,cls==='world-tab'?(short[s.id]||s.title):s.title);a.title=s.title;a.setAttribute('aria-label',s.title);a.href='#'+s.id;a.dataset.scene=s.id;return a}
+ function entry(s,cls){const short={props:'公共道具'};const a=el('a',cls,cls==='world-tab'?(short[s.id]||s.title):s.title);a.title=s.title;a.setAttribute('aria-label',s.title);a.href='#'+s.id;a.dataset.scene=s.id;return a}
  function nav(){const wt=$('world-tabs'),q=$('quicklinks'),c=$('catalog');cat.filter(s=>s.status==='ready').forEach(s=>{wt.append(entry(s,'world-tab'));q.append(entry(s,'quick'))});for(const [type,name] of [['episode','已制作世界'],['asset','公共道具']]){let g=el('section'),h=el('h3',null,name);g.append(h);cat.filter(s=>s.group===type&&s.status==='ready').forEach(s=>g.append(entry(s,'menu-entry')));c.append(g)}let d=el('details'),sum=el('summary',null,'待制作 · '+cat.filter(s=>s.status!=='ready').length);d.id='planned-folder';d.append(sum);cat.filter(s=>s.status!=='ready').forEach(s=>d.append(entry(s,'menu-entry')));c.append(d)}
  function toggleNav(force=!navOpen){navOpen=force;$('sidebar').hidden=!force;$('nav-toggle').setAttribute('aria-expanded',String(force));if(force)showPanel(null)}
  function showPanel(name){openPanel=name;$('studio-panel').hidden=!name;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.tool)));if(name){toggleNav(false);$('panel-title').textContent=toolNames[name];renderPanel()}}
@@ -71,7 +71,7 @@
   const meta=thumbs()[row?.id]||{},staticShots=staticCameras(),active=meta.posterCamera??null;studio={scene:row?.id,ready:false,cameras:staticShots.map(c=>({...c,active:String(c.id)===String(active)})),activeCamera:active,groups:[]};
   $('portal-badge').textContent=row?.code||'总览';$('portal-version').textContent=row?.status==='ready'?row.version:'';$('welcome').hidden=!!row;$('planned-content').hidden=!row||row.status==='ready';
   if(row?.status!=='ready'&&row){$('planned-title').textContent=row.title;$('planned-desc').textContent=row.description}
-  $('poster-text').textContent='实景预览 · 正在载入三维模型';$('native-close').hidden=true;document.body.classList.remove('native-open');const poster=meta.poster||row?.poster||'';if(poster)showPoster(poster,true);else $('stage-preview').removeAttribute('src');$('stage-poster').hidden=!poster||row?.status!=='ready';$('studio-tools').hidden=row?.status!=='ready';$('studio-light').disabled=true;document.body.classList.toggle('no-scene',row?.status!=='ready');toggleNav(false);showPanel(null);renderFilm();updateStudio();
+  $('poster-text').textContent='实景预览 · 正在载入三维模型';$('native-close').hidden=true;document.body.classList.remove('native-open');const poster=meta.poster||row?.poster||'';if(poster)showPoster(poster,true);else $('stage-preview').removeAttribute('src');$('stage-poster').hidden=!poster||row?.status!=='ready';$('studio-tools').hidden=row?.status!=='ready';document.querySelectorAll('[data-tool]').forEach(b=>b.hidden=row?.id==='props'&&['route','space'].includes(b.dataset.tool));$('studio-light').hidden=row?.id==='props';$('studio-light').disabled=true;document.body.classList.toggle('no-scene',row?.status!=='ready');toggleNav(false);showPanel(null);renderFilm();updateStudio();
  }
  function clean(on){if(on&&studio.nativePanel?.open){toast('请先退出原场景操作界面，再切换净画面。');return}document.body.classList.toggle('studio-clean',on);$('studio-restore').hidden=!on;toggleNav(false);showPanel(null)}
  nav();$('nav-toggle').onclick=()=>toggleNav();$('drawer-close').onclick=()=>toggleNav(false);$('catalog').addEventListener('click',e=>{if(e.target.closest('[data-scene]'))toggleNav(false)});

@@ -9,6 +9,11 @@ for a in assets:
  p=Path(a["path"]);dest=out/p;dest.parent.mkdir(parents=True,exist_ok=True);s=a["storage"]
  if s["kind"]=="direct":
   raw=(root/s["path"]).read_bytes()
+ elif s["kind"]=="raw-binary-parts":
+  chunks=[(root/f).read_bytes() for f in s["parts"]];
+  assert [len(x) for x in chunks]==s["partBytes"],str(p)
+  assert [hashlib.sha256(x).hexdigest() for x in chunks]==s["partSha256"],str(p)
+  raw=b"".join(chunks)
  else:
   chunks=[]
   for file in s["parts"]:

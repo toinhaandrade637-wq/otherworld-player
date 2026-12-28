@@ -61,6 +61,7 @@
     try { hash = decodeURIComponent(hash).toLowerCase(); }
     catch (_) { return '!invalid'; }
     if (hash === 'home' || hash === 'overview') return null;
+    if (hash === 'd8') { window.history.replaceState(null, '', '#props'); return 'props'; }
     return validID.test(hash) ? hash : '!invalid';
   }
   function clearTimer() { if (timeout !== null) clearTimeout(timeout); timeout = null; }
@@ -187,7 +188,7 @@
       else render(true);
       return true;
     }
-    id = String(id).toLowerCase();
+    id = String(id).toLowerCase();if(id==='d8')id='props';
     if (!validID.test(id)) return false;
     if (getID() !== id) window.location.hash = id; else if (!activeFrame && entryURL(catalog.get(id))) render(true);
     return true;

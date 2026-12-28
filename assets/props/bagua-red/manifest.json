@@ -1,0 +1,23 @@
+{
+  "file": "Bagua_Red.glb",
+  "size": 19613764,
+  "sha256": "638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c",
+  "parts": [
+    "part-000.bin",
+    "part-001.bin",
+    "part-002.bin",
+    "part-003.bin"
+  ],
+  "partSizes": [
+    5242880,
+    5242880,
+    5242880,
+    3885124
+  ],
+  "partSha256": [
+    "7c05ee407ac67f5c22d589afe61b0aefd961f712cc86bac6800a3833b4bea152",
+    "a20329a222e422d550d653c9d37f94a46e6e018944a29311e31527ed920c1921",
+    "db571a00dc6128e7f8cf72221d51bc64c1003ce7cce29fd8abd799d56a14bf7e",
+    "91c9264c67bf8527abafd171819b49024cabe1705fa0af50c578a57b7e1da8f1"
+  ]
+}
