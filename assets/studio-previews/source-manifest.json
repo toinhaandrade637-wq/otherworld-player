@@ -503,5 +503,83 @@
     "thumbnailBytes": 2492,
     "previewBytes": 12760,
     "note": "same actual initial home frame as preset:relic; shares identical output files without duplicate"
+  },
+  {
+    "scene": "props",
+    "id": "asset:wrist:home",
+    "version": "当前存档",
+    "state": "current",
+    "source": "当前实际公共道具页面，OWStudio.setCamera(asset:wrist:home) 后 activeCamera 精确一致，OtherworldCapture.capture() 实际PNG 640×389；仅作胶片缩略，不作全屏预览",
+    "sourceSha256": "65d10ad80eebfe76895e99eabf940ff5ac3b3f6844912e32a54fc5e2189f93ae",
+    "imageSha256": "7030e3f63be96a7923c1bab1bc9002f9c8ddc86647386f0940eadba2d05252c4",
+    "thumbnailBytes": 872,
+    "sourceWidth": 640,
+    "sourceHeight": 389,
+    "activeCamera": "asset:wrist:home"
+  },
+  {
+    "scene": "props",
+    "id": "asset:fragments:home",
+    "version": "当前存档",
+    "state": "current",
+    "source": "当前实际公共道具页面，OWStudio.setCamera(asset:fragments:home) 后 activeCamera 精确一致，OtherworldCapture.capture() 实际PNG 640×389；仅作胶片缩略，不作全屏预览",
+    "sourceSha256": "e430aebb5ee10934311e0e41c911426742c42a37f70d1c2f197a229618fd9c08",
+    "imageSha256": "4a90ded1ad856598f41a5729b72fd4010552866392af0d98e6af7bbcfac56a69",
+    "thumbnailBytes": 1800,
+    "sourceWidth": 640,
+    "sourceHeight": 389,
+    "activeCamera": "asset:fragments:home"
+  },
+  {
+    "scene": "props",
+    "id": "asset:clock:home",
+    "version": "当前存档",
+    "state": "current",
+    "source": "当前实际公共道具页面，OWStudio.setCamera(asset:clock:home) 后 activeCamera 精确一致，OtherworldCapture.capture() 实际PNG 640×389；仅作胶片缩略，不作全屏预览",
+    "sourceSha256": "6687d1b9ff9bbb99bf9c84220a562ab2baba6d12e48afef837033e6c20468f35",
+    "imageSha256": "f84df86ad93ab4b4fa4d29b3874fc655f54a0b5247151f09c0c8b05d2d252b8f",
+    "thumbnailBytes": 3022,
+    "sourceWidth": 640,
+    "sourceHeight": 389,
+    "activeCamera": "asset:clock:home"
+  },
+  {
+    "scene": "props",
+    "id": "asset:door:home",
+    "version": "当前存档",
+    "state": "current",
+    "source": "当前实际公共道具页面，OWStudio.setCamera(asset:door:home) 后 activeCamera 精确一致，OtherworldCapture.capture() 实际PNG 640×389；仅作胶片缩略，不作全屏预览",
+    "sourceSha256": "56dfa2ddd7cf15f4eccf54b74e9289603e61b3a78e527202c51115e4c4c0bc45",
+    "imageSha256": "ac39fedc20ac17e48b7342f4461da9f075ba1182c3141196cf2e8ae8cb650bcb",
+    "thumbnailBytes": 2166,
+    "sourceWidth": 640,
+    "sourceHeight": 389,
+    "activeCamera": "asset:door:home"
+  },
+  {
+    "scene": "props",
+    "id": "asset:rescue:home",
+    "version": "当前存档",
+    "state": "current",
+    "source": "当前实际公共道具页面，OWStudio.setCamera(asset:rescue:home) 后 activeCamera 精确一致，OtherworldCapture.capture() 实际PNG 640×389；仅作胶片缩略，不作全屏预览",
+    "sourceSha256": "3c50e98bee0c3ff20aa5d7a4621f49ed1febdb5af5398d39d9db09097c22b4db",
+    "imageSha256": "25b15cbc5a74522e9c26665af25644b6fd200776ffaec52addbdff57830ec412",
+    "thumbnailBytes": 1968,
+    "sourceWidth": 640,
+    "sourceHeight": 389,
+    "activeCamera": "asset:rescue:home"
+  },
+  {
+    "scene": "props",
+    "id": "asset:palm:home",
+    "version": "当前存档",
+    "state": "current",
+    "source": "当前实际公共道具页面，OWStudio.setCamera(asset:palm:home) 后 activeCamera 精确一致，OtherworldCapture.capture() 实际PNG 640×389；仅作胶片缩略，不作全屏预览",
+    "sourceSha256": "beab931832a4eca27242a63a76f38a35b54e3c6d418e7d35b14385e332605a64",
+    "imageSha256": "a72ceca2313ab6ceabfb47ad35c8104359967c65443efa3d9737be3098ff42d1",
+    "thumbnailBytes": 1886,
+    "sourceWidth": 640,
+    "sourceHeight": 389,
+    "activeCamera": "asset:palm:home"
   }
 ]
