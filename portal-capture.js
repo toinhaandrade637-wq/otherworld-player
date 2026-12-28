@@ -35,8 +35,12 @@ function inspect(frame){
  return null;
 }
 function backgroundOf(doc){
- try{const c=doc?.querySelector('canvas#view,canvas'),stage=c?.closest('.stage');if(!stage)return null;const css=doc.defaultView.getComputedStyle(stage);return {image:css.backgroundImage,color:css.backgroundColor};}
- catch{return null;}
+ try{
+  const c=doc?.querySelector('canvas#view')||doc?.querySelector('canvas'),w=doc?.defaultView;if(!c||!w)return null;
+  let image=null,color=null;
+  for(let el=c;el&&el.nodeType===1;el=el.parentElement){const css=w.getComputedStyle(el);if(!image&&css.backgroundImage!=='none')image=css.backgroundImage;if(!color&&validColor(css.backgroundColor))color=css.backgroundColor;if(image&&color)break;}
+  return image||color?{image,color}:null;
+ }catch{return null;}
 }
 window.addEventListener('message',event=>{
  const d=event.data;if(!d||typeof d.requestId!=='string')return;const p=pending.get(d.requestId);
@@ -59,21 +63,46 @@ async function refresh(){
  probeBusy=true;try{const r=await request(f,'ow:capture-probe',700);if(current(f,s.id))setReady(!!r.ready);}catch{if(current(f,s.id))setReady(false);}finally{probeBusy=false;}
 }
 function monitor(){clearInterval(timer);clearTimeout(noteTimer);priorStatus=null;busy=false;busyToken++;const f=activeFrame();for(const [id,p] of pending){if(p.frame!==f){pending.delete(id);clearTimeout(p.timer);p.reject(Error('场景已切换，本次截图已取消'));}}const s=document.getElementById('portal-status'),b=button();if(s)delete s.dataset.captureState;if(b){delete b.dataset.captureState;b.title='导出当前三维画面 PNG';}setReady(false);void refresh();timer=setInterval(()=>{if(activeFrame())void refresh();else setReady(false);},600);}
-function validColor(s){return typeof s==='string'&&s!=='transparent'&&!/^rgba\([^)]*,\s*0\s*\)$/.test(s);}
+function validColor(s){return typeof s==='string'&&s!==''&&s!=='transparent'&&!/^rgba\([^)]*,\s*0(?:\.0+)?\s*\)$/.test(s);}
+function splitCSS(s){let parts=[],nest=0,start=0;for(let i=0;i<s.length;i++){if(s[i]==='(')nest++;else if(s[i]===')')nest--;else if(s[i]===','&&nest===0){parts.push(s.slice(start,i).trim());start=i+1;}}parts.push(s.slice(start).trim());return parts;}
+function lengthCSS(v,total,fallback){if(!v)return fallback;if(v==='center')return total*.5;if(v==='left'||v==='top')return 0;if(v==='right'||v==='bottom')return total;if(/^[-+]?[\d.]+%$/.test(v))return parseFloat(v)/100*total;if(/^[-+]?[\d.]+(?:px)?$/.test(v))return parseFloat(v);return fallback;}
+function positionCSS(raw,w,h){let p=raw.trim().split(/\s+/),x=w*.5,y=h*.5;
+ if(p.length===1){if(/^(top|bottom)$/.test(p[0]))y=lengthCSS(p[0],h,y);else x=lengthCSS(p[0],w,x);}
+ else if((/^(top|bottom)$/.test(p[0])||/^(left|right)$/.test(p[1]))){y=lengthCSS(p[0],h,y);x=lengthCSS(p[1],w,x);}
+ else{x=lengthCSS(p[0],w,x);y=lengthCSS(p[1],h,y);}
+ return [x,y];}
+function radialCSS(image,w,h){
+ // Chromium serializes the default shape/size as 'radial-gradient(at 50% 67%, ...)'.
+ // Preserve that default ellipse, explicit circle/ellipse, and CSS named or explicit radii.
+ const match=image?.trim().match(/^radial-gradient\(([\s\S]*)\)$/i);if(!match)return null;
+ let tokens=splitCSS(match[1]),head='';
+ let first=tokens[0]||'';if(/\bat\b|\b(?:ellipse|circle|closest-side|closest-corner|farthest-side|farthest-corner)\b|^[-+]?[\d.]+(?:%|px)/i.test(first)){head=tokens.shift();}
+ if(tokens.length<2)return null;
+ const [sizePart,posPart='50% 50%']=head.split(/\s*\bat\b\s*/i),[cx,cy]=positionCSS(posPart,w,h),circle=/\bcircle\b/i.test(sizePart),size=sizePart.replace(/\b(?:circle|ellipse)\b/gi,'').trim()||'farthest-corner';
+ const X=[Math.abs(cx),Math.abs(w-cx)],Y=[Math.abs(cy),Math.abs(h-cy)],corner=[...X.flatMap(x=>Y.map(y=>[x,y]))],close=size.startsWith('closest');
+ let rx,ry;
+ if(/^(?:closest|farthest)-(?:side|corner)$/.test(size)){
+  if(circle){let ds=size.endsWith('corner')?corner.map(([x,y])=>Math.hypot(x,y)):[...X,...Y];rx=ry=(close?Math.min:Math.max)(...ds);}
+  else{rx=(close?Math.min:Math.max)(...X);ry=(close?Math.min:Math.max)(...Y);if(size.endsWith('corner')){let f=(close?Math.min:Math.max)(...corner.map(([x,y])=>Math.hypot(x/Math.max(.001,rx),y/Math.max(.001,ry))));rx*=f;ry*=f;}}
+ }else{let p=size.split(/\s+/);rx=lengthCSS(p[0],w,Math.max(...X)*Math.SQRT2);ry=circle?rx:lengthCSS(p[1],h,Math.max(...Y)*Math.SQRT2);}
+ rx=Math.max(.001,rx);ry=Math.max(.001,ry);
+ let stops=[];
+ for(const t of tokens){const m=t.match(/^((?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\)|#[\da-f]{3,8}|[a-z]+)(.*)$/i);if(!m)return null;const c=m[1],positions=m[2].trim().split(/\s+/).filter(Boolean);if(!positions.length)stops.push({color:c,at:null});else for(let p of positions){let v=lengthCSS(p,1,NaN);if(/px$/.test(p))v=parseFloat(p)/rx;if(!Number.isFinite(v))return null;stops.push({color:c,at:v});}}
+ if(stops.length<2)return null;
+ if(stops[0].at==null)stops[0].at=0;if(stops.at(-1).at==null)stops.at(-1).at=1;
+ for(let i=1;i<stops.length-1;i++)if(stops[i].at==null){let j=i;while(j<stops.length&&stops[j].at==null)j++;const a=stops[i-1].at,b=stops[j].at,n=j-i+1;for(let k=i;k<j;k++)stops[k].at=a+(b-a)*(k-i+1)/n;i=j-1;}
+ for(let i=1;i<stops.length;i++)stops[i].at=Math.max(stops[i-1].at,stops[i].at);
+ return {cx,cy,rx,ry,stops};
+}
 function paintBackground(ctx,w,h,meta){
- // Only the two asset stages use a CSS radial gradient behind an alpha WebGL buffer.
- // Reproduce that existing CSS background without compositing any HTML widgets.
- const image=meta?.image||'',m=image.match(/^radial-gradient\(ellipse at\s*([\d.]+)%\s+([\d.]+)%,(.*)\)$/i);
- if(m){
-  const stops=Array.from(m[3].matchAll(/(rgba?\([^)]*\)|#[0-9a-f]{3,8})(?:\s+([\d.]+)%)?/gi)).map(x=>({color:x[1],at:x[2]===undefined?null:Number(x[2])/100}));
-  if(stops.length>=2){
-   if(stops[0].at==null)stops[0].at=0;if(stops.at(-1).at==null)stops.at(-1).at=1;
-   for(let i=1;i<stops.length-1;i++)if(stops[i].at==null){let j=i;while(j<stops.length&&stops[j].at==null)j++;stops[i].at=stops[i-1].at+(stops[j].at-stops[i-1].at)/(j-i+1);}
-   const cx=Number(m[1])/100*w,cy=Number(m[2])/100*h,rx=Math.max(cx,w-cx)*Math.SQRT2,ry=Math.max(cy,h-cy)*Math.SQRT2;
-   ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);let g=ctx.createRadialGradient(0,0,0,0,0,1);for(const x of stops)g.addColorStop(Math.max(0,Math.min(1,x.at)),x.color);ctx.fillStyle=g;ctx.fillRect(-cx/rx,-cy/ry,w/rx,h/ry);ctx.restore();return true;
-  }
+ const css=radialCSS(meta?.image,w,h);let painted=false;
+ if(validColor(meta?.color)){ctx.fillStyle=meta.color;ctx.fillRect(0,0,w,h);painted=true;}
+ if(css){const {cx,cy,rx,ry,stops}=css;
+  // Canvas gradient in normalized ellipse space; only the active canvas's real stage CSS is reproduced.
+  ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);let g=ctx.createRadialGradient(0,0,0,0,0,1);
+  try{for(const s of stops)g.addColorStop(Math.max(0,Math.min(1,s.at)),s.color);ctx.fillStyle=g;ctx.fillRect(-cx/rx,-cy/ry,w/rx,h/ry);painted=true;}finally{ctx.restore();}
  }
- if(validColor(meta?.color)){ctx.fillStyle=meta.color;ctx.fillRect(0,0,w,h);return true;}return false;
+ return painted;
 }
 function sampleContent(img){
  const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,48,48);

@@ -23,7 +23,7 @@ const bridge=`<script>(function(){'use strict';
   }
   return null;
  };
- const background=()=>{let c=document.querySelector('canvas#view,canvas'),s=c?.closest('.stage');if(!s)return null;let css=getComputedStyle(s);return {image:css.backgroundImage,color:css.backgroundColor};};
+ const background=()=>{let c=document.querySelector('canvas#view')||document.querySelector('canvas'),image=null,color=null;for(let el=c;el&&el.nodeType===1;el=el.parentElement){let css=getComputedStyle(el);if(!image&&css.backgroundImage!=='none')image=css.backgroundImage;if(!color&&css.backgroundColor!=='transparent'&&!/^rgba\\([^)]*,\\s*0(?:\\.0+)?\\s*\\)$/.test(css.backgroundColor))color=css.backgroundColor;if(image&&color)break;}return image||color?{image,color}:null;};
  function suppressDuplicateCapture(){if(window.parent!==window){const el=document.getElementById('capture');if(el&&window.ep07)el.hidden=true;}}
  document.addEventListener('DOMContentLoaded',suppressDuplicateCapture,{once:true});
  addEventListener('message',async e=>{

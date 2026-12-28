@@ -20,7 +20,7 @@
       "compressed_bytes": 29426970,
       "compressed_sha256": "df1eb943f2bbc1ae2104a76f016d8f84719d6d15cf94afec04eaff7186b6da65",
       "entrypoint": "episodes/ep02/index.html",
-      "wrapper_sha256": "59a0166530a754d1d19c1bc3abac9825e95d6e5c83dc0c3777b5b815f5d78e66"
+      "wrapper_sha256": "60223dc2dc5ab89cdbf2788b4db56dd5825ad7d5c8e905c58161e4b24ffc6bef"
     }
   },
   {
@@ -42,7 +42,7 @@
       "compressed_bytes": 16357860,
       "compressed_sha256": "4423d7b6db97e73909408dc96764509ad7cad5ec9b3c531f779f0a87887fcb1f",
       "entrypoint": "assets/props/index.html",
-      "wrapper_sha256": "cbdabe48ebf8773aaf2388e08667fbeba864b11298989c5741b65b56b48b668e"
+      "wrapper_sha256": "4b0a60734f2480c1c4804e80138bb852a87c22012410d2946ae1ce9bc15c845e"
     }
   },
   {
@@ -63,7 +63,7 @@
       "compressed_bytes": 12679761,
       "compressed_sha256": "3757462f55c94b32d024d82e9a11646fe7824d8b4c554fd54f91bc7c285ee4b5",
       "entrypoint": "assets/d8/index.html",
-      "wrapper_sha256": "bf027fb46241564954a5f033d836169c860634021741e252aef79d5ce1cd829c"
+      "wrapper_sha256": "e96ca10e9519d0783c04fd7272ce540dd772aded13e0c2fbfba046c9d3a0a605"
     }
   },
   {
@@ -136,7 +136,7 @@
       "compressed_bytes": 16351093,
       "compressed_sha256": "f9128552675804e27b4244de14e90b287b1d40e67812cfdcbb0770f65eb2a111",
       "entrypoint": "assets/d8/history/multi-angle-previous.html",
-      "wrapper_sha256": "6d8a01f1d7dc4d88a5c0f648970155a14321e845331f4ac6ad2f0ad5999acf82"
+      "wrapper_sha256": "3905acc7adc625c9dee2908a9ab4dd40aa508984537fb49ae47cfba059e989fd"
     }
   },
   {
@@ -827,7 +827,7 @@
       "compressed_bytes": 14097673,
       "compressed_sha256": "0d36b6578f849818b0eb4dc0c2c2ed44f040009c0819148494fe9bb86caba9f3",
       "entrypoint": "episodes/ep07/v3/index.html",
-      "wrapper_sha256": "8ad04e1fa43d07b5dd66f63b97029708ca3c6103d009a27dfbde1dff04014b16"
+      "wrapper_sha256": "9052b06e2f2549d4292453e99034622b13cf34724680a224d2e7e7cd89e1d79f"
     }
   },
   {
@@ -883,6 +883,17 @@
     "storage": {
       "kind": "direct",
       "path": "episodes/ep07/v3/evidence/lower.jpg"
+    }
+  },
+  {
+    "path": "episodes/ep07/v3/evidence/one-click-ep07.png",
+    "bytes": 477271,
+    "sha256": "05a3b9c8a0661e07928a6234577ed041f886426552fc7434718e333481a5e00d",
+    "origin": "actual portal PNG download via screenshot button",
+    "role": "interactive screenshot QA evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v3/evidence/one-click-ep07.png"
     }
   }
 ]
