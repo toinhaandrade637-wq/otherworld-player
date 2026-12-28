@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+episodes/ep07/src/EP07_镜像群岛_V2.html
+*.tmp
+.env
+.env.*
+
+restored/

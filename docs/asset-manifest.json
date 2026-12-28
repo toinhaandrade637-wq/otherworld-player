@@ -1,0 +1,526 @@
+[
+  {
+    "path": "episodes/ep02/index.html",
+    "bytes": 40884034,
+    "sha256": "540be712559180e05ab815d67b66f98814bfbb85d3e08d0de2a24d68fbe4925c",
+    "origin": "已交付 V18 原HTML，2026-12-25",
+    "role": "current delivery / single-file source",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "b483a89cca3033",
+      "parts": [
+        "_packs/b483a89cca3033/part-000.js",
+        "_packs/b483a89cca3033/part-001.js",
+        "_packs/b483a89cca3033/part-002.js",
+        "_packs/b483a89cca3033/part-003.js",
+        "_packs/b483a89cca3033/part-004.js",
+        "_packs/b483a89cca3033/part-005.js"
+      ],
+      "compressed_bytes": 29426970,
+      "compressed_sha256": "df1eb943f2bbc1ae2104a76f016d8f84719d6d15cf94afec04eaff7186b6da65",
+      "entrypoint": "episodes/ep02/index.html",
+      "wrapper_sha256": "05d69ee954dc72a15fac28a3ef264ebbf1a8a12a3dcac9263f3ce900ecf4e7f2"
+    }
+  },
+  {
+    "path": "assets/props/index.html",
+    "bytes": 24099891,
+    "sha256": "cb02d7343be4293540e258a08b019fbf7b531dbfdfe173af646416470972fa79",
+    "origin": "A24/A14/A16 已交付道具资产台",
+    "role": "current delivery",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "7c3bfb938075c5",
+      "parts": [
+        "_packs/7c3bfb938075c5/part-000.js",
+        "_packs/7c3bfb938075c5/part-001.js",
+        "_packs/7c3bfb938075c5/part-002.js",
+        "_packs/7c3bfb938075c5/part-003.js"
+      ],
+      "compressed_bytes": 16357860,
+      "compressed_sha256": "4423d7b6db97e73909408dc96764509ad7cad5ec9b3c531f779f0a87887fcb1f",
+      "entrypoint": "assets/props/index.html",
+      "wrapper_sha256": "b861b9a788a62b1472547a5825fc669cadd96212b31b8dd127c7f48e526cedf7"
+    }
+  },
+  {
+    "path": "assets/d8/index.html",
+    "bytes": 19287205,
+    "sha256": "7d84ab22584907609020f95c8516a636a609047c04818e01af2f0d6c44a9dc74",
+    "origin": "珍藏级道具设计台已交付HTML",
+    "role": "current delivery",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "068d70ff9a8275",
+      "parts": [
+        "_packs/068d70ff9a8275/part-000.js",
+        "_packs/068d70ff9a8275/part-001.js",
+        "_packs/068d70ff9a8275/part-002.js"
+      ],
+      "compressed_bytes": 12679761,
+      "compressed_sha256": "3757462f55c94b32d024d82e9a11646fe7824d8b4c554fd54f91bc7c285ee4b5",
+      "entrypoint": "assets/d8/index.html",
+      "wrapper_sha256": "b9ff7a12bbf80d0f9d69b767bd2443426d61ffd3c740fb81e6c8a598fe1ec770"
+    }
+  },
+  {
+    "path": "assets/d8/overview.jpg",
+    "bytes": 742071,
+    "sha256": "e0f2a452f632e83318786101d25ee7f1d233fcdc1f9f43b18eb98154cfb22034",
+    "origin": "已交付九款造型一览",
+    "role": "visual review",
+    "storage": {
+      "kind": "direct",
+      "path": "assets/d8/overview.jpg"
+    }
+  },
+  {
+    "path": "assets/d8/source/original.blend",
+    "bytes": 19547580,
+    "sha256": "cf68e6131c6f71ae75e11136f32eba3a60da2dcb40d0f930b8086602741f43c4",
+    "origin": "已保存原始 Blender 骰模型；不宣称与最终预览完全一致",
+    "role": "source original",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "f28c5dbaeafd5d",
+      "parts": [
+        "_packs/f28c5dbaeafd5d/part-000.js",
+        "_packs/f28c5dbaeafd5d/part-001.js",
+        "_packs/f28c5dbaeafd5d/part-002.js"
+      ],
+      "compressed_bytes": 14487241,
+      "compressed_sha256": "1cd683ef35ba5deab314dc8507a3b6fc6e669a17c9ea7814266057260a5d5970",
+      "entrypoint": "assets/d8/source/index.html"
+    }
+  },
+  {
+    "path": "assets/d8/source/original.glb",
+    "bytes": 16306372,
+    "sha256": "afa11ad372e310b385532b713d7eb22fb7bb4cec3f844d416d1a8315139ef901",
+    "origin": "已保存原始 GLB 骰模型；不宣称与最终预览完全一致",
+    "role": "source original",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "ea3977a73d07f8",
+      "parts": [
+        "_packs/ea3977a73d07f8/part-000.js",
+        "_packs/ea3977a73d07f8/part-001.js",
+        "_packs/ea3977a73d07f8/part-002.js"
+      ],
+      "compressed_bytes": 15426875,
+      "compressed_sha256": "67524684582cc205872d6354fbfbf22b6d2d2c7636ae453b4812b42e0b951dde",
+      "entrypoint": "assets/d8/source/index.html"
+    }
+  },
+  {
+    "path": "assets/d8/history/multi-angle-previous.html",
+    "bytes": 24091535,
+    "sha256": "c39c22c72c869bc35cb65ec9c1aecf9d2f7f0027ff8d887317d0786f6e448409",
+    "origin": "早期全角度组合设计台离线包内原版",
+    "role": "history",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "b542f43f7bf560",
+      "parts": [
+        "_packs/b542f43f7bf560/part-000.js",
+        "_packs/b542f43f7bf560/part-001.js",
+        "_packs/b542f43f7bf560/part-002.js",
+        "_packs/b542f43f7bf560/part-003.js"
+      ],
+      "compressed_bytes": 16351093,
+      "compressed_sha256": "f9128552675804e27b4244de14e90b287b1d40e67812cfdcbb0770f65eb2a111",
+      "entrypoint": "assets/d8/history/multi-angle-previous.html",
+      "wrapper_sha256": "dd7e73aae5d3d763267b91e00c65e1482486249949759376fcd119c2e314b870"
+    }
+  },
+  {
+    "path": "assets/props/notes/review.md",
+    "bytes": 4042,
+    "sha256": "fa4489d70a2eade316816511190261869a608248c45a647037095505252f1647",
+    "origin": "原始道具资产台ZIP解包",
+    "role": "notes",
+    "storage": {
+      "kind": "direct",
+      "path": "assets/props/notes/review.md"
+    }
+  },
+  {
+    "path": "assets/props/notes/asset-state-spec.md",
+    "bytes": 14976,
+    "sha256": "7caccb59ae799e8a3e26c3c6e0d9e96b2f45d9c892a6b9d0d8e3389bed0fdfb5",
+    "origin": "原始道具资产台ZIP解包",
+    "role": "notes",
+    "storage": {
+      "kind": "direct",
+      "path": "assets/props/notes/asset-state-spec.md"
+    }
+  },
+  {
+    "path": "episodes/ep07/index.html",
+    "bytes": 10121856,
+    "sha256": "499e7fdfc27ecd6baf3e9a7d71f9f9413a651e723b0aef847813b92f3075b78f",
+    "origin": "已交付 V2 原HTML，2026-12-28",
+    "role": "current delivery",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/index.html"
+    }
+  },
+  {
+    "path": "episodes/ep07/history/v1.html",
+    "bytes": 884684,
+    "sha256": "501fbc0dfd1524c8b025f9b74aebb69c112e362c8759824efaed328aa5b46b86",
+    "origin": "已交付 V1 原HTML",
+    "role": "history",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/history/v1.html"
+    }
+  },
+  {
+    "path": "episodes/ep07/spec/script-20261226.txt",
+    "bytes": 15557,
+    "sha256": "3f2f86ecaaade80ba3a413d24519348cd631ed5b456041d028b8f017821302df",
+    "origin": "已取得12/26正文；与图册模式独立",
+    "role": "script",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/spec/script-20261226.txt"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/three.min.js",
+    "bytes": 669884,
+    "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/three.min.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/materials.js",
+    "bytes": 15575,
+    "sha256": "e7cb5b60135524b36080ad47e2455651d3bb5e672002fbb7fa6bd42ce88b9c0c",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/materials.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/photo_pbr.js",
+    "bytes": 3484820,
+    "sha256": "2cad07af7f7519f78a773864974173d38be84fca9532620ccc109e1689ba26c7",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/photo_pbr.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/photo_rock.js",
+    "bytes": 4071371,
+    "sha256": "55bb14d0cefeba84991bc58a83de7d12be5aa4bc0cadab519cd24e3795ff7c88",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/photo_rock.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/sky_hdr.js",
+    "bytes": 1569968,
+    "sha256": "5d6b0a53bdbb1cb965cb1df1161b81216e5ddc07c181c188107751cb83575040",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/sky_hdr.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/islands.js",
+    "bytes": 47865,
+    "sha256": "890531435ff83f1ee81f82247b8a5251bf2768a3ec0eb157647f09d4c6668064",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/islands.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/ship.js",
+    "bytes": 45337,
+    "sha256": "182e9da696336519fe166bce2f083b0ae30f003e90e64ff2c439cfcdcdc9d102",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/ship.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/hero.js",
+    "bytes": 24384,
+    "sha256": "c5357fa8de8a76ccfe08d9a099ce666c441d97f21decfc5dbe6684eb0489ca6b",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/hero.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/return.js",
+    "bytes": 21459,
+    "sha256": "b258a1a4a06321e427c77a4dc9752e0cfdf0d39272ddedc3ac9c38be6c874a73",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/return.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/mechanisms.js",
+    "bytes": 17721,
+    "sha256": "d394acad6787611af12fe4ec3931bc937030911411d1f39c6e9258c251598f72",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/mechanisms.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/darkbox.js",
+    "bytes": 14921,
+    "sha256": "2f11cf9469567d2b466e892bde941ceebbebc6d8e60245dd8c2544481a204b7a",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/darkbox.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/state.js",
+    "bytes": 27278,
+    "sha256": "53ad06fdc86f5b848f9672454400c8b942124ddce0c8ed17950b1c8e3e3e43cb",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/state.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/water.js",
+    "bytes": 14438,
+    "sha256": "733d7331cb0b51e63f382fcd584a6f358d80f006d11814a6341937a36999ad49",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/water.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/walk.js",
+    "bytes": 27167,
+    "sha256": "789e16f1188adbec72794ba04be5d52979f61945a51489757b451d58cffd0ddd",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/walk.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/contact.js",
+    "bytes": 7004,
+    "sha256": "0075a9e35197af57daffc8bd0bbef5491d73fc70c5fea6eb9fa1c806dbf3dbdc",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/contact.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/main.js",
+    "bytes": 47090,
+    "sha256": "3388aa2c0ff2ca7f9edc48524967739e85ec2834df1efe31ce86aede4b66123c",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/main.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/shell.html",
+    "bytes": 15554,
+    "sha256": "02dab5885c04bc702a5ce81db99afc40d1c2ece5cfedc8ec63742e413bdc1ebc",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/shell.html"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/pack.py",
+    "bytes": 508,
+    "sha256": "afc9c87df9f3d51184c646b1ed332cf5cc5b4886c923e37fe29d19096fc83f73",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/pack.py"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/strict_state_test.js",
+    "bytes": 4563,
+    "sha256": "fb7192240b6156ae6af08514c0936cca26b2a1bf6da22ebd04b40bb09d15bdec",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/strict_state_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/walk_test.js",
+    "bytes": 4972,
+    "sha256": "6a5dc60745d97945606350fa1d3707ed353254290a63157c5ace7e37efa7ed9f",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/walk_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/walk_project_test.js",
+    "bytes": 2270,
+    "sha256": "91fe8b16fc369e76bb7432ada9d400011f990cf00ed8e3e8be93ef8ccbf491e4",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/walk_project_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/src/walk_terminal_test.js",
+    "bytes": 2862,
+    "sha256": "9730cd1b2fda034c60e4474858f5311151626ec75c78ea3dc9fb99dc321a0c0c",
+    "origin": "V2实际构建源",
+    "role": "source",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/src/walk_terminal_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/spec/v1-review.md",
+    "bytes": 17758,
+    "sha256": "e43728d547a1351144a18ad65bd63b172c2a229380f6397b3f39c0ebc5183bd9",
+    "origin": "V1独立复审与V2制作标准",
+    "role": "review",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/spec/v1-review.md"
+    }
+  },
+  {
+    "path": "episodes/ep07/spec/release_six.jpg",
+    "bytes": 176438,
+    "sha256": "5ea2a94cd2c4c3f4ed62998d6f91fbce4f06897b85922eec781f48797ead6922",
+    "origin": "实际WebGL审查图；先后轮次请见文件名，不是AI生图",
+    "role": "evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/spec/release_six.jpg"
+    }
+  },
+  {
+    "path": "episodes/ep07/spec/final_cabin.png",
+    "bytes": 782387,
+    "sha256": "7a25abc8d3ed7ede35a706a3d5d18a308eeec9b54cadbd5165aac6a939e3af84",
+    "origin": "实际WebGL审查图；先后轮次请见文件名，不是AI生图",
+    "role": "evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/spec/final_cabin.png"
+    }
+  },
+  {
+    "path": "episodes/ep07/spec/finalcheck_keys.png",
+    "bytes": 521760,
+    "sha256": "8c1c93229695f6df319359abfcd867d65b059e95aaca5190c582d972684296c6",
+    "origin": "实际WebGL审查图；先后轮次请见文件名，不是AI生图",
+    "role": "evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/spec/finalcheck_keys.png"
+    }
+  },
+  {
+    "path": "scripts/season-draft-ep00-ep08.txt",
+    "bytes": 125476,
+    "sha256": "87648281b14e3bb28a4a9505bbf28eca16df3df9ebf78135ec923d1b0d8b3165",
+    "origin": "用户提供的第一季EP00–EP08、9期128场未定稿；保留原文，不是全季最终定稿",
+    "role": "season draft original",
+    "storage": {
+      "kind": "direct",
+      "path": "scripts/season-draft-ep00-ep08.txt"
+    }
+  },
+  {
+    "path": "scripts/asset-production-table.md",
+    "bytes": 138154,
+    "sha256": "cb3957fee66df4a6520bb358d0dc7de550b04b0e7689d57dfcd75e338e66b069",
+    "origin": "用户提供的资产制作要求清单，保留原文；相关版本冲突按当集权威资料复核",
+    "role": "asset production table original",
+    "storage": {
+      "kind": "direct",
+      "path": "scripts/asset-production-table.md"
+    }
+  },
+  {
+    "path": "episodes/ep07/spec/AGY_V3-reference.pdf",
+    "bytes": 16638141,
+    "sha256": "59bbc823393092196ea4e377ef84d9104e5f4232e6e566a45c8ca0c73e2d2d15",
+    "role": "user concept reference, not dimensional truth",
+    "origin": "用户提供的12页AGY V3六岛正倒机关先行图册",
+    "storage": {
+      "kind": "gzip-js-parts",
+      "encoding": "gzip/base64",
+      "key": "c90b4e3c6b8cb3",
+      "parts": [
+        "_packs/c90b4e3c6b8cb3/part-000.js",
+        "_packs/c90b4e3c6b8cb3/part-001.js",
+        "_packs/c90b4e3c6b8cb3/part-002.js",
+        "_packs/c90b4e3c6b8cb3/part-003.js"
+      ],
+      "compressed_bytes": 16470923,
+      "compressed_sha256": "f01bb780610e4e0628cd7465c5dc15a345538b7d8a75e14aff90534a5275e4fd",
+      "entrypoint": "episodes/ep07/spec/reference.html"
+    }
+  }
+]

@@ -1,0 +1,183 @@
+(function(){
+window.buildDarkBox=function(ctx={}){
+const T=window.THREE||globalThis.THREE,group=new T.Group();group.name="EP07_DarkBox_ActualDesk";
+const standard=(c,r=.75,m=.55,e={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...e});
+const palette={
+ steel:standard(0x576268,.75,.54), wall:standard(0x303b40,.91,.48), edge:standard(0x829095,.51,.72), dark:standard(0x232a2e,.66,.57), drilled:standard(0x101416,.9,.28), bronze:standard(0x796f5b,.55,.66),
+ wood:standard(0x513d30,.63,.05), rubber:standard(0x151719,.9,.07), cloth:standard(0x323b3f,1,0,{side:T.DoubleSide}),
+ glass:standard(0xaacbd3,.2,.05,{transparent:true,opacity:.125,depthWrite:false,side:T.DoubleSide}), tape:standard(0x251b15,.45,.14), plastic:standard(0x171c1f,.32,.18), screen:standard(0x0a1111,.32,.23), label:standard(0xaaa9a0,.84,.2),
+ lamp:standard(0xdde5df,.65,.02,{emissive:0x9bbaa9,emissiveIntensity:.52}), neon:standard(0x592923,.36,.1,{emissive:0xff4028,emissiveIntensity:0})
+};
+let seed=773001;function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+function surface(c,d,amount=.18,texels=384){
+ if(typeof document==="undefined")return null;
+ const cn=document.createElement("canvas");cn.width=cn.height=texels;const cx=cn.getContext("2d");if(!cx)return null;
+ const im=cx.createImageData(texels,texels),p=im.data;
+ for(let j=0;j<texels;j++)for(let i=0;i<texels;i++){let k=(j*texels+i)*4;let val=(rand()-.50)*amount*255+7*Math.sin(i*.048+j*.032)+4*Math.sin(i*.19-j*.082);
+ for(let n=0;n<3;n++)p[k+n]=Math.max(0,Math.min(255,c[n]+val+(n===2?d:0)));p[k+3]=255}
+ cx.putImageData(im,0,0);
+ for(let i=0;i<1000;i++){let x=rand()*texels,y=rand()*texels,a=rand()*.38+.04;cx.strokeStyle=rand()<.52?"rgba(220,225,224,"+a*.30+")":"rgba(13,20,23,"+a*.45+")";cx.lineWidth=rand()<.87?.48:.85;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(rand()-.5)*42,y+(rand()-.5)*5);cx.stroke();}
+ const tx=new T.CanvasTexture(cn);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;return tx
+}
+if(ctx.textures!==false){
+ const gray=surface([167,172,171],3,.12),black=surface([139,148,149],2,.10),wood=surface([182,152,123],0,.14),cloth=surface([140,160,160],1,.12,256);
+ if(gray){palette.steel.map=gray;palette.wall.map=black;palette.wood.map=wood;palette.cloth.map=cloth;}
+}
+const add=(p,o,x=0,y=0,z=0)=>{o.position.set(x,y,z);p.add(o);return o},g=(p,n,x=0,y=0,z=0)=>{let q=new T.Group();q.name=n;return add(p,q,x,y,z)};
+const mesh=(p,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.castShadow=true;o.receiveShadow=true;return add(p,o,x,y,z)};
+const b=(p,x,y,z,w,h,d,m=palette.steel)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+const c=(p,x,y,z,r,h,m=palette.steel,n=20)=>mesh(p,new T.CylinderGeometry(r,r,h,n),m,x,y,z);
+const tor=(p,x,y,z,r,t,m=palette.edge,n=32)=>mesh(p,new T.TorusGeometry(r,t,8,n),m,x,y,z);
+const ball=(p,x,y,z,r,m=palette.plastic)=>mesh(p,new T.SphereGeometry(r,20,12),m,x,y,z);
+const rod=(p,a,bb,r,m=palette.edge)=>{let A=new T.Vector3(...a),B=new T.Vector3(...bb),D=B.clone().sub(A);const ob=mesh(p,new T.CylinderGeometry(r,r,D.length(),10),m,...A.clone().add(B).multiplyScalar(.5).toArray());ob.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),D.normalize());return ob};
+const bevel=(p,x,y,z,w,h,d,m=palette.steel,r=.007)=>{
+ r=Math.min(r,w*.12,h*.12,d*.12);
+ const s=new T.Shape();let a=w/2-r,bv=h/2-r;
+ s.moveTo(-a,-bv);s.lineTo(a,-bv);s.lineTo(a,bv);s.lineTo(-a,bv);s.closePath();
+ let geo=new T.ExtrudeGeometry(s,{steps:1,depth:d-2*r,bevelEnabled:true,bevelSegments:2,bevelSize:r,bevelThickness:r,curveSegments:1});geo.translate(0,0,-d/2+r);return mesh(p,geo,m,x,y,z)
+};
+const anchor=(p,n,x,y,z)=>{let a=new T.Object3D();a.name=n;return add(p,a,x,y,z)};
+const screw=(p,x,y,z,face="top",r=.010)=>{let s=g(p,"screw",x,y,z);if(face==="front")s.rotation.x=Math.PI/2;else if(face==="side")s.rotation.z=Math.PI/2;c(s,0,0,0,r,.004,palette.edge,8);b(s,0,.0023,0,r*1.5,.001,.0017,palette.drilled);return s};
+const screws=(p,x0,x1,z0,z1,y,r=.010)=>{for(const x of [x0,x1])for(const z of [z0,z1])screw(p,x,y,z,"top",r)};
+const anchors={},parts={};
+const desk=g(group,"continuous_steel_counter",0,.82,0);
+const ds=new T.Shape();ds.moveTo(-1.225,-.36);ds.lineTo(1.225,-.36);ds.lineTo(1.225,.36);ds.lineTo(-1.225,.36);ds.closePath();const dh=new T.Path();dh.moveTo(.181,-.105);dh.lineTo(.181,-.075);dh.lineTo(.299,-.075);dh.lineTo(.299,-.105);dh.closePath();ds.holes.push(dh);const dtop=mesh(desk,new T.ExtrudeGeometry(ds,{depth:.067,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:1}),palette.steel,0,-.071,0);dtop.rotation.x=-Math.PI/2;
+b(desk,0,-.018,.362,2.425,.02,.01,palette.edge);
+for(const x of [-1.115,1.115])for(const z of [-.28,.28]){
+  bevel(desk,x,-.427,z,.075,.79,.075,palette.dark,.004);
+  b(desk,x,-.818,z,.135,.012,.135,palette.steel);
+}
+for(const x of [-1.115,1.115])b(desk,x,-.54,0,.060,.065,.55,palette.dark);
+for(const x of [-.73,.72])b(desk,x,-.11,-.28,.58,.038,.06,palette.dark);
+screws(desk,-1.155,1.155,-.31,.31,.005,.008);
+for(let i=0;i<8;i++){const z=-.26+i*.075; b(desk,-1.18,-.008,z,.035,.001,.012,palette.edge);}
+anchors.floor=anchor(group,"floor",0,0,0);
+anchors.desk=anchor(desk,"desk_center",0,0,0);
+const controls=g(desk,"dual_manual_handles",-.73,0,0);
+const handles=[];
+for(let i=0;i<2;i++){
+ const z=i===0?-.16:.145,h=i===0?.092:.022;
+ const base=g(controls,"independent_handle_"+i,0,h,z);
+ if(i===0){bevel(base,.10,-.05,0,.63,.1,.24,palette.dark,.008);for(const x of [-.15,.35])screw(base,x,.004,-.105,"top",.011);}
+ bevel(base,0,.010,0,.235,.022,.18,palette.steel,.004);
+ screws(base,-.09,.09,-.064,.064,.026,.010);
+ c(base,-.03,.065,0,.052,.085,palette.dark,24);
+ c(base,-.03,.109,0,.057,.012,palette.edge,24);
+ const pivot=g(base,"handle_pivot_"+i,-.03,.099,0);
+ rod(pivot,[.005,0,0],[.22,0,0],.014,palette.edge);
+ c(pivot,.065,0,0,.022,.034,palette.steel,16).rotation.z=-Math.PI/2;
+ const profile=[[0,0],[.015,.018],[.025,.035],[.035,.06],[.035,.133],[.024,.160],[.012,.171],[0,.172]].map(([r,y])=>new T.Vector2(r,y));
+ const knob=mesh(pivot,new T.LatheGeometry(profile,24),palette.wood,.19,0,0);knob.rotation.z=-Math.PI/2;
+ tor(pivot,.197,0,0,.022,.004,palette.bronze).rotation.y=Math.PI/2;
+ anchor(pivot,"grip_"+i,.27,0,0);handles.push(pivot);
+}
+const selector=g(desk,"standalone_selector",.0,0,.105);
+bevel(selector,0,.017,0,.105,.035,.275,palette.steel,.006);
+for(const x of [-.038,.038])for(const z of [-.106,.106])screw(selector,x,.039,z,"top",.007);
+b(selector,0,.038,0,.035,.007,.191,palette.drilled);
+const sel=g(selector,"selector_lever",0,.05,.015);rod(sel,[0,0,0],[0,.242,0],.0117,palette.bronze);
+ball(sel,0,.247,0,.029,palette.plastic);c(sel,0,.019,0,.025,.04,palette.dark,16);
+anchors.selector=anchor(sel,"selector_knob",0,.247,0);
+const slot=g(desk,"central_key_slot",.24,0,.09);
+for(const sx of [-1,1]){bevel(slot,sx*.082,.032,0,.051,.060,.235,palette.dark,.004);bevel(slot,0,.032,sx*.072,.111,.060,.091,palette.dark,.004)}
+const pshape=new T.Shape();pshape.moveTo(-.097,-.105);pshape.lineTo(.097,-.105);pshape.lineTo(.097,.105);pshape.lineTo(-.097,.105);pshape.closePath();
+const hole=new T.Path();hole.moveTo(-.056,-.012);hole.lineTo(-.056,.012);hole.lineTo(.056,.012);hole.lineTo(.056,-.012);hole.closePath();pshape.holes.push(hole);
+const slotFace=mesh(slot,new T.ExtrudeGeometry(pshape,{depth:.006,steps:1,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,curveSegments:1}),palette.steel,0,.064,0);slotFace.rotation.x=-Math.PI/2;
+// physical aperture through the plate and into desktop, black slot walls rather than a fake surface
+screws(slot,-.080,.080,-.083,.083,.074,.0075);
+anchors.keySlot=anchor(slot,"key_slot",0,.08,0);anchors.keyUnder=anchor(slot,"key_under_plate",0,-.16,0);
+const rec=g(desk,"dual_reel_recorder",.818,0,.016);
+bevel(rec,0,.112,0,.666,.224,.40,palette.dark,.014);
+bevel(rec,0,.217,0,.647,.018,.386,palette.steel,.008);
+bevel(rec,0,.113,.207,.643,.204,.016,palette.steel,.005);
+for(const x of [-.302,.302])for(const y of [.038,.187])screw(rec,x,y,.217,"front",.009);
+for(let i=0;i<11;i++) b(rec,-.214,.057+i*.010,.219,.133,.004,.004,palette.drilled);
+const monitor=g(rec,"waveform_monitor",.024,.145,.224);
+bevel(monitor,0,0,0,.268,.094,.012,palette.drilled,.003);
+b(monitor,0,0,.008,.247,.073,.010,palette.screen);
+for(let i=-2;i<=2;i++)b(monitor,0,i*.012,.014,.233,.0007,.001,palette.dark);
+for(let i=-5;i<=5;i++)b(monitor,i*.023,0,.014,.0005,.063,.001,palette.dark);
+let N=144,arr=new Float32Array(N*3),geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(arr,3).setUsage(T.DynamicDrawUsage));const wave=new T.Line(geo,new T.LineBasicMaterial({color:0xe34b33,transparent:true,opacity:.79}));wave.frustumCulled=false;monitor.add(wave);
+const alarm=ball(rec,.252,.167,.228,.013,palette.neon);alarm.scale.z=.65;
+const knobs=[[-.069,.045,.016],[-.011,.045,.014],[.045,.045,.010],[.119,.045,.021],[.238,.088,.018]];
+for(const [x,y,r] of knobs){let o=c(rec,x,y,.232,r,.016,palette.plastic,20);o.rotation.x=Math.PI/2;let w=c(rec,x,y,.247,r*.76,.003,palette.edge,20);w.rotation.x=Math.PI/2;b(rec,x,y+r*.40,.25,.002,r*.60,.001,palette.label);}
+for(let i=0;i<3;i++)b(rec,.208+i*.034,.046,.228,.018,.012,.014,palette.rubber);
+const reels=[];
+for(let i=0;i<2;i++){
+ let x=i===0?-.177:.177,z=-.035,base=g(rec,"reel_"+i,x,.235,z);
+ c(base,0,.008,0,.104,.012,palette.dark,40);c(base,0,.024,0,.076,.028,palette.tape,48);
+ const rot=g(base,"reel_hub_"+i,0,.041,0);let ring=tor(rot,0,0,0,.091,.013,palette.edge,40);ring.rotation.x=Math.PI/2;
+ let hub=c(rot,0,0,0,.033,.025,palette.edge,24);
+ for(let j=0;j<4;j++){const a=j*Math.PI/2+.21*i;let spoke=b(rot,Math.sin(a)*.060,0,Math.cos(a)*.060,.028,.013,.077,palette.steel);spoke.rotation.y=a}
+ c(rot,0,.019,0,.021,.014,palette.bronze,18);reels.push(rot);
+}
+rod(rec,[-.102,.268,-.035],[.102,.268,-.035],.004,palette.tape);
+for(const x of [-.105,.105])c(rec,x,.247,.084,.026,.037,palette.steel,24);
+for(const x of [-.056,.056])c(rec,x,.248,.06,.014,.036,palette.dark,16);
+anchors.recorder=anchor(rec,"recorder_input",0,.19,.235);anchors.waveform=anchor(monitor,"waveform_view",0,0,.017);parts.recorder=rec;
+const wall=g(group,"actual_open_observation_slits",0,0,-.410);
+const frame=g(wall,"rear_wall",0,0,0);
+if(ctx.darkboxBackWall!==false){
+ b(frame,0,.655,0,2.67,1.31,.085,palette.wall);
+ b(frame,0,1.98,0,2.67,.62,.085,palette.wall);
+ for(const x of [-1.273,1.273])b(frame,x,1.49,0,.125,.36,.085,palette.wall);
+ for(const x of [-1.285,1.285]){b(frame,x,1.11,.031,.085,2.22,.044,palette.dark);for(let i=0;i<9;i++)screw(frame,x,.13+i*.244,.063,"front",.008);}
+ for(const y of [.21,.69,1.18,1.76,2.25])for(const x of [-.9,-.45,0,.45,.9])screw(frame,x,y,.048,"front",.008);
+ for(const x of [-1.33,1.33])b(frame,x,1.12,.035,.055,2.25,.38,palette.wall);
+}
+const curtains=[],windowYs=[1.49];
+for(let i=0;i<1;i++){
+ const y=windowYs[i],w=2.408,h=.36;const q=g(wall,"observation_window_"+i,0,y,.052);
+ for(const z of [-.037,.037]){b(q,0,h*.5,z,w+.030,.028,.025,palette.edge);b(q,0,-h*.5,z,w+.030,.028,.025,palette.dark)}
+ for(const x of [-w/2,w/2])b(q,x,0,0,.035,.18,.060,palette.edge);
+ if(ctx.darkboxGlass===true){const pane=b(q,0,0,-.018,w-.03,h-.035,.014,palette.glass);pane.castShadow=false}
+ rod(q,[-w/2-.035,h/2+.046,.045],[w/2+.035,h/2+.046,.045],.026,palette.dark);
+ for(const x of [-w/2-.032,w/2+.032]){const o=c(q,x,h/2+.046,.045,.035,.020,palette.edge,20);o.rotation.z=Math.PI/2;}
+ const curtain=g(q,"roll_down_curtain",0,h/2+.026,.067);
+ const textile=b(curtain,0,-.10,0,w,.20,.018,palette.cloth);
+ b(curtain,0,-.198,.001,w,.022,.032,palette.dark);
+ for(let j=0;j<24;j++)b(curtain,-w/2+j*w/23,-.10,.011,.004,.192,.001,palette.wall);
+ rod(q,[w/2-.022,h/2+.053,.078],[w/2-.022,-.09,.078],.0025,palette.wood);
+ const tassel=c(q,w/2-.022,-.092,.078,.007,.021,palette.bronze);
+ anchors["observationWindow"]=anchor(q,i?"upperWindow":"lowerWindow",0,0,.09);
+ curtains.push(curtain);
+}
+const lightRig=g(group,"pendant_lamp",0,2.09,-.11);
+c(lightRig,0,.11,0,.014,.20,palette.dark,12);
+const shadeProfile=[[.035,.185],[.037,.14],[.068,.102],[.105,.061],[.19,.02],[.196,.0],[.186,-.004]].map(([r,y])=>new T.Vector2(r,y));
+const shade=mesh(lightRig,new T.LatheGeometry(shadeProfile,48),palette.dark,0,0,0);
+const inner=c(lightRig,0,-.006,0,.184,.005,palette.lamp,48);inner.castShadow=false;
+const rim=tor(lightRig,0,-.004,0,.19,.006,palette.edge,48);rim.rotation.x=Math.PI/2;
+if(ctx.darkboxLight!==false){const L=new T.PointLight(0xd1e4ea,1.65,3.4,1.8);add(lightRig,L,0,-.07,.012);L.castShadow=false;parts.lamp=L;}
+anchors.lamp=anchor(lightRig,"lamp",0,-.08,0);
+anchors.camera=anchor(group,"front_view",0,1.42,2.50);
+anchors.aim=anchor(group,"camera_target",0,1.12,0);
+parts.wall=wall;parts.handles=handles;parts.selector=sel;parts.curtains=curtains;parts.reels=reels;parts.wave=wave;
+const clamp=(v)=>Math.max(0,Math.min(1,Number(v)||0));
+function update(state={},t=0){
+ const phase=String(state.phase??"").toLowerCase();
+ const motion=state.handleProgress??state.keyProgress??(/process|submit/.test(phase)?.7:0);
+ const shared=clamp(motion);let cClose=state.curtainProgress;
+ const chosen=state.selectedRoute??state.selected??null;if(cClose==null)cClose=(state.locked||chosen||/select|processing|submit|lock|reject|fail|accepted|sealed|close/.test(phase))?1:0;
+ for(let i=0;i<2;i++){const m=clamp(Array.isArray(motion)?motion[i]:shared);handles[i].rotation.y=-m*.72;}
+ const s=state.selectedRoute??state.selected??state.route??"";sel.rotation.x=(s==="up"||s==="upper"?-.29:s==="down"||s==="lower"?.29:0);
+ const close=.08+1.72*clamp(cClose);for(const q of curtains)q.scale.y=close;
+ const recOn=state.recording===true||state.recordActive===true||/record/.test(phase);
+ const recSlot=Array.isArray(state.recordings)?state.recordings.find(x=>x.station===+(state.recordStation??state.station??1)):null;const recData=recSlot?.original??null;const samples=state.waveform??recData?.waveform??null;const hasSamples=Array.isArray(samples)&&samples.length>0;const recorded=recOn||state.recorded===true||Boolean(recData)||Boolean(ctx.demo);
+ palette.neon.emissiveIntensity=recOn?1.7:0.22;
+ const tm=Number(t)||0;
+ for(let i=0;i<2;i++)reels[i].rotation.y=recOn?tm*(i?-.9:.9):0;
+ for(let i=0;i<N;i++){
+  const x=i/(N-1);let f=hasSamples?x*(samples.length-1):0,j=Math.floor(f);const gate=hasSamples?clamp(Math.abs(samples[j]||0)*(1-f+j)+Math.abs(samples[Math.min(j+1,samples.length-1)]||0)*(f-j)):recOn||ctx.demo?(x>.365&&x<.42?1:x>.58&&x<.63?.83:.22):0;
+  const offset=recOn?tm*2:0;
+  arr[i*3]=(x-.5)*.23;
+  arr[i*3+1]=recorded?gate*(Math.sin(x*325+offset)*.019+Math.sin(x*533-offset*1.12)*.011+Math.sin(x*827+offset*.72)*.006):0;
+  arr[i*3+2]=.018;
+ }
+ geo.attributes.position.needsUpdate=true;
+ wave.visible=recorded;group.updateMatrixWorld(true);
+}
+update({},0);
+return {group,update,anchors,parts,localBounds:{width:2.70,depth:.82,height:2.29},operatorSide:"+Z",windowSide:"-Z"};
+};
+})();

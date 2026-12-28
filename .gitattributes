@@ -1,0 +1,9 @@
+# Retain byte identities across Windows/Linux checkouts. Git may still show textual diffs.
+* -text
+.gitattributes text eol=lf
+*.blend binary
+*.glb binary
+*.jpg binary
+*.png binary
+# Gzip/base64 storage chunks are implementation artifacts; omit their huge textual diffs.
+_packs/** -diff

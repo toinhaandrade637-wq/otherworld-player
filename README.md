@@ -1,1 +1,37 @@
-# otherworld-player
+# 异界玩家 · Otherworld Player
+
+原创生存游戏影视项目的场景、道具、规则与制作工程仓库。以**真实空间、可运行规则和专业影视/游戏美术质量**为制作目标，不把概念图当作精确尺寸蓝图。
+
+## 场景与资产入口
+
+- [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
+- [EP02 重力倒置城市 · 山城水厂 V18](episodes/ep02/index.html)：当前存档，隔音双舱与实际通行专项。
+- [EP07 镜像群岛 V2](episodes/ep07/index.html)：[模块源码](episodes/ep07/src/) · [剧本](episodes/ep07/spec/script-20261226.txt) · [V1 历史](episodes/ep07/history/v1.html)。
+- [公共道具台 A24/A14/A16](assets/props/index.html)：[资产说明](assets/props/notes/asset-state-spec.md) · [审查](assets/props/notes/review.md)。
+- [八卦八面骰](assets/d8/index.html)：[造型一览](assets/d8/overview.jpg) · [原始模型下载](assets/d8/source/index.html)。
+- [资产台账及校验](docs/asset-manifest.json) · [制作标准](docs/production-standard.md) · [历史版本策略](CHANGELOG.md) · [全场景与公共资产台账](docs/scene-registry.md) · [长期维护流程](docs/maintenance.md)。
+
+这些原交付均完整保留。GitHub 插件单次传输有限制，因此较大 HTML/模型以可逆、分卷 gzip 保存，并提供浏览器一键恢复入口。请下载完整仓库 ZIP 或克隆后打开根 index.html；大型页面会自动解包原始 HTML 并提供「下载原始单文件 HTML」按钮，不需要在线服务。EP07 V2 等较小文件直接是原始 HTML。BLEND/GLB 可在 [模型恢复页](assets/d8/source/index.html) 下载。另可运行 python3 tools/restore_assets.py --output restored，将全部逻辑路径恢复成原始字节并逐件验证 SHA-256。docs/SHA256SUMS 记录的是恢复后原始内容，不是浏览器解包壳。仓库不使用大小作为质量指标。
+
+- [全季剧本与资产要求](scripts/README.md)：9期128场未定稿、全季资产表及不同版本参考。
+
+## 继续制作
+
+每一集拥有独立目录，公共道具只保留一个权威资产 ID；规则、米制坐标、角色接触锚点、状态变更与摄影视角分离。先验证剧本与动线，再制作精细模型、独立材质通道、灯光和真实帧；最后进行独立复审。
+
+EP07 源码构建及验证：
+
+    cd episodes/ep07/src
+    python3 pack.py
+    node strict_state_test.js
+    node walk_test.js
+    node walk_project_test.js
+    node walk_terminal_test.js
+
+生成的 HTML 与当前发布版需分别保留并校验，不能将测试通过等同于影视级美术达标。EP02 当前保存的是可直接运行和编辑的完整 HTML，未声称已恢复全部历史中间工程。
+
+通用经验单独维护于 [3d-scene-knowledge-base](https://github.com/toinhaandrade637-wq/3d-scene-knowledge-base)，本仓不重复搬运经验库。
+
+## 许可
+
+原创剧本、角色、美术设计与项目资产的权利保留。公开查看不自动授予改编、商业使用或再发布许可。第三方代码和摄影贴图按其自身许可证使用；Three.js（MIT），Poly Haven 摄影材质/HDRI（CC0，具体来源写于 EP07 源码及页面）。不含账号凭证和无关个人资料。
