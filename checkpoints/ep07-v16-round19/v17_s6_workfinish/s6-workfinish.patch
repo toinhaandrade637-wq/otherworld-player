@@ -1,0 +1,251 @@
+--- a/islands.js
++++ b/islands.js
+@@ -13,7 +13,7 @@
+ // and steel assets. Per island one small generated *world-metre* wet/salt/
+ // rust mask, derived from ACTUAL installed column points and shore edges.
+ // No new geometric decorations, textures of scenery, collider or path.
+-const portFinishes=new Map(),portFootings=[],portMaskUniform={value:null};
++const portFinishes=new Map(),portFootings=[],portRunoff=[],portMaskUniform={value:null};
+ function portFinish(kind,hex,name=''){
+  const key=kind+':'+hex+':'+name;if(portFinishes.has(key))return portFinishes.get(key);
+  const metal=['head','cast'].includes(kind),isWarehouse=kind==='warehouse',isSlab=kind==='slab'||isWarehouse,isStone=kind==='masonry'||kind==='footing'||kind==='saltBlock',isConcrete=isSlab||isStone||kind==='joint',isCoat=kind==='coat'||kind==='wall';
+@@ -39,7 +39,8 @@
+    vec3 pfN=abs(normalize(vPFN));
+    vec2 pfUV=pfN.y>pfN.x&&pfN.y>pfN.z?vPFL.xz:pfN.z>pfN.x?vPFL.xy:vPFL.zy;
+    vec2 pfMaskUV=clamp(vec2((vPFL.x+72.)/144.,(vPFL.z+2.)/94.),vec2(0.),vec2(1.));
+-   vec3 pfMask=texture2D(epPFMask,pfMaskUV).rgb*vPFInst;
++   vec4 pfSample=texture2D(epPFMask,pfMaskUV);
++   vec3 pfMask=pfSample.rgb*vPFInst;
+    float pfPixel=max(length(dFdx(pfUV)),length(dFdy(pfUV)));
+    float pfMicroVis=1.-smoothstep(.015,.075,pfPixel),pfMesoVis=1.-smoothstep(.12,.65,pfPixel);
+    float pfBroad=pfNoise(pfUV*.095+vec2(14.2,7.1)),pfMid=pfNoise(pfUV*1.73+11.),pfGrain=mix(.5,pfNoise(pfUV*22.7+2.),pfMicroVis),pfPore=mix(.5,pfNoise(pfUV*54.1+27.),pfMicroVis);
+@@ -128,7 +129,24 @@
+      pfb=mix(pfb,vec3(.28,.29,.265),pfSalt*.49);
+      diffuseColor.rgb=pfb;
+   `);
+-  sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',colorCode)
++  const s6Civil=s===6&&isSlab?`
++   // Exact inherited surfaces, not new painted paths. The alpha mask is
++   // accumulated from actual mobile cart hub contacts and is deliberately
++   // suppressed on vertical faces. Slight load-polish, not black skid marks.
++   float s6Top=smoothstep(.78,.98,vPFN.y);
++   float s6Tyre=pfSample.a*s6Top;
++   float s6Bay=pfNoise(pfUV*vec2(.30,.19)+vec2(7.2,12.6));
++   // Fine exposed aggregate / windblown stone dust partly erased by traffic.
++   // Low-frequency concrete tone and existing fine grain are differentiated.
++   float s6Mineral=(.94+.20*(s6Bay-.5)+.06*(pfMid-.5));
++   float s6Grain=smoothstep(.55,.86,pfGrain)*pfMicroVis;
++   float s6Dry=1.-pfWet;
++   diffuseColor.rgb*=mix(vec3(1.),vec3(1.10,1.055,.94),s6Top*s6Dry*.62);
++   diffuseColor.rgb*=1.+s6Top*(s6Mineral-1.+.12*s6Grain-.10*s6Tyre);
++   pfR=clamp(pfR+s6Top*(.07*s6Grain-.10*s6Tyre+.025*(s6Bay-.5)),.44,.98);
++   pfHeight+=s6Top*(.00045*s6Grain-.0003*s6Tyre);
++  `:''; 
++  sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',colorCode+s6Civil)
+    .replace('#include <roughnessmap_fragment>','float roughnessFactor=pfR;')
+    .replace('#include <metalnessmap_fragment>','float metalnessFactor=pfM;')
+    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+@@ -136,10 +154,10 @@
+      vec3 pfGrad=sign(pfDet)*(dFdx(pfHeight)*pfA+dFdy(pfHeight)*pfB);
+      normal=normalize(max(abs(pfDet),.000001)*normal-pfGrad);`);
+  };
+- mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind);
++ mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind+(s===6&&isSlab?'_S6RealCivilV17':''));
+  portFinishes.set(key,mat);return mat;
+ }
+-function portPaving(){return portFinish('slab',s===6?0x777d77:0x7c7e78,'EP07 V11 wet worn working concrete');}
++function portPaving(){return portFinish('slab',s===6?0x82837a:0x7c7e78,'EP07 V11 wet worn working concrete');}
+ function portMasonry(){return portFinish('masonry',0x65736d,'EP07 V11 marine masonry and slab edge');}
+ function finishPortMask(){
+  if(!portFinishes.size)return;
+@@ -153,7 +171,7 @@
+    if(Math.abs(tmpUp.y)<.985||tmpS.y<1.8||Math.max(tmpS.x,tmpS.z)>1.55||tmpP.y-tmpS.y*.5>.95||tmpP.z<18)continue;
+    accept(tmpP.x,tmpP.z,Math.max(.42,.35+.55*Math.max(tmpS.x,tmpS.z)));
+  }
+- const NX=512,NZ=320,data=new Uint8Array(NX*NZ*4),wet=new Float32Array(NX*NZ),ox=new Float32Array(NX*NZ),salt=new Float32Array(NX*NZ);
++ const NX=512,NZ=320,data=new Uint8Array(NX*NZ*4),wet=new Float32Array(NX*NZ),ox=new Float32Array(NX*NZ),salt=new Float32Array(NX*NZ),traffic=new Float32Array(NX*NZ);
+  const sx=B?-1:1;
+  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
+    const X=-72+144*(i+.5)/NX,Z=-2+94*(j+.5)/NZ,idx=j*NX+i;
+@@ -171,7 +189,32 @@
+      wet[k]=cl(Math.max(wet[k],.065+.86*rim),0,.94);ox[k]=Math.max(ox[k],rim*.82);salt[k]=Math.max(salt[k],.18*rim*(1-wet[k]));
+    }
+  }
+- for(let k=0;k<NX*NZ;k++){data[4*k]=Math.round(255*wet[k]);data[4*k+1]=Math.round(255*ox[k]);data[4*k+2]=Math.round(255*salt[k]);data[4*k+3]=255;}
++ // Receiving canopy downpipes already discharge onto real small splash pads.
++ // Short diffuse wet fans follow their actual outfall along local -Z; no
++ // new grooves/raised puddles or mystery pipe outlet. The roof covers hall apron.
++ if(s===6){
++  for(let [X,Z] of portRunoff)for(let j=Math.max(0,Math.floor((Z-1.7+2)/94*NZ));j<Math.min(NZ,Math.ceil((Z+.5+2)/94*NZ));j++)for(let i=Math.max(0,Math.floor((X-.9+72)/144*NX));i<Math.min(NX,Math.ceil((X+.9+72)/144*NX));i++){
++   let x=-72+144*(i+.5)/NX,z=-2+94*(j+.5)/NZ,k=j*NX+i,spread=.24+.24*cl(Z-z,0,1.5);
++   let q=(1-smooth(.04,spread,Math.abs(x-X)))*smooth(Z-1.60,Z-.65,z)*(1-smooth(Z+.10,Z+.35,z));
++   wet[k]=Math.max(wet[k],.08+.67*q*(.70+.30*noise2(x*1.2,z*1.7)));
++  }
++  // Derive actual tracks from the cart mechanical pose, including turn arcs.
++  // The 95mm physical wheel is narrower than a world-mask texel: integrate
++  // a soft footprint at .29m texel resolution (not a fictitious bold line).
++  const cart=cargoDemo?.mechanical,phase=cargoDemo?.timeline.find(q=>q.name==='cart_to_warehouse');
++  if(cart&&phase){const N=Math.ceil(phase.len/.08);for(let j=0;j<=N;j++){
++   let {pos,yaw}=cart.poseCart(phase.len*j/N);
++   for(let dx of [-.68,.68])for(let dz of [-.58,.58]){
++    let X=pos[0]+Math.cos(yaw)*dx+Math.sin(yaw)*dz,Z=pos[1]-Math.sin(yaw)*dx+Math.cos(yaw)*dz;
++    for(let iz=Math.max(0,Math.floor((Z-.35+2)/94*NZ));iz<Math.min(NZ,Math.ceil((Z+.35+2)/94*NZ));iz++)for(let ix=Math.max(0,Math.floor((X-.35+72)/144*NX));ix<Math.min(NX,Math.ceil((X+.35+72)/144*NX));ix++){
++     const x=-72+144*(ix+.5)/NX,z=-2+94*(iz+.5)/NZ,k=iz*NX+ix,d=Math.hypot(x-X,z-Z);
++     let v=(1-smooth(.045,.29,d))*(.60+.25*noise2(x*1.6+4,z*2.4));
++     traffic[k]=Math.max(traffic[k],v);
++    }
++   }
++  }}
++ }
++ for(let k=0;k<NX*NZ;k++){data[4*k]=Math.round(255*wet[k]);data[4*k+1]=Math.round(255*ox[k]);data[4*k+2]=Math.round(255*salt[k]);data[4*k+3]=s===6?Math.round(255*traffic[k]):255;}
+  const tex=new T.DataTexture(data,NX,NZ,T.RGBAFormat);tex.colorSpace=T.NoColorSpace;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping;tex.needsUpdate=true;portMaskUniform.value=tex;
+  g.userData.portWeather={actualFootings:foot.length,maskSize:[NX,NZ],bytes:data.byteLength,station:s,face:f};
+ }
+@@ -762,6 +805,17 @@
+  co.lerp(mineral,mask*(.86+.09*steep));co.lerp(weak,mask*(d.seam*.76+.14*d.jointA+.07*d.jointB)*d.continuity);
+  co.lerp(lichen,mask*(1-steep)*smooth(.58,.84,noise2(x*.10+31,z*.11+11))*.30);
+ }
++if(s===6&&z>30&&z<72){
++ const u=(B?-1:1)*x,edge=(noise2(x*.12+5,z*.14+11)-.5)*3.25;
++ // Civil yard is already flattened by the true apron/warehouse support.
++ // Only the remaining low native ground between these paved strips becomes
++ // compacted gravel; no geometry or artificial square planting boundaries.
++ const margin=smooth(7,11,u+edge)*(1-smooth(54,59,u+edge))*smooth(34,42,z)*(1-smooth(59,68,z));
++ const fill=margin*(1-smooth(.0,.58,y))*(1-smooth(.21,.61,slope));
++ const q=noise2(x*.48+11,z*.55+19),dust=noise2(x*.16+71,z*.17);
++ co.lerp(new T.Color(0x827e70),fill*(.68+.24*q));
++ co.lerp(new T.Color(0x66665b),fill*.42*smooth(.35,.79,dust));
++}
+ if(s===6&&z>81&&y>4){
+   const wx=x+(noise2(x*.073+s,z*.065)-.5)*6,wz=z+(noise2(x*.071+21,z*.081)-.5)*5;
+   const fx=macroBed(wx,wz,y,B?117:103,1,B?-.18:.21),cliff=smooth(.35,.95,slope),mask=smooth(4,10,y)*smooth(81,94,z);
+@@ -3774,7 +3828,7 @@
+   const role=kind==='concrete'?(name.includes('slab')?'slab':name.includes('joint')?'joint':'footing'):kind==='wetRock'?'masonry':kind==='rock'?'saltBlock':kind==='steel'?'head':kind==='rust'?'oxide':name.includes('cladding')?'wall':'coat';
+   return portFinish(role,col,name);
+  };
+- const grayQuay=industrial('concrete',0x757b74,'S6 V10 worn dry marine concrete slab'); 
++ const grayQuay=industrial('concrete',0x8a8980,'S6 V10 worn dry marine concrete slab'); 
+  const wetQuay=industrial('wetRock',0x4e625d,'S6 V10 damp marine masonry');
+  const splashQuay=industrial('rock',0x69766d,'S6 V10 salt-stained seawall');
+  const jointQuay=industrial('concrete',0x626e6d,'S6 V9 expansion joint');
+@@ -4190,7 +4244,7 @@
+    rb([u,H(u)-.025,54.79],[u,H(u)-.35,zFront],.075,.075,head);
+    rb([u,H(u)-.35,zFront],[u,base+.17,zFront],.075,.075,head);
+    rb([u,base+.17,zFront],[u,base+.12,zFront-.28],.075,.075,head);
+-   block(u,base+.0175,zFront-.35,.43,.035,.58,footMat);
++   block(u,base+.0175,zFront-.35,.43,.035,.58,footMat);portRunoff.push([sx*u,zFront-.35]);
+   }
+   for(let [mat,arr] of records){let ob=new T.InstancedMesh(G,mat,arr.length);for(let i=0;i<arr.length;i++)ob.setMatrixAt(i,arr[i]);ob.instanceMatrix.needsUpdate=true;ob.computeBoundingBox();ob.computeBoundingSphere();ob.castShadow=ob.receiveShadow=true;ob.name='S6 receiving court actual steel '+mat.name;root.add(ob);}
+   root.userData.ep07V17ReceivingCourt={posts,roofRange:[minU,maxU,54.83,58.91],roofFront:[H(minU),H(maxU)],roofRear:[B0(minU),B0(maxU)],neutralIndustrialOnly:true};
+--- a/cargo-demo.js
++++ b/cargo-demo.js
+@@ -10,6 +10,23 @@
+  const g=new T.Group();g.name='S6 cargo operation · independent from game evidence';parent.add(g);
+  const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),up=v(0,1,0),X=v(1,0,0),Z=v(0,0,1),unitBox=new T.BoxGeometry(1,1,1),unitCylinder=new T.CylinderGeometry(1,1,1,16);
+  const coat=mat.coat,head=mat.head,oxide=mat.oxide,wood=mat.wood,darkwood=mat.darkwood,rubber=mat.rubber||oxide,skipM=mat.skip.clone();skipM.side=T.DoubleSide;
++ // All driven rollers share one cheap 128x64 grayscale axial machining
++ // texture. Circumferential rings vary along v (cylinder longitudinal axis).
++ // A metal BRDF is distinct from oxide frame paint and black tire rubber.
++ const N=128,M=64,rd=new Uint8Array(N*M*4);let rng=94731;
++ const r01=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;};
++ for(let j=0;j<M;j++)for(let i=0;i<N;i++){
++  const a=.85+.075*Math.sin(j*2.1)+.025*Math.sin(j*.74)+.035*(r01()-.5);
++  const v=Math.max(0,Math.min(255,Math.round(a*255))),k=4*(j*N+i);
++  rd[k]=rd[k+1]=rd[k+2]=v;rd[k+3]=255;
++ }
++ const rt=new T.DataTexture(rd,N,M,T.RGBAFormat);rt.colorSpace=T.NoColorSpace;rt.wrapS=T.RepeatWrapping;rt.wrapT=T.ClampToEdgeWrapping;rt.minFilter=T.LinearMipmapLinearFilter;rt.magFilter=T.LinearFilter;rt.generateMipmaps=true;rt.needsUpdate=true;
++ const rollerMat=new T.MeshStandardMaterial({name:'S6 machined steel powered roller',color:0xa6a9a8,roughness:.46,metalness:.87,map:rt,roughnessMap:rt});
++ rollerMat.userData={ep07Texture:'S6ActualMachinedRoller',physicalTile:true};
++ // Existing freight circumferential metal strapping, not broad gloss plastic.
++ // Kept actual original strap envelope; surface is satin zinc steel.
++ const strapMat=new T.MeshStandardMaterial({name:'S6 satin galvanized cargo strapping',color:0x7b8382,roughness:.51,metalness:.78,map:rt,roughnessMap:rt});
++ strapMat.userData={ep07Texture:'S6ActualStrappingSteel',physicalTile:true};
+  const rollerR=.047,deckLowSrc=.34,deckLowDst=.40,deckHigh=7.75,baseW=1.75,baseD=1.35,topW=2.80,topD=2.10,H=1.54,gateDelta=(topD-baseD)/2,gateAngle=Math.atan2(H,gateDelta),palletLen=1.10,palletW=1.54;
+  const groups={};function group(p,name,pos=null){let b=new T.Group();b.name=name;if(pos)b.position.set(...pos);p.add(b);return b;}
+  function mesh(p,geometry,material,name){let q=new T.Mesh(geometry,material);q.name=name;q.castShadow=q.receiveShadow=true;p.add(q);return q;}
+@@ -35,7 +52,7 @@
+  }
+  // Skip floor is a real roller deck. Side plates remain tapered open steel.
+  box(skip,[0,-.105,0],[baseW,.10,baseD],coat,'skip structural floor');
+- const deckRoll=[];for(let i=0;i<9;i++)deckRoll.push(cyl(skip,[0,-rollerR,-.56+i*.14],rollerR,1.62,head,X,'skip powered support roller'));
++ const deckRoll=[];for(let i=0;i<9;i++)deckRoll.push(cyl(skip,[0,-rollerR,-.56+i*.14],rollerR,1.62,rollerMat,X,'skip powered support roller'));
+  for(let side of [-1,1]){
+    const a=[side*baseW/2,-.12,-baseD/2],b=[side*baseW/2,-.12,baseD/2],c=[side*topW/2,H-.055,topD/2],d=[side*topW/2,H-.055,-topD/2];
+    wall(skip,[a,b,c,d],skipM,'skip tapered side steel');
+@@ -51,7 +68,7 @@
+  wall(gatePlane,[[-baseW/2,0,0],[baseW/2,0,0],[topW/2,gateLength,0],[-topW/2,gateLength,0]],skipM,'hinged end plate / loading ramp');
+  for(let i=0;i<4;i++)rod(gate,gatePts[i],gatePts[(i+1)%4],.068,coat,'gate boxed edge',true);
+  const norm=v(0,gateDelta,H).normalize(),gateRoll=[];for(let i=0;i<11;i++){let t=.04+i*.092;
+-   gateRoll.push(cyl(gate,[0,t*H+norm.y*.008,-t*gateDelta+norm.z*.008],rollerR,1.58+Math.min(.2,t*.2),head,X,'gate support roller'));
++   gateRoll.push(cyl(gate,[0,t*H+norm.y*.008,-t*gateDelta+norm.z*.008],rollerR,1.58+Math.min(.2,t*.2),rollerMat,X,'gate support roller'));
+  }
+  for(let side of [-1,1]){
+    cyl(skip,[side*.67,-.055,-baseD/2],.084,.18,head,X,'gate hinge pin');
+@@ -65,7 +82,7 @@
+  // support. No duplicate payload remains at either end.
+  function rollerTable(p,top,mobile){let rollers=[],w=1.70,d=1.62;
+    box(p,[0,top-.115,0],[w,.12,d],coat,mobile?'receiving cart steel frame':'source table steel frame');
+-   for(let i=0;i<11;i++)rollers.push(cyl(p,[0,top-rollerR,-.70+i*.14],rollerR,1.62,head,X,'table driven roller'));
++   for(let i=0;i<11;i++)rollers.push(cyl(p,[0,top-rollerR,-.70+i*.14],rollerR,1.62,rollerMat,X,'table driven roller'));
+    for(let side of [-1,1])box(p,[side*.84,top-.055,0],[.055,.105,d+.06],oxide,'table edge guide');
+    return rollers;
+  }
+@@ -118,38 +135,51 @@
+  const cratePine=new T.MeshStandardMaterial({name:'S6 packing crate actual individual pine boards',color:0xa28962,roughness:.83});
+  cratePine.userData={ep07PBR:'cratePineV16',ep07Texture:'cratePineV16',physicalTile:true};
+  cratePine.onBeforeCompile=sh=>{
+-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCrateP,vCrateS; varying float vCrateSeed;').replace('#include <begin_vertex>',`#include <begin_vertex>
++  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCrateP,vCrateS,vCrateN; varying float vCrateSeed;').replace('#include <begin_vertex>',`#include <begin_vertex>
+   vCrateS=vec3(1.);vCrateSeed=0.;
+   #ifdef USE_INSTANCING
+   vCrateS=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+   vCrateSeed=fract(dot(instanceMatrix[3].xyz,vec3(7.81,3.59,11.17)));
+   #endif
+-  vCrateP=(position+.5)*vCrateS;
++  vCrateP=(position+.5)*vCrateS;vCrateN=normal;
+   `);
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+-  varying vec3 vCrateP,vCrateS;varying float vCrateSeed;
++  varying vec3 vCrateP,vCrateS,vCrateN;varying float vCrateSeed;
+   float cH(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+   float cN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cH(i),cH(i+vec2(1,0)),f.x),mix(cH(i+vec2(0,1)),cH(i+vec2(1,1)),f.x),f.y);}
+   `).replace('#include <map_fragment>',`
+   vec3 p=vCrateP;vec3 sc=vCrateS;
+-  vec2 G=sc.x>sc.z&&sc.x>sc.y?vec2(p.x,p.y+p.z):sc.z>sc.y?vec2(p.z,p.x+p.y):vec2(p.y,p.x+p.z);
++  vec3 n=abs(vCrateN);
++  float ax=sc.x>sc.z&&sc.x>sc.y?0.:sc.z>sc.y?2.:1.;
++  float na=n.x>n.y&&n.x>n.z?0.:n.z>n.y?2.:1.;
++  bool endgrain=abs(na-ax)<.1;
++  vec2 G=ax<.5?vec2(p.x,na>1.5?p.y:p.z):ax>1.5?vec2(p.z,na<.5?p.y:p.x):vec2(p.y,na<.5?p.z:p.x);
++  if(endgrain) G=na<.5?p.yz:na>1.5?p.xy:p.xz;
+   float pix=max(length(dFdx(G)),length(dFdy(G))),vis=1.-smoothstep(.004,.028,pix);
+   float seed=vCrateSeed*17.3;
+   float warp=.004*(cN(vec2(G.x*2.6,G.y*5.)+seed)-.5);
+   float layer=cN(vec2(G.x*2.1,(G.y+warp)*93.)+seed);
+   float fibers=mix(.5,cN(vec2(G.x*11.,G.y*270.)+seed),vis);
+-  float tone=.95+.11*(vCrateSeed-.5)+.17*(layer-.5)*vis+.12*(fibers-.5);
++  float endRings=sin(length(G+vec2(seed*.002,-.017))*350.+3.*layer)*.5+.5;
++  float detail=endgrain?endRings:layer;
++  float tone=1.00+.16*(vCrateSeed-.5)+.23*(detail-.5)*vis+.095*(fibers-.5);
+   diffuseColor.rgb*=tone;
++  float cR=clamp(.78+.13*(detail-.5)*vis+.10*(fibers-.5),.63,.94);
++  float cHgt=.00035*(detail-.5)*vis+.00015*(fibers-.5);
++  `).replace('#include <roughnessmap_fragment>','float roughnessFactor=cR;').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++  vec3 cPos=-vViewPosition,cA=cross(dFdy(cPos),normal),cB=cross(normal,dFdx(cPos));
++  float cDet=dot(dFdx(cPos),cA);
++  normal=normalize(max(abs(cDet),.000001)*normal-sign(cDet)*(dFdx(cHgt)*cA+dFdy(cHgt)*cB));
+   `);
+  };
+- cratePine.customProgramCacheKey=()=> 'S6CratePineV16';
++ cratePine.customProgramCacheKey=()=> 'S6CratePineV17';
+  // Individual nailed board faces and a continuous structural core,
+  // with exact old overall crate width/depth; grain and seams are physical.
+  box(payload,[0,.11+.52*.5,0],[1.252,.52,.872],cratePine,'unique crate inner timber shell');
+  for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(payload,[0,yy,z],[1.28,.105,.014],cratePine,'crate individual horizontal plank face');for(let x of [-.633,.633])box(payload,[x,yy,0],[.014,.105,.872],cratePine,'crate matched end plank');}
+  for(let i=0;i<6;i++)box(payload,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],cratePine,'crate individual plank lid');
+  for(let x of [-.61,.61])for(let z of [-.42,.42])box(payload,[x,.38,z],[.055,.54,.055],darkwood,'crate corner brace');
+- for(let x of [-.40,.40]){box(payload,[x,.663,0],[.055,.028,.91],head,'payload top strap');for(let z of [-.46,.46])box(payload,[x,.38,z],[.055,.54,.025],head,'payload vertical strap');}
++ for(let x of [-.40,.40]){box(payload,[x,.663,0],[.055,.028,.91],strapMat,'payload top strap');for(let z of [-.46,.46])box(payload,[x,.38,z],[.055,.54,.025],strapMat,'payload vertical strap');}
+  // Flush dark steel nail heads on actual plank faces, 6mm radius.
+  for(let h=0;h<5;h++)for(let x of [-.53,.53])for(let z of [-.448,.448])cyl(payload,[x,.11+(h+.5)*.108,z],.006,.003,head,Z,'crate flush nail head');
+  // All crate boards/straps are rigidly attached to the same payload.

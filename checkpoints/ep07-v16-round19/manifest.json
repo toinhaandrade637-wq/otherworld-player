@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "82a0b64cbdcfa0dbdfd5115a4b3fad82aff14a57",
+  "baseRaw": "e5b017a84684a4b846e00c8123cbb47443aa416e6e4f57ad1b904451eff5b566",
+  "finalArtRaw": "55972cf128e5c9beb459afb3359a53ffd28e31517a9d2fe9f4e3ab9e6a8b9a74",
+  "apply": "s6-workfinish.patch -p1; previous checkpoint11 normal.patch, outer.patch, render-side.patch -p0; checkpoint17 bed-photo.patch -p0; change expRock*.52 to expRock*.40 only; pack.py. Source photo texture assets already embedded original authorized.",
+  "notes": "Actual independent 7/7 e0d fixed pose/water AB accepted remove triangle face blend and opposite far noninteractive half-space. Photo grain .52 actual improved but too dense, lower strength .40 requested and actual final gallery underway; do not infer acceptance. S6 workfinish no new meshes, exact physical/cargo state/Nav confirmed isolated. New raw final art not formal key candidates. No private media."
+}
