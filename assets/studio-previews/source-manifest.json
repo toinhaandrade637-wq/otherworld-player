@@ -414,5 +414,14 @@
     "sourceSha256": "56181f951ae5f05e38fb1d6c21799b1bfc015dff2ec95a0a581938f342baacad",
     "imageSha256": "1aa09702e3e81ef7646a3a5c7d85f05359fc1e941785efbe2c14574d8a2f2307",
     "previewSha256": "f6cc675e0a7d942c5658d54331aae54b2e1035b1a0c665c16db7bbfcacd04fd1"
+  },
+  {
+    "scene": "props",
+    "id": "unfold",
+    "version": "原GLB真实外壳展开",
+    "state": "current",
+    "source": "真实门户点击展开后WebGL截图，8面保留原网格，内核暂隐藏；闭合矩阵误差0",
+    "sourceSha256": "c3af3325781260ce0928625eecc485520988abc5b190c7004437375109121e30",
+    "imageSha256": "ec8f7565595376e04843f25b88c31c2c9b2dbaa50b2a6dcd55d2bc1732a168f5"
   }
 ]
