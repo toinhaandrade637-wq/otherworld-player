@@ -1,0 +1,226 @@
+{
+  "build_ms": 1999.4609400000002,
+  "batch_ms": 101.01164599999993,
+  "d0": 1276,
+  "d1": 920,
+  "tri0": 331730,
+  "tri1": 331730,
+  "stats": {
+    "enabled": true,
+    "sourceMeshes": 386,
+    "batches": 30,
+    "savedCalls": 356
+  },
+  "inspect": [
+    {
+      "name": "upper.rooms",
+      "count": 18,
+      "material": "EP07 interior or dark paint innerDark",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 36,
+      "material": "candidate privacy laminate",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 12,
+      "material": "EP07 weathered compression flange",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 18,
+      "material": "EP07 solid wood hardwood",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "EP07 cabin worn tray paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 12,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 36,
+      "material": "EP07 interior or dark paint lowerTrim",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "EP07 interior or dark paint inner",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "EP07 marine bolted window and door frame paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.rooms",
+      "count": 6,
+      "material": "EP07 weathered light grey-blue exterior paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "upper.wheelhouse",
+      "count": 13,
+      "material": "EP07 weathered light grey-blue exterior paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 18,
+      "material": "EP07 interior or dark paint innerDark",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 36,
+      "material": "candidate privacy laminate",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 12,
+      "material": "EP07 weathered compression flange",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 18,
+      "material": "EP07 solid wood hardwood",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "EP07 cabin worn tray paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 12,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 36,
+      "material": "EP07 interior or dark paint lowerTrim",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "EP07 interior or dark paint inner",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "EP07 marine bolted window and door frame paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.rooms",
+      "count": 6,
+      "material": "EP07 weathered light grey-blue exterior paint",
+      "onBeforeCompile": false,
+      "morph": false
+    },
+    {
+      "name": "lower.wheelhouse",
+      "count": 13,
+      "material": "EP07 weathered light grey-blue exterior paint",
+      "onBeforeCompile": false,
+      "morph": false
+    }
+  ]
+}

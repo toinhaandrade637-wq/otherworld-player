@@ -1,0 +1,154 @@
+{
+  "bridge": {
+    "formalDenied": true,
+    "experimental": true,
+    "total": 19.4413480935682,
+    "sourceUUID": "e51ea7ea-ff73-45d8-bed6-416d4de8d992",
+    "markerUUID": "1109f1ce-5295-45ac-905f-7faa034e1a07",
+    "cut": [
+      31,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "sourceParent": "4424c2c2-e2c6-4a8d-a1d0-765f889b5316",
+    "sourceRivetLocal": [
+      -115.31215791986207,
+      -2.45,
+      -401.00999218955235
+    ],
+    "A": [
+      0,
+      -2.45,
+      7.26
+    ],
+    "lastScore": 0
+  },
+  "service": {
+    "active": false,
+    "done": true,
+    "started": 30,
+    "ended": 49.450389,
+    "ticks": 1168,
+    "gateDenials": 0,
+    "contacts": 3868,
+    "misses": 0,
+    "maxStep": 0.041250092694681495,
+    "shore": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "markerUUIDs": [
+      "1109f1ce-5295-45ac-905f-7faa034e1a07",
+      "98735b61-23bb-44f4-bf51-fc6a9ba884d0",
+      "76e6ad7f-ea2c-4ab2-8490-a0afe5f7d8ee",
+      "b4c51b23-ba77-4e61-9ff4-134dc18db8cd"
+    ],
+    "lastDock": 3,
+    "firstActualDock": 0,
+    "lastTime": 1800,
+    "prevDock": 9,
+    "lastDocked": false,
+    "lastSafe": false
+  },
+  "preflight": {
+    "phase": "formal",
+    "prepElapsed": 25.299999999999844,
+    "countdownElapsed": 10,
+    "formalElapsed": 1800,
+    "canScore": true
+  },
+  "score": 0,
+  "failed": true,
+  "identities": 12,
+  "recordingSha": "db6718677906d42b176fd14e2145f388ac98e6f349d3bafdb6a83bf8d52807a5",
+  "stats": {
+    "steps": 27957,
+    "navSteps": 40671,
+    "boardSteps": 14796,
+    "maxNav": 0.02750000000008532,
+    "maxBoard": 0.020473342793698494,
+    "supportMiss": 0,
+    "gateHits": 0,
+    "pairMin": 0.8999999999999204,
+    "probeCount": 44388
+  },
+  "schedule": [
+    {
+      "station": 1,
+      "visit": 1,
+      "dock": 0,
+      "returnEnd": 55.367174,
+      "pairs": 1
+    },
+    {
+      "station": 2,
+      "visit": 1,
+      "dock": 180,
+      "returnEnd": 242.633986,
+      "pairs": 2
+    },
+    {
+      "station": 3,
+      "visit": 1,
+      "dock": 360,
+      "returnEnd": 400.233538,
+      "pairs": 0
+    },
+    {
+      "station": 4,
+      "visit": 1,
+      "dock": 540,
+      "returnEnd": 592.867124,
+      "pairs": 1
+    },
+    {
+      "station": 5,
+      "visit": 1,
+      "dock": 720,
+      "returnEnd": 775.183837,
+      "pairs": 1
+    },
+    {
+      "station": 6,
+      "visit": 1,
+      "dock": 900,
+      "returnEnd": 954.467156,
+      "pairs": 1
+    },
+    {
+      "station": 1,
+      "visit": 2,
+      "dock": 1080,
+      "returnEnd": 1135.367174,
+      "pairs": 1
+    },
+    {
+      "station": 2,
+      "visit": 2,
+      "dock": 1260,
+      "returnEnd": 1322.633986,
+      "pairs": 2
+    },
+    {
+      "station": 3,
+      "visit": 2,
+      "dock": 1440,
+      "returnEnd": 1480.233538,
+      "pairs": 0
+    },
+    {
+      "station": 4,
+      "visit": 2,
+      "dock": 1620,
+      "returnEnd": 1659.616859,
+      "pairs": 0
+    }
+  ]
+}

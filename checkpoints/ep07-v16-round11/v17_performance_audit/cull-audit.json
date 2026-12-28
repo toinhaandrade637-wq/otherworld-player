@@ -1,0 +1,974 @@
+[
+  {
+    "id": 1,
+    "face": "A",
+    "kind": "hero",
+    "baseline": {
+      "draws": 98,
+      "tris": 211838
+    },
+    "test": {
+      "12": {
+        "draws": 488,
+        "tris": 211838
+      },
+      "18": {
+        "draws": 356,
+        "tris": 211838
+      },
+      "24": {
+        "draws": 273,
+        "tris": 211838
+      },
+      "32": {
+        "draws": 219,
+        "tris": 211838
+      }
+    }
+  },
+  {
+    "id": 1,
+    "face": "A",
+    "kind": "dock",
+    "baseline": {
+      "draws": 98,
+      "tris": 211838
+    },
+    "test": {
+      "12": {
+        "draws": 484,
+        "tris": 211570
+      },
+      "18": {
+        "draws": 356,
+        "tris": 211838
+      },
+      "24": {
+        "draws": 273,
+        "tris": 211838
+      },
+      "32": {
+        "draws": 217,
+        "tris": 211746
+      }
+    }
+  },
+  {
+    "id": 1,
+    "face": "A",
+    "kind": "work",
+    "baseline": {
+      "draws": 94,
+      "tris": 210322
+    },
+    "test": {
+      "12": {
+        "draws": 373,
+        "tris": 189348
+      },
+      "18": {
+        "draws": 281,
+        "tris": 196540
+      },
+      "24": {
+        "draws": 224,
+        "tris": 192974
+      },
+      "32": {
+        "draws": 179,
+        "tris": 200658
+      }
+    }
+  },
+  {
+    "id": 1,
+    "face": "B",
+    "kind": "hero",
+    "baseline": {
+      "draws": 99,
+      "tris": 220782
+    },
+    "test": {
+      "12": {
+        "draws": 500,
+        "tris": 220782
+      },
+      "18": {
+        "draws": 352,
+        "tris": 220782
+      },
+      "24": {
+        "draws": 298,
+        "tris": 220782
+      },
+      "32": {
+        "draws": 243,
+        "tris": 220782
+      }
+    }
+  },
+  {
+    "id": 1,
+    "face": "B",
+    "kind": "dock",
+    "baseline": {
+      "draws": 99,
+      "tris": 220782
+    },
+    "test": {
+      "12": {
+        "draws": 491,
+        "tris": 220322
+      },
+      "18": {
+        "draws": 349,
+        "tris": 220610
+      },
+      "24": {
+        "draws": 295,
+        "tris": 220610
+      },
+      "32": {
+        "draws": 242,
+        "tris": 220722
+      }
+    }
+  },
+  {
+    "id": 1,
+    "face": "B",
+    "kind": "work",
+    "baseline": {
+      "draws": 92,
+      "tris": 219114
+    },
+    "test": {
+      "12": {
+        "draws": 370,
+        "tris": 196688
+      },
+      "18": {
+        "draws": 256,
+        "tris": 197700
+      },
+      "24": {
+        "draws": 226,
+        "tris": 200494
+      },
+      "32": {
+        "draws": 185,
+        "tris": 206480
+      }
+    }
+  },
+  {
+    "id": 2,
+    "face": "A",
+    "kind": "hero",
+    "baseline": {
+      "draws": 68,
+      "tris": 236924
+    },
+    "test": {
+      "12": {
+        "draws": 522,
+        "tris": 236924
+      },
+      "18": {
+        "draws": 325,
+        "tris": 236924
+      },
+      "24": {
+        "draws": 258,
+        "tris": 236924
+      },
+      "32": {
+        "draws": 178,
+        "tris": 236924
+      }
+    }
+  },
+  {
+    "id": 2,
+    "face": "A",
+    "kind": "dock",
+    "baseline": {
+      "draws": 68,
+      "tris": 236924
+    },
+    "test": {
+      "12": {
+        "draws": 513,
+        "tris": 236264
+      },
+      "18": {
+        "draws": 323,
+        "tris": 236824
+      },
+      "24": {
+        "draws": 257,
+        "tris": 236844
+      },
+      "32": {
+        "draws": 178,
+        "tris": 236924
+      }
+    }
+  },
+  {
+    "id": 2,
+    "face": "A",
+    "kind": "work",
+    "baseline": {
+      "draws": 68,
+      "tris": 236924
+    },
+    "test": {
+      "12": {
+        "draws": 396,
+        "tris": 175164
+      },
+      "18": {
+        "draws": 251,
+        "tris": 185064
+      },
+      "24": {
+        "draws": 214,
+        "tris": 194964
+      },
+      "32": {
+        "draws": 146,
+        "tris": 185782
+      }
+    }
+  },
+  {
+    "id": 2,
+    "face": "B",
+    "kind": "hero",
+    "baseline": {
+      "draws": 68,
+      "tris": 157088
+    },
+    "test": {
+      "12": {
+        "draws": 412,
+        "tris": 157088
+      },
+      "18": {
+        "draws": 262,
+        "tris": 157088
+      },
+      "24": {
+        "draws": 251,
+        "tris": 157088
+      },
+      "32": {
+        "draws": 164,
+        "tris": 157088
+      }
+    }
+  },
+  {
+    "id": 2,
+    "face": "B",
+    "kind": "dock",
+    "baseline": {
+      "draws": 68,
+      "tris": 157088
+    },
+    "test": {
+      "12": {
+        "draws": 402,
+        "tris": 156416
+      },
+      "18": {
+        "draws": 257,
+        "tris": 156816
+      },
+      "24": {
+        "draws": 248,
+        "tris": 156892
+      },
+      "32": {
+        "draws": 163,
+        "tris": 156872
+      }
+    }
+  },
+  {
+    "id": 2,
+    "face": "B",
+    "kind": "work",
+    "baseline": {
+      "draws": 68,
+      "tris": 157088
+    },
+    "test": {
+      "12": {
+        "draws": 298,
+        "tris": 118670
+      },
+      "18": {
+        "draws": 186,
+        "tris": 120486
+      },
+      "24": {
+        "draws": 191,
+        "tris": 129380
+      },
+      "32": {
+        "draws": 134,
+        "tris": 119754
+      }
+    }
+  },
+  {
+    "id": 3,
+    "face": "A",
+    "kind": "hero",
+    "baseline": {
+      "draws": 109,
+      "tris": 500560
+    },
+    "test": {
+      "12": {
+        "draws": 1005,
+        "tris": 500560
+      },
+      "18": {
+        "draws": 619,
+        "tris": 500560
+      },
+      "24": {
+        "draws": 493,
+        "tris": 500560
+      },
+      "32": {
+        "draws": 368,
+        "tris": 500560
+      }
+    }
+  },
+  {
+    "id": 3,
+    "face": "A",
+    "kind": "dock",
+    "baseline": {
+      "draws": 109,
+      "tris": 500560
+    },
+    "test": {
+      "12": {
+        "draws": 988,
+        "tris": 499124
+      },
+      "18": {
+        "draws": 611,
+        "tris": 499928
+      },
+      "24": {
+        "draws": 485,
+        "tris": 500016
+      },
+      "32": {
+        "draws": 363,
+        "tris": 500132
+      }
+    }
+  },
+  {
+    "id": 3,
+    "face": "A",
+    "kind": "work",
+    "baseline": {
+      "draws": 91,
+      "tris": 497194
+    },
+    "test": {
+      "12": {
+        "draws": 588,
+        "tris": 275612
+      },
+      "18": {
+        "draws": 389,
+        "tris": 280452
+      },
+      "24": {
+        "draws": 314,
+        "tris": 290616
+      },
+      "32": {
+        "draws": 244,
+        "tris": 300442
+      }
+    }
+  },
+  {
+    "id": 3,
+    "face": "B",
+    "kind": "hero",
+    "baseline": {
+      "draws": 108,
+      "tris": 471234
+    },
+    "test": {
+      "12": {
+        "draws": 989,
+        "tris": 471234
+      },
+      "18": {
+        "draws": 625,
+        "tris": 471234
+      },
+      "24": {
+        "draws": 483,
+        "tris": 471234
+      },
+      "32": {
+        "draws": 370,
+        "tris": 471234
+      }
+    }
+  },
+  {
+    "id": 3,
+    "face": "B",
+    "kind": "dock",
+    "baseline": {
+      "draws": 108,
+      "tris": 471234
+    },
+    "test": {
+      "12": {
+        "draws": 969,
+        "tris": 469430
+      },
+      "18": {
+        "draws": 612,
+        "tris": 469602
+      },
+      "24": {
+        "draws": 475,
+        "tris": 469754
+      },
+      "32": {
+        "draws": 365,
+        "tris": 470114
+      }
+    }
+  },
+  {
+    "id": 3,
+    "face": "B",
+    "kind": "work",
+    "baseline": {
+      "draws": 86,
+      "tris": 463825
+    },
+    "test": {
+      "12": {
+        "draws": 558,
+        "tris": 280387
+      },
+      "18": {
+        "draws": 359,
+        "tris": 292031
+      },
+      "24": {
+        "draws": 295,
+        "tris": 309935
+      },
+      "32": {
+        "draws": 236,
+        "tris": 322537
+      }
+    }
+  },
+  {
+    "id": 4,
+    "face": "A",
+    "kind": "hero",
+    "baseline": {
+      "draws": 110,
+      "tris": 190950
+    },
+    "test": {
+      "12": {
+        "draws": 773,
+        "tris": 190950
+      },
+      "18": {
+        "draws": 569,
+        "tris": 190950
+      },
+      "24": {
+        "draws": 436,
+        "tris": 190950
+      },
+      "32": {
+        "draws": 340,
+        "tris": 190950
+      }
+    }
+  },
+  {
+    "id": 4,
+    "face": "A",
+    "kind": "dock",
+    "baseline": {
+      "draws": 110,
+      "tris": 190950
+    },
+    "test": {
+      "12": {
+        "draws": 747,
+        "tris": 188570
+      },
+      "18": {
+        "draws": 554,
+        "tris": 189136
+      },
+      "24": {
+        "draws": 424,
+        "tris": 188842
+      },
+      "32": {
+        "draws": 336,
+        "tris": 190682
+      }
+    }
+  },
+  {
+    "id": 4,
+    "face": "A",
+    "kind": "work",
+    "baseline": {
+      "draws": 107,
+      "tris": 190174
+    },
+    "test": {
+      "12": {
+        "draws": 491,
+        "tris": 148598
+      },
+      "18": {
+        "draws": 383,
+        "tris": 149934
+      },
+      "24": {
+        "draws": 295,
+        "tris": 152002
+      },
+      "32": {
+        "draws": 253,
+        "tris": 154058
+      }
+    }
+  },
+  {
+    "id": 4,
+    "face": "B",
+    "kind": "hero",
+    "baseline": {
+      "draws": 125,
+      "tris": 195176
+    },
+    "test": {
+      "12": {
+        "draws": 789,
+        "tris": 195176
+      },
+      "18": {
+        "draws": 567,
+        "tris": 195176
+      },
+      "24": {
+        "draws": 444,
+        "tris": 195176
+      },
+      "32": {
+        "draws": 371,
+        "tris": 195176
+      }
+    }
+  },
+  {
+    "id": 4,
+    "face": "B",
+    "kind": "dock",
+    "baseline": {
+      "draws": 125,
+      "tris": 195176
+    },
+    "test": {
+      "12": {
+        "draws": 773,
+        "tris": 193416
+      },
+      "18": {
+        "draws": 559,
+        "tris": 194164
+      },
+      "24": {
+        "draws": 439,
+        "tris": 194768
+      },
+      "32": {
+        "draws": 370,
+        "tris": 195080
+      }
+    }
+  },
+  {
+    "id": 4,
+    "face": "B",
+    "kind": "work",
+    "baseline": {
+      "draws": 121,
+      "tris": 193816
+    },
+    "test": {
+      "12": {
+        "draws": 470,
+        "tris": 150626
+      },
+      "18": {
+        "draws": 361,
+        "tris": 156162
+      },
+      "24": {
+        "draws": 298,
+        "tris": 157046
+      },
+      "32": {
+        "draws": 267,
+        "tris": 163292
+      }
+    }
+  },
+  {
+    "id": 5,
+    "face": "A",
+    "kind": "hero",
+    "baseline": {
+      "draws": 72,
+      "tris": 171408
+    },
+    "test": {
+      "12": {
+        "draws": 446,
+        "tris": 171408
+      },
+      "18": {
+        "draws": 316,
+        "tris": 171408
+      },
+      "24": {
+        "draws": 300,
+        "tris": 171408
+      },
+      "32": {
+        "draws": 210,
+        "tris": 171408
+      }
+    }
+  },
+  {
+    "id": 5,
+    "face": "A",
+    "kind": "dock",
+    "baseline": {
+      "draws": 72,
+      "tris": 171408
+    },
+    "test": {
+      "12": {
+        "draws": 445,
+        "tris": 171348
+      },
+      "18": {
+        "draws": 316,
+        "tris": 171408
+      },
+      "24": {
+        "draws": 299,
+        "tris": 171348
+      },
+      "32": {
+        "draws": 210,
+        "tris": 171408
+      }
+    }
+  },
+  {
+    "id": 5,
+    "face": "A",
+    "kind": "work",
+    "baseline": {
+      "draws": 67,
+      "tris": 171088
+    },
+    "test": {
+      "12": {
+        "draws": 195,
+        "tris": 119884
+      },
+      "18": {
+        "draws": 171,
+        "tris": 123050
+      },
+      "24": {
+        "draws": 157,
+        "tris": 124486
+      },
+      "32": {
+        "draws": 123,
+        "tris": 129894
+      }
+    }
+  },
+  {
+    "id": 5,
+    "face": "B",
+    "kind": "hero",
+    "baseline": {
+      "draws": 72,
+      "tris": 183058
+    },
+    "test": {
+      "12": {
+        "draws": 469,
+        "tris": 183058
+      },
+      "18": {
+        "draws": 314,
+        "tris": 183058
+      },
+      "24": {
+        "draws": 310,
+        "tris": 183058
+      },
+      "32": {
+        "draws": 215,
+        "tris": 183058
+      }
+    }
+  },
+  {
+    "id": 5,
+    "face": "B",
+    "kind": "dock",
+    "baseline": {
+      "draws": 72,
+      "tris": 183058
+    },
+    "test": {
+      "12": {
+        "draws": 467,
+        "tris": 182878
+      },
+      "18": {
+        "draws": 314,
+        "tris": 183058
+      },
+      "24": {
+        "draws": 308,
+        "tris": 182878
+      },
+      "32": {
+        "draws": 215,
+        "tris": 183058
+      }
+    }
+  },
+  {
+    "id": 5,
+    "face": "B",
+    "kind": "work",
+    "baseline": {
+      "draws": 69,
+      "tris": 182758
+    },
+    "test": {
+      "12": {
+        "draws": 245,
+        "tris": 132678
+      },
+      "18": {
+        "draws": 171,
+        "tris": 133504
+      },
+      "24": {
+        "draws": 187,
+        "tris": 141024
+      },
+      "32": {
+        "draws": 136,
+        "tris": 144862
+      }
+    }
+  },
+  {
+    "id": 6,
+    "face": "A",
+    "kind": "hero",
+    "baseline": {
+      "draws": 65,
+      "tris": 97604
+    },
+    "test": {
+      "12": {
+        "draws": 353,
+        "tris": 97604
+      },
+      "18": {
+        "draws": 263,
+        "tris": 97604
+      },
+      "24": {
+        "draws": 203,
+        "tris": 97604
+      },
+      "32": {
+        "draws": 165,
+        "tris": 97604
+      }
+    }
+  },
+  {
+    "id": 6,
+    "face": "A",
+    "kind": "dock",
+    "baseline": {
+      "draws": 65,
+      "tris": 97604
+    },
+    "test": {
+      "12": {
+        "draws": 333,
+        "tris": 95836
+      },
+      "18": {
+        "draws": 250,
+        "tris": 96036
+      },
+      "24": {
+        "draws": 198,
+        "tris": 96876
+      },
+      "32": {
+        "draws": 165,
+        "tris": 97604
+      }
+    }
+  },
+  {
+    "id": 6,
+    "face": "A",
+    "kind": "work",
+    "baseline": {
+      "draws": 43,
+      "tris": 93852
+    },
+    "test": {
+      "12": {
+        "draws": 102,
+        "tris": 68344
+      },
+      "18": {
+        "draws": 90,
+        "tris": 70884
+      },
+      "24": {
+        "draws": 80,
+        "tris": 71584
+      },
+      "32": {
+        "draws": 62,
+        "tris": 75240
+      }
+    }
+  },
+  {
+    "id": 6,
+    "face": "B",
+    "kind": "hero",
+    "baseline": {
+      "draws": 65,
+      "tris": 96072
+    },
+    "test": {
+      "12": {
+        "draws": 343,
+        "tris": 96072
+      },
+      "18": {
+        "draws": 257,
+        "tris": 96072
+      },
+      "24": {
+        "draws": 200,
+        "tris": 96072
+      },
+      "32": {
+        "draws": 164,
+        "tris": 96072
+      }
+    }
+  },
+  {
+    "id": 6,
+    "face": "B",
+    "kind": "dock",
+    "baseline": {
+      "draws": 65,
+      "tris": 96072
+    },
+    "test": {
+      "12": {
+        "draws": 329,
+        "tris": 94804
+      },
+      "18": {
+        "draws": 250,
+        "tris": 94936
+      },
+      "24": {
+        "draws": 196,
+        "tris": 95092
+      },
+      "32": {
+        "draws": 164,
+        "tris": 96072
+      }
+    }
+  },
+  {
+    "id": 6,
+    "face": "B",
+    "kind": "work",
+    "baseline": {
+      "draws": 38,
+      "tris": 78016
+    },
+    "test": {
+      "12": {
+        "draws": 94,
+        "tris": 51848
+      },
+      "18": {
+        "draws": 81,
+        "tris": 54516
+      },
+      "24": {
+        "draws": 70,
+        "tris": 54560
+      },
+      "32": {
+        "draws": 59,
+        "tris": 59336
+      }
+    }
+  }
+]

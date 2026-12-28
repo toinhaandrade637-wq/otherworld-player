@@ -1,0 +1,61 @@
+--- a/far-static.js
++++ b/far-static.js
+@@ -1,12 +1,20 @@
+ /* Exact far-view material-preserving static merge. Source meshes/anchors/collision
+  * remain authoritative. No other gravity-face culling, texture simplification or
+  * geometry decimation. Only known nonmoving room parts, no telephone duplication. */
+-(function(G){'use strict';G.installEP07FarStatic=function(T,shipObj){
++(function(G){'use strict';G.installEP07FarStatic=function(T,shipObj,opt={}){
+  const root=shipObj.group,records=[],srcNodes=new Set(),tmp=new T.Vector3(),mat=new T.Matrix4(),nmat=new T.Matrix3();
+  function buildScope(scope,meshes){
+   if(!scope)return;scope.updateWorldMatrix(true,true);const inv=scope.matrixWorld.clone().invert(),by=new Map();
+   for(const o of meshes){
+    const g=o.geometry,m=o.material;if(!o.isMesh||o.isInstancedMesh||!o.visible||Array.isArray(m)||m?.transparent||m?.isShaderMaterial||!g?.attributes?.position||!g.attributes.normal||g.morphAttributes.position?.length||g.drawRange.start!==0||g.drawRange.count<(g.index?.count||g.attributes.position.count) )continue;
++   // The temporary boot merge is strictly smaller than the established
++   // resident far view merge. Never change object-local/custom shader
++   // coordinate semantics, instance identity, skin/morph, or depth hooks.
++   if(opt.bootOnly&&(!m.isMeshStandardMaterial||m.onBeforeCompile!==T.Material.prototype.onBeforeCompile||
++      m.displacementMap||m.clippingPlanes?.length||m.wireframe||o.isSkinnedMesh||
++      o.onBeforeShadow!==T.Object3D.prototype.onBeforeShadow||o.onAfterShadow!==T.Object3D.prototype.onAfterShadow||
++      o.onBeforeRender!==T.Object3D.prototype.onBeforeRender||o.onAfterRender!==T.Object3D.prototype.onAfterRender||
++      Object.values(g.morphAttributes).some(a=>a?.length)||Object.values(g.attributes).some(a=>a.isInterleavedBufferAttribute)))continue;
+    const attr=Object.keys(g.attributes).sort().join('|');if(!['normal|position|uv','color|normal|position|uv'].includes(attr))continue;
+    if(o.customDepthMaterial||o.customDistanceMaterial||o.onBeforeRender!==T.Object3D.prototype.onBeforeRender)continue;
+    const world=mat.multiplyMatrices(inv,o.matrixWorld).clone();if(world.determinant()<=0)continue;
+@@ -31,7 +39,7 @@
+   }
+  }
+  const direct=g=>g?.children.filter(o=>o.isMesh)||[];
+- for(const f of [shipObj.upper,shipObj.lower]){
++ try{for(const f of [shipObj.upper,shipObj.lower]){
+   const rooms=[];
+   for(const rg of f.rooms.children){if(!/candidate_\d+$/.test(rg.name))continue;rooms.push(...direct(rg));for(const g of rg.children)if(g.name==='candidate.storage.real')g.traverse(o=>{if(o.isMesh)rooms.push(o)});}
+   // Batches live under matching physical parents, preserving lower mirror parity.
+@@ -42,10 +50,23 @@
+   const pilot=f.layer.children.find(o=>o.name.endsWith('.wheelhouse'));
+   if(pilot){const ms=direct(pilot);for(const g of pilot.children)if(g.name==='pilot.curved.front_pane')ms.push(...direct(g));buildScope(pilot,ms);}
+  }
+- let enabled=false;
+- function canBatch(){for(const r of records)for(const q of r.items)if(q.o.material!==r.b.material||q.o.geometry!==q.g)return false;return true;}
+- function setFar(far){far=!!far&&canBatch();if(far&&!enabled&&records.some(r=>r.items.some(q=>!q.o.visible)))far=false;if(far===enabled)return false;enabled=far;for(const r of records){r.b.visible=far;if(far){r.prior=r.items.map(q=>q.o.visible);for(const q of r.items)q.o.visible=false;}else for(let i=0;i<r.items.length;i++)r.items[i].o.visible=r.prior?.[i]??true;}return true;}
++ }catch(err){for(const r of records){r.b.removeFromParent();r.b.geometry.dispose();}throw err;}
++ let enabled=false,disposed=false;
++ function canBatch(){
++  for(const r of records){
++   if(opt.bootOnly)r.scope.updateWorldMatrix(true,true);
++   const inv=opt.bootOnly?r.scope.matrixWorld.clone().invert():null;
++   for(const q of r.items){
++    if(q.o.material!==r.b.material||q.o.geometry!==q.g)return false;
++    // Relative geometry may have changed on an early direct-page input while
++    // awaiting an older GPU frame. Unknown transform means native frame.
++    if(opt.bootOnly&&(!r.scope.getObjectById(q.o.id)||!mat.multiplyMatrices(inv,q.o.matrixWorld).elements.every((x,i)=>Math.abs(x-q.world.elements[i])<1e-8)))return false;
++   }
++  }return true;}
++
++ function setFar(far){if(disposed)return false;far=!!far&&canBatch();if(far&&!enabled&&records.some(r=>r.items.some(q=>!q.o.visible)))far=false;if(far===enabled)return false;enabled=far;for(const r of records){r.b.visible=far;if(far){r.prior=r.items.map(q=>q.o.visible);for(const q of r.items)q.o.visible=false;}else for(let i=0;i<r.items.length;i++)r.items[i].o.visible=r.prior?.[i]??true;}return true;}
+  const eye=new T.Vector3(),centre=new T.Vector3(...(shipObj.anchors.physicalCenterLocal||[0,0,0]));
+  function update(camera,walk=false){root.updateWorldMatrix(true,false);root.worldToLocal(camera.getWorldPosition(eye));const d=eye.distanceTo(centre);return setFar(!walk&&(enabled?d>32:d>38));}
+- return {update,setFar,records,srcNodes,stats(){return {enabled,sourceMeshes:srcNodes.size,batches:records.length,savedCalls:srcNodes.size-records.length}}};
++ function dispose(){if(disposed)return;setFar(false);disposed=true;for(const r of records){r.b.removeFromParent();r.b.geometry.dispose();}records.length=0;srcNodes.clear();}
++ return {update,setFar,dispose,records,srcNodes,stats(){return {enabled,sourceMeshes:srcNodes.size,batches:records.length,savedCalls:srcNodes.size-records.length}}};
+ };})(typeof window!=='undefined'?window:globalThis);

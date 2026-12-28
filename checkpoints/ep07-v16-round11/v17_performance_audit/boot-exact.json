@@ -1,0 +1,30 @@
+{
+  "before": {
+    "main": {
+      "draws": 1276,
+      "tris": 331730
+    },
+    "shadow": {
+      "draws": 1169,
+      "tris": 329990
+    }
+  },
+  "after": {
+    "main": {
+      "draws": 920,
+      "tris": 331730
+    },
+    "shadow": {
+      "draws": 813,
+      "tris": 329990
+    }
+  },
+  "maxPos": 4.877395329780761e-7,
+  "maxNormal": 3.716359254653637e-8,
+  "verticesCompared": 122832,
+  "sourceMeshes": 386,
+  "batches": 30,
+  "savedCalls": 356,
+  "disposed": 30,
+  "restoredExactCounts": true
+}

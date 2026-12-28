@@ -1,0 +1,11 @@
+--- walk.js	2026-12-28 03:25:29.696631620 -0800
++++ walk.head-contact-candidate.js	2026-12-28 03:32:29.838966589 -0800
+@@ -161,7 +161,7 @@
+  const controller=install({...api,camera:api.camera||api.cam,nav,onInteract(c,a){
+   if(terminal)return notify('沿真实回程门向船尾侧越过边界，不需要交互键。'),false;let stn=get();if(!stn.docked)return notify('需在靠泊班次完成交付。'),false;
+   if(a.id===roles.sender){let q=config(chosen||'up');if(!q)return false;if(nav.inReach(a.id,q.senderGrip)){let holds=nav.hasHold(a.id,q.senderGrip);nav.setHold(a.id,q.senderGrip,!holds);notify(holds?'发件人松柄':'发件人保持握柄，可切换另一角色到实际握柄。');return true;}return notify('请走到实际控制台握柄旁。'),false;}
+-  let layer=a.id===roles.upper?'upper':'lower',grip=stationPrefix()+layer +circuit(side)+'Grip';if(persistent()&&(a.frame!=='station'+stn.station||a.layer!==layer))return notify('尚未实际到达本岛指定桥端；不能以换角色代替下桥。'),false;if(!nav.inReach(a.id,grip))return notify('请走到实际交接窗对应握柄，不可远程握持。'),false;let hold=nav.hasHold(a.id,grip);nav.setHold(a.id,grip,!hold);notify(hold?'收件人松柄':'该角色保持握柄，可切回发件人。');return true;
++  let layer=a.id===roles.upper?'upper':'lower',grip=stationPrefix()+layer +circuit(side)+'Grip';if(persistent()&&((a.frame!=='station'+stn.station&&!api.receiverHeadPermit?.(a,stn.station,grip))||a.layer!==layer))return notify('尚未实际到达本岛指定桥端；不能以换角色代替下桥。'),false;if(!nav.inReach(a.id,grip))return notify('请走到实际交接窗对应握柄，不可远程握持。'),false;let hold=nav.hasHold(a.id,grip);nav.setHold(a.id,grip,!hold);notify(hold?'收件人松柄':'该角色保持握柄，可切回发件人。');return true;
+  }});
+  const origUpdate=controller.update,origEnter=controller.enter,origExit=controller.exit;
+  controller.playerSeat=()=>!controller.active?'inactive':terminal?'terminal':controller.actor?.id===roles.sender?'sender':'receiver';

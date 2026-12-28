@@ -1,0 +1,6 @@
+{
+  "parentCheckpoint": "4482a4171838f49fed7d4fba36cbe544153fe8cd",
+  "baseRaw": "ef6070972b51d252f1f6f20efc7201bfb52b26e6db120365fe3c8df2653a47b1",
+  "releaseMain": "aa58e3493ad5fb5f3012c67514154f3d89a064c3",
+  "notes": "Independent unreleased candidates: normal single-variable test, opposite noninteractive far-side visibility, exact startup strict static merge, real ship head contact/nav/scratch and unified dry no-score. Do not apply together until actual same-source GPU A/B and formal tests. Sources and generated reports only; no private reference media."
+}

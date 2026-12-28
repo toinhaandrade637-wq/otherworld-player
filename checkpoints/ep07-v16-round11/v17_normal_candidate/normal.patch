@@ -1,0 +1,17 @@
+--- islands.js
++++ islands.js
+@@ -872,12 +872,12 @@
+        float macroRockMask=smoothstep(74.0,87.0,vGroundP.z)*smoothstep(10.0,19.0,vGroundP.y);
+        #endif`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        #ifdef USE_MAP
+- vec3 faceN=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));if(dot(faceN,normal)<0.0)faceN=-faceN;normal=normalize(mix(normal,faceN,macroRockMask*.48));
++ /* Keep true continuous mesh normals on polar terrain. Geologic folded forms remain in actual geometry; do not mix rasterized triangle face normals into every high bedrock pixel. */
+        vec3 cQ0=dFdx(-vViewPosition),cQ1=dFdy(-vViewPosition);
+        vec3 cR1=cross(cQ1,normal),cR2=cross(normal,cQ0);
+        float cD=dot(cQ0,cR1);normal=normalize(max(abs(cD),1.e-8)*normal-sign(cD)*(dFdx(coastRelief)*cR1+dFdy(coastRelief)*cR2));
+        #endif`);
+-   };mat.customProgramCacheKey=()=> 'ep07v10-macro-coast-1.39m';cache[gKey]=mat;
++   };mat.customProgramCacheKey=()=> 'ep07v17-continuous-coast-normal';cache[gKey]=mat;
+  }
+ }
+ // V16: geological *material* pass on the closed bedrock only.

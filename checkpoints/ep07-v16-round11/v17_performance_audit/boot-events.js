@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync(__dirname+'/main.js','utf8'),start=s.indexOf('async function presentInitialFrame('),end=s.indexOf('let photoFrameWaiting=',start);
+const src=s.slice(start,end);
+let bootStatus={marks:{}},viewportRevision=0,initialFrameWaiting=false,ready=false,cacheActive=false,submits=0,fences=[];const events=[];
+const renderer={getContext:()=>({isContextLost:()=>false,drawingBufferWidth:1280,drawingBufferHeight:800}),info:{render:{calls:12,triangles:100}},render(){assert(cacheActive);submits++;events.push('render');}};
+const bootFrameWait=()=>new Promise(r=>{assert(!cacheActive);fences.push(r);events.push('await-fence');});
+const requestAnimationFrame=fn=>setImmediate(fn);const markBoot=k=>events.push(k),$=()=>({}),scene={},cam={};
+const cache={update(){cacheActive=true;events.push('batch-on')},stats:()=>({enabled:cacheActive}),setFar(v){cacheActive=v;events.push('batch-off')}};
+const get=eval(src+';presentInitialFrame');
+(async()=>{const p=get(cache);assert.deepStrictEqual(events,['batch-on','render','batch-off','await-fence']);assert(!cacheActive&&!bootStatus.firstPresented);
+ viewportRevision=1;fences.shift()();await new Promise(r=>setTimeout(r,10));assert.equal(submits,2);assert(!cacheActive&&!bootStatus.firstPresented);
+ fences.shift()();await p;assert(bootStatus.firstPresented&&bootStatus.presentedViewportRevision===1);assert(!cacheActive&&!initialFrameWaiting);console.log('PASS real function extracted: temporary batch only sync; source visible while waiting; newer revision submits real new frame; same fence+2RAF criterion');
+})();

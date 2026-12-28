@@ -1,0 +1,20 @@
+--- outer-coast.js
++++ outer-coast.js
+@@ -68,8 +68,16 @@
+    const bottom=[];for(let i=0;i<N;i++){const k=at(L,i);bottom.push(add(P[k*3],sign*.005,P[k*3+2],cliff));}
+    const ctr=add(cx,sign*.005,cz,cliff);for(let i=0;i<N;i++){const j=(i+1)%N;tri(at(L,i),at(L,j),bottom[i]);tri(at(L,j),bottom[j],bottom[i]);tri(ctr,bottom[i],bottom[j]);}
+   }
+-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.name=face?'真实倒面远岸':'真实正面远岸';m.castShadow=false;m.receiveShadow=false;group.add(m);
++  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const m=new T.Mesh(g,mat);m.name=face?'真实倒面远岸':'真实正面远岸';m.castShadow=false;m.receiveShadow=false;m.userData.gravitySign=sign;group.add(m);
+  }
++ // Both closed real mountain meshes remain resident. The opaque Y0 membrane cannot
++ // reveal the opposite coast through depth-buffer quantization. Preserve both at
++ // the cross-water reveal/section; normal direct & reflection passes use the same
++ // physical viewer side, so no opposite seabed silhouette leaks from +/-5mm.
++ group.userData.setViewerSide=(eyeY,reveal=false)=>{
++   const side=eyeY>=0?1:-1;
++   for(const m of group.children)m.visible=reveal||m.userData.gravitySign===side;
++ };
+  return group;
+ };
+ G.EP07VoyageView={
