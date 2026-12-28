@@ -1,0 +1,77 @@
+--- islands.js
++++ islands.js
+@@ -1021,6 +1021,11 @@
+    for(let i=0;i<14;i++){let t=i/14,u=(i+1)/14,corners=[t,u].flatMap(a=>[-1,1].map(b=>[sg*62+dx*a+2.70*nx*b,55+dz*a+2.70*nz*b]));rects.push([Math.min(...corners.map(v=>v[0])),Math.max(...corners.map(v=>v[0])),Math.min(...corners.map(v=>v[1])),Math.max(...corners.map(v=>v[1])),.22*(1-u)-.035]);}
+  }
+  if(s===4){let wx=B?7:-3,X1=B?-27:25,X2=B?30:-26;rects=[[-64,64,29,42,.055],[wx-9.0,wx+9.0,41.7,45.8,.055],[-47,-41,39,48,.055],[42,48,40,50,.055],[62,67.6,34,67,.035],[-65,-62,34,73.5,.035],[62,65,67,73.5,.035],[-65,65,71.1,74.9,.14],[X1-10.8,X1+10.8,67.3,81.7,.12],[X2-9.8,X2+9.8,70.1,83.9,.12]];}
++ // S5: actual built stone wharf/apron and low street footprints. Do
++ // not let pre-existing random clasts penetrate their finished treads.
++ if(s===5){rects=[[-52,52,20,29,-.035],[-50.5,50.5,29.1,38.9,.065],[-5.5,5.5,36,54,.125]];
++  for(let X of [-(B?21:24),B?21:24]){rects.push([X-1.9,X+1.9,38.7,39.2,.065],[X-2.6,X+2.6,43.7,45.4,2.595],[X-11.9,X+11.9,50.1,66.3,5.165]);for(let n=0;n<15;n++){rects.push([X-1.9,X+1.9,39.2+.30*n,39.2+.30*(n+1),.10+(n+1)*(2.63-.10)/15-.035],[X-1.9,X+1.9,45.4+.30*n,45.4+.30*(n+1),2.63+(n+1)*(5.20-2.63)/15-.035]);}}
++ }
+  if(s===6){let sx=B?-1:1,px=sx*50,wx=sx*13;rects=[[-58,58,20,29,-.055],[-55.5,55.5,29.1,41.1,.045],[px-5.15,px+5.15,6.5,33.0,-.022],[wx-1.75,wx+1.75,40.95,50.0,.045],[wx-6,wx+6,50,60,.055],[-2.5,2.5,41.1,44.35,.045]];
+  for(let [a,b,c,d] of [[46,54,41.1,44.5],[40,54,44.5,49],[19,54,49,57],[28.834,32.634,41.1,49],[-18.4,-13.6,41.1,50.5]])rects.push([Math.min(sx*a,sx*b),Math.max(sx*a,sx*b),c,d,.055]);
+  for(let [a,b,c,d,y] of [[4.5,42.3,57,59.3,.095],[22.725,26.175,59.3,71.25,.11],[6,40,71.25,74.4,.15]])rects.push([Math.min(sx*a,sx*b),Math.max(sx*a,sx*b),c,d,y]);}
+@@ -3155,6 +3160,44 @@
+   }py+=h;}
+  }
+ 
++ // Physical shallow irregular course facing bonded to retaining fill.
++ // Continuous solid cheek remains the structural core; individual facing
++ // stones are 6–15 mm proud, not a roof, hollow building or new access tier.
++ function cheekCourseFacing(geo,name){
++  const pos=geo.attributes.position,P=[],U=[],C=[],I=[];
++  const mat=s5stone('battered bed masonry',0x9a9e90,.94);mat.vertexColors=true;
++  function clip(poly,axis,bound,gt){let r=[];for(let k=0;k<poly.length;k++){let a=poly[k],b=poly[(k+1)%poly.length],av=gt?a[axis]>=bound:a[axis]<=bound,bv=gt?b[axis]>=bound:b[axis]<=bound;if(av)r.push(a);if(av!==bv){let f=(bound-a[axis])/(b[axis]-a[axis]);r.push(a.map((v,j)=>v+(b[j]-v)*f));}}return r;}
++  for(let i=0;i<pos.count;i+=3){
++   let p=[0,1,2].map(j=>[pos.getX(i+j),pos.getY(i+j),pos.getZ(i+j)]),v=new T.Vector3(...p[1]).sub(new T.Vector3(...p[0])).cross(new T.Vector3(...p[2]).sub(new T.Vector3(...p[0]))).normalize();
++   // Original front facade already has true ashlar; no duplicate facade.
++   if(Math.abs(v.z)>.92||v.y<-.45)continue;
++   // Top has irregular rough slope armor, side has horizontal actual
++   // masonry courses. Nonuniform height/width break machine-grid appearance.
++   let top=v.y>.40,axisU=Math.abs(v.x)>Math.abs(v.z)?2:0,flat=top&&Math.max(Math.abs(v.x),Math.abs(v.z))<.12,axisV=flat?2:1;if(flat)axisU=0;
++   let h=flat?.75:.42,w=top?1.15:1.04,mn=Math.min(...p.map(a=>a[axisV])),mx=Math.max(...p.map(a=>a[axisV]));
++   const edge=(k,row)=>k*w+.23*w*(row%2)+.20*w*(noise2(k*.87+19,row*.67+31)-.5);
++   const rowEdge=k=>k*h+.10*h*(noise2(k*.69+13,17)-.5);
++   for(let row=Math.floor(mn/h)-1;row<=Math.ceil(mx/h)+1;row++){
++    let lo=rowEdge(row),hi=rowEdge(row+1),base=clip(clip(p,axisV,lo+.012,true),axisV,hi-.012,false);if(base.length<3)continue;
++    let min=Math.min(...base.map(a=>a[axisU])),max=Math.max(...base.map(a=>a[axisU]));
++    for(let col=Math.floor(min/w)-2;col<=Math.ceil(max/w)+2;col++){
++     let poly=clip(clip(base,axisU,edge(col,row)+.012,true),axisU,edge(col+1,row)-.012,false);if(poly.length<3)continue;
++     // Skip only completely buried facing, never remove the supporting core.
++     if(poly.every(p=>{let q=surface(p[0],p[2],false,true);return q&&p[1]<q.y-.055;}))continue;
++     let area=0;for(let j=1;j<poly.length-1;j++)area+=new T.Vector3(...poly[j]).sub(new T.Vector3(...poly[0])).cross(new T.Vector3(...poly[j+1]).sub(new T.Vector3(...poly[0]))).length()*.5;if(area<.00002)continue;
++     let depth=.006+.009*noise2(row*.83+11,col*.77+3),tone=.75+.25*noise2(row*.73+5,col*.51+21);
++     let k=P.length/3;
++     // Actual block skin and short edge faces, supported by the original
++     // continuous core, not a painted joint or loose stone overlay.
++     for(let lift of [depth,0])for(let q of poly){let r=q.map((x,j)=>x+lift*v.getComponent(j));P.push(...r);U.push(q[axisU]/1.78,q[axisV]/1.78);C.push(tone*(top?.98:1),tone,tone*(top?.91:.96));}
++     let n=poly.length;for(let j=1;j<n-1;j++)I.push(k,k+j,k+j+1);
++     for(let j=0;j<n;j++){let t=(j+1)%n;I.push(k+j,k+j+n,k+t,k+t,k+j+n,k+t+n);}
++    }
++   }
++  }
++  let cladding=new T.BufferGeometry();cladding.setAttribute('position',new T.Float32BufferAttribute(P,3));cladding.setAttribute('uv',new T.Float32BufferAttribute(U,2));cladding.setAttribute('color',new T.Float32BufferAttribute(C,3));cladding.setIndex(I);cladding.computeVertexNormals();let o=mesh(cladding,mat,name);o.userData.civilFunction='bonded shallow ashlar facing on existing continuous solid fill; no access level';return o;
++ }
++
+  function civilDeck(x,z,w,d,y,low){
+   // Massive continuous stone wharf founded below its real top; no pile-supported
+   // wooden-looking bridge deck. All top elevations and gameplay interface remain.
+@@ -3263,7 +3306,7 @@
+    function quad(a,b,c,d){if(ss>0){tri3(a,b,c);tri3(a,c,d);}else{tri3(a,c,b);tri3(a,d,c);}}
+    for(let j=1;j<sections.length;j++)for(let e=0;e<4;e++){let k=(e+1)%4;quad(sections[j-1][e],sections[j][e],sections[j][k],sections[j-1][k]);}
+    quad(...sections[0]);quad(...sections[sections.length-1].slice().reverse());
+-   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.computeVertexNormals();mesh(geo,batter,'S5 continuous battered limestone retaining wing');
++   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.computeVertexNormals();mesh(geo,batter,'S5 continuous battered limestone retaining wing');cheekCourseFacing(geo,'S5 bonded battered wing stone masonry');
+   }
+   // V17: four real land-filled retaining cheeks make the original two stairs
+   // read as passages CUT INTO the stone terraces instead of freestanding steps.
+@@ -3292,7 +3335,7 @@
+    // Front and rear are sealed load-bearing fills, not open panels.
+    quad(...sections[0]);quad(...sections.at(-1).slice().reverse());
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.computeVertexNormals();
+-   const wall=mesh(geo,ash,'V17 S5 solid retaining stair cheek '+side+' '+ss);
++   const wall=mesh(geo,joint,'V17 S5 solid retaining stair cheek '+side+' '+ss);cheekCourseFacing(geo,'V17 S5 bonded stair cheek stone courses '+side+' '+ss);
+    wall.userData.civilFunction='existing terrace continuous filled masonry retaining shoulder; no new access tier';
+    // Dressed lower front face (actual 3D relief, original stone family).
+    const front=39.65,lo=Math.min(inner,outer)+.22,hi=Math.max(inner,outer)-.32;

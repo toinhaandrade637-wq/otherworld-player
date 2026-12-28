@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "ff1e78a6ebaa12507557eaea66b72ced0059dd88",
+  "baseRaw": "71776df91976e7e3ab934eed130464dc87cfac247b755e5bd338eea013cd37e0",
+  "refineRaw": "86da7ca9c44562943f7af0a8a93044c413ad36de1fa4ff7398fa4632823fb73f",
+  "apply": "s2-shoulder.patch -p1, s2-paving.patch -p1, s4-finish.patch -p1, s5-masonry integration.patch -p0; pack.py. No stage until actual full same-source render review.",
+  "notes": "S2 physical shoulder, S4 industrial surfaces, S5 actual masonry and false rock removal. CPU 154 registered paths, 142 pass, 59565 steps, 0 new regression. Current actual material clip 71776 gallery initial eight real shots; S3 real black plate visual fixed; S1 wood visually rejected and must correct. Stage tools dynamic raw; no publication. Generated source/evidence only."
+}

@@ -1,0 +1,2 @@
+{"face":"A","anchorsExact":true,"coreMeshes":8,"coreGeometryExact":true,"claddingMeshes":8,"claddingTriangles":57304,"movedInvalidClasts":18,"unchangedInstanceCount":4427,"maxSink":0.18353670835494995,"coverage":{"core":3580,"plate":3336,"mortar":244,"proudMax":0.18090682181603768}}
+{"face":"B","anchorsExact":true,"coreMeshes":8,"coreGeometryExact":true,"claddingMeshes":8,"claddingTriangles":57046,"movedInvalidClasts":24,"unchangedInstanceCount":4761,"maxSink":0.2706301212310791,"coverage":{"core":0,"plate":0,"mortar":0,"proudMax":0}}
