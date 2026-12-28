@@ -5,8 +5,8 @@
     {
       "file": "cargo-demo.js",
       "checkpoint": "cargo-demo.js.patch",
-      "sha256": "f0284073847831f8ecfe314a790c3d693de10167f3080dd7d7136b08c5a1c6d8",
-      "bytes": 6885,
+      "sha256": "4d352f630d7fdcb93af7122a025bf79890a31d9fa3bef40d8183ebc3946dab44",
+      "bytes": 7627,
       "kind": "patch"
     },
     {
@@ -33,22 +33,22 @@
     {
       "file": "islands.js",
       "checkpoint": "islands.js.patch",
-      "sha256": "8cd388d5bbfbacd565835c42fee941456ba37757862a43854e62063a62f07e3d",
-      "bytes": 30918,
+      "sha256": "e439f9bfd276527263436371f9a6483006e5fd64fc7bb62d3723a9df7aed1120",
+      "bytes": 37061,
       "kind": "patch"
     },
     {
       "file": "main.js",
       "checkpoint": "main.js.patch",
-      "sha256": "b26378c5ad23e4a817c50a8b8eda52defadd696cff12cbdfcf3430fae17270bd",
-      "bytes": 60259,
+      "sha256": "42ffa54c14f5f3fd3a699981e967941a3a89ecd775e03b9dda220c972f6a4375",
+      "bytes": 71030,
       "kind": "patch"
     },
     {
       "file": "outer-coast.js",
       "checkpoint": "outer-coast.js.patch",
-      "sha256": "94372f6d1300744fd9331f93a20426c97fc8a1895d6b44abded5ce171e5393c6",
-      "bytes": 1382,
+      "sha256": "81dbc6975af178678e2935b53c8442d70f52ef1d1ead0fd0cc5513d60a52da26",
+      "bytes": 1577,
       "kind": "patch"
     },
     {
@@ -105,6 +105,13 @@
       "checkpoint": "stage2_blocking.js.patch",
       "sha256": "0281f7ef8c12fc8e3f58038e8e7b847a7218ed02f08a9f314112918e21ebcf13",
       "bytes": 768,
+      "kind": "patch"
+    },
+    {
+      "file": "state.js",
+      "checkpoint": "state.js.patch",
+      "sha256": "5b8c57cb29732e9da45f60510183e8db4fceedc983f32c9af7ecf3e310a8fe2b",
+      "bytes": 1593,
       "kind": "patch"
     },
     {

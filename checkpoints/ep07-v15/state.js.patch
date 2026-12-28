@@ -1,0 +1,28 @@
+--- a/state.js
++++ b/state.js
+@@ -406,0 +407,25 @@
++// Formal clock/motion scheduler: advance each bounded interval before any
++// movement/scoring callback; split at the inclusive text endpoint. A stalled
++// frame spends wall-clock time but does not grant hypothetical movement.
++// Caller checks existing holds before time advances and handles UI/geometry.
++EP07Game.stepFormalFrame=function(game,seconds,opts={}){
++ if(game.auto)throw new Error("formal scheduler requires non-auto game");
++ const n=Number(seconds);if(!Number.isFinite(n)||n<0)throw new RangeError("formal delta must be nonnegative");
++ let left=tRound(n),ticks=0,walked=0;const motion=typeof opts.move==="function"&&left<=.25;
++ if(left<=0)return {state:game.currentState(),ticks,walked};
++ if(!motion){opts.beforeTick?.();const state=game.advance(left);return {state,ticks,walked};}
++ while(left>0&&!game.complete&&!game.failed){
++  const old=game.currentState(),remaining=tRound(END-old.elapsed);
++  if(remaining<=0){game.advance(left);break;}
++  const dt=tRound(Math.min(left,1/60,remaining));
++  if(dt<=0)break;
++  opts.beforeTick?.();const next=game.advance(dt);left=tRound(left-dt);
++  // At departure no transfer motion can be applied retroactively. Terminal
++  // endpoint is inclusive: integrate only the interval up to 30:00.
++  const sameDock=old.docked&&next.docked&&old.station===next.station&&old.visit===next.visit;
++  if(!next.complete&&!next.failed&&(sameDock||(old.gateOpen&&next.gateOpen))){
++   opts.move(dt,next,old);ticks++;walked+=dt;
++  }
++ }
++ return {state:game.currentState(),ticks,walked};
++};

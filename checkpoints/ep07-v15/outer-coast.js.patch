@@ -12,9 +12,9 @@
 +     c=bed(x,z,.12,.42,.60,.38,-.28)*(.36+.20*Math.cos(seed));
 +     let mass=Math.max(a*(.90+.08*Math.sin(phase)),b*(.72+.19*Math.cos(phase)),c,.25*bed(x,z,0,0,.94,.88,.3));
 +     let shelf=(smooth(.47,.65,mass)-smooth(.75,.88,mass))*.045;
-+     return H*(mass+shelf)*smooth(1.0,.80,r);
++     return H*(.54+.08*Math.sin(seed))*(mass+shelf)*smooth(1.0,.80,r);
 +   };
 +   const tip=add(cx+ax*.09,sign*Math.max(.025,peakHeight(.09,.08,0)),cz+azr*.08,cap);
 @@ -49 +61 @@
 -     let y=(Math.pow(1-r,.79)*H*(.86+.17*Math.sin(q*3+r*1.2+seed)) + H*.10*layer*seam + Math.sin(q*12+seed+r*3.2)*H*.035*(1-r))*smooth(1.025,.91,r);
-+     let y=peakHeight(px/ax,pz/azr,r)+H*.022*layer*seam*smooth(1,.84,r);
++     const bed=(.6*px/ax+.90*pz/azr+.16*Math.sin(px/ax*3+seed))*3.1+seed,bf=bed-Math.floor(bed),ledge=(smooth(.10,.25,bf)-smooth(.58,.80,bf))*H*.010;let y=peakHeight(px/ax,pz/azr,r)+(ledge+H*.006*layer*seam)*smooth(.04,.26,r)*smooth(1,.84,r);
