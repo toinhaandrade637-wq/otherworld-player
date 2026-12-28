@@ -1,20 +1,42 @@
 --- a/ship.js
 +++ b/ship.js
+@@ -32 +32 @@
+- M.lamp=mat(0xe0dcd0,.55,.01,{emissive:0xf0e4cc,emissiveIntensity:.66});
++ M.lamp=mat(0xcec9b8,.64,.01,{emissive:0xe8dcc5,emissiveIntensity:.42});
 @@ -45 +45 @@
 -  let cfg=kind==='wall'?{u:1.062,v:1.733,n:.85,metal:1}:kind==='wood'?{u:.6,v:.6,n:.32,metal:0}:{u:.384,v:.384,n:.82,metal:1};
 +  let cfg=kind==='wall'?{u:1.062,v:1.733,n:.85,metal:1}:kind==='wood'?{u:.6,v:.6,n:.32,metal:0}:{u:.384,v:.384,n:.52,metal:1};
-@@ -77 +77 @@
+@@ -70,8 +70,10 @@
+- // No two-tone office cream: separate paint/door/ceiling/table substrate, with subtle palette differences.
+- photoMaterial(M.inner,'wall',0x41545a,[1.10,1.10,1.08],true);
+- photoMaterial(M.lowerTrim,'wall',0x3b5056,[.88,.91,.92],true);
+- photoMaterial(M.innerDark,'wall',0x445a60,[.96,1.01,1.02],true);
+- M.cabinDoor=photoMaterial(mat(0x465c61,.63,.03),'wall',0x465c61,[1.04,1.06,1.05],true);M.cabinDoor.name='EP07 cabin weathered door paint';
+- M.cabinCeiling=photoMaterial(mat(0x3c4b4e,.72,.035),'wall',0x3c4b4e,[.73,.79,.80],false);M.cabinCeiling.name='EP07 cabin ceiling steel paint';
+- M.cabinTable=photoMaterial(mat(0x4b585c,.66,.12),'wall',0x4b585c,[1.10,1.07,1.02],false);M.cabinTable.name='EP07 cabin worn tray paint';
 - photoMaterial(M.deck,'deck',0x38474a,[1,1,1],false);M.deck.side=T.DoubleSide;
-+ photoMaterial(M.deck,'deck',0x525b5b,[1.30,1.13,1.045],false);M.deck.side=T.DoubleSide;
-@@ -81,2 +81,2 @@
++ // Ship-specific real coating palette: aged warm neutral upper bulkhead and tray,
++// dark blue-green foot panels, painted doors, and dark pressed-steel tread.
++// Keep the underlying CC0 plate/wood PBR and metric UVs unchanged; no exposure change.
++ photoMaterial(M.inner,'wall',0x676d65,[3.0,1.9,1.45],true);
++ photoMaterial(M.lowerTrim,'wall',0x3e4f4e,[1.18,1.02,.85],true);
++ photoMaterial(M.innerDark,'wall',0x565f59,[2.15,1.5,1.18],true);
++ M.cabinDoor=photoMaterial(mat(0x536360,.63,.03),'wall',0x536360,[1.9,1.55,1.29],true);M.cabinDoor.name='EP07 cabin weathered door paint';
++ M.cabinCeiling=photoMaterial(mat(0x5c675f,.72,.035),'wall',0x5c675f,[2.28,1.62,1.20],false);M.cabinCeiling.name='EP07 cabin ceiling steel paint';
++ M.cabinTable=photoMaterial(mat(0x777261,.66,.12),'wall',0x777261,[3.95,2.1,1.37],false);M.cabinTable.name='EP07 cabin worn tray paint';
++ photoMaterial(M.deck,'deck',0x525651,[1.55,1.15,.91],false);M.deck.side=T.DoubleSide;
+@@ -81,2 +83,2 @@
 - photoMaterial(M.paint,'wall',0x566870,[1.35,1.26,1.22],false);
 - M.paint.name='EP07 weathered slate-blue exterior paint';M.paint.normalScale.set(.48,.48);
 + photoMaterial(M.paint,'wall',0x829398,[2.60,1.72,1.49],false);
 + M.paint.name='EP07 weathered light grey-blue exterior paint';M.paint.normalScale.set(.48,.48);
-@@ -143 +143 @@
+@@ -85 +87 @@
+- photoMaterial(M.hardwood,'wood',0x483b31,[.96,.94,.90],false);
++ photoMaterial(M.hardwood,'wood',0x604a37,[1.55,1.27,.99],false);
+@@ -143 +145 @@
 -    if(w[6]==='rightOptic'){const bottom=lo-.05,top=hi+.05;for(let [yl,yh] of [[bottom,1.25],[1.65,top]])if(yh>yl)box(fw,yh-yl,d+.025,b,(yl+yh)/2,z,f,par);}else if(w[6]!=='optic')box(fw,hi-lo+.10,d+.025,b,(lo+hi)/2,z,f,par);
 +    if(w[6]==='rightOptic'){const bottom=lo-.05,top=hi+.05;for(let [yl,yh] of [[bottom,1.25],[1.76,top]])if(yh>yl)box(fw,yh-yl,d+.025,b,(yl+yh)/2,z,f,par);}else if(w[6]!=='optic')box(fw,hi-lo+.10,d+.025,b,(lo+hi)/2,z,f,par);
-@@ -178,2 +178,12 @@
+@@ -178,2 +180,12 @@
 - const sections=[[-2.45,1],[-2.22,1],[-1.75,.994],[-1.25,.987],[-.78,.982],[-.28,.978],[.02,.981],[.26,.987],[.69,.994],[1.25,1]];
 - function hp(x,y,f=1,side=1){let t=T.MathUtils.clamp((y-L)/(U-L),0,1),fore=Math.pow(Math.max(0,(x-11)/(XR-11)),1.5),aft=Math.pow(Math.max(0,(-x-16)/(18.75-16)),1.5),taper=Math.pow(Math.max(0,(x-12.6)/(XR-12.6)),1.3);return new T.Vector3(x-fore*.94*(1-t)+aft*.35*(1-t),y+(2*t-1)*sheer(x),side*halfW(x)*f*(1-fore*.07*Math.sin(Math.PI*t)-taper*.48*Math.pow(1-t,1.6)));}
 + const originalSections=[[-2.45,1],[-2.22,1],[-1.75,.994],[-1.25,.987],[-.78,.982],[-.28,.978],[.02,.981],[.26,.987],[.69,.994],[1.25,1]];
@@ -29,13 +51,18 @@
 +  return .18*e*easeHull((x+17)/3)*easeHull((15.5-x)/4.5);}
 + 
 + function hp(x,y,f=1,side=1){let t=T.MathUtils.clamp((y-L)/(U-L),0,1),fore=Math.pow(Math.max(0,(x-11)/(XR-11)),1.5),aft=Math.pow(Math.max(0,(-x-16)/(18.75-16)),1.5),taper=Math.pow(Math.max(0,(x-12.6)/(XR-12.6)),1.3);return new T.Vector3(x-fore*.94*(1-t)+aft*.35*(1-t),y+(2*t-1)*sheer(x),side*(halfW(x)*f*(1-fore*.07*Math.sin(Math.PI*t)-taper*.48*Math.pow(1-t,1.6))-hullRecede(x,y)));}
-@@ -198 +208 @@
+@@ -198 +210 @@
 -   let base=yy>.26?[62,79,88]:yy<-.29?[35,52,62]:[28,42,49],mod=.92+.16*macro+.08*plate+.03*(micro-.5);
-+   let base=yy>.26?[68,98,113]:yy<-.29?[40,57,69]:[34,48,51],mod=.92+.16*macro+.08*plate+.03*(micro-.5);
-@@ -250 +260 @@
++   let base=yy>.26?[65,98,119]:yy<-.29?[40,57,69]:[33,46,49],mod=.92+.16*macro+.08*plate+.03*(micro-.5);
+@@ -200 +212,3 @@
+-   let rough=clamp(.62+.19*plate+.16*rust+.10*salt-.09*water,.53,.94),metal=clamp(.025+.11*edge-.02*rust,0,.30),i=(py*w+px)*4;for(let j=0;j<3;j++)c[i+j]=Math.round(clamp(rgb[j],0,255));c[i+3]=255;arm[i]=255;arm[i+1]=Math.round(255*rough);arm[i+2]=Math.round(255*metal);arm[i+3]=255;
++   // Wetting is localized to the actual saline contact band, not the whole hull. Dry paint remains matte.
++    let wetBand=Math.exp(-Math.pow((yy-.035)/.18,2));
++    let rough=clamp(.64+.19*plate+.16*rust+.10*salt-.21*wetBand-.04*water,.42,.94),metal=clamp(.025+.11*edge-.02*rust,0,.30),i=(py*w+px)*4;for(let j=0;j<3;j++)c[i+j]=Math.round(clamp(rgb[j],0,255));c[i+3]=255;arm[i]=255;arm[i+1]=Math.round(255*rough);arm[i+2]=Math.round(255*metal);arm[i+3]=255;
+@@ -250 +264 @@
 - const weldMat=mat(0x516166,.86,.12);weldMat.side=T.DoubleSide;for(let side of [-1,1])for(let x of [-15.8,-12.9,-9.7,-6.5,-3.3,0,3.2,6.4,9.6,12.8,15.2]){let v=[],uv=[],ii=[];for(let j=0;j<=12;j++){let yy=L+(U-L)*j/12;for(let k of [-1,1]){let p=skin(x+k*.006,yy,side,.004);v.push(...p.toArray());uv.push((k+1)/2,j/12);}}for(let j=0;j<12;j++){let i=j*2;ii.push(i,i+1,i+2,i+1,i+3,i+2);}mesh(geo(v,uv,ii),weldMat,null,shell);}
 + const weldYs=Array.from({length:13},(_,j)=>L+(U-L)*j/12).concat(sections.map(s=>s[0]).filter(y=>y>-1.50&&y<.26)).sort((a,b)=>a-b);const weldMat=mat(0x516166,.86,.12);weldMat.side=T.DoubleSide;for(let side of [-1,1])for(let x of [-15.8,-12.9,-9.7,-6.5,-3.3,0,3.2,6.4,9.6,12.8,15.2]){let v=[],uv=[],ii=[];for(let j=0;j<weldYs.length;j++){let yy=weldYs[j];for(let k of [-1,1]){let p=skin(x+k*.006,yy,side,.004);v.push(...p.toArray());uv.push((k+1)/2,(yy-L)/(U-L));}}for(let j=0;j<weldYs.length-1;j++){let i=j*2;ii.push(i,i+1,i+2,i+1,i+3,i+2);}mesh(geo(v,uv,ii),weldMat,null,shell);}
-@@ -263,6 +273,24 @@
+@@ -263,6 +277,24 @@
 - function storage(x,z,side,par){let g=named('candidate.storage.real',par);g.position.set(x,0,z);g.rotation.y=-side*Math.PI/2;
 -   // Cabinet backs onto actual aft transverse wall; its door and handle face useful aisle (+X).
 -   box(.41,.78,.36,0,.41,0,M.lowerTrim,g);box(.36,.71,.028,0,.414,-side*.192,M.innerDark,g);
@@ -66,22 +93,22 @@
 +   fittedSlab(.43,.035,.38,0,.815,0,M.hardwood,g,.018);
 +   let grip=new T.Object3D();grip.name='candidate.storage.grip';grip.position.set(.28,.455,-side*.048);leaf.add(grip);
 +   storageDoors.push({face,index,leaf,side,progress:0});return g;}
-@@ -376 +404 @@
+@@ -376 +408 @@
 -   desk(x-.33,side*2.825,g);bench(x-.33,side*2.075,-side,g);storage(a+.24,side*1.43,side,g);candidatePhones[face].push(phone(b-.074,side*2.42,-1,g));lamp(x,side*2.06,g);
 +   desk(x-.33,side*2.825,g);bench(x-.33,side*2.075,-side,g);storage(a+.24,side*1.43,side,g,face,candidate.length-1);candidatePhones[face].push(phone(b-.074,side*2.42,-1,g));lamp(x,side*2.06,g);
-@@ -397 +425 @@
+@@ -397 +429 @@
 -  const ew=[[-3.87,-1.10,.76,1.18,false,M.steel],[-.73,.73,.95,2.05,true,M.steel,'rightOptic'],[.73,1.07,1.25,1.65,true,M.steel,'optic'],[1.07,2.42,1.12,2.17,false,M.steel]];wallX(ex0,ex1,HZ,exchange,ew,false);openWallX(ex0,ex1,0,H,HZ-.074,.018,ew,exchange,true,true);
 +  const ew=[[-3.87,-1.10,.76,1.18,false,M.steel],[-.73,.73,.95,2.05,true,M.steel,'rightOptic'],[.73,1.07,1.25,1.76,true,M.steel,'optic'],[1.07,2.42,1.12,2.17,false,M.steel]];wallX(ex0,ex1,HZ,exchange,ew,false);openWallX(ex0,ex1,0,H,HZ-.074,.018,ew,exchange,true,true);
-@@ -400 +428 @@
+@@ -400 +432 @@
 -  const optics=named(id+'.directional_side_optic',exchange),outer=[[.70,1.30,4.60],[1.01,1.30,4.60],[1.01,1.59,4.60],[.70,1.59,4.60]],inner=[[.34,1.28,4.39],[.66,1.28,4.39],[.66,1.56,4.39],[.34,1.56,4.39]];
 +  const optics=named(id+'.directional_side_optic',exchange),outer=[[.70,1.30,4.60],[1.01,1.30,4.60],[1.01,1.70,4.60],[.70,1.70,4.60]],inner=[[.34,1.28,4.39],[.66,1.28,4.39],[.66,1.67,4.39],[.34,1.67,4.39]];
-@@ -404 +432 @@
+@@ -404 +436 @@
 -  const sightPane=box(.294,.272,.012,.855,1.445,4.596,M.glass,optics,'directional.actual_optical_pane');sightPane.castShadow=false;
 +  const sightPane=box(.294,.382,.012,.855,1.500,4.596,M.glass,optics,'directional.actual_optical_pane');sightPane.castShadow=false;
-@@ -406 +434 @@
+@@ -406 +438 @@
 -  for(let [x0,x1,y0,y1] of [[.73,1.07,1.25,1.30],[.73,1.07,1.59,1.65],[1.01,1.07,1.30,1.59]])box(x1-x0,y1-y0,.033,(x0+x1)/2,(y0+y1)/2,4.586,M.steel,optics);
 +  for(let [x0,x1,y0,y1] of [[.73,1.07,1.25,1.30],[.73,1.07,1.70,1.76],[1.01,1.07,1.30,1.70]])box(x1-x0,y1-y0,.033,(x0+x1)/2,(y0+y1)/2,4.586,M.steel,optics);
-@@ -512 +540,8 @@
+@@ -512 +544,8 @@
 - const bank=named('terminal.public_six_slots',terminal),bankX=10.33,bankZ=-3.04,bankY=deckHeightAt(bankX,'A')-U;box(.36,.76,1.40,bankX,bankY+.38,bankZ,M.innerDark,bank);box(.36,.09,1.40,bankX,bankY+.975,bankZ,M.steel,bank);box(.035,.19,1.40,bankX-.162,bankY+.855,bankZ,M.dark,bank);
 + const bank=named('terminal.public_six_slots',terminal),bankCenterX=9.30,bankCenterZ=-3.644,bankX=0,bankZ=0,bankY=0;
 + // Turn the public bank along the port-side deck, clear of both real gate leaf sweeps.
@@ -91,14 +118,14 @@
 + // Two structural front lips instead of a solid plate that obscured every real indicator.
 + box(.035,.030,1.40,bankX-.162,bankY+.768,bankZ,M.dark,bank);
 + box(.035,.030,1.40,bankX-.162,bankY+.942,bankZ,M.dark,bank);
-@@ -515 +550 @@
+@@ -515 +554 @@
 - const slots=[];for(let i=0;i<6;i++){let zz=bankZ-.55+i*.22;box(.28,.025,.165,bankX+.025,bankY+.773,zz,M.mattSteel,bank);let m=mat(0x4b5252,.57,.04);box(.025,.06,.115,bankX-.126,bankY+.88,zz,m,bank);slots.push(m);}
 + const slots=[];for(let i=0;i<6;i++){let zz=bankZ-.55+i*.22;box(.28,.025,.165,bankX+.025,bankY+.773,zz,M.mattSteel,bank);let m=mat(0x4b5252,.57,.04);let lens=box(.025,.06,.115,bankX-.178,bankY+.88,zz,m,bank);lens.name='terminal.public_lens_'+i;slots.push(m);}
-@@ -555 +590,2 @@
+@@ -555 +594,2 @@
 - const animation={setAftSeparation,setLightlock,phonePose,candidatePhones,lightDoors,splitSlides,splitPanel,setTerminalState,setPassengerGate(open){open=!!open;for(let {g,side} of passengerGates)g.rotation.y=open?side*Math.PI/2:0;if(anchor.passengerGateOpen!==open)anchor.geometryRevision++;anchor.passengerGateOpen=open;return open;},setReturnGate(open){for(let {s,g} of gateCabin)g.position.x=s*(open?2.1:.66);for(let {s,g} of gateRail)g.position.x=s*(open?2.15:.7);if(anchor.returnGateOpen!==!!open)anchor.geometryRevision++;anchor.returnGateOpen=!!open;return !!open;},setSternGate(open){if(sternOpen!==!!open)anchor.geometryRevision++;sternOpen=!!open;anchor.sternGateOpen=sternOpen;apron.rotation.z=sternOpen?Math.PI/2:0;for(let {s,g} of sternLeaves)g.rotation.y=sternOpen?s*Math.PI*.44:0;return sternOpen;},setCutaway(mode){upper.roof.visible=mode!=='upper'&&mode!=='both';lower.roof.visible=mode!=='lower'&&mode!=='both';},upper,lower};
 + function setCabinetDoor(face,index,p){let d=storageDoors.find(q=>q.face===face&&q.index===index);if(!d)return false;p=T.MathUtils.clamp(+p||0,0,1);d.leaf.rotation.y=d.side*p*1.43;if(d.progress!==p)anchor.geometryRevision++;d.progress=p;return p;}
 + const animation={setCabinetDoor,storageDoors,setAftSeparation,setLightlock,phonePose,candidatePhones,lightDoors,splitSlides,splitPanel,setTerminalState,setPassengerGate(open){open=!!open;for(let {g,side} of passengerGates)g.rotation.y=open?side*Math.PI/2:0;if(anchor.passengerGateOpen!==open)anchor.geometryRevision++;anchor.passengerGateOpen=open;return open;},setReturnGate(open){for(let {s,g} of gateCabin)g.position.x=s*(open?2.1:.66);for(let {s,g} of gateRail)g.position.x=s*(open?2.15:.7);if(anchor.returnGateOpen!==!!open)anchor.geometryRevision++;anchor.returnGateOpen=!!open;return !!open;},setSternGate(open){if(sternOpen!==!!open)anchor.geometryRevision++;sternOpen=!!open;anchor.sternGateOpen=sternOpen;apron.rotation.z=sternOpen?Math.PI/2:0;for(let {s,g} of sternLeaves)g.rotation.y=sternOpen?s*Math.PI*.44:0;return sternOpen;},setCutaway(mode){upper.roof.visible=mode!=='upper'&&mode!=='both';lower.roof.visible=mode!=='lower'&&mode!=='both';},upper,lower};
-@@ -562,2 +598,2 @@
+@@ -562,2 +602,2 @@
 - root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}
 - function getWalkObstacles(){root.updateMatrixWorld(true);const a=stat.slice();for(let {g} of gateCabin.concat(gateRail).concat(sternLeaves))boundsFor(g,'A',a,true,true);boundsFor(apron,'A',a,true,true);a[a.length-1].active=!sternOpen;for(let {g,face} of passengerGates)boundsFor(g,face,a,true,true);for(let {leaf} of gateLeaves.concat(departLeaves))boundsFor(leaf,'A',a,true,true);if(terminalIsText)boundsFor(bank,'A',a,true,true);for(let d of lightDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of splitSlides)boundsFor(d.slide,'A',a,true,true);if(separationProgress>.42)boundsFor(splitPanel,'A',a,true,true);return a;}
 + root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}

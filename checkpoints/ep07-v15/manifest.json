@@ -40,8 +40,15 @@
     {
       "file": "main.js",
       "checkpoint": "main.js.patch",
-      "sha256": "42ffa54c14f5f3fd3a699981e967941a3a89ecd775e03b9dda220c972f6a4375",
-      "bytes": 71030,
+      "sha256": "8725f6e4d541ec97d171db45e338dd23d2c7eec3bd258c25649979b8c6bf3a38",
+      "bytes": 79564,
+      "kind": "patch"
+    },
+    {
+      "file": "mechanisms.js",
+      "checkpoint": "mechanisms.js.patch",
+      "sha256": "fad5a038c2035717795605de54455005340b10a0dbe6472bf0d9ab71828c9dfb",
+      "bytes": 2225,
       "kind": "patch"
     },
     {
@@ -96,8 +103,8 @@
     {
       "file": "ship.js",
       "checkpoint": "ship.js.patch",
-      "sha256": "5c89ac71dbc84ddfa87aff5c1bbd3e829cec9da8f2489afed71ec0eea851b540",
-      "bytes": 15515,
+      "sha256": "1d3c500413bd1f2d9e897cefa3aec6884ba66fcfb3fdffeff21667938d5676c1",
+      "bytes": 18191,
       "kind": "patch"
     },
     {
@@ -131,8 +138,8 @@
     {
       "file": "water.js",
       "checkpoint": "water.js.patch",
-      "sha256": "d93bf67f1cf2fba1700178eeaa12e165244db95f06026500e6d603049ce13054",
-      "bytes": 1489,
+      "sha256": "e1bf4c66da9565807148074539e92c4192f0faad50396560ef12dd8c1da54c84",
+      "bytes": 3430,
       "kind": "patch"
     }
   ]

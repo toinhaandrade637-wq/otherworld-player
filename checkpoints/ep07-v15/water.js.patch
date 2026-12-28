@@ -1,10 +1,25 @@
 --- a/water.js
 +++ b/water.js
-@@ -50 +50,2 @@
+@@ -31 +31,2 @@
+- float sampledCos(float phase){float footprint=fwidth(phase);return cos(phase)*(1.-smoothstep(.70,2.60,footprint));}
++ float waveWeight(float phase){return 1.-smoothstep(.70,2.60,fwidth(phase));}
++ float unresolvedSlope(float amplitude,float weight){return .5*amplitude*amplitude*(1.-weight*weight);}
+@@ -50 +51,7 @@
 - vec2 slope=windZone*(w1*.00145*sampledCos(a)+w2*.00180*sampledCos(b)+w3*.00115*sampledCos(c)+w4*.00048*sampledCos(e))*fade*(.20+.80*nearSurface);
-+ float waveA=sampledCos(a),waveB=sampledCos(b),waveC=sampledCos(c),waveE=sampledCos(e);
-+ vec2 slope=windZone*(w1*.00145*waveA+w2*.00180*waveB+w3*.00115*waveC+w4*.00048*waveE)*fade*(.20+.80*nearSurface);
-@@ -75 +76,6 @@
++ float filterA=waveWeight(a),filterB=waveWeight(b),filterC=waveWeight(c),filterE=waveWeight(e);
++ float waveA=cos(a)*filterA,waveB=cos(b)*filterB,waveC=cos(c)*filterC,waveE=cos(e)*filterE;
++ float shortGain=windZone*fade*(.20+.80*nearSurface);
++ vec2 slope=(w1*.00145*waveA+w2*.00180*waveB+w3*.00115*waveC+w4*.00048*waveE)*shortGain;
++ // The resolved spectral slope above remains exactly the old one; keep the
++ // variance of its discarded subpixel part rather than losing it to a mirror.
++ float lostVar=shortGain*shortGain*(unresolvedSlope(.00145,filterA)+unresolvedSlope(.00180,filterB)+unresolvedSlope(.00115,filterC)+unresolvedSlope(.00048,filterE));
+@@ -56 +63,4 @@
+- slope+=farSwell*(w5*.00255*sampledCos(dot(p,w5)*.26-uTime*.45+phaseWarp*.22)+w6*.00115*sampledCos(dot(p,w6)*.41-uTime*.62-phaseWarp*.18));
++ float phase5=dot(p,w5)*.26-uTime*.45+phaseWarp*.22,phase6=dot(p,w6)*.41-uTime*.62-phaseWarp*.18;
++ float filter5=waveWeight(phase5),filter6=waveWeight(phase6);
++ slope+=farSwell*(w5*.00255*cos(phase5)*filter5+w6*.00115*cos(phase6)*filter6);
++ lostVar+=farSwell*farSwell*(unresolvedSlope(.00255,filter5)+unresolvedSlope(.00115,filter6));
+@@ -75 +85,6 @@
 - slope*=1.+shoreBand*.30;
 + // Local reflected wind breaks and run-up along real contact only. The
 + // existing contact field has graded metre widths: suppress the exact dry seam
@@ -12,13 +27,25 @@
 + float littoral=smoothstep(.035,.24,shoreBand)*(1.-smoothstep(.38,.80,shoreBand));
 + float chop=smoothstep(.18,.72,.52+.30*waveB+.18*waveC);
 + slope*=1.+shoreBand*.23+littoral*.64*chop;
-@@ -104 +110 @@
+@@ -89 +104,2 @@
+- uv+=slope*clamp(.067/max(abs(V.y),.20),.047,.30);
++ float slopeUV=clamp(.067/max(abs(V.y),.20),.047,.30);
++ uv+=slope*slopeUV;
+@@ -95,0 +112,7 @@
++ // Existing seven reflection taps, same total energy, same Y0 and UV center.
++ // Convert unresolved normal variance into a bounded extra footprint in
++ // actual reflection texture pixels. Approx. two sigma of the lost slope,
++ // limited to 1.30 pixels; no new samples and no unbounded horizon smear.
++ float sigmaPx=sqrt(max(0.,lostVar))*slopeUV/max(.0001,min(uTexel.x,uTexel.y));
++ float extraFoot=min(1.30,2.*sigmaPx)*(1.-uSection)*(1.-uCross)*uHasReflection;
++ rec=sqrt(rec*rec+extraFoot*extraFoot);
+@@ -104 +127 @@
 - vec3 base=mix(uWater*vec3(.55,.78,.93),uWater*vec3(.96,.98,.98),clamp(.50+.012*windZone,0.,1.));
 + vec3 base=mix(uWater*vec3(.77,.91,.99),uWater*vec3(1.08,1.09,1.07),clamp(.50+.012*windZone,0.,1.));
-@@ -106 +112 @@
+@@ -106 +129 @@
 - float reflectionRatio=fresnel*(1.-nearSurface*.075);
 + float reflectionRatio=fresnel*(1.-nearSurface*.10-littoral*.035*chop);
-@@ -114,0 +121,4 @@
+@@ -114,0 +138,4 @@
 + // Broken thin low-energy run-up, shared real shoreline field. It cannot
 + // appear away from physical Y0 intersections or during section/transit.
 + float shoreFroth=littoral*chop*chop*(.55+.45*waveA);

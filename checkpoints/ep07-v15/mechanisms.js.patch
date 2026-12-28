@@ -1,0 +1,14 @@
+--- a/mechanisms.js
++++ b/mechanisms.js
+@@ -134 +134 @@
+-  const t=performance.now(),interval=dist<3?125:350;
++  const t=performance.now(),detail=dist<3&&camera.fov<=20,interval=detail?170:dist<3?125:350;
+@@ -138 +138 @@
+-  if(!rt){rt=new T.WebGLRenderTarget(256,short?256:512,{depthBuffer:true,stencilBuffer:false});rt.texture.generateMipmaps=false;uniforms.tReflection.value=rt.texture;stats.bytes=256*(short?256:512)*8;}
++  const tw=detail?1024:dist<3?512:256,th=detail?Math.max(512,Math.min(1024,Math.round(tw/Math.max(.7,camera.aspect)/128)*128)):dist<3?Math.max(256,Math.min(768,Math.round(tw/Math.max(.7,camera.aspect)/128)*128)):(short?256:512);if(!rt){rt=new T.WebGLRenderTarget(tw,th,{depthBuffer:true,stencilBuffer:false});rt.texture.generateMipmaps=false;}else if(rt.width!==tw||rt.height!==th)rt.setSize(tw,th);uniforms.tReflection.value=rt.texture;stats.bytes=tw*th*8;
+@@ -574 +574 @@
+-  if(!Array.isArray(specs)||specs.length!==2||specs[0].actor===specs[1].actor)return{ok:false,reason:'two distinct native Aye rigs required'};
++  if(!Array.isArray(specs)||specs.length!==2||specs[0].actor!==specs[1].actor||!['orig:aye','original:aye'].includes(specs[0].actor?.name)||new Set(specs.map(v=>v.side)).size!==2||!specs.every(v=>['L','R'].includes(v.side)))return{ok:false,reason:'one original native Aye with distinct L and R required'};
+@@ -659 +659 @@
+- stage3Evidence={trays,upperEave:eave,bindPair,setPlacedShot,setCollection,restorePair,wetSleeve,clearCuff,get placed(){return placed;},get wetContact(){return wetContact;},get stage(){return {...stage3State};}};
++ stage3Evidence={trays,upperEave:eave,bindPair,setPlacedShot,setCollection,restorePair,wetSleeve,clearCuff,previewDrips(opt={}){if(opt.director!==true||!stage3State.ready||stage3State.variant!=="text")return false;advanceDrips(true,"text",1,{elapsed:Number(opt.elapsed)});return true;},get collectionFallSeconds(){const shoe=trays[0]?.shoe;if(!shoe)return 0;const half=shoe.size.y*.5,releaseY=hingeY-.215*Math.sin(.72)+(half+.009)*Math.cos(.72),floorY=basketBase+.024+half+.002;return Math.sqrt(Math.max(.001,2*(releaseY-floorY)/9.81));},get placed(){return placed;},get wetContact(){return wetContact;},get stage(){return {...stage3State};}};
