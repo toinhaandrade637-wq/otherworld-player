@@ -1,0 +1,280 @@
+/* Unified scene/asset portal. Existing scenes remain independent HTML pages.
+   Loading one scene at a time prevents several heavy WebGL contexts competing.
+   No network dependency, external embed, asset rewriting or hidden preloads. */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const catalogSource = window.SCENE_CATALOG;
+  const rows = Array.isArray(catalogSource) ? catalogSource : (catalogSource?.scenes || []);
+  const catalog = new Map(rows.filter(r => r && typeof r.id === 'string').map(r => [r.id.toLowerCase(), r]));
+  const navSelector = '[data-scene]';
+  const actionSelector = '[data-portal-action]';
+  const baseTitle = document.title;
+  let host, empty, stage, activeFrame = null, current = null, phase = 'overview';
+  let generation = 0, timeout = null, fakeFullscreen = false, lastFocus = null, mounted = false;
+  const handlers = [];
+  const validID = /^[a-z0-9][a-z0-9-]{0,39}$/;
+
+  function listener(target, type, fn, options) {
+    target.addEventListener(type, fn, options);
+    handlers.push([target, type, fn, options]);
+  }
+  function display(el, visible) {
+    if (!el) return;
+    el.hidden = !visible;
+  }
+  function status(message, kind = 'idle') {
+    phase = kind;
+    const el = $('portal-status');
+    if (el) { el.textContent = message; el.dataset.state = kind; }
+    if (host) host.setAttribute('aria-busy', kind === 'loading' ? 'true' : 'false');
+  }
+  function title(text) {
+    if ($('portal-title')) $('portal-title').textContent = text;
+    document.title = text === '制作总览' ? baseTitle : text + ' · ' + baseTitle;
+  }
+  function emptyCopy(heading, description) {
+    const h = $('portal-empty-title'), p = $('portal-empty-text');
+    if (h) h.textContent = heading;
+    if (p) p.textContent = description;
+  }
+  function localURL(row) {
+    // Catalog is intentionally permitted to point only at same-project relative pages.
+    let raw = row?.src ?? row?.url ?? row?.path;
+    if (typeof raw !== 'string' || !raw.trim()) return null;
+    raw = raw.trim();
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.startsWith('/') || raw.startsWith('\\') || raw.includes('\\') || /(?:^|\/)\.\.(?:\/|$)/.test(raw)) return null;
+    try {
+      const base = new URL('.', window.location.href), url = new URL(raw, base);
+      if (url.protocol !== base.protocol || url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !/\.html?$/i.test(url.pathname)) return null;
+      return url;
+    } catch (_) { return null; }
+  }
+  function entryURL(row) {
+    // A planned or in-progress entry never silently opens a placeholder.
+    if (!row || !['ready','available','complete','released'].includes(String(row.status).toLowerCase())) return null;
+    return localURL(row);
+  }
+  function getID() {
+    let hash = window.location.hash.slice(1);
+    if (!hash) return null;
+    try { hash = decodeURIComponent(hash).toLowerCase(); }
+    catch (_) { return '!invalid'; }
+    if (hash === 'home' || hash === 'overview') return null;
+    return validID.test(hash) ? hash : '!invalid';
+  }
+  function clearTimer() { if (timeout !== null) clearTimeout(timeout); timeout = null; }
+  function discardFrame() {
+    generation++;
+    clearTimer();
+    const old = activeFrame;
+    activeFrame = null;
+    if (old) {
+      // Remove first: this destroys its nested document, timers and WebGL rendering.
+      // Do not keep hidden scenes or ask the cross-origin document to change state.
+      old.remove();
+    }
+    // Guard against a previously injected or leftover portal-owned frame only.
+    host?.querySelectorAll('iframe[data-portal-frame]').forEach(f => f.remove());
+  }
+  function updateActions() {
+    const row = current && catalog.get(current), url = entryURL(row);
+    document.querySelectorAll(actionSelector).forEach(el => {
+      const action = el.dataset.portalAction;
+      if (!['reload','fullscreen','open','close'].includes(action)) return;
+      const enabled = action === 'close' ? !!current : !!url;
+      if ('disabled' in el) el.disabled = !enabled;
+      el.setAttribute('aria-disabled', String(!enabled));
+      if (action === 'open' && el.tagName === 'A') {
+        if (url) { el.href = url.href; el.target = '_blank'; el.rel = 'noopener noreferrer'; el.removeAttribute('tabindex'); }
+        else { el.removeAttribute('href'); el.setAttribute('tabindex', '-1'); }
+      }
+    });
+    updateFullscreenUI();
+  }
+  function updateNav() {
+    document.querySelectorAll(navSelector).forEach(el => {
+      const navID = el.dataset.scene?.toLowerCase();
+      const isActive = navID === current || (!current && ['home', 'overview'].includes(navID));
+      el.classList.toggle('is-active', isActive);
+      if (isActive) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+      if (el.tagName === 'A' && el.dataset.scene && !el.hasAttribute('href')) el.href = '#' + encodeURIComponent(el.dataset.scene);
+    });
+  }
+  function openFrame(row, url) {
+    discardFrame();
+    const token = generation;
+    const frame = document.createElement('iframe');
+    frame.dataset.portalFrame = 'true';
+    frame.title = row.title || row.name || row.id;
+    frame.loading = 'eager';
+    frame.allowFullscreen = true;
+    frame.setAttribute('allow', 'fullscreen');
+    frame.setAttribute('referrerpolicy', 'same-origin');
+    frame.setAttribute('aria-label', frame.title + ' · 独立三维制作台');
+    frame.style.display = 'block';
+    frame.style.border = '0';
+    frame.style.width = '100%';
+    frame.style.height = '100%';
+    frame.style.minWidth = '0';
+    frame.style.background = 'transparent';
+    activeFrame = frame;
+    display(empty, false);
+    status('正在打开场景页面，请稍候…', 'loading');
+    frame.addEventListener('load', () => {
+      if (activeFrame !== frame || token !== generation) return;
+      clearTimer();
+      // The outer HTML load does not guarantee a nested WebGL context, a large
+      // archive decode, or ray-tracing prewarm has completed. No false ready claim.
+      status('页面已打开；场景内部加载进度以原制作台为准。', 'page-open');
+    });
+    frame.addEventListener('error', () => {
+      if (activeFrame !== frame || token !== generation) return;
+      clearTimer();
+      status('页面打开失败。可尝试重新加载或独立打开。', 'error');
+    });
+    frame.src = url.href; // assign before append so a blank frame cannot falsely report load
+    host.appendChild(frame);
+    timeout = setTimeout(() => {
+      if (activeFrame !== frame || token !== generation || phase !== 'loading') return;
+      status('页面仍在加载；较大的归档可能需要时间。可等待或独立打开。', 'loading');
+    }, 16000);
+  }
+  function render(force = false) {
+    if (!mounted) return;
+    const id = getID();
+    if (!force && id === current) return;
+    current = id;
+    const row = id && catalog.get(id);
+    updateNav();
+    document.documentElement.dataset.portalScene = row?.id || 'overview';
+    const url = entryURL(row);
+    if (!url) {
+      if (fakeFullscreen || isNativeFullscreen()) void exitFullscreen();
+      discardFrame();
+      display(empty, true);
+      if (!id) {
+        title('制作总览');
+        emptyCopy('异界玩家 · 制作总览', '请选择已归档的场景或公共道具。每次只加载一个制作台。');
+        status('尚未打开场景。', 'overview');
+      } else if (!row) {
+        title('未找到场景');
+        emptyCopy('未找到此场景', '链接可能过期或编号有误。请选择导航中的有效条目。');
+        status('未知场景编号，未加载任何页面。', 'not-found');
+      } else {
+        const name = row.title || row.name || row.id;
+        title(name);
+        const stateText = row.statusLabel || (String(row.status).toLowerCase() === 'building' ? '制作中' : String(row.status).toLowerCase() === 'planned' ? '尚未制作' : '未发布');
+        const description = row.description || row.summary || row.note || '';
+        emptyCopy(name + ' · ' + stateText, [description, '当前没有可运行的三维场景，不会以替代画面或占位模型冒充成品。'].filter(Boolean).join(' '));
+        status('此条目尚无可用模型页面。', 'unavailable');
+      }
+    } else {
+      title(row.title || row.name || row.id);
+      openFrame(row, url);
+    }
+    updateActions();
+    window.dispatchEvent(new CustomEvent('otherworld:scenechange', { detail: { id: current, row: row || null, available: !!url } }));
+  }
+  function navigate(id) {
+    if (id === null || id === undefined || id === '' || id === 'home' || id === 'overview') {
+      if (window.location.hash) window.location.hash = '';
+      else render(true);
+      return true;
+    }
+    id = String(id).toLowerCase();
+    if (!validID.test(id)) return false;
+    if (getID() !== id) window.location.hash = id; else if (!activeFrame && entryURL(catalog.get(id))) render(true);
+    return true;
+  }
+  function isNativeFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function updateFullscreenUI() {
+    const enabled = fakeFullscreen || isNativeFullscreen();
+    document.querySelectorAll('[data-portal-action="fullscreen"]').forEach(el => {
+      el.setAttribute('aria-pressed', String(enabled));
+      el.title = enabled ? '退出全屏' : '全屏查看';
+    });
+  }
+  function ensureFullscreenCSS() {
+    if ($('portal-fullscreen-style')) return;
+    const style = document.createElement('style');
+    style.id = 'portal-fullscreen-style';
+    style.textContent = '.portal-immersive-stage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;z-index:2147480000!important;background:#101918!important;margin:0!important;box-sizing:border-box!important} .portal-immersive-stage iframe[data-portal-frame]{min-height:0!important} .portal-immersive-exit{position:absolute;z-index:2147480001;right:max(.6rem,env(safe-area-inset-right));top:max(.6rem,env(safe-area-inset-top));padding:.6rem .85rem;color:#fff;background:#263b35;border:1px solid #a9bdb4;border-radius:.3rem;font:inherit} body.portal-immersive{overflow:hidden!important}';
+    document.head.appendChild(style);
+  }
+  function enterFakeFullscreen() {
+    ensureFullscreenCSS(); fakeFullscreen = true; lastFocus = document.activeElement;
+    stage.classList.add('portal-immersive-stage'); document.body.classList.add('portal-immersive');
+    // Necessary if the original action lives outside the focused fullscreen stage.
+    const b = document.createElement('button'); b.id = 'portal-immersive-exit'; b.className = 'portal-immersive-exit'; b.type = 'button'; b.textContent = '退出全屏'; b.addEventListener('click', exitFullscreen); stage.appendChild(b); b.focus();
+    updateFullscreenUI();
+  }
+  async function exitFullscreen() {
+    if (fakeFullscreen) {
+      fakeFullscreen = false; stage.classList.remove('portal-immersive-stage'); document.body.classList.remove('portal-immersive'); $('portal-immersive-exit')?.remove(); lastFocus?.focus?.(); lastFocus = null;
+    }
+    if (isNativeFullscreen()) {
+      try { await (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (_) {}
+    }
+    updateFullscreenUI();
+  }
+  async function toggleFullscreen() {
+    if (!activeFrame) return false;
+    if (fakeFullscreen || isNativeFullscreen()) { await exitFullscreen(); return true; }
+    const request = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if (request) {
+      try { await request.call(stage); updateFullscreenUI(); return true; } catch (_) {}
+    }
+    enterFakeFullscreen(); return true;
+  }
+  function reload() {
+    const row = current && catalog.get(current);
+    if (!entryURL(row)) return false;
+    render(true); return true;
+  }
+  function close() {
+    if (fakeFullscreen || isNativeFullscreen()) void exitFullscreen();
+    navigate(null); return true;
+  }
+  function onClick(event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    const nav = event.target.closest?.(navSelector);
+    if (nav) {
+      // Preserve native modified-click/new-tab behavior for real anchor links.
+      if (nav.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+      event.preventDefault(); navigate(nav.dataset.scene); return;
+    }
+    const control = event.target.closest?.(actionSelector);
+    if (!control || control.getAttribute('aria-disabled') === 'true' || control.disabled) return;
+    switch (control.dataset.portalAction) {
+      case 'reload': event.preventDefault(); reload(); break;
+      case 'fullscreen': event.preventDefault(); void toggleFullscreen(); break;
+      case 'close': event.preventDefault(); close(); break;
+      case 'open': {
+        const url = entryURL(current && catalog.get(current)); if (!url) { event.preventDefault(); return; }
+        if (control.tagName !== 'A') { event.preventDefault(); const a = document.createElement('a'); a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click(); }
+        break;
+      }
+    }
+  }
+  function mount() {
+    if (mounted) return;
+    host = $('portal-view'); empty = $('portal-empty'); stage = $('portal-stage') || host;
+    if (!host) { console.error('制作台入口缺少 #portal-view'); return; }
+    mounted = true;
+    if ($('portal-status')) { $('portal-status').setAttribute('role', 'status'); $('portal-status').setAttribute('aria-live', 'polite'); }
+    listener(document, 'click', onClick);
+    listener(window, 'hashchange', () => render());
+    listener(window, 'popstate', () => render());
+    listener(document, 'fullscreenchange', updateFullscreenUI);
+    listener(document, 'webkitfullscreenchange', updateFullscreenUI);
+    listener(document, 'keydown', e => { if (fakeFullscreen && e.key === 'Escape') { e.preventDefault(); void exitFullscreen(); } });
+    render(true);
+  }
+  window.OtherworldPortal = {
+    navigate, reload, close, toggleFullscreen,
+    getState: () => ({ id: current, phase, frameCount: host?.querySelectorAll('iframe[data-portal-frame]').length || 0, src: activeFrame?.getAttribute('src') || null, fullscreen: fakeFullscreen || isNativeFullscreen() }),
+    destroy() { discardFrame(); for (const [target, type, fn, options] of handlers.splice(0)) target.removeEventListener(type, fn, options); void exitFullscreen(); mounted = false; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true }); else mount();
+})();
