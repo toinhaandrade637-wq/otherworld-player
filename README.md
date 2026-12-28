@@ -10,7 +10,7 @@
 
 - [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
 - [EP02 重力倒置城市 · 山城水厂 V18](episodes/ep02/index.html)：当前存档，隔音双舱与实际通行专项。
-- [EP07 镜像群岛 V10 在制](episodes/ep07/v10/index.html)：[V10 模块源码](episodes/ep07/v10/src/) · [V9 历史](episodes/ep07/v9/index.html) · [V8 历史](episodes/ep07/v8/index.html) · [V7 历史](episodes/ep07/v7/index.html) · [V6 历史](episodes/ep07/v6/index.html) · [V5 历史](episodes/ep07/v5/index.html) · [V4 历史](episodes/ep07/v4/index.html) · [V3 历史](episodes/ep07/v3/index.html) · [V2 历史](episodes/ep07/index.html) · [剧本](episodes/ep07/spec/script-20261226.txt) · [V1 历史](episodes/ep07/history/v1.html)。
+- [EP07 镜像群岛 V15 在制](episodes/ep07/v15/index.html)：[V15 模块源码](episodes/ep07/v15/src/) · [V10 历史](episodes/ep07/v10/index.html) · [V9 历史](episodes/ep07/v9/index.html) · [V8 历史](episodes/ep07/v8/index.html) · [V7 历史](episodes/ep07/v7/index.html) · [V6 历史](episodes/ep07/v6/index.html) · [V5 历史](episodes/ep07/v5/index.html) · [V4 历史](episodes/ep07/v4/index.html) · [V3 历史](episodes/ep07/v3/index.html) · [V2 历史](episodes/ep07/index.html) · [剧本](episodes/ep07/spec/script-20261226.txt) · [V1 历史](episodes/ep07/history/v1.html)。
 - [公共道具](index.html#props)：仅展示用户指定原版红色八卦骰 Bagua_Red.glb；其它道具、旧造型与独立骰子入口已从制作台移除，历史原档保留可恢复。
 - [资产台账及校验](docs/asset-manifest.json) · [制作标准](docs/production-standard.md) · [历史版本策略](CHANGELOG.md) · [全场景与公共资产台账](docs/scene-registry.md) · [长期维护流程](docs/maintenance.md)。
 
@@ -22,7 +22,9 @@
 
 每一集拥有独立目录，公共道具只保留一个权威资产 ID；规则、米制坐标、角色接触锚点、状态变更与摄影视角分离。先验证剧本与动线，再制作精细模型、独立材质通道、灯光和真实帧；最后进行独立复审。
 
-EP07 源码构建及验证：
+EP07 V15 当前源码构建：`cd episodes/ep07/v15/src && python3 pack.py`。 [当前实景与工程验收说明](episodes/ep07/v15/README.md)、[冻结复验结果](episodes/ep07/v15/evidence/cpu-validation.json)。
+
+V10 历史基线测试（不替代V15复验）：
 
     cd episodes/ep07/v10/src
     python3 pack.py

@@ -1,0 +1,31 @@
+{
+  "sourceSHA256": "eac4209888ad4ea9e459aa90a4a036842d8d328af8e826a3d311f8557f1756af",
+  "exitCodes": {
+    "r07_v10_test.js": 0,
+    "terminal_lanes_v10_test.js": 0,
+    "walk26_v10_test.js": 0,
+    "full-campaign-clock-order.js": 0,
+    "warehouse-material-current.js": 0,
+    "warehouse-route-current.js": 0,
+    "warehouse-sweep-current.js": 0,
+    "lin-real-current.js": 0,
+    "cabinet-stand-current.js": 0,
+    "phone-stance-current.js": 0,
+    "passenger12-current.js": 0
+  },
+  "ruleCases": 29,
+  "walkCases": 26,
+  "continuous": {
+    "simulation": "all active walking ticks deducted; sailing advances 1s; route answers scripted test oracle; no seek or direct score",
+    "frames": 14381,
+    "finish": 1743.952439,
+    "keys": 6,
+    "crossed": 6
+  },
+  "limitations": [
+    "single-player test oracle; not independent player blind play",
+    "cross-stop actor placement is not continuous roster",
+    "station six upper direct clue sightline not validated",
+    "Windows GPU performance not measured"
+  ]
+}

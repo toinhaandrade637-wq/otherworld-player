@@ -1,0 +1,348 @@
+{
+  "checks": [
+    {
+      "name": "live-ready",
+      "seconds": 84.24,
+      "metrics": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2098,
+        "textures": 138,
+        "programs": 257,
+        "draws": 1851,
+        "triangles": 1634054,
+        "heap": 199000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 36.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 381,
+          "target": [
+            384,
+            250
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    {
+      "name": "real-passenger-A",
+      "front": {
+        "walk": {
+          "active": false,
+          "pending": false,
+          "scoring": false
+        },
+        "mode": "upper",
+        "eye": [
+          3.850000000000026,
+          2.91,
+          415.4
+        ],
+        "clock": 8,
+        "focus": "BODY",
+        "passenger": "towardShore"
+      },
+      "back": {
+        "walk": {
+          "active": false,
+          "pending": false,
+          "scoring": false
+        },
+        "mode": "upper",
+        "eye": [
+          3.8500000000000267,
+          2.9219999999999997,
+          430.72
+        ],
+        "clock": 8,
+        "focus": "BODY",
+        "passenger": "towardShip"
+      },
+      "start": {
+        "walk": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "passenger",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.850000000000001,
+            1.25,
+            5.399999999999977
+          ],
+          "heading": 1.3154360778522277e-18,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "mode": "upper",
+        "eye": [
+          3.8500000000000263,
+          2.91,
+          415.4
+        ],
+        "clock": 8,
+        "focus": "CANVAS",
+        "passenger": "towardShore"
+      },
+      "land": {
+        "walk": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "passenger",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            3.85,
+            0.012000000104308128,
+            20.808619999999497
+          ],
+          "heading": -6.123233995736766e-17,
+          "blocked": null,
+          "triangles": 292319,
+          "scoring": false
+        },
+        "mode": "upper",
+        "eye": [
+          3.8500000000000267,
+          2.9220000001043083,
+          430.8086199999995
+        ],
+        "clock": 8,
+        "focus": "CANVAS",
+        "passenger": "towardShore"
+      },
+      "returnToShip": {
+        "walk": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "passenger",
+          "frame": "passenger",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.85,
+            1.226,
+            7.738340000000051
+          ],
+          "heading": -6.123233995736766e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "mode": "upper",
+        "eye": [
+          3.850000000000026,
+          2.886,
+          417.73834000000005
+        ],
+        "clock": 8,
+        "focus": "CANVAS",
+        "passenger": "towardShore"
+      }
+    },
+    {
+      "name": "real-passenger-B",
+      "front": {
+        "walk": {
+          "active": false,
+          "pending": false,
+          "scoring": false
+        },
+        "mode": "lower",
+        "eye": [
+          3.850000000000026,
+          -4.11,
+          415.4
+        ],
+        "clock": 8,
+        "focus": "BODY",
+        "passenger": "towardShore"
+      },
+      "back": {
+        "walk": {
+          "active": false,
+          "pending": false,
+          "scoring": false
+        },
+        "mode": "lower",
+        "eye": [
+          3.8500000000000267,
+          -4.122,
+          430.72
+        ],
+        "clock": 8,
+        "focus": "BODY",
+        "passenger": "towardShip"
+      },
+      "start": {
+        "walk": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "passenger",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.850000000000001,
+            -2.45,
+            5.399999999999977
+          ],
+          "heading": -2.9958451939757714e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "mode": "lower",
+        "eye": [
+          3.8500000000000263,
+          -4.11,
+          415.4
+        ],
+        "clock": 8,
+        "focus": "CANVAS",
+        "passenger": "towardShore"
+      },
+      "land": {
+        "walk": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "passenger",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            -3.85,
+            0.012000000104308128,
+            20.816574999999535
+          ],
+          "heading": 6.433707832140328e-17,
+          "blocked": null,
+          "triangles": 300094,
+          "scoring": false
+        },
+        "mode": "lower",
+        "eye": [
+          3.8500000000000267,
+          -4.122000000104309,
+          430.81657499999955
+        ],
+        "clock": 8,
+        "focus": "CANVAS",
+        "passenger": "towardShore"
+      },
+      "returnToShip": {
+        "walk": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "passenger",
+          "frame": "passenger",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.85,
+            -2.426,
+            7.7955299999998715
+          ],
+          "heading": -6.123233995736766e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "mode": "lower",
+        "eye": [
+          3.850000000000026,
+          -4.086,
+          417.79552999999987
+        ],
+        "clock": 8,
+        "focus": "CANVAS",
+        "passenger": "towardShore"
+      }
+    },
+    {
+      "name": "canvas-only",
+      "w": 1000,
+      "h": 650,
+      "sha256": "8dceeae3d0182461c375f8fc3a9352154616101473a9741b8f5d59e6821278c2"
+    },
+    {
+      "name": "formal-hide-evidence",
+      "clock": 0,
+      "director": null
+    },
+    {
+      "name": "formal-native-clock-pause",
+      "q0": 0.0394,
+      "q1": 1.1453,
+      "paused": {
+        "clock": 1.1561,
+        "eye": [
+          -7.599999999999975,
+          2.84,
+          413.65
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "sourceSHA256": "eac4209888ad4ea9e459aa90a4a036842d8d328af8e826a3d311f8557f1756af",
+  "limitations": [
+    "Windows GPU performance not measured",
+    "desktop return-to-unified UI after native scope switch still needs reconfirmation",
+    "375px initial director viewport measured separately from formal scope; mobile touch gameplay not tested"
+  ],
+  "mobileInitialDirector": {
+    "rect": {
+      "walk": {
+        "x": 181.765625,
+        "y": 676.109375,
+        "width": 56,
+        "height": 44,
+        "top": 676.109375,
+        "right": 237.765625,
+        "bottom": 720.109375,
+        "left": 181.765625
+      },
+      "film": {
+        "x": 11,
+        "y": 731.109375,
+        "width": 277,
+        "height": 67.890625,
+        "top": 731.109375,
+        "right": 288,
+        "bottom": 799,
+        "left": 11
+      },
+      "capture": null
+    },
+    "mode": "director"
+  }
+}
