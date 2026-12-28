@@ -1,18 +1,6 @@
 [
   {
     "scene": "ep07",
-    "id": "dock",
-    "version": "V3",
-    "state": "current",
-    "source": "V3最终实际WebGL七机位 qa_dock.png；episodes/ep07/v3/evidence/actual-webgl-views.jpg",
-    "sourceSha256": "c8f97ec78e2c461708438db4e5eb82551fb6664e3f81c154fc1cc290aea5631b",
-    "imageSha256": "229873945b327cfaab885239754f47eadf486f59edb5be303e57ca44a13b2ffb",
-    "previewSha256": "f1ed67c578fc61c2016b459035e850b8d4f5bc6cd33decc2d00fca8b05e8cd63",
-    "thumbnailBytes": 4704,
-    "previewBytes": 41130
-  },
-  {
-    "scene": "ep07",
     "id": "hero",
     "version": "V3",
     "state": "current",
@@ -416,5 +404,15 @@
     "sourceSha256": "8ccf98d0608d7f5e1cc69260148d499c8b1d604722273e801bf4ec0caf280b4a",
     "imageSha256": "c0f6bd38c6e09fb27b8faf2e65a0137e803208a6390c762870c9bcc021c8a978",
     "previewSha256": "4b017749fd0ad3a33a477cd0d91ebccb59baef9c07166d3513cd742fccaaaf42"
+  },
+  {
+    "scene": "ep07",
+    "id": "dock",
+    "version": "V3日光",
+    "state": "current",
+    "source": "V3 actual portal live capture; final day lighting, camera dock, station1, photoReady true",
+    "sourceSha256": "56181f951ae5f05e38fb1d6c21799b1bfc015dff2ec95a0a581938f342baacad",
+    "imageSha256": "1aa09702e3e81ef7646a3a5c7d85f05359fc1e941785efbe2c14574d8a2f2307",
+    "previewSha256": "f6cc675e0a7d942c5658d54331aae54b2e1035b1a0c665c16db7bbfcacd04fd1"
   }
 ]

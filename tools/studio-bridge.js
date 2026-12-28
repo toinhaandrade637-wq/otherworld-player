@@ -36,7 +36,7 @@ const CAM_GROUP={
 };
 function ep07Adapter(where,outerFrame){
  const w=where.win,d=where.doc,$=id=>d.getElementById(id);
- let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;
+ let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;let lightingInit=false;
  const modeModule=()=>window.OWStudioMode;
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
  attachMode();
@@ -119,8 +119,7 @@ function ep07Adapter(where,outerFrame){
   add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
   add(space,'space:interior',$('interior'),{disabled:walkActive()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});
   add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
-  const light=group('light','光照');
-  add(light,'light:hdr',$('hdr'),{type:'toggle',active:isActive($('hdr')),disabled:walkActive()||isDisabled($('hdr'))});
+  const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit){lightingInit=true;if(L.getMode(w)==='original'){try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}}}const active=L.getMode(w);for(const [mode,label] of [['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']]){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
   const settings=group('settings','观察设置');
   add(settings,'settings:quality',$('quality'),{label:'画质'});
   add(settings,'settings:reset',$('reset'),{disabled:walkActive()||isDisabled($('reset')),after(){modified=false;}});
