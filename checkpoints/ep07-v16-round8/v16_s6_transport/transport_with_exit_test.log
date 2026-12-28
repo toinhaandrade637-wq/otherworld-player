@@ -1,0 +1,26 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+actual native same Ji hand red/stamp and actual same bucket rub {
+  owner: 5,
+  progress: 0,
+  pigment: true,
+  entity: 'a6e77a67-662c-44f0-b4bc-36cd2cf0962b',
+  trace: [
+    {
+      kind: 'paint_contact',
+      station: 5,
+      entity: 'a6e77a67-662c-44f0-b4bc-36cd2cf0962b',
+      distance: 0.001260137267515001,
+      point: [Array]
+    }
+  ],
+  nonScoring: true,
+  interIslandRouteModeled: false
+}
+source candidate branch movement done 754.46858 same entity a6e77a67-662c-44f0-b4bc-36cd2cf0962b wheel samples 1708 max gap 0.00064564666223315
+PASS candidate same UUID across actual game clock, no score/no cut; wheel samples 11624 max gap 0.00064564666223315 arrival 903.966025 max sea speed 4.430503042230082 min blue hull conservative horizontal gap 0.9061872826142894 support OBB flags 1 [{"time":896.912572,"mesh":"clear foot-supported portal column","body":"adult load bearing floor","support":[-6.763349739999995,-5.16,27.245271849999995],"bucket":[-5.461859081373575,-2.4499999999999993,26.901648886839837],"realOBB":false}]
+native standing disembark foot support {
+  ok: true,
+  position: [ 2.6093255900862857, 2.7079999446868896, 20.756906225108537 ],
+  normalY: 1
+}
+PASS actual body→gate→landing→stairs→ground disembark 396 6.731999999999826 [ 2.3565085127274474, 0.16924999654293063, 25.473256476086117 ] no teleport

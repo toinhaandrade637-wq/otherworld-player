@@ -1,0 +1,1 @@
+PASS latest source actual selected-high handler + resize() + paused coalesced render/fence + adaptive helpers: 0.72 to high, high1600 then high1280 actual nominal buffers, no duplicate ratio or clock change. Mock WebGL, not actual render.

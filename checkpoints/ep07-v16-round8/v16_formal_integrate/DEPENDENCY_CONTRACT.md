@@ -1,0 +1,43 @@
+# V16 formal integration contract — frozen review 6cf
+
+Source frozen archive SHA256: 6cfca61dc16550a8b3f1e4b2fd899fc14dac7d45b9f1ca759496113e4d55d3a4. This independent candidate replays only physically reachable stages; it is not a shipped game. No 6cf source/review outputs changed.
+
+## Current verified seams
+
+- Current frozen character factory EP07Characters.create(T) / profile(id) / updateFromNav(rig,nav,actor,opts) / contactError(rig,anchor,'R'). Same native rig.uuid and actor reference travel continuously. Roster stores native measured height + eye, not substitute mannequin. Stage3/4 original native grasp errors recorded in CPU log. Frozen island/workstation source and cargo-demo, scan_rocks, buildIsland actual meshes loaded for tested stages; current camera ramp geometry retained. This is CPU scene integration, not rendered quality.
+- fold-connector owns dynamic hinge/rail/step geometry; bindOrientedGuards for angled 4B, exact polygon support in NavWorld. update(localSeconds,occupied) exposes ready, accepting, departureUnsafe. formal-glue.foldOccupancy checks every actor on actual fold/station support (even misrouted unauthorized actor), not score. If occupied on retraction, maintain actual support and stop new entrants. Do not move actor, pause clock to gain time, or silently sail occupied bridge. Verify physical clearance by published departure boundary; classify unsafe attempt and preserve real state rather than invent score penalties.
+- Official state remains frozen 6cf state.js: 180s station,30s dock,1080s loop,1800s hard endpoint,90s lock, unique original holder/recipient. Game.stepFormalFrame advances time before scoring motion. Receiver protocol derives scorer from original station/visit/identity/contact. No selection shortcuts or private assignment on HUD. Harness uses internal route oracle only for verifying mechanical scoring path, not blind game solving.
+
+## Legal stage eligibility
+
+Current frozen model stages originals in upper cabins and mirrors in lower cabins once (NOT a rule that upper means real). On actual persistent starting roles and private engine assignments, 3 first and 4 second are only previously unsealed opportunities with both original/mirror pairs already on required faces. Stage3 return same assignment but key sealed after first score. 1 first/return; 2 first/return; 4 first; 5;6 each need real transfer for at least one pair. Fail closed at actual preparation; never instantiate assigned actor on different layer. Test keeps 2 real keys and honest final failure, not forced 6.
+
+## Same darkbox human transfer dependency
+
+Private operator API formal-glue.transferRequest(game,Game,nav,station,visit,id,nativeRig). Request only immediately upcoming dock during 150s sail; if already assigned face, no transfer. Stage1 prep before t=0 requires authored visible pregame path; do not fabricate free elapsed inside game. Inputs:
+- existing actor reference, nativeRig, immutable id/UUID/role/window (private role, not answer overlay);
+- source {frame:'ship',layer,foot:{x,y,z},yaw,pitch} metres ship-local; destination physical face from engine assignment, station,visit, elapsedStart, deadline absolute next dock start.
+- actual ship transform, hull/partition/gate meshes and NavWorld support, authorized next pairs, fold occupancy and shared clock. Explicit user boarding input only; no route or direct scoring call.
+
+v16_gravity_build/central_candidate.js sample(lane,d,dir) returns actual local foot/up/forward/body/camera/gravity; moveTread moves same real board; gate_board.get(lane,face).set controls opaque shutters. ship.prototype.js physically carved deck openings, independently built on earlier V16 station candidate, not yet rebased to 6cf. Its actual 0.80×.46m board, two opaque .8×2.15m chambers, 46mm boarding ramps and native identity tests good evidence, not authorization to use instant coordinates. Adapter:
+1. Walk same actor from current foot to correct ingress threshold; no nav.actor recreation. Only next pair admitted; destination shutter closed and hands released.
+2. start(request) returns physical boarding state. step(dt,inputs) accepts shared timed input and reports {actorRef,rigUUID,boardUUID,frame,foot,up,forward,bodyQuat,phase,ingressGate,destinationGate,boardContact,supportEvidence,capsuleClear,elapsed}. Board speed documented; monotonic elapsed, no seek, no score mutation. While layer:'transition', normal fixed-layer nav/grip forbidden. Camera follows actual eye+gravity, not director mirror tour.
+3. Trigger phase on physical same-foot support and gate state; exit actual board→ramp→opposite deck seam, no discontinuity. Commit layer only after supported foot and legal destination gate, preserve actor/rig. Verify actual nav.support, nav.obstructed and dock deadline before role window activation. No truth side leakage through selector, camera or transfer.
+4. Before scoring/dock verify actor references all aboard assigned faces. Failed transfer is missing physical access, not a new scoring reason. After receipt physical return through mechanism to actual original cabin compartment (compartment UUID, not generic upper/original rule). Current assertCabin uses current fixed cabin layout only; replace with actual cabin anchor identity when physical chamber moves.
+
+## Bridge marker / shared darkbox service slot
+
+Current mechanisms.routePhysicalMarkers relies per-station physical marker assembly (solid/hollow), may reparent hidden markers on changed output. New shared human darkbox must not replace this with answer label. v16_gravity_build/bridge_cassette.js candidate preserves actual segment/mark/board/rivet UUIDs and fold/stack/rest transforms; bridge_motion.js proposed physical service hatch translation/roll, slot/reservoir structure and collision still unproven. Connect by object references:
+- After previous dock release both actual grips, all human roles off bridge/fold, no occupied carrier/wing. fold occupancy clear → real guard/plate retract → physical stow. Reserve bridge cassette service slot against human gravity chamber/shutters and key-carrier slot; mutually exclusive swept volumes. Same physical marker/board, continuous world transform across station→ship service frame (attach preserving world pose), then documented reassignment/deploy; no cloned markers.
+- Geometry payload {cassetteUUID,segmentUUIDs,markUUIDs,sourceFrame,pose,phase,sweptClear,serviceSlotLocked,operatorFace,dockDeadline}. Service slot physical, not exposed answer/receiver authorization. Engine truth unchanged. v16_camera/ramp actual slope and existing key-slot geometry preserved; operator legal native eye/hand at support, no director camera jump to outputs. Stage2 ramp independently verified on frozen source, not actual transfer-to-score path.
+
+## Same inspection carrier / S6 live evidence
+
+v16_s6_transport/inspection-carrier-transport.js supplies beginTransport/changeTransport/transportMove/finishTransport using actual same object pose/frames/curve support; cutToSix is EDITORIAL, forbidden formal. Candidate same ferry/shore arrival 903.966s from isolated 5-island pigment source, no prior full formal history. Track:
+- same unique carrier body UUID + pigment trace from actual five-island original native gesture; same original Lin actor/rig riding, actual seat/foot/rail support. No director shot/respawn at six.
+- shared clock 5→6, no bypass of blue-ship role rules. Source contact/seat evidence retained, actual arrival and native exit into receiver reachable support, real original owner approaches window; no hidden time.
+- v16_logic/s6-formal-gate.js constructor game,getScope,getController,getSlit,verifyEye,readPhysicalFact,formalEnabled. Keep formalEnabled=false until actual formal path + same carrier and actual legal original Ji optical sight. Provider fact refers actual carrierObject,pupil,board,scope,visit,real deployed native contact and pigment contact, owner6 and senderRef same actor. No literal true, no correctRoute, no replay/score-derived pigment. Gate blanks when route/lock/departure/scope/eye invalid. Opaque sea remains opaque.
+
+## Outputs and limitations
+
+integrated-test.js uses frozen 6cf state/ship/characters/islands and candidate fold/roster. It demonstrates only two same-face scored deliveries (3 and 4 second), actual all four return own cabins before departure under normal 1s confirmation scenario; timed variant uses source six-second final-stop confirmation without changing rule clock. No injected six-key history. Actual two keys, 30:00 failure, 12 identities/rig UUIDs persist. Full six-station run requires above transfer/cassette/same carrier, player-facing integration, controls/authorization/privacy, final render and real play validation.

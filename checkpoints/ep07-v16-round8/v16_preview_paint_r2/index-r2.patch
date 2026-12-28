@@ -1,0 +1,53 @@
+--- a/index.html
++++ b/index.html
+@@ -44,14 +44,27 @@
+  function settlePreviewGate(reason){if(previewGate?.epoch===previewEpoch&&!previewGate.settled){previewGate.settled=true;previewGate.resolve(reason);}}
+  function endPreviewAttempt(){const a=previewAttempt;if(!a)return;a.endAt=performance.now();if(a.raf1)cancelAnimationFrame(a.raf1);if(a.raf2)cancelAnimationFrame(a.raf2);previewAttempt=null;}
+  function openPreviewGate(){let resolve;const promise=new Promise(r=>{resolve=r});previewGate={epoch:previewEpoch,promise,resolve,settled:false};return promise;}
++ // When the browser can report actual Element Timing, two RAF opportunities
++ // alone do not prove a compositor paint. Wait for the matching image's real
++ // render entry as well. The portal's existing 650ms deadline always wins
++ // if a supported browser cannot deliver that entry in time.
++ function completePreviewGate(a){
++  if(a!==previewAttempt||a.epoch!==previewEpoch||!a.opportunity||$('stage-poster').hidden)return;
++  if(perf.elementTimingSupported&&!Number.isFinite(a.paintAt))return;
++  if(perf.elementTimingSupported)a.img.dataset.previewState='paint-recorded';
++  // Full source image only, separately labelled static capture; never live.
++  if(a.full&&a.img.complete&&a.img.naturalWidth>=1000&&a.img.naturalHeight>=500)a.img.dataset.staticCapture='true';
++  settlePreviewGate(perf.elementTimingSupported?'preview-element-painted':'preview-opportunity');
++ }
+  try{if(window.PerformanceObserver?.supportedEntryTypes?.includes('element')){
+    const observer=new PerformanceObserver(list=>{for(const e of list.getEntries()){
+     const a=previewHistory.get(e.identifier),t=e.renderTime;
+     if(!a||a.epoch!==previewEpoch||e.element!==a.img||!(t>0)||t<a.startAt||t>(a.endAt??Infinity))continue;
+     // Timestamp comes from the compositor's image render entry, not when
+     // the observer callback finally runs after a heavy child document.
+-    const ms=t-sceneStarted;
++    const ms=t-sceneStarted;a.paintAt=t;
+     if(ms>=0&&(perf.previewFirstPaint==null||ms<perf.previewFirstPaint)){perf.previewFirstPaint=ms;perf.previewFirstPaintSource='element-timing';}
++    completePreviewGate(a);
+    }});
+    observer.observe({type:'element',buffered:true});perf.elementTimingSupported=true;
+  }}catch(_){}
+@@ -95,7 +108,7 @@
+   const img=document.createElement('img'),epoch=previewEpoch,id='ow-stage-preview-'+epoch+'-'+(++previewSerial);
+   img.id='stage-preview';img.setAttribute('fetchpriority','high');img.setAttribute('decoding','async');img.setAttribute('elementtiming',id);img.alt='当前场景的真实预渲染图';
+   img.dataset.scene=row?.id||'';img.dataset.version=full?'current':'thumbnail';
+-  const a={id,img,epoch,startAt:performance.now(),endAt:null,raf1:0,raf2:0};previewAttempt=a;previewHistory.set(id,a);
++  const a={id,img,epoch,full,startAt:performance.now(),endAt:null,raf1:0,raf2:0,opportunity:false,paintAt:null};previewAttempt=a;previewHistory.set(id,a);
+   if(previewHistory.size>4)previewHistory.delete(previewHistory.keys().next().value);
+   $('stage-preview').replaceWith(img);$('stage-poster').hidden=false;
+   const current=()=>previewAttempt===a&&epoch===previewEpoch&&$('stage-preview')===img&&img.getAttribute('src')===url&&!$('stage-poster').hidden;
+@@ -108,10 +121,8 @@
+    a.raf1=requestAnimationFrame(()=>{a.raf1=0;if(!current())return;
+     a.raf2=requestAnimationFrame(()=>{a.raf2=0;if(!current())return;
+      if(perf.previewPaintOpportunity==null)perf.previewPaintOpportunity=performance.now()-sceneStarted;
+-     img.dataset.previewState='opportunity';
+-     // Static PNG remains a separately labelled capture, never live ready.
+-     if(full&&img.naturalWidth>=1000&&img.naturalHeight>=500)img.dataset.staticCapture='true';
+-     settlePreviewGate('preview-opportunity');
++     img.dataset.previewState='opportunity';a.opportunity=true;
++     completePreviewGate(a);
+     });
+    });
+   };

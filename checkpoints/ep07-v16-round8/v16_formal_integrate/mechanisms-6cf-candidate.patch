@@ -1,0 +1,73 @@
+--- a/mechanisms.js
++++ b/mechanisms.js
+@@ -202,7 +202,7 @@
+ const D=13/3, anchors={}; let stage2Evidence=null,stage3Evidence=null; const whiteWall=M(0xc4c6bb,.96,0);whiteWall.name="Two-island limewashed quay wall"; const beamMats=[mat.iron,mat.steel,mat.pale,mat.rust];
+ function objLocal(p,n,x,y,z){let q=new T.Group();q.name=n;return add(p,q,x,y,z);}
+ function bridge(name,y,flip){
+- const bank=pgroup(G,"bank_"+name,y,20,flip), moving=pgroup(G,"bridge_"+name,y,20,flip);let maintenanceGate=null;
++ const bank=pgroup(G,"bank_"+name,y,20,flip), moving=pgroup(G,"bridge_"+name,y,20,flip);let maintenanceGate=null,receiverAccessGate=null;
+  // fixed quay-end deck and pockets; never carry the dock with the ship
+  box(bank,0,-.14,1.72,2.62,.28,3.85,mat.iron);
+  for(let k=0;k<8;k++)box(bank,0,.01,.23+k*.43,2.58,.027,.40,mat.dry);
+@@ -242,11 +242,27 @@
+   for(let j=0;j<7;j++)box(p,0,off+.013,-D/2+.18+j*D/7,w-.02,.026,D/7-.018,j%4===0?mat.dry:mat.wood);
+   for(const s of [-1,1]){
+    box(p,s*(rail-.00),off-.12,0,.10,.27,D+.035,mat.steel);
+-   box(p,s*rail,off+.10,0,.07,.18,D+.018,mat.rust);
+-   point(p,[s*rail,.99+off,-D/2+.03],[s*rail,.99+off,D/2-.03],.039,mat.pale);
+-   point(p,[s*rail,.55+off,-D/2+.03],[s*rail,.55+off,D/2-.03],.028,mat.steel);
+-   for(const j of [-.44,0,.44]){
+-    const z=j*D;box(p,s*rail,.49+off,z,.066,.97,.066,mat.iron);box(p,s*rail,.03+off,z,.13,.046,.14,mat.rust);
++   const access=i===2&&s===(flip?-1:1),band=id===2?[7.50,8.85]:id===3||id===5?[7.12,8.30]:[7.10,8.60],gateLo=band[0]-9.166666666666668,gateHi=band[1]-9.166666666666668;
++   const sections=access?[[-D/2+.03,gateLo],[gateHi,D/2-.03]]:[[-D/2+.03,D/2-.03]];
++   for(const [a,b] of sections){if(b-a<.01)continue;
++    box(p,s*rail,off+.10,(a+b)/2,.07,.18,b-a,mat.rust);
++    point(p,[s*rail,.99+off,a],[s*rail,.99+off,b],.039,mat.pale);
++    point(p,[s*rail,.55+off,a],[s*rail,.55+off,b],.028,mat.steel);
++   }
++   if(access){
++    // Actual safety leaf replaces only the obstructing third-section side
++    // railing over the proposed dedicated receiver landing. Structural
++    // lower steel guide remains; no opening in the key-window glass.
++    receiverAccessGate=new T.Group();receiverAccessGate.name='candidate_receiver_access_side_gate';p.add(receiverAccessGate);receiverAccessGate.position.set(s*rail,off,gateHi);
++    const len=gateHi-gateLo;
++    for(const h of [.55,.99])point(receiverAccessGate,[0,h,-len+.03],[0,h,-.03],h>.8?.039:.028,mat.steel);
++    box(receiverAccessGate,0,.10,-len/2,.07,.18,len,mat.rust);
++    box(receiverAccessGate,0,.49,-len+.03,.066,.97,.066,mat.iron);
++    receiverAccessGate.userData={side:s,open:false,gateLo,gateHi,rail};
++   }
++   const postZ=access?[gateLo,gateHi,0,.44*D]:[-.44*D,0,.44*D];
++   for(const z of postZ){
++    box(p,s*rail,.49+off,z,.066,.97,.066,mat.iron);box(p,s*rail,.03+off,z,.13,.046,.14,mat.rust);
+     for(const k of [-1,1])cyl(p,s*(rail-.038),off+.059,z+k*.038,.012,.014,mat.brass,8);
+    }
+    // independent low steel guide, visible on the underside from the inspection window
+@@ -267,7 +283,7 @@
+    anchors[name+side+"Sender"]=anchor(G,name+side+"Sender",x,y+(flip?-1:1)*1.04,6.55);
+  }
+ 
+- return {bank,moving,pieces,mark,move,y,flip,maintenanceGate};
++ return {bank,moving,pieces,mark,move,y,flip,maintenanceGate,receiverAccessGate};
+ }
+ const top=bridge("upper",1.25,false),bot=bridge("lower",-2.45,true);
+ let stage2Physical=null,routePhysicalMarkers=null;
+@@ -1219,12 +1235,16 @@
+     let tab=box(q,sx*(Math.abs(bx)+.83)*.5,-.0425,zz,Math.abs(bx)-.83+half,.035,.23,marineBeam);tab.name='passenger_welded_deck_flange';
+     let axle=cyl(q,bx,-.245,zz,.047,.080,bearingTone,12);axle.rotation.z=Math.PI/2;axle.name='passenger_girder_guide'; 
+    }
+-   for(let z of [-segLen*.5+.19,0,segLen*.5-.19]){
++   const receiverFold=i===2&&sx===(face==='A'?-1:1),band=id===2?[7.50,8.85]:id===3||id===5?[7.12,8.30]:[7.10,8.60],foldLo=band[0]-9.02,foldHi=band[1]-9.02;
++   const postZ=receiverFold?[-segLen*.5+.19,foldLo,foldHi,0,segLen*.5-.19]:[-segLen*.5+.19,0,segLen*.5-.19];
++   for(let z of postZ){
+     point(q,[x,.00,z],[x,1.04,z],.033,mat.steel);
+-    // The side stringer is supported by telescoping chords, not the water.
++    // Retain actual below-deck support struts, custom leaves attach hinge
++    // to the new gap endposts. Side gate/leaf itself is the closed guard.
+     point(q,[x,-.28,z-.14],[x,-.08,z+.14],.024,mat.iron);
+    }
+-   for(const h of [.48,1.04])point(q,[x,h,-segLen*.5+.10],[x,h,segLen*.5-.10],.028,mat.steel);
++   const spans=receiverFold?[[-segLen*.5+.10,foldLo],[foldHi,segLen*.5-.10]]:[[-segLen*.5+.10,segLen*.5-.10]];
++   for(const h of [.48,1.04])for(let [a,b] of spans)if(b-a>.01)point(q,[x,h,a],[x,h,b],.028,mat.steel);
+   }
+   // Inner ship end retains its exact deck threshold and gets a low-profile
+   // bearing shoe on the final segment, not another platform or collision.

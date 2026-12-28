@@ -1,0 +1,56 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+A footprint {
+  xMin: -0.87,
+  xMax: -0.17000000000000004,
+  zMin: 7.266666666666668,
+  zMax: 9.466666666666669
+} pad {
+  id: 'mirror_access_A_pad',
+  face: 'A',
+  active: true,
+  xMin: -0.87,
+  xMax: -0.17000000000000004,
+  zMin: 7.266666666666668,
+  zMax: 8.146666666666668,
+  y: 1.406
+} low {
+  id: 'mirror_access_A_ramp_23',
+  face: 'A',
+  active: true,
+  xMin: -0.87,
+  xMax: -0.17000000000000004,
+  zMin: 9.411666666666669,
+  zMax: 9.466666666666669,
+  y: 1.2610833333333333
+} surfaces 66
+A actual observer foot { x: -0.52, y: 1.406, z: 7.7866666667 } expected [ -0.52, 1.412, 7.786666666666668 ]
+A actual grip { x: -0.45, y: 1.406, z: 7.55 } true
+A steps 1088 horizontalMax 0 maxHeightStep 0.02908333333333335 groundSupportErrors 0 [] final { x: 0, y: 1.25, z: 20.6 }
+B footprint {
+  xMin: -0.87,
+  xMax: -0.17000000000000007,
+  zMin: 7.266666666666668,
+  zMax: 9.466666666666669
+} pad {
+  id: 'mirror_access_B_pad',
+  face: 'B',
+  active: true,
+  xMin: -0.87,
+  xMax: -0.17000000000000007,
+  zMin: 7.266666666666668,
+  zMax: 8.146666666666668,
+  y: -2.606
+} low {
+  id: 'mirror_access_B_ramp_23',
+  face: 'B',
+  active: true,
+  xMin: -0.87,
+  xMax: -0.17000000000000004,
+  zMin: 9.411666666666669,
+  zMax: 9.466666666666669,
+  y: -2.4610833333333333
+} surfaces 66
+B actual observer foot { x: -0.52, y: -2.606, z: 7.7866666667 } expected [ -0.52, -2.612, 7.786666666666668 ]
+B actual grip { x: 0.45, y: -2.4320000000000004, z: 7.55 } true
+B steps 1282 horizontalMax 0 maxHeightStep 0.029083333333332906 groundSupportErrors 0 [] final { x: 0, y: -2.45, z: 20.6 }
+v3 stable count 66 66 ramp active 0

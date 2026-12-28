@@ -1,0 +1,11 @@
+PASS warm target disposable not Ready, full shadow unchanged/cached, final native 1600 real fence+2RAF owns presentation, no rule mutation
+PASS different pose/input invalidates shadow reuse and normal final rebuild, no repeated warm
+PASS old stage canceled by actual new revision, latest size coalesces
+PASS real warm GPU failure not rebranded as ready or retried indefinitely
+PASS guard: hardware normal native path unchanged
+PASS guard: 1280 normal normal native path unchanged
+PASS guard: auto normal native path unchanged
+PASS guard: formal normal native path unchanged
+PASS guard: playing normal native path unchanged
+PASS guard: photo busy normal native path unchanged
+PASS guard: cached normal native path unchanged

@@ -1,0 +1,46 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+WINDOW_BOUNDARY 1 1 false [ 'orig:aye:upper→lower', 'mirror:aye:lower→upper' ]
+WINDOW_BOUNDARY 2 1 false [
+  'orig:zhou:upper→lower',
+  'mirror:zhou:lower→upper',
+  'orig:cheng:upper→lower',
+  'mirror:cheng:lower→upper'
+]
+WINDOW_BOUNDARY 3 1 true []
+WINDOW_BOUNDARY 4 1 false [ 'orig:chen:upper→lower', 'mirror:chen:lower→upper' ]
+WINDOW_BOUNDARY 5 1 false [ 'orig:ji:upper→lower', 'mirror:ji:lower→upper' ]
+WINDOW_BOUNDARY 6 1 false [ 'orig:lin:upper→lower', 'mirror:lin:lower→upper' ]
+WINDOW_BOUNDARY 1 2 false [ 'orig:aye:upper→lower', 'mirror:aye:lower→upper' ]
+WINDOW_BOUNDARY 2 2 false [
+  'orig:zhou:upper→lower',
+  'mirror:zhou:lower→upper',
+  'orig:cheng:upper→lower',
+  'mirror:cheng:lower→upper'
+]
+WINDOW_BOUNDARY 3 2 true []
+WINDOW_BOUNDARY 4 2 true []
+PRESTAGED 3 1 317.350347 606 435
+NATIVE_RIGS prearrival 4 0
+FROZEN_WORKSTATION_MESHES [
+  { station: 3, face: 'A', meshes: 109, nearestZ: -0.9999999999999434 },
+  { station: 3, face: 'B', meshes: 108, nearestZ: -0.9999999999999434 }
+]
+NATIVE_GRIP orig:aye dark:upper:senderGrip 0.02155555899273322
+NATIVE_GRIP orig:zhou station3:upperOriginalGrip 6.355287432313019e-14
+ACTUAL_KEY 3 1 369.033434 1 native hand errs 0.02155555899273322 6.355287432313019e-14
+NATIVE_RIGS returned cabin 4 0
+RETURN_REAL_CABINS 3 1 382.650373 607
+FROZEN_ISLAND_BODY_CLEARANCE 3 {"visitedMeshGroups":215,"instances":38663,"nearTriangles":0,"bodySamples":4670,"hits":[]}
+PRESTAGED 4 2 1574.133616 606 242
+NATIVE_RIGS prearrival 4 0
+FROZEN_WORKSTATION_MESHES [
+  { station: 4, face: 'A', meshes: 110, nearestZ: -1 },
+  { station: 4, face: 'B', meshes: 125, nearestZ: -1 }
+]
+NATIVE_GRIP orig:lin dark:upper:senderGrip 0.02723631964258374
+NATIVE_GRIP orig:chen station4:upperOriginalGrip 4.996003610813204e-16
+ACTUAL_KEY 4 2 1634.383541 2 native hand errs 0.02723631964258374 4.996003610813204e-16
+NATIVE_RIGS returned cabin 4 0
+RETURN_REAL_CABINS 4 2 1648.350487 607
+FROZEN_ISLAND_BODY_CLEARANCE 4 {"visitedMeshGroups":235,"instances":10622,"nearTriangles":0,"bodySamples":5934,"hits":[]}
+INTEGRATED_RESULT {"frozen":"6cfca61dc16550a8b3f1e4b2fd899fc14dac7d45b9f1ca759496113e4d55d3a4","stageRows":[{"station":3,"visit":1,"prestageFrames":1041,"signed":369.033434,"aboard":372.533504,"cabin":382.650373,"receiverFrames":423,"senderHand":0.02155555899273322,"receiverHand":6.355287432313019e-14},{"station":4,"visit":2,"prestageFrames":848,"signed":1634.383541,"aboard":1638.233618,"cabin":1648.350487,"receiverFrames":465,"senderHand":0.02723631964258374,"receiverHand":4.996003610813204e-16}],"sceneRows":[{"station":3,"face":"A","meshes":109,"nearestZ":-0.9999999999999434},{"station":3,"face":"B","meshes":108,"nearestZ":-0.9999999999999434},{"station":4,"face":"A","meshes":110,"nearestZ":-1},{"station":4,"face":"B","meshes":125,"nearestZ":-1}],"keys":2,"failed":true,"identityCount":12,"rigCount":12}

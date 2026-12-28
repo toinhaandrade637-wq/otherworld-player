@@ -1,0 +1,72 @@
+--- a/main.js
++++ b/main.js
+@@ -25,7 +25,7 @@
+ // A resized drawing buffer is not a presented frame until its actual GPU
+ // work completes and the browser has had two rendering opportunities.
+ // One in-flight fence owns its revision; newer sizes coalesce and retry.
+-let resizePresentFlight=null,resizeFailedRevision=-1;
++let resizePresentFlight=null,resizeFailedRevision=-1,resizeShadowWarmRevision=-1;
+ function resizeGLCheck(gl){if(gl.isContextLost())throw Error('WebGL 上下文已丢失');const err=gl.getError();if(err!==gl.NO_ERROR)throw Error('WebGL resize render error: 0x'+err.toString(16));}
+ function resizePresentationFrames(){return new Promise((resolve,reject)=>{let a=0,b=0;const timeout=setTimeout(()=>{cancelAnimationFrame(a);cancelAnimationFrame(b);reject(Error('Resize compositor 未在120秒内完成呈现机会'));},120000);a=requestAnimationFrame(()=>{b=requestAnimationFrame(()=>{clearTimeout(timeout);resolve();});});});}
+ function resizeFailure(revision,err){if(revision!==viewportRevision)return;resizeFailedRevision=revision;bootStatus.resizeError=err.message;bootStatus.resizePending=true;}
+@@ -43,10 +43,59 @@
+   if(bootStatus.resizePending&&revision!==viewportRevision&&window.ep07?.pauseRender)redrawAfterResize();
+  }})();
+ }
++// SwiftShader can exceed the genuine final-presentation fence watchdog
++// when a newly fitted, full-resolution shadow map and a 1.6Mpx main pass
++// are queued together. Stage *the real same-camera shadow maps* separately
++// on a tiny offscreen color target, then present the actual full canvas.
++// Three r160 WebGLShadowMap traverses original object.material and
++// customDepthMaterial, NOT scene.overrideMaterial. The cheap override
++// applies only to this disposable, non-display color pass.
++function pausedShadowWarmKey(){
++ if(!window.ep07?.pauseRender||sessionKind!=='director'||playing||drag||pinchPrev||dive||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||window.ep07?.islandWalk?.pending||equipmentRun&&!equipmentRun.paused||inspectionDirector?.active||paperDirector?.active||cabinPhonePreview||stage2Preview||stage3Preview||stage5Preview||photoDrainBusy||photoFaceQueue.size||window.ep07.photoState!=='complete')return null;
++ return [selected,mode,camKey,state?.elapsed,quality,lastInput,scene.environment?.uuid,cam.position.x,cam.position.y,cam.position.z,cam.quaternion.x,cam.quaternion.y,cam.quaternion.z,cam.quaternion.w,cam.fov,cam.aspect,...cam.projectionMatrix.elements].join('|');
++}
++function shouldStagePausedHighShadow(gl){
++ return bootStatus.device==='software-confirmed'&&quality==='high'&&gl.drawingBufferWidth*gl.drawingBufferHeight>=1400000&&resizeShadowWarmRevision!==viewportRevision&&renderer.shadowMap.enabled&&!renderer.shadowMap.autoUpdate&&renderer.shadowMap.needsUpdate&&renderer.getRenderTarget()===null&&scene.overrideMaterial===null&&pausedShadowWarmKey()!==null;
++}
++function stagePausedHighShadow(gl){
++ const revision=viewportRevision,flight={revision,width:gl.drawingBufferWidth,height:gl.drawingBufferHeight,phase:'shadow-warm'};
++ resizeShadowWarmRevision=revision;resizePresentFlight=flight;
++ const trace={revision,phase:'rendering',started:performance.now()-appStart,finalWidth:flight.width,finalHeight:flight.height};
++ bootStatus.resizeShadowWarm=trace;
++ (async()=>{let rt=null,cheap=null;
++  try{
++   resizeGLCheck(gl);
++   // Never resize the actual drawing buffer or actual light shadow targets.
++   rt=new T.WebGLRenderTarget(64,Math.max(16,Math.round(64*flight.height/flight.width)),{depthBuffer:true,stencilBuffer:false});
++   cheap=new T.MeshBasicMaterial({color:0x000000,colorWrite:false,depthWrite:false,depthTest:false});
++   const old=renderer.getRenderTarget(),oldOverride=scene.overrideMaterial,vp=new T.Vector4(),sc=new T.Vector4(),sct=renderer.getScissorTest();
++   renderer.getViewport(vp);renderer.getScissor(sc);
++   try{scene.overrideMaterial=cheap;renderer.setRenderTarget(rt);renderer.render(scene,cam);}
++   finally{scene.overrideMaterial=oldOverride;renderer.setRenderTarget(old);renderer.setViewport(vp);renderer.setScissor(sc);renderer.setScissorTest(sct);}
++   // The actual renderer, not this policy, consumes shadowMap.needsUpdate.
++   // The offscreen submission is not a display frame and cannot mark ready.
++   trace.submitted=performance.now()-appStart;trace.phase='fence';resizeGLCheck(gl);
++   const key=pausedShadowWarmKey();
++   await bootFrameWait(gl,false);if(revision!==viewportRevision)return;resizeGLCheck(gl);
++   trace.fenceComplete=performance.now()-appStart;trace.phase='complete';
++   const valid=key!==null&&key===pausedShadowWarmKey()&&!renderer.shadowMap.needsUpdate;
++   trace.cachedShadowValid=valid;
++   if(!valid)renderer.shadowMap.needsUpdate=true;
++  }catch(e){trace.phase='error';trace.error=e.message;resizeFailure(revision,e);}
++  finally{
++   rt?.dispose();cheap?.dispose();
++   if(resizePresentFlight===flight)resizePresentFlight=null;
++   // A new revision, pose or actual light change may need a fresh shadow;
++   // this revision attempts staging only once. Real final canvas rendering
++   // and its own existing fence+double-RAF still own presentedViewportRevision.
++   if(bootStatus.resizePending&&resizeFailedRevision!==viewportRevision&&window.ep07?.pauseRender)redrawAfterResize();
++  }
++ })();
++}
+ function redrawAfterResize(){
+  if(resizeRedrawPending||resizePresentFlight||resizeFailedRevision===viewportRevision||!bootStatus.resizePending)return;
+  resizeRedrawPending=true;requestAnimationFrame(()=>{resizeRedrawPending=false;if(!window.ep07?.ready||initialFrameWaiting||!bootStatus.resizePending||resizePresentFlight||resizeFailedRevision===viewportRevision)return;
+-  const gl=renderer.getContext();try{resizeGLCheck(gl);renderer.render(scene,cam);markResizeFrame();markPhotoFrame();}catch(e){resizeFailure(viewportRevision,e);}
++  const gl=renderer.getContext();try{resizeGLCheck(gl);if(shouldStagePausedHighShadow(gl)){stagePausedHighShadow(gl);return;}renderer.render(scene,cam);markResizeFrame();markPhotoFrame();}catch(e){resizeFailure(viewportRevision,e);}
+  });
+ }
+ renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0x9baaad,.00143);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality='auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=true,dive=null,viewFree=false;let mats=createMats(),helpers=sceneHelpers,ctx={THREE:T,renderer,scene,mats,helpers};
