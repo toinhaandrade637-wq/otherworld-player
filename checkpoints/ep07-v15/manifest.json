@@ -33,22 +33,29 @@
     {
       "file": "inspection-carrier.js",
       "checkpoint": "inspection-carrier.js.patch",
-      "sha256": "19dec4f577072c24030ccc81986a783db64c15d6be2e0e4e543c0d9cbd12356d",
-      "bytes": 13369,
+      "sha256": "f700912f0c20356da922bdcf6626c5a42a59b337d0de2a6fabe37d7f4f52f7c6",
+      "bytes": 13707,
       "kind": "patch"
+    },
+    {
+      "file": "inspection-lin-director.js",
+      "checkpoint": "inspection-lin-director.js",
+      "sha256": "7abea5f8b9273b49a1bc2609b3e7e363bca110a0ec950145b6e88bbf89f9c6f4",
+      "bytes": 2968,
+      "kind": "direct"
     },
     {
       "file": "islands.js",
       "checkpoint": "islands.js.patch",
-      "sha256": "e439f9bfd276527263436371f9a6483006e5fd64fc7bb62d3723a9df7aed1120",
-      "bytes": 37061,
+      "sha256": "b9e0760ea4d1a3e15a9b58f9222982a8ec1eaefa8ed4409d3f56b82b74c38dc8",
+      "bytes": 39709,
       "kind": "patch"
     },
     {
       "file": "main.js",
       "checkpoint": "main.js.patch",
-      "sha256": "5236188b5a0a9b55e31d363bff9801c9bbdbc492f974b0037ea532e6056fe726",
-      "bytes": 79920,
+      "sha256": "6eb8ffe825a3365fca2bcbe863c849b75c6d00f8fe0781f9617c535b6835f433",
+      "bytes": 86177,
       "kind": "patch"
     },
     {
@@ -68,8 +75,8 @@
     {
       "file": "pack.py",
       "checkpoint": "pack.py.patch",
-      "sha256": "888a0c3a97a8325e0cf0d03e7696fae8c168dcadf582bd590f458253027b64d0",
-      "bytes": 1621,
+      "sha256": "3ce620e878a9b4f86c0e64276bbbf0ee47737042abd5183e9c94f488b45d297c",
+      "bytes": 1650,
       "kind": "patch"
     },
     {
@@ -149,5 +156,7 @@
       "bytes": 3430,
       "kind": "patch"
     }
-  ]
+  ],
+  "review_candidate_raw_sha256": "cf8c3356b042043aff1a280b8e193dd8f214f2371e932b17eeace6e671a3a93f",
+  "review_status": "actual high-resolution gallery in progress; formal 6 optical view and cross-stop actor continuity not proven"
 }

@@ -101,8 +101,9 @@
 +  // Landing guard on six's unused side, its north side remains open.
 +  let endPts={gate:localPoint(.60,0),landing:landCenter,stairStart,stairEnd:[stairStart[0]+stairDir[0]*steps*tread,ny,stairStart[2]+stairDir[1]*steps*tread],floorY};
 +  stations.set(s,{g,curve,landing,threshold,endPts});if(s===5)sign=m.stationSign;return stations.get(s);
-@@ -49 +104,10 @@
+@@ -49,2 +104,11 @@
 - function place(s,q){if(!stations.has(s))return false;owner=s;p=Math.max(0,Math.min(1,q));const g=stations.get(s).g;if(body.parent!==g)g.add(body);body.position.copy(at(s,p));let tangent=stations.get(s).curve.getTangentAt(p);body.rotation.set(0,-Math.atan2(tangent.z,tangent.x),0);body.visible=g.visible;g.updateWorldMatrix(true,true);return true;}
+- function reset(){owner=0;p=1;pigment=false;red.visible=false;trace=[];body.removeFromParent();return true;}
 + function carriageWheelPose(s,p){
 +  const curve=stations.get(s).curve,L=curve.getLength(),centre=curve.getPointAt(p),inverse=body.quaternion.clone().invert();
 +  // Individual bogie axles sample true rail arclength, including terminal
@@ -112,7 +113,8 @@
 +  for(let {w,side,axle} of wheelMeshes){let {a:q,dir}=sample(p*L+axle),perp=v(-dir.z,0,dir.x),axis=perp.clone().applyQuaternion(inverse),loc=q.addScaledVector(perp,side).sub(centre).applyQuaternion(inverse);w.position.set(loc.x,railY+.012,loc.z);w.quaternion.setFromUnitVectors(v(0,1,0),axis);w.rotateY((p*L)/.055);}
 + }
 + function place(s,q){if(!stations.has(s))return false;owner=s;p=Math.max(0,Math.min(1,q));const g=stations.get(s).g;if(body.parent!==g)g.add(body);body.position.copy(at(s,p));let tangent=stations.get(s).curve.getTangentAt(p);body.rotation.set(0,-Math.atan2(tangent.z,tangent.x),0);carriageWheelPose(s,p);gate.rotation.y=0;for(let r of stations.values())r.threshold.rotation.z=-Math.PI/2;body.visible=g.visible;g.updateWorldMatrix(true,true);return true;}
-+ function setGate(open){if(open&&(!owner||p<.999999))return false;gate.rotation.y=open?-Math.PI/2:0;stations.get(owner).threshold.rotation.z=open?0:-Math.PI/2;stations.get(owner).g.updateWorldMatrix(true,true);body.updateWorldMatrix(true,true);return true;}
++ function setGate(open){if(!owner||open&&p<.999999)return false;gate.rotation.y=open?-Math.PI/2:0;stations.get(owner).threshold.rotation.z=open?0:-Math.PI/2;stations.get(owner).g.updateWorldMatrix(true,true);body.updateWorldMatrix(true,true);return true;}
++ function reset(){gate.rotation.y=0;for(let r of stations.values()){r.threshold.rotation.z=-Math.PI/2;r.g.updateWorldMatrix(true,true);}owner=0;p=1;pigment=false;red.visible=false;trace=[];body.removeFromParent();return true;}
 @@ -55 +119 @@
 - return {register,start,travel,rub,cutToSix,reset,body,contact,red,stations,setVariant(text){for(const q of stations.values())q.g.visible=!!text;body.visible=!!text;},inspect(){return {owner,progress:p,pigment,entity:body.uuid,trace:trace.slice(),nonScoring:true,interIslandRouteModeled:false};}};
 + return {register,start,travel,rub,cutToSix,reset,body,contact,red,gate,setGate,stations,dimensions:{floorW,floorD,floorY,bottomY,railY,lipZ},setVariant(text){for(const q of stations.values())q.g.visible=!!text;body.visible=!!text;},inspect(){return {owner,progress:p,pigment,entity:body.uuid,trace:trace.slice(),nonScoring:true,interIslandRouteModeled:false};}};
