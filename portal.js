@@ -137,14 +137,34 @@
       clearTimer();
       status('页面打开失败，请重新选择场景。', 'error');
     });
-    // The actual preview src is selected synchronously on scenechange; allow its high-priority request
-    // to be dispatched before starting the archive wrapper. Never retain another scene frame.
+    // Start the heavy document only after the actual poster has decoded and
+    // had a rendering opportunity, or a short bounded deadline. Return the
+    // gate starter so render() can first dispatch the synchronous scenechange.
+    // Generation and activeFrame checks prevent stale promises launching old
+    // archives. A scene with no poster starts immediately.
     host.appendChild(frame);
-    launchTimer=setTimeout(()=>{launchTimer=null;if(activeFrame!==frame||token!==generation)return;started=true;frame.src=url.href;},90);
-    timeout = setTimeout(() => {
-      if (activeFrame !== frame || token !== generation || phase !== 'loading') return;
-      status('场景仍在载入，请稍候。', 'loading');
-    }, 16000);
+    return function afterPreview(gate){
+      const launch=reason=>{
+        if(activeFrame!==frame||token!==generation||started)return;
+        if(launchTimer!==null)clearTimeout(launchTimer);launchTimer=null;
+        started=true;
+        const perf=window.OWPortalTiming;
+        if(perf&&perf.scene===row.id&&Number.isFinite(perf.sceneStartedAt)){
+          perf.iframeLaunch=performance.now()-perf.sceneStartedAt;
+          perf.previewGateOutcome=reason;
+        }
+        frame.src=url.href;
+        timeout=setTimeout(()=>{
+          if(activeFrame!==frame||token!==generation||phase!=='loading')return;
+          status('场景仍在载入，请稍候。','loading');
+        },16000);
+      };
+      if(!gate||typeof gate.then!=='function'){launch('no-preview');return;}
+      // Never wait indefinitely for failed requests or suspended RAF in a
+      // background tab. This is a timer deadline, not proof of paint.
+      launchTimer=setTimeout(()=>launch('preview-deadline'),650);
+      Promise.resolve(gate).then(reason=>launch(reason||'preview-opportunity'),()=>launch('preview-error'));
+    };
   }
   function render(force = false) {
     if (!mounted) return;
@@ -155,6 +175,7 @@
     updateNav();
     document.documentElement.dataset.portalScene = row?.id || 'overview';
     const url = entryURL(row);
+    let afterPreview=null;
     if (!url) {
       if (fakeFullscreen || isNativeFullscreen()) void exitFullscreen();
       discardFrame();
@@ -177,10 +198,12 @@
       }
     } else {
       title(row.title || row.name || row.id);
-      openFrame(row, url);
+      afterPreview=openFrame(row, url);
     }
     updateActions();
-    window.dispatchEvent(new CustomEvent('otherworld:scenechange', { detail: { id: current, row: row || null, available: !!url } }));
+    const detail={id:current,row:row||null,available:!!url,previewGate:null};
+    window.dispatchEvent(new CustomEvent('otherworld:scenechange',{detail}));
+    afterPreview?.(detail.previewGate);
   }
   function navigate(id) {
     if (id === null || id === undefined || id === '' || id === 'home' || id === 'overview') {

@@ -1,0 +1,672 @@
+{
+  "sourceSHA256": "6cfca61dc16550a8b3f1e4b2fd899fc14dac7d45b9f1ca759496113e4d55d3a4",
+  "lightSHA": "89e2ff82d468d93cfb5302d80281bfa98c89090eca4d8c6853f0bd140bb0d20a",
+  "shots": {
+    "island1_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -67.99999999999997,
+        25.25,
+        319
+      ],
+      "fov": 45,
+      "sha256PNG": "28823b4aed181639f9246554f4ba8600f955f90865e582cf8be1b90457d92696"
+    },
+    "dock1_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -38.99999999999997,
+        11.25,
+        366
+      ],
+      "fov": 52,
+      "sha256PNG": "aa438c343024851cbfe5220f90515b6684e0e25acdebd104fd46729db51fadd9"
+    },
+    "work1_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        11.000000000000027,
+        4.75,
+        427
+      ],
+      "fov": 52,
+      "sha256PNG": "77b1bfe98d2ff815458f7e04da66472d186fd59b668bd766d9ce07449d91f131"
+    },
+    "passenger1_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        3.850000000000026,
+        2.91,
+        415.4
+      ],
+      "fov": 53,
+      "sha256PNG": "ef288f77ff0daffb3216b110f4c8f6257b491011130593860a1710b7a6affdfa"
+    },
+    "waterline1_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        116.80000000000004,
+        1.55,
+        313.64
+      ],
+      "fov": 50.1384551411371,
+      "sha256PNG": "cc0bb17f8b60789439f910df32962c23ee8899ef00bfdcd4f5af690d8c7324a6"
+    },
+    "island1_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -67.99999999999997,
+        -26.45,
+        319
+      ],
+      "fov": 45,
+      "sha256PNG": "bc00ea8275ad4b837115bf92322d5d1c8baed67cd21ec43bd6a2dc41f1e049c3"
+    },
+    "dock1_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -38.99999999999997,
+        -12.45,
+        366
+      ],
+      "fov": 52,
+      "sha256PNG": "227ba4a85c53e6fd4eb2c8020fd2f49a2351daee3cd91230f67be8e20fd274de"
+    },
+    "work1_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -10.999999999999973,
+        -5.949999999999999,
+        427
+      ],
+      "fov": 52,
+      "sha256PNG": "26dc873dfbf5098b8192aac71a2db5937552cc9ecb5b0dd12a4444b002f10e33"
+    },
+    "passenger1_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        3.850000000000026,
+        -4.11,
+        415.4
+      ],
+      "fov": 53,
+      "sha256PNG": "5a65ea39219a7e07ebb02227408240b45d9fa24b3f3c24156a6e8d1b6581ab4f"
+    },
+    "waterline1_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        116.80000000000004,
+        -1.55,
+        313.64
+      ],
+      "fov": 49.11715241612566,
+      "sha256PNG": "cfcbcf5e5d43dfffc7c64ca8b9f57a5ab9d6c362afc4b7fd7c32ce69b900b427"
+    },
+    "corridor": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -12.449999999999974,
+        2.84,
+        412.25
+      ],
+      "fov": 68,
+      "sha256PNG": "308bf934077f8439cd3982bbc00b016ba36c9f9b806ae6f5d432ea884c615a60"
+    },
+    "cabin": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -7.199999999999975,
+        2.4,
+        409.25
+      ],
+      "fov": 72,
+      "sha256PNG": "76e600ef73ff556026f463e227524a325651f3473082c86e8e821b1247cac316"
+    },
+    "keys": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -17.049999999999976,
+        2.92,
+        412.2
+      ],
+      "fov": 59,
+      "sha256PNG": "d162658fd820b3468fcf71687c473c2526a8705e00bcac2b3e129bc280a8d3cd"
+    },
+    "routechart": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        5.500000000000025,
+        2.77,
+        413.98
+      ],
+      "fov": 58,
+      "sha256PNG": "8a6be07f6f40222c819868fd5840d1be124cd308f2c468520fddeff0a30e42e5"
+    },
+    "vessel": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        33.00000000000003,
+        6.5,
+        380
+      ],
+      "fov": 32,
+      "sha256PNG": "21605d7b4709fdd3ea3b31cfd4a9a7f50ac76d3064672365e885e9c6694a36f6"
+    },
+    "vessel-side": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        2.1553783664993414e-14,
+        2.6,
+        352
+      ],
+      "fov": 28,
+      "sha256PNG": "214ff77376a962bce91175b8a238b027d99eb72328cf8a1c5736a27193134a71"
+    },
+    "island2_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        259.5563324412958,
+        21.25,
+        206.43524478543748
+      ],
+      "fov": 45,
+      "sha256PNG": "05d0fa14a637011f393bea7b6086d6ff6e2c140711b033113e4b549cf10995ed"
+    },
+    "work2_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        355.9889998386619,
+        5.85,
+        249.40896534380866
+      ],
+      "fov": 54,
+      "sha256PNG": "0e3e27aed3404abffb74b2c3b15d8f252b8122c406167ca4a1ceb698c31f4484"
+    },
+    "island2_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        259.5563324412958,
+        -22.45,
+        206.43524478543748
+      ],
+      "fov": 45,
+      "sha256PNG": "5ccb2a16944ad81cf7c65629c7012b50bcc35db28e851ebbb0a1ba0a758106be"
+    },
+    "work2_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        355.9889998386619,
+        -7.049999999999995,
+        249.40896534380866
+      ],
+      "fov": 54,
+      "sha256PNG": "f1efb0d30da7b5df4c26e2a176ea5dd1290483fb502aa057cb385ee94c210f39"
+    },
+    "mirror_A": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        361.5965327043252,
+        2.8822532791484132,
+        209.2168514765978
+      ],
+      "fov": 12,
+      "sha256PNG": "abac6527ffcd42af5dd949b71f492bde67f69f656736b2a9b0b1dd35c2360c77"
+    },
+    "mirror_B": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        361.5418773948058,
+        -4.082253279148413,
+        209.21040474797678
+      ],
+      "fov": 10,
+      "sha256PNG": "ce933078dfd551fc671bd0266cc46c300e8947cd8e9561ae5f577f4c6bed789e"
+    },
+    "island3_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        243.76210380723595,
+        27.25,
+        -215.79165124598848
+      ],
+      "fov": 45,
+      "sha256PNG": "01585cc74c5387fa5a4e9b4b3d7b42699ea1203b1943e4abe2913c79777ce837"
+    },
+    "work3_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        354.4460598986377,
+        8,
+        -178.08141571295786
+      ],
+      "fov": 52,
+      "sha256PNG": "a4d33e738afb336e0111fcd74789412e6f37386ded098107636e0a323f4a9b1d"
+    },
+    "island3_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        243.76210380723595,
+        -28.45,
+        -215.79165124598848
+      ],
+      "fov": 45,
+      "sha256PNG": "88ab44ffbb5a822c041fd9e0fb3347f6491df6a580ad174184c93442e314bfaa"
+    },
+    "work3_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        354.4460598986377,
+        -9.199999999999998,
+        -178.08141571295786
+      ],
+      "fov": 52,
+      "sha256PNG": "e2642a426044c4fe7f0c03c02ab8cd7effc9de3205620d254302ce079dac5cf6"
+    },
+    "island4_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        76.00000000000001,
+        25.25,
+        -312
+      ],
+      "fov": 45,
+      "sha256PNG": "9570413e7120b18f7fef23aee6aa28dd2152615941605204f9c39de2e4108dfd"
+    },
+    "work4_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        17.00000000000003,
+        9.75,
+        -437.5
+      ],
+      "fov": 52,
+      "sha256PNG": "affc129f259931ed329e7d0087198dc719b39951d01dbd47818311e408ceb84e"
+    },
+    "island4_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        76.00000000000001,
+        -26.45,
+        -312
+      ],
+      "fov": 45,
+      "sha256PNG": "730c4d5f06aab2deb6c8c3881ac6650a03f02455b64b8be73bf3e7ac43582e19"
+    },
+    "work4_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -6.999999999999971,
+        -10.95,
+        -437.5
+      ],
+      "fov": 52,
+      "sha256PNG": "ac05b3f678579b427675055497fe30561be247f9c8f86ef61c59ddc55ffcab3b"
+    },
+    "terminal_1642": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -15.999999999999975,
+        11,
+        -417
+      ],
+      "fov": 46,
+      "sha256PNG": "eb612822b0dba0fa79dcee39b136b93cf33cc6f7e4697d39c0657cf1bf784b79"
+    },
+    "terminal_1651": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -16.778371672404006,
+        11,
+        -416.9694068442224
+      ],
+      "fov": 46,
+      "sha256PNG": "f71a233af963e7e6fe12a1d8354eb6962b23306a2a6d309a65a172f660c1185c"
+    },
+    "terminal_1668": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -29.999532971089025,
+        11,
+        -416.22713513359093
+      ],
+      "fov": 46,
+      "sha256PNG": "9e3c4def5bdcdf4eecdf176fb1c7a1a4bd47b5acdb6ca6039df1820ebc391b2c"
+    },
+    "terminal_slots": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -23.048002677115775,
+        2.58,
+        -408.8565024218102
+      ],
+      "fov": 73,
+      "sha256PNG": "08de94be87cbadfd850bcdadf7ea4a56bcf5804e57111379feee75b75bac76d0"
+    },
+    "island5_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -306.03005299966696,
+        26.25,
+        -103.94039956158052
+      ],
+      "fov": 45,
+      "sha256PNG": "28575af86a243eaa34349edcf5f8c3b37d8e56d71d2531d199196c669af5ae05"
+    },
+    "work5_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -365.2880379443385,
+        9.25,
+        -236.3025588832578
+      ],
+      "fov": 52,
+      "sha256PNG": "185314f3104ec1d6754f3d95fc6c0661094c58b05b63103f5dafdb2ef002d46c"
+    },
+    "island5_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -306.03005299966696,
+        -27.45,
+        -103.94039956158052
+      ],
+      "fov": 45,
+      "sha256PNG": "5d256cdf6e25b7d70b7cb406855bcadfc26e2fd819883c54d8dcfc54d04a7428"
+    },
+    "work5_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -368.7210506462307,
+        -8.95,
+        -231.35640646055117
+      ],
+      "fov": 48,
+      "sha256PNG": "b95e9e532d4258363c80eb818657e7f001ae49684335613af4ba4d2bc4fcf6f7"
+    },
+    "red_sign_actual_eye": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -372.5184227020678,
+        -4.1,
+        -222.579165124599
+      ],
+      "fov": 51,
+      "sha256PNG": "a05a918bb1d421ccce8cfa3e07febb47b93dac095836e52c45faf887e716cfbd"
+    },
+    "island6_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -313.7621038072359,
+        26.25,
+        94.54809471616714
+      ],
+      "fov": 46,
+      "sha256PNG": "e1766cf50da0831a574401c823189f0941a07aa9f24be4e0f6cceb94cfa0c26a"
+    },
+    "dock6_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -295.4652977851045,
+        11.25,
+        220.2390923627309
+      ],
+      "fov": 52,
+      "sha256PNG": "a7e07b4fa9ddafc3a5e5d3080eef2b3a8b82954d4663e6330ce8121e61137c31"
+    },
+    "work6_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -370.11335549164403,
+        5.75,
+        252.94486372867098
+      ],
+      "fov": 56,
+      "sha256PNG": "6b20aee8607706c93b2f87936e923c28c1e52f7e685d002a9969ee92ff5ecd26"
+    },
+    "passenger6_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -357.82195273205576,
+        2.91,
+        211.03419780457014
+      ],
+      "fov": 53,
+      "sha256PNG": "ea61bc35fd325f52745a0372e971b5a5c639b43ef98ac205aeab1284daf9d82c"
+    },
+    "waterline6_upper": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -180.18659758202847,
+        1.55,
+        270.3076581449592
+      ],
+      "fov": 36.640895604682406,
+      "sha256PNG": "4e339071c8c4030dd5c76086f170e287feebe3e40e4ae2faa057f1e9295baa23"
+    },
+    "island6_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -313.7621038072359,
+        -27.45,
+        94.54809471616714
+      ],
+      "fov": 46,
+      "sha256PNG": "796c31c6ad51f576c692509299cd61938508db29d28bb7f4f1954f2327a27804"
+    },
+    "dock6_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -295.4652977851045,
+        -12.45,
+        220.2390923627309
+      ],
+      "fov": 52,
+      "sha256PNG": "763d11131856808c07aaa22a2d40bbad53f8b72c541fc0081cbd59623414aac7"
+    },
+    "work6_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -372.71143170299734,
+        -6.950000000000005,
+        254.44486372867098
+      ],
+      "fov": 56,
+      "sha256PNG": "8c570b89af339722378e247c1214fdf37a95237fdbba9cb5269601fa0d57b365"
+    },
+    "passenger6_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -357.82195273205576,
+        -4.11,
+        211.03419780457014
+      ],
+      "fov": 53,
+      "sha256PNG": "f64da6d03053427575abf9acd88d834fa825a9887876f6ae47f16669db8aa5d3"
+    },
+    "waterline6_lower": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -180.18659758202847,
+        -1.55,
+        270.3076581449592
+      ],
+      "fov": 40.49142680351841,
+      "sha256PNG": "5b05678cfb210707652d81b6cc166d0ded0b773a61e149909d00b58f2c55cded"
+    },
+    "warehouse_A": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -407.5565531704754,
+        4.3,
+        250.89134295109
+      ],
+      "fov": 48,
+      "sha256PNG": "8a19e2bd1bf8bf6aa9b60e9814be728a621f24afef0bf6a92393f57888f33609"
+    },
+    "warehouse_B": {
+      "nativePixels": [
+        1280,
+        800
+      ],
+      "pose": [
+        -407.5565531704754,
+        -5.500000000000002,
+        250.89134295109
+      ],
+      "fov": 48,
+      "sha256PNG": "df3f05af53d717e7b4407e87d0a8df6dd12fe5aaaf180e191fef0d69a4fffc63"
+    }
+  },
+  "errors": [],
+  "httpErrors": [],
+  "notes": "native auto-quality software WebGL captures at 1280x800; not a Windows performance benchmark"
+}

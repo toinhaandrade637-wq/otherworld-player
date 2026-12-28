@@ -36,7 +36,7 @@ const CAM_GROUP={
 };
 function ep07Adapter(where,outerFrame){
  const w=where.win,d=where.doc,$=id=>d.getElementById(id);
- let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;let lightingInit=false,islandError=null;
+ let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;let lightingInit=false,lightingScheduled=false,islandError=null;
  const modeModule=()=>window.OWStudioMode;
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
  attachMode();
@@ -68,6 +68,7 @@ function ep07Adapter(where,outerFrame){
   }finally{bridgeWalkBusy=false;}
  }
  function modeOpen(){const m=modeModule();if(m?.state){let s=m.state();if(s&&typeof s.open==='boolean')return s.open;}return $('unfold')?.getAttribute('aria-expanded')==='true'||d.body.classList.contains('panelOpen')&&!d.body.classList.contains('collapsed');}
+ async function returnDirector(){if(!ready()||w.ep07?.sessionKind?.()==='director')return false;const b=$('manual');if(isDisabled(b))return false;b.click();if(w.ep07?.sessionKind?.()!=='director')return false;toggleNativePanel(false);modeModule()?.setGameplay?.(null);camKey='dock';modified=false;return true;}
  function toggleNativePanel(force,category='look'){
   attachMode();const show=typeof force==='boolean'?force:!modeOpen();
   const m=modeModule();if(m?.open&&m?.close){if(show)m.open(category);else m.close();return true;}
@@ -86,7 +87,8 @@ function ep07Adapter(where,outerFrame){
  }
  function onMove(ev){if(ev.buttons&&ev.target?.tagName==='CANVAS'&&!walkActive())modified=true;}
  d.addEventListener('click',onNativeClick);d.addEventListener('pointermove',onMove,{passive:true});
- const ready=()=>!disposed&&!!w.ep07?.ready;
+ const boot=()=>{const b=w.EP07BootStatus;return b?{phase:b.phase,error:b.error||null,firstPresented:b.firstPresented===true,device:b.device,marks:{...b.marks},frame:b.frame||null,resizePending:!!b.resizePending,photo:w.ep07?.photoState||'loading'}:null};
+ const ready=()=>!disposed&&!!w.ep07?.ready&&(!w.EP07BootStatus||w.EP07BootStatus.firstPresented===true&&!w.EP07BootStatus.error);
  function cameraRows(){
   let a=Array.from(d.querySelectorAll('button[data-cam]'));if($('overview'))a.unshift($('overview'));
   const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
@@ -177,7 +179,7 @@ function ep07Adapter(where,outerFrame){
   if(camKey==='vessel'&&w.ep07?.setShipExteriorView){const current=w.ep07.getShipExteriorView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['side','正侧'],['angle','斜侧'],['pad','压舷近景']]){const key='space:vessel:'+id,disabled=walkActive()||walkPending()||(id==='pad'&&!st.docked);space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setShipExteriorView(id)===true);}}
   if(director&&camKey==='passenger'&&w.ep07?.setPassengerView){const current=w.ep07.getPassengerView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['towardShore','船上看岸'],['towardShip','岸上看船']]){const key='space:passenger:'+id,disabled=walkActive()||walkPending()||!st.docked;space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setPassengerView(id)===true);}}
   if(director&&camKey==='terminal'&&w.ep07?.setTerminalFraming){const current=w.ep07.getTerminalFraming?.()||'wide';for(const [id,label] of [['wide','归途全景'],['slots','六槽近景']]){const key='space:terminal:'+id,disabled=walkActive()||walkPending();space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setTerminalFraming(id)===true);}}
-  const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit){lightingInit=true;if(L.getMode(w)==='original'){try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}}}const active=L.getMode(w);for(const [mode,label] of [['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']]){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
+  const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit&&!lightingScheduled&&w.ep07?.sessionKind?.()==='director'&&!walkActive()){lightingScheduled=true;const applyDefault=()=>{lightingScheduled=false;if(disposed||!outerFrame?.isConnected||w.ep07?.sessionKind?.()!=='director'||walkActive())return;lightingInit=true;if(L.getMode(w)==='original'){const mark=w.EP07BootStatus?.marks,t=w.performance?.now?.()||performance.now();try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}if(mark)mark.defaultLightingCPU=(w.performance?.now?.()||performance.now())-t;}publish(true);};if(window.requestIdleCallback)window.requestIdleCallback(applyDefault,{timeout:1500});else setTimeout(applyDefault,0);}const active=L.getMode(w);for(const [mode,label] of [['sun','晴日'],['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']].filter(([mode])=>!!L.labels?.[mode])){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
   const settings=group('settings','观察设置');
   add(settings,'settings:quality',$('quality'),{label:'画质'});
   add(settings,'settings:reset',$('reset'),{disabled:walkActive()||isDisabled($('reset')),after(){modified=false;}});
@@ -194,12 +196,12 @@ function ep07Adapter(where,outerFrame){
   attachMode();let wa=walkActive();if(wa!==prevWalk){prevWalk=wa;modeModule()?.setGameplay?.(wa?true:null);}
   const {groups}=collect(),cameras=cameraRows(),activeCamera=cameras.find(c=>c.active)?.id||null;
   const st=d.querySelector('#stations .current,#stations .active'),mode=d.querySelector('[data-mode].active');
-  return {cameras,activeCamera,cameraModified:modified,groups,nativePanel:{available:!!$('unfold'),open:modeOpen()},
+  return {cameras,activeCamera,cameraModified:modified,groups,scope:w.ep07?.sessionKind?.()||'director',boot:boot(),nativePanel:{available:!!$('unfold'),open:modeOpen()},
    readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,freeWalking:freeWalk(),canFreeWalk:typeof w.ep07?.openWalkAtCamera==='function',islandWalking:freeWalk(),islandWalkPending:walkPending(),islandWalkError:freeState().error||islandError||null,walkLocation:freeWalk()?[freeState().kind==='ship'?'船舱／甲板':'第'+freeState().station+'岛',freeState().face==='B'?'倒面':'正面','自由步行'].join(' · '):'',walkPosition:freeState().position||null,walkFocus:lastWalkFocus}};
  }
  function invoke(id,value){const a=collect().actions.get(id);return a?a(value):false;}
  function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
- return {ready,snapshot,setCamera,invoke,toggleNativePanel,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
+ return {ready,boot,snapshot,setCamera,invoke,toggleNativePanel,returnDirector,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
 }
 function baguaAdapter(where){const w=where.win,model=()=>w.OWBagua;return {ready:()=>!!model()?.ready,snapshot:()=>({...model()?.getState?.(),nativePanel:{available:false,open:false}}),setCamera:id=>model()?.setCamera?.(id),invoke:(id,value)=>model()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
@@ -224,7 +226,7 @@ function ensure(){
 function getState(){
  const a=ensure(),empty={scene:a.scene,ready:false,cameras:[],activeCamera:null,groups:[],nativePanel:{available:false,open:false},error:a.error||null};
  if(!a.adapter)return empty;
- try{let ready=typeof a.adapter.ready==='function'?a.adapter.ready():!!a.adapter.ready;if(!ready)return empty;let x=a.adapter.snapshot?.()||{};let cams=Array.isArray(x.cameras)?x.cameras:[];
+ try{let boot=a.adapter.boot?.()||null,ready=typeof a.adapter.ready==='function'?a.adapter.ready():!!a.adapter.ready;if(!ready)return {...empty,boot,error:boot?.error||empty.error};let x=a.adapter.snapshot?.()||{};let cams=Array.isArray(x.cameras)?x.cameras:[];
  return {...empty,...x,scene:a.scene,ready:true,cameras:cams,groups:Array.isArray(x.groups)?x.groups:[],nativePanel:{...empty.nativePanel,...x.nativePanel},error:null};}
  catch(e){return {...empty,error:String(e?.message||e)};}
 }
@@ -242,7 +244,7 @@ async function run(method,...args){
 function setCamera(id){return run('setCamera',id);}
 function stepCamera(delta){const s=getState(),cams=s.cameras.filter(c=>!c.disabled);if(!cams.length)return Promise.resolve(false);let i=cams.findIndex(c=>c.id===s.activeCamera);if(i<0)return setCamera(delta>0?cams[0].id:cams.at(-1).id);let j=(i+delta+cams.length)%cams.length;return setCamera(cams[j].id);}
 function subscribe(fn){if(typeof fn!=='function')return()=>{};subs.add(fn);fn(getState());return()=>subs.delete(fn);}
-const bridge={getState,setCamera,prevCamera:()=>stepCamera(-1),nextCamera:()=>stepCamera(1),invoke:(id,value)=>run('invoke',id,value),toggleNativePanel:(force,category)=>run('toggleNativePanel',force,category),subscribe,refresh:()=>publish(true)};
+const bridge={getState,setCamera,prevCamera:()=>stepCamera(-1),nextCamera:()=>stepCamera(1),invoke:(id,value)=>run('invoke',id,value),toggleNativePanel:(force,category)=>run('toggleNativePanel',force,category),returnDirector:()=>run('returnDirector'),subscribe,refresh:()=>publish(true)};
 window.OWStudio=window.OtherworldStudio=bridge;
 function start(){clearInterval(timer);publish(true);timer=setInterval(()=>{if(activeFrame())publish();},700);}
 window.addEventListener('otherworld:scenechange',()=>{disconnect();publish(true);});

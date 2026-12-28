@@ -1,0 +1,281 @@
+{
+  "explicitSoftware": true,
+  "steps": [
+    {
+      "label": "startup_real_poster_label",
+      "data": {
+        "poster": true,
+        "ready": false,
+        "label": "静态预览 · 正在载入三维模型"
+      }
+    },
+    {
+      "label": "verified_real_first_present",
+      "data": {
+        "root": {
+          "previewFirstPaint": 3041.10000000149,
+          "previewFirstPaintSource": "element-timing",
+          "previewDecodeReady": 188.40000000037253,
+          "previewPaintOpportunity": 2989.2000000011176,
+          "iframeLaunch": 721.9000000003725,
+          "previewGateOutcome": "preview-deadline",
+          "sceneStartedAt": 214.89999999850988,
+          "elementTimingSupported": true,
+          "liveReady": 44217.10000000149,
+          "materialReady": null,
+          "scene": "ep07"
+        },
+        "externalElementTiming": [
+          {
+            "identifier": "ow-stage-preview-1-1",
+            "renderTime": 3256,
+            "loadTime": 307.09999999962747,
+            "startTime": 3256
+          }
+        ],
+        "boot": {
+          "phase": "interactive",
+          "error": null,
+          "firstPresented": true,
+          "device": "software-confirmed",
+          "marks": {
+            "rendererCreated": 38,
+            "shipBuildStart": 819.6000000014901,
+            "shipBuildDone": 2468.2000000011176,
+            "stationBuildStart": 4343.5,
+            "stationBuildDone": 8372.5,
+            "firstRenderCPU": 27532.099999999627,
+            "firstPresented": 38912.60000000149
+          },
+          "frame": {
+            "draws": 2608,
+            "triangles": 1752338,
+            "width": 800,
+            "height": 500
+          },
+          "resizePending": false,
+          "photo": "loading"
+        },
+        "posterHidden": true,
+        "wall_ms_from_goto": 68797
+      }
+    },
+    {
+      "label": "poster_timing_separate",
+      "data": {
+        "source": "element-timing",
+        "rootPaintMs": 3041.10000000149,
+        "childLaunchMs": 721.9000000003725,
+        "external": [
+          {
+            "identifier": "ow-stage-preview-1-1",
+            "renderTime": 3256,
+            "loadTime": 307.09999999962747,
+            "startTime": 3256
+          }
+        ],
+        "gate": "preview-deadline",
+        "knownPaintBeforeChildLaunch": false
+      }
+    },
+    {
+      "label": "desktop_true_canvas",
+      "data": {
+        "size": [
+          800,
+          500
+        ],
+        "mean": [
+          130.94762175048245,
+          145.52766488818253,
+          146.77025769099785
+        ],
+        "stdev": [
+          41.0342497547078,
+          40.5950851531699,
+          44.13287716180615
+        ],
+        "sha256": "dde7fdf048b5e4760c16b34f03fadfbfc02b84c27b9aa39522e5996f6a16c3ad"
+      }
+    },
+    {
+      "label": "first_real_input_before_or_after_material",
+      "data": {
+        "old": "dock",
+        "ok": true,
+        "next": "vessel"
+      }
+    },
+    {
+      "label": "material_completion_separate",
+      "data": {
+        "boot": {
+          "phase": "interactive",
+          "error": null,
+          "firstPresented": true,
+          "device": "software-confirmed",
+          "marks": {
+            "rendererCreated": 38,
+            "shipBuildStart": 819.6000000014901,
+            "shipBuildDone": 2468.2000000011176,
+            "stationBuildStart": 4343.5,
+            "stationBuildDone": 8372.5,
+            "firstRenderCPU": 27532.099999999627,
+            "firstPresented": 38912.60000000149,
+            "photoSetupComplete": 65888.80000000075,
+            "defaultLightingCPU": 394.40000000037253,
+            "photoPresented": 123906.5
+          },
+          "frame": {
+            "draws": 2608,
+            "triangles": 1752338,
+            "width": 800,
+            "height": 500
+          },
+          "resizePending": false,
+          "photo": "complete"
+        },
+        "timing": {
+          "previewFirstPaint": 3041.10000000149,
+          "previewFirstPaintSource": "element-timing",
+          "previewDecodeReady": 188.40000000037253,
+          "previewPaintOpportunity": 2989.2000000011176,
+          "iframeLaunch": 721.9000000003725,
+          "previewGateOutcome": "preview-deadline",
+          "sceneStartedAt": 214.89999999850988,
+          "elementTimingSupported": true,
+          "liveReady": 44217.10000000149,
+          "materialReady": null,
+          "scene": "ep07"
+        }
+      }
+    },
+    {
+      "label": "paused_renderer_real_resize_commit",
+      "data": {
+        "boot": {
+          "phase": "interactive",
+          "started": 2313.199999999255,
+          "marks": {
+            "rendererCreated": 38,
+            "shipBuildStart": 819.6000000014901,
+            "shipBuildDone": 2468.2000000011176,
+            "stationBuildStart": 4343.5,
+            "stationBuildDone": 8372.5,
+            "firstRenderCPU": 27532.099999999627,
+            "firstPresented": 38912.60000000149,
+            "photoSetupComplete": 65888.80000000075,
+            "defaultLightingCPU": 394.40000000037253,
+            "photoPresented": 123906.5,
+            "lastResizeRendered": 200607.1000000015,
+            "lastResizePresented": 200607.70000000112
+          },
+          "error": null,
+          "device": "software-confirmed",
+          "firstPresented": true,
+          "viewportRevision": 2,
+          "resizePending": false,
+          "frame": {
+            "draws": 2608,
+            "triangles": 1752338,
+            "width": 800,
+            "height": 500
+          },
+          "presentedViewportRevision": 2,
+          "resizeFrame": {
+            "revision": 2,
+            "width": 375,
+            "height": 812
+          },
+          "photo": "complete"
+        },
+        "canvas": [
+          375,
+          812
+        ],
+        "paused": true
+      }
+    },
+    {
+      "label": "mobile_true_canvas_paused_resize",
+      "data": {
+        "size": [
+          375,
+          812
+        ],
+        "mean": [
+          114.42976827094475,
+          128.19469696969696,
+          132.13062982768867
+        ],
+        "stdev": [
+          61.056182540240606,
+          53.434637954937024,
+          52.66296260036013
+        ],
+        "sha256": "3fb3d4396187274f55fec7c0637ec94f2af3791e4cec2673ac581abdf13cbbd9"
+      }
+    },
+    {
+      "label": "formal_paused_resize_no_clock_advance",
+      "data": {
+        "before": 0,
+        "after": 0,
+        "actualResizeDraw": 216871.5
+      }
+    },
+    {
+      "label": "formal_paused_true_canvas",
+      "data": {
+        "size": [
+          390,
+          812
+        ],
+        "mean": [
+          40.47260430667162,
+          55.24248620206468,
+          51.30868769481541
+        ],
+        "stdev": [
+          33.744776532573376,
+          32.600399079447705,
+          32.190297137403704
+        ],
+        "sha256": "4fdd6fe5a74496f1a5b44ce079e1522835efc0ba88dab7465f9c2278bfacc144"
+      }
+    },
+    {
+      "label": "formal_mobile_return_touch_target",
+      "data": {
+        "rect": {
+          "x": 11,
+          "y": 8,
+          "w": 88,
+          "h": 44
+        },
+        "topActions": {
+          "x": 222,
+          "y": 8,
+          "w": 142,
+          "h": 44
+        },
+        "hit": true,
+        "label": "返回导演",
+        "overlap": false
+      }
+    },
+    {
+      "label": "return_director_actual_scope",
+      "data": {
+        "scope": "director",
+        "body": ""
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "passed": true,
+  "browserClean": true,
+  "sourceSHA256": "6cfca61dc16550a8b3f1e4b2fd899fc14dac7d45b9f1ca759496113e4d55d3a4",
+  "notes": "Actual staged unified site; software SwiftShader; timings not Windows benchmark; element timing deadline is reported honestly; static image is not realtime canvas."
+}

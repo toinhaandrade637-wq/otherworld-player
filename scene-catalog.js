@@ -7,7 +7,7 @@ window.SCENE_CATALOG=[
  {id:"ep04",group:"episode",code:"EP04",title:"归铃校园",status:"planned",version:"待制作",description:"广播室、柜巷与签收规则。"},
  {id:"ep05",group:"episode",code:"EP05",title:"机械王国",status:"planned",version:"待制作",description:"机械城市、七接口和受理开关。"},
  {id:"ep06",group:"episode",code:"EP06",title:"梦境集市",status:"planned",version:"待制作",description:"记忆容器、水位、渡灯和绞链衔接。"},
- {id:"ep07",group:"episode",code:"EP07",title:"镜像群岛",status:"ready",version:"V15 · 全岛精修在制版",src:"episodes/ep07/v15/index.html",description:"六岛十二面 · 双重力 · 实体桥梁与交接",details:"双面地编、真实设备与通行精修的在制版本；六岛正式物证视线与跨站连续演员尚未验证。",thumbnail:"episodes/ep07/v15/evidence/dock-thumb.webp",poster:"episodes/ep07/v15/evidence/dock.webp"},
+ {id:"ep07",group:"episode",code:"EP07",title:"镜像群岛",status:"ready",version:"V16 · 实体工位及镜面勘景精修",src:"episodes/ep07/v16/index.html",description:"六岛十二面 · 双重力 · 实体桥梁与交接",details:"实际双面地编、设备、人物与门户精修在制；独立完整正式换层和物证仍在开发。",thumbnail:"episodes/ep07/v16/evidence/dock-thumb.webp",poster:"episodes/ep07/v16/evidence/dock.webp"},
  {id:"ep08",group:"episode",code:"EP08",title:"第零号世界",status:"planned",version:"待制作",description:"答卷、归途与回环。"},
  {id:"props",group:"asset",code:"A24",title:"公共道具",assetTitle:"八卦骰",status:"ready",version:"原始模型",src:"assets/props/bagua.html?v=unfold-20261228",description:"八卦骰 · Bagua_Red.glb"},
 ];
