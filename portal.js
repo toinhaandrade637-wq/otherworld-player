@@ -120,24 +120,24 @@
     frame.style.background = 'transparent';
     activeFrame = frame;
     display(empty, false);
-    status('正在打开场景页面，请稍候…', 'loading');
+    status('载入场景…', 'loading');
     frame.addEventListener('load', () => {
       if (activeFrame !== frame || token !== generation) return;
       clearTimer();
       // The outer HTML load does not guarantee a nested WebGL context, a large
       // archive decode, or ray-tracing prewarm has completed. No false ready claim.
-      status('页面已打开；场景内部加载进度以原制作台为准。', 'page-open');
+      status('页面已打开', 'page-open');
     });
     frame.addEventListener('error', () => {
       if (activeFrame !== frame || token !== generation) return;
       clearTimer();
-      status('页面打开失败。可尝试重新加载或独立打开。', 'error');
+      status('页面打开失败，请重新选择场景。', 'error');
     });
     frame.src = url.href; // assign before append so a blank frame cannot falsely report load
     host.appendChild(frame);
     timeout = setTimeout(() => {
       if (activeFrame !== frame || token !== generation || phase !== 'loading') return;
-      status('页面仍在加载；较大的归档可能需要时间。可等待或独立打开。', 'loading');
+      status('场景仍在载入，请稍候。', 'loading');
     }, 16000);
   }
   function render(force = false) {
@@ -178,7 +178,7 @@
   }
   function navigate(id) {
     if (id === null || id === undefined || id === '' || id === 'home' || id === 'overview') {
-      if (window.location.hash) window.location.hash = '';
+      if (window.location.hash !== '#overview') window.location.hash = 'overview';
       else render(true);
       return true;
     }
@@ -269,6 +269,7 @@
     listener(document, 'fullscreenchange', updateFullscreenUI);
     listener(document, 'webkitfullscreenchange', updateFullscreenUI);
     listener(document, 'keydown', e => { if (fakeFullscreen && e.key === 'Escape') { e.preventDefault(); void exitFullscreen(); } });
+    if (!window.location.hash) window.history.replaceState(null, '', '#ep07');
     render(true);
   }
   window.OtherworldPortal = {

@@ -1,8 +1,7 @@
-# 统一在线制作台
-
-- 项目根 index.html 是唯一的实时场景导航工作台；打开 #ep02、#ep07、#props、#d8 可直达相应场景。其它集数是待制作状态，不虚构交互页面。
-- 每次只创建一个活动 iframe，切换卸载原场景及其 WebGL；重新进入恢复原场景的默认状态。所有已有单页内部控制、原始下载和独立打开继续可用。
-- 新场景完成后：在 episodes/epXX/ 创建经测试的入口及源代码、填写验收，然后更新 scene-catalog.js 的 src、version 和 status；不要在待制作条目提供假模型。
-- GitHub Pages 设置只需一次：Settings → Pages → Deploy from a branch → main → /(root)。.nojekyll 保证大型离线资产目录 _packs 等可正常发布；不需要其他网站账号。网址以 GitHub Pages 设置显示的实际发布地址为准。
-- 桌面与移动端支持收起目录、全屏、重载和独立打开。门户不同时加载多个大型3D制作台；EP02、公共道具、D8 的归档解包后可以正常获得原始 HTML。
-- tools/test_portal.py 提供隔离浏览器回归测试；实际整站还需在真实访问地址验证 HTTP 静态资产及机位交互。Windows GPU性能需独立测试。
+# 统一三维制作台
+- 唯一入口：项目根页面。裸链接进入当前在制 EP07；#overview 为轻量总览。#ep02、#ep07、#props、#d8 直达各场景与公共道具。未制作条目折叠，绝不显示假模型。
+- 按需展开场景目录；默认收起以保留画幅。任一时刻只加载一个场景。内部工具由场景负责，外部不嵌套新菜单。
+- 单一截帧按钮取当前真实渲染画面、保存PNG，不包含网页界面。原始离线大文件仍通过 SHA-256 和恢复脚本保存，线上不展示下载HTML按钮。
+- 新场景完成后，在 episodes/epXX/ 创建经测试的入口、源码和验收，更新 scene-catalog.js，复核现有路由及截图。
+- GitHub Pages Settings → Pages → Deploy from a branch → main → /(root)。.nojekyll 保证 _packs 正常发布。
+- 实际场景可缩放、旋转，场景内规则面板按需开合。不要使用多个WebGL场景并行填充首屏。Windows GPU实机性能仍需测试。

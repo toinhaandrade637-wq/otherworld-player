@@ -9,3 +9,6 @@ V2 的米制船舱、双重力、桥梁、候验/接触操作，均以实体空�
 - 在 src 目录执行 python3 pack.py 构建；使用仓库根 README 中四组 Node 回归。
 
 [AGY V3 十二页参考图册](spec/reference.html)（保留原 PDF，可离线解包）与正文独立。参考图不是精确尺寸图。
+
+## V3 在制版
+[进入 V3](v3/index.html) · [变更/核验说明](v3/README.md) · [独立源码](v3/src/)。V2原版不覆盖。

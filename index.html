@@ -2,107 +2,93 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111817"><title>异界玩家 · 三维制作台</title>
+<meta name="theme-color" content="#131c23"><title>异界玩家 · 三维场景</title>
 <link rel="stylesheet" href="portal.css">
 </head>
 <body>
 <header class="topbar">
- <button class="nav-toggle control" id="nav-toggle" aria-label="打开项目目录" aria-expanded="true" title="项目目录">☰</button>
- <a class="brand" href="#" aria-label="返回制作台首页"><span class="mark"><i></i></span><span><strong>异界玩家</strong><small>OTHERWORLD PLAYER</small></span></a>
- <div class="workspace-label"><span class="divider"></span> 三维制作台 <span class="live-dot"></span></div>
- <a class="repo" href="https://github.com/toinhaandrade637-wq/otherworld-player" target="_blank" rel="noopener">项目仓库 ↗</a>
+ <button class="icon-button" id="nav-toggle" aria-label="场景目录" aria-expanded="false" aria-controls="sidebar" title="场景目录">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1M5.5 16h1"/></svg></button>
+ <a class="brand" href="#overview" aria-label="制作台总览"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m24 3 20 19-5 16-15 7L9 38 4 22z" stroke="currentColor" stroke-width="1.5"/><path d="m24 3 .2 12L44 22 24.2 34.5 9 38M4 22l20.2-7 15 23M24.2 34.5 24 45" stroke="currentColor" stroke-width="1.2"/><path d="m24.2 15 10 10.2-10 9.3-10-9.3z" fill="#e4b971" opacity=".91"/></svg><span>异界玩家</span></a>
+ <div class="selection"><span id="portal-badge" class="code">场景</span><strong id="portal-title">三维场景</strong><span id="portal-version" class="version"></span></div>
+ <div class="top-actions"><span id="portal-status" role="status" aria-live="polite">选择场景</span>
+  <button class="icon-button capture" data-portal-action="capture" aria-label="导出当前三维画面 PNG" title="导出当前三维画面 PNG" disabled>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h4l1.6-2h4.8L16 7h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>截图</span>
+  </button>
+  <button class="icon-button" data-portal-action="fullscreen" aria-label="全屏查看" title="全屏查看" aria-pressed="false" disabled>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M8.5 3.5h-5v5m12-5h5v5m0 7v5h-5m-7 0h-5v-5"/></svg>
+  </button>
+ </div>
 </header>
-<div class="app" id="app">
- <aside class="sidebar" id="sidebar" aria-label="项目目录">
-   <div class="side-top"><div class="eyebrow">PROJECT EXPLORER</div><h2>场景与道具</h2><input id="filter" type="search" placeholder="搜索场景、编号或道具" aria-label="搜索场景和道具"></div>
-   <nav id="catalog" aria-label="场景与道具"></nav>
-   <div class="sidebar-bottom">
-    <a href="scripts/README.md" target="_blank" rel="noopener">剧本与资产表 ↗</a>
-    <a href="docs/production-standard.md" target="_blank" rel="noopener">制作标准 ↗</a>
-    <a href="docs/asset-manifest.json" target="_blank" rel="noopener">资产台账 ↗</a>
-    <span>已发布与在制 · 统一版本入口</span>
-   </div>
+<div id="app" class="app">
+ <aside id="sidebar" class="sidebar" aria-label="场景与道具目录">
+  <div class="side-head"><span>场景与道具</span><button type="button" class="drawer-close" aria-label="收起目录" id="drawer-close">×</button></div>
+  <nav id="catalog"></nav>
+  <div class="side-note">
+   <a href="docs/production-standard.md">制作标准 <span>↗</span></a>
+   <a href="docs/asset-manifest.json">资产台账 <span>↗</span></a>
+  </div>
  </aside>
- <button id="backdrop" class="backdrop" aria-label="关闭项目目录"></button>
- <main class="main-area" id="main-area">
-   <section class="toolbar" aria-label="当前场景控制">
-     <div class="selection"><span id="portal-badge" class="mode-badge">制作总览</span><strong id="portal-title">选择一个场景或道具</strong><span id="portal-version" class="version"></span></div>
-     <div class="tools">
-       <button class="control" data-portal-action="reload" title="重新加载当前场景" aria-label="重新加载">↻ <span>重载</span></button>
-       <button class="control" data-portal-action="fullscreen" title="全屏勘景" aria-label="全屏勘景">⛶ <span>全屏</span></button>
-       <a class="control" data-portal-action="open" title="独立打开或下载" aria-label="独立打开">↗ <span>独立打开</span></a>
-       <button class="control" data-portal-action="close" title="返回总览" aria-label="关闭当前场景">× <span>关闭</span></button>
+ <button id="backdrop" class="backdrop" aria-label="关闭目录"></button>
+ <main id="main-area" class="main-area" aria-label="三维实时场景">
+   <section id="portal-view" class="viewport" aria-label="三维实时渲染" aria-live="off">
+    <div id="portal-empty" class="empty">
+     <div id="welcome" class="welcome">
+      <h1>制作场景<span>已归档</span></h1>
+      <p>选择场景，进入同一工作台中的原始三维视图。</p>
+      <div id="quicklinks" class="quicklinks"></div>
      </div>
-   </section>
-   <section id="portal-view" class="viewport" aria-label="三维实时预览" aria-live="off">
-     <div id="portal-empty" class="empty">
-       <div id="welcome" class="welcome">
-         <div class="eyebrow accent">WORLD BUILDING / PRODUCTION</div>
-         <h1>每个世界，<br>一个工作空间。</h1>
-         <p>在同一页面切换各集三维场景、公共道具与八卦骰。只加载当前选择，保留各资产的原始交互、机位与下载入口。</p>
-         <div class="quicklinks">
-           <a href="#ep02" data-scene="ep02" class="quick"><span>EP02 · V18</span><b>重力倒置城市</b><small>进入场景 ↗</small></a>
-           <a href="#ep07" data-scene="ep07" class="quick"><span>EP07 · V2</span><b>镜像群岛</b><small>进入场景 ↗</small></a>
-           <a href="#props" data-scene="props" class="quick"><span>公共道具</span><b>腕环 · 机关 · 主钟</b><small>进入资产台 ↗</small></a>
-           <a href="#d8" data-scene="d8" class="quick"><span>D8 · 珍藏级</span><b>八卦八面骰</b><small>进入设计台 ↗</small></a>
-         </div>
-         <div class="footnote">新场次制作完成后，将直接加入左侧目录。待制作场景不显示虚假的3D效果。</div>
-       </div>
-       <div id="planned-content" class="planned" hidden>
-         <div class="eyebrow">IN DEVELOPMENT</div><h2 id="planned-title">场景待制作</h2><p id="planned-desc"></p>
-         <a class="control" href="#" data-portal-action="close">返回总览</a>
-       </div>
+     <div id="planned-content" class="planned" hidden>
+      <div class="section-caption">尚未发布</div>
+      <h2 id="planned-title">场景待制作</h2>
+      <p id="planned-desc"></p>
+      <a href="#overview">返回已归档场景</a>
      </div>
+    </div>
    </section>
-   <footer class="statusbar">
-       <span><i class="live-dot"></i><span id="portal-status" role="status" aria-live="polite">选择一个资源</span></span>
-       <span id="portal-description" class="description">统一入口 · 真实场景按需加载</span>
-   </footer>
  </main>
 </div>
-<noscript><p>开启 JavaScript 以使用统一制作台。也可直接打开 <a href="episodes/ep02/index.html">重力倒置城市</a>、<a href="episodes/ep07/index.html">镜像群岛</a>、<a href="assets/props/index.html">公共道具</a>、<a href="assets/d8/index.html">八卦骰</a>。</p></noscript>
+<noscript><p>请启用 JavaScript。亦可直接打开<a href="episodes/ep02/index.html">重力倒置城市</a>、<a href="episodes/ep07/v3/index.html">镜像群岛</a>、<a href="assets/props/index.html">公共道具</a>与<a href="assets/d8/index.html">八面骰</a>。</p></noscript>
 <script src="scene-catalog.js"></script>
 <script src="portal.js"></script>
+<script src="portal-capture.js"></script>
 <script>
 (() => {
- const $=x=>document.getElementById(x), catalog=window.SCENE_CATALOG||[], nav=$("catalog");
- function renderNav(query=""){
-  query=query.trim().toLowerCase(); nav.replaceChildren();
-  for(const group of [["episode","剧集场景"],["asset","公共道具"]]){
-   const matches=catalog.filter(s=>s.group===group[0]&&(!query||[s.title,s.code,s.description,s.version].join(" ").toLowerCase().includes(query)));
-   if(!matches.length)continue;
-   const head=document.createElement("h3");head.className="group-label";head.textContent=group[1];nav.append(head);
-   for(const s of matches){
-    const a=document.createElement("a");a.href="#"+s.id;a.dataset.scene=s.id;a.className="nav-item";a.dataset.state=s.status;
-    const code=document.createElement("span");code.className="code";code.textContent=s.code;
-    const title=document.createElement("span");title.className="nav-title";title.textContent=s.title;
-    const st=document.createElement("span");st.className="nav-state";st.textContent=s.status==="ready"?"可打开":s.status==="building"?"制作中":"待制作";st.title=s.version;
-    const dot=document.createElement("i");dot.className="dot";a.append(dot,code,title,st);nav.append(a);
-   }
+ const $=id=>document.getElementById(id),nav=$("catalog"),catalog=window.SCENE_CATALOG||[],small=matchMedia("(max-width:1000px)");
+ function row(s){const a=document.createElement('a');a.href='#'+s.id;a.dataset.scene=s.id;a.dataset.state=s.status;a.className='nav-item';
+  let code=document.createElement('span');code.className='code';code.textContent=s.code;
+  let name=document.createElement('span');name.className='nav-title';name.textContent=s.title;
+  a.append(code,name);return a;
+ }
+ function renderNav(){
+  nav.replaceChildren();
+  for(const [key,title] of [['episode','剧集场景'],['asset','公共道具']]){
+    const group=document.createElement('section'),h=document.createElement('h3');h.textContent=title;group.append(h);
+    catalog.filter(s=>s.group===key&&s.status==='ready').forEach(s=>group.append(row(s)));nav.append(group);
   }
-  if(!nav.children.length){let p=document.createElement("p");p.className="no-result";p.textContent="没有匹配的场景";nav.append(p)}
-  applyDisplay();
+  const pending=catalog.filter(s=>s.status!=='ready');
+  if(pending.length){const d=document.createElement('details');d.id='planned-folder';let sum=document.createElement('summary');sum.textContent='待制作 · '+pending.length;d.append(sum);pending.forEach(s=>d.append(row(s)));nav.append(d)}
+  const q=$('quicklinks');q.replaceChildren();catalog.filter(s=>s.status==='ready').forEach(s=>{let a=row(s);a.className='quick';let v=document.createElement('small');v.textContent=s.version; a.append(v);q.append(a)});
  }
- const media=matchMedia("(max-width:760px)");
- function toggleNav(open){document.body.classList.toggle("nav-open",open);document.body.classList.toggle("nav-collapsed",!open);$("nav-toggle").setAttribute("aria-expanded",String(open));}
- function applyDisplay(){
-  let id;try{id=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(_){id=""}const s=catalog.find(x=>x.id===id);
-  document.querySelectorAll("[data-scene]").forEach(a=>{const on=a.dataset.scene===id;a.classList.toggle("selected",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  $("portal-badge").textContent=s?(s.group==="asset"?"公共道具":s.code):"制作总览";
-  $("portal-version").textContent=s?.version||"";
-  $("portal-description").textContent=s?.details||s?.description||"统一入口 · 真实场景按需加载";
-  $("welcome").hidden=!!s;
-  $("planned-content").hidden=!s||s.status==="ready";
-  if(s&&s.status!=="ready"){$("planned-title").textContent=s.title+" · "+s.version;$("planned-desc").textContent=s.description+"；尚未发布可交互三维场景。";}
-
+ function toggle(open){document.body.classList.toggle('nav-open',open);$('nav-toggle').setAttribute('aria-expanded',String(open));}
+ function update(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(_){id='!invalid'}
+  const s=catalog.find(x=>x.id===id),home=!id||id==='overview'||id==='home',ready=s?.status==='ready';
+  $('portal-badge').textContent=s?s.code:'总览';
+  $('portal-version').textContent=ready?s.version:'';
+  $('welcome').hidden=!home;$('planned-content').hidden=home||ready;
+  if(!home&&!ready){$('planned-title').textContent=s?s.title:'未找到场景';$('planned-desc').textContent=s?s.description+'。当前没有已发布的三维场景。':'场景编号不存在或链接已过期。';}
+  document.querySelectorAll('[data-scene]').forEach(a=>{let on=a.dataset.scene===id;a.classList.toggle('selected',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(s&&!ready)$('planned-folder').open=true;
  }
- renderNav();
- $("filter").addEventListener("input",e=>renderNav(e.target.value));
- $("nav-toggle").addEventListener("click",()=>toggleNav(!document.body.classList.contains("nav-open")));
- $("backdrop").addEventListener("click",()=>toggleNav(false));
- window.addEventListener("hashchange",()=>{applyDisplay();if(innerWidth<1280&&location.hash)toggleNav(false)});
- media.addEventListener("change",()=>toggleNav(!media.matches));
- toggleNav(!media.matches&&!(location.hash&&innerWidth<1280));applyDisplay();
+ renderNav();$('nav-toggle').onclick=()=>toggle(!document.body.classList.contains('nav-open'));
+ $('drawer-close').onclick=$('backdrop').onclick=()=>toggle(false);
+ nav.addEventListener('click',e=>{if(e.target.closest('[data-scene]'))toggle(false)});
+ small.addEventListener('change',()=>toggle(false));
+ window.addEventListener('hashchange',()=>{update();toggle(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open'))toggle(false)});
+ window.addEventListener('otherworld:scenechange',update);
+ toggle(false);update();
 })();
 </script>
 </body></html>
