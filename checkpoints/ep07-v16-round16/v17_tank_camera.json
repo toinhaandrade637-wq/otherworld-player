@@ -1,0 +1,14 @@
+{
+  "eye": [
+    59.0104,
+    3.8,
+    74.0104
+  ],
+  "target": [
+    53,
+    2.65,
+    68
+  ],
+  "fov": 54,
+  "evidence": "71776 actual CPU 15/15 receiver rays and 0 blockers; independent tank4_camera_cpu.js/json, final source actual GPU still required."
+}

@@ -1,0 +1,156 @@
+--- a/islands.js
++++ b/islands.js
+@@ -3710,6 +3710,108 @@
+   crateStack(x-ww*.38,z+dd*.24,y,2);
+  }
+  cargoHall(sx*13,65,18,12,7.8,.20);cargoHall(sx*34,64.0,14.2,10.5,6.2,.22);
++ // V17 connected covered dispatch/receiving frontage, not duplicate rail
++ // or moving machinery. Four real posts on the verified unloading slab,
++ // longitudinal trusses above the free cart sweep, and rear cleats fixed
++ // to solid parts of the existing two warehouse walls. Central service
++ // lane u24.45 stays open below and both existing clerestories remain clear.
++ {
++  const root=new T.Group();root.name='S6 continuous covered receiving court';g.add(root);
++  const frameMat=portFinish('coat',0x59696a,'S6 receiving court weathered steel'),roofMat=portFinish('wall',0x78817c,'S6 receiving court seam roof');
++  const footMat=portFinish('footing',0x85867c,'S6 receiving court real concrete pads');
++  const G=new T.BoxGeometry(1,1,1),records=new Map(),base=.12,zFront=55.1,zBack=58.73,posts=[6.75,20.9,27.8,39.2],minU=5.00,maxU=41.45;
++  const H=u=>mix(4.60,3.97,smooth(21.75,27.25,u));
++  const B0=u=>H(u)+.82; // main 5.42m rear, secondary 4.79m rear
++  const P=(u,y,z)=>[sx*u,y,z];
++  function item(m,p,d,q=new T.Quaternion()){
++   let a=records.get(m);if(!a){a=[];records.set(m,a);}
++   a.push(new T.Matrix4().compose(new T.Vector3(...p),q,new T.Vector3(...d)));
++  }
++  function block(u,y,z,w,h,d,m=frameMat){item(m,P(u,y,z),[w,h,d]);}
++  function rb(A,B,w,d=w,m=frameMat){
++   const aa=new T.Vector3(...P(...A)),bb=new T.Vector3(...P(...B)),v=bb.clone().sub(aa),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());
++   item(m,aa.add(bb).multiplyScalar(.5).toArray(),[w,v.length(),d],q);
++  }
++  // A single open freight court roof: four distinct bearing posts with
++  // base plates + bolts. No front member interferes with real cart turn.
++  for(let u of posts){
++   const top=H(u)-.20;
++   // First post is outside the cargo slab's western edge to retain
++   // real cart-turn clearance. Deep pad samples actual local bedrock.
++   const groundMin=Math.min(...[-.25,.25].flatMap(dx=>[-.25,.25].map(dz=>surface(sx*(u+dx),zFront+dz,false,true)?.y??-.20)));
++   const padBottom=Math.min(base,groundMin-.12);
++   block(u,(padBottom+base+.17)/2,zFront,.51,base+.17-padBottom,.51,footMat);
++   block(u,base+.190,zFront,.41,.04,.41,head);
++   block(u,(base+.21+top)/2,zFront,.25,top-(base+.21),.28);
++   for(let x of [-.15,.15])for(let z of [-.15,.15])block(u+x,base+.22,zFront+z,.063,.045,.063,oxide);
++   // Genuine diagonal knee braces above head level to the truss.
++   for(let sign of [-1,1])rb([u,top-.72,zFront],[u+sign*.70,H(u+sign*.70)-.16,zFront],.095,.13);
++  }
++  // Continuous front longitudinal triangulated truss, no extra overhead
++  // cargo track. Typical 6.9–13.55m spans, open lattice for sight and airflow.
++  const breaks=[minU,...posts,maxU];
++  for(let i=1;i<breaks.length;i++){
++   const a=breaks[i-1],b=breaks[i],N=Math.max(1,Math.ceil((b-a)/1.8));
++   for(let off of [-.13,-.61])rb([a,H(a)+off,zFront],[b,H(b)+off,zFront],.17,.21);
++   for(let j=0;j<N;j++){let u=mix(a,b,j/N),v=mix(a,b,(j+1)/N);
++    rb([u,H(u)-.61,zFront],[v,H(v)-.13,zFront],.085,.12,oxide);
++    rb([u,H(u)-.61,zFront],[u,H(u)-.13,zFront],.09,.13);
++   }
++  }
++  // Rear horizontal member is held by actual warehouse solid jambs.
++  // Main warehouse geometry ends at z59; secondary at z58.75. The 
++  // unobstructed between-warehouses passage receives only the high beam.
++  for(const [u,zWall] of [[5.12,59],[13.0,59],[21.30,59],[27.65,58.75],[34.0,58.75],[40.48,58.75]]){
++   const Y=B0(u)-.19;
++   block(u,Y,zWall-.14,.46,.56,.10,head);
++   rb([u,Y-.22,zWall-.18],[u,Y+.03,zBack-.21],.12,.17);
++   block(u,Y,zBack-.08,.23,.19,.18);
++  }
++  for(let i=1;i<breaks.length;i++){let a=breaks[i-1],b=breaks[i];
++   rb([a,B0(a)-.14,zBack],[b,B0(b)-.14,zBack],.21,.21);
++  }
++  const rafters=[minU];for(let u=minU+2.8;u<maxU-.75;u+=2.8)rafters.push(u);rafters.push(maxU);
++  for(let u of rafters){
++   const yAt=z=>mix(H(u),B0(u),cl((z-54.83)/(58.91-54.83),0,1));
++   const A=zFront-.18,B=zBack+.08;
++   // Seat the 220mm rafter below the real sheet underside; no beam
++   // pokes through the metal roof in the oblique camera.
++   rb([u,yAt(A)-.105,A],[u,yAt(B)-.105,B],.13,.22);
++  }
++  // True thin sloped roof; stepped in height across the physical gap,
++  // keeping both original high windows unobstructed. Closed solid sheet.
++  const roofN=Math.ceil((maxU-minU)/.75),P0=[],UV=[],I=[];
++  for(let j=0;j<=roofN;j++){let u=mix(minU,maxU,j/roofN);
++   for(let [y,z] of [[H(u),54.83],[B0(u),58.91],[H(u)+.08,54.83],[B0(u)+.08,58.91]]){P0.push(...P(u,y,z));UV.push(u*.45,z*.45);}
++  }
++  function tri(a,b,c){if(sx>0)I.push(a,b,c);else I.push(a,c,b);}
++  for(let i=0;i<roofN;i++){let a=i*4,b=(i+1)*4;
++   tri(a,b,b+1);tri(a,b+1,a+1);
++   tri(a+2,b+3,b+2);tri(a+2,a+3,b+3);
++   tri(a,a+2,b+2);tri(a,b+2,b);
++   tri(a+1,b+1,b+3);tri(a+1,b+3,a+3);
++  }
++  tri(0,1,3);tri(0,3,2);let a=roofN*4;tri(a,a+3,a+1);tri(a,a+2,a+3);
++  const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(P0,3));rg.setAttribute('uv',new T.Float32BufferAttribute(UV,2));rg.setIndex(I);rg.computeVertexNormals();const roofMesh0=new T.Mesh(rg,roofMat);roofMesh0.castShadow=roofMesh0.receiveShadow=true;roofMesh0.name='S6 actual stepped receiving roof';root.add(roofMesh0);
++  // Exposed corrugated sheet seam ribs run down the actual roof slope.
++  for(let u=minU+.42;u<maxU-.18;u+=.76)rb([u,H(u)+.09,54.86],[u,B0(u)+.09,58.87],.026,.022,frameMat);
++  // Open gutter along the downslope with real bottom/side faces.
++  // Outlet pipes attached to the same front posts, with discharge onto
++  // a small physical splash slab located outside the vehicle turning bay.
++  for(let i=1;i<breaks.length;i++){let a=breaks[i-1],b=breaks[i];
++   rb([a,H(a)-.025,54.79],[b,H(b)-.025,54.79],.17,.043,frameMat);
++   for(let z of [54.72,54.86])rb([a,H(a)+.020,z],[b,H(b)+.020,z],.032,.13,frameMat);
++  }
++  for(let u of posts){
++   rb([u,H(u)-.025,54.79],[u,H(u)-.35,zFront],.075,.075,head);
++   rb([u,H(u)-.35,zFront],[u,base+.17,zFront],.075,.075,head);
++   rb([u,base+.17,zFront],[u,base+.12,zFront-.28],.075,.075,head);
++   block(u,base+.0175,zFront-.35,.43,.035,.58,footMat);
++  }
++  for(let [mat,arr] of records){let ob=new T.InstancedMesh(G,mat,arr.length);for(let i=0;i<arr.length;i++)ob.setMatrixAt(i,arr[i]);ob.instanceMatrix.needsUpdate=true;ob.computeBoundingBox();ob.computeBoundingSphere();ob.castShadow=ob.receiveShadow=true;ob.name='S6 receiving court actual steel '+mat.name;root.add(ob);}
++  root.userData.ep07V17ReceivingCourt={posts,roofRange:[minU,maxU,54.83,58.91],roofFront:[H(minU),H(maxU)],roofRear:[B0(minU),B0(maxU)],neutralIndustrialOnly:true};
++ }
++
+  // Working warehouse: clear receiving lane at x ±8.86; pedestrian
+  // passage beside it; low manual packing bench with real shelves and
+  // small stock accessible by hand, not a fictitious full industrial rack.
+@@ -3804,6 +3906,44 @@
+  cyl(xt,yy+18.76,zt,.37,.43,m.glass,32);
+  cyl(xt,yy+19.06,zt,.52,.16,roofSteel,32);
+  pipe([xt,yy+3.22,zt+td*.47],[xt,yy+18.07,zt+.60],.047,roofSteel);
++
++ // Leave the public quay clear for actual ship/bridge operations. The
++ // originally registered repair shed-to-signal room staff route gains a
++ // compacted, terrain-supported service path, making both work spaces
++ // connected. Starts on the existing workshop apron, ends at the real
++ // signal room threshold. No new cargo route or evidence gate.
++ {
++  const pts=[[-sx*18.34,49.2],[-sx*27,49.2],[-sx*40,56],[-sx*43,66],[-sx*45,68],[-sx*45,70]],samples=[],W=1.66;
++  for(let k=1;k<pts.length;k++){
++   let a=pts[k-1],b=pts[k],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),N=Math.ceil(L/.32);
++   for(let j=k===1?0:1;j<=N;j++)samples.push([mix(a[0],b[0],j/N),mix(a[1],b[1],j/N)]);
++  }
++  const P=[],C=[],UV=[],I=[],core=new T.Color(0x817c6f),sub=new T.Color(0x6e675a),M=5,K=10;
++  for(let j=0;j<samples.length;j++){
++   const p=samples[j],a=samples[Math.max(0,j-1)],b=samples[Math.min(samples.length-1,j+1)],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;
++   const row=[];
++   for(let i=0;i<M;i++){
++    let d=(i/(M-1)-.5)*W,x=p[0]+nx*d,z=p[1]+nz*d,q=surface(x,z,true,true)||{y:height(x,z),color:[.18,.21,.16]},edge=i===0||i===M-1;
++    let end=j<2||j>samples.length-3,top=q.y+(edge||end?-.006:.018);
++    // Join inherited actual apron and signal threshold without raising
++    // their surfaces. Path above native terrain only in the worn core.
++    if(Math.abs(x+sx*16)<=2.43&&z>=41.1&&z<=50.5)top=Math.min(top,.105);
++    if(Math.abs(x+sx*45.95)<1.3&&Math.abs(z-70)<.76)top=Math.min(top,.185);
++    let c=new T.Color().setRGB(...q.color).lerp(core,edge?.12:.90).multiplyScalar(.93+.12*noise2(x*2.1+2,z*2.1));
++    row.push({x,z,top,bottom:Math.min(q.y-.08,top-.055),c});
++   }
++   for(let u of [true,false])for(let r of row){P.push(r.x,u?r.top:r.bottom,r.z);UV.push(r.x*.44,r.z*.44);let c=u?r.c:sub;C.push(c.r,c.g,c.b);}
++  }
++  const tr=(a,b,c)=>I.push(a,b,c);
++  for(let j=0;j<samples.length-1;j++){let a=j*K,b=(j+1)*K;
++   for(let k=0;k<M-1;k++){tr(a+k,a+k+1,b+k+1);tr(a+k,b+k+1,b+k);tr(a+M+k,b+M+k+1,a+M+k+1);tr(a+M+k,b+M+k,b+M+k+1);}
++   tr(a,b,b+M);tr(a,b+M,a+M);tr(a+M-1,b+K-1,b+M-1);tr(a+M-1,a+K-1,b+K-1);
++  }
++  for(let k=0;k<M-1;k++){tr(k,k+M,k+M+1);tr(k,k+M+1,k+1);let a=(samples.length-1)*K+k;tr(a,a+M+1,a+M);tr(a,a+1,a+M+1);}
++  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(UV,2));geo.setAttribute('color',new T.Float32BufferAttribute(C,3));geo.setIndex(I);geo.computeVertexNormals();
++  const mat=new T.MeshStandardMaterial({name:'S6 compacted native service track',color:0xffffff,vertexColors:true,roughness:.95,metalness:0});mat.userData={ep07PBR:'S6CivilServiceTrack',ep07Texture:'S6CivilServiceTrack',physicalTile:true};
++  const ob=mesh(geo,mat,'S6 actual ground service shed to signal room path');ob.userData.ep07V17ServiceTrack={points:pts,width:W,samples:samples.length};
++ }
+  anchors.landmark='吊斗轨道高架港';anchors.boatSide=B?'right':'left';anchors.clearMechanism=[-7,0,20,7,0,33];
+  const sideWalk=sx*(50-1.25);
+  anchors.servicePaths.push([[0,.10,32.5],[sideWalk,.10,32.5],[sideWalk,.03,16]],[[0,.10,35],[sx*13,.10,35],[sx*13,.10,40.95],[sx*13,.12,50],[sx*12.4,.12,50],[sx*12.4,.12,55.45],[doorX,.12,57.65],[doorX,.20,59.3],[doorX,.20,60.4]]);

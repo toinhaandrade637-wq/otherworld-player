@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "1a2f8b4ec27ab76d42a5bcfbf3b54caa39a082c9",
+  "baseRaw": "fe013cdc6cb3a09dfec47781b40df577694bab49e231a162e3138276983d51c0",
+  "fullRefineRaw": "e0d639e11ca17343d0008f9925922a132e64647f0d1fd3522f3dd29975fd79d4",
+  "apply": "s6-receiving.patch -p1, s6-equipment-camera.patch -p1 mandatory, s6-work-camera.patch -p1; pack.py. New default work camera intentionally changed; compare original local pose via QA, new warehouse physical angle.",
+  "notes": "Independent real S6 receiving court true cargo clearance and paths; full raw active single actual GPU session54855. Actual71776 complete17/17 unique no JS/HTTP, S1 material rejected, S3 black plate visually fixed; tank camera actual blocked, never claim reviewed. Wait actual ray candidate. CPU merged full route currently executing. No original private media."
+}

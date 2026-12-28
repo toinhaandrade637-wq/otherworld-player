@@ -1,0 +1,16 @@
+--- a/main.js
++++ b/main.js
+@@ -246,8 +246,11 @@
+   // Not derived from route, solved state, or clue color: the physical panel may turn away.
+   if(selected===4)v=lower?[[-7,8.5,27.5],[9,8.1,48.2]]:[[-17,8.5,27.5],[-1,8.1,48.2]];
+   if(selected===5)v=lower?[[16,6.5,25],[-3.189,1.387,27.379]]:[[-22,8,24.5],[-24,4,46]];
+-  if(selected===6)v=lower?[[-34,4.5,40],[-50,6.5,26]]:[[34,4.5,37],[50,6.5,30]];
+-  const g=(lower?s.B:s.A).group;g.updateWorldMatrix(true,false);cam.position.copy(g.localToWorld(V(...v[0])));target.copy(g.localToWorld(V(...v[1])));cam.up.set(0,sign,0);cam.fov=selected===6?56:selected===5&&lower?48:selected===2?54:52;cam.updateProjectionMatrix();
++  // The original close source shot hid the actual connected loading
++  // chain. A real oblique overview exposes source, high rail, transfer
++  // yard and receiving door; equipment follow still provides close-ups.
++  if(selected===6)v=lower?[[0,12,16],[-29,6.5,44]]:[[0,12,22],[25,6.8,43]];
++  const g=(lower?s.B:s.A).group;g.updateWorldMatrix(true,false);cam.position.copy(g.localToWorld(V(...v[0])));target.copy(g.localToWorld(V(...v[1])));cam.up.set(0,sign,0);cam.fov=selected===6?58:selected===5&&lower?48:selected===2?54:52;cam.updateProjectionMatrix();
+ }
+ else {let shots=[[V(-39,10,-44),V(4,7,42)],[V(-34,7,-44),V(0,5,42)],[V(36,9,-41),V(-4,5,43)],[V(-45,12,-46),V(1,10,48)],[V(12,8,-44),V(0,9,43)],[V(43,10,-44),V(0,10,48)]];let heroPreset=window.EP07HeroCamera?.get(selected);let pose={hero:heroPreset?[V(...heroPreset.eye),V(...heroPreset.target)]:[V(-49,4.0,-92),V(0,9,47)],shore:[V(14,2.5,27.5),V(0,1.5,6.8)],aerial:[V(-52,48,-54),V(0,0,47)],dock:shots[selected-1],horizon:[V(-56,3.2,-120),V(0,.1,37)],human:[V(-3.5,1.65,8.8),V(0,1.07,19.8)],detail:[V(-2.0,.6,16),V(0,.25,18)]}[key]||[V(-26,7.7,-35),V(2,6,36)];if(mode==='section'){pose=[V(-52,.03,-85),V(1,0,43)];cam.up.set(0,1,0)}else{pose=pose.map(flip);cam.up.set(0,sign,0)}cam.position.copy(local(s,pose[0]));target.copy(local(s,pose[1]))}
+ if(key==='hero'){cam.fov=mode==='section'?48:(window.EP07HeroCamera?.get(selected)?.fov||48);cam.updateProjectionMatrix()}if(key==='keys'){cam.fov=59;cam.updateProjectionMatrix()}cam.lookAt(target);renderer.toneMappingExposure=.97;sun.target.position.copy(st[selected-1].up.position);sun.position.copy(sun.target.position).add(V(-65,125,-55));lastInput=performance.now();renderer.shadowMap.needsUpdate=true;sky.position.copy(cam.position)}
