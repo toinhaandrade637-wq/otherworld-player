@@ -1,0 +1,70 @@
+--- a/episodes/ep07/v18/src/main.js
++++ b/episodes/ep07/v18/src/main.js
+@@ -698,6 +698,47 @@
+ window.ep07.draw=()=>{state=readState();sky.position.copy(cam.position);syncWorld(state,performance.now()/1000);renderer.shadowMap.needsUpdate=true;renderer.render(scene,cam);markResizeFrame();markPhotoFrame();refresh();return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}};
+ // Capture the rendered scene synchronously, before the default framebuffer is discarded.
+ window.ep07.capture=(sharp=true)=>{water.setCaptureMode?.(sharp===true);try{window.ep07.draw();return renderer.domElement.toDataURL('image/png')}finally{water.setCaptureMode?.(false)}};
++// Standalone candidate for main.js lexical scope. No readback until a request.
++let displayCaptureJob=null,displayCaptureSerial=0,displayCaptureStats=null;
++const displayCaptureReady=()=>window.ep07?.ready&&['complete','fallback'].includes(window.ep07.photoState)&&!renderer.getContext().isContextLost();
++function stopDisplayCapture(job,error,data,source){
++ if(displayCaptureJob!==job)return;
++ displayCaptureJob=null;clearTimeout(job.timer);
++ displayCaptureStats={id:job.id,requested:job.requested,completed:performance.now(),source,ok:!error,native:[renderer.domElement.width,renderer.domElement.height]};
++ if(error)job.reject(error);else job.resolve(data);
++}
++function captureDisplayBuffer(revision){const job=displayCaptureJob;if(!job)return;
++ // Consume only synchronously after the actual normal main-view submission,
++ // while preserveDrawingBuffer=false has not yet allowed compositor discard.
++ const gl=renderer.getContext(),c=renderer.domElement;
++ if(!displayCaptureReady()||revision!==viewportRevision||renderer.getRenderTarget()!==null||!renderer.info.render.calls||c.width!==gl.drawingBufferWidth||c.height!==gl.drawingBufferHeight||c.width<2||c.height<2)return;
++ try{const png=c.toDataURL('image/png');if(!png.startsWith('data:image/png;base64,'))throw Error('无有效原生截图');stopDisplayCapture(job,null,png,'next-normal-main');}
++ catch(e){stopDisplayCapture(job,e,null,'next-normal-main');}
++}
++function requestDisplayCapture(){
++ if(!displayCaptureReady())return Promise.reject(Error('当前视图尚未就绪'));
++ if(displayCaptureJob)return Promise.reject(Error('已有截图等待下一帧'));
++ return new Promise((resolve,reject)=>{
++  const job={id:++displayCaptureSerial,requested:performance.now(),resolve,reject,timer:null};displayCaptureJob=job;
++  // Normal idle cadence <=1800ms. Do not force rendering early, interfere
++  // with rule stepping/adaptive DPR, or mutate lastInput merely to take a PNG.
++  job.timer=setTimeout(()=>{
++   if(displayCaptureJob!==job)return;
++   if(!displayCaptureReady()||document.visibilityState==='hidden'){stopDisplayCapture(job,Error('视图不可用，本次截图取消'),null,'cancelled');return;}
++   if(bootStatus.resizePending){stopDisplayCapture(job,Error('视口正在调整，请待画面稳定后重试'),null,'resize-pending');return;}
++   // Paused/background or starved RAF: preserve existing conservative
++   // actual full render path, not an old discarded drawing buffer.
++   try{const png=window.ep07.capture(false);if(!png.startsWith('data:image/png;base64,'))throw Error('无有效原生截图');stopDisplayCapture(job,null,png,'fallback-native-redraw');}
++   catch(e){stopDisplayCapture(job,e,null,'fallback-native-redraw');}
++  },window.ep07.pauseRender?0:2500);
++ });
++}
++window.ep07.captureDisplay=requestDisplayCapture;
++window.ep07.getDisplayCaptureStatus=()=>displayCaptureStats;
++function cancelDisplayCapture(){if(displayCaptureJob)stopDisplayCapture(displayCaptureJob,Error('视图已关闭或图形上下文丢失'),null,'cancelled');}
++window.addEventListener('pagehide',cancelDisplayCapture);
++renderer.domElement.addEventListener('webglcontextlost',cancelDisplayCapture);
++
+ if($('scanWrist'))$('scanWrist').onclick=()=>{if(!automatic||window.ep07?.walk?.active||window.ep07?.islandWalk?.active)return;stopEquipment(true);clearEvidencePlayback();playing=false;selected=1;loadStation(1);game.seek(0,{replay:true});state=readState();scanIndex=scanIndex===null?0:(scanIndex+1)%12;syncWorld(state,performance.now()/1000);setCamera('wristscan');toast('导演腕环触点检查 '+(scanIndex+1)+'/12 · 不参与身份判定');refresh();};
+ if($('predictionPreview'))$('predictionPreview').onclick=()=>{if(!automatic||!readState().complete||window.ep07?.walk?.active||window.ep07?.islandWalk?.active)return;predictionPreview=!predictionPreview;setCamera('routechart');refresh();};
+ if($('equipmentDemo'))$('equipmentDemo').onclick=toggleEquipment;if($('inspectCarrier'))$('inspectCarrier').onclick=()=>window.ep07.previewInspection();
+@@ -783,7 +824,7 @@
+ }else{if(walker?.active){if(!state.docked&&!walker.isTerminal?.()){walker.exit();toast('离泊后局部实走结束；未完成的操作不计分。')}else{walker.update(dt);poses()}}if(playing){try{let step=dt*(walker?.active||sessionKind==='formal'&&state.docked||stage2Preview&&stage2Allowed()?1:Number($('speed').value));if(stage2Preview&&stage2Allowed())step=Math.min(step,Math.max(0,200.8-(state.elapsed??0)));game.advance(step)}catch(e){console.error(e);playing=false}state=readState();if(stage2Preview&&stage2Allowed()){stage2DirectorBeat(state);if((state.elapsed??0)>=200.8-.001){playing=false;$('play').textContent='▶ 剧情演示';}}let cur=getStation(state);if(cur!==selected){selected=cur;loadStation(cur);setCamera('dock')}if(state.complete||state.failed){playing=false;$('play').textContent='▶ 剧情演示'} }}
+ 
+ const adaptiveNow=performance.now(),moving=adaptiveMotion(adaptiveNow),restoredResolution=recoverStoppedResolution(adaptiveNow,moving);
+-if(window.ep07.pauseRender){resetAdaptiveWindow(adaptiveNow);return;}if(!restoredResolution&&renderEvery>0&&now-lastRender<renderEvery)return;if(!playing&&!equipmentRun?.paused&&equipmentRun){lastInput=now;}if(!restoredResolution&&!playing&&!dive&&!drag&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&now-lastInput>1500&&now-lastRender<1800)return;lastRender=now;applyMirrorFrame(now);sky.position.copy(cam.position);syncWorld(state,now/1000);try{if(playing&&now-lastInput>200&&Math.floor(now/500)!==Math.floor((now-dt*1000)/500))renderer.shadowMap.needsUpdate=true;renderer.render(scene,cam);markResizeFrame();markPhotoFrame();}catch(e){if(bootStatus.resizePending)resizeFailure(viewportRevision,e);console.error(e);return}frames++;sampleAdaptiveMovingFrame(performance.now(),moving);if(now-lastFPS>1500){fps=Math.round(frames*1000/(now-lastFPS));frames=0;lastFPS=now;$('perf').textContent='当前 '+fps+' FPS（设备实测） · '+st.filter(v=>v.loaded).length+'/6 站 · '+ renderer.info.render.calls+' draws';}
++if(window.ep07.pauseRender){resetAdaptiveWindow(adaptiveNow);return;}if(!restoredResolution&&renderEvery>0&&now-lastRender<renderEvery)return;if(!playing&&!equipmentRun?.paused&&equipmentRun){lastInput=now;}if(!restoredResolution&&!playing&&!dive&&!drag&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&now-lastInput>1500&&now-lastRender<1800)return;lastRender=now;applyMirrorFrame(now);sky.position.copy(cam.position);syncWorld(state,now/1000);try{if(playing&&now-lastInput>200&&Math.floor(now/500)!==Math.floor((now-dt*1000)/500))renderer.shadowMap.needsUpdate=true;const displayRevision=viewportRevision;renderer.render(scene,cam);captureDisplayBuffer(displayRevision);markResizeFrame();markPhotoFrame();}catch(e){if(bootStatus.resizePending)resizeFailure(viewportRevision,e);console.error(e);return}frames++;sampleAdaptiveMovingFrame(performance.now(),moving);if(now-lastFPS>1500){fps=Math.round(frames*1000/(now-lastFPS));frames=0;lastFPS=now;$('perf').textContent='当前 '+fps+' FPS（设备实测） · '+st.filter(v=>v.loaded).length+'/6 站 · '+ renderer.info.render.calls+' draws';}
+ if(now>nextHUD){refresh();nextHUD=now+250}}
+ requestAnimationFrame(frame);
+ })().catch(e=>{console.error(e);let el=document.getElementById('loading');if(el)el.textContent='场景启动失败：'+e.message});
+--- a/portal-capture.js
++++ b/portal-capture.js
+@@ -33,7 +33,7 @@
+    try{
+     if(w.__OWCapture){const a=w.__OWCapture;return {win:w,doc,kind:a.kind,ready:typeof a.ready==='function'?!!a.ready():!!a.ready,capture:()=>a.capture()};}
+     if(w.ep07){const p=w.ep07;
+-      if(typeof p.capture==='function'||(typeof p.draw==='function'&&p.renderer?.domElement))return{win:w,doc,kind:'ep07',ready:!!p.ready&&(!p.photoState?p.photoReady!==false:['complete','fallback'].includes(p.photoState)),photoState:p.photoState||null,capture:()=>{if(typeof p.capture==='function')return /\/episodes\/ep07\/v17(?:\/|$)/.test(w.location.pathname)?p.capture(false):p.capture();p.draw();return p.renderer.domElement.toDataURL('image/png');}};
++      if(typeof p.capture==='function'||(typeof p.draw==='function'&&p.renderer?.domElement))return{win:w,doc,kind:'ep07',ready:!!p.ready&&(!p.photoState?p.photoReady!==false:['complete','fallback'].includes(p.photoState)),photoState:p.photoState||null,capture:()=>{if(/\/episodes\/ep07\/v18(?:\/|$)/.test(w.location.pathname)&&typeof p.captureDisplay==='function')return p.captureDisplay();if(typeof p.capture==='function')return /\/episodes\/ep07\/v17(?:\/|$)/.test(w.location.pathname)?p.capture(false):p.capture();p.draw();return p.renderer.domElement.toDataURL('image/png');}};
+     }
+     // Nested archive iframe is a local view, not an arbitrary external embed.
+     const next=doc.querySelector('iframe#view');if(!next)return null;w=next.contentWindow;
