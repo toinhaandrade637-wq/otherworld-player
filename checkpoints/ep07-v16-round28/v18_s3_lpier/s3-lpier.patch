@@ -1,0 +1,99 @@
+--- a/islands.js
++++ b/islands.js
+@@ -1077,6 +1077,10 @@
+   let sx=B?1:-1;rects.push([sx*28-3.4,sx*28+3.4,20.05,30.95,-.026],[Math.min(sx*21.9,sx*28),Math.max(sx*21.9,sx*28),23.4,26.6,-.055],[sx*28-2.9,sx*28+2.9,30.1,37.35,.015]);}
+  if(s===3){let sg=B?1:-1;rects=[[-47,47,19.98,29.0,-.055],[-45.5,45.5,29.6,38.4,.045],[-43.5,-.5,38.37,52.5,.075],[2,42,38.37,52.99,.075],[-2.35,2.35,37,52,.045]];
+    let side=-sg,cx=side*50;rects.push([Math.min(side*42,cx)-1.4,Math.max(side*42,cx)+1.4,32.6,35.4,.065],[cx-1.4,cx+1.4,34,52.9,.085]);
++   // New actual V18 land boardwalk footprints: grade only random clasts
++   // intersecting these real timber slabs, preserving all seaward faces,
++   // original x/z positions, clast UUID semantics and the unchanged quay.
++   for(let [a,b,z0,z1,top] of [[45.5,48.0,32.65,35.40,.105],[45.2,48.0,35.40,52.90,.115],[45.2,48.0,52.90,54.15,.115],[43.99,48.01,54.15,56.95,.175]])rects.push([Math.min(sg*a,sg*b),Math.max(sg*a,sg*b),z0,z1,top]);
+    const dx=sg*(25.5-62),dz=11.6-55,L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L;
+    for(let i=0;i<14;i++){let t=i/14,u=(i+1)/14,corners=[t,u].flatMap(a=>[-1,1].map(b=>[sg*62+dx*a+2.70*nx*b,55+dz*a+2.70*nz*b]));rects.push([Math.min(...corners.map(v=>v[0])),Math.max(...corners.map(v=>v[0])),Math.min(...corners.map(v=>v[1])),Math.max(...corners.map(v=>v[1])),.22*(1-u)-.035]);}
+  }
+@@ -2750,26 +2754,50 @@
+  // Full fishing workplace. The gameplay bridge remains fixed at x=0,z<=29;
+  // a separate long working pier is linked to the shore and moored boats.
+  fishingDeck(0,34,91,8.8,.10);fishingWalk([0,0,29],[0,.10,38],4.6);fishingWalk([-43,.10,34],[43,.10,34],3.6);
+- // Long diagonal shore-connected fishing jetty. A perpendicular pier
+- // crossing the moving vessel's R410 circular path would block sailing.
+- // Hence the genuine 56.7m pier extends obliquely from the rock shelf to a
+- // near-vessel end with z>=11.6m; every deck/rail edge remains outside the
+- // radial hull sweep (37.5x8.8m main hull, physical centre offset +2.25m).
+- // It crosses the land quay at z20..29 with open lateral access, while
+- // the score-bearing short bridge remains at x=0,z20 untouched.
++ // V18 independent candidate: retain the surveyed oblique SEAWARD bridge
++ // to protect the R410 vessel sweep and the real paired skiffs. Only the
++ // former unexplained landward diagonal is replaced by a short orthogonal
++ // work-site boardwalk along the actual apron edge to the existing village
++ // street. The original PP datum still locates every old marine fixture.
+  const sx=B?1:-1,A=[sx*62,.22,55],E=[sx*25.5,0,11.6],dx=E[0]-A[0],dz=E[2]-A[2],pL=Math.hypot(dx,dz),nx=-dz/pL,nz=dx/pL,px=E[0];
+  const PP=(t,off=0,dh=0)=>[mix(A[0],E[0],t)+nx*off,mix(A[1],E[1],t)+dh,mix(A[2],E[2],t)+nz*off];
+- walk(A,E,5.4,true,false); // continuous underlying support; real boards below
++ const tQuay=(55-28.1)/(55-11.6),qQuay=PP(tQuay),tApron=(55-34.0)/(55-11.6),qApron=PP(tApron);
++ // Trim the long grade at the actual working quay, not the marine end. The
++ // underlying plank plane follows precisely the old slope. Preserve the
++ // old surveyed pile stations on its surviving seaward section.
++ {const aa=new T.Vector3(...qApron),bb=new T.Vector3(...E),dir=bb.clone().sub(aa),L=dir.length(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),dir.normalize()),center=aa.clone().add(bb).multiplyScalar(.5).add(new T.Vector3(0,-.155,0).applyQuaternion(q));
++  inst(bx,m.darkwood,center.x,center.y,center.z,5.4,.17,L+.014,q);let c=center.clone().add(new T.Vector3(0,.120,0).applyQuaternion(q));inst(bx,m.wood,c.x,c.y,c.z,5.4,.07,L+.014,q);
++  const N=Math.ceil(Math.hypot(dx,dz,E[1]-A[1])/2.4),ts=[tApron];for(let i=0;i<=N;i++)if(i/N>=tApron)ts.push(i/N);
++  for(let t of ts)for(let side of [-1,1]){let Q=PP(t,side*(2.7-.13)),low0=surface(Q[0],Q[2]),low=low0?Math.min(low0.y-.12,Q[1]-.43):B?-3.2:-2.8,ht=Q[1]-.13-low;box(Q[0],low+ht*.5,Q[2],.24,ht,.24,m.darkwood);}
++ }
+  const qP=new T.Quaternion().setFromUnitVectors(new T.Vector3(1,0,0),new T.Vector3(dx,E[1]-A[1],dz).normalize());
+  const rows=23,row=5.4/rows,segP=Math.ceil(pL/3.65);
+- for(let j=0;j<rows;j++)for(let k=0;k<segP;k++){let t=(k+.5)/segP,pc=PP(t,(j+.5)*row-2.7,.018);fishingBoard(pc[0],pc[1],pc[2],pL/segP-.007,row-.006,0,(j*3+k*7)%5,qP);}
++ for(let j=0;j<rows;j++)for(let k=0;k<segP;k++){let a=Math.max(k/segP,tApron),b=(k+1)/segP;if(b-a<.0004)continue;let t=(a+b)*.5,pc=PP(t,(j+.5)*row-2.7,.018);fishingBoard(pc[0],pc[1],pc[2],(b-a)*pL-.007,row-.006,0,(j*3+k*7)%5,qP);} 
++ // Real horizontal apron extension and 90-degree turning space. Long
++ // landward leg is low level timber on surveyed ground, 2.8m wide; the
++ // actual village street remains the destination rather than a dead end.
++ const landX=sx*46.6,landStart=35.4,landGradeStart=52.90,landGradeEnd=54.15,landEnd=55.55,turnY=.15,landY=.16,streetY=.22;
++ fishingDeck(sx*(45.5+48.0)*.5,34.025,2.50,2.75,turnY,false);
++ fishingDeck(landX,(landStart+landGradeStart)*.5,2.8,landGradeStart-landStart,landY,true);
++ fishingWalk([landX,landY,landGradeStart],[landX,streetY,landGradeEnd],2.8);
++ fishingDeck(sx*46.0,55.55,4.02,2.80,streetY,false);
++ // Guards follow actual land geometry; open inner side at the existing
++ // loading apron, and both orthogonal turning mouths remain free.
++ const landRail=fishingTimber('beam',1),outer=sx*47.87,inner=sx*45.33;
++ function gradeGuard(x,z0,z1,y0,y1){let N=Math.ceil((z1-z0)/2.1),prev=null;for(let i=0;i<=N;i++){let z=mix(z0,z1,i/N),y=mix(y0,y1,i/N),P=[x,y,z];pipe(P,[x,y+1.02,z],.042,landRail);if(prev)for(let h of [.50,1.02])pipe([prev[0],prev[1]+h,prev[2]],[x,y+h,z],.036,landRail);prev=P;}}
++ gradeGuard(outer,32.74,35.30,turnY,turnY);gradeGuard(outer,35.51,landGradeStart,landY,landY);gradeGuard(outer,landGradeStart,landGradeEnd,landY,streetY);gradeGuard(inner,39.0,landGradeStart,landY,landY);gradeGuard(inner,landGradeStart,landGradeEnd,landY,streetY);
++ gradeGuard(outer,landGradeEnd,56.84,streetY,streetY);rail(sx*44.07,56.84,outer,56.84,streetY,landRail);
++ // Land path joins the actual old seaward and street points; no teleport,
++ // no changes to the existing boat gangways, water level, clue or handoff.
++ const landRoute=[qApron,[landX,turnY,34],[landX,landY,landStart+.10],[landX,landY,landGradeStart],[landX,streetY,landGradeEnd],[landX,streetY,landEnd],[sx*43,streetY,landEnd]];
++ const revisedLength=qApron?Math.hypot(qApron[0]-E[0],qApron[2]-E[2])+Math.abs(landX-qApron[0])+(landEnd-34)+Math.abs(landX-sx*43):pL;
+  // True large joists, side rail starts and skip the lateral quay-access
+  // zone. Marine load-bearing piers follow the diagonal bed profile.
+  for(let side of [-1,1]){
+-  beam(PP(0,side*2.53,-.28),PP(1,side*2.53,-.28),.32,fishingTimber('beam',0),.37);
++  beam(PP(tApron,side*2.53,-.28),PP(1,side*2.53,-.28),.32,fishingTimber('beam',0),.37);
+   let last=null;
+   for(let i=0;i<=Math.ceil(pL/2.1);i++){let t=i/Math.ceil(pL/2.1),p=PP(t,side*2.53);
+-   const z=p[2],sea=z<19.5,landward=z>39.4;
++   const z=p[2],sea=z<19.5,landward=false;
+    // side access for the two working skiffs, genuine break in rail
+    const outSide=side===-sx,opening=outSide&&t>.94;
+    if((sea||landward)&&!opening){pipe(p,[p[0],p[1]+1.02,p[2]],.046,fishingTimber('beam',0));if(last)for(let h of [.51,1.02])pipe([last[0],last[1]+h,last[2]],[p[0],p[1]+h,p[2]],.038,fishingTimber('beam',1));last=p;}else last=null;
+@@ -2780,11 +2808,10 @@
+  for(let side of [-1,1])pipe(PP(1,side*2.53),PP(1,side*2.53,1.04),.045,m.iron);
+  // Raked structural braces below each exposed pier side, connected to
+  // the surveyed bed or the existing marine foundation datum.
+- for(let i=0;i<Math.ceil(pL/3.8);i++){let t=i/Math.ceil(pL/3.8),u=(i+1)/Math.ceil(pL/3.8);
++ for(let i=0;i<Math.ceil(pL/3.8);i++){let t=Math.max(tApron,i/Math.ceil(pL/3.8)),u=(i+1)/Math.ceil(pL/3.8);if(u<=t)continue;
+   for(let side of [-1,1]){let p=PP(t,side*2.45),r=PP(u,side*2.45,-.31),low=surface(p[0],p[2],false,true)?.y??(B?-3.2:-2.8);low=Math.min(low,p[1]-.62);beam([p[0],low+.16,p[2]],r,.15,fishingTimber('beam',2));}
+  }
+  // Open lateral loading point at actual quay/diagonal intersection.
+- const tQuay=(55-28.1)/(55-11.6),qQuay=PP(tQuay),tApron=(55-34.0)/(55-11.6),qApron=PP(tApron);
+  fishingWalk([sx*41,.13,34],[qApron[0],qApron[1]+.025,34],2.25); // continuous lateral threshold across diagonal deck edge
+  // A full-width timber sill bridges the diagonal seam where individual plank
+  // end-grain and board faces meet. Its continuous bearing face is a real
+@@ -2902,8 +2929,8 @@
+  for(let x of [-27,-17,16,28,42])lamp(x,29.5,0,4.3);
+  // Neutral fishing gear, deliberately separate from the episode's fish/ice/knotted-copper evidence.
+  for(let [x,z] of [[-39,46.5],[-21,46.2],[23,46.7],[38.8,46.9]]){fishingBasket(x,.16,z,.40,.52);fishingCoil(x+.85,.16,z+.28,.32,3);}
+- for(let t of [.13,.62,.73]){let p=PP(t,sx*1.87);fishingCoil(p[0],p[1]+.02,p[2],.32,3);}
+- anchors.landmark='晒网场长栈桥';anchors.boatSide=B?'west':'east';anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,PP(.985)],[[0,.10,37],[0,.16,52],[0,.22,55.55]]);anchors.pierV8={x:px,width:5.4,start:A,end:E,length:pL,landing:qQuay,apron:qApron,routeEnd:PP(.985),minimumZ:Math.min(PP(1,-2.7)[2],PP(1,2.7)[2])};
++ for(let t of [.62,.73]){let p=PP(t,sx*1.87);fishingCoil(p[0],p[1]+.02,p[2],.32,3);}fishingCoil(sx*47.44,turnY+.02,33.15,.32,3);
++ anchors.landmark='晒网场长栈桥';anchors.boatSide=B?'west':'east';anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,PP(.985)],[[0,.10,37],[0,.16,52],[0,.22,55.55]]);anchors.pierV8={x:px,width:5.4,start:landRoute.at(-1),end:E,length:revisedLength,landing:qQuay,apron:qApron,routeEnd:PP(.985),minimumZ:Math.min(PP(1,-2.7)[2],PP(1,2.7)[2])};anchors.pierV18={landRoute,oldMarineAxis:{A,E},marineLength:Math.hypot(qApron[0]-E[0],qApron[2]-E[2]),landWidth:2.80,physicalLength:revisedLength,neutralWorkOnly:true};anchors.servicePaths.push(landRoute);
+  
+  anchors.netFishingWorkflow.paths={boatToReceiver:[D.entry,PP(.985),qQuay,qApron,[sx*42,.10,34],[recvX,.10,34],workFront],receiverToWet:[workFront,[recvX,.10,34],[wetArea[0],.10,34],wetApproach],wetToDry:[wetApproach,[wetArea[0],.16,40.1],[dryArea[0],.16,40.1],dryApproach],dryToRepair:[dryApproach,[dryArea[0],.16,40.1],[0,.10,37],[0,.16,52],[mendArea[0],.16,52],[mendArea[0],.16,mendArea[1]+2.05]],foldToStorage:[[foldArea[0],.16,foldArea[1]+2.05],[foldArea[0],.22,55.55],[0,.22,55.55],[0,.10,37],[0,.10,34],[cargoSide*42,.10,34],[cargoX,.16,34],[cargoX,.23,52.92],[cargoX,.27,56.8],[storeStandX,.27,storeZ],[storeStandX,.27,storePickZ]]};
+  for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
