@@ -1,0 +1,7 @@
+{
+  "baseCheckpoint": "31ac2462d6649de87a599f42ea4bc963b5a994cb",
+  "baseRawSHA256": "e5202bdba3dc539dad388616be6e8fe4b5071fdf4367e23f912e1f81bd0ff80a",
+  "reviewRawSHA256": "6cfca61dc16550a8b3f1e4b2fd899fc14dac7d45b9f1ca759496113e4d55d3a4",
+  "shipSHA256": "9c4284e84ec5389f44666fd1d291f42231f224b52d94a9175041c4b561ccef53",
+  "note": "Apply fender.patch then stern-drains.patch to same ship.js base5862f... from review source e520. Actual 10 fenders original envelope, 14 real drain/lead openings, unchanged collision/anchors/deck exact. No final GPU yet. Full gallery now running. V16 main not published. Root preview actual gate true paint493.6ms but child launched78.7ms; incremental gate awaiting Element Timing under 650ms being prepared, do not claim first paint before child. Actual camera keyproof 659b two raw high shots complete (same true key UUID B 4976 vertices in, A 0 in). Portal a486 test true mobile and right return complete. Formal independent candidates not integrated."
+}

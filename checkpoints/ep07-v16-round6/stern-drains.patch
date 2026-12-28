@@ -1,0 +1,59 @@
+--- a/ship.js
++++ b/ship.js
+@@ -497,6 +497,20 @@
+   box(.72,.72,3.35,10.30,.37,0,M.inner,pil);box(.80,.08,3.40,10.20,.76,0,M.dark,pil);let wh=ring(.29,.032,9.82,1.12,0,M.wood,pil,'x');for(let k=0;k<6;k++){let a=k*Math.PI/3;rod([9.82,1.12,0],[9.82,1.12+.27*Math.cos(a),.27*Math.sin(a)],.013,M.steel,pil);}
+   if(face==='A'){const sx=.50;pil.scale.x=sx;pil.position.x=pilot0*(1-sx);cap.scale.x=sx;cap.position.x=pilot0*(1-sx);}
+   transverse(x0,-Z,Z,walls,[-.82,.82,2.12]);roofCamber(roof);
++  // Thin welded eave gutters collect actual cambered roof runoff; drainage
++  // pipe follows aft bulkhead outside, entirely clear of the central door.
++  // Mirrored underside uses the existing gravity-relative roof transform.
++  const drainage=named(id+'.roof_real_drainage',roof);
++  for(let side of [-1,1]){
++   let z=side*(Z+.112);
++   rod([x0-.085,H+.124,z],[pilot0+.06,H+.124,z],.026,M.frame,drainage);
++   rod([x0-.085,H+.098,z],[pilot0+.06,H+.098,z],.016,M.paint,drainage);
++   // pipe discharge above weather deck, not a blind hose disappearing into
++   // room. Actual tuck around aft outer corner; no doorway overlap.
++   tube([[x0-.095,H+.126,z],[x0-.13,H+.09,z],[x0-.148,H-.01,side*(Z-.04)],[x0-.148,.25,side*(Z-.04)],[x0-.19,.18,side*(Z-.04)],[x0-.23,.18,side*(Z-.04)]],.022,M.frame,drainage,false,30);
++   for(let y of [.55,1.5,2.20])rod([x0-.08,y,side*(Z-.04)],[x0-.14,y,side*(Z-.04)],.012,M.steel,drainage);
++  }
++
+   // Structural transverse beams and lamps aligned with these actual coordinates, compact humane headroom.
+   for(let x=x0+.30;x<pilot0;x+=1.15)box(.09,.105,2*Z-.06,x,H-.0525,0,M.dark,roof);
+   for(let z of [-.74,.74])rod([x0,H-.10,z],[pilot0,H-.10,z],.024,M.dark,roof);
+@@ -603,7 +617,34 @@
+  function bulwark(start,end,profile,parent,name){const xs=[start,...st.filter((_,i)=>i%5===0).map(x=>x[0]).filter(x=>x>start&&x<end),end];
+   for(let side of [-1,1])for(let i=0;i<xs.length-1;i++){let x=xs[i],x1=xs[i+1];if(x1-x<.015)continue;
+    function section(xx){const d=deckWidthAt(xx,'A'),outer=Math.max(.026,d-.042),inner=Math.max(.010,outer-.015),y=deckHeightAt(xx,'A')-U,h=profile(xx);return [[xx,y,side*outer],[xx,y+h,side*outer],[xx,y,side*inner],[xx,y+h,side*inner]];}
+-   let q=section(x),r=section(x1),pts=q.concat(r),v=pts.flat(),uv=pts.flatMap(p=>[p[0]-XL,p[1]]),ix=[0,4,1,1,4,5,2,3,6,3,7,6,1,5,3,3,5,7,0,2,4,2,6,4,0,1,2,1,3,2,4,6,5,5,6,7];if(side<0)for(let k=0;k<ix.length;k+=3)[ix[k+1],ix[k+2]]=[ix[k+2],ix[k+1]];mesh(geo(v,uv,ix),M.paint,null,parent);
++   let q=section(x),r=section(x1);
++   // Actual openings cut through the steel bulwark, never dark rectangles
++   // pasted onto a solid wall. Fore/aft outer geometry and collision AABB
++   // stay the same; 0.1m drainage slots cannot admit a person.
++   const drainTargets=name==='stern'?[-17.10,-15.85,-14.35]:[13.55,16.80],leadTargets=name==='stern'?[-17.70,-13.42]:[15.95];
++   const hit=a=>a.find(t=>t>=x&&t<x1),lead=hit(leadTargets),drain=hit(drainTargets),target=lead??drain;
++   if(target!==undefined&&x1-x>.22){
++    const wide=Math.min(lead!==undefined?.26:.30,(x1-x)*.52),f0=T.MathUtils.clamp((target-wide*.5-x)/(x1-x),.13,.64),f1=T.MathUtils.clamp(f0+wide/(x1-x),f0+.16,.87);
++    const H=Math.min(profile(x),profile(x1)),low=lead!==undefined?Math.min(.20,H*.39):.025,high=lead!==undefined?Math.min(.365,H*.77):.125;
++    const h0=low/H,h1=Math.max(h0+.12,high/H),X=[0,f0,f1,1],Y=[0,h0,h1,1],v=[],uv=[],ix=[];
++    const P=(t,h,inset)=>{const k=inset?2:0;let a=q[k].map((z,i)=>T.MathUtils.lerp(z,r[k][i],t)),b=q[k+1].map((z,i)=>T.MathUtils.lerp(z,r[k+1][i],t));return a.map((z,i)=>T.MathUtils.lerp(z,b[i],h));};
++    const quad=(a,b,c,d,reverse=false)=>{let k=v.length/3;for(let p of [a,b,c,d]){v.push(...p);uv.push(p[0]-XL,p[1]);}ix.push(...(reverse?[k,k+2,k+1,k+2,k+3,k+1]:[k,k+1,k+2,k+2,k+1,k+3]));};
++    for(let k=0;k<2;k++)for(let u=0;u<3;u++)for(let h=0;h<3;h++)if(!(u===1&&h===1)){
++     quad(P(X[u],Y[h],k),P(X[u+1],Y[h],k),P(X[u],Y[h+1],k),P(X[u+1],Y[h+1],k),!!(k^(side<0)));
++    }
++    // Complete top/bottom/end caps and all four true through-thickness reveals.
++    for(let h of [0,1])quad(P(0,h,0),P(1,h,0),P(0,h,1),P(1,h,1),!!(h^(side<0)));
++    for(let u of [0,1])quad(P(u,0,0),P(u,1,0),P(u,0,1),P(u,1,1),!!(u^(side<0)));
++    for(let h of [h0,h1])quad(P(f0,h,0),P(f1,h,0),P(f0,h,1),P(f1,h,1),!!((h===h1)^(side<0)));
++    for(let u of [f0,f1])quad(P(u,h0,0),P(u,h1,0),P(u,h0,1),P(u,h1,1),!!((u===f1)^(side<0)));
++    // Exact historic segment vertices retained in bounds; still real mesh,
++    // no independent enlarged nav obstacle or fake closed interior plate.
++    for(let p of q.concat(r)){v.push(...p);uv.push(p[0]-XL,p[1]);}
++    const m=mesh(geo(v,uv,ix),M.paint,null,parent,name+(lead!==undefined?'.through_fairlead.':'.through_scupper.')+side+'.'+i);
++    m.userData.aperture={kind:lead!==undefined?'fairlead':'scupper',outer:P((f0+f1)/2,(h0+h1)/2,0),inner:P((f0+f1)/2,(h0+h1)/2,1),edge:P(f0,h0,0),end:P(f1,h1,0)};
++   }else{
++    let pts=q.concat(r),v=pts.flat(),uv=pts.flatMap(p=>[p[0]-XL,p[1]]),ix=[0,4,1,1,4,5,2,3,6,3,7,6,1,5,3,3,5,7,0,2,4,2,6,4,0,1,2,1,3,2,4,6,5,5,6,7];if(side<0)for(let k=0;k<ix.length;k+=3)[ix[k+1],ix[k+2]]=[ix[k+2],ix[k+1]];mesh(geo(v,uv,ix),M.paint,null,parent);
++   }
+    const top=[q[1][0],q[1][1],(q[1][2]+q[3][2])*.5],top1=[r[1][0],r[1][1],(r[1][2]+r[3][2])*.5];rod(top,top1,.032,M.dark,parent);
+   }
+  }
