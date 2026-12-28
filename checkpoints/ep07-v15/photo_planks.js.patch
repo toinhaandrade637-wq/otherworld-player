@@ -1,0 +1,35 @@
+--- a/photo_planks.js
++++ b/photo_planks.js
+@@ -11,0 +12,6 @@
++function broadMaterial(m){
++ let c=m.color?.getHex(),sem=m.userData?.ep07Texture;
++ if(c!==0x9a8d76 && m.userData?.ep07ExteriorPlanks!==true)return false;
++ if(m.transparent||m.isMeshPhysicalMaterial||m.vertexColors||m.emissiveMap||m.alphaMap||m.emissive?.getHex()!==0)return false;
++ return !sem||sem==='wood';
++}
+@@ -15,4 +21 @@
+- let c=m.color?.getHex(),sem=m.userData?.ep07Texture;
+- if(c!==0x9a8d76 && m.userData?.ep07ExteriorPlanks!==true)return false;
+- if(m.transparent||m.isMeshPhysicalMaterial||m.vertexColors||m.emissiveMap||m.alphaMap||m.emissive?.getHex()!==0)return false;
+- if(sem&&sem!=='wood')return false;
++ if(!broadMaterial(m))return false;
+@@ -27 +30 @@
+- m.color.setRGB(1,1,1);m.roughness=1;m.metalness=0;m.bumpMap=null;m.metalnessMap=null;m.normalScale.set(.44,.44);
++ m.color.setRGB(1.11,1.075,1.035);m.roughness=1;m.metalness=0;m.bumpMap=null;m.metalnessMap=null;m.normalScale.set(.44,.44);
+@@ -66,2 +69,5 @@
+-   for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(P,Q,D);const matrix=M.clone(),color=o.instanceColor?(o.getColorAt(i,C),C.clone()):null;
+-    if(broad(o,orig,[Math.abs(D.x),Math.abs(D.y),Math.abs(D.z)],opt))selected.push({matrix,color});else keep.push({matrix,color});}
++   // In ordinary use, reject entire ineligible batches before touching their matrices.
++   // With a caller predicate retain the same per-instance evaluation/order as before.
++   if(!opt.select&&!broadMaterial(orig)){used.add(o);continue;}
++   for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(P,Q,D);
++    if(broad(o,orig,[Math.abs(D.x),Math.abs(D.y),Math.abs(D.z)],opt))selected.push(i);else keep.push(i);}
+@@ -70,2 +76,6 @@
+-   function write(mesh,data){mesh.count=data.length;for(let i=0;i<data.length;i++){mesh.setMatrixAt(i,data[i].matrix);if(data[i].color)mesh.setColorAt(i,data[i].color);}
+-    mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();}
++   function write(mesh,data){
++    // Selected instances are written to the new mesh first. Kept indices are in
++    // ascending original order, so in-place source compaction never clobbers a
++    // future read. No per-instance Matrix4 or Color allocation; exact float values.
++    for(let i=0;i<data.length;i++){o.getMatrixAt(data[i],M);mesh.setMatrixAt(i,M);if(o.instanceColor){o.getColorAt(data[i],C);mesh.setColorAt(i,C);}}
++    mesh.count=data.length;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();}

@@ -1,0 +1,29 @@
+--- a/ship.js
++++ b/ship.js
+@@ -45 +45 @@
+-  let cfg=kind==='wall'?{u:1.062,v:1.733,n:.85,metal:1}:kind==='wood'?{u:.6,v:.6,n:.32,metal:0}:{u:.384,v:.384,n:.82,metal:1};
++  let cfg=kind==='wall'?{u:1.062,v:1.733,n:.85,metal:1}:kind==='wood'?{u:.6,v:.6,n:.32,metal:0}:{u:.384,v:.384,n:.52,metal:1};
+@@ -77 +77 @@
+- photoMaterial(M.deck,'deck',0x38474a,[1,1,1],false);M.deck.side=T.DoubleSide;
++ photoMaterial(M.deck,'deck',0x525b5b,[1.30,1.13,1.045],false);M.deck.side=T.DoubleSide;
+@@ -81,2 +81,2 @@
+- photoMaterial(M.paint,'wall',0x566870,[1.35,1.26,1.22],false);
+- M.paint.name='EP07 weathered slate-blue exterior paint';M.paint.normalScale.set(.48,.48);
++ photoMaterial(M.paint,'wall',0x829398,[2.60,1.72,1.49],false);
++ M.paint.name='EP07 weathered light grey-blue exterior paint';M.paint.normalScale.set(.48,.48);
+@@ -198 +198 @@
+-   let base=yy>.26?[62,79,88]:yy<-.29?[35,52,62]:[28,42,49],mod=.92+.16*macro+.08*plate+.03*(micro-.5);
++   let base=yy>.26?[68,98,113]:yy<-.29?[40,57,69]:[34,48,51],mod=.92+.16*macro+.08*plate+.03*(micro-.5);
+@@ -512 +512,8 @@
+- const bank=named('terminal.public_six_slots',terminal),bankX=10.33,bankZ=-3.04,bankY=deckHeightAt(bankX,'A')-U;box(.36,.76,1.40,bankX,bankY+.38,bankZ,M.innerDark,bank);box(.36,.09,1.40,bankX,bankY+.975,bankZ,M.steel,bank);box(.035,.19,1.40,bankX-.162,bankY+.855,bankZ,M.dark,bank);
++ const bank=named('terminal.public_six_slots',terminal),bankCenterX=9.30,bankCenterZ=-3.644,bankX=0,bankZ=0,bankY=0;
++ // Turn the public bank along the port-side deck, clear of both real gate leaf sweeps.
++ // Its open pockets face the working aisle; no moving gate or boundary is displaced.
++ bank.position.set(bankCenterX,deckHeightAt(bankCenterX,'A')-U,bankCenterZ);bank.rotation.y=Math.PI/2;
++ box(.36,.76,1.40,bankX,bankY+.38,bankZ,M.innerDark,bank);box(.36,.09,1.40,bankX,bankY+.975,bankZ,M.steel,bank);
++ // Two structural front lips instead of a solid plate that obscured every real indicator.
++ box(.035,.030,1.40,bankX-.162,bankY+.768,bankZ,M.dark,bank);
++ box(.035,.030,1.40,bankX-.162,bankY+.942,bankZ,M.dark,bank);
+@@ -515 +522 @@
+- const slots=[];for(let i=0;i<6;i++){let zz=bankZ-.55+i*.22;box(.28,.025,.165,bankX+.025,bankY+.773,zz,M.mattSteel,bank);let m=mat(0x4b5252,.57,.04);box(.025,.06,.115,bankX-.126,bankY+.88,zz,m,bank);slots.push(m);}
++ const slots=[];for(let i=0;i<6;i++){let zz=bankZ-.55+i*.22;box(.28,.025,.165,bankX+.025,bankY+.773,zz,M.mattSteel,bank);let m=mat(0x4b5252,.57,.04);let lens=box(.025,.06,.115,bankX-.178,bankY+.88,zz,m,bank);lens.name='terminal.public_lens_'+i;slots.push(m);}

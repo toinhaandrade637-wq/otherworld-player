@@ -3,6 +3,20 @@
   "status": "work in progress, not production release",
   "changes": [
     {
+      "file": "characters.js",
+      "checkpoint": "characters.js.patch",
+      "sha256": "f6d7d070add545bb659e78b96aadad11c0f38595caeadaf42b166e0d4d74fce0",
+      "bytes": 2046,
+      "kind": "patch"
+    },
+    {
+      "file": "ep07-lighting-v10.js",
+      "checkpoint": "ep07-lighting-v10.js.patch",
+      "sha256": "6a31500bd77b533b6e88a7147925b937f65910253315c5d79bab1fd1c33a706b",
+      "bytes": 1081,
+      "kind": "patch"
+    },
+    {
       "file": "exact-local-batch.js",
       "checkpoint": "exact-local-batch.js",
       "sha256": "c510d5fcdc42cfb70f5a5b8e15e516af05dec66e09eb477d11d6b4ee47274304",
@@ -12,15 +26,22 @@
     {
       "file": "islands.js",
       "checkpoint": "islands.js.patch",
-      "sha256": "ff544b54c897ddc7eb93d555a9228b2b0ca41846197bbe52fd97dfa899e9285c",
-      "bytes": 11360,
+      "sha256": "7388c6bb70ad2b31ed55e5221ee59a7e15a80e58b1659a8d7787b65fe6b17bed",
+      "bytes": 19471,
       "kind": "patch"
     },
     {
       "file": "main.js",
       "checkpoint": "main.js.patch",
-      "sha256": "59691bc42468da19a287fa0759396f7ced8c6102c22142aa46fb5f82036214d4",
-      "bytes": 10566,
+      "sha256": "cb773adb5f3205d8ea9878968c8eecfbbb9d74449cb55e3de4ec1296eef5ff28",
+      "bytes": 27434,
+      "kind": "patch"
+    },
+    {
+      "file": "outer-coast.js",
+      "checkpoint": "outer-coast.js.patch",
+      "sha256": "94372f6d1300744fd9331f93a20426c97fc8a1895d6b44abded5ce171e5393c6",
+      "bytes": 1382,
       "kind": "patch"
     },
     {
@@ -28,6 +49,13 @@
       "checkpoint": "pack.py.patch",
       "sha256": "2fad0b640933398abe4ca9b4761450bd2b5d26fb4c55e4ea06b42cd5ab0cb000",
       "bytes": 1599,
+      "kind": "patch"
+    },
+    {
+      "file": "photo_planks.js",
+      "checkpoint": "photo_planks.js.patch",
+      "sha256": "0651eb535fff8f5caea0bd6b98a841c20c3c06036459392faf24b59f468d4a81",
+      "bytes": 2656,
       "kind": "patch"
     },
     {
@@ -45,11 +73,39 @@
       "kind": "patch"
     },
     {
+      "file": "shell.html",
+      "checkpoint": "shell.html.patch",
+      "sha256": "6eb4eba052f685045577402db22be9fb43a46616584aa030dbd694ac875f8faf",
+      "bytes": 82,
+      "kind": "patch"
+    },
+    {
+      "file": "ship.js",
+      "checkpoint": "ship.js.patch",
+      "sha256": "e8de8fcb6c595cc40e29da68ab8fb7829916d8c8b9773d6fa82636df81a161f0",
+      "bytes": 2571,
+      "kind": "patch"
+    },
+    {
       "file": "verify_exact_local_batch.js",
       "checkpoint": "verify_exact_local_batch.js",
       "sha256": "49c78246598b4cb8338ecefeb6d6a6c5e18edf6e2680e0ae64bc84b4ccb948f6",
       "bytes": 2064,
       "kind": "direct"
+    },
+    {
+      "file": "walk.js",
+      "checkpoint": "walk.js.patch",
+      "sha256": "d99d2044cf074a292dd2cbc0b7bf2663b6cc06d81b4d4f4b75f5b35f3297ded2",
+      "bytes": 6062,
+      "kind": "patch"
+    },
+    {
+      "file": "water.js",
+      "checkpoint": "water.js.patch",
+      "sha256": "d93bf67f1cf2fba1700178eeaa12e165244db95f06026500e6d603049ce13054",
+      "bytes": 1489,
+      "kind": "patch"
     }
   ]
 }

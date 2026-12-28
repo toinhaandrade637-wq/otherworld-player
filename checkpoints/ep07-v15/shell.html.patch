@@ -1,0 +1,4 @@
+--- a/shell.html
++++ b/shell.html
+@@ -6,0 +7 @@
++[hidden]{display:none!important}

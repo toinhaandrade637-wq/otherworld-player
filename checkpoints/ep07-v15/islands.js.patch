@@ -111,7 +111,93 @@
 @@ -1886,0 +1955,2 @@
 + for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
 +
-@@ -2218 +2288,34 @@
+@@ -1937,7 +2007,20 @@
+- let wheel=mesh(new T.TorusGeometry(rr0,.36,12,80),oxide,'factory flywheel, landscape only');wheel.position.set(wx,cy0,wz-.78);
+- for(let Z of [wz-1.17,wz-.39]){let ring=mesh(new T.TorusGeometry(rr0-.53,.115,10,80),railSteel,'flywheel inner rim');ring.position.set(wx,cy0,Z);}
+- for(let j=0;j<40;j++){let a=j*2*Math.PI/40;box(wx+(rr0+.27)*Math.cos(a),cy0+(rr0+.27)*Math.sin(a),wz-.78,.59,.45,.62,cast,0,0,a);}
+- // Curved paired spoke sets connect shaft hub and cast ring. A heavier rear flange
+- // makes the thickness apparent at oblique views without adding visual clutter.
+- pipe([wx,cy0,wz-1.37],[wx,cy0,wz-.20],1.15,cast);
+- for(let j=0;j<10;j++){let a=j*Math.PI/5;for(let Z of [wz-1.05,wz-.51])beam([wx+1.02*Math.cos(a),cy0+1.02*Math.sin(a),Z],[wx+(rr0-.25)*Math.cos(a+.035),cy0+(rr0-.25)*Math.sin(a+.035),Z],.26,baseSteel,.13);}
++ // The installed wheel is a real rotating flywheel, on the existing
++ // double-supported longitudinal shaft. Retain its exact dynamic envelope.
++ // Its outer lugs are balanced rim structure, not invented meshing teeth.
++ const driveWheel=new T.Group();driveWheel.name='factory.drive flywheel assembly';driveWheel.position.set(wx,cy0,wz-.78);g.add(driveWheel);
++ function moving(parent,geo,mat,name,pos,quat0=null){const o=new T.Mesh(geo,mat);o.name=name;o.position.set(...pos);if(quat0)o.quaternion.copy(quat0);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
++ moving(driveWheel,new T.TorusGeometry(rr0,.36,12,80),oxide,'factory flywheel rim',[0,0,0]);
++ for(let Z of [-.39,.39])moving(driveWheel,new T.TorusGeometry(rr0-.53,.115,10,80),railSteel,'flywheel inner rim',[0,0,Z]);
++ // Batch rigid components in their real rotating assembly, not across
++ // independent bodies. No visual, collision or local pose loss.
++ function movingBatch(parent,geo,mat,name,poses){const o=new T.InstancedMesh(geo,mat,poses.length);o.name=name;o.castShadow=true;o.receiveShadow=true;const M=new T.Matrix4();poses.forEach((v,i)=>{M.compose(new T.Vector3(...v[0]),v[1],v[2]||new T.Vector3(1,1,1));o.setMatrixAt(i,M);});o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();parent.add(o);return o;}
++ const rotZ=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a);
++ movingBatch(driveWheel,new T.BoxGeometry(.59,.45,.62),cast,'flywheel balanced rim lugs',Array.from({length:40},(_,j)=>{const a=j*2*Math.PI/40;return[[(rr0+.27)*Math.cos(a),(rr0+.27)*Math.sin(a),0],rotZ(a)];}));
++ const axisZ=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(0,0,1));
++ moving(driveWheel,new T.CylinderGeometry(1.15,1.15,1.17,48),cast,'flywheel hub',[0,0,-.005],axisZ);
++ const spokes=[];
++ for(let j=0;j<10;j++){let a=j*Math.PI/5;for(let Z of [-.27,.27]){
++   const aa=new T.Vector3(1.02*Math.cos(a),1.02*Math.sin(a),Z),bb=new T.Vector3((rr0-.25)*Math.cos(a+.035),(rr0-.25)*Math.sin(a+.035),Z),dd=bb.clone().sub(aa),mid=aa.clone().lerp(bb,.5),len=dd.length();
++   spokes.push([mid.toArray(),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dd.normalize()),new T.Vector3(.26,len,.13)]);
++ }}
++ movingBatch(driveWheel,new T.BoxGeometry(1,1,1),baseSteel,'paired rotating spokes',spokes); 
+@@ -2124 +2207,12 @@
+- const drivZ=65.86,driveTop=13.69;
++ const drivZ=65.86,driveTop=13.69,driveRadius=2*(driveTop-cy0)*16/(2*Math.PI*(52-16)),ratio=20;
++ // Existing shaft ends at the lower sprocket. A coaxial drive motor
++ // couples to the same axis; the rear steel cradle carries the motor from
++ // the adjacent conveyor girder and the existing guarded transmission frame.
++ const motorCase=moving(g,new T.CylinderGeometry(.53,.53,.74,48),baseSteel,'factory coaxial motor housing',[wx,cy0,67.07],axisZ);
++ for(let j=0;j<8;j++){let a=2*Math.PI*j/8;box(wx+.50*Math.cos(a),cy0+.50*Math.sin(a),67.07,.09,.10,.69,cast,0,0,a);}
++ for(let sg of [-1,1]){
++   beam([wx+sg*.45,cy0-.25,67.20],[wx+sg*.78,cy0-.45,67.20],.20,railSteel,.22);
++   beam([wx+sg*.78,cy0-.45,67.20],[wx+sg*.78,cy0-.58,66.27],.22,railSteel,.24);
++   beam([wx+sg*.78,cy0-.58,66.27],[wx+sg*.62,12.88,66],.15,baseSteel,.19);
++ }
++ const sprockets=[];
+@@ -2126,9 +2220,28 @@
+-  pipe([wx,y,65.31],[wx,y,66.12],.45,cast);
+-  pipe([wx,y,65.90],[wx,y,66.05],.48,railSteel);
+-  for(let j=0;j<16;j++){let a=j*Math.PI/8;box(wx+.44*Math.cos(a),y+.44*Math.sin(a),66.05,.12,.11,.10,oxide,0,0,a);}
+- }
+- for(let sg of [-1,1]){box(wx+sg*.459,(cy0+driveTop)/2,66.02,.095,driveTop-cy0,.096,cast);box(wx+sg*.62,(cy0+driveTop)/2,65.85,.13,driveTop-cy0+1.10,.28,baseSteel);}
+- for(let Y of [cy0-.57,driveTop+.57])box(wx,Y,65.85,1.36,.13,.31,baseSteel);
+- // Perforation cover silhouette/guard rails, not a second public gear.
+- for(let Y of [cy0+.25,cy0+1.05,cy0+1.85,cy0+2.65])box(wx,Y,66.11,1.18,.075,.16,col);
+- pipe([wx,driveTop,63.78],[wx,driveTop,65.91],.082,railSteel);
++  const q=new T.Group();q.name='factory shaft sprocket';q.position.set(wx,y,66.45);g.add(q);sprockets.push(q);
++  moving(q,new T.CylinderGeometry(.45,.45,.20,40),cast,'machined sprocket drum',[0,0,0],axisZ);
++  moving(q,new T.CylinderGeometry(.48,.48,.07,40),railSteel,'sprocket flange',[0,0,.09],axisZ);
++  movingBatch(q,new T.BoxGeometry(.12,.11,.10),oxide,'sprocket lugs',Array.from({length:16},(_,j)=>{const a=j*Math.PI/8;return[[.455*Math.cos(a),.455*Math.sin(a),.10],rotZ(a)];}));
++ }
++ // Actual closed-loop chain: two straight runs and semicircular ends.
++ // Pitch is normalized to a whole number of links, spatial path fixed.
++ const span=driveTop-cy0,run=2*span+2*Math.PI*driveRadius,linkN=52;
++ const chain=new T.InstancedMesh(new T.BoxGeometry(.102,.122,.092),cast,linkN);chain.name='factory continuous transmission links';chain.castShadow=true;chain.receiveShadow=true;g.add(chain);
++ function chainPose(u){u=((u%run)+run)%run;const r=driveRadius;if(u<span)return [wx+r,cy0+u,0];u-=span;if(u<Math.PI*r){let a=u/r;return[wx+r*Math.cos(a),driveTop+r*Math.sin(a),a];}u-=Math.PI*r;if(u<span)return[wx-r,driveTop-u,Math.PI];u-=span;let a=Math.PI+u/r;return[wx+r*Math.cos(a),cy0+r*Math.sin(a),a];}
++ const transmissionMatrix=new T.Matrix4(),transmissionQuat=new T.Quaternion(),transmissionScale=new T.Vector3(1,1,1);
++ function drivePose(a){
++  driveWheel.rotation.z=a;sprockets.forEach(q=>q.rotation.z=a);
++  for(let i=0;i<linkN;i++){let q=chainPose(i*run/linkN+a*driveRadius);transmissionQuat.setFromAxisAngle(new T.Vector3(0,0,1),q[2]);transmissionMatrix.compose(new T.Vector3(q[0],q[1],66.55),transmissionQuat,transmissionScale);chain.setMatrixAt(i,transmissionMatrix);}
++  chain.instanceMatrix.needsUpdate=true;chain.computeBoundingSphere();
++ }
++ // Fixed peripheral guards remain outside the chain envelope.
++ for(let sg of [-1,1])box(wx+sg*.62,(cy0+driveTop)/2,66.25,.13,driveTop-cy0+1.10,.28,baseSteel);
++ for(let Y of [cy0-.57,driveTop+.57])box(wx,Y,66.25,1.36,.13,.31,baseSteel);
++ for(let Y of [cy0+.25,cy0+1.05,cy0+1.85,cy0+2.65])box(wx,Y,66.71,1.18,.075,.11,col);
++ // Enclosed speed multiplier: housing between the upper sprocket and
++ // the real belt roller, no unsupported claim about hidden tooth geometry.
++ moving(g,new T.BoxGeometry(.63,.58,.97),baseSteel,'factory enclosed speed multiplier',[wx,driveTop,65.70]);
++ moving(g,new T.CylinderGeometry(.18,.18,1.07,32),railSteel,'factory lower shaft coupling',[wx,cy0,66.27],axisZ);
++ const driveRoller=new T.Group();driveRoller.name='factory live output roller';driveRoller.position.set(wx,driveTop,64.50);g.add(driveRoller);
++ moving(driveRoller,new T.CylinderGeometry(.082,.082,1.27,24),railSteel,'actual powered belt roller',[0,0,0],axisZ);
++ // Narrow surface bands are integral roller grooves and rotate with it.
++ for(let Z of [-.44,0,.44])moving(driveRoller,new T.BoxGeometry(.035,.014,.12),cast,'roller machined groove',[0,.079,Z]);
+@@ -2176,0 +2290,2 @@
++   const rollerAngle=(liftX-xx)/.082,shaftAngle=rollerAngle/ratio;
++   drivePose(shaftAngle);driveRoller.rotation.z=rollerAngle;
+@@ -2180 +2295 @@
+- };factoryFlow={duration:22,setProgress,platform:liftPlatform,load};setProgress(0);
++ };factoryFlow={duration:42,setProgress,platform:liftPlatform,load,driveWheel,driveRoller,chain,sprockets,ratio};setProgress(0);
+@@ -2218 +2333,34 @@
 - for(let x of [-60,60]){crane(x,43.5,17,14,.12,x<0?1:-1);for(let i=0;i<2;i++)tank(x+i*(x<0?7:-7),68,2.4,.25,5.1);}
 + // Only the connected cooling-return receiver belongs in this open yard.
 + // The former seven disconnected drums looked like faceted props. Face A's

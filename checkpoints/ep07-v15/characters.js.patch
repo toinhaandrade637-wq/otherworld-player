@@ -1,0 +1,32 @@
+--- a/characters.js
++++ b/characters.js
+@@ -1427,5 +1427,24 @@
+-    if(m.bumpMap){m.envMapIntensity=.85;} // original textile texture and roughness unchanged
+-    else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){m.roughness=.75;m.envMapIntensity=.85;}
+-    else if(n==='hair'){m.roughness=.79;m.envMapIntensity=.82;}
+-    else if(n.endsWith(' shoe')||n.endsWith(' sandal')){m.roughness=.86;m.envMapIntensity=.83;}
+-    // Hardware and basic wrist lights are untouched.
++    if(m.bumpMap){
++     // Keep measured textile bump, source vertex colors, and all original geometry.
++     // High-chroma cloth dies look toy-like under daylight. Compress *only* highly
++     // saturated fabric dyes by a small linear-light luma-preserving blend. The
++     // neutral trim and identity number contrasts are not tinted or darkened.
++     m.envMapIntensity=.88; m.roughness=.87;
++     const previous=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m);
++     m.onBeforeCompile=function(shader,renderer){
++      previous.call(this,shader,renderer);
++      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
++ vec3 epFabric=diffuseColor.rgb;
++ float epFabricL=dot(epFabric,vec3(.2126,.7152,.0722));
++ float epFabricMax=max(max(epFabric.r,epFabric.g),epFabric.b);
++ float epFabricMin=min(min(epFabric.r,epFabric.g),epFabric.b);
++ float epSat=(epFabricMax-epFabricMin)/max(.0001,epFabricMax);
++ float epWear=.17*smoothstep(.37,.83,epSat)*smoothstep(.018,.125,epFabricL);
++ diffuseColor.rgb=mix(epFabric,vec3(epFabricL),epWear);`);
++     };
++     m.customProgramCacheKey=()=>cache()+'.ep07-material-v15-textile';
++    }
++    else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){m.roughness=.63;m.envMapIntensity=.92;}
++    else if(n==='hair'){m.roughness=.65;m.envMapIntensity=.93;}
++    else if(n.endsWith(' shoe')||n.endsWith(' sandal')){m.roughness=.82;m.envMapIntensity=.86;}
++    // Hardware and basic wrist lights are untouched. No invented skin or hair maps.

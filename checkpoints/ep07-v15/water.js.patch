@@ -1,0 +1,25 @@
+--- a/water.js
++++ b/water.js
+@@ -50 +50,2 @@
+- vec2 slope=windZone*(w1*.00145*sampledCos(a)+w2*.00180*sampledCos(b)+w3*.00115*sampledCos(c)+w4*.00048*sampledCos(e))*fade*(.20+.80*nearSurface);
++ float waveA=sampledCos(a),waveB=sampledCos(b),waveC=sampledCos(c),waveE=sampledCos(e);
++ vec2 slope=windZone*(w1*.00145*waveA+w2*.00180*waveB+w3*.00115*waveC+w4*.00048*waveE)*fade*(.20+.80*nearSurface);
+@@ -75 +76,6 @@
+- slope*=1.+shoreBand*.30;
++ // Local reflected wind breaks and run-up along real contact only. The
++ // existing contact field has graded metre widths: suppress the exact dry seam
++ // and concentrate broken short glints just outside it. No new texture reads.
++ float littoral=smoothstep(.035,.24,shoreBand)*(1.-smoothstep(.38,.80,shoreBand));
++ float chop=smoothstep(.18,.72,.52+.30*waveB+.18*waveC);
++ slope*=1.+shoreBand*.23+littoral*.64*chop;
+@@ -104 +110 @@
+- vec3 base=mix(uWater*vec3(.55,.78,.93),uWater*vec3(.96,.98,.98),clamp(.50+.012*windZone,0.,1.));
++ vec3 base=mix(uWater*vec3(.77,.91,.99),uWater*vec3(1.08,1.09,1.07),clamp(.50+.012*windZone,0.,1.));
+@@ -106 +112 @@
+- float reflectionRatio=fresnel*(1.-nearSurface*.075);
++ float reflectionRatio=fresnel*(1.-nearSurface*.10-littoral*.035*chop);
+@@ -114,0 +121,4 @@
++ // Broken thin low-energy run-up, shared real shoreline field. It cannot
++ // appear away from physical Y0 intersections or during section/transit.
++ float shoreFroth=littoral*chop*chop*(.55+.45*waveA);
++ col+=vec3(.025,.040,.040)*shoreFroth;
