@@ -1,0 +1,25 @@
+{
+  "sourceSHA256": "55972cf128e5c9beb459afb3359a53ffd28e31517a9d2fe9f4e3ab9e6a8b9a74",
+  "scope": "actual-recovered-core",
+  "runs": [
+    {
+      "test": "r07_v10_test",
+      "actualExit": 0,
+      "log": "r07_v10_test.log",
+      "SHA": "d6f625f559da37b188ba13523cff340647f61bc4c1b6052d709c47fc661e2c2e"
+    },
+    {
+      "test": "walk26_v10_test",
+      "actualExit": 0,
+      "log": "walk26_v10_test.log",
+      "SHA": "b21dd774cdf68086361d12568fecbb44f40373e60106c03363b8aaf77e30b0ce"
+    },
+    {
+      "test": "terminal_lanes_v10_test",
+      "actualExit": 0,
+      "log": "terminal_lanes_v10_test.log",
+      "SHA": "b8596196219b0ca21a12a20369aa7fafa6478449db7e095976d05661c752698e"
+    }
+  ],
+  "complete": true
+}
