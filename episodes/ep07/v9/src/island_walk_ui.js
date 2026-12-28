@@ -1,0 +1,126 @@
+/* Independent island inspection walk: no game mutation, no shouldercam teleport,
+ * preserves current camera view and input ownership. The native UI owns only
+ * this first-person movement while active. */
+(function(root,factory){const api=factory();if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.EP07IslandWalkUI=api})(globalThis,function(){'use strict';
+const SCOPES={
+ 1:{bounds:[-32,32,18,58],label:'七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬'},
+ 2:{bounds:[-35,35,18,55],label:'五白屋窄街、坡道及各门内已路径核验；其余角落未全验'},
+ 3:{bounds:[-66,66,9,70],label:'长栈桥全段、8屋及2后仓入门已实走；网架和室内角落未全验'},
+ 4:{bounds:[-65,65,19,46],label:'厂街、48级钢楼梯与8米维修猫道已实走；竖梯与13米输送高架未开放'},
+ 5:{bounds:[-35,35,18,67],label:'双石梯与四房内已核验；不可攀爬悬崖'},
+ 6:{bounds:[-57,57,9,68],label:'主岸、侧石埠、货仓门内与四段梯至13.625m全弯轨维护道已实走；动态吊斗未验'}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mount(api){
+ const T=api.T,camera=api.camera,canvas=api.canvas,doc=api.document||document,win=api.window||window;
+ const Nav=api.Nav||win.EP07IslandNav;if(!T||!camera||!canvas||!Nav)throw Error('missing actual island walk dependencies');
+ const shipButton=doc.getElementById('shipWalk'),button=doc.getElementById('islandWalk'),panel=doc.getElementById('islandWalkPanel'),status=doc.getElementById('islandWalkStatus'),exitButton=doc.getElementById('islandWalkExit');
+ if(!button||!panel||!status||!exitButton)throw Error('missing island walk UI');
+ let active=false,pending=false,nav=null,group=null,saved=null,selection=null,yaw=0,pitch=0,drag=null,keys=new Set(),ticket=0,lastNotice=0;
+ const listener=[],on=(el,type,fn,opt=true)=>{el?.addEventListener(type,fn,opt);listener.push([el,type,fn,opt]);};
+ const label=()=>selection?.kind==='ship'?'船舱与甲板 · '+(selection.face==='B'?'真实倒面':'水上正立')+' · 自由实走（不计分）':selection?'第'+selection.station+'岛 · '+(selection.face==='B'?'真实倒面':'水上正立')+' · '+selection.scope.label+' · 靠泊展开的实体桥可走至交接窗，船与岛不穿墙相通':'';
+ const notice=(m)=>{status.textContent=m;api.invalidate?.();};
+ const consume=(e)=>{e.preventDefault?.();e.stopImmediatePropagation?.();};
+ const moveKeys=new Map([['KeyW','W'],['ArrowUp','W'],['KeyS','S'],['ArrowDown','S'],['KeyA','A'],['ArrowLeft','A'],['KeyD','D'],['ArrowRight','D']]);
+ const inControls=e=>e.target===button||e.target===shipButton||e.target===exitButton||panel.contains(e.target);
+ function updatePose(){
+  if(!active||!nav||!group)return;
+  const p=nav.worldPose(),h=Math.cos(pitch),dir=new T.Vector3(Math.sin(yaw)*h,Math.sin(pitch),Math.cos(yaw)*h).transformDirection(group.matrixWorld);
+  camera.position.copy(p.eye);camera.up.copy(p.up);camera.lookAt(p.eye.clone().add(dir));api.setTarget?.(p.eye.clone().add(dir));api.invalidate?.();
+ }
+ // One visible inspection walk control, independent of game roles.
+ if(shipButton){shipButton.hidden=true;shipButton.style.display='none';}
+ button.textContent='步行';button.title='在当前真实场景进入自由步行（不计分）';
+ function activateUI(){canvas.tabIndex=0;canvas.focus({preventScroll:true});panel.classList.remove('hide');button.disabled=false;button.textContent='退出步行';button.setAttribute('aria-pressed','true');button.classList.add('active');exitButton.textContent='退出步行';notice(label()+' · WASD／方向键；拖动观察；可切换地点');}
+ function resetUI(){panel.classList.add('hide');button.textContent='步行';button.removeAttribute('aria-pressed');button.classList.remove('active');button.disabled=false;exitButton.textContent='退出步行';}
+ function exit(){if(!active&&!pending)return false;++ticket;const was=active,prev=selection,s=saved;pending=false;active=false;keys.clear();drag=null;nav=null;group=null;selection=null;saved=null;resetUI();
+  if(was){if(api.leaveWalkView)api.leaveWalkView(prev,s);else api.invalidate?.();}else if(s)api.restoreView(s);api.invalidate?.();return true;
+ }
+ function specFrom(input={}){const base=api.getWalkSpec?.()||{};let x={...base,...input};x.station=Number(x.station??api.getStation());x.face=x.face==='B'||x.face==='lower'?'B':x.face==='A'||x.face==='upper'?'A':api.getMode()==='lower'?'B':'A';x.kind=x.kind==='ship'?'ship':'island';if(!Array.isArray(x.eye))x.eye=camera.position.toArray();if(!Array.isArray(x.target))x.target=camera.position.clone().add(camera.getWorldDirection(new T.Vector3())).toArray();return x;}
+ function viewAngles(spec,actual){let v=new T.Vector3(...spec.target).sub(new T.Vector3(...spec.eye));if(v.lengthSq()<1e-9)return{yaw:spec.kind==='ship'?Math.PI/2:0,pitch:0};let inv=actual.matrixWorld.clone().invert();v.transformDirection(inv);const horizontal=Math.hypot(v.x,v.z);return{yaw:horizontal>.01?Math.atan2(v.x,v.z):(spec.kind==='ship'?Math.PI/2:0),pitch:clamp(Math.atan2(v.y,horizontal),-.65,.65)};}
+ // A valid foot point is not sufficient if the initial look direction is
+ // directly into a railing. Keep requested heading when physically clear;
+ // otherwise rotate, without moving the body, to the closest usable heading.
+ function reachableHeading(candidate,requested,kind){
+  const p=candidate.position;if(!p)return requested;
+  const clearance=angle=>{let y=p[1],ok=0;for(let d=.03;d<=1.05+.001;d+=.03){const x=p[0]+Math.sin(angle)*d,z=p[2]+Math.cos(angle)*d;let r=kind==='island'?candidate.legal(x,y,z):candidate.legalLocal?.(x,z,'ship');if(!r?.ok)break;if(r.position)y=r.position[1];else if(r.foot)y=r.foot.y;ok=d;}return ok;};
+  let best={a:requested,c:clearance(requested)};if(best.c>=.75)return requested;
+  for(let i=1;i<=16;i++)for(let side of [1,-1]){let a=requested+side*i*Math.PI/16,c=clearance(a);if(c>=.75)return a;if(c>best.c+.03)best={a,c};}
+  return best.a;
+ }
+ function localDefaultSpawn(candidate,actual,spec){if(typeof candidate.findSpawn==='function'){let eye=actual.worldToLocal(new T.Vector3(...spec.eye)),target=actual.worldToLocal(new T.Vector3(...spec.target)),q=candidate.findSpawn([eye.x,eye.y-1.66,eye.z],[[target.x,target.y,target.z],[0,.0235,20.6]]);if(q?.ok)return q;}
+  const q=actual.worldToLocal(new T.Vector3(...spec.eye));for(let [x,y,z] of [[q.x,q.y-1.66,q.z],[0,.0235,20.6]]){let a=candidate.legal(x,y,z,true);if(a.ok)return a;}return {ok:false,code:'no_climbable_support'};
+ }
+ async function relocate(input={},first=false){
+  if(pending||(!active&&!first))return false;if(api.shipActive?.()||api.tourActive?.()){api.toast?.('请先结束剧情交接或连续穿水，再自由步行。');return false;}
+  const spec=specFrom(input),station=spec.station,face=spec.face,kind=spec.kind,scope=kind==='ship'?{bounds:[-18.75,18.75,-2.15,7.05],label:'船内、实际舱门及甲板'}:SCOPES[station];if(!scope)return false;
+  const old=active?{nav,group,selection,yaw,pitch,saved}:null;if(!old)saved=api.captureView();const id=++ticket;keys.clear();drag=null;api.pauseView?.();pending=true;button.disabled=true;notice('正在定位真实可站脚点…');api.invalidate?.();
+  await new Promise(r=>setTimeout(r,0));if(id!==ticket)return false;
+  try{
+   const actual=kind==='ship'?api.getShipGroup?.(face):api.getIsland(station,face);if(!actual)throw Error('未找到该地点实际场景');actual.updateMatrixWorld(true);
+   const seaY=actual.worldToLocal(new T.Vector3(0,0,0)).y;
+   const candidate=kind==='ship'?api.createShipNav?.(face,spec):Nav.create(T,actual,{minHeight:seaY+.035,radius:.25,height:1.79,step:.205,maxSlope:38,extraGroups:api.getExtraGroups?.(station,face)||[]});if(!candidate)throw Error('未加载实际动线');
+   let found=kind==='ship'?candidate.findSpawn?.(spec):api.findIslandSpawn?await api.findIslandSpawn(candidate,actual,spec):localDefaultSpawn(candidate,actual,spec);if(!found?.ok)throw Error(found?.code||'没有满足真实地面与人体碰撞的脚点');
+   if(kind==='island'&&!candidate.position){let p=found.position;if(!Array.isArray(p))throw Error('找不到合法脚点坐标');let sp=candidate.spawn(p[0],p[2],p[1]);if(!sp.ok)throw Error(sp.code);}
+   if(kind==='ship'&&!candidate.position)throw Error('船体脚点未初始化');if(id!==ticket)return false;
+   selection={station,face,scope,kind,cameraKey:spec.cameraKey||null};group=actual;nav=candidate;const ang=viewAngles(spec,actual);yaw=reachableHeading(candidate,ang.yaw,kind);pitch=ang.pitch;drag=null;keys.clear();
+   // Only a committed destination changes scene and preserves the one active walk mode.
+   api.beginView(face,kind,spec);if(spec.ordinaryView)saved=spec.ordinaryView;pending=false;active=true;camera.fov=65;camera.updateProjectionMatrix();activateUI();updatePose();return true;
+  }catch(e){pending=false;if(old){nav=old.nav;group=old.group;selection=old.selection;yaw=old.yaw;pitch=old.pitch;saved=old.saved;active=true;try{api.rollbackRelocation?.(spec,old.selection);if(!api.rollbackRelocation)api.beginView(selection.face,selection.kind,selection);}catch(_){}activateUI();updatePose();api.toast?.('该机位无合法落脚点，保留原实走地点：'+e.message);}
+    else{active=false;const previous=saved;saved=null;nav=null;group=null;selection=null;resetUI();if(previous)api.restoreView(previous);api.toast?.('步行定位暂不可用：'+e.message);}return false;}
+ }
+ function enterAtCamera(spec={}){if(active)return Promise.resolve(false);return relocate(spec,true);}
+ // Legacy callers remain compatible; all launch the same controller.
+ function enter(kind){return enterAtCamera(typeof kind==='string'?{kind}:kind||{});}
+ // Continuously transfer the same physical footpoint across the dedicated gangway,
+ // not across the sealed key exchange glass. A director camera relocation is separate.
+ let lastCross=0;
+ function crossPassenger(){
+  if(!active||pending||!selection||Date.now()-lastCross<350)return false;
+  const link=api.getPassengerLink?.(selection);if(!link||!link.provider?.active?.()||Number(link.station)!==Number(selection.station)||!link.frame)return false;
+  const oldPose=nav.worldPose();if(!oldPose)return false;const foot=oldPose.position.clone(),local=link.frame.worldToLocal(foot.clone());
+  const lane=link.provider[selection.face==='B'?'lower':'upper'],start=lane?.start||[3.85,local.y,6.70],end=lane?.end||[3.85,local.y,20.65],dx=end[0]-start[0],dz=end[2]-start[2],len=Math.hypot(dx,dz);if(len<.1)return false;const rx=local.x-start[0],rz=local.z-start[2],along=(rx*dx+rz*dz)/len,across=(-rx*dz+rz*dx)/len;
+  const toIsland=selection.kind==='ship'&&nav.actor?.frame==='passenger'&&along>=len-.40&&along<=len+.60;
+  const toShip=selection.kind==='island'&&along<=1.10&&along>=-.25;
+  if((!toIsland&&!toShip)||Math.abs(across)>.68)return false;
+  let next,actual,kind=toIsland?'island':'ship';try{
+    if(toIsland){actual=api.getIsland(selection.station,selection.face);if(!actual)return false;actual.updateMatrixWorld(true);const seaY=actual.worldToLocal(new T.Vector3(0,0,0)).y,q=actual.worldToLocal(foot.clone());next=Nav.create(T,actual,{minHeight:seaY+.035,radius:.25,height:1.79,step:.205,maxSlope:38,extraGroups:api.getExtraGroups?.(selection.station,selection.face)||[]});let legal=next.legal(q.x,q.y,q.z,true);if(!legal.ok||Math.abs(legal.position[1]-q.y)>.035)return false;if(!next.spawn(q.x,q.z,legal.position[1]).ok)return false;}
+    else{actual=api.getShipGroup(selection.face);next=api.createShipNav(selection.face,{...selection,kind:'ship'});if(!actual||!next?.spawnAtWorld?.(foot).ok)return false;}
+    const actualFoot=next.worldPose()?.position;if(!actualFoot||actualFoot.distanceTo(foot)>.036)return false;
+    // Maintain world yaw/pitch even when the underside island group mirrors its local X axis.
+    const worldDir=camera.getWorldDirection(new T.Vector3());actual.updateMatrixWorld(true);let v=worldDir.transformDirection(actual.matrixWorld.clone().invert());yaw=Math.atan2(v.x,v.z);pitch=clamp(Math.atan2(v.y,Math.hypot(v.x,v.z)),-1.35,1.35);group=actual;nav=next;selection={...selection,kind,scope:kind==='island'?SCOPES[selection.station]:{label:'船内、实际舱门及甲板'},cameraKey:'passenger'};lastCross=Date.now();api.onContinuousCross?.(selection);notice(label()+' · 已沿真实人行接驳桥进入'+(kind==='island'?'岸上':'船体'));updatePose();return true;
+  }catch(e){api.toast?.('当前接驳未能形成安全步行连通：'+e.message);return false;}
+ }
+ function update(dt){
+  if(!active||pending||!nav)return;
+  let n=Number(keys.has('W'))-Number(keys.has('S')),e=Number(keys.has('D'))-Number(keys.has('A'));
+  const length=Math.hypot(n,e);if(length>0){
+   const speed=2.15*clamp(dt,0,.25)/Math.max(1,length),dx=(Math.sin(yaw)*n-Math.cos(yaw)*e)*speed,dz=(Math.cos(yaw)*n+Math.sin(yaw)*e)*speed;
+   const r=nav.move(dx,dz);if(!r.ok&&Date.now()-lastNotice>700){let reason={no_climbable_support:'前方无可踏地面／坡度过大',unsupported_footprint:'前方边缘或踏面不足',excessive_step:'前方台阶过高',mesh_capsule_collision:'实体挡住人体通行',waterline:'水边没有可步行地面'}[r.blocked?.code]||'无法通过';notice(label()+' · '+reason);lastNotice=Date.now();}
+   else if(r.ok&&Date.now()-lastNotice>1000)notice(label()+' · WASD／方向键；拖动观察');
+   if(!crossPassenger())updatePose();
+  }
+ }
+ on(button,'click',e=>{if(active){exit();return;}if(!pending)void enterAtCamera();},false);
+ on(shipButton,'click',e=>{if(active){exit();return;}if(!pending)void enter('ship');},false);
+ on(exitButton,'click',()=>exit(),false);
+ // One input owner. Block all existing scene and rule commands while island
+ // inspection is active; the clock and old role-selection state remain frozen.
+ on(doc,'click',e=>{if(!active&&!pending)return;if(inControls(e)||e.target.closest?.('#capture'))return;if(active&&!pending&&e.target.closest?.('[data-cam],[data-station],[data-mode],#interior,#overview'))return;let el=e.target.closest?.('button,select,input,a');if(el){consume(e);api.toast?.('请先退出自由实走，再切换场景或规则。');}},true);
+ for(let ev of ['input','change'])on(doc,ev,e=>{if((active||pending)&&!inControls(e)){consume(e);api.toast?.('自由实走中不推进规则或切换场景。');}},true);
+ on(doc,'keydown',e=>{if(!active)return;let k=moveKeys.get(e.code);if(k){consume(e);keys.add(k);api.invalidate?.();}else if(e.code==='Escape'){consume(e);exit();}else if(e.code==='KeyR'||e.code==='KeyE'||e.code==='KeyH'){consume(e);}},true);
+ on(doc,'keyup',e=>{let k=moveKeys.get(e.code);if(active&&k){consume(e);keys.delete(k);}},true);
+ on(canvas,'pointerdown',e=>{if(!active)return;consume(e);canvas.focus({preventScroll:true});if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{canvas.setPointerCapture?.(e.pointerId);}catch(_){}},true);
+ on(canvas,'pointermove',e=>{if(!active)return;consume(e);if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.0043;pitch=clamp(pitch-(e.clientY-drag.y)*.0043,-1.35,1.35);drag.x=e.clientX;drag.y=e.clientY;updatePose();},true);
+ for(let ev of ['pointerup','pointercancel','lostpointercapture'])on(canvas,ev,e=>{if(!active)return;consume(e);if(drag?.id===e.pointerId)drag=null;},true);
+ on(canvas,'wheel',e=>{if(active)consume(e);},{capture:true,passive:false});
+ on(canvas,'dblclick',e=>{if(active)consume(e);},true);
+ for(let b of panel.querySelectorAll('[data-island-move]')){
+  const k=b.dataset.islandMove;
+  on(b,'pointerdown',e=>{if(!active)return;consume(e);try{b.setPointerCapture?.(e.pointerId);}catch(_){}keys.add(k);api.invalidate?.();},false);
+  for(let ev of ['pointerup','pointercancel','lostpointercapture'])on(b,ev,e=>{keys.delete(k);if(active)consume(e);},false);
+ }
+ on(win,'blur',()=>{keys.clear();drag=null;});on(doc,'visibilitychange',()=>{if(doc.hidden){keys.clear();drag=null;}});
+ return{enter,enterShip:()=>enter('ship'),enterAtCamera,relocate:(spec)=>relocate(spec,false),exit,update,dispose(){exit();for(const [e,t,f,o] of listener)e?.removeEventListener(t,f,o);},get active(){return active},get pending(){return pending},getState(){return{active,pending,...(selection?{kind:selection.kind,station:selection.station,face:selection.face,cameraKey:selection.cameraKey,frame:nav?.actor?.frame||selection.kind,scope:selection.scope.label,position:nav?.position,heading:yaw,blocked:nav?.last?.code||nav?.last?.blocked?.code||null,triangles:nav?.stats.triangles}:{}),scoring:false};}};
+}
+return{mount,SCOPES};});

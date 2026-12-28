@@ -27,7 +27,20 @@ body:has(#stage-poster:not([hidden])) .shot-actions .hint{visibility:hidden}
 
 .light-control{position:relative;display:flex;flex:none}.light-menu{position:absolute;z-index:8;top:calc(100% + 11px);right:0;min-width:clamp(144px,11vw,210px);padding:6px;border:1px solid var(--edge);border-radius:18px;background:#14262ef3;backdrop-filter:blur(16px);box-shadow:0 8px 28px #0610194d}.light-choice{display:flex;width:100%;align-items:center;gap:11px;padding:10px 13px;border:0;border-radius:11px;background:transparent;color:#e6eeea;font-size:14px;white-space:nowrap;text-align:left}.light-choice:hover,.light-choice.selected{color:var(--gold);background:#f8d58c16}.light-choice svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}.light-label{flex:1}.light-check{min-width:12px;color:var(--gold)}.light-choice:disabled{opacity:.38}@media(max-width:440px){.light-menu{min-width:132px;right:-5px}.light-choice{min-height:43px;font-size:12px}}
 
-/* During true island walking, keep an always visible entry/exit but remove
-   root filmstrip/tool overlays; actual child controls own pointer/keys. */
-.studio-island-walk .studio-footer,.studio-island-walk .tool-rail,.studio-island-walk .studio-shade,.studio-island-walk #studio-panel{display:none!important}
-.studio-island-walk #portal-island-exit{display:inline-flex!important}
+
+/* Single walking control alongside the active shot: keep the actual filmstrip,
+   tools and world selectors usable during observation walking. */
+.shot-titleline{display:flex;align-items:center;gap:12px;min-width:0}
+.shot-titleline h1{min-width:0;flex:0 1 auto;max-width:min(60vw,900px)}
+#portal-walk{pointer-events:auto;flex:none;font-size:14px;min-height:40px;padding:0 15px;margin-top:7px;white-space:nowrap;letter-spacing:.04em}
+#portal-walk[aria-pressed=true]{background:#dfbd7850;border-color:#ffda94;color:#ffe6b8}
+#walk-location{font-size:11px;color:#f0dfad;line-height:1.3;max-width:72vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;text-shadow:0 1px 3px #000}
+#walk-location[hidden]{display:none}
+.studio-island-walk .shot-actions .hint{visibility:hidden}
+@media(max-width:440px){
+ .shot-titleline{gap:7px}.shot-titleline h1{max-width:calc(100vw - 160px);font-size:23px}
+ #portal-walk{height:44px;min-height:44px;min-width:56px;padding:0 10px;margin-top:4px;font-size:12px}
+ #walk-location{font-size:10px}
+ .studio-header .top-actions .icon-button,.studio-header .top-actions .pill{height:44px;min-height:44px;min-width:44px}
+ .studio-header .top-actions .icon-button{width:44px}
+}

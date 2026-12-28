@@ -12,6 +12,16 @@
  html.ow-studio-ep07 #view{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important}
  html.ow-studio-ep07 .toolbar,html.ow-studio-ep07 #unfold,html.ow-studio-ep07 #capture,html.ow-studio-ep07 #help,html.ow-studio-ep07 .caption,html.ow-studio-ep07 .hud{display:none!important}
  html.ow-studio-ep07 body.ow-studio-islandwalk .hud{display:none!important}
+ /* Actual child direction buttons stay active on desktop and touch.
+    Parent contains the sole walk toggle beside the title. */
+ html.ow-studio-ep07 body.ow-studio-gameplay.ow-studio-islandwalk .hud{display:none!important}
+ html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkPanel{top:auto!important;bottom:clamp(220px,32vh,300px)!important;left:clamp(12px,3.6vw,48px)!important;max-width:min(330px,calc(100vw - 90px))!important}
+ html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkExit{display:none!important}
+ html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkPanel .islandWalkTop{padding:5px 7px!important;max-width:260px!important;font-size:10px!important}
+ html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkStatus{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkPanel .islandWalkPad{display:flex!important;width:142px!important;margin-top:5px!important}
+ html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkPanel .islandWalkPad button{min-width:44px!important;min-height:44px!important}
+
  html.ow-studio-ep07 #toast.hide{display:none!important}
  html.ow-studio-ep07 #toast:not(.hide){display:block!important;left:10px!important;bottom:12px!important;max-width:min(75vw,440px)!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud{display:block!important;top:10px!important;left:10px!important;right:auto!important;width:128px!important;min-width:0!important;padding:6px 8px!important;background:#12221fe0!important;border-radius:6px!important;box-shadow:none!important}

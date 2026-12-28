@@ -41,6 +41,32 @@ function ep07Adapter(where,outerFrame){
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
  attachMode();
  function walkActive(){return !!(w.ep07?.walk?.active||w.ep07?.islandWalk?.active);}
+ let bridgeWalkBusy=false,lastWalkFocus=null;
+ const freeWalk=()=>!!w.ep07?.islandWalk?.active,walkPending=()=>bridgeWalkBusy||!!w.ep07?.islandWalk?.pending,ruleWalk=()=>!!w.ep07?.walk?.active;
+ const walkBlocked=()=>ruleWalk()||walkPending();
+ const freeState=()=>w.ep07?.islandWalkState?.()||w.ep07?.islandWalk?.getState?.()||{};
+ function focusWalkCanvas(){
+  const c=w.ep07?.renderer?.domElement;if(!c||!freeWalk()||!outerFrame?.isConnected)return false;
+  try{
+   // Child activeElement can remember a canvas while the actual top document
+   // still delivers WASD to a film button. Focus each same-origin frame from
+   // the top down, then the child window and canvas, after real relocation.
+   const chain=[];let q=w;while(q&&q!==window){const f=q.frameElement;if(!f)break;chain.unshift(f);q=q.parent;}
+   if(!chain.includes(outerFrame))chain.unshift(outerFrame);
+   for(const f of chain){f.tabIndex=0;f.focus({preventScroll:true});}
+   w.focus();c.tabIndex=0;c.focus({preventScroll:true});
+   lastWalkFocus={parentFrame:document.activeElement===outerFrame,childCanvas:d.activeElement===c,childHasFocus:d.hasFocus?.()===true};
+   return lastWalkFocus.parentFrame&&lastWalkFocus.childCanvas&&lastWalkFocus.childHasFocus;
+  }catch(_){return false;}
+ }
+ async function walkCall(fn){
+  islandError=null;if(typeof fn!=='function'||walkBlocked())return false;bridgeWalkBusy=true;
+  try{const task=fn();publish();const ok=await task;
+   if(ok!==true)islandError=freeState().error||cleanText($('toast'))||'当前机位没有合法的步行脚点。';
+   if(freeWalk()){focusWalkCanvas();await new Promise(resolve=>window.requestAnimationFrame(resolve));focusWalkCanvas();}
+   return ok===true;
+  }finally{bridgeWalkBusy=false;}
+ }
  function modeOpen(){const m=modeModule();if(m?.state){let s=m.state();if(s&&typeof s.open==='boolean')return s.open;}return $('unfold')?.getAttribute('aria-expanded')==='true'||d.body.classList.contains('panelOpen')&&!d.body.classList.contains('collapsed');}
  function toggleNativePanel(force,category='look'){
   attachMode();const show=typeof force==='boolean'?force:!modeOpen();
@@ -63,21 +89,23 @@ function ep07Adapter(where,outerFrame){
  function cameraRows(){
   let a=Array.from(d.querySelectorAll('button[data-cam]'));if($('overview'))a.unshift($('overview'));
   const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
-  const active=camKey==='dock'&&mode==='lower'?'dock-lower':camKey;
-  const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null;
-  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=(id==='hero'&&!!meta?.stationHeroes?.[station+':'+mode])||(station===1&&mode==='upper'),thumb=id==='hero'?(meta?.stationHeroes?.[station+':'+mode]||thumbFor(id,allow)):thumbFor(id,allow);
-    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V8 已验证实景机位'}:{})};});
+  const actualKey=freeWalk()?(freeState().cameraKey||camKey):camKey;const active=actualKey==='dock'&&mode==='lower'?'dock-lower':actualKey;
+  const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null; const sameThumb=id=>meta?.stationShots?.[station+':'+(id==='dock'?'upper':mode)]?.[id]||null;
+  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=!!sameThumb(id)||(station===1&&mode==='upper'&&!!thumbFor(id,true)),thumb=sameThumb(id)||thumbFor(id,allow);
+    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkBlocked()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V9 已验证实景机位'}:{})};});
   // A real compound preset: native lower gravity button then native dock camera.
   // It is not a fabricated data-cam or duplicated island model.
   if(d.querySelector('[data-mode="lower"]')&&cameraButton('dock')){
-    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkActive()||isDisabled(cameraButton('dock')),thumb:null,thumbDisabled:true};
+    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkBlocked()||isDisabled(cameraButton('dock')),thumb:meta?.stationShots?.[station+':lower']?.dock||null,thumbDisabled:!meta?.stationShots?.[station+':lower']?.dock};
     rows.splice(Math.max(0,rows.findIndex(c=>c.id==='dock'))+1,0,lower);
   }
   return rows;
  }
  function cameraButton(id){return id==='overview'?$('overview'):Array.from(d.querySelectorAll('[data-cam]')).find(e=>e.dataset.cam===id);}
- function setCamera(id){
-  if(!ready()||walkActive())return false;
+ async function setCamera(id){
+  if(!ready()||walkBlocked())return false;
+  if(freeWalk()){const ok=await walkCall(()=>w.ep07.walkToCamera?.(id));if(ok){camKey=id==='dock-lower'?'dock':id;modified=false;}return ok;}
+
   const compound=id==='dock-lower',want=id==='dock'?'upper':compound?'lower':null;
   const e=cameraButton(compound?'dock':id);if(isDisabled(e))return false;
   if(want){const mode=Array.from(d.querySelectorAll('[data-mode]')).find(b=>b.dataset.mode===want);if(!mode||isDisabled(mode))return false;if(!isActive(mode))mode.click();}
@@ -109,36 +137,26 @@ function ep07Adapter(where,outerFrame){
    });
   }
   const route=group('route','路线和时间');
-  for(const e of d.querySelectorAll('#stations [data-station]'))add(route,'station:'+e.dataset.station,e,{disabled:walkActive()||isDisabled(e),after(){camKey='dock';modified=false;}});
+  for(const e of d.querySelectorAll('#stations [data-station]')){const id='station:'+e.dataset.station;add(route,id,e,{disabled:walkBlocked()||isDisabled(e),after(){camKey='dock';modified=false;}});if(freeWalk())actions.set(id,async()=>{const ok=await walkCall(()=>w.ep07.walkToStation?.(Number(e.dataset.station)));if(ok){camKey=freeState().cameraKey||'dock';modified=false;}return ok;});}
   add(route,'route:paths',$('route'),{type:'toggle'});
   add(route,'time:play',$('play'),{type:'toggle',active:/暂停/.test(cleanText($('play'))),disabled:walkActive()||isDisabled($('play'))});
   add(route,'time:speed',$('speed'),{label:'演示速度'});
   add(route,'time:timeline',$('timeline'),{label:'全局时间轴',disabled:walkActive()||isDisabled($('timeline'))});
   const space=group('space','空间与重力');
-  for(const e of d.querySelectorAll('button[data-mode]'))add(space,'mode:'+e.dataset.mode,e,{type:'toggle',disabled:walkActive()||isDisabled(e)});
+  for(const e of d.querySelectorAll('button[data-mode]')){const face=e.dataset.mode,id='mode:'+face;add(space,id,e,{type:'toggle',disabled:walkBlocked()||isDisabled(e)||(freeWalk()&&!['upper','lower'].includes(face))});if(freeWalk())actions.set(id,()=>['upper','lower'].includes(face)?walkCall(()=>w.ep07.walkToFace?.(face)):false);}
   add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
-  add(space,'space:islandwalk',$('islandWalk'),{label:w.ep07?.islandWalk?.active?'退出岛岸实走':'岛岸实走',type:'toggle',active:!!w.ep07?.islandWalk?.active,disabled:!!w.ep07?.walk?.active||!!w.ep07?.islandWalk?.pending||isDisabled($('islandWalk'))});
-  add(space,'space:shipwalk',$('shipWalk'),{label:'船内／甲板实走',type:'toggle',active:w.ep07?.islandWalk?.getState?.()?.kind==='ship',disabled:walkActive()||!!w.ep07?.islandWalk?.pending||isDisabled($('shipWalk'))});
-  if(w.ep07?.islandWalk){
-   // Await real native result: fake DOM click cannot confirm async BVH/spawn success.
-   actions.set('space:islandwalk',async()=>{
-     const iw=w.ep07.islandWalk;islandError=null;if(iw.pending||w.ep07.walk?.active){islandError='请先退出船内实走或等待当前步行建立完成。';return false;}
-     if(iw.active){const ok=w.ep07.closeIslandWalk?.()??iw.exit?.();modeModule()?.setGameplay?.(null);return ok===true;}
-     toggleNativePanel(false); // Close while still inactive; native walk owns clicks afterwards.
-     const task=w.ep07.openIslandWalk?.()??iw.enter?.();publish();const ok=await task;
-     if(ok!==true)islandError=iw.getState?.()?.error||cleanText($('toast'))||'岛岸实体地面或起点建立未成功。';
-     if(ok===true){modeModule()?.setGameplay?.(true);const canvas=w.ep07.renderer?.domElement;try{canvas.tabIndex=0;canvas.focus({preventScroll:true});}catch(_){}}
-     return ok===true;
-   });
-   actions.set('space:shipwalk',async()=>{
-     const iw=w.ep07.islandWalk;islandError=null;if(iw.pending||walkActive()){islandError='请先退出当前实走。';return false;}
-     toggleNativePanel(false);const task=w.ep07.openShipWalk?.();publish();const ok=await task;
-     if(ok!==true)islandError=cleanText($('toast'))||'船内实体地面未建立。';
-     if(ok===true){modeModule()?.setGameplay?.(true);const canvas=w.ep07.renderer?.domElement;try{canvas.tabIndex=0;canvas.focus({preventScroll:true});}catch(_){}}
-     return ok===true;
+  // Single actual observer walk mode. No independent ship/shore entry or fake click.
+  if(typeof w.ep07?.openWalkAtCamera==='function'){
+   actions.set('space:walk',async()=>{
+    islandError=null;if(walkBlocked())return false;
+    if(freeWalk()){const ok=await (w.ep07.closeWalk?.()??w.ep07.closeIslandWalk?.());modeModule()?.setGameplay?.(null);return ok===true;}
+    toggleNativePanel(false);const ok=await walkCall(()=>w.ep07.openWalkAtCamera());if(ok)modeModule()?.setGameplay?.(true);return ok;
    });
   }
-  add(space,'space:interior',$('interior'),{disabled:walkActive()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});
+  add(space,'space:interior',$('interior'),{disabled:walkBlocked()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});if(freeWalk())actions.set('space:interior',()=>setCamera('corridor'));
+  add(space,'space:wristscan',$('scanWrist'),{disabled:walkActive()||isDisabled($('scanWrist'))});
+  if($('predictionPreview')&&!$('predictionPreview').hidden)add(space,'space:prediction',$('predictionPreview'));
+  if($('equipmentDemo')&&!$('equipmentDemo').hidden)add(space,'space:equipment',$('equipmentDemo'),{disabled:walkActive()||isDisabled($('equipmentDemo'))});
   add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
   const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit){lightingInit=true;if(L.getMode(w)==='original'){try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}}}const active=L.getMode(w);for(const [mode,label] of [['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']]){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
   const settings=group('settings','观察设置');
@@ -158,11 +176,11 @@ function ep07Adapter(where,outerFrame){
   const {groups}=collect(),cameras=cameraRows(),activeCamera=cameras.find(c=>c.active)?.id||null;
   const st=d.querySelector('#stations .current,#stations .active'),mode=d.querySelector('[data-mode].active');
   return {cameras,activeCamera,cameraModified:modified,groups,nativePanel:{available:!!$('unfold'),open:modeOpen()},
-   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,islandWalking:!!w.ep07?.islandWalk?.active,islandWalkPending:!!w.ep07?.islandWalk?.pending,islandWalkError:w.ep07?.islandWalk?.getState?.()?.error||islandError||null}};
+   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,freeWalking:freeWalk(),canFreeWalk:typeof w.ep07?.openWalkAtCamera==='function',islandWalking:freeWalk(),islandWalkPending:walkPending(),islandWalkError:freeState().error||islandError||null,walkLocation:freeWalk()?[freeState().kind==='ship'?'船舱／甲板':'第'+freeState().station+'岛',freeState().face==='B'?'倒面':'正面','自由步行'].join(' · '):'',walkPosition:freeState().position||null,walkFocus:lastWalkFocus}};
  }
  function invoke(id,value){const a=collect().actions.get(id);return a?a(value):false;}
  function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
- return {ready,snapshot,setCamera,invoke,toggleNativePanel,dispose};
+ return {ready,snapshot,setCamera,invoke,toggleNativePanel,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
 }
 function baguaAdapter(where){const w=where.win,model=()=>w.OWBagua;return {ready:()=>!!model()?.ready,snapshot:()=>({...model()?.getState?.(),nativePanel:{available:false,open:false}}),setCamera:id=>model()?.setCamera?.(id),invoke:(id,value)=>model()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
@@ -197,7 +215,9 @@ function publish(force=false){
 async function run(method,...args){
  const a=ensure(),ad=a.adapter;if(!ad||typeof ad[method]!=='function')return false;
  const ready=typeof ad.ready==='function'?ad.ready():!!ad.ready;if(!ready)return false;
- try{const result=await ad[method](...args);publish();return result!==false;}
+ try{const result=await ad[method](...args);publish();
+  if(method==='setCamera'||(method==='invoke'&&/^(space:walk|space:interior|station:|mode:)/.test(String(args[0]))))ad.refocusWalk?.();
+  return result!==false;}
  catch(e){console.warn('Studio action unavailable:',method,e?.message||e);publish();return false;}
 }
 function setCamera(id){return run('setCamera',id);}

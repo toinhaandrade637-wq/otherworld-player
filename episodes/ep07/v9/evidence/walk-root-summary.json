@@ -1,0 +1,327 @@
+{
+  "checks": [
+    {
+      "name": "initial dock",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0,
+            0,
+            26
+          ],
+          "triangles": 451244,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          2.66973002214123e-14,
+          2.91,
+          436
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0.49681181930887797,
+            2.7755575615628914e-17,
+            26.993623638617745
+          ],
+          "triangles": 451244,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          0.4968118193089047,
+          2.91,
+          436.99362363861775
+        ]
+      },
+      "moved": 1.1109049999999838
+    },
+    {
+      "name": "work",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "work",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            11,
+            0,
+            22.5
+          ],
+          "triangles": 451244,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          11.000000000000027,
+          2.91,
+          432.5
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "work",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            10.127185140567509,
+            -2.7755575615628914e-17,
+            22.08256680635839
+          ],
+          "triangles": 451244,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          10.127185140567535,
+          2.91,
+          432.0825668063584
+        ]
+      },
+      "moved": 0.9674999999999967
+    },
+    {
+      "name": "cabin",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "cabin",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            -10.134551732809566,
+            1.25,
+            3.740000000000009
+          ],
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          -10.134551732809541,
+          2.91,
+          413.74
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "cabin",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            -10.37485262258287,
+            1.25,
+            4.212149413880638
+          ],
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          -10.374852622582845,
+          2.91,
+          414.21214941388064
+        ]
+      },
+      "moved": 0.5297825843246106
+    },
+    {
+      "name": "dock lower",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0,
+            0,
+            26
+          ],
+          "triangles": 459464,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          -1.2246467991473532e-16,
+          -1,
+          7.498798913309288e-33
+        ],
+        "eye": [
+          2.649400885275384e-14,
+          -4.11,
+          436
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            -0.5608483340485225,
+            2.7755575615628914e-17,
+            27.121696668097048
+          ],
+          "triangles": 459464,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          -1.2246467991473532e-16,
+          -1,
+          7.498798913309288e-33
+        ],
+        "eye": [
+          0.5608483340485491,
+          -4.11,
+          437.12169666809706
+        ]
+      },
+      "moved": 1.2540950000000088
+    },
+    {
+      "name": "6 lower",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 6,
+          "face": "B",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "主岸、侧石埠、货仓门内与四段梯至13.625m全弯轨维护道已实走；动态吊斗未验",
+          "position": [
+            0.77,
+            0.023500001057982445,
+            20.6
+          ],
+          "triangles": 153251,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          -6.123233995736767e-17,
+          -1,
+          -1.0605752387249068e-16
+        ],
+        "eye": [
+          -373.2955388695793,
+          -4.133500001057983,
+          214.63316043908605
+        ]
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 6,
+          "face": "B",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "主岸、侧石埠、货仓门内与四段梯至13.625m全弯轨维护道已实走；动态吊斗未验",
+          "position": [
+            0.7460768135293199,
+            0.023500001057982445,
+            20.06303265355415
+          ],
+          "triangles": 153251,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "up": [
+          -6.123233995736767e-17,
+          -1,
+          -1.0605752387249068e-16
+        ],
+        "eye": [
+          -372.8185499133191,
+          -4.133500001057983,
+          214.3853948530862
+        ]
+      },
+      "moved": 0.5375000000000101
+    }
+  ],
+  "exitRetainedPosition": true,
+  "errors": [],
+  "http": []
+}
