@@ -1,0 +1,72 @@
+--- islands.js
++++ islands.js
+@@ -1341,7 +1341,7 @@
+  mat.customProgramCacheKey=()=> 'EP07V17WharfTimberPhotoStripV2:'+(board?'board':'pile');
+  v17WharfMaterials.set(name,mat);return mat;
+ }
+-function deckAt(x,z,wx,wz,y=0,wood=false){let top=wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet);
++function deckAt(x,z,wx,wz,y=0,wood=false,finish=null){let top=finish||(wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet));
+  // V16 island1 working waterfront, only main quay and the three village
+  // benches. Their old 0.37m solid timber block was a display podium with
+  // unsupported 9–12m spans. Keep the identical walkable top but form an
+@@ -1405,8 +1405,8 @@
+  for(let j=1;j<wz;j+=wood?.72:2.4)box(x,y+.004,z-wz/2+j,wx,.008,.014,wood?m.darkwood:m.stone);
+  for(let i=-wx/2+.55;i<wx/2;i+=3.3)for(let zz of [z-wz/2+.43,z+wz/2-.43]){let q=surface(x+i,zz),gy=q?Math.min(q.y,y-.55):B?-3.2:-2.8,ht=Math.max(.34,y-.25-gy+.12);box(x+i,y-.25-ht*.5,zz,.31,ht,.31,wood?(s===1?coastalFinish("pile"):m.darkwood):m.stone);if(s===1&&wood&&gy<(B?-2.45:-1.25)+.35){let wetTop=Math.min(y-.25,(B?-2.45:-1.25)+.35);if(wetTop>gy)box(x+i,(wetTop+gy)*.5,zz,.318,wetTop-gy,.318,coastalFinish("wet"));}}
+  if(wood)for(let i=-wx/2+.6;i<wx/2-2.2;i+=3.3){let zz=z-wz/2+.48,q=surface(x+i,zz),low=q?Math.min(q.y-.10,y-.7):B?-3.2:-2.8;beam([x+i,low,zz],[x+i+2.0,y-.35,zz],.125,m.darkwood);}}
+-function walk(a,b,width=2.8,wood=false,rails=false){let aa=new T.Vector3(...a),bb=new T.Vector3(...b),v=bb.clone().sub(aa),len=v.length();if(len<.05)return;let center=aa.clone().add(bb).multiplyScalar(.5),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),v.normalize()),offset=new T.Vector3(0,-.155,0).applyQuaternion(q);center.add(offset);inst(bx,wood?m.darkwood:(s===4||s===6)?portMasonry():m.stone,center.x,center.y,center.z,width,.17,len+.014,q);
+- let upv=new T.Vector3(0,.120,0).applyQuaternion(q);let c=center.clone().add(upv);inst(bx,wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet),c.x,c.y,c.z,width,.07,len+.014,q);
++function walk(a,b,width=2.8,wood=false,rails=false,finish=null){let aa=new T.Vector3(...a),bb=new T.Vector3(...b),v=bb.clone().sub(aa),len=v.length();if(len<.05)return;let center=aa.clone().add(bb).multiplyScalar(.5),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),v.normalize()),offset=new T.Vector3(0,-.155,0).applyQuaternion(q);center.add(offset);inst(bx,wood?m.darkwood:(s===4||s===6)?portMasonry():m.stone,center.x,center.y,center.z,width,.17,len+.014,q);
++ let upv=new T.Vector3(0,.120,0).applyQuaternion(q);let c=center.clone().add(upv);inst(bx,finish||(wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet)),c.x,c.y,c.z,width,.07,len+.014,q);
+  let dx=b[0]-a[0],dz=b[2]-a[2],ll=Math.hypot(dx,dz),nx=-dz/ll,nz=dx/ll;for(let i=0;i<=Math.ceil(len/2.4);i++){let f=i/Math.ceil(len/2.4),xx=mix(a[0],b[0],f),yy=mix(a[1],b[1],f),zz=mix(a[2],b[2],f);for(let sign of [-1,1]){let sx=xx+nx*(width*.5-.13)*sign,sz=zz+nz*(width*.5-.13)*sign,q0=surface(sx,sz),low=q0?Math.min(q0.y-.12,yy-.43):B?-3.2:-2.8;let ht=yy-.13-low;box(sx,low+ht*.5,sz,.24,ht,.24,wood?m.darkwood:m.concrete);if(rails)pipe([sx,yy,sz],[sx,yy+1.02,sz],.045,m.iron);}}
+  if(rails)for(let sign of [-1,1])for(let hh of [.50,1.02])pipe([a[0]+nx*(width*.5-.13)*sign,a[1]+hh,a[2]+nz*(width*.5-.13)*sign],[b[0]+nx*(width*.5-.13)*sign,b[1]+hh,b[2]+nz*(width*.5-.13)*sign],.035,m.iron);
+ }
+@@ -3504,14 +3504,21 @@
+  // Physical shallow irregular course facing bonded to retaining fill.
+  // Continuous solid cheek remains the structural core; individual facing
+  // stones are 6–15 mm proud, not a roof, hollow building or new access tier.
+- function cheekCourseFacing(geo,name){
++ function cheekCourseFacing(geo,name,frontUpper=null){
+   const pos=geo.attributes.position,P=[],U=[],C=[],I=[];
+   const mat=s5stone('battered bed masonry',0x9a9e90,.94);mat.vertexColors=true;
+   function clip(poly,axis,bound,gt){let r=[];for(let k=0;k<poly.length;k++){let a=poly[k],b=poly[(k+1)%poly.length],av=gt?a[axis]>=bound:a[axis]<=bound,bv=gt?b[axis]>=bound:b[axis]<=bound;if(av)r.push(a);if(av!==bv){let f=(bound-a[axis])/(b[axis]-a[axis]);r.push(a.map((v,j)=>v+(b[j]-v)*f));}}return r;}
+   for(let i=0;i<pos.count;i+=3){
+    let p=[0,1,2].map(j=>[pos.getX(i+j),pos.getY(i+j),pos.getZ(i+j)]),v=new T.Vector3(...p[1]).sub(new T.Vector3(...p[0])).cross(new T.Vector3(...p[2]).sub(new T.Vector3(...p[0]))).normalize();
+-   // Original front facade already has true ashlar; no duplicate facade.
+-   if(Math.abs(v.z)>.92||v.y<-.45)continue;
++   // The true lower dressed facade extends only to y=1.88m. Continue
++   // individual bonded courses over the exposed vertical front above it,
++   // matching actual sloping upper edge. Do not duplicate lower ashlar.
++   if(Math.abs(v.z)>.92){
++    if(!frontUpper||!p.every(q=>Math.abs(q[2]-frontUpper.z)<.001))continue;
++    p=clip(p,1,frontUpper.y,true);if(p.length<3)continue;
++    if(v.z>0)p.reverse();v.set(0,0,-1);
++   }
++   if(v.y<-.45)continue;
+    // Top has irregular rough slope armor, side has horizontal actual
+    // masonry courses. Nonuniform height/width break machine-grid appearance.
+    let top=v.y>.40,axisU=Math.abs(v.x)>Math.abs(v.z)?2:0,flat=top&&Math.max(Math.abs(v.x),Math.abs(v.z))<.12,axisV=flat?2:1;if(flat)axisU=0;
+@@ -3676,7 +3683,7 @@
+    // Front and rear are sealed load-bearing fills, not open panels.
+    quad(...sections[0]);quad(...sections.at(-1).slice().reverse());
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(U,2));geo.computeVertexNormals();
+-   const wall=mesh(geo,joint,'V17 S5 solid retaining stair cheek '+side+' '+ss);cheekCourseFacing(geo,'V17 S5 bonded stair cheek stone courses '+side+' '+ss);
++   const wall=mesh(geo,joint,'V17 S5 solid retaining stair cheek '+side+' '+ss);cheekCourseFacing(geo,'V17 S5 bonded stair cheek stone courses '+side+' '+ss,{z:39.65,y:1.88});
+    wall.userData.civilFunction='existing terrace continuous filled masonry retaining shoulder; no new access tier';
+    // Dressed lower front face (actual 3D relief, original stone family).
+    const front=39.65,lo=Math.min(inner,outer)+.22,hi=Math.max(inner,outer)-.32;
+@@ -3705,12 +3712,12 @@
+    for(let j=1;j<11;j++){let yy=j*.45-.22+.065*(noise2(j*.61+xq,ss+3)-.5);box(xq+ss*.348,yy,58.05,.020,.012,15.8,joint);}
+    box(xq,5.25,58.05,.76,.14,16.0,coping);
+   }
+-  walk([x,.10,38.7],[x,.10,39.2],3.8,false);
++  walk([x,.10,38.7],[x,.10,39.2],3.8,false,false,coping);
+   let p1=stoneFlight(x,39.2,from,2.63,15);
+   box(x,1.13,p1+.85,5.18,3.00,1.70,ash);
+-  deckAt(x,p1+.85,5.2,1.7,2.63,false);
++  deckAt(x,p1+.85,5.2,1.7,2.63,false,coping);
+   for(let ss of [-1,1])rail(x+ss*2.4,p1,x+ss*2.4,p1+1.7,2.63,m.iron);
+-  let p2=stoneFlight(x,p1+1.7,2.63,5.20,15);walk([x,5.2,p2],[x,5.2,52.2],3.8);
++  let p2=stoneFlight(x,p1+1.7,2.63,5.20,15);walk([x,5.2,p2],[x,5.2,52.2],3.8,false,false,coping);
+   for(let ss of [-1,1]){
+    let dd=7.4,ww=8.2,zz=61.0,xx=x+ss*6.0;
+    let front=storeCourt(xx,zz,ww,dd,5.20,(side===1)!==(ss===-1));

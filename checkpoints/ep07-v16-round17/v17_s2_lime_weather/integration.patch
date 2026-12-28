@@ -1,0 +1,162 @@
+--- islands.js
++++ islands.js
+@@ -1757,6 +1757,126 @@
+  float Ld=dot(Lq0,Lr1);normal=normalize(max(abs(Ld),1.e-8)*normal-sign(Ld)*(dFdx(limeRelief)*Lr1+dFdy(limeRelief)*Lr2));
+  #endif`);};mat.customProgramCacheKey=()=> 'chalkUV:'+kind+':'+dim.join('x');return cache[key]=mat;
+ }
++// S2 inhabited limewashed cottages: one measured local exposure field per
++// house, driven by its existing sill, roof and downpipe geometry. No weather
++// decals or displacement and no random geometry or RNG sequence changes.
++function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
++ const fields={house:new T.Vector4(x,z,Y,H),size:new T.Vector4(w,d,0,i),roof:new T.Vector4(gableFront?1:0,0,0,0),
++   wind:new T.Vector4(B?-.38:.48,-Math.sqrt(1-(B?.38:.48)**2),[.74,.58,.48,.84,.65][i],[.22,.34,.16,.40,.24][i]),
++   apertures:Array.from({length:8},()=>new T.Vector4(-1,0,0,0)),pipe:new T.Vector4(-1,0,0,0),count:0,inv:new T.Matrix4()};
++ const data={type:'S2 lime render / old oxidized frame',houseIndex:i,face:f,house:[x,z,Y,H,w,d],apertures:[],pipe:null};
++ const palette=[0xb9b5a5,0xb2ad9e,0xbfc0b4,0xb2b1a5,0xb9b1a4];
++ function window(axis,sg,c,y,wid,ht){if(fields.count>=8)throw Error('S2 measured opening capacity');
++  const id=axis==='z'?(sg<0?0:1):(sg<0?2:3),sill=y-ht*.5-.070-Y,half=wid*.5+.125;
++  fields.apertures[fields.count++].set(id,c,sill,half);data.apertures.push({id,c,sill,half});
++ }
++ function roof(rise,hip){fields.size.z=rise;fields.roof.y=hip?1:0;data.rise=rise;data.hip=hip;}
++ function pipe(xp,zp){const id=gableFront?3:0,coord=gableFront?zp:xp;fields.pipe.set(id,coord,.27,fields.wind.w);data.pipe={id,coord,end:.27};}
++ function make(kind,base){
++  const stone=kind==='stone',wall=kind==='lime',metal=kind==='sash'||kind==='lead';
++  const mat=new T.MeshStandardMaterial({name:'EP07 S2 '+kind+' surveyed weather '+f+i,color:wall?palette[i]:base.color.getHex(),roughness:wall?.90:stone?.87:kind==='lead'?.62:.70,metalness:metal?(kind==='lead'?.48:.17):0,side:base.side});
++  if(stone&&base.map)mat.map=base.map;
++  mat.userData={ep07PBR:'s2SurveyedCottageWeather',ep07Texture:'s2SurveyedCottageWeather',physicalTile:true,s2Cottage:data,kind};
++  // Correct transformed coordinates on actual noninstanced gables and
++  // instanced wall panels, including the true inverted B parent.
++  const un={epCWInv:{value:fields.inv},epCWHome:{value:fields.house},epCWSize:{value:fields.size},epCWRoof:{value:fields.roof},epCWWind:{value:fields.wind},epCWOpen:{value:fields.apertures},epCWPipe:{value:fields.pipe}};
++  mat.onBeforeRender=()=>{fields.inv.copy(g.matrixWorld).invert();};
++  mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,un);
++   sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
++    varying vec3 vCWP,vCWN,vCWPiece;uniform mat4 epCWInv;`)
++    .replace('#include <begin_vertex>',`#include <begin_vertex>
++    vec4 wp=vec4(position,1.);vec3 wn=normal;vCWPiece=position;
++    #ifdef USE_INSTANCING
++    wp=instanceMatrix*wp;vec3 sc=vec3(dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz),dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz),dot(instanceMatrix[2].xyz,instanceMatrix[2].xyz));
++    wn=mat3(instanceMatrix)*(wn/max(sc,vec3(.000001)));
++    #endif
++    mat4 toIsland=epCWInv*modelMatrix;vCWP=(toIsland*wp).xyz;vCWN=normalize(mat3(toIsland)*wn);`);
++   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++    varying vec3 vCWP,vCWN,vCWPiece;uniform vec4 epCWHome,epCWSize,epCWRoof,epCWWind,epCWPipe,epCWOpen[8];
++    float cwHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++    float cwNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cwHash(i),cwHash(i+vec2(1.,0.)),f.x),mix(cwHash(i+vec2(0.,1.)),cwHash(i+vec2(1.,1.)),f.x),f.y);}
++   `).replace('#include <map_fragment>',`
++    vec3 cp=vCWP,cn=normalize(vCWN),an=abs(cn);float ch=cp.y-epCWHome.z;
++    vec2 delta=cp.xz-epCWHome.xy;
++    bool zface=an.z>=an.x;float cf=zface?(cn.z<0.?0.:1.):(cn.x<0.?2.:3.);
++    float cu=zface?cp.x:cp.z,cc=zface?epCWHome.x:epCWHome.y,halfW=zface?epCWSize.x*.5:epCWSize.y*.5;
++    float faceD=zface?abs(abs(delta.y)-epCWSize.y*.5):abs(abs(delta.x)-epCWSize.x*.5);
++    float outward=zface?step(0.,cn.z*delta.y):step(0.,cn.x*delta.x);
++    float ext=(1.-smoothstep(.16,.32,faceD))*outward*step(an.y,max(an.x,an.z));
++    float exposure=.40+.60*max(0.,dot(normalize(vec2(cn.x,cn.z)+vec2(1.e-6)),epCWWind.xy));
++    float seed=epCWSize.w*71.7+epCWHome.x*.83+epCWHome.y*.39;
++    vec2 uv=vec2(cu,ch),nu=uv+vec2(seed,seed*.31);
++    // Actual sand/roughcast features at ~2–14mm, plaster tooling 8–24cm.
++    float px=max(length(dFdx(uv)),length(dFdy(uv))),fine=1.-smoothstep(.002,.018,px),mid=1.-smoothstep(.012,.068,px);
++    float grain=mix(.5,cwNoise(nu*92.),fine),sand=mix(.5,cwNoise(nu*47.),mid);
++    float pore=smoothstep(.76,.94,cwNoise(nu*145.))*fine;
++    float trowel=cwNoise(vec2(nu.x*6.,nu.y*12.)),broad=cwNoise(nu*1.22);
++    float floorRise=.62+.32*cwNoise(vec2(cu*1.42+seed,.11));
++    float foot=(1.-smoothstep(.26,floorRise,ch))*smoothstep(-.12,.10,ch)*epCWWind.z*(.68+.32*exposure);
++    // Eave runoff follows the actual roof elevation, not a repeated
++    // texture height copied from another house or gable.
++    float isGable=(epCWRoof.y<.5&&((zface&&epCWRoof.x>.5)||(!zface&&epCWRoof.x<.5)))?1.:0.;
++    float eave=epCWHome.w+isGable*epCWSize.z*max(0.,1.-abs(cu-cc)/max(.1,halfW));
++    float under=max(0.,eave-ch);
++    float gutterFlow=smoothstep(.65,.91,cwNoise(vec2(cu*2.8+seed,cu*.047+3.)));
++    float eaveWet=gutterFlow*(1.-smoothstep(.035,.82,under))*.38*exposure*step(ch,eave+.02);
++    float windowWet=0.;
++    for(int n=0;n<8;n++){vec4 o=epCWOpen[n];if(abs(cf-o.x)>.2)continue;
++      float drop=o.z-ch;float dm=smoothstep(-.005,.055,drop)*(1.-smoothstep(.34,1.12,drop));
++      // Drips originate from the measured ends of this sill. No arbitrary spots.
++      float wobble=.023*sin(drop*8.1+seed+o.y);
++      float drip=min(abs(cu-(o.y-o.w+wobble)),abs(cu-(o.y+o.w+wobble)));
++      float dr=(1.-smoothstep(.023,.11+.04*max(0.,drop),drip))*dm;
++      windowWet=max(windowWet,dr*(.22+.24*cwHash(vec2(o.y,seed)))*exposure);
++    }
++    float pipeWet=0.;
++    if(abs(cf-epCWPipe.x)<.2){float dist=abs(cu-epCWPipe.y);pipeWet=(1.-smoothstep(.065,.27,dist))*(.42+.58*(1.-smoothstep(.32,1.1,ch)))*epCWPipe.w;}
++    float wet=ext*clamp(max(max(foot,eaveWet),max(windowWet,pipeWet)),0.,.86);
++    float repaired=0.;
++    // Actual low corner repaired masonry of cottage 1/3; only the nearby
++    // lime wash varies subtly, leave the stone and openings geometry alone.
++    if(cf<.2&&(epCWSize.w==1.||epCWSize.w==3.)){float corner=epCWSize.w==1.?cu-(cc-halfW):(cc+halfW)-cu;
++      repaired=(1.-smoothstep(.30,1.42,corner))*(1.-smoothstep(.70,1.35,ch))*ext;}
++    float cwH=.0015*(sand-.5)+.0006*(grain-.5)-.0008*pore+.0013*(trowel-.5);
++    float cwR=.90;
++    float cwM=0.;
++    ${wall?`
++    // Matte weathered lime, muted earth-lime differences and local rain
++    // deposits. Not a continuous brown wash or specular plastic coat.
++    vec3 color=diffuseColor.rgb*(.94+.12*(broad-.5)+.09*(trowel-.5)+.10*(sand-.5)+.04*(grain-.5)-.075*pore);
++    color*=mix(vec3(1.),vec3(.65,.71,.66),wet);
++    color=mix(color,color*vec3(1.10,1.06,.99),.38*repaired);
++    diffuseColor.rgb=color;
++    cwR=clamp(.90+.055*(sand-.5)+.04*pore-.15*wet,.72,.98);`:stone?`
++    vec2 suv=an.y>max(an.x,an.z)?cp.xz:uv;vec3 stoneTone=vec3(1.);
++    #ifdef USE_MAP
++    stoneTone=texture2D(map,suv/vec2(2.4,1.4)).rgb;
++    #endif
++    diffuseColor.rgb*=stoneTone*(.90+.10*broad+.07*(sand-.5))*mix(vec3(1.),vec3(.54,.61,.60),wet);
++    cwR=clamp(.89+.06*(sand-.5)-.23*wet,.57,.97);
++    cwH*=1.45;`:`
++    // Grey old painted zinc/lead and oxidized frame surfaces. Wear is
++    // localized to actual narrow member edges and lower rain-facing sides.
++    vec3 member=abs(vCWPiece);float second=member.x+member.y+member.z-max(member.x,max(member.y,member.z))-min(member.x,min(member.y,member.z));float edge=1.-smoothstep(.435,.495,second);
++    float oxid=smoothstep(.58,.88,cwNoise(nu*14.))*(.42+.58*wet);
++    float exposed=clamp((1.-edge)*smoothstep(.71,.91,cwNoise(nu*31.))*.56,0.,.48);
++    vec3 color=diffuseColor.rgb*(.88+.10*broad+.085*(grain-.5));
++    color=mix(color,vec3(.23,.25,.245),exposed);
++    color=mix(color,vec3(.26,.29,.275),oxid*.35);
++    diffuseColor.rgb=color*(1.-.18*wet);
++    cwR=clamp(.66+.14*oxid-.19*exposed-.12*wet,.43,.86);
++    cwM=mix(${kind==='lead'?'.48':'.12'},.78,exposed)*(1.-.35*oxid);
++    cwH*=.18;`}
++   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=cwR;')
++    .replace('#include <metalnessmap_fragment>',metal?'float metalnessFactor=cwM;':'#include <metalnessmap_fragment>')
++    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++    vec3 cwV=-vViewPosition,cwA=cross(dFdy(cwV),normal),cwB=cross(normal,dFdx(cwV));float cwDet=dot(dFdx(cwV),cwA);
++    normal=normalize(max(abs(cwDet),1.e-8)*normal-sign(cwDet)*(dFdx(cwH)*cwA+dFdy(cwH)*cwB));`);
++  };
++  mat.customProgramCacheKey=()=> 'S2SurveyedCottageWeatherV1:'+kind;return mat;
++ }
++ return {make,window,roof,pipe,data};
++}
+ function whiteCottage(x,z,w,d,H,ground,stilt,gableFront,accent){
+  const y=ground+stilt,F=z-d/2,K=z+d/2,D=.30,doorX=x-w*.25,i=x<-25?0:x<-9?1:x<8?2:x<25?3:4;
+  // Existing older low service cottage vs taller repaired workshop roofline.
+@@ -1764,12 +1884,12 @@
+  // cottage, tall central residence, broad lower home, hipped corner house.
+  // The original wall envelope, entrance coordinates and all floor datums stay.
+  H=[3.35,2.88,H,3.22,3.05][i];
+- const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=sampleWallWeather(wallBase,x,z,y,H,false),stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
++ const weather=s2CottageFinish(x,z,y,H,w,d,i,gableFront),heroStone=i===2,wall=weather.make('lime',chalkFinish('lime',i)),stone=weather.make('stone',chalkFinish('stone',i%3)),slate=chalkFinish('slate',i%4),sash=weather.make('sash',chalkFinish('sash',i%3)),door=chalkFinish('door',i%4),lead=weather.make('lead',chalkFinish('lead')),timber=coastalFinish('pile');
+  let glass=cache.__chalkGlass;if(!glass){glass=cache.__chalkGlass=new T.MeshPhysicalMaterial({name:'EP07 chalk cottage glazing',color:0x7e9392,roughness:.15,metalness:.05,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide,ior:1.5,envMapIntensity:.65});glass.userData={ep07Glass:true};}
+  foundation(x,z,w,d,y+.05);box(x,y-.05,z,w+.18,.20,d+.17,stone);
+  // The solid load-bearing shell is cut into disjoint intervals at every window and door.
+  function skin(axis,p,lo,hi,Y0,Y1,holes,material=wall){let cur=lo;const part=(a,b,l,h)=>{if(b-a<=.001||h-l<=.001)return;if(axis==='z')box((a+b)*.5,(l+h)*.5,p,b-a,h-l,D,material);else box(p,(l+h)*.5,(a+b)*.5,D,h-l,b-a,material);};for(let [a,b,l,h] of holes.slice().sort((a,b)=>a[0]-b[0])){part(cur,a,Y0,Y1);part(a,b,Y0,l);part(a,b,h,Y1);cur=b;}part(cur,hi,Y0,Y1);}
+- function aperture(axis,p,sg,c,Y,wid,ht,div=2,shutter=false){const q=(u,v,dep,a,b,t,mat)=>axis==='z'?box(u,v,p+sg*dep,a,b,t,mat):box(p+sg*dep,v,u,t,b,a,mat);
++ function aperture(axis,p,sg,c,Y,wid,ht,div=2,shutter=false){weather.window(axis,sg,c,Y,wid,ht);const q=(u,v,dep,a,b,t,mat)=>axis==='z'?box(u,v,p+sg*dep,a,b,t,mat):box(p+sg*dep,v,u,t,b,a,mat);
+   // Actual narrow stone reveal, glass recessed 0.14m; no opaque decorative window slab.
+   q(c,Y,-.014,wid,ht,.016,glass);for(let s of [-1,1]){q(c+s*(wid/2+.035),Y,.13,.076,ht+.14,.14,sash);q(c,Y+s*(ht/2+.035),.13,wid+.14,.077,.14,sash);}
+   if(div>1)for(let k=1;k<div;k++)q(c-wid/2+wid*k/div,Y,.125,.037,ht,.098,sash);
+@@ -1837,7 +1957,7 @@
+  skin('z',K,x-w/2,x+w/2,y+.05,y+.42,[],stone);skin('z',K,x-w/2,x+w/2,y+.42,y+H,[[bx-bw/2,bx+bw/2,y+1.03,y+2.19]]);aperture('z',K,1,bx,y+1.61,bw,1.16,2);
+  // Thick, slate-shingled roof volumes, ridge and eaves. (No thin decorative strips on tile faces.)
+  const rand=rr(0,.07),rise=(gableFront?w:d)*([.29,.23,.37,.26,.24][i]+rand*.32),U=w/2+.25,V=d/2+.27,run=gableFront?U:V,ang=Math.atan2(rise,run),L=Math.hypot(rise,run);
+- const hip=i===4,hipHalf=Math.max(.6,V-U*.82);
++ const hip=i===4,hipHalf=Math.max(.6,V-U*.82);weather.roof(rise,hip);
+  // i4: closed four-sided hipped slate roof, no attic gable pretending to
+  // open into empty air. Each actual roof panel is a shallow solid prism.
+  if(hip){
+@@ -1877,7 +1997,7 @@
+  const chCount=i===1||i===2?2:1;
+  for(let c=0;c<chCount;c++){let cx=x+(c?-.23:.22)*w,cz=z+(i%2?.18:-.14)*d,rel=hip?Math.max(Math.abs(cx-x)/U,Math.max(0,(Math.abs(cz-z)-hipHalf)/(V-hipHalf))):gableFront?Math.abs(cx-x)/U:Math.abs(cz-z)/V,seat=y+H+rise*(1-rel)-.16,top=seat+(i===2?1.55:1.24),CW=c?.50:.66;box(cx,(seat+top)*.5,cz,CW,top-seat,.59,stone);box(cx,top+.057,cz,CW+.19,.115,.78,lead);for(let sg of [-1,1])cyl(cx+sg*.16,top+.22,cz,.094,.34,lead);}
+  // Drain each roof end to the foundation. Pairs of clips physically tie downpipe back to wall.
+- let gutterX=gableFront?x+U:x+w*.42,gutterZ=gableFront?z-d*.42:F-.27;
++ let gutterX=gableFront?x+U:x+w*.42,gutterZ=gableFront?z-d*.42:F-.27;weather.pipe(gutterX,gutterZ);
+  pipe([gutterX,y+H-.12,gutterZ],[gutterX,y+.27,gutterZ],.042,lead);
+  for(let Y of [y+.92,y+H*.57])pipe([gableFront?x+w*.50:gutterX,Y,gableFront?gutterZ:F],[gutterX,Y,gutterZ],.025,lead);
+  // Room visible through glass; ordinary beam, table and cabinet behind the clear entrance.

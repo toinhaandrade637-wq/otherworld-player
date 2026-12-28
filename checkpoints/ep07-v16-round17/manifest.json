@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "e2832a6f678a8682363657d39cd65f13923f8fde",
+  "baseRaw": "e0d639e11ca17343d0008f9925922a132e64647f0d1fd3522f3dd29975fd79d4",
+  "localFinishRaw": "d2dfcaa99cfc5adb028a0a70531544bfa40ee7ae1933e4469045c60938038c1e",
+  "apply": "S2 lime integration.patch -p0; receiver-finish.patch -p0; face-finish.patch -p0; pack.py. All own source. Bed-photo.patch independent not merged, runtime A/B on e0d.",
+  "notes": "Actual e0d timber both restored and S2 roads accepted; receiver round visible but flat coat, S5 upper band is actual exposed fascia. New local geometry/surface CPU actual routes154/142/59565 no regressions; S4 bolt old all geom/anchor exact, S5 dark front first hit actual stone in 64/70 and35/38. Actual GPU pending. No private reference media."
+}

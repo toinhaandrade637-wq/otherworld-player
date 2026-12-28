@@ -1,0 +1,14 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+1 A 1 EP07 V9 actual bedrock and weathered earth 18148 104202
+1 B 1 EP07 V9 actual bedrock and weathered earth 18459 106308
+2 A 1 EP07 V9 actual bedrock and weathered earth 10055 56484
+2 B 1 EP07 V9 actual bedrock and weathered earth 10329 58344
+3 A 1  9967 56208
+3 B 1  10326 58338
+4 A 1  9978 56250
+4 B 1  10314 58314
+5 A 1  10058 56514
+5 B 1  10326 58338
+6 A 1  10033 56460
+6 B 1  10326 58338
+12 terrain faces preserve all actual geometry/index/base map/instance; all shader injections verified, shared two texture decodes mock; actual GPU compile not measured

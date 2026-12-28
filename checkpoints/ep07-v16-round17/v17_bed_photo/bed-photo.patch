@@ -1,0 +1,47 @@
+--- photo_rock.js
++++ photo_rock.js
+@@ -3,10 +3,43 @@
+ // share the same actual Texture objects; rejected partial maps are cleaned up.
+ let cached=null;
+ function maps(T){if(cached)return cached;let out={};cached=(async()=>{const loader=new T.TextureLoader();for(const [s,m] of Object.entries(A.images)){let tx;if(s==='roughnessMap'){tx=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);tx.magFilter=T.LinearFilter;tx.minFilter=T.LinearMipmapLinearFilter;tx.generateMipmaps=true;tx.needsUpdate=true;}else tx=await loader.loadAsync(m.data);tx.colorSpace=s==='map'?T.SRGBColorSpace:T.NoColorSpace;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(1.25,1.25);tx.anisotropy=4;tx.name='PolyHaven.rock_face_04.'+s;out[s]=tx;}return out;})().catch(e=>{for(const t of Object.values(out))t.dispose();cached=null;throw e;});return cached;}
++// Preserve the existing procedural/vertex facies and actual bedrock shape.
++// A separate Rock Face 04 photo uniform is blended only over exposed high
++// mineral slopes. Do not replace the original terrain's multi-channel
++// data texture or apply the photo to grass, paths or coast-contact colors.
++function bindBedPhoto(m,tx){
++ if(m.userData.ep07BedPhoto)return false;
++ const prev=m.onBeforeCompile,prevKey=m.customProgramCacheKey.bind(m);
++ m.userData.ep07BedPhoto={source:A.source,physicalTileM:2.0};m.onBeforeCompile=function(sh,r){
++  prev.call(this,sh,r);
++  const old='diffuseColor.rgb=mix(diffuseColor.rgb,v16Layer,v16High);';
++  if(!sh.fragmentShader.includes(old))throw Error('V17 bedrock facies shader absent');
++  sh.uniforms.epBedPhoto={value:tx};
++  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D epBedPhoto;').replace(old,`
++  vec3 bp=vV16BedP;vec3 bw=pow(abs(normalize(vV16BedN)),vec3(4.));bw/=max(dot(bw,vec3(1.)),.0001);
++  // Actual linear-sampled CC0 photograph at 2m. XZ tile axes rotate between
++  // projection faces to reduce a common repeated photograph seam; filtered
++  // hardware mipmaps average subpixel mineral detail in the distant skyline.
++  vec3 pc=texture2D(epBedPhoto,bp.zy*.5+vec2(.23,.17)).rgb*bw.x
++         +texture2D(epBedPhoto,bp.xz*.5+vec2(.11,.46)).rgb*bw.y
++         +texture2D(epBedPhoto,bp.xy*.5+vec2(.41,.09)).rgb*bw.z;
++  float photoY=dot(pc,vec3(.2126,.7152,.0722));
++  // Source measured linear mean [.09737,.06870,.04356], Y=.07299.
++  // Magnitude normalized because original vertex albedo remains authoritative;
++  // preserve the values and color hierarchy of grass, wet skirt and terrain facies.
++  float photoDetail=clamp(photoY/.07299,.42,1.65);
++  vec3 err=clamp(pc/max(photoY,.015)/vec3(1.334,.941,.597),vec3(.73),vec3(1.29));
++  vec3 realMinerals=photoDetail*mix(vec3(1.),err,.30);
++  float expRock=clamp(.26+.66*v16Steep,0.,1.)*(1.-v16Lichen*.72);
++  v16Layer*=mix(vec3(1.),realMinerals,expRock*.52);
++  ${old}`);
++ };
++ m.customProgramCacheKey=()=>prevKey()+'.v17-local-photo-grain';m.needsUpdate=true;return true;
++}
+ window.EP07PhotoRock={source:{...A,images:Object.fromEntries(Object.entries(A.images).map(([k,x])=>[k,Object.fromEntries(Object.entries(x).filter(([n])=>n!=='data'))]))},
+  async apply(root,opt={}){let T=opt.THREE||window.THREE;if(!T||!root?.traverse)return{ok:false};let q=await maps(T),count=0,terrain=0,seen=new WeakSet();
+  root.traverse(o=>{if(!o.isMesh)return;for(let m of (Array.isArray(o.material)?o.material:[o.material])){if(!m||seen.has(m)||!m.isMeshStandardMaterial||m.userData.ep07PhotoRock)continue;
+- let ground=!!m.userData.ep07Terrain||m.vertexColors&&/bedrock/i.test(o.name||''),loose=m.userData.ep07Texture==='rock'||m.color?.getHex()===0x778785;if(ground&&opt.terrain!==true||!ground&&!loose)continue;if(opt.select&&!opt.select(m,o,ground))continue;seen.add(m);
++ let ground=!!m.userData.ep07Terrain||m.vertexColors&&/bedrock/i.test(o.name||''),loose=m.userData.ep07Texture==='rock'||m.color?.getHex()===0x778785;if(ground&&m.userData.ep07V16Facies){seen.add(m);if(bindBedPhoto(m,q.map))terrain++;continue;}if(ground&&opt.terrain!==true||!ground&&!loose)continue;if(opt.select&&!opt.select(m,o,ground))continue;seen.add(m);
+  m.map=q.map;m.roughnessMap=q.roughnessMap;m.bumpMap=null;m.metalness=0;m.metalnessMap=null;m.roughness=1;
+  if(ground){const prev=m.onBeforeCompile,prevKey=m.customProgramCacheKey.bind(m);m.onBeforeCompile=function(shader,renderer){prev.call(this,shader,renderer);const P=shader.fragmentShader.includes('vIslandP')?'vIslandP':'islandP',N=shader.fragmentShader.includes('vIslandN')?'vIslandN':'islandN'; shader.fragmentShader=shader.fragmentShader.replace(/(?:vIslandP|islandP)\.(zy|xz|xy)\*\.(?:29|23)/g,P+'.$1*.5').replace('#include <roughnessmap_fragment>',`float roughnessFactor = roughness;
+ #ifdef USE_ROUGHNESSMAP

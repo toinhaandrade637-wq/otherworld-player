@@ -1,0 +1,75 @@
+--- islands.js
++++ islands.js
+@@ -3253,10 +3253,50 @@
+  for(let x of [-60,60])crane(x,43.5,17,14,.12,x<0?1:-1);
+  if(B){
+    const X=53,Z=68,r=2.4,base=.25;
+-   const coat=M('S4 receiver marine neutral utility coat',0x667976,null,.58,.30);
+-   const weld=M('S4 receiver dark weld steel',0x485657,null,.55,.52);
+-   const flange=M('S4 receiver flange steel',0x657476,null,.42,.60);
+-   const concreteTank=M('S4 receiver concrete support',0x858882,'stone',.85,.0);
++   // Painted welded receiver: the visible coating is dielectric. Wear
++   // follows the actual cylindrical panel seams, base, and gravity runoff.
++   const coat=M('S4 receiver marine neutral utility coat',0x667976,null,.57,.025);
++   const weld=M('S4 receiver painted weld steel',0x596b69,null,.59,.10);
++   const flange=M('S4 receiver flange steel',0x657476,null,.43,.52);
++   const concreteTank=portFinish('footing',0x858882,'S4 receiver concrete support');
++   coat.userData={...coat.userData,ep07PBR:'receiverCoatingV17',physicalTile:true};
++   coat.onBeforeCompile=sh=>{
++    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n varying vec3 vTankPos;').replace('#include <begin_vertex>','#include <begin_vertex>\n vTankPos=position;');
++    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++      varying vec3 vTankPos;
++      float tkHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
++      float tkNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
++        float x0=mix(tkHash(i),tkHash(i+vec3(1.,0.,0.)),f.x),x1=mix(tkHash(i+vec3(0.,1.,0.)),tkHash(i+vec3(1.,1.,0.)),f.x);
++        float x2=mix(tkHash(i+vec3(0.,0.,1.)),tkHash(i+vec3(1.,0.,1.)),f.x),x3=mix(tkHash(i+vec3(0.,1.,1.)),tkHash(i+vec3(1.,1.,1.)),f.x);
++        return mix(mix(x0,x1,f.y),mix(x2,x3,f.y),f.z);
++      }`).replace('#include <map_fragment>',`
++      #include <map_fragment>
++      float tkY=vTankPos.y, tkPx=max(length(dFdx(vTankPos)),length(dFdy(vTankPos)));
++      float tkFine=1.-smoothstep(.004,.025,tkPx),tkMid=1.-smoothstep(.035,.20,tkPx);
++      float tkLong=tkNoise(vTankPos*vec3(3.8,.57,3.8)+vec3(7.,13.,2.));
++      float tkPat=tkNoise(vTankPos*2.1+3.);
++      float tkGrain=mix(.5,tkNoise(vTankPos*46.+8.),tkFine);
++      float tkPeel=mix(.5,tkNoise(vTankPos*13.5+19.),tkMid);
++      float tkBase=(1.-smoothstep(.35,1.05,tkY))*(.30+.70*tkLong);
++      float tkSeam=min(min(abs(tkY-1.4),abs(tkY-2.63)),abs(tkY-3.87));
++      float tkWeld=1.-smoothstep(.018,.095,tkSeam);
++      float tkRun=max(max(step(tkY,1.4)*exp(-max(0.,1.4-tkY)*3.1),step(tkY,2.63)*exp(-max(0.,2.63-tkY)*3.1)),step(tkY,3.87)*exp(-max(0.,3.87-tkY)*3.1));
++      float tkRust=tkRun*smoothstep(.67,.93,tkLong)*tkMid;
++      float tkWear=smoothstep(.80,.96,tkPeel)*(tkBase*.20+tkWeld*.25)*tkMid;
++      vec3 tkCol=diffuseColor.rgb*(.92+.13*(tkPat-.5)+.15*(tkLong-.5)-.17*tkBase+.075*(tkGrain-.5));
++      tkCol=mix(tkCol,vec3(.15,.095,.062),min(.24,tkRust*.30));
++      tkCol=mix(tkCol,vec3(.21,.23,.22),min(.14,tkWear));
++      diffuseColor.rgb=tkCol;
++      float tkHeight=.00042*(tkGrain-.5)+.00081*(tkPeel-.5)-.0009*tkWear;
++      `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
++      roughnessFactor=clamp(.55+.15*(tkPat-.5)+.14*tkRust+.08*tkBase-.19*tkWear,.37,.79);`)
++      .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
++      metalnessFactor=mix(.025,.62,tkWear);`)
++      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++      vec3 tkV=-vViewPosition,tkA=cross(dFdy(tkV),normal),tkB=cross(normal,dFdx(tkV));
++      float tkD=dot(dFdx(tkV),tkA);
++      normal=normalize(max(abs(tkD),1.e-8)*normal-sign(tkD)*(dFdx(tkHeight)*tkA+dFdy(tkHeight)*tkB));`);
++   };coat.customProgramCacheKey=()=> 'receiverV17-cylinder-paint';
+    const group=new T.Group();group.name='factory.cooling_return_receiver_B';group.position.set(X,0,Z);g.add(group);
+    function actual(geo,mat,name,pos,axis=null){const o=new T.Mesh(geo,mat);o.name=name;o.position.set(...pos);if(axis)o.quaternion.copy(axis);o.castShadow=true;o.receiveShadow=true;group.add(o);return o;}
+    function ring(rad,height,Y,mat,name){return actual(new T.CylinderGeometry(rad,rad,height,64,1,false),mat,name,[0,Y,0]);}
+@@ -3278,7 +3318,16 @@
+    // Maintenance drain projects only to z70.76; rear route z~73 remains clear.
+    const axis=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(0,0,1));
+    actual(new T.CylinderGeometry(.14,.14,.52,32),flange,'receiver drain nozzle',[0,.69,2.48],axis);
+-   actual(new T.CylinderGeometry(.21,.21,.07,32),weld,'receiver sealed service drain cap',[0,.69,2.735],axis);
++   actual(new T.CylinderGeometry(.21,.21,.07,32),flange,'receiver sealed service drain cap',[0,.69,2.735],axis);
++   // Each real fastening head lies on an existing closed flange, not floating
++   // in the air or adding any new process equipment. Pipe remains sealed.
++   for(let i=0;i<8;i++){let a=i*Math.PI/4;
++    actual(new T.CylinderGeometry(.020,.020,.032,6),weld,'receiver inlet flange fastener',[.275*Math.cos(a),5.385,.275*Math.sin(a)]);
++    actual(new T.CylinderGeometry(.019,.019,.028,6),weld,'receiver hatch flange fastener',[.93+.29*Math.cos(a),5.277,.14+.29*Math.sin(a)]);
++   }
++   for(let i=0;i<6;i++){let a=i*Math.PI/3;
++    actual(new T.CylinderGeometry(.018,.018,.026,6),weld,'receiver drain flange fastener',[.166*Math.cos(a),.69+.166*Math.sin(a),2.778],axis);
++   }
+    anchors.factoryReceiverV15={center:[X,base,Z],radius:r,top:5.34,inlet:[X,5.34,Z],inspection:[X,.30,71.65],drain:[X,.69,Z+2.77],nonScoring:true};
+  }
+  if(B){
