@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>异界玩家 · EP07 镜像群岛 · V7 真实道具、地貌与规则精修</title><script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded')}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--ink:#e9eee9;--muted:#a5b2ae;--thin:#485955;--panel:#162321;--green:#9fc5b5;--gold:#d3b784;--shadow:0 10px 30px #07131170;--radius:7px}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#101b1b;color:var(--ink);font:13px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,select,input,summary{font:inherit}
+button,select{min-height:33px;color:var(--ink);border:1px solid #45564e;background:#21312d;border-radius:var(--radius);padding:6px 9px;cursor:pointer;transition:background .12s,border-color .12s}
+button:hover,button.active{background:#3a5149;border-color:#9dbda8;color:#fff9eb}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #b0d5c4;outline-offset:2px}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.warn{border-color:#925c4a;color:#efbfa6}
+select{max-width:100%;white-space:normal}
+#view{position:fixed;inset:0;width:100%;height:100%;isolation:isolate}
+#view canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#drawerBackdrop{display:none;position:fixed;inset:0;z-index:7;background:rgba(5,16,14,.35);border:0;border-radius:0}
+aside{position:fixed;left:12px;top:12px;bottom:12px;z-index:8;width:min(340px,calc(100vw - 24px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#50635b transparent;padding:0 15px 15px;background:linear-gradient(160deg,#1e2d29f8,#14221ff9);border:1px solid #52645a;border-radius:12px;box-shadow:0 14px 50px #06120e80;scroll-padding-top:64px}
+body.collapsed aside{display:none}
+.panel-head{padding:17px 1px 11px;border-bottom:1px solid #3e5047}
+.panel-kicker{color:#9db7ac;letter-spacing:.17em;text-transform:uppercase;font-size:10px}
+.panel-title{display:flex;align-items:end;justify-content:space-between;gap:10px}
+h1{margin:3px 0 0;font-size:21px;line-height:1.22;font-weight:650;letter-spacing:.03em}
+h2{font-size:10px;line-height:1.3;letter-spacing:.12em;color:#b4c5b9;margin:17px 0 7px;font-weight:650;text-transform:uppercase}
+.panel-meta{margin:6px 0 0;color:#aabdb4;font-size:11px}
+.badge{display:inline-flex;white-space:nowrap;align-items:center;padding:4px 8px;background:#2e3c2e;border:1px solid #60725a;color:#dfc99d;border-radius:5px;font-size:10px}
+.sub{color:#b1c4ba;letter-spacing:.055em;font-size:10px}
+.muted{color:var(--muted);font-size:11px}
+.tabs{position:sticky;top:0;margin:0 -15px;padding:9px 15px 8px;background:#192925;z-index:12;display:grid;grid-template-columns:1fr 1fr 35px;gap:5px;border-bottom:1px solid #3c5047}
+.tabs button{font-weight:600;white-space:nowrap;min-height:34px;padding:6px 7px}
+.tabs #collapse{font-size:17px;line-height:1;width:35px;padding:0;min-width:0}
+section{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:5px}
+.row>*{min-width:0;flex:1 1 84px;white-space:normal}
+.row.quick-modes>*{flex:1 1 76px}
+.row.cols-2>*{flex-basis:calc(50% - 3px)}
+.row.cols-3>*{flex-basis:calc(33.33% - 4px)}
+.row.cols-4>*{flex-basis:calc(25% - 4px);font-size:11px;padding:5px 4px}
+.row.camera-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.camera-grid button{font-size:12px;min-height:34px;text-align:left;padding:7px 9px}
+.camera-grid button:first-child,.camera-grid button[data-cam=hero]{border-color:#647b68}
+#stations{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.station{text-align:left;white-space:normal;min-height:44px;font-size:12px;line-height:1.32;padding:7px 8px}
+.station b{display:block;color:#a4c7bf;font:10px/1.15 'Courier New',monospace;letter-spacing:.09em;margin-bottom:2px}
+.station.current{border-color:#d1b77e;background:#39453a;color:#fff6e3}
+.station.done b{color:#a4d4ad}.station.current b{color:#e8cb8f}
+details{margin-top:7px;padding:3px 0 0;border-top:1px solid #3d4f45}
+summary{color:#b7c6bc;cursor:pointer;font-size:12px;padding:6px 1px;list-style-position:inside}
+details[open] summary{color:#e3eae1}
+#map{display:block;width:100%;height:101px;background:#10211e;border:1px solid #40554a;border-radius:6px}
+.legend{padding:10px;background:#12231f;border:1px solid #3b4f45;border-radius:7px;color:#c1cfc5;font-size:12px}
+.detail{font-size:12px;color:#c0cec4;max-height:180px;overflow:auto}
+.testlabel{color:#adc6b8;font-size:11px}
+.timeline{width:100%;accent-color:#a8cbb4;cursor:pointer;height:22px;margin:7px 0 2px}
+#timeinfo{flex:0 0 100%;font-variant-numeric:tabular-nums}
+#timeinfo+button{flex:1 1 45%}
+#eventLog{padding:5px 0}
+#walkControls{padding:8px;background:#12231f;border:1px solid #566d5f;border-radius:7px;margin-top:7px}
+#walkNote{margin:5px 0 0}
+#help{position:absolute;left:50%;transform:translateX(-50%);top:12px;width:max-content;max-width:calc(100vw - 430px);padding:7px 10px;border-radius:6px;color:#d7e3d9;background:#142320b4;font-size:10px;z-index:2;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud{position:absolute;z-index:2;right:12px;top:12px;width:158px;background:#14251dc9;border:1px solid #6c7d68;border-radius:8px;box-shadow:var(--shadow);padding:9px 11px;pointer-events:none}
+.clock{font:25px/1.18 "Courier New",monospace;letter-spacing:.035em;color:#e5e8d9;margin-top:3px}
+.slots{display:flex;gap:4px;margin:6px 0 4px}
+.slots span{display:grid;width:18px;height:18px;place-items:center;border:1px solid #617568;background:#273d34;border-radius:3px;color:#a3b8ab;font:10px monospace}
+.slots span.ok{background:#547e64;border-color:#bdd9bc;color:#fff4d6}
+#boarded{font-size:10px}
+.caption{position:absolute;left:12px;bottom:12px;padding:9px 12px;background:#142820b8;border-left:2px solid #c3b48d;border-radius:3px 7px 7px 3px;box-shadow:var(--shadow);max-width:min(460px,54vw);pointer-events:none}
+.caption strong{font-size:14px;line-height:1.35;display:block;letter-spacing:.015em}
+#capdesc{font-size:11px;line-height:1.35}
+#toast{position:absolute;bottom:82px;left:12px;max-width:min(530px,74vw);background:#1b2b24eb;border:1px solid #748a77;border-radius:7px;box-shadow:var(--shadow);z-index:6;padding:9px 12px;color:#e2ecdf}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#142420;z-index:10;font-size:14px;letter-spacing:.04em}
+.hide{display:none!important}
+.toolbar{position:fixed;z-index:4;top:12px;left:12px;display:flex;align-items:center;gap:6px}
+.toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 11px;background:#162820e0;color:#e7f0e8;border:1px solid #8ba69a;border-radius:8px;box-shadow:var(--shadow);font-size:12px}
+.toolbar svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+body:not(.collapsed) .toolbar{display:none}
+html.embedded #capture{display:none}
+body.clean .hud,body.clean .caption,body.clean #help,body.clean #toast{display:none!important}
+body.clean.collapsed .toolbar{opacity:.22;transition:opacity .15s}
+body.clean.collapsed .toolbar:hover,body.clean.collapsed .toolbar:focus-within{opacity:1}
+body:not(.collapsed) .caption{left:364px;max-width:min(460px,45vw)}
+body:not(.collapsed) #toast{left:364px}
+#perf,#materialStatus{margin:7px 0}
+aside a{color:#c4d8c6}
+@media(max-width:900px){#help{display:none}}
+@media(max-width:720px){
+ aside{display:none;top:8px;bottom:8px;left:8px;width:min(335px,calc(100vw - 38px));padding:0 12px 12px}
+ body.panelOpen:not(.collapsed) aside{display:block}
+ body.panelOpen:not(.collapsed) #drawerBackdrop{display:block}
+ body.panelOpen:not(.collapsed) .toolbar{display:none}
+ .tabs{margin:0 -12px;padding:9px 12px 8px}
+ .panel-head{padding:14px 0 10px}
+ h1{font-size:20px}
+ .toolbar{top:8px;left:8px;gap:5px}
+ .toolbar button{min-height:35px;padding:7px 9px;font-size:11px}
+ .toolbar svg{width:14px;height:14px}
+ .hud{top:8px;right:8px;padding:6px 7px;width:125px}
+ .hud .clock{font-size:20px}
+ .hud .sub{font-size:9px}
+ .hud .slots{gap:3px;margin:4px 0}
+ .hud .slots span{width:14px;height:15px;font-size:9px}
+ #boarded{font-size:9px}
+ .caption,body:not(.collapsed) .caption{left:8px;bottom:8px;max-width:calc(100vw - 16px);padding:7px 9px}
+ .caption strong{font-size:12px}
+ #capdesc{font-size:10px}
+ #toast,body:not(.collapsed) #toast{bottom:70px;left:8px;max-width:calc(100vw - 16px);font-size:11px}
+}
+@media(max-width:380px){.toolbar #capture span{display:none}.toolbar #capture{width:36px;padding:7px}.hud{width:116px}.hud .slots{gap:2px}.hud .slots span{width:14px}.caption{max-width:85vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#islandWalkPanel{position:absolute;left:12px;bottom:18px;max-width:min(520px,calc(100% - 24px));z-index:35;pointer-events:none;color:#eee;font-size:12px;text-shadow:0 1px 3px #000}
+/* In the unified studio the bottom filmstrip covers the child's bottom edge. Keep this active control under the header. */
+html.embedded #islandWalkPanel,html.ow-studio-ep07 #islandWalkPanel{position:fixed;top:72px;bottom:auto;left:12px;max-width:min(430px,calc(100% - 24px));z-index:35}
+@media(max-width:820px){html.embedded #islandWalkPanel,html.ow-studio-ep07 #islandWalkPanel{top:122px;bottom:auto;left:8px;max-width:min(330px,calc(100% - 80px))}}
+#islandWalkPanel.hide{display:none!important}
+#islandWalkPanel .islandWalkTop{display:flex;align-items:center;gap:8px;background:#102522d9;padding:8px 10px;border:1px solid #71898a;border-radius:9px;pointer-events:auto}
+#islandWalkPanel #islandWalkStatus{line-height:1.45;flex:1;min-width:0}
+#islandWalkPanel #islandWalkExit{white-space:nowrap;min-height:36px;padding:5px 9px}
+#islandWalkPanel .islandWalkPad{width:142px;margin-top:7px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto;touch-action:none}
+#islandWalkPanel .islandWalkPad span{display:flex;gap:3px}
+#islandWalkPanel .islandWalkPad button{width:44px;height:44px;font-size:22px;padding:0;touch-action:none;user-select:none;background:#183330d9;border:1px solid #71898a}
+@media(pointer:fine){#islandWalkPanel .islandWalkPad{display:none}}
+@media(max-width:720px){#islandWalkPanel{bottom:76px;left:8px;max-width:calc(100% - 16px)}#islandWalkPanel .islandWalkTop{font-size:11px;padding:6px 8px}#islandWalkPanel .islandWalkPad button{width:42px;height:42px}}
+
+</style></head><body class="collapsed">
+<button id="drawerBackdrop" aria-label="收起场景工具"></button><aside id="scenePanel" aria-label="镜像群岛场景工具"><header class="panel-head"><div class="panel-kicker">EP07 / 场景控制台</div><div class="panel-title"><h1>镜像群岛</h1><span class="badge">V7 真实道具、地貌与规则精修</span></div><div class="panel-meta">六站 · 双重力面 · 同一艘蓝船</div></header>
+<div class="tabs"><button id="tabLook" class="active">勘景与机位</button><button id="tabRule">规则与试炼</button><button id="collapse" aria-label="收起工具并恢复纯画幅" title="收起场景工具">×</button></div><section id="lookPanel"><h2>世界与视角</h2><div class="row"><button id="overview">六岛总览</button><button id="reset">重置机位</button></div>
+<div class="row" style="margin-top:5px"><button data-mode="upper" class="active">水上</button><button data-mode="lower">水下倒面</button><button data-mode="section">双面剖视</button></div>
+<div class="row" style="margin-top:5px"><button id="dive">连续穿水</button><button id="interior">船舱内景</button></div>
+<h2>场景 / 六站</h2><div id="stations"></div><details><summary>环线航图与路线关系</summary><canvas id="map" width="270" height="150"></canvas></details>
+<h2>摄影机 / 外景与证据</h2><div class="row camera-grid"><button data-cam="dock">靠泊全景</button><button data-cam="horizon">海际倒影</button><button data-cam="human">人视交接</button><button data-cam="detail">证据近景</button></div>
+<h2>摄影机 / 船内与终局</h2><div class="row camera-grid" style="margin-top:5px"><button data-cam="corridor">玻璃走廊</button><button data-cam="keys">钥匙台</button><button data-cam="darkbox">暗箱</button><button data-cam="terminal">终局出口</button></div>
+<div class="row camera-grid" style="margin-top:5px"><button data-cam="cabin">独立候验室</button><button data-cam="handoff">交付室</button><button data-cam="shore">岸侧反打</button><button data-cam="aerial">高位建立</button><button data-cam="hero">海际英雄机位</button></div></section><section id="gamePanel" class="hide"><h2>剧情和交互验证</h2><select id="variant" style="width:100%;margin-bottom:6px"><option value="text" selected>12/26剧本 · 正文时序</option><option value="v3">AGY V3图册 · 独立对照</option></select><div class="row"><button id="play">▶ 剧情演示</button><button id="manual">重置为手动测试</button><select id="speed"><option value="1">1×</option><option value="15" selected>15×</option><option value="60">60×</option></select></div>
+<input class="timeline" id="timeline" type="range" min="0" max="1800" step="1" value="0"><div class="row"><span class="muted" id="timeinfo">00:00 / 30:00</span><button id="next">推进至下一靠泊</button><button id="revisit">回泊对照</button></div>
+<div class="row" style="margin-top:6px"><button id="up">上窗</button><button id="down">下窗</button><button id="submit">交钥</button></div>
+<div class="row" style="margin-top:5px"><button id="board">登白船</button><button id="retry">从头测试</button></div>
+<div class="row" style="margin-top:5px"><button id="record">留录音</button><button id="listen">复听一岛</button><button id="grip">真实双端接触</button></div><div class="row" style="margin-top:5px"><select id="actorSide"><option value="original">原舱</option><option value="mirror">镜舱</option></select><button id="evidence">物证勘验</button></div><div id="eventLog" class="muted" style="margin-top:6px"></div><div id="rules" class="legend" style="margin-top:9px">每站三分钟，靠泊30秒；交接双方同时在位、亲手交钥。错交退钥并锁90秒。六钥齐备不等于通关。</div>
+<details style="margin-top:9px"><summary>本局规则和版本说明</summary><div class="legend">十二人（六原身、六同貌镜像）。三十分钟内，六把真钥匙必须由原持有人亲手交给本站指定真人。三分钟一站，十八分钟环回，每次靠泊30秒。只有原舱计分，镜舱独立选择；双方同时在位并握稳才能验钥，错误退钥本站锁90秒。每窗仅保存当班最后一段录音；未投保留、投错删除本站录音，录音不能验身份。V3图册版27:24六槽全亮、29:42前原六人登独立白船、30:00离港才胜。正文版27:30归途舷门开、27:48原六人越界；两版独立。<br>六站交付：陈默→阿野、周之之→程希、阿野→周之之、林序→陈默、程希→纪衡、纪衡→林序。</div></details></section><h2>实景体验</h2><div class="row"><button id="walk">进入实走</button><button id="islandWalk" title="真实岛岸独立实走，不参与计分">岛岸实走</button><button id="campaign">从第一站开始</button><button id="walkTerminal">正文终局实走</button><button id="clean">纯画面</button><button id="hdr">实拍HDR对照</button></div><div id="walkControls" class="hide"><select id="walkRole" style="width:100%;margin-top:6px"></select><div class="row" style="margin-top:5px"><button id="walkInteract">E 握住 / 松开</button><button id="walkStep">核验 +1秒</button></div><div class="row" style="margin-top:5px"><button data-move="KeyW">前进</button><button data-move="KeyS">后退</button><button data-move="KeyA">左</button><button data-move="KeyD">右</button></div><div class="row" style="margin-top:5px"><button id="walkUp">上窗</button><button id="walkDown">下窗</button><button id="walkSubmit">送钥</button><button id="walkRecord">模拟录音</button></div></div><div class="muted" id="walkNote" style="margin-top:5px">自由勘景可穿过实体；实走按门、地面、机关碰撞约束。</div><h2>场景验收</h2><div class="row"><button id="route">路径与锚点</button><button id="figures">人体尺度</button></div><div class="row" style="margin-top:5px"><select id="quality"><option value="auto">自适应画质</option><option value="high">高画质</option><option value="fast">轻量</option></select></div><details><summary>性能与材质状态</summary><p class="testlabel" id="perf">载入中</p><p class="muted" id="materialStatus">先加载几何，实拍纹理随后加载。</p></details><details><summary>几何锚点 / 双重力面</summary><svg viewBox="0 0 270 150" style="width:100%;background:#0e2026;border:1px solid #365256;border-radius:5px"><rect x="15" y="20" width="54" height="108" rx="9" fill="#3e6477" stroke="#87a7b3"/><rect x="205" y="20" width="50" height="108" fill="#536363" stroke="#a3aaa6"/><path d="M69 43H205M69 106H205" stroke="#c0b38d" stroke-width="7"/><path d="M8 70H262" stroke="#91d2d4" stroke-dasharray="4 4" stroke-width="1.5"/><g font-size="10" fill="#ebf2e9" text-anchor="middle"><text x="42" y="37">上窗</text><text x="42" y="84">中央投口</text><text x="42" y="120">下窗</text><text x="137" y="36">上桥 +1.25m</text><text x="137" y="66">Y=0 水线</text><text x="137" y="120">下桥 −2.45m</text><text x="230" y="58">共用</text><text x="230" y="69">接岸台</text><text x="137" y="91">净跨度 13.0m</text></g></svg><div class="muted">蓝船约37.5×8.8m，六站以410m路线半径统一；上下真实桥，面别不是答案，尺寸为建模建议而非原稿实测。</div></details><details style="margin-top:6px"><summary>制作与验收记录</summary><div class="muted">真实PBR摄影贴图来自 Poly Haven / Rob Tuytel（CC0）：<a href="https://polyhaven.com/a/fine_grained_wood" target="_blank" rel="noopener" style="color:#abc8ba">Fine Grained Wood</a>、<a href="https://polyhaven.com/a/blue_metal_plate" target="_blank" rel="noopener" style="color:#abc8ba">Blue Metal Plate</a>；岸岩为 <a href="https://polyhaven.com/a/rock_face_04" target="_blank" rel="noopener" style="color:#abc8ba">Rock Face 04（Dimitrios Savva）</a>；可切换真实天空光：<a href="https://polyhaven.com/a/kloofendal_overcast_puresky" target="_blank" rel="noopener" style="color:#abc8ba">Kloofendal Overcast (Pure Sky)</a>（Greg Zaal，CC0，实验对照）。材质数据随网页资产加载，无第三方贴图请求。<br>飞书 A22 原图29/29；本次14张上传图、AGY V3十二页图册；当前飞书 EP07 正文仍为不同规则版本。真实三维几何、程序材质、单船双面。人物复用EP02原始六位角色模型、独立原身/镜身动作，本版含分站真实走位交接及正文六人实体越界；角色按场次初始化，不是十二人无缝多角色游戏。Windows GPU性能未验证。</div></details><details style="margin-top:6px"><summary>V7工作版本与未完成项</summary><div class="legend">统一米制：约37.5×8.8m船体，12间候验室，走廊净宽约1.63m；双面桥均为实体，岸侧接点z20、船侧z7。十二面主轴1008次下射线；12条候验、2条交付动线及归途门开/闭专项检测。规则核9项、行走核11项；实际一岛双端接触与正文六原人终局通过。穿水路径241时刻几何抽查；软件渲染浏览器覆盖六站、正倒面、剖视、375px手机视口和实际走动入口。<br>边界：单人切换参与者为分站核验；人物沿用EP02的风格化六人模型，未达真人扫描或完整演员表演。拟音只是机关样本，不是剧本对白。所有岛内侧路完整导航、图册V3白船实体登船、Windows GPU流畅度与最终影视写实质量尚未完成验收。尺寸为地编设计建议，不是参考图片的测绘结果。</div></details><div id="stationNote" class="detail"></div><div class="muted">模型采用真实几何与程序材质。A/B 外景不等于答案。版本依据：AGY V3（12/27，引用V6.1）与飞书当前正文存在二/三岛与终局冲突。正文为默认，图册版本独立切换；V6.1全文未取得。人物使用EP02原始风格化资产。</div>
+</aside>
+<div id="view"><div id="islandWalkPanel" class="hide" role="group" aria-label="独立岛岸实走"><div class="islandWalkTop"><span id="islandWalkStatus" aria-live="polite"></span><button id="islandWalkExit" title="退出并恢复原机位">退出岛岸实走</button></div><div class="islandWalkPad"><button data-island-move="W" aria-label="前进">↑</button><span><button data-island-move="A" aria-label="左移">←</button><button data-island-move="S" aria-label="后退">↓</button><button data-island-move="D" aria-label="右移">→</button></span></div></div><div id="loading">加载当前站点和船体 · 场景按需构建…</div><div id="help">左键旋转 · 右键平移 · 滚轮缩放 · WASD/方向键移动 · 双击重置</div><div class="hud"><div class="sub" id="phase">环线时钟</div><div id="clock" class="clock">00:00</div><div id="slots" class="slots"></div><div id="boarded" class="muted">原六人未登白船</div></div><div class="caption"><strong id="caption">一岛 · 高脚木屋渔村</strong><span id="capdesc" class="muted">正在构建场景</span></div><div id="toast" class="hide"></div></div><nav class="toolbar" aria-label="场景快速工具"><button class="fold" id="unfold" aria-controls="scenePanel" aria-expanded="false" title="打开场景工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M11 16v4"/></svg><span>场景工具</span></button><button id="capture" title="下载当前摄影机画面" aria-label="下载当前截图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg><span>截图</span></button></nav>
+<!--SCRIPTS-->
+<script>
+(function(){const b=document.body,o=document.getElementById('unfold'),c=document.getElementById('collapse'),shade=document.getElementById('drawerBackdrop');
+function sync(){o.setAttribute('aria-expanded',String(!b.classList.contains('collapsed')&&(innerWidth>720||b.classList.contains('panelOpen'))));}
+o.addEventListener('click',()=>requestAnimationFrame(sync));c.addEventListener('click',()=>{requestAnimationFrame(()=>{sync();o.focus({preventScroll:true})})});shade.addEventListener('click',()=>c.click());
+window.addEventListener('resize',()=>{if(innerWidth<=720&&!b.classList.contains('collapsed')&&!b.classList.contains('panelOpen')){b.classList.add('panelOpen')}sync()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!b.classList.contains('collapsed')&&!window.ep07?.walk?.active){c.click();e.preventDefault()}});
+sync();
+})();
+</script>
+</body></html>

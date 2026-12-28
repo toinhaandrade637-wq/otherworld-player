@@ -40,7 +40,7 @@ function ep07Adapter(where,outerFrame){
  const modeModule=()=>window.OWStudioMode;
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
  attachMode();
- function walkActive(){return !!w.ep07?.walk?.active;}
+ function walkActive(){return !!(w.ep07?.walk?.active||w.ep07?.islandWalk?.active);}
  function modeOpen(){const m=modeModule();if(m?.state){let s=m.state();if(s&&typeof s.open==='boolean')return s.open;}return $('unfold')?.getAttribute('aria-expanded')==='true'||d.body.classList.contains('panelOpen')&&!d.body.classList.contains('collapsed');}
  function toggleNativePanel(force,category='look'){
   attachMode();const show=typeof force==='boolean'?force:!modeOpen();
@@ -65,12 +65,12 @@ function ep07Adapter(where,outerFrame){
   const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
   const active=camKey==='dock'&&mode==='lower'?'dock-lower':camKey;
   const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null;
-  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=id==='dock'||(station===1&&mode==='upper'),thumb=id==='dock'?(meta?.stationDocks?.[station+':upper']||thumbFor(id,station===1)):thumbFor(id,allow);
-    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V6 已验证实景机位'}:{})};});
+  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=(id==='hero'&&!!meta?.stationHeroes?.[station+':'+mode])||(station===1&&mode==='upper'),thumb=id==='hero'?(meta?.stationHeroes?.[station+':'+mode]||thumbFor(id,allow)):thumbFor(id,allow);
+    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V7 已验证实景机位'}:{})};});
   // A real compound preset: native lower gravity button then native dock camera.
   // It is not a fabricated data-cam or duplicated island model.
   if(d.querySelector('[data-mode="lower"]')&&cameraButton('dock')){
-    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkActive()||isDisabled(cameraButton('dock')),thumb:meta?.stationDocks?.[station+':lower']||thumbFor('dock-lower',station===1),thumbDisabled:!meta?.stationDocks?.[station+':lower']&&station!==1};
+    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkActive()||isDisabled(cameraButton('dock')),thumb:null,thumbDisabled:true};
     rows.splice(Math.max(0,rows.findIndex(c=>c.id==='dock'))+1,0,lower);
   }
   return rows;
@@ -117,6 +117,7 @@ function ep07Adapter(where,outerFrame){
   const space=group('space','空间与重力');
   for(const e of d.querySelectorAll('button[data-mode]'))add(space,'mode:'+e.dataset.mode,e,{type:'toggle',disabled:walkActive()||isDisabled(e)});
   add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
+  add(space,'space:islandwalk',$('islandWalk'),{label:w.ep07?.islandWalk?.active?'退出岛岸实走':'岛岸实走',type:'toggle',active:!!w.ep07?.islandWalk?.active,disabled:!!w.ep07?.walk?.active||isDisabled($('islandWalk'))});
   add(space,'space:interior',$('interior'),{disabled:walkActive()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});
   add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
   const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit){lightingInit=true;if(L.getMode(w)==='original'){try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}}}const active=L.getMode(w);for(const [mode,label] of [['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']]){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
@@ -133,11 +134,11 @@ function ep07Adapter(where,outerFrame){
   return {groups:G.filter(x=>x.items.length),actions};
  }
  function snapshot(){
-  attachMode();let wa=walkActive();if(wa!==prevWalk){prevWalk=wa;modeModule()?.setGameplay?.(wa?true:null);}
+  attachMode();let wa=walkActive();if(wa!==prevWalk){prevWalk=wa;modeModule()?.setGameplay?.(w.ep07?.walk?.active?true:null);}
   const {groups}=collect(),cameras=cameraRows(),activeCamera=cameras.find(c=>c.active)?.id||null;
   const st=d.querySelector('#stations .current,#stations .active'),mode=d.querySelector('[data-mode].active');
   return {cameras,activeCamera,cameraModified:modified,groups,nativePanel:{available:!!$('unfold'),open:modeOpen()},
-   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa}};
+   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,islandWalking:!!w.ep07?.islandWalk?.active}};
  }
  function invoke(id,value){const a=collect().actions.get(id);return a?a(value):false;}
  function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
@@ -157,7 +158,7 @@ function ensure(){
  if(!adapter)return {scene,adapter:null};
  const keyHandler=ev=>{
    if(ev.key?.toLowerCase()!=='h'||ev.altKey||ev.ctrlKey||ev.metaKey||ev.repeat||ev.target?.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target?.tagName||''))return;
-   let snap;try{snap=adapter.snapshot?.();}catch{return;}if(snap?.nativePanel?.open||snap?.readout?.walking||where.win.ep07?.walk?.active||where.win.EP02&&where.win.EP02.mode!=='look')return;
+   let snap;try{snap=adapter.snapshot?.();}catch{return;}if(snap?.nativePanel?.open||snap?.readout?.walking||(where.win.ep07?.walk?.active||where.win.ep07?.islandWalk?.active)||where.win.EP02&&where.win.EP02.mode!=='look')return;
    ev.preventDefault();ev.stopImmediatePropagation();window.dispatchEvent(new CustomEvent('otherworld:toggleclean',{detail:{scene,from:'child'}}));
   };
   where.doc.addEventListener('keydown',keyHandler,true);

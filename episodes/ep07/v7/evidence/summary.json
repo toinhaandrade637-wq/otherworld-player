@@ -1,0 +1,354 @@
+{
+  "firstIntegrated": "actual V7 12 upper/lower hero, six close work views, phone/cabin etc. Final light/actor/island walk integrated below; focus and embedded exit placement correction rerun. Root screenshot, phone, cabin, corridor, keys and shore preceded focus-only patch, same scene state and geometry. Early work views are pre-fill and pre-UI, not final current previews.",
+  "shots": {
+    "island_walk2": {
+      "pose": [
+        373.8415161786475,
+        2.9335000010579826,
+        215.8375
+      ],
+      "stats": {
+        "calls": 146,
+        "triangles": 474920
+      }
+    },
+    "island_walk3": {
+      "pose": [
+        373.84151617864757,
+        -4.133500001057983,
+        -215.83749999999995
+      ],
+      "stats": {
+        "calls": 153,
+        "triangles": 795634
+      }
+    },
+    "island_walk5": {
+      "pose": [
+        -373.84151617864745,
+        2.9335000010579826,
+        -215.83750000000015
+      ],
+      "stats": {
+        "calls": 98,
+        "triangles": 455092
+      }
+    },
+    "island1_upper": {
+      "pose": [
+        -53.99999999999998,
+        5.65,
+        305
+      ],
+      "stats": {
+        "calls": 1796,
+        "triangles": 2202104
+      }
+    },
+    "island1_lower": {
+      "pose": [
+        -53.99999999999998,
+        -6.8500000000000005,
+        305
+      ],
+      "stats": {
+        "calls": 1796,
+        "triangles": 2202104
+      }
+    },
+    "island2_upper": {
+      "pose": [
+        263.7621038072359,
+        5.25,
+        181.15063509461095
+      ],
+      "stats": {
+        "calls": 1707,
+        "triangles": 1120886
+      }
+    },
+    "island2_lower": {
+      "pose": [
+        263.7621038072359,
+        -6.45,
+        181.15063509461095
+      ],
+      "stats": {
+        "calls": 1707,
+        "triangles": 1120886
+      }
+    },
+    "island3_upper": {
+      "pose": [
+        232.17364653911605,
+        6.05,
+        -199.86344801571292
+      ],
+      "stats": {
+        "calls": 1757,
+        "triangles": 1457176
+      }
+    },
+    "island3_lower": {
+      "pose": [
+        232.17364653911605,
+        -7.25,
+        -199.86344801571292
+      ],
+      "stats": {
+        "calls": 1757,
+        "triangles": 1457176
+      }
+    },
+    "island4_upper": {
+      "pose": [
+        68.00000000000001,
+        7.25,
+        -296
+      ],
+      "stats": {
+        "calls": 1991,
+        "triangles": 1043650
+      }
+    },
+    "island4_lower": {
+      "pose": [
+        68.00000000000001,
+        -8.45,
+        -296
+      ],
+      "stats": {
+        "calls": 1991,
+        "triangles": 1043650
+      }
+    },
+    "island5_upper": {
+      "pose": [
+        -279.5396719429004,
+        5.55,
+        -119.82308546376032
+      ],
+      "stats": {
+        "calls": 1641,
+        "triangles": 1100034
+      }
+    },
+    "island5_lower": {
+      "pose": [
+        -279.5396719429004,
+        -6.75,
+        -119.82308546376032
+      ],
+      "stats": {
+        "calls": 1641,
+        "triangles": 1100034
+      }
+    },
+    "island6_upper": {
+      "pose": [
+        -293.4415957315472,
+        6.75,
+        89.74424713887377
+      ],
+      "stats": {
+        "calls": 1648,
+        "triangles": 975658
+      }
+    },
+    "island6_lower": {
+      "pose": [
+        -293.4415957315472,
+        -7.95,
+        89.74424713887377
+      ],
+      "stats": {
+        "calls": 1648,
+        "triangles": 975658
+      }
+    },
+    "night_cabin": {
+      "pose": [
+        -11.779999999999974,
+        2.76,
+        414.69
+      ],
+      "stats": {
+        "calls": 1545,
+        "triangles": 1967454
+      }
+    }
+  },
+  "islandWalking": [
+    {
+      "station": 2,
+      "mode": "upper",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "station": 2,
+          "face": "A",
+          "scope": "中央白屋坡道及门内已实走；其余住宅未全验",
+          "position": [
+            0,
+            0.023500001057982445,
+            20.6
+          ],
+          "triangles": 5120,
+          "scoring": false
+        },
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "scoring": false
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "station": 2,
+          "face": "A",
+          "scope": "中央白屋坡道及门内已实走；其余住宅未全验",
+          "position": [
+            0,
+            0.023500001057982445,
+            21.674999999999983
+          ],
+          "triangles": 5120,
+          "scoring": false
+        },
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "same": true
+      },
+      "restored": {
+        "same": true,
+        "cam": [
+          299.9652977851045,
+          8.25,
+          212.4448637286709
+        ]
+      }
+    },
+    {
+      "station": 3,
+      "mode": "lower",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "station": 3,
+          "face": "B",
+          "scope": "中央晒网区及侧长栈桥已实走；全部网架内部未全验",
+          "position": [
+            0,
+            0.023500001057982445,
+            20.6
+          ],
+          "triangles": 165141,
+          "scoring": false
+        },
+        "up": [
+          6.123233995736769e-17,
+          -1,
+          1.0605752387249067e-16
+        ],
+        "scoring": false
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "station": 3,
+          "face": "B",
+          "scope": "中央晒网区及侧长栈桥已实走；全部网架内部未全验",
+          "position": [
+            0,
+            0.023500001057982445,
+            21.674999999999983
+          ],
+          "triangles": 165141,
+          "scoring": false
+        },
+        "up": [
+          6.123233995736769e-17,
+          -1,
+          1.0605752387249067e-16
+        ],
+        "same": true
+      },
+      "restored": {
+        "same": true,
+        "cam": [
+          301.56337399645787,
+          -11.45,
+          -215.67691453623974
+        ]
+      }
+    },
+    {
+      "station": 5,
+      "mode": "upper",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "station": 5,
+          "face": "A",
+          "scope": "30级石梯、上平台及一门内已实走；其余角落未全验",
+          "position": [
+            0,
+            0.023500001057982445,
+            20.6
+          ],
+          "triangles": 77603,
+          "scoring": false
+        },
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "scoring": false
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "station": 5,
+          "face": "A",
+          "scope": "30级石梯、上平台及一门内已实走；其余角落未全验",
+          "position": [
+            0,
+            0.023500001057982445,
+            21.674999999999983
+          ],
+          "triangles": 77603,
+          "scoring": false
+        },
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "same": true
+      },
+      "restored": {
+        "same": true,
+        "cam": [
+          -322.96529778510444,
+          9.25,
+          -172.60769515458685
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "elapsed": 294.7964963912964
+}
