@@ -1,0 +1,26 @@
+--- a/episodes/ep07/v15/index.html
++++ b/episodes/ep07/v15/index.html
+@@ -140,11 +140,11 @@
+ <div id="view"><div id="islandWalkPanel" class="hide" role="group" aria-label="独立自由实走"><div class="islandWalkTop"><span id="islandWalkStatus" aria-live="polite"></span><button id="islandWalkExit" title="退出并恢复原机位">退出实走</button></div><div class="islandWalkPad"><button data-island-move="W" aria-label="前进">↑</button><span><button data-island-move="A" aria-label="左移">←</button><button data-island-move="S" aria-label="后退">↓</button><button data-island-move="D" aria-label="右移">→</button></span></div></div><div id="loading">加载当前站点和船体 · 场景按需构建…</div><div id="help">左键旋转 · 右键平移 · 滚轮缩放 · WASD/方向键移动 · 双击重置</div><div class="hud"><div class="sub" id="phase">环线时钟</div><div id="clock" class="clock">00:00</div><div id="slots" class="slots"></div><div id="boarded" class="muted">原六人未登白船</div></div><div class="caption"><strong id="caption">一岛 · 高脚木屋渔村</strong><span id="capdesc" class="muted">正在构建场景</span></div><div id="toast" class="hide"></div></div><nav class="toolbar" aria-label="场景快速工具"><button class="fold" id="unfold" aria-controls="scenePanel" aria-expanded="false" title="打开场景工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M11 16v4"/></svg><span>场景工具</span></button><button id="capture" title="下载当前摄影机画面" aria-label="下载当前截图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg><span>截图</span></button></nav>
+ <script src="src/three.min.js"></script>
+ <script src="src/materials.js"></script>
+-<script src="src/photo_pbr.js"></script>
+-<script src="src/photo_rock.js"></script>
++
++
+ <script src="src/sky_hdr.js"></script>
+ <script src="src/scan_rocks.js"></script>
+-<script src="src/photo_planks.js"></script>
++
+ <script src="src/cargo-demo.js"></script>
+ <script src="src/islands.js"></script>
+ <script src="src/ship.js"></script>
+@@ -178,6 +178,8 @@
+ <script src="src/far-static-mechanism.js"></script>
+ <script src="src/outer-coast.js"></script>
+ <script src="src/mooring.js"></script>
++<script>/* Photo scripts have no pre-main consumers; load only after actual first-frame presentation. */
++window.EP07DeferredPhoto={promise:null,load(){return this.promise??=Promise.all(['photo_pbr.js','photo_rock.js','photo_planks.js'].map(name=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='src/'+name;s.async=true;s.onload=resolve;s.onerror=()=>reject(Error('摄影材质资源加载失败：'+name));document.head.append(s)})))}};</script>
+ <script src="src/main.js"></script>
+ <script>
+ (function(){const b=document.body,o=document.getElementById('unfold'),c=document.getElementById('collapse'),shade=document.getElementById('drawerBackdrop');

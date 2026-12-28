@@ -1,0 +1,25 @@
+--- a/main.js
++++ b/main.js
+@@ -338,16 +338,16 @@
+  cam.position.copy(basis.localToWorld(V(...q.eye)));target.copy(basis.localToWorld(V(...q.target)));cam.up.copy(V(...q.up));camKey='handoff';cam.fov=q.fov;cam.updateProjectionMatrix();cam.lookAt(target);viewFree=true;lastInput=performance.now();renderer.shadowMap.needsUpdate=true;return true;}finally{stage2CameraInternal=false;}
+ }
+ window.ep07.previewStage2Contact=function(shot='receiver',face='B'){
+- if(!stage2Allowed()||!['receiver','sender','sender-context'].includes(shot)||!['A','B'].includes(face)||!EP07Stage2Blocking.handoffCamera(face,shot))return false;
++ if(!stage2Allowed()||!['receiver','sender','sender-context','approach'].includes(shot)||!['A','B'].includes(face)||!EP07Stage2Blocking.handoffCamera(face,shot))return false;
+  playing=false;stopEquipment(true);clearEvidencePlayback();peopleOn=true;figureGroup.visible=true;$('figures').classList.add('active');
+  // Director stills only: the actual authored pre-capture key and both
+  // actual grip poses happen before 194s. Recipient close can continue hold.
+- game.seek(shot==='receiver'?196.5:193.4,{replay:true});state=readState();stage2Preview=true;stage2Face=face;stage2Follow=false;stage2Shot='contact-'+shot;syncWorld(state,performance.now()/1000);const ok=stage2CameraPose(face,shot);refresh();
+- toast(shot==='receiver'?'导演实际接收面握柄：钥匙在封闭传送装置，不伪造同窗共握。':shot==='sender-context'?'导演原周发送台脸部反应；同一实物随后插槽。':'导演发件台真实双手与插槽：原钥仅在受理前可见，不计分。');return ok;
++ game.seek(shot==='receiver'?196.5:shot==='approach'?192:193.4,{replay:true});state=readState();stage2Preview=true;stage2Face=face;stage2Follow=false;stage2Shot='contact-'+shot;syncWorld(state,performance.now()/1000);const ok=stage2CameraPose(face,shot);refresh();
++ toast(shot==='approach'?'导演真实缓坡路线：程希下观察垫绕至实际接收握柄，不计分。':shot==='receiver'?'导演实际接收面握柄：钥匙在封闭传送装置，不伪造同窗共握。':shot==='sender-context'?'导演原周发送台脸部反应；同一实物随后插槽。':'导演发件台真实双手与插槽：原钥仅在受理前可见，不计分。');return ok;
+ };
+-function stage2DirectorBeat(s){if(!stage2Preview||!stage2Follow||!stage2Allowed())return;let t=s.elapsed??0;if(t<192.35)return;
+- const next=t>=200.2?'clip':t>=194?'receipt':t>=193.25?'sender':'receiver';if(next===stage2Shot)return;
+- if(next!=='clip'){const face=next==='receiver'?stage2Face:'B';stage2CameraPose(face,next==='sender'?'sender':'receiver');stage2Shot=next;return;}
++function stage2DirectorBeat(s){if(!stage2Preview||!stage2Follow||!stage2Allowed())return;let t=s.elapsed??0;if(t<(stage2Face==='B'?190.65:192.35))return;
++ const next=t>=200.2?'clip':t>=194?'receipt':t>=193.25?'sender':stage2Face==='B'?'approach':'receiver';if(next===stage2Shot)return;
++ if(next!=='clip'){const face=next==='receiver'?stage2Face:'B';stage2CameraPose(face,next==='sender'?'sender':next==='approach'?'approach':'receiver');stage2Shot=next;return;}
+  stage2CameraInternal=true;try{const basis=st[1].mg;basis.updateWorldMatrix(true,false);if(mode!=='lower')changeMode('lower',true);camKey='darkbox';const e=V(-1.70,-3.60,4.30),q=V(-2.511632,-3.276840,5.089742);
+  cam.position.copy(basis.localToWorld(e));target.copy(basis.localToWorld(q));cam.up.set(0,-1,0);cam.fov=36;cam.updateProjectionMatrix();cam.lookAt(target);viewFree=true;stage2Shot='clip';lastInput=performance.now();renderer.shadowMap.needsUpdate=true;}finally{stage2CameraInternal=false;}
+ }

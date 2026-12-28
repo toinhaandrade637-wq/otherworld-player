@@ -1,0 +1,73 @@
+--- a/islands.js
++++ b/islands.js
+@@ -3297,6 +3297,46 @@
+  const cargoGlass=M('v6CargoClearGlass',0x93a7a5,null,.24,.04);
+  cargoGlass.name='V6 cargo hall translucent clerestory';cargoGlass.transparent=true;cargoGlass.opacity=.43;cargoGlass.depthWrite=false;
+  const hallFloor=portFinish('warehouse',0x999a94,'S6 dry floated industrial warehouse concrete');
++ // Dedicated warehouse envelope finishes: no dark random rust map in the
++ // interior, no shared coastal rock or stone-wall texture. Formwork/seams
++ // follow actual local metres and runoff falls vertically from the exterior.
++ function cargoWallSurface(sheet){
++  const mat=new T.MeshStandardMaterial({name:sheet?'S6 formed sheet cladding restrained runoff':'S6 interior cast concrete formwork',color:sheet?0x939f9d:0xa5a7a1,roughness:sheet?.74:.88,metalness:sheet?.035:0});
++  mat.userData={ep07PBR:'warehouseEnvelopeV16',ep07Texture:'warehouseEnvelopeV16',physicalTile:true};
++  mat.onBeforeCompile=sh=>{
++   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCW,vCWN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 cwp=vec4(position,1.);vec3 cwn=normal;\n#ifdef USE_INSTANCING\n cwp=instanceMatrix*cwp;cwn=mat3(instanceMatrix)*cwn;\n#endif\nvCW=cwp.xyz;vCWN=normalize(cwn);');
++   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++ varying vec3 vCW,vCWN;
++ float cwH(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++ float cwN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cwH(i),cwH(i+vec2(1,0)),f.x),mix(cwH(i+vec2(0,1)),cwH(i+vec2(1,1)),f.x),f.y);}
++ `).replace('#include <map_fragment>',`
++ vec2 u=abs(vCWN.z)>abs(vCWN.x)?vCW.xy:vCW.zy;
++ float px=max(length(dFdx(u)),length(dFdy(u)));
++ float micro=1.-smoothstep(.012,.09,px),mid=1.-smoothstep(.12,.58,px);
++ float grain=mix(.5,cwN(u*34.+8.),micro);
++ float wallTone=.96+.055*(cwN(u*.37+21.)-.5)+.070*(grain-.5);
++ float damp=(1.-smoothstep(.22,.78,vCW.y))*.12;
++ `+(sheet?`
++ float panel=floor(u.x/.66),U=fract(u.x/.66),S=cwH(vec2(panel,9.3));
++ float panelTone=.94+.12*(S-.5);
++ float track=(1.-smoothstep(.02,.09,abs(U-(.17+.66*S))))*smoothstep(.30,.76,cwN(vec2(panel*.74,u.y*.29)))*mid;
++ float seam=(1.-smoothstep(.006,.026,abs(U-.5)))*mid;
++ diffuseColor.rgb*=wallTone*panelTone*(1.-.11*track-.045*seam-damp);
++ `:`
++ // Low-contrast 1.20m cast lift lines and tiny regular tie holes;
++ // no all-over square stains or fabricated erosion.
++ float seam=(1.-smoothstep(.004,.012,abs(fract((u.y-.24)/1.20+.5)-.5)*1.20))*mid;
++ vec2 tie=vec2(fract(u.x/1.20)-.5,fract((u.y-.31)/1.20)-.5)*1.20;
++ float bolt=(1.-smoothstep(.010,.023,length(tie)))*micro;
++ float pores=smoothstep(.79,.96,grain)*micro;
++ diffuseColor.rgb*=wallTone*(1.-.08*seam-.15*bolt-.035*pores-damp);
++ `));
++  };
++  mat.customProgramCacheKey=()=>sheet?'EP07WarehouseSheetV16':'EP07WarehouseConcreteV16';
++  return mat;
++ }
++ const hallSheet=cargoWallSurface(true),hallConcrete=cargoWallSurface(false);
++
+  function cargoHall(x,z,ww,dd,H,y){
+   // Exact same slab and top levels (.24/.26 m), only correct the physically
+   // present floor material. Legacy #778785 was picked up by PhotoRock on
+@@ -3306,19 +3346,19 @@
+   const wy=y+H*.85,wh=.76,vw=ww*.067,winXs=Array.from({length:7},(_,i)=>x-ww*.37+i*ww*.12);
+   // Lower wall retains every original door aperture. Separate clerestory band carries
+   // seven true holes above the doorway lintels, even when their X ranges overlap.
+-  openWall(x-ww/2,x+ww/2,y,wy-wh/2,front,.19,wallCladding,doors.map(c=>[c-doorW/2,c+doorW/2,y+.04,y+doorH]));
++  openWall(x-ww/2,x+ww/2,y,wy-wh/2,front,.19,hallSheet,doors.map(c=>[c-doorW/2,c+doorW/2,y+.04,y+doorH]));
+   let panels=[[x-ww/2,doors[0]-doorW/2],[doors[0]+doorW/2,doors[1]-doorW/2],[doors[1]+doorW/2,x+ww/2]];
+   for(let [a,b] of panels)if(b-a>.18){box((a+b)/2,y+.28,front-.102,b-a,.56,.09,wallPlinth);for(let X=a+.25;X<b-.18;X+=.66)box(X,(y+.58+wy-wh/2)/2,front-.117,.045,wy-wh/2-y-.58,.048,jamb);}
+   for(let X=x-ww/2+.25;X<x+ww/2-.20;X+=.66){box(X,(y+doorH+.08+wy-wh/2)/2,front-.116,.045,Math.max(.06,wy-wh/2-y-doorH-.08),.048,jamb);}
+   openWall(x-ww/2,x+ww/2,wy-wh/2,wy+wh/2,front,.19,jamb,winXs.map(c=>[c-vw/2,c+vw/2,wy-wh/2,wy+wh/2]));
+   box(x,(wy+wh/2+y+H)/2,front,ww,y+H-wy-wh/2,.19,jamb);
+-  const back=z+dd*.5,backDoor=x-ww*.225;openWall(x-ww*.5,x+ww*.5,y,y+H,back,.18,m.concrete,[[backDoor-1.9,backDoor+1.9,y+.04,y+3.84]]);
++  const back=z+dd*.5,backDoor=x-ww*.225;openWall(x-ww*.5,x+ww*.5,y,y+H,back,.18,hallConcrete,[[backDoor-1.9,backDoor+1.9,y+.04,y+3.84]]);
+   for(let a of [-1,1])box(backDoor+a*1.9,y+1.92,back+.025,.21,3.84,.24,coat);box(backDoor,y+3.84,back+.02,4.0,.24,.26,coat);box(backDoor,y-.01,back+1.03,4.1,.10,2.20,grayQuay);
+   for(let sign of [-1,1]){
+    const X=x+sign*ww*.5,sy=y+H*.74,sh=.82,sw=dd*.58,lo=sy-sh/2,hi=sy+sh/2;
+    // Real side wall below/above and end jambs around the glazed opening.
+-   box(X,(y+lo)/2,z,.20,lo-y,dd,m.concrete);box(X,(hi+y+H)/2,z,.20,y+H-hi,dd,m.concrete);
+-   for(const end of [-1,1])box(X,sy,z+end*(dd+sw)/4,.20,sh,(dd-sw)/2,m.concrete);
++   box(X,(y+lo)/2,z,.20,lo-y,dd,hallConcrete);box(X,(hi+y+H)/2,z,.20,y+H-hi,dd,hallConcrete);
++   for(const end of [-1,1])box(X,sy,z+end*(dd+sw)/4,.20,sh,(dd-sw)/2,hallConcrete);
+    // Glass occupies the centre of the 200-mm wall, with physically inset rail and mullions.
+    box(X,sy,z,.022,sh-.08,sw-.08,cargoGlass);
+    for(const yy of [lo+.025,hi-.025])box(X,yy,z,.065,.05,sw,coat);

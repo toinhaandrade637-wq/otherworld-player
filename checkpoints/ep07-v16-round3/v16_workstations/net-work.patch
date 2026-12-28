@@ -1,0 +1,122 @@
+--- a/islands.js
++++ b/islands.js
+@@ -1882,7 +1882,59 @@
+  for(let i=0;i<24;i++){let t=i*Math.PI/12;pipe([x+r*.71*Math.cos(t),y+.06,z+r*.71*Math.sin(t)],[x+r*Math.cos(t),y+H,z+r*Math.sin(t)],.011,rim);}
+  for(let i=0;i<8;i++){let f=i/7,rr=r*(.72+.28*f),ring=cache.__v6BasketRing||(cache.__v6BasketRing=new T.TorusGeometry(1,.046,5,32));inst(ring,i%3===0?dark:rim,x,y+.06+(H-.06)*f,z,rr,rr,rr,new T.Quaternion().setFromEuler(new T.Euler(Math.PI*.5,0,0)));}
+ }
+-function fishingSkiff(x,z,heading,datum,moorX,moorZ){
++// V16 tangible gear handling: folded net made of open crossed strands,
++// weighted lower rope and floats. Local orientation follows real support.
++function gearBundle(x,y,z,w,d,angle=0,phase=0){
++ const N=phase<2?M('v16WetNetTwine',0x495a55,null,.71,0):M('v16NetTwine',0x647066,null,.91,0),L=M('v16NetLead',0x69614f,null,.92,0),F=M('v16NetFloat',0x99774d,null,.85,0);
++ const C=Math.cos(angle),S=Math.sin(angle),P=(u,v,h)=>[x+u*C-v*S,y+h,z+u*S+v*C];
++ // Three genuine folded net layers resting on the given carrying surface.
++ const U=8,V=5;
++ for(let k=0;k<3;k++)for(let j=0;j<V;j++)for(let i=0;i<U;i++){
++  let a=-w/2+w*i/U,b=-d/2+d*j/V,du=w/U,dv=d/V;
++  let H=(u,v)=>.009+k*.028+.016*Math.sin((u/w+.5)*Math.PI)*Math.sin((v/d+.5)*Math.PI)+.005*Math.sin(i*3+j*5+k+phase);
++  let A=P(a,b,H(a,b)),B=P(a+du,b+dv,H(a+du,b+dv)),D=P(a,b+dv,H(a,b+dv)),E=P(a+du,b,H(a+du,b));
++  pipe(A,B,.007,N);pipe(D,E,.007,N);
++ }
++ for(let side of [-1,1]){
++  let last=null;for(let i=0;i<=U;i++){let u=-w/2+w*i/U,q=P(u,side*d*.48,.09+.018*Math.sin(i*.8+phase));if(last)pipe(last,q,.018,L);last=q;
++   if(side===1&&i%2===0){const E=P(u,side*d*.48,.09+.018*Math.sin(i*.8+phase));inst(cache.__v16CorkFloat||(cache.__v16CorkFloat=new T.SphereGeometry(1,12,8)),F,E[0],E[1],E[2],.045,.032,.032,new T.Quaternion().setFromEuler(new T.Euler(0,-angle,0)));}
++  }
++ }
++}
++// Stable hand sorting/drain table, sized for one fisher; open slatted
++// worktop drains into the existing waterfront decking, not a fake solid bin.
++function netDrainBench(x,z,Y){
++ const wood=fishingTimber('beam',1),metal=M('v16Galv',0x637475,null,.68,.48),W=2.5,D=.96,top=Y+.82;
++ for(let a of [-1,1])for(let b of [-1,1]){
++  box(x+a*1.12,Y+.38,z+b*.37,.100,.76,.100,metal);box(x+a*1.12,Y+.025,z+b*.37,.19,.050,.19,metal);
++ }
++ for(let a of [-1,1])box(x,Y+.66,z+a*.37,W-.15,.13,.11,wood);
++ for(let a of [-1,1])box(x+a*1.12,Y+.66,z,.12,.13,.85,wood);
++ for(let i=0;i<15;i++)box(x-W/2+.083+i*W/15,top-.041,z,.13,.082,D,wood);
++ // Raised side lips keep weighted gear on the slats, leaving open front.
++ for(let a of [-1,1])box(x+a*(W/2-.045),top+.065,z,.09,.13,D,wood);
++ box(x,top+.065,z+D/2-.045,W,.13,.09,wood);
++ // Real cylindrical feed roller at the incoming edge with two bearing blocks.
++ for(let a of [-1,1])box(x+a*1.12,top+.085,z-D/2+.06,.15,.17,.16,metal);
++ pipe([x-1.12,top+.085,z-D/2+.06],[x+1.12,top+.085,z-D/2+.06],.060,metal);
++ gearBundle(x-.54,top,z+.06,.87,.60,0,0);gearBundle(x+.52,top,z+.12,.76,.59,0,2);
++ return {top,dimensions:[W,D],position:[x,Y,z]};
++}
++function netRepairTools(x,z,Y){
++ const metal=M('v16Galv',0x637475,null,.68,.48),wood=fishingTimber('beam',1),line=M('v16NetTwine',0x647066,null,.91,0);
++ // Twine spool rotates on its real axis in an upright holder; no fake keypad.
++ for(let a of [-1,1]){box(x+a*.21,Y+.12,z,.055,.24,.20,wood);box(x+a*.21,Y+.014,z,.12,.028,.25,wood);}
++ pipe([x-.21,Y+.17,z],[x+.21,Y+.17,z],.016,metal);
++ pipe([x-.145,Y+.17,z],[x+.145,Y+.17,z],.085,line);
++ for(let a of [-1,1])pipe([x+a*.145,Y+.17,z],[x+a*.16,Y+.17,z],.10,wood);
++ // Actual tapered netting shuttle with central open slot (two sides, joined
++ // ends); 200mm in real hand scale, flat on the repair table.
++ const X=x+.42,Z=z+.12,h=Y+.005;
++ for(let a of [-1,1])beam([X-.075,h,Z+a*.023],[X+.075,h,Z+a*.023],.012,wood,.010);
++ for(let a of [-1,1])for(let b of [-1,1])beam([X+a*.075,h,Z+b*.023],[X+a*.108,h,Z],.012,wood,.010);
++ pipe([X-.07,h+.016,Z],[X+.04,h+.016,Z],.009,line);
++}
++function fishingSkiff(x,z,heading,datum,moorX,moorZ,hasGear=false){
+  // Open clinker workboat with a continuous hull shell and gunwale, not a solid dinghy-shaped block.
+  const boatMat=fishingTimber('beam',2),inside=fishingTimber('board',2),L=2.75;
+  function P(a,y,b){return new T.Vector3(x+a*Math.cos(heading)-b*Math.sin(heading),datum+y,z+a*Math.sin(heading)+b*Math.cos(heading));}
+@@ -1892,6 +1944,7 @@
+  for(let side of [-1,1]){for(let i=0;i<rows.length-1;i++){let [a,w,k]=rows[i],[b,W,K]=rows[i+1],p=P(a,.43+k,side*w),q=P(b,.43+K,side*W);beam(p.toArray(),q.toArray(),.075,inside,.075);}}
+  for(let xx of [-1.3,1.2]){let p=P(xx,.25,0);box(p.x,p.y,p.z,.24,.075,1.30,inside,-heading);}
+  {let p=P(.20,.085,0);box(p.x,p.y,p.z,1.66,.11,1.02,inside,-heading);}
++ if(hasGear){const p=P(-.38,.14,-.04);gearBundle(p.x,p.y,p.z,.44,.73,heading,1);}
+  // Real mooring catenary from side gunwale to working bollard, no hovering line.
+  let p=P(-1.7,.50,Math.sign(x-moorX)*.59),q=new T.Vector3(moorX,.29,moorZ),pts=[];for(let j=0;j<=12;j++){let u=j/12,r=p.clone().lerp(q,u);r.y-=.22*Math.sin(Math.PI*u);pts.push(r);}
+  mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,.018,6,false),M('v6mooring',0x807b67,null,.95,0),'station3 skiff tied to pier');
+@@ -2098,7 +2151,7 @@
+  const boatAccess=[];
+  for(let t of [.910,1.025]){
+   let c=pos(t,6.90,seaY+.14),boardT=t+.65/pL,moor=pos(t-.033,5.15,low);
+-  fishingSkiff(c[0],c[2],heading,seaY,moor[0],moor[2]);
++  fishingSkiff(c[0],c[2],heading,seaY,moor[0],moor[2],t<1);
+   deck(boardT-.42/pL,boardT+.42/pL,5.30,5.95,low+.13,.10);
+   deck(boardT-.42/pL,boardT+.42/pL,5.92,6.86,low+.26,.12);
+   deck(boardT-.42/pL,boardT+.42/pL,6.80,7.09,low+.08,.10);
+@@ -2118,6 +2171,16 @@
+  // Real clear worker approach at the north side of both repair stations,
+  // from the same central quay through the inter-row passage.
+  anchors.netWorkAreas=staging.map(([x,z,w,h],i)=>({position:[x,.16,z],state:['wet-unfold','air-dry','repair','stored'][i%4],neutral:true}));
++ // Actual marine work chain from the existing pair of skiffs. Small batches
++ // are lifted by hand via the original marine stair: no additional crane,
++ // false transfer mechanism, extra boats or plot-scoring objects.
++ const recvX=sx*35.8,recvZ=37.43,recv=netDrainBench(recvX,recvZ,.10);
++ const workSide=B?4:0,wetArea=staging[workSide],dryArea=staging[workSide+1],mendArea=staging[workSide+2],foldArea=staging[workSide+3];
++ // Functional tools only on the actual repair worktops.
++ for(let i of [2,6]){const X=staging[i][0],Z=staging[i][1];netRepairTools(X+.4,Z+1.13,.16+.985);}
++ const workFront=[recvX,.10,35.4],wetApproach=[wetArea[0],.16,wetArea[1]-2.15],dryApproach=[dryArea[0],.16,dryArea[1]-2.15];
++ anchors.netFishingWorkflow={neutralWorkOnly:true,manualBatchCarry:true,existingBoatLandings:boatAccess.map(q=>q.drySole),receiver:recv,receiverApproach:workFront,wetRack:wetApproach,dryRack:dryApproach,repair:[mendArea[0],.16,mendArea[1]+2.05],foldRack:[foldArea[0],.16,foldArea[1]+2.05]};
++
+ 
+  // A clustered inhabited working village, following the stone shelf
+  // behind drying racks. Terraced foundations have legible edge, front
+@@ -2142,6 +2205,16 @@
+  // Physically connected cargo aisle to opposite-side fishing workshop.
+  // Mirrors the side according to actual island layout, not a camera-only marker.
+  const cargoSide=B?-1:1,cargoX=cargoSide*50;
++ // Real dry gear storage inside the existing service shed; raised shelves
++ // protect folded nets from wet flooring, with centre bay/cargo door clear.
++ const storeX=cargoX+2.7,storeZ=56.9,storeY=.23+.04,storeW=1.5,storeD=2.4,sm=fishingTimber('beam',0);
++ for(let a of [-1,1])for(let b of [-1,1])box(storeX+a*.65,storeY+.85,storeZ+b*1.05,.095,1.70,.095,sm);
++ for(let level of [.36,1.12]){
++  box(storeX,storeY+level,storeZ,storeW,.09,storeD,sm);
++  for(let k of [-1,1])gearBundle(storeX,storeY+level+.045,storeZ+k*.55,1.06,.72,0,2+k);
++ }
++ anchors.netFishingWorkflow.dryStorage={shelf:[storeX,storeY,storeZ],door:[cargoX,.27,52.98],access:[cargoX,.27,56.8],reachableFace:[storeX-.95,.27,storeZ]};
++
+  fishingWalk([cargoSide*42,.10,34],[cargoX,.16,34],2.75);
+  fishingWalk([cargoX,.16,34],[cargoX,.23,52.92],2.8);
+ 
+@@ -2164,6 +2237,7 @@
+  for(let t of [.13,.62,.73]){let p=PP(t,sx*1.87);fishingCoil(p[0],p[1]+.02,p[2],.32,3);}
+  anchors.landmark='晒网场长栈桥';anchors.boatSide=B?'west':'east';anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,PP(.985)],[[0,.10,37],[0,.16,52],[0,.22,55.55]]);anchors.pierV8={x:px,width:5.4,start:A,end:E,length:pL,landing:qQuay,apron:qApron,routeEnd:PP(.985),minimumZ:Math.min(PP(1,-2.7)[2],PP(1,2.7)[2])};
+  
++ anchors.netFishingWorkflow.paths={boatToReceiver:[D.entry,PP(.985),qQuay,qApron,[sx*42,.10,34],[recvX,.10,34],workFront],receiverToWet:[workFront,[recvX,.10,34],[wetArea[0],.10,34],wetApproach],wetToDry:[wetApproach,[wetArea[0],.16,40.1],[dryArea[0],.16,40.1],dryApproach],dryToRepair:[dryApproach,[dryArea[0],.16,40.1],[0,.10,37],[0,.16,52],[mendArea[0],.16,52],[mendArea[0],.16,mendArea[1]+2.05]],foldToStorage:[[foldArea[0],.16,foldArea[1]+2.05],[foldArea[0],.22,55.55],[0,.22,55.55],[0,.10,37],[0,.10,34],[cargoSide*42,.10,34],[cargoX,.16,34],[cargoX,.23,52.92],[cargoX,.27,56.8],[storeX-.95,.27,storeZ]]};
+  for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
+  for(let Q of boatAccess){const detour=!B&&Q.t>1?[pos(endT-.42/pL,landingOff-.34,low),pos(Q.boardT,5.20-.34,low)]:[];anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,D.entry,D.top,D.head,D.bottom,D.bottomExit,D.landing,...detour,Q.boardFrom,Q.boardStep,Q.boardEnd,Q.step,Q.drySole]);}
+ 

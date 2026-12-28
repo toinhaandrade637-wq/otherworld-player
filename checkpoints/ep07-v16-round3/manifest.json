@@ -1,0 +1,44 @@
+{
+  "baseCheckpoint": "723fba878e95a120ef7054352569aeeac7436004",
+  "baseRawSHA256": "b947c2e54d5071228ea45dbf02cfc3a2efa675c4ee0049669651de6a5354da1b",
+  "stationCandidateOnly": true,
+  "files": [
+    {
+      "target": "islands.js",
+      "patch": "islands.js.patch",
+      "sha256": "f0db312c7787bcdc214161e159b496206d4d892002834d1aff85fdb742be3dbc",
+      "patchSHA256": "3ad306c285769da5827b1d9db4e367d9655c894eb7e95c69b4e755ccb8521803"
+    },
+    {
+      "target": "cargo-demo.js",
+      "patch": "cargo-demo.js.patch",
+      "sha256": "794dc6e80681f067ca9c4ef1bfba4ad2171a3258e1f54d5aea00d856d4137739",
+      "patchSHA256": "da7176978bd402d57e6aa5d776995759f3bce0dc482ea931705ef732d28b40af"
+    },
+    {
+      "target": "main.js",
+      "patch": "main.js.patch",
+      "sha256": "2760111a275b0621e2d4bfe3b960ad9adc0643f6337920519095beae8c6ff4fe",
+      "patchSHA256": "37b9f14b26a130045a08010a447ed3a7b67034bcbd4ac5c165296aa262612404"
+    },
+    {
+      "target": "walk.js",
+      "patch": "walk.js.patch",
+      "sha256": "54fdefecfc58c04738d0fb991efd998fef850f831cbdaf3f1c552d85596afe5f",
+      "patchSHA256": "182905be8a3bcc6f95dcaec5efa99dea7813cd655f07614dbed11bb6731d9748"
+    },
+    {
+      "target": "stage2_blocking.js",
+      "patch": "stage2_blocking.js.patch",
+      "sha256": "b12bad90584f80fbb69d2b91b07a1ad1682525e59d5afa6f891370f3279745c3",
+      "patchSHA256": "9aadaa723f636617594f8e0ffd8519fda8c5f51cfd0010218123bca22231178b"
+    },
+    {
+      "target": "mechanisms.js",
+      "patch": "mechanisms.js.patch",
+      "sha256": "e7c533fd0acaacf8f8dda65609cc07d9aa2da95d6f1c5dfb6e758bbcd26ab6e9",
+      "patchSHA256": "d3ad899dd87305b3ac20883d6bed2344a42dafdcc2bb40ce30ef2e55f0b3cace"
+    }
+  ],
+  "note": "Independent combined candidate from V16 second visual source: bore, camera/ramp, portal root/main and workstation patches. Actual second source b947... 12 GPU frames zero errors; first source 60cb... 18 GPU frames zero errors, not this third source. Camera2 separately b1b75... GPU QA in progress; portal main/software/mobile QA next, full station candidate not actually rendered. Still no formal full-roster, S6 eye or real folding. No main publication."
+}

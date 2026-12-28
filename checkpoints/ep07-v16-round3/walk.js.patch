@@ -1,0 +1,22 @@
+--- a/walk.js
++++ b/walk.js
+@@ -103,16 +103,17 @@
+ 
+  const pids=['aye','zhou','cheng','ji','chen','lin'],pairs=[['chen','aye'],['zhou','cheng'],['aye','zhou'],['lin','chen'],['cheng','ji'],['ji','lin']];
+  const resolve=(who,win)=> (win==='mirror'?'mirror:':'orig:')+who;
++ const actorEye=id=>{const e=api.actorProfile?.(id)?.eye;return Number.isFinite(e)&&e>1.2&&e<1.8?e:nav.eye;};
+  const senderLayer=w=>api.game.senderWindowLayer?.(w,get().station,get().visit)??(w==='mirror'?'lower':'upper');
+  const circuit=w=>senderLayer(w)==='lower'?'Mirror':'Original';
+  function ensureStation(){let s=get(),n=+s.station,station=st[n-1];if(!station?.m){api.loadStation?.(n);station=st[n-1];}if(!station?.m)return false;if(!stationBindings.has(n)){bindStation(nav,station);stationBindings.add(n);}let token=n+'|'+s.visit;if(token===scenarioToken)return true;
+   if(controller.active)controller.exit();scenarioToken=token;chosen=null;roles={};nav.actors.clear();let [sender,receiver]=pairs[n-1],correct=s.correctRoute==='up'?'upper':'lower';
+   for(const w of ['original','mirror']){let sideLayer=senderLayer(w),room=shipObj.anchors?.[sideLayer==='upper'?'candidateUpper':'candidateLower']?.[pids.indexOf(sender)];if(!room)throw Error('missing candidate room');
+-   let id=resolve(sender,w),a=nav.actor(id,'ship',sideLayer,vec(...room),{original:w==='original',keyId:(w==='mirror'?'MK':'K')+n});a.yaw=Math.PI/2;roles[w]=id;}
++   let id=resolve(sender,w),a=nav.actor(id,'ship',sideLayer,vec(...room),{original:w==='original',keyId:(w==='mirror'?'MK':'K')+n,eye:actorEye(id)});a.yaw=Math.PI/2;roles[w]=id;}
+   roles.sender=roles[side];
+   // Two distinct receivers shared across the two actual grips; each person can
+   // hold only one anchor at once. Changing control does not clone or move them.
+-  for(let layer of ['upper','lower']){let who=resolve(receiver,layer===correct?'original':'mirror'),y=layer==='upper'?1.25:-2.45,x=circuit(side)==='Mirror'?.45:-.45;let b=nav.actor(who,'station'+n,layer,vec(x,y,20.6),{original:layer===correct});b.yaw=Math.PI;roles[layer]=who;}
++  for(let layer of ['upper','lower']){let who=resolve(receiver,layer===correct?'original':'mirror'),y=layer==='upper'?1.25:-2.45,x=circuit(side)==='Mirror'?.45:-.45;let b=nav.actor(who,'station'+n,layer,vec(x,y,20.6),{original:layer===correct,eye:actorEye(who)});b.yaw=Math.PI;roles[layer]=who;}
+   nav.refreshGeometry();api.onRoles?.(getRoles().map(({key,label})=>({key,label})));return true;
+  }
+  function getRoles(){if(terminal)return pids.map((key,i)=>({key,label:['阿野','周之之','程希','纪衡','陈默','林序'][i]+(nav.actors.get('orig:'+key)?.exited?' · 已越界':''),id:'orig:'+key}));return [{key:'sender',label:'发件人·船内候验房',id:roles.sender},{key:'upper',label:'上桥候验人',id:roles.upper},{key:'lower',label:'下桥候验人',id:roles.lower}].filter(x=>x.id);}

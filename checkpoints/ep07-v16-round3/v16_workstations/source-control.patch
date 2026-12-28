@@ -1,0 +1,30 @@
+--- a/cargo-demo.js
++++ b/cargo-demo.js
+@@ -71,6 +71,19 @@
+  }
+  const srcRoll=rollerTable(source,deckLowSrc-.03,false);
+  for(let x of [-.71,.71])for(let z of [-.68,.68]){box(source,[x,.11,z],[.14,.22,.14],coat,'source anchored leg');box(source,[x,.025,z],[.26,.05,.23],head,'source foot plate');}
++ // Actual fixed operator station beside the source roller table, outside
++ // skip/cargo envelope and independent of the existing inner staff aisle.
++ const controlX=sx*2.30,controlZ=-.25;
++ box(source,[controlX,.045,controlZ],[.45,.09,.42],coat,'source operator pedestal foot');
++ box(source,[controlX,.51,controlZ],[.18,.92,.20],coat,'source operator pedestal');
++ box(source,[controlX,1.095,controlZ],[.32,.32,.45],coat,'source operator control box');
++ box(source,[controlX+sx*.172,1.095,controlZ],[.025,.27,.39],oxide,'source control face');
++ const controlGo=new T.MeshStandardMaterial({color:0x5c844a,emissive:0x6b9b2d,emissiveIntensity:.02,roughness:.38}),controlStop=new T.MeshStandardMaterial({color:0x9a4535,emissive:0xa23226,emissiveIntensity:.25,roughness:.35});
++ cyl(source,[controlX+sx*.194,1.15,controlZ-.105],.035,.025,controlGo,X,'source actual feed-ready state lamp');
++ cyl(source,[controlX+sx*.194,1.15,controlZ+.105],.035,.025,controlStop,X,'source actual inactive state lamp');
++ cyl(source,[controlX+sx*.20,1.039,controlZ],.061,.05,oxide,X,'source stop control mushroom');
++ rod(source,[controlX,.073,controlZ],[sx*.70,.073,controlZ],.022,head,'source conduit under work zone');
++ rod(source,[sx*.70,.073,controlZ],[sx*.70,.17,controlZ],.022,head,'source conduit to roller frame');
+  const cartTop=deckLowDst-.12,cartRoll=rollerTable(cart,cartTop,true),cartWheels=[];
+  // Real indoor receiving buffer: the same unique pallet passes off the
+  // parked powered cart onto its matching fixed roller bed. No replacement
+@@ -214,6 +227,7 @@
+    payload.position.set(...pp);payload.rotation.set(a.carrier==='cart'?cartState.pitch:0,py,a.carrier==='cart'?(cartState.roll||0):0,'YXZ');
+    const loadSlide=a.phaseIndex===2?3.05*a.progress:(a.phaseIndex>2?3.05:0),unloadSlide=a.phaseIndex===8?3.05*a.progress:(a.phaseIndex>8?3.05:0);
+    for(let q of srcRoll){q.quaternion.setFromUnitVectors(up,X);q.rotateY(loadSlide/rollerR);}
++   controlGo.emissiveIntensity=a.phaseIndex===2?.85:.02;controlStop.emissiveIntensity=a.phaseIndex===2?.02:.40;
+    for(let q of [...deckRoll,...gateRoll]){q.quaternion.setFromUnitVectors(up,X);q.rotateY((loadSlide-unloadSlide)/rollerR);}
+    const receiveSlide=a.phaseIndex===12?receiverSlide*a.progress:(a.phaseIndex>12?receiverSlide:0);
+    for(let q of cartRoll){q.quaternion.setFromUnitVectors(up,X);q.rotateY((receiveSlide-unloadSlide)/rollerR);}

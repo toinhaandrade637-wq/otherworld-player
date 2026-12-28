@@ -1,0 +1,284 @@
+--- a/islands.js
++++ b/islands.js
+@@ -1882,7 +1882,59 @@
+  for(let i=0;i<24;i++){let t=i*Math.PI/12;pipe([x+r*.71*Math.cos(t),y+.06,z+r*.71*Math.sin(t)],[x+r*Math.cos(t),y+H,z+r*Math.sin(t)],.011,rim);}
+  for(let i=0;i<8;i++){let f=i/7,rr=r*(.72+.28*f),ring=cache.__v6BasketRing||(cache.__v6BasketRing=new T.TorusGeometry(1,.046,5,32));inst(ring,i%3===0?dark:rim,x,y+.06+(H-.06)*f,z,rr,rr,rr,new T.Quaternion().setFromEuler(new T.Euler(Math.PI*.5,0,0)));}
+ }
+-function fishingSkiff(x,z,heading,datum,moorX,moorZ){
++// V16 tangible gear handling: folded net made of open crossed strands,
++// weighted lower rope and floats. Local orientation follows real support.
++function gearBundle(x,y,z,w,d,angle=0,phase=0){
++ const N=phase<2?M('v16WetNetTwine',0x495a55,null,.71,0):M('v16NetTwine',0x647066,null,.91,0),L=M('v16NetLead',0x69614f,null,.92,0),F=M('v16NetFloat',0x99774d,null,.85,0);
++ const C=Math.cos(angle),S=Math.sin(angle),P=(u,v,h)=>[x+u*C-v*S,y+h,z+u*S+v*C];
++ // Three genuine folded net layers resting on the given carrying surface.
++ const U=8,V=5;
++ for(let k=0;k<3;k++)for(let j=0;j<V;j++)for(let i=0;i<U;i++){
++  let a=-w/2+w*i/U,b=-d/2+d*j/V,du=w/U,dv=d/V;
++  let H=(u,v)=>.009+k*.028+.016*Math.sin((u/w+.5)*Math.PI)*Math.sin((v/d+.5)*Math.PI)+.005*Math.sin(i*3+j*5+k+phase);
++  let A=P(a,b,H(a,b)),B=P(a+du,b+dv,H(a+du,b+dv)),D=P(a,b+dv,H(a,b+dv)),E=P(a+du,b,H(a+du,b));
++  pipe(A,B,.007,N);pipe(D,E,.007,N);
++ }
++ for(let side of [-1,1]){
++  let last=null;for(let i=0;i<=U;i++){let u=-w/2+w*i/U,q=P(u,side*d*.48,.09+.018*Math.sin(i*.8+phase));if(last)pipe(last,q,.018,L);last=q;
++   if(side===1&&i%2===0){const E=P(u,side*d*.48,.09+.018*Math.sin(i*.8+phase));inst(cache.__v16CorkFloat||(cache.__v16CorkFloat=new T.SphereGeometry(1,12,8)),F,E[0],E[1],E[2],.045,.032,.032,new T.Quaternion().setFromEuler(new T.Euler(0,-angle,0)));}
++  }
++ }
++}
++// Stable hand sorting/drain table, sized for one fisher; open slatted
++// worktop drains into the existing waterfront decking, not a fake solid bin.
++function netDrainBench(x,z,Y){
++ const wood=fishingTimber('beam',1),metal=M('v16Galv',0x637475,null,.68,.48),W=2.5,D=.96,top=Y+.82;
++ for(let a of [-1,1])for(let b of [-1,1]){
++  box(x+a*1.12,Y+.38,z+b*.37,.100,.76,.100,metal);box(x+a*1.12,Y+.025,z+b*.37,.19,.050,.19,metal);
++ }
++ for(let a of [-1,1])box(x,Y+.66,z+a*.37,W-.15,.13,.11,wood);
++ for(let a of [-1,1])box(x+a*1.12,Y+.66,z,.12,.13,.85,wood);
++ for(let i=0;i<15;i++)box(x-W/2+.083+i*W/15,top-.041,z,.13,.082,D,wood);
++ // Raised side lips keep weighted gear on the slats, leaving open front.
++ for(let a of [-1,1])box(x+a*(W/2-.045),top+.065,z,.09,.13,D,wood);
++ box(x,top+.065,z+D/2-.045,W,.13,.09,wood);
++ // Real cylindrical feed roller at the incoming edge with two bearing blocks.
++ for(let a of [-1,1])box(x+a*1.12,top+.085,z-D/2+.06,.15,.17,.16,metal);
++ pipe([x-1.12,top+.085,z-D/2+.06],[x+1.12,top+.085,z-D/2+.06],.060,metal);
++ gearBundle(x-.54,top,z+.06,.87,.60,0,0);gearBundle(x+.52,top,z+.12,.76,.59,0,2);
++ return {top,dimensions:[W,D],position:[x,Y,z]};
++}
++function netRepairTools(x,z,Y){
++ const metal=M('v16Galv',0x637475,null,.68,.48),wood=fishingTimber('beam',1),line=M('v16NetTwine',0x647066,null,.91,0);
++ // Twine spool rotates on its real axis in an upright holder; no fake keypad.
++ for(let a of [-1,1]){box(x+a*.21,Y+.12,z,.055,.24,.20,wood);box(x+a*.21,Y+.014,z,.12,.028,.25,wood);}
++ pipe([x-.21,Y+.17,z],[x+.21,Y+.17,z],.016,metal);
++ pipe([x-.145,Y+.17,z],[x+.145,Y+.17,z],.085,line);
++ for(let a of [-1,1])pipe([x+a*.145,Y+.17,z],[x+a*.16,Y+.17,z],.10,wood);
++ // Actual tapered netting shuttle with central open slot (two sides, joined
++ // ends); 200mm in real hand scale, flat on the repair table.
++ const X=x+.42,Z=z+.12,h=Y+.005;
++ for(let a of [-1,1])beam([X-.075,h,Z+a*.023],[X+.075,h,Z+a*.023],.012,wood,.010);
++ for(let a of [-1,1])for(let b of [-1,1])beam([X+a*.075,h,Z+b*.023],[X+a*.108,h,Z],.012,wood,.010);
++ pipe([X-.07,h+.016,Z],[X+.04,h+.016,Z],.009,line);
++}
++function fishingSkiff(x,z,heading,datum,moorX,moorZ,hasGear=false){
+  // Open clinker workboat with a continuous hull shell and gunwale, not a solid dinghy-shaped block.
+  const boatMat=fishingTimber('beam',2),inside=fishingTimber('board',2),L=2.75;
+  function P(a,y,b){return new T.Vector3(x+a*Math.cos(heading)-b*Math.sin(heading),datum+y,z+a*Math.sin(heading)+b*Math.cos(heading));}
+@@ -1892,6 +1944,7 @@
+  for(let side of [-1,1]){for(let i=0;i<rows.length-1;i++){let [a,w,k]=rows[i],[b,W,K]=rows[i+1],p=P(a,.43+k,side*w),q=P(b,.43+K,side*W);beam(p.toArray(),q.toArray(),.075,inside,.075);}}
+  for(let xx of [-1.3,1.2]){let p=P(xx,.25,0);box(p.x,p.y,p.z,.24,.075,1.30,inside,-heading);}
+  {let p=P(.20,.085,0);box(p.x,p.y,p.z,1.66,.11,1.02,inside,-heading);}
++ if(hasGear){const p=P(-.38,.14,-.04);gearBundle(p.x,p.y,p.z,.44,.73,heading,1);}
+  // Real mooring catenary from side gunwale to working bollard, no hovering line.
+  let p=P(-1.7,.50,Math.sign(x-moorX)*.59),q=new T.Vector3(moorX,.29,moorZ),pts=[];for(let j=0;j<=12;j++){let u=j/12,r=p.clone().lerp(q,u);r.y-=.22*Math.sin(Math.PI*u);pts.push(r);}
+  mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,.018,6,false),M('v6mooring',0x807b67,null,.95,0),'station3 skiff tied to pier');
+@@ -2098,7 +2151,7 @@
+  const boatAccess=[];
+  for(let t of [.910,1.025]){
+   let c=pos(t,6.90,seaY+.14),boardT=t+.65/pL,moor=pos(t-.033,5.15,low);
+-  fishingSkiff(c[0],c[2],heading,seaY,moor[0],moor[2]);
++  fishingSkiff(c[0],c[2],heading,seaY,moor[0],moor[2],t<1);
+   deck(boardT-.42/pL,boardT+.42/pL,5.30,5.95,low+.13,.10);
+   deck(boardT-.42/pL,boardT+.42/pL,5.92,6.86,low+.26,.12);
+   deck(boardT-.42/pL,boardT+.42/pL,6.80,7.09,low+.08,.10);
+@@ -2118,6 +2171,16 @@
+  // Real clear worker approach at the north side of both repair stations,
+  // from the same central quay through the inter-row passage.
+  anchors.netWorkAreas=staging.map(([x,z,w,h],i)=>({position:[x,.16,z],state:['wet-unfold','air-dry','repair','stored'][i%4],neutral:true}));
++ // Actual marine work chain from the existing pair of skiffs. Small batches
++ // are lifted by hand via the original marine stair: no additional crane,
++ // false transfer mechanism, extra boats or plot-scoring objects.
++ const recvX=sx*35.8,recvZ=37.43,recv=netDrainBench(recvX,recvZ,.10);
++ const workSide=B?4:0,wetArea=staging[workSide],dryArea=staging[workSide+1],mendArea=staging[workSide+2],foldArea=staging[workSide+3];
++ // Functional tools only on the actual repair worktops.
++ for(let i of [2,6]){const X=staging[i][0],Z=staging[i][1];netRepairTools(X+.4,Z+1.13,.16+.985);}
++ const workFront=[recvX,.10,35.4],wetApproach=[wetArea[0],.16,wetArea[1]-2.15],dryApproach=[dryArea[0],.16,dryArea[1]-2.15];
++ anchors.netFishingWorkflow={neutralWorkOnly:true,manualBatchCarry:true,existingBoatLandings:boatAccess.map(q=>q.drySole),receiver:recv,receiverApproach:workFront,wetRack:wetApproach,dryRack:dryApproach,repair:[mendArea[0],.16,mendArea[1]+2.05],foldRack:[foldArea[0],.16,foldArea[1]+2.05]};
++
+ 
+  // A clustered inhabited working village, following the stone shelf
+  // behind drying racks. Terraced foundations have legible edge, front
+@@ -2142,6 +2205,16 @@
+  // Physically connected cargo aisle to opposite-side fishing workshop.
+  // Mirrors the side according to actual island layout, not a camera-only marker.
+  const cargoSide=B?-1:1,cargoX=cargoSide*50;
++ // Real dry gear storage inside the existing service shed; raised shelves
++ // protect folded nets from wet flooring, with centre bay/cargo door clear.
++ const storeX=cargoX+2.7,storeZ=56.9,storeY=.23+.04,storeW=1.5,storeD=2.4,sm=fishingTimber('beam',0);
++ for(let a of [-1,1])for(let b of [-1,1])box(storeX+a*.65,storeY+.85,storeZ+b*1.05,.095,1.70,.095,sm);
++ for(let level of [.36,1.12]){
++  box(storeX,storeY+level,storeZ,storeW,.09,storeD,sm);
++  for(let k of [-1,1])gearBundle(storeX,storeY+level+.045,storeZ+k*.55,1.06,.72,0,2+k);
++ }
++ anchors.netFishingWorkflow.dryStorage={shelf:[storeX,storeY,storeZ],door:[cargoX,.27,52.98],access:[cargoX,.27,56.8],reachableFace:[storeX-.95,.27,storeZ]};
++
+  fishingWalk([cargoSide*42,.10,34],[cargoX,.16,34],2.75);
+  fishingWalk([cargoX,.16,34],[cargoX,.23,52.92],2.8);
+ 
+@@ -2164,6 +2237,7 @@
+  for(let t of [.13,.62,.73]){let p=PP(t,sx*1.87);fishingCoil(p[0],p[1]+.02,p[2],.32,3);}
+  anchors.landmark='晒网场长栈桥';anchors.boatSide=B?'west':'east';anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,PP(.985)],[[0,.10,37],[0,.16,52],[0,.22,55.55]]);anchors.pierV8={x:px,width:5.4,start:A,end:E,length:pL,landing:qQuay,apron:qApron,routeEnd:PP(.985),minimumZ:Math.min(PP(1,-2.7)[2],PP(1,2.7)[2])};
+  
++ anchors.netFishingWorkflow.paths={boatToReceiver:[D.entry,PP(.985),qQuay,qApron,[sx*42,.10,34],[recvX,.10,34],workFront],receiverToWet:[workFront,[recvX,.10,34],[wetArea[0],.10,34],wetApproach],wetToDry:[wetApproach,[wetArea[0],.16,40.1],[dryArea[0],.16,40.1],dryApproach],dryToRepair:[dryApproach,[dryArea[0],.16,40.1],[0,.10,37],[0,.16,52],[mendArea[0],.16,52],[mendArea[0],.16,mendArea[1]+2.05]],foldToStorage:[[foldArea[0],.16,foldArea[1]+2.05],[foldArea[0],.22,55.55],[0,.22,55.55],[0,.10,37],[0,.10,34],[cargoSide*42,.10,34],[cargoX,.16,34],[cargoX,.23,52.92],[cargoX,.27,56.8],[storeX-.95,.27,storeZ]]};
+  for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
+  for(let Q of boatAccess){const detour=!B&&Q.t>1?[pos(endT-.42/pL,landingOff-.34,low),pos(Q.boardT,5.20-.34,low)]:[];anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,D.entry,D.top,D.head,D.bottom,D.bottomExit,D.landing,...detour,Q.boardFrom,Q.boardStep,Q.boardEnd,Q.step,Q.drySole]);}
+ 
+@@ -2208,6 +2282,9 @@
+  // Close machine geometry uses actual smooth machined sections rather
+  // than the legacy shared 10-segment architectural pipe.
+  const machineCylinder=cache.__factoryMachined48||(cache.__factoryMachined48=new T.CylinderGeometry(1,1,1,48)),machineBolt=cache.__factoryHex||(cache.__factoryHex=new T.CylinderGeometry(1,1,1,6));
++ // Actual hollow concentric bearing sleeves: the shaft has a physical
++ // bore, not an overlapping solid cylinder. Profiles retain old envelopes.
++ function bearingRing(r,bore){const key='__factoryBearing_'+r+'_'+bore;if(!cache[key]){let a=bore/r,e=Math.min(.018,(1-a)*.22),P=[[a,-.5],[1-e,-.5],[1,-.5+e],[1,.5-e],[1-e,.5],[a,.5],[a,-.5]].map(q=>new T.Vector2(...q));cache[key]=new T.LatheGeometry(P,48);}return cache[key];}
+  function machineAxle(A,B,r,mat,G=machineCylinder){let a=new T.Vector3(...A),b=new T.Vector3(...B),d=b.clone().sub(a),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()),c=a.clone().add(b).multiplyScalar(.5);inst(G,mat,c.x,c.y,c.z,r,d.length(),r,q);}
+  // Load is carried by two shaft-aligned bearing towers with bolted plinths;
+  // pedestal top meets true bearing axis, no floating hub or side beam.
+@@ -2215,8 +2292,8 @@
+   retaining(wx,Z,3.8,2.1,.32);box(wx,1.02,Z,3.6,1.4,2.05,concrete);box(wx,2.05,Z,2.75,.60,1.8,baseSteel);
+   box(wx,5.92,Z,1.55,7.14,1.44,baseSteel);
+   for(let side of [-1,1]){beam([wx+side*1.17,2.31,Z],[wx+side*.66,9.14,Z],.23,railSteel,.41);box(wx+side*1.26,2.48,Z,.24,.20,1.40,cast);}
+-  machineAxle([wx,cy0,Z-.65],[wx,cy0,Z+.65],1.12,cast);
+-  machineAxle([wx,cy0,Z-.70],[wx,cy0,Z+.70],.84,railSteel);
++  machineAxle([wx,cy0,Z-.65],[wx,cy0,Z+.65],1.12,cast,bearingRing(1.12,.58));
++  machineAxle([wx,cy0,Z-.70],[wx,cy0,Z+.70],.84,railSteel,bearingRing(.84,.58));
+   // Real end covers with fasteners sunk into the actual cast housing end
+   // face. A longitudinal split flange seats the upper/lower bearing shells.
+   for(let a of [-1,1])for(let j=0;j<12;j++){let q=(j+.5)*Math.PI/6,X=wx+.977*Math.cos(q),Y=cy0+.977*Math.sin(q);
+@@ -2260,6 +2337,43 @@
+  for(let side of [-1,1]){beam([wx+side*8.4,2.1,wz+5.8],[wx+side*8.4,7.72,wz+5.8],.30,baseSteel);beam([wx+side*9.6,3.0,wz+5.8],[wx+side*6.8,7.76,wz+5.8],.20,railSteel);}
+  // Safety guard along the rear drive side; front wheel remains unobscured.
+  for(let side of [-1,1])rail(wx+side*4.0,wz+2.4,wx+side*8.9,wz+2.4,.32,m.iron);
++ // V16 public separation from the live shaft. Front has a fixed low
++ // machine perimeter fence, open look-through upper wheel (no glass wall).
++ // It is not a scoring barrier; maintenance remains via the rear gallery.
++ const safe=portFinish('coat',0x9e8543,'S4 aged safety ochre'),guardZ=47.02,guardY=.32,guardLeft=wx-8.55,guardRight=wx+8.55;
++ function liveGuard(A,B){
++  const dx=B[0]-A[0],dz=B[2]-A[2],L=Math.hypot(dx,dz),n=Math.ceil(L/1.65);
++  for(let j=0;j<=n;j++){const x=mix(A[0],B[0],j/n),z=mix(A[2],B[2],j/n);
++   box(x,guardY+.59,z,.095,1.18,.095,baseSteel);
++   box(x,guardY+.025,z,.22,.05,.22,safe);
++  }
++  for(let Y of [.17,.55,1.13])beam([A[0],guardY+Y,A[2]],[B[0],guardY+Y,B[2]],Y===.17?.14:.07,Y===.17?baseSteel:safe,.065);
++  // Thin closely spaced vertical bars prevent stepping through the handrail.
++  const nn=Math.ceil(L/.20);
++  for(let j=1;j<nn;j++){const x=mix(A[0],B[0],j/nn),z=mix(A[2],B[2],j/nn);box(x,guardY+.62,z,.025,.90,.025,baseSteel);}
++ }
++ liveGuard([guardLeft,guardY,guardZ],[guardRight,guardY,guardZ]);
++ for(const X of [guardLeft,guardRight])liveGuard([X,guardY,guardZ],[X,guardY,50.9]);
++ // Operator pedestal faces the public approach, outside machine envelope;
++ // its lamps are driven by the actual director machine phase, not cosmetic
++ // random animation. Controls are neutral, not EP07 key/game mechanisms.
++ const ctlX=wx-7.0,ctlZ=46.16,ctlY=.32;
++ box(ctlX,ctlY+.04,ctlZ,.52,.08,.43,baseSteel);
++ box(ctlX,ctlY+.55,ctlZ,.24,1.02,.23,colControl());
++ function colControl(){return portFinish('coat',0x617876,'S4 control pedestal');}
++ box(ctlX,ctlY+1.10,ctlZ,.65,.37,.27,colControl());
++ const panelM=M('v16S4Panel',0x374445,null,.58,.12),runM=new T.MeshStandardMaterial({color:0x608743,emissive:0x5e8c29,emissiveIntensity:0,roughness:.38}),stopM=new T.MeshStandardMaterial({color:0x883728,emissive:0xa83222,emissiveIntensity:.22,roughness:.37});
++ box(ctlX,ctlY+1.1,ctlZ-.145,.56,.29,.022,panelM);
++ function lampCtl(x,y,r,mat){const o=new T.Mesh(new T.CylinderGeometry(r,r,.028,16),mat);o.rotation.x=Math.PI*.5;o.position.set(x,y,ctlZ-.169);g.add(o);return o;}
++ lampCtl(ctlX-.15,ctlY+1.15,.048,runM);lampCtl(ctlX+.15,ctlY+1.15,.048,stopM);
++ lampCtl(ctlX+.15,ctlY+1.04,.065,portFinish('coat',0x9a3e30,'S4 visible emergency knob'));
++ // Protective cable conduit actually connects to the adjacent machine base;
++ // it runs below pedestrian deck level rather than across workers' feet.
++ pipe([ctlX,ctlY+.05,ctlZ+.06],[ctlX,ctlY-.17,ctlZ+.06],.022,railSteel);
++ pipe([ctlX,ctlY-.17,ctlZ+.06],[wx,ctlY-.17,wz-2.75],.022,railSteel);
++ pipe([wx,ctlY-.17,wz-2.75],[wx,ctlY+.08,wz-2.75],.022,railSteel);
++ anchors.factoryWorkControl={position:[ctlX,ctlY,ctlZ],approach:[ctlX,.30,45.40],guard:{frontZ:guardZ,x:[guardLeft,guardRight],sideEndZ:50.9},nonScoring:true};
++
+  // V8 integrated powerhouse: the full-size wheel belongs to a real
+  // operating hall. Existing shaft/bearing/maintenance assemblies remain
+  // exactly installed. The front arch is a true empty, deep opening.
+@@ -2416,7 +2530,7 @@
+  // rear shaft passes above the 8m worker platform, through its service bay,
+  // and drives the transverse roller line via a guarded step-up transmission.
+  // Do not connect this landscape plant to the separate rule gear at z19.4.
+- pipe([wx,cy0,53.0],[wx,cy0,65.80],.24,railSteel);
++ machineAxle([wx,cy0,53.0],[wx,cy0,65.80],.24,railSteel);
+  for(let sg of [-1,1]){
+   // Longitudinal hanger girder is anchored to existing 16.15m drive
+   // frame at z54.35 and to the rear wall above its 13.64m opening.
+@@ -2425,7 +2539,7 @@
+   box(X,14.05,62.57,.54,.45,.38,cast);
+  }
+  for(let Z of [56.85,60.25,63.05]){
+-  pipe([wx,cy0,Z-.23],[wx,cy0,Z+.23],.39,cast);
++  machineAxle([wx,cy0,Z-.23],[wx,cy0,Z+.23],.39,cast,bearingRing(.39,.25));
+   // Suspended split bearings hang from actual crossbeam/roof framing;
+   // leave full 8m gallery head clearance, no added feet in pedestrian lane.
+   box(wx,11.22,Z,.79,.28,.68,baseSteel);
+@@ -2520,6 +2634,7 @@
+    const xx=mix(liftX,50.0,b*b*(3-2*b));
+    const rollerAngle=(liftX-xx)/.082,shaftAngle=rollerAngle/ratio;
+    drivePose(shaftAngle);driveRoller.rotation.z=rollerAngle;
++   runM.emissiveIntensity=p>0&&p<1?.85:.015;stopM.emissiveIntensity=p>0&&p<1?.015:.45;
+    liftPlatform.position.set(liftX,liftY,liftZ);load.position.set(xx,liftY+.002,liftZ);
+    for(let cable of cables){cable.position.y=(14.50+liftY)/2;cable.scale.y=Math.max(.06,14.50-liftY);}
+    return {p,lift:[liftX,liftY,liftZ],load:[xx,liftY+.002,liftZ],phase:p<.62?'lift':p<.68?'transfer-stop':'conveyor'};
+@@ -3185,6 +3300,46 @@
+  const cargoGlass=M('v6CargoClearGlass',0x93a7a5,null,.24,.04);
+  cargoGlass.name='V6 cargo hall translucent clerestory';cargoGlass.transparent=true;cargoGlass.opacity=.43;cargoGlass.depthWrite=false;
+  const hallFloor=portFinish('warehouse',0x999a94,'S6 dry floated industrial warehouse concrete');
++ // Dedicated warehouse envelope finishes: no dark random rust map in the
++ // interior, no shared coastal rock or stone-wall texture. Formwork/seams
++ // follow actual local metres and runoff falls vertically from the exterior.
++ function cargoWallSurface(sheet){
++  const mat=new T.MeshStandardMaterial({name:sheet?'S6 formed sheet cladding restrained runoff':'S6 interior cast concrete formwork',color:sheet?0x939f9d:0xa5a7a1,roughness:sheet?.74:.88,metalness:sheet?.035:0});
++  mat.userData={ep07PBR:'warehouseEnvelopeV16',ep07Texture:'warehouseEnvelopeV16',physicalTile:true};
++  mat.onBeforeCompile=sh=>{
++   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCW,vCWN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 cwp=vec4(position,1.);vec3 cwn=normal;\n#ifdef USE_INSTANCING\n cwp=instanceMatrix*cwp;cwn=mat3(instanceMatrix)*cwn;\n#endif\nvCW=cwp.xyz;vCWN=normalize(cwn);');
++   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++ varying vec3 vCW,vCWN;
++ float cwH(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++ float cwN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cwH(i),cwH(i+vec2(1,0)),f.x),mix(cwH(i+vec2(0,1)),cwH(i+vec2(1,1)),f.x),f.y);}
++ `).replace('#include <map_fragment>',`
++ vec2 u=abs(vCWN.z)>abs(vCWN.x)?vCW.xy:vCW.zy;
++ float px=max(length(dFdx(u)),length(dFdy(u)));
++ float micro=1.-smoothstep(.012,.09,px),mid=1.-smoothstep(.12,.58,px);
++ float grain=mix(.5,cwN(u*34.+8.),micro);
++ float wallTone=.96+.055*(cwN(u*.37+21.)-.5)+.070*(grain-.5);
++ float damp=(1.-smoothstep(.22,.78,vCW.y))*.12;
++ `+(sheet?`
++ float panel=floor(u.x/.66),U=fract(u.x/.66),S=cwH(vec2(panel,9.3));
++ float panelTone=.94+.12*(S-.5);
++ float track=(1.-smoothstep(.02,.09,abs(U-(.17+.66*S))))*smoothstep(.30,.76,cwN(vec2(panel*.74,u.y*.29)))*mid;
++ float seam=(1.-smoothstep(.006,.026,abs(U-.5)))*mid;
++ diffuseColor.rgb*=wallTone*panelTone*(1.-.11*track-.045*seam-damp);
++ `:`
++ // Low-contrast 1.20m cast lift lines and tiny regular tie holes;
++ // no all-over square stains or fabricated erosion.
++ float seam=(1.-smoothstep(.004,.012,abs(fract((u.y-.24)/1.20+.5)-.5)*1.20))*mid;
++ vec2 tie=vec2(fract(u.x/1.20)-.5,fract((u.y-.31)/1.20)-.5)*1.20;
++ float bolt=(1.-smoothstep(.010,.023,length(tie)))*micro;
++ float pores=smoothstep(.79,.96,grain)*micro;
++ diffuseColor.rgb*=wallTone*(1.-.08*seam-.15*bolt-.035*pores-damp);
++ `));
++  };
++  mat.customProgramCacheKey=()=>sheet?'EP07WarehouseSheetV16':'EP07WarehouseConcreteV16';
++  return mat;
++ }
++ const hallSheet=cargoWallSurface(true),hallConcrete=cargoWallSurface(false);
++
+  function cargoHall(x,z,ww,dd,H,y){
+   // Exact same slab and top levels (.24/.26 m), only correct the physically
+   // present floor material. Legacy #778785 was picked up by PhotoRock on
+@@ -3194,19 +3349,19 @@
+   const wy=y+H*.85,wh=.76,vw=ww*.067,winXs=Array.from({length:7},(_,i)=>x-ww*.37+i*ww*.12);
+   // Lower wall retains every original door aperture. Separate clerestory band carries
+   // seven true holes above the doorway lintels, even when their X ranges overlap.
+-  openWall(x-ww/2,x+ww/2,y,wy-wh/2,front,.19,wallCladding,doors.map(c=>[c-doorW/2,c+doorW/2,y+.04,y+doorH]));
++  openWall(x-ww/2,x+ww/2,y,wy-wh/2,front,.19,hallSheet,doors.map(c=>[c-doorW/2,c+doorW/2,y+.04,y+doorH]));
+   let panels=[[x-ww/2,doors[0]-doorW/2],[doors[0]+doorW/2,doors[1]-doorW/2],[doors[1]+doorW/2,x+ww/2]];
+   for(let [a,b] of panels)if(b-a>.18){box((a+b)/2,y+.28,front-.102,b-a,.56,.09,wallPlinth);for(let X=a+.25;X<b-.18;X+=.66)box(X,(y+.58+wy-wh/2)/2,front-.117,.045,wy-wh/2-y-.58,.048,jamb);}
+   for(let X=x-ww/2+.25;X<x+ww/2-.20;X+=.66){box(X,(y+doorH+.08+wy-wh/2)/2,front-.116,.045,Math.max(.06,wy-wh/2-y-doorH-.08),.048,jamb);}
+   openWall(x-ww/2,x+ww/2,wy-wh/2,wy+wh/2,front,.19,jamb,winXs.map(c=>[c-vw/2,c+vw/2,wy-wh/2,wy+wh/2]));
+   box(x,(wy+wh/2+y+H)/2,front,ww,y+H-wy-wh/2,.19,jamb);
+-  const back=z+dd*.5,backDoor=x-ww*.225;openWall(x-ww*.5,x+ww*.5,y,y+H,back,.18,m.concrete,[[backDoor-1.9,backDoor+1.9,y+.04,y+3.84]]);
++  const back=z+dd*.5,backDoor=x-ww*.225;openWall(x-ww*.5,x+ww*.5,y,y+H,back,.18,hallConcrete,[[backDoor-1.9,backDoor+1.9,y+.04,y+3.84]]);
+   for(let a of [-1,1])box(backDoor+a*1.9,y+1.92,back+.025,.21,3.84,.24,coat);box(backDoor,y+3.84,back+.02,4.0,.24,.26,coat);box(backDoor,y-.01,back+1.03,4.1,.10,2.20,grayQuay);
+   for(let sign of [-1,1]){
+    const X=x+sign*ww*.5,sy=y+H*.74,sh=.82,sw=dd*.58,lo=sy-sh/2,hi=sy+sh/2;
+    // Real side wall below/above and end jambs around the glazed opening.
+-   box(X,(y+lo)/2,z,.20,lo-y,dd,m.concrete);box(X,(hi+y+H)/2,z,.20,y+H-hi,dd,m.concrete);
+-   for(const end of [-1,1])box(X,sy,z+end*(dd+sw)/4,.20,sh,(dd-sw)/2,m.concrete);
++   box(X,(y+lo)/2,z,.20,lo-y,dd,hallConcrete);box(X,(hi+y+H)/2,z,.20,y+H-hi,dd,hallConcrete);
++   for(const end of [-1,1])box(X,sy,z+end*(dd+sw)/4,.20,sh,(dd-sw)/2,hallConcrete);
+    // Glass occupies the centre of the 200-mm wall, with physically inset rail and mullions.
+    box(X,sy,z,.022,sh-.08,sw-.08,cargoGlass);
+    for(const yy of [lo+.025,hi-.025])box(X,yy,z,.065,.05,sw,coat);

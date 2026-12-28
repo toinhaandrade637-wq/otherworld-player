@@ -1,0 +1,54 @@
+--- a/islands.js
++++ b/islands.js
+@@ -2334,6 +2334,43 @@
+  for(let side of [-1,1]){beam([wx+side*8.4,2.1,wz+5.8],[wx+side*8.4,7.72,wz+5.8],.30,baseSteel);beam([wx+side*9.6,3.0,wz+5.8],[wx+side*6.8,7.76,wz+5.8],.20,railSteel);}
+  // Safety guard along the rear drive side; front wheel remains unobscured.
+  for(let side of [-1,1])rail(wx+side*4.0,wz+2.4,wx+side*8.9,wz+2.4,.32,m.iron);
++ // V16 public separation from the live shaft. Front has a fixed low
++ // machine perimeter fence, open look-through upper wheel (no glass wall).
++ // It is not a scoring barrier; maintenance remains via the rear gallery.
++ const safe=portFinish('coat',0x9e8543,'S4 aged safety ochre'),guardZ=47.02,guardY=.32,guardLeft=wx-8.55,guardRight=wx+8.55;
++ function liveGuard(A,B){
++  const dx=B[0]-A[0],dz=B[2]-A[2],L=Math.hypot(dx,dz),n=Math.ceil(L/1.65);
++  for(let j=0;j<=n;j++){const x=mix(A[0],B[0],j/n),z=mix(A[2],B[2],j/n);
++   box(x,guardY+.59,z,.095,1.18,.095,baseSteel);
++   box(x,guardY+.025,z,.22,.05,.22,safe);
++  }
++  for(let Y of [.17,.55,1.13])beam([A[0],guardY+Y,A[2]],[B[0],guardY+Y,B[2]],Y===.17?.14:.07,Y===.17?baseSteel:safe,.065);
++  // Thin closely spaced vertical bars prevent stepping through the handrail.
++  const nn=Math.ceil(L/.20);
++  for(let j=1;j<nn;j++){const x=mix(A[0],B[0],j/nn),z=mix(A[2],B[2],j/nn);box(x,guardY+.62,z,.025,.90,.025,baseSteel);}
++ }
++ liveGuard([guardLeft,guardY,guardZ],[guardRight,guardY,guardZ]);
++ for(const X of [guardLeft,guardRight])liveGuard([X,guardY,guardZ],[X,guardY,50.9]);
++ // Operator pedestal faces the public approach, outside machine envelope;
++ // its lamps are driven by the actual director machine phase, not cosmetic
++ // random animation. Controls are neutral, not EP07 key/game mechanisms.
++ const ctlX=wx-7.0,ctlZ=46.16,ctlY=.32;
++ box(ctlX,ctlY+.04,ctlZ,.52,.08,.43,baseSteel);
++ box(ctlX,ctlY+.55,ctlZ,.24,1.02,.23,colControl());
++ function colControl(){return portFinish('coat',0x617876,'S4 control pedestal');}
++ box(ctlX,ctlY+1.10,ctlZ,.65,.37,.27,colControl());
++ const panelM=M('v16S4Panel',0x374445,null,.58,.12),runM=new T.MeshStandardMaterial({color:0x608743,emissive:0x5e8c29,emissiveIntensity:0,roughness:.38}),stopM=new T.MeshStandardMaterial({color:0x883728,emissive:0xa83222,emissiveIntensity:.22,roughness:.37});
++ box(ctlX,ctlY+1.1,ctlZ-.145,.56,.29,.022,panelM);
++ function lampCtl(x,y,r,mat){const o=new T.Mesh(new T.CylinderGeometry(r,r,.028,16),mat);o.rotation.x=Math.PI*.5;o.position.set(x,y,ctlZ-.169);g.add(o);return o;}
++ lampCtl(ctlX-.15,ctlY+1.15,.048,runM);lampCtl(ctlX+.15,ctlY+1.15,.048,stopM);
++ lampCtl(ctlX+.15,ctlY+1.04,.065,portFinish('coat',0x9a3e30,'S4 visible emergency knob'));
++ // Protective cable conduit actually connects to the adjacent machine base;
++ // it runs below pedestrian deck level rather than across workers' feet.
++ pipe([ctlX,ctlY+.05,ctlZ+.06],[ctlX,ctlY-.17,ctlZ+.06],.022,railSteel);
++ pipe([ctlX,ctlY-.17,ctlZ+.06],[wx,ctlY-.17,wz-2.75],.022,railSteel);
++ pipe([wx,ctlY-.17,wz-2.75],[wx,ctlY+.08,wz-2.75],.022,railSteel);
++ anchors.factoryWorkControl={position:[ctlX,ctlY,ctlZ],approach:[ctlX,.30,45.40],guard:{frontZ:guardZ,x:[guardLeft,guardRight],sideEndZ:50.9},nonScoring:true};
++
+  // V8 integrated powerhouse: the full-size wheel belongs to a real
+  // operating hall. Existing shaft/bearing/maintenance assemblies remain
+  // exactly installed. The front arch is a true empty, deep opening.
+@@ -2594,6 +2631,7 @@
+    const xx=mix(liftX,50.0,b*b*(3-2*b));
+    const rollerAngle=(liftX-xx)/.082,shaftAngle=rollerAngle/ratio;
+    drivePose(shaftAngle);driveRoller.rotation.z=rollerAngle;
++   runM.emissiveIntensity=p>0&&p<1?.85:.015;stopM.emissiveIntensity=p>0&&p<1?.015:.45;
+    liftPlatform.position.set(liftX,liftY,liftZ);load.position.set(xx,liftY+.002,liftZ);
+    for(let cable of cables){cable.position.y=(14.50+liftY)/2;cable.scale.y=Math.max(.06,14.50-liftY);}
+    return {p,lift:[liftX,liftY,liftZ],load:[xx,liftY+.002,liftZ],phase:p<.62?'lift':p<.68?'transfer-stop':'conveyor'};

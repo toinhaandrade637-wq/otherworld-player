@@ -1,0 +1,52 @@
+--- a/cargo-demo.js
++++ b/cargo-demo.js
+@@ -99,13 +99,46 @@
+  // One cargo pallet. Its skids contact roller surfaces at local y=0.
+  for(let x of [-.50,0,.50])box(payload,[x,.025,0],[.13,.05,palletLen],darkwood,'unique pallet skid');
+  for(let z of [-.38,0,.38])box(payload,[0,.080,z],[palletW,.06,.25],wood,'unique pallet deck');
++ // Dedicated cargo-grade unpainted pine; physical board grain follows each
++ // individual piece's longest axis. Do not paste the entire architectural
++ // plank photo onto every little lid plank. No change to cargo envelope.
++ const cratePine=new T.MeshStandardMaterial({name:'S6 packing crate actual individual pine boards',color:0xa28962,roughness:.83});
++ cratePine.userData={ep07PBR:'cratePineV16',ep07Texture:'cratePineV16',physicalTile:true};
++ cratePine.onBeforeCompile=sh=>{
++  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCrateP,vCrateS; varying float vCrateSeed;').replace('#include <begin_vertex>',`#include <begin_vertex>
++  vCrateS=vec3(1.);vCrateSeed=0.;
++  #ifdef USE_INSTANCING
++  vCrateS=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
++  vCrateSeed=fract(dot(instanceMatrix[3].xyz,vec3(7.81,3.59,11.17)));
++  #endif
++  vCrateP=(position+.5)*vCrateS;
++  `);
++  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++  varying vec3 vCrateP,vCrateS;varying float vCrateSeed;
++  float cH(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++  float cN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cH(i),cH(i+vec2(1,0)),f.x),mix(cH(i+vec2(0,1)),cH(i+vec2(1,1)),f.x),f.y);}
++  `).replace('#include <map_fragment>',`
++  vec3 p=vCrateP;vec3 sc=vCrateS;
++  vec2 G=sc.x>sc.z&&sc.x>sc.y?vec2(p.x,p.y+p.z):sc.z>sc.y?vec2(p.z,p.x+p.y):vec2(p.y,p.x+p.z);
++  float pix=max(length(dFdx(G)),length(dFdy(G))),vis=1.-smoothstep(.004,.028,pix);
++  float seed=vCrateSeed*17.3;
++  float warp=.004*(cN(vec2(G.x*2.6,G.y*5.)+seed)-.5);
++  float layer=cN(vec2(G.x*2.1,(G.y+warp)*93.)+seed);
++  float fibers=mix(.5,cN(vec2(G.x*11.,G.y*270.)+seed),vis);
++  float tone=.95+.11*(vCrateSeed-.5)+.17*(layer-.5)*vis+.12*(fibers-.5);
++  diffuseColor.rgb*=tone;
++  `);
++ };
++ cratePine.customProgramCacheKey=()=> 'S6CratePineV16';
+  // Individual nailed board faces and a continuous structural core,
+  // with exact old overall crate width/depth; grain and seams are physical.
+- box(payload,[0,.11+.52*.5,0],[1.252,.52,.872],wood,'unique crate inner timber shell');
+- for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(payload,[0,yy,z],[1.28,.105,.014],wood,'crate individual horizontal plank face');for(let x of [-.633,.633])box(payload,[x,yy,0],[.014,.105,.872],wood,'crate matched end plank');}
+- for(let i=0;i<6;i++)box(payload,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],wood,'crate individual plank lid');
++ box(payload,[0,.11+.52*.5,0],[1.252,.52,.872],cratePine,'unique crate inner timber shell');
++ for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(payload,[0,yy,z],[1.28,.105,.014],cratePine,'crate individual horizontal plank face');for(let x of [-.633,.633])box(payload,[x,yy,0],[.014,.105,.872],cratePine,'crate matched end plank');}
++ for(let i=0;i<6;i++)box(payload,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],cratePine,'crate individual plank lid');
+  for(let x of [-.61,.61])for(let z of [-.42,.42])box(payload,[x,.38,z],[.055,.54,.055],darkwood,'crate corner brace');
+  for(let x of [-.40,.40]){box(payload,[x,.663,0],[.055,.028,.91],head,'payload top strap');for(let z of [-.46,.46])box(payload,[x,.38,z],[.055,.54,.025],head,'payload vertical strap');}
++ // Flush dark steel nail heads on actual plank faces, 6mm radius.
++ for(let h=0;h<5;h++)for(let x of [-.53,.53])for(let z of [-.448,.448])cyl(payload,[x,.11+(h+.5)*.108,z],.006,.003,head,Z,'crate flush nail head');
+  // All crate boards/straps are rigidly attached to the same payload.
+  // Preserve real separated faces without one draw per board, no copying
+  // payload entities and no changing the mechanical transform.

@@ -1,0 +1,80 @@
+--- a/cargo-demo.js
++++ b/cargo-demo.js
+@@ -71,6 +71,19 @@
+  }
+  const srcRoll=rollerTable(source,deckLowSrc-.03,false);
+  for(let x of [-.71,.71])for(let z of [-.68,.68]){box(source,[x,.11,z],[.14,.22,.14],coat,'source anchored leg');box(source,[x,.025,z],[.26,.05,.23],head,'source foot plate');}
++ // Actual fixed operator station beside the source roller table, outside
++ // skip/cargo envelope and independent of the existing inner staff aisle.
++ const controlX=sx*2.30,controlZ=-.25;
++ box(source,[controlX,.045,controlZ],[.45,.09,.42],coat,'source operator pedestal foot');
++ box(source,[controlX,.51,controlZ],[.18,.92,.20],coat,'source operator pedestal');
++ box(source,[controlX,1.095,controlZ],[.32,.32,.45],coat,'source operator control box');
++ box(source,[controlX+sx*.172,1.095,controlZ],[.025,.27,.39],oxide,'source control face');
++ const controlGo=new T.MeshStandardMaterial({color:0x5c844a,emissive:0x6b9b2d,emissiveIntensity:.02,roughness:.38}),controlStop=new T.MeshStandardMaterial({color:0x9a4535,emissive:0xa23226,emissiveIntensity:.25,roughness:.35});
++ cyl(source,[controlX+sx*.194,1.15,controlZ-.105],.035,.025,controlGo,X,'source actual feed-ready state lamp');
++ cyl(source,[controlX+sx*.194,1.15,controlZ+.105],.035,.025,controlStop,X,'source actual inactive state lamp');
++ cyl(source,[controlX+sx*.20,1.039,controlZ],.061,.05,oxide,X,'source stop control mushroom');
++ rod(source,[controlX,.073,controlZ],[sx*.70,.073,controlZ],.022,head,'source conduit under work zone');
++ rod(source,[sx*.70,.073,controlZ],[sx*.70,.17,controlZ],.022,head,'source conduit to roller frame');
+  const cartTop=deckLowDst-.12,cartRoll=rollerTable(cart,cartTop,true),cartWheels=[];
+  // Real indoor receiving buffer: the same unique pallet passes off the
+  // parked powered cart onto its matching fixed roller bed. No replacement
+@@ -99,13 +112,46 @@
+  // One cargo pallet. Its skids contact roller surfaces at local y=0.
+  for(let x of [-.50,0,.50])box(payload,[x,.025,0],[.13,.05,palletLen],darkwood,'unique pallet skid');
+  for(let z of [-.38,0,.38])box(payload,[0,.080,z],[palletW,.06,.25],wood,'unique pallet deck');
++ // Dedicated cargo-grade unpainted pine; physical board grain follows each
++ // individual piece's longest axis. Do not paste the entire architectural
++ // plank photo onto every little lid plank. No change to cargo envelope.
++ const cratePine=new T.MeshStandardMaterial({name:'S6 packing crate actual individual pine boards',color:0xa28962,roughness:.83});
++ cratePine.userData={ep07PBR:'cratePineV16',ep07Texture:'cratePineV16',physicalTile:true};
++ cratePine.onBeforeCompile=sh=>{
++  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCrateP,vCrateS; varying float vCrateSeed;').replace('#include <begin_vertex>',`#include <begin_vertex>
++  vCrateS=vec3(1.);vCrateSeed=0.;
++  #ifdef USE_INSTANCING
++  vCrateS=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
++  vCrateSeed=fract(dot(instanceMatrix[3].xyz,vec3(7.81,3.59,11.17)));
++  #endif
++  vCrateP=(position+.5)*vCrateS;
++  `);
++  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++  varying vec3 vCrateP,vCrateS;varying float vCrateSeed;
++  float cH(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++  float cN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cH(i),cH(i+vec2(1,0)),f.x),mix(cH(i+vec2(0,1)),cH(i+vec2(1,1)),f.x),f.y);}
++  `).replace('#include <map_fragment>',`
++  vec3 p=vCrateP;vec3 sc=vCrateS;
++  vec2 G=sc.x>sc.z&&sc.x>sc.y?vec2(p.x,p.y+p.z):sc.z>sc.y?vec2(p.z,p.x+p.y):vec2(p.y,p.x+p.z);
++  float pix=max(length(dFdx(G)),length(dFdy(G))),vis=1.-smoothstep(.004,.028,pix);
++  float seed=vCrateSeed*17.3;
++  float warp=.004*(cN(vec2(G.x*2.6,G.y*5.)+seed)-.5);
++  float layer=cN(vec2(G.x*2.1,(G.y+warp)*93.)+seed);
++  float fibers=mix(.5,cN(vec2(G.x*11.,G.y*270.)+seed),vis);
++  float tone=.95+.11*(vCrateSeed-.5)+.17*(layer-.5)*vis+.12*(fibers-.5);
++  diffuseColor.rgb*=tone;
++  `);
++ };
++ cratePine.customProgramCacheKey=()=> 'S6CratePineV16';
+  // Individual nailed board faces and a continuous structural core,
+  // with exact old overall crate width/depth; grain and seams are physical.
+- box(payload,[0,.11+.52*.5,0],[1.252,.52,.872],wood,'unique crate inner timber shell');
+- for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(payload,[0,yy,z],[1.28,.105,.014],wood,'crate individual horizontal plank face');for(let x of [-.633,.633])box(payload,[x,yy,0],[.014,.105,.872],wood,'crate matched end plank');}
+- for(let i=0;i<6;i++)box(payload,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],wood,'crate individual plank lid');
++ box(payload,[0,.11+.52*.5,0],[1.252,.52,.872],cratePine,'unique crate inner timber shell');
++ for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(payload,[0,yy,z],[1.28,.105,.014],cratePine,'crate individual horizontal plank face');for(let x of [-.633,.633])box(payload,[x,yy,0],[.014,.105,.872],cratePine,'crate matched end plank');}
++ for(let i=0;i<6;i++)box(payload,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],cratePine,'crate individual plank lid');
+  for(let x of [-.61,.61])for(let z of [-.42,.42])box(payload,[x,.38,z],[.055,.54,.055],darkwood,'crate corner brace');
+  for(let x of [-.40,.40]){box(payload,[x,.663,0],[.055,.028,.91],head,'payload top strap');for(let z of [-.46,.46])box(payload,[x,.38,z],[.055,.54,.025],head,'payload vertical strap');}
++ // Flush dark steel nail heads on actual plank faces, 6mm radius.
++ for(let h=0;h<5;h++)for(let x of [-.53,.53])for(let z of [-.448,.448])cyl(payload,[x,.11+(h+.5)*.108,z],.006,.003,head,Z,'crate flush nail head');
+  // All crate boards/straps are rigidly attached to the same payload.
+  // Preserve real separated faces without one draw per board, no copying
+  // payload entities and no changing the mechanical transform.
+@@ -181,6 +227,7 @@
+    payload.position.set(...pp);payload.rotation.set(a.carrier==='cart'?cartState.pitch:0,py,a.carrier==='cart'?(cartState.roll||0):0,'YXZ');
+    const loadSlide=a.phaseIndex===2?3.05*a.progress:(a.phaseIndex>2?3.05:0),unloadSlide=a.phaseIndex===8?3.05*a.progress:(a.phaseIndex>8?3.05:0);
+    for(let q of srcRoll){q.quaternion.setFromUnitVectors(up,X);q.rotateY(loadSlide/rollerR);}
++   controlGo.emissiveIntensity=a.phaseIndex===2?.85:.02;controlStop.emissiveIntensity=a.phaseIndex===2?.02:.40;
+    for(let q of [...deckRoll,...gateRoll]){q.quaternion.setFromUnitVectors(up,X);q.rotateY((loadSlide-unloadSlide)/rollerR);}
+    const receiveSlide=a.phaseIndex===12?receiverSlide*a.progress:(a.phaseIndex>12?receiverSlide:0);
+    for(let q of cartRoll){q.quaternion.setFromUnitVectors(up,X);q.rotateY((receiveSlide-unloadSlide)/rollerR);}

@@ -1,0 +1,67 @@
+--- a/mechanisms.js
++++ b/mechanisms.js
+@@ -87,6 +87,32 @@
+  const observerX=-side*.52,observerZ=-1.38;
+  box(support,observerX,.078,observerZ,.70,.156,.72,mat.wood);
+  for(let i=0;i<4;i++)box(support,observerX,.159,observerZ-.27+i*.18,.69,.006,.028,mat.pale);
++ // Real shallow inspection access ramp. Preserve original 156mm pad and
++ // every optical datum; this replaces the previously unwalkable raised
++ // shoulder step with a 1:8.9 rise, on the existing bridge structure.
++ const padToe=.16;box(support,observerX,.078,observerZ-.36-padToe*.5,.70,.156,padToe,mat.wood);
++ box(support,observerX,.159,observerZ-.44,.69,.006,.028,mat.pale);
++ const rampLength=1.32,rampNear=observerZ+.36,rampFar=rampNear+rampLength,
++  rampLo=.008,rampHi=.156,x0=observerX-.35,x1=observerX+.35;
++ const P=[x0,0,rampNear,x1,0,rampNear,x1,0,rampFar,x0,0,rampFar,
++          x0,rampHi,rampNear,x1,rampHi,rampNear,x1,rampLo,rampFar,x0,rampLo,rampFar],
++  idx=[0,1,2,0,2,3,4,6,5,4,7,6,0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0];
++ const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(P,3));rg.setIndex(idx);rg.computeVertexNormals();rg.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1],2));
++ const ramp=mesh(support,rg,mat.wood);ramp.name='A22.05_real_access_ramp_'+face;
++ // Low transverse anti-slip strips are actual contacts over the sloped top.
++ for(let i=1;i<9;i++){let u=i/9,zz=rampNear+rampLength*u,yy=rampHi+(rampLo-rampHi)*u;point(support,[x0+.025,yy+.003,zz],[x1-.025,yy+.003,zz],.003,mat.pale);}
++ const localRamp={x0,x1,z0:observerZ-.36-padToe,z1:rampFar,near:rampNear,far:rampFar,hi:rampHi,lo:rampLo};
++ function actualWalkSurfaces(station,active){
++   parent.updateWorldMatrix(true,false);station.updateWorldMatrix(true,false);
++   const at=(x,y,z)=>station.worldToLocal(parent.localToWorld(new T.Vector3(x,y,z))),
++    make=(name,a,b,h)=>{let p=at(x0,h,a),q=at(x1,h,b);return {id:'mirror_access_'+face+'_'+name,face,active,xMin:Math.min(p.x,q.x),xMax:Math.max(p.x,q.x),zMin:Math.min(p.z,q.z),zMax:Math.max(p.z,q.z),y:(p.y+q.y)*.5};};
++   // Approximate the exact planar slope by small surface cells for the
++   // existing metre-space NavWorld. Height error <=3.1mm (24 cells).
++   const pad=make('pad',observerZ-.36-padToe,rampNear,rampHi),cells=[pad];
++   for(let i=0;i<24;i++){let a=i/24,b=(i+1)/24;cells.push(make('ramp_'+i,rampNear+rampLength*a,rampNear+rampLength*b,rampHi+(rampLo-rampHi)*(a+b)*.5));}
++   return {cells,footprint:{xMin:pad.xMin,xMax:pad.xMax,zMin:Math.min(pad.zMin,cells.at(-1).zMin),zMax:Math.max(pad.zMax,cells.at(-1).zMax)}};
++ }
++
+ 
+  for(let j of [-1,1]){
+    let Z=z+j*.18;box(support,mountX,(top-.06)*.5,Z,.084,top+.06,.077,mat.iron);
+@@ -159,7 +185,7 @@
+   let a=cast(E,hit),b=cast(hit,Q),isSubject=o=>{while(o){if(o===subject)return true;o=o.parent;}return false;};
+   return{ok:!a&&(!b||subject&&isSubject(b.object)),point:hit.toArray(),local:l.toArray(),first:a?.object?.name||a?.object?.parent?.name||null,firstHit:a?.point?.toArray()||null,second:b?.object?.name||b?.object?.parent?.name||null,secondHit:b?.point?.toArray()||null};
+  }
+- return{face,group:g,support,panel,bottom,top,width,optical,observerFoot:[observerX,.162,observerZ],observerWorld(){return parent.localToWorld(new T.Vector3(observerX,.162,observerZ));},setEnabled(v){const on=!!v;if(enabled&&!on)release();enabled=on;},dispose:release,stats(){return {...stats,allocated:!!rt,enabled,visible:visibleNow};},source:'actual finite reflection'};
++ return{face,group:g,support,panel,bottom,top,width,optical,ramp,localRamp,actualWalkSurfaces,observerFoot:[observerX,.162,observerZ],observerWorld(){return parent.localToWorld(new T.Vector3(observerX,.162,observerZ));},setEnabled(v){const on=!!v;if(enabled&&!on)release();enabled=on;},dispose:release,stats(){return {...stats,allocated:!!rt,enabled,visible:visibleNow};},source:'actual finite reflection'};
+ }
+ window.buildMechanisms=function(ctx,stationId){
+ const T=window.THREE||globalThis.THREE, id=+stationId, G=new T.Group(); G.name="EP07_Mechanisms_"+id;
+@@ -1290,10 +1316,20 @@
+  G.updateMatrixWorld(true);
+ }
+ update({station:id,docked:true},0);
+-function getWalkSurfaces(){const list=[];for(const [name,bridge,face] of [["upper",top,"A"],["lower",bot,"B"]]){const y=bridge.y,sgn=face==="A"?1:-1;
++function getWalkSurfaces(){const list=[];const obs=new Map();
++ // Stable provider ordering/count. When the real text-mode ramp exists,
++ // append it BEFORE the original bridge and carve out the footprint below
++ // it, so a foot cannot silently walk through the solid wedge.
++ if(stage2Physical){for(let r of stage2Physical.mirrors){const enabled=r.group.visible&&walkProgress>.995,q=r.actualWalkSurfaces(G,enabled);list.push(...q.cells);obs.set(r.face,{enabled,...q.footprint});}}
++ for(const [name,bridge,face] of [["upper",top,"A"],["lower",bot,"B"]]){const y=bridge.y,sgn=face==="A"?1:-1;
+  list.push({id:name+"Bank",face,active:true,xMin:-1.0,xMax:1.0,zMin:20,zMax:23.60,y});
+- for(let i=0;i<3;i++){let z=20+bridge.pieces[i].position.z;list.push({id:name+"Segment"+i,face,active:walkProgress>.995,xMin:-1.0,xMax:1.0,zMin:z-D/2,zMax:z+D/2,y:y+sgn*(bridge.pieces[i].position.y-i*.009)});}
++ for(let i=0;i<3;i++){let z=20+bridge.pieces[i].position.z,y0=y+sgn*(bridge.pieces[i].position.y-i*.009),o=i===2?obs.get(face):null,z0=z-D/2,z1=z+D/2;
++ list.push({id:name+"Segment"+i,face,active:walkProgress>.995&&!o?.enabled,xMin:-1.0,xMax:1.0,zMin:z0,zMax:z1,y:y0});
++ if(o){let zl=Math.max(z0,Math.min(z1,o.zMin)),zh=Math.max(z0,Math.min(z1,o.zMax)),parts=[[-1,o.xMin,z0,z1],[o.xMax,1,z0,z1],[o.xMin,o.xMax,z0,zl],[o.xMin,o.xMax,zh,z1]];
++ for(let j=0;j<parts.length;j++){let [x0,x1,a,b]=parts[j];list.push({id:name+"Segment2_access_remaining_"+j,face,active:o.enabled&&x1-x0>.001&&b-a>.001,xMin:x0,xMax:x1,zMin:a,zMax:b,y:y0});}}
++ }
+  }if(mirrorEgress)list.push(...mirrorEgress.surfaces());return list;}
++
+ return {group:G,update,anchors,upper:top,lower:bot,shipHardware:ship,specials,getWalkSurfaces,mirrorEgress,stationSign,paperReturn,stage2Evidence,stage2Physical,routePhysicalMarkers,stage3Evidence,passenger,shipInterface:{dockCouplingInput,dockCouplingEnd:anchors.centralSlot,outputMouths,soleCarrierOwnedByShip:true}};
+ };
+ })();
