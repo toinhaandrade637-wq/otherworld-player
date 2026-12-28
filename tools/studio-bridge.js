@@ -65,12 +65,12 @@ function ep07Adapter(where,outerFrame){
   const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
   const active=camKey==='dock'&&mode==='lower'?'dock-lower':camKey;
   const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null;
-  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=station===1&&(id==='dock'||mode==='upper'),thumb=thumbFor(id,allow);
-    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V5 一号站已验证实景机位'}:{})};});
+  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=id==='dock'||(station===1&&mode==='upper'),thumb=id==='dock'?(meta?.stationDocks?.[station+':upper']||thumbFor(id,station===1)):thumbFor(id,allow);
+    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V6 已验证实景机位'}:{})};});
   // A real compound preset: native lower gravity button then native dock camera.
   // It is not a fabricated data-cam or duplicated island model.
   if(d.querySelector('[data-mode="lower"]')&&cameraButton('dock')){
-    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkActive()||isDisabled(cameraButton('dock')),thumb:thumbFor('dock-lower',station===1),thumbDisabled:station!==1};
+    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkActive()||isDisabled(cameraButton('dock')),thumb:meta?.stationDocks?.[station+':lower']||thumbFor('dock-lower',station===1),thumbDisabled:!meta?.stationDocks?.[station+':lower']&&station!==1};
     rows.splice(Math.max(0,rows.findIndex(c=>c.id==='dock'))+1,0,lower);
   }
   return rows;

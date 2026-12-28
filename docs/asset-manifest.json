@@ -2125,5 +2125,1008 @@
       "kind": "direct",
       "path": "episodes/ep07/v5/README.md"
     }
+  },
+  {
+    "path": "episodes/ep07/v6/index.html",
+    "bytes": 21868077,
+    "sha256": "3b4dc7641baf590c96cb68d279c5500cb9b2ce9607a6d0c6c42678bb85204ca0",
+    "origin": "V6 真实整合源文件",
+    "role": "reproducible single-file source; webpage uses modular entry",
+    "storage": {
+      "kind": "source-composed",
+      "shell": "episodes/ep07/v6/src/shell.html",
+      "scripts": [
+        "episodes/ep07/v6/src/three.min.js",
+        "episodes/ep07/v6/src/materials.js",
+        "episodes/ep07/v6/src/photo_pbr.js",
+        "episodes/ep07/v6/src/photo_rock.js",
+        "episodes/ep07/v6/src/sky_hdr.js",
+        "episodes/ep07/v6/src/scan_rocks.js",
+        "episodes/ep07/v6/src/photo_planks.js",
+        "episodes/ep07/v6/src/islands.js",
+        "episodes/ep07/v6/src/ship.js",
+        "episodes/ep07/v6/src/hero.js",
+        "episodes/ep07/v6/src/return.js",
+        "episodes/ep07/v6/src/mechanisms.js",
+        "episodes/ep07/v6/src/darkbox.js",
+        "episodes/ep07/v6/src/state.js",
+        "episodes/ep07/v6/src/water.js",
+        "episodes/ep07/v6/src/walk.js",
+        "episodes/ep07/v6/src/contact.js",
+        "episodes/ep07/v6/src/characters.js",
+        "episodes/ep07/v6/src/mirror_tour.js",
+        "episodes/ep07/v6/src/main.js"
+      ],
+      "entrypoint": "episodes/ep07/v6/index.html",
+      "wrapper_sha256": "c456b3470463cd2613f4c944b4e92a2ba8ad757d0868b07fd4d6ed62228bda00"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/characters.js",
+    "bytes": 97113,
+    "sha256": "33a3433d73cb81ff54ed15c27b1def93b387b68f08b670446f37f3b99ac61467",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/characters.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/mirror_tour.js",
+    "bytes": 5796,
+    "sha256": "e62d681c7d9155ca3f389505abedbfa27a48f303ef0ff1c764b70148e1453ef3",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/mirror_tour.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/three.min.js",
+    "bytes": 669884,
+    "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/three.min.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/sky_coastal.js",
+    "bytes": 3489252,
+    "sha256": "fd7938cf1b1195006cc90e09d2ff26347aca3d4b5b94b9522c14827c180bebaa",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/sky_coastal.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/sky_hdr.js",
+    "bytes": 1569968,
+    "sha256": "5d6b0a53bdbb1cb965cb1df1161b81216e5ddc07c181c188107751cb83575040",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/sky_hdr.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/scan_rocks.js",
+    "bytes": 6792013,
+    "sha256": "4118148dc70e1a0ed4b6ca983bf05bdff2a1a7496ff2ddd3ef5892bba23ece8f",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/scan_rocks.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/walk_terminal_test.js",
+    "bytes": 2909,
+    "sha256": "e913820c866e8b1896beea42bbe4153f63e6527199644995c4d8349ee100287e",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/walk_terminal_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/walk.js",
+    "bytes": 27941,
+    "sha256": "60d225a07cc855a6e24c201dfd01b9d54876054fba7582c497843b2dee872a5c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/walk.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/walk_all_stations_test.js",
+    "bytes": 12948,
+    "sha256": "dafec1885ee6fe48fd37a7e53118ad2997bdda2c7c460a026b2ab555e191f51c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/walk_all_stations_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/walk_project_test.js",
+    "bytes": 2632,
+    "sha256": "d4c21d8a0a55539b7cf663eec5c1a242738a0cd597b4cebb87cefacd4998293a",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/walk_project_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/photo_planks.js",
+    "bytes": 3083667,
+    "sha256": "e98f56d2af59c8c9cd0e8d429684177218f0d242e0546ac114de6a8507a2cb63",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/photo_planks.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/water.js",
+    "bytes": 24406,
+    "sha256": "7a2f68e66278e3fb6d5ac1496387a59102103b8bcf0adbc7bb379abacfb8f5d3",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/water.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/characters_test.js",
+    "bytes": 5054,
+    "sha256": "f133404f3a40da8040c545a4cc90dc711b0ba05da5c083bdb50a66054dce0c0c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/characters_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/full_routes_v6.js",
+    "bytes": 6883,
+    "sha256": "ae939e274551115a6ec8e9ea7e03af9f355587bcf49fae08a9f93b3dde5c6d68",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/full_routes_v6.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/return.js",
+    "bytes": 21459,
+    "sha256": "b258a1a4a06321e427c77a4dc9752e0cfdf0d39272ddedc3ac9c38be6c874a73",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/return.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/mechanisms.js",
+    "bytes": 29077,
+    "sha256": "243a5c41fe8b4fe64fdcbd551230d8a294318c789ed8525a9c6a2efa664dfff3",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/mechanisms.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/strict_state_test.js",
+    "bytes": 4563,
+    "sha256": "fb7192240b6156ae6af08514c0936cca26b2a1bf6da22ebd04b40bb09d15bdec",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/strict_state_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/state.js",
+    "bytes": 27698,
+    "sha256": "c1dc4103730744d21e83c897354b2b809f9a210d34e19efed41a83541cc50e5c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/state.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/hero.js",
+    "bytes": 41066,
+    "sha256": "ee2e67aa54c23748679454091d21e271a329cdbcc158d62475ca246d1889cb0c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/hero.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/materials.js",
+    "bytes": 15575,
+    "sha256": "e7cb5b60135524b36080ad47e2455651d3bb5e672002fbb7fa6bd42ce88b9c0c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/materials.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/verify_island3.js",
+    "bytes": 1627,
+    "sha256": "da7f8ed547c12c532019bb616020c74353c60fa8793bd76a5b20258f1b392b0e",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/verify_island3.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/mechanism_candidate_test.js",
+    "bytes": 2648,
+    "sha256": "dd30c17c1f330685211f0a64d97cd348b0f0bb09c4db6018172cc742e0519567",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/mechanism_candidate_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/walk_test.js",
+    "bytes": 4972,
+    "sha256": "6a5dc60745d97945606350fa1d3707ed353254290a63157c5ace7e37efa7ed9f",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/walk_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/verify_islands_v6.js",
+    "bytes": 1646,
+    "sha256": "a0faf99e02bdecb6579de69c825733e196465d6557ee6139b2b7a5696ecb868a",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/verify_islands_v6.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/contact.js",
+    "bytes": 7004,
+    "sha256": "0075a9e35197af57daffc8bd0bbef5491d73fc70c5fea6eb9fa1c806dbf3dbdc",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/contact.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/verify_island2.js",
+    "bytes": 3763,
+    "sha256": "d9ad2281519afa7865e4fbbf258d2fcd90768ab7c64de79ea044a1ff9baf3d68",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/verify_island2.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/photo_rock.js",
+    "bytes": 4071371,
+    "sha256": "55bb14d0cefeba84991bc58a83de7d12be5aa4bc0cadab519cd24e3795ff7c88",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/photo_rock.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/furniture_reach_v6.js",
+    "bytes": 1888,
+    "sha256": "b8c0cfd002c28d6f96369f563b0b7db13423482604a38e5425d88e9cb1e56088",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/furniture_reach_v6.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/pack.py",
+    "bytes": 575,
+    "sha256": "274a48c35554871b247757ad65133826ecd13fb084556dee1083060d713c0857",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/pack.py"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/islands.js",
+    "bytes": 126333,
+    "sha256": "dda4cce220f3b2d86f1fdbe3d73324615acd5c55bf48ff9cd286217ded22f55d",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/islands.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/hero_candidate_test.js",
+    "bytes": 3029,
+    "sha256": "aeb5052500bca7b32570266f6e127b9b0da4cea4776c10e8f548c8500319c76b",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/hero_candidate_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/photo_pbr.js",
+    "bytes": 3484820,
+    "sha256": "2cad07af7f7519f78a773864974173d38be84fca9532620ccc109e1689ba26c7",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/photo_pbr.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/darkbox.js",
+    "bytes": 21261,
+    "sha256": "168d7b774231a88b79955f94ddf91705c711c2dbf9a1633dc06bb8e12c8819da",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/darkbox.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/shell.html",
+    "bytes": 20693,
+    "sha256": "e7b5cfff83fd1ec360f9a278e3b4b18b1a3dd163f01d283ba7a80134221aa3b6",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/shell.html"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/main.js",
+    "bytes": 53116,
+    "sha256": "c3efaa1c8cf97a816ab8cec81ac95aa8660021fc5f288153407402d42a491f69",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/main.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/src/ship.js",
+    "bytes": 1677792,
+    "sha256": "d662a806e4c03ceeeac935bbd20474033b6abb39b1dc380ff5805e158e267fb9",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/src/ship.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/dock.webp",
+    "bytes": 26190,
+    "sha256": "2bab87e26b4fcab46aea9bdf859dd2769800c091272541dd9f272b997bd72aa5",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/dock.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/dock-thumb.webp",
+    "bytes": 4182,
+    "sha256": "98db8fc98376b1042191c49a3c68300a0b8c5a4e0e31d59309cead1374fe952f",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/dock-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/corridor.webp",
+    "bytes": 39074,
+    "sha256": "809f1d37b6756c9e166ee11bc9de160744c7cb2829673764680ef33814767392",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/corridor.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/corridor-thumb.webp",
+    "bytes": 7408,
+    "sha256": "9ad48c6cef3307bec2ac526b604bed3ab982144e5f45e154040c044f0eb396af",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/corridor-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cabin.webp",
+    "bytes": 35130,
+    "sha256": "f82945d5785868782f1b4461f68fa79a86acd59016476fd8ffd979434dd3f17d",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cabin.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cabin-thumb.webp",
+    "bytes": 6992,
+    "sha256": "67054e9aa710d206251e85c2196946c75920b85110ad1e24c99c6950b262b196",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cabin-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/keys.webp",
+    "bytes": 49628,
+    "sha256": "9f1aa98d72ac5b903e899885f2cc74c5bc8f124d6bebe9462722f0637771a9f9",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/keys.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/keys-thumb.webp",
+    "bytes": 7624,
+    "sha256": "15b8cb92d948987377941ba855da2cd640d42272cac52c01d6dc17ae63c4f3b2",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/keys-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/hero.webp",
+    "bytes": 16998,
+    "sha256": "77f525bd645d9d129a1734eb324643e0b9b5291229bb9b9cbb4abc6ee077f34f",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/hero.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/hero-thumb.webp",
+    "bytes": 2984,
+    "sha256": "fbcc1f4a34e942eeef397c3c1ce8d08c337be10855b5d95e2584252c2a69490d",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/hero-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/shore.webp",
+    "bytes": 34914,
+    "sha256": "7a465099a784ac3309cb23025a96d457bde78e410207b9b2f7e8fe31ef4ba63a",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/shore.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/shore-thumb.webp",
+    "bytes": 5470,
+    "sha256": "147f05325b5ae6f543496e84e6d7a44e584752b65a13a07043b234ef68a3a190",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/shore-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/darkbox.webp",
+    "bytes": 33272,
+    "sha256": "0c0a8ffe628403ff312afaa7ce54187467c9ca20c1505294e88146cfe2cf9d1e",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/darkbox.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/darkbox-thumb.webp",
+    "bytes": 6352,
+    "sha256": "5107c6f566d23a5e3922d85dc7521534326796f88410030cd874b778cb3bd480",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/darkbox-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island1_upper.webp",
+    "bytes": 24792,
+    "sha256": "25a630958abd6dfd78509710790a82fadfe3ed97ca642a1d9aa2f0e18923f16a",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island1_upper.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island1_lower.webp",
+    "bytes": 25692,
+    "sha256": "2de0e46027154d33f841867e3d808d0380bd1e0fbc8f8bbec4cfd276a053e297",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island1_lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island2_upper.webp",
+    "bytes": 21260,
+    "sha256": "098b7872251d74695c52b489dd37365a744048c784a4d0cc2b614f003523347f",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island2_upper.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island2_lower.webp",
+    "bytes": 23552,
+    "sha256": "cb7039e08db31df38bcfa601f593dff4180384fd3896fa2520b7d87527af962e",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island2_lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island3_upper.webp",
+    "bytes": 24388,
+    "sha256": "4e993c8efed8d48a592c97a16bd7e4e8bb6ad88ea8fac94cb57defaa8aceda6a",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island3_upper.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island3_lower.webp",
+    "bytes": 26842,
+    "sha256": "e0066eb23bdbbe86235863548ad35aa2dc193db18b02bbadd71bd1fdbe5ebd81",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island3_lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island4_upper.webp",
+    "bytes": 35088,
+    "sha256": "919dd13c9b0682064b967cb67885b221c44211e33d4130e48171d8ca93577ab7",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island4_upper.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island4_lower.webp",
+    "bytes": 35852,
+    "sha256": "8e874fba1c8c4a33dcb130c504210924346599d56630eb8e0b586d9fd87f67fe",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island4_lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island5_upper.webp",
+    "bytes": 24730,
+    "sha256": "e1796b579ab7e90eb7ca273b1f16bccf5a40eb4002e5b26a7aca87034bee8965",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island5_upper.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island5_lower.webp",
+    "bytes": 25476,
+    "sha256": "cec8764cffcf8562e646a23e671f456c5d1c06bd269e20f54e47860585606d08",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island5_lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island6_upper.webp",
+    "bytes": 29950,
+    "sha256": "0439b3dc1a40a0f525964f501f3e2adabf9b7ef771025846e340a55c72292036",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island6_upper.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island6_lower.webp",
+    "bytes": 29708,
+    "sha256": "9b7e006b7b16a65401667ff66bd4b144ee95dbe99198f6e62bbfd1ffc86efe62",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island6_lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/work1.webp",
+    "bytes": 45780,
+    "sha256": "7463fa85ed305700516b6f8aace542f052d3e29ee50f59c6b76c5f19f9dcd187",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/work1.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/work2.webp",
+    "bytes": 32604,
+    "sha256": "6577baf687ee53b6d2a4f5dd0eee06f300af1bb75a0612c042c8392130a35e1e",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/work2.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/work3.webp",
+    "bytes": 55902,
+    "sha256": "92f40ea800b36f8223e07d0af77941ec68aeb2cc2c174368c0539d4cc2d10792",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/work3.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/work4.webp",
+    "bytes": 50896,
+    "sha256": "d8019ac02bff305b0010b42c2b020b4dd4679f99f55e72e355b0547e4cdf3342",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/work4.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/work5.webp",
+    "bytes": 48850,
+    "sha256": "bc8a1b5d9f13da3dd83ff59edbe1402a01515bd5cbb50bf4e71b4d5f6a23eb4b",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/work5.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/work6.webp",
+    "bytes": 62374,
+    "sha256": "423a8cc19776758853b615e36d852dc32851e40a66b69393861db48bc7830fcb",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/work6.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cargo6.webp",
+    "bytes": 43152,
+    "sha256": "c76ac2dbbccae551b462f7cebb1d76ee2a8fcb8604090928e12e368f460019c2",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cargo6.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cross_approach.webp",
+    "bytes": 23184,
+    "sha256": "39b21b0b23f419f3c77994df07ccaca6b1056e0a1f2009d240e22be9bf8dd779",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cross_approach.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cross_above.webp",
+    "bytes": 35234,
+    "sha256": "9362b689759704744ffc6391907ca0f5abb89c229bcad029fb171c39d2904708",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cross_above.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cross_below.webp",
+    "bytes": 31822,
+    "sha256": "fc72e86996ce70972c57fecb89695771ec0d1b79c036d72112da7cab26061b02",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cross_below.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/cross_end.webp",
+    "bytes": 27344,
+    "sha256": "0213ef56f1db59769f73929c00f72d468943262edb153502aed4de5a3c2952dd",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/cross_end.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island1_upper-thumb.webp",
+    "bytes": 4180,
+    "sha256": "674e28206c8ccae32ee68ed992e6a3557b6e649461084ee2344fb9071f3f9b55",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island1_upper-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island1_lower-thumb.webp",
+    "bytes": 4174,
+    "sha256": "da7334b5e61e68fbdf1bdf9fcfc2f8c10dc05ec262faa6599ef0510b9153d5c7",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island1_lower-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island2_upper-thumb.webp",
+    "bytes": 3848,
+    "sha256": "e5068b3df385395a913cc0e569b8f4910d35ec7f93d6eed1bafb456aea34c100",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island2_upper-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island2_lower-thumb.webp",
+    "bytes": 4110,
+    "sha256": "3fd06125a47887fa56b6d00f164148995da0f3d5a79b035b3bc7f81601303f12",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island2_lower-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island3_upper-thumb.webp",
+    "bytes": 3670,
+    "sha256": "9c901df5efa16b67e8302297cfa7a83bdef41692ad1c1f55f849c1df5f26a078",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island3_upper-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island3_lower-thumb.webp",
+    "bytes": 4092,
+    "sha256": "8a16cafc1dfd000dc914afcced0e28cf5f6c795b3fcc8fac50d8d432554c3431",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island3_lower-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island4_upper-thumb.webp",
+    "bytes": 5190,
+    "sha256": "6980f57025286dec4b8a16f3963c2d74011367c7f70455f6c33adf44a098784c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island4_upper-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island4_lower-thumb.webp",
+    "bytes": 5346,
+    "sha256": "a8b25ba43840bd4be62b444e7c723c50f8018df825a11269a7da24649946aae5",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island4_lower-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island5_upper-thumb.webp",
+    "bytes": 4466,
+    "sha256": "6062c3d728d63b9a4ab638e8723981152466ef92c5a343a6968ee6c40060b928",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island5_upper-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island5_lower-thumb.webp",
+    "bytes": 4504,
+    "sha256": "56749472a8a901a07a69ee6589ce7fc2c2fce7bda01aac691432c3d7fedd81c7",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island5_lower-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island6_upper-thumb.webp",
+    "bytes": 5174,
+    "sha256": "7872f32c3f4c84dc090a8e28216dbd6c0fe563a1049ee0b01e6231043a201a0b",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island6_upper-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/island6_lower-thumb.webp",
+    "bytes": 5108,
+    "sha256": "94e1dd774c7f12ec15f4c3659637065f57ccbf2242181be7e78b694284f6ebc2",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/island6_lower-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/summary.json",
+    "bytes": 4841,
+    "sha256": "8fc35dca04c0456cb7d2be58e323709ca2b2e467f6c8641403251e5c883d51aa",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/summary.json"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/evidence/root-screenshot.png",
+    "bytes": 435941,
+    "sha256": "f340f0ea6c6ae3a5895c7754ef754b06b20d28145a94560731cf9e5afeab2521",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/evidence/root-screenshot.png"
+    }
+  },
+  {
+    "path": "episodes/ep07/v6/README.md",
+    "bytes": 1867,
+    "sha256": "c17690f5ba5c7a898fcd1020cb74aa07483fad4e7dd8e1a2d0d65d8a4b9dda4c",
+    "origin": "EP07 V6 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v6/README.md"
+    }
   }
 ]

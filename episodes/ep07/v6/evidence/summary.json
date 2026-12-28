@@ -1,0 +1,230 @@
+{
+  "firstIntegrated": "18 real V6 upper/lower/close views; all actual scene rendered. Final small corrective patches: storage, bird duplicates, stone intersections, camera and tour state sync. Current screenshots for corrected cabin/keys/work2/root/dive rendered after patches.",
+  "shots": {
+    "dock": {
+      "pose": [
+        -38.99999999999997,
+        11.25,
+        366
+      ],
+      "stats": {
+        "calls": 1592,
+        "triangles": 2132008
+      }
+    },
+    "cabin": {
+      "pose": [
+        -11.779999999999974,
+        2.76,
+        414.69
+      ],
+      "stats": {
+        "calls": 1071,
+        "triangles": 644840
+      }
+    },
+    "corridor": {
+      "pose": [
+        -12.449999999999974,
+        2.84,
+        412.25
+      ],
+      "stats": {
+        "calls": 1026,
+        "triangles": 942141
+      }
+    },
+    "keys": {
+      "pose": [
+        -17.049999999999976,
+        2.92,
+        412.2
+      ],
+      "stats": {
+        "calls": 474,
+        "triangles": 1562068
+      }
+    },
+    "hero": {
+      "pose": [
+        -48.99999999999998,
+        5.25,
+        318
+      ],
+      "stats": {
+        "calls": 1594,
+        "triangles": 2132912
+      }
+    },
+    "shore": {
+      "pose": [
+        14.000000000000027,
+        3.75,
+        437.5
+      ],
+      "stats": {
+        "calls": 1457,
+        "triangles": 874988
+      }
+    },
+    "darkbox": {
+      "pose": [
+        -2.3999999999999746,
+        2.84,
+        413.38
+      ],
+      "stats": {
+        "calls": 499,
+        "triangles": 1407793
+      }
+    },
+    "work2": {
+      "pose": [
+        375.85502524244635,
+        3.4,
+        217
+      ],
+      "stats": {
+        "calls": 132,
+        "triangles": 619720
+      }
+    },
+    "cross_approach": {
+      "pose": [
+        -21.299999999999972,
+        4.4,
+        423.4345
+      ],
+      "mode": "transit",
+      "water": {
+        "mode": "transit",
+        "passes": 13,
+        "lastCost": 22,
+        "errors": 0,
+        "reflectionEnabled": true,
+        "side": 1,
+        "hullSamples": 361,
+        "shoreBuilds": 3,
+        "shoreSegments": 432,
+        "shorePosts": 178,
+        "reflectionSamples": 0,
+        "softGL": true,
+        "reflectionAge": 17820.700000000186,
+        "target": [
+          728,
+          455
+        ]
+      }
+    },
+    "cross_above": {
+      "pose": [
+        -16.27257394921872,
+        0.3719560624999998,
+        424.19857721326565
+      ],
+      "mode": "transit",
+      "water": {
+        "mode": "transit",
+        "passes": 14,
+        "lastCost": 22.700000000186265,
+        "errors": 0,
+        "reflectionEnabled": true,
+        "side": 1,
+        "hullSamples": 361,
+        "shoreBuilds": 3,
+        "shoreSegments": 432,
+        "shorePosts": 178,
+        "reflectionSamples": 0,
+        "softGL": true,
+        "reflectionAge": 10021.700000000186,
+        "target": [
+          728,
+          455
+        ]
+      }
+    },
+    "cross_below": {
+      "pose": [
+        -14.928844343808748,
+        -0.7046588565538183,
+        424.4027996447671
+      ],
+      "mode": "transit",
+      "water": {
+        "mode": "transit",
+        "passes": 16,
+        "lastCost": 16.100000000093132,
+        "errors": 0,
+        "reflectionEnabled": true,
+        "side": -1,
+        "hullSamples": 361,
+        "shoreBuilds": 4,
+        "shoreSegments": 432,
+        "shorePosts": 114,
+        "reflectionSamples": 0,
+        "softGL": true,
+        "reflectionAge": 10162.5,
+        "target": [
+          728,
+          455
+        ]
+      }
+    },
+    "cross_end": {
+      "pose": [
+        -8.943749999999971,
+        -5.5,
+        425.312425
+      ],
+      "mode": "lower",
+      "water": {
+        "mode": "lower",
+        "passes": 18,
+        "lastCost": 35.299999999813735,
+        "errors": 0,
+        "reflectionEnabled": true,
+        "side": -1,
+        "hullSamples": 361,
+        "shoreBuilds": 4,
+        "shoreSegments": 432,
+        "shorePosts": 114,
+        "reflectionSamples": 0,
+        "softGL": true,
+        "reflectionAge": 7384.600000000093,
+        "target": [
+          728,
+          455
+        ]
+      }
+    }
+  },
+  "tourStart": {
+    "active": {
+      "active": true,
+      "time": 0,
+      "duration": 26.161583001276597,
+      "phase": "approach",
+      "from": "upper",
+      "physicalSide": "upper"
+    },
+    "toast": "水上进入倒面 · 连续摄影 · 游戏时钟暂停",
+    "stateUnchanged": true
+  },
+  "tourStop": {
+    "active": {
+      "active": false,
+      "physicalSide": "upper"
+    },
+    "toast": "穿水演示已停在当前实体空间；可自由勘景。",
+    "stateUnchanged": true
+  },
+  "tourPlan": {
+    "ok": true,
+    "total": 26.161583001276597,
+    "approach": 14.161583001276595,
+    "reason": null
+  },
+  "errors": [],
+  "httpErrors": [],
+  "elapsed": 176.90444254875183
+}
