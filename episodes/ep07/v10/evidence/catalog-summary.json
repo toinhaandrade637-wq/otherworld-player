@@ -1,0 +1,2996 @@
+{
+  "shots": {
+    "island1_upper": {
+      "pose": [
+        -67.99999999999997,
+        25.25,
+        319
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 141,
+        "programs": 198,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 21182,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 62674.90000000037,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock1_upper": {
+      "pose": [
+        -38.99999999999997,
+        11.25,
+        366
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 141,
+        "programs": 198,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 2,
+          "lastCost": 110,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 9339.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work1_upper": {
+      "pose": [
+        11.000000000000027,
+        4.75,
+        427
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 141,
+        "programs": 198,
+        "draws": 275,
+        "triangles": 1379415,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 22.699999999254942,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5868.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger1_upper": {
+      "pose": [
+        7.000000000000026,
+        3.28,
+        420.8
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 141,
+        "programs": 198,
+        "draws": 2085,
+        "triangles": 939584,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 40.29999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5021.5999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline1_upper": {
+      "pose": [
+        116.80000000000004,
+        1.55,
+        313.64
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 141,
+        "programs": 198,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 44.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 7529.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island1_lower": {
+      "pose": [
+        -67.99999999999997,
+        -26.45,
+        319
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 6,
+          "lastCost": 80.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 15015.799999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock1_lower": {
+      "pose": [
+        -38.99999999999997,
+        -12.45,
+        366
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 311.30000000074506,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 16001.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work1_lower": {
+      "pose": [
+        -10.999999999999973,
+        -5.949999999999999,
+        427
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 246,
+        "triangles": 1373870,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 8,
+          "lastCost": 34.20000000111759,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 7297.60000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger1_lower": {
+      "pose": [
+        7.000000000000026,
+        -4.48,
+        420.8
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2076,
+        "triangles": 929166,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 47,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3731.39999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline1_lower": {
+      "pose": [
+        116.80000000000004,
+        -1.55,
+        313.64
+      ],
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 10,
+          "lastCost": 51.80000000074506,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6959.4000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "horizon": {
+      "pose": [
+        -34.99999999999999,
+        14.25,
+        -60.62177826491071
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2426,
+        "textures": 155,
+        "programs": 224,
+        "draws": 2400,
+        "triangles": 2672584,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 11,
+          "lastCost": 2721.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 15620.10000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "shore": {
+      "pose": [
+        14.000000000000027,
+        3.75,
+        437.5
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2426,
+        "textures": 155,
+        "programs": 224,
+        "draws": 2660,
+        "triangles": 1109124,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 12,
+          "lastCost": 99.60000000149012,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4017.300000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "corridor": {
+      "pose": [
+        -12.449999999999974,
+        2.84,
+        412.25
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2426,
+        "textures": 155,
+        "programs": 224,
+        "draws": 2121,
+        "triangles": 1389718,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 13,
+          "lastCost": 44.600000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4976.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "cabin": {
+      "pose": [
+        -11.779999999999974,
+        2.76,
+        414.69
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2426,
+        "textures": 155,
+        "programs": 224,
+        "draws": 1996,
+        "triangles": 1160870,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 14,
+          "lastCost": 41.90000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4577.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "keys": {
+      "pose": [
+        -17.049999999999976,
+        2.92,
+        412.2
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2480,
+        "textures": 165,
+        "programs": 224,
+        "draws": 584,
+        "triangles": 1597678,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 15,
+          "lastCost": 82.20000000111759,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5101.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "darkbox": {
+      "pose": [
+        -2.3999999999999746,
+        2.84,
+        413.38
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2480,
+        "textures": 165,
+        "programs": 224,
+        "draws": 935,
+        "triangles": 1416520,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 16,
+          "lastCost": 36.90000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5206.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "routechart": {
+      "pose": [
+        5.500000000000025,
+        2.77,
+        413.98
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2480,
+        "textures": 165,
+        "programs": 224,
+        "draws": 381,
+        "triangles": 976728,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 17,
+          "lastCost": 27.200000001117587,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3012.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "wristscan": {
+      "pose": [
+        5.500000000000025,
+        2.77,
+        413.98
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2480,
+        "textures": 165,
+        "programs": 224,
+        "draws": 381,
+        "triangles": 976728,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 18,
+          "lastCost": 26.200000001117587,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 2903.10000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "terminal": {
+      "pose": [
+        9.750000000000025,
+        4.4,
+        412.25
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2480,
+        "textures": 165,
+        "programs": 224,
+        "draws": 164,
+        "triangles": 480498,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 19,
+          "lastCost": 57.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 1421.5999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "vessel": {
+      "pose": [
+        2.1553783664993414e-14,
+        2.6,
+        352
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 2480,
+        "textures": 165,
+        "programs": 224,
+        "draws": 2260,
+        "triangles": 2272282,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 20,
+          "lastCost": 31.800000000745058,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 7042.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island2_upper": {
+      "pose": [
+        259.5563324412958,
+        21.25,
+        206.43524478543748
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 147,
+        "programs": 200,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 18705.599999999627,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 408,
+          "shorePosts": 90,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 45144.29999999888,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock2_upper": {
+      "pose": [
+        299.9652977851045,
+        8.25,
+        212.4448637286709
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 147,
+        "programs": 200,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 2,
+          "lastCost": 57,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 408,
+          "shorePosts": 90,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6368.4000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work2_upper": {
+      "pose": [
+        375.85502524244635,
+        3.4,
+        217
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 147,
+        "programs": 200,
+        "draws": 137,
+        "triangles": 446908,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 27.90000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 408,
+          "shorePosts": 90,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3478.4000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger2_upper": {
+      "pose": [
+        367.92348991249173,
+        3.28,
+        204.33782217350893
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 156,
+        "programs": 229,
+        "draws": 2341,
+        "triangles": 2309966,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 4041,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 408,
+          "shorePosts": 90,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 16511.400000000373,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline2_upper": {
+      "pose": [
+        326.9318258459922,
+        1.55,
+        37.25746702348164
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 156,
+        "programs": 229,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 43.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 408,
+          "shorePosts": 90,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4750.39999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island2_lower": {
+      "pose": [
+        259.5563324412958,
+        -22.45,
+        206.43524478543748
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 158,
+        "programs": 232,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 6,
+          "lastCost": 546.5999999996275,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 37,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 8421,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock2_lower": {
+      "pose": [
+        299.9652977851045,
+        -9.45,
+        212.4448637286709
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 158,
+        "programs": 232,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 33.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 37,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4597.199999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work2_lower": {
+      "pose": [
+        375.85502524244635,
+        -4.6,
+        217
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 158,
+        "programs": 232,
+        "draws": 138,
+        "triangles": 446972,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 8,
+          "lastCost": 23.600000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 37,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3435.2000000011176,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger2_lower": {
+      "pose": [
+        367.92348991249173,
+        -4.48,
+        204.33782217350893
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 158,
+        "programs": 233,
+        "draws": 2337,
+        "triangles": 2307720,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 69.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 37,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 8477.39999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline2_lower": {
+      "pose": [
+        326.9318258459922,
+        -1.55,
+        37.25746702348164
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 158,
+        "programs": 233,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 10,
+          "lastCost": 39.80000000074506,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 37,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6024.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island3_upper": {
+      "pose": [
+        243.76210380723595,
+        27.25,
+        -215.79165124598842
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 146,
+        "programs": 189,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 12775.200000001118,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 366,
+          "shorePosts": 296,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 58250.59999999963,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock3_upper": {
+      "pose": [
+        301.56337399645787,
+        10.25,
+        -215.67691453623974
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 146,
+        "programs": 189,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 2,
+          "lastCost": 249.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 366,
+          "shorePosts": 296,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 11376.900000000373,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work3_upper": {
+      "pose": [
+        354.4460598986377,
+        8,
+        -178.08141571295786
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 146,
+        "programs": 189,
+        "draws": 269,
+        "triangles": 977870,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 29.300000000745058,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 366,
+          "shorePosts": 296,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 9587.400000000373,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger3_upper": {
+      "pose": [
+        360.9234899124918,
+        3.28,
+        -216.46217782649103
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 155,
+        "programs": 214,
+        "draws": 2453,
+        "triangles": 2594974,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 3593,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 366,
+          "shorePosts": 296,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 19907,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline3_upper": {
+      "pose": [
+        182.12975111502402,
+        1.55,
+        -269.58201749890395
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 155,
+        "programs": 214,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 49.19999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 366,
+          "shorePosts": 296,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 10563.299999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island3_lower": {
+      "pose": [
+        243.76210380723595,
+        -28.45,
+        -215.79165124598842
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 157,
+        "programs": 214,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 6,
+          "lastCost": 361.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 207,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 10061.39999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock3_lower": {
+      "pose": [
+        301.56337399645787,
+        -11.45,
+        -215.67691453623974
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 157,
+        "programs": 214,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 45.09999999962747,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 207,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 9311.400000000373,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work3_lower": {
+      "pose": [
+        354.4460598986377,
+        -9.199999999999998,
+        -178.08141571295786
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 157,
+        "programs": 214,
+        "draws": 210,
+        "triangles": 906806,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 8,
+          "lastCost": 20.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 207,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4781.699999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger3_lower": {
+      "pose": [
+        360.9234899124918,
+        -4.48,
+        -216.46217782649103
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 157,
+        "programs": 215,
+        "draws": 2337,
+        "triangles": 2572524,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 56.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 207,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 14194.099999999627,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline3_lower": {
+      "pose": [
+        182.12975111502402,
+        -1.55,
+        -269.58201749890395
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          3
+        ],
+        "geometry": 3360,
+        "textures": 157,
+        "programs": 215,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 10,
+          "lastCost": 38.19999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 207,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 11604.299999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island4_upper": {
+      "pose": [
+        76.00000000000001,
+        25.25,
+        -312
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3172,
+        "textures": 136,
+        "programs": 202,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 19746.300000000745,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 51096.09999999963,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock4_upper": {
+      "pose": [
+        45.00000000000002,
+        13.25,
+        -364
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3172,
+        "textures": 136,
+        "programs": 202,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 2,
+          "lastCost": 61.600000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 7502.60000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work4_upper": {
+      "pose": [
+        17.00000000000003,
+        5,
+        -443
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 136,
+        "programs": 202,
+        "draws": 141,
+        "triangles": 392928,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 36.100000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3323.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger4_upper": {
+      "pose": [
+        -6.999999999999974,
+        3.28,
+        -420.8
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 136,
+        "programs": 205,
+        "draws": 2086,
+        "triangles": 934162,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 434.2999999988824,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6173.299999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline4_upper": {
+      "pose": [
+        -137.59999999999997,
+        1.55,
+        -296.48
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 136,
+        "programs": 205,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 40.09999999962747,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4760.299999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island4_lower": {
+      "pose": [
+        76.00000000000001,
+        -26.45,
+        -312
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 206,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 6,
+          "lastCost": 74.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6550.199999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock4_lower": {
+      "pose": [
+        45.00000000000002,
+        -14.45,
+        -364
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 206,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 41.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5320.699999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work4_lower": {
+      "pose": [
+        17.00000000000003,
+        -6.1999999999999975,
+        -443
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 206,
+        "draws": 140,
+        "triangles": 392920,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 8,
+          "lastCost": 22.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3036.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger4_lower": {
+      "pose": [
+        -6.999999999999974,
+        -4.48,
+        -420.8
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 207,
+        "draws": 2085,
+        "triangles": 932404,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 33.100000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4016.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline4_lower": {
+      "pose": [
+        -137.59999999999997,
+        -1.55,
+        -296.48
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 207,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 10,
+          "lastCost": 60.29999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4920.799999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "equipment4_upper": {
+      "pose": [
+        -73.99999999999996,
+        17.25,
+        -491
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 207,
+        "draws": 2347,
+        "triangles": 1206930,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 11,
+          "lastCost": 44.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5101.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "equipment4_lower": {
+      "pose": [
+        74.00000000000004,
+        -18.449999999999992,
+        -491
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 207,
+        "draws": 2349,
+        "triangles": 1207826,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 12,
+          "lastCost": 147.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5317.89999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "section4": {
+      "pose": [
+        -137.59999999999997,
+        0,
+        -296.48
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3475,
+        "textures": 138,
+        "programs": 270,
+        "draws": 2354,
+        "triangles": 1196982,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "section",
+          "passes": 12,
+          "lastCost": 147.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 31204.39999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island5_upper": {
+      "pose": [
+        -306.03005299966696,
+        26.25,
+        -103.94039956158052
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 142,
+        "programs": 170,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 11469.89999999851,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 406,
+          "shorePosts": 151,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 38790.199999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock5_upper": {
+      "pose": [
+        -322.96529778510444,
+        9.25,
+        -172.60769515458685
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 142,
+        "programs": 170,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 2,
+          "lastCost": 155.90000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 406,
+          "shorePosts": 151,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6763,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work5_upper": {
+      "pose": [
+        -382.24733008785955,
+        4,
+        -229.92820323027564
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 142,
+        "programs": 170,
+        "draws": 136,
+        "triangles": 405956,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 29.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 406,
+          "shorePosts": 151,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 2780.5999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger5_upper": {
+      "pose": [
+        -367.9234899124917,
+        3.28,
+        -204.33782217350907
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 142,
+        "programs": 170,
+        "draws": 2103,
+        "triangles": 1025116,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 66.20000000111759,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 406,
+          "shorePosts": 151,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4611,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline5_upper": {
+      "pose": [
+        -327.96128644497855,
+        1.55,
+        -43.39438896164708
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 142,
+        "programs": 170,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 40.70000000111759,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 406,
+          "shorePosts": 151,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5090.700000001118,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island5_lower": {
+      "pose": [
+        -306.03005299966696,
+        -27.45,
+        -103.94039956158052
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 144,
+        "programs": 171,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 6,
+          "lastCost": 100,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 102,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6037,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock5_lower": {
+      "pose": [
+        -322.96529778510444,
+        -10.45,
+        -172.60769515458685
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 144,
+        "programs": 171,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 28.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 102,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5268.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work5_lower": {
+      "pose": [
+        -390.24733008785955,
+        -5.200000000000001,
+        -216.07179676972464
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 144,
+        "programs": 171,
+        "draws": 125,
+        "triangles": 394598,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 8,
+          "lastCost": 20.799999998882413,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 102,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 2984.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger5_lower": {
+      "pose": [
+        -367.9234899124917,
+        -4.48,
+        -204.33782217350907
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 144,
+        "programs": 171,
+        "draws": 2107,
+        "triangles": 1046654,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 30.299999998882413,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 102,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3894.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline5_lower": {
+      "pose": [
+        -327.96128644497855,
+        -1.55,
+        -43.39438896164708
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          5
+        ],
+        "geometry": 3268,
+        "textures": 144,
+        "programs": 171,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 10,
+          "lastCost": 56.600000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 102,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4604.700000001118,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island6_upper": {
+      "pose": [
+        -313.7621038072359,
+        26.25,
+        94.54809471616714
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 143,
+        "programs": 193,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 16568.200000001118,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 44948.60000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock6_upper": {
+      "pose": [
+        -295.4652977851045,
+        11.25,
+        220.2390923627309
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 143,
+        "programs": 193,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 2,
+          "lastCost": 81,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6314.4000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work6_upper": {
+      "pose": [
+        -338.39092362730855,
+        10.25,
+        273.8897274573419
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 143,
+        "programs": 193,
+        "draws": 1137,
+        "triangles": 462866,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 97.90000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4482.300000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger6_upper": {
+      "pose": [
+        -360.92348991249173,
+        3.28,
+        216.46217782649114
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 143,
+        "programs": 193,
+        "draws": 2092,
+        "triangles": 897244,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 73.19999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6062.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline6_upper": {
+      "pose": [
+        -180.18659758202847,
+        1.55,
+        270.3076581449592
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 143,
+        "programs": 193,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 63.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4173.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "island6_lower": {
+      "pose": [
+        -313.7621038072359,
+        -27.45,
+        94.54809471616714
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 6,
+          "lastCost": 100.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6068.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "dock6_lower": {
+      "pose": [
+        -295.4652977851045,
+        -12.45,
+        220.2390923627309
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 35.5,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5603.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "work6_lower": {
+      "pose": [
+        -338.39092362730855,
+        -11.45000000000001,
+        273.8897274573419
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 2177,
+        "triangles": 781386,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 8,
+          "lastCost": 43.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 6213.299999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "passenger6_lower": {
+      "pose": [
+        -360.92348991249173,
+        -4.48,
+        216.46217782649114
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 2088,
+        "triangles": 895838,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 43.19999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4667.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline6_lower": {
+      "pose": [
+        -180.18659758202847,
+        -1.55,
+        270.3076581449592
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 10,
+          "lastCost": 46.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4604.0999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "equipment6_upper": {
+      "pose": [
+        -341.9497693541206,
+        10.8,
+        271.32562584220415
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 789,
+        "triangles": 286884,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 11,
+          "lastCost": 32.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3497.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "equipment6_lower": {
+      "pose": [
+        -338.48566773898284,
+        -12.000000000000007,
+        269.32562584220415
+      ],
+      "stats": {
+        "loaded": [
+          1,
+          6
+        ],
+        "geometry": 3232,
+        "textures": 145,
+        "programs": 193,
+        "draws": 868,
+        "triangles": 292968,
+        "heap": 239000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 12,
+          "lastCost": 69.90000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3873.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    }
+  },
+  "errors": [],
+  "httpErrors": []
+}

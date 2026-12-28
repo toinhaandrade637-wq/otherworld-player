@@ -1,0 +1,16 @@
+PASS default formal text and explicit art V3
+PASS strict sender, key, station, recipient and touch
+PASS pending loses contact without scoring or lock
+PASS wrong 4th only deletes 4th recording and lock cannot override dock
+PASS private mirror selection and submission never score
+PASS cannot settle at departure boundary
+PASS formal lamp and gate times; actual plane crossing mandatory
+PASS graphic white boat strict crossing, cutoff and departure
+PASS formal return cannot submit until track is joined
+PASS same visit mirror accepts only one completed attempt, original independent; next visit restores
+PASS invalid contact, not bottom and pending release do not consume mirror attempt
+PASS old retained original recording survives wrong submission on second visit with no new sample
+PASS new current-visit sample replaces older; wrong only clears that current sample/window
+PASS no valid attempt consumed at departure boundary
+PASS automatic two branch timelines unchanged
+TOTAL 15

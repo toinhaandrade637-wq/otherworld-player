@@ -1,0 +1,3038 @@
+{
+  "shots": {
+    "waterline1_upper": {
+      "pose": [
+        116.80000000000004,
+        1.55,
+        313.64
+      ],
+      "fov": 54.721664507235985,
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 141,
+        "programs": 198,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 15792,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 52535.300000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline1_lower": {
+      "pose": [
+        116.80000000000004,
+        -1.55,
+        313.64
+      ],
+      "fov": 53.10304401744588,
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2262,
+        "triangles": 2273466,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 2,
+          "lastCost": 157.69999999925494,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 442,
+          "shorePosts": 62,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 10290.599999999627,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "vessel": {
+      "pose": [
+        2.1553783664993414e-14,
+        2.6,
+        352
+      ],
+      "fov": 28,
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2260,
+        "triangles": 2272282,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 37.600000001490116,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 7843.60000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "vessel-angle": {
+      "pose": [
+        33.00000000000003,
+        6.5,
+        380
+      ],
+      "fov": 32,
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 2231,
+        "triangles": 1986906,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 55.29999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5715.199999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "vessel-pad": {
+      "pose": [
+        -6.099999999999974,
+        1.62,
+        417.5
+      ],
+      "fov": 32,
+      "stats": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2404,
+        "textures": 143,
+        "programs": 199,
+        "draws": 218,
+        "triangles": 282308,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 27.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 2449.800000000745,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline2_upper": {
+      "pose": [
+        326.9318258459922,
+        1.55,
+        37.25746702348164
+      ],
+      "fov": 34.63748689624309,
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 158,
+        "programs": 229,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 6,
+          "lastCost": 2704.199999999255,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 408,
+          "shorePosts": 90,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 11285.900000000373,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline2_lower": {
+      "pose": [
+        326.9318258459922,
+        -1.55,
+        37.25746702348164
+      ],
+      "fov": 48.88705139632685,
+      "stats": {
+        "loaded": [
+          1,
+          2
+        ],
+        "geometry": 3080,
+        "textures": 159,
+        "programs": 232,
+        "draws": 2241,
+        "triangles": 1198502,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 560.9000000003725,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 4,
+          "shoreSegments": 370,
+          "shorePosts": 37,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5717.10000000149,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline3_upper": {
+      "pose": [
+        182.12975111502402,
+        1.55,
+        -269.58201749890395
+      ],
+      "fov": 36.20889908006071,
+      "stats": {
+        "loaded": [
+          1,
+          2,
+          3
+        ],
+        "geometry": 4036,
+        "textures": 169,
+        "programs": 244,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 8,
+          "lastCost": 1646,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 5,
+          "shoreSegments": 366,
+          "shorePosts": 296,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 12427.700000001118,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline3_lower": {
+      "pose": [
+        182.12975111502402,
+        -1.55,
+        -269.58201749890395
+      ],
+      "fov": 39.859109544838866,
+      "stats": {
+        "loaded": [
+          1,
+          2,
+          3
+        ],
+        "geometry": 4036,
+        "textures": 169,
+        "programs": 244,
+        "draws": 2548,
+        "triangles": 1647918,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 41.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 6,
+          "shoreSegments": 368,
+          "shorePosts": 207,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 10019.5,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline4_upper": {
+      "pose": [
+        -137.59999999999997,
+        1.55,
+        -296.48
+      ],
+      "fov": 43.68997074887032,
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3172,
+        "textures": 136,
+        "programs": 202,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 1,
+          "lastCost": 19848.199999999255,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 2,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 54234.59999999963,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline4_lower": {
+      "pose": [
+        -137.59999999999997,
+        -1.55,
+        -296.48
+      ],
+      "fov": 45.41524124816442,
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3172,
+        "textures": 138,
+        "programs": 203,
+        "draws": 2364,
+        "triangles": 1208370,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 2,
+          "lastCost": 146.59999999962747,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 360,
+          "shorePosts": 81,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 9130.799999998882,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "terminal_inner_only": {
+      "pose": [
+        -9.749999999999975,
+        4.4,
+        -412.25
+      ],
+      "fov": 52,
+      "truth": {
+        "variant": "text",
+        "elapsed": 1642,
+        "clock": "27:22",
+        "remaining": 158,
+        "station": 4,
+        "visit": 2,
+        "stopNumber": 10,
+        "docked": true,
+        "dockStart": 1620,
+        "dockEnd": 1650,
+        "dockRemaining": 8,
+        "nextStation": 5,
+        "correctRoute": "up",
+        "correctWindow": "上窗",
+        "selectedRoute": "up",
+        "selectedWindow": "上窗",
+        "selections": {
+          "original": {
+            "route": "up",
+            "actor": "lin",
+            "station": 4,
+            "visit": 2,
+            "time": 1628
+          },
+          "mirror": null
+        },
+        "lockedUntil": 651,
+        "lockRemaining": 0,
+        "locks": [
+          0,
+          0,
+          0,
+          651,
+          0,
+          0
+        ],
+        "solved": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "keysCount": 6,
+        "totalCount": 6,
+        "keys": [
+          {
+            "id": "K1",
+            "station": 1,
+            "owner": "chen",
+            "ownerName": "陈默",
+            "recipient": "aye",
+            "recipientName": "阿野",
+            "holder": "aye",
+            "status": "delivered",
+            "deliveredAt": 1100,
+            "confirmedAt": 1106
+          },
+          {
+            "id": "K2",
+            "station": 2,
+            "owner": "zhou",
+            "ownerName": "周之之",
+            "recipient": "cheng",
+            "recipientName": "程希",
+            "holder": "cheng",
+            "status": "delivered",
+            "deliveredAt": 194,
+            "confirmedAt": 200
+          },
+          {
+            "id": "K3",
+            "station": 3,
+            "owner": "aye",
+            "ownerName": "阿野",
+            "recipient": "zhou",
+            "recipientName": "周之之",
+            "holder": "zhou",
+            "status": "delivered",
+            "deliveredAt": 374,
+            "confirmedAt": 380
+          },
+          {
+            "id": "K4",
+            "station": 4,
+            "owner": "lin",
+            "ownerName": "林序",
+            "recipient": "chen",
+            "recipientName": "陈默",
+            "holder": "chen",
+            "status": "delivered",
+            "deliveredAt": 1636,
+            "confirmedAt": 1642
+          },
+          {
+            "id": "K5",
+            "station": 5,
+            "owner": "cheng",
+            "ownerName": "程希",
+            "recipient": "ji",
+            "recipientName": "纪衡",
+            "holder": "ji",
+            "status": "delivered",
+            "deliveredAt": 734,
+            "confirmedAt": 740
+          },
+          {
+            "id": "K6",
+            "station": 6,
+            "owner": "ji",
+            "ownerName": "纪衡",
+            "recipient": "lin",
+            "recipientName": "林序",
+            "holder": "lin",
+            "status": "delivered",
+            "deliveredAt": 914,
+            "confirmedAt": 920
+          }
+        ],
+        "recordings": [
+          {
+            "station": 1,
+            "original": {
+              "station": 1,
+              "visit": 1,
+              "savedAt": 29,
+              "status": "retained",
+              "tag": "一岛_尾音与轻刮",
+              "waveform": [
+                0.2,
+                0.6,
+                0.24,
+                1,
+                0.1
+              ],
+              "description": "首班不交；留最后录音。"
+            },
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 2,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 3,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 4,
+            "original": null,
+            "mirror": null,
+            "clearedAt": 561
+          },
+          {
+            "station": 5,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 6,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          }
+        ],
+        "boarded": [],
+        "boardedCount": 0,
+        "boardingDeadline": null,
+        "whiteShipReady": false,
+        "whiteShipDeparted": false,
+        "crossed": [],
+        "crossedCount": 0,
+        "gateOpensAt": 1650,
+        "gateOpen": false,
+        "successAt": null,
+        "complete": false,
+        "failed": false,
+        "events": [
+          {
+            "id": 1,
+            "time": 0,
+            "clock": "00:00",
+            "type": "dock",
+            "station": 1,
+            "visit": 1,
+            "dockEnd": 30
+          },
+          {
+            "id": 2,
+            "time": 29,
+            "clock": "00:29",
+            "type": "record",
+            "station": 1,
+            "side": "original",
+            "visit": 1,
+            "tag": "一岛_尾音与轻刮"
+          },
+          {
+            "id": 3,
+            "time": 30,
+            "clock": "00:30",
+            "type": "depart",
+            "station": 1,
+            "visit": 1,
+            "solved": false,
+            "nextStation": 2
+          },
+          {
+            "id": 4,
+            "time": 180,
+            "clock": "03:00",
+            "type": "dock",
+            "station": 2,
+            "visit": 1,
+            "dockEnd": 210,
+            "sealed": false
+          },
+          {
+            "id": 5,
+            "time": 184,
+            "clock": "03:04",
+            "type": "script_note",
+            "label": "二岛双镜、倒向裂口、实心圆及夹子证据",
+            "station": 2
+          },
+          {
+            "id": 6,
+            "time": 188,
+            "clock": "03:08",
+            "type": "select",
+            "station": 2,
+            "visit": 1,
+            "side": "original",
+            "actor": "zhou",
+            "route": "down"
+          },
+          {
+            "id": 7,
+            "time": 194,
+            "clock": "03:14",
+            "type": "submit",
+            "station": 2,
+            "visit": 1,
+            "side": "original",
+            "actor": "zhou",
+            "route": "down",
+            "confirmAt": 200
+          },
+          {
+            "id": 8,
+            "time": 200,
+            "clock": "03:20",
+            "type": "key_accepted",
+            "station": 2,
+            "route": "down",
+            "receiver": "cheng",
+            "count": 1,
+            "receiverFeedback": false
+          },
+          {
+            "id": 9,
+            "time": 210,
+            "clock": "03:30",
+            "type": "depart",
+            "station": 2,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 3
+          },
+          {
+            "id": 10,
+            "time": 360,
+            "clock": "06:00",
+            "type": "dock",
+            "station": 3,
+            "visit": 1,
+            "dockEnd": 390,
+            "sealed": false
+          },
+          {
+            "id": 11,
+            "time": 364,
+            "clock": "06:04",
+            "type": "script_note",
+            "label": "三岛网结、黄铜线和从上往下的冰水",
+            "station": 3
+          },
+          {
+            "id": 12,
+            "time": 368,
+            "clock": "06:08",
+            "type": "select",
+            "station": 3,
+            "visit": 1,
+            "side": "original",
+            "actor": "aye",
+            "route": "up"
+          },
+          {
+            "id": 13,
+            "time": 374,
+            "clock": "06:14",
+            "type": "submit",
+            "station": 3,
+            "visit": 1,
+            "side": "original",
+            "actor": "aye",
+            "route": "up",
+            "confirmAt": 380
+          },
+          {
+            "id": 14,
+            "time": 380,
+            "clock": "06:20",
+            "type": "key_accepted",
+            "station": 3,
+            "route": "up",
+            "receiver": "zhou",
+            "count": 2,
+            "receiverFeedback": false
+          },
+          {
+            "id": 15,
+            "time": 390,
+            "clock": "06:30",
+            "type": "depart",
+            "station": 3,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 4
+          },
+          {
+            "id": 16,
+            "time": 540,
+            "clock": "09:00",
+            "type": "dock",
+            "station": 4,
+            "visit": 1,
+            "dockEnd": 570,
+            "sealed": false
+          },
+          {
+            "id": 17,
+            "time": 548,
+            "clock": "09:08",
+            "type": "record",
+            "station": 4,
+            "side": "original",
+            "visit": 1,
+            "tag": "四岛_两下敲击"
+          },
+          {
+            "id": 18,
+            "time": 551,
+            "clock": "09:11",
+            "type": "script_note",
+            "label": "看见熟悉让位，未低头验证断齿",
+            "station": 4
+          },
+          {
+            "id": 19,
+            "time": 553,
+            "clock": "09:13",
+            "type": "select",
+            "station": 4,
+            "visit": 1,
+            "side": "original",
+            "actor": "lin",
+            "route": "up"
+          },
+          {
+            "id": 20,
+            "time": 561,
+            "clock": "09:21",
+            "type": "submit",
+            "station": 4,
+            "visit": 1,
+            "side": "original",
+            "actor": "lin",
+            "route": "up",
+            "confirmAt": 561
+          },
+          {
+            "id": 21,
+            "time": 561,
+            "clock": "09:21",
+            "type": "wrong",
+            "station": 4,
+            "route": "up",
+            "lockUntil": 651,
+            "recordingDeleted": true,
+            "receiverFeedback": false
+          },
+          {
+            "id": 22,
+            "time": 570,
+            "clock": "09:30",
+            "type": "depart",
+            "station": 4,
+            "visit": 1,
+            "solved": false,
+            "nextStation": 5
+          },
+          {
+            "id": 23,
+            "time": 651,
+            "clock": "10:51",
+            "type": "unlock",
+            "station": 4,
+            "reachable": false
+          },
+          {
+            "id": 24,
+            "time": 720,
+            "clock": "12:00",
+            "type": "dock",
+            "station": 5,
+            "visit": 1,
+            "dockEnd": 750,
+            "sealed": false
+          },
+          {
+            "id": 25,
+            "time": 725,
+            "clock": "12:05",
+            "type": "script_note",
+            "label": "五岛油漆工翻牌后确认牌背楼梯和红掌",
+            "station": 5
+          },
+          {
+            "id": 26,
+            "time": 728,
+            "clock": "12:08",
+            "type": "select",
+            "station": 5,
+            "visit": 1,
+            "side": "original",
+            "actor": "cheng",
+            "route": "down"
+          },
+          {
+            "id": 27,
+            "time": 734,
+            "clock": "12:14",
+            "type": "submit",
+            "station": 5,
+            "visit": 1,
+            "side": "original",
+            "actor": "cheng",
+            "route": "down",
+            "confirmAt": 740
+          },
+          {
+            "id": 28,
+            "time": 740,
+            "clock": "12:20",
+            "type": "key_accepted",
+            "station": 5,
+            "route": "down",
+            "receiver": "ji",
+            "count": 3,
+            "receiverFeedback": false
+          },
+          {
+            "id": 29,
+            "time": 750,
+            "clock": "12:30",
+            "type": "depart",
+            "station": 5,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 6
+          },
+          {
+            "id": 30,
+            "time": 900,
+            "clock": "15:00",
+            "type": "dock",
+            "station": 6,
+            "visit": 1,
+            "dockEnd": 930,
+            "sealed": false
+          },
+          {
+            "id": 31,
+            "time": 905,
+            "clock": "15:05",
+            "type": "script_note",
+            "label": "六岛翻观察窗桥牌、检修斗底红漆",
+            "station": 6
+          },
+          {
+            "id": 32,
+            "time": 908,
+            "clock": "15:08",
+            "type": "select",
+            "station": 6,
+            "visit": 1,
+            "side": "original",
+            "actor": "ji",
+            "route": "down"
+          },
+          {
+            "id": 33,
+            "time": 914,
+            "clock": "15:14",
+            "type": "submit",
+            "station": 6,
+            "visit": 1,
+            "side": "original",
+            "actor": "ji",
+            "route": "down",
+            "confirmAt": 920
+          },
+          {
+            "id": 34,
+            "time": 920,
+            "clock": "15:20",
+            "type": "key_accepted",
+            "station": 6,
+            "route": "down",
+            "receiver": "lin",
+            "count": 4,
+            "receiverFeedback": false
+          },
+          {
+            "id": 35,
+            "time": 930,
+            "clock": "15:30",
+            "type": "depart",
+            "station": 6,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 1
+          },
+          {
+            "id": 36,
+            "time": 1080,
+            "clock": "18:00",
+            "type": "dock",
+            "station": 1,
+            "visit": 2,
+            "dockEnd": 1110,
+            "sealed": false
+          },
+          {
+            "id": 37,
+            "time": 1085,
+            "clock": "18:05",
+            "type": "script_note",
+            "label": "重听首班：船底支架、干铁板接触差异；下窗",
+            "station": 1
+          },
+          {
+            "id": 38,
+            "time": 1091,
+            "clock": "18:11",
+            "type": "select",
+            "station": 1,
+            "visit": 2,
+            "side": "original",
+            "actor": "chen",
+            "route": "down"
+          },
+          {
+            "id": 39,
+            "time": 1100,
+            "clock": "18:20",
+            "type": "submit",
+            "station": 1,
+            "visit": 2,
+            "side": "original",
+            "actor": "chen",
+            "route": "down",
+            "confirmAt": 1106
+          },
+          {
+            "id": 40,
+            "time": 1106,
+            "clock": "18:26",
+            "type": "key_accepted",
+            "station": 1,
+            "route": "down",
+            "receiver": "aye",
+            "count": 5,
+            "receiverFeedback": false
+          },
+          {
+            "id": 41,
+            "time": 1110,
+            "clock": "18:30",
+            "type": "depart",
+            "station": 1,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 2
+          },
+          {
+            "id": 42,
+            "time": 1260,
+            "clock": "21:00",
+            "type": "dock",
+            "station": 2,
+            "visit": 2,
+            "dockEnd": 1290,
+            "sealed": true
+          },
+          {
+            "id": 43,
+            "time": 1260,
+            "clock": "21:00",
+            "type": "sealed_visit",
+            "station": 2
+          },
+          {
+            "id": 44,
+            "time": 1290,
+            "clock": "21:30",
+            "type": "depart",
+            "station": 2,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 3
+          },
+          {
+            "id": 45,
+            "time": 1440,
+            "clock": "24:00",
+            "type": "dock",
+            "station": 3,
+            "visit": 2,
+            "dockEnd": 1470,
+            "sealed": true
+          },
+          {
+            "id": 46,
+            "time": 1440,
+            "clock": "24:00",
+            "type": "sealed_visit",
+            "station": 3
+          },
+          {
+            "id": 47,
+            "time": 1470,
+            "clock": "24:30",
+            "type": "depart",
+            "station": 3,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 4
+          },
+          {
+            "id": 48,
+            "time": 1620,
+            "clock": "27:00",
+            "type": "dock",
+            "station": 4,
+            "visit": 2,
+            "dockEnd": 1650,
+            "sealed": false
+          },
+          {
+            "id": 49,
+            "time": 1621,
+            "clock": "27:01",
+            "type": "script_note",
+            "label": "四岛重泊；新轨道接上窗，另放安全梯",
+            "station": 4
+          },
+          {
+            "id": 50,
+            "time": 1628,
+            "clock": "27:08",
+            "type": "select",
+            "station": 4,
+            "visit": 2,
+            "side": "original",
+            "actor": "lin",
+            "route": "up"
+          },
+          {
+            "id": 51,
+            "time": 1636,
+            "clock": "27:16",
+            "type": "submit",
+            "station": 4,
+            "visit": 2,
+            "side": "original",
+            "actor": "lin",
+            "route": "up",
+            "confirmAt": 1642
+          },
+          {
+            "id": 52,
+            "time": 1642,
+            "clock": "27:22",
+            "type": "key_accepted",
+            "station": 4,
+            "route": "up",
+            "receiver": "chen",
+            "count": 6,
+            "receiverFeedback": false
+          },
+          {
+            "id": 53,
+            "time": 1642,
+            "clock": "27:22",
+            "type": "six_keys",
+            "count": 6,
+            "complete": false,
+            "whiteShipReady": false,
+            "gateOpensAt": 1650
+          }
+        ],
+        "phase": "await_gate",
+        "auto": true,
+        "sender": "lin",
+        "senderName": "林序",
+        "recipient": "chen",
+        "recipientName": "陈默",
+        "pending": [],
+        "lastResult": {
+          "time": 1642,
+          "station": 4,
+          "code": "accepted"
+        }
+      },
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 203,
+        "draws": 133,
+        "triangles": 279598,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 3,
+          "lastCost": 58.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 10581.699999999255,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "terminal_both_open": {
+      "pose": [
+        -9.749999999999975,
+        4.4,
+        -412.25
+      ],
+      "fov": 52,
+      "truth": {
+        "variant": "text",
+        "elapsed": 1651,
+        "clock": "27:31",
+        "remaining": 149,
+        "station": 4,
+        "visit": 2,
+        "stopNumber": 10,
+        "docked": false,
+        "dockStart": 1620,
+        "dockEnd": 1650,
+        "dockRemaining": 0,
+        "nextStation": 5,
+        "correctRoute": "up",
+        "correctWindow": "上窗",
+        "selectedRoute": null,
+        "selectedWindow": null,
+        "selections": {
+          "original": null,
+          "mirror": null
+        },
+        "lockedUntil": 651,
+        "lockRemaining": 0,
+        "locks": [
+          0,
+          0,
+          0,
+          651,
+          0,
+          0
+        ],
+        "solved": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "keysCount": 6,
+        "totalCount": 6,
+        "keys": [
+          {
+            "id": "K1",
+            "station": 1,
+            "owner": "chen",
+            "ownerName": "陈默",
+            "recipient": "aye",
+            "recipientName": "阿野",
+            "holder": "aye",
+            "status": "delivered",
+            "deliveredAt": 1100,
+            "confirmedAt": 1106
+          },
+          {
+            "id": "K2",
+            "station": 2,
+            "owner": "zhou",
+            "ownerName": "周之之",
+            "recipient": "cheng",
+            "recipientName": "程希",
+            "holder": "cheng",
+            "status": "delivered",
+            "deliveredAt": 194,
+            "confirmedAt": 200
+          },
+          {
+            "id": "K3",
+            "station": 3,
+            "owner": "aye",
+            "ownerName": "阿野",
+            "recipient": "zhou",
+            "recipientName": "周之之",
+            "holder": "zhou",
+            "status": "delivered",
+            "deliveredAt": 374,
+            "confirmedAt": 380
+          },
+          {
+            "id": "K4",
+            "station": 4,
+            "owner": "lin",
+            "ownerName": "林序",
+            "recipient": "chen",
+            "recipientName": "陈默",
+            "holder": "chen",
+            "status": "delivered",
+            "deliveredAt": 1636,
+            "confirmedAt": 1642
+          },
+          {
+            "id": "K5",
+            "station": 5,
+            "owner": "cheng",
+            "ownerName": "程希",
+            "recipient": "ji",
+            "recipientName": "纪衡",
+            "holder": "ji",
+            "status": "delivered",
+            "deliveredAt": 734,
+            "confirmedAt": 740
+          },
+          {
+            "id": "K6",
+            "station": 6,
+            "owner": "ji",
+            "ownerName": "纪衡",
+            "recipient": "lin",
+            "recipientName": "林序",
+            "holder": "lin",
+            "status": "delivered",
+            "deliveredAt": 914,
+            "confirmedAt": 920
+          }
+        ],
+        "recordings": [
+          {
+            "station": 1,
+            "original": {
+              "station": 1,
+              "visit": 1,
+              "savedAt": 29,
+              "status": "retained",
+              "tag": "一岛_尾音与轻刮",
+              "waveform": [
+                0.2,
+                0.6,
+                0.24,
+                1,
+                0.1
+              ],
+              "description": "首班不交；留最后录音。"
+            },
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 2,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 3,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 4,
+            "original": null,
+            "mirror": null,
+            "clearedAt": 561
+          },
+          {
+            "station": 5,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 6,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          }
+        ],
+        "boarded": [],
+        "boardedCount": 0,
+        "boardingDeadline": null,
+        "whiteShipReady": false,
+        "whiteShipDeparted": false,
+        "crossed": [],
+        "crossedCount": 0,
+        "gateOpensAt": 1650,
+        "gateOpen": true,
+        "successAt": null,
+        "complete": false,
+        "failed": false,
+        "events": [
+          {
+            "id": 1,
+            "time": 0,
+            "clock": "00:00",
+            "type": "dock",
+            "station": 1,
+            "visit": 1,
+            "dockEnd": 30
+          },
+          {
+            "id": 2,
+            "time": 29,
+            "clock": "00:29",
+            "type": "record",
+            "station": 1,
+            "side": "original",
+            "visit": 1,
+            "tag": "一岛_尾音与轻刮"
+          },
+          {
+            "id": 3,
+            "time": 30,
+            "clock": "00:30",
+            "type": "depart",
+            "station": 1,
+            "visit": 1,
+            "solved": false,
+            "nextStation": 2
+          },
+          {
+            "id": 4,
+            "time": 180,
+            "clock": "03:00",
+            "type": "dock",
+            "station": 2,
+            "visit": 1,
+            "dockEnd": 210,
+            "sealed": false
+          },
+          {
+            "id": 5,
+            "time": 184,
+            "clock": "03:04",
+            "type": "script_note",
+            "label": "二岛双镜、倒向裂口、实心圆及夹子证据",
+            "station": 2
+          },
+          {
+            "id": 6,
+            "time": 188,
+            "clock": "03:08",
+            "type": "select",
+            "station": 2,
+            "visit": 1,
+            "side": "original",
+            "actor": "zhou",
+            "route": "down"
+          },
+          {
+            "id": 7,
+            "time": 194,
+            "clock": "03:14",
+            "type": "submit",
+            "station": 2,
+            "visit": 1,
+            "side": "original",
+            "actor": "zhou",
+            "route": "down",
+            "confirmAt": 200
+          },
+          {
+            "id": 8,
+            "time": 200,
+            "clock": "03:20",
+            "type": "key_accepted",
+            "station": 2,
+            "route": "down",
+            "receiver": "cheng",
+            "count": 1,
+            "receiverFeedback": false
+          },
+          {
+            "id": 9,
+            "time": 210,
+            "clock": "03:30",
+            "type": "depart",
+            "station": 2,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 3
+          },
+          {
+            "id": 10,
+            "time": 360,
+            "clock": "06:00",
+            "type": "dock",
+            "station": 3,
+            "visit": 1,
+            "dockEnd": 390,
+            "sealed": false
+          },
+          {
+            "id": 11,
+            "time": 364,
+            "clock": "06:04",
+            "type": "script_note",
+            "label": "三岛网结、黄铜线和从上往下的冰水",
+            "station": 3
+          },
+          {
+            "id": 12,
+            "time": 368,
+            "clock": "06:08",
+            "type": "select",
+            "station": 3,
+            "visit": 1,
+            "side": "original",
+            "actor": "aye",
+            "route": "up"
+          },
+          {
+            "id": 13,
+            "time": 374,
+            "clock": "06:14",
+            "type": "submit",
+            "station": 3,
+            "visit": 1,
+            "side": "original",
+            "actor": "aye",
+            "route": "up",
+            "confirmAt": 380
+          },
+          {
+            "id": 14,
+            "time": 380,
+            "clock": "06:20",
+            "type": "key_accepted",
+            "station": 3,
+            "route": "up",
+            "receiver": "zhou",
+            "count": 2,
+            "receiverFeedback": false
+          },
+          {
+            "id": 15,
+            "time": 390,
+            "clock": "06:30",
+            "type": "depart",
+            "station": 3,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 4
+          },
+          {
+            "id": 16,
+            "time": 540,
+            "clock": "09:00",
+            "type": "dock",
+            "station": 4,
+            "visit": 1,
+            "dockEnd": 570,
+            "sealed": false
+          },
+          {
+            "id": 17,
+            "time": 548,
+            "clock": "09:08",
+            "type": "record",
+            "station": 4,
+            "side": "original",
+            "visit": 1,
+            "tag": "四岛_两下敲击"
+          },
+          {
+            "id": 18,
+            "time": 551,
+            "clock": "09:11",
+            "type": "script_note",
+            "label": "看见熟悉让位，未低头验证断齿",
+            "station": 4
+          },
+          {
+            "id": 19,
+            "time": 553,
+            "clock": "09:13",
+            "type": "select",
+            "station": 4,
+            "visit": 1,
+            "side": "original",
+            "actor": "lin",
+            "route": "up"
+          },
+          {
+            "id": 20,
+            "time": 561,
+            "clock": "09:21",
+            "type": "submit",
+            "station": 4,
+            "visit": 1,
+            "side": "original",
+            "actor": "lin",
+            "route": "up",
+            "confirmAt": 561
+          },
+          {
+            "id": 21,
+            "time": 561,
+            "clock": "09:21",
+            "type": "wrong",
+            "station": 4,
+            "route": "up",
+            "lockUntil": 651,
+            "recordingDeleted": true,
+            "receiverFeedback": false
+          },
+          {
+            "id": 22,
+            "time": 570,
+            "clock": "09:30",
+            "type": "depart",
+            "station": 4,
+            "visit": 1,
+            "solved": false,
+            "nextStation": 5
+          },
+          {
+            "id": 23,
+            "time": 651,
+            "clock": "10:51",
+            "type": "unlock",
+            "station": 4,
+            "reachable": false
+          },
+          {
+            "id": 24,
+            "time": 720,
+            "clock": "12:00",
+            "type": "dock",
+            "station": 5,
+            "visit": 1,
+            "dockEnd": 750,
+            "sealed": false
+          },
+          {
+            "id": 25,
+            "time": 725,
+            "clock": "12:05",
+            "type": "script_note",
+            "label": "五岛油漆工翻牌后确认牌背楼梯和红掌",
+            "station": 5
+          },
+          {
+            "id": 26,
+            "time": 728,
+            "clock": "12:08",
+            "type": "select",
+            "station": 5,
+            "visit": 1,
+            "side": "original",
+            "actor": "cheng",
+            "route": "down"
+          },
+          {
+            "id": 27,
+            "time": 734,
+            "clock": "12:14",
+            "type": "submit",
+            "station": 5,
+            "visit": 1,
+            "side": "original",
+            "actor": "cheng",
+            "route": "down",
+            "confirmAt": 740
+          },
+          {
+            "id": 28,
+            "time": 740,
+            "clock": "12:20",
+            "type": "key_accepted",
+            "station": 5,
+            "route": "down",
+            "receiver": "ji",
+            "count": 3,
+            "receiverFeedback": false
+          },
+          {
+            "id": 29,
+            "time": 750,
+            "clock": "12:30",
+            "type": "depart",
+            "station": 5,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 6
+          },
+          {
+            "id": 30,
+            "time": 900,
+            "clock": "15:00",
+            "type": "dock",
+            "station": 6,
+            "visit": 1,
+            "dockEnd": 930,
+            "sealed": false
+          },
+          {
+            "id": 31,
+            "time": 905,
+            "clock": "15:05",
+            "type": "script_note",
+            "label": "六岛翻观察窗桥牌、检修斗底红漆",
+            "station": 6
+          },
+          {
+            "id": 32,
+            "time": 908,
+            "clock": "15:08",
+            "type": "select",
+            "station": 6,
+            "visit": 1,
+            "side": "original",
+            "actor": "ji",
+            "route": "down"
+          },
+          {
+            "id": 33,
+            "time": 914,
+            "clock": "15:14",
+            "type": "submit",
+            "station": 6,
+            "visit": 1,
+            "side": "original",
+            "actor": "ji",
+            "route": "down",
+            "confirmAt": 920
+          },
+          {
+            "id": 34,
+            "time": 920,
+            "clock": "15:20",
+            "type": "key_accepted",
+            "station": 6,
+            "route": "down",
+            "receiver": "lin",
+            "count": 4,
+            "receiverFeedback": false
+          },
+          {
+            "id": 35,
+            "time": 930,
+            "clock": "15:30",
+            "type": "depart",
+            "station": 6,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 1
+          },
+          {
+            "id": 36,
+            "time": 1080,
+            "clock": "18:00",
+            "type": "dock",
+            "station": 1,
+            "visit": 2,
+            "dockEnd": 1110,
+            "sealed": false
+          },
+          {
+            "id": 37,
+            "time": 1085,
+            "clock": "18:05",
+            "type": "script_note",
+            "label": "重听首班：船底支架、干铁板接触差异；下窗",
+            "station": 1
+          },
+          {
+            "id": 38,
+            "time": 1091,
+            "clock": "18:11",
+            "type": "select",
+            "station": 1,
+            "visit": 2,
+            "side": "original",
+            "actor": "chen",
+            "route": "down"
+          },
+          {
+            "id": 39,
+            "time": 1100,
+            "clock": "18:20",
+            "type": "submit",
+            "station": 1,
+            "visit": 2,
+            "side": "original",
+            "actor": "chen",
+            "route": "down",
+            "confirmAt": 1106
+          },
+          {
+            "id": 40,
+            "time": 1106,
+            "clock": "18:26",
+            "type": "key_accepted",
+            "station": 1,
+            "route": "down",
+            "receiver": "aye",
+            "count": 5,
+            "receiverFeedback": false
+          },
+          {
+            "id": 41,
+            "time": 1110,
+            "clock": "18:30",
+            "type": "depart",
+            "station": 1,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 2
+          },
+          {
+            "id": 42,
+            "time": 1260,
+            "clock": "21:00",
+            "type": "dock",
+            "station": 2,
+            "visit": 2,
+            "dockEnd": 1290,
+            "sealed": true
+          },
+          {
+            "id": 43,
+            "time": 1260,
+            "clock": "21:00",
+            "type": "sealed_visit",
+            "station": 2
+          },
+          {
+            "id": 44,
+            "time": 1290,
+            "clock": "21:30",
+            "type": "depart",
+            "station": 2,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 3
+          },
+          {
+            "id": 45,
+            "time": 1440,
+            "clock": "24:00",
+            "type": "dock",
+            "station": 3,
+            "visit": 2,
+            "dockEnd": 1470,
+            "sealed": true
+          },
+          {
+            "id": 46,
+            "time": 1440,
+            "clock": "24:00",
+            "type": "sealed_visit",
+            "station": 3
+          },
+          {
+            "id": 47,
+            "time": 1470,
+            "clock": "24:30",
+            "type": "depart",
+            "station": 3,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 4
+          },
+          {
+            "id": 48,
+            "time": 1620,
+            "clock": "27:00",
+            "type": "dock",
+            "station": 4,
+            "visit": 2,
+            "dockEnd": 1650,
+            "sealed": false
+          },
+          {
+            "id": 49,
+            "time": 1621,
+            "clock": "27:01",
+            "type": "script_note",
+            "label": "四岛重泊；新轨道接上窗，另放安全梯",
+            "station": 4
+          },
+          {
+            "id": 50,
+            "time": 1628,
+            "clock": "27:08",
+            "type": "select",
+            "station": 4,
+            "visit": 2,
+            "side": "original",
+            "actor": "lin",
+            "route": "up"
+          },
+          {
+            "id": 51,
+            "time": 1636,
+            "clock": "27:16",
+            "type": "submit",
+            "station": 4,
+            "visit": 2,
+            "side": "original",
+            "actor": "lin",
+            "route": "up",
+            "confirmAt": 1642
+          },
+          {
+            "id": 52,
+            "time": 1642,
+            "clock": "27:22",
+            "type": "key_accepted",
+            "station": 4,
+            "route": "up",
+            "receiver": "chen",
+            "count": 6,
+            "receiverFeedback": false
+          },
+          {
+            "id": 53,
+            "time": 1642,
+            "clock": "27:22",
+            "type": "six_keys",
+            "count": 6,
+            "complete": false,
+            "whiteShipReady": false,
+            "gateOpensAt": 1650
+          },
+          {
+            "id": 54,
+            "time": 1650,
+            "clock": "27:30",
+            "type": "gate_open",
+            "station": 4
+          },
+          {
+            "id": 55,
+            "time": 1650,
+            "clock": "27:30",
+            "type": "depart",
+            "station": 4,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 5
+          }
+        ],
+        "phase": "crossing",
+        "auto": true,
+        "sender": "lin",
+        "senderName": "林序",
+        "recipient": "chen",
+        "recipientName": "陈默",
+        "pending": [],
+        "lastResult": {
+          "time": 1642,
+          "station": 4,
+          "code": "accepted"
+        }
+      },
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 203,
+        "draws": 146,
+        "triangles": 279754,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 4,
+          "lastCost": 16.40000000037253,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3662.2000000011176,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "terminal_six_green": {
+      "pose": [
+        -9.749999999999975,
+        4.4,
+        -412.25
+      ],
+      "fov": 52,
+      "truth": {
+        "variant": "text",
+        "elapsed": 1668,
+        "clock": "27:48",
+        "remaining": 132,
+        "station": 4,
+        "visit": 2,
+        "stopNumber": 10,
+        "docked": false,
+        "dockStart": 1620,
+        "dockEnd": 1650,
+        "dockRemaining": 0,
+        "nextStation": 5,
+        "correctRoute": "up",
+        "correctWindow": "上窗",
+        "selectedRoute": null,
+        "selectedWindow": null,
+        "selections": {
+          "original": null,
+          "mirror": null
+        },
+        "lockedUntil": 651,
+        "lockRemaining": 0,
+        "locks": [
+          0,
+          0,
+          0,
+          651,
+          0,
+          0
+        ],
+        "solved": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "keysCount": 6,
+        "totalCount": 6,
+        "keys": [
+          {
+            "id": "K1",
+            "station": 1,
+            "owner": "chen",
+            "ownerName": "陈默",
+            "recipient": "aye",
+            "recipientName": "阿野",
+            "holder": "aye",
+            "status": "delivered",
+            "deliveredAt": 1100,
+            "confirmedAt": 1106
+          },
+          {
+            "id": "K2",
+            "station": 2,
+            "owner": "zhou",
+            "ownerName": "周之之",
+            "recipient": "cheng",
+            "recipientName": "程希",
+            "holder": "cheng",
+            "status": "delivered",
+            "deliveredAt": 194,
+            "confirmedAt": 200
+          },
+          {
+            "id": "K3",
+            "station": 3,
+            "owner": "aye",
+            "ownerName": "阿野",
+            "recipient": "zhou",
+            "recipientName": "周之之",
+            "holder": "zhou",
+            "status": "delivered",
+            "deliveredAt": 374,
+            "confirmedAt": 380
+          },
+          {
+            "id": "K4",
+            "station": 4,
+            "owner": "lin",
+            "ownerName": "林序",
+            "recipient": "chen",
+            "recipientName": "陈默",
+            "holder": "chen",
+            "status": "delivered",
+            "deliveredAt": 1636,
+            "confirmedAt": 1642
+          },
+          {
+            "id": "K5",
+            "station": 5,
+            "owner": "cheng",
+            "ownerName": "程希",
+            "recipient": "ji",
+            "recipientName": "纪衡",
+            "holder": "ji",
+            "status": "delivered",
+            "deliveredAt": 734,
+            "confirmedAt": 740
+          },
+          {
+            "id": "K6",
+            "station": 6,
+            "owner": "ji",
+            "ownerName": "纪衡",
+            "recipient": "lin",
+            "recipientName": "林序",
+            "holder": "lin",
+            "status": "delivered",
+            "deliveredAt": 914,
+            "confirmedAt": 920
+          }
+        ],
+        "recordings": [
+          {
+            "station": 1,
+            "original": {
+              "station": 1,
+              "visit": 1,
+              "savedAt": 29,
+              "status": "retained",
+              "tag": "一岛_尾音与轻刮",
+              "waveform": [
+                0.2,
+                0.6,
+                0.24,
+                1,
+                0.1
+              ],
+              "description": "首班不交；留最后录音。"
+            },
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 2,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 3,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 4,
+            "original": null,
+            "mirror": null,
+            "clearedAt": 561
+          },
+          {
+            "station": 5,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          },
+          {
+            "station": 6,
+            "original": null,
+            "mirror": null,
+            "clearedAt": null
+          }
+        ],
+        "boarded": [],
+        "boardedCount": 0,
+        "boardingDeadline": null,
+        "whiteShipReady": false,
+        "whiteShipDeparted": false,
+        "crossed": [
+          "aye",
+          "zhou",
+          "cheng",
+          "ji",
+          "lin",
+          "chen"
+        ],
+        "crossedCount": 6,
+        "gateOpensAt": 1650,
+        "gateOpen": true,
+        "successAt": 1668,
+        "complete": true,
+        "failed": false,
+        "events": [
+          {
+            "id": 1,
+            "time": 0,
+            "clock": "00:00",
+            "type": "dock",
+            "station": 1,
+            "visit": 1,
+            "dockEnd": 30
+          },
+          {
+            "id": 2,
+            "time": 29,
+            "clock": "00:29",
+            "type": "record",
+            "station": 1,
+            "side": "original",
+            "visit": 1,
+            "tag": "一岛_尾音与轻刮"
+          },
+          {
+            "id": 3,
+            "time": 30,
+            "clock": "00:30",
+            "type": "depart",
+            "station": 1,
+            "visit": 1,
+            "solved": false,
+            "nextStation": 2
+          },
+          {
+            "id": 4,
+            "time": 180,
+            "clock": "03:00",
+            "type": "dock",
+            "station": 2,
+            "visit": 1,
+            "dockEnd": 210,
+            "sealed": false
+          },
+          {
+            "id": 5,
+            "time": 184,
+            "clock": "03:04",
+            "type": "script_note",
+            "label": "二岛双镜、倒向裂口、实心圆及夹子证据",
+            "station": 2
+          },
+          {
+            "id": 6,
+            "time": 188,
+            "clock": "03:08",
+            "type": "select",
+            "station": 2,
+            "visit": 1,
+            "side": "original",
+            "actor": "zhou",
+            "route": "down"
+          },
+          {
+            "id": 7,
+            "time": 194,
+            "clock": "03:14",
+            "type": "submit",
+            "station": 2,
+            "visit": 1,
+            "side": "original",
+            "actor": "zhou",
+            "route": "down",
+            "confirmAt": 200
+          },
+          {
+            "id": 8,
+            "time": 200,
+            "clock": "03:20",
+            "type": "key_accepted",
+            "station": 2,
+            "route": "down",
+            "receiver": "cheng",
+            "count": 1,
+            "receiverFeedback": false
+          },
+          {
+            "id": 9,
+            "time": 210,
+            "clock": "03:30",
+            "type": "depart",
+            "station": 2,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 3
+          },
+          {
+            "id": 10,
+            "time": 360,
+            "clock": "06:00",
+            "type": "dock",
+            "station": 3,
+            "visit": 1,
+            "dockEnd": 390,
+            "sealed": false
+          },
+          {
+            "id": 11,
+            "time": 364,
+            "clock": "06:04",
+            "type": "script_note",
+            "label": "三岛网结、黄铜线和从上往下的冰水",
+            "station": 3
+          },
+          {
+            "id": 12,
+            "time": 368,
+            "clock": "06:08",
+            "type": "select",
+            "station": 3,
+            "visit": 1,
+            "side": "original",
+            "actor": "aye",
+            "route": "up"
+          },
+          {
+            "id": 13,
+            "time": 374,
+            "clock": "06:14",
+            "type": "submit",
+            "station": 3,
+            "visit": 1,
+            "side": "original",
+            "actor": "aye",
+            "route": "up",
+            "confirmAt": 380
+          },
+          {
+            "id": 14,
+            "time": 380,
+            "clock": "06:20",
+            "type": "key_accepted",
+            "station": 3,
+            "route": "up",
+            "receiver": "zhou",
+            "count": 2,
+            "receiverFeedback": false
+          },
+          {
+            "id": 15,
+            "time": 390,
+            "clock": "06:30",
+            "type": "depart",
+            "station": 3,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 4
+          },
+          {
+            "id": 16,
+            "time": 540,
+            "clock": "09:00",
+            "type": "dock",
+            "station": 4,
+            "visit": 1,
+            "dockEnd": 570,
+            "sealed": false
+          },
+          {
+            "id": 17,
+            "time": 548,
+            "clock": "09:08",
+            "type": "record",
+            "station": 4,
+            "side": "original",
+            "visit": 1,
+            "tag": "四岛_两下敲击"
+          },
+          {
+            "id": 18,
+            "time": 551,
+            "clock": "09:11",
+            "type": "script_note",
+            "label": "看见熟悉让位，未低头验证断齿",
+            "station": 4
+          },
+          {
+            "id": 19,
+            "time": 553,
+            "clock": "09:13",
+            "type": "select",
+            "station": 4,
+            "visit": 1,
+            "side": "original",
+            "actor": "lin",
+            "route": "up"
+          },
+          {
+            "id": 20,
+            "time": 561,
+            "clock": "09:21",
+            "type": "submit",
+            "station": 4,
+            "visit": 1,
+            "side": "original",
+            "actor": "lin",
+            "route": "up",
+            "confirmAt": 561
+          },
+          {
+            "id": 21,
+            "time": 561,
+            "clock": "09:21",
+            "type": "wrong",
+            "station": 4,
+            "route": "up",
+            "lockUntil": 651,
+            "recordingDeleted": true,
+            "receiverFeedback": false
+          },
+          {
+            "id": 22,
+            "time": 570,
+            "clock": "09:30",
+            "type": "depart",
+            "station": 4,
+            "visit": 1,
+            "solved": false,
+            "nextStation": 5
+          },
+          {
+            "id": 23,
+            "time": 651,
+            "clock": "10:51",
+            "type": "unlock",
+            "station": 4,
+            "reachable": false
+          },
+          {
+            "id": 24,
+            "time": 720,
+            "clock": "12:00",
+            "type": "dock",
+            "station": 5,
+            "visit": 1,
+            "dockEnd": 750,
+            "sealed": false
+          },
+          {
+            "id": 25,
+            "time": 725,
+            "clock": "12:05",
+            "type": "script_note",
+            "label": "五岛油漆工翻牌后确认牌背楼梯和红掌",
+            "station": 5
+          },
+          {
+            "id": 26,
+            "time": 728,
+            "clock": "12:08",
+            "type": "select",
+            "station": 5,
+            "visit": 1,
+            "side": "original",
+            "actor": "cheng",
+            "route": "down"
+          },
+          {
+            "id": 27,
+            "time": 734,
+            "clock": "12:14",
+            "type": "submit",
+            "station": 5,
+            "visit": 1,
+            "side": "original",
+            "actor": "cheng",
+            "route": "down",
+            "confirmAt": 740
+          },
+          {
+            "id": 28,
+            "time": 740,
+            "clock": "12:20",
+            "type": "key_accepted",
+            "station": 5,
+            "route": "down",
+            "receiver": "ji",
+            "count": 3,
+            "receiverFeedback": false
+          },
+          {
+            "id": 29,
+            "time": 750,
+            "clock": "12:30",
+            "type": "depart",
+            "station": 5,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 6
+          },
+          {
+            "id": 30,
+            "time": 900,
+            "clock": "15:00",
+            "type": "dock",
+            "station": 6,
+            "visit": 1,
+            "dockEnd": 930,
+            "sealed": false
+          },
+          {
+            "id": 31,
+            "time": 905,
+            "clock": "15:05",
+            "type": "script_note",
+            "label": "六岛翻观察窗桥牌、检修斗底红漆",
+            "station": 6
+          },
+          {
+            "id": 32,
+            "time": 908,
+            "clock": "15:08",
+            "type": "select",
+            "station": 6,
+            "visit": 1,
+            "side": "original",
+            "actor": "ji",
+            "route": "down"
+          },
+          {
+            "id": 33,
+            "time": 914,
+            "clock": "15:14",
+            "type": "submit",
+            "station": 6,
+            "visit": 1,
+            "side": "original",
+            "actor": "ji",
+            "route": "down",
+            "confirmAt": 920
+          },
+          {
+            "id": 34,
+            "time": 920,
+            "clock": "15:20",
+            "type": "key_accepted",
+            "station": 6,
+            "route": "down",
+            "receiver": "lin",
+            "count": 4,
+            "receiverFeedback": false
+          },
+          {
+            "id": 35,
+            "time": 930,
+            "clock": "15:30",
+            "type": "depart",
+            "station": 6,
+            "visit": 1,
+            "solved": true,
+            "nextStation": 1
+          },
+          {
+            "id": 36,
+            "time": 1080,
+            "clock": "18:00",
+            "type": "dock",
+            "station": 1,
+            "visit": 2,
+            "dockEnd": 1110,
+            "sealed": false
+          },
+          {
+            "id": 37,
+            "time": 1085,
+            "clock": "18:05",
+            "type": "script_note",
+            "label": "重听首班：船底支架、干铁板接触差异；下窗",
+            "station": 1
+          },
+          {
+            "id": 38,
+            "time": 1091,
+            "clock": "18:11",
+            "type": "select",
+            "station": 1,
+            "visit": 2,
+            "side": "original",
+            "actor": "chen",
+            "route": "down"
+          },
+          {
+            "id": 39,
+            "time": 1100,
+            "clock": "18:20",
+            "type": "submit",
+            "station": 1,
+            "visit": 2,
+            "side": "original",
+            "actor": "chen",
+            "route": "down",
+            "confirmAt": 1106
+          },
+          {
+            "id": 40,
+            "time": 1106,
+            "clock": "18:26",
+            "type": "key_accepted",
+            "station": 1,
+            "route": "down",
+            "receiver": "aye",
+            "count": 5,
+            "receiverFeedback": false
+          },
+          {
+            "id": 41,
+            "time": 1110,
+            "clock": "18:30",
+            "type": "depart",
+            "station": 1,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 2
+          },
+          {
+            "id": 42,
+            "time": 1260,
+            "clock": "21:00",
+            "type": "dock",
+            "station": 2,
+            "visit": 2,
+            "dockEnd": 1290,
+            "sealed": true
+          },
+          {
+            "id": 43,
+            "time": 1260,
+            "clock": "21:00",
+            "type": "sealed_visit",
+            "station": 2
+          },
+          {
+            "id": 44,
+            "time": 1290,
+            "clock": "21:30",
+            "type": "depart",
+            "station": 2,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 3
+          },
+          {
+            "id": 45,
+            "time": 1440,
+            "clock": "24:00",
+            "type": "dock",
+            "station": 3,
+            "visit": 2,
+            "dockEnd": 1470,
+            "sealed": true
+          },
+          {
+            "id": 46,
+            "time": 1440,
+            "clock": "24:00",
+            "type": "sealed_visit",
+            "station": 3
+          },
+          {
+            "id": 47,
+            "time": 1470,
+            "clock": "24:30",
+            "type": "depart",
+            "station": 3,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 4
+          },
+          {
+            "id": 48,
+            "time": 1620,
+            "clock": "27:00",
+            "type": "dock",
+            "station": 4,
+            "visit": 2,
+            "dockEnd": 1650,
+            "sealed": false
+          },
+          {
+            "id": 49,
+            "time": 1621,
+            "clock": "27:01",
+            "type": "script_note",
+            "label": "四岛重泊；新轨道接上窗，另放安全梯",
+            "station": 4
+          },
+          {
+            "id": 50,
+            "time": 1628,
+            "clock": "27:08",
+            "type": "select",
+            "station": 4,
+            "visit": 2,
+            "side": "original",
+            "actor": "lin",
+            "route": "up"
+          },
+          {
+            "id": 51,
+            "time": 1636,
+            "clock": "27:16",
+            "type": "submit",
+            "station": 4,
+            "visit": 2,
+            "side": "original",
+            "actor": "lin",
+            "route": "up",
+            "confirmAt": 1642
+          },
+          {
+            "id": 52,
+            "time": 1642,
+            "clock": "27:22",
+            "type": "key_accepted",
+            "station": 4,
+            "route": "up",
+            "receiver": "chen",
+            "count": 6,
+            "receiverFeedback": false
+          },
+          {
+            "id": 53,
+            "time": 1642,
+            "clock": "27:22",
+            "type": "six_keys",
+            "count": 6,
+            "complete": false,
+            "whiteShipReady": false,
+            "gateOpensAt": 1650
+          },
+          {
+            "id": 54,
+            "time": 1650,
+            "clock": "27:30",
+            "type": "gate_open",
+            "station": 4
+          },
+          {
+            "id": 55,
+            "time": 1650,
+            "clock": "27:30",
+            "type": "depart",
+            "station": 4,
+            "visit": 2,
+            "solved": true,
+            "nextStation": 5
+          },
+          {
+            "id": 56,
+            "time": 1656,
+            "clock": "27:36",
+            "type": "cross",
+            "actor": "aye",
+            "count": 1
+          },
+          {
+            "id": 57,
+            "time": 1658,
+            "clock": "27:38",
+            "type": "cross",
+            "actor": "zhou",
+            "count": 2
+          },
+          {
+            "id": 58,
+            "time": 1660,
+            "clock": "27:40",
+            "type": "cross",
+            "actor": "cheng",
+            "count": 3
+          },
+          {
+            "id": 59,
+            "time": 1662,
+            "clock": "27:42",
+            "type": "cross",
+            "actor": "ji",
+            "count": 4
+          },
+          {
+            "id": 60,
+            "time": 1665,
+            "clock": "27:45",
+            "type": "cross",
+            "actor": "lin",
+            "count": 5
+          },
+          {
+            "id": 61,
+            "time": 1668,
+            "clock": "27:48",
+            "type": "cross",
+            "actor": "chen",
+            "count": 6
+          },
+          {
+            "id": 62,
+            "time": 1668,
+            "clock": "27:48",
+            "type": "complete",
+            "reason": "six_keys_six_originals_cross",
+            "keys": 6,
+            "crossed": 6
+          }
+        ],
+        "phase": "complete",
+        "auto": true,
+        "sender": "lin",
+        "senderName": "林序",
+        "recipient": "chen",
+        "recipientName": "陈默",
+        "pending": [],
+        "lastResult": {
+          "time": 1642,
+          "station": 4,
+          "code": "accepted"
+        }
+      },
+      "stats": {
+        "loaded": [
+          1,
+          4
+        ],
+        "geometry": 3438,
+        "textures": 138,
+        "programs": 203,
+        "draws": 564,
+        "triangles": 338192,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 5,
+          "lastCost": 26,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 3,
+          "shoreSegments": 370,
+          "shorePosts": 148,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 3839.2999999988824,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline5_upper": {
+      "pose": [
+        -327.96128644497855,
+        1.55,
+        -43.39438896164708
+      ],
+      "fov": 43.89434519337766,
+      "stats": {
+        "loaded": [
+          1,
+          4,
+          5
+        ],
+        "geometry": 4302,
+        "textures": 147,
+        "programs": 214,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 6,
+          "lastCost": 967.4000000003725,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 4,
+          "shoreSegments": 406,
+          "shorePosts": 151,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 8198.400000000373,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline5_lower": {
+      "pose": [
+        -327.96128644497855,
+        -1.55,
+        -43.39438896164708
+      ],
+      "fov": 44.163601084341586,
+      "stats": {
+        "loaded": [
+          1,
+          4,
+          5
+        ],
+        "geometry": 4302,
+        "textures": 147,
+        "programs": 215,
+        "draws": 2442,
+        "triangles": 1161232,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 7,
+          "lastCost": 97.79999999888241,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 5,
+          "shoreSegments": 368,
+          "shorePosts": 102,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 5073.5999999996275,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline6_upper": {
+      "pose": [
+        -180.18659758202847,
+        1.55,
+        270.3076581449592
+      ],
+      "fov": 36.640895604682406,
+      "stats": {
+        "loaded": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "geometry": 5130,
+        "textures": 153,
+        "programs": 229,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 8,
+          "lastCost": 1691.7999999988824,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 1,
+          "hullSamples": 361,
+          "shoreBuilds": 6,
+          "shoreSegments": 390,
+          "shorePosts": 159,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 8579.39999999851,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    },
+    "waterline6_lower": {
+      "pose": [
+        -180.18659758202847,
+        -1.55,
+        270.3076581449592
+      ],
+      "fov": 40.49142680351841,
+      "stats": {
+        "loaded": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "geometry": 5130,
+        "textures": 153,
+        "programs": 229,
+        "draws": 2728,
+        "triangles": 1007524,
+        "heap": 254000000,
+        "reflection": {
+          "mode": "lower",
+          "passes": 9,
+          "lastCost": 45.80000000074506,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": -1,
+          "hullSamples": 361,
+          "shoreBuilds": 7,
+          "shoreSegments": 368,
+          "shorePosts": 0,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": 4886.9000000003725,
+          "target": [
+            384,
+            240
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      }
+    }
+  },
+  "errors": [],
+  "httpErrors": []
+}

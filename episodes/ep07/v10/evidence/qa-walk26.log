@@ -1,0 +1,305 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+
+=== text actual persistent multi-station walk ===
+PASS 1 first dock: physical recording and abstain {"id":1,"visit":1,"senderFrames":460,"receiverFrames":960,"route":"abstain"}
+PASS 2 original physical delivery {"id":2,"visit":1,"senderFrames":386,"receiverFrames":960,"route":"down","wrong":false}
+PASS 3 original physical delivery {"id":3,"visit":1,"senderFrames":438,"receiverFrames":960,"route":"up","wrong":false}
+PASS 4 first dock: actual wrong window, returned key and local 90s lock {"id":4,"visit":1,"senderFrames":364,"receiverFrames":960,"route":"up","wrong":true}
+PASS 4 lock boundary and no docking at expiry {"lockExpires":651}
+PASS 5 original physical delivery {"id":5,"visit":1,"senderFrames":290,"receiverFrames":960,"route":"down","wrong":false}
+PASS 6 original physical delivery {"id":6,"visit":1,"senderFrames":438,"receiverFrames":960,"route":"down","wrong":false}
+PASS 1 second dock: retained first recording, actual remaining key {"id":1,"visit":2,"senderFrames":396,"receiverFrames":960,"route":"down","wrong":false}
+PASS 2,3 second dock: actual sealed selector rejects duplicate {"count":5,"physicalFrames":824}
+PASS 4 second dock: actual moving rack pin changes from lower to upper socket {"rackY":[-2.06,-0.6000000000000001],"pin":[-0.22,-0.02]}
+PASS 4 second dock before 27:08: actual contact refusal (route change) {"id":4,"visit":2,"senderFrames":300,"receiverFrames":960,"route":"up","early":true}
+PASS 4 second dock 27:08: actual changed upper socket and 6th key {"id":4,"visit":2,"senderFrames":300,"receiverFrames":960,"route":"up","wrong":false}
+PASS persistent state final: all six keys, not yet ended {"keys":6,"elapsed":1629,"phase":"await_gate","worldContactCount":18}
+SUMMARY text 13 / 13
+
+=== v3 actual persistent multi-station walk ===
+PASS 1 first dock: physical recording and abstain {"id":1,"visit":1,"senderFrames":460,"receiverFrames":960,"route":"abstain"}
+PASS 2 original physical delivery {"id":2,"visit":1,"senderFrames":386,"receiverFrames":960,"route":"up","wrong":false}
+PASS 3 original physical delivery {"id":3,"visit":1,"senderFrames":438,"receiverFrames":960,"route":"down","wrong":false}
+PASS 4 first dock: actual wrong window, returned key and local 90s lock {"id":4,"visit":1,"senderFrames":364,"receiverFrames":960,"route":"up","wrong":true}
+PASS 4 lock boundary and no docking at expiry {"lockExpires":651}
+PASS 5 original physical delivery {"id":5,"visit":1,"senderFrames":290,"receiverFrames":960,"route":"down","wrong":false}
+PASS 6 original physical delivery {"id":6,"visit":1,"senderFrames":438,"receiverFrames":960,"route":"down","wrong":false}
+PASS 1 second dock: retained first recording, actual remaining key {"id":1,"visit":2,"senderFrames":396,"receiverFrames":960,"route":"down","wrong":false}
+PASS 2,3 second dock: actual sealed selector rejects duplicate {"count":5,"physicalFrames":824}
+PASS 4 second dock: actual moving rack pin changes from lower to upper socket {"rackY":[-2.06,-0.6000000000000001],"pin":[-0.22,-0.02]}
+PASS 4 second dock before 27:08: actual contact refusal (route change) {"id":4,"visit":2,"senderFrames":300,"receiverFrames":960,"route":"up","early":true}
+PASS 4 second dock 27:08: actual changed upper socket and 6th key {"id":4,"visit":2,"senderFrames":300,"receiverFrames":960,"route":"up","wrong":false}
+PASS persistent state final: all six keys, not yet ended {"keys":6,"elapsed":1629,"phase":"boarding","worldContactCount":18}
+SUMMARY v3 13 / 13
+{
+  "results": [
+    {
+      "variant": "text",
+      "name": "1 first dock: physical recording and abstain",
+      "ok": true,
+      "id": 1,
+      "visit": 1,
+      "senderFrames": 460,
+      "receiverFrames": 960,
+      "route": "abstain"
+    },
+    {
+      "variant": "text",
+      "name": "2 original physical delivery",
+      "ok": true,
+      "id": 2,
+      "visit": 1,
+      "senderFrames": 386,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "text",
+      "name": "3 original physical delivery",
+      "ok": true,
+      "id": 3,
+      "visit": 1,
+      "senderFrames": 438,
+      "receiverFrames": 960,
+      "route": "up",
+      "wrong": false
+    },
+    {
+      "variant": "text",
+      "name": "4 first dock: actual wrong window, returned key and local 90s lock",
+      "ok": true,
+      "id": 4,
+      "visit": 1,
+      "senderFrames": 364,
+      "receiverFrames": 960,
+      "route": "up",
+      "wrong": true
+    },
+    {
+      "variant": "text",
+      "name": "4 lock boundary and no docking at expiry",
+      "ok": true,
+      "lockExpires": 651
+    },
+    {
+      "variant": "text",
+      "name": "5 original physical delivery",
+      "ok": true,
+      "id": 5,
+      "visit": 1,
+      "senderFrames": 290,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "text",
+      "name": "6 original physical delivery",
+      "ok": true,
+      "id": 6,
+      "visit": 1,
+      "senderFrames": 438,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "text",
+      "name": "1 second dock: retained first recording, actual remaining key",
+      "ok": true,
+      "id": 1,
+      "visit": 2,
+      "senderFrames": 396,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "text",
+      "name": "2,3 second dock: actual sealed selector rejects duplicate",
+      "ok": true,
+      "count": 5,
+      "physicalFrames": 824
+    },
+    {
+      "variant": "text",
+      "name": "4 second dock: actual moving rack pin changes from lower to upper socket",
+      "ok": true,
+      "rackY": [
+        -2.06,
+        -0.6000000000000001
+      ],
+      "pin": [
+        -0.22,
+        -0.02
+      ]
+    },
+    {
+      "variant": "text",
+      "name": "4 second dock before 27:08: actual contact refusal (route change)",
+      "ok": true,
+      "id": 4,
+      "visit": 2,
+      "senderFrames": 300,
+      "receiverFrames": 960,
+      "route": "up",
+      "early": true
+    },
+    {
+      "variant": "text",
+      "name": "4 second dock 27:08: actual changed upper socket and 6th key",
+      "ok": true,
+      "id": 4,
+      "visit": 2,
+      "senderFrames": 300,
+      "receiverFrames": 960,
+      "route": "up",
+      "wrong": false
+    },
+    {
+      "variant": "text",
+      "name": "persistent state final: all six keys, not yet ended",
+      "ok": true,
+      "keys": 6,
+      "elapsed": 1629,
+      "phase": "await_gate",
+      "worldContactCount": 18
+    },
+    {
+      "variant": "v3",
+      "name": "1 first dock: physical recording and abstain",
+      "ok": true,
+      "id": 1,
+      "visit": 1,
+      "senderFrames": 460,
+      "receiverFrames": 960,
+      "route": "abstain"
+    },
+    {
+      "variant": "v3",
+      "name": "2 original physical delivery",
+      "ok": true,
+      "id": 2,
+      "visit": 1,
+      "senderFrames": 386,
+      "receiverFrames": 960,
+      "route": "up",
+      "wrong": false
+    },
+    {
+      "variant": "v3",
+      "name": "3 original physical delivery",
+      "ok": true,
+      "id": 3,
+      "visit": 1,
+      "senderFrames": 438,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "v3",
+      "name": "4 first dock: actual wrong window, returned key and local 90s lock",
+      "ok": true,
+      "id": 4,
+      "visit": 1,
+      "senderFrames": 364,
+      "receiverFrames": 960,
+      "route": "up",
+      "wrong": true
+    },
+    {
+      "variant": "v3",
+      "name": "4 lock boundary and no docking at expiry",
+      "ok": true,
+      "lockExpires": 651
+    },
+    {
+      "variant": "v3",
+      "name": "5 original physical delivery",
+      "ok": true,
+      "id": 5,
+      "visit": 1,
+      "senderFrames": 290,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "v3",
+      "name": "6 original physical delivery",
+      "ok": true,
+      "id": 6,
+      "visit": 1,
+      "senderFrames": 438,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "v3",
+      "name": "1 second dock: retained first recording, actual remaining key",
+      "ok": true,
+      "id": 1,
+      "visit": 2,
+      "senderFrames": 396,
+      "receiverFrames": 960,
+      "route": "down",
+      "wrong": false
+    },
+    {
+      "variant": "v3",
+      "name": "2,3 second dock: actual sealed selector rejects duplicate",
+      "ok": true,
+      "count": 5,
+      "physicalFrames": 824
+    },
+    {
+      "variant": "v3",
+      "name": "4 second dock: actual moving rack pin changes from lower to upper socket",
+      "ok": true,
+      "rackY": [
+        -2.06,
+        -0.6000000000000001
+      ],
+      "pin": [
+        -0.22,
+        -0.02
+      ]
+    },
+    {
+      "variant": "v3",
+      "name": "4 second dock before 27:08: actual contact refusal (route change)",
+      "ok": true,
+      "id": 4,
+      "visit": 2,
+      "senderFrames": 300,
+      "receiverFrames": 960,
+      "route": "up",
+      "early": true
+    },
+    {
+      "variant": "v3",
+      "name": "4 second dock 27:08: actual changed upper socket and 6th key",
+      "ok": true,
+      "id": 4,
+      "visit": 2,
+      "senderFrames": 300,
+      "receiverFrames": 960,
+      "route": "up",
+      "wrong": false
+    },
+    {
+      "variant": "v3",
+      "name": "persistent state final: all six keys, not yet ended",
+      "ok": true,
+      "keys": 6,
+      "elapsed": 1629,
+      "phase": "boarding",
+      "worldContactCount": 18
+    }
+  ],
+  "passed": 26,
+  "total": 26
+}

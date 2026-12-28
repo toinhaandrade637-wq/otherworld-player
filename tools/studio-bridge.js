@@ -30,7 +30,7 @@ const V3_THUMBS={
  darkbox:'episodes/ep07/v3/evidence/darkbox.jpg',
 };
 const CAM_GROUP={
- overview:'整体',dock:'海岛与船',horizon:'海岛与船',human:'交接空间',detail:'物证',
+ overview:'整体',dock:'海岛与船',horizon:'海岛与船',waterline:'海岛与船',human:'交接空间',detail:'物证',work:'交接空间',passenger:'交接空间',routechart:'道具',wristscan:'道具',
  corridor:'船舱',keys:'道具',darkbox:'暗箱',terminal:'终局',
  cabin:'船舱',handoff:'交接空间',shore:'海岛与船',aerial:'整体',hero:'海岛与船',
 };
@@ -80,6 +80,7 @@ function ep07Adapter(where,outerFrame){
    else if(e.id==='interior'){camKey='corridor';modified=false;}
    else if(e.dataset.station){camKey='dock';modified=false;}
    else if(e.id==='manual'||e.id==='retry'||e.id==='next'){camKey='dock';modified=false;}
+   else if(e.id==='evidence'&&w.ep07?.sessionKind?.()==='director'){camKey=Number(d.querySelector('#stations .current')?.dataset.station)===6?'handoff':'detail';modified=false;}
    else if(e.id==='dive'){modified=true;}else if(e.id==='walk'&&prevWalk){camKey='human';modified=false;}else if(e.id==='figures'){figureTouched=true;}
    queueMicrotask(()=>publish());
  }
@@ -89,14 +90,14 @@ function ep07Adapter(where,outerFrame){
  function cameraRows(){
   let a=Array.from(d.querySelectorAll('button[data-cam]'));if($('overview'))a.unshift($('overview'));
   const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
-  const actualKey=freeWalk()?(freeState().cameraKey||camKey):camKey;const active=actualKey==='dock'&&mode==='lower'?'dock-lower':actualKey;
+  const preview=w.ep07?.stage2DirectorState?.(),directorKey=preview?.active&&preview.follow?({mirror:'detail',handoff:'handoff',clip:'darkbox'})[preview.shot]:null;const actualKey=freeWalk()?(freeState().cameraKey||camKey):(directorKey||camKey);const active=actualKey==='dock'&&mode==='lower'?'dock-lower':actualKey;
   const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null; const sameThumb=id=>meta?.stationShots?.[station+':'+(id==='dock'?'upper':mode)]?.[id]||null;
   let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=!!sameThumb(id)||(station===1&&mode==='upper'&&!!thumbFor(id,true)),thumb=sameThumb(id)||thumbFor(id,allow);
-    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkBlocked()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V9 已验证实景机位'}:{})};});
+    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',mode:id==='dock'?'upper':mode,station,active:id===active,disabled:walkBlocked()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 当前版本真实实景机位'}:{})};});
   // A real compound preset: native lower gravity button then native dock camera.
   // It is not a fabricated data-cam or duplicated island model.
   if(d.querySelector('[data-mode="lower"]')&&cameraButton('dock')){
-    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkBlocked()||isDisabled(cameraButton('dock')),thumb:meta?.stationShots?.[station+':lower']?.dock||null,thumbDisabled:!meta?.stationShots?.[station+':lower']?.dock};
+    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',mode:'lower',station,active:active==='dock-lower',disabled:walkBlocked()||isDisabled(cameraButton('dock')),thumb:meta?.stationShots?.[station+':lower']?.dock||null,thumbDisabled:!meta?.stationShots?.[station+':lower']?.dock};
     rows.splice(Math.max(0,rows.findIndex(c=>c.id==='dock'))+1,0,lower);
   }
   return rows;
@@ -113,7 +114,7 @@ function ep07Adapter(where,outerFrame){
   e.click();camKey=compound?'dock':id;modified=false;return true;
  }
  function collect(){
-  const actions=new Map(),G=[];
+  const actions=new Map(),G=[],director=w.ep07?.sessionKind?.()==='director',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1);
   const group=(id,label)=>{let g={id,label,items:[]};G.push(g);return g;};
   function add(g,id,el,opt={}){
    if(!el)return;
@@ -138,12 +139,12 @@ function ep07Adapter(where,outerFrame){
   }
   const route=group('route','路线和时间');
   for(const e of d.querySelectorAll('#stations [data-station]')){const id='station:'+e.dataset.station;add(route,id,e,{disabled:walkBlocked()||isDisabled(e),after(){camKey='dock';modified=false;}});if(freeWalk())actions.set(id,async()=>{const ok=await walkCall(()=>w.ep07.walkToStation?.(Number(e.dataset.station)));if(ok){camKey=freeState().cameraKey||'dock';modified=false;}return ok;});}
-  add(route,'route:paths',$('route'),{type:'toggle'});
+  add(route,'route:paths',$('route'),{type:'toggle',disabled:!director||walkActive()||isDisabled($('route'))});
   add(route,'time:play',$('play'),{type:'toggle',active:/暂停/.test(cleanText($('play'))),disabled:walkActive()||isDisabled($('play'))});
   add(route,'time:speed',$('speed'),{label:'演示速度'});
   add(route,'time:timeline',$('timeline'),{label:'全局时间轴',disabled:walkActive()||isDisabled($('timeline'))});
   const space=group('space','空间与重力');
-  for(const e of d.querySelectorAll('button[data-mode]')){const face=e.dataset.mode,id='mode:'+face;add(space,id,e,{type:'toggle',disabled:walkBlocked()||isDisabled(e)||(freeWalk()&&!['upper','lower'].includes(face))});if(freeWalk())actions.set(id,()=>['upper','lower'].includes(face)?walkCall(()=>w.ep07.walkToFace?.(face)):false);}
+  for(const e of d.querySelectorAll('button[data-mode]')){const face=e.dataset.mode,id='mode:'+face;add(space,id,e,{type:'toggle',disabled:walkBlocked()||isDisabled(e)||(!director&&face==='section')||(freeWalk()&&!['upper','lower'].includes(face))});if(freeWalk())actions.set(id,()=>['upper','lower'].includes(face)?walkCall(()=>w.ep07.walkToFace?.(face)):false);}
   add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
   // Single actual observer walk mode. No independent ship/shore entry or fake click.
   if(typeof w.ep07?.openWalkAtCamera==='function'){
@@ -156,19 +157,35 @@ function ep07Adapter(where,outerFrame){
   add(space,'space:interior',$('interior'),{disabled:walkBlocked()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});if(freeWalk())actions.set('space:interior',()=>setCamera('corridor'));
   add(space,'space:wristscan',$('scanWrist'),{disabled:walkActive()||isDisabled($('scanWrist'))});
   if($('predictionPreview')&&!$('predictionPreview').hidden)add(space,'space:prediction',$('predictionPreview'));
-  if($('equipmentDemo')&&!$('equipmentDemo').hidden)add(space,'space:equipment',$('equipmentDemo'),{disabled:walkActive()||isDisabled($('equipmentDemo'))});
+  if(director&&$('equipmentDemo')&&!$('equipmentDemo').hidden)add(space,'space:equipment',$('equipmentDemo'),{disabled:walkActive()||isDisabled($('equipmentDemo'))});
+  // Exactly one context-specific evidence entry. Do not expose any director
+  // evidence commands or labels in formal/lab mode. The actual APIs report success.
+  if(director&&$('variant')?.value==='text'&&[2,5,6].includes(station)&&$('evidence')){
+   const labels={2:'双镜观察',5:'红牌物证',6:'回纸证据'},id='space:evidence',disabled=walkActive()||walkPending();
+   space.items.push({id,label:labels[station],type:'button',active:false,disabled});
+   actions.set(id,()=>{if(disabled||w.ep07?.sessionKind?.()!=='director')return false;
+    let result=false;if(station===2){const p=w.ep07.stage2DirectorState?.();result=w.ep07.previewStage2?.(p?.active&&p.face==='A'?'B':'A');if(result===true){camKey='detail';modified=false;}}
+    else if(station===5){const p=w.ep07.stage5EvidenceState?.(),beat=p?.beat==='film'?'red':p?.beat==='red'?'stamp':'film';result=w.ep07.previewStage5Evidence?.(beat);if(result!==false&&result?.ok!==false){camKey='detail';modified=false;}}
+    else{result=w.ep07.previewPaper?.();if(result===true){camKey='handoff';modified=false;}}
+    return !!result&&result?.ok!==false;
+   });
+  }
+  if(director&&$('inspectCarrier')&&!$('inspectCarrier').hidden){
+   const id='space:inspection',disabled=walkActive()||walkPending()||isDisabled($('inspectCarrier'))||/暂停/.test(cleanText($('play')));space.items.push({id,label:'检修斗证据',type:'button',active:false,disabled,description:'完成红牌盖印后查看实物检修斗轨迹'});actions.set(id,()=>!disabled&&w.ep07?.sessionKind?.()==='director'&&w.ep07.previewInspection?.()===true);
+  }
   add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
+  if(camKey==='vessel'&&w.ep07?.setShipExteriorView){const current=w.ep07.getShipExteriorView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['side','正侧'],['angle','斜侧'],['pad','压舷近景']]){const key='space:vessel:'+id,disabled=walkActive()||walkPending()||(id==='pad'&&!st.docked);space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setShipExteriorView(id)===true);}}
   const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit){lightingInit=true;if(L.getMode(w)==='original'){try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}}}const active=L.getMode(w);for(const [mode,label] of [['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']]){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
   const settings=group('settings','观察设置');
   add(settings,'settings:quality',$('quality'),{label:'画质'});
   add(settings,'settings:reset',$('reset'),{disabled:walkActive()||isDisabled($('reset')),after(){modified=false;}});
   const rule=group('rule','规则与实走');
   add(rule,'rule:panel',$('tabRule'),{label:'打开原生规则面板',before(){toggleNativePanel(true,'rule');}});
-  add(rule,'rule:walk',$('walk'),{before(){if(!walkActive())toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
+  add(rule,'rule:walk',$('walk'),{label:'分站交接训练',before(){if(!walkActive())toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
   add(rule,'rule:campaign',$('campaign'),{before(){toggleNativePanel(true,'rule');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
-  add(rule,'rule:terminalwalk',$('walkTerminal'),{before(){toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
-  add(rule,'rule:variant',$('variant'),{label:'剧本规则版本',description:'切换版本会按照原规则重置挑战',after(){camKey='dock';modified=false;}});
-  add(rule,'rule:manual',$('manual'),{before(){toggleNativePanel(true,'rule');},description:'切换自动/手动会按场景原规则重置进度'});
+  add(rule,'rule:terminalwalk',$('walkTerminal'),{label:'终局越界校验',before(){toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
+  add(rule,'rule:variant',$('variant'),{label:'剧本规则版本',description:'不同剧本版本独立保存进度',after(){camKey='dock';modified=false;}});
+  add(rule,'rule:manual',$('manual'),{before(){toggleNativePanel(true,'rule');},description:'导演与正式试炼分别保留进度'});
   return {groups:G.filter(x=>x.items.length),actions};
  }
  function snapshot(){

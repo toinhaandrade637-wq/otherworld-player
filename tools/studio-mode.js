@@ -24,7 +24,7 @@
 
  html.ow-studio-ep07 #toast.hide{display:none!important}
  html.ow-studio-ep07 #toast:not(.hide){display:block!important;left:10px!important;bottom:12px!important;max-width:min(75vw,440px)!important}
- html.ow-studio-ep07 body.ow-studio-gameplay .hud{display:block!important;top:10px!important;left:10px!important;right:auto!important;width:128px!important;min-width:0!important;padding:6px 8px!important;background:#12221fe0!important;border-radius:6px!important;box-shadow:none!important}
+ html.ow-studio-ep07 body.ow-studio-gameplay .hud{display:block!important;top:72px!important;left:10px!important;right:auto!important;width:128px!important;min-width:0!important;padding:6px 8px!important;background:#12221fe0!important;border-radius:6px!important;box-shadow:none!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud #phase{display:none!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud .clock{font-size:21px!important;margin:0!important}
  html.ow-studio-ep07 body.ow-studio-gameplay .hud .slots{margin:4px 0!important;gap:3px!important}
@@ -38,11 +38,12 @@
  html.ow-studio-ep07 #scenePanel .tabs{border-radius:9px 9px 0 0}
  html.ow-studio-ep07 #scenePanel #collapse{display:block!important}
  html.ow-studio-ep07 body.ow-studio-controls-open .hud{opacity:.84}
- @media(max-width:720px){
-  html.ow-studio-ep07 body.ow-studio-controls-open #scenePanel{top:8px!important;bottom:8px!important;right:var(--ow-studio-edge,8px)!important;left:auto!important;width:min(335px,calc(100vw - var(--ow-studio-edge,8px) - 8px))!important;max-width:calc(100vw - 16px)!important}
+ @media(max-width:820px){
+  html.ow-studio-ep07 body.ow-studio-controls-open #scenePanel{top:58px!important;bottom:8px!important;right:var(--ow-studio-edge,8px)!important;left:auto!important;width:min(335px,calc(100vw - var(--ow-studio-edge,8px) - 8px))!important;max-width:calc(100vw - 16px)!important}
   html.ow-studio-ep07 body.ow-studio-controls-open:not(.ow-studio-gameplay) #drawerBackdrop{display:block!important}
-  html.ow-studio-ep07 body.ow-studio-gameplay .hud{top:8px!important;left:8px!important}
- }`;
+  html.ow-studio-ep07 body.ow-studio-gameplay .hud{top:58px!important;left:8px!important}
+ }
+ @media(max-height:560px){html.ow-studio-ep07 body.ow-studio-islandwalk #islandWalkPanel{bottom:clamp(104px,26vh,150px)!important;left:12px!important;max-width:min(260px,calc(100vw - 80px))!important}}`;
  const options={
   look:{tab:'tabLook',target:'lookPanel'},camera:{tab:'tabLook',target:'lookPanel'},
   rule:{tab:'tabRule',target:'gamePanel'},rules:{tab:'tabRule',target:'gamePanel'},
@@ -61,7 +62,7 @@
   html.classList.add('ow-studio-ep07');
   const nativeOpen=()=>!body.classList.contains('collapsed')&&(w.innerWidth>720||body.classList.contains('panelOpen'));
   function autoPlaying(){
-    return !!w.ep07?.walk?.active||!!w.ep07?.islandWalk?.active||!!(el('walkControls')&&!el('walkControls').classList.contains('hide'))||/^Ⅱ/.test(el('play')?.textContent?.trim()||'');
+    return !!w.ep07?.walk?.active||!!w.ep07?.islandWalk?.active||!!(el('walkControls')&&!el('walkControls').classList.contains('hide'))||(w.ep07?.sessionKind?.()!=='director'&&/^Ⅱ/.test(el('play')?.textContent?.trim()||''));
   }
   function setClass(key,on){if(body.classList.contains(key)!==!!on)body.classList.toggle(key,!!on);}
   function state(){return {kind:'ep07',available:true,open:nativeOpen(),gameplay:forced===null?autoPlaying():!!forced,category:cat};}

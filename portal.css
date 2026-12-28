@@ -44,3 +44,12 @@ body:has(#stage-poster:not([hidden])) .shot-actions .hint{visibility:hidden}
  .studio-header .top-actions .icon-button,.studio-header .top-actions .pill{height:44px;min-height:44px;min-width:44px}
  .studio-header .top-actions .icon-button{width:44px}
 }
+
+/* Keep the single root walk button and the native drawer mutually exclusive.
+   On narrow screens reserve the top action band rather than hiding controls
+   underneath the parent's header. */
+@media(max-width:820px){
+ .native-open .studio-header .brand,.native-open .scene-switch{display:none!important}
+ .native-open .studio-header .top-actions{margin-left:auto}
+ .native-open .native-close{top:10px;left:var(--pad);min-height:44px}
+}

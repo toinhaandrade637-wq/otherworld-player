@@ -1,0 +1,611 @@
+{
+  "version": "V10",
+  "base": "http://127.0.0.1:37633",
+  "seconds": 210.286,
+  "checks": [
+    {
+      "name": "first-preview",
+      "seconds": 36.763,
+      "poster": {
+        "visible": true,
+        "scene": "ep07",
+        "version": "current",
+        "width": 640,
+        "height": 400,
+        "src": "http://127.0.0.1:37633/episodes/ep07/v10/evidence/dock.webp"
+      }
+    },
+    {
+      "name": "live-ready",
+      "seconds": 44.311,
+      "frame": "http://127.0.0.1:37633/episodes/ep07/v10/index.html",
+      "metrics": {
+        "loaded": [
+          1
+        ],
+        "geometry": 2364,
+        "textures": 109,
+        "programs": 63,
+        "draws": 1,
+        "triangles": 12,
+        "heap": 225000000,
+        "reflection": {
+          "mode": "upper",
+          "passes": 0,
+          "lastCost": 0,
+          "errors": 0,
+          "reflectionEnabled": true,
+          "side": 0,
+          "hullSamples": 361,
+          "shoreBuilds": 1,
+          "shoreSegments": 484,
+          "shorePosts": 118,
+          "reflectionSamples": 0,
+          "softGL": true,
+          "reflectionAge": Infinity,
+          "target": [
+            256,
+            144
+          ]
+        },
+        "queuedPhoto": 0,
+        "photoDrainBusy": false
+      },
+      "root": {
+        "phase": "靠泊 · 高脚木屋渔村",
+        "clock": "00:08",
+        "station": "01高脚木屋渔村",
+        "gravity": "水上",
+        "walking": false,
+        "freeWalking": false,
+        "canFreeWalk": true,
+        "islandWalking": false,
+        "islandWalkPending": false,
+        "islandWalkError": null,
+        "walkLocation": "",
+        "walkPosition": null,
+        "walkFocus": null
+      }
+    },
+    {
+      "name": "lower-film-keeps-face",
+      "thumb": "episodes/ep07/v10/evidence/island1_lower-thumb.webp",
+      "mode": "lower",
+      "up": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "name": "single-walk-real-input",
+      "before": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0,
+            0,
+            26
+          ],
+          "heading": 0.4636476090008061,
+          "blocked": null,
+          "triangles": 454635,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          2.66973002214123e-14,
+          2.91,
+          436
+        ],
+        "mode": "upper",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "after": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "dock",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            0.49671566838583986,
+            2.7755575615628914e-17,
+            26.993431336771664
+          ],
+          "heading": 0.4636476090008061,
+          "blocked": null,
+          "triangles": 454635,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          0.4967156683858666,
+          2.91,
+          436.99343133677166
+        ],
+        "mode": "upper",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "moved": 1.110689999999967
+    },
+    {
+      "name": "continuous-passenger-A",
+      "start": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "passenger",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.850000000000001,
+            1.25,
+            5.3799999999999955
+          ],
+          "heading": -1.7779384003349905e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          3.8500000000000263,
+          2.91,
+          415.38
+        ],
+        "mode": "upper",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "landed": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "passenger",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            3.85,
+            -2.7755575615628914e-17,
+            22.314044999997318
+          ],
+          "heading": -6.123233995736766e-17,
+          "blocked": null,
+          "triangles": 454635,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          3.8500000000000267,
+          2.91,
+          432.3140449999973
+        ],
+        "mode": "upper",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "returned": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "A",
+          "cameraKey": "passenger",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.8500000000000005,
+            1.25,
+            6.189474999996548
+          ],
+          "heading": -6.123233995736766e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          3.850000000000026,
+          2.91,
+          416.18947499999655
+        ],
+        "mode": "upper",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "gates": {
+        "gate": true,
+        "bridge": true
+      }
+    },
+    {
+      "name": "continuous-passenger-B",
+      "start": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "passenger",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.850000000000001,
+            -2.45,
+            5.3799999999999955
+          ],
+          "heading": -1.7779384003349905e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          -1,
+          0
+        ],
+        "eye": [
+          3.8500000000000263,
+          -4.11,
+          415.38
+        ],
+        "mode": "lower",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "landed": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "island",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "passenger",
+          "frame": "island",
+          "scope": "七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬",
+          "position": [
+            -3.85,
+            -2.7755575615628914e-17,
+            22.378975000007525
+          ],
+          "heading": 6.482719357521703e-17,
+          "blocked": null,
+          "triangles": 461766,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          -1.2246467991473532e-16,
+          -1,
+          7.498798913309288e-33
+        ],
+        "eye": [
+          3.8500000000000267,
+          -4.110000000000001,
+          432.37897500000753
+        ],
+        "mode": "lower",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "returned": {
+        "s": {
+          "active": true,
+          "pending": false,
+          "kind": "ship",
+          "station": 1,
+          "face": "B",
+          "cameraKey": "passenger",
+          "frame": "ship",
+          "scope": "船内、实际舱门及甲板",
+          "position": [
+            3.8500000000000005,
+            -2.45,
+            6.219145000006392
+          ],
+          "heading": -6.123233995736766e-17,
+          "blocked": null,
+          "triangles": 0,
+          "scoring": false
+        },
+        "focus": "CANVAS",
+        "hasFocus": true,
+        "up": [
+          0,
+          -1,
+          0
+        ],
+        "eye": [
+          3.850000000000026,
+          -4.11,
+          416.2191450000064
+        ],
+        "mode": "lower",
+        "elapsed": 8,
+        "stage2": {
+          "active": false,
+          "face": "A",
+          "follow": false,
+          "shot": "mirror"
+        }
+      },
+      "gates": {
+        "gate": true,
+        "bridge": true
+      }
+    },
+    {
+      "name": "exit-retains-camera",
+      "before": [
+        3.850000000000026,
+        -4.11,
+        416.2191450000064
+      ],
+      "after": [
+        3.850000000000026,
+        -4.11,
+        416.2191450000064
+      ]
+    },
+    {
+      "name": "root-capture-only-real-canvas",
+      "kind": "ep07",
+      "static": false,
+      "width": 1000,
+      "height": 650,
+      "composited": false,
+      "filename": "EP07_镜像群岛_20261227_223128.png",
+      "evidence": {
+        "coverage": 1,
+        "translucent": false,
+        "stdev": 57.4810477541183,
+        "range": 192
+      },
+      "bytes": 726157,
+      "sha256": "9f3c6088735bb22a3dc239b23cc2a5ef71d0e1ad75510f5379233ae10f592857"
+    },
+    {
+      "name": "root-context-evidence-A",
+      "state": {
+        "s": {
+          "active": false,
+          "pending": false,
+          "scoring": false
+        },
+        "focus": "BODY",
+        "hasFocus": false,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "eye": [
+          361.5965327043252,
+          2.8822532791484132,
+          209.2168514765978
+        ],
+        "mode": "upper",
+        "elapsed": 190.5,
+        "stage2": {
+          "active": true,
+          "face": "A",
+          "follow": true,
+          "shot": "mirror"
+        }
+      }
+    },
+    {
+      "name": "root-context-evidence-B",
+      "state": {
+        "s": {
+          "active": false,
+          "pending": false,
+          "scoring": false
+        },
+        "focus": "BODY",
+        "hasFocus": false,
+        "up": [
+          0,
+          -1,
+          0
+        ],
+        "eye": [
+          361.5418773948058,
+          -4.082253279148413,
+          209.21040474797678
+        ],
+        "mode": "lower",
+        "elapsed": 190.5,
+        "stage2": {
+          "active": true,
+          "face": "B",
+          "follow": true,
+          "shot": "mirror"
+        }
+      }
+    },
+    {
+      "name": "formal-evidence-hidden",
+      "native": {
+        "hidden": true,
+        "disabled": false
+      },
+      "rootEvidence": null,
+      "publicClock": 0
+    },
+    {
+      "name": "phone-375-layout",
+      "rects": {
+        "walk": {
+          "x": 181.765625,
+          "y": 676.109375,
+          "width": 56,
+          "height": 44
+        },
+        "title": {
+          "x": 11,
+          "y": 685.5,
+          "width": 163.765625,
+          "height": 26.21875
+        },
+        "film": {
+          "x": 11,
+          "y": 731.109375,
+          "width": 277,
+          "height": 67.890625
+        },
+        "rail": {
+          "x": 321,
+          "y": 273.515625,
+          "width": 46,
+          "height": 200
+        },
+        "capture": {
+          "x": 271,
+          "y": 8,
+          "width": 44,
+          "height": 44
+        }
+      }
+    },
+    {
+      "name": "phone-native-drawer-respects-top-band",
+      "drawer": {
+        "x": 32,
+        "y": 58,
+        "width": 335,
+        "height": 746
+      },
+      "close": {
+        "x": 11,
+        "y": 10,
+        "width": 94,
+        "height": 44
+      },
+      "capture": {
+        "x": 271,
+        "y": 8,
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "name": "phone-walk-pad-layout",
+      "pad": {
+        "x": 13.5,
+        "y": 415.171875,
+        "width": 260,
+        "height": 137
+      },
+      "walk": {
+        "x": 181.765625,
+        "y": 659.109375,
+        "width": 71.921875,
+        "height": 44
+      },
+      "film": {
+        "x": 11,
+        "y": 731.109375,
+        "width": 277,
+        "height": 67.890625
+      }
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "warnings": [
+    "Allow attribute will take precedence over 'allowfullscreen'.",
+    "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+  ],
+  "failures": [],
+  "ok": true
+}

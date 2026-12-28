@@ -1,0 +1,7 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PAD -8.8 0.67 face 6.630538559525074 gap range -0.0020000030597051577 0.02377466189487265 surface [ 'hull.curved_plates_1' ]
+PAD -8.8 -1.78 face 6.6350623866035034 gap range -0.0020000030597033813 0.022912191106734703 surface [ 'hull.curved_plates_1' ]
+PAD 9.6 0.67 face 6.3165392180283915 gap range -0.002000003059706046 0.06456071003698494 surface [ 'hull.curved_plates_1', 'static_batch' ]
+PAD 9.6 -1.78 face 6.320703095690278 gap range -0.0020000030597051577 0.06380336978933165 surface [ 'hull.curved_plates_1', 'static_batch' ]
+PASS 10 new tire fenders do not collide with 4 working compression pads; contact samples 196 max gap 0.06456071003698494 max penetration 0.002000003059706046 radial clearance 0.3431852807355016
+PASS retracted pad front clears radial moving envelope; berth length 42, ship 37.5, end margin 2.25

@@ -1,0 +1,12 @@
+PASS capsule cannot cross handoff window wall, both gravity directions
+PASS bridge seams continuous and no water jump
+PASS closed bridge cannot move onto deactivated segments
+PASS walk upper/lower collision no camera identity mutation
+PASS moving rigid frames carry foot without teleport reparent
+PASS grip separation rejects remote/through-window contact
+PASS strict actor/key/one grip reject, valid independent contact confirms
+PASS release before capture returns without lock/score
+PASS release during pending cancels and returns, no recording deletion
+PASS wrong key rejected and remote recorder rejected
+PASS real contact invalid after departure, no new score
+11 walk regression checks passed.

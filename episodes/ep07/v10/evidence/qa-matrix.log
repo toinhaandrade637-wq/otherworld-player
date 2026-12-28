@@ -1,0 +1,155 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"id":"R10-01 same recipient really changes deck at fourth revisit","status":"PASS","detail":{"actualActors":[["lower","upper"],["upper","lower"]]}}
+{"id":"R10-02 wrong original return deletes only same visit last sample","status":"PASS","detail":{"locks":638}}
+{"id":"R10-03 wrong original second visit preserves earlier recording if no new one","status":"PASS"}
+{"id":"R10-04 mirror wrong cannot erase original, lock or count","status":"PASS"}
+{"id":"R10-05 incomplete or cancelled pending does not consume either window","status":"PASS"}
+{"id":"R10-06 independent mirror window still valid after original signed same dock","status":"PASS"}
+{"id":"R10-07 simultaneous pending windows commit independently","status":"PASS"}
+{"id":"R10-08 actual independent grips persist on side switch, real release cancels only own","status":"PASS","detail":{"actualGrips":["dark:upper:senderGrip","station4:lowerOriginalGrip"]}}
+{"id":"R10-08b two simultaneous real grip captures keep independent contact","status":"PASS","detail":{"anchors":["dark:upper:senderGrip","dark:lower:senderGrip","station4:lowerOriginalGrip","station4:upperMirrorGrip"]}}
+{"id":"R10-09 darkboxes retain private memory per actual display","status":"PASS"}
+{"id":"R10-10 role-authorized outside public projection has no secret route/private event","status":"PASS"}
+{"id":"R10-11 actor view only its own window records, no truth table","status":"PASS"}
+{"id":"R10-11b director checkpoint does not pollute formal memory, score, clock or attempts","status":"PASS","detail":{"formalClock":"03:08"}}
+{"id":"R10-12 private authored sender assignment independent of selection, recipient truth and public projection","status":"PASS","detail":{"original":{"senderLayer":"lower","physicalCircuit":"mirror","recipientLayer":"lower"},"mirror":{"senderLayer":"upper","physicalCircuit":"original","recipientLayer":"upper"}}}
+{"id":"R10-12b actual two independent holders at text station2 swapped physical circuit, logical original only scores","status":"PASS","detail":{"grips":["dark:lower:senderGrip","dark:upper:senderGrip","station2:lowerMirrorGrip","station2:upperOriginalGrip"],"logicalScore":1}}
+{"id":"R10-13 production recording must not silently synthesize actor conversation","status":"BLOCKED","detail":{"blocked":"browser has to verify live recorder and sample event provenance"}}
+{"id":"R10-14 portal UI/geometry integration is a separate required browser gate","status":"BLOCKED","detail":{"blocked":"run browser-cases.md after CPU tests with candidate actually packed, actual camera, screenshot, matching role/session; no GPU started by this tester"}}
+{
+  "base": "/workspace/scratch/f0490caef2c3/otherworld_project/ep07_next/v10_final_cpu/source",
+  "counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "BLOCKED": 2
+  },
+  "results": [
+    {
+      "id": "R10-01 same recipient really changes deck at fourth revisit",
+      "status": "PASS",
+      "detail": {
+        "actualActors": [
+          [
+            "lower",
+            "upper"
+          ],
+          [
+            "upper",
+            "lower"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R10-02 wrong original return deletes only same visit last sample",
+      "status": "PASS",
+      "detail": {
+        "locks": 638
+      }
+    },
+    {
+      "id": "R10-03 wrong original second visit preserves earlier recording if no new one",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-04 mirror wrong cannot erase original, lock or count",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-05 incomplete or cancelled pending does not consume either window",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-06 independent mirror window still valid after original signed same dock",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-07 simultaneous pending windows commit independently",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-08 actual independent grips persist on side switch, real release cancels only own",
+      "status": "PASS",
+      "detail": {
+        "actualGrips": [
+          "dark:upper:senderGrip",
+          "station4:lowerOriginalGrip"
+        ]
+      }
+    },
+    {
+      "id": "R10-08b two simultaneous real grip captures keep independent contact",
+      "status": "PASS",
+      "detail": {
+        "anchors": [
+          "dark:upper:senderGrip",
+          "dark:lower:senderGrip",
+          "station4:lowerOriginalGrip",
+          "station4:upperMirrorGrip"
+        ]
+      }
+    },
+    {
+      "id": "R10-09 darkboxes retain private memory per actual display",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-10 role-authorized outside public projection has no secret route/private event",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-11 actor view only its own window records, no truth table",
+      "status": "PASS"
+    },
+    {
+      "id": "R10-11b director checkpoint does not pollute formal memory, score, clock or attempts",
+      "status": "PASS",
+      "detail": {
+        "formalClock": "03:08"
+      }
+    },
+    {
+      "id": "R10-12 private authored sender assignment independent of selection, recipient truth and public projection",
+      "status": "PASS",
+      "detail": {
+        "original": {
+          "senderLayer": "lower",
+          "physicalCircuit": "mirror",
+          "recipientLayer": "lower"
+        },
+        "mirror": {
+          "senderLayer": "upper",
+          "physicalCircuit": "original",
+          "recipientLayer": "upper"
+        }
+      }
+    },
+    {
+      "id": "R10-12b actual two independent holders at text station2 swapped physical circuit, logical original only scores",
+      "status": "PASS",
+      "detail": {
+        "grips": [
+          "dark:lower:senderGrip",
+          "dark:upper:senderGrip",
+          "station2:lowerMirrorGrip",
+          "station2:upperOriginalGrip"
+        ],
+        "logicalScore": 1
+      }
+    },
+    {
+      "id": "R10-13 production recording must not silently synthesize actor conversation",
+      "status": "BLOCKED",
+      "detail": {
+        "blocked": "browser has to verify live recorder and sample event provenance"
+      }
+    },
+    {
+      "id": "R10-14 portal UI/geometry integration is a separate required browser gate",
+      "status": "BLOCKED",
+      "detail": {
+        "blocked": "run browser-cases.md after CPU tests with candidate actually packed, actual camera, screenshot, matching role/session; no GPU started by this tester"
+      }
+    }
+  ]
+}

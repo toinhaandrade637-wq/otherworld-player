@@ -1,0 +1,101 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "R07_07": {
+    "late": false,
+    "frames": 7174,
+    "earlyAccessible": false,
+    "physicalLines": [
+      [
+        14.42,
+        1.3467918611359715,
+        0.125
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        0.9750000000000001
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        1.825
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        2.675
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        3.525
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        4.375
+      ]
+    ],
+    "colors": [
+      2410614,
+      2410614,
+      2410614,
+      2410614,
+      2410614,
+      2410614
+    ],
+    "xCount": 6,
+    "complete": true,
+    "failed": false,
+    "at": 1800
+  },
+  "R07_02_06": {
+    "late": true,
+    "frames": 7184,
+    "earlyAccessible": false,
+    "physicalLines": [
+      [
+        14.42,
+        1.3467918611359715,
+        0.125
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        0.9750000000000001
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        1.825
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        2.675
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        3.525
+      ],
+      [
+        14.42,
+        1.3467918611359715,
+        4.375
+      ]
+    ],
+    "colors": [
+      15133154,
+      15133154,
+      15133154,
+      15133154,
+      15133154,
+      15133154
+    ],
+    "xCount": 5,
+    "complete": false,
+    "failed": true,
+    "at": null
+  }
+}

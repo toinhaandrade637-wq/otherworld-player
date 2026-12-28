@@ -1,0 +1,14 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS true local lane foot-width support 1 A dual contact ray count 24
+PASS true local lane foot-width support 1 B dual contact ray count 24
+PASS true local lane foot-width support 2 A dual contact ray count 24
+PASS true local lane foot-width support 2 B dual contact ray count 24
+PASS true local lane foot-width support 3 A dual contact ray count 24
+PASS true local lane foot-width support 3 B dual contact ray count 24
+PASS true local lane foot-width support 4 A dual contact ray count 24
+PASS true local lane foot-width support 4 B dual contact ray count 24
+PASS true local lane foot-width support 5 A dual contact ray count 24
+PASS true local lane foot-width support 5 B dual contact ray count 24
+PASS true local lane foot-width support 6 A dual contact ray count 24
+PASS true local lane foot-width support 6 B dual contact ray count 24
+{"realSupportRays":1188,"dualPhysicalPlateAndBridge":288,"minimumDualPerLane":24,"maxActualStep":0.02399999728798874,"faces":12}

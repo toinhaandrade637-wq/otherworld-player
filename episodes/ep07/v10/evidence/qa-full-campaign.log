@@ -1,0 +1,16 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+DOCK {"id":1,"visit":1,"senderFrames":460,"receiverFrames":0,"route":"abstain","start":2,"end":9.683487,"frameDelta":461,"keys":0}
+DOCK {"id":2,"visit":1,"senderFrames":386,"receiverFrames":480,"route":"down","wrong":false,"start":182,"end":198.066988,"frameDelta":964,"keys":1}
+DOCK {"id":3,"visit":1,"senderFrames":438,"receiverFrames":480,"route":"up","wrong":false,"start":362,"end":378.917005,"frameDelta":1015,"keys":2}
+DOCK {"id":4,"visit":1,"senderFrames":364,"receiverFrames":480,"route":"up","wrong":true,"start":542,"end":557.700314,"frameDelta":942,"keys":2}
+DOCK {"id":5,"visit":1,"senderFrames":290,"receiverFrames":480,"route":"down","wrong":false,"start":722,"end":736.466956,"frameDelta":868,"keys":3}
+DOCK {"id":6,"visit":1,"senderFrames":438,"receiverFrames":480,"route":"down","wrong":false,"start":902,"end":918.917005,"frameDelta":1015,"keys":4}
+DOCK {"id":1,"visit":2,"senderFrames":396,"receiverFrames":480,"route":"down","wrong":false,"start":1082,"end":1098.233658,"frameDelta":974,"keys":5}
+DOCK {"id":4,"visit":2,"senderFrames":300,"receiverFrames":480,"route":"up","wrong":false,"start":1622,"end":1636.633626,"frameDelta":878,"keys":6}
+EXIT aye 1657.300706
+EXIT zhou 1675.851077
+EXIT cheng 1692.301406
+EXIT ji 1711.485123
+EXIT chen 1728.635466
+EXIT lin 1743.919105
+FULL_CONTINUOUS_FORMAL_PASS {"simulation":"all active walking ticks deducted; sailing advances 1s; route answers scripted test oracle; no seek or direct score","rows":[{"id":1,"visit":1,"senderFrames":460,"receiverFrames":0,"route":"abstain","start":2,"end":9.683487,"frameDelta":461,"keys":0},{"id":2,"visit":1,"senderFrames":386,"receiverFrames":480,"route":"down","wrong":false,"start":182,"end":198.066988,"frameDelta":964,"keys":1},{"id":3,"visit":1,"senderFrames":438,"receiverFrames":480,"route":"up","wrong":false,"start":362,"end":378.917005,"frameDelta":1015,"keys":2},{"id":4,"visit":1,"senderFrames":364,"receiverFrames":480,"route":"up","wrong":true,"start":542,"end":557.700314,"frameDelta":942,"keys":2},{"id":5,"visit":1,"senderFrames":290,"receiverFrames":480,"route":"down","wrong":false,"start":722,"end":736.466956,"frameDelta":868,"keys":3},{"id":6,"visit":1,"senderFrames":438,"receiverFrames":480,"route":"down","wrong":false,"start":902,"end":918.917005,"frameDelta":1015,"keys":4},{"id":1,"visit":2,"senderFrames":396,"receiverFrames":480,"route":"down","wrong":false,"start":1082,"end":1098.233658,"frameDelta":974,"keys":5},{"id":4,"visit":2,"senderFrames":300,"receiverFrames":480,"route":"up","wrong":false,"start":1622,"end":1636.633626,"frameDelta":878,"keys":6}],"lockExpiry":647.550291,"termStart":1636.633626,"finish":1743.919105,"frames":14380,"keys":6,"crossed":6}
