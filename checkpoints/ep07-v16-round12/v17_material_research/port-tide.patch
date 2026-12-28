@@ -1,0 +1,29 @@
+--- a/islands.js
++++ b/islands.js
+@@ -66,7 +66,7 @@
+      // repeated square paving texture. Actual geometric joint lines remain.
+      float pfClose=1.-smoothstep(.10,.75,abs(vPFL.y));
+      pfWet=clamp(.16+.71*pfMask.r+.16*pfBroad+.08*pfMid,0.,.90);
+-     ${isStone?`float line=-.25+.09*(pfFlow-.5);float toe=1.-smoothstep(line-.12,line+.42,vPFL.y);pfWet=clamp(.27+.48*toe+.28*pfMask.r+.10*pfMid,0.,.93);pfSalt=(1.-smoothstep(.06,.42,abs(vPFL.y-line-.12)))*smoothstep(.27,.72,pfFlow);pfSalt=max(pfSalt,.60*pfMask.b);`:`pfSalt=pfMask.b*(1.-pfWet*.66)*(.37+.63*pfMid);`}
++     ${isStone?`float line=${(B?-2.45:-1.25).toFixed(2)}+.09*(pfFlow-.5);float toe=1.-smoothstep(line-.12,line+.42,vPFL.y);pfWet=clamp(.14+.62*toe+.22*pfMask.r+.09*pfMid,0.,.92);pfSalt=(1.-smoothstep(.06,.42,abs(vPFL.y-line-.16)))*smoothstep(.27,.72,pfFlow);pfSalt=max(pfSalt,.42*pfMask.b);`:`pfSalt=pfMask.b*(1.-pfWet*.66)*(.37+.63*pfMid);`}
+      pfOx=pfMask.g*(.34+.66*pfFlow)*pfClose;
+      float pore=smoothstep(.69,.91,pfPore);
+      pfShade=(.89+.17*(pfBroad-.5)+.15*(pfMid-.5)+.11*(pfGrain-.5)-.09*pore)*(1.-.38*pfWet);
+@@ -136,7 +136,7 @@
+      vec3 pfGrad=sign(pfDet)*(dFdx(pfHeight)*pfA+dFdy(pfHeight)*pfB);
+      normal=normalize(max(abs(pfDet),.000001)*normal-pfGrad);`);
+  };
+- mat.customProgramCacheKey=()=> 'EP07_portWeatherV16_'+kind;
++ mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind);
+  portFinishes.set(key,mat);return mat;
+ }
+ function portPaving(){return portFinish('slab',s===6?0x777d77:0x7c7e78,'EP07 V11 wet worn working concrete');}
+@@ -3432,7 +3432,7 @@
+     }
+    }
+    const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(P,3));geom.setAttribute('color',new T.Float32BufferAttribute(C,3));geom.setAttribute('uv',new T.Float32BufferAttribute(UV,2));geom.setIndex(I);geom.computeVertexNormals();
+-   let mat=(cache.__s6V17CoursedStone||(cache.__s6V17CoursedStone=(()=>{let a=splashQuay.clone();a.onBeforeCompile=splashQuay.onBeforeCompile;a.customProgramCacheKey=splashQuay.customProgramCacheKey;a.name='S6 V17 fitted marine ashlar';a.vertexColors=true;a.roughness=.91;return a;})()));
++   let mat=(cache['__s6V17CoursedStone:'+f]||(cache['__s6V17CoursedStone:'+f]=(()=>{let a=splashQuay.clone();a.onBeforeCompile=splashQuay.onBeforeCompile;a.customProgramCacheKey=splashQuay.customProgramCacheKey;a.name='S6 V17 fitted marine ashlar';a.vertexColors=true;a.roughness=.91;return a;})()));
+    const obj=mesh(geom,mat,'S6 V17 true fitted ashlar face');obj.userData.ep07V17S6='quay';
+   }else{
+    for(let xx=x-w/2+.36,i=0;xx<x+w/2-.12;){let l=Math.min(.72+.66*noise2(xx*.32+7,z*.27+i),x+w/2-xx);let hh=Math.min(.45,y-.16-base),off=.055+.017*noise2(xx*.21,z*.19);

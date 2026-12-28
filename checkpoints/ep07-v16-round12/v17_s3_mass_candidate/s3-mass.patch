@@ -1,0 +1,53 @@
+--- islands.js
++++ islands.js
+@@ -469,28 +469,34 @@
+       const slab=(smooth(.17,.27,fr)-smooth(.48,.55,fr))*.90;
+       target=foldedErosion(xx,zz,skirt+profile,53,-.54)+slab*smooth(6,16,profile);
+     }else if(s===3&&!B){
+-      const skirt=4.8*field(0,zc-2,57,38);
+-      // V16 one connected eroded fault block. Unequal cliff spurs flank
+-      // the oblique shoulder rather than two separate rounded rock domes.
+-      // The central saddle retains a real high saddle (~18m), but is not
+-      // a pointed cone at either end. Broad tilted talus ties the rock face
+-      // into the lower occupied foreland; all docking and net work remain.
+-      const chain=[[-62,zc-9,0,18,20],[-49,zc-5,9,20,23],[-38,zc+2,22,21,20],[-28,zc+8,40,22,17],[-20,zc+12,47,20,17],[-12,zc+9,32,21,20],[-1,zc+5,17,23,23],[8,zc+6,22,22,21],[18,zc+13,34,21,18],[24,zc+15,31,20,18],[34,zc+7,21,24,20],[44,zc+1,10,20,19],[57,zc-4,0,18,20]];
+-      let crestMass=0;
++      // Broad, oblique sea-eroded bedrock shoulder; not two cone summits.
++      // Main high scarp has a short fractured crest bench and extended
++      // foot slope, secondary spur is lower, wider and along a different dip.
++      // No change to shore geometry or developed port (existing z>75 mask).
++      const skirt=6.1*field(-4,zc-7,63,42);
++      const chain=[[-61,zc-13,0,22,22],[-51,zc-9,9,26,24],[-42,zc-3,18,27,23],[-34,zc+5,31,29,19],[-28,zc+11,40,30,18],[-19,zc+13,40.6,32,17],[-9,zc+11,37.9,31,21],[-2,zc+8,28.7,29,22],[7,zc+4,18.5,27,25],[15,zc+9,24.5,28,23],[23,zc+12,30.4,29,21],[31,zc+14,30.9,27,22],[40,zc+7,25.5,30,21],[49,zc-1,12,29,21],[59,zc-7,0,23,22]];
++      let crestMass=0,frontFall=0;
+       if(xx>=chain[0][0]&&xx<=chain[chain.length-1][0]){
+        let j=0;while(j<chain.length-2&&xx>chain[j+1][0])j++;
+        const a=chain[j],b=chain[j+1],f=(xx-a[0])/(b[0]-a[0]);
+-       const C=mix(a[1],b[1],f)+.5*(noise2(xx*.12+14,zz*.11)-.5);
+-       const H=mix(a[2],b[2],mix(f,smooth(0,1,f),.12));
++       const C=mix(a[1],b[1],f)+.86*(noise2(xx*.12+14,zz*.11)-.5);
++       const H=mix(a[2],b[2],mix(f,smooth(0,1,f),.35));
+        const d=zz-C,q=Math.abs(d)/mix(d<0?a[3]:a[4],d<0?b[3]:b[4],f);
+-       const lip=.105+.065*noise2(xx*.17+9,C*.12);
+-       let rel=q<lip?mix(1,.95,q/lip):q<.58?mix(.95,.43,(q-lip)/(.58-lip)):q<1.0?mix(.43,.13,(q-.58)/.42):.13*(1-smooth(1.0,1.49,q));
+-       const ravine=(1-smooth(.9,5.0,Math.abs(xx-3-.32*(zz-zc)-1.25*Math.sin(zz*.075))))*smooth(80,91,zz)*(1-smooth(114,130,zz));
+-       crestMass=Math.max(0,H*rel-4.8*ravine*smooth(7,18,H*rel));
++       const lip=.14+.065*noise2(xx*.103+9,C*.12);
++       // Short high face, angular fault shoulder, then shallow colluvial runout.
++       const mid=.46+.08*Math.sin(xx*.069+1.1),foot=.83+.06*Math.sin(xx*.052-.8);
++       let rel=q<lip?mix(1,.963,q/lip):q<mid?mix(.963,.63,(q-lip)/(mid-lip)):q<foot?mix(.63,.235,(q-mid)/(foot-mid)):q<1.14?mix(.235,.075,(q-foot)/(1.14-foot)):.075*(1-smooth(1.14,1.55,q));
++       frontFall=d<0?smooth(.20,.42,q)*(1-smooth(.82,1.20,q)):0;
++       const ravine=(1-smooth(1.5,6.2,Math.abs(xx-3-.36*(zz-zc)-1.25*Math.sin(zz*.075))))*smooth(78,90,zz)*(1-smooth(114,130,zz));
++       crestMass=Math.max(0,H*rel-5.4*ravine*smooth(7,18,H*rel));
+       }
+-      const faceMass=skirt*.68+crestMass*.92;
++      // Off-axis fault block and lower apron are part of the same continuous manifold.
++      // Oblique collapse notch avoids a repeated contour-ring texture or vertical columns.
++      const side=9.0*foldedMassField(xx,zz,-29,zc-11,-.42,32,19,1,17);
++      const slump=(1-smooth(.85,6.9,Math.abs(xx+25+.63*(zz-zc))))*smooth(80,87,zz)*(1-smooth(106,120,zz));
++      const scarp=(1-smooth(1.1,4.1,Math.abs(zz-(zc-5+.21*xx+1.6*Math.sin(xx*.082)))))*smooth(9,20,crestMass);
++      const faceMass=Math.max(0,skirt*.76+crestMass*.96+side*(1-smooth(15,30,crestMass)) -4.2*slump*frontFall-1.7*scarp*frontFall);
+       target=foldedErosion(xx,zz,faceMass,17,.53);
+-
+     }else if(s===3&&B){
+       // AGY 3B is a broad layered headland, NOT a second pointed island.
+       // Four displaced erosion benches with nonparallel scarp lips, broken

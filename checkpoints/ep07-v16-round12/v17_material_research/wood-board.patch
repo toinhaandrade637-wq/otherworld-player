@@ -1,0 +1,168 @@
+--- a/islands.js
++++ b/islands.js
+@@ -1185,6 +1185,105 @@
+ }
+ // All primary walking surfaces are explicitly constructed. No whole island rescale.
+ // deckAt top is exactly y (local A/B datum), with piles extending to actual terrain or the bedrock base.
++// Physical board and pile finish for the four S1 actual working timber
++// platforms. Separate from terrain face-normal experiments and water shader.
++// The squared boards are closely laid (freight deck), with actual 1-mm
++// chamfered butt joints, not a hard dark texture on an uncut slab.
++function v17TimberBoardGeo(){
++ if(cache.__v17WharfBoard)return cache.__v17WharfBoard;
++ const p=[],idx=[],uv=[],rings=[[-.5,.5,.5],[.493,.5,.5],[.5,.499,.489]];
++ for(const [Y,X,Z] of rings)for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){p.push(u*X,Y,v*Z);uv.push(u*.5+.5,v*.5+.5);}
++ idx.push(0,1,2,0,2,3,8,10,9,8,11,10);
++ for(let k=0;k<2;k++)for(let j=0;j<4;j++){let n=(j+1)%4,a=k*4+j,b=k*4+n,c=(k+1)*4+n,d=(k+1)*4+j;idx.push(a,d,c,a,c,b);}
++ let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo=geo.toNonIndexed();geo.computeVertexNormals();geo.computeBoundingBox();
++ return cache.__v17WharfBoard=geo;
++}
++const v17WharfMaterials=new Map();
++function v17WharfTimber(name,board,frame={}){
++ if(v17WharfMaterials.has(name))return v17WharfMaterials.get(name);
++ const sea=B?-2.45:-1.25;
++ const mat=new T.MeshStandardMaterial({name,color:board?0x938879:0x686356,roughness:board?.83:.84,metalness:0});
++ mat.userData={ep07PBR:'v17WharfTimberMeters',ep07Texture:'v17WharfTimberMeters',physicalTile:true,board,sea,frame};
++ // Coordinates are instance-relative for grain and physical member size;
++ // local face positions are used only for actual tidal / joist placement.
++ mat.onBeforeCompile=sh=>{
++  sh.uniforms.epWTFrame={value:new T.Vector4(frame.joistStart??0,frame.joistSpacing??1,frame.front??0,frame.marine?1:0)};
++  sh.uniforms.epWTSea={value:sea};
++  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
++   varying vec3 vWTPos,vWTPiece,vWTDims,vWTLocalNormal,vWTCenter;`)
++   .replace('#include <begin_vertex>',`#include <begin_vertex>
++   vec4 wp=vec4(position,1.);vWTDims=vec3(1.);vWTCenter=vec3(0.);
++   #ifdef USE_INSTANCING
++   wp=instanceMatrix*wp;vWTDims=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vWTCenter=instanceMatrix[3].xyz;
++   #endif
++   vWTPos=wp.xyz;vWTPiece=position;vWTLocalNormal=normal;`);
++  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++   varying vec3 vWTPos,vWTPiece,vWTDims,vWTLocalNormal,vWTCenter;uniform vec4 epWTFrame;uniform float epWTSea;
++   float wtHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++   float wtNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wtHash(i),wtHash(i+vec2(1.,0.)),f.x),mix(wtHash(i+vec2(0.,1.)),wtHash(i+vec2(1.,1.)),f.x),f.y);}
++  `).replace('#include <map_fragment>',`
++   vec3 wtP=vWTPiece*vWTDims,wtN=abs(normalize(vWTLocalNormal));
++   float wtSeed=wtHash(floor(vWTCenter.xz*79.1)+vec2(floor(vWTCenter.y*31.0),7.8))*97.0;
++   // Grain length is real member-local metres, cross grain in mm/cm.
++   vec2 wtUV=${board?'vec2(wtP.x,wtN.y>wtN.z?wtP.z:wtP.y)':'vec2(wtP.y,wtN.x>wtN.z?wtP.z:wtP.x)'};
++   float wtEnd=${board?'smoothstep(.64,.92,wtN.x)':'smoothstep(.64,.92,wtN.y)'};
++   vec2 wtCross=${board?'wtP.zy':'wtP.xz'};
++   float wtPix=max(length(dFdx(wtUV)),length(dFdy(wtUV)));
++   float wtFine=1.-smoothstep(.0015,.013,wtPix),wtGrainVis=1.-smoothstep(.012,.065,wtPix);
++   float wtBroad=wtNoise(vec2(wtUV.x*.63,wtUV.y*7.2)+wtSeed);
++   float wtFibre=mix(.5,wtNoise(vec2(wtUV.x*5.5,wtUV.y*178.0+wtNoise(vec2(wtUV.x*.71,wtUV.y*8.5)+wtSeed)*1.8)+wtSeed),wtFine);
++   float wtEarly=mix(.5,wtNoise(vec2(wtUV.x*1.35,wtUV.y*53.0+2.6*wtNoise(vec2(wtUV.x*.64,wtUV.y*9.0)+wtSeed))+wtSeed),wtGrainVis);
++   float wtRing=mix(.5,wtNoise(vec2(length(wtCross+vec2(.038,-.034))*69.,wtSeed)),wtGrainVis);
++   float wtWood=mix(wtEarly,wtRing,wtEnd);
++   float wtFiss=smoothstep(.78,.95,wtNoise(vec2(wtUV.x*1.1,wtUV.y*115.)+wtSeed))*wtGrainVis;
++   // Covered lower side and sun-exposed top have different weathering.
++   float wtTop=${board?'smoothstep(.55,.87,vWTLocalNormal.y)':'0.0'};
++   float wtTide=0.0,wtSalt=0.0;
++   ${board?`
++   // Quay top lies 1.25/2.45m above the actual Y0 sea: no fictitious
++   // continuous submerged band on it. Weak wind splash only at its front.
++   float edgeD=abs(vWTPos.z-epWTFrame.z);
++   float airGap=max(0.,vWTPos.y-epWTSea);
++   wtTide=.22*epWTFrame.w*exp(-edgeD*1.8-airGap*.65)*(.45+.55*wtBroad)*wtTop;
++   wtSalt=(.25+.23*wtBroad)*(.40+.60*wtTop);
++   `:`
++   float tideY=epWTSea+.045*(wtNoise(vec2(vWTPos.x*3.9,vWTPos.z*3.9))-.5);
++   wtTide=1.-smoothstep(tideY-.08,tideY+.29,vWTPos.y);
++   // Sea spray just above wet line, not the whole lower structure.
++   wtSalt=(1.-smoothstep(.08,.38,abs(vWTPos.y-tideY-.24)))*(1.-wtTide*.6)*(.5+.5*wtBroad);
++   `}
++   float wtShade=(.92+.14*(wtHash(vec2(wtSeed,2.2))-.5)+.115*(wtWood-.5)+.065*(wtFibre-.5)+.09*(wtBroad-.5)-.10*wtFiss)*(1.-.42*wtTide);
++   vec3 wtColor=diffuseColor.rgb*wtShade;
++   // UV/wind-exposed cellulosic surface lighter/less chromatic, wet pores
++   // darker. Still dielectric wood, not artificially metallic.
++   wtColor=mix(wtColor,vec3(.32,.32,.285)*(.83+.20*wtBroad),wtSalt*.26);
++   float wtHeight=.00070*(wtWood-.5)+.00023*(wtFibre-.5)-.0013*wtFiss;
++   float wtR=clamp(.86+.07*wtFiss+.11*wtSalt-.34*wtTide-.075*wtTop*(.5+.5*wtBroad),.43,.97);
++   ${board?`
++   // Flush old countersunk fixing marks only at true existing joist
++   // centres. Pair across plank width at actual ±0.30 board fraction.
++   float wc=fract((vWTPos.x-epWTFrame.x)/max(.001,epWTFrame.y)+.5)-.5;
++   float wx=wc*epWTFrame.y-sign(wtP.z)*.012;
++   float wz=abs(wtP.z)-vWTDims.z*.30;
++   float wd=length(vec2(wx,wz));
++   float wa=max(.001,wtPix*.75);
++   float pin=(1.-smoothstep(.004-wa,.006+wa,wd))*wtGrainVis*wtTop;
++   float stain=(1.-smoothstep(.006,.022,wd))*wtGrainVis*wtTop;
++   wtColor*=1.-.13*stain;
++   wtColor=mix(wtColor,vec3(.10,.12,.115),pin*.72);
++   wtHeight-=.00065*pin;wtR=mix(wtR,.73,pin*.65);
++   `:''}
++   diffuseColor.rgb=wtColor;
++  `).replace('#include <roughnessmap_fragment>','float roughnessFactor=wtR;')
++    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++     vec3 wtV=-vViewPosition,wtA=cross(dFdy(wtV),normal),wtB=cross(normal,dFdx(wtV));
++     float wtDet=dot(dFdx(wtV),wtA);
++     normal=normalize(max(abs(wtDet),1.e-8)*normal-sign(wtDet)*(dFdx(wtHeight)*wtA+dFdy(wtHeight)*wtB));`);
++ };
++ // Two shader programs, with true per-material tide/joist uniforms.
++ mat.customProgramCacheKey=()=> 'EP07V17WharfTimber:'+(board?'board':'pile');
++ v17WharfMaterials.set(name,mat);return mat;
++}
+ function deckAt(x,z,wx,wz,y=0,wood=false){let top=wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet);
+  // V16 island1 working waterfront, only main quay and the three village
+  // benches. Their old 0.37m solid timber block was a display podium with
+@@ -1198,9 +1297,26 @@
+   const rowZ=Array.from({length:nz+1},(_,i)=>z-wz/2+.44+(wz-.88)*i/nz);
+   // Horizontal timber decking transfers into transverse joists every 0.64m,
+   // then longitudinal girders at most 2.65m apart, 3.25m pier spans.
+-  box(x,y-.045,z,wx,.09,wz,top);
+-  let NJ=Math.ceil((wx-.12)/.64);
+-  for(let i=0;i<=NJ;i++)box(x-wx/2+.06+(wx-.12)*i/NJ,y-.20,z,.104,.22,wz-.11,raw);
++  let NJ=Math.ceil((wx-.12)/.64),j0=x-wx/2+.06,jStep=(wx-.12)/NJ;
++  const boardMat=v17WharfTimber('S1 V17 true fitted wharf boards '+z,true,{front:z-wz/2,marine:z===24.5,joistStart:j0,joistSpacing:jStep});
++  const pileMat=v17WharfTimber('S1 V17 continuous wet timber posts '+(B?'B':'A'),false);
++  const boardGeo=v17TimberBoardGeo(),rows=Math.ceil(wz/.215),bw=wz/rows,loX=x-wx/2,hiX=x+wx/2;
++  // End seams lie directly over real existing joists; rows stagger butt
++  // ends, with each segment spanning at least two joist intervals.
++  // Close-fitted squared timber is intentional for this small freight
++  // quay: there is no false invisible support membrane beneath holes.
++  for(let j=0;j<rows;j++){
++   let X=loX,idx=0,lastJ=0;
++   while(X<hiX-.00001){
++    const span=4+(j*3+idx*5)%3;
++    let next=lastJ+span;
++    if(NJ-next<2)next=NJ;
++    const end=next===NJ?hiX:j0+next*jStep;
++    inst(boardGeo,boardMat,(X+end)/2,y-.045,z-wz/2+(j+.5)*bw,end-X,.09,bw,new T.Quaternion());
++    X=end;idx++;lastJ=next;
++   }
++  }
++  for(let i=0;i<=NJ;i++)box(j0+jStep*i,y-.20,z,.104,.22,wz-.11,raw);
+   for(let Z of rowZ)box(x,y-.38,Z,wx-.10,.17,.225,raw);
+   // Header closes only the board ends, not the full depth of the subfloor.
+   for(let Z of [z-wz/2+.075,z+wz/2-.075])box(x,y-.18,Z,wx,.18,.135,raw);
+@@ -1208,16 +1324,16 @@
+   for(let Z of rowZ)for(let X of rowX){
+    const q=surface(X,Z,false,true),ground=q?.y??(B?-3.2:-2.8);
+    const low=Math.min(ground-.10,y-.56),high=y-.465;
+-   box(X,(low+high)/2,Z,.28,high-low,.28,raw);
++   box(X,(low+high)/2,Z,.28,high-low,.28,pileMat);
+    if(ground>sea+.36&&high-ground>.12){
+     // Isolated dry stone/concrete pier socket, real post bearing; not a
+     // solid retaining wall trapping water beneath a marine platform.
+     const bot=ground-.09,end=Math.min(high-.04,ground+.12);
+     if(end>bot+.03)box(X,(bot+end)/2,Z,.43,end-bot,.43,m.stone);
+-   }else if(low<sea+.22){
+-    const end=Math.min(high,sea+.22);
+-    if(end>low)box(X,(low+end)/2,Z,.286,end-low,.286,wet);
+    }
++   // A continuous real 280mm post crosses the tidal elevation; the wet
++   // material on the same surface replaces the old overlapping 286mm
++   // coloured sleeve. No abrupt geometry change at the tide mark.
+   }
+   // Longitudinal lateral braces only at the seaward row, high enough to
+   // contact the upper girder. Every brace terminates on a real post.
+@@ -1225,7 +1341,7 @@
+    let A=rowX[i],B0=rowX[i+1],Z=rowZ[0],low=Math.min(surface(A,Z,false,true)?.y??-2.8,y-.78);
+    if(y-.48-low>.23)beam([A,low+.12,Z],[B0,y-.48,Z],.105,raw);
+   }
+-  for(let j=1;j<wz;j+=.72)box(x,y+.004,z-wz/2+j,wx,.008,.014,m.darkwood);
++  // Actual board joints above replace old raised 0.72m false seams.
+   return;
+  }
+  box(x,y-.275,z,wx,.37,wz,wood?(s===1?coastalFinish("pile"):m.darkwood):(s===4||s===6)?portMasonry():m.stone);box(x,y-.045,z,wx,.09,wz,top);

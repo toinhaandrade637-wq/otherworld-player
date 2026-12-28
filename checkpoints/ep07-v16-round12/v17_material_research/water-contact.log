@@ -1,0 +1,3 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"f":"A","oldFootprintRecords":158,"newFootprintRecords":121,"uniqueCenters":117,"exactCenters":true,"maxShrink":0.006000012159347534,"maxGrow":0,"oldWetDuplicateRemoved":37}
+{"f":"B","oldFootprintRecords":111,"newFootprintRecords":69,"uniqueCenters":64,"exactCenters":true,"maxShrink":0.006000012159347534,"maxGrow":0,"oldWetDuplicateRemoved":42}

@@ -1,0 +1,4 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"s":1,"face":"A","eyeRows":[{"view":"towardShore","block":null,"support":{"dist":0.21000000044703482,"obj":"static_batch"}},{"view":"towardShip","block":null,"support":{"dist":0.2300000002384186,"obj":"passenger_landing_real_plate"}}],"steps":572,"deltaMax":1.654028913833372e-9,"crosses":1,"dockFrames":219,"closedRejected":true,"failures":[]}
+{"s":1,"face":"B","eyeRows":[{"view":"towardShore","block":null,"support":{"dist":0.21000000044703482,"obj":"static_batch"}},{"view":"towardShip","block":null,"support":{"dist":0.2300000002384186,"obj":"passenger_landing_real_plate"}}],"steps":572,"deltaMax":1.6540293579225818e-9,"crosses":1,"dockFrames":239,"closedRejected":true,"failures":[]}
+{"failures":[]}
