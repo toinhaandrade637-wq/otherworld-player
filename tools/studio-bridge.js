@@ -1,0 +1,192 @@
+/* Unified parent-side studio adapter; commands operate the real active scene.
+   No screenshot/renderer work on the polling loop, no hidden WebGL instances. */
+(function(){'use strict';
+const EVENT='otherworld:studiochange',subs=new Set();
+let attached=null,lastSignature='',timer=null;
+const portalState=()=>window.OtherworldPortal?.getState?.()||{};
+const activeFrame=()=>document.querySelector('iframe[data-portal-frame]');
+const cleanText=el=>(el?.textContent||el?.getAttribute?.('aria-label')||el?.title||'').replace(/\s+/g,' ').trim();
+const isActive=el=>!!el&&(el.classList.contains('active')||el.classList.contains('on')||el.classList.contains('selected')||el.classList.contains('current')||el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-current')==='true');
+const isDisabled=el=>!el||!!el.disabled||el.getAttribute?.('aria-disabled')==='true';
+function locate(frame,kind){
+ let w=frame?.contentWindow;
+ for(let i=0;i<5&&w;i++){
+  let d;try{d=w.document;}catch{return {blocked:true};}
+  try{
+   const inner=d.querySelector('iframe#view');
+   if(inner&&inner.contentWindow){w=inner.contentWindow;continue;}
+   if(kind==='ep07'&&(w.ep07||d.querySelector('[data-cam]')))return {win:w,doc:d};
+   if(kind==='ep02'&&(w.EP02||d.querySelector('#hud canvas,canvas#view')&&d.getElementById('lookMode')))return {win:w,doc:d};
+   if(kind==='props'&&(w.PROP_QA||d.querySelector('canvas#view')&&d.getElementById('tabs')))return {win:w,doc:d};
+   if(kind==='d8'&&(w.STUDIO_QA||d.querySelector('canvas#view')&&d.getElementById('facebar')))return {win:w,doc:d};
+   return null;
+  }catch{return {blocked:true};}
+ }
+ return null;
+}
+const V3_THUMBS={
+ dock:'episodes/ep07/v3/evidence/dock.jpg',
+ keys:'episodes/ep07/v3/evidence/keys.jpg',
+ darkbox:'episodes/ep07/v3/evidence/darkbox.jpg',
+};
+const CAM_GROUP={
+ overview:'整体',dock:'海岛与船',horizon:'海岛与船',human:'交接空间',detail:'物证',
+ corridor:'船舱',keys:'道具',darkbox:'暗箱',terminal:'终局',
+ cabin:'船舱',handoff:'交接空间',shore:'海岛与船',aerial:'整体',hero:'海岛与船',
+};
+function ep07Adapter(where,outerFrame){
+ const w=where.win,d=where.doc,$=id=>d.getElementById(id);
+ let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;
+ const modeModule=()=>window.OWStudioMode;
+ function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
+ attachMode();
+ function walkActive(){return !!w.ep07?.walk?.active;}
+ function modeOpen(){const m=modeModule();if(m?.state){let s=m.state();if(s&&typeof s.open==='boolean')return s.open;}return $('unfold')?.getAttribute('aria-expanded')==='true'||d.body.classList.contains('panelOpen')&&!d.body.classList.contains('collapsed');}
+ function toggleNativePanel(force,category='look'){
+  attachMode();const show=typeof force==='boolean'?force:!modeOpen();
+  const m=modeModule();if(m?.open&&m?.close){if(show)m.open(category);else m.close();return true;}
+  if(show){if(!modeOpen())$('unfold')?.click();if(category==='rule'||category==='walk')$('tabRule')?.click();else $('tabLook')?.click();}
+  else if(modeOpen())$('collapse')?.click();return !!$('unfold');
+ }
+ function onNativeClick(ev){const e=ev.target.closest?.('button');if(!e||walkActive())return;
+   if(e.dataset.cam){camKey=e.dataset.cam;modified=false;}
+   else if(e.id==='overview'){camKey='overview';modified=false;}
+   else if(e.id==='interior'){camKey='corridor';modified=false;}
+   else if(e.dataset.station){camKey='dock';modified=false;}
+   else if(e.id==='manual'||e.id==='retry'||e.id==='next'){camKey='dock';modified=false;}
+   else if(e.id==='dive'){modified=true;}else if(e.id==='walk'&&prevWalk){camKey='human';modified=false;}else if(e.id==='figures'){figureTouched=true;}
+   queueMicrotask(()=>publish());
+ }
+ function onMove(ev){if(ev.buttons&&ev.target?.tagName==='CANVAS'&&!walkActive())modified=true;}
+ d.addEventListener('click',onNativeClick);d.addEventListener('pointermove',onMove,{passive:true});
+ const ready=()=>!disposed&&!!w.ep07?.ready;
+ function cameraRows(){
+  let a=Array.from(d.querySelectorAll('button[data-cam]'));if($('overview'))a.unshift($('overview'));
+  const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
+  const active=camKey==='dock'&&mode==='lower'?'dock-lower':camKey;
+  const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||V3_THUMBS[id]||null):null;
+  let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=station===1&&(id==='dock'||mode==='upper'),thumb=thumbFor(id,allow);
+    return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',active:id===active,disabled:walkActive()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 V3 一号站已验证实景机位样板'}:{})};});
+  // A real compound preset: native lower gravity button then native dock camera.
+  // It is not a fabricated data-cam or duplicated island model.
+  if(d.querySelector('[data-mode="lower"]')&&cameraButton('dock')){
+    const lower={id:'dock-lower',label:'倒面 · 靠泊全景',group:'倒重力面',active:active==='dock-lower',disabled:walkActive()||isDisabled(cameraButton('dock')),thumb:thumbFor('dock-lower',station===1),thumbDisabled:station!==1};
+    rows.splice(Math.max(0,rows.findIndex(c=>c.id==='dock'))+1,0,lower);
+  }
+  return rows;
+ }
+ function cameraButton(id){return id==='overview'?$('overview'):Array.from(d.querySelectorAll('[data-cam]')).find(e=>e.dataset.cam===id);}
+ function setCamera(id){
+  if(!ready()||walkActive())return false;
+  const compound=id==='dock-lower',want=id==='dock'?'upper':compound?'lower':null;
+  const e=cameraButton(compound?'dock':id);if(isDisabled(e))return false;
+  if(want){const mode=Array.from(d.querySelectorAll('[data-mode]')).find(b=>b.dataset.mode===want);if(!mode||isDisabled(mode))return false;if(!isActive(mode))mode.click();}
+  // Native terminal/overview handlers maintain game time, station and gravity mode.
+  e.click();camKey=compound?'dock':id;modified=false;return true;
+ }
+ function collect(){
+  const actions=new Map(),G=[];
+  const group=(id,label)=>{let g={id,label,items:[]};G.push(g);return g;};
+  function add(g,id,el,opt={}){
+   if(!el)return;
+   const type=opt.type||(el.tagName==='SELECT'?'select':el.type==='range'?'range':'button');
+   const label=opt.label||cleanText(el)||el.getAttribute('aria-label')||id;
+   const i={id,label,type,active:opt.active??isActive(el),disabled:opt.disabled??(isDisabled(el)||!!el.hidden)};
+   if(type==='select'){i.options=Array.from(el.options||[],o=>({value:o.value,label:cleanText(o),disabled:!!o.disabled}));i.value=el.value;}
+   if(type==='range'){i.value=Number(el.value);i.min=Number(el.min);i.max=Number(el.max);i.step=el.step==='any'?'any':Number(el.step||1);}
+   if(opt.description)i.description=opt.description;
+   g.items.push(i);
+   actions.set(id,async value=>{
+    if(i.disabled||isDisabled(el))return false;
+    if(opt.before)await opt.before();
+    if(type==='select'){
+     const o=Array.from(el.options).find(x=>x.value===String(value));if(!o||o.disabled)return false;el.value=o.value;el.dispatchEvent(new w.Event('change',{bubbles:true}));
+    }else if(type==='range'){
+     let n=Number(value);if(!Number.isFinite(n))return false;el.value=String(Math.max(i.min,Math.min(i.max,n)));el.dispatchEvent(new w.Event('input',{bubbles:true}));
+    }else el.click();
+    if(opt.after)opt.after();
+    return true;
+   });
+  }
+  const route=group('route','路线和时间');
+  for(const e of d.querySelectorAll('#stations [data-station]'))add(route,'station:'+e.dataset.station,e,{disabled:walkActive()||isDisabled(e),after(){camKey='dock';modified=false;}});
+  add(route,'route:paths',$('route'),{type:'toggle'});
+  add(route,'time:play',$('play'),{type:'toggle',active:/暂停/.test(cleanText($('play'))),disabled:walkActive()||isDisabled($('play'))});
+  add(route,'time:speed',$('speed'),{label:'演示速度'});
+  add(route,'time:timeline',$('timeline'),{label:'全局时间轴',disabled:walkActive()||isDisabled($('timeline'))});
+  const space=group('space','空间与重力');
+  for(const e of d.querySelectorAll('button[data-mode]'))add(space,'mode:'+e.dataset.mode,e,{type:'toggle',disabled:walkActive()||isDisabled(e)});
+  add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
+  add(space,'space:interior',$('interior'),{disabled:walkActive()||isDisabled($('interior')),after(){camKey='corridor';modified=false;}});
+  add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
+  const light=group('light','光照');
+  add(light,'light:hdr',$('hdr'),{type:'toggle',active:isActive($('hdr')),disabled:walkActive()||isDisabled($('hdr'))});
+  const settings=group('settings','观察设置');
+  add(settings,'settings:quality',$('quality'),{label:'画质'});
+  add(settings,'settings:reset',$('reset'),{disabled:walkActive()||isDisabled($('reset')),after(){modified=false;}});
+  const rule=group('rule','规则与实走');
+  add(rule,'rule:panel',$('tabRule'),{label:'打开原生规则面板',before(){toggleNativePanel(true,'rule');}});
+  add(rule,'rule:walk',$('walk'),{before(){if(!walkActive())toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
+  add(rule,'rule:campaign',$('campaign'),{before(){toggleNativePanel(true,'rule');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
+  add(rule,'rule:terminalwalk',$('walkTerminal'),{before(){toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
+  add(rule,'rule:variant',$('variant'),{label:'剧本规则版本',description:'切换版本会按照原规则重置挑战',after(){camKey='dock';modified=false;}});
+  add(rule,'rule:manual',$('manual'),{before(){toggleNativePanel(true,'rule');},description:'切换自动/手动会按场景原规则重置进度'});
+  return {groups:G.filter(x=>x.items.length),actions};
+ }
+ function snapshot(){
+  attachMode();let wa=walkActive();if(wa!==prevWalk){prevWalk=wa;modeModule()?.setGameplay?.(wa?true:null);}
+  const {groups}=collect(),cameras=cameraRows(),activeCamera=cameras.find(c=>c.active)?.id||null;
+  const st=d.querySelector('#stations .current,#stations .active'),mode=d.querySelector('[data-mode].active');
+  return {cameras,activeCamera,cameraModified:modified,groups,nativePanel:{available:!!$('unfold'),open:modeOpen()},
+   readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa}};
+ }
+ function invoke(id,value){const a=collect().actions.get(id);return a?a(value):false;}
+ function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
+ return {ready,snapshot,setCamera,invoke,toggleNativePanel,dispose};
+}
+function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
+function ensure(){
+ const p=portalState(),f=activeFrame(),scene=p.id||null;
+ if(!f||!scene){if(attached)disconnect();return {scene,adapter:null};}
+ const where=locate(f,scene);
+ if(!where||where.blocked){if(attached)disconnect();return {scene,adapter:null,error:where?.blocked?'当前本地浏览器隔离内层控制。可直接使用场景原生工具，截图功能独立可用。':null};}
+ if(attached&&attached.frame===f&&attached.doc===where.doc&&attached.scene===scene)return attached;
+ disconnect();let adapter=null;
+ try{adapter=scene==='ep07'?ep07Adapter(where,f):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter?.attach)adapter.attach();}
+ catch(e){return {scene,adapter:null,error:String(e?.message||e)};}
+ if(!adapter)return {scene,adapter:null};
+ const keyHandler=ev=>{
+   if(ev.key?.toLowerCase()!=='h'||ev.altKey||ev.ctrlKey||ev.metaKey||ev.repeat||ev.target?.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target?.tagName||''))return;
+   let snap;try{snap=adapter.snapshot?.();}catch{return;}if(snap?.nativePanel?.open||snap?.readout?.walking||where.win.ep07?.walk?.active||where.win.EP02&&where.win.EP02.mode!=='look')return;
+   ev.preventDefault();ev.stopImmediatePropagation();window.dispatchEvent(new CustomEvent('otherworld:toggleclean',{detail:{scene,from:'child'}}));
+  };
+  where.doc.addEventListener('keydown',keyHandler,true);
+  attached={scene,frame:f,doc:where.doc,adapter,keyHandler};return attached;
+}
+function getState(){
+ const a=ensure(),empty={scene:a.scene,ready:false,cameras:[],activeCamera:null,groups:[],nativePanel:{available:false,open:false},error:a.error||null};
+ if(!a.adapter)return empty;
+ try{let ready=typeof a.adapter.ready==='function'?a.adapter.ready():!!a.adapter.ready;if(!ready)return empty;let x=a.adapter.snapshot?.()||{};let cams=Array.isArray(x.cameras)?x.cameras:[];
+ return {...empty,...x,scene:a.scene,ready:true,cameras:cams,groups:Array.isArray(x.groups)?x.groups:[],nativePanel:{...empty.nativePanel,...x.nativePanel},error:null};}
+ catch(e){return {...empty,error:String(e?.message||e)};}
+}
+function publish(force=false){
+ const s=getState(),sig=JSON.stringify(s);if(force||sig!==lastSignature){lastSignature=sig;window.dispatchEvent(new CustomEvent(EVENT,{detail:s}));for(const fn of subs){try{fn(s);}catch{}}}return s;
+}
+async function run(method,...args){
+ const a=ensure(),ad=a.adapter;if(!ad||typeof ad[method]!=='function')return false;
+ const ready=typeof ad.ready==='function'?ad.ready():!!ad.ready;if(!ready)return false;
+ try{const result=await ad[method](...args);publish();return result!==false;}
+ catch(e){console.warn('Studio action unavailable:',method,e?.message||e);publish();return false;}
+}
+function setCamera(id){return run('setCamera',id);}
+function stepCamera(delta){const s=getState(),cams=s.cameras.filter(c=>!c.disabled);if(!cams.length)return Promise.resolve(false);let i=cams.findIndex(c=>c.id===s.activeCamera);if(i<0)return setCamera(delta>0?cams[0].id:cams.at(-1).id);let j=(i+delta+cams.length)%cams.length;return setCamera(cams[j].id);}
+function subscribe(fn){if(typeof fn!=='function')return()=>{};subs.add(fn);fn(getState());return()=>subs.delete(fn);}
+const bridge={getState,setCamera,prevCamera:()=>stepCamera(-1),nextCamera:()=>stepCamera(1),invoke:(id,value)=>run('invoke',id,value),toggleNativePanel:(force,category)=>run('toggleNativePanel',force,category),subscribe,refresh:()=>publish(true)};
+window.OWStudio=window.OtherworldStudio=bridge;
+function start(){clearInterval(timer);publish(true);timer=setInterval(()=>{if(activeFrame())publish();},700);}
+window.addEventListener('otherworld:scenechange',()=>{disconnect();publish(true);});
+window.addEventListener('otherworld:studiomodechange',()=>queueMicrotask(()=>publish()));
+window.addEventListener('pagehide',()=>{clearInterval(timer);disconnect();subs.clear();},{once:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

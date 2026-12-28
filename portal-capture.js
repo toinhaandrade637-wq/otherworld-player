@@ -2,7 +2,7 @@
    No persistent readbacks, no browser-screen permissions, no static poster substitution. */
 (function(){'use strict';
 const selector='[data-portal-action="capture"]';
-let busy=false,serial=0,timer=null,probeBusy=false,lastReady=false,noteTimer=null,priorStatus=null,busyToken=0;
+let busy=false,serial=0,timer=null,probeBusy=false,lastReady=false,noteTimer=null,priorStatus=null,busyToken=0,captureMode=null;
 const pending=new Map();
 const state=()=>window.OtherworldPortal?.getState?.()||{};
 const activeFrame=()=>document.querySelector('iframe[data-portal-frame]');
@@ -15,10 +15,17 @@ function notify(text,kind='idle'){
  clearTimeout(noteTimer);
  if(kind!=='capturing')noteTimer=setTimeout(()=>{
    if(s?.dataset.captureState===kind){delete s.dataset.captureState;if(priorStatus?.scene===state().id&&s.textContent===text)s.textContent=priorStatus.text;}
-   if(b?.dataset.captureState===kind){delete b.dataset.captureState;b.title='导出当前三维画面 PNG';}priorStatus=null;
+   if(b?.dataset.captureState===kind){delete b.dataset.captureState;b.title=defaultTitle();}priorStatus=null;
  },kind==='error'?6500:3000);
 }
-function setReady(ready){lastReady=!!ready;const b=button();if(b){b.disabled=!ready||busy;b.setAttribute('aria-disabled',String(!ready||busy));b.setAttribute('aria-busy',String(busy));}}
+function staticPoster(){
+ const box=document.getElementById('stage-poster'),img=document.getElementById('stage-preview'),id=state().id;
+ if(!box||box.hidden||!img||img.dataset.staticCapture!=='true'||img.dataset.scene!==id||!img.complete||img.naturalWidth<1000||img.naturalHeight<500)return null;
+ const css=getComputedStyle(box);if(css.display==='none'||css.visibility==='hidden'||Number(css.opacity)===0)return null;
+ return {img,id,src:img.currentSrc||img.src,version:img.dataset.version||''};
+}
+function defaultTitle(){return captureMode==='static-preview'?'保存当前真实静态预览 PNG':'导出当前三维画面 PNG';}
+function setReady(ready,mode=ready?'live':null){lastReady=!!ready;captureMode=ready?mode:null;const b=button();if(b){b.disabled=!ready||busy;b.setAttribute('aria-disabled',String(!ready||busy));b.setAttribute('aria-busy',String(busy));if(!b.dataset.captureState){b.title=ready?defaultTitle():'等待真实三维场景或完整静态预览加载';b.setAttribute('aria-label',b.title);}}}
 function inspect(frame){
  let w=frame?.contentWindow;
  for(let depth=0;w&&depth<4;depth++){
@@ -26,7 +33,7 @@ function inspect(frame){
    try{
     if(w.__OWCapture){const a=w.__OWCapture;return {win:w,doc,kind:a.kind,ready:typeof a.ready==='function'?!!a.ready():!!a.ready,capture:()=>a.capture()};}
     if(w.ep07){const p=w.ep07;
-      if(typeof p.capture==='function'||(typeof p.draw==='function'&&p.renderer?.domElement))return{win:w,doc,kind:'ep07',ready:!!p.ready,capture:()=>{if(typeof p.capture==='function')return p.capture();p.draw();return p.renderer.domElement.toDataURL('image/png');}};
+      if(typeof p.capture==='function'||(typeof p.draw==='function'&&p.renderer?.domElement))return{win:w,doc,kind:'ep07',ready:!!p.ready&&p.photoReady!==false,capture:()=>{if(typeof p.capture==='function')return p.capture();p.draw();return p.renderer.domElement.toDataURL('image/png');}};
     }
     // Nested archive iframe is a local view, not an arbitrary external embed.
     const next=doc.querySelector('iframe#view');if(!next)return null;w=next.contentWindow;
@@ -57,7 +64,7 @@ function request(frame,type,ms){return new Promise((resolve,reject)=>{
  });}
 function current(frame,id){return frame?.isConnected&&activeFrame()===frame&&state().id===id;}
 async function refresh(){
- if(probeBusy||busy)return;const f=activeFrame(),s=state();if(!f||!s.id){setReady(false);return;}
+ if(busy)return;const poster=staticPoster();if(poster){setReady(true,'static-preview');return;}if(probeBusy)return;const f=activeFrame(),s=state();if(!f||!s.id){setReady(false);return;}
  let a=inspect(f);if(a){setReady(a.ready);return;}
  // file: sibling origins can be opaque, so use the verified wrapper's narrow bridge.
  probeBusy=true;try{const r=await request(f,'ow:capture-probe',700);if(current(f,s.id))setReady(!!r.ready);}catch{if(current(f,s.id))setReady(false);}finally{probeBusy=false;}
@@ -128,9 +135,16 @@ async function pngResult(data,meta,opt={}){
  }
  return {blob,width:w,height:h,evidence,composited};
 }
-function nameFor(id){const row=(Array.isArray(window.SCENE_CATALOG)?window.SCENE_CATALOG:window.SCENE_CATALOG?.scenes||[]).find(x=>x.id===id);const n=(row?.title||id||'三维场景').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_');const t=new Date(),p=v=>String(v).padStart(2,'0');return [String(id||'scene').toUpperCase(),n,t.getFullYear()+p(t.getMonth()+1)+p(t.getDate())+'_'+p(t.getHours())+p(t.getMinutes())+p(t.getSeconds())].join('_')+'.png';}
+function nameFor(id,staticInfo=null){const row=(Array.isArray(window.SCENE_CATALOG)?window.SCENE_CATALOG:window.SCENE_CATALOG?.scenes||[]).find(x=>x.id===id);const n=(row?.title||id||'三维场景').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_');const t=new Date(),p=v=>String(v).padStart(2,'0');return [String(id||'scene').toUpperCase(),n,...(staticInfo?['静态预览',...(staticInfo.version?[staticInfo.version.replace(/[\\/:*?"<>|]/g,'_')]:[])]:[]),t.getFullYear()+p(t.getMonth()+1)+p(t.getDate())+'_'+p(t.getHours())+p(t.getMinutes())+p(t.getSeconds())].join('_')+'.png';}
 async function capture(opt={}){
- const frame=activeFrame(),id=state().id;if(!frame||!id)throw Error('请先打开一个三维场景');
+ const frame=activeFrame(),id=state().id;if(!id)throw Error('请先打开一个三维场景');
+ const poster=staticPoster();
+ if(poster){
+   const c=document.createElement('canvas');c.width=poster.img.naturalWidth;c.height=poster.img.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(poster.img,0,0);
+   const p=await pngResult(await pngFromCanvas(c),null,opt);if(state().id!==id||((poster.img.currentSrc||poster.img.src)!==poster.src))throw Error('场景预览已切换，本次截图已取消');
+   return {...p,scene:id,kind:'static-preview',static:true,filename:nameFor(id,poster)};
+ }
+ if(!frame)throw Error('请先打开一个三维场景');
  const a=inspect(frame);let data,meta,kind;
  if(a){if(!a.ready)throw Error('场景尚未完成实时渲染');data=await a.capture();meta=backgroundOf(a.doc);kind=a.kind;}
  else{let d=await request(frame,'ow:capture',180000);if(!d.ok)throw Error(d.error||'场景截图失败');data=d.data;meta=d.background;kind=d.kind;}
@@ -138,12 +152,12 @@ async function capture(opt={}){
  const p=await pngResult(data,meta,opt);if(!current(frame,id))throw Error('场景已切换，本次截图已取消');return {...p,scene:id,kind,filename:nameFor(id)};
 }
 async function download(){
- if(busy)return null;busy=true;const token=++busyToken,frame=activeFrame(),id=state().id,was=lastReady;setReady(was);notify('正在保存当前三维画面…','capturing');
- try{const p=await capture();if(token!==busyToken||!current(frame,id))throw Error('场景已切换，本次截图已取消');const u=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=u;a.download=p.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);notify('PNG 已生成、下载已发起 · '+p.width+' × '+p.height,'done');return p;}
- catch(e){if(token===busyToken&&current(frame,id))notify(String(e?.message||e),'error');throw e;}
- finally{if(token===busyToken){busy=false;setReady(lastReady);void refresh();}}
+ if(busy)return null;busy=true;const token=++busyToken,frame=activeFrame(),id=state().id,was=lastReady,mode=captureMode;setReady(was,mode);notify(mode==='static-preview'?'正在保存当前真实静态预览…':'正在保存当前三维画面…','capturing');
+ try{const p=await capture();if(token!==busyToken||(p.static?state().id!==id:!current(frame,id)))throw Error('场景已切换，本次截图已取消');const u=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=u;a.download=p.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);notify((p.static?'静态预览 PNG':'实时三维 PNG')+' 已生成、下载已发起 · '+p.width+' × '+p.height,'done');return p;}
+ catch(e){if(token===busyToken&&state().id===id&&(!frame||current(frame,id)))notify(String(e?.message||e),'error');throw e;}
+ finally{if(token===busyToken){busy=false;setReady(lastReady,captureMode);void refresh();}}
 }
-window.OtherworldCapture={capture,download,ready:()=>lastReady,inspect:()=>{let a=inspect(activeFrame());return a?{ready:a.ready,kind:a.kind}:null;}};
+window.OtherworldCapture={capture,download,ready:()=>lastReady,mode:()=>captureMode,inspect:()=>{let a=inspect(activeFrame());return a?{ready:a.ready,kind:a.kind}:null;}};
 document.addEventListener('click',e=>{const b=e.target.closest?.(selector);if(!b||b.disabled)return;e.preventDefault();void download().catch(()=>{});});
 window.addEventListener('otherworld:scenechange',monitor);
 window.addEventListener('pagehide',()=>{clearInterval(timer);for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('页面已关闭'));}pending.clear();},{once:true});

@@ -1,0 +1,1 @@
+{"scope":"same EP02 compressed archive, local HTTP, Chromium, no WebGL rendering","originalBytes":40884034,"shaVerified":true,"old":{"networkMs":646.9,"decodeMs":3017.6,"decompressMs":707.1,"verifyMs":81.2,"totalMs":4452.8},"new":{"networkMs":261.9,"decodeMs":308.1,"decompressMs":763.9,"verifyMs":66.0,"totalMs":1404.0}}

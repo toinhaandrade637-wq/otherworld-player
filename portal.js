@@ -11,7 +11,7 @@
   const actionSelector = '[data-portal-action]';
   const baseTitle = document.title;
   let host, empty, stage, activeFrame = null, current = null, phase = 'overview';
-  let generation = 0, timeout = null, fakeFullscreen = false, lastFocus = null, mounted = false;
+  let generation = 0, timeout = null, launchTimer = null, fakeFullscreen = false, lastFocus = null, mounted = false;
   const handlers = [];
   const validID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
@@ -67,6 +67,7 @@
   function discardFrame() {
     generation++;
     clearTimer();
+    if(launchTimer!==null)clearTimeout(launchTimer);launchTimer=null;
     const old = activeFrame;
     activeFrame = null;
     if (old) {
@@ -106,6 +107,7 @@
     const token = generation;
     const frame = document.createElement('iframe');
     frame.dataset.portalFrame = 'true';
+    frame.dataset.targetSrc = url.href;let started=false;
     frame.title = row.title || row.name || row.id;
     frame.loading = 'eager';
     frame.allowFullscreen = true;
@@ -122,7 +124,8 @@
     display(empty, false);
     status('载入场景…', 'loading');
     frame.addEventListener('load', () => {
-      if (activeFrame !== frame || token !== generation) return;
+      if (activeFrame !== frame || token !== generation || !started) return;
+      try{if(frame.contentWindow?.location.href==='about:blank')return}catch(_){}
       clearTimer();
       // The outer HTML load does not guarantee a nested WebGL context, a large
       // archive decode, or ray-tracing prewarm has completed. No false ready claim.
@@ -133,8 +136,10 @@
       clearTimer();
       status('页面打开失败，请重新选择场景。', 'error');
     });
-    frame.src = url.href; // assign before append so a blank frame cannot falsely report load
+    // The actual preview src is selected synchronously on scenechange; allow its high-priority request
+    // to be dispatched before starting the archive wrapper. Never retain another scene frame.
     host.appendChild(frame);
+    launchTimer=setTimeout(()=>{launchTimer=null;if(activeFrame!==frame||token!==generation)return;started=true;frame.src=url.href;},90);
     timeout = setTimeout(() => {
       if (activeFrame !== frame || token !== generation || phase !== 'loading') return;
       status('场景仍在载入，请稍候。', 'loading');
@@ -266,6 +271,7 @@
     listener(document, 'click', onClick);
     listener(window, 'hashchange', () => render());
     listener(window, 'popstate', () => render());
+    listener(window,'otherworld:studiochange',e=>{if(e.detail?.ready&&e.detail?.scene===current&&phase!=='ready'){clearTimer();status('实时三维已就绪','ready')}});
     listener(document, 'fullscreenchange', updateFullscreenUI);
     listener(document, 'webkitfullscreenchange', updateFullscreenUI);
     listener(document, 'keydown', e => { if (fakeFullscreen && e.key === 'Escape') { e.preventDefault(); void exitFullscreen(); } });
@@ -274,7 +280,7 @@
   }
   window.OtherworldPortal = {
     navigate, reload, close, toggleFullscreen,
-    getState: () => ({ id: current, phase, frameCount: host?.querySelectorAll('iframe[data-portal-frame]').length || 0, src: activeFrame?.getAttribute('src') || null, fullscreen: fakeFullscreen || isNativeFullscreen() }),
+    getState: () => ({ id: current, phase, frameCount: host?.querySelectorAll('iframe[data-portal-frame]').length || 0, src: activeFrame?.dataset.targetSrc || activeFrame?.getAttribute('src') || null, fullscreen: fakeFullscreen || isNativeFullscreen() }),
     destroy() { discardFrame(); for (const [target, type, fn, options] of handlers.splice(0)) target.removeEventListener(type, fn, options); void exitFullscreen(); mounted = false; }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true }); else mount();

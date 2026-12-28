@@ -19,7 +19,7 @@ const bridge=`<script>(function(){'use strict';
  const api=()=>{
   if(window.__OWCapture)return window.__OWCapture;
   const p=window.ep07;if(p&&p.ready){
-   return {kind:'ep07',ready:()=>!!p.ready,capture:()=>{if(typeof p.capture==='function')return p.capture();if(typeof p.draw==='function'&&p.renderer?.domElement){p.draw();return p.renderer.domElement.toDataURL('image/png')}throw Error('当前场景没有实时截图接口')}};
+   return {kind:'ep07',ready:()=>!!p.ready&&p.photoReady!==false,capture:()=>{if(typeof p.capture==='function')return p.capture();if(typeof p.draw==='function'&&p.renderer?.domElement){p.draw();return p.renderer.domElement.toDataURL('image/png')}throw Error('当前场景没有实时截图接口')}};
   }
   return null;
  };
@@ -58,11 +58,36 @@ function forwardCapture(frame){
  addEventListener('message',handler);return()=>{removeEventListener('message',handler);pending.clear();};
 }
 window.OWUnpack={
- async load(i){window.OW_PACKS=window.OW_PACKS||{};for(let n=0;n<i.parts.length;n++){if(window.OW_PACKS[i.key]?.[n])continue;await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=i.parts[n];s.onload=resolve;s.onerror=()=>reject(Error('无法读取 '+i.parts[n]));document.head.append(s)});}
- let parts=window.OW_PACKS[i.key].map(s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
- const compressed=new Blob(parts),raw=await new Response(compressed.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- if(raw.byteLength!==i.size)throw Error('字节数不匹配');if(window.crypto?.subtle){let h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');if(h!==i.sha256)throw Error('SHA-256 不匹配')}
- return raw;
+ async load(i){
+  // Start compressed chunks in parallel; they store by absolute index, so download
+  // completion order cannot alter the original byte order. The static scene preview
+  // stays outside this wrapper and is never held behind decompression.
+  const started=performance.now();window.OW_PACKS=window.OW_PACKS||{};this.activeLoads=this.activeLoads||new Map();
+  if(this.activeLoads.has(i.key))return this.activeLoads.get(i.key);
+  const job=(async()=>{
+   let loaded=0;const stages={key:i.key,parts:i.parts.length,networkMs:0,decodeMs:0,decompressMs:0,verifyMs:0,totalMs:0};
+   const report=(phase,count,total)=>{try{window.parent!==window&&window.parent.postMessage({type:'ow:pack-progress',phase,count,total,key:i.key},originFor())}catch(_){}};
+   const progress=()=>report('chunks',++loaded,i.parts.length);
+   const scripts=i.parts.map((src,n)=>window.OW_PACKS[i.key]?.[n]?Promise.resolve().then(progress):new Promise((resolve,reject)=>{
+     const tag=document.createElement('script');tag.src=src;tag.async=true;
+     tag.onload=()=>{tag.remove();progress();resolve();};tag.onerror=()=>{tag.remove();reject(Error('无法读取 '+src));};document.head.append(tag);
+   }));
+   await Promise.all(scripts);stages.networkMs=performance.now()-started;
+   report('decode',0,1);
+   let t=performance.now(),packed=window.OW_PACKS[i.key];
+   if(!packed||packed.length!==i.parts.length||i.parts.some((_,n)=>typeof packed[n]!=='string'))throw Error('分卷数量或内容不匹配');
+   // Native decoder where available; the fallback avoids Array.from callback costs
+   // and releases each large base64 string immediately after decoding.
+   const pieces=packed.map((encoded,n)=>{let out;if(typeof Uint8Array.fromBase64==='function')out=Uint8Array.fromBase64(encoded);else{const str=atob(encoded);out=new Uint8Array(str.length);for(let j=0;j<str.length;j++)out[j]=str.charCodeAt(j);}packed[n]=null;return out;});
+   delete window.OW_PACKS[i.key];stages.decodeMs=performance.now()-t;
+   t=performance.now();report('decompress',0,1);const compressed=new Blob(pieces);pieces.length=0;
+   const raw=await new Response(compressed.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();stages.decompressMs=performance.now()-t;
+   t=performance.now();report('verify',0,1);if(raw.byteLength!==i.size)throw Error('字节数不匹配');
+   if(window.crypto?.subtle){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');if(h!==i.sha256)throw Error('SHA-256 不匹配');}
+   stages.verifyMs=performance.now()-t;stages.totalMs=performance.now()-started;this.lastMetrics=stages;report('verified',1,1);return raw;
+  })();
+  this.activeLoads.set(i.key,job);
+  try{return await job;}finally{this.activeLoads.delete(i.key);}
  },
  viewBlob,forwardCapture,
  async mount(info,opt={}){
