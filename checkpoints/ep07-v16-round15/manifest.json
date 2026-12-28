@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "9d012e14f41460654b06b25ea805d3f7a55ee769",
+  "baseRaw": "86da7ca9c44562943f7af0a8a93044c413ad36de1fa4ff7398fa4632823fb73f",
+  "woodPhotoRaw": "fe013cdc6cb3a09dfec47781b40df577694bab49e231a162e3138276983d51c0",
+  "apply": "v17_wood_photo/integration.patch -p0 onto v17_refine_candidate; pack.py; actual fitted board native photo texture uniform check in qa_v17_refine_wood.py. No GPU yet. Sun-fill patch optional standalone only, not default or applied; shader/material visual A/B required.",
+  "notes": "Real S1 new boards geometry approved but current 71776 pure procedural material visibly regressed. Real photo-strip candidate from original authorized PBR, 3354 boards, all matrices unchanged; GPU required. No private source media."
+}

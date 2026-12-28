@@ -1,0 +1,125 @@
+--- islands.js
++++ islands.js
+@@ -1208,13 +1208,18 @@
+ function v17WharfTimber(name,board,frame={}){
+  if(v17WharfMaterials.has(name))return v17WharfMaterials.get(name);
+  const sea=B?-2.45:-1.25;
+- const mat=new T.MeshStandardMaterial({name,color:board?0x938879:0x686356,roughness:board?.83:.84,metalness:0});
++ const mat=new T.MeshStandardMaterial({name,color:board?0x635344:0x686356,roughness:board?.80:.84,metalness:0});
+  mat.userData={ep07PBR:'v17WharfTimberMeters',ep07Texture:'v17WharfTimberMeters',physicalTile:true,board,sea,frame};
++ // Shared source photo is loaded by the existing photoPlanks.apply pipeline.
++ // Keep consistent uniforms even if first render precedes asynchronous decode.
++ const ph={ready:{value:0},albedo:{value:null},normal:{value:null},roughness:{value:null}};
++ if(board)mat.userData.epWTPhotoUniforms=ph;
+  // Coordinates are instance-relative for grain and physical member size;
+  // local face positions are used only for actual tidal / joist placement.
+  mat.onBeforeCompile=sh=>{
+   sh.uniforms.epWTFrame={value:new T.Vector4(frame.joistStart??0,frame.joistSpacing??1,frame.front??0,frame.marine?1:0)};
+   sh.uniforms.epWTSea={value:sea};
++  if(board){sh.uniforms.epWTPhotoReady=ph.ready;sh.uniforms.epWTAlbedo=ph.albedo;sh.uniforms.epWTNormal=ph.normal;sh.uniforms.epWTRough=ph.roughness;}
+   sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+    varying vec3 vWTPos,vWTPiece,vWTDims,vWTLocalNormal,vWTCenter;`)
+    .replace('#include <begin_vertex>',`#include <begin_vertex>
+@@ -1225,6 +1230,7 @@
+    vWTPos=wp.xyz;vWTPiece=position;vWTLocalNormal=normal;`);
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+    varying vec3 vWTPos,vWTPiece,vWTDims,vWTLocalNormal,vWTCenter;uniform vec4 epWTFrame;uniform float epWTSea;
++   ${board?'uniform float epWTPhotoReady;uniform sampler2D epWTAlbedo,epWTNormal,epWTRough;':''}
+    float wtHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+    float wtNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wtHash(i),wtHash(i+vec2(1.,0.)),f.x),mix(wtHash(i+vec2(0.,1.)),wtHash(i+vec2(1.,1.)),f.x),f.y);}
+   `).replace('#include <map_fragment>',`
+@@ -1235,7 +1241,12 @@
+    float wtEnd=${board?'smoothstep(.64,.92,wtN.x)':'smoothstep(.64,.92,wtN.y)'};
+    vec2 wtCross=${board?'wtP.zy':'wtP.xz'};
+    float wtPix=max(length(dFdx(wtUV)),length(dFdy(wtUV)));
+-   float wtFine=1.-smoothstep(.0015,.013,wtPix),wtGrainVis=1.-smoothstep(.012,.065,wtPix);
++   float wtPixCross=max(abs(dFdx(wtUV.y)),abs(dFdy(wtUV.y)));
++   float wtPixAlong=max(abs(dFdx(wtUV.x)),abs(dFdy(wtUV.x)));
++   // Only extinguish fibre when its CROSS-grain footprint exceeds feature
++   // width. A foreshortened along-grain metre is not a cross-grain metre.
++   float wtFine=(1.-smoothstep(.0015,.013,wtPixCross))*(1.-smoothstep(.08,.35,wtPixAlong));
++   float wtGrainVis=(1.-smoothstep(.012,.065,wtPixCross))*(1.-smoothstep(.18,.65,wtPixAlong));
+    float wtBroad=wtNoise(vec2(wtUV.x*.63,wtUV.y*7.2)+wtSeed);
+    float wtFibre=mix(.5,wtNoise(vec2(wtUV.x*5.5,wtUV.y*178.0+wtNoise(vec2(wtUV.x*.71,wtUV.y*8.5)+wtSeed)*1.8)+wtSeed),wtFine);
+    float wtEarly=mix(.5,wtNoise(vec2(wtUV.x*1.35,wtUV.y*53.0+2.6*wtNoise(vec2(wtUV.x*.64,wtUV.y*9.0)+wtSeed))+wtSeed),wtGrainVis);
+@@ -1258,14 +1269,38 @@
+    // Sea spray just above wet line, not the whole lower structure.
+    wtSalt=(1.-smoothstep(.08,.38,abs(vWTPos.y-tideY-.24)))*(1.-wtTide*.6)*(.5+.5*wtBroad);
+    `}
+-   float wtShade=(.92+.14*(wtHash(vec2(wtSeed,2.2))-.5)+.115*(wtWood-.5)+.065*(wtFibre-.5)+.09*(wtBroad-.5)-.10*wtFiss)*(1.-.42*wtTide);
++   float wtShade=(.92+.14*(wtHash(vec2(wtSeed,2.2))-.5)+.23*(wtWood-.5)+.13*(wtFibre-.5)+.18*(wtBroad-.5)-.15*wtFiss)*(1.-.42*wtTide);
+    vec3 wtColor=diffuseColor.rgb*wtShade;
+    // UV/wind-exposed cellulosic surface lighter/less chromatic, wet pores
+    // darker. Still dielectric wood, not artificially metallic.
+-   wtColor=mix(wtColor,vec3(.32,.32,.285)*(.83+.20*wtBroad),wtSalt*.26);
+-   float wtHeight=.00070*(wtWood-.5)+.00023*(wtFibre-.5)-.0013*wtFiss;
++   wtColor=mix(wtColor,vec3(.32,.32,.285)*(.83+.20*wtBroad),wtSalt*.12);
++   float wtHeight=.0011*(wtWood-.5)+.00035*(wtFibre-.5)-.0013*wtFiss;
+    float wtR=clamp(.86+.07*wtFiss+.11*wtSalt-.34*wtTide-.075*wtTop*(.5+.5*wtBroad),.43,.97);
+    ${board?`
++   // Original CC0 2m photo has seven adjacent real boards; use six safe interiors. Sample only
++   // a verified interior strip of ONE photographed board per actual
++   // 0.215m member, so no photographed seam duplicates physical joints.
++   float wtBoardId=floor(wtHash(vec2(wtSeed,13.9))*6.);
++   float wtPhotoU=wtBoardId<.5?.09453125:wtBoardId<1.5?.2390625:wtBoardId<2.5?.38515625:wtBoardId<3.5?.528125:wtBoardId<4.5?.66796875:.80859375;
++   // Source grain runs image V; actual board grain runs local X. 2m/m
++   // capture scale, independent continuous along-board offset. Whole
++   // photo's u seams cannot enter the selected interior strip.
++   vec2 wtPhotoUV=vec2(wtPhotoU+wtUV.y*.5,wtUV.x*.5+wtHash(vec2(wtSeed,21.7))*4.0);
++   float wtPhotoWeight=epWTPhotoReady*(1.-wtEnd);
++   if(wtPhotoWeight>.001){
++    vec3 photo=texture2D(epWTAlbedo,wtPhotoUV).rgb;
++    float boardTone=.88+.23*wtHash(vec2(wtSeed,2.2));
++    vec3 photoCol=photo*vec3(1.11,1.075,1.035)*boardTone*(1.-.39*wtTide);
++    photoCol=mix(photoCol,vec3(dot(photoCol,vec3(.2126,.7152,.0722)))*vec3(1.01,1.025,1.04),wtSalt*.10);
++    wtColor=mix(wtColor,photoCol,wtPhotoWeight);
++    wtR=mix(wtR,clamp(texture2D(epWTRough,wtPhotoUV).g+.06+.09*wtSalt-.24*wtTide,.46,.96),wtPhotoWeight);
++   }
++   // Moisture/dirt catches in the actual narrow chamfer. No extra
++   // broad black seam or fake physical gap.
++   float wtEdge=min(vWTDims.z*.5-abs(wtP.z),vWTDims.x*.5-abs(wtP.x));
++   float wtEdgeAA=max(.0008,min(.009,wtPixCross));
++   float wtEdgeSoil=(1.-smoothstep(.0006,.0028+wtEdgeAA,wtEdge))*min(1.,.003/max(.003,wtEdgeAA))*wtTop;
++   wtColor*=1.-.21*wtEdgeSoil;
+    // Flush old countersunk fixing marks only at true existing joist
+    // centres. Pair across plank width at actual ±0.30 board fraction.
+    float wc=fract((vWTPos.x-epWTFrame.x)/max(.001,epWTFrame.y)+.5)-.5;
+@@ -1282,12 +1317,23 @@
+    diffuseColor.rgb=wtColor;
+   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=wtR;')
+     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++     ${board?`
++     // Derivative cotangent frame follows source V along actual long axis
++     // and source U across the real board. Independent of world flip.
++     {vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition),q1p=cross(q1,normal),q0p=cross(normal,q0);
++     vec2 d0=dFdx(wtPhotoUV),d1=dFdy(wtPhotoUV);
++     vec3 t=q1p*d0.x+q0p*d1.x,b=q1p*d0.y+q0p*d1.y;
++     float scale=inversesqrt(max(1.e-10,max(dot(t,t),dot(b,b))));
++     if(wtPhotoWeight>.001){
++      vec3 nm=texture2D(epWTNormal,wtPhotoUV).xyz*2.-1.;
++      nm.xy*=.46*wtPhotoWeight;normal=normalize(t*scale*nm.x+b*scale*nm.y+normal*nm.z);
++     }}`:''}
+      vec3 wtV=-vViewPosition,wtA=cross(dFdy(wtV),normal),wtB=cross(normal,dFdx(wtV));
+      float wtDet=dot(dFdx(wtV),wtA);
+      normal=normalize(max(abs(wtDet),1.e-8)*normal-sign(wtDet)*(dFdx(wtHeight)*wtA+dFdy(wtHeight)*wtB));`);
+  };
+  // Two shader programs, with true per-material tide/joist uniforms.
+- mat.customProgramCacheKey=()=> 'EP07V17WharfTimber:'+(board?'board':'pile');
++ mat.customProgramCacheKey=()=> 'EP07V17WharfTimberPhotoStripV2:'+(board?'board':'pile');
+  v17WharfMaterials.set(name,mat);return mat;
+ }
+ function deckAt(x,z,wx,wz,y=0,wood=false){let top=wood?m.wood:(s===2?chalkFinish('paving'):(s===4||s===6)?portPaving():m.wet);
+--- photo_planks.js
++++ photo_planks.js
+@@ -87,6 +87,11 @@
+    for(let p=o;p;p=p.parent)if(/^island\d[AB]$/i.test(p.name)){meshes.push(o);break;}
+   });
+   const report={ok:true,batches:0,selectedInstances:0,preservedInstances:0,material:'Old Planks 02',tileMeters:2};
++  // The V17 fitted boards are custom real chamfered BufferGeometry,
++  // not old broad BoxGeometry. Do not split/reparent their 1677 members.
++  // Bind the same already-authorized cached photo PBR maps directly.
++  const fitted=new Set();root.traverse(o=>{if(o.isInstancedMesh&&o.material?.userData?.epWTPhotoUniforms)fitted.add(o.material);});
++  if(fitted.size){const tex=await maps(T);for(const m of fitted){const u=m.userData.epWTPhotoUniforms;u.albedo.value=tex.map;u.normal.value=tex.normalMap;u.roughness.value=tex.roughnessMap;u.ready.value=1;m.userData.epWTPhotoSource={name:A.name,source:A.source,license:A.license,tileM:2,singleBoardInterior:true};}report.fittedMaterials=fitted.size;}
+   if(!meshes.length)return report;
+   const M=new T.Matrix4(),P=new T.Vector3(),Q=new T.Quaternion(),D=new T.Vector3(),C=new T.Color(),clones=new WeakMap();
+   let texture=null;
