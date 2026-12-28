@@ -924,5 +924,589 @@
       ],
       "entrypoint": "assets/props/bagua.html"
     }
+  },
+  {
+    "path": "episodes/ep07/v4/index.html",
+    "bytes": 20176916,
+    "sha256": "cbbdb626a226b721e899ef4b803151600dace7949ca4485bf84353f9b858e506",
+    "origin": "V4 真实整合源文件",
+    "role": "reproducible single-file source; webpage uses modular entry",
+    "storage": {
+      "kind": "source-composed",
+      "shell": "episodes/ep07/v4/src/shell.html",
+      "scripts": [
+        "episodes/ep07/v4/src/three.min.js",
+        "episodes/ep07/v4/src/materials.js",
+        "episodes/ep07/v4/src/photo_pbr.js",
+        "episodes/ep07/v4/src/photo_rock.js",
+        "episodes/ep07/v4/src/sky_hdr.js",
+        "episodes/ep07/v4/src/scan_rocks.js",
+        "episodes/ep07/v4/src/photo_planks.js",
+        "episodes/ep07/v4/src/islands.js",
+        "episodes/ep07/v4/src/ship.js",
+        "episodes/ep07/v4/src/hero.js",
+        "episodes/ep07/v4/src/return.js",
+        "episodes/ep07/v4/src/mechanisms.js",
+        "episodes/ep07/v4/src/darkbox.js",
+        "episodes/ep07/v4/src/state.js",
+        "episodes/ep07/v4/src/water.js",
+        "episodes/ep07/v4/src/walk.js",
+        "episodes/ep07/v4/src/contact.js",
+        "episodes/ep07/v4/src/characters.js",
+        "episodes/ep07/v4/src/main.js"
+      ],
+      "entrypoint": "episodes/ep07/v4/index.html",
+      "wrapper_sha256": "acaf043597fc6fb6605fc4d3734376cc5ce22608bf1f92bf0437d67f09622901"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/characters.js",
+    "bytes": 97113,
+    "sha256": "33a3433d73cb81ff54ed15c27b1def93b387b68f08b670446f37f3b99ac61467",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/characters.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/three.min.js",
+    "bytes": 669884,
+    "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/three.min.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/sky_coastal.js",
+    "bytes": 3489252,
+    "sha256": "fd7938cf1b1195006cc90e09d2ff26347aca3d4b5b94b9522c14827c180bebaa",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/sky_coastal.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/sky_hdr.js",
+    "bytes": 1569968,
+    "sha256": "5d6b0a53bdbb1cb965cb1df1161b81216e5ddc07c181c188107751cb83575040",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/sky_hdr.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/scan_rocks.js",
+    "bytes": 6792013,
+    "sha256": "4118148dc70e1a0ed4b6ca983bf05bdff2a1a7496ff2ddd3ef5892bba23ece8f",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/scan_rocks.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/walk_terminal_test.js",
+    "bytes": 2862,
+    "sha256": "9730cd1b2fda034c60e4474858f5311151626ec75c78ea3dc9fb99dc321a0c0c",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/walk_terminal_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/walk.js",
+    "bytes": 27167,
+    "sha256": "789e16f1188adbec72794ba04be5d52979f61945a51489757b451d58cffd0ddd",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/walk.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/walk_all_stations_test.js",
+    "bytes": 12801,
+    "sha256": "8e576be3c4e11e6651ab2d86370ef3b5abee73121473cd1ce6a975b0478293f2",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/walk_all_stations_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/walk_project_test.js",
+    "bytes": 2564,
+    "sha256": "132ecb976ef65fd2c9b302cbbd010df7a1bbd51d5561b0782184b85645c63859",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/walk_project_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/photo_planks.js",
+    "bytes": 3083667,
+    "sha256": "e98f56d2af59c8c9cd0e8d429684177218f0d242e0546ac114de6a8507a2cb63",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/photo_planks.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/water.js",
+    "bytes": 23629,
+    "sha256": "fb96cfa0744cf426406e2356f55701343383f48ec7327921a1ed354341a83ee7",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/water.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/characters_test.js",
+    "bytes": 5054,
+    "sha256": "f133404f3a40da8040c545a4cc90dc711b0ba05da5c083bdb50a66054dce0c0c",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/characters_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/return.js",
+    "bytes": 21459,
+    "sha256": "b258a1a4a06321e427c77a4dc9752e0cfdf0d39272ddedc3ac9c38be6c874a73",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/return.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/mechanisms.js",
+    "bytes": 28501,
+    "sha256": "95df55d8146dc1e258ac94f395c49a010583c1fddcbbe0c94ab449debb7676c1",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/mechanisms.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/strict_state_test.js",
+    "bytes": 4563,
+    "sha256": "fb7192240b6156ae6af08514c0936cca26b2a1bf6da22ebd04b40bb09d15bdec",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/strict_state_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/state.js",
+    "bytes": 27255,
+    "sha256": "dd3dac57329c3792d9225edc6bc1a3db64bdceb249e188a5343a01455f6bea2d",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/state.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/hero.js",
+    "bytes": 35062,
+    "sha256": "1b387333202b410be13ecfa31cc8b5be384c685a5fbdc6932a9a56f20f89a586",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/hero.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/materials.js",
+    "bytes": 15575,
+    "sha256": "e7cb5b60135524b36080ad47e2455651d3bb5e672002fbb7fa6bd42ce88b9c0c",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/materials.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/mechanism_candidate_test.js",
+    "bytes": 2379,
+    "sha256": "8fc2731620f6c318af645a2fc7829e10a3a2bac9bbe59b9b34d562908e81d468",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/mechanism_candidate_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/walk_test.js",
+    "bytes": 4972,
+    "sha256": "6a5dc60745d97945606350fa1d3707ed353254290a63157c5ace7e37efa7ed9f",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/walk_test.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/contact.js",
+    "bytes": 7004,
+    "sha256": "0075a9e35197af57daffc8bd0bbef5491d73fc70c5fea6eb9fa1c806dbf3dbdc",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/contact.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/photo_rock.js",
+    "bytes": 4071371,
+    "sha256": "55bb14d0cefeba84991bc58a83de7d12be5aa4bc0cadab519cd24e3795ff7c88",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/photo_rock.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/pack.py",
+    "bytes": 558,
+    "sha256": "37fdf391c49dd5743b52befce41723aabd5c1339bc2f5895f791517a238ced57",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/pack.py"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/islands.js",
+    "bytes": 70325,
+    "sha256": "9bb03c63bbc7856d9c44e2532f090a2fd584147c213c53a3f2dee16f50b55a4e",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/islands.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/photo_pbr.js",
+    "bytes": 3484820,
+    "sha256": "2cad07af7f7519f78a773864974173d38be84fca9532620ccc109e1689ba26c7",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/photo_pbr.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/darkbox.js",
+    "bytes": 21261,
+    "sha256": "168d7b774231a88b79955f94ddf91705c711c2dbf9a1633dc06bb8e12c8819da",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/darkbox.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/shell.html",
+    "bytes": 20681,
+    "sha256": "fc79a581c67aaf2aadaffaeb31f00fba3dd6f41953aad59352e025f1f5bc4426",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/shell.html"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/main.js",
+    "bytes": 49490,
+    "sha256": "4f9c3a4f06a474965c825e92e7f3010b335e031cc240742f3126680d5700e619",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/main.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/src/ship.js",
+    "bytes": 60648,
+    "sha256": "8d1be46f75699c7f538147420e9b69d21aeff141637bac6d3e498296d7e7bb3a",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/src/ship.js"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/dock.webp",
+    "bytes": 38270,
+    "sha256": "b424e839f69b1646a8b9739d25684960a954f6ac18a696a6312f2e6a2b94ab62",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/dock.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/dock-thumb.webp",
+    "bytes": 4912,
+    "sha256": "cf5dad3dac4204fcd89ea25da608f167a2cf14dc70ebc4f0162d7c3d3c0dc44e",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/dock-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/corridor.webp",
+    "bytes": 36662,
+    "sha256": "c441ea679997354c52771295a51aac62cadc2a3823317412a334f1e8612a789d",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/corridor.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/corridor-thumb.webp",
+    "bytes": 6460,
+    "sha256": "ec36c2984d44da6f5082905c7f262155830c064c5a04e72f9714ac0ef68b0e9a",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/corridor-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/cabin.webp",
+    "bytes": 45690,
+    "sha256": "04ff7fe5c44ede9189380436a0aa4586bf14130413eaa829b44340acb53b7de9",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/cabin.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/cabin-thumb.webp",
+    "bytes": 6938,
+    "sha256": "77a318e0366f50e5e3bf4c99203c994c0c128469fa80fd07afc39342be9c483d",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/cabin-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/keys.webp",
+    "bytes": 61006,
+    "sha256": "3f45355bf92ac11362e355f1721ba706a368eaa4d27d5d7734353a4f9e544fdf",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/keys.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/keys-thumb.webp",
+    "bytes": 8230,
+    "sha256": "fc2b691b747716e2a38dec60b05b960440e1c6046eae027784f207441037b836",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/keys-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/hero.webp",
+    "bytes": 22682,
+    "sha256": "b9a4c017c365ad4200937ea67ca48c278ff92829b239c811887b6a34689d810e",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/hero.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/hero-thumb.webp",
+    "bytes": 3366,
+    "sha256": "a9a99dd91b000f44ece2a5b0578c5d643cf40ee8694b61f456514ab2b847e954",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/hero-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/shore.webp",
+    "bytes": 46148,
+    "sha256": "436039eae21b9c18953c4a13c53ba2ff9eb95d3fdf3765a2c6f436abe3fc8c3c",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/shore.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/shore-thumb.webp",
+    "bytes": 5948,
+    "sha256": "ab950828e617b7b60eaa2db4a072718543874144b7eafdf90f195a7a4466c965",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/shore-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/darkbox.webp",
+    "bytes": 38924,
+    "sha256": "26da4bc7f0750fe8bb6b5e2a50d99ad0c287018b1b534d55ef659afdf2644f14",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/darkbox.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/darkbox-thumb.webp",
+    "bytes": 6364,
+    "sha256": "0c7e4603d1df073d2115643ca74089cfa838741909a67053c6f5dcd65e29bb10",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/darkbox-thumb.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/ship_front.webp",
+    "bytes": 26188,
+    "sha256": "5569d6785bcf4c6eb6cf411ee31f0bc5d1deaea4529b98d26c69c8fc9c151ab8",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/ship_front.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/island4.webp",
+    "bytes": 47984,
+    "sha256": "2b2cfd39fa35140cc38e7e2fee694f8bab6a6dfafde9ffd0cd0f661d0e1538e3",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/island4.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/island3lower.webp",
+    "bytes": 34594,
+    "sha256": "3464c556f54bd2db6340dfeb5876f90b148cbf63ea96326a776bfcf3f2ad5b33",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/island3lower.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/night_cabin.webp",
+    "bytes": 39400,
+    "sha256": "b76f5f8e4c81a1e250e5a24cc5bc96754cf658fdb6f63c29cbd0ee216a204002",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/night_cabin.webp"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/summary.json",
+    "bytes": 2810,
+    "sha256": "ee08495b402b74c6dc200dc3d250e4d70c239275cdf35577de97e61872cf7269",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/summary.json"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/evidence/root-screenshot.png",
+    "bytes": 600523,
+    "sha256": "13edac421c8d7568dd2058ccfd3964ccf45bb126eafa71c090843b340444f7f0",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/evidence/root-screenshot.png"
+    }
+  },
+  {
+    "path": "episodes/ep07/v4/README.md",
+    "bytes": 1245,
+    "sha256": "be4175fa1b9a8d509b70bae1372b0e55172b7f37123e707e606d8b0d51522c35",
+    "origin": "EP07 V4 integration",
+    "role": "source or actual render evidence",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v4/README.md"
+    }
   }
 ]

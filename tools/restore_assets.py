@@ -9,11 +9,18 @@ for a in assets:
  p=Path(a["path"]);dest=out/p;dest.parent.mkdir(parents=True,exist_ok=True);s=a["storage"]
  if s["kind"]=="direct":
   raw=(root/s["path"]).read_bytes()
- elif s["kind"]=="raw-binary-parts":
+ elif s["kind"]=="source-composed":
+  shell=(root/s["shell"]).read_text(encoding="utf-8")
+  js="\n".join((root/x).read_text(encoding="utf-8") for x in s["scripts"])
+  raw=shell.replace("<!--SCRIPTS-->","<script>\n"+js+"\n</script>").encode("utf-8")
+ elif s["kind"] in ("raw-binary-parts","gzip-binary-parts"):
   chunks=[(root/f).read_bytes() for f in s["parts"]];
   assert [len(x) for x in chunks]==s["partBytes"],str(p)
   assert [hashlib.sha256(x).hexdigest() for x in chunks]==s["partSha256"],str(p)
   raw=b"".join(chunks)
+  if s["kind"]=="gzip-binary-parts":
+   assert hashlib.sha256(raw).hexdigest()==s["compressed_sha256"],str(p)
+   raw=gzip.decompress(raw)
  else:
   chunks=[]
   for file in s["parts"]:
