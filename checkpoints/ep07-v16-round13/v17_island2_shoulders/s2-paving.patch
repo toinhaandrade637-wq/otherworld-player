@@ -1,0 +1,53 @@
+--- a/islands.js
++++ b/islands.js
+@@ -1505,6 +1505,50 @@
+ // Island 2: limewashed masonry coastal cottages. Texture projection is metre-based,
+ // separated from island 1 timber; no outside image plate, no material-pass override.
+ function chalkFinish(kind,variant=0){
++ if(kind==='paving'){
++  const key='v17S2SettPaving';if(cache[key])return cache[key];
++  const mat=new T.MeshStandardMaterial({name:'S2 real-scale worn granite sett surface',color:0x89877b,roughness:.88,metalness:0});
++  mat.userData={ep07PBR:'v17SettPaving',ep07Texture:'v17SettPaving',physicalTile:true};
++  mat.onBeforeCompile=sh=>{
++   sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
++    varying vec3 vSettPiece,vSettDims,vSettCenter;`).replace('#include <begin_vertex>',`#include <begin_vertex>
++    vSettPiece=position;vSettDims=vec3(1.);vSettCenter=vec3(0.);
++    #ifdef USE_INSTANCING
++    vSettDims=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vSettCenter=instanceMatrix[3].xyz;
++    #endif`);
++   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++    varying vec3 vSettPiece,vSettDims,vSettCenter;
++    float spHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++    float spNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(spHash(i),spHash(i+vec2(1.,0.)),f.x),mix(spHash(i+vec2(0.,1.)),spHash(i+vec2(1.,1.)),f.x),f.y);}
++   `).replace('#include <map_fragment>',`
++    vec3 spLocal=vSettPiece*vSettDims;
++    vec2 spUV=vSettDims.x>vSettDims.z?spLocal.xz:spLocal.zx;
++    float spSeed=spHash(floor(vSettCenter.xz*31.))*63.;
++    float spRow=floor(spUV.y/.165),spU=spUV.x/.265+.5*mod(spRow,2.)+.035*(spHash(vec2(spRow,spSeed))-.5);
++    float spCol=floor(spU),spFx=fract(spU),spFy=fract(spUV.y/.165);
++    float spEdge=min(min(spFx,1.-spFx)*.265,min(spFy,1.-spFy)*.165);
++    float spPix=max(length(dFdx(spUV)),length(dFdy(spUV))),spAA=max(.0015,spPix*.7),spJoint=(1.-smoothstep(.002-spAA,.006+spAA,spEdge))*(1.-smoothstep(.035,.11,spPix));
++    float spFine=1.-smoothstep(.005,.04,spPix);
++    float spGrain=mix(.5,spNoise(spUV*36.+spSeed),spFine);
++    float spPore=mix(.5,spNoise(spUV*68.+spSeed*1.2),spFine);
++    float spBroad=spNoise(spUV*.65+spSeed);
++    float spStone=spHash(vec2(spCol+spSeed,spRow));
++    // Weathered small granite setts with dirt at joints and low-relief
++    // aggregate - not polished, repetitive white bathroom tiles.
++    float spWet=smoothstep(.56,.86,spBroad)*.35;
++    vec3 spColor=diffuseColor.rgb*(.88+.15*spStone+.09*(spGrain-.5)+.045*(spPore-.5))*(1.-.21*spWet);
++    spColor=mix(spColor,vec3(.23,.22,.18),spJoint*.48);
++    float spHeight=.00075*(spGrain-.5)+.0004*(spPore-.5)-.0028*spJoint;
++    diffuseColor.rgb=spColor;
++    float spR=clamp(.88+.08*spJoint-.24*spWet+.06*(spPore-.5),.55,.97);
++   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=spR;').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++    vec3 spV=-vViewPosition,spA=cross(dFdy(spV),normal),spB=cross(normal,dFdx(spV));float spD=dot(dFdx(spV),spA);
++    normal=normalize(max(abs(spD),1.e-8)*normal-sign(spD)*(dFdx(spHeight)*spA+dFdy(spHeight)*spB));`);
++  };
++  mat.customProgramCacheKey=()=> 'EP07V17S2SettPaving';
++  return cache[key]=mat;
++ }
++
+  const palettes={paving:[0x989c95],lime:[0xc6c8bd,0xd1d1c4,0xbcc3ba,0xd1cec0,0xc5c7c0],stone:[0x7b8078,0x8b8b80,0x6e7874],slate:[0x414b4d,0x525b5b,0x4d5353,0x59605b],sash:[0x52605d,0x767c72,0x9a9888],door:[0x4a5653,0x626b60,0x52636a,0x695b4f],lead:[0x535951]};
+  const key='chalkV6:'+kind+':'+variant;if(cache[key])return cache[key];
+  let mat=new T.MeshStandardMaterial({name:'EP07.ChalkHouse.'+kind,color:palettes[kind][variant%palettes[kind].length],roughness:kind==='slate'?.82:kind==='lead'?.59:.93,metalness:kind==='lead'?.25:0,side:kind==='lime'?T.DoubleSide:T.FrontSide});

@@ -1,0 +1,137 @@
+--- a/islands.js
++++ b/islands.js
+@@ -2221,16 +2221,134 @@
+  anchors.landmark='高脚木屋渔村';anchors.boatSide=B?'west':'east';
+ }
+ else if(s===2){
++ // V17.1 civil fill follows the original street, paths and front door
++ // platforms. No raised display slab, no new road or door coordinates.
++ const shoulderMat=new T.MeshStandardMaterial({name:'S2 native compacted gravel verge and subgrade',color:0xffffff,roughness:.94,metalness:0,vertexColors:true});
++ shoulderMat.userData={ep07PBR:'v17SettShoulder',ep07Texture:'v17SettShoulder',physicalTile:true};
++ shoulderMat.onBeforeCompile=sh=>{
++  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n varying vec3 vSettGround;').replace('#include <begin_vertex>','#include <begin_vertex>\n vSettGround=position;');
++  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
++   varying vec3 vSettGround;
++   float sgHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
++   float sgNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(sgHash(i),sgHash(i+vec2(1.,0.)),f.x),mix(sgHash(i+vec2(0.,1.)),sgHash(i+vec2(1.,1.)),f.x),f.y);}
++  `).replace('#include <map_fragment>',`
++   vec2 gp=vSettGround.xz;float sgPx=max(length(dFdx(gp)),length(dFdy(gp)));
++   float sgFine=1.-smoothstep(.006,.045,sgPx),sgMid=1.-smoothstep(.04,.16,sgPx);
++   float sgBroad=sgNoise(gp*.9+17.),sgChip=mix(.5,sgNoise(gp*18.7+3.2),sgMid),sgFineN=mix(.5,sgNoise(gp*53.+5.1),sgFine);
++   float sgGrain=smoothstep(.65,.92,sgChip)*sgMid;
++   diffuseColor.rgb*=.96+.095*(sgBroad-.5)+.12*(sgFineN-.5)-.09*sgGrain;
++   float sgHeight=.0013*(sgFineN-.5)+.0025*(sgChip-.5);
++   float sgR=clamp(.92+.06*sgGrain-.05*sgBroad,.79,.98);
++  `).replace('#include <roughnessmap_fragment>','float roughnessFactor=sgR;')
++  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
++   vec3 sgV=-vViewPosition,sgA=cross(dFdy(sgV),normal),sgB=cross(normal,dFdx(sgV));
++   float sgD=dot(dFdx(sgV),sgA);
++   normal=normalize(max(abs(sgD),1.e-8)*normal-sign(sgD)*(dFdx(sgHeight)*sgA+dFdy(sgHeight)*sgB));`);
++ };
++ shoulderMat.customProgramCacheKey=()=> 'EP07V17S2CompactedShoulder';
++ // All actual overlapping course surfaces are declared from the same
++ // existing anchors before fill. Shoulder at a junction is clipped
++ // below the lower adjacent actual pavement, never over an older route.
++ const civilCourses=[{A:[-30,.12,33.5],B:[30,.12,33.5],W:4.6},{A:[0,0,28.7],B:[0,.12,33.5],W:4.4}];
++ for(let i=0;i<5;i++){let [x,z,w,d]=village2[i],F=z-d/2,y=whiteFloor(i),door=x-w*.25;
++  civilCourses.push({A:[x,.12,33.5],B:[door,y,F-1.12],W:2.0});
++  civilCourses.push({A:[x-(w+.34)/2,y,F-.60],B:[x+(w+.34)/2,y,F-.60],W:1.23});
++ }
++ function courseCap(x,z){
++  let Y=Infinity;
++  for(let q of civilCourses){
++   const dx=q.B[0]-q.A[0],dz=q.B[2]-q.A[2],L=Math.hypot(dx,dz),t=((x-q.A[0])*dx+(z-q.A[2])*dz)/(L*L);
++   if(t<-.23/L||t>1+.23/L)continue;
++   const lateral=Math.abs((x-q.A[0])*(-dz/L)+(z-q.A[2])*(dx/L));
++   if(lateral>q.W*.5+.23)continue;
++   Y=Math.min(Y,mix(q.A[1],q.B[1],cl(t,0,1))-.040);
++  }
++  return Y;
++ }
++ const fillParts=[];
++ function civilFill(A0,B0,W,opt={}){
++  const dx=B0[0]-A0[0],dz=B0[2]-A0[2],L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L,ux=dx/L,uz=dz/L;
++  const P=[],C=[],UV=[],I=[],N=Math.ceil(L/.36),widthCap=opt.width??1.05,ts=Array.from({length:N+1},(_,i)=>i/N);
++  if(opt.ends){ts.unshift(-.65/L);ts.push(1+.65/L);}
++  const grit=new T.Color(0x837b6e),sub=new T.Color(0x71695b),M=7,K=14;
++  const ground=(x,z)=>surface(x,z,true,true)||{y:height(x,z),color:[.18,.20,.15]};
++  for(let t of ts){
++   let X=A0[0]+dx*t,Z=A0[2]+dz*t,Y=mix(A0[1],B0[1],cl(t,0,1)),beyond=t<0||t>1;
++   function sideWidth(sg){let q=ground(X+nx*sg*W*.5,Z+nz*sg*W*.5),dh=Math.max(0,Y-.035-q.y);
++    // Real run-out of a 1:3 verge. Do not put a tall bank against
++    // the inherited lamp positions, door threshold or cottage wall.
++    const cap=sg<0?(opt.left??widthCap):(opt.right??widthCap);
++    return Math.min(cap,cl(.38+dh*2.8+.12*(noise2(X*.57+sg*9,Z*.51)-.5),.40,1.25));
++   }
++   const l=sideWidth(-1),r=sideWidth(1);
++   const offsets=[-W*.5-l,-W*.5-l*.46,-W*.5+.009,0,W*.5-.009,W*.5+r*.46,W*.5+r];
++   let row=[];
++   for(let i=0;i<M;i++){
++    let off=offsets[i],x=X+nx*off,z=Z+nz*off,q=ground(x,z);
++    // The existing stone course remains the only level navigation top.
++    // Actual fill runs under the course, rises to 35mm below the edge,
++    // and tapers into true sampled terrain outside.
++    let weight=i===0||i===6?0:i===1||i===5?.54:1;
++    let top=i===3?Y-.075:Y-.035;
++    if(i===0||i===6)top=q.y-.012;
++    if(i===1||i===5)top=mix(q.y-.012,top,weight);
++    if(beyond){top=q.y-.016;weight=0;}
++    top=Math.min(top,courseCap(x,z));
++    // All cross-section bottoms below measured terrain or the existing
++    // subbase; closed, overlapping bedding volume, not a hovering skin.
++    let bottom=Math.min(q.y-.12,top-.075);
++    let col=new T.Color().setRGB(...q.color).lerp(grit,weight*.85).multiplyScalar(.95+.10*noise2(x*2.1+11,z*2.0));
++    row.push({x,z,top,bottom,col});
++   }
++   for(const end of [true,false])for(let q of row){P.push(q.x,end?q.top:q.bottom,q.z);UV.push(q.x*.33,q.z*.33);let c=end?q.col:sub;C.push(c.r,c.g,c.b);}
++  }
++  const tri=(a,b,c)=>I.push(a,b,c);
++  for(let j=0;j<ts.length-1;j++){
++   const a=j*K,b=(j+1)*K;
++   for(let k=0;k<M-1;k++){
++    tri(a+k,a+k+1,b+k+1);tri(a+k,b+k+1,b+k);
++    tri(a+M+k,b+M+k+1,a+M+k+1);tri(a+M+k,b+M+k,b+M+k+1);
++   }
++   tri(a,b,b+M);tri(a,b+M,a+M);
++   tri(a+M-1,b+K-1,b+M-1);tri(a+M-1,a+K-1,b+K-1);
++  }
++  for(let k=0;k<M-1;k++){tri(k,k+M,k+M+1);tri(k,k+M+1,k+1);
++   let a=(ts.length-1)*K+k;tri(a,a+M+1,a+M);tri(a,a+1,a+M+1);}
++  let geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(P,3));geom.setAttribute('color',new T.Float32BufferAttribute(C,3));geom.setAttribute('uv',new T.Float32BufferAttribute(UV,2));geom.setIndex(I);geom=geom.toNonIndexed();geom.computeVertexNormals();
++  let obj=mesh(geom,shoulderMat,'S2 actual closed earth and gravel road shoulder '+(opt.name||''));
++  obj.userData.ep07S2CivilFill={A:A0,B:B0,W,rows:ts.length,section:7};
++  fillParts.push(obj);
++ }
+  // Five real white cottages form a compact coastal row. A modest 4.6m-wide quay
+  // street and each individual stone approach replace an overscaled rectilinear apron.
+  deckAt(0,33.5,60,4.6,.12,false);walk([0,0,28.7],[0,.12,33.5],4.4,false);
++ civilFill([-30,.12,33.5],[30,.12,33.5],4.6,{ends:true,name:'main lane'});
++ // Original bridge/wood quay at z<29 retained; only the landward road
++ // transition has soil shoulders.
++ civilFill([0,.018,29.42],[0,.12,33.5],4.4,{width:.85,name:'quay approach'});
+  anchors.paths[3]=[0,.12,33.5];
+  anchors.servicePaths.push([[-29,.12,33.5],[29,.12,33.5]]);
+  village2.forEach(([x,z,w,d,H],i)=>{
+   let y=whiteFloor(i),o=addHome(x,z,w,d,H,'white',y,0,[false,true,true,false,true][i],i===2);
+   walk([x,.12,33.5],[o.door[0],y,o.door[2]],2.0,false);
++  civilFill([x,.12,33.5],[o.door[0],y,o.door[2]],2.0,{width:.95,name:'cottage lane '+i});
++  // Front doorstep's seaward face blends into the existing path and
++  // ground; behind it only a 20mm edge strip, not a mound in the house.
++  const F=z-d/2;
++  civilFill([x-(w+.34)/2,y,F-.60],[x+(w+.34)/2,y,F-.60],1.23,{left:.78,right:.02,name:'cottage threshold '+i});
+   anchors.servicePaths.push([[x,.12,33.5],o.door,[o.door[0],y,z-d/2+.22],[o.door[0],y+.07,z-d/2+2.10],[x,y+.07,z-d/2+2.10]]);
+  });
++ // Exact static concatenation: all twelve independently closed civil
++ // parts share one material/draw per face. No changed triangles, UV,
++ // vertex colours, normals, collision or hidden source geometry.
++ const attrs=['position','normal','color','uv'],total=fillParts.reduce((n,o)=>n+o.geometry.attributes.position.count,0),
++  merged=new T.BufferGeometry(),parts=[];let cursor=0;
++ for(const k of attrs){let n=fillParts[0].geometry.attributes[k].itemSize,arr=new Float32Array(total*n),i=0;
++  for(let ob of fillParts){let a=ob.geometry.attributes[k].array;arr.set(a,i);i+=a.length;}
++  merged.setAttribute(k,new T.BufferAttribute(arr,n));}
++ for(let ob of fillParts){const n=ob.geometry.attributes.position.count;parts.push({...ob.userData.ep07S2CivilFill,name:ob.name,start:cursor,count:n});cursor+=n;g.remove(ob);ob.geometry.dispose();}
++ const joined=mesh(merged,shoulderMat,'S2 actual closed earth and gravel road shoulders');
++ joined.userData.ep07S2CivilFillParts=parts;
+  for(let x of [-22,-7.5,7.5,22])lamp(x,29.6,0,3.5);
+  // The inland grass is a living moor, not raised exhibition beds. No sixth white house.
+  for(let [x,z0,scale] of [[-32,54.8,.60],[-29.5,57.1,.91],[-24,59.4,.74],[-17.7,56.2,.47],[-16,58.8,.67],[-6.7,57.8,.54],[-5.4,60.4,.88],[7.3,55.6,.64],[9.2,58.5,.60],[11.4,60.0,.87],[22.4,56.3,.62],[23.6,59.8,.81],[29.7,57.3,.53],[33.1,56.1,.76],[34.6,59.2,.91]]){rr(.55,.92);shrub(x,z0,scale);}

@@ -1,0 +1,7 @@
+{
+  "parentCheckpoint": "4cae5ba2a02b4b7b9838680d0f94e9c18f3dab40",
+  "baseRaw": "d3c1c6ec65f7b0c2a582ed164dff74cfbc320a685626384142468dbc52b8a45a",
+  "clipRaw": "71776df91976e7e3ab934eed130464dc87cfac247b755e5bd338eea013cd37e0",
+  "apply": "terrain_clip.js copied; integration.patch -p0 over material geom candidate; pack.py",
+  "note": "Real 12-side clipped watertight terrain, exact original waterline and 142 land routes. Native GPU underway. S2 terrain shoulder and paving and S4 finish independently CPU, not merged, separate actual GPU needed. Real isolated S2 K2 score evidence not formal complete, not injected. No original private reference media."
+}

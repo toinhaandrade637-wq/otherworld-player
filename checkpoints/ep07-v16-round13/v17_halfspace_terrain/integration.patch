@@ -1,0 +1,33 @@
+--- islands.js
++++ islands.js
+@@ -941,7 +941,7 @@
+  };
+  mat.customProgramCacheKey=()=>prevKey()+'.V16-local-facies';
+ }
+-let terrain=mesh(tg,cache[gKey],'V2 continuous coastal bedrock');terrain.updateMatrixWorld(true);
++if(!window.EP07BedrockCut)throw Error('EP07BedrockCut unavailable');tg=window.EP07BedrockCut.trim(T,tg,B?-2.45:-1.25);let terrain=mesh(tg,cache[gKey],'V2 continuous coastal bedrock');terrain.updateMatrixWorld(true);
+ if(s<=2){
+  // Real metre-scale mineral grain on the existing shore boulders. Their exact
+  // geometry and embedment remain unchanged; wet and pale veins cannot receive
+--- water.js
++++ water.js
+@@ -178,6 +178,10 @@
+  // A/B hull contact comes from triangle intersections, not a guessed rectangular boat.
+  function collectPlaneSegments(mesh,mat,emit){
+   const g=mesh.geometry,pa=g?.attributes?.position;if(!pa)return 0;
++  // The physically clipped bedrock has no opposite-half-space triangles.
++  // Its actual clipping-edge indices still define exactly the original shoreline.
++  if(g.userData?.ep07WaterlineEdges){let count=0,a=new T.Vector3(),b=new T.Vector3();for(const [i,j] of g.userData.ep07WaterlineEdges){a.fromBufferAttribute(pa,i).applyMatrix4(mat);b.fromBufferAttribute(pa,j).applyMatrix4(mat);if(Math.abs(a.y)>.00001||Math.abs(b.y)>.00001)throw Error('bedrock waterline moved');if(Math.hypot(a.x-b.x,a.z-b.z)>1e-5){emit([a.x,a.z],[b.x,b.z]);count++;}}return count;}
++
+   const arr=new Float64Array(pa.count*3),v=new T.Vector3();for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(mat);arr[3*i]=v.x;arr[3*i+1]=v.y;arr[3*i+2]=v.z;}
+   const ix=g.index,n=ix?ix.count:pa.count;let count=0;
+   for(let j=0;j<n;j+=3){let ids=[ix?ix.getX(j):j,ix?ix.getX(j+1):j+1,ix?ix.getX(j+2):j+2],p0=[],hit=[];
+--- pack.py
++++ pack.py
+@@ -1,5 +1,5 @@
+ from pathlib import Path
+-names=['three.min.js','materials.js','photo_pbr.js','photo_rock.js','sky_hdr.js','scan_rocks.js','photo_planks.js','cargo-demo.js','islands.js','ship.js','hero.js','return.js','inspection-carrier.js','inspection-lin-director.js','paper-return.js','director-paper.js','stage2_blocking.js','director-inspection.js','mechanisms.js','darkbox.js','central_transfer.js','exact-local-batch.js','state.js','water.js','walk.js','contact.js','characters.js','preflight_story.js','mirror_tour.js','passenger-camera.js','hero_camera.js','island_nav.js','walk-spawns.js','connected_spawn12.js','free_ship_nav.js','island_walk_ui.js','phone-instances.js','far-static.js','far-static-mechanism.js','outer-coast.js','mooring.js','main.js']
++names=['three.min.js','materials.js','photo_pbr.js','photo_rock.js','sky_hdr.js','scan_rocks.js','photo_planks.js','cargo-demo.js','terrain_clip.js','islands.js','ship.js','hero.js','return.js','inspection-carrier.js','inspection-lin-director.js','paper-return.js','director-paper.js','stage2_blocking.js','director-inspection.js','mechanisms.js','darkbox.js','central_transfer.js','exact-local-batch.js','state.js','water.js','walk.js','contact.js','characters.js','preflight_story.js','mirror_tour.js','passenger-camera.js','hero_camera.js','island_nav.js','walk-spawns.js','connected_spawn12.js','free_ship_nav.js','island_walk_ui.js','phone-instances.js','far-static.js','far-static-mechanism.js','outer-coast.js','mooring.js','main.js']
+ s=Path('shell.html').read_text()
+ js='\n'.join(Path(x).read_text() for x in names if Path(x).exists())
+ # the library does not embed any reference photo inside the scene

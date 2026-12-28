@@ -1,0 +1,12 @@
+{"id":1,"face":"A","vertices":484,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":52101}}
+{"id":1,"face":"B","vertices":442,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":53154}}
+{"id":2,"face":"A","vertices":408,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":28242}}
+{"id":2,"face":"B","vertices":370,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":29172}}
+{"id":3,"face":"A","vertices":366,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":28104}}
+{"id":3,"face":"B","vertices":368,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":29169}}
+{"id":4,"face":"A","vertices":370,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":28125}}
+{"id":4,"face":"B","vertices":360,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":29157}}
+{"id":5,"face":"A","vertices":406,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":28257}}
+{"id":5,"face":"B","vertices":368,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":29169}}
+{"id":6,"face":"A","vertices":390,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":28230}}
+{"id":6,"face":"B","vertices":368,"properSelfIntersections":0,"coordinateWeldEdgeIncidence":{"2":29169}}

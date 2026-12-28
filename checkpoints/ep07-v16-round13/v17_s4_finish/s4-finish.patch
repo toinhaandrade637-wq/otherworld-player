@@ -1,0 +1,97 @@
+--- a/islands.js
++++ b/islands.js
+@@ -2583,7 +2583,18 @@
+ 
+  // Portal lintel is carried by the two portal column assembly, not a
+  // loose decorative border. Wheel, rear screen and plant remain visible.
+- for(let sg of [-1,1]){let X=wx+sg*9.28;box(X,(HY+18.30)/2,hallFront-.13,.61,18.30-HY,.62,col);box(X,HY+.33,hallFront-.12,1.18,.66,1.18,sill);box(X,18.36,hallFront-.13,.90,.44,.83,col);}
++ for(let sg of [-1,1]){let X=wx+sg*9.28;box(X,(HY+18.30)/2,hallFront-.13,.61,18.30-HY,.62,col);box(X,HY+.33,hallFront-.12,1.18,.66,1.18,sill);box(X,18.36,hallFront-.13,.90,.44,.83,col);
++  // V17 installed front frame: its existing 1.18m plinth already owns
++  // this blocked footprint. Real plate, washers and nut heads seat on that
++  // exact top at HY+.66, below any public/maintenance walking surface.
++  const Z=hallFront-.12,Y=HY+.66,plateW=1.02;
++  box(X,Y+.026,Z,plateW,.052,plateW,baseSteel);
++  for(const dx of [-.405,.405])for(const dz of [-.405,.405]){
++   machineAxle([X+dx,Y+.052,Z+dz],[X+dx,Y+.064,Z+dz],.076,railSteel);
++   machineAxle([X+dx,Y+.064,Z+dz],[X+dx,Y+.116,Z+dz],.051,cast,machineBolt);
++   machineAxle([X+dx,Y+.116,Z+dz],[X+dx,Y+.131,Z+dz],.024,railSteel);
++  }
++ }
+  beam([wx-9.60,18.58,hallFront-.09],[wx+9.60,18.58,hallFront-.09],.54,col,.84);
+  if(!B)for(let X of [L,R]){
+   box(X,winY,hallFront+.08,4.03,winH-.08,.026,m.glass);
+@@ -3825,6 +3836,74 @@
+ // Landmarks and paths separate; do not use static dressing as collision evidence or invent game proof.
+ anchors.groundBounds={x:[-w,w],z:[cy-d,cy+d],height:h};anchors.primaryClearWidth=5.4;
+ if(s===4||s===6)finishPortMask();
++// V17 S4 surface-specific industrial finish. This does not modify the
++// shared portFinish shader, port tide map, any S6 surface, or moving wheel/
++// rail/shaft materials. Only stationary rectangular S4 structural coat and
++// existing poured slab batches get secondary metre-scale detail.
++if(s===4){
++ const upgraded=new Map();
++ function finishFor(original,role){
++  if(upgraded.has(original))return upgraded.get(original);
++  const m=original.clone(),compile=original.onBeforeCompile,key=original.customProgramCacheKey;
++  m.name=original.name+' / S4 V17 '+role;m.userData={...original.userData,s4V17Finish:role,physicalTile:true};
++  m.onBeforeCompile=function(sh,r){
++   compile.call(original,sh,r);
++   const token='float roughnessFactor=pfR;';
++   if(!sh.fragmentShader.includes(token))throw Error('S4 V17 finish expected original port shader token');
++   const code=role==='poured working surface'?`
++    // Saw-cut/filled joint crosses existing 2.4m longitudinal construction
++    // seams. Exact horizontal slab only, in the actual apron/work-pad zone.
++    float s4Floor=smoothstep(.89,.98,vPFN.y)*
++      smoothstep(28.8,30.0,vPFL.z)*(1.-smoothstep(61.0,63.2,vPFL.z))*
++      (1.-smoothstep(.52,.77,abs(vPFL.y)));
++    float s4Grid=3.65,s4X=abs(fract((vPFL.x+.18)/s4Grid+.5)-.5)*s4Grid;
++    float s4AA=clamp(length(dFdx(vPFL.xz))+length(dFdy(vPFL.xz)),.0008,.15);
++    // Filled 8mm cut plus weathered 20mm arris; subpixel coverage fades
++    // instead of inflating lines into graphic stripes at wide scale.
++    float s4Joint=(1.-smoothstep(max(.0001,.004-s4AA),.004+s4AA,s4X))*
++      min(1.,.008/(.008+s4AA))*s4Floor;
++    float s4Arris=(1.-smoothstep(.008,.029+s4AA,s4X))*s4Floor*pfMesoVis;
++    float s4Batch=pfHash(vec2(floor((vPFL.x+.18)/s4Grid),14.0));
++    float s4Trowel=pfNoise(vec2(vPFL.x*.72+19.0,vPFL.z*3.6+7.0));
++    float s4Fine=pfNoise(vPFL.xz*44.0+27.0);
++    // Fine exposed aggregate: physical millimetre relief, no geometric
++    // displacement and no new seam collider. Warm/cool pouring variations
++    // follow adjacent metre-scale bays; Trowel direction follows the lane.
++    diffuseColor.rgb*=1.0+s4Floor*(.13*(s4Batch-.5)+.10*(s4Trowel-.5)+.06*(s4Fine-.5)*pfMicroVis);
++    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.55,clamp(s4Joint+.19*s4Arris,.0,.73));
++    pfR=clamp(pfR+s4Floor*(.09*(s4Batch-.5)+.10*(s4Trowel-.5)-.07*s4Joint),.45,.93);
++    pfHeight+=s4Floor*(.0012*(s4Fine-.5)*pfMicroVis+.001*(s4Trowel-.5)-.0013*s4Joint-.00045*s4Arris);
++   `:`
++    // Static painted structural members, never rotating bare shaft.
++    // Use direction-dependent brush/roller lay via original metre-space
++    // surface coordinates, a dry intact enamel BRDF, and restrained edge
++    // wear at actual corners already identified by portFinish.
++    float s4PaintGrade=1.-smoothstep(.12,.64,pfOx);
++    float s4Roller=pfNoise(vec2(pfUV.x*6.5+31.0,pfUV.y*1.35+9.0));
++    float s4Grain=pfNoise(vec2(pfUV.x*64.0+11.,pfUV.y*35.0+7.));
++    float s4Edge=(1.-smoothstep(.003,.018,pfEdgeD))*pfIsBox*pfMesoVis;
++    float s4EdgeChip=s4Edge*smoothstep(.48,.78,pfMid)*smoothstep(.38,.70,s4Roller);
++    // Dry maintained paint is dielectric, not uniformly metallic or chalk.
++    // A retained narrow sheen and actual worn arris reveal beam profile.
++    pfR=mix(pfR,clamp(.51+.10*(s4Roller-.5)+.07*pfWet,.42,.68),.72*s4PaintGrade);
++    pfR=mix(pfR,.40,.44*s4EdgeChip);
++    pfM=clamp(mix(pfM,.53,.30*s4EdgeChip),0.,.70);
++    diffuseColor.rgb*=1.+s4PaintGrade*(.05*(s4Roller-.5)+.04*(s4Grain-.5)*pfMicroVis);
++    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.31,.335,.34),s4EdgeChip*.19);
++    pfHeight+=.00033*(s4Roller-.5)*s4PaintGrade*pfMesoVis+.00022*(s4Grain-.5)*pfMicroVis-.00055*s4EdgeChip;
++   `;
++   sh.fragmentShader=sh.fragmentShader.replace(token,code+'\n'+token);
++  };
++  m.customProgramCacheKey=()=>key.call(original)+'_S4V17_'+role.replace(/ /g,'_')+'_'+f;
++  upgraded.set(original,m);return m;
++ }
++ for(const b of batches.values()){
++  const kind=b.mat.userData?.portFinishKind,name=b.mat.name;
++  if(b.geo!==bx)continue;
++  if(kind==='slab')b.mat=finishFor(b.mat,'poured working surface');
++  else if(kind==='coat'&&['S4 V11 weathered paint steel','S4 V11 structural painted frame'].includes(name))b.mat=finishFor(b.mat,'stationary structural enamel');
++ }
++}
+ for(const b of batches.values()){let im=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);im.name='Island '+s+f+' V2 static '+b.mat.uuid.slice(0,8);for(let i=0;i<b.matrices.length;i++){im.setMatrixAt(i,b.matrices[i]);if(b.colors[i])im.setColorAt(i,b.colors[i]);}im.instanceMatrix.needsUpdate=true;im.castShadow=b.mat.name!=='V6 cargo hall translucent clerestory';im.receiveShadow=true;im.computeBoundingBox();im.computeBoundingSphere();g.add(im);}
+ g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null)};
+ };})();

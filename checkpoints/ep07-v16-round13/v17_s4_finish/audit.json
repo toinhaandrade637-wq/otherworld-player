@@ -1,0 +1,198 @@
+{
+  "A": {
+    "staticTransformFingerprintGroups": 5163,
+    "newParts": 26,
+    "materials": [
+      {
+        "role": "poured working surface",
+        "name": "EP07 V11 wet worn working concrete / S4 V17 poured working surface",
+        "key": "EP07_portWeatherV16_slab_S4V17_poured_working_surface_A",
+        "shaderSize": 8014
+      },
+      {
+        "role": "stationary structural enamel",
+        "name": "S4 V11 weathered paint steel / S4 V17 stationary structural enamel",
+        "key": "EP07_portWeatherV16_coat_S4V17_stationary_structural_enamel_A",
+        "shaderSize": 8419
+      },
+      {
+        "role": "stationary structural enamel",
+        "name": "S4 V11 structural painted frame / S4 V17 stationary structural enamel",
+        "key": "EP07_portWeatherV16_coat_S4V17_stationary_structural_enamel_A",
+        "shaderSize": 8419
+      }
+    ],
+    "routeResult": [
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            61.00000000000202,
+            0.12000000476837158,
+            35.5
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            61.00000000000202,
+            0.12000000476837158,
+            35.5
+          ]
+        }
+      },
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            -2.9999999999999973,
+            8,
+            55.10000000000047
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            -2.9999999999999973,
+            8,
+            55.10000000000047
+          ]
+        }
+      },
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            -58.000000000002004,
+            13.208000183105469,
+            68.69999999999973
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            -58.000000000002004,
+            13.208000183105469,
+            68.69999999999973
+          ]
+        }
+      },
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            63.499999999997684,
+            0.30000001192092896,
+            73
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            63.499999999997684,
+            0.30000001192092896,
+            73
+          ]
+        }
+      }
+    ]
+  },
+  "B": {
+    "staticTransformFingerprintGroups": 5097,
+    "newParts": 26,
+    "materials": [
+      {
+        "role": "poured working surface",
+        "name": "EP07 V11 wet worn working concrete / S4 V17 poured working surface",
+        "key": "EP07_portWeatherV16_slab_S4V17_poured_working_surface_B",
+        "shaderSize": 8014
+      },
+      {
+        "role": "stationary structural enamel",
+        "name": "S4 V11 weathered paint steel / S4 V17 stationary structural enamel",
+        "key": "EP07_portWeatherV16_coat_S4V17_stationary_structural_enamel_B",
+        "shaderSize": 8419
+      },
+      {
+        "role": "stationary structural enamel",
+        "name": "S4 V11 structural painted frame / S4 V17 stationary structural enamel",
+        "key": "EP07_portWeatherV16_coat_S4V17_stationary_structural_enamel_B",
+        "shaderSize": 8419
+      }
+    ],
+    "routeResult": [
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            61.00000000000202,
+            0.12000000476837158,
+            35.5
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            61.00000000000202,
+            0.12000000476837158,
+            35.5
+          ]
+        }
+      },
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            7.000000000000014,
+            8,
+            55.10000000000047
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            7.000000000000014,
+            8,
+            55.10000000000047
+          ]
+        }
+      },
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            -58.000000000002004,
+            13.208000183105469,
+            68.69999999999973
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            -58.000000000002004,
+            13.208000183105469,
+            68.69999999999973
+          ]
+        }
+      },
+      {
+        "old": {
+          "ok": true,
+          "position": [
+            63.499999999997684,
+            0.30000001192092896,
+            73
+          ]
+        },
+        "neu": {
+          "ok": true,
+          "position": [
+            63.499999999997684,
+            0.30000001192092896,
+            73
+          ]
+        }
+      }
+    ]
+  }
+}
