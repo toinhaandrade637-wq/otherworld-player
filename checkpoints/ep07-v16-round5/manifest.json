@@ -1,0 +1,8 @@
+{
+  "baseCheckpoint": "52d303f168b5f7d3c9d4d559f757038d4fc84288",
+  "baseRawSHA256": "a486dc5bd193ee46bb08687d5409247cd2e968427759d82fdb29bbb73c709b6c",
+  "reviewRawSHA256": "e5202bdba3dc539dad388616be6e8fe4b5071fdf4367e23f912e1f81bd0ff80a",
+  "mainSHA256": "40aacd9561c46a62e34f19c1e485c28fef32aea118253f6bbaa2c89e8af57023",
+  "patchSHA256": "a64ef5b4c9a4ac7be464e9998ed6cb6fdf6c3ff969ec75ab851866e6200575fc",
+  "note": "Actual a486 portal R2 pass on software, mobile nonblank, paused clock0->0, return director; actual firstReady=29.89s root marker, photo complete separate ~103s child. Latest review source additionally has first-person sleeve visibility, GPU resize present fence and idle settle scale recovery; not yet actual final render. Root preview-paint patch from previous checkpoint applied only QA local root; actual observer pending. V15 main remains published. Fold/transport/upper-lower formal game unresolved. No current V16 main deployment."
+}

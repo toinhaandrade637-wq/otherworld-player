@@ -1,0 +1,91 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+FOLD_OBB 1 0 0 0 0 broad 0
+FOLD_OBB 2 0 0 0 0 broad 0
+FOLD_OBB 3 0 0 0 0 broad 0
+FOLD_OBB 4 1 0 0 0 broad 22
+FOLD_OBB 5 0 0 0 0 broad 0
+FOLD_OBB 6 0 0 0 0 broad 0
+{
+  "results": [
+    {
+      "station": 1,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 2,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 3,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 4,
+      "newOld": 1,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 22,
+      "byTime": {
+        "1.65": {
+          "newOld": 1,
+          "ship": 0,
+          "peer": 0
+        }
+      },
+      "findings": [
+        {
+          "kind": "newOld",
+          "t": 1.65,
+          "exact": "surface_cross",
+          "penetration": 0.0102,
+          "new": "fold_box_beam",
+          "old": "unnamed",
+          "parent": "real_passenger_section_lower_2",
+          "types": [
+            "BoxGeometry",
+            "CylinderGeometry"
+          ]
+        }
+      ]
+    },
+    {
+      "station": 5,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    },
+    {
+      "station": 6,
+      "newOld": 0,
+      "ship": 0,
+      "peer": 0,
+      "boxExact": 0,
+      "broad": 0,
+      "byTime": {},
+      "findings": []
+    }
+  ]
+}
