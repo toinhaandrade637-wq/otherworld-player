@@ -1,0 +1,62 @@
+{
+  "rawSHA": "fb5a05c09ecfb2c1a2fa934fb91179c4683fa911915cbfa5baa3f76bf10735ea",
+  "lightSHA": "89e2ff82d468d93cfb5302d80281bfa98c89090eca4d8c6853f0bd140bb0d20a",
+  "station": 1,
+  "face": "upper",
+  "shots": [
+    {
+      "pose": [
+        11.000000000000027,
+        4.75,
+        427
+      ],
+      "quat": [
+        -0.005634224845381849,
+        0.9749103138583644,
+        0.024839298508785385,
+        0.22113603209917737
+      ],
+      "fov": 52,
+      "native": [
+        640,
+        400
+      ],
+      "scene": 1,
+      "pixels": [
+        640,
+        400
+      ],
+      "file": "work.png",
+      "sha256": "9dcf785ebbfb7b7a9ac0e983e7bdcc1a382ebbf046ee903e2d752f71a20a583d"
+    },
+    {
+      "pose": [
+        3.850000000000026,
+        2.91,
+        415.4
+      ],
+      "quat": [
+        3.9633405717938173e-19,
+        0.9999196942808745,
+        0.012673002376813871,
+        -3.1271376545542836e-17
+      ],
+      "fov": 53,
+      "native": [
+        640,
+        400
+      ],
+      "scene": 1,
+      "pixels": [
+        640,
+        400
+      ],
+      "file": "from_ship.png",
+      "sha256": "e8b28dc94dcc7acafa3e0943a33e9a39484e0aab1eeefffe7821d90c2c42e239"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "complete": true,
+  "readySec": 120.05714282600002
+}
