@@ -3,6 +3,13 @@
   "status": "work in progress, not production release",
   "changes": [
     {
+      "file": "cargo-demo.js",
+      "checkpoint": "cargo-demo.js.patch",
+      "sha256": "f0284073847831f8ecfe314a790c3d693de10167f3080dd7d7136b08c5a1c6d8",
+      "bytes": 6885,
+      "kind": "patch"
+    },
+    {
       "file": "characters.js",
       "checkpoint": "characters.js.patch",
       "sha256": "f6d7d070add545bb659e78b96aadad11c0f38595caeadaf42b166e0d4d74fce0",
@@ -26,15 +33,15 @@
     {
       "file": "islands.js",
       "checkpoint": "islands.js.patch",
-      "sha256": "7388c6bb70ad2b31ed55e5221ee59a7e15a80e58b1659a8d7787b65fe6b17bed",
-      "bytes": 19471,
+      "sha256": "8cd388d5bbfbacd565835c42fee941456ba37757862a43854e62063a62f07e3d",
+      "bytes": 30918,
       "kind": "patch"
     },
     {
       "file": "main.js",
       "checkpoint": "main.js.patch",
-      "sha256": "cb773adb5f3205d8ea9878968c8eecfbbb9d74449cb55e3de4ec1296eef5ff28",
-      "bytes": 27434,
+      "sha256": "b26378c5ad23e4a817c50a8b8eda52defadd696cff12cbdfcf3430fae17270bd",
+      "bytes": 60259,
       "kind": "patch"
     },
     {
@@ -47,9 +54,16 @@
     {
       "file": "pack.py",
       "checkpoint": "pack.py.patch",
-      "sha256": "2fad0b640933398abe4ca9b4761450bd2b5d26fb4c55e4ea06b42cd5ab0cb000",
-      "bytes": 1599,
+      "sha256": "888a0c3a97a8325e0cf0d03e7696fae8c168dcadf582bd590f458253027b64d0",
+      "bytes": 1621,
       "kind": "patch"
+    },
+    {
+      "file": "passenger-camera.js",
+      "checkpoint": "passenger-camera.js",
+      "sha256": "39a4609b1154701cced88b82079d3ff73a727734a8396170808afee6569a08db",
+      "bytes": 1254,
+      "kind": "direct"
     },
     {
       "file": "photo_planks.js",
@@ -82,8 +96,15 @@
     {
       "file": "ship.js",
       "checkpoint": "ship.js.patch",
-      "sha256": "e8de8fcb6c595cc40e29da68ab8fb7829916d8c8b9773d6fa82636df81a161f0",
-      "bytes": 2571,
+      "sha256": "5c89ac71dbc84ddfa87aff5c1bbd3e829cec9da8f2489afed71ec0eea851b540",
+      "bytes": 15515,
+      "kind": "patch"
+    },
+    {
+      "file": "stage2_blocking.js",
+      "checkpoint": "stage2_blocking.js.patch",
+      "sha256": "0281f7ef8c12fc8e3f58038e8e7b847a7218ed02f08a9f314112918e21ebcf13",
+      "bytes": 768,
       "kind": "patch"
     },
     {
@@ -96,8 +117,8 @@
     {
       "file": "walk.js",
       "checkpoint": "walk.js.patch",
-      "sha256": "d99d2044cf074a292dd2cbc0b7bf2663b6cc06d81b4d4f4b75f5b35f3297ded2",
-      "bytes": 6062,
+      "sha256": "eec77ad39b1db220242a277945f37f18e8ccea1d68deb5fe084b8c2a1ac96781",
+      "bytes": 8008,
       "kind": "patch"
     },
     {

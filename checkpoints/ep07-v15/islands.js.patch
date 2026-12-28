@@ -1,29 +1,44 @@
 --- a/islands.js
 +++ b/islands.js
-@@ -203,0 +204,22 @@
+@@ -203,0 +204,37 @@
 +// V15 coherent erosion domains: irregularly inclined broad bedrock ribs/benches.
 +// Metres, one terrain surface; geological domains are not cloned pillar meshes.
 +function foldedMassField(x,z,cx,cz,angle,rx,rz,H,seed){
 + let dx=x-cx,dz=z-cz,U=dx*Math.cos(angle)+dz*Math.sin(angle),V=-dx*Math.sin(angle)+dz*Math.cos(angle);
 + let u=U/rx,v=V/rz;
-+ let q=Math.pow(Math.pow(Math.abs(u),2.6)+Math.pow(Math.abs(v),2.1),1/2.4);
-+ let shoulder=1-smooth(.70,1.30,q),core=1-smooth(.22,1.05,q);
-+ let cap=core*(.77+.13*Math.sin(U*.063+seed)+.09*Math.cos(V*.087+seed));
++ // Asymmetric planar flanks: blend a broad angular joint envelope with
++ // the weathered curved perimeter. Irregular but not a noise-covered cone.
++ u+=.09*Math.sin(v*3.4+seed);v+=.07*Math.sin(u*4.1+seed*.73);
++ let round=Math.pow(Math.pow(Math.abs(u),2.6)+Math.pow(Math.abs(v),2.1),1/2.4);
++ let angular=Math.max(Math.abs(u+.16*v),Math.abs(v-.13*u),.69*(Math.abs(u)+Math.abs(v)));
++ let q=mix(round,angular,.52);
++ let shoulder=1-smooth(.68,1.30,q),core=1-smooth(.19,1.05,q);
++ let cap=core*(.75+.18*Math.sin(U*.077+seed)+.12*Math.cos(V*.105+seed));
 + return H*(.24*shoulder+.76*cap);
 +}
-+function foldedErosion(x,z,Y,seed,angle){
-+ const U=x*Math.cos(angle)+z*Math.sin(angle),V=-x*Math.sin(angle)+z*Math.cos(angle);
-+ // Wide domains and a broad asymmetric fault; alternating thick competent beds
-+ // and thin erodible seams share a single warped inclination.
-+ const fold=.86*Math.sin(U*.082+seed)+1.60*Math.sin(V*.071+seed*.23);
-+ const phase=(Y+.36*V+fold)/5.9,fr=phase-Math.floor(phase);
-+ const ledge=(smooth(.10,.26,fr)-smooth(.60,.83,fr))*2.1;
-+ const seam=(1-smooth(.035,.13,Math.abs(fr-.85)))*.88;
-+ const fault=1-smooth(1.2,4.7,Math.abs(U-(seed%13)-8*Math.sin(V*.055+seed)));
-+ const cut=fault*smooth(5,17,Y)*(1.4+1.2*smooth(.15,.85,noise2(U*.11+seed,V*.09)));
-+ return Math.max(0,Y+(ledge-seam-.38)*smooth(4,14,Y)-cut);
++function foldedDomain(x,z,Y,seed,angle){
++ // Inclined, discordant domains: the rock's horizontal strike and dip dominate
++ // elevation, removing the old contour rings that followed each summit.
++ const U=x*Math.cos(angle)+z*Math.sin(angle),V=-x*Math.sin(angle)+z*Math.cos(angle),
++  mixDomain=smooth(-14,10,U-(seed%13)-8*Math.sin(V*.043+seed));
++ const angle2=angle+.56,U2=x*Math.cos(angle2)+z*Math.sin(angle2),V2=-x*Math.sin(angle2)+z*Math.cos(angle2);
++ const phaseA=(.53*Y+1.08*V+1.90*Math.sin(U*.056+seed)+.9*Math.sin(V*.055+seed))/6.95;
++ const phaseB=(.60*Y+.82*V2+2.10*Math.sin(U2*.060+seed*.5)-1.35)/7.85;
++ const field=mix(phaseA,phaseB,mixDomain),f=field-Math.floor(field),
++  ledge=(smooth(.09,.24,f)-smooth(.59,.81,f))*.82,
++  seam=(1-smooth(.025,.115,Math.abs(f-.83)))*.49;
++ const jointA=1-smooth(.95,4.7,Math.abs(U-(seed%13)-8*Math.sin(V*.055+seed))),
++  jointB=(1-smooth(.7,3.5,Math.abs(U2+18-5*Math.sin(V2*.048+seed))))*smooth(79,91,z)*(1-smooth(107,120,z));
++ const continuity=.46+.54*smooth(.26,.81,noise2(U*.065+seed,V*.058+21));
++ return {f,ledge,seam,jointA,jointB,continuity};
 +}
-@@ -283 +305,6 @@
++function foldedErosion(x,z,Y,seed,angle){
++ const d=foldedDomain(x,z,Y,seed,angle),mask=smooth(5,16,Y);
++ // Just two broad, discontinuous fracture corridors, not a repeating vertical
++ // trench array. Real relief follows inclined competent and weak rock beds.
++ return Math.max(0,Y+mask*((d.ledge-d.seam-.14)*d.continuity-2.1*d.jointA-1.35*d.jointB));
++}
+@@ -283 +320,6 @@
 -     const fractured=Math.max(0,mass-(2.5*joint+1.4*fault)*smooth(8,23,mass)+beds*smooth(7,19,mass)+macro.relief*smooth(5.5,15,mass)*smooth(72,86,z));
 +     const broad=B?Math.max(foldedMassField(X,Z,11,102,.51,31,24,43,7),foldedMassField(X,Z,-25,100,-.44,20,27,31,19)):Math.max(foldedMassField(X,Z,-10,105,.47,41,26,45,11),foldedMassField(X,Z,24,101,-.40,25,22,28,23));
 +     const geology=foldedErosion(X,Z,apron+broad,B?19:11,B?-.49:.42);
@@ -31,40 +46,61 @@
 +     // Preserve all original shoulder/road datum. The old pillar-like macro
 +     // relief fades out behind the rear village path.
 +     fractured=mix(fractured,geology,smooth(74,83,z));
-@@ -388 +415,2 @@
+@@ -388 +430,2 @@
 -      target=jointed(mass+butt-2.0*jointCut,3);
 +      const broadA=Math.max(foldedMassField(xx,zz,-25,zc+2,.58,25,19,32,17),foldedMassField(xx,zz,22,zc+6,-.39,21,20,25,31),foldedMassField(xx,zz,-3,zc+9,.19,28,13,13,9));
 +      target=foldedErosion(xx,zz,skirt+broadA+butt*.65,17,.53);
-@@ -418 +446,3 @@
+@@ -418 +461,3 @@
 -      target=Math.max(0,mass-erosion+lipMask*(ribs-seams-.24));
 +      const brokenCap=foldedMassField(xx,zz,3,zc+3,.30,47,27,25.5,29);
 +      const flank=foldedMassField(xx,zz,-28,zc-2,-.35,28,24,19,13);
 +      target=foldedErosion(xx,zz,skirt*.52+Math.max(brokenCap,flank),29,-.25);
-@@ -625,0 +656,8 @@
+@@ -484 +529 @@
+-   let sx=B?1:-1;gradeRect(sx*28-3.4,sx*28+3.4,20.05,30.95,.03);gradeLine(sx*21.9,0+25,sx*28,25,0,.03,3.2);gradeLine(sx*28,30.0,sx*28,33.0,.03,.12,2.5);
++   let sx=B?1:-1;gradeRect(sx*28-3.4,sx*28+3.4,20.05,30.95,.03);gradeLine(sx*21.9,0+25,sx*28,25,0,.03,3.2);gradeLine(sx*28,30.0,sx*28,33.0,.03,.12,2.5);gradeRect(sx*28-2.9,sx*28+2.9,32.85,37.35,.12,.65);
+@@ -625,0 +671,7 @@
 +}
 +if((s===1||s===3)&&z>75&&y>7){
 + const angle=s===1?(B?-.49:.42):(B?-.25:.53),seed=s===1?(B?19:11):(B?29:17);
-+ const U=x*Math.cos(angle)+z*Math.sin(angle),V=-x*Math.sin(angle)+z*Math.cos(angle);
-+ const p=(y+.36*V+.86*Math.sin(U*.082+seed)+1.60*Math.sin(V*.071+seed*.23))/5.9,fr=p-Math.floor(p);
-+ const shade=1-smooth(.026,.145,Math.abs(fr-.85)),steep=smooth(.30,1.05,slope),mask=smooth(75,86,z)*smooth(7,15,y);
-+ const mineral=new T.Color(0x74736c),weak=new T.Color(0x535752),lichen=new T.Color(0x777c60);
-+ co.lerp(mineral,mask*(.68+.20*steep));co.lerp(weak,mask*shade*.62);co.lerp(lichen,mask*(1-steep)*smooth(.56,.81,noise2(x*.10+31,z*.11+11))*.33);
-@@ -946 +984 @@
++ const d=foldedDomain(x,z,y,seed,angle),steep=smooth(.30,1.05,slope),mask=smooth(75,86,z)*smooth(7,15,y);
++ const mineral=new T.Color(0x78776f),weak=new T.Color(0x5e615a),lichen=new T.Color(0x777c60);
++ co.lerp(mineral,mask*(.86+.10*steep));co.lerp(weak,mask*(d.seam*.81+.11*d.jointA+.07*d.jointB)*d.continuity);
++ co.lerp(lichen,mask*(1-steep)*smooth(.56,.81,noise2(x*.10+31,z*.11+11))*.31);
+@@ -811 +863 @@
+-  let sx=B?1:-1;rects.push([sx*28-3.4,sx*28+3.4,20.05,30.95,-.026],[Math.min(sx*21.9,sx*28),Math.max(sx*21.9,sx*28),23.4,26.6,-.055]);}
++  let sx=B?1:-1;rects.push([sx*28-3.4,sx*28+3.4,20.05,30.95,-.026],[Math.min(sx*21.9,sx*28),Math.max(sx*21.9,sx*28),23.4,26.6,-.055],[sx*28-2.9,sx*28+2.9,30.1,37.35,.015]);}
+@@ -945,2 +997,2 @@
+-   for(const [i,x,z,wx,wz,ry] of [[0,shift-18,86,31,29,.17],[1,shift+1,102,30,28,-.08],[2,shift+20,91,28,27,-.20]]){
 -     drape('coastal_cliff_01',i,x,z,wx,wz,ry,1.30);
-+     drape('coastal_cliff_01',i,x,z,wx,wz,ry,.43);
-@@ -950 +988,2 @@
++   for(const [i,x,z,wx,wz,ry] of [[B?1:2,shift+(B?-12:17),90,20,17,B?.40:-.28]]){
++     drape('coastal_cliff_01',i,x,z,wx,wz,ry,.26);
+@@ -950 +1002,2 @@
 -     drape('rock_face_01',0,x,z,wx,wz,ry,1.6);
 +     // V15: no repeated steep rock-face drapes on the same continuous hill.
 +     // The coherent bedrock mesh carries the full geological form.
-@@ -1240 +1279 @@
+@@ -1240 +1293,3 @@
 - const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=heroStone?sampleWallWeather(wallBase,x,z,y,H,false):wallBase,stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
++ // Existing older low service cottage vs taller repaired workshop roofline.
++ H+=i===1?-.43:i===3?.37:0;
 + const heroStone=i===2,wallBase=chalkFinish('lime',i),wall=sampleWallWeather(wallBase,x,z,y,H,false),stone=chalkFinish('stone',i%3),slate=chalkFinish('slate',i%4),sash=chalkFinish('sash',i%3),door=chalkFinish('door',i%4),lead=chalkFinish('lead'),timber=coastalFinish('pile');
-@@ -1257,0 +1297 @@
+@@ -1257,0 +1313 @@
 + if(i===3)fronts[0]=[x+w*.22,1.82,1.30]; if(i===4)fronts.splice(0,2,[x+w*.17,1.62,1.28],[x+w*.39,.54,.76]);
-@@ -1273 +1313 @@
+@@ -1261 +1317 @@
+- if(heroStone){
++ if(heroStone||i===1||i===3){
+@@ -1273 +1329,10 @@
 - for(let [X,W,Q] of fronts)aperture('z',F,-1,X,y+1.61,W,Q,i===2?3:2,(i===1||i===4)&&W>1.0);
++ // Repair facing is limited to damp exposed corners, not random decals.
++ // Rough granite blocks physically bed into the old plinth; small stepped
++ // patches above are localized plaster-loss or rebuilt jamb courses.
++ if(i===1||i===3){let edge=i===1?x-w*.50:x+w*.50,sg=i===1?1:-1;
++  for(let row=0;row<3;row++){let L=(i===1?.90:1.42)-row*.26,Y=y+.42+(row+.5)*.153;
++   for(let t=0,j=0;t<L-.05;j++){let W=Math.min(.20+.18*noise2(j*.51+row*3,x*.09+z*.13),L-t);if(W>.045)box(edge+sg*(t+W*.5),Y,F-.166,W-.009,.146,.032,stone);t+=W;}
++  }
++ }
++
 + for(let [X,W,Q] of fronts)aperture('z',F,-1,X,y+1.61,W,Q,i===2||i===3?3:2,i===1);
-@@ -1276 +1316,8 @@
+@@ -1276 +1341,8 @@
 - box(doorX,y+2.04,F-.12,1.13,.16,.22,stone);box(doorX-.42,y+1.025,F+.43,.065,1.86,.83,door);box(doorX-.42,y+1.075,F+.73,.10,.08,.06,m.steel);
 + box(doorX,y+2.04,F-.12,1.13,.16,.22,stone);
 + // Actual period-specific door overhang, fixed ledger and diagonal bracing.
@@ -74,13 +110,30 @@
 +  for(let a of [-1,1])beam([doorX+a*(WW*.5-.12),Y-.48,F-.18],[doorX+a*(WW*.5-.12),Y-drop-.08,F-depth+.08],.07,timber);
 +  box(doorX,Y-drop-.055,F-depth,WW,.12,.09,lead);
 + }box(doorX-.42,y+1.025,F+.43,.065,1.86,.83,door);box(doorX-.42,y+1.075,F+.73,.10,.08,.06,m.steel);
-@@ -1279 +1326 @@
+@@ -1279 +1351 @@
 -  skin('x',X,F+D/2,K-D/2,y+.05,y+.42,[],stone);skin('x',X,F+D/2,K-D/2,y+.42,y+H,[[Z-W/2,Z+W/2,y+1.61-ht/2,y+1.61+ht/2]]);
 +  skin('x',X,F+D/2,K-D/2,y+.05,y+.42,[],stone);skin('x',X,F+D/2,K-D/2,y+.42,y+H,[[Z-W/2,Z+W/2,y+1.61-ht/2,y+1.61+ht/2]],i===3&&s0===-1?chalkFinish('slate',3):wall);
-@@ -1605 +1652 @@
+@@ -1428 +1500,4 @@
+- openWall(x-ww*.5,x+ww*.5,y,y+H,front,.18,wall,[[x-pw/2,x+pw/2,y+.001,y+H*.68]]);
++ const shed=s===1,shedGlass=shed?(cache.__shedGlass||(cache.__shedGlass=new T.MeshPhysicalMaterial({name:'EP07 net shed true glazing',color:0x819391,roughness:.20,transparent:true,opacity:.40,depthWrite:false,side:T.DoubleSide,ior:1.5}))):m.glass,openings=[[x-pw/2,x+pw/2,y+.001,y+H*.68]];
++ const band=y+H*.84-.32;
++ openWall(x-ww*.5,x+ww*.5,y,shed?band:y+H,front,.18,wall,openings);
++ if(shed){let holes=[];for(let j=0;j<7;j++){let X=x-ww*.37+j*ww*.12;holes.push([X-ww*.036,X+ww*.036,band,y+H*.84+.32]);}openWall(x-ww*.5,x+ww*.5,band,y+H,front,.18,wall,holes);}
+@@ -1439,0 +1515,4 @@
++ }else if(shed){let W=dd*.57,bot=H*.74-.405,top=H*.74+.405;
++  box(X,y+bot*.5,z,.18,bot,dd,wall);box(X,y+(top+H)*.5,z,.18,H-top,dd,wall);
++  for(let j of [-1,1]){box(X,y+H*.74,z+j*(W+dd)*.25,.18,.81,(dd-W)*.5,wall);box(X,y+H*.74,z+j*W*.5,.21,.91,.075,m.iron);}
++  box(X,y+H*.74-.405,z,.23,.08,W+.08,m.iron);for(let j of [-1,0,1])box(X,y+H*.74,z+j*W*.25,.08,.81,.04,m.iron);
+@@ -1441 +1520 @@
+- box(X,y+H*.74,z,.06,.81,dd*.57,m.glass);
++ box(X,y+H*.74,z,.06,.81,dd*.57,shedGlass);
+@@ -1445 +1524 @@
+- roof(x,y+H,z,ww,dd,dd*.13,s===4?worksFinish('roof',Math.abs(Math.round(x))%2):m.roof);for(let j=0;j<7;j++){let xx=x-ww*.37+j*ww*.12;box(xx,y+H*.84,front-.025,ww*.065,.64,.035,m.glass);box(xx,y+H*.84,front-.05,.055,.64,.05,m.iron);}
++ roof(x,y+H,z,ww,dd,dd*.13,s===4?worksFinish('roof',Math.abs(Math.round(x))%2):m.roof);for(let j=0;j<7;j++){let xx=x-ww*.37+j*ww*.12;box(xx,y+H*.84,shed?front:front-.025,shed?ww*.072:ww*.065,.64,.035,shedGlass);if(shed){for(let a of [-1,1]){box(xx+a*ww*.036,y+H*.84,front-.09,.045,.71,.12,m.iron);box(xx,y+H*.84+a*.32,front-.09,ww*.072+.04,.045,.12,m.iron);}}else box(xx,y+H*.84,front-.05,.055,.64,.05,m.iron);}
+@@ -1605 +1684 @@
 -function fishingRack(x,z,w,H,base,variant){
 +function fishingRack(x,z,w,H,base,variant,workState=0){
-@@ -1615,0 +1663,17 @@
+@@ -1615,0 +1695,17 @@
 +  // Wet gear is loaded slack; repair rack uses only one half and opposite
 +  // working table; stored gear remains folded on the rack's supported rail.
 +  if(workState===3){
@@ -98,20 +151,71 @@
 +   }
 +   continue;
 +  }
-@@ -1617 +1681 @@
+@@ -1617 +1713 @@
 -  function netPoint(u,v){let ss=Math.sin(Math.PI*u),f=Math.sin(Math.PI*v),yy=mix(b-(.15+.065*(variant%3))*ss,a-(.22+.07*(variant%3))*ss,v),zz=z+side*(.03+dep*.36*v+.16*ss*f*(variant%2?1:.73)),xx=x+(u-.5)*w+.037*f*Math.sin(u*5.5+variant);return[xx,yy,zz];}
 +  function netPoint(u,v){let ss=Math.sin(Math.PI*u),f=Math.sin(Math.PI*v),yy=mix(b-(.15+.065*(variant%3)+(workState===0?.12:0))*ss,a-(.22+.07*(variant%3)+(workState===0?.13:0))*ss,v),zz=z+side*(.03+dep*.36*v+.16*ss*f*(variant%2?1:.73)),xx=x+(u-.5)*w+.037*f*Math.sin(u*5.5+variant);return[xx,yy,zz];}
-@@ -1842 +1906,5 @@
+@@ -1647 +1743,2 @@
+- for(let xx of [-1.3,0,1.2]){let p=P(xx,.25,0);box(p.x,p.y,p.z,.24,.075,1.30,inside,heading);}
++ for(let xx of [-1.3,1.2]){let p=P(xx,.25,0);box(p.x,p.y,p.z,.24,.075,1.30,inside,-heading);}
++ {let p=P(.20,.085,0);box(p.x,p.y,p.z,1.66,.11,1.02,inside,-heading);}
+@@ -1724,0 +1822,6 @@
++ {const X=px+5.2*.34,Z=35.45,y=.12,wood=coastalFinish('deck');
++  box(X,y+.895,Z,.72,.09,1.34,wood);for(let a of [-1,1])for(let b of [-1,1])box(X+a*.25,y+.43,Z+b*.50,.085,.86,.085,wood);
++  box(X,y+.28,Z,.62,.055,1.22,wood);box(X,y+.956,Z,.43,.032,.72,wood);
++  for(let a of [-1,1]){box(X+a*.215,y+.995,Z,.045,.07,.76,wood);box(X,y+.995,Z+a*.36,.43,.07,.045,wood);}
++ }
++ anchors.fishingWorkShed={door:[px,.16,32.95],centerAisle:[px,.16,34.4],workApproach:[px+.77,.16,35.45],worktop:[px+5.2*.34,1.06,35.45],neutralLogistics:true};
+@@ -1807 +1910 @@
+-   const outSide=side===-sx,opening=outSide&&((t>.75&&t<.82)||(t>.88&&t<.95));
++   const outSide=side===-sx,opening=outSide&&t>.94;
+@@ -1829,6 +1932,28 @@
+- const skiffs=[.79,.91];
+- for(let t of skiffs){let o=-sx;let p=PP(t,o*4.25),moor=PP(t-.027,o*2.05),lad=PP(t,o*2.7);bollard(moor[0],moor[2],moor[1]);
+-  const yaw=Math.atan2(dz,dx);fishingSkiff(p[0],p[2],yaw,B?-2.45:-1.25,moor[0],moor[2]);
+-  for(let q of [-1,1]){let u=PP(t+q*.005,o*2.69);pipe([u[0],lad[1],u[2]],[u[0],-(B?2.75:1.65),u[2]],.029,m.iron);}
+-  for(let y=lad[1]-.23;y>-(B?2.55:1.45);y-=.24){let a=PP(t-.005,o*2.69),b=PP(t+.005,o*2.69);pipe([a[0],y,a[2]],[b[0],y,b[2]],.022,m.iron);}
+- }
++ // Shared real low landing and continuous marine stair. All components
++ // use pier tangent and outward normal in the actual local gravity world.
++ const o=-sx,seaY=B?-2.45:-1.25,low=seaY+.25,entryT=.970+.42/pL,topY=PP(.970)[1],
++ heading=Math.atan2(dz,dx),stairOff=3.84,landingOff=5.15,stairT=entryT-.42/pL,
++ flightN=B?14:7,tread=.30,rise=(topY-low)/flightN,endT=stairT-flightN*tread/pL;
++ const pos=(t,off,Y)=>{let q=PP(t,o*off);q[1]=Y;return q;};
++ const timber=coastalFinish('deck'),pile=coastalFinish('pile');
++ function deck(t0,t1,a,b,Y,th=.15){let P=pos((t0+t1)*.5,(a+b)*.5,Y-th*.5);box(...P,(t1-t0)*pL,th,b-a,timber,-heading);}
++ function foot(t,off,Y){let q=pos(t,off,Y),bottom=B?-3.2:-2.8;box(q[0],(bottom+Y)*.5,q[2],.24,Y-bottom,.24,pile);}
++ deck(entryT-.42/pL,entryT+.60/pL,2.46,4.55,topY);
++ for(let a of [2.57,3.45])foot(entryT+.48/pL,a,topY-.15);beam(pos(entryT+.48/pL,2.46,topY-.18),pos(entryT+.48/pL,4.52,topY-.18),.23,pile);
++ for(let j=0;j<flightN;j++){let b=stairT-j*tread/pL,a=b-tread/pL,Y=topY-(j+1)*rise;deck(a-.018/pL,b+.018/pL,stairOff-.65,stairOff+.65,Y,.16);}
++ deck(endT-.85/pL,endT+.09/pL,stairOff-.65,landingOff+.65,low);
++ deck(Math.min(endT-.85/pL,.88),1.065,landingOff-.65,landingOff+.65,low);
++ for(let t of [endT-.70/pL,.91,1.03])for(let a of [landingOff-.52,landingOff+.52])foot(t,a,low-.12);
++ for(let a of [stairOff-.55,stairOff+.55]){beam(pos(stairT,a,topY-.17),pos(endT,a,low-.17),.17,pile);beam(pos(stairT,a,topY+.99),pos(endT,a,low+.99),.09,pile);for(let j of [0,Math.ceil(flightN/2),flightN]){let t=stairT-j*tread/pL,Y=topY-j*rise;beam(pos(t,a,Y),pos(t,a,Y+.99),.075,pile);}}
++ const boatAccess=[];
++ for(let t of [.910,1.025]){
++  let c=pos(t,6.90,seaY+.14),boardT=t+.65/pL,moor=pos(t-.033,5.15,low);
++  fishingSkiff(c[0],c[2],heading,seaY,moor[0],moor[2]);
++  deck(boardT-.42/pL,boardT+.42/pL,5.30,5.95,low+.13,.10);
++  deck(boardT-.42/pL,boardT+.42/pL,5.92,6.86,low+.26,.12);
++  deck(boardT-.42/pL,boardT+.42/pL,6.80,7.09,low+.08,.10);
++  const boardFrom=pos(boardT,5.20,low),boardStep=pos(boardT,5.54,low+.13),boardEnd=pos(boardT,6.53,low+.26),step=pos(boardT,6.75,low+.08),drySole=pos(boardT,7.20,seaY+.14);
++  boatAccess.push({t,boardT,center:c,boardFrom,boardStep,boardEnd,step,drySole});
++ }
++ const D={entry:pos(entryT,0,topY),top:pos(entryT,stairOff,topY),head:pos(stairT,stairOff,topY),bottom:pos(endT,stairOff,low),bottomExit:pos(endT-.42/pL,stairOff,low),landing:pos(endT-.42/pL,landingOff,low),boats:boatAccess,seaY,stairN:flightN,riser:rise,tread,neutralWorkOnly:true};
++ anchors.fishingWorkLandingV15=D;
+@@ -1842 +1967,5 @@
 - staging.forEach(([x,z,w,h],i)=>fishingRack(x,z,w,h,.16,i+(B?2:0)));
 + staging.forEach(([x,z,w,h],i)=>fishingRack(x,z,w,h,.16,i+(B?2:0),i%4));
 + // Real clear worker approach at the north side of both repair stations,
 + // from the same central quay through the inter-row passage.
 + anchors.netWorkAreas=staging.map(([x,z,w,h],i)=>({position:[x,.16,z],state:['wet-unfold','air-dry','repair','stored'][i%4],neutral:true}));
 +
-@@ -1886,0 +1955,2 @@
+@@ -1886,0 +2016,4 @@
++ 
 + for(let i of [2,6]){const [x,z]=staging[i];anchors.servicePaths.push([[0,.10,37],[0,.16,52],[x,.16,52],[x,.16,z+2.05]]);}
++ for(let Q of boatAccess){const detour=!B&&Q.t>1?[pos(endT-.42/pL,landingOff-.34,low),pos(Q.boardT,5.20-.34,low)]:[];anchors.servicePaths.push([[0,.10,34],[sx*42,.10,34],qApron,qQuay,D.entry,D.top,D.head,D.bottom,D.bottomExit,D.landing,...detour,Q.boardFrom,Q.boardStep,Q.boardEnd,Q.step,Q.drySole]);}
 +
-@@ -1937,7 +2007,20 @@
+@@ -1937,7 +2070,20 @@
 - let wheel=mesh(new T.TorusGeometry(rr0,.36,12,80),oxide,'factory flywheel, landscape only');wheel.position.set(wx,cy0,wz-.78);
 - for(let Z of [wz-1.17,wz-.39]){let ring=mesh(new T.TorusGeometry(rr0-.53,.115,10,80),railSteel,'flywheel inner rim');ring.position.set(wx,cy0,Z);}
 - for(let j=0;j<40;j++){let a=j*2*Math.PI/40;box(wx+(rr0+.27)*Math.cos(a),cy0+(rr0+.27)*Math.sin(a),wz-.78,.59,.45,.62,cast,0,0,a);}
@@ -139,7 +243,7 @@
 +   spokes.push([mid.toArray(),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dd.normalize()),new T.Vector3(.26,len,.13)]);
 + }}
 + movingBatch(driveWheel,new T.BoxGeometry(1,1,1),baseSteel,'paired rotating spokes',spokes); 
-@@ -2124 +2207,12 @@
+@@ -2124 +2270,12 @@
 - const drivZ=65.86,driveTop=13.69;
 + const drivZ=65.86,driveTop=13.69,driveRadius=2*(driveTop-cy0)*16/(2*Math.PI*(52-16)),ratio=20;
 + // Existing shaft ends at the lower sprocket. A coaxial drive motor
@@ -153,7 +257,7 @@
 +   beam([wx+sg*.78,cy0-.58,66.27],[wx+sg*.62,12.88,66],.15,baseSteel,.19);
 + }
 + const sprockets=[];
-@@ -2126,9 +2220,28 @@
+@@ -2126,9 +2283,28 @@
 -  pipe([wx,y,65.31],[wx,y,66.12],.45,cast);
 -  pipe([wx,y,65.90],[wx,y,66.05],.48,railSteel);
 -  for(let j=0;j<16;j++){let a=j*Math.PI/8;box(wx+.44*Math.cos(a),y+.44*Math.sin(a),66.05,.12,.11,.10,oxide,0,0,a);}
@@ -191,13 +295,13 @@
 + moving(driveRoller,new T.CylinderGeometry(.082,.082,1.27,24),railSteel,'actual powered belt roller',[0,0,0],axisZ);
 + // Narrow surface bands are integral roller grooves and rotate with it.
 + for(let Z of [-.44,0,.44])moving(driveRoller,new T.BoxGeometry(.035,.014,.12),cast,'roller machined groove',[0,.079,Z]);
-@@ -2176,0 +2290,2 @@
+@@ -2176,0 +2353,2 @@
 +   const rollerAngle=(liftX-xx)/.082,shaftAngle=rollerAngle/ratio;
 +   drivePose(shaftAngle);driveRoller.rotation.z=rollerAngle;
-@@ -2180 +2295 @@
+@@ -2180 +2358 @@
 - };factoryFlow={duration:22,setProgress,platform:liftPlatform,load};setProgress(0);
 + };factoryFlow={duration:42,setProgress,platform:liftPlatform,load,driveWheel,driveRoller,chain,sprockets,ratio};setProgress(0);
-@@ -2218 +2333,34 @@
+@@ -2218 +2396,34 @@
 - for(let x of [-60,60]){crane(x,43.5,17,14,.12,x<0?1:-1);for(let i=0;i<2;i++)tank(x+i*(x<0?7:-7),68,2.4,.25,5.1);}
 + // Only the connected cooling-return receiver belongs in this open yard.
 + // The former seven disconnected drums looked like faceted props. Face A's
@@ -233,3 +337,25 @@
 +   actual(new T.CylinderGeometry(.21,.21,.07,32),weld,'receiver sealed service drain cap',[0,.69,2.735],axis);
 +   anchors.factoryReceiverV15={center:[X,base,Z],radius:r,top:5.34,inlet:[X,5.34,Z],inspection:[X,.30,71.65],drain:[X,.69,Z+2.77],nonScoring:true};
 + }
+@@ -2804 +3015 @@
+- anchors.cargoTerminal={railEnd:[sx*10,yRail,52],unload:[tx,.12,loadZ],warehouseDoor:[doorX,.20,59],demoReady:!!cargoDemo,demoDuration:cargoDemo?.duration??0,sourceTable:[sx*50,.03,bz0-3.05],receipt:[sx*8.86,.12,55.55],access:[ [sx*13,.10,40.95],[sx*13,.12,50],[sx*12.4,.12,50],[sx*12.4,.12,55.45],[doorX,.12,57.65] ]};
++ anchors.cargoTerminal={railEnd:[sx*10,yRail,52],unload:[tx,.12,loadZ],warehouseDoor:[doorX,.20,59],demoReady:!!cargoDemo,demoDuration:cargoDemo?.duration??0,sourceTable:[sx*50,.03,bz0-3.05],receipt:[sx*8.86,.24,64.05],access:[ [sx*13,.10,40.95],[sx*13,.12,50],[sx*12.4,.12,50],[sx*12.4,.12,55.45],[doorX,.12,57.65] ]};
+@@ -2837 +3048 @@
+-   box(c,y-.01,front-1.10,doorW+.35,.10,2.35,m.wet);}
++   if(!(cargoDemo&&Math.abs(c-doorX)<.001))box(c,y-.01,front-1.10,doorW+.35,.10,2.35,m.wet);}
+@@ -2848,0 +3060,9 @@
++ // Actual load-bearing shallow ramp; bottom extends into the quay/soil,
++ // summit meets the warehouse structural foundation and finished floor.
++ if(cargoDemo){
++  const r=cargoDemo.mechanical.ramp,w=r.width/2,lo=-.20,vs=[r.x-w,lo,r.z0,r.x+w,lo,r.z0,r.x+w,r.y0,r.z0,r.x-w,r.y0,r.z0,r.x-w,lo,r.z1,r.x+w,lo,r.z1,r.x+w,r.y1,r.z1,r.x-w,r.y1,r.z1];
++  const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(vs,3));geom.setIndex([0,2,1,0,3,2,4,6,7,4,5,6,0,7,3,0,4,7,1,6,5,1,2,6,3,6,2,3,7,6,0,5,4,0,1,5]);const uv=[];for(let i=0;i<8;i++)uv.push(vs[i*3]*.55,vs[i*3+2]*.55);geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));let geo=geom.toNonIndexed();geo.computeVertexNormals();mesh(geo,grayQuay,'S6 solid load bearing warehouse ramp');
++  // Join the flat indoor sill exactly. Walking staff have a separate lateral
++  // bay and free passage alongside the parked cart, no dummy floor.
++  box(r.x,.12,(r.z1+59.10)*.5,r.width,.24,59.10-r.z1,grayQuay);
++ }
+@@ -2853,4 +3073 @@
+- // Flush land-side working tracks are visually separate from the active handoff corridor.
+- for(let z of [38.9,40.3]){flat([-50,z],[50,z],.095,.09,.022,head);for(let xx=-48;xx<50;xx+=4)flat([xx,z-.36],[xx,z+.36],.068,.16,.04,oxide);for(let sign of [-1,1])box(sign*50.3,.22,z,.34,.26,.33,oxide);}
+- // Ground cargo cart bearing an actual pallet on the two continuous flush running rails.
+- let cartX=sx*33,cartZ=39.6;box(cartX,.48,cartZ,2.6,.20,1.52,coat);for(let dx of [-.95,.95])for(let dz of [-.7,.7])inst(cyGeo,head,cartX+dx,.25,cartZ+dz,.145,.11,.145,new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2));box(cartX,.655,cartZ,1.85,.15,1.10,m.darkwood);box(cartX,1.05,cartZ,1.53,.64,.92,m.wood);
++ // Redundant disconnected decorative rail cart removed: a single connected freight chain is presented.

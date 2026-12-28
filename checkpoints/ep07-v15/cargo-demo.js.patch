@@ -1,0 +1,56 @@
+--- a/cargo-demo.js
++++ b/cargo-demo.js
+@@ -78 +78 @@
+-   const w=cyl(swivel,[0,0,0],.105,.095,head,X,'receiving cart tire');cartWheels.push({swivel,w});
++   const w=cyl(swivel,[0,0,0],.105,.095,head,X,'receiving cart tire');cartWheels.push({swivel,w,x,z});
+@@ -99 +99,5 @@
+- const cartRoute=[[sx*14.4,52],[sx*14.4,55.55],[sx*8.86,55.55]],cartPlan=[];
++ const cartRoute=[[sx*14.4,52],[sx*14.4,55.85],[sx*8.86,55.85],[sx*8.86,64.05]],cartPlan=[];
++ // This exact ramp profile is modeled as a solid threshold wedge in islands.js.
++ // Flat receiving court -> shallow 1:23.5 rise -> actual indoor slab.
++ const ramp={x:sx*8.86,z0:55.95,z1:58.77,y0:.12,y1:.24,width:3.65};
++ const groundAt=(x,z)=>Math.abs(x-ramp.x)<ramp.width*.5?ramp.y0+(ramp.y1-ramp.y0)*cl((z-ramp.z0)/(ramp.z1-ramp.z0)):(z>=57?.16:.12);
+@@ -103 +107 @@
+-   let q=cartRoute[i],yaw=Math.atan2(q[0]-cp[0],q[1]-cp[1]),d=Math.hypot(q[0]-cp[0],q[1]-cp[1]),turn=deltaYaw(cyaw,yaw),rt=Math.max(.50,Math.abs(turn)/1.2);
++   let q=cartRoute[i],yaw=Math.atan2(q[0]-cp[0],q[1]-cp[1]),d=Math.hypot(q[0]-cp[0],q[1]-cp[1]),turn=deltaYaw(cyaw,yaw),rt=Math.max(.50,Math.abs(turn)/.85)+.70;
+@@ -107 +111 @@
+- // Cart parks parallel to the warehouse frontage, in the real flat bay. A turn into the door would require a separate ramp.
++ // Cart enters through the actual 4.1m opening, climbs the dedicated ramp and parks inside.
+@@ -111 +115,13 @@
+- function poseCart(t){let p=cartPlan.find(q=>t<=q.t1)||cartPlan.at(-1);let f=ease((t-p.t0)/(p.t1-p.t0));return{pos:[mix(p.a[0],p.b[0],f),mix(p.a[1],p.b[1],f)],yaw:mix(p.yaw0,p.yaw1,f),dist:mix(p.d0,p.d1,f),turn:p.type==='turn',turning:p.type==='turn'?p.yaw1-p.yaw0:0};}
++ const stepProgress=(q,t)=>q.type==='turn'?ease((t-q.t0-.35)/(q.t1-q.t0-.70)):ease((t-q.t0)/(q.t1-q.t0));
++ function poseCart(t){let p=cartPlan.find(q=>t<=q.t1)||cartPlan.at(-1);let f=stepProgress(p,t);const pos=[mix(p.a[0],p.b[0],f),mix(p.a[1],p.b[1],f)],yaw=mix(p.yaw0,p.yaw1,f),turn=p.type==='turn',turning=turn?p.yaw1-p.yaw0:0;
++   // Each steerable wheel rolls its own arc length; no stationary skating.
++   const wheel=cartWheels.map(w=>{let a=0,rotation=0;for(let q of cartPlan){let d=stepProgress(q,t);if(q.type==='turn'){
++     let delta=q.yaw1-q.yaw0,sg=Math.sign(delta);if(q===p&&sg){let steer=Math.min(ease((t-q.t0)/.35),ease((q.t1-t)/.35));a=Math.atan2(sg*w.z,-sg*w.x)*steer;}rotation+=Math.abs(delta)*Math.hypot(w.x,w.z)*d/.105;
++    }else if(q.t0<t){let dist=Math.hypot(q.b[0]-q.a[0],q.b[1]-q.a[1]);const dz=Math.max(0,Math.min(1,d)),x0=q.a[0],x1=mix(q.a[0],q.b[0],dz),z0=q.a[1],z1=mix(q.a[1],q.b[1],dz);
++      // Integrate exact line + slope for each hub over piecewise planar profile.
++      const zz0=z0+Math.cos(q.yaw0)*w.z-Math.sin(q.yaw0)*w.x,zz1=z1+Math.cos(q.yaw0)*w.z-Math.sin(q.yaw0)*w.x;
++      let planar=dist*d;if(Math.abs(zz1-zz0)>1e-6&&Math.abs(x1-x0)<.001&&Math.abs(x0-ramp.x)<.01){const overlap=Math.max(0,Math.min(Math.max(zz0,zz1),ramp.z1)-Math.max(Math.min(zz0,zz1),ramp.z0));planar+=overlap*(Math.hypot(1,(ramp.y1-ramp.y0)/(ramp.z1-ramp.z0))-1);}
++      rotation+=planar/.105;
++    }if(q===p)break;}return{a,rotation};});
++   let hs=cartWheels.map(w=>groundAt(pos[0]+Math.cos(yaw)*w.x+Math.sin(yaw)*w.z,pos[1]-Math.sin(yaw)*w.x+Math.cos(yaw)*w.z)),y=hs.reduce((a,b)=>a+b,0)/4,pitch=-Math.atan2((hs[1]+hs[3]-hs[0]-hs[2])*.5,1.16),roll=Math.atan2((hs[2]+hs[3]-hs[0]-hs[1])*.5,1.36);
++   return{pos,y,pitch,roll,yaw,dist:mix(p.d0,p.d1,f),turn,turning,wheel};}
+@@ -114 +130 @@
+-   let ss=k<=4?s0:k===5?mix(s0,s1,u):s1,deckY=deckHigh,gateOpen=0,loadLocalZ=0,owner='source',carrier='source',cartState={pos:cartRoute[0],yaw:terminal.yaw,dist:0,turn:false,turning:0};
++   let ss=k<=4?s0:k===5?mix(s0,s1,u):s1,deckY=deckHigh,gateOpen=0,loadLocalZ=0,owner='source',carrier='source',cartState={pos:cartRoute[0],y:.12,pitch:0,yaw:terminal.yaw,dist:0,turn:false,turning:0,wheel:cartWheels.map(()=>({a:0,rotation:0}))};
+@@ -134,2 +150,2 @@
+-   let cartState=a.cartState;cart.position.set(cartState.pos[0],.12,cartState.pos[1]);cart.rotation.y=cartState.yaw;
+-   for(let w of cartWheels){w.swivel.rotation.y=cartState.turn?Math.PI*.38:0;w.w.rotateY(0);w.w.quaternion.setFromUnitVectors(up,X);w.w.rotateY(cartState.dist/.105);}
++   let cartState=a.cartState;cart.position.set(cartState.pos[0],cartState.y,cartState.pos[1]);cart.rotation.set(cartState.pitch,cartState.yaw,cartState.roll||0,'YXZ');
++   for(let i=0;i<cartWheels.length;i++){let w=cartWheels[i],k=cartState.wheel[i];w.swivel.position.y=.105;let wp=w.swivel.position.clone().applyQuaternion(cart.quaternion).add(cart.position);w.swivel.position.y+=(groundAt(wp.x,wp.z)+.105-wp.y)/Math.cos(cartState.pitch)/Math.cos(cartState.roll||0);w.swivel.rotation.y=k.a;w.w.quaternion.setFromUnitVectors(up,X);w.w.rotateY(k.rotation);}
+@@ -137 +153 @@
+-   else if(a.carrier==='cart'){pp=[cartState.pos[0],deckLowDst,cartState.pos[1]];py=cartState.yaw;}
++   else if(a.carrier==='cart'){pp=v(0,cartTop,0).applyQuaternion(cart.quaternion).add(cart.position).toArray();py=cartState.yaw;}
+@@ -139 +155 @@
+-   payload.position.set(...pp);payload.rotation.y=py;
++   payload.position.set(...pp);payload.rotation.set(a.carrier==='cart'?cartState.pitch:0,py,a.carrier==='cart'?(cartState.roll||0):0,'YXZ');
+@@ -148 +164 @@
+- function inspect(){return{...last,duration,source:[sx*50,.03,srcZ-3.05],destination:[sx*14.4,.12,52],warehouseReceipt:[sx*8.86,.12,55.55],running,storyIndependent:true};}
++ function inspect(){return{...last,duration,source:[sx*50,.03,srcZ-3.05],destination:[sx*14.4,.12,52],warehouseReceipt:[sx*8.86,.24,64.05],running,storyIndependent:true};}
+@@ -151 +167 @@
+- function cameraAt(){let p=last,c=p.railCenter,y=p.deckY,dir=v(Math.sin(p.yaw),0,Math.cos(p.yaw));if(p.phaseIndex>=11){let q=p.cart;return{eye:[q[0]+sx*5.7,3.8,q[1]-7],target:[q[0],.65,q[1]+1],fov:43};}
++ function cameraAt(){let p=last,c=p.railCenter,y=p.deckY,dir=v(Math.sin(p.yaw),0,Math.cos(p.yaw));if(p.phaseIndex>=11){let q=p.cart;return q[1]>59.25?{eye:[q[0]+sx*2.55,2.8,68.0],target:[q[0],.75,q[1]],fov:49}:{eye:[q[0]+sx*5.7,3.8,q[1]-7],target:[q[0],.65,q[1]+1],fov:43};}
+@@ -155 +171 @@
+- return{group:g,groups,seek,inspect,play,pause,update,reset,cameraAt,duration,timeline:timeline.map(t=>({...t})),get active(){return running;},mechanical:{railLength:total,s0,s1,axle,gauge:o.gauge,deckLowSrc,deckLowDst,deckHigh,gateAngle,palletW,palletLen,sourceBedTop:deckLowSrc,cartBedTop:deckLowDst,cartRoute:cartRoute.map(q=>q.slice()),railSample:sample,solve,railPose}};
++ return{group:g,groups,seek,inspect,play,pause,update,reset,cameraAt,duration,timeline:timeline.map(t=>({...t})),get active(){return running;},mechanical:{railLength:total,s0,s1,axle,gauge:o.gauge,deckLowSrc,deckLowDst,deckHigh,gateAngle,palletW,palletLen,sourceBedTop:deckLowSrc,cartBedTop:deckLowDst,cartRoute:cartRoute.map(q=>q.slice()),ramp,groundAt,poseCart,railSample:sample,solve,railPose}};
