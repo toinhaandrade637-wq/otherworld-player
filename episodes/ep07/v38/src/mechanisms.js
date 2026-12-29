@@ -199,7 +199,7 @@ const tor=(p,x,y,z,R,r,m=mat.steel,seg=32)=>mesh(p,new T.TorusGeometry(R,r,8,seg
 const point=(p,a,b,r,m=mat.steel)=>{let A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A);let o=mesh(p,new T.CylinderGeometry(r,r,d.length(),8),m,...A.clone().add(B).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o};
 const pgroup=(p,n,y,z,flip=false)=>{let q=new T.Group();q.name=n;add(p,q,0,y,z);if(flip)q.rotation.z=Math.PI;return q};
 const anchor=(p,name,x,y,z)=>{let o=new T.Object3D();o.name=name;return add(p,o,x,y,z)};
-const D=13/3, anchors={}; let stage2Evidence=null,stage3Evidence=null,stage3Ice=null; const whiteWall=M(0xc4c6bb,.96,0);whiteWall.name="Two-island limewashed quay wall"; const beamMats=[mat.iron,mat.steel,mat.pale,mat.rust];
+const D=13/3, anchors={},shortTipTextParts=[]; let stage2Evidence=null,stage3Evidence=null,stage3Ice=null; const whiteWall=M(0xc4c6bb,.96,0);whiteWall.name="Two-island limewashed quay wall"; const beamMats=[mat.iron,mat.steel,mat.pale,mat.rust];
 function objLocal(p,n,x,y,z){let q=new T.Group();q.name=n;return add(p,q,x,y,z);}
 // A fixed approach carries two rigidly joined spans. Rotate the complete
 // leaf about the actual side bearings in the local gravity frame. Both
@@ -269,30 +269,52 @@ function bridge(name,y,flip){
  for(let i=0;i<3;i++){
   const p=new T.Group();p.name=name+"_telescoping_"+i;moving.add(p);pieces.push(p);
   const w=2.10+.20*(2-i), rail=w/2+.035, off=-i*.009;
-  const endGap=i===2?.065:0;
+  const shortReceiverTip=!!window.EP07ShipReceiverShortTongue&&i===2&&(id===1||id===5),endGap=i===2?(shortReceiverTip?1.40:.065):0;
   box(p,0,off-.10,endGap*.5,w,.20,D-.006-endGap,mat.iron);
   for(let j=0;j<7;j++)box(p,0,off+.013,-D/2+endGap+(j+.5)*(D-endGap)/7,w-.02,.026,(D-endGap)/7-.018,j%4===0?mat.dry:mat.wood);
   for(const s of [-1,1]){
    // Starboard disembarkation slot opens onto the ship's side landing.
    // Local x reverses on the lower face: retain its actual port dye tube.
-   const sideExit=i===2&&s===(flip?-1:1),cut=sideExit?1.76:0;
-   box(p,s*rail,off-(sideExit?.127:.12),0,.10,sideExit?.245:.27,D-.006,mat.steel);
+   const sideExit=i===2&&s===(flip?-1:1),railTrim=shortReceiverTip?endGap:0,cut=Math.max(railTrim,sideExit?1.76:0);
+   box(p,s*rail,off-(sideExit?.127:.12),railTrim*.5,.10,sideExit?.245:.27,D-.006-railTrim,mat.steel);
    box(p,s*rail,off+.10,cut*.5,.07,.18,D-.006-cut,mat.rust);
    const capRail61=point(p,[s*rail,.99+off,-D/2+.03+cut],[s*rail,.99+off,D/2-.03],.039,mat.pale);
    if(id===5&&s===1&&flip)capRail61.name=i===2?"S5 real paint contact tube":"S5 real lower rail contact tube "+i;
    point(p,[s*rail,.55+off,-D/2+.03+cut],[s*rail,.55+off,D/2-.03],.028,mat.steel);
    for(const j of (sideExit?[-.075,.18,.44]:[-.44,0,.44])){
-    const z=j*D;box(p,s*rail,.49+off,z,.066,.97,.066,mat.iron);box(p,s*rail,.03+off,z,.13,.046,.14,mat.rust);
+    const z=j*D;if(z<-D/2+railTrim+.06)continue;box(p,s*rail,.49+off,z,.066,.97,.066,mat.iron);box(p,s*rail,.03+off,z,.13,.046,.14,mat.rust);
     for(const k of [-1,1])cyl(p,s*(rail-.038),off+.059,z+k*.038,.012,.014,mat.brass,8);
    }
    // independent low steel guide, visible on the underside from the inspection window
-   box(p,s*.56,off-.30,0,.125,.115,D-.006,mat.pale);
-   for(let j=0;j<4;j++)box(p,s*.56,off-.238,-D/2+.22+j*.63,.32,.07,.09,mat.iron);
+   box(p,s*.56,off-.30,railTrim*.5,.125,.115,D-.006-railTrim,mat.pale);
+   for(let j=0;j<4;j++){const z=-D/2+.22+j*.63;if(z<-D/2+railTrim+.06)continue;box(p,s*.56,off-.238,z,.32,.07,.09,mat.iron);}
+  }
+  if(shortReceiverTip){
+   // Alternate text continuity: restore the actual former ship-end strip
+   // in the same rigid leaf, not a hidden unsupported nav extension.
+   const fill=objLocal(p,'text full-length receiver toe extension',0,0,0);
+   shortTipTextParts.push(fill);
+   const a=-D/2+.065,b=-D/2+endGap,len=b-a,C=(a+b)/2;
+   box(fill,0,off-.10,C,w,.20,len-.004,mat.iron);
+   for(let n=0;n<3;n++)box(fill,0,off+.013,a+(n+.5)*len/3,w-.02,.026,len/3-.018,mat.wood);
+   for(const s of [-1,1]){
+    const sideExit=s===(flip?-1:1);
+    box(fill,s*rail,off-(sideExit?.127:.12),(-D/2+b)/2,.10,sideExit?.245:.27,b+D/2-.006,mat.steel);
+    if(!sideExit){box(fill,s*rail,off+.10,(-D/2+b)/2,.07,.18,b+D/2-.006,mat.rust);
+     point(fill,[s*rail,.99+off,-D/2+.03],[s*rail,.99+off,b+.03],.039,mat.pale);
+     point(fill,[s*rail,.55+off,-D/2+.03],[s*rail,.55+off,b+.03],.028,mat.steel);
+     const z=-.44*D;box(fill,s*rail,.49+off,z,.066,.97,.066,mat.iron);
+     box(fill,s*rail,.03+off,z,.13,.046,.14,mat.rust);
+    }
+    box(fill,s*.56,off-.30,(-D/2+b)/2,.125,.115,b+D/2-.006,mat.pale);
+    for(let j=0;j<2;j++)box(fill,s*.56,off-.238,-D/2+.22+j*.63,.32,.07,.09,mat.iron);
+   }
+   box(fill,0,off-.087,-D/2+.033,w,.226,.064,mat.pale);
   }
   if(i===2){
    // Identity-neutral physical bridge beams. Unique route marks are seated
    // below the moving beam by the shared actual-route assembly below.
-   box(p,0,off-.087,-D/2+.033,w,.226,.064,mat.pale);
+   box(p,0,off-.087,-D/2+.033+(shortReceiverTip?endGap:0),w,.226,.064,mat.pale);
   }
  }
  // Offset rails pass on separate lateral tracks, clear of the fixed rail.
@@ -395,16 +417,16 @@ if(id===1){
  const exitRivet=obj("lower_exit_loose_rivet",bot.pieces[2],0,0,0);
  variantVisuals.text.push(exitRivet);const riv=cyl(exitRivet,.31,-.398,-.43,.028,.06,mat.brass);box(exitRivet,0,-.39,-.43,.35,.10,.38,mat.pale);
  const shutter=obj("occluding_dry_board",e,0,-.5225,-.28);box(shutter,0,0,0,.98,.10,.95,mat.iron);
- anim.push((a,t,v,upper,variant)=>{const target=(variant==="text"?top:bot).pieces[2];if(e.parent!==target)target.add(e);shutter.position.z=-.28-v*1.0;riv.position.y=-.40+(v>.6?.008*Math.sin(t*8):0)});
+ anim.push((a,t,v,upper,variant)=>{const target=(variant==="text"?top:bot).pieces[2];if(e.parent!==target)target.add(e);shutter.position.z=-.28+(variant==="v3"&&window.EP07ShipReceiverShortTongue?1:-1)*v*1.0;riv.position.y=-.40+(v>.6?.008*Math.sin(t*8):0)});
  // V6.1 ship end bearing, seated against the dry board when deployed.
  const saddle=objLocal(bot.pieces[2],'S1 dry timber saddle',0,0,0);variantVisuals.v3.push(saddle);
  for(let x of [-.39,.39]){
-  point(saddle,[x,-.36,-.69],[x,-.32,-D/2],.044,mat.iron);
-  point(saddle,[x,-.63,.12],[x,-.32,-D/2],.036,mat.steel);
-  box(saddle,x,-.32,-D/2+.04,.19,.22,.08,mat.iron);
+  point(saddle,[x,-.36,-.69],[x,-.32,(-D/2+(window.EP07ShipReceiverShortTongue?1.40:0))],.044,mat.iron);
+  point(saddle,[x,-.63,.12],[x,-.32,(-D/2+(window.EP07ShipReceiverShortTongue?1.40:0))],.036,mat.steel);
+  box(saddle,x,-.32,(-D/2+(window.EP07ShipReceiverShortTongue?1.40:0))+.04,.19,.22,.08,mat.iron);
   for(let z of [-.57,.02])cyl(saddle,x,-.46,z,.022,.029,mat.brass);
  }
- box(saddle,0,-.32,-D/2+.09,.9,.11,.11,mat.steel);
+ box(saddle,0,-.32,(-D/2+(window.EP07ShipReceiverShortTongue?1.40:0))+.09,.9,.11,.11,mat.steel);
  anchors.dryBoard=anchor(e,"dryBoard",0,-.42,-.25); anchors.looseRivet=riv;
 }
 if(id===2){
@@ -412,7 +434,7 @@ if(id===2){
  // half a metre inside the deck. Thin irregular conformal film on the
  // cylinder surface; no HUD or glowing answer line. Route transfer and
  // original current rail connection remain owned by the existing mechanism.
- const wetFilm = M(0x34494c,.23,.32), dropMat=new T.MeshPhysicalMaterial({color:0xa8bfc2,roughness:.13,metalness:0,transparent:true,opacity:.66,depthWrite:false,ior:1.333,clearcoat:.35});
+ const wetFilm = M(0x243438,.14,.24), dropMat=new T.MeshPhysicalMaterial({color:0xa8bfc2,roughness:.13,metalness:0,transparent:true,opacity:.66,depthWrite:false,ior:1.333,clearcoat:.35});
  const wetTraces=[],drops=[],joints=[];
  function surface(parent,railX,railY,start,end,seed){
   const P=[],I=[],N=34,W=8;
@@ -440,6 +462,8 @@ if(id===2){
   joints.push({c,w,a,b});variantVisuals.v3.push(c,w);
  }
  anchors.wetRail=filmDryAnchor[2];anchors.wetRailDrip=filmDryAnchor[2];
+ // Secondary contact along the existing wet film, not a relocated proof.
+ const nearRail=filmDryAnchor[2];anchors.wetRailFar=anchor(nearRail.parent,'V40 same wet rail sleeve contact',nearRail.position.x,nearRail.position.y,nearRail.position.z+2.35);
  anchors.v61WetRail={wetTraces,drops,joints,railContactAnchors:filmDryAnchor,proofScope:'real conformal rail+seated seam; actor sleeve and sightline not yet tested'};
  anim.push((a,t,v,upper,variant,state)=>{const on=a&&variant==='v3';const seated=on&&Number(state.dockProgress??Number(state.docked))>.995;
   for(const q of wetTraces)q.visible=on&&v>.12;
@@ -1203,7 +1227,7 @@ if(id===5){
   let group=i===2?paint:evidenceGroup(bot,i,'V61 connected rail pigment '+i);if(i!==2)variantVisuals.v3.push(group);
   let P=[],I=[],N=45,W=9;
   // Natural broken streak boundary, follows cylinder top/inside surface.
-  for(let k=0;k<=N;k++){const u=k/N,z=-D/2+.035+(D-.070)*u,a=-.78-.22*Math.sin(k*.6+i),b=.87+.18*Math.cos(k*.7+i);
+  for(let k=0;k<=N;k++){const u=k/N,trim=window.EP07ShipReceiverShortTongue&&i===2?1.40:0,z=-D/2+.035+trim+(D-.070-trim)*u,a=-.78-.22*Math.sin(k*.6+i),b=.87+.18*Math.cos(k*.7+i);
    for(let j=0;j<=W;j++){const o=a+(b-a)*j/W;P.push(x+.0401*Math.sin(o),y+.0401*Math.cos(o),z);}}
   for(let k=0;k<N;k++)for(let j=0;j<W;j++){let n=k*(W+1)+j;I.push(n,n+W+1,n+1,n+1,n+W+1,n+W+2);}
   let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setIndex(I);geo.computeVertexNormals();
@@ -1553,7 +1577,7 @@ if(id===6){
  }
 }
 const localRoute=(v)=> (v==="v3"?[null,"lower","upper","lower","lower","lower","lower"]:[null,"lower","lower","upper","lower","lower","lower"])[id];
-let walkProgress=0;
+let walkProgress=0,walkVariant="text";
 
 // Passenger gangway is deliberately SEPARATE from the private transfer windows.
 // This is non-scoring scene-access engineering; the game never registers it.
@@ -1590,9 +1614,17 @@ for(const [name,base,face] of [['upper',1.25,'A'],['lower',-2.45,'B']]){
  for(const x of [0,.55,1.10,1.66])point(shoreGate,[x,.08,0],[x,1.03,0],.029,mat.iron);
  let latch=box(shoreGate,1.60,.91,.04,.09,.12,.08,mat.brass);latch.name='actual_passenger_shore_latch';
  for(const sx of [-1,1])point(lane,[sx*.85,0,(20.50+extra)],[sx*.85,1.10,(20.50+extra)],.048,mat.steel);
- const moving=obj('telescoping_passenger_bridge_'+name,lane,0,0,0),pieces=[];
+ const moving=obj('telescoping_passenger_bridge_'+name,lane,0,0,0),pieces=[],seamTongues=[];
  for(let i=0;i<3;i++){
   const q=obj('real_passenger_section_'+name+'_'+i,moving,0,0,0),w=1.78-i*.008;
+  {
+   // Hinged tread bridges the real 6mm separation between adjacent leaves
+   // only as both deck sections seat (including the shore landing). No collision-plane substitute.
+   const flap=obj('actual_passenger_seam_hinge_'+i,q,0,0,segLen*.5-.055);
+   const tread=box(flap,0,.007,.074,w-.25,.014,.148,tractionTone);tread.name='actual_passenger_seam_lap_tread';
+   for(const x of [-.61,0,.61]){const h=box(q,x,-.006,segLen*.5-.055,.10,.026,.061,bearingTone);h.name='passenger_seam_hinge_bearing';}
+   seamTongues.push(flap);
+  }
   let d=box(q,0,-.052,0,w,.104,segLen,marinePlate);d.name='actual_passenger_antiskid_deck_section';
   // Few real transverse traction grooves, physically shallow like marine plate.
   for(let z=-segLen*.5+.20;z<segLen*.5;z+=.38)box(q,0,.0015,z,w-.22,.003,.011,tractionTone);
@@ -1624,7 +1656,7 @@ for(const [name,base,face] of [['upper',1.25,'A'],['lower',-2.45,'B']]){
  // The equal-width passenger rails require an axis above their handrails.
  addBearings(pieces,pitch,1.13,1.09,.936);
  passageLanes[name]={group:lane,landing,gate:shoreGate,moving,pieces,face,base,
-  theta,centerX,pitch,extra,start:[centerX,base,shipEnd],end:[centerX+Math.sin(theta)*((20.65+extra)-shipEnd),base,shipEnd+Math.cos(theta)*((20.65+extra)-shipEnd)]};
+  theta,centerX,pitch,extra,seamTongues,start:[centerX,base,shipEnd],end:[centerX+Math.sin(theta)*((20.65+extra)-shipEnd),base,shipEnd+Math.cos(theta)*((20.65+extra)-shipEnd)]};
  const P=passageLanes[name];P.localWalkSurfaces=()=>{const sign=P.face==='A'?1:-1;const out=[{id:'passenger_'+P.face+'_shoreLanding',face:P.face,xMin:-.85,xMax:.85,zMin:(20.21+extra),zMax:(21.23+extra),y:sign*.012,active:true}];for(let i=0;i<3;i++){const q=P.pieces[i];out.push({id:'passenger_'+P.face+'_bridge'+i,face:P.face,xMin:-.80,xMax:.80,zMin:q.position.z-segLen/2,zMax:q.position.z+segLen/2,y:sign*q.position.y,active:passageReady});}return out;};
  P.localWalkObstacles=()=>{const sign=P.face==='A'?1:-1,yr=[0,sign*1.1].sort((a,b)=>a-b),out=[];for(const z of [-1,1])out.push({id:'passenger_'+P.face+'_rail'+z,face:P.face,xMin:z*.84-.042,xMax:z*.84+.042,zMin:shipEnd,zMax:(20.5+extra),yMin:yr[0],yMax:yr[1],active:passageReady});if(!passageReady)out.push({id:'passenger_'+P.face+'_closed_shore_gate',face:P.face,xMin:-.87,xMax:.87,zMin:(20.45+extra),zMax:(20.55+extra),yMin:yr[0],yMax:yr[1],active:true});return out;};
  P.worldFrame=()=>{lane.updateWorldMatrix(true,false);const q=lane.getWorldPosition(new T.Vector3()),d=new T.Vector3(0,0,1).transformDirection(lane.matrixWorld);return {x:q.x,y:q.y,z:q.z,yaw:Math.atan2(d.x,d.z)};};
@@ -1640,6 +1672,7 @@ function updatePassenger(state={}){
   const u=clamp((p-.80)/.199);
   lane.gate.rotation.y=-Math.PI*.5*u*u*(3-2*u);
   seatLeaf(lane.pieces,shoreEnd+lane.extra,lane.pitch,1.13,.004,p);
+  const seated=clamp((p-.975)/.024);for(const q of lane.seamTongues)q.rotation.x=-(1-seated*seated*(3-2*seated))*Math.PI*.5;
  }
 }
 function passengerSurfaces(){let list=[];for(const l of Object.values(passageLanes)){if(l.theta!==0)continue;
@@ -1674,7 +1707,7 @@ function update(state={},t=0){
  const sel0=state.selectedRoute??state.selected??""; const sel=sel0==="up"?"upper":sel0==="down"?"lower":sel0;
  const phase=String(state.phase??"").toLowerCase();
  const curtain=active&&(locked||complete||Boolean(sel)||/select|submit|processing|reject|fail|verify|pass|sealed|depart/.test(phase));
- walkProgress=p;top.move(p);bot.move(p);
+ walkProgress=p;walkVariant=variant;for(const fill of shortTipTextParts)fill.visible=variant==="text";top.move(p);bot.move(p);
  // Mark the fixed input paths, never label the receiving outcome. Route changes
  // and mode switches do not alter the identity of the physical input markers.
  const showMarker=id!==1||(visit>=2&&v>.55);
@@ -1712,7 +1745,7 @@ function getWalkSurfaces(){const list=[];const obs=new Map();
  if(stage2Physical){for(let r of stage2Physical.mirrors){const enabled=r.group.visible&&walkProgress>=.999,q=r.actualWalkSurfaces(G,enabled);list.push(...q.cells);obs.set(r.face,{enabled,...q.footprint});}}
  for(const [name,bridge,face] of [["upper",top,"A"],["lower",bot,"B"]]){const y=bridge.y,sgn=face==="A"?1:-1;
  list.push({id:name+"Bank",face,active:true,xMin:-1.0,xMax:1.0,zMin:20,zMax:23.60,y:y+sgn*.0235});
- for(let i=0;i<3;i++){let z=20+bridge.pieces[i].position.z,y0=y+sgn*(bridge.pieces[i].position.y-i*.009+.026),o=i===2?obs.get(face):null,z0=z-D/2,z1=z+D/2;
+ for(let i=0;i<3;i++){let z=20+bridge.pieces[i].position.z,y0=y+sgn*(bridge.pieces[i].position.y-i*.009+.026),o=i===2?obs.get(face):null,z0=z-D/2+(window.EP07ShipReceiverShortTongue&&walkVariant==="v3"&&i===2&&(id===1||id===5)?1.40:0),z1=z+D/2;
  list.push({id:name+"Segment"+i,face,active:(i===0||walkProgress>=.999)&&!o?.enabled,xMin:-1.0,xMax:1.0,zMin:z0,zMax:z1,y:y0});
  if(o){let zl=Math.max(z0,Math.min(z1,o.zMin)),zh=Math.max(z0,Math.min(z1,o.zMax)),parts=[[-1,o.xMin,z0,z1],[o.xMax,1,z0,z1],[o.xMin,o.xMax,z0,zl],[o.xMin,o.xMax,zh,z1]];
  for(let j=0;j<parts.length;j++){let [x0,x1,a,b]=parts[j];list.push({id:name+"Segment2_access_remaining_"+j,face,active:o.enabled&&x1-x0>.001&&b-a>.001,xMin:x0,xMax:x1,zMin:a,zMax:b,y:y0});}}

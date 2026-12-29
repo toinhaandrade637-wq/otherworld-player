@@ -1,0 +1,25 @@
+global.Option=class{};global.Path2D=class{constructor(){return noop}};
+const fs=require('fs'),vm=require('vm');global.window=global;global.self=global;let no=()=>{},noop=new Proxy(no,{get:(o,k)=>k in o?o[k]:noop,apply:()=>noop});const el=()=>new Proxy({width:1120,height:640,style:{},classList:noop,children:[],clientWidth:1120,clientHeight:640,dataset:{},options:[],append(x){this.children.push(x)},appendChild(x){this.append(x);return x},getContext(){return new Proxy({measureText:()=>({width:130}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),canvas:this},{get:(o,k)=>o[k]||noop})},value:'1',querySelector:()=>null,querySelectorAll:()=>[],textContent:''},{get:(o,k)=>k in o?o[k]:noop})
+const elems={};global.document={body:el(),documentElement:el(),createElement:el,createElementNS:el,getElementById:id=>elems[id]??=el(),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:no,removeEventListener:no};Object.assign(global,{Image:class{addEventListener(){}},location:{search:'?qa=1'},devicePixelRatio:1,innerWidth:1100,innerHeight:640,addEventListener:no,removeEventListener:no,matchMedia:()=>({matches:false,addEventListener:no}),requestAnimationFrame:no,ResizeObserver:class{observe(){}},cancelAnimationFrame:no})
+let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
+name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
+if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh,loadStation};window.ep07.ready=true;return;')
+vm.runInThisContext(code,{filename:name})
+if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
+}
+
+setTimeout(()=>{try{
+ const assert=require('node:assert/strict'),T=THREE;
+ const out=[];
+ for(let i=0;i<3;i++)for(let face of ['A','B']){
+  Q.loadStation(i+1);const st=Q.st[i],g=st[face].group,terrain=g.getObjectByName('V2 continuous coastal bedrock');assert(terrain);
+  const p=terrain.geometry.attributes.position,c=terrain.geometry.attributes.color;
+  const bounds={min:Infinity,max:-Infinity},low=[],high=[],shade=[];
+  for(let j=0;j<p.count;j++){let x=p.getX(j),y=p.getY(j),z=p.getZ(j);assert([x,y,z,c.getX(j),c.getY(j),c.getZ(j)].every(Number.isFinite));if(z<=75)low.push([x,y,z]);else{high.push([x,y,z]);shade.push([c.getX(j),c.getY(j),c.getZ(j)]);bounds.min=Math.min(bounds.min,y);bounds.max=Math.max(bounds.max,y);}}
+  // Real geometry rays at the established central/front/rear work lanes; exact world local surface.
+  g.updateWorldMatrix(true,true);const ray=new T.Raycaster(),rays=[];
+  for(let z=20;z<=70;z+=2)for(let x=-40;x<=40;x+=4){let a=g.localToWorld(new T.Vector3(x,150,z)),d=new T.Vector3(0,-1,0).transformDirection(g.matrixWorld);ray.set(a,d);ray.far=200;let hit=ray.intersectObject(terrain,false)[0];rays.push(hit?g.worldToLocal(hit.point.clone()).y:null);}
+  out.push({i:i+1,face,low,high,shade,bounds,rays});
+ }
+ if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify(out));const rays=out.flatMap(q=>q.rays);console.log(JSON.stringify({faces:out.length,rays:rays.length,hits:rays.filter(x=>x!==null).length,nonHits:rays.filter(x=>x===null).length,bounds:out.map(q=>({island:q.i,face:q.face,...q.bounds}))}));process.exit(0);
+ }catch(e){console.error(e);process.exit(1)}},30);

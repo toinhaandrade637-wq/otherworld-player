@@ -142,7 +142,7 @@ function punchWall(T,mesh,datum,lo,hi){
    // side plates, real open central channel; never a solid filled beam.
    for(let s of [-1,1]){box([.019,len,.18],v([s*(width-.019)/2,0,0]),frame,shell,q);box([width-.038,len,.016],v([0,0,s*.082]),s<0?seal:coat,s<0?shell:guards,q);}
    // Guide rods with positive wall separation. The carriage is narrower than both guides.
-   for(let s of [-1,1]){let C=A.clone().add(V([s*.066,0,0]).applyQuaternion(q)),D=B.clone().add(V([s*.066,0,0]).applyQuaternion(q));rod(C.toArray(),D.toArray(),.009,track,internal);}
+   for(let s of [-1,1]){let C=A.clone().add(V([s*.066,0,0]).applyQuaternion(q)),D=B.clone().add(V([s*.066,0,0]).applyQuaternion(q));rod(C.toArray(),D.toArray(),.009,track,internal,'actual linear carriage guide rail');}
  }
  const seen=new Set(),nodes=new Map();const idOf=p=>p.map(v=>v.toFixed(3)).join(',');function addSegment(a,b){if(V(a).distanceTo(V(b))<.001)return;const code=[a,b].map(idOf).sort().join('|');if(seen.has(code))return;seen.add(code);segments.push({a,b});for(let [u,v] of [[a,b],[b,a]]){let k=idOf(u),n=nodes.get(k)||{p:u,dirs:[],r:.16};n.dirs.push(V(v).sub(V(u)).normalize());n.r=Math.min(n.r,V(u).distanceTo(V(v))*.45);nodes.set(k,n);}}
  function buildJunctions(){

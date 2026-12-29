@@ -1,0 +1,24 @@
+global.Option=class{};global.Path2D=class{constructor(){return noop}};
+const fs=require('fs'),vm=require('vm');global.window=global;global.self=global;let no=()=>{},noop=new Proxy(no,{get:(o,k)=>k in o?o[k]:noop,apply:()=>noop});const el=()=>new Proxy({width:1120,height:640,style:{},classList:noop,children:[],clientWidth:1120,clientHeight:640,dataset:{},options:[],append(x){this.children.push(x)},appendChild(x){this.append(x);return x},getContext(){return new Proxy({measureText:()=>({width:130}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),canvas:this},{get:(o,k)=>o[k]||noop})},value:'1',querySelector:()=>null,querySelectorAll:()=>[],textContent:''},{get:(o,k)=>k in o?o[k]:noop})
+const elems={};global.document={body:el(),documentElement:el(),createElement:el,createElementNS:el,getElementById:id=>elems[id]??=el(),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:no,removeEventListener:no};Object.assign(global,{Image:class{addEventListener(){}},location:{search:'?qa=1'},devicePixelRatio:1,innerWidth:1100,innerHeight:640,addEventListener:no,removeEventListener:no,matchMedia:()=>({matches:false,addEventListener:no}),requestAnimationFrame:no,ResizeObserver:class{observe(){}},cancelAnimationFrame:no})
+let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
+name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
+if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,centralTransfer,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh};window.ep07.ready=true;return;')
+vm.runInThisContext(code,{filename:name})
+if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
+}
+
+
+
+vm.runInThisContext(fs.readFileSync('src/key-custody-contact-v40.js','utf8'));
+setTimeout(()=>{const T=THREE,V=(...a)=>new T.Vector3(...a),P=ep07.track38,p=P.list().find(p=>p.shot==='send'&&p.station===2);P.start(p.id);P.toggle();P.seek(4.95);Q.syncWorld(Q.game.currentState(),0);
+ const ship=Q.ship,d=Q.darkboxes[0],s=Q.ppl.find(o=>o.name==='orig:zhou'),key=ship.getObjectByName('ship.key_2'),kg=key.getObjectByName('key.grip'),g=kg.getWorldPosition(V()),L=d.parts.handles[1].getObjectByName('grip_1'),knob=d.parts.handles[1].children.find(o=>o.isMesh&&o.geometry.type==='LatheGeometry'),sr=Q.castFactory.native(s),fp=sr.handL.parent.children.find(o=>o.isMesh&&/fingers$/.test(o.name)),origYaw=s.rotation.y,origFoot=d.group.worldToLocal(s.getWorldPosition(V())),loc=o=>ship.worldToLocal(o.getWorldPosition(V()));
+ const values=[];
+ function pose(x,z,yaw,l,r,lc=1.45,rc=1.45){Q.castFactory.update(s,{position:d.group.localToWorld(V(x,0,z)),yaw,layer:'upper',kind:'hold',hand:'R',handTargetsWorld:{L:l,R:r},force:true,visible:true,time:191});fp.rotation.x=lc;sr.foldR.rotation.x=rc;s.updateWorldMatrix(true,true);return{errL:Q.castFactory.contactError(s,L.getWorldPosition(V()),'L'),errR:Q.castFactory.contactError(s,g,'R')}}
+ const left=L.getWorldPosition(V()),right=g.clone().add(V(0,.004,0));
+ for(let x of [-.24,-.18,-.12,-.06,0,.06])for(let z of [.60,.65,.70,.75])for(let a of [-.35,-.18,0,.18,.35]){let yaw=origYaw+a,{errL,errR}=pose(x,z,yaw,left,right);values.push({x,z,a,yaw,errL,errR,sum:errL+errR+.02*Math.hypot(x,z-origFoot.z)})}
+ values.sort((a,b)=>a.sum-b.sum);console.log('STANCE top',JSON.stringify(values.slice(0,10)),'origin',origFoot.toArray(),origYaw);
+ const leftWitness=EP07KeyContactV40.create(T,knob),rightWitness=EP07KeyContactV40.create(T,key.getObjectByName('Key.unique_cut_alloy')),rows=[];
+ for(let b of values.slice(0,5))for(let a of [[0,0,0],[0,.006,0],[0,-.006,0],[.008,0,0],[-.008,0,0],[0,0,.008],[0,0,-.008]])for(let lc of [1.05,1.25,1.45,1.65]){let l=left.clone().add(V(...a).applyQuaternion(ship.getWorldQuaternion(new T.Quaternion()))),r=right.clone(),marker=pose(b.x,b.z,b.yaw,l,r,lc,1.45);let L=leftWitness.hand(sr,'L'),R=rightWitness.hand(sr,'R');rows.push({...b,off:a,lc,marker,L,R})}
+ rows.sort((a,b)=>(a.L.ok&&a.R.ok?0:1)-(b.L.ok&&b.R.ok?0:1)||Math.max(a.L.palm.maxPenetration,a.L.fingers.maxPenetration,a.R.palm.maxPenetration,a.R.fingers.maxPenetration)-Math.max(b.L.palm.maxPenetration,b.L.fingers.maxPenetration,b.R.palm.maxPenetration,b.R.fingers.maxPenetration)||a.L.palm.gap+a.L.fingers.gap+a.R.palm.gap+a.R.fingers.gap-b.L.palm.gap-b.L.fingers.gap-b.R.palm.gap-b.R.fingers.gap);console.log('BOTH',JSON.stringify(rows.slice(0,5)));process.exit(0)
+},500);

@@ -31,7 +31,12 @@
   const center=knob.getWorldPosition(V());for(let m of [palm,rig.handL.parent.children.find(o=>o.isMesh&&o.name.endsWith(' fingers'))]){if(!m)continue;const p=m.geometry.attributes.position;for(let j=0;j<p.count;j++){const w=m.localToWorld(V().fromBufferAttribute(p,j));if(m===palm)surface=Math.min(surface,w.distanceTo(center)-.029);const q=room.group.worldToLocal(w.clone());if(Math.abs(q.x)<=1.17&&Math.abs(q.z)<=.36)deskClear=Math.min(deskClear,q.y-.82);}}
   status={active:true,certified:false,phase,elapsed:s.elapsed,angle:a,markerError:l.distanceTo(W(left.toArray())),surfaceGap:surface,deskClear,left:l.toArray(),right:r.toArray(),keyUUID:show?key.uuid:null,keyGripError:show?key.getObjectByName('key.grip').getWorldPosition(V()).distanceTo(r):null,foot:foot.toArray(),release,source:'director existing replay selection'};return status;
  }
- return{sample,restore,status:()=>({...status})};
+ // Transfer the current native K2 and its *original rack* restore record
+ // without moving it or restoring its hidden storage cord. Caller must
+ // validate actual seat continuity before claiming custody.
+ function surrender(){if(!saved||!status.active||status.phase!=='approach-keyslot'||status.keyUUID!==key.uuid)return null;
+  const ticket={key,home:saved,status:{...status}};saved=null;status={active:false,certified:false};return ticket;}
+ return{sample,restore,surrender,status:()=>({...status})};
 }
 G.EP07DarkboxActionV39={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07DarkboxActionV39;
 })(typeof window!=='undefined'?window:globalThis);

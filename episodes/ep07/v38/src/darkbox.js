@@ -181,11 +181,11 @@ anchors.recorder=anchor(rec,"recorder_input",0,.19,.235);anchors.waveform=anchor
 const wall=g(group,"actual_open_observation_slits",0,0,-.410);
 const frame=g(wall,"rear_wall",0,0,0);
 if(ctx.darkboxBackWall!==false){
- // Bottom / top panels and continuous central metal lintel leave two real, separate apertures.
- bevel(frame,0,.410,0,2.52,.820,.105,palette.wall,.003);
- bevel(frame,0,1.711,0,2.52,1.158,.105,palette.wall,.003);
- bevel(frame,0,.964,0,2.52,.108,.105,palette.wall,.002);
- for(const x of [-1.198,1.198])b(frame,x,.970,0,.125,.324,.105,palette.wall);
+ // V40: two separate true apertures, not three windows or a transparent wall.
+ // Upper observation port is genuinely high enough for the standing actor to
+ // see above the external service enclosure. Keep the lower narrow slit.
+ const panels=[[-1.26,1.26,0,.808],[-1.26,-1.15,.808,.922],[1.15,1.26,.808,.922],[-1.26,1.26,.922,1.24],[-1.26,-.62,1.24,1.60],[.16,1.26,1.24,1.60],[-1.26,1.26,1.60,2.29]];
+ for(const [x0,x1,y0,y1] of panels){let o=b(frame,(x0+x1)/2,(y0+y1)/2,0,x1-x0,y1-y0,.105,palette.wall);o.name='actual finite observation wall steel';}
  for(const x of [-1.21,1.21]){b(frame,x,1.11,.045,.085,2.22,.044,palette.dark);for(let i=0;i<9;i++)screw(frame,x,.13+i*.244,.073,"front",.0075);}
  // Actual folded panel joints and sealing straps; never decorative random black squares.
  for(const x of [-.72,.74]){b(frame,x,.404,.055,.005,.808,.005,palette.dark);b(frame,x,1.711,.055,.005,1.158,.005,palette.dark);}
@@ -232,10 +232,10 @@ function setLadderRelease(progress){
 
 
 // Both glazed slits share the rule state, but are visually and geometrically independent.
-const curtains=[],observationPanes=[],windowYs=[.865,1.075];
+const curtains=[],observationPanes=[],windowYs=[.865,1.42];
 const shutterDepth=.052;
 for(let i=0;i<2;i++){
- const y=windowYs[i],w=2.30,h=.114;const q=g(wall,"observation_window_"+i,0,y,.052);
+ const y=windowYs[i],w=i===0?2.30:.78,h=i===0?.114:.36;const q=g(wall,"observation_window_"+i,i===0?0:-.23,y,.052);
  for(const z of [-.042,.043]){
    bevel(q,0,h*.5,z,w+.024,.023,.027,palette.edge,.0025);
    bevel(q,0,-h*.5,z,w+.024,.023,.027,palette.dark,.0025);
@@ -244,7 +244,7 @@ for(let i=0;i<2;i++){
  // Rubber seal is recessed behind the steel lip; pane is thin solid glazing, not an invisible hole.
  for(const sy of [-1,1])b(q,0,sy*(i===0?h/2+.002:h/2-.011),-.017,w-.032,.009,.016,palette.rubber);
  for(const sx of [-1,1])b(q,sx*(w/2-.011),0,-.017,.009,h-.023,.016,palette.rubber);
- if(ctx.darkboxGlass!==false){const pane=b(q,0,0,-.019,w-.034,h-.024,.009,palette.glass);pane.castShadow=false;pane.name='actual_private_glazed_slit_'+i;pane.userData.actualPrivateObservationPane=true;observationPanes.push(pane);}
+ if(ctx.darkboxGlass!==false){const pane=b(q,0,0,-.019,w-.034,h-.024,.009,palette.glass);if(i===1){pane.material=palette.glass.clone();pane.material.name='V40 clean laminated observation pane';pane.material.opacity=.037;pane.material.roughness=.055;pane.material.color.set(0xe1e8e5);}pane.castShadow=false;pane.name='actual_private_glazed_slit_'+i;pane.userData.actualPrivateObservationPane=true;observationPanes.push(pane);}
  for(const x of [-1.13,-.37,.37,1.13]){screw(q,x,h/2+.006,.058,'front',.004);screw(q,x,-h/2-.006,.058,'front',.004);}
  // Recessed top roller with practical side bearings, separate textile with weighted lower hem.
  rod(q,[-w/2-.012,h/2+.020,.058],[w/2+.012,h/2+.020,.058],.014,palette.dark);

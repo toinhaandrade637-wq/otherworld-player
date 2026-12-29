@@ -468,7 +468,28 @@ function height(x,z){terrainReliefTouched=false;let a=Math.atan2((z-cy)/d,x/w),r
      const scar=1-smooth(.75,4.7,Math.abs(X-(B?34:-34)+.22*(Z-100)-1.25*Math.sin(Z*.081)));
      const talusMask=smooth(7,19,block),fade=smooth(81,94,z)*(1-smooth(.79,.945,r));
      block=Math.max(0,block+talusMask*(bed*1.85-2.8*cleft*smooth(84,101,Z)-1.55*scar*smooth(90,104,Z)));
-     fractured=mix(fractured,block,fade);
+     // V40 coastal headland: bedrock cleavage, weak interbeds and discrete
+     // runoff chutes are continuous displacements of the existing solid terrain.
+     // Preserve all village/path supports below the surveyed rear limit.
+     const frontFade=smooth(78,91,z), flankFade=1-smooth(.80,.945,r);
+     const strike=B?-.38:.51,ux=X*Math.cos(strike)+Z*Math.sin(strike),
+       vz=-X*Math.sin(strike)+Z*Math.cos(strike);
+     // The first visual pass was too regular (cake-like horizontal terraces).
+     // Offset and vary bedding spacing locally, limiting competent ledges to
+     // intermittent exposed domains rather than serrating the entire massif.
+     const regional=noise2(ux*.045+21,vz*.058+37);
+     const localBeds=noise2(ux*.11+9,vz*.098+45);
+     const folded=block*.48+vz*.78+2.7*(regional-.5)+1.1*Math.sin(ux*.075)+.65*Math.sin(vz*.11);
+     const layer1=folded/(7.0+3.1*regional),frac1=layer1-Math.floor(layer1);
+     const layer2=(folded+1.0)/(12.4+2.0*localBeds),frac2=layer2-Math.floor(layer2);
+     const competent=smooth(.12,.32,frac1)*(1-smooth(.52,.81,frac1));
+     const weakInterbed=1-smooth(.08,.28,Math.abs(frac2-.69));
+     const domain=smooth(.43,.76,regional*.58+localBeds*.42);
+     const jointRun=(q,offset,width)=>1-smooth(width*.22,width,Math.abs(X-q-offset-.19*(Z-99)-1.8*Math.sin(Z*.11+q*.07)));
+     const ravine=(1.95*jointRun(B?-28:-19,0,4.4)+2.30*jointRun(B?8:14,0,5.6)+1.25*jointRun(B?29:36,0,3.5))*smooth(84,96,Z)*(1-smooth(112,126,Z));
+     const weathered=(noise2(ux*.30+31,vz*.24+11)-.5)*1.2+(noise2(ux*.75+9,vz*.68+43)-.5)*.35;
+     block+=frontFade*flankFade*smooth(5,17,block)*((competent-.38)*.98*domain-weakInterbed*.34*domain-ravine*.68+weathered*.58);
+     fractured=mix(fractured,Math.max(0,block),fade);
 
      const high=smooth(69,89,z)*(1-smooth(.83,.955,r));
      if(high>.0001){terrainReliefTouched=true;y=mix(y,Math.max(1.2,fractured*taper)+.85,high);}
@@ -851,7 +872,33 @@ if(s===1){
  const ledges=smooth(73,85,z)*smooth(5,15,y)*(1-smooth(.36,.87,slope));
  const damp=smooth(.38,.72,noise2(x*.10+61,z*.075+13));
  co.lerp(new T.Color(0x59664c),ledges*damp*.46);
-}co.multiplyScalar(.90+.20*nn+.08*(n-.5));colors.push(co.r,co.g,co.b);if(j<rings&&i<seg){let k=j*(seg+1)+i,k2=k+seg+1;idx.push(k,k+1,k2,k+1,k2+1,k2);}}
+}
+ // V40 natural geological facies, sourced from topographic slope and the same
+ // oblique bedding coordinate as relief. Not uniform darkening of the massif.
+ // Vegetation and soil accumulate on sheltered shoulders and cleavage benches;
+ // steep faces preserve exposed pale grey-brown mineral and darker damp joints.
+ if(s<=3&&z>75&&y>4){
+  const hi=smooth(75,87,z)*smooth(4,11,y), steep=smooth(.36,1.12,slope);
+  const ang=s===1?(B?-.38:.51):s===2?(B?-.54:.21):(B?-.25:.53);
+  const U=x*Math.cos(ang)+z*Math.sin(ang),V=-x*Math.sin(ang)+z*Math.cos(ang);
+  const regional=noise2(U*.045+21,V*.058+37),localBeds=noise2(U*.11+9,V*.098+45);
+  const plane=(.48*y+.78*V+2.7*(regional-.5)+1.1*Math.sin(U*.075)+.65*Math.sin(V*.11))/(7.0+3.1*regional);
+  const frac=plane-Math.floor(plane), band=smooth(.10,.26,frac)*(1-smooth(.48,.76,frac));
+  const seam=1-smooth(.047,.20,Math.abs(frac-.78));
+  const mineralVar=smooth(.18,.78,noise2(U*.068+21,V*.082+37));
+  const patches=noise2(x*.10+32,z*.085+17)*.65+noise2(x*.25+19,z*.22+71)*.35;
+  const earthPocket=(1-smooth(.44,.91,slope))*smooth(.25,.66,patches);
+  const growth=earthPocket*(s===2&&!B?.90:s===3?.80:.74)*(1-smooth(h*.74,h*.92,y));
+  const base=new T.Color(s===2&&B?0x8d8b7e:s===3?0x69726a:0x77786d);
+  const light=new T.Color(s===2&&B?0xb1ae9b:s===3?0x9b9080:0xa39a81);
+  const dark=new T.Color(s===2&&B?0x64685d:s===3?0x45534c:0x505952);
+  const soil=new T.Color(s===2&&!B?0x727653:0x776a4f), grass=new T.Color(s===2&&!B?0x87945c:s===3?0x718253:0x77834e);
+  const exposed=smooth(.38,.75,regional*.58+localBeds*.42);
+  base.lerp(light,(.15+.28*mineralVar+.23*band*exposed)*(.70+.30*steep)).lerp(dark,seam*exposed*(.13+.19*steep));
+  base.lerp(soil,earthPocket*.62).lerp(grass,growth*.91);
+  co.lerp(base,hi*(s===1?.88:s===2?.78:.77));
+ }
+ co.multiplyScalar(.90+.20*nn+.08*(n-.5));colors.push(co.r,co.g,co.b);if(j<rings&&i<seg){let k=j*(seg+1)+i,k2=k+seg+1;idx.push(k,k+1,k2,k+1,k2+1,k2);}}
 // Weathered coastal bedrock skirt: 3/4 receive an actual continuous
 // stepped eroded shore, aligned to original top vertices and seabed.
 // No newly extruded promontory beyond the old silhouette / navigation.
@@ -1847,7 +1894,7 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
    wind:new T.Vector4(B?-.38:.48,-Math.sqrt(1-(B?.38:.48)**2),[.74,.58,.48,.84,.65][i],[.22,.34,.16,.40,.24][i]),
    apertures:Array.from({length:8},()=>new T.Vector4(-1,0,0,0)),pipe:new T.Vector4(-1,0,0,0),count:0,inv:new T.Matrix4()};
  const data={type:'S2 lime render / old oxidized frame',houseIndex:i,face:f,house:[x,z,Y,H,w,d],apertures:[],pipe:null};
- const palette=[0xb9b5a5,0xb2ad9e,0xbfc0b4,0xb2b1a5,0xb9b1a4];
+ const palette=[0xc1bbad,0xa99d8b,0xbec0b5,0xb2b4a6,0xc8bdad];
  function window(axis,sg,c,y,wid,ht){if(fields.count>=8)throw Error('S2 measured opening capacity');
   const id=axis==='z'?(sg<0?0:1):(sg<0?2:3),sill=y-ht*.5-.070-Y,half=wid*.5+.125;
   fields.apertures[fields.count++].set(id,c,sill,half);data.apertures.push({id,c,sill,half});
@@ -5353,6 +5400,28 @@ if(s===4){
   if(kind==='slab')b.mat=finishFor(b.mat,'poured working surface');
   else if(kind==='coat'&&['S4 V11 weathered paint steel','S4 V11 structural painted frame'].includes(name))b.mat=finishFor(b.mat,'stationary structural enamel');
  }
+}
+// V40 low coastal heather: explicit small geometry clusters rooted into
+// the final triangular terrain, only on sheltered naturally accumulated soil.
+// Exclude surveyed village and all approach routes. No new buildings/props.
+if(s===1){
+ const patchMat=cache.__v40HeatherMaterial||(cache.__v40HeatherMaterial=new T.MeshStandardMaterial({name:'V40 coastal heather grey-green low ground cover',color:0x819061,roughness:1,vertexColors:true,side:T.DoubleSide}));
+ let clusters=0,blades=0;
+ for(let z=82;z<=112;z+=2.8)for(let x0=-44;x0<=44;x0+=3.1){
+  const x=x0+1.4*(noise2(x0*.13+8,z*.19+32)-.5),zz=z+1.4*(noise2(x0*.16+41,z*.21+3)-.5);
+  const q=surface(x,zz,false,true);if(!q||q.y<2.6||q.y>h*.80||q.n.y<.78)continue;
+  const soil=noise2(x*.10+32,zz*.085+17)*.65+noise2(x*.25+19,zz*.22+71)*.35;
+  if(soil<.53||noise2(x*.76+72,zz*.65+15)<.35)continue;
+  clusters++;
+  for(let i=0;i<7;i++){
+   const a=i*2.399+noise2(x*.4,zz*.3)*6.28,rad=.13+.54*noise2(x+i*19.1,zz-i*12.7);
+   const X=x+Math.cos(a)*rad,Z=zz+Math.sin(a)*rad,r=surface(X,Z,false,true);
+   if(!r||r.n.y<.72)continue;
+   const W=.17+.22*noise2(X*.59+5,Z*.41+9),H=.08+.15*noise2(X*.71+28,Z*.56+13);
+   inst(smallLeaves,patchMat,X,r.y+H*.30,Z,W,H,W*.83,new T.Quaternion().setFromAxisAngle(up,a));blades++;
+  }
+ }
+ anchors.v40UplandHeather={clusters,blades,minZ:82,maxZ:112,walkRoutesUnmodified:true};
 }
 for(const b of batches.values()){let im=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);im.name='Island '+s+f+' V2 static '+b.mat.uuid.slice(0,8);for(let i=0;i<b.matrices.length;i++){im.setMatrixAt(i,b.matrices[i]);if(b.colors[i])im.setColorAt(i,b.colors[i]);}im.instanceMatrix.needsUpdate=true;im.castShadow=b.mat.name!=='V6 cargo hall translucent clerestory';im.receiveShadow=true;im.computeBoundingBox();im.computeBoundingSphere();g.add(im);}
 g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null)};

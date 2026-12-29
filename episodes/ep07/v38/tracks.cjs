@@ -9,7 +9,7 @@ if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Pro
 }
 setTimeout(()=>{
  const a=require('node:assert/strict'),P=ep07.track38,L=P.list();
- a.equal(L.length,79);a.equal(new Set(L.map(x=>x.ch)).size,12);
+ a.equal(L.length,82);a.equal(new Set(L.map(x=>x.ch)).size,12);
  let n=0;
  for(const p of L){
   a.ok(P.start(p.id),p.title);
@@ -18,7 +18,8 @@ setTimeout(()=>{
    const t=f*p.duration;P.seek(t);
    Q.paint();a.ok(ep07.cam.position.toArray().every(Number.isFinite));
    a.ok(Math.abs(P.state().t-t)<1e-5);
-   if(p.station){
+   if(p.shot==='keycustody'){a.ok(Math.abs(Q.game.currentState().elapsed-p.at)<.001);a.equal(P.flip(),false);a.ok(ep07.keyCustodyStatus()?.certified===false);}
+   else if(p.station){
     a.ok(Math.abs(Q.game.currentState().elapsed-(p.at+t))<.001);
     const face=P.state().face;P.flip();Q.paint();
     a.notEqual(face,P.state().face);a.equal(t,P.state().t);

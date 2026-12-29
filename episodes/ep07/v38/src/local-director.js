@@ -2,10 +2,10 @@
 // station mechanism and original rig, no actor duplicate and no game score.
 // Source/story arrival is intentionally not certified by this reconstruction.
 (function(g,f){if(typeof module==='object')module.exports=f();else g.EP07K5RealPalmDirector=f();})(globalThis,function(){
-function create(T,{m,cast,actor,Nav,FX,authorize}) {
+function create(T,{m,cast,actor,Nav,FX,authorize,extraGroups=[]}) {
  if(!m?.group||!actor||typeof authorize!=='function'||!authorize())return null;
  const frame=new T.Group();frame.name='K5 lower bridge navigation basis, not geometry';frame.position.y=-2.45;frame.rotation.z=Math.PI;m.group.add(frame);m.group.updateWorldMatrix(true,true);
- const nav=Nav.create(T,frame,{bounds:[-2,2,7,23],extraGroups:[m.group],radius:.25,height:cast.profile('ji').height,step:.085});
+ const nav=Nav.create(T,frame,{bounds:[-2,2,7,23],extraGroups:[m.group,...extraGroups],radius:.25,height:cast.profile('ji').height,step:.085});
  const origin=nav.spawn(-.72,8.08,0);if(!origin.ok){frame.removeFromParent();return null;}
  const ray=new T.Vector3(0,0,-1).transformDirection(m.group.matrixWorld),yaw=Math.atan2(ray.x,ray.z),V=(...x)=>new T.Vector3(...x);
  const fx=FX.create(T,{m,cast,actor,nav,frame,yaw,permit:(_,t)=>authorize()&&t>=720&&t<750});

@@ -1,38 +1,40 @@
-# 镜像群岛 · V39 动线、机关修订（在制）
+# 镜像群岛 · V40 机关、接件与连续开局修订（在制）
 
-[打开统一制作台](../../../index.html#ep07) → 人物动线。按人名、岛名或动作筛选；在同一场景中播放、暂停、拖动和查看另一面。不另建玩法页面。原 V38.2 基线见公开仓库提交 `4d419b3ad3f368bd866abc5c546387076d73c711`，V16及旧档仍独立。
+[打开统一制作台](../../../index.html#ep07) → 人物动线。按人名、岛名或动作筛选；同一场景可播放、暂停、拖动、查看另一面及截帧。不另建玩法页面。V39基线提交 `03a663d038e597b07be0f10bdc1ee2e5ade8bd88`。V16和旧档保持独立。
 
-## 本轮可见变化
+## 本轮重点
 
-- 第二幕改为蓝船的同一12个身份换位，不再复用岸边首次复制水门。程希特写为8.4秒真实跟拍导演候选；完整约200.10秒为逐人调度核验，不是正片时间、不计主钟。首岸门、蓝船领钥和验窗到换位的全程正式物理接线尚未闭合。
-- 上下接收桥同一剧情时刻连续穿水摄影，遇实体遮挡时拒绝而不穿模；确认低速的软件渲染设备默认同刻快切，完整连续路径仍可查看；暗箱同一时刻切换实体舱，不穿过密闭隔墙。原人、镜像及实际重力面分别标明。
-- 暗箱删除虚拟观察屏。实际入口、狭缝、拨挡、握柄、钥槽、录音台由导演机位分段展示。二岛周之之为真实握杆、随杆转动、松手、原始K2持有与靠近钥槽示范，未执行正式验收；真实观察缝光路仍未验收，不将导演近景称为玩家实际所见。
-- 修复活动挡片误合批、下层两根立柱与弯头限界冲突、真钥退回坐标不一致。四岛工作艇修复与系绳/蓝船交叉以及靠泊突然跳位；五岛红漆由真实栏杆、桥面、背梯表面组成物证链。
-- 24条候验室至接收位/暗箱的真实脚点轨道；真实门启闭与角速度限制。余下全岛、桥及物证交接尚不等同完整实际步行。
-- 摄影材质延迟到离开人物动线且空闲后升级；首帧即可导出实际三维预览，文件名标明摄影材质是否未完成。低功耗岩体按真实局部三平面采样、保留扫描岩缘融合。
+- 蓝船连续开局：首次水门 → 从岸实走登船 → 互锁撤跳板／展开候验翼 → 独立教学钥退回 → 四人原路返位 → 第二水幕换面 → 同12身份原位准备10秒。技术调度全程约239秒，不是正片时长；第二水幕从约200秒缩到约112秒。
+- 一、五岛晚确认后的独立船载接件承台、折桥与安全栅；二、三、四岛真实桥面缝、铰接踏板、湿轨物证与接件位置修订。一至五岛双面44条真实脚点路线，相关数值验证见下。
+- 二岛同一原钥的手、槽、夹爪、实体轨道、伸缩出口、真实原接收人连续交接；错误后原件逆向退回独立诊断。二岛原身及五岛镜身的实体观察光井局部验证；跨面原身红漆不可读，未发布失败候选。
+- 快速预览只在完全不透明、连续海平面、无阴影且相机不处于剖面时剔除被海面完全遮住的几何；不会改变碰撞和实体。透明、跨面光路及剖视禁止此优化。真实天空方向反射与近水波纹层次得到改善。
+- 一岛山体分层与岩石色泽重新整理，二、三岛地表自然过渡；暂无照片级最终美术验收。
 
-## 验收与边界
+## 验收和已知限制
 
-本版仍是制作候选，不是成片或正式通关。查 [整合局部验收](evidence/V39-validation.md)、`actor-route-QA.md`、`darkbox-v39-evidence.md`、`FORMAL-CONTRACT-V39.md`。正式开赛入口继续关闭；独立规则适配器31项合成负面与状态测试通过，并非实际12人、真钥、白船完整通关。CPU真实几何测试采用同一Three对象与模拟浏览器，不能证明Windows设备帧率或电影级画质。
+[本次局部验收与实际预览](evidence/V40-validation.md)，[V39历史验收](evidence/V39-validation.md)，`FORMAL-CONTRACT-V39.md` 为正式规则适配契约。正式开赛入口继续关闭。CPU三角碰撞及实体导演动作与真实多人通关、实际玩家能从所有狭缝看见所需物证、Windows 渲染性能是不同的验收层级。人物、海岸、船、道具仍有明显预演模型感，不能标记为电影级完成。六岛全关物理认证、低配设备持久交互与最终美术需继续完善。
 
-主要回归命令（本目录）：
+主要本轮测试（本目录）：
 
 ```
+node opening-route-data-check.cjs
+node opening-demo-geometry-check.cjs
+node opening-sequence-check.cjs
+node opening-hardware-qa.cjs
+node preflight-sample-check.cjs
+node key-custody-entry-v40.cjs
+node key-custody-interop-v40.cjs
+node key-custody-endpoint-flow-v40.cjs up
+node key-custody-endpoint-flow-v40.cjs down
+node wrong-window-walk-check.cjs
+node optic-v40-privacy-check.cjs
+node receiver-route-qa-v40.cjs
+node receiver-route-sync-v40.cjs
+node receiver-late-short-sync-v40.cjs
+node receiver-short-tongue-clearance.cjs
+node cull-math.cjs
+node water-appearance-check.cjs
 node tracks.cjs
-node verify.cjs
-node water-ship-check.cjs
-node water-camera-focus-check.cjs
-node first-stair-ik-check.cjs
-node portal-track-transition.cjs
-node actor-route-qa.cjs
-node actor-route-live-qa.cjs
-node actor-route-sync-qa.cjs
-node workboat-clearance.cjs
-node s5-paint-contact.cjs
-node darkbox-volume-open-check.cjs
-node darkbox-shuttle-return-check.cjs
-node darkbox-action-check.cjs
-node formal-session.test.cjs
 ```
 
-实际六站光路及可读性、同钥从原持有人经载座到接收人并物理验收、真实退钥完整链、整体镜头和角色审美、Windows真实浏览器持续交互/帧率仍需专项验收。历史 V16 机位缩略图始终标作历史资料。
+历史预演图使用历史标签，不冒充本版画面。

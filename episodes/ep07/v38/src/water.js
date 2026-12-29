@@ -8,10 +8,27 @@ window.buildWater=function(ctx){
  target.texture.name='EP07_Sea_Reflection'; target.texture.generateMipmaps=false;
  const scalarData=(n=1)=>{let a=new Uint8Array(n*4);for(let i=0;i<n;i++)a[i*4+3]=255;let q=new T.DataTexture(a,n,1,T.RGBAFormat,T.UnsignedByteType);q.colorSpace=T.NoColorSpace;q.minFilter=q.magFilter=T.LinearFilter;q.generateMipmaps=false;q.needsUpdate=true;return q;};
  const blank=scalarData(),hullProfile=scalarData(192);
+ // Baked angular radiance of the same procedural cloudy sky used by the
+ // scene backdrop. In software mode there is no offscreen scene reflection;
+ // reflect this real environment (not a flat colour or invented buildings).
+ // One mipmapped lookup replaces a per-pixel fBm loop, with exact Y=0 kept.
+ const skyProbe=(function(){
+   const w=256,h=128,d=new Uint8Array(w*h*4),fract=x=>x-Math.floor(x),mix=(a,b,t)=>a+(b-a)*t;
+   const hash=(x,y)=>fract(Math.sin(x*127.1+y*311.7)*43758.5453);
+   const noise=(x,y)=>{let i=Math.floor(x),j=Math.floor(y),a=fract(x),b=fract(y);a=a*a*(3-2*a);b=b*b*(3-2*b);return mix(mix(hash(i,j),hash(i+1,j),a),mix(hash(i,j+1),hash(i+1,j+1),a),b);};
+   for(let y=0;y<h;y++){const theta=((y+.5)/h-.5)*Math.PI,yy=Math.abs(Math.sin(theta)),xz=Math.cos(theta)/(0.2+yy)*3;
+     for(let x=0;x<w;x++){let phi=((x+.5)/w-.5)*Math.PI*2,px=Math.cos(phi)*xz,pz=Math.sin(phi)*xz,a=.5,c=0;
+       for(let i=0;i<5;i++){c+=a*noise(px,pz);px=px*2.08+3.17;pz=pz*2.08+3.17;a*=.52}
+       let k=Math.max(0,Math.min(1,(c-.28)/(.72-.28)));k=k*k*(3-2*k);let v=Math.pow(yy,.48),l=[.31,.40,.44],dark=[.075,.13,.16],bright=[.45,.55,.59],t=(y*w+x)*4;
+       for(let z=0;z<3;z++)d[t+z]=Math.round(255*mix(l[z],mix(dark[z],bright[z],k),v));d[t+3]=255;
+     }
+   }
+   const t=new T.DataTexture(d,w,h,T.RGBAFormat,T.UnsignedByteType);t.name='EP07 cloudy angular sky probe';t.colorSpace=T.NoColorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;
+ })();
  const shoreCache=new Map();let shoreBuilds=0,hullSampleCount=0,shoreSegments=0,shorePosts=0,hullRoot=null;
  const getSoftGL=()=>{try{let gl=R?.getContext?.(),ext=gl?.getExtension('WEBGL_debug_renderer_info'),name=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl?.getParameter(gl.RENDERER);return /swiftshader|llvmpipe|software/i.test(String(name||''));}catch{return false;}};
  const softGL=getSoftGL();
- const U={uHullProfile:{value:hullProfile},uHullBounds:{value:new T.Vector3(-22,22,6.6)},uHullValid:{value:0},uShoreMap:{value:blank},uShoreFrame:{value:new T.Vector4(0,0,1,0)},uContactGain:{value:1},uReflectionWeight:{value:1},uMembranePresence:{value:1},uReflection:{value:target.texture},uTex:{value:new T.Matrix4()},uTime:{value:0},uHasReflection:{value:0},uSection:{value:0},uCross:{value:0},uEyeSide:{value:1},uTexel:{value:new T.Vector2(1/256,1/144)},uHorizon:{value:new T.Color().setRGB(.52,.62,.65)},
+ const U={uSkyProbe:{value:skyProbe},uHullProfile:{value:hullProfile},uHullBounds:{value:new T.Vector3(-22,22,6.6)},uHullValid:{value:0},uShoreMap:{value:blank},uShoreFrame:{value:new T.Vector4(0,0,1,0)},uContactGain:{value:1},uReflectionWeight:{value:1},uMembranePresence:{value:1},uReflection:{value:target.texture},uTex:{value:new T.Matrix4()},uTime:{value:0},uHasReflection:{value:0},uSection:{value:0},uCross:{value:0},uEyeSide:{value:1},uTexel:{value:new T.Vector2(1/256,1/144)},uHorizon:{value:new T.Color().setRGB(.52,.62,.65)},
  uWater:{value:new T.Color(0x17333e)},uSky:{value:new T.Color(0x8b9da8)},uWake:{value:new T.Vector4(1e5,1e5,1,0)},uWakeInfo:{value:new T.Vector4(0,16,3.4,0)}};
  const M=new T.ShaderMaterial({name:'EP07 Sea Fresnel',uniforms:U,side:T.DoubleSide,transparent:false,depthWrite:true,depthTest:true,toneMapped:true,extensions:{derivatives:true},
  vertexShader:`
@@ -24,7 +41,7 @@ window.buildWater=function(ctx){
  fragmentShader:`
  #include <common>
  #include <logdepthbuf_pars_fragment>
- uniform sampler2D uReflection,uHullProfile,uShoreMap;uniform vec3 uHullBounds;uniform vec4 uShoreFrame;uniform float uHullValid,uContactGain;uniform float uTime,uHasReflection,uReflectionWeight,uMembranePresence,uSection,uCross,uEyeSide;uniform vec3 uWater,uSky,uHorizon;uniform vec2 uTexel;uniform vec4 uWake,uWakeInfo;
+ uniform sampler2D uReflection,uHullProfile,uShoreMap,uSkyProbe;uniform vec3 uHullBounds;uniform vec4 uShoreFrame;uniform float uHullValid,uContactGain;uniform float uTime,uHasReflection,uReflectionWeight,uMembranePresence,uSection,uCross,uEyeSide;uniform vec3 uWater,uSky,uHorizon;uniform vec2 uTexel;uniform vec4 uWake,uWakeInfo;
  varying vec3 vWorld;varying vec4 vReflect;
  // Screen footprint filters each spectral wave analytically; high frequency
  // normals must not alias into apparent broad checkerboards in distant water.
@@ -74,6 +91,11 @@ window.buildWater=function(ctx){
  float filter5=waveWeight(phase5),filter6=waveWeight(phase6);
  slope+=farSwell*(w5*.00255*cos(phase5)*filter5+w6*.00115*cos(phase6)*filter6);
  lostVar+=farSwell*farSwell*(unresolvedSlope(.00255,filter5)+unresolvedSlope(.00115,filter6));
+ // Subtle, resolved wind texture at real metre scales in the foreground.
+ // It changes surface normals only: no collision plane or mirror identity
+ // moves. The unresolved normal variance follows the same slope gain.
+ float rippleGain=1.+2.05*nearSurface*fade*(1.-uSection)*(1.-uCross);
+ slope*=rippleGain;lostVar*=rippleGain*rippleGain;
  vec2 d=p-uWake.xy;float along=dot(d,uWake.zw),side=dot(d,vec2(-uWake.w,uWake.z)),across=abs(side);
  float hCoord=(along-uHullBounds.x)/max(.01,uHullBounds.y-uHullBounds.x);
  float hWidth=texture2D(uHullProfile,vec2(clamp(hCoord,0.,1.),.5)).r*uHullBounds.z;
@@ -117,7 +139,9 @@ window.buildWater=function(ctx){
  float elev=clamp(reflectedDirection.y*uEyeSide,0.,1.);
  vec3 skyDir=normalize(vec3(-.44,.75*uEyeSide,-.49));
  float skyPatch=pow(max(0.,dot(reflectedDirection,skyDir)),8.);
- vec3 fallback=mix(uHorizon*vec3(1.07,1.02,.97),uSky*vec3(.73,.90,1.12),smoothstep(.0,1.,elev));
+ vec2 probeUV=vec2(atan(reflectedDirection.z,reflectedDirection.x)/6.28318530718+.5,asin(clamp(reflectedDirection.y,-1.,1.))/3.14159265359+.5);
+ vec3 cloudRadiance=texture2D(uSkyProbe,probeUV).rgb;
+ vec3 fallback=mix(mix(uHorizon*vec3(1.07,1.02,.97),uSky*vec3(.73,.90,1.12),smoothstep(.0,1.,elev)),cloudRadiance,.84);
  fallback+=vec3(.105,.124,.132)*skyPatch;
  // Roughness limits sharp distant patches instead of flashing them.
  float skyRough=smoothstep(.0000008,.000014,lostVar);
@@ -139,10 +163,13 @@ window.buildWater=function(ctx){
  float extraFoot=min(1.30,2.*sigmaPx)*(1.-uSection)*(1.-uCross)*uHasReflection;
  rec=sqrt(rec*rec+extraFoot*extraFoot);
  vec2 dx=uTexel*vec2(rec*.70,0.),dy=uTexel*vec2(0.,rec*.96);
- vec3 re=texture2D(uReflection,ss).rgb*.44;
+ vec3 re=fallback;
+ if(uHasReflection>.5){
+ re=texture2D(uReflection,ss).rgb*.44;
  re+=(texture2D(uReflection,ss+dx).rgb+texture2D(uReflection,ss-dx).rgb)*.10;
  re+=(texture2D(uReflection,ss+dy).rgb+texture2D(uReflection,ss-dy).rgb)*.14;
  re+=(texture2D(uReflection,ss+dy*2.).rgb+texture2D(uReflection,ss-dy*2.).rgb)*.04;
+ }
  vec3 reflection=mix(fallback,re,valid*uHasReflection*uReflectionWeight);
  // Water absorbs the downward-looking portion of the sky; grazing silhouettes
  // still mirror. Contact darkening is local to actual physical shore/hull.
@@ -308,7 +335,7 @@ window.buildWater=function(ctx){
   let norm=Math.hypot(hx,hz)||1;U.uWake.value.set(position?.x||0,position?.z||0,hx/norm,hz/norm);U.uWakeInfo.value.set(T.MathUtils.clamp((speed||0)/2.5,0,1),length*.5,beam*.5,0);
  }
  function setReflection(v){enabled=!!v;dirty=true;if(!enabled)U.uHasReflection.value=0;}
- function dispose(){alive=false;sea.geometry.dispose();M.dispose();target.dispose();blank.dispose();hullProfile.dispose();for(let v of shoreCache.values())v.tex.dispose();shoreCache.clear();}
+ function dispose(){alive=false;sea.geometry.dispose();M.dispose();target.dispose();blank.dispose();hullProfile.dispose();skyProbe.dispose();for(let v of shoreCache.values())v.tex.dispose();shoreCache.clear();}
  return {group:G,update,setMode,setWake,setReflection,setCaptureMode(v){if(captureMode!==!!v){captureMode=!!v;dirty=true;}},dispose,sea,target,stats:()=>({mode,passes,lastCost,errors,reflectionEnabled:enabled,side:lastSide,hullSamples:hullSampleCount,shoreBuilds,shoreSegments,shorePosts,reflectionSamples:target.samples,softGL,reflectionAge:Math.max(0,(typeof performance!=='undefined'?performance.now():Date.now())-lastRender),target:[target.width,target.height]})};
 };
 // A single physical crossing in the ship's rigid LOCAL frame.

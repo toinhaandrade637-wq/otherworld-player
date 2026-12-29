@@ -7,6 +7,9 @@
 const IDS=['aye','zhou','cheng','ji','chen','lin'],sign=f=>f==='lower'?-1:1,other=f=>f==='lower'?'upper':'lower';
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),ease=x=>{x=clamp(x);return x*x*x*(10+x*(-15+6*x))};
 const RINGS={upper:1.25,lower:-2.45},gateX=3.85,gateZ=6.60,tipZ=8.03,waterZ=8.33,outerZ=9.65;
+// Verified overlapping approach/return reservations. The shared landing and
+// curtain themselves remain strictly single-pair occupation intervals.
+const PARALLEL=[['cheng',2.2],['lin',8.7],['aye',31.45],['ji',37.95],['zhou',70.2],['chen',76.7]];
 function create(T,shipObj,actors,opt={}){
  const ship=shipObj?.group, a=shipObj?.anchors;
  const map=new Map(actors?.map(o=>[o.name,o])||[]);
@@ -68,13 +71,13 @@ function create(T,shipObj,actors,opt={}){
  }
  // Pair order places Cheng first for the director's key reveal; all twelve
  // still take the exact same mechanism. One pair on the landing at a time.
- const order=['cheng','chen','aye','zhou','ji','lin'],phases=[];
+ const phases=[];
  let total=2.2;
- for(const role of order){
+ for(const [role,start] of PARALLEL){
   const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],fromA=route('lower',k,lanes[0]),toA=route('upper',k,lanes[0]),fromB=route('upper',k,lanes[1]),toB=route('lower',k,lanes[1]);
   const out=Math.max(fromA.length,fromB.length)/stepSpeed+.4,back=Math.max(toA.length,toB.length)/stepSpeed+.4,cross=4.4;
-  const p={role,k,start:total,entry:total+out,exit:total+out+cross,finish:total+out+cross+back,fromA,toA,fromB,toB};
-  phases.push(p);routes.set('orig:'+role,p);routes.set('mirror:'+role,p);total=p.finish+.34;
+  const p={role,k,start,entry:start+out,exit:start+out+cross,finish:start+out+cross+back,fromA,toA,fromB,toB};
+  phases.push(p);routes.set('orig:'+role,p);routes.set('mirror:'+role,p);total=Math.max(total,p.finish+.34);
  }
  const duration=total+2.3,camera=new T.PerspectiveCamera(50,1,.08,2600);
  let state={active:false,time:0,copied:true,completed:0,side:'lower',count:12,kind:'ship-swap'},lastNow=null;
@@ -185,8 +188,8 @@ function create(T,shipObj,actors,opt={}){
  function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
  return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,applyActor,actor:id=>map.get(id),state:()=>({...state}),duration,group,phases,routes};
 }
-function duration(T,shipObj){let sum=2.2+2.3;const a=shipObj.anchors;
+function duration(T,shipObj){let end=0;const a=shipObj.anchors;
  for(let k=0;k<6;k++){let lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q}lengths.push(l)}
- sum+=(Math.max(...lengths)/1.38+.4)*2+4.4+.34;}return sum}
+ const start=PARALLEL.find(q=>q[0]===IDS[k])[1];end=Math.max(end,start+(Math.max(...lengths)/1.38+.4)*2+4.4+.34);}return end+2.3}
  G.EP07ShipWaterSwap={create,IDS,duration};if(typeof module==='object'&&module.exports)module.exports=G.EP07ShipWaterSwap;
 })(typeof window!=='undefined'?window:globalThis);

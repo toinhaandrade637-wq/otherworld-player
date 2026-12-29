@@ -147,7 +147,7 @@ html.embedded #islandWalkPanel,html.ow-studio-ep07 #islandWalkPanel{position:fix
 
 <script src="src/cargo-demo.js"></script>
 <script src="src/terrain_clip.js"></script>
-<script src="src/islands.js?v=39.0-wip"></script>
+<script src="src/islands.js?v=40.0-wip"></script>
 <script src="src/ship.js"></script>
 <script src="src/hero.js"></script>
 <script src="src/return.js"></script>
@@ -164,23 +164,29 @@ html.embedded #islandWalkPanel,html.ow-studio-ep07 #islandWalkPanel{position:fix
 <script src="src/k5-sender-window.js"></script>
 <script src="src/actual-rail-palm.js?v=38.2"></script>
 <script src="src/local-director.js?v=38.2"></script>
-<script src="src/s4-workboat.js?v=39.0-wip"></script>
-<script src="src/mechanisms.js?v=39.0-wip"></script>
-<script src="src/darkbox.js?v=39.0-wip"></script>
-<script src="src/central_transfer.js?v=39.0-wip"></script>
-<script src="src/darkbox-physical-v39.js?v=39.0-wip"></script>
-<script src="src/darkbox-action-v39.js?v=39.0-wip"></script>
-<script src="src/actual-shuttle.js?v=39.0-wip"></script>
-<script src="src/exact-local-batch.js?v=39.0-wip"></script>
-<script src="src/state.js?v=39.0-wip"></script>
-<script src="src/water.js?v=39.0-wip"></script>
+<script src="src/s4-workboat.js?v=40.0-wip"></script>
+<script src="src/mechanisms.js?v=40.0-wip"></script>
+<script src="src/darkbox.js?v=40.0-wip"></script>
+<script src="src/central_transfer.js?v=40.0-wip"></script>
+<script src="src/darkbox-physical-v39.js?v=40.0-wip"></script>
+<script src="src/optical-ports-v40.js?v=40.0-wip"></script>
+<script src="src/darkbox-action-v39.js?v=40.0-wip"></script>
+<script src="src/key-custody-contact-v40.js?v=40.0-wip"></script>
+<script src="src/key-custody-v40.js?v=40.0-wip"></script>
+<script src="src/actual-shuttle.js?v=40.0-wip"></script>
+<script src="src/exact-local-batch.js?v=40.0-wip"></script>
+<script src="src/state.js?v=40.0-wip"></script>
+<script src="src/water.js?v=40.0-wip"></script>
 <script src="src/walk.js"></script>
 <script src="src/contact.js"></script>
-<script src="src/characters.js?v=39.0-wip"></script>
+<script src="src/characters.js?v=40.0-wip"></script>
 <script src="src/preflight_story.js"></script>
+<script src="src/preflight-sample-v40.js?v=40.0-wip"></script>
 <script src="src/mirror_tour.js"></script>
-<script src="src/water-gate.js?v=39.0-wip"></script>
-<script src="src/ship-water-swap.js?v=39.0-wip"></script>
+<script src="src/water-gate.js?v=40.0-wip"></script>
+<script src="src/ship-water-swap.js?v=40.0-wip"></script>
+<script src="src/opening-route-data.js?v=40.0-wip"></script>
+<script src="src/opening-sequence.js?v=40.0-wip"></script>
 <script src="src/passenger-camera.js"></script>
 <script src="src/hero_camera.js"></script>
 <script src="src/island_nav.js"></script>
@@ -195,9 +201,12 @@ html.embedded #islandWalkPanel,html.ow-studio-ep07 #islandWalkPanel{position:fix
 <script src="src/mooring.js"></script>
 <script>/* Photo scripts have no pre-main consumers; load only after actual first-frame presentation. */
 window.EP07DeferredPhoto={promise:null,load(){return this.promise??=Promise.all(['photo_pbr.js','photo_rock.js','photo_planks.js'].map(name=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='src/'+name;s.async=true;s.onload=resolve;s.onerror=()=>reject(Error('摄影材质资源加载失败：'+name));document.head.append(s)})))}};</script>
-<script src="src/actor-route-data.js?v=39.0-wip"></script>
-<script src="src/actor-route-motion.js?v=39.0-wip"></script>
-<script src="src/main.js?v=39.0-wip"></script>
+<script src="src/actor-route-data.js?v=40.0-wip"></script>
+<script src="src/actor-route-motion.js?v=40.0-wip"></script>
+<script src="src/receiver-short-tongue.js?v=40.0-wip"></script>
+<script src="src/receiver-route-data-v40.js?v=40.0-wip"></script>
+<script src="src/receiver-route-v40.js?v=40.0-wip"></script>
+<script src="src/main.js?v=40.0-wip"></script>
 <script>
 (function(){const b=document.body,o=document.getElementById('unfold'),c=document.getElementById('collapse'),shade=document.getElementById('drawerBackdrop');
 function sync(){o.setAttribute('aria-expanded',String(!b.classList.contains('collapsed')&&(innerWidth>720||b.classList.contains('panelOpen'))));}
