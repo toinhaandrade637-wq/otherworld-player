@@ -1,0 +1,2221 @@
+{
+  "scope": "independent 3-chip fixture, real contact key/lock/6 separate palms, not full three-chip completion",
+  "log": [
+    {
+      "id": "zhou",
+      "op": "takePhysicalKey",
+      "ok": false,
+      "message": "该人物已出局或不在场",
+      "rule": {
+        "phase": "prep",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 10,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 2
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "takePhysicalKey",
+      "ok": false,
+      "message": "三枚不同芯片都归槽后才弹出钥匙，且不可重复拾取",
+      "rule": {
+        "phase": "running",
+        "elapsed": 0.09999999999999472,
+        "remaining": 1799.9,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "pressOwnPalm",
+      "ok": false,
+      "message": "先插入实体钥匙，提前按掌不补记",
+      "rule": {
+        "phase": "running",
+        "elapsed": 0.09999999999999472,
+        "remaining": 1799.9,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "takePhysicalKey",
+      "ok": false,
+      "message": "三枚不同芯片都归槽后才弹出钥匙，且不可重复拾取",
+      "rule": {
+        "phase": "running",
+        "elapsed": 0.17499999999999472,
+        "remaining": 1799.825,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "chen",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "陈默开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 1.1499999999999944,
+        "remaining": 1798.85,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:01",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "aye",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 4.149999999999999,
+        "remaining": 1795.85,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:04",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "ji",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "纪衡开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 7.150000000000006,
+        "remaining": 1792.85,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:07",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "cheng",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "程希开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 10.149999999999988,
+        "remaining": 1789.85,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:10",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "finalKey",
+      "ok": true,
+      "message": "周之之开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 13.14999999999996,
+        "remaining": 1786.8500000000001,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:13",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "takePhysicalKey",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 16.14999999999993,
+        "remaining": 1783.8500000000001,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:16",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 8
+      },
+      "final": {
+        "keyHolder": null,
+        "keyWorld": null,
+        "dropped": null,
+        "operation": {
+          "id": "zhou",
+          "to": null,
+          "action": "takePhysicalKey",
+          "target": [
+            -3.724,
+            0.017,
+            2.86
+          ],
+          "duration": 0.28,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "lin",
+      "op": "finalMeet",
+      "ok": true,
+      "message": "林序开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 16.674999999999926,
+        "remaining": 1783.325,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:16",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "zhou",
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 9
+      },
+      "final": {
+        "keyHolder": "zhou",
+        "keyWorld": [
+          -3.733319386188589,
+          0.03675799154164878,
+          2.8492040712613416
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "handoffPhysicalKey",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 18.699999999999907,
+        "remaining": 1781.3000000000002,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:18",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "zhou",
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 9
+      },
+      "final": {
+        "keyHolder": "zhou",
+        "keyWorld": [
+          -3.718454952760571,
+          0.03217886077790615,
+          2.859892460250048
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "zhou",
+          "to": "lin",
+          "action": "handoffPhysicalKey",
+          "target": [
+            -3.7176857233659764,
+            0.0314,
+            2.861244012286436
+          ],
+          "duration": 0.35,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "insertPhysicalKey",
+      "ok": false,
+      "message": "钥匙未持有或锁芯已插入",
+      "rule": {
+        "phase": "running",
+        "elapsed": 19.224999999999902,
+        "remaining": 1780.775,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:19",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 10
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.7113297486690007,
+          0.035692567746215716,
+          2.8671493701202686
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "lin",
+      "op": "finalLock",
+      "ok": true,
+      "message": "林序开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 19.224999999999902,
+        "remaining": 1780.775,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:19",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 10
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.7113297486690007,
+          0.035692567746215716,
+          2.8671493701202686
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "lin",
+      "op": "insertPhysicalKey",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 22.224999999999874,
+        "remaining": 1777.775,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:22",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 10
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.719882782099699,
+          0.02913053888035039,
+          2.885514775958113
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "lin",
+          "to": null,
+          "action": "insertPhysicalKey",
+          "target": [
+            -3.72,
+            0.0285,
+            2.885
+          ],
+          "duration": 0.4,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "周之之开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 22.824999999999868,
+        "remaining": 1777.1750000000002,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:22",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 11
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "zhou",
+      "op": "pressOwnPalm",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 25.82499999999984,
+        "remaining": 1774.1750000000002,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:25",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 11
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "zhou",
+          "to": null,
+          "action": "pressOwnPalm",
+          "target": [
+            -3.7975000000000003,
+            0.0146,
+            2.942
+          ],
+          "duration": 0.3,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "lin",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "林序开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 26.349999999999834,
+        "remaining": 1773.65,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:26",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 1,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 12
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "lin",
+      "op": "pressOwnPalm",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 29.349999999999806,
+        "remaining": 1770.65,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:29",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 1,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 12
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "lin",
+          "to": null,
+          "action": "pressOwnPalm",
+          "target": [
+            -3.7665,
+            0.0146,
+            2.942
+          ],
+          "duration": 0.3,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "cheng",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "程希开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 29.8749999999998,
+        "remaining": 1770.1250000000002,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:29",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 2,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 13
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "cheng",
+      "op": "pressOwnPalm",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 32.874999999999815,
+        "remaining": 1767.1250000000002,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:32",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 2,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 13
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "cheng",
+          "to": null,
+          "action": "pressOwnPalm",
+          "target": [
+            -3.7355,
+            0.0146,
+            2.942
+          ],
+          "duration": 0.3,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "ji",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "纪衡开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 33.399999999999835,
+        "remaining": 1766.6000000000001,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:33",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": 33.17499999999983,
+          "ji": null,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 3,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 14
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "ji",
+      "op": "pressOwnPalm",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 36.39999999999995,
+        "remaining": 1763.6000000000001,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:36",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": 33.17499999999983,
+          "ji": null,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 3,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 14
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "ji",
+          "to": null,
+          "action": "pressOwnPalm",
+          "target": [
+            -3.7045000000000003,
+            0.0146,
+            2.942
+          ],
+          "duration": 0.3,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "aye",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 36.92499999999997,
+        "remaining": 1763.075,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:36",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": 33.17499999999983,
+          "ji": 36.69999999999996,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 4,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 15
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "aye",
+      "op": "pressOwnPalm",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 39.92500000000008,
+        "remaining": 1760.0749999999998,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:39",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": null,
+          "zhou": 26.124999999999837,
+          "cheng": 33.17499999999983,
+          "ji": 36.69999999999996,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 4,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 15
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "aye",
+          "to": null,
+          "action": "pressOwnPalm",
+          "target": [
+            -3.6735,
+            0.0146,
+            2.942
+          ],
+          "duration": 0.3,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "chen",
+      "op": "finalPalm",
+      "ok": true,
+      "message": "陈默开始独立步行",
+      "rule": {
+        "phase": "running",
+        "elapsed": 40.4500000000001,
+        "remaining": 1759.55,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:40",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": 40.225000000000094,
+          "zhou": 26.124999999999837,
+          "cheng": 33.17499999999983,
+          "ji": 36.69999999999996,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 5,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 16
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": null
+      }
+    },
+    {
+      "id": "chen",
+      "op": "pressOwnPalm",
+      "ok": true,
+      "message": "实体接触确认，继续保持",
+      "rule": {
+        "phase": "running",
+        "elapsed": 43.450000000000216,
+        "remaining": 1756.5499999999997,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:43",
+        "chips": [
+          true,
+          true,
+          true
+        ],
+        "chipsIn": 3,
+        "keyReady": true,
+        "keyTakenBy": "lin",
+        "keyInserted": true,
+        "keyInsertedBy": "lin",
+        "palms": {
+          "aye": 40.225000000000094,
+          "zhou": 26.124999999999837,
+          "cheng": 33.17499999999983,
+          "ji": 36.69999999999996,
+          "chen": null,
+          "lin": 29.649999999999803
+        },
+        "palmCount": 5,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 16
+      },
+      "final": {
+        "keyHolder": "lin",
+        "keyWorld": [
+          -3.721,
+          0.0245,
+          2.885
+        ],
+        "dropped": null,
+        "operation": {
+          "id": "chen",
+          "to": null,
+          "action": "pressOwnPalm",
+          "target": [
+            -3.6425,
+            0.0146,
+            2.942
+          ],
+          "duration": 0.3,
+          "elapsed": 0,
+          "verified": true
+        }
+      }
+    }
+  ],
+  "final": {
+    "mode": "full",
+    "rule": {
+      "phase": "success",
+      "elapsed": 43.75000000000023,
+      "remaining": 1756.2499999999998,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "00:43",
+      "chips": [
+        true,
+        true,
+        true
+      ],
+      "chipsIn": 3,
+      "keyReady": true,
+      "keyTakenBy": "lin",
+      "keyInserted": true,
+      "keyInsertedBy": "lin",
+      "palms": {
+        "aye": 40.225000000000094,
+        "zhou": 26.124999999999837,
+        "cheng": 33.17499999999983,
+        "ji": 36.69999999999996,
+        "chen": 43.75000000000023,
+        "lin": 29.649999999999803
+      },
+      "palmCount": 6,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "required": 45
+      },
+      "successAt": 43.75000000000023,
+      "failReason": null,
+      "limit": 1800,
+      "events": 18
+    },
+    "players": {
+      "aye": {
+        "p": [
+          -3.6735,
+          2.95
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "zhou": {
+        "p": [
+          -3.7975000000000003,
+          2.95
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "cheng": {
+        "p": [
+          -3.7355,
+          2.95
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "ji": {
+        "p": [
+          -3.7045000000000003,
+          2.95
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "chen": {
+        "p": [
+          -3.6425,
+          2.95
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "lin": {
+        "p": [
+          -3.7665,
+          2.95
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      }
+    },
+    "flip": 0,
+    "liftTried": false,
+    "sightDone": false,
+    "skill": null,
+    "knowledge": null,
+    "cloth": {},
+    "reflect": false,
+    "reflection": null,
+    "pawPressed": false,
+    "cat": {
+      "p": [
+        1.2,
+        1.68
+      ],
+      "yaw": 0,
+      "moving": false
+    },
+    "spool": {
+      "p": [
+        -3.734,
+        2.8529999999999998
+      ],
+      "yaw": 0,
+      "spin": 0,
+      "motion": null,
+      "holder": null
+    },
+    "probeIn": false,
+    "probeDone": false,
+    "first": {
+      "state": "hidden",
+      "p": [
+        -3.94,
+        0.35
+      ],
+      "owner": null
+    },
+    "second": {
+      "state": "hidden",
+      "active": false,
+      "stage": "waiting",
+      "p": [
+        4.52,
+        1.3
+      ],
+      "owner": null,
+      "world": null,
+      "turns": 0,
+      "flip": 0,
+      "attached": false,
+      "held": {},
+      "drive": null,
+      "chipY": 0
+    },
+    "pod": {
+      "door": 0.065,
+      "green": false,
+      "openAt": null,
+      "occupants": {},
+      "exitPaths": {}
+    },
+    "rescueContact": null,
+    "lastHazard": null,
+    "pending": false,
+    "transfer": null,
+    "depositing": null,
+    "message": "六名本人掌印全部有效，主钟停，挑战成功",
+    "events": [
+      {
+        "t": 0,
+        "type": "reset",
+        "mode": "full"
+      },
+      {
+        "t": 0,
+        "type": "rejected",
+        "reason": "not-eligible",
+        "id": "zhou",
+        "action": "takePhysicalKey"
+      },
+      {
+        "t": 0.1,
+        "type": "rejected",
+        "reason": "三枚不同芯片都归槽后才弹出钥匙，且不可重复拾取",
+        "id": "zhou",
+        "action": "takePhysicalKey"
+      },
+      {
+        "t": 0.1,
+        "type": "rejected",
+        "reason": "先插入实体钥匙，提前按掌不补记",
+        "id": "zhou",
+        "action": "pressOwnPalm"
+      },
+      {
+        "t": 0.175,
+        "type": "rejected",
+        "reason": "三枚不同芯片都归槽后才弹出钥匙，且不可重复拾取",
+        "id": "zhou",
+        "action": "takePhysicalKey"
+      },
+      {
+        "t": 1.15,
+        "type": "walk",
+        "id": "chen",
+        "path": [
+          [
+            -3.718,
+            2.921
+          ],
+          [
+            -3.6425,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 4.15,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            -3.778,
+            2.859
+          ],
+          [
+            -3.713,
+            2.924
+          ],
+          [
+            -3.6735,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 7.15,
+        "type": "walk",
+        "id": "ji",
+        "path": [
+          [
+            -3.6745000000000005,
+            2.885
+          ],
+          [
+            -3.6745000000000005,
+            2.905
+          ],
+          [
+            -3.7045000000000003,
+            2.94
+          ],
+          [
+            -3.7045000000000003,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 10.15,
+        "type": "walk",
+        "id": "cheng",
+        "path": [
+          [
+            -3.7355,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 13.15,
+        "type": "walk",
+        "id": "zhou",
+        "path": [
+          [
+            -3.724,
+            2.846
+          ]
+        ]
+      },
+      {
+        "t": 16.43,
+        "type": "final-key-take",
+        "id": "zhou"
+      },
+      {
+        "t": 16.675,
+        "type": "walk",
+        "id": "lin",
+        "path": [
+          [
+            -3.711371446731952,
+            2.8764880245728723
+          ]
+        ]
+      },
+      {
+        "t": 19.05,
+        "type": "final-key-handoff",
+        "from": "zhou",
+        "to": "lin"
+      },
+      {
+        "t": 19.225,
+        "type": "rejected",
+        "reason": "钥匙未持有或锁芯已插入",
+        "id": "zhou",
+        "action": "insertPhysicalKey"
+      },
+      {
+        "t": 19.225,
+        "type": "walk",
+        "id": "lin",
+        "path": [
+          [
+            -3.72,
+            2.8979999999999997
+          ]
+        ]
+      },
+      {
+        "t": 22.625,
+        "type": "final-key-insert",
+        "id": "lin"
+      },
+      {
+        "t": 22.825,
+        "type": "walk",
+        "id": "zhou",
+        "path": [
+          [
+            -3.7975000000000003,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 26.125,
+        "type": "final-palm",
+        "id": "zhou"
+      },
+      {
+        "t": 26.35,
+        "type": "walk",
+        "id": "lin",
+        "path": [
+          [
+            -3.7665,
+            2.9429999999999996
+          ],
+          [
+            -3.7665,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 29.65,
+        "type": "final-palm",
+        "id": "lin"
+      },
+      {
+        "t": 29.875,
+        "type": "walk",
+        "id": "cheng",
+        "path": [
+          [
+            -3.7355,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 33.175,
+        "type": "final-palm",
+        "id": "cheng"
+      },
+      {
+        "t": 33.4,
+        "type": "walk",
+        "id": "ji",
+        "path": [
+          [
+            -3.7045000000000003,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 36.7,
+        "type": "final-palm",
+        "id": "ji"
+      },
+      {
+        "t": 36.925,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            -3.6735,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 40.225,
+        "type": "final-palm",
+        "id": "aye"
+      },
+      {
+        "t": 40.45,
+        "type": "walk",
+        "id": "chen",
+        "path": [
+          [
+            -3.6425,
+            2.95
+          ]
+        ]
+      },
+      {
+        "t": 43.75,
+        "type": "final-palm",
+        "id": "chen"
+      }
+    ],
+    "final": {
+      "keyHolder": "lin",
+      "keyWorld": [
+        -3.721,
+        0.0245,
+        2.885
+      ],
+      "dropped": null,
+      "operation": null
+    }
+  },
+  "keyTip": [
+    -3.72,
+    0.015000000000000001,
+    2.885
+  ]
+}

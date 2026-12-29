@@ -60,8 +60,40 @@
       mesh.material.roughnessMap=TX.roomRough;mesh.material.roughness=.95;
       mesh.material.envMapIntensity=.38;mesh.material.side=T.DoubleSide;
       mesh.scale.set(dim[0]/(m.max[0]-m.min[0]),dim[1]/(m.max[1]-m.min[1]),dim[2]/(m.max[2]-m.min[2]));
-      mesh.position.set(cx,y,cz);mesh.name='referencePart_'+key;add(mesh);return mesh;
+      mesh.position.set(cx,y,cz);mesh.name='referencePart_'+key;
+      // Remove disconnected scan islands (usually rug/ground fragments). Weld
+      // positional UV-seam duplicates only for topology detection, preserving UVs.
+      const g=mesh.geometry,a=g.attributes.position,idx=g.index.array,n=a.count,parents=new Int32Array(n),seen=new Map();
+      for(let i=0;i<n;i++)parents[i]=i;
+      const root=i=>{while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i];}return i;};
+      const join=(a,b)=>{parents[root(a)]=root(b);};
+      for(let i=0;i<n;i++){let k=Math.round(a.getX(i)*1e5)+'/'+Math.round(a.getY(i)*1e5)+'/'+Math.round(a.getZ(i)*1e5);if(seen.has(k))join(i,seen.get(k));else seen.set(k,i);}
+      for(let i=0;i<idx.length;i+=3){join(idx[i],idx[i+1]);join(idx[i],idx[i+2]);}
+      const counts=new Map();for(let i=0;i<idx.length;i+=3){let r=root(idx[i]);counts.set(r,(counts.get(r)||0)+1);}
+      let biggest=-1,nt=-1;for(const [r,c] of counts)if(c>nt){nt=c;biggest=r;}
+      const keep=[];let floorTrim=0;const obs=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_'));
+      for(let i=0;i<idx.length;i+=3){if(root(idx[i])!==biggest)continue;
+        if(key==='sofa'){
+          const pts=[idx[i],idx[i+1],idx[i+2]].map(j=>[a.getX(j)*mesh.scale.x+cx,a.getY(j)*mesh.scale.y+y,a.getZ(j)*mesh.scale.z+cz]);
+          const wx=(pts[0][0]+pts[1][0]+pts[2][0])/3,wz=(pts[0][2]+pts[1][2]+pts[2][2])/3,hi=Math.max(...pts.map(q=>q[1]));
+          // Only trim a shallow (35mm) scan skirt beyond the furniture base.
+          if(hi<.035&&obs.every(o=>Math.hypot(wx-o.x,wz-o.z)>o.r*.91)){floorTrim++;continue;}
+        }
+        keep.push(idx[i],idx[i+1],idx[i+2]);
+      }
+      g.setIndex(keep);g.computeVertexNormals();mesh.userData.scanAudit={input:idx.length/3,discardedComponents:counts.size-1,discardedDisconnected:idx.length/3-nt,trimmedFloor:floorTrim,kept:keep.length/3};
+      add(mesh);return mesh;
     }
+    // Utility meshes use actual volumes and millimetre/millimetre-scaled maps.
+    // Shape extrusion produces a rounded horizontal slab: no painted bevel or floating plane.
+    function roundSlab(w,d,h,r,m,x,y,z,ry=0,parent) {
+      const q=new T.Shape(),a=w*.5,b=d*.5;r=Math.min(r,a*.8,b*.8);
+      q.moveTo(-a+r,-b);q.lineTo(a-r,-b);q.quadraticCurveTo(a,-b,a,-b+r);q.lineTo(a,b-r);q.quadraticCurveTo(a,b,a-r,b);q.lineTo(-a+r,b);q.quadraticCurveTo(-a,b,-a,b-r);q.lineTo(-a,-b+r);q.quadraticCurveTo(-a,-b,-a+r,-b);q.closePath();
+      const g=new T.ExtrudeGeometry(q,{depth:h-.002,bevelEnabled:true,bevelThickness:.001,bevelSize:.001,bevelSegments:2,curveSegments:9});g.rotateX(-PI/2);g.translate(0,-h/2,0);
+      const mesh=new T.Mesh(g,m);mesh.position.set(x,y,z);mesh.rotation.y=ry;mesh.castShadow=true;mesh.receiveShadow=true;return add(mesh,parent);
+    }
+    function rod(a,b,r,m,parent,seg=12){const v=new T.Vector3(...b).sub(new T.Vector3(...a)),me=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),seg),m);
+      me.position.copy(new T.Vector3(...a).add(new T.Vector3(...b)).multiplyScalar(.5));me.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());me.castShadow=true;me.receiveShadow=true;return add(me,parent);}
     function canvasTex(w, h, draw, repeat) {
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const g = c.getContext('2d'); draw(g, w, h);
@@ -103,6 +135,7 @@
       me.position.set(x, y, z); me.scale.set(sx, sy, sz); if (ry) me.rotation.y = ry;
       me.castShadow = true; me.receiveShadow = true; return add(me, parent);
     }
+    function puffR(r,m,x,y,z,sx=1,sy=1,sz=1,ry=0,parent){return puff(x,y,z,r*sx,r*sy,r*sz,m,ry,parent);}
     function lathe(pts, m, x, y, z, seg, parent) {
       const me = new T.Mesh(new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), seg || 24), m);
       me.position.set(x, y, z); me.castShadow = true; me.receiveShadow = true; return add(me, parent);
@@ -153,16 +186,16 @@
       }
     }, [7, 1.3]);
 
-    const marbleTex = canvasTex(512, 512, (g, w, h) => {
-      g.fillStyle = '#d8ccb6'; g.fillRect(0, 0, w, h);
-      let s = 777; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-      for (let i = 0; i < 26; i++) {
-        g.strokeStyle = 'rgba(150,132,108,' + (0.1 + rnd() * 0.18) + ')'; g.lineWidth = 1 + rnd() * 3;
-        g.beginPath(); let x = rnd() * w, y = rnd() * h; g.moveTo(x, y);
-        for (let k = 0; k < 7; k++) { x += (rnd() - 0.5) * 150; y += 30 + rnd() * 60; g.lineTo(x, y); }
-        g.stroke();
-      }
-      for (let i = 0; i < 500; i++) { g.fillStyle = 'rgba(240,232,216,' + (0.05 + rnd() * 0.1) + ')'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 2 + rnd() * 10, 0, 7); g.fill(); }
+    // Natural mottled porous stone, continuous warped mineral bands at several
+    // physical frequencies. Periodic deterministic noise avoids obvious seams.
+    const marbleTex=canvasTex(512,512,(g,w,h)=>{
+      function rnd(x,y){return ((Math.imul(x,747796405)^Math.imul(y,2891336453))>>>0)%2048/2047;}
+      function noise(x,y,n){let ix=Math.floor(x*n),iy=Math.floor(y*n),u=x*n-ix,v=y*n-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);const at=(xx,yy)=>rnd((xx+n)%n,(yy+n)%n);return (at(ix,iy)*(1-u)+at(ix+1,iy)*u)*(1-v)+(at(ix,iy+1)*(1-u)+at(ix+1,iy+1)*u)*v;}
+      const img=g.createImageData(w,h),d=img.data;
+      for(let j=0;j<h;j++)for(let i=0;i<w;i++){let x=i/w,y=j/h,n=noise(x,y,5),n2=noise(x+.17,y+.11,11),fine=noise(x,y,140),cross=noise(x+.21,y,29);
+        let band=.50+.5*Math.sin((x*3+y*2+n*.55+n2*.16)*PI*2),vein=Math.pow(band,17),cloud=.48*n+.23*n2+.18*cross+.11*fine;
+        let lum=169+cloud*48+vein*15;let p=(j*w+i)*4;d[p]=lum+16;d[p+1]=lum+8;d[p+2]=lum-4;d[p+3]=255;
+      }g.putImageData(img,0,0);
     });
 
     const plaidTex = canvasTex(128, 128, (g, w, h) => {
@@ -209,70 +242,86 @@
     const parquet=new T.Mesh(fg,fm);parquet.name='floor12cmBoards';parquet.receiveShadow=true;add(parquet);
 
     // 装饰柜墙（-Z，混凝土）
-    box(16.3,2.75,.15,M(0x62615d,.97),0,1.375,-4.575);
+    box(16.3,2.75,.15,M(0x8a8175,.97),0,1.375,-4.575).name='rearConcreteBacking';
     const conc=S({map:TX.v6concreteColor,normalMap:TX.v6concreteNormal,roughnessMap:TX.v6concreteRough,roughness:.92,envMapIntensity:.34,color:0xacaba7});conc.normalScale.set(.22,.22);
-    for(let i=0;i<8;i++)for(let j=0;j<2;j++){const x=-7+i*2,y=.6875+j*1.375;let m=conc.clone();let v=.86+(i*17+j*11)%13*.011;m.color.setRGB(v,v,v);box(1.995,1.369,.013,m,x,y,-4.497);
+    for(let i=0;i<8;i++)for(let j=0;j<2;j++){const x=-7+i*2,y=.6875+j*1.375;let m=conc.clone();let v=.86+(i*17+j*11)%13*.011;m.color.setRGB(v,v,v);box(1.995,1.369,.013,m,x,y,-4.497).name='rearConcretePanel';
       for(let sx of [-1,1])for(let sy of [-1,1]){let hole=cyl(.009,.009,.002,M(0x4a4841,.95),x+sx*.68,y+sy*.43,-4.487,16);hole.rotation.x=PI/2;}
     }
-    // 入口墙（+Z，白灰泥）
-    box(16.3, 2.75, 0.15, S({ map: plasterTex, roughness: 0.96 }), 0, 1.375, 4.575);
-    // 入口墙木格栅段（-2.3..1.1）
-    plane(3.4, 2.75, TMb('slats', 4.4, 1.0, { roughness: 0.8 }, 0.012), -0.6, 1.375, 4.492, 0, PI, 0);
-    // 书桌墙（+X，混凝土 + 竹藤面）
-    box(0.15, 2.75, 9.3, TMb('concrete_wide', 3.9, 1.22, { roughness: 0.93 }, 0.02), 8.075, 1.375, 0);
-    plane(9.0, 2.70, TMb('rattan_clean', 6.2, 2.2, { roughness: 0.92, color:0xbab0a2 }, 0.002), 7.992, 1.37, 0, 0, -PI / 2, 0);
-    // 窗墙（-X）：带洞 ShapeGeometry，混凝土 UV 以米计（repeat 0.45 ≈ 2.2m 一块）
-    {
-      const shape = new T.Shape();
-      shape.moveTo(-4.65, 0); shape.lineTo(4.65, 0); shape.lineTo(4.65, 2.75); shape.lineTo(-4.65, 2.75); shape.closePath();
-      const hole = new T.Path();
-      hole.moveTo(-3.42, 0.12); hole.lineTo(1.42, 0.12); hole.lineTo(1.42, 2.40); hole.lineTo(-3.42, 2.40); hole.closePath();
-      shape.holes.push(hole);
-      const wallMesh = new T.Mesh(new T.ShapeGeometry(shape), S({ map: tclone('concrete_wide', 0.46, 0.46), bumpMap: tclone('concrete_wide', 0.46, 0.46), bumpScale: 0.02, roughness: 0.93, side: T.DoubleSide }));
-      wallMesh.rotation.y = -PI / 2; wallMesh.position.set(-8.0, 0, 0);
-      wallMesh.castShadow = true; wallMesh.receiveShadow = true; add(wallMesh);
+    // Reference room wall system: real joinery, inset woven panels, glazing reveals.
+    const archWood=S({map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,color:0xa67a56,roughness:.75,envMapIntensity:.33});archWood.normalScale.set(.25,.25);
+    const bronze=M(0x887156,.42,.67), seam=M(0x33261c,.86), plaster=S({map:plasterTex,roughness:.96});
+    box(16.3,2.75,.15,plaster,0,1.375,4.575).name='entryPlasterWall';
+    // Actual timber battens from the entry reference. Keep the original panel span so furniture anchors do not move.
+    const slatBack=box(3.4,2.75,.026,seam,-.6,1.375,4.478);slatBack.name='entrySlatBacking';
+    for(let i=0;i<48;i++){const m=archWood.clone();m.color.multiplyScalar(.88+(i*13%11)*.018);box(.058,2.724,.027,m,-2.265+i*.071,1.375,4.455).name='entryWoodSlat';}
+    box(0.15,2.75,9.3,conc,8.075,1.375,0).name='deskConcreteBacking';
+    const woven=S({map:tclone('rattan_clean',.62,1.12),normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,roughness:.89,color:0xd5ba96,envMapIntensity:.27});
+    woven.normalScale.set(.48,.48);
+    // The reference door occupies concrete jamb zone, not part of an endless wicker wallpaper.
+    const panelZ0=-4.45,panelZ1=2.88,nP=6,pWidth=(panelZ1-panelZ0)/nP;
+    for(let i=0;i<nP;i++){
+      const z=panelZ0+(i+.5)*pWidth, m=woven.clone();m.color.multiplyScalar(.91+(i*3%7)*.026);
+      plane(pWidth-.045,2.64,m,7.982,1.37,z,0,-PI/2,0).name='eastWovenInset';
+      box(.039,2.70,.029,archWood,7.951,1.37,panelZ0+i*pWidth).name='eastPanelStile';
     }
-    // 窗框 + 玻璃
-    const frameMat = M(0x2b2c2e, 0.45, 0.55);
-    box(0.09, 0.07, 4.90, frameMat, -8.005, 2.40, -1.0);
-    box(0.09, 0.07, 4.90, frameMat, -8.005, 0.135, -1.0);
-    box(0.09, 2.33, 0.07, frameMat, -8.005, 1.265, -3.42);
-    box(0.09, 2.33, 0.07, frameMat, -8.005, 1.265, 1.42);
-    for (const zz of [-2.22, -1.0, 0.22]) box(0.055, 2.30, 0.055, frameMat, -8.005, 1.265, zz);
-    const glassMat = S({ color: 0xd7eaea, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.12, depthWrite: false, side: T.DoubleSide, envMapIntensity: 1.2 });
-    box(0.008, 2.28, 4.80, glassMat, -8.03, 1.26, -1.0);
-    // 窗帘（波浪形亚麻）
+    box(.039,2.70,.029,archWood,7.951,1.37,panelZ1).name='eastPanelStile';
+    for(let y of [.027,2.715])box(.043,.04,panelZ1-panelZ0,archWood,7.952,y,(panelZ0+panelZ1)/2);
+    // Small plinths and skirting at level, against room bounds not navigable area.
+    box(16,.055,.04,archWood,0,.027,-4.47);box(16,.055,.04,archWood,0,.027,4.47);
+    box(.04,.055,7.31,archWood,7.97,.027,-.795);
+    // Floor-to-near-ceiling window, with actual masonry wall thickness, reveals and recessed glass.
+    const wz0=-3.94,wz1=2.30,wy0=.025,wy1=2.57,wzc=(wz0+wz1)/2,wzh=wy1-wy0;
+    const shellMat=conc.clone();shellMat.color.setHex(0xb9b0a0);
+    box(.15,2.75,wz0+4.5,shellMat,-8.075,1.375,(-4.5+wz0)/2).name='windowPillarNorth';
+    box(.15,2.75,4.5-wz1,shellMat,-8.075,1.375,(4.5+wz1)/2).name='windowPillarSouth';
+    box(.15,2.75-wy1,wz1-wz0,shellMat,-8.075,(2.75+wy1)/2,wzc).name='windowLintel';
+    box(.15,wy0,wz1-wz0,shellMat,-8.075,wy0/2,wzc).name='windowThresholdStone';
+    const frameMat = M(0x2a2927,0.48,0.52);
+    for(let yy of [wy0+.016,wy1-.028])box(.105,.035,wz1-wz0,frameMat,-8.024,yy,wzc);
+    for(let zz of [wz0+.018,wz1-.018])box(.105,wzh,.036,frameMat,-8.024,(wy0+wy1)/2,zz);
+    // Two large sliding leaves share one slim central mullion, instead of four small panes.
+    box(.06,wzh-.045,.039,frameMat,-8.024,(wy0+wy1)/2,wzc);
+    for(let xx of [-8.072,-8.006])box(.017,.007,wz1-wz0-.04,bronze,xx,wy0+.037,wzc);
+    const glassMat=new T.MeshPhysicalMaterial({color:0xe0eef0,roughness:.045,metalness:.03,transparent:true,opacity:.085,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.25});
+    for(let sign of [-1,1]){
+      const pane=box(.008,wzh-.08,(wz1-wz0)/2-.053,glassMat,-8.033+sign*.009,(wy0+wy1)/2,wzc+sign*(wz1-wz0)/4);pane.name='residentialWindowGlass';pane.castShadow=false;
+    }
+    // Softly varying full-height linen drapes: measured floor drape, rail and weighted hem.
     (function curtains() {
-      const cm = S({ color: 0xdfd2ba, roughness: 0.96, side: T.DoubleSide });
-      const mk = (zc, width, height) => {
-        const geo = new T.PlaneGeometry(width, height, 56, 1);
-        const p = geo.attributes.position;
-        for (let i = 0; i < p.count; i++) {
-          const x = p.getX(i);
-          p.setZ(i, Math.sin(x / width * PI * 2 * 7.5) * 0.05 + Math.sin(x / width * PI * 2 * 3.1 + 1.2) * 0.03);
-        }
-        geo.computeVertexNormals();
-        const me = new T.Mesh(geo, cm);
-        me.position.set(-7.62, height / 2 + 0.03, zc); me.rotation.y = PI / 2;
-        me.castShadow = true; me.receiveShadow = true; add(me);
-      };
-      mk(-4.03, 1.05, 2.62); mk(2.02, 1.05, 2.62);
-      cyl(0.014, 0.014, 6.9, M(0x2a2724, 0.5, 0.5), -7.62, 2.68, -1.0).rotation.x = PI / 2;
+      const drapeMat=S({map:TX.v6linenColor,normalMap:TX.v6linenNormal,roughnessMap:TX.v6linenRough,color:0xf0e0c9,roughness:.96,side:T.DoubleSide,envMapIntensity:.20});
+      drapeMat.normalScale.set(.28,.28);
+      const track=box(.038,.027,wz1-wz0+1.16,M(0xd4c3ad,.81),-7.76,2.646,wzc);track.name='curtainTrack';
+      function fold(x,u,v,phase){return Math.sin(u*PI*2*8+phase)*(.044+.025*(1-v))+.013*Math.sin(u*PI*2*19+v*2.1+phase);}
+      function mk(zc,width,phase){
+        const g=new T.PlaneGeometry(width,2.59,112,39),p=g.attributes.position;
+        for(let i=0;i<p.count;i++){let u=p.getX(i)/width+.5,v=(p.getY(i)/2.59+.5);p.setXYZ(i,p.getX(i)*(0.97+.085*(1-v))+.016*Math.sin(v*PI+u*6),p.getY(i)+.013*(1-v)*Math.cos(u*PI*15+phase),fold(0,u,v,phase));}
+        g.computeVertexNormals();const mesh=new T.Mesh(g,drapeMat);mesh.rotation.y=PI/2;mesh.position.set(-7.76,1.335,zc);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='linenCurtainVolume';add(mesh);
+        for(let i=0;i<11;i++)cyl(.005,.005,.019,bronze,-7.76,2.642,zc+(i/10-.5)*width*.96,9);
+      }
+      mk(wz0-.34,1.03,.4);mk(wz1+.34,1.04,1.8);
     })();
-
     /* ================= 天花板光格 ================= */
     {
-      const ceilTex=canvasTex(128,128,(g,w,h)=>{
-        const grad=g.createRadialGradient(w/2,h/2,8,w/2,h/2,w*.72);grad.addColorStop(0,'#fff7e6');grad.addColorStop(.78,'#f0e4ce');grad.addColorStop(1,'#c7b9a5');g.fillStyle=grad;g.fillRect(0,0,w,h);
-      },[8,4]);const ceilGlow=new T.MeshBasicMaterial({map:ceilTex,color:0xffffff,toneMapped:false});
-      const cg = plane(16, 9, ceilGlow, 0, 2.745, 0, PI / 2, 0, 0, ceiling); cg.receiveShadow = false;
-      const beam = M(0x231d18, 0.55, 0.35);
-      for (let i = 1; i < 8; i++) box(0.05, 0.05, 9, beam, -8 + i * 2, 2.72, 0, 0, ceiling);
-      for (let j = 1; j < 4; j++) box(16, 0.05, 0.05, beam, 0, 2.72, -4.5 + j * 2.25, 0, ceiling);
-      box(16, 0.06, 0.055, beam, 0, 2.72, -4.47, 0, ceiling);
-      box(16, 0.06, 0.055, beam, 0, 2.72, 4.47, 0, ceiling);
-      box(0.055, 0.06, 9, beam, -7.98, 2.72, 0, 0, ceiling);
-      box(0.055, 0.06, 9, beam, 7.98, 2.72, 0, 0, ceiling);
+      const ceilingWood=archWood.clone();ceilingWood.color.setHex(0xb6a18a);ceilingWood.roughness=.93;
+      // A solid perimeter soffit surrounds inset translucent ceiling panels, per the hero reference.
+      const xL=-6.68,xR=6.68,zN=-4.28,zS=4.28,cY=2.745;
+      box(1.32,.045,9,ceilingWood,-7.34,cY+.007,0,0,ceiling).name='ceilingSoffitWest';
+      box(1.32,.045,9,ceilingWood,7.34,cY+.007,0,0,ceiling).name='ceilingSoffitEast';
+      box(13.36,.045,.22,ceilingWood,0,cY+.007,-4.39,0,ceiling).name='ceilingSoffitNorth';
+      box(13.36,.045,.22,ceilingWood,0,cY+.007,4.39,0,ceiling).name='ceilingSoffitSouth';
+      const panelTex=canvasTex(128,128,(g,w,h)=>{
+        const grad=g.createRadialGradient(w/2,h/2,8,w/2,h/2,w*.80);grad.addColorStop(0,'#fff5e4');grad.addColorStop(.82,'#f3e5cf');grad.addColorStop(1,'#d7c4a9');g.fillStyle=grad;g.fillRect(0,0,w,h);
+        for(let i=1;i<w;i+=3){g.fillStyle='rgba(141,114,82,.06)';g.fillRect(i,0,1,h);}
+      });
+      const panelMat=new T.MeshBasicMaterial({map:panelTex,color:0xffffff,toneMapped:false});
+      const beam=M(0x251e18,.55,.35),nx=8,nz=4,dx=(xR-xL)/nx,dz=(zS-zN)/nz;
+      for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const cg=plane(dx-.043,dz-.043,panelMat,xL+(i+.5)*dx,cY,zN+(j+.5)*dz,PI/2,0,0,ceiling);cg.receiveShadow=false;cg.name='glazedCeilingPanel';}
+      for(let i=0;i<=nx;i++)box(.046,.052,zS-zN,beam,xL+i*dx,2.72,0,0,ceiling).castShadow=false;
+      for(let j=0;j<=nz;j++)box(xR-xL,.052,.046,beam,0,2.72,zN+j*dz,0,ceiling).castShadow=false;
+      // Thin concealed wall-wash recess under the soffit, not a free-floating light rod.
+      const trim=M(0x7d6b56,.84);
+      box(12.8,.025,.055,trim,0,2.695,-4.465,0,ceiling);
+      const led=box(12.75,.006,.017,new T.MeshBasicMaterial({color:0xffe0ad,toneMapped:false}),0,2.697,-4.426,0,ceiling);led.castShadow=false;
     }
     // 枝形吊灯（挂在天花板组里，俯视校核时一起隐藏）
     {
@@ -295,6 +344,22 @@
        photograph inside the navigable area; distant model still look-dev. */
     {
       const garden=new T.Group();garden.name='courtyardRebuilt';add(garden);
+      // A soft exterior daylight background beyond actual masonry and
+      // foliage. Distinct distant architectural volumes match the reference
+      // courtyard's urban context rather than the previous black void.
+      const skyTex=canvasTex(64,256,(g,w,h)=>{let k=g.createLinearGradient(0,0,0,h);k.addColorStop(0,'#dce6ea');k.addColorStop(.55,'#edf0e7');k.addColorStop(1,'#c9d4d3');g.fillStyle=k;g.fillRect(0,0,w,h);});
+      const sky=plane(28,12,new T.MeshBasicMaterial({map:skyTex,toneMapped:false,side:T.DoubleSide}),-23,6,0,0,PI/2,0,garden);sky.name='courtyardDaylightBackground';sky.castShadow=false;sky.receiveShadow=false;
+      const distantWall=M(0xc4cfce,.96),distantWindow=M(0x9baeb3,.83),distantSide=M(0xb9c6c6,.93),distantWindows=[];
+      for(let i=0;i<5;i++){let z=-5+i*2.5,x=-18.5-(i%2)*1.7,w=1.8+.28*(i%3),h=3.7+.53*(i%3);
+        const building=box(1.14,h,w,distantWall,x,h/2,z,0,garden);building.castShadow=false;
+        box(.028,h,w*.93,distantSide,x+.592,h/2,z,0,garden).castShadow=false;
+        for(let f=1;f<=Math.floor(h/.34)-1;f++)for(let k=0;k<4;k++){let a=z+(k-1.5)*w*.21;distantWindows.push([x+.611,f*.34,a,w*.129]);}
+      }
+      // Identical distant windows in one GPU instance batch, avoiding ~200
+      // added draw calls on the user's Windows renderer.
+      const facade=new T.InstancedMesh(new T.BoxGeometry(1,1,1),distantWindow,distantWindows.length),wObj=new T.Object3D();
+      distantWindows.forEach(([x,y,z,w],i)=>{wObj.position.set(x,y,z);wObj.scale.set(.018,.202,w);wObj.updateMatrix();facade.setMatrixAt(i,wObj.matrix);});
+      facade.instanceMatrix.needsUpdate=true;facade.name='courtyardDistantFacadeWindows';facade.castShadow=false;garden.add(facade);
       const paving=S({map:TX.oldPlank,normalMap:TX.oldNormal,roughnessMap:TX.oldRough,roughness:.94,color:0xc1bdb3});paving.normalScale.set(.12,.12);
       const concrete=TM('concrete_panel',1,1,{roughness:.94,color:0xe8e7e1});
       const soil=M(0x555341,.97),rock=M(0xb1a99b,.91);
@@ -331,36 +396,148 @@
     const realRug=new T.Mesh(ruggeo,carpetMat);realRug.rotation.x=-PI/2;realRug.position.set(-.6,.006,.40);realRug.receiveShadow=true;realRug.name='rug';add(realRug);
     
 
-    /* ================= 红沙发（弧形豆形模块，按母图 7 个圆近似） ================= */
+    /* ================= Curved upholstered sectional =================
+       Rebuild the old scanned, disconnected blanket/sofa into actual attached
+       upholstered modules, using the unchanged seven measured obstacle centres.
+       Seat upholstery broad and flat-crowned, not isolated round spheres.
+       Sofa foot/cavity contact remains at the same position. */
     {
-      const sofaMesh=photoPart('sofa',-3.50,-.03,[3.04,.75,3.72],-.014);
-      const g=sofaMesh.geometry,pp=g.attributes.position,ii=g.index.array,keep=[];for(let k=0;k<ii.length;k+=3){const xyz=[0,0,0];for(let j=0;j<3;j++){let i=ii[k+j];xyz[0]+=pp.getX(i)*sofaMesh.scale.x+sofaMesh.position.x;xyz[1]+=pp.getY(i)*sofaMesh.scale.y+sofaMesh.position.y;xyz[2]+=pp.getZ(i)*sofaMesh.scale.z+sofaMesh.position.z;}const x=xyz[0]/3,y=xyz[1]/3,z=xyz[2]/3;if(x> -4.08&&x< -3.59&&z>.22&&z<.49&&y<.083)continue;keep.push(ii[k],ii[k+1],ii[k+2]);}g.setIndex(keep);
-      const supports=L.OBSTACLES.filter(x=>x.id.startsWith('sofa_'));
-      for(const o of supports.filter(x=>!['sofa_1','sofa_2'].includes(x.id)))cyl(.033,.037,.04,M(0x3c2c22,.88),o.x,.021,o.z,14);
-
+      const supports=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_')),sofa=new T.Group();
+      sofa.name='referencePart_sofa';add(sofa);
+      // A physically coloured pile map: keep the CC0 weave's actual luminance
+      // and add deterministic low-frequency yarn variation, while suppressing
+      // hard plastic-like specular lobes from the initial scan.
+      const pileTex=canvasTex(512,512,(g,w,h)=>{g.drawImage(TX.v6hessianColor.image,0,0,w,h);
+        const im=g.getImageData(0,0,w,h),a=im.data;
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=(y*w+x)*4,v=(a[i]+a[i+1]+a[i+2])/3-130,macro=5*Math.sin(x*.042+y*.017)*Math.sin(y*.029)+3*Math.sin(x*.108-y*.042);
+          a[i]=Math.max(28,Math.min(163,103+v*.68+macro));a[i+1]=Math.max(14,Math.min(90,39+v*.38+macro*.55));a[i+2]=Math.max(18,Math.min(116,54+v*.43+macro*.68));}
+        g.putImageData(im,0,0);},[1,1]);
+      const redFabric=new T.MeshPhysicalMaterial({color:0xffffff,map:pileTex,normalMap:TX.v6hessianNormal,bumpMap:TX.v6hessianColor,bumpScale:.0011,roughness:1,metalness:0,specularIntensity:.16,sheen:.28,sheenColor:0x976071,sheenRoughness:1,envMapIntensity:.18});
+      redFabric.normalScale.set(.83,.83);
+      const baseFabric=redFabric.clone();baseFabric.color.setHex(0xd7cbd0);
+      const backFabric=redFabric.clone();backFabric.color.setHex(0xeee7e9);
+      const piping=M(0x633041,.96);
+      const centers=supports.map(o=>new T.Vector3(o.x,0,o.z));
+      const direction=i=>centers[Math.min(i+1,centers.length-1)].clone().sub(centers[Math.max(i-1,0)]).normalize();
+      const curve=new T.CatmullRomCurve3(centers,false,'centripetal');
+      const signed=(x,p)=>Math.sign(x)*Math.pow(Math.abs(x),p);
+      // Swept support body follows the mother-plan horseshoe rather than
+      // stacking seven floating sphere lobes. Rounded section and tapered ends.
+      function sweep(body,isBack){
+        const seg=110,ring=40,pos=[],idx=[],uv=[],mat=body;
+        for(let j=0;j<=seg;j++){
+          let t=j/seg,p=curve.getPoint(t),dir=curve.getTangent(t).normalize(),n=new T.Vector3(dir.z,0,-dir.x);
+          const ar=t*(supports.length-1),i=Math.min(supports.length-2,Math.floor(ar)),r=supports[i].r+(supports[i+1].r-supports[i].r)*(ar-i);
+          // Extend close to the rounded endpoint without exceeding footprint.
+          let angleEnd= Math.min(1,j/8,(seg-j)/8),cap=Math.sqrt((isBack?.14:.33)+(isBack?.86:.67)*angleEnd),offset=isBack?r*.58:0;
+          if(j<8)p.addScaledVector(dir,(isBack?-.17:-.29)*(1-j/8));
+          if(j>seg-8)p.addScaledVector(dir,(isBack?.15:.23)*(1-(seg-j)/8));
+          for(let k=0;k<=ring;k++){let a=k*2*PI/ring,co=signed(Math.cos(a),.55),si=signed(Math.sin(a),.66),ww=(isBack?.165:r*.875)*cap,hy=(isBack?.18:.112)*cap;
+            // The physical flap at x≈-3.864 is reached from the sofa's
+            // inside edge. Widen only the underframe's inner apron smoothly
+            // above that cavity; never touch the 8mm throat or floor route.
+            const cavityApron=(!isBack&&co<0)?.156*Math.exp(-Math.pow((p.z-.35)/.24,2)-Math.pow((p.x+4.45)/.35,2)):0;
+            let y=(isBack?.558:.170)+hy*si+.0026*Math.sin(j*.45+k*1.3),off=offset+(ww+cavityApron)*co,p0=p.clone().addScaledVector(n,off);
+            pos.push(p0.x,y,p0.z);uv.push(t*(isBack?15:17),k/ring*(isBack?3:4));
+            if(j<seg&&k<ring){let v=j*(ring+1)+k;idx.push(v,v+ring+1,v+1,v+1,v+ring+1,v+ring+2);}
+          }
+        }
+        // The ends are actual closed surfaces.
+        for(const j of [0,seg]){let a=j*(ring+1),center=pos.length/3,xx=0,yy=0,zz=0;for(let k=0;k<ring;k++){xx+=pos[(a+k)*3];yy+=pos[(a+k)*3+1];zz+=pos[(a+k)*3+2];}
+          pos.push(xx/ring,yy/ring,zz/ring);uv.push(j?17:0,.5);
+          for(let k=0;k<ring;k++){if(j)idx.push(center,a+k,a+k+1);else idx.push(center,a+k+1,a+k);}
+        }
+        const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
+        // Verify normals orientation: sweep frame can reverse on path. Soft
+        // furniture must always remain visible from outside and cavity angles.
+        mat.side=T.DoubleSide;const mesh=new T.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=isBack?'sofaUpholsteryBack':'sofaUpholsteryBase';sofa.add(mesh);
+      }
+      sweep(baseFabric,false);sweep(backFabric,true);
+      // A broad pillow-shaped superellipsoid with subtle compressed edge forms.
+      function softShape(w,h,d,mat,x,y,z,yaw,roll=0,exp=.51,name='sofaUpholsterySeat'){
+        const g=new T.SphereGeometry(1,52,34),a=g.attributes.position,uv=g.attributes.uv;
+        for(let j=0;j<a.count;j++){
+          let px=a.getX(j),py=a.getY(j),pz=a.getZ(j),sx=signed(px,exp),sy=signed(py,.68),sz=signed(pz,exp);
+          let crease=(.0021*Math.sin(px*21+pz*17)+.0013*Math.sin(px*40-py*12))*Math.pow(Math.max(0,1-Math.abs(py)),2);
+          a.setXYZ(j,sx*w/2,sy*h/2+crease,sz*d/2);uv.setXY(j,uv.getX(j)*3,uv.getY(j)*2);
+        }g.computeVertexNormals();const m=new T.Mesh(g,mat);m.position.set(x,y,z);m.rotation.y=yaw;m.rotation.z=roll;m.castShadow=true;m.receiveShadow=true;m.name=name;sofa.add(m);return m;
+      }
+      for(let i=0;i<supports.length;i++){
+        const o=supports[i],dir=direction(i),yaw=Math.atan2(dir.x,dir.z),dp=i?centers[i].distanceTo(centers[i-1]):.55,dn=i<supports.length-1?centers[i].distanceTo(centers[i+1]):.50;
+        const len=Math.min(1.02,(dp+dn)*.55+.11),w=o.r*1.71;
+        softShape(w,.281,len,redFabric,o.x,.344,o.z,yaw,0,.51);
+        // Narrow sewn piping at the seat edge (a closed seam, not a gap).
+        const pts=[];for(let k=0;k<40;k++){let a=k*PI*2/40;pts.push(new T.Vector3(signed(Math.cos(a),.57)*w*.497,.347,signed(Math.sin(a),.57)*len*.496));}
+        const seamG=new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),68,.0028,6,true),seamM=new T.Mesh(seamG,piping);seamM.position.set(o.x,0,o.z);seamM.rotation.y=yaw;seamM.castShadow=true;sofa.add(seamM);
+      }
+      {const o=supports[0],dir=direction(0),n=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,dir.z);
+        softShape(.31,.335,.51,backFabric,o.x+n.x*.27,.49,o.z+n.z*.27,yaw,0,.55,'sofaUpholsteryEndArm');
+      }
+      // The strange scanned throw is deliberately omitted; two actual sewn
+      // neutral pillows rest against the back on the rear, reference-coloured.
+      const pillowMat=new T.MeshPhysicalMaterial({color:0xe0c6a2,map:TX.v6linenColor,normalMap:TX.v6linenNormal,roughness:.97,sheen:.55,sheenColor:0xe4b48c,envMapIntensity:.27});
+      const accent=pillowMat.clone();accent.color.setHex(0xc8b08e);pillowMat.normalScale.set(.32,.32);accent.normalScale.set(.32,.32);
+      for(const [i,m,off] of [[3,pillowMat,.11],[4,accent,-.03]]){
+        let o=supports[i],dir=direction(i),n=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,dir.z)+PI/2;
+        softShape(.35,.35,.13,m,o.x+n.x*.19+dir.x*off,.55,o.z+n.z*.19+dir.z*off,yaw,i===3?.13:-.08,.48,'sofaUpholsteryLoosePillow');
+      }
+      for(const o of supports){cyl(.031,.034,.052,M(0x453327,.88),o.x,.032,o.z,24).name='sofaLoadFoot';
+        cyl(.033,.033,.006,M(0x383431,.91),o.x,.009,o.z,24);}
+      // The lower backing deliberately avoids the active millimetre-level
+      // cavity, and the stage's wood rails remain visible/attached under it.
+      for(const o of supports.filter(o=>!['sofa_3','sofa_4'].includes(o.id)))box(o.r*.84,.019,o.r*.56,M(0x2e2722,.94),o.x,.055,o.z).name='sofaLowerBacking';
     }
 
     /* ================= 茶几区 ================= */
     {
       const ot = ob('orange_table');
-      photoPart('orange',ot.x,ot.z,[.99,.57,1.02],.006);
+      // Reference low orange lacquer table: uninterrupted round top and
+      // load-bearing cylindrical pedestal. No jagged AI-generated top.
+      const orangeTable=new T.Group();orangeTable.name='orangeTableStructure';add(orangeTable);
+      const orangeLacquer=new T.MeshPhysicalMaterial({color:0xc75126,roughness:.54,metalness:.04,clearcoat:.22,clearcoatRoughness:.33,envMapIntensity:.44});
+      lathe([[0,0],[.212,0],[.227,.012],[.223,.026],[.202,.27],[.213,.426],[0,.426]],orangeLacquer,ot.x,.006,ot.z,64,orangeTable);
+      lathe([[0,0],[.446,0],[.485,.008],[.496,.019],[.491,.043],[.478,.049],[0,.049]],orangeLacquer,ot.x,.432,ot.z,96,orangeTable);
+      // Table-top paper coaster and a single resting drinking glass; keep
+      // the original small skill target in stage-view entirely separate.
+      const clearDrink=new T.MeshPhysicalMaterial({color:0xd5e7e2,roughness:.06,transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide});
+      cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.483,ot.z+.11,40);
+      lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.486,ot.z+.11,48,orangeTable);
 
       // 玻璃圆茶几
       const gt = ob('glass_table');
       const glassTop = S({ color: 0xcfe4e4, roughness: 0.03, transparent: true, opacity: 0.22, side: T.DoubleSide, depthWrite: false, envMapIntensity: 1.6 });
-      cyl(gt.r, gt.r, 0.012, glassTop, gt.x, 0.46, gt.z, 44);
-      torus(gt.r, 0.007, M(0x9fb2b2, 0.25, 0.6), gt.x, 0.46, gt.z, PI / 2, 0, 0);
-      for (let i = 0; i < 3; i++) { const a = i * PI * 2 / 3 + 0.3; cyl(0.011, 0.011, 0.45, M(0x8b8b86, 0.35, 0.55), gt.x + Math.cos(a) * gt.r * 0.66, 0.225, gt.z + Math.sin(a) * gt.r * 0.66, 8); cyl(0.02, 0.02, 0.012, M(0x8b8b86, 0.35, 0.55), gt.x + Math.cos(a) * gt.r * 0.66, 0.008, gt.z + Math.sin(a) * gt.r * 0.66, 10); }
+      // Mother-image glass top on broad brushed metal cylinder.
+      const gtBase=M(0x7b6c54,.44,.78),gtDark=M(0x3e392e,.58,.56);
+      cyl(.229,.229,.434,gtBase,gt.x,.223,gt.z,64).name='glassTableBrushedPedestal';
+      cyl(.235,.235,.012,gtDark,gt.x,.012,gt.z,64);cyl(.238,.225,.014,gtBase,gt.x,.447,gt.z,64);
+      cyl(gt.r-.006,gt.r-.006,.012,glassTop,gt.x,.46,gt.z,64).name='glassTableRoundGlass';
+      torus(gt.r-.004,.004,M(0xbccfcb,.18,.35),gt.x,.46,gt.z,PI/2,0,0);
       // 桌上的干花 + 白碗
       cyl(0.055, 0.045, 0.15, S({ color: 0xd8d0bc, roughness: 0.4, transparent: true, opacity: 0.55, depthWrite: false }), gt.x - 0.02, 0.545, gt.z - 0.02, 16);
-      for (let i = 0; i < 16; i++) { const a = i * 2.4, rr = 0.05 + (i % 4) * 0.03; sph(0.032, M(i % 3 ? 0xf2ead8 : 0xd9c19a, 0.95), gt.x - 0.02 + Math.cos(a) * rr, 0.66 + (i % 5) * 0.022, gt.z - 0.02 + Math.sin(a) * rr, 1, 0.85, 1); }
+      const stalk=M(0x687050,.93),petal=M(0xf1e9d8,.94),petalCenter=M(0xc7ab79,.95);
+      for(let i=0;i<23;i++){const a=i*2.399,rr=.034+(i%7)*.017,x=gt.x-.02+Math.cos(a)*rr,z=gt.z-.02+Math.sin(a)*rr,y=.635+(i%8)*.018;
+        rod([gt.x-.02,.556,gt.z-.02],[x,y,z],.0018,stalk);
+        for(let j=0;j<4;j++){let b=j*PI/2+a;puffR(.016,petal,x+Math.cos(b)*.012,y+.008,z+Math.sin(b)*.012,.82,.5,1.1,b);}
+        sph(.007,petalCenter,x,y+.015,z);
+      }
       lathe([[0.001, 0], [0.09, 0], [0.125, 0.045], [0.13, 0.05], [0.001, 0.05]], M(0xf0e7d4, 0.75), gt.x + 0.02, 0.47, gt.z + 0.14, 26);
       for (let i = 0; i < 3; i++) sph(0.03, M(0xe8832a, 0.6), gt.x + 0.02 + (i - 1) * 0.04, 0.535, gt.z + 0.14 + (i % 2) * 0.03);
 
       const st=ob('side_table'),fb=ob('fruit_bowl'),pk=ob('pink_chair');
-      photoPart('side',st.x,st.z,[.47,.44,.47],.006);
-      lathe([[.001,0],[.10,0],[.20,.055],[.203,.065],[.187,.07],[.001,.025]],M(0x29252a,.51,.12),fb.x,.006,fb.z,48);
-      for(let i=0;i<9;i++){let a=i*2.399,r=.035+.09*(i%3)/2;sph(.039,M([0xe78a28,0xf29a39,0xe6a448][i%3],.62),fb.x+Math.cos(a)*r,.082+(i%2)*.02,fb.z+Math.sin(a)*r,1,.93,1);}
+      const sideTable=new T.Group();sideTable.name='sideTableStructure';add(sideTable);
+      const sideM=M(0x2d2d2a,.47,.36);
+      lathe([[0,0],[.216,0],[.229,.008],[.224,.020],[.217,.398],[.231,.409],[.235,.423],[.233,.431],[.001,.431]],sideM,st.x,.006,st.z,72,sideTable);
+      torus(.229,.0038,M(0x666259,.49,.41),st.x,.437,st.z,PI/2,0,0,sideTable);
+      const fruitBase=M(0x252424,.55,.26),fruitTray=M(0x34302e,.44,.29);
+      cyl(.102,.105,.164,fruitBase,fb.x,.09,fb.z,44).name='fruitTrayPedestal';
+      cyl(.116,.116,.012,fruitBase,fb.x,.012,fb.z,48);
+      lathe([[.001,0],[.117,0],[.197,.019],[.203,.028],[.197,.036],[.178,.037],[.001,.018]],fruitTray,fb.x,.17,fb.z,64);
+      const orangeMat=[M(0xea8426,.73),M(0xe99a39,.71),M(0xd96b20,.76)];
+      // First ring is supported by the dish, the upper fruits rest between
+      // neighbours at the contact height (no levitating scattered spheres).
+      const fruitCenters=[];for(let i=0;i<7;i++){let a=i*PI/3,r=i===6?0:.083;fruitCenters.push([fb.x+Math.cos(a)*r,.224,fb.z+Math.sin(a)*r]);}
+      for(let i=0;i<3;i++){let a=(i*2+.5)*PI/3;fruitCenters.push([fb.x+Math.cos(a)*.044,.285,fb.z+Math.sin(a)*.044]);}
+      fruitCenters.forEach(([x,y,z],i)=>{sph(.038,orangeMat[i%3],x,y,z,1,.93,1);sph(.004,M(0x767b35,.94),x,y+.034,z,.8,.5,.8);});
 
       const b1=ob('chair_black_1'),b2=ob('chair_black_2');
       photoPart('black1',b1.x,b1.z,[.86,.81,.87],.006);
@@ -372,61 +549,172 @@
     {
       const d = ob('desk');
       const cx = (d.x0 + d.x1) / 2, cz = (d.z0 + d.z1) / 2, dw = d.x1 - d.x0, dd = d.z1 - d.z0;
-      const marbleR = marbleTex.clone(); marbleR.wrapS = marbleR.wrapT = T.RepeatWrapping; marbleR.repeat.set(2, 3); marbleR.needsUpdate = true;
-      const stoneMat = S({ map: marbleR, color: 0xcbbda4, roughness: 0.58, envMapIntensity: 0.4 });
-      const woodTop=S({map:TX.floorColor,normalMap:TX.oakNormal,roughnessMap:TX.oakRough,roughness:.64,color:0xd5bb99});woodTop.normalScale.set(.26,.26);
-      // Real continuous rounded slab, no AI reconstructed underside/holes.
-      const shape=new T.Shape(),w=dw/2,h=dd/2,r=.145;
-      shape.moveTo(-w+r,-h);shape.lineTo(w-r,-h);shape.quadraticCurveTo(w,-h,w,-h+r);shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);shape.lineTo(-w+r,h);shape.quadraticCurveTo(-w,h,-w,h-r);shape.lineTo(-w,-h+r);shape.quadraticCurveTo(-w,-h,-w+r,-h);
-      const slab=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.044,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:3,curveSegments:18}),woodTop);
-      slab.rotation.x=-PI/2;slab.position.set(cx,.729,cz);slab.castShadow=true;slab.receiveShadow=true;add(slab);
-      for(let s of [-1,1])lathe([[0,0],[.247,0],[.27,.014],[.254,.05],[.218,.32],[.173,.70],[.175,.735],[0,.735]],stoneMat,cx,0,cz+s*.79,64);
-      const M4=(window.EP01_MODELS||{}).deskDetails;
-      if(M4&&TX.m4){const m=buildModelMesh(M4,TX.m4,.72),sc=.78/(.325-.002);m.scale.setScalar(sc);m.rotation.y=PI/2;m.position.set(cx-(M4.min[2]+M4.max[2])*sc/2,-.002*sc,cz+(M4.min[0]+M4.max[0])*sc/2);m.name='referenceDesktopDetails';add(m);}
-      // support the small objects with real lamp shade and book leaf volumes
-      const lampMat=S({color:0xe3c59b,roughness:.92,emissive:0xe3b67f,emissiveIntensity:.14});
-      cyl(.095,.10,.025,M(0x4b3827,.65),cx+.12,.793,cz-.38,32);
-      cyl(.027,.035,.16,M(0x4d3522,.6),cx+.12,.88,cz-.38,24);
-      const shade=lathe([[.03,.145],[.15,.075],[.17,.01],[.167,0]],lampMat,cx+.12,.91,cz-.38,48);
-      // 两把藤编木椅（东侧）
-      for (const id of ['desk_chair_1', 'desk_chair_2']) {
-        const c = ob(id);
-        const wood = M(0x8a5a30, 0.72);
-        box(0.44, 0.045, 0.43, wood, c.x, 0.45, c.z);
-        const back = box(0.045, 0.44, 0.42, wood, c.x + 0.21, 0.70, c.z); back.rotation.z = -0.12;
-        box(0.01, 0.32, 0.32, TM('rattan_clean', 0.5, 0.5, { roughness: 0.9 }), c.x + 0.20, 0.70, c.z).rotation.z = -0.12;
-        for (let i = 0; i < 4; i++) cyl(0.016, 0.016, 0.44, M(0x6a4526, 0.75), c.x + (i < 2 ? 0.18 : -0.18), 0.22, c.z + (i % 2 ? 0.18 : -0.18), 6);
-        box(0.03, 0.03, 0.36, wood, c.x + (c.x > 6.4 ? 0.2 : -0.2), 0.62, c.z);
+      const marbleR=marbleTex.clone();marbleR.wrapS=marbleR.wrapT=T.RepeatWrapping;marbleR.repeat.set(1.3,1.45);marbleR.needsUpdate=true;
+      const stoneMat=S({map:marbleR,bumpMap:marbleR,bumpScale:.0016,color:0xd7cab5,roughness:.73,envMapIntensity:.28});
+      const slabMat=stoneMat.clone();slabMat.map=marbleR.clone();slabMat.map.repeat.set(.74,.65);slabMat.map.needsUpdate=true;
+      // Continuous rounded pale-stone top, paired load-bearing tapered pedestals.
+      const writingDeskStructure=new T.Group();writingDeskStructure.name='writingDeskStructure';add(writingDeskStructure);
+      const slab=roundSlab(dw,dd,.058,.143,slabMat,cx,.751,cz,0,writingDeskStructure);slab.name='deskStoneSlab';
+      for(let b of [-1,1]){
+        const foot=lathe([[0,0],[.244,0],[.265,.009],[.266,.025],[.243,.12],[.201,.35],[.174,.67],[.177,.728],[0,.728]],stoneMat,cx,0,cz+b*.78,72,writingDeskStructure);foot.name='deskStonePedestal';
       }
-      // 东墙挂钟
-      const cl = new T.Mesh(new T.PlaneGeometry(0.46, 0.46), S({ map: clockTex, transparent: true, roughness: 0.6 }));
-      cl.position.set(7.965, 1.98, -1.55); cl.rotation.y = -PI / 2; add(cl);
-      // 东墙南端木门（门扇贴概念图裁切）
-      const doorM = TM('door', 1, 1, { roughness: 0.6 });
-      const dm = new T.Mesh(new T.PlaneGeometry(1.02, 2.05), doorM); dm.position.set(7.972, 1.025, 3.6); dm.rotation.y = -PI / 2; add(dm);
-      box(0.06, 2.12, 0.07, M(0x3a2414, 0.6), 7.95, 1.06, 3.06); box(0.06, 2.12, 0.07, M(0x3a2414, 0.6), 7.95, 1.06, 4.14);
-      box(0.06, 0.07, 1.15, M(0x3a2414, 0.6), 7.95, 2.10, 3.6);
-      // 竹竿
-      cyl(0.036, 0.048, 2.6, M(0xb98f52, 0.75), 7.55, 1.3, -3.86, 12);
+      // Retire the damaged monolithic AI reconstruction: use separately
+      // grounded, coherent books, papers, lamp and glued wooden model house.
+      const Y=.779,coverColors=[0x824033,0xc3b47f,0x59604f,0x9f856c,0x7b6549],paper=S({color:0xe9dfc7,roughness:.96}),edge=M(0xcfc3a6,.94);
+      const printed=canvasTex(256,256,(g,w,h)=>{
+        g.fillStyle='#ece2cb';g.fillRect(0,0,w,h);g.fillStyle='#847665';
+        for(let col=0;col<2;col++)for(let row=0;row<19;row++){let a=22+col*120,b=22+row*10;g.fillRect(a,b,56+((row*17+col*11)%33),1.6);}
+        g.fillStyle='#a48d6e';g.fillRect(132,124,100,74);
+        g.fillStyle='#e4dcc8';g.fillRect(135,127,94,68);
+        g.strokeStyle='#82705b';g.lineWidth=2;
+        for(let i=0;i<4;i++){g.strokeRect(146+i*6,151-i*5,40-i*4,34+i*4);}g.beginPath();g.moveTo(138,155);g.lineTo(187,130);g.lineTo(219,155);g.stroke();
+      });
+      const paperPrint=S({map:printed,roughness:.98,color:0xfff9ec,side:T.DoubleSide});
+      function book(x,z,y,w,d,h,col,ry){
+        const gr=new T.Group();gr.position.set(x,y,z);gr.rotation.y=ry;gr.name='desktopBoundBook';add(gr);
+        roundSlab(w,d,.003,.009,M(col,.83),0,.0015,0,0,gr);
+        box(w-.009,h-.006,d-.008,edge,0,h/2,0,0,gr);
+        roundSlab(w,d,.003,.009,M(col,.83),0,h-.0015,0,0,gr);
+        box(.008,h-.003,d-.006,M(col,.77),-w/2+.004,h/2,0,0,gr);
+        for(let i=1;i<Math.min(8,Math.floor(h/.002));i++)box(w-.012,.0008,.0012,M(0xc6b69d,.97),0,i*h/8,d/2-.004,0,gr);
+      }
+      function openBook(x,z,ry){
+        const gr=new T.Group();gr.position.set(x,Y,z);gr.rotation.y=ry;gr.name='desktopOpenBook';add(gr);
+        roundSlab(.32,.234,.004,.012,M(0x876b51,.88),0,.002,0,0,gr);
+        for(let side of [-1,1]){
+          box(.148,.009,.217,edge,side*.081,.007,0,0,gr);
+          const g=new T.PlaneGeometry(.151,.224,24,6);g.rotateX(-PI/2);const a=g.attributes.position;
+          for(let i=0;i<a.count;i++){let u=(a.getX(i)+.0755)/.151; if(side<0)u=1-u;
+             a.setY(i,.012+.012*Math.sin((1-u)*PI*.87)+.002*Math.sin(u*PI*2));}
+          g.computeVertexNormals();const me=new T.Mesh(g,paperPrint);me.position.x=side*.078;me.castShadow=true;me.receiveShadow=true;gr.add(me);
+          for(let k=1;k<4;k++)box(.144,.0012,.0008,M(0xc6b59c,.96),side*.078,.005+k*.002,.110,0,gr);
+        }
+        rod([0,.013,-.113],[0,.013,.113],.0016,M(0xb5a287,.91),gr,10);
+      }
+      openBook(cx-.34,cz-1.04,.13);openBook(cx-.19,cz+.97,-.16);
+      for(let k=0;k<5;k++)book(cx+.17+k*.006,cz-.58,Y+k*.023,.19+(k%2)*.026,.27,.022,coverColors[k],(k-2)*.033);
+      book(cx+.27,cz-1.13,Y,.18,.26,.016,0xb69f72,-.2);
+      for(let i=0;i<4;i++){
+        const g=new T.PlaneGeometry(.23,.29,10,8);g.rotateX(-PI/2);const a=g.attributes.position;for(let j=0;j<a.count;j++)a.setY(j,.002*Math.pow((a.getX(j)+.115)/.23,4));g.computeVertexNormals();
+        const me=new T.Mesh(g,paperPrint);me.position.set(cx-.35+i*.12,Y+.001+i*.0007,cz-.36+i*.065);me.rotation.y=(i-1)*.15;me.receiveShadow=true;me.castShadow=true;add(me);
+      }
+      // Real pencils with graphite cones and removable crayons.
+      for(let i=0;i<3;i++){const x=cx-.34+i*.033,z=cz-.75+i*.04,ry=.17+i*.13,A=[x,Y+.005,z-.06],B=[x+.12*Math.sin(ry),Y+.005,z+.06];
+       rod(A,B,.004,M([0xa34129,0xcb8c3c,0x4d534b][i],.83));rod(B,[B[0]+.012*Math.sin(ry),B[1],B[2]+.012],.0022,M(0x6a4f35,.95));
+      }
+      // Two small jade porcelain tea bowls, glazed inside and placed on the slab.
+      const ceramic=new T.MeshPhysicalMaterial({color:0x8dafa3,roughness:.20,clearcoat:.72,clearcoatRoughness:.18,envMapIntensity:.83});
+      for(let k=0;k<2;k++)lathe([[.002,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[.001,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
+      // Ribbed ceramic lamp base, shade frame and warm translucent lantern shade.
+      const lx=cx+.11,lz=cz-.16,lampH=.188,redCeramic=M(0x754037,.54,.08);
+      cyl(.068,.079,.023,redCeramic,lx,Y+.012,lz,56);cyl(.062,.062,lampH,redCeramic,lx,Y+.106,lz,56);
+      for(let i=0;i<20;i++){let a=i*PI/10;rod([lx+.061*Math.cos(a),Y+.025,lz+.061*Math.sin(a)],[lx+.061*Math.cos(a),Y+.198,lz+.061*Math.sin(a)],.0031,redCeramic);}
+      cyl(.034,.035,.028,bronze,lx,Y+.211,lz,32);
+      const shadeMat=S({map:TX.v6linenColor,color:0xffebce,normalMap:TX.v6linenNormal,roughness:.96,side:T.DoubleSide,emissive:0xe7b47b,emissiveIntensity:.21,envMapIntensity:.26});shadeMat.normalScale.set(.14,.14);
+      const profile=[[.036,.165],[.09,.154],[.133,.125],[.151,.089],[.158,.042],[.148,.007],[.13,0]];
+      lathe(profile,shadeMat,lx,Y+.218,lz,72).name='deskLanternShade';
+      const thread=M(0xc1a78b,.94);
+      for(let i=0;i<12;i++){const a=i*PI/6,pts=profile.map(([r,y])=>new T.Vector3(lx+(r+.001)*Math.cos(a),Y+.218+y,lz+(r+.001)*Math.sin(a))),tube=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.0015,6,false),thread);tube.castShadow=true;add(tube);}
+      torus(.13,.0025,thread,lx,Y+.219,lz,PI/2,0,0);
+      // Coherent timber architectural model (base, columns, beams, joists and rafters).
+      const hx=cx+.30,hz=cz+.60,house=new T.Group();house.position.set(hx,Y,hz);house.rotation.y=-.11;house.name='deskArchitecturalTimberModel';add(house);
+      const miniWood=M(0xc29764,.87),miniShadow=M(0xa17648,.9),miniLath=M(0xcbb18a,.90);
+      box(.43,.017,.48,miniWood,0,.0085,0,0,house);
+      for(let x of [-.17,.17])for(let z of [-.19,0,.19])box(.018,.205,.018,miniWood,x,.118,z,0,house);
+      for(let x of [-.17,.17]){box(.023,.019,.416,miniShadow,x,.216,0,0,house);box(.016,.014,.395,miniWood,x,.100,0,0,house);}
+      for(let z of [-.19,0,.19]){box(.364,.022,.021,miniWood,0,.218,z,0,house);
+       rod([-.218,.225,z],[0,.339,z],.008,miniWood,house);rod([0,.339,z],[.218,.225,z],.008,miniWood,house);
+       rod([-.166,.218,z],[0,.338,z],.006,miniShadow,house);rod([.166,.218,z],[0,.338,z],.006,miniShadow,house); }
+      rod([0,.339,-.22],[0,.339,.22],.009,miniWood,house);
+      for(let j=0;j<=11;j++){let z=-.22+j*.04;rod([-.224,.224,z],[0,.343,z],.0042,miniLath,house,8);rod([0,.343,z],[.224,.224,z],.0042,miniLath,house,8);}
+      for(let i=0;i<9;i++){let z=-.176+i*.043;box(.006,.101,.006,miniWood,.17,.163,z,0,house);}
+      // Leaning book propped against the model frame.
+      const lean=box(.027,.195,.127,M(0x413d37,.82),hx-.235,Y+.093,hz-.116);lean.rotation.z=-.15;
+      // Cane chairs with real splayed timber joints, perimeter seat and arm frames.
+      const chairWood=S({map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,color:0xa27045,roughness:.76});chairWood.normalScale.set(.31,.31);
+      const cane=S({map:TX.v6hessianColor,normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,color:0xc49c66,roughness:.91,side:T.DoubleSide});cane.normalScale.set(.52,.52);
+      for(const id of ['desk_chair_1','desk_chair_2']){
+        const c=ob(id),g=new T.Group();g.position.set(c.x,0,c.z);g.name='realCane_'+id;add(g);
+        // Seat height .445m, footprint within original circle at floor.
+        for(let x of [-.135,.135])for(let z of [-.145,.145])rod([x,.014,z],[x*.80,.445,z*.84],.022,chairWood,g,10);
+        for(let z of [-.174,.174])box(.392,.042,.032,chairWood,0,.444,z,0,g);
+        for(let x of [-.184,.184])box(.031,.042,.36,chairWood,x,.444,0,0,g);
+        plane(.332,.324,cane,0,.461,0,-PI/2,0,0,g);
+        // Slightly reclined open back attached to rear legs.
+        for(let z of [-.174,.174])rod([.164,.444,z],[.248,.86,z],.022,chairWood,g);
+        for(let y of [.57,.85])rod([.164+(y-.444)*.20,y,-.174],[.164+(y-.444)*.20,y,.174],.019,chairWood,g);
+        plane(.305,.245,cane,.210,.716,0,0,-PI/2,0,g).rotation.x=.20;
+        for(let z of [-.177,.177]){rod([-.143,.448,z],[-.13,.63,z],.012,chairWood,g);
+          box(.31,.026,.046,chairWood,.023,.648,z,0,g);}
+        for(let z of [-.14,.14])rod([-.12,.19,z],[.12,.19,z],.013,chairWood,g);
+      }
+      // East-wall pendulum clock: wood casing, rim, real pendulum and clear dial.
+      const clockG=new T.Group();clockG.position.set(7.949,1.96,-1.55);clockG.rotation.y=-PI/2;clockG.name='deskWallPendulumClock';add(clockG);
+      box(.17,.35,.034,M(0x35261b,.68),0,-.218,.018,0,clockG);
+      const caseBot=cyl(.085,.085,.035,M(0x35261b,.67),0,-.38,.017,36,clockG);caseBot.rotation.x=PI/2;
+      const rimClock=cyl(.225,.225,.067,M(0x31251d,.52),0,0,.017,64,clockG);rimClock.rotation.x=PI/2;
+      plane(.425,.425,S({map:clockTex,transparent:true,roughness:.72}),0,0,.054,0,0,0,clockG);
+      rod([0,-.165,.041],[0,-.32,.041],.0028,bronze,clockG);
+      const pend=cyl(.037,.037,.007,M(0xb58d58,.4,.68),0,-.319,.045,36,clockG);pend.rotation.x=PI/2;
+      // Double-leaf wood door, real reveals and inlaid four-point silver motif.
+      const dG=new T.Group();dG.position.set(7.932,0,3.60);dG.rotation.y=-PI/2;dG.name='eastDoubleLeafDoor';add(dG);
+      const doorWood=archWood.clone();doorWood.color.setHex(0x9f714b);
+      box(1.145,2.16,.039,M(0x382b22,.83),0,1.08,-.012,0,dG);
+      for(let sign of [-1,1])box(.51,2.065,.034,doorWood,sign*.259,1.056,.016,0,dG);
+      for(let x of [-.566,.566])box(.054,2.16,.073,M(0x5d5043,.77),x,1.08,.002,0,dG);
+      box(1.19,.056,.073,M(0x5d5043,.77),0,2.13,.002,0,dG);
+      box(.007,2.065,.012,bronze,0,1.056,.038,0,dG);
+      const motif=new T.Shape();motif.moveTo(0,.26);motif.quadraticCurveTo(.038,.055,.226,0);motif.quadraticCurveTo(.038,-.055,0,-.26);motif.quadraticCurveTo(-.038,-.055,-.226,0);motif.quadraticCurveTo(-.038,.055,0,.26);
+      const motifMesh=new T.Mesh(new T.ExtrudeGeometry(motif,{depth:.002,bevelEnabled:false}),M(0xe5ddd0,.41,.33));motifMesh.position.set(0,1.05,.037);dG.add(motifMesh);
+      for(let sign of [-1,1]){const t=torus(.053,.0025,M(0x5b5147,.44,.55),sign*.047,1.05,.041,0,0,0,dG);t.scale.y=.42;}
+      // Segmented bamboo height-marker pole and nodes at the reference corner.
+      const bam=M(0xbf945b,.81),nodeMat=M(0x967049,.87),bx=7.55,bz=-3.86;
+      for(let i=0;i<8;i++){cyl(.039-i*.0008,.041-i*.0008,.307,bam,bx,.155+i*.312,bz,28);torus(.041-i*.0008,.0023,nodeMat,bx,.312*(i+1),bz,PI/2,0,0);}
     }
+
 
     /* ================= 装饰柜墙（-Z） ================= */
     {
       const con = ob('console');
       const ccx = (con.x0 + con.x1) / 2, cw = con.x1 - con.x0;
-      box(cw, 0.10, 0.40, M(0x2a2018, 0.75), ccx, 0.05, -4.27);
-      box(cw, 0.42, 0.42, M(0x54341e, 0.72), ccx, 0.33, -4.27);
-      plane(cw - 0.02, 0.41, TMb('wood_cabinet', 4.4, 1, { roughness: 0.62 }, 0.008), ccx, 0.33, -4.056);
-      box(cw + 0.04, 0.045, 0.46, M(0x3a2314, 0.55), ccx, 0.5625, -4.27);
-      // 柜门分缝
-      for (let i = 1; i < 8; i++) { const x = con.x0 + i * (cw / 8); box(0.012, 0.40, 0.012, M(0x24160d, 0.7), x, 0.33, -4.045); }
+      const cabinetry=archWood.clone();cabinetry.color.setHex(0xa27b59);
+      const darkWood=M(0x3a281c,.83);
+      // Open shelves at sides, centre flush sliding doors, continuous framed top.
+      const z=-4.275,dep=.435,yFloor=.09,carcH=.47,cTop=.575;
+      box(cw-.09,.07,.345,darkWood,ccx,.04,z-.029).name='consoleInsetPlinth';
+      box(cw,.035,dep,archWood,ccx,yFloor,z).name='consoleLowerPanel';
+      box(cw,.035,dep,archWood,ccx,cTop,z).name='consoleTop';
+      box(cw,.47,.022,darkWood,ccx,.33,-4.475).name='consoleBacking';
+      const bays=10,bw=cw/bays;
+      for(let i=0;i<=bays;i++)box(.031,carcH,dep,archWood,con.x0+i*bw,.328,z).name='consoleDivider';
+      for(let i=0;i<bays;i++){let x=con.x0+(i+.5)*bw;
+        if(i>=3&&i<=6){
+          const m=cabinetry.clone();m.color.multiplyScalar(.92+(i%3)*.04);
+          box(bw-.041,.435,.024,m,x,.328,-4.063).name='consoleWoodDoor';
+          cyl(.011,.011,.007,darkWood,x+bw*.40,.35,-4.045,14).rotation.x=PI/2;
+        }else{
+          box(bw-.032,.022,dep-.035,archWood,x,.311,z-.004);
+          for(let k=0;k<5;k++){let h=.14+(k*7%5)*.012;box(.027,h,.13,M([0xbcafa0,0x745f4c,0x555046][k%3],.86),x-.32+k*.034,.323+h/2,z+.035,(k%3-1)*.025);}
+          for(let k=0;k<3;k++)box(.27,.018,.16,M([0xa69e8e,0x606453,0xb8a27d][k],.9),x+.22,.124+k*.018,z+.052,.025*k);
+        }
+      }
+      // Two actual speaker cases sit within the cabinet footprint, not on the walking path.
+      for(let x of [con.x0+.34,con.x1-.32]){box(.32,.53,.24,archWood,x,.852,-4.32);box(.27,.46,.014,M(0x292827,.96),x,.852,-4.193);
+        for(let yy of [.77,.95]){cyl(.066,.066,.006,M(0x282525,.88),x,yy,-4.182,30).rotation.x=PI/2;}
+      }
+
 
       // 三幅主画 + 小画（概念图裁切）
       const artFrame = M(0x3d2a19, 0.55, 0.05);
       const art = (tex, w, h, x, y) => {
-        box(w + 0.10, h + 0.10, 0.045, artFrame, x, y, -4.468);
-        const p = new T.Mesh(new T.PlaneGeometry(w, h), TM(tex, 1, 1, { roughness: 0.93 }));
-        p.position.set(x, y, -4.441); add(p);
+        // Actual backing and four frame rails. Do not overlay the image on
+        // a full coextensive front slab: tiny near planes at metre distance
+        // would create false grid/fighting in a review camera.
+        box(w+.07,h+.07,.014,artFrame,x,y,-4.481).name='pictureBacking';
+        for(let dx of [-1,1])box(.052,h+.104,.040,artFrame,x+dx*(w/2+.025),y,-4.466).name='pictureFrameSide';
+        for(let dy of [-1,1])box(w+.004,.052,.040,artFrame,x,y+dy*(h/2+.025),-4.466).name='pictureFrameRail';
+        const p=new T.Mesh(new T.PlaneGeometry(w,h),TM(tex,1,1,{roughness:.93,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+        p.position.set(x,y,-4.460);p.name='mountedArtwork_'+tex;add(p);
       };
       art('painting_tiger', 1.42, 1.84, -0.42, 1.68);
       art('painting_chair', 1.24, 1.61, 1.98, 1.66);
@@ -456,13 +744,17 @@
       for (let i = 0; i < 4; i++) box(0.26, 0.035, 0.19, M([0x7a3b2c, 0xd9c9a8, 0x3f5a6a, 0xb08a4a][i], 0.85), -2.02 + (i % 2) * 0.02, 0.60 + i * 0.036, -4.25, (i - 1.5) * 0.12);
       for (let i = 0; i < 3; i++) box(0.24, 0.035, 0.18, M([0xd9c9a8, 0x7a3b2c, 0x3f5a6a][i], 0.85), 2.18, 0.60 + i * 0.036, -4.25, (i - 1) * 0.1);
 
-      // 落地灯（东北角）
-      const fl = ob('floor_lamp');
-      cyl(0.02, 0.02, 1.45, M(0x8a6a3c, 0.4, 0.6), fl.x, 0.75, fl.z, 10);
-      cyl(0.20, 0.22, 0.03, M(0x8a6a3c, 0.4, 0.6), fl.x, 0.015, fl.z, 20);
-      const fls = new T.Mesh(new T.CylinderGeometry(0.15, 0.27, 0.34, 22, 1, true), new T.MeshBasicMaterial({ color: 0xffe2aa, side: T.DoubleSide }));
-      fls.position.set(fl.x, 1.58, fl.z); add(fls);
+      // Floor lamp from the east-wall reference: weighted base, aged brass
+      // stem, and actual lampshade with rolled linen hem.
+      const fl=ob('floor_lamp'),flBrass=M(0x877252,.50,.62),flBase=M(0x8c8467,.63,.12);
+      lathe([[.001,0],[.15,0],[.166,.018],[.165,.12],[.119,.23],[.055,.273],[.043,.306],[.045,.35],[.001,.35]],flBase,fl.x,0,fl.z,48).name='floorLampWeightedBase';
+      cyl(.012,.015,1.168,flBrass,fl.x,.928,fl.z,24);cyl(.026,.025,.03,flBrass,fl.x,1.51,fl.z,24);
+      const flcloth=S({map:TX.v6linenColor,normalMap:TX.v6linenNormal,color:0xf3dfbe,roughness:.96,side:T.DoubleSide,emissive:0xf6c98c,emissiveIntensity:.13});flcloth.normalScale.set(.13,.13);
+      const fls=new T.Mesh(new T.CylinderGeometry(.145,.208,.31,64,14,true),flcloth);fls.position.set(fl.x,1.625,fl.z);fls.castShadow=true;fls.receiveShadow=true;fls.name='floorLampLinenShade';add(fls);
+      for(let a of [[.145,1.78],[.208,1.47]])torus(a[0],.0039,M(0xc5aa87,.94),fl.x,a[1],fl.z,PI/2,0,0);
+      const bulb=cyl(.037,.044,.095,S({color:0xfff3da,roughness:.3,emissive:0xffe8bc,emissiveIntensity:.8}),fl.x,1.605,fl.z,32);
     }
+
 
     /* ================= 入口墙（+Z） ================= */
     {
@@ -474,53 +766,105 @@
       box(0.10, 0.36, 0.36, M(0x6b4526, 0.8), bcx + 0.66, 0.18, 4.22);
       box(1.50, 0.075, 0.40, M(0xd8c9ae, 0.92), bcx, 0.485, 4.22);
       box(0.26, 0.17, 0.26, M(0x8a6a44, 0.8), bcx - 0.45, 0.60, 4.22, 0.2); box(0.24, 0.16, 0.24, M(0xe2d4b5, 0.85), bcx + 0.46, 0.595, 4.22, -0.15);
-      // 蓝矮柜
-      const bs = ob('blue_shelf'); const bbx = (bs.x0 + bs.x1) / 2; const bbw = bs.x1 - bs.x0;
-      const blue = M(0x5f82a0, 0.72);
-      box(bbw, 0.045, 0.36, blue, bbx, 0.84, 4.30); box(bbw, 0.045, 0.36, blue, bbx, 0.022, 4.30);
-      box(0.04, 0.84, 0.36, blue, bs.x0 + 0.02, 0.42, 4.30); box(0.04, 0.84, 0.36, blue, bs.x1 - 0.02, 0.42, 4.30);
-      box(0.03, 0.82, 0.34, blue, bbx - 0.23, 0.42, 4.30); box(0.03, 0.82, 0.34, blue, bbx + 0.23, 0.42, 4.30);
-      box(bbw - 0.04, 0.03, 0.34, blue, bbx, 0.44, 4.30);
-      box(bbw, 0.84, 0.02, M(0x50708c, 0.75), bbx, 0.42, 4.47);
-      // 蓝柜里的书和小物
-      const bookCols = [0xd9c9a8, 0x7a3b2c, 0x3f5a6a, 0xb08a4a, 0x4a6a4a, 0x8a5a6a];
-      for (let i = 0; i < 10; i++) box(0.035, 0.22 + (i % 3) * 0.03, 0.20, M(bookCols[i % 6], 0.85), bs.x0 + 0.14 + (i % 5) * 0.045, 0.15, 4.27);
-      for (let i = 0; i < 4; i++) box(0.035, 0.24, 0.20, M(bookCols[(i + 2) % 6], 0.85), bbx + 0.12 + i * 0.045, 0.58, 4.27);
-      sph(0.07, M(0xe07a2a, 0.7), bbx + 0.05, 0.57, 4.27, 1, 1, 1);
-      cyl(0.06, 0.05, 0.14, M(0xe7dfcb, 0.7), bbx - 0.30, 0.53, 4.27, 16);
-      // 绿植（蓝柜顶）
-      cyl(0.06, 0.05, 0.09, M(0x9a5a3c, 0.8), bs.x0 + 0.20, 0.89, 4.30, 14);
-      for (let i = 0; i < 7; i++) sph(0.05, M(0x4f7a45, 0.9), bs.x0 + 0.20 + Math.sin(i * 1.9) * 0.07, 1.0 + (i % 3) * 0.06, 4.30 + Math.cos(i * 2.3) * 0.06, 1, 1.3, 1);
-      // 绿色金属架（4 柱 5 层）
-      const gs = ob('green_shelf'); const gcx = (gs.x0 + gs.x1) / 2; const gw = gs.x1 - gs.x0;
-      const metalG = M(0x3c6446, 0.45, 0.45);
-      for (const x of [gs.x0 + 0.03, gs.x1 - 0.03]) for (const z of [4.13, 4.45]) cyl(0.014, 0.014, 1.92, metalG, x, 0.96, z, 8);
-      const shelfCols = [0xa8342a, 0xd9a02a, 0x3e6a9a, 0x2f5a3a, 0x2f5a3a];
-      for (let i = 0; i < 5; i++) box(gw, 0.03, 0.34, M(shelfCols[i], 0.55, 0.2), gcx, 0.19 + i * 0.40, 4.29);
-      // 架上物件
-      const items = [
-        [0, -0.35, 0.026, 0.10, 0xb03a2a], [0, -0.18, 0.026, 0.14, 0xe3dac2], [0, 0.10, 0.030, 0.16, 0xd9b24a], [0, 0.32, 0.026, 0.10, 0x2b2b2b],
-        [1, -0.36, 0.032, 0.13, 0x2b2b2b], [1, -0.16, 0.03, 0.16, 0xe8e2d2], [1, 0.12, 0.036, 0.20, 0xd9772a], [1, 0.34, 0.028, 0.10, 0xb03a2a],
-        [2, -0.32, 0.05, 0.22, 0x8a5a3c], [2, -0.05, 0.045, 0.16, 0xd8a83a], [2, 0.22, 0.045, 0.26, 0xe8dcb0], [2, 0.40, 0.03, 0.12, 0x3f5a6a],
-        [3, -0.30, 0.055, 0.26, 0x9a8a70], [3, -0.05, 0.05, 0.20, 0x2b2b2b], [3, 0.22, 0.05, 0.18, 0xb03a2a], [3, 0.40, 0.04, 0.12, 0xd9c39c]
-      ];
-      for (const [lvl, dx, r, h, col] of items) {
-        lathe([[0.001, 0], [r * 0.6, 0], [r, h * 0.3], [r * 0.85, h * 0.75], [r * 0.5, h]], M(col, 0.55, 0.05), gcx + dx, 0.205 + lvl * 0.40, 4.29, 18);
+      // Entry storage furniture remains strictly at the measured footprints.
+      const bs=ob('blue_shelf'),bbx=(bs.x0+bs.x1)/2,bbw=bs.x1-bs.x0,blue=M(0x6589a1,.68),blueInside=M(0x44647a,.82),Sx=bs.x0,Sy=.64;
+      box(bbw-.07,.065,.32,blueInside,bbx,.034,4.30).name='entryBlueCabinetPlinth';
+      for(let y of [.084,.65])box(bbw,.035,.363,blue,bbx,y,4.29);
+      for(let x of [bs.x0+.018,bs.x1-.018])box(.036,.56,.36,blue,x,.365,4.29);
+      box(bbw-.035,.56,.02,blueInside,bbx,.365,4.467);
+      for(let i=1;i<4;i++)box(.028,.545,.34,blue,Sx+i*bbw/4,.365,4.286);
+      box(bbw/2-.035,.023,.337,blue,Sx+bbw*.50,.372,4.287);
+      box(.34,.023,.337,blue,Sx+bbw*.875,.402,4.287);
+      const bookCols=[0xc8bfa5,0x8a4637,0x5d7580,0xc0a268,0x5d7355,0x786048],paperEdge=M(0xd4c4a6,.93),thinPage=M(0xa99c87,.96);
+      function books(x,y,z,n,step=.037){for(let i=0;i<n;i++){let w=.029+(i%3)*.004,h=.203+(i*7%5)*.019,m=M(bookCols[(i+2)%6],.86);
+        box(w,h,.174,m,x+i*step,y+h*.5,z);box(w-.006,h-.011,.003,paperEdge,x+i*step,y+h*.5,z-.087);
+        for(let k=0;k<4;k++)box(w-.010,.0009,.0005,thinPage,x+i*step,y+.024+k*(h-.046)/4,z-.089);
+      }}
+      books(Sx+.083,.102,4.31,6,.035);books(Sx+.62,.39,4.30,3,.037);
+      sph(.068,M(0xcb762b,.55),Sx+.465,.45,4.30,1,.95,1);
+      lathe([[.001,0],[.035,0],[.052,.050],[.045,.111],[.024,.142],[.026,.160],[.018,.16],[.017,.142]],M(0xf0e1c9,.5),Sx+.494,.102,4.29,32);
+      for(let i=0;i<4;i++)box(.21,.020,.17,M(bookCols[i],.86),Sx+.91,.112+i*.019,4.30,(i%2)*.07);
+      // Small scale model car: chassis, cab, separate wheels and windows.
+      const carX=Sx+.99,carZ=4.31,carY=.388;
+      box(.17,.052,.081,M(0xe4dfcc,.59),carX,carY+.034,carZ);
+      box(.08,.052,.076,M(0xe7e0d1,.60),carX-.025,carY+.078,carZ);
+      box(.058,.032,.002,M(0x4a5051,.4,.1),carX-.025,carY+.079,carZ-.039);
+      for(let sx of [-.051,.051])for(let sz of [-.043,.043])cyl(.022,.022,.017,M(0x292b28,.81),carX+sx,carY+.021,carZ+sz,18).rotation.x=PI/2;
+      // Potted plants, no spherical cartoon leaves. Curved two-sided leaf veins
+      // grow from stems whose bases meet real soil in a ceramic pot.
+      function plant(x,y,z,s=1,trailing=false){
+       const pot=M(0xb8a38b,.66),soil=M(0x453c32,.98),leafM=[M(0x557847,.82,0,{side:T.DoubleSide}),M(0x3c573b,.86,0,{side:T.DoubleSide}),M(0x6c884d,.83,0,{side:T.DoubleSide})];
+       lathe([[.001,0],[.047*s,0],[.060*s,.091*s],[.056*s,.099*s],[.049*s,.095*s],[.045*s,.012*s]],pot,x,y,z,30);
+       cyl(.048*s,.048*s,.007*s,soil,x,y+.088*s,z,18);
+       for(let i=0;i<13;i++){
+         let ang=i*2.39996,l=(.067+(i%4)*.023)*s,h=(.105+(i%5)*.035)*s,A=new T.Vector3(x,y+.09*s,z),B=new T.Vector3(x+Math.cos(ang)*l*.64,y+h,z+Math.sin(ang)*l*.64);
+         rod(A.toArray(),B.toArray(),.0014*s,leafM[i%3]);
+         let pts=[],indices=[],u=new T.Vector3(Math.cos(ang),.19,Math.sin(ang)),v=new T.Vector3(-Math.sin(ang),0,Math.cos(ang));
+         for(let j=0;j<=8;j++){let t=j/8,r=.027*s*Math.sin(t*PI),ctr=B.clone().addScaledVector(u,t*l*.84);ctr.y+=.014*s*Math.sin(PI*t)-.018*s*t*t;
+          for(const side of [-1,0,1]){let q=ctr.clone().addScaledVector(v,side*r);q.y-=Math.abs(side)*.005*s*Math.sin(PI*t);pts.push(q.x,q.y,q.z);}
+          if(j<8){let p=j*3;for(let k=0;k<2;k++)indices.push(p+k,p+k+3,p+k+1,p+k+1,p+k+3,p+k+4);}
+         }
+         const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(indices);geo.computeVertexNormals();const me=new T.Mesh(geo,leafM[i%3]);me.castShadow=true;me.receiveShadow=true;me.name='botanicalLeaf';add(me);
+       }
+       if(trailing){let a=[x,y+.14*s,z-.016*s];for(let j=1;j<=6;j++){let b=[x+Math.sin(j*.9)*.019*s,y+.14*s-j*.054*s,z-.02*s-j*.012*s];rod(a,b,.0017*s,leafM[1]);puffR(.031*s,leafM[j%3],...b,.9,.24,1.3,j);a=b;}}
       }
-      // 黑皮椅（金属细框）
-      const lc = ob('leather_chair');
-      const lea = M(0x1d1b1a, 0.42, 0.05, { envMapIntensity: 0.9 });
-      const chrome = M(0xc4c4c4, 0.2, 0.92, { envMapIntensity: 1.2 });
-      box(0.52, 0.11, 0.50, lea, lc.x, 0.42, lc.z);
-      const bk = box(0.54, 0.42, 0.07, lea, lc.x, 0.68, lc.z + 0.245); bk.rotation.x = -0.16;
-      for (const sx of [-0.27, 0.27]) {
-        box(0.025, 0.03, 0.50, chrome, lc.x + sx, 0.58, lc.z);
-        box(0.025, 0.30, 0.03, chrome, lc.x + sx, 0.44, lc.z + 0.24);
-        box(0.025, 0.30, 0.03, chrome, lc.x + sx, 0.44, lc.z - 0.24);
-        box(0.025, 0.03, 0.50, chrome, lc.x + sx, 0.03, lc.z);
-        box(0.025, 0.26, 0.03, chrome, lc.x + sx, 0.16, lc.z + 0.24);
-        box(0.025, 0.26, 0.03, chrome, lc.x + sx, 0.16, lc.z - 0.24);
+      plant(Sx+.12,.667,4.29,.85);plant(Sx+1.09,.667,4.29,.90,true);plant(Sx+1.25,.425,4.29,.65);
+      // Open tubular metal rack; distinct real objects instead of repetitive vases.
+      const gs=ob('green_shelf'),gcx=(gs.x0+gs.x1)/2,gw=gs.x1-gs.x0,rz=4.29;
+      const chromeRack=M(0xb6b1a6,.26,.78),shelfCols=[0xa14839,0xc39835,0x57779b,0x3f674c,0x3f674c];
+      for(let x of [gs.x0+.035,gs.x1-.035])for(let z of [4.13,4.45])cyl(.012,.012,1.94,chromeRack,x,.97,z,16);
+      for(let i=0;i<5;i++){let y=.17+i*.414;box(gw,.029,.348,M(shelfCols[i],.65,.18),gcx,y,rz).name='coloredRackShelf';
+       for(let x of [gs.x0+.035,gs.x1-.035])box(.017,.020,.322,chromeRack,x,y-.018,rz);}
+      const shelfY=i=>.185+i*.414;
+      // Stacking red tins + paper lantern, lower rack.
+      const red=M(0xa03127,.48,.12),warmPaper=S({color:0xf4dfb4,roughness:.96,emissive:0xcda369,emissiveIntensity:.15});
+      for(let i=0;i<3;i++){cyl(.071,.071,.057,red,gcx-.38,shelfY(0)+.0285+i*.057,rz,36);torus(.072,.0024,red,gcx-.38,shelfY(0)+i*.057,rz,PI/2,0,0);}
+      const lanternX=gcx+.33,lanternY=shelfY(0)+.103;
+      puffR(.105,warmPaper,lanternX,lanternY,rz,.85,1.0,.85);
+      for(let i=1;i<12;i++){let v=(i/12-.5)*2,r=.09*Math.sqrt(1-v*v);torus(r,.0013,M(0xc4a782,.91),lanternX,lanternY+v*.103,rz,PI/2,0,0);}
+      // Two small red Wellington boots have actual soles and upright shafts.
+      for(let i=0;i<2;i++){let x=gcx-.10+i*.10;roundSlab(.081,.138,.02,.022,red,x,shelfY(0)+.01,rz-.010);
+        puffR(.05,red,x,shelfY(0)+.04,rz-.019,.75,.6,1.32);lathe([[.03,0],[.039,.024],[.032,.089],[.041,.16],[.036,.165],[.030,.155]],red,x,shelfY(0)+.02,rz+.014,32);}
+      // Amber carafe, melon and mushroom lamp on yellow shelf.
+      const amber=S({color:0xa76323,roughness:.29,metalness:.09,transparent:true,opacity:.86,depthWrite:false});
+      lathe([[.001,0],[.04,0],[.068,.06],[.060,.102],[.030,.122],[.024,.16],[.024,.188],[.019,.19]],amber,gcx-.34,shelfY(1),rz,48);
+      const yellow=M(0xc6a240,.50,.08),ys=shelfY(1);
+      sph(.065,M(0xd8ae55,.72),gcx-.015,ys+.062,rz,1,.91,1);
+      for(let i=0;i<10;i++)sph(.004,M(0x926927,.82),gcx-.015+Math.cos(i*2.4)*.054,ys+.07+Math.sin(i*.8)*.035,rz+Math.sin(i*2.4)*.046);
+      cyl(.049,.054,.012,yellow,gcx+.36,ys+.006,rz,32);cyl(.014,.017,.105,yellow,gcx+.36,ys+.064,rz,24);lathe([[.001,.065],[.057,.046],[.09,.008],[.091,0]],yellow,gcx+.36,ys+.117,rz,48);
+      // Recognisable tabletop clock, white mug, film camera and book stack.
+      const cy=shelfY(2);roundSlab(.125,.080,.112,.013,M(0x4a5047,.73),gcx-.39,cy+.056,rz);
+      plane(.106,.101,S({map:clockTex,roughness:.76,transparent:true}),gcx-.39,cy+.056,rz-.042,0,PI,0);
+      const mug=M(0xe6d9bf,.53);lathe([[.001,0],[.035,0],[.040,.075],[.036,.078],[.032,.073],[.030,.008]],mug,gcx-.14,cy,rz,40);
+      torus(.023,.006,mug,gcx-.093,cy+.045,rz,0,0,0);
+      box(.15,.085,.066,M(0x2b2b29,.63),gcx+.08,cy+.043,rz);
+      box(.15,.017,.066,chromeRack,gcx+.08,cy+.086,rz);
+      for(let v of [[.034,.018],[.027,.026],[.014,.029]]){const l=cyl(v[0],v[0],.017,M(0x302d2b,.38,.55),gcx+.08,cy+.045,rz-.047-v[1],36);l.rotation.x=PI/2;}
+      for(let i=0;i<4;i++)box(.205,.021,.147,M(bookCols[(i+3)%6],.9),gcx+.36,cy+.011+i*.021,rz,(i%2)*.04);
+      // Small sculptural bust and a brass mushroom light on the green shelf.
+      const gy=shelfY(3),statue=M(0xcfc6b1,.94),sx=gcx-.05;
+      roundSlab(.112,.092,.019,.008,statue,sx,gy+.0095,rz);
+      puffR(.082,statue,sx,gy+.072,rz,1,.72,.51);cyl(.026,.032,.073,statue,sx,gy+.143,rz,24);
+      puffR(.052,statue,sx,gy+.216,rz,.75,1.12,.76);
+      for(let i=0;i<8;i++){let a=i*2.4;sph(.014,statue,sx+Math.cos(a)*.034,gy+.25+Math.sin(i*.7)*.012,rz+Math.sin(a)*.032);}
+      cyl(.053,.053,.012,chromeRack,gcx+.35,gy+.006,rz,28);cyl(.012,.014,.12,chromeRack,gcx+.35,gy+.066,rz,24);
+      lathe([[.001,.075],[.048,.054],[.09,.012],[.092,0]],chromeRack,gcx+.35,gy+.126,rz,44);
+      // Left portable arched lamp with its physical carrying handle.
+      cyl(.042,.05,.02,chromeRack,gcx-.38,gy+.010,rz,28);puffR(.059,warmPaper,gcx-.38,gy+.088,rz,.88,1, .88);
+      const hp=[];for(let j=0;j<=16;j++){let a=PI*j/16;hp.push(new T.Vector3(gcx-.38+.057*Math.cos(a),gy+.12+.069*Math.sin(a),rz));}
+      const handle=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hp),28,.0037,8,false),chromeRack);handle.castShadow=true;add(handle);
+
+      // Leather cantilever chair, rounded cushions and continuous steel rails.
+      const lc=ob('leather_chair'),lea=M(0x292523,.64,.03,{envMapIntensity:.62}),chrome=M(0xb7b6b0,.22,.82,{envMapIntensity:1.1});
+      roundSlab(.51,.50,.105,.055,lea,lc.x,.423,lc.z).name='leatherChairSeat';
+      const backPanel=roundSlab(.52,.415,.075,.057,lea,lc.x,.69,lc.z+.245);backPanel.rotation.x=PI/2+.15;backPanel.name='leatherChairBack';
+      for(let sx of [-.265,.265]){
+        const x=lc.x+sx,z=lc.z,pts=[[x,.585,z+.238],[x,.585,z-.220],[x,.565,z-.25],[x,.39,z-.25],[x,.09,z-.25],[x,.033,z-.210],[x,.033,z+.206],[x,.089,z+.248],[x,.56,z+.248]];
+        const g=new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),48,.014,14,false),me=new T.Mesh(g,chrome);me.castShadow=true;me.receiveShadow=true;add(me);
+        roundSlab(.042,.43,.026,.016,lea,x,.602,z-.015);
+        for(let zz of [-.16,.19])roundSlab(.031,.06,.013,.006,M(0x282724,.93),x,.015,z+zz);
       }
+
       // 蛋壳椅（东南角）：球椅——球壳开窗朝房内（-x,-z 方向），内衬橙色，球形坐垫 + 底座
       {
         const ec = ob('egg_chair');
@@ -542,12 +886,22 @@
       }
       // Real patrol object anchored to the validated swept lane.
       const robot=new T.Group(); robot.name='robotVacuum';
-      cyl(.17,.17,.052,M(0xedeae1,.4,.05),0,.032,0,48,robot);
-      cyl(.168,.168,.012,M(0xd8d4c8,.45),0,.062,0,48,robot);
-      torus(.158,.008,M(0x292726,.43),0,.026,0,PI/2,0,0,robot);
-      torus(.085,.012,M(0xb0463a,.4),0,.069,0,PI/2,0,0,robot);
-      cyl(.035,.035,.02,M(0x8a8a86,.35),0,.075,0,24,robot);
-      box(.125,.027,.014,M(0x232324,.3),0,.025,.161,0,robot);
+      const vacuumIvory=M(0xe4e0d6,.61,.05),rubber=M(0x303030,.91),sensorMat=M(0x222b2b,.4,.15);
+      cyl(.166,.164,.043,vacuumIvory,0,.0355,0,72,robot).name='robotBodyHousing';
+      cyl(.164,.166,.012,vacuumIvory,0,.063,0,72,robot);
+      torus(.164,.004,rubber,0,.022,0,PI/2,0,0,robot);
+      const flowerTex=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#e0dcd1';g.fillRect(0,0,w,h);g.translate(w/2,h/2);g.fillStyle='#a33d31';for(let i=0;i<6;i++){g.save();g.rotate(i*PI/3);g.beginPath();g.ellipse(0,-21,9,22,0,0,2*PI);g.fill();g.restore();}g.beginPath();g.arc(0,0,7,0,2*PI);g.fill();});
+      const topDec=new T.Mesh(new T.CircleGeometry(.104,48),S({map:flowerTex,roughness:.66}));topDec.rotation.x=-PI/2;topDec.position.y=.0695;robot.add(topDec);
+      for(let x of [-.109,.109]){const w=cyl(.023,.023,.030,rubber,x,.023,0,30,robot);w.rotation.z=PI/2;}
+      cyl(.012,.012,.017,rubber,0,.013,-.096,16,robot).rotation.z=PI/2;
+      box(.10,.018,.016,sensorMat,0,.037,.161,0,robot);
+      for(let x of [-.09,.09])box(.026,.016,.008,sensorMat,x,.041,.136,0,robot).rotation.y=x<0?-.43:.43;
+      const brushRoot=new T.Group();brushRoot.name='robotSideBrush';brushRoot.position.set(.092,.005,.091);robot.add(brushRoot);
+      cyl(.014,.014,.008,rubber,0,.005,0,22,brushRoot);
+      for(let j=0;j<3;j++){let a=j*2*PI/3;for(let k=0;k<4;k++){let b=a+(k-1.5)*.035;rod([.009*Math.cos(a),.002,.009*Math.sin(a)],[.049*Math.cos(b),0,.049*Math.sin(b)],.0014,rubber,brushRoot,6);}}
+      hooks.robotBrush=brushRoot;
+      const intake=box(.089,.008,.041,rubber,0,.008,-.012,0,robot);intake.name='robotIntake';
+      for(let j=0;j<7;j++)box(.080,.002,.002,M(0x63615b,.92),0,.004,-.031+j*.006,0,robot);
       robot.position.set(SSpace.patrol[0][0],0,SSpace.patrol[0][1]); add(robot); hooks.robot=robot;
       // 入口墙挂饰：tapestry / 儿童画 / 棋盘格 / 猫旗
       const hang = (tex, w, h, x, y, rz) => {
@@ -580,14 +934,28 @@
         matMesh.name = 'greenMat';
       }
       hooks.greenMat = matMesh;
-      // 掌印盒（两只红铁盒，母图量得直径≈0.42）
-      for (const dx of [-0.22, 0.22]) {
-        cyl(0.21, 0.21, 0.09, M(0x9e2a20, 0.5, 0.1), L.PALM_BOX.x + dx, 0.045, L.PALM_BOX.z, 32);
-        cyl(0.19, 0.19, 0.012, M(0xe8dcc0, 0.8), L.PALM_BOX.x + dx, 0.096, L.PALM_BOX.z, 26);
-        torus(0.21, 0.008, M(0xd9c9a8, 0.6), L.PALM_BOX.x + dx, 0.09, L.PALM_BOX.z, PI / 2, 0, 0);
-        for (let k = 0; k < 6; k++) { const a = k * 1.05, rr = 0.06 + (k % 3) * 0.04; box(0.035, 0.018, 0.035, M(0xf2ead8, 0.9), L.PALM_BOX.x + dx + Math.cos(a) * rr, 0.105, L.PALM_BOX.z + Math.sin(a) * rr, a); }
-      }
+      // Reference household red lacquer tin: body open and lid leaning beside it.
+      // The actual three slots/six palm sensors remain stage-view's separate
+      // millimetre-sized green pad, not these life-size decorative tins.
+      const px=L.PALM_BOX.x,pz=L.PALM_BOX.z,lacquer=M(0x742719,.43,.12),inside=M(0x583326,.75),rim=M(0xb68757,.55,.35);
+      cyl(.207,.207,.012,lacquer,px-.22,.007,pz,56);
+      lathe([[.182,.008],[.209,.008],[.21,.092],[.207,.099],[.199,.101],[.194,.092],[.196,.018]],lacquer,px-.22,0,pz,72).name='openRedTinWall';
+      torus(.201,.0038,rim,px-.22,.096,pz,PI/2,0,0);cyl(.194,.194,.01,inside,px-.22,.015,pz,56);
+      const contents=M(0xe4d2a6,.97);
+      for(let i=0;i<7;i++){let a=i*2.4,r=.042+(i%3)*.047;roundSlab(.079,.046,.019,.007,contents,px-.22+Math.cos(a)*r,.032+(i%2)*.017,pz+Math.sin(a)*r,a).name='foldedTinContents';}
+      // Lid is engraved using an original radial ornament, not flattened full reference pixels.
+      const lidTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#7e3126';g.fillRect(0,0,w,h);g.translate(w/2,h/2);
+        g.strokeStyle='#c49570';g.lineWidth=3;
+        for(let r of [85,103,160,183,211,220]){g.beginPath();g.arc(0,0,r,0,2*PI);g.stroke();}
+        for(let i=0;i<18;i++){g.save();g.rotate(i*2*PI/18);g.beginPath();g.moveTo(0,-111);g.bezierCurveTo(19,-137,13,-156,0,-178);g.bezierCurveTo(-13,-156,-19,-137,0,-111);g.stroke();g.restore();}
+        for(let i=0;i<8;i++){g.save();g.rotate(i*PI/4);g.beginPath();g.ellipse(0,-45,21,42,0,0,2*PI);g.stroke();g.restore();}
+      });
+      const lid=new T.Group();lid.name='redTinEngravedLid';lid.position.set(px+.182,.063,pz);lid.rotation.z=-.232;add(lid);
+      cyl(.202,.202,.020,lacquer,0,0,0,72,lid);
+      const top=new T.Mesh(new T.CircleGeometry(.194,72),S({map:lidTex,roughness:.55,metalness:.06}));top.rotation.x=-PI/2;top.position.y=.011;lid.add(top);
+      torus(.201,.004,rim,0,.009,0,PI/2,0,0,lid);
     }
+
 
     /* A29 adult-cat articulated assembly with matched metre dimensions. */
     {const C=(window.EP01RiggedCat||window.EP01Cat).build(T);C.group.position.set(L.POINTS.w_cat.x,0,L.POINTS.w_cat.z);add(C.group);hooks.cat=C.group;hooks.catRig=C;}
@@ -624,7 +992,17 @@
         grd.addColorStop(0, 'rgba(0,0,0,0.62)'); grd.addColorStop(0.5, 'rgba(0,0,0,0.34)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = grd; g.fillRect(0, 0, w, h);
       });
-      const ao = (x, z, rx, rz, op) => { const m = new T.Mesh(new T.PlaneGeometry(rx * 2, rz * 2), new T.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, opacity: op == null ? 0.8 : op })); m.rotation.x = -PI / 2; m.position.set(x, 0.0125, z); add(m); };
+      // Keep soft contact marks flush with each actual support. Previously all
+      // occupied a 12.5mm high invisible sheet (nearly half a tiny person).
+      const ao=(x,z,rx,rz,op)=>{
+        const m=new T.MeshBasicMaterial({map:aoTex,transparent:true,depthWrite:false,opacity:op==null?.8:op,polygonOffset:true,polygonOffsetFactor:-1});
+        function patch(x0,x1,z0,z1,y){if(x1<=x0||z1<=z0)return;const g=new T.PlaneGeometry(x1-x0,z1-z0),uv=g.attributes.uv;
+         for(let i=0;i<uv.count;i++){let xx=x0+uv.getX(i)*(x1-x0),zz=z0+(1-uv.getY(i))*(z1-z0);uv.setXY(i,(xx-(x-rx))/(2*rx),1-(zz-(z-rz))/(2*rz));}
+         const me=new T.Mesh(g,m);me.rotation.x=-PI/2;me.position.set((x0+x1)/2,y,(z0+z1)/2);me.name='contactShadowDecal';me.userData.nonSolidDecal=true;add(me);
+        }
+        const x0=Math.max(-8,x-rx),x1=Math.min(8,x+rx),z0=Math.max(-4.5,z-rz),z1=Math.min(4.5,z+rz),R={x0:-4.825,x1:3.625,z0:-2.075,z1:2.875};
+        patch(x0,x1,z0,z1,.00035);patch(Math.max(x0,R.x0),Math.min(x1,R.x1),Math.max(z0,R.z0),Math.min(z1,R.z1),.00635);
+      };
       for (const o of L.OBSTACLES) if (o.id.startsWith('sofa_')) ao(o.x, o.z, o.r * 1.10, o.r * 1.10, 0.7);
       ao(-1.62, 0.72, 0.72, 0.72, 0.45);    // glass table
       ao(-0.44, 0.29, 0.68, 0.68, 0.65);    // orange table
@@ -636,9 +1014,7 @@
       // 墙脚暗边（线性渐变条）
       const baseTex = canvasTex(8, 64, (g, w, h) => { const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = grd; g.fillRect(0, 0, w, h); });
       const wmS = () => new T.MeshBasicMaterial({ map: baseTex, transparent: true, depthWrite: false, opacity: 0.8 });
-      plane(16.2, 0.45, wmS(), 0, 0.225, -4.492, 0, 0, 0);
-      plane(16.2, 0.45, wmS(), 0, 0.225, 4.492, 0, PI, 0);
-      plane(8.98, 0.45, wmS(), 7.99, 0.225, 0, 0, -PI / 2, 0);
+      for(const pl of [plane(16.2,.45,wmS(),0,.225,-4.492,0,0,0),plane(16.2,.45,wmS(),0,.225,4.492,0,PI,0),plane(8.98,.45,wmS(),7.99,.225,0,0,-PI/2,0)]){pl.userData.nonSolidDecal=true;pl.name='wallShadowDecal';}
     }
 
     /* ================= 六个 3cm 小人标记 ================= */

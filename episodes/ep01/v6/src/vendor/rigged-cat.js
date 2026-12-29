@@ -1,7 +1,7 @@
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
 // CC0 model source: grab3d.com/models/animals/maine-coon-cat/.
-// Real skinned mesh, original animation rig and fur colour/normal/roughness maps.
+// Real skinned mesh with the original animation rig. White clay study per author direction.
 export async function loadCat(){
  // Byte-exact original CC0 GLB, losslessly split for repository transport.
  const base='assets/models/',manifest=await fetch(base+'cat-rigged-parts.json').then(r=>{if(!r.ok)throw Error('cat asset manifest '+r.status);return r.json()});
@@ -10,9 +10,13 @@ export async function loadCat(){
  const gltf=await new GLTFLoader().parseAsync(merged.buffer,base);
  return {build(Three){
   const group=new Three.Group();group.name='A29_riggedCat';
-  const holder=new T.Group(),root=gltf.scene;holder.rotation.y=-Math.PI/2;holder.scale.setScalar(.45);
-  holder.position.set(.152,-.00426,0);holder.add(root);group.add(holder);
-  const bones={};root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.material.roughness=.97;o.material.metalness=0;o.material.envMapIntensity=.28;}});
+  const holder=new T.Group(),root=gltf.scene;holder.rotation.y=-Math.PI/2;holder.scale.setScalar(.50);
+  holder.position.set(.168889,-.004733,0);holder.add(root);group.add(holder);
+  const bones={};
+  // Retain the real sculpted silhouette and articulation but intentionally
+  // remove the scan's painted fur, colour patches, and gloss. Matte clay.
+  const clay=new T.MeshStandardMaterial({name:'EP01_cat_white_clay',color:0xe7e5df,roughness:.86,metalness:0,envMapIntensity:.38,vertexColors:false});
+  root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.material=Array.isArray(o.material)?o.material.map(()=>clay):clay;}});
   const mix=new T.AnimationMixer(root),actions=Object.fromEntries(gltf.animations.map(a=>[a.name,mix.clipAction(a)]));
   let mode='';
   const v=(x,y,z)=>new T.Vector3(x,y,z);
@@ -34,13 +38,13 @@ export async function loadCat(){
     mix.setTime(walking?q.cat.reverse?1000-q.t*1.15:q.t*1.15:0);
     group.updateMatrixWorld(true);
     if(!walking&&toe){
-      const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0191 : .0133)+(q.paw||0)*.041,0));
+      const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0206 : .0148)+(q.paw||0)*.041,0));
       aimFoot(target);
       const attention=q.t>=58&&q.t<403||q.t>=1390&&q.t<1618;
       if(attention){bones.head.rotateY(.055*Math.sin(q.t*.48));bones.earL_01?.rotateZ(.09*Math.sin(q.t*1.6));}
     }
     group.updateMatrixWorld(true);
   }
-  update({t:0,paw:0});return {group,update,bones,toe};
+  update({t:0,paw:0});return {group,update,bones,toe,pressToeY:.0206,scale:.50};
  }};
 }

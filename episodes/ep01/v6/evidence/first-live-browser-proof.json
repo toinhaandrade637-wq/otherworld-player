@@ -1009,8 +1009,8 @@
       },
       "lin": {
         "p": [
-          -3.782,
-          0.38599999999999995
+          -3.825,
+          0.438
         ],
         "moving": false,
         "queued": 0,
@@ -1099,6 +1099,23 @@
       "owner": null,
       "wind": 1,
       "world": null
+    },
+    "second": {
+      "state": "hidden",
+      "active": false,
+      "stage": "waiting",
+      "p": [
+        4.52,
+        1.3
+      ],
+      "owner": null,
+      "world": null,
+      "turns": 0,
+      "flip": 0,
+      "attached": false,
+      "held": {},
+      "drive": null,
+      "chipY": 0
     },
     "pod": {
       "door": 0.065,
@@ -1330,7 +1347,8 @@
       {
         "t": 129.75,
         "type": "socket-entry",
-        "id": "zhou"
+        "id": "zhou",
+        "chip": 1
       },
       {
         "t": 129.9,
@@ -1339,7 +1357,13 @@
         "id": "zhou",
         "action": "deposit"
       }
-    ]
+    ],
+    "final": {
+      "keyHolder": null,
+      "keyWorld": null,
+      "dropped": null,
+      "operation": null
+    }
   },
   "actualSlot": [
     -3.772,

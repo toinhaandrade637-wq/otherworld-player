@@ -89,19 +89,20 @@
 <aside id="panel" aria-label="EP01 控制面板">
   <h2>机位（真实相机）</h2>
   <div id="camList"></div>
+  <h2>空间步行漫游</h2><div id="walkButtons" style="display:flex;flex-wrap:wrap;gap:4px"></div><div id="walkReadout" style="font-size:11px;color:#e6cf9b"></div><h2>整屋统一审查</h2><select id="reviewStation" style="width:100%"><option value="">按房间 / 局部切换实际机位</option></select>
   <h2>分场预演 · 六人统一时间轴</h2>
   <div id="storyControls">
     <select id="storyBeat" aria-label="分场" style="width:100%;margin:4px 0"></select>
-    <div style="display:flex;gap:6px;margin:5px 0"><button id="storyPlay" class="act-btn" style="flex:1">▶ 播放场次</button><select id="storySpeed" aria-label="播放速度"><option value="1">1× 实时</option><option value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select></div>
+    <div style="display:flex;gap:6px;margin:5px 0"><button id="storyPlay" class="act-btn" style="flex:1">▶ 播放场次</button><button id="storyWhole" class="act-btn">连续整场</button><select id="storySpeed" aria-label="播放速度"><option value="1">1× 实时</option><option value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select></div>
     <input id="storyTime" type="range" min="-11" max="1800" step="0.1" value="-11" style="width:100%">
     <div id="storyReadout" style="font-variant-numeric:tabular-nums;font-size:11px;color:#d6dbc7"></div>
     <label style="display:block;margin-top:5px"><input type="checkbox" id="storyPaths"> 显示本场六人真实路线</label><label style="display:block;margin-top:5px">角色与机位 <select id="storyActor"><option value="">导演自由机位</option></select></label>
   </div>
-  <h2>第一芯／越线救援 · 实体互动（在制）</h2>
+  <h2>首芯／书桌／救援／终端 · 实体互动（在制）</h2>
   <div id="liveControls">
     <div style="display:flex;gap:5px"><button id="liveStart" class="act-btn">沙发口试演</button><button id="liveFull" class="act-btn">从绿垫起跑</button><button id="liveDesk" class="act-btn">书桌避险仓独立试演</button></div>
     <div id="liveBody" hidden><label>当前人物 <select id="liveActor"></select></label>
-    <div style="display:flex;gap:5px"><button data-live="sofa" class="act-btn">走向沙发口</button><button data-live="reflector" class="act-btn">走向反光片</button><button data-live="green" class="act-btn">返回绿垫</button><button data-live="chip" class="act-btn">走近芯片</button><button data-live="slot" class="act-btn">第一槽边</button></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button data-live="desk" class="act-btn">走向书桌</button><button data-live="lever" class="act-btn">走向救援杆</button><button data-live="safeToe" class="act-btn">棕线安全侧</button><button data-live="dangerToe" class="act-btn">继续越线</button><button data-live="axle" class="act-btn">走近轴</button></div>
+    <div style="display:flex;gap:5px"><button data-live="sofa" class="act-btn">走向沙发口</button><button data-live="reflector" class="act-btn">走向反光片</button><button data-live="green" class="act-btn">返回绿垫</button><button data-live="chip" class="act-btn">走近芯片</button><button data-live="slot" class="act-btn">第一槽边</button></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button data-live="desk" class="act-btn">走向书桌</button><button data-live="lever" class="act-btn">走向救援杆</button><button data-live="safeToe" class="act-btn">棕线安全侧</button><button data-live="dangerToe" class="act-btn">继续越线</button><button data-live="axle" class="act-btn">走近轴</button><button data-live="deskTail" class="act-btn">走近导带</button><button data-live="deskDrive" class="act-btn">走近轴端</button><button data-live="deskBuckle" class="act-btn">走近带扣</button><button data-live="secondChip" class="act-btn">走近第二芯</button><button data-live="secondSlot" class="act-btn">第二槽边</button><button data-live="catSafe" class="act-btn">避开猫前爪</button></div>
     <label>交接对象 <select id="liveReceiver"></select></label><div id="liveActions"></div>
     <div id="liveReadout" style="font-size:12px;color:#e9cf99;white-space:pre-line"></div>
     <button data-live="exit" class="act-btn">退出实体互动，返回导演预演</button></div>
@@ -123,14 +124,18 @@
 <script src="src/space.js"></script>
 <script src="src/state.js"></script>
 <script src="src/story.js"></script>
-<script src="src/first-live.js?v=20261229-rescue-live"></script>
+<script src="src/first-live.js?v=20261229-whole"></script>
+<script src="src/final-live.js?v=20261229-whole"></script>
+<script src="src/walkthrough.js?v=20261229-whole"></script>
 <script src="assets/models/desk-details.js"></script>
 <script src="assets/room/parts.js"></script>
 <script src="../../ep07/v38/src/characters.js"></script>
-<script src="src/cat.js"></script>
-<script src="src/world.js?v=20261229-rescue-live"></script>
-<script src="src/stage-view.js?v=20261229-rescue-live"></script>
-<script src="src/main.js?v=20261229-rescue-live"></script>
+<script src="src/cat.js?v=20261229-white-clay"></script>
+<script src="src/world.js?v=20261229-whole"></script>
+<script src="src/second-view.js?v=20261229-whole"></script>
+<script src="src/stage-view.js?v=20261229-whole"></script>
+<script src="src/visual-grade.js?v=20261229-grade-v1"></script>
+<script src="src/main.js?v=20261229-whole"></script>
 <div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
 <rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>

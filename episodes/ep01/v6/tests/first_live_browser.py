@@ -12,10 +12,14 @@ with sync_playwright() as p:
  opts={'headless':True,'args':['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
  if os.environ.get('CHROMIUM'):opts['executable_path']=os.environ['CHROMIUM']
  b=p.chromium.launch(**opts);page=b.new_page(viewport={'width':1280,'height':720});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
- page.goto(ROOT+'/#ep01')
- page.wait_for_function("()=>[...document.querySelectorAll('iframe')].some(f=>{try{return f.contentWindow.EP01?.ready}catch{return false}})",timeout=120000)
- f=next(fr for fr in page.frames if '/episodes/ep01/v6/index.html' in fr.url)
- f.goto(ROOT+'/episodes/ep01/v6/index.html?qa=1');f.wait_for_function('()=>window.EP01?.ready',timeout=120000)
+ page.add_init_script('window.requestAnimationFrame=()=>0;window.cancelAnimationFrame=()=>{};')
+ if os.environ.get('DIRECT')=='1':
+  page.goto(ROOT+'/episodes/ep01/v6/index.html?qa=1');f=page.main_frame;f.wait_for_function('()=>window.EP01?.ready',timeout=120000,polling=100)
+ else:
+  page.goto(ROOT+'/#ep01')
+  page.wait_for_function("()=>[...document.querySelectorAll('iframe')].some(f=>{try{return f.contentWindow.EP01?.ready}catch{return false}})",timeout=120000,polling=100)
+  f=next(fr for fr in page.frames if '/episodes/ep01/v6/index.html' in fr.url)
+  f.goto(ROOT+'/episodes/ep01/v6/index.html?qa=1');f.wait_for_function('()=>window.EP01?.ready',timeout=120000,polling=100)
  data=f.evaluate('''()=>{
   const I=EP01.firstLive,D=EP01Story,V=EP01.story.view,T=THREE,log=[],bounds=[],moves=[];
   const assert=(x,m)=>{if(!x)throw Error(m)},state=()=>I.state(),a=(id,op,value,expected=true)=>{
@@ -40,7 +44,7 @@ with sync_playwright() as p:
   // Reset so actual first-chip solution uses only the scripted first sight.
   EP01.invoke('ep01:live:startLocal');a('aye','lift');a('cheng','flip');tick(3);a('cheng','sight');a('cheng','skillStop');
   a('chen','hold');a('zhou','hold');a('ji','hold');a('aye','probeIn',undefined,false);
-  a('cheng','reflector');tick(5);a('cheng','light');tick(3);assert(state().pawPressed&&state().reflection?.cosine>.99999,'physical paw/optical geometry');
+  a('cheng','reflector');tick(5);a('cheng','light');tick(3);assert(state().pawPressed&&state().reflection?.cosine>.99999,'physical paw/optical geometry '+JSON.stringify(I.controller.pawAudit));
   a('aye','loadIn',undefined,false);a('aye','probeIn');tick(.9,true);a('ji','release');tick(.15,true);let x=state().spool.p.slice();assert(state().spool.paused,'support loss pauses spindle');tick(.9,true);assert(Math.hypot(state().spool.p[0]-x[0],state().spool.p[1]-x[1])<1e-8,'spindle moved after release');
   a('ji','hold');a('aye','probeIn');tick(3,true);assert(state().probeIn,'inward probe actual completion');a('aye','probeBack');tick(3,true);assert(state().probeDone&&state().rule.chipsIn===0,'empty reverse cannot score');
   a('aye','loadIn');tick(4,true);assert(state().first.state==='onAxle'&&state().rule.chipsIn===0,'loaded but not credited');a('aye','loadBack');tick(3,true);

@@ -89,7 +89,7 @@
 
   // 机关坐标
   const CHIPS = [
-    { id: 1, x: -4.15, z: 0.30, note: '沙发翻板后（A15.03）' },
+    { id: 1, x: -3.94, z: 0.35, note: '沙发翻板后实际芯片（A15.03）' },
     { id: 2, x: 4.52,  z: 1.30, note: '透明板远端背后（A15.04）' },
     { id: 3, x: 1.20,  z: 1.68, note: '猫爪下（A15.07）' }
   ];
@@ -100,7 +100,7 @@
   // 相机预设：pos/target 为米；fov 度；hideCeiling 用于俯视校核。
   const CAMERAS = [
     { id: 'overview', label: '全屋 · 入口高机位', group: '总览', pos: [0.25, 2.55, 4.20], target: [0.0, 0.55, -1.0], fov: 70 },
-    { id: 'hero',     label: '入口 · 电视墙',     group: '总览', pos: [0.0, 1.62, 4.38], target: [0.0, 0.85, -1.4], fov: 83 },
+    { id: 'hero',     label: '入口 · 电视墙',     group: '总览', pos: [-1.3, 1.42, 3.75], target: [0, .85, -1.5], fov: 78 },
     { id: 'window',   label: '窗墙 · 庭院',       group: '总览', pos: [2.8, 1.55, 0.9],  target: [-8.0, 0.9, -1.0], fov: 62 },
     { id: 'console',  label: '装饰柜墙',           group: '分区', pos: [0.3, 1.45, 0.4], target: [-0.2, 1.3, -4.5], fov: 50 },
     { id: 'desk',     label: '东墙 · 竹藤书桌',    group: '分区', pos: [2.4, 1.40, 0.6],  target: [5.35, 0.90, 0.50], fov: 48 },
@@ -111,8 +111,39 @@
     { id: 'green',    label: '绿垫起点 · 六人近景', group: '贴地', pos: [-3.72, .089, 3.13], target: [-3.72, .023, 2.86], fov: 58 },
     { id: 'pod',      label: '透明避险点 · 双钟近景', group: '贴地', pos: [4.173,.112,1.725], target: [4.307,.053,1.55], fov: 53 },
     { id: 'cat',      label: '猫爪 / 第三芯 · 贴地', group: '贴地', pos: [.83,.052,1.81], target: [1.20,.048,1.68], fov: 50 },
+    // Complete-room review: real cameras inside the same world; these do not
+    // load a different scene or change any live game state.
+    { id:'south_room',label:'南墙 · 装饰柜 / 橙椅',group:'分区',pos:[2.65,1.48,-.95],target:[1.9,1.00,4.15],fov:64 },
+    { id:'palm_box',label:'红掌印盒 · 绿垫与房间关系',group:'分区',pos:[-1.84,.40,3.58],target:[-2.62,.09,2.69],fov:52 },
+    { id:'sofa_frame',label:'沙发 · 下框与软包连接',group:'分区',pos:[-3.14,.28,.09],target:[-3.91,.24,.46],fov:53 },
+    { id:'cup_floor',label:'杯壁 / 猫影 · 人物眼高',group:'贴地',pos:[.57,.035,1.48],target:[.73,.041,1.32],fov:56 },
+    { id:'desk_under',label:'书桌下 · 轴 / 斜缝 / 板后芯',group:'贴地',pos:[3.84,.13,1.67],target:[4.32,.038,1.43],fov:61 },
+    { id:'pod_hook',label:'仓外 · 鞋带钩与人物手腕',group:'贴地',pos:[4.14,.074,1.71],target:[4.27,.020,1.62],fov:45 },
+    { id:'cat_hook',label:'椅脚 · 布环与木刺',group:'贴地',pos:[.84,.060,1.43],target:[1.07,.035,1.66],fov:58 },
+    { id:'green_slots',label:'绿垫 · 三槽 / 钥匙 / 六掌',group:'贴地',pos:[-3.54,.12,2.66],target:[-3.72,.017,2.87],fov:59 },
     { id: 'top',      label: '正俯视 · 校核',        group: '校核', pos: [0, 14, 0.15], target: [0, 0, 0.15], fov: 38, hideCeiling: true }
   ];
 
-  return { ROOM, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, PALM_BOX, CAMERAS };
+  // Review labels intentionally separate visual review from playable and
+  // scripted state. Representative time is only used in director review.
+  const REVIEW_STATIONS=[
+    {id:'whole',label:'01 整屋母图构图与空间',camera:'hero',time:0},
+    {id:'plan',label:'02 俯视 · 家具占位与路线',camera:'top',time:0},
+    {id:'window',label:'03 西侧窗墙 / 庭院',camera:'window',time:0},
+    {id:'console',label:'04 北墙长柜与三幅画',camera:'console',time:0},
+    {id:'south',label:'05 南墙装饰柜 / 橙椅',camera:'south_room',time:0},
+    {id:'desk_room',label:'06 东墙竹藤书桌整体',camera:'desk',time:630},
+    {id:'green',label:'07 绿垫起点与六人',camera:'green',time:-8},
+    {id:'palm',label:'08 掌印盒与绿垫退路',camera:'palm_box',time:0},
+    {id:'sofa_shell',label:'09 沙发下框与布/软包',camera:'sofa_frame',time:71},
+    {id:'sofa_gap',label:'10 沙发底 · 窄缝与首芯',camera:'under_sofa',time:120},
+    {id:'sofa_reverse',label:'11 窄口反打 · 轴包络',camera:'axle_inner',time:118},
+    {id:'desk_mechanism',label:'12 书桌下 · 斜缝与第二芯',camera:'desk_under',time:660},
+    {id:'rescue',label:'13 救援仓 · 连续45秒',camera:'pod',time:740},
+    {id:'cup',label:'14 茶几杯壁 / 光学路线',camera:'cup_floor',time:1112},
+    {id:'cat',label:'15 猫爪与第三芯',camera:'cat',time:1613},
+    {id:'hook',label:'16 椅脚木刺 / 布环',camera:'cat_hook',time:1175},
+    {id:'slots',label:'17 三芯归槽、钥匙、六掌',camera:'green_slots',time:1797}
+  ];
+  return { REVIEW_STATIONS, ROOM, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, PALM_BOX, CAMERAS };
 });

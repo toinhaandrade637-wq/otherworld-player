@@ -140,6 +140,12 @@
       this._log('keyTaken', { by: by });
       return { ok: true };
     }
+    // A physical key is a task object; a carrier who crosses the danger
+    // boundary loses it at their last accessible point, not into the pod.
+    dropKey(by,voluntary=false) {
+      if(!this.keyReady||this.keyInserted||this.keyTakenBy!==by||(!this.out[by]&&!(voluntary&&this._canAct(by))))return {ok:false,reason:'key-not-dropped'};
+      this.keyTakenBy=null;this._log('keyDropped',{by});return {ok:true};
+    }
     transferKey(from,to) {
       if(this.phase!=='running'||!this._canAct(from)||!this._canAct(to)||this.keyTakenBy!==from||this.keyInserted||from===to)return {ok:false,reason:'invalid-handoff'};
       this.keyTakenBy=to;this._log('keyHandoff',{from,to});return {ok:true};

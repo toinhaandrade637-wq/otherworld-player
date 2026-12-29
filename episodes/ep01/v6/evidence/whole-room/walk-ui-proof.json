@@ -1,0 +1,192 @@
+{
+  "scope": "actual portal visible footer toggle and route panel; real user keyboard and mouse input",
+  "before": {
+    "camera": [
+      -0.45,
+      1.36,
+      4.4
+    ],
+    "clock": "00:00"
+  },
+  "entered": {
+    "active": true,
+    "mode": "human",
+    "p": [
+      -0.45,
+      4.2
+    ],
+    "height": 1.55,
+    "radius": 0.19,
+    "yaw": 0.08989313378560194,
+    "pitch": -0.08953211561857137,
+    "clearance": 0.24999999999999994,
+    "lastStop": ""
+  },
+  "motions": [
+    {
+      "key": "w",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.45,
+          4.2
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.08989313378560194,
+        "pitch": -0.08953211561857137,
+        "clearance": 0.24999999999999994,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.44596429457077286,
+          4.155226513351216
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.08989313378560194,
+        "pitch": -0.08953211561857137,
+        "clearance": 0.2540357054292271,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "a",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.44596429457077286,
+          4.155226513351216
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.08989313378560194,
+        "pitch": -0.08953211561857137,
+        "clearance": 0.2540357054292271,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.5035878295112881,
+          4.144113174376436
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.08989313378560194,
+        "pitch": -0.08953211561857137,
+        "clearance": 0.19641217048871185,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "d",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.5035878295112881,
+          4.144113174376436
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.42189313378560195,
+        "pitch": -0.19753211561857137,
+        "clearance": 0.19641217048871185,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.3905245870148069,
+          4.194861061979593
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.42189313378560195,
+        "pitch": -0.19753211561857137,
+        "clearance": 0.3051389380204066,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "s",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.3905245870148069,
+          4.194861061979593
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.42189313378560195,
+        "pitch": -0.19753211561857137,
+        "clearance": 0.3051389380204066,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -0.4411619127713335,
+          4.30767797932902
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "yaw": 0.42189313378560195,
+        "pitch": -0.19753211561857137,
+        "clearance": 0.19232202067098036,
+        "lastStop": ""
+      }
+    }
+  ],
+  "drag": {
+    "before": {
+      "active": true,
+      "mode": "human",
+      "p": [
+        -0.5035878295112881,
+        4.144113174376436
+      ],
+      "height": 1.55,
+      "radius": 0.19,
+      "yaw": 0.08989313378560194,
+      "pitch": -0.08953211561857137,
+      "clearance": 0.19641217048871185,
+      "lastStop": ""
+    },
+    "after": {
+      "active": true,
+      "mode": "human",
+      "p": [
+        -0.5035878295112881,
+        4.144113174376436
+      ],
+      "height": 1.55,
+      "radius": 0.19,
+      "yaw": 0.42189313378560195,
+      "pitch": -0.19753211561857137,
+      "clearance": 0.19641217048871185,
+      "lastStop": ""
+    }
+  },
+  "exit": {
+    "camera": [
+      -0.45,
+      1.36,
+      4.4
+    ],
+    "clock": "00:00",
+    "active": "hero"
+  },
+  "routeButtonEntryExit": true,
+  "errors": []
+}

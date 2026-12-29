@@ -1,0 +1,4578 @@
+{
+  "actions": [
+    {
+      "id": "chen",
+      "op": "deskFlip",
+      "success": false,
+      "msg": "先实际倒转两圈露标、救援并走出避险仓",
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "p": [
+        4.062,
+        1.616
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "deskTail",
+      "success": true,
+      "msg": "周之之开始独立步行",
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "p": [
+        4.098,
+        1.544
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "deskHold",
+      "success": true,
+      "msg": "导带与手接触，等纪衡收紧",
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "p": [
+        4.097320508075689,
+        1.545
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "deskTail",
+      "success": true,
+      "msg": "纪衡开始独立步行",
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "p": [
+        4.098,
+        1.58
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "deskTighten",
+      "success": true,
+      "msg": "两带端张紧，轴沿斜缝实际滑向棕线",
+      "stage": "slipping",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "p": [
+        4.098,
+        1.58
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "release",
+      "success": true,
+      "msg": "已松手，持握丧失时机关会停止",
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "p": [
+        4.097320508075689,
+        1.545
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "deskHold",
+      "success": true,
+      "msg": "导带与手接触，等纪衡收紧",
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "p": [
+        4.097320508075689,
+        1.545
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "release",
+      "success": true,
+      "msg": "已松手，持握丧失时机关会停止",
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "p": [
+        4.097320508075689,
+        1.545
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "release",
+      "success": true,
+      "msg": "已松手，持握丧失时机关会停止",
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "p": [
+        4.098,
+        1.58
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "deskDrive",
+      "success": true,
+      "msg": "阿野开始独立步行",
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "p": [
+        4.062,
+        1.544
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "deskPush",
+      "success": true,
+      "msg": "已接触真实机构，松手或接触失效即暂停",
+      "stage": "pushing",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "p": [
+        3.4927764024941195,
+        1.2974668067970596
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "safeToe",
+      "success": true,
+      "msg": "阿野开始独立步行",
+      "stage": "safe",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        3.4927764024941195,
+        1.3294668067970596
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "dangerToe",
+      "success": true,
+      "msg": "阿野开始独立步行",
+      "stage": "safe",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        3.5,
+        1.295
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "pressRescue",
+      "success": false,
+      "msg": "倒转两整圈露出救援标志后才可按杆",
+      "stage": "safe",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.097320508075689,
+        1.545
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "deskDrive",
+      "success": true,
+      "msg": "纪衡开始独立步行",
+      "stage": "safe",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.098,
+        1.58
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "deskUnwind",
+      "success": true,
+      "msg": "已接触真实机构，松手或接触失效即暂停",
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        3.4949405402984044,
+        1.327969146489118
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "release",
+      "success": true,
+      "msg": "已松手，持握丧失时机关会停止",
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        3.4949405402984044,
+        1.327969146489118
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "deskUnwind",
+      "success": true,
+      "msg": "已接触真实机构，松手或接触失效即暂停",
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        3.4949405402984044,
+        1.327969146489118
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "lever",
+      "success": true,
+      "msg": "周之之开始独立步行",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.097320508075689,
+        1.545
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "pressRescue",
+      "success": true,
+      "msg": "手掌接触实际杆面，按到底后才开始连续45秒",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.266,
+        1.55
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "release",
+      "success": true,
+      "msg": "已松手，持握丧失时机关会停止",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.266,
+        1.55
+      ],
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "desk",
+      "success": true,
+      "msg": "周之之开始独立步行",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.266,
+        1.55
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "lever",
+      "success": true,
+      "msg": "陈默开始独立步行",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.062,
+        1.616
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "pressRescue",
+      "success": true,
+      "msg": "手掌接触实际杆面，按到底后才开始连续45秒",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.266,
+        1.55
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "desk",
+      "success": true,
+      "msg": "陈默开始独立步行",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.266,
+        1.55
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "exitPod",
+      "success": true,
+      "msg": "阿野沿开口步行出仓",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.324999999999999,
+        1.55
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "deskBuckle",
+      "success": true,
+      "msg": "陈默开始独立步行",
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        4.062,
+        1.616
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "deskFlip",
+      "success": true,
+      "msg": "已接触真实机构，松手或接触失效即暂停",
+      "stage": "flipping",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "p": [
+        3.4760858403019887,
+        1.3483701414020144
+      ],
+      "blocked": null
+    }
+  ],
+  "contactSamples": [
+    {
+      "t": 1.5749999999999995,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001193187043037624
+        }
+      ]
+    },
+    {
+      "t": 2.0249999999999995,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001189525508366647
+        }
+      ]
+    },
+    {
+      "t": 2.4750000000000005,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011866244444485266
+        }
+      ]
+    },
+    {
+      "t": 2.9250000000000016,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011849954183900248
+        }
+      ]
+    },
+    {
+      "t": 3.3750000000000027,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011850414605318166
+        }
+      ]
+    },
+    {
+      "t": 3.8250000000000037,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011869573998041889
+        }
+      ]
+    },
+    {
+      "t": 4.275000000000005,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011904559870972151
+        }
+      ]
+    },
+    {
+      "t": 4.725000000000006,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011946340436466787
+        }
+      ]
+    },
+    {
+      "t": 5.175000000000007,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011982328214701309
+        }
+      ]
+    },
+    {
+      "t": 5.625000000000008,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011999031815848795
+        }
+      ]
+    },
+    {
+      "t": 6.075000000000009,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011998009172899864
+        }
+      ]
+    },
+    {
+      "t": 6.52500000000001,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011981946218421553
+        }
+      ]
+    },
+    {
+      "t": 6.975000000000011,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011950951641194394
+        }
+      ]
+    },
+    {
+      "t": 7.425000000000012,
+      "stage": "waiting",
+      "spool": [
+        4.032,
+        1.558
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011914625898499012
+        }
+      ]
+    },
+    {
+      "t": 7.575000000000013,
+      "stage": "slipping",
+      "spool": [
+        4.027548768766363,
+        1.5560119945913826
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011902480345531998
+        },
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009579890252992912
+        }
+      ]
+    },
+    {
+      "t": 8.025000000000013,
+      "stage": "slipping",
+      "spool": [
+        4.00084138136454,
+        1.544083962139678
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011869731173015762
+        },
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009545529509429484
+        }
+      ]
+    },
+    {
+      "t": 8.475000000000009,
+      "stage": "slipping",
+      "spool": [
+        3.9741339939627176,
+        1.5321559296879734
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011848819462138037
+        },
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009506490708407569
+        }
+      ]
+    },
+    {
+      "t": 8.925000000000004,
+      "stage": "slipping",
+      "spool": [
+        3.947426606560895,
+        1.5202278972362688
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011846846388989633
+        },
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.000948306493430837
+        }
+      ]
+    },
+    {
+      "t": 9.375,
+      "stage": "slipping",
+      "spool": [
+        3.9207192191590723,
+        1.5082998647845642
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011866195574457945
+        },
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009473663048053916
+        }
+      ]
+    },
+    {
+      "t": 9.599999999999998,
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009469291528117745
+        }
+      ]
+    },
+    {
+      "t": 10.049999999999994,
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009454204874487772
+        }
+      ]
+    },
+    {
+      "t": 10.49999999999999,
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009437137865985513
+        }
+      ]
+    },
+    {
+      "t": 10.949999999999985,
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009438943817796138
+        }
+      ]
+    },
+    {
+      "t": 11.39999999999998,
+      "stage": "slipping",
+      "spool": [
+        3.911816756691798,
+        1.5043238539673294
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009472569280274869
+        }
+      ]
+    },
+    {
+      "t": 11.624999999999979,
+      "stage": "slipping",
+      "spool": [
+        3.907365525458161,
+        1.502335848558712
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009498366569850402
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001199742322331814
+        }
+      ]
+    },
+    {
+      "t": 12.074999999999974,
+      "stage": "slipping",
+      "spool": [
+        3.8806581380563383,
+        1.4904078161070073
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009549724892798821
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001198645450999422
+        }
+      ]
+    },
+    {
+      "t": 12.52499999999997,
+      "stage": "slipping",
+      "spool": [
+        3.8539507506545156,
+        1.4784797836553039
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009576380640652794
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001195839096058177
+        }
+      ]
+    },
+    {
+      "t": 12.974999999999966,
+      "stage": "slipping",
+      "spool": [
+        3.827243363252693,
+        1.4665517512036006
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009569089307208001
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001192098204089852
+        }
+      ]
+    },
+    {
+      "t": 13.424999999999962,
+      "stage": "slipping",
+      "spool": [
+        3.8005359758508703,
+        1.454623718751897
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009544117676944477
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011882490352590658
+        }
+      ]
+    },
+    {
+      "t": 13.874999999999957,
+      "stage": "slipping",
+      "spool": [
+        3.7738285884490477,
+        1.4426956863001938
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009523054205931588
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011853760489497526
+        }
+      ]
+    },
+    {
+      "t": 14.324999999999953,
+      "stage": "slipping",
+      "spool": [
+        3.747121201047225,
+        1.4307676538484904
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009511034261599275
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011844093593632937
+        }
+      ]
+    },
+    {
+      "t": 14.774999999999949,
+      "stage": "slipping",
+      "spool": [
+        3.7204138136454024,
+        1.4188396213967869
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009495453300065913
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001185656965403328
+        }
+      ]
+    },
+    {
+      "t": 15.224999999999945,
+      "stage": "slipping",
+      "spool": [
+        3.6937064262435797,
+        1.4069115889450834
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009465764342038683
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011886551151032026
+        }
+      ]
+    },
+    {
+      "t": 15.67499999999994,
+      "stage": "slipping",
+      "spool": [
+        3.666999038841757,
+        1.3949835564933801
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.00094324423953219
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011924500722630647
+        }
+      ]
+    },
+    {
+      "t": 16.124999999999936,
+      "stage": "slipping",
+      "spool": [
+        3.6402916514399344,
+        1.3830555240416766
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009420962107930962
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011960651603849285
+        }
+      ]
+    },
+    {
+      "t": 16.574999999999932,
+      "stage": "slipping",
+      "spool": [
+        3.6135842640381117,
+        1.3711274915899732
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009446244052443739
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011987825496303196
+        }
+      ]
+    },
+    {
+      "t": 17.024999999999928,
+      "stage": "slipping",
+      "spool": [
+        3.586876876636289,
+        1.35919945913827
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009496008239354328
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011998247264973598
+        }
+      ]
+    },
+    {
+      "t": 17.474999999999923,
+      "stage": "slipping",
+      "spool": [
+        3.5601694892344664,
+        1.3472714266865664
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009540288872361617
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011997424873943124
+        }
+      ]
+    },
+    {
+      "t": 17.92499999999992,
+      "stage": "slipping",
+      "spool": [
+        3.5334621018326438,
+        1.3353433942348631
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009558190412984314
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001197536950298084
+        }
+      ]
+    },
+    {
+      "t": 18.374999999999915,
+      "stage": "slipping",
+      "spool": [
+        3.506754714430821,
+        1.3234153617831597
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009554154129699541
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011938778421410664
+        }
+      ]
+    },
+    {
+      "t": 18.82499999999991,
+      "stage": "slipping",
+      "spool": [
+        3.4800473270289984,
+        1.3114873293314562
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.000954665418958261
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011897222933495136
+        }
+      ]
+    },
+    {
+      "t": 19.274999999999906,
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009544615847079538
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001186321667818383
+        }
+      ]
+    },
+    {
+      "t": 19.724999999999902,
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009537830428608018
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011846693618199017
+        }
+      ]
+    },
+    {
+      "t": 20.174999999999898,
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009510699255284471
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011850927740222914
+        }
+      ]
+    },
+    {
+      "t": 20.624999999999893,
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009465186135930365
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.001187262405559751
+        }
+      ]
+    },
+    {
+      "t": 21.07499999999989,
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009425947477163101
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011905179640327608
+        }
+      ]
+    },
+    {
+      "t": 21.524999999999885,
+      "stage": "risk",
+      "spool": [
+        3.47,
+        1.307
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskTighten",
+          "error": 0.0009419214062883344
+        },
+        {
+          "id": "zhou",
+          "action": "deskHold",
+          "error": 0.0011941672027133536
+        }
+      ]
+    },
+    {
+      "t": 32.62499999999981,
+      "stage": "pushing",
+      "spool": [
+        3.47,
+        1.3086499999999999
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "aye",
+          "action": "deskPush",
+          "error": 0.0009080106240263703
+        }
+      ]
+    },
+    {
+      "t": 33.074999999999825,
+      "stage": "pushing",
+      "spool": [
+        3.47,
+        1.3185499999999994
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "aye",
+          "action": "deskPush",
+          "error": 0.0009097269614917057
+        }
+      ]
+    },
+    {
+      "t": 33.52499999999984,
+      "stage": "pushing",
+      "spool": [
+        3.47,
+        1.328449999999999
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "aye",
+          "action": "deskPush",
+          "error": 0.0009114375104682326
+        }
+      ]
+    },
+    {
+      "t": 33.97499999999986,
+      "stage": "pushing",
+      "spool": [
+        3.47,
+        1.3383499999999986
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "aye",
+          "action": "deskPush",
+          "error": 0.0009141428595303731
+        }
+      ]
+    },
+    {
+      "t": 50.62500000000049,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0.04875,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0010674670820675276
+        }
+      ]
+    },
+    {
+      "t": 51.07500000000051,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0.34125000000000005,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0019342614426564103
+        }
+      ]
+    },
+    {
+      "t": 51.525000000000524,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0.63375,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.000972433337182872
+        }
+      ]
+    },
+    {
+      "t": 53.85000000000061,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 0.8287499999999999,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0009364188680700265
+        }
+      ]
+    },
+    {
+      "t": 54.30000000000063,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 1.1212499999999999,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0011056877644818794
+        }
+      ]
+    },
+    {
+      "t": 54.75000000000065,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 1.4137500000000003,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0016984102667845404
+        }
+      ]
+    },
+    {
+      "t": 55.200000000000664,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 1.7062500000000007,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0009293589089758851
+        }
+      ]
+    },
+    {
+      "t": 55.65000000000068,
+      "stage": "unwinding",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 1.9987500000000011,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "ji",
+          "action": "deskUnwind",
+          "error": 0.0010292834737079227
+        }
+      ]
+    },
+    {
+      "t": 62.85000000000095,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "pressRescue",
+          "error": 9.155133597044475e-16
+        }
+      ]
+    },
+    {
+      "t": 63.30000000000097,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "pressRescue",
+          "error": 9.155133597044475e-16
+        }
+      ]
+    },
+    {
+      "t": 63.75000000000099,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "pressRescue",
+          "error": 9.155133597044475e-16
+        }
+      ]
+    },
+    {
+      "t": 64.200000000001,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "pressRescue",
+          "error": 9.155133597044475e-16
+        }
+      ]
+    },
+    {
+      "t": 64.65000000000101,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "zhou",
+          "action": "pressRescue",
+          "error": 9.155133597044475e-16
+        }
+      ]
+    },
+    {
+      "t": 75.90000000000144,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 76.35000000000146,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 76.80000000000148,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 77.25000000000149,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 77.70000000000151,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 78.15000000000153,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 78.60000000000154,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 79.05000000000156,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 79.50000000000158,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 79.9500000000016,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 80.40000000000161,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 80.85000000000163,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 81.30000000000165,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 81.75000000000166,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 82.20000000000168,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 82.6500000000017,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 83.10000000000171,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 83.55000000000173,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 84.00000000000175,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 84.45000000000176,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 84.90000000000178,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 85.3500000000018,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 85.80000000000182,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 86.25000000000183,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 86.70000000000185,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 87.15000000000187,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 87.60000000000188,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 88.0500000000019,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 88.50000000000192,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 88.95000000000194,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 89.40000000000195,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 89.85000000000197,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 90.30000000000199,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 90.750000000002,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 91.20000000000202,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 91.65000000000204,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 92.10000000000205,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 92.55000000000207,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 93.00000000000209,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 93.4500000000021,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 93.90000000000212,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 94.35000000000214,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 94.80000000000216,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 95.25000000000217,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 95.70000000000219,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 96.15000000000221,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 96.60000000000223,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 97.05000000000224,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 97.50000000000226,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 97.95000000000228,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 98.4000000000023,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 98.85000000000231,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 99.30000000000233,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 99.75000000000234,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 100.20000000000236,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 100.65000000000238,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 101.1000000000024,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 101.55000000000241,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 102.00000000000243,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 102.45000000000245,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 102.90000000000246,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 103.35000000000248,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 103.8000000000025,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 104.25000000000252,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 104.70000000000253,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 105.15000000000255,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 105.60000000000257,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 106.05000000000258,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 106.5000000000026,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 106.95000000000262,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 107.40000000000263,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 107.85000000000265,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 108.30000000000267,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 108.75000000000269,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 109.2000000000027,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 109.65000000000272,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 110.10000000000274,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 110.55000000000275,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 111.00000000000277,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 111.45000000000279,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 111.9000000000028,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 112.35000000000282,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 112.80000000000284,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 113.25000000000286,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 113.70000000000287,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 114.15000000000289,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 114.60000000000291,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 115.05000000000292,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 115.50000000000294,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 115.95000000000296,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 116.40000000000298,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 116.85000000000299,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 117.30000000000301,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 117.75000000000303,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 118.20000000000304,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 3.469446951953614e-18
+        }
+      ]
+    },
+    {
+      "t": 118.65000000000306,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 119.10000000000308,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 119.5500000000031,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 120.00000000000311,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 120.45000000000313,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 120.90000000000315,
+      "stage": "marked",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "pressRescue",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "t": 144.90000000000086,
+      "stage": "flipping",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0.07894736842105263,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "deskFlip",
+          "error": 0.0008851765137132993
+        }
+      ]
+    },
+    {
+      "t": 145.3500000000008,
+      "stage": "flipping",
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "chip": [
+        4.52,
+        1.3
+      ],
+      "turns": 2,
+      "flip": 0.5526315789473685,
+      "hands": [
+        {
+          "id": "chen",
+          "action": "deskFlip",
+          "error": 4.965068306494546e-16
+        }
+      ]
+    }
+  ],
+  "state": {
+    "mode": "desk",
+    "rule": {
+      "phase": "running",
+      "elapsed": 146.85000000000056,
+      "remaining": 1653.1499999999994,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "02:26",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 1,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 9
+    },
+    "players": {
+      "aye": {
+        "p": [
+          4.234999999999999,
+          1.578
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "zhou": {
+        "p": [
+          4.098,
+          1.544
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "cheng": {
+        "p": [
+          4.062,
+          1.58
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "ji": {
+        "p": [
+          3.4949405402984044,
+          1.327969146489118
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "chen": {
+        "p": [
+          3.4760858403019887,
+          1.3483701414020144
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "lin": {
+        "p": [
+          4.098,
+          1.616
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      }
+    },
+    "flip": 0,
+    "liftTried": false,
+    "sightDone": false,
+    "skill": null,
+    "knowledge": null,
+    "cloth": {},
+    "reflect": false,
+    "reflection": null,
+    "pawPressed": false,
+    "cat": {
+      "p": [
+        1.2,
+        1.68
+      ],
+      "yaw": 0,
+      "moving": false
+    },
+    "spool": {
+      "p": [
+        3.47,
+        1.339
+      ],
+      "yaw": 2.721553743356147,
+      "spin": -203.26824893210963,
+      "motion": null,
+      "holder": null
+    },
+    "probeIn": false,
+    "probeDone": false,
+    "first": {
+      "state": "hidden",
+      "p": [
+        -3.94,
+        0.35
+      ],
+      "owner": null
+    },
+    "second": {
+      "state": "hidden",
+      "active": true,
+      "stage": "flipped",
+      "p": [
+        4.52,
+        1.3
+      ],
+      "owner": null,
+      "world": null,
+      "turns": 2,
+      "flip": 1,
+      "attached": true,
+      "held": {},
+      "drive": null,
+      "chipY": 0,
+      "slipStart": [
+        4.032,
+        1.558
+      ],
+      "seamAligned": true
+    },
+    "pod": {
+      "door": 0.065,
+      "green": true,
+      "openAt": 121.30000000000315,
+      "occupants": {},
+      "exitPaths": {}
+    },
+    "rescueContact": null,
+    "lastHazard": {
+      "id": "aye",
+      "attempt": [
+        3.5,
+        1.2736249999999998
+      ],
+      "lastSafe": [
+        3.5,
+        1.2878749999999999
+      ],
+      "spool": [
+        3.47,
+        1.339
+      ],
+      "foot": {
+        "side": "R",
+        "point": [
+          3.5017667282640423,
+          1.2671082698711968
+        ],
+        "clearance": -0.007884541832638314,
+        "soleY": 0.006528843091197362
+      }
+    },
+    "pending": false,
+    "transfer": null,
+    "depositing": null,
+    "message": "带扣绕真实铰轴翻至外侧",
+    "events": [
+      {
+        "t": 19.05,
+        "type": "desk-risk",
+        "p": [
+          3.47,
+          1.307
+        ]
+      },
+      {
+        "t": 21.525,
+        "type": "release",
+        "id": "zhou"
+      },
+      {
+        "t": 21.525,
+        "type": "release",
+        "id": "ji"
+      },
+      {
+        "t": 21.525,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            3.4927764024941195,
+            1.2974668067970596
+          ]
+        ]
+      },
+      {
+        "t": 32.55,
+        "type": "desk-drive",
+        "id": "aye",
+        "action": "deskPush"
+      },
+      {
+        "t": 34.05,
+        "type": "desk-pushed",
+        "p": [
+          3.47,
+          1.339
+        ]
+      },
+      {
+        "t": 35.025,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            3.5,
+            1.295
+          ]
+        ]
+      },
+      {
+        "t": 37.05,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            3.5,
+            1.259
+          ]
+        ]
+      },
+      {
+        "t": 37.275,
+        "type": "hazard",
+        "id": "aye",
+        "p": [
+          3.5,
+          1.2736249999999998
+        ],
+        "foot": {
+          "side": "R",
+          "point": [
+            3.5017667282640423,
+            1.2671082698711968
+          ],
+          "clearance": -0.007884541832638314,
+          "soleY": 0.006528843091197362
+        }
+      },
+      {
+        "t": 38.55,
+        "type": "rejected",
+        "reason": "倒转两整圈露出救援标志后才可按杆",
+        "id": "zhou",
+        "action": "pressRescue"
+      },
+      {
+        "t": 38.55,
+        "type": "walk",
+        "id": "ji",
+        "path": [
+          [
+            4.119940540298404,
+            1.5629691464891178
+          ],
+          [
+            4.124940540298404,
+            1.5429691464891178
+          ],
+          [
+            4.119940540298404,
+            1.5279691464891179
+          ],
+          [
+            3.649940540298404,
+            1.2629691464891177
+          ],
+          [
+            3.4949405402984044,
+            1.327969146489118
+          ]
+        ]
+      },
+      {
+        "t": 50.55,
+        "type": "desk-drive",
+        "id": "ji",
+        "action": "deskUnwind"
+      },
+      {
+        "t": 51.75,
+        "type": "desk-pause",
+        "id": "ji",
+        "stage": "unwinding"
+      },
+      {
+        "t": 51.75,
+        "type": "release",
+        "id": "ji"
+      },
+      {
+        "t": 53.775,
+        "type": "desk-drive",
+        "id": "ji",
+        "action": "deskUnwind"
+      },
+      {
+        "t": 55.725,
+        "type": "desk-mark",
+        "turns": 2
+      },
+      {
+        "t": 56.775,
+        "type": "walk",
+        "id": "zhou",
+        "path": [
+          [
+            4.266,
+            1.55
+          ]
+        ]
+      },
+      {
+        "t": 62.775,
+        "type": "rescue-contact",
+        "id": "zhou"
+      },
+      {
+        "t": 64.8,
+        "type": "rescue-reset",
+        "id": "zhou",
+        "reason": "release"
+      },
+      {
+        "t": 64.8,
+        "type": "release",
+        "id": "zhou"
+      },
+      {
+        "t": 64.8,
+        "type": "walk",
+        "id": "zhou",
+        "path": [
+          [
+            4.098,
+            1.544
+          ]
+        ]
+      },
+      {
+        "t": 69.825,
+        "type": "walk",
+        "id": "chen",
+        "path": [
+          [
+            4.082,
+            1.64
+          ],
+          [
+            4.107,
+            1.645
+          ],
+          [
+            4.266,
+            1.55
+          ]
+        ]
+      },
+      {
+        "t": 75.825,
+        "type": "rescue-contact",
+        "id": "chen"
+      },
+      {
+        "t": 121.05,
+        "type": "rescue-complete",
+        "id": "chen"
+      },
+      {
+        "t": 123.825,
+        "type": "walk",
+        "id": "chen",
+        "path": [
+          [
+            4.102,
+            1.645
+          ],
+          [
+            4.082,
+            1.64
+          ],
+          [
+            4.062,
+            1.616
+          ]
+        ]
+      },
+      {
+        "t": 129.825,
+        "type": "pod-exit-start",
+        "id": "aye"
+      },
+      {
+        "t": 131.7,
+        "type": "pod-exited",
+        "id": "aye",
+        "p": [
+          4.234999999999999,
+          1.578
+        ]
+      },
+      {
+        "t": 132.825,
+        "type": "walk",
+        "id": "chen",
+        "path": [
+          [
+            3.4760858403019887,
+            1.3483701414020144
+          ]
+        ]
+      },
+      {
+        "t": 144.825,
+        "type": "desk-drive",
+        "id": "chen",
+        "action": "deskFlip"
+      },
+      {
+        "t": 145.8,
+        "type": "desk-flipped"
+      }
+    ],
+    "final": {
+      "keyHolder": null,
+      "keyWorld": null,
+      "dropped": null,
+      "operation": null
+    }
+  },
+  "pageErrors": [],
+  "scope": "actual desk slip, push, planted crossing, rewind, continuous rescue and 180-degree buckle flip; not full second chip"
+}

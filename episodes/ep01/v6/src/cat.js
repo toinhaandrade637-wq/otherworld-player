@@ -82,6 +82,10 @@ function build(T){
    placeLeg(upper,shoulder,elbow);placeLeg(fore,elbow,wrist);}
   let attention=q.t>=58&&q.t<403||q.t>=1390&&q.t<1618;head.rotation.y=attention?.09*Math.sin(q.t*.48):0;ears[0].rotation.z=attention?.12*Math.sin(q.t*1.8):0;
  }
+ // Fallback is also a neutral white sculptural study, never a coloured
+ // rendition of a scan. Its separate geometry is not a contact-proof rig.
+ const clay=new T.MeshStandardMaterial({name:'EP01_cat_white_clay',color:0xe7e5df,roughness:.88,metalness:0,envMapIntensity:.34,vertexColors:false});
+ group.traverse(o=>{if(o.isMesh){o.material=clay;if(o.isInstancedMesh)o.instanceColor=null;}});
  update({paw:0,t:0});return{group,update};
 }
 root.EP01Cat={build};
