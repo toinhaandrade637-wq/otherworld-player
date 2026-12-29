@@ -1,0 +1,5368 @@
+{
+  "materials": 695,
+  "contact": {
+    "deskFootToTop": [
+      -0.007,
+      -0.007
+    ],
+    "glassBaseToTop": 0.022,
+    "actualRoomMeters": [
+      16,
+      9
+    ]
+  },
+  "potentialMapIssues": [],
+  "room": {
+    "floor12cmBoards": {
+      "name": "floor12cmBoards",
+      "mesh": {
+        "min": [
+          -7.999,
+          0,
+          -4.499
+        ],
+        "max": [
+          8,
+          0,
+          4.499
+        ],
+        "size": [
+          15.999,
+          0,
+          8.998
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "0757809b-612a-4159-8aad-fb47abeeb84b",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.47,
+            0.47
+          ],
+          "bumpScale": 1,
+          "env": 0.41,
+          "map": {
+            "uuid": "24e70d65-1dbd-4b16-ad2d-a7c4d12f8e3a",
+            "source": "procedural",
+            "width": 66,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "df3b1e3e-1c3d-43bd-91fd-a62b113d521e",
+            "source": "board_nor_gl.jpg",
+            "width": 131,
+            "height": 2048,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "22bfef96-aec6-4f1d-8a9e-628ef9ba69ee",
+            "source": "procedural",
+            "width": 66,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "rug": {
+      "name": "rug",
+      "mesh": {
+        "min": [
+          -4.825,
+          0.006,
+          -2.075
+        ],
+        "max": [
+          3.625,
+          0.006,
+          2.875
+        ],
+        "size": [
+          8.45,
+          0,
+          4.95
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "22fc816a-7ef2-4b6d-8cfb-388155c1ff46",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 0.99,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.88,
+            0.88
+          ],
+          "bumpScale": 1,
+          "env": 0.085,
+          "map": {
+            "uuid": "edaeb9cd-d5b5-4188-af48-287d9fad023a",
+            "source": "procedural",
+            "width": 1536,
+            "height": 900,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "ff72f8e9-e91e-421b-ae60-3de5feeed481",
+            "source": "dirty_carpet_nor_gl.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              56,
+              34
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "4ca2f98c-d3e4-41e3-836d-938ed54adf07",
+            "source": "dirty_carpet_rough.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              56,
+              34
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "rearConcretePanel": {
+      "name": "rearConcretePanel",
+      "mesh": {
+        "min": [
+          -7.9975,
+          0.003,
+          -4.5035
+        ],
+        "max": [
+          -6.0025,
+          1.372,
+          -4.4905
+        ],
+        "size": [
+          1.995,
+          1.369,
+          0.013
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "b6986178-15fa-4da0-ae4d-9c2f7ca14831",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "efefef",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 0.0018,
+          "env": 0.27,
+          "map": {
+            "uuid": "0280a8cc-ea78-4b03-bdd1-de50311b9eca",
+            "source": "procedural",
+            "width": 768,
+            "height": 768,
+            "repeat": [
+              1.84,
+              1.26
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "0d5fe658-550a-4fcf-8288-169613989850",
+            "source": "procedural",
+            "width": 768,
+            "height": 768,
+            "repeat": [
+              1.84,
+              1.26
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "91f5132f-5b02-4e1e-8b35-1af75cc44ac7",
+            "source": "procedural",
+            "width": 768,
+            "height": 768,
+            "repeat": [
+              1.84,
+              1.26
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "eastWovenInset": {
+      "name": "eastWovenInset",
+      "mesh": {
+        "min": [
+          7.982,
+          0.05,
+          -4.4275
+        ],
+        "max": [
+          7.982,
+          2.69,
+          -3.279167
+        ],
+        "size": [
+          0,
+          2.64,
+          1.148333
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "5122c2de-d299-4e14-9196-7b824a671333",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "e4d1b8",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.78,
+            0.78
+          ],
+          "bumpScale": 1,
+          "env": 0.23,
+          "map": {
+            "uuid": "c396fdb0-cc5a-4101-a68c-e9e2386c93ff",
+            "source": "procedural",
+            "width": 512,
+            "height": 512,
+            "repeat": [
+              4.784722222222223,
+              11.000000000000002
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "84c18dc9-60d3-4553-a8df-380e16a4eb56",
+            "source": "procedural",
+            "width": 512,
+            "height": 512,
+            "repeat": [
+              4.784722222222223,
+              11.000000000000002
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "9bd6e71c-e985-4b48-a66b-eda7255e05fc",
+            "source": "procedural",
+            "width": 512,
+            "height": 512,
+            "repeat": [
+              4.784722222222223,
+              11.000000000000002
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "referencePart_sofa": {
+      "name": "referencePart_sofa",
+      "mesh": {
+        "min": [
+          -4.984827,
+          0.0562,
+          -1.987748
+        ],
+        "max": [
+          -1.68489,
+          0.786911,
+          1.962115
+        ],
+        "size": [
+          3.299937,
+          0.730711,
+          3.949864
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "acf196bb-2670-4cb2-847c-622b6a83aa2c",
+          "name": "sofaFabricRound2_base",
+          "type": "MeshPhysicalMaterial",
+          "color": "d7c2c8",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "bumpScale": 1,
+          "env": 0.1,
+          "map": {
+            "uuid": "0078f33f-be84-4963-be3b-7ca3746de07a",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "b8ac2f98-4e84-484a-93c2-84b8a22293a3",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "d29fb7ff-e311-4711-bcd9-5910f6db61fa",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "f905fa0b-59d9-49b4-9029-9e77b2017d1a",
+          "name": "sofaFabricRound2",
+          "type": "MeshPhysicalMaterial",
+          "color": "ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "bumpScale": 1,
+          "env": 0.1,
+          "map": {
+            "uuid": "0078f33f-be84-4963-be3b-7ca3746de07a",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "b8ac2f98-4e84-484a-93c2-84b8a22293a3",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "d29fb7ff-e311-4711-bcd9-5910f6db61fa",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "c146a47e-a438-4e33-beae-9572fa48bd3c",
+          "name": "sofaSewingCord",
+          "type": "MeshStandardMaterial",
+          "color": "491c2a",
+          "roughness": 0.995,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "7c264d39-eda8-4163-98ea-4f166bb40243",
+          "name": "sofaFabricRound2_back",
+          "type": "MeshPhysicalMaterial",
+          "color": "e9dde0",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "bumpScale": 1,
+          "env": 0.1,
+          "map": {
+            "uuid": "0078f33f-be84-4963-be3b-7ca3746de07a",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "b8ac2f98-4e84-484a-93c2-84b8a22293a3",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "d29fb7ff-e311-4711-bcd9-5910f6db61fa",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "18e99d75-08f2-4dde-9b55-0365a9cab4ee",
+          "name": "sofaLoosePillowFabricRound2",
+          "type": "MeshPhysicalMaterial",
+          "color": "ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.49,
+            0.49
+          ],
+          "bumpScale": 1,
+          "env": 0.17,
+          "map": {
+            "uuid": "adfa69f0-b410-445a-8be9-d50ff23ece2c",
+            "source": "procedural",
+            "width": 512,
+            "height": 512,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "206c4378-b4c6-41d0-bc79-6236361da77d",
+            "source": "rough_linen_nor_gl.jpg",
+            "width": 1022,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "29685e2d-8ab8-499e-a18a-b4839a26c950",
+            "source": "rough_linen_rough.jpg",
+            "width": 1022,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "d4dd1d61-18f0-4b83-be66-74bd5428de14",
+          "name": "sofaLoosePillowFabricRound2",
+          "type": "MeshPhysicalMaterial",
+          "color": "e6d4b5",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.49,
+            0.49
+          ],
+          "bumpScale": 1,
+          "env": 0.17,
+          "map": {
+            "uuid": "adfa69f0-b410-445a-8be9-d50ff23ece2c",
+            "source": "procedural",
+            "width": 512,
+            "height": 512,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "206c4378-b4c6-41d0-bc79-6236361da77d",
+            "source": "rough_linen_nor_gl.jpg",
+            "width": 1022,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "29685e2d-8ab8-499e-a18a-b4839a26c950",
+            "source": "rough_linen_rough.jpg",
+            "width": 1022,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "7cb884cd-a4b9-4c0d-ab50-a096f103df62",
+          "name": "blueGrayWovenThrowCloth",
+          "type": "MeshPhysicalMaterial",
+          "color": "ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 1,
+          "env": 0.12,
+          "map": {
+            "uuid": "e9919cd2-2fad-4e17-a60a-36f648eaefc5",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "6ad98cf2-0514-4350-8cf6-e1a4460d6657",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "29685e2d-8ab8-499e-a18a-b4839a26c950",
+            "source": "rough_linen_rough.jpg",
+            "width": 1022,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "59418358-559c-4a10-8282-706934769b63",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "677985",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "sofaUpholsteryBase": {
+      "name": "sofaUpholsteryBase",
+      "mesh": {
+        "min": [
+          -4.949889,
+          0.0562,
+          -1.945529
+        ],
+        "max": [
+          -1.808512,
+          0.309718,
+          1.806176
+        ],
+        "size": [
+          3.141376,
+          0.253517,
+          3.751705
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "acf196bb-2670-4cb2-847c-622b6a83aa2c",
+          "name": "sofaFabricRound2_base",
+          "type": "MeshPhysicalMaterial",
+          "color": "d7c2c8",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "bumpScale": 1,
+          "env": 0.1,
+          "map": {
+            "uuid": "0078f33f-be84-4963-be3b-7ca3746de07a",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "b8ac2f98-4e84-484a-93c2-84b8a22293a3",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "d29fb7ff-e311-4711-bcd9-5910f6db61fa",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "writingDeskStructure": {
+      "name": "writingDeskStructure",
+      "mesh": {
+        "min": [
+          4.639,
+          0,
+          -1.051
+        ],
+        "max": [
+          6.121,
+          0.779,
+          2.101
+        ],
+        "size": [
+          1.482,
+          0.779,
+          3.152
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "e3e3a6b4-5940-4e48-89b4-c7991f6cd1c1",
+          "name": "deskWarmOakSlab",
+          "type": "MeshStandardMaterial",
+          "color": "e1c9ab",
+          "roughness": 0.87,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.25,
+            0.25
+          ],
+          "bumpScale": 1,
+          "env": 0.35,
+          "map": {
+            "uuid": "f4ac46e6-4a4d-4e79-ba3f-9b02855cb939",
+            "source": "oak_wood_planks_diff.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "a13d8ba1-6c5a-46d3-9e0f-5cbdb1950bb7",
+            "source": "oak_wood_planks_nor_gl.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "03559783-01ec-43e7-968d-f3af7caa6876",
+            "source": "oak_wood_planks_rough.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "05db13a3-72e6-476d-afc4-c79656602dd0",
+          "name": "deskHonedTravertine",
+          "type": "MeshStandardMaterial",
+          "color": "f7f5ef",
+          "roughness": 0.91,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.28,
+            0.28
+          ],
+          "bumpScale": 1,
+          "env": 0.34,
+          "map": {
+            "uuid": "a675579f-d75f-4a8e-8075-2fd17d412de0",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "69bcc5cc-5974-40e3-9b8f-38a1e75d12b1",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "68b2b157-8166-4696-8191-49014072acb7",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "deskStoneSlab": {
+      "name": "deskStoneSlab",
+      "mesh": {
+        "min": [
+          4.639,
+          0.721,
+          -1.051
+        ],
+        "max": [
+          6.121,
+          0.779,
+          2.101
+        ],
+        "size": [
+          1.482,
+          0.058,
+          3.152
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "e3e3a6b4-5940-4e48-89b4-c7991f6cd1c1",
+          "name": "deskWarmOakSlab",
+          "type": "MeshStandardMaterial",
+          "color": "e1c9ab",
+          "roughness": 0.87,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.25,
+            0.25
+          ],
+          "bumpScale": 1,
+          "env": 0.35,
+          "map": {
+            "uuid": "f4ac46e6-4a4d-4e79-ba3f-9b02855cb939",
+            "source": "oak_wood_planks_diff.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "a13d8ba1-6c5a-46d3-9e0f-5cbdb1950bb7",
+            "source": "oak_wood_planks_nor_gl.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "03559783-01ec-43e7-968d-f3af7caa6876",
+            "source": "oak_wood_planks_rough.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "deskStonePedestal": {
+      "name": "deskStonePedestal",
+      "mesh": {
+        "min": [
+          5.114,
+          0,
+          -0.521
+        ],
+        "max": [
+          5.646,
+          0.728,
+          0.011
+        ],
+        "size": [
+          0.532,
+          0.728,
+          0.532
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "05db13a3-72e6-476d-afc4-c79656602dd0",
+          "name": "deskHonedTravertine",
+          "type": "MeshStandardMaterial",
+          "color": "f7f5ef",
+          "roughness": 0.91,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.28,
+            0.28
+          ],
+          "bumpScale": 1,
+          "env": 0.34,
+          "map": {
+            "uuid": "a675579f-d75f-4a8e-8075-2fd17d412de0",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "69bcc5cc-5974-40e3-9b8f-38a1e75d12b1",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "68b2b157-8166-4696-8191-49014072acb7",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "glassTableRoundGlass": {
+      "name": "glassTableRoundGlass",
+      "mesh": {
+        "min": [
+          -2.132,
+          0.454,
+          0.208
+        ],
+        "max": [
+          -1.108,
+          0.466,
+          1.232
+        ],
+        "size": [
+          1.024,
+          0.012,
+          1.024
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "4fee0fa6-ed69-4476-95ae-0edbea4d0e58",
+          "name": "thickTemperedGlassTop",
+          "type": "MeshPhysicalMaterial",
+          "color": "e0eae3",
+          "roughness": 0.065,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.115,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1.13,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "glassTableBrushedPedestal": {
+      "name": "glassTableBrushedPedestal",
+      "mesh": {
+        "min": [
+          -1.849,
+          0.006,
+          0.491
+        ],
+        "max": [
+          -1.391,
+          0.432,
+          0.949
+        ],
+        "size": [
+          0.458,
+          0.426,
+          0.458
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "c9bae735-7d6e-44a5-b3e8-40ca00df50ef",
+          "name": "glassPedestalBronze",
+          "type": "MeshPhysicalMaterial",
+          "color": "c7bdaa",
+          "roughness": 0.42,
+          "metalness": 0.87,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 0.0006,
+          "env": 0.73,
+          "map": {
+            "uuid": "51ac3aaa-b77d-4129-aad2-2e9680dc1bff",
+            "source": "procedural",
+            "width": 512,
+            "height": 128,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": null,
+          "rough": null,
+          "bump": {
+            "uuid": "39b04abd-967d-4e39-92e5-3a4d95bc173e",
+            "source": "procedural",
+            "width": 512,
+            "height": 128,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          }
+        }
+      ]
+    },
+    "orangeTableStructure": {
+      "name": "orangeTableStructure",
+      "mesh": {
+        "min": [
+          -0.936,
+          0.006,
+          -0.206
+        ],
+        "max": [
+          0.056,
+          0.585,
+          0.786
+        ],
+        "size": [
+          0.992,
+          0.579,
+          0.992
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "fe8f9ab9-c27b-4486-a94c-d84a23cc87de",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "3c3129",
+          "roughness": 0.92,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "f6b18488-7f6d-43e6-ac3d-ba98406ba0de",
+          "name": "ochreTableLacquer",
+          "type": "MeshPhysicalMaterial",
+          "color": "ffffff",
+          "roughness": 0.69,
+          "metalness": 0.015,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.24,
+          "map": {
+            "uuid": "1ce41d11-0d0b-4581-af8b-d207c0fe65e6",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "d8e1f466-34a4-4ca9-93d4-62e5463966ef",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "98523b",
+          "roughness": 0.76,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "0a312877-3308-4e80-9003-5f5f425810fe",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "6f6050",
+          "roughness": 0.8160000000000001,
+          "metalness": 0.64,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.19
+          ],
+          "bumpScale": 1,
+          "env": 0.48,
+          "map": null,
+          "normal": {
+            "uuid": "e2f67a70-6c1f-4ab1-a12b-b511b5d8d9fb",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "df0c7d14-9395-4743-a5c2-ec0562ed3ff7",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "f93bdbf9-66c4-4a06-acec-08c90289f64e",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "6f6050",
+          "roughness": 0.8160000000000001,
+          "metalness": 0.64,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.19
+          ],
+          "bumpScale": 1,
+          "env": 0.48,
+          "map": null,
+          "normal": {
+            "uuid": "e2f67a70-6c1f-4ab1-a12b-b511b5d8d9fb",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "df0c7d14-9395-4743-a5c2-ec0562ed3ff7",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "2c4114a0-ff1f-4f57-8695-f374bbe3e7fd",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "6f6050",
+          "roughness": 0.8160000000000001,
+          "metalness": 0.64,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.19
+          ],
+          "bumpScale": 1,
+          "env": 0.48,
+          "map": null,
+          "normal": {
+            "uuid": "e2f67a70-6c1f-4ab1-a12b-b511b5d8d9fb",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "df0c7d14-9395-4743-a5c2-ec0562ed3ff7",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "6cb98dff-abc6-4658-ba17-267ae0153dd2",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "6f6050",
+          "roughness": 0.8160000000000001,
+          "metalness": 0.64,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.19
+          ],
+          "bumpScale": 1,
+          "env": 0.48,
+          "map": null,
+          "normal": {
+            "uuid": "e2f67a70-6c1f-4ab1-a12b-b511b5d8d9fb",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "df0c7d14-9395-4743-a5c2-ec0562ed3ff7",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "ec4e6ded-3a9d-476a-8b0e-e982d16d4400",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "6f6050",
+          "roughness": 0.8160000000000001,
+          "metalness": 0.64,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.19
+          ],
+          "bumpScale": 1,
+          "env": 0.48,
+          "map": null,
+          "normal": {
+            "uuid": "e2f67a70-6c1f-4ab1-a12b-b511b5d8d9fb",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "df0c7d14-9395-4743-a5c2-ec0562ed3ff7",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "beaee8a9-195f-4aa2-9b19-b9856a593492",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "6f6050",
+          "roughness": 0.8160000000000001,
+          "metalness": 0.64,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.19
+          ],
+          "bumpScale": 1,
+          "env": 0.48,
+          "map": null,
+          "normal": {
+            "uuid": "e2f67a70-6c1f-4ab1-a12b-b511b5d8d9fb",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "df0c7d14-9395-4743-a5c2-ec0562ed3ff7",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "06b82e7e-0cf1-423b-9994-9f299ceba4dc",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "d5e7e2",
+          "roughness": 0.065,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.27,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.95,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "sideTableStructure": {
+      "name": "sideTableStructure",
+      "mesh": {
+        "min": [
+          -1.055,
+          0.006,
+          -0.835
+        ],
+        "max": [
+          -0.585,
+          0.4408,
+          -0.365
+        ],
+        "size": [
+          0.47,
+          0.4348,
+          0.47
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "7b4e36b6-d68d-4866-9a9f-963d45108279",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "2d2d2a",
+          "roughness": 0.47,
+          "metalness": 0.36,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "3f485562-2a65-479b-8c73-713fb1bddd7d",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "666259",
+          "roughness": 0.49,
+          "metalness": 0.41,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "openRedTinWall": {
+      "name": "openRedTinWall",
+      "mesh": {
+        "min": [
+          -2.85,
+          0.008,
+          2.41
+        ],
+        "max": [
+          -2.43,
+          0.101,
+          2.83
+        ],
+        "size": [
+          0.42,
+          0.093,
+          0.42
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "1664faf8-3cc0-408e-ad11-4880c07fa2ee",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "742719",
+          "roughness": 0.43,
+          "metalness": 0.12,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.45,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "ThirdChairBarb": {
+      "name": "ThirdChairBarb",
+      "mesh": {
+        "min": [
+          1.497538,
+          0.006,
+          1.6375
+        ],
+        "max": [
+          1.502462,
+          0.0245,
+          1.6425
+        ],
+        "size": [
+          0.004924,
+          0.0185,
+          0.005
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "1d9f4307-67cc-46d2-b191-236c68ff0f0a",
+          "name": "ThirdChairBarb_longitudinal_oak",
+          "type": "MeshStandardMaterial",
+          "color": "9d805d",
+          "roughness": 0.94,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 1,
+          "env": 0.28,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "fcef9e91-f9eb-4ab6-87b6-4c64cc964cb4",
+          "name": "ThirdChairBarb_cross_cut_oak",
+          "type": "MeshStandardMaterial",
+          "color": "9d805d",
+          "roughness": 0.94,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.28,
+          "map": {
+            "uuid": "107e6134-7b16-4016-a7f0-4276dfdca70f",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "7f787e9f-f6f6-4f65-8375-215be1a179ce",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "32d692d5-3bee-4310-b6ec-8efef3bdb017",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    }
+  },
+  "mechanisms": {
+    "shaft": {
+      "mesh": {
+        "min": [
+          -3.757,
+          0.0151,
+          2.789
+        ],
+        "max": [
+          -3.751,
+          0.0211,
+          2.831
+        ],
+        "size": [
+          0.006,
+          0.006,
+          0.042
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "5380a19d-a7d2-43eb-9225-059f7e419fcb",
+          "name": "solid_wood_longitudinal_grain",
+          "type": "MeshStandardMaterial",
+          "color": "f4e5cc",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "cc578db5-6d32-4021-97a1-6418b4e74ee3",
+          "name": "solid_wood_longitudinal_grain_sawn_end",
+          "type": "MeshStandardMaterial",
+          "color": "f4e5cc",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "107e6134-7b16-4016-a7f0-4276dfdca70f",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "7f787e9f-f6f6-4f65-8375-215be1a179ce",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "32d692d5-3bee-4310-b6ec-8efef3bdb017",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "bf137835-abd2-45c7-a069-b0426bbe3fb3",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "b7bab2",
+          "roughness": 0.49,
+          "metalness": 0.94,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "7f13e8dd-bb5b-40d1-8092-de4c8f5fba55",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "302b26",
+          "roughness": 0.95,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "slotPlate": {
+      "mesh": {
+        "min": [
+          -4.287,
+          -0.5,
+          -0.0235
+        ],
+        "max": [
+          4.5249,
+          0.5,
+          2.98
+        ],
+        "size": [
+          8.8119,
+          1,
+          3.0035
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "6b8cf2e3-258c-48dc-b35a-912616a3ec71",
+          "name": "desk_latch_dark_oxidized_steel",
+          "type": "MeshStandardMaterial",
+          "color": "41403a",
+          "roughness": 0.79,
+          "metalness": 0.5,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.27,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "bbea890a-77fe-4c40-a6a9-a9b95f858956",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "d0bfa1",
+          "roughness": 0.95,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 0.00014,
+          "env": 1,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "759623b7-0395-4760-9d65-103975858de2",
+          "name": "second_chip_clear_polycarbonate",
+          "type": "MeshPhysicalMaterial",
+          "color": "e1efeb",
+          "roughness": 0.105,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.13,
+          "ior": 1.49,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.74,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "bed28ab0-03aa-40e4-95f9-fddf0d6a453d",
+          "name": "desk_guide_brushed_steel",
+          "type": "MeshPhysicalMaterial",
+          "color": "b4b3ae",
+          "roughness": 0.55,
+          "metalness": 0.92,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.55,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "205236f2-012b-494f-aabf-b608b133ff9f",
+          "name": "desk_guide_endgrain",
+          "type": "MeshStandardMaterial",
+          "color": "f5ebd3",
+          "roughness": 0.93,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 0.00018,
+          "env": 0.17,
+          "map": {
+            "uuid": "107e6134-7b16-4016-a7f0-4276dfdca70f",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "7f787e9f-f6f6-4f65-8375-215be1a179ce",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "32d692d5-3bee-4310-b6ec-8efef3bdb017",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "cb2b4071-09cd-4a6a-9d2e-db75186aaf13",
+          "name": "desk_guide_aged_longgrain",
+          "type": "MeshStandardMaterial",
+          "color": "f5ebd3",
+          "roughness": 0.93,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 0.00018,
+          "env": 0.17,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "f3507d32-e201-45ae-b7f5-b36705b3d24a",
+          "name": "desk_return_flax_039mm_weave",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.4,
+            0.4
+          ],
+          "bumpScale": 0.00012,
+          "env": 0.11,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "1f94724b-d016-42e9-9d33-a00d5d776b4b",
+          "name": "desk_buckle_tarnished_brass",
+          "type": "MeshPhysicalMaterial",
+          "color": "927747",
+          "roughness": 0.53,
+          "metalness": 0.9,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.64,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "f44ffadf-915f-4aa7-a463-4eca483fecc9",
+          "name": "third_flax_real_0p39mm_weave",
+          "type": "MeshStandardMaterial",
+          "color": "e8d8bf",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.4,
+            0.4
+          ],
+          "bumpScale": 1,
+          "env": 0.35,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "2a4da88a-c59a-431e-94f1-db3ec02b7fc0",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "77654d",
+          "roughness": 0.94,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "ac41d828-6aef-4e5d-b34e-176fadb43864",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "a9976c",
+          "roughness": 0.44,
+          "metalness": 0.85,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "548cfbe4-6ab4-4597-bb66-110e65859c2b",
+          "name": "unnamed",
+          "type": "MeshBasicMaterial",
+          "color": "ffedb1",
+          "roughness": null,
+          "metalness": null,
+          "transparent": true,
+          "opacity": 0.65,
+          "ior": null,
+          "transmission": null,
+          "normalScale": null,
+          "bumpScale": null,
+          "env": null,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "e5b3ecd1-d4c0-4f2e-bfe5-f3ff966fe91a",
+          "name": "unnamed",
+          "type": "MeshBasicMaterial",
+          "color": "f5d987",
+          "roughness": null,
+          "metalness": null,
+          "transparent": true,
+          "opacity": 0.58,
+          "ior": null,
+          "transmission": null,
+          "normalScale": null,
+          "bumpScale": null,
+          "env": null,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "7fb3cbdc-a0ff-40f3-b8ed-92b389ce8f04",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "383c34",
+          "roughness": 0.99,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.07,
+            0.07
+          ],
+          "bumpScale": 1,
+          "env": 0.15,
+          "map": null,
+          "normal": {
+            "uuid": "5c3f2cc1-3824-4b62-b7c8-fddfb28eaae4",
+            "source": "hessian_380_nor_gl.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "410fd03a-bba9-4ebd-8a6c-4e8248d6d71b",
+            "source": "hessian_380_rough.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "68861788-6c49-4d7f-b21a-dc8e9193d638",
+          "name": "embossed_mint_rubber_pad",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.31,
+            0.31
+          ],
+          "bumpScale": 1,
+          "env": 0.16,
+          "map": {
+            "uuid": "53d7152a-383a-4fda-a17c-b4e1b6ca8760",
+            "source": "procedural",
+            "width": 1024,
+            "height": 683,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "effafd86-3e36-4be6-98c7-f88ca1fc513a",
+            "source": "procedural",
+            "width": 1024,
+            "height": 683,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "553b8e2d-ae4c-4073-a770-a02de8e3e4aa",
+            "source": "procedural",
+            "width": 1024,
+            "height": 683,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "bf137835-abd2-45c7-a069-b0426bbe3fb3",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "b7bab2",
+          "roughness": 0.49,
+          "metalness": 0.94,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "7f13e8dd-bb5b-40d1-8092-de4c8f5fba55",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "302b26",
+          "roughness": 0.95,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "e6aa726e-68b9-4909-8b1e-882292813de2",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "98866a",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "903d67f8-ecc9-4514-9284-f7c5e49df723",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "98866a",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "b5586e32-cc6b-4a56-88b8-fb60d752205d",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "98866a",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "8df5491f-22c6-480a-a166-c565868ece2c",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "68796c",
+          "roughness": 0.68,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "a6f7ee22-0dca-4596-8729-e6776d9010d6",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "565951",
+          "roughness": 0.67,
+          "metalness": 0.79,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "85c3801d-01ed-4c20-8744-0b390b70571c",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "68796c",
+          "roughness": 0.68,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "e645b44a-928b-4ac1-bc99-9e359c905fba",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "68796c",
+          "roughness": 0.68,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "f0aa89ba-365d-42e7-8c90-313b79335f60",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "68796c",
+          "roughness": 0.68,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "f1cb8097-648e-4beb-b080-cf6407896d0c",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "68796c",
+          "roughness": 0.68,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "b73a076c-e33c-4840-a960-2d1825c0b54b",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "68796c",
+          "roughness": 0.68,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "5380a19d-a7d2-43eb-9225-059f7e419fcb",
+          "name": "solid_wood_longitudinal_grain",
+          "type": "MeshStandardMaterial",
+          "color": "f4e5cc",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "cc578db5-6d32-4021-97a1-6418b4e74ee3",
+          "name": "solid_wood_longitudinal_grain_sawn_end",
+          "type": "MeshStandardMaterial",
+          "color": "f4e5cc",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "107e6134-7b16-4016-a7f0-4276dfdca70f",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "7f787e9f-f6f6-4f65-8375-215be1a179ce",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "32d692d5-3bee-4310-b6ec-8efef3bdb017",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "1eff745b-c963-4a79-909b-bb8a0527cd71",
+          "name": "plywood_cut_edge",
+          "type": "MeshStandardMaterial",
+          "color": "b3956c",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "4ae9fa5e-da7a-4542-8112-545d6664772c",
+          "name": "plywood_light_veneer",
+          "type": "MeshStandardMaterial",
+          "color": "ead5af",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "5c18f519-2a73-486a-9a12-663ef83717a8",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "43494a",
+          "roughness": 0.93,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "237a5282-0509-4fdc-a4a1-4bcceea304e7",
+          "name": "ground_acrylic_edge",
+          "type": "MeshStandardMaterial",
+          "color": "e5e8df",
+          "roughness": 0.46,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.38,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "0c0cc1b0-88b2-41cc-a22e-944db8c8f0dd",
+          "name": "polycarbonate_sheet",
+          "type": "MeshPhysicalMaterial",
+          "color": "d4ddd7",
+          "roughness": 0.165,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.08,
+          "ior": 1.49,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1.03,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "28155d89-c3a1-438b-83a9-9be013d2df62",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "454744",
+          "roughness": 0.79,
+          "metalness": 0.56,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "819f07d3-99e2-417e-a9d5-b519f1fff79e",
+          "name": "recessed_rescue_signal_glass",
+          "type": "MeshStandardMaterial",
+          "color": "9aa59d",
+          "roughness": 0.63,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "8ffe8360-77d8-4073-a921-93e6f2edff6c",
+          "name": "unnamed",
+          "type": "MeshBasicMaterial",
+          "color": "ffffff",
+          "roughness": null,
+          "metalness": null,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": null,
+          "bumpScale": null,
+          "env": null,
+          "map": {
+            "uuid": "549857e1-0891-411c-a4cd-ea4f602c7d63",
+            "source": "procedural",
+            "width": 512,
+            "height": 216,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "5e3f225c-98b9-4bc1-b0e2-cee54af68401",
+          "name": "sofa_dustcover_flax",
+          "type": "MeshStandardMaterial",
+          "color": "5a4b3a",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.51,
+            0.51
+          ],
+          "bumpScale": 1,
+          "env": 0.13,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "76923b6f-f4f3-495e-85b6-3a13135fdec7",
+          "name": "sofa_aged_oak",
+          "type": "MeshStandardMaterial",
+          "color": "9a8060",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "7d26ac0a-68c7-4398-9b17-ec7f34b9c87d",
+          "name": "sofa_aged_oak_sawn_end",
+          "type": "MeshStandardMaterial",
+          "color": "9a8060",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.48,
+            0.48
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "107e6134-7b16-4016-a7f0-4276dfdca70f",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "7f787e9f-f6f6-4f65-8375-215be1a179ce",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "32d692d5-3bee-4310-b6ec-8efef3bdb017",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "aafb2d4e-8c49-40c1-ba09-8d72e4b0d6c1",
+          "name": "sofa_dustcover_flax",
+          "type": "MeshStandardMaterial",
+          "color": "5a4b3a",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.51,
+            0.51
+          ],
+          "bumpScale": 1,
+          "env": 0.13,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "2517d8ae-3972-49e3-9728-7606a3aee0b4",
+          "name": "unnamed",
+          "type": "MeshBasicMaterial",
+          "color": "f0c372",
+          "roughness": null,
+          "metalness": null,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": null,
+          "bumpScale": null,
+          "env": null,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "adeb93f1-0190-4bf6-8773-f3e3c8fc5571",
+          "name": "aged_tiger_paper",
+          "type": "MeshStandardMaterial",
+          "color": "d3bd91",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": {
+            "uuid": "716f476a-4939-4c17-81c3-17bdebd2fcdc",
+            "source": "under_sofa_tiger.jpg",
+            "width": 520,
+            "height": 440,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "631e8d31-4c1e-4a75-b3e9-dfbedb745da6",
+          "name": "coarse_flax_weave_0p39mm",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.4,
+            0.4
+          ],
+          "bumpScale": 1,
+          "env": 0.35,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "90dbbc05-9709-4fce-9df6-9284366c2851",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "b4a089",
+          "roughness": 0.94,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "06692465-2e3b-4771-ba21-63e93f54c4b8",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "bfc0aa",
+          "roughness": 0.22,
+          "metalness": 1,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "439efdf8-0d79-4b3e-a936-ddf34daac3ea",
+          "name": "double_fold_woven_selvage",
+          "type": "MeshStandardMaterial",
+          "color": "baa78d",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.4,
+            0.4
+          ],
+          "bumpScale": 1,
+          "env": 0.35,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "3bbd2291-99e9-49e6-80b3-dbf7bbb5f7cf",
+          "name": "muted_token_enamel",
+          "type": "MeshStandardMaterial",
+          "color": "576960",
+          "roughness": 0.91,
+          "metalness": 0.1,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "900c6bca-508c-4d48-97f2-20cef5ce60fd",
+          "name": "muted_token_enamel",
+          "type": "MeshStandardMaterial",
+          "color": "75604c",
+          "roughness": 0.91,
+          "metalness": 0.1,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "4963e13d-4f01-4435-8ca6-3b6e6b678aed",
+          "name": "muted_token_enamel",
+          "type": "MeshStandardMaterial",
+          "color": "77734e",
+          "roughness": 0.91,
+          "metalness": 0.1,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "938f7ae5-de9b-4015-9eaf-6a3f366784b1",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "8b7051",
+          "roughness": 0.99,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.25,
+            0.3
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": {
+            "uuid": "9d3f486f-49b0-4d9c-a503-a041c5131e3f",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "0be67b0e-662f-4b6a-9bdc-a02930c93cdb",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "e3b5fa7a-68ee-49e2-90b3-09309b29671f",
+          "name": "woven_braided_cup_coaster",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 1,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.65,
+            0.65
+          ],
+          "bumpScale": 1,
+          "env": 0.18,
+          "map": {
+            "uuid": "10527daa-4ee8-47fd-8105-8ad6b7a54cf7",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "b6194e11-f486-465f-bf53-8feeae4d6b66",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "267a985b-f7e5-41fc-9161-8a6e99f97a5e",
+            "source": "procedural",
+            "width": 384,
+            "height": 384,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "27437f8b-24ee-483f-97f0-72b8336ad79e",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "88765e",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "a78cde7f-d596-4350-a86d-d7bb439e43c9",
+          "name": "thick_clear_drinking_glass",
+          "type": "MeshPhysicalMaterial",
+          "color": "d8e3de",
+          "roughness": 0.085,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.095,
+          "ior": 1.48,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1.25,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "acae6988-d934-4e99-aba5-42a716cb0bb5",
+          "name": "thick_clear_drinking_glass",
+          "type": "MeshPhysicalMaterial",
+          "color": "d8e3de",
+          "roughness": 0.085,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.27,
+          "ior": 1.48,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1.25,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "24bd9110-c856-4777-95a0-4b2d7fad649a",
+          "name": "separate_water_volume",
+          "type": "MeshPhysicalMaterial",
+          "color": "c7ded9",
+          "roughness": 0.1,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.085,
+          "ior": 1.333,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1.1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "a5ced83b-d475-49a3-90f7-c130548ecab9",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "dde9e5",
+          "roughness": 0.055,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.37,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "ade7bf3b-2314-4931-88a2-e56e3b4d76c1",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "e9dcc4",
+          "roughness": 0.94,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.32,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "ccfda327-98e0-4420-bde1-3198a62f236b",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "514d3d",
+          "roughness": 0.72,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.27,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "4d707adb-f3ef-47d2-b97a-5b353829267b",
+          "name": "unnamed",
+          "type": "MeshBasicMaterial",
+          "color": "fff2b4",
+          "roughness": null,
+          "metalness": null,
+          "transparent": true,
+          "opacity": 0.62,
+          "ior": null,
+          "transmission": null,
+          "normalScale": null,
+          "bumpScale": null,
+          "env": null,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "bf003abc-00f0-4666-9c2d-f5543d3138ad",
+          "name": "unnamed",
+          "type": "MeshBasicMaterial",
+          "color": "fff2b4",
+          "roughness": null,
+          "metalness": null,
+          "transparent": true,
+          "opacity": 0.62,
+          "ior": null,
+          "transmission": null,
+          "normalScale": null,
+          "bumpScale": null,
+          "env": null,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "113537fb-6ff2-44b4-b5c1-e4b48bb6f245",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 0.82,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 0.86,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "45325d64-fe44-49de-acce-518c7a0546ef",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "988466",
+          "roughness": 0.41,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "0b729cec-e6af-4e8d-86c3-0d82942b59c5",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "998570",
+          "roughness": 0.94,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        }
+      ]
+    },
+    "flap": {
+      "mesh": {
+        "min": [
+          -3.87,
+          0.0141,
+          0.325
+        ],
+        "max": [
+          -3.848,
+          0.01638,
+          0.375
+        ],
+        "size": [
+          0.022,
+          0.00228,
+          0.05
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "5380a19d-a7d2-43eb-9225-059f7e419fcb",
+          "name": "solid_wood_longitudinal_grain",
+          "type": "MeshStandardMaterial",
+          "color": "f4e5cc",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "1fe551f9-d52d-4e48-8e78-7e96983b1512",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "12d739df-4042-4432-9fa0-41fd302cb8d7",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "e2f96db3-15f3-4432-a6d9-8d326b8e0935",
+            "source": "procedural",
+            "width": 512,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "cc578db5-6d32-4021-97a1-6418b4e74ee3",
+          "name": "solid_wood_longitudinal_grain_sawn_end",
+          "type": "MeshStandardMaterial",
+          "color": "f4e5cc",
+          "roughness": 0.97,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.42,
+            0.42
+          ],
+          "bumpScale": 1,
+          "env": 0.38,
+          "map": {
+            "uuid": "107e6134-7b16-4016-a7f0-4276dfdca70f",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "7f787e9f-f6f6-4f65-8375-215be1a179ce",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "32d692d5-3bee-4310-b6ec-8efef3bdb017",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "a6f7ee22-0dca-4596-8729-e6776d9010d6",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "565951",
+          "roughness": 0.67,
+          "metalness": 0.79,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "bf137835-abd2-45c7-a069-b0426bbe3fb3",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "b7bab2",
+          "roughness": 0.49,
+          "metalness": 0.94,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "cloth": {
+      "mesh": {
+        "min": [
+          -3.865,
+          0.0064,
+          0.3125
+        ],
+        "max": [
+          -3.785,
+          0.0119,
+          0.3875
+        ],
+        "size": [
+          0.08,
+          0.0055,
+          0.075
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "631e8d31-4c1e-4a75-b3e9-dfbedb745da6",
+          "name": "coarse_flax_weave_0p39mm",
+          "type": "MeshStandardMaterial",
+          "color": "ffffff",
+          "roughness": 0.98,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.4,
+            0.4
+          ],
+          "bumpScale": 1,
+          "env": 0.35,
+          "map": {
+            "uuid": "9d845bf8-abd4-44a9-9b14-a67c3ced174b",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "95a4591a-9188-48b5-a03d-9c3fdeab6f65",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "1b689b43-1d63-4f92-ae99-54267dd62d8a",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              4,
+              4
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "door": {
+      "mesh": {
+        "min": [
+          4.30655,
+          0.065,
+          1.4996
+        ],
+        "max": [
+          4.3129,
+          0.12008,
+          1.60215
+        ],
+        "size": [
+          0.00635,
+          0.05508,
+          0.10255
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "0c0cc1b0-88b2-41cc-a22e-944db8c8f0dd",
+          "name": "polycarbonate_sheet",
+          "type": "MeshPhysicalMaterial",
+          "color": "d4ddd7",
+          "roughness": 0.165,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.08,
+          "ior": 1.49,
+          "transmission": 0,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1.03,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "237a5282-0509-4fdc-a4a1-4bcceea304e7",
+          "name": "ground_acrylic_edge",
+          "type": "MeshStandardMaterial",
+          "color": "e5e8df",
+          "roughness": 0.46,
+          "metalness": 0,
+          "transparent": true,
+          "opacity": 0.38,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "bf137835-abd2-45c7-a069-b0426bbe3fb3",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "b7bab2",
+          "roughness": 0.49,
+          "metalness": 0.94,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "a6f7ee22-0dca-4596-8729-e6776d9010d6",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "565951",
+          "roughness": 0.67,
+          "metalness": 0.79,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "lever": {
+      "mesh": {
+        "min": [
+          4.266,
+          0.0141,
+          1.5455
+        ],
+        "max": [
+          4.295,
+          0.0178,
+          1.5545
+        ],
+        "size": [
+          0.029,
+          0.0037,
+          0.009
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "bf137835-abd2-45c7-a069-b0426bbe3fb3",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "b7bab2",
+          "roughness": 0.49,
+          "metalness": 0.94,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "7fb3cbdc-a0ff-40f3-b8ed-92b389ce8f04",
+          "name": "unnamed",
+          "type": "MeshStandardMaterial",
+          "color": "383c34",
+          "roughness": 0.99,
+          "metalness": 0,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            0.07,
+            0.07
+          ],
+          "bumpScale": 1,
+          "env": 0.15,
+          "map": null,
+          "normal": {
+            "uuid": "5c3f2cc1-3824-4b62-b7c8-fddfb28eaae4",
+            "source": "hessian_380_nor_gl.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "410fd03a-bba9-4ebd-8a6c-4e8248d6d71b",
+            "source": "hessian_380_rough.jpg",
+            "width": 1024,
+            "height": 1024,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "chip1": {
+      "mesh": {
+        "min": [
+          -3.9449,
+          0.00605,
+          0.3451
+        ],
+        "max": [
+          -3.9351,
+          0.00908,
+          0.3549
+        ],
+        "size": [
+          0.0098,
+          0.00303,
+          0.0098
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "3bbd2291-99e9-49e6-80b3-dbf7bbb5f7cf",
+          "name": "muted_token_enamel",
+          "type": "MeshStandardMaterial",
+          "color": "576960",
+          "roughness": 0.91,
+          "metalness": 0.1,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "a6f7ee22-0dca-4596-8729-e6776d9010d6",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "565951",
+          "roughness": 0.67,
+          "metalness": 0.79,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "chip2": {
+      "mesh": {
+        "min": [
+          4.5151,
+          5e-05,
+          1.2951
+        ],
+        "max": [
+          4.5249,
+          0.003,
+          1.3049
+        ],
+        "size": [
+          0.0098,
+          0.00295,
+          0.0098
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        },
+        {
+          "uuid": "900c6bca-508c-4d48-97f2-20cef5ce60fd",
+          "name": "muted_token_enamel",
+          "type": "MeshStandardMaterial",
+          "color": "75604c",
+          "roughness": 0.91,
+          "metalness": 0.1,
+          "transparent": false,
+          "opacity": 1,
+          "ior": null,
+          "transmission": null,
+          "normalScale": [
+            1,
+            1
+          ],
+          "bumpScale": 1,
+          "env": 1,
+          "map": null,
+          "normal": null,
+          "rough": null,
+          "bump": null
+        },
+        {
+          "uuid": "a6f7ee22-0dca-4596-8729-e6776d9010d6",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "565951",
+          "roughness": 0.67,
+          "metalness": 0.79,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    },
+    "key": {
+      "mesh": {
+        "min": [
+          -3.72815,
+          0.0163,
+          2.85585
+        ],
+        "max": [
+          -3.7105,
+          0.0177,
+          2.86415
+        ],
+        "size": [
+          0.01765,
+          0.0014,
+          0.0083
+        ]
+      },
+      "materials": [
+        {
+          "uuid": "0323be98-63a9-4c7f-ac55-fd71540584a4",
+          "name": "unnamed",
+          "type": "MeshPhysicalMaterial",
+          "color": "9a886c",
+          "roughness": 0.56,
+          "metalness": 0.84,
+          "transparent": false,
+          "opacity": 1,
+          "ior": 1.5,
+          "transmission": 0,
+          "normalScale": [
+            0.19,
+            0.13
+          ],
+          "bumpScale": 1,
+          "env": 0.78,
+          "map": {
+            "uuid": "6ef04018-b685-442b-a8e0-1e076b669119",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": "srgb"
+          },
+          "normal": {
+            "uuid": "1218f41f-fcc6-477c-a76a-8b70cb8aee69",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "rough": {
+            "uuid": "36add78d-9caa-4d80-a671-edfe559c4655",
+            "source": "procedural",
+            "width": 256,
+            "height": 256,
+            "repeat": [
+              1,
+              1
+            ],
+            "colorSpace": ""
+          },
+          "bump": null
+        }
+      ]
+    }
+  }
+}

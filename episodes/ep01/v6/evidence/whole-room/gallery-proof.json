@@ -7,50 +7,50 @@
       "id": "whole",
       "camera": "hero",
       "time": 0,
-      "sha256": "d1419cefd579590f24d875c93fb517bb768c5956caf7a7e3d42fcf611aca72f7",
-      "thumbSHA256": "ebb6121dace26e28bda11d2d4ef247765e0171de6b95e8d691d0820c637f2bed"
+      "sha256": "14f8c67bc79bc5180fde2e1b0ea84cb25b12ea08f2c5249cb6cfe03dde153806",
+      "thumbSHA256": "7aa9ee8585920023618bbc9f20d9a84a0d486a53cfb386a4cb66a99e156463e0"
     },
     {
       "id": "reference_front",
       "camera": "reference_wide",
       "time": 0,
-      "sha256": "7c96a563440e340662666b5c71b55bce6367816a273acc4535daee5eeb6f84f5",
-      "thumbSHA256": "d1216bc82fb230b783bb330664a7f8b6872fef7df0398421ae51c1563215f9a6"
+      "sha256": "985f17fa167156bb0b83c9026a13a690f455795cbf00169fdca7be1b301da9f8",
+      "thumbSHA256": "6a9dfea7b6c1b9b47186c13d7545e46da74b6fed1858cb14f259a5a7c344f459"
     },
     {
       "id": "entry_door",
       "camera": "door_clearance",
       "time": 0,
-      "sha256": "27b9b14187b0b3d667db20c410a5d60064ec539b36608330f30af1ca79904ead",
-      "thumbSHA256": "075bbdb81e476effc2260421d3a537cce14fab463a1f857fc293acc7bdf8820b"
+      "sha256": "1d043b5657ccb92e4ce3a84d66e2612e2076ec08a18ac7da1d9cef825f1002a1",
+      "thumbSHA256": "04e37e66dea5c72307e40672013a652239692eab1d7bec464989ff60a4fa529e"
     },
     {
       "id": "orange_seat",
       "camera": "egg_seat",
       "time": 0,
-      "sha256": "02b389112a6ac34d354947ff3ff8130901626db5cb7f619534e312fee807efa2",
-      "thumbSHA256": "af6674964e43007e7b6e4fc0cfd28f22c5d86db8496f5c8a0de00be03cf0800e"
+      "sha256": "25ce1a1f15530e56d932b51c70f5dd120ffa955dd490ab2ebce83b4421a9fd9c",
+      "thumbSHA256": "12bbd3304d40d7e7f394835acaa1e62b7537413539e11cf81f47408daf09596c"
     },
     {
       "id": "cat_coat",
       "camera": "cat_body",
       "time": 0,
-      "sha256": "9df860c8a451341e4a8acba146aba7f484788af6a4483c62b3abe07a1ae49ba5",
-      "thumbSHA256": "047b1cdd05f33c1fd66fbf8c00eac4bc13ce07aec093c54a9d807de8f768c0ea"
+      "sha256": "2f98938f2a4512e41030d68b4d9d0f20ef0e47d7cdf36ecaa05442cdecbb47ad",
+      "thumbSHA256": "55c05ff9f5fcb43459db45320afded529ef05f0fdb047a760b0b00d2b4a67dcd"
     },
     {
       "id": "plan",
       "camera": "top",
       "time": 0,
-      "sha256": "b88ad6e604f3303a823438eb5dab0f560c130d41ae5491a4ae1c972eb5033452",
-      "thumbSHA256": "83dc8e00c0633e668b462bac9430738bf35d1319f0afd6cf0b662509b8adb139"
+      "sha256": "de8b547501b5223a172b0e4da1d95d3384e011cbf88be2c57b82abcd1ffa1883",
+      "thumbSHA256": "348b19e5756698c466ea3af8872f9e2cda699884d802d9e58392ff9dc7b254dd"
     },
     {
       "id": "window",
       "camera": "window",
       "time": 0,
-      "sha256": "745cd8639dbf6bdfeb2062e708d640982a850882b905e6e6bc6d04e2126b46a5",
-      "thumbSHA256": "8bfc00f262adc380de0b7bce3d3f1d9472fffdfdf1336ffcf03c626d5b3b94f5"
+      "sha256": "ef0faec20e8ecf0bac5cca5a24ee7bc1b1fc210ee34193853aafb5719793358e",
+      "thumbSHA256": "af44f507dad42386609329594c89f6f037d6f346614bfa15b7533dcaac19f356"
     },
     {
       "id": "console",
@@ -63,57 +63,57 @@
       "id": "south",
       "camera": "south_room",
       "time": 0,
-      "sha256": "1eb02ce34a1cda14a547f7a2d03587acfa1c75661c0d6d915e1acf1188ad17c4",
-      "thumbSHA256": "257adc81880f6d47efd6cf084fe79acf15836c41db9bd79348c771b9a55e310f"
+      "sha256": "0aeb7175988432aa7d2f4c5e4b9d6c3e53c130f3c13ef04c8445a8d9dbf7c432",
+      "thumbSHA256": "3ea95da1c30dc632b0527a1534b221da208a9fe7a14b3d90d9583aee459dd2d9"
     },
     {
       "id": "desk_room",
       "camera": "desk",
       "time": 630,
-      "sha256": "193da75344367b760bf4297134ea51b5ba1474159e90ff30d097ca6a7565c8be",
-      "thumbSHA256": "4b45eb3df2a66d9c28cb2b38732087771a8217744307707998746f675c3a3d57"
+      "sha256": "84650a6bb3859aaa8a45b8c539fad9dc23e57da4fa940f7749612d10d25abe01",
+      "thumbSHA256": "40f35dbd5d25e79412f46368735b4af698c13d6945ff644c02b99c0243c6b466"
     },
     {
       "id": "green",
       "camera": "green",
       "time": -8,
-      "sha256": "fda55a26efc9e7169f4b12ffbfad431b5a498c92f95f8444621277e47b823b98",
-      "thumbSHA256": "ce670c28cc6a3a8feace4e02b1ac0a29d9660bb6bdafa04bb8fcf431972925aa"
+      "sha256": "1f350432e1a2acf88e8dbe815378f8acc2e6e5a4b1e29add47f5ee603608f847",
+      "thumbSHA256": "7cd95128c31016df8d694f5411646545f5170a1439a4a2fab6ae876296350e90"
     },
     {
       "id": "palm",
       "camera": "palm_box",
       "time": 0,
-      "sha256": "290335c9b6ec8893bd973e5db268d67168a6de3add193ec7160d58d1b5ba3ce2",
-      "thumbSHA256": "22337969578bc730e3b7a9d3a05f74608bc7034a36906d38073691250accebb5"
+      "sha256": "129d8d7f08e6dc28682b891881aee37801fb2d7d26c4395c6e6fac6057d1292f",
+      "thumbSHA256": "3197a88aef4587f490d1ec9571ec36243302a2aa04242fcff8a160d766ba34f6"
     },
     {
       "id": "sofa_shell",
       "camera": "sofa_frame",
       "time": 71,
-      "sha256": "c8fa29b18bf2c01758d34ef9788ea93fff3263f745f52896b6c8e43fb3b7c820",
-      "thumbSHA256": "ee552544764f7814efed035a65c314d79005eeda448c3ea5fa4942e8b9670dd5"
+      "sha256": "2940fcefa1944c9afdacd0d3cadd48146bba97661006803c19cc955d2dd071a6",
+      "thumbSHA256": "0ac3408887b948e51e94ddd3a4c2e72878aa24010b836d622030085190708028"
     },
     {
       "id": "sofa_gap",
       "camera": "under_sofa",
       "time": 120,
-      "sha256": "bf0f9814d960602ba3e161bfac4707a48c004d8664fcc20ff08da2a63230b1ee",
-      "thumbSHA256": "25f11069c10188f2ed28f26781b4fd796fb30357771ba88771833cea61f5aa73"
+      "sha256": "3fefaf8085d508c448fe7dc6757b3677bfc3883acb2750b20d2e7a3431b6507a",
+      "thumbSHA256": "324e3caa7d24a5973bb08f7ecfe6f51d0cdaffb03294cf4f416e7c28c63ecdea"
     },
     {
       "id": "sofa_reverse",
       "camera": "axle_inner",
       "time": 118,
-      "sha256": "13fce6cb7fc20c7953c9d026790a5af356aa341b9455218d3ef5c8906fa4e450",
-      "thumbSHA256": "694269c71b649c9f61c60f481c760d8d769cdfea5145497126bc364afda35133"
+      "sha256": "f6a2f1e07f52b26227be19840ce4ccb281dd2985a6abb366a92ae3e4d7417498",
+      "thumbSHA256": "23f2099f516bf4103b6e1b5f23a980abf7369c7a15e59ac811c87e084a7f8fce"
     },
     {
       "id": "desk_mechanism",
       "camera": "desk_under",
       "time": 660,
-      "sha256": "3b8935073b0fff9718bd854eca0c9d614e5122cf40e08e5b565bc09eb2ecd687",
-      "thumbSHA256": "0416a08622c8462a97b3d99621261f8bb780fb9df6e49dbf527faa06a8eaf83e"
+      "sha256": "54dc438b7a86eb523bd990ac50b0cf5f25725bc739fdad01df0ae8dd895a3257",
+      "thumbSHA256": "c73d5aa0d9caca97145cb74cc1922f9da6095bc30171c3aeed6608b05c6e4a14"
     },
     {
       "id": "rescue",
@@ -133,22 +133,22 @@
       "id": "cat",
       "camera": "cat",
       "time": 1613,
-      "sha256": "6df043dd2a4766e8f2a88b5fee47d4ce810c7c0ecfb9d032920721f1759518da",
-      "thumbSHA256": "7ecb49f2a6e00e16af02b0c0c61c357a50fcc20dd797971a76f31212aae2a724"
+      "sha256": "598445523d9d6614437f517dd00a8f6005629d02cecf06a468d2c287f700f165",
+      "thumbSHA256": "bf23fd63250b10efe2c40d5de7bca494a4b2138a9f2fa16e1c48a5946e08865b"
     },
     {
       "id": "hook",
       "camera": "cat_hook",
       "time": 1175,
-      "sha256": "73de8f1db0c2f21f839c87d20ddd5f76b0d597f70548bd7a6610601eba5fa31c",
-      "thumbSHA256": "49bcac5a8da663e9c44fd0712700742a8034ca4b81eb7d1881be7e40081b77f6"
+      "sha256": "b38d821cc8e882f2843732e4be54d49cb26f8a55439c91e1211beaf65385e65f",
+      "thumbSHA256": "db9b36ceaa94f5e1c713966ff4b2a49dba2eb512ae5db640c59b5493644c69fe"
     },
     {
       "id": "slots",
       "camera": "green_slots",
       "time": 1797,
-      "sha256": "775ef86e2565c23c3c2a0618b34f055187a7cca3e3fad46ccfe415085effb275",
-      "thumbSHA256": "27195bbcf1807b090c9ec972165f84fbbfd6c16de7271969c84fc497de69c330"
+      "sha256": "ba31a1b2ecde1e3f06e0ab5c123987969abba8bb7f54f6cdd224f37466b12a28",
+      "thumbSHA256": "55e7b7e17d53305145e50c9ab8ccb9ceff8b0f2d41e97efb45d2fc3f7573ccae"
     }
   ]
 }

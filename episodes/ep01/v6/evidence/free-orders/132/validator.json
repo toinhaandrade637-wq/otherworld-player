@@ -1,0 +1,25 @@
+[
+  {
+    "order": "132",
+    "validated": true,
+    "checks": {
+      "known_order": true,
+      "real_full_start": true,
+      "scope": true,
+      "one_clock": true,
+      "three_ordered_steps": true,
+      "actual_stop": true,
+      "real_slot_geometry": true,
+      "real_key_geometry": true,
+      "sampled_contact_and_collision": true,
+      "resources": true,
+      "no_failure_or_page_error": true,
+      "actual_shortcoat_loaded": true,
+      "real_exact_paw_stages": true
+    },
+    "terminalSeconds": 1447.9750000005126,
+    "actions": 665,
+    "sampledMaxHandGapM": 0.0017350525360652232,
+    "sampledMinActorGapM": 0.025975389364879718
+  }
+]

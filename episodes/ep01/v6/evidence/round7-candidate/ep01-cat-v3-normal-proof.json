@@ -1,0 +1,20 @@
+{
+  "actualNormalOverrideRecords": 57360,
+  "ruffSmoothedVertices": 46176,
+  "protectedV2bCount": 102509,
+  "protectedNormalsChangedVsV2b": 0,
+  "legCoreV1Count": 53970,
+  "legCoreNormalsChangedVsV2b": 0,
+  "normalPatchSha256": "a61c8f32615e3a1b18c2aaeaeb3ecc8c1e33970cd1300c2e16f34dc3533543a9",
+  "normalPatchBytes": 917776,
+  "protectedV2bPositionSHA256": "98d8116ed2dd300448b829e85f4315ec45a914bae83382d7f8b34a4b14310cf4",
+  "protectedV2bNormalSHA256": "1adaacc9768a3ef4303d2dcb8050cb732107fe9fbd39155097ddb224d524d240",
+  "legCoreNormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+  "localNormalAngularDeviationBeforeMeanDegrees": 66.82048627591372,
+  "localNormalAngularDeviationAfterMeanDegrees": 43.45841705722737,
+  "localNormalAngleP90Before": 151.552574892037,
+  "localNormalAngleP90After": 113.10765114110407,
+  "maxSingleNormalRotationDegrees": 64.81621175003562,
+  "negativeNormalDotVsGeometric": 0,
+  "note": "physical v3 geometry normals averaged in actual 3D neighborhoods; no alternate or planar display mesh"
+}

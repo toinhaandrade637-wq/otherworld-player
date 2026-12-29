@@ -126,7 +126,7 @@
     deliverChip(i, by) {
       if (this.phase !== 'running') return { ok: false, reason: 'not-running' };
       const idx = Number(i) - 1;
-      if (!(idx >= 0 && idx < 3)) return { ok: false, reason: 'bad-chip' };
+      if (!(Number.isInteger(idx) && idx >= 0 && idx < 3)) return { ok: false, reason: 'bad-chip' };
       if (!this._canAct(by)) return { ok: false, reason: 'not-eligible' };
       if (this.chips[idx]) return { ok: false, reason: 'duplicate' };   // 同一枚送两遍只算一次
       this.chips[idx] = true;

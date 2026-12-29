@@ -1,0 +1,133 @@
+{
+  "pass": true,
+  "scope": "production authored Three r160 geometry and historical actual browser optical proof replay; no WebGL shader compile, no visual acceptance, not full room rerun",
+  "geometry": {
+    "original": {
+      "sum": 0.054038220803575496,
+      "nondeg": 1872
+    },
+    "visual": [
+      {
+        "sum": 0.045786004435616874,
+        "nondeg": 1152
+      },
+      {
+        "sum": 0.0033487331434763463,
+        "nondeg": 576
+      },
+      {
+        "sum": 0.002372815141471793,
+        "nondeg": 72
+      },
+      {
+        "sum": 0.002530668083010449,
+        "nondeg": 72
+      }
+    ],
+    "parts": [
+      [
+        "CupVisualCurvedWall",
+        657,
+        0.0022
+      ],
+      [
+        "CupVisualHeelFillet",
+        438,
+        0.004
+      ],
+      [
+        "CupVisualFlatOuterBase",
+        73,
+        0.0076
+      ],
+      [
+        "CupVisualFlatInnerBase",
+        73,
+        0.0076
+      ]
+    ],
+    "physicalPositionNormalIndexUnchanged": true,
+    "flatDiscsSingleCenterUniformNormal": true
+  },
+  "rays": {
+    "exactBeforeAfter": true,
+    "counts": {
+      "cupIncoming": 4,
+      "cupScene": 4,
+      "cupReflected": 2,
+      "shoeReceiver": 1,
+      "shoeScene": 1,
+      "shoeSourceScene": 2
+    },
+    "actualCupHit": {
+      "name": "cup_single_thick_inner_outer_wall",
+      "distance": 0.09583381922926759,
+      "p": [
+        0.7287921855540276,
+        0.036898588077628316,
+        1.3401943864474968
+      ],
+      "normal": [
+        0.8178998537003046,
+        -0.04500850245876103,
+        0.5735974756076253
+      ]
+    },
+    "actualChipEdge": {
+      "name": "token_enamel",
+      "distance": 0.5769935164342457,
+      "p": [
+        1.1962048845213855,
+        0.008406608040195605,
+        1.6784890475005798
+      ],
+      "normal": [
+        -0.9290743108066256,
+        0,
+        -0.3698931264557287
+      ]
+    },
+    "actualShoeReceiver": {
+      "name": "ThirdChairBarb",
+      "distance": 0.5218390546578543,
+      "p": [
+        1.4987078589107752,
+        0.024206037401223027,
+        1.6396103423917696
+      ],
+      "normal": [
+        -0.9564187130425368,
+        0.06288539188017214,
+        -0.2851467566537182
+      ]
+    }
+  },
+  "actualProof": {
+    "cupCosine": 0.9999999983483125,
+    "shoeCosine": 0.9999999999999998,
+    "source": [
+      -7.9,
+      1.9,
+      1.5
+    ],
+    "receiver": "ThirdChairBarb"
+  },
+  "presentation": {
+    "source": {
+      "source": "residentialWindowGlass",
+      "sourceBoundsDistance": 0.11999999981000897,
+      "lights": [
+        "DirectionalLight"
+      ],
+      "receiver": "ThirdChairBarb",
+      "apertureRadius": 0.00106,
+      "projectedCosine": 0.17686308608856524,
+      "verifiedCosine": 0.9999999999999998
+    },
+    "cupVisibleFromValidatedProof": true,
+    "legacyCirclesHidden": true,
+    "ruleObjectUnchanged": true,
+    "detachRestores": true,
+    "shaderSourceIncludes": true
+  }
+}

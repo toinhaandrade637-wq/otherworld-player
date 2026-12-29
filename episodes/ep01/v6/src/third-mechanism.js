@@ -26,7 +26,7 @@
   activate(){this.s.active=true}
   pos(){const s=this.s;if(s.state==='onAxle')return this.c.chipPosition();if(s.state==='held')return s.world?xz(s.world):this.c.actors[s.owner].p.slice();return s.p.slice()}
   bodyEye(id){const p=this.c.actors[id].p;return[p[0],F(p)+.027,p[1]]}
-  release(id){const s=this.s;delete s.held[id];if(s.drive&&(s.drive.id===id||s.drive.to===id)){delete this.c.hands[s.drive.id];if(s.drive.to)delete this.c.hands[s.drive.to];s.drive=null;this.c.log('third-pause',{id,stage:s.stage})}}
+  release(id){const s=this.s;delete s.held[id];if(s.drive&&(s.drive.id===id||s.drive.to===id)){if(this.c.hands[s.drive.id]?.action===s.drive.action)delete this.c.hands[s.drive.id];if(s.drive.to&&this.c.hands[s.drive.to]?.action===s.drive.action)delete this.c.hands[s.drive.to];s.drive=null;this.c.log('third-pause',{id,stage:s.stage})}}
   blockedWalk(id){return id==='chen'&&this.s.hook.caught&&!this.s.hook.released}
   footFor(id,where){
    const s=this.s,c=this.c;
@@ -175,15 +175,16 @@
    }
    if(action==='wristPull'){
     if(!s.hook.caught||s.hook.released||s.hook.tugged)return c.reject('陈默未被钩住或已试拉',id,action);
+    if(c.hands[id]||!c.can('chen')||c.actors.chen.moving||c.actors.chen.path.length||c.handBusy('chen'))return c.reject('陈默须在场、停稳且右手未被占用后才能试拉',id,action);
     let a=c.actors.aye.p,b=c.actors.chen.p;if(d(a,b)>.044)return c.reject('too-far',id,action);
     let m=mix(a,b,.5),target=[m[0],Math.max(F(a),F(b))+.017,m[1]];
     c.hands.aye={kind:'reach',target,action,hand:'R'};c.hands.chen={kind:'reach',target,action,hand:'R'};c.pending={id,action,target,to:'chen',hand:'R',toHand:'R'};return{ok:true,pending:true};
    }
    if(action==='freeWrist'){
-    if(!s.hook.tugged||!s.hook.caught)return c.reject('需先试拉并发现张力锁住',id,action);c.release(id);delete c.hands.chen;s.hook.wristFree=true;return c.ok('先松开陈默手腕，长带才能解扣','wrist-free',{id});
+    if(!s.hook.tugged||!s.hook.caught)return c.reject('需先试拉并发现张力锁住',id,action);c.release(id);if(c.hands.chen?.action==='wristPull')delete c.hands.chen;s.hook.wristFree=true;return c.ok('先松开陈默手腕，长带才能解扣','wrist-free',{id});
    }
    if(action==='returnShoe'){
-    if(c.spool.holder==='cheng'||c.hands.cheng||c.first.owner==='cheng'||c.second.owner==='cheng'||s.owner==='cheng')return c.reject('程希手已占用，不能同时接鞋',id,action);
+    if(c.hands[id]||!c.can('cheng')||c.actors.cheng.moving||c.actors.cheng.path.length||c.handBusy('cheng'))return c.reject('程希手已占用，不能同时接鞋',id,action);
     if(s.shoe.holder!==id||s.state!=='onAxle'&&s.state!=='held'&&s.state!=='slotted'||d(c.actors.aye.p,c.actors.cheng.p)>.044)return c.reject('第三芯装轴后，靠近程希归还长带鞋',id,action);
     let a=c.actors.aye.p,b=c.actors.cheng.p,m=mix(a,b,.5),target=[m[0],Math.max(F(a),F(b))+.017,m[1]];
     c.hands.aye={kind:'reach',target,action,hand:'L'};c.hands.cheng={kind:'reach',target,action,hand:'R'};c.pending={id,action,target,to:'cheng',hand:'L',toHand:'R'};return{ok:true,pending:true};
@@ -242,11 +243,11 @@
    if(s.state==='held'&&s.owner){let h=c.probes.hand?.(s.owner,'R');if(h)s.world=h.slice()}
    if(s.shoe.holder&&!s.shoe.flight){let h=c.probes.hand?.(s.shoe.holder,s.shoe.holder==='aye'?'L':'R');if(h)s.shoe.world=h.slice()}
    const shoe=s.shoe;
-   if(shoe.unsettled&&!shoe.flight){let ground=c.probes.groundShoePlan?.('aye',shoe.world,shoe.orientation);if(ground){shoe.unsettled=false;shoe.flight={from:shoe.world.slice(),to:ground.to.slice(),u:0,plan:null,duration:Math.max(.025,Math.sqrt(2*Math.max(0,shoe.world[1]-ground.to[1])/9.81)),gravity:9.81,fall:true};shoe.orientation=ground.orientation;}}
+   if(shoe.unsettled&&!shoe.flight){let ground=c.probes.groundShoePlan?.('aye',shoe.world,shoe.orientation,shoe.droppedFromHazard?{legalOnly:true}:null);if(ground){shoe.unsettled=false;shoe.flight={from:shoe.world.slice(),to:ground.to.slice(),u:0,plan:null,duration:Math.max(.025,Math.sqrt(2*Math.max(0,shoe.world[1]-ground.to[1])/9.81)),gravity:9.81,fall:true};shoe.orientation=ground.orientation;}}
    if(shoe.verifyLanding){let plan=shoe.verifyLanding.plan,proof=plan&&c.can('aye')&&!c.actors.aye.moving?c.probes.footCatch?.('aye',shoe.world,plan):null;shoe.verifyLanding=null;shoe.footProof=proof||null;shoe.caught=!!proof&&(proof===true||proof.caught===true);
     if(shoe.caught){shoe.footPlan=plan;c.log('shoe-land',{point:shoe.world,foot:true,proof});c.message='实际鞋底在脚背三角面上，脚截鞋成功；保持不动伸左掌拾鞋';}
     else if(plan){let ground=c.probes.groundShoePlan?.('aye',shoe.world,shoe.orientation);if(ground){shoe.flight={from:shoe.world.slice(),to:ground.to.slice(),u:0,plan:null,duration:Math.max(.025,Math.sqrt(2*Math.max(0,shoe.world[1]-ground.to[1])/9.81)),gravity:9.81,fall:true};shoe.orientation=ground.orientation;c.message='未实际截住，鞋沿重力落到附近地面';}else{shoe.unsettled=true;c.message='鞋未实际接触脚背且附近落点受挡，先让开，不可空中拾取';}}
-    else{let ground=c.probes.groundShoeContact?.(shoe.world);shoe.groundProof=ground||null;if(c.probes.groundShoeContact&&!ground?.grounded){shoe.unsettled=true;c.message='鞋底尚未真实接地，禁止拾取';}else{c.log('shoe-land',{point:shoe.world,foot:false,ground});c.message='鞋实际落地，走近拾取';}}
+    else{let ground=c.probes.groundShoeContact?.(shoe.world);shoe.groundProof=ground||null;if(c.probes.groundShoeContact&&!ground?.grounded){shoe.unsettled=true;c.message='鞋底尚未真实接地，禁止拾取';}else{shoe.droppedFromHazard=false;c.log('shoe-land',{point:shoe.world,foot:false,ground});c.message='鞋实际落地，走近拾取';}}
    }
    if(shoe.caught&&!shoe.holder&&!shoe.flight&&c.pending?.action!=='catchShoe'){let proof=c.can('aye')&&!c.actors.aye.moving?c.probes.footCatch?.('aye',shoe.world,shoe.footPlan):null;if(!proof||proof!==true&&!proof.caught){shoe.caught=false;let ground=c.probes.groundShoePlan?.('aye',shoe.world,shoe.orientation);if(ground){shoe.flight={from:shoe.world.slice(),to:ground.to.slice(),u:0,plan:null,duration:Math.max(.025,Math.sqrt(2*Math.max(0,shoe.world[1]-ground.to[1])/9.81)),gravity:9.81,fall:true};shoe.orientation=ground.orientation;}else shoe.unsettled=true;c.log('shoe-foot-lost',{point:shoe.world});c.message='脚背支撑失去，鞋落地后再拾取';}}
 
@@ -296,8 +297,8 @@
    const wanted=s.light?(s.hook.released?.66:.04):0;
    s.paw+=Math.max(-.22*t,Math.min(.35*t,wanted-s.paw));
    let drive=s.drive;if(!drive)return;let {id,action}=drive,h=c.hands[id];
-   if(!c.can(id)||!h||h.action!==action||!c.probe(id,h.target,h.hand||'R')){s.drive=null;delete c.hands[id];if(drive.to)delete c.hands[drive.to];c.message='第三芯实际接触中断，保留实物位置';return}
-   if(action==='returnShoe'){if(!c.can(drive.to)||!c.probe(drive.to,drive.target)){s.drive=null;delete c.hands[id];delete c.hands[drive.to];return}if((drive.time-=t)<=0){shoe.holder=drive.to;shoe.world=drive.target.slice();s.drive=null;delete c.hands[id];delete c.hands[drive.to];c.ok('两掌实体交回原鞋','return-shoe')}}
+   if(!c.can(id)||!h||h.action!==action||!c.probe(id,h.target,h.hand||'R')){s.drive=null;if(c.hands[id]?.action===action)delete c.hands[id];if(drive.to&&c.hands[drive.to]?.action===action)delete c.hands[drive.to];c.message='第三芯实际接触中断，保留实物位置';return}
+   if(action==='returnShoe'){if(!c.can(drive.to)||c.hands[drive.to]?.action!=='returnShoe'||c.actors[drive.to].moving||c.actors[drive.to].path.length||!c.probe(drive.to,drive.target)){s.drive=null;if(c.hands[id]?.action===action)delete c.hands[id];if(c.hands[drive.to]?.action===action)delete c.hands[drive.to];return}if((drive.time-=t)<=0){shoe.holder=drive.to;shoe.world=drive.target.slice();s.drive=null;delete c.hands[id];delete c.hands[drive.to];c.ok('两掌实体交回原鞋','return-shoe')}}
    if(action==='laceUnlock'){
     if(!c.probes.hookLace?.(shoe.world,HOOK,s.hook.open)){s.drive=null;delete c.hands[id];c.message='长带没有实际套住释放扣，需重新接触';return}
     s.hook.open=Math.min(1,s.hook.open+t/.65);

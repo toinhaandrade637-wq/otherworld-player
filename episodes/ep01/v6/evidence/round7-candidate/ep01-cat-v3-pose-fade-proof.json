@@ -1,0 +1,15 @@
+{
+  "problemTriangles": 42,
+  "radius": 0.047,
+  "protectedVertices": 102509,
+  "affectedTotal": 211987,
+  "deltaBytes": 3391808,
+  "deltaSHA256": "d17449c03ec628adcaf50fd9b687a5189ad4521a4ca1c9035cc2661e49b0f26a",
+  "maxIncrement": 0.01159357383184885,
+  "localIncrementRMSPre": 0.0005540420329853849,
+  "localIncrementRMSAfter": 0.00044950083332304905,
+  "changedRelativeV2b": 45704,
+  "directBindReversal": 0,
+  "newSourceBindReversal": 0,
+  "newBindCollapse": 0
+}

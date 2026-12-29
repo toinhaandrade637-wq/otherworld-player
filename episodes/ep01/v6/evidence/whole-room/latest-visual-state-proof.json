@@ -72,21 +72,24 @@
   "morph": {
     "nativeVertices": 288364,
     "bones": 55,
-    "affected": 211315,
+    "affected": 211987,
     "maxNativeDisplacement": 0.08918107716535852,
     "protectedSkinUnchanged": true,
     "pawTriangleNeighborsProtected": true,
     "centralFaceProtected": true,
     "reversibleBindPositionOnly": true,
     "refinedEarsRuff": true,
+    "ruffSurfaceV3": true,
+    "protectedV2bPositionsNormalsExact": true,
+    "protectedV2bCount": 102509,
     "legCoreV1PositionsExact": true,
     "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
     "legCoreV1NormalsExact": true,
     "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
-    "normalPatchRecords": 10576,
-    "deltaSHA256": "77424583d11eb2bf9d9bf2b7bea27d212d6754b54f9849007abd50913c528399",
-    "combinedSHA256": "bff0f6ebf825e8acea327500def860b40792fcbb1c624c980b4b2e305455a0ef",
-    "compressedBytes": 1823439
+    "normalPatchRecords": 57360,
+    "deltaSHA256": "d17449c03ec628adcaf50fd9b687a5189ad4521a4ca1c9035cc2661e49b0f26a",
+    "combinedSHA256": "8abe117233b3d1735c62ada0a107f1f48799580b61120b4668fc712a3cac4461",
+    "compressedBytes": 2457972
   },
   "lighting": {
     "grade": 3,
@@ -147,9 +150,9 @@
           176
         ]
       },
-      "occluders": 1238,
+      "occluders": 1240,
       "dynamicDoorExcluded": 46,
-      "triangleRays": 20335,
+      "triangleRays": 20439,
       "rays": 14958,
       "probes": 1915,
       "probeBudget": 22000,
@@ -169,7 +172,7 @@
         ]
       },
       "denseGeometryCount": 61,
-      "testedDenseTriangles": 52425,
+      "testedDenseTriangles": 50485,
       "maskMode": "architectural",
       "maskedMeshes": 98,
       "maskedMaterials": 84,
@@ -611,6 +614,190 @@
         "shaderHookPreserved": true
       },
       {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06830745935440062,
+          0.054062560200691216
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5692288279533385,
+          0.45052133500576014
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06830745935440062,
+          0.054062560200691216
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5692288279533385,
+          0.45052133500576014
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06830745935440062,
+          0.054062560200691216
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5692288279533385,
+          0.45052133500576014
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06830745935440062,
+          0.054062560200691216
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5692288279533385,
+          0.45052133500576014
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "hessian_380_diff.jpg",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
         "name": "eggChairSeatCushion",
         "type": "upholstery",
         "originalName": "eggChairUpholstery",
@@ -687,16 +874,16 @@
         "originalBump": null,
         "geometry": "LatheGeometry",
         "physicalSpan": [
-          0.5906193986515015,
-          0.0560000017285347
+          0.5654867001165844,
+          0.05000000074505806
         ],
         "uvSpan": [
           1,
           1
         ],
         "repeat": [
-          2.460914161047923,
-          0.23333334053556126
+          2.356194583819102,
+          0.20833333643774193
         ],
         "sidePreserved": true,
         "shadowSidePreserved": true,
@@ -708,7 +895,7 @@
       "slats": 1,
       "ivory": 2,
       "gelcoat": 4,
-      "upholstery": 4
+      "upholstery": 12
     },
     "removedColorHeightProxies": 1,
     "textures": {
@@ -768,5 +955,97 @@
         "separateColorNormalRoughness": true
       }
     }
+  },
+  "doorEmblem": {
+    "ok": true,
+    "version": "original-infinity-snake-door-v2-satin-engraving",
+    "source": "existing authorized EP01 door crop used solely as anatomical/vector reference; no copied photo pixels",
+    "snakeSizeMetres": [
+      0.188,
+      0.05
+    ],
+    "motifSizeMetres": [
+      0.452,
+      0.52
+    ],
+    "motifMeshes": [
+      {
+        "side": -1,
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          0.721,
+          1.05,
+          0.025500000000000002
+        ],
+        "sidePreserved": true
+      },
+      {
+        "side": 1,
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          -0.721,
+          1.05,
+          0.025500000000000002
+        ],
+        "sidePreserved": true
+      }
+    ],
+    "rails": [
+      {
+        "name": "eastDoorSilverInlayNorthLower",
+        "pivot": "eastDoorPivotNorth",
+        "width": 0.012,
+        "height": 0.7769999790191653,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          0.715,
+          0.4035000104904174,
+          0.023899999195337297
+        ]
+      },
+      {
+        "name": "eastDoorSilverInlayNorthUpper",
+        "pivot": "eastDoorPivotNorth",
+        "width": 0.012,
+        "height": 0.938999979019165,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          0.715,
+          1.7774999895095824,
+          0.023899999195337297
+        ]
+      },
+      {
+        "name": "eastDoorSilverInlaySouthLower",
+        "pivot": "eastDoorPivotSouth",
+        "width": 0.012,
+        "height": 0.7769999790191653,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          -0.715,
+          0.4035000104904174,
+          0.023899999195337297
+        ]
+      },
+      {
+        "name": "eastDoorSilverInlaySouthUpper",
+        "pivot": "eastDoorPivotSouth",
+        "width": 0.012,
+        "height": 0.938999979019165,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          -0.715,
+          1.7774999895095824,
+          0.023899999195337297
+        ]
+      }
+    ],
+    "closedDegrees": 0,
+    "textureScope": "existing actual split four-tip motif; shared full planar UV",
+    "originalStructuralDoorGeometryChanged": false,
+    "decorativeRailMeshesAdded": 4,
+    "railDepthWithinOriginalMotif": true
   }
 }

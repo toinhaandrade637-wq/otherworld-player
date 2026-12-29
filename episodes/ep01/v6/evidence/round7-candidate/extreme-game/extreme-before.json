@@ -1,0 +1,42 @@
+[
+  {
+    "name": "wrist refuses occupied receiver without destroying their actual hand",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!r.ok)\n"
+  },
+  {
+    "name": "out or pod receiver cannot take wrist action",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!r.ok)\n"
+  },
+  {
+    "name": "free wrist cannot erase unrelated newer receiver hand",
+    "pass": false,
+    "error": "TypeError: Cannot read properties of undefined (reading 'action')"
+  },
+  {
+    "name": "shoe return requires recipient stopped",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!r.ok)\n"
+  },
+  {
+    "name": "valid return cancels if recipient loses required hand action",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'cheng' !== 'aye'\n"
+  },
+  {
+    "name": "borrowing shoe then crossing forces verified landing before catch",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(c.third.shoe.unsettled)\n"
+  },
+  {
+    "name": "terminal timeout freezes actual pending exit/door and skill",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '[0.926875,1.554]'\n- '[0.922,1.554]'\n        ^\n"
+  },
+  {
+    "name": "invalid fractional chip never records event or property",
+    "pass": false,
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!c.game.deliverChip(1.5,'aye').ok)\n"
+  }
+]

@@ -32,9 +32,12 @@
     // Mineral-lime plaster: subtle trowel-finish direction and independent
     // small aggregate/pores, no painted broad ellipse/stain pattern.
     const trowel=noise(u,v,11,7,113),grain=noise(u,v,58,71,31),fine=noise(u,v,160,187,42),pore=clamp((noise(u,v,273,261,73)-.79)*3.8);
-    const color=(trowel-.5)*7.4+(grain-.5)*4.2+(fine-.5)*3.5-4.4*pore;
-    r=205+color;g=199+color*.98;b=188+color*.90;
-    h=(noise(u,v,13,23,19)-.5)*.00016+(grain-.5)*.00009+(fine-.5)*.00007-.00017*pore;
+    // Pale mineral finish has a higher physical diffuse reflectance.
+    // Fine aggregate/trowel variation stays at real millimetre/centimetre
+    // scales, never the previous broad painted oval spots.
+    const color=(trowel-.5)*6.0+(grain-.5)*7.0+(fine-.5)*6.0-6.5*pore;
+    r=220+color;g=213+color*.98;b=201+color*.90;
+    h=(noise(u,v,13,23,19)-.5)*.00015+(grain-.5)*.00016+(fine-.5)*.00011-.00023*pore;
     rough=236+(grain-.5)*13+(fine-.5)*8+6*pore;
    }else if(kind==='upholstery'){
     // Genuine 2.22mm plain woven wool/cotton in a cognac/tobacco melange.
@@ -165,7 +168,13 @@
     m.bumpMap=null;m.bumpScale=0;m.color.setHex(0xffffff);m.metalness=0;
     if(kind==='plaster'){
      // Mineral plaster reflects diffuse room light, not glossy paint.
-     m.roughness=1;m.envMapIntensity=.23;m.normalScale.set(.95,.95);
+     m.roughness=1;
+     // This long interior plaster wall previously used .45 environment
+     // intensity. Replacing it with .23 accidentally cut its real room
+     // indirect illumination nearly in half. Retain its original indirect
+     // response; don't add a new fill or remove Grade3 visibility masks.
+     m.envMapIntensity=o.name==='entryPlasterWall'?(material.envMapIntensity??.45):.23;
+     m.normalScale.set(.95,.95);
     }else if(kind==='upholstery'){
      // Do not add a lamp to the chair: genuine brighter fabric pigment,
      // visible yarn relief and modest wool surface sheen in the real light.

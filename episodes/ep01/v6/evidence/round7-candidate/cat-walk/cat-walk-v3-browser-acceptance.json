@@ -1,0 +1,29 @@
+{
+  "scope": "offline acceptance evaluation of saved actual browser output; no additional browser session",
+  "original_script_exit": "broad warning substring matched Three legacy installation notice; old downstream default assumption no longer matches current grade3/details1 without a query",
+  "flags": {
+    "18_actual_native_walk_poses": true,
+    "no_page_or_shader_errors": true,
+    "no_morph_rejection_warning": true,
+    "actual_default_no_query_grade3_details_enabled": true,
+    "actual_v3_runtime_combined_hash": true,
+    "critical_shape_guards": true,
+    "all_walk_true_supported": true,
+    "idle_no_walkmod": true,
+    "real_exact_initial_contact": true,
+    "real_half_insufficient": true,
+    "real_full_clear": true
+  },
+  "measurements": {
+    "maxPenetration": -9.213896284622578e-05,
+    "maxSupportGap": 0.00017301390612467146,
+    "legacyWarnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    ]
+  },
+  "notVerifiedBrowser": [
+    "root XZ field captured parent world root rather than cat group; independent native 636 rootXYZ zero change proof is valid",
+    "t409 captured camera obstructed by sofa fabric, not a visual proof of the feet"
+  ],
+  "passed": true
+}

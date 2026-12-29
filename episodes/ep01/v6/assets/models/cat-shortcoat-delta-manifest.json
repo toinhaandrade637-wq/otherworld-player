@@ -1,31 +1,38 @@
 {
   "version": 2,
   "format": "CSD2+CSN1+gzip",
-  "bytes": 3550288,
-  "sha256": "bff0f6ebf825e8acea327500def860b40792fcbb1c624c980b4b2e305455a0ef",
-  "positionBytes": 3381056,
-  "positionSha256": "77424583d11eb2bf9d9bf2b7bea27d212d6754b54f9849007abd50913c528399",
-  "normalPatchBytes": 169232,
-  "normalPatchSha256": "77df642d0e19a4619f10045fddba8e3f8d266d026170899afd455f00c17bd0b3",
-  "compressedBytes": 1823439,
-  "compressedSha256": "6937c1a5ab56c47de8a01712c5bdea1dc4a23b493e2d747af3923890234bc7df",
+  "bytes": 4309584,
+  "sha256": "8abe117233b3d1735c62ada0a107f1f48799580b61120b4668fc712a3cac4461",
+  "positionBytes": 3391808,
+  "positionSha256": "d17449c03ec628adcaf50fd9b687a5189ad4521a4ca1c9035cc2661e49b0f26a",
+  "normalPatchBytes": 917776,
+  "normalPatchSha256": "a61c8f32615e3a1b18c2aaeaeb3ecc8c1e33970cd1300c2e16f34dc3533543a9",
+  "compressedBytes": 2457972,
+  "compressedSha256": "356f25ead035b0669489c4d73e304195cd332b580e070a0c853760387b2912fd",
   "parts": [
     {
       "file": "cat-shortcoat-delta.gz.part00",
       "bytes": 740000,
-      "sha256": "eec192f6f48ca938c3208be81ae3cbca22b85cd9d5fdd153bbcbd202b3389da0"
+      "sha256": "d60ae8ea481e5ba94a6076bb8097faa1ec593eee8b2376804241aeb408fb1c02"
     },
     {
       "file": "cat-shortcoat-delta.gz.part01",
       "bytes": 740000,
-      "sha256": "cec30c021e82b73846231f52dece6c9e29440cf367e9e2f7a55b6827746515b2"
+      "sha256": "6f5c9c4a1858bde8813c8b0d69ed8fa950f7b70c0c2d784807308ed505162233"
     },
     {
       "file": "cat-shortcoat-delta.gz.part02",
-      "bytes": 343439,
-      "sha256": "50f045a7af33d48461b612de138f83ef3415c9527d3fcd64be3c581e8a1d3c63"
+      "bytes": 740000,
+      "sha256": "db0477eb6691eb3314c374c77b2f7059f584ada9b6f270491c39b8e53555ef5b"
+    },
+    {
+      "file": "cat-shortcoat-delta.gz.part03",
+      "bytes": 237972,
+      "sha256": "e4f4fe0a1a45747cc921116935ff818194f8bb992c85363d98fdd4c9af67f6cb"
     }
   ],
   "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
-  "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91"
+  "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+  "protectedV2bPositionSHA256": "98d8116ed2dd300448b829e85f4315ec45a914bae83382d7f8b34a4b14310cf4",
+  "protectedV2bNormalSHA256": "1adaacc9768a3ef4303d2dcb8050cb732107fe9fbd39155097ddb224d524d240"
 }

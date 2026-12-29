@@ -1,0 +1,240 @@
+{
+  "scope": "actual visible production portal, real hardware input events; physical geometry reads; no state injection",
+  "errors": [],
+  "grade": {
+    "runtime": 3,
+    "readout": {
+      "canFreeWalk": true,
+      "freeWalking": false,
+      "walking": false,
+      "walkLocation": "",
+      "phase": "prep",
+      "clock": "00:00",
+      "summary": "EP01-04 · 准备 11s · 芯 0/3 · 掌 0/6",
+      "running": false
+    },
+    "params": null
+  },
+  "stationChecks": [
+    {
+      "id": "whole",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "hero",
+      "pos": [
+        -1.3,
+        1.42,
+        3.75
+      ],
+      "expected": [
+        -1.3,
+        1.42,
+        3.75
+      ],
+      "fov": 78,
+      "expectedFov": 78,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "reference_front",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "reference_wide",
+      "pos": [
+        0.15,
+        1.4,
+        4.22
+      ],
+      "expected": [
+        0.15,
+        1.4,
+        4.22
+      ],
+      "fov": 78,
+      "expectedFov": 78,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "entry_door",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "door_clearance",
+      "pos": [
+        5.15,
+        1.48,
+        3.14
+      ],
+      "expected": [
+        5.15,
+        1.48,
+        3.14
+      ],
+      "fov": 58,
+      "expectedFov": 58,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "orange_seat",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "egg_seat",
+      "pos": [
+        3.3,
+        1.05,
+        2.92
+      ],
+      "expected": [
+        3.3,
+        1.05,
+        2.92
+      ],
+      "fov": 52,
+      "expectedFov": 52,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "cat_coat",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "cat_body",
+      "pos": [
+        0.6,
+        0.35,
+        1.84
+      ],
+      "expected": [
+        0.6,
+        0.35,
+        1.84
+      ],
+      "fov": 54,
+      "expectedFov": 54,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "plan",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "top",
+      "pos": [
+        0,
+        14,
+        0.15
+      ],
+      "expected": [
+        0,
+        14,
+        0.15
+      ],
+      "fov": 38,
+      "expectedFov": 38,
+      "near": 0.045,
+      "ceiling": false,
+      "hideCeiling": true
+    },
+    {
+      "id": "window",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "window",
+      "pos": [
+        2.8,
+        1.55,
+        0.9
+      ],
+      "expected": [
+        2.8,
+        1.55,
+        0.9
+      ],
+      "fov": 62,
+      "expectedFov": 62,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "console",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "console",
+      "pos": [
+        0.3,
+        1.45,
+        0.4
+      ],
+      "expected": [
+        0.3,
+        1.45,
+        0.4
+      ],
+      "fov": 50,
+      "expectedFov": 50,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "south",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 0,
+      "camera": "south_room",
+      "pos": [
+        2.65,
+        1.48,
+        -0.95
+      ],
+      "expected": [
+        2.65,
+        1.48,
+        -0.95
+      ],
+      "fov": 64,
+      "expectedFov": 64,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    },
+    {
+      "id": "desk_room",
+      "world": "54628766-be87-4513-96d0-887ef878d511",
+      "scene": "cdc4f6cf-4122-4412-a029-170d0f9f9d98",
+      "time": 630,
+      "camera": "desk",
+      "pos": [
+        2.4,
+        1.4,
+        0.6
+      ],
+      "expected": [
+        2.4,
+        1.4,
+        0.6
+      ],
+      "fov": 48,
+      "expectedFov": 48,
+      "near": 0.045,
+      "ceiling": true,
+      "hideCeiling": false
+    }
+  ]
+}

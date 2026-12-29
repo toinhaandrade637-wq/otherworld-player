@@ -508,7 +508,7 @@ function create(T,L,D,world,TX){
  // It is an approximation, not proof of the third-chip optical ray path.
  cupGlass.thickness=.0026;cupGlass.attenuationColor.setHex(0xe2efe9);cupGlass.attenuationDistance=.80;
  let cupTransmissionOn=false;
- function updateCupOptics(){const c=root.EP01?.camera;if(!c)return;const near=c.position.distanceTo(cup.position)<.54;if(near!==cupTransmissionOn){cupTransmissionOn=near;cupGlass.transmission=near?.82:0;cupGlass.needsUpdate=true;}}
+ function updateCupOptics(){const c=root.EP01?.camera;if(!c||cupGlass.userData.ep01PhysicalOptics)return;const near=c.position.distanceTo(cup.position)<.54;if(near!==cupTransmissionOn){cupTransmissionOn=near;cupGlass.transmission=near?.82:0;cupGlass.needsUpdate=true;}}
  const cupwall=mesh(new T.LatheGeometry(profile,72),cupGlass,0,.005,0,cup);cupwall.name='cup_single_thick_inner_outer_wall';
  const rimMaterial=cupGlass.clone();rimMaterial.opacity=.27;torus(0,.1147,0,.038,.00042,rimMaterial,cup).name='polished_rounded_glass_lip';
  const liquid=new T.MeshPhysicalMaterial({name:'separate_water_volume',color:0xc7ded9,roughness:.10,metalness:0,transparent:true,opacity:.085,depthWrite:false,side:T.DoubleSide,ior:1.333,envMapIntensity:1.1});
@@ -613,7 +613,7 @@ function create(T,L,D,world,TX){
   spring.scale.y=active?.78:1;spring.position.y=active?.0012:0;flap.rotation.z=q.flip*.95;
   hookFinger.rotation.z=q.live?.third?.hook?-.35-.60*Math.max(0,Math.min(1,q.live.third.hook.open||0)):!q.live&&q.t>=1538&&q.t<1560?-.95:-.35;
   if(hooks.cat){hooks.cat.position.set(q.cat.p[0],floor(q.cat.p),q.cat.p[1]);hooks.cat.rotation.y=q.cat.yaw;}
-  if(hooks.catRig)hooks.catRig.update(q,chipGroups[2]);
+  if(hooks.catRig)hooks.catRig.update(q,chipGroups[2],floor);
   if(hooks.catEar)hooks.catEar.rotation.z=(q.live?q.live.reflect:q.t>=58&&q.t<403||q.t>=1390&&q.t<1618)?.24*Math.sin(q.t*1.8):0;
   glints[0].visible=q.live?!!q.live.reflect:q.t>=58&&q.t<403||q.t>=1108&&q.t<1118;glints[0].scale.setScalar(q.live?.35:1);
   if(q.live?.reflection&&liveRamp.visible){

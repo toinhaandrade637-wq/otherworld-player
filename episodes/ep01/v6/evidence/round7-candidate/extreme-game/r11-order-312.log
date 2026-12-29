@@ -1,0 +1,124 @@
+0.00 aye gripAxle true 已接触轴端；先将折叠布环提到手中，再沿实际通路运输。
+1.20 aye dockThird true 按真实持轴偏移前往夹具；停稳后旋转到位再松手
+90.30 aye release true 已松手，持握丧失时机关会停止
+90.30 aye thirdZone true 阿野开始独立步行
+DOCK 3 193.20
+193.20 cheng cupSight true 真实杯面反射看见猫爪下的第三芯窄边，消耗程希一格
+193.20 cheng skillStop true 能力已停止（已消耗一次）
+193.20 ji loopAbility true 隔空只移动小布环，先越过木刺尖再落下。能力最多10秒
+196.20 cheng loanShoe true 实际鞋眼接触后脱右鞋，长带与同一实物随手
+196.20 ji thirdShoeMeet true 纪衡开始独立步行
+203.10 ji loanPad true 纪衡取下左鞋，交给近身程希垫脚
+203.92 aye thirdShoeMeet true 阿野开始独立步行
+206.02 cheng tossShoe true 鞋按实际抛物线飞向脚背；以最后渲染鞋底和脚背接触验收，未接住则落地
+206.85 aye thirdShoePick true 阿野开始独立步行
+207.15 aye catchShoe true 手掌在实际鞋落点接取鞋，未计分
+207.15 aye thirdLight true 阿野开始独立步行
+209.25 aye shineShoe true 鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物
+210.22 chen thirdHook true 陈默开始独立步行
+254.32 chen testSnag true 鞋带实际挂住浅钩，腕环仍绿
+254.32 aye thirdHook true 阿野开始独立步行
+299.32 aye wristPull true 手确实碰住手腕，但鞋带张紧，拉人失败
+299.32 aye freeWrist true 先松开陈默手腕，长带才能解扣
+299.32 aye thirdHook true 阿野开始独立步行
+299.92 aye laceUnlock true 鞋的实际长带绕到释放扣，保持接触拨动
+301.42 aye thirdPullPoint true 阿野开始独立步行
+346.72 chen thirdPullPoint true 陈默开始独立步行
+392.02 aye shineShoe true 鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物
+395.02 chen thirdHold true 陈默实际掌按牵引带
+395.02 aye thirdPull true 两人真实接触，进行第1次牵引
+399.00 aye thirdPull true 两人真实接触，进行第2次牵引
+402.97 aye thirdPull true 两人真实接触，进行第3次牵引
+406.95 chen release true 已松手，持握丧失时机关会停止
+406.95 cheng thirdShoeMeet true 程希开始独立步行
+409.95 aye returnShoe true 两掌实际同位接触，归还鞋
+410.55 cheng wearShoe true 程希自己穿回右鞋系好，原鞋模型复位
+410.55 ji thirdPad true 纪衡开始独立步行
+410.85 ji returnPad true 纪衡捡回自己的左鞋
+410.85 aye gripAxle false 身体未走到可触及范围
+410.85 aye axle true 阿野开始独立步行
+411.45 aye gripAxle true 已接触轴端；先将折叠布环提到手中，再沿实际通路运输。
+413.47 aye green true 握持布环，沿真实通道返回绿垫
+501.07 aye release true 已松手，持握丧失时机关会停止
+501.07 aye thirdChip true 阿野开始独立步行
+501.37 aye takeThird true 第三芯实际拾取，尚未计分
+501.37 aye thirdSlot true 阿野开始独立步行
+502.27 aye depositThird true 第三芯对准实体槽，保持实触才计分
+SLOT 3 502.95 [ false, false, true ]
+502.95 aye axle true 阿野开始独立步行
+503.85 aye gripAxle true 已接触轴端；先将折叠布环提到手中，再沿实际通路运输。
+505.05 aye dockSofa true 按真实持轴偏移前往夹具；停稳后旋转到位再松手
+546.45 aye release true 已松手，持握丧失时机关会停止
+546.45 aye sofa true 阿野开始独立步行
+DOCK 1 621.15
+621.15 aye lift true 手确实碰到沙发支撑；远重于三厘米人物，沙发不动。
+621.15 cheng flip true 手掌握住活动边，随实际铰轴开启。
+624.15 cheng sight true 实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。
+624.15 cheng skillStop true 能力已停止（已消耗一次）
+624.15 chen hold true 陈默的手已固定布带
+624.15 zhou hold true 周之之的手已固定布带
+624.15 ji hold true 纪衡的手已固定布带
+624.15 cheng reflector true 程希开始独立步行
+627.75 cheng light true 反光片接收无遮挡顶光，入射与出射方向实际计算；猫循光斑接近。
+668.25 aye probeIn true 轴由接触推入斜坡，保持布带支点。
+671.25 aye probeBack true 手碰布端，三端保持张力，轴沿卡口逆向滚回
+674.25 aye loadIn true 轴由接触推入斜坡，保持布带支点。
+678.23 aye loadBack true 手碰布端，三端保持张力，轴沿卡口逆向滚回
+681.23 chen release true 已松手，持握丧失时机关会停止
+681.23 zhou release true 已松手，持握丧失时机关会停止
+681.23 ji release true 已松手，持握丧失时机关会停止
+681.23 cheng green true 程希开始独立步行
+719.63 aye gripAxle true 已接触轴端；先将折叠布环提到手中，再沿实际通路运输。
+721.65 aye green true 握持布环，沿真实通道返回绿垫
+761.85 aye release true 已松手，持握丧失时机关会停止
+761.85 aye chip true 阿野开始独立步行
+762.45 aye takeChip true 已拾取第一芯，尚未计分。
+762.45 aye slot true 阿野开始独立步行
+763.65 aye deposit true 芯片已对准实体槽，接触保持后才计分。
+SLOT 1 764.33 [ true, false, true ]
+764.33 aye axle true 阿野开始独立步行
+764.63 aye gripAxle true 已接触轴端；先将折叠布环提到手中，再沿实际通路运输。
+765.83 aye dockDesk true 按真实持轴偏移前往夹具；停稳后旋转到位再松手
+889.43 aye release true 已松手，持握丧失时机关会停止
+889.43 aye desk true 阿野开始独立步行
+retry zhou {
+  status: 'blocked',
+  target: [ 4.098, 1.544 ],
+  error: 0.06696337695236086,
+  reason: '队友阿野占据通路',
+  shaftTarget: null,
+  shaftError: null
+}
+1016.33 zhou desk true 周之之开始独立步行
+DOCK 2 1017.83
+1017.83 zhou deskTail true 周之之开始独立步行
+1018.13 zhou deskHold true 导带与手接触，等纪衡收紧
+1018.13 ji deskTail true 纪衡开始独立步行
+1018.43 ji deskTighten true 两带端张紧，轴沿斜缝实际滑向棕线
+1038.45 zhou release true 已松手，持握丧失时机关会停止
+1038.45 ji release true 已松手，持握丧失时机关会停止
+1038.45 aye deskDrive true 阿野开始独立步行
+1045.35 aye deskPush true 已接触真实机构，松手或接触失效即暂停
+1048.35 aye desk true 阿野开始独立步行
+1055.55 ji deskDrive true 纪衡开始独立步行
+1064.55 ji deskUnwind true 已接触真实机构，松手或接触失效即暂停
+1068.53 ji deskTail true 纪衡开始独立步行
+1076.63 chen deskBuckle true 陈默开始独立步行
+1083.53 chen deskFlip true 已接触真实机构，松手或接触失效即暂停
+1085.55 ji deskGuide true 导带已被手展平，准备卷带
+1085.55 aye deskDrive true 阿野开始独立步行
+1092.15 aye deskHaul true 已接触真实机构，松手或接触失效即暂停
+1132.13 ji release true 已松手，持握丧失时机关会停止
+1132.13 chen desk true 陈默开始独立步行
+1139.63 aye gripAxle true 已接触轴端；先将折叠布环提到手中，再沿实际通路运输。
+1141.65 aye green true 握持布环，沿真实通道返回绿垫
+1255.95 aye release true 已松手，持握丧失时机关会停止
+1255.95 aye secondChip true 阿野开始独立步行
+1256.25 aye takeSecond true 已拾取第二芯，尚未计分
+1256.25 aye secondSlot true 阿野开始独立步行
+1256.55 aye depositSecond true 第二芯对应实体槽，保持接触才计分
+SLOT 2 1257.23 [ true, true, true ]
+PASS public-route controller only 312 1257.2250000003971
+1393.05 lin green true 林序开始独立步行
+1516.05 ji green true 纪衡开始独立步行
+PASS terminal public-route controller only 312 1656.150000000639

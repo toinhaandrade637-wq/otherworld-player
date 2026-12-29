@@ -1,0 +1,36 @@
+{
+  "orientation": {
+    "triangles": 300000,
+    "v1DirectReversals": 0,
+    "newSourceReversals": 0,
+    "both": 0,
+    "newCollapsedFaces": 0
+  },
+  "legCount": 53970,
+  "positionDifferences": 0,
+  "normalDifferences": 0,
+  "maxNormalDelta": 0,
+  "legV1NormalSha256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+  "runtime": {
+    "nativeVertices": 288364,
+    "bones": 55,
+    "affected": 211987,
+    "maxNativeDisplacement": 0.08918107716535852,
+    "protectedSkinUnchanged": true,
+    "pawTriangleNeighborsProtected": true,
+    "centralFaceProtected": true,
+    "reversibleBindPositionOnly": true,
+    "refinedEarsRuff": true,
+    "ruffSurfaceV3": true,
+    "protectedV2bPositionsNormalsExact": true,
+    "protectedV2bCount": 102509,
+    "legCoreV1PositionsExact": true,
+    "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+    "legCoreV1NormalsExact": true,
+    "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+    "normalPatchRecords": 57360,
+    "deltaSHA256": "d17449c03ec628adcaf50fd9b687a5189ad4521a4ca1c9035cc2661e49b0f26a",
+    "combinedSHA256": "8abe117233b3d1735c62ada0a107f1f48799580b61120b4668fc712a3cac4461",
+    "compressedBytes": 2457972
+  }
+}

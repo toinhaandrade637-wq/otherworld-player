@@ -581,11 +581,25 @@
         const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),112,.00124,7,true),piping);
         m.name='sofaSeatStitchedPerimeter';m.position.copy(cushion.position);m.quaternion.copy(cushion.quaternion);m.castShadow=m.receiveShadow=true;sofa.add(m);
       }
+      // End caps of the curved load-bearing plinth are deliberately narrow.
+      // The real padded ends project past them, so a concealed, upholstered
+      // timber seat wing must carry each overhang. Derive the wing's plan
+      // directly from the actual seat equator, inset 10%; it cannot enlarge
+      // the sofa's surveyed X/Z silhouette or intersect the floor mechanism.
+      function endSeatLoadWing(cushion){
+        const p=cushion.geometry.attributes.position,seg=56,row=19,shape=new T.Shape(),scale=.90;
+        for(let j=0;j<seg;j++){const ix=row*(seg+1)+j,x=p.getX(ix)*scale,z=-p.getZ(ix)*scale;if(j===0)shape.moveTo(x,z);else shape.lineTo(x,z);}shape.closePath();
+        const h=.056,g=new T.ExtrudeGeometry(shape,{depth:h-.002,bevelEnabled:true,bevelThickness:.001,bevelSize:.001,bevelSegments:2,steps:1,curveSegments:1});
+        g.rotateX(-PI/2);g.translate(0,-h/2,0);
+        const v=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;
+        for(let i=0;i<u.count;i++)u.setXY(i,v.getX(i)/.18,(Math.abs(n.getY(i))>.7?v.getZ(i):v.getY(i))/.18);u.needsUpdate=true;
+        const m=new T.Mesh(g,baseFabric);m.name='sofaSeatLoadEndBridge';m.position.copy(cushion.position);m.position.y=.248;m.quaternion.copy(cushion.quaternion);m.castShadow=m.receiveShadow=true;sofa.add(m);
+      }
       for(let i=0;i<supports.length;i++){
         const o=supports[i],dir=direction(i),yaw=Math.atan2(dir.x,dir.z),dp=i?centers[i].distanceTo(centers[i-1]):.62,dn=i<supports.length-1?centers[i].distanceTo(centers[i+1]):.61;
         const len=Math.min(1.02,(dp+dn)*.517+.055+(i===0?.09:0)),w=o.r*(i===0?1.91:1.89),h=i===0?.446:.411,y=.295+(i%3)*.003;
         const cushion=paddedCushion(w,h,len,redFabric,o.x,y,o.z,yaw,0,sofa,{name:'sofaUpholsterySeat',phase:i*1.8,ex:.36,ey:.49,ez:.39,seatOnPlinth:true,uTiles:(w+len)*2/.18,vTiles:(h+len)/.18});
-        seatPiping(cushion);
+        seatPiping(cushion);if(i===0||i===supports.length-1)endSeatLoadWing(cushion);
       }
       // The reference shows an upholstered continuous, curved backrest,
       // stitched into three long panels, rather than seven hard rolls.
@@ -653,7 +667,7 @@
         wool.normalScale.set(.48,.48);
         const clothEdge=M(0x677985,.98),U=32,topRows=52,tailRows=28,V=topRows+tailRows,P=[],UV=[],tri=[],edge=[[],[]],hem=[];
         sofa.updateMatrixWorld(true);
-        const furniture=sofa.children.filter(o=>/^sofa(Upholstery(?:Seat|Base)|TailoredBackPanel)/.test(o.name));
+        const furniture=sofa.children.filter(o=>/^sofa(Upholstery(?:Seat|Base)|TailoredBackPanel|SeatLoadEndBridge)/.test(o.name));
         const down=new T.Vector3(0,-1,0),ray=new T.Raycaster(),audit={topRays:0,topHits:0,sideRays:0,sideHits:0,minY:1,minDistToChip:99};
         function topHit(x,z){ray.set(new T.Vector3(x,1.5,z),down);ray.far=1.5;audit.topRays++;const hit=ray.intersectObjects(furniture,false)[0];if(hit)audit.topHits++;return hit;}
         function outerHit(p,n,y){ray.set(new T.Vector3(p.x-n.x*1.1,y,p.z-n.z*1.1),n);ray.far=1.65;audit.sideRays++;const hit=ray.intersectObjects(furniture,false)[0];if(hit)audit.sideHits++;return hit?hit.point.clone().sub(p).dot(n):null;}
@@ -1415,11 +1429,32 @@
         deckGeo.rotateX(-PI/2);deckGeo.translate(0,-(deckH-.004)/2,0);
         const deck=new T.Mesh(deckGeo,panCover);deck.position.set(0,seatDeckY,seatDeckZ);deck.rotation.x=seatTilt;deck.castShadow=deck.receiveShadow=true;deck.name='eggChairLoadBearingSeatPan';grp.add(deck);
         const lowerSphere=(x,z)=>yg-Math.sqrt(Math.max(.001,ir*ir-x*x-z*z));
+        // Molded, upholstery-faced shell mounting plates. A flat
+        // rectangular bracket on a curved sphere had 3 vertices per
+        // plate outside the exterior hull, producing triangular black
+        // breaks. This closed spherical lens follows the actual lining
+        // and intrudes only 2mm into its backing, never through the shell.
+        const mountSkin=shellLining.clone();mountSkin.name='eggChairUpholsteryShellMount';mountSkin.vertexColors=false;
+        function shellMount(x,z){
+          const n=new T.Vector3(x,lowerSphere(x,z)-yg,z).normalize(),u=new T.Vector3(0,0,1).cross(n).normalize(),v=n.clone().cross(u).normalize(),
+            c=new T.Vector3(0,yg,0),N=40,P=[],UV=[],IX=[];
+          for(const side of [0,1]){
+            const radius=side?ir+.002:ir-.008,off=P.length/3,mid=c.clone().addScaledVector(n,radius);P.push(...mid.toArray());UV.push(.5,.5);
+            for(let i=0;i<N;i++){
+              const a=i/N*PI*2,vec=n.clone().addScaledVector(u,.080*Math.cos(a)).addScaledVector(v,.058*Math.sin(a)).normalize(),q=c.clone().addScaledVector(vec,radius);
+              P.push(...q.toArray());UV.push(.5+.5*Math.cos(a),.5+.5*Math.sin(a));
+            }
+            for(let i=0;i<N;i++){const a=off+1+i,b=off+1+(i+1)%N;if(side)IX.push(off,a,b);else IX.push(off,b,a);}
+          }
+          const off=N+1;for(let i=0;i<N;i++){const a=1+i,b=1+(i+1)%N;IX.push(a,b,a+off,b,b+off,a+off);}
+          const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(UV,2));g.setIndex(IX);g.computeVertexNormals();
+          const plate=new T.Mesh(g,mountSkin);plate.name='eggChairSeatShellMount';plate.castShadow=plate.receiveShadow=true;grp.add(plate);
+        }
         for(const x of [-.234,.234])for(const z of [-.145,.145]){
           const y0=lowerSphere(x,z)-.002,y1=seatDeckY-.011+(z-seatDeckZ)*Math.sin(-seatTilt);
           rod([x,y0,z],[x*.95,y1,z],.019,braceMat,grp,24).name='eggChairSeatLoadBrace';
-          const ba=box(.075,.018,.054,braceMat,x,y0+.003,z,0,grp);ba.name='eggChairSeatShellMount';
-          box(.078,.014,.055,braceMat,x*.95,y1,z,0,grp).name='eggChairSeatPanMount';
+          shellMount(x,z);
+          box(.078,.014,.055,panCover,x*.95,y1,z,0,grp).name='eggChairSeatPanMount';
         }
         const seat=paddedCushion(.624,.125,.525,innerM,0,.405,.042,0,0,grp,{name:'eggChairSeatCushion',phase:3,ex:.43,ey:.55,ez:.46,uTiles:6,vTiles:3});seat.rotation.x=seatTilt;
         // Real shell-contoured quilted back: posterior surface lies against
@@ -1452,7 +1487,10 @@
         // crossed the near-pole hull at its bottom corners. This load cup
         // grips the shell slightly above the pole and is hidden by it
         // before reaching its widest section, avoiding a broken flange.
-        lathe([[0,0],[.074,0],[.076,.014],[.070,.025],[.073,.036],[.086,.047],[.094,.056],[0,.056]],shellM,0,.093,0,72,grp).name='eggChairIntegratedLoadCup';
+        // The top of the previous load cup sat 3mm through the interior
+        // lining and showed an orange circular wound below the seat.
+        // Stop 6mm lower, while preserving the bearing and shell contact.
+        lathe([[0,0],[.074,0],[.076,.014],[.070,.025],[.073,.036],[.086,.047],[.090,.050],[0,.050]],shellM,0,.093,0,72,grp).name='eggChairIntegratedLoadCup';
       }
       // Real patrol object anchored to the validated swept lane.
       const robot=new T.Group(); robot.name='robotVacuum';

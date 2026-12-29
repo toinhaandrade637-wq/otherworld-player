@@ -1,0 +1,5 @@
+# EP01 door emblem restoration provenance
+
+The design is an exact vector redraw of the distinctive decorative emblem on the user's EP01 door. The already-authorized local reference crop episodes/ep01/v6/assets/tex/door.jpg was used as a geometry/appearance reference, not incorporated into the generated texture. The original four-point concave silver inlay remains unchanged in shape and dimensions. Dark outlined snake contours and tapered right-hand detail are independently redrawn in code; their original position is interpreted in the existing split motif's physical UV plane. Narrow silver vertical strips are original procedural geometry and material.
+
+No full reference photograph, source model pack, source photo pixels, protected recording, script or private reference layout is included in door-emblem.js. The comparison image containing a reference crop is intentionally internal only and is not to be included in the public repository. emblem-vector-preview.svg / PNG show only the original vector redraw. The source reference's existing crop is not copied or replaced.

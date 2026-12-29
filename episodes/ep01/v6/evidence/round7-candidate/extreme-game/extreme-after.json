@@ -1,0 +1,34 @@
+[
+  {
+    "name": "wrist refuses occupied receiver without destroying their actual hand",
+    "pass": true
+  },
+  {
+    "name": "out or pod receiver cannot take wrist action",
+    "pass": true
+  },
+  {
+    "name": "free wrist cannot erase unrelated newer receiver hand",
+    "pass": true
+  },
+  {
+    "name": "shoe return requires recipient stopped",
+    "pass": true
+  },
+  {
+    "name": "valid return cancels if recipient loses required hand action",
+    "pass": true
+  },
+  {
+    "name": "borrowing shoe then crossing forces verified landing before catch",
+    "pass": true
+  },
+  {
+    "name": "terminal timeout freezes actual pending exit/door and skill",
+    "pass": true
+  },
+  {
+    "name": "invalid fractional chip never records event or property",
+    "pass": true
+  }
+]

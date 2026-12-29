@@ -188,6 +188,22 @@
       "evidence": "evidence/whole-room/integrated-proof.json"
     },
     {
+      "id": "door-dynamic",
+      "title": "原蛇纹、真实门扫掠与人高开闭",
+      "status": "passed",
+      "measured": {
+        "actualHumanInputVerified": true,
+        "actualFoyer": [
+          9.124188657551478,
+          1.9822732927989422
+        ],
+        "clockUnchanged": true,
+        "note": "真实输入穿门返闭已验；全站位UI及目标GPU仍有独立门槛；前厅负clearance是室内边界旧诊断"
+      },
+      "requirement": "真实关闭挡人、扫掠拒绝、退让开门、真实键鼠前厅和返回关门，同原徽与原时钟",
+      "evidence": "evidence/round7-candidate/door-real-input/door-real-input-proof.json"
+    },
+    {
       "id": "software-performance",
       "title": "实际目标设备交互性能",
       "status": "pending",
@@ -204,7 +220,7 @@
       "status": "partial",
       "measured": {
         "sameCameraAB": 4,
-        "materialClasses": 686,
+        "materialClasses": 695,
         "knownRemaining": "玻璃实反射、布面手部穿透、橙椅真实坐姿、门纹及完整参考审查"
       },
       "requirement": "材料符合实物逻辑，所有光路真实，曝光/反射与支撑真实；不允许靠阴影遮穿模",
@@ -330,9 +346,59 @@
         "controllerPreflight": 6,
         "historicalActualFullPermutations": [
           "123",
+          "132",
+          "312",
           "321"
         ],
         "actualRuns": [
+          {
+            "order": "132",
+            "validated": true,
+            "checks": {
+              "known_order": true,
+              "real_full_start": true,
+              "scope": true,
+              "one_clock": true,
+              "three_ordered_steps": true,
+              "actual_stop": true,
+              "real_slot_geometry": true,
+              "real_key_geometry": true,
+              "sampled_contact_and_collision": true,
+              "resources": true,
+              "no_failure_or_page_error": true,
+              "actual_shortcoat_loaded": true,
+              "real_exact_paw_stages": true
+            },
+            "terminalSeconds": 1447.9750000005126,
+            "actions": 665,
+            "sampledMaxHandGapM": 0.0017350525360652232,
+            "sampledMinActorGapM": 0.025975389364879718,
+            "sourceManifestPresent": true
+          },
+          {
+            "order": "312",
+            "validated": true,
+            "checks": {
+              "known_order": true,
+              "real_full_start": true,
+              "scope": true,
+              "one_clock": true,
+              "three_ordered_steps": true,
+              "actual_stop": true,
+              "real_slot_geometry": true,
+              "real_key_geometry": true,
+              "sampled_contact_and_collision": true,
+              "resources": true,
+              "no_failure_or_page_error": true,
+              "actual_shortcoat_loaded": true,
+              "real_exact_paw_stages": true
+            },
+            "terminalSeconds": 1534.9750000005654,
+            "actions": 694,
+            "sampledMaxHandGapM": 0.0017463411205252066,
+            "sampledMinActorGapM": 0.025931769268654956,
+            "sourceManifestPresent": true
+          },
           {
             "order": "321",
             "validated": true,

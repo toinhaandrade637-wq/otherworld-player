@@ -1,0 +1,6 @@
+# R7 actual default gallery
+All 21 screenshots come from one actual default WebGL browser instance with the original infinity-snake v2 engraving, real closed door, v3 native cat gait, eight game-edge corrections, corrected egg-chair/sofa joints and plaster. Actual route46.177m, 695 observed materials, 0 map issues, no page/critical warnings. Door detail is an actual extra photograph-like camera capture of the same physical world, at 0.912m to the original door hinge plane; not a composited symbol.
+
+The gallery captures an exact V41 shared actor source before the same-day upstream EP07 V42 additive neutral workplace helper. All 154 native hand-guide sample metrics are unchanged under the new V42 public dependency; see [actual native CPU follow-up](../round7-candidate/ep01-node-v42-guide.json). EP01 does not invoke the added neutral operator. 132 uses its own frozen exact V41 shared-source manifest; later actual full runs must retain their exact manifests. Cache-busting URLs were revised only for deployment after actual capture.
+
+The user requires traditional short-haired domestic tabby: current articulated v3 appearance remains visibly long-haired, so this release is explicitly WIP. New short-haired geometry, optical highlight, scene-design and live mechanism candidates do not count as accepted until verified.

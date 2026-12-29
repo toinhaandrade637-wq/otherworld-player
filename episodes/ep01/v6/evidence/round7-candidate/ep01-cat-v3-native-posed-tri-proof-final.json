@@ -1,0 +1,276 @@
+{
+  "nativeVertices": 288364,
+  "legCoreV1Count": 53970,
+  "pawTriangleAdjacentVertexCount": 2767,
+  "pawNeighborChanged": 0,
+  "actualChanged": 211987,
+  "guarded": 22302,
+  "protectedPosDiff": 0,
+  "protectedNormalDiff": 0,
+  "weightsDiff": 0,
+  "jointsDiff": 0,
+  "uvDiff": 0,
+  "indexDiff": 0,
+  "bones": 55,
+  "poseComparisons": [
+    {
+      "orientation": {
+        "tested": 300000,
+        "directV2bReversals": 0,
+        "newSourceReversals": 0,
+        "newCollapsedFaces": 0,
+        "problemTriangles": []
+      },
+      "t": 118,
+      "floor": 0.006,
+      "minWorldYOriginal": 0.006004848795250253,
+      "minWorldYMorph": 0.006004848795250253,
+      "groundVertexCountBefore": 671,
+      "groundVertexCountAfter": 671,
+      "minWorldYDifference": 0,
+      "legCoreV1WorldVertexCount": 53970,
+      "legCoreV1WorldDifferences": 0,
+      "maxLegCoreV1WorldDelta": 0,
+      "protectedWorldVertexCount": 22302,
+      "protectedWorldVertexDifferences": 0,
+      "maxProtectedWorldDelta": 0,
+      "toeBefore": [
+        -3.789987298988081,
+        0.026579017132904274,
+        0.3859491931785487
+      ],
+      "toeAfter": [
+        -3.789987298988081,
+        0.026579017132904274,
+        0.3859491931785487
+      ],
+      "toeDelta": 0,
+      "maxBoneMatrixDelta": 0,
+      "calibrationOriginal": null,
+      "calibrationMorph": null
+    },
+    {
+      "orientation": {
+        "tested": 300000,
+        "directV2bReversals": 0,
+        "newSourceReversals": 0,
+        "newCollapsedFaces": 0,
+        "problemTriangles": []
+      },
+      "t": 1608,
+      "floor": 0.006,
+      "minWorldYOriginal": 0.006004848795250253,
+      "minWorldYMorph": 0.006004848795250253,
+      "groundVertexCountBefore": 854,
+      "groundVertexCountAfter": 854,
+      "minWorldYDifference": 0,
+      "legCoreV1WorldVertexCount": 53970,
+      "legCoreV1WorldDifferences": 0,
+      "maxLegCoreV1WorldDelta": 0,
+      "protectedWorldVertexCount": 22302,
+      "protectedWorldVertexDifferences": 0,
+      "maxProtectedWorldDelta": 0,
+      "toeBefore": [
+        1.2160524511359248,
+        0.021936727057887982,
+        1.690057570413893
+      ],
+      "toeAfter": [
+        1.2160524511359248,
+        0.021936727057887982,
+        1.690057570413893
+      ],
+      "toeDelta": 0,
+      "maxBoneMatrixDelta": 0,
+      "calibrationOriginal": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      },
+      "calibrationMorph": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      }
+    },
+    {
+      "orientation": {
+        "tested": 300000,
+        "directV2bReversals": 0,
+        "newSourceReversals": 0,
+        "newCollapsedFaces": 0,
+        "problemTriangles": []
+      },
+      "t": 1613,
+      "floor": 0.006,
+      "minWorldYOriginal": 0.006004848795250253,
+      "minWorldYMorph": 0.006004848795250253,
+      "groundVertexCountBefore": 643,
+      "groundVertexCountAfter": 643,
+      "minWorldYDifference": 0,
+      "legCoreV1WorldVertexCount": 53970,
+      "legCoreV1WorldDifferences": 0,
+      "maxLegCoreV1WorldDelta": 0,
+      "protectedWorldVertexCount": 22302,
+      "protectedWorldVertexDifferences": 0,
+      "maxProtectedWorldDelta": 0,
+      "toeBefore": [
+        1.2159956104834804,
+        0.06278127010885436,
+        1.6899986426684543
+      ],
+      "toeAfter": [
+        1.2159956104834804,
+        0.06278127010885436,
+        1.6899986426684543
+      ],
+      "toeDelta": 0,
+      "maxBoneMatrixDelta": 0,
+      "calibrationOriginal": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      },
+      "calibrationMorph": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      }
+    },
+    {
+      "orientation": {
+        "tested": 300000,
+        "directV2bReversals": 0,
+        "newSourceReversals": 0,
+        "newCollapsedFaces": 0,
+        "problemTriangles": []
+      },
+      "t": 82,
+      "floor": 0.006,
+      "minWorldYOriginal": 0.006936908313679366,
+      "minWorldYMorph": 0.006936908313679366,
+      "groundVertexCountBefore": 291,
+      "groundVertexCountAfter": 291,
+      "minWorldYDifference": 0,
+      "legCoreV1WorldVertexCount": 53970,
+      "legCoreV1WorldDifferences": 0,
+      "maxLegCoreV1WorldDelta": 0,
+      "protectedWorldVertexCount": 22302,
+      "protectedWorldVertexDifferences": 0,
+      "maxProtectedWorldDelta": 0,
+      "toeBefore": [
+        -3.563382318706949,
+        0.034884435745106135,
+        1.1563839036869386
+      ],
+      "toeAfter": [
+        -3.563382318706949,
+        0.034884435745106135,
+        1.1563839036869386
+      ],
+      "toeDelta": 0,
+      "maxBoneMatrixDelta": 0,
+      "calibrationOriginal": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      },
+      "calibrationMorph": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      }
+    },
+    {
+      "orientation": {
+        "tested": 300000,
+        "directV2bReversals": 0,
+        "newSourceReversals": 0,
+        "newCollapsedFaces": 0,
+        "problemTriangles": []
+      },
+      "t": 409,
+      "floor": 0.006,
+      "minWorldYOriginal": 0.00045092850149502646,
+      "minWorldYMorph": 0.00045092850149502646,
+      "groundVertexCountBefore": 997,
+      "groundVertexCountAfter": 997,
+      "minWorldYDifference": 0,
+      "legCoreV1WorldVertexCount": 53970,
+      "legCoreV1WorldDifferences": 0,
+      "maxLegCoreV1WorldDelta": 0,
+      "protectedWorldVertexCount": 22302,
+      "protectedWorldVertexDifferences": 0,
+      "maxProtectedWorldDelta": 0,
+      "toeBefore": [
+        -3.5073876497177845,
+        0.023930978012247993,
+        0.6534443096775003
+      ],
+      "toeAfter": [
+        -3.5073876497177845,
+        0.023930978012247993,
+        0.6534443096775003
+      ],
+      "toeDelta": 0,
+      "maxBoneMatrixDelta": 0,
+      "calibrationOriginal": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      },
+      "calibrationMorph": {
+        "orientation": 0,
+        "base": 0.0173,
+        "current": 0.01578797880235537,
+        "sole": 0.008872170330814418,
+        "target": 0.00888,
+        "vertices": 204
+      }
+    }
+  ],
+  "shortcoatRuntime": {
+    "nativeVertices": 288364,
+    "bones": 55,
+    "affected": 211987,
+    "maxNativeDisplacement": 0.08918107716535852,
+    "protectedSkinUnchanged": true,
+    "pawTriangleNeighborsProtected": true,
+    "centralFaceProtected": true,
+    "reversibleBindPositionOnly": true,
+    "refinedEarsRuff": true,
+    "ruffSurfaceV3": true,
+    "protectedV2bPositionsNormalsExact": true,
+    "protectedV2bCount": 102509,
+    "legCoreV1PositionsExact": true,
+    "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+    "legCoreV1NormalsExact": true,
+    "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+    "normalPatchRecords": 57360,
+    "deltaSHA256": "d17449c03ec628adcaf50fd9b687a5189ad4521a4ca1c9035cc2661e49b0f26a",
+    "combinedSHA256": "8abe117233b3d1735c62ada0a107f1f48799580b61120b4668fc712a3cac4461",
+    "compressedBytes": 2457972
+  },
+  "scope": "actual original & morphed GLTF native skin, original clips and contact IK, no browser or substitute geometry"
+}

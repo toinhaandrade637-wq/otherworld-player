@@ -51,6 +51,12 @@ with sync_playwright() as p:
   v['imageSize']=list(im.size);rows.append(v)
   (OUT/'station-proof.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
   print('station',s['id'],flush=True)
+ # Close view of the real default closed emblem; no replacement geometry,
+ # no image compositing. World x is the door depth and z its midpoint.
+ close=page.evaluate("""()=>{const a=EP01,r=a.renderer,c=a.camera;if(!a.invoke('ep01:review:entry_door'))throw Error('entry station');
+   r.setPixelRatio(1);r.setSize(1280,960,false);c.aspect=1280/960;c.fov=45;c.near=.045;c.position.set(7.02,1.05,3.6);c.lookAt(7.932,1.05,3.6);c.updateProjectionMatrix();return a.capture()}""")
+ Image.open(io.BytesIO(base64.b64decode(close.split(',')[1]))).convert('RGB').save(OUT/'entry-door-emblem-close.webp',quality=93)
+ page.evaluate("""()=>{const a=EP01,r=a.renderer,c=a.camera;r.setSize(800,450,false);c.aspect=800/450;c.updateProjectionMatrix();return a.invoke('ep01:review:whole')}""")
  data=page.evaluate("""()=>{const I=EP01,W=I.walkView,S=EP01Space,L=EP01Layout,assert=(x,m)=>{if(!x)throw Error(m)},d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),legal=p=>S.obstacleClearance(p)>=.211&&W.canStand(p);
  I.invoke('ep01:review:whole');const before=I.getState(),root=I.world.root;
  assert(I.invoke('ep01:walk:start'),'cannot enter observer walking');let path=[W.state().p],length=0;
@@ -100,8 +106,8 @@ with sync_playwright() as p:
  mat_summary={'materials':len(report['surfaces']),'contact':report['contact'],'potentialMapIssues':report['potentialMapIssues'],'room':report['room'],'mechanisms':report['mechanisms']}
  (OUT/'physical-material-proof.json').write_text(json.dumps(mat_summary,ensure_ascii=False,indent=2))
  print('materials',len(report['surfaces']),'map issues',len(report['potentialMapIssues']),flush=True)
- extras=page.evaluate("""()=>{const I=EP01,V=I.story.view,T=THREE,W=I.world.root;return{door:I.entryDoor.state(),seat:W.getObjectByName('eggChairStructure').userData.ergonomics,cat:I.catMaterial,morph:I.catMorph,lighting:I.lightingQuality,details:I.residentialDetails}}""")
- assert extras['door']['degrees']==0 and extras['cat']['ok'] and extras['morph'] and extras['morph']['protectedSkinUnchanged'] and not warnings,(extras,warnings)
+ extras=page.evaluate("""()=>{const I=EP01,V=I.story.view,T=THREE,W=I.world.root;return{door:I.entryDoor.state(),seat:W.getObjectByName('eggChairStructure').userData.ergonomics,cat:I.catMaterial,morph:I.catMorph,lighting:I.lightingQuality,details:I.residentialDetails,doorEmblem:I.doorEmblem}}""")
+ assert extras['door']['degrees']==0 and extras['cat']['ok'] and extras['morph'] and extras['morph']['protectedSkinUnchanged'] and extras['doorEmblem'] and extras['doorEmblem']['ok'] and not warnings,(extras,warnings)
  (OUT/'latest-visual-state-proof.json').write_text(json.dumps(extras,ensure_ascii=False,indent=2))
  live=page.evaluate("""()=>{const a=EP01;a.invoke('ep01:live:startLocal');let before=a.firstLive.state(),r=a.world.root; a.invoke('ep01:review:whole');a.invoke('ep01:review:rescue');a.invoke('ep01:review:cat');let after=a.firstLive.state();if(JSON.stringify(before)!==JSON.stringify(after)||r!==a.world.root)throw Error('review changed live game');if(a.invoke('ep01:story:whole'))throw Error('director replaced live');a.invoke('ep01:live:exit');return{preservesLive:true,blocksDirectorDuringLive:true}}""")
  assert not errors,errors

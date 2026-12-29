@@ -1,6 +1,7 @@
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
-import {applyShortcoatMorph} from './cat-shortcoat.js?v=20261229-physical5';
+import {createCatWalkSupport} from './cat-walk-support.js';
+import {applyShortcoatMorph} from './cat-shortcoat.js?v=20261229-physical6';
 // CC0 model source: grab3d.com/models/animals/maine-coon-cat/.
 // Actual articulated CC0 native mesh, optional reversible bind-space short coat.
 // Final coat shading is supplied by cat-tabby-grade, not a replacement collider.
@@ -120,7 +121,9 @@ export async function loadCat(){
     }
     apply(h,cached?.settle??0,shift);
   }
-  function update(q,chipGroup){
+  const walkSupport=createCatWalkSupport(T,{group,root,bones});
+  function update(q,chipGroup,floorAt){
+    walkSupport.beforeFrame();
     const walking=!!q.cat?.moving,third=q.cat?.thirdPressY!=null&&!walking;
     if(thirdWasActive&&!third&&idleChainBase)idleBones.forEach((b,i)=>b.position.copy(idleChainBase[i].p));
     thirdWasActive=third;
@@ -129,6 +132,7 @@ export async function loadCat(){
     // avoiding sliding feet from an uncontrolled looping animation.
     mix.setTime(walking?q.cat.reverse?1000-q.t*1.15:q.t*1.15:0);
     group.updateMatrixWorld(true);
+    if(walking)walkSupport.solve(q,floorAt);
     if(!walking&&toe){
       if(!idleChainBase)idleChainBase=idleBones.map(b=>({q:b.quaternion.clone(),p:b.position.clone()}));
       if(q.cat?.thirdPressY!=null)thirdContactAim(q,chipGroup);
@@ -138,6 +142,6 @@ export async function loadCat(){
     }
     group.updateMatrixWorld(true);
   }
-  update({t:0,paw:0});return {group,update,bones,toe,pressToeY:.0206,pressProof:()=>lastPressProof,scale:.50,contactDisc};
+  update({t:0,paw:0});return {group,update,bones,toe,pressToeY:.0206,pressProof:()=>lastPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v)};
  }};
 }

@@ -1,0 +1,736 @@
+{
+  "scope": "actual same portal instance from startFull, actual 75ms public observed steps and contact state; no fixture/injection/reset, R7 default grade 3",
+  "order": "132",
+  "status": "PASS",
+  "elapsedSeconds": 1447.9750000005126,
+  "remainingSeconds": 352.02499999948736,
+  "mainClockStoppedExtraSeconds": 1,
+  "lastTickClock": 1447.9750000005126,
+  "publicActions": 176,
+  "tickIntervals": 475,
+  "observedSteps": 19469,
+  "minActorGapMetres": 0.025975389364879718,
+  "maxObservedStepMetres": 0.0071250000000004235,
+  "maxClockJump": 0.07500000000004547,
+  "contactSampleFrames": 125,
+  "sampledHandTargets": 186,
+  "maxHandContactErrorMetres": 0.0017350525360652232,
+  "pageErrors": [],
+  "slots": [
+    {
+      "id": 1,
+      "t": 256.6749999999839,
+      "chips": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "t": 794.5750000001166,
+      "chips": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "t": 1261.9000000003998,
+      "chips": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "actualSlotRechecks": [
+    {
+      "physicalSlot": 1,
+      "world": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.772,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 1,
+      "world": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.772,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 3,
+      "world": [
+        -3.668,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.668,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 1,
+      "world": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.772,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 3,
+      "world": [
+        -3.668,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.668,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 2,
+      "world": [
+        -3.72,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.72,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 1,
+      "world": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.772,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 2,
+      "world": [
+        -3.72,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.72,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 3,
+      "world": [
+        -3.668,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.668,
+        2.792
+      ],
+      "y": 0.0132
+    }
+  ],
+  "actualFixtureTransitions": [
+    {
+      "targetFixture": 1,
+      "fromClock": 0.09999999999999472,
+      "toClock": 103.30000000000248,
+      "players": {
+        "aye": {
+          "start": [
+            -3.738,
+            2.824
+          ],
+          "end": [
+            -3.824,
+            0.321
+          ],
+          "travel": 3.87188468097965,
+          "minDistanceToGreen": 0.04024922359499615
+        },
+        "zhou": {
+          "start": [
+            -3.7020000000000004,
+            2.824
+          ],
+          "end": [
+            -3.782,
+            0.314
+          ],
+          "travel": 3.7377426317203457,
+          "minDistanceToGreen": 0.04024922359499615
+        },
+        "cheng": {
+          "start": [
+            -3.738,
+            2.86
+          ],
+          "end": [
+            -3.849,
+            0.35
+          ],
+          "travel": 3.8662614063015166,
+          "minDistanceToGreen": 0.017999999999999794
+        },
+        "ji": {
+          "start": [
+            -3.7020000000000004,
+            2.86
+          ],
+          "end": [
+            -3.782,
+            0.35
+          ],
+          "travel": 3.7377426317203457,
+          "minDistanceToGreen": 0.017999999999999794
+        },
+        "chen": {
+          "start": [
+            -3.738,
+            2.896
+          ],
+          "end": [
+            -3.847,
+            0.389
+          ],
+          "travel": 3.7868656936295046,
+          "minDistanceToGreen": 0.04024922359499615
+        },
+        "lin": {
+          "start": [
+            -3.7020000000000004,
+            2.896
+          ],
+          "end": [
+            -3.825,
+            0.438
+          ],
+          "travel": 3.787234948365656,
+          "minDistanceToGreen": 0.04024922359499615
+        }
+      },
+      "shaftTravel": 3.8244610581741325,
+      "shaftStart": [
+        -3.754,
+        2.81
+      ],
+      "shaftEnd": [
+        -3.82,
+        0.35
+      ]
+    },
+    {
+      "targetFixture": 3,
+      "fromClock": 256.6749999999839,
+      "toClock": 458.8749999999533,
+      "players": {
+        "aye": {
+          "start": [
+            -3.772,
+            2.8049999999999997
+          ],
+          "end": [
+            0.922,
+            1.554
+          ],
+          "travel": 8.284169111170199,
+          "minDistanceToGreen": 0.06309801524261509
+        },
+        "zhou": {
+          "start": [
+            -3.782,
+            0.314
+          ],
+          "end": [
+            0.958,
+            1.554
+          ],
+          "travel": 5.771625295700721,
+          "minDistanceToGreen": 2.546000886807583
+        },
+        "cheng": {
+          "start": [
+            -3.738,
+            2.86
+          ],
+          "end": [
+            0.808,
+            1.394
+          ],
+          "travel": 8.50908111855272,
+          "minDistanceToGreen": 0.004901490933436024
+        },
+        "ji": {
+          "start": [
+            -3.782,
+            0.35
+          ],
+          "end": [
+            1.435,
+            1.603
+          ],
+          "travel": 6.243410320695992,
+          "minDistanceToGreen": 2.510000899526731
+        },
+        "chen": {
+          "start": [
+            -3.847,
+            0.389
+          ],
+          "end": [
+            0.9219999999999999,
+            1.6260000000000001
+          ],
+          "travel": 5.79515569931373,
+          "minDistanceToGreen": 2.471537872297789
+        },
+        "lin": {
+          "start": [
+            -3.825,
+            0.438
+          ],
+          "end": [
+            0.958,
+            1.6260000000000001
+          ],
+          "travel": 5.811097271461271,
+          "minDistanceToGreen": 2.4242749431531068
+        }
+      },
+      "shaftTravel": 8.258864797287902,
+      "shaftStart": [
+        -3.754,
+        2.809999999999999
+      ],
+      "shaftEnd": [
+        0.9440000000000002,
+        1.583
+      ]
+    },
+    {
+      "targetFixture": 2,
+      "fromClock": 794.5750000001166,
+      "toClock": 981.7750000002301,
+      "players": {
+        "aye": {
+          "start": [
+            -3.668,
+            2.8049999999999997
+          ],
+          "end": [
+            4.062,
+            1.544
+          ],
+          "travel": 11.670059652813205,
+          "minDistanceToGreen": 0.04660392487262836
+        },
+        "zhou": {
+          "start": [
+            0.958,
+            1.554
+          ],
+          "end": [
+            4.098,
+            1.544
+          ],
+          "travel": 3.9370568476401844,
+          "minDistanceToGreen": 4.856883774602806
+        },
+        "cheng": {
+          "start": [
+            0.9852010101267767,
+            1.5702010101267767
+          ],
+          "end": [
+            4.062,
+            1.58
+          ],
+          "travel": 3.910477840007425,
+          "minDistanceToGreen": 4.878780378329816
+        },
+        "ji": {
+          "start": [
+            0.8255693121741797,
+            1.3968928388009272
+          ],
+          "end": [
+            4.035504769463249,
+            1.5750003815570597
+          ],
+          "travel": 3.7606789843946213,
+          "minDistanceToGreen": 4.77523642733338
+        },
+        "chen": {
+          "start": [
+            1.03,
+            1.625
+          ],
+          "end": [
+            4.062,
+            1.616
+          ],
+          "travel": 3.934823971956505,
+          "minDistanceToGreen": 4.907924714174006
+        },
+        "lin": {
+          "start": [
+            0.958,
+            1.6260000000000001
+          ],
+          "end": [
+            4.098,
+            1.616
+          ],
+          "travel": 3.8998609300905542,
+          "minDistanceToGreen": 4.838020256261852
+        }
+      },
+      "shaftTravel": 11.580655547481712,
+      "shaftStart": [
+        -3.7539999999999996,
+        2.8100000000000005
+      ],
+      "shaftEnd": [
+        4.032,
+        1.558
+      ]
+    }
+  ],
+  "actualKey": [
+    {
+      "tip": [
+        -3.72,
+        0.015000000000000001,
+        2.885
+      ],
+      "target": [
+        -3.72,
+        0.015,
+        2.885
+      ],
+      "yaw": -1.5707963267948966
+    }
+  ],
+  "keyElapsed": 1427.0500000005,
+  "endRule": {
+    "phase": "success",
+    "elapsed": 1447.9750000005126,
+    "remaining": 352.02499999948736,
+    "prepLeft": 0,
+    "gapLeft": 0,
+    "clock": "24:07",
+    "chips": [
+      true,
+      true,
+      true
+    ],
+    "chipsIn": 3,
+    "keyReady": true,
+    "keyTakenBy": "lin",
+    "keyInserted": true,
+    "keyInsertedBy": "lin",
+    "palms": {
+      "aye": 1444.4500000005105,
+      "zhou": 1430.350000000502,
+      "cheng": 1437.4000000005062,
+      "ji": 1440.9250000005084,
+      "chen": 1447.9750000005126,
+      "lin": 1433.875000000504
+    },
+    "palmCount": 6,
+    "out": {
+      "aye": false,
+      "zhou": false,
+      "cheng": false,
+      "ji": false,
+      "chen": false,
+      "lin": false
+    },
+    "outCount": 0,
+    "rescue": {
+      "holder": null,
+      "progress": 0,
+      "active": false,
+      "completed": 0,
+      "lastCompletedAt": null,
+      "required": 45
+    },
+    "successAt": 1447.9750000005126,
+    "failReason": null,
+    "limit": 1800,
+    "events": 18
+  },
+  "pawExact": {
+    "third_exact_press": {
+      "scope": "actual skinned triangle × actual rendered disc triangle projected intersection",
+      "contact": true,
+      "clear": false,
+      "discGap": -5.77700911540361e-05,
+      "minGap": -5.77700911540361e-05,
+      "clearance": -5.77700911540361e-05,
+      "min": 0.00567468895126828,
+      "groundMin": 0.00567468895126828,
+      "nearMin": 0.008232229910210352,
+      "minSkinY": 0.008232229910210352,
+      "covered": true,
+      "count": 98,
+      "nearestXZ": 0.0008884303731843712,
+      "nearestPoint": [
+        1.2008244516646742,
+        0.01733967516988555,
+        1.680331040753703
+      ],
+      "point": [
+        1.2044598129461364,
+        0.008232229910210352,
+        1.6812783914646465
+      ],
+      "chipPoint": [
+        1.2044598129461364,
+        0.008290000001364388,
+        1.6812783914646465
+      ],
+      "discTop": 0.008999999994947576,
+      "overlap": 98,
+      "overlapPairs": 3042,
+      "overlapArea": 0.000194069393107774,
+      "contactPatchArea": 1.898473383234788e-07,
+      "summedContactPairsArea": 1.6427045874841723e-06,
+      "maxPairPatch": 1.898473383234788e-07,
+      "penetrationArea": 0,
+      "closest": {
+        "xz": [
+          1.2044598129461364,
+          1.6812783914646465
+        ],
+        "pawY": 0.008232229910210352,
+        "discY": 0.008290000001364388
+      },
+      "renderedError": 0,
+      "discBounds": [
+        1.1950999999418854,
+        1.2049000000581145,
+        1.6750999999418854,
+        1.6849000000581145
+      ],
+      "toe": [
+        1.215934916436971,
+        0.02117590333835708,
+        1.6900219557578058
+      ],
+      "chip": [
+        1.2,
+        1.68
+      ],
+      "paw": 0
+    },
+    "third_exact_half": {
+      "scope": "actual skinned triangle × actual rendered disc triangle projected intersection",
+      "contact": false,
+      "clear": false,
+      "discGap": 0.0015392080666613954,
+      "minGap": 0.0015392080666613954,
+      "clearance": 0.0015392080666613954,
+      "min": 0.00786681661814928,
+      "groundMin": 0.00786681661814928,
+      "nearMin": 0.009829208068025789,
+      "minSkinY": 0.009829208068025789,
+      "covered": true,
+      "count": 100,
+      "nearestXZ": 0.0007105224810115041,
+      "nearestPoint": [
+        1.200625743400909,
+        0.01674725343529846,
+        1.680336581925007
+      ],
+      "point": [
+        1.2044930919706758,
+        0.009829208068025789,
+        1.6811650923541757
+      ],
+      "chipPoint": [
+        1.2044930919706758,
+        0.008290000001364393,
+        1.6811650923541757
+      ],
+      "discTop": 0.008999999994947576,
+      "overlap": 100,
+      "overlapPairs": 2942,
+      "overlapArea": 0.0001926830078213433,
+      "contactPatchArea": 0,
+      "summedContactPairsArea": 0,
+      "maxPairPatch": 0,
+      "penetrationArea": 0,
+      "closest": {
+        "xz": [
+          1.2044930919706758,
+          1.6811650923541757
+        ],
+        "pawY": 0.009829208068025789,
+        "discY": 0.008290000001364393
+      },
+      "renderedError": 0,
+      "discBounds": [
+        1.1950999999418854,
+        1.2049000000581145,
+        1.6750999999418854,
+        1.6849000000581145
+      ],
+      "toe": [
+        1.2159575364469197,
+        0.021836113765408123,
+        1.6902329043131692
+      ],
+      "chip": [
+        1.2,
+        1.68
+      ],
+      "paw": 0.04
+    },
+    "third_exact_clear": {
+      "scope": "actual skinned triangle × actual rendered disc triangle projected intersection",
+      "contact": false,
+      "clear": true,
+      "discGap": 0.026465181686476887,
+      "minGap": 0.026465181686476887,
+      "clearance": 0.026465181686476887,
+      "min": 0.028169898003050635,
+      "groundMin": 0.028169898003050635,
+      "nearMin": 0.03471918168656801,
+      "minSkinY": 0.03471918168656801,
+      "covered": true,
+      "count": 84,
+      "nearestXZ": 0,
+      "nearestPoint": [
+        1.2,
+        0.04183532362201709,
+        1.68
+      ],
+      "point": [
+        1.2040643617658386,
+        0.03471918168656801,
+        1.6823169584140654
+      ],
+      "chipPoint": [
+        1.2040643617658386,
+        0.008254000000091124,
+        1.6823169584140654
+      ],
+      "discTop": 0.008999999994947576,
+      "overlap": 84,
+      "overlapPairs": 3414,
+      "overlapArea": 0.0002699547961534163,
+      "contactPatchArea": 0,
+      "summedContactPairsArea": 0,
+      "maxPairPatch": 0,
+      "penetrationArea": 0,
+      "closest": {
+        "xz": [
+          1.2040643617658386,
+          1.6823169584140654
+        ],
+        "pawY": 0.03471918168656801,
+        "discY": 0.008254000000091124
+      },
+      "renderedError": 0,
+      "discBounds": [
+        1.1950999999418854,
+        1.2049000000581145,
+        1.6750999999418854,
+        1.6849000000581145
+      ],
+      "toe": [
+        1.216001283201333,
+        0.047122977907081025,
+        1.6899913762583565
+      ],
+      "chip": [
+        1.2,
+        1.68
+      ],
+      "paw": 0.66
+    }
+  },
+  "morph": {
+    "morph": {
+      "nativeVertices": 288364,
+      "bones": 55,
+      "affected": 211987,
+      "maxNativeDisplacement": 0.08918107716535852,
+      "protectedSkinUnchanged": true,
+      "pawTriangleNeighborsProtected": true,
+      "centralFaceProtected": true,
+      "reversibleBindPositionOnly": true,
+      "refinedEarsRuff": true,
+      "ruffSurfaceV3": true,
+      "protectedV2bPositionsNormalsExact": true,
+      "protectedV2bCount": 102509,
+      "legCoreV1PositionsExact": true,
+      "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+      "legCoreV1NormalsExact": true,
+      "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+      "normalPatchRecords": 57360,
+      "deltaSHA256": "d17449c03ec628adcaf50fd9b687a5189ad4521a4ca1c9035cc2661e49b0f26a",
+      "combinedSHA256": "8abe117233b3d1735c62ada0a107f1f48799580b61120b4668fc712a3cac4461",
+      "compressedBytes": 2457972
+    },
+    "catMaterial": {
+      "ok": true,
+      "mode": "refined anatomically directed fine agouti bundles, interrupted leg stripes, melanin-aware fur sheen and muted iris; original native articulated mesh",
+      "materials": 1,
+      "skins": [
+        {
+          "name": "maine-coon-cat",
+          "vertices": 288364,
+          "tailVertices": 107654,
+          "legVertices": 78925,
+          "faceVertices": 4065,
+          "earVertices": 8918,
+          "bones": 55,
+          "uv": true
+        }
+      ],
+      "geometryPositionsChanged": false,
+      "boneStateChanged": false,
+      "raySidednessChanged": false,
+      "sourceCoatPixelsUsed": false,
+      "limitations": "existing native CC0 Maine Coon silhouette retains its sculpted long coat/tail; no gameplay contact mesh reshaping"
+    },
+    "lighting": 3
+  },
+  "proofRawSHA256": "052d4e572b83a42c0128bd8e0dbae4051b2f8bed6f7f017df53e3c924838ce6f"
+}

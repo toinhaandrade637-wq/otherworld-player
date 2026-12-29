@@ -95,7 +95,7 @@
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
   if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
   const TX = await loadTextures();
-  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-physical5-cat")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
+  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-physical6-cat")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;
@@ -108,9 +108,11 @@
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
   const areaGrade=useAreaLighting?window.EP01VisualGrade3?.apply(T,world,scene,renderer,{stage:stageView.stage}):null;
   const detailGrade=new URLSearchParams(location.search).get("details")!=="0"?window.EP01ResidentialDetailGrade?.apply(T,world,scene,renderer):null;
+  const doorEmblem=window.EP01DoorEmblem?.apply(T,world);
   const microAO=window.EP01MicroContact?.create(T,scene,world,stageView,Story,L).attach();
   let microLook=window.EP01MicroLook?.apply(T,stageView);
   const propConstruction=window.EP01PropConstruction?.apply(T,world,stageView,Story);
+  const physicalOptics=new URLSearchParams(location.search).get("optics")==="1"?window.EP01PhysicalOptics?.apply(T,scene,world,stageView,Story):null;
 
   /* ---------- 机位 / 轨道控制 ---------- */
   const target = new T.Vector3();
@@ -723,7 +725,7 @@
     invoke,
     capture: captureFullQuality,
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
-    propConstruction,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
+    propConstruction,physicalOptics,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
   window.__OWCapture = { kind: 'ep01', ready: true, capture: captureFullQuality };
 

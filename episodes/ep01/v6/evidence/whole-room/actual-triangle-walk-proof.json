@@ -119,12 +119,12 @@
   },
   "clockUnchanged": true,
   "actualOccupancy": {
-    "meshCount": 297,
+    "meshCount": 299,
     "types": {
       "human": {
-        "triangles": 213788,
+        "triangles": 215716,
         "bins": 590,
-        "activeMeshes": 246,
+        "activeMeshes": 248,
         "body": [
           0.045,
           1.74

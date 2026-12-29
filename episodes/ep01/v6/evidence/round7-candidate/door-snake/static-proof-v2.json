@@ -1,0 +1,282 @@
+{
+  "scope": "actual Three r159 source-dimension door fixture; Canvas context mocked for UI-free geometry/UV proof, no GPU or actual EP01 entry render",
+  "report": {
+    "ok": true,
+    "version": "original-infinity-snake-door-v2-satin-engraving",
+    "source": "existing authorized EP01 door crop used solely as anatomical/vector reference; no copied photo pixels",
+    "snakeSizeMetres": [
+      0.188,
+      0.05
+    ],
+    "motifSizeMetres": [
+      0.452,
+      0.52
+    ],
+    "motifMeshes": [
+      {
+        "side": -1,
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          0.721,
+          1.05,
+          0.025500000000000002
+        ],
+        "sidePreserved": true
+      },
+      {
+        "side": 1,
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          -0.721,
+          1.05,
+          0.025500000000000002
+        ],
+        "sidePreserved": true
+      }
+    ],
+    "rails": [
+      {
+        "name": "eastDoorSilverInlayNorthLower",
+        "pivot": "eastDoorPivotNorth",
+        "width": 0.012,
+        "height": 0.7769999790191653,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          0.715,
+          0.4035000104904174,
+          0.023899999195337297
+        ]
+      },
+      {
+        "name": "eastDoorSilverInlayNorthUpper",
+        "pivot": "eastDoorPivotNorth",
+        "width": 0.012,
+        "height": 0.938999979019165,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          0.715,
+          1.7774999895095824,
+          0.023899999195337297
+        ]
+      },
+      {
+        "name": "eastDoorSilverInlaySouthLower",
+        "pivot": "eastDoorPivotSouth",
+        "width": 0.012,
+        "height": 0.7769999790191653,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          -0.715,
+          0.4035000104904174,
+          0.023899999195337297
+        ]
+      },
+      {
+        "name": "eastDoorSilverInlaySouthUpper",
+        "pivot": "eastDoorPivotSouth",
+        "width": 0.012,
+        "height": 0.938999979019165,
+        "frontDepthAboveLeaf": 0.0007500000000000007,
+        "localCenter": [
+          -0.715,
+          1.7774999895095824,
+          0.023899999195337297
+        ]
+      }
+    ],
+    "closedDegrees": 0,
+    "textureScope": "existing actual split four-tip motif; shared full planar UV",
+    "originalStructuralDoorGeometryChanged": false,
+    "decorativeRailMeshesAdded": 4,
+    "railDepthWithinOriginalMotif": true
+  },
+  "positionUVIndexAndSidePreserved": true,
+  "frontUV": [
+    {
+      "name": "eastDoorSplitMotif",
+      "frontPlanarVertices": 69,
+      "error": 0,
+      "textureRepeat": [
+        2.2123893805309733,
+        1.923076923076923
+      ],
+      "textureOffset": [
+        0.5,
+        0.5
+      ],
+      "colorSpace": "srgb",
+      "metalDataColorSpace": "",
+      "roughDataColorSpace": "",
+      "metalness": 0.52,
+      "roughness": 0.72,
+      "envMapIntensity": 0.3
+    },
+    {
+      "name": "eastDoorSplitMotif",
+      "frontPlanarVertices": 69,
+      "error": 0,
+      "textureRepeat": [
+        2.2123893805309733,
+        1.923076923076923
+      ],
+      "textureOffset": [
+        0.5,
+        0.5
+      ],
+      "colorSpace": "srgb",
+      "metalDataColorSpace": "",
+      "roughDataColorSpace": "",
+      "metalness": 0.52,
+      "roughness": 0.72,
+      "envMapIntensity": 0.3
+    }
+  ],
+  "beforeSweep": [
+    0.7215053707358693,
+    0.7215053707358693
+  ],
+  "afterSweep": [
+    0.7215053707358693,
+    0.7215053707358693
+  ],
+  "rayTests": [
+    {
+      "a": 0,
+      "z": 3.5,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ],
+      "actual": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "z": 3.6,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 0,
+      "z": 3.7,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ],
+      "actual": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "a": 15,
+      "z": 3.5,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088221
+        }
+      ],
+      "actual": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088221
+        }
+      ]
+    },
+    {
+      "a": 15,
+      "z": 3.6,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 15,
+      "z": 3.7,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088212
+        }
+      ],
+      "actual": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088212
+        }
+      ]
+    },
+    {
+      "a": 45,
+      "z": 3.5,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 45,
+      "z": 3.6,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 45,
+      "z": 3.7,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 90,
+      "z": 3.5,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 90,
+      "z": 3.6,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 90,
+      "z": 3.7,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 92,
+      "z": 3.5,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 92,
+      "z": 3.6,
+      "structural": [],
+      "actual": []
+    },
+    {
+      "a": 92,
+      "z": 3.7,
+      "structural": [],
+      "actual": []
+    }
+  ],
+  "allTestedStructuralAndActualRayHitsExactlySame": true,
+  "unchangedOpening": [
+    1.5,
+    2.26
+  ],
+  "closedDoorDegrees": 0
+}

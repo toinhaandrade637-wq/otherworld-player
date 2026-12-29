@@ -1,0 +1,22 @@
+{
+  "scope": "Publication contains only derived float vertex position and normal deltas for the already publicly licensed CC0 Grab3D source cat. Not original user models or package.",
+  "source": "Grab3D Maine Coon native CC0 source already in original public repository",
+  "sourceLicense": "CC0",
+  "combinedDeltaSHA256": "8abe117233b3d1735c62ada0a107f1f48799580b61120b4668fc712a3cac4461",
+  "compressedBytes": 2457972,
+  "positionHeader": [
+    288364,
+    211987,
+    16
+  ],
+  "normalHeader": [
+    288364,
+    57360,
+    16
+  ],
+  "eachPartShaVerified": true,
+  "containsOriginalGLB": false,
+  "originalUserModelsAdded": false,
+  "sourcePhotoAdded": false,
+  "actorLibraryDuplicated": false
+}

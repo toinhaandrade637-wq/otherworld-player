@@ -439,7 +439,7 @@
    let cell=cells.map(p=>add(A.pod,p)).find(p=>occupied.every(q=>d(p,q)>.0259));a.p=cell||add(A.pod,cells[0]);a.moving=false;this.routeStatus(id,'blocked','实际足底越棕线，暂时出局');
    this.lastHazard={id,attempt:point.slice(),lastSafe:last,spool:this.spool.p.slice(),foot};this.message='越棕线：'+D.names[id]+'暂时出局，不能继续操作';this.log('hazard',{id,p:point,foot});
    if(this.third.owner===id){this.third.owner=null;this.third.state='dropped';this.third.p=last.slice();this.third.world=null;}
-   if(this.third.shoe.holder===id){this.third.shoe.holder=null;this.third.shoe.world=[last[0],F(last)+.0015,last[1]];}
+   if(this.third.shoe.holder===id){let sh=this.third.shoe;const h=sh.world,base=F(last);sh.holder=null;sh.world=[last[0],Math.max(base+.008,Number.isFinite(h?.[1])?h[1]:base+.008),last[1]];sh.caught=false;sh.footPlan=null;sh.footProof=null;sh.flight=null;sh.verifyLanding=null;sh.orientation=null;sh.groundProof=null;sh.unsettled=true;sh.droppedFromHazard=true;this.log('shoe-hazard-drop',{id,p:sh.world.slice()});}
    if(this.second.owner===id){this.second.owner=null;this.second.state='dropped';this.second.p=last.slice();this.second.world=null;}
    if(this.first.owner===id){this.first.owner=null;this.first.state='dropped';this.first.p=last;this.first.world=null;}
   }
@@ -489,7 +489,7 @@
   }
   tension(){return Object.keys(holders).every(id=>this.cloth[id]&&this.can(id)&&this.probe(id,holders[id]))}
   tick(dt){
-   if(!(dt>0)||!Number.isFinite(dt))return;let t=Math.min(dt,.075);
+   if(!(dt>0)||!Number.isFinite(dt)||['success','failed'].includes(this.game.phase))return;let t=Math.min(dt,.075);
    // Unobserved frame gaps never count as continuous pressure. Prep/master
    // clock still use real elapsed time; short renderer jitter while the same
    // verified hand remains pinned does not lengthen the 45 real seconds.
@@ -499,8 +499,10 @@
    if(held&&held.down<1){held.down=Math.min(1,held.down+t/.18);this.hands[held.id].target=mix(this.rescueTarget(false),this.rescueTarget(true),held.down);}
    const active=this.game.rescue.active,qualified=held&&wasDown&&this.probe(held.id,this.rescueTarget(true));
    if(active&&!qualified)this.game.rescue.active=false;
-   this.game.tick(dt);if(active&&!qualified&&this.rescueContact)this.game.rescue.active=true;
+   this.game.tick(dt);if(active&&!qualified&&this.rescueContact&&this.game.phase==='running')this.game.rescue.active=true;
    if(this.game.rescue.completed>prior){let id=held.id;delete this.hands[id];this.rescueContact=null;this.pod.green=true;this.pod.openAt=(this.game.rescue.lastCompletedAt??this.game.elapsed)+.25;this.ok('同一队友真实持续按压45秒，绿灯确认；等待挡板升起','rescue-complete',{id});}
+   // A terminal clock may record a rescue completed before the deadline, but no later physical door/exit/skill movement.
+   if(['success','failed'].includes(this.game.phase))return;
    if(this.game.getState().outCount)this.pod.door=Math.max(.005,this.pod.door-.06*t/.75);
    else if(this.pod.green&&this.game.elapsed>=this.pod.openAt)this.pod.door=Math.min(.065,this.pod.door+.06*t/1.5);
    for(let [id,path] of Object.entries(this.pod.exitPaths)){

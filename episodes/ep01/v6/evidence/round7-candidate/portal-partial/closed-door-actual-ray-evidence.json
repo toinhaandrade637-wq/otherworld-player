@@ -1,0 +1,5291 @@
+{
+  "scope": "actual measured closed ray lattice; exact seam ray naturally passes 4mm physical gap; test corrected; not opened/reclosed",
+  "degrees": 0,
+  "nominalDoor": {
+    "center": [
+      7.932,
+      3.6
+    ],
+    "clearWidth": 1.5,
+    "clearHeight": 2.26,
+    "leafWidth": 0.721,
+    "leafThickness": 0.047,
+    "hingeX": 7.932,
+    "nominalMaxSwingRadius": 0.726350466372811,
+    "defaultDegrees": 0,
+    "maxDegrees": 92,
+    "clearSill": 0.009,
+    "motifCenter": [
+      3.6,
+      1.05
+    ],
+    "motifSize": [
+      0.452,
+      0.52
+    ]
+  },
+  "centerRay": null,
+  "actualMotifRayHits": 160,
+  "actualPartCount": 6,
+  "parts": [
+    {
+      "name": "eastDoorSplitMotif",
+      "pivot": "eastDoorPivotNorth",
+      "uuid": "d6f19245-f8fe-40be-8fe0-eabc9a9cde4f",
+      "box": {
+        "min": [
+          7.904999999986962,
+          0.7900000095367432,
+          3.372000003933907
+        ],
+        "max": [
+          7.9065,
+          1.3099999904632569,
+          3.5980000000000003
+        ]
+      },
+      "world": [
+        7.9065,
+        1.05,
+        3.5980000000000003
+      ]
+    },
+    {
+      "name": "eastDoorSilverInlayNorthLower",
+      "pivot": "eastDoorPivotNorth",
+      "uuid": "c807aacb-dea9-48f7-9fd0-7a53b814d4f8",
+      "box": {
+        "min": [
+          7.907750000817143,
+          0.01500003528594962,
+          3.585999999947846
+        ],
+        "max": [
+          7.908450000792183,
+          0.7919999856948852,
+          3.598000000052154
+        ]
+      },
+      "world": [
+        7.908100000804663,
+        0.4035000104904174,
+        3.592
+      ]
+    },
+    {
+      "name": "eastDoorSilverInlayNorthUpper",
+      "pivot": "eastDoorPivotNorth",
+      "uuid": "3653fa08-0d29-4db6-b7b6-ea85460c5610",
+      "box": {
+        "min": [
+          7.907750000817143,
+          1.308000014066696,
+          3.585999999947846
+        ],
+        "max": [
+          7.908450000792183,
+          2.246999964952469,
+          3.598000000052154
+        ]
+      },
+      "world": [
+        7.908100000804663,
+        1.7774999895095824,
+        3.592
+      ]
+    },
+    {
+      "name": "eastDoorSplitMotif",
+      "pivot": "eastDoorPivotSouth",
+      "uuid": "8ca92376-a5d9-4955-89da-3007387cf64e",
+      "box": {
+        "min": [
+          7.904999999986962,
+          0.7900000095367432,
+          3.6020000000000003
+        ],
+        "max": [
+          7.9065,
+          1.3099999904632569,
+          3.8279999960660938
+        ]
+      },
+      "world": [
+        7.9065,
+        1.05,
+        3.6020000000000003
+      ]
+    },
+    {
+      "name": "eastDoorSilverInlaySouthLower",
+      "pivot": "eastDoorPivotSouth",
+      "uuid": "3fd8e711-9d99-4367-a054-c3061668336a",
+      "box": {
+        "min": [
+          7.907750000817143,
+          0.01500003528594962,
+          3.6019999999478465
+        ],
+        "max": [
+          7.908450000792183,
+          0.7919999856948852,
+          3.6140000000521546
+        ]
+      },
+      "world": [
+        7.908100000804663,
+        0.4035000104904174,
+        3.6080000000000005
+      ]
+    },
+    {
+      "name": "eastDoorSilverInlaySouthUpper",
+      "pivot": "eastDoorPivotSouth",
+      "uuid": "40f37fc1-e910-42e0-ac5f-13b7a48aef05",
+      "box": {
+        "min": [
+          7.907750000817143,
+          1.308000014066696,
+          3.6019999999478465
+        ],
+        "max": [
+          7.908450000792183,
+          2.246999964952469,
+          3.6140000000521546
+        ]
+      },
+      "world": [
+        7.908100000804663,
+        1.7774999895095824,
+        3.6080000000000005
+      ]
+    }
+  ],
+  "lattice": [
+    {
+      "dy": -0.3,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.3,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.3,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.27499999999999997,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.24999999999999997,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.22499999999999998,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.19999999999999998,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.175,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.175,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.15,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.15,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.15,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.125,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.125,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.125,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.1,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.07500000000000001,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.05000000000000001,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -0.02500000000000001,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": -6.938893903907228e-18,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.024999999999999994,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.049999999999999996,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorPullHandle"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.075,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.288,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorHandleBackplate"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.1,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.125,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.125,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.125,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.15,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.15,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.15,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.175,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.175,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorSplitMotif"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.19999999999999998,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.22499999999999998,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.24999999999999997,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.27499999999999997,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.32,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.304,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.288,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.27199999999999996,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.25599999999999995,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.23999999999999994,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.22399999999999992,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.2079999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.1919999999999999,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.17599999999999988,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.15999999999999986,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.14399999999999985,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.12799999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.11199999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.09599999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.07999999999999984,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.06399999999999983,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.047999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.031999999999999834,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": -0.015999999999999834,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.3,
+      "dz": 1.6653345369377348e-16,
+      "hit": null
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.016000000000000167,
+      "hit": "eastDoorLeafStile"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.03200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.04800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.06400000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.08000000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.09600000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.11200000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.12800000000000017,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.14400000000000018,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.1600000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.1760000000000002,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.19200000000000023,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.20800000000000024,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.22400000000000025,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.24000000000000027,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.2560000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.2720000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.2880000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.3040000000000003,
+      "hit": "eastDoorLeafWood"
+    },
+    {
+      "dy": 0.3,
+      "dz": 0.32000000000000034,
+      "hit": "eastDoorLeafWood"
+    }
+  ]
+}
