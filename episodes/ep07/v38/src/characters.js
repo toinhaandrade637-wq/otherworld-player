@@ -1484,6 +1484,7 @@
           tmp.copy(wristOffset).applyQuaternion(handQ);
           const contactWeight=physicalOverride?1:A;desired.set(mix(ix,hx,contactWeight),mix(iy,hy,contactWeight),mix(iz,hz,contactWeight)).sub(tmp);
           elbow.set(mix(s*.31,ex,A),mix(-.103,ey,A),mix(-1,ez,A));
+          if(physicalOverride?.elbowPole?.isVector3&&physicalOverride.elbowPole.lengthSq()>.0001)elbow.copy(physicalOverride.elbowPole);
           solve(a.arm,a.fore,upperOrigin,desired,elbow,arm,fore,true);
           a.hand.position.copy(tip); a.fingers.rotation.x=physicalOverride?curl:mix(.26,curl,A);
         }

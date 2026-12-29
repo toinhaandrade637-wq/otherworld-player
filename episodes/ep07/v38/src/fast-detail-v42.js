@@ -76,16 +76,17 @@ function configure(v,src,T){
  v.customProgramCacheKey=()=> 'EP07-fast-detail-v42r2:'+kind+(paint?(v.isMeshPhongMaterial?':phong':':lambert'):'');
  return true;
 }
-// Preserve the old lowland fast shader EXACTLY below local z=81, and
-// replace its three procedural taps with three captured triplanar taps in
-// the exposed highland. Only the short transition samples both. This is
-// still the lightweight Lambert view; native PBR unchanged.
+// S1: preserve its native geometry and local projection in the lightweight
+// Lambert view. Use the old captured triplanar source only while the two
+// V46 local CC0 diffuse maps are not ready. No duplicate cliff sampling
+// after loading; the native high-quality view adds real relief/roughness.
 function configureCliff(v,src,T,source){
  if(!src.userData.ep07NaturalCoast)return false;
  const captured=source.map?.(T);if(!captured)return false;
  const old=v.onBeforeCompile,oldKey=v.customProgramCacheKey.bind(v);
  v.onBeforeCompile=function(sh,r){old.call(this,sh,r);
   const token='vec3 grain=texture2D(map,fcP.zy*ft).rgb*fw.x+texture2D(map,fcP.xz*ft).rgb*fw.y+texture2D(map,fcP.xy*ft).rgb*fw.z;';
+  const photo46=window.EP07S1SurfaceV46;
   const mineral='float mineral=clamp(.69+grain.r*.63,.67,1.21);';
   if(!sh.fragmentShader.includes(token)||!sh.fragmentShader.includes(mineral))return;
   sh.uniforms.ep43S1CliffPhoto={value:captured};
@@ -98,7 +99,7 @@ function configureCliff(v,src,T,source){
     grain=originalGrain;
   }
   float e43Mineral=1.;
-  if(e43Domain>.001){
+  if(e43Domain>.001${photo46?' && s1Ready46<.5':''}){
     vec3 cap=texture2D(ep43S1CliffPhoto,fcP.zy*.5+vec2(.12,.27)).rgb*fw.x+texture2D(ep43S1CliffPhoto,fcP.xz*.5+vec2(.12,.19)).rgb*fw.y+texture2D(ep43S1CliffPhoto,fcP.xy*.5-vec2(.10,.23)).rgb*fw.z;
     float L=dot(cap,vec3(.2126,.7152,.0722));
     float exposure=1.-smoothstep(.42,.89,abs(normalize(fcN).y));
@@ -106,8 +107,9 @@ function configureCliff(v,src,T,source){
     e43Mineral=mix(1.,e43Mineral,.44+.56*exposure);
   }
   `).replace(mineral,'float mineral=mix(clamp(.69+grain.r*.63,.67,1.21),e43Mineral,e43Domain);');
+  photo46?.apply(sh,'fcP','fcN',false);
  };
- v.customProgramCacheKey=()=>oldKey()+'.s1-real-capture-v43';
+ v.customProgramCacheKey=()=>oldKey()+'.s1-real-capture-v46';
  return true;
 }
 window.EP07FastDetailV42={register,configure};

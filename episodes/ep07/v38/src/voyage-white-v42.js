@@ -2,15 +2,16 @@
  * prerequisite is represented by the actual connected mechanism. No score,
  * Game.board, forced receipt, or formal authority is created here. */
 (function(G){'use strict';
-const IDS=['aye','zhou','cheng','ji','chen','lin'],ORDER=['lin','cheng','ji','zhou','aye','chen'],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+const IDS=['aye','zhou','cheng','ji','chen','lin'],ORDER=['lin','cheng','ji','zhou','aye','chen'],clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);},angle=(a,b,u)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(u),turnTime=(a,b)=>Math.max(.24,1.5*Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)))/2.85);
 function create(T,opt){
  const {shipObj,whiteObj,actors,castFactory,connected,startRows,grips}=opt,ship=shipObj?.group,white=whiteObj?.group,RM=G.EP07ActorRouteMotion,D=G.EP07VoyageWhiteRouteData;
  if(!ship||!white||!D||!RM||typeof connected!=='function'||!connected()||!Array.isArray(startRows)||typeof grips!=='function'||!G.EP07NativeGraspV41)return{ok:false,reason:'physical connection and actual prior roster required'};
+ const headingSample=(route,d,back=false)=>RM.sample(route,d,back,.86);
  const map=new Map(actors.map(a=>[a.name,a])),uuids=new Map([...map].map(([id,a])=>[id,a.uuid])),V=(...p)=>new T.Vector3(...p);
  if(map.size!==12||new Set(uuids.values()).size!==12)return{ok:false,reason:'native 12 roster mismatch'};
  ship.updateWorldMatrix(true,false);white.updateWorldMatrix(true,false);
  const toWhite=p=>white.worldToLocal(ship.localToWorld(V(...p))),base=whiteObj.anchors.gangwayBase,crossing=base[2]-.19,expected=new Map(),plans=new Map();let cursor=.5,prep=null,dualHoldStart=0,chenRelease=0;const actualGrips=grips();if(actualGrips?.length!==2||actualGrips.some(g=>!g.getObjectByName('real_grasp_steel_bar')))return{ok:false,reason:'native two brace bars missing'};
- for(const [k,role] of IDS.entries())for(const side of ['orig','mirror']){const id=side+':'+role,face=side==='orig'?'upper':'lower',p=shipObj.anchors[face==='upper'?'candidateUpper':'candidateLower'][k],r=startRows.find(x=>x.id===id);if(!r||r.face!==face||r.rigUUID&&r.rigUUID!==uuids.get(id)||V(...p).distanceTo(V(...r.local))>.025)return{ok:false,reason:'same prior physical room/layer mismatched '+id};expected.set(id,{face,p:p.slice()});}
+ for(const [k,role] of IDS.entries())for(const side of ['orig','mirror']){const id=side+':'+role,face=side==='orig'?'upper':'lower',p=shipObj.anchors[face==='upper'?'candidateUpper':'candidateLower'][k],r=startRows.find(x=>x.id===id);if(!r||r.face!==face||r.rigUUID&&r.rigUUID!==uuids.get(id)||V(...p).distanceTo(V(...r.local))>.025)return{ok:false,reason:'same prior physical room/layer mismatched '+id};expected.set(id,{face,p:p.slice(),yaw:Number.isFinite(r.yaw)?r.yaw:0});}
  for(const role of ORDER){const id='orig:'+role,points=D[role],route=RM.routeFromSamples(points),timing=RM.timing(route.length,1.45,.50);
   if(role==='aye'){const path=RM.routeFromSamples(D.chenPrep),clock=RM.timing(path.length,1.45,.50),begin=expected.get('orig:chen').p;if(V(...path.points[0]).distanceTo(V(...begin))>.025||V(...path.points.at(-1)).distanceTo(V(.60,1.25,-1.75))>.025)return{ok:false,reason:'Chen actual room-to-brace path mismatch'};prep={route:path,timing:clock,start:cursor,end:cursor+clock.duration};cursor=prep.end+.60;}
   if(role==='chen'){if(!prep||V(...route.points[0]).distanceTo(V(...prep.route.points.at(-1)))>.025)return{ok:false,reason:'Chen must start final crossing from actual blue brace'};dualHoldStart=plans.get('orig:aye').end+.45;chenRelease=dualHoldStart+1.10;cursor=Math.max(cursor,chenRelease+.45+.35);}
@@ -31,16 +32,27 @@ function create(T,opt){
  let active=false,last=null;const camera=new T.PerspectiveCamera(52,1,.08,2600);
  function sample(t){if(!active)return null;t=clamp(t,0,Math.max(deadline,duration));if([...map].some(([id,r])=>r.uuid!==uuids.get(id)))throw Error('native rig changed');if(t<duration&&!connected())return{ok:false,blocked:'actual white bridge disconnected',scoring:false};
   ship.updateWorldMatrix(true,false);white.updateWorldMatrix(true,false);const rows=[];
-  for(const [id] of map){const r=plans.get(id),e=expected.get(id);if(!r){const f=e.face;rows.push({id,rigUUID:uuids.get(id),face:f,frame:'blue',local:e.p.slice(),foot:ship.localToWorld(V(...e.p)),yaw:0,kind:'idle',amount:1,gaitTime:0});continue;}
-   if(id==='orig:chen'&&t<r.start){const v=clamp(t-prep.start,0,prep.timing.duration),d=prep.timing.measure(v),s=RM.sample(prep.route,d),walking=t>prep.start&&t<prep.end,brace=t>=prep.end,progress=brace?(t<chenRelease?ease((t-prep.end)/.45):1-ease((t-chenRelease)/.45)):0;
-    let yaw=brace?s.yaw+Math.atan2(Math.sin(Math.PI-s.yaw),Math.cos(Math.PI-s.yaw))*ease((t-prep.end)/.45):s.yaw;if(brace&&t>=chenRelease+.45){const target=RM.sample(r.route,0).yaw;yaw=Math.PI+Math.atan2(Math.sin(target-Math.PI),Math.cos(target-Math.PI))*ease((t-chenRelease-.45)/.35);}
+  for(const [id] of map){const r=plans.get(id),e=expected.get(id);if(!r){const f=e.face;rows.push({id,rigUUID:uuids.get(id),face:f,frame:'blue',local:e.p.slice(),foot:ship.localToWorld(V(...e.p)),yaw:e.yaw,kind:'idle',amount:1,gaitTime:0});continue;}
+   if(id==='orig:chen'&&t<r.start){const v=clamp(t-prep.start,0,prep.timing.duration),d=prep.timing.measure(v),s=headingSample(prep.route,d),walking=t>prep.start&&t<prep.end,brace=t>=prep.end,progress=brace?(t<chenRelease?ease((t-prep.end)/.45):1-ease((t-chenRelease)/.45)):0;
+    const first=headingSample(prep.route,0).yaw,lastYaw=headingSample(prep.route,prep.route.length).yaw;
+    let yaw=s.yaw;
+    if(t<=prep.start)yaw=angle(e.yaw,first,(t-prep.start+turnTime(e.yaw,first))/turnTime(e.yaw,first));
+    else if(t<prep.end)yaw=angle(s.yaw,Math.PI,1-(prep.end-t)/turnTime(lastYaw,Math.PI));
+    else yaw=Math.PI;
+    if(brace&&t>=chenRelease+.45){const target=headingSample(r.route,0).yaw;yaw=angle(Math.PI,target,(t-chenRelease-.45)/turnTime(Math.PI,target));}
     rows.push({id,rigUUID:uuids.get(id),face:'upper',frame:'blue',local:s.position.slice(),foot:ship.localToWorld(V(...s.position)),yaw,kind:walking?'walk':'idle',amount:walking?ease(prep.timing.velocity(v)/.4):1,gaitTime:d/1.1,brace:brace?'blue':null,braceProgress:progress,distance:d,physicalCrossing:false});continue;}
-   const elapsed=clamp(t-r.start,0,r.timing.duration),d=r.timing.measure(elapsed),s=RM.sample(r.route,d),walking=t>r.start&&t<r.end,onWhite=d>=r.crossing.distance;
+   const elapsed=clamp(t-r.start,0,r.timing.duration),d=r.timing.measure(elapsed),s=headingSample(r.route,d),walking=t>r.start&&t<r.end,onWhite=d>=r.crossing.distance;
    // Stable white-local coordinates after the physical crossing. A person
    // already aboard follows that hull, even if the mother ship later moves.
    const p=onWhite?toWhite(s.position):V(...s.position),final=t>=r.end;
    const local=onWhite&&final?V(...r.whiteEnd):p,owner=onWhite?white:ship,world=owner.localToWorld(local.clone());
-   const brace=id==='orig:aye'&&final,progress=brace?ease((t-r.end)/.45):0,yaw=brace?s.yaw+Math.atan2(Math.sin(-s.yaw),Math.cos(-s.yaw))*progress:s.yaw;
+   const brace=id==='orig:aye'&&final,progress=brace?ease((t-r.end)/.45):0,first=headingSample(r.route,0).yaw,lastYaw=headingSample(r.route,r.route.length).yaw;
+   let yaw=s.yaw;
+   if(id==='orig:chen')yaw=angle(Math.PI,s.yaw,(t-chenRelease-.45)/turnTime(Math.PI,first));
+   else if(t<=r.start)yaw=angle(e.yaw,first,(t-r.start+turnTime(e.yaw,first))/turnTime(e.yaw,first));
+   // Reach the actual brace with the torso already aligned. Do not increase
+   // the old 0.45s palm contact time or move the biped foot after arrival.
+   if(id==='orig:aye')yaw=angle(yaw,0,1-(r.end-t)/turnTime(lastYaw,0));
    rows.push({id,rigUUID:uuids.get(id),face:'upper',frame:onWhite?'white':'blue',local:local.toArray(),foot:world,yaw:yaw+ship.rotation.y-owner.rotation.y,kind:walking?'walk':'idle',amount:walking?ease(r.timing.velocity(elapsed)/.4):1,gaitTime:d/1.1,distance:d,physicalCrossing:onWhite,brace:brace?'white':null,braceProgress:progress});
   }
   const eye=ship.localToWorld(V(8.4,7.1,-5.9)),aim=ship.localToWorld(V(-.5,1.35,-3.3));camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);

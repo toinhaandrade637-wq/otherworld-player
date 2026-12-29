@@ -621,6 +621,8 @@ if(id===3){
  // solely for historical replay compatibility. This mechanism never scores.
  const tracks=[],gutterGroups=[],flowFilms=[],wheels=[],residue=[],iceStock=[],bulk=[];
  const LIP=.025,RAIL_R=.11,startZ=23.10,endZ=21.04,span=startZ-endZ;
+ // Do not move or shed ice until the lower bridge and hinged drain are fully seated.
+ const CART_START=4.0,CART_STOP=8.5,FLOW_SPEED=2.20; // m/s along the physically pumped 72mm flush channel
  function chip(p,x,y,z,w,h,d,seed){let geo=new T.BoxGeometry(w,h,d,2,1,2),at=geo.attributes.position;for(let k=0;k<at.count;k++){let q=Math.sin(at.getX(k)*177+at.getZ(k)*119+seed*17),v=Math.cos(at.getY(k)*233+at.getX(k)*79+seed*9);at.setXYZ(k,at.getX(k)+w*.065*q,at.getY(k)+h*.08*v,at.getZ(k)+d*.055*(q+v)*.5)}at.needsUpdate=true;geo.computeVertexNormals();let e=mesh(p,geo,iceSkin,x,y,z);e.rotation.y=seed*.71;e.castShadow=false;return e}
  function track(parent,z0,z1,yy,i){
   const q=obj('V61_K3_actual_ice_track_'+i,parent,0,0,0);variantVisuals.v3.push(q);
@@ -673,7 +675,7 @@ if(id===3){
  for(let x of [-.18,.18])for(let z of [-.30,.30]){let k=obj('actual flanged rail wheel axle',cart,x,.11,z),wh=cyl(k,0,0,0,RAIL_R,.040,railSteel,24);wh.rotation.z=Math.PI/2;let f=cyl(k,-Math.sign(x)*.023,0,0,.120,.012,mat.iron,24);f.rotation.z=Math.PI/2;for(let j=0;j<4;j++){let a=j*Math.PI/2;point(k,[Math.sign(x)*.021,0,0],[Math.sign(x)*.021,.07*Math.cos(a),.07*Math.sin(a)],.008,railOx);}wheels.push({g:k,x,z,tread:wh,flange:f});}
  const tray=obj('actual pivot ice tray',cart,0,.247,0);box(tray,0,0,0,.46,.052,.92,mat.wood);box(tray,-.205,.087,0,.042,.12,.92,railOx);for(let z of [-.455,.455])box(tray,0,.084,z,.42,.12,.040,railOx);
  const flap=obj('actual outer tray unloading flap',tray,.229,.026,0);box(flap,0,.065,0,.036,.13,.90,railOx);let launch=anchor(cart,'actual front overflow drip lip',-.18,.308,-.49);let spillLip=box(tray,-.18,.045,-.474,.12,.025,.090,galv);spillLip.name='actual front ice overflow lip over inner rail';
- for(let j=0;j<4;j++){let x=(j%2-.5)*.16,z=-.27+Math.floor(j/2)*.35,h=.10+(j%2)*.025,o=chip(tray,x,.027+h*.5,z,.14+(j%2)*.018,h,.20,j+2);bulk.push({o,x,y:.027+h*.5,z,h,id:o.uuid});}
+ for(let j=0;j<4;j++){let x=(j%2-.5)*.16,z=-.27+Math.floor(j/2)*.35,h=.10+(j%2)*.025,o=chip(tray,x,.027+h*.5,z,.14+(j%2)*.018,h,.20,j+2);bulk.push({o,x,y:.027+h*.5,z,h,id:o.uuid,rot:o.quaternion.clone()});}
  // Lower bridge-side neutral receiving trough, mechanically supported on
  // the last same moving section. The trolley unloads here then returns.
  const last=bridgeTracks[2],noseZ=-D/2+.55,receiver=obj('V61_K3_actual_ice_delivery_trough',bot.bank,2.48,0,1.04);variantVisuals.v3.push(receiver);
@@ -694,18 +696,26 @@ if(id===3){
  function loc(o,p=V(0,0,0)){return G.worldToLocal(o.localToWorld(p.clone()));}
  let railCache=[];function refreshRails(){G.updateWorldMatrix(true,true);railCache=tracks.filter(r=>r.rails.length).map(r=>{let a=loc(r.parent,V(0,r.yy+.028,r.z0+.002)),b=loc(r.parent,V(0,r.yy+.028,r.z1-.002));return {lo:Math.min(a.z,b.z),hi:Math.max(a.z,b.z),y:a.y,r};});}function railAt(z){if(!railCache.length)refreshRails();let best=null;for(let a of railCache)if(z>=a.lo-.0035&&z<=a.hi+.0035&&(!best||a.y<best.y))best=a;return best;}
  function travel(t,start,duration){let u=clamp((t-start)/duration)*duration,r=.75,s=span/(duration-r),a=s/r;if(u<r)return{distance:.5*a*u*u,speed:a*u};if(u>duration-r){let q=duration-u;return{distance:span-.5*a*q*q,speed:a*q};}return{distance:.5*s*r+s*(u-r),speed:s};}
- function pathAt(t){if(t<=2.0)return{z:startZ,vz:0,dist:0};if(t<6.5){let a=travel(t,2.0,4.5);return{z:startZ-a.distance,vz:-a.speed,dist:a.distance};}if(t<=15.5)return{z:endZ,vz:0,dist:span};if(t<26){let a=travel(t,15.5,10.5);return{z:endZ+a.distance,vz:a.speed,dist:span-a.distance};}return{z:startZ,vz:0,dist:0};}
+ function pathAt(t){if(t<=CART_START)return{z:startZ,vz:0,dist:0};if(t<CART_STOP){let a=travel(t,CART_START,CART_STOP-CART_START);return{z:startZ-a.distance,vz:-a.speed,dist:a.distance};}if(t<=15.5)return{z:endZ,vz:0,dist:span};if(t<26){let a=travel(t,15.5,10.5);return{z:endZ+a.distance,vz:a.speed,dist:span-a.distance};}return{z:startZ,vz:0,dist:0};}
  function poseAt(t){let a=pathAt(t),pitch=0,y=-2.478;for(let n=0;n<3;n++){let q=new T.Quaternion().setFromEuler(new T.Euler(pitch,0,Math.PI)),f=V(0,.11,-.30).applyQuaternion(q),b=V(0,.11,.30).applyQuaternion(q),F=railAt(a.z+f.z),B=railAt(a.z+b.z);if(!F||!B)return null;pitch=Math.asin(clamp((F.y-B.y)/.6*.5+.5)*2-1);y=(F.y+B.y)*.5+RAIL_R*(Math.cos(pitch)-1);}return{...a,pitch,y,x:-1.81,q:new T.Quaternion().setFromEuler(new T.Euler(pitch,0,Math.PI))};}
  function localPose(t,p){let a=poseAt(t);return a?V(...p).applyQuaternion(a.q).add(V(a.x,a.y,a.z)):null;}
  const loadY=(h)=>h;
- let prepared=null,oldVisit=null,iceStatus={ready:false};
+ let prepared=null,oldVisit=null,iceStatus={ready:false},preparedAt=null;
  function prepare(){
-  refreshRails();prepared=[];
+  refreshRails();const pending=[];
   for(let [i,c] of residue.entries()){
-   const release=2.65+i*.045,P=localPose(release,[-.18,.308,-.49]),a=poseAt(release);
+   const release=CART_START+.65+i*.045,P=localPose(release,[-.18,.308,-.49]),a=poseAt(release);
    if(!P||!a)return false;
    const rail=railAt(P.z);if(!rail)return false;
-   let f=Math.sqrt(Math.max(.001,2*(rail.y-c.h*.40-P.y)/9.81)),z=P.z+a.vz*f,R=V(-1.63,rail.y-c.h*.40,z);
+   // Use the same irregular ice mesh that is rendered, not a proxy
+   // sphere, for first rail support and front-tread impact.
+   const geo=c.o.geometry,at=geo.attributes.position,ix=geo.index,pts=[];
+   // The underside trolley is inverted: retain its actual world orientation
+   // when the same chip leaves the tray, then keep orientation when it seats.
+   const flightRot=a.q.clone().multiply(c.rot), settleRot=c.tr.dr.getWorldQuaternion(new T.Quaternion()).invert().multiply(G.getWorldQuaternion(new T.Quaternion())).multiply(flightRot);
+   for(let j=0;j<at.count;j++)pts.push(V().fromBufferAttribute(at,j).applyQuaternion(flightRot));
+   const iceTop=Math.max(...pts.map(p=>p.y)),uy=rail.y-iceTop;
+   let f=Math.sqrt(Math.max(.001,2*(uy-P.y)/9.81)),z=P.z+a.vz*f,R=V(-1.63,uy,z);
    let bankZ=clamp((z-20-bankTrack.z0)/(bankTrack.z1-bankTrack.z0))*(bankTrack.z1-bankTrack.z0)+bankTrack.z0;
    const bankPoint=z=>loc(bankTrack.dr,V(...bankTrack.P(z)).add(V(0,c.h*.32,0))),bridgePoint=(r,z)=>loc(r.dr,V(...r.P(z)).add(V(0,c.h*.32,0)));
    let points=[bankPoint(bankZ),bankPoint(bankTrack.z0+.004)];
@@ -717,17 +727,30 @@ if(id===3){
    const impact=release+f;
    // Actual front wheel first reaches the ice lying on its inner tread,
    // before it passes the target. Solve geometry in measured rail frame.
-   function wheelContact(t){let W=localPose(t,[-.18,.11,-.30]);return Math.hypot(W.y-R.y,W.z-R.z)-(RAIL_R+c.h*.47);}
-   let l=impact,r=6.5;for(let k=0;k<32;k++){let mid=(l+r)/2,W=localPose(mid,[-.18,.11,-.30]);if(W.z>z)l=mid;else r=mid;}let axle=(l+r)/2;
-   if(wheelContact(axle)>.002)return false;l=impact;r=axle;for(let k=0;k<32;k++){let mid=(l+r)/2;if(wheelContact(mid)>0)l=mid;else r=mid;}const crush=(l+r)/2,flowStart=crush+.17,flowEnd=flowStart+lengths.at(-1)/2.02;
-   prepared.push({...c,release,impact,crush,fall:f,launch:P,vz:a.vz,R,points,lengths,flowStart,flowEnd,target:points.at(-1)});
+   function wheelContact(t){
+    let W=localPose(t,[-.18,.11,-.30]);if(!W)return Infinity;
+    // Clip each real fragment triangle to the actual 40 mm tread width.
+    // The remaining polygon projects into the axle-normal plane y/z.
+    function clip(poly,limit,side){const next=[];for(let j=0;j<poly.length;j++){const u=poly[j],v=poly[(j+1)%poly.length],du=(u.x-limit)*side,dv=(v.x-limit)*side;if(du>=0)next.push(u);if((du>=0)!==(dv>=0))next.push(u.clone().lerp(v,du/(du-dv)));}return next;}
+    let distance=Infinity;
+    for(let j=0;j<(ix?.count||pts.length);j+=3){
+     let p=[0,1,2].map(k=>pts[ix?ix.getX(j+k):j+k].clone().add(R).sub(W));p=clip(clip(p,-.020,1),.020,-1);if(!p.length)continue;
+     let crosses=[];
+     for(let i=0;i<p.length;i++){let u=p[i],v=p[(i+1)%p.length],dy=v.y-u.y,dz=v.z-u.z,den=dy*dy+dz*dz,a=den>1e-18?clamp(-(u.y*dy+u.z*dz)/den):0;distance=Math.min(distance,Math.hypot(u.y+dy*a,u.z+dz*a));crosses.push(u.y*v.z-u.z*v.y);}
+     if(p.length>=3&&(crosses.every(k=>k>1e-12)||crosses.every(k=>k< -1e-12)))distance=0;
+    }
+    return distance-RAIL_R;
+   }
+   let l=impact,r=CART_STOP;for(let k=0;k<32;k++){let mid=(l+r)/2,W=localPose(mid,[-.18,.11,-.30]);if(W.z>z)l=mid;else r=mid;}let axle=(l+r)/2;
+   if(wheelContact(axle)>.002)return false;l=impact;r=axle;for(let k=0;k<32;k++){let mid=(l+r)/2;if(wheelContact(mid)>0)l=mid;else r=mid;}const crush=(l+r)/2,flowStart=crush+.17,flowEnd=flowStart+lengths.at(-1)/FLOW_SPEED;
+   pending.push({...c,release,impact,crush,fall:f,launch:P,vz:a.vz,R,iceTop,flightRot,settleRot,contactError:wheelContact(crush),points,lengths,flowStart,flowEnd,target:points.at(-1)});
   }
-  return true;
+  if(pending.length!==residue.length)return false;prepared=pending;return true;
  }
  function attachAt(o,p,pos){if(o.parent!==p)p.add(o);o.position.copy(pos);}
  function showBatch(t,valid){for(let c of residue)c.wet.visible=false;
   for(let f of flowFilms){f.o.visible=false;if(!valid||!prepared?.length)continue;
-   let lo=1,hi=0,L=f.start.distanceTo(f.end);for(let c of prepared){if(f.i>c.i)continue;const k=f.i<0?0:4+2*f.i,d=(t-c.flowStart)*2.02-c.lengths[k];if(d<=0)continue;
+   let lo=1,hi=0,L=f.start.distanceTo(f.end);for(let c of prepared){if(f.i>c.i)continue;const k=f.i<0?0:4+2*f.i,d=(t-c.flowStart)*FLOW_SPEED-c.lengths[k];if(d<=0)continue;
     const begin=f.i<0?clamp((f.start.z-(c.points[0].z-20))/Math.abs(f.start.z-f.end.z)):0;
     lo=Math.min(lo,begin);hi=Math.max(hi,clamp(begin+d/L));
    }
@@ -736,27 +759,28 @@ if(id===3){
   if(!valid||!prepared){for(let c of residue){attachAt(c.o,tray,c.home);c.o.quaternion.copy(c.rot);c.o.scale.set(1,1,1);}return;}
   for(let c of prepared){const p=c.o;p.visible=true;p.quaternion.copy(c.rot);p.scale.set(1,1,1);
    if(t<c.release){let u=clamp((t-(c.release-.35))/.35),end=V(-.18,.061,-.49);attachAt(p,tray,c.home.clone().lerp(end,u*u*(3-2*u)));continue;}
+   p.quaternion.copy(c.flightRot);
    if(t<c.impact){let u=t-c.release;attachAt(p,G,c.launch.clone().add(V(0,.5*9.81*u*u,c.vz*u)));continue;}
    if(t<c.crush){attachAt(p,G,c.R);continue;}
    p.scale.y=.64;
-   if(t<c.flowStart){attachAt(p,G,c.R.clone().lerp(c.points[0],clamp((t-c.crush)/(c.flowStart-c.crush))));continue;}
-   if(t<c.flowEnd){let d=Math.min(c.lengths.at(-1),(t-c.flowStart)*2.02),j=1;while(j<c.lengths.length-1&&c.lengths[j]<d)j++;let u=(d-c.lengths[j-1])/Math.max(.000001,c.lengths[j]-c.lengths[j-1]);attachAt(p,G,c.points[j-1].clone().lerp(c.points[j],u));continue;}
-   attachAt(p,c.tr.dr,V(...c.tr.P(c.z)).add(V(0,c.h*.32,0)));c.wet.visible=true;
+   if(t<c.flowStart){let crushed=c.R.clone().add(V(0,c.iceTop*(1-.64),0));attachAt(p,G,crushed.lerp(c.points[0],clamp((t-c.crush)/(c.flowStart-c.crush))));continue;}
+   if(t<c.flowEnd){let d=Math.min(c.lengths.at(-1),(t-c.flowStart)*FLOW_SPEED),j=1;while(j<c.lengths.length-1&&c.lengths[j]<d)j++;let u=(d-c.lengths[j-1])/Math.max(.000001,c.lengths[j]-c.lengths[j-1]);attachAt(p,G,c.points[j-1].clone().lerp(c.points[j],u));continue;}
+   attachAt(p,c.tr.dr,V(...c.tr.P(c.z)).add(V(0,c.h*.32,0)));p.quaternion.copy(c.settleRot);c.wet.visible=true;
   }
  }
  function bulkPose(t){let tilt=t<12.6?0:t<13.25?clamp((t-12.6)/.65):t<14.4?1:1-clamp((t-14.4)/.80);tray.rotation.z=-.43*tilt;flap.rotation.z=-1.10*tilt;tray.updateWorldMatrix(true,true);
   // At the parked lower endpoint each original block slides outward down
   // the tipped tray into the actual waiting trough. No duplicate cargo.
-  for(let [i,b] of bulk.entries()){let t0=13.25+i*.11,t1=t0+.35;if(t<t0){attachAt(b.o,tray,V(b.x,b.y,b.z));continue;}if(t<t1){attachAt(b.o,tray,V(b.x+(.245-b.x)*clamp((t-t0)/.35),b.y,b.z));continue;}let D=V((i%2-.5)*.18,.025+b.h*.5,b.z),finish=loc(receiver,D),begin=loc(tray,V(.245,b.y,b.z)),f=Math.sqrt(Math.max(.001,2*(finish.y-begin.y)/9.81));if(t<t1+f){let u=(t-t1)/f,P=begin.clone().lerp(finish,u);P.y=begin.y+.5*9.81*(t-t1)**2;attachAt(b.o,G,P);}else attachAt(b.o,receiver,D);}
+  for(let [i,b] of bulk.entries()){let t0=13.25+i*.11,t1=t0+.35;if(t<t0){attachAt(b.o,tray,V(b.x,b.y,b.z));b.o.quaternion.copy(b.rot);continue;}if(t<t1){attachAt(b.o,tray,V(b.x+(.245-b.x)*clamp((t-t0)/.35),b.y,b.z));b.o.quaternion.copy(b.rot);continue;}let D=V((i%2-.5)*.18,.025+b.h*.5,b.z),finish=loc(receiver,D),begin=loc(tray,V(.245,b.y,b.z)),f=Math.sqrt(Math.max(.001,2*(finish.y-begin.y)/9.81));const q=G.getWorldQuaternion(new T.Quaternion()).invert().multiply(tray.getWorldQuaternion(new T.Quaternion())).multiply(b.rot);if(t<t1+f){let u=(t-t1)/f,P=begin.clone().lerp(finish,u);P.y=begin.y+.5*9.81*(t-t1)**2;attachAt(b.o,G,P);b.o.quaternion.copy(q);}else {attachAt(b.o,receiver,D);/* preserve the orientation from the fully tipped tray, not its later reset */const fixed=new T.Quaternion().setFromEuler(new T.Euler(0,0,Math.PI-.43)).multiply(b.rot);b.o.quaternion.copy(receiver.getWorldQuaternion(new T.Quaternion()).invert().multiply(G.getWorldQuaternion(new T.Quaternion())).multiply(fixed));}}
  }
  function updateIce(on,variant,state,v){const agy=variant==='v3',localT=Number.isFinite(Number(state.elapsed))?Number(state.elapsed)-(Number.isFinite(Number(state.dockStart))?Number(state.dockStart):Math.floor(Number(state.elapsed)/180)*180):clamp(v)*13+2,p=clamp(state.dockProgress??0),visit=Number(state.visit??(Number(state.elapsed)>=1080?2:1));
   waterJet.visible=agy&&on&&localT>=3.82&&localT<=13.45;cart.visible=agy;for(let c of residue){c.o.visible=agy;if(!agy)c.wet.visible=false;}for(let b of bulk)b.o.visible=agy;if(!agy)return;hinge.rotation.y=(1-clamp((p-.985)/.015))*-1.57;refreshRails();const valid=!!on&&localT>=0&&localT<28.65;
-  if(valid&&oldVisit!==visit){prepared=null;oldVisit=visit;}if(valid&&!prepared&&p>.995)prepare();const a=poseAt(valid?localT:0)||{x:-1.81,y:-2.478,z:startZ,pitch:0,dist:0};cart.position.set(a.x,a.y,a.z);cart.rotation.set(a.pitch,0,Math.PI);for(let w of wheels)w.g.rotation.x=-(a.dist||0)/RAIL_R;cart.updateWorldMatrix(true,true);
+  if(oldVisit!==visit||localT<3.80-1e-8){prepared=null;preparedAt=null;oldVisit=visit;}if(valid&&!prepared&&p>=1-1e-7&&localT>=3.80-1e-8&&prepare())preparedAt=localT;const a=poseAt(valid&&prepared?localT:!!prepared&&localT>=26?26:0)||{x:-1.81,y:-2.478,z:startZ,pitch:0,dist:0};cart.position.set(a.x,a.y,a.z);cart.rotation.set(a.pitch,0,Math.PI);for(let w of wheels)w.g.rotation.x=-(a.dist||0)/RAIL_R;cart.updateWorldMatrix(true,true);
   // If already returned, leave loaded receiving trough/physical evidence
   // until stow; never send a cart onto a partly extended bridge.
-  let show=valid||!!prepared&&localT>=26||!!prepared&&!on;const mt=valid?localT:show?26:0;bulkPose(mt);showBatch(mt,show&&!!prepared);iceStatus={ready:!!prepared,legalSpan:valid,localT,cart:[a.x,a.y,a.z],loaded:bulk.filter(b=>b.o.parent===tray).length,delivered:bulk.filter(b=>b.o.parent===receiver).length,fragments:residue.filter(c=>c.wet.visible).length};
+  let show=!!prepared&&(valid||localT>=26||!on);const mt=valid&&prepared?localT:show?26:0;bulkPose(mt);showBatch(mt,show&&!!prepared);iceStatus={ready:!!prepared,preparedAt,legalSpan:valid,localT,cart:[a.x,a.y,a.z],loaded:bulk.filter(b=>b.o.parent===tray).length,delivered:bulk.filter(b=>b.o.parent===receiver).length,fragments:residue.filter(c=>c.wet.visible).length,sourceCount:residue.length,departed:prepared?.filter(c=>mt>=c.release).length||0,impacted:prepared?.filter(c=>mt>=c.impact).length||0,crushed:prepared?.filter(c=>mt>=c.crush).length||0,flowing:prepared?.filter(c=>mt>=c.flowStart&&mt<c.flowEnd).length||0};
  }
- stage3Ice={hinge,tracks,bridgeTracks,cart,wheels,tray,flap,depot,receiver,bulk,residue,link,throat,pathAt,poseAt,railAt,refreshRails,prepare,update:updateIce,get physical(){return iceStatus;},get events(){return prepared?.map(x=>({id:x.id,release:x.release,impact:x.impact,crush:x.crush,flowStart:x.flowStart,flowEnd:x.flowEnd,source:x.launch.toArray(),rail:x.R.toArray(),points:x.points.map(p=>p.toArray()),target:x.target.toArray()}))||[];},sameSources:()=>bulk.every(x=>x.id===x.o.uuid)&&residue.every(x=>x.id===x.o.uuid)};
+ stage3Ice={startAt:CART_START,stopAt:CART_STOP,hinge,tracks,bridgeTracks,cart,wheels,tray,flap,depot,receiver,bulk,residue,link,throat,pathAt,poseAt,railAt,refreshRails,prepare,update:updateIce,get physical(){return iceStatus;},get events(){return prepared?.map(x=>({id:x.id,release:x.release,impact:x.impact,crush:x.crush,contactError:x.contactError,flowStart:x.flowStart,flowEnd:x.flowEnd,source:x.launch.toArray(),rail:x.R.toArray(),points:x.points.map(p=>p.toArray()),target:x.target.toArray()}))||[];},sameSources:()=>bulk.every(x=>x.id===x.o.uuid)&&residue.every(x=>x.id===x.o.uuid)};
  // Text-only upper trace. Real open fibres on the outer guard, not a copper
  // fence: the lone yellow brass wire is tied around the net and physically
  // follows the guide beneath the bridge to the fixed solid-circle input.
@@ -1533,66 +1557,136 @@ if(id===6){
   for(const z of [beamZ-.067,beamZ+.067])cyl(last,x,beamY+.058,z,.018,.024,mat.iron,12);}
  const routeEnd=anchor(last,"v61_existing_window_end_of_last_beam",.56,beamY,beamZ);
  const flagRoot=objLocal(last,"v61_wet_flag_and_actual_clamps",0,0,0);
- const flX=1.29,flY=1.0,flZ=-D/2+.18,W=.98,L=1.37,N=14,K=12;
+ const flX=1.29,flY=1.0,flZ=-D/2+2.10,W=.98,L=1.46,N=14,K=84,rollRadius=.021,rollThickness=.0018,barX=flX-rollRadius;
  // Offset hanging bar fastens to the REAL rail at both ends. Cloth rises
  // outboard, not across the passenger corridor. The top seam is fixed.
  for(const z of [flZ,flZ+W]){
-  point(flagRoot,[1.085,.972,z],[flX,.972,z],.023,mat.iron);
+  point(flagRoot,[1.085,.972,z],[barX,.972,z],.023,mat.iron);
   let q=tor(flagRoot,1.085,.972,z,.043,.008,mat.iron,12);q.rotation.y=Math.PI/2;
  }
- let bar=point(flagRoot,[flX,flY,flZ-.035],[flX,flY,flZ+W+.035],.019,mat.steel);bar.name="cloth_hanging_bar";
+ let bar=point(flagRoot,[barX,flY,flZ-.05],[barX,flY,flZ+W+.05],rollRadius-.003,mat.steel);bar.name="cloth_hanging_bar_rotating_spool";
+ for(const z of [flZ-.027,flZ+W+.027]){const cap=cyl(flagRoot,barX,flY,z,.072,.019,mat.iron,24);cap.rotation.x=Math.PI/2;cap.name='wet flag retaining roller end flange';}
  const verts=[],uvs=[],inds=[];
  for(let j=0;j<=K;j++)for(let i=0;i<=N;i++){verts.push(flX,flY-L*j/K,flZ+W*i/N);uvs.push(i/N,1-j/K);}
  for(let j=0;j<K;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;inds.push(a,b,a+1,a+1,b,b+1);}
  const clothGeo=new T.BufferGeometry();clothGeo.setAttribute("position",new T.Float32BufferAttribute(verts,3));clothGeo.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));clothGeo.setIndex(inds);
- const damp=M(0x405a62,.72,0,{side:T.DoubleSide});damp.name="V6.1 salt wet woven flag";damp.vertexColors=true;
+ const damp=M(0xffffff,.76,0,{side:T.DoubleSide});damp.name="V6.1 salt wet woven flag";damp.vertexColors=true;
+ // UV-locked woven cloth and damp hem; all marks deform with the same
+ // physical mesh. No separate flat image in the simulated scene.
+ const tw=160,th=224,rgba=new Uint8Array(tw*th*4),rough=new Uint8Array(tw*th*4),normal=new Uint8Array(tw*th*4);
+ for(let y=0;y<th;y++)for(let x=0;x<tw;x++){
+  let u=x/(tw-1),v=y/(th-1),k=(y*tw+x)*4;
+  const warp=Math.sin(x*Math.PI*.5),weft=Math.sin(y*Math.PI*.5),twill=.55*warp+.45*weft;
+  const wet=(1-v)*(.6+.22*Math.sin(31*u+7*v)+.11*Math.cos(71*u));
+  const fade=.30*Math.sin(18*u+4*v)+.17*Math.cos(36*u-10*v);
+  const hem=x<4||x>tw-5||y<5||y>th-6,stitch=hem&&((x+y)%8<3);
+  const fibre=5*twill+6*fade-7*wet+(hem?-6:0)+(stitch?13:0);
+  rgba[k]=Math.max(0,69+fibre);rgba[k+1]=Math.max(0,95+fibre);rgba[k+2]=Math.max(0,102+fibre);rgba[k+3]=255;
+  const r=190-38*wet+9*twill;rough[k]=rough[k+1]=rough[k+2]=r;rough[k+3]=255;
+  normal[k]=128+8*Math.cos(x*Math.PI*.5);normal[k+1]=128+8*Math.cos(y*Math.PI*.5);normal[k+2]=254;normal[k+3]=255;
+ }
+ function clothTexture(data,color){let tx=new T.DataTexture(data,tw,th,T.RGBAFormat);if(color)tx.colorSpace=T.SRGBColorSpace;tx.generateMipmaps=true;tx.minFilter=T.LinearMipmapLinearFilter;tx.magFilter=T.LinearFilter;tx.anisotropy=4;tx.needsUpdate=true;return tx;}
+ damp.map=clothTexture(rgba,true);damp.roughnessMap=clothTexture(rough,false);damp.normalMap=clothTexture(normal,false);damp.normalScale.set(.3,.3);
  let colors=[];for(let j=0;j<=K;j++)for(let i=0;i<=N;i++){let h=.76+.20*Math.sin(Math.PI*i/N)**2-.12*j/K;colors.push(h,h+.015,h+.025);}clothGeo.setAttribute("color",new T.Float32BufferAttribute(colors,3));
  const cloth=mesh(flagRoot,clothGeo,damp,0,0,0);cloth.name="v61_continuous_wet_flag_mesh";
  // A stable local inextensible-strip model: integrating tangent angle keeps
  // the longitudinal arc length constant at every sample. Heavy wet bottom
  // reacts less and later than the free upper portion. Deterministic time, not
  // frame-dependent random impulses; top seam pins at every frame.
- let currentLift=0;
- function poseFlag(lift,time=0){
-  lift=clamp(lift);currentLift=lift;let P=clothGeo.attributes.position;
+ let currentLift=0,currentRoll=0;
+ function poseFlag(lift,time=0,roll=0){
+  lift=clamp(lift);roll=clamp(roll);currentLift=lift;currentRoll=roll;let P=clothGeo.attributes.position;
+  // A real spring roller retains the cloth before the bridge moves. The
+  // spiral grows with cloth thickness; all material segments remain in the
+  // same mesh, rather than hiding the flag or pushing a plane through a roof.
+  const wrapped=L*roll,k=rollThickness/Math.PI,arc=s=>2/k*(Math.sqrt(rollRadius*rollRadius+k*s)-rollRadius),theta0=arc(wrapped),ds=L/K;
   for(let i=0;i<=N;i++){
-   let u=i/N,x=flX,y=flY,z=flZ+W*u;P.setXYZ(i,x,y,z);
+   let u=i/N,x=barX+rollRadius*Math.cos(theta0),y=flY+rollRadius*Math.sin(theta0),z=flZ+W*u;P.setXYZ(i,x,y,z);
    for(let j=1;j<=K;j++){
-    const v=(j-.5)/K,amp=.037+.095*lift;
-    const theta=.045+lift*1.72*(1-.24*v)+amp*Math.sin(6*u+5*v-1.65*time)*Math.sin(Math.PI*v);
-    x+=L/K*Math.sin(theta);y-=L/K*Math.cos(theta);
-    P.setXYZ(j*(N+1)+i,x,y,z);
+    const s=(j-.5)*ds;let theta;
+    if(s<wrapped)theta=theta0-arc(s);
+    else{
+      const v=clamp((s-wrapped)/Math.max(ds,L-wrapped)),amp=(.037+.075*lift)*(1-roll);
+      // Free wet cloth forms a curved return, not a rigid horizontal panel.
+      theta=.045+lift*(.9+3.10*v)+amp*Math.sin(6*u+5*v-1.65*time)*Math.sin(Math.PI*v);
+    }
+    x+=ds*Math.sin(theta);y-=ds*Math.cos(theta);P.setXYZ(j*(N+1)+i,x,y,z);
    }
   }
   P.needsUpdate=true;clothGeo.computeVertexNormals();clothGeo.computeBoundingSphere();
  }
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  anim.push((a,t,v,upper,variant,state)=>{
-  // Time authored by berth, not the scoring result. Let the wet cloth
-  // hang, gather wind smoothly, then clear the physical lower route.
-  const elapsed=Number(state.elapsed??t),local=elapsed-Number(state.dockStart??900);
+  const elapsed=Number(state.elapsed??t),local=elapsed-180*Math.floor(elapsed/180),p=Number(state.dockProgress??1);
+  // Keep the flag fully rolled throughout every mechanical bridge movement.
+  // It unrolls only on the seated bridge, and winds up before retraction.
+  const roll=p<.999?1:Math.max(1-smooth((local-3.8)/.80),smooth((local-24.5)/1.1));
   const lift=a?smooth((local-6.4)/2.5):0;
-  const stow=clamp((.965-Number(state.dockProgress??1))/.2);
-  poseFlag(Math.max(lift,stow),elapsed);
+  poseFlag(lift*(1-roll),elapsed,roll);
  });
  poseFlag(0,0);
  anchors.flag=anchor(flagRoot,"actual_wet_flag_centre",flX,.31,flZ+W*.5);
  anchors.lastBeam=anchor(last,"lastBeam",1.235,beamY,beamZ);
  anchors.lastBeamWindow=routeEnd;
- anchors.v61FlagEvidence={cloth,flagRoot,railPieces,railEnds,routeEnd,poseFlag,get lift(){return currentLift;},dimensions:{flX,flY,flZ,W,L,N,K}};
- // Separate from the old paper return puzzle. A weighted chart, no score or switch.
- const table=objLocal(G,'S6 chart by upper landing',-2.35,1.25,21.46);
- variantVisuals.v3.push(table);for(let x of [-.53,.53])for(let z of [-.34,.34])box(table,x,.41,z,.073,.82,.075,mat.iron);
- box(table,0,.85,0,1.36,.08,.96,mat.wood);
- const paper=M(0xe2d6b2,.98,0),charcoal=M(0x4c6670,.89,.01);
- box(table,0,.894,0,1.10,.008,.74,paper);anchors.map61=anchor(table,'map centre',0,.9,0);
- for(let i=0;i<6;i++){
-  let a=i*Math.PI/3,b=a+Math.PI/3,pt=a=>[.36*Math.cos(a),.901,.24*Math.sin(a)];
-  point(table,pt(a),pt(b),.003,charcoal);cyl(table,...pt(a),.019,.005,charcoal);
+ anchors.v61FlagEvidence={cloth,flagRoot,railPieces,railEnds,routeEnd,poseFlag,get lift(){return currentLift;},get roll(){return currentRoll;},dimensions:{flX,flY,flZ,W,L,N,K,rollRadius}};
+ // The working chart is on the reachable upper receiving leaf, not a
+ // distant shore table. Actual rail clamps carry a shallow weather-proof
+ // chart shelf. It moves with the same leaf and leaves 1.85m clear passage.
+ const table=objLocal(top.pieces[2],'S6 rail mounted chart shelf',-1.105,1.035,.03);
+ variantVisuals.v3.push(table);
+ const darkWood=mat.wood,paper=M(0xffffff,.94,0);
+ for(const z of [-.31,.31]){
+  box(table,.020,-.046,z,.34,.044,.055,mat.iron).name='chart horizontal clamp shoe';
+  point(table,[.01,-.035,z],[.020,-.20,z],.017,mat.iron).name='chart bracket';
+  let ring=tor(table,.020,-.063,z,.046,.009,mat.iron,16);ring.rotation.y=0;
+  box(table,.04,-.02,z,.10,.028,.065,mat.steel).name='chart clamp bearing';
  }
- for(let x of [-.468,.468])for(let z of [-.29,.29]){
-  let rock=mesh(table,new T.DodecahedronGeometry(.085,0),mat.dry,x,.94,z);rock.scale.set(1.15,.6,.85);rock.rotation.y=3*x-z;
+ box(table,0,0,0,.40,.048,.82,darkWood).name='chart hardwood weathered writing board';
+ for(const z of [-.405,.405])box(table,0,.032,z,.40,.025,.014,mat.iron);
+ // Printed harbor schematic: the six actual berth angles follow the scene
+ // ring. This is an inspection chart, no marked correct window or identity.
+ const paperBody=M(0xc0b597,.95,0);
+ box(table,0,.025,0,.305,.002,.665,paperBody).name='single folded chart paper edge';
+ const cn=document.createElement('canvas');cn.width=512;cn.height=1024;const c=cn.getContext('2d');
+ c.fillStyle='#d5caaa';c.fillRect(0,0,512,1024);
+ // Fine, deterministic paper fibre and tide stains, not a flat UI overlay.
+ for(let k=0;k<2800;k++){let x=(k*129.73)%512,y=(k*43.21)%1024;c.fillStyle=k%3?'rgba(90,79,43,.028)':'rgba(255,251,219,.13)';c.fillRect(x,y,2+(k%4),1);}
+ c.strokeStyle='#7e8a7d';c.lineWidth=.8;
+ for(let x=32;x<490;x+=32){c.beginPath();c.moveTo(x,26);c.lineTo(x,998);c.stroke();}
+ for(let y=32;y<1000;y+=32){c.beginPath();c.moveTo(26,y);c.lineTo(486,y);c.stroke();}
+ c.strokeStyle='#5b6b69';c.lineWidth=2.2;c.strokeRect(25,25,462,974);
+ c.fillStyle='#425959';c.font='600 25px sans-serif';c.textAlign='left';c.fillText('BERTH SURVEY',43,69);
+ c.font='15px sans-serif';c.fillText('RING / PLAN VIEW',43,94);
+ const Berths=[];for(let i=0;i<6;i++){const a=Math.PI/2-i*Math.PI/3;Berths.push([256+166*Math.cos(a),510+156*Math.sin(a)]);}
+ c.strokeStyle='#536f75';c.lineWidth=1.8;c.setLineDash([7,7]);c.beginPath();Berths.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.stroke();c.setLineDash([]);
+ for(let i=0;i<6;i++){const [x,y]=Berths[i],radius=[17,21,23,22,16,24][i];c.strokeStyle='#526a68';c.fillStyle='#b0ad8c';c.lineWidth=2;c.beginPath();
+  for(let j=0;j<21;j++){let a=j/21*2*Math.PI,r=radius*(1+.11*Math.sin(j*11+i)+.10*Math.cos(j*3-i));let X=x+1.2*r*Math.cos(a),Y=y+.83*r*Math.sin(a);j?c.lineTo(X,Y):c.moveTo(X,Y);}
+  c.closePath();c.fill();c.stroke();
+  c.fillStyle='#425959';c.font='17px sans-serif';c.textAlign='center';c.fillText(String(i+1).padStart(2,'0'),x,y-radius-12);
  }
+ c.strokeStyle='#596863';c.lineWidth=2;c.beginPath();c.moveTo(49,930);c.lineTo(131,930);c.moveTo(49,925);c.lineTo(49,935);c.moveTo(90,925);c.lineTo(90,935);c.moveTo(131,925);c.lineTo(131,935);c.stroke();
+ c.font='13px sans-serif';c.fillText('0    100    200 m',90,951);
+ c.strokeStyle='rgba(128,101,57,.18)';c.lineWidth=2;c.beginPath();c.moveTo(7,512);c.lineTo(505,513);c.stroke();
+ let tx=new T.CanvasTexture(cn);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;paper.map=tx;
+ const page=mesh(table,new T.PlaneGeometry(.305,.665),paper,0,.0262,0);page.rotation.x=-Math.PI/2;page.name='v61 chart paper single sheet';page.receiveShadow=true;
+ anchors.map61=anchor(table,'chart centre at paper',0,.036,0);
+ const weights=[],chartStone=window.EP07PBR?.make?.('rock',0x878b83)||M(0x878b83,.94,0);chartStone.name='S6 weathered sea pebble weights';chartStone.roughness=.93;chartStone.metalness=0;
+ for(let z of [-.28,.28])for(let x of [-.09,.09]){
+  let rock=mesh(table,new T.DodecahedronGeometry(.043,1),chartStone,x,.048,z);rock.scale.set(1.12,.52,.87);
+  rock.rotation.y=3*x-z;rock.name='actual chart corner retaining stone '+weights.length;
+  const pos=rock.geometry.attributes.position;rock.updateMatrix();let peak=new T.Vector3(0,-Infinity,0);for(let j=0;j<pos.count;j++){const v=new T.Vector3().fromBufferAttribute(pos,j).applyMatrix4(rock.matrix);if(v.y>peak.y)peak.copy(v);}
+  const touch=anchor(table,'stone top contact '+weights.length,peak.x,peak.y,peak.z);
+  // Thin waxed cord restrains the reusable stone to this rolling marine
+  // chart desk when its whole bridge retracts. Top contact stays exposed;
+  // the stone still sits by weight on the real paper, not on a raised clip.
+  const cordMat=M(0x796546,.95,0),cordPoints=[];
+  for(let j=0;j<=20;j++){const a=2*Math.PI*j/20;cordPoints.push(new T.Vector3(x+.043*Math.cos(a),.047,z+.036*Math.sin(a)));}
+  const cord=mesh(table,new T.TubeGeometry(new T.CatmullRomCurve3(cordPoints.slice(0,-1),true,'centripetal'),32,.003,6,true),cordMat,0,0,0);cord.name='chart corner stone keeping cord';
+  const hookX=Math.sign(x)*.183,hook=tor(table,hookX,.031,z,.010,.003,mat.iron,12);hook.rotation.x=Math.PI/2;hook.name='chart cord recessed eyelet';
+  point(table,[x+Math.sign(x)*.041,.047,z],[hookX,.031,z],.003,cordMat).name='actual chart stone keeping lanyard';
+  weights.push({rock,touch,cord,hook});
+ }
+ anchors.v61Chart={table,page,weights};
  // Legacy decorative bucket removed from this variant. No ghost prop
  // masquerading as the actual inspection carrier of the old text mode.
  // Text A22.08 independent upper stone table/net, not the AGY wet flag

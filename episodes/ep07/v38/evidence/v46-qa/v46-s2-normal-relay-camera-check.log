@@ -1,0 +1,66 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "pass": true,
+  "log": [
+    {
+      "t": 186.4,
+      "footError": 0,
+      "pupilError": 0,
+      "foot": [
+        -2.357730020830161,
+        1.25,
+        5.230000000000018
+      ]
+    },
+    {
+      "t": 187,
+      "footError": 0,
+      "pupilError": 0,
+      "foot": [
+        -2.233358735965055,
+        1.25,
+        5.230000000000018
+      ]
+    },
+    {
+      "t": 188.8,
+      "footError": 0,
+      "pupilError": 0,
+      "foot": [
+        -2.200000000000017,
+        1.25,
+        5.230000000000018
+      ]
+    },
+    {
+      "t": 190.12,
+      "footError": 0,
+      "pupilError": 0,
+      "foot": [
+        -2.200000000000017,
+        1.25,
+        5.230000000000018
+      ]
+    },
+    {
+      "t": 190.4,
+      "footError": 0,
+      "pupilError": 0,
+      "foot": [
+        -2.278717201166188,
+        1.25,
+        5.230000000000018
+      ]
+    },
+    {
+      "t": 190.65,
+      "footError": 0,
+      "pupilError": 0,
+      "foot": [
+        -2.4000000000000057,
+        1.25,
+        5.230000000000018
+      ]
+    }
+  ]
+}

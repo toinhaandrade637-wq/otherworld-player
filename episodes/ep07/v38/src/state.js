@@ -445,6 +445,9 @@ const AUTO_TEXT=AUTO.filter(e=>e.action!=="board").map(e=>{
 // Historical replay separate from the new authorial timeline.
 const AUTO_V61=AUTO.filter(e=>e.action!=="board").map(e=>{
  const q=copy(e);
+ // V46 director order: physical wet rail and sleeve drip precede the
+ // left-hand detent action. The historical text path is unchanged.
+ if(q.time===188)q.time=191.65;
  if(q.time===364){q.time=372.7;q.label="本班碎冰抵达窗端窄沟";}
  if(q.time===368)q.time=373.4;
  if(q.time===905)q.time=909;

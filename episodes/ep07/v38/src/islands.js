@@ -28,6 +28,89 @@ function capturedV45(kind){
  }
  cache[key]=state;const stats=window.EP07V45CoastPhotos||(window.EP07V45CoastPhotos={});stats[kind]=state;return state;
 }
+// V46 captured S1 coastal material: fixed-size source textures, no external
+// fetch or redistribution of Megascans source assets. The two CC0 captures
+// are physically sampled at 20 m and 2 m; their own AO/roughness/displacement
+// channels control crevice response rather than decoratively painted shadows.
+function capturedV46(){
+ if(!globalThis.document||typeof Image==='undefined')return null;
+ const key='v46S1Captured';if(cache[key])return cache[key];
+ const state={loaded:[],errors:[],ready:{value:0},reliefReady:{value:0}};const reliefJobs=[];
+ state.loadRelief=()=>{while(reliefJobs.length)reliefJobs.shift()()};
+ for(const kind of ['aerial_shore','wave_cut_slate'])for(const channel of ['color','relief']){
+  const id=kind+'_'+channel,linear=channel==='relief';
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+  const cx=canvas.getContext('2d');cx.fillStyle=linear?'rgb(128,230,255)':'rgb(144,135,117)';cx.fillRect(0,0,512,512);
+  const t=new T.CanvasTexture(canvas);t.name='EP07 S1 photo '+id;t.colorSpace=linear?T.NoColorSpace:T.SRGBColorSpace;
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;state[id]=t;
+  const img=new Image();
+  img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==512){state.errors.push(id);return;}cx.globalCompositeOperation='copy';cx.drawImage(img,0,0);t.needsUpdate=true;state.loaded.push(id);
+   state.ready.value=Number(state.loaded.includes('aerial_shore_color')&&state.loaded.includes('wave_cut_slate_color'));
+   state.reliefReady.value=Number(state.loaded.includes('aerial_shore_relief')&&state.loaded.includes('wave_cut_slate_relief'));
+  };
+  img.onerror=()=>{state.errors.push(id);console.warn('EP07 S1 photo fallback: '+id);};
+  const decode=()=>{img.src='textures/v46/'+id+'.webp';};if(linear)reliefJobs.push(decode);else decode();
+ }
+ // Same photo cache used by both physical faces. Shape alone supplies their
+ // difference; the material does not switch identity when the camera flips.
+ state.apply=(sh,p,n,native)=>{
+  // In Lambert, map_fragment precedes color_fragment. Inserting the
+  // captured albedo before color_fragment would multiply the lithology
+  // vertex colour a SECOND time, making the lightweight cliff mud-dark.
+  // Native already runs after color_fragment, and remains byte-identical.
+  const src=native?'roughnessFactor=mix(roughnessFactor,clamp(.69+.26*mix(v41Far.a,v41Near.a,v41Detail),.70,.96),v41Rock*.82);':'#include <color_fragment>';
+  if(!sh.fragmentShader.includes(src))throw Error('EP07 V46 S1 shader hook changed');
+  sh.uniforms.s1Aerial46={value:state.aerial_shore_color};sh.uniforms.s1Slate46={value:state.wave_cut_slate_color};sh.uniforms.s1Ready46=state.ready;
+  if(native){state.loadRelief();sh.uniforms.s1AerialDetail46={value:state.aerial_shore_relief};sh.uniforms.s1SlateDetail46={value:state.wave_cut_slate_relief};sh.uniforms.s1ReliefReady46=state.reliefReady;}
+  const hdr=`
+  uniform sampler2D s1Aerial46,s1Slate46;uniform float s1Ready46;
+  ${native?'uniform sampler2D s1AerialDetail46,s1SlateDetail46;uniform float s1ReliefReady46;':''}
+  vec4 s1Tri46(sampler2D samp,vec3 p,vec3 w,float scale){
+    return texture2D(samp,p.zy*scale+vec2(.137,.291))*w.x+texture2D(samp,p.xz*scale+vec2(.331,.177))*w.y+texture2D(samp,p.xy*scale+vec2(.719,.092))*w.z;
+  }
+  `;
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+hdr).replace(src,src+`
+  vec3 s1P46=${p},s1N46=normalize(${n});
+  vec3 s1W46=pow(abs(s1N46),vec3(4.));s1W46/=max(dot(s1W46,vec3(1.)),.0001);
+  float s1Steep46=1.-smoothstep(.47,.83,abs(s1N46.y));
+  float s1Domain46=max(smoothstep(36.,78.,s1P46.z),smoothstep(27.,42.,abs(s1P46.x))*smoothstep(22.,40.,s1P46.z));
+  float s1Low46=smoothstep(-.55,.35,s1P46.y);
+  float s1Weight46=max(.41*s1Low46,s1Domain46)*s1Ready46;
+  vec4 s1A46=s1Tri46(s1Aerial46,s1P46,s1W46,.05),s1S46=s1Tri46(s1Slate46,s1P46,s1W46,.5);
+  float s1L46=dot(s1A46.rgb,vec3(.2126,.7152,.0722));
+  float s1SL46=dot(s1S46.rgb,vec3(.2126,.7152,.0722));
+  // Captures are dark wet rocks under their original source conditions.
+  // Author local lithologies and transfer captured reflectance variation;
+  // do not make the entire headland brown-black because its source differs.
+  float s1Coarse46=clamp(pow(max(.012,s1L46)/.0554,${native?'.75':'.60'}),${native?'.53,1.75':'.67,1.55'});
+  float s1Fine46=clamp(pow(max(.012,s1SL46)/.052,.65),.68,1.47);
+  float s1Oxide46=smoothstep(1.20,1.86,s1A46.r/max(.014,s1A46.g));
+  vec3 s1Stone46=mix(${native?'vec3(.20,.226,.218),vec3(.29,.253,.204),s1Oxide46':'vec3(.245,.270,.260),vec3(.310,.275,.225),s1Oxide46*.61'});
+  s1Stone46*=s1Coarse46*mix(1.,s1Fine46,.76);
+  float s1Base46=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+  float s1Soil46=smoothstep(.53,.92,abs(s1N46.y))*smoothstep(.52,1.27,s1Coarse46);
+  float s1Green46=clamp((diffuseColor.g-diffuseColor.r)*8.+.38,0.,1.);
+  float s1Cover46=${native?'clamp(s1Soil46*(.42+.52*s1Green46),0.,.84)*(1.-s1Steep46*.65)':'clamp(s1Soil46*(.37+.49*s1Green46),0.,.77)*(1.-s1Steep46*.70)*mix(1.,.72,smoothstep(89.,99.,s1P46.z)*smoothstep(12.,19.,s1P46.y))'};
+  vec3 s1Grass46=mix(${native?'vec3(.205,.199,.15),vec3(.119,.173,.089)':'vec3(.238,.231,.178),vec3(.149,.199,.103)'},s1Green46)*s1Coarse46*mix(1.,s1Fine46,.48);
+  vec3 s1Photo46=mix(s1Stone46,s1Grass46,s1Cover46);
+  s1Photo46*=mix(.79,1.,mix(s1A46.a,s1S46.a,s1Steep46));
+  s1Photo46*=clamp(${native?'.81+.52*s1Base46/.2,.83,1.28':'.94+.31*s1Base46/.2,.94,1.22'});
+  s1Photo46*=mix(.82,1.,smoothstep(.0,2.0,s1P46.y));
+  vec3 s1LowPhoto46=diffuseColor.rgb*mix(.68,1.37,clamp(${native?'(s1Coarse46-.53)/1.22':'(s1Coarse46-.67)/.88'},0.,1.))*mix(1.,s1Fine46,.69);
+  s1Photo46=mix(s1LowPhoto46,s1Photo46,s1Domain46);
+  diffuseColor.rgb=mix(diffuseColor.rgb,s1Photo46,.92*s1Weight46);
+  ${native?`vec3 s1AD46=s1Tri46(s1AerialDetail46,s1P46,s1W46,.05).rgb,s1SD46=s1Tri46(s1SlateDetail46,s1P46,s1W46,.5).rgb;
+  vec3 s1D46=mix(s1AD46,s1SD46,s1Steep46);
+  float s1H46=s1Weight46*s1ReliefReady46*mix(.11,.035,s1Steep46)*(s1D46.r-.5);
+  roughnessFactor=mix(roughnessFactor,clamp(s1D46.g,.63,.96),s1Weight46*s1ReliefReady46*.88);`:''}
+  `);
+  if(native)sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    vec3 s1Q046=dFdx(-vViewPosition),s1Q146=dFdy(-vViewPosition),s1R146=cross(s1Q146,normal),s1R246=cross(normal,s1Q046);
+    float s1Den46=dot(s1Q046,s1R146);
+    normal=normalize(max(abs(s1Den46),1.e-8)*normal-sign(s1Den46)*(dFdx(s1H46)*s1R146+dFdy(s1H46)*s1R246));`);
+ };
+ cache[key]=state;window.EP07S1SurfaceV46=state;return state;
+}
 // Shader field from the actual surveyed cottage outlines. A modest static
 // near-contact occlusion term only attenuates the area immediately next to
 // fixed walls. It is not a fake cast shadow nor attached to a moving object.
@@ -6085,13 +6168,33 @@ if(s===1&&window.EP07V41CoastalMaterial){
  const a=terrain.geometry.attributes.position,c=terrain.geometry.attributes.color,n=terrain.geometry.attributes.normal;
  const oldNorm=n.array.slice(),oldY=Float32Array.from({length:a.count},(_,i)=>a.getY(i)),beds=B?[10.8,21.9,32.1]:[11.4,23.6,35.4];
  const strike=B?-.36:.29,dip=B?.27:-.34,cap=window.EP07V41CoastalMaterial;
+ // V46: a dissected, obliquely tilted headland instead of one radial summit.
+ // Profile width 80–90m; two broad capped rock masses separated by an actual
+ // saddle, front scarps and a continuous debris slope. No new pillar meshes.
+ // The final displacement only affects the true existing bedrock behind z=81.
+ const shelfProfile=B?[[-49,96,5,14,18],[-42,100,18,20,19],[-35,104,26.2,25,20],[-28,107,30.1,27,22],[-20,107,30.7,27,21],[-12,109,28.2,26,21],[-4,108,24.0,24,20],[5,110,25.2,25,21],[16,112,32.6,26,23],[24,111,33.0,25,22],[32,107,29.5,23,20],[40,104,18.5,20,16],[48,97,5,12,17]]:
+ [[-49,95,6,16,19],[-39,100,22,24,18],[-31,104,29.3,27,23],[-23,106,32.1,27,24],[-17,107,31.7,27,24],[-6,109,28,26,23],[6,108,25.1,24,21],[18,109,31.6,27,22],[25,107,31.0,26,22],[32,105,27.4,24,19],[39,100,16,20,19],[49,96,4,14,17]];
+ function headland(x,z){
+  if(Math.abs(x)>=49)return 0;
+  let i=0;while(i<shelfProfile.length-2&&x>shelfProfile[i+1][0])i++;
+  const a=shelfProfile[i],b=shelfProfile[i+1],t=cl((x-a[0])/(b[0]-a[0]),0,1),w=smooth(0,1,t);
+  const crest=mix(a[1],b[1],t)+1.1*(noise2(x*.105+33,z*.06)-.5),H=mix(a[2],b[2],mix(t,w,.42));
+  const front=z<crest,q=Math.abs(z-crest)/(front?mix(a[3],b[3],t):mix(a[4],b[4],t));
+  // Continuous debris toe + fractured scarp + short upper grass-covered benches.
+  const edge=front?.25:.27,foot=front?.68:.76;
+  let rel=q<edge?mix(1,.94,smooth(0,edge,q)):q<foot?mix(.94,.39,(q-edge)/(foot-edge)):q<1.18?mix(.39,.055,smooth(foot,1.18,q)):mix(.055,0,smooth(1.18,1.57,q));
+  const apron=2.3*peak(x,z,B?2:-6,96,43,29);
+  return Math.max(0,apron+H*rel);
+ }
  function structural(x,y,z){
   // Unequal tilted beds share a single strike; faults offset local bedding,
   // rather than repeating a sine texture over every face.
   const u=x*Math.cos(strike)+z*Math.sin(strike),v=-x*Math.sin(strike)+z*Math.cos(strike);
+  const profileMask=smooth(85,97,z)*(1-smooth(38,48,Math.abs(x)))*(1-smooth(124,133,z))*smooth(4,11,y);
+  const capTarget=headland(x,z),macro=(capTarget-y)*profileMask*.94,geologicalHeight=y+macro;
   const fracture=x-(B?9:-16)-.28*(z-100)-1.4*Math.sin(z*.083);
   const offset=1.7*smooth(-2.1,1.1,fracture)-1.15*smooth(-1.0,1.6,x-(B?-24:23)+.17*(z-100));
-  const q=y+dip*x+.115*(z-100)+offset+1.05*(noise2(u*.065+51,v*.048+13)-.5)+.40*Math.sin(u*.11);
+  const q=geologicalHeight+dip*x+.115*(z-100)+offset+1.05*(noise2(u*.065+51,v*.048+13)-.5)+.40*Math.sin(u*.11);
   const mask=smooth(81,91,z)*smooth(4,12,y)*(1-smooth(40,49,Math.abs(x)))*(1-smooth(123,133,z));
   const domain=.38+.62*noise2(u*.047+28,v*.056+41);
   let ledge=0,seam=0,band=0,near=Infinity;
@@ -6124,7 +6227,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
   // real skyline variation without adding a separate false mountain.
   const shoulder=1.65*Math.exp(-Math.pow((x-(B?-29:-32))/13,2)-Math.pow((z-103)/10,2))*smooth(7,16,y),
         notch=1.65*Math.exp(-Math.pow((x-(B?-6:3))/6,2)-Math.pow((z-111)/10,2))*smooth(24,36,y);
-  return {mask,q,ledge,seam,band,domain,gulch,near,delta:mask*(ledge-1.38*gulch+fine+scan*.19+shoulder-notch),soil:noise2(x*.085+38,z*.075+13)*.72+noise2(x*.24+19,z*.19+7)*.28};
+  return {mask,q,ledge,seam,band,domain,gulch,near,delta:macro+mask*(ledge*2.55-2.05*gulch+fine+scan*.54+shoulder-notch),soil:noise2(x*.085+38,z*.075+13)*.72+noise2(x*.24+19,z*.19+7)*.28};
  }
  // Record exact prior highland prop support; then preserve each natural
  // object's original embedment by applying only the measured surface delta.
@@ -6174,9 +6277,13 @@ if(s===1&&window.EP07V41CoastalMaterial){
  // slope normals for shale, sandstone, damp joints and rooted turf.
  for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8){n.setXYZ(i,oldNorm[i*3],oldNorm[i*3+1],oldNorm[i*3+2]);continue;}
   const ny=Math.abs(n.getY(i)),steep=1-smooth(.46,.86,ny);
-  const mineral=new T.Color(0x7d8790),fresh=new T.Color(0x657580),sand=new T.Color(0x918f85),shale=new T.Color(0x59666d);
+  const mineral=new T.Color(0x7b796e),fresh=new T.Color(0x5b625b),sand=new T.Color(0x8b8070),shale=new T.Color(0x4b5350);
   mineral.lerp(sand,.16*q.domain+.24*q.band).lerp(fresh,steep*.37).lerp(shale,q.seam*(.28+.20*steep)).lerp(shale,q.gulch*.13);
-  const turf=new T.Color(0x647357).lerp(new T.Color(0x7c826a),smooth(.35,.72,q.soil));const soil=(1-steep)*smooth(.35,.67,q.soil)*(1-smooth(9,15,y))*(1-smooth(90,99,z));
+  const turf=new T.Color(0x596b46).lerp(new T.Color(0x777951),smooth(.29,.77,q.soil));
+  // Native grass-covered crown and weathered apron, but rocky scarp/clefts
+  // are never painted green. The two terraces share the same slope mask.
+  const crestMask=smooth(94,102,z)*smooth(19,28,y),lowMask=(1-smooth(9,17,y))*(1-smooth(94,101,z));
+  const soil=(1-steep)*smooth(.28,.60,q.soil)*Math.max(crestMask*.88,lowMask)*(1-smooth(.08,.62,q.gulch));
   mineral.lerp(new T.Color(0x827a69),soil*.29).lerp(turf,soil*.65);
   // Pale broken rockfall fan at the foot of the two ravines;
   // mature dark turf survives only at its margins, not dry green paint
@@ -6205,14 +6312,15 @@ if(s===1&&window.EP07V41CoastalMaterial){
  }
 
  let props=0,maxProp=0;for(const p of moved){const q=surface(p.x,p.z,false,true,false);if(!q)continue;const d=q.y-p.old;if(Math.abs(d)>1e-6){p.M.elements[13]=p.y+d;maxProp=Math.max(maxProp,Math.abs(d));props++;}}
- // V41's fast material already samples a true captured cliff map. Use its
- // spatial colour, not glossy uniform clay; respect the new actual vertex
- // lithology and leave all low village material pixels unchanged.
- const mat=terrain.material;if(!mat.userData.ep07S1Cliff42){const prev=mat.onBeforeCompile,key=mat.customProgramCacheKey.bind(mat);mat.userData.ep07S1Cliff42=true;
+ // V46: real diffuse/AO capture is projected in metre coordinates on the
+ // exact native terrain, not houses/props. Keep the low geometry and each
+ // route anchor unchanged; subtle ground relief is shader-only.
+ const mat=terrain.material;if(!mat.userData.ep07S1Cliff42){const prev=mat.onBeforeCompile,key=mat.customProgramCacheKey.bind(mat),photo46=capturedV46();mat.userData.ep07S1Cliff42=true;
   mat.onBeforeCompile=function(sh,r){prev.call(this,sh,r);
    sh.fragmentShader=sh.fragmentShader.replace('v41Tone=mix(diffuseColor.rgb*v41Grain,v41Tone,.68);','v41Tone=mix(diffuseColor.rgb*clamp(v41Grain,.39,1.85),v41Tone,mix(.68,.24,smoothstep(81.,91.,v41P.z)));')
     .replace('v41Rock*v41Fracture*.54','v41Rock*v41Fracture*mix(.54,.27,smoothstep(81.,91.,v41P.z))');
-  };mat.customProgramCacheKey=()=>key()+'.S1Cliff42-true-stratal';
+   photo46?.apply(sh,'v41P','v41N',true);
+  };mat.customProgramCacheKey=()=>key()+'.S1Cliff46-true-captured';
   window.EP07FastDetailV42?.register(mat,'s1Cliff');
  }
  // New wind-pruned groves only on sheltered non-built slope shoulders.

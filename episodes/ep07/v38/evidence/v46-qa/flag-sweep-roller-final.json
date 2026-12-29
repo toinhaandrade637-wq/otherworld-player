@@ -1,0 +1,150 @@
+{
+  "samples": 432,
+  "meshes": 8,
+  "foreign": 2088,
+  "broad": 15285,
+  "hits": 0,
+  "firstHits": [],
+  "firstBroad": [
+    {
+      "p": 0,
+      "t": 900,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.008333333333333333,
+      "t": 900.0316666666666,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.008333333333333333,
+      "t": 900.0316666666666,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.008333333333333333,
+      "t": 900.0316666666666,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.008333333333333333,
+      "t": 900.0316666666666,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.016666666666666666,
+      "t": 900.0633333333334,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.016666666666666666,
+      "t": 900.0633333333334,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.016666666666666666,
+      "t": 900.0633333333334,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.016666666666666666,
+      "t": 900.0633333333334,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.025,
+      "t": 900.095,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.025,
+      "t": 900.095,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.025,
+      "t": 900.095,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.025,
+      "t": 900.095,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.03333333333333333,
+      "t": 900.1266666666667,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.03333333333333333,
+      "t": 900.1266666666667,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.03333333333333333,
+      "t": 900.1266666666667,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    },
+    {
+      "p": 0.03333333333333333,
+      "t": 900.1266666666667,
+      "c": "v61_continuous_wet_flag_mesh",
+      "o": "",
+      "parent": "lower_telescoping_2"
+    }
+  ]
+}

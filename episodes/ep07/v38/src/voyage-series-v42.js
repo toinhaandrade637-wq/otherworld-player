@@ -3,7 +3,7 @@
  * No formal API calls or score mutation. Layer placements beyond stated
  * scenes and the voyage choreography are explicitly production inference. */
 (function(G){'use strict';
-const IDS=['aye','zhou','cheng','ji','chen','lin'],other=f=>f==='upper'?'lower':'upper',clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+const IDS=['aye','zhou','cheng','ji','chen','lin'],other=f=>f==='upper'?'lower':'upper',clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=x=>{x=clamp(x);return x*x*(3-2*x);},angle=(a,b,u)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(u),turnTime=(a,b)=>Math.max(.24,1.5*Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)))/2.85);
 const START={aye:'lower',zhou:'upper',cheng:'upper',ji:'lower',chen:'upper',lin:'upper'};
 const PLAN=[
  [1,1,['chen','aye'],[]],[2,1,['zhou','cheng'],['aye','zhou']],[3,1,['aye','zhou'],['chen']],[4,1,['lin','chen'],[]],[5,1,['cheng','ji'],['ji','lin']],[6,1,['ji','lin'],['chen','aye']],
@@ -24,18 +24,37 @@ function create(T,opt){
  const swap=G.EP07ShipWaterSwap.create(T,shipObj,actors,{height:id=>castFactory.profile(id).height,schedule:[],fromFaces:START});if(!swap.ok)return{ok:false,reason:swap.reason};swap.park();
  const camera=new T.PerspectiveCamera(55,1,.08,2600),dockRoutes=new Map();let active=false,current=null,whiteRun=null,last=null,lastT=-Infinity;
  function setShip(t){const p=poseAt(t);ship.position.set(p.x,p.y??0,p.z);ship.rotation.y=p.yaw;ship.updateWorldMatrix(true,false);return p;}
+ const headingSample=(route,d,back=false)=>RM.sample(route,d,back,.86);
  function dockPath(s,id,r){const original=id.startsWith('orig:'),lower=r.face==='lower',logical=s.station===4&&s.visit===1?(lower?'mirror':'original'):(original?'original':'mirror'),circuit=logical==='original'?'Original':'Mirror',key=s.station+'-'+(lower?'B':'A')+'-'+circuit;
- const cached=dockRoutes.get(key);if(cached)return cached;const path=Dock[key];if(!path)return null;const route=RM.routeFromSamples(path),timing=RM.timing(route.length,1.25,.35),start=4.25,end=start+timing.duration,returnEnd=[1,5].includes(s.station)?28.70:26.0,back=returnEnd-timing.duration;const o={route,timing,start,end,back,returnEnd};dockRoutes.set(key,o);return o;}
+ const timedKey=key+'-visit'+s.visit,cached=dockRoutes.get(timedKey);if(cached)return cached;const path=Dock[key];if(!path)return null;
+ // Exact receiving route and section opening window. Preserve the detailed
+ // V6.1 retreat cues, never start walking before the key/evidence window.
+ // Feet are still on the verified metre path; it is only heading that changes.
+ const route=RM.routeFromSamples(path),timing=RM.timing(route.length,1.65,.25),start=4.25,end=start+timing.duration,short=[1,5].includes(s.station),
+  back=short?(s.station===1&&s.visit===1?24.50:26.05):(s.station===4?(s.visit===2?24.05:23.30):22.80),returnEnd=short?28.85:26.14;
+ if(!s.roles.length||timing.duration>returnEnd-back+1e-6)throw Error('recipient route cannot fit physical retract window '+key);
+ const f0=headingSample(route,0).yaw,f1=headingSample(route,route.length).yaw,rev0=headingSample(route,route.length,true).yaw,rev1=headingSample(route,0,true).yaw,
+  o={route,timing,start,end,back,returnEnd,f0,f1,rev0,rev1};dockRoutes.set(timedKey,o);return o;}
+
  function cameraAt(stage,rows){const eye=ship.localToWorld(V(7.6,4.3,19.4)),aim=ship.localToWorld(V(0,-.5,5.6));camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);return{eye,aim,up:V(0,1,0),quaternion:camera.quaternion.clone(),fov:55};}
  function dockRows(stop,u){return marks(stop).map(r=>{
   let p=r.local,yaw=r.yaw,kind='idle',amount=1,gaitTime=0;
   if(r.stationRole==='receiver'){const m=dockPath(stop,r.id,r);if(!m)throw Error('actual station window route missing '+stop.station+'/'+r.id);
-   let d=0,returning=false;if(u>m.start){if(u<m.end)d=m.timing.measure(u-m.start);else if(u<m.back)d=m.route.length;else if(u<m.returnEnd){d=m.route.length-m.timing.measure(u-m.back);returning=true;}}
-   if(u>=m.returnEnd)d=0;
-   if(u>m.start&&u<m.end||u>m.back&&u<m.returnEnd){const elapsed=returning?u-m.back:u-m.start;kind='walk';amount=ease(m.timing.velocity(elapsed)/.35);gaitTime=(returning?m.route.length-d:d)/1.1;}
-   const q=RM.sample(m.route,d,returning);p=q.position;if(kind==='walk')yaw=q.yaw;
+   const workYaw=Math.PI,stageYaw=r.yaw;
+   const {route,timing,start,end,back,returnEnd,f0,f1,rev0,rev1}=m;
+   let d=0,returning=false;
+   if(u<=start)yaw=angle(stageYaw,f0,(u-start+turnTime(stageYaw,f0))/turnTime(stageYaw,f0));
+   else if(u<end){const e=u-start;d=timing.measure(e);kind='walk';amount=ease(timing.velocity(e)/.35);gaitTime=d/1.1;const q=headingSample(route,d);yaw=q.yaw;
+    // Approach the real hatch facing the aperture, not along its tangent.
+    yaw=angle(yaw,workYaw,1-(end-u)/Math.min(timing.duration,turnTime(f1,workYaw)));}
+   else if(u<=back){d=route.length;yaw=workYaw;}
+   else if(u<returnEnd){returning=true;const e=(u-back)/(returnEnd-back)*timing.duration,travel=timing.measure(e);d=route.length-travel;kind='walk';amount=ease(timing.velocity(e)*timing.duration/(returnEnd-back)/.35);gaitTime=travel/1.1;
+    yaw=angle(workYaw,headingSample(route,d,true).yaw,(u-back)/turnTime(workYaw,rev0));}
+   else{d=0;returning=true;const dur=Math.min(30-returnEnd,turnTime(rev1,stageYaw));yaw=angle(rev1,stageYaw,(u-returnEnd)/dur);}
+   p=headingSample(route,d,returning).position;
+
   }
-  return {...r,local:p.slice(),foot:ship.localToWorld(V(...p)),frame:'blue',kind,amount,gaitTime,roll:r.face==='lower'?Math.PI:0};
+  return {...r,local:p.slice(),foot:ship.localToWorld(V(...p)),frame:'blue',yaw,kind,amount,gaitTime,roll:r.face==='lower'?Math.PI:0};
  });}
  function clearInterval(){current?.runner.dispose();current=null;}
  function interval(stop,index){if(current?.index===index)return current.runner;clearInterval();const next=stops[index+1],start=stop.at+30,runner=G.EP07VoyageIntervalV42.create(T,{shipObj,actors,castFactory,sharedSwap:swap,fromFaces:stop.faces,previousRoles:stop.roles,nextRoles:next?.roles||[],swaps:stop.swaps,startRows:marks(stop),poseAt:u=>poseAt(start+u),hardware:(h,q)=>hardware?.({...h,dock:false,station:stop.station,visit:stop.visit,elapsed:start+q.t},q)});if(!runner.ok)throw Error(runner.reason);runner.start();current={index,runner};return runner;}

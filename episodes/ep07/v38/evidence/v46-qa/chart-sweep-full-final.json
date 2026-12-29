@@ -1,0 +1,130 @@
+{
+  "samples": 121,
+  "meshes": 29,
+  "foreign": 2053,
+  "broad": 4843,
+  "hits": 0,
+  "firstHits": [],
+  "firstBroad": [
+    {
+      "p": 0.6666666666666666,
+      "c": "chart bracket",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.675,
+      "c": "chart horizontal clamp shoe",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.675,
+      "c": "chart bracket",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.675,
+      "c": "",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.675,
+      "c": "chart bracket",
+      "o": "static_batch",
+      "parent": "upper.roof_real_drainage"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart bracket",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart horizontal clamp shoe",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart bracket",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart clamp bearing",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart hardwood weathered writing board",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart bracket",
+      "o": "",
+      "parent": "upper.roof_real_drainage"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "chart bracket",
+      "o": "static_batch",
+      "parent": "upper.roof_real_drainage"
+    },
+    {
+      "p": 0.6833333333333333,
+      "c": "",
+      "o": "static_batch",
+      "parent": "upper.roof_real_drainage"
+    },
+    {
+      "p": 0.6916666666666667,
+      "c": "chart bracket",
+      "o": "static_batch",
+      "parent": "upper.walls"
+    },
+    {
+      "p": 0.6916666666666667,
+      "c": "chart bracket",
+      "o": "static_batch",
+      "parent": "upper.walls"
+    },
+    {
+      "p": 0.6916666666666667,
+      "c": "chart bracket",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6916666666666667,
+      "c": "",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    },
+    {
+      "p": 0.6916666666666667,
+      "c": "chart horizontal clamp shoe",
+      "o": "passenger.roof",
+      "parent": "upper.roof"
+    }
+  ]
+}

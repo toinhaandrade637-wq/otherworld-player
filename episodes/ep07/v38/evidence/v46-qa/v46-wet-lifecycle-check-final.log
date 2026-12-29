@@ -1,0 +1,105 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "pass": true,
+  "log": [
+    [
+      "drop",
+      {
+        "active": true,
+        "drop": true,
+        "bead": false,
+        "status": "released",
+        "docked": true,
+        "elapsed": 190.12
+      }
+    ],
+    [
+      "same station depart",
+      {
+        "active": false,
+        "drop": false,
+        "bead": false,
+        "reason": "inactive",
+        "docked": false,
+        "elapsed": 220
+      }
+    ],
+    [
+      "seek back",
+      {
+        "active": true,
+        "drop": true,
+        "bead": false,
+        "status": "released",
+        "docked": true,
+        "elapsed": 190.12
+      }
+    ],
+    [
+      "hide figures",
+      {
+        "active": false,
+        "drop": false,
+        "bead": false,
+        "reason": "inactive",
+        "docked": true,
+        "elapsed": 190.12
+      }
+    ],
+    [
+      "show figures",
+      {
+        "active": true,
+        "drop": true,
+        "bead": false,
+        "status": "released",
+        "docked": true,
+        "elapsed": 190.12
+      }
+    ],
+    [
+      "rewind before contact",
+      {
+        "active": true,
+        "drop": false,
+        "bead": false,
+        "reason": "awaiting_actual_contact",
+        "docked": true,
+        "elapsed": 185
+      }
+    ],
+    [
+      "actual ordinary walk entered",
+      {
+        "active": false,
+        "drop": false,
+        "bead": false,
+        "reason": "inactive",
+        "docked": true,
+        "elapsed": 190.12
+      }
+    ],
+    [
+      "ordinary walk exit / seek",
+      {
+        "active": true,
+        "drop": true,
+        "bead": false,
+        "status": "released",
+        "docked": true,
+        "elapsed": 190.12
+      }
+    ],
+    [
+      "change station",
+      {
+        "active": false,
+        "drop": false,
+        "bead": false,
+        "reason": "inactive",
+        "docked": true,
+        "elapsed": 370
+      }
+    ]
+  ]
+}

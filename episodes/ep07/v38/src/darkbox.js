@@ -297,7 +297,7 @@ b(entryLeaf,0,1.06,0,.972,2.12,.055,palette.dark).name='window_cell_door_panel';
 b(rear,openingX-.47,2.15,entryZ+.05,2.00,.055,.078,palette.edge).name='window_cell_slider_header';
 function setCellEntry(open){const q=Math.max(0,Math.min(1,+open||0));entryLeaf.position.x=openingX-q*.99;room.updateWorldMatrix(true,true);return q;}
 setCellEntry(1);anchors.cellEntry=anchor(room,'window_cell_entry_center',openingX,0,1.8425);anchors.cellOperator=anchor(room,'window_cell_operator_foot',0,0,.72);
-function setObservationSeal({communicationOpen,observationOpen,observationProgress}={}){if(Number.isFinite(observationProgress))curtains[0].scale.y=.035+1.04*(1-Math.max(0,Math.min(1,observationProgress)));else if(typeof observationOpen==='boolean')curtains[0].scale.y=observationOpen?.035:1.075;if(typeof communicationOpen==='boolean')curtains[1].scale.y=communicationOpen?.035:1.075;group.updateMatrixWorld(true,true);}
+function setObservationSeal({communicationOpen,observationOpen,observationProgress,communicationProgress}={}){if(Number.isFinite(observationProgress))curtains[0].scale.y=.035+1.04*(1-Math.max(0,Math.min(1,observationProgress)));else if(typeof observationOpen==='boolean')curtains[0].scale.y=observationOpen?.035:1.075;if(Number.isFinite(communicationProgress))curtains[1].scale.y=.035+1.04*(1-Math.max(0,Math.min(1,communicationProgress)));else if(typeof communicationOpen==='boolean')curtains[1].scale.y=communicationOpen?.035:1.075;group.updateMatrixWorld(true,true);}
 parts.cell={room,sideWalls,roof,rear,entryLeaf,entryLeaves,setCellEntry,setObservationSeal,clear:[2.4,2.2],slitLower:.82,slitUpper:.91};
 
 const lightRig=g(group,"pendant_lamp",0,2.09,-.11);

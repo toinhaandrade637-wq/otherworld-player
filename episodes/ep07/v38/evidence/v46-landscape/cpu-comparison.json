@@ -1,0 +1,82 @@
+[
+  {
+    "station": 1,
+    "face": "A",
+    "lowZ81Exact": true,
+    "sameRays": true,
+    "raySamples": 546,
+    "sameRouteSamples": true,
+    "routeSamples": 1070,
+    "routeLegal": 1070,
+    "routeFailuresBaseline": 0,
+    "oldHeight": {
+      "min": -1.25,
+      "max": 47.25211715698242
+    },
+    "newHeight": {
+      "min": -1.25,
+      "max": 35.24100112915039
+    },
+    "changedHighVertices": 27200
+  },
+  {
+    "station": 1,
+    "face": "B",
+    "lowZ81Exact": true,
+    "sameRays": true,
+    "raySamples": 546,
+    "sameRouteSamples": true,
+    "routeSamples": 1069,
+    "routeLegal": 1069,
+    "routeFailuresBaseline": 0,
+    "oldHeight": {
+      "min": -2.450000047683716,
+      "max": 43.2703857421875
+    },
+    "newHeight": {
+      "min": -2.450000047683716,
+      "max": 34.570533752441406
+    },
+    "changedHighVertices": 26854
+  },
+  {
+    "station": 2,
+    "face": "A",
+    "lowZ81Exact": true,
+    "sameRays": true,
+    "raySamples": 546,
+    "sameRouteSamples": true,
+    "routeSamples": 1572,
+    "routeLegal": 1572,
+    "routeFailuresBaseline": 0,
+    "oldHeight": {
+      "min": -1.25,
+      "max": 7.9751877784729
+    },
+    "newHeight": {
+      "min": -1.25,
+      "max": 7.9751877784729
+    },
+    "changedHighVertices": 0
+  },
+  {
+    "station": 2,
+    "face": "B",
+    "lowZ81Exact": true,
+    "sameRays": true,
+    "raySamples": 546,
+    "sameRouteSamples": true,
+    "routeSamples": 1610,
+    "routeLegal": 1610,
+    "routeFailuresBaseline": 0,
+    "oldHeight": {
+      "min": -2.450000047683716,
+      "max": 49.148414611816406
+    },
+    "newHeight": {
+      "min": -2.450000047683716,
+      "max": 49.148414611816406
+    },
+    "changedHighVertices": 0
+  }
+]

@@ -1,0 +1,48 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+duration 111.54838157219405 reported 111.54838157219405 pairs [
+  {
+    role: 'cheng',
+    start: 2.2,
+    entry: 14.183900931024553,
+    exit: 18.58390093102455,
+    finish: 30.5678018620491
+  },
+  {
+    role: 'lin',
+    start: 8.7,
+    entry: 20.683900931024553,
+    exit: 25.08390093102455,
+    finish: 37.0678018620491
+  },
+  {
+    role: 'aye',
+    start: 31.45,
+    entry: 47.27448064116948,
+    exit: 51.67448064116948,
+    finish: 67.49896128233897
+  },
+  {
+    role: 'ji',
+    start: 37.95,
+    entry: 53.77448064116949,
+    exit: 58.17448064116949,
+    finish: 73.99896128233897
+  },
+  {
+    role: 'zhou',
+    start: 70.2,
+    entry: 84.10419078609702,
+    exit: 88.50419078609703,
+    finish: 102.40838157219405
+  },
+  {
+    role: 'chen',
+    start: 76.7,
+    entry: 90.60419078609702,
+    exit: 95.00419078609703,
+    finish: 108.90838157219405
+  }
+]
+actual legal samples 3840 bad 0 []
+nearby real hull/landing meshes 129
+CROSS {"rowCount":1668,"maxRootStep":0.10162492643682519,"maxQuat":0.07959594906073768,"pairHeadMin":0.773041717223893,"pairBodyMin":0.7860261292654999,"footCrossings":[["mirror:cheng",1],["orig:cheng",1],["mirror:lin",1],["orig:lin",1],["orig:aye",1],["mirror:aye",1],["orig:ji",1],["mirror:ji",1],["mirror:zhou",1],["orig:zhou",1],["mirror:chen",1],["orig:chen",1]],"cameraHits":0,"collision":0,"first":[]}

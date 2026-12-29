@@ -2,7 +2,7 @@
  * true ship-local measured paths, and one reusable physical paired watergate.
  * The placement schedule is a production inference, not quoted screenplay. */
 (function(G){'use strict';
-const IDS=['aye','zhou','cheng','ji','chen','lin'],other=f=>f==='upper'?'lower':'upper',clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);},angle=(a,b,x)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(x),WING=2,TURN=.6;
+const IDS=['aye','zhou','cheng','ji','chen','lin'],other=f=>f==='upper'?'lower':'upper',clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);},angle=(a,b,x)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(x),WING=2,turnTime=(a,b)=>Math.max(.24,1.5*Math.abs(Math.atan2(Math.sin(b-a),Math.cos(b-a)))/2.85);
 function create(T,opt){
  const {shipObj,actors,castFactory,poseAt,hardware,sharedSwap,fromFaces,previousRoles=[],nextRoles=[],swaps=[],startRows}=opt,ship=shipObj?.group,RM=G.EP07ActorRouteMotion,paths=G.EP07ActorRouteData;
  if(!ship||!RM||!paths||typeof poseAt!=='function'||!sharedSwap?.configureSubset||IDS.some(id=>!['upper','lower'].includes(fromFaces?.[id]))||!Array.isArray(swaps)||new Set(swaps).size!==swaps.length||swaps.some(id=>!IDS.includes(id)))return{ok:false,reason:'missing native voyage prerequisites'};
@@ -13,8 +13,10 @@ function create(T,opt){
  const roomYaw=(id,face)=>{const p=shipObj.anchors[face==='upper'?'candidatePathUpper':'candidatePathLower'][k(id)];return Math.atan2(p[1][0]-p[0][0],p[1][2]-p[0][2]);};
  function build(roles,faces,reverse){const M=new Map();for(let i=0;i<roles.length;i++)for(const side of ['orig','mirror']){
   const id=side+':'+roles[i],face=faceOf(id,faces),type=i===0?'sender':'receiver',raw=paths[type+'-'+(face==='upper'?'A':'B')+'-'+k(id)];if(!raw)throw Error('missing measured physical path '+id);
-  const route=RM.routeFromSamples(raw),timing=RM.timing(route.length,1.38,.50),turnStart=0,start=turnStart+TURN,end=start+timing.duration,finish=end+TURN,workYaw=type==='receiver'?-Math.PI/2:0;
-  M.set(id,{id,face,type,route,timing,turnStart,start,end,finish,workYaw,reverse});
+  const route=RM.routeFromSamples(raw),timing=RM.timing(route.length,1.38,.50),workYaw=type==='receiver'?-Math.PI/2:0,from=reverse?workYaw:roomYaw(id,face),to=reverse?roomYaw(id,face):workYaw,
+   first=RM.sample(route,reverse?route.length:0,reverse).yaw,last=RM.sample(route,reverse?0:route.length,reverse).yaw,
+   turnOut=turnTime(from,first),turnIn=turnTime(last,to),turnStart=0,start=turnOut,end=start+timing.duration,finish=end+turnIn;
+  M.set(id,{id,face,type,route,timing,turnStart,start,end,finish,workYaw,reverse,turnOut,turnIn});
  }
  // Never send two separate crew members through the same narrow corridor
  // simultaneously. The two gravity counterparts of a role may move together.
@@ -52,8 +54,8 @@ function create(T,opt){
  function roleRows(routes,faces,t,reverse){return [...map.keys()].map(id=>{
   const r=routes.get(id),f=faceOf(id,faces);if(!r)return footRow(id,room(id,f),f);
   const v=clamp(t-r.start,0,r.timing.duration),d=r.timing.measure(v),m=reverse?r.route.length-d:d,q=RM.sample(r.route,m,reverse),moving=t>r.start&&t<r.end,from=reverse?r.workYaw:roomYaw(id,f),to=reverse?roomYaw(id,f):r.workYaw;
-  if(t<r.start)q.yaw=angle(from,RM.sample(r.route,reverse?r.route.length:0,reverse).yaw,(t-r.turnStart)/TURN);
-  else if(t>=r.end)q.yaw=angle(RM.sample(r.route,reverse?0:r.route.length,reverse).yaw,to,(t-r.end)/TURN);
+  if(t<r.start)q.yaw=angle(from,RM.sample(r.route,reverse?r.route.length:0,reverse).yaw,(t-r.turnStart)/r.turnOut);
+  else if(t>=r.end)q.yaw=angle(RM.sample(r.route,reverse?0:r.route.length,reverse).yaw,to,(t-r.end)/r.turnIn);
   return footRow(id,q.position,f,q.yaw,moving?'walk':'idle',moving?ease(r.timing.velocity(v)/.4):1,d/1.1);
  });}
  function wingAt(t,start,close){
@@ -64,18 +66,18 @@ function create(T,opt){
  }
  function sample(t){if(!active)return null;t=clamp(t,0,150);if([...map].some(([id,r])=>r.uuid!==uuids.get(id)))throw Error('rig identity changed');
   const p=poseAt(t);ship.position.set(p.x,p.y??0,p.z);ship.rotation.y=p.yaw;ship.updateWorldMatrix(true,false);
-  let stage,rows,hw={wing:0,door:0,cell:1,watergateOwnsDoor:false};
+  let stage,rows,swapCamera=null,hw={wing:0,door:0,cell:1,watergateOwnsDoor:false};
   if(t<cut.swapStart){stage=t<cut.leaveStart?'depart-wing':t<cut.leaveEnd?'leave-station':'depart-stow';rows=roleRows(leaving,before,Math.max(0,t-cut.leaveStart),true);if(ltimes.length)Object.assign(hw,wingAt(t,0,cut.leaveWingClose));if(leaving.size)hw.cell=ease(t/.6);}
-  else if(swaps.length&&t<cut.swapEnd){stage='voyage-watergate';if(!swapStarted){if(!sharedSwap.start())throw Error('water gate busy');swapStarted=true;}const q=sharedSwap.sample(t-cut.swapStart);rows=q.rows.map(r=>({...r,rigUUID:uuids.get(r.id),frame:'blue'}));hw.watergateOwnsDoor=true;}
+  else if(swaps.length&&t<cut.swapEnd){stage='voyage-watergate';if(!swapStarted){if(!sharedSwap.start())throw Error('water gate busy');swapStarted=true;}const q=sharedSwap.sample(t-cut.swapStart);swapCamera=q;rows=q.rows.map(r=>({...r,rigUUID:uuids.get(r.id),frame:'blue'}));hw.watergateOwnsDoor=true;}
   else{
    if(swaps.length&&!swapRows){if(!swapStarted){if(!sharedSwap.start())throw Error('watergate start');swapStarted=true;}swapRows=sharedSwap.sample(sharedSwap.duration).rows;sharedSwap.finish();}
-   if(t<cut.arriveStart){stage=t<cut.arriveWingStart?'rest-on-moving-hull':'arrival-wing';rows=stable(after);if(swapRows&&t<cut.swapEnd+1.1){rows=rows.map(r=>{const old=swapRows.find(x=>x.id===r.id);return {...r,yaw:angle(old.yaw,r.yaw,(t-cut.swapEnd)/1.1)};});}}
+   if(t<cut.arriveStart){stage=t<cut.arriveWingStart?'rest-on-moving-hull':'arrival-wing';rows=stable(after);if(swapRows){rows=rows.map(r=>{const old=swapRows.find(x=>x.id===r.id),duration=turnTime(old.yaw,r.yaw);return {...r,yaw:angle(old.yaw,r.yaw,(t-cut.swapEnd)/duration)};});}}
    else {stage=t<cut.arriveEnd?'approach-next-window':'arrival-seal';rows=roleRows(arriving,after,Math.max(0,t-cut.arriveStart),false);}
    if(atimes.length)Object.assign(hw,wingAt(t,cut.arriveWingStart,cut.arriveEnd));
    if(arriving.size)hw.cell=t<cut.arriveEnd?1:1-ease((t-cut.arriveEnd)/.6);
   }
-  const eye=ship.localToWorld(V(7.6,4.3,19.4)),aim=ship.localToWorld(V(0,-.5,5.6));camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);
-  return last={t,stage,rows,hardware:hw,eye,aim,quaternion:camera.quaternion.clone(),up:V(0,1,0),fov:55,mother:{x:p.x,z:p.z,yaw:p.yaw},sameRigs:true,scoring:false,certified:false};
+  const eye=swapCamera?.eye||ship.localToWorld(V(7.6,4.3,19.4)),aim=swapCamera?.aim||ship.localToWorld(V(0,-.5,5.6));camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);
+  return last={t,stage,rows,hardware:hw,eye,aim,quaternion:swapCamera?.quaternion.clone()||camera.quaternion.clone(),up:swapCamera?.up||V(0,1,0),fov:swapCamera?70:55,mother:{x:p.x,z:p.z,yaw:p.yaw},sameRigs:true,scoring:false,certified:false};
  }
  function apply(q=last){if(!q)return false;hardware?.(q.hardware,q);for(const r of q.rows){const rig=map.get(r.id);if(r.quaternion)sharedSwap.applyActor(castFactory,rig,r,q.t,true);else castFactory.update(rig,{position:r.foot,layer:r.face,yaw:ship.rotation.y+r.yaw,kind:r.kind,time:r.gaitTime,amount:r.amount,visible:true,motionPosition:V(...r.local),motionFrame:ship.uuid});}return true;}
  return{ok:true,kind:'voyage-interval-v42',start(){if(active)return false;active=true;return true;},sample,apply,cuts:cut,duration:150,expectedStart:initial,expectedEnd:final,facesAfter:after,dispose(){active=false;if(sharedSwap.state().active)sharedSwap.cancel();sharedSwap.park();},state:()=>({stage:last?.stage||'unstarted',t:last?.t||0,sameRigs:[...map].every(([id,r])=>r.uuid===uuids.get(id)),scoring:false,certified:false})};

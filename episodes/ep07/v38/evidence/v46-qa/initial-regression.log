@@ -1,0 +1,895 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+ok 0 程希 · 第一次过水门
+ok 1 蓝船 · 程希换面特写
+ok 2 蓝船 · 十二人连续换面
+ok 3 阿野 · 过桥与撤回
+ok 4 陈默 · 暗箱操作
+ok 5 程希 · 过桥与撤回
+ok 6 周之之 · 暗箱操作
+ok 7 周之之 · 过桥与撤回
+ok 8 阿野 · 暗箱操作
+ok 9 陈默 · 过桥与撤回
+ok 10 林序 · 暗箱操作
+ok 11 纪衡 · 过桥与撤回
+ok 12 程希 · 暗箱操作
+ok 13 纪衡 · 沾漆与翻掌
+ok 14 程希 · 放下挡片
+ok 15 林序 · 过桥与撤回
+ok 16 纪衡 · 暗箱操作
+ok 17 阿野 · 过桥与撤回
+ok 18 陈默 · 暗箱操作
+ok 19 陈默 · 过桥与撤回
+ok 20 林序 · 暗箱操作
+ok 21 六人 · 依次登白船
+ok 22 靠岸双面
+ok 23 领钥台
+ok 24 候验室
+ok 25 原舱暗箱
+ok 26 镜舱暗箱
+ok 27 传送机构
+ok 28 上下落桥
+ok 29 两桥靠岸
+ok 30 被挡的下沿
+ok 31 退回承台
+ok 32 收桥
+ok 33 保留录音
+ok 34 落帘离岸
+ok 35 白屋与海岸
+ok 36 暗箱真实观察缝 · 导演
+ok 37 上桥湿轨
+ok 38 跨缝查看
+ok 39 第一格亮
+ok 40 卸冰作业
+ok 41 暗箱真实观察缝 · 导演
+ok 42 沟底接缝
+ok 43 下窗签收
+ok 44 调度牌
+ok 45 齿轮全景
+ok 46 暗箱真实观察缝 · 导演
+ok 47 下接剖视
+ok 48 误交退钥
+ok 49 候验舱
+ok 50 锁退盖闭
+ok 51 背面石梯
+ok 52 暗箱真实观察缝 · 导演
+ok 53 扶手近景
+ok 54 撤出下桥
+ok 55 四角压图
+ok 56 旗落
+ok 57 暗箱真实观察缝 · 导演
+ok 58 旗起见梁
+ok 59 第四格亮
+ok 60 重听第一响
+ok 61 下桥支架
+ok 62 暗箱真实观察缝 · 导演
+ok 63 第五格亮
+ok 64 封窗复听
+ok 65 三岛封窗
+ok 66 调度先翻
+ok 67 先翻后伸
+ok 68 两桥伸出
+ok 69 齿轮全景
+ok 70 暗箱真实观察缝 · 导演
+ok 71 上接剖视
+ok 72 传送剖面
+ok 73 六格未赢
+ok 74 白船靠拢
+ok 75 跳板落稳
+ok 76 阿野接应
+ok 77 六人登齐
+ok 78 离港与尾声
+ok 79 开局连续物理调度 · 十二人
+ok 80 蓝船 · 3秒机关剖视教学
+ok 81 二岛 · 周之之的原钥交给程希
+ok 82 程希 · 真实目镜扫视与拨挡
+PASS 83 187
+PASS 6 originals required, no fake score before gates
+PASS mirrors cannot appear before native plane witness
+PASS blue boarding needs same 12 and actual shore→blue paths
+PASS sample cannot be jumped to complete or use formal key
+PASS second gate is physically on blue not another shore cut
+PASS second gate cannot use duplicated or swapped rig UUIDs
+PASS first & second water, sample and 10s preflight do not advance main clock
+PASS preparation enforces fixed feet and final silence
+PASS preparation blocks replaced original key UUID
+PASS virtual relay does not certify physical observation; private voice contact separate
+PASS recording needs controls/contact and one serial per physical sample
+PASS wrong actor, wrong key, no select, contact lost cannot consume attempt
+PASS adapter refused means no score and no attempt
+PASS elapsed time alone does not settle observed transit
+PASS physical carrier and receipt are both mandatory; one successful transaction only
+PASS receipt jump without prior real carrier is rejected and returned
+PASS wrong physical recipient locks 90s, deletes only latest own recording
+PASS mirror cannot steal original UUID or score
+PASS hard 30s boundary rejects physical receipt that arrives exactly at departure
+PASS receipt strictly before 30 seconds can succeed
+PASS stale wall frame spends game clock but cannot move key
+PASS contact loss during transfer returns without consuming attempt
+PASS public phone only sailing and actual handset, not visual opening
+PASS known authored replay still separate; physical pending cannot auto resolve in engine
+PASS formal terminal cannot board without six physical keys, nor mirror
+PASS forward skip of carrier sample cannot certify whole rail
+PASS 09:21 wrong fourth window, 21:00 retained same-person playback, sealed S2
+PASS synthetic contract integration: six individually witnessed keys, then same originals physically aboard
+PASS synthetic six-key fixture still rejects boarding at exactly 30:00
+PASS native actor moved but stale hand flags cannot certify ongoing transfer
+PASS changing physical selector mid-carrier invalidates same transfer
+PASS same UUID cannot jump into a different face or hundreds of metres without witness
+PASS same support flags and destination certificate cannot jump onto white
+PASS same original receiver on a different physical face accepts by identity, not scripted route
+PASS mirror occupying scripted correct route still wrong; same key returned and 90s locked
+PASS mirror route validity also follows actual named identity, never true key score
+PASS forged pose pair with 10m displacement in one frame is denied even with motion flags
+PASS blue to actual gangway then white shares one journey and stable bridge UUID
+PASS selector contact is not required during dual-hand key push after actual detent selection
+PASS wrong endpoint cannot transfer ownership to mirror or lock on imaginary touch
+PASS recording after physical stop retains scoped sample; mismatch cannot commit
+ALL 41 independent synthetic adapter/state contract tests (not real geometry/GPU) passed
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"frames":91,"phases":["connected-rail","wrong-route-outbound","actual-key-return","wrong-return-lock-demo"],"demoUUID":"24801ee4-419f-47dd-a291-2de80f9ff4bd","railContactMaxM":4.263256414560601e-14,"maxCarriageStepM":0.06071944046962874,"gameUntouched":true,"allSixNativeKeysUnchanged":true,"reverseScrub":true,"actualWrongReturn":true,"scope":"actual model and three-second technical teaching preview; not validated player slit, not formal scoring"}
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+FLOW_TIMES [
+   7.979527935091985,  7.734773010999102,
+   7.527105057367116,  7.285675381573863,
+    7.06990060557997,  6.804453145040568,
+  10.176057531011732,  9.922888691480608,
+   9.689176513921442,  9.458428898665211,
+   9.233409518313023,   8.98786078767414,
+  12.583187410679905, 12.092087249682185,
+  11.861851412209987, 11.633925330416313,
+   11.40868194664801,  11.15053930600416
+]
+{
+  "pass": true,
+  "frames": 901,
+  "maxCart": 0.018311111111160364,
+  "maxFrag": 0.10795619456522916,
+  "maxAngle": 0.022051282051346956,
+  "maxWheel": 1.249000902703301e-16,
+  "firstRelease": 4.666666666666667,
+  "eventCount": 18,
+  "lastFlow": 12.583187410679905,
+  "history": [
+    {
+      "ready": false,
+      "preparedAt": null,
+      "legalSpan": false,
+      "localT": 0,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": false,
+      "preparedAt": null,
+      "legalSpan": false,
+      "localT": 1,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": false,
+      "preparedAt": null,
+      "legalSpan": false,
+      "localT": 2,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": false,
+      "preparedAt": null,
+      "legalSpan": false,
+      "localT": 3,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": false,
+      "preparedAt": null,
+      "legalSpan": true,
+      "localT": 3.7666666666666515,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 3.8000000000000114,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 3.8333333333333144,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 3.96666666666664,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 4,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 4.03333333333336,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.099593086419755
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 4.633333333333326,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.95310419753087
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 0,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 4.666666666666686,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.937234567901225
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 1,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 4.699999999999989,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.920551111111116
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 2,
+      "impacted": 0,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 5,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.756666666666668
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 8,
+      "impacted": 3,
+      "crushed": 0,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 6,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.207333333333334
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 0,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 18
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 7,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.658
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 1,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 17
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 8,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.131555555555554
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 6,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 12
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 9,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 7,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 11
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 10,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 11,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 7
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 11,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 12,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 6
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 12,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 16,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 2
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 13,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 4,
+      "delivered": 0,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 14,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 0,
+      "delivered": 2,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 15,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.04
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 16,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.075213675213675
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 17,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.277692307692305
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 18,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.48897435897436
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 19,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.70025641025641
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 20,
+      "cart": [
+        -1.81,
+        -2.5865,
+        21.911538461538463
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 21,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.122820512820514
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 22,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.334102564102565
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 23,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.545384615384616
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 24,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.756666666666668
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 25,
+      "cart": [
+        -1.81,
+        -2.5865,
+        22.96794871794872
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": true,
+      "localT": 26,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": false,
+      "localT": 27,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": false,
+      "localT": 28,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": false,
+      "localT": 29,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    },
+    {
+      "ready": true,
+      "preparedAt": 3.8000000000000114,
+      "legalSpan": false,
+      "localT": 30,
+      "cart": [
+        -1.81,
+        -2.5865,
+        23.1
+      ],
+      "loaded": 0,
+      "delivered": 4,
+      "fragments": 18,
+      "sourceCount": 18,
+      "departed": 18,
+      "impacted": 18,
+      "crushed": 18,
+      "flowing": 0
+    }
+  ]
+}

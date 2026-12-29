@@ -46,8 +46,8 @@
   const velocity=t=>{if(t<=0||t>=duration)return 0;return Math.min(v,a*t,a*(duration-t));};
   return {duration,measure,velocity};
  }
- function sample(route,m,backward=false){
-  m=clamp(m,0,route.length);let x=at(route,m),a=at(route,m-.42),b=at(route,m+.42);
+ function sample(route,m,backward=false,lookAround=.42){
+  m=clamp(m,0,route.length);let x=at(route,m),a=at(route,m-lookAround),b=at(route,m+lookAround);
   let yaw=Math.atan2(b[0]-a[0],b[2]-a[2])+(backward?Math.PI:0);
   return {position:x,yaw};
  }

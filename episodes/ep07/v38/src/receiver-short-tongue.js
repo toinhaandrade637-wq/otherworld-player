@@ -42,7 +42,16 @@ window.EP07ShipReceiverShortTongue={build(T,host){
   // Real sliding closure strip bridges the 60mm seam only at full seating.
   // 7mm steel overlaps existing deck top without coincident surfaces.
   const seam=part(deck,'receiver actual sliding seam closure',0,.016,8.38,1.98,.008,.18,toe);
-  leaves.push({face,deck,walking,gate,seam});
+  // Only S1's actual lower dry-timber saddle can complete this ship-side
+  // bearing. A slim steel tongue retracts clear before the island leaf moves.
+  // It is a structural clue, not an identity indicator or walk surface.
+  let acousticCoupling=null;
+  if(sign<0){
+    const housing=part(deck,'S1 hull sound bearing guide',.31,-.22,8.185,.10,.064,.19,steel);
+    const slider=part(deck,'S1 retractable sound bearing contact shoe',.31,-.22,8.205,.060,.046,.15,steel);
+    acousticCoupling={housing,slider};housing.visible=slider.visible=false;
+  }
+  leaves.push({face,deck,walking,gate,seam,acousticCoupling});
  }
  const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)};
  const api={group,faces:leaves,
@@ -56,7 +65,10 @@ window.EP07ShipReceiverShortTongue={build(T,host){
    // retract ahead of the actual descending leaf near 4.25s.
    const t=Number(localTime),p=Number.isFinite(t)?Math.max(1-smooth((t-1.10)/1.50),smooth((t-27.40)/1.70)):1;
    const seamOpen=Number.isFinite(t)?smooth((t-4.00)/.25)*(1-smooth((t-25.70)/.25)):0;
-   for(const g of leaves){g.gate.position.y=-1.62+1.62*p;g.seam.position.z=8.23+.15*seamOpen;}
+   for(const g of leaves){g.gate.position.y=-1.62+1.62*p;g.seam.position.z=8.23+.15*seamOpen;
+    if(g.acousticCoupling){const on=active&&station===1,e=on&&Number.isFinite(t)?smooth((t-3.9)/.35)*(1-smooth((t-25.55)/.40)):0;
+      const {housing,slider}=g.acousticCoupling;housing.visible=slider.visible=on;slider.position.z=8.205+.12*e;slider.userData.extension=e;}
+   }
    return {active,gateProgress:p,shipOwned:true};
  }};
  api.update('text',0,0);return api;

@@ -1,0 +1,3176 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+[
+  {
+    "u": 7.1,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.5801769476497417,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.45395750177934246,
+      2.2990642527251675,
+      9.655203670274773
+    ]
+  },
+  {
+    "u": 7.133333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.16534902488348596,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8932258671966053,
+      2.258342846698186,
+      9.365438191282749
+    ]
+  },
+  {
+    "u": 7.166666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1634408346862045,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8998892259526201,
+      2.2698902424423806,
+      9.357104462077189
+    ]
+  },
+  {
+    "u": 7.199999999999999,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1637306448711304,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.9079799328189608,
+      2.2881145960989073,
+      9.343768021648145
+    ]
+  },
+  {
+    "u": 7.233333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1693848662032345,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.9141572211572111,
+      2.311809136622525,
+      9.326273418967219
+    ]
+  },
+  {
+    "u": 7.266666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.18211979789448046,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.916066840052622,
+      2.3387314115316253,
+      9.306699566888653
+    ]
+  },
+  {
+    "u": 7.3,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.20058164199371142,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.9132717287538696,
+      2.366096737505751,
+      9.287697915043623
+    ]
+  },
+  {
+    "u": 7.333333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.2199636520472262,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.9070508699536504,
+      2.3914263321643343,
+      9.27139465731483
+    ]
+  },
+  {
+    "u": 7.366666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.23903105969379101,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8994024853531641,
+      2.413029632713835,
+      9.258815705119503
+    ]
+  },
+  {
+    "u": 7.3999999999999995,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.2552210921014648,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8921507025976609,
+      2.4299413806490637,
+      9.250032636814353
+    ]
+  },
+  {
+    "u": 7.433333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.26651432967167316,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8865889118036705,
+      2.4415842670999406,
+      9.244631231638664
+    ]
+  },
+  {
+    "u": 7.466666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.2720894290987599,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8835485621464159,
+      2.4474157433554793,
+      9.242168350662325
+    ]
+  },
+  {
+    "u": 7.5,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.27089869679606465,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8836683152894977,
+      2.445998030428966,
+      9.242655563891446
+    ]
+  },
+  {
+    "u": 7.533333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.2612628085961331,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8868853075333334,
+      2.435735840551989,
+      9.246471845337737
+    ]
+  },
+  {
+    "u": 7.566666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.2461494665028097,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8919999905041323,
+      2.4212122455442797,
+      9.253085530115584
+    ]
+  },
+  {
+    "u": 7.6,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.22956154576228682,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.8986768380210037,
+      2.407358785589777,
+      9.261941038621728
+    ]
+  },
+  {
+    "u": 7.633333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.21259333439837425,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.9075572579635036,
+      2.39735150577428,
+      9.272792340178341
+    ]
+  },
+  {
+    "u": 7.666666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.19748685588370915,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -0.9193559714153139,
+      2.392630935812561,
+      9.285849509427294
+    ]
+  },
+  {
+    "u": 7.699999999999999,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11236130137378206,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0070548891191038,
+      2.3312451264777803,
+      9.342381825569475
+    ]
+  },
+  {
+    "u": 7.7333333333333325,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.10330151637023072,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.017220272640344,
+      2.3286872592250436,
+      9.355018845983295
+    ]
+  },
+  {
+    "u": 7.766666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.0988755194822843,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0298562196347802,
+      2.3322274587353897,
+      9.36596154385569
+    ]
+  },
+  {
+    "u": 7.8,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.09938572172134233,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0436989033443353,
+      2.3401513620865098,
+      9.375893272473661
+    ]
+  },
+  {
+    "u": 7.833333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.10397183343780564,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0571097125793472,
+      2.3506787676292595,
+      9.38495850114225
+    ]
+  },
+  {
+    "u": 7.866666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11052150406601335,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.068237977596226,
+      2.361425143165067,
+      9.39261514705538
+    ]
+  },
+  {
+    "u": 7.8999999999999995,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11595979799991787,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0750787347199662,
+      2.369015264947799,
+      9.397539883578986
+    ]
+  },
+  {
+    "u": 7.933333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11693006001006327,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0762610067739615,
+      2.3703371559156023,
+      9.398474122274365
+    ]
+  },
+  {
+    "u": 7.966666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11551595354594542,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0757019806525818,
+      2.368881497170691,
+      9.398708739843585
+    ]
+  },
+  {
+    "u": 8,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11274467806371725,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0745821699539704,
+      2.366012186637259,
+      9.399196395582408
+    ]
+  },
+  {
+    "u": 8.033333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.10889940978250559,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0729720227701023,
+      2.3619884142221075,
+      9.399936148378742
+    ]
+  },
+  {
+    "u": 8.066666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.10414589982714974,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0709508203371172,
+      2.3570898482686817,
+      9.400930699507342
+    ]
+  },
+  {
+    "u": 8.1,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.09858635660365428,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0686111558549953,
+      2.3516020803117383,
+      9.40218050518348
+    ]
+  },
+  {
+    "u": 8.133333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.0924050307762343,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0660606079661363,
+      2.345802594267962,
+      9.403680221410355
+    ]
+  },
+  {
+    "u": 8.166666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.08581470032375535,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0634209195978883,
+      2.3399500833424867,
+      9.405416937725306
+    ]
+  },
+  {
+    "u": 8.2,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.07937136672551542,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0608240347165747,
+      2.334276155004385,
+      9.407369910939849
+    ]
+  },
+  {
+    "u": 8.233333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.07319961550423601,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0584044295928265,
+      2.3289777798093603,
+      9.409511803525106
+    ]
+  },
+  {
+    "u": 8.266666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.06712949144500162,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0562899385120659,
+      2.324213744701367,
+      9.411809741703621
+    ]
+  },
+  {
+    "u": 8.299999999999999,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.06134295497419634,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0545911764563698,
+      2.3201029283905488,
+      9.414225811920915
+    ]
+  },
+  {
+    "u": 8.333333333333332,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.05601926042607441,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.053390038160444,
+      2.316722590350003,
+      9.416717122217392
+    ]
+  },
+  {
+    "u": 8.366666666666667,
+    "contact": true,
+    "minRadius": 0.05142470687989317,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.052729208963342,
+      2.314108176644147,
+      9.419233714363372
+    ]
+  },
+  {
+    "u": 8.4,
+    "contact": true,
+    "minRadius": 0.04772405482831717,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0526022965362927,
+      2.3122516136036535,
+      9.421714678098397
+    ]
+  },
+  {
+    "u": 8.433333333333334,
+    "contact": true,
+    "minRadius": 0.04476782706985907,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.0529453007487746,
+      2.3110970376719866,
+      9.424083355571554
+    ]
+  },
+  {
+    "u": 8.466666666666667,
+    "contact": true,
+    "minRadius": 0.04257050905378971,
+    "wet": {
+      "ok": false,
+      "reason": "awaiting_actual_contact"
+    },
+    "elbow": [
+      -1.053631218446867,
+      2.3105360766415193,
+      9.426241158731216
+    ]
+  },
+  {
+    "u": 8.5,
+    "contact": true,
+    "minRadius": 0.04109118668213284,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "rail_bead",
+      "formal": false
+    },
+    "elbow": [
+      -1.0544711549176213,
+      2.3104057540624257,
+      9.428063208792821
+    ]
+  },
+  {
+    "u": 8.533333333333333,
+    "contact": true,
+    "minRadius": 0.04022595114943868,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "rail_bead",
+      "formal": false
+    },
+    "elbow": [
+      -1.0552303502694542,
+      2.3104993966713314,
+      9.429401199917208
+    ]
+  },
+  {
+    "u": 8.566666666666666,
+    "contact": true,
+    "minRadius": 0.03984822146806574,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "rail_bead",
+      "formal": false
+    },
+    "elbow": [
+      -1.0556693196282083,
+      2.3106053785890897,
+      9.430098894045273
+    ]
+  },
+  {
+    "u": 8.6,
+    "contact": true,
+    "minRadius": 0.039809183587753365,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "rail_bead",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557124205471382,
+      2.310609389214335,
+      9.430173449337019
+    ]
+  },
+  {
+    "u": 8.633333333333333,
+    "contact": true,
+    "minRadius": 0.039809183587753365,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "rail_bead",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557124205471382,
+      2.310609389214335,
+      9.430173449337019
+    ]
+  },
+  {
+    "u": 8.666666666666666,
+    "contact": true,
+    "minRadius": 0.039794356908054836,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557134798804384,
+      2.3105905017734525,
+      9.430195159489642
+    ]
+  },
+  {
+    "u": 8.7,
+    "contact": true,
+    "minRadius": 0.039794356908054836,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557134798804384,
+      2.3105905017734525,
+      9.430195159489642
+    ]
+  },
+  {
+    "u": 8.733333333333333,
+    "contact": true,
+    "minRadius": 0.039794356908054836,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557134798804384,
+      2.3105905017734525,
+      9.430195159489642
+    ]
+  },
+  {
+    "u": 8.766666666666666,
+    "contact": true,
+    "minRadius": 0.03976978822872084,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557152419922033,
+      2.310559231979442,
+      9.430231106675194
+    ]
+  },
+  {
+    "u": 8.799999999999999,
+    "contact": true,
+    "minRadius": 0.03976103040593335,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557158728144316,
+      2.3105480821137556,
+      9.430243925638365
+    ]
+  },
+  {
+    "u": 8.833333333333332,
+    "contact": true,
+    "minRadius": 0.03976103040593335,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557158728144316,
+      2.3105480821137556,
+      9.430243925638365
+    ]
+  },
+  {
+    "u": 8.866666666666667,
+    "contact": true,
+    "minRadius": 0.03974273721131963,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557171952325461,
+      2.3105247835391185,
+      9.430270714159064
+    ]
+  },
+  {
+    "u": 8.9,
+    "contact": true,
+    "minRadius": 0.03974273721131963,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557171952325461,
+      2.3105247835391185,
+      9.430270714159064
+    ]
+  },
+  {
+    "u": 8.933333333333334,
+    "contact": true,
+    "minRadius": 0.03974273721131963,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557171952325461,
+      2.3105247835391185,
+      9.430270714159064
+    ]
+  },
+  {
+    "u": 8.966666666666667,
+    "contact": true,
+    "minRadius": 0.039713550542113465,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557193186316454,
+      2.310487584234963,
+      9.430313492042956
+    ]
+  },
+  {
+    "u": 9,
+    "contact": true,
+    "minRadius": 0.039703442273761214,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557200602646333,
+      2.3104746523634736,
+      9.430328365133846
+    ]
+  },
+  {
+    "u": 9.033333333333333,
+    "contact": true,
+    "minRadius": 0.039703442273761214,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557200602646333,
+      2.3104746523634736,
+      9.430328365133846
+    ]
+  },
+  {
+    "u": 9.066666666666666,
+    "contact": true,
+    "minRadius": 0.039682601029391584,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557215888202904,
+      2.310448096742063,
+      9.430358910202756
+    ]
+  },
+  {
+    "u": 9.1,
+    "contact": true,
+    "minRadius": 0.039682601029391584,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557215888202904,
+      2.310448096742063,
+      9.430358910202756
+    ]
+  },
+  {
+    "u": 9.133333333333333,
+    "contact": true,
+    "minRadius": 0.039682601029391584,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557215888202904,
+      2.310448096742063,
+      9.430358910202756
+    ]
+  },
+  {
+    "u": 9.166666666666666,
+    "contact": true,
+    "minRadius": 0.03965014456148172,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557239801612184,
+      2.3104068130049025,
+      9.43040640463579
+    ]
+  },
+  {
+    "u": 9.2,
+    "contact": true,
+    "minRadius": 0.03963910614523228,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557247994531451,
+      2.310392741230989,
+      9.430422595827679
+    ]
+  },
+  {
+    "u": 9.233333333333333,
+    "contact": true,
+    "minRadius": 0.03963910614523228,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557247994531451,
+      2.310392741230989,
+      9.430422595827679
+    ]
+  },
+  {
+    "u": 9.266666666666666,
+    "contact": true,
+    "minRadius": 0.03961674540453525,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557264649281706,
+      2.3103642482111617,
+      9.430455384269976
+    ]
+  },
+  {
+    "u": 9.3,
+    "contact": true,
+    "minRadius": 0.03961674540453525,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557264649281706,
+      2.3103642482111617,
+      9.430455384269976
+    ]
+  },
+  {
+    "u": 9.333333333333332,
+    "contact": true,
+    "minRadius": 0.03961674540453525,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557264649281706,
+      2.3103642482111617,
+      9.430455384269976
+    ]
+  },
+  {
+    "u": 9.366666666666667,
+    "contact": true,
+    "minRadius": 0.03958272876977421,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557290135378992,
+      2.31032093443166,
+      9.430505238160777
+    ]
+  },
+  {
+    "u": 9.399999999999999,
+    "contact": true,
+    "minRadius": 0.03957131956034163,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557298719076016,
+      2.310306423780248,
+      9.43052194271263
+    ]
+  },
+  {
+    "u": 9.433333333333334,
+    "contact": true,
+    "minRadius": 0.03957131956034163,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557298719076016,
+      2.310306423780248,
+      9.43052194271263
+    ]
+  },
+  {
+    "u": 9.466666666666667,
+    "contact": true,
+    "minRadius": 0.03954856414279608,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557315948378232,
+      2.3102774140025577,
+      9.430555342998389
+    ]
+  },
+  {
+    "u": 9.5,
+    "contact": true,
+    "minRadius": 0.03954856414279608,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557315948378232,
+      2.3102774140025577,
+      9.430555342998389
+    ]
+  },
+  {
+    "u": 9.533333333333333,
+    "contact": true,
+    "minRadius": 0.03954856414279608,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557315948378232,
+      2.3102774140025577,
+      9.430555342998389
+    ]
+  },
+  {
+    "u": 9.566666666666666,
+    "contact": true,
+    "minRadius": 0.03951464153245342,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557341764512103,
+      2.310234232731995,
+      9.430605070838908
+    ]
+  },
+  {
+    "u": 9.6,
+    "contact": true,
+    "minRadius": 0.0395034319781212,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0557350313271456,
+      2.3102200084639017,
+      9.430621454625111
+    ]
+  },
+  {
+    "u": 9.633333333333333,
+    "contact": true,
+    "minRadius": 0.03994344416278992,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0552143933052776,
+      2.3100759167324796,
+      9.429813355158672
+    ]
+  },
+  {
+    "u": 9.666666666666666,
+    "contact": true,
+    "minRadius": 0.042578233924322466,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0535438005572644,
+      2.310186816716847,
+      9.42640760365191
+    ]
+  },
+  {
+    "u": 9.7,
+    "contact": true,
+    "minRadius": 0.04843088422257212,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0526688087663842,
+      2.3123417548397156,
+      9.421553878381701
+    ]
+  },
+  {
+    "u": 9.733333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.058005768705894675,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.053960871053107,
+      2.3177694445513994,
+      9.416228492072662
+    ]
+  },
+  {
+    "u": 9.766666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.070554905203264,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.057663974566367,
+      2.326770379783114,
+      9.41103512104064
+    ]
+  },
+  {
+    "u": 9.8,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.08456111216208942,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.063130209777995,
+      2.3388238669779438,
+      9.406391960600729
+    ]
+  },
+  {
+    "u": 9.833333333333332,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.09960719921228119,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0692244372925188,
+      2.352624064646993,
+      9.402619268965339
+    ]
+  },
+  {
+    "u": 9.866666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.11279606505023017,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0747495773576077,
+      2.3661388631593727,
+      9.399914059762352
+    ]
+  },
+  {
+    "u": 9.899999999999999,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.12321295405697513,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0787489457508173,
+      2.3768212721211572,
+      9.398299160714714
+    ]
+  },
+  {
+    "u": 9.933333333333334,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1281843825932488,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0805663014913875,
+      2.3819991647071572,
+      9.397666997622878
+    ]
+  },
+  {
+    "u": 9.966666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.12226049021975316,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.075639893101453,
+      2.3746098007561507,
+      9.394876194053495
+    ]
+  },
+  {
+    "u": 10,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.10533166069964832,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0584048334086162,
+      2.3518291739839814,
+      9.387129868547731
+    ]
+  },
+  {
+    "u": 10.033333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.09115223531467014,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.034405646435033,
+      2.326409279543208,
+      9.379737753107634
+    ]
+  },
+  {
+    "u": 10.066666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.08689368324240396,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -1.0094278706211526,
+      2.305835214738703,
+      9.374651340916557
+    ]
+  },
+  {
+    "u": 10.1,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.15163843324934304,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9372071876061341,
+      2.3481784384268307,
+      9.306625808004753
+    ]
+  },
+  {
+    "u": 10.133333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.15647983693739828,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9272053551361807,
+      2.3321586962035705,
+      9.305256936516002
+    ]
+  },
+  {
+    "u": 10.166666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.15720524706637531,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9297721694038898,
+      2.322628071728431,
+      9.316013636507137
+    ]
+  },
+  {
+    "u": 10.2,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1507432186887109,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9413152795741837,
+      2.318089847699418,
+      9.335840261006638
+    ]
+  },
+  {
+    "u": 10.233333333333333,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1468582013239062,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9498504772219007,
+      2.316996847149819,
+      9.350720671755312
+    ]
+  },
+  {
+    "u": 10.266666666666666,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.14657876771558798,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9490109605282271,
+      2.3155280607913333,
+      9.351971009977774
+    ]
+  },
+  {
+    "u": 10.3,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.14427591745125729,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "retained_on_sleeve",
+      "formal": false
+    },
+    "elbow": [
+      -0.9468949168215204,
+      2.308974213829243,
+      9.356626095487002
+    ]
+  },
+  {
+    "u": 10.333333333333332,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1416807687225281,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.9434717181297856,
+      2.2991038860635022,
+      9.363701396450267
+    ]
+  },
+  {
+    "u": 10.366666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.13900116075014726,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.9385759540121796,
+      2.2879059508674606,
+      9.371521629254119
+    ]
+  },
+  {
+    "u": 10.399999999999999,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.13815310202536096,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.9325864309631982,
+      2.277233774523247,
+      9.378630075500382
+    ]
+  },
+  {
+    "u": 10.433333333333334,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.13949955949800524,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.9264581023330436,
+      2.2685917660612107,
+      9.384013182283525
+    ]
+  },
+  {
+    "u": 10.466666666666667,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.14176246648840812,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.9214807248513921,
+      2.2630434630529437,
+      9.387138131388213
+    ]
+  },
+  {
+    "u": 10.5,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.1433612724928726,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.9189615377326845,
+      2.261375858382347,
+      9.387714477162433
+    ]
+  },
+  {
+    "u": 10.55,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.579702824294717,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "released",
+      "formal": false
+    },
+    "elbow": [
+      -0.4521759368525977,
+      2.2977835179445805,
+      9.652933450186026
+    ]
+  },
+  {
+    "u": 11,
+    "contact": false,
+    "reason": "no_real_sleeve_water_contact",
+    "minRadius": 0.5897625763931001,
+    "wet": {
+      "ok": true,
+      "contactAt": 8.65,
+      "releaseAt": 10.32,
+      "contactDepth": 0.006782263608835244,
+      "contactElbowDistance": 0.055171334453460744,
+      "minSteelRadius": 0.03979819254169636,
+      "triangleCount": 2188,
+      "waterToFilmDistance": 0.006354366929160407,
+      "contactPoint": [
+        -1.0804657302730618,
+        2.2677640964471273,
+        9.405762723714872
+      ],
+      "releasePoint": [
+        -0.9780633239282679,
+        2.331021832126929,
+        9.397142942019059
+      ],
+      "releaseVelocity": [
+        0.08902302332273848,
+        -0.30849314849827003,
+        0.22641452393031614
+      ],
+      "releaseClearance": 0.07159711987632442,
+      "sourceRadius": 0.0075,
+      "dropRadius": 0.0045,
+      "phase": "drop_ended",
+      "formal": false
+    },
+    "elbow": [
+      -0.45545583868388917,
+      2.313314426040096,
+      9.4800843063598
+    ]
+  }
+]
+PASS 105 all real triangle radius checks

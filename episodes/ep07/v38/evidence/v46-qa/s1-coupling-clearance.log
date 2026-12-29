@@ -1,0 +1,2 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"all":{"frames":1202,"ray":1440,"maxRayErr":1.3411045607369942e-9,"comparisons":67093,"triangles":5665168},"hitCount":0,"hitFirst":[],"hitByPart":{}}

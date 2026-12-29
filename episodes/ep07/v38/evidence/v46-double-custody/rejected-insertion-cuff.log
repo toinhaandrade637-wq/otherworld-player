@@ -1,0 +1,16 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+DIAGNOSTIC_ONLY_NO_GAME_ISSUANCE
+DUAL_TARGETS {"s0":[-0.272,1.0399999999999996,0.3669999999999618],"q0":[9.813077866773624e-18,0.7071067811865475,-0.7071067811865476,-9.8130778667736e-18],"s1":[0.09034217034703179,0.9570918962442376,0.12280396215277278],"q1":[0.156782817723753,0.01081980768928234,-0.007183407326766007,0.9875477094740007],"left0":[-0.01200000000000015,1.073114071483516,0.43327070482735053],"leftQ0":[1.552304590287423e-16,0.7933533402912353,0.6087614290087205,-8.585476821302094e-17],"env":160,"body":59,"limbs":8}
+DUAL_FAIL {"f":276,"ring":[0.09188532143264999,1.0405432568009632,0.14997100567067007],"q":[0.156782817723753,0.01081980768928234,-0.007183407326766007,0.9875477094740007],"left":[0.24,0.87,0.15],"err":1.3877787807814457e-17,"angle":0,"contact":true,"old":true,"hits":[{"name":"actual stitched keeper edge","parent":"EP07 actual personal key keeper right","uuid":"a0f541d2-b70e-4a72-a764-b6945fbe6fd6","n":7,"point":[-0.1165253852065831,1.0013694222760225,0.0995854162457083],"obstacle":"aye/R cuff","kind":"limb-vs-personal-fixture"}]}
+./v46-dual-path-long.cjs:59
+   if(hits.length||err>.003||angle>.012||!v.ok||!old.ok){console.log('DUAL_FAIL',JSON.stringify({f,ring:ring.toArray(),q:q.toArray(),left:left.toArray(),err,angle,contact:v.ok,old:old.ok,hits:hits.slice(0,8)}));throw Error('actual dual-key stow path blocked');}f++;
+                                                                                                                                                                                                                   ^
+
+Error: actual dual-key stow path blocked
+    at poseHeld (./v46-dual-path-long.cjs:59:218)
+    at path (./v46-dual-path-long.cjs:67:112)
+    at Timeout._onTimeout (./v46-dual-path-long.cjs:74:2)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+
+Node.js v24.24.0

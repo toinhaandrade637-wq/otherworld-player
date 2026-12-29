@@ -13,7 +13,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
  function sourceCoupon(){return G.EP07NativeGraspV41?.cylinder(T,room.parts.handles[1].getObjectByName('physical_grip_knob_1'),sourceSign===1?{}:{sx:1,angle:0,rad:-.026,along:.068,curl:1.35});}
  function sourcePlate(){return G.EP07NativeGraspV41?.plate(T,key,{theta:sourceSign===1?Math.PI/2:-Math.PI/2});}
  const shuttle=existingShuttle||G.EP07V61PhysicalShuttle.create(T,{ship,transfer});
- let sourceKnob=null,sourceGripTest=null,receiverHardware=null,receiverGripTest=null,lead=0,prepared=false,ticket=null,key=null,proof=null,contact=null,holder=null,route=null,receiver=null,phase='idle',elapsed=0,from=null,seat=null,sourcePose=null,senderYaw=0,senderFoot=null,receiverFoot=null,receiverYaw=0,leftIdle=null,next=null,blocked=null,nativeOwner=null,receiverRest=null,receiverRestQ=null,receiverRestCurl=1.25,wrongApproach=null,receiveTarget=null,receiverKeyQ=null,returnAt=null,returnReceiverStart=null,returnReceiverOpen=null,returned=false,lockUntil=0,nativeMode=false,nativeLedger=null,permitRelease=false,nativeFrame=null;
+ let sourceKnob=null,sourceGripTest=null,receiverHardware=null,receiverGripTest=null,lead=0,prepared=false,ticket=null,key=null,proof=null,contact=null,holder=null,route=null,receiver=null,phase='idle',elapsed=0,from=null,seat=null,sourcePose=null,senderYaw=0,senderFoot=null,receiverFoot=null,receiverYaw=0,leftIdle=null,next=null,blocked=null,nativeOwner=null,receiverRest=null,receiverRestQ=null,receiverRestCurl=1.25,wrongApproach=null,receiveTarget=null,receiverKeyQ=null,returnAt=null,returnReceiverStart=null,returnReceiverOpen=null,returned=false,lockUntil=0,nativeMode=false,nativeLedger=null,permitRelease=false,nativeFrame=null,nativeReceiverGrip=null;
  const baseStages={align:.12,held:.43,drop:.65,seat:.80,clampEnd:.91,travelEnd:5.22,extendEnd:5.40,orientEnd:5.65,preReach:5.75,reachEnd:5.93,releaseEnd:6.06,receive:6.28},stages={...baseStages};let nativeTravel=4.31;
  const smooth=u=>{u=T.MathUtils.clamp(u,0,1);return u*u*(3-2*u)};
  const local=o=>root.worldToLocal(o.getWorldPosition(V())),world=p=>root.localToWorld(p.clone()),invQ=()=>root.getWorldQuaternion(new T.Quaternion()).invert();
@@ -30,7 +30,13 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
  function setSourceHand(g,hold=true){const n=cast.native(sender),q=key.getWorldQuaternion(new T.Quaternion()),right=hold?g.clone().add(plateOffset(q)):g.clone(),H=sourceCoupon(),left=H?.point||leftIdle.clone(),opt={position:senderFoot.clone(),yaw:senderYaw,layer:sourceFace,kind:'hold',hand:sourceHand,handTargetsWorld:{[sourceHand]:right,[holderHand]:left},time:191,force:true,visible:true};
   if(G.EP07NativeGraspV41&&H){const P=hold?sourcePlate():null;EP07NativeGraspV41.solve(T,cast,sender,opt,P?{[sourceHand]:P,[holderHand]:H}:{[holderHand]:H});if(!hold){n[sourceHand==='L'?'foldL':'foldR'].rotation.x=.55;sender.updateWorldMatrix(true,true);}}
   else if(!nativeMode&&hold)plateHand(sender,opt,q);else if(!nativeMode){cast.update(sender,opt);n.foldR.rotation.x=.55;sender.updateWorldMatrix(true,true);}}
- function receiverGripPose(){return receiverHardware?G.EP07NativeGraspV41?.cylinder(T,receiverHardware.knob,{angle:0}):null;}
+ function receiverGripPose(){
+  if(!receiverHardware)return null;const knob=receiverHardware.knob;
+  // Native mode must keep the real, already contacted grip. Recomputing
+  // angle zero at each sample silently rotates a hand through the knob/cuff.
+  if(nativeMode&&nativeReceiverGrip)return {point:knob.localToWorld(nativeReceiverGrip.point.clone()),worldQ:knob.getWorldQuaternion(new T.Quaternion()).multiply(nativeReceiverGrip.q),curl:nativeReceiverGrip.curl};
+  return G.EP07NativeGraspV41?.cylinder(T,knob,{angle:0});
+ }
  // Maintain one actual dual-hand holding pose. Supplying handTargetWorld in
  // addition to the two precise anchors previously triggered characters.update's
  // 0.50 m auto reach threshold, snapping torso/cuffs between unrelated IK poses.
@@ -52,7 +58,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
  }
  const nativePermit=Symbol('native source hand');
  function begin({state,track,director=false,routeChoice=null,allowWrongDiagnostic=false,custodyTicket=null,native=null,permit=null}={}){
-  if(phase!=='idle')return false;Object.assign(stages,baseStages);nativeTravel=4.31;nativeMode=permit===nativePermit;if(!sourceSetup(state,nativeMode?native:null))return false;nativeLedger=nativeMode?native.ledger:null;permitRelease=false;nativeFrame=null;if(phase!=='idle'||(!nativeMode&&director!==true)||!sender||(!nativeMode&&(state.station!==2||state.visit!==1))||!state.docked||(!nativeMode&&(track?.station!==2||track?.shot!=='send')))return false;
+  if(phase!=='idle')return false;Object.assign(stages,baseStages);nativeTravel=4.31;nativeMode=permit===nativePermit;if(!sourceSetup(state,nativeMode?native:null))return false;nativeLedger=nativeMode?native.ledger:null;permitRelease=false;nativeFrame=null;nativeReceiverGrip=null;if(phase!=='idle'||(!nativeMode&&director!==true)||!sender||(!nativeMode&&(state.station!==2||state.visit!==1))||!state.docked||(!nativeMode&&(track?.station!==2||track?.shot!=='send')))return false;
   const held=state.keys?.find(k=>k.id==='K'+keyIndex),sel=state.selections?.original;
   route=routeChoice||sel?.route;if(held?.holder!==sender.name.slice(5)||held?.status!=='held'||sel?.actor!==sender.name.slice(5)||(!allowWrongDiagnostic&&route!==sel?.route)||!['up','down'].includes(route))return false;
   const observed=nativeMode?null:action.status();if(!nativeMode&&!custodyTicket&&(!observed.active||observed.phase!=='approach-keyslot'||!observed.keyUUID))return false;
@@ -74,6 +80,9 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   receiverHardware=G.EP07RecipientGripsV41?.install(T,{ship,transfer})?.get(route==='down'?'lower':'upper',sourceCircuit);
   if(!sourceKnob||!receiverHardware){blocked='actual two independent grip meshes are absent';reset();return false;}
   sourceGripTest=G.EP07KeyContactV40.create(T,sourceKnob);receiverGripTest=G.EP07KeyContactV40.create(T,receiverHardware.knob);
+  if(nativeMode){const n=cast.native(receiver),knob=receiverHardware.knob;if(!n||!receiverGripTest.hand(n,'L').ok||cast.contactError(receiver,receiverHardware.anchor.getWorldPosition(V()),'L')>.035){blocked='native recipient grip absent';reset();return false;}
+   nativeReceiverGrip={point:knob.worldToLocal(cast.handWorld(receiver,'L').clone()),q:knob.getWorldQuaternion(new T.Quaternion()).invert().multiply(n.handL.parent.getWorldQuaternion(new T.Quaternion())),curl:n.foldL.rotation.x};
+  }
 
   if(!nativeMode)setSourceHand(grip());const witness=contact.hand(cast.native(sender),sourceHand);
   if(!witness.ok||cast.contactError(sender,grip(),sourceHand)>.012){blocked='real sender palm/finger contact absent';reset();return false;}
@@ -83,6 +92,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   from={p:sourcePose.p.clone(),q:sourcePose.q.clone()};const slot=local(room.anchors.keySlot),under=local(room.anchors.keyUnder);
   next={slot,under,align:V(slot.x,from.p.y,slot.z),held:V(slot.x,slot.y+sourceSign*.027,slot.z),drop:V(slot.x,seat.p.y+(nativeMode&&sourceSign<0?.005:sourceSign*.025),slot.z)};
   proof={keyUUID:key.uuid,sourceContact:witness,sourceMarker:cast.contactError(sender,grip(),sourceHand),realSlotUUID:room.anchors.keySlot.uuid,seatUUID:shuttle.swivel.uuid,recipientId:receiver.name,sourceObject:sender.name,events:[]};
+  if(nativeReceiverGrip)proof.nativeReceiverGrip={knobUUID:receiverHardware.knob.uuid,point:nativeReceiverGrip.point.toArray(),relativeQ:nativeReceiverGrip.q.toArray(),curl:nativeReceiverGrip.curl};
   if(wrongApproach)proof.wrongApproach={start:root.worldToLocal(wrongApproach.start.clone()).toArray(),finish:root.worldToLocal(wrongApproach.finish.clone()).toArray(),distance:wrongApproach.distance};
   phase=lead?'prepare-wrong-window':'align';nativeOwner=sender.name;holder=sender;elapsed=0;blocked=null;if(!lead){if(!nativeMode)setReceiverGrip();prepared=bothGrips();if(!prepared){reset();return false;}}
   return true;

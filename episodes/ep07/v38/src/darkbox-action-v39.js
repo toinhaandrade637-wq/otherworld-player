@@ -13,15 +13,16 @@
   key.traverse(o=>{if(o.isMesh&&!o.name.startsWith('Key.')){saved.visibleChildren.set(o,o.visible);o.visible=false;}});root.add(key);}
  key.scale.copy(saved.scale);key.rotation.set(0,room.group.rotation.y,0);const ring=key.getObjectByName('key.grip');key.position.copy(root.worldToLocal(grip.clone())).sub(ring.position.clone().multiply(key.scale).applyQuaternion(key.quaternion));key.visible=true;key.updateWorldMatrix(true,true);return ring.getWorldPosition(V()).distanceTo(grip)<.001;}
  function sample({state:s,track,enabled,physicalFace}={}){const t=Number(s?.elapsed)-189,choice=s?.selections?.original,held=s?.keys?.find(k=>k.id==='K2');
-  // Current authorial replay records S2 choice at 188. This insert re-enacts
-  // only that existing choice, after the event; don't show a guess before it.
-  if(!enabled||!actor||!key||track?.shot!=='send'||track.station!==2||track.visit!==1||s.station!==2||s.visit!==1||!s.docked||t<0||t>=5||physicalFace!=='upper'||choice?.route!=='up'||choice?.actor!=='zhou'||choice?.station!==2||choice?.visit!==1||held?.holder!=='zhou'||held?.status!=='held')return restore();
+  // V46 director preparation precedes the selection. At 191.65 the
+  // physically animated detent reaches its end. This still is a scripted
+  // insert, not formal player input or a way of proving identity.
+  if(!enabled||!actor||!key||track?.shot!=='send'||track.station!==2||track.visit!==1||s.station!==2||s.visit!==1||!s.docked||t<0||t>=5||physicalFace!=='upper'||(choice&&(choice.route!=='up'||choice.actor!=='zhou'||choice.station!==2||choice.visit!==1))||(t>=2.651&&!choice)||held?.holder!=='zhou'||held?.status!=='held')return restore();
   const W=p=>room.group.localToWorld(V(...p));const p0=room.group.worldToLocal(actor.getWorldPosition(V())),f0=V(0,0,.67),dFoot=V(-.12,0,-.07),f01=f0.clone().addScaledVector(dFoot,T.MathUtils.clamp(p0.clone().sub(f0).dot(dFoot)/dFoot.lengthSq(),0,1));if(p0.distanceTo(f01)>.035)return restore();
-  const turn=ease((t-1.30)/1.12),a=-.29*turn;lever.rotation.x=a;room.group.updateWorldMatrix(true,true);
+  const turn=ease((t-1.65)/1.0),a=-.29*turn;lever.rotation.x=a;room.group.updateWorldMatrix(true,true);
   const K=room.group.worldToLocal(knob.getWorldPosition(V())),contact=K.clone().add(V(0,0,offset(a))),retreat=V(-.045,1.18,.31),front=room.parts.handles[1].getObjectByName('physical_grip_knob_1'),leftCoupon=G.EP07NativeGraspV41?.cylinder(T,front),leftSlot=leftCoupon?room.group.worldToLocal(leftCoupon.point.clone()):V(.06,1.066,.25),rightHold=V(.27,1.20,.31),rightSlot=room.group.worldToLocal(slot.getWorldPosition(V())).add(V(0,.117,0));
-  leftStart??=room.group.worldToLocal(cast.handWorld(actor,'L'));let left=t<1.10?mix(leftStart,contact,t/1.10):contact,release=0,phase=t<1.30?'reach':'turn';
-  if(t>=2.42&&t<2.76){left=contact;phase='grasp-hold';}
-  else if(t>=2.76&&t<3.36){left=mix(contact,retreat,(t-2.76)/.60);phase='release';release=ease((t-2.76)/.60);}
+  leftStart??=room.group.worldToLocal(cast.handWorld(actor,'L'));let left=t<1.10?mix(leftStart,contact,t/1.10):contact,release=0,phase=t<1.65?'reach':'turn';
+  if(t>=2.65&&t<2.82){left=contact;phase='grasp-hold';}
+  else if(t>=2.82&&t<3.36){left=mix(contact,retreat,(t-2.82)/.54);phase='release';release=ease((t-2.82)/.54);}
   else if(t>=3.36){left=mix(retreat,leftSlot,(t-3.36)/.88);phase='approach-keyslot';release=1;}
   const right=mix(rightHold,rightSlot,(t-3.26)/1.20),step=ease((t-3.36)/.72),foot=W([-.12*step,0,.67-.07*step]),oldFoot=W([0,0,.67]),aim=W([0,0,0]),yaw=Math.atan2(aim.x-oldFoot.x,aim.z-oldFoot.z),A=ease(t/1.10);
   const walking=t>3.36&&t<4.08,opt={position:foot,yaw,layer:'upper',motionPosition:root.worldToLocal(foot.clone()),motionFrame:'ship',kind:walking?'walk':'hold',hand:'L',handTargetsWorld:{L:W(left.toArray()),R:W(right.toArray())},time:walking?191+step*.14/1.1:191,amount:walking?Math.min(1,Math.sin(Math.PI*step)*2):A,force:true,visible:true};cast.update(actor,opt);

@@ -1,0 +1,105 @@
+{
+  "scope": "CC0 photographic materials only, no Quixel/Megascans assets copied or redistributed. No runtime dependency on source websites.",
+  "sourceResolution": 1024,
+  "outputResolution": 512,
+  "assets": [
+    {
+      "asset": "coast_land_rocks_01",
+      "label": "aerial_shore",
+      "source": "https://polyhaven.com/a/coast_land_rocks_01",
+      "author": "Rico Cilliers; Rob Tuytel",
+      "license": "CC0 1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "physicalTileMetres": 20,
+      "inputs": {
+        "diff": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_land_rocks_01/coast_land_rocks_01_diff_1k.jpg",
+          "sha256": "21ba7fb3fd61e54d4256013673cff00fc837a242c52bbbe178d55c628536a07f",
+          "bytes": 917320
+        },
+        "disp": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_land_rocks_01/coast_land_rocks_01_disp_1k.jpg",
+          "sha256": "36c53adea3f1006ccda621e23d07a1efea1bb2c5408e876b6a988c35c86d154a",
+          "bytes": 339102
+        },
+        "rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_land_rocks_01/coast_land_rocks_01_rough_1k.jpg",
+          "sha256": "25fbf1f2d469b1446bef6f93b08b82356436b5583af641f1f127a51ff52506b8",
+          "bytes": 613103
+        },
+        "ao": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_land_rocks_01/coast_land_rocks_01_ao_1k.jpg",
+          "sha256": "a24b7e241f1b5430d553da791dda731f1525cc13890995661b708e251a9586b3",
+          "bytes": 766533
+        }
+      },
+      "outputs": [
+        {
+          "path": "aerial_shore_color.webp",
+          "sha256": "f0e834c1a85c8311ba8a4a255b24695327cc780432270a7ec14299d58a686a9f",
+          "bytes": 218296,
+          "width": 512,
+          "height": 512,
+          "colorSpace": "sRGB RGB diffuse; alpha linear ambient occlusion"
+        },
+        {
+          "path": "aerial_shore_relief.webp",
+          "sha256": "a2c127db40a7af93d02eed9946a1ebb93ec940fe70ff881a92e97c8a9be1ffa8",
+          "bytes": 343774,
+          "width": 512,
+          "height": 512,
+          "colorSpace": "linear RGB: R displacement, G roughness, B ambient occlusion"
+        }
+      ]
+    },
+    {
+      "asset": "seaside_rock",
+      "label": "wave_cut_slate",
+      "source": "https://polyhaven.com/a/seaside_rock",
+      "author": "Dimitrios Savva",
+      "license": "CC0 1.0",
+      "licenseURL": "https://polyhaven.com/license",
+      "physicalTileMetres": 2,
+      "inputs": {
+        "diff": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_diff_1k.jpg",
+          "sha256": "7e1f1ce252c30d36fe442fcc529183b87cad112d26f6f656705172128efd936e",
+          "bytes": 954872
+        },
+        "disp": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_disp_1k.jpg",
+          "sha256": "524849984e333db898852e798389b62fe61f213ce6be1e0f1825d555c07e2d51",
+          "bytes": 289531
+        },
+        "rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_rough_1k.jpg",
+          "sha256": "308e154e8b68c79e119609bfc6a724299b1454e52c68b90fa9f5814cff5b18dc",
+          "bytes": 379230
+        },
+        "ao": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/seaside_rock/seaside_rock_ao_1k.jpg",
+          "sha256": "53bbf2c049c47859c5258f727ac30b57d10f2d295cf4ac7121a69680688d6015",
+          "bytes": 666384
+        }
+      },
+      "outputs": [
+        {
+          "path": "wave_cut_slate_color.webp",
+          "sha256": "62185931c2b7fc0ced19b00a22abb62cddfb762f41f6b15829632fd16acaf642",
+          "bytes": 209356,
+          "width": 512,
+          "height": 512,
+          "colorSpace": "sRGB RGB diffuse; alpha linear ambient occlusion"
+        },
+        {
+          "path": "wave_cut_slate_relief.webp",
+          "sha256": "414c6e4d40a087ec252d7801ff05b054e972ba4e9f1446ff34a820096b92174c",
+          "bytes": 262844,
+          "width": 512,
+          "height": 512,
+          "colorSpace": "linear RGB: R displacement, G roughness, B ambient occlusion"
+        }
+      ]
+    }
+  ]
+}

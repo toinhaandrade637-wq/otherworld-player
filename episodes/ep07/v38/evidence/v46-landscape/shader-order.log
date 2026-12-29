@@ -1,0 +1,2 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"nativeShaderIdentical":true,"nativeSHA256":"37697f6ab806c3bb089f33da59bbd7a55ac1d75430ddbb6b1975b656c9f69266","fastS1MixBeforeColorInV2":true,"fastS1MixAfterColorInV3":true,"fastSHA256":"a8b025e75fe34b5fdd30ed99bbc577fdad4d0050ee35b078d4b5f6822c25d29e","scope":"source-level contract, GPU not tested here"}

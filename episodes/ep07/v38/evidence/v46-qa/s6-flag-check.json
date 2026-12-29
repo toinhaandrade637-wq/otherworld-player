@@ -1,0 +1,203 @@
+{
+  "beforeDeadlineAll": 11,
+  "gain": 8,
+  "frames": 133,
+  "finite": true,
+  "maxStep": 0.0689375858461627,
+  "maxError": 2.3058745542148262e-7,
+  "maxPin": 4.816474957405609e-8,
+  "frameRows": [
+    {
+      "t": 904.6,
+      "lift": 0,
+      "rays": [
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 905.1,
+      "lift": 0,
+      "rays": [
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 905.6,
+      "lift": 0,
+      "rays": [
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 906.1,
+      "lift": 0,
+      "rays": [
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 906.6,
+      "lift": 0.018176000000003953,
+      "rays": [
+        "lower_telescoping_2",
+        "beam",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "wet-flag",
+        "beam"
+      ]
+    },
+    {
+      "t": 907.1,
+      "lift": 0.19129600000001085,
+      "rays": [
+        "lower_telescoping_2",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "identical neutral actual outlet shutter lower",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 907.6,
+      "lift": 0.47001600000001353,
+      "rays": [
+        "lower_telescoping_2",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "identical neutral actual outlet shutter lower",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 908.1,
+      "lift": 0.7583360000000117,
+      "rays": [
+        "lower_telescoping_2",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "identical neutral actual outlet shutter lower",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 908.6,
+      "lift": 0.9602560000000058,
+      "rays": [
+        "lower_telescoping_2",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "identical neutral actual outlet shutter lower",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    },
+    {
+      "t": 909,
+      "lift": 1,
+      "rays": [
+        "lower_telescoping_2",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "identical neutral actual outlet shutter lower",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ]
+    }
+  ],
+  "formalCertified": false,
+  "definition": "physical external director camera; not private sender eye"
+}

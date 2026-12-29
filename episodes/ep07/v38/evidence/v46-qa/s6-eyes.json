@@ -1,0 +1,168 @@
+[
+  {
+    "at": 907.6,
+    "chartEye": [
+      -0.8407198445214874,
+      2.748176387028525,
+      9.22240091369622
+    ],
+    "gazeAngle": 15.386799677773562,
+    "chartRayBlock": null,
+    "chartContact": [
+      {
+        "index": 0,
+        "side": "R",
+        "reach": 1,
+        "transition": false,
+        "nonScoring": true,
+        "error": 6.35544258880362e-14
+      },
+      {
+        "index": 2,
+        "side": "L",
+        "reach": 1,
+        "transition": false,
+        "nonScoring": true,
+        "error": 6.35544258880362e-14
+      }
+    ],
+    "flagLift": 0.47001600000001353,
+    "privateJiRayBlock": {
+      "name": "",
+      "parent": "continuous_steel_counter",
+      "distance": 0.9320181596541914
+    },
+    "lowerLinRayBlock": {
+      "name": "v61_last_load_bearing_crossbeam",
+      "parent": "v61_lower_route_section_2",
+      "distance": 1.9147592514446008
+    },
+    "events": []
+  },
+  {
+    "at": 908.5,
+    "chartEye": [
+      -0.8430484016921298,
+      2.7492311471084028,
+      9.229105379951193
+    ],
+    "gazeAngle": 15.121515377754536,
+    "chartRayBlock": null,
+    "chartContact": [
+      {
+        "index": 1,
+        "side": "R",
+        "reach": 1,
+        "transition": false,
+        "nonScoring": true,
+        "error": 2.842517866562357e-14
+      },
+      {
+        "index": 3,
+        "side": "L",
+        "reach": 1,
+        "transition": false,
+        "nonScoring": true,
+        "error": 8.038996050998429e-14
+      }
+    ],
+    "flagLift": 0.9313919999999999,
+    "privateJiRayBlock": {
+      "name": "",
+      "parent": "continuous_steel_counter",
+      "distance": 0.9298161937450115
+    },
+    "lowerLinRayBlock": {
+      "name": "",
+      "parent": "lower_telescoping_2",
+      "distance": 1.6569191492910682
+    },
+    "events": []
+  },
+  {
+    "at": 908.9,
+    "chartEye": [
+      -0.8406897168570424,
+      2.748992406895812,
+      9.234793447774223
+    ],
+    "gazeAngle": 15.675404170854735,
+    "chartRayBlock": null,
+    "chartContact": null,
+    "flagLift": 1,
+    "privateJiRayBlock": {
+      "name": "",
+      "parent": "continuous_steel_counter",
+      "distance": 0.9298760069577434
+    },
+    "lowerLinRayBlock": {
+      "name": "",
+      "parent": "lower_telescoping_2",
+      "distance": 1.657457234303105
+    },
+    "events": []
+  },
+  {
+    "at": 909,
+    "chartEye": [
+      -0.8398379509864924,
+      2.748872746071124,
+      9.236266103316837
+    ],
+    "gazeAngle": 15.87038656742575,
+    "chartRayBlock": null,
+    "chartContact": null,
+    "flagLift": 1,
+    "privateJiRayBlock": {
+      "name": "",
+      "parent": "continuous_steel_counter",
+      "distance": 0.9300666214954736
+    },
+    "lowerLinRayBlock": {
+      "name": "",
+      "parent": "lower_telescoping_2",
+      "distance": 1.6575252602737003
+    },
+    "events": [
+      {
+        "type": "script_note",
+        "time": 909,
+        "side": "original"
+      }
+    ]
+  },
+  {
+    "at": 912,
+    "chartEye": [
+      -0.839222650580524,
+      2.748093981375429,
+      9.22793642972863
+    ],
+    "gazeAngle": 15.549613538017471,
+    "chartRayBlock": null,
+    "chartContact": null,
+    "flagLift": 1,
+    "privateJiRayBlock": {
+      "name": "",
+      "parent": "continuous_steel_counter",
+      "distance": 0.9312955020860805
+    },
+    "lowerLinRayBlock": {
+      "name": "",
+      "parent": "lower_telescoping_2",
+      "distance": 1.6553395606269965
+    },
+    "events": [
+      {
+        "type": "script_note",
+        "time": 909,
+        "side": "original"
+      },
+      {
+        "type": "select",
+        "time": 912,
+        "side": "original"
+      }
+    ]
+  }
+]

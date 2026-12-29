@@ -74,14 +74,23 @@ function create(T,shipObj,actors,opt={}){
   const h=RINGS[face],base=a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k].map(p=>V(...p));
   for(const [x,z] of [[3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93]])base.push(V(x,h,z));
   const len=[0];for(let i=1;i<base.length;i++)len.push(len[i-1]+base[i].distanceTo(base[i-1]));
-  return {base,len,length:len.at(-1),face,lane};
+  // Unwrap the actual path tangents once. A corner contributes one
+  // bounded continuous turn; short adjacent edges no longer overwrite
+  // one another (the former 30cm branch jumped >25 degrees per frame).
+  const headings=base.slice(1).map((q,i)=>Math.atan2(q.x-base[i].x,q.z-base[i].z)),turns=[];
+  for(let i=1;i<headings.length;i++){
+   const prev=headings[i-1],delta=Math.atan2(Math.sin(headings[i]-prev),Math.cos(headings[i]-prev));headings[i]=prev+delta;
+   const width=Math.max(.72,Math.abs(delta)*.90),start=clamp(len[i]-width/2,0,Math.max(0,len.at(-1)-width)),end=Math.min(len.at(-1),start+width);
+   if(Math.abs(delta)>1e-6)turns.push({start,end,delta});
+  }
+  return {base,len,length:len.at(-1),face,lane,heading:headings[0],turns};
  }
  // Pair order places Cheng first for the director's key reveal; all twelve
  // still take the exact same mechanism. One pair on the landing at a time.
  const phases=[];let duration=0,fromFaces={};
  function setup(schedule,faces){phases.length=0;routes.clear();fromFaces={...faces};let total=2.2;
  for(const [role,start] of schedule){
-  const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],f=fromFaces[role]||(['aye','ji'].includes(role)?'upper':'lower'),fromA=route(f,k,lanes[0]),toA=route(other(f),k,lanes[0]),fromB=route(other(f),k,lanes[1]),toB=route(f,k,lanes[1]);
+  const k=IDS.indexOf(role),lanes=[gateX-.39,gateX+.39],f=fromFaces[role]||(['aye','ji'].includes(role)?'upper':'lower'),fromA=route(f,k,lanes[0]),toA=route(other(f),k,lanes[0]),fromB=route(other(f),k,lanes[1]),toB=route(f,k,lanes[1]);
   const out=Math.max(fromA.length,fromB.length)/stepSpeed+.4,back=Math.max(toA.length,toB.length)/stepSpeed+.4,cross=4.4;
   const p={role,k,start,entry:start+out,exit:start+out+cross,finish:start+out+cross+back,fromA,toA,fromB,toB};
   phases.push(p);routes.set('orig:'+role,p);routes.set('mirror:'+role,p);total=Math.max(total,p.finish+.34);
@@ -95,16 +104,15 @@ function create(T,shipObj,actors,opt={}){
   const dist=u<e?(u*u/(2*e)):u>duration-e?denom-(duration-u)*(duration-u)/(2*e):u-e/2;
   return r.length*clamp(dist/denom);
  }
+ function speedAt(r,dt,duration){const e=.52,u=clamp(dt,0,duration);return r.length/(duration-e)*Math.min(1,u/e,(duration-u)/e);}
  function atPath(r,d){
   const n=r.base.length-1,d0=clamp(d,0,r.length);let i=1;while(i<n&&r.len[i]<d0)i++;
   const p=r.base[i-1],q=r.base[i],f=(d0-r.len[i-1])/Math.max(1e-9,r.len[i]-r.len[i-1]),w=p.clone().lerp(q,f);
-  const d1=q.clone().sub(p).normalize();
-  // Smooth only heading near physical path corners. Feet stay on the measured polyline.
-  const smoothHeading=(a,b,t)=>{const d=b.clone().sub(a).normalize();return d.applyAxisAngle(V(0,1,0),0).lerp(d1,ease(t)).normalize()};
-  let tangent=d1;
-  if(i>1&&d0-r.len[i-1]<.30)tangent=smoothHeading(r.base[i-2],p,(d0-r.len[i-1]+.30)/.60);
-  if(i<n&&r.len[i]-d0<.30){const future=r.base[i+1].clone().sub(q).normalize();tangent=d1.clone().lerp(future,ease((.30-(r.len[i]-d0))/.60)).normalize();}
-  return {foot:w,yaw:Math.atan2(tangent.x,tangent.z)};
+  // Yaw changes independently of the verified foot support polyline.
+  // Add overlapping angular transitions rather than replacing tangents.
+  // Endpoints remain the real arrival/crossing headings.
+  let yaw=r.heading;for(const k of r.turns)yaw+=k.delta*ease((d0-k.start)/(k.end-k.start));
+  return {foot:w,yaw};
  }
  function pose(id,k,mirror,t){
   const p=routes.get(id);
@@ -112,9 +120,9 @@ function create(T,shipObj,actors,opt={}){
    return{id,local:local.toArray(),foot:shipLocal(local),face,kind:'idle',amount:1,yaw,roll,quaternion:ship.getWorldQuaternion(new T.Quaternion()).multiply(q),phase:'unchanged-candidate',airborne:false};}
   const from=mirror?p.fromB:p.fromA,to=mirror?p.toB:p.toA,fromSign=sign(from.face),toSign=-fromSign;
   const out=t-p.start,back=t-p.exit,ft=from.base[0],tt=to.base[0];
-  let local=ft.clone(),face=from.face,roll=face==='lower'?Math.PI:0,yaw=atPath(from,0).yaw,kind='idle',amount=1,phase='wait',progress=0,airborne=false;
+  let local=ft.clone(),face=from.face,roll=face==='lower'?Math.PI:0,yaw=atPath(from,0).yaw,kind='idle',amount=1,gaitTime=0,phase='wait',progress=0,airborne=false;
   if(t>=p.start&&t<p.entry){
-   const d=distanceAt(from,out,p.entry-p.start),v=atPath(from,d);local.copy(v.foot);yaw=v.yaw;kind=d<from.length?'walk':'idle';phase='approach';
+   const d=distanceAt(from,out,p.entry-p.start),v=atPath(from,d);local.copy(v.foot);yaw=v.yaw;kind=d<from.length?'walk':'idle';amount=ease(speedAt(from,out,p.entry-p.start)/.4);gaitTime=d/1.1;phase='approach';
   }else if(t>=p.entry&&t<p.exit){
    // Piecewise C2 curve: step off dry metal nose, rotate around torso
    // centre outside ship hull, enter the opposite plate. Keep mirror lanes
@@ -135,7 +143,7 @@ function create(T,shipObj,actors,opt={}){
    airborne=true;
    kind='waterBrace';amount=.67*ease(u/.22)*(1-ease((u-.78)/.22));phase='crossing';progress=turn;face=turn<.5?from.face:to.face;
   }else if(t>=p.exit&&t<p.finish){
-   const d=Math.max(0,to.length-distanceAt(to,back,p.finish-p.exit)),v=atPath(to,d);local.copy(v.foot);face=to.face;roll=face==='lower'?Math.PI:0;yaw=v.yaw+Math.PI;kind=d>0?'walk':'idle';phase='return';
+   const d=Math.max(0,to.length-distanceAt(to,back,p.finish-p.exit)),v=atPath(to,d);local.copy(v.foot);face=to.face;roll=face==='lower'?Math.PI:0;yaw=v.yaw+Math.PI;kind=d>0?'walk':'idle';amount=ease(speedAt(to,back,p.finish-p.exit)/.4);gaitTime=(to.length-d)/1.1;phase='return';
   }else if(t>=p.finish){local.copy(tt);face=to.face;roll=face==='lower'?Math.PI:0;yaw=atPath(to,0).yaw+Math.PI;phase='arrived';}
   // While crossing, rotate about camera-local lateral / actor sagittal axis,
   // but rest meshes on the standard roll convention at BOTH ends. Blend the
@@ -156,7 +164,7 @@ function create(T,shipObj,actors,opt={}){
    local.set(from.lane,ctrY,centreZ).addScaledVector(up,-(opt.height?.(id)||1.72)*.5);
   }
   const qWorld=ship.getWorldQuaternion(new T.Quaternion()).multiply(q1);
-  return {id,local:local.toArray(),foot:shipLocal(local),face,kind,amount,yaw,roll,quaternion:qWorld,phase,airborne,swim:false};
+  return {id,local:local.toArray(),foot:shipLocal(local),face,kind,amount,gaitTime,yaw,roll,quaternion:qWorld,phase,airborne,swim:false};
  }
  function setVisual(t,manageGate=true){
   group.visible=true;const deploy=ease((t-.45)/1.75)*(1-ease((t-(duration-2.3))/1.75)),gate=ease(t/.45)*(1-ease((t-(duration-.55))/.55));
@@ -202,14 +210,14 @@ function create(T,shipObj,actors,opt={}){
  function finish(){if(!state.active||state.time<duration)return false;state.active=false;state.completed++;state.side='upper';setVisual(duration);return true;}
  function cancel(){state.active=false;shipObj.animation.setPassengerGate(false);group.visible=false;lastNow=null;}
  function dispose(){cancel();group.removeFromParent();group.traverse(o=>{if(o.isMesh)o.geometry.dispose();});for(const o of Object.values(mats))o.dispose();curtainMat.dispose();}
- function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
+ function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time:q.kind==='walk'?q.gaitTime:time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0,motionPosition:V(...q.local),motionFrame:ship.uuid});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
  return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,park,configureSubset,applyActor,actor:id=>map.get(id),state:()=>({...state}),get duration(){return duration},group,phases,routes};
 }
 function duration(T,shipObj){let end=0;const a=shipObj.anchors;
- for(let k=0;k<6;k++){let lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q}lengths.push(l)}
+ for(let k=0;k<6;k++){let lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.39,gateX+.39]){let last=null,l=0;for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q}lengths.push(l)}
  const start=PARALLEL.find(q=>q[0]===IDS[k])[1];end=Math.max(end,start+(Math.max(...lengths)/1.38+.4)*2+4.4+.34);}return end+2.3}
  function subsetSchedule(T,shipObj,selected){const a=shipObj.anchors;
- let start=2.2;const schedule=[];for(const role of selected){const k=IDS.indexOf(role),lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;
+ let start=2.2;const schedule=[];for(const role of selected){const k=IDS.indexOf(role),lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.39,gateX+.39]){let last=null,l=0;
    for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q;}lengths.push(l);}
   schedule.push([role,start]);start+=(Math.max(...lengths)/1.38+.4)*2+4.4+.75;}
  return schedule;

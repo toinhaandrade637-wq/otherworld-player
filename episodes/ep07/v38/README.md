@@ -1,8 +1,12 @@
-# 镜像群岛 · V45 实体暗箱与真实场景（在制）
+# 镜像群岛 · V46 航段、实体物证与场景迭代（在制）
 
 [统一制作台](../../../index.html#ep07) → 人物路线 / 空间。V42已确认线上基线 `e35d1a739a86577fa76728b55c52b31121c7c3e6`，历史版本保留。
 
-## V45 当前审查
+## V46 当前审查
+
+[本轮全局审查与剩余缺口](V46-ITERATION-AUDIT.md) · [Megascans研究](V46-MEGASCANS-AND-GAMEPLAY-RESEARCH.md) · [航段与角色](V46-ROUTE-MOTION-QA.md) · [水幕真实机位](V46-WATERGATE-CAMERA-QA.md) · [二/三岛实体物证](V46-S2-S3-PHYSICAL-EVIDENCE-QA.md) · [真实接件锚点](V46-NATIVE-RECEIVER-QA.md) · [一岛地貌](V46-S1-LOOKDEV-QA.md) · [六岛物证](V46-S6-PROPS-QA.md) · [双原钥工程夹具](evidence/v46-double-custody/README.md)。仍是工程制作预演，正式游戏关闭。
+
+## V45 历史审查
 
 [联合全局实修与边界](V45-WHOLE-FLOW-AUDIT.md) · [实物接件](V45-RECEIVER-PHYSICAL-QA.md) · [同原钥领出与保管](V45-KEY-RACK-CUSTODY-QA.md) · [四岛侧卸](V45-S4-PHYSICAL-RECEIVING-QA.md) · [场景材质](V45-COASTAL-MATERIAL-QA.md) · [角色材质](V45-CHARACTER-LOOKDEV-QA.md) · [性能与拒收候选](V45-PERFORMANCE-RESULTS.md) · [独立审查](V45-INDEPENDENT-FINAL-REVIEW.md)。正式全关不开启。
 

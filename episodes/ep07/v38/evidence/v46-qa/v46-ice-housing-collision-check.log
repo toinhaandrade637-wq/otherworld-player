@@ -1,0 +1,139 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "fixed": [
+    {
+      "mesh": "actual 72mm nested drainage floor",
+      "hits": [
+        {
+          "name": "actual opaque throat casing",
+          "parent": "same opaque track service enclosure",
+          "uuid": "3c5cb56f-788a-4841-8aac-aa2bcfe58382",
+          "n": 16,
+          "point": [
+            -1.2731449128426746,
+            -2.16292004571257,
+            7.092500000149073
+          ]
+        },
+        {
+          "name": "fixed offshore opaque structural plate",
+          "parent": "same opaque track service enclosure",
+          "uuid": "a6edb8e8-1df4-4294-a001-f9ac418d4599",
+          "n": 16,
+          "point": [
+            -1.3037790706762649,
+            -2.1687315430626506,
+            8.420000000670598
+          ]
+        }
+      ],
+      "queries": 64
+    },
+    {
+      "mesh": "actual nested drain side wall",
+      "hits": [
+        {
+          "name": "actual opaque throat casing",
+          "parent": "same opaque track service enclosure",
+          "uuid": "3c5cb56f-788a-4841-8aac-aa2bcfe58382",
+          "n": 16,
+          "point": [
+            -1.207137288955711,
+            -2.1985095320592394,
+            7.092500000149073
+          ]
+        },
+        {
+          "name": "fixed offshore opaque structural plate",
+          "parent": "same opaque track service enclosure",
+          "uuid": "a6edb8e8-1df4-4294-a001-f9ac418d4599",
+          "n": 16,
+          "point": [
+            -1.2377708748740044,
+            -2.1981831703537593,
+            8.420000000670598
+          ]
+        }
+      ],
+      "queries": 64
+    },
+    {
+      "mesh": "actual nested drain side wall",
+      "hits": [
+        {
+          "name": "actual opaque throat casing",
+          "parent": "same opaque track service enclosure",
+          "uuid": "3c5cb56f-788a-4841-8aac-aa2bcfe58382",
+          "n": 16,
+          "point": [
+            -1.2751372889556933,
+            -2.1985095320592394,
+            7.092500000149073
+          ]
+        },
+        {
+          "name": "fixed offshore opaque structural plate",
+          "parent": "same opaque track service enclosure",
+          "uuid": "a6edb8e8-1df4-4294-a001-f9ac418d4599",
+          "n": 16,
+          "point": [
+            -1.3057708748739867,
+            -2.1981831703537593,
+            8.420000000670598
+          ]
+        }
+      ],
+      "queries": 64
+    }
+  ],
+  "hits": [
+    {
+      "t": 11.966666666666667,
+      "id": "f32c4832-c851-4957-aa82-2f10cbc38da2",
+      "p": [
+        -1.2690601635297867,
+        -2.182741057235423,
+        8.475940419623896
+      ],
+      "hits": [
+        {
+          "name": "fixed offshore opaque structural plate",
+          "parent": "same opaque track service enclosure",
+          "uuid": "a6edb8e8-1df4-4294-a001-f9ac418d4599",
+          "n": 13,
+          "point": [
+            -1.2829068355554798,
+            -2.1816534014336075,
+            8.479999999329493
+          ]
+        }
+      ]
+    },
+    {
+      "t": 12.566666666666666,
+      "id": "f32c4832-c851-4957-aa82-2f10cbc38da2",
+      "p": [
+        -1.238607725653793,
+        -2.1720827039788224,
+        7.156334778330518
+      ],
+      "hits": [
+        {
+          "name": "actual opaque throat casing",
+          "parent": "same opaque track service enclosure",
+          "uuid": "3c5cb56f-788a-4841-8aac-aa2bcfe58382",
+          "n": 11,
+          "point": [
+            -1.227649211020339,
+            -2.178883657888917,
+            7.14749999985105
+          ]
+        }
+      ]
+    }
+  ],
+  "triangles": {
+    "triangles": 102,
+    "cells": 923
+  }
+}

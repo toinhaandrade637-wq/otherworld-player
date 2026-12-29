@@ -1,0 +1,68 @@
+{
+  "v2-fast": {
+    "exposed-headland": {
+      "medianDisplayLuma": 51.3422,
+      "meanDisplayLuma": 52.92416976203653,
+      "meanRGB": [
+        54.968345323741005,
+        53.61228555617045,
+        40.0885445489762
+      ],
+      "pixels": 9035
+    },
+    "unchanged-cottage-front": {
+      "medianDisplayLuma": 133.4562,
+      "meanDisplayLuma": 128.03742188449849,
+      "meanRGB": [
+        126.66200607902735,
+        130.1191489361702,
+        111.46626139817629
+      ],
+      "pixels": 1645
+    }
+  },
+  "v3-fast": {
+    "exposed-headland": {
+      "medianDisplayLuma": 157.48659999999998,
+      "meanDisplayLuma": 157.83367712230216,
+      "meanRGB": [
+        159.3945766463752,
+        158.50924183729938,
+        146.54543442169341
+      ],
+      "pixels": 9035
+    },
+    "unchanged-cottage-front": {
+      "medianDisplayLuma": 133.7096,
+      "meanDisplayLuma": 128.0100149544073,
+      "meanRGB": [
+        126.66686930091186,
+        130.06747720364743,
+        111.58419452887539
+      ],
+      "pixels": 1645
+    }
+  },
+  "v2-native": {
+    "exposed-headland": {
+      "medianDisplayLuma": 151.7674,
+      "meanDisplayLuma": 151.6618976646375,
+      "meanRGB": [
+        155.5447703375761,
+        151.9016048699502,
+        137.85390149418927
+      ],
+      "pixels": 9035
+    },
+    "unchanged-cottage-front": {
+      "medianDisplayLuma": 137.72,
+      "meanDisplayLuma": 132.10583635258357,
+      "meanRGB": [
+        131.4887537993921,
+        133.98297872340424,
+        115.32826747720365
+      ],
+      "pixels": 1645
+    }
+  }
+}
