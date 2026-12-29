@@ -1,0 +1,46 @@
+import * as T from './three.module.min.js';
+import {GLTFLoader} from './loaders/GLTFLoader.js';
+// CC0 model source: grab3d.com/models/animals/maine-coon-cat/.
+// Real skinned mesh, original animation rig and fur colour/normal/roughness maps.
+export async function loadCat(){
+ // Byte-exact original CC0 GLB, losslessly split for repository transport.
+ const base='assets/models/',manifest=await fetch(base+'cat-rigged-parts.json').then(r=>{if(!r.ok)throw Error('cat asset manifest '+r.status);return r.json()});
+ const buffers=await Promise.all(manifest.parts.map(async p=>{let r=await fetch(base+p.file);if(!r.ok)throw Error('cat asset '+p.file+' '+r.status);let b=await r.arrayBuffer();if(b.byteLength!==p.bytes)throw Error('cat asset truncated '+p.file);return b;}));
+ const merged=new Uint8Array(manifest.bytes);let ofs=0;for(const b of buffers){merged.set(new Uint8Array(b),ofs);ofs+=b.byteLength;}if(ofs!==manifest.bytes)throw Error('cat asset length mismatch');
+ const gltf=await new GLTFLoader().parseAsync(merged.buffer,base);
+ return {build(Three){
+  const group=new Three.Group();group.name='A29_riggedCat';
+  const holder=new T.Group(),root=gltf.scene;holder.rotation.y=-Math.PI/2;holder.scale.setScalar(.45);
+  holder.position.set(.152,-.00426,0);holder.add(root);group.add(holder);
+  const bones={};root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.material.roughness=.97;o.material.metalness=0;o.material.envMapIntensity=.28;}});
+  const mix=new T.AnimationMixer(root),actions=Object.fromEntries(gltf.animations.map(a=>[a.name,mix.clipAction(a)]));
+  let mode='';
+  const v=(x,y,z)=>new T.Vector3(x,y,z);
+  const toe=bones.frontToeL,chain=['frontFootL','frontHorselinkL','frontLwrL','frontUprL'].map(n=>bones[n]).filter(Boolean);
+  function aimFoot(target){
+    if(!toe)return;
+    for(let i=0;i<12;i++){for(const b of chain){
+      root.updateMatrixWorld(true);const at=b.getWorldPosition(v()),cur=toe.getWorldPosition(v()).sub(at).normalize(),des=target.clone().sub(at).normalize();
+      if(cur.dot(des)>.999999)continue;
+      const rot=new T.Quaternion().setFromUnitVectors(cur,des),pq=b.parent.getWorldQuaternion(new T.Quaternion());
+      b.quaternion.premultiply(pq.clone().invert().multiply(rot).multiply(pq)).normalize();
+    }}
+  }
+  function update(q){
+    const walking=!!q.cat?.moving;
+    const m=walking?'walk':'idle';if(mode!==m){mix.stopAllAction();actions[m].play();mode=m;}
+    // Set absolute state for scrubbing. Idle uses one weight-bearing pose,
+    // avoiding sliding feet from an uncontrolled looping animation.
+    mix.setTime(walking?q.cat.reverse?1000-q.t*1.15:q.t*1.15:0);
+    group.updateMatrixWorld(true);
+    if(!walking&&toe){
+      const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0191 : .0133)+(q.paw||0)*.041,0));
+      aimFoot(target);
+      const attention=q.t>=58&&q.t<403||q.t>=1390&&q.t<1618;
+      if(attention){bones.head.rotateY(.055*Math.sin(q.t*.48));bones.earL_01?.rotateZ(.09*Math.sin(q.t*1.6));}
+    }
+    group.updateMatrixWorld(true);
+  }
+  update({t:0,paw:0});return {group,update,bones,toe};
+ }};
+}

@@ -1,0 +1,46 @@
+{
+  "layout": {
+    "routes": {
+      "first": {
+        "length": 7.514850909799588,
+        "furniture": 0.1645797961992274,
+        "belt": 1.415,
+        "pass": true
+      },
+      "second": {
+        "length": 23.44741880546523,
+        "furniture": 0.04085411762986413,
+        "belt": 0.2719354643728211,
+        "pass": true
+      },
+      "third": {
+        "length": 15.657862283713753,
+        "furniture": 0.04085411762986413,
+        "belt": 2.085,
+        "pass": true
+      },
+      "rescue": {
+        "length": 0.8856635930193819,
+        "furniture": 0.039999999999999425,
+        "belt": 0.3835056812949291,
+        "pass": true
+      }
+    },
+    "patrol": {
+      "length": 20.42665167928554,
+      "minClearance": 0.4500015068874367,
+      "pass": true
+    },
+    "personRadius": 0.012,
+    "beltRadius": 0.225,
+    "robotRadius": 0.17
+  },
+  "script": {
+    "rescueStart": 720,
+    "rescueEnd": 765,
+    "lastPalm": 1800,
+    "lateFails": true,
+    "allOutFails": true,
+    "interruptedRescueResets": true
+  }
+}

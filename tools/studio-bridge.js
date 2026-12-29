@@ -17,6 +17,7 @@ function locate(frame,kind){
    if(inner&&inner.contentWindow){w=inner.contentWindow;continue;}
    if(kind==='ep07'&&(w.ep07||d.querySelector('[data-cam]')))return {win:w,doc:d};
    if(kind==='ep02'&&(w.EP02||d.querySelector('#hud canvas,canvas#view')&&d.getElementById('lookMode')))return {win:w,doc:d};
+   if(kind==='ep01'&&w.EP01)return {win:w,doc:d};
    if(kind==='props'&&w.OWBagua)return {win:w,doc:d};
    
    return null;
@@ -203,6 +204,7 @@ function ep07Adapter(where,outerFrame){
  function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
  return {ready,boot,snapshot,setCamera,invoke,toggleNativePanel,returnDirector,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
 }
+function ep01Adapter(where){const w=where.win,api=()=>w.EP01;return {ready:()=>!!api()?.ready,snapshot:()=>api()?.getStudioState?.()||{},setCamera:id=>api()?.setCamera?.(id),invoke:(id,value)=>api()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function baguaAdapter(where){const w=where.win,model=()=>w.OWBagua;return {ready:()=>!!model()?.ready,snapshot:()=>({...model()?.getState?.(),nativePanel:{available:false,open:false}}),setCamera:id=>model()?.setCamera?.(id),invoke:(id,value)=>model()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
 function ensure(){
@@ -212,7 +214,7 @@ function ensure(){
  if(!where||where.blocked){if(attached)disconnect();return {scene,adapter:null,error:where?.blocked?'当前本地浏览器隔离内层控制。可直接使用场景原生工具，截图功能独立可用。':null};}
  if(attached&&attached.frame===f&&attached.doc===where.doc&&attached.scene===scene)return attached;
  disconnect();let adapter=null;
- try{adapter=scene==='ep07'?ep07Adapter(where,f):scene==='props'?baguaAdapter(where):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter?.attach)adapter.attach();}
+ try{adapter=scene==='ep07'?ep07Adapter(where,f):scene==='ep01'?ep01Adapter(where):scene==='props'?baguaAdapter(where):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter?.attach)adapter.attach();}
  catch(e){return {scene,adapter:null,error:String(e?.message||e)};}
  if(!adapter)return {scene,adapter:null};
  const keyHandler=ev=>{

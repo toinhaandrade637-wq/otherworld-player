@@ -9,6 +9,7 @@
 ## 场景与资产入口
 
 - [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
+- [EP01 巨人住宅 · 在制基线](episodes/ep01/index.html)：[当前专项说明](episodes/ep01/v6/说明-EP01-实体与材质在制.md) · [EP01 独立资产清单](episodes/ep01/v6/asset-manifest.json) · [校验值](episodes/ep01/v6/SHA256SUMS)，持续全面完善，不代表质量或玩法通过验收。
 - [EP02 重力倒置城市 · 山城水厂 V18](episodes/ep02/index.html)：当前存档，隔音双舱与实际通行专项。
 - [EP07 镜像群岛 V16 在制](episodes/ep07/v16/index.html)：[V16 模块源码](episodes/ep07/v16/src/) · [V15 历史](episodes/ep07/v15/index.html) · [V10 历史](episodes/ep07/v10/index.html) · [V9 历史](episodes/ep07/v9/index.html) · [V8 历史](episodes/ep07/v8/index.html) · [V7 历史](episodes/ep07/v7/index.html) · [V6 历史](episodes/ep07/v6/index.html) · [V5 历史](episodes/ep07/v5/index.html) · [V4 历史](episodes/ep07/v4/index.html) · [V3 历史](episodes/ep07/v3/index.html) · [V2 历史](episodes/ep07/index.html) · [剧本](episodes/ep07/spec/script-20261226.txt) · [V1 历史](episodes/ep07/history/v1.html)。
 - [公共道具](index.html#props)：仅展示用户指定原版红色八卦骰 Bagua_Red.glb；其它道具、旧造型与独立骰子入口已从制作台移除，历史原档保留可恢复。

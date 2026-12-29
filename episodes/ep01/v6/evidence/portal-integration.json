@@ -1,0 +1,39 @@
+{
+  "frame": "http://127.0.0.1:8788/episodes/ep01/v6/index.html",
+  "version": "V6",
+  "scene": "ep01",
+  "cameras": [
+    "overview",
+    "hero",
+    "window",
+    "console",
+    "desk",
+    "table",
+    "sofa",
+    "under_sofa",
+    "axle_inner",
+    "green",
+    "pod",
+    "cat",
+    "top"
+  ],
+  "scriptClock": "12:20",
+  "catalog": [
+    {
+      "id": "ep01",
+      "src": "episodes/ep01/v6/index.html",
+      "version": "实体与材质校核 · 在制"
+    },
+    {
+      "id": "ep02",
+      "src": "episodes/ep02/index.html",
+      "version": "V18"
+    },
+    {
+      "id": "ep07",
+      "src": "episodes/ep07/v38/index.html",
+      "version": "V38.2 · 人物动线"
+    }
+  ],
+  "pageErrors": []
+}

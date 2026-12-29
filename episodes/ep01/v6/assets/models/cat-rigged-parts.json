@@ -1,0 +1,27 @@
+{
+  "original": "cat-rigged.glb",
+  "bytes": 21528508,
+  "sha256": "477bb68dc32066e0c85c8f0cf63afdb4dfd7cb0d197ff1c89a75264dc8d06ad6",
+  "parts": [
+    {
+      "file": "cat-rigged.glb.part00",
+      "bytes": 6291456,
+      "sha256": "3086c39e4eff80ef239937cc7c8288845bfea6940cafab8549cf32e823e86699"
+    },
+    {
+      "file": "cat-rigged.glb.part01",
+      "bytes": 6291456,
+      "sha256": "70084d8d23b841b92477059849217f22994ab5d5281eea786d87c78714ebbf5d"
+    },
+    {
+      "file": "cat-rigged.glb.part02",
+      "bytes": 6291456,
+      "sha256": "eba9c0535573a6010c09649ca6e7d4e871d4303e2fc8b937f2947fafa4f60d24"
+    },
+    {
+      "file": "cat-rigged.glb.part03",
+      "bytes": 2654140,
+      "sha256": "72a10710520e08f23075c798f6b3764bac3526d69a3f885636fcab3eed23b3dc"
+    }
+  ]
+}

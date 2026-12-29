@@ -1,0 +1,7 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=None,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],headless=True)
+ q=b.new_page(viewport={'width':640,'height':360});q.goto('http://127.0.0.1:8000/');q.wait_for_function('window.EP01?.ready',timeout=90000)
+ print(q.evaluate('''()=>[0,118,1405,1613].map(t=>{let q=EP01Story.sample(t);EP01.story.view.render(q);let c=EP01.world.hooks.catRig,mesh;c.group.traverse(o=>{if(o.isSkinnedMesh)mesh=o});if(!mesh)return {t,missing:true};c.group.updateMatrixWorld(true);mesh.skeleton.update();let ids=mesh.skeleton.bones.map((b,i)=>/frontToeL|frontFootL/.test(b.name)?i:-1).filter(i=>i>=0),ind=mesh.geometry.attributes.skinIndex,weights=mesh.geometry.attributes.skinWeight,v=new THREE.Vector3(),box=new THREE.Box3(),toe=c.toe.getWorldPosition(new THREE.Vector3()),n=0;
+ for(let i=0;i<ind.count;i++){let s=0;for(let j=0;j<4;j++){let idx=j===0?ind.getX(i):j===1?ind.getY(i):j===2?ind.getZ(i):ind.getW(i);let w=j===0?weights.getX(i):j===1?weights.getY(i):j===2?weights.getZ(i):weights.getW(i);if(ids.includes(idx))s+=w}if(s>.5){mesh.getVertexPosition(i,v);v.applyMatrix4(mesh.matrixWorld);if(v.distanceTo(toe)<.07){box.expandByPoint(v);n++}}}
+ return {t,cat:q.cat,paw:q.paw,ground:EP01Story.floorHeight(q.cat.p),toe:toe.toArray(),pawBox:[box.min.toArray(),box.max.toArray()],vertices:n};})'''),flush=True);b.close()

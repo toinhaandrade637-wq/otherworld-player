@@ -1,0 +1,438 @@
+/* EP01 巨人住宅 · V3 按母图重构版入口逻辑（渲染、机位、交互、规则演示）
+ * 入口：episodes/ep01/index.html
+ * 标准：otherworld-player docs/production-standard.md（结构/规则基线 + look-dev 观感，不宣称影视级）
+ */
+(async function () {
+  'use strict';
+  const T = window.THREE, L = window.EP01Layout, Game = window.EP01Game, Space=window.EP01Space, Story=window.EP01Story;
+  const $ = id => document.getElementById(id);
+  const CAMERAS = L.CAMERAS;
+  let activeCamId = CAMERAS[0].id;
+
+  /* ---------- 观感贴图（概念图裁切 /assets/tex，look-dev 临时材质） ---------- */
+  const TEX_FILES = ['concrete_wide', 'concrete_panel', 'rattan_clean', 'slats', 'door', 'courtyard', 'rug2', 'wood_cabinet', 'tapestry', 'greenmat',
+    'painting_tiger', 'painting_chair', 'painting_kite', 'painting_rabbit', 'painting_kids', 'painting_red', 'painting_redround',
+    'under_sofa_tiger', 'painting_photo', 'painting_kid', 'art_checker', 'art_cat', 'm4'];
+  const MORE_TEX={roomColor:'assets/room/color.jpg',roomNormal:'assets/room/normal.jpg',roomRough:'assets/room/roughness.jpg',floorColor:'assets/pbr/floor-color.jpg',oakNormal:'assets/pbr/oak-normalMap.webp',oakRough:'assets/pbr/oak-roughnessMap.webp',woodColor:'assets/pbr/oak-map.jpg',oldPlank:'assets/pbr/planks-map.jpg',oldNormal:'assets/pbr/planks-normalMap.webp',oldRough:'assets/pbr/planks-roughnessMap.webp'};
+  for(const [label,key] of Object.entries({floor:'board',oak:'oak_wood_planks',linen:'rough_linen',carpet:'dirty_carpet',concrete:'brushed_concrete',jersey:'cotton_jersey',hessian:'hessian_380'})){
+    for(const [type,suffix] of Object.entries({Color:'diff',Normal:'nor_gl',Rough:'rough'})) MORE_TEX['v6'+label+type]='assets/pbr-v6/'+key+'_'+suffix+'.jpg';
+  }
+  TEX_FILES.push(...Object.keys(MORE_TEX));
+  function texUrl(name) {
+    if(MORE_TEX[name])return MORE_TEX[name];
+    // index.html 里有隐藏的 <img data-tex="…"> 预载标签：本地相对路径可用，发布后由平台改写的 URL 也能读到
+    const el = document.querySelector('img[data-tex="' + name + '"]');
+    return (el && el.src) ? el.src : ('assets/tex/' + name + '.jpg');
+  }
+  function loadTextures() {
+    const loader = new T.TextureLoader();
+    return Promise.all(TEX_FILES.map(name => new Promise(res => {
+      loader.load(texUrl(name), t => {
+        t.colorSpace = /Normal|Rough/.test(name)?T.NoColorSpace:T.SRGBColorSpace;
+        t.wrapS = t.wrapT = T.RepeatWrapping;
+        t.anisotropy = 4;
+        res([name, t]);
+      }, undefined, () => { console.warn('EP01 tex missing: ' + name); res([name, null]); });
+    }))).then(pairs => Object.fromEntries(pairs));
+  }
+  function makeEnvTexture() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+    const g = c.getContext('2d');
+    const grd = g.createLinearGradient(0, 0, 0, 256);
+    grd.addColorStop(0, '#fff4e0'); grd.addColorStop(0.32, '#f3e4c9'); grd.addColorStop(0.55, '#d6c1a2');
+    grd.addColorStop(0.76, '#96795c'); grd.addColorStop(1, '#6a543f');
+    g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
+    g.fillStyle = 'rgba(255,250,236,0.92)'; g.fillRect(30, 70, 120, 96);       // 窗侧亮区
+    g.fillStyle = 'rgba(255,238,205,0.75)'; g.fillRect(0, 0, 512, 34);          // 顶部天花光
+    const t = new T.CanvasTexture(c); t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace;
+    return t;
+  }
+
+  /* ---------- 嵌入门户时不叠两层界面 ---------- */
+  try { if (window.self !== window.top) document.body.classList.add('embedded'); } catch (_) { document.body.classList.add('embedded'); }
+
+  /* ---------- 渲染器 ---------- */
+  let renderer;
+  try {
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+  } catch (e) {
+    const el = $('loading'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
+    throw e;
+  }
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = .88;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  $('view').appendChild(renderer.domElement);
+  renderer.domElement.tabIndex = 0;
+
+  const scene = new T.Scene();
+  scene.background = new T.Color(0x1c1612);
+  const lightEnv=new T.Scene();lightEnv.background=new T.Color(0x6a6258);
+  const envBox=(color,intensity,x,y,z,w,h,ry,rx=0)=>{let m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(intensity),side:T.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);lightEnv.add(m);};
+  envBox(0xd7e4ed,4.5,-5,1.8,0,7,3,Math.PI/2);
+  envBox(0xfff3db,1.3,0,3,0,12,8,0,Math.PI/2);
+  envBox(0xc7bba7,.8,0,1.5,-5,12,3,0);
+  const pmrem=new T.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(lightEnv,.065).texture;pmrem.dispose();
+  const camera = new T.PerspectiveCamera(60, 1, 0.012, 80);
+
+  /* ---------- 光照（V2：暖阳光 + 环境反射 + 灯具点光） ---------- */
+  const hemi = new T.HemisphereLight(0xfffbf4, 0x695c50, 0.30); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xfff5e8, 1.40);
+  sun.position.set(-13, 6.4, 1.2); sun.target.position.set(1.8, 0.3, -0.6); scene.add(sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 8, bottom: -8, near: 0.5, far: 46 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.0012; sun.shadow.radius = 3; scene.add(sun);
+  const localSun=new T.DirectionalLight(0xfff1db,.70);localSun.castShadow=true;localSun.shadow.mapSize.set(512,512);Object.assign(localSun.shadow.camera,{left:-.32,right:.32,top:.32,bottom:-.32,near:.03,far:8});localSun.shadow.bias=-.00012;localSun.shadow.normalBias=.00025;localSun.visible=false;scene.add(localSun,localSun.target);
+  const fill = new T.DirectionalLight(0xbdd0e0, 0.12); fill.position.set(6, 6, 5); scene.add(fill);
+  const pChand = new T.PointLight(0xffd7a2, 10, 10, 1.8); pChand.position.set(-0.3, 2.0, 0.35); scene.add(pChand);
+  const pFloor = new T.PointLight(0xffcf94, 3.4, 5, 1.8); pFloor.position.set(6.95, 1.7, -3.5); scene.add(pFloor);
+  const pDesk = new T.PointLight(0xffd39a, 2.4, 4, 1.8); pDesk.position.set(5.35, 1.08, 0.45); scene.add(pDesk);
+
+  /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
+  if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
+  const TX = await loadTextures();
+  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
+  const world = window.buildEP01World(T, L, TX);
+  scene.add(world.root);
+  const hooks = world.hooks;
+  const stageView=window.EP01StageView.create(T,L,Story,world,TX);
+
+  /* ---------- 机位 / 轨道控制 ---------- */
+  const target = new T.Vector3();
+  let orbitR = 8, orbitTheta = 0, orbitPhi = 1.2;
+  let dirty = true;
+
+  function applyCameraPreset(id, keepOrbit) {
+    const c = CAMERAS.find(x => x.id === id) || CAMERAS[0];
+    activeCamId = c.id;
+    camera.fov = c.fov || 55; camera.near = c.group==='贴地'?.0003: .012; camera.updateProjectionMatrix();
+    const pos = c.pos, tg = c.target;
+    camera.position.set(pos[0], pos[1], pos[2]); target.set(tg[0], tg[1], tg[2]);
+    localSun.visible=c.group==='贴地';if(localSun.visible){localSun.target.position.set(...tg);localSun.position.set(tg[0]-.75,tg[1]+1.2,tg[2]+.75);}
+    
+    if (!keepOrbit) {
+      const off = camera.position.clone().sub(target);
+      orbitR = Math.max(0.05, off.length());
+      orbitTheta = Math.atan2(off.x, off.z);
+      orbitPhi = Math.acos(Math.max(-1, Math.min(1, off.y / orbitR)));
+    }
+    camera.lookAt(target);
+    world.ceiling.visible = !c.hideCeiling;
+    document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === c.id));
+    dirty = true;
+  }
+  function updateOrbit() {
+    camera.position.set(
+      target.x + orbitR * Math.sin(orbitPhi) * Math.sin(orbitTheta),
+      target.y + orbitR * Math.cos(orbitPhi),
+      target.z + orbitR * Math.sin(orbitPhi) * Math.cos(orbitTheta));
+    camera.lookAt(target); dirty = true;
+  }
+  (function controls() {
+    const el = renderer.domElement; let drag = null;
+    el.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+      orbitTheta -= dx * 0.006;
+      orbitPhi = Math.max(0.06, Math.min(Math.PI - 0.06, orbitPhi - dy * 0.006));
+      updateOrbit();
+    });
+    const up = e => { drag = null; try { el.releasePointerCapture(e.pointerId); } catch (_) {} };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      orbitR = Math.max(0.05, Math.min(60, orbitR * Math.exp(e.deltaY * 0.0012)));
+      updateOrbit();
+    }, { passive: false });
+  })();
+
+  /* ---------- 规则引擎 ---------- */
+  const game = new Game();
+  let clockOn = false;            // 真实时间驱动主钟（可暂停）
+  let lastNow = performance.now();
+  let preview=null, scoutLine=null;
+  let stagePaths=null;
+  let storyMode=true,storyT=-11,storyEnd=1800,storyPlaying=false,storyActor="",coldOpen=false;
+  function clearScout(){preview=null;if(scoutLine){scene.remove(scoutLine);scoutLine.geometry.dispose();scoutLine.material.dispose();scoutLine=null;}}
+
+  /* ---------- UI ---------- */
+  const camList = $('camList'), actList = $('actList'), hud = $('hud');
+  function buildCams() {
+    camList.innerHTML = '';
+    let lastGroup = null;
+    for (const c of CAMERAS) {
+      if (c.group !== lastGroup) { lastGroup = c.group; const h = document.createElement('h4'); h.textContent = c.group; camList.appendChild(h); }
+      const b = document.createElement('button'); b.className = 'cam-btn'; b.dataset.cam = c.id; b.textContent = c.label;
+      b.addEventListener('click', () => {storyActor='';$('storyActor').value='';coldOpen=false;applyCameraPreset(c.id);});
+      camList.appendChild(b);
+    }
+    applyCameraPreset(CAMERAS[0].id);
+  }
+
+  const ACTIONS = [
+    { id: 'reset', label: '重置', run() { game.reset(); clockOn = false; clearScout(); } },
+    { id: 'prep', label: '开始准备 10s', run() { if (game.phase === 'idle') { game.startPrep(); clockOn = true; } } },
+    { id: 'skip', label: '跳过准备 → 开钟', run() { if (game.phase === 'idle') { game.startPrep(); game.tick(11); clockOn = true; } } },
+    { id: 'pause', label: '暂停/继续主钟', run() { if (game.phase === 'prep' || game.phase === 'gap' || game.phase === 'running') clockOn = !clockOn; } },
+    { id: 'chip1', label: '送第 1 枚芯片', run() { game.deliverChip(1, 'aye'); } },
+    { id: 'chip2', label: '送第 2 枚芯片', run() { game.deliverChip(2, 'cheng'); } },
+    { id: 'chip3', label: '送第 3 枚芯片', run() { game.deliverChip(3, 'ji'); } },
+    { id: 'takeKey', label: '周之之取钥', run() { game.takeKey('zhou'); } },
+    { id: 'insertKey', label: '林序插钥', run() { game.transferKey('zhou','lin');game.insertKey('lin'); } },
+    { id: 'outAye', label: '阿野越棕线（出局）', run() { game.crossLine('aye'); } },
+    { id: 'rescueDown', label: '陈默按住救援杆', run() { game.pressRescue('chen'); } },
+    { id: 'rescueUp', label: '松手（进度归零）', run() { game.releaseRescue(); } },
+    ...['first','second','third','rescue'].map((key,i)=>({id:'route_'+key,label:['勘景·第一趟 沙发底','勘景·第二趟 书桌下','勘景·第三趟 猫爪','勘景·救援安全侧'][i],run(){previewRoute(key)}})),
+    { id: 'demo', label: '抽象规则全部事件试排', run() { demoTrial(); } }
+  ];
+  const PALM_ORDER = [
+    ['zhou', '周之之'], ['lin', '林序'], ['cheng', '程希'], ['ji', '纪衡'], ['aye', '阿野'], ['chen', '陈默']
+  ];
+  const actButtons = {};
+  function buildActions() {
+    actList.innerHTML = '';
+    for (const a of ACTIONS) {
+      const b = document.createElement('button'); b.className = 'act-btn'; b.dataset.act = a.id; b.textContent = a.label;
+      b.addEventListener('click', () => { storyMode=false;storyPlaying=false;if(!a.id.startsWith('route_'))clearScout(); a.run(); refreshUI(); });
+      actList.appendChild(b); actButtons[a.id] = b;
+    }
+    const h = document.createElement('h4'); h.textContent = '掌印（本人，插钥后）'; actList.appendChild(h);
+    for (const [id, name] of PALM_ORDER) {
+      const b = document.createElement('button'); b.className = 'act-btn palm-btn'; b.dataset.palm = id; b.textContent = name;
+      b.addEventListener('click', () => { storyMode=false;storyPlaying=false;game.pressPalm(id); refreshUI(); });
+      actList.appendChild(b); actButtons['palm_' + id] = b;
+    }
+  }
+
+  function demoTrial() {
+    game.reset(); game.startPrep(); game.tick(11);
+    const adv=t=>{let delta=t-game.elapsed;if(delta>0)game.tick(delta)};
+    // Undated beats below are staging estimates; hard anchors derive from V6.1.
+    adv(480); game.deliverChip(1,'aye');
+    adv(690); game.crossLine('aye');
+    adv(710); game.pressRescue('zhou'); adv(712); game.releaseRescue();
+    adv(720); game.pressRescue('chen'); adv(765);
+    adv(820); game.deliverChip(2,'cheng');
+    adv(1720); game.deliverChip(3,'cheng');
+    adv(1730); game.takeKey('zhou'); adv(1732); game.transferKey('zhou','lin');game.insertKey('lin');
+    const times = {zhou:1780,lin:1784,cheng:1788,ji:1792,aye:1795,chen:1800};
+    for(const id of ['zhou','lin','cheng','ji','aye','chen']){adv(times[id]);game.pressPalm(id);}
+    clockOn=false; clearScout();
+  }
+
+  function previewRoute(key){
+    if(!Space.routes[key])return false;
+    clockOn=false; clearScout();
+    preview={key,elapsed:0,duration:Space.audit().routes[key].length/.16}; // 16cm/s scout speed
+    const points=Space.pointsFor(key).map(p=>new T.Vector3(p[0],.019,p[1]));
+    scoutLine=new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0xb64e35,depthTest:true}));
+    scene.add(scoutLine);
+    applyCameraPreset('top'); dirty=true; return true;
+  }
+
+  function updateRoute(dt){
+    if(!preview)return;
+    preview.elapsed=Math.min(preview.duration,preview.elapsed+dt);
+    const p=Space.routePosition(preview.key,preview.elapsed/preview.duration);
+    const first=hooks.people.children[0],y=Math.abs(p[0]-L.GREEN_MAT.x)<=L.GREEN_MAT.w/2&&Math.abs(p[1]-L.GREEN_MAT.z)<=L.GREEN_MAT.d/2?L.GREEN_MAT.h:0;
+    const current=[first.position.x,first.position.z];first.position.set(p[0],y,p[1]);
+    if(Math.hypot(p[0]-current[0],p[1]-current[1])>.0001)first.rotation.y=Math.atan2(p[0]-current[0],p[1]-current[1]);
+    $('summary').textContent='勘景 · '+({first:'第一趟 沙发底',second:'第二趟 书桌下',third:'第三趟 猫爪',rescue:'安全侧救援'}[preview.key])+' · '+Math.round(100*preview.elapsed/preview.duration)+'%（独立于比赛主钟）';
+    dirty=true;
+  }
+
+  function refreshUI() {
+    const s = game.getState();
+    // HUD
+    const phaseName = { idle: '未开始', prep: '准备期', gap: '空一秒', running: '主钟走', success: '挑战成功', failed: '挑战失败' }[s.phase] || s.phase;
+    $('phase').textContent = phaseName + (s.phase === 'prep' ? ' · ' + Math.ceil(s.prepLeft) + 's' : '');
+    $('clock').textContent = s.phase === 'success' ? EP01Game.fmt(s.successAt) : EP01Game.fmt(s.elapsed);
+    $('clock').className = 'clock ' + s.phase;
+    $('summary').textContent = game.getSummaryText();
+    // chips / key / palms
+    document.querySelectorAll('[data-act^="chip"]').forEach(b => {
+      const i = Number(b.dataset.act.slice(4)) - 1;
+      b.classList.toggle('done', !!s.chips[i]);
+    });
+    actButtons.takeKey.classList.toggle('done', s.keyTakenBy === 'zhou');
+    actButtons.insertKey.classList.toggle('done', s.keyInserted);
+    for (const [id] of PALM_ORDER) {
+      const b = actButtons['palm_' + id];
+      b.classList.toggle('done', s.palms[id] != null);
+      b.classList.toggle('out', !!s.out[id]);
+    }
+    actButtons.outAye.classList.toggle('out', !!s.out.aye);
+    actButtons.rescueDown.classList.toggle('done', s.rescue.active);
+    if(storyMode){dirty=true;return;}
+    // 世界可视化
+    for (let i = 0; i < 3; i++) { const r = hooks['slotRing' + (i + 1)]; if (r) r.material.color.set(s.chips[i] ? 0x6fe0a8 : 0x55605c); }
+    PALM_ORDER.forEach(([id], i) => { const r = hooks['palmRing' + i]; if (r) r.material.color.set(s.palms[id] != null ? 0x6fe0a8 : 0xd8d8d8); });
+    if (hooks.key) hooks.key.visible = s.keyReady&&!s.keyInserted;
+    for(let i=1;i<=3;i++){const c=hooks['chip'+i],origin=L.CHIPS[i-1],slot=hooks['slot'+i];if(c)c.position.set(s.chips[i-1]?slot.position.x:origin.x,s.chips[i-1]?.021:.012,s.chips[i-1]?slot.position.z:origin.z);}
+    if(hooks.robot){const p=Space.robotPosition(s.elapsed);hooks.robot.position.set(p[0],0,p[1]);}
+
+    if (hooks.pod) hooks.pod.material.color.set(s.outCount > 0 ? 0xffd9cf : 0xd9f2f4);
+    if (hooks.leverRing) hooks.leverRing.material.color.set(s.rescue.active ? 0xffc35a : 0x6fe0a8);
+    // 人物标记：出局者移到避险点旁（可视化）
+    const people = hooks.people;
+    if (people&&!preview&&!storyMode) for (const [pi,p] of people.children.entries()) {
+      const id = p.name.replace('person_', '');
+      const out = !!s.out[id];
+      p.visible = true;
+      p.position.y=out?.012:L.GREEN_MAT.h;
+      p.position.x = out ? (L.POD.x + (pi%2-.5)*.026) : (p.userData.bx != null ? p.userData.bx : (p.userData.bx = p.position.x));
+      p.position.z = out ? (L.POD.z + (Math.floor(pi/2)-1)*.025) : (p.userData.bz != null ? p.userData.bz : (p.userData.bz = p.position.z));
+    }
+    // buttons disabled states
+    actButtons.prep.disabled = !(s.phase === 'idle' || s.phase === 'prep');
+    actButtons.skip.disabled = s.phase !== 'idle';
+    actButtons.chip1.disabled = s.phase !== 'running' || s.chips[0];
+    actButtons.chip2.disabled = s.phase !== 'running' || s.chips[1];
+    actButtons.chip3.disabled = s.phase !== 'running' || s.chips[2];
+    actButtons.takeKey.disabled = s.phase !== 'running' || !s.keyReady || !!s.keyTakenBy;
+    actButtons.insertKey.disabled = s.phase !== 'running' || !s.keyTakenBy || s.keyInserted;
+    actButtons.outAye.disabled = s.phase !== 'running' || !!s.out.aye;
+    actButtons.rescueDown.disabled = s.phase !== 'running' || s.outCount === 0 || !!s.out.chen || (s.rescue.active && s.rescue.holder === 'chen');
+    actButtons.rescueUp.disabled = !s.rescue.active;
+    for (const [id] of PALM_ORDER) {
+      const b = actButtons['palm_' + id];
+      b.disabled = s.phase !== 'running' || !s.keyInserted || !!s.out[id] || s.palms[id] != null;
+    }
+    dirty = true;
+  }
+
+  /* ---------- 主循环 ---------- */
+  function fmtTime(t){return t<0?'准备 '+Math.ceil(-t)+'s':Game.fmt(t)}
+  function applyStoryCamera(q){
+    if(!storyActor)return;
+    const p=q.players[storyActor];if(!p)return;
+    const y=p.y+.027,lookYaw=p.target?Math.atan2(p.target[0]-p.p[0],p.target[2]-p.p[1]):p.yaw;
+    camera.near=.0005;camera.fov=66;localSun.visible=true;localSun.target.position.set(p.p[0],p.y,p.p[1]);localSun.position.set(p.p[0]-.75,p.y+1.2,p.p[1]+.75);camera.position.set(p.p[0],y,p.p[1]);camera.lookAt(p.p[0]+Math.sin(lookYaw)*.20,y-.006,p.p[1]+Math.cos(lookYaw)*.20);camera.updateProjectionMatrix();world.ceiling.visible=true;
+  }
+  function seekStory(t,keepCamera=true){
+    if(!Number.isFinite(t))return false;storyMode=true;clearScout();clockOn=false;
+    storyT=Math.max(-11,Math.min(1800,t));
+    const q=Story.sample(storyT);stageView.render(q);
+    if(hooks.robot){const p=Space.robotPosition(Math.max(0,storyT));hooks.robot.position.set(p[0],0,p[1]);}
+    if(!keepCamera)applyCameraPreset(q.beat.camera);if(coldOpen&&!storyActor){camera.position.set(-3.86,.042,2.91);camera.near=.0005;camera.fov=72;camera.lookAt(-3.70,.039,2.83);camera.updateProjectionMatrix();}applyStoryCamera(q);
+    $('storyTime').value=storyT;$('storyBeat').value=coldOpen?'01':q.beat.id;
+    $('storyReadout').textContent='EP01-'+q.beat.id+' · '+fmtTime(storyT)+' · 芯 '+q.chips.filter(Boolean).length+'/3 · 掌 '+q.palms.filter(Boolean).length+'/6'+(q.rescueActive?' · 救援剩 '+q.rescue.toFixed(1)+'s':'');
+    $('phase').textContent=q.phase==='success'?'挑战成功':storyT<0?'准备':'分场预演';$('clock').textContent=storyT<0?'00:00':Game.fmt(storyT);
+    $('summary').textContent=q.beat.label+' · '+$('storyReadout').textContent;if(coldOpen){$('phase').textContent='冷开 · 剪辑视图';$('clock').textContent='未计时';$('storyReadout').textContent='EP01-01 · 与首芯回收同一空间事件（不新增一趟）';}dirty=true;
+    return true;
+  }
+  function drawActorPaths(){
+    if(stagePaths){scene.remove(stagePaths);stagePaths.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});stagePaths=null;}
+    if(!$('storyPaths').checked)return;
+    const q=Story.sample(storyT),b=q.beat;stagePaths=new T.Group();stagePaths.name='sixActorPaths';
+    const colors=[0xd25835,0xd8ba71,0x976bb3,0xc93636,0x4284b5,0x9da8b1];
+    Story.ids.forEach((id,i)=>{const pts=[];let prev=Story.at(id,b.start).p;for(let k of Story.tracks[id]){if(k.t<=b.start||k.t>=b.end)continue;if(k.cut){prev=k.p;continue;}pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(k.p[0],Story.floorHeight(k.p)+.014,k.p[1]));prev=k.p;}const end=Story.at(id,b.end).p;pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(end[0],Story.floorHeight(end)+.014,end[1]));if(pts.length)stagePaths.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:colors[i],transparent:true,opacity:storyActor&&storyActor!==id?.25:1})));});scene.add(stagePaths);dirty=true;
+  }
+  function selectBeat(id){if(id==='01'){coldOpen=true;storyPlaying=false;storyEnd=495;seekStory(480,false);return true;}coldOpen=false;const b=Story.beats.find(b=>b.id===id);if(!b)return false;storyPlaying=false;storyEnd=b.end;seekStory(b.start,false);drawActorPaths();return true;}
+  function initStory(){
+    const beat=$('storyBeat'),actor=$('storyActor');const cold=document.createElement('option');cold.value='01';cold.textContent='01-01 冷开 · 首芯回收同一事件';beat.appendChild(cold);
+    for(const b of Story.beats){const x=document.createElement('option');x.value=b.id;x.textContent='01-'+b.id+' '+b.label;beat.appendChild(x)}
+    for(const id of Story.ids){const x=document.createElement('option');x.value=id;x.textContent=Story.names[id]+' · 3cm 眼高';actor.appendChild(x)}
+    beat.addEventListener('change',()=>selectBeat(beat.value));
+    $('storyTime').addEventListener('input',e=>{coldOpen=false;storyPlaying=false;storyEnd=1800;seekStory(Number(e.target.value))});
+    $('storyPlay').addEventListener('click',()=>{storyMode=true;if(storyT>=storyEnd-.001&&coldOpen){seekStory(480);}else if(storyT>=storyEnd-.001){const b=Story.beats.find(b=>b.id===beat.value)||Story.beats[0];storyEnd=b.end;seekStory(b.start)}storyPlaying=!storyPlaying;$('storyPlay').textContent=storyPlaying?'⏸ 暂停':'▶ 播放场次'});
+    actor.addEventListener('change',()=>{storyActor=actor.value;seekStory(storyT);drawActorPaths()});$('storyPaths').addEventListener('change',()=>{drawActorPaths();if($('storyPaths').checked){storyActor='';actor.value='';applyCameraPreset('top');}});
+    selectBeat('04');
+  }
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+    camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); dirty = true;
+  }
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange',()=>{lastNow=performance.now();if(document.hidden){storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';}});
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
+    if(storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1;seekStory(Math.min(storyEnd,storyT+rawDt*speed));if(storyT>=storyEnd){storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';}}
+    if(!storyMode&&preview)updateRoute(dt);
+    if (!storyMode && !preview && clockOn && (game.phase === 'prep' || game.phase === 'gap' || game.phase === 'running')) {
+      game.tick(dt); refreshUI();
+    }
+    if (dirty) { renderer.render(scene, camera); dirty = false; }
+  }
+
+  /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
+  function studioState() {
+    const s = storyMode?Story.ruleAt(storyT):game.getState();
+    const items = [
+      { id: 'ep01:prep', label: '开始准备 10s', type: 'button', disabled: !(s.phase === 'idle' || s.phase === 'prep') },
+      { id: 'ep01:skip', label: '跳过准备 → 开钟', type: 'button', disabled: s.phase !== 'idle' },
+      { id: 'ep01:pause', label: '暂停/继续主钟', type: 'button', disabled: !(s.phase === 'prep' || s.phase === 'gap' || s.phase === 'running') },
+      { id: 'ep01:chip:1', label: '送第 1 枚芯片', type: 'button', active: !!s.chips[0], disabled: s.phase !== 'running' || s.chips[0] },
+      { id: 'ep01:chip:2', label: '送第 2 枚芯片', type: 'button', active: !!s.chips[1], disabled: s.phase !== 'running' || s.chips[1] },
+      { id: 'ep01:chip:3', label: '送第 3 枚芯片', type: 'button', active: !!s.chips[2], disabled: s.phase !== 'running' || s.chips[2] },
+      { id: 'ep01:takeKey', label: '周之之取钥', type: 'button', active: s.keyTakenBy === 'zhou', disabled: s.phase !== 'running' || !s.keyReady || !!s.keyTakenBy },
+      { id: 'ep01:insertKey', label: '林序插钥', type: 'button', active: s.keyInserted, disabled: s.phase !== 'running' || !s.keyTakenBy || s.keyInserted },
+      { id: 'ep01:out:aye', label: '阿野越棕线（出局）', type: 'button', active: !!s.out.aye, disabled: s.phase !== 'running' || !!s.out.aye },
+      { id: 'ep01:rescueDown:chen', label: '陈默按住救援杆', type: 'button', active: s.rescue.active && s.rescue.holder === 'chen', disabled: s.phase !== 'running' || s.outCount === 0 || s.out.chen },
+      { id: 'ep01:rescueUp', label: '松手（进度归零）', type: 'button', disabled: !s.rescue.active },
+      { id: 'ep01:demo', label: '抽象规则全部事件试排', type: 'button' }
+    ];
+    for (const [id, name] of PALM_ORDER) items.push({ id: 'ep01:palm:' + id, label: '掌印 ' + name, type: 'button', active: s.palms[id] != null, disabled: s.phase !== 'running' || !s.keyInserted || !!s.out[id] || s.palms[id] != null });
+    return {
+      cameras: CAMERAS.map(c => ({ id: c.id, label: c.label, group: c.group, active: c.id === activeCamId })),
+      activeCamera: activeCamId,
+      groups: [{id:'route',label:'分场预演',items:[...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',active:storyMode&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:play',label:'播放/暂停',type:'button',active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排', items }],
+      nativePanel: { available: false, open: false },
+      readout: { phase: s.phase, clock: s.clock, summary: storyMode?$('storyReadout').textContent:game.getSummaryText(), running: storyMode?storyPlaying:s.phase === 'running' }
+    };
+  }
+  function invoke(id, value) {
+    if (typeof id !== 'string' || !id.startsWith('ep01:')) return false;
+    const cmd = id.slice(5);
+    if(cmd.startsWith('story:')){const id=cmd.slice(6);if(id==='play'){storyPlaying=!storyPlaying;return true;}if(id==='seek'){seekStory(Number(value));return true;}return selectBeat(id);}
+    if(cmd.startsWith('route:')){storyMode=false;storyPlaying=false;return previewRoute(cmd.slice(6));}
+    storyMode=false;storyPlaying=false;
+    clearScout();
+    if (cmd === 'reset') { game.reset(); clockOn = false; }
+    else if (cmd === 'prep') { if (game.phase === 'idle') { game.startPrep(); clockOn = true; } else if (game.phase === 'prep') clockOn = !clockOn; }
+    else if (cmd === 'skip') { if (game.phase === 'idle') { game.startPrep(); game.tick(11); clockOn = true; } }
+    else if (cmd === 'pause') { if (['prep', 'gap', 'running'].includes(game.phase)) clockOn = !clockOn; }
+    else if (cmd.startsWith('chip:')) { const r = game.deliverChip(Number(cmd.slice(5)),['aye','cheng','ji'][Number(cmd.slice(5))-1]); if (!r.ok) return false; }
+    else if (cmd === 'takeKey') { if (!game.takeKey('zhou').ok) return false; }
+    else if (cmd === 'insertKey') { if(game.keyTakenBy==='zhou')game.transferKey('zhou','lin');if (!game.insertKey('lin').ok) return false; }
+    else if (cmd.startsWith('palm:')) { if (!game.pressPalm(cmd.slice(5)).ok) return false; }
+    else if (cmd.startsWith('out:')) { if (!game.crossLine(cmd.slice(4)).ok) return false; }
+    else if (cmd.startsWith('rescueDown:')) { if (!game.pressRescue(cmd.slice(11)).ok) return false; }
+    else if (cmd === 'rescueUp') { if (!game.releaseRescue().ok) return false; }
+    else if (cmd === 'demo') { demoTrial(); }
+    else return false;
+    refreshUI();
+    return true;
+  }
+
+  window.EP01 = {
+    ready: true, version: 'V6', scene: 'ep01',
+    game,
+    getState: () => storyMode?Story.ruleAt(storyT):game.getState(),
+    story: {seek:seekStory,select:selectBeat,sample:Story.sample,actors:stageView.actors,view:stageView,beats:Story.beats},
+    auditSpace:()=>Space.audit(),
+    previewRoute,
+    getSummary: () => game.getSummaryText(),
+    getStudioState: studioState,
+    setCamera: id => { if (!CAMERAS.some(c => c.id === id)) return false; applyCameraPreset(id); return true; },
+    invoke,
+    capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); },
+    renderer, camera, scene, world, localSun
+  };
+  window.__OWCapture = { kind: 'ep01', ready: true, capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); } };
+
+  /* ---------- 启动 ---------- */
+  buildCams(); buildActions(); resize(); refreshUI(); initStory();
+  $('collapse').addEventListener('click', () => document.body.classList.toggle('collapsed'));
+  if ($('loading')) $('loading').style.display = 'none';
+  requestAnimationFrame(frame);
+  window.EP01Boot = { ready: true, at: performance.now() };
+})();

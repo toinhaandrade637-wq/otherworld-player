@@ -1,0 +1,27 @@
+{
+  "scope": "six actor tracks at 25ms, physical envelopes; actual triangle probe separate",
+  "samples": 72441,
+  "distancesM": {
+    "aye": 56.615393010735566,
+    "zhou": 55.72407107678494,
+    "cheng": 55.13026383180288,
+    "ji": 55.04983129227942,
+    "chen": 56.13193422363528,
+    "lin": 55.10980772612782
+  },
+  "maxSpeedMps": 0.12860728270760993,
+  "minPlayerCentreGapM": 0.026000000000000245,
+  "minStaticClearanceM": 0.013999999999999624,
+  "robotClearanceM": 0.06315317079952985,
+  "spoolSweptBandClearanceM": 0.036999999999999915,
+  "spoolMax25msStepM": 0.004589389937688203,
+  "chipMax25msStepM": 0.004589389937688203,
+  "rule": {
+    "rescue720to765": true,
+    "interruptionResets": true,
+    "firstHazardPriority": true,
+    "verifiedOwnerHandoff": true,
+    "lastPalm1800": true,
+    "late1801Fails": true
+  }
+}
