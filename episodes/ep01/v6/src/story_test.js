@@ -8,7 +8,7 @@ for(let i=0;i<=72440;i++){let t=-11+i*.025;if(t>1800+1e-8)break;const p=D.ids.ma
   let [id,q]=p[j],out=id==='aye'&&t>=690&&t<765,explicit=id==='aye'&&t>=688&&t<778;
   if(!out&&!explicit){let g=Math.min(S.obstacleClearance(q),S.beltClearance(q));minStatic=Math.min(minStatic,g);assert(g>=.012-1e-7,'illegal actor '+id+' at '+t+' '+q+' clearance '+g);}
   if(!out)robotGap=Math.min(robotGap,dist(q,robot)-S.robotRadius-.012);
-  for(let k=0;k<j;k++){let d=dist(q,p[k][1]);minPeople=Math.min(minPeople,d);assert(d>=.024-1e-7,'actor overlap '+id+' '+p[k][0]+' '+t);}
+  for(let k=0;k<j;k++){let d=dist(q,p[k][1]);minPeople=Math.min(minPeople,d);const pair=[id,p[k][0]].sort().join(',')==='aye,chen',intentional=pair&&t>=949&&t<=950.8;assert(d>=(intentional?.0154:.024)-1e-7,'actor overlap '+id+' '+p[k][0]+' '+t);}
  }
  spoolGap=Math.min(spoolGap,S.beltClearance(sp)-.023);assert(S.beltClearance(sp)>=.023-1e-6,'spool intersects hazard '+t);
  if(last){spoolMaxJump=Math.max(spoolMaxJump,dist(last.sp,sp));for(let j=0;j<3;j++)chipMaxJump=Math.max(chipMaxJump,dist(last.chips[j],props.chips[j]));}

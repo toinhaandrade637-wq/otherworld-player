@@ -1,0 +1,75 @@
+{
+  "status": "NATIVE_FINITE_SAMPLES_PASS_NOT_FORMAL_COMBINED",
+  "cat": "V33 CC0 genuine short-hair retarget",
+  "geometry": {
+    "vertices": 83336,
+    "triangles": 123141,
+    "bones": 55
+  },
+  "actorCandidateStorySHA256": "f16473a61b30124dd1a19f63edc1cc6e3f2066045bb521b6344387a9d298517b",
+  "integratedStorySHA256": "6f41032b5dcfdacf99ea04645e2919cbb7794889747ab0f8f754bd0a7a6abe82",
+  "storyDelta": "one trailing whitespace cleanup, source semantics unchanged",
+  "patchSHA256": "5672a815bf3c883ffbf0dde5e859f83c9f50a49ca9a8ee60c26fdbdba5087c00",
+  "previousFailuresRetained": true,
+  "actualSampledTimeCount": 1251,
+  "strictSurfaceCrossings": 0,
+  "highRiskContainmentFrames": 39,
+  "actualHumanVertexSamples": 27096,
+  "ambiguousAxialRayPairsResolvedWithTwoInclinedPairs": 4,
+  "confirmedInsidePoints": 0,
+  "nativeTowFrames": 249,
+  "nativeTowMaxHandErrorM": 1.4895568567508484e-15,
+  "nativeTowMaxEndpointErrorM": 1.1316919093125582e-07,
+  "limitations": "Finite sampled native geometry, not continuous proof or full browser combined scene. All rule and live-anchor trajectories compared separately; final true rendered game and scene acceptance still required.",
+  "proofs": [
+    {
+      "name": "critical-actual-skin.json.gz",
+      "rawSha256": "a3e7b1e994c4e668a27952e8b131a51379e8c377debcdae0a71656655549a0d7",
+      "rawBytes": 979607,
+      "count": 215,
+      "type": "original-failed-witness"
+    },
+    {
+      "name": "contained-actual-skin.json.gz",
+      "rawSha256": "71b1c6a5f81a491e4583683eb6912d4f6c820f2d1390e50adc7d4690e01a11c8",
+      "rawBytes": 120038,
+      "count": 22,
+      "type": "original-failed-witness"
+    },
+    {
+      "name": "critical-paw-clear-v3.json.gz",
+      "rawSha256": "e54d48d74320ca0e9934a87a8c31d2475981c9366aca404cfe38890ec37894f6",
+      "rawBytes": 978209,
+      "count": 215,
+      "type": "corrected-native-samples"
+    },
+    {
+      "name": "dense-paw-clear-v3.json.gz",
+      "rawSha256": "4a69a27adce4b5ae0631b8dcd6b9b9b2a105c784d5459ef392c08bbca558126c",
+      "rawBytes": 1603975,
+      "count": 355,
+      "type": "corrected-native-samples"
+    },
+    {
+      "name": "whole-cat-walk-v3.json.gz",
+      "rawSha256": "32a26dc967dbf2a409d4ac80d57c49b116a49db4f97ef06aca71deade133a23c",
+      "rawBytes": 3144395,
+      "count": 681,
+      "type": "corrected-native-samples"
+    },
+    {
+      "name": "contained-paw-clear-v3-resolved.json.gz",
+      "rawSha256": "a103630d5647d1192d7e5414e9b37ba169ac5938cf46d50489749f12edd5d5bf",
+      "rawBytes": 210857,
+      "count": 39,
+      "type": "corrected-native-samples"
+    },
+    {
+      "name": "tow-paw-clear-v3-corrected.json.gz",
+      "rawSha256": "e84d8efbf5d4c8938f07dc4ff5eca045b0de4ef6d90ccb2e8906b3b9b26fc922",
+      "rawBytes": 105817,
+      "count": 249,
+      "type": "corrected-native-samples"
+    }
+  ]
+}

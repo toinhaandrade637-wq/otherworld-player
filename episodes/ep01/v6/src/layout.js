@@ -129,6 +129,13 @@
     { id:'cup_floor',label:'杯壁 / 猫影 · 人物眼高',group:'贴地',pos:[.57,.035,1.48],target:[.73,.041,1.32],fov:56 },
     { id:'desk_under',label:'书桌下 · 轴 / 斜缝 / 板后芯',group:'贴地',pos:[3.84,.13,1.67],target:[4.32,.038,1.43],fov:61 },
     { id:'pod_hook',label:'仓外 · 鞋带钩与人物手腕',group:'贴地',pos:[4.14,.074,1.71],target:[4.27,.020,1.62],fov:45 },
+    { id:'desk_push',label:'斜缝 · 阿野逐段推轴',group:'贴地',pos:[3.39,.090,1.42],target:[3.49,.015,1.33],fov:53 },
+    { id:'desk_unwind',label:'摇柄与翻扣 · 真人接触',group:'贴地',pos:[3.43,.070,1.42],target:[3.50,.012,1.35],fov:52 },
+    { id:'route_sketch',label:'地板路线 · 纸笔交接',group:'贴地',pos:[.915,.080,1.735],target:[.947,.018,1.637],fov:50 },
+    { id:'carrier_watch',label:'运输 · 实际吊带与步态跟拍',group:'贴地',pos:[3.58,.094,1.60],target:[3.646,.025,1.53],fov:50 },
+    { id:'green_cargo',label:'三芯 · 实体握持与入槽',group:'贴地',pos:[-3.738,.081,2.681],target:[-3.738,.029,2.795],fov:55 },
+    { id:'green_key',label:'真实钥匙 · 双手交接与锁孔',group:'贴地',pos:[-3.642,.076,2.876],target:[-3.72,.027,2.873],fov:51 },
+    { id:'green_relationship',label:'绿垫 · 肩碰肩',group:'贴地',pos:[-3.86,.070,2.97],target:[-3.79,.029,2.89],fov:50 },
     { id:'cat_hook',label:'椅脚 · 布环与木刺',group:'贴地',pos:[1.32,.065,1.46],target:[1.50,.024,1.64],fov:58 },
     { id:'green_slots',label:'绿垫 · 三槽 / 钥匙 / 六掌',group:'贴地',pos:[-3.54,.12,2.66],target:[-3.72,.017,2.87],fov:59 },
     { id: 'top',      label: '正俯视 · 校核',        group: '校核', pos: [0, 14, 0.15], target: [0, 0, 0.15], fov: 38, hideCeiling: true }

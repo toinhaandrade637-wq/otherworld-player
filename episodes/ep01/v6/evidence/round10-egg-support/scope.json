@@ -1,0 +1,14 @@
+{
+  "status": "NATIVE_CANDIDATE_NOT_GPU_VERIFIED",
+  "patchSHA256": "31a685bd46a9e485ed8711954582aaa710528fabba60fa7c79ee2e1c591a8a4d",
+  "actualRays": 4992,
+  "oldExposedMountPixels": 123,
+  "oldExposedRodPixels": 5,
+  "candidateExposedMountAndRodPixels": 0,
+  "unchangedSeatCushionAndSeatPanHits": [
+    588,
+    1702
+  ],
+  "rawSHA256": "e74d973068232ae7daaa146a869744aa8b13907c78f88022692c2aa885130fb9",
+  "scope": "Actual installation plates/rod lower anchors altered inside the original 21mm shell. Structural top anchor points, dimensions, real seat pan & cushion unchanged. Actual GPU and normal portal walk regression pending."
+}

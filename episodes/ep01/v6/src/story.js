@@ -16,6 +16,15 @@
   slot:[[-3.772,2.792],[-3.72,2.792],[-3.668,2.792]],key:[-3.72,2.86],lock:[-3.72,2.885],
   cups:[.70,1.32],catHook:[1.50,1.64],catPaw:[1.216,1.690],safeToe:[3.50,1.295],dangerToe:[3.50,1.279]
  };
+ const deskRisk=[3.47,1.307],deskSafe=[3.50,1.335],deskPushCycles=[[674,675.1],[675.55,676.65],[677.1,678.2],[678.65,679.75]];
+ const deskPushPoint=u=>[deskRisk[0]+(deskSafe[0]-deskRisk[0])*u,deskRisk[1]+(deskSafe[1]-deskRisk[1])*u],deskPushFeet=i=>{const p=deskPushPoint((i+.5)/4);return[p[0]-.0125,p[1]+.023];};
+ const deskPushing=t=>deskPushCycles.some(w=>t>=w[0]&&t<w[1]);
+ function deskPushedAt(t){for(let i=0;i<deskPushCycles.length;i++){const [a,b]=deskPushCycles[i];if(t<a)return deskPushPoint(i/4);if(t<=b)return deskPushPoint((i+(t-a)/(b-a))/4);}return deskSafe.slice();}
+ const deliveryStages=[[-3.782,2.775],[-3.730,2.775],[-3.678,2.775]],deliveryFeet=[[-3.8016,2.7849],[-3.7496,2.7849],[-3.6976,2.7849]];
+ const cargoPlan=[
+ {chip:1,pick:300,take:330,reach:476.60,grab:476.95,carry:477.4,arrive:479.1,done:480,owner:'aye'},
+ {chip:2,pick:782,take:790,reach:935.30,grab:935.65,carry:936.0,arrive:937.4,done:938,owner:'cheng'},
+ {chip:3,pick:1613.6,take:1618,reach:1751.10,grab:1751.45,carry:1751.8,arrive:1754.4,done:1755,owner:'cheng'}];
  const order=['zhou','lin','cheng','ji','aye','chen'];
  const palms=Object.fromEntries(order.map((id,i)=>[id,[-3.72+(i-2.5)*.031,2.942]]));
  const palmFeet=Object.fromEntries(order.map(id=>[id,[palms[id][0],2.950]]));
@@ -99,25 +108,43 @@
  // Lin clears the physical front paw footprint before it presses the ramp.
  // Keep the pre-existing live entry marks at t=71 untouched.
  goLocal('lin',73,76,[-3.825,.438]);
- goLocal('aye',395,397,[-3.86,.28]);/* Chen stays outside the paw until the cat withdraws. */goLocal('cheng',399,401,dest('cheng','sofa'));
+ // With the incoming giant paw, both nearby actors clear its true swept
+ // skin while neither is yet gripping the tension cloth; return only
+ // after the stationary paw has settled.
+ goLocal('aye',82,83.4,[-3.824,.285]);goLocal('zhou',83.5,85,[-3.782,.277]);
+ goLocal('ji',85.1,86.4,[-3.780,.305]);
+ goLocal('aye',88.3,89.8,sofaFeet.aye);goLocal('ji',88.4,89.6,dest('ji','sofa'));goLocal('zhou',90,91.4,dest('zhou','sofa'));
+ // A giant paw withdraws before people re-form. Keep the hair/body and
+ // sleeves outside the actual moving skin, not merely outside its marker.
+ goLocal('zhou',386,388,[-3.782,.277]);goLocal('ji',388.1,389.5,[-3.780,.305]);goLocal('aye',395,397,[-3.86,.28]);
  // The board/roll is worked at the same end of the sofa; roles are stationary
  // on assigned marks, then approach hand anchors with the native cast solver.
  // Leave the actual paw footprint empty through withdrawal. Re-form only
  // after its toe marker has moved back, then tow the chip to the mat.
- goLocal('aye',406.1,407,dest('aye','sofa'));
+ goLocal('aye',406.1,407,dest('aye','sofa'));goLocal('ji',407.05,408,dest('ji','sofa'));
  goLocal('chen',407.1,408,dest('chen','sofa'));
- goLocal('lin',408.1,409.1,dest('lin','sofa'));
- group(409.2,477,routeToSofa.slice().reverse());
+ go('lin',408.1,409.1,[[-3.765,.445],[-3.765,.386],dest('lin','sofa')]);
+ goLocal('cheng',408.2,410.3,dest('cheng','sofa'));goLocal('zhou',410.35,411.5,dest('zhou','sofa'));
+ group(412.2,474,routeToSofa.slice().reverse());
  // Carrier reaches the actual recess, pauses through the cat reaction,
  // then restores the route formation before the next trip.
- const slotFeet=[[-3.772,2.810],[-3.72,2.810],[-3.668,2.810]];
- goLocal('aye',477.15,479.0,slotFeet[0]);
+ const slotFeet=[[-3.772,2.804],[-3.72,2.804],[-3.668,2.804]];
+ go('aye',474.1,476.6,[[deliveryFeet[0][0],2.824],deliveryFeet[0]]);
+ go('aye',477.4,479.1,[[deliveryFeet[0][0],2.820],[slotFeet[0][0],2.820],slotFeet[0]]);
  goLocal('aye',492,494.2,dest('aye','green'));
- group(495,630,routeToDesk);
+ group(498,627,routeToDesk);
+ // Ji steps to the outer, real return-loop grip; his shoes stay
+ // clear of the newly wound drum while his hand tightens the cloth.
+ goLocal('ji',638,641,[4.108,1.58]);goLocal('ji',652.2,654,dest('ji','desk'));
  // Aye's heel incident is the only scripted dangerous path. He first moves
  // the spool onto legal floor, then the system moves him into the refuge.
- go('aye',652,684,[A.safeToe]);go('aye',688,689.999,[A.dangerToe]);put('aye',690,[pod.x-.027,pod.z],true);
+ go('aye',652,674,[deskPushFeet(0)]);
+ for(let i=0;i<3;i++){const a=deskPushFeet(i),b=deskPushFeet(i+1);go('aye',deskPushCycles[i][1],deskPushCycles[i+1][0],i===2?[[a[0]-.003,a[1]+.004],[b[0]-.003,b[1]+.004],b]:[b]);}
+ go('aye',680.1,684,[[3.48,1.39],[3.535,1.39],[3.535,1.295],A.safeToe]);go('aye',688,689.999,[A.dangerToe]);put('aye',690,[pod.x-.027,pod.z],true);
  // Rescue: support poses, same person for forty-five seconds, no interrupted switch.
+ // Ji physically reaches the safe shaft ferrule, unwinds it twice,
+ // then returns to the rescue-side formation while the others wait.
+ goLocal('ji',690.5,698.8,[3.505,1.3675]);goLocal('ji',702.2,710.5,dest('ji','desk'));
  goLocal('zhou',704,709.6,A.leverFoot);goLocal('zhou',712,714,dest('zhou','desk'));
  goLocal('chen',716,719.6,A.leverFoot);
  // Zhou approaches on the outer side and restrains her urge to help; only Chen touches.
@@ -125,24 +152,46 @@
  // Chen taps the wooden base twice after release, then clears Aye's exit.
  goLocal('chen',767.7,772,dest('chen','desk'));
  // The door opens visibly before Aye walks out, following two taps.
- go('aye',770,773,[[pod.x-.027,pod.z+.028],[pod.x-.09,pod.z+.028],[pod.x-.115,pod.z+.028]]);goLocal('aye',773,778,dest('aye','desk'));
- group(790,935,routeToDesk.slice().reverse());
- goLocal('aye',935,935.7,[-3.770,2.824]);
- goLocal('zhou',935.75,936.35,[-3.669,2.824]);
- goLocal('cheng',936.4,937.4,slotFeet[1]);
+ // Chen follows the other safe side to the actual buckle after the
+ // two taps, turns its hinge, and returns without passing Aye's tow lane.
+ go('chen',772.2,778.7,[[3.5112583302491975,1.3415]]);
+ go('chen',779.5,780.7,[[3.535,1.342],[3.535,1.295],[3.4887416697508025,1.295],[3.4887416697508025,1.3285]]);
+ go('chen',781.4,789.6,[[3.475,1.38],[3.506,1.45],[4.0,1.65],dest('chen','desk')]);
+ go('aye',770,773,[[pod.x-.027,pod.z+.028],[pod.x-.09,pod.z+.028],[pod.x-.115,pod.z+.028]]);goLocal('aye',773,780.7,[3.53,1.36]);
+ go('aye',781.5,786.5,[[4.11,1.495]]);
+ go('aye',786.6,787.45,[[4.11,1.514],[4.062,1.514],dest('aye','desk')]);
+ group(793,932,routeToDesk.slice().reverse());
+ goLocal('aye',932.05,933.0,[-3.800,2.840]);
+ goLocal('zhou',933.05,933.7,[-3.669,2.824]);
+ goLocal('cheng',933.8,935.3,deliveryFeet[1]);
+ go('cheng',936,937.4,[[deliveryFeet[1][0],2.820],[slotFeet[1][0],2.820],slotFeet[1]]);
  goLocal('cheng',939,941.1,dest('cheng','green'));
  goLocal('zhou',941.3,942.1,dest('zhou','green'));
  goLocal('aye',942.2,943,dest('aye','green'));
+ // Brief relationship beat after the real second chip is slotted.
+ // Both leave the crowded green marks before the intentional shoulder
+ // contact; feet stay planted, native torso leans carry the touch.
+ const shoulderA=[-3.790,2.875],shoulderC=[-3.790,2.902],shoulderTouch=[-3.790,2.8864];
+ goLocal('aye',943.2,946.2,shoulderA);
+ goLocal('chen',946.3,948.3,shoulderC);
+ go('aye',949,949.6,[shoulderTouch]);go('aye',950.2,950.8,[shoulderA]);
+ goLocal('aye',951,954,dest('aye','green'));goLocal('chen',954.1,957.1,dest('chen','green'));
  // The second ability is a 0.50m maximum line-of-sight action.
  // The cup is metres from the mat in the reference-size room. Stop
  // physically at its wall before the third-chip work rather than
  // burning her charge while she is still on the green plate.
- group(1005,1105,[...routeToCat.slice(0,-1),cupWait]);
+ group(1008,1105,[...routeToCat.slice(0,-1),cupWait]);
  // Cheng has her own clear observation lane; others wait without blocking
  // the real eye ray to the cup wall.
- goLocal('cheng',1105,1108,[.60,1.31]);
+ goLocal('cheng',1105,1108,[.808,1.394]);
  goLocal('cheng',1118,1120,add(cupWait,offsets.cheng));
- group(1120,1128,[cupWait,A.cat]);
+ group(1120,1125,[cupWait,A.cat]);
+ // Aye comes around the outside of the back row to receive Lin's
+ // small pencil, then returns along the same clear aisle. He never threads
+ // through Chen/Lin's feet while they hold the sketch on the floor.
+ goLocal('lin',1128,1129.4,[.955,1.631]);goLocal('lin',1136.3,1137.4,dest('lin','cat'));
+ go('aye',1128.1,1138.1,[[.88,1.554],[.88,1.67],[.940,1.646]]);
+ go('aye',1144.2,1154,[[.88,1.67],[.88,1.554],dest('aye','cat')]);
  // The ring actually hangs on the left underside support of the pink
  // chair, not in space half a metre from it. Ji arcs in front of the
  // cat's two front paws and returns via the same checked outside lane.
@@ -155,13 +204,18 @@
  goLocal('aye',1497,1503,[pod.x-.098,1.622]);
  goLocal('aye',1545,1550,dest('aye','desk'));goLocal('chen',1550,1556,dest('chen','desk'));
  group(1565,1608,catDesk.slice().reverse());
- group(1631,1750,routeToCat.slice().reverse());
+ // Zhou clears the actual small shoe-eye ray on the outer side, returns
+ // only after the cat has fully released the third chip.
+ goLocal('zhou',1608.05,1609.4,[.958,1.51]);goLocal('zhou',1621,1622.35,dest('zhou','cat'));
+ group(1634,1747,routeToCat.slice().reverse());
  // One short route from formation to distinct palm marks, separated in X.
  // Sequence is staggered to avoid crossing; all five positions remain distinct.
- const waitingChen=[palms.chen[0],2.990],keyFoot=[-3.72,2.852],handoffLin=[-3.694,2.852],lockFoot=[-3.72,2.892],blockFoot=[palms.chen[0]-.0026,palms.chen[1]];
+ const waitingChen=[palms.chen[0],2.990],keyFoot=[-3.72,2.852],handoffLin=[-3.694,2.852],lockFoot=[-3.72,2.892],blockFoot=[palms.chen[0]-.0016,palms.chen[1]-.001];
  // Cheng must first reach slot three; only afterwards can her own hand
  // leave the recess and proceed to the palm row. The other actors vacate it.
- goLocal('cheng',1750,1751.9,slotFeet[2]);
+ goLocal('zhou',1747.1,1748.0,[-3.640,2.840]);
+ goLocal('cheng',1748.2,1751.1,deliveryFeet[2]);
+ go('cheng',1751.8,1754.4,[[deliveryFeet[2][0],2.820],[slotFeet[2][0],2.820],slotFeet[2]]);
  goLocal('ji',1752,1753.4,palmFeet.ji);
  goLocal('aye',1753.5,1754.9,palmFeet.aye);
  goLocal('chen',1755,1756.2,waitingChen);
@@ -194,10 +248,16 @@
  ].map(([id,label,start,end,camera])=>({id,label,start,end,camera}));
  function floorHeight(p){let [x,z]=p;if(Math.abs(x-gm.x)<=.18&&Math.abs(z-gm.z)<=.12)return gm.h+.0024;if(Math.abs(x-gm.x)<=gm.w/2&&Math.abs(z-gm.z)<=gm.d/2)return gm.h;if(Math.abs(x+.6)<=8.45/2&&Math.abs(z-.4)<=4.95/2)return .006;return 0;}
  const clamp=v=>Math.max(0,Math.min(1,v));
+ const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
+ const wrapperAnchor=[-3.516,.012,2.780],paperCatPosition=[-3.500,2.790];
+ function directorWrapperAt(t){const shoePress=smooth((t-2.82)/.03)*(1-smooth((t-3.30)/.08)),pawPress=smooth((t-478.5)/.15)*(1-smooth((t-480.2)/1.2));
+   return {p:wrapperAnchor.slice(),yaw:0,crease:smooth((t-2.85)/.45),press:Math.max(shoePress,pawPress),visible:true};
+ }
+
  // Director uses the same board and separated egress slope as the real
  // interaction mode. Shared furniture floorHeight remains unchanged.
  function actorHeight(id,t,p){
-  const [x,z]=p,h=floorHeight(p);
+  const [x,z]=p,base=floorHeight(p),sheet=Math.abs(x-wrapperAnchor[0])<.023&&Math.abs(z-wrapperAnchor[2])<.020?globalThis.EP01Wrapper?.supportY?.(directorWrapperAt(t),x,z):null,h=Number.isFinite(sheet)?Math.max(base,sheet):base;
   // Director's actual woven ramp support, matching the same physical
   // surface profile as stage-view.updateCloth. Foot-level queries and
   // body roots both use it; actors no longer stand through the linen.
@@ -241,8 +301,8 @@
    if(t>=330&&t<380&&id==='aye'){kind='floorPress';hand='R';target=[-3.82,floorHeight(p)+.005,.329];}
   }
   if(t>=477&&t<480&&id!=='aye')kind='crouch';
-  if(t>=480&&t<495)kind='prone';
-  if(id==='aye'&&t>=479.25&&t<=480.28){kind='floorPress';hand='R';target=[A.slot[0][0],gm.h+.003,A.slot[0][1]];}
+  if(t>=480&&t<495)kind='crouch';
+  if(id==='aye'&&t>=479.25&&t<=480.28){kind='clutch';hand='R';target=[A.slot[0][0],gm.h+.003,A.slot[0][1]];}
   if(t>=630&&t<652)kind={aye:'crouch',zhou:'point',cheng:'listen',ji:'kneel',chen:'listen',lin:'crouch'}[id];
   if(t>=652&&t<690)kind={aye:'push',zhou:'hold',cheng:'kneel',ji:'hold',chen:'point',lin:'crouch'}[id];
   if(t>=690&&t<710)kind={aye:'listen',zhou:'hold',cheng:'crouch',ji:t<702?'hold':'kneel',chen:'listen',lin:t<700?'crouch':'point'}[id];
@@ -254,7 +314,7 @@
   if(t>=710&&t<712&&id==='zhou'||t>=720&&t<=765.12&&id==='chen'){kind='kneelPress';hand='R';const a=Math.asin(.0016/.017);target=[A.lever[0]+.017-.017*Math.cos(a)-.00365*Math.sin(a),.0141-.017*Math.sin(a)+.00365*Math.cos(a),A.lever[1]];}
   if(id==='zhou'&&t>=749&&t<753){const u=Math.sin(Math.PI*Math.max(0,Math.min(1,(t-749)/4)));kind='kneel';hand='R';target=[4.247+.008*u,.017,1.576-.008*u];}
   if(id==='chen'&&t>765.12&&t<767.7){const a=t-765.12,contact=Math.max(0,1-Math.abs(a-.65)/.18,1-Math.abs(a-1.63)/.18);kind='kneelPress';hand='R';target=[4.274,.012-.006*contact,1.556];}
-  if(id==='cheng'&&t>=937.7&&t<=938.27){kind='floorPress';hand='R';target=[A.slot[1][0],gm.h+.003,A.slot[1][1]];}
+  if(id==='cheng'&&t>=937.7&&t<=938.27){kind='clutch';hand='R';target=[A.slot[1][0],gm.h+.003,A.slot[1][1]];}
   if(t>=1108&&t<1118)kind=id==='cheng'?'crouch':id==='lin'?'point':'listen';
   if(t>=1128&&t<1280){kind=id==='ji'?(t>=1146&&t<1150?'floorPress':t>=1150&&t<1160?'point':t>=1160&&t<1167?'crouch':'idle'):id==='lin'?'point':id==='cheng'?'crouch':id==='chen'?'kneel':'listen';if(id==='ji'&&t>=1146&&t<1150){hand='R';target=ringAt(t).p;}}
   if(t>=1280&&t<1410){
@@ -286,14 +346,33 @@
    kind='floorPress';hand='L';target=[p[0]+cx*Math.cos(turn)+cz*Math.sin(turn),floorHeight(p)+.001618+.012282*lift,p[1]-cx*Math.sin(turn)+cz*Math.cos(turn)];
   }
   if(t>=1750&&t<1800&&kind==='idle')kind=id==='zhou'?'kneel':id==='aye'?'listen':id==='chen'?'crouch':id==='lin'?'point':'listen';
-  if(id==='cheng'&&t>=1754.7&&t<=1755.25){kind='floorPress';hand='R';target=[A.slot[2][0],gm.h+.003,A.slot[2][1]];}
-  if(t>=1759.8&&t<1760.35&&id==='zhou'){kind='floorPress';hand='R';target=[A.key[0],gm.h+.004,A.key[1]];}
-  if(t>=1762.6&&t<1763.2&&['zhou','lin'].includes(id)){kind='reach';hand='R';target=[-3.707,gm.h+.017,2.852];}
-  if(t>=1767&&t<1768&&id==='lin'){kind='floorPress';hand='R';target=[A.lock[0],gm.h+.0035,A.lock[1]];}
+  if(id==='cheng'&&t>=1754.7&&t<=1755.25){kind='clutch';hand='R';target=[A.slot[2][0],gm.h+.003,A.slot[2][1]];}
+  // Real key ring/lock anchors shared with live geometry. The same hand
+  // owns the ring from pickup through transport until the overlap handoff.
+  let keyGrip=false;
+  const ring=[A.key[0]-.004,gm.h+.005,A.key[1]],shared=[-3.707,gm.h+.017,2.852];
+  if(id==='zhou'&&t>=1759.8&&t<1763.2||id==='lin'&&t>=1762.6&&t<1768){
+   keyGrip=true;kind='reach';hand='R';
+   const f=id==='zhou'?shared:A.lock,dx=f[0]-p[0],dz=f[id==='zhou'?2:1]-p[1],d=Math.hypot(dx,dz)||1;
+   const reach=id==='lin'?.0048:.0065,carry=[p[0]+dx/d*reach,gm.h+(id==='lin'?.0166:.015),p[1]+dz/d*reach];
+   if(id==='zhou'){
+    if(t<1760.85){const k=ease((t-1760.05)/.8);kind=t<1760.52?'floorPress':'kneelPress';target=lerp(ring,carry,k);}
+    else target=t<1763.2?lerp(carry,shared,ease((t-1762.05)/.55)):lerp(shared,carry,ease((t-1763.2)/.35));
+   }else if(t<1763.2)target=shared;
+   else if(t<1763.8)target=lerp(shared,carry,ease((t-1763.2)/.6));
+   else if(t<1766.42)target=carry;
+   else {const upper=[A.lock[0],gm.h+.0205,A.lock[1]],seat=[A.lock[0],gm.h+.0165,A.lock[1]];kind='kneelPress';target=t<1766.68?lerp(carry,upper,ease((t-1766.42)/.26)):lerp(upper,seat,ease((t-1766.68)/.32));}
+  }
   if(t>=1796.9&&t<=1798&&id==='aye')kind='idle';
   const palmTime={zhou:1780,lin:1784,cheng:1788,ji:1792,aye:1795,chen:1800}[id];
   if(t>=palmTime-.35&&t<=palmTime+.32){kind='floorPress';hand='R';target=[palms[id][0],gm.h+.003,palms[id][1]];}
-  return{kind,hand,target};
+  const buckleFlip=id==='chen'&&(t>=778.8&&t<779.5||t>=780.7&&t<781.4),tighten=id==='ji'&&t>=644&&t<=652,deskHold=id==='zhou'&&t>=644&&t<=652,unwind=id==='ji'&&t>=699&&t<=702,approachUnwind=id==='ji'&&t>=698.8&&t<699,pushBack=id==='aye'&&deskPushing(t);
+  if(tighten||deskHold){kind=tighten?'crouch':'floorPress';hand='R';target=tighten?[4.115,floorHeight([4.115,1.58])+.004,1.58]:[4.08,floorHeight([4.08,1.535])+.004,1.535];}
+  if(unwind||approachUnwind){const k=spoolKinematicsAt(t),sp=propSpool(t),ax=Math.sin(k.yaw),az=Math.cos(k.yaw),u=.022,r=.0023,approach=approachUnwind?1-ease((t-698.8)/.2):0;kind='floorPress';hand='R';target=[sp[0]+u*ax+r*Math.cos(k.spin)*az+.0015*approach,directorDeskAt(t).base+.003+r*Math.sin(k.spin)+.003*approach,sp[1]+u*az-r*Math.cos(k.spin)*ax+.003*approach];}
+  if(pushBack){const d=directorDeskAt(t),sp=propSpool(t),ax=Math.sin(d.yaw),az=Math.cos(d.yaw),u=.01975;kind='kneelPress';hand='R';target=[sp[0]+u*ax,d.base+.006,sp[1]+u*az];}
+  if(buckleFlip){const d=directorDeskAt(t),sp=propSpool(t),angle=Math.PI*d.flip,u=.0065*Math.cos(angle)-.00045*Math.sin(angle),v=.0065*Math.sin(angle)+.00045*Math.cos(angle);kind='crouch';hand='R';target=[sp[0]+u*Math.cos(d.yaw),d.base+.005+v,sp[1]-u*Math.sin(d.yaw)];}
+  const deskBrace=!!(buckleFlip||tighten||deskHold||unwind||approachUnwind||pushBack);
+  return{kind,hand,target,keyGrip,buckleFlip,tighten,deskHold,unwind,approachUnwind,pushBack,deskBrace,transport:buckleFlip||tighten||deskHold||pushBack||unwind||approachUnwind||keyGrip&&id==='lin'&&t>=1766&&t<1766.8};
  }
  // A distinct staging intention/focus for each person, at every part of the
  // room. These are director labels and gaze targets, never scored interactions.
@@ -364,7 +443,7 @@
     const stride=kind==='run'?.024:.0162,hz=kind==='run'?10.9:7.1;
     poseTime=q.travel/stride*2*Math.PI/hz;amount=Math.min(1,.73+q.speed/.18);
     const ramp=ease((t-(q.motionStart??t))/.20);
-    amount*=.08+.92*ramp;
+    amount=r.keyGrip?1:amount*(.08+.92*ramp);
   }else if(!q.moving&&!r.target&&!fixed){
     // Fade around the actual gesture boundary rather than snapping from
     // the previous 60%-bent pose to a different 60%-bent pose.
@@ -383,12 +462,30 @@
  }
 
  function interval(a,b,t,t0,t1){return lerp(a,b,Math.max(0,Math.min(1,(t-t0)/(t1-t0))));}
- function convoy(t){let p=at('zhou',t).p;return [p[0]-offsets.zhou[0],p[1]-offsets.zhou[1]];}
+ function convoy(t){if(t>=380&&t<412.2)return A.sofa.slice(); // Zhou clears the moving cat; Ji/Aye retain actual shaft at the proved mouth until group re-forms.
+  let p=at('zhou',t).p;return [p[0]-offsets.zhou[0],p[1]-offsets.zhou[1]];}
  // Preparation is physically outside the two central actor feet. Aye
  // takes the cloth puller's role; the shaft leaves the mat only after
  // leg clearance, follows the outer lane, and settles at the original
  // first-puzzle mouth before the calibrated 71s hand marks.
  const initialSpool=[-3.754,2.810],approachSpool=[[52,[-3.86,.28]],[55,[-3.90,.29]],[59,[-3.90,.43]],[63,[-3.82,.43]],[67.1,[-3.82,.43]],[70.1,[-3.82,.35]]];
+ // Group carrier leaves the six-person centre aisle while they wait,
+ // pulls the exact shaft outside their formation, then returns through the
+ // same axial corridor after all six stop. No centreline threading while
+ // independent people cross the shaft's 42mm swept capsule.
+ const haulWindows=[[409.2,477,-.06,-.07],[495,630,-.06,-.07],[790,935,-.06,-.07],[1005,1128,.06,.07],[1631,1750,-.06,-.07]];
+ function haulAt(t){return haulWindows.find(w=>t>=w[0]&&t<=w[1]);}
+ function haulSpool(t){const w=haulAt(t);if(!w)return convoy(t);const [a,b,x,z]=w,axial=[0,Math.sign(z)*.100],off=[x,z],p=convoy(t),outside=add(p,off);
+   const delivery=a===409.2?0:a===790?1:a===1631?2:-1,departure=a===495?0:a===1005?1:-1;
+   if(departure===0&&t<a+3)return lerp(deliveryStages[0],outside,ease((t-a)/3));
+   if(departure===1&&t<a+3){const u=(t-a)/3,outer=[outside[0],deliveryStages[1][1]];return u<.40?lerp(deliveryStages[1],outer,ease(u/.4)):lerp(outer,outside,ease((u-.4)/.6));}
+   if(t<a+1.5)return add(p,lerp([0,0],axial,ease((t-a)/1.5)));
+   if(t<a+3)return add(p,lerp(axial,off,ease((t-a-1.5)/1.5)));
+   if(delivery>=0&&t>=b-3){const u=clamp((t-b+3)/(delivery===0?1.5:3)),goal=deliveryStages[delivery],front=[outside[0],goal[1]];return u<.35?lerp(outside,front,ease(u/.35)):lerp(front,goal,ease((u-.35)/.65));}
+   if(t>b-1.5)return add(p,lerp(axial,[0,0],ease((t-b+1.5)/1.5)));
+   if(t>b-3)return add(p,lerp(off,axial,ease((t-b+3)/1.5)));
+   return outside;
+ }
  function propSpool(t){
   const g=A.green,so=A.sofa,desk=A.desk,cat=A.cat,safe=[3.50,1.335],slot=[-3.94,.35],mouth=[-3.82,.35];
   if(t<.32)return initialSpool.slice();
@@ -406,40 +503,137 @@
   if(t<300)return interval(mouth,slot,t,280,300);
   if(t<330)return interval(slot,mouth,t,300,330);
   if(t<380)return mouth;if(t<403)return interval(mouth,so,t,380,403);
-  if(t<477)return convoy(t);
-  if(t<495)return g;
-  if(t<630)return convoy(t);
+  if(t<477)return haulSpool(t);
+  if(t<495)return deliveryStages[0].slice();
+  if(t<630)return haulSpool(t);
   if(t<652)return desk;
-  if(t<678)return interval(desk,safe,t,652,678);
-  if(t<775)return safe;
-  if(t<790)return interval(safe,desk,t,775,790);
-  if(t<935)return convoy(t);
-  if(t<1005)return g;
-  if(t<1128)return convoy(t);
+  if(t<670)return interval(desk,[3.47,1.307],t,652,670);
+  if(t<674)return [3.47,1.307];
+  if(t<680)return deskPushedAt(t);
+  if(t<781.5)return safe;
+  if(t<786.5)return interval(safe,[desk[0],1.46],t,781.5,786.5);
+  if(t<787.5)return [desk[0],1.46];
+  if(t<790)return interval([desk[0],1.46],desk,t,787.5,790);
+  if(t<935)return haulSpool(t);
+  if(t<1005)return deliveryStages[1].slice();
+  if(t<1128)return haulSpool(t);
   if(t<1608)return cat;
-  if(t<1630)return interval(cat,[1.10,1.68],t,1608,1618);
-  if(t<1631)return interval([1.10,1.68],cat,t,1630,1631);
-  if(t<1750)return convoy(t);
-  return g;
+  if(t<1626)return interval(cat,[1.10,1.68],t,1608,1618);
+  if(t<1628.5)return interval([1.10,1.68],[cat[0],1.70],t,1626,1628.5);
+  if(t<1629.3)return [cat[0],1.70];
+  if(t<1631)return interval([cat[0],1.70],cat,t,1629.3,1631);
+  if(t<1750)return haulSpool(t);
+  return deliveryStages[2].slice();
+ }
+ // Exact director wrap/peg support, same physical radii and sampled
+ // angular extents as FirstLive.deskWrapClearance. The browser uses the
+ // shared controller helper when present; model-only tests use this
+ // equivalent pure geometry computation (not a scoring gate).
+ const deskTurns=t=>t<699?2-2*ease((t-644)/8):2*ease((t-699)/3),deskAttached=t=>t>=630&&t<790;
+ const dsSlope=.251/.562,dsLen=Math.hypot(1,dsSlope),dsStation=x=>(x-3.47)*dsLen;
+ function directorRamp(p){const [x,z]=p,u=((x-3.47)+dsSlope*(z-1.307))/dsLen,v=((z-1.307)-dsSlope*(x-3.47))/dsLen;if(Math.abs(v)>.027||u<dsStation(3.599)||u>dsStation(3.668))return 0;if(u>=dsStation(3.639))return .0062*(dsStation(3.668)-u)/(dsStation(3.668)-dsStation(3.639));if(u>=dsStation(3.611))return .0062;return .006+.0002*(u-dsStation(3.599))/(dsStation(3.611)-dsStation(3.599));}
+ function directorWrap(turns,spin){let r=.003;for(let [R,n] of [[.0038,Math.ceil(clamp(2-turns)*36)],[.00435,Math.ceil(clamp(1-turns)*36)]])if(n>0)for(let k=0;k<=n;k++)r=Math.max(r,R*Math.cos(Math.PI/12+k*Math.PI*1.92/36+spin));r=Math.max(r,.0014-.0023*Math.sin(spin));return r-.003+.00035;}
+ function directorDeskAt(t){if(t<630||t>=790)return null;const p=propSpool(t),k=spoolKinematicsAt(t),turns=deskTurns(t),attached=deskAttached(t),api=globalThis.EP01FirstLive,surface=api?.deskSurface?api.deskSurface(p):Math.max(floorHeight(p),directorRamp(p)),clearance=attached?(api?.deskWrapClearance?api.deskWrapClearance(turns,k.spin):directorWrap(turns,k.spin)):.0007;
+   return{active:true,attached,turns,markVisible:t>=702,flip:t<779.5?.5*ease((t-778.8)/.7):t<780.7?.5:.5+.5*ease((t-780.7)/.7),yaw:k.yaw,spin:k.spin,support:surface-floorHeight(p)+clearance,base:surface+clearance,buckle:[p[0],surface+clearance+.005,p[1]]};}
+ // Deterministic director shaft articulation; a pause retains the last
+ // measured axis angle and turn witness. Integrate signed transverse travel
+ // using the actual 3mm rolling collar radius, not unsigned path length.
+ const shaftStep=.025,shaftFrames=[];let shaftYaw=0,shaftSpin=0,lastShaft=propSpool(0);
+ const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+ for(let i=0;i<=Math.round(1800/shaftStep);i++){
+  const t=i*shaftStep,p=propSpool(t),dx=p[0]-lastShaft[0],dz=p[1]-lastShaft[1],next=propSpool(Math.min(1800,t+shaftStep)),vx=next[0]-p[0],vz=next[1]-p[1];
+  let target=shaftYaw;
+  const nearHaul=haulWindows.find(w=>t>=w[0]-1.5&&t<=w[0]+1.5||t>=w[1]-3&&t<=w[1]);
+  if(nearHaul||t>=786.5&&t<790||t>=1628.5&&t<1631||t>=475.5&&t<495||t>=935&&t<1005||t>=1750){target=Math.abs(angleDelta(0,shaftYaw))<Math.abs(angleDelta(Math.PI,shaftYaw))?0:Math.PI;}
+  else if(t>=670&&t<781)target=-.3996780691888753;
+  else if(t>=50&&t<403)target=Math.abs(angleDelta(0,shaftYaw))<Math.abs(angleDelta(Math.PI,shaftYaw))?0:Math.PI; // measured first cavity requires transverse axle
+  else if(Math.hypot(vx,vz)>1e-8){const a=Math.atan2(-vz,vx),b=a+Math.PI;target=Math.abs(angleDelta(a,shaftYaw))<=Math.abs(angleDelta(b,shaftYaw))?a:b;}
+  const turn=Math.max(-1.6*shaftStep,Math.min(1.6*shaftStep,angleDelta(target,shaftYaw)));
+  const mid=shaftYaw+turn*.5;const radius=deskAttached(t)?Math.max(.003,.003+directorWrap(deskTurns(t),shaftSpin)-.00035):.003;
+  shaftSpin-=(dx*Math.cos(mid)-dz*Math.sin(mid))/radius;
+  shaftSpin-=4*Math.PI*(ease((t-644)/8)-ease((t-shaftStep-644)/8));
+  shaftSpin+=4*Math.PI*(ease((t-699)/3)-ease((t-shaftStep-699)/3));
+  shaftYaw+=turn;shaftFrames.push({yaw:shaftYaw,spin:shaftSpin});lastShaft=p;
+ }
+ function spoolKinematicsAt(t){const f=clamp(t/1800)*(shaftFrames.length-1),i=Math.min(shaftFrames.length-2,Math.floor(f)),u=f-i,a=shaftFrames[i],b=shaftFrames[i+1];return{yaw:a.yaw+(b.yaw-a.yaw)*u,spin:a.spin+(b.spin-a.spin)*u};}
+ // The same flat 14mm carrier remains physically tethered to the shaft.
+ // Through a narrow actor aisle it hangs off the axial tip; in open space
+ // it swings continuously to the familiar 9mm side pocket, never crossing
+ // the 42mm x 6mm shaft capsule.
+ function cargoAxisWeight(t){const spans=[[324,327,410.7,412.2],[786.5,787.5,791.5,793],[1615,1618,1632.5,1634]];for(const [a,b,c,d] of spans)if(t>=a&&t<=d)return t<b?ease((t-a)/(b-a)):t<c?1:1-ease((t-c)/(d-c));return 0;}
+ function directorCargoPosition(t){
+  const p=propSpool(t),y=spoolKinematicsAt(t).yaw,ax=Math.sin(y),az=Math.cos(y),bx=-az,bz=ax,w=cargoAxisWeight(t),theta=(1-w)*Math.PI/2,cs=Math.cos(theta),sn=Math.sin(theta),R0=sn>1e-8&&.009/sn*cs<=.021?.009/sn:.021*cs+Math.sqrt(Math.max(0,.009**2-(.021*sn)**2)),R=R0+.020*w*w,sign=(az>=0?1:-1)*(t>=786&&t<=793?-1:1);
+  return[p[0]+R*(sign*cs*ax+sn*bx),p[1]+R*(sign*cs*az+sn*bz)];
+ }
+ function cargoSurface(t,p,yaw){let h=floorHeight(p),ax=Math.sin(yaw),az=Math.cos(yaw),bx=Math.cos(yaw),bz=-Math.sin(yaw);for(let u of [-.007,0,.007])for(let v of [-.007,0,.007]){const q=[p[0]+u*ax+v*bx,p[1]+u*az+v*bz];h=Math.max(h,actorHeight('aye',t,q),t>=630&&t<790?Math.max(floorHeight(q),directorRamp(q)):0);}return h;}
+ function oldShaftBase(t,p){const x=p[0],r=t>=88&&t<403?(x>=-3.865?.0013+Math.min(.08,x+3.865)*.055:x>=-3.870?.00065+.00065*(x+3.870)/.005:.00065):.0007;return floorHeight(p)+r;}
+ // Height is the least continuous upper envelope of the real complete
+ // shaft/pocket footprint across 6mm rug and green-pad steps. A visible
+ // two-ended cloth sling supports the barrel while above either surface.
+ const shaftHeights=[],liftSamples=[],liftRate=.030;
+ for(let i=0;i<shaftFrames.length;i++){
+  const t=i*shaftStep,p=propSpool(t),yaw=shaftFrames[i].yaw,ax=Math.sin(yaw),az=Math.cos(yaw),bx=Math.cos(yaw),bz=-Math.sin(yaw);let hi=floorHeight(p),lo=hi;
+  for(const u of [-.021,-.0105,0,.0105,.021])for(const v of [-.003,0,.003]){const q=[p[0]+u*ax+v*bx,p[1]+u*az+v*bz],h=actorHeight('aye',t,q);hi=Math.max(hi,h);lo=Math.min(lo,h);}
+  if(t>=327&&!(t>=652&&t<787))hi=Math.max(hi,cargoSurface(t,directorCargoPosition(t),yaw));
+  const base=Math.max(oldShaftBase(t,p),hi+.0007);shaftHeights.push(base);liftSamples.push({lo,hi,old:oldShaftBase(t,p)});
+ }
+ for(let i=1;i<shaftHeights.length;i++)shaftHeights[i]=Math.max(shaftHeights[i],shaftHeights[i-1]-liftRate*shaftStep);
+ for(let i=shaftHeights.length-2;i>=0;i--)shaftHeights[i]=Math.max(shaftHeights[i],shaftHeights[i+1]-liftRate*shaftStep);
+ // While the visible two-ended sling carries the shaft over a raised
+ // edge, it translates without a floor-rolling angular increment.
+ let carriedSpin=shaftFrames[0].spin,lastCarryP=propSpool(0);
+ for(let i=1;i<shaftFrames.length;i++){const t=i*shaftStep,info=liftSamples[i],lift=shaftHeights[i]-info.lo>.002||shaftHeights[i]-info.old>.0005,free=lift&&!(t>=52&&t<403)&&!(t>=630&&t<790),p=propSpool(t),mid=(shaftFrames[i-1].yaw+shaftFrames[i].yaw)*.5,radius=deskAttached(t)?Math.max(.003,.003+directorWrap(deskTurns(t),carriedSpin)-.00035):.003;
+   if(!free)carriedSpin-=((p[0]-lastCarryP[0])*Math.cos(mid)-(p[1]-lastCarryP[1])*Math.sin(mid))/radius;
+   carriedSpin-=4*Math.PI*(ease((t-644)/8)-ease((t-shaftStep-644)/8));
+   carriedSpin+=4*Math.PI*(ease((t-699)/3)-ease((t-shaftStep-699)/3));shaftFrames[i].spin=carriedSpin;lastCarryP=p;}
+ function directorShaftAt(t){const p=propSpool(t),desk=directorDeskAt(t);if(desk)return{base:desk.base,lift:false};if(t>=52&&t<320)return{base:oldShaftBase(t,p),lift:false};
+  const f=clamp(t/1800)*(shaftHeights.length-1),i=Math.min(shaftHeights.length-2,Math.floor(f)),u=f-i,base=shaftHeights[i]+(shaftHeights[i+1]-shaftHeights[i])*u,info=liftSamples[i];return{base,lift:base-info.lo>.002||base-info.old>.0005};
+ }
+ function cargoGripAt(plan,t){
+  const p=at(plan.owner,t).p,y=actorHeight(plan.owner,t,p),slot=A.slot[plan.chip-1],stage=deliveryStages[plan.chip-1],pickup=[stage[0]-.009,stage[1]],pickupBase=floorHeight(pickup)+.0008,pickGrip=[pickup[0],pickupBase+.0013,pickup[1]],dx=slot[0]-p[0],dz=slot[1]-p[1],d=Math.hypot(dx,dz)||1,
+   carry=[p[0]+dx/d*.0048,y+.0166,p[1]+dz/d*.0048],finish=[slot[0],gm.h+.0025,slot[1]];
+  if(t<plan.grab)return pickGrip;
+  if(t<plan.carry)return lerp(pickGrip,carry,ease((t-plan.grab)/(plan.carry-plan.grab)));
+  if(t<plan.arrive)return carry;
+  return lerp(carry,finish,ease((t-plan.arrive)/(plan.done-plan.arrive)));
+ }
+ function directorCargoAt(t){
+  if(t<327||t>=652&&t<787)return null;const scale=t>=644&&t<652?1-ease((t-644)/8):t>=787&&t<790?ease((t-787)/3):1,plan=cargoPlan.find(a=>t>=a.take-3&&t<a.done),shaft=propSpool(t),k=spoolKinematicsAt(t),p=directorCargoPosition(t),base=directorShaftAt(t).base,surface=cargoSurface(t,p,k.yaw),pocketY=Math.max(surface+.0004,base-.0003),chipY=pocketY+.0004,
+   dx=p[0]-shaft[0],dz=p[1]-shaft[1],d=Math.hypot(dx,dz)||1,ax=Math.sin(k.yaw),az=Math.cos(k.yaw),bx=Math.cos(k.yaw),bz=-Math.sin(k.yaw),u=Math.max(-.021,Math.min(.021,dx*ax+dz*az)),v=Math.max(-.0025,Math.min(.0025,dx*bx+dz*bz)),edge=.007/Math.max(Math.abs((dx*ax+dz*az)/d),Math.abs((dx*bx+dz*bz)/d),1e-8);
+  const tether=[[shaft[0]+u*ax+v*bx,base+.0012,shaft[1]+u*az+v*bz],[p[0]-dx/d*edge,pocketY+.0004,p[1]-dz/d*edge]];
+  const owner=plan&&t>=plan.grab?plan.owner:null,grip=plan&&t>=plan.reach?cargoGripAt(plan,t):null;
+  return{chip:plan?.chip??null,p,yaw:k.yaw,pocketY,chipY,tether,scale,loaded:!!plan&&t>=plan.take&&t<plan.grab,owner,grip,pickupBlend:owner?ease((t-plan.grab)/.15):0,seatBlend:owner?ease((t-plan.done+.15)/.15):0,phase:owner?'held':plan&&t>=plan.take?'carried':plan?'loading':'empty'};
+ }
+ function directorChipWorld(c,hand){
+  const rest=[c.p[0],c.chipY,c.p[1]],held=[hand[0],hand[1]-.0013,hand[2]],slot=A.slot[c.chip-1],seat=[slot[0],gm.h+.0012,slot[1]];
+  return lerp(lerp(rest,held,c.pickupBlend),seat,c.seatBlend);
  }
  function propsAt(t){
-  const spool=propSpool(t);
-  const chip=(i,source,pick,take,done)=>{
-    if(t>=done)return A.slot[i-1];if(t>=done-3)return interval(spool,A.slot[i-1],t,done-3,done);if(t<pick)return source;
-    if(t<take)return interval(source,spool,t,pick,take);return spool;
+  const spool=propSpool(t),cargo=directorCargoPosition(t);
+  const chip=(plan,source)=>{
+    if(t>=plan.done)return A.slot[plan.chip-1];if(t>=plan.grab){const p=cargoGripAt(plan,t);return[p[0],p[2]];}if(t>=plan.take)return cargo;if(t<plan.pick)return source;
+    return interval(source,cargo,t,plan.pick,plan.take);
   };
-  return{spool,chips:[chip(1,A.chip1,300,330,480),chip(2,A.chip2,777,790,938),chip(3,A.chip3,1613,1618,1755)]};
+  return{spool,chips:[chip(cargoPlan[0],A.chip1),chip(cargoPlan[1],A.chip2),chip(cargoPlan[2],A.chip3)]};
+ }
+ // Actual director loading envelope: the disc remains on the visible
+ // cloth as it travels from its original recess into the same carrier.
+ function directorLoadingAt(t,props,cargo){const plan=cargoPlan.find(a=>t>=a.pick-.5&&t<a.take);if(!plan)return null;
+   const p=props.chips[plan.chip-1],yaw=spoolKinematicsAt(t).yaw,ground=floorHeight(p),surface=cargoSurface(t,p,yaw),
+    initial=ease((t-plan.pick+.5)/.5),finish=ease((t-plan.take+1)/1),base=ground+(Math.max(ground,surface)+.0008-ground)*initial,
+    y=cargo&&Number.isFinite(cargo.chipY)?base+(cargo.chipY-base)*finish:base;
+   return{chip:plan.chip,p:p.slice(),y,initial,finish};
  }
  // Director transport is a visible cloth loop attached to an actual
  // actor grip and projected shaft end, not a floating object following a camera.
  function directorTowAt(t,players){
-  const intervals=[[.32,70.1,'aye'],[403,409.2,'ji'],[409.2,477,'aye'],[495,630,'aye'],[790,935,'aye'],[1005,1128,'ji'],[1631,1750,'aye']];
+  const intervals=[[.32,70.1,'aye'],[403,409.2,'ji'],[409.2,476.55,'aye'],[495,630,'aye'],[780.7,790,'aye'],[790,935,'aye'],[1005,1128,'ji'],[1626,1631,'chen'],[1631,1750,'aye']];
   const run=intervals.find(v=>t>=v[0]&&t<v[1]);if(!run)return null;
   const id=run[2],a=players[id],p=propSpool(t),dx=p[0]-a.p[0],dz=p[1]-a.p[1],l=Math.hypot(dx,dz)||1;
   const grip=[a.p[0]+dx/l*.009,a.y+.021,a.p[1]+dz/l*.009];
-  const m=propSpool(Math.max(0,t-.025)),n=propSpool(Math.min(1800,t+.025)),vx=n[0]-m[0],vz=n[1]-m[1],yaw=t>=52&&t<70.1?0:Math.hypot(vx,vz)>1e-7?Math.atan2(-vz,vx):0,ax=Math.sin(yaw),az=Math.cos(yaw);
+  const yaw=spoolKinematicsAt(t).yaw,ax=Math.sin(yaw),az=Math.cos(yaw);
   const u=Math.max(-.0205,Math.min(.0205,(a.p[0]-p[0])*ax+(a.p[1]-p[1])*az));
-  const shaft=[p[0]+ax*u,floorHeight(p)+.0052,p[1]+az*u];
+  const shaft=[p[0]+ax*u,directorShaftAt(t).base+.0045,p[1]+az*u];
   a.hand='R';a.target=grip;a.amount=1;a.transport=true;
   // Hold stationary grip through the group pause and when leaving the endpoint.
   if(!a.moving)a.kind='hold';
@@ -451,22 +645,34 @@
  // catRoute unchanged for the measured free-interaction solution.
  const directorCatRoute=[...catRoute.slice(0,-1),[-3.56,2.57]];
  const sofaPaw=[-3.790,.386],sofaCatPath=[...directorCatRoute,[-3.56,2.15],[-3.55,1.10],[-3.59,.63],sofaPaw],sofaGreen=sofaCatPath.slice(catRoute.length-1).reverse();
- function catTransit(t,t0,t1,path){
-   let u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))),ds=path.slice(1).map((b,i)=>distances(path[i],b)),total=ds.reduce((a,b)=>a+b,0),d=u*total;
-   for(let i=0;i<ds.length;i++){if(d<=ds[i]||i===ds.length-1){let a=path[i],b=path[i+1];return {p:lerp(a,b,d/ds[i]),yaw:Math.atan2(b[1]-a[1],a[0]-b[0]),moving:true};}d-=ds[i];}
+ // Keep the surveyed XZ centreline and arrival marks. Yaw is a continuous
+ // shortest-arc turn around bends and at the entry/exit of each native walk.
+ function catTransit(t,t0,t1,path,startYaw,endYaw,finalReverse=false){
+   const u=clamp((t-t0)/(t1-t0)),ds=path.slice(1).map((b,i)=>distances(path[i],b)),total=ds.reduce((a,b)=>a+b,0),d=u*total;
+   const yaw=path.slice(1).map((b,i)=>Math.atan2(b[1]-path[i][1],path[i][0]-b[0]));
+   if(finalReverse)yaw[yaw.length-1]+=Math.PI;
+   const mix=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(k);
+   const secs=ds.map(v=>v/total*(t1-t0)),times=[t0];for(const n of secs)times.push(times.at(-1)+n);
+   let i=0,prior=0;while(i<ds.length-1&&d>prior+ds[i])prior+=ds[i++];
+   let y=yaw[i];
+   const ws=Math.min(1.25,secs[0]*.45),we=Math.min(1.25,secs.at(-1)*.45);
+   if(i===0&&t<t0+ws)y=mix(startYaw,yaw[0],(t-t0)/ws);
+   if(i===ds.length-1&&t>t1-we)y=mix(yaw.at(-1),endYaw,(t-(t1-we))/we);
+   for(let j=1;j<times.length-1;j++){const w=Math.min(.90,secs[j-1]*.4,secs[j]*.4);if(Math.abs(t-times[j])<=w)y=mix(yaw[j-1],yaw[j],(t-times[j]+w)/(2*w));}
+   return {p:lerp(path[i],path[i+1],(d-prior)/ds[i]),yaw:y,moving:true,reverse:finalReverse&&i===ds.length-1};
  }
  function catAt(t){
    if(t<35)return {p:catRoute[0],yaw:0,moving:false};
    if(t>=536)return {p:A.catPaw.slice(),yaw:0,moving:false,thirdPressY:.0173,attention:t>=1390&&t<1410||t>=1608&&t<1615,thirdReaction:t>=1390&&t<1410?.25:t>=1608&&t<1615?.85:0};
    if(t>=535)return {p:interval(catRoute[0],A.catPaw,t,535,536),yaw:0,moving:true,thirdPressY:.0173};
-   if(t<88)return catTransit(t,35,88,sofaCatPath);
+   if(t<88)return catTransit(t,35,88,sofaCatPath,0,-Math.PI/2);
    if(t<403)return {p:sofaPaw,yaw:-Math.PI/2,moving:false,pressRise:.0042};
    // Back clear of the sofa before turning; no body sweep through upholstery.
    if(t<407)return {p:interval(sofaPaw,[-3.52,.66],t,403,407),yaw:-Math.PI/2,moving:true,reverse:true};
    if(t<409)return {p:[-3.52,.66],yaw:-Math.PI/2+Math.PI*(t-407)/2,moving:true};
-   if(t<480)return catTransit(t,409,480,[[-3.52,.66],...sofaGreen.slice(2)]);
-   if(t<495)return {p:directorCatRoute.at(-1),yaw:0,moving:false};
-   return catTransit(t,495,535,directorCatRoute.slice().reverse());
+   if(t<478.5)return catTransit(t,409,478.5,[[-3.52,.66],...sofaGreen.slice(2),paperCatPosition],Math.PI/2,0);
+   if(t<495)return {p:paperCatPosition.slice(),yaw:0,moving:false,paperPress:{anchor:[wrapperAnchor[0],wrapperAnchor[2]],amount:smooth((t-480.2)/1.2)}};
+   return catTransit(t,495,535,[paperCatPosition,...directorCatRoute.slice().reverse().slice(0,-1),[.82,1.72],catRoute[0]],0,0,true);
  }
   const ruleEvents=[
   [480,'deliverChip',1,'aye'],[690,'crossLine','aye'],[710,'pressRescue','zhou'],[712,'releaseRescue'],[720,'pressRescue','chen'],
@@ -477,23 +683,95 @@
   for(let [when,op,...params] of ruleEvents){if(when>t)break;g.tick(when-last);last=when;let result=g[op](...params);if(!result.ok)throw Error('replay rule rejected '+when+' '+op+' '+result.reason);}
   if(t>last)g.tick(t-last);return g.getState()
  }
+ // One director-only physical key transform, also used by the native
+ // key audit. Ring local centre (-4,+1,0) mm, exact live lock seat.
+ function directorKeyPose(t,owner,zhouHand,linHand){
+  const hatch=ease((t-1755)/.4),reveal=ease((t-1755.3)/.35),seat=[A.lock[0]-.001,gm.h+.0125,A.lock[1]];
+  let p=[A.key[0],gm.h+.004-.004*(1-reveal),A.key[1]],rotation=0;
+  if(owner==='zhou'||owner==='lin'){
+   let hand=owner==='zhou'?zhouHand:linHand;
+   if(t>=1762.92&&t<=1763.08&&zhouHand&&linHand)hand=lerp(zhouHand,linHand,ease((t-1762.92)/.16));
+   rotation=owner==='lin'?-Math.PI/2*ease((t-1766.42)/.26):0;
+   if(hand)p=[hand[0]+.004*Math.cos(rotation)+.001*Math.sin(rotation),hand[1]+.004*Math.sin(rotation)-.001*Math.cos(rotation),hand[2]];
+  }else if(owner==='inserted'){rotation=-Math.PI/2;p=seat;}
+  return{visible:owner!=='hidden'&&reveal>0,hatch,reveal,p,rotation};
+ }
+ // Scripted visual-only route sketch, with one continuous physical pencil
+ // grip and precise tip trace. No rule or score is created by this prop.
+ const pencilPaper=[.952,floorHeight([.952,1.637]),1.637],pencilMarks=[[-.004,-.0025],[-.001,.0025],[.0015,-.001],[.004,.0025]],pencilLen=.00525;
+ const pencilNorm=v=>{const d=Math.hypot(...v)||1;return v.map(x=>x/d)};
+ const pencilDrawDir=pencilNorm([-.35,-.8,.49]),pencilFlat=[-1,0,0],pencilRest=[.948,pencilPaper[1]+.00062,1.643],pencilFinal=[.931,pencilPaper[1]+.00062,1.633],
+   giveA=[.949,pencilPaper[1]+.0165,1.636],giveC=[.931,pencilPaper[1]+.0165,1.636];
+ function pencilDraw(u){const k=clamp(u)*3,i=Math.min(2,Math.floor(k)),point=lerp(pencilMarks[i],pencilMarks[i+1],k-i),tip=[pencilPaper[0]+point[0],pencilPaper[1]+.00018,pencilPaper[2]+point[1]];
+   return {tip,p:tip.map((v,i)=>v-pencilLen*pencilDrawDir[i]),dir:pencilDrawDir};}
+ function directorPencilAt(t,players){
+  const draw0=pencilDraw(0),draw1=pencilDraw(1),progress=clamp((t-1130.3)/6);
+  let p=pencilRest,dir=pencilFlat,holder='floor',phase='waiting';
+  if(t>=1129.8&&t<1130.3){const u=ease((t-1129.8)/.5);p=lerp(pencilRest,draw0.p,u);dir=pencilNorm(lerp(pencilFlat,pencilDrawDir,u));holder='lin';phase='pickup';}
+  else if(t>=1130.3&&t<1136.3){const d=pencilDraw(progress);p=d.p;dir=d.dir;holder='lin';phase='draw';}
+  else if(t>=1136.3&&t<1138.4){const u=ease((t-1136.3)/2.1);p=lerp(draw1.p,giveA,u);dir=pencilNorm(lerp(pencilDrawDir,pencilFlat,u));holder='lin';phase='raise';}
+  else if(t>=1138.4&&t<1139.0){p=giveA;holder=t<1138.7?'lin':'aye';phase='handoffA';}
+  else if(t>=1139&&t<1141.2){p=lerp(giveA,giveC,ease((t-1139)/2.2));holder='aye';phase='carry';}
+  else if(t>=1141.2&&t<1142.0){p=giveC;holder=t<1141.6?'aye':'chen';phase='handoffC';}
+  else if(t>=1142&&t<1144){p=lerp(giveC,pencilFinal,ease((t-1142)/2));holder='chen';phase='lower';}
+  else if(t>=1144){p=pencilFinal;phase='rest';}
+  const hands=phase==='handoffA'?['lin','aye']:phase==='handoffC'?['aye','chen']:holder==='floor'?[]:[holder];
+  if(t>=1129.4&&t<1129.8)hands.push('lin');
+  for(const id of hands){const a=players[id];a.hand='R';a.target=p.slice();const h=p[1]-a.y;a.kind=h<.014?'clutch':'reach';a.amount=1;a.transport=true;a.pencilGrip=true;}
+  return{p:p.slice(),dir:dir.slice(),holder,phase,paper:pencilPaper.slice(),marks:pencilMarks.map(v=>v.slice()),progress,visible:true,hands};
+ }
+ // Ji holds the second belt end while walking backwards, routed round the
+ // outside of the moving formation, not through any teammate's feet.
+ function directorAssistAt(t,players,tow){
+  if(t<790.9||t>934.2||!tow||tow.actor!=='aye')return null;
+  const a=players.ji,p=propSpool(t),kin=spoolKinematicsAt(t),ax=Math.sin(kin.yaw),az=Math.cos(kin.yaw),primary=(tow.shaftAnchor[0]-p[0])*ax+(tow.shaftAnchor[2]-p[1])*az,sign=primary>=0?-1:1;
+  // Initial/final rotation happens while the actors are standing. The
+  // reverse-facing walking pose is then driven by real route distance.
+  const weight=ease((t-790.9)/2.1)*(1-ease((t-932)/2.2)),travelYaw=a.yaw;
+  a.yaw=travelYaw+Math.PI*weight;a.faceLocked=true;a.hand='R';a.target=[a.p[0]+.008,a.y+.020,a.p[1]];a.transport=true;a.amount=1;
+  if(!a.moving)a.kind='hold';
+  const grip=a.target.slice(),front=Math.min(...ids.map(i=>players[i].p[1]))-.037,right=Math.max(...ids.map(i=>players[i].p[0]))+.037,
+   ground=(x,z)=>[x,floorHeight([x,z])+.0008,z],shaft=[p[0]+sign*.0205*ax,directorShaftAt(t).base+.0045,p[1]+sign*.0205*az];
+  return{actor:'ji',shaftAnchor:shaft,gripTarget:grip,path:[shaft,ground(p[0],front),ground(right,front),ground(right,grip[2]),[right,grip[1],grip[2]],[grip[0]+.0025,grip[1],grip[2]]],reverseWeight:weight};
+ }
+ // Close director lens for real lifting/rolling transitions only. The
+ // surveyed side remains constant throughout each shot (no camera flips).
+ const carrierShots=[[1.8,3.5,1],[18.3,19,-1],[403.1,409,1],[452.2,453.2,1],[469.3,471.9,1],[499.4,501.1,1],[511.9,512.6,-1],[622.2,622.9,1],[797.15,798.2,1],[916.1,917,1],[928.4,930.5,1],[1009.1,1010,-1],[1025.1,1026,-1],[1728.7,1730,1],[1742.7,1745.2,1]];
+ function carrierCameraAt(t,players,tow,shaft){const shot=carrierShots.find(([a,b])=>t>=a&&t<=b);if(!shot||!tow)return null;
+   const p=propSpool(t),a=players[tow.actor],l=Math.hypot(a.p[0]-p[0],a.p[1]-p[1])||1,dx=(a.p[0]-p[0])/l,dz=(a.p[1]-p[1])/l,x=(p[0]+a.p[0])/2,z=(p[1]+a.p[1])/2,side=shot[2],cx=x-dz*.095*side-dx*.045,cz=z+dx*.095*side-dz*.045;
+   return{pos:[cx,Math.max(a.y,shaft.base,floorHeight([cx,cz]))+.072,cz],target:[x,Math.max(shaft.base,a.y)+.012,z],fov:50};
+ }
  function sample(t){
   t=Math.max(-11,Math.min(1800,t));
   const rule=ruleAt(t);
   const players=Object.fromEntries(ids.map(id=>{const q=at(id,t);const roleState=actingSample(id,t,q);return[id,{...q,...roleState,y:actorHeight(id,t,q.p),out:!!rule.out[id],charges:id==='cheng'?(t>=1108?0:t>=110?1:2):id==='ji'?(t>=1150?1:2):2}];}));
-  const directorTow=directorTowAt(t,players);
+  if(players.aye.pushBack){players.aye.yaw=3.4033920413889387;players.aye.faceLocked=true;players.aye.amount=1;}
+  if(players.chen.buckleFlip){players.chen.yaw=t<779.5?-2.0943951023931953:1.8325957145940428;players.chen.faceLocked=true;players.chen.amount=1;players.chen.y+=.0008;}
+  const directorTow=directorTowAt(t,players),directorPencil=directorPencilAt(t,players),directorAssist=directorAssistAt(t,players,directorTow),directorCargo=directorCargoAt(t),shaftBase=directorShaftAt(t),kin=spoolKinematicsAt(t),shaftP=propSpool(t);
+  if(directorCargo?.grip){const plan=cargoPlan[directorCargo.chip-1],a=players[plan.owner];a.hand='R';a.target=directorCargo.grip.slice();a.cargoGrip=true;a.transport=true;a.amount=1;if(!a.moving)a.kind=a.target[1]-a.y<.014?'clutch':'reach';}
+  const props=propsAt(t),directorLoading=directorLoadingAt(t,props,directorCargo);
+  const directorLift=directorTow&&shaftBase.lift?{gripTarget:directorTow.gripTarget,ends:[-.0195,.0195].map(u=>[shaftP[0]+u*Math.sin(kin.yaw),shaftBase.base+.003,shaftP[1]+u*Math.cos(kin.yaw)])}:null;
+  if(t>=948.4&&t<=950.8){for(const id of ['aye','chen']){const p=players[id];p.yaw=Math.PI/2;p.faceLocked=true;p.kind=p.moving?'walk':'idle';p.amount=1;p.shoulderLean=(id==='aye'?-1:1)*.55*ease((t-949.4)/.2)*(1-ease((t-950.0)/.2));}}
+
   const bits=rule.chips,key=!rule.keyReady?'hidden':rule.keyInserted?'inserted':rule.keyTakenBy||'ready';
   const rescue=rule.rescue.active?45-rule.rescue.progress:t>=765&&t<790?0:45;
   const beat=BEATS.find(b=>t>=b.start&&t<b.end)||BEATS.at(-1);
-  const cameraId=t>=403&&t<409.2?'under_sofa':t>=409.2&&t<477?'overview':t>=477&&t<495?'green_slots':t>=495&&t<630?'overview':
+  const directorCamera=carrierCameraAt(t,players,directorTow,shaftBase);
+  const cameraId=directorCamera?'carrier_watch':t>=476.55&&t<=480.3||t>=935.25&&t<=938.3||t>=1751&&t<=1755.3?'green_cargo':t>=1758.8&&t<=1767.4?'green_key':t>=674&&t<680?'desk_push':t>=698.8&&t<702.2||t>=778.6&&t<781.5?'desk_unwind':t>=948.4&&t<=950.8?'green_relationship':t>=1129.4&&t<1144.3?'route_sketch':t>=403&&t<409.2?'under_sofa':t>=409.2&&t<477?'overview':t>=477&&t<495?'green_slots':t>=495&&t<630?'overview':
   t>=765&&t<790?'pod':t>=790&&t<935?'overview':t>=935&&t<1005?'green_slots':t>=1005&&t<1105?'overview':t>=1105&&t<1120?'cup_floor':
   t>=1410&&t<1488?'overview':t>=1496&&t<1545?'pod_hook':t>=1488&&t<1565?'pod':t>=1565&&t<1608?'overview':t>=1608&&t<1631?'cat_hook':t>=1631&&t<1750?'overview':t>=1750?'green_slots':beat.camera;
-  return {t,beat,cameraId,directorTow,directorRing:ringAt(t),players,rule,cat:catAt(t),props:propsAt(t),chips:bits,key,rescue,rescueActive:rule.rescue.active,podState:rule.outCount?'closed':t>=765&&t<766?'green-open':'open',palms:order.map(id=>rule.palms[id]!==null),phase:rule.phase,
+  return {t,beat,cameraId,directorCamera,directorWrapper:directorWrapperAt(t),directorTow,directorPencil,directorAssist,directorCargo,directorLoading,directorLift,directorDesk:directorDeskAt(t),directorRing:ringAt(t),players,rule,cat:catAt(t),props,chips:bits,key,rescue,rescueActive:rule.rescue.active,podState:rule.outCount?'closed':t>=765&&t<766?'green-open':'open',palms:order.map(id=>rule.palms[id]!==null),phase:rule.phase,
     flip:t<84?0:t<88?(t-84)/4:t<398?1:0,
-    paw:t>=476&&t<495?.75+.2*Math.sin((t-476)*.7):t<1405?0:t<1530?.12:t<1611?.12:t<1613?.12+.88*(t-1611)/2:t<1625?1:t<1630?1-ease((t-1625)/5):0,
+    paw:t>=478.5&&t<495?smooth((t-480.2)/1.2):t<1405?0:t<1530?.12:t<1611?.12:t<1613?.12+.88*(t-1611)/2:t<1625?1:t<1630?1-ease((t-1625)/5):0,
     shoe:{chengR:t>=1288&&t<1761?'loan':'owner',jiL:t>=1305&&t<1799.5?'loan':'owner',chenL:t>=1496&&t<1539.8?'caught':'owner'},
     spool:t<50?'green':t<403?'sofa':t<477?'return1':t<630?'deskTransit':t<684?'desk':t<765?'safe':t<935?'return2':t<1128?'catTransit':t<1630?'cat':'return3'
   };
  }
- return{ids,names,offsets,groupAudit,actorHeight,anchors:A,palms,palmFeet,order,tracks,beats:BEATS,sample,at,atTravel,ringAt,floorHeight,routeToSofa,routeToDesk,routeToCat,catDesk,propSpool,propsAt,catAt,catRoute,ruleEvents,ruleAt};
+ // The proved R13 interactive route uses four fixed marks. Director
+ // choreography may move a performer through those times; it must never
+ // silently move the actual game anchors. These exact values are frozen
+ // from the validated prior source, not recomputed from the new timeline.
+ const liveMarks={"71":{"aye":[-3.824,0.321],"zhou":[-3.782,0.314],"cheng":[-3.849,0.35],"ji":[-3.782,0.35],"chen":[-3.847,0.389],"lin":[-3.782,0.38599999999999995]},"477":{"aye":[-3.738,2.824],"zhou":[-3.7020000000000004,2.824],"cheng":[-3.738,2.86],"ji":[-3.7020000000000004,2.86],"chen":[-3.738,2.896],"lin":[-3.7020000000000004,2.896]},"630":{"aye":[4.062,1.544],"zhou":[4.098,1.544],"cheng":[4.062,1.58],"ji":[4.098,1.58],"chen":[4.062,1.616],"lin":[4.098,1.616]},"-11":{"aye":[-3.738,2.824],"zhou":[-3.7020000000000004,2.824],"cheng":[-3.738,2.86],"ji":[-3.7020000000000004,2.86],"chen":[-3.738,2.896],"lin":[-3.7020000000000004,2.896]}};
+ function liveAt(id,t){const p=liveMarks[t]?.[id];if(!p)throw new RangeError('Unknown proved live anchor '+id+' '+t);return{p:p.slice(),anchor:true};}
+ return{ids,names,offsets,groupAudit,actorHeight,anchors:A,directorWrapperAt,palms,palmFeet,order,tracks,beats:BEATS,sample,at,liveAt,atTravel,ringAt,floorHeight,routeToSofa,routeToDesk,routeToCat,catDesk,propSpool,spoolKinematicsAt,directorDeskAt,directorShaftAt,directorCargoAt,directorChipWorld,propsAt,catAt,catRoute,directorKeyPose,ruleEvents,ruleAt};
 });

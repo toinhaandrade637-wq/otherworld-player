@@ -1,0 +1,14 @@
+{
+  "scope": "Shared EP07 actor update native geometry equivalence over 246 scene times x 6 actors, exact native vertex/index/world matrix and hand coordinates; does not assert shared V45 rendering/texture shader equivalence. No library copy or independently published actor data; both compared sources are in original public repository history.",
+  "oldSourceSHA256": "96e7ea24a9b08f13a5b69bfcbae757e86a6a32c8c1ef4595658cfc4011d0c8c8",
+  "newSourceSHA256": "4d148ce459b57b3187323b64b1dd822381e727cffc14a24456f31906def29afe",
+  "newParent": "de88daa8b0a2a8a56f16209e3d8d78630463bef3",
+  "actualActorFrames": 1476,
+  "actualGeometryDifferences": 0,
+  "proofRawSHA256": {
+    "old.json": "c4833cc47df15e0b2059a9255198ce76030d59f2b3bd8d78530192fa09c98b74",
+    "new.json": "11872524cf1917375f0023ba64627552bee5bfc1625ea0014b352dc6d6cc3a49",
+    "summary.json": "14a28c35cf34d21ebc41b96ef4f2a696d4312f6086b4c96dc1b721ca803d7f2c"
+  },
+  "status": "NATIVE_GEOMETRY_EQUIVALENT_ACTUAL_V45_WEBGL_STILL_REQUIRED"
+}

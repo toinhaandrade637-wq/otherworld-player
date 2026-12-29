@@ -1,0 +1,46 @@
+{
+  "status": "INDEPENDENT_ACTUAL_THIRD_PASS_FINAL_SAME_SOURCE_NOT_READY",
+  "source": "independent isolated R14 next root candidate before R9/R10 final combined",
+  "actualLocalThirdSeconds": 357.975,
+  "exactScoredSlots": [
+    false,
+    false,
+    true
+  ],
+  "duplicateDepositRejected": true,
+  "actualReturnRenderedFrames": 217,
+  "maxActualHandErrorMM": 1.734061,
+  "hardBodyFootPenetrations": 0,
+  "sameStableShoeIdentity": true,
+  "finalGroundFeet": 2,
+  "modeSwitchOriginalLowerLegDeviationMMApprox": 2.4,
+  "modeSwitchCorrectedColdAndReentry": 0,
+  "explicitLimit": "Only third local path real browser. Six orders rule-only tests and 321 mixed native tests include explicitly mocked other interactions; not actual browser all orders. Final same-source actual acceptance still required.",
+  "proofs": [
+    {
+      "compressed": "actual-third-local-proof.json.gz",
+      "rawSha256": "fac3ff52dc7e307063236f41dccad1b9138349f565bbbaa1d001fc8ed714df1c",
+      "rawBytes": 1037874
+    },
+    {
+      "compressed": "cuff-original-failure.json.gz",
+      "rawSha256": "6c4dc20ddaeb3ef73d60d52cc556d756d248d467f04f45100aeb40cf62628963",
+      "rawBytes": 8002
+    },
+    {
+      "compressed": "cuff-switch-and-reentry.json.gz",
+      "rawSha256": "f5825f07b0b6150afa30f539e8ec6dfa9074d8ff6b65db99ecc53bea833151a5",
+      "rawBytes": 9115
+    },
+    {
+      "compressed": "isolated-six-orders-rule-only.log.gz",
+      "rawSha256": "2959e025128afe9f532cab34acc10f7f266ee1a31444756d4027836cea65cbe7",
+      "rawBytes": 1446
+    },
+    {
+      "compressed": "isolated-321-mixed-native.log.gz",
+      "rawSha256": "d11834478f0c77dd331588142c8d23df791cf53553a275e4bd88cedfd521e151",
+      "rawBytes": 8676
+    }
+  ]
+}

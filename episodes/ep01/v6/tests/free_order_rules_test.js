@@ -9,7 +9,7 @@ function t(n){for(let i=0;i<Math.round(n/.075);i++){c.tick(.075);c.afterRender()
 function until(test,n,label){for(let i=0;i<Math.ceil(n/.075)&&!test();i++)t(.075);assert(test(),label+': '+c.message);}
 function move(id,op,n=12){let r=c.moveTo(id,op);assert(r.ok,`${id} ${op}: ${c.message}`);until(()=>!c.actors[id].path.length&&!c.actors[id].moving&&(c.spool.holder!==id||c.spool.dockYaw==null),n,`${id} ${op} timeout`);assert.equal(c.actors[id].routeOutcome.status,'arrived',JSON.stringify(c.actors[id].routeOutcome));}
 function arrive(i){assert(c.spool.cargo===null&&c.spool.binding===null); // measured-arrival fixture injection
- for(let id of ids){let a=c.actors[id],p=i===1?(id==='lin'?[-3.825,.438]:D.at(id,71).p):i===2?D.at(id,630).p:Third.ZONE[id];a.p=p.slice();a.lastSafe=p.slice();a.path=[];a.moving=false;a.yaw=-Math.PI/2;}
+ for(let id of ids){let a=c.actors[id],p=i===1?(id==='lin'?[-3.825,.438]:(D.liveAt||D.at)(id,71).p):i===2?(D.liveAt||D.at)(id,630).p:Third.ZONE[id];a.p=p.slice();a.lastSafe=p.slice();a.path=[];a.moving=false;a.yaw=-Math.PI/2;}
  c.spool.p=(i===1?MOUTH:i===2?[4.032,1.558]:[.944,1.583]).slice();c.spool.yaw=i===2?Math.PI/2:0;c.spool.holder=null;
 }
 function finish(i){

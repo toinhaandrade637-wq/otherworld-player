@@ -1,0 +1,26 @@
+{
+  "baseCommit": "2f5d518fc512e25ae61066afdf1c421c4e220147",
+  "scope": "isolated R8 shared public exact baseline vs actual distant city candidate, not R9 combined acceptance",
+  "candidateSourceSHA256": "5588b637d6265f106e9f7d71c0d429af2b12c37333ecc4350b03959d47c4fa44",
+  "rawProofSHA256": "e9a53928a018f47ef9090870d74e97e179b59c209260ed1de445b12c38542fc1",
+  "realWebGLCameras": [
+    "window",
+    "reference_front",
+    "green"
+  ],
+  "status": "PASS_TECHNICAL_AB_ONLY",
+  "combinedDefaultCandidate": true,
+  "legacyFallback": "distantCity=0",
+  "storeyMetres": 3.06,
+  "windowHeightMetres": 1.818,
+  "preservedFacadeWindows": 208,
+  "cameraFarPlaneBeforeM": 80,
+  "cameraFarPlaneAfterM": 300,
+  "nearAndFOVPreserved": true,
+  "changedPixelsOver5Pct": {
+    "window": 0.353,
+    "reference_front": 0.223,
+    "green": 0.228
+  },
+  "visualAssessment": "Scale is more physically plausible; most visible changes are small and distant. No claim of major interior appearance improvement or final approval."
+}

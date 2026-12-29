@@ -541,6 +541,76 @@
       },
       "requirement": "同实际场景、统一候选源并区分分批证据；目标设备连续运行性能、人工视觉及全部实体还需最终验收",
       "evidence": "evidence/round8-default-real/21-station-versioned-proof.json"
+    },
+    {
+      "id": "r10-v45-room-preflight",
+      "title": "V37普通门户与V45共享源整屋通行",
+      "status": "passed",
+      "scope": "Actual WIP preflight only; not formal acceptance",
+      "measured": {
+        "actualStations": 9,
+        "actualSweptRoutes": 127,
+        "actualPositionReadings": 4857,
+        "actualDistanceM": 674.712926,
+        "humanClosedRoomAndHallSamples": [
+          10018,
+          217
+        ],
+        "humanDoorBlockedAt": [
+          7.714102564,
+          3.6
+        ],
+        "humanOpenConnectedSamples": 10235,
+        "humanOpenDeepFoyerReached": [
+          9.2,
+          1.8
+        ],
+        "microLegalAndMainConnected": [
+          77223,
+          77219
+        ],
+        "actualPageShaderHTTPResourceErrors": 0,
+        "sharedActorSHA256": "4d148ce459b57b3187323b64b1dd822381e727cffc14a24456f31906def29afe",
+        "sourceManifestSHA256": "3d19097e72aa960930c8a30a357326a0d9bd41391dafa72ed6e18baf7aaf3b17"
+      },
+      "evidence": "round10-room-preflight-v45-shared/candidate-archive-manifest.json"
+    },
+    {
+      "id": "r10-v37-cat",
+      "title": "独立V37真实短毛和有限人猫网格",
+      "status": "partial",
+      "scope": "Actual isolated model and finite geometry only; final same-source live and visual required",
+      "measured": {
+        "skinVertices": 83336,
+        "skinTriangles": 123141,
+        "bones": 55,
+        "actualHighRiskSurfaceSamples": 570,
+        "actualContainmentFrames": 39,
+        "actualHumanVertexSamples": 27096,
+        "sampledStrictCrossings": 0,
+        "confirmedInsidePoints": 0
+      },
+      "evidence": "round10-cat-v37-candidate/scope.json"
+    },
+    {
+      "id": "r14-return-isolated",
+      "title": "纪衡真归鞋局部与模式恢复",
+      "status": "partial",
+      "scope": "Actual isolated third and native mixed tests; not same-source complete game",
+      "evidence": "round14-return-candidate/scope.json"
+    },
+    {
+      "id": "r10-final-combined",
+      "title": "最终全场统一验收",
+      "status": "pending",
+      "scope": "Not ready: terminal key release/handoff, paper reveal and actor shoe/buckle candidate work, combined full six actual orders, adversarial true blocking, whole artistic quality and device perf pending. Additional known open defects from true native audits: director shoe parked against Aye leg and held pickup, live outer sandal versus under-sock mesh selection, and actual key handoff/lock; all require isolated repair and unified verification. New R11 paper actual and key drop native candidates tested separately but are not included in this WIP release."
+    },
+    {
+      "id": "r10-v46-short",
+      "status": "passed",
+      "title": "V46共享人物实际短入口复验",
+      "scope": "Actual normal portal, V46 source and four real captures only. V45 full sampled room route preflight separately preserved, final V46 full actual game and paths pending.",
+      "evidence": "round10-room-v46-short/scope.json"
     }
   ]
 }

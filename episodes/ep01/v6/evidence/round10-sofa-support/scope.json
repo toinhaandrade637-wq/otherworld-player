@@ -1,0 +1,25 @@
+{
+  "status": "NATIVE_ACTUAL_SUPPORT_CANDIDATE_NOT_GPU_CERTIFIED",
+  "patchSHA256": "a30e046ab93f0f657eae163c2c98fc1d9f2b80d2b80532e1ef58ff71f5180e85",
+  "actualRays": 2023,
+  "originalEndSupportGapsMaxMM": [
+    23.73,
+    29.17
+  ],
+  "newConcealedBearingOverlapMM": [
+    1.466,
+    1.598
+  ],
+  "newNegativeGaps": 0,
+  "scope": "Only four actual bearing foot tops fitted to true curved underside using ray intersection. Original foot XZ, bottom y=.006 m, original frame and roughly 50 mm first-core opening preserved. No world-scale or actor path changes intended. Combined final actual scene, player traversal and visual load shadow still must be tested.",
+  "proofs": [
+    {
+      "name": "proof.json.gz",
+      "rawSHA256": "02b548c6ca296ee8986fa3da8bfb336639bb15b78991f049ce40594e4426f1f2"
+    },
+    {
+      "name": "proof-contoured.json.gz",
+      "rawSHA256": "abbc19cc2267c596f05c018f1a1ec8436e33a8b79019956d5d8dcf42a68f884e"
+    }
+  ]
+}

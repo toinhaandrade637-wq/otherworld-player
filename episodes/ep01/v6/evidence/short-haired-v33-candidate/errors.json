@@ -1,0 +1,11 @@
+{
+  "errors": [],
+  "warnings": [
+    "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+    "sigmaRadians, 0.065, is too large and will clip, as it requested 32 samples when the maximum is set to 20",
+    "sigmaRadians, 0.065, is too large and will clip, as it requested 32 samples when the maximum is set to 20",
+    "WARNING: Multiple instances of Three.js being imported."
+  ],
+  "requestFailures": [],
+  "httpErrors": []
+}

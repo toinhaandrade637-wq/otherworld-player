@@ -1,0 +1,27 @@
+{
+  "actualFrozenSourceManifestSHA256": "3d19097e72aa960930c8a30a357326a0d9bd41391dafa72ed6e18baf7aaf3b17",
+  "checkedSources": 87,
+  "checkedAssets": 187,
+  "runtimeSourcesOrAssetChanged": false,
+  "metadataOnly": [
+    {
+      "path": "index.html",
+      "testedSHA256": "134c98f5609f37b265be3c2780af2c2ec977b609611c3f408969799300bba09e",
+      "publishSHA256": "42e7f7f598631aa81334302334b572a203357452707b6deedcc3092d58cb6b7d",
+      "purpose": "EP01 catalog/visual-review metadata and cache suffix, no scene or gameplay runtime source changed"
+    },
+    {
+      "path": "scene-catalog.js",
+      "testedSHA256": "d21f6ab9724bb6589de3b497ca5bd045ec260d11db21f9f1140a7fc300d9f9ad",
+      "publishSHA256": "885d0023156add23b3683ac7452df23eeaa22335ea12e56dab1601d83cfe80d4",
+      "purpose": "EP01 catalog/visual-review metadata and cache suffix, no scene or gameplay runtime source changed"
+    },
+    {
+      "path": "tools/ep01-visual-review.js",
+      "testedSHA256": "0bd0dafd1488656ed3d5e91f16cbde34ac5331f4c2f60f9b953d7c70e66b73df",
+      "publishSHA256": "2052340e8bd582eb40dd3327ebec38e6496111b1af259cd64bcf3609e20d8631",
+      "purpose": "EP01 catalog/visual-review metadata and cache suffix, no scene or gameplay runtime source changed"
+    }
+  ],
+  "scope": "all 87 source and 187 asset files independently compared; only portal metadata/thumbnail/caption/version cache changed after test; final all-game acceptance remains pending."
+}

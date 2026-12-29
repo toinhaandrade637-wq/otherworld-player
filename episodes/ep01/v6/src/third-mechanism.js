@@ -3,9 +3,9 @@
  * director event, gift score, animal skill, nor simulated score shortcut.
  */
 (function(root,factory){
- const api=factory(typeof module==='object'&&module.exports?require('./story.js'):root.EP01Story,typeof module==='object'&&module.exports?require('./space.js'):root.EP01Space);
+ const api=factory(typeof module==='object'&&module.exports?require('./story.js'):root.EP01Story,typeof module==='object'&&module.exports?require('./space.js'):root.EP01Space,typeof module==='object'&&module.exports?require('./shoe-return-flow.js'):root.EP01ShoeReturnFlow);
  if(typeof module==='object'&&module.exports)module.exports=api;else root.EP01ThirdLive=api;
-})(globalThis,function(D,S){
+})(globalThis,function(D,S,ReturnFit){
  'use strict';
  const A=D.anchors,F=D.floorHeight,PAW=[1.216,1.690],BARB=[1.50,1.64],LOOP_START=[1.43,F([1.43,1.64])+.001,1.64],LOOP_SEAT=[BARB[0],F(BARB)+.010,BARB[1]],HOOK=[A.hook[0]-.012,.010,A.hook[1]-.0045];
  const CUP_FOOT=[.808,1.394],ZONE={aye:[.922,1.554],zhou:[.958,1.554],cheng:CUP_FOOT,ji:[1.435,1.603],chen:[.922,1.626],lin:[.958,1.626]};
@@ -13,11 +13,12 @@
  const d=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),xz=p=>[p[0],p[2]],mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u),clamp=u=>Math.max(0,Math.min(1,u));
  function qmix(a,b,u){if(!a||!b)return b||a;let q=b.slice(),dot=a.reduce((n,v,i)=>n+v*q[i],0);if(dot<0){q=q.map(v=>-v);dot=-dot;}let x=1-u,y=u;if(dot<.9995){let ang=Math.acos(Math.max(-1,Math.min(1,dot))),sn=Math.sin(ang);x=Math.sin((1-u)*ang)/sn;y=Math.sin(u*ang)/sn;}let out=a.map((v,i)=>x*v+y*q[i]),len=Math.hypot(...out)||1;return out.map(v=>v/len);}
  const actions=[['cupSight','程希：实际杯壁远看第三芯（耗一格）'],['loopAbility','纪衡：隔空套布环（耗一格，最多10秒）'],['loanShoe','程希：解右鞋并取下长带鞋'],['tossShoe','程希：向相邻阿野抛鞋'],['catchShoe','阿野：从实物落点拾取鞋'],['loanPad','纪衡：把自己的左鞋交给程希垫脚'],['shineShoe','阿野：转实际鞋眼反光'],['testSnag','陈默：检查鞋带真实挂钩'],['wristPull','阿野：试拉陈默手腕'],['freeWrist','阿野：先松开手腕'],['laceUnlock','阿野：用鞋上长带打开释放扣'],['thirdHold','陈默：固定第三芯牵引带'],['thirdPull','阿野：实际合拉一次（共三次）'],['returnShoe','阿野：归还长带鞋给程希'],['wearShoe','程希：重新穿回自己的鞋'],['returnPad','纪衡：拾回垫脚鞋'],['takeThird','拾取轴上第三芯'],['passThird','第三芯双掌交接'],['depositThird','持第三芯压入第三槽']];
- const moves=[['thirdZone','沿真实通道走向第三芯区域'],['thirdCup','程希走向杯壁观察点'],['thirdRing','纪衡走近椅脚布环'],['thirdShoeMeet','走近程希／阿野借鞋位置'],['thirdShoePick','走近掉落鞋'],['thirdPad','走近纪衡留下的垫脚鞋'],['thirdLight','阿野走到鞋眼反光位'],['thirdHook','走向避险仓外鞋带钩'],['thirdPullPoint','走向实际第三芯牵引端'],['thirdChip','走近第三芯'],['thirdSlot','第三槽边']];
+ const moves=[['thirdZone','沿真实通道走向第三芯区域'],['thirdCup','程希走向杯壁观察点'],['thirdRing','纪衡走近椅脚布环'],['thirdShoeMeet','走近程希／阿野借鞋位置'],['thirdShoePick','走近掉落鞋'],['thirdPad','走近纪衡留下的垫脚鞋'],['thirdPadStep','程希重新站到真实垫脚鞋上'],['thirdLight','阿野走到鞋眼反光位'],['thirdHook','走向避险仓外鞋带钩'],['thirdPullPoint','走向实际第三芯牵引端'],['thirdChip','走近第三芯'],['thirdSlot','第三槽边']];
  const roles={cupSight:'cheng',loopAbility:'ji',loanShoe:'cheng',tossShoe:'cheng',catchShoe:'aye',loanPad:'ji',shineShoe:'aye',testSnag:'chen',wristPull:'aye',freeWrist:'aye',laceUnlock:'aye',thirdHold:'chen',thirdPull:'aye',returnShoe:'aye',wearShoe:'cheng',returnPad:'ji'};
  class ThirdMechanism{
   constructor(ctrl){this.c=ctrl;this.reset()}
   reset(mode='local'){
+   this.returnFlow=null;this.returnDt=0;
    this.s={active:mode==='third',stage:'waiting',state:'hidden',owner:null,p:A.chip3.slice(),world:null,chipY:F(A.chip3),optics:null,seen:false,
     loop:{p:LOOP_START.slice(),moving:false,fall:false,seated:false,pathIndex:0,path:null},shoe:{detached:false,holder:null,world:null,flight:null,caught:false,returned:false,jiPad:false,padWorld:null},light:null,lightEver:false,lightAt:null,
     hook:{caught:false,released:false,tugged:false,wristFree:false,open:0},paw:0,pawAudit:null,catReady:mode==='third',pulses:0,pulseProgress:0,drive:null,held:{},path:null};
@@ -26,7 +27,7 @@
   activate(){this.s.active=true}
   pos(){const s=this.s;if(s.state==='onAxle')return this.c.chipPosition();if(s.state==='held')return s.world?xz(s.world):this.c.actors[s.owner].p.slice();return s.p.slice()}
   bodyEye(id){const p=this.c.actors[id].p;return[p[0],F(p)+.027,p[1]]}
-  release(id){const s=this.s;delete s.held[id];if(s.drive&&(s.drive.id===id||s.drive.to===id)){if(this.c.hands[s.drive.id]?.action===s.drive.action)delete this.c.hands[s.drive.id];if(s.drive.to&&this.c.hands[s.drive.to]?.action===s.drive.action)delete this.c.hands[s.drive.to];s.drive=null;this.c.log('third-pause',{id,stage:s.stage})}}
+  release(id){const s=this.s;if(id==='ji'&&this.returnFlow?.state?.owner){this.returnFlow.release(this.c.probes.returnFitDrop?.());this.syncReturnFit();}delete s.held[id];if(s.drive&&(s.drive.id===id||s.drive.to===id)){if(this.c.hands[s.drive.id]?.action===s.drive.action)delete this.c.hands[s.drive.id];if(s.drive.to&&this.c.hands[s.drive.to]?.action===s.drive.action)delete this.c.hands[s.drive.to];s.drive=null;this.c.log('third-pause',{id,stage:s.stage})}}
   blockedWalk(id){return id==='chen'&&this.s.hook.caught&&!this.s.hook.released}
   footFor(id,where){
    const s=this.s,c=this.c;
@@ -85,6 +86,7 @@
   moveTo(id,where){const c=this.c,s=this.s,a=c.actors[id]?.p;if(!a||!c.can(id))return c.reject('not-eligible',id,where);
    if(this.blockedWalk(id))return c.reject('陈默鞋带仍实际挂在钩上，先解扣',id,where);
    if(!this.eligible()&&!s.active)return c.reject('需进入全局或第三芯独立试演',id,where);if(where==='thirdZone'||where==='thirdCup')this.activate();
+   if(where==='thirdPadStep'){if(id!=='cheng'||!s.shoe.jiPad||s.shoe.padFlight||!s.shoe.padPlan?.plannedFoot)return c.reject('没有可复位的垫脚鞋或人物不符',id,where);let goal=s.shoe.padPlan.plannedFoot,path=this.closestPath(id,goal,true);if(!path?.length)return c.reject('route-blocked',id,where);let r=c.walk(id,path);if(r.ok)s.shoe.padAlign=true;return r;}
    if(where==='thirdShoeMeet'){
     const other=id==='cheng'?'aye':'cheng',b=c.actors[other].p,choices=[];
     // A loaded third disc needs a closer actual bilateral handoff than
@@ -96,10 +98,11 @@
    }
    if(where==='thirdChip'){let path=c.pickupPath(id,3);return path?.length?c.walk(id,path):c.reject('route-blocked',id,where);}
    if(where==='thirdShoePick'&&id==='aye'&&s.shoe.caught&&!s.shoe.flight){return c.ok('鞋已在本人实际脚背，保持站位，直接伸左掌拾鞋','shoe-foot-ready',{id});}
+   if(where==='thirdPad'&&s.shoe.padReturn&&!['ground','bodyRest','bodySlide','freeFall'].includes(s.shoe.padReturn.phase))return c.reject('鞋仍在实际穿回/落地过程中',id,where);
    if(where==='thirdShoePick'||where==='thirdPad'){
     const target=where==='thirdShoePick'?(s.shoe.world?xz(s.shoe.world):null):where==='thirdPad'?(s.shoe.padWorld?xz(s.shoe.padWorld):null):this.pos();if(!target)return c.reject('没有可拾取的实物',id,where);
-    let choices=[];for(let r of [.012,.014,.017])for(let i=0;i<16;i++){let ph=i*Math.PI/8;choices.push([target[0]+r*Math.cos(ph),target[1]+r*Math.sin(ph)])}
-    for(let goal of choices.filter(p=>c.available(id,p)).sort((p,q)=>d(p,a)-d(q,a))){let path=this.closestPath(id,goal,false);if(path?.length)return c.walk(id,path)}
+    let choices=[],yawFit=where==='thirdPad'&&id==='ji'&&c.probes.returnFitEnabled?.()?c.probes.returnFitApproach?.(s.shoe.padOrientation):null;if(Number.isFinite(yawFit))choices.push([target[0]-.017*Math.sin(yawFit),target[1]-.017*Math.cos(yawFit)]);for(let r of where==='thirdPad'&&id==='ji'&&c.probes.returnFitEnabled?.()?[.017]:[.012,.014,.017])for(let i=0;i<16;i++){let ph=i*Math.PI/8;choices.push([target[0]+r*Math.cos(ph),target[1]+r*Math.sin(ph)])}
+    for(let goal of choices.filter(p=>c.available(id,p)).sort((p,q)=>{const align=v=>Number.isFinite(yawFit)?Math.abs(Math.atan2(Math.sin(Math.atan2(target[0]-v[0],target[1]-v[1])-yawFit),Math.cos(Math.atan2(target[0]-v[0],target[1]-v[1])-yawFit))):0;return align(p)-align(q)||d(p,a)-d(q,a);})){let path=this.closestPath(id,goal,false);if(path?.length)return c.walk(id,path)}
     return c.reject('route-blocked',id,where);
    }
    let goal=this.footFor(id,where);if(goal)c.actors[id].routeIntent=goal.slice();if(!goal)return c.reject('unknown-action',id,where);
@@ -154,6 +157,7 @@
    }
    if(action==='tossShoe'){
     if(s.shoe.holder!==id||!s.loop.seated||!s.shoe.jiPad||s.shoe.padFlight||d(c.actors.aye.p,c.actors.cheng.p)>.065)return c.reject('纪衡已交左鞋垫脚，阿野须邻近，程希实际持长带鞋',id,action);
+    if(c.probes.padSupport){s.shoe.padProof=c.probes.padSupport(false)||null;s.shoe.padProofCurrent=!!s.shoe.padProof;s.shoe.padProofScope='current actual rendered pad and sole';if(!s.shoe.padProof?.supported)return c.reject('程希实际右脚未踩稳纪衡左鞋，请先回到垫脚位',id,action);s.shoe.padUsed=true;}
     let from=c.probes.hand?.(id,'R')||s.shoe.world;if(!from)return c.reject('no-palm',id,action);
     let a=c.actors.aye.p,fallback=[a[0]+.010,F(a)+.0016,a[1]+.008],plan=c.probes.footLandingPlan?.('aye');
     if(!c.available('aye',xz(fallback)))fallback=[a[0]-.009,F(a)+.0016,a[1]+.009];
@@ -190,7 +194,9 @@
     c.hands.aye={kind:'reach',target,action,hand:'L'};c.hands.cheng={kind:'reach',target,action,hand:'R'};c.pending={id,action,target,to:'cheng',hand:'L',toHand:'R'};return{ok:true,pending:true};
    }
    if(action==='loanShoe'&&(!s.loop.seated||s.shoe.detached))return c.reject('布环先靠木刺挂稳，鞋不能重复借出',id,action);
-   if(action==='loanPad'&&(!s.shoe.detached||s.shoe.jiPad||d(c.actors.ji.p,c.actors.cheng.p)>.044))return c.reject('程希脱鞋后纪衡须相邻交自己的左鞋',id,action);
+   if(action==='loanPad'&&(!s.shoe.detached||s.shoe.jiPad||!c.can('cheng')||c.actors.cheng.moving||c.actors.cheng.path.length||d(c.actors.ji.p,c.actors.cheng.p)>.044))return c.reject('程希脱鞋后纪衡须相邻交自己的左鞋',id,action);
+   if(action==='returnPad'&&c.probes.returnFitEnabled?.()&&c.handBusy(id))return c.reject('手已持其它实物或机关，请先释放',id,action);
+   if(action==='returnPad'&&s.shoe.padReturn&&!['ground','bodyRest','bodySlide'].includes(s.shoe.padReturn.phase))return c.reject('左鞋仍在实际拾取/穿回或落地中',id,action);
    if(action==='returnPad'&&(!s.shoe.jiPad||!s.shoe.returned))return c.reject('程希穿回右鞋后才可取回垫脚鞋',id,action);
    if(action==='catchShoe'&&(s.shoe.flight||s.shoe.verifyLanding||s.shoe.unsettled||s.shoe.holder||!s.shoe.detached||!s.shoe.world))return c.reject('鞋仍在飞行/已有持有者',id,action);
    if(action==='wristPull'&&(!s.hook.caught||s.hook.released||s.hook.tugged))return c.reject('陈默未被钩住或已试拉',id,action);
@@ -210,7 +216,7 @@
    if(action==='wearShoe'&&(s.shoe.holder!=='cheng'||!s.shoe.detached))return c.reject('先真正把鞋交还程希',id,action);
    let target=this.target(id,action);if(!target||!c.near(id,target))return c.reject('too-far',id,action);
    // Long lace actuates the latch from a hand-held eyelet, not a remote score.
-   let hand=['catchShoe','laceUnlock'].includes(action)?'L':'R';
+   let hand=['catchShoe','laceUnlock'].includes(action)||action==='returnPad'&&c.probes.returnFitEnabled?.()?'L':'R';
    c.hands[id]={kind:target[1]-F(c.actors[id].p)>.012?'kneelPress':'floorPress',target:target.slice(),action,hand};
    c.pending={id,action,target:target.slice(),hand};return{ok:true,pending:true};
   }
@@ -218,8 +224,14 @@
   after(id,action,target,to){const c=this.c,s=this.s,shoe=s.shoe;
    if(action==='loanShoe'){shoe.detached=true;shoe.holder=id;shoe.world=target.slice();delete c.hands[id];return c.ok('实际鞋眼接触后脱右鞋，长带与同一实物随手','loan-shoe',{id})}
    if(action==='catchShoe'){shoe.holder=id;shoe.world=target.slice();shoe.caught=false;delete c.hands[id];return c.ok('手掌在实际鞋落点接取鞋，未计分','shoe-pick',{id})}
-   if(action==='loanPad'){shoe.jiPad=true;let foot=c.probes.shoeEye?.('cheng','R',false)||[c.actors.cheng.p[0],F(c.actors.cheng.p)+.0015,c.actors.cheng.p[1]];let goal=[foot[0],F([foot[0],foot[2]])+.003,foot[2]];shoe.padWorld=target.slice();shoe.padFlight={from:target.slice(),to:goal,u:0};delete c.hands[id];return c.ok('纪衡取下左鞋，交给近身程希垫脚','loan-pad',{id})}
-   if(action==='returnPad'){shoe.jiPad=false;shoe.padWorld=null;delete c.hands[id];return c.ok('纪衡捡回自己的左鞋','return-pad',{id})}
+   if(action==='loanPad'){let plan=c.probes.padLandingPlan?.();if(c.probes.padLandingPlan&&!plan){delete c.hands[id];return c.reject('纪衡左鞋与程希真实裸足之间没有安全落点，先调整站位',id,action)}shoe.jiPad=true;let foot=c.probes.shoeEye?.('cheng','R',false)||[c.actors.cheng.p[0],F(c.actors.cheng.p)+.0015,c.actors.cheng.p[1]];let goal=plan?.to||[foot[0],F([foot[0],foot[2]])+.003,foot[2]];shoe.padWorld=target.slice();shoe.padPlan=plan||null;shoe.padProof=null;shoe.padProofCurrent=false;shoe.padUsed=false;shoe.padAlign=false;shoe.padOrientation=plan?.fromOrientation||null;shoe.padFlight={from:target.slice(),to:goal,u:0,duration:.125,gravity:9.81,orientationFrom:plan?.fromOrientation||null,orientationTo:plan?.orientation||null};delete c.hands[id];return c.ok('纪衡取下实际左鞋，待鞋落稳及程希裸足真实接触','loan-pad',{id})}
+   if(action==='returnPad'&&c.probes.returnFitEnabled?.()){
+    const plan=c.probes.returnFitPlan?.();if(!plan||!ReturnFit){delete c.hands[id];return c.reject('实际左掌或垫脚鞋尚未站稳，不可提起',id,action)}
+    s.shoe.padRecoveryStance=null;this.returnFlow=new ReturnFit.ReturnFlow();if(!this.returnFlow.start({world:plan.from,orientation:plan.orientation,proof:plan.proof,frame:plan.frame})){delete c.hands[id];return c.reject('实际拾鞋接触未确认',id,action)}
+    this.returnFlow.state.plan=plan;this.returnFlow.state.phaseFrom=plan.from.slice();this.returnFlow.state.phaseOrientation=plan.orientation.slice();this.syncReturnFit();
+    return c.ok('左掌已接触实物，抬鞋、贴合本人左足、真实落地后才完成', 'pad-return-start',{id});
+   }
+   if(action==='returnPad'){shoe.jiPad=false;shoe.padWorld=null;shoe.padPlan=null;shoe.padProof=null;shoe.padProofCurrent=false;shoe.padAlign=false;shoe.padFlight=null;shoe.padOrientation=null;shoe.verifyPadLanding=false;delete c.hands[id];return c.ok('纪衡捡回自己的左鞋','return-pad',{id})}
    if(action==='wristPull'){s.hook.tugged=true;s.hook.wristFree=false;return c.ok('手确实碰住手腕，但鞋带张紧，拉人失败','wrist-tight',{id})}
    if(action==='laceUnlock'){s.drive={id,action};s.stage='unlocking';return c.ok('鞋的实际长带绕到释放扣，保持接触拨动','lace-unlock',{id})}
    if(action==='thirdHold'){s.held[id]=action;return c.ok('陈默实际掌按牵引带','third-hold',{id})}
@@ -238,11 +250,33 @@
    return false;
   }
   livePawRelevant(){const c=this.c,s=this.s;return s.catReady&&(['hidden','hauling'].includes(s.state)||s.drive?.action==='thirdPull'||c.spool.binding==='cat'||Object.keys(s.held).length>0||d(this.pos(),PAW)<.08);}
+  syncReturnFit(){let f=this.returnFlow,s=this.s.shoe;if(!f)return;s.padReturn=f.state;s.padWorld=f.state.world?.slice()||s.padWorld;s.padOrientation=f.state.orientation?.slice()||s.padOrientation;}
+  returnFitAfter(){
+   let f=this.returnFlow,c=this.c,s=this.s.shoe,dt=this.returnDt;this.returnDt=0;if(!f)return;
+   let st=f.state;if(['freeFall','bodyRest','bodySlide'].includes(st.phase)){let p=c.probes.returnFitMeasure?.();if(!p||p.phase!==st.phase||p.frame<=st.frame||p.blocked||p.footCrossings||p.bodyCrossings)return;st.frame=p.frame;st.world=p.eye.slice();st.orientation=p.orientation.slice();st.velocity=p.velocity||0;
+    if(p.grounded){st.phase='landing';st.landingSupport='floor';}
+    else if(p.bodySupported){st.phase='bodyRest';st.supportMesh=p.supportMesh;st.supportProof=p.supportProof;st.velocity=0;}else if(p.bodyContact){if(st.phase!=='bodySlide')c.message='左鞋接触实际腿部并未稳住，请让开支撑人物，鞋将继续按重力落地';st.phase='bodySlide';st.supportMesh=p.supportMesh;st.supportProof=p.supportProof;st.slideSpeed=p.slideSpeed||0;st.velocity=0;}
+    else st.phase='freeFall';this.syncReturnFit();return;}
+   if(st.phase==='landing'){let p=c.probes.returnFitLanded?.();if(p&&f.land(p.frame,p)){if(st.recoverFoot&&d(c.actors.ji.p,st.plan.foot)<.006){st.phase='recover';st.u=0;this.syncReturnFit();}else{this.syncReturnFit();s.padReturn=null;this.returnFlow=null;c.ok('左鞋实际重力落稳，尚未穿回','pad-return-landed');}}return;}
+   if(st.phase==='recover'){
+     let p=c.probes.returnFitMeasure?.();if(!p||p.phase!=='recover'||p.frame<=st.frame||p.u!==st.u||!p.supportStable||p.footCrossings!==0||p.bodyCrossings!==0||!Number.isFinite(p.floorGap)||p.floorGap<-.00025)return;
+     st.frame=p.frame;if(st.u>=1&&p.stanceGrounded&&p.reached){s.padRecoveryStance={plan:st.plan,world:st.world.slice()};s.padReturn=null;this.returnFlow=null;c.ok('左鞋已实际落稳，纪衡真实退足到旁边地面','pad-return-landed');}else st.u=Math.min(1,st.u+dt/1.25);return;
+   }
+   if(st.phase==='unsettled'){let plan=c.probes.returnFitDrop?.();if(plan){st.owner='ji';f.release(plan);this.syncReturnFit();}return;}
+   if(!st.owner||!dt)return;
+   let proof=c.probes.returnFitMeasure?.();if(!proof||proof.phase!==st.phase||proof.u!==st.u)return;
+   f.advance(proof.frame,proof,dt);this.syncReturnFit();
+   if(st.phase==='interrupted'){f.release(c.probes.returnFitDrop?.());this.syncReturnFit();delete c.hands.ji;return;}
+   if(st.worn){s.jiPad=false;s.padFitted=true;s.padRecoveryStance=null;s.padWorld=null;s.padPlan=null;s.padProof=null;s.padProofCurrent=false;s.padReturn=null;s.padOrientation=null;this.returnFlow=null;delete c.hands.ji;c.ok('真实左鞋套好且本人鞋底落地，归鞋完成','return-pad',{id:'ji'});}
+   else if(st.world)c.hands.ji={kind:'floorPress',action:'returnPad',target:st.world.slice(),hand:'L'};
+  }
   afterRender(){
-   const c=this.c,s=this.s;if(!s.active)return;
+   const c=this.c,s=this.s;if(!s.active)return;this.returnFitAfter();
    if(s.state==='held'&&s.owner){let h=c.probes.hand?.(s.owner,'R');if(h)s.world=h.slice()}
    if(s.shoe.holder&&!s.shoe.flight){let h=c.probes.hand?.(s.shoe.holder,s.shoe.holder==='aye'?'L':'R');if(h)s.shoe.world=h.slice()}
    const shoe=s.shoe;
+   if(c.probes.padCurrent&&shoe.jiPad&&!shoe.padFlight){let current=c.probes.padCurrent();if(current){shoe.padProof=current;shoe.padProofCurrent=true;shoe.padProofScope='current actual rendered pad and sole';}else{shoe.padProofCurrent=false;shoe.padProofScope='last observed pad support; not a current contact claim';}}
+   if(shoe.verifyPadLanding){shoe.verifyPadLanding=false;shoe.padProof=c.probes.padCurrent?.()||c.probes.padSupport?.(false)||null;shoe.padProofCurrent=!!shoe.padProof;shoe.padProofScope=shoe.padProofCurrent?'current actual rendered pad and sole':'not verified';if(c.probes.padSupport&&!shoe.padProof?.supported){c.message='垫脚鞋尚未真实承重，请程希走回垫脚处';c.log('pad-support-miss',{proof:shoe.padProof});}else{c.log('pad-seat',{p:shoe.padWorld,proof:shoe.padProof});}}
    if(shoe.unsettled&&!shoe.flight){let ground=c.probes.groundShoePlan?.('aye',shoe.world,shoe.orientation,shoe.droppedFromHazard?{legalOnly:true}:null);if(ground){shoe.unsettled=false;shoe.flight={from:shoe.world.slice(),to:ground.to.slice(),u:0,plan:null,duration:Math.max(.025,Math.sqrt(2*Math.max(0,shoe.world[1]-ground.to[1])/9.81)),gravity:9.81,fall:true};shoe.orientation=ground.orientation;}}
    if(shoe.verifyLanding){let plan=shoe.verifyLanding.plan,proof=plan&&c.can('aye')&&!c.actors.aye.moving?c.probes.footCatch?.('aye',shoe.world,plan):null;shoe.verifyLanding=null;shoe.footProof=proof||null;shoe.caught=!!proof&&(proof===true||proof.caught===true);
     if(shoe.caught){shoe.footPlan=plan;c.log('shoe-land',{point:shoe.world,foot:true,proof});c.message='实际鞋底在脚背三角面上，脚截鞋成功；保持不动伸左掌拾鞋';}
@@ -277,16 +311,18 @@
    }
    let loop=s.loop;
    if(loop.moving){
-    if(!c.skill||c.skill.kind!=='loop'){loop.moving=false;if(d(xz(loop.p),BARB)<.002&&loop.p[1]>=LOOP_SEAT[1]-.001)loop.fall='seat';else loop.fall=true;}
-    else{let target=loop.path[loop.pathIndex],len=d(loop.p,target);loop.p=mix(loop.p,target,Math.min(1,.06*t/(len||1)));c.skill.target=loop.p.slice();if(d(loop.p,target)<.0001){loop.pathIndex++;if(loop.pathIndex>=loop.path.length){loop.moving=false;loop.fall='seat';c.skill=null;c.log('loop-skill-end',{id:'ji'})}}}
+    if(!c.skill||c.skill.kind!=='loop'){loop.moving=false;if(d(xz(loop.p),BARB)<.002&&loop.p[1]>=LOOP_SEAT[1]-.001)loop.fall='seat';else loop.fall=true;loop.fallVelocity=0;}
+    else{let target=loop.path[loop.pathIndex],len=d(loop.p,target);loop.p=mix(loop.p,target,Math.min(1,.06*t/(len||1)));c.skill.target=loop.p.slice();if(d(loop.p,target)<.0001){loop.pathIndex++;if(loop.pathIndex>=loop.path.length){loop.moving=false;loop.fall='seat';loop.fallVelocity=0;c.skill=null;c.log('loop-skill-end',{id:'ji'})}}}
    }
    if(loop.fall){
     let target=loop.fall==='seat'?LOOP_SEAT[1]:F(xz(loop.p))+.001;
-    loop.p[1]=Math.max(target,loop.p[1]-.05*t);
-    if(Math.abs(loop.p[1]-target)<.0001){if(loop.fall==='seat'){loop.verifySeat=true;}else{s.stage='loop-loose';loop.seated=false}loop.fall=false;}
+    const v=loop.fallVelocity||0;loop.p[1]=Math.max(target,loop.p[1]+v*t-.5*9.81*t*t);loop.fallVelocity=v-9.81*t;
+    if(Math.abs(loop.p[1]-target)<.0001){if(loop.fall==='seat'){loop.verifySeat=true;}else{s.stage='loop-loose';loop.seated=false}loop.fall=false;loop.fallVelocity=0;}
    }
-   let shoe=s.shoe;
-   if(shoe.padFlight){let f=shoe.padFlight;f.u=Math.min(1,f.u+t/.45);shoe.padWorld=mix(f.from,f.to,f.u);shoe.padWorld[1]+=.009*Math.sin(Math.PI*f.u);if(f.u===1){shoe.padFlight=null;c.log('pad-seat',{p:shoe.padWorld});}}
+   let shoe=s.shoe;if(shoe.padRecoveryStance&&c.actors.ji.moving)shoe.padRecoveryStance=null;
+   if(this.returnFlow){this.returnDt=t;this.returnFlow.state.fallDt=t;if(this.returnFlow.state.phase==='fall'){this.returnFlow.fall(t);this.syncReturnFit();}}
+   if(shoe.padAlign){let a=c.actors.cheng,p=shoe.padPlan;if(!c.can('cheng')||!p){shoe.padAlign=false;}else if(!a.path.length&&!a.moving){if(d(a.p,p.plannedFoot)>.002){shoe.padAlign=false;}else{let dy=Math.atan2(Math.sin(p.plannedYaw-a.yaw),Math.cos(p.plannedYaw-a.yaw));if(Math.abs(dy)<=.01){a.yaw=p.plannedYaw;shoe.padAlign=false;c.routeFinish?.('cheng');}else{a.yaw+=Math.max(-2*t,Math.min(2*t,dy));c.routeStatus?.('cheng','waiting','转身对齐实际垫脚鞋');}}}}
+   if(shoe.padFlight){let f=shoe.padFlight,T=f.duration||.125;f.u=Math.min(1,f.u+t/T);shoe.padWorld=mix(f.from,f.to,f.u);shoe.padWorld[1]+=.5*(f.gravity||9.81)*T*T*f.u*(1-f.u);if(f.orientationTo)shoe.padOrientation=qmix(f.orientationFrom,f.orientationTo,f.u);if(f.u===1){shoe.padFlight=null;shoe.verifyPadLanding=true;}}
    if(shoe.flight){let f=shoe.flight,T=f.duration||.125;f.u=Math.min(1,f.u+t/T);shoe.world=mix(f.from,f.to,f.u);
     // Metres/seconds with real gravitational acceleration. The flight and
     // slipping fall share the same ballistic curve; no tween arches by fiat.

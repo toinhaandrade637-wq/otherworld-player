@@ -1,0 +1,12 @@
+{
+  "scope": "Independent actual V33 R13 WebGL2 candidate; not final integrated R8+R9+R14 acceptance. Actual sole short-haired native skin; true sleeping support and closed eye, contact passes. Original lighting not sufficient to render credible ground contact, remaining body/chest and target GPU not accepted.",
+  "formalAcceptance": "not_ready",
+  "defaultInCurrentLocalR8": false,
+  "derivedPackBytes": 7743368,
+  "geometry": {
+    "vertices": 83336,
+    "triangles": 123141,
+    "bones": 55
+  },
+  "decodedSHA256": "7cf195502e4573ce2325b3a99e7ce9950dd96e027b3846998cc3da924070a889"
+}

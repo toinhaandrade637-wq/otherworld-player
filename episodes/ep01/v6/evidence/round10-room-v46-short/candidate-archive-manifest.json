@@ -1,0 +1,74 @@
+{
+  "scope": "independent actual normal portal V46/R10/V37 WIP short startup and four fresh WebGL views only, no new walk or full-game certification; old full V45 route evidence remains separate",
+  "status": "PASS_SHORT_V46_CANDIDATE_ONLY",
+  "sourceManifestSHA256": "e8f8464860bb2ee3c0ab5a79e29100a354043e1206696993936eb181e0478d18",
+  "actualActorSHA256": "a9b62ab72dd324168785d15ac20157916557814431a419d4f91b18a4a5bc0542",
+  "historicalV45FullRouteManifestSHA256": "3d19097e72aa960930c8a30a357326a0d9bd41391dafa72ed6e18baf7aaf3b17",
+  "files": [
+    {
+      "path": "summary.json.gz",
+      "rawSHA256": "33e891ae8fdd28d66560b5ca3cad68c1bc0cb5cb34f8e88d10503685cb6b8984",
+      "gzipSHA256": "9b3aa843eb7e7f6b30cad0ddf7531fa079331c76c403fd7e00385044ac0655cf",
+      "rawBytes": 42178,
+      "bytes": 6893
+    },
+    {
+      "path": "frozen-source-manifest.json",
+      "sha256": "e8f8464860bb2ee3c0ab5a79e29100a354043e1206696993936eb181e0478d18",
+      "bytes": 59330
+    },
+    {
+      "path": "entry_door-actual.webp",
+      "sha256": "60089608a2d88f4854fdfbbc2a7e549b2d0e5718608a531c63faa4e1df338374",
+      "actualSourcePNG_SHA256": "a8d87136f3ce575d5b7fd365b96a0fe5aff63ef9e7ee699d42a4678591d84c9c",
+      "historicalV45SameViewPNG_SHA256": "a8d87136f3ce575d5b7fd365b96a0fe5aff63ef9e7ee699d42a4678591d84c9c",
+      "byteIdenticalActualIndependentCapture": true,
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 24328
+    },
+    {
+      "path": "green-actual.webp",
+      "sha256": "4f6e57120eaffbcc84f902473248912dc11e7fb034e9c6060a48c79d8cf8dc3c",
+      "actualSourcePNG_SHA256": "f7cc0e2adc09108db0a6d06ba623ff21676358825848a151e69ba70d4cb68235",
+      "historicalV45SameViewPNG_SHA256": "f7cc0e2adc09108db0a6d06ba623ff21676358825848a151e69ba70d4cb68235",
+      "byteIdenticalActualIndependentCapture": true,
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 32546
+    },
+    {
+      "path": "sofa_gap-actual.webp",
+      "sha256": "f4eb45c8094057a395e6518493a4bb8cfb1f36358efd5746319bd2e5de9dc8d4",
+      "actualSourcePNG_SHA256": "b550ec0e647f304e5b0a294e1c126254d60776db1b3d4e508a503578f5cff80c",
+      "historicalV45SameViewPNG_SHA256": "b550ec0e647f304e5b0a294e1c126254d60776db1b3d4e508a503578f5cff80c",
+      "byteIdenticalActualIndependentCapture": true,
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 48122
+    },
+    {
+      "path": "whole-actual.webp",
+      "sha256": "59f669ddedc7debaf383b38a418c1c52c31316b79e54dd2b40b5c2464d82ea7b",
+      "actualSourcePNG_SHA256": "e3893d2162114d35a54009fdcf3a0a4b5c6bd4278868d69d28c479503941f352",
+      "historicalV45SameViewPNG_SHA256": "e3893d2162114d35a54009fdcf3a0a4b5c6bd4278868d69d28c479503941f352",
+      "byteIdenticalActualIndependentCapture": true,
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 59926
+    },
+    {
+      "path": "actual-initial-http-witness.txt",
+      "sha256": "9ab71077a2768001aee489e78e590d42e03a3e01bf406d426beb1c53c471f594",
+      "bytes": 235
+    }
+  ]
+}

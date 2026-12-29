@@ -95,7 +95,8 @@
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
   if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
   const TX = await loadTextures();
-  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
+  const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
+  try{window.EP01RiggedCat=await (await import(useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}catch(e){if(useDomesticCat)throw Error("V37 genuine domestic cat asset failed: "+e.message);console.warn("CC0 rig loading failed",e);}
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;
@@ -103,7 +104,7 @@
   const stageView=window.EP01StageView.create(T,L,Story,world,TX);
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
-  const catGrade=window.EP01CatTabbyGrade?.apply(T,world);
+  const catGrade=useDomesticCat?(()=>{const skins=[];hooks.catRig?.group?.traverse(o=>{if(!o.isSkinnedMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));skins.push({name:o.name,visible,vertices:o.geometry.attributes.position.count,triangles:o.geometry.index.count/3,bones:o.skeleton.bones.length,materials});});const ok=skins.length===1&&skins[0].visible&&skins[0].vertices===83336&&skins[0].triangles===123141&&skins[0].bones===55&&skins[0].materials.every(m=>m.map&&m.normalMap);if(!ok)throw Error("V37 actual visible source PBR skin guard failed");return{ok,mode:"genuine CC0 domestic short-hair V37 actual retarget",sourceUV:true,oldNativeUVGradeSkipped:true,exactSteadyPoseReuse:true,skins};})():window.EP01CatTabbyGrade?.apply(T,world);
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
@@ -127,6 +128,12 @@
   const envelopeProvider=finishQuery.get('woven')==='1'?window.EP01Envelope7b:window.EP01Envelope7;
   const referenceEnvelope=finishQuery.get('envelope')!=='0'?envelopeProvider?.apply(T,world,scene,renderer,{woven:finishQuery.get('woven')==='1',concrete:finishQuery.get('concrete')!=='0',floor:finishQuery.get('floor')!=='0'}):null;
   const architectureLight=finishQuery.get('architecture')==='1'?window.EP01ArchitectureLight8?.apply(T,world,scene,renderer,{ceiling:finishQuery.get('ceiling')!=='0',glazing:finishQuery.get('glazing')!=='0',water:finishQuery.get('water')!=='0',coupledCeilingTint:finishQuery.get('ceilingTint')==='1',windowProbe:false,waterProbe:false}):null;
+  // Physically scaled distant city; original near-room meshes, light and interaction unchanged.
+  const distantCity=finishQuery.get('distantCity')!=='0'?window.EP01DistantCityScale?.apply(T,world,scene,camera):null;
+  // Restore the existing authorized rug artwork; physical pile and geometry stay.
+  const rugArtwork=finishQuery.get('rugArtwork')!=='0'?window.EP01RugArtwork9?.apply(T,world,scene,renderer,{source:TX.rug2}):null;
+  // Real wine-red cloth and physical yarn sheen; no extra light or reflection probe.
+  const sofaCloth=finishQuery.get('sofaCloth')!=='0'?window.EP01SofaCloth10?.apply(T,world,scene,renderer,{probe:false,stage:stageView.stage,localSun}):null;
   const microAO=window.EP01MicroContact?.create(T,scene,world,stageView,Story,L).attach();
   const nativeContact=new URLSearchParams(location.search).get('nativeContact')==='1'?window.EP01NativeContactLight?.create(T,scene,world,stageView,Story,{renderer}):null;
   function updateNativeContact(){const p=nativeContact?.update(renderer,camera,stageView.last());microAO?.setSuppressedActors?.(p?.active?p.actorIds:[]);}
@@ -283,6 +290,7 @@
    if(reflected.dot(out)<.99999)return null;
    return{source:source.toArray(),mirror:mirror.toArray(),hit:hit.point.toArray(),incoming:incoming.toArray(),out:reflected.toArray(),normal:normal.toArray(),cosine:reflected.dot(out)};
   }
+  hooks.directorFirstReflection=actualReflection;
   let pawMesh=null,pawIndices=null;
   function actualPawContact(){
     const c=hooks.catRig,proof=c?.firstPressProof?.();if(!c?.toe||!c.group||!proof)return {contact:false,reason:'no actual first paw/cloth proof'};c.group.updateMatrixWorld(true);
@@ -328,7 +336,13 @@
     visible:actualVisible,reflection:actualReflection,
     handoffSolid:(from,to,target,tag)=>{const M=window.EP01MechanicalContact;if(!M)return false;for(let id of [from,to]){let r=M.check(T,stageView.stage,stageView.cast,stageView.actors[id],target,'R');if(!r.ok){live.lastBlock={tag,id,...r};return false;}}return true;},
     pawContact:actualPawContact,footCrossing:actualFootCrossing,
-    ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footLandingPlan','groundShoePlan','groundShoeContact','footCatch'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
+    returnFitEnabled:()=>!!stageView.returnFit,
+    returnFitPlan:()=>stageView.returnFit?.plan(),
+    returnFitApproach:(ori)=>stageView.returnFit?.approach(ori),
+    returnFitMeasure:()=>stageView.returnFit?.measure(),
+    returnFitDrop:()=>stageView.returnFit?.drop(),
+    returnFitLanded:()=>stageView.returnFit?.landed(),
+    ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footLandingPlan','groundShoePlan','groundShoeContact','footCatch','padLandingPlan','padSupport','padCurrent'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
     hand:(id,hand)=>stageView.cast.handWorld(stageView.actors[id],hand)?.toArray()
   });
 
@@ -593,6 +607,7 @@
   /* ---------- 主循环 ---------- */
   function fmtTime(t){return t<0?'准备 '+Math.ceil(-t)+'s':Game.fmt(t)}
   function applyStoryCamera(q){
+    if(!storyActor&&activeCamId==='carrier_watch'&&q.directorCamera&&!coldOpen){const c=q.directorCamera;camera.position.set(...c.pos);target.set(...c.target);camera.near=.0003;camera.fov=c.fov;camera.lookAt(target);camera.updateProjectionMatrix();localSun.visible=true;localSun.target.position.copy(target);localSun.position.copy(target).add(new T.Vector3(-.75,1.2,.75));world.ceiling.visible=true;const off=camera.position.clone().sub(target);orbitR=off.length();orbitTheta=Math.atan2(off.x,off.z);orbitPhi=Math.acos(Math.max(-1,Math.min(1,off.y/orbitR)));return;}
     if(!storyActor)return;
     const p=q.players[storyActor];if(!p)return;
     const y=p.y+.027,gaze=p.target||p.focus,lookYaw=gaze?Math.atan2(gaze[0]-p.p[0],gaze[gaze.length===3?2:1]-p.p[1]):p.yaw;
@@ -753,7 +768,7 @@
 
   function captureFullQuality(){const r=renderer.getPixelRatio();if(r!==basePixelRatio)renderer.setPixelRatio(basePixelRatio);updateNativeContact();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');if(r!==basePixelRatio){renderer.setPixelRatio(r);dirty=true;}return data;}
   window.EP01 = {
-    ready: true, version: 'V6', scene: 'ep01',
+    ready: true, version: 'V6', scene: 'ep01',catPaperProof:()=>hooks.catRig?.paperPressProof?.(),catWalkProof:()=>hooks.catRig?.walkProof?.(),catGrade,
     game,
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(storyT):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
@@ -768,7 +783,7 @@
     invoke,
     capture: captureFullQuality,
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
-    liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
+    liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,distantCity,rugArtwork,sofaCloth,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
   window.__OWCapture = { kind: 'ep01', ready: true, capture: captureFullQuality };
 

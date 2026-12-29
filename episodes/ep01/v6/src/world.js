@@ -708,7 +708,27 @@
         for(const pts of [...edge,hem]){const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,false),Math.max(32,pts.length*2),.0019,6,false),clothEdge);m.name='sofaWovenThrowBoundHem';m.castShadow=true;sofa.add(m);}
       }
       // Original surveyed supports and exact underframe/cavity clearances.
-      for(const o of supports){cyl(.031,.034,.052,M(0x453327,.88),o.x,.032,o.z,24).name='sofaLoadFoot';cyl(.033,.033,.006,M(0x383431,.91),o.x,.009,o.z,24);}
+      // The curved end deck rises above the ordinary lower frame. Fit the
+      // four unsupported bearing tops to the true underside, not a flat
+      // overlong pillar. The original footprint, rug contact and chip gap
+      // remain unchanged. Timber enters the concealed upholstery backing
+      // by 1.5mm only to avoid a raster seam at the real bearing joint.
+      foundation.updateWorldMatrix(true,false);
+      const bearingRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,1,0),0,.4),bearingFit=new Set(['sofa_1','sofa_3','sofa_4','sofa_7']);
+      for(const o of supports){
+        const foot=cyl(.031,.034,.052,M(0x453327,.88),o.x,.032,o.z,24);foot.name='sofaLoadFoot';
+        if(bearingFit.has(o.id)){
+          const p=foot.geometry.attributes.position;
+          for(let k=0;k<p.count;k++)if(p.getY(k)>0){
+            bearingRay.ray.origin.set(o.x+p.getX(k),.020,o.z+p.getZ(k));
+            const h=bearingRay.intersectObject(foundation,false)[0];
+            if(!h)throw new Error('Missing surveyed sofa bearing surface: '+o.id);
+            p.setY(k,h.point.y-foot.position.y+.0015);
+          }
+          p.needsUpdate=true;foot.geometry.computeVertexNormals();foot.geometry.computeBoundingBox();foot.geometry.computeBoundingSphere();
+        }
+        cyl(.033,.033,.006,M(0x383431,.91),o.x,.009,o.z,24).name='sofaLoadFootPad';
+      }
       for(const o of supports.filter(o=>!['sofa_3','sofa_4'].includes(o.id)))box(o.r*.84,.019,o.r*.56,M(0x2e2722,.94),o.x,.055,o.z).name='sofaLowerBacking';
     }
 
@@ -1582,13 +1602,15 @@
         // rectangular bracket on a curved sphere had 3 vertices per
         // plate outside the exterior hull, producing triangular black
         // breaks. This closed spherical lens follows the actual lining
-        // and intrudes only 2mm into its backing, never through the shell.
+        // and is entirely seated behind the interior liner, within the
+        // genuine 21mm fibreglass shell. The existing brace ends remain
+        // embedded in the mounting lens; no visible loose patch on lining.
         const mountSkin=shellLining.clone();mountSkin.name='eggChairUpholsteryShellMount';mountSkin.vertexColors=false;
         function shellMount(x,z){
           const n=new T.Vector3(x,lowerSphere(x,z)-yg,z).normalize(),u=new T.Vector3(0,0,1).cross(n).normalize(),v=n.clone().cross(u).normalize(),
             c=new T.Vector3(0,yg,0),N=40,P=[],UV=[],IX=[];
           for(const side of [0,1]){
-            const radius=side?ir+.002:ir-.008,off=P.length/3,mid=c.clone().addScaledVector(n,radius);P.push(...mid.toArray());UV.push(.5,.5);
+            const radius=side?ir+.010:ir+.00065,off=P.length/3,mid=c.clone().addScaledVector(n,radius);P.push(...mid.toArray());UV.push(.5,.5);
             for(let i=0;i<N;i++){
               const a=i/N*PI*2,vec=n.clone().addScaledVector(u,.080*Math.cos(a)).addScaledVector(v,.058*Math.sin(a)).normalize(),q=c.clone().addScaledVector(vec,radius);
               P.push(...q.toArray());UV.push(.5+.5*Math.cos(a),.5+.5*Math.sin(a));
@@ -1600,9 +1622,12 @@
           const plate=new T.Mesh(g,mountSkin);plate.name='eggChairSeatShellMount';plate.castShadow=plate.receiveShadow=true;grp.add(plate);
         }
         for(const x of [-.234,.234])for(const z of [-.145,.145]){
-          const y0=lowerSphere(x,z)-.002,y1=seatDeckY-.011+(z-seatDeckZ)*Math.sin(-seatTilt);
-          rod([x,y0,z],[x*.95,y1,z],.019,braceMat,grp,24).name='eggChairSeatLoadBrace';
-          shellMount(x,z);
+          // Front lower mounts sit farther beneath the pan, leaving the
+          // actual load-bearing top points unchanged; diagonal steel braces
+          // connect the shell rather than emerge into the visible lining.
+          const lowerZ=z>0?.070:z,y0=lowerSphere(x,lowerZ)-.002,y1=seatDeckY-.011+(z-seatDeckZ)*Math.sin(-seatTilt);
+          rod([x,y0,lowerZ],[x*.95,y1,z],.019,braceMat,grp,24).name='eggChairSeatLoadBrace';
+          shellMount(x,lowerZ);
           box(.078,.014,.055,panCover,x*.95,y1,z,0,grp).name='eggChairSeatPanMount';
         }
         const seat=paddedCushion(.624,.125,.525,innerM,0,.405,.042,0,0,grp,{name:'eggChairSeatCushion',phase:3,ex:.43,ey:.55,ez:.46,uTiles:6,vTiles:3});seat.rotation.x=seatTilt;

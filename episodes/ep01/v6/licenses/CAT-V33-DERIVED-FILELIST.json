@@ -1,0 +1,81 @@
+{
+  "assetEntries": [
+    {
+      "path": "assets/models/cat-short-hair-v33-manifest.json",
+      "bytes": 4763,
+      "sha256": "4f2656a72a05c10dcd141180c942f7b6a1ffbda1b20555591586ab5437b2b89a"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part00",
+      "bytes": 740000,
+      "sha256": "df034562efbe864c3ad544cad07749cc00525a50b9a94c5dfc9b755f9e5e5da4"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part01",
+      "bytes": 740000,
+      "sha256": "9b1e7ebbb1be88ae70dd71a5fa0d99aa7efc075ab3cf09cfcbd47084c34cce87"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part02",
+      "bytes": 740000,
+      "sha256": "728b34cfb8c0c7162dd4fa46636f17d6bf13708eb5e3b3bbc0948e51c183db7a"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part03",
+      "bytes": 740000,
+      "sha256": "fb8fe78330c2d29cc7b1dc4188cb165b29877085c68b7228dde8c651b0d58c4d"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part04",
+      "bytes": 740000,
+      "sha256": "2965fa1541ccb64b61ac2be57122014c4554d84df1a963f40580c5ddf4f50ccd"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part05",
+      "bytes": 740000,
+      "sha256": "3c5099c4fef551c25ec85515a32a465d72e16e84a8dfdd9a72f401f2c1691270"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part06",
+      "bytes": 740000,
+      "sha256": "7a13c2d3a92f866279e84aab691eed8a2ccacd4b62c867ff7a61d1d92690d7c3"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part07",
+      "bytes": 740000,
+      "sha256": "dc24f4a4982039133e1f89ca16a60b3758d6818ed941fbac1d4737c6e3a68cb6"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part08",
+      "bytes": 740000,
+      "sha256": "577bf34e0731fe09f765efcf063d62a8f7e659f5cd45c775321bb09de4e2e7e3"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part09",
+      "bytes": 740000,
+      "sha256": "7eee75de775e8ea78256d654d5d76c274301c9c57037dce8d121c96d11e4f221"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v33.glb.gz.part10",
+      "bytes": 343368,
+      "sha256": "56fdac98c976ff18eca6e47805d090164a28eee76cf7c6ed971dd800ad837a42"
+    }
+  ],
+  "sourceModules": [
+    {
+      "path": "src/vendor/cat-retarget-support.js",
+      "bytes": 8054,
+      "sha256": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15"
+    },
+    {
+      "path": "src/vendor/cat-retarget-transport.js",
+      "bytes": 3024,
+      "sha256": "905caabff42d5529e54116caf5bb7c04b5811a0cfd2a5705e64c8433cf4e9616"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-v33-paper-candidate.js",
+      "bytes": 27044,
+      "sha256": "5c1d5964dabfca5567d1e20a1504264e824711a19ee07dcddc9c6a7643a3f682"
+    }
+  ]
+}

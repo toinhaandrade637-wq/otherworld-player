@@ -8,6 +8,7 @@
 })(globalThis,function(D,S,L,Game,Third){
  'use strict';
  const ids=D.ids,A=D.anchors,F=D.floorHeight,MOUTH=[-3.82,.35],INNER=A.chip1.slice(),PAW=[-3.790,.386],CAT_WAIT=[-3.59,.63];
+ const actorAnchor=(id,t)=>D.liveAt?D.liveAt(id,t):D.at(id,t);
  const d=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
  const xz=v=>[v[0],v[2]],add=(a,b)=>a.map((v,i)=>v+b[i]),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -35,7 +36,7 @@
   constructor(probes={}){this.probes=probes;this.game=new Game();this.reset('local')}
   reset(mode='local'){
    this.mode=mode;this.game.reset();this.game.startPrep();if(mode!=='full')this.game.tick(11);
-   this.actors=Object.fromEntries(ids.map(id=>[id,{p:(mode==='third'?Third.ZONE[id]:D.at(id,mode==='desk'?630:mode==='local'?71:-11).p).slice(),yaw:-Math.PI/2,path:[],moving:false,walkDistance:0}]));
+   this.actors=Object.fromEntries(ids.map(id=>[id,{p:(mode==='third'?Third.ZONE[id]:actorAnchor(id,mode==='desk'?630:mode==='local'?71:-11).p).slice(),yaw:-Math.PI/2,path:[],moving:false,walkDistance:0}]));
    if(mode==='local')this.actors.lin.p=[-3.825,.438];
    for(let id of ids){let a=this.actors[id];a.lastSafe=a.p.slice();a.routeOutcome={status:'arrived',target:a.p.slice(),error:0,reason:null};}
    this.pod={door:.065,green:false,openAt:null,occupants:{},exitPaths:{}};this.rescueContact=null;this.lastHazard=null;
@@ -147,7 +148,7 @@
    // or a teammate. Keep the assigned mark first; choose a nearby legal
    // substitute only if the exact mark cannot actually be reached.
    for(let r of [.022,.030,.040,.055,.075,.095])for(let k=0;k<16;k++){let th=k*Math.PI/8;choices.push([preferred[0]+r*Math.cos(th),preferred[1]+r*Math.sin(th)]);}
-   const valid=p=>Math.abs(p[0]-gm.x)<gm.w/2-S.personRadius&&Math.abs(p[1]-gm.z)<gm.d/2-S.personRadius&&this.available(id,p)&&this.shaftDistance(p)>=S.personRadius+.003+.0003&&A.slot.every(q=>d(p,q)>.020)&&ids.every(k=>k===id||d(p,D.at(k,477).p)>=.0259);
+   const valid=p=>Math.abs(p[0]-gm.x)<gm.w/2-S.personRadius&&Math.abs(p[1]-gm.z)<gm.d/2-S.personRadius&&this.available(id,p)&&this.shaftDistance(p)>=S.personRadius+.003+.0003&&A.slot.every(q=>d(p,q)>.020)&&ids.every(k=>k===id||d(p,actorAnchor(k,477).p)>=.0259);
    for(let p of choices.filter(valid)){let path=d(a,p)<.4?this.localPath(id,a,p):this.routePath(id,p);if(path?.length)return{path,foot:p,alternate:d(preferred,p)>.001};}return null;
   }
   pickupPath(id,i){let state=this.chip(i),a=this.actors[id].p,loaded=state.state==='onAxle';if(!loaded&&state.state!=='dropped')return null;
@@ -200,14 +201,14 @@
   }
   moveTo(id,where){
    const a=this.actors[id];if(!a)return this.reject('not-eligible',id,'walk');
-   const navGoals={sofa:id==='lin'?[-3.825,.438]:D.at(id,71).p,green:D.at(id,477).p,desk:D.at(id,630).p,lever:A.leverFoot,safeToe:A.safeToe,dangerToe:S.P.dangerToe,axle:this.spool.p,slot:[A.slot[0][0],A.slot[0][1]+.013],secondSlot:[A.slot[1][0],A.slot[1][1]+.013],chip:this.chipPosition(),secondChip:this.secondPos(),reflector:[-3.547,.35],catSafe:id==='lin'?[-3.825,.438]:[-3.65,.50]};a.routeIntent=navGoals[where]?.slice()||null;
+   const navGoals={sofa:id==='lin'?[-3.825,.438]:actorAnchor(id,71).p,green:actorAnchor(id,477).p,desk:actorAnchor(id,630).p,lever:A.leverFoot,safeToe:A.safeToe,dangerToe:S.P.dangerToe,axle:this.spool.p,slot:[A.slot[0][0],A.slot[0][1]+.013],secondSlot:[A.slot[1][0],A.slot[1][1]+.013],chip:this.chipPosition(),secondChip:this.secondPos(),reflector:[-3.547,.35],catSafe:id==='lin'?[-3.825,.438]:[-3.65,.50]};a.routeIntent=navGoals[where]?.slice()||null;
    if(['dockSofa','dockDesk','dockThird'].includes(where))return this.dock(id,where);
    if(this.spool.holder===id&&['sofa','desk','thirdZone'].includes(where))return this.dock(id,where==='sofa'?'dockSofa':where==='desk'?'dockDesk':'dockThird');
    if(Third.moves.some(x=>x[0]===where))return this.thirdMechanism.moveTo(id,where);
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    let path=[];
    if(where==='sofa'){
-    const foot=id==='lin'?[-3.825,.438]:D.at(id,71).p;
+    const foot=id==='lin'?[-3.825,.438]:actorAnchor(id,71).p;
     if(d(a.p,foot)<.3){path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk')}
     else if(a.p[0]>-2.7){path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}
     else {
@@ -217,7 +218,7 @@
      path=[...pre,...D.routeToSofa.slice(1,-1).map(p=>add(p,D.offsets[id])),arrival,...post];
     }
    }else if(where==='green'){
-    const foot=D.at(id,477).p;
+    const foot=actorAnchor(id,477).p;
     if(this.spool.holder===id){
      // Dedicated free-shaft parking positions outside the six gather marks;
      // target the actual shaft centre, then derive the carrier's foot.
@@ -231,7 +232,7 @@
     else if(a.p[0]>-2.8){let route=D.routeToDesk.slice().reverse().map(p=>add(p,D.offsets[id]));for(let c of route.map((p,i)=>({p,i})).sort((x,y)=>d(a.p,x.p)-d(a.p,y.p))){if(d(a.p,c.p)>1.3)continue;let pre=this.localPath(id,a.p,c.p);if(pre){path=[...pre,...route.slice(c.i+1)];break}}if(!path?.length)path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}
     else {const start=[-3.62,.35+D.offsets[id][1]];const pre=this.localPath(id,a.p,start);if(!pre)return this.reject('route-blocked',id,'walk');path=[...pre,...D.routeToSofa.slice(0,-1).reverse().map(p=>add(p,D.offsets[id]))]}
    }else if(where==='desk'){
-    const foot=D.at(id,630).p;if(d(a.p,foot)<.4){path=this.localPath(id,a.p,foot)}
+    const foot=actorAnchor(id,630).p;if(d(a.p,foot)<.4){path=this.localPath(id,a.p,foot)}
     else {let route=D.routeToDesk.map(p=>add(p,D.offsets[id]));let candidates=route.map((p,i)=>({p,i})).sort((x,y)=>d(a.p,x.p)-d(a.p,y.p));for(let c of candidates){if(d(a.p,c.p)>1.3)continue;let pre=this.localPath(id,a.p,c.p);if(pre){path=[...pre,...route.slice(c.i+1)];break}}}
     if(!path?.length)path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk');
    }else if(where==='lever'){
@@ -429,6 +430,7 @@
     if(this.game.rescue.active)return this.reject('已有队友握杆，先松手再换人',id,action);
    }
    if(action==='release'){this.release(id);return this.ok('已松手，持握丧失时机关会停止','release',{id})}
+   if(this.third?.shoe?.padReturn?.owner===id)return this.reject('正在持实际左鞋穿回，先松手才能操作其他道具',id,action);
    if(this.rescueContact?.id===id&&action!=='release')return this.reject('按杆中的手不能同时操作其他道具',id,action);
    if(action==='skillStop'){if(!this.skill||this.skill.id!==id)return this.reject('ability-busy',id,action);this.skill=null;return this.ok('能力已停止（已消耗一次）','skill-end',{id})}
    if(action==='sight'){

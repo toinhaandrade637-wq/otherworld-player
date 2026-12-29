@@ -1,0 +1,11 @@
+{
+  "candidateId": "NOT_SELECTED",
+  "manifest": "episodes/ep01/v6/assets/models/NOT_SELECTED-manifest.json",
+  "manifestSHA256": "",
+  "decodedSHA256": "",
+  "packedSHA256": "",
+  "runtimeLoader": "episodes/ep01/v6/src/vendor/NOT_SELECTED.js",
+  "topology": {"vertices": 0, "triangles": 0, "bones": 0},
+  "requiredMorphFlags": ["exactPawMesh", "exactLosslessAssetTransport", "physicalEyelids"],
+  "requiredMaterialFlags": ["ok", "sourceUV", "oldNativeUVGradeSkipped"]
+}

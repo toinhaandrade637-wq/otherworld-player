@@ -1,0 +1,83 @@
+{
+  "scope": "same actual room camera old shared 96e7ea24 vs new V45 4d148ce459; numerical pixel difference only, no inference of complete shader/performance/visual acceptance; old and new actual PNGs separately retained",
+  "rows": [
+    {
+      "station": "cat_coat-actual",
+      "oldSourcePNG_SHA256": "d37d13ce99ac4f2b7bfbf95dfc908eabc115f8375e032426f14075bd193a59cb",
+      "newSourcePNG_SHA256": "d37d13ce99ac4f2b7bfbf95dfc908eabc115f8375e032426f14075bd193a59cb",
+      "changedPixels": 0,
+      "meanAbsoluteRGB": 0.0,
+      "maxChannelDifference": 0,
+      "changedBounds": null
+    },
+    {
+      "station": "entry_door-actual",
+      "oldSourcePNG_SHA256": "a8d87136f3ce575d5b7fd365b96a0fe5aff63ef9e7ee699d42a4678591d84c9c",
+      "newSourcePNG_SHA256": "a8d87136f3ce575d5b7fd365b96a0fe5aff63ef9e7ee699d42a4678591d84c9c",
+      "changedPixels": 0,
+      "meanAbsoluteRGB": 0.0,
+      "maxChannelDifference": 0,
+      "changedBounds": null
+    },
+    {
+      "station": "orange_seat-actual",
+      "oldSourcePNG_SHA256": "0d3b18cf32af07b7eb9ac2d270cde5c5b78e3b2bcddfd2fba1ef0c2c6cbd4a28",
+      "newSourcePNG_SHA256": "0d3b18cf32af07b7eb9ac2d270cde5c5b78e3b2bcddfd2fba1ef0c2c6cbd4a28",
+      "changedPixels": 0,
+      "meanAbsoluteRGB": 0.0,
+      "maxChannelDifference": 0,
+      "changedBounds": null
+    },
+    {
+      "station": "sofa_gap-actual",
+      "oldSourcePNG_SHA256": "b74c9d1586b3be380b8e706afcfa2047319366977a7779b1e133a5302041a0fd",
+      "newSourcePNG_SHA256": "b550ec0e647f304e5b0a294e1c126254d60776db1b3d4e508a503578f5cff80c",
+      "changedPixels": 4058,
+      "meanAbsoluteRGB": 0.06359907407407407,
+      "maxChannelDifference": 34,
+      "changedBounds": [
+        226,
+        191,
+        406,
+        365
+      ]
+    },
+    {
+      "station": "sofa_shell-actual",
+      "oldSourcePNG_SHA256": "989959c8e38041bceff398d141e01c2d4b3efc70938459ac907b3f3a2c1bb2cc",
+      "newSourcePNG_SHA256": "96383fc249629cf77cd1926b874f2b30f8b71c392d6f5e4cf6671df6bad5d05a",
+      "changedPixels": 380,
+      "meanAbsoluteRGB": 0.00472962962962963,
+      "maxChannelDifference": 28,
+      "changedBounds": [
+        404,
+        350,
+        461,
+        385
+      ]
+    },
+    {
+      "station": "whole-actual",
+      "oldSourcePNG_SHA256": "e3893d2162114d35a54009fdcf3a0a4b5c6bd4278868d69d28c479503941f352",
+      "newSourcePNG_SHA256": "e3893d2162114d35a54009fdcf3a0a4b5c6bd4278868d69d28c479503941f352",
+      "changedPixels": 0,
+      "meanAbsoluteRGB": 0.0,
+      "maxChannelDifference": 0,
+      "changedBounds": null
+    },
+    {
+      "station": "window-actual",
+      "oldSourcePNG_SHA256": "f816d3cafb853804588ec6a0f6626dfe95755c363822d377f4ed18351bfb3ddf",
+      "newSourcePNG_SHA256": "6fbad9ddad0856c155e254ddd269d7b836887999ea5337f7066f0959848f1999",
+      "changedPixels": 9,
+      "meanAbsoluteRGB": 8.703703703703704e-05,
+      "maxChannelDifference": 15,
+      "changedBounds": [
+        211,
+        294,
+        217,
+        297
+      ]
+    }
+  ]
+}

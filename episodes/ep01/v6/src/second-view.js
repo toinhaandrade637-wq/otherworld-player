@@ -115,16 +115,16 @@
  const pocket=box('SecondFlatCarrier',[0,0,0],[.014,.0007,.014],cloth);
  buckle.visible=mark.visible=wraps.visible=pocket.visible=crank.visible=false;
  function render(q){
-  const live=q.live?.second,show=!!live&&live.active&&live.stage!=='slotted';buckle.visible=mark.visible=wraps.visible=crank.visible=show&&live.attached; pocket.visible=show&&['hauling','onAxle'].includes(live.state);
+  const director=!q.live?q.directorDesk:null,live=q.live?.second||director,show=!!live&&live.active&&live.stage!=='slotted';buckle.visible=mark.visible=wraps.visible=crank.visible=show&&live.attached; pocket.visible=show&&['hauling','onAxle'].includes(live.state);
   if(!show)return;
-  const p=q.props.spool,z=q.live.yaw,support=F(p)+q.live.support;
+  const p=q.props.spool,z=q.live?q.live.yaw:director.yaw,support=F(p)+(q.live?q.live.support:director.support),spin=q.live?q.live.spin:director.spin;
   if(live.attached){
     // Target coordinates are provided by the state, so palm contact and
     // visible latch trajectory use the identical hinge frame.
     buckle.position.set(...live.buckle);buckle.rotation.set(0,z,0);buckle.rotateZ(live.flip*Math.PI);
-    mark.position.set(p[0],support+.006,p[1]);mark.rotation.y=z;mark.visible=live.turns>=2;
-    crank.position.set(p[0],support+.003,p[1]);crank.rotation.set(0,z,0);crank.rotateZ(q.live.spin);
-    wraps.position.set(p[0],support+.003,p[1]);wraps.rotation.set(0,z,0);wraps.rotateZ(q.live.spin);
+    mark.position.set(p[0],support+.006,p[1]);mark.rotation.y=z;mark.visible=director?director.markVisible:live.turns>=2;
+    crank.position.set(p[0],support+.003,p[1]);crank.rotation.set(0,z,0);crank.rotateZ(spin);
+    wraps.position.set(p[0],support+.003,p[1]);wraps.rotation.set(0,z,0);wraps.rotateZ(spin);
     wrapMeshes[0].visible=live.turns<2;wrapMeshes[1].visible=live.turns<1;
     wrapMeshes[0].geometry.setDrawRange(0,Math.ceil(Math.max(0,Math.min(1,2-live.turns))*36)*6);
     wrapMeshes[1].geometry.setDrawRange(0,Math.ceil(Math.max(0,1-live.turns)*36)*6);

@@ -1,0 +1,1886 @@
+[
+  {
+    "tag": "compression",
+    "amount": 0,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0,
+      "actualGap": -6.033925607924415e-05,
+      "contact": true,
+      "contactPatchArea": 4.5140260041197325e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798971718894266,
+        0.015682661851047833,
+        0.38351848018969126
+      ],
+      "chipPoint": [
+        -3.798971718894266,
+        0.015743001107127078,
+        0.38351848018969126
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899895063310214,
+        0.028837151599893817,
+        0.38595668915209314
+      ],
+      "rootShift": 0,
+      "pitch": 0.05491332848726303,
+      "roll": 0.08,
+      "toeHeight": 0.02285,
+      "top": 0.016699999570846558,
+      "translation": 0.0004250775358148612,
+      "toeError": 6.206335383118183e-17
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0,
+      "actualGap": -6.033925607924415e-05,
+      "contact": true,
+      "contactPatchArea": 4.5140260041197325e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798971718894266,
+        0.015682661851047833,
+        0.38351848018969126
+      ],
+      "chipPoint": [
+        -3.798971718894266,
+        0.015743001107127078,
+        0.38351848018969126
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899895063310214,
+        0.028837151599893817,
+        0.38595668915209314
+      ],
+      "rootShift": 0,
+      "pitch": 0.05491332848726303,
+      "roll": 0.08,
+      "toeHeight": 0.02285,
+      "top": 0.016699999570846558,
+      "translation": 0.0004250775358148612,
+      "toeError": 6.206335383118183e-17,
+      "min": 0.014945783039078741,
+      "box": [
+        [
+          -3.808331021741852,
+          0.014945783039078741,
+          0.3665657815760212
+        ],
+        [
+          -3.770530116440448,
+          0.038995301703849086,
+          0.39876066280134903
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 113.60000000149012,
+    "gpuMs": 65,
+    "clothVersion": 1,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.05,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.05,
+      "actualGap": -9.586077116234028e-05,
+      "contact": true,
+      "contactPatchArea": 5.03948755129748e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7988411040307226,
+        0.015426917420531394,
+        0.38355164422936816
+      ],
+      "chipPoint": [
+        -3.7988411040307226,
+        0.015522778191693735,
+        0.38355164422936816
+      ],
+      "covered": true,
+      "toe": [
+        -3.789989451954591,
+        0.02872394939523,
+        0.3859564665546143
+      ],
+      "rootShift": 0,
+      "pitch": 0.07916213236552881,
+      "roll": 0.08,
+      "toeHeight": 0.022737499999999997,
+      "top": 0.016459999606013298,
+      "translation": 0.00047116761576683215,
+      "toeError": 5.815852873680767e-17
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.05,
+      "actualGap": -9.586077116234028e-05,
+      "contact": true,
+      "contactPatchArea": 5.03948755129748e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7988411040307226,
+        0.015426917420531394,
+        0.38355164422936816
+      ],
+      "chipPoint": [
+        -3.7988411040307226,
+        0.015522778191693735,
+        0.38355164422936816
+      ],
+      "covered": true,
+      "toe": [
+        -3.789989451954591,
+        0.02872394939523,
+        0.3859564665546143
+      ],
+      "rootShift": 0,
+      "pitch": 0.07916213236552881,
+      "roll": 0.08,
+      "toeHeight": 0.022737499999999997,
+      "top": 0.016459999606013298,
+      "translation": 0.00047116761576683215,
+      "toeError": 5.815852873680767e-17,
+      "min": 0.014769057002844022,
+      "box": [
+        [
+          -3.8083348652836566,
+          0.014769057002844022,
+          0.366520639888819
+        ],
+        [
+          -3.77066845696363,
+          0.03899766834913533,
+          0.3988511605222508
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 129,
+    "gpuMs": 52.20000000298023,
+    "clothVersion": 2,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.1,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.1,
+      "actualGap": -0.00010635237384931835,
+      "contact": true,
+      "contactPatchArea": 6.174264484656337e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7986911170946676,
+        0.015197410840919844,
+        0.38358972697556853
+      ],
+      "chipPoint": [
+        -3.7986911170946676,
+        0.015303763214769162,
+        0.38358972697556853
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899894954916684,
+        0.02861086330526145,
+        0.38595664838112864
+      ],
+      "rootShift": 0,
+      "pitch": 0.10332290164457222,
+      "roll": 0.08,
+      "toeHeight": 0.022625,
+      "top": 0.01621999964118004,
+      "translation": 0.0004126524593808004,
+      "toeError": 4.457260490768918e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.1,
+      "actualGap": -0.00010635237384931835,
+      "contact": true,
+      "contactPatchArea": 6.174264484656337e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7986911170946676,
+        0.015197410840919844,
+        0.38358972697556853
+      ],
+      "chipPoint": [
+        -3.7986911170946676,
+        0.015303763214769162,
+        0.38358972697556853
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899894954916684,
+        0.02861086330526145,
+        0.38595664838112864
+      ],
+      "rootShift": 0,
+      "pitch": 0.10332290164457222,
+      "roll": 0.08,
+      "toeHeight": 0.022625,
+      "top": 0.01621999964118004,
+      "translation": 0.0004126524593808004,
+      "toeError": 4.457260490768918e-16,
+      "min": 0.014635021760360467,
+      "box": [
+        [
+          -3.8083317895463513,
+          0.014635021760360467,
+          0.36647423338039176
+        ],
+        [
+          -3.7708172406267897,
+          0.038973899308985004,
+          0.39889777043579766
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 311.6000000014901,
+    "gpuMs": 49.69999999925494,
+    "clothVersion": 3,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.15,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.15,
+      "actualGap": -0.0001155596848164478,
+      "contact": true,
+      "contactPatchArea": 7.297797777671841e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798535269340385,
+        0.01496924358848798,
+        0.38362929782505967
+      ],
+      "chipPoint": [
+        -3.798535269340385,
+        0.015084803273304428,
+        0.38362929782505967
+      ],
+      "covered": true,
+      "toe": [
+        -3.789989650279781,
+        0.02849792984497647,
+        0.38595728962307413
+      ],
+      "rootShift": 0,
+      "pitch": 0.12778025792083647,
+      "roll": 0.08,
+      "toeHeight": 0.022512499999999998,
+      "top": 0.01597999967634678,
+      "translation": 0.00035148055243409043,
+      "toeError": 4.49812158261681e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.15,
+      "actualGap": -0.0001155596848164478,
+      "contact": true,
+      "contactPatchArea": 7.297797777671841e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798535269340385,
+        0.01496924358848798,
+        0.38362929782505967
+      ],
+      "chipPoint": [
+        -3.798535269340385,
+        0.015084803273304428,
+        0.38362929782505967
+      ],
+      "covered": true,
+      "toe": [
+        -3.789989650279781,
+        0.02849792984497647,
+        0.38595728962307413
+      ],
+      "rootShift": 0,
+      "pitch": 0.12778025792083647,
+      "roll": 0.08,
+      "toeHeight": 0.022512499999999998,
+      "top": 0.01597999967634678,
+      "translation": 0.00035148055243409043,
+      "toeError": 4.49812158261681e-16,
+      "min": 0.014479623989718426,
+      "box": [
+        [
+          -3.808318446411478,
+          0.014479623989718426,
+          0.3664311385196131
+        ],
+        [
+          -3.7709758342521993,
+          0.038998267134910336,
+          0.398943709194513
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 153.39999999850988,
+    "gpuMs": 93.40000000223517,
+    "clothVersion": 4,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.2,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.2,
+      "actualGap": -0.0001263183360131915,
+      "contact": true,
+      "contactPatchArea": 8.43441924108069e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798646608868838,
+        0.01471825194720386,
+        0.38360102792958944
+      ],
+      "chipPoint": [
+        -3.798646608868838,
+        0.014844570283217052,
+        0.38360102792958944
+      ],
+      "covered": true,
+      "toe": [
+        -3.789989930173103,
+        0.028385190190416874,
+        0.38595844737024076
+      ],
+      "rootShift": 0,
+      "pitch": 0.15259394928128855,
+      "roll": 0.08,
+      "toeHeight": 0.0224,
+      "top": 0.01573999971151352,
+      "translation": 0.0002872479911377425,
+      "toeError": 4.679511028695506e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.2,
+      "actualGap": -0.0001263183360131915,
+      "contact": true,
+      "contactPatchArea": 8.43441924108069e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798646608868838,
+        0.01471825194720386,
+        0.38360102792958944
+      ],
+      "chipPoint": [
+        -3.798646608868838,
+        0.014844570283217052,
+        0.38360102792958944
+      ],
+      "covered": true,
+      "toe": [
+        -3.789989930173103,
+        0.028385190190416874,
+        0.38595844737024076
+      ],
+      "rootShift": 0,
+      "pitch": 0.15259394928128855,
+      "roll": 0.08,
+      "toeHeight": 0.0224,
+      "top": 0.01573999971151352,
+      "translation": 0.0002872479911377425,
+      "toeError": 4.679511028695506e-16,
+      "min": 0.01431755933859629,
+      "box": [
+        [
+          -3.808300802796114,
+          0.01431755933859629,
+          0.36639148018852813
+        ],
+        [
+          -3.7711448066463973,
+          0.03899901701443689,
+          0.39898909354534606
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 287.80000000074506,
+    "gpuMs": 126,
+    "clothVersion": 5,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.25,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.25,
+      "actualGap": -0.00014058693410885087,
+      "contact": true,
+      "contactPatchArea": 9.474250854823689e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798499635801266,
+        0.01448385595373119,
+        0.3836383454332193
+      ],
+      "chipPoint": [
+        -3.798499635801266,
+        0.01462444288784004,
+        0.3836383454332193
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899903494425873,
+        0.028272690348543884,
+        0.38596018039181784
+      ],
+      "rootShift": 0,
+      "pitch": 0.17778120589733012,
+      "roll": 0.08,
+      "toeHeight": 0.0222875,
+      "top": 0.01549999974668026,
+      "translation": 0.0002196260204103892,
+      "toeError": 8.899182154525121e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.25,
+      "actualGap": -0.00014058693410885087,
+      "contact": true,
+      "contactPatchArea": 9.474250854823689e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798499635801266,
+        0.01448385595373119,
+        0.3836383454332193
+      ],
+      "chipPoint": [
+        -3.798499635801266,
+        0.01462444288784004,
+        0.3836383454332193
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899903494425873,
+        0.028272690348543884,
+        0.38596018039181784
+      ],
+      "rootShift": 0,
+      "pitch": 0.17778120589733012,
+      "roll": 0.08,
+      "toeHeight": 0.0222875,
+      "top": 0.01549999974668026,
+      "translation": 0.0002196260204103892,
+      "toeError": 8.899182154525121e-16,
+      "min": 0.014152130244093404,
+      "box": [
+        [
+          -3.808288527233006,
+          0.014152130244093404,
+          0.366355385931804
+        ],
+        [
+          -3.771324458571705,
+          0.03899697011341061,
+          0.3990340250858373
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 282.1000000014901,
+    "gpuMs": 88.60000000149012,
+    "clothVersion": 6,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.3,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.3,
+      "actualGap": -0.00015431989383106123,
+      "contact": true,
+      "contactPatchArea": 1.0104565880947709e-06,
+      "penetrationArea": 0,
+      "point": [
+        -3.7983446109634733,
+        0.014250198854894137,
+        0.38367770733838047
+      ],
+      "chipPoint": [
+        -3.7983446109634733,
+        0.014404518748725198,
+        0.38367770733838047
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899909226613095,
+        0.02816048127780494,
+        0.38596254865603374
+      ],
+      "rootShift": 0,
+      "pitch": 0.2033584636717128,
+      "roll": 0.08,
+      "toeHeight": 0.022175,
+      "top": 0.015259999781847,
+      "translation": 0.00014827082520031052,
+      "toeError": 4.460365043975677e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.3,
+      "actualGap": -0.00015431989383106123,
+      "contact": true,
+      "contactPatchArea": 1.0104565880947709e-06,
+      "penetrationArea": 0,
+      "point": [
+        -3.7983446109634733,
+        0.014250198854894137,
+        0.38367770733838047
+      ],
+      "chipPoint": [
+        -3.7983446109634733,
+        0.014404518748725198,
+        0.38367770733838047
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899909226613095,
+        0.02816048127780494,
+        0.38596254865603374
+      ],
+      "rootShift": 0,
+      "pitch": 0.2033584636717128,
+      "roll": 0.08,
+      "toeHeight": 0.022175,
+      "top": 0.015259999781847,
+      "translation": 0.00014827082520031052,
+      "toeError": 4.460365043975677e-16,
+      "min": 0.013993352220741408,
+      "box": [
+        [
+          -3.808265654651016,
+          0.013993352220741408,
+          0.36632298404246955
+        ],
+        [
+          -3.771515089957987,
+          0.03897731052416302,
+          0.39907861001782996
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 179.69999999925494,
+    "gpuMs": 54.400000002235174,
+    "clothVersion": 7,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.35,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.35,
+      "actualGap": -0.00010696601951085821,
+      "contact": true,
+      "contactPatchArea": 8.324214602770224e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7982958683261647,
+        0.014069194431360389,
+        0.3836905720982586
+      ],
+      "chipPoint": [
+        -3.7982958683261647,
+        0.014176160450871247,
+        0.3836905720982586
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899862885372326,
+        0.028039543826631735,
+        0.38594343850755153
+      ],
+      "rootShift": 0,
+      "pitch": 0.21861257303857057,
+      "roll": 0.08,
+      "toeHeight": 0.0220625,
+      "top": 0.01501999981701374,
+      "translation": 0.00010070710261962249,
+      "toeError": 6.206335383118183e-17
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.35,
+      "actualGap": -0.00010696601951085821,
+      "contact": true,
+      "contactPatchArea": 8.324214602770224e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7982958683261647,
+        0.014069194431360389,
+        0.3836905720982586
+      ],
+      "chipPoint": [
+        -3.7982958683261647,
+        0.014176160450871247,
+        0.3836905720982586
+      ],
+      "covered": true,
+      "toe": [
+        -3.7899862885372326,
+        0.028039543826631735,
+        0.38594343850755153
+      ],
+      "rootShift": 0,
+      "pitch": 0.21861257303857057,
+      "roll": 0.08,
+      "toeHeight": 0.0220625,
+      "top": 0.01501999981701374,
+      "translation": 0.00010070710261962249,
+      "toeError": 6.206335383118183e-17,
+      "min": 0.01385781105552298,
+      "box": [
+        [
+          -3.8082373576117092,
+          0.01385781105552298,
+          0.3662677390848038
+        ],
+        [
+          -3.771622355351684,
+          0.0389744201271908,
+          0.3990928089471265
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 201.60000000149012,
+    "gpuMs": 37.899999998509884,
+    "clothVersion": 8,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.4,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.4,
+      "actualGap": -0.00011025884685168796,
+      "contact": true,
+      "contactPatchArea": 8.335897673063426e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798129463856982,
+        0.013845476448864582,
+        0.38373498957043023
+      ],
+      "chipPoint": [
+        -3.798129463856982,
+        0.01395573529571627,
+        0.38373498957043023
+      ],
+      "covered": true,
+      "toe": [
+        -3.789988031205344,
+        0.027929172739969702,
+        0.3859506318106989
+      ],
+      "rootShift": 0,
+      "pitch": 0.2437566158778487,
+      "roll": 0.08,
+      "toeHeight": 0.021949999999999997,
+      "top": 0.014779999852180481,
+      "translation": 2.5627625761839942e-05,
+      "toeError": 4.441434166503682e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.4,
+      "actualGap": -0.00011025884685168796,
+      "contact": true,
+      "contactPatchArea": 8.335897673063426e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.798129463856982,
+        0.013845476448864582,
+        0.38373498957043023
+      ],
+      "chipPoint": [
+        -3.798129463856982,
+        0.01395573529571627,
+        0.38373498957043023
+      ],
+      "covered": true,
+      "toe": [
+        -3.789988031205344,
+        0.027929172739969702,
+        0.3859506318106989
+      ],
+      "rootShift": 0,
+      "pitch": 0.2437566158778487,
+      "roll": 0.08,
+      "toeHeight": 0.021949999999999997,
+      "top": 0.014779999852180481,
+      "translation": 2.5627625761839942e-05,
+      "toeError": 4.441434166503682e-16,
+      "min": 0.01369597522699301,
+      "box": [
+        [
+          -3.8081991030008946,
+          0.01369597522699301,
+          0.3662473774738017
+        ],
+        [
+          -3.7718230801481174,
+          0.03897645040784947,
+          0.3991396103007957
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 158.59999999776483,
+    "gpuMs": 43.900000002235174,
+    "clothVersion": 9,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.45,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.45,
+      "actualGap": -0.00011451973439547541,
+      "contact": true,
+      "contactPatchArea": 8.108860235199525e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.797937100682297,
+        0.013622190630730039,
+        0.3837863360637088
+      ],
+      "chipPoint": [
+        -3.797937100682297,
+        0.013736710365125514,
+        0.3837863360637088
+      ],
+      "covered": true,
+      "toe": [
+        -3.789990025671602,
+        0.02781947770850172,
+        0.3859588626093977
+      ],
+      "rootShift": 0,
+      "pitch": 0.27001543748626605,
+      "roll": 0.08,
+      "toeHeight": 0.0218375,
+      "top": 0.014539999887347221,
+      "translation": 5.5896095057654796e-05,
+      "toeError": 1.1150912609939193e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.45,
+      "actualGap": -0.00011451973439547541,
+      "contact": true,
+      "contactPatchArea": 8.108860235199525e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.797937100682297,
+        0.013622190630730039,
+        0.3837863360637088
+      ],
+      "chipPoint": [
+        -3.797937100682297,
+        0.013736710365125514,
+        0.3837863360637088
+      ],
+      "covered": true,
+      "toe": [
+        -3.789990025671602,
+        0.02781947770850172,
+        0.3859588626093977
+      ],
+      "rootShift": 0,
+      "pitch": 0.27001543748626605,
+      "roll": 0.08,
+      "toeHeight": 0.0218375,
+      "top": 0.014539999887347221,
+      "translation": 5.5896095057654796e-05,
+      "toeError": 1.1150912609939193e-16,
+      "min": 0.013512557041811767,
+      "box": [
+        [
+          -3.80814860457338,
+          0.013512557041811767,
+          0.36623126967233255
+        ],
+        [
+          -3.7720409573768094,
+          0.0389984869979382,
+          0.39918702722313243
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 550.1999999992549,
+    "gpuMs": 119.60000000149012,
+    "clothVersion": 10,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.5,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.5,
+      "actualGap": -0.0001196555124714331,
+      "contact": true,
+      "contactPatchArea": 7.78405107685369e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7977366249148012,
+        0.013398158615041435,
+        0.3838398480088359
+      ],
+      "chipPoint": [
+        -3.7977366249148012,
+        0.013517814127512868,
+        0.3838398480088359
+      ],
+      "covered": true,
+      "toe": [
+        -3.789987998852047,
+        0.027702405243712196,
+        0.3859505121604297
+      ],
+      "rootShift": 0,
+      "pitch": 0.29620735974381657,
+      "roll": 0.08,
+      "toeHeight": 0.021724999999999998,
+      "top": 0.014299999922513962,
+      "translation": 0.0001418587068577447,
+      "toeError": 3.469446951953614e-18
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.5,
+      "actualGap": -0.0001196555124714331,
+      "contact": true,
+      "contactPatchArea": 7.78405107685369e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7977366249148012,
+        0.013398158615041435,
+        0.3838398480088359
+      ],
+      "chipPoint": [
+        -3.7977366249148012,
+        0.013517814127512868,
+        0.3838398480088359
+      ],
+      "covered": true,
+      "toe": [
+        -3.789987998852047,
+        0.027702405243712196,
+        0.3859505121604297
+      ],
+      "rootShift": 0,
+      "pitch": 0.29620735974381657,
+      "roll": 0.08,
+      "toeHeight": 0.021724999999999998,
+      "top": 0.014299999922513962,
+      "translation": 0.0001418587068577447,
+      "toeError": 3.469446951953614e-18,
+      "min": 0.013322240816289455,
+      "box": [
+        [
+          -3.8080816931067143,
+          0.013322240816289455,
+          0.36619910558813534
+        ],
+        [
+          -3.772260648386748,
+          0.038995958402743745,
+          0.3992150756818885
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 202.30000000074506,
+    "gpuMs": 39.69999999925494,
+    "clothVersion": 11,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.55,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.55,
+      "actualGap": -0.00012471466922895323,
+      "contact": true,
+      "contactPatchArea": 7.295166138591376e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.79751680869853,
+        0.013175040543942439,
+        0.38389852239851463
+      ],
+      "chipPoint": [
+        -3.79751680869853,
+        0.013299755213171392,
+        0.38389852239851463
+      ],
+      "covered": true,
+      "toe": [
+        -3.789987876216856,
+        0.027588774342321133,
+        0.38595001476960084
+      ],
+      "rootShift": 0,
+      "pitch": 0.32397237087060315,
+      "roll": 0.08,
+      "toeHeight": 0.0216125,
+      "top": 0.014059999957680702,
+      "translation": 0.00023634859803057707,
+      "toeError": 4.445768331151997e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.55,
+      "actualGap": -0.00012471466922895323,
+      "contact": true,
+      "contactPatchArea": 7.295166138591376e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.79751680869853,
+        0.013175040543942439,
+        0.38389852239851463
+      ],
+      "chipPoint": [
+        -3.79751680869853,
+        0.013299755213171392,
+        0.38389852239851463
+      ],
+      "covered": true,
+      "toe": [
+        -3.789987876216856,
+        0.027588774342321133,
+        0.38595001476960084
+      ],
+      "rootShift": 0,
+      "pitch": 0.32397237087060315,
+      "roll": 0.08,
+      "toeHeight": 0.0216125,
+      "top": 0.014059999957680702,
+      "translation": 0.00023634859803057707,
+      "toeError": 4.445768331151997e-16,
+      "min": 0.013137231617145879,
+      "box": [
+        [
+          -3.808001523722272,
+          0.013137231617145879,
+          0.3661796538853937
+        ],
+        [
+          -3.7725041099091046,
+          0.038970350470525605,
+          0.3992514802138632
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 160.5,
+    "gpuMs": 67.09999999776483,
+    "clothVersion": 12,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.6,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.6,
+      "actualGap": -0.0001237529889741365,
+      "contact": true,
+      "contactPatchArea": 6.514415687003406e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7973775265510343,
+        0.01295228343630777,
+        0.3839357002516142
+      ],
+      "chipPoint": [
+        -3.7973775265510343,
+        0.013076036425281906,
+        0.3839357002516142
+      ],
+      "covered": true,
+      "toe": [
+        -3.789991864204647,
+        0.027483529578304737,
+        0.38596646071065693
+      ],
+      "rootShift": 0,
+      "pitch": 0.35295758043513725,
+      "roll": 0.08,
+      "toeHeight": 0.0215,
+      "top": 0.013819999992847443,
+      "translation": 0.00033833716751579515,
+      "toeError": 1.153297605929378e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.6,
+      "actualGap": -0.0001237529889741365,
+      "contact": true,
+      "contactPatchArea": 6.514415687003406e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7973775265510343,
+        0.01295228343630777,
+        0.3839357002516142
+      ],
+      "chipPoint": [
+        -3.7973775265510343,
+        0.013076036425281906,
+        0.3839357002516142
+      ],
+      "covered": true,
+      "toe": [
+        -3.789991864204647,
+        0.027483529578304737,
+        0.38596646071065693
+      ],
+      "rootShift": 0,
+      "pitch": 0.35295758043513725,
+      "roll": 0.08,
+      "toeHeight": 0.0215,
+      "top": 0.013819999992847443,
+      "translation": 0.00033833716751579515,
+      "toeError": 1.153297605929378e-16,
+      "min": 0.012943641891017009,
+      "box": [
+        [
+          -3.8079101933615345,
+          0.012943641891017009,
+          0.36618270493979516
+        ],
+        [
+          -3.7727719971563074,
+          0.03898379766851198,
+          0.3993063608812489
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 191.30000000074506,
+    "gpuMs": 38.69999999925494,
+    "clothVersion": 13,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.65,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.65,
+      "actualGap": -0.0001037526562379619,
+      "contact": true,
+      "contactPatchArea": 5.271812916806522e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7971758719416497,
+        0.012752219871716602,
+        0.3839895268588238
+      ],
+      "chipPoint": [
+        -3.7971758719416497,
+        0.012855972527954564,
+        0.3839895268588238
+      ],
+      "covered": true,
+      "toe": [
+        -3.790002273494248,
+        0.02739222559377605,
+        0.38600937253823714
+      ],
+      "rootShift": 0,
+      "pitch": 0.38121853158397945,
+      "roll": 0.08,
+      "toeHeight": 0.0213875,
+      "top": 0.013580000028014183,
+      "translation": 0.00044087750486773204,
+      "toeError": 1.1443916996305594e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.65,
+      "actualGap": -0.0001037526562379619,
+      "contact": true,
+      "contactPatchArea": 5.271812916806522e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7971758719416497,
+        0.012752219871716602,
+        0.3839895268588238
+      ],
+      "chipPoint": [
+        -3.7971758719416497,
+        0.012855972527954564,
+        0.3839895268588238
+      ],
+      "covered": true,
+      "toe": [
+        -3.790002273494248,
+        0.02739222559377605,
+        0.38600937253823714
+      ],
+      "rootShift": 0,
+      "pitch": 0.38121853158397945,
+      "roll": 0.08,
+      "toeHeight": 0.0213875,
+      "top": 0.013580000028014183,
+      "translation": 0.00044087750486773204,
+      "toeError": 1.1443916996305594e-16,
+      "min": 0.012732503623103728,
+      "box": [
+        [
+          -3.8078164827629064,
+          0.012732503623103728,
+          0.3662177209956166
+        ],
+        [
+          -3.7730501261939566,
+          0.0389636764566382,
+          0.39938936113836787
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 145.69999999925494,
+    "gpuMs": 42.600000001490116,
+    "clothVersion": 14,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.7,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.7,
+      "actualGap": -0.00011726507379529287,
+      "contact": true,
+      "contactPatchArea": 5.795049362022841e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7972873894222237,
+        0.012498698340598394,
+        0.38395976008264066
+      ],
+      "chipPoint": [
+        -3.7972873894222237,
+        0.012615963414393687,
+        0.38395976008264066
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900127976319364,
+        0.027302299472819702,
+        0.38605275782191034
+      ],
+      "rootShift": 0,
+      "pitch": 0.4091095374563921,
+      "roll": 0.08,
+      "toeHeight": 0.021275,
+      "top": 0.013340000063180923,
+      "translation": 0.0004342179413876112,
+      "toeError": 8.882394039786704e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.7,
+      "actualGap": -0.00011726507379529287,
+      "contact": true,
+      "contactPatchArea": 5.795049362022841e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7972873894222237,
+        0.012498698340598394,
+        0.38395976008264066
+      ],
+      "chipPoint": [
+        -3.7972873894222237,
+        0.012615963414393687,
+        0.38395976008264066
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900127976319364,
+        0.027302299472819702,
+        0.38605275782191034
+      ],
+      "rootShift": 0,
+      "pitch": 0.4091095374563921,
+      "roll": 0.08,
+      "toeHeight": 0.021275,
+      "top": 0.013340000063180923,
+      "translation": 0.0004342179413876112,
+      "toeError": 8.882394039786704e-16,
+      "min": 0.01249390060426021,
+      "box": [
+        [
+          -3.807713411032119,
+          0.01249390060426021,
+          0.3662570511187001
+        ],
+        [
+          -3.7733342379823904,
+          0.03893470223142423,
+          0.3995083790390451
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 199.40000000223517,
+    "gpuMs": 43.899999998509884,
+    "clothVersion": 15,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.75,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.75,
+      "actualGap": -0.0001508294839690609,
+      "contact": true,
+      "contactPatchArea": 5.340795480148126e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7969057927862977,
+        0.01225556224200261,
+        0.38406161767120334
+      ],
+      "chipPoint": [
+        -3.7969057927862977,
+        0.012406391725971671,
+        0.38406161767120334
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900161217289616,
+        0.02719804572817602,
+        0.3860664512445757
+      ],
+      "rootShift": 0,
+      "pitch": 0.4437733405501895,
+      "roll": 0.08,
+      "toeHeight": 0.0211625,
+      "top": 0.013100000098347664,
+      "translation": 0.000469749463036556,
+      "toeError": 8.902427810308264e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.75,
+      "actualGap": -0.0001508294839690609,
+      "contact": true,
+      "contactPatchArea": 5.340795480148126e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7969057927862977,
+        0.01225556224200261,
+        0.38406161767120334
+      ],
+      "chipPoint": [
+        -3.7969057927862977,
+        0.012406391725971671,
+        0.38406161767120334
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900161217289616,
+        0.02719804572817602,
+        0.3860664512445757
+      ],
+      "rootShift": 0,
+      "pitch": 0.4437733405501895,
+      "roll": 0.08,
+      "toeHeight": 0.0211625,
+      "top": 0.013100000098347664,
+      "translation": 0.000469749463036556,
+      "toeError": 8.902427810308264e-16,
+      "min": 0.012227036237484345,
+      "box": [
+        [
+          -3.807570826781113,
+          0.012227036237484345,
+          0.36625211393047846
+        ],
+        [
+          -3.7736751404516844,
+          0.038986063094207685,
+          0.3995601871391651
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 158.5,
+    "gpuMs": 38.900000002235174,
+    "clothVersion": 16,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.8,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.8,
+      "actualGap": -0.00015294703442530512,
+      "contact": true,
+      "contactPatchArea": 4.820502999362453e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.796865086712075,
+        0.012022543796123848,
+        0.38407248313009335
+      ],
+      "chipPoint": [
+        -3.796865086712075,
+        0.012175490830549153,
+        0.38407248313009335
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900166249018477,
+        0.02708799009183578,
+        0.38606850986501945
+      ],
+      "rootShift": 0,
+      "pitch": 0.4683934279123843,
+      "roll": 0.08,
+      "toeHeight": 0.02105,
+      "top": 0.012860000133514404,
+      "translation": 0.0004511224324781219,
+      "toeError": 5.815852873680767e-17
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.8,
+      "actualGap": -0.00015294703442530512,
+      "contact": true,
+      "contactPatchArea": 4.820502999362453e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.796865086712075,
+        0.012022543796123848,
+        0.38407248313009335
+      ],
+      "chipPoint": [
+        -3.796865086712075,
+        0.012175490830549153,
+        0.38407248313009335
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900166249018477,
+        0.02708799009183578,
+        0.38606850986501945
+      ],
+      "rootShift": 0,
+      "pitch": 0.4683934279123843,
+      "roll": 0.08,
+      "toeHeight": 0.02105,
+      "top": 0.012860000133514404,
+      "translation": 0.0004511224324781219,
+      "toeError": 5.815852873680767e-17,
+      "min": 0.011979296051605713,
+      "box": [
+        [
+          -3.8074509760303825,
+          0.011979296051605713,
+          0.36623884429101644
+        ],
+        [
+          -3.773905640061889,
+          0.0389866625986363,
+          0.3996117884143222
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 152.80000000074506,
+    "gpuMs": 454.79999999701977,
+    "clothVersion": 17,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.85,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.85,
+      "actualGap": -0.00012124088092160812,
+      "contact": true,
+      "contactPatchArea": 6.24300801277784e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7967237230914335,
+        0.011829211893259677,
+        0.3841102165799024
+      ],
+      "chipPoint": [
+        -3.7967237230914335,
+        0.011950452774181285,
+        0.3841102165799024
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900159514765472,
+        0.02697532212140252,
+        0.3860657166183099
+      ],
+      "rootShift": 0,
+      "pitch": 0.4865265287257194,
+      "roll": 0.08,
+      "toeHeight": 0.020937499999999998,
+      "top": 0.012620000168681145,
+      "translation": 0.00044979696443321756,
+      "toeError": 4.443059973708341e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.85,
+      "actualGap": -0.00012124088092160812,
+      "contact": true,
+      "contactPatchArea": 6.24300801277784e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.7967237230914335,
+        0.011829211893259677,
+        0.3841102165799024
+      ],
+      "chipPoint": [
+        -3.7967237230914335,
+        0.011950452774181285,
+        0.3841102165799024
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900159514765472,
+        0.02697532212140252,
+        0.3860657166183099
+      ],
+      "rootShift": 0,
+      "pitch": 0.4865265287257194,
+      "roll": 0.08,
+      "toeHeight": 0.020937499999999998,
+      "top": 0.012620000168681145,
+      "translation": 0.00044979696443321756,
+      "toeError": 4.443059973708341e-16,
+      "min": 0.011768915043030372,
+      "box": [
+        [
+          -3.8073510512577204,
+          0.011768915043030372,
+          0.3662240366312827
+        ],
+        [
+          -3.773982590105311,
+          0.038958038237295385,
+          0.3996536937668119
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 261.30000000074506,
+    "gpuMs": 3317.800000000745,
+    "clothVersion": 18,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.9,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.9,
+      "actualGap": -0.00014575192648852778,
+      "contact": true,
+      "contactPatchArea": 7.974768424576689e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.79675361714196,
+        0.011520957839325777,
+        0.38311912524538994
+      ],
+      "chipPoint": [
+        -3.79675361714196,
+        0.011666709765814305,
+        0.38311912524538994
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900148893652714,
+        0.02686164646612356,
+        0.3860613216148072
+      ],
+      "rootShift": 0,
+      "pitch": 0.5176957384787289,
+      "roll": 0.08,
+      "toeHeight": 0.020825,
+      "top": 0.012380000203847885,
+      "translation": 0.00048375187397019064,
+      "toeError": 8.903441835098303e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.9,
+      "actualGap": -0.00014575192648852778,
+      "contact": true,
+      "contactPatchArea": 7.974768424576689e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.79675361714196,
+        0.011520957839325777,
+        0.38311912524538994
+      ],
+      "chipPoint": [
+        -3.79675361714196,
+        0.011666709765814305,
+        0.38311912524538994
+      ],
+      "covered": true,
+      "toe": [
+        -3.7900148893652714,
+        0.02686164646612356,
+        0.3860613216148072
+      ],
+      "rootShift": 0,
+      "pitch": 0.5176957384787289,
+      "roll": 0.08,
+      "toeHeight": 0.020825,
+      "top": 0.012380000203847885,
+      "translation": 0.00048375187397019064,
+      "toeError": 8.903441835098303e-16,
+      "min": 0.011516303107820543,
+      "box": [
+        [
+          -3.807178703385444,
+          0.011516303107820543,
+          0.3662104528093844
+        ],
+        [
+          -3.7741425889679214,
+          0.038999952917424856,
+          0.3996868088446781
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 169.69999999925494,
+    "gpuMs": 3958.800000000745,
+    "clothVersion": 19,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 0.95,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.95,
+      "actualGap": -0.0001221571626835883,
+      "contact": true,
+      "contactPatchArea": 8.429370520721609e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.796638493046015,
+        0.01133859240788834,
+        0.38327178975201814
+      ],
+      "chipPoint": [
+        -3.796638493046015,
+        0.011460749570571927,
+        0.38327178975201814
+      ],
+      "covered": true,
+      "toe": [
+        -3.79001379962866,
+        0.026747759532002563,
+        0.3860568136291923
+      ],
+      "rootShift": 0,
+      "pitch": 0.5295578589399007,
+      "roll": 0.08,
+      "toeHeight": 0.0207125,
+      "top": 0.012140000239014626,
+      "translation": 0.00042905260049016044,
+      "toeError": 4.443059973708341e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.95,
+      "actualGap": -0.0001221571626835883,
+      "contact": true,
+      "contactPatchArea": 8.429370520721609e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.796638493046015,
+        0.01133859240788834,
+        0.38327178975201814
+      ],
+      "chipPoint": [
+        -3.796638493046015,
+        0.011460749570571927,
+        0.38327178975201814
+      ],
+      "covered": true,
+      "toe": [
+        -3.79001379962866,
+        0.026747759532002563,
+        0.3860568136291923
+      ],
+      "rootShift": 0,
+      "pitch": 0.5295578589399007,
+      "roll": 0.08,
+      "toeHeight": 0.0207125,
+      "top": 0.012140000239014626,
+      "translation": 0.00042905260049016044,
+      "toeError": 4.443059973708341e-16,
+      "min": 0.01130277347854175,
+      "box": [
+        [
+          -3.8071001271991887,
+          0.01130277347854175,
+          0.36620170660814544
+        ],
+        [
+          -3.7741858573308398,
+          0.03897797341972855,
+          0.3997137891743644
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 199.89999999850988,
+    "gpuMs": 2578,
+    "clothVersion": 20,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "compression",
+    "amount": 1,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 1,
+      "actualGap": -0.00014771902276511546,
+      "contact": true,
+      "contactPatchArea": 7.84314893652932e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.797283898874922,
+        0.011037797689822458,
+        0.3816850750962528
+      ],
+      "chipPoint": [
+        -3.797283898874922,
+        0.011185516712587574,
+        0.3816850750962528
+      ],
+      "covered": true,
+      "toe": [
+        -3.790017046863573,
+        0.026644982319228558,
+        0.38607016410861644
+      ],
+      "rootShift": 0,
+      "pitch": 0.5554986125828247,
+      "roll": 0.08,
+      "toeHeight": 0.0206,
+      "top": 0.011900000274181366,
+      "translation": 0.0004013348201820523,
+      "toeError": 4.484050470211362e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 1,
+      "actualGap": -0.00014771902276511546,
+      "contact": true,
+      "contactPatchArea": 7.84314893652932e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.797283898874922,
+        0.011037797689822458,
+        0.3816850750962528
+      ],
+      "chipPoint": [
+        -3.797283898874922,
+        0.011185516712587574,
+        0.3816850750962528
+      ],
+      "covered": true,
+      "toe": [
+        -3.790017046863573,
+        0.026644982319228558,
+        0.38607016410861644
+      ],
+      "rootShift": 0,
+      "pitch": 0.5554986125828247,
+      "roll": 0.08,
+      "toeHeight": 0.0206,
+      "top": 0.011900000274181366,
+      "translation": 0.0004013348201820523,
+      "toeError": 4.484050470211362e-16,
+      "min": 0.011037797689822458,
+      "box": [
+        [
+          -3.806958165490529,
+          0.011037797689822458,
+          0.3662170534187414
+        ],
+        [
+          -3.7743221224294947,
+          0.03892778370596007,
+          0.3997761039542989
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 197.59999999776483,
+    "gpuMs": 6136.5,
+    "clothVersion": 21,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "hidden-cloth",
+    "amount": 0.45,
+    "show": false,
+    "proof": null,
+    "gate": {
+      "contact": false,
+      "reason": "no actual first paw/cloth proof"
+    },
+    "cpuMs": 86.5,
+    "gpuMs": 6955.300000000745,
+    "clothVersion": 21,
+    "actualSkinCount": 1
+  },
+  {
+    "tag": "reentry",
+    "amount": 0.45,
+    "show": true,
+    "proof": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.45,
+      "actualGap": -0.00011451973439547541,
+      "contact": true,
+      "contactPatchArea": 8.108860235199525e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.797937100682297,
+        0.013622190630730039,
+        0.3837863360637088
+      ],
+      "chipPoint": [
+        -3.797937100682297,
+        0.013736710365125514,
+        0.3837863360637088
+      ],
+      "covered": true,
+      "toe": [
+        -3.789990025671602,
+        0.02781947770850172,
+        0.3859588626093977
+      ],
+      "rootShift": 0,
+      "pitch": 0.27001543748626605,
+      "roll": 0.08,
+      "toeHeight": 0.0218375,
+      "top": 0.014539999887347221,
+      "translation": 5.5896095057654796e-05,
+      "toeError": 1.1150912609939193e-16
+    },
+    "gate": {
+      "scope": "current V33 actual native paw triangles on actual cloth triangles",
+      "amount": 0.45,
+      "actualGap": -0.00011451973439547541,
+      "contact": true,
+      "contactPatchArea": 8.108860235199525e-07,
+      "penetrationArea": 0,
+      "point": [
+        -3.797937100682297,
+        0.013622190630730039,
+        0.3837863360637088
+      ],
+      "chipPoint": [
+        -3.797937100682297,
+        0.013736710365125514,
+        0.3837863360637088
+      ],
+      "covered": true,
+      "toe": [
+        -3.789990025671602,
+        0.02781947770850172,
+        0.3859588626093977
+      ],
+      "rootShift": 0,
+      "pitch": 0.27001543748626605,
+      "roll": 0.08,
+      "toeHeight": 0.0218375,
+      "top": 0.014539999887347221,
+      "translation": 5.5896095057654796e-05,
+      "toeError": 1.1150912609939193e-16,
+      "min": 0.013512557041811767,
+      "box": [
+        [
+          -3.80814860457338,
+          0.013512557041811767,
+          0.36623126967233255
+        ],
+        [
+          -3.7720409573768094,
+          0.0389984869979382,
+          0.39918702722313243
+        ]
+      ],
+      "obstruction": null
+    },
+    "cpuMs": 297.3999999985099,
+    "gpuMs": 4106.300000000745,
+    "clothVersion": 22,
+    "actualSkinCount": 1
+  }
+]

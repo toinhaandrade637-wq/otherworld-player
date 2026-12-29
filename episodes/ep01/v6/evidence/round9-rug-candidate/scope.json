@@ -1,0 +1,17 @@
+{
+  "baseCommit": "2f5d518fc512e25ae61066afdf1c421c4e220147",
+  "scope": "independent actual R8 same-scene baseline vs authorized old rug2 artwork restoration; not full R9 combined acceptance",
+  "candidateSourceSHA256": "da1206611596fda582a6d5031546e8e81977a2d69ae1c23d6cade966d0227f1e",
+  "rawProofSHA256": "baed0bc068f3fb8161387ccedee5b39c9ac6c28365ec0c48e5e08b883fc43ae1",
+  "status": "PASS_TECHNICAL_AB_ONLY",
+  "actualCameras": [
+    "whole",
+    "green",
+    "plan"
+  ],
+  "initialFailure": "initial third-context WebGL target crashed, fresh independent process successfully rendered all three; root retained original failure separately",
+  "hiddenLightComparison": "both localSun invisible, identical visible/intensity/color; only hidden positions differed with prior scene order; other lights and geometry equal",
+  "combinedDefaultCandidate": true,
+  "legacyFallback": "rugArtwork=0",
+  "visualAssessment": "Original authorized floral artwork and richer dye variation visibly improve consistency; dark large low-frequency dye patches and real fibers still need scrutiny; no claim of final approval."
+}

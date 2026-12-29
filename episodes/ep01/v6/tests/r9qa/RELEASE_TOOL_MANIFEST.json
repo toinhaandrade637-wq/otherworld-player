@@ -1,0 +1,176 @@
+{
+  "scope": "public portable tool code, docs, numerical sample times and deliberately unselected approval template only; NOT_READY; no actual final runtime or browser trial",
+  "files": [
+    {
+      "path": "README-event-trace.md",
+      "bytes": 2641,
+      "sha256": "22e428c33b41e9610849a17d74199a096fc23be9d06a54ce8d5069e07191d42b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1333,
+      "sha256": "56e5442b7ccb22f6051c085035d6a65ae2bcdc492ff5af7ceac4f107dd563b8f"
+    },
+    {
+      "path": "RELEASE_PROFILE_NOT_READY.md",
+      "bytes": 12754,
+      "sha256": "6cbedaba4631632be4f944d82def6bd69f6e6637ba1f5df0466e345154fba690"
+    },
+    {
+      "path": "archive_r8_order.py",
+      "bytes": 7418,
+      "sha256": "4239af0c4609f875295d77f2f924baff563cd10ab33a0f3527795229a5da4b72"
+    },
+    {
+      "path": "cat-approval.template.json",
+      "bytes": 471,
+      "sha256": "bd994b3a157d528c1d0f9bb1851f86bb0a13c39a688d41d48e65a2d49ce2a487"
+    },
+    {
+      "path": "cat-human-critical-times.txt",
+      "bytes": 2436,
+      "sha256": "0d4620291c408a7ad3db572497bb1fa19cf4e40399155797cb4d3020f1a38146"
+    },
+    {
+      "path": "cat-human-whole-walk-times.txt",
+      "bytes": 4211,
+      "sha256": "d5f6aa49d34fdda2b05c7d68c90fbbbd46a01122c0e5d2a12cf188c647ce0c22"
+    },
+    {
+      "path": "freeze_r8_candidate.py",
+      "bytes": 10097,
+      "sha256": "52dbba11b7e75baa12e3fc2f42764cb50b177ab86796c95de5af0d1e1a12553e"
+    },
+    {
+      "path": "r8_all_orders_browser.py",
+      "bytes": 50694,
+      "sha256": "f4ca07c87bdf87d3566f683e4fff68f57b433ed9e82c5f66e22846ace669a4fa"
+    },
+    {
+      "path": "r8_cat_approval.py",
+      "bytes": 4040,
+      "sha256": "0b7f807f656a8f296271ecb70436486c3446ab81c445c8f1abc527c3bdc1146c"
+    },
+    {
+      "path": "r8_cat_human_actual_audit.js",
+      "bytes": 10458,
+      "sha256": "63047af08a38df59202353988fc68452ddcc9d647d7bc9ef84968a64b078be56"
+    },
+    {
+      "path": "r8_director_cat_human_actual.py",
+      "bytes": 7372,
+      "sha256": "5d9f86cd3a8c6d201307b66973bc4504e75c9b02c77b6503ef77ebf04472bb34"
+    },
+    {
+      "path": "r8_evidence_io.py",
+      "bytes": 4272,
+      "sha256": "af30f89a08928e666b09638cfedbdbfc45f07d2078fed11bc88d8f26dc7c31ee"
+    },
+    {
+      "path": "r8_final_suite_gate.py",
+      "bytes": 4610,
+      "sha256": "0a0fa780f00e1f58f5d035d4a1548d6505f513320b652a778c2f569151b373e2"
+    },
+    {
+      "path": "r8_matrix_gate.py",
+      "bytes": 3200,
+      "sha256": "01a854b6688ee95585c65b42dfcbe233daa178d6c456ed244626183cfb944390"
+    },
+    {
+      "path": "r8_portal_pointer_sweep_regression.py",
+      "bytes": 16452,
+      "sha256": "0e5edb0cf221539548f44ead71816f95aa2126d5dd8ed6e6b3f37d6a232b81f2"
+    },
+    {
+      "path": "r8_prop_lifecycle_audit.js",
+      "bytes": 34479,
+      "sha256": "b203c5783c87aed414ad990a3e338ca33856de39bf5aa09bbe08cad98cf13504"
+    },
+    {
+      "path": "r8_room_connected_walk_actual.py",
+      "bytes": 9628,
+      "sha256": "9e48589e502b1604047c0b52dd163aa2d44b34a0e9410895ab677467b3f383c9"
+    },
+    {
+      "path": "r8_step_audit.js",
+      "bytes": 14598,
+      "sha256": "4353dff30ddca9d768766652b3b1dcef84043ac3288087eb87c4c78690541920"
+    },
+    {
+      "path": "room_connected_walk_dense.js",
+      "bytes": 2157,
+      "sha256": "6601bf81c5161a752bee93f2c2550cdfe3140e2aa0db08738ee5cb1c9107eb0f"
+    },
+    {
+      "path": "room_connected_walk_probe.js",
+      "bytes": 4019,
+      "sha256": "3b0513d958592a4533fd32479c35c23f41a3f9b6281ecffd8450a78021db2f8e"
+    },
+    {
+      "path": "run_r8_actual_matrix.sh",
+      "bytes": 2710,
+      "sha256": "7145a24611a1c04513aa4bf88398d2ae9e186895c0102a4adf3c0cedc45dc48a"
+    },
+    {
+      "path": "run_r8_adversarial_block.sh",
+      "bytes": 1966,
+      "sha256": "0c5584c1cb8b6878d4d30a44ea16d0fdb11f642e575e37e134523b539f8e1298"
+    },
+    {
+      "path": "run_r8_director_cat_human.sh",
+      "bytes": 1443,
+      "sha256": "0156d4034da7644362a6132cba78a1f6e79f1d25f11bb8b6ae2df5ed75e3b221"
+    },
+    {
+      "path": "run_r8_pointer_sweep.sh",
+      "bytes": 1487,
+      "sha256": "806092edf0b49de31c594307c82041d69bc5ec056da1b02212d067c67c58e513"
+    },
+    {
+      "path": "run_r8_room_connected_walk.sh",
+      "bytes": 1453,
+      "sha256": "945354569f805e67c66225745947f5cd2c20fb85c9a0f6761c9c1e9dfd55b20b"
+    },
+    {
+      "path": "test_r8_cat_approval_mock.py",
+      "bytes": 2595,
+      "sha256": "c7bafa6faa88dabd7b410ce97d0b57370f38551368a8eaeb24f43066421b3ae8"
+    },
+    {
+      "path": "test_r8_cat_mesh_algorithm_mock.js",
+      "bytes": 1269,
+      "sha256": "e15d9c4e20361b5950a3a37773c932f0beec8a9d69ca99b2cb2f3b5f549ec6c6"
+    },
+    {
+      "path": "test_r8_evidence_io.py",
+      "bytes": 1328,
+      "sha256": "4cb30afa7350b11a215a41c96ed1a511f34f303cb17f25330863da9808f19ccf"
+    },
+    {
+      "path": "test_r8_prop_lifecycle_mock.js",
+      "bytes": 5553,
+      "sha256": "13ac3466d3313f33d7b17f87478a5f071c8ee8b39584888674d4ec9f06fffcff"
+    },
+    {
+      "path": "test_r8_step_audit_mock.js",
+      "bytes": 2445,
+      "sha256": "75fb3c9ff1199b642b08c490ea1498dfccc67e9b703bdcf36e6fc5fa1088e025"
+    },
+    {
+      "path": "test_room_connected_walk_mock.js",
+      "bytes": 1418,
+      "sha256": "c4f2d11e4293524552463b22d94ac76cee2c70ea4a3022601d1d7d77377ffe92"
+    }
+  ],
+  "offlineChecks": [
+    "Python/shell/JS syntax",
+    "60 embedded literal JS compilations",
+    "explicit approval synthetic positive/negative including stale model and hidden duplicate",
+    "native mesh cross/tangent/negative",
+    "gzip lossless/partial cap negative",
+    "native gait/prop mock negatives",
+    "connected-room mock"
+  ],
+  "originalToolManifestSHA256": "772ab95eda061912f071abc6d96df4b80d5c9506704e1354e20c790fa5ba54da",
+  "releaseCopyNote": "Three documentation/comment-only substitutions: generic private-directory wording; installation path tests/r9qa preserves existing tests/r8qa. Runtime executable semantics unchanged."
+}

@@ -1,0 +1,34 @@
+{
+  "proof": {
+    "scope": "current V33 actual native paw triangles on actual cloth triangles",
+    "amount": 0.45,
+    "actualGap": -0.00011451973439547541,
+    "contact": true,
+    "contactPatchArea": 8.108860235199525e-07,
+    "penetrationArea": 0,
+    "point": [
+      -3.797937100682297,
+      0.013622190630730039,
+      0.3837863360637088
+    ],
+    "chipPoint": [
+      -3.797937100682297,
+      0.013736710365125514,
+      0.3837863360637088
+    ],
+    "covered": true,
+    "toe": [
+      -3.789990025671602,
+      0.02781947770850172,
+      0.3859588626093977
+    ],
+    "rootShift": 0,
+    "pitch": 0.27001543748626605,
+    "roll": 0.08,
+    "toeHeight": 0.0218375,
+    "top": 0.014539999887347221,
+    "translation": 5.5896095057654796e-05,
+    "toeError": 1.1150912609939193e-16
+  },
+  "state": 0.45
+}

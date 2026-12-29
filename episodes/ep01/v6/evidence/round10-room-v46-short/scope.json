@@ -1,0 +1,16 @@
+{
+  "status": "PASS_SHORT_V46_CANDIDATE_ONLY",
+  "actualSourceManifestSHA256": "e8f8464860bb2ee3c0ab5a79e29100a354043e1206696993936eb181e0478d18",
+  "runtimeSharedActorSHA256": "a9b62ab72dd324168785d15ac20157916557814431a419d4f91b18a4a5bc0542",
+  "actualStations": [
+    "whole",
+    "green",
+    "sofa_gap",
+    "entry_door"
+  ],
+  "actualPageShaderHTTPResourceErrors": 0,
+  "actualV46NativeGeometryEquivalenceActorFrames": 1476,
+  "nativeGeometryDifferencesVersusV45": 0,
+  "actualV46PNGEqualToActualV45PNGForFourViews": true,
+  "limits": "V45 127 real routes remain historically versioned; V46 short actual boot and four newly rendered views, not final V46 all routes or all game orders."
+}

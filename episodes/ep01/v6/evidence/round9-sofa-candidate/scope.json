@@ -1,0 +1,29 @@
+{
+  "baseCommit": "2f5d518fc512e25ae61066afdf1c421c4e220147",
+  "scope": "independent actual R8 baseline vs cloth-only physical material, no added light or reflection probe; not R9 combined acceptance",
+  "candidateSourceSHA256": "b1d896738e91145ea111797bdd0241e7ff4d7064549b1ef6425163631923f059",
+  "rawProofSHA256": "5fe066f0133e217583611c02672229ca95894bc1d618d72a1d9d4d29f44f961b",
+  "status": "PASS_TECHNICAL_AB_ONLY",
+  "actualMatchedCameras": [
+    "whole",
+    "sofa_shell"
+  ],
+  "additionalVisualOnlyCrossBatch": "sofa_gap, different resolution, not matched GPU measurements",
+  "combinedDefaultCandidate": true,
+  "legacyFallback": "sofaCloth=0",
+  "measurements": {
+    "baseLstar": [
+      5.96,
+      8.52
+    ],
+    "seatLstar": [
+      11.15,
+      14.44
+    ],
+    "backLstar": [
+      11.36,
+      14.15
+    ]
+  },
+  "visualAssessment": "Moderate warmer wine red and improved dark cloth readability; real approximately 50mm first-core opening and geometry are preserved. Contact shadows and perceived floating remain unresolved."
+}

@@ -23,10 +23,10 @@ if(continueFirst){
  // Stagger group approach and replan blocked real routes. The older
  // sequential long waits accepted path.length==0 even when obstructed.
  const team=['zhou','cheng','lin','chen','ji'];
- for(let id of team){if(Math.hypot(...m.actors[id].p.map((v,i)=>v-D.at(id,630).p[i]))<.006)continue;m.moveTo(id,'desk');tick(3);}
+ for(let id of team){if(Math.hypot(...m.actors[id].p.map((v,i)=>v-(D.liveAt||D.at)(id,630).p[i]))<.006)continue;m.moveTo(id,'desk');tick(3);}
  until(()=>team.every(id=>!m.actors[id].path.length&&!m.actors[id].moving),190,'desk group initial settle');
- for(let attempt=0;attempt<3;attempt++){let missed=team.filter(id=>Math.hypot(...m.actors[id].p.map((v,i)=>v-D.at(id,630).p[i]))>=.008);if(!missed.length)break;for(let id of missed){m.moveTo(id,'desk');until(()=>!m.actors[id].path.length&&!m.actors[id].moving,190,id+' desk retry');}}
- for(let id of team)assert(Math.hypot(...m.actors[id].p.map((v,i)=>v-D.at(id,630).p[i]))<.008,JSON.stringify(m.actors[id].routeOutcome));
+ for(let attempt=0;attempt<3;attempt++){let missed=team.filter(id=>Math.hypot(...m.actors[id].p.map((v,i)=>v-(D.liveAt||D.at)(id,630).p[i]))>=.008);if(!missed.length)break;for(let id of missed){m.moveTo(id,'desk');until(()=>!m.actors[id].path.length&&!m.actors[id].moving,190,id+' desk retry');}}
+ for(let id of team)assert(Math.hypot(...m.actors[id].p.map((v,i)=>v-(D.liveAt||D.at)(id,630).p[i]))<.008,JSON.stringify(m.actors[id].routeOutcome));
 
 }else m.reset('desk');
 const baseline=continueFirst?1:0;

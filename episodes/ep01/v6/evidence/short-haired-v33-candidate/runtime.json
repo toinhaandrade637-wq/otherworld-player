@@ -1,0 +1,83 @@
+{
+  "mesh": [
+    {
+      "name": "short-haired_domestic_cat",
+      "visible": true,
+      "vertices": 83336,
+      "faces": 123141,
+      "bones": 55,
+      "weightMaxError": 5.052424967288971e-08,
+      "weightBad": 0,
+      "mats": [
+        {
+          "name": "CC0 dark domestic Li Hua actual short-hair source PBR compact native",
+          "map": {
+            "width": 3072,
+            "height": 3072
+          },
+          "normal": {
+            "width": 1792,
+            "height": 1792
+          },
+          "rough": 0.95,
+          "normalScale": [
+            0.64,
+            -0.64
+          ]
+        }
+      ],
+      "morph": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "morph": {
+    "source": "Grab3D CC0 domestic short-haired cat + native Maine Coon 55-bone animation rig",
+    "nativeVertices": 83336,
+    "triangles": 123141,
+    "bones": 55,
+    "experimental": true,
+    "exactPawMesh": true,
+    "allMotionRetargetVerified": false,
+    "all65NativePoseAudit": true,
+    "compactProtectedDecimation": true,
+    "correctiveMorphs": 5,
+    "physicalEyelids": true,
+    "exactLosslessAssetTransport": true,
+    "sourceAnatomyRetarget": true,
+    "animatedNativeSemanticBones": 55
+  },
+  "grade": {
+    "ok": true,
+    "mode": "genuine independent domestic short-hair source PBR, V33 actual retarget",
+    "sourceUV": true,
+    "oldNativeUVGradeSkipped": true,
+    "exactSteadyPoseReuse": true,
+    "skins": [
+      {
+        "name": "short-haired_domestic_cat",
+        "vertices": 83336,
+        "triangles": 123141,
+        "bones": 55,
+        "materials": [
+          {
+            "name": "CC0 dark domestic Li Hua actual short-hair source PBR compact native",
+            "map": true,
+            "normalMap": true,
+            "roughness": 0.95,
+            "metalness": 0
+          }
+        ]
+      }
+    ]
+  },
+  "preview": true,
+  "lighting": 3,
+  "ready": true,
+  "webgl": true,
+  "ext": 37446
+}

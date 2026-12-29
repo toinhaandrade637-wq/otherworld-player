@@ -1,0 +1,82 @@
+{
+  "assetEntries": [
+    {
+      "path": "assets/models/cat-short-hair-v37-manifest.json",
+      "bytes": 4763,
+      "sha256": "309202c0c3fe6c082ee52f3a9c1e23cf2349e8811e00819d242a66ddb072a2bb"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part00",
+      "bytes": 740000,
+      "sha256": "bc5c03a335dea58a3f08949024487154f616cf24f233a9efcefc53a65cf5d60d"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part01",
+      "bytes": 740000,
+      "sha256": "e5155116afbfffed47f424962400191ea75627bc2c3995bc19cb2de1fddbf02a"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part02",
+      "bytes": 740000,
+      "sha256": "b44dce39d77ab68110d98556abc3ba1eb13a5fb0e436271840eb09a6c1cf2556"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part03",
+      "bytes": 740000,
+      "sha256": "d01da4b33ff2347a6effbcba1f5ef5ba3a9acf91bfd1b7dad25a1a8fe2dc2eb3"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part04",
+      "bytes": 740000,
+      "sha256": "095d6c9104c65173632003046713ddabaad048cc6061f9ee802b843c0f36ddf6"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part05",
+      "bytes": 740000,
+      "sha256": "a1091c1750d256853ec60b3156a164cac8e29bef9f1ebcae46ac7277cbe90adb"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part06",
+      "bytes": 740000,
+      "sha256": "4dc3ec7d5a061b480e4015e7098141d7235db334ba3e605a91fe0cd224e46159"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part07",
+      "bytes": 740000,
+      "sha256": "e17841bfb7fb9e70c507c7e8fe55f9279bcda7f00d5c49d83fbe5d5f29c77456"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part08",
+      "bytes": 740000,
+      "sha256": "1315d941174d23127c3b0c61b9742c974bbc8fa076fc18fb2216dd08c6e9bbd4"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part09",
+      "bytes": 740000,
+      "sha256": "6ef3ba53f77f78d9fdbcb154f6c434021a57f6f6d7096105e029e37ffe3848aa"
+    },
+    {
+      "path": "assets/models/cat-short-hair-v37.glb.gz.part10",
+      "bytes": 376936,
+      "sha256": "324b99e07dd89da2f78dd3d79c155888721eb7912a979736fd8cc4ba0c6656d8"
+    }
+  ],
+  "sourceModules": [
+    {
+      "path": "src/vendor/cat-retarget-support.js",
+      "bytes": 8054,
+      "sha256": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15"
+    },
+    {
+      "path": "src/vendor/cat-retarget-transport.js",
+      "bytes": 3024,
+      "sha256": "3c10fc57f3d13bd5cbbbfe60c5b26dca3f52595f09ec8179adf800ce6f57e935"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js",
+      "bytes": 27044,
+      "sha256": "b97af2fc6c3b108793fb19d5fbdbf314db7f6f9eec3184f2e546dc4debb63967"
+    }
+  ],
+  "sourceProvenanceReference": "same original authorized Grab3D CC0 short-hair and previously public EP01 rig, CAT-V33-PROVENANCE.md and CAT-V35-PROVENANCE.md"
+}

@@ -1,0 +1,273 @@
+{
+  "scope": "Hashes read from preserved isolated actual V33 snapshot after run (not the current public R8 runtime). Runtime screenshot and depth/contact proof remain independent.",
+  "source": [
+    {
+      "path": "index.html",
+      "sha256": "6cbe9d8326dcec12144986312743aed1184a19ccefb098c3923b6d4f99c8905d"
+    },
+    {
+      "path": "src/actor-realism.js",
+      "sha256": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877"
+    },
+    {
+      "path": "src/cat-tabby-grade.js",
+      "sha256": "12066040b5ade001c9f2c9b0e14b7200fc6b8854cb745ff1b3dbff590644447c"
+    },
+    {
+      "path": "src/cat.js",
+      "sha256": "a256ae57dc0aa03efcbb83049c352d9adfba03a31b389298eba5ab8fa9b871a0"
+    },
+    {
+      "path": "src/director-evidence.js",
+      "sha256": "80a2034dcd1fdb5d24c53e0061853c5740ece72b41b64af757c2f5da6480136d"
+    },
+    {
+      "path": "src/door-emblem-v3.js",
+      "sha256": "587a8d365f2bc06b0573d3797687c193c3af0393d09c9656b82d0d9ad3c787ff"
+    },
+    {
+      "path": "src/door-emblem.js",
+      "sha256": "df161b2b4ff140028f0da8b070ac66dff6930ef6f4d12f674379d08501acbd76"
+    },
+    {
+      "path": "src/door-recessed-pulls.js",
+      "sha256": "8f2fc939cf4dc538209327dac19cb0c78018a9b02bcca04c414a382684495929"
+    },
+    {
+      "path": "src/entry-door.js",
+      "sha256": "72dbf073a5b6631d69cb42af7637a543037368af671b869edef0a8865a9fd01b"
+    },
+    {
+      "path": "src/final-live.js",
+      "sha256": "caa2338cd3c64966a1eca20b02dfcd8cad7c9331a363438178653439442b976b"
+    },
+    {
+      "path": "src/first-live.js",
+      "sha256": "e8faf051e5d503ad5cdef04657540c7a2aee5254a525381eb766f5c97e170fa3"
+    },
+    {
+      "path": "src/layout.js",
+      "sha256": "5493d51d9f51f1ee4068e81a1a80ed2d8a06c4d63c2b2736dc1b927aa541c87d"
+    },
+    {
+      "path": "src/live-camera.js",
+      "sha256": "016424b7274668b107b4fa05769a714426a4eda46802460a9a9fb07fb4cc865a"
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "162ba536507106ea7658c94cab1041c992b6e33c2e72e0df99879807fbee13e6"
+    },
+    {
+      "path": "src/mechanical-contact.js",
+      "sha256": "ed4c9166b35db2d06d413226ba09592ee6c7590c7fbd67d385bb0781a91bfbe1"
+    },
+    {
+      "path": "src/micro-contact.js",
+      "sha256": "1c522f64e8e493eae28ce918d686c0ca432cf30fa34ae679a98738c9343f8c9b"
+    },
+    {
+      "path": "src/micro-look.js",
+      "sha256": "109853f52a0fbd61143bf49e652c2b5cb255b302653af0ba0243edcba55dbea7"
+    },
+    {
+      "path": "src/native-contact-light.js",
+      "sha256": "ec9c80cf6e553906c2bfb17623c09a6bf37f409622a319748d50fffbfc44a365"
+    },
+    {
+      "path": "src/observed-step.js",
+      "sha256": "614c49e17f7e84e365c9616a261072991936effaf9090363eda9be0f52a45934"
+    },
+    {
+      "path": "src/paw-contact.js",
+      "sha256": "579f922b99763b6407d6c88bddbb88939a21ac81229dd98ccb3347193c83aeff"
+    },
+    {
+      "path": "src/physical-optics.js",
+      "sha256": "b5004a535d4279c2e40c63051927d93bcd62b081fa0895367cc555873f408570"
+    },
+    {
+      "path": "src/physical-space.js",
+      "sha256": "43ec124b356f3141328416f7cdc4a58cae86e7a04d78dbea0e907390c7fd3960"
+    },
+    {
+      "path": "src/prop-construction.js",
+      "sha256": "02a246d5fa97aeb29475942387e4a17072647736ea216a3708aef604e7c823ad"
+    },
+    {
+      "path": "src/rect-area-ltc-r159.js",
+      "sha256": "8f604a84e0fbb169d61fa57d20ba8643efc9c9093f22cc5fc6aded98ce404a63"
+    },
+    {
+      "path": "src/second-view.js",
+      "sha256": "6d57f9941194dd190764040a18be4add5f94820e3670416cca59ef398fbed8dc"
+    },
+    {
+      "path": "src/space.js",
+      "sha256": "ed52051f7accd42c36d75a62ee58cbf7fdd7e119913e3c7a4f7d4fc07aa8b004"
+    },
+    {
+      "path": "src/space_test.js",
+      "sha256": "7be9ccec1f3e0761e53fdeb5b390820c5f5aec289eb926db855293f504a5c2df"
+    },
+    {
+      "path": "src/stage-view.js",
+      "sha256": "5fd4a3fc6d8f346c99a8d1bd30f4457727d80df26b72e5e18a17e0bc66013461"
+    },
+    {
+      "path": "src/state.js",
+      "sha256": "b5191af0e0e7656a6ad54e5be886f9aeec43bc7d8dd200d3b165a73a74ea7a25"
+    },
+    {
+      "path": "src/story.js",
+      "sha256": "4228fa124d6f4da47285295ef26bacd8916060f83fdd6594eb62483d5634bc59"
+    },
+    {
+      "path": "src/story_test.js",
+      "sha256": "61d5fa290cd4a923422d41ec86e5dd3e176ed7e6e912af099a79a9b6d810f018"
+    },
+    {
+      "path": "src/third-mechanism.js",
+      "sha256": "e44750f64a579f6c5ec329f76aa2108ce4fc8da98e727395b8411d4879b81ab8"
+    },
+    {
+      "path": "src/third-view.js",
+      "sha256": "6b8ba48cb93aabe3f8aba7a5c72060a4de13c7895eac3ab812ab7caecc432781"
+    },
+    {
+      "path": "src/three.min.js",
+      "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+    },
+    {
+      "path": "src/vendor/cat-retarget-support.js",
+      "sha256": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15"
+    },
+    {
+      "path": "src/vendor/cat-retarget-transport-native-test.js",
+      "sha256": "9badc1e68b4519ea2ac0b1e8d47a53ba15850a21ce75aa7b9d3453c22c4d8ba1"
+    },
+    {
+      "path": "src/vendor/cat-retarget-transport.js",
+      "sha256": "905caabff42d5529e54116caf5bb7c04b5811a0cfd2a5705e64c8433cf4e9616"
+    },
+    {
+      "path": "src/vendor/cat-retarget-v31-transport-native-test.js",
+      "sha256": "226ecb91d5157f13290c242550c002001bdca1ccde55e3badfba9c521507feeb"
+    },
+    {
+      "path": "src/vendor/cat-retarget-v31-transport.js",
+      "sha256": "f10c5b5780cf4c2c9116bf5062e620a1cf07fd313deb12a11b1a5b42b9993e26"
+    },
+    {
+      "path": "src/vendor/cat-retarget-v33-transport-native-test.js",
+      "sha256": "392e43b5790205621062fa163b03225cef0a7a7a1d7facbaba7aecc3a1905572"
+    },
+    {
+      "path": "src/vendor/cat-retarget-v33-transport.js",
+      "sha256": "905caabff42d5529e54116caf5bb7c04b5811a0cfd2a5705e64c8433cf4e9616"
+    },
+    {
+      "path": "src/vendor/cat-shortcoat.js",
+      "sha256": "36d9435ceaf553992264bd589ee291776ef5efd435b768b90373fa8a783a1465"
+    },
+    {
+      "path": "src/vendor/cat-walk-support.js",
+      "sha256": "2521aa48f514dce362f5f8a69794a02129ac7630b98cdfc939902eda3acedef2"
+    },
+    {
+      "path": "src/vendor/exporters/GLTFExporter.js",
+      "sha256": "56165ba067a569b158f7b74a720dd11b096e78f675df21a6d1898571428b4c17"
+    },
+    {
+      "path": "src/vendor/loaders/GLTFLoader.js",
+      "sha256": "58941662b1a7925a06c7889625f919aab30491e4353854ab9cd15f468a96977b"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-native-fast-test.js",
+      "sha256": "fd626e9ed85dc183f505fb0d8c945b6011718989422c92298eafc2d9935b7ac4"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-native-test.js",
+      "sha256": "2c94b6d6796e9cea4cde8195f63da827cf979a681a29dd67a3511a13db765d2b"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-paper-candidate.js",
+      "sha256": "b98f2a6c7df0d44252f14c3f54b52363baf8a58908b8248560de06326d5347d1"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-paper-native-test.js",
+      "sha256": "dee54d7545af6fba9177eae7b757a67bd8ead580ff67e3005ff174d2146ccbb2"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-preview-fast.js",
+      "sha256": "dd66693c879e0513da78226627cb78d2703834b02b43db44023dc7575d77e147"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-preview.js",
+      "sha256": "2a75d22de0513afd8ccf48d81689d9c64d1ad9692d192c73fe06271f75d0a409"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-v31-native-test.js",
+      "sha256": "a17b44ac24b3dd46ac2a73b9351a817924ecae6992859c376298ff2858aad4db"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-v31-paper-native-test.js",
+      "sha256": "16204e6e09b80ed0ac128bb9d1c6366c5fc856a33a786d888d36b2a13332c346"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-v33-native-test.js",
+      "sha256": "9327e6ba3ec4283c9e06c2825551e01cbfa08b9cdff25a2e99d3eb0caffac084"
+    },
+    {
+      "path": "src/vendor/rigged-cat-short-hair-v33-paper-native-test.js",
+      "sha256": "401b59b9a9ad6aab9d052f611cc81e14c710ca12e5fae87af63311c85dd497d8"
+    },
+    {
+      "path": "src/vendor/rigged-cat.js",
+      "sha256": "d467c50bd85fa6f5c965fb7a0adb1d4a8ec4d284ad511f76390fd9ab9b5345bf"
+    },
+    {
+      "path": "src/vendor/three.module.min.js",
+      "sha256": "e8414475393c59a7795d73f4f6e43a0f2ed629aea158774bb88955481a7c816c"
+    },
+    {
+      "path": "src/vendor/utils/BufferGeometryUtils.js",
+      "sha256": "c6ee6893d475c2f42e680f5c0130a25809cb8cd37d80345f0fa918f6133f694e"
+    },
+    {
+      "path": "src/vendor/utils/TextureUtils.js",
+      "sha256": "f6ac36f9b637c1ea0aada0d9247a9c318f745219769db36387057ac922dc521c"
+    },
+    {
+      "path": "src/visual-grade.js",
+      "sha256": "870971f5d1be2d1faff6ac1713639132a7184bd50107db490472295e688b9199"
+    },
+    {
+      "path": "src/visual-grade3.js",
+      "sha256": "65291b29d6efef2ff74187fbc5bb4d70f540286f053aadd619009ca2d3b52f5d"
+    },
+    {
+      "path": "src/visual-grade4-details.js",
+      "sha256": "70da3dbda56c36dbb7b7ea4f390a67c30bcdd3b2efb905de0ba2a100878c8e9c"
+    },
+    {
+      "path": "src/visual-grade5-reference.js",
+      "sha256": "35f736f63356e0ce45b26f83c1910584c3a56762794925f3ece7c0d4b085876b"
+    },
+    {
+      "path": "src/visual-grade6-textiles.js",
+      "sha256": "e98a1931cdb850f6f2d1b77bb32aac0e1a0264cf5a0c25dfcb1ebe70e65bc0bf"
+    },
+    {
+      "path": "src/visual-grade7-envelope.js",
+      "sha256": "076f1d35bf372467311261eb3dceb6403e91040b82989e6311f2db5ea89bcccc"
+    },
+    {
+      "path": "src/walkthrough.js",
+      "sha256": "df9eff7777e815c14a38368c19c52d97b435a26d0ff087de8663c457dc9e9d51"
+    },
+    {
+      "path": "src/world.js",
+      "sha256": "90143f70ef9b2721fd632fccce5f55474468868c9bddee0284d6a8dfdda3f893"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 /* Canonical one-entry catalog. Add a scene here once its verified HTML exists. */
 window.SCENE_CATALOG=[
  {id:"ep00",group:"episode",code:"EP00",title:"六份邀请 · 万界骰庭",status:"planned",version:"待制作",description:"现实校园、初入骰庭与规则揭示。"},
- {"id":"ep01","group":"episode","code":"EP01","title":"巨人住宅","status":"ready","version":"R8 实体门与步行复验／继续在制","src":"episodes/ep01/v6/index.html?v=physical8-r8-20261229","description":"16×9m 巨人住宅 · 六名 3cm 人物 · 实体机关与分场动态","details":"在制：V4原蛇形银徽、真实纵条、关门挡停／开门避让／前厅往返与复闭实测，三种窗口键鼠自由步行；新版首二芯连续接触／中断重抓独立真实通过，六历史顺序分版本完整实际通关。21真实站位分批同源复审。短毛狸花最终外观、全身道具流转、完整同源六序、影视质感与目标GPU仍未验收。","thumbnail":"episodes/ep01/v6/evidence/round8-default-real/whole-thumb.webp","poster":"episodes/ep01/v6/evidence/round8-default-real/whole.webp"},
+ {"id":"ep01","group":"episode","code":"EP01","title":"巨人住宅","status":"ready","version":"R9/R10 · 短毛猫与实体空间复验（持续在制）","src":"episodes/ep01/v6/index.html?v=physical9-r10-v37-20261229","description":"16×9m 巨人住宅 · 六名 3cm 人物 · 实体机关与分场动态","details":"在制：真实短毛狸花V37默认候选，原地毯纹样、远景物理比例及酒红织物，真实沙发承重与橙椅安装件；V45共享演员普通入口与9实际WebGL机位，闭/开门和微缩三模式127条实际走返路线共674.71m。人物猫皮有限采样通过；R14独立第三芯真实归鞋已过。钥匙全流程、个别持鞋/翻扣、影视材质和六顺序同一最终源仍未正式验收。","thumbnail":"episodes/ep01/v6/evidence/round10-room-preflight-v45-shared/whole-actual-thumb.webp","poster":"episodes/ep01/v6/evidence/round10-room-preflight-v45-shared/whole-actual.webp"},
  {id:"ep02",group:"episode",code:"EP02",title:"重力倒置城市",status:"ready",version:"V18",src:"episodes/ep02/index.html",description:"山城水厂 · 双重力 · 隔音双舱 · 实景通行",details:"实体通路及隔音双舱专项已核验，Windows GPU与实际声学未验收。"},
  {id:"ep03",group:"episode",code:"EP03",title:"时间循环森林",status:"planned",version:"待制作",description:"营地、时间重排、泉印/桥印/塔印与循环动线。"},
  {id:"ep04",group:"episode",code:"EP04",title:"归铃校园",status:"planned",version:"待制作",description:"广播室、柜巷与签收规则。"},

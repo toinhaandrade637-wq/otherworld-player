@@ -17,12 +17,21 @@
   const x=clamp(t/dt),v0=(b[1]-a[1]+.5*g*dt*dt)/dt;
   return [a[0]+(b[0]-a[0])*x,a[1]+v0*x*dt-.5*g*(x*dt)**2,a[2]+(b[2]-a[2])*x];
  }
+ // Carrying arm is directed through a short world-space turn envelope
+ // before/after an authored action boundary; the actual native palm,
+ // not the detached shoe, is the thing being retargeted.
+ const carryBoundaries={aye:[1372,1410,1503,1518,1565,1608,1626],cheng:[1751.1,1751.8,1754.4,1759]};
+ function carryYaw(D,id,t,fallback){const b=carryBoundaries[id]?.find(v=>Math.abs(t-v)<.22);if(b==null)return fallback;
+   function angleAt(time){const a=D.sample(time).players[id];let y=a.yaw;if(a.target&&!a.faceLocked)y=Math.atan2(a.target[0]-a.p[0],a.target[2]-a.p[1]);if(id==='aye'&&time>=1368&&time<1372)y=0;
+    if(a.moving&&a.transport&&a.target){const w=Number.isFinite(a.walkYaw)?a.walkYaw:a.yaw,d=(p,q)=>Math.atan2(Math.sin(p-q),Math.cos(p-q)),base=w+(Math.abs(d(y,w))>Math.PI*.5?Math.PI:0);y=base+clamp(d(y,base),-.42,.42);}return y;}
+   const x=angleAt(b-.22),z=angleAt(b+.22);return x+Math.atan2(Math.sin(z-x),Math.cos(z-x))*u(t,b-.22,b+.22);
+ }
  // The planned shoe is in a different left hand during the wrist pull.
  // Native dual-arm IK is used without replacing original right contact.
  function prepare(T,D,q,id,cast,a,pose){
   if(q.live)return pose;
   const t=q.t,s=timeline(t),p=q.players[id],P=new T.Vector3(...pose.position.toArray()),v=(x,y,z)=>new T.Vector3(x,y,z);
-  const turn=(x,y,z)=>v(P.x+x*Math.cos(pose.yaw)+z*Math.sin(pose.yaw),P.y+y,P.z-x*Math.sin(pose.yaw)+z*Math.cos(pose.yaw));
+  const turn=(x,y,z)=>{const a=carryYaw(D,id,t,pose.yaw);return v(P.x+x*Math.cos(a)+z*Math.sin(a),P.y+y,P.z-x*Math.sin(a)+z*Math.cos(a));};
   let left=null;
   if(id==='cheng'&&t>=1311&&t<1410){cast.native(a).footLiftR=0;if(t<1369.88)pose={...pose,yaw:Math.atan2(.006,-.004)};}
   if(id==='aye'&&t>=1368&&t<1372)pose={...pose,yaw:0};
@@ -38,15 +47,16 @@
     pose={...pose,_bridge:{...pose._bridge,target}};
   }
   if(id==='aye'&&s.ch!=='owner'&&(['ayeLift','ayeFoot','ayeL','return'].includes(s.ch))){
-   const carry=turn(.008,.016,.009);
-   if(t>=1518&&t<1540.5){const at=v(D.anchors.hook[0]-.020,.014,D.anchors.hook[1]+.003);left=at.lerp(carry,u(t,1539.0,1540.5));}
+   const lightLift=u(t,1608,1610)*(1-u(t,1618,1620)),carry=turn(.008+.002*lightLift,.016+.004*lightLift,.009+.003*lightLift);
+   if(t>=1518&&t<1540.5){const at=v(D.anchors.hook[0]-.020,.014,D.anchors.hook[1]+.003);left=carry.clone().lerp(at,u(t,1518,1518.75)).lerp(carry,u(t,1539.0,1540.5));}
    else if(t>=1627.2){const handoff=v(D.at('aye',t).p[0]+.003,p.y+.020,D.at('aye',t).p[1]+.013);left=carry.lerp(handoff,u(t,1627.2,1628.2));}
+   else if(t>=1372&&t<1372.65)left=v(p.p[0]+.003,p.y+.012,p.p[1]+.008).lerp(carry,u(t,1372,1372.65));
    else left=carry;
   }
   if(id==='cheng'&&(['return','chengL','dress'].includes(s.ch))){
    const carry=turn(.008,.016,.008),handoff=v(p.p[0]-.003,p.y+.020,p.p[1]-.013);
    if(t<1630.8)left=handoff.lerp(carry,u(t,1630,1630.8));
-   else left=t>=1759?v(p.p[0]-.004,p.y+.005,p.p[1]-.008):carry;
+   else left=carry.clone().lerp(v(p.p[0]-.004,p.y+.005,p.p[1]-.008),u(t,1758.55,1760));
   }
   if(id==='aye'&&['ayeLift','ayeL','staged'].includes(s.ji)){
    if(t<1767.2){left=pose.handTargetWorld||v(-3.73529,D.floorHeight([-3.7355,2.934])+.00162,2.93351);pose={...pose,kind:'prone',amount:1-u(t,1765.25,1766.3)};}
@@ -81,8 +91,9 @@
   // not an AABB top corner which may contain no shoe material.
   const marks=new WeakMap(),probeMat=new T.MeshBasicMaterial({side:T.DoubleSide});
   const local=(o,type)=>{
+    if(type?.isVector3)return type.clone();
     let m=marks.get(o.geometry);if(!m){m={};marks.set(o.geometry,m)}if(m[type])return m[type].clone();
-    const b=bounds(o),x=(b.min.x+b.max.x)*.5,z=(b.min.z+b.max.z)*.5+(type==='eye'?.12*(b.max.z-b.min.z):0),top=type!=='sole',y=top?b.max.y:b.min.y;
+    const b=bounds(o),x=(b.min.x+b.max.x)*.5,z=type==='heel'?b.min.z+.17*(b.max.z-b.min.z):(b.min.z+b.max.z)*.5+(type==='eye'?.12*(b.max.z-b.min.z):0),top=type!=='sole',y=top?b.max.y:b.min.y;
     const tmp=new T.Mesh(o.geometry,probeMat),dir=V(0,top?-1:1,0),origin=V(x,y+(top?1:-1),z);tmp.updateMatrixWorld(true);
     const r=new T.Raycaster(origin,dir,0,2+b.max.y-b.min.y),hit=r.intersectObject(tmp,false)[0],a=hit?.point||V(x,y,z);
     m[type]=a.clone();return a;
@@ -95,7 +106,7 @@
   }
   function original(s){const x=clonePose(s.original);s.prop.position.copy(x.p);s.prop.quaternion.copy(x.q);s.prop.scale.copy(x.s);s.prop.visible=true;s.original.visible=false;s.bare.visible=true;s.prop.updateMatrixWorld(true); }
   function follow(s,point,rot){anchor(s,'eye',point,rot);}
-  function yaw(id,q){return new T.Quaternion().setFromAxisAngle(up,q.players[id].yaw||0);}
+  function yaw(id,q){return new T.Quaternion().setFromAxisAngle(up,carryYaw(D,id,q.t,q.players[id].yaw||0));}
   function lerp(a,b,k){return a.clone().lerp(b,clamp(k));}
   function orientation(s,id,q,k=1){return clonePose(s.original).q.slerp(yaw(id,q),clamp(k));}
   function seg(mesh,a,b){const d=b.clone().sub(a);mesh.visible=d.length()>.00001;mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(up,d.clone().normalize());mesh.scale.set(1,d.length(),1);}
@@ -141,13 +152,18 @@
     for(const o of model.children){if(!o.isMesh||!o.userData?.jointShell||!o.name.includes('articulated sleeve'))continue;const ps=o.geometry.attributes.position,p=V();for(let i=0;i<ps.count;i++){p.fromBufferAttribute(ps,i).sub(pivot).applyQuaternion(rot).add(pivot);ps.setXYZ(i,p.x,p.y,p.z);}ps.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();}
     model.updateWorldMatrix(true,true);return{support,angle:2*Math.acos(clamp(rot.w,-1,1)),hip: model.localToWorld(pivot.clone()).toArray(),chestBefore:model.localToWorld(old).toArray(),chestAfter:chest.getWorldPosition(V()).toArray(),foot:rig['foot'+support].getWorldPosition(V()).toArray()};
   }
-  let audit=null;
+  let audit=null,activeChengGrip=null;
+  function supportOwnPalmBlock(q){if(q.live||q.t<1796.5||q.t>=1798.14)return null;const ring=stage.getObjectByName('palm_chen');if(!ring)return null;ring.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(ring,true),res={};
+    for(const side of ['L','R']){const f=foot('aye',side),meshes=f.children.filter(o=>o.isMesh&&o.visible&&/shoe$|sandal$/.test(o.name));let worst=0;const measure=()=>{let deepest=0;for(const o of meshes){o.updateWorldMatrix(true,false);const ps=o.geometry.attributes.position,p=V();for(let i=0;i<ps.count;i++){p.fromBufferAttribute(ps,i).applyMatrix4(o.matrixWorld);if(p.x<b.min.x||p.x>b.max.x||p.z<b.min.z||p.z>b.max.z||p.y>b.max.y+.0003)continue;const hit=new T.Raycaster(V(p.x,b.max.y+.002,p.z),V(0,-1,0),0,.005).intersectObject(ring,true)[0];if(hit)deepest=Math.max(deepest,hit.point.y-p.y);}}return deepest;};
+     const before=measure();let v=before;for(let j=0;j<3&&v>.00005;j++){worst=Math.max(worst,v);retarget('aye',side,f.getWorldPosition(V()).add(V(0,v+.00002,0)),.0012);v=measure();}res[side]={before,after:v,adjusted:worst};}
+    return res;
+  }
   function render(q){
    if(q.live){G.visible=false;return;}
    const t=q.t,S=timeline(t),ch=shoes.chengR,ji=shoes.jiL;if(!ch||!ji)return;
    G.visible=true;eyelet.visible=pin.visible=pinLead.visible=false;tail.forEach(o=>o.visible=false);chenCord.forEach(o=>o.visible=false);
    const oldLace=stage.getObjectByName('ChenLace');if(oldLace)oldLace.visible=false;
-   audit={t,states:S,ch:null,ji:null,wrist:null,pin:null,balance:{}};
+   activeChengGrip=null;audit={t,states:S,ch:null,ji:null,wrist:null,pin:null,balance:{}};
    if(t>=1311&&t<1410&&!q.players.ji.moving&&!q.players.ji.target)audit.balance.ji=balance('ji','R',u(t,1311,1312)*(1-u(t,1408.5,1410)));
    if(t>=1368&&t<1372){const k=u(t,1368,1369.2)*(1-u(t,1370.7,1372));const f=foot('aye','R'),point=f.getWorldPosition(V()).add(V(0,.0028*k,.0025*k));retarget('aye','R',point,.0042);if(!q.players.aye.target)audit.balance.aye=balance('aye','L',k);}
    const chOwner=S.ch==='owner',jiOwner=S.ji==='owner';
@@ -174,13 +190,14 @@
     }
     // Catch on the foot's DORSAL surface with the incoming shoe's SOLE;
     // all held states use the eyelet-side grip rather than model origin.
-    anchor(ch,S.ch==='ayeFoot'||S.ch==='flight'?'sole':'eye',p,rot);
+    let grip=S.ch==='ayeFoot'||S.ch==='flight'?'sole':'eye';if(S.ch==='ayeL'){const shift=Math.max(u(t,1387.8,1389.8)*(1-u(t,1409.5,1411.0)),u(t,1606.8,1608)*(1-u(t,1618,1620)));if(shift>0){grip=local(ch.prop,'eye').lerp(local(ch.prop,'heel'),shift);activeChengGrip=grip.clone();}}
+    anchor(ch,grip,p,rot);
     const e=mark(ch.prop,'eye');eyelet.position.copy(e);eyelet.quaternion.copy(ch.prop.quaternion).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI/2));eyelet.visible=true;
     let pts;
     if(t>=1518&&t<1539.8){const k=V(D.anchors.hook[0]-.012,.010,D.anchors.hook[1]-.0045),ring=Array.from({length:9},(_,i)=>{let a=i*Math.PI/4;return k.clone().add(V(.00145*Math.cos(a),.0002,.00145*Math.sin(a)));});pts=[e,...ring,e.clone().add(V(-.002,-.002,.004))];}
     else {const b=ch.prop.localToWorld(local(ch.prop,'eye').add(V(-.24,-.08,.14)));const v=b.clone().sub(e).normalize();pts=slack(e,e.clone().addScaledVector(v,.033),16,.0037);}
     rope(pts);
-    audit.ch={eye:e.toArray(),sole:mark(ch.prop,'sole').toArray(),anchor:p.toArray(),holder:S.ch==='ayeL'?'aye:L':S.ch==='chengR'?'cheng:R':S.ch==='chengL'?'cheng:L':S.ch,laceStart:pts[0].toArray(),laceLength:pts.slice(1).reduce((n,b,i)=>n+b.distanceTo(pts[i]),0),footDorsal:dorsal.toArray()};
+    audit.ch={eye:e.toArray(),sole:mark(ch.prop,'sole').toArray(),anchor:p.toArray(),holder:S.ch==='ayeL'?'aye:L':S.ch==='chengR'?'cheng:R':S.ch==='chengL'?'cheng:L':S.ch,laceStart:pts[0].toArray(),laceLength:pts.slice(1).reduce((n,b,i)=>n+b.distanceTo(pts[i]),0),footDorsal:dorsal.toArray(),gripAnchor:mark(ch.prop,grip).toArray(),gripType:activeChengGrip?'heel-blend':grip};
    }
    if(!jiOwner){
     let p,rot=yaw('ji',q),key='eye';
@@ -238,6 +255,11 @@
     audit.kick={scope:'actual vertex-to-triangle surface near contact, coarse distance only if >8mm',left:ca.gap,right:cb.gap,shoe:mark(ji.prop,'sole').toArray(),side};
    }
   }
+  function reflectHeldShoe(normal,weight=1){const s=shoes.chengR;if(!s?.prop.visible||!eyelet.visible)return false;const n=V(...normal).normalize(),key=activeChengGrip||'eye',p=mark(s.prop,key),oldUp=V(0,1,0).applyQuaternion(s.prop.quaternion).normalize(),q=s.prop.quaternion.clone().premultiply(new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(oldUp,n),clamp(weight))),actualN=V(0,1,0).applyQuaternion(q).normalize();
+   anchor(s,key,p,q);const e=mark(s.prop,'eye');eyelet.position.copy(e);eyelet.quaternion.setFromUnitVectors(V(0,0,1),actualN);eyelet.updateMatrixWorld(true);
+   const b=s.prop.localToWorld(local(s.prop,'eye').add(V(-.24,-.08,.14))),v=b.clone().sub(e).normalize(),pts=slack(e,e.clone().addScaledVector(v,.033),16,.0037);rope(pts);
+   if(audit?.ch){audit.ch.reflectionNormal=actualN.toArray();audit.ch.eye=e.toArray();audit.ch.laceStart=e.toArray();audit.ch.gripAnchor=mark(s.prop,key).toArray();}return true;
+  }
   function wristSurface(){
    const a=cast.native(actors.aye).footL.parent,c=cast.native(actors.chen).footL.parent,
     A=a.getObjectByName('hand.R'),C=c.getObjectByName('hand.L'),F0=c.getObjectByName('forearm.L');
@@ -248,7 +270,7 @@
    }
    return best;
   }
-  return {render,inspect:()=>audit,wristSurface,group:G};
+  return {render,inspect:()=>audit,wristSurface,reflectHeldShoe,supportOwnPalmBlock,eyelet,group:G};
  }
  return {timeline,flight,prepare,create};
 });

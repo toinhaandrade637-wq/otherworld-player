@@ -1,0 +1,200 @@
+{
+  "format": "ep01-glb-lane-shuffle-gzip-v1",
+  "bytes": 11127044,
+  "packedBytes": 7776936,
+  "sha256": "2b0ac310749dc0cccb37156afc439dabf313f0a26bec66537adb174e3269da9c",
+  "packedSha256": "0f3828c18fc73047bd49aea4ba0e9e87eceaf74dc3d0118079ce3f8d974bf363",
+  "transforms": [
+    {
+      "offset": 201220,
+      "bytes": 4333472,
+      "stride": 52,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 4534692,
+      "bytes": 1477692,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6268992,
+      "bytes": 32364,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6301356,
+      "bytes": 97092,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6398448,
+      "bytes": 37548,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6435996,
+      "bytes": 112644,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6548640,
+      "bytes": 6196,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6554836,
+      "bytes": 18588,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6573424,
+      "bytes": 8092,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6581516,
+      "bytes": 24276,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6605792,
+      "bytes": 22312,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6628104,
+      "bytes": 66936,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6695040,
+      "bytes": 27304,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6722344,
+      "bytes": 81912,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6804256,
+      "bytes": 18568,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6822824,
+      "bytes": 55704,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6878528,
+      "bytes": 23216,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6901744,
+      "bytes": 69648,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 6971392,
+      "bytes": 11288,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 6982680,
+      "bytes": 33864,
+      "stride": 12,
+      "kind": "shuffle"
+    },
+    {
+      "offset": 7016544,
+      "bytes": 11288,
+      "stride": 4,
+      "kind": "delta32-shuffle"
+    },
+    {
+      "offset": 7027832,
+      "bytes": 33864,
+      "stride": 12,
+      "kind": "shuffle"
+    }
+  ],
+  "parts": [
+    {
+      "file": "cat-short-hair-v37.glb.gz.part00",
+      "bytes": 740000,
+      "sha256": "bc5c03a335dea58a3f08949024487154f616cf24f233a9efcefc53a65cf5d60d"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part01",
+      "bytes": 740000,
+      "sha256": "e5155116afbfffed47f424962400191ea75627bc2c3995bc19cb2de1fddbf02a"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part02",
+      "bytes": 740000,
+      "sha256": "b44dce39d77ab68110d98556abc3ba1eb13a5fb0e436271840eb09a6c1cf2556"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part03",
+      "bytes": 740000,
+      "sha256": "d01da4b33ff2347a6effbcba1f5ef5ba3a9acf91bfd1b7dad25a1a8fe2dc2eb3"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part04",
+      "bytes": 740000,
+      "sha256": "095d6c9104c65173632003046713ddabaad048cc6061f9ee802b843c0f36ddf6"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part05",
+      "bytes": 740000,
+      "sha256": "a1091c1750d256853ec60b3156a164cac8e29bef9f1ebcae46ac7277cbe90adb"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part06",
+      "bytes": 740000,
+      "sha256": "4dc3ec7d5a061b480e4015e7098141d7235db334ba3e605a91fe0cd224e46159"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part07",
+      "bytes": 740000,
+      "sha256": "e17841bfb7fb9e70c507c7e8fe55f9279bcda7f00d5c49d83fbe5d5f29c77456"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part08",
+      "bytes": 740000,
+      "sha256": "1315d941174d23127c3b0c61b9742c974bbc8fa076fc18fb2216dd08c6e9bbd4"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part09",
+      "bytes": 740000,
+      "sha256": "6ef3ba53f77f78d9fdbcb154f6c434021a57f6f6d7096105e029e37ffe3848aa"
+    },
+    {
+      "file": "cat-short-hair-v37.glb.gz.part10",
+      "bytes": 376936,
+      "sha256": "324b99e07dd89da2f78dd3d79c155888721eb7912a979736fd8cc4ba0c6656d8"
+    }
+  ],
+  "sourceLicense": "CC0-1.0",
+  "sourceAttribution": "Grab3D Cat (AI-assisted 3D), https://grab3d.com/dl/cat/; derived retarget geometry and altered natural pigmentation, native project 55-bone motion rig; not the source asset package."
+}

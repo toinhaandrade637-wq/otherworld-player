@@ -1,0 +1,146 @@
+{
+  "scope": "actual ordinary production V37/R10 room candidate with independently verified real V45 shared characters.js query and exact bytes, not final game/visual/continuous geometry certification",
+  "status": "PASS_CANDIDATE_SAMPLED_ROUTES_ONLY",
+  "sourceManifestSHA256": "3d19097e72aa960930c8a30a357326a0d9bd41391dafa72ed6e18baf7aaf3b17",
+  "actualActorSHA256": "4d148ce459b57b3187323b64b1dd822381e727cffc14a24456f31906def29afe",
+  "files": [
+    {
+      "path": "micro-closed-graph.json.gz",
+      "rawSHA256": "c1a22122d2cbb312f9351c1c5e6ce826f87b2c2ce678bb5b398c5e6421150b8d",
+      "gzipSHA256": "e30f79028c1b1324ec0e403acba961a5c7e6630d8628b4e5af7f0b56d1c9628f",
+      "rawBytes": 24918,
+      "bytes": 2082
+    },
+    {
+      "path": "human-closed-graph.json.gz",
+      "rawSHA256": "bbc590e4bad0a4b6799569dad3e720ef29f22915dc5c12fd46486306f9ee104b",
+      "gzipSHA256": "85181ac26fcb9b9fbeb18dc3fc683283344456325b08ed3d9a5371e9f5f5972f",
+      "rawBytes": 23975,
+      "bytes": 2019
+    },
+    {
+      "path": "human-open-graph.json.gz",
+      "rawSHA256": "ccc8614f3beb36ad53a217e3ed0ab17563194469a4f2648743646680ec42bd3f",
+      "gzipSHA256": "964bf287892b12dd2a40204843daa3a6c8ee134dcc9f1c20147565f8afee5997",
+      "rawBytes": 24166,
+      "bytes": 2017
+    },
+    {
+      "path": "summary.json.gz",
+      "rawSHA256": "34fb0e51611f43a3dac331158b95df56e27998d296e1c8203d7e5062a9d242bf",
+      "gzipSHA256": "b502ce823df13e6ccdb7b4b061fbc5e8c9dcedbe0b16e448e3d768fc332289d8",
+      "rawBytes": 95598,
+      "bytes": 10406
+    },
+    {
+      "path": "frozen-source-manifest.json",
+      "sha256": "3d19097e72aa960930c8a30a357326a0d9bd41391dafa72ed6e18baf7aaf3b17",
+      "bytes": 58576
+    },
+    {
+      "path": "actual-walk-routes.ndjson.gz",
+      "sha256": "642691011a5187150f6fe13e3ea6592f86aa42daf1b19fec3fe93675f5c4200d",
+      "bytes": 190533
+    },
+    {
+      "path": "cat_coat-actual.webp",
+      "sha256": "2d1f67ec0d6adf21423ee4256a79a559d9e044f6c61c681eaaae93b5f075b745",
+      "actualSourcePNG_SHA256": "d37d13ce99ac4f2b7bfbf95dfc908eabc115f8375e032426f14075bd193a59cb",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 42256
+    },
+    {
+      "path": "desk_room-actual.webp",
+      "sha256": "370783c04205281c3fafeaf22dd363822a1212493c55b610b4b91c2a932ff248",
+      "actualSourcePNG_SHA256": "984966577eb38d0b15806b9367ee6644c85a41360ec66c025f64304cdeda91f4",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 37798
+    },
+    {
+      "path": "entry_door-actual.webp",
+      "sha256": "60089608a2d88f4854fdfbbc2a7e549b2d0e5718608a531c63faa4e1df338374",
+      "actualSourcePNG_SHA256": "a8d87136f3ce575d5b7fd365b96a0fe5aff63ef9e7ee699d42a4678591d84c9c",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 24328
+    },
+    {
+      "path": "green-actual.webp",
+      "sha256": "4f6e57120eaffbcc84f902473248912dc11e7fb034e9c6060a48c79d8cf8dc3c",
+      "actualSourcePNG_SHA256": "f7cc0e2adc09108db0a6d06ba623ff21676358825848a151e69ba70d4cb68235",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 32546
+    },
+    {
+      "path": "orange_seat-actual.webp",
+      "sha256": "ded49bd8cda03a08f912d4e9dbb27d7ffb50bd5bc29651572c5c01a8ce782362",
+      "actualSourcePNG_SHA256": "0d3b18cf32af07b7eb9ac2d270cde5c5b78e3b2bcddfd2fba1ef0c2c6cbd4a28",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 30566
+    },
+    {
+      "path": "sofa_gap-actual.webp",
+      "sha256": "f4eb45c8094057a395e6518493a4bb8cfb1f36358efd5746319bd2e5de9dc8d4",
+      "actualSourcePNG_SHA256": "b550ec0e647f304e5b0a294e1c126254d60776db1b3d4e508a503578f5cff80c",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 48122
+    },
+    {
+      "path": "sofa_shell-actual.webp",
+      "sha256": "b1ed5a88a6d6896ed2b51a31c7ea2d5230e7228e03980ddcd00a7607b295a09b",
+      "actualSourcePNG_SHA256": "96383fc249629cf77cd1926b874f2b30f8b71c392d6f5e4cf6671df6bad5d05a",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 35486
+    },
+    {
+      "path": "whole-actual.webp",
+      "sha256": "59f669ddedc7debaf383b38a418c1c52c31316b79e54dd2b40b5c2464d82ea7b",
+      "actualSourcePNG_SHA256": "e3893d2162114d35a54009fdcf3a0a4b5c6bd4278868d69d28c479503941f352",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 59926
+    },
+    {
+      "path": "window-actual.webp",
+      "sha256": "408eb54b7ed938ec649c56743d36040e07d7ad7a1a2b9105a6d4457acb81d60c",
+      "actualSourcePNG_SHA256": "6fbad9ddad0856c155e254ddd269d7b836887999ea5337f7066f0959848f1999",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 57752
+    },
+    {
+      "path": "actual-old-new-shared-actor-pixels.json",
+      "sha256": "f0f41a7935500ba2a0512ce2215e37426451a60ff19b9f0ceca2f72392fe3b9c",
+      "bytes": 2987
+    },
+    {
+      "path": "actual-initial-http-witness.txt",
+      "sha256": "56e3492060173f72448699deb0b39cf68a07fc05a2de518def8461e9a416f40b",
+      "bytes": 235
+    }
+  ]
+}

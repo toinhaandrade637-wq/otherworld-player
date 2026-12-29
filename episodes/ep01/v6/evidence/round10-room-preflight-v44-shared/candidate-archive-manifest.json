@@ -1,0 +1,127 @@
+{
+  "scope": "ordinary production portal and actual sampled observer movement on V37 WIP candidate with shared actor 96e7ea24, NOT final V45, NOT actual full game, seven actual WebGL frames; prior first-pass harness scope mistake retained separately",
+  "status": "PASS_CANDIDATE_SAMPLED_ROUTES_ONLY",
+  "sourceManifestSHA256": "a10576ec466a1229b7f15766c1008adc0805bc8fced8ae41d56c02ed6892eee1",
+  "files": [
+    {
+      "path": "micro-closed-graph.json.gz",
+      "rawSHA256": "c1a22122d2cbb312f9351c1c5e6ce826f87b2c2ce678bb5b398c5e6421150b8d",
+      "gzipSHA256": "e30f79028c1b1324ec0e403acba961a5c7e6630d8628b4e5af7f0b56d1c9628f",
+      "rawBytes": 24918,
+      "bytes": 2082
+    },
+    {
+      "path": "human-closed-graph.json.gz",
+      "rawSHA256": "bbc590e4bad0a4b6799569dad3e720ef29f22915dc5c12fd46486306f9ee104b",
+      "gzipSHA256": "85181ac26fcb9b9fbeb18dc3fc683283344456325b08ed3d9a5371e9f5f5972f",
+      "rawBytes": 23975,
+      "bytes": 2019
+    },
+    {
+      "path": "human-open-graph.json.gz",
+      "rawSHA256": "ccc8614f3beb36ad53a217e3ed0ab17563194469a4f2648743646680ec42bd3f",
+      "gzipSHA256": "964bf287892b12dd2a40204843daa3a6c8ee134dcc9f1c20147565f8afee5997",
+      "rawBytes": 24166,
+      "bytes": 2017
+    },
+    {
+      "path": "summary.json.gz",
+      "rawSHA256": "0fbccc73c4ab8b6b59f5636c8b0ec804d2863fb58a0658642079cf65a33da329",
+      "gzipSHA256": "44fc2ae1bd2f8a7ecb4a4a5d8bcd96299cb5710b3e0071b21f77342b31e8079b",
+      "rawBytes": 90324,
+      "bytes": 9775
+    },
+    {
+      "path": "pre-retry-harness-fail-summary.json.gz",
+      "rawSHA256": "a9d24a470bf54c86601923d5091a1c563782df0ff87cb1826aa5f6fd49ee4e8c",
+      "gzipSHA256": "81c4df93bc1094cee0bf8c007f6e51811e277cac3941ffe14a0cd0d9c730f138",
+      "rawBytes": 53353,
+      "bytes": 8001
+    },
+    {
+      "path": "frozen-source-manifest.json",
+      "sha256": "a10576ec466a1229b7f15766c1008adc0805bc8fced8ae41d56c02ed6892eee1",
+      "bytes": 58576
+    },
+    {
+      "path": "actual-walk-routes.ndjson.gz",
+      "sha256": "0fb0207b6a3e2ccd42cc90898203b74e46343bb7122531bfd3e3eb8f4d9422a3",
+      "bytes": 190544
+    },
+    {
+      "path": "orange_seat-actual.webp",
+      "sha256": "ded49bd8cda03a08f912d4e9dbb27d7ffb50bd5bc29651572c5c01a8ce782362",
+      "actualSourcePNG_SHA256": "0d3b18cf32af07b7eb9ac2d270cde5c5b78e3b2bcddfd2fba1ef0c2c6cbd4a28",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 30566
+    },
+    {
+      "path": "whole-actual.webp",
+      "sha256": "59f669ddedc7debaf383b38a418c1c52c31316b79e54dd2b40b5c2464d82ea7b",
+      "actualSourcePNG_SHA256": "e3893d2162114d35a54009fdcf3a0a4b5c6bd4278868d69d28c479503941f352",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 59926
+    },
+    {
+      "path": "entry_door-actual.webp",
+      "sha256": "60089608a2d88f4854fdfbbc2a7e549b2d0e5718608a531c63faa4e1df338374",
+      "actualSourcePNG_SHA256": "a8d87136f3ce575d5b7fd365b96a0fe5aff63ef9e7ee699d42a4678591d84c9c",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 24328
+    },
+    {
+      "path": "cat_coat-actual.webp",
+      "sha256": "2d1f67ec0d6adf21423ee4256a79a559d9e044f6c61c681eaaae93b5f075b745",
+      "actualSourcePNG_SHA256": "d37d13ce99ac4f2b7bfbf95dfc908eabc115f8375e032426f14075bd193a59cb",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 42256
+    },
+    {
+      "path": "sofa_gap-actual.webp",
+      "sha256": "fbf8d81dbbd330f022a287a74e31afa0b1ef23fd69e2897fe946fae812bfad4d",
+      "actualSourcePNG_SHA256": "b74c9d1586b3be380b8e706afcfa2047319366977a7779b1e133a5302041a0fd",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 48158
+    },
+    {
+      "path": "window-actual.webp",
+      "sha256": "d7c222102c199fe495a03f64f3fd0350e1e812ec618cb41ffd9d45e5678c3e11",
+      "actualSourcePNG_SHA256": "f816d3cafb853804588ec6a0f6626dfe95755c363822d377f4ed18351bfb3ddf",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 57754
+    },
+    {
+      "path": "sofa_shell-actual.webp",
+      "sha256": "7c4e980d6c50feb0d4f1f6be5cdb58b084ecc987ce9dbc570edd612098925aa4",
+      "actualSourcePNG_SHA256": "989959c8e38041bceff398d141e01c2d4b3efc70938459ac907b3f3a2c1bb2cc",
+      "dimensions": [
+        800,
+        450
+      ],
+      "bytes": 35496
+    },
+    {
+      "path": "pre-retry-harness-fail-actual.jpg",
+      "sha256": "e3f1a94b2f188bb48b7887b9c59330afa1b178ea477b179f93f007b2093e4c94",
+      "bytes": 50978
+    }
+  ]
+}
