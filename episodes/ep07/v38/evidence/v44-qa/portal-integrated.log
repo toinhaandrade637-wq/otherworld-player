@@ -1,0 +1,120 @@
+SOURCE_SHA256 {'index.html': 'b8e4ed1d2d1b36cc1b5906f5e294d52f7ccfff3b21cc749e15039003cb721541', 'episodes/ep07/v38/index.html': 'e9f885898fc070afffc67595e37886a34d96d06cffbfbe58d29e85931b594c00', 'episodes/ep07/v38/src/main.js': '169b9dcb39fbae1e241fda09718651950d9119410ad2924fe03cf3485e58e275', 'episodes/ep07/v38/src/islands.js': '5a252f0d0e945a963a8f167574c7f17bf47bef2585063269cfb4e4d1e588fcce', 'episodes/ep07/v38/src/key-custody-v40.js': '5ab8ad5297d1c5010f98f887decd5fca86cb8d5212ff35bb4b27cf06b65e8211', 'episodes/ep07/v38/src/island_nav.js': '69cd79af4ba23656b1f4fb0a68822b64821ba8816c7d54d341930e0243010411', 'episodes/ep07/v38/src/island_walk_ui.js': '7b5645ed26a6f8b44b84ead5ba5411f76c11187f6cd625df3a29c7b0dc606771', 'episodes/ep07/v38/src/voyage-series-v42.js': '1d4f9fc3bb489c43f6a018c9473a0bac85ad962af811826dc36d28f4e0e28a23', 'episodes/ep07/v38/src/voyage-interval-v42.js': '9c44eb7c92fcc4786b1dd0ddb8299a374822afe26ccecc4b104355920ffa03cc'}
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /portal.css?v=ep07-v16-20261228 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /scene-catalog.js?v=ep01-whole-ep07-v44-20261229 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /tools/studio-shots.js?v=ep07-v44-wip-20261229 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /tools/ep01-visual-review.js?v=ep01-whole-20261229 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /portal.js?v=light-v16-20261228 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /portal-capture.js?v=ep07-v44-wip-20261229 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /tools/studio-mode.js?v=ep07-v16-20261228 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /tools/studio-legacy.js?v=light-v16-20261228 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /tools/studio-bridge.js?v=ep01-wip-20261229 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /tools/ep07-lighting-v16.js?v=ep07-v16-20261228 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /episodes/ep07/v38/evidence/dock-v43-quick.webp HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:14] "GET /episodes/ep07/v38/evidence/dock-v43-quick-thumb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:15] "GET /episodes/ep07/v38/index.html?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/materials.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/three.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/scan_rocks.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/warehouse-operation-v42.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/net-wash-v44.js?v=44.0-candidate HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/cargo-demo.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/terrain_clip.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/coast-material-data.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/islands.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/fast-detail-v42.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/ship.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/hero.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/return.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/return-ship-v61.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/white-boarding.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/inspection-carrier.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/paper-return.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/inspection-lin-director.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/stage2_blocking.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/director-paper.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/director-inspection.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/k5-projection.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/k5-sender-window.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/k5-memory-source.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/actual-rail-palm.js?v=38.2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/s4-workboat.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/mechanisms.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/darkbox.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/darkbox-physical-v39.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/optical-ports-v40.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/central_transfer.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/local-director.js?v=38.2 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/optical-lens-relay-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/optical-cross-v40.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/darkbox-scan-data-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/darkbox-scan-action-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/recipient-grips-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/native-grasp-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/darkbox-action-v39.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/key-custody-contact-v40.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/key-custody-v40.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/actual-shuttle.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/exact-local-batch.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:16] "GET /episodes/ep07/v38/src/state.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/water.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/walk.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/contact.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/characters.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/preflight_story.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/preflight-sample-v40.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/mirror_tour.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/water-gate.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/ship-water-swap.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/opening-route-data.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/opening-sequence.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/passenger-camera.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/hero_camera.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/island_nav.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/island-route-network-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/walk-spawns.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/connected_spawn12.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/free_ship_nav.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/island_walk_ui.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/phone-instances.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/far-static.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/far-static-mechanism.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/outer-coast.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/mooring.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/actor-route-data.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/actor-route-motion.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/receiver-short-tongue.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/receiver-live-nav-v41.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/receiver-route-data-v40.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/main.js?v=44.0-wip HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:17] "GET /episodes/ep07/v38/src/receiver-route-v40.js?v=44.0-wip HTTP/1.1" 200 -
+READY 43.547 {'phase': 'interactive', 'started': 2332.5, 'marks': {'rendererCreated': 63.199999999953434, 'shipBuildStart': 1655.0999999998603, 'shipBuildDone': 4573.899999999907, 'stationBuildStart': 8604, 'stationBuildDone': 21942.09999999986, 'firstRenderCPU': 14684.800000000047, 'firstPresented': 40140.59999999986}, 'error': None, 'device': 'software-confirmed', 'firstPresented': True, 'viewportRevision': 1, 'resizePending': False, 'frame': {'draws': 1475, 'triangles': 1493726, 'width': 640, 'height': 411}, 'presentedViewportRevision': 1, 'resizeFrame': {'revision': 1, 'width': 640, 'height': 411}, 'photo': 'loading'}
+ROUTE_TOOL_CLICK 周之之的原钥
+127.0.0.1 - - [29/Dec/2026 05:00:58] "GET /episodes/ep07/v16/evidence/dock1_upper-thumb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:00:58] "GET /episodes/ep07/v16/evidence/dock1_lower-thumb.webp HTTP/1.1" 200 -
+SEARCH_INPUT 周之之的原钥
+CHOOSE 81 二岛 · 周之之的原钥交给程希
+TERMINAL_AFTER_MANUAL_SEEK {'id': 81, 't': 6.280000000000001, 'playing': False, 'speed': 1, 'face': 'upper', 'booth': None, 'mechanismShot': None, 'mechanismAction': None, 'manualView': False, 'cutPending': None, 'cutError': None, 'dual': False, 'slowDevice': True, 'duration': 6.280000000000001, 'voyageStage': None, 'voyageCameraFocus': None, 'voyageFixture': False, 'voyageElapsed': None, 'voyageAboard': None, 'voyageLoading': False, 'voyageError': None, 'custodyPhase': 'received', 'trackError': None, 'guideHold': {'label': '核对同一原钥是否实际到达原程希手中', 'phase': 'shown'}, 'guideManual': True, 'preflightStage': None, 'preflightCaption': None, 'prepareElapsed': None, 'transition': None} {'phase': 'received', 'owner': 'orig:cheng', 'keyUUID': '45acc6c6-6350-42bf-ba88-ba549690f4a9', 'certified': False}
+CAPTURE terminal {"ms": 2050, "route": {"id": 81, "t": 6.280000000000001, "playing": false, "speed": 1, "face": "upper", "booth": null, "mechanismShot": null, "mechanismAction": null, "manualView": false, "cutPending": null, "cutError": null, "dual": false, "slowDevice": true, "duration": 6.280000000000001, "voyageStage": null, "voyageCameraFocus": null, "voyageFixture": false, "voyageElapsed": null, "voyageAboard": null, "voyageLoading": false, "voyageError": null, "custodyPhase": "received", "trackError": null, "guideHold": {"label": "核对同一原钥是否实际到达原程希手中", "phase": "shown"}, "guideManual": true, "preflightStage": null, "preflightCaption": null, "prepareElapsed": null, "transition": null}, "actual": {"requestedSharp": false, "actualWidth": 640, "actualHeight": 411, "temporarySharp": false}, "cam": {"p": [361.29049511685133, 2.5180000000000646, 209.78050616589795], "up": [0, 1, 0]}, "physical": {"phase": "received", "owner": "orig:cheng", "uuid": "45acc6c6-6350-42bf-ba88-ba549690f4a9"}}
+ROUTE_TOOL_CLICK 周之之的原钥
+SEARCH_INPUT 周之之的原钥
+CHOOSE 81 二岛 · 周之之的原钥交给程希
+FAULT_STOP {'id': 81, 't': 0.2033333333333333, 'playing': False, 'speed': 1, 'face': 'upper', 'booth': None, 'mechanismShot': None, 'mechanismAction': None, 'manualView': False, 'cutPending': None, 'cutError': None, 'dual': False, 'slowDevice': True, 'duration': 6.280000000000001, 'voyageStage': None, 'voyageCameraFocus': None, 'voyageFixture': False, 'voyageElapsed': None, 'voyageAboard': None, 'voyageLoading': False, 'voyageError': 'QA注入实际交接控制故障', 'custodyPhase': 'push-held', 'trackError': 'QA注入实际交接控制故障', 'guideHold': None, 'guideManual': False, 'preflightStage': None, 'preflightCaption': None, 'prepareElapsed': None, 'transition': None} {'id': 81, 't': 0.2033333333333333, 'playing': False, 'speed': 1, 'face': 'upper', 'booth': None, 'mechanismShot': None, 'mechanismAction': None, 'manualView': False, 'cutPending': None, 'cutError': None, 'dual': False, 'slowDevice': True, 'duration': 6.280000000000001, 'voyageStage': None, 'voyageCameraFocus': None, 'voyageFixture': False, 'voyageElapsed': None, 'voyageAboard': None, 'voyageLoading': False, 'voyageError': 'QA注入实际交接控制故障', 'custodyPhase': 'push-held', 'trackError': 'QA注入实际交接控制故障', 'guideHold': None, 'guideManual': False, 'preflightStage': None, 'preflightCaption': None, 'prepareElapsed': None, 'transition': None} UI 二岛 · 周之之的原钥交给程希
+实体动作未通过 · 已停止本段
+QA注入实际交接控制故障；未完成交接，不计分。请结束后重新检查。
+ROUTE_TOOL_CLICK 全班真实航行调度
+SEARCH_INPUT 全班真实航行调度
+CHOOSE 93 同12身份 · 全班真实航行调度
+127.0.0.1 - - [29/Dec/2026 05:01:33] "GET /episodes/ep07/v38/src/voyage-interval-v42.js?v=42.1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:01:33] "GET /episodes/ep07/v38/src/voyage-dock-route-data-v42.js?v=42.1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:01:33] "GET /episodes/ep07/v38/src/voyage-white-route-data-v42.js?v=42.1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:01:33] "GET /episodes/ep07/v38/src/voyage-white-v42.js?v=42.1 HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 05:01:33] "GET /episodes/ep07/v38/src/voyage-series-v42.js?v=42.1 HTTP/1.1" 200 -
+VOYAGE_FOCUS 12 {'role': 'orig:aye', 'face': 'lower', 'kind': 'recipient-exterior'} fixture True
+CAPTURE voyage-lower {"ms": 7245.600000000093, "route": {"id": 93, "t": 12, "playing": false, "speed": 1, "face": "upper", "booth": null, "mechanismShot": null, "mechanismAction": null, "manualView": false, "cutPending": null, "cutError": null, "dual": false, "slowDevice": true, "duration": 1782, "voyageStage": "native-window-waiting", "voyageCameraFocus": {"role": "orig:aye", "face": "lower", "kind": "recipient-exterior"}, "voyageFixture": true, "voyageElapsed": 12, "voyageAboard": 0, "voyageLoading": false, "voyageError": null, "custodyPhase": null, "trackError": null, "guideHold": null, "guideManual": false, "preflightStage": null, "preflightCaption": null, "prepareElapsed": null, "transition": null}, "actual": {"requestedSharp": false, "actualWidth": 640, "actualHeight": 411, "temporarySharp": false}, "cam": {"p": [5.270000000000025, -5.90799994468689, 422.4], "up": [0, -1, 0]}, "physical": null}
+VOYAGE_FOCUS 192 {'role': 'orig:cheng', 'face': 'upper', 'kind': 'recipient-exterior'} fixture True
+CAPTURE voyage-upper {"ms": 14459.100000000093, "route": {"id": 93, "t": 192, "playing": false, "speed": 1, "face": "upper", "booth": null, "mechanismShot": null, "mechanismAction": null, "manualView": false, "cutPending": null, "cutError": null, "dual": false, "slowDevice": true, "duration": 1782, "voyageStage": "native-window-waiting", "voyageCameraFocus": {"role": "orig:cheng", "face": "upper", "kind": "recipient-exterior"}, "voyageFixture": true, "voyageElapsed": 192, "voyageAboard": 0, "voyageLoading": false, "voyageError": null, "custodyPhase": null, "trackError": null, "guideHold": null, "guideManual": false, "preflightStage": null, "preflightCaption": null, "prepareElapsed": null, "transition": null}, "actual": {"requestedSharp": false, "actualWidth": 640, "actualHeight": 411, "temporarySharp": false}, "cam": {"p": [368.4441305585469, 4.708000016212464, 206.636046122056], "up": [0, 1, 0]}, "physical": null}
+WALK {'active': True, 'pending': False, 'kind': 'island', 'station': 2, 'face': 'A', 'cameraKey': 'dock', 'frame': 'island', 'scope': '五白屋窄街、坡道、各门与中央阁楼连续实走', 'position': [2.25, 1.9199999570846558, 46.30624999999999], 'heading': 0.18014079359716068, 'blocked': None, 'triangles': 726388, 'scoring': False} {'active': True, 'pending': False, 'kind': 'island', 'station': 2, 'face': 'A', 'cameraKey': 'dock', 'frame': 'island', 'scope': '五白屋窄街、坡道、各门与中央阁楼连续实走', 'position': [2.5711507397351876, 2.5999999046325684, 48.06970034786756], 'heading': 0.18014079359716068, 'blocked': None, 'triangles': 726388, 'scoring': False} moved 1.9171058540654111
+CAPTURE walk {"ms": 5613.100000000093, "route": null, "actual": {"requestedSharp": false, "actualWidth": 640, "actualHeight": 411, "temporarySharp": false}, "cam": {"p": [397.9855725750464, 5.5099999046325685, 226.80816831636398], "up": [0, 1, 0]}, "physical": null}
+ERRORS []
+SOURCE_CHANGED_DURING_TEST False

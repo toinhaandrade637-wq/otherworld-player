@@ -1,0 +1,54 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+SOURCE_BODY {"hits":[],"foot":[-2.2,-2.45,5.359999999999957],"support":true,"navObstruction":"darkbox-counter:0"}
+BODY [
+  { id: 'orig:lin', supported: true },
+  { id: 'orig:chen', supported: true },
+  { id: 'mirror:chen', supported: true }
+]
+SELECT_TOUCH {"turnSamples":97,"offset":0.072,"touched":{"off":0.072,"w":{"ok":true,"parts":[{"gap":0.002300935086136897,"forwardGap":0.0027300611787280027,"reverseGap":0.002300935086136897,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":1,"reverseInsideN":0,"reverseNearN":1,"closestP":[0.008630308198410888,-0.00528198350937405,0.029725068664825195],"closedToolShells":1,"closedHandShells":3},{"gap":0.01114973320003336,"forwardGap":0.01114973320003336,"reverseGap":0.01114973320003336,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":0,"reverseInsideN":0,"reverseNearN":0,"closestP":[0.022514659730223603,-0.010715123968109336,0.03146078505474338],"closedToolShells":1,"closedHandShells":3}],"knobUUID":"031447cf-0d1e-4fe7-b4ea-68124269c054","hand":"R","actorUUID":"56499501-4ab5-410a-967c-5760500edd42"}},"clock":548.97}
+START { ok: true, code: 'native_push_started' } {
+  phase: 'pushing',
+  elapsed: 0,
+  station: 4,
+  visit: 1,
+  keyId: 'K4',
+  sourceFace: 'lower',
+  sourceHand: 'L',
+  sourceCircuit: 'mirror',
+  selected: 'up',
+  receiverId: 'orig:chen',
+  keyUUID: '94b86f4a-05a4-4614-9b07-2990b5c465df',
+  clock: 548.97,
+  observedAt: null,
+  slotWitness: null,
+  carrierSamples: 0,
+  blocked: null,
+  receipt: null,
+  formalPhysicallyConnected: false,
+  proof: {
+    keyUUID: '94b86f4a-05a4-4614-9b07-2990b5c465df',
+    sourceContact: { ok: true, palm: [Object], fingers: [Object] },
+    sourceMarker: 0.005999999999914962,
+    realSlotUUID: 'c9624768-1d14-41bd-bd81-474b2ff96661',
+    seatUUID: '329e3505-38d9-4d74-ad0b-53e62a636d07',
+    recipientId: 'orig:chen',
+    sourceObject: 'orig:lin',
+    events: [],
+    sourceGrip: {
+      ok: true,
+      surface: [Object],
+      markerError: 0.028635642126554454,
+      knobUUID: 'caae569e-e74f-4b7c-b155-e67bc1b335e6',
+      rigUUID: '56499501-4ab5-410a-967c-5760500edd42'
+    },
+    receiverGrip: {
+      ok: true,
+      surface: [Object],
+      markerError: 0.028635642126552518,
+      knobUUID: '764247c6-9d0f-4f22-b37c-e7fefdb5d222',
+      rigUUID: 'd54b365a-fc5f-4760-a243-cf8bbae411b6'
+    },
+    gripSamples: 1
+  }
+}
+RESULT {"stationId":4,"visit":1,"sourceFace":"lower","route":"up","who":"original","mode":"normal","final":{"phase":"accepted","elapsed":8.518000000000697,"station":4,"visit":1,"keyId":"K4","sourceFace":"lower","sourceHand":"L","sourceCircuit":"mirror","selected":"up","receiverId":"orig:chen","keyUUID":"94b86f4a-05a4-4614-9b07-2990b5c465df","clock":557.49,"observedAt":549.4,"slotWitness":{"pushedFully":true,"depth":0.06510000187158571,"ringAbove":0.04300000000000015,"side":1.1102230246251565e-14,"near":654,"out":0,"actualRightKeyContact":true,"marker":0.005999999999914962,"slotUUID":"c9624768-1d14-41bd-bd81-474b2ff96661","lidOpen":true},"carrierSamples":6543,"blocked":null,"receipt":{"ok":true,"code":"accepted","message":"本站签收成功，总数增加。","count":1},"formalPhysicallyConnected":false,"proof":{"keyUUID":"94b86f4a-05a4-4614-9b07-2990b5c465df","sourceContact":{"ok":true,"palm":{"gap":0.0013113641115141544,"forwardGap":0.0013113641115141544,"reverseGap":0.00139232654964524,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":2,"reverseInsideN":0,"reverseNearN":53,"closestP":[0.025852271927196913,0.015999999999991087,0.005811363917799059],"closedToolShells":1,"closedHandShells":3},"fingers":{"gap":0.00037924009182820344,"forwardGap":0.006724812061321393,"reverseGap":0.00037924009182820344,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":0,"reverseInsideN":0,"reverseNearN":34,"closestP":[-0.03300180719658644,-0.007927608642472675,-0.0003440211470771351],"closedToolShells":1,"closedHandShells":3}},"sourceMarker":0.005999999999914962,"realSlotUUID":"c9624768-1d14-41bd-bd81-474b2ff96661","seatUUID":"329e3505-38d9-4d74-ad0b-53e62a636d07","recipientId":"orig:chen","sourceObject":"orig:lin","events":["seated-real-key","same-native-key-accepted-by-actual-actor"],"sourceGrip":{"ok":true,"surface":{"ok":true,"palm":{"gap":0.00025191227271813293,"forwardGap":0.00025191227271813293,"reverseGap":0.004765090098694109,"maxPenetration":0.00025191227271813293,"reversePenetration":0,"insideN":1,"nearN":3,"reverseInsideN":0,"reverseNearN":0,"closestP":[-0.01773207385677117,0.11284846140257465,-0.00010512066496524974],"closedToolShells":1,"closedHandShells":3},"fingers":{"gap":0.0017920539064575434,"forwardGap":0.0017920539064575434,"reverseGap":0.0021468577416493737,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":1,"reverseInsideN":0,"reverseNearN":2,"closestP":[-0.003953088490026485,0.03848023664815311,-0.026678464215746808],"closedToolShells":1,"closedHandShells":3}},"markerError":0.02863564212655436,"knobUUID":"caae569e-e74f-4b7c-b155-e67bc1b335e6","rigUUID":"56499501-4ab5-410a-967c-5760500edd42"},"receiverGrip":{"ok":true,"surface":{"ok":true,"palm":{"gap":0.0004888758095900843,"forwardGap":0.0004888758095900843,"reverseGap":0.004507770245506453,"maxPenetration":0.0004888758095900843,"reversePenetration":0,"insideN":1,"nearN":3,"reverseInsideN":0,"reverseNearN":0,"closestP":[0.017495847395536463,0.11412984601408249,0.00010812411251623355],"closedToolShells":1,"closedHandShells":3},"fingers":{"gap":0.0019445249309668696,"forwardGap":0.0019445249309668696,"reverseGap":0.002114064322655206,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":1,"reverseInsideN":0,"reverseNearN":2,"closestP":[0.003323176732599041,0.037636814838105964,0.027440706050453186],"closedToolShells":1,"closedHandShells":3}},"markerError":0.028635642126552518,"knobUUID":"764247c6-9d0f-4f22-b37c-e7fefdb5d222","rigUUID":"d54b365a-fc5f-4760-a243-cf8bbae411b6"},"gripSamples":7893,"nativeHandPose":{"positionError":1.1102230246251565e-14,"angleError":0,"handScale":[0.9943181818181814,0.9943181818181817,0.9943181818181814]},"jaws":[{"side":-1,"padUUID":"05bc3f9e-e91b-4a7b-9613-b86e169dc89e","actualKeyUUID":"94b86f4a-05a4-4614-9b07-2990b5c465df","gap":0.00011999995246014805},{"side":1,"padUUID":"601a59e6-d5ec-4ea1-8c88-0121381ebc9c","actualKeyUUID":"94b86f4a-05a4-4614-9b07-2990b5c465df","gap":0.000030000193703472178}],"jawsContact":true,"ringOutward":1,"presentationTurn":3.141592653589793,"receiverContact":{"ok":true,"palm":{"gap":0.001254545937816865,"forwardGap":0.001254545937816865,"reverseGap":0.0013510098831282257,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":2,"reverseInsideN":0,"reverseNearN":59,"closestP":[-0.02659090826795863,0.01599999999997232,0.00575454574410177],"closedToolShells":1,"closedHandShells":3},"fingers":{"gap":0.002372023692358536,"forwardGap":0.010328685974334522,"reverseGap":0.002372023692358536,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":0,"reverseInsideN":0,"reverseNearN":5,"closestP":[0.0339447159736473,-0.008611254603723958,-0.000576707465485167],"closedToolShells":1,"closedHandShells":3}},"receiverMarker":0.005999999999999783}},"phases":[{"phase":"pushing","time":548.975,"elapsed":0.005},{"phase":"transit","time":549.4,"elapsed":0.4299999999999915},{"phase":"accepted-clearing","time":557.27,"elapsed":8.300000000000818,"receipt":"accepted"},{"phase":"accepted","time":557.49,"elapsed":8.518000000000697,"receipt":"accepted"}],"stats":{"frames":8111,"sweptSamples":8111,"maxStep":0.007244713246312706,"hits":[]},"keys":1,"held":{"ok":true,"phase":"held","keyUUID":"94b86f4a-05a4-4614-9b07-2990b5c465df","holderId":"orig:chen","rigUUID":"d54b365a-fc5f-4760-a243-cf8bbae411b6","hand":"R","actualHandContact":true,"attached":true,"stable":true,"markerError":0.005999999999999339,"surface":{"ok":true,"palm":{"gap":0.0012545459378164175,"forwardGap":0.0012545459378164175,"reverseGap":0.0013510098831277775,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":2,"reverseInsideN":0,"reverseNearN":59,"closestP":[-0.026590908267958693,0.01599999999997232,0.005754545744101322],"closedToolShells":1,"closedHandShells":3},"fingers":{"gap":0.0023720236923582584,"forwardGap":0.010328685974334497,"reverseGap":0.0023720236923582584,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":0,"reverseInsideN":0,"reverseNearN":5,"closestP":[0.033944715973647246,-0.008611254603723958,-0.0005767074654856111],"closedToolShells":1,"closedHandShells":3}}},"audit":{"triangleCount":112734,"queryCount":384,"cells":21651,"dynamic":8}}

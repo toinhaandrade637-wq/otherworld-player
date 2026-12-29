@@ -5,7 +5,7 @@
  * water gates and the private observation mechanism are not joined yet.
  */
 (function(G){'use strict';
-const IDS=['aye','zhou','cheng','ji','chen','lin'],SIX=['chen','aye','zhou','cheng','ji','lin'],PREP=10,DEPLOY=2.5,RETRACT=2.5,WING=2,CELL=.60;
+const IDS=['aye','zhou','cheng','ji','chen','lin'],SIX=['chen','aye','zhou','cheng','ji','lin'],PREP=10,DEPLOY=2.5,RETRACT=2.5,WING=2,CELL=.60,SHORE_PULL=12.65,SWAP_CAM_LEAD=3.4;
 const sign=f=>f==='lower'?-1:1,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleHardware}={}){
  const map=new Map(actors?.map(r=>[r.name,r])||[]),ship=shipObj?.group,pass=station?.m?.passenger,RM=G.EP07ActorRouteMotion,D=G.EP07OpeningRouteData;
@@ -16,7 +16,7 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  if(!shore.ok||!swap.ok)return {ok:false,reason:'水门实体未构建'};
  // The physically parked watergate remains present on the same hull.
  swap.park?.();
- let teaching=null,swapActivated=false,shoreActivated=false,shoreFinished=false,preflightSample=null,lastNow=null,swapEndRows=null;
+ let shoreCameraStart=null,teaching=null,swapActivated=false,shoreActivated=false,shoreFinished=false,preflightSample=null,lastNow=null,swapEndRows=null;
  const boardRoutes=new Map(),demoRoutes=new Map(),readyRoutes=new Map(),startRoomYaw=new Map();
  const roomFor=(id,face)=>shipObj.anchors[face==='upper'?'candidateUpper':'candidateLower'][IDS.indexOf(id.split(':')[1])];
  const rowsId=[...map.keys()];
@@ -103,6 +103,15 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);camera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),roll));
   return {eye,aim,fov,quaternion:camera.quaternion.clone(),up:V(0,1,0).applyQuaternion(camera.quaternion)};
  }
+ function cameraMix(a,b,v){const u=ease(v),eye=a.eye.clone().lerp(b.eye,u),quaternion=a.quaternion.clone().slerp(b.quaternion,u),distance=a.eye.distanceTo(a.aim)*(1-u)+b.eye.distanceTo(b.aim)*u;return{eye,aim:eye.clone().add(V(0,0,-distance).applyQuaternion(quaternion)),fov:a.fov+(b.fov-a.fov)*u,quaternion,up:V(0,1,0).applyQuaternion(quaternion),distance};}
+ // Same-world exterior track: after the character has reached dry shore,
+ // pull back through the ocean OUTSIDE the quay before climbing over it.
+ // Technical teaching cuts remain intentional, separately labelled.
+ function shoreDepartureCam(t){if(!shoreCameraStart)return null;const start=shoreCameraStart,finish=boardCam(cuts.boardStart),u=ease((t-SHORE_PULL)/(cuts.boardStart-SHORE_PULL)),a=ship.worldToLocal(start.eye.clone()),b=ship.worldToLocal(finish.eye.clone()),
+  curve=new T.CubicBezierCurve3(a,V(-20,-4.8,12),V(-2,10,14),b),eye=ship.localToWorld(curve.getPoint(u)),distance=start.eye.distanceTo(start.aim)*(1-u)+finish.eye.distanceTo(finish.aim)*u;
+  const quaternion=start.quaternion.clone().slerp(finish.quaternion,u),aim=eye.clone().add(V(0,0,-distance).applyQuaternion(quaternion));return{eye,aim,fov:start.fov+(finish.fov-start.fov)*u,quaternion,up:V(0,1,0).applyQuaternion(quaternion)};}
+ function approachSwapCam(t,rows){const start=cuts.demoBackEnd-SWAP_CAM_LEAD,span=WING+SWAP_CAM_LEAD,a=boardCam(start,rows),b=swapExteriorCam(),u=ease((t-start)/span),pa=ship.worldToLocal(a.eye.clone()),pb=ship.worldToLocal(b.eye.clone()),curve=new T.CubicBezierCurve3(pa,V(6.7,8.6,23),V(7.4,.38,15.2),pb),q=cameraMix(a,b,(t-start)/span);q.eye=ship.localToWorld(curve.getPoint(u));q.aim=q.eye.clone().add(V(0,0,-q.distance).applyQuaternion(q.quaternion));return q;}
+ function swapExteriorCam(){return poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(4.65,-.60,8.1)),55);}
  function boardCam(t,rows){
   // A clearly labelled director exterior overview from the real quay side.
   // Camera remains outside the hull instead of following an avatar through the roof.
@@ -154,14 +163,16 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   t=clamp(t,0,duration);
   if(rowsId.some(id=>map.get(id)?.uuid!==uuid[id]))throw Error('opening roster changed');
   if(!shoreActivated){shore.start();shoreActivated=true;}
-  let q,stage=stageAt(t),rows,cameraPose;
+  let q,stage=stageAt(t),rows,cameraPose,cameraMode='world',cameraTransit=false;
+  if(t>=SHORE_PULL&&!shoreCameraStart){shoreCameraStart=shore.sample(SHORE_PULL);}
   if(t<cuts.shoreEnd){q=shore.sample(t);state.count=q.count;state.copied=q.copied;
-   return lastPose={...q,space:'shore',preflightStage:stage,time:t,phase:q.phase,clock:0,physicalCertified:false,duration};}
+   const cam=t>=SHORE_PULL?shoreDepartureCam(t):q;
+   return lastPose={...q,...cam,rows:q.rows,space:'shore',preflightStage:stage,time:t,phase:q.phase,cameraMode:'follow',cameraTransit:t>=SHORE_PULL||q.phase==='cross',clock:0,physicalCertified:false,duration};}
   if(!shoreFinished){
    const end=shore.sample(shore.duration);shore.finish();shoreFinished=true;state.count=end.count;state.copied=end.copied;
    for(const r of end.rows){const expected=ship.localToWorld(V(...D[r.id].points[0]));actualSeam[r.id]=r.foot.distanceTo(expected);}
   }
-  if(t<cuts.demoStart){rows=boardRows(Math.max(0,Math.min(boardDuration,t-cuts.boardStart)));cameraPose=boardCam(t,rows);}
+  if(t<cuts.demoStart){rows=boardRows(Math.max(0,Math.min(boardDuration,t-cuts.boardStart)));cameraPose=t<cuts.boardStart?shoreDepartureCam(t):boardCam(t,rows);if(t<cuts.boardStart){cameraMode='follow';cameraTransit=true;}}
   else if(t<=cuts.sampleEnd+1e-7){
    rows=demoRows(Math.min(demoTravel,t-cuts.demoStart));
    if(stage==='three-second-instruction'){
@@ -169,11 +180,11 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
      const p=teaching.sample(clamp(t-cuts.sampleStart,0,3));preflightSample=p?.status||p;
      if(p?.eye&&p?.aim&&p?.quaternion&&p?.up)cameraPose=p;
     }
-    if(!cameraPose)cameraPose=poseCam(ship.localToWorld(V(4.0,3.5,11.4)),ship.localToWorld(V(-1.65,0,6.57)),50);
+    if(!cameraPose)cameraPose=poseCam(ship.localToWorld(V(4.0,3.5,11.4)),ship.localToWorld(V(-1.65,0,6.57)),50);cameraMode='section';
    }else cameraPose=boardCam(t,rows);
   }else if(t<cuts.swapStart){
    rows=t<cuts.demoBackEnd?demoRows(Math.max(0,t-cuts.demoReturnStart),true):rowsId.map(roomRow);
-   cameraPose=boardCam(t,rows);
+   cameraPose=t>=cuts.demoBackEnd-SWAP_CAM_LEAD?approachSwapCam(t,rows):boardCam(t,rows);
    if(teaching){const end=teaching.sample(3);preflightSample=end?.status||preflightSample;teaching.dispose?.();teaching=null;}
   }else{
    if(teaching){const end=teaching.sample(3);preflightSample=end?.status||preflightSample;teaching.dispose?.();teaching=null;}
@@ -181,16 +192,16 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
    if(t<cuts.swapEnd){
     if(!swap.state().active)swap.start();
     q=swap.sample(t-cuts.swapStart,{focus:false});
-    return lastPose={...q,preflightStage:stage,time:t,space:'ship',clock:0,physicalCertified:false,duration};
+    return lastPose={...q,preflightStage:stage,time:t,space:'ship',cameraMode:q.phase==='cross'?'section':'world',clock:0,physicalCertified:false,duration};
    }
    if(swap.state().active){q=swap.sample(swap.duration);swap.finish();swapEndRows=q.rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));}
    if(!swapEndRows)throw Error('second watergate final roster absent');
    rows=readyRows(Math.max(0,Math.min(readyTravel,t-cuts.readyStart)));
-   cameraPose=poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(1.8,-.60,7.7)),55);
+   const dest=poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(1.8,-.60,7.7)),55);cameraPose=t<cuts.readyStart?cameraMix(swapExteriorCam(),dest,(t-cuts.swapEnd)/WING):dest;
    if(t>=cuts.readyEnd)rows=rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));
   }
   state.time=t;state.side=t>=cuts.swapEnd?'upper':'lower';
-  return lastPose={...cameraPose,rows,count:12,first:false,copied:true,space:'ship',cameraMode:'section',phase:t>=duration?'complete':'approach',preflightStage:stage,time:t,clock:0,physicalCertified:false,prepareElapsed:Math.max(0,Math.min(PREP,t-cuts.prepareStart)),longCue:t>=cuts.prepareEnd,sampleStatus:preflightSample,duration};
+  return lastPose={...cameraPose,rows,count:12,first:false,copied:true,space:'ship',cameraMode,cameraTransit,phase:t>=duration?'complete':'approach',preflightStage:stage,time:t,clock:0,physicalCertified:false,prepareElapsed:Math.max(0,Math.min(PREP,t-cuts.prepareStart)),longCue:t>=cuts.prepareEnd,sampleStatus:preflightSample,duration};
  }
  function applyActors(q,visible=true){
   if(!q)return;

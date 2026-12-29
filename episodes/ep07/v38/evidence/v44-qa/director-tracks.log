@@ -1,0 +1,85 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+ok 0 程希 · 第一次过水门
+ok 1 蓝船 · 程希换面特写
+ok 2 蓝船 · 十二人连续换面
+ok 3 阿野 · 过桥与撤回
+ok 4 陈默 · 暗箱操作
+ok 5 程希 · 过桥与撤回
+ok 6 周之之 · 暗箱操作
+ok 7 周之之 · 过桥与撤回
+ok 8 阿野 · 暗箱操作
+ok 9 陈默 · 过桥与撤回
+ok 10 林序 · 暗箱操作
+ok 11 纪衡 · 过桥与撤回
+ok 12 程希 · 暗箱操作
+ok 13 纪衡 · 沾漆与翻掌
+ok 14 程希 · 放下挡片
+ok 15 林序 · 过桥与撤回
+ok 16 纪衡 · 暗箱操作
+ok 17 阿野 · 过桥与撤回
+ok 18 陈默 · 暗箱操作
+ok 19 陈默 · 过桥与撤回
+ok 20 林序 · 暗箱操作
+ok 21 六人 · 依次登白船
+ok 22 靠岸双面
+ok 23 领钥台
+ok 24 候验室
+ok 25 原舱暗箱
+ok 26 镜舱暗箱
+ok 27 传送机构
+ok 28 上下落桥
+ok 29 两桥靠岸
+ok 30 被挡的下沿
+ok 31 退回承台
+ok 32 收桥
+ok 33 保留录音
+ok 34 落帘离岸
+ok 35 白屋与海岸
+ok 36 暗箱真实观察缝 · 导演
+ok 37 上桥湿轨
+ok 38 跨缝查看
+ok 39 第一格亮
+ok 40 卸冰作业
+ok 41 暗箱真实观察缝 · 导演
+ok 42 沟底接缝
+ok 43 下窗签收
+ok 44 调度牌
+ok 45 齿轮全景
+ok 46 暗箱真实观察缝 · 导演
+ok 47 下接剖视
+ok 48 误交退钥
+ok 49 候验舱
+ok 50 锁退盖闭
+ok 51 背面石梯
+ok 52 暗箱真实观察缝 · 导演
+ok 53 扶手近景
+ok 54 撤出下桥
+ok 55 四角压图
+ok 56 旗落
+ok 57 暗箱真实观察缝 · 导演
+ok 58 旗起见梁
+ok 59 第四格亮
+ok 60 重听第一响
+ok 61 下桥支架
+ok 62 暗箱真实观察缝 · 导演
+ok 63 第五格亮
+ok 64 封窗复听
+ok 65 三岛封窗
+ok 66 调度先翻
+ok 67 先翻后伸
+ok 68 两桥伸出
+ok 69 齿轮全景
+ok 70 暗箱真实观察缝 · 导演
+ok 71 上接剖视
+ok 72 传送剖面
+ok 73 六格未赢
+ok 74 白船靠拢
+ok 75 跳板落稳
+ok 76 阿野接应
+ok 77 六人登齐
+ok 78 离港与尾声
+ok 79 开局连续物理调度 · 十二人
+ok 80 蓝船 · 3秒机关剖视教学
+ok 81 二岛 · 周之之的原钥交给程希
+ok 82 程希 · 真实目镜扫视与拨挡
+PASS 83 187

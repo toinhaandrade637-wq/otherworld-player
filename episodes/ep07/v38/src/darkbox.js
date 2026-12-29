@@ -26,9 +26,12 @@ palette.plastic.metalness=0;palette.plastic.roughness=.62;palette.plastic.color.
 palette.wall.metalness=.02;palette.wall.roughness=.92;palette.wall.color.setHex(0x454d4b);palette.wall.bumpScale=.008;if(palette.wall.normalScale)palette.wall.normalScale.set(.12,.12);palette.wall.map=null;palette.wall.roughnessMap=null;
 palette.steel.color.setHex(0x777e79);palette.steel.metalness=.52;palette.steel.roughness=.54;if(palette.steel.normalScale)palette.steel.normalScale.set(.32,.32);
 palette.dark.color.setHex(0x353c3a);palette.dark.metalness=.14;palette.dark.roughness=.79;if(palette.dark.normalScale)palette.dark.normalScale.set(.24,.24);
-palette.edge.color.setHex(0x98a29e);palette.edge.metalness=.74;palette.edge.roughness=.38;if(palette.edge.normalScale)palette.edge.normalScale.set(.22,.22);
+// A real oil-sealed timber handle has a warmer darker dielectrical
+ // response than the housing; retain the existing wood texture, not plastic.
+ palette.wood.color.setHex(0x775538);palette.wood.metalness=0;palette.wood.roughness=.78;
+ palette.edge.color.setHex(0x89958f);palette.edge.metalness=.74;palette.edge.roughness=.38;if(palette.edge.normalScale)palette.edge.normalScale.set(.22,.22);
 const instrumentNickel=standard(0x9da5a1,.31,.74);instrumentNickel.userData.ep07FastMarineMetal='edge';
-const engravedAlloy=standard(0x939c95,.40,.70);engravedAlloy.userData.ep07FastMarineMetal='edge';
+const engravedAlloy=standard(0x7b867f,.56,.58);engravedAlloy.userData.ep07FastMarineMetal='edge';
 
 palette.glass=new T.MeshPhysicalMaterial({color:0xd9e2df,roughness:.10,metalness:0,ior:1.5,clearcoat:.22,transparent:true,opacity:.14,depthWrite:false,side:T.DoubleSide});
 palette.glass.name='Darkbox observation glazing';palette.glass.userData.ep07Glass=true;
@@ -67,6 +70,9 @@ const anchors={},parts={};
 const desk=g(group,"continuous_steel_counter",0,.82,0);
 const ds=new T.Shape();ds.moveTo(-1.17,-.36);ds.lineTo(1.17,-.36);ds.lineTo(1.17,.36);ds.lineTo(-1.17,.36);ds.closePath();const dh=new T.Path();dh.moveTo(.181,-.105);dh.lineTo(.181,-.075);dh.lineTo(.299,-.075);dh.lineTo(.299,-.105);dh.closePath();ds.holes.push(dh);const topFinish=window.EP07LocalMetalFinish?.(T,{width:2.34,depth:.72,seed:9241,pads:[{x:-.73,y:.16,rx:.31,ry:.11,amount:.26},{x:-.73,y:-.145,rx:.15,ry:.10,amount:.33},{x:0,y:-.105,rx:.10,ry:.14,amount:.30},{x:.24,y:-.09,rx:.105,ry:.12,amount:.28},{x:.818,y:-.016,rx:.35,ry:.20,amount:.21}]})||palette.steel;
 topFinish.userData.ep07FastMarineMetal='counter';
+ // Local counter uses the true independent metal maps; restrain its direct
+ // specular response so the recess, key and skin contact retain separation.
+ topFinish.color.setHex(0xc4c8bf);topFinish.metalness=.67;topFinish.envMapIntensity=.64;if(topFinish.normalScale)topFinish.normalScale.set(.27,.27);
 const dtop=mesh(desk,new T.ExtrudeGeometry(ds,{depth:.067,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:1}),[topFinish,palette.dark],0,-.071,0);dtop.rotation.x=-Math.PI/2;
 b(desk,0,-.018,.362,2.34,.02,.01,palette.edge);
 for(const z of [-.315,.315])b(desk,0,-.093,z,2.30,.065,.026,palette.dark);
@@ -120,7 +126,11 @@ const slot=g(desk,"central_key_slot",.24,0,.09);
 for(const sx of [-1,1]){bevel(slot,sx*.082,.032,0,.051,.060,.235,palette.dark,.004);bevel(slot,0,.032,sx*.072,.111,.060,.091,palette.dark,.004)}
 const pshape=new T.Shape();pshape.moveTo(-.097,-.105);pshape.lineTo(.097,-.105);pshape.lineTo(.097,.105);pshape.lineTo(-.097,.105);pshape.closePath();
 const hole=new T.Path();hole.moveTo(-.056,-.012);hole.lineTo(-.056,.012);hole.lineTo(.056,.012);hole.lineTo(.056,-.012);hole.closePath();pshape.holes.push(hole);
-const slotFace=mesh(slot,new T.ExtrudeGeometry(pshape,{depth:.006,steps:1,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,curveSegments:1}),engravedAlloy,0,.064,0);slotFace.rotation.x=-Math.PI/2;
+// Actual slot plate receives its own satin finish, independent from the
+ // adjacent selector and counter. Aperture/keys/interlock geometry unchanged.
+ const slotPlateFinish=window.EP07LocalMetalFinish?.(T,{width:.194,depth:.210,seed:6643,pads:[{x:0,y:0,rx:.066,ry:.025,amount:.48}]})||standard(0x4c5853,.73,.35,{envMapIntensity:.55});
+ slotPlateFinish.name='dark satin machined keyway face';slotPlateFinish.color.setHex(slotPlateFinish.map?0x89958b:0x4c5853);slotPlateFinish.metalness=.42;slotPlateFinish.envMapIntensity=.53;if(slotPlateFinish.normalScale)slotPlateFinish.normalScale.set(.29,.29);slotPlateFinish.userData.ep07FastMarineMetal='slot';
+ const slotFace=mesh(slot,new T.ExtrudeGeometry(pshape,{depth:.006,steps:1,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,curveSegments:1}),slotPlateFinish,0,.064,0);slotFace.name='actual machined recessed key-slot face';slotFace.rotation.x=-Math.PI/2;
 // physical aperture through the plate and into desktop, black slot walls rather than a fake surface
 screws(slot,-.080,.080,-.083,.083,.074,.0075);
 anchors.keySlot=anchor(slot,"key_slot",0,.08,0);anchors.keyUnder=anchor(slot,"key_under_plate",0,-.16,0);
@@ -136,7 +146,7 @@ const lamp61=ball(slot,-.076,.083,.063,.014,lampMat);lamp61.name='v61 pawl warni
 parts.interlock61={lid:lid61,bolt:bolt61,lamp:lamp61};
 const rec=g(desk,"dual_reel_recorder",.818,0,.016);
 const castCase=window.EP07PBR?.make?EP07PBR.make('paint',0x353d3e):standard(0x353d3e,.84,.03);castCase.roughness=.82;castCase.metalness=.04;if(castCase.normalScale)castCase.normalScale.set(.2,.2);
-const faceAlloy=window.EP07PBR?.make?EP07PBR.make('steel',0x6f7772):standard(0x6f7772,.66,.58);
+const faceAlloy=window.EP07PBR?.make?EP07PBR.make('steel',0x626c67):standard(0x626c67,.72,.46);faceAlloy.roughness=.72;faceAlloy.metalness=.46;faceAlloy.userData.ep07FastMarineMetal='counter';
 const headAlloy=standard(0x8b928d,.42,.71),contactAlloy=standard(0x7b7468,.53,.62);
 bevel(rec,0,.112,0,.666,.224,.40,castCase,.014);
 bevel(rec,0,.217,0,.647,.018,.386,faceAlloy,.008);

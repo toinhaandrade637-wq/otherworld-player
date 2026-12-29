@@ -1,0 +1,9 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+SOURCE_BODY {"hits":[],"foot":[-2.2799999999999994,1.25,5.2999999999999545],"support":true,"navObstruction":"darkbox-counter:0"}
+BODY [
+  { id: 'orig:chen', supported: true },
+  { id: 'orig:aye', supported: true },
+  { id: 'mirror:aye', supported: true }
+]
+SELECT_TOUCH {"turnSamples":97,"offset":0.073,"touched":{"off":0.073,"w":{"ok":true,"parts":[{"gap":0.00037389263737741454,"forwardGap":0.001172815429626137,"reverseGap":0.00037389263737741454,"maxPenetration":0.001979576532824811,"reversePenetration":0.0014437823377008586,"insideN":2,"nearN":4,"reverseInsideN":3,"reverseNearN":9,"closestP":[-0.004287802269293456,0.011710442471770409,0.026874052598855253],"closedToolShells":1,"closedHandShells":3},{"gap":0.0011926709740080208,"forwardGap":0.0011926709740080208,"reverseGap":0.001603643413573054,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":2,"reverseInsideN":0,"reverseNearN":2,"closestP":[0.01033321124226107,0.0067652954006151775,0.02724423496482992],"closedToolShells":1,"closedHandShells":3}],"knobUUID":"e7d4e63e-8e13-4713-ab63-f3fb2da5617e","hand":"L","actorUUID":"c0bb9d23-0869-474d-83f2-974f1993fc8e"}},"clock":8.97}
+OCCUPIED_REAL_HAND_DENIAL {"denied":{"ok":false,"code":"actual_source_receiver_or_detent_missing"},"keyUUID":"db9d5400-d985-4e8f-b50a-72f4d927d297","existingUUID":"977b6fb5-6e9b-4b03-a3c7-59274e53cb83","holder":"orig:aye","actualOldHand":true,"count":0}

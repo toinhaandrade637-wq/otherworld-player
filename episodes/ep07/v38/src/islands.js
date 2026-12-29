@@ -8,7 +8,7 @@ function tex(kind){if(!globalThis.document)return null;const c=document.createEl
 function noise2(x,z){let i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const hash=(a,b)=>{let n=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v);}
 function M(n,col,type,rough=.9,metal=0){if(cache[n])return cache[n];let map=type?(cache['tex:'+type]||(cache['tex:'+type]=tex(type))):null;let p={color:col,roughness:rough,metalness:metal};if(map)p.map=map;return cache[n]=new T.MeshStandardMaterial(p);}
 const m={stone:M('stone',0x778785,'stone'),rock:M('rock',0x4b5351),basalt:M('basalt',0x384544),lighter:M('lighter',0x747d73),wet:M('wet',0x687b7c,'stone',.55,.04),concrete:M('concrete',0x8e9691,'stone'),wood:M('wood',0x9a8d76,'wood'),darkwood:M('darkwood',0x6b6a59,'wood'),lightwood:M('lightwood',0xb3a286,'wood'),plaster:M('plaster',0xc6cec2,'stone'),roof:M('roof',0x536366,'roof'),rustRoof:M('rustRoof',0x875f50,'roof'),iron:M('iron',0x819a9b,'metal',.67,.20),steel:M('steel',0xa7b4b6,'metal',.62,.25),rust:M('rust',0x825e4b,'metal',.87,.12),black:M('black',0x1d2c2b),glass:M('glass',0x6d8284,null,.22,.15),frame:M('frame',0x87948b,'wood'),lit:M('lit',0xbca473,null,.57),red:M('red',0xa24f42,'metal',.66,.24),rope:M('rope',0xaba184,'wood'),warm:M('warm',0xe2d2a4),rubber:M('rubber',0x263131)};
-let suppressInstances=false,factoryFlow=null,cargoDemo=null;
+let suppressInstances=false,factoryFlow=null,cargoDemo=null,netWashDemo=null,netWashParams=null;
 // V11 marine surface pass, restricted to the existing station 4/6 civil
 // and steel assets. Per island one small generated *world-metre* wet/salt/
 // rust mask, derived from ACTUAL installed column points and shore edges.
@@ -1542,14 +1542,18 @@ varying float vScanDepthFade;`).replace('#include <alphatest_fragment>',`diffuse
 // platforms. Separate from terrain face-normal experiments and water shader.
 // The squared boards are closely laid (freight deck), with actual 1-mm
 // real 3.4mm V-groove chamfered joints with 5–6mm arrises, continuous full-width support below, with sub-millimetre compressed edge contact accounting for instance precision, not a painted flat slab.
-function v17TimberBoardGeo(){
- if(cache.__v17WharfBoard)return cache.__v17WharfBoard;
- const p=[],idx=[],uv=[],vc=[],rings=[[-.5,.5,.5],[.462,.50002,.50008],[.5,.498,.472]];
+function v17TimberBoardGeo(shortEnd=false){
+ const key=shortEnd?'__v17WharfBoardShortEnd':'__v17WharfBoard';if(cache[key])return cache[key];
+ // A 90 mm actual wharf board has the same 3.42 mm deep eased top.
+ // Short closing members need a wider eased END (>=5.6 mm at 1.25m),
+ // otherwise scaling the same mesh creates an accidental 52° wood edge.
+ // This is geometry, not a walk-support exception or hidden membrane.
+ const p=[],idx=[],uv=[],vc=[],rings=[[-.5,.5,.5],[.462,.50002,.50008],[.5,shortEnd?.4955:.498,.472]];
  for(const [Y,X,Z] of rings)for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){p.push(u*X,Y,v*Z);uv.push(u*.5+.5,v*.5+.5);const t=Y>.48?1:Y>.40?.59:.68;vc.push(t,t,t*.97);}
  idx.push(0,1,2,0,2,3,8,10,9,8,11,10);
  for(let k=0;k<2;k++)for(let j=0;j<4;j++){let n=(j+1)%4,a=k*4+j,b=k*4+n,c=(k+1)*4+n,d=(k+1)*4+j;idx.push(a,d,c,a,c,b);}
  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('color',new T.Float32BufferAttribute(vc,3));geo.setIndex(idx);geo=geo.toNonIndexed();geo.computeVertexNormals();geo.computeBoundingBox();
- return cache.__v17WharfBoard=geo;
+ return cache[key]=geo;
 }
 const v17WharfMaterials=new Map();
 function v17WharfTimber(name,board,frame={}){
@@ -1724,7 +1728,7 @@ function deckAt(x,z,wx,wz,y=0,wood=false,finish=null){let top=finish||(wood?m.wo
     // One actual member, one real aged-board tone. Per-instance color
     // remains visible in every renderer quality even before photo decode.
     const tint=new T.Color().setRGB(.68+.67*age,.69+.61*age+.06*weather,.64+.58*age+.09*weather);
-    inst(boardGeo,boardMat,(X+end)/2,y-.045,z-wz/2+(j+.5)*bw,end-X,.09,bw,new T.Quaternion(),tint);
+    inst(end-X<2.19?v17TimberBoardGeo(true):boardGeo,boardMat,(X+end)/2,y-.045,z-wz/2+(j+.5)*bw,end-X,.09,bw,new T.Quaternion(),tint);
     X=end;idx++;lastJ=next;
    }
   }
@@ -2881,7 +2885,15 @@ function gearBundle(x,y,z,w,d,angle=0,phase=0){
 }
 // Stable hand sorting/drain table, sized for one fisher; open slatted
 // worktop drains into the existing waterfront decking, not a fake solid bin.
-function netDrainBench(x,z,Y){
+// Real open-bore terminal only: no closed solid cap in the visible
+// water trajectory. The small annular metal lip joins the pipe wall.
+function washOpenPipe(A,B,r,mat,name){
+ const a=new T.Vector3(...A),b=new T.Vector3(...B),axis=b.clone().sub(a),len=axis.length(),q=new T.Quaternion().setFromUnitVectors(up,axis.clone().normalize()),c=a.clone().add(b).multiplyScalar(.5);
+ const outer=mesh(new T.CylinderGeometry(r,r,len,20,1,true),mat,name+' open wall');outer.position.copy(c);outer.quaternion.copy(q);
+ const inner=mesh(new T.CylinderGeometry(r-.004,r-.004,len,20,1,true),mat,name+' inner wall');inner.position.copy(c);inner.quaternion.copy(q);inner.material=mat.clone();inner.material.side=T.BackSide;
+ const cap=mesh(new T.RingGeometry(r-.004,r,20),mat,name+' actual annular outlet');cap.position.copy(b);cap.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),axis.clone().normalize());
+}
+function netDrainBench(x,z,Y,liveSide=0){
  const wood=fishingTimber('beam',1),metal=s===3?s3MarineSteel():M('v16Galv',0x637475,null,.68,.48),roll=s===3?s3MarineSteel('roller'):metal,W=2.5,D=.96,top=Y+.82;
  for(let a of [-1,1])for(let b of [-1,1]){
   const X=x+a*1.12,Z=z+b*.37;
@@ -2894,7 +2906,11 @@ function netDrainBench(x,z,Y){
  }
  for(let a of [-1,1])box(x,Y+.66,z+a*.37,W-.15,.13,.11,wood);
  for(let a of [-1,1])box(x+a*1.12,Y+.66,z,.12,.13,.85,wood);
- for(let i=0;i<15;i++)box(x-W/2+.083+i*W/15,top-.041,z,.13,.082,D,wood);
+ // Same measured timber/slats. Only wet working line underneath the
+ // incoming net receives moisture-darkened finish (not an overlay decal).
+ const wetSlat=liveSide?wood.clone():null;
+ if(wetSlat){wetSlat.name='S3 actual wash-side timber slats';wetSlat.onBeforeCompile=wood.onBeforeCompile;wetSlat.customProgramCacheKey=wood.customProgramCacheKey.bind(wood);wetSlat.userData={...wood.userData};}
+ for(let i=0;i<15;i++){const X=x-W/2+.083+i*W/15;box(X,top-.041,z,.13,.082,D,wetSlat&&Math.abs(X-(x-liveSide*.54))<.49?wetSlat:wood);}
  // Raised side lips keep weighted gear on the slats, leaving open front.
  for(let a of [-1,1])box(x+a*(W/2-.045),top+.065,z,.09,.13,D,wood);
  box(x,top+.065,z+D/2-.045,W,.13,.09,wood);
@@ -2909,8 +2925,8 @@ function netDrainBench(x,z,Y){
   for(let side of [-1,1])cyl(X,top+.050,rollerZ+side*.060,.011,.012,roll);
  }
  pipe([x-1.12,top+.085,rollerZ],[x+1.12,top+.085,rollerZ],.060,roll);
- gearBundle(x-.54,top,z+.06,.87,.60,0,0);gearBundle(x+.52,top,z+.12,.76,.59,0,2);
- return {top,dimensions:[W,D],position:[x,Y,z]};
+ if(liveSide)gearBundle(x+liveSide*.52,top,z+.12,.76,.59,0,2);else{gearBundle(x-.54,top,z+.06,.87,.60,0,0);gearBundle(x+.52,top,z+.12,.76,.59,0,2);}
+ return {top,dimensions:[W,D],position:[x,Y,z],wetSlat};
 }
 function netRepairTools(x,z,Y){
  const metal=M('v16Galv',0x637475,null,.68,.48),wood=fishingTimber('beam',1),line=M('v16NetTwine',0x647066,null,.91,0);
@@ -3477,7 +3493,7 @@ else if(s===3){
  // Actual marine work chain from the existing pair of skiffs. Small batches
  // are lifted by hand via the original marine stair: no additional crane,
  // false transfer mechanism, extra boats or plot-scoring objects.
- const recvX=sx*35.8,recvZ=37.43,recv=netDrainBench(recvX,recvZ,.10);
+ const liveWash=!!(window.EP07NetWashV44&&ctx.castFactory),recvX=sx*35.8,recvZ=37.43,recv=netDrainBench(recvX,recvZ,.10,liveWash?sx:0);
  const workSide=B?4:0,wetArea=staging[workSide],dryArea=staging[workSide+1],mendArea=staging[workSide+2],foldArea=staging[workSide+3];
  // Functional tools only on the actual repair worktops.
  for(let i of [2,6]){const X=staging[i][0],Z=staging[i][1];netRepairTools(X+.4,Z+1.13,.16+.985);}
@@ -3528,7 +3544,7 @@ else if(s===3){
  // Tub actual open mouth: bottom and four separate sides, hand-removable
  // screen catches rope debris; no runoff into the gameplay ice drain.
  box(catchX,catchY+.019,catchZ,.54,.038,.47,drainSteel);
- box(catchX,catchY+.24,catchZ,.495,.004,.415,washWater);
+ if(!liveWash)box(catchX,catchY+.24,catchZ,.495,.004,.415,washWater);
  for(let a of [-1,1]){
   box(catchX+a*.259,catchY+.215,catchZ,.022,.39,.47,drainSteel);
   box(catchX,catchY+.215,catchZ+a*.224,.54,.39,.022,drainSteel);
@@ -3539,7 +3555,8 @@ else if(s===3){
  for(let k=-4;k<=4;k++)box(catchX+k*.052,catchY+.390,catchZ,.009,.015,.416,screen);
  for(let k=-3;k<=3;k++)box(catchX,catchY+.401,catchZ+k*.052,.49,.013,.009,screen);
  pipe([recvX+sx*1.06,panY-.042,recvZ],[recvX+sx*1.37,catchY+.47,catchZ],.040,galv);
- pipe([recvX+sx*1.37,catchY+.47,catchZ],[catchX,catchY+.415,catchZ],.040,galv);
+ if(liveWash){const ox=catchX+sx*.026,oz=catchZ+.026;pipe([recvX+sx*1.37,catchY+.47,catchZ],[ox,catchY+.475,oz],.040,galv);washOpenPipe([ox,catchY+.475,oz],[ox,catchY+.415,oz],.028,galv,'screened tub discharge nozzle');}
+ else pipe([recvX+sx*1.37,catchY+.47,catchZ],[catchX,catchY+.415,catchZ],.040,galv);
  // 70-litre real elevated gravity wash tank beside the table, with a
  // clean supply spout over the slats and a hand-operated brass valve.
  const tx=recvX-sx*1.58,tz=recvZ+.24,top=.10+1.30;
@@ -3548,11 +3565,23 @@ else if(s===3){
  box(tx,top+.214,tz,.43,.428,.39,tankPaint);box(tx,top+.444,tz,.45,.032,.41,galv);
  cyl(tx,top+.478,tz,.071,.035,galv,20);
  for(let side of [-1,1])box(tx,top+.11,tz+side*.20,.40,.042,.025,galv);
- pipe([tx+sx*.20,top+.065,tz],[recvX-sx*1.02,top+.065,tz],.025,galv);
- pipe([recvX-sx*1.02,top+.065,tz],[recvX-sx*1.02,.10+1.04,tz],.025,galv);
- pipe([recvX-sx*1.02,.10+1.04,tz],[recvX-sx*.72,.10+1.04,tz],.025,galv);
- pipe([recvX-sx*.72,.10+1.04,tz],[recvX-sx*.72,.10+.96,tz],.025,galv);
- cyl(recvX-sx*1.02,.10+1.09,tz,.065,.038,M('S3V27ValveBrass',0x98825b,null,.55,.58),18);
+ if(liveWash){
+  // Surface-mounted gravity supply at the same real tank. Move the valve
+  // to the reachable front edge; continuous actual pipe terminates in the
+  // real ball body and outlet, rather than a decorative unreachable dial.
+  const vx=recvX-sx*1.12,vz=recvZ-.38,vy=1.31,bodyY=vy-.075,nx=recvX-sx*(.54+3*.87/16),nz=recvZ+.06-3*.60/10,ny=1.19;
+  const feed=[[tx+sx*.20,top+.065,tz],[recvX-sx*1.25,top+.065,tz],[recvX-sx*1.25,top+.065,vz],[recvX-sx*1.25,bodyY,vz],[vx-sx*.075,bodyY,vz]];
+  const drain=[[vx+sx*.075,bodyY,vz],[nx,bodyY,vz],[nx,bodyY,nz],[nx,ny,nz]];
+  for(const line of [feed,drain])for(let i=1;i<line.length;i++){if(line===drain&&i===line.length-1)washOpenPipe(line[i-1],line[i],.025,galv,'gravity supply spout');else pipe(line[i-1],line[i],.025,galv);}
+  const brass=M('S3V27ValveBrass',0x98825b,null,.55,.58);
+  netWashParams={sx,x:recvX,z:recvZ,base:.10,panY,tub:[catchX,catchY,catchZ],waterMat:washWater,wetSlat:recv.wetSlat,wood:shedFrame,metal:galv,brass,screen,spout:[nx,ny,nz],handlePoint:[vx,vy,vz],netPoint:[recvX-sx*.54,recv.top,recvZ+.06]};
+ }else{
+  pipe([tx+sx*.20,top+.065,tz],[recvX-sx*1.02,top+.065,tz],.025,galv);
+  pipe([recvX-sx*1.02,top+.065,tz],[recvX-sx*1.02,.10+1.04,tz],.025,galv);
+  pipe([recvX-sx*1.02,.10+1.04,tz],[recvX-sx*.72,.10+1.04,tz],.025,galv);
+  pipe([recvX-sx*.72,.10+1.04,tz],[recvX-sx*.72,.10+.96,tz],.025,galv);
+  cyl(recvX-sx*1.02,.10+1.09,tz,.065,.038,M('S3V27ValveBrass',0x98825b,null,.55,.58),18);
+ }
  // Small side sorting stock on a raised, reachable real bench.
  // Open slatted fish trays, not solid cubes or a duplicate clue.
  const stockX=recvX-sx*2.62,stockZ=37.42;
@@ -3576,7 +3605,7 @@ else if(s===3){
  }
  anchors.fishingWashV27={neutralWorkOnly:true,receiving:washShelter,repairShelters,cleanTank:[tx,top,tz],pan:[recvX,panY,recvZ],screenedTub:[catchX,catchY,catchZ],fishTrayRack:[stockX,.10+.63,stockZ],staffWash:[recvX,.10,recvZ-1.04],staffStock:[stockX,.10,stockZ-.82]};
  const workFront=[recvX,.10,35.4],wetApproach=[wetArea[0],.16,wetArea[1]-2.15],dryApproach=[dryArea[0],.16,dryArea[1]-2.15];
- anchors.netFishingWorkflow={neutralWorkOnly:true,manualBatchCarry:true,existingBoatLandings:boatAccess.map(q=>q.drySole),receiver:recv,receiverApproach:workFront,wetRack:wetApproach,dryRack:dryApproach,repair:[mendArea[0],.16,mendArea[1]+2.05],foldRack:[foldArea[0],.16,foldArea[1]+2.05]};
+ anchors.netFishingWorkflow={neutralWorkOnly:true,manualBatchCarry:true,existingBoatLandings:boatAccess.map(q=>q.drySole),receiver:{top:recv.top,dimensions:recv.dimensions,position:recv.position},receiverApproach:workFront,wetRack:wetApproach,dryRack:dryApproach,repair:[mendArea[0],.16,mendArea[1]+2.05],foldRack:[foldArea[0],.16,foldArea[1]+2.05]};
 
 
  // A clustered inhabited working village, following the stone shelf
@@ -6153,6 +6182,13 @@ if(s===1){
  anchors.v40UplandHeather={clusters,blades,minZ:82,maxZ:112,walkRoutesUnmodified:true};
 }
 for(const b of batches.values()){let im=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);im.name='Island '+s+f+' V2 static '+b.mat.uuid.slice(0,8);for(let i=0;i<b.matrices.length;i++){im.setMatrixAt(i,b.matrices[i]);if(b.colors[i])im.setColorAt(i,b.colors[i]);}im.instanceMatrix.needsUpdate=true;im.castShadow=b.mat.name!=='V6 cargo hall translucent clerestory';im.receiveShadow=true;im.computeBoundingBox();im.computeBoundingSphere();g.add(im);}
+if(s===3&&netWashParams&&ctx.castFactory&&window.EP07NetWashV44){
+ netWashDemo=EP07NetWashV44.attach(T,{island:g,cast:ctx.castFactory,...netWashParams});
+ const W=netWashDemo.washQA,front=anchors.netFishingWorkflow.receiverApproach;
+ anchors.netFishingWorkflow.washValveStand=W.foot;
+ anchors.netFishingWorkflow.paths.washValve=[front,[W.foot[0],front[1],front[2]],W.foot];
+ anchors.netFishingWorkflow.washOperation={duration:netWashDemo.duration,neutralWorkOnly:true,noDryingClaim:true,actualNet:W.net.uuid};
+}
 if(s===6&&cargoDemo&&ctx.castFactory&&window.EP07WarehouseOperationV42){
  cargoDemo=EP07WarehouseOperationV42.attach(T,{demo:cargoDemo,island:g,anchors,side:B?-1:1,cast:ctx.castFactory});
  anchors.cargoTerminal.demoDuration=cargoDemo.duration;
@@ -6163,5 +6199,5 @@ if(s===6&&cargoDemo&&ctx.castFactory&&window.EP07WarehouseOperationV42){
  workRoute('cargo-live-pack-front',[P.points.packWait,P.points.pack]);
  workRoute('cargo-live-shelf-front',[P.points.shelfWait,P.points.shelf]);
 }
-g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:s1Cliff42?((x,z)=>z>81?(surface(x,z,false,true,false)?.y??height(x,z)):height(x,z)):height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null)};
+g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:s1Cliff42?((x,z)=>z>81?(surface(x,z,false,true,false)?.y??height(x,z)):height(x,z)):height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null),...(netWashDemo?{netWashDemo}:null)};
 };})();

@@ -1,0 +1,16 @@
+process.chdir(__dirname);
+global.Option=class{};global.Path2D=class{constructor(){return noop}};
+const fs=require('fs'),vm=require('vm');global.window=global;global.self=global;let no=()=>{},noop=new Proxy(no,{get:(o,k)=>k in o?o[k]:noop,apply:()=>noop});const el=()=>new Proxy({width:1120,height:640,style:{},classList:noop,children:[],clientWidth:1120,clientHeight:640,dataset:{},options:[],append(x){this.children.push(x)},appendChild(x){this.append(x);return x},getContext(){return new Proxy({measureText:()=>({width:130}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),canvas:this},{get:(o,k)=>o[k]||noop})},value:'1',querySelector:()=>null,querySelectorAll:()=>[],textContent:''},{get:(o,k)=>k in o?o[k]:noop})
+const elems={};global.document={body:el(),documentElement:el(),createElement:el,createElementNS:el,getElementById:id=>elems[id]??=el(),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:no,removeEventListener:no};Object.assign(global,{Image:class{addEventListener(){}},location:{search:'?qa=1'},devicePixelRatio:1,innerWidth:1100,innerHeight:640,addEventListener:no,removeEventListener:no,matchMedia:()=>({matches:false,addEventListener:no}),requestAnimationFrame:no,ResizeObserver:class{observe(){}},cancelAnimationFrame:no})
+let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
+name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
+if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={run:()=>voyageRun42,tick38,paint(){applyMirrorFrame(performance.now());syncWorld(state,state.elapsed);applyOpeningGateActors();pose38();cam.updateMatrixWorld(true)},rows:()=>openingGatePose?.rows.length,camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh};window.ep07.ready=true;return;')
+vm.runInThisContext(code,{filename:name})
+if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
+}
+
+setTimeout(()=>{try{const a=require('node:assert/strict'),P=ep07.track38,p=P.list().find(q=>q.shot==='voyage42');
+ for(const f of ['voyage-dock-route-data-v42','voyage-white-route-data-v42','voyage-interval-v42','voyage-white-v42','voyage-series-v42'])vm.runInThisContext(fs.readFileSync('src/'+f+'.js','utf8'),{filename:f+'.js'});
+ const before=JSON.stringify(Q.game.currentState());a(P.start(p.id));a.equal(P.state().voyageFixture,true);a.equal(P.state().playing,true);const actual=Q.run();a(actual);actual.apply=()=>false;
+ P.seek(5);Q.paint();const q=P.state();a.equal(q.playing,false);a.match(q.trackError,/实际航段/);a.equal(JSON.stringify(Q.game.currentState()),before);console.log('PASS no actual opening roster explicitly fixture; injected actual apply false stops route, formal state unchanged',q.trackError);P.stop();process.exit(0);
+}catch(e){console.error(e);process.exit(1)}},250);

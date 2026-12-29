@@ -73,7 +73,8 @@ function create(T,frame,actors,opts={}){
    if(z<a.z0){y+=f*(-.65)*(1-ease((z-(a.z0-.8))/.8));kind='swim';swim=true;swimAmount=1-ease((z-(a.z0-.8))/.8);swimHeadY=f*.45}
    yaw=0;roll=face==='lower'?Math.PI:0;
   }else{z=dstZ+.30*ease((t-ashoreEnd)/(duration-ashoreEnd));y=f*a.h;kind='idle';yaw=0;roll=face==='lower'?Math.PI:0;}
-  return {foot:world(V(lane,y,z)),local:[lane,y,z],face,roll,yaw,kind,swim,swimAmount,swimHeadY};
+  const physicalFace=roll>Math.PI/2?'lower':'upper';
+  return {foot:world(V(lane,y,z)),local:[lane,y,z],face:physicalFace,targetFace:face,roll,yaw,kind,swim,swimAmount,swimHeadY};
  }
  function mirrorPose(id,k,t,first,from,to){
   if(first&&t<split)return null;
@@ -151,7 +152,7 @@ function stairFootOverride(T,q){
  };
 }
 function applyActor(T,cast,rig,q,time,yawBase=0,visible=true){
- const dryFace=q.swim?q.face:q.roll>Math.PI/2?'lower':'upper',actor=cast.native(rig),feet=stairFootOverride(T,q);
+ const dryFace=q.swim?(q.targetFace||q.face):q.roll>Math.PI/2?'lower':'upper',actor=cast.native(rig),feet=stairFootOverride(T,q);
  actor.stairFootOverride=feet;
  try{cast.update(rig,{position:q.foot,yaw:yawBase+q.yaw,layer:dryFace,kind:q.kind,amount:q.swim?q.swimAmount:1,time,force:!!feet,visible});}
  finally{actor.stairFootOverride=null;}rig.rotation.set(0,yawBase+q.yaw,q.roll,'YXZ');rig.updateWorldMatrix(true,true);

@@ -1,0 +1,58 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+NATIVE ACTUAL MARKERS [
+  {
+    "t": 0.275,
+    "phase": "push-held",
+    "owner": "orig:zhou",
+    "label": "原钥仍由周之之握持，推进实体槽口"
+  },
+  {
+    "t": 0.54,
+    "phase": "released-into-real-throat",
+    "owner": "throat",
+    "label": "原手放开，同一钥匙进入实体喉道"
+  },
+  {
+    "t": 0.855,
+    "phase": "closing-real-jaws",
+    "owner": "carrier:61c5a1f3-2a98-49f0-a3d7-a2f2355ef418",
+    "label": "原钥就座，实际夹爪正在闭合"
+  },
+  {
+    "t": 3.065,
+    "phase": "on-carrier",
+    "owner": "carrier:61c5a1f3-2a98-49f0-a3d7-a2f2355ef418",
+    "label": "同一原钥随实体载座沿轨运输"
+  },
+  {
+    "t": 5.3100000000000005,
+    "phase": "receiver-mouth",
+    "owner": "carrier:61c5a1f3-2a98-49f0-a3d7-a2f2355ef418",
+    "label": "出口真实载座伸出"
+  },
+  {
+    "t": 5.525,
+    "phase": "presenting-grip",
+    "owner": "carrier:61c5a1f3-2a98-49f0-a3d7-a2f2355ef418",
+    "label": "握环翻向接收者"
+  },
+  {
+    "t": 5.84,
+    "phase": "presenting-grip",
+    "owner": "carrier:61c5a1f3-2a98-49f0-a3d7-a2f2355ef418",
+    "label": "程希手部接近原钥，另一手保持握具"
+  },
+  {
+    "t": 5.994999999999999,
+    "phase": "presenting-grip",
+    "owner": "carrier:61c5a1f3-2a98-49f0-a3d7-a2f2355ef418",
+    "label": "夹爪松开前核对真实手部接触"
+  },
+  {
+    "t": 6.280000000000001,
+    "phase": "received",
+    "owner": "orig:cheng",
+    "label": "核对同一原钥是否实际到达原程希手中"
+  }
+]
+FAULT INJECTION PASS 0.2033333333333333 injected custody fault for controller test

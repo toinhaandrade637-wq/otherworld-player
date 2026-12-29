@@ -96,10 +96,15 @@ function create(T,group,opt={}){
    pool.sort((a,b)=>a.score-b.score);return pool.length?{ok:true,position:pool[0].p}:{ok:false,code:'no_verified_footpoint'};
  }
  function spawn(x,z,expectedY=0){if(foot)throw Error('island nav already initialized; use continuous movement');let r=legal(x,expectedY,z,true);last=r;if(r.ok)foot=r.position.slice();return r;}
+ // A frozen, compiled island mesh can be visited repeatedly by the same
+ // continuous inspection actor. The previously inactive navigation cursor
+ // may be rebound only to the incoming ACTUAL world footpoint, at exact
+ // matching X/Z and real ground height. UI also compares both world poses.
+ function resumeAtWorld(world){if(!world?.clone)return{ok:false,code:'invalid_world_footpoint'};group.updateWorldMatrix(true,false);const p=group.worldToLocal(world.clone()),r=legal(p.x,p.y,p.z,true);if(!r.ok)return r;const q=group.localToWorld(new T.Vector3(...r.position));if(q.distanceTo(world)>.035)return{ok:false,code:'mismatched_world_footpoint',at:r.position};foot=r.position.slice();last=r;return r;}
  function move(dx,dz){if(!foot)throw Error('spawn first');if(!Number.isFinite(dx)||!Number.isFinite(dz))throw Error('finite motion required');let length=Math.hypot(dx,dz),n=Math.max(1,Math.ceil(length/.065)),sx=dx/n,sz=dz/n,moved=0;
   for(let i=0;i<n;i++){let r=legal(foot[0]+sx,foot[1],foot[2]+sz);last=r;if(!r.ok)break;foot=r.position.slice();moved+=Math.hypot(sx,sz);}return{ok:moved>=length-EPS,moved,position:foot.slice(),blocked:last?.ok?null:last};
  }
- function worldPose(){if(!foot)return null;group.updateMatrixWorld(true);let f=new T.Vector3(...foot),up=new T.Vector3(0,1,0).transformDirection(group.matrixWorld),w=group.localToWorld(f.clone());return{position:w,up,eye:w.clone().addScaledVector(up,height-.13)};}
- return {spawn,findSpawn,move,worldPose,legal,trace,bodyCollision,get position(){return foot?.slice()||null},get last(){return last},stats,bounds,profile:{radius,height,step,maxSlope}};
+ function worldPose(){if(!foot)return null;/* Only the active rigid frame is needed; the compiled triangles/children are static. */group.updateWorldMatrix(true,false);let f=new T.Vector3(...foot),up=new T.Vector3(0,1,0).transformDirection(group.matrixWorld),w=group.localToWorld(f.clone());return{position:w,up,eye:w.clone().addScaledVector(up,height-.13)};}
+ return {spawn,resumeAtWorld,findSpawn,move,worldPose,legal,trace,bodyCollision,get position(){return foot?.slice()||null},get last(){return last},stats,bounds,profile:{radius,height,step,maxSlope}};
 }
 return{create};});

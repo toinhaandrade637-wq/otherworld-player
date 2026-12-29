@@ -1,0 +1,42 @@
+PASS 6 originals required, no fake score before gates
+PASS mirrors cannot appear before native plane witness
+PASS blue boarding needs same 12 and actual shore→blue paths
+PASS sample cannot be jumped to complete or use formal key
+PASS second gate is physically on blue not another shore cut
+PASS second gate cannot use duplicated or swapped rig UUIDs
+PASS first & second water, sample and 10s preflight do not advance main clock
+PASS preparation enforces fixed feet and final silence
+PASS preparation blocks replaced original key UUID
+PASS virtual relay does not certify physical observation; private voice contact separate
+PASS recording needs controls/contact and one serial per physical sample
+PASS wrong actor, wrong key, no select, contact lost cannot consume attempt
+PASS adapter refused means no score and no attempt
+PASS elapsed time alone does not settle observed transit
+PASS physical carrier and receipt are both mandatory; one successful transaction only
+PASS receipt jump without prior real carrier is rejected and returned
+PASS wrong physical recipient locks 90s, deletes only latest own recording
+PASS mirror cannot steal original UUID or score
+PASS hard 30s boundary rejects physical receipt that arrives exactly at departure
+PASS receipt strictly before 30 seconds can succeed
+PASS stale wall frame spends game clock but cannot move key
+PASS contact loss during transfer returns without consuming attempt
+PASS public phone only sailing and actual handset, not visual opening
+PASS known authored replay still separate; physical pending cannot auto resolve in engine
+PASS formal terminal cannot board without six physical keys, nor mirror
+PASS forward skip of carrier sample cannot certify whole rail
+PASS 09:21 wrong fourth window, 21:00 retained same-person playback, sealed S2
+PASS synthetic contract integration: six individually witnessed keys, then same originals physically aboard
+PASS synthetic six-key fixture still rejects boarding at exactly 30:00
+PASS native actor moved but stale hand flags cannot certify ongoing transfer
+PASS changing physical selector mid-carrier invalidates same transfer
+PASS same UUID cannot jump into a different face or hundreds of metres without witness
+PASS same support flags and destination certificate cannot jump onto white
+PASS same original receiver on a different physical face accepts by identity, not scripted route
+PASS mirror occupying scripted correct route still wrong; same key returned and 90s locked
+PASS mirror route validity also follows actual named identity, never true key score
+PASS forged pose pair with 10m displacement in one frame is denied even with motion flags
+PASS blue to actual gangway then white shares one journey and stable bridge UUID
+PASS selector contact is not required during dual-hand key push after actual detent selection
+PASS wrong endpoint cannot transfer ownership to mirror or lock on imaginary touch
+PASS recording after physical stop retains scoped sample; mismatch cannot commit
+ALL 41 independent synthetic adapter/state contract tests (not real geometry/GPU) passed

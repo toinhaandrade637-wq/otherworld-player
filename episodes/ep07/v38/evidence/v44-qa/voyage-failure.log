@@ -1,0 +1,2 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS no actual opening roster explicitly fixture; injected actual apply false stops route, formal state unchanged 实际航段／人物实体状态无法应用，停止本段
