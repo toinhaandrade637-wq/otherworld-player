@@ -41,11 +41,14 @@ function surface(kind){
   }else if(kind==='velvet'||kind==='paper'||kind==='leaf'){
    const g=kind==='velvet'?(i%2===j%2?1:0):0;c=181+61*m+27*f-10*g;h=.2*m+.085*f+.03*g;r=.85+.15*m;
   }
-  height[p]=h;col.set([c,c,c,255],p*4);rough.set([255,Math.min(255,98+157*r),255,255],p*4);
+  height[p]=h;const k=p*4;
+  col[k]=col[k+1]=col[k+2]=c;col[k+3]=rough[k]=rough[k+2]=rough[k+3]=255;
+  rough[k+1]=98+157*r;
  }
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
   const H=(a,b)=>height[(b&255)*n+(a&255)], x=(H(i-1,j)-H(i+1,j))*1.38,y=(H(i,j-1)-H(i,j+1))*1.38;
-  const d=127/Math.hypot(x,y,1);normal.set([128+d*x,128+d*y,128+d,255],4*(j*n+i))
+  const d=127/Math.sqrt(x*x+y*y+1),k=4*(j*n+i);
+  normal[k]=128+d*x;normal[k+1]=128+d*y;normal[k+2]=128+d;normal[k+3]=255
  }
  const set=[col,normal,rough].map((a,i)=>{const t=new T.DataTexture(new Uint8Array(a.buffer),n,n);t.colorSpace=i?T.NoColorSpace:T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t});
  maps.set(kind,set);return set;

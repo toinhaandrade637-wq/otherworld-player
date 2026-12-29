@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r2"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 const frame=document.getElementById('frame'),el=document.getElementById('status');
@@ -15,6 +15,8 @@ try {
  for(let i=0;i<800&&!frame.contentWindow.EP00?.ready;i++)await wait(150);
  const w=frame.contentWindow,api=w.EP00;
  check(api?.ready,'图形环境不可用，或 120 秒内未完成加载');
+ const block=api.verifyBlocking();
+ check(block.samples===8646&&block.spacing>=.64,'六人走位间距不足');
  const {cameras,groups}=api.getStudioState();
  check(cameras.length===33&&new Set(cameras.map(s=>s.id)).size===33,'机位数或编号异常');
  const routes=groups.find(g=>g.id==='route').items,rows=api.verify();
@@ -36,7 +38,7 @@ try {
   api.setCamera('court');
  }
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、36 组地面采样、两侧门禁、折返、接手与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、36 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两侧门禁、折返、接手与 PNG 输出。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';
 } catch(e) {el.textContent='复测失败 · '+e.message;document.body.dataset.result='fail';console.error(e)}

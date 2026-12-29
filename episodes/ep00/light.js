@@ -6,14 +6,22 @@ export function stage(canvas){
  renderer.toneMapping=T.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,1,.083,204);
- const room=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer),env=pm.fromScene(room,.035);
+ let env;
+ function environment(){
+  if(!env){
+   const neutral=new RoomEnvironment(),gen=new T.PMREMGenerator(renderer);
+   env=gen.fromScene(neutral,.035);neutral.dispose();gen.dispose();
+  }
+  return env.texture;
+ }
+ const room=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer);
  // Warm bounce for the velvet rooms, avoiding the white studio softbox on the polished floor.
  for(const m of room.children)if(m.material?.isMeshBasicMaterial){
   m.material.color.multiply(new T.Color(1,.55,.32));
   if(m.position.z>13)m.material.color.multiplyScalar(.038);
  }
  const amber=pm.fromScene(room,.036);
- room.dispose();pm.dispose();scene.environment=env.texture;
+ room.dispose();pm.dispose();scene.environment=amber.texture;
  const hemi=new T.HemisphereLight(0xffffff,0x836852,.36),sun=new T.DirectionalLight(0xffefce,2),rim=new T.DirectionalLight(0xffdfbf,.54);
  scene.add(hemi,sun,sun.target,rim);
  const crown=new T.PointLight(0xffe8cc,0,19);
@@ -29,7 +37,7 @@ export function stage(canvas){
   if(last!==key||reset){
    crown.intensity=hall&&p.z<20?69:0;crown.position.set(0,6.8,0);
    for(const r of rakes)r.intensity=hall&&p.z<20?18:0;
-   scene.environment=hall?amber.texture:env.texture;
+   scene.environment=hall?amber.texture:environment();
    scene.background=new T.Color(g?0xd3dbc9:m?0x152329:0x220f12);
    scene.fog=new T.FogExp2(g?0xb9c6b0:m?0x3f575c:0x542225,g?.017:m?.021:.012);
    scene.environmentIntensity=g?.33:m?.228:.365;
@@ -61,14 +69,14 @@ export function stage(canvas){
    }
   }else if(hall){crown.color.set(0xffe8cc);for(const [j,r] of rakes.entries()){r.position.set((j*2-1)*7.42,3.78,-5.5);r.color.set(0xffad62)}}
   const sources=lamps.map(a=>{
-   const w=a.getWorldPosition(V()),data=a.userData.pilot;
+   const w=a.userData.worldPoint??=a.getWorldPosition(V()),data=a.userData.pilot;
    return {w,data,cost:(5+w.distanceToSquared(camera.position))/Math.sqrt(data.intensity+.01)}
   }).sort((a,b)=>a.cost-b.cost);
   bulbs.forEach((b,i)=>{const s=sources[i];if(s){b.position.copy(s.w);b.color.set(s.data.color);b.distance=s.data.distance;b.intensity=s.data.intensity*(m&&s.data.intensity>74&&p.y>3?.18:1)}else b.intensity=0});
  }
  function resize(w=innerWidth,h=innerHeight){
-  renderer.setPixelRatio(Math.min(devicePixelRatio,K.eco?1:1.75,Math.sqrt((K.eco?910000:3400000)/(w*h))));
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
+  const dpr=Math.min(devicePixelRatio,K.eco?1:1.75,Math.sqrt((K.eco?910000:3400000)/(w*h)));
+  renderer.setDrawingBufferSize(w,h,dpr);camera.aspect=w/h;camera.updateProjectionMatrix()
  }
  function exposure(n){mode=n;last=''}
  return {scene,camera,renderer,light,resize,exposure};

@@ -1,3 +1,5 @@
+import {batch} from './kit.js';
+
 // A13 / A39 / A14. Local origin at table centre. Y is up, -Z points at the departure gate.
 export function build(K) {
   const {T,group,mesh,box,cyl,ball,ring,rod,tube,mat,glow,shade,light,tex}=K;
@@ -14,7 +16,7 @@ export function build(K) {
     paper=M('paper',0xf4dbab,.73,0,'paper'),bone=M('bone',0xffe2a3,.59,0),
     ember=new T.MeshBasicMaterial({color:new T.Color(3.1,1.53,.45)}),
     warm=new T.MeshBasicMaterial({color:new T.Color(1.55,.51,.12)}),
-    lens=new T.MeshPhysicalMaterial({color:0xe7c69d,transparent:true,opacity:.34,roughness:.12,metalness:.25,side:T.DoubleSide});
+    lens=new T.MeshPhysicalMaterial({color:0xe7c69d,transparent:true,opacity:.19,roughness:.085,metalness:.16,side:T.DoubleSide});
   for(const m of [wood,velvet,red,wine,paper,bronze,copper,col,stone,dark,gold])m.side=T.DoubleSide;
   // Short-pile highlight across the folds at grazing view angles.
   for (const cloth of [velvet,wine,red]){
@@ -63,7 +65,7 @@ export function build(K) {
     const o=mesh(p,wallPoolG,wallPoolM,x,y,z);
     o.scale.set(w,h,1);o.rotation.y=angle;o.userData.contact=true;return o;
   }
-  const edgeBand=new T.CylinderGeometry(1,1,1,K.eco?14:22,1,true);
+  const edgeBand=new T.CylinderGeometry(1,1,1,K.eco?16:24,1,true);
   // A cast base, neck, capital and lip are turned from individual profiles, all heights in m.
   const base=profile([[.48,0],[.48,.045],[.46,.065],[.45,.145],[.43,.15],[.43,.18],[.397,.2],[.395,.62],[.42,.63],[.41,.68],[.36,.7],[.34,.76]]);
   const cap=profile([[.34,0],[.375,.04],[.36,.09],[.38,.14],[.39,.28],[.46,.39],[.47,.44],[.5,.47],[.5,.52]]);
@@ -72,7 +74,7 @@ export function build(K) {
     shade(q,0,0,0,2,2);
     mesh(q,base,dark);cyl(q,col,0,h/2,0,.325,.35,h-1,28);
     mesh(q,cap,bronze,0,h-.52,0);
-    for(const [y,r] of [[.06,.47],[.19,.42],[.655,.407],[.755,.357],[h-.78,.347],[h-.46,.37],[h-.1,.48]])cyl(q,bronze,0,y,0,r,r,.038,K.eco?14:22);
+    for(const [y,r] of [[.06,.47],[.19,.42],[.655,.407],[.755,.357],[h-.78,.347],[h-.46,.37],[h-.1,.48]])mesh(q,edgeBand,bronze,0,y,0).scale.set(r,.038,r);
     for(const y of [.17,.72,h-.72,h-.1]){
       const r=y===.17?.44:y===h-.1?.49:.363;
       mesh(q,edgeBand,trim,0,y,0).scale.set(r,.026,r);
@@ -93,11 +95,11 @@ export function build(K) {
     const q=copy(p,chandelier,x,y,z,ry);q.scale.setScalar(s);
     glow(q,0,1.57,0,0xff8734,1.29,.48);light(q,0,1.69,.21,0xff9a4b,5.6*s*s,4.8*s);shade(p,x,y,z,.8*s,.75*s);
   }
-  const drape=patch(K.eco?40:56,K.eco?8:12,(u,v)=>{
+  const drape=patch(K.eco?36:52,K.eco?7:9,(u,v)=>{
     const t=2*u-1,w=.66+4*(v-.36)**2;
     return [t*w*.52,v*7.39,.12+(1.1-v*.05)*(.12*sin(u*16*pi)+.024*sin(u*32*pi))+.17*sin(pi*v)+.09*abs(t)];
   });
-  const loop=patch(K.eco?14:22,K.eco?16:24,(u,v)=>[u-.5,7.52-(.28+1.02*v)*sin(u*pi)**.68,.14+.11*sin(9*pi*v)+.08*sin(pi*u)]);
+  const loop=patch(K.eco?12:18,K.eco?15:20,(u,v)=>[u-.5,7.52-(.28+1.02*v)*sin(u*pi)**.68,.14+.11*sin(9*pi*v)+.08*sin(pi*u)]);
   function curtain(p,x,z,s=1){
     let a=group(p,x,0,z);a.scale.x=s;
     mesh(a,drape,velvet);
@@ -138,7 +140,8 @@ export function build(K) {
     const [x,z]=pts[i],[u,v]=pts[(i+1)%pts.length],w=hypot(u-x,v-z),a=-Math.atan2(v-z,u-x);
     let q=group(court,(x+u)/2,0,(z+v)/2,a);
     const opening=i===0?2.4:i===4||i===10?2.1:i===7?2.25:0;
-    bay(q,w,opening);shell.push({x,z,dx:(u-x)/w,dz:(v-z)/w,opening});
+    const draped=[1,3,5,9,11,13].includes(i);
+    bay(q,w,opening);shell.push({x,z,dx:(u-x)/w,dz:(v-z)/w,opening,inset:draped ? .91 : opening ? .84 : .76});
     if(opening){
       for(let d of [-1,1]) {
         column(q,d*(opening+1.3),.35);
@@ -149,7 +152,7 @@ export function build(K) {
       }
     }else{
       column(q,-w/2,.07,H,.68);
-      if(i===1||i===3||i===5||i===9||i===11||i===13)curtain(q,.01,.11);
+      if(draped)curtain(q,.01,.11);
     }
   }
   // The three-dimensional flooring only fills the wall polygon, avoiding overlap with adjacent rooms.
@@ -165,12 +168,46 @@ export function build(K) {
     box(court,dark,i*2.35,-.88,-1.6,.21,1.06,16);
     for(let s of [-1,1])rod(court,dark,[i*2.35,-1.37,-1.6+s*6],[(i+.48)*2.35,-.37,-1.6+s*8.5],.08,.08,6);
   }
-  for(let r of [3.48,3.53,5.76,9.66,9.73,10.4])flat(court,r===5.76?shadow:bronze,0,.002,0,r,.009,128);
-  for(let i=0;i<32;i++) {
-    let q=group(court,0,0,0,tau*i/32);
-    box(q,shadow,0,.002,6.96,.017,.003,6.93);
-    if(i%4===0)for(let d of [-1,1])box(q,bronze,.19*d,.004,8,.012,.003,3.41,d*.11);
+  // Subpixel coverage on the actual stone surface keeps fine brass work continuous as the eye moves.
+  function engrave(m){
+    m.onBeforeCompile=shader=>{
+      shader.vertexShader='varying vec3 slabPt;\n'+shader.vertexShader.replace('#include <project_vertex>',[
+        '#include <project_vertex>',
+        'vec4 pt=vec4(transformed,1.);',
+        '#ifdef USE_INSTANCING',
+        ' pt=instanceMatrix*pt;',
+        '#endif',
+        'slabPt=(modelMatrix*pt).xyz;'
+      ].join('\n'));
+      shader.fragmentShader=[
+        'varying vec3 slabPt;',
+        'float strip(float d,float w,float px){return clamp(min(2.*w,w+.5*px-abs(d))/px,0.,1.);}',
+        shader.fragmentShader
+      ].join('\n').replace('#include <metalnessmap_fragment>',[
+        '#include <metalnessmap_fragment>',
+        'bool lounge=slabPt.z>=24.24;',
+        'vec2 p=slabPt.xz-vec2(0.,lounge?36.:0.);',
+        'float radius=length(p), a=atan(p.y,p.x)/6.28318531;',
+        'float dr=max(.0001,fwidth(radius)), px=max(.0001,length(fwidth(p))*.62);',
+        'float d1=lounge?6.022:3.505, d2=lounge?9.112:9.695;',
+        'float rim=max(strip(abs(radius-d1)-.024,.008,dr),strip(abs(radius-d2)-.03,.011,dr));',
+        'rim=max(rim,strip(radius-(lounge?11.571:10.4),.012,dr));',
+        'float rays=lounge?48.:32.;',
+        'float cuts=(fract(a*rays+.5)-.5)*radius*6.28318531/rays;',
+        'float recess=strip(cuts,.006,px)*step(d1,radius)*step(radius,lounge?11.571:10.4);',
+        'if(!lounge){',
+        ' float star=abs(fract(a*8.+.5)-.5)*radius*.78539816;',
+        ' float knot=min(abs(star-(radius-5.76)*.079),abs(star-(9.66-radius)*.079));',
+        ' rim=max(rim,max(strip(knot,.009,px)*step(5.76,radius)*step(radius,9.66),strip(radius-5.76,.009,dr)));',
+        '}',
+        'rim*=1.-smoothstep(.001,.01,abs(slabPt.y));',
+        'diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.56*recess),vec3(.56,.258,.098),rim);',
+        'roughnessFactor=mix(roughnessFactor,.27,rim);',
+        'metalnessFactor=mix(metalnessFactor,.75,rim);'
+      ].join('\n'));
+    };
   }
+  engrave(floor);
   // Ribbed vault with a single crown oculus. Each crown rib follows its own wall chord.
   function ceilingPoint(i,u,v){
     let [x,z]=pts[i],[a,b]=pts[(i+1)%pts.length],r=(1-v);
@@ -261,7 +298,9 @@ export function build(K) {
         transform.makeRotationY(-s*pi/2);transform.setPosition(s*(1.2+pull),0,z);
         for(let pose of poses)o.setMatrixAt(i++,temp.multiplyMatrices(transform,pose));
       }
-      o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();
+      // All six poses, including the complete pull, fit this conservative local envelope.
+      o.instanceMatrix.needsUpdate=true;
+      o.boundingSphere??=new T.Sphere(new T.Vector3(0,.68,0),3.08);
     }
   }
   seats(0);
@@ -310,6 +349,15 @@ export function build(K) {
     rod(a,bronze,[.305,.239,-.176],[.314,.248,-.18],.009,.01);
   }
   ledger(court,0,.76,1.43);
+  lens.forceSinglePass=true;lens.depthWrite=false;
+  lens.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',[
+      'float edge=pow(max(0.,1.-abs(dot(normal,normalize(vViewPosition)))),3.);',
+      'diffuseColor.a=.065+.42*edge;',
+      'outgoingLight+=vec3(.18,.143,.11)*edge;',
+      '#include <opaque_fragment>'
+    ].join('\n'));
+  };
   const glass=profile([[0,0],[.039,0],[.047,.135],[.044,.135],[.036,.009],[0,.009]],28);
   function cup(p,x,y,z) {
     mesh(p,glass,lens,x,y,z);flat(p,gold,x,y+.135,z,.045,.0018,32);flat(p,bronze,x,y+.006,z,.039,.003,24);
@@ -421,10 +469,11 @@ export function build(K) {
       cyl(head,bone,.212,-.069,s*.094,.016,.002,.088,8);
     }
     ring(head,gold,.284,-.163,.003,.161,.016,36).scale.x*=.768;
-    cyl(sn,bronze,d*1.028,3.55,0,.009,.009,7.1,8);
+    cyl(sn,bronze,d*1.028,3.65,0,.015,.015,7.25,10);
+    cyl(sn,gold,d*1.028,.253,0,.024,.032,.19,10);
     ring(sn,trim,d*1.028,.126,0,.086,.014,18);
   }
-  cyl(sn,gold,0,3.589,.59,.008,.008,7.03,8);
+  cyl(sn,bronze,0,3.65,.59,.014,.014,7.24,10);
   ring(sn,bronze,0,.097,.59,.111,.012,24).rotation.y=pi/2;
   light(sn,.42,.86,1.01,0xffd9a1,3.1,3.4);
   light(court,0,3,1.3,0xffe2c9,7.5,7.8);
@@ -442,7 +491,12 @@ export function build(K) {
     const x=sin((u-.5)*pi);
     return [2.25*x,3.86+1.905*sqrt((1-abs(x))*(1+.25*abs(x)))];
   };
-  mesh(passage,patch(40,2,(u,v)=>[...pointed(u),v*length]),stone);
+  const coffer=M('vault',0x4f211a,.63,.024,'wood',2);
+  mesh(passage,patch(40,2,(u,v)=>[...pointed(u),v*length]),coffer);
+  for(let i=-5;i<=5;i++){
+    const [x,y]=pointed(.5+i*.07);
+    box(passage,i%2===0?dark:wood,x*.997,y-.012,length*.5,.044,.045,length);
+  }
   for(let i=0;i<=6;i++) {
     const z=length*i/6;
     for(let d of [-1,1]){
@@ -479,10 +533,9 @@ export function build(K) {
     flat(hall,bronze,0,y+.137,0,r,.015,112);
     flat(hall,trim,0,y+.003,0,r-.077,.007,112);
   }
-  for(let r of [6,6.044,9.085,9.14,11.571])flat(hall,bronze,0,.004,0,r,.009,112);
+  engrave(loungeFloor);
   for(let i=0;i<48;i++){
     let q=group(hall,0,0,0,tau*i/48);
-    box(q,shadow,0,.002,8.89,.014,.003,5.76);
     if(i%4===0){
       ball(q,warm,0,-.058,5.775,.057,.021,.018,8);glow(q,0,-.041,5.73,0xff8e37,.28,.45);
     }
@@ -519,6 +572,7 @@ export function build(K) {
   const lampProfile=profile([[.15,0],[.158,.018],[.144,.045],[.09,.058],[.025,.116],[.017,.137],[.014,1.63],[.034,1.65],[.018,1.7]],16);
   const sofaFabric=M('sofa',0x7d2921,.78,.015,'velvet',2);
   sofaFabric.side=sand.side=T.DoubleSide;
+  sofaFabric.onBeforeCompile=sand.onBeforeCompile=velvet.onBeforeCompile;
   const cushion=patch(K.eco?18:28,K.eco?12:18,(u,v)=>{
     const a=tau*u,b=pi*(v-.5),round=t=>Math.sign(t)*Math.pow(abs(t),.46);
     const x=round(cos(a))*round(cos(b)),y=round(sin(a))*round(cos(b)),z=round(sin(b));
@@ -533,19 +587,24 @@ export function build(K) {
       ball(p,bronze,1.22*d,.034,v,.043,.037,.045,8);
     }
     for(let [y,r,dy,dr,m] of [[.223,10.96,.062,.455,wood],[.282,10.96,.02,.453,bronze],[.38,10.96,.108,.45,sofaFabric],[.646,11.27,.265,.16,wine]]){
-      const surface=patch(24,20,(u,v)=>{
-        const a=(u-.5)*.27,l=tau*v,rv=r+Math.sign(cos(l))*abs(cos(l))**.39*dr;
-        return [rv*sin(a),y+Math.sign(sin(l))*abs(sin(l))**.43*dy,11.795-rv*cos(a)];
+      // Close both ends in the same section as the upholstery. Ease the last 3 cm at the piping.
+      const surface=patch(28,20,(u,v)=>{
+        const i=Math.min(14,Math.round(28*abs(u-.5))), edge=i>11;
+        const a=edge?Math.sign(u-.5)*(i===12?.132:.135):(u-.5)*.302;
+        const taper=i===14?0:i===13?.91:1,l=tau*v;
+        const rv=r+Math.sign(cos(l))*abs(cos(l))**.39*dr*taper;
+        return [rv*sin(a),y+Math.sign(sin(l))*abs(sin(l))**.43*dy*taper,11.795-rv*cos(a)];
       });
       mesh(p,surface,m);
     }
     for(let d of [-1,1]){
-      ball(p,red,1.397*d,.4,.93,.111,.123,.455).rotation.y=-.12*d;
-      ball(p,wine,1.438*d,.649,.626,.082,.274,.172);
-      const pillow=mesh(p,cushion,d<0?wine:sand,d*.986,.639,.859);
+      const pillow=mesh(p,cushion,d<0?wine:sand,d*.986,.67,.859);
       pillow.scale.x=d<0?1.117:.993;
       pillow.rotation.set(-.38,-d*.35,d*.22);
     }
+    // The seam follows both the curvature of the timber and the lower hem of the seat.
+    const welt=Array.from({length:13},(_,i)=>{const a=(i-6)*.0225;return [10.512*sin(a),.385,11.795-10.512*cos(a)]});
+    tube(p,wine,welt,.007,16,5);
     cyl(p,dark,-.298,.434,1.71,.347,.347,.035,36);flat(p,bronze,-.298,.452,1.71,.344,.014,36);
     cyl(p,bronze,-.298,.214,1.71,.037,.051,.421,12);cyl(p,wood,-.298,.021,1.71,.195,.21,.039);
     cup(p,-.384,.452,1.635);cup(p,-.166,.452,1.796);shade(p,-.3,.001,1.71,.79,.84);
@@ -554,6 +613,12 @@ export function build(K) {
     cyl(a,ember,-.341,1.568,0,.105,.182,.173,22);
     flat(a,gold,-.341,1.479,0,.181,.007,24);
     glow(a,-.341,1.481,0,0xffbc76,.62,.43);light(a,-.341,1.405,0,0xffa859,5.1,4.24);
+  }
+  const sofa=group(),loungeObstacles=[];
+  couch(sofa);
+  function keepClear(p,x,z,r){
+    const pt=new T.Vector3(x,0,z).applyQuaternion(p.quaternion).add(p.position);
+    loungeObstacles.push([pt.x,pt.z+36,(r+.315)**2]);
   }
   for(let i=0;i<count;i++){
     const a=pi+aperture+(i+.5)*inc,w=24*sin(inc/2);
@@ -569,7 +634,11 @@ export function build(K) {
     bounce(p,0,4.298,.21,w*.944,5.61).material=washM;
     if([1,3,6,8,10,16].includes(i))bounce(p,1.047,1.49,.234,w*.83,3.31);
     else if(i<12||i>15)bounce(p,0,1.851,.217,w*.936,3.75);
-    if([1,3,6,8,10,16].includes(i))couch(p);
+    if([1,3,6,8,10,16].includes(i)){
+      copy(p,sofa);
+      keepClear(p,-.298,1.71,.372); // side table
+      keepClear(p,1.465,1.652,.158);keepClear(p,1.124,1.652,.182); // floor lamp and shade
+    }
     else if(i<12||i>15)candles(p,0,.983,1.18);
     if(i>=12&&i<=15)curtain(p,0,.037,2.485);
     cyl(p,bronze,0,7.192,1.533,.119,.113,.207,12);cyl(p,warm,0,7.082,1.533,.099,.099,.019,12);
@@ -580,8 +649,8 @@ export function build(K) {
   const throne=group(),listeningAngles=[-.88,-.439,.005,.465,.9,2.33,-2.33,-1.605];
   cyl(throne,dark,0,.007,0,1.145,1.15,.017,48);
   cyl(throne,ivory,0,.018,0,1.046,1.046,.011,48);
-  flat(throne,bronze,0,.031,0,1.107,.038,48);
-  flat(throne,gold,0,.044,0,1.16,.013,48);
+  arc(throne,bronze,1.044,1.15,.024,0,tau,64);
+  arc(throne,gold,1.125,1.149,.026,0,tau,64);
   for(let d of [-1,1]){
     for(let e of [-1,1]){
       mesh(throne,leg,bronze,d*.356,.02,e*.292).scale.y=.86;
@@ -609,7 +678,8 @@ export function build(K) {
   ring(face,gold,0,.97,0,.066,.01,24);
   ball(throne,wine,0,.313,.699,.234,.08,.114);shade(throne,0,.027,0,1.94,1.31,.79);
   for(let a of listeningAngles){
-    let p=polar(hall,a,7.332);copy(p,throne); 
+    let p=polar(hall,a,7.332);copy(p,throne);
+    keepClear(p,0,0,.935); // The 26 mm decorative inlay is walkable. Keep feet clear of the footrest.
   }
   // Large brass flaring horn, circular sections along its acoustic axis. Faces toward the dais.
   const phonograph=polar(hall,1.571,9.51);
@@ -645,6 +715,19 @@ export function build(K) {
   light(phonograph,-.576,1.027,1.425,0xffb679,10,5.6);
   // Branch doors are mounted at y=0. Obstruction and animated leaf checks are shared with both adjoining worlds.
   const doors=K.portals(root);
+  // Keep the axial rooms and each portal separate for frustum culling.
+  // The outer batch pass scans pilots inside live groups without baking their existing transforms again.
+  // Batch *within* a moving door leaf. Its parent hinge and all slot materials stay independent.
+  batch(hall);hall.userData.live=true;
+  batch(passage);passage.userData.live=true;
+  for(const portal of root.children.filter(o=>o.name.startsWith('portal-'))){
+    for(const hinge of portal.children)if(hinge.userData.live&&hinge.children[0]?.isGroup){
+      batch(hinge.children[0]);
+    }
+    batch(portal);portal.userData.live=true;
+  }
+  const deskCos=cos(deskAngle),deskSin=sin(deskAngle);
+  // Floor height is measured at the feet. Leave 30 cm body radius plus a small step tolerance.
   function ground(x,z) {
     const ax=abs(x),az=abs(z);
     if(z<11.5){
@@ -660,28 +743,28 @@ export function build(K) {
           }
           if(inset<1.62&&offset<p.opening+1.91)return null;
         }
-        if(inset<.76)return null;
+        if(inset<p.inset)return null;
       }
-      if(ax<1.055&&az<2.995)return null;
-      if(abs(ax-1.2-pull)<.566&&Math.min(az,abs(az-1.7))<.552)return null;
-      const a=(x-deskX)*cos(deskAngle)+(z-deskZ)*sin(deskAngle),b=-(x-deskX)*sin(deskAngle)+(z-deskZ)*cos(deskAngle);
+      if(ax<1.077&&az<3.055)return null;
+      if(abs(ax-1.2-pull)<.59&&Math.min(az,abs(az-1.7))<.59)return null;
+      const a=(x-deskX)*deskCos+(z-deskZ)*deskSin,b=-(x-deskX)*deskSin+(z-deskZ)*deskCos;
       if(abs(a)<1.28&&abs(b)<.71||abs(a)<2.445&&abs(b+1.33)<.677)return null;
       return 0;
     }
-    if(z<24.23){
-      if(ax>=1.585)return null;
-      for(let i of [2,4])if(hypot(ax-1.857,z-11.5-length*i/6-.639)<.5)return null;
+    if(z<24.24){
+      if(ax>=(z>23.85?1.48:1.585))return null;
+      for(let i of [2,4])if(hypot(ax-1.857,z-11.5-length*i/6-.639)<.548)return null;
       return 0;
     }
     const r=hypot(x,z-36);
-    if(r>9.385&&!(ax<1.58&&z<27))return null;
-    if(hypot(x-9.51,z-36)<3.412)return null;
-    for(let a of listeningAngles)if(hypot(x-7.332*sin(a),z-36-7.332*cos(a))<1.317)return null;
-    if(r<2.452)return null;
+    // Allow the outer aisle up to the actual sofas, keeping the curtain return clear at the arch.
+    if(r>10.155&&!(z<26.28&&ax<1.48+Math.max(0,z-25.22)))return null;
+    if((x-9.51)**2+(z-36)**2<3.435**2||r<2.462)return null;
+    if(r>6)for(const [a,b,sq] of loungeObstacles)if((x-a)**2+(z-b)**2<sq)return null;
     return r<5.39?-.29:r<5.8?-.145:0;
   }
   function zone(x,z) {
-    if(z>=24.23){
+    if(z>=24.24){
       if(x>4.4&&abs(z-36)<4.3)return '留声机前';
       return hypot(x,z-36)<5.82?'中央八面骰台':'休息区';
     }

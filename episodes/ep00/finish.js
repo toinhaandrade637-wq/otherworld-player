@@ -75,7 +75,8 @@ export function finish(renderer,scene,camera,K){
   uniforms.wide.value=wide?1:0;
   if(K.eco||!supported||scene.overrideMaterial){renderer.render(scene,camera);return}
   renderer.getDrawingBufferSize(size);
-  if(wide)size.multiplyScalar(Math.min(1.43,Math.sqrt(3600000/(size.x*size.y)))).round();
+  if(K.motionScale<1)size.multiplyScalar(K.motionScale).round();
+  else if(wide)size.multiplyScalar(Math.min(1.43,Math.sqrt(3600000/(size.x*size.y)))).round();
   if(rt.width!==size.x||rt.height!==size.y)rt.setSize(size.x,size.y);
   uniforms.pixels.value.set(1/size.x,1/size.y);uniforms.look.value=zone==='garden'?1:zone==='museum'?2:0;
   renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);

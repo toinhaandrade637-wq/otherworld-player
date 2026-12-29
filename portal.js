@@ -299,7 +299,7 @@
     listener(document, 'fullscreenchange', updateFullscreenUI);
     listener(document, 'webkitfullscreenchange', updateFullscreenUI);
     listener(document, 'keydown', e => { if (fakeFullscreen && e.key === 'Escape') { e.preventDefault(); void exitFullscreen(); } });
-    if (!window.location.hash) window.history.replaceState(null, '', '#ep07');
+    // Bare URLs open the chooser. Scene links still launch directly.
     render(true);
   }
   window.OtherworldPortal = {

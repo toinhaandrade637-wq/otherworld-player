@@ -58,3 +58,24 @@ body:has(#stage-poster:not([hidden])) .shot-actions .hint{visibility:hidden}
 .stream-state{position:absolute;z-index:4;right:var(--pad);top:clamp(70px,10vh,100px);max-width:min(280px,63vw);font-size:11px;padding:5px 9px;border-radius:9px;background:#14262de6;color:#dce6e8;pointer-events:none}
 .stream-state[hidden]{display:none!important}.native-open .stream-state,.formal-shell .stream-state{display:none!important}.formal-shell .native-close{z-index:9;min-height:44px;white-space:nowrap}.formal-shell .studio-clean{display:none!important}
 @media(max-width:820px){.stream-state{top:105px}.formal-shell .studio-header .brand,.formal-shell .scene-switch{display:none!important}.formal-shell .studio-header .top-actions{margin-left:auto}.formal-shell .native-close{top:8px;left:var(--pad);min-width:88px;max-width:calc(100vw - 172px)}.formal-shell .studio-footer .shot-actions #studio-clean{display:none}}
+/* The chooser has no 3D document. Backdrop is a frame from the court. */
+html[data-portal-scene=overview] .empty{padding:0;display:block;background:#160f10}
+html[data-portal-scene=overview] .top-actions,html[data-portal-scene=overview] #world-tabs{display:none}
+html[data-portal-scene=overview] .scene-switch{position:static;transform:none;width:auto;margin:0}
+html[data-portal-scene=overview] .scene-menu{right:var(--pad);top:72px;max-height:calc(100% - 100px)}
+.welcome{isolation:isolate;position:relative;min-height:100%;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:110px clamp(22px,6vw,112px) clamp(27px,5vh,66px);gap:clamp(30px,6.5vh,76px)}
+.welcome:before,.welcome:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+html:where([data-portal-scene=overview]) .welcome:before{background:url(episodes/ep00/stills/hero.webp?v=r2) 50% 40% / cover no-repeat}
+.welcome:after{background:linear-gradient(90deg,#10090bd9,transparent 66%),linear-gradient(0deg,#0c090b 0%,#10090b88 23%,transparent 65%,#0c08097a)}
+.cover-code,.quick small{font-size:12px;color:#edd2a3;letter-spacing:.15em}
+.welcome h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(42px,5.4vw,92px);font-weight:500;letter-spacing:.13em;line-height:1.28;margin:.17em 0 .12em;color:#fff1d9}
+.welcome p{color:#f3ded3;font-size:clamp(13px,1.08vw,18px);margin:0;letter-spacing:.05em}
+.enter{display:inline-flex;align-items:center;gap:30px;background:#f5d6a1;color:#341a12;padding:12px 22px;border-radius:4px;font-weight:600;text-decoration:none;margin-top:26px}.enter span{font-size:20px;line-height:1}.enter:hover{background:#ffebc9}
+.quicklinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,26px);margin:0}
+.quick{display:flex;gap:clamp(10px,1.1vw,20px);align-items:center;color:#f5e9dd;background:#1e1818a6;border-radius:5px;padding:0;overflow:hidden;transition:background .18s}
+.quick:hover{background:#413331}
+.quick img{width:43%;aspect-ratio:1.48;object-fit:cover;background:#21191a;flex:none}
+.quick strong,.quick small{display:block}.quick strong{font-weight:500;letter-spacing:.04em;font-size:clamp(13px,1.25vw,21px);margin-top:3px}.quick small{font-size:clamp(10px,.77vw,12px);letter-spacing:.09em}
+@media(max-width:940px){.quicklinks{grid-template-columns:repeat(2,minmax(0,1fr))}.quick img{width:32%}.quick strong{font-size:15px}}
+@media(max-width:580px){.welcome{padding:190px 18px 24px;gap:30px}.welcome:after{background:linear-gradient(0deg,#0c090b 0%,#10090bba 41%,transparent 72%,#0c0809a3)}html .welcome:before{background-size:auto 66%;background-position:50% 0}.quick{gap:8px}.quick img{width:35%;aspect-ratio:.89}.quick strong{font-size:12px;letter-spacing:0}.quick small{font-size:9px;letter-spacing:0}.welcome p{font-size:12px;letter-spacing:0}.enter{margin-top:18px}}
+@media(max-height:530px) and (min-width:600px){.welcome{padding:78px 26px 15px;gap:16px}.quicklinks{grid-template-columns:repeat(4,minmax(0,1fr))}.enter{margin-top:12px}.quick strong{font-size:12px}}

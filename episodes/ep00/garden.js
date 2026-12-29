@@ -1,12 +1,68 @@
 // 万象花园 · 门轴 +Z 通三门庭，池心 (0,-21)。所有坐标为米。
+import {mergeVertices} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js'
+const {cos:C,sin:S,PI:p,hypot:H,abs:A}=Math,tau=2*p
+const Y=.96,Z=-21,R=18,PA=2.5,front=Math.acos(11/R), level=-.16
+const pos=(a,r=R,h=Y)=>[r*S(a),h,Z+r*C(a)]
+const dt=(p/2-front)/4, stops=[front,...[1,2,3,4].map(i=>front+i*dt),...Array.from({length:5},(_,i)=>p/2+(2.304-p/2)*(i+1)/5),2.696,...[1,2,3].map(i=>2.696+(p-2.696)*i/3)]
+
+export function layout(){
+  // The collision tests use the same center, wedge extents and stair pitch as the meshes.
+  function ground(x,z) {
+    const u=A(x),v=z-Z,r=H(x,v),a=Math.atan2(u,v)
+    if(z>0)return null
+    if(z>=-9.15&&u<(z>-.7?1.72:2.06))return Math.min(6,Math.max(0,Math.ceil((-6-z)*3)))*.16
+    // Keep the body clear of the entrance post and gallery end pillars at diagonal approaches.
+    if(v>=9.8&&v<=12&&u<14.38){
+      if(u>12.38&&v<10.64)return null
+      return Y
+    }
+    if(u<=1.19&&v>=3.2&&v<=10.2)return Y
+    if(u>=3.24&&u<=17.61&&A(v)<=1.21)return Y
+    if(Math.max(u,A(v),(u+A(v))*.70710678)<3.57&&Math.max(u,A(v),(u+A(v))*.70710678)>2.57)return Y
+    // Let visitors approach the bowl without crossing the table, benches or outer columns.
+    if(x>0&&A(a-PA)<.22){
+      const tangent=A(r*S(a-PA)),radial=r*C(a-PA)-16.88
+      if(tangent<2.43&&A(radial)<1.98){
+        if(H(tangent,radial+1.12)<.994)return null
+        return Y
+      }
+      if(H(tangent-3.095,radial)<.61||r>18.19)return null
+    }
+    if(a>=front&&r>=17.13&&r<=18.73){
+      if(a<front+.019&&r>18.47)return null
+      if(r>18.48&&a<2.304){
+        for(const i of [2,5,8])if(a>stops[i]&&a<stops[i+1])return null
+      }
+      return Y
+    }
+    return null
+  }
+  function zone(x,z){
+    if(z> -5.7)return '花园门廊'
+    if(z> -8.4)return '白玉石阶'
+    const v=z-Z,r=H(x,v),a=Math.atan2(x,v)
+    if(A(a-PA)<.219&&r>14.8)return '六角亭'
+    if(r<4.82)return '蟠桃仙树'
+    if(A(a)>2.53&&r>15)return '远山观景台'
+    if(A(a)>.85&&r>15.77)return (x>0?'右':'左')+'百鸟长廊'
+    return v>9.51?'前庭步道':'碧玉瑶池 · 拱桥'
+  }
+  const arc=(a,b,n,r=18)=>Array.from({length:n+1},(_,i)=>pos(a+(b-a)*i/n,r))
+  const paths=[
+    {name:'白玉桥至仙树',points:[[0,0,0],[0,0,-6],...[1,2,3,4,5,6].map(i=>[0,.16*i,-6-(i-.49)/3]),[0,Y,-10],[0,Y,-17.89]]},
+    {name:'右廊经六角亭至远山',points:[...arc(0,p/2,12,3.11),...arc(p/2,PA,23),...arc(PA,p,16).slice(1)]},
+    {name:'经左廊回到仙树',points:[...arc(-p,-p/2,40),...arc(-p/2,0,12,3.11)]},
+    {name:'前庭与左右廊环行',points:[[0,Y,-10],...arc(-front,-p,45),...arc(p,front,45).slice(1),[0,Y,-10]]}
+  ]
+  return {ground,zone,paths}
+}
+
 export function build(K) {
   const {T,group,mesh,box,cyl,ball,ring,rod,tube,mat,glow,shade,light,tex}=K
-  const root=group(), {cos:C,sin:S,PI:p,hypot:H,abs:A}=Math, tau=2*p
+  const root=group(),{paths,ground,zone}=layout()
   let seed=170331
   const rnd=()=> (seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296
   const range=(a,b)=>a+rnd()*(b-a), V=(...a)=>new T.Vector3(...a)
-  const Y=.96,Z=-21,R=18,PA=2.5,front=Math.acos(11/R), level=-.16
-  const pos=(a,r=R,h=Y)=>[r*S(a),h,Z+r*C(a)]
   const ivory=mat('汉白玉',0xbdbcb1,.58,0,'marble',2), edge=mat('玉石镂边',0xd8d6c0,.52,.05,'stone'), slab=mat('灰白石',0x949688,.65,0,'tile',2), pier=mat('浸水石',0x777762,.89,0,'brick',2)
   const bronze=mat('鎏金',0xbb852e,.38,.72,'metal'), brass=mat('古铜',0x835524,.51,.52,'metal'), red=mat('漆柱',0x68271c,.4,.07,'wood'), dark=mat('乌木',0x311f15,.58,0,'wood'), lac=mat('花梨',0x884727,.53,0,'wood'), roof=mat('青瓦',0x254239,.48,.14,'tile',3), rib=mat('釉面瓦当',0x386157,.34,.13,'stone')
   const moss=mat('绒苔',0x627238,.94,0,'leaf'), bark=mat('蟠桃树皮',0x49321f,.86,0,'bark',3), bark2=mat('苍枝',0x79634a,.86,0,'bark',3), rocks=[0x4b5647,0x657159,0x65716a,0x535844].map(c=>mat('山石',c,.91,0,'stone',2))
@@ -63,7 +119,7 @@ export function build(K) {
   box(deck,pier,0,-.86,11,30,1.32,3.6)
   box(deck,slab,0,-.12,11,30,.24,3.58)
   for(let i=-9;i<=9;i++)box(deck,ivory,i*1.5,-.094,11,1.49,.2,3.53)
-  box(deck,ivory,0,-.106,13.08,5.74,.206,.64)
+  box(deck,ivory,0,-.106,12.88,5.74,.206,.25)
   for(const s of [-1,1]){
     box(root,dark,s*2.59,3.25,-.19,.98,6.5,.36)
     box(root,red,s*3.02,3,-2.7,.36,6,5.4)
@@ -75,7 +131,10 @@ export function build(K) {
     }
     rail(root,s*2.67,-5.59,1.05,p/2)
     rail(root,s*2.67,-7.16,2.4,p/2).rotation.z=-Math.atan(.48)
-    rail(deck,s*8.37,9.34,12.9)
+    // Close the short return against the pillar instead of running a railing through the gallery.
+    const inner=(R-1.6)*S(front),lip=(R-1.6)*C(front)
+    rail(deck,s*(inner+1.92)/2,9.34,inner-1.92)
+    rail(deck,s*inner,(lip+9.34)/2,lip-9.34,p/2)
     rail(deck,s*7.6,12.62,9.75)
   }
   box(root,dark,0,5.84,-2.8,6.55,.32,5.6)
@@ -114,7 +173,6 @@ export function build(K) {
     for(let i=-2;i<=2;i++)ring(o,bronze,i*.32,.36,2.08,.108,.023,12)
   }
   // Continuous ring path. The inside balustrade is interrupted at both bridge heads.
-  const dt=(p/2-front)/4, stops=[front,...[1,2,3,4].map(i=>front+i*dt),...Array.from({length:5},(_,i)=>p/2+(2.304-p/2)*(i+1)/5),2.696,...[1,2,3].map(i=>2.696+(p-2.696)*i/3)]
   for(const s of [-1,1])for(let i=0;i<stops.length-1;i++){
     const a=stops[i],b=stops[i+1],da=b-a,m=(a+b)*.5, covered=i<9, hex=i===9&&s===1
     let o=group(root,...pos(s*m),s*m), w=R*2*Math.tan(da/2)
@@ -145,11 +203,14 @@ export function build(K) {
         }
         box(o,dark,0,5.3,d,l,.41,.27)
         const arc=(u)=>3.37+1.19*Math.sqrt(Math.max(0,1-(2*u-1)**2))+.15*Math.cos(6*p*u)
+        const molding=[]
         for(let j=0;j<19;j++){
           const u=(j+.5)/19,h=(side===1?1.03:arc(u))
           box(o,lac,(u-.5)*l,(5.39+h)/2,d,.032,5.39-h,.05)
-          if(j)rod(o,brass,[(u-1/19-.5)*l,arc(u-1/19),d],[(u-.5)*l,arc(u),d],.059)
+          molding.push([(u-.5)*l,arc(u),d])
         }
+        // A single unbroken molding avoids capped ends and gaps at each lattice bar.
+        tube(o,brass,molding,.059,22,8)
         for(let j=0;j<(side===1?24:4);j++)box(o,lac,0,5.08-j*.169,d,l,.038,.053)
         if(side===1){
           box(o,dark,0,.52,d,l,1.04,.13)
@@ -261,10 +322,35 @@ export function build(K) {
   }
   for(let j=0;j<42;j++){
     const a=j*2.398,r=range(.02,.119),x=.126+r*S(a),z=.11+r*C(a)
-    ball(table,fruit[j%2+3],x,1.026+j*.002,z,.021,.024,.021,8)
+    const y=1.026+j*.002
+    rod(table,bark,[.13,1.069,.093],[x,y,z],.0026,.0017)
+    ball(table,fruit[j%2+3],x,y,z,.021,.024,.021,10)
   }
-  ball(table,new T.MeshPhysicalMaterial({color:0xea820e,metalness:.15,roughness:.19,transparent:true,opacity:.79,clearcoat:1}),-.091,1.093,.047,.118,.115,.118)
-  rod(table,bark,[-.091,1.189,.05],[-.073,1.233,.048],.006)
+  // A shallow calyx, five ridges and a golden core beneath the amber skin.
+  const apple=new T.SphereGeometry(1,32,22),skin=apple.attributes.position,tints=[]
+  for(let j=0;j<skin.count;j++){
+    const x=skin.getX(j),y=skin.getY(j),z=skin.getZ(j),a=Math.atan2(z,x)
+    const r=H(x,z),lobe=C(5*a)*r,blush=.51+.23*y+.14*S(a*3)+.12*lobe
+    const d=(1+.13*y+.027*lobe)*(1+.03*S(a))
+    skin.setXYZ(j,x*d,y*(1-.33*Math.exp(-r*r*11))+.042*lobe*y,z*d)
+    tints.push(.48+.52*blush,.075+.26*blush,.009+.019*blush)
+  }
+  apple.setAttribute('color',new T.Float32BufferAttribute(tints,3))
+  apple.computeVertexNormals()
+  const amber=new T.MeshPhysicalMaterial({vertexColors:true,map:fruit[0].map,normalMap:fruit[0].normalMap,
+    metalness:.07,roughness:.32,transparent:true,opacity:.72,clearcoat:.68,clearcoatRoughness:.29})
+  amber.normalScale.setScalar(.24)
+  mesh(table,apple,amber,-.091,1.093,.047).scale.set(.118,.115,.118)
+  for(let i=0;i<23;i++){
+    const a=i*2.4,r=.071+.028*S(i*1.18),y=1.084+.044*S(i*.87)
+    ball(table,bronze,-.091+r*C(a),y,.047+r*S(a),.004,.008,.003,8).rotation.z=a
+  }
+  for(let j=0;j<4;j++){
+    const a=j*1.21-.53
+    const leaf=ball(table,moss,-.073+.049*C(a),1.199+j*.004,.048+.049*S(a),.053,.005,.019)
+    leaf.rotation.set(.25,-a,-.21+.13*j,'YXZ')
+  }
+  rod(table,bark,[-.091,1.161,.05],[-.073,1.233,.048],.006)
   for(let j=0;j<30;j++){
     const theta=rnd()*tau,r=range(.148,.222)
     ball(table,fruit[5],r*C(theta),1.013+.046*rnd(),r*S(theta),.022,.023,.021,10)
@@ -345,19 +431,30 @@ export function build(K) {
     const top=range(10,16)
     cyl(sky,rocks[j%4],29*S(a),top*.5,29*C(a),1.4,3,top,9)
   }
-  const rockG=new T.IcosahedronGeometry(1,2)
+  const rockShell=new T.IcosahedronGeometry(1,2)
   // Round the shoulders of the karst with a coherent striation on each side.
-  const rp=rockG.attributes.position
+  const rp=rockShell.attributes.position
   for(let j=0;j<rp.count;j++){
     const x=rp.getX(j),y=rp.getY(j),z=rp.getZ(j),r=.98+.12*S(5*x+1.7*y+3*z)+.044*C(x*14+y*9+z*17)
     rp.setXYZ(j,x*r,y*(1+.067*S(x*9+z)),z*r)
   }
+  // Reuse shared corners in the repeated karst; derive the same facet normals per triangle.
+  rockShell.deleteAttribute('normal')
+  const rockG=mergeVertices(rockShell,1e-5)
   rockG.computeVertexNormals()
-  const stoneClusters=[]
-  function boulder(o,x,y,z,r,h) {
-    const m=mesh(o,rockG,rocks[Math.floor(rnd()*4)],x,y,z)
-    m.scale.set(r,h,r*range(.59,1.29));m.rotation.set(range(-.28,.28),rnd()*tau,range(-.31,.31))
-    return m
+  // Cull cliff sectors independently in both camera passes, retaining the full rock profile.
+  const rockMat=rocks[1].clone()
+  rockMat.flatShading=true;rockMat.onBeforeCompile=rocks[1].onBeforeCompile;rockMat.color.set(0xffffff)
+  const stoneClusters=[],cliffs=new Map(),stonePose=new T.Object3D()
+  function boulder(o,x,y,z,r,h){
+    const section=o===sky?Math.floor((Math.atan2(x,z)+p)*2.5):'deer'
+    if(!cliffs.has(section))cliffs.set(section,{parent:o,list:[]})
+    const color=rocks[Math.floor(rnd()*4)].color
+    stonePose.position.set(x,y,z)
+    stonePose.scale.set(r,h,r*range(.59,1.29))
+    stonePose.rotation.set(range(-.28,.28),rnd()*tau,range(-.31,.31))
+    stonePose.updateMatrix()
+    cliffs.get(section).list.push([stonePose.matrix.clone(),color])
   }
   for(let i=0;i<410;i++){
     const a=range(1,tau-1),h=rnd()
@@ -380,14 +477,18 @@ export function build(K) {
     }
   })
   const greenery=new T.MeshLambertMaterial({map:spray,alphaTest:.42,side:T.DoubleSide,emissive:0x181d0c})
-  const leaves=[],colors=[],world=new T.Matrix4(), q=new T.Quaternion(), e=new T.Euler()
+  // Fill instancing buffers directly. No Matrix4/Color object survives for each spray.
+  const leafMesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),greenery,22000)
+  const world=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),v=V(),scale=V(),tint=new T.Color()
+  let sprays=0
   function crown(x,y,z,r,n,lightness=.36,flat=.43) {
     for(let j=0;j<n;j++){
       const t=range(-1,1),radius=r*Math.sqrt(1-t*t)*Math.sqrt(rnd()),a=rnd()*tau
-      const l=range(.22,.54)*r, v=V(x+radius*C(a),y+t*r*flat,z+radius*S(a))
+      const l=range(.22,.54)*r
+      v.set(x+radius*C(a),y+t*r*flat,z+radius*S(a))
       q.setFromEuler(e.set(rnd()*p,rnd()*p,rnd()*p))
-      leaves.push(world.compose(v,q,V(l*1.38,l,1)).clone())
-      colors.push(new T.Color().setHSL(.19+range(-.024,.098),.34+range(0,.33),Math.max(.073,lightness*(1+.49*t)*range(.68,1.23)),'srgb'))
+      leafMesh.setMatrixAt(sprays,world.compose(v,q,scale.set(l*1.38,l,1)))
+      leafMesh.setColorAt(sprays++,tint.setHSL(.19+range(-.024,.098),.34+range(0,.33),Math.max(.073,lightness*(1+.49*t)*range(.68,1.23)),'srgb'))
     }
   }
   // Tapered and twisting grain, shared between the espalier and the shore trees.
@@ -444,7 +545,7 @@ export function build(K) {
   crown(.35,9.53,.16,2.75,292,.46)
   for(const [x,y,z,r] of stoneClusters)crown(x,y,z,r,15,.32)
   for(let i=0;i<184;i++){
-    const a=range(.95,tau-.95),r=range(20.5,23.5),x=S(a)*r,z=C(a)*r
+    const a=range(.95,tau-.95),r=range(21.25,23.5),x=S(a)*r,z=C(a)*r
     const w=range(.54,1.93)
     boulder(sky,x,.02,z,w,w*range(.65,1.65))
     crown(x,w,z,w,21,.34)
@@ -476,8 +577,8 @@ export function build(K) {
     }
   }
   for(let j=0;j<48;j++)crown(1.54*S(j),1.57,1.54*C(j),.55,16,.39)
-  const leafMesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),greenery,leaves.length)
-  leaves.forEach((m,i)=>{leafMesh.setMatrixAt(i,m);leafMesh.setColorAt(i,colors[i])})
+  if(sprays>leafMesh.count)throw Error('花园叶簇超出预留容量')
+  leafMesh.count=sprays
   leafMesh.userData.live=true
   leafMesh.castShadow=leafMesh.receiveShadow=true
   sky.add(leafMesh)
@@ -500,6 +601,13 @@ export function build(K) {
     const a=j*2.4
     boulder(buck,2.38+1.07*S(a),.04,1.43*C(a)-.7,.36+rnd()*.6,.26+rnd()*.41)
   }
+  for(const {parent,list} of cliffs.values()){
+    const instances=new T.InstancedMesh(rockG,rockMat,list.length)
+    list.forEach(([pose,color],j)=>{instances.setMatrixAt(j,pose);instances.setColorAt(j,color)})
+    instances.castShadow=instances.receiveShadow=true
+    parent.add(instances)
+  }
+  cliffs.clear()
   ball(buck,coat,.12,.966,0,.72,.366,.245,24)
   ball(buck,coat,.566,1,0,.371,.372,.283)
   ball(buck,coat,-.368,.867,0,.253,.339,.26)
@@ -531,10 +639,37 @@ export function build(K) {
     g.addColorStop(0,'rgba(239,247,217,.8)');g.addColorStop(.57,'rgba(224,237,218,.34)');g.addColorStop(1,'rgba(247,250,241,0)')
     ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
   })
+  // Group haze by depth. The soft billboards face both the eye and the water mirror.
   const clouds=[]
-  const haze=(x,y,z,w,h,opacity)=>{
-    const q=new T.Sprite(new T.SpriteMaterial({map:mist,opacity,transparent:true,depthWrite:false}))
-    q.position.set(x,y,z);q.scale.set(w,h,1);sky.add(q);clouds.push([q,x,y])
+  const haze=(...a)=>clouds.push(a)
+  const clock={value:0}
+  function cloudBank(items,start){
+    const plane=new T.PlaneGeometry(1,1)
+    const mat=new T.MeshBasicMaterial({map:mist,transparent:true,depthWrite:false})
+    const bank=new T.InstancedMesh(plane,mat,items.length)
+    const drift=[]
+    items.forEach(([x,y,z,w,h,alpha],j)=>{
+      bank.setMatrixAt(j,new T.Matrix4().makeScale(w,h,1).setPosition(x,y,z))
+      drift.push(start+j,alpha)
+    })
+    plane.setAttribute('drift',new T.InstancedBufferAttribute(new Float32Array(drift),2))
+    mat.onBeforeCompile=shader=>{
+      shader.uniforms.gardenClock=clock
+      shader.vertexShader='attribute vec2 drift;uniform float gardenClock;varying float density;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+        vec3 center=instanceMatrix[3].xyz;
+        center.x+=.52*sin(gardenClock*.17+drift.x);
+        center.y+=.105*cos(gardenClock*.28+4.*drift.x);
+        vec4 mvPosition=modelViewMatrix*vec4(center,1.);
+        mvPosition.xy+=position.xy*vec2(instanceMatrix[0].x,instanceMatrix[1].y);
+        gl_Position=projectionMatrix*mvPosition;
+        density=drift.y;`)
+      shader.fragmentShader='varying float density;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+        diffuseColor.a*=density;
+        #include <opaque_fragment>`)
+    }
+    bank.computeBoundingSphere()
+    bank.boundingSphere.radius+=.6
+    sky.add(bank)
   }
   for(let i=0;i<20;i++){
     const a=range(1.94,4.37),r=20
@@ -551,15 +686,19 @@ export function build(K) {
   })
   fallTex.wrapT=T.RepeatWrapping
   const fall=new T.MeshBasicMaterial({map:fallTex,transparent:true,opacity:.71,depthWrite:false,side:T.DoubleSide})
+  fall.forceSinglePass=true
   const waterfall=group(sky,-10.36,0,-20.4,-.12)
   for(let i=0;i<9;i++){
     const x=(i-4)*.42,l=range(9.6,12.3)
     surface(waterfall,fall,3,20,(u,t)=>[x+(u-.5)*.61*(1-t*.28),t*l,(1-t**7)*2-.32*S(i+u)+.12*S(t*8+i)],1,3)
     haze(x-10.77,1,-18.43,4.8,4,.51)
   }
+  cloudBank(clouds.slice(0,20),0)
+  for(let i=20;i<78;i+=10)cloudBank(clouds.slice(i,Math.min(78,i+10)),i)
+  cloudBank(clouds.slice(78),78)
   // Oblique clipping of the reflected camera keeps the bridge soffits but rejects submerged walls.
   const mirror=new T.PerspectiveCamera(), target=new T.WebGLRenderTarget(640,384)
-  const waterUniforms={clock:{value:0},reflected:{value:target?.texture||null},mirrorVP:{value:new T.Matrix4()},valid:{value:0}}
+  const waterUniforms={clock,reflected:{value:target?.texture||null},mirrorVP:{value:new T.Matrix4()},valid:{value:0}}
   const water=new T.ShaderMaterial({
     uniforms:waterUniforms,
     vertexShader:`varying vec3 vWorld;
@@ -584,17 +723,40 @@ export function build(K) {
   })
   const lake=horizontal(mesh(sky,new T.PlaneGeometry(47,36),water,0,level,-5.6))
   lake.userData.live=true
-  const seen=new T.Matrix4(),vp=new T.Matrix4()
-  let last=-1
+  const seen=new T.Matrix4(),vp=new T.Matrix4(),lakeView=new T.Matrix4()
+  const previousEye=V(),previousLook=V(),look=V()
+  let last=-1,lastLens=0
+  // A horizontal mirror is only sampled below the projected far edge of the lake.
+  // Keep four percent margin for ripples and subframe camera motion without reducing resolution.
+  function mirrorRows(camera){
+    const m=lakeView.multiplyMatrices(camera.matrixWorldInverse,lake.matrixWorld).elements
+    const far=-m[14]+23.5*A(m[2])+18*A(m[6])
+    if(far<=0)return 0
+    const v=camera.matrixWorld.elements,lens=camera.projectionMatrix.elements
+    if(v[5]<=.001||lens[8]||lens[9])return target.height
+    const horizon=((level-camera.position.y)/far+v[9]+A(v[1])/lens[0])*lens[5]/v[5]
+    return Math.min(target.height,Math.ceil((.54+.5*horizon)*target.height))
+  }
   lake.onBeforeRender=(renderer,scene,camera)=>{
     const previous=renderer.getRenderTarget()
     if(K.eco||scene.overrideMaterial){waterUniforms.valid.value=0;return}
     if((previous&&!previous.isBeauty)||camera===mirror||camera.position.y<level+.02||!camera.isPerspectiveCamera)return
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     const now=performance.now()/1000
-    if(waterUniforms.valid.value&&(seen.equals(vp)||now-last<.072))return
+    camera.getWorldDirection(look)
+    if(waterUniforms.valid.value){
+      if(seen.equals(vp))return
+      // Reuse a nearby reflection only while moving on a slow device.
+      if(K.motionScale<=.72&&lastLens===camera.fov&&look.dot(previousLook)>.9992&&previousEye.distanceToSquared(camera.position)<.27)return
+      if(now-last<.072&&lastLens===camera.fov&&look.dot(previousLook)>.9998&&previousEye.distanceToSquared(camera.position)<.0484)return
+    }
+    const rows=mirrorRows(camera)
+    if(rows<=0){waterUniforms.valid.value=0;return}
+    target.scissorTest=rows<target.height
+    target.scissor.set(0,0,target.width,rows)
+    previousEye.copy(camera.position);previousLook.copy(look);lastLens=camera.fov
     seen.copy(vp);last=now
-    const look=camera.getWorldDirection(V()),up=V(0,1,0).transformDirection(camera.matrixWorld)
+    const up=V(0,1,0).transformDirection(camera.matrixWorld)
     mirror.position.setFromMatrixPosition(camera.matrixWorld)
     mirror.position.y=2*level-mirror.position.y
     mirror.up.set(up.x,-up.y,up.z)
@@ -628,45 +790,9 @@ export function build(K) {
   sky.add(motes)
   function tick(t){
     waterUniforms.clock.value=t;fallTex.offset.y=t*.76
-    for(let j=0;j<clouds.length;j++){let [c,x,y]=clouds[j];c.position.x=x+.52*S(t*.17+j);c.position.y=y+.105*C(t*.28+j*4)}
     ripples.children.forEach((o,i)=>o.scale.setScalar((.11+i*.18)*(.94+.19*S(t*1.67-i))))
     motes.rotation.y=t*.006
   }
-  // The collision tests use the same center, wedge extents and stair pitch as the meshes.
-  function ground(x,z) {
-    const u=A(x),v=z-Z,r=H(x,v),a=Math.atan2(u,v)
-    if(z>0)return null
-    if(z>=-9&&u<(z>-.7?1.72:2.2))return Math.min(6,Math.max(0,Math.ceil((-6-z)*3)))*.16
-    if(v>=9.75&&v<=12.19&&u<14.38)return Y
-    if(u<=1.23&&v>=3.2&&v<=10.2)return Y
-    if(u>=3.24&&u<=17.61&&A(v)<=1.21)return Y
-    if(Math.max(u,A(v),(u+A(v))*.70710678)<3.57&&Math.max(u,A(v),(u+A(v))*.70710678)>2.57)return Y
-    if(a>=front&&a<=p&&r>=16.99&&r<=18.67){
-      if(x>0&&A(a-PA)<.216){
-        const tangent=r*S(a-PA),radial=r*C(a-PA)-16.88
-        if(H(tangent,radial+1.12)<.952||H(A(tangent)-3.095,radial)<.56)return null
-      }
-      return Y
-    }
-    return null
-  }
-  function zone(x,z){
-    if(z> -5.7)return '花园门廊'
-    if(z> -8.4)return '白玉石阶'
-    const v=z-Z,r=H(x,v),a=Math.atan2(x,v)
-    if(A(a-PA)<.21&&r>15)return '六角亭'
-    if(r<4.82)return '蟠桃仙树'
-    if(A(a)>2.53&&r>15)return '远山观景台'
-    if(A(a)>.85&&r>15.77)return (x>0?'右':'左')+'百鸟长廊'
-    return v>9.51?'前庭步道':'碧玉瑶池 · 拱桥'
-  }
-  const arc=(a,b,n,r=18)=>Array.from({length:n+1},(_,i)=>pos(a+(b-a)*i/n,r))
-  const paths=[
-    {name:'白玉桥至仙树',points:[[0,0,0],[0,0,-6],...[1,2,3,4,5,6].map(i=>[0,.16*i,-6-(i-.49)/3]),[0,Y,-10],[0,Y,-17.89]]},
-    {name:'右廊经六角亭至远山',points:[...arc(0,p/2,12,3.11),...arc(p/2,PA,23),...arc(PA,p,16).slice(1)]},
-    {name:'经左廊回到仙树',points:[...arc(-p,-p/2,40),...arc(-p/2,0,12,3.11)]},
-    {name:'前庭与左右廊环行',points:[[0,Y,-10],...arc(-front,-p,45),...arc(p,front,45).slice(1),[0,Y,-10]]}
-  ]
   const [ox,oy,oz,os]=orbs.filter(v=>v[2]>1).sort((a,b)=>b[2]-a[2])[0]
   // A tiny furnished room in the foremost sphere. Local +Z faces the bridge.
   const miniature=group(tree,ox,oy,oz,.46);miniature.scale.setScalar(os)
