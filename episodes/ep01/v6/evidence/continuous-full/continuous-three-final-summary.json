@@ -1,0 +1,277 @@
+{
+  "status": "PASS",
+  "scope": "One real production-portal browser game under deterministic observed-step QA, canonical 1→2→3, no reset/fixture/direct scoring, all contacts and scoring through public controls. Does not certify other five permutations or visual perfection.",
+  "src": {
+    "first-live.js": "4ddf9ed4d827f083839aca617667d5d539670a969aa806483a000a48e031ada2",
+    "third-mechanism.js": "b7138572a64083fa13c745b3472bc4730eb23be5db82e730541ba5d77e16b8d4",
+    "main.js": "44cee605a7329ec5c1465d2cadf7bcec949b20d9f68190fe6aec7dc7ebabae34",
+    "world.js": "8c17e8660b9bdf6774fbd9b0efe2758f53345b2b7002cef98c89f864d3cfbd2b",
+    "stage-view.js": "5aedc542d5f260d5671073dbb6e151f194df4f96ff6636704349ce02055f6d26",
+    "final-live.js": "caa2338cd3c64966a1eca20b02dfcd8cad7c9331a363438178653439442b976b",
+    "layout.js": "3d3840defcaad91cb5f30be4961e48ba4b9abc4614c2c8404e831dfba1526bd0",
+    "observed-step.js": "614c49e17f7e84e365c9616a261072991936effaf9090363eda9be0f52a45934",
+    "third-view.js": "ef16390c0f2e2d2427c66e2db6a096faf906f0fd894c18929f02402027a1c71a",
+    "vendor/rigged-cat.js": "1deb683cc55d6549e017966df10df7bc6a1aedcd1155c7cb4946f2dd72d34ef5"
+  },
+  "count": {
+    "publicActions": 191,
+    "observedIntervals": 474,
+    "observedSteps": 20068,
+    "sampledHandTargets": 240,
+    "maxSampledPalmErrorMetres": 0.0017352837621307123,
+    "minimumNonPodActorCentreSeparationMetres": 0.026014600940276265,
+    "maxNonPodActorStepMetres": 0.0071250000000004235,
+    "maxClockIncrementSeconds": 0.07500000000004547,
+    "pageErrors": []
+  },
+  "timeline": {
+    "full_start": {
+      "seconds": 0,
+      "slots": [
+        false,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "six_at_sofa": {
+      "seconds": 70.075,
+      "slots": [
+        false,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "real_paw": {
+      "seconds": 120.1,
+      "slots": [
+        false,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "first_actual_slot": {
+      "seconds": 229.975,
+      "slots": [
+        true,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "six_at_desk": {
+      "seconds": 485.95,
+      "slots": [
+        true,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "second_actual_rescue": {
+      "seconds": 622.825,
+      "slots": [
+        true,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "second_actual_loaded": {
+      "seconds": 703.825,
+      "slots": [
+        true,
+        false,
+        false
+      ],
+      "resourceOK": true
+    },
+    "second_actual_slot": {
+      "seconds": 839.65,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_arrival": {
+      "seconds": 1002.625,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_real_cup": {
+      "seconds": 1002.625,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_real_ring": {
+      "seconds": 1005.625,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_real_light": {
+      "seconds": 1026.25,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_real_lace_caught": {
+      "seconds": 1071.25,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_real_lace_released": {
+      "seconds": 1120.75,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_real_on_axle": {
+      "seconds": 1233.025,
+      "slots": [
+        true,
+        true,
+        false
+      ],
+      "resourceOK": true
+    },
+    "third_actual_slot": {
+      "seconds": 1341.325,
+      "slots": [
+        true,
+        true,
+        true
+      ],
+      "resourceOK": true
+    },
+    "six_real_green": {
+      "seconds": 1449.325,
+      "slots": [
+        true,
+        true,
+        true
+      ],
+      "resourceOK": true
+    },
+    "actual_key_inserted": {
+      "seconds": 1471.975,
+      "slots": [
+        true,
+        true,
+        true
+      ],
+      "resourceOK": true
+    },
+    "six_actual_palms": {
+      "seconds": 1492.9,
+      "slots": [
+        true,
+        true,
+        true
+      ],
+      "resourceOK": true
+    }
+  },
+  "physicalSlots": [
+    {
+      "physicalSlot": 1,
+      "world": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.772,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 2,
+      "world": [
+        -3.72,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.72,
+        2.792
+      ],
+      "y": 0.0132
+    },
+    {
+      "physicalSlot": 3,
+      "world": [
+        -3.668,
+        0.0132,
+        2.792
+      ],
+      "anchor": [
+        -3.668,
+        2.792
+      ],
+      "y": 0.0132
+    }
+  ],
+  "physicalKeyTip": [
+    {
+      "tip": [
+        -3.72,
+        0.015000000000000001,
+        2.885
+      ],
+      "target": [
+        -3.72,
+        0.015,
+        2.885
+      ],
+      "yaw": -1.5707963267948966
+    }
+  ],
+  "final": {
+    "successSeconds": 1492.9,
+    "timeRemainingSeconds": 307.1,
+    "palms": {
+      "aye": 1489.3750000005377,
+      "zhou": 1475.2750000005292,
+      "cheng": 1482.3250000005335,
+      "ji": 1485.8500000005356,
+      "chen": 1492.9000000005399,
+      "lin": 1478.8000000005313
+    },
+    "charges": {
+      "aye": 2,
+      "zhou": 2,
+      "cheng": 0,
+      "ji": 1,
+      "chen": 2,
+      "lin": 2
+    }
+  },
+  "captureCaution": "third-caught/released filenames show chair-loop review camera, not pod_hook; do not present them as lace-release visuals. full data has actual operation/contact proof. Other screenshots capture state after operations, not full motion."
+}

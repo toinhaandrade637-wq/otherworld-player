@@ -1,0 +1,22 @@
+{
+  "scope": "Exact real Playwright session; one full start, no reset or injection; screenshot views are actual final state, not animation proof.",
+  "verifiedBaseCommit": "58707e66f6a42aee5ba2085d2befec5647cbf878",
+  "uncompressedSha256": "994e63358d014b5b8935aedb36c983a6057834abd539026e4b8d9777664ed5eb",
+  "uncompressedBytes": 2010873,
+  "sourceSha256": {
+    "first-live": "4ddf9ed4d827f083839aca617667d5d539670a969aa806483a000a48e031ada2",
+    "third-mechanism": "b7138572a64083fa13c745b3472bc4730eb23be5db82e730541ba5d77e16b8d4",
+    "world": "8c17e8660b9bdf6774fbd9b0efe2758f53345b2b7002cef98c89f864d3cfbd2b",
+    "story": "02c02a761193c4bf028870699a6cb0bc2fa62b1be89968c790019db34241e938",
+    "stage-view": "5aedc542d5f260d5671073dbb6e151f194df4f96ff6636704349ce02055f6d26",
+    "main": "44cee605a7329ec5c1465d2cadf7bcec949b20d9f68190fe6aec7dc7ebabae34"
+  },
+  "stageTimes": {
+    "first_actual_slot": 229.97499999998797,
+    "second_actual_slot": 839.6500000001439,
+    "third_actual_slot": 1341.325000000448,
+    "actual_key_inserted": 1471.9750000005272,
+    "six_actual_palms": 1492.9000000005399
+  },
+  "pageErrors": []
+}

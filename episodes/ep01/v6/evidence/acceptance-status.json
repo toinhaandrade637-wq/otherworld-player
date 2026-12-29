@@ -1,0 +1,237 @@
+{
+  "scope": "evidence checklist, not visual acceptance score",
+  "formalAcceptance": "not_ready",
+  "explanation": "必须全部重要门槛通过且人工视觉审查满意，不能以部分通过的平均分替代。",
+  "gates": [
+    {
+      "id": "entry",
+      "title": "门原址、实体门洞与入口净空",
+      "status": "passed",
+      "measured": {
+        "entry": {
+          "center": [
+            7.932,
+            3.6
+          ],
+          "clearWidth": 1.5,
+          "clearHeight": 2.26,
+          "leafWidth": 0.719,
+          "leafThickness": 0.047,
+          "hingeX": 7.932,
+          "nominalMaxSwingRadius": 0.7243652393647834,
+          "defaultDegrees": 92,
+          "clearSill": 0.009
+        },
+        "widthM": 1.401904697665569,
+        "sweepClearanceM": [
+          2.1756710794362704,
+          1.15864333594086,
+          1.2788025792498063
+        ],
+        "actualPortalWalkM": 5.611787975313206
+      },
+      "requirement": "原中心不动；真实门洞，橙椅/真人/扫地机不撞；实际门户进出",
+      "evidence": "evidence/entry-door"
+    },
+    {
+      "id": "walk",
+      "title": "整屋真实观察动线",
+      "status": "passed",
+      "measured": {
+        "stations": 19,
+        "routeM": 46.17707565421902,
+        "portalInputs": 6,
+        "observedClockStep": {
+          "focus": {
+            "position": [
+              -3.607,
+              0.0844,
+              2.896
+            ],
+            "target": [
+              -3.7020000000000004,
+              0.0324,
+              2.896
+            ],
+            "distance": 0.10830050784737826,
+            "occluded": false,
+            "angle": 0
+          },
+          "camera": {
+            "position": [
+              -3.7685000000000013,
+              0.0844,
+              2.896
+            ],
+            "target": [
+              -3.673500000000001,
+              0.0324,
+              2.896
+            ],
+            "distance": 0.10830050784737826,
+            "occluded": false,
+            "angle": 0
+          },
+          "observedDt": 0.2999999999999998,
+          "walkDistance": 0.028499999999999304,
+          "expectedDistance": 0.028499999999999998,
+          "unchanged": true,
+          "chips": [
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "requirement": "真实机位、全屋路径、人高与3cm碰撞、不改变游戏状态",
+      "evidence": "evidence/whole-room/integrated-proof.json"
+    },
+    {
+      "id": "software-performance",
+      "title": "实际目标设备交互性能",
+      "status": "pending",
+      "measured": {
+        "softwareInputVerified": true,
+        "windowsGpuVerified": false
+      },
+      "requirement": "需目标Windows/GPU实际连续键鼠帧率和输入延迟，不用软件浏览器一次按钮测试代替",
+      "evidence": "evidence/entry-door/walk-ui-proof.json"
+    },
+    {
+      "id": "props",
+      "title": "实物构造与微距接触材质",
+      "status": "partial",
+      "measured": {
+        "sameCameraAB": 4,
+        "materialClasses": 656,
+        "knownRemaining": "玻璃实反射、布面手部穿透、完整参考审查"
+      },
+      "requirement": "材料符合实物逻辑，所有光路真实，曝光/反射与支撑真实；不允许靠阴影遮穿模",
+      "evidence": "tests/MICRO_CONTACT_SCOPE.md"
+    },
+    {
+      "id": "light",
+      "title": "灯光与完整画面质感",
+      "status": "partial",
+      "measured": {
+        "knownDefect": "面积光候选已因错误粉椅遮挡拒绝，当前仍未达照片/影视级"
+      },
+      "requirement": "同机位真实A/B、真实阴影与反射、视觉细节逐件对照参考，人工复审所有异常",
+      "evidence": "tests/LIGHTING_CANDIDATE_REVIEW.md"
+    },
+    {
+      "id": "actors",
+      "title": "六人物动线与剧本物证",
+      "status": "partial",
+      "measured": {
+        "knownRemaining": "导演双鞋手锚、脚背截鞋、不同朝向猫初始压芯、布面非承重手穿透"
+      },
+      "requirement": "关键每一物件归属可追溯，真实手掌毫米接触，真实脚底/体碰撞及原剧本物证",
+      "evidence": "tests/ROUND3_ENTRY_AND_PHYSICS.md"
+    },
+    {
+      "id": "canonical",
+      "title": "一次真实起跑三芯至六掌",
+      "status": "passed",
+      "measured": {
+        "slots": [
+          229.97499999998797,
+          839.6500000001439,
+          1341.325000000448
+        ],
+        "slotBits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "terminalSeconds": 1492.9000000005399,
+        "palmCount": 6,
+        "maxSampledPalmErrorM": 0.0017352837621307123,
+        "minSampledActorGapM": 0.026014600940276265,
+        "actions": 669,
+        "contactSamples": 179,
+        "noPageErrors": true,
+        "physicalSlots": [
+          {
+            "physicalSlot": 1,
+            "world": [
+              -3.772,
+              0.0132,
+              2.792
+            ],
+            "anchor": [
+              -3.772,
+              2.792
+            ],
+            "y": 0.0132
+          },
+          {
+            "physicalSlot": 2,
+            "world": [
+              -3.72,
+              0.0132,
+              2.792
+            ],
+            "anchor": [
+              -3.72,
+              2.792
+            ],
+            "y": 0.0132
+          },
+          {
+            "physicalSlot": 3,
+            "world": [
+              -3.668,
+              0.0132,
+              2.792
+            ],
+            "anchor": [
+              -3.668,
+              2.792
+            ],
+            "y": 0.0132
+          }
+        ],
+        "physicalKey": {
+          "tip": [
+            -3.72,
+            0.015000000000000001,
+            2.885
+          ],
+          "target": [
+            -3.72,
+            0.015,
+            2.885
+          ],
+          "yaw": -1.5707963267948966
+        }
+      },
+      "requirement": "一次真实起跑，无重置/赠芯/导演或注入，三个真实槽、钥与六本人掌，1800秒内；同一资源连续",
+      "evidence": "evidence/continuous-full/continuous-three-final-proof.json.gz"
+    },
+    {
+      "id": "free-orders",
+      "title": "全部六种实际自由取芯顺序",
+      "status": "partial",
+      "measured": {
+        "controllerPreflight": 6,
+        "actualFullPermutations": 1,
+        "note": "控制器预飞包含分场姿态注入；正式必须六个实际会话各自从起跑至终段"
+      },
+      "requirement": "123/132/213/231/312/321分别真实完成，不能把夹具算验收",
+      "evidence": "tests/free_order_permutation_browser.py"
+    }
+  ]
+}
