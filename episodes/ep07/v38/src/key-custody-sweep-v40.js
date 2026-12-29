@@ -10,7 +10,7 @@
  function cellRange(b,fn){if(clip){if(!clip.intersectsBox(b))return;b=b.clone().intersect(clip);}for(let x=Math.floor(b.min.x/step);x<=Math.floor(b.max.x/step);x++)for(let y=Math.floor(b.min.y/step);y<=Math.floor(b.max.y/step);y++)for(let z=Math.floor(b.min.z/step);z<=Math.floor(b.max.z/step);z++)fn(x+'|'+y+'|'+z)}
  function tris(o,fn){o.updateWorldMatrix(true,false);const g=o.geometry,a=g.attributes.position,I=g.index,N=I?I.count:a.count,world=inv.clone().multiply(o.matrixWorld);for(let i=0;i<N;i+=3){const t=new T.Triangle(...[0,1,2].map(j=>V().fromBufferAttribute(a,I?I.getX(i+j):i+j).applyMatrix4(world)));fn(t,o);}}
  function insert(o){if(!o.isMesh||o.isInstancedMesh||!o.geometry?.attributes?.position||uid.has(o.uuid))return;uid.add(o.uuid);
-  if(o.name==='identical_privacy_flap'){dynamic.push(o);return;}
+  if(o.name==='identical_privacy_flap'||o.name==='opaque_output_mouth_leaf'){dynamic.push(o);return;}
   tris(o,(t,o)=>{const b=new T.Box3().setFromPoints([t.a,t.b,t.c]),r={t,b,mesh:o,id:triangleCount++};cellRange(b,k=>{let c=cells.get(k);if(!c)cells.set(k,c=[]);c.push(r)})})
  }
  obstacles.forEach(insert);

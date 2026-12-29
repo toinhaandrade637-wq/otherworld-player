@@ -28,6 +28,7 @@ function create(T,{keys,actors,cast,Game,scene}={}){
  function receive(id,actor,hand){const e=entries.get(id),s=e?.shuttle;if(!e||e.phase!=='transit'||actor!==e.receiver||!s?.active?.released||s.key!==e.key||s.active.progress<1-1e-6||s.active.jaws>.00001||s.active.extension<s.stroke-.0001||s.active.presentation<.9999)return false;
   return setHeld(e,actor,hand);}
  function returned(id,actor,hand){const e=entries.get(id),s=e?.shuttle;if(!e||e.phase!=='transit'||actor!==e.source||!s?.active?.returning||s.active.seated||s.active.released||s.active.progress>1e-6||s.key!==e.key)return false;return setHeld(e,actor,hand,{attach:true});}
+ function cancelBeforeRelease(id,actor,hand){const e=entries.get(id),s=e?.shuttle;if(!e||e.phase!=='transit'||actor!==e.source||!s?.active||s.active.seated||s.active.released||s.active.progress>1e-7||s.key!==e.key)return false;return setHeld(e,actor,hand);}
  function verify(id){const e=entries.get(id);if(!e||e.phase!=='held')return{ok:false,phase:e?.phase||'unknown'};const w=native(e,e.holder,e.hand);const stable=!!w&&e.key.parent===w.parent&&e.rig===w.rig&&e.key.position.distanceTo(e.frame.p)<1e-6&&e.key.quaternion.angleTo(e.frame.q)<1e-5&&e.key.scale.distanceTo(e.frame.s)<1e-6;
   return{ok:!!(stable&&w?.contact&&w.attached),phase:e.phase,keyUUID:e.key.uuid,holderId:e.holder,rigUUID:e.rig.uuid,hand:e.hand,actualHandContact:!!w?.contact,attached:!!w?.attached,stable,markerError:w?.markerError,surface:w?.surface};}
  // Use after actual actor animation update to preserve the physical closed
@@ -35,6 +36,6 @@ function create(T,{keys,actors,cast,Game,scene}={}){
  // Refuse if actor was replaced, hold changed or its contact is invalid.
  function maintain(id){const e=entries.get(id);if(!e||e.phase!=='held')return false;const n=cast.native(e.rig),fold=n?.[e.hand==='L'?'foldL':'foldR'];if(!fold)return false;fold.quaternion.copy(e.frame.fold);e.rig.updateWorldMatrix(true,true);return verify(id).ok;}
  function rows(){return [...entries.keys()].map(id=>({id,...verify(id),uuid:entries.get(id).key.uuid}));}
- return Object.freeze({issue,begin,receive,returned,verify,maintain,rows,physicallyCertified:false});}
+ return Object.freeze({issue,begin,receive,returned,cancelBeforeRelease,verify,maintain,rows,physicallyCertified:false});}
 G.EP07NativeKeyLedgerV42={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07NativeKeyLedgerV42;
 })(typeof window!=='undefined'?window:globalThis);

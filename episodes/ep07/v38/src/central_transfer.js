@@ -20,23 +20,97 @@ G.EP07V61RoomCollision={install};if(typeof module==='object'&&module.exports)mod
  const carriers={original:makeTongue('unique original input rail tongue'),mirror:makeTongue('unique mirror input rail tongue')};
  for(let [id,o] of [['original',original],['mirror',mirror]]){let c=carriers[id];c.group.add(o);o.position.set(0,0,-.008);o.rotation.set(0,Math.PI/2,0);o.visible=true;let back=new T.Mesh(new T.BoxGeometry(.128,.135,.012),seal);back.position.set(0,0,.016);c.group.add(back);c.marker=o;}
  station.routePhysicalMarkers.shipHeadOwned=true;
- // Real physical opaque tongue-service shaft; route tables never change visibility.
+ // Permanent neutral casing: opaque marine plate, physically seam-closed.
+ // The existing guide/tongue geometry and all source/output datums remain.
  const housing=new T.Group();housing.name='same opaque track service enclosure';g.add(housing);
- function plate(name,p,size){let o=new T.Mesh(new T.BoxGeometry(...size),seal);o.name=name;o.position.copy(V(...p));housing.add(o);return o;}
- // Housing must remain an explicitly isolated prototype until full collision/shore integration.
- plate('fixed port-facing opaque side',[-3.97,-.60,7.58],[.06,5.89,1.55]);plate('fixed offshore opaque wall',[-2.67,-.60,8.45],[2.57,5.89,.06]);plate('fixed high opaque hood',[-2.67,2.365,7.58],[2.57,.06,1.55]);plate('fixed low opaque hood',[-2.67,-3.565,7.58],[2.57,.06,1.55]);
- // Real nontransparent front wall with two source throat apertures, and
- // physical outlet passes cut from right side. No blanket alpha glass.
+ const paint=new T.MeshStandardMaterial({name:'marine epoxy service shaft paint',color:0x68787c,metalness:.09,roughness:.75,side:T.DoubleSide}),joint=new T.MeshStandardMaterial({name:'marine sealed weld seam and gasket',color:0x394540,metalness:.03,roughness:.89}),fastener=new T.MeshStandardMaterial({name:'marine satin captive flange fastener',color:0x9ba5a2,metalness:.80,roughness:.48}),supportMat=new T.MeshStandardMaterial({name:'marine welded load-bearing bracket primer and paint',color:0x656f6d,metalness:.12,roughness:.69});
+ // Low-frequency oxide-free paint variation, subtle drip streaks and true
+ // roughness variation; no baked illumination or texture-mapped fake geometry.
+ function finishMaps(){const W=256,H=256,c=new Uint8Array(W*H*4),r=new Uint8Array(c.length),n=new Uint8Array(c.length),height=new Float32Array(W*H);
+  const hash=(i,j)=>{let h=Math.imul(i+317,374761393)^Math.imul(j+911,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){let k=(j*W+i)*4,u=i/W,v=j/H,l=3*Math.sin(u*17+v*2.5)+2.4*Math.sin(u*61-v*4)+2*(hash(i,j)-.5),d=hash(i,j)-.5;
+   const salt=9*Math.exp(-Math.pow((v-.600)/.045,2))*(.35+.65*hash(i>>2,11)),wet=5*Math.exp(-Math.pow((v-.55)/.10,2));c[k]=Math.round(104+l+salt-wet);c[k+1]=Math.round(119+l+salt-wet);c[k+2]=Math.round(124+l+salt-wet);c[k+3]=255;r[k]=r[k+1]=r[k+2]=Math.round(179+7*l+7*d);r[k+3]=255;height[j*W+i]=d*.00008;}
+  const at=(i,j)=>height[((j+H)%H)*W+(i+W)%W];for(let j=0;j<H;j++)for(let i=0;i<W;i++){let k=(j*W+i)*4,a=(at(i+1,j)-at(i-1,j))*64,b=(at(i,j+1)-at(i,j-1))*64,l=Math.hypot(a,b,1);n[k]=Math.round(127.5-127.5*a/l);n[k+1]=Math.round(127.5-127.5*b/l);n[k+2]=Math.round(127.5+127.5/l);n[k+3]=255;}
+  function tex(data,color){let t=new T.DataTexture(data,W,H,T.RGBAFormat);t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;}
+  paint.map=tex(c,true);paint.roughnessMap=tex(r,false);paint.normalMap=tex(n,false);paint.color.setHex(0xffffff);paint.roughness=1;paint.normalScale.set(.7,.7);paint.userData.marineFinish='sealed marine epoxy';
+ }
+ finishMaps();
+ function metreUV(o){const g0=o.geometry,p=g0.attributes.position,n=g0.attributes.normal,uv=g0.attributes.uv;if(!p||!n||!uv)return;for(let i=0;i<p.count;i++){const x=p.getX(i)+o.position.x,y=p.getY(i)+o.position.y,z=p.getZ(i)+o.position.z,ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));uv.setXY(i,ax>az&&ax>ay?(z-zFront)/(zBack-zFront):(x-xL)/(xR-xL),ay>az&&ay>ax?(z-zFront)/(zBack-zFront):(y-yL)/(yH-yL));}uv.needsUpdate=true;}
+ function plate(name,p,size,mat=paint,parent=housing){let o=new T.Mesh(new T.BoxGeometry(...size),mat);o.name=name;o.position.copy(V(...p));o.castShadow=o.receiveShadow=true;parent.add(o);if(mat===paint)metreUV(o);return o;}
+ const xL=-4.000,xR=-1.0425,yL=-3.595,yH=2.395,zFront=7.0925,zBack=8.480,cx=(xL+xR)/2,cY=(yL+yH)/2,cz=(zFront+zBack)/2;
+ // Actual steel face overlaps corner seams instead of leaving a 0.29m
+ // opening on the offshore/right joint. The inward baffle retains mouths.
+ plate('fixed port-facing opaque side',[xL+.03,cY,cz],[.06,yH-yL,zBack-zFront]);
+ plate('fixed high opaque hood',[cx,yH-.03,cz],[xR-xL,.06,zBack-zFront]);plate('fixed low opaque hood',[cx,yL+.03,cz],[xR-xL,.06,zBack-zFront]);
+ // The offshore face is the removable yard-service hatch face. Real steel
+ // is split around each access panel; gasket overlaps the through seam.
+ const hatchX=-2.52,hw=.94,hh=.94,hatchYs=[-2.83,1.63],zWall=8.45,px0=xL+.03,px1=xR;
+ let xs=[px0,hatchX-hw/2,hatchX+hw/2,px1],ys2=[yL,...hatchYs.flatMap(y=>[y-hh/2,y+hh/2]),yH];
+ for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys2.length-1;j++){const isHatch=i===1&&(j===1||j===3);if(!isHatch)plate('fixed offshore opaque structural plate',[(xs[i]+xs[i+1])/2,(ys2[j]+ys2[j+1])/2,zWall],[xs[i+1]-xs[i],ys2[j+1]-ys2[j],.06]);}
+ const serviceHatches=[];
+ function bolt(x,y,z){let o=new T.Mesh(new T.CylinderGeometry(.012,.012,.017,6),fastener);o.rotation.x=Math.PI/2;o.position.set(x,y,z);o.name='sealed captive stainless fastener';o.castShadow=o.receiveShadow=true;housing.add(o);}
+ for(let y of hatchYs){
+  let h=plate('actual removable offshore service hatch plate',[hatchX,y,zWall],[hw-.006,hh-.006,.06]);serviceHatches.push(h);
+  for(let s of [-1,1]){
+   plate('physical compressed vertical hatch seal',[hatchX+s*hw/2,y,8.486],[.022,hh+.018,.018],joint);
+   plate('physical compressed horizontal hatch seal',[hatchX,y+s*hh/2,8.486],[hw+.018,.022,.018],joint);
+   for(let d of [-1,1])bolt(hatchX+s*(hw/2-.06),y+d*(hh/2-.06),8.482);
+   // Real structural hat-section reinforcement welded outside the skin.
+   plate('offshore hatch supporting flat-bar stiffener',[hatchX+s*(hw/2+.11),y,8.49],[.045,hh+.19,.035],supportMat);
+  }
+ }
+ // Corner closing bars and symmetric transverse welded stiffeners. No
+ // route-dependent color, exposed original marker, or glowing decoration.
+ for(let x of [xL+.035,xR-.034])plate('offshore welded corner seam',[x,cY,8.486],[.055,yH-yL,.022],joint);
+ for(let y of [-2.45,-.60,1.25])plate('welded transverse casing stiffener',[cx,y,8.49],[xR-xL-.08,.045,.027],supportMat);
+ // Fixed front and right plates preserve the source/output datum geometry.
  function panelX(name,x,ya,yb,za,zb){if(yb>ya&&zb>za)plate(name,[x,(ya+yb)/2,(za+zb)/2],[.055,yb-ya,zb-za]);}
- const openY=[[-2.30,-2.00],[1.045,1.345]],ys=[-3.535,openY[0][0],openY[0][1],openY[1][0],openY[1][1],2.335];for(let i=0;i<ys.length-1;i++){let hole=i===1||i===3;panelX('actual fixed side outlet casing',-1.07,ys[i],ys[i+1],hole?7.32:6.95,8.42);if(hole)panelX('outlet short forward lip',-1.07,ys[i],ys[i+1],6.95,7.00);}
- const cy=[P.lower.y,P.upper.y],bounds=[-3.535,cy[0]-.16,cy[0]+.16,cy[1]-.16,cy[1]+.16,2.335];function panelZ(name,xa,xb,ya,yb){if(xb>xa&&yb>ya)plate(name,[(xa+xb)/2,(ya+yb)/2,7.12],[xb-xa,yb-ya,.055]);}
- for(let i=0;i<bounds.length-1;i++){let hole=i===1||i===3;if(!hole)panelZ('actual opaque throat casing',-3.94,-1.10,bounds[i],bounds[i+1]);else{panelZ('actual left throat jamb',-3.94,-2.61,bounds[i],bounds[i+1]);panelZ('actual right throat jamb',-2.19,-1.10,bounds[i],bounds[i+1]);}}
- for(let y of cy){for(let x of [-2.62,-2.18])plate('matte baffled source throat side',[x,y,7.04],[.04,.34,.26]);for(let dy of [-.18,.18])plate('matte source throat cap',[-2.4,y+dy,7.04],[.46,.04,.26]);}
-
+ const openY=[[-2.30,-2.00],[1.045,1.345]],ys=[yL,openY[0][0],openY[0][1],openY[1][0],openY[1][1],yH];for(let i=0;i<ys.length-1;i++){let hole=i===1||i===3;panelX('actual fixed side outlet casing',-1.07,ys[i],ys[i+1],hole?7.32:6.95,zBack);if(hole)panelX('outlet short forward lip',-1.07,ys[i],ys[i+1],6.95,7.00);}
+ const cy=[P.lower.y,P.upper.y],frontOpenings=[
+  ...cy.map(y=>({x0:-2.61,x1:-2.19,y0:y-.16,y1:y+.16})),
+  ...['upper','lower'].map(face=>({x0:E[face].x-.215,x1:E[face].x+.215,y0:E[face].y-.13,y1:E[face].y+.13}))
+ ];
+ const fx=[-3.94,...frontOpenings.flatMap(q=>[q.x0,q.x1]),-1.0975].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>1e-6),fy=[yL,...frontOpenings.flatMap(q=>[q.y0,q.y1]),yH].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>1e-6);
+ for(let i=0;i<fx.length-1;i++)for(let j=0;j<fy.length-1;j++){const x=(fx[i]+fx[i+1])/2,y=(fy[j]+fy[j+1])/2;if(!frontOpenings.some(o=>x>o.x0&&x<o.x1&&y>o.y0&&y<o.y1))plate('actual opaque throat casing',[x,y,7.12],[fx[i+1]-fx[i],fy[j+1]-fy[j],.055]);}
+ for(let y of cy){
+  for(let x of [-2.62,-2.18])plate('matte baffled source throat side',[x,y,7.04],[.04,.34,.26],seal);
+  for(let dy of [-.18,.18])plate('matte source throat cap',[-2.4,y+dy,7.04],[.46,.04,.26],seal);
+  // The existing .33x.25m shutter had a wider throat than its leaf.
+  // An overlapping physical seat frame retains a 0.30 x 0.22 metre clear
+  // aperture, sufficient for the real 0.128x0.135m marker/tongue.
+  for(let s of [-1,1]){
+   plate('actual source shutter side seat',[-2.4+s*.181,y,6.900],[.062,.34,.032],seal);
+   plate('actual source shutter cap seat',[-2.4,y+s*.145,6.900],[.36,.070,.032],seal);
+  }
+ }
+ // Two independent identical outlet shutters physically slide on the outer
+ // side of the right wall, neutral and linked only to same-face openness.
+ const outputPrivacy={};for(const face of ['upper','lower']){const y=face==='upper'?1.195:-2.15,leaf=plate('identical neutral actual outlet shutter '+face,[-1.029,y,7.16],[.026,.34,.36],seal);
+  const e=E[face],frontLeaf=plate('actual identical front outlet closure '+face,[e.x,e.y,6.874],[.47,.30,.026],seal);
+   outputPrivacy[face]={leaf,y,frontLeaf,frontY:e.y};
+   // 0.43x0.26m slot remains true clearance, with physical outer shutter
+   // and guides clearing rotation of both output tongues.
+   for(let dx of [-.249,.249])plate('front output closure welded vertical track',[e.x+dx,e.y+.19*sg[face],6.98],[.025,.69,.24],supportMat);for(let z of [6.969,7.351])plate('actual outlet shutter welded exterior guide',[-1.028,y+.19*sg[face],z],[.035,.69,.020],supportMat);
+ }
+ // Four paired welded cantilever brackets land on the *actual* ship skin.
+ // They live below the deck lips, outside the legitimate standing surface.
+ const mounts=[],hullSkin=root.getObjectByName('hull.curved_plates_1');
+ root.updateWorldMatrix(true,true);
+ function hullHit(x,y){if(!hullSkin)return null;const r=new T.Raycaster(root.localToWorld(V(x,y,9.5)),V(0,0,-1).transformDirection(root.matrixWorld),0,7),hits=r.intersectObject(hullSkin,false);return hits[0]?root.worldToLocal(hits[0].point.clone()):null;}
+ function weldPoint(x,y){const h=hullHit(x,y);if(!h)return null;plate('actual hull welded bracket foot',[x,y,h.z+.008],[.19,.18,.035],supportMat);return h;}
+ function beamBetween(name,A,B,w,h){const d=B.clone().sub(A);let o=new T.Mesh(new T.BoxGeometry(w,h,d.length()),supportMat);o.position.copy(A).lerp(B,.5);o.quaternion.setFromUnitVectors(V(0,0,1),d.normalize());o.name=name;o.castShadow=o.receiveShadow=true;housing.add(o);return o;}
+ for(let x of [-3.73,-1.39])for(let s of [-1,1]){const y=-.60+s*1.53,foot=weldPoint(x,y),braceFoot=weldPoint(x,y-s*.32);
+  if(!foot||!braceFoot)throw Error('service enclosure support has no actual hull skin '+x+' '+y);
+  const end=V(x,y,7.09);
+  beamBetween('actual cantilever casing support girder',foot.clone().add(V(0,0,.019)),end,.115,.11);
+  beamBetween('actual triangulated casing support brace',braceFoot.clone().add(V(0,0,.019)),end,.075,.075);
+  plate('actual casing bracket seat plate',[x,y,7.098],[.20,.19,.036],supportMat);
+  mounts.push({x,y,foot:foot.toArray(),braceFoot:braceFoot.toArray(),end:end.toArray(),hullUUID:hullSkin.uuid});
+ }
  // Real opaque source slit shutters, one per physical window. The marker
  // remains the same physical object, never hidden by changing marker.visible.
  const sourceSeals={};for(let face of ['upper','lower']){let c=P[face],s=new T.Group();s.name='actual neutral source port shield '+face;g.add(s);s.position.set(c.x,c.y,c.z-.10);let blade=new T.Mesh(new T.BoxGeometry(.33,.25,.027),seal);blade.name='actual opaque source rail inspection shutter';s.add(blade);for(let x of [-.18,.18]){let r=new T.Mesh(new T.BoxGeometry(.025,.64,.038),iron);r.name='actual source shutter guide';r.position.set(x,sg[face]*.15,0);s.add(r);}sourceSeals[face]={s,blade};}
- function setSourceOpen(face,value){let q=Math.max(0,Math.min(1,+value||0));sourceSeals[face].blade.position.y=sg[face]*.31*q;sourceSeals[face].s.updateWorldMatrix(true,true);return q;}
+ function setSourceOpen(face,value){let q=Math.max(0,Math.min(1,+value||0));sourceSeals[face].blade.position.y=sg[face]*.31*q;sourceSeals[face].s.updateWorldMatrix(true,true);outputPrivacy[face].leaf.position.y=outputPrivacy[face].y+sg[face]*.36*q;outputPrivacy[face].leaf.updateWorldMatrix(true,false);outputPrivacy[face].frontLeaf.position.y=outputPrivacy[face].frontY+sg[face]*.34*q;outputPrivacy[face].frontLeaf.updateWorldMatrix(true,false);return q;}
  function closeSources(){setSourceOpen('upper',0);setSourceOpen('lower',0);}
 const state={source:{original:'upper',mirror:'lower'},route:{upper:'upper',lower:'lower'},moving:false};
  function seat(id,input,output){let c=carriers[id];c.group.position.copy(P[input]);c.group.rotation.set(0,ang*signs[output],0);}
@@ -44,12 +118,15 @@ const state={source:{original:'upper',mirror:'lower'},route:{upper:'upper',lower
  function setDockPermutation(originalInput,originalOutput){if(state.moving)throw Error('physical rail is still moving');if(!P[originalInput]||!E[originalOutput])throw Error('actual input/output frame required');if(originalInput!==state.source.original)throw Error('source cabin changed: explicit physical exchange required');let mi=originalInput==='upper'?'lower':'upper',mo=originalOutput==='upper'?'lower':'upper';state.route={[originalInput]:originalOutput,[mi]:mo};seat('original',originalInput,originalOutput);seat('mirror',mi,mo);seatOut(originalOutput,originalInput);seatOut(mo,mi);root.updateMatrixWorld(true);return state;}
  // Physical exchange path through two distinct vertical guide lanes. The
  // exact track circuit is moved with the same original/mirror mesh; no clone.
- function exchangePlan(){let a=state.source.original,b=state.source.mirror,rows=[],r=(id,A,B,dt)=>rows.push({id,A,B,dt});let A=P[a],B=P[b],ag=V(-2.78,A.y,7.52),bg=V(-3.57,B.y,7.92),ag2=V(ag.x,B.y,ag.z),bg2=V(bg.x,A.y,bg.z);r('mirror',B,bg,1.2);r('original',A,ag,.85);r('original',ag,ag2,3.0);r('mirror',bg,bg2,3.0);r('original',ag2,B,.85);r('mirror',bg2,A,1.2);let total=rows.reduce((n,r)=>n+r.dt,0);return {rows,motionTotal:total,total:total+.45,a,b};}
- function applyExchange(plan,t){state.moving=true;let poses={original:P[plan.a].clone(),mirror:P[plan.b].clone()},elapsed=0;for(let r of plan.rows){if(t>=elapsed+r.dt)poses[r.id]=r.B.clone();else if(t>=elapsed){let u=(t-elapsed)/r.dt;poses[r.id]=r.A.clone().lerp(r.B,u*u*(3-2*u));break;}else break;elapsed+=r.dt;}for(let [id,v] of Object.entries(poses)){let c=carriers[id];c.group.position.copy(v);let dest=id==='original'?plan.b:plan.a,settle=Math.max(0,Math.min(1,(t-plan.motionTotal)/.45));c.group.rotation.y=ang*signs[state.route[dest]||dest]*settle*settle*(3-2*settle);}root.updateMatrixWorld(true);if(t>=plan.total){state.source={original:plan.b,mirror:plan.a};state.moving=false;return setDockPermutation(plan.b,state.route[plan.b]||plan.b);}return state;}
+ function exchangePlan(){let a=state.source.original,b=state.source.mirror,rows=[],r=(id,A,B,dt)=>rows.push({id,A,B,dt});let A=P[a],B=P[b],ag=V(-2.78,A.y,7.52),bg=V(-3.57,B.y,7.92),ag2=V(ag.x,B.y,ag.z),bg2=V(bg.x,A.y,bg.z);// Pass the actual opaque throat square-on before lateral exchange. The
+  // original diagonal entered the steel side jamb with the real marker.
+  const aIn=V(A.x,A.y,7.31),bIn=V(B.x,B.y,7.31);
+  r('mirror',B,bIn,.36);r('mirror',bIn,bg,.84);r('original',A,aIn,.32);r('original',aIn,ag,.53);r('original',ag,ag2,3.0);r('mirror',bg,bg2,3.0);r('original',ag2,bIn,.53);r('original',bIn,B,.32);r('mirror',bg2,aIn,.84);r('mirror',aIn,A,.36);let total=rows.reduce((n,r)=>n+r.dt,0),resetDuration=.20,startAngles={original:carriers.original.group.rotation.y,mirror:carriers.mirror.group.rotation.y};for(let r of rows)r.dt*=((total-resetDuration)/total);return {rows,motionTotal:total,total:total+.45,a,b,resetDuration,startAngles};}
+ function applyExchange(plan,t){state.moving=true;let poses={original:P[plan.a].clone(),mirror:P[plan.b].clone()},elapsed=plan.resetDuration;for(let r of plan.rows){if(t>=elapsed+r.dt)poses[r.id]=r.B.clone();else if(t>=elapsed){let u=(t-elapsed)/r.dt;poses[r.id]=r.A.clone().lerp(r.B,u*u*(3-2*u));break;}else break;elapsed+=r.dt;}for(let [id,v] of Object.entries(poses)){let c=carriers[id];c.group.position.copy(v);let dest=id==='original'?plan.b:plan.a,settle=Math.max(0,Math.min(1,(t-plan.motionTotal)/.45));let reset=Math.max(0,Math.min(1,t/plan.resetDuration));reset=reset*reset*(3-2*reset);c.group.rotation.y=plan.startAngles[id]*(1-reset)+ang*signs[state.route[dest]||dest]*settle*settle*(3-2*settle);}root.updateMatrixWorld(true);if(t>=plan.total){state.source={original:plan.b,mirror:plan.a};state.moving=false;return setDockPermutation(plan.b,state.route[plan.b]||plan.b);}return state;}
  function switchPlan(originalOutput){if(state.moving)throw Error('physical rail already moving');if(!E[originalOutput])throw Error('physical output required');let a=state.source.original,b=state.source.mirror,mo=originalOutput==='upper'?'lower':'upper';return{a,b,originalOutput,mo,old:{...state.route},duration:.65};}
 function applySwitch(p,t){let q=Math.max(0,Math.min(1,t/p.duration));q=q*q*(3-2*q);state.moving=q<1;for(let [id,f,output] of [['original',p.a,p.originalOutput],['mirror',p.b,p.mo]])carriers[id].group.rotation.y=ang*(signs[p.old[f]]*(1-q)+signs[output]*q);for(let [o,input] of [[p.originalOutput,p.a],[p.mo,p.b]]){let oldInput=Object.keys(p.old).find(k=>p.old[k]===o);outputs[o].group.rotation.y=-ang*(signs[oldInput]*(1-q)+signs[input]*q);}root.updateMatrixWorld(true);if(q===1){state.moving=false;return setDockPermutation(p.a,p.originalOutput);}return state;}
 function contacts(){let result=[];for(let [id,input] of Object.entries(state.source)){let out=state.route[input],b=branch[input+'|'+out],c=carriers[id],o=outputs[out];result.push({id,input,out,startGap:root.worldToLocal(c.tip.getWorldPosition(V())).distanceTo(b.points[0]),endGap:root.worldToLocal(o.tip.getWorldPosition(V())).distanceTo(b.points.at(-1)),sourceUUID:c.marker.uuid});}return result;}
- setDockPermutation('upper','upper');return{group:g,housing,carriers,outputs,branch,state,sourcePorts:P,outputPorts:E,sourceEnd,outEnd,setDockPermutation,exchangePlan,applyExchange,switchPlan,applySwitch,contacts,sourceSeals,setSourceOpen,closeSources};}
+ setDockPermutation('upper','upper');return{group:g,housing,serviceHatches,mounts,outputPrivacy,carriers,outputs,branch,state,sourcePorts:P,outputPorts:E,sourceEnd,outEnd,setDockPermutation,exchangePlan,applyExchange,switchPlan,applySwitch,contacts,sourceSeals,setSourceOpen,closeSources};}
 G.EP07V61RailCoupling={build};if(typeof module==='object'&&module.exports)module.exports=G.EP07V61RailCoupling;})(typeof window!=='undefined'?window:globalThis);
 
 /* Independent real local berth adapter. Do not call until actual docking and

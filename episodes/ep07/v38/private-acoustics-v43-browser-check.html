@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>V43 private acoustic routing QA (not game UI)</title>
+<button id="run">Run actual audio QA</button><pre id="report"></pre>
+<script src="src/private-acoustics-v43.js"></script><script src="src/physical-recorder-v41.js"></script>
+<script>
+'use strict';const F=['upper','lower'],A=EP07PrivateAcousticsV43;
+function assert(v,m){if(!v)throw Error(m);}
+function makeProof(f,d){return {ok:true,sourceFace:f,destinationFace:d,sourceId:'orig:'+f,receiverId:'mirror:'+d,sourceRig:'rigS-'+f,receiverRig:'rigR-'+d,sourceActorUUID:'actorS-'+f,receiverActorUUID:'actorR-'+d,sourceUUID:'portS-'+f,receiverUUID:'portR-'+f+'-'+d,side:f==='upper'?'original':'mirror',station:2,visit:1,elapsed:195,dockEnd:210};}
+const zeros=(b,i)=>Math.abs(b[i])<1e-5, near=(a,b)=>Math.abs(a-b)<1e-4;
+async function digital(){
+ const c=new OfflineAudioContext(6,4096,48000),p={};for(const f of F)for(const d of F)p[f+':'+d]=makeProof(f,d);
+ p['lower:upper'].ok=false;
+ const g=A.createGraph({audioContext:c,measure:(f,d)=>p[f+':'+d]});
+ assert(g.refresh().active.upper,'upper connected');
+ const merger=c.createChannelMerger(6),outputs=[g.recordBus('upper'),g.recordBus('lower'),g.recipientBus('upper','upper'),g.recipientBus('upper','lower'),g.recipientBus('lower','upper'),g.recipientBus('lower','lower')];
+ outputs.forEach((o,i)=>o.connect(merger,0,i));merger.connect(c.destination);
+ function pulse(port,at,amp,proof,fromReceiver=false){let b=c.createBuffer(1,4096,48000);b.getChannelData(0)[at]=amp;let n=c.createBufferSource();n.buffer=b;
+ assert(g.attach(port,n,fromReceiver?proof.receiverId:proof.sourceId,fromReceiver?proof.receiverRig:proof.sourceRig,fromReceiver?proof.receiverActorUUID:proof.sourceActorUUID),'actual input attached');n.start()}
+ assert(!g.attach('sender:upper',c.createGain(),'wrong','wrong','wrong'),'wrong identity refused');
+ pulse('sender:upper',100,.5,p['upper:upper']);pulse('sender:lower',200,.4,p['lower:lower']);
+ pulse('receiver:upper:upper',300,.3,p['upper:upper'],true);pulse('receiver:lower:lower',400,.2,p['lower:lower'],true);
+ // Wrong private route cannot attach even if actual WebAudio node is provided.
+ assert(!g.attach('receiver:lower:upper',c.createGain(),p['lower:upper'].receiverId,p['lower:upper'].receiverRig,p['lower:upper'].receiverActorUUID),'closed route refused');
+ const b=await c.startRendering(),v=Array.from({length:6},(_,i)=>b.getChannelData(i));
+ const truth=[[.4,0,.24,0],[0,.32,0,.16],[.4,0,0,0],[.4,0,0,0],[0,0,0,0],[0,.32,0,0]];
+ for(let i=0;i<6;i++)for(let k=0;k<4;k++)assert(near(v[i][100+100*k],truth[i][k]),'cross-channel '+i+':'+k+':'+v[i][100+100*k]);
+ // Check the actual offline rendered streams, not just gain flags.
+ const all=v.map(a=>Math.max(...a.map(Math.abs)));g.close();
+ return {channels:6,impulses:24,peaks:all,wrongIdentityRejected:true,wrongPortRejected:true};
+}
+async function live(){
+ const c=new AudioContext();await c.resume();const p=makeProof('upper','upper');const g=A.createGraph({audioContext:c,measure:(f,d)=>f==='upper'&&d==='upper'?p:null});g.refresh();
+ const scope={actorId:p.sourceId,side:p.side,station:p.station,visit:p.visit,physicalFace:'upper',docked:true,elapsed:p.elapsed,dockEnd:p.dockEnd,privateConnected:true,audioPathCertified:true,voiceAllowed:true,actualButtonContact:true,actualStroke:true};
+ // These scope booleans are deliberately an isolated controller fixture,
+ // not a certified player in the episode. The PCM itself is real Worklet data.
+ const rec=await EP07PhysicalRecorderV41.create({audioContext:c,bus:g.recordBus('upper'),physicalScope:()=>scope,maxSeconds:.6,minSeconds:.08});
+ assert(rec.ok,rec.reason);assert(rec.start(),'physical recording fixture start');
+ const buf=c.createBuffer(1,Math.round(c.sampleRate*.32),c.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++){const t=i/c.sampleRate;data[i]=(Math.sin(i*2.497)+Math.sin(i*4.019))*.08*Math.exp(-14*(t%0.11));}
+ const n=c.createBufferSource();n.buffer=buf;assert(g.attach('receiver:upper:upper',n,p.receiverId,p.receiverRig,p.receiverActorUUID),'real receiver input attached');n.start(c.currentTime+.02);
+ await new Promise(r=>setTimeout(r,370));scope.actualButtonContact=false;scope.actualStroke=false;await new Promise(r=>setTimeout(r,90));
+ const result=rec.current();assert(result&&result.physicalCapture,'actual worklet sample absent');assert(result.durationSeconds>=.08,'short capture');assert(result.waveform.some(x=>Math.abs(x)>.015),'captured digital silence');
+ scope.visit=2;assert(rec.current()===null,'cross-window recording visible');scope.visit=1;
+ const packed=rec.consume(result.serial);assert(packed?.pcm instanceof Float32Array&&packed.pcm.length>0,'PCM not retained');assert(rec.consume(result.serial)===null,'duplicate consume');
+ p.elapsed=p.dockEnd;const closed=g.refresh();assert(!closed.active.upper,'late communication remained open');g.close();rec.close();await c.close();
+ return{realWorklet:true,capturedSamples:packed.pcm.length,sampleRate:packed.sampleRate,seconds:result.durationSeconds,peak:Math.max(...result.waveform.map(Math.abs)),noMicPermissionUsed:true,retainedAfterRelease:true,wrongVisitRejected:true,duplicateRejected:true,cutoffRejected:true,formalCertified:false};
+}
+document.querySelector('#run').onclick=async()=>{const out=document.querySelector('#report');try{const d=await digital(),l=await live();window.QA={ok:true,digital:d,live:l};out.textContent=JSON.stringify(QA)}catch(e){window.QA={ok:false,error:e.stack||e.message};out.textContent=JSON.stringify(QA)}};
+</script>

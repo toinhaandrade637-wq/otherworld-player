@@ -65,7 +65,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep01-whole-ep07-v42-20261229"></script><script src="tools/studio-shots.js?v=ep07-v42-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-whole-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v42-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
+<script src="scene-catalog.js?v=ep01-whole-ep07-v43-20261229"></script><script src="tools/studio-shots.js?v=ep07-v43-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-whole-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v43-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -196,13 +196,20 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
   let phase='导演预演 · 局部重演／定格',note=p.action;
   if(pathFlipPending)return {who,phase:'导演预演 · 核验当前摄影机路径',note:'检查真实船岸和桥梁实体，不重新载入场景。'};
   if(r.transition)return {who,phase:'导演预演 · 同一剧情时刻 · 穿水换层',note:'保持同刻暂停，穿水后可点击继续播放。'};
+  if(r.cutPending)return {who,phase:'导演预演 · 同刻换'+(p.shot==='send'?'舱':'层')+' · 正在渲染',note:r.cutPending==='gpu'?'真实画面已提交，等待图形设备完成；不重新载入场景。':'准备渲染同一场景的另一面。'};
+  if(r.cutError)return {who,phase:'导演预演 · 换面提示',note:r.cutError+'；可重试或结束当前动线。'};
+  if(r.manualView)return {who,phase:'导演预演 · 手动机位',note:'剧情时间保持暂停；继续播放或拖动时间将返回人物动线机位。'};
   if(p.shot==='receive'){
    phase=u<4.25?'阶段 01 · 等待过桥':u<8?'阶段 02 · 进入接收位':u<20?'阶段 03 · 观察当班实物':u<26.14?'阶段 04 · 接收／核验':'阶段 05 · 撤回';
    note=p.action+'；只跟看当前桥面的同名人物，切层可比较另一面。';
   }else if(p.shot==='send'){
    phase=u<12?'阶段 01 · 候验观察':u<20?'阶段 02 · 查物证及选择':p.station===1&&p.visit===1?'阶段 03 · 留钥等下一班':p.station===4&&p.visit===1&&u>=21?'阶段 03 · 错交退钥、九十秒锁定':'阶段 03 · 送钥／等待验收';
    const cue=p.station===1?(p.visit===1?'先比两声，不凭旧录音验真；首班留钥':'复听第一声，再核对干木与船腹支架'):({2:'画纸挡反光，观察实物湿轨及袖肘',3:'追踪运冰车、碎冰与窄沟接缝',4:'先看调度牌及连续轨道、断齿和锯痕',5:'挡片放下，再追踪背梯漆痕与接收掌心',6:'四角压图，等湿旗掀起后观察横梁'})[p.station];
-   note=cue+'。镜头依次展示实体狭缝、拨挡、握柄和钥槽；观察光路暂未完成正式验证，同刻换舱为剪辑。';
+   const names={entry:'独立暗箱入口',slit:'实体观察狭缝',recorder:'实际录音与复听处',selector:'实体选择拨挡',key:'原钥槽口与握柄',keyAction:'双手及原钥槽口',controls:'实际控制器'};
+   const actions={reach:'左手正在靠近拨柄',turn:'左手实际拨动选择器', 'grasp-hold':'握住拨柄保持',release:'放开拨柄', 'approach-keyslot':'双手正在靠近原钥槽'};
+   const steps={entry:'原身与镜像分别候验，不按上下层猜身份。',slit:'从窄缝观察局部物证，不能把全岛视角当作窗口视野。',recorder:'留存和复听真实线索；熟悉动作本身不是证据。',selector:'先凭物证判断，再拨到对应轨道；拨挡本身不计分。',key:'本人持真钥；接收者同时握稳、推到底才验收。',keyAction:'本人持真钥；接收者同时握稳、推到底才验收。',controls:'每窗每次靠岸只交一次，离港同刻不收；误交退钥并锁90秒。'};
+   if(r.mechanismShot&&names[r.mechanismShot])phase='当前机位 · '+names[r.mechanismShot]+(actions[r.mechanismAction]?' · '+actions[r.mechanismAction]:'');
+   note=cue+'。'+(steps[r.mechanismShot]||'依次检查实体狭缝、拨挡、握柄和钥槽。')+' 导演预演；正式验收未开放。';
   }else if(p.shot==='gate'||p.shot==='swap'){
    phase=p.shot==='gate'?(r.t<8.9?'观察首次入水':'观察首次出水与原／镜人数'):(p.focus?'蓝船外侧换位特写':'十二人换位调度核验');note=p.shot==='swap'?'蓝船第二幕；导演候选，不计主钟，不代表正式入场已接通。':'首次岸门复制，导演预演，不等同已完成正式水门实走。';
   }else if(p.shot==='scanoptic41'){
@@ -227,9 +234,10 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  function updatePath(){
   clearTimeout(pathTimer);if(!activePath)return;
   const {api,p}=activePath,r=api.state();if(!r)return endPath();
-  const play=$('pathPlay'),end=r.t>=r.duration,transit=!!r.transition||pathFlipPending;
+  const play=$('pathPlay'),end=r.t>=r.duration,transit=!!r.transition||!!r.cutPending||pathFlipPending;
   const txt=r.playing?'Ⅱ':end?'↻':'▶';
   if(play.textContent!==txt){play.textContent=txt;play.setAttribute('aria-label',r.playing?'暂停':end?'重播':'继续')}
+  if(Number($('pathTime').max)!==r.duration)$('pathTime').max=r.duration;
   if(!pathScrub){if(Math.abs(Number($('pathTime').value)-r.t)>.015)$('pathTime').value=r.t;}
   const shown=pathScrub&&pathSeekValue!==null?pathSeekValue:r.t;
   const clock=r.duration?shown.toFixed(1)+' / '+r.duration.toFixed(1)+' 秒':'定格';
@@ -237,7 +245,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
   $('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=!r.duration||transit||r.voyageLoading||!!r.voyageError;
   $('pathFace').disabled=transit||pathScrub;
   const face=r.face==='lower'?'下':'上';const dest=r.face==='lower'?'上':'下';
-  if(r.dual){const label=pathFlipPending?'检查…':transit?'穿水中':p.shot==='send'?'换'+dest+'舱':r.slowDevice?'快切'+dest+'层':'到'+dest+'层';textIf('pathFace',label);$('pathFace').title=p.shot==='send'?'保持同刻，剪辑到另一个真实暗箱（不是穿墙）':r.slowDevice?'检测到软件慢速渲染，保持同刻快速切层；原场景工具可查看连续穿水':'保持同刻，从真实船外摄影机穿水换面；不重新载入场景';$('pathFace').setAttribute('aria-label',$('pathFace').title)}
+  if(r.dual){const label=pathFlipPending?'检查…':r.cutPending?'换面中':r.transition?'穿水中':p.shot==='send'?'换'+dest+'舱':r.slowDevice?'快切'+dest+'层':'到'+dest+'层';textIf('pathFace',label);$('pathFace').title=p.shot==='send'?'保持同刻，剪辑到另一个真实暗箱（不是穿墙）':r.slowDevice?'当前软件渲染较慢：保持同刻快速切层，不重新载入；空间工具可查看连续穿水，非角色步行':'保持同刻，从真实船外摄影机穿水换面；不重新载入场景';$('pathFace').setAttribute('aria-label',$('pathFace').title)}
   textIf('pathTitle',p.place+' · '+p.title);textIf('pathSpeed',r.speed+'×');
   const copy=pathCopy(p,r);textIf('pathRole',copy.who);textIf('pathPhase',copy.phase);textIf('pathNote',copy.note);
   // No parent animation loop competes with the child WebGL renderer.
@@ -263,7 +271,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  $('pathTime').oninput=e=>{if(!activePath||activePath.api.state()?.transition)return;beginScrub();pathSeekValue=+e.target.value;if(!pathSeekTimer)pathSeekTimer=setTimeout(flushPathSeek,80)};
  $('pathTime').onchange=finishScrub;$('pathTime').onpointercancel=finishScrub;$('pathTime').onblur=finishScrub;window.addEventListener('pointerup',finishScrub);
  $('pathSpeed').onclick=()=>{const a=activePath?.api;if(a&&!a.state()?.transition){const speeds=[.5,1,1.5,2];a.speed(speeds[(speeds.indexOf(a.state().speed)+1)%4]);updatePath()}};
- $('pathFace').onclick=()=>{if(!activePath||pathFlipPending||activePath.api.state()?.transition)return;const current=activePath,epoch=pathEpoch;if(current.api.state()?.playing)current.api.toggle();if(current.p.shot==='send'||current.api.state()?.slowDevice){const ok=current.api.flip(false);if(ok===false)toast('当前机位不能切换，请重新选择动线。');updatePath();return;}pathFlipPending=true;updatePath();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(epoch!==pathEpoch||activePath!==current)return;const ok=current.api.flip(!current.api.state()?.slowDevice);pathFlipPending=false;if(ok===false)toast('当前机位无法安全连续换面，请重新选择该动线。');updatePath()}))};
+ $('pathFace').onclick=()=>{if(!activePath||pathFlipPending||activePath.api.state()?.transition||activePath.api.state()?.cutPending)return;const current=activePath,epoch=pathEpoch;if(current.api.state()?.playing)current.api.toggle();if(current.p.shot==='send'||current.api.state()?.slowDevice){const ok=current.api.flip(false,true);if(ok===false)toast('当前机位不能切换，请重新选择动线。');updatePath();return;}pathFlipPending=true;updatePath();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(epoch!==pathEpoch||activePath!==current)return;const ok=current.api.flip(!current.api.state()?.slowDevice);pathFlipPending=false;if(ok===false)toast('当前机位无法安全连续换面，请重新选择该动线。');updatePath()}))};
  $('pathEnd').onclick=endPath;
  function pathList(panel,api){
   const wrap=el('div'),input=el('input'),list=el('div'),paths=api.list();

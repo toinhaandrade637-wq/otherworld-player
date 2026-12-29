@@ -5934,6 +5934,161 @@ if(s===4){
   else if(kind==='coat'&&['S4 V11 weathered paint steel','S4 V11 structural painted frame'].includes(name))b.mat=finishFor(b.mat,'stationary structural enamel');
  }
 }
+// V42 S1 physical sedimentary escarpment. Apply only after all civil and
+// lowland random assets have been authored, so their coordinates, random
+// sequence and original terrain datum cannot change. The existing indexed
+// cliff surface owns the deformation; no pillar, overlay or duplicate mesh.
+let s1Cliff42=null;
+if(s===1&&window.EP07V41CoastalMaterial){
+ const a=terrain.geometry.attributes.position,c=terrain.geometry.attributes.color,n=terrain.geometry.attributes.normal;
+ const oldNorm=n.array.slice(),oldY=Float32Array.from({length:a.count},(_,i)=>a.getY(i)),beds=B?[10.8,21.9,32.1]:[11.4,23.6,35.4];
+ const strike=B?-.36:.29,dip=B?.27:-.34,cap=window.EP07V41CoastalMaterial;
+ function structural(x,y,z){
+  // Unequal tilted beds share a single strike; faults offset local bedding,
+  // rather than repeating a sine texture over every face.
+  const u=x*Math.cos(strike)+z*Math.sin(strike),v=-x*Math.sin(strike)+z*Math.cos(strike);
+  const fracture=x-(B?9:-16)-.28*(z-100)-1.4*Math.sin(z*.083);
+  const offset=1.7*smooth(-2.1,1.1,fracture)-1.15*smooth(-1.0,1.6,x-(B?-24:23)+.17*(z-100));
+  const q=y+dip*x+.115*(z-100)+offset+1.05*(noise2(u*.065+51,v*.048+13)-.5)+.40*Math.sin(u*.11);
+  const mask=smooth(81,91,z)*smooth(4,12,y)*(1-smooth(40,49,Math.abs(x)))*(1-smooth(123,133,z));
+  const domain=.38+.62*noise2(u*.047+28,v*.056+41);
+  let ledge=0,seam=0,band=0,near=Infinity;
+  for(let i=0;i<beds.length;i++){
+   const D=q-beds[i],th=2.30+.75*noise2(u*.061+i*3,v*.053+i*4);
+   // Different beds weather into different-length outcrop windows.
+   // Gaps abut cross-cutting joints; avoid all strata running continuously
+   // from left to right like equally spaced architecture.
+   const outcrop=smooth(.27,.76,noise2(u*.067+i*17+21,v*.039+i*13+9));
+   const section=(1-smooth(.28,1.30,Math.abs((x-(B?5:-9))*.025+.58*Math.sin(z*.041+i*1.12))))*.68+.32;
+   const strength=[1.35,1.65,1.20][i]*outcrop*section;
+   const strong=(1-smooth(th*.33,th*1.65,Math.abs(D-.70)));
+   const weak=(1-smooth(.45,2.2,Math.abs(D+1.15)));
+   ledge+=strength*(strong*.84-weak*.29);
+   seam=Math.max(seam,weak*outcrop*section);band=Math.max(band,strong*outcrop*section);near=Math.min(near,Math.abs(D));
+  }
+  // Short ravines connect exposed bed fractures to lower scree deposits.
+  // Their irregular width increases downhill; no mirrored row of pillars.
+  const g1=Math.abs(x-(B?4:-10)-.22*(z-97)-4.3*Math.sin(z*.067+Number(B))),
+        g2=Math.abs(x-(B?-29:28)+.34*(z-97)-1.7*Math.sin(z*.109));
+  const g=(1-smooth(2.4,8.5,g1))+.50*(1-smooth(1.8,7.2,g2));
+  const gulch=g*smooth(83,94,z)*(1-smooth(115,128,z));
+  // Grain on freshly split faces is short-length geological roughness,
+  // not broad 2D texture noise. Three independent real relief crops help
+  // retain tiny angular fractures at the crest.
+  const gx=cl((x+43)/86,0,1),gz=cl((z-81)/49,0,1),k=x<-12?0:x>14?2:1,
+        scan=cap.sample(k,gx,gz),
+        fine=(noise2(u*.22+71,v*.19+33)-.5)*.23+(noise2(u*.50+43,v*.46+9)-.5)*.10;
+  // Resistant shoulder and one larger detached-scar notch produce
+  // real skyline variation without adding a separate false mountain.
+  const shoulder=1.65*Math.exp(-Math.pow((x-(B?-29:-32))/13,2)-Math.pow((z-103)/10,2))*smooth(7,16,y),
+        notch=1.65*Math.exp(-Math.pow((x-(B?-6:3))/6,2)-Math.pow((z-111)/10,2))*smooth(24,36,y);
+  return {mask,q,ledge,seam,band,domain,gulch,near,delta:mask*(ledge-1.38*gulch+fine+scan*.19+shoulder-notch),soil:noise2(x*.085+38,z*.075+13)*.72+noise2(x*.24+19,z*.19+7)*.28};
+ }
+ // Record exact prior highland prop support; then preserve each natural
+ // object's original embedment by applying only the measured surface delta.
+ const moved=[];
+ for(const b of batches.values())for(let i=0;i<b.matrices.length;i++){
+  const M=b.matrices[i],x=M.elements[12],y=M.elements[13],z=M.elements[14];if(z<80.5||Math.abs(x)>50||y<2.5)continue;
+  const old=surface(x,z,false,true,false);if(old&&Math.abs(y-old.y)<6)moved.push({M,x,z,y,old:old.y});
+ }
+ // Existing native CC0 drape vertices are not instanced props. Record
+ // their actual signed offset from the previous exact bedrock before the
+ // underlying deformation, otherwise the older scan becomes a floating
+ // colored cutout. Shoreline scans and all vertices at z<=81 stay intact.
+ const drapes=[];
+ g.traverse(o=>{if(!o.isMesh||!o.name.startsWith('Poly Haven CC0 coastal_cliff_01 ')||!o.geometry.attributes.scanBedColor)return;
+   const P=o.geometry.attributes.position,bc=o.geometry.attributes.scanBedColor,offset=new Float32Array(P.count),valid=new Uint8Array(P.count);
+   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);if(z<=81)continue;const q=surface(x,z,false,true,false);if(!q)continue;offset[i]=y-q.y;valid[i]=1;}
+   drapes.push({o,P,bc,offset,valid});
+ });
+ // Mutate original polar vertices (and its adaptive children), never add
+ // high-poly strips. The post-clipped native geometry shares exact coordinates.
+ let max=0,min=0,changed=0;
+ for(let i=0;i<pos.length;i+=3){const q=structural(pos[i],pos[i+1],pos[i+2]);if(q.mask<1e-8)continue;pos[i+1]+=q.delta;}
+ for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8)continue;
+  a.setY(i,y+q.delta);max=Math.max(max,q.delta);min=Math.min(min,q.delta);changed++;
+ }
+ // Smooth the existing V41 dense near-vertical grain without flattening
+ // actual macro shoulders. Work on the indexed native topology, not image blur.
+ // Shared refined vertices have unique XZ on the high slope except seam pairs
+ // at the polar boundary (which this highland mask never reaches).
+ const edgeAdj=new Array(a.count);for(let i=0;i<a.count;i++)edgeAdj[i]=[];
+ const ind=terrain.geometry.index.array,seenEdges=new Set();
+ for(let i=0;i<ind.length;i+=3)for(let j=0;j<3;j++){let x=ind[i+j],y=ind[i+(j+1)%3],key=Math.min(x,y)*a.count+Math.max(x,y);if(!seenEdges.has(key)){seenEdges.add(key);edgeAdj[x].push(y);edgeAdj[y].push(x);}}
+ for(let pass=0;pass<2;pass++){
+  const ny=new Float32Array(a.count);for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z),near=edgeAdj[i];if(q.mask<1e-8||near.length<3){ny[i]=y;continue;}
+   let num=0,den=0;for(const j of near){const L=Math.hypot(a.getX(j)-x,a.getZ(j)-z);if(L<1e-5)continue;const w=1/Math.max(.08,L);num+=a.getY(j)*w;den+=w;}
+   // Broad deform instead of knife-cut ledges. Actual high vertices remain
+   // distinct; low path and entire shoreline remain bit-exact.
+   ny[i]=den?mix(y,num/den,Math.min(.31,q.mask*.34)):y;
+  }for(let i=0;i<a.count;i++)a.setY(i,ny[i]);
+ }
+ // Reconcile exact high mesh and original in-memory support query vertices.
+ // No unobserved interpolator; these are the actual clipped mesh heights.
+ const nativeHeight=new Map();for(let i=0;i<a.count;i++)if(a.getZ(i)>81&&oldY[i]>4&&Math.abs(a.getX(i))<49)nativeHeight.set(a.getX(i).toFixed(5)+'|'+a.getZ(i).toFixed(5),a.getY(i));
+ for(let i=0;i<pos.length;i+=3)if(pos[i+2]>81&&pos[i+1]>3.5&&Math.abs(pos[i])<49){const q=nativeHeight.get(Number(Math.fround(pos[i])).toFixed(5)+'|'+Number(Math.fround(pos[i+2])).toFixed(5));if(Number.isFinite(q))pos[i+1]=q;}
+ a.needsUpdate=true;terrain.geometry.computeVertexNormals();
+ // Retain surveyed lowland shading at the transition; use new physical
+ // slope normals for shale, sandstone, damp joints and rooted turf.
+ for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8){n.setXYZ(i,oldNorm[i*3],oldNorm[i*3+1],oldNorm[i*3+2]);continue;}
+  const ny=Math.abs(n.getY(i)),steep=1-smooth(.46,.86,ny);
+  const mineral=new T.Color(0x7d8790),fresh=new T.Color(0x657580),sand=new T.Color(0x918f85),shale=new T.Color(0x59666d);
+  mineral.lerp(sand,.16*q.domain+.24*q.band).lerp(fresh,steep*.37).lerp(shale,q.seam*(.28+.20*steep)).lerp(shale,q.gulch*.13);
+  const turf=new T.Color(0x647357).lerp(new T.Color(0x7c826a),smooth(.35,.72,q.soil));const soil=(1-steep)*smooth(.35,.67,q.soil)*(1-smooth(9,15,y))*(1-smooth(90,99,z));
+  mineral.lerp(new T.Color(0x827a69),soil*.29).lerp(turf,soil*.65);
+  // Pale broken rockfall fan at the foot of the two ravines;
+  // mature dark turf survives only at its margins, not dry green paint
+  // across the entire headland.
+  const ch=x-(B?4:-10)-.22*(z-97)-4.3*Math.sin(z*.067+Number(B)),
+        d2=x-(B?-29:28)+.34*(z-97)-1.7*Math.sin(z*.109),
+        spread=5.0+(94-z)*.51,
+        fan=Math.max(1-smooth(1.25,Math.max(3,spread),Math.abs(ch)),.75*(1-smooth(.9,Math.max(3,spread*.8),Math.abs(d2))))*smooth(81,85,z)*(1-smooth(91,98,z))*(1-smooth(16,23,y));
+  mineral.lerp(new T.Color(0x8e897b).lerp(new T.Color(0x666d68),smooth(.30,.78,q.soil)),fan*.72);
+  const orig=new T.Color(c.getX(i),c.getY(i),c.getZ(i)).lerp(mineral,Math.max(q.mask*.98,fan*.68));c.setXYZ(i,orig.r,orig.g,orig.b);
+ }
+ max=0;min=0;changed=0;for(let i=0;i<a.count;i++){const d=a.getY(i)-oldY[i];if(Math.abs(d)>1e-5){changed++;max=Math.max(max,d);min=Math.min(min,d);}}
+ n.needsUpdate=true;c.needsUpdate=true;terrain.geometry.computeBoundingBox();terrain.geometry.computeBoundingSphere();
+ // Synchronize the in-memory exact interpolator's RGB as well as its
+ // height. Native mesh colors are authoritative; this also updates every
+ // highland scan's bedColor interpolation without repainting its source RGB.
+ const nativeColor=new Map();for(let i=0;i<a.count;i++)if(a.getZ(i)>81&&oldY[i]>4&&Math.abs(a.getX(i))<49)nativeColor.set(a.getX(i).toFixed(5)+'|'+a.getZ(i).toFixed(5),[c.getX(i),c.getY(i),c.getZ(i)]);
+ for(let i=0;i<pos.length;i+=3)if(pos[i+2]>81&&Math.abs(pos[i])<49){const rgb=nativeColor.get(Number(Math.fround(pos[i])).toFixed(5)+'|'+Number(Math.fround(pos[i+2])).toFixed(5));if(rgb){colors[i]=rgb[0];colors[i+1]=rgb[1];colors[i+2]=rgb[2];}}
+ let drapeVertices=0,drapeMaxMove=0,drapeOffsetError=0,drapeColorDifference=0,drapeMissing=0;
+ for(const d of drapes){const {o,P,bc,offset,valid}=d;
+  for(let i=0;i<P.count;i++){if(!valid[i])continue;const x=P.getX(i),y=P.getY(i),z=P.getZ(i),q=surface(x,z,true,true,false);if(!q){drapeMissing++;continue;}
+   const yn=q.y+offset[i],rgb=q.color;drapeMaxMove=Math.max(drapeMaxMove,Math.abs(yn-y));P.setY(i,yn);drapeOffsetError=Math.max(drapeOffsetError,Math.abs(P.getY(i)-q.y-offset[i]));
+   drapeColorDifference=Math.max(drapeColorDifference,Math.abs(rgb[0]-bc.getX(i)),Math.abs(rgb[1]-bc.getY(i)),Math.abs(rgb[2]-bc.getZ(i)));bc.setXYZ(i,...rgb);drapeVertices++;
+  }
+  P.needsUpdate=true;bc.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere();
+ }
+
+ let props=0,maxProp=0;for(const p of moved){const q=surface(p.x,p.z,false,true,false);if(!q)continue;const d=q.y-p.old;if(Math.abs(d)>1e-6){p.M.elements[13]=p.y+d;maxProp=Math.max(maxProp,Math.abs(d));props++;}}
+ // V41's fast material already samples a true captured cliff map. Use its
+ // spatial colour, not glossy uniform clay; respect the new actual vertex
+ // lithology and leave all low village material pixels unchanged.
+ const mat=terrain.material;if(!mat.userData.ep07S1Cliff42){const prev=mat.onBeforeCompile,key=mat.customProgramCacheKey.bind(mat);mat.userData.ep07S1Cliff42=true;
+  mat.onBeforeCompile=function(sh,r){prev.call(this,sh,r);
+   sh.fragmentShader=sh.fragmentShader.replace('v41Tone=mix(diffuseColor.rgb*v41Grain,v41Tone,.68);','v41Tone=mix(diffuseColor.rgb*clamp(v41Grain,.39,1.85),v41Tone,mix(.68,.24,smoothstep(81.,91.,v41P.z)));')
+    .replace('v41Rock*v41Fracture*.54','v41Rock*v41Fracture*mix(.54,.27,smoothstep(81.,91.,v41P.z))');
+  };mat.customProgramCacheKey=()=>key()+'.S1Cliff42-true-stratal';
+  window.EP07FastDetailV42?.register(mat,'s1Cliff');
+ }
+ // New wind-pruned groves only on sheltered non-built slope shoulders.
+ // The exact native mesh surface supplies every root; local deterministic
+ // random state cannot perturb authored dock fixtures or house dressing.
+ const savedSeed=seed;seed=(B?0x38b01d:0x3834ab)>>>0;let groves=0,trees=0,scrub=0;
+ for(const [cx,cz,rx,rz] of (B?[[-31,86,6.4,5.2],[3,84,7.2,4.7],[28,91,6.2,4.8]]:[[-32,88,6.2,5.2],[-6,83.8,7.1,3.0],[31,88,6.2,4.9]])){
+  let hit=0;for(let i=0;i<18;i++){const t=i*2.399+rr(-.14,.14),rad=Math.sqrt((i+.5)/18),x=cx+Math.cos(t)*rx*rad,z=cz+Math.sin(t)*rz*rad;
+   const q=surface(x,z,false,true);if(!q||z<81||q.n.y<.76||q.y<2.1||q.y>14.5)continue;
+   const k=structural(x,q.y,z);if(k.gulch>.20||k.soil<.40)continue;
+   if(i%4===1&&q.n.y>.87&&q.y<10.6){tree(x,z,rr(2.15,3.7));trees++;}
+   else{shrub(x,z,rr(.68,1.45));scrub++;}hit++;
+  }if(hit>0)groves++;
+ }
+ seed=savedSeed;
+ s1Cliff42={changedVertices:changed,minDelta:min,maxDelta:max,reprojectedNativeInstances:props,maxInstanceDelta:maxProp,drapedSourceMeshes:drapes.length,drapeVertices,drapeMaxMove,drapeOffsetError,drapeColorDifference,drapeMissing,groves,trees,scrub,unchangedThroughZ:81,triangles:terrain.geometry.index.count/3};
+ anchors.v42Cliff=s1Cliff42;
+}
 // V41 actual small talus fragments accumulated below cliff drainage
 // chutes. Fragment tops inherit irregular real scan depth, convex fractured
 // sides and a partly buried closed base. No upright pillars or prop piles.
@@ -5957,7 +6112,23 @@ if(s===1&&window.EP07V41CoastalMaterial){
   const size=.17+.47*noise2(X*.54+8,Z*.48+31),height=size*(.38+.29*k),rot=new T.Quaternion().setFromUnitVectors(up,q.n).multiply(new T.Quaternion().setFromAxisAngle(up,6.28*k));
   inst(pieces[count%3],mat,X,q.y-height*.06,Z,size,height,size*(.74+.35*k),rot);count++;
  }
- anchors.v41TalusField={count,minZ:77.8,maxZ:91,maximumFragmentWidth:1.3,source:'real coastal scan depth',embedded:true};
+ // V42 broader angle-fragment fan where a real ravine reaches a
+ // sheltered foot slope. Use the same three scanned loose-clast profiles,
+ // with rare larger fallen slabs among smaller gravel, never a pillar.
+ let extra=0,large=0;
+ for(let z=81.8;z<=95.5;z+=1.15)for(let xx=-38;xx<=38;xx+=1.4){
+  const X=xx+1.15*(noise2(xx*.44+21,z*.31+61)-.5),Z=z+.87*(noise2(xx*.53+52,z*.44+19)-.5);
+  const q=surface(X,Z,false,true);if(!q||q.y<3||q.y>18.5||q.n.y<.66)continue;
+  const ch=X-(B?4:-10)-.22*(Z-97)-4.3*Math.sin(Z*.067+Number(B)),
+   d2=X-(B?-29:28)+.34*(Z-97)-1.7*Math.sin(Z*.109),spread=4.0+(96-Z)*.46,
+   fan=Math.max(1-smooth(.8,spread,Math.abs(ch)),.71*(1-smooth(.8,spread*.81,Math.abs(d2)))),
+   select=noise2(X*.59+61,Z*.71+19);
+  if(fan<.18||select<.64-fan*.23)continue;
+  const k=noise2(X*.41+19,Z*.53+13),size=.20+.60*k+(select>.81&&fan>.59?.72:0),H=size*(.43+.30*k);
+  const rot=new T.Quaternion().setFromUnitVectors(up,q.n).multiply(new T.Quaternion().setFromAxisAngle(up,6.28*k));
+  inst(pieces[(count+extra)%3],mat,X,q.y-H*.18,Z,size,H,size*(.76+.31*k),rot);extra++;if(size>.95)large++;
+ }
+ anchors.v41TalusField={count,minZ:77.8,maxZ:95.5,maximumFragmentWidth:2.8,source:'real coastal scan depth',embedded:true,extraFanFragments:extra,largerAngularSlabs:large};
 }
 // V40 low coastal heather: explicit small geometry clusters rooted into
 // the final triangular terrain, only on sheltered naturally accumulated soil.
@@ -5992,5 +6163,5 @@ if(s===6&&cargoDemo&&ctx.castFactory&&window.EP07WarehouseOperationV42){
  workRoute('cargo-live-pack-front',[P.points.packWait,P.points.pack]);
  workRoute('cargo-live-shelf-front',[P.points.shelfWait,P.points.shelf]);
 }
-g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null)};
+g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:s1Cliff42?((x,z)=>z>81?(surface(x,z,false,true,false)?.y??height(x,z)):height(x,z)):height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null)};
 };})();

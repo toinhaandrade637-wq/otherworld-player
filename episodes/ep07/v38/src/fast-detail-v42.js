@@ -11,6 +11,7 @@ function configure(v,src,T){
  const r=records.get(src)||byId.get(src.userData.ep07FastDetailV42Id),source=window.EP07V41CoastalMaterial;
  if(!r||r.kind!==src.userData.ep07FastDetailV42||!source)return false;
  const kind=r.kind,paint=kind==='receiverPaint',slab=kind==='s4Slab';
+ if(kind==='s1Cliff')return configureCliff(v,src,T,source);
  const photo=paint?source.metalMap?.(T):source.map?.(T);
  if(!photo||(!paint&&!slab))return false;
  if(paint&&v.isMeshPhongMaterial){v.specular.setHex(0x586459);v.shininess=20;}
@@ -60,6 +61,40 @@ function configure(v,src,T){
     specularStrength*=clamp(1.22-.88*e42Paint.a-.34*e42Base+.08*e42Rust,.30,1.10);`);
  };
  v.customProgramCacheKey=()=> 'EP07-fast-detail-v42r2:'+kind+(paint?(v.isMeshPhongMaterial?':phong':':lambert'):'');
+ return true;
+}
+// Preserve the old lowland fast shader EXACTLY below local z=81, and
+// replace its three procedural taps with three captured triplanar taps in
+// the exposed highland. Only the short transition samples both. This is
+// still the lightweight Lambert view; native PBR unchanged.
+function configureCliff(v,src,T,source){
+ if(!src.userData.ep07NaturalCoast)return false;
+ const captured=source.map?.(T);if(!captured)return false;
+ const old=v.onBeforeCompile,oldKey=v.customProgramCacheKey.bind(v);
+ v.onBeforeCompile=function(sh,r){old.call(this,sh,r);
+  const token='vec3 grain=texture2D(map,fcP.zy*ft).rgb*fw.x+texture2D(map,fcP.xz*ft).rgb*fw.y+texture2D(map,fcP.xy*ft).rgb*fw.z;';
+  const mineral='float mineral=clamp(.69+grain.r*.63,.67,1.21);';
+  if(!sh.fragmentShader.includes(token)||!sh.fragmentShader.includes(mineral))return;
+  sh.uniforms.ep43S1CliffPhoto={value:captured};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+  uniform sampler2D ep43S1CliffPhoto;`).replace(token,`
+  float e43Domain=smoothstep(81.,89.,fcP.z)*smoothstep(3.5,9.,fcP.y);
+  vec3 grain=vec3(.5);
+  if(e43Domain<.999){
+    vec3 originalGrain=texture2D(map,fcP.zy*ft).rgb*fw.x+texture2D(map,fcP.xz*ft).rgb*fw.y+texture2D(map,fcP.xy*ft).rgb*fw.z;
+    grain=originalGrain;
+  }
+  float e43Mineral=1.;
+  if(e43Domain>.001){
+    vec3 cap=texture2D(ep43S1CliffPhoto,fcP.zy*.5+vec2(.12,.27)).rgb*fw.x+texture2D(ep43S1CliffPhoto,fcP.xz*.5+vec2(.12,.19)).rgb*fw.y+texture2D(ep43S1CliffPhoto,fcP.xy*.5-vec2(.10,.23)).rgb*fw.z;
+    float L=dot(cap,vec3(.2126,.7152,.0722));
+    float exposure=1.-smoothstep(.42,.89,abs(normalize(fcN).y));
+    e43Mineral=clamp(.40+.60*pow(max(.012,L)/.085,.74),.56,1.48);
+    e43Mineral=mix(1.,e43Mineral,.44+.56*exposure);
+  }
+  `).replace(mineral,'float mineral=mix(clamp(.69+grain.r*.63,.67,1.21),e43Mineral,e43Domain);');
+ };
+ v.customProgramCacheKey=()=>oldKey()+'.s1-real-capture-v43';
  return true;
 }
 window.EP07FastDetailV42={register,configure};

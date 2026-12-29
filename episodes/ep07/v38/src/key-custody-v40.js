@@ -6,8 +6,8 @@
 function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttle}={}){
  const root=ship.group||ship,V=(...a)=>new T.Vector3(...a),sender=actors.find(o=>o.name==='orig:zhou'),room=rooms[0];
  const shuttle=existingShuttle||G.EP07V61PhysicalShuttle.create(T,{ship,transfer});
- let sourceKnob=null,sourceGripTest=null,receiverHardware=null,receiverGripTest=null,lead=0,prepared=false,ticket=null,key=null,proof=null,contact=null,holder=null,route=null,receiver=null,phase='idle',elapsed=0,from=null,seat=null,sourcePose=null,senderYaw=0,senderFoot=null,receiverFoot=null,receiverYaw=0,leftIdle=null,next=null,blocked=null,nativeOwner=null,receiverRest=null,wrongApproach=null,receiveTarget=null,receiverKeyQ=null,returnAt=null,returned=false,lockUntil=0;
- const stages={align:.12,held:.43,drop:.65,seat:.80,clampEnd:.91,travelEnd:5.22,extendEnd:5.40,orientEnd:5.65,preReach:5.75,reachEnd:5.93,releaseEnd:6.06,receive:6.28};
+ let sourceKnob=null,sourceGripTest=null,receiverHardware=null,receiverGripTest=null,lead=0,prepared=false,ticket=null,key=null,proof=null,contact=null,holder=null,route=null,receiver=null,phase='idle',elapsed=0,from=null,seat=null,sourcePose=null,senderYaw=0,senderFoot=null,receiverFoot=null,receiverYaw=0,leftIdle=null,next=null,blocked=null,nativeOwner=null,receiverRest=null,wrongApproach=null,receiveTarget=null,receiverKeyQ=null,returnAt=null,returned=false,lockUntil=0,nativeMode=false,nativeLedger=null,permitRelease=false,nativeFrame=null;
+ const baseStages={align:.12,held:.43,drop:.65,seat:.80,clampEnd:.91,travelEnd:5.22,extendEnd:5.40,orientEnd:5.65,preReach:5.75,reachEnd:5.93,releaseEnd:6.06,receive:6.28},stages={...baseStages};let nativeTravel=4.31;
  const smooth=u=>{u=T.MathUtils.clamp(u,0,1);return u*u*(3-2*u)};
  const local=o=>root.worldToLocal(o.getWorldPosition(V())),world=p=>root.localToWorld(p.clone()),invQ=()=>root.getWorldQuaternion(new T.Quaternion()).invert();
  const hand=(a,s='R')=>cast.native(a)[s==='R'?'handR':'handL'];
@@ -38,15 +38,17 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   cast.update(receiver,{position:p,yaw:receiverYaw+delta*turn,layer:'lower',kind:walk?'walk':'idle',time:195+u*a.distance/1.1,motionPosition:root.worldToLocal(p.clone()),motionFrame:'ship',amount:walk?Math.min(1,Math.sin(Math.PI*u)*2):1,force:true,visible:true});
   if(t>=2.8)receiverRest=cast.handWorld(receiver,'R');
  }
- function begin({state,track,director=false,routeChoice=null,allowWrongDiagnostic=false,custodyTicket=null}={}){
-  if(phase!=='idle'||director!==true||!sender||state.station!==2||state.visit!==1||!state.docked||track?.station!==2||track?.shot!=='send')return false;
+ const nativePermit=Symbol('native source hand');
+ function begin({state,track,director=false,routeChoice=null,allowWrongDiagnostic=false,custodyTicket=null,native=null,permit=null}={}){
+  if(phase!=='idle')return false;Object.assign(stages,baseStages);nativeTravel=4.31;nativeMode=permit===nativePermit;nativeLedger=nativeMode?native.ledger:null;permitRelease=false;nativeFrame=null;if(phase!=='idle'||(!nativeMode&&director!==true)||!sender||state.station!==2||state.visit!==1||!state.docked||(!nativeMode&&(track?.station!==2||track?.shot!=='send')))return false;
   const held=state.keys?.find(k=>k.id==='K2'),sel=state.selections?.original;
   route=routeChoice||sel?.route;if(held?.holder!=='zhou'||held?.status!=='held'||sel?.actor!=='zhou'||(!allowWrongDiagnostic&&route!==sel?.route)||!['up','down'].includes(route))return false;
-  const observed=action.status();if(!custodyTicket&&(!observed.active||observed.phase!=='approach-keyslot'||!observed.keyUUID))return false;
-  ticket=custodyTicket||action.surrender();key=ticket?.key;if(!key||key.name!=='ship.key_2'||key.uuid!==ticket.status.keyUUID)return false;
+  const observed=nativeMode?null:action.status();if(!nativeMode&&!custodyTicket&&(!observed.active||observed.phase!=='approach-keyslot'||!observed.keyUUID))return false;
+  if(nativeMode){key=native.key;const w=nativeLedger?.verify?.('K2');if(!w?.ok||w.holderId!==sender.name||w.keyUUID!==key?.uuid||native.receiver===sender||!actors.includes(native.receiver))return false;ticket=null;nativeFrame={p:key.position.clone(),q:key.quaternion.clone(),s:key.scale.clone(),parent:key.parent};}
+  else{ticket=custodyTicket||action.surrender();key=ticket?.key;if(!key||key.name!=='ship.key_2'||key.uuid!==ticket.status.keyUUID)return false;}
   sourcePose=keyPose();if(sourcePose.s.distanceTo(V(1,1,1))>.001){blocked='nonmetric key';reset();return false}
   senderFoot=sender.getWorldPosition(V());senderYaw=sender.rotation.y;leftIdle=cast.handWorld(sender,'L');
-  receiver=actors.find(o=>o.name===(route==='up'?'orig:cheng':'mirror:cheng'));if(!receiver){reset();return false}
+  receiver=nativeMode?native.receiver:actors.find(o=>o.name===(route==='up'?'orig:cheng':'mirror:cheng'));if(!receiver){reset();return false}
   receiverFoot=receiver.getWorldPosition(V());receiverYaw=receiver.rotation.y;receiverRest=cast.handWorld(receiver,'R');wrongApproach=null;
   if(allowWrongDiagnostic&&route==='down'){
    const anchor=station?.m?.anchors?.lowerOriginalGrip;if(!anchor){reset();return false;}
@@ -61,35 +63,55 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   if(!sourceKnob||!receiverHardware){blocked='actual two independent grip meshes are absent';reset();return false;}
   sourceGripTest=G.EP07KeyContactV40.create(T,sourceKnob);receiverGripTest=G.EP07KeyContactV40.create(T,receiverHardware.knob);
 
-  setSourceHand(grip());const witness=contact.hand(cast.native(sender));
+  if(!nativeMode)setSourceHand(grip());const witness=contact.hand(cast.native(sender));
   if(!witness.ok||cast.contactError(sender,grip(),'R')>.012){blocked='real sender palm/finger contact absent';reset();return false;}
-  if(!shuttle.start({director:true,face:'original',route,configuredRoute:route,keyId:2,now:state.elapsed,staged:true})){blocked='cannot stage actual carrier';reset();return false;}
+  if(!(nativeMode?shuttle.startNative({face:'original',route,key,ledger:nativeLedger,keyId:2,holder:sender.name,now:state.elapsed,selector:native.selector,nativeOutput:station?.m?.shipInterface?.setActualOutputPrivacyOpen}):shuttle.start({director:true,face:'original',route,configuredRoute:route,keyId:2,now:state.elapsed,staged:true}))){blocked='cannot stage actual carrier';reset();return false;}
+  if(nativeMode){nativeTravel=Math.max(4.31,shuttle.active.routeObj.curve.getLength()/1.45);const shift=nativeTravel-4.31;for(const k of ['travelEnd','extendEnd','orientEnd','preReach','reachEnd','releaseEnd','receive'])stages[k]+=shift;}
   const q=shuttle.seatPose();seat={p:root.worldToLocal(q.position.clone()),q:invQ().multiply(q.quaternion)};
   from={p:sourcePose.p.clone(),q:sourcePose.q.clone()};const slot=local(room.anchors.keySlot),under=local(room.anchors.keyUnder);
   next={slot,under,align:V(slot.x,from.p.y,slot.z),held:V(slot.x,slot.y+.027,slot.z),drop:V(slot.x,seat.p.y+.025,slot.z)};
   proof={keyUUID:key.uuid,sourceContact:witness,sourceMarker:cast.contactError(sender,grip(),'R'),realSlotUUID:room.anchors.keySlot.uuid,seatUUID:shuttle.swivel.uuid,recipientId:receiver.name,sourceObject:sender.name,events:[]};
   if(wrongApproach)proof.wrongApproach={start:root.worldToLocal(wrongApproach.start.clone()).toArray(),finish:root.worldToLocal(wrongApproach.finish.clone()).toArray(),distance:wrongApproach.distance};
-  phase=lead?'prepare-wrong-window':'align';nativeOwner='orig:zhou';holder=sender;elapsed=0;blocked=null;if(!lead){setReceiverGrip();prepared=bothGrips();if(!prepared){reset();return false;}}
+  phase=lead?'prepare-wrong-window':'align';nativeOwner='orig:zhou';holder=sender;elapsed=0;blocked=null;if(!lead){if(!nativeMode)setReceiverGrip();prepared=bothGrips();if(!prepared){reset();return false;}}
   return true;
  }
+ function beginNative({state,route,receiver,key,ledger,selector}={}){
+  if(!selector?.atDetent||selector.route!==route||!['orig:cheng','mirror:cheng'].includes(receiver?.name))return false;
+  const ok=begin({state,routeChoice:route,native:{receiver,key,ledger,selector},permit:nativePermit});if(ok&&nativeLedger.begin('K2',sender.name,shuttle))return true;
+  // Only cancel a staged, unstarted carrier while the ledger still proves
+  // the original hand. Do not silently restore after any observed motion.
+  if(nativeLedger?.verify('K2').ok&&shuttle.active?.progress===0&&!shuttle.active?.seated){shuttle.cancel();phase='idle';nativeMode=false;nativeFrame=null;key=null;}return false;
+ }
+ function releaseNative(){if(!nativeMode||phase!=='push-held'||Math.abs(elapsed-stages.held)>1e-5||!key||!bothGrips())return false;permitRelease=true;return true;}
+ function putHeld(p,q){
+  if(key.parent!==nativeFrame.parent)return false;
+  const K=new T.Matrix4().compose(p,q,V(1,1,1)).premultiply(root.matrixWorld),L=new T.Matrix4().compose(nativeFrame.p,nativeFrame.q,nativeFrame.s),H=K.clone().multiply(L.invert());
+  const h=hand(sender,'R'),target=h.position.clone().applyMatrix4(H),orientation=new T.Quaternion(),hp=V(),hs=V();H.decompose(hp,orientation,hs);const left=EP07NativeGraspV41.cylinder(T,sourceKnob);
+  EP07NativeGraspV41.solve(T,cast,sender,{position:senderFoot.clone(),yaw:senderYaw,layer:'upper',kind:'hold',hand:'R',handTargetsWorld:{R:target,L:left.point},force:true,visible:true,time:191},{R:{point:target,worldQ:orientation,curl:1.05},L:left});
+  const actual=keyPose();proof.nativeHandPose={positionError:actual.p.distanceTo(p),angleError:actual.q.angleTo(q),handScale:hs.toArray()};return actual.p.distanceTo(p)<.003&&actual.q.angleTo(q)<.012&&key.parent===nativeFrame.parent;
+ }
+ function currentGrips(){return {sender:gripWitness('source'),receiver:gripWitness('receiver')};}
  function sample(seconds,{acceptReceipt=false,contactAudit=true,transportAllowed=false}={}){
   if(!key||!Number.isFinite(seconds)||phase==='idle'||phase==='blocked')return status();
   if(seconds+1e-8<elapsed){blocked='rewind requires reset and native source reacquisition';phase='blocked';return status();}
   if(wrongApproach&&seconds>=1.10&&elapsed<2.8&&Math.min(seconds,2.8)-Math.max(elapsed,1.10)>.09){blocked='wrong-window walk must be sampled continuously; cannot teleport recipient';phase='blocked';return status();}
+  if(nativeMode&&seconds>stages.held&&!permitRelease){blocked='native slot not committed';phase='blocked';return status();}
+  if(nativeMode&&seconds-elapsed>.026){blocked='native frame gap';phase='blocked';return status();}
   elapsed=seconds;key.visible=true;
   if(lead&&!prepared){approachWrongWindow(seconds);setSourceHand(grip());if(seconds<lead){phase='prepare-wrong-window';return status();}proof.wrongApproach.completed=true;setReceiverGrip();prepared=bothGrips();if(!prepared)return status();}
   seconds=Math.max(0,seconds-lead);
   if(seconds<stages.orientEnd)setReceiverGrip();
 
-  if(seconds>=stages.seat){setSourceHand(world(next.held).add(V(0,.060,0)),false);if(seconds<stages.orientEnd&&contactAudit&&!bothGrips())return status();}
+  if(seconds>=stages.seat){if(!nativeMode||!shuttle.active.released)setSourceHand(world(next.held).add(V(0,.060,0)),false);if(seconds<stages.orientEnd&&contactAudit&&!bothGrips())return status();}
   if(seconds<stages.seat){
    let p,q=from.q.clone();
    if(seconds<stages.align){p=from.p.clone().lerp(next.align,smooth(seconds/stages.align));phase='align';}
-   else if(seconds<stages.held){p=next.align.clone().lerp(next.held,smooth((seconds-stages.align)/(stages.held-stages.align)));phase='push-held';}
+   else if(seconds<stages.held||nativeMode&&seconds<=stages.held+1e-9){p=next.align.clone().lerp(next.held,smooth((seconds-stages.align)/(stages.held-stages.align)));phase='push-held';}
    else if(seconds<stages.drop){p=next.held.clone().lerp(next.drop,smooth((seconds-stages.held)/(stages.drop-stages.held)));phase='released-into-real-throat';nativeOwner='throat';holder=null;}
    else{p=next.drop.clone().lerp(seat.p,smooth((seconds-stages.drop)/(stages.seat-stages.drop)));q.slerp(seat.q,smooth((seconds-stages.drop)/(stages.seat-stages.drop)));phase='carriage-seat-approach';}
-   put(p,q);
-   if(seconds<stages.held){setSourceHand(grip());const w=contact.hand(cast.native(sender));if(!w.ok||cast.contactError(sender,grip(),'R')>.012){blocked='continuous native source key grip lost';phase='blocked';return status();}}else setSourceHand(world(next.held).add(V(0,.060,0)),false);
+   if(nativeMode&&seconds<=stages.held+1e-9){if(!putHeld(p,q)){blocked='actual attached native hand could not reach slot';phase='blocked';return status();}}
+   else put(p,q);
+   if(seconds<stages.held||nativeMode&&seconds<=stages.held+1e-9){if(!nativeMode)setSourceHand(grip());const w=contact.hand(cast.native(sender));if(!w.ok||cast.contactError(sender,grip(),'R')>.012){blocked='continuous native source key grip lost';phase='blocked';return status();}}else setSourceHand(world(next.held).add(V(0,.060,0)),false);
    if(contactAudit&&!bothGrips())return status();return status();
   }
   if(!shuttle.active.seated){
@@ -101,7 +123,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   }
   if(shuttle.active.released){const extra=smooth((seconds-stages.releaseEnd)/(stages.receive-stages.releaseEnd))*.12; // preserve actual foot and pull the held real key out
     const out=receiveTarget.clone().add(V(0,0,extra).applyQuaternion(root.getWorldQuaternion(new T.Quaternion())));
-    setReceiverHand(out,1.05);if(contactAudit&&(!bothGrips()||!contact.hand(cast.native(receiver)).ok)){blocked='physical receipt grip lost after release';phase='blocked';return status();}phase=seconds>=stages.receive?'received':'pull-out';return status();}
+    setReceiverHand(out,1.05);if(contactAudit&&(!(nativeMode?gripWitness('receiver').ok:bothGrips())||!contact.hand(cast.native(receiver)).ok)){blocked='physical receipt grip lost after release';phase='blocked';return status();}phase=seconds>=stages.receive?'received':'pull-out';return status();}
   if(seconds<stages.clampEnd){shuttle.setJaws(smooth((seconds-stages.seat)/(stages.clampEnd-stages.seat)));phase='closing-real-jaws';return status();}
   if(shuttle.active.progress<=1e-8){shuttle.setJaws(1);const c=shuttle.jawContact();proof.jaws=c;proof.jawsContact=!!c?.every(v=>Number.isFinite(v.gap)&&v.gap<.0015);if(!proof.jawsContact){blocked='actual jaw faces have no alloy contact';phase='blocked';return status();}}
   if(!transportAllowed){phase='seated-unverified';return status();}
@@ -121,14 +143,14 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
  // the actual extension and return along the *same* native carrier path.
  // At intake, extract from the opened jaw and lift through the exact slot
  // back to the named sender. Clock is a local director witness, never score.
- function returnWrong(seconds,{director=false,transportAllowed=false}={}){if(director!==true||!transportAllowed||!key||!shuttle.active||receiver?.name!=='mirror:cheng'||shuttle.active.released)return status();
+ function returnWrong(seconds,{director=false,transportAllowed=false,permit=null}={}){if(director!==true&&permit!==nativePermit||!transportAllowed||!key||!shuttle.active||receiver?.name!=='mirror:cheng'||shuttle.active.released)return status();
   if(returnAt===null){if(phase!=='wrong-recipient-return-required'||shuttle.active.progress<.999999)return status();returnAt=seconds;proof.events.push('wrong-physical-receiver-rejected');}
   const t=seconds-returnAt;if(t<0||returned)return status();phase='returning';
   if(t<.25){shuttle.orientReceiver(1-smooth(t/.25));return status();}
   if(t<.47){shuttle.orientReceiver(0);shuttle.extendReceiver(shuttle.stroke*(1-smooth((t-.25)/.22)));return status();}
   if(!shuttle.active.returning){shuttle.extendReceiver(0);shuttle.setJaws(1);if(!shuttle.requestNativeReturn())return status();}
-  const f=T.MathUtils.clamp((t-.47)/4.31,0,1);if(shuttle.active.seated){shuttle.sampleNativeReturn(f);if(f<1)return status();shuttle.setJaws(0);if(!shuttle.extractFromSeat(root))return status();nativeOwner='throat';}
-  const u=t-.47-4.31,p=Math.max(0,Math.min(1,u/.80));let position,q=seat.q.clone();
+  const f=T.MathUtils.clamp((t-.47)/nativeTravel,0,1);if(shuttle.active.seated){shuttle.sampleNativeReturn(f);if(f<1)return status();shuttle.setJaws(0);if(!shuttle.extractFromSeat(root))return status();nativeOwner='throat';}
+  const u=t-.47-nativeTravel,p=Math.max(0,Math.min(1,u/.80));let position,q=seat.q.clone();
   if(p<.1875){position=seat.p.clone().lerp(next.drop,smooth(p/.1875));q.slerp(from.q,smooth(p/.1875));}
   else if(p<.4625){position=next.drop.clone().lerp(next.held,smooth((p-.1875)/.275));q.copy(from.q);}
   else if(p<.85){position=next.held.clone().lerp(next.align,smooth((p-.4625)/.3875));q.copy(from.q);setSourceHand(world(position).add(V(0,.016,0)));}
@@ -137,10 +159,11 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   if(p>=1){proof.returnContact=contact.hand(cast.native(sender));if(proof.returnContact.ok&&cast.contactError(sender,grip(),'R')<.012){nativeOwner='orig:zhou';holder=sender;phase='returned-native';returned=true;if(!lockUntil)lockUntil=seconds+90;proof.events.push('same-native-key-returned-to-original-actor');}}
   return status();
  }
- function reset(){if(shuttle.active)shuttle.cancel();if(ticket&&key){const h=ticket.home;h.parent.add(key);key.position.copy(h.position);key.quaternion.copy(h.quaternion);key.scale.copy(h.scale);for(const [o,v] of h.visibleChildren)o.visible=v;key.visible=h.visible;key.updateWorldMatrix(true,true);}
+ function returnNative(seconds){return returnWrong(seconds,{transportAllowed:true,permit:nativePermit});}
+ function reset(){if(nativeMode&&phase!=='idle')return false;if(shuttle.active)shuttle.cancel();if(ticket&&key){const h=ticket.home;h.parent.add(key);key.position.copy(h.position);key.quaternion.copy(h.quaternion);key.scale.copy(h.scale);for(const [o,v] of h.visibleChildren)o.visible=v;key.visible=h.visible;key.updateWorldMatrix(true,true);}
   phase='idle';ticket=null;key=null;holder=null;nativeOwner=null;lead=0;prepared=false;return true}
  function status(){return{active:phase!=='idle',phase,elapsed,route,keyUUID:key?.uuid||null,nativeOwner,receiverId:receiver?.name||null,holder:holder?.name||null,cradleUUID:shuttle.swivel.uuid,progress:shuttle.active?.progress??0,lockUntil,certified:false,proof,blocked};}
  function formalWitness(){const s=status(),nativePhase=s.nativeOwner?.startsWith('carrier:')?'carrier':s.nativeOwner==='orig:cheng'?'receiver':'sender';return {physicallyCertified:false,reason:'director rehearsal; synchronized physical handle contact/observation/custody adapter still unconnected',station:2,visit:1,physicalFace:'upper',side:'original',keyId:'K2',keyUUID:s.keyUUID,cradleUUID:s.cradleUUID,senderId:'orig:zhou',receiverId:s.receiverId,route,holderId:s.nativeOwner,phase:nativePhase,progress:s.progress,actualPalmAndFinger:proof?.receiverContact||null,sourceReleased:nativePhase!=='sender',carrierEngaged:nativePhase==='carrier',receiverCustody:nativePhase==='receiver',senderHeld:false,receiverHeld:false,pushedFully:false,continuousMotion:false};}
- return{begin,sample,returnWrong,reset,status,formalWitness,shuttle,stages,duration:()=>lead+stages.receive,diagnosticLead:()=>lead,contact:()=>contact,receiver:()=>receiver};
+ return{begin,beginNative,releaseNative,currentGrips,sample,returnWrong,returnNative,reset,status,formalWitness,shuttle,stages,duration:()=>lead+stages.receive,diagnosticLead:()=>lead,contact:()=>contact,receiver:()=>receiver};
 }
 G.EP07KeyCustodyV40={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07KeyCustodyV40})(typeof window!=='undefined'?window:globalThis);

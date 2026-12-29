@@ -385,7 +385,7 @@ const dockCouplingInput=anchor(coupler,"shared_ship_machine_fixed_coupler",0,0,d
 const carrier=new T.Object3D();carrier.name="legacy_station_carrier_pose_marker";add(ship,carrier,-.92,-.58,3.31);
 const key=new T.Object3D();key.name="legacy_station_key_pose_marker";add(carrier,key,0,.10,.077);
 const lever=new T.Object3D();lever.name="legacy_station_selector_pose_marker";add(ship,lever,-1.60,-.70,3.335);
-const outputMouths={},outputCovers=[];
+const outputMouths={},outputCovers=[];let nativeOutputControl=false;
 const flaps=[];
 for(const [name,y,s] of [["upper",1.25,1],["lower",-2.45,-1]]){
  const q=pgroup(ship,"hands_"+name,y,3.25,s<0);
@@ -403,10 +403,15 @@ for(const [name,y,s] of [["upper",1.25,1],["lower",-2.45,-1]]){
   // Actual finite-depth rectangular throat and mechanical leaf. Opaque cover
   // never follows success/selection; only explicit director cutaway reveals it.
   let sh=new T.Shape();sh.moveTo(-.121,-.073);sh.lineTo(.121,-.073);sh.lineTo(.121,.073);sh.lineTo(-.121,.073);sh.closePath();
-  let aperture=new T.Path();aperture.moveTo(-.083,-.023);aperture.lineTo(-.083,.023);aperture.lineTo(.083,.023);aperture.lineTo(.083,-.023);aperture.closePath();sh.holes.push(aperture);
+  let aperture=new T.Path();aperture.moveTo(-.083,-.035);aperture.lineTo(-.083,.035);aperture.lineTo(.083,.035);aperture.lineTo(.083,-.035);aperture.closePath();sh.holes.push(aperture);
   const ge=new T.ExtrudeGeometry(sh,{depth:.018,bevelEnabled:false,steps:1});ge.translate(0,0,-.009);
   mesh(mouth,ge,collarMat,0,0,.14);
-  let cover=box(mouth,0,0,.15,.169,.050,.012,collarDark);cover.name="opaque_output_mouth_leaf";outputCovers.push(cover);
+  // Native clearance measured at actual K2 outlet: blade lies 24.7mm
+  // below centre, so the old 23mm half-opening intersected its steel.
+  // 35mm half-opening preserves a 38mm solid collar ligament. The opaque
+  // leaf physically slides outboard on two short real guide channels.
+  let cover=box(mouth,0,0,.15,.176,.080,.012,collarDark);cover.name="opaque_output_mouth_leaf";cover.userData.ep07Moving=true;cover.userData.nativeSlideSign=x<0?-1:1;outputCovers.push(cover);
+  for(const yy of [-.045,.045])box(mouth,cover.userData.nativeSlideSign*.103,yy,.150,.380,.009,.018,mat.iron);
   for(let dx of [-.097,.097])for(let yy of [-.05,.05]){let b=cyl(mouth,dx,yy,.155,.008,.010,mat.pale,8);b.rotation.x=Math.PI/2;}
   outputMouths[name+":"+side]={input:anchor(mouth,"ship_connector_input",0,0,-.14),mouth:anchor(mouth,"recipient_adapter_mouth",0,0,.14),cover};
  }
@@ -1755,7 +1760,7 @@ function update(state={},t=0){
  const inspection=state.directorCutaway===true;
  // No former external red result panel or duplicate keyed carrier. Geometry
  // of every recipient adapter stays identical until a deliberate cutaway.
- for(const o of outputCovers)o.visible=!inspection;
+ for(const o of outputCovers)o.visible=nativeOutputControl||!inspection;
  carrier.visible=key.visible=lever.visible=false;
  lever.rotation.z=sel==="upper"?.54:sel==="lower"?-.54:0;
  for(const f of flaps)f.scale.y=curtain?1:.001;
@@ -1789,6 +1794,7 @@ function getWalkSurfaces(){const list=[];const obs=new Map();
  }
  }if(mirrorEgress)list.push(...mirrorEgress.surfaces());return list;}
 
-const result={group:G,update,anchors,upper:top,lower:bot,shipHardware:ship,specials,getWalkSurfaces,mirrorEgress,stationSign,paperReturn,stage2Evidence,stage2Physical,routePhysicalMarkers,stage3Evidence,stage3Ice,passenger,shipInterface:{dockCouplingInput,dockCouplingEnd:anchors.centralSlot,outputMouths,soleCarrierOwnedByShip:true}};window.EP07V61CanonicalHost?.register?.(id,result);return result;
+function setActualOutputPrivacyOpen(value){nativeOutputControl=value!==null;const q=Math.max(0,Math.min(1,Number(value)||0));for(const o of outputCovers){o.position.x=o.userData.nativeSlideSign*.19*q;if(nativeOutputControl)o.visible=true;o.updateWorldMatrix(true,true);}return q;}
+const result={group:G,update,anchors,upper:top,lower:bot,shipHardware:ship,specials,getWalkSurfaces,mirrorEgress,stationSign,paperReturn,stage2Evidence,stage2Physical,routePhysicalMarkers,stage3Evidence,stage3Ice,passenger,shipInterface:{dockCouplingInput,dockCouplingEnd:anchors.centralSlot,outputMouths,setActualOutputPrivacyOpen,soleCarrierOwnedByShip:true}};window.EP07V61CanonicalHost?.register?.(id,result);return result;
 };
 })();
