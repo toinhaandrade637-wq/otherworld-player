@@ -95,6 +95,7 @@
   ];
   const GREEN_MAT = { x: -3.72, z: 2.86, w: 1.84, d: 1.54, h: 0.012, slots: 3, rings: 6 };
   const POD = { x: 4.35, z: 1.55, w: 0.08, d: 0.10, h: 0.055, leverSide: -1 }; // 杆朝 -X，朝绿垫一侧
+  const CHAIR_HOOK={x:1.50,z:1.64,height:.0185,ringCenterHeight:.010,tipRadius:.0025};
   const PALM_BOX = { x: -2.42, z: 2.62, r: 0.44 };
 
   // 相机预设：pos/target 为米；fov 度；hideCeiling 用于俯视校核。
@@ -119,7 +120,7 @@
     { id:'cup_floor',label:'杯壁 / 猫影 · 人物眼高',group:'贴地',pos:[.57,.035,1.48],target:[.73,.041,1.32],fov:56 },
     { id:'desk_under',label:'书桌下 · 轴 / 斜缝 / 板后芯',group:'贴地',pos:[3.84,.13,1.67],target:[4.32,.038,1.43],fov:61 },
     { id:'pod_hook',label:'仓外 · 鞋带钩与人物手腕',group:'贴地',pos:[4.14,.074,1.71],target:[4.27,.020,1.62],fov:45 },
-    { id:'cat_hook',label:'椅脚 · 布环与木刺',group:'贴地',pos:[.84,.060,1.43],target:[1.07,.035,1.66],fov:58 },
+    { id:'cat_hook',label:'椅脚 · 布环与木刺',group:'贴地',pos:[1.32,.065,1.46],target:[1.50,.024,1.64],fov:58 },
     { id:'green_slots',label:'绿垫 · 三槽 / 钥匙 / 六掌',group:'贴地',pos:[-3.54,.12,2.66],target:[-3.72,.017,2.87],fov:59 },
     { id: 'top',      label: '正俯视 · 校核',        group: '校核', pos: [0, 14, 0.15], target: [0, 0, 0.15], fov: 38, hideCeiling: true }
   ];
@@ -145,5 +146,5 @@
     {id:'hook',label:'16 椅脚木刺 / 布环',camera:'cat_hook',time:1175},
     {id:'slots',label:'17 三芯归槽、钥匙、六掌',camera:'green_slots',time:1797}
   ];
-  return { REVIEW_STATIONS, ROOM, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, PALM_BOX, CAMERAS };
+  return { REVIEW_STATIONS, ROOM, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, CHAIR_HOOK, PALM_BOX, CAMERAS };
 });

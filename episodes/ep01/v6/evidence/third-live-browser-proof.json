@@ -1,0 +1,1959 @@
+{
+  "scope": "Actual independent third stage from glass optic to third slot; no prior chips granted.",
+  "actions": [
+    {
+      "id": "aye",
+      "op": "cupSight",
+      "ok": false,
+      "message": "这一分场动作属于另一名人物",
+      "stage": "waiting",
+      "player": [
+        0.922,
+        1.554
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "loopAbility",
+      "ok": false,
+      "message": "先真正看到杯影，布环尚未挂稳",
+      "stage": "waiting",
+      "player": [
+        1.435,
+        1.603
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "cupSight",
+      "ok": true,
+      "message": "真实杯面反射看见猫爪下的第三芯窄边，消耗程希一格",
+      "stage": "seen",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "skillStop",
+      "ok": true,
+      "message": "能力已停止（已消耗一次）",
+      "stage": "seen",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "loopAbility",
+      "ok": true,
+      "message": "隔空只移动小布环，先越过木刺尖再落下。能力最多10秒",
+      "stage": "loop-moving",
+      "player": [
+        1.435,
+        1.603
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "loanShoe",
+      "ok": true,
+      "message": "实际鞋眼接触后脱右鞋，长带与同一实物随手",
+      "stage": "loop-seated",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "thirdShoeMeet",
+      "ok": true,
+      "message": "纪衡开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        1.435,
+        1.603
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "loanPad",
+      "ok": true,
+      "message": "纪衡取下左鞋，交给近身程希垫脚",
+      "stage": "loop-seated",
+      "player": [
+        0.8375641450403613,
+        1.4062458698356828
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdShoeMeet",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        0.922,
+        1.554
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "tossShoe",
+      "ok": true,
+      "message": "鞋按实际抛物线移动；未接住则落地，须走近拾取",
+      "stage": "loop-seated",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdShoePick",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        0.808,
+        1.426
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "catchShoe",
+      "ok": true,
+      "message": "手掌在实际鞋落点接取鞋，未计分",
+      "stage": "loop-seated",
+      "player": [
+        0.8095147186257615,
+        1.4255147186257613
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdLight",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        0.8095147186257615,
+        1.4255147186257613
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "shineShoe",
+      "ok": true,
+      "message": "鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物",
+      "stage": "half-paw",
+      "player": [
+        0.99,
+        1.49
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPull",
+      "ok": false,
+      "message": "先挂环、解扣、重新照光，确认实际猫爪抬起且陈默握带、轴在位",
+      "stage": "half-paw",
+      "player": [
+        0.99,
+        1.49
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "thirdHook",
+      "ok": true,
+      "message": "陈默开始独立步行",
+      "stage": "half-paw",
+      "player": [
+        0.922,
+        1.626
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "testSnag",
+      "ok": true,
+      "message": "鞋带实际挂住浅钩，腕环仍绿",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.6182
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "green",
+      "ok": false,
+      "message": "鞋带仍实际挂住，不能拉着走",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.6182
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdHook",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "snagged",
+      "player": [
+        0.99,
+        1.49
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "laceUnlock",
+      "ok": false,
+      "message": "先松开手腕并持程希长带鞋到实际释放扣",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "wristPull",
+      "ok": true,
+      "message": "手确实碰住手腕，但鞋带张紧，拉人失败",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "freeWrist",
+      "ok": true,
+      "message": "先松开陈默手腕，长带才能解扣",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdHook",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "laceUnlock",
+      "ok": true,
+      "message": "鞋的实际长带绕到释放扣，保持接触拨动",
+      "stage": "unlocking",
+      "player": [
+        4.276,
+        1.6039
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPullPoint",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "lace-released",
+      "player": [
+        4.276,
+        1.6039
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "thirdPullPoint",
+      "ok": true,
+      "message": "陈默开始独立步行",
+      "stage": "lace-released",
+      "player": [
+        4.242999999999999,
+        1.6182
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "shineShoe",
+      "ok": true,
+      "message": "鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物",
+      "stage": "paw-lifting",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "thirdHold",
+      "ok": true,
+      "message": "陈默实际掌按牵引带",
+      "stage": "paw-lifting",
+      "player": [
+        1.03,
+        1.625
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPull",
+      "ok": true,
+      "message": "两人真实接触，进行第1次牵引",
+      "stage": "hauling",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "stage": "hauling",
+      "player": [
+        1.03,
+        1.625
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "thirdHold",
+      "ok": true,
+      "message": "陈默实际掌按牵引带",
+      "stage": "hauling",
+      "player": [
+        1.03,
+        1.625
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPull",
+      "ok": true,
+      "message": "两人真实接触，进行第1次牵引",
+      "stage": "hauling",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPull",
+      "ok": true,
+      "message": "两人真实接触，进行第2次牵引",
+      "stage": "hauling",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPull",
+      "ok": true,
+      "message": "两人真实接触，进行第3次牵引",
+      "stage": "hauling",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "stage": "loaded",
+      "player": [
+        1.03,
+        1.625
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "thirdShoeMeet",
+      "ok": true,
+      "message": "程希开始独立步行",
+      "stage": "loaded",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "returnShoe",
+      "ok": true,
+      "message": "两掌实际同位接触，归还鞋",
+      "stage": "loaded",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "wearShoe",
+      "ok": true,
+      "message": "程希自己穿回右鞋系好，原鞋模型复位",
+      "stage": "loaded",
+      "player": [
+        0.9852010101267767,
+        1.5702010101267767
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "thirdPad",
+      "ok": true,
+      "message": "纪衡开始独立步行",
+      "stage": "loaded",
+      "player": [
+        0.8375641450403613,
+        1.4062458698356828
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "returnPad",
+      "ok": true,
+      "message": "纪衡捡回自己的左鞋",
+      "stage": "loaded",
+      "player": [
+        0.8205959719399661,
+        1.3978879264828372
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "axle",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loaded",
+      "player": [
+        1.0050000000000001,
+        1.59
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "gripAxle",
+      "ok": true,
+      "message": "已接触轴端；先将折叠布环提到手中，再沿实际通路运输。",
+      "stage": "loaded",
+      "player": [
+        0.9613205080756887,
+        1.593
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "green",
+      "ok": true,
+      "message": "握持布环，沿真实通道返回绿垫",
+      "stage": "loaded",
+      "player": [
+        0.9613205080756887,
+        1.593
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "stage": "loaded",
+      "player": [
+        -3.738,
+        2.824
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdChip",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loaded",
+      "player": [
+        -3.738,
+        2.824
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "takeThird",
+      "ok": true,
+      "message": "第三芯实际拾取，尚未计分",
+      "stage": "loaded",
+      "player": [
+        -3.7365957870578588,
+        2.8221344497203673
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdSlot",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loaded",
+      "player": [
+        -3.7365957870578588,
+        2.8221344497203673
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "depositThird",
+      "ok": true,
+      "message": "第三芯对准实体槽，保持实触才计分",
+      "stage": "loaded",
+      "player": [
+        -3.668,
+        2.8049999999999997
+      ],
+      "blocked": null
+    }
+  ],
+  "samples": [
+    {
+      "t": 158.69999999999877,
+      "stage": "unlocking",
+      "hands": [
+        {
+          "id": "aye",
+          "action": "laceUnlock",
+          "error": 0.0008506708278311035
+        }
+      ],
+      "paw": {
+        "min": 0.01219989824565261,
+        "nearMin": 0.012367514873516373,
+        "clearance": 0.0033675148735163724,
+        "overlap": 243,
+        "clear": false,
+        "toe": [
+          1.2159808614642467,
+          0.023427467580029702,
+          1.690116029755349
+        ],
+        "chip": [
+          1.2,
+          1.68
+        ],
+        "paw": 0
+      },
+      "p": [
+        1.2,
+        1.68
+      ],
+      "pulses": 0
+    },
+    {
+      "t": 283.1999999999799,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008880294701693396
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008888879289335529
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": 0.0381080985507429,
+        "clearance": 0.0291080985507429,
+        "overlap": 170,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1973640612705276,
+          1.6789163363001058
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1973640612705276,
+        1.6789163363001058
+      ],
+      "pulses": 0
+    },
+    {
+      "t": 284.5499999999797,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008929627339744017
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008843869233524565
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1841843676231665,
+          1.6734980178006351
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1841843676231665,
+        1.6734980178006351
+      ],
+      "pulses": 0
+    },
+    {
+      "t": 285.2999999999796,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008972833616850561
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008851544245653564
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1578249803284442,
+          1.6626613808016937
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1578249803284442,
+        1.6626613808016937
+      ],
+      "pulses": 0
+    },
+    {
+      "t": 286.0499999999795,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008921960636803976
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008936844773762649
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1314655930337216,
+          1.6518247438027522
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1314655930337216,
+        1.6518247438027522
+      ],
+      "pulses": 0
+    },
+    {
+      "t": 286.7999999999794,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008845266088651465
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1129650075106752,
+          1.6442189475321665
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1129650075106752,
+        1.6442189475321665
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 287.54999999997926,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008843533525834711
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1129650075106752,
+          1.6442189475321665
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1129650075106752,
+        1.6442189475321665
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 288.29999999997915,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008857054797188391
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.1129650075106752,
+          1.6442189475321665
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.1129650075106752,
+        1.6442189475321665
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 288.5249999999791,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008855554140948645
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008919406130162074
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.110329068781203,
+          1.6431352838322724
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.110329068781203,
+        1.6431352838322724
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 289.274999999979,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008869839808900546
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008882369407787912
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.083390085731327,
+          1.6338343628630125
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.083390085731327,
+        1.6338343628630125
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 290.0249999999789,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008942854726478609
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008825723970394669
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.0564437755767657,
+          1.624552856031997
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.0564437755767657,
+        1.624552856031997
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 290.7749999999788,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008974318087849001
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008857455544341006
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.0294974654222044,
+          1.6152713492009816
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.0294974654222044,
+        1.6152713492009816
+      ],
+      "pulses": 1
+    },
+    {
+      "t": 291.52499999997866,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.000891144123785277
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.02405809761073,
+          1.6133977891770293
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.02405809761073,
+        1.6133977891770293
+      ],
+      "pulses": 2
+    },
+    {
+      "t": 292.27499999997855,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008864309453778599
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.02405809761073,
+          1.6133977891770293
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.02405809761073,
+        1.6133977891770293
+      ],
+      "pulses": 2
+    },
+    {
+      "t": 292.4999999999785,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008862152070091906
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008948578085553583
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          1.021363466595274,
+          1.6124696384939279
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        1.021363466595274,
+        1.6124696384939279
+      ],
+      "pulses": 2
+    },
+    {
+      "t": 293.2499999999784,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008855825298525648
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.000894625720705556
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          0.9943914972270439,
+          1.603262981406874
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        0.9943914972270439,
+        1.603262981406874
+      ],
+      "pulses": 2
+    },
+    {
+      "t": 293.9999999999783,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008830261484696661
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008941978085471243
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          0.9674181603219871,
+          1.5940603135216191
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        0.9674181603219871,
+        1.5940603135216191
+      ],
+      "pulses": 2
+    },
+    {
+      "t": 294.7499999999782,
+      "stage": "hauling",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.000886693042249979
+        },
+        {
+          "id": "aye",
+          "action": "thirdPull",
+          "error": 0.0008872280770181332
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          0.9404448234169301,
+          1.5848576456363643
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        0.9404448234169301,
+        1.5848576456363643
+      ],
+      "pulses": 2
+    },
+    {
+      "t": 295.49999999997806,
+      "stage": "loaded",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.00089522975206998
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          0.9349999999999999,
+          1.583
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        0.9349999999999999,
+        1.583
+      ],
+      "pulses": 3
+    },
+    {
+      "t": 296.24999999997794,
+      "stage": "loaded",
+      "hands": [
+        {
+          "id": "chen",
+          "action": "thirdHold",
+          "error": 0.0008960020412886003
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          0.9349999999999999,
+          1.583
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        0.9349999999999999,
+        1.583
+      ],
+      "pulses": 3
+    },
+    {
+      "t": 302.474999999977,
+      "stage": "loaded",
+      "hands": [
+        {
+          "id": "aye",
+          "action": "returnShoe",
+          "error": 0.0012722005806377321
+        },
+        {
+          "id": "cheng",
+          "action": "returnShoe",
+          "error": 2.220717083251841e-16
+        }
+      ],
+      "paw": {
+        "min": 0.0381080985507429,
+        "nearMin": null,
+        "clearance": 0.0291080985507429,
+        "overlap": 0,
+        "clear": true,
+        "toe": [
+          1.2160024219038765,
+          0.05035808201243036,
+          1.6899849341199038
+        ],
+        "chip": [
+          0.9349999999999999,
+          1.583
+        ],
+        "paw": 0.66
+      },
+      "p": [
+        0.9349999999999999,
+        1.583
+      ],
+      "pulses": 3
+    },
+    {
+      "t": 469.12499999995174,
+      "stage": "loaded",
+      "hands": [
+        {
+          "id": "aye",
+          "action": "depositThird",
+          "error": 0.0008795605253303676
+        }
+      ],
+      "paw": {
+        "min": 0.012333803580538826,
+        "nearMin": null,
+        "clearance": 0.003333803580538825,
+        "overlap": 0,
+        "clear": false,
+        "toe": [
+          1.2159796117996984,
+          0.023450237831396083,
+          1.69012994804828
+        ],
+        "chip": [
+          0.9349999999999999,
+          1.583
+        ],
+        "paw": 0
+      },
+      "p": [
+        -3.667792897727273,
+        2.7926047025289096
+      ],
+      "pulses": 3
+    }
+  ],
+  "state": {
+    "mode": "third",
+    "rule": {
+      "phase": "running",
+      "elapsed": 469.72499999995165,
+      "remaining": 1330.2750000000483,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "07:49",
+      "chips": [
+        false,
+        false,
+        true
+      ],
+      "chipsIn": 1,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 5
+    },
+    "players": {
+      "aye": {
+        "p": [
+          -3.668,
+          2.8049999999999997
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "zhou": {
+        "p": [
+          0.958,
+          1.554
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "cheng": {
+        "p": [
+          0.9852010101267767,
+          1.5702010101267767
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 1
+      },
+      "ji": {
+        "p": [
+          0.8205959719399661,
+          1.3978879264828372
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 1
+      },
+      "chen": {
+        "p": [
+          1.03,
+          1.625
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "lin": {
+        "p": [
+          0.958,
+          1.626
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      }
+    },
+    "flip": 0,
+    "liftTried": false,
+    "sightDone": false,
+    "skill": null,
+    "knowledge": null,
+    "cloth": {},
+    "reflect": false,
+    "reflection": null,
+    "pawPressed": false,
+    "cat": {
+      "p": [
+        1.216,
+        1.69
+      ],
+      "yaw": -1.5707963267948966,
+      "moving": false
+    },
+    "spool": {
+      "p": [
+        -3.7553205080756884,
+        2.814
+      ],
+      "yaw": 3.3389882134397384,
+      "spin": -2598.5876675110044,
+      "motion": null,
+      "holder": null,
+      "gripU": 1
+    },
+    "probeIn": false,
+    "probeDone": false,
+    "first": {
+      "state": "hidden",
+      "p": [
+        -3.94,
+        0.35
+      ],
+      "owner": null
+    },
+    "second": {
+      "state": "hidden",
+      "active": false,
+      "stage": "waiting",
+      "p": [
+        4.52,
+        1.3
+      ],
+      "owner": null,
+      "world": null,
+      "turns": 0,
+      "flip": 0,
+      "attached": false,
+      "held": {},
+      "drive": null,
+      "chipY": 0
+    },
+    "third": {
+      "active": true,
+      "stage": "slotted",
+      "state": "slotted",
+      "owner": null,
+      "p": [
+        -3.668,
+        2.792
+      ],
+      "world": null,
+      "chipY": 0.0144,
+      "optics": {
+        "eye": [
+          0.808,
+          0.033,
+          1.394
+        ],
+        "hit": [
+          0.7287921855540276,
+          0.036898588077628316,
+          1.3401943864474968
+        ],
+        "edge": [
+          1.1962048845213855,
+          0.008406608040195605,
+          1.6784890475005798
+        ],
+        "normal": [
+          0.8178998537003046,
+          -0.04500850245876103,
+          0.5735974756076253
+        ],
+        "incoming": [
+          -0.8090908403179068,
+          0.049325466014928696,
+          -0.585609947418992
+        ],
+        "out": [
+          0.8265121340565591,
+          -0.040680712810803724,
+          0.561447033888752
+        ],
+        "cosine": 0.9999999983483125,
+        "directDistance": 0.48191481139526937,
+        "rayDistance": 0.6735272515784885
+      },
+      "seen": true,
+      "loop": {
+        "p": [
+          1.5,
+          0.016,
+          1.64
+        ],
+        "moving": false,
+        "fall": false,
+        "seated": true,
+        "pathIndex": 3,
+        "path": [
+          [
+            1.43,
+            0.028999999999999998,
+            1.64
+          ],
+          [
+            1.5,
+            0.028999999999999998,
+            1.64
+          ],
+          [
+            1.5,
+            0.016,
+            1.64
+          ]
+        ],
+        "verifySeat": false
+      },
+      "shoe": {
+        "detached": false,
+        "holder": null,
+        "world": null,
+        "flight": null,
+        "caught": false,
+        "returned": true,
+        "jiPad": false,
+        "padWorld": null,
+        "padFlight": null
+      },
+      "light": null,
+      "lightEver": true,
+      "lightAt": null,
+      "hook": {
+        "caught": false,
+        "released": true,
+        "tugged": true,
+        "wristFree": true,
+        "open": 1
+      },
+      "paw": 0,
+      "pawAudit": {
+        "min": 0.012333803580538826,
+        "nearMin": null,
+        "clearance": -0.005066196419461173,
+        "overlap": 0,
+        "clear": false,
+        "toe": [
+          1.2159796117996984,
+          0.023450237831396083,
+          1.69012994804828
+        ],
+        "chip": [
+          -3.668,
+          2.792
+        ],
+        "paw": 0
+      },
+      "catReady": true,
+      "pulses": 3,
+      "pulseProgress": 0,
+      "drive": null,
+      "held": {},
+      "path": [
+        [
+          1.2,
+          1.68
+        ],
+        [
+          1.11,
+          1.643
+        ],
+        [
+          1.02,
+          1.612
+        ],
+        [
+          0.9349999999999999,
+          1.583
+        ]
+      ],
+      "pawChecked": 469.72499999995165,
+      "lightChecked": 302.624999999977,
+      "length": 0.28230898444772157,
+      "travel": 0.28230898444772157,
+      "barb": [
+        1.5,
+        0.016,
+        1.64
+      ]
+    },
+    "pod": {
+      "door": 0.065,
+      "green": false,
+      "openAt": null,
+      "occupants": {},
+      "exitPaths": {}
+    },
+    "rescueContact": null,
+    "lastHazard": null,
+    "pending": false,
+    "transfer": null,
+    "depositing": null,
+    "message": "第三芯真正进入对应槽位，芯片计数 1/3。",
+    "events": [
+      {
+        "t": 280.125,
+        "type": "shoe-light",
+        "optical": {
+          "source": [
+            -7.9,
+            1.9,
+            1.5
+          ],
+          "mirror": [
+            1.0137971791763287,
+            0.026075398089155464,
+            1.5873617465341905
+          ],
+          "hit": [
+            1.4986524624116917,
+            0.024205197886785497,
+            1.639854110214729
+          ],
+          "hitNormal": [
+            -0.9923359336377687,
+            0.06263735069712421,
+            -0.10651740284527951
+          ],
+          "normal": [
+            0.06942702066125715,
+            0.8973645565552488,
+            0.4357943797715882
+          ],
+          "incoming": [
+            0.978563702969265,
+            -0.20572092461503907,
+            0.00959064161635539
+          ],
+          "out": [
+            0.9941831658227098,
+            -0.003834796942930035,
+            0.10763422841801178
+          ],
+          "cosine": 0.9999999999999999,
+          "receiver": "ThirdChairBarb"
+        }
+      },
+      {
+        "t": 283.125,
+        "type": "third-hold",
+        "id": "chen"
+      },
+      {
+        "t": 283.125,
+        "type": "third-pull-start",
+        "id": "aye",
+        "pulse": 1
+      },
+      {
+        "t": 283.5,
+        "type": "release",
+        "id": "chen"
+      },
+      {
+        "t": 284.475,
+        "type": "third-hold",
+        "id": "chen"
+      },
+      {
+        "t": 284.475,
+        "type": "third-pull-start",
+        "id": "aye",
+        "pulse": 1
+      },
+      {
+        "t": 286.65,
+        "type": "third-pull-complete",
+        "pulse": 1,
+        "p": [
+          1.1129650075106752,
+          1.6442189475321665
+        ]
+      },
+      {
+        "t": 286.65,
+        "type": "third-pulse",
+        "pulse": 1
+      },
+      {
+        "t": 288.45,
+        "type": "third-pull-start",
+        "id": "aye",
+        "pulse": 2
+      },
+      {
+        "t": 291,
+        "type": "third-pull-complete",
+        "pulse": 2,
+        "p": [
+          1.02405809761073,
+          1.6133977891770293
+        ]
+      },
+      {
+        "t": 291,
+        "type": "third-pulse",
+        "pulse": 2
+      },
+      {
+        "t": 292.425,
+        "type": "third-pull-start",
+        "id": "aye",
+        "pulse": 3
+      },
+      {
+        "t": 294.975,
+        "type": "third-pull-complete",
+        "pulse": 3,
+        "p": [
+          0.9349999999999999,
+          1.583
+        ]
+      },
+      {
+        "t": 294.975,
+        "type": "third-loaded"
+      },
+      {
+        "t": 296.4,
+        "type": "release",
+        "id": "chen"
+      },
+      {
+        "t": 296.4,
+        "type": "walk",
+        "id": "cheng",
+        "path": [
+          [
+            0.8130000000000001,
+            1.4189999999999998
+          ],
+          [
+            0.8280000000000001,
+            1.4339999999999997
+          ],
+          [
+            0.9830000000000001,
+            1.5389999999999997
+          ],
+          [
+            0.9852010101267767,
+            1.5702010101267767
+          ]
+        ]
+      },
+      {
+        "t": 302.4,
+        "type": "return-shoe-contact",
+        "id": "aye",
+        "to": "cheng"
+      },
+      {
+        "t": 302.775,
+        "type": "return-shoe"
+      },
+      {
+        "t": 303,
+        "type": "wear-shoe",
+        "id": "cheng"
+      },
+      {
+        "t": 303,
+        "type": "walk",
+        "id": "ji",
+        "path": [
+          [
+            0.8205959719399661,
+            1.3978879264828372
+          ]
+        ]
+      },
+      {
+        "t": 309,
+        "type": "return-pad",
+        "id": "ji"
+      },
+      {
+        "t": 309,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            0.9813205080756887,
+            1.6
+          ],
+          [
+            0.9613205080756887,
+            1.593
+          ]
+        ]
+      },
+      {
+        "t": 315,
+        "type": "axle-grip",
+        "id": "aye"
+      },
+      {
+        "t": 317.025,
+        "type": "transport-route",
+        "id": "aye",
+        "path": []
+      },
+      {
+        "t": 457.05,
+        "type": "release",
+        "id": "aye"
+      },
+      {
+        "t": 457.05,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            -3.7365957870578588,
+            2.8221344497203673
+          ]
+        ]
+      },
+      {
+        "t": 463.05,
+        "type": "chip-pick",
+        "chip": 3,
+        "id": "aye"
+      },
+      {
+        "t": 463.05,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            -3.668,
+            2.8049999999999997
+          ]
+        ]
+      },
+      {
+        "t": 469.05,
+        "type": "socket-contact",
+        "chip": 3,
+        "id": "aye"
+      },
+      {
+        "t": 469.35,
+        "type": "socket-entry",
+        "id": "aye",
+        "chip": 3
+      }
+    ],
+    "final": {
+      "keyHolder": null,
+      "keyWorld": null,
+      "dropped": null,
+      "operation": null
+    }
+  },
+  "errors": []
+}

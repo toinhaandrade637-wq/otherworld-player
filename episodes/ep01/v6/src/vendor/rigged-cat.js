@@ -38,9 +38,9 @@ export async function loadCat(){
     mix.setTime(walking?q.cat.reverse?1000-q.t*1.15:q.t*1.15:0);
     group.updateMatrixWorld(true);
     if(!walking&&toe){
-      const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0206 : .0148)+(q.paw||0)*.041,0));
+      const target=group.localToWorld(v(0,(q.cat?.thirdPressY??(q.cat?.pressRise ? .0206 : .0148))+(q.paw||0)*.041,0));
       aimFoot(target);
-      const attention=q.t>=58&&q.t<403||q.t>=1390&&q.t<1618;
+      const attention=!!q.cat?.attention||!q.live&&(q.t>=58&&q.t<403||q.t>=1390&&q.t<1618);
       if(attention){bones.head.rotateY(.055*Math.sin(q.t*.48));bones.earL_01?.rotateZ(.09*Math.sin(q.t*1.6));}
     }
     group.updateMatrixWorld(true);

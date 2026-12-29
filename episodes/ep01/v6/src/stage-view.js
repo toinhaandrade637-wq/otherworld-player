@@ -7,23 +7,54 @@ function create(T,L,D,world,TX){
  const cast=hooks.cast,actors=Object.fromEntries(hooks.people.children.map(o=>[o.userData.characterId,o]));
  const stage=new T.Group();stage.name='EP01_v6_physicalProps';scene.add(stage);
  const secondView=root.EP01SecondView?.create(T,stage,D);
+ const thirdView=root.EP01ThirdView?.create(T,stage,D);
  const mat=(color,r=.8,m=0,extra={})=>new T.MeshStandardMaterial({color,roughness:r,metalness:m,...extra});
- // Fine parallel tooling marks, generated as physical data maps rather than wood grain.
- const toolNormal=document.createElement('canvas'),toolRough=document.createElement('canvas');toolNormal.width=toolNormal.height=toolRough.width=toolRough.height=256;
- const gN=toolNormal.getContext('2d'),gR=toolRough.getContext('2d'),nI=gN.createImageData(256,256),rI=gR.createImageData(256,256);
- let seed=1387;const rnd=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
- const groove=Array.from({length:256},()=>rnd()-.5);
- for(let y=0;y<256;y++)for(let x=0;x<256;x++){let i=(y*256+x)*4,g=groove[x],rough=Math.round(132+g*27+rnd()*6);nI.data.set([128+g*19,128+(rnd()-.5)*3,253,255],i);rI.data.set([rough,rough,rough,255],i)}
- gN.putImageData(nI,0,0);gR.putImageData(rI,0,0);
- const metalN=new T.CanvasTexture(toolNormal),metalR=new T.CanvasTexture(toolRough);for(let t of [metalN,metalR]){t.colorSpace=T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,2)}
- const brushed=(color,m=1,r=.42)=>new T.MeshPhysicalMaterial({color,metalness:m,roughness:r,normalMap:metalN,roughnessMap:metalR,normalScale:new T.Vector2(.12,.055),anisotropy:.42,envMapIntensity:1.05});
- const dark=mat(0x292521,.93),brass=brushed(0x9e8658,.90,.42),steel=brushed(0x9aa3a5,1,.41),iron=brushed(0x394243,.91,.53),
- wood=mat(0xa58e70,.92,0,{map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough}),green=mat(0x354b3a,.93),rubber=mat(0x303b34,.98,0,{normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,normalScale:new T.Vector2(.13,.13)});
- // Separate visibly aged underside frame: unfinished timber loses colour and
- // reflectance next to dust-darkened textile. Never put a 'wood' map on metal.
- const agedWood=wood.clone();agedWood.name='sofa_aged_oak';agedWood.color.setHex(0x755c43);agedWood.normalScale.set(.47,.47);
- const endGrain=wood.clone();endGrain.name='plywood_cut_edge';endGrain.color.setHex(0x7e6142);endGrain.roughness=.98;
- const edgeLight=wood.clone();edgeLight.name='plywood_light_veneer';edgeLight.color.setHex(0xb59c7b);
+ // Surface fields are authored in physical millimetres/metres. Albedo,
+ // height and roughness are generated from a shared material field, not
+ // repeated random checker colours or indiscriminate wood normal maps.
+ const hash=(x,y)=>{let a=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d);a=Math.imul(a^(a>>>16),0x7feb352d);return ((a^(a>>>15))>>>0)/4294967295;};
+ const noise=(x,y)=>{let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);let a=hash(i,j)*(1-u)+hash(i+1,j)*u,b=hash(i,j+1)*(1-u)+hash(i+1,j+1)*u;return a*(1-v)+b*v;};
+ function surfaceMaps(w,h,field,gain=1){
+  const c=[0,1,2].map(()=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c});
+  const g=c.map(x=>x.getContext('2d')),im=g.map(x=>x.createImageData(w,h)),H=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=(y*w+x)*4,d=field(x/w,y/h,x,y);H[y*w+x]=d[3];im[0].data.set([d[0],d[1],d[2],255],q);im[2].data.set([d[4],d[4],d[4],255],q)}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=(H[y*w+(x+1)%w]-H[y*w+(x+w-1)%w])*gain,b=(H[((y+1)%h)*w+x]-H[((y+h-1)%h)*w+x])*gain,l=1/Math.hypot(a,b,1);im[1].data.set([128-a*126*l,128+b*126*l,128+126*l,255],(y*w+x)*4);}
+  return c.map((c,i)=>{g[i].putImageData(im[i],0,0);let t=new T.CanvasTexture(c);t.colorSpace=i===0?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t});
+ }
+ // 8.3 mm local machining tile: real micro-scratches + oxidation mottling;
+ // roughness map remains high enough to avoid the previous chrome/plastic.
+ const metalMaps=surfaceMaps(256,256,(u,v,x,y)=>{
+   let oxide=noise(u*5,v*7),streak=noise(u*158,v*3),micro=hash(x,y),gap=Math.pow(Math.max(0,noise(u*80+4,v*1.1)-.76)*4.2,2);
+   let c=219+(oxide-.5)*22+(streak-.5)*16-gap*20+(micro-.5)*9;
+   return[c,c*.992,c*.979,.10*oxide+.06*streak-.07*gap,197+(oxide-.5)*31+gap*22];
+ },1.6);
+ const brushed=(color,m=1,r=.53)=>{let o=new T.MeshPhysicalMaterial({color,metalness:m,roughness:r,map:metalMaps[0],normalMap:metalMaps[1],roughnessMap:metalMaps[2],normalScale:new T.Vector2(.19,.13),anisotropy:.28,clearcoat:0,envMapIntensity:.78});o.userData.propMetal=true;return o};
+ const dark=mat(0x302b26,.95),brass=brushed(0x9a886c,.84,.56),steel=brushed(0xb7bab2,.94,.49),iron=brushed(0x565951,.79,.67);
+ // Long and transverse cut wood have independent colour, pore normal and
+ // roughness. In the box builder each end face receives the end-grain map.
+ // A 200x60 mm long-grain tile matches the 42mm wood shaft / timber rails.
+ const longWood=surfaceMaps(512,256,(u,v,x,y)=>{
+   let drift=(noise(u*4,v*3)-.5)*1.5+.24*Math.sin(u*9+v*2),ring=v*18+drift,
+       late=Math.exp(-Math.pow((ring-Math.round(ring))/.135,2)),broad=noise(u*5,v*19),
+       fiber=noise(u*12,v*120),pore=Math.max(0,hash(x,y)-.976)*41;
+   let f=(broad-.5)*25+(fiber-.5)*12-15*late-13*pore;
+   return[166+f,133+f*.93,98+f*.82,.28*broad+.12*fiber-.10*late-.06*pore,207+late*21+pore*8];
+ },1.35);
+ // Cut wood's real annular growth lines continue radially over the sawn end.
+ const crossWood=surfaceMaps(256,256,(u,v,x,y)=>{
+   let X=(u-.43)*1.06,Y=(v-.56)*1.00,r=Math.hypot(X,Y),a=Math.atan2(Y,X),
+       drift=noise(u*7,v*7),ph=r*19+.66*Math.sin(a*3)+.38*(drift-.5),
+       band=Math.exp(-Math.pow((ph-Math.round(ph))/.14,2)),ray=Math.pow(Math.max(0,Math.cos(a*85)),9),
+       pore=Math.max(0,hash(x,y)-.975)*40,f=(drift-.5)*27-23*band-9*ray-14*pore;
+   return[162+f,121+f*.94,87+f*.84,.3*drift-.13*band-.04*ray-.09*pore,218+band*19];
+ },1.9);
+ const wood=mat(0xf4e5cc,.97,0,{name:'solid_wood_longitudinal_grain',map:longWood[0],normalMap:longWood[1],roughnessMap:longWood[2],normalScale:new T.Vector2(.48,.48),envMapIntensity:.38});
+ const agedWood=wood.clone();agedWood.name='sofa_aged_oak';agedWood.color.setHex(0x9a8060);agedWood.roughness=1;
+ const endGrain=wood.clone();endGrain.name='plywood_cut_edge';endGrain.color.setHex(0xb3956c);endGrain.roughness=1;
+ const edgeLight=wood.clone();edgeLight.name='plywood_light_veneer';edgeLight.color.setHex(0xead5af);
+ const engrain=new Map();
+ function endMaterial(m){if(!engrain.has(m)){let e=m.clone();e.name=m.name+'_sawn_end';e.map=crossWood[0];e.normalMap=crossWood[1];e.roughnessMap=crossWood[2];engrain.set(m,e)}return engrain.get(m)}
+ const green=mat(0x354b3a,.93),rubber=mat(0x383c34,.99,0,{normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,normalScale:new T.Vector2(.07,.07),envMapIntensity:.15});
  // Physically sized flax weave (16 threads per 6.25mm tile). The same map
  // follows belt UVs around the spindle; neither cloth nor wood is painted flat.
  function wovenMaps(){
@@ -51,18 +82,26 @@ function create(T,L,D,world,TX){
   const w=1024,h=683,cs=['color','normal','roughness'].map(()=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c;});
   const gs=cs.map(c=>c.getContext('2d')),ims=gs.map(g=>g.createImageData(w,h));let sd=9183;
   const noise=()=>((sd=(Math.imul(sd,1664525)+1013904223)>>>0)/4294967296);
-  function roughen(x,y){return Math.sin(.393*x+Math.sin(y*.017)*.35)*Math.cos(y*.456+Math.sin(x*.024)*.32)*.32+Math.sin(x*.91+y*.52)*.08;}
+  function roughen(x,y){
+   let h=noise(x*.38,y*.32)*.58+noise(x*.13+23,y*.16)*.36;
+   let pore=noise(x*.77+51,y*.77);return h-.20*Math.pow(Math.max(0,pore-.7)*3.33,2);
+  }
+  const hfield=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)hfield[y*w+x]=roughen(x,y);
+  const at=(x,y)=>hfield[Math.max(0,Math.min(h-1,y))*w+Math.max(0,Math.min(w-1,x))];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   let k=(y*w+x)*4,ed=Math.min(x,w-1-x,y,h-1-y),m=roughen(x,y),v=noise()-.5;
+   let k=(y*w+x)*4,ed=Math.min(x,w-1-x,y,h-1-y),m=hfield[y*w+x],v=noise()-.5;
    // Shoe scuffs: discontinuous, desaturated wear in the outer 2.8mm,
    // not a hard neon outline. A second very subtle wiped arc stays flat.
    let wear=Math.max(0,1-ed/9)*(.48+.30*Math.sin(x*.058+y*.082)+.18*v);
    let wiped=Math.exp(-Math.pow((Math.hypot((x-w*.45)*.85,y-h*.72)-158)/3.4,2))*.029;
-   let pat=m*6+v*5+4*Math.sin(x*.043+y*.021)+wiped*95;
-   let c=[93+pat,130+pat,114+pat];for(let i=0;i<3;i++)ims[0].data[k+i]=c[i]+wear*([175,186,176][i]-c[i]);ims[0].data[k+3]=255;
-   let dx=roughen(x+1,y)-roughen(x-1,y),dy=roughen(x,y+1)-roughen(x,y-1);
+   // Dust accumulates against rim and in unworn corners; the centre
+   // shows less vivid pigment after repeated contact. No checker tiling.
+   let dust=(noise(x*.007,y*.009)-.28)*16,clean=Math.exp(-Math.pow((y-h*.50)/(h*.31),2))*.35;
+   let pat=m*10+v*4+dust+wiped*80;
+   let c=[111+pat+clean*6,132+pat-clean*9,113+pat-clean*4];for(let i=0;i<3;i++)ims[0].data[k+i]=c[i]+wear*([175,186,176][i]-c[i]);ims[0].data[k+3]=255;
+   let dx=at(x+1,y)-at(x-1,y),dy=at(x,y+1)-at(x,y-1);
    ims[1].data.set([128-dx*16,128-dy*16,254,255],k);
-   let rr=229+Math.round(m*10+v*8-wear*15);ims[2].data.set([rr,rr,rr,255],k);
+   let rr=239+Math.round(m*7+v*6-wear*22);ims[2].data.set([rr,rr,rr,255],k);
   }
   // Long barely perceptible sole rubs, not six painted footprints.
   gs.forEach((g,i)=>g.putImageData(ims[i],0,0));gs[0].strokeStyle='rgba(205,219,202,.11)';gs[0].lineWidth=1.7;gs[0].lineCap='round';
@@ -70,15 +109,42 @@ function create(T,L,D,world,TX){
   return cs.map((c,i)=>{const tx=new T.CanvasTexture(c);tx.colorSpace=i===0?T.SRGBColorSpace:T.NoColorSpace;tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;tx.anisotropy=8;return tx;});
  }
  const [padColor,padNormal,padRough]=padSurface();
- const paint=mat(0xffffff,.98,0,{name:'embossed_mint_rubber_pad',map:padColor,normalMap:padNormal,roughnessMap:padRough,normalScale:new T.Vector2(.22,.22),envMapIntensity:.28});
- const glass=new T.MeshPhysicalMaterial({name:'polycarbonate_sheet',color:0xcbdcda,roughness:.125,metalness:0,transparent:true,opacity:.17,clearcoat:.48,clearcoatRoughness:.09,depthWrite:false,side:T.DoubleSide,ior:1.46,envMapIntensity:.9});
+ const paint=mat(0xffffff,.98,0,{name:'embossed_mint_rubber_pad',map:padColor,normalMap:padNormal,roughnessMap:padRough,normalScale:new T.Vector2(.31,.31),envMapIntensity:.16});
+ // Clear sheet with angular Fresnel visibility: through the face the
+ // occupant stays clear; grazing angles reveal thickness/edge highlights.
+ // This is raster Fresnel, not an assertion of traced multi-bounce optics.
+ const glass=new T.MeshPhysicalMaterial({name:'polycarbonate_sheet',color:0xd4ddd7,roughness:.165,metalness:0,transparent:true,opacity:.08,clearcoat:.64,clearcoatRoughness:.12,depthWrite:false,side:T.DoubleSide,ior:1.49,envMapIntensity:1.03});
+ function glassFresnel(m,amount,base){m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+   'float propGrazing=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),3.6);\n diffuseColor.a=clamp('+base.toFixed(3)+'+'+amount.toFixed(3)+'*propGrazing,0.0,0.43);\n#include <opaque_fragment>');};m.customProgramCacheKey=()=> 'ep01glass_'+amount+'_'+base;return m}
+ glassFresnel(glass,.25,.055);
  const frosted=mat(0xe5e8df,.46,0,{name:'ground_acrylic_edge',transparent:true,opacity:.38,depthWrite:false});
  wood.normalScale.set(.42,.42);const V=(x,y,z)=>new T.Vector3(x,y,z);
- function mesh(geo,m,x=0,y=0,z=0,parent=stage){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=!m.transparent;o.receiveShadow=true;parent.add(o);return o}
+ function mesh(geo,m,x=0,y=0,z=0,parent=stage){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=Array.isArray(m)?m.some(v=>!v.transparent):!m.transparent;o.receiveShadow=true;parent.add(o);return o}
  function box(x,y,z,w,h,d,m,parent=stage){const bevel=Math.min(w,h,d)*.10;const sh=new T.Shape();sh.moveTo(-w/2+bevel,-h/2+bevel);sh.lineTo(w/2-bevel,-h/2+bevel);sh.lineTo(w/2-bevel,h/2-bevel);sh.lineTo(-w/2+bevel,h/2-bevel);sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth:d-2*bevel,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,steps:1,curveSegments:1});g.translate(0,0,-d/2+bevel);
- const uv=g.attributes.uv,fac=m===linen?40:[wood,agedWood,endGrain,edgeLight].includes(m)?7:m===rubber||m===paint?55:10;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*fac,uv.getY(i)*fac);uv.needsUpdate=true;return mesh(g,m,x,y,z,parent);}
+ const uv=g.attributes.uv,wooden=[wood,agedWood,endGrain,edgeLight].includes(m);
+ if(wooden||m.userData?.propMetal){
+  const pp=g.attributes.position,nn=g.attributes.normal,dim=[w,h,d],along=dim.indexOf(Math.max(...dim)),ofs=hash(Math.floor((x+.09)*1e5),Math.floor((z+.05)*1e5));
+  const isEnd=wooden&&m!==endGrain&&m!==edgeLight,groups=[];
+  for(let i=0;i<pp.count;i+=3){
+   let n=[Math.abs(nn.getX(i)),Math.abs(nn.getY(i)),Math.abs(nn.getZ(i))],cut=n.indexOf(Math.max(...n)),axes=[0,1,2].filter(k=>k!==cut),end=isEnd&&cut===along;
+   const aa=axes.includes(along)?along:axes[0],bb=axes.find(k=>k!==aa),midx=end?1:0;
+   if(!groups.length||groups.at(-1).m!==midx)groups.push({i,n:3,m:midx});else groups.at(-1).n+=3;
+   for(let j=i;j<i+3;j++){let P=[pp.getX(j),pp.getY(j),pp.getZ(j)],u=P[aa],v=P[bb];
+     uv.setXY(j,u/(wooden?(end?.04:.20):.0083)+(end?.5:ofs),v/(wooden?(end?.04:.060):.0083)+(end?.5:ofs*.61));}
+  }
+  if(isEnd){g.clearGroups();for(let g0 of groups)g.addGroup(g0.i,g0.n,g0.m);m=[m,endMaterial(m)]}
+ }else {const f=m===linen||m.name==='sofa_dustcover_flax'?40:m===rubber||m===paint?55:10;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*f,uv.getY(i)*f)}
+ uv.needsUpdate=true;return mesh(g,m,x,y,z,parent);}
  function cylinder(x,y,z,r,h,m,parent=stage){return mesh(new T.CylinderGeometry(r,r,h,32),m,x,y,z,parent);}
  function torus(x,y,z,r,t,m,parent=stage){let q=mesh(new T.TorusGeometry(r,t,8,36),m,x,y,z,parent);q.rotation.x=Math.PI/2;return q;}
+ function turnedRing(x,y,z,r,wall,thick,m,parent=stage){
+   let ri=r-wall,ro=r,b=thick*.5,bevel=Math.min(wall,thick)*.2;
+   let p=[[ri,-b],[ro-bevel,-b],[ro,-b+bevel],[ro,b-bevel],[ro-bevel,b],[ri+bevel,b],[ri,b-bevel],[ri,-b]].map(a=>new T.Vector2(...a));
+   return mesh(new T.LatheGeometry(p,48),m,x,y,z,parent);
+ }
+ function screwHead(x,y,z,r,m,parent=stage){
+   let d=cylinder(x,y,z,r,r*.36,m,parent);d.name='slotted_flush_screw';let slot=box(x,y+r*.18,z,r*1.4,.00007,r*.31,dark,parent);slot.userData.nonSolidDecal=true;return d;
+ }
  function group(name,x=0,y=0,z=0,p=stage){const g=new T.Group();g.name=name;g.position.set(x,y,z);p.add(g);return g}
  function segment(a,b,r,m,parent=stage){let d=b.clone().sub(a),me=mesh(new T.CylinderGeometry(r,r,d.length(),8),m,...a.clone().add(b).multiplyScalar(.5).toArray(),parent);me.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return me;}
  // Stream actual dynamic geometry using resident buffers when the topology
@@ -114,13 +180,13 @@ function create(T,L,D,world,TX){
   let p=A.slot[i],x=p[0]-gm.x,z=p[1]-gm.z;
   slots[i]=cylinder(x,.0011,z,.006,.00025,dark,pad);slots[i].name='chip_recess_bottom_'+i;
   const sleeve=mesh(new T.CylinderGeometry(.0060,.0060,.00115,48,1,true),steel,x,.00166,z,pad);sleeve.name='machined_recess_inner_wall_'+i;sleeve.material.side=T.DoubleSide;
-  let ring=torus(x,.0023,z,.0063,.00045,brass.clone(),pad);ring.name='chip_recess_rolled_brass_lip_'+i;slotRings.push(ring);
+  let ring=turnedRing(x,.0023,z,.00675,.00090,.00090,brass.clone(),pad);ring.name='chip_recess_rolled_brass_lip_'+i;slotRings.push(ring);
   for(let n=0;n<i+1;n++){const etched=box(x+(n-i/2)*.0028,.00231,z+.009,.00125,.000035,.0018,dark,pad);etched.userData.nonSolidDecal=true;}
  }
  // Recessed sensor ring stays a pale engraved contact until valid. No bloom
  // or green illumination is generated by an invalid palm.
   const light=(c)=>new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:0,roughness:.68});
- for(const id of D.order){let p=D.palms[id],x=p[0]-gm.x,z=p[1]-gm.z;const ring=torus(x,.0026,z,.0023,.0004,light(0x9ba49a),pad);ring.name='palm_'+id;palmRings.push(ring);cylinder(x,.002,z,.00165,.0006,iron,pad);}
+ for(const id of D.order){let p=D.palms[id],x=p[0]-gm.x,z=p[1]-gm.z;const ring=turnedRing(x,.0026,z,.0027,.00082,.00080,light(0x9ba49a),pad);ring.name='palm_'+id;palmRings.push(ring);cylinder(x,.002,z,.00165,.0006,iron,pad);}
  // Genuine keyed bore, not a dark mark over a solid cylinder. The 1.4mm
  // blade cross-section and asymmetric teeth have an open 3×5.2mm keyway.
  const lockShape=new T.Shape();lockShape.absarc(0,0,.0048,0,Math.PI*2,false);
@@ -139,7 +205,7 @@ function create(T,L,D,world,TX){
  const keySpringPoints=[];for(let i=0;i<=45;i++){let a=i/45*Math.PI*10;keySpringPoints.push(V(-.009+i/45*.008,.00145+.0006*Math.sin(a),.0007*Math.cos(a)));}
  mesh(new T.TubeGeometry(new T.CatmullRomCurve3(keySpringPoints),45,.00012,5,false),steel,0,0,0,pad);
  const key=group('A16_SafetyKey');
- torus(-.004,.001,0,.0035,.00065,brass,key);box(.003,.001,0,.013,.0014,.0018,brass,key);
+ turnedRing(-.004,.001,0,.00415,.00130,.00130,brass,key);box(.003,.001,0,.013,.0014,.0018,brass,key);
  for(let i=0;i<3;i++)box(.004+i*.002,.001,-.0018,.001,.0014,.003,brass,key);
  key.visible=false;
  // Refuge: actual separate transparent leaf and rigid frame, not a solid glass box.
@@ -154,7 +220,8 @@ function create(T,L,D,world,TX){
  // lever. The floor profile in FirstLive uses these same endpoints.
  const rampShape=new T.Shape();rampShape.moveTo(-.090,0);rampShape.lineTo(-.060,0);rampShape.lineTo(-.060,.005);rampShape.closePath();
  const exitRampGeo=new T.ExtrudeGeometry(rampShape,{depth:.034,bevelEnabled:false});exitRampGeo.translate(0,0,.011);
- const exitRamp=mesh(exitRampGeo,wood,0,0,0,ref);exitRamp.name='refugeExitRamp';
+ function rampGrain(g){const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/.20+.61,p.getZ(i)/.060+.52);u.needsUpdate=true;}
+ rampGrain(exitRampGeo);const exitRamp=mesh(exitRampGeo,wood,0,0,0,ref);exitRamp.name='refugeExitRamp';
  // Thin elastomer panel seals distinguish clear acrylic edges from metal.
  const seal=mat(0x43494a,.93);
  for(let z of [-hd,hd])box(0,.0065,z,.077,.002,.0022,seal,ref);
@@ -174,9 +241,13 @@ function create(T,L,D,world,TX){
  box(0,.0575,0,.073,.0015,.092,glass,ref);
  // Rail and counterweighted lift. Actual 60mm gate travel remains captured to the rails.
  for(let z of [-.050,.050]){
-    box(-hw-.001,.062,z,.0055,.114,.0048,iron,ref);
+    // Extruded U channel welded to rear spine, with open sliding track.
+    // All outer envelopes and internal carriage / door clearances retained.
+    box(-hw-.001,.062,z,.0055,.114,.0012,iron,ref);
+    for(let f of [-1,1])box(-hw-.001,.062,z+f*.0018,.0055,.114,.0012,iron,ref);
     box(-hw-.004,.062,z,.0014,.114,.0016,steel,ref);
     box(-hw+.002,.062,z,.0014,.114,.0016,steel,ref);
+    for(let y of [.011,.108]){let c=cylinder(-hw-.0035,y,z,.00095,.00055,steel,ref);c.rotation.z=Math.PI/2;}
  }
  box(-hw,.119,0,.009,.006,.107,iron,ref);
  const door=group('refugeSlidingLeaf',-hw,.005,0,ref);
@@ -186,16 +257,28 @@ function create(T,L,D,world,TX){
  for(let z of [-.045,.045])box(0,.0275,z,.0019,.048,.00075,frosted,door);
  for(let z of [-.047,.047]){box(0,.0275,z,.0034,.055,.0034,steel,door);box(0,.048,z,.0058,.009,.0068,brass,door);for(let y of [.0444,.0516]){let m=cylinder(-.0032,y,z,.0008,.0005,steel,door);m.rotation.z=Math.PI/2;}}
  box(0,.0014,0,.003,.0028,.096,iron,door);box(0,.0535,0,.003,.003,.096,iron,door);
- const cableMat=mat(0x292d2c,.6,.6),pul=torus(-hw-.005,.117,.051,.003,.00065,steel,ref);pul.rotation.y=Math.PI/2;pul.rotation.x=0;
- const cable=box(-hw,.083,.046,.00065,.055,.00065,cableMat,ref);
- const counterCable=box(-hw-.011,.104,.051,.00065,.038,.00065,cableMat,ref);
+ // One fixed-axis 11mm pulley: both vertical tangents occupy the
+ // same X-Y plane at z=.051. A real continuous cable wraps the upper
+ // half-circle. Cable length is conserved by equal/opposite gate travel.
+ const cableMat=mat(0x454744,.79,.56),wheel=group('gate_cable_pulley',-hw-.0055,.122,.051,ref);
+ const wheelHub=cylinder(0,0,0,.0046,.0025,iron,wheel);wheelHub.rotation.x=Math.PI/2;
+ for(let z of [-.0013,.0013]){let flange=cylinder(0,0,z,.00575,.00055,steel,wheel);flange.rotation.x=Math.PI/2;}
+ for(let k=0;k<4;k++){let a=k*Math.PI/2;const inset=cylinder(Math.cos(a)*.003,Math.sin(a)*.003,.0016,.00066,.0001,dark,wheel);inset.rotation.x=Math.PI/2;}
+ const axlePin=cylinder(-hw-.0055,.122,.051,.00110,.0046,steel,ref);axlePin.rotation.x=Math.PI/2;
+ const arc=[];for(let i=0;i<=24;i++){let a=Math.PI*i/24;arc.push(new T.Vector3(-hw-.0055+.0055*Math.cos(a),.122+.0055*Math.sin(a),.051));}
+ mesh(new T.TubeGeometry(new T.CatmullRomCurve3(arc),24,.00031,6,false),cableMat,0,0,0,ref);
+ const cable=cylinder(-hw,.083,.051,.00031,.055,cableMat,ref);
+ const counterCable=cylinder(-hw-.011,.104,.051,.00031,.038,cableMat,ref);
+ cable.name='gate_door_tangent_cable';counterCable.name='gate_counter_tangent_cable';
+ const anchor=box(0,.0531,.0497,.002,.0022,.0049,steel,door);anchor.name='gate_cable_eye_plate';
+ const eye=torus(0,.0541,.051,.00076,.00022,steel,door);eye.rotation.x=0;
  const counter=box(-hw-.011,.095,.051,.009,.015,.008,iron,ref);
  // Pivot, 17 mm arm, 1.6 mm stroke, spring and fixed pressure contact.
  const bx=A.lever[0]+.017,bz=A.lever[1];
  box(bx-.012,.0025,bz,.041,.005,.024,wood);
  const pressRampShape=new T.Shape();pressRampShape.moveTo(-.028,0);pressRampShape.lineTo(-.0155,0);pressRampShape.lineTo(-.0155,.005);pressRampShape.closePath();
  const pressRampGeo=new T.ExtrudeGeometry(pressRampShape,{depth:.024,bevelEnabled:false});pressRampGeo.translate(0,0,-.012);
- const pressRamp=mesh(pressRampGeo,wood,A.lever[0],0,bz);pressRamp.name='rescuePressureBoardEntry';
+ rampGrain(pressRampGeo);const pressRamp=mesh(pressRampGeo,wood,A.lever[0],0,bz);pressRamp.name='rescuePressureBoardEntry';
 
  for(let z of [-.007,.007])box(bx,.0107,bz+z,.008,.010,.003,iron);
  const pin=cylinder(bx,.0141,bz,.0021,.017,steel);pin.rotation.x=Math.PI/2;
@@ -206,27 +289,46 @@ function create(T,L,D,world,TX){
  const springPts=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*12;springPts.push(V(bx-.013+.0021*Math.cos(a),.0055+.0068*i/96,bz+.0021*Math.sin(a)));}
  const spring=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(springPts),96,.00033,6,false),steel);
  const contact=box(bx-.014,.009,bz,.006,.003,.010,iron);
- const leverRing=torus(A.lever[0]-.010,.005,A.lever[1]-.009,.0041,.00065,new T.MeshStandardMaterial({color:0xaeb6b2,emissive:0xaeb6b2,emissiveIntensity:.65,roughness:.48}));
+ const ringX=A.lever[0]-.010,ringZ=A.lever[1]-.009;
+ turnedRing(ringX,.00505,ringZ,.0049,.0014,.0009,iron);
+ const leverRing=turnedRing(ringX,.0054,ringZ,.0043,.00068,.00055,new T.MeshStandardMaterial({name:'recessed_rescue_signal_glass',color:0xaeb6b2,emissive:0xaeb6b2,emissiveIntensity:0,roughness:.63}));
+ for(let dx of [-.010,.013])for(let dz of [-.009,.009])screwHead(bx-.014+dx,.00505,bz+dz,.0012,steel);
   const clockCanvas=document.createElement('canvas');clockCanvas.width=512;clockCanvas.height=216;const cg=clockCanvas.getContext('2d'),clockTex=new T.CanvasTexture(clockCanvas);clockTex.colorSpace=T.SRGBColorSpace;
  const clockMount=group('A24_dualClock',pod.x-.072,.092,pod.z+.071);clockMount.rotation.y=-Math.PI/3;segment(V(pod.x-.040,.092,pod.z+.050),V(pod.x-.072,.092,pod.z+.071),.00135,steel);
  // Smaller framed dual display, visibly mechanically linked to the rail.
  // Digits retain the same real state; macro framing preserves legibility.
- clockMount.scale.setScalar(.84);box(0,0,-.004,.008,.018,.006,steel,clockMount);box(0,0,-.001,.049,.022,.003,iron,clockMount);mesh(new T.PlaneGeometry(.046,.020),new T.MeshBasicMaterial({map:clockTex}),0,0,.0006,clockMount);
+ clockMount.scale.setScalar(.84);box(0,0,-.004,.008,.018,.006,steel,clockMount);
+ box(0,0,-.001,.049,.022,.003,iron,clockMount);box(0,0,.00045,.047,.0204,.0005,rubber,clockMount);
+ mesh(new T.PlaneGeometry(.045,.0187),new T.MeshBasicMaterial({map:clockTex,toneMapped:false}),0,0,.00076,clockMount);
+ for(let x of [-.0235,.0235]){let s=cylinder(x,0,.00072,.00062,.00015,steel,clockMount);s.rotation.x=Math.PI/2;}
  let clockKey='';
- function renderClock(q){let main=Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState;if(key===clockKey)return;clockKey=key;cg.fillStyle='#142923';cg.fillRect(0,0,512,216);cg.strokeStyle='#5e8c75';cg.lineWidth=3;cg.strokeRect(5,5,502,206);cg.fillStyle='#b5d6bd';cg.font='27px sans-serif';cg.fillText('MASTER',22,42);cg.fillText('RESCUE',280,42);cg.font='bold 72px monospace';const f=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');cg.fillText(f(main),16,145);cg.fillStyle=(q.live?q.podState==='green-open':q.t>=765&&q.t<790)?'#6ce99c':'#f4d179';cg.fillText(String(Math.ceil(q.rescue)).padStart(2,'0'),310,145);clockTex.needsUpdate=true;}
+ function renderClock(q){let main=Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState;if(key===clockKey)return;clockKey=key;
+  // Readable monochrome LCD, black segmented numerals and tiny status
+  // indicator rather than an oversized neon/game-HUD surface.
+  cg.fillStyle='#869287';cg.fillRect(0,0,512,216);
+  const g=cg.createLinearGradient(0,0,0,216);g.addColorStop(0,'rgba(255,255,238,.18)');g.addColorStop(.8,'rgba(27,34,29,.12)');cg.fillStyle=g;cg.fillRect(0,0,512,216);
+  cg.strokeStyle='#535d55';cg.lineWidth=2;cg.strokeRect(8,8,496,200);cg.fillStyle='#28322a';cg.font='25px sans-serif';cg.fillText('MASTER',22,39);cg.fillText('RESCUE',280,39);cg.strokeStyle='#657168';cg.beginPath();cg.moveTo(263,24);cg.lineTo(263,186);cg.stroke();
+  cg.font='bold 70px monospace';const f=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');cg.fillText(f(main),17,144);cg.fillText(String(Math.ceil(q.rescue)).padStart(2,'0'),310,144);
+  let ok=q.live?q.podState==='green-open':q.t>=765&&q.t<790;
+  cg.beginPath();cg.arc(465,173,12,0,Math.PI*2);cg.fillStyle=ok?'#446e4e':q.rescueActive?'#a47c35':'#666c61';cg.fill();cg.font='17px sans-serif';cg.fillStyle='#424d44';cg.fillText(ok?'UNLATCHED':q.rescueActive?'HOLD':'STANDBY',296,179);
+  clockTex.needsUpdate=true;}
  const hook=group('laceReleaseHook',A.hook[0],.006,A.hook[1]);
  // The release hook has a pinned shallow throat, wooden block and keeper.
  // It is not a free-standing floating gold cuboid. Keep the contact pose.
- box(0,0,0,.013,.003,.008,wood,hook);let hookFinger=box(.004,.003,0,.004,.007,.003,iron,hook);hookFinger.rotation.z=-.35;
+ // Grounded 6mm wood plinth, with upper actuator kept at the original
+ // hand-contact height. A downward keeper reaches the trailing floor lace.
+ box(-.003,-.003,0,.019,.006,.008,wood,hook);box(0,0,0,.013,.003,.008,wood,hook);
+ let hookFinger=box(.004,0,0,.004,.0114,.003,iron,hook);hookFinger.name='ThirdLaceKeeper';hookFinger.rotation.z=-.35;
  const hookPivot=cylinder(.003,.002,0,.0009,.004,steel,hook);hookPivot.rotation.x=Math.PI/2;
  box(-.008,.0002,0,.011,.0024,.008,wood,hook);box(-.012,.004,0,.008,.003,.006,brass,hook);
+ box(-.012,.004,-.0036,.003,.0015,.0020,brass,hook);const releasePin=cylinder(-.012,.004,-.0045,.0012,.003,steel,hook);releasePin.name='ThirdLaceReleasePin';
  for(let x of [-.004,.003])cylinder(x,.0016,0,.00075,.00035,steel,hook);
  // Sofa opening has a 50×8mm throat. The 6mm axis is geometrically able
  // to pass; the 30mm player cannot. Reference paper tiger on independent board.
  const sf=A.sofa, baseY=floor(sf);
  const cavity=group('A15.03_underside',-3.93,baseY,.35);
  // Rail extensions run into the sofa underside, rather than an isolated free-floating board.
- const underside=mat(0x403329,.96,0,{map:TX.v6linenColor,normalMap:TX.v6linenNormal,roughnessMap:TX.v6linenRough,normalScale:new T.Vector2(.24,.24)});
+ const underside=linen.clone();underside.name='sofa_dustcover_flax';underside.color.setHex(0x5a4b3a);underside.normalScale.set(.51,.51);underside.envMapIntensity=.13;
  // Continuous underside framing, not a freestanding tabletop. The roof
  // is the dark upholstered dust cover over age-darkened continuous timber
  // members that extend through the rear cut boundary, under the sofa.
@@ -241,7 +343,7 @@ function create(T,L,D,world,TX){
  // The original upholstery underside continues behind and between rails.
  // A sewn dust-cover mesh gently sags only within the interior roof volume.
  const dustP=[],dustUV=[],dustI=[],du=28,dv=12;
- for(let j=0;j<=dv;j++)for(let i=0;i<=du;i++){let u=i/du,v=j/dv,x=-.314+.29*u,z=-.094+.188*v,y=.069-.0037*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)-.0007*Math.sin(9*Math.PI*u)*Math.sin(Math.PI*v);dustP.push(x,y,z);dustUV.push(x*4,z*4);if(i&&j){let k=j*(du+1)+i;dustI.push(k,k-1,k-du-2,k,k-du-2,k-du-1)}}
+ for(let j=0;j<=dv;j++)for(let i=0;i<=du;i++){let u=i/du,v=j/dv,x=-.314+.29*u,z=-.094+.188*v,y=.069-.0037*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)-.0007*Math.sin(9*Math.PI*u)*Math.sin(Math.PI*v);dustP.push(x,y,z);dustUV.push(x/.025,z/.025);if(i&&j){let k=j*(du+1)+i;dustI.push(k,k-1,k-du-2,k,k-du-2,k-du-1)}}
  const dustG=new T.BufferGeometry();dustG.setAttribute('position',new T.Float32BufferAttribute(dustP,3));dustG.setAttribute('uv',new T.Float32BufferAttribute(dustUV,2));dustG.setIndex(dustI);dustG.computeVertexNormals();const dustMaterial=underside.clone();dustMaterial.side=T.DoubleSide;mesh(dustG,dustMaterial,0,0,0,cavity).name='stapled_sagging_dustcloth';
  // Old steel staple U profiles follow the actual hem, not the empty roof.
  for(let z of [-.098,.098])for(let k=0;k<12;k++){let x=-.305+k*.023;box(x,.0654,z,.0045,.00065,.0011,steel,cavity);for(let sign of [-1,1])box(x+sign*.0019,.0646,z,.0007,.0027,.0008,steel,cavity)}
@@ -303,14 +405,15 @@ function create(T,L,D,world,TX){
  // Custom cylindrical UV: grain runs along the shaft, not as a tiny
  // repeated rectangular plank; end caps show turned rings and pin heads.
  const shaftGeo=new T.CylinderGeometry(.0028,.0028,.037,48);
- const shaftUv=shaftGeo.attributes.uv;for(let i=0;i<shaftUv.count;i++)shaftUv.setXY(i,shaftUv.getY(i)*.74,shaftUv.getX(i)*.075);shaftUv.needsUpdate=true;
- const barrel=mesh(shaftGeo,wood,0,0,0,roll);barrel.rotation.x=Math.PI/2;
+ const shaftUv=shaftGeo.attributes.uv,shaftN=shaftGeo.attributes.normal,shaftP=shaftGeo.attributes.position;
+ for(let i=0;i<shaftUv.count;i++)if(Math.abs(shaftN.getY(i))>.9)shaftUv.setXY(i,shaftP.getX(i)/.04+.5,shaftP.getZ(i)/.04+.5);else shaftUv.setXY(i,shaftUv.getY(i)*.037/.20,shaftUv.getX(i)*.0176/.060);
+ shaftUv.needsUpdate=true;const barrel=mesh(shaftGeo,[wood,endMaterial(wood),endMaterial(wood)],0,0,0,roll);barrel.rotation.x=Math.PI/2;barrel.name='turned_wooden_shaft_real_end_grain';
  for(let z of [-.01975,.01975]){let cap=cylinder(0,0,z,.003,.0025,brass,roll);cap.rotation.x=Math.PI/2;
   let pin=cylinder(0,0,z,.0012,.0025,steel,roll);pin.rotation.x=Math.PI/2;
   const face=z+Math.sign(z)*.00118;for(let r of [.0016,.00245]){let ann=torus(0,0,face,r,.00005,iron,roll);ann.rotation.x=0;}
  }
  // Asymmetric longitudinal mark makes contact-driven rolling visually traceable.
- box(0,.00276,0,.001,.00025,.035,dark,roll);
+ let mark=box(0,.00273,0,.00058,.00016,.035,dark,roll);mark.name='shaft_longitudinal_witness_mark';
  const sampleStep=.05,spoolTrack=[];let total=0,prev=null;
  for(let t=0;t<=1800.0001;t+=sampleStep){const p=D.propSpool(t);if(prev)total+=Math.hypot(p[0]-prev[0],p[1]-prev[1]);spoolTrack.push(total);prev=p;}
  function spoolPose(t){
@@ -328,49 +431,84 @@ function create(T,L,D,world,TX){
   const cloth=group('A15_wovenTransportBelt');
  // Closed linen loop hangs onto a shallow wooden barb beside the chair.
  // It is a physical hook with a tapered shoulder, not a detached gold ring.
- const loop=torus(.967,.010,1.59,.007,.0008,linen);loop.name='third_chip_linen_loop';
- const barb=box(.982,.013,1.59,.006,.018,.007,agedWood);barb.name='chair_foot_wooden_barb';
- const barbFoot=box(.986,.0018,1.59,.015,.0036,.013,wood);
- const barbPin=cylinder(.983,.007,1.59,.0011,.0062,steel);barbPin.rotation.z=Math.PI/2;
+ // Third module owns its real chair-foot attachment. Do not create the
+ // old unsupported .982m barb when a physical third mechanism is present.
+ if(!thirdView){const loop=torus(1.485,.010,1.64,.007,.0008,linen);loop.name='third_chip_linen_loop';
+ const barb=box(1.50,.013,1.64,.006,.018,.007,agedWood);barb.name='chair_foot_wooden_barb';
+ const barbFoot=box(1.504,.0018,1.64,.015,.0036,.013,wood);
+ const barbPin=cylinder(1.501,.007,1.64,.0011,.0062,steel);barbPin.rotation.z=Math.PI/2;}
  let beltGeo=new T.BufferGeometry(),beltMesh=mesh(beltGeo,linen,0,0,0,cloth);
  const towGeo=new T.BufferGeometry(),tow=mesh(towGeo,linen);tow.name='firstAxleFoldedTowLoop';tow.visible=false;
  const gripLoop=torus(0,0,0,.0032,.0007,linen);gripLoop.visible=false;
  function drawTow(a,b){
-   a=V(...a);b=V(...b);let pts=[a,a.clone().lerp(b,.33).add(V(0,-.0013,0)),a.clone().lerp(b,.66).add(V(0,-.0009,0)),b],P=[],uv=[],idx=[];
-   let delta=b.clone().sub(a),l=Math.hypot(delta.x,delta.z)||1,nx=-delta.z/l*.0035,nz=delta.x/l*.0035;
-   pts.forEach((v,i)=>{P.push(v.x+nx,v.y,v.z+nz,v.x-nx,v.y,v.z-nz);uv.push(0,i/2,1,i/2);if(i){let k=i*2;idx.push(k-2,k-1,k,k-1,k+1,k)}});
+   a=V(...a);b=V(...b);let P=[],uv=[],idx=[],rows=10,cols=5,delta=b.clone().sub(a),len=delta.length(),l=Math.hypot(delta.x,delta.z)||1,nx=-delta.z/l*.0035,nz=delta.x/l*.0035;
+   // Gravity drape decreases as the actual hand-to-shaft chord tightens.
+   // Endpoints are the unmodified controller contacts. The strip has two
+   // real surfaces and a folded hem; its sag is not the contact solver.
+   let sag=Math.max(.0004,Math.min(.0028,(.038-len)*.060));
+   for(let i=0;i<=rows;i++){let t=i/rows,v=a.clone().lerp(b,t);v.y=Math.max(Math.min(a.y,b.y)-.00025,v.y-sag*Math.sin(Math.PI*t));for(let j=0;j<cols;j++){let u=j/(cols-1),f=1-2*u;P.push(v.x+nx*f,v.y-.00018*Math.pow(Math.abs(f),4),v.z+nz*f);uv.push(u*.007/.025,t*len/.025);if(i&&j){let k=i*cols+j;idx.push(k-cols-1,k-cols,k,k-cols-1,k,k-1)}}}
+   let N=P.length/3,faces=idx.slice();for(let i=0;i<N;i++){P.push(P[i*3],P[i*3+1]-.00030,P[i*3+2]);uv.push(uv[i*2],uv[i*2+1]);}for(let i=0;i<faces.length;i+=3)idx.push(faces[i]+N,faces[i+2]+N,faces[i+1]+N);
+   for(let i=0;i<rows;i++)for(let j of [0,cols-1]){let k=i*cols+j;idx.push(k,k+N,k+cols,k+cols,k+N,k+N+cols)}
    streamed(towGeo,P,uv,idx);gripLoop.position.copy(b);
  }
- beltMesh.material.side=T.DoubleSide;
- function beltLine(path){let P=[],uv=[],indices=[],dist=0,cols=5,rows=path.length,layer=cols*rows;
-  // Give the 25mm linen strip actual thickness and gently rolled edges.
-  // Its centreline/upper contact height and width are unchanged.
+ const selvage=linen.clone();selvage.name='double_fold_woven_selvage';selvage.color.setHex(0xbaa78d);beltMesh.material=[linen,selvage];
+ function beltLine(path){let P=[],uv=[],indices=[],dist=0,F=[1,.95,.86,.52,0,-.52,-.86,-.95,-1],cols=F.length,rows=path.length,layer=cols*rows,mi=[];
+  // Real 25mm body, 1.75mm folded selvage, thickness .32mm.
   for(let i=0;i<rows;i++){const a=path[i],pre=path[Math.max(0,i-1)],next=path[Math.min(rows-1,i+1)];if(i)dist+=Math.hypot(a[0]-pre[0],a[1]-pre[1]);let dx=next[0]-pre[0],dz=next[1]-pre[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*.0125,nz=dx/l*.0125,y=a.length>2?a[2]:floor(a)+.00065;
-   for(let j=0;j<cols;j++){let u=j/(cols-1),f=1-2*u,yy=y-.00025*Math.pow(Math.abs(f),4);P.push(a[0]+nx*f,yy,a[1]+nz*f);uv.push(u,dist/.025);if(i&&j){let k=i*cols+j;indices.push(k-cols-1,k-cols,k,k-cols-1,k,k-1)}}
+   for(let j=0;j<cols;j++){let f=F[j],u=(1-f)*.5,yy=y-.00020*Math.pow(Math.abs(f),4);P.push(a[0]+nx*f,yy,a[1]+nz*f);uv.push(u,dist/.025);if(i&&j){let k=i*cols+j;indices.push(k-cols-1,k-cols,k,k-cols-1,k,k-1);mi.push(j<=2||j>=cols-1?1:0,j<=2||j>=cols-1?1:0)}}
   }
   for(let i=0;i<layer;i++){P.push(P[i*3],P[i*3+1]-.00032,P[i*3+2]);uv.push(uv[i*2],uv[i*2+1]);}
-  const topFaces=indices.slice();for(let i=0;i<topFaces.length;i+=3)indices.push(topFaces[i]+layer,topFaces[i+2]+layer,topFaces[i+1]+layer);
-  for(let i=0;i<rows-1;i++)for(let j of [0,cols-1]){let a=i*cols+j,b=a+cols;indices.push(a,a+layer,b,b,a+layer,b+layer)}
-  streamed(beltGeo,P,uv,indices);}
+  const topFaces=indices.slice(),topMat=mi.slice();for(let i=0;i<topFaces.length;i+=3){indices.push(topFaces[i]+layer,topFaces[i+2]+layer,topFaces[i+1]+layer);mi.push(topMat[i/3]);}
+  for(let i=0;i<rows-1;i++)for(let j of [0,cols-1]){let a=i*cols+j,b=a+cols;indices.push(a,a+layer,b,b,a+layer,b+layer);mi.push(1,1)}
+  streamed(beltGeo,P,uv,indices);
+  beltGeo.clearGroups();let starts=0;for(let i=1;i<=mi.length;i++)if(i===mi.length||mi[i]!==mi[starts]){beltGeo.addGroup(starts*3,(i-starts)*3,mi[starts]);starts=i}
+ }
  // Distinct chip faces at guide's ring scale, with a gold rim and symbol.
  const pocket=box(0,0,0,.014,.0008,.014,linen);pocket.name='firstChipFlatClothPocket';pocket.visible=false;
  const chipGroups=[];
- for(let i=0;i<3;i++){const c=group('chip_'+(i+1));cylinder(0,.001,0,.0049,.0019,brass,c);cylinder(0,.0021,0,.0042,.0009,mat([0x4a9a89,0x9d633a,0xa6a23d][i],.48,.2),c);
-  if(i===0)torus(0,.0027,0,.0024,.0004,iron,c);if(i===1)for(let k=0;k<3;k++){let a=k*Math.PI*2/3;box(Math.cos(a)*.0017,.0028,Math.sin(a)*.0017,.001,.0004,.001,iron,c);}
-  if(i===2)box(0,.0028,0,.0027,.0004,.0027,iron,c);chipGroups.push(c);
+ for(let i=0;i<3;i++){
+  const c=group('chip_'+(i+1));
+  // Milled metal token, chamfered edge and recessed dark oxidised enamel.
+  // The 9.8mm max diameter and <3.2mm height are retained for the throat.
+  const profile=[[0,.00005],[.00460,.00005],[.0049,.00029],[.0049,.00158],[.00470,.00195],[.00418,.00195],[.00418,.00235],[0,.00235]].map(a=>new T.Vector2(...a));
+  const body=mesh(new T.LatheGeometry(profile,56),brass,0,0,0,c);body.name='milled_chip_bevels';
+  cylinder(0,.00230,0,.00409,.0005,mat([0x576960,0x75604c,0x77734e][i],.91,.10,{name:'muted_token_enamel'}),c);
+  // Subtle dark turning groove, no oversized gold candy highlight.
+  turnedRing(0,.00220,0,.00468,.00023,.00018,iron,c);
+  if(i===0)turnedRing(0,.00277,0,.00260,.00046,.00062,iron,c);
+  if(i===1)for(let k=0;k<3;k++){let a=k*Math.PI*2/3;box(Math.cos(a)*.0017,.0028,Math.sin(a)*.0017,.001,.0004,.001,iron,c);}
+  if(i===2)box(0,.0028,0,.0027,.0004,.0027,iron,c);
+  chipGroups.push(c);
  }
  // Cup and visible local reflection marks; the glass is separate from water.
  const cup=group('A15.06_Cup',A.cups[0],floor(A.cups),A.cups[1]);
  // Compressed woven coaster on the floor, a separate glass with a true
  // thick base and inner wall, plus separate liquid body and meniscus.
- const coasterMat=mat(0x86765c,.98,0,{name:'woven_cup_coaster',map:TX.v6linenColor,normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,normalScale:new T.Vector2(.75,.75)});
- cylinder(0,.0025,0,.047,.005,coasterMat,cup);torus(0,.0039,0,.0455,.00045,thread,cup);
+ const coasterMaps=surfaceMaps(384,384,(u,v,x,y)=>{
+  let X=(u-.5)*2,Y=(v-.5)*2,r=Math.hypot(X,Y),a=Math.atan2(Y,X),coil=r*28+a/(2*Math.PI),thread=Math.abs(Math.sin(Math.PI*coil)),braid=.5+.5*Math.sin(a*68+Math.floor(coil)*1.22),n=hash(x,y);
+  let f=(thread-.5)*29+(braid-.5)*14+(n-.5)*9;
+  return[139+f,116+f*.94,85+f*.84,.36*thread+.13*braid+.06*n,228+(thread-.5)*20];
+ },1.6);
+ const coasterMat=mat(0xffffff,1,0,{name:'woven_braided_cup_coaster',map:coasterMaps[0],normalMap:coasterMaps[1],roughnessMap:coasterMaps[2],normalScale:new T.Vector2(.65,.65),envMapIntensity:.18});
+ const cork=mat(0x8b7051,.99,0,{map:longWood[0],normalMap:longWood[1],normalScale:new T.Vector2(.25,.3)});
+ mesh(new T.CylinderGeometry(.047,.0466,.0038,64),[cork,coasterMat,cork],0,.0019,0,cup);
+ // Three compressed outer braided windings close the rim, not a slick puck.
+ for(let i=0;i<3;i++)torus(0,.0023+i*.0010,0,.0462-i*.0003,.00045,thread,cup);
+ cylinder(0,.00435,0,.046,.0013,coasterMat,cup);
  const cupGlass=new T.MeshPhysicalMaterial({name:'thick_clear_drinking_glass',color:0xd8e3de,roughness:.085,metalness:0,transparent:true,opacity:.095,ior:1.48,clearcoat:.95,clearcoatRoughness:.045,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.25});
  const profile=[[0,0],[.0275,0],[.0323,.001],[.034,.0035],[.0345,.010],[.0377,.086],[.039,.1082],[.0388,.1098],[.0373,.110],[.0368,.1085],[.036,.086],[.0325,.014],[.0318,.0084],[.0284,.0076],[0,.0076]].map(x=>new T.Vector2(...x));
+ glassFresnel(cupGlass,.33,.07);
+ // Expensive screen-space transmission is reserved for actual close cup
+ // inspection; distant room/roaming views retain the cheap Fresnel sheet.
+ // It is an approximation, not proof of the third-chip optical ray path.
+ cupGlass.thickness=.0026;cupGlass.attenuationColor.setHex(0xe2efe9);cupGlass.attenuationDistance=.80;
+ let cupTransmissionOn=false;
+ function updateCupOptics(){const c=root.EP01?.camera;if(!c)return;const near=c.position.distanceTo(cup.position)<.54;if(near!==cupTransmissionOn){cupTransmissionOn=near;cupGlass.transmission=near?.82:0;cupGlass.needsUpdate=true;}}
  const cupwall=mesh(new T.LatheGeometry(profile,72),cupGlass,0,.005,0,cup);cupwall.name='cup_single_thick_inner_outer_wall';
  const rimMaterial=cupGlass.clone();rimMaterial.opacity=.27;torus(0,.1147,0,.038,.00042,rimMaterial,cup).name='polished_rounded_glass_lip';
  const liquid=new T.MeshPhysicalMaterial({name:'separate_water_volume',color:0xc7ded9,roughness:.10,metalness:0,transparent:true,opacity:.085,depthWrite:false,side:T.DoubleSide,ior:1.333,envMapIntensity:1.1});
  const waterProfile=[[0,.0126],[.03165,.0126],[.032,.018],[.0346,.056],[.03515,.071],[0,.071]].map(x=>new T.Vector2(...x));
+ glassFresnel(liquid,.13,.045);
  mesh(new T.LatheGeometry(waterProfile,64),liquid,0,0,0,cup).name='water_volume_and_surface';
  torus(0,.071,0,.03483,.00034,new T.MeshPhysicalMaterial({color:0xdde9e5,roughness:.055,transparent:true,opacity:.37,depthWrite:false}),cup).name='water_meniscus';
  // A broken lime-residue ring and half-dry contact ring on the coaster.
@@ -395,7 +533,7 @@ function create(T,L,D,world,TX){
  function setColor(m,hex){m.color.setHex(hex);m.emissive?.setHex(hex);}
  let last=null;
  function render(q){
-  last=q;renderClock(q);
+  last=q;renderClock(q);updateCupOptics();
   for(let id of D.ids){const a=actors[id],p=q.players[id],target=p.target?V(...p.target):null;
    let yaw=p.yaw;if(target&&!p.faceLocked){let d=target.clone().sub(V(p.p[0],p.y,p.p[1]));yaw=Math.atan2(d.x,d.z);}
    const rig=cast.native(a);rig.lean=p.kind==='reach'?.16:0;
@@ -403,23 +541,24 @@ function create(T,L,D,world,TX){
    rig.rescueStrain=q.live?(q.rule.rescue.holder===id?Math.min(.45,q.rule.rescue.progress/45*.4)*(1+.12*Math.sin(q.t*6)):0):id==='chen'&&q.t>=720&&q.t<=765?(.60*pulse(q.t,728,2.7)+.25*pulse(q.t,739,2)+.48*pulse(q.t,751,3)+.07*Math.sin(q.t*13)*pulse(q.t,751,3)):0;
    rig.footLiftR=!q.live&&id==='cheng'&&q.t>=1311&&q.t<1410?.13:0;rig.footLiftL=!q.live&&id==='ji'&&q.t>=1311&&q.t<1410?.20:0;
 
-   const pose={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.live?q.t:(p.poseTime??q.t),kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:(!q.live?(p.amount??1):1),charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
+   const pose0={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.live?q.t:(p.poseTime??q.t),kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:(!q.live?(p.amount??1):1),charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
+   const pose=window.EP01ActorRealism?.prepare(T,D,q,id,cast,a,pose0)||pose0;
    cast.update(a,pose);
    // Calibrate the input of the native contact solver, not the game target.
    // Some transitional poses miss by 2-3mm even within reachable space.
    // The measured hand must still touch the unmodified physical target.
    if((q.live||p.transport)&&target&&p.hand){let command=target.clone();for(let n=0;n<2;n++){let h=cast.handWorld(a,p.hand);if(!h)break;let err=target.clone().sub(h);if(err.length()<=.0012||err.length()>.006)break;command.add(err);let delta=command.clone().sub(target);if(delta.length()>.004)command.copy(target).add(delta.setLength(.004));cast.update(a,{...pose,handTargetWorld:command});}}
-
+   window.EP01ActorRealism?.finish(T,D,q,id,cast,a,pose);
   }
   // Stage time drives geometry; repeat/scrub never leaves a stale transform.
   const ps=q.props.spool;let beltPath=null;
   notchFocus.visible=!!q.live?.skill;
   if(q.live){spool.position.set(ps[0],floor(ps)+q.live.support,ps[1]);spool.rotation.y=q.live.yaw;roll.rotation.z=q.live.spin;beltPath=q.live.beltPath;foil.visible=true;foilTab.quaternion.identity();if(q.live.reflection)foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...q.live.reflection.normal));liveRamp.visible=q.flip>.02;clothRamp.visible=false;if(liveRamp.visible)updateCloth(q.live.pawPressed,!!beltPath);}
-  else {spoolPose(q.t);foil.visible=false;liveRamp.visible=false;clothRamp.visible=true;}
+  else {spoolPose(q.t);foil.visible=false;liveRamp.visible=q.t>=88&&q.t<403;clothRamp.visible=!liveRamp.visible;if(liveRamp.visible)updateCloth(q.t>=110&&q.t<380,q.t>=95&&q.t<380);}
   if(!q.live){
   if(q.t>=52&&q.t<403)beltPath=[ps,[-3.861,.35],[-3.849,.371],[-3.845,.386],[-3.835,.389],[-3.791,.389],[-3.791,.35]];
   else if(q.t>=630&&q.t<790)beltPath=[ps,[4.08,1.58],[4.08,1.34],A.chip2];
-  else if(q.t>=1128&&q.t<1631)beltPath=[ps,[.967,1.59],[1.06,1.63],[1.15,1.69],A.chip3];}
+  else if(q.t>=1128&&q.t<1631)beltPath=[ps,[1.485,1.64],[1.40,1.65],[1.29,1.69],A.chip3];}
   cloth.visible=!!beltPath;if(beltPath)beltLine(beltPath);const towState=q.live||q.directorTow;tow.visible=gripLoop.visible=!!towState?.gripTarget;if(tow.visible)drawTow(towState.shaftAnchor,towState.gripTarget);
   for(let i=0;i<3;i++){let p=q.props.chips[i];// A seated disc rests on the real recessed cup, not on top of the plate.
   chipGroups[i].position.set(p[0],q.chips[i]?gm.h+.0012:floor(p),p[1]);
@@ -430,12 +569,13 @@ function create(T,L,D,world,TX){
     else if(q.live.chipState==='winding')chipGroups[i].position.y=floor(p)+(q.live.chipSupport+.0008)*(q.live.wind||0);
     else if(q.live.chipState==='held'&&q.live.chipOwner){let h=cast.handWorld(actors[q.live.chipOwner],'R');if(h)chipGroups[i].position.set(h.x,h.y-.0013,h.z);}}
    if(i===1&&q.live?.second){let s=q.live.second;if(['hauling','onAxle'].includes(s.state))chipGroups[i].position.y=s.chipY;else if(s.state==='held'&&s.owner){let h=cast.handWorld(actors[s.owner],'R');if(h)chipGroups[i].position.set(h.x,h.y-.0013,h.z);}}
-   setColor(slotRings[i].material,q.chips[i]?0x6eb58d:0xb59a5f);}
+   if(i===2&&q.live?.third){let s=q.live.third;if(['hauling','onAxle'].includes(s.state)&&Number.isFinite(s.chipY))chipGroups[i].position.y=s.chipY;else if(s.state==='held'&&s.owner){let h=cast.handWorld(actors[s.owner],'R');if(h)chipGroups[i].position.set(h.x,h.y-.0013,h.z);}}
+   setColor(slotRings[i].material,q.chips[i]?0x7b9b83:0x98866a);}
   secondView?.render(q);
   pocket.visible=!!q.live&&['winding','onAxle'].includes(q.live.chipState);
   if(pocket.visible){let p=q.props.chips[0];pocket.position.set(p[0],floor(p)+q.live.chipSupport+.0003,p[1]);pocket.rotation.y=q.live.yaw;}
   // Rings use independent materials; no simultaneous false positives.
-  for(let i=0;i<palmRings.length;i++){const m=palmRings[i].material;setColor(m,q.palms[i]?0x45c680:q.key==='inserted'?0xe9e5d8:0x68796c);m.emissiveIntensity=q.palms[i]?.48:0;}
+  for(let i=0;i<palmRings.length;i++){const m=palmRings[i].material;setColor(m,q.palms[i]?0x45c680:q.key==='inserted'?0xe9e5d8:0x68796c);m.emissiveIntensity=q.palms[i]?.13:0;}
   // Live key hatch has a real travel; the ring remains at the measured
   // hand position and the blade rotates down into the lock.
   if(q.live?.final){
@@ -460,11 +600,11 @@ function create(T,L,D,world,TX){
   door.position.y=q.live?q.live.door:q.t<690?.065:q.t<690.75?.065-.06*ease((q.t-690)/.75):q.t<765.25?.005:.005+.06*ease((q.t-765.25)/1.50);
   setColor(leverRing.material,q.podState==='green-open'||!q.live&&q.t>=766&&q.t<790?0x57d396:q.rescueActive?0xffbd62:0x9aa59d);
   const active=q.live?q.live.rescueDown>0:(q.rescueActive||q.t>=710&&q.t<712||q.t>=765&&q.t<765.12);lever.rotation.z=(q.live?q.live.rescueDown:active?1:q.t>=765.12&&q.t<765.28?1-ease((q.t-765.12)/.16):0)*Math.asin(.0016/.017);
-  const travel=door.position.y-.005;counter.position.y=.095-travel;
+  const travel=door.position.y-.005;counter.position.y=.095-travel;wheel.rotation.z=travel/.0055;leverRing.material.emissiveIntensity=q.podState==='green-open'?.18:q.rescueActive?.12:0;
   const top=door.position.y+.0535; cable.position.y=(.122+top)/2;cable.scale.y=Math.max(.0003,.122-top)/.055;
-  const topCounter=counter.position.y+.0075;counterCable.position.y=(.117+topCounter)/2;counterCable.scale.y=(.117-topCounter)/.038;
+  const topCounter=counter.position.y+.0075;counterCable.position.y=(.122+topCounter)/2;counterCable.scale.y=(.122-topCounter)/.038;
   spring.scale.y=active?.78:1;spring.position.y=active?.0012:0;flap.rotation.z=q.flip*.95;
-  hookFinger.rotation.z=!q.live&&q.t>=1538&&q.t<1560?-.95:-.35;
+  hookFinger.rotation.z=q.live?.third?.hook?-.35-.60*Math.max(0,Math.min(1,q.live.third.hook.open||0)):!q.live&&q.t>=1538&&q.t<1560?-.95:-.35;
   if(hooks.cat){hooks.cat.position.set(q.cat.p[0],floor(q.cat.p),q.cat.p[1]);hooks.cat.rotation.y=q.cat.yaw;}
   if(hooks.catRig)hooks.catRig.update(q);
   if(hooks.catEar)hooks.catEar.rotation.z=(q.live?q.live.reflect:q.t>=58&&q.t<403||q.t>=1390&&q.t<1618)?.24*Math.sin(q.t*1.8):0;
@@ -498,10 +638,11 @@ function create(T,L,D,world,TX){
    }
   }
   lace.visible=q.shoe.chenL==='caught';
-  if(lace.visible){const foot=cast.native(actors.chen).footL,shoe=foot.children.find(o=>o.isMesh&&/ shoe$| sandal$/.test(o.name));let f=foot.getWorldPosition(V(0,0,0));if(shoe){shoe.updateWorldMatrix(true,false);shoe.geometry.computeBoundingBox();const b=shoe.geometry.boundingBox;f=V((b.min.x+b.max.x)/2,b.max.y,(b.min.z+b.max.z)*.5).applyMatrix4(shoe.matrixWorld);}setLace(f,V(A.hook[0]+.004,.009,A.hook[1]));}
+  if(lace.visible){const foot=cast.native(actors.chen).footL,shoe=foot.children.find(o=>o.isMesh&&/ shoe$| sandal$/.test(o.name));let f=foot.getWorldPosition(V(0,0,0));if(shoe){shoe.updateWorldMatrix(true,false);shoe.geometry.computeBoundingBox();const b=shoe.geometry.boundingBox;f=V((b.min.x+b.max.x)/2,b.max.y,(b.min.z+b.max.z)*.5).applyMatrix4(shoe.matrixWorld);}hookFinger.updateWorldMatrix(true,false);setLace(f,hookFinger.localToWorld(V(0,-.0048,0))); }
+  thirdView?.render(q);
  }
  function auditContact(id,target,side='R'){return cast.contactError(actors[id],V(...target),side)}
- return{render,auditContact,actors,cast,stage,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
+ return{render,auditContact,actors,cast,stage,thirdView,secondView,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
 }
 root.EP01StageView={create};
 })(window);

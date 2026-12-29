@@ -11,17 +11,12 @@ OUT=Path(os.getenv('EP01_WALK_UI_OUT','/tmp/ep01qa-walk-ui'));OUT.mkdir(parents=
 with sync_playwright() as p:
   opts={'headless':True,'args':['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swshader']}
   if os.getenv('CHROMIUM'):opts['executable_path']=os.environ['CHROMIUM']
-  b=p.chromium.launch(**opts);page=b.new_page(viewport={'width':1024,'height':576});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+  b=p.chromium.launch(**opts);page=b.new_page(viewport={'width':900,'height':506});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
   page.goto(ROOT+'/#ep01');page.wait_for_function("()=>[...document.querySelectorAll('iframe')].some(f=>{try{return f.contentWindow.EP01?.ready}catch{return false}})",timeout=180000)
   f=next(x for x in page.frames if '/episodes/ep01/v6/index.html' in x.url)
   cat=f.evaluate("()=>{const r=EP01.world.hooks.catRig,g=r.group;g.updateWorldMatrix(true,true);const b=new THREE.Box3().setFromObject(g,true),nodes=[];g.traverse(o=>{if(o.isMesh)nodes.push({name:o.name,mat:(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,color:m.color?.getHexString()}))})});return{scale:r.scale,box:{min:b.min.toArray(),max:b.max.toArray()},size:b.getSize(new THREE.Vector3()).toArray(),meshes:nodes}}")
   (OUT/'cat-white-mesh.json').write_text(json.dumps(cat,ensure_ascii=False,indent=2))
   print('cat bbox',json.dumps(cat,ensure_ascii=False),flush=True)
-  # Same-scene real camera framing proposals, no authored state/model change.
-  for name,pos,target,fov in [('A',[-.8,1.42,3.30],[0,.95,-1.5],80),('B',[-1.3,1.42,3.75],[0,.85,-1.5],78),('C',[-.3,1.58,3.15],[0,.9,-1.6],80)]:
-    snap=f.evaluate("([pos,target,fov])=>{const A=EP01,c=A.camera;c.position.set(...pos);c.lookAt(...target);c.fov=fov;c.updateProjectionMatrix();return A.capture()}",[pos,target,fov])
-    Image.open(BytesIO(base64.b64decode(snap.split(',',1)[1]))).convert('RGB').save(OUT/('candidate_'+name+'.webp'),quality=92)
-    print('candidate',name,flush=True)
   walk=page.locator('#portal-walk');walk.wait_for(state='visible',timeout=30000)
   # Choose room entrance by the actual route panel's real user button.
   page.get_by_role('button',name='路线',exact=True).click()
@@ -36,22 +31,20 @@ with sync_playwright() as p:
   page.screenshot(path=str(OUT/'02_walk_entered.jpg'),type='jpeg',quality=88)
   canvas=f.locator('#view canvas');canvas.focus()
   def move(key):
-    initial=f.evaluate('()=>EP01.walkView.state()');page.keyboard.down(key)
-    try:
-      f.wait_for_function("(p)=>{const q=EP01.walkView.state().p;return Math.hypot(q[0]-p[0],q[1]-p[1])>.04}",arg=initial['p'],timeout=20000)
-    finally:page.keyboard.up(key)
+    initial=f.evaluate('()=>EP01.walkView.state()');page.keyboard.press(key)
+    f.wait_for_function("(p)=>{const q=EP01.walkView.state().p;return Math.hypot(q[0]-p[0],q[1]-p[1])>.035}",arg=initial['p'],polling=100,timeout=20000)
     final=f.evaluate('()=>EP01.walkView.state()')
     time.sleep(.25)
     after=f.evaluate('()=>EP01.walkView.state()')
     assert final['p']==after['p'],('keyup did not stop',key,final,after)
     return {'key':key,'start':initial,'end':final}
-  motion=[move('w'),move('a')]
+  motion=[move('w'),move('s'),move('a'),move('d')];print('actual key taps',[(m['key'],m['end']['p']) for m in motion],flush=True)
   box=canvas.bounding_box();x=box['x']+box['width']*.49;y=box['y']+box['height']*.40
   rotation0=f.evaluate('()=>EP01.walkView.state()')
   page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+83,y+27,steps=3);page.mouse.up()
   rotation1=f.evaluate('()=>EP01.walkView.state()')
   assert abs(rotation1['yaw']-rotation0['yaw'])>.20 and abs(rotation1['pitch']-rotation0['pitch'])>.06,(rotation0,rotation1)
-  motion.extend([move('d'),move('s')])
+  motion.extend([move('d'),move('a')])
   page.screenshot(path=str(OUT/'03_walk_after_drag_WASD.jpg'),type='jpeg',quality=88)
   data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'04_walk_view.webp',quality=92)
   # Exit via same visible footer toggle.

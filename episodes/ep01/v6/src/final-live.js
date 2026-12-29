@@ -26,7 +26,7 @@ class FinalStage{
    if(this.c.game.dropKey(id,true).ok){this.c.ok('钥匙已放回实际脚边，尚未插入','final-key-drop',{id});return true;}
   }return false
  }
- occupied(id){const c=this.c;return c.spool.holder===id||c.rescueContact?.id===id||!!c.hands[id]||c.first?.state==='held'&&c.first.owner===id||c.second?.state==='held'&&c.second.owner===id||c.third?.state==='held'&&c.third.owner===id}
+ occupied(id){const c=this.c;return c.spool.holder===id||c.rescueContact?.id===id||!!c.hands[id]||c.first?.state==='held'&&c.first.owner===id||c.second?.state==='held'&&c.second.owner===id||c.third?.state==='held'&&c.third.owner===id||c.third?.shoe?.holder===id}
  cancel(reason){const o=this.op;if(o){delete this.c.hands[o.id];if(o.to)delete this.c.hands[o.to];}this.op=null;this.c.message=reason;this.c.log('final-contact-cancel',{reason});return null}
  moveTo(id,where,receiver){
   if(!this.c.can(id))return this.reject('not-eligible',id,where);

@@ -4,10 +4,40 @@
  function create(T,stage,D){
  const group=new T.Group();group.name='A15.04_deskSeamMechanism';stage.add(group);
  const V=(p)=>new T.Vector3(...p), F=D.floorHeight;
- const metal=new T.MeshStandardMaterial({color:0xa5a29a,metalness:.7,roughness:.54}),wood=new T.MeshStandardMaterial({color:0xb6a078,roughness:.76}),edge=new T.MeshStandardMaterial({color:0x3b3a34,roughness:.88}),brass=new T.MeshStandardMaterial({color:0xb98e46,roughness:.46,metalness:.8}),cloth=new T.MeshStandardMaterial({color:0xb4a58c,roughness:.92,side:T.DoubleSide});
- const tex=document.createElement('canvas');tex.width=tex.height=64;const x=tex.getContext('2d');x.fillStyle='#b7aa90';x.fillRect(0,0,64,64);for(let i=0;i<64;i+=4){x.fillStyle=i%8===0?'#8c7f6c':'#c6b89f';x.fillRect(i,0,1,64);x.fillRect(0,i,64,1)}const weave=new T.CanvasTexture(tex);weave.wrapS=weave.wrapT=T.RepeatWrapping;cloth.map=weave;
- function box(name,p,s,m,parent=group){const o=new T.Mesh(new T.BoxGeometry(...s),m);o.name=name;o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
- function cylinder(name,p,r,h,m,parent=group){let o=new T.Mesh(new T.CylinderGeometry(r,r,h,16),m);o.name=name;o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+ // Separate physically sampled micro-surfaces. A 25mm belt has ~64
+ // thread crossings; metal scratches and oxide vary roughness rather than
+ // painted specular highlights. These maps are original deterministic data.
+ const N=256;let seed=1417;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+ function materialMap(fn,color=true){let c=document.createElement('canvas');c.width=c.height=N;let ctx=c.getContext('2d'),im=ctx.createImageData(N,N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let rgb=fn(x/N,y/N,x,y);let i=(y*N+x)*4;im.data.set([Math.max(0,Math.min(255,rgb[0])),Math.max(0,Math.min(255,rgb[1])),Math.max(0,Math.min(255,rgb[2])),255],i)}ctx.putImageData(im,0,0);
+  let t=new T.CanvasTexture(c);t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;return t;
+ }
+ const scratches=Array.from({length:N},()=>rand()-.5),metalNorm=materialMap((u,v,x,y)=>[128+scratches[x]*24,128+(rand()-.5)*3,253],false);
+ const metalRough=materialMap((u,v,x,y)=>{let g=137+scratches[x]*31+9*(rand()-.5);return[g,g,g]},false);
+ const metalColor=materialMap((u,v,x,y)=>{let g=164+scratches[x]*12+5*Math.sin(v*47+u*31);return[g-1,g,g+1]});
+ const woodField=(u,v)=>.56+.18*Math.sin(v*47+2.0*Math.sin(u*10)+.35*Math.sin(u*31))+.07*Math.sin(v*151+u*4.8);
+ const woodColor=materialMap((u,v)=>{let h=woodField(u,v),d=(rand()-.5)*7;return[116+77*h+d,85+70*h+d,51+53*h+d]});
+ const woodHeight=materialMap((u,v)=>{let g=120+60*woodField(u,v)+(rand()-.5)*8;return[g,g,g]},false);
+ const woodRough=materialMap((u,v)=>{let g=184+30*woodField(u,v);return[g,g,g]},false);
+ const woodEnd=materialMap((u,v)=>{let x=u-.43,y=v-.66,r=Math.hypot(x,y*.77),h=.5+.5*Math.sin(r*105+1.2*Math.sin(Math.atan2(y,x)*8));return[136+45*h,98+38*h,62+28*h]});
+ const linenH=(u,v)=>{const n=64,uu=u*n,vv=v*n,iu=Math.floor(uu),iv=Math.floor(vv),x=uu-iu,y=vv-iv,a=Math.max(0,1-Math.abs(x-.5)/.45),b=Math.max(0,1-Math.abs(y-.5)/.45);return (iu+iv)%2===0?Math.max(a*.9,b*.62):Math.max(a*.62,b*.9);};
+ const linenColor=materialMap((u,v)=>{let h=linenH(u,v),d=(rand()-.5)*9;return[143+38*h+d,126+33*h+d,101+26*h+d]});
+ const linenHeight=materialMap((u,v)=>{let h=linenH(u,v),g=107+109*h;return[g,g,g]},false);
+ const linenRough=materialMap((u,v)=>{let g=205+27*(1-linenH(u,v));return[g,g,g]},false);
+ const metal=new T.MeshPhysicalMaterial({name:'desk_guide_brushed_steel',color:0xb4b3ae,map:metalColor,normalMap:metalNorm,roughnessMap:metalRough,metalness:.92,roughness:.55,normalScale:new T.Vector2(.22,.045),envMapIntensity:.55,anisotropy:.38});
+ const brass=new T.MeshPhysicalMaterial({name:'desk_buckle_tarnished_brass',color:0x927747,metalness:.9,roughness:.53,normalMap:metalNorm,roughnessMap:metalRough,normalScale:new T.Vector2(.12,.045),envMapIntensity:.64,anisotropy:.28});
+ const wood=new T.MeshStandardMaterial({name:'desk_guide_aged_longgrain',color:0xf5ebd3,map:woodColor,bumpMap:woodHeight,bumpScale:.00018,roughnessMap:woodRough,roughness:.93,metalness:0,envMapIntensity:.17});
+ const endWood=wood.clone();endWood.name='desk_guide_endgrain';endWood.map=woodEnd;endWood.bumpMap=null;
+ const edge=new T.MeshStandardMaterial({name:'desk_latch_dark_oxidized_steel',color:0x41403a,metalness:.5,roughness:.79,normalMap:metalNorm,normalScale:new T.Vector2(.12,.06),envMapIntensity:.27});
+ const cloth=new T.MeshStandardMaterial({name:'desk_return_flax_039mm_weave',color:0xffffff,map:linenColor,bumpMap:linenHeight,bumpScale:.00012,roughnessMap:linenRough,roughness:1,metalness:0,side:T.DoubleSide,envMapIntensity:.11});
+ function box(name,p,s,m,parent=group){
+  const geo=new T.BoxGeometry(...s),uv=geo.attributes.uv,scale=m===cloth?.025:m===wood?.040:[metal,brass,edge].includes(m)?.012:0;
+  // BoxGeometry has four unique vertices per face. UV metre scale follows
+  // the actual face length, not one texture stretched across every object.
+  if(scale){const dims=[[s[2],s[1]],[s[2],s[1]],[s[0],s[2]],[s[0],s[2]],[s[0],s[1]],[s[0],s[1]]];for(let f=0;f<6;f++)for(let i=f*4;i<f*4+4;i++)uv.setXY(i,uv.getX(i)*dims[f][0]/scale,uv.getY(i)*dims[f][1]/scale);uv.needsUpdate=true;}
+  const o=new T.Mesh(geo,m===wood?[endWood,endWood,wood,wood,wood,wood]:m);o.name=name;o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o;
+ }
+ function cylinder(name,p,r,h,m,parent=group){let o=new T.Mesh(new T.CylinderGeometry(r,r,h,32),m);o.name=name;o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
  function beam(name,a,b,w,h,m){let p=V(a),r=V(b),delta=r.clone().sub(p),mid=p.add(r).multiplyScalar(.5);let o=box(name,mid.toArray(),[delta.length(),h,w],m);o.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),delta.normalize());return o;}
  // These rails represent the low oblique lifting edge, flush to the floor.
  // Segmented through the carpet edge rather than a floating, long plank.
@@ -19,11 +49,11 @@
  {const a=[3.656,1.307+(3.656-3.47)*(.251/.562)],b=[3.625,1.307+(3.625-3.47)*(.251/.562)],w=.027;
  const P=[a[0],0,a[1]-w,a[0],0,a[1]+w,b[0],.006,b[1]+w,b[0],.006,b[1]-w,b[0],0,b[1]+w,b[0],0,b[1]-w];
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex([0,1,2,0,2,3,1,4,2,0,3,5,3,2,4,3,4,5]);g.computeVertexNormals();
- const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0x9d8163,roughness:.93,side:T.DoubleSide}));m.name='DeskSeamCarpetTaper';m.receiveShadow=m.castShadow=true;group.add(m);}
+ const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0xd0bfa1,map:woodColor,bumpMap:woodHeight,bumpScale:.00014,roughnessMap:woodRough,roughness:.95,metalness:0,side:T.DoubleSide}));m.name='DeskSeamCarpetTaper';m.receiveShadow=m.castShadow=true;group.add(m);}
  // Guide cheek and actual translucent screen at the far side of the pod;
  // chip remains on the far side outside the refuge. A 16mm gap is left
  // below the edge of the screen for the 25mm ribbon laid flat horizontally.
- const screenMat=new T.MeshPhysicalMaterial({color:0xabc5cf,transparent:true,opacity:.23,roughness:.24,metalness:0,side:T.DoubleSide,depthWrite:false});
+ const screenMat=new T.MeshPhysicalMaterial({name:'second_chip_clear_polycarbonate',color:0xe1efeb,transparent:true,opacity:.13,roughness:.105,ior:1.49,clearcoat:.42,clearcoatRoughness:.12,metalness:0,side:T.DoubleSide,depthWrite:false,envMapIntensity:.74});
  box('SecondChipScreen',[4.405,.029,1.30],[.002,.046,.064],screenMat);
  for(let z of [1.267,1.333]){box('ScreenUpright',[4.405,.027,z],[.005,.054,.005],metal);box('ScreenFoot',[4.405,.0015,z],[.016,.003,.016],wood)}
  box('ScreenTop',[4.405,.050,1.30],[.005,.004,.066],metal);

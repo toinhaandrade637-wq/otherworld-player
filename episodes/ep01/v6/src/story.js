@@ -14,7 +14,7 @@
   lever:[pod.x-.075,1.55],leverFoot:[pod.x-.084,1.55],hook:[pod.x-.075,1.62],
   chip1:[-3.94,.35],chip2:[4.52,1.30],chip3:[1.20,1.68],
   slot:[[-3.772,2.792],[-3.72,2.792],[-3.668,2.792]],key:[-3.72,2.86],lock:[-3.72,2.885],
-  cups:[.70,1.32],safeToe:[3.50,1.295],dangerToe:[3.50,1.279]
+  cups:[.70,1.32],catHook:[1.50,1.64],catPaw:[1.216,1.690],safeToe:[3.50,1.295],dangerToe:[3.50,1.279]
  };
  const order=['zhou','lin','cheng','ji','aye','chen'];
  const palms=Object.fromEntries(order.map((id,i)=>[id,[-3.72+(i-2.5)*.031,2.942]]));
@@ -28,7 +28,21 @@
  const distances=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),add=(a,b)=>[a[0]+b[0],a[1]+b[1]],lerp=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
  // Arc length is accumulated per actor, not inferred from the global clock.
  // The shared original rig receives metre-distance driven gait phase later.
- function at(id,t){const ar=tracks[id];if(t<=ar[0].t)return {p:ar[0].p.slice(),moving:false,yaw:ar[0].yaw||0,travel:ar[0].travel||0,speed:0};let lo=0,hi=ar.length-1;if(t>=ar[hi].t)return {p:ar[hi].p.slice(),moving:false,yaw:ar[hi].yaw||0,travel:ar[hi].travel||0,speed:0};while(hi-lo>1){let j=(lo+hi)>>1;if(ar[j].t<=t)lo=j;else hi=j;}let a=ar[lo],b=ar[hi];if(b.cut)return {p:a.p.slice(),moving:false,yaw:a.yaw||0,travel:a.travel||0,speed:0};let d=distances(a.p,b.p),u=(t-a.t)/(b.t-a.t);return {p:lerp(a.p,b.p,u),moving:d>.0003,yaw:d>.0003?Math.atan2(b.p[0]-a.p[0],b.p[1]-a.p[1]):a.yaw||0,speed:d/(b.t-a.t),travel:(a.travel||0)+d*u};}
+ function at(id,t){const ar=tracks[id];if(t<=ar[0].t)return {p:ar[0].p.slice(),moving:false,yaw:ar[0].yaw||0,travel:ar[0].travel||0,speed:0};let lo=0,hi=ar.length-1;if(t>=ar[hi].t)return {p:ar[hi].p.slice(),moving:false,yaw:ar[hi].yaw||0,travel:ar[hi].travel||0,speed:0};while(hi-lo>1){let j=(lo+hi)>>1;if(ar[j].t<=t)lo=j;else hi=j;}let a=ar[lo],b=ar[hi];if(b.cut)return {p:a.p.slice(),moving:false,yaw:a.yaw||0,travel:a.travel||0,speed:0};let d=distances(a.p,b.p),u=(t-a.t)/(b.t-a.t),first=lo,last=hi;
+  if(d>.0003)while(first>0&&!ar[first].cut&&distances(ar[first].p,ar[first-1].p)>.0003)first--;
+  if(d>.0003)while(last+1<ar.length&&!ar[last+1].cut&&distances(ar[last+1].p,ar[last].p)>.0003)last++;
+  return {p:lerp(a.p,b.p,u),moving:d>.0003,yaw:d>.0003?Math.atan2(b.p[0]-a.p[0],b.p[1]-a.p[1]):a.yaw||0,speed:d/(b.t-a.t),travel:(a.travel||0)+d*u,motionOrigin:ar[first].travel||0,motionLimit:ar[last].travel||0,motionStart:ar[first].t,segmentStart:a.t,segmentEnd:b.t};}
+ // Deterministic metrical lookup for a planted foot. Equal travel knots
+ // represent waiting or the rules' only transfer; never interpolate a cut.
+ function atTravel(id,d){
+  const ar=tracks[id];d=Math.max(0,Math.min(ar.at(-1).travel||0,d));
+  let lo=0,hi=ar.length-1;
+  while(lo+1<hi){let k=(lo+hi)>>1;if((ar[k].travel||0)<=d+1e-10)lo=k;else hi=k;}
+  while(hi<ar.length-1&&((ar[hi].travel||0)-(ar[lo].travel||0)<1e-8||ar[hi].cut)){lo=hi;hi++;}
+  const a=ar[lo],b=ar[hi],len=(b.travel||0)-(a.travel||0),u=len>1e-8&&!b.cut?Math.max(0,Math.min(1,(d-(a.travel||0))/len)):0;
+  let p=lerp(a.p,b.p,u),t=a.t+(b.t-a.t)*u,dir=distances(a.p,b.p)>.0003?Math.atan2(b.p[0]-a.p[0],b.p[1]-a.p[1]):a.yaw||0;
+  return {p,t,y:actorHeight(id,t,p),yaw:dir};
+ }
  function put(id,t,p,cut=false,yaw=0){let ar=tracks[id],last=ar.at(-1);if(last&&t<last.t-1e-8)throw Error(id+' time decreases '+t+' < '+last.t);if(last&&Math.abs(t-last.t)<1e-8){if(distances(last.p,p)<1e-8)return;throw Error('two moves at same time '+id+' '+t);}let gap=last&&!cut?distances(last.p,p):0;ar.push({t,p:p.slice(),cut,yaw:gap>.000001?Math.atan2(p[0]-last.p[0],p[1]-last.p[1]):last?.yaw??yaw,travel:(last?.travel||0)+gap});}
  function go(id,t0,t1,path){let last=tracks[id].at(-1);if(last.t<t0)put(id,t0,last.p);let pts=[last.p,...path];let ds=pts.slice(1).map((b,i)=>distances(pts[i],b)),len=ds.reduce((a,b)=>a+b,0);if(!len){put(id,t1,last.p);return;}
  let d=0;for(let i=1;i<pts.length;i++){d+=ds[i-1];if(ds[i-1]>.000001)put(id,t0+(t1-t0)*d/len,pts[i]);}
@@ -81,7 +95,7 @@
  // residential beats only. EP01-01 is a cold-open view of the same event as 08.
  group(0,52,routeToSofa);
  const sofaFeet={cheng:[-3.849,.35],chen:[-3.847,.389],aye:[-3.824,.321]};
- goLocal('cheng',60,63,sofaFeet.cheng);goLocal('chen',64,67,sofaFeet.chen);goLocal('aye',68,71,sofaFeet.aye);
+ goLocal('cheng',60,63,sofaFeet.cheng);goLocal('chen',64,67,sofaFeet.chen);goLocal('aye',68,70.6,sofaFeet.aye);
  // Lin clears the physical front paw footprint before it presses the ramp.
  // Keep the pre-existing live entry marks at t=71 untouched.
  goLocal('lin',73,76,[-3.825,.438]);
@@ -97,15 +111,15 @@
  // Carrier reaches the actual recess, pauses through the cat reaction,
  // then restores the route formation before the next trip.
  const slotFeet=[[-3.772,2.810],[-3.72,2.810],[-3.668,2.810]];
- goLocal('aye',477.15,479.25,slotFeet[0]);
+ goLocal('aye',477.15,479.0,slotFeet[0]);
  goLocal('aye',492,494.2,dest('aye','green'));
  group(495,630,routeToDesk);
  // Aye's heel incident is the only scripted dangerous path. He first moves
  // the spool onto legal floor, then the system moves him into the refuge.
  go('aye',652,684,[A.safeToe]);go('aye',688,689.999,[A.dangerToe]);put('aye',690,[pod.x-.027,pod.z],true);
  // Rescue: support poses, same person for forty-five seconds, no interrupted switch.
- goLocal('zhou',704,710,A.leverFoot);goLocal('zhou',712,714,dest('zhou','desk'));
- goLocal('chen',716,720,A.leverFoot);
+ goLocal('zhou',704,709.6,A.leverFoot);goLocal('zhou',712,714,dest('zhou','desk'));
+ goLocal('chen',716,719.6,A.leverFoot);
  // Zhou approaches on the outer side and restrains her urge to help; only Chen touches.
  goLocal('zhou',744,749,[4.239,1.580]);goLocal('zhou',753,758,dest('zhou','desk'));
  // Chen taps the wooden base twice after release, then clears Aye's exit.
@@ -115,7 +129,7 @@
  group(790,935,routeToDesk.slice().reverse());
  goLocal('aye',935,935.7,[-3.770,2.824]);
  goLocal('zhou',935.75,936.35,[-3.669,2.824]);
- goLocal('cheng',936.4,937.7,slotFeet[1]);
+ goLocal('cheng',936.4,937.4,slotFeet[1]);
  goLocal('cheng',939,941.1,dest('cheng','green'));
  goLocal('zhou',941.3,942.1,dest('zhou','green'));
  goLocal('aye',942.2,943,dest('aye','green'));
@@ -129,6 +143,12 @@
  goLocal('cheng',1105,1108,[.60,1.31]);
  goLocal('cheng',1118,1120,add(cupWait,offsets.cheng));
  group(1120,1128,[cupWait,A.cat]);
+ // The ring actually hangs on the left underside support of the pink
+ // chair, not in space half a metre from it. Ji arcs in front of the
+ // cat's two front paws and returns via the same checked outside lane.
+ const ringFoot=[1.482,1.64],ringApproach=[[1.10,1.82],[1.37,1.86],[1.465,1.78],ringFoot];
+ goLocal('ji',1128.2,1133,[1.02,1.73]);go('ji',1133,1145.6,ringApproach);
+ go('ji',1167,1181,ringApproach.slice(0,-1).reverse().concat([[1.02,1.73]]));goLocal('ji',1181.1,1186,dest('ji','cat'));
  // Travel from cat station back toward refuge along the safe outer lane.
  group(1410,1488,catDesk);
  goLocal('chen',1490,1496,[pod.x-.098,1.650]);
@@ -146,10 +166,10 @@
  goLocal('aye',1753.5,1754.9,palmFeet.aye);
  goLocal('chen',1755,1756.2,waitingChen);
  goLocal('cheng',1756.3,1757.8,palmFeet.cheng);
- goLocal('zhou',1758,1759.8,keyFoot);
- goLocal('lin',1760.6,1762.6,handoffLin);
+ goLocal('zhou',1758,1759.5,keyFoot);
+ goLocal('lin',1760.6,1762.3,handoffLin);
  goLocal('zhou',1763.2,1766,palmFeet.zhou);
- goLocal('lin',1766,1767,lockFoot);
+ goLocal('lin',1766,1766.8,lockFoot);
  goLocal('lin',1768,1772,palmFeet.lin);
  // Aye's own shoe, not either borrowed shoe, occludes Chen's circle.
  goLocal('aye',1795.4,1796.9,blockFoot);
@@ -177,6 +197,12 @@
   if(Math.abs(z-A.lever[1])<=.012&&x>=A.lever[0]-.028&&x<=A.lever[0]+.0255)return Math.max(h,.005*clamp((x-(A.lever[0]-.028))/.0125));
   return h;
  }
+ function ringAt(t){
+  const s=u=>{u=clamp(u);return u*u*(3-2*u)},lift=s((t-1150)/3),slide=s((t-1153)/3),lower=s((t-1156)/2),h=.006+.015*lift-.011*lower;
+  // Horizontal ring: lift clear above the vertical barb tip, centre it,
+  // then settle down around the post; never tunnel the side through wood.
+  return {p:[A.catHook[0]-.010*(1-slide),floorHeight(A.catHook)+h,A.catHook[1]],engaged:t>=1158,holder:t>=1146&&t<1150?'ji':null,skillBy:t>=1150&&t<1160?'ji':null,phase:t<1146?'waiting':t<1150?'grip':t<1153?'lifting':t<1156?'sliding':t<1158?'settling':t<1160?'engagedHold':'anchored'};
+ }
  function role(id,t,p){
   let kind='idle',hand=null,target=null;
   // Actions are short beats, not a single static pose for an entire scene.
@@ -201,6 +227,7 @@
    if(t>=100&&t<330&&id==='ji'){kind='floorPress';hand='R';target=[-3.791,floorHeight(p)+.004,.35];}
    if(t>=330&&t<380&&id==='aye'){kind='floorPress';hand='R';target=[-3.82,floorHeight(p)+.005,.329];}
   }
+  if(t>=477&&t<480&&id!=='aye')kind='crouch';
   if(t>=480&&t<495)kind='prone';
   if(id==='aye'&&t>=479.25&&t<=480.28){kind='floorPress';hand='R';target=[A.slot[0][0],gm.h+.003,A.slot[0][1]];}
   if(t>=630&&t<652)kind={aye:'crouch',zhou:'point',cheng:'listen',ji:'kneel',chen:'listen',lin:'crouch'}[id];
@@ -216,10 +243,12 @@
   if(id==='chen'&&t>765.12&&t<767.7){const a=t-765.12,contact=Math.max(0,1-Math.abs(a-.65)/.18,1-Math.abs(a-1.63)/.18);kind='kneelPress';hand='R';target=[4.274,.012-.006*contact,1.556];}
   if(id==='cheng'&&t>=937.7&&t<=938.27){kind='floorPress';hand='R';target=[A.slot[1][0],gm.h+.003,A.slot[1][1]];}
   if(t>=1108&&t<1118)kind=id==='cheng'?'crouch':id==='lin'?'point':'listen';
-  if(t>=1128&&t<1280){kind=id==='ji'?'floorPress':id==='lin'?'point':id==='cheng'?'crouch':id==='chen'?'kneel':'listen';if(id==='ji'){hand='R';target=[.967,floorHeight(p)+.004,1.59];}}
+  if(t>=1128&&t<1280){kind=id==='ji'?(t>=1146&&t<1150?'floorPress':t>=1150&&t<1160?'point':t>=1160&&t<1167?'crouch':'idle'):id==='lin'?'point':id==='cheng'?'crouch':id==='chen'?'kneel':'listen';if(id==='ji'&&t>=1146&&t<1150){hand='R';target=ringAt(t).p;}}
   if(t>=1280&&t<1410){
-    kind=['cheng','ji','aye'].includes(id)?'floorPress':id==='lin'?'point':id==='chen'?'crouch':'listen';
-    if(id==='cheng'&&t<1370||id==='ji'&&t>=1305&&t<1311||id==='aye'&&t>=1370){hand='R';target=[p[0]+.006,floorHeight(p)+.004,p[1]-.004];}
+    kind=id==='cheng'?(t<1288?'crouch':'sit'):id==='ji'?(t<1305?'crouch':t<1311?'floorPress':'idle'):id==='aye'?(t<1367?'crouch':t<1370?'reach':'floorPress'):id==='lin'?'point':id==='chen'?'crouch':'listen';
+    if(id==='cheng'&&t<1370){hand='R';kind=t<1288?'floorPress':'sit';target=[p[0]+.006,floorHeight(p)+(t<1288?.004:.014),p[1]-.004];}
+    if(id==='ji'&&t>=1305&&t<1311||id==='aye'&&t>=1370){hand='R';target=[p[0]+.006,floorHeight(p)+.004,p[1]-.004];}
+    if(t>=1403&&id!=='aye'&&id!=='cheng')kind=id==='zhou'?'signal':id==='ji'?'idle':'crouch';
   }
   if(t>=1488&&t<1545&&id!=='aye'&&id!=='chen')kind=id==='lin'?'point':id==='zhou'?'signal':'listen';
   if(t>=1496&&t<1545&&id==='chen'){
@@ -227,7 +256,12 @@
    // release previously sent the lace through his own torso from behind.
    kind='sit';hand='L';target=[p[0]+.005,.009,p[1]-.004];if(t>=1503&&t<1518){target=[pod.x-.098,.020,1.637];}
   }
-  if(t>=1503&&t<1545&&id==='aye'){kind='floorPress';hand='R';target=[A.hook[0]-.012,.010,A.hook[1]];if(t<1518){kind='reach';target=[pod.x-.098,.020,1.637];}}
+  if(t>=1503&&t<1545&&id==='aye'){
+   // Go down into a squat beside the keeper instead of diving head-first
+   // under the wooden block. The shoe/long lace follows his actual palm.
+   const released=clamp((t-1538)/1.8);kind='crouch';hand='R';target=[A.hook[0]-.012-.005*released,.010+.004*released,A.hook[1]];
+   if(t<1518){kind='reach';target=[pod.x-.098,.020,1.637];}
+  }
   if(t>=1608&&t<1631&&id==='lin')kind='signal';
   if(t>=1608&&t<1631&&['aye','chen'].includes(id)){kind='floorPress';hand='R';target=[p[0]+.009,floorHeight(p)+.004,p[1]];}
   if(t>=1750&&t<1800&&kind==='idle')kind=id==='zhou'?'kneel':id==='aye'?'listen':id==='chen'?'crouch':id==='lin'?'point':'listen';
@@ -262,7 +296,7 @@
  function focusAt(id,t,p){
   if(id==='cheng'&&t>=110&&t<120)return[-3.861,.015,.35];
   if(id==='cheng'&&t>=1108&&t<1118)return[.671,.043,1.343];
-  if(id==='ji'&&t>=1150&&t<1160)return[.967,.010,1.59];
+  if(id==='ji'&&t>=1146&&t<1167)return ringAt(t).p;
   let xz;
   if(t<0)xz=id==='aye'||id==='ji'?at('zhou',t).p:id==='chen'?A.pod:id==='lin'||id==='cheng'?[p[0]+.009,p[1]+.010]:A.sofa;
   else if(t<52)xz=id==='chen'?S.robotPosition(t):id==='zhou'?at('aye',t).p:id==='aye'?at('zhou',t).p:id==='cheng'?A.cups:A.sofa;
@@ -274,7 +308,7 @@
   else if(t<938)xz=propSpool(t);
   else if(t<1005)xz=id==='cheng'?A.cups:id==='aye'?at('chen',t).p:id==='chen'?at('aye',t).p:A.slot[1];
   else if(t<1118)xz=id==='cheng'?A.cups:A.cat;
-  else if(t<1280)xz=id==='ji'?[.967,1.59]:id==='lin'?[.982,1.59]:id==='cheng'?A.chip3:A.cat;
+  else if(t<1280)xz=id==='ji'||id==='lin'?A.catHook:id==='cheng'?A.chip3:id==='aye'?at('ji',t).p:A.cat;
   else if(t<1410)xz=id==='cheng'?at('ji',t).p:id==='ji'?at('cheng',t).p:id==='aye'?at('cheng',t).p:A.chip3;
   else if(t<1505)xz=id==='aye'?at('chen',t).p:id==='chen'?A.hook:A.cat;
   else if(t<1565)xz=id==='aye'?A.hook:id==='chen'?at('aye',t).p:id==='lin'?at('chen',t).p:A.cat;
@@ -285,28 +319,46 @@
   const h=(xz===A.pod||t>=690&&t<765&&id==='aye')?.021:floorHeight(xz)+.006;
   return[xz[0],h,xz[1]];
  }
- // Smooth action onset/exit only for unbound gestures. A hand on a
- // physical target retains full IK weight: contact takes precedence.
+ // A stable pose bridge and gaze envelope derived from the timeline, not
+ // frame-to-frame memory: reverse scrub or a direct seek yields the same pose.
+ function rawKind(id,t){const q=at(id,t),r=role(id,t,q.p),kind=q.moving?(t>=0&&t<52&&id==='aye'&&q.speed>.065?'run':'walk'):r.kind;return{q,r,kind};}
+ function rawIntent(id,t){
+  const v=rawKind(id,t),{q,r}=v,focus=r.target||focusAt(id,t,q.p);
+  let x=focus[0]-q.p[0],z=focus[2]-q.p[1],yaw=q.moving?q.yaw:Math.hypot(x,z)>.001?Math.atan2(x,z):q.yaw;
+  return{...v,focus,yaw};
+ }
+ const ease=u=>{u=clamp(u);return u*u*(3-2*u)};
  function actingSample(id,t,q){
-  let r=role(id,t,q.p),focus=r.target||focusAt(id,t,q.p),yaw=q.yaw;
-  if(!q.moving&&!r.target){const x=focus[0]-q.p[0],z=focus[2]-q.p[1];if(Math.hypot(x,z)>.001)yaw=Math.atan2(x,z);}
+  let v=rawIntent(id,t),r=v.r,focus=v.focus,yaw=v.yaw,kind=v.kind,amount=1,poseTime=t,bridge=null;
+  const fixed=id==='aye'&&(t>=688&&t<690||t>=1796.9&&t<=1798),faceLocked=id==='chen'&&t>=1496&&t<1545;
+  // Turn the feet/body over the surrounding 360 ms of intended yaw, no
+  // instant 90-degree rotation at the exact waypoint. Contacts and the
+  // two calibrated boundary-foot moments are not redefined here.
+  if(!fixed&&!faceLocked&&!r.target){
+    let sx=0,sz=0;for(const [dt,w] of [[-.18,1],[-.09,2],[0,3],[.09,2],[.18,1]]){const a=rawIntent(id,t+dt).yaw;sx+=Math.sin(a)*w;sz+=Math.cos(a)*w;}
+    if(Math.hypot(sx,sz)>.001)yaw=Math.atan2(sx,sz);
+  }
   if(id==='aye'&&t>=1796.9&&t<=1798)yaw=0;
-  let kind=q.moving?'walk':r.kind,amount=1,poseTime=t;
-  // One planted-foot step is about twice the native rig's forward stroke;
-  // match gait to metres travelled (scrubbing uses the same deterministic phase).
-  // The final toe-crossing is an explicitly calibrated native pose.
-  if(q.moving&&!(id==='aye'&&t>=688&&t<690)){
-    kind=t>=0&&t<52&&id==='aye'&&q.speed>.065?'run':'walk';
+  if(q.moving&&!fixed){
     const stride=kind==='run'?.024:.0162,hz=kind==='run'?10.9:7.1;
-    poseTime=q.travel/stride*2*Math.PI/hz;
-    amount=Math.min(1,.73+q.speed/.18);
-  }else if(!q.moving&&!r.target&&r.kind!=='idle'&&r.kind!=='prone'){
-    let w=1;for(let d=.12;d<=.48;d+=.12){if(role(id,t-d,at(id,t-d).p).kind!==r.kind||role(id,t+d,at(id,t+d).p).kind!==r.kind){w=Math.min(w,d/.48);break}}
-    amount=.60+.40*w;
+    poseTime=q.travel/stride*2*Math.PI/hz;amount=Math.min(1,.73+q.speed/.18);
+    const ramp=ease((t-(q.motionStart??t))/.20);
+    amount*=.08+.92*ramp;
+  }else if(!q.moving&&!r.target&&!fixed){
+    // Fade around the actual gesture boundary rather than snapping from
+    // the previous 60%-bent pose to a different 60%-bent pose.
+    let nearest=.42;
+    for(let d=.04;d<=.44;d+=.04){const prev=rawKind(id,t-d),next=rawKind(id,t+d);if(prev.kind!==kind||next.kind!==kind){nearest=Math.min(nearest,d);break;}}
+    amount=kind==='idle'?1:ease((nearest-.04)/.38);
+    // Anticipate/release real hand targets visually. The game-rule action
+    // is still absent until its authored contact time; this metadata never
+    // becomes a scored p.target or a live command.
+    for(let d=.04;d<=.40;d+=.04){const a=rawKind(id,t-d),b=rawKind(id,t+d),near=a.r.target?a:b.r.target?b:null;
+      if(near&&near.r.target&&!near.q.moving){const w=ease(1-d/.40);bridge={kind:near.r.kind,hand:near.r.hand,target:near.r.target.slice(),weight:w};break;}}
   }
   const skill=id==='cheng'&&t>=110&&t<120?'齿口远看':id==='cheng'&&t>=1108&&t<1118?'杯影远看':id==='ji'&&t>=1150&&t<1160?'布环牵引':null;
-  const faceLocked=id==='chen'&&t>=1496&&t<1545;if(faceLocked)yaw=Math.atan2(A.hook[0]-q.p[0],A.hook[1]-q.p[1]);
-  return{...r,focus,yaw,faceLocked,kind,amount,poseTime,task:(taskRoles.find(a=>t>=a[0]&&t<a[1])||taskRoles.at(-1))[2][id],skill};
+  if(faceLocked)yaw=Math.atan2(A.hook[0]-q.p[0],A.hook[1]-q.p[1]);
+  return{...r,focus,yaw,walkYaw:q.yaw,faceLocked,kind,amount,poseTime,bridge,task:(taskRoles.find(a=>t>=a[0]&&t<a[1])||taskRoles.at(-1))[2][id],skill};
  }
 
  function interval(a,b,t,t0,t1){return lerp(a,b,Math.max(0,Math.min(1,(t-t0)/(t1-t0))));}
@@ -371,7 +423,9 @@
    for(let i=0;i<ds.length;i++){if(d<=ds[i]||i===ds.length-1){let a=path[i],b=path[i+1];return {p:lerp(a,b,d/ds[i]),yaw:Math.atan2(b[1]-a[1],a[0]-b[0]),moving:true};}d-=ds[i];}
  }
  function catAt(t){
-   if(t<35||t>=535)return {p:catRoute[0],yaw:0,moving:false};
+   if(t<35)return {p:catRoute[0],yaw:0,moving:false};
+   if(t>=536)return {p:A.catPaw.slice(),yaw:0,moving:false,thirdPressY:.0173,attention:t>=1390&&t<1410||t>=1608&&t<1615,thirdReaction:t>=1390&&t<1410?.25:t>=1608&&t<1615?.85:0};
+   if(t>=535)return {p:interval(catRoute[0],A.catPaw,t,535,536),yaw:0,moving:true,thirdPressY:.0173};
    if(t<88)return catTransit(t,35,88,sofaCatPath);
    if(t<403)return {p:sofaPaw,yaw:-Math.PI/2,moving:false,pressRise:.0042};
    // Back clear of the sofa before turning; no body sweep through upholstery.
@@ -401,12 +455,12 @@
   const cameraId=t>=403&&t<409.2?'under_sofa':t>=409.2&&t<477?'overview':t>=477&&t<495?'green_slots':t>=495&&t<630?'overview':
   t>=765&&t<790?'pod':t>=790&&t<935?'overview':t>=935&&t<1005?'green_slots':t>=1005&&t<1105?'overview':t>=1105&&t<1120?'cup_floor':
   t>=1410&&t<1488?'overview':t>=1496&&t<1545?'pod_hook':t>=1488&&t<1565?'pod':t>=1565&&t<1608?'overview':t>=1608&&t<1631?'cat_hook':t>=1631&&t<1750?'overview':t>=1750?'green_slots':beat.camera;
-  return {t,beat,cameraId,directorTow,players,rule,cat:catAt(t),props:propsAt(t),chips:bits,key,rescue,rescueActive:rule.rescue.active,podState:rule.outCount?'closed':t>=765&&t<766?'green-open':'open',palms:order.map(id=>rule.palms[id]!==null),phase:rule.phase,
+  return {t,beat,cameraId,directorTow,directorRing:ringAt(t),players,rule,cat:catAt(t),props:propsAt(t),chips:bits,key,rescue,rescueActive:rule.rescue.active,podState:rule.outCount?'closed':t>=765&&t<766?'green-open':'open',palms:order.map(id=>rule.palms[id]!==null),phase:rule.phase,
     flip:t<84?0:t<88?(t-84)/4:t<398?1:0,
     paw:t>=476&&t<495?.75+.2*Math.sin((t-476)*.7):t<1405?0:t<1530?.12:t<1611?.12:t<1613?.12+.88*(t-1611)/2:1,
     shoe:{chengR:t>=1288&&t<1630?'loan':'owner',jiL:t>=1305&&t<1632?'loan':'owner',chenL:t>=1496&&t<1545?'caught':'owner'},
     spool:t<50?'green':t<403?'sofa':t<477?'return1':t<630?'deskTransit':t<684?'desk':t<765?'safe':t<935?'return2':t<1128?'catTransit':t<1630?'cat':'return3'
   };
  }
- return{ids,names,offsets,groupAudit,actorHeight,anchors:A,palms,palmFeet,order,tracks,beats:BEATS,sample,at,floorHeight,routeToSofa,routeToDesk,routeToCat,catDesk,propSpool,propsAt,catAt,catRoute,ruleEvents,ruleAt};
+ return{ids,names,offsets,groupAudit,actorHeight,anchors:A,palms,palmFeet,order,tracks,beats:BEATS,sample,at,atTravel,ringAt,floorHeight,routeToSofa,routeToDesk,routeToCat,catDesk,propSpool,propsAt,catAt,catRoute,ruleEvents,ruleAt};
 });

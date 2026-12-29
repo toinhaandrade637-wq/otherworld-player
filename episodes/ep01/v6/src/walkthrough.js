@@ -6,21 +6,30 @@ const buttons=[['start','进入房间步行（人高）'],['micro','3cm 视高�
 class Walkthrough{
  constructor(T,camera,canvas,space,layout,onChange,geometryLegal){
   this.T=T;this.cam=camera;this.canvas=canvas;this.space=space;this.layout=layout;this.onChange=onChange;this.geometryLegal=geometryLegal;this.active=false;this.keys=new Set();this.drag=null;this.height=1.55;this.radius=.19;this.speed=1.35;this.yaw=0;this.pitch=0;this.lastStop='';
-  const key=e=>{let code=e.code||e.key;if(!this.active||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(code))return;if(e.type==='keyup'){this.keys.delete(code);return;}if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;e.preventDefault();this.keys.add(code);};
+  const eventTime=e=>{let t=e.timeStamp,n=performance.now();return Number.isFinite(t)&&Math.abs(t-n)<60000?t:n};
+  const key=e=>{let code=e.code||e.key;if(!this.active||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(code))return;
+   if(e.type==='keyup'){this.advanceInput(eventTime(e));this.keys.delete(code);return;}
+   if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;e.preventDefault();this.advanceInput(eventTime(e));const first=!this.keys.has(code);this.keys.add(code);
+   // A short tap responds at once even if a software GPU is rendering a slow frame.
+   // Continuous movement begins on subsequent frame/event timestamps.
+   if(first&&!e.repeat){const f=['KeyW','ArrowUp'].includes(code)?1:['KeyS','ArrowDown'].includes(code)?-1:0,s=['KeyD','ArrowRight'].includes(code)?1:['KeyA','ArrowLeft'].includes(code)?-1:0;this.translate(f,s,this.mode==='micro'?.003:.060);}
+  };
   window.addEventListener('keydown',key);window.addEventListener('keyup',key);
-  window.addEventListener('blur',()=>this.keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)this.keys.clear()});
+  const resetInput=()=>{this.keys.clear();this.lastInputAt=performance.now()};
+  window.addEventListener('blur',resetInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInput()});
   canvas.addEventListener('pointerdown',e=>{if(!this.active)return;this.drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);canvas.focus({preventScroll:true});});
-  canvas.addEventListener('pointermove',e=>{if(!this.active||!this.drag)return;let dx=e.clientX-this.drag[0],dy=e.clientY-this.drag[1];this.drag=[e.clientX,e.clientY];this.look(dx*.004,-dy*.004)});
+  canvas.addEventListener('pointermove',e=>{if(!this.active||!this.drag)return;let dx=e.clientX-this.drag[0],dy=e.clientY-this.drag[1];this.drag=[e.clientX,e.clientY];this.advanceInput(eventTime(e));this.look(dx*.004,-dy*.004)});
   const up=e=>{if(!this.active)return;this.drag=null;try{canvas.releasePointerCapture(e.pointerId)}catch(_){}};
   canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
  }
  legal(p){
-  if(this.mode==='micro'&&this.space.obstacleClearance(p,['desk'])>=this.radius+1e-6){
-   // A flat rectangle represents the entire large writing desk in gameplay,
-   // but a 3cm camera can really go below the slab between its supports.
-   let clearance=this.geometryLegal?.(p,this.radius,this.height);
-   if(clearance!==undefined)return clearance;
-  }
+  // The desk's projection is deliberately open in miniature survey mode;
+  // actual physical triangles of slab/supports decide usable headspace.
+  const micro=this.mode==='micro';
+  const base=this.space.obstacleClearance(p,micro?['desk']:[])>=this.radius+1e-6;
+  if(!base)return false;
+  const measured=this.geometryLegal?.(p,this.radius,this.height,this.mode);
+  if(measured!==undefined)return measured;
   return this.space.obstacleClearance(p)>=this.radius+1e-6;
  }
  supports(p){const D=root.EP01Story;return D?.floorHeight?D.floorHeight(p):0}
@@ -35,7 +44,7 @@ class Walkthrough{
   this.pitch=Math.max(-.46,Math.min(.46,Math.asin(Math.max(-1,Math.min(1,d.y)))));
   const R=this.layout.ROOM;let p=[Math.max(R.x0+.30,Math.min(R.x1-.30,this.cam.position.x)),Math.max(R.z0+.30,Math.min(R.z1-.30,this.cam.position.z))];this.p=this.nearest(p);
   if(!this.legal(this.p))return false;
-  this.active=true;this.keys.clear();this.lastStop='';this.cam.fov=micro?66:62;this.cam.near=micro?.0005:.025;this.cam.updateProjectionMatrix();this.sync();
+  this.active=true;this.keys.clear();this.lastInputAt=performance.now();this.lastStop='';this.cam.fov=micro?66:62;this.cam.near=micro?.0005:.025;this.cam.updateProjectionMatrix();this.sync();
   this.canvas.focus({preventScroll:true});return true;
  }
  stop(){if(!this.active)return false;this.active=false;this.keys.clear();this.drag=null;return true}
@@ -55,9 +64,18 @@ class Walkthrough{
   }
   this.sync();return Math.hypot(this.p[0]-old[0],this.p[1]-old[1])>1e-7;
  }
- update(dt){if(!this.active)return false;const has=(a,b)=>this.keys.has(a)||this.keys.has(b),f=(has('KeyW','ArrowUp')?1:0)-(has('KeyS','ArrowDown')?1:0),s=(has('KeyD','ArrowRight')?1:0)-(has('KeyA','ArrowLeft')?1:0);
-  if(f||s)return this.translate(f,s,this.speed*Math.max(0,Math.min(.075,dt)));return false;
+ advanceInput(at){
+  if(!this.active)return false;if(!Number.isFinite(at))at=performance.now();
+  const prev=this.lastInputAt??at;this.lastInputAt=Math.max(prev,at);
+  const dt=Math.max(0,Math.min(.25,(at-prev)/1000));
+  const has=(a,b)=>this.keys.has(a)||this.keys.has(b),f=(has('KeyW','ArrowUp')?1:0)-(has('KeyS','ArrowDown')?1:0),s=(has('KeyD','ArrowRight')?1:0)-(has('KeyA','ArrowLeft')?1:0);
+  // Keyboard events and render frames share the same monotonic input clock.
+  // Bounded catch-up avoids metre-scale jumps when a software GPU stalls.
+  // Every distance is swept in small collision-tested increments; quick taps
+  // are still visible through the immediate key-down displacement.
+  if((f||s)&&dt>0)return this.translate(f,s,this.speed*dt);return false;
  }
+ update(){return this.advanceInput(performance.now())}
  step(dir){let pair={forward:[1,0],back:[-1,0],left:[0,-1],right:[0,1]}[dir];return pair?this.translate(...pair,this.mode==='micro'?.020:.26):false}
  state(){return{active:this.active,mode:this.mode,p:this.p?.slice(),height:this.height,radius:this.radius,yaw:this.yaw,pitch:this.pitch,clearance:this.p?this.space.obstacleClearance(this.p,this.mode==='micro'?['desk']:[]):null,lastStop:this.lastStop};}
 }

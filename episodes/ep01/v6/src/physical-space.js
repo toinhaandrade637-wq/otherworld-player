@@ -1,0 +1,69 @@
+/* EP01 actual furniture collision slices for the observation body/camera.
+ * Mesh triangles are clipped to vertical body space before projection into
+ * a broadphase grid. A table top above a 3cm observer is not a solid wall;
+ * its real supports are. No game hazard, decals, or moving cat treated as
+ * static furniture. The conservative gameplay plan remains separate. */
+(function(root){
+'use strict';
+const TAG=/^(referencePart_(sofa|black1|black2|chair_black_1|chair_black_2|pink)|writingDeskStructure|deskStone|orangeTableStructure|sideTableStructure|glassTable|fruitTrayPedestal|realCane_|console(Inset|Lower|Top|Backing|Divider|WoodDoor)|entryBlueCabinet|coloredRackShelf|leatherChair|floorLampWeightedBase|openRedTinWall|redTinEngravedLid|sofaLoadFoot|sofaLowerBacking|pinkChairSupport|pinkChairFoot|ThirdChairFootSupport|ThirdChairBarb|eggChairStructure)/;
+const sq=x=>x*x,pointDist=(x,z,p)=>{let a=p[0],b=p[1],c=p[2],d=p[3],dx=c-a,dz=d-b,u=(sq(dx)+sq(dz))?Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(sq(dx)+sq(dz)))):0;return sq(x-a-u*dx)+sq(z-b-u*dz)};
+function triDist(x,z,t){
+ let [a,b,c,d,e,f]=t,cr=(p,q,r,s)=>(r-p)*(z-q)-(s-q)*(x-p),u=cr(a,b,c,d),v=cr(c,d,e,f),w=cr(e,f,a,b),area=(c-a)*(f-b)-(d-b)*(e-a);
+ if(Math.abs(area)>1e-13&&((u>=0&&v>=0&&w>=0)||(u<=0&&v<=0&&w<=0)))return 0;
+ return Math.min(pointDist(x,z,[a,b,c,d]),pointDist(x,z,[c,d,e,f]),pointDist(x,z,[e,f,a,b]));
+}
+function clip(poly,y,above){
+ const out=[],inside=v=>above?v[1]>=y:v[1]<=y;
+ for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],aa=inside(a),bb=inside(b);
+  if(aa)out.push(a);
+  if(aa!==bb){let u=(y-a[1])/(b[1]-a[1]);out.push([a[0]+(b[0]-a[0])*u,y,a[2]+(b[2]-a[2])*u]);}
+ }return out;
+}
+function named(o){for(let a=o;a;a=a.parent)if(TAG.test(a.name||''))return a.name;return null}
+class SceneOccupancy{
+ constructor(T,world){
+  this.T=T;this.world=world;this.bins={};this.lastHit=null;
+  world.root.updateWorldMatrix(true,true);
+  this.meshes=[];world.root.traverse(o=>{
+    if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.userData.nonSolidDecal||!o.visible)return;
+    const name=named(o);if(!name)return;
+    let b=new T.Box3().setFromObject(o);if(b.isEmpty()||!o.geometry?.attributes.position)return;
+    this.meshes.push({o,name,box:b});
+  });
+ }
+ build(mode){
+  if(this.bins[mode])return this.bins[mode];
+  const micro=mode==='micro',low=micro?.002:.045,high=micro?.039:1.74,cell=micro?.10:.35,r=micro?.014:.20,grid=new Map(),tris=[];
+  const key=(x,z)=>x+','+z,vec=new this.T.Vector3();
+  function emit(t,name){
+   const minX=Math.min(t[0],t[2],t[4])-r,maxX=Math.max(t[0],t[2],t[4])+r,minZ=Math.min(t[1],t[3],t[5])-r,maxZ=Math.max(t[1],t[3],t[5])+r;
+   // No unbounded planes are indexed; tags identify only household props.
+   const idx=tris.length;tris.push({t,name});
+   for(let x=Math.floor(minX/cell);x<=Math.floor(maxX/cell);x++)for(let z=Math.floor(minZ/cell);z<=Math.floor(maxZ/cell);z++){let k=key(x,z),list=grid.get(k);if(!list){list=[];grid.set(k,list)}list.push(idx);}
+  }
+  let active=0;
+  for(const a of this.meshes){
+   if(a.box.max.y<low||a.box.min.y>high)continue;
+   const o=a.o,g=o.geometry,pa=g.attributes.position,idx=g.index,pts=new Float32Array(pa.count*3);active++;
+   for(let i=0;i<pa.count;i++){vec.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);pts[i*3]=vec.x;pts[i*3+1]=vec.y;pts[i*3+2]=vec.z}
+   const p=i=>[pts[i*3],pts[i*3+1],pts[i*3+2]],n=idx?idx.count:pa.count;
+   for(let j=0;j+2<n;j+=3){
+    const a0=idx?idx.getX(j):j,a1=idx?idx.getX(j+1):j+1,a2=idx?idx.getX(j+2):j+2;
+    const y0=pts[a0*3+1],y1=pts[a1*3+1],y2=pts[a2*3+1];
+    if(Math.max(y0,y1,y2)<low||Math.min(y0,y1,y2)>high)continue;
+    let poly=[p(a0),p(a1),p(a2)];if(Math.min(y0,y1,y2)<low)poly=clip(poly,low,true);if(poly.length<3)continue;
+    if(Math.max(y0,y1,y2)>high)poly=clip(poly,high,false);if(poly.length<3)continue;
+    for(let i=1;i+1<poly.length;i++){const v=poly[0],w=poly[i],u=poly[i+1];emit([v[0],v[2],w[0],w[2],u[0],u[2]],a.name)}
+   }
+  }
+  return this.bins[mode]={grid,tris,cell,active,body:[low,high],scope:'actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries'};
+ }
+ test(p,r,mode){
+  const b=this.build(mode),c=b.cell,l=b.grid.get(Math.floor(p[0]/c)+','+Math.floor(p[1]/c))||[],r2=r*r;
+  for(const i of l){const x=b.tris[i];let d2=triDist(p[0],p[1],x.t);if(d2<r2-1e-10){this.lastHit={name:x.name,p:p.slice(),mode,distance:Math.sqrt(Math.max(0,d2))};return false}}
+  this.lastHit=null;return true;
+ }
+ info(){return{meshCount:this.meshes.length,types:Object.fromEntries(Object.entries(this.bins).map(([k,v])=>[k,{triangles:v.tris.length,bins:v.grid.size,activeMeshes:v.active,body:v.body,scope:v.scope}])),lastHit:this.lastHit}}
+}
+root.EP01PhysicalSpace={SceneOccupancy,triDist,clip};
+})(window);

@@ -58,7 +58,7 @@
       this.palms = {}; IDS.forEach(id => { this.palms[id] = null; });
       this.out = {}; IDS.forEach(id => { this.out[id] = false; });
       this.outAt = {}; IDS.forEach(id => { this.outAt[id] = null; });
-      this.rescue = { holder: null, progress: 0, active: false, completed: 0 };
+      this.rescue = { holder: null, progress: 0, active: false, completed: 0, lastCompletedAt:null };
       this.successAt = null;
       this.failReason = null;
       this.events = [];
@@ -94,14 +94,19 @@
           this.gapLeft -= use; t -= use;
           if (this.gapLeft <= 1e-12) { this.gapLeft = 0; this.phase = 'running'; this.elapsed = 0; this._log('start', {}); }
         } else if (this.phase === 'running') {
-          const use = t; t = 0;
-          this.elapsed += use;
-          // 救援：只有按住的人仍「在场」才累计；主钟照走
-          if (this.rescue.active && this.rescue.holder && !this.out[this.rescue.holder]) {
-            this.rescue.progress += use;
-            if (this.rescue.progress >= this.options.rescueSeconds - EPS) this._completeRescue();
+          const use=t;t=0;const begin=this.elapsed,end=begin+use;
+          // A delayed render frame is not an extra rescue second. Resolve the
+          // exact continuous 45s contact instant only before/on the deadline.
+          // Main clock still advances; at >30:00 an incomplete game fails.
+          if(this.rescue.active&&this.rescue.holder&&!this.out[this.rescue.holder]){
+            const need=Math.max(0,this.options.rescueSeconds-this.rescue.progress),
+                  allowed=Math.max(0,Math.min(use,this.options.limitSeconds-begin));
+            if(need<=allowed+EPS){
+              this.elapsed=begin+need;this.rescue.progress=this.options.rescueSeconds;this._completeRescue();
+            }else this.rescue.progress+=allowed;
           }
-          if (this.phase === 'running' && this.elapsed > this.options.limitSeconds + EPS) this._fail('timeout');
+          this.elapsed=end;
+          if(this.phase==='running'&&this.elapsed>this.options.limitSeconds+EPS)this._fail('timeout');
         } else break;
       }
     }
@@ -227,7 +232,7 @@
       this.rescue.active = false;
       this.rescue.holder = null;
       this.rescue.progress = 0;
-      this.rescue.completed += 1;
+      this.rescue.completed += 1;this.rescue.lastCompletedAt=this.elapsed;
       this._log('rescued', { freed: freed });
     }
 
@@ -264,7 +269,7 @@
         palmCount: count,
         out: Object.assign({}, this.out),
         outCount: IDS.filter(id => this.out[id]).length,
-        rescue: { holder: this.rescue.holder, progress: this.rescue.progress, active: this.rescue.active, completed: this.rescue.completed, required: this.options.rescueSeconds },
+        rescue: { holder: this.rescue.holder, progress: this.rescue.progress, active: this.rescue.active, completed: this.rescue.completed, lastCompletedAt:this.rescue.lastCompletedAt, required: this.options.rescueSeconds },
         successAt: this.successAt,
         failReason: this.failReason,
         limit: this.options.limitSeconds,

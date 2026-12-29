@@ -1,0 +1,858 @@
+{
+  "scope": "Actual native chen shoe cord lands in grounded metal keeper; walking away rejected.",
+  "actions": [
+    {
+      "id": "aye",
+      "op": "cupSight",
+      "ok": false,
+      "message": "这一分场动作属于另一名人物",
+      "stage": "waiting",
+      "player": [
+        0.922,
+        1.554
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "loopAbility",
+      "ok": false,
+      "message": "先真正看到杯影，布环尚未挂稳",
+      "stage": "waiting",
+      "player": [
+        1.435,
+        1.603
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "cupSight",
+      "ok": true,
+      "message": "真实杯面反射看见猫爪下的第三芯窄边，消耗程希一格",
+      "stage": "seen",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "skillStop",
+      "ok": true,
+      "message": "能力已停止（已消耗一次）",
+      "stage": "seen",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "loopAbility",
+      "ok": true,
+      "message": "隔空只移动小布环，先越过木刺尖再落下。能力最多10秒",
+      "stage": "loop-moving",
+      "player": [
+        1.435,
+        1.603
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "loanShoe",
+      "ok": true,
+      "message": "实际鞋眼接触后脱右鞋，长带与同一实物随手",
+      "stage": "loop-seated",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "thirdShoeMeet",
+      "ok": true,
+      "message": "纪衡开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        1.435,
+        1.603
+      ],
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "loanPad",
+      "ok": true,
+      "message": "纪衡取下左鞋，交给近身程希垫脚",
+      "stage": "loop-seated",
+      "player": [
+        0.8375641450403613,
+        1.4062458698356828
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdShoeMeet",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        0.922,
+        1.554
+      ],
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "tossShoe",
+      "ok": true,
+      "message": "鞋按实际抛物线移动；未接住则落地，须走近拾取",
+      "stage": "loop-seated",
+      "player": [
+        0.808,
+        1.394
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdShoePick",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        0.808,
+        1.426
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "catchShoe",
+      "ok": true,
+      "message": "手掌在实际鞋落点接取鞋，未计分",
+      "stage": "loop-seated",
+      "player": [
+        0.8095147186257615,
+        1.4255147186257613
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdLight",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "stage": "loop-seated",
+      "player": [
+        0.8095147186257615,
+        1.4255147186257613
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "shineShoe",
+      "ok": true,
+      "message": "鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物",
+      "stage": "half-paw",
+      "player": [
+        0.99,
+        1.49
+      ],
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "thirdPull",
+      "ok": false,
+      "message": "先挂环、解扣、重新照光，确认实际猫爪抬起且陈默握带、轴在位",
+      "stage": "half-paw",
+      "player": [
+        0.99,
+        1.49
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "thirdHook",
+      "ok": true,
+      "message": "陈默开始独立步行",
+      "stage": "half-paw",
+      "player": [
+        0.922,
+        1.626
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "testSnag",
+      "ok": true,
+      "message": "鞋带实际挂住浅钩，腕环仍绿",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.6182
+      ],
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "green",
+      "ok": false,
+      "message": "鞋带仍实际挂住，不能拉着走",
+      "stage": "snagged",
+      "player": [
+        4.242999999999999,
+        1.6182
+      ],
+      "blocked": null
+    }
+  ],
+  "samples": [],
+  "state": {
+    "mode": "third",
+    "rule": {
+      "phase": "running",
+      "elapsed": 95.62500000000219,
+      "remaining": 1704.3749999999977,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "01:35",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 4
+    },
+    "players": {
+      "aye": {
+        "p": [
+          0.99,
+          1.49
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "zhou": {
+        "p": [
+          0.958,
+          1.554
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "cheng": {
+        "p": [
+          0.808,
+          1.394
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 1
+      },
+      "ji": {
+        "p": [
+          0.8375641450403613,
+          1.4062458698356828
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 1
+      },
+      "chen": {
+        "p": [
+          4.242999999999999,
+          1.6182
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "lin": {
+        "p": [
+          0.958,
+          1.626
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      }
+    },
+    "flip": 0,
+    "liftTried": false,
+    "sightDone": false,
+    "skill": null,
+    "knowledge": null,
+    "cloth": {},
+    "reflect": false,
+    "reflection": null,
+    "pawPressed": false,
+    "cat": {
+      "p": [
+        1.216,
+        1.69
+      ],
+      "yaw": -1.5707963267948966,
+      "moving": false
+    },
+    "spool": {
+      "p": [
+        0.944,
+        1.583
+      ],
+      "yaw": 0,
+      "spin": 0,
+      "motion": null,
+      "holder": null
+    },
+    "probeIn": false,
+    "probeDone": false,
+    "first": {
+      "state": "hidden",
+      "p": [
+        -3.94,
+        0.35
+      ],
+      "owner": null
+    },
+    "second": {
+      "state": "hidden",
+      "active": false,
+      "stage": "waiting",
+      "p": [
+        4.52,
+        1.3
+      ],
+      "owner": null,
+      "world": null,
+      "turns": 0,
+      "flip": 0,
+      "attached": false,
+      "held": {},
+      "drive": null,
+      "chipY": 0
+    },
+    "third": {
+      "active": true,
+      "stage": "snagged",
+      "state": "hidden",
+      "owner": null,
+      "p": [
+        1.2,
+        1.68
+      ],
+      "world": null,
+      "chipY": 0.006,
+      "optics": {
+        "eye": [
+          0.808,
+          0.033,
+          1.394
+        ],
+        "hit": [
+          0.7287921855540276,
+          0.036898588077628316,
+          1.3401943864474968
+        ],
+        "edge": [
+          1.1962048845213855,
+          0.008406608040195605,
+          1.6784890475005798
+        ],
+        "normal": [
+          0.8178998537003046,
+          -0.04500850245876103,
+          0.5735974756076253
+        ],
+        "incoming": [
+          -0.8090908403179068,
+          0.049325466014928696,
+          -0.585609947418992
+        ],
+        "out": [
+          0.8265121340565591,
+          -0.040680712810803724,
+          0.561447033888752
+        ],
+        "cosine": 0.9999999983483125,
+        "directDistance": 0.48191481139526937,
+        "rayDistance": 0.6735272515784885
+      },
+      "seen": true,
+      "loop": {
+        "p": [
+          1.5,
+          0.016,
+          1.64
+        ],
+        "moving": false,
+        "fall": false,
+        "seated": true,
+        "pathIndex": 3,
+        "path": [
+          [
+            1.43,
+            0.028999999999999998,
+            1.64
+          ],
+          [
+            1.5,
+            0.028999999999999998,
+            1.64
+          ],
+          [
+            1.5,
+            0.016,
+            1.64
+          ]
+        ],
+        "verifySeat": false
+      },
+      "shoe": {
+        "detached": true,
+        "holder": "aye",
+        "world": [
+          0.9991206488622686,
+          0.025806565077088454,
+          1.4888806592225152
+        ],
+        "flight": null,
+        "caught": false,
+        "returned": false,
+        "jiPad": true,
+        "padWorld": [
+          0.8048900198872743,
+          0.009000000000000003,
+          1.3913823081326306
+        ],
+        "padFlight": null
+      },
+      "light": {
+        "source": [
+          -7.9,
+          1.9,
+          1.5
+        ],
+        "mirror": [
+          0.9991195243113407,
+          0.025607865076065123,
+          1.488883806683243
+        ],
+        "hit": [
+          1.4987077776744246,
+          0.024203632272221727,
+          1.6396101350956205
+        ],
+        "hitNormal": [
+          -0.9563885382869312,
+          0.06288578478064887,
+          -0.2852478604756029
+        ],
+        "normal": [
+          -0.05960901216231319,
+          0.5731408775011484,
+          0.8172859354021986
+        ],
+        "incoming": [
+          0.9785292483162402,
+          -0.20610438165554654,
+          -0.001222314214419538
+        ],
+        "out": [
+          0.957373415211832,
+          -0.002690966302986696,
+          0.28884061789504195
+        ],
+        "cosine": 1,
+        "receiver": "ThirdChairBarb"
+      },
+      "lightEver": true,
+      "lightAt": [
+        0.99,
+        1.49
+      ],
+      "hook": {
+        "caught": true,
+        "released": false,
+        "tugged": false,
+        "wristFree": false,
+        "open": 0
+      },
+      "paw": 0.04,
+      "pawAudit": {
+        "min": 0.012096968211151082,
+        "nearMin": 0.012808675183063157,
+        "clearance": 0.003808675183063156,
+        "overlap": 237,
+        "clear": false,
+        "toe": [
+          1.2160102311252576,
+          0.024900102803254106,
+          1.6899373985542636
+        ],
+        "chip": [
+          1.2,
+          1.68
+        ],
+        "paw": 0.04
+      },
+      "catReady": true,
+      "pulses": 0,
+      "pulseProgress": 0,
+      "drive": null,
+      "held": {},
+      "path": null,
+      "pawChecked": 95.62500000000219,
+      "lightChecked": 95.55000000000219,
+      "barb": [
+        1.5,
+        0.016,
+        1.64
+      ]
+    },
+    "pod": {
+      "door": 0.065,
+      "green": false,
+      "openAt": null,
+      "occupants": {},
+      "exitPaths": {}
+    },
+    "rescueContact": null,
+    "lastHazard": null,
+    "pending": false,
+    "transfer": null,
+    "depositing": null,
+    "message": "鞋带仍实际挂住，不能拉着走",
+    "events": [
+      {
+        "t": 0,
+        "type": "reset",
+        "mode": "third"
+      },
+      {
+        "t": 0,
+        "type": "rejected",
+        "reason": "wrong-role",
+        "id": "aye",
+        "action": "cupSight"
+      },
+      {
+        "t": 0,
+        "type": "rejected",
+        "reason": "先真正看到杯影，布环尚未挂稳",
+        "id": "ji",
+        "action": "loopAbility"
+      },
+      {
+        "t": 0,
+        "type": "cup-sight",
+        "id": "cheng",
+        "optical": {
+          "eye": [
+            0.808,
+            0.033,
+            1.394
+          ],
+          "hit": [
+            0.7287921855540276,
+            0.036898588077628316,
+            1.3401943864474968
+          ],
+          "edge": [
+            1.1962048845213855,
+            0.008406608040195605,
+            1.6784890475005798
+          ],
+          "normal": [
+            0.8178998537003046,
+            -0.04500850245876103,
+            0.5735974756076253
+          ],
+          "incoming": [
+            -0.8090908403179068,
+            0.049325466014928696,
+            -0.585609947418992
+          ],
+          "out": [
+            0.8265121340565591,
+            -0.040680712810803724,
+            0.561447033888752
+          ],
+          "cosine": 0.9999999983483125,
+          "directDistance": 0.48191481139526937,
+          "rayDistance": 0.6735272515784885
+        }
+      },
+      {
+        "t": 0,
+        "type": "skill-end",
+        "id": "cheng"
+      },
+      {
+        "t": 0,
+        "type": "loop-skill",
+        "id": "ji"
+      },
+      {
+        "t": 1.8,
+        "type": "loop-skill-end",
+        "id": "ji"
+      },
+      {
+        "t": 1.8,
+        "type": "loop-seated"
+      },
+      {
+        "t": 3,
+        "type": "loan-shoe",
+        "id": "cheng"
+      },
+      {
+        "t": 3,
+        "type": "walk",
+        "id": "ji",
+        "path": [
+          [
+            0.8375641450403613,
+            1.4062458698356828
+          ]
+        ]
+      },
+      {
+        "t": 15,
+        "type": "loan-pad",
+        "id": "ji"
+      },
+      {
+        "t": 15.525,
+        "type": "pad-seat",
+        "p": [
+          0.8048900198872743,
+          0.009000000000000003,
+          1.3913823081326306
+        ]
+      },
+      {
+        "t": 15.825,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            0.808,
+            1.426
+          ]
+        ]
+      },
+      {
+        "t": 21.825,
+        "type": "shoe-toss",
+        "from": [
+          0.798925925925926,
+          0.026854081576281396,
+          1.3895550544551207
+        ],
+        "to": [
+          0.8180000000000001,
+          0.0076,
+          1.434
+        ]
+      },
+      {
+        "t": 22.425,
+        "type": "shoe-land",
+        "point": [
+          0.8180000000000001,
+          0.007600000000000002,
+          1.434
+        ],
+        "foot": false
+      },
+      {
+        "t": 22.65,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            0.8095147186257615,
+            1.4255147186257613
+          ]
+        ]
+      },
+      {
+        "t": 28.65,
+        "type": "shoe-pick",
+        "id": "aye"
+      },
+      {
+        "t": 28.65,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            0.99,
+            1.49
+          ]
+        ]
+      },
+      {
+        "t": 34.65,
+        "type": "shoe-light",
+        "optical": {
+          "source": [
+            -7.9,
+            1.9,
+            1.5
+          ],
+          "mirror": [
+            0.9990669160803589,
+            0.02691329899690029,
+            1.489031049762113
+          ],
+          "hit": [
+            1.4987078373194365,
+            0.02420699910502898,
+            1.6396105738477185
+          ],
+          "hitNormal": [
+            -0.95646458055485,
+            0.06288479303935007,
+            -0.28499299806913386
+          ],
+          "normal": [
+            -0.05976910250100145,
+            0.5685373734098059,
+            0.8204833389061008
+          ],
+          "incoming": [
+            0.978557962948132,
+            -0.20596810023383338,
+            -0.0012061661859256792
+          ],
+          "out": [
+            0.9574501776824718,
+            -0.005186019003224079,
+            0.2885520099786194
+          ],
+          "cosine": 1,
+          "receiver": "ThirdChairBarb"
+        }
+      },
+      {
+        "t": 35.625,
+        "type": "rejected",
+        "reason": "先挂环、解扣、重新照光，确认实际猫爪抬起且陈默握带、轴在位",
+        "id": "aye",
+        "action": "thirdPull"
+      },
+      {
+        "t": 35.625,
+        "type": "walk",
+        "id": "chen",
+        "path": [
+          [
+            0.9219999999999999,
+            1.6260000000000001
+          ],
+          [
+            0.987,
+            1.1260000000000001
+          ],
+          [
+            1.082,
+            1.026
+          ],
+          [
+            2.732,
+            0.976
+          ],
+          [
+            3.0620000000000003,
+            1.536
+          ],
+          [
+            3.782,
+            1.6360000000000001
+          ],
+          [
+            4.062,
+            1.616
+          ],
+          [
+            4.247,
+            1.6182
+          ],
+          [
+            4.242999999999999,
+            1.6182
+          ]
+        ]
+      },
+      {
+        "t": 95.625,
+        "type": "lace-snag",
+        "id": "chen"
+      },
+      {
+        "t": 95.625,
+        "type": "rejected",
+        "reason": "鞋带仍实际挂住，不能拉着走",
+        "id": "chen",
+        "action": "walk"
+      }
+    ],
+    "final": {
+      "keyHolder": null,
+      "keyWorld": null,
+      "dropped": null,
+      "operation": null
+    }
+  },
+  "errors": []
+}
