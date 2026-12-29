@@ -21,7 +21,7 @@
     loop:{p:LOOP_START.slice(),moving:false,fall:false,seated:false,pathIndex:0,path:null},shoe:{detached:false,holder:null,world:null,flight:null,caught:false,returned:false,jiPad:false,padWorld:null},light:null,lightEver:false,lightAt:null,
     hook:{caught:false,released:false,tugged:false,wristFree:false,open:0},paw:0,pawAudit:null,catReady:mode==='third',pulses:0,pulseProgress:0,drive:null,held:{},path:null};
   }
-  eligible(){return this.c.mode==='third'||this.c.game.getState().chips[0]&&this.c.game.getState().chips[1]}
+  eligible(){return this.c.mode==='third'||this.c.mode==='full'||this.c.game.getState().chips[0]&&this.c.game.getState().chips[1]}
   activate(){this.s.active=true}
   pos(){const s=this.s;if(s.state==='onAxle')return this.c.chipPosition();if(s.state==='held')return s.world?xz(s.world):this.c.actors[s.owner].p.slice();return s.p.slice()}
   bodyEye(id){const p=this.c.actors[id].p;return[p[0],F(p)+.027,p[1]]}
@@ -74,16 +74,16 @@
     }return out;
    }
    for(let q of choices){let path=stitch([...q.route.slice(q.i),goal]);if(path?.length)return path}
-   return null;
+   return c.routePath?.(id,goal)||null;
   }
   sendPath(id,path,where){
    const c=this.c;if(!path?.length)return c.reject('route-blocked',id,where);
-   if(c.spool.holder===id&&where==='thirdZone'){if((c.spool.gripU||0)<1)return c.reject('busy',id,where);c.actors[id].path=path;c.actors[id].allowDanger=false;return c.ok('实际握环携轴沿第三芯合法通道行进','third-transport',{id,path})}
+   if(c.spool.holder===id&&where==='thirdZone'){if((c.spool.gripU||0)<1)return c.reject('busy',id,where);c.actors[id].path=path;c.actors[id].allowDanger=false;c.routeStart?.(id,path);return c.ok('实际握环携轴沿第三芯合法通道行进','third-transport',{id,path})}
    return c.walk(id,path);
   }
   moveTo(id,where){const c=this.c,s=this.s,a=c.actors[id]?.p;if(!a||!c.can(id))return c.reject('not-eligible',id,where);
    if(this.blockedWalk(id))return c.reject('陈默鞋带仍实际挂在钩上，先解扣',id,where);
-   if(!this.eligible()&&!s.active)return c.reject('需先真实完成第二芯，或启用第三芯独立试演',id,where);
+   if(!this.eligible()&&!s.active)return c.reject('需进入全局或第三芯独立试演',id,where);if(where==='thirdZone'||where==='thirdCup')this.activate();
    if(where==='thirdShoeMeet'){
     const other=id==='cheng'?'aye':'cheng',b=c.actors[other].p,choices=[];
     // A loaded third disc needs a closer actual bilateral handoff than
@@ -93,13 +93,14 @@
     for(let goal of choices.filter(p=>c.available(id,p)).sort((p,q)=>d(p,a)-d(q,a))){let path=this.closestPath(id,goal,true);if(path?.length)return c.walk(id,path)}
     return c.reject('route-blocked',id,where);
    }
-   if(where==='thirdShoePick'||where==='thirdPad'||where==='thirdChip'){
+   if(where==='thirdChip'){let path=c.pickupPath(id,3);return path?.length?c.walk(id,path):c.reject('route-blocked',id,where);}
+   if(where==='thirdShoePick'||where==='thirdPad'){
     const target=where==='thirdShoePick'?(s.shoe.world?xz(s.shoe.world):null):where==='thirdPad'?(s.shoe.padWorld?xz(s.shoe.padWorld):null):this.pos();if(!target)return c.reject('没有可拾取的实物',id,where);
     let choices=[];for(let r of [.012,.014,.017])for(let i=0;i<16;i++){let ph=i*Math.PI/8;choices.push([target[0]+r*Math.cos(ph),target[1]+r*Math.sin(ph)])}
     for(let goal of choices.filter(p=>c.available(id,p)).sort((p,q)=>d(p,a)-d(q,a))){let path=this.closestPath(id,goal,false);if(path?.length)return c.walk(id,path)}
     return c.reject('route-blocked',id,where);
    }
-   let goal=this.footFor(id,where);if(!goal)return c.reject('unknown-action',id,where);
+   let goal=this.footFor(id,where);if(goal)c.actors[id].routeIntent=goal.slice();if(!goal)return c.reject('unknown-action',id,where);
    let path;
    if(where==='thirdHook'&&id==='chen'){
     // Approach westward (trailing lace points back east). If a measured
@@ -127,13 +128,13 @@
   }
   request(id,action,opts={}){
    const c=this.c,s=this.s;
-   if(!this.eligible())return c.reject('需真实完成第二芯后再进入本段',id,action);
+   if(!this.eligible())return c.reject('需进入全局或第三芯独立试演',id,action);
    if(!c.can(id))return c.reject('not-eligible',id,action);
    if(roles[action]&&roles[action]!==id)return c.reject('wrong-role',id,action);
    if(c.actors[id].path.length||c.actors[id].moving)return c.reject('moving',id,action);
    if(c.pending||c.transfer||c.depositing||c.spool.holder===id)return c.reject('busy',id,action);
    if(action==='cupSight'){
-    if(c.skill||c.charges[id]<=0)return c.reject(c.skill?'ability-busy':'ability-empty',id,action);
+    if(s.state!=='hidden'||s.seen)return c.reject('第三芯观察已完成，不重复耗用',id,action);if(c.skill||c.charges[id]<=0)return c.reject(c.skill?'ability-busy':'ability-empty',id,action);
     if(d(c.actors[id].p,A.cups)>.18)return c.reject('程希要先沿杯壁走到实际可见观察位',id,action);
     this.activate();if(!s.catReady)return c.reject('猫仍在实际回程，等待第三芯压住',id,action);
     const optical=c.probes.cupReflection?.(id,this.bodyEye(id),A.chip3,s);
@@ -193,9 +194,9 @@
    if(action==='thirdHold'&&(!s.hook.released||!s.loop.seated||!s.light||s.pulses>=3))return c.reject('布环、解扣及鞋光齐后才能固定带端',id,action);
    if(action==='thirdPull'){
     s.pawAudit=c.probes.thirdPaw?.(s.p,s.paw,PAW)||null;
-    if(s.pulses>=3||!s.loop.seated||!s.hook.released||!s.light||s.paw<.55||!s.pawAudit?.clear||!this.holds('chen','thirdHold')||d(c.spool.p,A.cat)>.14||c.spool.holder||s.drive)return c.reject('先挂环、解扣、重新照光，确认实际猫爪抬起且陈默握带、轴在位',id,action);
+    if(s.pulses>=3||!s.loop.seated||!s.hook.released||!s.light||s.paw<.55||!s.pawAudit?.clear||!this.holds('chen','thirdHold')||d(c.spool.p,A.cat)>.14||c.spool.holder||s.drive||c.spool.binding&&c.spool.binding!=='cat'||c.spool.cargo!==null)return c.reject('先挂环、解扣、重新照光，确认实际猫爪抬起且陈默握带、轴在位',id,action);
    }
-   if(action==='takeThird'&&(c.spool.holder||!(s.state==='onAxle'&&d(c.spool.p,A.green)<.22||s.state==='dropped')))return c.reject('not-at-green',id,action);
+   if(action==='takeThird'&&(c.spool.holder||!(s.state==='onAxle'&&c.spool.cargo===3&&d(c.spool.p,A.green)<.22||s.state==='dropped')))return c.reject('not-at-green',id,action);
    if(action==='depositThird'&&(s.shoe.detached||s.shoe.jiPad||!s.shoe.returned))return c.reject('先归还原右鞋及纪衡垫脚鞋',id,action);
    if(action==='depositThird'&&(s.state!=='held'||s.owner!==id))return c.reject('not-held',id,action);
    if(action==='passThird'){
@@ -218,12 +219,12 @@
    if(action==='wristPull'){s.hook.tugged=true;s.hook.wristFree=false;return c.ok('手确实碰住手腕，但鞋带张紧，拉人失败','wrist-tight',{id})}
    if(action==='laceUnlock'){s.drive={id,action};s.stage='unlocking';return c.ok('鞋的实际长带绕到释放扣，保持接触拨动','lace-unlock',{id})}
    if(action==='thirdHold'){s.held[id]=action;return c.ok('陈默实际掌按牵引带','third-hold',{id})}
-   if(action==='thirdPull'){s.drive={id,action};s.state='hauling';s.stage='hauling';
+   if(action==='thirdPull'){if(!c.bind('cat'))return c.reject('wrong-axle',id,action);s.drive={id,action};s.state='hauling';s.stage='hauling';
     if(!s.path){s.path=[A.chip3.slice(),[1.11,1.643],[1.02,1.612],c.chipPosition()];s.length=s.path.slice(1).reduce((n,p,i)=>n+d(p,s.path[i]),0);s.travel=0}
     return c.ok('两人真实接触，进行第'+(s.pulses+1)+'次牵引','third-pull-start',{id,pulse:s.pulses+1})}
    if(action==='returnShoe'){s.drive={id,action,to,target:target.slice(),time:.35};return c.ok('两掌实际同位接触，归还鞋','return-shoe-contact',{id,to})}
    if(action==='wearShoe'){shoe.detached=false;shoe.holder=null;shoe.world=null;shoe.returned=true;delete c.hands[id];return c.ok('程希自己穿回右鞋系好，原鞋模型复位','wear-shoe',{id})}
-   if(action==='takeThird'){s.state='held';s.owner=id;s.world=target.slice();delete c.hands[id];return c.ok('第三芯实际拾取，尚未计分','chip-pick',{chip:3,id})}
+   if(action==='takeThird'){if(s.state==='onAxle'&&!c.leaveCargo(3))return c.reject('wrong-axle',id,action);s.state='held';s.owner=id;s.world=target.slice();delete c.hands[id];return c.ok('第三芯实际拾取，尚未计分','chip-pick',{chip:3,id})}
    if(action==='passThird'){c.transfer={from:id,to,target:target.slice(),remaining:.35,chip:3};return c.ok('第三芯双方实际接触交接','handoff-contact',{chip:3,id,to})}
    if(action==='depositThird'){let slot=this.target(id,action);if(s.owner!==id||!s.world||d(s.world,slot)>.002||!c.probe(id,slot))return c.reject('slot-contact',id,action);c.depositing={id,target:slot,remaining:.30,chip:3};return c.ok('第三芯对准实体槽，保持实触才计分','socket-contact',{chip:3,id})}
   }
@@ -249,6 +250,8 @@
   pathAt(s,x){for(let i=1;i<s.path.length;i++){let a=s.path[i-1],b=s.path[i],l=d(a,b);if(x<=l)return mix(a,b,x/(l||1));x-=l}return s.path.at(-1).slice()}
   tick(t){
    const c=this.c,s=this.s;if(!s.active||c.game.phase!=='running')return;
+   if(c.reflect||c.catLeaving||c.catRoute.length){s.catReady=false;s.light=null;s.paw=0;return;}
+   if(d(c.cat.p,PAW)>.025)s.catReady=false;
    // Cat transfers along the earlier actual residential route, not a teleport.
    if(!s.catReady&&d(c.cat.p,PAW)<.025&&!c.catRoute.length){let q=mix(c.cat.p,PAW,Math.min(1,.08*t/(d(c.cat.p,PAW)||1)));c.cat.p=q;if(d(q,PAW)<.0001){s.catReady=true;c.cat.yaw=-Math.PI/2;c.cat.moving=false}}
    if(!s.catReady&&d(c.cat.p,A.chip3)<.08&&!c.catRoute.length){let q=mix(c.cat.p,PAW,Math.min(1,.08*t/(d(c.cat.p,PAW)||1)));c.cat.p=q;if(d(q,PAW)<.0001){s.catReady=true;c.cat.yaw=-Math.PI/2;c.cat.moving=false}}
@@ -280,7 +283,7 @@
    }else if(action==='thirdPull'){
     if(!this.holds('chen','thirdHold')||!s.light||!s.pawAudit?.clear||!s.loop.seated){s.drive=null;delete c.hands[id];c.message='牵引中断：必须保持实际双手、挂环、光点与爪净空';return}
     let limit=s.length*(s.pulses+1)/3,old=s.travel;s.travel=Math.min(limit,s.travel+.038*t);s.p=this.pathAt(s,s.travel);c.spool.spin+=(s.travel-old)/.003;s.pulseProgress=(s.travel-s.pulses*s.length/3)/(s.length/3);
-    if(s.travel>=limit-1e-8){s.pulses++;s.pulseProgress=0;s.drive=null;delete c.hands[id];c.log('third-pull-complete',{pulse:s.pulses,p:s.p.slice()});if(s.pulses===3){s.state='onAxle';s.stage='loaded';c.ok('真实第三芯已被连续三次牵引到轴旁平布袋，尚未计入','third-loaded')}else c.ok('第'+s.pulses+'次真实牵引完成；林序数下一次','third-pulse',{pulse:s.pulses})}
+    if(s.travel>=limit-1e-8){s.pulses++;s.pulseProgress=0;s.drive=null;delete c.hands[id];c.log('third-pull-complete',{pulse:s.pulses,p:s.p.slice()});if(s.pulses===3){if(!c.loadCargo(3))throw Error('duplicate cargo');s.stage='loaded';c.ok('真实第三芯已被连续三次牵引到轴旁平布袋，尚未计入','third-loaded')}else c.ok('第'+s.pulses+'次真实牵引完成；林序数下一次','third-pulse',{pulse:s.pulses})}
    }
   }
   data(){const s=this.s,c=this.c,p=this.pos();return{...s,p,chipY:F(p)+(s.state==='onAxle'?c.support(p)+.0008:s.state==='hauling'?.0009:0),barb:LOOP_SEAT.slice(),shoe:{...s.shoe},loop:{...s.loop,p:s.loop.p.slice()},hook:{...s.hook},paw:s.paw}}

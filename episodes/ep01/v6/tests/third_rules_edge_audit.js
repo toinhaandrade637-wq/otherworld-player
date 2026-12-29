@@ -47,4 +47,32 @@ check('out player skill cancellation is immediate',()=>{
  c.enterHazard('ji',[3.50,1.279]);let skillBeforeTick=!!c.skill;
  return{r,skillBeforeTick,out:c.game.out.ji,bug:r.ok&&skillBeforeTick}
 });
-console.log(JSON.stringify(report,null,2));
+check('cup sight direct range boundary and no spent invalid charge',()=>{
+ const cases=[];
+ for(let dist of [.4999,.5,.5001]){
+  let c=fresh();c.probes.cupReflection=(_id,e)=>({hit:[e[0]-.1,e[1],e[2]],edge:[e[0]+dist,e[1],e[2]],cosine:1});
+  let r=act(c,'cheng','cupSight');cases.push({dist,ok:r.ok,charges:c.charges.cheng})
+ }
+ return{cases,bug:cases.some(x=>x.ok!==(x.dist<=.5)||x.charges!==(x.dist<=.5?1:2))}
+});
+check('cup then notch use shared two charges; early stop consumes; 10s cap',()=>{
+ let c=fresh('full');c.game.tick(11);c.actors.cheng.p=Third.ZONE.cheng.slice();c.third.active=true;c.third.catReady=true;
+ let a=act(c,'cheng','cupSight'),stop=act(c,'cheng','skillStop'),repeat=act(c,'cheng','cupSight');
+ // Only this isolated boundary fixture relocates the actor; browser replay uses actual walking.
+ c.actors.cheng.p=[-3.849,.35];let b=act(c,'cheng','sight');
+ for(let i=0;i<136;i++){c.tick(.075);c.afterRender()}
+ let after=c.skill,again=act(c,'cheng','sight');
+ return{a,stop,repeat,b,after,again,charges:c.charges.cheng,bug:!a.ok||!stop.ok||repeat.ok||!b.ok||!!after||again.ok||c.charges.cheng!==0}
+});
+check('loop interruption causes actual ring fall and no phantom seating',()=>{
+ let c=fresh(),s=c.third;s.seen=true;c.actors.ji.p=[1.46,1.603];
+ let r=act(c,'ji','loopAbility');c.tick(.075);let high=s.loop.p[1],stop=act(c,'ji','skillStop');
+ for(let i=0;i<15;i++){c.tick(.075);c.afterRender()}
+ return{r,stop,high,low:s.loop.p[1],seated:s.loop.seated,charges:c.charges.ji,bug:!r.ok||!stop.ok||s.loop.seated||s.loop.p[1]>=high||c.charges.ji!==1}
+});
+check('third pull must finish exactly three independent contact pulses',()=>{
+ let c=fresh(),s=c.third;s.loop.seated=true;s.hook.released=true;s.shoe.holder='aye';s.shoe.detached=true;s.shoe.jiPad=true;s.light={cosine:1};s.paw=.66;s.pawAudit={clear:true};s.held.chen='thirdHold';c.hands.chen={action:'thirdHold',target:Third.PULL.chen};c.actors.aye.p=[1.005,1.59];c.actors.chen.p=[1.03,1.625];s.lightAt=c.actors.aye.p.slice();c.spool.p=[.944,1.583];
+ const x=[];for(let i=0;i<3;i++){let r=act(c,'aye','thirdPull');for(let j=0;j<150&&s.drive;j++){c.tick(.075);c.afterRender()}x.push({r,pulse:s.pulses,state:s.state,score:c.game.chips[2]})}let repeat=act(c,'aye','thirdPull');
+ return{pulses:x,repeat,bug:x.some((z,i)=>!z.r.ok||z.pulse!==i+1||z.score||z.state!==(i===2?'onAxle':'hauling'))||repeat.ok}
+});
+console.log(JSON.stringify(report,null,2));if(report.some(r=>r.bug||r.error))process.exitCode=1;

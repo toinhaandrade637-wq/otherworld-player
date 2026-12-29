@@ -556,7 +556,7 @@ function create(T,L,D,world,TX){
   if(q.live){spool.position.set(ps[0],floor(ps)+q.live.support,ps[1]);spool.rotation.y=q.live.yaw;roll.rotation.z=q.live.spin;beltPath=q.live.beltPath;foil.visible=true;foilTab.quaternion.identity();if(q.live.reflection)foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...q.live.reflection.normal));liveRamp.visible=q.flip>.02;clothRamp.visible=false;if(liveRamp.visible)updateCloth(q.live.pawPressed,!!beltPath);}
   else {spoolPose(q.t);foil.visible=false;liveRamp.visible=q.t>=88&&q.t<403;clothRamp.visible=!liveRamp.visible;if(liveRamp.visible)updateCloth(q.t>=110&&q.t<380,q.t>=95&&q.t<380);}
   if(!q.live){
-  if(q.t>=52&&q.t<403)beltPath=[ps,[-3.861,.35],[-3.849,.371],[-3.845,.386],[-3.835,.389],[-3.791,.389],[-3.791,.35]];
+  if(q.t>=70.1&&q.t<403)beltPath=[ps,[-3.861,.35],[-3.849,.371],[-3.845,.386],[-3.835,.389],[-3.791,.389],[-3.791,.35]];
   else if(q.t>=630&&q.t<790)beltPath=[ps,[4.08,1.58],[4.08,1.34],A.chip2];
   else if(q.t>=1128&&q.t<1631)beltPath=[ps,[1.485,1.64],[1.40,1.65],[1.29,1.69],A.chip3];}
   cloth.visible=!!beltPath;if(beltPath)beltLine(beltPath);const towState=q.live||q.directorTow;tow.visible=gripLoop.visible=!!towState?.gripTarget;if(tow.visible)drawTow(towState.shaftAnchor,towState.gripTarget);

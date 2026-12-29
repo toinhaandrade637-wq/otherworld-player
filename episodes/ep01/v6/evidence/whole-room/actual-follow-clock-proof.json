@@ -1,0 +1,41 @@
+{
+  "focus": {
+    "position": [
+      -3.607,
+      0.0844,
+      2.896
+    ],
+    "target": [
+      -3.7020000000000004,
+      0.0324,
+      2.896
+    ],
+    "distance": 0.10830050784737826,
+    "occluded": false,
+    "angle": 0
+  },
+  "camera": {
+    "position": [
+      -3.7685000000000013,
+      0.0844,
+      2.896
+    ],
+    "target": [
+      -3.673500000000001,
+      0.0324,
+      2.896
+    ],
+    "distance": 0.10830050784737826,
+    "occluded": false,
+    "angle": 0
+  },
+  "observedDt": 0.2999999999999998,
+  "walkDistance": 0.028499999999999304,
+  "expectedDistance": 0.028499999999999998,
+  "unchanged": true,
+  "chips": [
+    false,
+    false,
+    false
+  ]
+}

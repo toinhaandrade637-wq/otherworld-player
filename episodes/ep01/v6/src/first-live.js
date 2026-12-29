@@ -19,8 +19,9 @@
  const DESK_GUIDES=[[4.08,1.535],[4.16,1.385],[4.39,1.37]],DESK_RISK=[3.47,1.307],DESK_SAFE=[3.47,1.339];
  const SECOND_ROLES={deskHold:'zhou',deskTighten:'ji',deskPush:'aye',deskUnwind:'ji',deskFlip:'chen',deskHaul:'aye',deskGuide:'ji'};
  const labels={idle:'等待开始',prep:'准备期',gap:'空一秒',running:'进行中',failed:'任务失败'};
+ const moves=[['dockSofa','握轴：按实物偏移精确停在沙发口'],['dockDesk','握轴：精确停在书桌斜缝入口'],['dockThird','握轴：精确停在第三芯牵引端'],...Third.moves];
  const actions=[
- ['lift','阿野：试抬沙发'],['flip','程希：握住翻板开启'],['sight','程希：远看可见齿口（一次能力）'],['skillStop','提前收回能力'],['hold','陈默/周之之/纪衡：固定各自布带'],['light','程希：调整包装反光片'],['probeIn','阿野：推空轴进入'],['probeBack','阿野：收回空轴'],['loadIn','阿野：再次送轴至芯片'],['loadBack','阿野：卷布收轴'],['gripAxle','阿野：接触轴端并控制运输'],['takeChip','拾取轴上的第一芯'],['passChip','递给相邻队友'],['deposit','将持有的第一芯压入第一槽'],['deskHold','周之之：抓住书桌导带'],['deskTighten','纪衡：收紧带端，观察实际斜缝滑轴'],['deskPush','阿野：掌抵轴身，向安全侧推'],['deskUnwind','纪衡：握轴倒转两整圈'],['deskFlip','陈默：翻扣至外侧'],['deskGuide','纪衡：握导带重新展平'],['deskHaul','阿野：接触轴端卷带拖回第二芯'],['takeSecond','拾取轴上的第二芯'],['passSecond','第二芯真实双掌交接'],['depositSecond','将持有的第二芯压入第二槽'],['pressRescue','按住实体救援杆（连续45秒）'],['exitPod','避险者：挡板完全开启后步行出仓'],['release','松开所持布/翻板/轴/救援杆'],...Third.moves,...Third.actions]
+ ['lift','阿野：试抬沙发'],['flip','程希：握住翻板开启'],['sight','程希：远看可见齿口（一次能力）'],['skillStop','提前收回能力'],['hold','陈默/周之之/纪衡：固定各自布带'],['light','程希：调整包装反光片'],['probeIn','阿野：推空轴进入'],['probeBack','阿野：收回空轴'],['loadIn','阿野：再次送轴至芯片'],['loadBack','阿野：卷布收轴'],['gripAxle','阿野：接触轴端并控制运输'],['takeChip','拾取轴上的第一芯'],['passChip','递给相邻队友'],['deposit','将持有的第一芯压入第一槽'],['deskHold','周之之：抓住书桌导带'],['deskTighten','纪衡：收紧带端，观察实际斜缝滑轴'],['deskPush','阿野：掌抵轴身，向安全侧推'],['deskUnwind','纪衡：握轴倒转两整圈'],['deskFlip','陈默：翻扣至外侧'],['deskGuide','纪衡：握导带重新展平'],['deskHaul','阿野：接触轴端卷带拖回第二芯'],['takeSecond','拾取轴上的第二芯'],['passSecond','第二芯真实双掌交接'],['depositSecond','将持有的第二芯压入第二槽'],['pressRescue','按住实体救援杆（连续45秒）'],['exitPod','避险者：挡板完全开启后步行出仓'],['release','松开所持布/翻板/轴/救援杆'],...moves,...Third.actions]
  const ERR={'not-running':'准备期/停钟时不可操作','not-eligible':'该人物已出局或不在场','wrong-role':'这一分场动作属于另一名人物','too-far':'身体未走到可触及范围','blocked':'实体/人物遮挡了目标','no-palm':'当前姿态的手没有真正碰到目标','busy':'前一接触动作尚未完成','need-lift':'先完成无法抬起沙发的尝试','need-flap':'翻板尚未开启','need-sight':'未完成齿口实际观察','need-tension':'三名布带持握者必须接触在位','need-paw':'反光未引来猫爪或爪尚未压实','bad-probe':'空轴未完整进入及回到口外','wrong-axle':'轴未处于对应位置或正在移动','chip-not-loaded':'芯片尚未被卷布带上轴','not-held':'手上没有这枚芯片','slot-contact':'芯片尚未真实到达第一槽','ability-empty':'本局两次能力已用完','ability-busy':'另一次能力正在使用','forbidden-target':'技能不能操纵活物、时钟、记录或身份','not-visible':'齿口未在实际视线内','moving':'须停稳才能操作','route-blocked':'通路被家具、危险区或队友阻挡','wrong-handoff':'接收人不可达、出局或不是另一人','not-at-green':'运输轴尚未返回绿垫','not-transporting':'先接触轴端获得运输控制','need-release':'载芯已在轴侧布袋，三名布带持握者须先释放才能离沙发','reflection-blocked':'光源到反光片或反光片到衬布被实体遮挡'};
  class FirstLive{
   constructor(probes={}){this.probes=probes;this.game=new Game();this.reset('local')}
@@ -28,11 +29,11 @@
    this.mode=mode;this.game.reset();this.game.startPrep();if(mode!=='full')this.game.tick(11);
    this.actors=Object.fromEntries(ids.map(id=>[id,{p:(mode==='third'?Third.ZONE[id]:D.at(id,mode==='desk'?630:mode==='local'?71:-11).p).slice(),yaw:-Math.PI/2,path:[],moving:false,walkDistance:0}]));
    if(mode==='local')this.actors.lin.p=[-3.825,.438];
-   for(let id of ids)this.actors[id].lastSafe=this.actors[id].p.slice();
+   for(let id of ids){let a=this.actors[id];a.lastSafe=a.p.slice();a.routeOutcome={status:'arrived',target:a.p.slice(),error:0,reason:null};}
    this.pod={door:.065,green:false,openAt:null,occupants:{},exitPaths:{}};this.rescueContact=null;this.lastHazard=null;
    this.hands={};this.charges=Object.fromEntries(ids.map(id=>[id,2]));this.skill=null;this.sightDone=false;this.knowledge=null;
    this.liftTried=false;this.flip=0;this.holdingFlap=false;this.cloth={};this.reflect=false;this.reflection=null;this.cat={p:(mode==='third'?Third.PAW:mode==='local'?CAT_WAIT:D.catAt(0).p).slice(),yaw:mode==='third'?-Math.PI/2:0,moving:false};this.catRoute=[];this.catLeaving=false;this.pawPressed=false;
-   this.spool={p:(mode==='third'?[.944,1.583]:mode==='desk'?[4.032,1.558]:mode==='local'?MOUTH:add(this.actors.aye.p,[.004,.029])).slice(),yaw:mode==='desk'?Math.PI/2:0,spin:0,motion:null,holder:null};
+   this.spool={p:(mode==='third'?[.944,1.583]:mode==='desk'?[4.032,1.558]:mode==='local'?MOUTH:add(this.actors.aye.p,[-.016,-.014])).slice(),yaw:mode==='desk'?Math.PI/2:0,spin:0,motion:null,holder:null,binding:null,cargo:null,dockYaw:null};
    this.second={state:'hidden',active:false,stage:'waiting',p:A.chip2.slice(),owner:null,world:null,turns:0,flip:0,attached:false,held:{},drive:null,chipY:F(A.chip2)};
    this.first={state:'hidden',p:INNER.slice(),owner:null};
    this.thirdMechanism=new Third.ThirdMechanism(this);this.thirdMechanism.reset(mode);this.third=this.thirdMechanism.s;this.probeIn=false;this.probeDone=false;
@@ -40,15 +41,22 @@
    this.events=[];this.log('reset',{mode});return this.snapshot();
   }
   log(type,data={}){this.events.push({t:+this.game.elapsed.toFixed(3),type,...data});if(this.events.length>250)this.events.shift()}
-  reject(reason,id,action){this.message=ERR[reason]||reason;this.log('rejected',{reason,id,action});return {ok:false,reason}}
-  ok(msg,type,data={}){this.message=msg;this.log(type,data);return{ok:true}}
+  reject(reason,id,action){this.message=ERR[reason]||reason;if(reason==='route-blocked'&&this.actors?.[id]?.path.length===0&&this.actors[id].routeOutcome?.status!=='blocked'){let a=this.actors[id],goal=a.routeIntent;if(goal){this.routeStart(id,[goal]);this.routeStatus(id,'blocked',this.message);}}this.log('rejected',{reason,id,action});return {ok:false,reason}}
+  ok(msg,type,data={}){this.message=msg;this.log(type,data);this.auditResource();return{ok:true}}
   can(id){return this.game.phase==='running'&&ids.includes(id)&&!this.game.out[id]&&!this.pod.occupants[id]}
   check(id,action){if(this.game.phase!=='running')return this.reject('not-running',id,action);if(!this.can(id))return this.reject('not-eligible',id,action);return null}
   handTarget(id){return this.hands[id]?.target||null}
   probe(id,target,hand='R'){return !!(this.probes.contact&&this.probes.contact(id,target,hand)<=.002)}
   los(id,target,tag=''){return !!this.probes.visible?.(id,target,tag)}
   near(id,target,r=.035){let a=this.actors[id];return a&&d([a.p[0],actorGround(a.p)+.012,a.p[1]],target)<=r}
-  available(id,p,permitDanger=false){
+  shaftClear(p,id,yaw=this.spool.yaw){
+   if(S.obstacleClearance(p)<.023||S.beltClearance(p)<.023||d(p,A.cups)<.070)return false;
+   if(this.third?.catReady&&this.third.paw<.55&&d(p,Third.PAW)<.063)return false;
+   const axis=[Math.sin(yaw),Math.cos(yaw)];for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p,v=[o[0]-p[0],o[1]-p[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);if(d(o,[p[0]+axis[0]*u,p[1]+axis[1]*u])<S.personRadius+.003)return false;}
+   return true;
+  }
+  shaftDistance(p,center=this.spool.p,yaw=this.spool.yaw){let axis=[Math.sin(yaw),Math.cos(yaw)],v=[p[0]-center[0],p[1]-center[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);return d(p,[center[0]+axis[0]*u,center[1]+axis[1]*u]);}
+  available(id,p,permitDanger=false,carrierPlan=true,from=null){
    if(S.obstacleClearance(p)<S.personRadius-1e-6)return false;
    if(!permitDanger&&S.inDanger(p))return false;
    // The cup and planted third paw have actual occupied envelopes.
@@ -58,10 +66,16 @@
    if(this.third?.active&&this.third.catReady&&this.third.paw<.55&&d(p,Third.PAW)<.040+S.personRadius)return false;
    // New screen is physical: preserve a real pass around the far edge.
    if(Math.hypot(Math.max(Math.abs(p[0]-4.405)-.0025,0),Math.max(Math.abs(p[1]-1.30)-.036,0))<S.personRadius)return false;
+   if(this.spool.holder===id&&carrierPlan){let a=this.actors[id].p,q=add(this.spool.p,[p[0]-a[0],p[1]-a[1]]);if(!this.shaftClear(q,id))return false;
+    // A planned turn sweeps the whole 24mm shaft radius, even when current
+    // yaw happens to miss a teammate. Only allow escape from an initial
+    // close but nonintersecting contact if the separation increases.
+    for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p,old=d(this.spool.p,o),next=d(q,o);if(next<.036&&next<old+1e-7)return false;}}
+   else if(!this.spool.binding&&this.spool.holder!==id&&d(this.spool.p,MOUTH)>.004&&d(this.spool.p,[4.032,1.558])>.025&&d(this.spool.p,[.944,1.583])>.025){let now=this.shaftDistance(from||this.actors[id].p),next=this.shaftDistance(p);if(next<S.personRadius+.003&&next<now+1e-7)return false;}
    return ids.every(k=>k===id||this.game.out[k]||d(p,this.actors[k].p)>=.0259);
   }
   clearSegment(id,a,b,allowDanger=false){
-   let n=Math.max(1,Math.ceil(d(a,b)/.003));for(let i=1;i<=n;i++)if(!this.available(id,mix(a,b,i/n),allowDanger))return false;return true;
+   let n=Math.max(1,Math.ceil(d(a,b)/.003)),from=a;for(let i=1;i<=n;i++){let next=mix(a,b,i/n);if(!this.available(id,next,allowDanger,true,from))return false;from=next;}return true;
   }
   localPath(id,start,end){
    if(this.clearSegment(id,start,end))return [end.slice()];
@@ -73,29 +87,84 @@
    if(last<0)return null;let path=[end.slice()];while(last>=0){path.push(at(last));last=prev.get(last)}path.push(start.slice());path.reverse();
    const compact=[];let i=0;while(i<path.length-1){let j=path.length-1;while(j>i+1&&!this.clearSegment(id,path[i],path[j]))j--;compact.push(path[j]);i=j}return compact;
   }
+  // One physical shaft; fixture bindings and the single cargo are authoritative.
+  chip(i){return i===1?this.first:i===2?this.second:this.third}
+  heldChip(id){return [1,2,3].find(i=>this.chip(i)?.owner===id)||null}
+  handBusy(id,except=null){return !!(this.spool.holder===id||this.rescueContact?.id===id||this.third?.shoe.holder===id||this.heldChip(id)&&this.heldChip(id)!==except||this.hands[id])}
+  canBind(which){return !this.spool.holder&&!this.spool.motion&&!this.spool.paused&&!this.spool.cargo&&(!this.spool.binding||this.spool.binding===which)}
+  bind(which){if(!this.canBind(which))return false;this.spool.binding=which;return true;}
+  loadCargo(i){let c=this.chip(i);if(this.spool.cargo||this.spool.binding!==[null,'sofa','desk','cat'][i]||[1,2,3].some(j=>j!==i&&this.chip(j).state==='onAxle'))return false;c.state='onAxle';this.spool.cargo=i;this.log('cargo-loaded',{chip:i,binding:this.spool.binding});return true;}
+  leaveCargo(i){if(this.spool.cargo!==i||this.spool.binding)return false;this.spool.cargo=null;this.log('cargo-unloaded',{chip:i});return true;}
+  maybeUnbind(){const a=this.spool,b=a.binding;if(!b||a.motion||a.paused)return;
+   if(b==='sofa'&&d(a.p,MOUTH)<.002&&!Object.keys(this.cloth).length&&(this.first.state==='onAxle'||this.probeDone&&this.first.state==='hidden'))a.binding=null;
+   if(b==='desk'&&this.second.state==='onAxle'&&!this.second.attached&&!this.second.drive&&!Object.keys(this.second.held).length)a.binding=null;
+   if(b==='cat'&&this.third.state==='onAxle'&&!this.third.drive&&!Object.keys(this.third.held).length)a.binding=null;
+  }
+  auditResource(){if(!this.spool||!this.first||!this.second||!this.third)return;let q=this.resourceAudit();if(!q.ok){let key=q.errors.join(',');if(this.lastResourceError!==key)this.log('resource-invariant-failed',q);this.lastResourceError=key;}else this.lastResourceError=null;}
+  resourceAudit(){let errors=[],bits=this.game.getState().chips,loaded=[];for(let i=1;i<=3;i++){let x=this.chip(i);if(x.state==='onAxle')loaded.push(i);if((x.state==='slotted')!==!!bits[i-1])errors.push('score:'+i);if(x.owner&&x.state!=='held')errors.push('owner:'+i);if(x.owner&&this.game.out[x.owner])errors.push('out-owner:'+i);}
+   if(loaded.length>1||((loaded[0]||null)!==this.spool.cargo))errors.push('cargo');if(this.spool.holder&&this.spool.binding)errors.push('holder-bound');if(this.spool.binding&&this.spool.cargo&&this.spool.binding!==[null,'sofa','desk','cat'][this.spool.cargo])errors.push('foreign-cargo-binding');if(this.spool.holder&&!this.hands[this.spool.holder])errors.push('holder-no-contact');
+   for(let id of ids)if([1,2,3].filter(i=>this.chip(i).owner===id).length>1)errors.push('duplicate-hand:'+id);
+   return{ok:errors.length===0,errors,cargo:this.spool.cargo,binding:this.spool.binding,loaded};}
+  pickupPath(id,i){let state=this.chip(i),a=this.actors[id].p,loaded=state.state==='onAxle';if(!loaded&&state.state!=='dropped')return null;
+   let center=loaded?this.chipPosition():state.p.slice(),target=loaded?this.spool.p:null,candidates=[];this.actors[id].routeIntent=center.slice();
+   // The disc sits 9mm outside the shaft centreline. Approach its exposed
+   // edge at a 14–18mm native reach, never end inside the shaft capsule.
+   let radial=target?[center[0]-target[0],center[1]-target[1]]:null,rl=radial?Math.hypot(...radial):1;
+   for(let r of [.014,.016,.018,.020])for(let k=0;k<32;k++){let th=k*Math.PI/16,dx=r*Math.cos(th),dz=r*Math.sin(th),p=[center[0]+dx,center[1]+dz];if(this.shaftDistance(p)<S.personRadius+.003+.0003||!this.available(id,p))continue;
+    let outward=radial?(dx*radial[0]+dz*radial[1])/(r*rl||1):1;if(loaded&&outward<.28)continue;candidates.push({p,score:d(a,p)+.005*(1-outward)+Math.abs(r-.016)});}
+   candidates.sort((x,y)=>x.score-y.score);for(let q of candidates){let path=this.localPath(id,a,q.p);if(path?.length)return path;}return null;
+  }
+  routeStart(id,path,shaftTarget=null){let a=this.actors[id],goal=path.at(-1);a.routeOutcome={status:'pending',target:goal.slice(),error:d(a.p,goal),reason:null,shaftTarget:shaftTarget?.slice()||null,shaftError:shaftTarget?d(this.spool.p,shaftTarget):null};}
+  routeStatus(id,status,reason=null){let a=this.actors[id],r=a.routeOutcome;if(!r)return;r.status=status;r.reason=reason;r.error=d(a.p,r.target);if(r.shaftTarget)r.shaftError=d(this.spool.p,r.shaftTarget);}
+  routeFinish(id){let a=this.actors[id],r=a.routeOutcome;if(!r||r.status==='blocked')return;if(r.shaftTarget&&d(this.spool.p,r.shaftTarget)>.002){this.routeStatus(id,'blocked','轴未抵达真实停车或夹具目标');return;}if(d(a.p,r.target)>.0001){this.routeStatus(id,'blocked','route ended before actual target');return;}if(this.spool.holder===id&&this.spool.dockYaw!==null&&this.spool.dockYaw!==undefined){this.routeStatus(id,'waiting','轴仍在实际转向对准夹具');return;}this.routeStatus(id,'arrived');}
+  walkBlockReason(id,p){let k=ids.find(k=>k!==id&&!this.game.out[k]&&d(this.actors[k].p,p)<.0259);if(k)return '队友'+D.names[k]+'占据通路';if(S.inDanger(p))return '棕线危险区';if(S.obstacleClearance(p)<S.personRadius)return '家具或墙体';if(d(p,A.cups)<.047+S.personRadius)return '真实杯壁';if(this.third?.catReady&&d(p,Third.PAW)<.052)return '真实猫爪包络';return '轴、夹具或其他实体包络';}
+  routePath(id,goal){
+   const a=this.actors[id].p,off=D.offsets[id],nodes=[],edges=[],key=new Map();
+   const node=p=>{p=add(p,off);let k=p.map(v=>v.toFixed(5)).join(',');if(!key.has(k)){key.set(k,nodes.length);nodes.push(p);edges.push([]);}return key.get(k);};
+   for(let route of [D.routeToSofa,D.routeToDesk,D.routeToCat,D.catDesk]){let n=route.map(node);for(let i=1;i<n.length;i++){let x=n[i-1],y=n[i],w=d(nodes[x],nodes[y]);edges[x].push([y,w]);edges[y].push([x,w]);}}
+   if(d(a,goal)<1.2){let path=this.localPath(id,a,goal);if(path?.length)return path;}
+   const starts=nodes.map((p,i)=>({i,d:d(a,p)})).filter(x=>x.d<1.35).sort((a,b)=>a.d-b.d),ends=nodes.map((p,i)=>({i,d:d(goal,p)})).filter(x=>x.d<1.35).sort((a,b)=>a.d-b.d),choices=[];
+   for(let st of starts){let dist=nodes.map(()=>Infinity),prev=nodes.map(()=>-1),used=new Set();dist[st.i]=st.d;
+    for(let k=0;k<nodes.length;k++){let u=-1;for(let n=0;n<nodes.length;n++)if(!used.has(n)&&(u<0||dist[n]<dist[u]))u=n;if(u<0||!isFinite(dist[u]))break;used.add(u);for(let [v,w] of edges[u])if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u;}}
+    for(let en of ends){if(!isFinite(dist[en.i]))continue;let path=[],j=en.i;while(j>=0){path.unshift(nodes[j]);j=prev[j];}choices.push({path:[...path,goal],cost:dist[en.i]+en.d});}
+   }
+   choices.sort((u,v)=>u.cost-v.cost);
+   const stitch=(pts)=>{let from=a.slice(),out=[];for(let i=0;i<pts.length;i++){let g=pts[i],opts=[g],final=i===pts.length-1;if(!final)for(let r of [.035,.055,.075])for(let j=0;j<8;j++){let ph=j*Math.PI/4;opts.push([g[0]+r*Math.cos(ph),g[1]+r*Math.sin(ph)]);}let chosen=null,leg=null;
+      for(let p of opts){if(!this.available(id,p))continue;let l=this.localPath(id,from,p);if(!l&&d(from,p)>.65){let last=from,trial=[],n=Math.ceil(d(from,p)/.6),good=true;for(let k=1;k<=n;k++){let sub=mix(from,p,k/n),r=this.localPath(id,last,sub);if(!r?.length){good=false;break}trial.push(...r);last=sub;}if(good)l=trial;}if(l?.length){chosen=p;leg=l;break;}}
+      if(!leg)return null;out.push(...leg);from=chosen;}return out;};
+   for(let choice of choices.slice(0,18)){let p=stitch(choice.path);if(p?.length)return p;}return null;
+  }
+  dock(id,which){const a=this.actors[id],sp=this.spool;if(sp.holder!==id||sp.gripU<1||sp.binding)return this.reject('not-transporting',id,which);if(sp.cargo!==null)return this.reject('先将已装芯片归槽再停入另一夹具',id,which);
+   const target=which==='dockSofa'?MOUTH:which==='dockDesk'?[4.032,1.558]:[.944,1.583],offset=[sp.p[0]-a.p[0],sp.p[1]-a.p[1]],goal=[target[0]-offset[0],target[1]-offset[1]],path=this.routePath(id,goal);if(!path?.length){this.routeStart(id,[goal],target);this.routeStatus(id,'blocked','停靠点或通路被实际占据');return this.reject('停靠点被家具、危险区或队友占据，请让开真实轴与人物通路',id,which);}
+   a.path=path;a.allowDanger=false;this.routeStart(id,path,target);sp.dockYaw=which==='dockSofa'?0:which==='dockDesk'?Math.PI/2:0;sp.dockTarget=target.slice();sp.dockWait=0;return this.ok('按真实持轴偏移前往夹具；停稳后旋转到位再松手','dock-route',{id,which,target,goal,path});
+  }
   release(id){
    if(this.game.rescue.holder===id){this.game.releaseRescue();this.rescueContact=null;this.log('rescue-reset',{id,reason:'release'});}
    if(this.transfer&&(this.transfer.to===id||this.transfer.from===id)){delete this.hands[this.transfer.from];delete this.hands[this.transfer.to];this.log('handoff-cancel',{id});this.transfer=null;}
    if(this.depositing?.id===id){this.depositing=null;this.log('deposit-cancel',{id});}
    this.thirdMechanism?.release(id);delete this.second.held[id];if(this.second.drive?.id===id){this.second.drive=null;this.log('desk-pause',{id,stage:this.second.stage});}
    delete this.cloth[id];if(this.holdingFlap&&id==='cheng')this.holdingFlap=false;
-   delete this.hands[id];if(this.spool.holder===id)this.spool.holder=null;
+   delete this.hands[id];if(this.spool.holder===id){let a=this.actors[id];if(a.path.length||this.spool.dockYaw!==null&&this.spool.dockYaw!==undefined){a.path=[];this.routeStatus(id,'blocked','已松轴，运输停止');}this.spool.holder=null;this.spool.dockYaw=null;}this.maybeUnbind();
   }
   walk(id,path,allowDanger=false){
    let err=this.check(id,'walk');if(err)return err;
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    if(this.pending||this.transfer&&(this.transfer.from===id||this.transfer.to===id)||this.depositing?.id===id)return this.reject('busy',id,'walk');
    if(!Array.isArray(path)||!path.length||path.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v))))return this.reject('route-blocked',id,'walk');
-   this.release(id);this.actors[id].path=path.map(p=>p.slice());this.actors[id].allowDanger=allowDanger;return this.ok(D.names[id]+'开始独立步行','walk',{id,path});
+   this.release(id);this.actors[id].path=path.map(p=>p.slice());this.actors[id].allowDanger=allowDanger;this.routeStart(id,path);return this.ok(D.names[id]+'开始独立步行','walk',{id,path});
   }
   moveTo(id,where){
    const a=this.actors[id];if(!a)return this.reject('not-eligible',id,'walk');
+   const navGoals={sofa:id==='lin'?[-3.825,.438]:D.at(id,71).p,green:D.at(id,477).p,desk:D.at(id,630).p,lever:A.leverFoot,safeToe:A.safeToe,dangerToe:S.P.dangerToe,axle:this.spool.p,slot:[A.slot[0][0],A.slot[0][1]+.013],secondSlot:[A.slot[1][0],A.slot[1][1]+.013],chip:this.chipPosition(),secondChip:this.secondPos(),reflector:[-3.547,.35],catSafe:id==='lin'?[-3.825,.438]:[-3.65,.50]};a.routeIntent=navGoals[where]?.slice()||null;
+   if(['dockSofa','dockDesk','dockThird'].includes(where))return this.dock(id,where);
+   if(this.spool.holder===id&&['sofa','desk','thirdZone'].includes(where))return this.dock(id,where==='sofa'?'dockSofa':where==='desk'?'dockDesk':'dockThird');
    if(Third.moves.some(x=>x[0]===where))return this.thirdMechanism.moveTo(id,where);
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    let path=[];
    if(where==='sofa'){
     const foot=id==='lin'?[-3.825,.438]:D.at(id,71).p;
     if(d(a.p,foot)<.3){path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk')}
+    else if(a.p[0]>-2.7){path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}
     else {
      const start=[-3.45,2.82+D.offsets[id][1]],arrival=[-3.62,.35+D.offsets[id][1]];
      const pre=this.localPath(id,a.p,start),post=this.localPath(id,arrival,foot);
@@ -104,14 +173,20 @@
     }
    }else if(where==='green'){
     const foot=D.at(id,477).p;
-    if(d(a.p,foot)<.4){path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk')}
-    else if(this.third?.active&&a.p[0]>-1&&a.p[0]<2){path=this.thirdMechanism.closestPath(id,foot,true);if(!path?.length)return this.reject('route-blocked',id,'walk')}
-    else if(a.p[0]>-2.8){let route=D.routeToDesk.slice().reverse().map(p=>add(p,D.offsets[id]));for(let c of route.map((p,i)=>({p,i})).sort((x,y)=>d(a.p,x.p)-d(a.p,y.p))){if(d(a.p,c.p)>1.3)continue;let pre=this.localPath(id,a.p,c.p);if(pre){path=[...pre,...route.slice(c.i+1)];break}}if(!path?.length)return this.reject('route-blocked',id,'walk')}
+    if(this.spool.holder===id){
+     // Dedicated free-shaft parking positions outside the six gather marks;
+     // target the actual shaft centre, then derive the carrier's foot.
+     let offset=[this.spool.p[0]-a.p[0],this.spool.p[1]-a.p[1]];for(let park of [[-3.754,2.810],[-3.798,2.810],[-3.754,2.785],[-3.796,2.853]]){let g=[park[0]-offset[0],park[1]-offset[1]];if(!this.available(id,g))continue;path=this.routePath(id,g);if(path?.length)break;}
+     if(!path?.length)return this.reject('绿垫轴停车位被占用，请先让开',''+id,'walk');
+    }
+    else if(d(a.p,foot)<.4){path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk')}
+    else if(this.third?.active&&a.p[0]>-1&&a.p[0]<2){path=this.thirdMechanism.closestPath(id,foot,true)||this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}
+    else if(a.p[0]>-2.8){let route=D.routeToDesk.slice().reverse().map(p=>add(p,D.offsets[id]));for(let c of route.map((p,i)=>({p,i})).sort((x,y)=>d(a.p,x.p)-d(a.p,y.p))){if(d(a.p,c.p)>1.3)continue;let pre=this.localPath(id,a.p,c.p);if(pre){path=[...pre,...route.slice(c.i+1)];break}}if(!path?.length)path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}
     else {const start=[-3.62,.35+D.offsets[id][1]];const pre=this.localPath(id,a.p,start);if(!pre)return this.reject('route-blocked',id,'walk');path=[...pre,...D.routeToSofa.slice(0,-1).reverse().map(p=>add(p,D.offsets[id]))]}
    }else if(where==='desk'){
     const foot=D.at(id,630).p;if(d(a.p,foot)<.4){path=this.localPath(id,a.p,foot)}
     else {let route=D.routeToDesk.map(p=>add(p,D.offsets[id]));let candidates=route.map((p,i)=>({p,i})).sort((x,y)=>d(a.p,x.p)-d(a.p,y.p));for(let c of candidates){if(d(a.p,c.p)>1.3)continue;let pre=this.localPath(id,a.p,c.p);if(pre){path=[...pre,...route.slice(c.i+1)];break}}}
-    if(!path?.length)return this.reject('route-blocked',id,'walk');
+    if(!path?.length)path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk');
    }else if(where==='lever'){
     path=this.localPath(id,a.p,A.leverFoot);if(!path)return this.reject('route-blocked',id,'walk');
    }else if(where==='safeToe'){
@@ -121,12 +196,13 @@
     return this.walk(id,[S.P.dangerToe],true);
    }else if(where==='axle'){
     let p=this.spool.p,axis=[Math.sin(this.spool.yaw),Math.cos(this.spool.yaw)],candidates=[];
-    for(let r of [.020,.025,.030,.035,.039])for(let i=0;i<24;i++){let a=[p[0]+r*Math.cos(i*Math.PI/12),p[1]+r*Math.sin(i*Math.PI/12)],u=clamp((a[0]-p[0])*axis[0]+(a[1]-p[1])*axis[1],-.0205,.0205),grip=[p[0]+axis[0]*u,p[1]+axis[1]*u],g=d(a,grip);if(g>=.014&&g<=.0185&&this.available(id,a))candidates.push(a)}
+    for(let r of [.020,.025,.030,.035,.039])for(let i=0;i<24;i++){let a=[p[0]+r*Math.cos(i*Math.PI/12),p[1]+r*Math.sin(i*Math.PI/12)],u=clamp((a[0]-p[0])*axis[0]+(a[1]-p[1])*axis[1],-.0205,.0205),grip=[p[0]+axis[0]*u,p[1]+axis[1]*u],g=d(a,grip);if(g>=.0153&&g<=.0185&&this.shaftDistance(a)>=S.personRadius+.003+.0003&&this.available(id,a))candidates.push(a)}
     candidates.sort((a,b)=>d(a,this.actors[id].p)-d(b,this.actors[id].p));for(let p of candidates){path=this.localPath(id,a.p,p);if(path)break}if(!path?.length)return this.reject('route-blocked',id,'walk');
    }else if(where==='catSafe'){
     const foot=id==='lin'?[-3.825,.438]:[-3.65,.50];path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk');
    }else if(where==='reflector'){const foot=[-3.547,.35];path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk');
-   }else if(['deskTail','deskDrive','deskBuckle','secondChip','secondSlot'].includes(where)){
+   }else if(where==='secondChip'){path=this.pickupPath(id,2);if(!path?.length)return this.reject('route-blocked',id,'walk');
+   }else if(['deskTail','deskDrive','deskBuckle','secondSlot'].includes(where)){
     // The same actual Ji grasp point that was verified on initial tension
     // must be used when he returns after the rescue, not a nearer 23mm stance.
     if(where==='deskTail'&&id==='ji'){
@@ -140,13 +216,12 @@
     if(!path?.length)return this.reject('route-blocked',id,'walk');
    }else if(where==='chip'){
     if(!['onAxle','dropped'].includes(this.first.state))return this.reject('chip-not-loaded',id,'walk');
-    let c=this.first.state==='dropped'?this.first.p:this.chipPosition(),candidates=Array.from({length:16},(_,i)=>[c[0]+.018*Math.cos(i*Math.PI/8),c[1]+.018*Math.sin(i*Math.PI/8)]).filter(p=>this.available(id,p)).sort((a,b)=>d(a,this.actors[id].p)-d(b,this.actors[id].p));
-    for(let p of candidates){path=this.localPath(id,a.p,p);if(path)break}if(!path?.length)return this.reject('route-blocked',id,'walk');
+    path=this.pickupPath(id,1);if(!path?.length)return this.reject('route-blocked',id,'walk');
    }else if(where==='slot'){
     const foot=[A.slot[0][0],A.slot[0][1]+.013];path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk');
    }else return this.reject('route-blocked',id,'walk');
    // Moving with the axis is a special physical state; keep the grip, not a detached hand.
-   if(this.spool.holder===id&&['green','sofa','desk','safeToe'].includes(where)){if((this.spool.gripU||0)<1)return this.reject('busy',id,'grip-raising');if(!this.can(id))return this.reject('not-eligible',id,'walk');this.actors[id].path=path;this.actors[id].allowDanger=false;return this.ok('握持布环，沿真实通道'+({green:'返回绿垫',sofa:'前往沙发口',desk:'前往书桌',safeToe:'将运输轴移回棕线安全侧'}[where]),'transport-route',{id,path})}
+   if(this.spool.holder===id&&['green','sofa','desk','safeToe'].includes(where)){if((this.spool.gripU||0)<1)return this.reject('busy',id,'grip-raising');if(!this.can(id))return this.reject('not-eligible',id,'walk');this.actors[id].path=path;this.actors[id].allowDanger=false;this.routeStart(id,path,add(this.spool.p,[path.at(-1)[0]-a.p[0],path.at(-1)[1]-a.p[1]]));return this.ok('握持布环，沿真实通道'+({green:'返回绿垫',sofa:'前往沙发口',desk:'前往书桌',safeToe:'将运输轴移回棕线安全侧'}[where]),'transport-route',{id,path})}
    return this.walk(id,path);
   }
   // A selected actor can click on the physical floor. Deliberate crossings
@@ -154,7 +229,7 @@
   clickWalk(id,p){
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    if(this.spool.holder===id){let err=this.check(id,'walk');if(err)return err;if((this.spool.gripU||0)<1)return this.reject('busy',id,'grip-raising');
-    if(!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)))return this.reject('route-blocked',id,'walk');this.actors[id].path=[p.slice()];this.actors[id].allowDanger=true;return this.ok('继续握布环，按实际点击点移动','transport-click',{id,p});}
+    if(!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)))return this.reject('route-blocked',id,'walk');this.spool.dockYaw=null;this.spool.dockTarget=null;this.actors[id].path=[p.slice()];this.actors[id].allowDanger=true;this.routeStart(id,[p],add(this.spool.p,[p[0]-this.actors[id].p[0],p[1]-this.actors[id].p[1]]));return this.ok('继续握布环，按实际点击点移动','transport-click',{id,p});}
    return this.walk(id,[p],true)
   }
   flapTarget(){let a=this.flip;return[-3.87+.022*Math.cos(a),.015+.022*Math.sin(a),.35]}
@@ -196,7 +271,7 @@
    const s=this.second;
    if(SECOND_ROLES[action]&&SECOND_ROLES[action]!==id)return this.reject('wrong-role',id,action);
    if(action==='deskHold'){
-    if(!(this.mode==='desk'||this.first.state==='slotted')||(!s.active&&(d(this.spool.p,A.desk)>.14||this.spool.holder)))return this.reject('先将真实运输轴送至书桌并松手',id,action);
+    if(s.state!=='hidden'||(!s.active&&(d(this.spool.p,A.desk)>.14||!this.canBind('desk')))||s.active&&this.spool.binding!=='desk')return this.reject('先将真实运输轴送至书桌并松手',id,action);
     if(s.active&&!['waiting','slipping','risk'].includes(s.stage))return this.reject('斜缝段已处理',id,action);
    }else if(action==='deskTighten'){
     if(!s.active||!['waiting','slipping'].includes(s.stage)||!this.deskHeld('zhou','deskHold'))return this.reject('周之之需保持导带接触',id,action);
@@ -204,19 +279,19 @@
     if(!s.active||!['risk','pushing'].includes(s.stage)||s.drive||this.spool.holder)return this.reject('等待轴滑至斜缝危险端，先松开带端',id,action);
     if(Object.keys(s.held).length)return this.reject('先松开其余带端，阿野才能推回轴',id,action);
    }else if(action==='deskUnwind'){
-    if(!s.active||!['safe','unwinding'].includes(s.stage)||!this.pod.occupants.aye||this.game.out.aye!==true||s.drive)return this.reject('阿野实际越线后才可解反绕扣',id,action);
+    if(!s.active||!['safe','unwinding'].includes(s.stage)||this.spool.binding!=='desk'||s.drive)return this.reject('轴回安全侧才可解反绕扣',id,action);
    }else if(action==='deskFlip'){
-    if(!s.active||!['marked','flipping'].includes(s.stage)||s.turns<2||!this.pod.green||this.game.getState().outCount||this.pod.occupants.aye||s.drive)return this.reject('先实际倒转两圈露标、救援并走出避险仓',id,action);
+    if(!s.active||!['marked','flipping'].includes(s.stage)||s.turns<2||this.spool.binding!=='desk'||this.game.getState().outCount||Object.keys(this.pod.occupants).length||s.drive)return this.reject('先实际倒转两圈露标；若有人出局，先救援并实际出仓',id,action);
    }else if(action==='deskGuide'){
     if(!s.active||!['flipped','hauling'].includes(s.stage))return this.reject('先将带扣翻向外侧',id,action);
    }else if(action==='deskHaul'){
     if(!s.active||!['flipped','hauling'].includes(s.stage)||!this.deskHeld('ji','deskGuide')||s.drive||this.spool.holder)return this.reject('先翻扣，纪衡在导带接触处展平',id,action);
    }else if(action==='takeSecond'){
-    if(this.spool.holder||!(s.state==='onAxle'&&d(this.spool.p,A.green)<.22||s.state==='dropped'))return this.reject('not-at-green',id,action);
+    if(this.spool.holder||!(s.state==='onAxle'&&this.spool.cargo===2&&d(this.spool.p,A.green)<.22||s.state==='dropped'))return this.reject('not-at-green',id,action);
    }else if(action==='depositSecond'){
     if(s.state!=='held'||s.owner!==id)return this.reject('not-held',id,action);
    }else if(action==='passSecond'){
-    let to=opts.to;if(s.state!=='held'||s.owner!==id||to===id||!this.can(to))return this.reject('wrong-handoff',id,action);
+    let to=opts.to;if(s.state!=='held'||s.owner!==id||to===id||!this.can(to)||this.handBusy(to))return this.reject('wrong-handoff',id,action);
     let a=this.actors[id].p,b=this.actors[to].p;if(d(a,b)>.044||this.actors[to].path.length)return this.reject('wrong-handoff',id,action);
     let p=mix(a,b,.5),target=[p[0],Math.max(F(a),F(b))+.017,p[1]];
     this.hands[id]={kind:'reach',target,action};this.hands[to]={kind:'reach',target,action};this.pending={id,action,target,to};return{ok:true,pending:true};
@@ -228,11 +303,11 @@
   deskHeld(id,action){let h=this.hands[id];return this.second.held[id]===action&&h?.action===action&&this.can(id)&&this.probe(id,h.target)}
   deskAfter(id,action,target,to){
    const s=this.second;
-   if(action==='deskHold'){if(!s.active){s.active=true;s.attached=true;s.stage='waiting';s.slipStart=this.spool.p.slice();s.seamAligned=d(this.spool.p,[4.032,1.558])<.001}s.held[id]=action;return this.ok('导带与手接触，等纪衡收紧','desk-hold',{id});}
+   if(action==='deskHold'){if(!s.active){if(!this.bind('desk'))return this.reject('wrong-axle',id,action);s.active=true;s.attached=true;s.stage='waiting';s.slipStart=this.spool.p.slice();s.seamAligned=d(this.spool.p,[4.032,1.558])<.001}s.held[id]=action;return this.ok('导带与手接触，等纪衡收紧','desk-hold',{id});}
    if(action==='deskTighten'){s.held[id]=action;s.stage='slipping';return this.ok('两带端张紧，轴沿斜缝实际滑向棕线','desk-slip',{id})}
    if(action==='deskGuide'){s.held[id]=action;return this.ok('导带已被手展平，准备卷带','desk-guide',{id})}
    if(['deskPush','deskUnwind','deskFlip','deskHaul'].includes(action)){s.drive={id,action};s.stage=({deskPush:'pushing',deskUnwind:'unwinding',deskFlip:'flipping',deskHaul:'hauling'})[action];if(action==='deskHaul'){s.state='hauling';if(!s.haulPath){s.haulPath=this.deskBeltPath().reverse();s.haulPath.push(this.chipPosition());s.haulIndex=1;}}return this.ok('已接触真实机构，松手或接触失效即暂停','desk-drive',{id,action});}
-   if(action==='takeSecond'){this.spool.holder=null;s.state='held';s.owner=id;s.world=target.slice();delete this.hands[id];return this.ok('已拾取第二芯，尚未计分','chip-pick',{id,chip:2})}
+   if(action==='takeSecond'){if(s.state==='onAxle'&&!this.leaveCargo(2))return this.reject('wrong-axle',id,action);s.state='held';s.owner=id;s.world=target.slice();delete this.hands[id];return this.ok('已拾取第二芯，尚未计分','chip-pick',{id,chip:2})}
    if(action==='passSecond'){this.transfer={from:id,to,target:target.slice(),remaining:.35,chip:2};return this.ok('双方真实手掌接触后交接第二芯','handoff-contact',{id,to,chip:2})}
    if(action==='depositSecond'){let slot=this.secondTarget(id,action);if(s.owner!==id||!s.world||d(s.world,slot)>.002||!this.probe(id,slot))return this.reject('slot-contact',id,action);this.depositing={id,target:slot,remaining:.30,chip:2};return this.ok('第二芯对应实体槽，保持接触才计分','socket-contact',{id,chip:2})}
   }
@@ -249,7 +324,7 @@
     let p=this.spool.p,l=d(p,DESK_SAFE),n=mix(p,DESK_SAFE,Math.min(1,.022*t/(l||1))),delta=n.map((v,i)=>v-p[i]),a=this.actors[id],next=add(a.p,delta);
     if(!this.available(id,next)||S.beltClearance(n)<.023){s.drive=null;delete this.hands[id];this.message='推轴时合法包络受阻，重新走位';return}
     a.p=next;a.lastSafe=next.slice();this.spool.p=n;this.spool.spin-=d(p,n)/.003;h.target=this.secondTarget(id,action);
-    if(d(n,DESK_SAFE)<1e-6){s.stage='safe';s.drive=null;delete this.hands[id];this.ok('轴回安全侧；阿野需走向棕线安全点，实际越线才触发救援','desk-pushed',{p:n})}
+    if(d(n,DESK_SAFE)<1e-6){s.stage='safe';s.drive=null;delete this.hands[id];this.ok('轴回安全侧；可由纪衡倒转解扣，若实际越线才触发救援','desk-pushed',{p:n})}
    }else if(action==='deskUnwind'){
     let u=Math.min(2,s.turns+t*.65),delta=u-s.turns;s.turns=u;this.spool.spin+=delta*Math.PI*2;h.target=this.secondTarget(id,action);
     if(u===2){s.stage='marked';s.drive=null;delete this.hands[id];this.ok('确实倒转两整圈，救援标志从布绕下露出','desk-mark',{turns:2})}
@@ -258,7 +333,7 @@
     if(u===1){s.stage='flipped';s.drive=null;delete this.hands[id];this.ok('带扣绕真实铰轴翻至外侧','desk-flipped')}
    }else if(action==='deskHaul'){
     let p=s.p,goal=s.haulPath[s.haulIndex],l=d(p,goal),n=mix(p,goal,Math.min(1,.045*t/(l||1)));s.p=n;this.spool.spin+=d(p,n)/.003;
-    if(d(n,goal)<1e-6){s.haulIndex++;if(s.haulIndex>=s.haulPath.length){s.stage='loaded';s.state='onAxle';s.attached=false;s.drive=null;delete this.hands[id];this.ok('第二芯在实体平布袋上，尚未计分；松开导带再携轴返垫','desk-loaded')}}
+    if(d(n,goal)<1e-6){s.haulIndex++;if(s.haulIndex>=s.haulPath.length){if(!this.loadCargo(2))throw Error('duplicate cargo');s.stage='loaded';s.attached=false;s.drive=null;delete this.hands[id];this.ok('第二芯在实体平布袋上，尚未计分；松开导带再携轴返垫','desk-loaded')}}
    }
   }
   targetFor(id,action){
@@ -278,11 +353,11 @@
     if(!this.pod.occupants[id]||this.game.out[id]||this.pod.door<.06499||!this.pod.green||this.pod.exitPaths[id])return this.reject('挡板尚未完全开启，或该人物不在仓内',id,action);
     if(ids.some(k=>k!==id&&!this.pod.occupants[k]&&d(this.actors[k].p,EXIT)<.027))return this.reject('仓外通道被人物占用，请先让开',id,action);
     if(Object.keys(this.pod.exitPaths).length)return this.reject('请等待上一人完全出仓',id,action);
-    let a=this.actors[id];this.pod.exitPaths[id]=[[POD.x-.027,EXIT[1]],EXIT.slice(),[EXIT[0]-.025,EXIT[1]]];return this.ok(D.names[id]+'沿开口步行出仓','pod-exit-start',{id});
+    let a=this.actors[id];this.pod.exitPaths[id]=[[POD.x-.027,EXIT[1]],EXIT.slice(),[EXIT[0]-.025,EXIT[1]]];this.routeStart(id,this.pod.exitPaths[id]);return this.ok(D.names[id]+'沿开口步行出仓','pod-exit-start',{id});
    }
    const err=this.check(id,action);if(err)return err;if(this.pending||((this.transfer||this.depositing)&&action!=='release'))return this.reject('busy',id,action);
    if(action==='pressRescue'){
-    if(this.second.active&&this.second.turns<2)return this.reject('倒转两整圈露出救援标志后才可按杆',id,action);
+    if(this.spool.binding==='desk'&&this.second.attached&&this.second.turns<2)return this.reject('倒转两整圈露出救援标志后才可按杆',id,action);
     if(!this.game.getState().outCount||this.pod.door>.00501)return this.reject('需要有人出局且挡板关闭后才可按杆',id,action);
     if(this.game.rescue.active)return this.reject('已有队友握杆，先松手再换人',id,action);
    }
@@ -299,37 +374,43 @@
     this.charges[id]--;this.skill={id,target,until:this.game.elapsed+10};this.sightDone=true;this.knowledge={opening:[.050,.008],shaft:[.042,.006],person:.030};return this.ok('实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。','skill-start',{id,target,charges:this.charges[id]});
    }
    if(this.actors[id].moving||this.actors[id].path.length)return this.reject('moving',id,action);
+   const heldChip=this.heldChip(id),allowedChip=heldChip===1?['passChip','deposit']:heldChip===2?['passSecond','depositSecond']:heldChip===3?['passThird','depositThird']:[];
+   if(heldChip&&!allowedChip.includes(action))return this.reject('此手已有真实芯片，请先交接或归槽',id,action);
+   if(this.spool.holder===id&&action!=='gripAxle')return this.reject('正握运输轴，先松手',id,action);
+   if(this.third.shoe.holder===id&&!Third.actions.some(x=>x[0]===action))return this.reject('手中仍有第三芯的借用鞋，先完成归还',id,action);
    if(Third.actions.some(x=>x[0]===action))return this.thirdMechanism.request(id,action,opts);
    if(SECOND_ROLES[action]||['takeSecond','passSecond','depositSecond'].includes(action))return this.deskRequest(id,action,opts);
-   if(action==='gripAxle'&&(this.first.owner===id||this.second.owner===id||this.third.owner===id||this.third.shoe.holder===id))return this.reject('手上有芯片，先交接或放入对应槽',id,action);
-   if(action==='gripAxle'&&this.third.active&&this.third.seen&&d(this.spool.p,A.cat)<.16&&!['loaded','slotted'].includes(this.third.stage))return this.reject('先完成第三芯真实牵引',id,action);
-   if(action==='gripAxle'&&this.third.state==='onAxle'&&(this.third.shoe.detached||this.third.shoe.jiPad))return this.reject('第三芯装轴后先归还程希右鞋与纪衡垫脚鞋',id,action);
-   if(action==='gripAxle'&&this.third.state==='onAxle'&&Object.keys(this.third.held).length)return this.reject('先松开第三芯牵引带',id,action);
-   if(action==='gripAxle'&&this.second.active&&!['loaded','slotted'].includes(this.second.stage))return this.reject('先完成书桌斜缝与带扣机构',id,action);
-   if(action==='gripAxle'&&this.second.state==='onAxle'&&Object.keys(this.second.held).length)return this.reject('先松开书桌导带',id,action);
+   if(action==='gripAxle'){
+    this.maybeUnbind();
+    if(this.spool.binding||this.spool.holder||this.spool.motion||this.spool.paused||this.handBusy(id))return this.reject('运输轴仍受夹具、接触或其他人控制',id,action);
+    if(!this.shaftClear(this.spool.p,id))return this.reject('轴身周围有人或实体，请先让开运输包络',id,action);
+    if(this.spool.cargo===3&&(this.third.shoe.detached||this.third.shoe.jiPad))return this.reject('第三芯装轴后先归还程希右鞋与纪衡垫脚鞋',id,action);
+   }
    if(action==='lift'&&id!=='aye'||['flip','light'].includes(action)&&id!=='cheng'||action==='hold'&&!holders[id]||['probeIn','probeBack','loadIn','loadBack','gripAxle'].includes(action)&&id!=='aye')return this.reject('wrong-role',id,action);
    if(action==='flip'&&!this.liftTried)return this.reject('need-lift',id,action);
    if(action==='light'&&this.flip<.94)return this.reject('need-flap',id,action);
+   if(action==='light'&&(this.first.state!=='hidden'||this.spool.binding==='cat'||this.reflect))return this.reject('猫或沙发机关暂被其他实际任务占用',id,action);
    if(action==='hold'&&this.flip<.94)return this.reject('need-flap',id,action);
    if(['probeIn','probeBack','loadIn','loadBack'].includes(action)){
+    if(this.spool.holder||this.spool.binding&&this.spool.binding!=='sofa'||this.spool.cargo!==null&&!(action==='loadBack'&&this.spool.cargo===1))return this.reject('轴带有其他芯片或仍被其他夹具绑定',id,action);
+    if(action!=='loadBack'&&this.first.state!=='hidden')return this.reject('第一芯已取得，不能重复试轴',id,action);
+    if(action==='loadBack'&&this.spool.binding!=='sofa')return this.reject('wrong-axle',id,action);
     if(this.flip<.94)return this.reject('need-flap',id,action);
     if(!this.sightDone)return this.reject('need-sight',id,action);
     if(!this.tension())return this.reject('need-tension',id,action);
     if(!this.pawPressed)return this.reject('need-paw',id,action);
     if(this.spool.motion||this.spool.paused&&this.spool.paused.action!==action)return this.reject('wrong-axle',id,action);
-    if(!this.spool.paused&&(action==='probeIn'&&(this.probeIn||d(this.spool.p,MOUTH)>.002)||action==='loadIn'&&(!this.probeDone||d(this.spool.p,MOUTH)>.002)))return this.reject('bad-probe',id,action);
+    if(!this.spool.paused&&(action==='probeIn'&&(this.probeIn||d(this.spool.p,MOUTH)>.002||Math.abs(Math.sin(this.spool.yaw))>.08)||action==='loadIn'&&(!this.probeDone||d(this.spool.p,MOUTH)>.002||Math.abs(Math.sin(this.spool.yaw))>.08)))return this.reject('bad-probe',id,action);
     // Return actuates the anchored belt, not a hand magically reaching down the 12cm cavity.
     if(action==='probeBack'||action==='loadBack'){
      if(!this.spool.paused&&(d(this.spool.p,INNER)>.002||action==='probeBack'&&!this.probeIn||action==='loadBack'&&this.first.state!=='onAxle'))return this.reject('wrong-axle',id,action);
      // Keep the requesting palm on the accessible belt end; cannot reach the hidden axle directly.
     }
    }
-   if(action==='gripAxle'&&this.first.state==='onAxle'&&Object.keys(this.cloth).length)return this.reject('need-release',id,action);
-   if(action==='gripAxle'&&(this.spool.motion||!(this.first.state==='onAxle'&&d(this.spool.p,MOUTH)<.002||this.first.state==='hidden'&&d(this.spool.p,A.green)<.15||this.first.state==='slotted'||this.mode==='desk'||this.mode==='third')))return this.reject('chip-not-loaded',id,action);
-   if(action==='takeChip'&&!(this.first.state==='onAxle'&&d(this.spool.p,A.green)<.22||this.first.state==='dropped'))return this.reject('not-at-green',id,action);
+   if(action==='takeChip'&&(this.spool.holder||!(this.first.state==='onAxle'&&this.spool.cargo===1&&d(this.spool.p,A.green)<.22||this.first.state==='dropped')))return this.reject('not-at-green',id,action);
    if(action==='deposit'&&(this.first.state!=='held'||this.first.owner!==id))return this.reject('not-held',id,action);
    if(action==='passChip'){
-    let to=opts.to;if(this.first.state!=='held'||this.first.owner!==id||to===id||!this.can(to))return this.reject('wrong-handoff',id,action);
+    let to=opts.to;if(this.first.state!=='held'||this.first.owner!==id||to===id||!this.can(to)||this.handBusy(to))return this.reject('wrong-handoff',id,action);
     let a=this.actors[id].p,b=this.actors[to].p;if(d(a,b)>.044||this.actors[to].path.length)return this.reject('wrong-handoff',id,action);
     let p=mix(a,b,.5),target=[p[0],Math.max(F(a),F(b))+.017,p[1]];
     this.hands[id]={kind:'reach',target,action};this.hands[to]={kind:'reach',target,action};this.pending={id,action,target,to};return {ok:true,pending:true};
@@ -342,10 +423,10 @@
    this.pending={id,action,target};return {ok:true,pending:true};
   }
   enterHazard(id,point,foot=null){
-   const a=this.actors[id],last=a.lastSafe.slice();this.release(id);if(this.skill?.id===id){this.skill=null;this.log('skill-end',{id,reason:'out'});}a.path=[];a.allowDanger=false;this.game.crossLine(id);
+   const a=this.actors[id],last=a.lastSafe.slice();this.release(id);if(this.skill?.id===id){this.skill=null;this.log('skill-end',{id,reason:'out'});}a.path=[];a.allowDanger=false;this.routeStatus(id,'blocked','实际足底越棕线，暂时出局');this.game.crossLine(id);
    this.pod.green=false;this.pod.openAt=null;this.pod.occupants[id]=true;
    const cells=[[-.025,0],[.006,-.031],[.006,.031],[-.025,-.031],[-.025,.031],[.006,0]],occupied=Object.keys(this.pod.occupants).filter(k=>k!==id).map(k=>this.actors[k].p);
-   let cell=cells.map(p=>add(A.pod,p)).find(p=>occupied.every(q=>d(p,q)>.0259));a.p=cell||add(A.pod,cells[0]);a.moving=false;
+   let cell=cells.map(p=>add(A.pod,p)).find(p=>occupied.every(q=>d(p,q)>.0259));a.p=cell||add(A.pod,cells[0]);a.moving=false;this.routeStatus(id,'blocked','实际足底越棕线，暂时出局');
    this.lastHazard={id,attempt:point.slice(),lastSafe:last,spool:this.spool.p.slice(),foot};this.message='越棕线：'+D.names[id]+'暂时出局，不能继续操作';this.log('hazard',{id,p:point,foot});
    if(this.third.owner===id){this.third.owner=null;this.third.state='dropped';this.third.p=last.slice();this.third.world=null;}
    if(this.third.shoe.holder===id){this.third.shoe.holder=null;this.third.shoe.world=[last[0],F(last)+.0015,last[1]];}
@@ -361,9 +442,11 @@
    if(this.first.state==='held'&&this.first.owner){const hand=this.probes.hand?.(this.first.owner,'R');if(hand)this.first.world=hand.slice()}
    if(this.second.state==='held'&&this.second.owner){const hand=this.probes.hand?.(this.second.owner,'R');if(hand)this.second.world=hand.slice()}
    this.thirdMechanism.afterRender();
+   if(this.transfer?.ready){let h=this.transfer,c=this.chip(h.chip||1);if(this.can(h.from)&&this.can(h.to)&&c.owner===h.from&&this.probe(h.from,h.target)&&this.probe(h.to,h.target)){c.owner=h.to;c.world=h.target.slice();this.ok('双方手掌同位接触后完成交接，尚未计分。','chip-handoff',{id:h.from,to:h.to});}delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;}
+   if(this.depositing?.ready){let h=this.depositing,i=h.chip||1,c=this.chip(i);if(c.owner===h.id&&this.can(h.id)&&this.probe(h.id,h.target)&&c.world&&d(c.world,h.target)<=.002){let r=this.game.deliverChip(i,h.id);if(r.ok){c.state='slotted';if(i!==1)c.stage='slotted';c.owner=null;c.p=A.slot[i-1].slice();c.world=null;this.ok('第'+(i===1?'一':i===2?'二':'三')+'芯真正进入对应槽位，芯片计数 '+this.game.getState().chipsIn+'/3。','socket-entry',{id:h.id,chip:i});}}delete this.hands[h.id];this.depositing=null;}
    if(!this.pending)return null;
    const p=this.pending;this.pending=null;const {id,action,target,to,hand,toHand}=p;
-   if(!this.can(id)){delete this.hands[id];return this.reject('not-eligible',id,action)}
+   if(!this.can(id)||to&&!this.can(to)){delete this.hands[id];if(to)delete this.hands[to];return this.reject('not-eligible',id,action)}
    if(!this.probe(id,target,hand||'R')||to&&!this.probe(to,target,toHand||'R')){
     delete this.hands[id];if(to)delete this.hands[to];return this.reject('no-palm',id,action);
    }
@@ -379,12 +462,12 @@
    if(action==='lift'){this.liftTried=true;delete this.hands[id];return this.ok('手确实碰到沙发支撑；远重于三厘米人物，沙发不动。','lift-failed',{id})}
    if(action==='flip'){this.holdingFlap=true;return this.ok('手掌握住活动边，随实际铰轴开启。','flap-grip',{id})}
    if(action==='hold'){this.cloth[id]=true;return this.ok(D.names[id]+'的手已固定布带','cloth-grip',{id})}
-   if(action==='light'){const optical=this.probes.reflection?.();if(!optical){delete this.hands[id];return this.reject('reflection-blocked',id,action)}this.reflect=true;this.reflection=optical;delete this.hands[id];this.catRoute=this.mode==='local'?[PAW.slice()]:[...D.catRoute.slice(1),[-3.56,2.15],[-3.55,1.10],CAT_WAIT,PAW.slice()];return this.ok('反光片接收无遮挡顶光，入射与出射方向实际计算；猫循光斑接近。','reflect',{id,optical})}
+   if(action==='light'){const optical=this.probes.reflection?.();if(!optical){delete this.hands[id];return this.reject('reflection-blocked',id,action)}this.reflect=true;this.third.catReady=false;this.third.light=null;this.reflection=optical;delete this.hands[id];this.catRoute=this.mode==='local'?[PAW.slice()]:[...D.catRoute.slice(1),[-3.56,2.15],[-3.55,1.10],CAT_WAIT,PAW.slice()];return this.ok('反光片接收无遮挡顶光，入射与出射方向实际计算；猫循光斑接近。','reflect',{id,optical})}
    if(this.spool.paused?.action===action){this.spool.motion=this.spool.paused;this.spool.paused=null;return this.ok('恢复布端接触，轴从原停止位置继续','axis-resume',{id,action})}
    if(action==='probeBack'||action==='loadBack'){this.spool.motion={to:MOUTH.slice(),action};return this.ok('手碰布端，三端保持张力，轴沿卡口逆向滚回','axis-motion',{action,id})}
-   if(action==='probeIn'||action==='loadIn'){delete this.hands[id];this.spool.motion={to:INNER.slice(),action};return this.ok('轴由接触推入斜坡，保持布带支点。','axis-motion',{id,action})}
+   if(action==='probeIn'||action==='loadIn'){if(!this.bind('sofa')){delete this.hands[id];return this.reject('wrong-axle',id,action);}delete this.hands[id];this.spool.motion={to:INNER.slice(),action};return this.ok('轴由接触推入斜坡，保持布带支点。','axis-motion',{id,action})}
    if(action==='gripAxle'){this.spool.holder=id;this.spool.gripU=0;return this.ok('已接触轴端；先将折叠布环提到手中，再沿实际通路运输。','axle-grip',{id})}
-   if(action==='takeChip'){this.spool.holder=null;this.first.state='held';this.first.owner=id;this.first.world=target.slice();delete this.hands[id];return this.ok('已拾取第一芯，尚未计分。','chip-pick',{id})}
+   if(action==='takeChip'){if(this.first.state==='onAxle'&&!this.leaveCargo(1))return this.reject('wrong-axle',id,action);this.first.state='held';this.first.owner=id;this.first.world=target.slice();delete this.hands[id];return this.ok('已拾取第一芯，尚未计分。','chip-pick',{id})}
    if(action==='passChip'){this.transfer={from:id,to,target:target.slice(),remaining:.35};return this.ok('双方手掌同位，保持真实接触完成交接。','handoff-contact',{id,to})}
    if(action==='deposit'){
     // Verify actual supported location and holder identity at the correct recess.
@@ -412,9 +495,9 @@
    else if(this.pod.green&&this.game.elapsed>=this.pod.openAt)this.pod.door=Math.min(.065,this.pod.door+.06*t/1.5);
    for(let [id,path] of Object.entries(this.pod.exitPaths)){
     let a=this.actors[id],dst=path[0],len=d(a.p,dst),n=mix(a.p,dst,Math.min(1,.065*t/(len||1)));
-    if(this.pod.door<.06499||ids.some(k=>k!==id&&d(this.actors[k].p,n)<.0259)){a.moving=false;this.message='出仓通路有人占用，先让开';continue}
-    a.moving=true;a.yaw=Math.atan2(n[0]-a.p[0],n[1]-a.p[1]);a.walkDistance=(a.walkDistance||0)+d(a.p,n);a.p=n;
-    if(d(n,dst)<1e-8)path.shift();if(!path.length){a.lastSafe=n.slice();delete this.pod.occupants[id];delete this.pod.exitPaths[id];this.log('pod-exited',{id,p:n});this.message=D.names[id]+'已通过实体开口返回合法区域';}
+    if(this.pod.door<.06499||ids.some(k=>k!==id&&d(this.actors[k].p,n)<.0259)){a.moving=false;this.routeStatus(id,'waiting','出仓门或队友占用');this.message='出仓通路有人占用，先让开';continue}
+    a.moving=true;a.yaw=Math.atan2(n[0]-a.p[0],n[1]-a.p[1]);a.walkDistance=(a.walkDistance||0)+d(a.p,n);a.p=n;this.routeStatus(id,'pending');
+    if(d(n,dst)<1e-8)path.shift();if(!path.length){a.lastSafe=n.slice();delete this.pod.occupants[id];delete this.pod.exitPaths[id];this.routeFinish(id);this.log('pod-exited',{id,p:n});this.message=D.names[id]+'已通过实体开口返回合法区域';}
    }
    if(this.skill){let sk=this.skill,p=this.actors[sk.id].p,eye=[p[0],F(p)+.027,p[1]],end=this.game.elapsed>=sk.until;
     if(!end&&this.game.elapsed-(sk.lastCheck||0)>.2){sk.lastCheck=this.game.elapsed;end=sk.kind?!this.thirdMechanism.skillValid(sk):!this.can(sk.id)||d(eye,sk.target)>.5||!this.los(sk.id,sk.target,'notch');}
@@ -422,44 +505,46 @@
    }
    if(this.game.phase!=='running')return;
    for(let id of ids){let a=this.actors[id];if(this.pod.exitPaths[id])continue;a.moving=false;if(!this.can(id)||!a.path.length)continue;
-    let dest=a.path[0],len=d(a.p,dest);if(len<1e-9){a.path.shift();continue}
+    let dest=a.path[0],len=d(a.p,dest);if(len<1e-9){a.path.shift();if(!a.path.length)this.routeFinish(id);continue}
     let n=mix(a.p,dest,Math.min(1,.095*t/len));
-    if(!this.available(id,n,a.allowDanger)){
+    if(!this.available(id,n,a.allowDanger,false)){
      const movingBlock=ids.some(k=>k!==id&&!this.game.out[k]&&d(n,this.actors[k].p)<.0259&&(this.actors[k].moving||this.actors[k].path.length));
-     if(movingBlock&&(a.waitForActor||0)<2.5){a.waitForActor=(a.waitForActor||0)+t;continue;}
-     a.waitForActor=0;a.path=[];this.message=D.names[id]+'：通路被挡，停在最后合法点';this.log('walk-stop',{id,p:a.p});continue}
+     if(movingBlock&&(a.waitForActor||0)<2.5){a.waitForActor=(a.waitForActor||0)+t;this.routeStatus(id,'waiting',this.walkBlockReason(id,n));continue;}
+     a.waitForActor=0;a.path=[];this.routeStatus(id,'blocked',this.walkBlockReason(id,n));this.message=D.names[id]+'：通路被挡，停在最后合法点';this.log('walk-stop',{id,p:a.p});continue}
     const nextYaw=Math.atan2(n[0]-a.p[0],n[1]-a.p[1]);
     if(a.allowDanger&&!this.probes.footCrossing&&S.inDanger(n)){this.enterHazard(id,n);continue;}
     if(this.spool.holder===id){
-     let grip=this.transportGrip(id);if(!this.probe(id,grip)){a.path=[];this.message='轴端接触丢失：运输停止';this.log('transport-stop',{reason:'contact'});continue}
-     let delta=n.map((v,i)=>v-a.p[i]),next=add(this.spool.p,delta);if(S.obstacleClearance(next)<.023||S.beltClearance(next)<.023){a.path=[];this.message='运输轴包络被挡，停止';this.log('transport-stop',{reason:'envelope'});continue}
-     const desired=Math.atan2(-delta[1],delta[0]);let diff=Math.atan2(Math.sin(desired-this.spool.yaw),Math.cos(desired-this.spool.yaw));
-     this.spool.yaw+=clamp(diff,-1.6*t,1.6*t);this.spool.p=next;this.spool.spin-=(delta[0]*Math.cos(this.spool.yaw)-delta[1]*Math.sin(this.spool.yaw))/.003;
+     let grip=this.transportGrip(id);if(!this.probe(id,grip)){a.path=[];this.routeStatus(id,'blocked','轴端实际掌接触丢失');this.message='轴端接触丢失：运输停止';this.log('transport-stop',{reason:'contact'});continue}
+     let delta=n.map((v,i)=>v-a.p[i]),next=add(this.spool.p,delta),desired=Math.atan2(-delta[1],delta[0]),diff=Math.atan2(Math.sin(desired-this.spool.yaw),Math.cos(desired-this.spool.yaw)),yaw=this.spool.yaw+clamp(diff,-1.6*t,1.6*t);
+     if(!this.shaftClear(next,id,yaw)){a.path=[];this.routeStatus(id,'blocked','运输轴下一真实旋转包络被挡');this.message='运输轴实体包络被挡，停止';this.log('transport-stop',{reason:'envelope'});continue}
+     this.spool.yaw=yaw;this.spool.p=next;this.spool.spin-=(delta[0]*Math.cos(this.spool.yaw)-delta[1]*Math.sin(this.spool.yaw))/.003;
     }
-    a.waitForActor=0;a.yaw=nextYaw;a.walkDistance=(a.walkDistance||0)+d(a.p,n);a.p=n;if(!S.inDanger(n))a.lastSafe=n.slice();a.moving=true;if(d(n,dest)<1e-8)a.path.shift();
+    a.waitForActor=0;a.yaw=nextYaw;a.walkDistance=(a.walkDistance||0)+d(a.p,n);a.p=n;if(!S.inDanger(n))a.lastSafe=n.slice();a.moving=true;this.routeStatus(id,'pending');if(d(n,dest)<1e-8)a.path.shift();if(!a.path.length)this.routeFinish(id);
    }
+   if(this.spool.holder&&this.spool.dockYaw!==null&&this.spool.dockYaw!==undefined&&!this.actors[this.spool.holder].path.length&&d(this.spool.p,this.spool.dockTarget)<.002){let id=this.spool.holder,dy=Math.atan2(Math.sin(this.spool.dockYaw-this.spool.yaw),Math.cos(this.spool.dockYaw-this.spool.yaw)),y=this.spool.yaw+clamp(dy,-1.6*t,1.6*t);
+    if(this.probe(id,this.transportGrip(id))&&this.shaftClear(this.spool.p,id,y)){this.spool.dockWait=0;this.spool.yaw=y;if(Math.abs(dy)<.001){this.spool.dockYaw=null;this.routeFinish(id);this.ok('运输轴实际对准夹具；停稳后可松手','dock-arrive',{p:this.spool.p.slice(),yaw:this.spool.yaw});}}else {this.spool.dockWait=(this.spool.dockWait||0)+t;if(this.spool.dockWait<2.5)this.routeStatus(id,'waiting','真实轴转向包络或手接触受阻');else{this.spool.dockYaw=null;this.routeStatus(id,'blocked','真实轴转向受阻，需让开再请求停靠');}}}
    if(this.spool.holder&&(this.spool.gripU||0)<1){
     let id=this.spool.holder,g=this.transportGrip(id);if(this.probe(id,g)){this.spool.gripU=Math.min(1,this.spool.gripU+t/.65);if(this.spool.gripU===1)this.message='布环已提稳；可以沿通道运输。'}
     else{this.message='布环接触不稳，停止提起；松手再试';}
    }
    if(this.transfer){let h=this.transfer;
     if(!this.can(h.from)||!this.can(h.to)||!this.probe(h.from,h.target)||!this.probe(h.to,h.target)){delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;this.log('handoff-cancel',{reason:'contact'});}
-    else if((h.remaining-=t)<=0){let c=h.chip===3?this.third:h.chip===2?this.second:this.first;c.owner=h.to;c.world=h.target.slice();delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;this.ok('双方手掌同位接触后完成交接，尚未计分。','chip-handoff',{id:h.from,to:h.to});}
+    else if((h.remaining-=t)<=0)h.ready=true;
    }
    if(this.depositing){let h=this.depositing;
     let c=h.chip===3?this.third:h.chip===2?this.second:this.first;
     if(c.owner!==h.id||!this.can(h.id)||!this.probe(h.id,h.target)||!c.world||d(c.world,h.target)>.002){delete this.hands[h.id];this.depositing=null;this.log('deposit-cancel',{reason:'lost-contact'});}
-    else if((h.remaining-=t)<=0){let i=h.chip===3?3:h.chip===2?2:1,r=this.game.deliverChip(i,h.id);this.depositing=null;if(r.ok){c.state='slotted';if(i!==1)c.stage='slotted';c.owner=null;c.p=A.slot[i-1].slice();c.world=null;delete this.hands[h.id];this.ok('第'+(i===1?'一':i===2?'二':'三')+'芯真正进入对应槽位，芯片计数 '+this.game.getState().chipsIn+'/3。','socket-entry',{id:h.id,chip:i});}}
+    else if((h.remaining-=t)<=0)h.ready=true;
    }
    this.deskTick(t);this.thirdMechanism.tick(t);
    if(this.holdingFlap){let target=this.flapTarget();if(this.probe('cheng',target)){this.flip=Math.min(.95,this.flip+t*.40);let next=this.flapTarget();this.hands.cheng={kind:this.flip>.38?'reach':next[1]-F(this.actors.cheng.p)>.012?'kneelPress':'floorPress',target:next,action:'flip'};if(this.flip===.95){this.holdingFlap=false;delete this.hands.cheng;this.log('flap-open')}}else{this.holdingFlap=false;delete this.hands.cheng;this.message='翻板手掌接触丢失，停止开启'}}
-   if(this.reflect&&this.first.state==='slotted'&&d(this.cat.p,PAW)<.002&&ids.every(id=>this.game.out[id]||d(this.actors[id].p,PAW)>.18)){
+   if(this.reflect&&(['onAxle','held','slotted','dropped'].includes(this.first.state)||this.probeDone&&!Object.keys(this.cloth).length)&&this.spool.binding!=='sofa'&&d(this.cat.p,PAW)<.002&&ids.every(id=>this.game.out[id]||d(this.actors[id].p,PAW)>.18)){
      this.reflect=false;this.catLeaving=true;this.catRoute=[CAT_WAIT.slice(),[-3.55,1.10],[-3.56,2.15],...D.catRoute.slice().reverse()];this.log('cat-release-light');
    }
    this.cat.moving=false;if((this.reflect||this.catLeaving)&&this.catRoute.length){let p=this.catRoute[0],len=d(this.cat.p,p),n=mix(this.cat.p,p,Math.min(1,.22*t/(len||1)));if(len>1e-6){this.cat.yaw=Math.atan2(n[1]-this.cat.p[1],this.cat.p[0]-n[0]);this.cat.moving=true}this.cat.p=n;if(d(n,p)<1e-8)this.catRoute.shift();if(!this.catRoute.length){this.cat.yaw=-Math.PI/2;this.cat.moving=false;this.catLeaving=false}}
    if(this.first.state==='winding'){
     if(!this.tension()||!this.pawPressed){this.message='卷芯接触失效，芯片留在内侧';this.first.state='hidden';this.first.wind=0;}
-    else{this.first.wind=Math.min(1,this.first.wind+t/.85);this.spool.spin-=t*1.5;if(this.first.wind===1){this.first.state='onAxle';this.message='芯片已卷到轴上，尚未归槽';this.log('chip-wound',{at:this.spool.p.slice()})}}
+    else{this.first.wind=Math.min(1,this.first.wind+t/.85);this.spool.spin-=t*1.5;if(this.first.wind===1){if(!this.loadCargo(1))throw Error('duplicate cargo');this.message='芯片已卷到轴上，尚未归槽';this.log('chip-wound',{at:this.spool.p.slice()})}}
    }
    if(this.spool.motion){
     let m=this.spool.motion;if(!this.tension()||!this.pawPressed||['probeBack','loadBack'].includes(m.action)&&(!this.hands.aye||!this.probe('aye',[-3.820,.010,.329]))){this.message='布带张力、回卷手或猫爪支撑丢失：轴停止';this.spool.paused=m;this.spool.motion=null;this.log('axis-stop',{reason:'support',position:this.spool.p.slice()});}
@@ -473,6 +558,7 @@
       }
     }
    }
+   this.auditResource();
   }
   sample(){
    const rule=this.game.getState(),players={};
@@ -493,9 +579,9 @@
     belt=[anchors[0]];for(let i=1;i<anchors.length;i++){let a=anchors[i-1],b=anchors[i],len=d(a.slice(0,2),b.slice(0,2)),n=Math.min(64,Math.max(1,Math.ceil(len/.014)));for(let j=1;j<=n;j++){let u=j/n,p=mix(a,b,u);if(j<n)p[2]=Math.max(F(p.slice(0,2))+.00065,p[2]-(slack?.008:.0025)*Math.sin(Math.PI*u));belt.push(p)}}
    }
    const third=this.thirdMechanism.data(),thirdBelt=this.thirdMechanism.belt();if(thirdBelt)belt=thirdBelt;
-   return{t:rule.elapsed,beat:{id:'live',label:'实体互动 · 三芯／救援'},players,rule,cat:{...this.cat,pressRise:this.reflect&&d(this.cat.p,PAW)<.001?.0042:0,...(third.active&&third.catReady?{thirdPressY:.0173,attention:!!third.light}: {})},props:{spool:this.spool.p.slice(),chips:[chip.slice(),chip2.slice(),third.p.slice()]},chips:rule.chips,key:'hidden',rescue:this.pod.green?0:Math.max(0,45-rule.rescue.progress),rescueActive:!!this.rescueContact,podState:this.pod.green?'green-open':rule.outCount?'closed':'open',palms:D.order.map(()=>false),phase:rule.phase,flip:this.flip/.95,paw:third.active?third.paw:0,shoe:{chengR:'owner',jiL:'owner',chenL:third.hook.caught?'caught':'owner'},live:{third,second:{active:second.active,stage:second.stage,state:second.state,turns:second.turns,flip:second.flip,attached:second.attached,owner:second.owner,world:second.world,chipY:chip2Y,buckle:[this.spool.p[0],F(this.spool.p)+this.support(this.spool.p)+.005,this.spool.p[1]]},mode:this.mode,door:this.pod.door,rescueDown:this.rescueContact?.down||0,spin:this.spool.spin,yaw:this.spool.yaw,support:this.support(this.spool.p),beltPath:belt,reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,skill:this.skill,chipState:this.first.state,chipOwner:this.first.owner,chipWorld:this.first.world,wind:this.first.wind||0,chipSupport:this.support(chip),gripTarget:this.spool.holder?this.transportGrip(this.spool.holder):null,shaftAnchor:this.spool.holder?this.spindleGrip(this.spool.holder):null,spoolHolder:this.spool.holder}};
+   return{t:rule.elapsed,beat:{id:'live',label:'实体互动 · 三芯／救援'},players,rule,cat:{...this.cat,pressRise:this.reflect&&d(this.cat.p,PAW)<.001?.0042:0,...(third.active&&third.catReady&&!this.reflect&&!this.catLeaving?{thirdPressY:.0173,attention:!!third.light}: {})},props:{spool:this.spool.p.slice(),chips:[chip.slice(),chip2.slice(),third.p.slice()]},chips:rule.chips,key:'hidden',rescue:this.pod.green?0:Math.max(0,45-rule.rescue.progress),rescueActive:!!this.rescueContact,podState:this.pod.green?'green-open':rule.outCount?'closed':'open',palms:D.order.map(()=>false),phase:rule.phase,flip:this.flip/.95,paw:third.active&&third.catReady&&!this.reflect&&!this.catLeaving?third.paw:0,shoe:{chengR:'owner',jiL:'owner',chenL:third.hook.caught?'caught':'owner'},live:{third,second:{active:second.active,stage:second.stage,state:second.state,turns:second.turns,flip:second.flip,attached:second.attached,owner:second.owner,world:second.world,chipY:chip2Y,buckle:[this.spool.p[0],F(this.spool.p)+this.support(this.spool.p)+.005,this.spool.p[1]]},mode:this.mode,door:this.pod.door,rescueDown:this.rescueContact?.down||0,spin:this.spool.spin,yaw:this.spool.yaw,support:this.support(this.spool.p),beltPath:belt,reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,skill:this.skill,chipState:this.first.state,chipOwner:this.first.owner,chipWorld:this.first.world,wind:this.first.wind||0,chipSupport:this.support(chip),gripTarget:this.spool.holder?this.transportGrip(this.spool.holder):null,shaftAnchor:this.spool.holder?this.spindleGrip(this.spool.holder):null,spoolHolder:this.spool.holder}};
   }
-  snapshot(){return{mode:this.mode,rule:this.game.getState(),players:Object.fromEntries(ids.map(id=>[id,{p:this.actors[id].p.slice(),moving:this.actors[id].moving,queued:this.actors[id].path.length,charges:this.charges[id]}])),flip:this.flip,liftTried:this.liftTried,sightDone:this.sightDone,skill:this.skill,knowledge:this.knowledge,cloth:{...this.cloth},reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,cat:this.cat,spool:{...this.spool,p:this.spool.p.slice()},probeIn:this.probeIn,probeDone:this.probeDone,first:{...this.first},second:{...this.second,held:{...this.second.held}},third:this.thirdMechanism.data(),pod:{...this.pod,occupants:{...this.pod.occupants}},rescueContact:this.rescueContact,lastHazard:this.lastHazard,pending:!!this.pending,transfer:this.transfer,depositing:this.depositing,message:this.message,events:this.events.slice(-30)}}
+  snapshot(){return{mode:this.mode,resource:this.resourceAudit(),rule:this.game.getState(),players:Object.fromEntries(ids.map(id=>[id,{p:this.actors[id].p.slice(),moving:this.actors[id].moving,queued:this.actors[id].path.length,routeOutcome:{...this.actors[id].routeOutcome},charges:this.charges[id]}])),flip:this.flip,liftTried:this.liftTried,sightDone:this.sightDone,skill:this.skill,knowledge:this.knowledge,cloth:{...this.cloth},reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,cat:this.cat,spool:{...this.spool,p:this.spool.p.slice()},probeIn:this.probeIn,probeDone:this.probeDone,first:{...this.first},second:{...this.second,held:{...this.second.held}},third:this.thirdMechanism.data(),pod:{...this.pod,occupants:{...this.pod.occupants}},rescueContact:this.rescueContact,lastHazard:this.lastHazard,pending:!!this.pending,transfer:this.transfer,depositing:this.depositing,message:this.message,events:this.events.slice(-30)}}
  }
- return{FirstLive,actions,ERR,holders,MOUTH,INNER,PAW};
+ return{FirstLive,actions,moves,ERR,holders,MOUTH,INNER,PAW};
 });

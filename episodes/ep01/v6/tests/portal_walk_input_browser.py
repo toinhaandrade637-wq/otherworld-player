@@ -60,8 +60,36 @@ with sync_playwright() as p:
   stopper=page.get_by_role('button',name='退出步行 / 返回机位',exact=True)
   if not stopper.is_visible():page.get_by_role('button',name='路线',exact=True).click()
   stopper.click();f.wait_for_function('()=>!EP01.walkView.state().active')
+  # Select the new door review via the real portal route panel, then
+  # exercise the same public swept walk across the true aperture/foyer.
+  if not page.get_by_role('button',name='东南门 · 实体尺寸／通行净空',exact=True).is_visible():
+    page.get_by_role('button',name='路线',exact=True).click()
+  page.get_by_role('button',name='东南门 · 实体尺寸／通行净空',exact=True).click()
+  f.wait_for_function("()=>EP01.getStudioState().activeCamera==='door_clearance'",polling=100)
+  if page.locator('#panel-close').is_visible():page.locator('#panel-close').click()
+  data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'entry-door.webp',quality=92)
+  walk.click();f.wait_for_function('()=>EP01.walkView.state().active',polling=100)
+  door=f.evaluate("""()=>{const I=EP01,W=I.walkView,E=EP01Layout.ENTRY,T=THREE,root=I.world.root;
+    const g=root.getObjectByName('eastDoubleLeafDoor'),chair=root.getObjectByName('eggChairStructure'),assert=(v,m)=>{if(!v)throw Error(m)},d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+    let start=W.state(),rule=I.getState(),points=[start.p],len=0;
+    assert(Math.abs(g.position.x-7.932)<1e-9&&Math.abs(g.position.z-3.60)<1e-9,'door moved');
+    const bounds=new T.Box3().setFromObject(chair,true);assert(bounds.max.x<5.1,'orange chair still in door sweep');
+    const r=new T.Raycaster(new T.Vector3(7.1,1.05,E.centerZ),new T.Vector3(1,0,0),.001,1.3);assert(!r.intersectObject(g,true).length,'open doorway blocks actual sightline');
+    for(let dest of [[5.3,3.0],[6.4,3.6],[7.74,3.6],[8.85,3.6],[9.12,3.3],[9.12,2.0]]){
+     let q=W.state(),a=q.p,yaw=Math.atan2(dest[0]-a[0],-(dest[1]-a[1])),distance=d(a,dest);
+     W.look(yaw-q.yaw,0);W.step(1,0,distance);let end=W.state().p;
+     assert(d(end,dest)<.003,'actual entry path blocked '+JSON.stringify({end,dest,stop:W.state().lastStop}));
+     points.push(end);len+=d(a,end);
+    }
+    assert(I.getState().clock===rule.clock,'foyer observer changes game');
+    assert(W.canStand([9.12,2.0])&&!W.canStand([9.8,2.0]),'bounded physical foyer failed');
+    const q=W.state();W.look(Math.PI/2-q.yaw,0);W.step(1,0,1);assert(W.state().lastStop,'foyer actual end wall not blocking');
+    return{center:g.position.toArray(),metrics:g.userData.entryMetrics,orangeBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},points,length:len,stop:W.state(),surveyOnly:true,clockUnchanged:true};
+  }""")
+  data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'entry-foyer.webp',quality=92)
+  walk.click();f.wait_for_function('()=>!EP01.walkView.state().active',polling=100)
   assert not errs,errs
-  result={'scope':'actual portal visible footer toggle and route panel; real user keyboard and mouse input','before':before,'entered':entered,'motions':motion,'drag':{'before':rotation0,'after':rotation1},'exit':after,'routeButtonEntryExit':True,'errors':errs}
+  result={'scope':'actual portal visible footer toggle and route panel; real user keyboard and mouse input','before':before,'entered':entered,'motions':motion,'drag':{'before':rotation0,'after':rotation1},'exit':after,'routeButtonEntryExit':True,'entryDoorWalk':door,'errors':errs}
   (OUT/'walk-ui-proof.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
   print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
   b.close()

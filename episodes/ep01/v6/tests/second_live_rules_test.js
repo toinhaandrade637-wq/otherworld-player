@@ -13,7 +13,7 @@ if(continueFirst){
  for(let id of ['chen','zhou','ji'])a(id,'hold');
  a('cheng','reflector');tick(5);a('cheng','light');tick(3);
  a('aye','probeIn');tick(3);a('aye','probeBack');tick(3);a('aye','loadIn');tick(4);a('aye','loadBack');tick(3);
- for(let id of ['chen','zhou','ji'])a(id,'release');a('aye','gripAxle');tick(1);a('aye','green');tick(48);a('aye','release');a('aye','chip');tick(3);a('aye','takeChip');
+ for(let id of ['chen','zhou','ji'])a(id,'release');a('aye','gripAxle');tick(1);a('aye','green');tick(48);a('aye','release');a('aye','chip');tick(3);a('aye','takeChip');a('aye','green');tick(4);
  a('zhou','green');tick(48);a('aye','passChip',true,{to:'zhou'});tick(.5);a('zhou','slot');tick(3);a('zhou','deposit');tick(.8);assert.deepEqual(m.game.getState().chips,[true,false,false]);
  a('aye','axle');tick(3);a('aye','gripAxle');tick(1);a('aye','desk');tick(150);a('aye','release');
  for(let id of ['zhou','cheng','ji','chen','lin']){a(id,'desk');tick(150);}
@@ -21,7 +21,7 @@ if(continueFirst){
 const baseline=continueFirst?1:0;
 assert.equal(m.game.getState().chipsIn,baseline);
 a('aye','depositSecond',false);a('chen','deskFlip',false);a('ji','deskTighten',false);
-a('zhou','deskTail');tick(1.5);invalidContact=true;a('zhou','deskHold',false);assert.equal(m.second.active,false);invalidContact=false;a('zhou','deskHold');
+a('zhou','deskTail');tick(6);invalidContact=true;a('zhou','deskHold',false);assert.equal(m.second.active,false);invalidContact=false;a('zhou','deskHold');
 a('ji','deskTail');tick(6);a('ji','deskTighten');tick(1.2);a('zhou','release');
 let p=m.spool.p.slice();tick(2);assert.deepEqual(m.spool.p,p);
 a('zhou','deskHold');tick(14);assert.equal(m.second.stage,'risk');assert(S.beltClearance(m.spool.p)>.023);
@@ -33,7 +33,7 @@ a('zhou','lever');tick(6);a('zhou','pressRescue');tick(2);a('zhou','release');as
 a('chen','deskBuckle');tick(12);a('chen','deskFlip');tick(2);assert.equal(m.second.stage,'flipped');
 a('aye','deskHaul',false);a('ji','deskTail');tick(12);a('ji','deskGuide');a('aye','deskDrive');tick(12);a('aye','deskHaul');tick(7);a('ji','release');p=m.second.p.slice();tick(2);assert.deepEqual(m.second.p,p);
 a('ji','deskGuide');a('aye','deskHaul');tick(36);assert.equal(m.second.state,'onAxle');assert.equal(m.game.getState().chipsIn,baseline);
-a('aye','gripAxle',false);a('ji','release');a('aye','gripAxle');tick(2);a('aye','green');tick(160);
-a('aye','release');a('aye','secondChip');tick(2);a('aye','takeSecond');assert.equal(m.second.owner,'aye');a('aye','gripAxle',false);a('aye','depositSecond',false);
+a('aye','gripAxle',false);a('ji','release');a('chen','desk');tick(12);a('aye','gripAxle');tick(2);a('aye','green');tick(160);
+a('aye','release');a('aye','secondChip');tick(2);a('aye','takeSecond');assert.equal(m.second.owner,'aye');a('aye','gripAxle',false);invalidContact=true;a('aye','depositSecond',false);invalidContact=false;
 a('aye','secondSlot');tick(4);a('aye','depositSecond');assert.equal(m.game.getState().chipsIn,baseline);tick(.8);assert.deepEqual(m.game.getState().chips,[continueFirst,true,false]);assert.equal(m.second.state,'slotted');a('aye','depositSecond',false);
 console.log('PASS',log.length,'actions, interruption/identity/risk/actual-slot contract. Probes mocked; no browser/render claim.');

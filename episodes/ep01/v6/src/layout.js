@@ -15,6 +15,11 @@
   // 人物尺度：六人 0.030 m 高；眼线约 0.027；身体半径按肩宽的一半取 0.012
   const SCALE = { person: 0.030, eye: 0.027, walkRadius: 0.012 };
 
+  // Physical east entry opening. The rectangular 16×9 game room and all
+  // chip coordinates remain unchanged. The optional hall lies beyond +X.
+  // Clear throat excludes frame width; leaves pivot into the living room.
+  const ENTRY = {wall:'east',centerZ:3.60,clearWidth:1.50,clearHeight:2.26,frameWidth:.055,leafThickness:.047,centerX:7.932,hingeX:7.932,openDegrees:92,hallEndX:9.55};
+
   // 八个分区（地面 XZ 中心）—— 全部按母图量取（V2 及以前是目测，V3 改为单应矩阵量取）
   const ZONES = {
     green:   { id: 'green',   label: '绿垫',       x: -3.72, z: 2.86, w: 1.84, d: 1.54, note: 'A15.01 起点 / 回收垫（母图：绿垫 1.84×1.54）' },
@@ -48,7 +53,7 @@
     { id: 'desk_chair_1',type: 'circle', x: 6.55, z: -0.20, r: 0.25 },
     { id: 'desk_chair_2',type: 'circle', x: 6.78, z: 1.42, r: 0.25 },
     { id: 'console',     type: 'rect',   x0: -5.70, x1: 4.00, z0: -4.50, z1: -4.05 },
-    { id: 'egg_chair',   type: 'circle', x: 6.55, z: 3.55, r: 0.45 },
+    { id: 'egg_chair',   type: 'circle', x: 4.55, z: 3.84, r: 0.50 },
     { id: 'blue_shelf',  type: 'rect',   x0: 1.70, x1: 3.10, z0: 4.10, z1: 4.50 },
     { id: 'leather_chair',type: 'circle', x: 0.50, z: 3.55, r: 0.35 },
     { id: 'green_shelf', type: 'rect',   x0: -1.90, x1: -0.70, z0: 4.10, z1: 4.50 },
@@ -102,6 +107,8 @@
   const CAMERAS = [
     { id: 'overview', label: '全屋 · 入口高机位', group: '总览', pos: [0.25, 2.55, 4.20], target: [0.0, 0.55, -1.0], fov: 70 },
     { id: 'hero',     label: '入口 · 电视墙',     group: '总览', pos: [-1.3, 1.42, 3.75], target: [0, .85, -1.5], fov: 78 },
+    { id: 'reference_wide', label:'正面 · 原参考构图对照', group:'总览',pos:[0.15,1.35,4.18],target:[.15,1.16,-2.9],fov:63 },
+    { id:'door_clearance',label:'东南门 · 门框与入口净空',group:'分区',pos:[5.15,1.48,3.14],target:[7.92,1.15,3.60],fov:58 },
     { id: 'window',   label: '窗墙 · 庭院',       group: '总览', pos: [2.8, 1.55, 0.9],  target: [-8.0, 0.9, -1.0], fov: 62 },
     { id: 'console',  label: '装饰柜墙',           group: '分区', pos: [0.3, 1.45, 0.4], target: [-0.2, 1.3, -4.5], fov: 50 },
     { id: 'desk',     label: '东墙 · 竹藤书桌',    group: '分区', pos: [2.4, 1.40, 0.6],  target: [5.35, 0.90, 0.50], fov: 48 },
@@ -129,6 +136,8 @@
   // scripted state. Representative time is only used in director review.
   const REVIEW_STATIONS=[
     {id:'whole',label:'01 整屋母图构图与空间',camera:'hero',time:0},
+    {id:'reference_front',label:'整屋正面 · 原参考构图',camera:'reference_wide',time:0},
+    {id:'entry_door',label:'东南门 · 实体尺寸／通行净空',camera:'door_clearance',time:0},
     {id:'plan',label:'02 俯视 · 家具占位与路线',camera:'top',time:0},
     {id:'window',label:'03 西侧窗墙 / 庭院',camera:'window',time:0},
     {id:'console',label:'04 北墙长柜与三幅画',camera:'console',time:0},
@@ -146,5 +155,5 @@
     {id:'hook',label:'16 椅脚木刺 / 布环',camera:'cat_hook',time:1175},
     {id:'slots',label:'17 三芯归槽、钥匙、六掌',camera:'green_slots',time:1797}
   ];
-  return { REVIEW_STATIONS, ROOM, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, CHAIR_HOOK, PALM_BOX, CAMERAS };
+  return { REVIEW_STATIONS, ROOM, ENTRY, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, CHAIR_HOOK, PALM_BOX, CAMERAS };
 });

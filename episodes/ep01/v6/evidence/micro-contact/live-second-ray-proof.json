@@ -1,0 +1,80 @@
+{
+  "lookOnly": null,
+  "calls0": 122,
+  "calls1": 123,
+  "stats": {
+    "shadows": 16,
+    "soles": 2,
+    "body": 0,
+    "props": 3,
+    "static": 11,
+    "vertices": 2985,
+    "lifted": 0,
+    "penetrating": 0,
+    "sourceGaps": [
+      {
+        "name": "aye/L shoe",
+        "kind": "soles",
+        "gapMm": 0.475,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "aye/R shoe",
+        "kind": "soles",
+        "gapMm": 0.475,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "A15_transportAxis42mm",
+        "kind": "props",
+        "gapMm": 0.808,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chip_1",
+        "kind": "props",
+        "gapMm": 0.05,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chip_2",
+        "kind": "props",
+        "gapMm": 0.025,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chip_3",
+        "kind": "props",
+        "gapMm": 0.05,
+        "valid": true,
+        "reason": "contact"
+      }
+    ]
+  },
+  "look": {
+    "longwood": 4,
+    "endwood": 2,
+    "metal": 7
+  },
+  "rays": [
+    10,
+    18,
+    14,
+    12,
+    12,
+    16,
+    12
+  ],
+  "stateUnchanged": true,
+  "supportRaySamples": {
+    "supportHit": 31,
+    "close": 30,
+    "largest": 0.002240000373683871
+  },
+  "updateMs": 8
+}

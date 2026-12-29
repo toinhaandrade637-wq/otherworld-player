@@ -331,8 +331,8 @@
   },
   {
     "path": "src/actor-realism.js",
-    "bytes": 15382,
-    "sha256": "6ad864ab86ce8630e8b2037d6675ba1ff2d78ca01e76249d57df92403dba1357"
+    "bytes": 16455,
+    "sha256": "4e03aa859feba564899b418987019deb045615697a1966bd99afb12854627ec3"
   },
   {
     "path": "src/cat.js",
@@ -346,8 +346,8 @@
   },
   {
     "path": "src/first-live.js",
-    "bytes": 58274,
-    "sha256": "25387fbbae9bf15c620e7c52cb2c5c11da512bc8b31024e70af35c1ef8689d65"
+    "bytes": 73787,
+    "sha256": "4ddf9ed4d827f083839aca617667d5d539670a969aa806483a000a48e031ada2"
   },
   {
     "path": "src/generate_rug.py",
@@ -356,18 +356,38 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 11574,
-    "sha256": "2e568b93b69d91a1fbb357f9435c30f17dd04d0c2cf7823d457cbf54abf63b63"
+    "bytes": 12452,
+    "sha256": "3d3840defcaad91cb5f30be4961e48ba4b9abc4614c2c8404e831dfba1526bd0"
+  },
+  {
+    "path": "src/live-camera.js",
+    "bytes": 2394,
+    "sha256": "016424b7274668b107b4fa05769a714426a4eda46802460a9a9fb07fb4cc865a"
   },
   {
     "path": "src/main.js",
-    "bytes": 54846,
-    "sha256": "c2553947051d6b5a0943e4c1da53b09cfd9cadf942847abe784a8cf8ae0f9334"
+    "bytes": 62000,
+    "sha256": "44cee605a7329ec5c1465d2cadf7bcec949b20d9f68190fe6aec7dc7ebabae34"
+  },
+  {
+    "path": "src/micro-contact.js",
+    "bytes": 14984,
+    "sha256": "588ad4855d2c9b0abbc6adfe2e4e41e7518b271660b745943bef69552a67cc39"
+  },
+  {
+    "path": "src/micro-look.js",
+    "bytes": 8280,
+    "sha256": "42e5e9efa718af71d8c4f815f9a3a4846c6a1449a0b6115742f40498da03752d"
+  },
+  {
+    "path": "src/observed-step.js",
+    "bytes": 939,
+    "sha256": "614c49e17f7e84e365c9616a261072991936effaf9090363eda9be0f52a45934"
   },
   {
     "path": "src/physical-space.js",
-    "bytes": 4802,
-    "sha256": "86a874dd5735c0282bf7f580bb61d6f91f656a51a648905921edb8746451ff78"
+    "bytes": 4878,
+    "sha256": "295933170049fd18f32fede6a7a311d666624df033d903b48726bb086418ce89"
   },
   {
     "path": "src/second-view.js",
@@ -386,8 +406,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 60254,
-    "sha256": "f96575e553b7714a96ea92962244418f9d52c25cb13364d966131e4ca00ea720"
+    "bytes": 60256,
+    "sha256": "5aedc542d5f260d5671073dbb6e151f194df4f96ff6636704349ce02055f6d26"
   },
   {
     "path": "src/state.js",
@@ -396,8 +416,8 @@
   },
   {
     "path": "src/story.js",
-    "bytes": 38239,
-    "sha256": "95dc73a89243117353c750939be6949cef193739a327ecdd4a5c3684745768e4"
+    "bytes": 39779,
+    "sha256": "02c02a761193c4bf028870699a6cb0bc2fa62b1be89968c790019db34241e938"
   },
   {
     "path": "src/story_test.js",
@@ -406,8 +426,8 @@
   },
   {
     "path": "src/third-mechanism.js",
-    "bytes": 29028,
-    "sha256": "9c1ab55f418736bbcfab8071a2d339f510a8869e31af04a6feb84fafef577840"
+    "bytes": 29783,
+    "sha256": "b7138572a64083fa13c745b3472bc4730eb23be5db82e730541ba5d77e16b8d4"
   },
   {
     "path": "src/third-view.js",
@@ -431,8 +451,8 @@
   },
   {
     "path": "src/vendor/rigged-cat.js",
-    "bytes": 3536,
-    "sha256": "0385e4595db1638c5a711413482dee26745dd69ba43bc22e722dd28b4acd5c14"
+    "bytes": 5875,
+    "sha256": "1deb683cc55d6549e017966df10df7bc6a1aedcd1155c7cb4946f2dd72d34ef5"
   },
   {
     "path": "src/vendor/three.module.min.js",
@@ -456,12 +476,12 @@
   },
   {
     "path": "src/walkthrough.js",
-    "bytes": 6978,
-    "sha256": "469caea774746beb358b39f6c8f527bf318b1b749d1b1c1c583c68cb1579e5cc"
+    "bytes": 9348,
+    "sha256": "6550c0a7c4ed3392f61e9a8032c7fe03b8197178b97c75d7bb0ba5e00b47b0bc"
   },
   {
     "path": "src/world.js",
-    "bytes": 101944,
-    "sha256": "8ac857d2839813d5bfa563406070f0372b0f5870b64666b447ae5867b74dd1fd"
+    "bytes": 116314,
+    "sha256": "8c17e8660b9bdf6774fbd9b0efe2758f53345b2b7002cef98c89f864d3cfbd2b"
   }
 ]

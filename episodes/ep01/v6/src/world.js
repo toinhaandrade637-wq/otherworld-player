@@ -254,11 +254,37 @@
     // Actual timber battens from the entry reference. Keep the original panel span so furniture anchors do not move.
     const slatBack=box(3.4,2.75,.026,seam,-.6,1.375,4.478);slatBack.name='entrySlatBacking';
     for(let i=0;i<48;i++){const m=archWood.clone();m.color.multiplyScalar(.88+(i*13%11)*.018);box(.058,2.724,.027,m,-2.265+i*.071,1.375,4.455).name='entryWoodSlat';}
-    box(0.15,2.75,9.3,conc,8.075,1.375,0).name='deskConcreteBacking';
+    // A physically cut door aperture, not a painted wood panel screwed
+    // onto an unbroken concrete wall. Frame outer edges meet real masonry.
+    const entry=L.ENTRY,entryClear0=entry.centerZ-entry.clearWidth*.5,entryClear1=entry.centerZ+entry.clearWidth*.5,
+      entryRough0=entryClear0-entry.frameWidth,entryRough1=entryClear1+entry.frameWidth,entryHead=entry.clearHeight+entry.frameWidth;
+    box(.15,2.75,entryRough0+4.65,conc,8.075,1.375,(entryRough0-4.65)/2).name='deskConcreteBackingNorth';
+    box(.15,2.75,4.65-entryRough1,conc,8.075,1.375,(entryRough1+4.65)/2).name='deskConcreteBackingSouth';
+    box(.15,2.75-entryHead,entryRough1-entryRough0,conc,8.075,(2.75+entryHead)/2,entry.centerZ).name='eastDoorConcreteLintel';
+    // Real continuation of the residence: a short L-shaped entry hall.
+    // It is outside the 16×9 gameplay boundary, so no chip/route is scaled.
+    const hall=new T.Group();hall.name='eastEntryHall';add(hall);
+    const hallFloor=S({map:TX.v6floorColor,normalMap:TX.v6floorNormal,roughnessMap:TX.v6floorRough,color:0xe0d2bc,roughness:.9,envMapIntensity:.23});
+    const hallWall=S({map:plasterTex,color:0xddd0bd,roughness:.97,envMapIntensity:.14}),hallTrim=archWood.clone();
+    const hallSouth=entryRough1+.065,hallNorth=entryRough0-.065,hallEnd=entry.hallEndX;
+    box(hallEnd-8.0,.038,hallSouth-hallNorth,hallFloor,(hallEnd+8)/2,-.019,(hallSouth+hallNorth)/2,0,hall).name='eastEntryHallFloor';
+    box(hallEnd-8.0,2.44,.12,hallWall,(hallEnd+8)/2,1.22,hallSouth+.060,0,hall).name='eastEntryHallSouthWall';
+    box(.56,2.44,.12,hallWall,8.28,1.22,hallNorth-.060,0,hall).name='eastEntryHallNorthReturn';
+    box(.12,2.44,hallSouth-1.42,hallWall,hallEnd+.060,1.22,(hallSouth+1.42)/2,0,hall).name='eastEntryHallEndWall';
+    // Northward continuation turns past the return, preserving a .99m
+    // physical path into the rest of the hall rather than a blind panel.
+    box(.90,.038,hallNorth-1.42,hallFloor,hallEnd-.45,-.019,(hallNorth+1.42)/2,0,hall).name='eastEntryHallTurnFloor';
+    box(.12,2.44,hallNorth-1.42,hallWall,hallEnd-.96,1.22,(hallNorth+1.42)/2,0,hall).name='eastEntryHallTurnWall';
+    box(.90,2.44,.12,hallWall,hallEnd-.45,1.22,1.36,0,hall).name='eastEntryHallFarWall';
+    box(hallEnd-8.0,.080,hallSouth-hallNorth+.12,hallWall,(hallEnd+8)/2,2.48,(hallSouth+hallNorth)/2,0,hall).name='eastEntryHallRoof';
+    box(1.02,.080,hallNorth-1.42+.12,hallWall,hallEnd-.45,2.48,(hallNorth+1.42)/2,0,hall).name='eastEntryHallTurnRoof';
+    box(hallEnd-8.0,.060,.028,hallTrim,(hallEnd+8)/2,.030,hallSouth-.013,0,hall).name='eastEntryHallSkirting';
+    // Actual slim ceiling fixture above the hall, not an isolated bloom.
+    const hallLight=box(.34,.022,.105,S({color:0xe8dece,emissive:0xe8dbbd,emissiveIntensity:.48,roughness:.55}),8.82,2.427,entry.centerZ,0,hall);hallLight.name='eastEntryHallCeilingFixture';
     const woven=S({map:tclone('rattan_clean',.62,1.12),normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,roughness:.89,color:0xd5ba96,envMapIntensity:.27});
     woven.normalScale.set(.48,.48);
     // The reference door occupies concrete jamb zone, not part of an endless wicker wallpaper.
-    const panelZ0=-4.45,panelZ1=2.88,nP=6,pWidth=(panelZ1-panelZ0)/nP;
+    const panelZ0=-4.45,panelZ1=entryRough0-.085,nP=6,pWidth=(panelZ1-panelZ0)/nP;
     for(let i=0;i<nP;i++){
       const z=panelZ0+(i+.5)*pWidth, m=woven.clone();m.color.multiplyScalar(.91+(i*3%7)*.026);
       plane(pWidth-.045,2.64,m,7.982,1.37,z,0,-PI/2,0).name='eastWovenInset';
@@ -268,7 +294,7 @@
     for(let y of [.027,2.715])box(.043,.04,panelZ1-panelZ0,archWood,7.952,y,(panelZ0+panelZ1)/2);
     // Small plinths and skirting at level, against room bounds not navigable area.
     box(16,.055,.04,archWood,0,.027,-4.47);box(16,.055,.04,archWood,0,.027,4.47);
-    box(.04,.055,7.31,archWood,7.97,.027,-.795);
+    box(.04,.055,entryRough0+4.45,archWood,7.97,.027,(entryRough0-4.45)/2).name='eastSkirtingNorth';
     // Floor-to-near-ceiling window, with actual masonry wall thickness, reveals and recessed glass.
     const wz0=-3.94,wz1=2.30,wy0=.025,wy1=2.57,wzc=(wz0+wz1)/2,wzh=wy1-wy0;
     const shellMat=conc.clone();shellMat.color.setHex(0xb9b0a0);
@@ -471,19 +497,43 @@
     }
     {
       const supports=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_')),sofa=new T.Group();sofa.name='referencePart_sofa';add(sofa);
-      // Real weave texture with irregular coloured pile and tiny yarn clusters.
-      // Hard plastic highlights are explicitly suppressed.
-      const pileTex=canvasTex(768,768,(g,w,h)=>{g.drawImage(TX.v6hessianColor.image,0,0,w,h);
-        const im=g.getImageData(0,0,w,h),a=im.data;
+      // Independent original bouclé pile: height from irregular clusters
+      // of yarn, not the diffuse photograph. One texture tile is .18m.
+      const W=384, H=384, yarn=new Float32Array(W*H), yarnTone=new Float32Array(W*H);
+      let seed=617, r=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+      function deposit(cx,cy,rad,h,t){
+        for(let y=Math.floor(cy-rad);y<=cy+rad;y++)for(let x=Math.floor(cx-rad);x<=cx+rad;x++){
+          const q=((x-cx)*(x-cx)+(y-cy)*(y-cy))/(rad*rad);if(q>=1)continue;
+          const i=((y%H+H)%H)*W+(x%W+W)%W,v=h*(1-q)*(1-q);
+          if(v>yarn[i]){yarn[i]=v;yarnTone[i]=t;}
+        }
+      }
+      for(let i=0;i<3650;i++){
+        const cx=r()*W,cy=r()*H,rad=1.2+r()*3.8,tilt=r()*PI*2,t=(r()-.5)*18,h=.38+r()*.60;
+        for(let a=0;a<PI*2;a+=.58){
+          const x=rad*Math.cos(a),y=rad*.64*Math.sin(a);
+          deposit(cx+x*Math.cos(tilt)-y*Math.sin(tilt),cy+x*Math.sin(tilt)+y*Math.cos(tilt),.8+r()*.95,h,t);
+        }
+      }
+      function pileMap(kind){const tex=canvasTex(W,H,(g,w,h)=>{
+        const im=g.createImageData(w,h),a=im.data;
+        const Y=(x,y)=>yarn[((y%H+H)%H)*W+(x%W+W)%W];
         for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-          let i=(y*w+x)*4,v=(a[i]+a[i+1]+a[i+2])/3-130,
-          fiber=Math.sin(x*.61+Math.sin(y*.32)*2.2)*Math.sin(y*.65+Math.sin(x*.26)),macro=4*Math.sin(x*.027+y*.051)*Math.sin(y*.037)+3*Math.sin(x*.12-y*.042);
-          a[i]=Math.max(34,Math.min(157,111+v*.71+fiber*7+macro));a[i+1]=Math.max(14,Math.min(84,45+v*.42+fiber*3+macro*.58));a[i+2]=Math.max(18,Math.min(105,60+v*.52+fiber*4+macro*.72));
-        }g.putImageData(im,0,0);},[1,1]);
-      const redFabric=new T.MeshPhysicalMaterial({name:'sofaFabricRound2',color:0xffffff,map:pileTex,normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,roughness:1,metalness:0,specularIntensity:.12,sheen:.22,sheenColor:0xa86b77,sheenRoughness:1,envMapIntensity:.13,vertexColors:true});
-      redFabric.normalScale.set(.96,.96);
-      const baseFabric=redFabric.clone();baseFabric.name='sofaFabricRound2_base';baseFabric.color.setHex(0xd9c9d0);baseFabric.vertexColors=false;
-      const backFabric=redFabric.clone();backFabric.name='sofaFabricRound2_back';backFabric.color.setHex(0xf0e7e9);
+          const i=y*w+x,j=i*4,v=yarn[i],t=yarnTone[i],grain=2.5*Math.sin(x*1.71+y*1.97);
+          if(kind==='color'){
+            a[j]=100+v*39+t+grain;a[j+1]=30+v*20+t*.58+grain*.6;a[j+2]=46+v*25+t*.65+grain*.7;
+          }else if(kind==='normal'){
+            const dx=(Y(x+1,y)-Y(x-1,y))*.85,dy=(Y(x,y+1)-Y(x,y-1))*.85,n=Math.hypot(dx,dy,1);
+            a[j]=128-127*dx/n;a[j+1]=128-127*dy/n;a[j+2]=128+127/n;
+          }else a[j]=a[j+1]=a[j+2]=236+v*18;
+          a[j+3]=255;
+        }g.putImageData(im,0,0);
+      });tex.wrapS=tex.wrapT=T.RepeatWrapping; if(kind!=='color')tex.colorSpace=T.NoColorSpace;tex.needsUpdate=true;return tex;}
+      const pileTex=pileMap('color'),pileNormal=pileMap('normal'),pileRough=pileMap('rough');
+      const redFabric=new T.MeshPhysicalMaterial({name:'sofaFabricRound2',color:0xffffff,map:pileTex,normalMap:pileNormal,roughnessMap:pileRough,roughness:1,metalness:0,specularIntensity:.08,sheen:.32,sheenColor:0xaa6476,sheenRoughness:1,envMapIntensity:.10,vertexColors:true});
+      redFabric.normalScale.set(.64,.64);
+      const baseFabric=redFabric.clone();baseFabric.name='sofaFabricRound2_base';baseFabric.color.setHex(0xa79aa0);baseFabric.vertexColors=false;
+      const backFabric=redFabric.clone();backFabric.name='sofaFabricRound2_back';backFabric.color.setHex(0xe9dde0);
       const piping=M(0x69404b,.995);piping.name='sofaSewingCord';
       const centers=supports.map(o=>new T.Vector3(o.x,0,o.z)),curve=new T.CatmullRomCurve3(centers,false,'centripetal');
       const direction=i=>centers[Math.min(i+1,centers.length-1)].clone().sub(centers[Math.max(i-1,0)]).normalize();
@@ -509,28 +559,42 @@
         for(let k=0;k<R;k++){if(j)idx.push(center,a+k,a+k+1);else idx.push(center,a+k+1,a+k);}}
       const foundationGeo=new T.BufferGeometry();foundationGeo.setAttribute('position',new T.Float32BufferAttribute(pos,3));foundationGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));foundationGeo.setIndex(idx);foundationGeo.computeVertexNormals();
       baseFabric.side=T.DoubleSide;const foundation=new T.Mesh(foundationGeo,baseFabric);foundation.name='sofaUpholsteryBase';foundation.castShadow=true;foundation.receiveShadow=true;sofa.add(foundation);
-      // Deep, separate seat cushions with actual pressure/contact at their
-      // joined edges. Low broad forms match the rounded sectional reference.
+      // Seven deep load-bearing seat modules: their front skirt runs
+      // nearly to the floor, while the existing cavity stays clear. Piping
+      // is laid on the actual upholstery edge and pulled into each join.
       for(let i=0;i<supports.length;i++){
         const o=supports[i],dir=direction(i),yaw=Math.atan2(dir.x,dir.z),dp=i?centers[i].distanceTo(centers[i-1]):.62,dn=i<supports.length-1?centers[i].distanceTo(centers[i+1]):.61;
-        const len=Math.min(1.05,(dp+dn)*.535+.09+(i===0?.08:0)),w=o.r*(i===0?1.84:1.75),h=i===0?.348:.323,y=.318+(i%3)*.002;
-        paddedCushion(w,h,len,redFabric,o.x,y,o.z,yaw,0,sofa,{name:'sofaUpholsterySeat',phase:i*1.8,ex:.41,ey:.43,ez:.41});
-        upholsterySeam(w,len,y,piping,o.x,o.z,yaw,sofa,.41,.0026).name='sofaSeatStitchedPerimeter';
+        const len=Math.min(1.02,(dp+dn)*.517+.055+(i===0?.09:0)),w=o.r*(i===0?1.91:1.89),h=i===0?.446:.411,y=.295+(i%3)*.003;
+        paddedCushion(w,h,len,redFabric,o.x,y,o.z,yaw,0,sofa,{name:'sofaUpholsterySeat',phase:i*1.8,ex:.36,ey:.49,ez:.39,uTiles:(w+len)*2/.18,vTiles:(h+len)/.18});
+        upholsterySeam(w,len,y,piping,o.x,o.z,yaw,sofa,.36,.0017).name='sofaSeatStitchedPerimeter';
       }
-      // Back cushions are visible individual stuffed upholstered volumes,
-      // not a single horizontal vinyl tubing strip. Each overlaps the seat
-      // top and is backed by the neighbouring sectional frame.
-      for(let i=0;i<supports.length;i++){
-        const o=supports[i],dir=direction(i),n=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,dir.z),
-         dp=i?centers[i].distanceTo(centers[i-1]):.54,dn=i<supports.length-1?centers[i].distanceTo(centers[i+1]):.52;
-        const depth=Math.min(.98,(dp+dn)*.55+.10),backW=i===0?.29:.327,backH=i===0?.385:.443,off=o.r*.55;
-        paddedCushion(backW,backH,depth,backFabric,o.x+n.x*off,.543+(i%2)*.009,o.z+n.z*off,yaw,-.065,sofa,{name:'sofaUpholsteryBack',phase:2*i+.5,ex:.44,ey:.46,ez:.48});
-        // Seam of the joined upholstered backing is visible at the fabric edge.
-        upholsterySeam(backW,depth,.543+(i%2)*.009,piping,o.x+n.x*off,o.z+n.z*off,yaw,sofa,.44,.0019).name='sofaBackStitchedPerimeter';
+      // The reference shows an upholstered continuous, curved backrest,
+      // stitched into three long panels, rather than seven hard rolls.
+      // Each section's outer wall is a tailored swept profile with a pressure
+      // crown, and its width/height stay independent of the underframe cavity.
+      function backPanel(t0,t1,id){
+        const longitudinal=60,radial=48,positions=[],tex=[],indices=[],cols=[];
+        for(let i=0;i<=longitudinal;i++){
+          const u=i/longitudinal,t=t0+(t1-t0)*u,p=curve.getPoint(t),d=curve.getTangent(t).normalize(),n=new T.Vector3(d.z,0,-d.x);
+          const ar=t*(supports.length-1),j=Math.min(supports.length-2,Math.floor(ar)),r=supports[j].r+(supports[j+1].r-supports[j].r)*(ar-j);
+          const end=Math.pow(Math.min(1,u*9,(1-u)*9),.5),cap=.72+.28*end;
+          for(let k=0;k<=radial;k++){
+            const a=k*PI*2/radial,c=spow(Math.cos(a),.54),v=spow(Math.sin(a),.61);
+            const y=.556+.211*v*cap+.009*Math.sin(t*16),off=r*.54+c*.156*cap+.047*v,
+              q=p.clone().addScaledVector(n,off),tone=.96+.025*Math.cos(u*16+a*3);
+            positions.push(q.x,y,q.z);tex.push(t*25,k/radial*5);cols.push(tone,tone,tone);
+            if(i<longitudinal&&k<radial){const ix=i*(radial+1)+k;indices.push(ix,ix+radial+1,ix+1,ix+1,ix+radial+1,ix+radial+2);}
+          }
+        }
+        for(const i of [0,longitudinal]){
+          const ix=i*(radial+1),c=positions.length/3;let x=0,y=0,z=0;for(let k=0;k<radial;k++){x+=positions[(ix+k)*3];y+=positions[(ix+k)*3+1];z+=positions[(ix+k)*3+2];}
+          positions.push(x/radial,y/radial,z/radial);tex.push(0,0);cols.push(1,1,1);
+          for(let k=0;k<radial;k++){if(i)indices.push(c,ix+k,ix+k+1);else indices.push(c,ix+k+1,ix+k);}
+        }
+        const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(tex,2));geo.setAttribute('color',new T.Float32BufferAttribute(cols,3));geo.setIndex(indices);geo.computeVertexNormals();
+        backFabric.side=T.DoubleSide;const m=new T.Mesh(geo,backFabric);m.name='sofaTailoredBackPanel'+id;m.castShadow=m.receiveShadow=true;sofa.add(m);
       }
-      {const o=supports[0],dir=direction(0),n=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,dir.z);
-        paddedCushion(.34,.39,.59,backFabric,o.x+n.x*.28,.492,o.z+n.z*.28,yaw,-.04,sofa,{name:'sofaUpholsteryEndArm',phase:2,ex:.44,ey:.45,ez:.48});
-      }
+      backPanel(0,.333,1);backPanel(.333,.666,2);backPanel(.666,1,3);
       // Original botanical-print cotton cushions are soft, compressed and
       // resting on the seats. Deliberately no deformed scanned throw/model.
       const pillowMap=canvasTex(512,512,(g,w,h)=>{
@@ -670,7 +734,7 @@
       // metre-calibrated pile wales. Retire distorted fused chair/toy scan.
       const cordColor=canvasTex(512,512,(g,w,h)=>{let im=g.createImageData(w,h),a=im.data,N=25;
         for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=(y*w+x)*4,u=x/w*N,t=.5+.5*Math.cos(u*PI*2),d=Math.pow(t,1.4),fiber=Math.sin(y*1.55+x*.36)*Math.sin(x*1.04-y*.42),macro=2.5*Math.sin(y*.039+x*.058);
-          a[i]=150+40*d+fiber*3.4+macro;a[i+1]=102+39*d+fiber*2.8+macro;a[i+2]=88+37*d+fiber*2.3+macro;a[i+3]=255;}
+          a[i]=168+40*d+fiber*3.4+macro;a[i+1]=129+39*d+fiber*2.8+macro;a[i+2]=121+37*d+fiber*2.3+macro;a[i+3]=255;}
         g.putImageData(im,0,0);
       });
       const cordHeight=canvasTex(512,512,(g,w,h)=>{let im=g.createImageData(w,h),a=im.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=(y*w+x)*4,t=.5+.5*Math.cos(x/w*25*PI*2),v=94+67*Math.pow(t,1.5)+3*Math.sin(x*1.9+y*1.1);a[i]=a[i+1]=a[i+2]=v;a[i+3]=255;}g.putImageData(im,0,0);});cordHeight.colorSpace=T.NoColorSpace;
@@ -681,16 +745,104 @@
         for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=(y*w+x)*4,dx=(height(x+1,y)-height(x-1,y))*1.35,dy=(height(x,y+1)-height(x,y-1))*.8,L=Math.hypot(dx,dy,1);a[i]=128-127*dx/L;a[i+1]=128-127*dy/L;a[i+2]=128+127/L;a[i+3]=255;}g.putImageData(im,0,0);});cordNormal.colorSpace=T.NoColorSpace;
       for(const tex of [cordColor,cordHeight,cordNormal]){tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true;}
       const corduroy=new T.MeshPhysicalMaterial({name:'corduroyFabricRound2',color:0xffffff,map:cordColor,normalMap:cordNormal,roughness:1,metalness:0,specularIntensity:.10,sheen:.32,sheenColor:0xb8947c,sheenRoughness:.98,envMapIntensity:.16,vertexColors:true});corduroy.normalScale.set(.75,.60);
-      const rosePiping=M(0x927261,.97);
+      const rosePiping=M(0x9c7161,.99);
       const pink=new T.Group();pink.position.set(pk.x,.006,pk.z);pink.rotation.y=-2.10;pink.name='referencePart_pink';add(pink);
-      paddedCushion(1.04,.265,.92,corduroy,0,.145,0,0,0,pink,{name:'corduroyBase',uTiles:14,vTiles:2,phase:5,ex:.44,ey:.45,ez:.47});
-      for(let i=0;i<2;i++){let x=(i-.5)*.44;
-        paddedCushion(.57,.295,.75,corduroy,x,.325,.073,0,0,pink,{name:'corduroySeat',phase:i*3,uTiles:10,vTiles:2,ex:.43,ez:.45});
-        upholsterySeam(.57,.75,.32,rosePiping,x,.073,0,pink,.43,.0025);}
-      const back=paddedCushion(.91,.421,.325,corduroy,0,.569,-.275,0,0,pink,{name:'corduroyBack',phase:2,uTiles:9,vTiles:2,ex:.47,ey:.52,ez:.48});back.rotation.x=.12;
-      for(let side of [-1,1])paddedCushion(.264,.326,.60,corduroy,side*.392,.430,-.036,0,0,pink,{name:'corduroyArm',phase:side*2,uTiles:7,vTiles:2,ex:.48,ey:.55,ez:.52});
+      // Photograph: an armless low lounge with a single deep seat and
+      // one tall rake-back. Build each sewn panel from a side-section,
+      // which defines the exact seat/back transition and support geometry.
+      // It is not a stack of interpenetrating spheres.
+      function tailoredChairPanel(name,width,bevel,move,segments,mat=corduroy){
+        const sh=new T.Shape();sh.moveTo(-move[0],move[1]);
+        for(const a of segments){
+          if(a.length===2)sh.lineTo(-a[0],a[1]);
+          else sh.bezierCurveTo(-a[0],a[1],-a[2],a[3],-a[4],a[5]);
+        }
+        sh.closePath();
+        const g=new T.ExtrudeGeometry(sh,{depth:width-2*bevel,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:10,curveSegments:28,steps:24});
+        g.translate(0,0,-(width-2*bevel)/2);g.rotateY(PI/2);
+        // Correct nap orientation. On vertical front/back surfaces ribs
+        // run up the panel; on outer sides they run vertically along the
+        // side profile; on seat top they run back-to-front. 25 wales/0.125m.
+        const a=g.attributes.position,uv=g.attributes.uv,cols=[];
+        // True 3D foam compression at the seat centre and front darts.
+        // Extrusion is subdivided across the chair width so these are
+        // dimensional indentations, not a painted shadow or floating wire.
+        for(let i=0;i<a.count;i++){
+          const x=a.getX(i),y=a.getY(i),z=a.getZ(i);
+          if(name==='corduroySeat'){
+            const pressure=Math.exp(-(x*x/.072+(z-.04)*(z-.04)/.10));
+            const top=Math.max(0,Math.min(1,(y-.27)/.13));
+            a.setY(i,y-.017*pressure*top);
+          }
+          if((name==='corduroySeat'||name==='corduroyBase')&&z>.28){
+            const darts=Math.exp(-Math.pow((x-.22)/.045,2))+Math.exp(-Math.pow((x+.22)/.045,2));
+            a.setZ(i,z-.013*darts*Math.min(1,(z-.28)/.095)*Math.sin(Math.min(1,Math.max(0,y/.41))*PI));
+          }
+        }
+        a.needsUpdate=true;g.computeVertexNormals();const n=g.attributes.normal;
+        // Weld only normal directions by positional key. Retain genuinely
+        // sharp sewing edges (>54 degrees) while soft foam bevels are smooth.
+        const buckets=new Map(),ids=[];
+        for(let i=0;i<a.count;i++){
+          const key=[Math.round(a.getX(i)*1e5),Math.round(a.getY(i)*1e5),Math.round(a.getZ(i)*1e5)].join(',');
+          if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(i);ids.push(key);
+        }
+        const old=n.array.slice();
+        for(let i=0;i<a.count;i++){
+          let x=old[i*3],y=old[i*3+1],z=old[i*3+2],sx=0,sy=0,sz=0;
+          for(const j of buckets.get(ids[i])){
+            let px=old[j*3],py=old[j*3+1],pz=old[j*3+2];if(x*px+y*py+z*pz>.59){sx+=px;sy+=py;sz+=pz;}
+          }
+          const q=Math.hypot(sx,sy,sz);if(q>1e-8)n.setXYZ(i,sx/q,sy/q,sz/q);
+        }n.needsUpdate=true;
+        for(let i=0;i<a.count;i++){
+          let x=a.getX(i),y=a.getY(i),z=a.getZ(i),nx=n.getX(i),ny=n.getY(i),nz=n.getZ(i);
+          let u=Math.abs(nx)>.70?z:x,v=Math.abs(ny)>.7?z:y;
+          uv.setXY(i,u/.125,v/.125);const q=.97+.022*Math.sin(x*29+z*21+y*12);cols.push(q,q,q);
+        }
+        g.setAttribute('color',new T.Float32BufferAttribute(cols,3));
+        const m=new T.Mesh(g,mat);m.name=name;m.castShadow=m.receiveShadow=true;pink.add(m);return m;
+      }
+      // Base is real upholstery over a low wooden internal frame, with
+      // flat load surface and actual stitched skirts. Width .99m, seat
+      // depth .90m, total height .82m. The wood foot can intersect it.
+      const darkCord=corduroy.clone();darkCord.name='corduroyFabricRound2_base';darkCord.color.setHex(0xd8bbb2);
+      tailoredChairPanel('corduroyBase',.99,.055,[.424,.106],[[.421,.18,.28,.213,.08,.219],[-.20,.212],[-.36,.226,-.405,.18,-.405,.105],[-.39,.081,-.30,.074,-.18,.074],[.25,.074],[.40,.075,.42,.088,.424,.106]],darkCord);
+      // Broad seat and dipped seating surface. Front is soft curved foam,
+      // not an armrest or a duplicate seat. Distinct lower piping contour.
+      tailoredChairPanel('corduroySeat',1.035,.067,[.370,.233],[[.405,.278,.392,.365,.32,.393],[.15,.403,-.035,.369,-.16,.351],[-.265,.35,-.315,.317,-.337,.267],[-.313,.228,-.20,.231,-.10,.227],[.15,.217],[.32,.218,.35,.223,.370,.233]]);
+      // Back is independent sewn high cushion mounted into a structural
+      // sloped upholstered base and slanted to follow the person's back.
+      tailoredChairPanel('corduroyBackSupport',.96,.045,[-.284,.260],[[-.422,.275],[-.445,.40,-.44,.49,-.408,.548],[-.32,.53,-.25,.40,-.245,.33],[-.284,.260]],darkCord);
+      tailoredChairPanel('corduroyBack',.99,.071,[-.170,.355],[[-.190,.50,-.262,.685,-.318,.744],[-.346,.775,-.403,.785,-.430,.756],[-.470,.710,-.452,.62,-.420,.519],[-.368,.405,-.31,.354,-.255,.337],[-.209,.328,-.185,.336,-.170,.355]]);
+      // Project seam curves onto the actual upholstery surfaces. A seam
+      // cannot float in space or cut through a foam cushion. Each dart
+      // belongs to one sewn panel, never bridges two independent pieces.
+      pink.updateMatrixWorld(true);
+      function stitch(points,name,panel,axis='front',side=1,r=.0014){
+        const target=pink.getObjectByName(panel),localDir=axis==='front'?new T.Vector3(0,0,-1):new T.Vector3(-side,0,0),
+          dir=localDir.clone().transformDirection(pink.matrixWorld),pts=[];
+        for(const p of points){
+          const origin=axis==='front'?new T.Vector3(p[0],p[1],.75):new T.Vector3(side*.75,p[1],p[2]);
+          const ray=new T.Raycaster(pink.localToWorld(origin),dir,0,1.4);
+          const hit=ray.intersectObject(target,false)[0];
+          if(hit)pts.push(pink.worldToLocal(hit.point.clone()).addScaledVector(localDir,-.00075));
+        }
+        if(pts.length<2)return;
+        const path=new T.CatmullRomCurve3(pts,false),geom=new T.TubeGeometry(path,Math.max(12,pts.length*6),r,6,false),m=new T.Mesh(geom,rosePiping);m.name=name;m.castShadow=true;pink.add(m);
+      }
+      for(const x of [-.22,.22]){
+        stitch([[x,.070,0],[x,.102,0],[x,.138,0],[x,.175,0],[x,.212,0]],'corduroyFrontSewnDart','corduroyBase');
+        stitch([[x,.218,0],[x,.247,0],[x,.288,0],[x,.328,0],[x,.373,0]],'corduroyFrontSewnDart','corduroySeat');
+      }
+      for(const side of [-1,1]){
+        stitch([[0,.206,-.24],[0,.217,-.06],[0,.225,.14],[0,.236,.27]],'corduroySeatSideJoin','corduroySeat','side',side);
+        stitch([[0,.375,-.28],[0,.446,-.32],[0,.52,-.36],[0,.61,-.39],[0,.70,-.40]],'corduroyBackSideJoin','corduroyBack','side',side);
+      }
       for(let x of [-.31,.31])for(let z of [-.28,.28]){
-        cyl(.051,.044,.027,M(0x69513c,.87),x,.0135,z,24,pink).name='corduroyChairWoodGlide';cyl(.045,.045,.004,M(0x47413a,.94),x,.002,z,24,pink);
+        // Structural concealed foot runs to the underside of the deck;
+        // lower leg is genuinely in contact with the .006m rug support.
+        cyl(.045,.039,.064,M(0x69513c,.91),x,.032,z,24,pink).name='corduroyChairWoodGlide';cyl(.039,.039,.004,M(0x47413a,.94),x,.002,z,24,pink);
       }
       // The playable cloth loop's wooden barb is now physically part of the
       // nearest real lounge foot's timber cleat. Exact shared world anchor.
@@ -819,17 +971,56 @@
       plane(.425,.425,S({map:clockTex,transparent:true,roughness:.72}),0,0,.054,0,0,0,clockG);
       rod([0,-.165,.041],[0,-.32,.041],.0028,bronze,clockG);
       const pend=cyl(.037,.037,.007,M(0xb58d58,.4,.68),0,-.319,.045,36,clockG);pend.rotation.x=PI/2;
-      // Double-leaf wood door, real reveals and inlaid four-point silver motif.
-      const dG=new T.Group();dG.position.set(7.932,0,3.60);dG.rotation.y=-PI/2;dG.name='eastDoubleLeafDoor';add(dG);
-      const doorWood=archWood.clone();doorWood.color.setHex(0x9f714b);
-      box(1.145,2.16,.039,M(0x382b22,.83),0,1.08,-.012,0,dG);
-      for(let sign of [-1,1])box(.51,2.065,.034,doorWood,sign*.259,1.056,.016,0,dG);
-      for(let x of [-.566,.566])box(.054,2.16,.073,M(0x5d5043,.77),x,1.08,.002,0,dG);
-      box(1.19,.056,.073,M(0x5d5043,.77),0,2.13,.002,0,dG);
-      box(.007,2.065,.012,bronze,0,1.056,.038,0,dG);
-      const motif=new T.Shape();motif.moveTo(0,.26);motif.quadraticCurveTo(.038,.055,.226,0);motif.quadraticCurveTo(.038,-.055,0,-.26);motif.quadraticCurveTo(-.038,-.055,-.226,0);motif.quadraticCurveTo(-.038,.055,0,.26);
-      const motifMesh=new T.Mesh(new T.ExtrudeGeometry(motif,{depth:.002,bevelEnabled:false}),M(0xe5ddd0,.41,.33));motifMesh.position.set(0,1.05,.037);dG.add(motifMesh);
-      for(let sign of [-1,1]){const t=torus(.053,.0025,M(0x5b5147,.44,.55),sign*.047,1.05,.041,0,0,0,dG);t.scale.y=.42;}
+      // Full-size true double door: clear aperture 1500 × 2260mm,
+      // 55mm timber frame, 47mm leaves with 3 real hinges each, pull
+      // handles, sill clearance, correct inward sweep. No backing panel.
+      const dG=new T.Group();dG.position.set(entry.centerX,0,entry.centerZ);dG.rotation.y=-PI/2;dG.name='eastDoubleLeafDoor';add(dG);
+      const doorWood=archWood.clone();doorWood.color.setHex(0x9f714b);doorWood.name='deskDoorWood';
+      const frameWood=archWood.clone();frameWood.color.setHex(0x735338);frameWood.name='deskDoorFrameWood';
+      const metal=M(0x9b8977,.38,.74),plateMat=M(0x635444,.45,.57),stopMat=M(0x4f3c2c,.84);
+      const W=entry.clearWidth,H=entry.clearHeight,F=entry.frameWidth,thick=entry.leafThickness,clearSill=.009,
+        w=W/2-.031,h=H-.016,hingeZ=entry.centerX-entry.hingeX,leafNodes=[];
+      for(const sign of [-1,1]){
+        box(F,H+F,.260,frameWood,sign*(W+F)/2,(H+F)/2,-.09,0,dG).name='eastDoorJambTimber';
+        // Stop and weather strip belong to frame, not the open throat.
+        box(.024,H,.013,stopMat,sign*(W/2-.012),H/2,-.035,0,dG).name='eastDoorJambStop';
+        const pivot=new T.Group();pivot.name='eastDoorPivot'+(sign<0?'North':'South');
+        pivot.position.set(sign*(W/2-.027),0,hingeZ);dG.add(pivot);leafNodes.push({sign,pivot});
+        const cx=-sign*w/2,free=-sign*(w-.010),face=thick/2;
+        const leaf=box(w,h,thick,doorWood,cx,clearSill+h/2,0,0,pivot);leaf.name='eastDoorLeafWood';
+        // Separate perimeter grain/join lines, physically thin timber panels.
+        for(const sgn of [-1,1]){
+          box(.019,h-.020,.0028,frameWood,cx+sgn*(w/2-.018),clearSill+h/2,face+.0013,0,pivot).name='eastDoorLeafStile';
+          box(w-.022,.020,.0028,frameWood,cx,clearSill+(sgn>0?h-.016:.016),face+.0013,0,pivot).name='eastDoorLeafRail';
+        }
+        // Each hinge barrel is exactly on the vertical pivot axis; the
+        // mounting plates meet the leaf and the frame on the jamb.
+        for(const y of [.245,H*.50,H-.243]){
+          cyl(.012,.012,.098,metal,0,y,0,24,pivot).name='eastDoorHingeBarrel';
+          box(.054,.078,.004,metal,-sign*.026,y,.012,0,pivot).name='eastDoorLeafHingePlate';
+          box(.090,.077,.004,metal,sign*(W/2+.005),y,hingeZ,0,dG).name='eastDoorJambHingePlate';
+          cyl(.008,.008,.006,plateMat,0,y+.051,0,20,pivot);
+        }
+        // Paired functional pull handles with actual return posts into
+        // both leaf faces. Handles at conventional 1.05m height.
+        const hx=-sign*(w-.076);
+        for(const side of [-1,1]){
+          box(.043,.219,.004,plateMat,hx,1.05,side*(face+.002),0,pivot).name='eastDoorHandleBackplate';
+          for(const yy of [.972,1.128])rod([hx,yy,side*(face+.002)],[hx,yy,side*(face+.052)],.009,metal,pivot,18);
+          rod([hx,.972,side*(face+.052)],[hx,1.128,side*(face+.052)],.012,metal,pivot,22).name='eastDoorPullHandle';
+        }
+        box(.003,.042,.029,metal,free,1.02,0,0,pivot).name='eastDoorLatchPlate';
+        // Original four-point motif is intentionally split onto the two
+        // actual leaves, never hangs across a temporarily open gap.
+        const motif=new T.Shape();motif.moveTo(0,.21);motif.quadraticCurveTo(sign*.035,.052,sign*.19,0);motif.quadraticCurveTo(sign*.035,-.052,0,-.21);motif.lineTo(0,.21);
+        const motifMesh=new T.Mesh(new T.ExtrudeGeometry(motif,{depth:.0015,bevelEnabled:false}),M(0xe5ddd0,.53,.28));motifMesh.position.set(free,1.37,face+.002);motifMesh.name='eastDoorSplitMotif';pivot.add(motifMesh);
+      }
+      box(W+2*F,F,.260,frameWood,0,H+F/2,-.09,0,dG).name='eastDoorFrameHeader';
+      // Flush joint, no rail or hidden threshold collider in the opening.
+      box(W,.003,.260,M(0x8d8274,.57,.43),0,.0015,-.09,0,dG).name='eastDoorFlushThreshold';
+      const setDegrees=deg=>{const a=Math.max(0,Math.min(92,deg))*PI/180;for(const {sign,pivot} of leafNodes)pivot.rotation.y=sign*a;dG.updateMatrixWorld(true);return a;};
+      dG.userData.entryMetrics={center:[entry.centerX,entry.centerZ],clearWidth:W,clearHeight:H,leafWidth:w,leafThickness:thick,hingeX:entry.hingeX,nominalMaxSwingRadius:Math.hypot(w,.088),defaultDegrees:entry.openDegrees,clearSill};
+      setDegrees(entry.openDegrees);hooks.entryDoor={group:dG,leaves:leafNodes.map(o=>o.pivot),setDegrees};
       // Segmented bamboo height-marker pole and nodes at the reference corner.
       const bam=M(0xbf945b,.81),nodeMat=M(0x967049,.87),bx=7.55,bz=-3.86;
       for(let i=0;i<8;i++){cyl(.039-i*.0008,.041-i*.0008,.307,bam,bx,.155+i*.312,bz,28);torus(.041-i*.0008,.0023,nodeMat,bx,.312*(i+1),bz,PI/2,0,0);}
@@ -1032,7 +1223,7 @@
       // separate upholstered cushions resting inside. No floating sphere
       // seat or cartoon plastic-ball silhouette.
       {
-        const ec=ob('egg_chair'),grp=new T.Group();grp.position.set(ec.x,0,ec.z);grp.rotation.y=-2.15;grp.name='eggChairStructure';add(grp);
+        const ec=ob('egg_chair'),grp=new T.Group();grp.position.set(ec.x,0,ec.z);grp.rotation.y=-2.74;grp.name='eggChairStructure';add(grp);
         const shellM=new T.MeshPhysicalMaterial({name:'eggChairFibreglassLacquer',color:0xa83f22,roughness:.42,metalness:.02,specularIntensity:.38,clearcoat:.29,clearcoatRoughness:.36,envMapIntensity:.43,side:T.DoubleSide});
         const innerM=new T.MeshPhysicalMaterial({name:'eggChairUpholstery',color:0xb6784f,map:TX.v6hessianColor,normalMap:TX.v6hessianNormal,roughness:.99,specularIntensity:.12,sheen:.16,sheenColor:0xac815f,envMapIntensity:.18,vertexColors:true});
         innerM.normalScale.set(.52,.52);
@@ -1175,11 +1366,11 @@
       ao(2.11, 1.87, 0.78, 0.76, 0.68);     // pink chair
       ao(5.38, 0.52, 1.05, 1.95, 0.6);      // desk
       ao(-0.85, -4.25, 5.2, 0.5, 0.55);     // console
-      ao(2.4, 4.3, 0.85, 0.38, 0.55); ao(-1.3, 4.3, 0.75, 0.38, 0.55); ao(-3.4, 4.25, 0.9, 0.38, 0.5); ao(0.5, 3.6, 0.5, 0.5, 0.55); ao(6.55, 3.55, 0.6, 0.6, 0.55);
+      ao(2.4, 4.3, 0.85, 0.38, 0.55); ao(-1.3, 4.3, 0.75, 0.38, 0.55); ao(-3.4, 4.25, 0.9, 0.38, 0.5); ao(0.5, 3.6, 0.5, 0.5, 0.55); {const ec=ob('egg_chair');ao(ec.x,ec.z,.6,.6,.55);}
       // 墙脚暗边（线性渐变条）
       const baseTex = canvasTex(8, 64, (g, w, h) => { const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = grd; g.fillRect(0, 0, w, h); });
       const wmS = () => new T.MeshBasicMaterial({ map: baseTex, transparent: true, depthWrite: false, opacity: 0.8 });
-      for(const pl of [plane(16.2,.45,wmS(),0,.225,-4.492,0,0,0),plane(16.2,.45,wmS(),0,.225,4.492,0,PI,0),plane(8.98,.45,wmS(),7.99,.225,0,0,-PI/2,0)]){pl.userData.nonSolidDecal=true;pl.name='wallShadowDecal';}
+      for(const pl of [plane(16.2,.45,wmS(),0,.225,-4.492,0,0,0),plane(16.2,.45,wmS(),0,.225,4.492,0,PI,0),plane(entryRough0+4.45,.45,wmS(),7.99,.225,(entryRough0-4.45)/2,0,-PI/2,0),plane(4.49-entryRough1,.45,wmS(),7.99,.225,(4.49+entryRough1)/2,0,-PI/2,0)]){pl.userData.nonSolidDecal=true;pl.name='wallShadowDecal';}
     }
 
     /* ================= 六个 3cm 小人标记 ================= */

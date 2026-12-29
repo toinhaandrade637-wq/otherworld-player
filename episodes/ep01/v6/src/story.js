@@ -193,6 +193,14 @@
  // interaction mode. Shared furniture floorHeight remains unchanged.
  function actorHeight(id,t,p){
   const [x,z]=p,h=floorHeight(p);
+  // Director's actual woven ramp support, matching the same physical
+  // surface profile as stage-view.updateCloth. Foot-level queries and
+  // body roots both use it; actors no longer stand through the linen.
+  if(t>=88&&t<403&&x>=-3.865&&x<=-3.785){
+   const u=(x+3.865)/.080,w=.050+.025*u*u,v=Math.abs((z-.35)*2/w);
+   if(v<=1){const edge=v**3,pressed=t>=110&&t<380,tension=t>=95&&t<380;
+    return h+.0013+.0044*u+(pressed?.0002:.005)*Math.sin(u*Math.PI/2)*edge+(tension?0:.0025)*Math.sin(Math.PI*u)*(1-edge);}
+  }
   if(id==='aye'&&t>=690&&t<=773)return Math.max(h,.005*clamp((x-(pod.x-.09))/.030));
   if(Math.abs(z-A.lever[1])<=.012&&x>=A.lever[0]-.028&&x<=A.lever[0]+.0255)return Math.max(h,.005*clamp((x-(A.lever[0]-.028))/.0125));
   return h;
@@ -222,9 +230,9 @@
    if(id==='aye'&&t>=380&&t<395)kind='kneel';
    if(id==='lin'&&t>=329&&t<385)kind='listen';
    if(t>=80&&t<88.3&&id==='cheng'){let u=t<84?0:Math.min(1,(t-84)/4),angle=u*.95;kind=u<.4?'floorPress':'reach';hand='R';target=[-3.87+.022*Math.cos(angle),floorHeight(p)+.009+.022*Math.sin(angle),.35];}
-   if(t>=95&&t<330&&id==='chen'){kind='floorPress';hand='R';target=[-3.855,floorHeight(p)+.004,.389];}
-   if(t>=100&&t<330&&id==='zhou'){kind='floorPress';hand='R';target=[-3.791,floorHeight(p)+.004,.314];}
-   if(t>=100&&t<330&&id==='ji'){kind='floorPress';hand='R';target=[-3.791,floorHeight(p)+.004,.35];}
+   if(t>=95&&t<330&&id==='chen'){kind='floorPress';hand='R';target=[-3.855,Math.max(floorHeight(p)+.004,actorHeight(id,t,[-3.855,.389])+.0005),.389];}
+   if(t>=100&&t<330&&id==='zhou'){kind='floorPress';hand='R';target=[-3.791,Math.max(floorHeight(p)+.004,actorHeight(id,t,[-3.791,.314])+.0005),.314];}
+   if(t>=100&&t<330&&id==='ji'){kind='floorPress';hand='R';target=[-3.791,Math.max(floorHeight(p)+.004,actorHeight(id,t,[-3.791,.35])+.0005),.35];}
    if(t>=330&&t<380&&id==='aye'){kind='floorPress';hand='R';target=[-3.82,floorHeight(p)+.005,.329];}
   }
   if(t>=477&&t<480&&id!=='aye')kind='crouch';
@@ -278,7 +286,7 @@
  // room. These are director labels and gaze targets, never scored interactions.
  const taskRoles=[
   [-11,0,{aye:'等周之之的出发手势',zhou:'确认退路、发号预备',cheng:'观察地板缝和尺度',ji:'确认脚下绿边',chen:'观察棕线与避险点',lin:'比对地缝与腕环'}],
-  [0,52,{aye:'先行探路，停步听口令',zhou:'领队信号、控制间距',cheng:'沿安全侧观察光影',ji:'寻找轴和布端',chen:'读扫地机路线和节拍',lin:'确认安全外路'}],
+  [0,52,{aye:'沿队伍外侧布带牵轴，停步听口令',zhou:'领队信号、控制间距',cheng:'沿安全侧观察光影',ji:'确认轴端和布带余量',chen:'读扫地机路线和节拍',lin:'确认安全外路'}],
   [52,403,{aye:'试抬、卷轴、收第一芯',zhou:'送布并稳短端',cheng:'翻底板、测齿缝、看反光',ji:'压住短端',chen:'椅脚支点与布桥',lin:'比缝宽，组织空轴往返'}],
   [403,495,{aye:'运第一芯回垫',zhou:'引导返程、听猫',cheng:'观察猫眼和反光',ji:'稳定运输轴',chen:'轴侧支援，确认芯片',lin:'检查接收状态'}],
   [495,690,{aye:'跟轴赴桌、返身救轴',zhou:'持布指路、发回撤信号',cheng:'观察书桌斜缝',ji:'调运输带张力',chen:'观察扫地机转向',lin:'查绕带方法'}],
@@ -363,10 +371,22 @@
 
  function interval(a,b,t,t0,t1){return lerp(a,b,Math.max(0,Math.min(1,(t-t0)/(t1-t0))));}
  function convoy(t){let p=at('zhou',t).p;return [p[0]-offsets.zhou[0],p[1]-offsets.zhou[1]];}
+ // Preparation is physically outside the two central actor feet. Aye
+ // takes the cloth puller's role; the shaft leaves the mat only after
+ // leg clearance, follows the outer lane, and settles at the original
+ // first-puzzle mouth before the calibrated 71s hand marks.
+ const initialSpool=[-3.754,2.810],approachSpool=[[52,[-3.86,.28]],[55,[-3.90,.29]],[59,[-3.90,.43]],[63,[-3.82,.43]],[67.1,[-3.82,.43]],[70.1,[-3.82,.35]]];
  function propSpool(t){
   const g=A.green,so=A.sofa,desk=A.desk,cat=A.cat,safe=[3.50,1.335],slot=[-3.94,.35],mouth=[-3.82,.35];
-  if(t<52)return convoy(t);
-  if(t<58)return interval(so,mouth,t,52,58);if(t<110)return mouth;
+  if(t<.32)return initialSpool.slice();
+  if(t<1.6){
+   const u=(t-.32)/1.28,h0=2*u*u*u-3*u*u+1,h1=-2*u*u*u+3*u*u,hv=u*u*u-u*u;
+   const end=add(convoy(1.6),[-.06,-.07]),m=convoy(1.59),n=convoy(1.61);
+   return initialSpool.map((p,i)=>h0*p+h1*end[i]+hv*1.28*(n[i]-m[i])/.02);
+  }
+  if(t<52)return add(convoy(t),[-.06,-.07]);
+  if(t<70.1){for(let i=1;i<approachSpool.length;i++){const [a,p]=approachSpool[i-1],[b,q]=approachSpool[i];if(t<=b)return interval(p,q,t,a,b);}}
+  if(t<110)return mouth;
   if(t<126)return interval(mouth,slot,t,110,126);
   if(t<144)return interval(slot,mouth,t,126,144);
   if(t<280)return mouth;
@@ -400,11 +420,11 @@
  // Director transport is a visible cloth loop attached to an actual
  // actor grip and projected shaft end, not a floating object following a camera.
  function directorTowAt(t,players){
-  const intervals=[[0,52,'ji'],[403,409.2,'ji'],[409.2,477,'aye'],[495,630,'aye'],[790,935,'aye'],[1005,1128,'ji'],[1631,1750,'aye']];
+  const intervals=[[.32,70.1,'aye'],[403,409.2,'ji'],[409.2,477,'aye'],[495,630,'aye'],[790,935,'aye'],[1005,1128,'ji'],[1631,1750,'aye']];
   const run=intervals.find(v=>t>=v[0]&&t<v[1]);if(!run)return null;
   const id=run[2],a=players[id],p=propSpool(t),dx=p[0]-a.p[0],dz=p[1]-a.p[1],l=Math.hypot(dx,dz)||1;
   const grip=[a.p[0]+dx/l*.009,a.y+.021,a.p[1]+dz/l*.009];
-  const m=propSpool(Math.max(0,t-.025)),n=propSpool(Math.min(1800,t+.025)),vx=n[0]-m[0],vz=n[1]-m[1],yaw=Math.hypot(vx,vz)>1e-7?Math.atan2(-vz,vx):0,ax=Math.sin(yaw),az=Math.cos(yaw);
+  const m=propSpool(Math.max(0,t-.025)),n=propSpool(Math.min(1800,t+.025)),vx=n[0]-m[0],vz=n[1]-m[1],yaw=t>=52&&t<70.1?0:Math.hypot(vx,vz)>1e-7?Math.atan2(-vz,vx):0,ax=Math.sin(yaw),az=Math.cos(yaw);
   const u=Math.max(-.0205,Math.min(.0205,(a.p[0]-p[0])*ax+(a.p[1]-p[1])*az));
   const shaft=[p[0]+ax*u,floorHeight(p)+.0052,p[1]+az*u];
   a.hand='R';a.target=grip;a.amount=1;a.transport=true;

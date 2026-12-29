@@ -1,0 +1,141 @@
+{
+  "events": [
+    {
+      "id": "aye",
+      "op": "lift",
+      "ok": true,
+      "msg": "手确实碰到沙发支撑；远重于三厘米人物，沙发不动。",
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "flip",
+      "ok": true,
+      "msg": "手掌握住活动边，随实际铰轴开启。",
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": true,
+      "msg": "实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。",
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "skillStop",
+      "ok": true,
+      "msg": "能力已停止（已消耗一次）",
+      "blocked": null
+    },
+    {
+      "id": "chen",
+      "op": "hold",
+      "ok": true,
+      "msg": "陈默的手已固定布带",
+      "blocked": null
+    },
+    {
+      "id": "zhou",
+      "op": "hold",
+      "ok": true,
+      "msg": "周之之的手已固定布带",
+      "blocked": null
+    },
+    {
+      "id": "ji",
+      "op": "hold",
+      "ok": true,
+      "msg": "纪衡的手已固定布带",
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "reflector",
+      "ok": true,
+      "msg": "程希开始独立步行",
+      "blocked": null
+    },
+    {
+      "id": "cheng",
+      "op": "light",
+      "ok": true,
+      "msg": "反光片接收无遮挡顶光，入射与出射方向实际计算；猫循光斑接近。",
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "probeIn",
+      "ok": true,
+      "msg": "轴由接触推入斜坡，保持布带支点。",
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "probeBack",
+      "ok": true,
+      "msg": "手碰布端，三端保持张力，轴沿卡口逆向滚回",
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "loadIn",
+      "ok": true,
+      "msg": "轴由接触推入斜坡，保持布带支点。",
+      "blocked": null
+    },
+    {
+      "id": "aye",
+      "op": "loadBack",
+      "ok": true,
+      "msg": "手碰布端，三端保持张力，轴沿卡口逆向滚回",
+      "blocked": null
+    }
+  ],
+  "first": {
+    "state": "onAxle",
+    "p": [
+      -3.94,
+      0.35
+    ],
+    "owner": null,
+    "wind": 1
+  },
+  "flip": 0.95,
+  "pawPressed": true,
+  "reflection": {
+    "source": [
+      -3.15,
+      2.62,
+      0.8
+    ],
+    "mirror": [
+      -3.56,
+      0.019,
+      0.35
+    ],
+    "hit": [
+      -3.786345412318747,
+      0.01604766853497287,
+      0.3854279775803256
+    ],
+    "incoming": [
+      -0.15348378183382314,
+      -0.9736861379262777,
+      -0.16845780932980586
+    ],
+    "out": [
+      -0.9878890272651792,
+      -0.012885509051284716,
+      0.15462610861541948
+    ],
+    "normal": [
+      -0.6355350182948482,
+      0.7318056167469339,
+      0.24608084000711375
+    ],
+    "cosine": 1.0000000000000002
+  },
+  "aperture": true,
+  "noDirectorCredit": true
+}

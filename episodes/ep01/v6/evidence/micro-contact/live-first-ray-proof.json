@@ -1,0 +1,150 @@
+{
+  "lookOnly": null,
+  "calls0": 145,
+  "calls1": 146,
+  "stats": {
+    "shadows": 24,
+    "soles": 11,
+    "body": 0,
+    "props": 2,
+    "static": 11,
+    "vertices": 4719,
+    "lifted": 0,
+    "penetrating": 1,
+    "sourceGaps": [
+      {
+        "name": "aye/L shoe",
+        "kind": "soles",
+        "gapMm": 0.475,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "aye/R shoe",
+        "kind": "soles",
+        "gapMm": 0.475,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "zhou/L shoe",
+        "kind": "soles",
+        "gapMm": 0.1,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "zhou/R shoe",
+        "kind": "soles",
+        "gapMm": 0.1,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "cheng/L shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "cheng/R shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "ji/L shoe",
+        "kind": "soles",
+        "gapMm": -5.717,
+        "valid": false,
+        "reason": "penetration"
+      },
+      {
+        "name": "ji/R shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chen/L shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chen/R shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "lin/L shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "lin/R shoe",
+        "kind": "soles",
+        "gapMm": 0,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "A15_transportAxis42mm",
+        "kind": "props",
+        "gapMm": 0.8,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chip_1",
+        "kind": "props",
+        "gapMm": 0.025,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chip_2",
+        "kind": "props",
+        "gapMm": 0.05,
+        "valid": true,
+        "reason": "contact"
+      },
+      {
+        "name": "chip_3",
+        "kind": "props",
+        "gapMm": 0.05,
+        "valid": true,
+        "reason": "contact"
+      }
+    ]
+  },
+  "look": {
+    "longwood": 4,
+    "endwood": 2,
+    "metal": 7
+  },
+  "rays": [
+    8,
+    18,
+    20,
+    14,
+    14,
+    19,
+    14
+  ],
+  "stateUnchanged": true,
+  "supportRaySamples": {
+    "supportHit": 31,
+    "close": 30,
+    "largest": 0.002240000373683871
+  },
+  "updateMs": 10.100000001490116
+}

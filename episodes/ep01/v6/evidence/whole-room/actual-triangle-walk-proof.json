@@ -75,6 +75,9 @@
     ],
     "height": 1.55,
     "radius": 0.19,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
     "yaw": 0,
     "pitch": -0.10500093883156579,
     "clearance": 0.19999999999997842,
@@ -89,6 +92,9 @@
     ],
     "height": 0.027,
     "radius": 0.012,
+    "speed": 0.095,
+    "locked": false,
+    "moving": false,
     "yaw": 1.5707963267948966,
     "pitch": -0.16780134167652097,
     "clearance": 1.1922205101854488,
@@ -103,6 +109,9 @@
     ],
     "height": 0.027,
     "radius": 0.012,
+    "speed": 0.095,
+    "locked": false,
+    "moving": false,
     "yaw": 3.141592653589793,
     "pitch": -0.16780134167652097,
     "clearance": 1.0594356998078123,
@@ -110,12 +119,12 @@
   },
   "clockUnchanged": true,
   "actualOccupancy": {
-    "meshCount": 197,
+    "meshCount": 263,
     "types": {
       "human": {
-        "triangles": 196446,
-        "bins": 475,
-        "activeMeshes": 175,
+        "triangles": 188704,
+        "bins": 589,
+        "activeMeshes": 225,
         "body": [
           0.045,
           1.74
@@ -123,9 +132,9 @@
         "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
       },
       "micro": {
-        "triangles": 9414,
-        "bins": 839,
-        "activeMeshes": 60,
+        "triangles": 11070,
+        "bins": 1352,
+        "activeMeshes": 81,
         "body": [
           0.002,
           0.039

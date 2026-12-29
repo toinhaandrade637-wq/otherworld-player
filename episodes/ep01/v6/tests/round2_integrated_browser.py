@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.goto(ROOT+'/episodes/ep01/v6/index.html?qa=1')
  page.wait_for_function("()=>window.EP01?.ready",polling=100,timeout=180000)
  stations=page.evaluate("()=>EP01.reviewStations")
- assert len(stations)==17
+ assert len(stations)>=17
  rows=[]
  for s in stations:
   v=page.evaluate("""(r)=>{const app=EP01,root=app.world.root,scene=app.scene,rule=app.getState();

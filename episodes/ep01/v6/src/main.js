@@ -7,7 +7,7 @@
   const T = window.THREE, L = window.EP01Layout, Game = window.EP01Game, Space=window.EP01Space, Story=window.EP01Story;
   const $ = id => document.getElementById(id);
   const CAMERAS = L.CAMERAS;
-  let activeCamId = CAMERAS[0].id, activeReviewId=null, playWhole=false, walkView=null;
+  let activeCamId = CAMERAS[0].id, activeReviewId=null, playWhole=false, walkView=null, liveFocus=false, livePaths=false, livePathGroup=null, lastPathDraw=-Infinity;
 
   /* ---------- 观感贴图（概念图裁切 /assets/tex，look-dev 临时材质） ---------- */
   const TEX_FILES = ['concrete_wide', 'concrete_panel', 'rattan_clean', 'slats', 'door', 'courtyard', 'rug2', 'wood_cabinet', 'tapestry', 'greenmat',
@@ -59,7 +59,8 @@
     const el = $('loading'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
     throw e;
   }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const basePixelRatio=Math.min(2, window.devicePixelRatio || 1);let walkRatio=basePixelRatio,renderMs=0,slowFrames=0,fastFrames=0;
+  renderer.setPixelRatio(basePixelRatio);
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .88;
@@ -94,13 +95,15 @@
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
   if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
   const TX = await loadTextures();
-  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-white-clay")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
+  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-physical3-cat")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;
   const stageView=window.EP01StageView.create(T,L,Story,world,TX);
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
+  const microAO=window.EP01MicroContact?.create(T,scene,world,stageView,Story,L).attach();
+  let microLook=window.EP01MicroLook?.apply(T,stageView);
 
   /* ---------- 机位 / 轨道控制 ---------- */
   const target = new T.Vector3();
@@ -108,6 +111,7 @@
   let dirty = true;
 
   function applyCameraPreset(id, keepOrbit) {
+    liveFocus=false;
     if(walkView?.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
     const c = CAMERAS.find(x => x.id === id) || CAMERAS[0];
     activeCamId = c.id;
@@ -145,14 +149,26 @@
   // Room inspection checks actual tagged furniture triangles in addition
   // to the conservative layout contract. This is separate from game hazard.
   const roomOccupancy=new window.EP01PhysicalSpace.SceneOccupancy(T,world);
+  const actorCamera=new window.EP01ActorCamera.ActorCamera(T,roomOccupancy.meshes,stageView.stage,hooks.cat);
   function surveyClear(p,r,h,mode){if(!roomOccupancy.test(p,r,mode))return false;if(mode==='micro'){let desk=microDeskClearance(p,r,h);if(desk===false)return false;}return true}
-  walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear);
+  function entrySurvey(p,r){
+    const e=L.ENTRY;if(!e)return false;const [x,z]=p,wall=L.ROOM.x1,north=e.centerZ-e.clearWidth/2-e.frameWidth-.065,south=e.centerZ+e.clearWidth/2+e.frameWidth+.065;
+    // Only a true door opening can cross the original core boundary. The
+    // short L-shaped physical foyer has actual walls and continuous floor.
+    if(x>=wall-r-.03&&x<=wall+.03&&Math.abs(z-e.centerZ)<=e.clearWidth/2-r)return true;
+    if(x<wall)return false;
+    const straight=x<=e.hallEndX-r&&z>=north+r&&z<=south-r;
+    const turn=x>=e.hallEndX-.90+r&&x<=e.hallEndX-r&&z>=1.42+r&&z<=north+r;
+    return straight||turn;
+  }
+  walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear,entrySurvey);
   function refreshWalk(){
-    const w=walkView.state();const el=$('walkReadout');if(el)el.textContent=w.active?('步行浏览 · '+(w.mode==='micro'?'3cm':'1.55m')+' 眼高 · X '+w.p[0].toFixed(2)+'m Z '+w.p[1].toFixed(2)+'m'+(w.lastStop?' · '+w.lastStop:'')+' · WASD/方向键，拖动看向'):'固定机位 · 可进入实景步行';
+    const w=walkView.state();const el=$('walkReadout');if(el)el.textContent=w.active?('步行浏览 · '+(w.mode==='micro'?'3cm':'1.55m')+' 眼高 · X '+w.p[0].toFixed(2)+'m Z '+w.p[1].toFixed(2)+'m'+(w.lastStop?' · '+w.lastStop:'')+' · '+w.speed.toFixed(2)+'m/s · '+(w.locked?'鼠标自由转向，Esc退出':'WASD/方向键，拖动看向')):'固定机位 · 可进入实景步行';
   }
   function walkCommand(cmd){
-    if(cmd==='start'||cmd==='micro'){storyPlaying=false;playWhole=false;storyActor='';$('storyActor').value='';localSun.visible=false;world.ceiling.visible=true;renderer.shadowMap.autoUpdate=liveMode;renderer.shadowMap.needsUpdate=true;let ok=walkView.begin(cmd==='micro'?'micro':'human');refreshWalk();return ok;}
+    if(cmd==='start'||cmd==='micro'){liveFocus=false;storyPlaying=false;playWhole=false;storyActor='';$('storyActor').value='';localSun.visible=false;world.ceiling.visible=true;renderer.shadowMap.autoUpdate=liveMode;renderer.shadowMap.needsUpdate=true;let ok=walkView.begin(cmd==='micro'?'micro':'human');refreshWalk();return ok;}
     if(cmd==='stop'){if(!walkView.active)return false;walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;applyCameraPreset(activeCamId);refreshWalk();return true;}
+    if(cmd==='speedSlow')return walkView.setSpeed(.55);if(cmd==='speedNormal')return walkView.setSpeed(1);if(cmd==='speedFast')return walkView.setSpeed(1.65);if(cmd==='mouse')return walkView.requestMouse();
     return walkView.step(cmd);
   }
   (function controls() {
@@ -160,6 +176,7 @@
     el.addEventListener('pointerdown', e => { if(walkView?.active)return;drag = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); });
     el.addEventListener('pointermove', e => {
       if(walkView?.active||!drag) return;
+      liveFocus=false;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
       orbitTheta -= dx * 0.006;
       orbitPhi = Math.max(0.06, Math.min(Math.PI - 0.06, orbitPhi - dy * 0.006));
@@ -168,7 +185,7 @@
     const up = e => { if(walkView?.active)return;drag = null; try { el.releasePointerCapture(e.pointerId); } catch (_) {} };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     el.addEventListener('wheel', e => {
-      e.preventDefault();if(walkView?.active)return;
+      e.preventDefault();if(walkView?.active)return;liveFocus=false;
       orbitR = Math.max(0.05, Math.min(60, orbitR * Math.exp(e.deltaY * 0.0012)));
       updateOrbit();
     }, { passive: false });
@@ -177,7 +194,7 @@
   /* ---------- 规则引擎 ---------- */
   const game = new Game();
   let clockOn = false;            // 真实时间驱动主钟（可暂停）
-  let lastNow = performance.now();
+  let lastNow = performance.now(),hiddenAt=null;
   let preview=null, scoutLine=null;
   let stagePaths=null;
   const qaManual=new URLSearchParams(location.search).get('qa')==='1';
@@ -272,7 +289,7 @@
     ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footCatch'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
     hand:(id,hand)=>stageView.cast.handWorld(stageView.actors[id],hand)?.toArray()
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&liveMode){if(live.rescueContact){live.release(live.rescueContact.id);live.message='页面离开可见状态，连续按压中断，救援归零';}if(finalLive?.op)finalLive.cancel('页面离开可见状态，实体动作中断');}});
+
   function physicalKeySeated(){
     const k=stageView.key;if(!k.visible)return false;k.updateWorldMatrix(true,false);
     const tip=k.localToWorld(new T.Vector3(.0095,.001,0)),target=new T.Vector3(Story.anchors.lock[0],L.GREEN_MAT.h+.003,Story.anchors.lock[1]);
@@ -281,52 +298,82 @@
   const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated});
   function liveSample(){return finalLive.decorate(live.sample())}
   function liveState(){return {...live.snapshot(),final:finalLive.snapshot()}}
-  function liveStep(dt){
-    if(!Number.isFinite(dt)||dt<=0)return liveState();
-    // A verified final contact has a real completion instant. Split a slow
-    // frame at that instant so a 30:00.000 palm is valid but any later one
-    // fails; a render frame extending past the deadline cannot erase it.
-    const o=finalLive.op,remaining=o?.verified?Math.max(0,o.duration-o.elapsed):Infinity;
-    if(dt<=.75&&remaining>1e-9&&remaining<dt-1e-9){
-      finalLive.beforeTick(remaining);live.tick(remaining);liveRender();
-      if(live.game.phase==='running'){const tail=dt-remaining;finalLive.beforeTick(tail);live.tick(tail);liveRender();}
-    }else{finalLive.beforeTick(dt);live.tick(dt);liveRender()}
-    refreshLive();return liveState();
+  function liveStep(dt,observed=true){
+    // Every observed ≤75ms interval actually updates the actor/prop mesh,
+    // then measures hands/soles/optical contacts before the next substep.
+    window.EP01ObservedStep.advance(dt,observed,
+      h=>{finalLive.beforeTick(h);live.tick(h);liveRender(false)},
+      ()=>{const o=finalLive.op;return o?.verified?Math.max(0,o.duration-o.elapsed):Infinity},
+      ()=>['prep','gap','running'].includes(live.game.phase));
+    if(liveFocus)followLiveActor(liveSample());refreshLive();return liveState();
   }
-  function liveRender(){let q=liveSample();stageView.render(q);if(hooks.robot){const p=Space.robotPosition(q.t);hooks.robot.position.set(p[0],0,p[1]);}scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();dirty=true;return r||f}
+  function followLiveActor(q){
+    if(!liveMode||!liveFocus||walkView?.active)return false;
+    let path=actorCamera.frame(stageView.actors[liveActor],q.players[liveActor]);
+    if(!path)return false;
+    camera.position.copy(path.pos);target.copy(path.at);camera.lookAt(target);
+    camera.fov=58;camera.near=.00035;camera.updateProjectionMatrix();
+    let off=path.pos.clone().sub(target);orbitR=off.length();orbitTheta=Math.atan2(off.x,off.z);orbitPhi=Math.acos(Math.max(-1,Math.min(1,off.y/orbitR)));
+    world.ceiling.visible=true;localSun.visible=true;localSun.target.position.copy(target);localSun.position.copy(target).add(new T.Vector3(-.75,1.2,.75));dirty=true;return true;
+  }
+  function liveRender(visual=true){let q=liveSample();stageView.render(q);if(hooks.robot){const p=Space.robotPosition(q.t);hooks.robot.position.set(p[0],0,p[1]);}scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
+  function clearLivePaths(){
+   if(livePathGroup){scene.remove(livePathGroup);livePathGroup.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});livePathGroup=null;}
+  }
+  function drawLivePaths(force=false){
+   if(!liveMode||!livePaths){clearLivePaths();return;}
+   const now=performance.now();if(!force&&now-lastPathDraw<180)return;lastPathDraw=now;clearLivePaths();
+   livePathGroup=new T.Group();livePathGroup.name='EP01ActualQueuedRoutes';
+   const colors=[0xd25835,0xd8ba71,0x976bb3,0xc93636,0x4284b5,0x9da8b1];
+   Story.ids.forEach((id,i)=>{const a=live.actors[id],points=[];if(!a?.path?.length)return;const p=[a.p,...a.path];for(let j=1;j<p.length;j++){const v=p[j-1],w=p[j];points.push(new T.Vector3(v[0],Story.floorHeight(v)+.012,v[1]),new T.Vector3(w[0],Story.floorHeight(w)+.012,w[1]));}
+    const line=new T.LineSegments(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:colors[i],transparent:true,opacity:id===liveActor?1:.65,depthTest:true,depthWrite:false}));livePathGroup.add(line);});
+   scene.add(livePathGroup);dirty=true;
+  }
   function refreshLive(){
    const q=live.snapshot(),s=q.rule;
    $('liveBody').hidden=!liveMode;
    if(!liveMode)return;
-   $('liveReadout').textContent=q.message+'\n'+'芯片 '+s.chipsIn+'/3 · '+Story.names[liveActor]+' 能力 '+q.players[liveActor].charges+'/2 · '+(q.skill?'剩 '+Math.max(0,q.skill.until-s.elapsed).toFixed(1)+'s':'未释放')+'\n'+'翻板 '+Math.round(q.flip/.95*100)+'% · 布端 '+Object.keys(q.cloth).length+'/3 · 爪 '+(q.pawPressed?'压实':'未压')+' · 空轴 '+(q.probeDone?'往返完成':q.probeIn?'进入':'未探')+' · 首芯 '+q.first.state+' · 第二芯 '+q.second.stage+'／倒卷 '+q.second.turns.toFixed(2)+'圈'+(q.third?' · 第三芯 '+q.third.stage:'')+'\n出局 '+s.outCount+' · 救援 '+s.rescue.progress.toFixed(2)+'/45s · 挡板 '+Math.round((q.pod.door-.005)*1000)+'mm'+(q.pod.green?' · 绿灯':'')+'\n钥 '+(s.keyInserted?'已插':s.keyTakenBy?'持有人 '+Story.names[s.keyTakenBy]:s.keyReady?'已解锁':'未解锁')+' · 本人掌印 '+Object.values(s.palms).filter(v=>v!=null).length+'/6';
+   if($('liveFocus'))$('liveFocus').textContent=liveFocus?'退出人物跟随':'近身跟随当前人物';
+   if($('livePathToggle'))$('livePathToggle').textContent=livePaths?'隐藏实际待走路线':'显示六人实际待走路线';drawLivePaths();
+   const currentRoute=q.players[liveActor].routeOutcome||{},routeText={arrived:'已到达',blocked:'实体阻挡',waiting:'等待队友',pending:'行进中'}[currentRoute.status]||(q.players[liveActor].moving?'行进中':'停留'),heldFixture={sofa:'沙发',desk:'书桌',cat:'猫爪'}[q.spool.binding]||'未绑定',carrier=Story.names[q.spool.holder]||'地面／支架',cargo=q.spool.cargo??([q.first,q.second,q.third].findIndex(c=>c?.state==='onAxle')+1||null);
+   $('liveReadout').textContent=q.message+'\n'+'当前人物 '+Story.names[liveActor]+' · '+routeText+' · 余 '+q.players[liveActor].queued+' 路点'+(currentRoute.reason?' · '+currentRoute.reason:'')+'\n'+'运输轴 '+carrier+' · '+heldFixture+' · '+(cargo?'载第 '+cargo+' 芯':'无载芯')+'\n'+'芯片 '+s.chipsIn+'/3 · '+Story.names[liveActor]+' 能力 '+q.players[liveActor].charges+'/2 · '+(q.skill?'剩 '+Math.max(0,q.skill.until-s.elapsed).toFixed(1)+'s':'未释放')+'\n'+'翻板 '+Math.round(q.flip/.95*100)+'% · 布端 '+Object.keys(q.cloth).length+'/3 · 爪 '+(q.pawPressed?'压实':'未压')+' · 空轴 '+(q.probeDone?'往返完成':q.probeIn?'进入':'未探')+' · 首芯 '+q.first.state+' · 第二芯 '+q.second.stage+'／倒卷 '+q.second.turns.toFixed(2)+'圈'+(q.third?' · 第三芯 '+q.third.stage:'')+'\n出局 '+s.outCount+' · 救援 '+s.rescue.progress.toFixed(2)+'/45s · 挡板 '+Math.round((q.pod.door-.005)*1000)+'mm'+(q.pod.green?' · 绿灯':'')+'\n钥 '+(s.keyInserted?'已插':s.keyTakenBy?'持有人 '+Story.names[s.keyTakenBy]:s.keyReady?'已解锁':'未解锁')+' · 本人掌印 '+Object.values(s.palms).filter(v=>v!=null).length+'/6';
    $('phase').textContent=s.phase==='prep'?'实体互动 · 准备 '+Math.ceil(s.prepLeft)+'s':s.phase==='gap'?'实体互动 · 空一秒':'实体互动 · '+(s.phase==='running'?'进行中':s.phase);
    $('clock').textContent=s.clock;$('summary').textContent=q.message+' · 芯片 '+s.chipsIn+'/3';
   }
   function startLive(mode){
     liveMode=true;storyMode=false;storyPlaying=false;clockOn=false;clearScout();coldOpen=false;storyActor='';
-    live.reset(mode);finalLive.reset();applyCameraPreset(mode==='third'?'cup_floor':mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
+    livePaths=false;clearLivePaths();live.reset(mode);finalLive.reset();applyCameraPreset(mode==='third'?'cup_floor':mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
     return true;
   }
-  function leaveLive(){liveMode=false;$('liveBody').hidden=true;return true}
+  function leaveLive(){liveFocus=false;liveMode=false;livePaths=false;clearLivePaths();$('liveBody').hidden=true;return true}
   function liveCommand(cmd,val){
    if(cmd==='startThird'&&window.EP01ThirdLive)return startLive('third');if(cmd==='startDesk')return startLive('desk');if(cmd==='startLocal')return startLive('local');if(cmd==='startFull')return startLive('full');
    if(cmd==='exit'){leaveLive();selectBeat('07');return true}
    if(!liveMode)return false;
-   if(cmd==='actor'||cmd==='receiver'){if(!Story.ids.includes(val))return false;if(cmd==='actor'){liveActor=val;$('liveActor').value=val;}else{liveReceiver=val;$('liveReceiver').value=val;}refreshLive();return true}
-   let r;const finalMoves=window.EP01FinalLive.moves.map(x=>x[0]),finalActions=window.EP01FinalLive.actions.map(x=>x[0]),thirdMoves=(window.EP01ThirdLive?.moves||[]).map(x=>x[0]);
+   if(cmd==='paths'){livePaths=!livePaths;drawLivePaths(true);refreshLive();return true;}
+   if(cmd==='focus'||cmd==='focusOff'){
+     if(cmd==='focusOff'||liveFocus){liveFocus=false;applyCameraPreset(activeCamId);refreshLive();return true;}
+     if(walkView.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
+     liveFocus=true;const ok=followLiveActor(liveSample());if(!ok)liveFocus=false;refreshLive();return ok;
+   }
+   if(cmd==='actor'||cmd==='receiver'){if(!Story.ids.includes(val))return false;if(cmd==='actor'){liveActor=val;$('liveActor').value=val;if(liveFocus)followLiveActor(liveSample());}else{liveReceiver=val;$('liveReceiver').value=val;}refreshLive();return true}
+   let r;const finalMoves=window.EP01FinalLive.moves.map(x=>x[0]),finalActions=window.EP01FinalLive.actions.map(x=>x[0]),thirdMoves=(window.EP01ThirdLive?.moves||[]).map(x=>x[0]),firstMoves=(window.EP01FirstLive.moves||[]).map(x=>x[0]);
    if(cmd==='release')finalLive.release(liveActor);
    if(finalLive.op&&cmd!=='release'&&!finalActions.includes(cmd))return false;
-   if(finalLive.holder===liveActor&&!live.game.keyInserted&&!finalActions.includes(cmd)&&!finalMoves.includes(cmd)&&!thirdMoves.includes(cmd)&&!['release','skillStop','sight','sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].includes(cmd))return false;
+   if(finalLive.holder===liveActor&&!live.game.keyInserted&&!finalActions.includes(cmd)&&!finalMoves.includes(cmd)&&!thirdMoves.includes(cmd)&&!firstMoves.includes(cmd)&&!['release','skillStop','sight','sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].includes(cmd))return false;
    if(finalMoves.includes(cmd))r=finalLive.moveTo(liveActor,cmd,liveReceiver);
    else if(finalActions.includes(cmd))r=finalLive.request(liveActor,cmd,liveReceiver);
-   else if(thirdMoves.includes(cmd)||['sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].includes(cmd))r=live.moveTo(liveActor,cmd);
+   else if(firstMoves.includes(cmd)||thirdMoves.includes(cmd)||['sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].includes(cmd))r=live.moveTo(liveActor,cmd);
    else r=live.request(liveActor,cmd,{to:liveReceiver,target:val});
    if(r.ok){const done=liveRender();if(done)r=done;if(r.ok)liveRender();}refreshLive();return !!r.ok;
   }
+  function liveActionRows(){return [...new Map([...window.EP01FirstLive.actions,...(window.EP01FirstLive.moves||[]),...window.EP01FinalLive.moves,...window.EP01FinalLive.actions].map(x=>[x[0],x])).values()] }
   function initLive(){
    for(let id of Story.ids){for(let dst of [$('liveActor'),$('liveReceiver')]){let o=document.createElement('option');o.value=id;o.textContent=Story.names[id];dst.appendChild(o)}}
    $('liveReceiver').value=liveReceiver;$('liveActor').onchange=e=>liveCommand('actor',e.target.value);$('liveReceiver').onchange=e=>liveCommand('receiver',e.target.value);
-   for(let [id,label] of [...window.EP01FirstLive.actions,...window.EP01FinalLive.moves,...window.EP01FinalLive.actions]){let b=document.createElement('button');b.className='act-btn';b.dataset.live=id;b.textContent=label;$('liveActions').appendChild(b)}
+   for(let [id,label] of liveActionRows()){let b=document.createElement('button');b.className='act-btn';b.dataset.live=id;b.textContent=label;$('liveActions').appendChild(b)}
+   $('livePathToggle')?.addEventListener('click',()=>liveCommand('paths'));
+   $('liveFocus')?.addEventListener('click',()=>liveCommand('focus'));
    $('liveStart').onclick=()=>liveCommand('startLocal');$('liveFull').onclick=()=>liveCommand('startFull');$('liveDesk').onclick=()=>liveCommand('startDesk');if($('liveThird'))$('liveThird').onclick=()=>liveCommand('startThird');
    $('liveBody').addEventListener('click',e=>{let c=e.target.closest('[data-live]')?.dataset.live;if(c)liveCommand(c)});
    let down=null;const c=renderer.domElement;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
@@ -546,19 +593,45 @@
     camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); dirty = true;
   }
   window.addEventListener('resize', resize);
-  document.addEventListener('visibilitychange',()=>{lastNow=performance.now();if(document.hidden){storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';}});
+  document.addEventListener('visibilitychange',()=>{
+    const now=performance.now();
+    if(document.hidden){
+      hiddenAt=now;storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';
+      if(liveMode&&!qaManual){
+        // Finish the last observed interval, then interrupt sustained
+        // physical contact. The 30-minute master clock never pauses merely
+        // because the tab is hidden.
+        liveStep(Math.max(0,(now-lastNow)/1000),true);
+        const rescue=!!live.rescueContact;
+        for(const id of Story.ids)if(live.hands[id]||live.spool.holder===id||live.rescueContact?.id===id)live.release(id);
+        if(finalLive.op)finalLive.cancel('页面离开可见状态，实体动作中断');
+        live.message=rescue?'页面离开可见状态，连续按压中断，救援归零':'页面离开可见状态，持续接触中断；主钟照常走';
+        liveRender();refreshLive();
+      }
+    }else if(hiddenAt!==null){
+      if(liveMode&&!qaManual)liveStep(Math.max(0,(now-hiddenAt)/1000),false);
+      hiddenAt=null;
+    }
+    lastNow=now;
+  });
 
   function frame(now) {
     requestAnimationFrame(frame);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
-    if(liveMode&&!qaManual)liveStep(rawDt);
+    if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
     if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=playWhole&&(Story.sample(storyT).cameraId||Story.sample(storyT).beat.camera)!==(Story.sample(next).cameraId||Story.sample(next).beat.camera);seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
     if(!liveMode&&!storyMode&&preview)updateRoute(dt);
     if (!liveMode && !storyMode && !preview && clockOn && (game.phase === 'prep' || game.phase === 'gap' || game.phase === 'running')) {
       game.tick(dt); refreshUI();
     }
     if(walkView?.active)walkView.update(dt);
-    if (dirty) { renderer.render(scene, camera); dirty = false; }
+    const movingWalk=walkView?.interacting(now);
+    if(!qaManual){
+      if(movingWalk&&Math.max(renderMs,rawDt*1000)>75&&slowFrames>=2&&walkRatio>basePixelRatio*.61){walkRatio=Math.max(basePixelRatio*.60,walkRatio*.80);renderer.setPixelRatio(walkRatio);slowFrames=0;dirty=true;}
+      if(movingWalk&&renderMs<29&&fastFrames>=12&&walkRatio<basePixelRatio){walkRatio=Math.min(basePixelRatio,walkRatio*1.12);renderer.setPixelRatio(walkRatio);fastFrames=0;dirty=true;}
+      if(!movingWalk&&walkRatio!==basePixelRatio){walkRatio=basePixelRatio;renderer.setPixelRatio(basePixelRatio);dirty=true;}
+    }
+    if (dirty) {const t=performance.now();renderer.render(scene, camera);renderMs=performance.now()-t;const interval=Math.max(renderMs,rawDt*1000);slowFrames=interval>75?slowFrames+1:0;fastFrames=interval<29?fastFrames+1:0;dirty = false; }
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
@@ -582,7 +655,7 @@
     return {
       cameras: CAMERAS.map(c => ({ id: c.id, label: c.label, group: c.group, active: c.id === activeCamId })),
       activeCamera: activeCamId,
-      groups: [{id:'route',label:'真实住宅 · 步行漫游',items:[...window.EP01Walkthrough.buttons.map(([k,label])=>({id:'ep01:walk:'+k,label,type:'button',disabled:k!=='start'&&k!=='micro'&&!walkView.active})),{type:'info',label:walkView.active?'点击画布，用 WASD／方向键走动，鼠标拖动看向；只改变观察机位，不写入判分；游戏进行时主钟照常走':'可从当前机位进入人高或3cm视高漫游；不穿越家具包络'}]},{id:'route',label:'整屋统一审查（同一真实场景）',items:[{id:'ep01:review:whole',label:'房间总览',type:'button',active:activeReviewId==='whole'},...L.REVIEW_STATIONS.filter(r=>r.id!=='whole').map(r=>({id:'ep01:review:'+r.id,label:r.label,type:'button',active:activeReviewId===r.id})),{type:'info',label:liveMode?'仅换机位，不改变本局游戏状态':'审查机位进入对应导演时点，不作为自由玩法成功'}]},{id:'route',label:'实体游戏 · 三芯／书桌救援／终端（在制）',items:[{id:'ep01:live:startLocal',label:'沙发口试演（首芯未取得）',type:'button'},{id:'ep01:live:startFull',label:'从绿垫真实起跑',type:'button'},{id:'ep01:live:startDesk',label:'书桌避险仓独立试演（不赠芯）',type:'button'},...(window.EP01ThirdLive?[{id:'ep01:live:startThird',label:'杯影/猫爪独立试演（不赠芯）',type:'button'}]:[]),...(liveMode?[{id:'ep01:live:actor',label:'当前人物',type:'select',value:liveActor,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},{id:'ep01:live:receiver',label:'交接对象',type:'select',value:liveReceiver,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},...['sofa','reflector','green','chip','slot','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].map((k,i)=>({id:'ep01:live:'+k,label:['走向沙发口','走向反光片','返回绿垫','走近芯片','第一槽边','走向书桌','走向救援杆','走到棕线安全侧','从安全点继续越线','走近运输轴','走近导带','走近轴端','走近带扣','走近第二芯','第二槽边','避开猫前爪'][i],type:'button'})),...[...window.EP01FirstLive.actions,...window.EP01FinalLive.moves,...window.EP01FinalLive.actions].map(([k,label])=>({id:'ep01:live:'+k,label,type:'button'})),{type:'info',label:$('liveReadout').textContent},{id:'ep01:live:exit',label:'退出实体互动',type:'button'}]:[])]},{id:'route',label:'分场预演',items:[...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',disabled:liveMode,active:storyMode&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:whole',label:'从开始连续预演全场（导演）',type:'button',disabled:liveMode,active:playWhole&&storyPlaying},{id:'ep01:story:speed',label:'导演预演速度',type:'select',disabled:liveMode,value:$('storySpeed').value,options:[{value:'1',label:'1× 实时'},{value:'4',label:'4×'},{value:'16',label:'16× 审查'},{value:'64',label:'64× 速览'}]},{id:'ep01:story:play',label:'播放/暂停',type:'button',disabled:liveMode,active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排（与实体互动分开）', items:liveMode?[{type:'info',label:'请退出第一芯实体互动后使用导演试排；不能凭按钮归芯。'}]:items }],
+      groups: [{id:'route',label:'真实住宅 · 步行漫游',items:[...window.EP01Walkthrough.buttons.map(([k,label])=>({id:'ep01:walk:'+k,label,type:'button',disabled:k!=='start'&&k!=='micro'&&!walkView.active})),{type:'info',label:walkView.active?'点击画布，用 WASD／方向键走动，鼠标拖动看向；只改变观察机位，不写入判分；游戏进行时主钟照常走':'可从当前机位进入人高或3cm视高漫游；不穿越家具包络'}]},{id:'route',label:'整屋统一审查（同一真实场景）',items:[{id:'ep01:review:whole',label:'房间总览',type:'button',active:activeReviewId==='whole'},...L.REVIEW_STATIONS.filter(r=>r.id!=='whole').map(r=>({id:'ep01:review:'+r.id,label:r.label,type:'button',active:activeReviewId===r.id})),{type:'info',label:liveMode?'仅换机位，不改变本局游戏状态':'审查机位进入对应导演时点，不作为自由玩法成功'}]},{id:'route',label:'实体游戏 · 三芯／书桌救援／终端（在制）',items:[{id:'ep01:live:startLocal',label:'沙发口试演（首芯未取得）',type:'button'},{id:'ep01:live:startFull',label:'从绿垫真实起跑',type:'button'},{id:'ep01:live:startDesk',label:'书桌避险仓独立试演（不赠芯）',type:'button'},...(window.EP01ThirdLive?[{id:'ep01:live:startThird',label:'杯影/猫爪独立试演（不赠芯）',type:'button'}]:[]),...(liveMode?[{id:'ep01:live:actor',label:'当前人物',type:'select',value:liveActor,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},{id:'ep01:live:focus',label:liveFocus?'退出人物跟随':'近身跟随当前人物',type:'button',active:liveFocus},{id:'ep01:live:paths',label:livePaths?'隐藏实际待走路线':'显示六人实际待走路线',type:'button',active:livePaths},{id:'ep01:live:receiver',label:'交接对象',type:'select',value:liveReceiver,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},...['sofa','reflector','green','chip','slot','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].map((k,i)=>({id:'ep01:live:'+k,label:['走向沙发口','走向反光片','返回绿垫','走近芯片','第一槽边','走向书桌','走向救援杆','走到棕线安全侧','从安全点继续越线','走近运输轴','走近导带','走近轴端','走近带扣','走近第二芯','第二槽边','避开猫前爪'][i],type:'button'})),...liveActionRows().map(([k,label])=>({id:'ep01:live:'+k,label,type:'button'})),{type:'info',label:$('liveReadout').textContent},{id:'ep01:live:exit',label:'退出实体互动',type:'button'}]:[])]},{id:'route',label:'分场预演',items:[...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',disabled:liveMode,active:storyMode&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:whole',label:'从开始连续预演全场（导演）',type:'button',disabled:liveMode,active:playWhole&&storyPlaying},{id:'ep01:story:speed',label:'导演预演速度',type:'select',disabled:liveMode,value:$('storySpeed').value,options:[{value:'1',label:'1× 实时'},{value:'4',label:'4×'},{value:'16',label:'16× 审查'},{value:'64',label:'64× 速览'}]},{id:'ep01:story:play',label:'播放/暂停',type:'button',disabled:liveMode,active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排（与实体互动分开）', items:liveMode?[{type:'info',label:'请退出第一芯实体互动后使用导演试排；不能凭按钮归芯。'}]:items }],
       nativePanel: { available: false, open: false },
       readout: { canFreeWalk:true,freeWalking:walkView.active,walking:walkView.active,walkLocation:walkView.active?$('walkReadout').textContent:'',phase: s.phase, clock: s.clock, summary: liveMode?live.message:storyMode?$('storyReadout').textContent:game.getSummaryText(), running: liveMode?s.phase==='running':storyMode?storyPlaying:s.phase === 'running' }
     };
@@ -615,23 +688,25 @@
     return true;
   }
 
+  function captureFullQuality(){const r=renderer.getPixelRatio();if(r!==basePixelRatio)renderer.setPixelRatio(basePixelRatio);renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');if(r!==basePixelRatio){renderer.setPixelRatio(r);dirty=true;}return data;}
   window.EP01 = {
     ready: true, version: 'V6', scene: 'ep01',
     game,
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(storyT):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
     story: {seek:seekStory,select:selectBeat,sample:Story.sample,actors:stageView.actors,view:stageView,beats:Story.beats},
-    walkView:{invoke:walkCommand,state:()=>walkView.state(),look:(yaw,pitch)=>walkView.look(yaw,pitch),step:(f,s,m)=>walkView.translate(f,s,m),canStand:p=>walkView.legal(p),actualOccupancy:()=>roomOccupancy.info()},
+    walkView:{invoke:walkCommand,state:()=>walkView.state(),look:(yaw,pitch)=>walkView.look(yaw,pitch),step:(f,s,m)=>walkView.translate(f,s,m),canStand:p=>walkView.legal(p),actualOccupancy:()=>roomOccupancy.info(),entryAllowed:p=>entrySurvey(p,walkView.radius)},
     auditSpace:()=>Space.audit(),reviewStations:L.REVIEW_STATIONS,reviewStation,
     previewRoute,
     getSummary: () => game.getSummaryText(),
     getStudioState: studioState,
     setCamera: id => { if (!CAMERAS.some(c => c.id === id)) return false; applyCameraPreset(id); return true; },
     invoke,
-    capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); },
-    renderer, camera, scene, world, localSun
+    capture: captureFullQuality,
+    micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
+    renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
-  window.__OWCapture = { kind: 'ep01', ready: true, capture: () => { renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); } };
+  window.__OWCapture = { kind: 'ep01', ready: true, capture: captureFullQuality };
 
   /* ---------- 启动 ---------- */
   buildCams(); buildActions(); resize(); refreshUI(); initStory(); initLive();

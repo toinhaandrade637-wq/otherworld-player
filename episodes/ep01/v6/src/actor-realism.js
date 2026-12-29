@@ -143,6 +143,17 @@
  function palmCorrect(T,cast,actor,pose,target,side){
   let command=target.clone();for(let i=0;i<2;i++){const h=cast.handWorld(actor,side);if(!h)break;let err=target.clone().sub(h);if(err.length()<=.0012||err.length()>.006)break;command.add(err);let off=command.clone().sub(target);if(off.length()>.004)command.copy(target).add(off.setLength(.004));cast.update(actor,{...pose,hand:side,handTargetWorld:command,force:true});}
  }
+ function rampPenetration(T,D,q,id,rig,side){
+  if(q.live||q.t<88||q.t>=403)return 0;
+  const f=side==='L'?rig.footL:rig.footR,model=f.parent,calf=model.getObjectByName('calf.'+side),m=[...shoeMeshes(f)];
+  if(calf)for(const o of calf.children)if(o.isMesh&&visible(o)&&o.geometry?.attributes?.position)m.push(o);
+  let max=0,v=new T.Vector3();
+  for(const o of m){o.updateWorldMatrix(true,false);const p=o.geometry.attributes.position;for(let j=0;j<p.count;j++){
+   v.fromBufferAttribute(p,j).applyMatrix4(o.matrixWorld);if(v.x<-3.865||v.x>-3.785||Math.abs(v.z-.35)>.038)continue;
+   const support=D.actorHeight(id,q.t,[v.x,v.z]);if(support>D.floorHeight([v.x,v.z])+.0003)max=Math.max(max,support-v.y);
+  }}
+  return max;
+ }
  function finish(T,D,q,id,cast,actor,pose){
   if(!enabled){stats.set(actor,{scope:'native-reference'});return;}
   if(q.live&&!pose._realism?.live||pose._realism?.fixed){stats.set(actor,{scope:q.live?'native-live':'calibrated-boundary'});return;}
@@ -179,7 +190,9 @@
     else if(lo<floor-.00020)want.y+=clamp(floor-lo,0,.002);
    }
    let solve=null;if(plant||specialLift||want.y!==ankle.y)solve=adjustLeg(T,rig,side,want,specialLift?.005:.0036);
-   result.feet[side]={plant,floor,sole:soleY(foot),preSole:lo,ankle:foot.getWorldPosition(new T.Vector3()).toArray(),wanted:want.toArray(),solve};
+   const rampBefore=rampPenetration(T,D,q,id,rig,side);let rampAfter=rampBefore;
+   if(rampBefore>.00018){for(let j=0;j<2&&rampAfter>.0002;j++){const up=foot.getWorldPosition(new T.Vector3()).add(new T.Vector3(0,Math.min(.0034,rampAfter+.0001),0));adjustLeg(T,rig,side,up,.0036);rampAfter=rampPenetration(T,D,q,id,rig,side);}}
+   result.feet[side]={plant,floor,sole:soleY(foot),preSole:lo,ankle:foot.getWorldPosition(new T.Vector3()).toArray(),wanted:want.toArray(),solve,rampBefore,rampAfter};
   }
   if(!q.live&&id==='chen'&&q.t>=720&&q.t<=765&&p.target){result.pressureFatigue=pressurePosture(T,rig,q,p);}
   // The neck, not only the root, looks toward its actual subject. Limit
