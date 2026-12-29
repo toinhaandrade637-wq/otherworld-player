@@ -7,7 +7,7 @@ window.SCENE_CATALOG=[
  {id:"ep04",group:"episode",code:"EP04",title:"归铃校园",status:"planned",version:"待制作",description:"广播室、柜巷与签收规则。"},
  {id:"ep05",group:"episode",code:"EP05",title:"机械王国",status:"planned",version:"待制作",description:"机械城市、七接口和受理开关。"},
  {id:"ep06",group:"episode",code:"EP06",title:"梦境集市",status:"planned",version:"待制作",description:"记忆容器、水位、渡灯和绞链衔接。"},
- {id:"ep07",group:"episode",code:"EP07",title:"镜像群岛",status:"ready",version:"V44 · 连续动线与实体操作（在制）",src:"episodes/ep07/v38/index.html?v=44.0-wip",description:"六岛十二面 · 双重力 · 实体桥梁与交接",details:"十二面连续船岸实走、双重力连续摄影、真实工序及交钥物理候选；正式全关未接通。",thumbnail:"episodes/ep07/v38/evidence/dock-v43-quick-thumb.webp",poster:"episodes/ep07/v38/evidence/dock-v43-quick.webp"},
+ {id:"ep07",group:"episode",code:"EP07",title:"镜像群岛",status:"ready",version:"V45 · 实体暗箱与真实场景（在制）",src:"episodes/ep07/v38/index.html?v=45.0-wip",description:"六岛十二面 · 双重力 · 实体桥梁与交接",details:"暗箱实物接件、四岛连续侧卸、实拍灰泥石铺与原人材质；船岸与双重力连续调度，正式全关未接通。",thumbnail:"episodes/ep07/v38/evidence/v45-qa/initial-real-canvas-thumb.webp",poster:"episodes/ep07/v38/evidence/v45-qa/initial-real-canvas.webp"},
  {id:"ep08",group:"episode",code:"EP08",title:"第零号世界",status:"planned",version:"待制作",description:"答卷、归途与回环。"},
  {id:"props",group:"asset",code:"A24",title:"公共道具",assetTitle:"八卦骰",status:"ready",version:"原始模型",src:"assets/props/bagua.html?v=unfold-20261228",description:"八卦骰 · Bagua_Red.glb"},
 ];

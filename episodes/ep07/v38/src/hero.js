@@ -77,8 +77,7 @@ window.upgradeShipProps=function(ctx,shipObj){
   steel:material(0xccd0d1,.36,.48,tex.steel?{map:tex.steel,color:0xf6f6f6}:{}),
   steelDark:material(0x596464,.69,.24),charcoal:material(0x242b28,.76,.20),
   blue:material(0x83979c,.69,.08,tex.blue?{map:tex.blue,color:0xf5f5ef}:{}),
-  blueDark:material(0x56686b,.72,.11),rust:material(0x785741,.80,.16),ropeA:material(0x703c32,.86,0),
-  ropeB:material(0xa76050,.88,0),ropeC:material(0x4c2b25,.89,0),
+  blueDark:material(0x56686b,.72,.11),rust:material(0x785741,.80,.16),
   paper:material(0xd8d5c7,.95,0,tex.paper?{map:tex.paper,color:0xf6f3e9}:{}),paperEdge:material(0xbab7a8,.96,0),
   cover:material(0x6c756f,.90,.01),binding:material(0x73655c,.94,.01),
   wood:material(0x6b5944,.86,.02,tex.wood?{map:tex.wood,color:0xe1c6a8}:{}),eye:material(0x211d18,.16,.10),iris:material(0x96703b,.26,.18)
@@ -201,7 +200,7 @@ window.upgradeShipProps=function(ctx,shipObj){
  // Key table and cabinet preserve the anchor geometry; authentic edge details and restrained saline wear.
  const table=g("hero.key_table"),cab=g("hero.storage_cabinet"),stool=g("hero.stool");
  const tableFeet=[],stoolFeet=[],cabFeet=[];
- const pads=Array.from({length:6},(_,i)=>({x:-.69+i*.276,y:-.28,rx:.105,ry:.093,amount:.28})).concat([{x:0,y:.225,rx:.34,ry:.18,amount:.23}]);
+ const pads=Array.from({length:6},(_,i)=>({x:-.69+i*.276,y:.22,rx:.105,ry:.093,amount:.28})).concat([{x:0,y:-.225,rx:.34,ry:.18,amount:.23}]);
  const topFinish=window.EP07LocalMetalFinish(T,{width:1.73,depth:.89,pads,seed:33815});
  plate(1.73,.89,.045,-9.90,.816,1.27,[topFinish,M.steelDark],table,.045);
  for(let side of [-1,1]){bx(1.64,.060,.026,-9.90,.774,1.27+side*.367,M.blueDark,table);bx(.026,.060,.73,-9.90+side*.83,.774,1.27,M.blueDark,table);}
@@ -268,18 +267,23 @@ window.upgradeShipProps=function(ctx,shipObj){
   tor(R+.005,.0018,0,.045,0,oxidizedLip,p,'y',64);
   p.userData={...p.userData,station:i+1,recipient:recipients[i],material:'rolled copper alloy; exposed lip and salt oxidation'};
   cy(R-.010,.013,0,.039,0,M.cavity,p,R-.010,44);
-  // Cross-pin physically bridges both walls. A small eye retains the detachable lanyard loop.
+  // Cross-pin bridges the hollow copper body. The lower open blade cradle handles retrieval.
   rod([-.082,H+.013,0],[.082,H+.013,0],.0048,cordHook,p,.0048,12);
   for(let s of [-1,1]){let pin=cy(.009,.006,s*.086,H+.013,0,M.edge,p,.009,14);pin.rotation.z=Math.PI/2;}
-  tor(.0096,.0020,0,H+.022,.002,cordHook,p,'z',28);
+  // Open-top, shallow removable blade cradle. The entire 16mm key ring
+  // is free for a hand, whereas a closed cord and a ring peg both block
+  // the actual palm. Lower tip bears on the 8mm shelf; low lips retain
+  // the blade against ship motion but permit a short vertical withdrawal.
+  bx(.046,.008,.048,0,.030,-.166,M.bronze,p).name='actual key cradle bearing shelf';
+  for(let d of [-1,1])bx(.046,.009,.003,0,.0385,-.166+d*.007,M.steelDark,p).name='actual low key cradle retaining lip '+d;
+  for(let d of [-1,1])bx(.004,.009,.017,d*.021,.0385,-.166,M.steelDark,p).name='actual low key cradle side lip '+d;
+  // Rigid bolted tongue ties the open slot to the cylinder foot.
+  bx(.044,.008,.050,0,.027,-.130,M.bronze,p).name='actual cradle mounting tongue';
+  // Backrest below the unoccupied head; leaves the ring and hand clear.
+  bx(.033,.051,.007,0,.069,-.1545,M.cavity,p).name='actual blade cradle backrest';
   // Body seam and two restrained fasteners: actual fabrication of the brass sleeve.
   rod([-.077,.054,.024],[-.077,H+.002,.024],.0011,M.cavity,p,.0011,10);
   return p;
- }
- function braidedCord(path,r,par){
-  const curve=new T.CatmullRomCurve3(path.map(p=>new T.Vector3(...p)));
-  m(new T.TubeGeometry(curve,44,r*.63,10,false),M.ropeC,null,par);
-  const pts=curve.computeFrenetFrames(72,false);for(let s=0;s<3;s++){let v=[];for(let i=0;i<=72;i++){let t=i/72,p=curve.getPointAt(t),ang=s*2*Math.PI/3+t*2*Math.PI*21;p.addScaledVector(pts.normals[i],Math.cos(ang)*r*.63);p.addScaledVector(pts.binormals[i],Math.sin(ang)*r*.63);v.push(p.toArray());}tube(v,r*.48,M.ropeA,par,72);}
  }
  const patterns=[[.006,.013,.005],[.014,.005,.011],[.009,.015,.003],[.003,.009,.016],[.014,.013,.004],[.006,.004,.014]];
  function key(i,x,y,z){
@@ -302,20 +306,14 @@ window.upgradeShipProps=function(ctx,shipObj){
   return q;
  }
  for(let i=0;i<6;i++){
-  let x=-10.59+i*.276,z=1.55;let holderObj=holder(i,x,z);let keyY=.865+.103,keyZ=z-.089,q=key(i,x,keyY,keyZ);
-  q.updateMatrix();const inv=q.matrix.clone().invert(),loc=p=>new T.Vector3(...p).applyMatrix4(inv).toArray();
-  const d=(i%2===0?-.003:.003),a=.865;
-  // Rope has a real return loop through the holder eye; the key and lanyard disappear together on pickup.
-  const path=[[x+d,a+.277,z+.005],[x+.009,a+.283,z+.003],[x+.012,a+.271,z-.011],[x+.009,a+.250,z-.013],[x+.003,a+.224,z-.055],[x+d*.5,a+.185,z-.096],[x,a+.152,z-.100],[x,a+.128,z-.096],[x,keyY+.016,keyZ]];
-  braidedCord(path.map(loc),.0038,q);
-  const loop=[[x,keyY+.019,keyZ-.002],[x+.007,keyY+.020,keyZ-.003],[x+.008,keyY+.012,keyZ+.002],[x,keyY+.009,keyZ+.006],[x-.006,keyY+.015,keyZ+.002],[x,keyY+.019,keyZ-.002]];
-  tube(loop.map(loc),.0025,M.ropeB,q,20);
-  let knot=new T.Group();knot.name='lanyard_knot';q.add(knot);knot.position.fromArray(loc([x,a+.147,z-.099]));for(let j=0;j<3;j++)tor(.0042,.00155,0,j*.003,0,M.ropeA,knot,'y',18);
-  q.userData={...q.userData,keyIndex:i+1,holderName:holderObj.name,attachedLanyard:true,gripLocal:[0,.016,0]};
+  // Present every true key within actual arm's reach at the near table edge.
+  // The far edge was beyond legal player reach; the book remains on table.
+  let x=-10.59+i*.276,z=1.05;let holderObj=holder(i,x,z);let keyY=.865+.1261,keyZ=z-.166,q=key(i,x,keyY,keyZ);
+  q.rotation.set(0,0,0);q.userData={...q.userData,keyIndex:i+1,holderName:holderObj.name,attachedLanyard:false,gripLocal:[0,.016,0],pickupVerticalRelease:true};
   let grip=new T.Object3D();grip.name='key.grip';grip.position.set(0,.016,0);q.add(grip);
  }
  // Open sewn ledger on tabletop, separate bound cover(s), page layers and slightly curved facing sheets.
- const book=g("hero.open_ledger"),bookX=-9.90,bookZ=1.045;
+ const book=g("hero.open_ledger"),bookX=-9.90,bookZ=1.49;
  plate(.681,.386,.012,bookX,.866,bookZ,M.cover,book,.015);
  plate(.655,.369,.014,bookX,.879,bookZ,M.binding,book,.010);
  for(let i=0;i<8;i++){let dy=.892+i*.002;for(let s of [-1,1]){let q=plate(.316-(i%3)*.001,.353-i*.0007,.0018,bookX+s*.161,dy,bookZ+(i%2)*.0006,i%4===0?M.paperEdge:M.paper,book,.005);q.rotation.z=s*(.008+i*.001);}}

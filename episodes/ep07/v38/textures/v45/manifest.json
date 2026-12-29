@@ -1,0 +1,70 @@
+[
+  {
+    "asset": "white_plaster_rough_01",
+    "author": "Rob Tuytel",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/white_plaster_rough_01",
+    "tileWidthM": 1.0,
+    "downloads": {
+      "diff": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_diff_1k.jpg",
+        "sha256": "8d3b209ec5bbcee3db7a883c6c2eee982b7c18a268e6f43766ee540c7c28ebcb"
+      },
+      "disp": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_disp_1k.jpg",
+        "sha256": "e8a0b2bef2b19818b6982cac7ac2fb8a7550091e37b7ae17b3937a3345906675"
+      },
+      "rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_rough_1k.jpg",
+        "sha256": "459ab1eec7395a4617b4e043760be51eaac87828aae8816b6bf2c6030907225a"
+      }
+    },
+    "output": [
+      {
+        "file": "white_plaster_rough_01_color.webp",
+        "sha256": "f92b2b4cdcc10477c2e322b925d85dfce3909d4ba634f54f83116bbce3f77447",
+        "bytes": 82508
+      },
+      {
+        "file": "white_plaster_rough_01_relief.webp",
+        "sha256": "f37e19169907dc912155337d72d3d648da3868b2d75bc47802ce7ee3407679d3",
+        "bytes": 123538
+      }
+    ],
+    "processing": "512x512 Lanczos; diffuse WEBP Q90 sRGB; displacement R / roughness G linear quality93 WEBP approximation (non-geometric bump/roughness)"
+  },
+  {
+    "asset": "cobblestone_pavement",
+    "author": "Charlotte Baglioni",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/cobblestone_pavement",
+    "tileWidthM": 2.5,
+    "downloads": {
+      "diff": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_pavement/cobblestone_pavement_diff_1k.jpg",
+        "sha256": "23836906f541944eac09108d94d232a4f80d0c22f52aa5b2f849c22f1dda3a25"
+      },
+      "disp": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_pavement/cobblestone_pavement_disp_1k.jpg",
+        "sha256": "f657f3578ba7bd42f8287ba33632c4d855bdd46b3b933edade696ade0061bca8"
+      },
+      "rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_pavement/cobblestone_pavement_rough_1k.jpg",
+        "sha256": "20548051a9d0e6e0a570c370cf4e7e95ab62cf9af3c48f5eb8536b7ab0e8b836"
+      }
+    },
+    "output": [
+      {
+        "file": "cobblestone_pavement_color.webp",
+        "sha256": "f8bfbe9883ae0869a7f775fcfa80a170ead13957a03222b9fe6032a11ba14098",
+        "bytes": 60994
+      },
+      {
+        "file": "cobblestone_pavement_relief.webp",
+        "sha256": "f1dcb61edb97b7e6192135ad65ee9db1d75ce535b58e29e1b114266baab848d7",
+        "bytes": 19458
+      }
+    ],
+    "processing": "512x512 Lanczos; diffuse WEBP Q90 sRGB; displacement R / roughness G linear quality93 WEBP approximation (non-geometric bump/roughness)"
+  }
+]

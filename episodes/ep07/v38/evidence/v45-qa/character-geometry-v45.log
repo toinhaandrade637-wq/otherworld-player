@@ -1,0 +1,11 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "frames": 1008,
+  "identicalMirrorFrames": 1008,
+  "unchangedMeshCount": 148,
+  "unchangedVertices": 105439,
+  "skinMarkedVertices": 9388,
+  "mixedSkinTextileVertices": 980,
+  "geometryPoseAndNormals": "exact SHA-256 equality",
+  "note": "No changes in pose matrices, positions, triangle topology, normals, original/mirror identity geometry. Does not certify formal route."
+}

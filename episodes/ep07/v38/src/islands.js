@@ -4,6 +4,37 @@ window.buildIsland=function(ctx,stationId,face){
 const T=ctx.THREE||window.THREE,s=Number(stationId),B=face==='B',f=B?'B':'A',g=new T.Group();g.name='island'+s+f;if(!T||s<1||s>6)throw Error('Invalid island');
 let seed=(s*13371+(B?72183:24859))>>>0;const R=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},rr=(a,b)=>a+(b-a)*R(),cl=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
 const cache=ctx.__islandMats||(ctx.__islandMats={});
+// V45: local captured diffuse and linear displacement/roughness. Only two
+// CC0 surfaces requested when station 2 is built; no global prefetch or
+// runtime external service. Texture identities remain stable after loading,
+// so a cached low-power material cannot continue drawing the empty map.
+function capturedV45(kind){
+ if(!globalThis.document||typeof Image==='undefined')return null;
+ const key='v45Captured:'+kind;if(cache[key])return cache[key];
+ let state={kind,ready:{value:0},reliefReady:{value:0},loaded:[],errors:[]};
+ const source=kind==='lime'?'white_plaster_rough_01':'cobblestone_pavement';
+ for(const [channel,pixel,colorSpace,ready] of [
+ ['color',[255,255,255,255],T.SRGBColorSpace,state.ready],
+ ['relief',[128,230,128,255],T.NoColorSpace,state.reliefReady]]){
+  // Immutable WebGL2 storage must be allocated at the final photo size.
+  // The 512px canvas remains the source both before and after decoding.
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+  const cx=canvas.getContext('2d');cx.fillStyle='rgb('+pixel.slice(0,3).join(',')+')';cx.fillRect(0,0,512,512);
+  const t=new T.CanvasTexture(canvas);t.name='EP07 V45 captured '+kind+' '+channel;t.colorSpace=colorSpace;
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;state[channel]=t;
+  const img=new Image();img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==512){state.errors.push(channel);console.warn('EP07 captured texture unexpected size '+kind+' '+channel);return;}cx.drawImage(img,0,0,512,512);t.needsUpdate=true;ready.value=1;state.loaded.push(channel);};
+  img.onerror=()=>{state.errors.push(channel);console.warn('EP07 local captured '+kind+' '+channel+' fallback');};
+  img.src='textures/v45/'+source+'_'+channel+'.webp';
+ }
+ cache[key]=state;const stats=window.EP07V45CoastPhotos||(window.EP07V45CoastPhotos={});stats[kind]=state;return state;
+}
+// Shader field from the actual surveyed cottage outlines. A modest static
+// near-contact occlusion term only attenuates the area immediately next to
+// fixed walls. It is not a fake cast shadow nor attached to a moving object.
+function cottageContactGL45(){
+ return 'float nearWall=999.;'+village2.map(([x,z,w,d])=>'nearWall=min(nearWall,length(max(abs(gp-vec2('+x.toFixed(4)+','+z.toFixed(4)+'))-vec2('+(w*.5).toFixed(4)+','+(d*.5).toFixed(4)+'),vec2(0.))));').join('')+'float contact45=(1.-smoothstep(.07,1.10,nearWall));';
+}
+
 function tex(kind){if(!globalThis.document)return null;const c=document.createElement('canvas'),N=kind==='rock'?256:128;c.width=c.height=N;const x=c.getContext('2d');if(!x)return null;let im=x.createImageData(N,N),a=im.data,n=2194;const r=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(i+j*N)*4,v=205+r()*27+17*Math.sin(i*.12+j*.21)*Math.sin(j*.063);if(kind==='rock'){let p=noise2(i*.057,j*.057),q=noise2(i*.155,j*.195),s=noise2(i*.45,j*.49);v=178+p*55+(q-.5)*48+(s-.5)*33+r()*13;let fault=Math.abs(noise2(i*.078+j*.023,j*.135)-.48);if(fault<.038)v-=20*(1-fault/.038);}if(kind==='wood'){v+=11*Math.sin(i*2.1)+8*Math.sin(i*.71);if(i%21<2)v-=38;}if(kind==='stone'){let row=Math.floor(j/22);if(j%22<2||((i+(row%2)*15)%31)<2)v-=32;else v+=Math.sin(row*11.9+Math.floor(i/31)*4.7)*10;}if(kind==='metal'){if((Math.floor(i/7)*31+Math.floor(j/9)*17)%29===1)v-=24;v+=5*Math.sin(i*.8);}if(kind==='roof'&&j%17<2)v-=35;a[k]=a[k+1]=a[k+2]=cl(v,0,255);a[k+3]=255;}x.putImageData(im,0,0);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;}
 function noise2(x,z){let i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const hash=(a,b)=>{let n=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v);}
 function M(n,col,type,rough=.9,metal=0){if(cache[n])return cache[n];let map=type?(cache['tex:'+type]||(cache['tex:'+type]=tex(type))):null;let p={color:col,roughness:rough,metalness:metal};if(map)p.map=map;return cache[n]=new T.MeshStandardMaterial(p);}
@@ -1352,7 +1383,8 @@ function tree(x,z,H){let q=surface(x,z);if(!q||q.n.y<.57)return;let final=surfac
 // protrude through a plank. Each candidate actual transformed triangle is
 // clipped against the real deck footprints. Only bury intersecting clasts;
 // no random generator changes, no removed rock silhouettes elsewhere.
-function buryQuayClast(geo,p,a,b,c,rot){
+let quayClastRects;
+function buildQuayClastRects(){
  let rects=[];
  if(s===2){rects=[[-31,31,20,29,-.055],[-30,30,31.2,35.8,.055],[-2.2,2.2,28.7,33.5,-.055]];
   for(let i=0;i<5;i++){let [cx,cz,ww,dd]=village2[i],F=cz-dd/2,door=cx-ww*.25,Y=whiteFloor(i);rects.push([Math.min(cx,door)-.95,Math.max(cx,door)+.95,33.5,F-1.12,.055],[cx-(ww+.34)/2,cx+(ww+.34)/2,F-1.215,F+.015,Y-.065]);}}
@@ -1377,13 +1409,20 @@ function buryQuayClast(geo,p,a,b,c,rot){
  if(s===6){let sx=B?-1:1,px=sx*50,wx=sx*13;rects=[[-58,58,20,29,-.055],[-55.5,55.5,29.1,41.1,.045],[px-5.15,px+5.15,6.5,33.0,-.022],[wx-1.75,wx+1.75,40.95,50.0,.045],[wx-6,wx+6,50,60,.055],[-2.5,2.5,41.1,44.35,.045]];
  for(let [a,b,c,d] of [[46,54,41.1,44.5],[40,54,44.5,49],[19,54,49,57],[28.834,32.634,41.1,49],[-18.4,-13.6,41.1,50.5]])rects.push([Math.min(sx*a,sx*b),Math.max(sx*a,sx*b),c,d,.055]);
  for(let [a,b,c,d,y] of [[4.5,42.3,57,59.3,.095],[22.725,26.175,59.3,71.25,.11],[6,40,71.25,74.4,.15]])rects.push([Math.min(sx*a,sx*b),Math.max(sx*a,sx*b),c,d,y]);}
- if(!rects.length)return;
- const ext=a+b+c;rects=rects.filter(([x0,x1,z0,z1])=>p.x>=x0-ext&&p.x<=x1+ext&&p.z>=z0-ext&&p.z<=z1+ext);
+ return rects;
+}
+function buryQuayClast(geo,p,a,b,c,rot){
+ const ext=a+b+c;const rects=(quayClastRects??=buildQuayClastRects()).filter(([x0,x1,z0,z1])=>p.x>=x0-ext&&p.x<=x1+ext&&p.z>=z0-ext&&p.z<=z1+ext);
  if(!rects.length)return;
  const att=geo.attributes.position,vs=[];for(let i=0;i<att.count;i++)vs.push(new T.Vector3(att.getX(i)*a,att.getY(i)*b,att.getZ(i)*c).applyQuaternion(rot).add(p).toArray());
  const clip=(poly,axis,bound,greater)=>{let out=[];for(let i=0;i<poly.length;i++){let A=poly[i],B=poly[(i+1)%poly.length],inA=greater?A[axis]>=bound:A[axis]<=bound,inB=greater?B[axis]>=bound:B[axis]<=bound;if(inA)out.push(A);if(inA!==inB){let t=(bound-A[axis])/(B[axis]-A[axis]);out.push(A.map((v,j)=>v+t*(B[j]-v)));}}return out;};
  let sink=0,I=geo.index?.array,N=I?I.length:att.count;
- for(const [x0,x1,z0,z1,target] of rects)for(let i=0;i<N;i+=3){let P=[vs[I?I[i]:i],vs[I?I[i+1]:i+1],vs[I?I[i+2]:i+2]];for(let [ax,B,G] of [[0,x0,true],[0,x1,false],[2,z0,true],[2,z1,false]]){P=clip(P,ax,B,G);if(!P.length)break;}for(let q of P)sink=Math.max(sink,q[1]-target);}
+ for(const [x0,x1,z0,z1,target] of rects)for(let i=0;i<N;i+=3){const A=vs[I?I[i]:i],B=vs[I?I[i+1]:i+1],C=vs[I?I[i+2]:i+2];
+  // If all vertices are strictly outside a clipping plane, its convex
+  // triangle cannot intersect the rectangle. This is the exact same
+  // empty result as the polygon clip, without transient allocations.
+  if(Math.max(A[0],B[0],C[0])<x0||Math.min(A[0],B[0],C[0])>x1||Math.max(A[2],B[2],C[2])<z0||Math.min(A[2],B[2],C[2])>z1)continue;
+  let P=[A,B,C];for(let [ax,B,G] of [[0,x0,true],[0,x1,false],[2,z0,true],[2,z1,false]]){P=clip(P,ax,B,G);if(!P.length)break;}for(let q of P)sink=Math.max(sink,q[1]-target);}
  p.y-=sink;
 }
 function clast(x,z,a,b,c,mat=m.rock,tilt=false){if(Math.abs(x)<5.0&&z>=18&&z<=40)return;let q=surface(x,z);if(!q||(s===1&&window.EP07GeoScan&&q.y>8))return;q=surface(x,z,false,true)||q;let p=new T.Vector3(x,q.y,z).addScaledVector(q.n,-b*.48),rot;if(tilt){let xdir=new T.Vector3(1,0,0),v=xdir.addScaledVector(q.n,-xdir.dot(q.n)).normalize(),u=new T.Vector3().crossVectors(v,q.n).normalize();rot=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(v,q.n,u));}else rot=new T.Quaternion().setFromEuler(new T.Euler(rr(-.25,.25),rr(0,6.28),rr(-.25,.25)));let geo=rocks[Math.floor(R()*rocks.length)];buryQuayClast(geo,p,a,b,c,rot);if(z>80&&q.y>[8,B?6:5,8,8,8,4.5][s-1]){
@@ -2045,18 +2084,20 @@ function coastalHouse(x,z,ww,dd,H,style,ground,stilt,gableFront,accent){
 // separated from island 1 timber; no outside image plate, no material-pass override.
 function chalkFinish(kind,variant=0){
  if(kind==='paving'){
-  const key='v17S2SettPaving';if(cache[key])return cache[key];
+  const key='v45S2SettPaving:'+f;if(cache[key])return cache[key];const photo=capturedV45('setts');
   const mat=new T.MeshStandardMaterial({name:'S2 real-scale worn granite sett surface',color:0x89877b,roughness:.88,metalness:0});
   mat.userData={ep07PBR:'v17SettPaving',ep07Texture:'v17SettPaving',physicalTile:true};
   mat.onBeforeCompile=sh=>{
+   if(photo)Object.assign(sh.uniforms,{ep45SettColor:{value:photo.color},ep45SettRelief:{value:photo.relief},ep45SettReady:photo.ready,ep45SettReliefReady:photo.reliefReady});
    sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
-    varying vec3 vSettPiece,vSettDims,vSettCenter;`).replace('#include <begin_vertex>',`#include <begin_vertex>
-    vSettPiece=position;vSettDims=vec3(1.);vSettCenter=vec3(0.);
+    varying vec3 vSettPiece,vSettDims,vSettCenter,vSettWorld;`).replace('#include <begin_vertex>',`#include <begin_vertex>
+    vSettPiece=position;vSettDims=vec3(1.);vSettCenter=vec3(0.);vSettWorld=position;
     #ifdef USE_INSTANCING
-    vSettDims=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vSettCenter=instanceMatrix[3].xyz;
+    vSettDims=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vSettCenter=instanceMatrix[3].xyz;vSettWorld=(instanceMatrix*vec4(position,1.)).xyz;
     #endif`);
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-    varying vec3 vSettPiece,vSettDims,vSettCenter;
+    varying vec3 vSettPiece,vSettDims,vSettCenter,vSettWorld;
+    ${photo?'uniform sampler2D ep45SettColor,ep45SettRelief;uniform float ep45SettReady,ep45SettReliefReady;':''}
     float spHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float spNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(spHash(i),spHash(i+vec2(1.,0.)),f.x),mix(spHash(i+vec2(0.,1.)),spHash(i+vec2(1.,1.)),f.x),f.y);}
    `).replace('#include <map_fragment>',`
@@ -2080,11 +2121,25 @@ function chalkFinish(kind,variant=0){
     float spHeight=.00075*(spGrain-.5)+.0004*(spPore-.5)-.0046*spJoint;
     diffuseColor.rgb=spColor;
     float spR=clamp(.88+.08*spJoint-.24*spWet+.06*(spPore-.5),.55,.97);
+    vec2 gp=vSettWorld.xz;${cottageContactGL45()}
+    ${photo?`// A 2.5m photographed sett surface covers wide continuous slabs
+    // and is spatially continuous across civil course edges. Real small
+    // individual pavers use an interior stone sample: no doubled joints.
+    vec2 puv=gp/2.5;bool single=vSettDims.x<.45&&vSettDims.z<.45;
+    if(single)puv=vec2(.125,.078)+vec2(vSettPiece.x,vSettPiece.z)*.022;
+    vec3 photoColor=texture2D(ep45SettColor,puv).rgb;
+    vec2 photoRelief=texture2D(ep45SettRelief,puv).rg;
+    vec3 mineral=photoColor*(1.08+.28*spBroad)*(1.-.19*spWet);
+    if(single)mineral*=.88+.27*spStone;
+    diffuseColor.rgb=mix(diffuseColor.rgb,mineral,ep45SettReady*.93);
+    spHeight=mix(spHeight,.010*(photoRelief.r-.5),ep45SettReliefReady*.95);
+    spR=mix(spR,clamp(.94*photoRelief.g+.06-.17*spWet,.54,.98),ep45SettReliefReady*.90);`:''}
+    diffuseColor.rgb*=1.-.34*contact45;
    `).replace('#include <roughnessmap_fragment>','float roughnessFactor=spR;').replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     vec3 spV=-vViewPosition,spA=cross(dFdy(spV),normal),spB=cross(normal,dFdx(spV));float spD=dot(dFdx(spV),spA);
     normal=normalize(max(abs(spD),1.e-8)*normal-sign(spD)*(dFdx(spHeight)*spA+dFdy(spHeight)*spB));`);
   };
-  mat.customProgramCacheKey=()=> 'EP07V17S2SettPaving';
+  mat.customProgramCacheKey=()=> 'EP07V45S2SettPaving:'+f+':'+Boolean(photo);
   return cache[key]=mat;
  }
 
@@ -2131,7 +2186,7 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
    wind:new T.Vector4(B?-.38:.48,-Math.sqrt(1-(B?.38:.48)**2),[.74,.58,.48,.84,.65][i],[.22,.34,.16,.40,.24][i]),
    apertures:Array.from({length:8},()=>new T.Vector4(-1,0,0,0)),pipe:new T.Vector4(-1,0,0,0),count:0,inv:new T.Matrix4()};
  const data={type:'S2 lime render / old oxidized frame',houseIndex:i,face:f,house:[x,z,Y,H,w,d],apertures:[],pipe:null};
- const palette=[0xd2ccba,0xb0a28a,0xd6d5c8,0xc0c1ac,0xd0c1a7];
+ const palette=[0xc5bba4,0xb7ab92,0xd2cfc1,0xc1c4b7,0xd0be9e];
  function window(axis,sg,c,y,wid,ht){if(fields.count>=8)throw Error('S2 measured opening capacity');
   const id=axis==='z'?(sg<0?0:1):(sg<0?2:3),sill=y-ht*.5-.070-Y,half=wid*.5+.125;
   fields.apertures[fields.count++].set(id,c,sill,half);data.apertures.push({id,c,sill,half});
@@ -2139,15 +2194,15 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
  function roof(rise,hip){fields.size.z=rise;fields.roof.y=hip?1:0;data.rise=rise;data.hip=hip;}
  function pipe(xp,zp){const id=gableFront?3:0,coord=gableFront?zp:xp;fields.pipe.set(id,coord,.27,fields.wind.w);data.pipe={id,coord,end:.27};}
  function make(kind,base){
-  const stone=kind==='stone',wall=kind==='lime',metal=kind==='sash'||kind==='lead';
-  const mat=new T.MeshStandardMaterial({name:'EP07 S2 '+kind+' surveyed weather '+f+i,color:wall?palette[i]:base.color.getHex(),roughness:wall?.90:stone?.87:kind==='lead'?.62:.70,metalness:metal?(kind==='lead'?.48:.17):0,side:base.side});
+  const stone=kind==='stone',wall=kind==='lime',metal=kind==='sash'||kind==='lead',photo=wall?capturedV45('lime'):null;
+  const mat=new T.MeshStandardMaterial({name:'EP07 S2 '+kind+' surveyed weather '+f+i,color:wall?palette[i]:kind==='sash'?[0x495c55,0x536666,0x3f5c62,0x667260,0x405161][i]:base.color.getHex(),roughness:wall?.90:stone?.87:kind==='lead'?.62:.70,metalness:metal?(kind==='lead'?.48:.17):0,side:base.side});
   if(stone&&base.map)mat.map=base.map;
   mat.userData={ep07PBR:'s2SurveyedCottageWeather',ep07Texture:'s2SurveyedCottageWeather',physicalTile:true,s2Cottage:data,kind};
   // Correct transformed coordinates on actual noninstanced gables and
   // instanced wall panels, including the true inverted B parent.
   const un={epCWInv:{value:fields.inv},epCWHome:{value:fields.house},epCWSize:{value:fields.size},epCWRoof:{value:fields.roof},epCWWind:{value:fields.wind},epCWOpen:{value:fields.apertures},epCWPipe:{value:fields.pipe}};
   mat.onBeforeRender=()=>{fields.inv.copy(g.matrixWorld).invert();};
-  mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,un);
+  mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,un);if(photo)Object.assign(sh.uniforms,{ep45LimeColor:{value:photo.color},ep45LimeRelief:{value:photo.relief},ep45LimeReady:photo.ready,ep45LimeReliefReady:photo.reliefReady});
    sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
     varying vec3 vCWP,vCWN,vCWPiece;uniform mat4 epCWInv;`)
     .replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -2159,6 +2214,7 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
     mat4 toIsland=epCWInv*modelMatrix;vCWP=(toIsland*wp).xyz;vCWN=normalize(mat3(toIsland)*wn);`);
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
     varying vec3 vCWP,vCWN,vCWPiece;uniform vec4 epCWHome,epCWSize,epCWRoof,epCWWind,epCWPipe,epCWOpen[8];
+    ${photo?'uniform sampler2D ep45LimeColor,ep45LimeRelief;uniform float ep45LimeReady,ep45LimeReliefReady;':''}
     float cwHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float cwNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(cwHash(i),cwHash(i+vec2(1.,0.)),f.x),mix(cwHash(i+vec2(0.,1.)),cwHash(i+vec2(1.,1.)),f.x),f.y);}
    `).replace('#include <map_fragment>',`
@@ -2174,8 +2230,14 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
     vec2 uv=vec2(cu,ch),nu=uv+vec2(seed,seed*.31);
     // Actual sand/roughcast features at ~2–14mm, plaster tooling 8–24cm.
     float px=max(length(dFdx(uv)),length(dFdy(uv))),fine=1.-smoothstep(.002,.018,px),mid=1.-smoothstep(.012,.068,px);
+    // Captured surface carries fine spatial grain in the lightweight shader;
+    // skip redundant high-frequency procedural noise in that path.
+    #ifdef EP45_FAST_ALBEDO
+    float grain=.5,sand=.5,pore=0.;
+    #else
     float grain=mix(.5,cwNoise(nu*92.),fine),sand=mix(.5,cwNoise(nu*47.),mid);
     float pore=smoothstep(.76,.94,cwNoise(nu*145.))*fine;
+    #endif
     float trowel=cwNoise(vec2(nu.x*6.,nu.y*12.)),broad=cwNoise(nu*1.22);
     float floorRise=.62+.32*cwNoise(vec2(cu*1.42+seed,.11));
     float foot=(1.-smoothstep(.26,floorRise,ch))*smoothstep(-.12,.10,ch)*epCWWind.z*(.68+.32*exposure);
@@ -2186,7 +2248,7 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
     float under=max(0.,eave-ch);
     float gutterFlow=smoothstep(.65,.91,cwNoise(vec2(cu*2.8+seed,cu*.047+3.)));
     float eaveWet=gutterFlow*(1.-smoothstep(.035,.82,under))*.38*exposure*step(ch,eave+.02);
-    float windowWet=0.;
+    float windowWet=0.,apertureAO=0.;
     for(int n=0;n<8;n++){vec4 o=epCWOpen[n];if(abs(cf-o.x)>.2)continue;
       float drop=o.z-ch;float dm=smoothstep(-.005,.055,drop)*(1.-smoothstep(.34,1.12,drop));
       // Drips originate from the measured ends of this sill. No arbitrary spots.
@@ -2194,10 +2256,14 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
       float drip=min(abs(cu-(o.y-o.w+wobble)),abs(cu-(o.y+o.w+wobble)));
       float dr=(1.-smoothstep(.023,.11+.04*max(0.,drop),drip))*dm;
       windowWet=max(windowWet,dr*(.22+.24*cwHash(vec2(o.y,seed)))*exposure);
+      float xGap=max(0.,abs(cu-o.y)-o.w);
+      apertureAO=max(apertureAO,(1.-smoothstep(.012,.17,xGap))*smoothstep(-.018,.015,drop)*(1.-smoothstep(.020,.22,drop)));
     }
     float pipeWet=0.;
     if(abs(cf-epCWPipe.x)<.2){float dist=abs(cu-epCWPipe.y);pipeWet=(1.-smoothstep(.065,.27,dist))*(.42+.58*(1.-smoothstep(.32,1.1,ch)))*epCWPipe.w;}
     float wet=ext*clamp(max(max(foot,eaveWet),max(windowWet,pipeWet)),0.,.86);
+    float eaveAO=(1.-smoothstep(.02,.38,under))*step(ch,eave+.03);
+    float shellAO=ext*max(.45*apertureAO,.38*eaveAO);
     float repaired=0.;
     // Actual low corner repaired masonry of cottage 1/3; only the nearby
     // lime wash varies subtly, leave the stone and openings geometry alone.
@@ -2212,8 +2278,19 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
     vec3 color=diffuseColor.rgb*(.94+.28*(broad-.5)+.16*(trowel-.5)+.13*(sand-.5)+.07*(grain-.5)-.075*pore);
     color*=mix(vec3(1.),vec3(.65,.71,.66),wet);
     color=mix(color,color*vec3(1.10,1.06,.99),.38*repaired);
+    ${photo?`// Photo has real weather structure; normalize its mean so the
+    // wall remains limewashed rather than the source's exposed brown plaster.
+    // Offset per actual cottage/face, metre-scale projected without panel seams.
+    vec2 puv=uv+vec2(seed*.071,seed*.043+cf*.19);
+    vec3 pc=texture2D(ep45LimeColor,puv).rgb;
+    vec2 pr=texture2D(ep45LimeRelief,puv).rg;
+    vec3 localMineral=clamp(pc/vec3(.205,.166,.104),vec3(.35),vec3(1.65));
+    color*=mix(vec3(1.),mix(vec3(dot(localMineral,vec3(.30,.52,.18))),localMineral,.30),ep45LimeReady*(.64+.17*wet));
+    cwH+=.0032*(pr.r-.5)*ep45LimeReliefReady;
+    cwR=mix(.90,clamp(.65+.29*pr.g,.72,.97),ep45LimeReliefReady*.75);`:''}
+    color*=1.-shellAO;
     diffuseColor.rgb=color;
-    cwR=clamp(.90+.055*(sand-.5)+.04*pore-.15*wet,.72,.98);`:stone?`
+    cwR=clamp(cwR+.055*(sand-.5)+.04*pore-.15*wet,.72,.98);`:stone?`
     vec2 suv=an.y>max(an.x,an.z)?cp.xz:uv;vec3 stoneTone=vec3(1.);
     #ifdef USE_MAP
     stoneTone=texture2D(map,suv/vec2(2.4,1.4)).rgb;
@@ -2239,7 +2316,7 @@ function s2CottageFinish(x,z,Y,H,w,d,i,gableFront){
     vec3 cwV=-vViewPosition,cwA=cross(dFdy(cwV),normal),cwB=cross(normal,dFdx(cwV));float cwDet=dot(dFdx(cwV),cwA);
     normal=normalize(max(abs(cwDet),1.e-8)*normal-sign(cwDet)*(dFdx(cwH)*cwA+dFdy(cwH)*cwB));`);
   };
-  mat.customProgramCacheKey=()=> 'S2SurveyedCottageWeatherV1:'+kind;return mat;
+  mat.customProgramCacheKey=()=> 'S2SurveyedCottageWeatherV45:'+kind+':'+Boolean(photo);return mat;
  }
  return {make,window,roof,pipe,data};
 }
@@ -3159,7 +3236,8 @@ else if(s===2){
    float sgFine=1.-smoothstep(.006,.045,sgPx),sgMid=1.-smoothstep(.04,.16,sgPx);
    float sgBroad=sgNoise(gp*.9+17.),sgChip=mix(.5,sgNoise(gp*18.7+3.2),sgMid),sgFineN=mix(.5,sgNoise(gp*53.+5.1),sgFine);
    float sgGrain=smoothstep(.65,.92,sgChip)*sgMid;
-   diffuseColor.rgb*=.96+.095*(sgBroad-.5)+.12*(sgFineN-.5)-.09*sgGrain;
+   diffuseColor.rgb*=.92+.24*(sgBroad-.5)+.19*(sgFineN-.5)-.12*sgGrain;
+   ${cottageContactGL45()}diffuseColor.rgb*=1.-.39*contact45;
    float sgHeight=.0013*(sgFineN-.5)+.0025*(sgChip-.5);
    float sgR=clamp(.92+.06*sgGrain-.05*sgBroad,.79,.98);
   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=sgR;')
@@ -3168,7 +3246,7 @@ else if(s===2){
    float sgD=dot(dFdx(sgV),sgA);
    normal=normalize(max(abs(sgD),1.e-8)*normal-sign(sgD)*(dFdx(sgHeight)*sgA+dFdy(sgHeight)*sgB));`);
  };
- shoulderMat.customProgramCacheKey=()=> 'EP07V17S2CompactedShoulder';
+ shoulderMat.customProgramCacheKey=()=> 'EP07V45S2CompactedShoulder:'+f;
  // All actual overlapping course surfaces are declared from the same
  // existing anchors before fill. Shoulder at a junction is clipped
  // below the lower adjacent actual pavement, never over an older route.
@@ -4134,9 +4212,24 @@ else if(s===4){
  const part=(parent,geo,mat,pos,sc)=>{let o=new T.Mesh(geo,mat);o.position.set(...pos);o.scale.set(...sc);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
  part(liftPlatform,bx,railSteel,[0,-.055,0],[.60,.11,1.28]);
  for(let Z of [-.46,.46])part(liftPlatform,bx,baseSteel,[0,-.155,Z],[.62,.15,.11]);
- part(load,bx,m.lightwood,[0,.285,0],[.52,.57,.80]);
- for(let X of [-.20,.20])for(let Z of [-.402,.402])part(load,bx,m.darkwood,[X,.285,Z],[.09,.57,.055]);
- for(let Y of [.085,.49])for(let Z of [-.402,.402])part(load,bx,m.darkwood,[0,Y,Z],[.54,.09,.058]);
+ // Closed plank crate with real construction seams and cap nails.
+ // Actual sized board geometries preserve metre-scale UVs, unlike scaled
+ // unit cubes; one sealed load and the measured original envelope.
+ const crateBoard=(mat,pos,dim)=>part(load,new T.BoxGeometry(...dim),mat,pos,[1,1,1]);
+ const tim=hex=>window.EP07PBR?.make('wood',hex)||m.lightwood.clone();
+ const plankMats=[0x847664,0x8f806a,0x786b59,0x897c66,0x82745f,0x7d6f5a].map((c,i)=>{const q=tim(c);q.name='S4 weathered sealed crate timber '+i;return q;});
+ const batten=tim(0x6e6250);batten.name='S4 worn actual cargo cross-brace wood';
+ crateBoard(batten,[0,.285,0],[.496,.546,.776]);
+ for(let side of [-1,1]){
+  for(let i=0;i<5;i++)crateBoard(plankMats[i],[side*.254,.285,-.40+.08+i*.16],[.012,.57,.157]);
+  for(let i=0;i<4;i++)crateBoard(plankMats[(i+2)%6],[-.26+.065+i*.13,.285,side*.394],[.127,.57,.012]);
+  for(let i=0;i<4;i++)crateBoard(plankMats[(i+1)%6],[-.26+.065+i*.13,side<0?.006:.564,0],[.127,.012,.80]);
+ }
+ for(let X of [-.20,.20])for(let Z of [-.402,.402])crateBoard(batten,[X,.285,Z],[.09,.57,.055]);
+ for(let Y of [.085,.49])for(let Z of [-.402,.402])crateBoard(batten,[0,Y,Z],[.54,.09,.058]);
+ for(let X of [-.20,.20])for(let Y of [.085,.49])for(let side of [-1,1]){
+   const n=part(load,new T.CylinderGeometry(.008,.008,.002,8),railSteel,[X,Y,side*.429],[1,1,1]);n.rotation.x=Math.PI*.5;
+ }
  const cables=[-.58,.58].map(d=>part(hoist,cyGeo,cast,[liftX,7.3,liftZ+d],[.014,1,.014]));
  // Real finite-duration action controlled by a director slider/run command,
  // independent of puzzle clock and state; no repeated teleport loop.
@@ -4150,36 +4243,50 @@ else if(s===4){
    return {p,lift:[liftX,liftY,liftZ],load:[xx,liftY+.002,liftZ],phase:p<.62?'lift':p<.68?'transfer-stop':'conveyor'};
  };factoryFlow={duration:42,setProgress,platform:liftPlatform,load,driveWheel,driveRoller,chain,sprockets,ratio};setProgress(0);
  anchors.factoryFlowV10={wheelAxis:[wx,cy0,49],driveRoller:[wx,driveTop,64.5],hopper:[CX,.32,61.92],lift:{low:[liftX,liftLow,liftZ],high:[liftX,liftHigh,liftZ]},rollerExit:[50,liftHigh,liftZ],ruleGearSeparate:true};
- // V28: the animated crate now has a real reason to stop at x50.0:
- // a retractable inspection gate at the end of the demonstrated segment.
- // Do not invent a second crate or pretend unloading to an unseen warehouse.
- // Gate faces seat against the lead crate battens at x49.73 exactly; no
- // occupation of the original rear worker gallery or actual harbor lanes.
+ // V45: real inspection stop. The old pivot was below the crate's
+ // top: rotating it down did not establish clearance to the belt.
+ // Lift the same full stop bar vertically on two outside guides.
  const stopX=49.73,stopZ=64.5,stopBase=13.776;
  const inspectionStop=new T.Group();inspectionStop.name='factory.actual_receive_inspection_stop';g.add(inspectionStop);
  const stopPart=(name,geo,mat,pos,sc)=>{const o=part(inspectionStop,geo,mat,pos,sc);o.name=name;return o;};
- // Bolt pads stand on the existing freight deck, clear of both moving
- // freight (width .86 m including battens) and maintenance gallery.
+ const guides=[];
  for(const z of [stopZ-.94,stopZ+.94]){
   stopPart('inspection stop bolted deck pad',bx,baseSteel,[stopX-.19,13.235,z],[.34,.070,.29]);
-  stopPart('inspection stop short bearing post',bx,col,[stopX-.19,13.60,z],[.15,.66,.16]);
-  const ax=stopPart('inspection stop real pivot shaft',machineCylinder,railSteel,[stopX-.19,stopBase+.15,z],[.043,.29,.043]);ax.rotation.x=Math.PI/2;
+  stopPart('inspection gate vertical guide column',bx,col,[stopX-.19,14.035,z],[.15,1.53,.16]);
+  const axle=stopPart('inspection gate vertical polished slide',machineCylinder,railSteel,[stopX-.265,14.203,z],[.030,.96,.030]);guides.push(axle);
   for(let dx of [-.11,.11])for(let dz of [-.095,.095])stopPart('inspection stop deck flange bolt',machineBolt,railSteel,[stopX-.19+dx,13.29,z+dz],[.027,.028,.027]);
  }
- const gate=new T.Group();gate.name='factory.receive_stop_bar';gate.position.set(stopX-.19,stopBase+.15,stopZ);inspectionStop.add(gate);
- // Thin crossbar rotates about a real horizontal pivot through the bearing
- // posts. Actual native crate motion ends at this stop in the locked state.
- const stopBar=part(gate,bx,baseSteel,[.09,0,0],[.12,.16,1.88]);stopBar.name='inspection gate structure';
- for(let z of [-.40,.40]){
-  let pad=part(gate,bx,m.rubber,[.162,0,z],[.056,.17,.14]);pad.name='inspection stop replaceable rubber contact pad';
+ stopPart('inspection gate overhead guide tie',bx,baseSteel,[stopX-.19,14.88,stopZ],[.18,.16,2.02]);
+ const gateScrews=[];
+ for(const Z of [stopZ-.94,stopZ+.94]){
+  const motor=stopPart('inspection gate enclosed screw drive motor',machineCylinder,baseSteel,[stopX-.19,15.055,Z],[.09,.22,.09]);
+  const lead=new T.Group();lead.name='inspection gate actual vertical lead screw';lead.position.set(stopX-.19,14.34,Z);inspectionStop.add(lead);gateScrews.push(lead);
+  const sh=part(lead,new T.CylinderGeometry(.021,.021,.91,16),railSteel,[0,0,0],[1,1,1]);sh.name='inspection lead screw shaft';
+  const points=Array.from({length:157},(_,j)=>{let a=j/156*Math.PI*2*13;return new T.Vector3(Math.cos(a)*.022,-.445+.89*j/156,Math.sin(a)*.022)});
+  const helix=part(lead,new T.TubeGeometry(new T.CatmullRomCurve3(points),156,.0035,5,false),railSteel,[0,0,0],[1,1,1]);helix.name='inspection actual lead screw thread';const second=helix.clone();second.rotation.y=Math.PI;second.name='inspection second start of actual two-start lead screw';lead.add(second);
  }
- // No dummy control box on an inaccessible outside ledge. Stop is a
- // passive locked mechanical inspection position; the gallery is separate.
- // Independent mechanical override for maintenance shots only; actual
- // director transport never calls it during freight motion.
- const setReceiveOpen=(open=false)=>{if(open&&(load.position.x<50.001&&load.position.x>49.0))return false;gate.rotation.z=open?-Math.PI*.55:0;return true;};
- setReceiveOpen(false);
- factoryFlow.receiveStop={group:inspectionStop,gate,setReceiveOpen,contactX:stopX,contactZ:[stopZ-.40,stopZ+.40],scope:'physical stop at inspection end; downstream unload not simulated'};
+
+ const gate=new T.Group();gate.name='factory.receive_stop_bar';gate.position.set(stopX-.19,stopBase+.15,stopZ);inspectionStop.add(gate);
+ const stopBar=part(gate,bx,baseSteel,[.09,0,0],[.12,.16,1.88]);stopBar.name='inspection gate structure';
+ const pads=[];
+ for(let z of [-.40,.40]){
+  let pad=part(gate,bx,m.rubber,[.162,0,z],[.056,.17,.14]);pad.name='inspection stop replaceable rubber contact pad';pads.push(pad);
+ }
+ for(let z of [-.94,.94]){
+  const o=part(gate,bx,railSteel,[0,0,z],[.21,.22,.21]);o.name='inspection moving guide shoe';
+ }
+ const closedY=gate.position.y,liftStroke=.72;
+ // The gate may not move when loaded or when a crate overlaps its plane.
+ // Opening needs the crate backed off; closing after it clears the gate
+ // is permitted. Do not trust a visual light as evidence of clearance.
+ function setReceivePosition(value){
+   const p=cl(value,0,1),x=load.position.x,clear=x-.27>=stopX+.035||x+.27<=stopX-.29;
+   if(!clear&&Math.abs(gate.position.y-(closedY+p*liftStroke))>.00001)return false;
+   gate.position.y=closedY+p*liftStroke;gateScrews.forEach(q=>q.rotation.y=p*liftStroke/.068*Math.PI*2);return true;
+ }
+ const setReceiveOpen=(open=false)=>setReceivePosition(open?1:0);
+ factoryFlow.receiveStop={group:inspectionStop,gate,stopBar,pads,guides,setReceiveOpen,setReceivePosition,contactX:stopX,contactZ:[stopZ-.40,stopZ+.40],closedY,liftStroke,gateScrews,scope:'inspection stop and guarded release; no downstream unloading claim'};
+
 
 
  anchors.factoryV8={wheel:[wx,cy0,wz-.78],portal:{x:[wx-9.05,wx+9.05],z:hallFront,height:18.28},conveyor:{x:[-61,62],z:64.5,y:13.2},maintenanceOpening:{side:ladderSide,z:[53.61,56.62],y:[7.82,10.23]}};
@@ -4456,6 +4563,10 @@ else if(s===4){
   beam([xx,galleryY-2.6,66.8],[xx,galleryY-.55,galleryZ+.9],.24,baseSteel);
  }
  anchors.factoryGalleryV10={start:[galleryX,gy,galleryStart-.24],landing:[galleryX,galleryY,galleryZ],end:[-58,galleryY,galleryZ],stairTreads:galleryN,restLandings:3};
+ if(window.EP07FactoryInspectionV45&&ctx.castFactory){
+   factoryFlow=EP07FactoryInspectionV45.attach(T,{island:g,cast:ctx.castFactory,flow:factoryFlow,anchors,drivePose,runM,stopM,materials:{steel:railSteel,paint:col,cast:baseSteel,wood:m.lightwood,rubber:m.rubber},gallery:{x:galleryX,y:galleryY,z:galleryZ}});
+ }
+
 
 
  deckAt(lx,45.2,2.4,2.1,8.0,false);for(let side of [-1,1])rail(lx+side*1.1,44.17,lx+side*1.1,46.25,8.0,m.iron); // longitudinal guards belong beside the route, not across it
@@ -5862,6 +5973,8 @@ if(s===4){
  const V=anchors.factoryGalleryV10,F=anchors.factoryRearV10,C=anchors.factoryWorkControl;
  workRoute('factory-control',[[0,.12,35.5],[C.approach[0],.12,35.5],C.approach]);
  workRoute('factory-eighty-step-gallery',[[0,.12,35.5],[V.start[0],.12,35.5],V.start,V.landing,V.end]);
+ if(anchors.factoryInspectionV45){const P=anchors.factoryInspectionV45.foot;workRoute('factory-inspection-release-operator',[V.landing,[P[0],V.landing[1],V.landing[2]],P]);}
+
  for(let D of [-1,1])workRoute('rear-service-side-'+D,[[0,.12,35.5],[D*63.5,.12,35.5],[D*63.5,.12,67.70],[D*63.5,.30,71.40],[D*63.5,.30,73]]);
  workRoute('factory-rear-cross-dock',[F.west,...F.stores,F.east]);
  if(anchors.factoryReceiverV15){const p=anchors.factoryReceiverV15.inspection;workRoute('pressure-vessel-inspection',[[63.5,.3,73],[p[0],.3,73],p]);}

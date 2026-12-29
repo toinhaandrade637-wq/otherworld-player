@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(''+__dirname+'/src/islands.js','utf8'),a=src.indexOf('function capturedV45(kind)'),b=src.indexOf('// Shader field from the actual surveyed cottage',a);assert(a>=0&&b>a);
+const loads=[],textures=[],cache={};let draws=0,fills=[];class Image{constructor(){this.width=this.naturalWidth=this.height=this.naturalHeight=512;loads.push(this);}};class CanvasTexture{constructor(image){this.image=image;textures.push(this);}}
+const document={createElement(){let canvas={width:0,height:0,getContext(){return{fillStyle:'',fillRect(x,y,w,h){fills.push([w,h]);},drawImage(image,x,y,w,h){assert.equal(canvas.width,512);assert.equal(canvas.height,512);assert.equal(w,512);assert.equal(h,512);draws++;}}}};return canvas;}};
+const T={CanvasTexture,SRGBColorSpace:'srgb',NoColorSpace:'linear',RepeatWrapping:'repeat',LinearMipmapLinearFilter:'mip',LinearFilter:'linear'};
+const ctx={Image,T,document,cache,window:{},console};vm.createContext(ctx);vm.runInContext(src.slice(a,b),ctx);
+const states=[ctx.capturedV45('lime'),ctx.capturedV45('setts')];assert.equal(textures.length,4);assert.equal(fills.length,4);
+const initial=textures.map(x=>({image:x.image,w:x.image.width,h:x.image.height}));for(const t of initial){assert.equal(t.w,512,'initial immutable GPU storage must be 512 × 512');assert.equal(t.h,512)};
+for(const i of loads)i.onload();for(let i=0;i<textures.length;i++){assert.equal(textures[i].image,initial[i].image,'must reuse original allocated image canvas');assert.equal(textures[i].image.width,512);assert.equal(textures[i].image.height,512);assert.equal(textures[i].needsUpdate,true)};
+for(const s of states){assert.equal(s.ready.value,1);assert.equal(s.reliefReady.value,1);assert.equal(s.loaded.length,2);assert.equal(s.errors.length,0)}assert.equal(draws,4);assert(fills.every(x=>x[0]===512&&x[1]===512));assert.equal(ctx.capturedV45('lime'),states[0]);console.log('PASS four immutable same-dimension texture placeholder/load mutations, both channel flags, shared cache; CPU mock DOM, not GPU validation');

@@ -17,7 +17,7 @@ function create(T,{shipObj,centralTransfer}={}){
  const originalIds=originalKeys.map(k=>k.uuid);
  // Distinct non-game asset, explicitly marked; use the measured scale/profile
  // of the actual key but independent geometry and materials (including cord).
- const demo=source.clone(true);demo.name='ship.key_demo';demo.userData={instructionOnly:true,teachingOnly:true,keyId:'demo'};demo.traverse(o=>{
+ const demo=source.clone(true);demo.name='ship.key_demo';demo.userData={instructionOnly:true,teachingOnly:true,keyId:'demo',attachedLanyard:source.userData.attachedLanyard,pickupVerticalRelease:source.userData.pickupVerticalRelease};demo.traverse(o=>{
   if(!o.isMesh)return;o.geometry=o.geometry.clone();
   const colorMat=m=>{let n=m.clone();if(o.name.startsWith('Key.')){if(n.color)n.color.setHex(0xb29452);if('roughness'in n)n.roughness=.48;}return n;};
   o.material=Array.isArray(o.material)?o.material.map(colorMat):colorMat(o.material);o.userData={...o.userData,teachingOnly:true};

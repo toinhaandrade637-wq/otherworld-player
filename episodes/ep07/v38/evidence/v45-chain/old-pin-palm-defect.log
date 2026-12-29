@@ -1,0 +1,20 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+START K1 7e86217c-3e68-45e2-8f62-579623da0e66 1a6b8e19-d6df-4c3b-8c68-e6248349e1dd [{"name":"actual key cradle bearing shelf","parent":"key_holder_1","uuid":"dd1046bd-b25f-45ce-b434-2c6943c20985","n":4,"point":[-17.938274995675584,2.14900000018999,4.012199995475426]}]
+PICKUP {"rack":{"id":"K1","uuid":"1a6b8e19-d6df-4c3b-8c68-e6248349e1dd","owner":"orig:chen","rigUUID":"7e86217c-3e68-45e2-8f62-579623da0e66","phase":"released","frames":73,"maxStep":0.0015000000000782165,"reason":null},"key":"K1","uuid":"1a6b8e19-d6df-4c3b-8c68-e6248349e1dd","source":"orig:chen","grip":{"ok":true,"phase":"held","keyUUID":"1a6b8e19-d6df-4c3b-8c68-e6248349e1dd","holderId":"orig:chen","rigUUID":"7e86217c-3e68-45e2-8f62-579623da0e66","hand":"R","actualHandContact":true,"attached":true,"stable":true,"markerError":0.005999999999971806,"surface":{"ok":true,"palm":{"gap":0.0012545459378026716,"forwardGap":0.0012545459378026716,"reverseGap":0.001351009883116958,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":2,"reverseInsideN":0,"reverseNearN":59,"closestP":[-0.02659090826794787,0.016000000000010083,0.005754545744087576],"closedToolShells":1,"closedHandShells":3},"fingers":{"gap":0.002372023692359487,"forwardGap":0.01032868597432826,"reverseGap":0.002372023692359487,"maxPenetration":0,"reversePenetration":0,"insideN":0,"nearN":0,"reverseInsideN":0,"reverseNearN":5,"closestP":[0.0339447159736568,-0.008611254603686204,-0.0005767074654993709],"closedToolShells":1,"closedHandShells":3}}},"frames":159,"maxStep":0.0015000000000782165}
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: actual pin/toggle penetrates holding hand {"j":21,"kid":"K1","handHits":[{"name":"actual 24mm retaining toggle","parent":"actual distal keeper toggle pivot","uuid":"ecb3ffe3-9cf6-44a3-8736-86230d4b8306","n":13,"point":[-0.0018471195687354614,0.0007663240461936649,0.0057734195595664055],"handPart":"chen/R palm"}]}
+    at Timeout._onTimeout (/tmp/v45-chain/native-key-rack-v45-check.cjs:95:113)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

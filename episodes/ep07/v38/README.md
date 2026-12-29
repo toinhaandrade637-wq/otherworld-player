@@ -1,8 +1,12 @@
-# 镜像群岛 · V44 连续动线与实体操作（在制）
+# 镜像群岛 · V45 实体暗箱与真实场景（在制）
 
 [统一制作台](../../../index.html#ep07) → 人物路线 / 空间。V42已确认线上基线 `e35d1a739a86577fa76728b55c52b31121c7c3e6`，历史版本保留。
 
-## V44 当前审查
+## V45 当前审查
+
+[联合全局实修与边界](V45-WHOLE-FLOW-AUDIT.md) · [实物接件](V45-RECEIVER-PHYSICAL-QA.md) · [同原钥领出与保管](V45-KEY-RACK-CUSTODY-QA.md) · [四岛侧卸](V45-S4-PHYSICAL-RECEIVING-QA.md) · [场景材质](V45-COASTAL-MATERIAL-QA.md) · [角色材质](V45-CHARACTER-LOOKDEV-QA.md) · [性能与拒收候选](V45-PERFORMANCE-RESULTS.md) · [独立审查](V45-INDEPENDENT-FINAL-REVIEW.md)。正式全关不开启。
+
+## V44 历史审查
 
 [全局实操审查](V44-WHOLE-FLOW-AUDIT.md) · [船岸连续实走](ORDINARY-CROSS-V44-QA.md) · [水幕摄影](opening-review-v44.md) · [原生交钥与真实存钥](native-key-v44-QA.md) · [统一网页验收](V44-PORTAL-QA.md) · [独立缺项审查](V44-INDEPENDENT-REVIEW.md)。
 

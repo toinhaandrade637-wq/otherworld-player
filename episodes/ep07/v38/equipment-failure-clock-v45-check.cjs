@@ -1,0 +1,7 @@
+const fs=require('fs'),assert=require('node:assert/strict');const s=fs.readFileSync(__dirname+'/src/main.js','utf8'),extract=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+// Actual update/progress functions; a stub holds the already certified physical item at t=42.
+let accepted=42,blocked=true,seen=[],r={kind:4,duration:64,elapsed:42,paused:false,ended:false,item:{setProgress:p=>{const t=p*64;seen.push(t);if(blocked)return {t:accepted,blocked:'physical interlock'};accepted=t;return {t,phaseLabel:'released'}}}};
+// Function closes over all actual free variables supplied by the fixture.
+const fn=new Function('equipmentRun','getEquipment','automatic','window','stopEquipment','refresh','equipmentCamera','toast','performance','lastInput',extract('function equipmentProgress','// Equipment framing')+extract('function updateEquipment','function toggleEquipment')+';return updateEquipment')(r,()=>({item:r.item}),true,{ep07:{}},()=>{throw Error('unexpected stop')},()=>{},()=>{},()=>{}, {now:()=>1000},0);
+for(let i=0;i<10;i++){r.paused=false;fn(.1);assert(r.paused);assert.equal(r.elapsed,42);assert(Math.abs(seen.at(-1)-42.1)<1e-10);}
+blocked=false;r.paused=false;fn(.1);assert.equal(r.elapsed,42.1);assert.equal(accepted,42.1);assert(!r.paused);console.log('PASS actual equipment update: 10 retries remain at same physical time; actual success commits clock. Stub fault isolates UI clock, not geometry.');

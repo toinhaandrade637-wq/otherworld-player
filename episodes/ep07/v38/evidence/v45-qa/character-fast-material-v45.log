@@ -1,0 +1,23 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+[
+  {
+    "kind": "cloth",
+    "fastProgramCacheKey": ".ep07-fast-character-v45:cloth:function(shader,renderer){\n      previous.call(th",
+    "bumpReused": true
+  },
+  {
+    "kind": "skin",
+    "fastProgramCacheKey": ".ep07-fast-character-v45:skin:function(shader,renderer){\n      previous.call(thi",
+    "bumpReused": false
+  },
+  {
+    "kind": "hair",
+    "fastProgramCacheKey": ".ep07-fast-character-v45:hair:function(shader,renderer){\n      previous.call(thi",
+    "bumpReused": true
+  },
+  {
+    "kind": "shoe",
+    "fastProgramCacheKey": ".ep07-fast-character-v45:shoe:function(shader,renderer){\n      previous.call(thi",
+    "bumpReused": false
+  }
+]

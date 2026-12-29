@@ -44,13 +44,19 @@
     const weaveSize=128, weaveBytes=new Uint8Array(weaveSize*weaveSize*4);
     for(let y=0;y<weaveSize;y++)for(let x=0;x<weaveSize;x++){
       const u=x/weaveSize*8*TAU,v=y/weaveSize*8*TAU;
-      const inter=sin(u)*sin(v),warp=.56*cos(u+.34*cos(v)),weft=.44*cos(v+.31*cos(u));
-      const value=Math.round(128+35*(warp+weft)+10*inter+3*sin(x*2.13+y*1.77));
+      // Twill relief: one yarn crosses over the other in each staggered
+      // intersection, producing cloth's oblique weave, not circular noise.
+      const crossover=.5+.5*cos((u-v)*.5);
+      const warp=Math.pow(.5+.5*cos(u+.14*cos(v)),2.1);
+      const weft=Math.pow(.5+.5*cos(v+.12*cos(u)),2.1);
+      const thread=.64*Math.max(warp*(.51+.49*crossover),weft*(1-.49*crossover));
+      const nap=.028*sin(x*2.13+y*1.77)*sin(y*1.91-x*.83);
+      const value=Math.round(112+80*(thread+nap));
       const i=4*(y*weaveSize+x);weaveBytes[i]=weaveBytes[i+1]=weaveBytes[i+2]=value;weaveBytes[i+3]=255;
     }
     const weave=new T.DataTexture(weaveBytes,weaveSize,weaveSize,T.RGBAFormat,T.UnsignedByteType);
     weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.magFilter=T.LinearFilter;weave.minFilter=T.LinearMipmapLinearFilter;weave.generateMipmaps=true;weave.needsUpdate=true;
-    const cloth = new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.87,metalness:0,side:T.DoubleSide,bumpMap:weave,bumpScale:.00055});
+    const cloth = new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.87,metalness:0,side:T.DoubleSide,bumpMap:weave,bumpScale:.00055,sheen:.28,sheenColor:0xffffff,sheenRoughness:.87});
     const skinMat=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.65,metalness:0,side:T.DoubleSide});
     const strandSize=128,strandBytes=new Uint8Array(strandSize*strandSize*4);
     for(let y=0;y<strandSize;y++)for(let x=0;x<strandSize;x++){
@@ -76,10 +82,10 @@
     // A loft row is [height, halfWidth, halfDepth, offsetX, offsetZ, value].
     // Adjacent profiles share their vertices; seams and hems have their own normals.
     class Part {
-      constructor() { this.p = []; this.c = []; this.i = []; }
+      constructor() { this.p = []; this.c = []; this.i = []; this.s = []; this.skinColor = null; }
       v(x,y,z,c,k=1) {
         const q = color(c), i = this.p.length/3;
-        this.p.push(x,y,z); this.c.push(q.r*k,q.g*k,q.b*k); return i;
+        this.p.push(x,y,z); this.c.push(q.r*k,q.g*k,q.b*k); this.s.push(c===this.skinColor||this.skinVariants?.has(c)?1:0); return i;
       }
       link(a,b,n) {
         for (let j=0; j<n; j++) {
@@ -183,6 +189,7 @@
         // at the back of a garment is less visible than stretched x/z noise.
         for(let i=0;i<this.p.length;i+=3){const x=this.p[i],y=this.p[i+1],z=this.p[i+2];uv.push((Math.atan2(x,z)/TAU)*Math.max(.18,TAU*Math.hypot(x,z))/.032,y/.032);}
         geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+        geo.setAttribute('epSkin',new T.Float32BufferAttribute(this.s,1));
         geo.setAttribute('position',new T.Float32BufferAttribute(this.p,3));
         geo.setAttribute('color',new T.Float32BufferAttribute(this.c,3));
         geo.setIndex(this.i); geo.computeVertexNormals(); geo.computeBoundingSphere(); if(this.shell)geo.userData.jointShell=this.shell;
@@ -1200,7 +1207,7 @@
       // never duplicated around the elbow/knee.
       for(let k=1;k<n-1;k++)indices.push(0,k,k+1,(rings.length-1)*n,(rings.length-1)*n+k+1,(rings.length-1)*n+k);
       const geo=new T.BufferGeometry();
-      geo.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));geo.setAttribute('color',new T.BufferAttribute(col,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setIndex(indices);
+      geo.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));geo.setAttribute('color',new T.BufferAttribute(col,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setAttribute('epSkin',new T.BufferAttribute(new Float32Array(pos.length/3),1));geo.setIndex(indices);
       const mesh=new T.Mesh(geo,cloth);mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=true;
       // Dynamic shell is the ONLY main clothing skin in this chain, not a covering.
       model.add(mesh);mesh.userData={jointShell:true,rings:rings.length,radial:n};
@@ -1273,7 +1280,7 @@
       const root=g(parent,name); if(typeof K.live==='function') K.live(root);
       const model=g(root,'local rig'),hips=g(model,'hips'),body=g(model,'chest'),head=g(body,'head');
       model.scale.setScalar(scale); head.position.set(0,neckY,.012); head.scale.setScalar(headScale);
-      const part=(p,n,f,material=cloth)=>mesh(p,id+'/'+n,f,material);
+      const part=(p,n,f,material=cloth)=>mesh(p,id+'/'+n,b=>{b.skinColor=skin;if(id==='aye')b.skinVariants=new Set([0xe2a77d,0xe2b38d,0xe5b394]);f(b);},material);
       part(hips,'seat',b=>{
         b.loft([[player?-.054:-.084,player?.058:.085,player?.043:.063,0,0,player?.88:.78],[player?-.038:-.058,player?.118:.132,player?.079:.091,0,-.004],[-.009,.152,.105,0,-.004],[.060,id==='zhou'?.124:.146,id==='zhou'?.079:.098],[.095,id==='zhou'?.115:.138,id==='zhou'?.074:.091]],pants,14,.86);
         if(player) {
@@ -1599,44 +1606,130 @@
  function create(T=global.THREE){
   if(!T?.Group||typeof global.createCast!=='function')throw Error('EP02 cast requires Three.js');
   const records=new WeakMap();
-  // EP07 finish: preserve the exact geometry of the native cast including
-  // eye and ear positions, both gravity rigs, contact hands/feet, costume and
-  // identity cues. Only existing material finish and texture repeat are refined.
-  // No additional textures, geometry, mesh instances or draw calls.
+  // EP07 V45 physical surface finish. Same original rigs and exact vertices;
+  // attach a per-vertex skin mask to baked mixed surfaces (e.g. cuff/neck).
+  // No additional mesh, texture or draw call, and no changed IK/eye/ear socket.
   const calibrated=new WeakSet();
+  global.EP07CharacterSurfaceV45=Object.freeze({
+    configureFast(v,src){
+      const kind=src?.userData?.ep07CharacterFinishV45;
+      if(!kind)return false;
+      // Use the same geometry-attached albedo in the actual Lambert/Phong
+      // lightweight branch. Physical roughness/sheens only run in PBR.
+      // Lambert/Phong r160 supports bump relief. Keep the two tiny cached
+      // texture maps for near cloth/hair; no extra draw or geometry.
+      if(src.bumpMap){v.bumpMap=src.bumpMap;v.bumpScale=src.bumpScale;}
+      v.onBeforeCompile=src.onBeforeCompile;
+      v.customProgramCacheKey=()=>'.ep07-fast-character-v45:'+kind+':'+src.customProgramCacheKey();
+      return true;
+    }
+  });
+  function surfaceFinish(m,kind){
+    const previous=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m);
+    m.userData.ep07CharacterFinishV45=kind;
+    m.onBeforeCompile=function(shader,renderer){
+      previous.call(this,shader,renderer);
+      shader.vertexShader='attribute float epSkin; varying float vEpSkin; varying vec3 vEpLocal; varying vec2 vEpUV;\n'+shader.vertexShader;
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n vEpLocal=position; vEpSkin=epSkin; vEpUV=uv;');
+      shader.fragmentShader=`varying float vEpSkin; varying vec3 vEpLocal; varying vec2 vEpUV;
+        // Continuous local-field pigments. Low frequency follows surface space;
+        // derivative-controlled pore detail vanishes before pixel aliasing.
+        float epGrain(vec3 p){return sin(p.x)*sin(p.y)*sin(p.z);}
+        float epFade(vec3 p){return 1.0-smoothstep(.6,2.0,length(fwidth(p)));}
+        `+shader.fragmentShader;
+      const skin=`
+          float epSkin=clamp(vEpSkin,0.,1.);
+          vec3 epP=vEpLocal;
+          float epSkinMottle=epGrain(epP*vec3(92.,124.,108.)+1.7)
+                            +.38*epGrain(epP*vec3(310.,265.,379.)+.21);
+          float epSkinFine=epGrain(epP*vec3(3070.,3760.,3520.))*epFade(epP*3500.);
+          // Cheek/temple warmth from diffuse pigment (not painted contour
+          // shadows). Skin tint is muted and retains each cast complexion.
+          vec3 epSkinRGB=diffuseColor.rgb*vec3(.88,.84,.81);
+          epSkinRGB*=1.+.034*epSkinMottle+.014*epSkinFine;
+          epSkinRGB+=vec3(.016,-.002,-.003)*epSkinMottle;
+          // Blood perfusion in the cheeks/nasal region, cooler lower-jaw
+          // complexion. Restricted to head-local front-face coordinates, not
+          // a painted cast shadow or a fake contour line.
+          vec2 epCheek=(vec2(abs(epP.x),epP.y)-vec2(.046,.083))/vec2(.027,.028);
+          vec2 epNose=vec2(epP.x,epP.y-.075)/vec2(.022,.035);
+          float epFront=smoothstep(.044,.077,epP.z);
+          float epWarm=epFront*(.66*exp(-dot(epCheek,epCheek))+.35*exp(-dot(epNose,epNose)));
+          float epJaw=epFront*(1.-smoothstep(.021,.064,epP.y))*smoothstep(.004,.028,epP.y);
+          epSkinRGB*=vec3(1.+.057*epWarm-.031*epJaw,1.-.047*epWarm,1.-.079*epWarm+.045*epJaw);
+          `;
+      let colour=skin;
+      if(kind==='cloth')colour+=`
+          vec3 epFabric=diffuseColor.rgb;
+          float epL=dot(epFabric,vec3(.2126,.7152,.0722));
+          float epMax=max(max(epFabric.r,epFabric.g),epFabric.b);
+          float epMin=min(min(epFabric.r,epFabric.g),epFabric.b);
+          float epSat=(epMax-epMin)/max(.0001,epMax);
+          // Ecru and pale cotton have lower diffuse reflectance than painted
+          // white plastic. Deep dyes retain the red/blue and bib identities.
+          epFabric=mix(epFabric,vec3(epL),.16*smoothstep(.36,.83,epSat));
+          epFabric*=mix(.98,.75,smoothstep(.19,.85,epL));
+          // Static loom coordinates, not the animated joint-shell positions:
+          // the yarn/dye stay on the same piece of cloth throughout movement.
+          vec3 epF=vec3(vEpUV*.032,.044);
+          float epDye=.042*epGrain(epF*vec3(27.,38.,31.)+2.4)
+                     +.026*epGrain(epF*vec3(146.,154.,151.));
+          float epNap=epGrain(epF*vec3(310.,414.,341.))*epFade(epF*390.);
+          epFabric=max(vec3(0.),epFabric*(1.+epDye+.036*epNap));
+          diffuseColor.rgb=mix(epFabric,max(vec3(0.),epSkinRGB),epSkin);
+        `;
+      else if(kind==='skin')colour+=`
+          // The same physically tagged skin excludes sclera, iris, eyebrows,
+          // lips, fingernails and other non-skin portrait detail.
+          diffuseColor.rgb=mix(diffuseColor.rgb*.91,max(vec3(0.),epSkinRGB),epSkin);
+        `;
+      else if(kind==='hair')colour+=`
+          float epHairBroad=epGrain(epP*vec3(37.,27.,55.)+.24);
+          float epHairFine=sin(epP.x*175.+.7*sin(epP.y*48.)+epP.z*103.)
+                         *epFade(epP*175.);
+          diffuseColor.rgb*=vec3(.95,.93,.90)*(1.+.072*epHairBroad+.026*epHairFine);
+        `;
+      else colour+=`
+          float epWear=epGrain(epP*vec3(72.,112.,93.)+.33)*epFade(epP*120.);
+          diffuseColor.rgb*=.90+.06*epWear;
+        `;
+      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+colour);
+      let rough;
+      if(kind==='cloth')rough='roughnessFactor=mix(clamp(.84+.08*epDye/.068,.78,.96),.72,epSkin);';
+      else if(kind==='hair')rough='roughnessFactor=clamp(.61+.085*epHairBroad+.025*epHairFine,.51,.79);';
+      else if(kind==='skin')rough='roughnessFactor=mix(.52,.72+.045*epSkinMottle,epSkin);';
+      else rough='roughnessFactor=clamp(.85+.06*epWear,.78,.94);';
+      shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+rough);
+      if(kind==='cloth'){
+        // Clothing's woven relief must not be stamped onto a bare wrist/neck.
+        shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',
+         'vec3 epBeforeNormal=normal;\n#include <normal_fragment_maps>\n normal=normalize(mix(normal,epBeforeNormal,epSkin));');
+        // The physical sheen lobe describes raised textile fibres at grazing
+        // angles. Bare tagged wrist/neck gets no textile fuzz.
+        shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_fragment>',
+          '#include <lights_physical_fragment>\n#ifdef USE_SHEEN\n material.sheenColor *= sqrt(max(diffuseColor.rgb,vec3(0.0001)))*(1.-epSkin);\n#endif');
+      }
+    };
+    m.customProgramCacheKey=()=>cache()+'.ep07-v45-local-finish-'+kind;
+  }
   function calibrateMaterial(root){
    root.traverse(o=>{
     const m=o.material;if(!o.isMesh||!m?.isMeshStandardMaterial||calibrated.has(m))return;
     calibrated.add(m);
     const n=o.name.split('/').at(-1);
-    if(m.userData.ep07Hair){m.roughness=.77;m.envMapIntensity=.53;m.bumpScale=.00012;}
-    else if(m.bumpMap){
-     // Keep measured textile bump, source vertex colors, and all original geometry.
-     // High-chroma cloth dies look toy-like under daylight. Compress *only* highly
-     // saturated fabric dyes by a small linear-light luma-preserving blend. The
-     // neutral trim and identity number contrasts are not tinted or darkened.
-     m.envMapIntensity=.67; m.roughness=.88;
-     // Original 32 mm UV tile with 8 threads: tighten to ~1.25 mm spacing,
-     // reduce relief from 0.55 to 0.18 mm (now a fine rugged woven fabric).
-     m.bumpMap.repeat.set(3.2,3.2);m.bumpScale=.00029;
-     const previous=m.onBeforeCompile,cache=m.customProgramCacheKey.bind(m);
-     m.onBeforeCompile=function(shader,renderer){
-      previous.call(this,shader,renderer);
-      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
- vec3 epFabric=diffuseColor.rgb;
- float epFabricL=dot(epFabric,vec3(.2126,.7152,.0722));
- float epFabricMax=max(max(epFabric.r,epFabric.g),epFabric.b);
- float epFabricMin=min(min(epFabric.r,epFabric.g),epFabric.b);
- float epSat=(epFabricMax-epFabricMin)/max(.0001,epFabricMax);
- float epWear=.25*smoothstep(.37,.83,epSat)*smoothstep(.018,.125,epFabricL);
- diffuseColor.rgb=mix(epFabric,vec3(epFabricL),epWear);`);
-     };
-     m.customProgramCacheKey=()=>cache()+'.ep07-material-v15-textile-fine';
+    if(m.userData.ep07Hair){
+      m.roughness=.69;m.envMapIntensity=.48;m.bumpScale=.00010;surfaceFinish(m,'hair');
+    }else if(m.bumpMap){
+      // Existing local-metre woven texture. 32 mm UV tile / 8 threads / repeat
+      // 4.0 => ~1 mm thread spacing. Keep relief below 0.3 mm.
+      m.envMapIntensity=.57;m.roughness=.88;m.bumpMap.repeat.set(4,4);m.bumpScale=.00025;surfaceFinish(m,'cloth');
+    }else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){
+      m.roughness=.72;m.envMapIntensity=.48;surfaceFinish(m,'skin');
+    }else if(n.endsWith(' shoe')||n.endsWith(' sandal')){
+      m.roughness=.85;m.envMapIntensity=.63;surfaceFinish(m,'shoe');
     }
-    else if(n==='portrait'||n.endsWith(' palm')||n.endsWith(' fingers')){m.roughness=.68;m.envMapIntensity=.54;}
-    else if(n==='hair'){m.roughness=.80;m.envMapIntensity=.66;}
-    else if(n.endsWith(' shoe')||n.endsWith(' sandal')){m.roughness=.82;m.envMapIntensity=.86;}
-    // Hardware and basic wrist lights are untouched. No invented skin or hair maps.
+    // Identity accessories and authoritative wrist indicator lights untouched.
    });
   }
   const build=global.createCast({T,g(parent,x=0,y=0,z=0,n=''){const g=new T.Group();g.position.set(x,y,z);g.name=n;if(parent)parent.add(g);return g;},live(root){root.userData.dynamic=true;}});

@@ -3,7 +3,7 @@
  * Receiver is determined from actual current physical booth/actor pose.
  * No correctRoute, director seek, scripted assignment or score injection. */
 (function(G){'use strict';
-function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stationObject,readActor,verifyBody,auditMotion,wallClock,flow:provided}={}){
+function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stationObject,readActor,verifyBody,auditMotion,wallClock,flow:provided,requireAllInventory=false,requireRackRelease=false,rackWitness=null}={}){
  if(!game||game.auto||game._replay||!key||!ledger||typeof readActor!=='function'||typeof verifyBody!=='function'||typeof auditMotion!=='function'||typeof wallClock!=='function')throw Error('actual scene and local clock adapter required');
  const root=ship.group||ship,V=(...p)=>new T.Vector3(...p),initial=game.currentState(),stationId=initial.station,visit=initial.visit,pair=G.EP07Game.PAIRS[stationId-1],keyId='K'+stationId;
  if(!pair||key.name!=='ship.key_'+stationId||key.userData.keyIndex!==stationId)throw Error('current native key ID must match actual docking station');
@@ -14,13 +14,14 @@ function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stati
  const selectorTest=EP07KeyContactV40.create(T,knob),grips=EP07RecipientGripsV41.install(T,{ship,transfer}),sourceKnob=room.parts.handles[1].getObjectByName('physical_grip_knob_1'),sourceAnchor=room.parts.handles[1].getObjectByName('grip_1');
  const flow=provided||EP07KeyCustodyV40.create(T,{ship,transfer,rooms,cast,actors,station:stationObject});
  let phase='idle',selected=null,receiver=null,lastWall=wallClock(),elapsed=0,token=null,observedAt=null,slotWitness=null,lastReceipt=null,blocked=null,carrierSamples=0,lastProgress=0,sourceFoot=null,receiverFoot=null,releasePending=false,serial=0;
+ const allInventory=except=>{if(requireRackRelease&&!(rackWitness?.matchesLedger?.(ledger)===true&&rackWitness?.allReleased?.()===true))return false;const ok=ledger.inventoryValid?.(except,{requireAll:requireAllInventory});return requireAllInventory?ok===true:ok!==false;};
  const good=(code,extra={})=>({ok:true,code,...extra}),bad=(code)=>({ok:false,code});
  function row(id){const r=readActor(id),rig=actors.find(o=>o.name===id),p=rig?.getWorldPosition(V());if(!r||r.id!==id||!rig||r.rigUUID!==rig.uuid||!p||!Array.isArray(r.position)||V(...r.position).distanceTo(p)>.02||!['upper','lower'].includes(r.face)||(r.face==='upper'?V(0,1,0).transformDirection(rig.matrixWorld).y<.99:V(0,1,0).transformDirection(rig.matrixWorld).y>-.99)||!verifyBody(r,rig))return null;return {r,rig,p};}
  function station(){const s=game.currentState();return s.station===stationId&&s.visit===visit&&s.docked&&s.elapsed<s.dockEnd&&!s.complete&&!s.failed?s:null;}
  function measurePalm(actor,hand=holderHand){const n=cast.native(actor),p=n[hand==='L'?'handL':'handR'].parent,parts=p.children.filter(o=>o.isMesh&&/ palm$| fingers$/.test(o.name));let q=parts.map(o=>selectorTest.measure(o));return {ok:q.length===2&&q.some(x=>x.gap<=.003)&&q.every(x=>Math.max(x.maxPenetration,x.reversePenetration)<=.0025),parts:q,knobUUID:knob.uuid,hand,actorUUID:actor.uuid};}
  function detent(){const angle=lever.rotation.x;return {atDetent:Math.abs(Math.abs(angle)-.29)<.001,route:angle<0?'up':'down',angle};}
  function select(){const s=station(),a=row(sender.name),d=detent(),touch=measurePalm(sender);
-  if(!s||phase!=='idle'||a?.r.face!==sourceFace||!d.atDetent||!touch.ok||!ledger.verify(keyId).ok||ledger.verify(keyId).hand!==sourceHand||ledger.handOccupied?.(sender.name,holderHand))return bad('actual_selector_contact_required');
+  if(!s||!allInventory()||phase!=='idle'||a?.r.face!==sourceFace||!d.atDetent||!touch.ok||!ledger.verify(keyId).ok||ledger.verify(keyId).hand!==sourceHand||ledger.handOccupied?.(sender.name,holderHand))return bad('actual_selector_contact_required');
   const res=game.select(d.route,pair[0],'original');if(!res.ok)return res;selected=d.route;return good('physical_detent_selected',{route:selected,touch});
  }
  // Physical input: a small continuous knob stroke with actual skin contact
@@ -28,7 +29,7 @@ function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stati
  // cannot award the state selection or alter the witness thresholds.
  function turnSelector(actorId,route,poseHand){const now=wallClock(),dt=now-lastWall;lastWall=now;
   if(!Number.isFinite(dt)||dt<0)return bad('invalid_wall_clock');game.advance(dt);
-  if(actorId!==sender.name||!['up','down'].includes(route)||typeof poseHand!=='function'||dt<=0||dt>.025||phase!=='idle'||!station()||!ledger.verify(keyId).ok||ledger.verify(keyId).hand!==sourceHand||ledger.handOccupied?.(sender.name,holderHand))return bad('selector_input_unavailable');
+  if(actorId!==sender.name||!['up','down'].includes(route)||typeof poseHand!=='function'||dt<=0||dt>.025||phase!=='idle'||!station()||!allInventory()||!ledger.verify(keyId).ok||ledger.verify(keyId).hand!==sourceHand||ledger.handOccupied?.(sender.name,holderHand))return bad('selector_input_unavailable');
   const a=row(sender.name),before=lever.rotation.x;if(a?.r.face!==sourceFace||!measurePalm(sender).ok)return bad('selector_hand_not_touching');
   const target=route==='up'?-.29:.29,delta=T.MathUtils.clamp(target-before,-.30*dt,.30*dt);lever.rotation.x=before+delta;lever.updateWorldMatrix(true,true);
   poseHand({knob:mark,angle:lever.rotation.x,actor:sender});const b=row(sender.name);
@@ -40,7 +41,7 @@ function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stati
   if(found.length!==1)return null;return {actor:found[0],hw};
  }
  function push(){const s=station(),a=row(sender.name),d=detent(),r=physicalReceiver(selected);
-  if(!s||phase!=='idle'||!a||a.r.face!==sourceFace||!r||d.route!==selected||!d.atDetent||!ledger.verify(keyId).ok||ledger.verify(keyId).hand!==sourceHand||ledger.handOccupied?.(sender.name,holderHand)||ledger.handOccupied?.(r.actor.rig.name,'L')||ledger.handOccupied?.(r.actor.rig.name,'R')||ledger.inventoryValid?.(keyId)===false)return bad('actual_source_receiver_or_detent_missing');
+  if(!s||phase!=='idle'||!a||a.r.face!==sourceFace||!r||d.route!==selected||!d.atDetent||!ledger.verify(keyId).ok||ledger.verify(keyId).hand!==sourceHand||ledger.handOccupied?.(sender.name,holderHand)||ledger.handOccupied?.(r.actor.rig.name,'L')||ledger.handOccupied?.(r.actor.rig.name,'R')||!allInventory(keyId))return bad('actual_source_receiver_or_detent_missing');
   receiver=r.actor.rig;sourceFoot=a.p.clone();receiverFoot=r.actor.p.clone();elapsed=0;lastProgress=0;carrierSamples=0;observedAt=null;slotWitness=null;lastReceipt=null;
   if(!flow.beginNative({state:s,route:selected,receiver,key,ledger,selector:d,sourceFace}))return bad('actual_two_grips_and_key_required');
   token='native-'+keyId+'-'+visit+'-'+(++serial)+'-'+key.uuid+'-'+flow.shuttle.swivel.uuid;phase='pushing';return good('native_push_started');
@@ -105,7 +106,7 @@ function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stati
  }
  function tick(controls={sourceHeld:true,receiverHeld:true}){const now=wallClock(),dt=now-lastWall;if(!Number.isFinite(dt)||dt<0)return fail('invalid_wall_clock');lastWall=now;if(dt>.02500001&&['pushing','transit','wrong-return','accepted-clearing'].includes(phase)){game.advance(dt);if(phase==='accepted-clearing'){phase='accepted-clearance-unverified';blocked='native_post_receipt_frame_gap';return bad(blocked);}return fail('native_wall_frame_gap');}
   if(!['pushing','transit','wrong-return','accepted-clearing'].includes(phase)){game.advance(dt);return good(phase);}
-  if(ledger.inventoryValid?.(keyId)===false||occupiedDuring()){game.advance(dt);if(phase==='accepted-clearing'){phase='accepted-clearance-unverified';blocked='other_original_key_custody_or_hand_unproven';return bad(blocked);}return fail('other_original_key_custody_or_hand_unproven');}
+  if(!allInventory(keyId)||occupiedDuring()){game.advance(dt);if(phase==='accepted-clearing'){phase='accepted-clearance-unverified';blocked='other_original_key_custody_or_hand_unproven';return bad(blocked);}return fail('other_original_key_custody_or_hand_unproven');}
   let remaining=dt,r=good(phase);while(remaining>1e-8){
    const critical=phase==='wrong-return'||phase==='accepted-clearing'||elapsed>=.415&&elapsed<.825||elapsed>=flow.stages.travelEnd-.27&&elapsed<flow.stages.receive+.01||(selected==='down')!==(sourceFace==='lower')&&elapsed>=flow.stages.clampEnd&&elapsed<flow.stages.travelEnd,
      boundary=phase==='pushing'?Math.max(0,flow.stages.held-elapsed):Infinity,
@@ -117,8 +118,8 @@ function create(T,{game,ship,transfer,rooms,actors,cast,ledger,key,station:stati
  // Public controls never disclose the receiver identity, private result of
  // the other window, or Game's hidden authorial route table. The diagnostic
  // actual frame proof is retained separately for engineering tests.
- const publicState=()=>({phase,clock:game.publicState().clock,elapsed:game.elapsed,dockRemaining:game.publicState().dockRemaining,selected,localKeyCount:game.publicState().keysCount,lockRemaining:game.actorState('original').lockRemaining,blocked,receipt:lastReceipt,formalPhysicallyConnected:false});
- const snapshot=()=>({phase,elapsed,station:stationId,visit,keyId,sourceFace,sourceHand,sourceCircuit,selected,receiverId:receiver?.name||null,keyUUID:key.uuid,clock:game.elapsed,observedAt,slotWitness,carrierSamples,blocked,receipt:lastReceipt,formalPhysicallyConnected:false,proof:flow.status().proof});
+ const publicState=()=>({phase,clock:game.publicState().clock,elapsed:game.elapsed,dockRemaining:game.publicState().dockRemaining,selected,localKeyCount:game.publicState().keysCount,lockRemaining:game.actorState('original').lockRemaining,blocked,receipt:lastReceipt,requiresAllInventory:requireAllInventory,requiresRackRelease:requireRackRelease,formalPhysicallyConnected:false});
+ const snapshot=()=>({phase,elapsed,station:stationId,visit,keyId,sourceFace,sourceHand,sourceCircuit,selected,receiverId:receiver?.name||null,keyUUID:key.uuid,clock:game.elapsed,observedAt,slotWitness,carrierSamples,blocked,receipt:lastReceipt,requiresAllInventory:requireAllInventory,requiresRackRelease:requireRackRelease,formalPhysicallyConnected:false,proof:flow.status().proof});
  return Object.freeze({select,turnSelector,push,tick,publicState,snapshot,selectorTouch:()=>measurePalm(sender),detent,sourceSlot,flow,physicallyCertified:false});
 }
 G.EP07NativeKeyTransactionV44={create};G.EP07NativeK2TransactionV43=G.EP07NativeKeyTransactionV44;if(typeof module==='object'&&module.exports)module.exports=G.EP07NativeK2TransactionV43;

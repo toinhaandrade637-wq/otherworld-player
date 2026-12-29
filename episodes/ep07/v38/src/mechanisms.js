@@ -415,9 +415,23 @@ for(const [name,y,s] of [["upper",1.25,1],["lower",-2.45,-1]]){
   for(let dx of [-.097,.097])for(let yy of [-.05,.05]){let b=cyl(mouth,dx,yy,.155,.008,.010,mat.pale,8);b.rotation.x=Math.PI/2;}
   outputMouths[name+":"+side]={input:anchor(mouth,"ship_connector_input",0,0,-.14),mouth:anchor(mouth,"recipient_adapter_mouth",0,0,.14),cover};
  }
- const flap=new T.Group();add(q,flap,0,1.80,.05);
- for(let i=0;i<12;i++)box(flap,-.605+i*.11,-.46,0,.108,.92,.045,mat.cloth);
- flap.scale.y=.001;flaps.push(flap);
+ // V45: opaque receiving baffle behind the real collars. The forward face
+ // is clear for both genuine hands, sleeves and keys. This is an actual
+ // fixed backplate, not a virtual hide/show curtain or camera cutaway.
+ const flap=new T.Group();flap.name="opaque accepting curtain with two physical neutral keyway cutouts";add(q,flap,0,1.80,-.115);
+ const W=.659,low=.88-1.80,high=0,half=.17,l=.89-1.80,h=1.25-1.80;
+ const panel=new T.Shape();panel.moveTo(-W,low);panel.lineTo(W,low);panel.lineTo(W,high);panel.lineTo(-W,high);panel.closePath();
+ for(const cx of [-.45,.45]){const hole=new T.Path();hole.moveTo(cx-half,l);hole.lineTo(cx-half,h);hole.lineTo(cx+half,h);hole.lineTo(cx+half,l);hole.closePath();panel.holes.push(hole)}
+ const backplate=new T.ExtrudeGeometry(panel,{depth:.045,bevelEnabled:false,steps:1});backplate.translate(0,0,-.0225);
+ const baffle=mesh(flap,backplate,collarDark);baffle.name="fixed opaque baffle behind native receiving collars";baffle.userData.physicalSlotCurtain=true;
+ // Real mounting tabs bridge the clearance cutouts to the existing steel
+ // adapter side cheeks. Bolts seat through the opaque backplate, and the
+ // inner edges are welded to the adaptor; no floating dark fabric.
+ for(const cx of [-.45,.45])for(const side of [-1,1])for(const y of [1.035,1.105]){
+  const tab=box(flap,cx+side*.151,y-1.80,.03,.080,.030,.015,mat.iron);tab.name="fixed welded receiving baffle mounting tab";tab.userData.physicalSlotCurtain=true;
+  const bolt=cyl(flap,cx+side*.180,y-1.80,.041,.008,.008,mat.pale,8);bolt.rotation.x=Math.PI/2;bolt.name="actual captive baffle fixing bolt";bolt.userData.physicalSlotCurtain=true;
+ }
+ flap.userData.actualPorts={width:2*half,deckBottom:l+1.80,deckTop:h+1.80,depth:.045,z:6.885};flap.userData.fixedBaffle=true;flaps.push(flap);
 }
 anchors.centralSlot=anchor(ship,"centralSlot",-.92,-.58,3.40);
 anchors.carrier=key;anchors.selector=lever;
@@ -1767,7 +1781,7 @@ function update(state={},t=0){
  for(const o of outputCovers)o.visible=nativeOutputControl||!inspection;
  carrier.visible=key.visible=lever.visible=false;
  lever.rotation.z=sel==="upper"?.54:sel==="lower"?-.54:0;
- for(const f of flaps)f.scale.y=curtain?1:.001;
+ for(const f of flaps)f.scale.y=f.userData.fixedBaffle?1:curtain?1:.001;
  // Public key total is ship-owned. No recipient-side result material.
  for(const f of anim)f(active&&p>.90,t,v,routeUpper,variant,state);
  // Fourth station's actual coupling nose must seat at a verified socket.

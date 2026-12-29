@@ -65,7 +65,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep01-r8-ep07-v44-20261229"></script><script src="tools/studio-shots.js?v=ep07-v44-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r8-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v44-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
+<script src="scene-catalog.js?v=ep01-r8-ep07-v45-20261229"></script><script src="tools/studio-shots.js?v=ep07-v45-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r8-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v44-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -184,9 +184,9 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  let activePath=null,pathTimer=0,pathFilter='',pathScroll=0,pathScrub=false,pathSeekTimer=0,pathSeekValue=null,pathEpoch=0,pathFlipPending=false;
  const pathButton=document.querySelector('[data-tool="route"]');
  const roleNames={chen:'陈默',aye:'阿野',zhou:'周之之',cheng:'程希',ji:'纪衡',lin:'林序'};
- function endPath(){
+ function endPath(preserveForVoyage=false){
   pathEpoch++;clearTimeout(pathTimer);clearTimeout(pathSeekTimer);pathSeekValue=null;pathScrub=false;pathFlipPending=false;
-  if(activePath)activePath.api.stop();
+  if(activePath&&preserveForVoyage!==true)activePath.api.stop();
   activePath=null;document.body.classList.remove('path-on');$('pathBar').hidden=true;
  }
  function textIf(id,value){const node=$(id);if(node.textContent!==value)node.textContent=value}
@@ -259,12 +259,17 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  }
  function beginPath(p){
   const api=tracks();if(!api)return;
-  pathScroll=$('studio-panel').scrollTop;endPath();
+  pathScroll=$('studio-panel').scrollTop;
+  // Only an actually completed opening can supply its same 12-person
+  // T0 roster to the subsequent all-voyage director track. Let start38
+  // capture it before that routine itself stops the prior shot.
+  const old=activePath,prior=old?.api.state(),preserve=old?.api===api&&old.p.shot==='opening'&&p.voyageKind==='complete'&&prior?.preflightStage==='long-cue'&&prior.t>=prior.duration-.001&&!prior.playing;
+  endPath(preserve);
   const epoch=pathEpoch,sceneFrame=epFrame();showPanel(null);closeLight();
   $('pathBar').hidden=false;document.body.classList.add('path-on');textIf('pathTitle',p.place+' · '+p.title);textIf('pathRole','导演预演');textIf('pathPhase','准备当前三维机位…');textIf('pathNote','稍候，保留当前场景；不另开页面。');textIf('pathClock','');$('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=true;$('pathFace').hidden=true;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(epoch!==pathEpoch||epFrame()!==sceneFrame)return;
-   if(!api.start(p.id)){endPath();toast('请先退出步行，再选择人物动线');return}
+   if(!api.start(p.id)){if(preserve)api.stop();endPath();toast('请先退出步行，再选择人物动线');return}
    activePath={api,p};$('pathTime').max=p.duration;$('pathTime').value=0;updatePath();
   }));
  }
@@ -286,21 +291,38 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
    const b=el('button','panel-button'+(activePath?.p.id===p.id?' selected':''),p.title);
    const proof=['keycustody','scanoptic41'].includes(p.shot)?'实物检查 · 自动停留关键动作；':p.shot==='voyage42'?'连续人物调度 · 非计分；':'';
    b.append(el('small',null,proof+p.action+(p.duration?' · '+Number(p.duration.toFixed(1))+' 秒':'')));
-   b.onclick=()=>beginPath(p);return b;
+   b.dataset.pathId=p.id;b.onclick=()=>beginPath(p);return b;
   };
   const fill=()=>{
    pathFilter=input.value;const keywords=pathFilter.trim().split(/\s+/);list.replaceChildren();
+   // The same scene's routes, in the order a first-time viewer needs them.
+   // No added player mode, simulated score, or duplicate scene instance.
+   const selected=paths.filter(p=>keywords.every(k=>(p.place+p.title+p.action).includes(k)));
+   const core=pathFilter?[]:[
+    [selected.find(p=>p.shot==='opening'),'01 · 入场与双重力','连续观看岸门、实际登船、教学、第二水幕、十秒准备。'],
+    [selected.find(p=>p.shot==='keycustody'),'02 · 暗箱如何交钥','同一真钥：原持有人 → 实际槽口 → 夹爪与轨道 → 接收手。局部实物演示。'],
+    [selected.find(p=>p.voyageKind==='complete'),'03 · 六岛航程与人物动线','同12实体过桥、回船、在途换面；只演示物理调度，不代表六钥已经验收。'],
+    [selected.find(p=>p.voyageKind==='white'),'04 · 归途白船','六位原身依次实际过桥，最后一人登齐。交钥前置为验收夹具。']
+   ].filter(([p])=>p);
+   if(core.length){
+    list.append(el('h3',null,'从头理解游戏空间'),el('p','panel-empty','30分钟内，六把真钥由本人交给指定真人；全部原身离场才算完成。每站停30秒，误交退钥锁90秒。以下是同场景的分段导演预演，不是正式计分关卡。'));
+    for(const [p,title,desc] of core){const b=item(p);b.firstChild.nodeValue=title;b.querySelector('small').textContent=desc;b.title=p.title;b.dataset.pathId=p.id;list.append(b);}
+    list.append(el('h3',null,'逐场核查 · 全部人物与物证'));
+   }
+   const skip=new Set(core.map(([p])=>p.id));
    for(let ch=0;ch<12;ch++){
-    const found=paths.filter(p=>p.ch===ch&&keywords.every(k=>(p.place+p.title+p.action).includes(k)));
+    const found=selected.filter(p=>p.ch===ch&&!skip.has(p.id));
     if(!found.length)continue;
     const main=found.filter(p=>!p.detail),more=found.filter(p=>p.detail);
-    if(main.length||pathFilter)list.append(el('h3',null,found[0].place));
-    for(const p of main)list.append(item(p));
+    const chapter=el('details');chapter.open=!!pathFilter||found.some(p=>p.id===activePath?.p.id);
+    chapter.append(el('summary',null,found[0].place+' · '+found.length+'段'));
+    for(const p of main)chapter.append(item(p));
     if(more.length){
      const details=el('details');details.open=!!pathFilter||more.some(p=>p.id===activePath?.p.id);
-     details.append(el('summary',null,(main.length||pathFilter?'':found[0].place+' · ')+'查看动作细节与机位'));
-     for(const p of more)details.append(item(p));list.append(details);
+     details.append(el('summary',null,'动作细节与机位 · '+more.length+'段'));
+     for(const p of more)details.append(item(p));chapter.append(details);
     }
+    list.append(chapter);
    }
    if(!list.children.length)list.append(el('p','panel-empty','没有匹配的动线'));
    if(!pathFilter){

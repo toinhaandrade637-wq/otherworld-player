@@ -7,7 +7,20 @@
 // face-specific port mask to those clones; no texture gets cloned.
 const records=new WeakMap(),byId=new Map();let serial=0;
 function register(mat,kind,options={}){const id=++serial,r={kind,...options};records.set(mat,r);byId.set(id,r);mat.userData.ep07FastDetailV42=kind;mat.userData.ep07FastDetailV42Id=id;return mat;}
+const preservedV45=new Set(['s2SurveyedCottageWeather','v17SettPaving','v17SettShoulder','chalkFinish','coastalFinish']);
 function configure(v,src,T){
+ if(window.EP07CharacterSurfaceV45?.configureFast(v,src,T))return true;
+ // Preserve measured island-local material projections in the actual fast
+ // page. Lambert has the same map_fragment and begin_vertex hooks; these
+ // explicitly audited shaders' PBR-only roughness/normal hooks are absent,
+ // so only albedo runs. Preserve the per-house inverse update for both faces.
+ if(preservedV45.has(src.userData.ep07PBR)&&src.onBeforeCompile!==T.Material.prototype.onBeforeCompile){
+  v.onBeforeCompile=src.onBeforeCompile;v.onBeforeRender=src.onBeforeRender;
+  v.defines={...v.defines,EP45_FAST_ALBEDO:1};
+  v.customProgramCacheKey=()=> 'v45-coast-albedo:'+src.customProgramCacheKey();
+  return true;
+ }
+
  const r=records.get(src)||byId.get(src.userData.ep07FastDetailV42Id),source=window.EP07V41CoastalMaterial;
  if(!r||r.kind!==src.userData.ep07FastDetailV42||!source)return false;
  const kind=r.kind,paint=kind==='receiverPaint',slab=kind==='s4Slab';

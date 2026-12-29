@@ -2,6 +2,7 @@ const T=require(__dirname+'/src/three.min.js'),fs=require('fs'),assert=require('
 const src=fs.readFileSync(__dirname+'/src/main.js','utf8'),a=src.indexOf('let skipRedundantMatrixUpdate38='),b=src.indexOf('function markBoot',a);
 const scene=new T.Scene(),parent=new T.Group(),o=new T.Mesh(new T.BoxGeometry(2,3,4),new T.MeshStandardMaterial());parent.position.set(3,5,-20);parent.rotation.z=.71;scene.add(parent);parent.add(o);o.position.set(1,2,3);
 const cam=new T.PerspectiveCamera(52,1.5,.08,2600);cam.position.set(4,8,5);cam.lookAt(3,5,-20);
+global.window={};global.lensAction41=null;global.lensPose41=null;global.lensPreview41=null;
 let updates=0,pixels=[],fail=false;const previous=scene.updateMatrixWorld.bind(scene);scene.updateMatrixWorld=(...args)=>{updates++;return previous(...args)};
 const renderer={domElement:{width:728},getRenderTarget:()=>null,render(s,c){if(s.matrixWorldAutoUpdate===true)s.updateMatrixWorld();pixels.push(o.matrixWorld.elements.slice());if(fail)throw Error('test failure')}};
 const fn=new Function('T','renderer','scene','fastMats38','configureFastCoast38','opaqueSeaSide38','waterOcclusion38','quality',src.slice(a,b)+'\nreturn {draw38,set:v=>skipRedundantMatrixUpdate38=v};');

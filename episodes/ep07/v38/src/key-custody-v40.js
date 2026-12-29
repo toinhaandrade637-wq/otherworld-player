@@ -13,7 +13,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
  function sourceCoupon(){return G.EP07NativeGraspV41?.cylinder(T,room.parts.handles[1].getObjectByName('physical_grip_knob_1'),sourceSign===1?{}:{sx:1,angle:0,rad:-.026,along:.068,curl:1.35});}
  function sourcePlate(){return G.EP07NativeGraspV41?.plate(T,key,{theta:sourceSign===1?Math.PI/2:-Math.PI/2});}
  const shuttle=existingShuttle||G.EP07V61PhysicalShuttle.create(T,{ship,transfer});
- let sourceKnob=null,sourceGripTest=null,receiverHardware=null,receiverGripTest=null,lead=0,prepared=false,ticket=null,key=null,proof=null,contact=null,holder=null,route=null,receiver=null,phase='idle',elapsed=0,from=null,seat=null,sourcePose=null,senderYaw=0,senderFoot=null,receiverFoot=null,receiverYaw=0,leftIdle=null,next=null,blocked=null,nativeOwner=null,receiverRest=null,wrongApproach=null,receiveTarget=null,receiverKeyQ=null,returnAt=null,returned=false,lockUntil=0,nativeMode=false,nativeLedger=null,permitRelease=false,nativeFrame=null;
+ let sourceKnob=null,sourceGripTest=null,receiverHardware=null,receiverGripTest=null,lead=0,prepared=false,ticket=null,key=null,proof=null,contact=null,holder=null,route=null,receiver=null,phase='idle',elapsed=0,from=null,seat=null,sourcePose=null,senderYaw=0,senderFoot=null,receiverFoot=null,receiverYaw=0,leftIdle=null,next=null,blocked=null,nativeOwner=null,receiverRest=null,receiverRestQ=null,receiverRestCurl=1.25,wrongApproach=null,receiveTarget=null,receiverKeyQ=null,returnAt=null,returnReceiverStart=null,returnReceiverOpen=null,returned=false,lockUntil=0,nativeMode=false,nativeLedger=null,permitRelease=false,nativeFrame=null;
  const baseStages={align:.12,held:.43,drop:.65,seat:.80,clampEnd:.91,travelEnd:5.22,extendEnd:5.40,orientEnd:5.65,preReach:5.75,reachEnd:5.93,releaseEnd:6.06,receive:6.28},stages={...baseStages};let nativeTravel=4.31;
  const smooth=u=>{u=T.MathUtils.clamp(u,0,1);return u*u*(3-2*u)};
  const local=o=>root.worldToLocal(o.getWorldPosition(V())),world=p=>root.localToWorld(p.clone()),invQ=()=>root.getWorldQuaternion(new T.Quaternion()).invert();
@@ -31,9 +31,13 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   if(G.EP07NativeGraspV41&&H){const P=hold?sourcePlate():null;EP07NativeGraspV41.solve(T,cast,sender,opt,P?{[sourceHand]:P,[holderHand]:H}:{[holderHand]:H});if(!hold){n[sourceHand==='L'?'foldL':'foldR'].rotation.x=.55;sender.updateWorldMatrix(true,true);}}
   else if(!nativeMode&&hold)plateHand(sender,opt,q);else if(!nativeMode){cast.update(sender,opt);n.foldR.rotation.x=.55;sender.updateWorldMatrix(true,true);}}
  function receiverGripPose(){return receiverHardware?G.EP07NativeGraspV41?.cylinder(T,receiverHardware.knob,{angle:0}):null;}
- function setReceiverHand(g,curl=1.05,otherGrip=null){const lower=route==='down',q=receiverKeyQ||key.getWorldQuaternion(new T.Quaternion()),L=receiverGripPose(),R={worldQ:q.clone().multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),Math.PI/2)),curl},opt={position:receiverFoot.clone(),yaw:receiverYaw,layer:lower?'lower':'upper',kind:'hold',hand:'R',handTargetWorld:g,handTargetsWorld:{R:g,...(L?{L:L.point}:{})},faceTarget:false,time:195,force:true,visible:true};
+ // Maintain one actual dual-hand holding pose. Supplying handTargetWorld in
+ // addition to the two precise anchors previously triggered characters.update's
+ // 0.50 m auto reach threshold, snapping torso/cuffs between unrelated IK poses.
+ // Interpolate the actual rest wrist roll before the palm approaches the key.
+ function setReceiverHand(g,curl=1.05,blend=1){const lower=route==='down',q=receiverKeyQ||key.getWorldQuaternion(new T.Quaternion()),L=receiverGripPose(),desiredQ=q.clone().multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),Math.PI/2)),R={worldQ:receiverRestQ?receiverRestQ.clone().slerp(desiredQ,blend):desiredQ,curl:T.MathUtils.lerp(receiverRestCurl,curl,blend)},opt={position:receiverFoot.clone(),yaw:receiverYaw,layer:lower?'lower':'upper',kind:'hold',hand:'R',handTargetsWorld:{R:g,...(L?{L:L.point}:{})},faceTarget:false,time:195,force:true,visible:true};
   if(L&&G.EP07NativeGraspV41)EP07NativeGraspV41.solve(T,cast,receiver,opt,{R,L});else plateHand(receiver,opt,q,curl);}
- function setReceiverGrip(){const L=receiverGripPose();if(!L)return false;const opt={position:receiverFoot.clone(),yaw:receiverYaw,layer:route==='down'?'lower':'upper',kind:'hold',hand:'L',handTargetsWorld:{L:L.point,R:receiverRest},time:195,force:true,visible:true};EP07NativeGraspV41.solve(T,cast,receiver,opt,{L});return true;}
+ function setReceiverGrip(){const L=receiverGripPose();if(!L)return false;const opt={position:receiverFoot.clone(),yaw:receiverYaw,layer:route==='down'?'lower':'upper',kind:'hold',hand:'L',handTargetsWorld:{L:L.point,R:receiverRest},time:195,force:true,visible:true};EP07NativeGraspV41.solve(T,cast,receiver,opt,{L});const n=cast.native(receiver);receiverRestQ=n.handR.parent.getWorldQuaternion(new T.Quaternion());receiverRestCurl=n.foldR.rotation.x;return true;}
  function gripWitness(which){const isSource=which==='source',a=isSource?sender:receiver,test=isSource?sourceGripTest:receiverGripTest,anchor=isSource?room.parts.handles[1].getObjectByName('grip_1'):receiverHardware?.anchor,mesh=isSource?sourceKnob:receiverHardware?.knob;
   if(!test||!anchor||!mesh)return{ok:false,reason:'actual independent grip absent'};
   const h=isSource?holderHand:'L',w=test.hand(cast.native(a),h),err=cast.contactError(a,anchor.getWorldPosition(V()),h);return {ok:w.ok&&err<=.035,surface:w,markerError:err,knobUUID:mesh.uuid,rigUUID:a.uuid};}
@@ -64,7 +68,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
    const finish=world(goal),distance=start.distanceTo(finish);
    if(distance>.015){if(distance>1.05){reset();return false;}wrongApproach={start,finish,distance,travelYaw:Math.atan2(finish.x-start.x,finish.z-start.z)};receiverFoot=finish;}
   }
-  receiveTarget=null;receiverKeyQ=null;returnAt=null;returned=false;lead=wrongApproach?2.8:0;prepared=false;lockUntil=0;
+  receiveTarget=null;receiverKeyQ=null;receiverRestQ=null;receiverRestCurl=1.25;returnAt=null;returnReceiverStart=null;returnReceiverOpen=null;returned=false;lead=wrongApproach?2.8:0;prepared=false;lockUntil=0;
   contact=G.EP07KeyContactV40.create(T,key.getObjectByName('Key.unique_cut_alloy'));
   sourceKnob=room.parts.handles[1].getObjectByName('physical_grip_knob_1');
   receiverHardware=G.EP07RecipientGripsV41?.install(T,{ship,transfer})?.get(route==='down'?'lower':'upper',sourceCircuit);
@@ -138,7 +142,7 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   const p=T.MathUtils.clamp((seconds-stages.clampEnd)/(stages.travelEnd-stages.clampEnd),0,1);
   if(p>0&&p>shuttle.active.progress+1e-8){shuttle.sample(p);phase='on-carrier';}
   if(p>=1){phase='receiver-mouth';const extension=shuttle.stroke*smooth((seconds-stages.travelEnd)/(stages.extendEnd-stages.travelEnd));shuttle.extendReceiver(extension);
-    if(seconds>=stages.extendEnd){shuttle.orientReceiver(smooth((seconds-stages.extendEnd)/(stages.orientEnd-stages.extendEnd)));phase='presenting-grip';}if(seconds>=stages.orientEnd){const g=grip();receiverKeyQ??=key.getWorldQuaternion(new T.Quaternion());proof.ringOutward=V(0,1,0).applyQuaternion(receiverKeyQ).dot(V(0,0,1).transformDirection(root.matrixWorld));proof.presentationTurn=shuttle.active.presentationTurn; if(proof.ringOutward<.95){blocked='key ring not actually presented outward';phase='blocked';return status();}const dest=g.clone().add(plateOffset(receiverKeyQ));receiveTarget=dest.clone();const pre=dest.clone().add(V(0,0,.12).applyQuaternion(root.getWorldQuaternion(new T.Quaternion()))),at=seconds<stages.preReach?receiverRest.clone().lerp(pre,smooth((seconds-stages.orientEnd)/(stages.preReach-stages.orientEnd))):pre.clone().lerp(dest,smooth((seconds-stages.preReach)/(stages.reachEnd-stages.preReach)));setReceiverHand(at,1.05);if(contactAudit&&!bothGrips())return status();
+    if(seconds>=stages.extendEnd){shuttle.orientReceiver(smooth((seconds-stages.extendEnd)/(stages.orientEnd-stages.extendEnd)));phase='presenting-grip';}if(seconds>=stages.orientEnd){const g=grip();receiverKeyQ??=key.getWorldQuaternion(new T.Quaternion());proof.ringOutward=V(0,1,0).applyQuaternion(receiverKeyQ).dot(V(0,0,1).transformDirection(root.matrixWorld));proof.presentationTurn=shuttle.active.presentationTurn; if(proof.ringOutward<.95){blocked='key ring not actually presented outward';phase='blocked';return status();}const dest=g.clone().add(plateOffset(receiverKeyQ));receiveTarget=dest.clone();const pre=dest.clone().add(V(0,0,.12).applyQuaternion(root.getWorldQuaternion(new T.Quaternion()))),at=seconds<stages.preReach?receiverRest.clone().lerp(pre,smooth((seconds-stages.orientEnd)/(stages.preReach-stages.orientEnd))):pre.clone().lerp(dest,smooth((seconds-stages.preReach)/(stages.reachEnd-stages.preReach)));setReceiverHand(at,1.05,smooth((seconds-stages.orientEnd)/(stages.preReach-stages.orientEnd)));if(contactAudit&&!bothGrips())return status();
      if(seconds>=stages.reachEnd){let witness=contactAudit?contact.hand(cast.native(receiver)):null;proof.receiverContact=witness;proof.receiverMarker=cast.contactError(receiver,g,'R');
       if(witness?.ok&&proof.receiverMarker<=.012&&receiver.name===expectedRecipient&&acceptReceipt){shuttle.setJaws(1-smooth((seconds-stages.reachEnd)/(stages.releaseEnd-stages.reachEnd)));if(seconds>=stages.releaseEnd&&shuttle.receiveByHand(hand(receiver).parent)){phase='pull-out';nativeOwner=receiver.name;holder=receiver;proof.events.push('same-native-key-accepted-by-actual-actor');}}
       else if(receiver.name!==expectedRecipient){phase=witness?.ok&&proof.receiverMarker<=.012?'wrong-recipient-return-required':'wrong-window-contact-unproven';if(phase==='wrong-recipient-return-required'&&!lockUntil)lockUntil=elapsed+90;}
@@ -152,9 +156,16 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
  // At intake, extract from the opened jaw and lift through the exact slot
  // back to the named sender. Clock is a local director witness, never score.
  function returnWrong(seconds,{director=false,transportAllowed=false,permit=null}={}){if(director!==true&&permit!==nativePermit||!transportAllowed||!key||!shuttle.active||receiver?.name!==mirrorRecipient||shuttle.active.released)return status();
-  if(returnAt===null){if(phase!=='wrong-recipient-return-required'||shuttle.active.progress<.999999)return status();returnAt=seconds;proof.events.push('wrong-physical-receiver-rejected');}
-  const t=seconds-returnAt;if(t<0||returned)return status();phase='returning';
-  if(t<.25){shuttle.orientReceiver(1-smooth(t/.25));return status();}
+  if(returnAt===null){if(phase!=='wrong-recipient-return-required'||shuttle.active.progress<.999999)return status();returnAt=seconds;returnReceiverStart=cast.handWorld(receiver,'R').clone();const normal=plateOffset(receiverKeyQ).normalize(),outward=V(0,0,1).transformDirection(root.matrixWorld);returnReceiverOpen=returnReceiverStart.clone().addScaledVector(normal,.070).addScaledVector(outward,.055);proof.events.push('wrong-physical-receiver-rejected');}
+  const t=seconds-returnAt;if(t<0||returned)return status();elapsed=seconds;phase='returning';
+  // A rejected portrait never takes custody. Open and move its real right
+  // palm off the alloy first, while the jaw still owns the exact same key.
+  // The independent left grip remains. Timing of the 90s lock is unchanged.
+  if(t<.12){const u=smooth(t/.12);setReceiverHand(returnReceiverStart.clone().lerp(returnReceiverOpen,u),T.MathUtils.lerp(1.05,.26,u),1);shuttle.orientReceiver(1);return status();}
+  if(t<.47)setReceiverHand(returnReceiverOpen,.26,1);
+  else if(t<.70){const u=smooth((t-.47)/.23);setReceiverHand(returnReceiverOpen.clone().lerp(receiverRest,u),T.MathUtils.lerp(.26,receiverRestCurl,u),1-u);}
+  else setReceiverGrip();
+  if(t<.25){shuttle.orientReceiver(1-smooth((t-.12)/.13));return status();}
   if(t<.47){shuttle.orientReceiver(0);shuttle.extendReceiver(shuttle.stroke*(1-smooth((t-.25)/.22)));return status();}
   if(!shuttle.active.returning){shuttle.extendReceiver(0);shuttle.setJaws(1);if(!shuttle.requestNativeReturn())return status();}
   const f=T.MathUtils.clamp((t-.47)/nativeTravel,0,1);if(shuttle.active.seated){shuttle.sampleNativeReturn(f);if(f<1)return status();shuttle.setJaws(0);if(!shuttle.extractFromSeat(root))return status();nativeOwner='throat';}

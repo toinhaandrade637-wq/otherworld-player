@@ -1,0 +1,3 @@
+READY 37.42930271
+PASS unique complete routes 94 [{'id': 79, 'label': '01 · 入场与双重力'}, {'id': 81, 'label': '02 · 暗箱如何交钥'}, {'id': 93, 'label': '03 · 六岛航程与人物动线'}, {'id': 92, 'label': '04 · 归途白船'}] same iframe 2 errors []
+PASS actual route list 94 unique IDs, 4 material flow chapters, collapse, search, callback, reset; minimal DOM only, not browser.
