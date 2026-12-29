@@ -1,5 +1,5 @@
 /* Shared residential staging geometry. All links to EP01Story's exact anchors.
- * This is a director preview, not the manual gameplay controller. */
+ * Story rendering remains separate; q.live renders geometry from the actual first-chip controller. */
 (function(root){
 'use strict';
 function create(T,L,D,world,TX){
@@ -7,7 +7,15 @@ function create(T,L,D,world,TX){
  const cast=hooks.cast,actors=Object.fromEntries(hooks.people.children.map(o=>[o.userData.characterId,o]));
  const stage=new T.Group();stage.name='EP01_v6_physicalProps';scene.add(stage);
  const mat=(color,r=.8,m=0,extra={})=>new T.MeshStandardMaterial({color,roughness:r,metalness:m,...extra});
- const brushed=(color,m=1,r=.42)=>mat(color,r,m,{normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,normalScale:new T.Vector2(.035,.035),envMapIntensity:1.05});
+ // Fine parallel tooling marks, generated as physical data maps rather than wood grain.
+ const toolNormal=document.createElement('canvas'),toolRough=document.createElement('canvas');toolNormal.width=toolNormal.height=toolRough.width=toolRough.height=256;
+ const gN=toolNormal.getContext('2d'),gR=toolRough.getContext('2d'),nI=gN.createImageData(256,256),rI=gR.createImageData(256,256);
+ let seed=1387;const rnd=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+ const groove=Array.from({length:256},()=>rnd()-.5);
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){let i=(y*256+x)*4,g=groove[x],rough=Math.round(132+g*27+rnd()*6);nI.data.set([128+g*19,128+(rnd()-.5)*3,253,255],i);rI.data.set([rough,rough,rough,255],i)}
+ gN.putImageData(nI,0,0);gR.putImageData(rI,0,0);
+ const metalN=new T.CanvasTexture(toolNormal),metalR=new T.CanvasTexture(toolRough);for(let t of [metalN,metalR]){t.colorSpace=T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,2)}
+ const brushed=(color,m=1,r=.42)=>new T.MeshPhysicalMaterial({color,metalness:m,roughness:r,normalMap:metalN,roughnessMap:metalR,normalScale:new T.Vector2(.12,.055),anisotropy:.42,envMapIntensity:1.05});
  const dark=mat(0x292521,.93),brass=brushed(0xa18b5f,.88,.36),steel=brushed(0xaab2b5,1,.33),iron=brushed(0x333c40,.87,.5),
  wood=mat(0xbda384,.82,0,{map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough}),green=mat(0x354b3a,.93),rubber=mat(0x272e28,.96,0,{normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,normalScale:new T.Vector2(.20,.20)});
  rubber.metalness=0;
@@ -99,7 +107,15 @@ function create(T,L,D,world,TX){
  // to pass; the 30mm player cannot. Reference paper tiger on independent board.
  const sf=A.sofa, baseY=floor(sf);
  const cavity=group('A15.03_underside',-3.93,baseY,.35);
- box(-.025,.068,0,.20,.012,.22,wood,cavity);
+ // Rail extensions run into the sofa underside, rather than an isolated free-floating board.
+ const underside=mat(0x403329,.96,0,{map:TX.v6linenColor,normalMap:TX.v6linenNormal,roughnessMap:TX.v6linenRough,normalScale:new T.Vector2(.24,.24)});
+ box(-.067,.068,0,.285,.012,.22,wood,cavity);
+ for(let z of [-.105,.105]){box(-.159,.051,z,.23,.034,.027,wood,cavity);box(-.155,.031,z,.048,.008,.035,iron,cavity);}
+ box(-.176,.071,0,.18,.004,.203,underside,cavity);
+ // Dust cover wrapped over the two rails; tiny steel staple U profiles hold its hem.
+ for(let z of [-.098,.098])for(let k=0;k<9;k++){let x=-.246+k*.019;box(x,.067,z,.0045,.00075,.0011,steel,cavity);for(let sign of [-1,1])box(x+sign*.0019,.0659,z,.0007,.003,.0008,steel,cavity)}
+ for(let z of [-.105,.105]){box(-.132,.027,z,.028,.054,.027,wood,cavity);box(-.132,.0015,z,.030,.003,.029,rubber,cavity)}
+ 
  box(-.12,.032,0,.012,.064,.22,wood,cavity);
  for(let k=0;k<4;k++)box(-.085+k*.045,.058,0,.010,.004,.218,iron,cavity);
  for(let z of [-.042,.042])box(.066,.022,z,.008,.044,.033,wood,cavity);
@@ -107,10 +123,31 @@ function create(T,L,D,world,TX){
  box(.066,.011,0,.008,.006,.050,wood,cavity);
  const flap=group('hingedFlap',.060,.009,0,cavity);box(.011,0,0,.022,.0018,.050,wood,flap);
  const hinge=cylinder(.060,.009,0,.0018,.050,brass,cavity);hinge.rotation.x=Math.PI/2;
+ const notchFocus=group('liveNotchObservation',-.001,0,0,cavity),focusMat=new T.MeshBasicMaterial({color:0xf0c372});
+ for(let z of [-.025,.025]){box(.069,.013,z,.002,.008,.00045,focusMat,notchFocus);box(.069,.017,z+(z>0?-.003:.003),.002,.00045,.006,focusMat,notchFocus);}
+ notchFocus.visible=false;
+ 
  const paper=mat(0xffffff,.95,0,{map:TX.under_sofa_tiger});
  const paperGeom=new T.PlaneGeometry(.09,.052);let tiger=mesh(paperGeom,paper,-.113,.035,0,cavity);tiger.rotation.y=Math.PI/2;
  // The throat has a true 8mm lower lintel; spindle's common axis is Z, roll radius 3.0mm.
  const clothRamp=box(.105,.0030,0,.080,.001,.050,linen,cavity);clothRamp.rotation.z=.055;
+ // A local reflective packaging tab is a transparent prototype substitute for
+ // the still-unfinished long-distance glass/cup optical path.
+ const foil=group('live_reflector_tab',-3.56,.019,.35);
+ const foilTab=box(0,0,0,.016,.0012,.016,brass,foil);foilTab.name='live_reflector_rotating_surface';box(0,-.0065,0,.004,.013,.004,iron,foil);foil.visible=false;
+ const liveRampGeo=new T.BufferGeometry(),liveRamp=mesh(liveRampGeo,linen,0,0,0,stage);liveRamp.name='live_tensioned_cloth';liveRamp.visible=false;
+ function updateCloth(pressed,tension){
+  const P=[],uv=[],idx=[],nx=24,nz=12,layer=(nx+1)*(nz+1);
+  for(let side=0;side<2;side++)for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
+   const u=i/nx,v=j/nz,x=-3.865+.080*u,width=.050+.025*u*u,z=.35+(v-.5)*width;
+   // Central running surface matches the 6mm shaft support equation; the
+   // outer edge lifts in slack and settles against the paw when pressed.
+   const edge=Math.pow(Math.abs(v-.5)*2,3),y=floor([x,z])+.0013+.0044*u+(pressed?.0002: .005)*Math.sin(u*Math.PI/2)*edge+(tension?0:.0025)*Math.sin(Math.PI*u)*(1-edge)-side*.0009;
+   P.push(x,y,z);uv.push(u*3,v);if(i&&j){let k=side*layer+i*(nz+1)+j;if(!side)idx.push(k,k-1,k-nz-2,k,k-nz-2,k-nz-1);else idx.push(k,k-nz-2,k-1,k,k-nz-1,k-nz-2)}
+  }
+  liveRampGeo.setAttribute('position',new T.Float32BufferAttribute(P,3));liveRampGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));liveRampGeo.setIndex(idx);liveRampGeo.computeVertexNormals();liveRampGeo.computeBoundingSphere();
+ }
+ 
  // fixed turning roller routes the cloth, and the wood frame is held by threaded metal fasteners.
  const fulcrum=cylinder(.085,.007,.036,.004,.014,steel,cavity);cylinder(.085,.0008,.036,.007,.0016,iron,cavity);
  for(let z of [-.041,.041])for(let y of [.012,.035]){const screw=cylinder(.071,y,z,.0016,.002,steel,cavity);screw.rotation.z=Math.PI/2;}
@@ -136,11 +173,21 @@ function create(T,L,D,world,TX){
  }
   const cloth=group('A15_wovenTransportBelt');
  torus(.967,.010,1.59,.007,.0008,linen);box(.982,.013,1.59,.006,.018,.007,wood);
- let beltGeo=new T.BufferGeometry(),beltMesh=mesh(beltGeo,linen,0,0,0,cloth);beltMesh.material.side=T.DoubleSide;
+ let beltGeo=new T.BufferGeometry(),beltMesh=mesh(beltGeo,linen,0,0,0,cloth);
+ const towGeo=new T.BufferGeometry(),tow=mesh(towGeo,linen);tow.name='firstAxleFoldedTowLoop';tow.visible=false;
+ const gripLoop=torus(0,0,0,.0032,.0007,linen);gripLoop.visible=false;
+ function drawTow(a,b){
+   a=V(...a);b=V(...b);let pts=[a,a.clone().lerp(b,.33).add(V(0,-.0013,0)),a.clone().lerp(b,.66).add(V(0,-.0009,0)),b],P=[],uv=[],idx=[];
+   let delta=b.clone().sub(a),l=Math.hypot(delta.x,delta.z)||1,nx=-delta.z/l*.0035,nz=delta.x/l*.0035;
+   pts.forEach((v,i)=>{P.push(v.x+nx,v.y,v.z+nz,v.x-nx,v.y,v.z-nz);uv.push(0,i/2,1,i/2);if(i){let k=i*2;idx.push(k-2,k-1,k,k-1,k+1,k)}});
+   towGeo.setAttribute('position',new T.Float32BufferAttribute(P,3));towGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));towGeo.setIndex(idx);towGeo.computeVertexNormals();towGeo.computeBoundingSphere();gripLoop.position.copy(b);
+ }
+ beltMesh.material.side=T.DoubleSide;
  function beltLine(path){let P=[],uv=[],indices=[],dist=0;
-  for(let i=0;i<path.length;i++){const a=path[i],pre=path[Math.max(0,i-1)],next=path[Math.min(path.length-1,i+1)];if(i)dist+=Math.hypot(a[0]-pre[0],a[1]-pre[1]);let dx=next[0]-pre[0],dz=next[1]-pre[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*.0125,nz=dx/l*.0125,y=floor(a)+.00065;P.push(a[0]+nx,y,a[1]+nz,a[0]-nx,y,a[1]-nz);uv.push(0,dist/.025,1,dist/.025);if(i){let k=(i-1)*2;indices.push(k,k+1,k+2,k+1,k+3,k+2)}}
+  for(let i=0;i<path.length;i++){const a=path[i],pre=path[Math.max(0,i-1)],next=path[Math.min(path.length-1,i+1)];if(i)dist+=Math.hypot(a[0]-pre[0],a[1]-pre[1]);let dx=next[0]-pre[0],dz=next[1]-pre[1],l=Math.hypot(dx,dz)||1,nx=-dz/l*.0125,nz=dx/l*.0125,y=a.length>2?a[2]:floor(a)+.00065;P.push(a[0]+nx,y,a[1]+nz,a[0]-nx,y,a[1]-nz);uv.push(0,dist/.025,1,dist/.025);if(i){let k=(i-1)*2;indices.push(k,k+1,k+2,k+1,k+3,k+2)}}
   beltGeo.setAttribute('position',new T.Float32BufferAttribute(P,3));beltGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));beltGeo.setIndex(indices);beltGeo.computeVertexNormals();beltGeo.computeBoundingSphere();}
  // Distinct chip faces at guide's ring scale, with a gold rim and symbol.
+ const pocket=box(0,0,0,.014,.0008,.014,linen);pocket.name='firstChipFlatClothPocket';pocket.visible=false;
  const chipGroups=[];
  for(let i=0;i<3;i++){const c=group('chip_'+(i+1));cylinder(0,.001,0,.0049,.0019,brass,c);cylinder(0,.0021,0,.0042,.0009,mat([0x4a9a89,0x9d633a,0xa6a23d][i],.48,.2),c);
   if(i===0)torus(0,.0027,0,.0024,.0004,iron,c);if(i===1)for(let k=0;k<3;k++){let a=k*Math.PI*2/3;box(Math.cos(a)*.0017,.0028,Math.sin(a)*.0017,.001,.0004,.001,iron,c);}
@@ -179,12 +226,26 @@ function create(T,L,D,world,TX){
    cast.update(a,{position:V(p.p[0],p.y,p.p[1]),yaw,time:q.t,kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:1,charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined});
   }
   // Stage time drives geometry; repeat/scrub never leaves a stale transform.
-  const ps=q.props.spool;spoolPose(q.t);let beltPath=null;
+  const ps=q.props.spool;let beltPath=null;
+  notchFocus.visible=!!q.live?.skill;
+  if(q.live){spool.position.set(ps[0],floor(ps)+q.live.support,ps[1]);spool.rotation.y=q.live.yaw;roll.rotation.z=q.live.spin;beltPath=q.live.beltPath;foil.visible=true;foilTab.quaternion.identity();if(q.live.reflection)foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...q.live.reflection.normal));liveRamp.visible=q.flip>.02;clothRamp.visible=false;if(liveRamp.visible)updateCloth(q.live.pawPressed,!!beltPath);}
+  else {spoolPose(q.t);foil.visible=false;liveRamp.visible=false;clothRamp.visible=true;}
+  if(!q.live){
   if(q.t>=52&&q.t<403)beltPath=[ps,[-3.861,.35],[-3.849,.371],[-3.845,.386],[-3.835,.389],[-3.791,.389],[-3.791,.35]];
   else if(q.t>=630&&q.t<790)beltPath=[ps,[4.08,1.58],[4.08,1.34],A.chip2];
-  else if(q.t>=1120&&q.t<1631)beltPath=[ps,[.967,1.59],[1.06,1.63],[1.15,1.69],A.chip3];
-  cloth.visible=!!beltPath;if(beltPath)beltLine(beltPath);
-  for(let i=0;i<3;i++){let p=q.props.chips[i];chipGroups[i].position.set(p[0],floor(p)+(q.chips[i]?.0003:0),p[1]);setColor(slotRings[i].material,q.chips[i]?0x6eb58d:0xb59a5f);}
+  else if(q.t>=1120&&q.t<1631)beltPath=[ps,[.967,1.59],[1.06,1.63],[1.15,1.69],A.chip3];}
+  cloth.visible=!!beltPath;if(beltPath)beltLine(beltPath);tow.visible=gripLoop.visible=!!q.live?.gripTarget;if(tow.visible)drawTow(q.live.shaftAnchor,q.live.gripTarget);
+  for(let i=0;i<3;i++){let p=q.props.chips[i];// A seated disc rests on the real recessed cup, not on top of the plate.
+  chipGroups[i].position.set(p[0],q.chips[i]?gm.h+.0012:floor(p),p[1]);
+   if(i===0&&q.live){
+    // 8mm opening cannot admit a chip stacked on top of a 6mm spindle.
+    // A thin flat trailing cloth pocket carries the chip beside the axle.
+    if(q.live.chipState==='onAxle')chipGroups[i].position.y=floor(p)+q.live.chipSupport+.0008;
+    else if(q.live.chipState==='winding')chipGroups[i].position.y=floor(p)+(q.live.chipSupport+.0008)*(q.live.wind||0);
+    else if(q.live.chipState==='held'&&q.live.chipOwner){let h=cast.handWorld(actors[q.live.chipOwner],'R');if(h)chipGroups[i].position.set(h.x,h.y-.0013,h.z);}}
+   setColor(slotRings[i].material,q.chips[i]?0x6eb58d:0xb59a5f);}
+  pocket.visible=!!q.live&&['winding','onAxle'].includes(q.live.chipState);
+  if(pocket.visible){let p=q.props.chips[0];pocket.position.set(p[0],floor(p)+q.live.chipSupport+.0003,p[1]);pocket.rotation.y=q.live.yaw;}
   // Rings use independent materials; no simultaneous false positives.
   for(let i=0;i<palmRings.length;i++)setColor(palmRings[i].material,q.palms[i]?0x45c680:q.key==='inserted'?0xe9e5d8:0x68796c);
   hatch.position.x=q.key==='hidden'?0:.030;key.visible=q.key!=='hidden';
@@ -194,9 +255,9 @@ function create(T,L,D,world,TX){
   const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
   // A green confirmation precedes motion. The leaf remains in its rails
   // throughout the closing and 1.5 second powered/counterbalanced opening.
-  door.position.y=q.t<690?.065:q.t<690.75?.065-.06*ease((q.t-690)/.75):q.t<765.25?.005:.005+.06*ease((q.t-765.25)/1.50);
+  door.position.y=q.live?(q.rule.outCount?.005:.065):q.t<690?.065:q.t<690.75?.065-.06*ease((q.t-690)/.75):q.t<765.25?.005:.005+.06*ease((q.t-765.25)/1.50);
   setColor(leverRing.material,q.podState==='green-open'||q.t>=766&&q.t<790?0x57d396:q.rescueActive?0xffbd62:0x9aa59d);
-  const active=q.rescueActive||q.t>=710&&q.t<712||q.t>=765&&q.t<765.12;lever.rotation.z=(active?1:q.t>=765.12&&q.t<765.28?1-ease((q.t-765.12)/.16):0)*Math.asin(.0016/.017);
+  const active=!q.live&&(q.rescueActive||q.t>=710&&q.t<712||q.t>=765&&q.t<765.12);lever.rotation.z=(active?1:q.t>=765.12&&q.t<765.28?1-ease((q.t-765.12)/.16):0)*Math.asin(.0016/.017);
   const travel=door.position.y-.005;counter.position.y=.095-travel;
   const top=door.position.y+.0535; cable.position.y=(.122+top)/2;cable.scale.y=Math.max(.0003,.122-top)/.055;
   const topCounter=counter.position.y+.0075;counterCable.position.y=(.117+topCounter)/2;counterCable.scale.y=(.117-topCounter)/.038;
@@ -205,8 +266,13 @@ function create(T,L,D,world,TX){
   if(hooks.cat){hooks.cat.position.set(q.cat.p[0],floor(q.cat.p),q.cat.p[1]);hooks.cat.rotation.y=q.cat.yaw;}
   if(hooks.catRig)hooks.catRig.update(q);
   if(hooks.catEar)hooks.catEar.rotation.z=q.t>=58&&q.t<403||q.t>=1390&&q.t<1618?.24*Math.sin(q.t*1.8):0;
-  glints[0].visible=q.t>=58&&q.t<403||q.t>=960&&q.t<1120;glints[0].position.set(A.chip1[0]+.1,floor(A.chip1)+.002,A.chip1[1]-.05);
-  glints[1].visible=q.t>=1390&&q.t<1618;glints[1].position.set(1.31,.010,1.40);
+  glints[0].visible=q.live?!!q.live.reflect:q.t>=58&&q.t<403||q.t>=960&&q.t<1120;glints[0].scale.setScalar(q.live?.35:1);
+  if(q.live?.reflection&&liveRamp.visible){
+   liveRamp.updateMatrixWorld(true);let a=V(...q.live.reflection.mirror),dir=V(...q.live.reflection.out);
+   const hits=new T.Raycaster(a,dir,.002,.35).intersectObject(liveRamp,false);
+   if(hits.length){glints[0].position.copy(hits[0].point).add(V(0,.00025,0))}else glints[0].visible=false;
+  }else glints[0].position.set(A.chip1[0]+.1,floor(A.chip1)+.002,A.chip1[1]-.05);
+  glints[1].visible=!q.live&&q.t>=1390&&q.t<1618;glints[1].position.set(1.31,.010,1.40);
   for(let [tag,s] of Object.entries(shoes)){
    const detached=q.shoe[tag]==='loan';s.original.visible=!detached;s.bare.visible=detached;s.prop.visible=detached;
    if(detached){s.original.updateWorldMatrix(true,false);s.original.matrixWorld.decompose(s.prop.position,s.prop.quaternion,s.prop.scale);
@@ -233,7 +299,7 @@ function create(T,L,D,world,TX){
   if(lace.visible){const f=cast.native(actors.chen).footL.getWorldPosition(V(0,0,0));setLace(f,V(A.hook[0],.009,A.hook[1]));}
  }
  function auditContact(id,target,side='R'){return cast.contactError(actors[id],V(...target),side)}
- return{render,auditContact,actors,cast,stage,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
+ return{render,auditContact,actors,cast,stage,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
 }
 root.EP01StageView={create};
 })(window);

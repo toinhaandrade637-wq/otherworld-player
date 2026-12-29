@@ -1,0 +1,1342 @@
+{
+  "scope": "actual browser entry, measured hand contact and optical geometry; first chip only, local mechanical rehearsal with full-start arrival independently tested",
+  "log": [
+    {
+      "id": "aye",
+      "op": "gripAxle",
+      "ok": false,
+      "message": "准备期/停钟时不可操作",
+      "phase": "prep",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.8529999999999998
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": false,
+      "message": "准备期/停钟时不可操作",
+      "phase": "prep",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.8529999999999998
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": false,
+      "message": "身体未走到可触及范围",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.8529999999999998
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "gripAxle",
+      "ok": true,
+      "message": "已接触轴端；先将折叠布环提到手中，再沿实际通路运输。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.8529999999999998
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "sofa",
+      "ok": true,
+      "message": "握持布环，沿真实通道前往沙发口",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.8529999999999998
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "deposit",
+      "ok": false,
+      "message": "手上没有这枚芯片",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "sight",
+      "ok": false,
+      "message": "这一分场动作属于另一名人物",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": false,
+      "message": "技能不能操纵活物、时钟、记录或身份",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "lift",
+      "ok": true,
+      "message": "手确实碰到沙发支撑；远重于三厘米人物，沙发不动。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "flip",
+      "ok": true,
+      "message": "手掌握住活动边，随实际铰轴开启。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": true,
+      "message": "实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。",
+      "phase": "running",
+      "count": 0,
+      "charge": 1,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "skillStop",
+      "ok": true,
+      "message": "能力已停止（已消耗一次）",
+      "phase": "running",
+      "count": 0,
+      "charge": 1,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": true,
+      "message": "实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。",
+      "phase": "running",
+      "count": 0,
+      "charge": 0,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": false,
+      "message": "本局两次能力已用完",
+      "phase": "running",
+      "count": 0,
+      "charge": 0,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "lift",
+      "ok": true,
+      "message": "手确实碰到沙发支撑；远重于三厘米人物，沙发不动。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "flip",
+      "ok": true,
+      "message": "手掌握住活动边，随实际铰轴开启。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "sight",
+      "ok": true,
+      "message": "实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。",
+      "phase": "running",
+      "count": 0,
+      "charge": 1,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "skillStop",
+      "ok": true,
+      "message": "能力已停止（已消耗一次）",
+      "phase": "running",
+      "count": 0,
+      "charge": 1,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "chen",
+      "op": "hold",
+      "ok": true,
+      "message": "陈默的手已固定布带",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "zhou",
+      "op": "hold",
+      "ok": true,
+      "message": "周之之的手已固定布带",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "ji",
+      "op": "hold",
+      "ok": true,
+      "message": "纪衡的手已固定布带",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "probeIn",
+      "ok": false,
+      "message": "反光未引来猫爪或爪尚未压实",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "reflector",
+      "ok": true,
+      "message": "程希开始独立步行",
+      "phase": "running",
+      "count": 0,
+      "charge": 1,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "cheng",
+      "op": "light",
+      "ok": true,
+      "message": "反光片接收无遮挡顶光，入射与出射方向实际计算；猫循光斑接近。",
+      "phase": "running",
+      "count": 0,
+      "charge": 1,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "loadIn",
+      "ok": false,
+      "message": "空轴未完整进入及回到口外",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "probeIn",
+      "ok": true,
+      "message": "轴由接触推入斜坡，保持布带支点。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "ji",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.8605000000000014,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "ji",
+      "op": "hold",
+      "ok": true,
+      "message": "纪衡的手已固定布带",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.8605000000000014,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "probeIn",
+      "ok": true,
+      "message": "恢复布端接触，轴从原停止位置继续",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.8605000000000014,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "probeBack",
+      "ok": true,
+      "message": "手碰布端，三端保持张力，轴沿卡口逆向滚回",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.94,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "loadIn",
+      "ok": true,
+      "message": "轴由接触推入斜坡，保持布带支点。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "hidden"
+    },
+    {
+      "id": "aye",
+      "op": "loadBack",
+      "ok": true,
+      "message": "手碰布端，三端保持张力，轴沿卡口逆向滚回",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.94,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "aye",
+      "op": "gripAxle",
+      "ok": false,
+      "message": "载芯已在轴侧布袋，三名布带持握者须先释放才能离沙发",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "chen",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "zhou",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "ji",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "aye",
+      "op": "gripAxle",
+      "ok": true,
+      "message": "已接触轴端；先将折叠布环提到手中，再沿实际通路运输。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "aye",
+      "op": "green",
+      "ok": true,
+      "message": "握持布环，沿真实通道返回绿垫",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.82,
+        0.35
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "aye",
+      "op": "release",
+      "ok": true,
+      "message": "已松手，持握丧失时机关会停止",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "aye",
+      "op": "chip",
+      "ok": true,
+      "message": "阿野开始独立步行",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "onAxle"
+    },
+    {
+      "id": "aye",
+      "op": "takeChip",
+      "ok": true,
+      "message": "已拾取第一芯，尚未计分。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "held"
+    },
+    {
+      "id": "zhou",
+      "op": "deposit",
+      "ok": false,
+      "message": "手上没有这枚芯片",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "held"
+    },
+    {
+      "id": "zhou",
+      "op": "green",
+      "ok": true,
+      "message": "周之之开始独立步行",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "held"
+    },
+    {
+      "id": "aye",
+      "op": "passChip",
+      "ok": true,
+      "message": "双方手掌同位，保持真实接触完成交接。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "held"
+    },
+    {
+      "id": "zhou",
+      "op": "slot",
+      "ok": true,
+      "message": "周之之开始独立步行",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "held"
+    },
+    {
+      "id": "zhou",
+      "op": "deposit",
+      "ok": true,
+      "message": "芯片已对准实体槽，接触保持后才计分。",
+      "phase": "running",
+      "count": 0,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "held"
+    },
+    {
+      "id": "zhou",
+      "op": "deposit",
+      "ok": false,
+      "message": "手上没有这枚芯片",
+      "phase": "running",
+      "count": 1,
+      "charge": 2,
+      "spool": [
+        -3.734,
+        2.852999999999999
+      ],
+      "chip": "slotted"
+    }
+  ],
+  "bounds": [
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8571250000000012,
+      "top": 0.007733087794150563,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8638750000000015,
+      "top": 0.0073483095002452314,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8672500000000016,
+      "top": 0.007004849786092924,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8706250000000018,
+      "top": 0.00664981647283922,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8691249999999973,
+      "top": 0.006754631344273777,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.865749999999997,
+      "top": 0.007196113120812291,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.862374999999997,
+      "top": 0.007444152977128934,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.858999999999997,
+      "top": 0.007627487390026909,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8571250000000012,
+      "top": 0.007733087794150563,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8605000000000014,
+      "top": 0.00754402754827368,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8638750000000015,
+      "top": 0.0073483095002452314,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8672500000000016,
+      "top": 0.007004849786092924,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "hidden",
+      "x": -3.8706250000000018,
+      "top": 0.00664981647283922,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "onAxle",
+      "x": -3.8691249999999973,
+      "top": 0.006750529720194345,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "onAxle",
+      "x": -3.865749999999997,
+      "top": 0.007200001236541997,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "onAxle",
+      "x": -3.862374999999997,
+      "top": 0.007444148790046925,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "shaft",
+      "mode": "onAxle",
+      "x": -3.858999999999997,
+      "top": 0.007623590975587418,
+      "width": 0.041999999944120625
+    },
+    {
+      "kind": "flatChip",
+      "x": -3.8679999999999968,
+      "top": 0.004809999989895583,
+      "width": 0.009800000116229057
+    },
+    {
+      "kind": "flatChip",
+      "x": -3.8646249999999966,
+      "top": 0.005220624989895348,
+      "width": 0.009800000116229057
+    },
+    {
+      "kind": "flatChip",
+      "x": -3.8612499999999965,
+      "top": 0.005406249989895353,
+      "width": 0.009800000116229057
+    },
+    {
+      "kind": "flatChip",
+      "x": -3.8578749999999964,
+      "top": 0.005591874989895362,
+      "width": 0.009800000116229057
+    }
+  ],
+  "transportSamples": 1306,
+  "maxStep": 0.0071250000000003064,
+  "final": {
+    "mode": "local",
+    "rule": {
+      "phase": "running",
+      "elapsed": 129.90000000000313,
+      "remaining": 1670.099999999997,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "02:09",
+      "chips": [
+        true,
+        false,
+        false
+      ],
+      "chipsIn": 1,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 5
+    },
+    "players": {
+      "aye": {
+        "p": [
+          -3.7320630757013538,
+          2.834605123198551
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "zhou": {
+        "p": [
+          -3.772,
+          2.8049999999999997
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "cheng": {
+        "p": [
+          -3.547,
+          0.35
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 1
+      },
+      "ji": {
+        "p": [
+          -3.782,
+          0.35
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "chen": {
+        "p": [
+          -3.847,
+          0.389
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      },
+      "lin": {
+        "p": [
+          -3.782,
+          0.38599999999999995
+        ],
+        "moving": false,
+        "queued": 0,
+        "charges": 2
+      }
+    },
+    "flip": 0.95,
+    "liftTried": true,
+    "sightDone": true,
+    "skill": null,
+    "knowledge": {
+      "opening": [
+        0.05,
+        0.008
+      ],
+      "shaft": [
+        0.042,
+        0.006
+      ],
+      "person": 0.03
+    },
+    "cloth": {},
+    "reflect": true,
+    "reflection": {
+      "source": [
+        -3.15,
+        2.62,
+        0.8
+      ],
+      "mirror": [
+        -3.56,
+        0.019,
+        0.35
+      ],
+      "hit": [
+        -3.786345412318747,
+        0.01604766853497287,
+        0.3854279775803256
+      ],
+      "incoming": [
+        -0.15348378183382314,
+        -0.9736861379262777,
+        -0.16845780932980586
+      ],
+      "out": [
+        -0.9878890272651792,
+        -0.012885509051284716,
+        0.15462610861541948
+      ],
+      "normal": [
+        -0.6355350182948482,
+        0.7318056167469339,
+        0.24608084000711375
+      ],
+      "cosine": 1.0000000000000002
+    },
+    "pawPressed": true,
+    "cat": {
+      "p": [
+        -3.79,
+        0.386
+      ],
+      "yaw": -1.5707963267948966,
+      "moving": false
+    },
+    "spool": {
+      "p": [
+        -3.734,
+        2.852999999999999
+      ],
+      "yaw": -2.9441970937398487,
+      "spin": -1244.0662920202547,
+      "motion": null,
+      "holder": null,
+      "paused": null,
+      "gripU": 1
+    },
+    "probeIn": true,
+    "probeDone": true,
+    "first": {
+      "state": "slotted",
+      "p": [
+        -3.772,
+        2.792
+      ],
+      "owner": null,
+      "wind": 1,
+      "world": null
+    },
+    "pending": false,
+    "transfer": null,
+    "depositing": null,
+    "message": "手上没有这枚芯片",
+    "events": [
+      {
+        "t": 11.025,
+        "type": "axis-motion",
+        "id": "aye",
+        "action": "probeIn"
+      },
+      {
+        "t": 11.925,
+        "type": "release",
+        "id": "ji"
+      },
+      {
+        "t": 12,
+        "type": "axis-stop",
+        "reason": "support",
+        "position": [
+          -3.8605000000000014,
+          0.35
+        ]
+      },
+      {
+        "t": 12.975,
+        "type": "cloth-grip",
+        "id": "ji"
+      },
+      {
+        "t": 12.975,
+        "type": "axis-resume",
+        "id": "aye",
+        "action": "probeIn"
+      },
+      {
+        "t": 14.775,
+        "type": "axis-arrive",
+        "action": "probeIn",
+        "position": [
+          -3.94,
+          0.35
+        ],
+        "chip": "hidden"
+      },
+      {
+        "t": 15.975,
+        "type": "axis-motion",
+        "action": "probeBack",
+        "id": "aye"
+      },
+      {
+        "t": 18.675,
+        "type": "axis-arrive",
+        "action": "probeBack",
+        "position": [
+          -3.82,
+          0.35
+        ],
+        "chip": "hidden"
+      },
+      {
+        "t": 18.975,
+        "type": "axis-motion",
+        "id": "aye",
+        "action": "loadIn"
+      },
+      {
+        "t": 21.675,
+        "type": "axis-arrive",
+        "action": "loadIn",
+        "position": [
+          -3.94,
+          0.35
+        ],
+        "chip": "winding"
+      },
+      {
+        "t": 22.575,
+        "type": "chip-wound",
+        "at": [
+          -3.94,
+          0.35
+        ]
+      },
+      {
+        "t": 22.95,
+        "type": "axis-motion",
+        "action": "loadBack",
+        "id": "aye"
+      },
+      {
+        "t": 25.65,
+        "type": "axis-arrive",
+        "action": "loadBack",
+        "position": [
+          -3.82,
+          0.35
+        ],
+        "chip": "onAxle"
+      },
+      {
+        "t": 25.95,
+        "type": "rejected",
+        "reason": "need-release",
+        "id": "aye",
+        "action": "gripAxle"
+      },
+      {
+        "t": 25.95,
+        "type": "release",
+        "id": "chen"
+      },
+      {
+        "t": 25.95,
+        "type": "release",
+        "id": "zhou"
+      },
+      {
+        "t": 25.95,
+        "type": "release",
+        "id": "ji"
+      },
+      {
+        "t": 25.95,
+        "type": "axle-grip",
+        "id": "aye"
+      },
+      {
+        "t": 26.925,
+        "type": "transport-route",
+        "id": "aye",
+        "path": []
+      },
+      {
+        "t": 74.925,
+        "type": "release",
+        "id": "aye"
+      },
+      {
+        "t": 74.925,
+        "type": "walk",
+        "id": "aye",
+        "path": [
+          [
+            -3.7320630757013538,
+            2.834605123198551
+          ]
+        ]
+      },
+      {
+        "t": 77.925,
+        "type": "chip-pick",
+        "id": "aye"
+      },
+      {
+        "t": 77.925,
+        "type": "rejected",
+        "reason": "not-held",
+        "id": "zhou",
+        "action": "deposit"
+      },
+      {
+        "t": 77.925,
+        "type": "walk",
+        "id": "zhou",
+        "path": [
+          [
+            -3.62,
+            0.314
+          ],
+          [
+            -3.132,
+            0.314
+          ],
+          [
+            -3.0020000000000002,
+            2.684
+          ],
+          [
+            -3.7020000000000004,
+            2.824
+          ]
+        ]
+      },
+      {
+        "t": 125.925,
+        "type": "handoff-contact",
+        "id": "aye",
+        "to": "zhou"
+      },
+      {
+        "t": 126.3,
+        "type": "chip-handoff",
+        "id": "aye",
+        "to": "zhou"
+      },
+      {
+        "t": 126.45,
+        "type": "walk",
+        "id": "zhou",
+        "path": [
+          [
+            -3.747,
+            2.7849999999999997
+          ],
+          [
+            -3.772,
+            2.8049999999999997
+          ]
+        ]
+      },
+      {
+        "t": 129.45,
+        "type": "socket-contact",
+        "id": "zhou"
+      },
+      {
+        "t": 129.75,
+        "type": "socket-entry",
+        "id": "zhou"
+      },
+      {
+        "t": 129.9,
+        "type": "rejected",
+        "reason": "not-held",
+        "id": "zhou",
+        "action": "deposit"
+      }
+    ]
+  },
+  "actualSlot": [
+    -3.772,
+    0.0132,
+    2.792
+  ],
+  "physicalModeBlocksDirector": true,
+  "pageErrors": []
+}

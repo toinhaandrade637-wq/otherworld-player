@@ -1,7 +1,7 @@
 /* Canonical one-entry catalog. Add a scene here once its verified HTML exists. */
 window.SCENE_CATALOG=[
  {id:"ep00",group:"episode",code:"EP00",title:"六份邀请 · 万界骰庭",status:"planned",version:"待制作",description:"现实校园、初入骰庭与规则揭示。"},
- {"id":"ep01","group":"episode","code":"EP01","title":"巨人住宅","status":"ready","version":"实体与材质校核 · 在制","src":"episodes/ep01/v6/index.html","description":"16×9m 巨人住宅 · 六名 3cm 人物 · 实体机关与分场动态","details":"在制：空轴真实同轴滚动、45秒救援和导轨/配重双钟；质感、全场物理交互、参考图最终一致性及Windows GPU仍未验收。","thumbnail":"episodes/ep01/v6/evidence/hero-thumb.webp","poster":"episodes/ep01/v6/evidence/hero.webp"},
+ {"id":"ep01","group":"episode","code":"EP01","title":"巨人住宅","status":"ready","version":"第一芯实体互动 · 在制","src":"episodes/ep01/v6/index.html?v=first-live-20261229","description":"16×9m 巨人住宅 · 六名 3cm 人物 · 实体机关与分场动态","details":"在制：第一芯实体互动独立于导演试排，实测身份/技能和手接触、空轴往返、载芯回垫、两人交接及实体入槽。完整其他技能/解法、布料力学、人物表演、母图材质及Windows GPU仍未验收。","thumbnail":"episodes/ep01/v6/evidence/hero-thumb.webp","poster":"episodes/ep01/v6/evidence/hero.webp"},
  {id:"ep02",group:"episode",code:"EP02",title:"重力倒置城市",status:"ready",version:"V18",src:"episodes/ep02/index.html",description:"山城水厂 · 双重力 · 隔音双舱 · 实景通行",details:"实体通路及隔音双舱专项已核验，Windows GPU与实际声学未验收。"},
  {id:"ep03",group:"episode",code:"EP03",title:"时间循环森林",status:"planned",version:"待制作",description:"营地、时间重排、泉印/桥印/塔印与循环动线。"},
  {id:"ep04",group:"episode",code:"EP04",title:"归铃校园",status:"planned",version:"待制作",description:"广播室、柜巷与签收规则。"},
