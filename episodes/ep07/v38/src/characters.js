@@ -1652,6 +1652,13 @@
    actor.pose('idle',0,1,0,false);
    return root;
   }
+  // Neutral workplace inspection uses the already shipped EP02 porter,
+  // never a duplicate player or a new schematic mannequin. Not in roster.
+  function makeWorkOperator(parent){
+   const actor=build(parent,'porter'),root=actor.root;calibrateMaterial(root);
+   root.name='S6 neutral existing porter';root.userData={...root.userData,castSource:'EP02 V18 original native cast',characterId:'porter',characterHeight:global.createCast.heights.porter,neutralWorkOnly:true};
+   records.set(root,{actor,lastKey:null,lastTime:-Infinity,lastPosition:null});actor.pose('idle',0,1,0,false);return root;
+  }
   function native(root){return records.get(root)?.actor||null;}
   function pose(root,opt={}){
    const rec=records.get(root);if(!rec)throw Error('EP07 character not created by this factory');
@@ -1712,7 +1719,7 @@
   function handWorld(root,which='R'){const a=native(root);if(!a)return null;root.updateWorldMatrix(true,true);return (which==='L'?a.handL:a.handR).getWorldPosition(new T.Vector3());}
   function contactError(root,target,which='R'){const p=handWorld(root,which);return p?p.distanceTo(position(T,target)):Infinity;}
   function profile(input){const id=resolve(input),h=height[id];return {id,name:name[id],height:h,eye:h-.13};}
-  return {make,native,pose,update,updateFromNav,navAnchorWorld,handWorld,contactError,profile,ids,height};
+  return {make,makeWorkOperator,native,pose,update,updateFromNav,navAnchorWorld,handWorld,contactError,profile,ids,height};
  }
  global.EP07Characters={create,ids,height,name,resolve,source:'EP02 V18 original native cast'};
 })(typeof window!=='undefined'?window:globalThis);

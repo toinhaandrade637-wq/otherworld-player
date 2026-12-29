@@ -4,20 +4,76 @@
 function build(T){
  const root=new T.Group();root.name='returnShip.one_hull';const V=(...a)=>new T.Vector3(...a);
  const M={upper:new T.MeshPhysicalMaterial({color:0xd8ddde,metalness:.42,roughness:.26,clearcoat:.48,clearcoatRoughness:.20}),lower:new T.MeshPhysicalMaterial({color:0xa1a9ae,metalness:.55,roughness:.31,clearcoat:.32,clearcoatRoughness:.22}),boot:new T.MeshStandardMaterial({color:0x34393a,roughness:.62,metalness:.23}),steel:new T.MeshStandardMaterial({color:0xced1cf,metalness:.78,roughness:.27}),rubber:new T.MeshStandardMaterial({color:0x222628,metalness:.04,roughness:.92}),wood:new T.MeshStandardMaterial({color:0xd6c8b1,roughness:.76,metalness:.02}),seam:new T.MeshStandardMaterial({color:0x7c7060,roughness:.95}),glass:new T.MeshPhysicalMaterial({color:0x263844,roughness:.11,metalness:.19,clearcoat:1,clearcoatRoughness:.07,transparent:true,opacity:.78,side:T.DoubleSide}),black:new T.MeshStandardMaterial({color:0x202426,metalness:.15,roughness:.38}),seat:new T.MeshStandardMaterial({color:0xe4ddcf,roughness:.93,metalness:0}),warm:new T.MeshStandardMaterial({color:0xf7d5a1,emissive:0xffd49b,emissiveIntensity:1.5,roughness:.33}),rope:new T.MeshStandardMaterial({color:0xece8df,roughness:.88,metalness:0})};
- if(typeof document!=='undefined'){
-   const c=document.createElement('canvas');c.width=2048;c.height=512;const x=c.getContext('2d');let rng=5311,r=()=>{rng=(rng*1664525+1013904223)>>>0;return rng/4294967296;};
-   // Absolute world UV below keeps longitudinal plank seams straight even
-   // as the bow tapers. 44 natural teak-toned 14.8cm plank courses across 6.5m.
-   const courses=44,H=c.height/courses;
-   for(let j=0;j<courses;j++){const y=j*H,i=190+Math.floor((r()-.5)*14),hue=[i,i-11,i-27];x.fillStyle='rgb('+hue.join(',')+')';x.fillRect(0,y,c.width,H+.5);
-     x.fillStyle='rgba(48,36,26,.48)';x.fillRect(0,y,c.width,.72);x.fillStyle='rgba(255,238,209,.18)';x.fillRect(0,y+1,c.width,.65);
-     for(let k=0;k<155;k++){const gx=r()*c.width,gy=y+1.7+r()*(H-2.2),len=30+r()*450;x.strokeStyle='rgba(64,43,21,'+(.018+r()*.035)+')';x.lineWidth=.36+r()*.22;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+len,gy+(r()-.5)*.6);x.stroke();}
-     for(let k=0;k<5;k++){const px=(j%3)*32+k*456+58;x.fillStyle='rgba(52,42,34,.23)';x.fillRect(px,y+1,1,H-1.6);}
-   }
-   const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;tx.anisotropy=8;M.wood.map=tx;
-   // Real ivory woven seat fabric, small thread-scale albedo variation.
-   const c2=document.createElement('canvas');c2.width=c2.height=128;let f=c2.getContext('2d');f.fillStyle='#e1dbcf';f.fillRect(0,0,128,128);for(let k=0;k<128;k+=4){f.fillStyle='rgba(116,108,99,.065)';f.fillRect(k,0,1,128);f.fillRect(0,k,128,1);}let tx2=new T.CanvasTexture(c2);tx2.colorSpace=T.SRGBColorSpace;tx2.wrapS=tx2.wrapT=T.RepeatWrapping;tx2.repeat.set(4,3);M.seat.map=tx2;
+ // Deterministic, small material texture sets; independent of geometry and
+ // renderer. They describe actual surface properties, never baked shadows.
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u);},
+ hash=(i,j=0)=>{let a=Math.imul(i+991,374761393)^Math.imul(j+271,668265263);a=Math.imul(a^(a>>>13),1274126177);return ((a^(a>>>16))>>>0)/4294967295;};
+ function materialMaps(W,H,surface,scaleX,scaleY,repeat=false){
+  const C=new Uint8Array(W*H*4),R=new Uint8Array(W*H*4),N=new Uint8Array(W*H*4),height=new Float32Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i,q=surface((i+.5)/W,(j+.5)/H,i,j);height[k]=q.h;for(let n=0;n<3;n++){C[4*k+n]=Math.round(clamp(q.c[n],0,255));R[4*k+n]=Math.round(clamp(q.r)*255);}C[4*k+3]=R[4*k+3]=255;}
+  const at=(i,j)=>height[(repeat?(j+H)%H:clamp(j,0,H-1))*W+(repeat?(i+W)%W:clamp(i,0,W-1))];
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){let dx=(at(i+1,j)-at(i-1,j))*W/(2*scaleX),dy=(at(i,j+1)-at(i,j-1))*H/(2*scaleY),l=Math.hypot(dx,dy,1),k=4*(j*W+i);N[k]=Math.round(127.5-127.5*dx/l);N[k+1]=Math.round(127.5-127.5*dy/l);N[k+2]=Math.round(127.5+127.5/l);N[k+3]=255;}
+  function tx(data,srgb){const t=new T.DataTexture(data,W,H,T.RGBAFormat);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=repeat?T.RepeatWrapping:T.ClampToEdgeWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t;}
+  return {map:tx(C,true),roughnessMap:tx(R,false),normalMap:tx(N,false)};
  }
+ const apply=(m,kind,maps,normal=1)=>{Object.assign(m,maps);m.color.setHex(0xffffff);m.roughness=1;m.normalScale.set(normal,normal);m.userData.marineFinish=kind;m.needsUpdate=true;return m;};
+ // 44 courses of real nominal 148mm teak, dark flexible caulk at staggered
+ // butt joints, weathered fibres. No painted seams across arbitrary props.
+ const teak=materialMaps(1024,512,(u,v,i,j)=>{
+  const x=u*28,z=v*6.5,course=Math.min(43,Math.floor(v*44)),frac=v*44-course,joint=.148*Math.min(frac,1-frac),length=2.72+hash(course,11)*.54,offset=hash(course,17)*length,butt=Math.abs(((x+offset)/length+.5)%1-.5)*length;
+  const caulk=1-smooth(.001,.010,Math.min(joint,butt)),base=hash(course,2)-.5,
+  grain=.5*Math.sin(z*2330+1.7*Math.sin(x*2.9)+course)+.22*Math.sin(z*890+x*.55)+.28*(hash(i,j)-.5),
+  grey=.50+.19*Math.sin(x*.32+course*.11)+.1*Math.sin(z*.8-x*.13),
+  light=base*14+grain*(5+grey*5),wood=[177+light+grey*9,158+light+grey*12,126+light+grey*18],rubber=[76,75,66];
+  return{c:wood.map((k,n)=>k*(1-caulk*.78)+rubber[n]*caulk*.78),r:.72+.10*grey+.05*grain+.13*caulk,h:grain*.00008-caulk*.0007};
+ },28,6.5);
+ apply(M.wood,'weathered-oiled-teak-caulk',teak,.75);M.wood.metalness=0;
+ // Marine gelcoat is dielectric resin, not white metal. Salt residue and
+ // subtle micro-orange peel change surface roughness, not the ship shape.
+ const gel=materialMaps(128,128,(u,v,i,j)=>{let q=hash(i,j)-.5,streak=.5*Math.sin(u*24+v*4)+.3*Math.sin(v*18-u*10)+.2*q;
+   return {c:[207+3*streak,211+3*streak,210+3*streak],r:.42+.045*streak+.02*q,h:q*.00012};
+ },1.7,1.7,true);
+ apply(M.upper,'satin-white-fibreglass-gelcoat',gel,.55);M.upper.metalness=.015;M.upper.clearcoat=.26;M.upper.clearcoatRoughness=.35;M.upper.envMapIntensity=.72;
+ // A darker molded liner is intentionally separate from the weather face.
+ M.canopy=M.upper.clone();M.canopy.name='Yacht.weather-facing gelcoat crown';
+ // Roof-scale material weathering: salt/dust gathers at a molded runoff
+ // perimeter and dries in fine streaks. A pristine uniform white panel
+ // makes the broad canopy look like a floating toy roof.
+ const canopyFinish=materialMaps(256,128,(u,v,i,j)=>{const edge=Math.min(u*8.57,(1-u)*8.57,v*3.96,(1-v)*3.96),runoff=1-smooth(.022,.115,edge),film=1-smooth(.10,.48,edge),streak=Math.max(0,.50+.33*Math.sin(u*108+v*4)+.17*Math.sin(u*228-v*6)),grain=hash(i,j)-.5,age=3.4*Math.sin(u*8-v*6)+1.6*Math.sin(v*19+u*8),light=age-4.5*runoff-6*film*streak+1.5*grain;
+  return{c:[199+light,204+light,203+light],r:.44+.11*runoff+.05*film*streak+.027*grain,h:grain*.00015};
+ },8.57,3.96);
+ apply(M.canopy,'weather-facing crown',canopyFinish,.55);M.canopy.envMapIntensity=.64;
+ M.canopyLiner=new T.MeshStandardMaterial({name:'Yacht.molded canopy liner',color:0xb6b8b4,roughness:.64,metalness:.015,envMapIntensity:.58});
+ M.canopyLiner.userData.marineFinish='molded canopy liner';
+ // UV-safe anodized/stainless hardware: satin machined silver, directional
+ // brush variation and dull oxide-free metal. Keep genuine polished accents.
+ const brushed=materialMaps(128,128,(u,v,i,j)=>{let q=hash(i,0)-.5,f=hash(i,j)-.5,l=3*q+1.8*f;
+   return{c:[189+l,198+l,201+l],r:.29+.085*q+.035*f,h:q*.000009};
+ },.20,.20,true);
+ apply(M.steel,'brushed marine stainless',brushed,.7);M.steel.metalness=.91;M.steel.envMapIntensity=.8;
+ // UV-resistant marine textile with a coarse visible weave, no fake seams.
+ const canvas=materialMaps(128,128,(u,v,i,j)=>{let a=Math.sin(u*Math.PI*64),b=Math.sin(v*Math.PI*64),w=a*b,q=hash(i,j)-.5;
+   return{c:[195+4*w+2*q,190+4*w+2*q,177+4*w+2*q],r:.86+.035*w,h:w*.00009};
+ },.064,.064,true);
+ apply(M.seat,'woven marine upholstery',canvas,.8);M.seat.metalness=0;
+ // Load-bearing gangway plate is a distinct hard non-skid metal finish.
+ // Raised lozenges are surface normals only (sub-mm), so support/collision
+ // dimensions and real grip endpoints remain those of original mechanism.
+ const tread=materialMaps(128,128,(u,v,i,j)=>{const x=u*.24,z=v*.24,row=Math.floor(z/.04),col=Math.floor(x/.06),dx=(x/.06-col-.5)*.06,dz=(z/.04-row-.5)*.04,s=(row+col)%2?1:-1,along=(dx+dz*s)*.7071,across=(dz*s-dx)*.7071;
+   const diamond=1-smooth(.82,1.16,Math.abs(along)/.023+Math.abs(across)/.007),grain=hash(i,j)-.5,l=4*grain+10*diamond;
+   return {c:[115+l,125+l,126+l],r:.80-.12*diamond+.03*grain,h:diamond*.00065+grain*.000035};
+ },.24,.24,true);
+ M.bridgeDeck=apply(new T.MeshStandardMaterial({name:'White ferry embossed non-slip aluminium',metalness:.7,envMapIntensity:.7}),'embossed anti-slip aluminium tread',tread,1);
+ // Preserve all triangle positions/indices. These helper UVs scale Box
+ // surfaces by physical metres rather than placing the entire 28m deck on
+ // a 0.3m stair or the whole cloth swatch on a multi-metre bench.
+ function metreUV(o,tile){const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;if(!p||!n||!uv)return;
+  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i),nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i)),u,v;if(ny>=nx&&ny>=nz){u=x/tile;v=z/tile;}else if(nx>=nz){u=z/tile;v=y/tile;}else{u=x/tile;v=y/tile;}uv.setXY(i,u,v);}uv.needsUpdate=true;
+ }
+ function teakUV(o){const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;if(!p||!n||!uv)return;
+  for(let i=0;i<p.count;i++){let x=p.getX(i)+o.position.x,y=p.getY(i),z=p.getZ(i)+o.position.z;let vert=Math.abs(n.getY(i))<.55;uv.setXY(i,((Math.abs(n.getX(i))>.7&&vert?p.getZ(i)+o.position.z:x)+14)/28,((vert?z+y:z)+3.25)/6.5);}uv.needsUpdate=true;
+ }
+ const bridgeFinish={steel:M.steel,finishPart(o,name){if(!o?.isMesh)return o;if(/gangway_(rigid_steel_non_skid_floor|fixed_hinge_threshold|sliding_tread_cover|real_seat_toe)/.test(name)){o.material=M.bridgeDeck;metreUV(o,.24);}return o;}};
  const group=(n,p=root)=>{let g=new T.Group();g.name=n;p.add(g);return g;},mesh=(g,geo,m,p,n)=>{let o=new T.Mesh(geo,m);o.position.copy(V(...p));o.name=n;o.castShadow=o.receiveShadow=true;g.add(o);return o;},box=(g,n,p,d,m)=>mesh(g,new T.BoxGeometry(...d),m,p,n);
  const rod=(g,n,a,b,r,m=M.steel)=>{a=V(...a);b=V(...b);let d=b.clone().sub(a),o=mesh(g,new T.CylinderGeometry(r,r,d.length(),12),m,a.lerp(b,.5).toArray(),n);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o;};
  const deckY=1.25,gateX=-5.35,gateZ=3.25,gateWidth=2.28;
@@ -119,7 +175,7 @@ function build(T){
  const top=(u,v)=>3.46+.095*Math.max(0,1-u*u)*Math.max(0,1-v*v);
  // Top and underside ring grids share a central vertex and common outline.
  for(let layer=0;layer<2;layer++){let start=pp.length/3;pp.push(cx,top(0,0)+(layer===0?.065:0),cz);for(let k=1;k<=NR;k++)for(const b of boundary){let f=k/NR,x=cx+(b[0]-cx)*f,z=b[1]*f;pp.push(x,top((x-cx)/hw,z/hd)+(layer===0?.065:0),z);}const rev=layer===1;function tri(a,b,c){ii.push(...(rev?[a,c,b]:[a,b,c]));}for(let j=0;j<N;j++){tri(start,start+1+(j+1)%N,start+1+j);}for(let k=1;k<NR;k++)for(let j=0;j<N;j++){let a=start+1+(k-1)*N+j,b=start+1+(k-1)*N+(j+1)%N,c=a+N,d=b+N;tri(a,b,c);tri(b,d,c);}}
- const A=1+(NR-1)*N,B=1+NR*N+A;for(let j=0;j<N;j++){let a=A+j,b=A+(j+1)%N,c=B+j,d=B+(j+1)%N;ii.push(a,b,c,b,d,c);}const canopyGeo=new T.BufferGeometry();canopyGeo.setAttribute('position',new T.Float32BufferAttribute(pp,3));canopyGeo.setIndex(ii);canopyGeo.computeVertexNormals();mesh(shade,canopyGeo,M.upper,[0,0,0],'sculpted marine canopy crown');
+ const A=1+(NR-1)*N,B=1+NR*N+A;for(let j=0;j<N;j++){let a=A+j,b=A+(j+1)%N,c=B+j,d=B+(j+1)%N;ii.push(a,b,c,b,d,c);}const canopyGeo=new T.BufferGeometry();canopyGeo.setAttribute('position',new T.Float32BufferAttribute(pp,3));canopyGeo.setIndex(ii);canopyGeo.computeVertexNormals();let canopyUV=[];for(let i=0;i<pp.length;i+=3)canopyUV.push((pp[i]-x0)/(x1-x0),(pp[i+2]-z0)/(z1-z0));canopyGeo.setAttribute('uv',new T.Float32BufferAttribute(canopyUV,2));const canopyLayerIndices=N*3+(NR-1)*N*6;canopyGeo.addGroup(0,canopyLayerIndices,0);canopyGeo.addGroup(canopyLayerIndices,canopyLayerIndices,1);canopyGeo.addGroup(canopyLayerIndices*2,ii.length-canopyLayerIndices*2,0);mesh(shade,canopyGeo,[M.canopy,M.canopyLiner],[0,0,0],'sculpted marine canopy crown');
 
  for(let x of [-9.15,-1.90])for(let z of [-2.12,2.12]){rod(shade,'polished canopy load post',[x,deckY,z],[x,3.41,z],.045);rod(shade,'actual canopy support angle',[x,3.41,z],[x,3.44,Math.sign(z)*1.88],.038);}
  // Rear stepped swim platform physically follows the deck. Main level to
@@ -137,7 +193,8 @@ function build(T){
  const gang=group('returnShip.gangway');gang.position.set(gateX,deckY,gateZ);
  const anchors={origin:[0,0,0],bow:[14,deckY+.18,0],stern:[-14,deckY-.48,0],deck:[0,deckY,0],upperDeck:[0,deckY,0],board:[gateX,deckY,gateZ],boardingDoor:[gateX,deckY,gateZ],gangwayBase:[gateX,deckY,gateZ],gangwayTip:[gateX,deckY,gateZ+2.25],waterline:[0,0,0],shipLength:28,shipBeam:6.5};
  const animation={setGangwayLength(l){anchors.gangwayTip=[gateX,deckY,gateZ+l];},setGangwayVisible(v){gang.visible=!!v;},setBoardingDoor(){},setCutaway(mode){shade.visible=mode!=='upper'&&mode!=='both';}};
- return{group:root,anchors,animation,gangway:gang,upper:{layer:root,roof:shade},source:'V61 original procedural white vessel design'};
+ root.traverse(o=>{if(!o.isMesh)return;if(o.material===M.wood&&o!==deck)teakUV(o);if(o.material===M.seat)metreUV(o,.064);});
+ return{group:root,anchors,animation,gangway:gang,bridgeFinish,upper:{layer:root,roof:shade},source:'V61 original procedural white vessel design'};
 }
 return{build};
 });

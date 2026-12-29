@@ -1,6 +1,6 @@
 // Local V6.1 director-only physical witness; no routing answer, score or actor teleport.
 (function(root,factory){if(typeof module==='object')module.exports=factory();else root.EP07K5RealPalm=factory();})(globalThis,function(){
- function create(T,{m,cast,actor,nav,frame,permit,yaw=Math.PI}){
+ function create(T,{m,cast,actor,nav,frame,permit,yaw=Math.PI,observeFrom=null}){
   const n=cast.native(actor),hand=n?.handR, V=(...x)=>new T.Vector3(...x),paint=m.anchors.v61RedRail,grip=paint.handContact;
   if(!hand||!nav||!frame||typeof permit!=='function')throw Error('actual actor/nav/permission required');
   const palm=hand.parent.children.find(x=>/ palm$/.test(x.name)),finger=hand.parent.children.find(x=>/ fingers$/.test(x.name)),originalGeometry=palm.geometry;
@@ -33,8 +33,11 @@
     actor.updateWorldMatrix(true,true);
     const base=hand.parent.quaternion.clone();
     // turn native wrist about its actual longitudinal axis; wrist root and limb length remain invariant.
-    const n0=V(0,0,-1).transformDirection(palm.matrixWorld),view=V(0,0,-1).applyAxisAngle(V(0,1,0),yaw-Math.PI);
-    const facing=n0.dot(view)>=0,theta=(facing?Math.PI:0)+Math.PI*Math.max(0,Math.min(1,amount));
+    const n0=V(0,0,-1).transformDirection(palm.matrixWorld),look=observeFrom?.(),view=look?.isVector3?look.clone().sub(palm.getWorldPosition(V())).normalize():V(0,0,-1).applyAxisAngle(V(0,1,0),yaw-Math.PI);
+    const axis=V(0,1,0).transformDirection(hand.parent.matrixWorld),projected=view.clone().addScaledVector(axis,-view.dot(axis));
+    if(projected.lengthSq()<1e-5)throw Error('hand longitudinal axis hides the physical palm from its observation point');
+    projected.normalize();
+    const frontAngle=Math.atan2(axis.dot(new T.Vector3().crossVectors(n0,projected)),n0.dot(projected)),theta=frontAngle-Math.PI*(1-Math.max(0,Math.min(1,amount)));
     hand.parent.quaternion.copy(base).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),theta));
     actor.updateWorldMatrix(true,true);
     return {handUUID:hand.uuid,palmUUID:palm.uuid,front:V(0,0,-1).transformDirection(palm.matrixWorld).dot(view),paintPreserved:palm.geometry!==originalGeometry,hand:hand.getWorldPosition(V()).toArray()};

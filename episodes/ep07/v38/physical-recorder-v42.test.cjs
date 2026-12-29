@@ -1,0 +1,12 @@
+'use strict';
+/* Deterministic AudioWorklet test double; tests exact PCM preservation and
+ * physical-scope gating only. No live sound/booth isolation certification. */
+const assert=require('node:assert/strict'),Recorder=require('./src/physical-recorder-v41.js');
+let n,disconnected=0;global.AudioWorkletNode=class{constructor(){n=this;this.port={onmessage:null,close(){}}}connect(){}disconnect(){}};
+const audioContext={sampleRate:1000,audioWorklet:{async addModule(){}},createGain(){return {gain:{value:1},connect(){},disconnect(){}}},destination:{}},bus={connect(){},disconnect(){disconnected++}};
+let sc={docked:true,actualButtonContact:true,actualStroke:true,privateConnected:true,audioPathCertified:true,voiceAllowed:true,actorId:'orig:lin',side:'original',station:4,visit:1,physicalFace:'upper',elapsed:549,dockEnd:570};
+(async()=>{assert.equal((await Recorder.create({audioContext})).ok,false);const r=await Recorder.create({audioContext,bus,physicalScope:()=>sc,maxSeconds:.5,minSeconds:.12});assert(r.ok);sc.audioPathCertified=false;assert(!r.start());sc.audioPathCertified=true;assert(r.start());const samples=Float32Array.from({length:140},(_,i)=>Math.sin(i*.1)*.33);n.port.onmessage({data:samples});sc.actualButtonContact=false;sc.actualStroke=false;n.port.onmessage({data:new Float32Array(40).fill(.999)});const q=r.current();assert(q?.physicalCapture);assert.equal(q.durationSeconds,.14);assert.equal(q.captureScope.actorId,'orig:lin');assert(q.waveform.every((x,i)=>x===samples[i]));
+ sc.actorId='orig:zhou';assert.equal(r.current(),null);assert.equal(r.consume(q.serial),null);sc.actorId='orig:lin';const pcm=r.consume(q.serial);assert(pcm&&pcm.pcm.every((x,i)=>x===samples[i]));assert.equal(r.current(),null);assert.equal(r.consume(q.serial),null);
+ sc.actualButtonContact=true;sc.actualStroke=true;assert(r.start());n.port.onmessage({data:new Float32Array(100)});sc.elapsed=570;assert(!r.finish());assert.equal(r.current(),null);
+ sc.elapsed=1261;sc.dockEnd=1290;sc.station=2;sc.visit=2;assert(r.start());n.port.onmessage({data:samples});sc.actualButtonContact=false;sc.actualStroke=false;assert(r.finish());assert(r.current());sc.physicalFace='lower';assert.equal(r.current(),null);sc.actualButtonContact=true;sc.actualStroke=true;assert(r.start());r.close();assert.equal(disconnected,1);
+ console.log('PASS recorder: real-sample stop/PCM preservation, scope/identity/face/visit isolation, deadline rejection, no double consume; AudioWorklet test double, live booth/cables not certified')})().catch(e=>{console.error(e);process.exit(1)});

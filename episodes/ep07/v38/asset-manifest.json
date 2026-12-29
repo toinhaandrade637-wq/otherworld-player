@@ -15,9 +15,14 @@
     "sha256": "be7a7c75608351d5f2c18bdaa0f1674fdc5ca8b0651f1d0e63393e051d134fa9"
   },
   {
+    "path": "FORMAL-CONTRACT-V42-PHYSICAL-AUDIT.md",
+    "bytes": 11905,
+    "sha256": "08f2da61ca6c0e437bb8abac26e84a4d71a83e5eda31c3c8ddb79126a769c49c"
+  },
+  {
     "path": "README.md",
-    "bytes": 2904,
-    "sha256": "3a21eb066519f19044b357c710db1f4ad61272bb89723c6682e1c8415566766f"
+    "bytes": 2923,
+    "sha256": "01f233cd84ec6eb1142fbf0c5090fe4ac32c7b879d7e14473037db8db85fd1dc"
   },
   {
     "path": "WATER-GATE-MECHANICAL-V41-QA.md",
@@ -110,6 +115,21 @@
     "sha256": "6f9e13fb9e9087fcb0254e636f9b0038ab443e76b290803cce2c85257259c69e"
   },
   {
+    "path": "evidence/cargo-close_actual_band_buckle-v42.webp",
+    "bytes": 14040,
+    "sha256": "27322c57949af27c3accdeaea004ad3972380c9c904fc903a4603df0163b8061"
+  },
+  {
+    "path": "evidence/cargo-lift_unique_crate-v42.webp",
+    "bytes": 26052,
+    "sha256": "f174ebb766600f40cabfc688aea3bf0bba1e130a9191d697e2ee25b243cc43ae"
+  },
+  {
+    "path": "evidence/cargo-warehouse_finished-v42.webp",
+    "bytes": 16910,
+    "sha256": "1d3b6576bf979eef86b6a33643a836b7902d763936692a0dd084aafc5fdb79e9"
+  },
+  {
     "path": "evidence/darkbox-key-held-quick.webp",
     "bytes": 40792,
     "sha256": "81343872558443cdff71b71f754e31d06086200c4855de3753e893a5427bad40"
@@ -155,6 +175,16 @@
     "sha256": "ac4fab95458f58eb92c58a472dbb0377d603893728d24db0efcf3c15e02f2ae8"
   },
   {
+    "path": "evidence/dock-v42-quick-thumb.webp",
+    "bytes": 7278,
+    "sha256": "24f1b5f8784651a31a1d2203674291a11b62c9a9fb1f294c5ba96ccbcc7b3ed3"
+  },
+  {
+    "path": "evidence/dock-v42-quick.webp",
+    "bytes": 29366,
+    "sha256": "a36f29d570423bc178c20c79e4d5d8469092f38cb80add34767da21a9ca982e2"
+  },
+  {
     "path": "evidence/dock2-v40-quick.webp",
     "bytes": 21494,
     "sha256": "5978fed8612005353de60294e4533a8633ea1394ca4b91babe8909301dddbd04"
@@ -178,6 +208,26 @@
     "path": "evidence/optic-palm-v41-final.webp",
     "bytes": 9602,
     "sha256": "7bc45952c73a1adf7e3140ee341e5d6a602d4e25384f59c998e6e004f8bf283e"
+  },
+  {
+    "path": "evidence/palm-after-v42-preview.webp",
+    "bytes": 8896,
+    "sha256": "207683e78e158f859a3eb21646f838cde16c326a91c729853c3fffa4170741be"
+  },
+  {
+    "path": "evidence/palm-before-v42-preview.webp",
+    "bytes": 7294,
+    "sha256": "689857400ea2efc1182e89fc6b90c25a382b7e91e7da9060017cf0a6d3840e47"
+  },
+  {
+    "path": "evidence/palm-middle-v42-preview.webp",
+    "bytes": 8804,
+    "sha256": "e1112c30a1ba53db11670aed606327594a474a64de23bce45ed700f33fcbd1d0"
+  },
+  {
+    "path": "evidence/palm-rewind-v42-preview.webp",
+    "bytes": 7294,
+    "sha256": "689857400ea2efc1182e89fc6b90c25a382b7e91e7da9060017cf0a6d3840e47"
   },
   {
     "path": "evidence/rail-v40-teaching-quick.webp",
@@ -228,6 +278,11 @@
     "path": "evidence/s3-wash-v41.webp",
     "bytes": 56164,
     "sha256": "0490ada78313795dbe0222fe4b693456d98dde574b03c2246ea2ecf8ba4bcd45"
+  },
+  {
+    "path": "evidence/s4-work-v42.webp",
+    "bytes": 43134,
+    "sha256": "72d67a47ad50ab6a2fc69aa8695ba2153a6a1ccd80dc2168f3f89deb18f42216"
   },
   {
     "path": "evidence/s5-scan-entrance-v41.webp",
@@ -285,9 +340,69 @@
     "sha256": "a140d0e4902d73affc3561b94dd662b678576cb77905f555df516e478854772e"
   },
   {
+    "path": "evidence/voyage-46.5-v42.webp",
+    "bytes": 22218,
+    "sha256": "98d3132ed472b49ce2daf80786f018fe6e5992566cd522d764b580c9e065b887"
+  },
+  {
+    "path": "evidence/voyage-47.2-v42.webp",
+    "bytes": 31540,
+    "sha256": "f7f06ec069d909cc5dc799068534c577d9bddcfbb60e8a8e5e4c600314fa323c"
+  },
+  {
+    "path": "evidence/voyage-48.0-v42.webp",
+    "bytes": 31450,
+    "sha256": "308b1310e41d9f4010a861c5c049a3b821813223d66c83bbd2bd5dc3e9f22fc7"
+  },
+  {
+    "path": "evidence/voyage34-approach-v42.webp",
+    "bytes": 43716,
+    "sha256": "9b453f72e57831029cb17ef9db49dae7d48afe19f461ce3ff7b32b895a3d1ff2"
+  },
+  {
+    "path": "evidence/voyage34-water-v42.webp",
+    "bytes": 20934,
+    "sha256": "ac01242f78bb469db0b6006d21d135a2bbadb83f43818ff02b901c44c0294c3a"
+  },
+  {
     "path": "evidence/walk-final-v41-final.webp",
     "bytes": 45044,
     "sha256": "4f40f5171709c2a35313818d1094ed03bd3b1b8b8c9316abc3ae33c1494c146b"
+  },
+  {
+    "path": "evidence/walk-user-v42.webp",
+    "bytes": 40130,
+    "sha256": "a276ff3ceb08848e065d856d5434d04760840e5b1ba727fcf7cc560526bd0a7b"
+  },
+  {
+    "path": "evidence/white-aboard-live-v42.webp",
+    "bytes": 25744,
+    "sha256": "6c08547d6000859f70f32e2aae49912fc263b2f8309476a215e1de7fa11079fa"
+  },
+  {
+    "path": "evidence/white-aboard-material-v42.webp",
+    "bytes": 25572,
+    "sha256": "fb218610bc0015af87dbaaae9e9592deeb662e30ba24ee711b8298e21ac2adb3"
+  },
+  {
+    "path": "evidence/white-aboard-v42-preview.webp",
+    "bytes": 37842,
+    "sha256": "0d638a5d66351f16f17ce51e53dbc1508480678383347d888e2346de6f3b2818"
+  },
+  {
+    "path": "evidence/white-bridge-live-v42.webp",
+    "bytes": 33260,
+    "sha256": "77d0396d7ba5c938339e7c43eef6454b275d3515563b2c49447b8a2ade091edb"
+  },
+  {
+    "path": "evidence/white-bridge-material-v42.webp",
+    "bytes": 34846,
+    "sha256": "82beaab58cf20c23c57425a398f405e31b3c7e748ce458b0b06c97ba9b809773"
+  },
+  {
+    "path": "evidence/white-bridge-v42-preview.webp",
+    "bytes": 38880,
+    "sha256": "e46a84a8c195812b8123b8e63c31ae30910cddb55ce248f132065a333f58ebc4"
   },
   {
     "path": "first-stair-ik-check.cjs",
@@ -296,8 +411,8 @@
   },
   {
     "path": "formal-session.test.cjs",
-    "bytes": 19892,
-    "sha256": "76250581a192566329f4ea453139270871bcd9bc8f4d5c312901fff96941252f"
+    "bytes": 27594,
+    "sha256": "a80d2bafa8003bed867e58d7aea735338356e1ecbb3b7d0384b1fe56b4540d25"
   },
   {
     "path": "formal-walk-fail-closed-v41.test.cjs",
@@ -316,8 +431,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 27351,
-    "sha256": "ed1633e5958fb4d74749604f9c539dc4c008dacab3dacbb776a19fa51793f63d"
+    "bytes": 27497,
+    "sha256": "4f6a92bce9550c3ae103496812cfb67814c95562e2b1ae6ba4bc14db22ba450e"
   },
   {
     "path": "island-route-network-v41.cjs",
@@ -390,6 +505,11 @@
     "sha256": "41842b833f0739a860ca83f108fb9a203d3c5c79db11bd707a90ccd3c5051496"
   },
   {
+    "path": "native-key-ledger-v42-check.cjs",
+    "bytes": 9260,
+    "sha256": "f2a1ab53c2fd2f1c3e73871cbf5e5cdece2e3fe8ba2afaacacd4e564c9ac4f22"
+  },
+  {
     "path": "native-presentation-sweep-v41.cjs",
     "bytes": 4807,
     "sha256": "f00bd9f0cb2c6950edbcec6cc3ed37946e203755fd81a29c033d04813efa7061"
@@ -460,6 +580,11 @@
     "sha256": "65b3ae4b69533bf214c383bb5115d149540c2c2bf184474bfc779eff50e518e3"
   },
   {
+    "path": "optic-v42-palm-orientation-check.cjs",
+    "bytes": 3718,
+    "sha256": "c8f77a051e7a6e6a2786e854bae870faa906d892c60e0e436d5341c2a8d1eb5a"
+  },
+  {
     "path": "passenger-live-v41-check.cjs",
     "bytes": 5460,
     "sha256": "27979729ddbd7ffbe2a743ddaa4789d1e63111e29328b34bc9dc3d2c55867141"
@@ -468,6 +593,11 @@
     "path": "photo-queue-v41-check.cjs",
     "bytes": 3173,
     "sha256": "a31e7f9744664ab753bf834378c187f1ff7769dbb74515d04b1142d4f7e0e993"
+  },
+  {
+    "path": "physical-recorder-v42.test.cjs",
+    "bytes": 2559,
+    "sha256": "64d4385efbe82e16288d3f20493e1ef10d5fc499acada4c749c2f390df005f96"
   },
   {
     "path": "portal-track-transition.cjs",
@@ -561,8 +691,8 @@
   },
   {
     "path": "src/actual-rail-palm.js",
-    "bytes": 4194,
-    "sha256": "bbd19e9c5ce147baf03b8a12f3c112c587d46a9fb92a70235f7b0c27688f8816"
+    "bytes": 4652,
+    "sha256": "2f8067a8c0408cf0b53b2f26d0e3d248b306d5f0103a180a745b719d1fc71f45"
   },
   {
     "path": "src/actual-shuttle.js",
@@ -571,8 +701,8 @@
   },
   {
     "path": "src/cargo-demo.js",
-    "bytes": 26312,
-    "sha256": "794dc6e80681f067ca9c4ef1bfba4ad2171a3258e1f54d5aea00d856d4137739"
+    "bytes": 27962,
+    "sha256": "a3a047ff9d7677bbd539b988e9835e5c1031cebfc5ee9ef1a9de04982be57a81"
   },
   {
     "path": "src/central_transfer.js",
@@ -581,13 +711,13 @@
   },
   {
     "path": "src/characters.js",
-    "bytes": 112698,
-    "sha256": "fc43de96b7cfe74f1a6c59b1bbf3a5d031a9b8c361b8ff741a9e15a8db701782"
+    "bytes": 113315,
+    "sha256": "96e7ea24a9b08f13a5b69bfcbae757e86a6a32c8c1ef4595658cfc4011d0c8c8"
   },
   {
     "path": "src/coast-material-data.js",
-    "bytes": 543209,
-    "sha256": "61daaf0c24ef29c02916736d86191275afe71498fbfebb1e7c6fd809a6c7476a"
+    "bytes": 631219,
+    "sha256": "4e72d081d7b38391cc1d4d3a074a3338dc97af1928f32fa67ad0fa3053f78488"
   },
   {
     "path": "src/connected_spawn12.js",
@@ -650,19 +780,24 @@
     "sha256": "8c15956f97ef9851153ad506daf04b5aa4132b7f378f411e2bc6e3c03968d28b"
   },
   {
+    "path": "src/fast-detail-v42.js",
+    "bytes": 4785,
+    "sha256": "77d577f00a874da0d8257d070b66ffb84ef54a36c742a4c79059dfb9df8fc3ca"
+  },
+  {
     "path": "src/five-person-deadline.cjs",
     "bytes": 5494,
     "sha256": "99be73eee984a5fec8ecaf825e85b3ff9273409a15f06e67df7d17ab47f5e9de"
   },
   {
     "path": "src/formal-physical-witness-v41.js",
-    "bytes": 9026,
-    "sha256": "14fe66b9df0f2cad1eb7fdfac3b3121fc3583a5b57cc878e70b8ba7a3210a829"
+    "bytes": 9385,
+    "sha256": "85a30b4fbe47aaac909094d59635dbe9fb16bf5689586306771d8e52b70b604b"
   },
   {
     "path": "src/formal-session-v39.js",
-    "bytes": 25259,
-    "sha256": "013c0e6856d745b8f60a499147331828d83302d299504b44ea0f9869b26890b9"
+    "bytes": 31622,
+    "sha256": "40e5c1ca1193e0f7641fa4d52312a702e8a2e087481d5813f2c987857d259101"
   },
   {
     "path": "src/free_ship_nav.js",
@@ -706,8 +841,8 @@
   },
   {
     "path": "src/islands.js",
-    "bytes": 478227,
-    "sha256": "c5ef417d8ae1dea9d982ce0394d4bc062dac71e995c5aa6af274910d64e9ec80"
+    "bytes": 482460,
+    "sha256": "e0daef93ba634f87fa17dd003627d603b60b6b320f046f946de781bb614143cb"
   },
   {
     "path": "src/k5-memory-source.js",
@@ -746,13 +881,13 @@
   },
   {
     "path": "src/local-director.js",
-    "bytes": 2603,
-    "sha256": "6f201064d01cd7b42242a3e7fd4d683bbdf12c65d77783f4138c2cb55ef6304f"
+    "bytes": 2632,
+    "sha256": "49b624a8a48c6ec046be18eaedcfc40dac0dabe7b8239c7dc3a4bf4da9d0a0bf"
   },
   {
     "path": "src/main.js",
-    "bytes": 244509,
-    "sha256": "14dbdc0a5f8d7122d97553967e16a7b23b48bf4119f53cbe02bc3990bc815db4"
+    "bytes": 252900,
+    "sha256": "8feef291f9e3bd09e2f8874dac820622b9adb1342e68f18c9076c90ce2e06820"
   },
   {
     "path": "src/materials.js",
@@ -780,6 +915,11 @@
     "sha256": "613b4b148cb807a3e2a3a345ed20f3de5048c9b845e3577d3b2996c50f55a701"
   },
   {
+    "path": "src/native-key-ledger-v42.js",
+    "bytes": 5380,
+    "sha256": "d187fe31b86e0e8916d1c1d60039ea25d739a0d8eca6a61a5a3bd8d04c968970"
+  },
+  {
     "path": "src/opening-route-data.js",
     "bytes": 220766,
     "sha256": "50825988dfd815ce9b277979e9fe11ac3eca38335323cae7f932af62a81612e2"
@@ -796,8 +936,8 @@
   },
   {
     "path": "src/optical-lens-relay-v41.js",
-    "bytes": 21091,
-    "sha256": "19840eefa3539cd1270eaa9570fbe136ccf00276d0a1bf6d84cd21836bc14364"
+    "bytes": 21134,
+    "sha256": "a7a0fd14190ba5722245315617929411180e5dbce603266b7c3dd26fc88b1ca9"
   },
   {
     "path": "src/optical-ports-v40.js",
@@ -841,8 +981,8 @@
   },
   {
     "path": "src/physical-recorder-v41.js",
-    "bytes": 4301,
-    "sha256": "084058d4cca1e3077e894438873640a5322767d2456cb14d6f92486f8bd4eca1"
+    "bytes": 4619,
+    "sha256": "3125312f3163513085e880b784ecaef197f13a92653cece19c4fe4e138439395"
   },
   {
     "path": "src/preflight-sample-v40.js",
@@ -901,8 +1041,8 @@
   },
   {
     "path": "src/return-ship-v61.js",
-    "bytes": 18644,
-    "sha256": "ae587039b162c7c11596db30a92548fc3f38f3346780554950f831cc7c4af79f"
+    "bytes": 24874,
+    "sha256": "72e2a3a0993ed8129fbf8c787e9a568c32b3ab20449a773f90b970e2db4c9728"
   },
   {
     "path": "src/return.js",
@@ -926,8 +1066,8 @@
   },
   {
     "path": "src/ship-water-swap.js",
-    "bytes": 16266,
-    "sha256": "fb64ee1db47a7fc14843998a70be5bdc093469e97ab852444c7ed1cb822e560a"
+    "bytes": 18350,
+    "sha256": "f3b7afacf165877853b4d609c3e0a4301d648d4eb4303f7959e7410d5be7f0d7"
   },
   {
     "path": "src/ship.js",
@@ -946,8 +1086,8 @@
   },
   {
     "path": "src/state.js",
-    "bytes": 40274,
-    "sha256": "59740c257acb890af474d23a8e61c54d6db5b976fbdc5f08aeaca29217253ac1"
+    "bytes": 40459,
+    "sha256": "134fd77b72406b406dd12893fa7e79cf3bc5dfbfca6bf5cef1337b6a90731625"
   },
   {
     "path": "src/terrain_clip.js",
@@ -965,6 +1105,31 @@
     "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   },
   {
+    "path": "src/voyage-dock-route-data-v42.js",
+    "bytes": 237291,
+    "sha256": "26225672c9cd0129a25bd24ae70846dbd6c93f7fb7806cf6233a3032ace67a71"
+  },
+  {
+    "path": "src/voyage-interval-v42.js",
+    "bytes": 10191,
+    "sha256": "9c44eb7c92fcc4786b1dd0ddb8299a374822afe26ccecc4b104355920ffa03cc"
+  },
+  {
+    "path": "src/voyage-series-v42.js",
+    "bytes": 9035,
+    "sha256": "1d4f9fc3bb489c43f6a018c9473a0bac85ad962af811826dc36d28f4e0e28a23"
+  },
+  {
+    "path": "src/voyage-white-route-data-v42.js",
+    "bytes": 174273,
+    "sha256": "9076453564b1a0621a14a1de967a346f0ae30f96d24b8743c770676f9873b38a"
+  },
+  {
+    "path": "src/voyage-white-v42.js",
+    "bytes": 9140,
+    "sha256": "057c18024eaf31b4cc0550b07a07b8bec20e8d83795dc8e011db3541f39419be"
+  },
+  {
     "path": "src/walk-spawns.js",
     "bytes": 9811,
     "sha256": "55a77eb96cdffae8a0edba7569ce3c263769facc4189dea2ac3ce3c1b032256c"
@@ -973,6 +1138,11 @@
     "path": "src/walk.js",
     "bytes": 42014,
     "sha256": "ab1052cd92a24581cb9356a994b8c19f869669a1148157d07e4b0593f8a9dea9"
+  },
+  {
+    "path": "src/warehouse-operation-v42.js",
+    "bytes": 12651,
+    "sha256": "909d42be67389fb4f0c84a85f8ffaf0df701e638338218d4342e8428b6afe7da"
   },
   {
     "path": "src/water-gate.js",
@@ -986,13 +1156,13 @@
   },
   {
     "path": "src/white-boarding.js",
-    "bytes": 15621,
-    "sha256": "27174725b4b214befb876ee286c0dfd6f3d0a80ed94edff9aeb129abbcbd53b9"
+    "bytes": 20859,
+    "sha256": "b6bb50239565da2c557cee6397c9d413b5ebe0d234a76fc9c0fddcb5310eb7c9"
   },
   {
     "path": "tracks.cjs",
-    "bytes": 4595,
-    "sha256": "4bad307a717c4c39431a988b0b356a840bfb0904d0caf1640ad830839d31af3b"
+    "bytes": 4702,
+    "sha256": "a9763feefb8cc8e4af40e31a188867da46de5e4729db96eb6bbfd51bcb0a9ddb"
   },
   {
     "path": "v40-coast-ray.cjs",
@@ -1003,6 +1173,46 @@
     "path": "verify.cjs",
     "bytes": 6076,
     "sha256": "f691f9e24f4b2745b1dd7c66dc572c35521d2af84a2b8384b269e0a52371a8c4"
+  },
+  {
+    "path": "voyage-dock-route-v42-check.cjs",
+    "bytes": 4486,
+    "sha256": "27c09520c40d26eab8e86d2ae2ccc694c848e33370599ac4bb9c1cbbbf44bcd1"
+  },
+  {
+    "path": "voyage-revisit-evidence-v42.cjs",
+    "bytes": 6245,
+    "sha256": "ac107ce37e7eff102ea928e1807e7e2db7ffaeec266ef5c8fe17d7eb2a2af322"
+  },
+  {
+    "path": "voyage-series-v42-check.cjs",
+    "bytes": 7675,
+    "sha256": "f02e1d4daf8cee6d9c618abbadc66da9c1e24f4736caff282676092ce0d03cd7"
+  },
+  {
+    "path": "voyage-track-ui-v42.cjs",
+    "bytes": 3871,
+    "sha256": "7484ceb2e3a9dd595ff72fa0af3936595e1362cd81e3398a376ac0299223c603"
+  },
+  {
+    "path": "voyage-white-route-v42-check.cjs",
+    "bytes": 5078,
+    "sha256": "8b80c85cb04c685ba448d7aecbc4bb1b8c9645cb25383c86332190a1862a0765"
+  },
+  {
+    "path": "voyage-white-v42-check.cjs",
+    "bytes": 6043,
+    "sha256": "ce37b1e2c410d14d09f3c74c9097a6fac02281300fd1700f318d14de8ba6dcf3"
+  },
+  {
+    "path": "warehouse-operation-v42-QA.md",
+    "bytes": 2772,
+    "sha256": "0bcd290ee88993b6870727a523892759d982262ef5703f7934c3874e06535ea7"
+  },
+  {
+    "path": "warehouse-operation-v42-qa.cjs",
+    "bytes": 9712,
+    "sha256": "1371c9117690e4a036d5534ab13a53ac50b2d9d70c219671b4327a41f49a465b"
   },
   {
     "path": "water-appearance-check.cjs",
@@ -1028,6 +1238,16 @@
     "path": "water-ship-check.cjs",
     "bytes": 7189,
     "sha256": "39b26341c5b8721fba1d785aba4a89b3a6918790647d33ae99a36558492125b9"
+  },
+  {
+    "path": "white-boarding-continuity-v42.cjs",
+    "bytes": 6512,
+    "sha256": "a29775131e8a8f3d319904d21e85374a970f33e41d499665dd2b45aae7d8944f"
+  },
+  {
+    "path": "white-boarding-sweep-v42.cjs",
+    "bytes": 6640,
+    "sha256": "0e99421608241a15a8fdb53c26139e781ab2f3147e37690ae507f3de2543510c"
   },
   {
     "path": "wood-seam-v41-check.cjs",

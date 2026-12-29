@@ -3,11 +3,11 @@
  * to assign an actor to a face. Missing evidence stays false.
  * This module is deliberately incapable of opening the formal gate.
  */
-(function(G){'use strict';function create(T,{ship,rooms,transfer,cast,recipientGrips,nav,rigFor,readClock,bodyCertificate,observation,acoustics,keyCustody}={}){
+(function(G){'use strict';function create(T,{ship,rooms,transfer,cast,recipientGrips,nav,rigFor,readClock,bodyCertificate,observation,acoustics,keyCustody,nativeKeyLedger,keys}={}){
  const root=ship?.group||ship,V=(...a)=>new T.Vector3(...a),W=o=>o?.isObject3D?o.getWorldPosition(V()):null,arr=p=>p?.toArray()||null;
  const room=face=>rooms?.[face==='lower'?1:0],valid=o=>!!o?.isObject3D;
  const byName=id=>typeof rigFor==='function'?rigFor(id):null;
- const knownKeys=new Map();root?.traverse(o=>{if(/^ship\.key_[1-6]$/.test(o.name))knownKeys.set(o.userData.keyIndex,o);});
+ const knownKeys=new Map();if(Array.isArray(keys)){for(const o of keys)if(/^ship\.key_[1-6]$/.test(o.name)&&!knownKeys.has(o.userData.keyIndex))knownKeys.set(o.userData.keyIndex,o);}else root?.traverse(o=>{if(/^ship\.key_[1-6]$/.test(o.name))knownKeys.set(o.userData.keyIndex,o);});
  const objectIds=new WeakMap();let seq=0,frame=-1,last=null;
  const uid=o=>{if(!objectIds.has(o))objectIds.set(o,'native-nav-object-'+(++seq));return objectIds.get(o);};
  const below=(o,parent)=>{if(!o||!parent)return false;for(let q=o;q;q=q.parent)if(q===parent)return true;return false;};
@@ -50,21 +50,21 @@
    const senderId=(side==='original'?'orig:':'mirror:')+pair[0],src=m.find(a=>a.id===senderId),rig=byName(senderId),face=src?.face,circuit=face==='lower'?'mirror':face==='upper'?'original':null;
    // Route derives from physical lever detent. Actual partner on selected
    // layer, never Game.correctRoute/privateAssignment used to pick identity.
-   const selector=face?actualSelector(face,rig,'R'):{route:null,contact:false,atDetent:false};
+   const sourceGripHand=face==='lower'?'R':'L',sourceKeyHand=face==='lower'?'L':'R',selector=face?actualSelector(face,rig,sourceKeyHand):{route:null,contact:false,atDetent:false};
    const dest=selector.route==='up'?'upper':selector.route==='down'?'lower':null;
    const matches=m.filter(a=>(a.id==='orig:'+pair[1]||a.id==='mirror:'+pair[1])&&a.face===dest&&a.active);
    const rx=matches.length===1?matches[0]:null,receiver=rx?byName(rx.id):null,hardware=dest&&circuit?recipientGrips?.get(dest,circuit):null;
-   const sg=face?meshGrip(rig,'L',senderHandle(face)):{contact:false},rg=meshGrip(receiver,'L',hardware);
-   const k=knownKeys.get(st.station),kh=side==='original'?actualKeyHand(rig,k,'R'):{actualHandContact:false,keyUUID:null},sp=face&&side==='original'?slotProof(face,k):{pushedFully:false};
+   const sg=face?meshGrip(rig,sourceGripHand,senderHandle(face)):{contact:false},rg=meshGrip(receiver,'L',hardware);
+   const k=knownKeys.get(st.station),kh=side==='original'?actualKeyHand(rig,k,sourceKeyHand):{actualHandContact:false,keyUUID:null},sp=face&&side==='original'?slotProof(face,k):{pushedFully:false};
    const view=observation?.measure?.({actor:rig,physicalFace:face,station:st.station,visit:st.visit})||{atEyepoint:false,aperture:false,physicalPath:false,relay:false,visible:[]};
    const audio=acoustics?.measure?.({actor:rig,physicalFace:face,station:st.station,visit:st.visit,receiver})||{privateConnected:false,atMic:false,voiceAllowed:false,receivers:{}};
    const recording=face?actualRecorder(face,rig):{atControls:false,contact:false,sample:null};
-   rows[side]={station:st.station,visit:st.visit,physicalFace:face||null,sourceCircuit:circuit,bridgeSupported:false,selector,view,audio,recording,handoff:{keyId:kh.keyId,keyUUID:kh.keyUUID,cradleUUID:null,senderId,receiverId:rx?.id||null,route:selector.route,senderPosition:src?.position||null,receiverPosition:rx?.position||null,senderGrip:sg.marker||null,receiverGrip:rg.marker||null,senderAnchor:sg.anchor||null,receiverAnchor:rg.anchor||null,senderHeld:sg.contact===true,receiverHeld:rg.contact===true,pushedFully:sp.pushedFully===true,physicallyCertified:false,phase:'sender',progress:0,holderId:kh.parentedToActualHand?senderId:null,sourceReleased:false,sourceKeyContact:kh,sourceGripWitness:sg,receiverGripWitness:rg,slotWitness:sp,blocking:'full continuous physical custody/bridge/observation/audio unproven'}};
+   rows[side]={station:st.station,visit:st.visit,physicalFace:face||null,sourceCircuit:circuit,bridgeSupported:false,selector,view,audio,recording,handoff:{keyId:kh.keyId,keyUUID:kh.keyUUID,cradleUUID:null,senderId,receiverId:rx?.id||null,route:selector.route,senderPosition:src?.position||null,receiverPosition:rx?.position||null,senderGrip:sg.marker||null,receiverGrip:rg.marker||null,senderAnchor:sg.anchor||null,receiverAnchor:rg.anchor||null,senderHeld:sg.contact===true,receiverHeld:rg.contact===true,pushedFully:sp.pushedFully===true,physicallyCertified:false,phase:'sender',progress:0,holderId:kh.parentedToActualHand&&kh.actualHandContact?senderId:null,sourceReleased:false,sourceKeyContact:kh,sourceGripWitness:sg,receiverGripWitness:rg,slotWitness:sp,blocking:'full continuous physical custody/bridge/observation/audio unproven'}};
   }
   if(rows.original?.physicalFace===rows.mirror?.physicalFace){for(const w of Object.values(rows))w.handoff.blocking='two source identities incorrectly occupy same physical booth';}
   return rows;
  }
- function commitNativeFrame(){let s=readClock?.(),a=actorRows();if(!s||!Number.isFinite(s.elapsed)||!Number.isInteger(s.station)||s.station<1||s.station>6)return false;last={frame:++frame,actors:a,windows:resolveWindows(s,a),keys:[],gate:null,blueBoarding:null,sample:null,voiceActive:null,longCue:false,boarding:{},returns:{}};return true;}
+ function commitNativeFrame(){let s=readClock?.(),a=actorRows();if(!s||!Number.isFinite(s.elapsed)||!Number.isInteger(s.station)||s.station<1||s.station>6)return false;last={frame:++frame,actors:a,windows:resolveWindows(s,a),keys:nativeKeyLedger?.rows?.().filter(k=>k.ok===true)||[],gate:null,blueBoarding:null,sample:null,voiceActive:null,longCue:false,boarding:{},returns:{}};return true;}
  return{commitNativeFrame,read:()=>last,beginTransfer:()=>false,requestReturn:()=>false,measureGrip:meshGrip,actualKeyHand,slotProof,actualRecorder,actualSelector,actorRows,physicallyCertified:false};
 }
 G.EP07FormalPhysicalWitnessV41={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07FormalPhysicalWitnessV41})(typeof window!=='undefined'?window:globalThis);

@@ -19,8 +19,10 @@ function portFinish(kind,hex,name=''){
  const metal=['head','cast'].includes(kind),isWarehouse=kind==='warehouse',isSlab=kind==='slab'||isWarehouse,isStone=kind==='masonry'||kind==='footing'||kind==='saltBlock',isConcrete=isSlab||isStone||kind==='joint',isCoat=kind==='coat'||kind==='wall';
  const mat=new T.MeshStandardMaterial({name:name||'EP07.V11 port '+kind,color:hex,roughness:isConcrete?.82:kind==='head'?.34:isCoat?.64:.78,metalness:metal?.70:isCoat?.035:.015});
  mat.userData={ep07PBR:'portWeatherFinish',ep07Texture:'portWeatherFinish',physicalTile:true,portFinishKind:kind};
+ if(s===4&&kind==='slab')window.EP07FastDetailV42?.register(mat,'s4Slab',{mask:portMaskUniform});
  mat.onBeforeCompile=sh=>{
   sh.uniforms.epPFMask=portMaskUniform;
+  const v42Aggregate=s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?.map(T);if(v42Aggregate)sh.uniforms.v42Aggregate={value:v42Aggregate};
   sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
    varying vec3 vPFL;varying vec3 vPFN;varying vec3 vPFPiece;varying vec3 vPFScale;varying float vPFInst;`)
    .replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -32,6 +34,7 @@ function portFinish(kind,hex,name=''){
    vPFL=pfP.xyz;vPFN=normalize(pfN);vPFPiece=position;`);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
    varying vec3 vPFL;varying vec3 vPFN;varying vec3 vPFPiece;varying vec3 vPFScale;varying float vPFInst;uniform sampler2D epPFMask;
+   ${s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?'uniform sampler2D v42Aggregate;':''}
    float pfHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
    float pfNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pfHash(i),pfHash(i+vec2(1.,0.)),f.x),mix(pfHash(i+vec2(0.,1.)),pfHash(i+vec2(1.,1.)),f.x),f.y);}
   `);
@@ -80,6 +83,18 @@ function portFinish(kind,hex,name=''){
      pfb*=mix(vec3(1.),vec3(1.055,1.015,.94),(1.-pfWet)*.65);
      `:''}
      pfb=mix(pfb,vec3(.28,.29,.255),min(.43,pfSalt*.55));pfb=mix(pfb,vec3(.105,.063,.039),pfOx*.52);
+     ${s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?`
+       // Captured rock aggregate, subordinate to the actual port wet/oxide mask.
+       vec4 pf42Rock=texture2D(v42Aggregate,pfUV*2.3+vec2(.23,.63));
+       float pf42L=dot(pf42Rock.rgb,vec3(.2126,.7152,.0722));
+       float pf42Grain=clamp(.63+.53*pow(max(.015,pf42L)/.085,.70),.55,1.55);
+       float pf42Patch=smoothstep(.24,.78,pfBroad),pf42Dry=1.-pfWet;
+       vec3 pf42C=mix(vec3(.245,.27,.27),vec3(.34,.30,.23),pf42Patch*.55);
+       pf42C*=pf42Grain*(.67+.33*pf42Dry);
+       pfb=mix(pfb,pf42C,.40+.23*pfMesoVis);
+       pfHeight+=.008*(pf42L-.10)*pfMesoVis;
+       pfR=mix(pfR,clamp(.69+.26*pf42Rock.a-.25*pfWet,.46,.96),.40);
+     `:''}
      diffuseColor.rgb=pfb;
      `}
    `:`
@@ -154,10 +169,10 @@ function portFinish(kind,hex,name=''){
      vec3 pfGrad=sign(pfDet)*(dFdx(pfHeight)*pfA+dFdy(pfHeight)*pfB);
      normal=normalize(max(abs(pfDet),.000001)*normal-pfGrad);`);
  };
- mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind+(s===6&&isSlab?'_S6RealCivilV17':''));
+ mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind+(s===6&&isSlab?'_S6RealCivilV17':s===4&&isSlab&&window.EP07V41CoastalMaterial?'_S4CaptureV42':''));
  portFinishes.set(key,mat);return mat;
 }
-function portPaving(){return portFinish('slab',s===6?0x82837a:0x7c7e78,'EP07 V11 wet worn working concrete');}
+function portPaving(){return portFinish('slab',s===6?0x82837a:s===4?0x94928b:0x7c7e78,'EP07 V11 wet worn working concrete');}
 function portMasonry(){return portFinish('masonry',0x65736d,'EP07 V11 marine masonry and slab edge');}
 function finishPortMask(){
  if(!portFinishes.size)return;
@@ -4181,15 +4196,18 @@ else if(s===4){
    const X=53,Z=68,r=2.4,base=.25;
    // Painted welded receiver: the visible coating is dielectric. Wear
    // follows the actual cylindrical panel seams, base, and gravity runoff.
-   const coat=M('S4 receiver marine neutral utility coat',0x87958b,null,.57,.025);
+   const coat=M('S4 receiver marine neutral utility coat',0x9ca99e,null,.62,.025);
    const weld=M('S4 receiver painted weld steel',0x596b69,null,.59,.10);
    const flange=M('S4 receiver flange steel',0x657476,null,.43,.52);
    const concreteTank=portFinish('footing',0x858882,'S4 receiver concrete support');
    coat.userData={...coat.userData,ep07PBR:'receiverCoatingV17',physicalTile:true};
+   if(window.EP07FastDetailV42){coat.userData.ep07FastMarineMetal='counter';EP07FastDetailV42.register(coat,'receiverPaint');}
    coat.onBeforeCompile=sh=>{
+    const capture=window.EP07V41CoastalMaterial?.metalMap(T);if(capture)sh.uniforms.v42TankPaint={value:capture};
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n varying vec3 vTankPos;').replace('#include <begin_vertex>','#include <begin_vertex>\n vTankPos=position;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 vTankPos;
+      ${window.EP07V41CoastalMaterial?.metalMap?'uniform sampler2D v42TankPaint;':''}
       float tkHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
       float tkNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
         float x0=mix(tkHash(i),tkHash(i+vec3(1.,0.,0.)),f.x),x1=mix(tkHash(i+vec3(0.,1.,0.)),tkHash(i+vec3(1.,1.,0.)),f.x);
@@ -4207,43 +4225,65 @@ else if(s===4){
       float tkSeam=min(min(abs(tkY-1.4),abs(tkY-2.63)),abs(tkY-3.87));
       float tkWeld=1.-smoothstep(.018,.095,tkSeam);
       float tkRun=max(max(step(tkY,1.4)*exp(-max(0.,1.4-tkY)*3.1),step(tkY,2.63)*exp(-max(0.,2.63-tkY)*3.1)),step(tkY,3.87)*exp(-max(0.,3.87-tkY)*3.1));
-      float tkRust=tkRun*smoothstep(.67,.93,tkLong)*tkMid;
-      float tkWear=smoothstep(.80,.96,tkPeel)*(tkBase*.20+tkWeld*.25)*tkMid;
+      float tkRust=tkRun*smoothstep(.47,.82,tkLong)*(.72+.28*tkMid);
+      float tkWear=smoothstep(.58,.84,tkPeel)*(tkBase*.52+tkWeld*.38)*tkMid;
       // The elevated tank paint is dry faded sage, while the base and
       // runoff areas remain salt-dark; keep seams subtle, not a black cage.
       float tkSun=smoothstep(.45,3.9,tkY)*(1.-.45*tkLong);
-      vec3 tkCol=diffuseColor.rgb*(.91+.13*(tkPat-.5)+.15*(tkLong-.5)-.24*tkBase+.075*(tkGrain-.5)+.11*tkSun);
-      tkCol=mix(tkCol,vec3(.15,.095,.062),min(.24,tkRust*.30));
-      tkCol=mix(tkCol,vec3(.21,.23,.22),min(.14,tkWear));
+      float tkSheet= tkY<1.4?.94:tkY<2.63?1.07:tkY<3.87?.98:1.10;
+      vec3 tkCol=diffuseColor.rgb*tkSheet*(.90+.39*(tkPat-.5)+.32*(tkLong-.5)-.42*tkBase+.13*(tkGrain-.5)+.14*tkSun);
+      tkCol=mix(tkCol,vec3(.18,.095,.059),min(.39,tkRust*.73));
+      tkCol=mix(tkCol,vec3(.21,.23,.22),min(.30,tkWear*.85));
+      float salt=(1.-smoothstep(.64,1.30,tkY))*smoothstep(.38,.72,tkPat)*(.55+.45*tkLong);
+      tkCol=mix(tkCol,vec3(.38,.39,.34),salt*.35);
+      ${window.EP07V41CoastalMaterial?.metalMap?`
+      // Actual industrial painted plate at the source's 2.5m scale, around
+      // exact tiled circumference. Preserve physical utility coating hue.
+      vec2 tk42UV=vec2((atan(vTankPos.z,vTankPos.x)/6.2831853+.5)*6.,tkY/2.5);
+      vec4 tk42Photo=texture2D(v42TankPaint,tk42UV);
+      float tk42L=dot(tk42Photo.rgb,vec3(.2126,.7152,.0722));
+      float tk42Scale=clamp(pow(max(.008,tk42L)/.072,.68),.40,1.66);
+      tkCol*=mix(1.,tk42Scale,.79);
+      `:''}
       diffuseColor.rgb=tkCol;
       float tkHeight=.00042*(tkGrain-.5)+.00081*(tkPeel-.5)-.0009*tkWear;
+      ${window.EP07V41CoastalMaterial?.metalMap?'tkHeight+=.011*(tk42L-.072)*tkMid;':''}
       `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-      roughnessFactor=clamp(.55+.15*(tkPat-.5)+.14*tkRust+.08*tkBase-.19*tkWear,.37,.79);`)
+      roughnessFactor=clamp(.57+.27*(tkPat-.5)+.20*tkRust+.20*tkBase-.28*tkWear,.32,.91);
+      ${window.EP07V41CoastalMaterial?.metalMap?'roughnessFactor=mix(roughnessFactor,clamp(.27+.55*tk42Photo.a+.17*tkBase,.32,.94),.57);':''}`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
       metalnessFactor=mix(.025,.62,tkWear);`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       vec3 tkV=-vViewPosition,tkA=cross(dFdy(tkV),normal),tkB=cross(normal,dFdx(tkV));
       float tkD=dot(dFdx(tkV),tkA);
       normal=normalize(max(abs(tkD),1.e-8)*normal-sign(tkD)*(dFdx(tkHeight)*tkA+dFdy(tkHeight)*tkB));`);
-   };coat.customProgramCacheKey=()=> 'receiverV17-cylinder-paint';
+   };coat.customProgramCacheKey=()=> 'receiverV42r2-smooth-captured-paint';
    const group=new T.Group();group.name='factory.cooling_return_receiver_B';group.position.set(X,0,Z);g.add(group);
    function actual(geo,mat,name,pos,axis=null){const o=new T.Mesh(geo,mat);o.name=name;o.position.set(...pos);if(axis)o.quaternion.copy(axis);o.castShadow=true;o.receiveShadow=true;group.add(o);return o;}
-   function ring(rad,height,Y,mat,name){return actual(new T.CylinderGeometry(rad,rad,height,64,1,false),mat,name,[0,Y,0]);}
+   function ring(rad,height,Y,mat,name){return actual(new T.CylinderGeometry(rad,rad,height,96,1,false),mat,name,[0,Y,0]);}
    // Cylindrical foundation meets ground below the old foot plane; the full
    // closed steel shell sits on a continuous annular support, not four pegs.
    ring(2.39,.34,.13,concreteTank,'receiver full concrete foundation');
    ring(2.37,.105,.3525,flange,'receiver base annular weld');
-   let prof=[[0,.30],[2.28,.30],[2.37,.34],[r,.42],[r,4.75],[2.39,4.86],[2.33,4.94],[2.10,5.04],[1.63,5.20],[.64,5.31],[.34,5.34],[0,5.34]].map(([a,b])=>new T.Vector2(a,b));
-   actual(new T.LatheGeometry(prof,64),coat,'receiver rounded welded steel shell',[0,0,0]);
+   // Monotone C1 head curve through original measured dome coordinates.
+   // Same physical 4.80m diameter, base, ports, height and clearance.
+   const cap=[[0,5.34],[.34,5.34],[.64,5.31],[1.63,5.20],[2.10,5.04],[2.33,4.94],[2.39,4.86],[r,4.75]],slope=cap.slice(1).map((v,i)=>(v[1]-cap[i][1])/(v[0]-cap[i][0])),tangent=cap.map((v,i)=>i===0?0:i===cap.length-1?slope.at(-1):(slope[i-1]*slope[i]<=0?0:2/(1/slope[i-1]+1/slope[i])));
+   function headAt(x){let i=0;while(i<cap.length-2&&x>cap[i+1][0])i++;const [a,ya]=cap[i],[b,yb]=cap[i+1],h=b-a,t=cl((x-a)/h,0,1),q=t*t,t3=q*t;return (2*t3-3*q+1)*ya+(t3-2*q+t)*h*tangent[i]+(-2*t3+3*q)*yb+(t3-q)*h*tangent[i+1];}
+   const prof=[[0,.30],[2.28,.30],[2.37,.34],[r,.42],[r,4.75]].map(([a,b])=>new T.Vector2(a,b));
+   for(let i=cap.length-2;i>=0;i--){const lo=cap[i][0],hi=cap[i+1][0],N=Math.max(4,Math.ceil((hi-lo)/.045));for(let j=1;j<=N;j++){let rad=mix(hi,lo,j/N);prof.push(new T.Vector2(rad,headAt(rad)));}}
+   actual(new T.LatheGeometry(prof,96),coat,'receiver rounded welded steel shell',[0,0,0]);
    // Low relief welds use the same curved axis, not a square metal cage.
-   for(let yy of [1.40,2.63,3.87]){let o=actual(new T.TorusGeometry(r+.003,.022,6,64),weld,'receiver circumferential weld',[0,yy,0]);o.rotation.x=Math.PI/2;}
+   for(let yy of [1.40,2.63,3.87]){let o=actual(new T.TorusGeometry(r+.003,.022,8,96),weld,'receiver circumferential weld',[0,yy,0]);o.rotation.x=Math.PI/2;}
    // Existing return line ends at y=5.34 and overlaps this actual inlet.
    ring(.31,.09,5.295,flange,'receiver connected top inlet flange');
    ring(.37,.045,5.355,weld,'receiver connected top inlet gasket');
    // Closed inspection manway and atmospheric vent (no climb/entry claim).
-   actual(new T.CylinderGeometry(.36,.36,.08,40),flange,'receiver closed inspection hatch',[.93,5.235,.14]);
+   const hx=.93,hz=.14,hy=headAt(Math.hypot(hx,hz));
+   actual(new T.CylinderGeometry(.255,.255,.15,64),weld,'receiver welded inspection neck',[hx,hy-.025,hz]);
+   actual(new T.CylinderGeometry(.36,.36,.08,64),flange,'receiver closed inspection hatch',[hx,hy+.08,hz]);
    actual(new T.CylinderGeometry(.10,.10,.38,24),weld,'receiver atmospheric vent neck',[-.90,5.36,0]);
    actual(new T.CylinderGeometry(.16,.16,.055,24),flange,'receiver vent rain cap',[-.90,5.58,0]);
+   for(let a of [0,Math.PI*2/3,Math.PI*4/3])actual(new T.CylinderGeometry(.017,.017,.021,8),weld,'receiver vent rain-cap retaining stud',[-.90+.083*Math.cos(a),5.551,.083*Math.sin(a)]);
    // Maintenance drain projects only to z70.76; rear route z~73 remains clear.
    const axis=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(0,0,1));
    actual(new T.CylinderGeometry(.14,.14,.52,32),flange,'receiver drain nozzle',[0,.69,2.48],axis);
@@ -4261,7 +4301,7 @@ else if(s===4){
    // in the air or adding any new process equipment. Pipe remains sealed.
    for(let i=0;i<8;i++){let a=i*Math.PI/4;
     actual(new T.CylinderGeometry(.020,.020,.032,6),weld,'receiver inlet flange fastener',[.275*Math.cos(a),5.385,.275*Math.sin(a)]);
-    actual(new T.CylinderGeometry(.019,.019,.028,6),weld,'receiver hatch flange fastener',[.93+.29*Math.cos(a),5.277,.14+.29*Math.sin(a)]);
+    actual(new T.CylinderGeometry(.019,.019,.028,6),weld,'receiver hatch flange fastener',[hx+.29*Math.cos(a),hy+.126,hz+.29*Math.sin(a)]);
    }
    for(let i=0;i<6;i++){let a=i*Math.PI/3;
     actual(new T.CylinderGeometry(.018,.018,.026,6),weld,'receiver drain flange fastener',[.166*Math.cos(a),.69+.166*Math.sin(a),2.778],axis);
@@ -5540,7 +5580,7 @@ else if(s===6){
  beam([tx0-.065,topY+.085,tz0],[tx0+.14,topY+.126,tz0],.021,head,.028);
  beam([tx0+.105,topY+.119,tz0],[tx0+.21,topY+.140,tz0],.036,handle,.046);
  // Open crimping plier jaws, articulated pin and two worn handles.
- const px=wx+.04,pz=wz+.06,py=topY+.022;
+ const px=wx+.04,pz=wz+.29,py=topY+.022;
  for(let side of [-1,1]){
   beam([px-.09,py,pz+side*.026],[px,py,pz+side*.012],.014,head,.028);
   pipe([px,py,pz+side*.012],[px+.15,py,pz+side*.071],.011,head);
@@ -5942,5 +5982,15 @@ if(s===1){
  anchors.v40UplandHeather={clusters,blades,minZ:82,maxZ:112,walkRoutesUnmodified:true};
 }
 for(const b of batches.values()){let im=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);im.name='Island '+s+f+' V2 static '+b.mat.uuid.slice(0,8);for(let i=0;i<b.matrices.length;i++){im.setMatrixAt(i,b.matrices[i]);if(b.colors[i])im.setColorAt(i,b.colors[i]);}im.instanceMatrix.needsUpdate=true;im.castShadow=b.mat.name!=='V6 cargo hall translucent clerestory';im.receiveShadow=true;im.computeBoundingBox();im.computeBoundingSphere();g.add(im);}
+if(s===6&&cargoDemo&&ctx.castFactory&&window.EP07WarehouseOperationV42){
+ cargoDemo=EP07WarehouseOperationV42.attach(T,{demo:cargoDemo,island:g,anchors,side:B?-1:1,cast:ctx.castFactory});
+ anchors.cargoTerminal.demoDuration=cargoDemo.duration;
+ const P=cargoDemo.warehouseQA;anchors.s6WarehouseStaff.carryRoutes=P.plans.map(q=>q.points);
+ // Same connected public free-walk network; no separate gameplay page.
+ workRoute('cargo-live-receiving-to-pack',P.plans[0].points);
+ workRoute('cargo-live-pack-to-shelf',P.plans[1].points);
+ workRoute('cargo-live-pack-front',[P.points.packWait,P.points.pack]);
+ workRoute('cargo-live-shelf-front',[P.points.shelfWait,P.points.shelf]);
+}
 g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null)};
 };})();

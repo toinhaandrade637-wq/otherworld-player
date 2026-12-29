@@ -21,6 +21,7 @@
   const originals=Game.PLAYERS.map(p=>own('original',p.id)),mirrors=Game.PLAYERS.map(p=>own('mirror',p.id)),allIds=[...originals,...mirrors];
   const ids=new Set(allIds),sideOk=s=>SIDES.includes(s);
   let phase='await_start',fault=null,clockBefore=0,prepElapsed=0,sampleElapsed=0,sampleSerial=null,firstSerial=null,secondSerial=null,frame=-Infinity,snapshotUsable=false,clockStarted=false;
+  let motionRoster=null; const boardedJourney=new Map(),usedMotionCrossings=new Set();
   let roster=null,initialFace=new Map(),blueFaces=null,prepPositions=new Map(),lastSnapshot=null,transferSerial=0;
   const keys=new Map(),mirrorKeys=new Map(),transits=new Map(),returns=new Map(),recordedSerials=new Set();
   // Read only committed native-simulation samples; no renderer camera pose.
@@ -142,7 +143,7 @@
     if(next>PREP-1+EPS&&s.voiceActive!==false){return invalidate('preparation_final_second_not_quiet');}
     const k=keyRows(s,m);if([...keys].some(([id,v])=>k.get(id)?.uuid!==v.uuid))return invalidate('key_replaced_during_prepare');
     prepElapsed=next;
-    if(prepElapsed>=PREP-EPS){if(s.longCue!==true)return bad('waiting_for_long_cue');phase='running';clockStarted=true;}
+    if(prepElapsed>=PREP-EPS){if(s.longCue!==true)return bad('waiting_for_long_cue');phase='running';clockStarted=true; motionRoster=motionCopy(m);}
     return ok(phase);
    }
    return bad('not_preflight');
@@ -165,7 +166,7 @@
    const canObserve=!!(idle&&physicalView),canSpeak=!!(idle&&w.audio?.privateConnected===true&&w.audio?.atMic===true&&w.audio?.voiceAllowed===true);
    const canRecord=!!(canSpeak&&w.recording?.atControls===true&&w.recording?.contact===true);
    const canSelect=!!(idle&&w.selector?.actorId===o.id&&w.selector?.contact===true&&w.selector?.atDetent===true);
-   const h=w.handoff,canPush=!!(canSelect&&w.bridgeSupported===true&&h?.physicallyCertified===true&&h.senderHeld===true&&h.receiverHeld===true&&h.pushedFully===true&&h.phase==='sender');
+   const h=w.handoff,detent=w.selector?.actorId===o.id&&w.selector?.atDetent===true&&w.selector?.route===game.actorState(side).selectedRoute,canPush=!!(idle&&detent&&w.bridgeSupported===true&&h?.physicallyCertified===true&&h.senderHeld===true&&h.receiverHeld===true&&h.pushedFully===true&&h.phase==='sender');
    return {canObserve,canSpeak,canRecord,canSelect,canPush};
   }
   function sampleWindow(side,actorId){
@@ -199,8 +200,11 @@
    return out.ok?ok(out.code,{route:r}):bad(out.code,out.message);
   }
   function record(side,actorId){
-   const o=getOwn(side,actorId);if(!o||!policy(side,actorId).canRecord)return bad('recording_not_contact');
-   const q=o.w.recording.sample;
+   const o=getOwn(side,actorId);if(!o)return bad('recording_not_contact');
+   const q=o.w.recording?.sample,cs=q?.captureScope;
+   const captured=!!(q?.physicalCapture===true&&cs&&cs.actorId===o.id&&cs.side===side&&cs.station===o.state.station&&cs.visit===o.state.visit&&cs.physicalFace===o.a.face&&dockAvailable(side,o));
+   if(q?.physicalCapture===true&&!captured)return bad('recording_scope_mismatch');
+   if(!captured&&!policy(side,actorId).canRecord)return bad('recording_not_contact');
    if(!q||!validId(q.serial)||!Array.isArray(q.waveform)||!q.waveform.length||!q.waveform.every(Number.isFinite)||!Number.isFinite(q.durationSeconds)||q.durationSeconds<=0||!validId(q.tag))return bad('no_actual_record_sample');
    const rid=[side,o.state.station,o.state.visit,q.serial].join('|');if(recordedSerials.has(rid))return bad('sample_already_recorded');
    // Preserve source label e.g. native voice or mechanism foley; never
@@ -290,7 +294,16 @@
     p.sawCarrier=true;if(h.progress>p.lastProgress+EPS)p.carrierSamples++;p.lastProgress=h.progress;return;
    }
    if(h.phase==='sender'&&h.progress===0&&!p.sawCarrier)return;
+   if(h.phase==='rejected'){
+    // Wrong recipient physically contacted the same carrier-held key. Never
+    // require or permit handing the true key to a mirror to prove rejection.
+    const wrong=p.receiverId!==own(side,Game.PAIRS[p.station-1][1]);
+    if(!wrong||!p.sawCarrier||p.carrierSamples<3||h.continuousMotion!==true||h.sourceReleased!==true||h.carrierEngaged!==true||h.receiverCustody!==false||h.actualReceiverKeyContact!==true||h.holderId!=='carrier:'+p.cradleUUID||h.progress<1-EPS){returnTransit(side,'wrong_endpoint_not_observed');return;}
+    const result=game.confirmObservedSubmit({side,station:p.station,visit:p.visit,custodyToken:p.token});
+    returnTransit(side,result.code,true);return;
+   }
    if(h.phase==='receiver'){
+    if(p.receiverId!==own(side,Game.PAIRS[p.station-1][1])){returnTransit(side,'wrong_receiver_cannot_hold_key');return;}
     if(!p.sawCarrier||p.carrierSamples<3||h.continuousMotion!==true||h.sourceReleased!==true||h.receiverCustody!==true||h.holderId!==p.receiverId||h.progress<1-EPS||!pos(h.receiverGrip)||!pos(h.receiverAnchor)||dist(h.receiverGrip,h.receiverAnchor)>.035){returnTransit(side,'endpoint_not_observed');return;}
     const result=game.confirmObservedSubmit({side,station:p.station,visit:p.visit,custodyToken:p.token});
     if(!result.ok){returnTransit(side,result.code,true);return;}
@@ -304,6 +317,70 @@
     return;
    }
    returnTransit(side,'unknown_transfer_phase');
+  }
+
+  // Trusted adapter must assemble these from actual continuous native motion,
+  // rather than from destination poses or camera frames. Every moving sample
+  // is bounded in metres and wall-clock time. A stationary fresh observation
+  // needs no motion certificate; a gap never grants a new physical location.
+  const motionCopy=m=>new Map([...m].map(([id,a])=>[id,{...a,position:a.position.slice()}]));
+  const samePoint=(p,a)=>p&&a&&p.face===a.face&&p.frame===a.frame&&dist(p.position,a.position)<=.015;
+  const supportedPoint=p=>p&&pos(p.position)&&FACES.includes(p.face)&&validId(p.frame)&&p.collisionFree===true&&(p.supported===true||p.medium==='water');
+  function motionProof(s,m,dt){
+   if(!motionRoster)return 'missing_motion_baseline';
+   const journeys=[],crossings=[];
+   for(const [id,a] of m){
+    const old=motionRoster.get(id);if(!old)return 'missing_motion_actor';
+    const moved=dist(old.position,a.position)>1e-6||old.face!==a.face||old.frame!==a.frame;
+    if(!moved)continue;
+    const w=s.motion?.[id],points=w?.samples;
+    if(!(dt>0&&dt<=MAX_STEP+EPS)||!w||w.physicallyCertified!==true||
+      w.actorUUID!==a.actorUUID||w.rigUUID!==a.rigUUID||w.fromFrame!==frame||w.toFrame!==s.frame||
+      !Array.isArray(points)||points.length<2||!samePoint(points[0],old)||!samePoint(points.at(-1),a)||
+      !points.every(supportedPoint)||points[0].t!==0||Math.abs(points.at(-1).t-dt)>.001)return 'motion_witness_missing_or_discontinuous';
+    let layerChanges=0,frameChanges=0;
+    for(let i=1;i<points.length;i++){
+     const p=points[i-1],q=points[i],delta=q.t-p.t;
+     if(!Number.isFinite(delta)||delta<=0||delta>MAX_STEP+EPS||dist(p.position,q.position)>Math.min(.35,12*delta+.002))return 'motion_sample_jump';
+     if(p.face!==q.face)layerChanges++;
+     if(p.frame!==q.frame)frameChanges++;
+    }
+    if(layerChanges){
+     const g=w.gateCrossing;
+     if(layerChanges!==1||!g||g.physicalCertified!==true||g.actualPlaneCrossing!==true||!validId(g.serial)||!validId(g.gateUUID)||g.id!==id||g.actorUUID!==a.actorUUID||g.fromFace!==old.face||g.toFace!==a.face||g.fromFace===g.toFace)return 'running_face_change_without_native_gate';
+     const wet=points.filter(p=>p.medium==='water'&&p.gateUUID===g.gateUUID&&Number.isFinite(p.planeSignedDistance)),k=id+'|gate|'+g.serial;
+     if(usedMotionCrossings.has(k)||wet.length<2||!wet.some(p=>p.planeSignedDistance<0)||!wet.some(p=>p.planeSignedDistance>0))return 'running_face_plane_crossing_unproven';
+     crossings.push(k);
+    }
+    if(frameChanges){
+     const b=w.frameCrossing;
+     if(!b||b.physicallyCertified!==true||!validId(b.serial)||!validId(b.bridgeUUID)||b.actorUUID!==a.actorUUID||b.from!==old.frame||b.to!==a.frame)return 'frame_change_without_supported_bridge';
+     const interior=points.slice(1,-1),k=id+'|bridge|'+b.serial;
+     if(usedMotionCrossings.has(k)||!interior.some(p=>p.supportKind==='boarding_bridge'&&p.supportUUID===b.bridgeUUID&&p.supported===true))return 'bridge_contact_not_observed';
+     crossings.push(k);
+     if(old.frame==='blue'&&a.frame==='gangway'&&b.kind==='white_boarding'){
+      if(layerChanges||!stableFoot(a)||game.publicState().keysCount!==6||frameChanges!==1||!validId(b.journeySerial))return 'white_boarding_journey_unproven';
+      journeys.push([id,{stage:'gangway',serial:b.journeySerial,bridgeUUID:b.bridgeUUID,actorUUID:a.actorUUID,rigUUID:a.rigUUID}]);
+     }
+     if(a.frame==='white'){
+      if(layerChanges||!stableFoot(a)||game.publicState().keysCount!==6||frameChanges!==1||b.kind!=='white_boarding')return 'white_boarding_journey_unproven';
+      const j=boardedJourney.get(id);
+      if(old.frame==='gangway'){
+       if(!j||j.stage!=='gangway'||j.serial!==b.journeySerial||j.bridgeUUID!==b.bridgeUUID||j.actorUUID!==a.actorUUID||j.rigUUID!==a.rigUUID)return 'white_boarding_journey_unproven';
+       journeys.push([id,{...j,stage:'white'}]);
+      }else if(old.frame==='blue'){
+       // A short bridge traversal entirely in one commit may be validated
+       // only when its actual intermediate support point is present.
+       journeys.push([id,{stage:'white',serial:b.journeySerial||b.serial,bridgeUUID:b.bridgeUUID,actorUUID:a.actorUUID,rigUUID:a.rigUUID}]);
+      }else return 'white_boarding_journey_unproven';
+     }
+    }
+    if(a.frame==='white'&&old.frame==='white'&&!boardedJourney.has(id))return 'white_boarding_journey_unproven';
+   }
+   for(const [id,value] of journeys)boardedJourney.set(id,value);
+   for(const [id,a] of m)if(a.frame!=='white'&&a.frame!=='gangway')boardedJourney.delete(id);
+   for(const k of crossings)usedMotionCrossings.add(k);
+   motionRoster=motionCopy(m);return null;
   }
   function tick(dt){
    if(!Number.isFinite(dt)||dt<0)throw RangeError('nonnegative wall seconds required');
@@ -319,6 +396,7 @@
    game.advance(dt);
    if(fresh){
     const m=records(s,12);if(!sameRoster(m))return invalidate('roster_identity_changed');
+    const violation=motionProof(s,m,dt);if(violation)return invalidate(violation);
     lastSnapshot=s;frame=s.frame;
     for(const side of [...returns.keys()])progressReturn(side,s);
     if(dt<=MAX_STEP+EPS)for(const side of [...transits.keys()])transferStep(side,s);
@@ -329,8 +407,8 @@
   }
   function board(actorId){
    if(phase!=='running'||!originals.includes(actorId)||!snapshotUsable)return bad('only_real_original_or_fresh_contact');
-   const m=records(lastSnapshot,12),a=m?.get(actorId),b=lastSnapshot?.boarding?.[actorId];
-   if(!sameRoster(m)||!a||!b||!stableFoot(a)||a.frame!=='white'||b.physicallyCertified!==true||b.actorUUID!==a.actorUUID||b.rigUUID!==a.rigUUID||b.whiteConnected!==true||b.boardingSupported!==true||b.destinationFrame!=='white'||!pos(b.position)||dist(a.position,b.position)>.05)return bad('physical_boarding_unproven');
+   const m=records(lastSnapshot,12),a=m?.get(actorId),b=lastSnapshot?.boarding?.[actorId],journey=boardedJourney.get(actorId);
+   if(!sameRoster(m)||!a||!b||!journey||journey.stage!=='white'||b.journeySerial!==journey.serial||b.bridgeUUID!==journey.bridgeUUID||journey.actorUUID!==a.actorUUID||journey.rigUUID!==a.rigUUID||!stableFoot(a)||a.frame!=='white'||b.physicallyCertified!==true||b.actorUUID!==a.actorUUID||b.rigUUID!==a.rigUUID||b.whiteConnected!==true||b.boardingSupported!==true||b.destinationFrame!=='white'||!pos(b.position)||dist(a.position,b.position)>.05)return bad('physical_boarding_unproven');
    // Verify distinct physical original bodies remain on the white boat;
    // do not count a character who already left it.
    if(game.boarded.some(id=>{const q=m.get('orig:'+id);return q?.frame!=='white'||!stableFoot(q);}))return bad('previous_boarder_not_aboard');

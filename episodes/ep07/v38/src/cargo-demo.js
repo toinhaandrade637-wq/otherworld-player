@@ -111,7 +111,12 @@ function create(o){
  rod(cart,[.60,.24,-.78],[.60,.71,-.94],.028,head,'cart control handle');box(cart,[.60,.72,-.94],[.18,.07,.11],oxide,'cart pendant control');
  // One cargo pallet. Its skids contact roller surfaces at local y=0.
  for(let x of [-.50,0,.50])box(payload,[x,.025,0],[.13,.05,palletLen],darkwood,'unique pallet skid');
- for(let z of [-.38,0,.38])box(payload,[0,.080,z],[palletW,.06,.25],wood,'unique pallet deck');
+ for(let z of [-.38,0,.38,-.19,.19])box(payload,[0,.080,z],[palletW,.06,Math.abs(z)===.19?.13:.25],wood,'unique pallet deck');
+ // One removable hand-scale timber box, secured on the existing full
+ // pallet. The carrier and its original mechanical dimensions remain.
+ const crate=groups.crate=group(payload,'cargo.box.unique.hand-crate',[.42,.11,0]),crateGeometry=group(crate,'cargo.box.rigid.wood-and-steel',[0,-.11*.62,0]);
+ crateGeometry.scale.set(.42,.62,.44);
+ crate.userData.cargoIdentity='S6-neutral-single-hand-crate';
  // Dedicated cargo-grade unpainted pine; physical board grain follows each
  // individual piece's longest axis. Do not paste the entire architectural
  // plank photo onto every little lid plank. No change to cargo envelope.
@@ -145,18 +150,34 @@ function create(o){
  cratePine.customProgramCacheKey=()=> 'S6CratePineV16';
  // Individual nailed board faces and a continuous structural core,
  // with exact old overall crate width/depth; grain and seams are physical.
- box(payload,[0,.11+.52*.5,0],[1.252,.52,.872],cratePine,'unique crate inner timber shell');
- for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(payload,[0,yy,z],[1.28,.105,.014],cratePine,'crate individual horizontal plank face');for(let x of [-.633,.633])box(payload,[x,yy,0],[.014,.105,.872],cratePine,'crate matched end plank');}
- for(let i=0;i<6;i++)box(payload,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],cratePine,'crate individual plank lid');
- for(let x of [-.61,.61])for(let z of [-.42,.42])box(payload,[x,.38,z],[.055,.54,.055],darkwood,'crate corner brace');
- for(let x of [-.40,.40]){box(payload,[x,.663,0],[.055,.028,.91],head,'payload top strap');for(let z of [-.46,.46])box(payload,[x,.38,z],[.055,.54,.025],head,'payload vertical strap');}
+ box(crateGeometry,[0,.11+.52*.5,0],[1.252,.52,.872],cratePine,'unique crate inner timber shell');
+ for(let h=0;h<5;h++){let yy=.11+(h+.5)*.108;for(let z of [-.443,.443])box(crateGeometry,[0,yy,z],[1.28,.105,.014],cratePine,'crate individual horizontal plank face');for(let x of [-.633,.633])box(crateGeometry,[x,yy,0],[.014,.105,.872],cratePine,'crate matched end plank');}
+ for(let i=0;i<6;i++)box(crateGeometry,[-.64+(i+.5)*1.28/6,.643,0],[1.28/6-.002,.014,.90],cratePine,'crate individual plank lid');
+ for(let x of [-.61,.61])for(let z of [-.42,.42])box(crateGeometry,[x,.38,z],[.055,.54,.055],darkwood,'crate corner brace');
+ for(let x of [-.40,.40]){box(crateGeometry,[x,.663,0],[.055,.028,.91],head,'payload top strap');for(let z of [-.46,.46])box(crateGeometry,[x,.38,z],[.055,.54,.025],head,'payload vertical strap');}
  // Flush dark steel nail heads on actual plank faces, 6mm radius.
- for(let h=0;h<5;h++)for(let x of [-.53,.53])for(let z of [-.448,.448])cyl(payload,[x,.11+(h+.5)*.108,z],.006,.003,head,Z,'crate flush nail head');
+ for(let h=0;h<5;h++)for(let x of [-.53,.53])for(let z of [-.448,.448])cyl(crateGeometry,[x,.11+(h+.5)*.108,z],.006,.003,head,Z,'crate flush nail head');
  // All crate boards/straps are rigidly attached to the same payload.
  // Preserve real separated faces without one draw per board, no copying
  // payload entities and no changing the mechanical transform.
- const cargoParts=new Map();for(let o of payload.children){let key=o.geometry.uuid+o.material.uuid;if(!cargoParts.has(key))cargoParts.set(key,[]);cargoParts.get(key).push(o);}
- for(let parts of cargoParts.values())if(parts.length>1){let batch=new T.InstancedMesh(parts[0].geometry,parts[0].material,parts.length);batch.name='same unique cargo rigid components';batch.castShadow=batch.receiveShadow=true;for(let i=0;i<parts.length;i++){let o=parts[i];o.updateMatrix();batch.setMatrixAt(i,o.matrix);payload.remove(o);}batch.instanceMatrix.needsUpdate=true;batch.computeBoundingBox();batch.computeBoundingSphere();payload.add(batch);}
+ // Load bearing handles at each short end; actual visible metal stems
+ // and grip bar. Same box travels from pallet to operator, no clone.
+ for(let side of [-1,1]){
+  const Z0=side*.238;rod(crate,[-.075,.22,side*.199],[-.075,.22,Z0],.012,head,'cargo hand grip stem');
+  rod(crate,[.075,.22,side*.199],[.075,.22,Z0],.012,head,'cargo hand grip stem');
+  rod(crate,[-.075,.22,Z0],[.075,.22,Z0],.014,head,'cargo hand grip bar');
+ }
+ const seal=groups.seal=group(crate,'crate.band.buckle.actual.hinge',[.045,.348,-.025]);
+ box(crate,[.045,.35,-.025],[.088,.021,.043],oxide,'crate band buckle base');
+ box(seal,[.044,0,0],[.088,.014,.035],head,'crate band buckle lever');seal.rotation.z=.86;
+ const gripL=groups.gripL=group(crate,'crate.actual.handle.positive.z',[.05,.22,.238]);
+ const gripR=groups.gripR=group(crate,'crate.actual.handle.negative.z',[.05,.22,-.238]);
+ // Retaining stops on existing central pallet boards stay with pallet.
+ for(let X of [.42-.29,.42+.29])box(payload,[X,.13,0],[.045,.04,.37],darkwood,'crate removable pallet side cleat');
+ for(let target of [payload,crateGeometry]){
+  const cargoParts=new Map();for(let o of target.children){if(!o.isMesh)continue;let key=o.geometry.uuid+o.material.uuid;if(!cargoParts.has(key))cargoParts.set(key,[]);cargoParts.get(key).push(o);}
+  for(let parts of cargoParts.values())if(parts.length>1){let batch=new T.InstancedMesh(parts[0].geometry,parts[0].material,parts.length);batch.name='same unique cargo rigid components';batch.castShadow=batch.receiveShadow=true;for(let i=0;i<parts.length;i++){let o=parts[i];o.updateMatrix();batch.setMatrixAt(i,o.matrix);target.remove(o);}batch.instanceMatrix.needsUpdate=true;batch.computeBoundingBox();batch.computeBoundingSphere();target.add(batch);}
+ }
  // Real rail arclength, same interpolation on center and two rail sides.
  const del=[],cum=[0];for(let i=1;i<path.length;i++){let d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);del.push(d);cum.push(cum[i-1]+d);}
  const total=cum[cum.length-1],s0=srcZ-path[0][1],s1=total-1.35,axle=.61;
@@ -256,6 +277,6 @@ function create(o){
   return{eye:[c[0]+sx*18,13,c[1]-12],target:[c[0],7,c[1]],fov:52};
  }
  seek(0);
- return{group:g,groups,seek,inspect,play,pause,update,reset,cameraAt,duration,timeline:timeline.map(t=>({...t})),get active(){return running;},mechanical:{railLength:total,s0,s1,axle,gauge:o.gauge,deckLowSrc,deckLowDst,deckHigh,gateAngle,palletW,palletLen,sourceBedTop:deckLowSrc,cartBedTop:deckLowDst,warehouseBedTop:.24+cartTop,receiverZ,cartStopZ,receiverSlide,cartRoute:cartRoute.map(q=>q.slice()),ramp,groundAt,poseCart,railSample:sample,solve,railPose}};
+ return{group:g,groups,seek,inspect,play,pause,update,reset,cameraAt,duration,timeline:timeline.map(t=>({...t})),get active(){return running;},mechanical:{crateHome:[.42,.11,0],crateBounds:[.54,.36,.49],railLength:total,s0,s1,axle,gauge:o.gauge,deckLowSrc,deckLowDst,deckHigh,gateAngle,palletW,palletLen,sourceBedTop:deckLowSrc,cartBedTop:deckLowDst,warehouseBedTop:.24+cartTop,receiverZ,cartStopZ,receiverSlide,cartRoute:cartRoute.map(q=>q.slice()),ramp,groundAt,poseCart,railSample:sample,solve,railPose}};
 }
 return{create};});

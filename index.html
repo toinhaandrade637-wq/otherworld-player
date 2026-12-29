@@ -65,7 +65,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep01-whole-ep07-v41-20261229"></script><script src="tools/studio-shots.js?v=ep07-v41-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-whole-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v41-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
+<script src="scene-catalog.js?v=ep01-whole-ep07-v42-20261229"></script><script src="tools/studio-shots.js?v=ep07-v42-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-whole-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v42-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -211,6 +211,11 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
   }else if(p.shot==='keycustody'){
    phase=r.t<.80?'周之之 · 实际双手准备与原钥入槽':r.t<5.22?'机关剖视 · 同一钥匙沿轨道运输':r.t<5.65?'真实出口 · 伸缩载座、转出握环':r.t<6.28?'程希 · 一手握实体柄，一手接原钥':'原件交接核验';
    note=r.custodyPhase==='blocked'?'检测到实体接触异常，停止该次预演。':r.custodyPhase==='received'?'同一枚真钥到达原程希手中；导演测试不计分，双柄正式验收仍未开放。':'同一枚K2，无复制；剖视段不是玩家视野。导演测试不启动主钟。';
+  }else if(p.shot==='voyage42'){
+   const stages={'native-window-waiting':'实际候验室与接件处','solved-dock-no-role-move':'已验本站：不再开放交接','depart-wing':'实际接件翼与侧门展开','leave-station':'上一站原身／镜像真实退回','depart-stow':'先关门再收承台','voyage-watergate':'母船航行 · 同一原／镜配对实际换面（双面技术剖视）','rest-on-moving-hull':'同船候验室 · 保持原本身份','arrival-wing':'下一站接件翼展开','approach-next-window':'逐组真实走至下一站候验窗','arrival-seal':'关闭舱门、收翼，原位待验','white-native-walk':'蓝船至白船 · 原身实际步行'};
+   phase=r.voyageLoading?'按需载入真实航段数据…':r.voyageError?'真实航段未通过，已停止':stages[r.voyageStage]||'同一场景连续预演';
+   const t=Number(r.voyageElapsed)||0,tc=String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+   note=r.voyageError||('导演物理时码 '+tc+' · 同12实体，不计主钟／不冒充交钥。'+(r.voyageStage==='white-native-walk'?' 实际白甲板原身 '+(r.voyageAboard||0)+'/6，真钥前置仅为工程验收夹具。':''));
   }else if(p.shot==='opening'||p.shot==='opening-sample'){
    const stages={'shore-watergate':'首次岸门：原身生成镜像','deploy-boardwalk':'实际跳板展开','board-blue':'同12身份依次登蓝船','retract-after-board':'登船完成，原跳板撤收','deploy-sample-wing':'候验承台展开','walk-to-sample':'实际候验与观察位','three-second-instruction':'蓝船验窗 · 机关剖视教学','return-to-candidate':'返回独立候验位','retract-boardwalk':'登船后原跳板撤收','open-sample-cells':'教学结束，开启候验舱门','retract-sample-wing':'候验承台撤收，准备换位','blue-watergate':'蓝船第二幕：同12人换位','deploy-ready-wing':'展开实际接件承台','walk-to-ready':'四名首站角色真实就位','seal-ready':'关闭候验舱门并收起翼板','prepare-ten-seconds':'十秒原位准备','long-cue':'准备结束，长音'};
    phase=stages[r.preflightStage]||'开局连续物理调度';note=r.preflightCaption||'同一实体与角色的技术预演，暂不启动正式主钟；完整调度时长不是正片时长。';
@@ -229,7 +234,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
   const shown=pathScrub&&pathSeekValue!==null?pathSeekValue:r.t;
   const clock=r.duration?shown.toFixed(1)+' / '+r.duration.toFixed(1)+' 秒':'定格';
   textIf('pathClock',clock);$('pathFace').hidden=!r.dual;
-  $('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=!r.duration||transit;
+  $('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=!r.duration||transit||r.voyageLoading||!!r.voyageError;
   $('pathFace').disabled=transit||pathScrub;
   const face=r.face==='lower'?'下':'上';const dest=r.face==='lower'?'上':'下';
   if(r.dual){const label=pathFlipPending?'检查…':transit?'穿水中':p.shot==='send'?'换'+dest+'舱':r.slowDevice?'快切'+dest+'层':'到'+dest+'层';textIf('pathFace',label);$('pathFace').title=p.shot==='send'?'保持同刻，剪辑到另一个真实暗箱（不是穿墙）':r.slowDevice?'检测到软件慢速渲染，保持同刻快速切层；原场景工具可查看连续穿水':'保持同刻，从真实船外摄影机穿水换面；不重新载入场景';$('pathFace').setAttribute('aria-label',$('pathFace').title)}

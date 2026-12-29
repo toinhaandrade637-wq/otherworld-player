@@ -139,8 +139,8 @@ class EP07Game{
    if(opts.station!==i.station||opts.visit!==i.visit)return this._result(false,"wrong_visit","提交必须来自当前靠泊班次。");
    if(this.variant==="text"&&i.station===4&&i.visit===2&&this.elapsed<1628)return this._result(false,"route_reconfiguring","四岛本班轨道换接尚未完成（27:08后才可交接）。");
    if(opts.keyId!==expectedKey)return this._result(false,"wrong_key","必须亲手持有本站所属钥匙实体。");
-   const r=route(opts.route),truth=correctAt(i.station,i.visit,this.variant),receiverSide=r===truth?"original":"mirror";
-   if(!r||opts.receiverId!==playerId(PAIRS[idx][1],receiverSide))return this._result(false,"wrong_recipient","指定收件人实体必须在所选路线。");
+   const r=route(opts.route),truth=correctAt(i.station,i.visit,this.variant),receiverSide=r===truth?"original":"mirror",observed=opts[OBSERVED_TRANSIT]===true;
+   if(!r||(observed?!["original","mirror"].some(side=>opts.receiverId===playerId(PAIRS[idx][1],side)):opts.receiverId!==playerId(PAIRS[idx][1],receiverSide)))return this._result(false,"wrong_recipient","指定收件人实体必须在所选路线。");
    for(const k of ["senderPosition","receiverPosition","senderGrip","receiverGrip","senderAnchor","receiverAnchor"])if(!pos(opts[k]))return this._result(false,"missing_contact","缺少实际站位、手部或握柄的空间数据。");
    if(dist(opts.senderPosition,opts.senderAnchor)>1.20||dist(opts.receiverPosition,opts.receiverAnchor)>1.20||dist(opts.senderGrip,opts.senderAnchor)>.20||dist(opts.receiverGrip,opts.receiverAnchor)>.20||dist(opts.senderPosition,opts.senderGrip)>1.90||dist(opts.receiverPosition,opts.receiverGrip)>1.90)return this._result(false,"out_of_reach","双方尚未实际站到对应交接窗并握稳。");
    if(opts.senderHeld!==true||opts.receiverHeld!==true||opts.keyHeld!==true)return this._result(false,"not_held","双方与钥匙必须保持实际接触。");
@@ -170,7 +170,7 @@ class EP07Game{
   let delay=observed?0:opts.delay!==undefined?Number(opts.delay):opts.delaySeconds!==undefined?Number(opts.delaySeconds):0;
   if(!Number.isFinite(delay)||delay<0)return this._result(false,"invalid_delay","提交时长无效。");
   if(this.elapsed+delay>=i.dockEnd)return this._result(false,"missed_dock","靠泊时间不足，不能跨离岸时刻结算签收。");
-  const p={station:i.station,visit:i.visit,side:w,route:r,actor:a,acceptedAt:this.elapsed,confirmAt:tRound(this.elapsed+delay),correct:r===(w==="original"?correctAt(i.station,i.visit,this.variant):opposite(correctAt(i.station,i.visit,this.variant)))};
+  const p={station:i.station,visit:i.visit,side:w,route:r,actor:a,acceptedAt:this.elapsed,confirmAt:tRound(this.elapsed+delay),correct:observed?opts.receiverId===playerId(PAIRS[idx][1],w):r===(w==="original"?correctAt(i.station,i.visit,this.variant):opposite(correctAt(i.station,i.visit,this.variant)))};
   if(observed){p.observed=true;p.confirmAt=null;p.custodyToken=opts.custodyToken;}
   this._log("submit",{station:i.station,visit:i.visit,side:w,actor:a,route:r,confirmAt:p.confirmAt,observed});
   if(!observed&&delay===0)return this._resolve(p);

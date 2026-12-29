@@ -1,0 +1,46 @@
+global.Option=class{};global.Path2D=class{constructor(){return noop}};
+const fs=require('fs'),vm=require('vm');global.window=global;global.self=global;let no=()=>{},noop=new Proxy(no,{get:(o,k)=>k in o?o[k]:noop,apply:()=>noop});const el=()=>new Proxy({width:1120,height:640,style:{},classList:noop,children:[],clientWidth:1120,clientHeight:640,dataset:{},options:[],append(x){this.children.push(x)},appendChild(x){this.append(x);return x},getContext(){return new Proxy({measureText:()=>({width:130}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),canvas:this},{get:(o,k)=>o[k]||noop})},value:'1',querySelector:()=>null,querySelectorAll:()=>[],textContent:''},{get:(o,k)=>k in o?o[k]:noop})
+const elems={};global.document={body:el(),documentElement:el(),createElement:el,createElementNS:el,getElementById:id=>elems[id]??=el(),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:no,removeEventListener:no};Object.assign(global,{Image:class{addEventListener(){}},location:{search:'?qa=1'},devicePixelRatio:1,innerWidth:1100,innerHeight:640,addEventListener:no,removeEventListener:no,matchMedia:()=>({matches:false,addEventListener:no}),requestAnimationFrame:no,ResizeObserver:class{observe(){}},cancelAnimationFrame:no})
+let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
+name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
+if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={shipPos,tableKeys,getReceiving:()=>receivingStage61,getShort:()=>shipReceiverTongue61,camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,centralTransfer,action:darkboxAction38,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh};window.ep07.ready=true;return;')
+vm.runInThisContext(code,{filename:name})
+if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
+}
+
+
+
+for(const f of ['key-custody-contact-v40.js','key-custody-sweep-v40.js','key-custody-limb-v40.js','key-custody-v40.js'])vm.runInThisContext(fs.readFileSync('src/'+f,'utf8'));
+
+vm.runInThisContext(fs.readFileSync('src/native-key-ledger-v42.js','utf8'));
+setTimeout(()=>{const T=THREE,V=(...a)=>new T.Vector3(...a),P=ep07.track38,p=P.list().find(p=>p.shot==='send'&&p.station===2),route=process.argv[2]||'up';P.start(p.id);P.toggle();P.seek(4.95);Q.syncWorld(Q.game.currentState(),0);
+ const ship=Q.ship,key=Q.tableKeys.find(k=>k.name==='ship.key_2'),uuid=key.uuid,blade=key.getObjectByName('Key.unique_cut_alloy'),flow=EP07KeyCustodyV40.create(T,{ship:Q.shipObj,transfer:Q.centralTransfer,rooms:Q.darkboxes,cast:Q.castFactory,actors:Q.ppl,action:Q.action,station:Q.st[1]});
+ let scene=ship;while(scene.parent)scene=scene.parent;
+ const ledger=EP07NativeKeyLedgerV42.create(T,{keys:Q.tableKeys,actors:Q.ppl,cast:Q.castFactory,Game:EP07Game,scene}),assert=require('assert/strict');
+ assert(flow.begin({state:Q.game.currentState(),track:p,director:true,routeChoice:route,allowWrongDiagnostic:route==='down'}));
+ assert(!ledger.issue('K2','mirror:zhou','R'));assert(!ledger.issue('K2','orig:cheng','R'));assert(ledger.issue('K2','orig:zhou','R'));
+ assert(ledger.verify('K2').ok);assert(ledger.begin('K2','orig:zhou',flow.shuttle));
+ let n=0;for(let t=0;t<=flow.duration()+.010001;t+=.005){const s=flow.sample(t,{transportAllowed:true,acceptReceipt:true,contactAudit:true});assert.notEqual(s.phase,'blocked',s.blocked);n++;}
+ const s=flow.status();assert.equal(s.keyUUID,uuid);assert(!ledger.receive('K2','mirror:cheng','R'));
+ if(route==='down'){assert.equal(s.phase,'wrong-recipient-return-required');let from=flow.duration()+.02;for(let i=0;i<=1200;i++){const q=flow.returnWrong(from+i*.005,{director:true,transportAllowed:true});if(q.phase==='returned-native')break;}assert.equal(flow.status().phase,'returned-native');assert(ledger.returned('K2','orig:zhou','R'));assert.equal(ledger.verify('K2').holderId,'orig:zhou');console.log('WRONG_RETURN',JSON.stringify({frames:n,ledger:ledger.verify('K2'),localErrorTime:flow.status().lockUntil-90,lockUntil:flow.status().lockUntil,formal:false}));process.exit(0);}
+ assert.equal(s.phase,'received');assert(ledger.receive('K2','orig:cheng','R'));assert(ledger.verify('K2').ok);
+ console.log('ACCEPT',JSON.stringify({frames:n,ledger:ledger.verify('K2')}));
+ // actual native key travels in receiver's hand across real hull coordinates.
+ // First leave working pose with a 0.7 second smooth arm motion at same foot.
+ const a=flow.receiver(),cast=Q.castFactory,foot=ship.worldToLocal(a.getWorldPosition(V())),localYaw=a.rotation.y-ship.rotation.y,hand=cast.native(a).handR,initial=hand.getWorldPosition(V()),target=a.localToWorld(V(-.21,1.17,.40)),q=hand.parent.getWorldQuaternion(new T.Quaternion()),start=key.getWorldPosition(V()),fold=cast.native(a).foldR.quaternion.clone(),reports=[];
+ let prev=ship.worldToLocal(start.clone()),maxStep=0,maxLocalStep=0,maxRotation=0,oldQuat=ship.getWorldQuaternion(new T.Quaternion()).invert().multiply(key.getWorldQuaternion(new T.Quaternion())),phase='station',yaw=a.rotation.y,initialYaw=yaw;const turnQ=angle=>new T.Quaternion().setFromAxisAngle(V(0,1,0),angle);
+ const pose=(p,yaw,time,kind='hold',right=null)=>{const worldQ=q.clone().premultiply(turnQ(yaw-initialYaw));EP07NativeGraspV41.solve(T,cast,a,{position:p,yaw,layer:'upper',kind,hand:'R',handTargetWorld:right,time,force:true,visible:true},{R:{point:right,worldQ,curl:1.05}});assert(ledger.maintain('K2'));let w=ledger.verify('K2');assert(w.ok&&w.keyUUID===uuid&&w.holderId==='orig:cheng');let kp=ship.worldToLocal(key.getWorldPosition(V())),kq=ship.getWorldQuaternion(new T.Quaternion()).invert().multiply(key.getWorldQuaternion(new T.Quaternion()));maxLocalStep=Math.max(maxLocalStep,prev.distanceTo(kp));maxRotation=Math.max(maxRotation,oldQuat.angleTo(kq));prev=kp;oldQuat=kq;reports.push({time,contact:w.markerError});};
+ const carry=(p,yaw)=>p.clone().add(V(-.21,1.17,.40).applyAxisAngle(V(0,1,0),yaw));
+ for(let i=0;i<=42;i++){let u=i/42,u2=u*u*(3-2*u);pose(ship.localToWorld(foot.clone()),yaw,200.23+i/60,'hold',initial.clone().lerp(target,u2));}
+  // Move using the real nav support/collider and own receiver route. No seek
+ // through unsupported island. Use actual native bridge state at departure.
+ const S=Q.st[1],group=S.A.group,fromShip=p=>group.worldToLocal(ship.localToWorld(V(...p))),A=fromShip(foot.toArray()),B=fromShip([1.96,foot.y,8.05]),bounds=[Math.min(A.x,B.x)-3,Math.max(A.x,B.x)+3,Math.min(A.z,B.z)-2,Math.max(A.z,B.z)+2],extras=[S.m.upper.bank,...S.m.upper.pieces,S.m.shipHardware,Q.getReceiving().group,Q.getShort().group].filter(Boolean);
+ const nav=EP07IslandNav.create(T,group,{minHeight:group.worldToLocal(V(0,0,0)).y+.035,radius:.25,height:Q.castFactory.profile(a.name).height,step:.205,maxSlope:38,extraGroups:extras,bounds});
+ const seed=nav.spawn(A.x,A.z,A.y);assert(seed.ok,JSON.stringify(seed));let walkFrames=0,turnFrames=0;
+ const path=[[.05,foot.y,7.90],[1.96,foot.y,7.90]];
+ for(const d of path){let dest=fromShip(d);const from=group.localToWorld(V(...nav.position)),to=group.localToWorld(dest.clone()),wanted=Math.atan2(to.x-from.x,to.z-from.z),delta=Math.atan2(Math.sin(wanted-yaw),Math.cos(wanted-yaw));const oldYaw=yaw;for(let i=1;i<=Math.max(1,Math.ceil(Math.abs(delta)/.025));i++){const turns=Math.max(1,Math.ceil(Math.abs(delta)/.025));yaw=oldYaw+delta*i/turns;turnFrames++;pose(from,yaw,201+turnFrames*.025,'hold',carry(from,yaw));}
+ for(let i=0;i<1000;i++){const p=nav.position,dx=dest.x-p[0],dz=dest.z-p[2],dist=Math.hypot(dx,dz);if(dist<.015)break;const r=nav.move(dx*Math.min(.035,dist)/dist,dz*Math.min(.035,dist)/dist);if(!r.ok)throw Error('actual receiver route blocked '+JSON.stringify({d,p,blocked:r.blocked}));walkFrames++;const next=group.localToWorld(V(...nav.position)),prior=group.localToWorld(V(...p)),walkYaw=yaw;pose(next,walkYaw,201+(turnFrames+walkFrames)*.025,'hold',carry(next,walkYaw));}}
+ const final=group.localToWorld(V(...nav.position)),local=ship.worldToLocal(final),yawRel=a.rotation.y-ship.rotation.y;let cruise=0,prior=null,maxLocal=0,worldStep=0;
+ for(let t=210;t<=360+1e-6;t+=.1){const p=Q.shipPos({elapsed:t,variant:'v3'});ship.position.set(p.x,0,p.z);ship.rotation.y=p.yaw;ship.updateWorldMatrix(true,true);const foot=ship.localToWorld(local.clone()),yaw=ship.rotation.y+yawRel;pose(foot,yaw,t,'hold',foot.clone().add(V(-.21,1.17,.40).applyAxisAngle(V(0,1,0),yaw)));const kLocal=ship.worldToLocal(key.getWorldPosition(V()));if(prior)maxLocal=Math.max(maxLocal,kLocal.distanceTo(prior));prior=kLocal;cruise++;}
+ console.log('CROSS_STATION',JSON.stringify({keyUUID:uuid,holder:ledger.verify('K2').holderId,ledger:ledger.verify('K2'),walkFrames,cruise,maximumLocalFrameMotion:maxLocal,maxLocalStep,maxRotation,turnFrames,finalFoot:local.toArray(),formal:false}));process.exit(0);
+},500);

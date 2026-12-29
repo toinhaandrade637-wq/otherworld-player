@@ -78,15 +78,17 @@ function create(T,shipObj,actors,opt={}){
  }
  // Pair order places Cheng first for the director's key reveal; all twelve
  // still take the exact same mechanism. One pair on the landing at a time.
- const phases=[];
- let total=2.2;
- for(const [role,start] of PARALLEL){
-  const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],f=opt.fromFaces?.[role]||(['aye','ji'].includes(role)?'upper':'lower'),fromA=route(f,k,lanes[0]),toA=route(other(f),k,lanes[0]),fromB=route(other(f),k,lanes[1]),toB=route(f,k,lanes[1]);
+ const phases=[];let duration=0,fromFaces={};
+ function setup(schedule,faces){phases.length=0;routes.clear();fromFaces={...faces};let total=2.2;
+ for(const [role,start] of schedule){
+  const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],f=fromFaces[role]||(['aye','ji'].includes(role)?'upper':'lower'),fromA=route(f,k,lanes[0]),toA=route(other(f),k,lanes[0]),fromB=route(other(f),k,lanes[1]),toB=route(f,k,lanes[1]);
   const out=Math.max(fromA.length,fromB.length)/stepSpeed+.4,back=Math.max(toA.length,toB.length)/stepSpeed+.4,cross=4.4;
   const p={role,k,start,entry:start+out,exit:start+out+cross,finish:start+out+cross+back,fromA,toA,fromB,toB};
   phases.push(p);routes.set('orig:'+role,p);routes.set('mirror:'+role,p);total=Math.max(total,p.finish+.34);
  }
- const duration=total+2.3,camera=new T.PerspectiveCamera(50,1,.08,2600);
+ duration=total+2.3;}
+ setup(opt.schedule||PARALLEL,opt.fromFaces||{});
+ const camera=new T.PerspectiveCamera(50,1,.08,2600);
  let state={active:false,time:0,copied:true,completed:0,side:'lower',count:12,kind:'ship-swap'},lastNow=null;
  function distanceAt(r,dt,duration){
   const e=.52,u=clamp(dt,0,duration),denom=duration-e;
@@ -105,7 +107,10 @@ function create(T,shipObj,actors,opt={}){
   return {foot:w,yaw:Math.atan2(tangent.x,tangent.z)};
  }
  function pose(id,k,mirror,t){
-  const p=routes.get(id),from=mirror?p.fromB:p.fromA,to=mirror?p.toB:p.toA,fromSign=sign(from.face),toSign=-fromSign;
+  const p=routes.get(id);
+  if(!p){const originalFace=fromFaces[IDS[k]]||'upper',face=mirror?other(originalFace):originalFace,local=V(...a[face==='upper'?'candidateUpper':'candidateLower'][k]),path=a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],yaw=Math.atan2(path[1][0]-path[0][0],path[1][2]-path[0][2]),roll=face==='lower'?Math.PI:0,q=new T.Quaternion().setFromEuler(new T.Euler(0,yaw,roll,'YXZ'));
+   return{id,local:local.toArray(),foot:shipLocal(local),face,kind:'idle',amount:1,yaw,roll,quaternion:ship.getWorldQuaternion(new T.Quaternion()).multiply(q),phase:'unchanged-candidate',airborne:false};}
+  const from=mirror?p.fromB:p.fromA,to=mirror?p.toB:p.toA,fromSign=sign(from.face),toSign=-fromSign;
   const out=t-p.start,back=t-p.exit,ft=from.base[0],tt=to.base[0];
   let local=ft.clone(),face=from.face,roll=face==='lower'?Math.PI:0,yaw=atPath(from,0).yaw,kind='idle',amount=1,phase='wait',progress=0,airborne=false;
   if(t>=p.start&&t<p.entry){
@@ -191,16 +196,24 @@ function create(T,shipObj,actors,opt={}){
   return {time,rows,count:12,first:false,copied:true,from:'lower',to:'upper',phase:done?'complete':phases.some(p=>time>=p.entry&&time<p.exit)?'cross':'approach',eye,aim,quaternion:camera.quaternion.clone(),up:V(0,1,0).applyQuaternion(camera.quaternion),fov,space:'ship',cameraMode,pairs:phases.map(p=>({role:p.role,start:p.start,entry:p.entry,exit:p.exit,finish:p.finish}))};
  }
  function park(){setVisual(0,false);return true;}
+ function configureSubset(selected,faces){if(state.active||!Array.isArray(selected)||new Set(selected).size!==selected.length||selected.some(id=>!IDS.includes(id))||IDS.some(id=>!['upper','lower'].includes(faces?.[id])))return false;setup(subsetSchedule(T,shipObj,selected),faces);state={...state,time:0};park();return true;}
  function start(){if(state.active)return false;state={...state,active:true,time:0};lastNow=null;group.visible=true;return true;}
  function advance(now){const dt=lastNow===null?0:clamp((now-lastNow)/1000,0,.25);lastNow=now;return sample(state.time+dt);}
  function finish(){if(!state.active||state.time<duration)return false;state.active=false;state.completed++;state.side='upper';setVisual(duration);return true;}
  function cancel(){state.active=false;shipObj.animation.setPassengerGate(false);group.visible=false;lastNow=null;}
  function dispose(){cancel();group.removeFromParent();group.traverse(o=>{if(o.isMesh)o.geometry.dispose();});for(const o of Object.values(mats))o.dispose();curtainMat.dispose();}
  function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
- return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,park,applyActor,actor:id=>map.get(id),state:()=>({...state}),duration,group,phases,routes};
+ return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,park,configureSubset,applyActor,actor:id=>map.get(id),state:()=>({...state}),get duration(){return duration},group,phases,routes};
 }
 function duration(T,shipObj){let end=0;const a=shipObj.anchors;
  for(let k=0;k<6;k++){let lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q}lengths.push(l)}
  const start=PARALLEL.find(q=>q[0]===IDS[k])[1];end=Math.max(end,start+(Math.max(...lengths)/1.38+.4)*2+4.4+.34);}return end+2.3}
- G.EP07ShipWaterSwap={create,IDS,duration};if(typeof module==='object'&&module.exports)module.exports=G.EP07ShipWaterSwap;
+ function subsetSchedule(T,shipObj,selected){const a=shipObj.anchors;
+ let start=2.2;const schedule=[];for(const role of selected){const k=IDS.indexOf(role),lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;
+   for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q;}lengths.push(l);}
+  schedule.push([role,start]);start+=(Math.max(...lengths)/1.38+.4)*2+4.4+.75;}
+ return schedule;
+}
+function createSubset(T,shipObj,actors,opt={}){const selected=[...new Set(opt.selected||[])];if(!selected.length||selected.some(id=>!IDS.includes(id)))return{ok:false,reason:'voyage requires real subset roles'};return create(T,shipObj,actors,{...opt,schedule:subsetSchedule(T,shipObj,selected)});}
+G.EP07ShipWaterSwap={create,createSubset,IDS,duration};if(typeof module==='object'&&module.exports)module.exports=G.EP07ShipWaterSwap;
 })(typeof window!=='undefined'?window:globalThis);

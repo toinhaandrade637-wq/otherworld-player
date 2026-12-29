@@ -8,8 +8,8 @@ vm.runInThisContext(code,{filename:name})
 if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
 }
 setTimeout(()=>{
- const a=require('node:assert/strict'),P=ep07.track38,L=P.list();
- a.equal(L.length,83);a.equal(new Set(L.map(x=>x.ch)).size,12);
+ const a=require('node:assert/strict'),P=ep07.track38,all=P.list(),L=all.slice(0,83);
+ a.equal(all.length,94);a.equal(all.slice(83).filter(x=>x.shot==='voyage42').length,11);a.equal(L.length,83);a.equal(new Set(L.map(x=>x.ch)).size,12);
  let n=0;
  for(const p of L){
   a.ok(P.start(p.id),p.title);
