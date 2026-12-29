@@ -3,12 +3,12 @@
  * this first-person movement while active. */
 (function(root,factory){const api=factory();if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.EP07IslandWalkUI=api})(globalThis,function(){'use strict';
 const SCOPES={
- 1:{bounds:[-32,32,18,58],label:'七户实际入室与返回、上院后山坡道已核验；自然陡坡不可攀爬'},
- 2:{bounds:[-35,35,18,55],label:'五白屋窄街、坡道及各门内已路径核验；其余角落未全验'},
- 3:{bounds:[-66,66,9,70],label:'长栈桥全段、8屋及2后仓入门已实走；网架和室内角落未全验'},
- 4:{bounds:[-65,65,19,46],label:'厂街、48级钢楼梯与8米维修猫道已实走；竖梯与13米输送高架未开放'},
- 5:{bounds:[-35,35,18,67],label:'双石梯与四房内已核验；不可攀爬悬崖'},
- 6:{bounds:[-57,57,9,68],label:'主岸、侧石埠、货仓门内与四段梯至13.625m全弯轨维护道已实走；动态吊斗未验'}
+ 1:{bounds:[-32,32,18,58],label:'七户、上院、后山坡道及沿海渔棚连续实走；自然陡坡不可攀爬'},
+ 2:{bounds:[-35,35,18,55],label:'五白屋窄街、坡道、各门与中央阁楼连续实走'},
+ 3:{bounds:[-66,66,9,75],label:'接驳岸至晒网维修、8屋及2后仓、两艇连续实走'},
+ 4:{bounds:[-68,68,19,75],label:'厂街、48级钢梯与8米平台、80级高架维修廊、后厂仓连续实走；竖梯不作为通路'},
+ 5:{bounds:[-35,35,18,67],label:'双石梯与四房后室、维修工作区及倒面背梯连续实走'},
+ 6:{bounds:[-57,57,9,75],label:'主岸、源装载与卸货操作区、货仓门和四段维修梯至弯轨连续实走（机器暂停）'}
 };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function mount(api){
@@ -65,7 +65,7 @@ function mount(api){
    if(kind==='ship'&&!candidate.position)throw Error('船体脚点未初始化');if(id!==ticket)return false;
    selection={station,face,scope,kind,cameraKey:spec.cameraKey||null};group=actual;nav=candidate;const ang=viewAngles(spec,actual);yaw=reachableHeading(candidate,ang.yaw,kind);pitch=ang.pitch;drag=null;keys.clear();
    // Only a committed destination changes scene and preserves the one active walk mode.
-   api.beginView(face,kind,spec);if(spec.ordinaryView)saved=spec.ordinaryView;pending=false;active=true;camera.fov=65;camera.updateProjectionMatrix();activateUI();updatePose();return true;
+   api.beginView(face,kind,spec);if(spec.ordinaryView)saved=spec.ordinaryView;pending=false;active=true;camera.fov=65;camera.updateProjectionMatrix();activateUI();if(found.connectedEntry&&!found.exact)notice(label()+' · 已定位到与靠岸相连的真实步道；可继续自由步行');updatePose();return true;
   }catch(e){pending=false;if(old){nav=old.nav;group=old.group;selection=old.selection;yaw=old.yaw;pitch=old.pitch;saved=old.saved;active=true;try{api.rollbackRelocation?.(spec,old.selection);if(!api.rollbackRelocation)api.beginView(selection.face,selection.kind,selection);}catch(_){}activateUI();updatePose();api.toast?.('该机位无合法落脚点，保留原实走地点：'+e.message);}
     else{active=false;const previous=saved;saved=null;nav=null;group=null;selection=null;resetUI();if(previous)api.restoreView(previous);api.toast?.('步行定位暂不可用：'+e.message);}return false;}
  }

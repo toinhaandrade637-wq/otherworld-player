@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm');global.window=global;global.self=global;
 const elems={};global.document={body:el(),documentElement:el(),createElement:el,createElementNS:el,getElementById:id=>elems[id]??=el(),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:no,removeEventListener:no};Object.assign(global,{Image:class{addEventListener(){}},location:{search:'?qa=1'},devicePixelRatio:1,innerWidth:1100,innerHeight:640,addEventListener:no,removeEventListener:no,matchMedia:()=>({matches:false,addEventListener:no}),requestAnimationFrame:no,ResizeObserver:class{observe(){}},cancelAnimationFrame:no})
 let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
 name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
-if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh};window.ep07.ready=true;return;')
+if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,recipientGrips41,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh};window.ep07.ready=true;return;')
 vm.runInThisContext(code,{filename:name})
 if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
 }
@@ -41,7 +41,7 @@ setTimeout(()=>{
      }
      const ev=s.events?.find(e=>e.type==='submit'&&e.station===id&&e.route===(lo?'down':'up')&&(e.side||'original')===logical&&s.elapsed>=e.time&&s.elapsed<=Math.max(e.time+1.1,e.confirmAt||e.time));
      if(ev){
-      report.actualGripFrames++;const hErr=Q.castFactory.contactError(a,anchor.getWorldPosition(V()),'R');report.maxHandError=Math.max(report.maxHandError,hErr);
+      report.actualGripFrames++;const physicalGrip=Q.recipientGrips41.get(layer,circuit.toLowerCase()),surface=EP07KeyContactV40.create(T,physicalGrip.knob).hand(Q.castFactory.native(a),'L');if(!surface.ok)report.errors.push({id,visit,u,face,code:'native_grip_surface_not_contact',surface});const hErr=Q.castFactory.contactError(a,Q.recipientGrips41.get(layer,circuit.toLowerCase()).anchor.getWorldPosition(V()),'L');report.maxHandError=Math.max(report.maxHandError,hErr);
       if(expected.walking){report.contactDuringMotion++;report.errors.push({id,visit,u,face,code:'retreated_before_confirmed'});}
       if(hErr>.035)report.errors.push({id,visit,u,face,code:'grip_marker_not_contact',hErr});
      }

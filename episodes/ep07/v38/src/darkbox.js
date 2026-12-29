@@ -19,7 +19,17 @@ if(window.EP07PBR?.make){
 // even in the interactive software fallback. Distinguish old brass, steel
 // and the dark enclosure; retain original PBR maps in the full-quality path.
 for(const k of ['steel','edge','dark','bronze'])palette[k].userData.ep07FastMarineMetal=k;
-palette.plastic.metalness=0;palette.plastic.roughness=.49;palette.plastic.color.setHex(0x292523);palette.screen.metalness=0;palette.drilled.metalness=0;
+palette.plastic.metalness=0;palette.plastic.roughness=.62;palette.plastic.color.setHex(0x202421);palette.screen.metalness=0;palette.drilled.metalness=0;
+// V41: shipboard instrumentation finish hierarchy. Painted wall is opaque matte
+// enamel, not reflective iron or woven checkerboard; machined faces retain
+// metal response. Separate housing, machined shoulder, nickel shaft and rubber.
+palette.wall.metalness=.02;palette.wall.roughness=.92;palette.wall.color.setHex(0x454d4b);palette.wall.bumpScale=.008;if(palette.wall.normalScale)palette.wall.normalScale.set(.12,.12);palette.wall.map=null;palette.wall.roughnessMap=null;
+palette.steel.color.setHex(0x777e79);palette.steel.metalness=.52;palette.steel.roughness=.54;if(palette.steel.normalScale)palette.steel.normalScale.set(.32,.32);
+palette.dark.color.setHex(0x353c3a);palette.dark.metalness=.14;palette.dark.roughness=.79;if(palette.dark.normalScale)palette.dark.normalScale.set(.24,.24);
+palette.edge.color.setHex(0x98a29e);palette.edge.metalness=.74;palette.edge.roughness=.38;if(palette.edge.normalScale)palette.edge.normalScale.set(.22,.22);
+const instrumentNickel=standard(0x9da5a1,.31,.74);instrumentNickel.userData.ep07FastMarineMetal='edge';
+const engravedAlloy=standard(0x939c95,.40,.70);engravedAlloy.userData.ep07FastMarineMetal='edge';
+
 palette.glass=new T.MeshPhysicalMaterial({color:0xd9e2df,roughness:.10,metalness:0,ior:1.5,clearcoat:.22,transparent:true,opacity:.14,depthWrite:false,side:T.DoubleSide});
 palette.glass.name='Darkbox observation glazing';palette.glass.userData.ep07Glass=true;
 let seed=773001;function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
@@ -90,23 +100,27 @@ for(let i=0;i<2;i++){
  const pivot=g(base,"handle_pivot_"+i,-.03,.099,0);
  rod(pivot,[.005,0,0],[.22,0,0],.014,palette.edge);
  c(pivot,.065,0,0,.022,.034,palette.steel,16).rotation.z=-Math.PI/2;
- const profile=[[0,0],[.015,.018],[.025,.035],[.035,.06],[.035,.133],[.024,.160],[.012,.171],[0,.172]].map(([r,y])=>new T.Vector2(r,y));
- const knob=mesh(pivot,new T.LatheGeometry(profile,24),palette.wood,.19,0,0);knob.rotation.z=-Math.PI/2;
+ const profile=[[0,0],[.015,.012],[.024,.02],[.027,.035],[.018,.052],[.018,.132],[.025,.153],[.025,.162],[.012,.171],[0,.172]].map(([r,y])=>new T.Vector2(r,y));
+ const knob=mesh(pivot,new T.LatheGeometry(profile,24),palette.wood,.19,0,0);knob.rotation.z=-Math.PI/2;knob.name='physical_grip_knob_'+i;
  tor(pivot,.197,0,0,.022,.004,palette.bronze).rotation.y=Math.PI/2;
  anchor(pivot,"grip_"+i,.27,0,0);handles.push(pivot);
 }
 const selector=g(desk,"standalone_selector",.0,0,.105);
-bevel(selector,0,.017,0,.105,.035,.275,palette.steel,.006);
+bevel(selector,0,.017,0,.105,.035,.275,engravedAlloy,.006);
 for(const x of [-.038,.038])for(const z of [-.106,.106])screw(selector,x,.039,z,"top",.007);
 b(selector,0,.038,0,.035,.007,.191,palette.drilled);
-const sel=g(selector,"selector_lever",0,.05,.015);rod(sel,[0,0,0],[0,.242,0],.0117,palette.bronze);
+const sel=g(selector,"selector_lever",0,.05,.015);rod(sel,[0,0,0],[0,.242,0],.0117,instrumentNickel);
 ball(sel,0,.247,0,.029,palette.plastic);c(sel,0,.019,0,.025,.04,palette.dark,16);
 anchors.selector=anchor(sel,"selector_knob",0,.247,0);
+// Engraved travel/throw indices, corresponding to the actual sign of sel.rotation.x.
+// Labels sit flat on the counter outside the full knob/hand envelope.
+function controlLegend(p,text,x,z,w=.050,h=.036,y=.0016){if(typeof document==='undefined')return;const cv=document.createElement('canvas');cv.width=256;cv.height=128;const cx=cv.getContext('2d');cx.fillStyle='#626962';cx.fillRect(0,0,256,128);cx.strokeStyle='#a5a69b';cx.lineWidth=4;cx.strokeRect(3,3,250,122);cx.fillStyle='#e7dfc6';cx.font='bold 56px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(text,128,64);const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;const mat=new T.MeshStandardMaterial({color:0xffffff,map:tx,roughness:.78,metalness:.04});const label=mesh(p,new T.PlaneGeometry(w,h),mat,x,y,z);label.name='actual selector detent engraved '+text;label.rotation.x=-Math.PI/2;label.castShadow=false;return label;}
+controlLegend(desk,'上窗',-.093,.011,.065,.043);controlLegend(desk,'下窗',-.093,.199,.065,.043);
 const slot=g(desk,"central_key_slot",.24,0,.09);
 for(const sx of [-1,1]){bevel(slot,sx*.082,.032,0,.051,.060,.235,palette.dark,.004);bevel(slot,0,.032,sx*.072,.111,.060,.091,palette.dark,.004)}
 const pshape=new T.Shape();pshape.moveTo(-.097,-.105);pshape.lineTo(.097,-.105);pshape.lineTo(.097,.105);pshape.lineTo(-.097,.105);pshape.closePath();
 const hole=new T.Path();hole.moveTo(-.056,-.012);hole.lineTo(-.056,.012);hole.lineTo(.056,.012);hole.lineTo(.056,-.012);hole.closePath();pshape.holes.push(hole);
-const slotFace=mesh(slot,new T.ExtrudeGeometry(pshape,{depth:.006,steps:1,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,curveSegments:1}),palette.steel,0,.064,0);slotFace.rotation.x=-Math.PI/2;
+const slotFace=mesh(slot,new T.ExtrudeGeometry(pshape,{depth:.006,steps:1,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,curveSegments:1}),engravedAlloy,0,.064,0);slotFace.rotation.x=-Math.PI/2;
 // physical aperture through the plate and into desktop, black slot walls rather than a fake surface
 screws(slot,-.080,.080,-.083,.083,.074,.0075);
 anchors.keySlot=anchor(slot,"key_slot",0,.08,0);anchors.keyUnder=anchor(slot,"key_under_plate",0,-.16,0);
@@ -121,7 +135,7 @@ const lampMat=new T.MeshStandardMaterial({color:0x451d17,emissive:0xff3311,emiss
 const lamp61=ball(slot,-.076,.083,.063,.014,lampMat);lamp61.name='v61 pawl warning lens';
 parts.interlock61={lid:lid61,bolt:bolt61,lamp:lamp61};
 const rec=g(desk,"dual_reel_recorder",.818,0,.016);
-const castCase=window.EP07PBR?.make?EP07PBR.make('paint',0x353d3e):standard(0x353d3e,.84,.03);
+const castCase=window.EP07PBR?.make?EP07PBR.make('paint',0x353d3e):standard(0x353d3e,.84,.03);castCase.roughness=.82;castCase.metalness=.04;if(castCase.normalScale)castCase.normalScale.set(.2,.2);
 const faceAlloy=window.EP07PBR?.make?EP07PBR.make('steel',0x6f7772):standard(0x6f7772,.66,.58);
 const headAlloy=standard(0x8b928d,.42,.71),contactAlloy=standard(0x7b7468,.53,.62);
 bevel(rec,0,.112,0,.666,.224,.40,castCase,.014);
@@ -282,7 +296,7 @@ const shadeProfile=[[.035,.185],[.037,.14],[.068,.102],[.105,.061],[.19,.02],[.1
 const shade=mesh(lightRig,new T.LatheGeometry(shadeProfile,48),palette.dark,0,0,0);
 const inner=c(lightRig,0,-.006,0,.184,.005,palette.lamp,48);inner.castShadow=false;
 const rim=tor(lightRig,0,-.004,0,.19,.006,palette.edge,48);rim.rotation.x=Math.PI/2;
-if(ctx.darkboxLight!==false){const L=new T.PointLight(0xe5ddc7,1.78,2.8,2);add(lightRig,L,0,-.07,.012);L.castShadow=false;parts.lamp=L;}
+if(ctx.darkboxLight!==false){const L=new T.PointLight(0xece1c8,2.15,2.8,2);add(lightRig,L,0,-.07,.012);L.castShadow=false;parts.lamp=L;}
 anchors.lamp=anchor(lightRig,"lamp",0,-.08,0);
 anchors.camera=anchor(group,"front_view",0,1.42,2.50);
 anchors.aim=anchor(group,"camera_target",0,1.12,0);

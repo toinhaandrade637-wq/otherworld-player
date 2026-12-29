@@ -29,12 +29,15 @@ vec3 grain=texture2D(map,fcP.zy*ft).rgb*fw.x+texture2D(map,fcP.xz*ft).rgb*fw.y+t
 float broad=fcNoise(fcP.xz*.077+vec2(21.1,42.9));
 float medium=fcNoise(vec2(fcP.x*.19+fcP.z*.125,fcP.y*.21)+vec2(6.7,3.1));
 float slope=1.-smoothstep(.35,.88,abs(normalize(fcN).y));
-float variation=clamp(.94+(broad-.5)*.23+(medium-.5)*.16, .78,1.13);
-float mineral=${natural?'clamp(.80+grain.r*.40,.78,1.12)':'clamp(.80+dot(grain,vec3(.2126,.7152,.0722))*.40,.78,1.12)'};
-diffuseColor.rgb*=variation*mix(1.,mineral,.58+.18*slope);
+float variation=clamp(.98+(broad-.5)*.42+(medium-.5)*.25, .73,1.22);
+float mineral=${natural?'clamp(.69+grain.r*.63,.67,1.21)':'clamp(.69+dot(grain,vec3(.2126,.7152,.0722))*.63,.67,1.21)'};
+diffuseColor.rgb*=variation*mix(1.,mineral,.62+.24*slope);
+float exposed=slope*smoothstep(4.,15.,fcP.y);
+float lum=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,1.,1.045)*lum,exposed*.32);
 #endif`);
  };
- v.customProgramCacheKey=()=>natural?'ep07-fast-natural-coast-v39':'ep07-fast-geologic-coast-v39';
+ v.customProgramCacheKey=()=>natural?'ep07-fast-natural-coast-v41':'ep07-fast-geologic-coast-v41';
 }
 // Exact fast-preview occlusion culling: no change to physical scene, shadows,
  // camera, rules or source materials. A segment between opposite half-spaces
@@ -62,12 +65,14 @@ function entirelyBehindSea38(o,side){
  const high=e[13]*side+a*(a>=0?b.max.x:b.min.x)+c*(c>=0?b.max.y:b.min.y)+d*(d>=0?b.max.z:b.min.z);
  return high<-.10;
 }
-function draw38(camera){
+let skipRedundantMatrixUpdate38=true,inOpticDraw41=false;
+function draw38(camera,reflectedSide=0){
+ if(!inOpticDraw41){if(lensAction41&&lensPose41)applyLensPose41();if(lensPreview41&&!lensPreview41.lastRender&&(!lensPose41||lensPose41.shot==='eye')){inOpticDraw41=true;try{lensPreview41.renderOptical(renderer,camera.position,sky,c=>draw38(c));}finally{inOpticDraw41=false;}}}
  if(quality!=='fast')return renderer.render(scene,camera);
- const changed=[],skipped=[],W=renderer.domElement.width||800;
+ const changed=[],skipped=[],W=renderer.getRenderTarget()?.width||renderer.domElement.width||800;
  camera.updateMatrixWorld(true);
  const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
- const center=new T.Vector3(),seaSide=opaqueSeaSide38(camera),fact=(W*.5)/Math.tan(camera.fov*Math.PI/360)/Math.max(.5,camera.aspect);
+ const center=new T.Vector3(),seaSide=reflectedSide||opaqueSeaSide38(camera),fact=(W*.5)/Math.tan(camera.fov*Math.PI/360)/Math.max(.5,camera.aspect);
  waterOcclusion38.skipped=waterOcclusion38.triangles=0;waterOcclusion38.active=!!seaSide;
  try{
   scene.updateMatrixWorld();
@@ -93,7 +98,10 @@ function draw38(camera){
    v.color.copy(mat.color);v.emissive.copy(mat.emissive);v.emissiveIntensity=mat.emissiveIntensity;v.opacity=mat.opacity;v.visible=mat.visible;
    changed.push([o,mat]);o.material=v;
   });
-  renderer.render(scene,camera);
+  // Reuse the explicit matrix update; restore renderer defaults on exceptions.
+  const oldAuto=scene.matrixWorldAutoUpdate;
+  try{if(skipRedundantMatrixUpdate38)scene.matrixWorldAutoUpdate=false;renderer.render(scene,camera);}
+  finally{scene.matrixWorldAutoUpdate=oldAuto;}
  }finally{for(let [o,m] of changed)o.material=m;for(let o of skipped)o.visible=true;}
 }
 function markBoot(name){bootStatus.marks[name]=performance.now()-appStart;}
@@ -101,7 +109,7 @@ let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerP
 catch(e){bootStatus.phase='error';bootStatus.error='设备未能建立 WebGL 图形环境。请检查浏览器硬件加速，或使用支持 WebGL 的浏览器。';$('loading').textContent=bootStatus.error;throw e;}
 const light38=bootStatus.device==='software-confirmed'||new URLSearchParams(location.search).get('quality')==='fast';
 if(light38)$('quality').value='fast';
-let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false;
+let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false,captureBufferTemporary38=false;
 function bootFrameWait(gl,initial=true){
  if(!gl.fenceSync||!gl.clientWaitSync){gl.finish();return Promise.resolve();}
  const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);if(!f)return Promise.reject(Error('无法建立实际首帧 GPU 完成标记'));gl.flush();
@@ -145,9 +153,9 @@ function redrawAfterResize(){
   const gl=renderer.getContext();try{resizeGLCheck(gl);draw38(cam);markResizeFrame();markPhotoFrame();}catch(e){resizeFailure(viewportRevision,e);}
  });
 }
-renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0x9baaad,.00143);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=true,dive=null,viewFree=false;let mats=createMats(),helpers=sceneHelpers,ctx={THREE:T,renderer,scene,mats,helpers};
-const hemi=new T.HemisphereLight(0xd8e1e2,0x77746a,light38?.63:.48);scene.add(hemi);const hemiB=new T.HemisphereLight(0xcdd8d8,0x686b63,.14);hemiB.position.set(0,-1,0);scene.add(hemiB);const sun=new T.DirectionalLight(0xfff4df,2.05);sun.position.set(90,170,-50);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:2,far:350});sun.shadow.normalBias=.035;scene.add(sun,sun.target);const underside=new T.DirectionalLight(0xd3e0e5,1.35);underside.position.set(-20,-160,100);scene.add(underside);
-const cloudMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{},vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v; float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=.5,t=0.;for(int i=0;i<5;i++){t+=a*n(p);p=p*2.08+3.17;a*=.52;}return t;}void main(){vec3 d=normalize(v);float yy=abs(d.y);vec2 p=d.xz/(.2+yy)*3.;float c=fb(p);vec3 hi=mix(vec3(.075,.13,.16),vec3(.45,.55,.59),smoothstep(.28,.72,c));vec3 lo=vec3(.31,.40,.44);vec3 rgb=mix(lo,hi,pow(yy,.48));gl_FragColor=vec4(rgb,1.); #include <tonemapping_fragment> #include <colorspace_fragment>}`.replaceAll(' #include','\n#include')});const sky=new T.Mesh(new T.SphereGeometry(1800,48,24),cloudMat);scene.add(sky);ctx.sky=sky;
+renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0xa8b8c1,.00130);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=true,dive=null,viewFree=false;let mats=createMats(),helpers=sceneHelpers,ctx={THREE:T,renderer,scene,mats,helpers};
+const hemi=new T.HemisphereLight(0xdce9f6,0x8d918a,light38?.70:.50);scene.add(hemi);const hemiB=new T.HemisphereLight(0xdce9f6,0x8d918a,light38?.70:.50);hemiB.position.set(0,-1,0);scene.add(hemiB);const sun=new T.DirectionalLight(0xfff1dc,2.72);sun.position.set(90,170,-50);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:2,far:350});sun.shadow.normalBias=.035;scene.add(sun,sun.target);const underside=new T.DirectionalLight(0xfff1dc,2.72);underside.position.set(-65,-125,-55);scene.add(underside);
+const cloudMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{},vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v; float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=.5,t=0.;for(int i=0;i<5;i++){t+=a*n(p);p=p*2.08+3.17;a*=.52;}return t;}void main(){vec3 d=normalize(v);float yy=abs(d.y);vec2 p=d.xz/(.2+yy)*3.;float c=fb(p);vec3 hi=mix(vec3(.115,.225,.335),vec3(.62,.69,.72),smoothstep(.28,.72,c));vec3 lo=vec3(.39,.48,.54);vec3 rgb=mix(lo,hi,pow(yy,.48));gl_FragColor=vec4(rgb,1.); #include <tonemapping_fragment> #include <colorspace_fragment>}`.replaceAll(' #include','\n#include')});const sky=new T.Mesh(new T.SphereGeometry(1800,48,24),cloudMat);scene.add(sky);ctx.sky=sky;
 // Procedural overcast lighting probe for painted steel, glass and worn metal.
 const envCanvas=document.createElement('canvas');envCanvas.width=256;envCanvas.height=128;let ex=envCanvas.getContext('2d'),grad=ex.createLinearGradient(0,0,0,128);grad.addColorStop(0,'#a3b6c2');grad.addColorStop(.42,'#c9d2d3');grad.addColorStop(.50,'#9caeb0');grad.addColorStop(.58,'#5a7579');grad.addColorStop(1,'#8ea9b3');ex.fillStyle=grad;ex.fillRect(0,0,256,128);for(let i=0;i<40;i++){ex.fillStyle='rgba(235,240,238,.09)';ex.beginPath();ex.ellipse((i*73)%256,(i*29)%60,15+(i%6)*3,4+(i%5),0,0,Math.PI*2);ex.fill()}let envTex=new T.CanvasTexture(envCanvas);envTex.colorSpace=T.SRGBColorSpace;envTex.mapping=T.EquirectangularReflectionMapping;if(!light38)try{let pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(envTex).texture;pm.dispose()}catch(e){console.warn('IBL fallback',e.message)}
 // Distant three-part coast; separate positive/negative gravity geometry.
@@ -157,9 +165,38 @@ const R=410,st=[];for(let i=0;i<6;i++){let a=Math.PI/2-i*Math.PI/3,px=Math.cos(a
 // Keep geometry and physical nav identity resident. Serialize photograph
 // application and catch faces created while the asynchronous boot pass awaits
 // decoded textures; never dispose shared island cache or active anchors.
-const photoFaceQueue=new Set();let photoDrainBusy=false;
-function enqueuePhotoFace(g){photoFaceQueue.add(g);if(window.ep07?.photoReady)drainPhotoFaces();}
-async function drainPhotoFaces(){if(photoDrainBusy||!window.ep07?.photoReady)return;photoDrainBusy=true;try{while(photoFaceQueue.size){const g=photoFaceQueue.values().next().value;photoFaceQueue.delete(g);if(!g.parent)continue;try{await window.EP07PhotoRock?.apply(g);await window.EP07PhotoPlanks?.apply(g,{THREE:T});lastInput=performance.now();}catch(e){console.warn("EP07 per-face photograph fallback",e.message);}}}finally{photoDrainBusy=false;}}
+const photoFaceQueue=new Set(),photoFaceReports=new Map();let photoDrainBusy=false,photoDrainPromise=null,photoModulesReady=false,photoInitialComplete=false,photoHadFailure=false;
+function enqueuePhotoFace(g){photoFaceQueue.add(g);if(photoModulesReady){if(window.ep07?.photoState!=='fallback')window.ep07.photoState='loading';void drainPhotoFaces();}}
+function finishPhotoFaces(){
+ if(!photoInitialComplete||photoFaceQueue.size)return;
+ window.ep07.photoState=photoHadFailure?'fallback':'prepared';
+ if(photoHadFailure)$('materialStatus').textContent='部分摄影材质未能加载，保留原程序材质';
+ lastInput=performance.now();
+}
+function drainPhotoFaces(){
+ if(photoDrainPromise)return photoDrainPromise;
+ if(!photoModulesReady)return Promise.resolve();
+ photoDrainBusy=true;
+ photoDrainPromise=(async()=>{
+  while(photoFaceQueue.size){
+   const g=photoFaceQueue.values().next().value;
+   await waitForPhotoIdle();
+   if(!g.parent){photoFaceQueue.delete(g);continue;}
+   let rock=null,planks=null,error=null;
+   try{
+    rock=await window.EP07PhotoRock?.apply(g,{beforeApply:waitForPhotoIdle});
+    await waitForPhotoIdle();
+    planks=await window.EP07PhotoPlanks?.apply(g,{THREE:T,beforeApply:waitForPhotoIdle});
+   }catch(e){error=e.message;photoHadFailure=true;console.warn('EP07 per-face photograph fallback',e.message);}
+   photoFaceReports.set(g.uuid,{face:g.name,rock,planks,error});
+   window.ep07.rockResult=[...photoFaceReports.values()].map(q=>q.rock);
+   window.ep07.plankResult=[...photoFaceReports.values()].map(q=>q.planks);
+   window.ep07.photoFaceResults=[...photoFaceReports.values()];
+   photoFaceQueue.delete(g);
+  }
+ })().finally(()=>{photoDrainBusy=false;photoDrainPromise=null;finishPhotoFaces();if(photoFaceQueue.size)void drainPhotoFaces();});
+ return photoDrainPromise;
+}
 let overviewToken=0;
 function invalidateOverview(){overviewToken++;}
 async function gradualOverview(){if(sessionKind==='formal'){toast('正式试炼不开放全环勘景。');return false;}playing=false;if(mode!=='upper')changeMode('upper');const token=++overviewToken;try{for(let i=1;i<=6;i++){if(token!==overviewToken)return false;if(st[i-1].loaded)continue;toast('正在准备总览实体场景 '+i+'/6');await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));if(token!==overviewToken)return false;loadStation(i);}if(token!==overviewToken)return false;setCamera('overview',true);refresh();return true;}catch(e){toast('总览加载未完成：'+e.message);return false;}}
@@ -211,8 +248,27 @@ function directorHoldK4(k,rig){const grip=k.getObjectByName('key.grip');if(!grip
 }
 const cabinLights=[];for(let sign of [1,-1])for(let [x,z,power] of [[-10.95,-.28,7.6],[-7.85,.28,6.5],[-4.75,-.28,7.4],[-1.65,.28,6.7],[1.05,-.28,7.3],[4.55,.28,6.8]]){let l=new T.PointLight(0xeee7d8,power,4.0,2);l.position.set(x,(sign===1?1.25:-2.45)+sign*2.13,shipOffset+z);l.visible=false;ship.add(l);cabinLights.push({light:l,sign})}
 for(let sign of [1,-1])for(let [x,z,power] of [[-10.75,1.85,8],[-8.10,1.85,8],[-5.45,1.85,8],[-10.75,-1.85,8],[-8.10,-1.85,8],[-5.45,-1.85,8],[-1.35,2.35,12],[1.50,2.35,12],[-2.4,3.55,12]]){let l=new T.PointLight(0xece9d9,power*.86,3.8,2);l.position.set(x,(sign===1?1.25:-2.45)+sign*2.15,z+shipOffset);l.visible=false;ship.add(l);cabinLights.push({light:l,sign})}
-const darkboxes=[];for(let sign of [1,-1]){let o=buildDarkBox({...ctx,darkboxBackWall:true});let g=o.group;g.position.set(-2.4,sign===1?1.25:-2.45,5.9);g.rotation.y=Math.PI;if(sign===-1)g.scale.y=-1;ship.add(g);window.applyMaterialPass?.(g);for(let child of g.children){if(child.isGroup&&child.name!=='continuous_steel_counter')batchRecursive(child)}freezeShadows(g);darkboxes.push(o)};const centralTransfer=window.EP07CentralTransfer?.build(ctx,shipObj,darkboxes);const opticPorts40=window.EP07OpticalPortsV40?.install(T,{ship:shipObj,rooms:darkboxes});let opticPreview40=null;let phoneBatches=null,farStatic=null,fixedLocalBatch=null,lastLocalBatchCheck=0;const grounding=window.applyContacts?.(shipObj,{extraGroups:[...darkboxes.map((d,i)=>({group:d.group,face:i===0?'A':'B'})),{group:heroObj.group,face:'A'}],strength:.95});const shipFrame=new T.Group();scene.add(shipFrame);
-ctx.waterOptions={maxReflection:960,reflectionScale:.65};const water=buildWater(ctx);water.sea?.material?.uniforms?.uHorizon?.value?.setRGB(.31,.40,.44);if(water.group)scene.add(water.group);
+const darkboxes=[];for(let sign of [1,-1]){let o=buildDarkBox({...ctx,darkboxBackWall:true});let g=o.group;g.position.set(-2.4,sign===1?1.25:-2.45,5.9);g.rotation.y=Math.PI;if(sign===-1)g.scale.y=-1;ship.add(g);window.applyMaterialPass?.(g);for(let child of g.children){if(child.isGroup&&child.name!=='continuous_steel_counter')batchRecursive(child)}freezeShadows(g);darkboxes.push(o)};const centralTransfer=window.EP07CentralTransfer?.build(ctx,shipObj,darkboxes);const recipientGrips41=window.EP07RecipientGripsV41?.install(T,{ship:shipObj,transfer:centralTransfer});const opticPorts40=window.EP07OpticalPortsV40?.install(T,{ship:shipObj,rooms:darkboxes});
+// Identical fixed task lights, screwed to the actual 2.06m receiving-room
+// header on both gravity faces. They carry no game information and cannot
+// reveal which physical output is active. Avoid computing offscreen lights.
+const receiverTaskLights41=(()=>{
+ const groups=[],mat=new T.MeshStandardMaterial({color:0x52636a,roughness:.62,metalness:.58}),lens=new T.MeshStandardMaterial({color:0xe9e1cf,roughness:.43,metalness:0,emissive:0xf8e9d2,emissiveIntensity:.75});
+ const screwMat=new T.MeshStandardMaterial({color:0x8f9593,roughness:.48,metalness:.78});
+ for(const sign of [1,-1])for(const x of [-.45,.45]){
+  const deck=sign>0?1.25:-2.45,g=new T.Group();g.name='sealed receiver task light actual header mount';ship.add(g);g.position.set(x,deck+sign*2.06,6.8275);g.scale.y=sign;
+  const box=(n,pos,size,m)=>{const q=new T.Mesh(new T.BoxGeometry(...size),m);q.name=n;q.position.set(...pos);q.castShadow=q.receiveShadow=true;g.add(q);return q;};
+  box('bolted header backplate',[0,0,.012],[.28,.09,.024],mat);
+  for(const sx of [-1,1]){const q=new T.Mesh(new T.CylinderGeometry(.009,.009,.014,10),screwMat);q.name='actual M6 fastening';q.position.set(sx*.116,0,.031);q.rotation.x=Math.PI/2;g.add(q);}
+  box('sealed steel cantilever arm',[0,.005,.106],[.072,.045,.17],mat);
+  box('weatherproof cast task light body',[0,-.008,.205],[.27,.071,.115],mat);
+  box('recessed frosted lens',[0,-.045,.205],[.23,.012,.088],lens);
+  const l=new T.PointLight(0xffe8c9,60,2.7,2);l.position.set(0,-.075,.205);l.visible=false;g.add(l);groups.push({g,l,sign});
+ }
+ return groups;
+})();
+let opticPreview40=null,lensPreview41=null,lensAction41=null,lensPose41=null;let phoneBatches=null,farStatic=null,fixedLocalBatch=null,lastLocalBatchCheck=0;const grounding=window.applyContacts?.(shipObj,{extraGroups:[...darkboxes.map((d,i)=>({group:d.group,face:i===0?'A':'B'})),{group:heroObj.group,face:'A'}],strength:.95});const shipFrame=new T.Group();scene.add(shipFrame);
+ctx.waterOptions={maxReflection:960,reflectionScale:.65};ctx.renderReflectionCamera=(vc,side)=>quality==='fast'?draw38(vc,side):renderer.render(scene,vc);const water=buildWater(ctx);water.sea?.material?.uniforms?.uHorizon?.value?.setRGB(.39,.48,.54);if(water.group)scene.add(water.group);
 const whiteObj=EP07ReturnShipV61.build(T),whiteBoat=whiteObj.group;scene.add(whiteBoat);freezeShadows(whiteBoat);whiteBoat.visible=false;let whiteBoarding=null,whiteVisualEpoch=null,whiteVisualAt=0,navEpoch=0,whiteVisualMoving=false,whiteDirectorDeparture=false;
 const routeLayer=new T.Group();scene.add(routeLayer);const whiteDockZ=shipObj.anchors.returnGate[2]-(whiteObj.anchors.gangwayBase[2]+2.10);const boardRoute=new T.Line(new T.BufferGeometry().setFromPoints([V(0,1.37,shipOffset),V(0,1.37,shipObj.anchors.returnGateCabin[2]),V(0,1.37,shipObj.anchors.returnGate[2]),V(0,1.37,whiteDockZ)]),new T.LineBasicMaterial({color:0xe8b66b}));boardRoute.visible=false;ship.add(boardRoute);for(let i=0;i<6;i++){let pts=[];for(let j=0;j<=30;j++){let a=st[i].a-j*Math.PI/90;pts.push(V(R*Math.cos(a),.35,R*Math.sin(a)))}let line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x9ed6cb}));routeLayer.add(line)}routeLayer.visible=false;
 // Reuse the exact EP02 V18 character rig and costumes. One factory caches
@@ -309,7 +365,7 @@ function applyTerminalCamera(fit=false){const v=terminalFrames()[terminalFraming
 window.ep07.getTerminalFraming=()=>terminalFraming;
 window.ep07.setTerminalFraming=(framing='wide')=>{if(camKey!=='terminal'||!terminalFrames()[framing]||window.ep07?.walk?.active||window.ep07?.islandWalk?.active)return false;terminalFraming=framing;viewFree=false;applyTerminalCamera(true);lastInput=performance.now();return true;};
 let technicalTrackBackground=null,technicalTrackActive=false;
-function setCamera(key,force=false){opticPreview40=null;if(technicalTrackActive){cam.layers.set(0);scene.background=technicalTrackBackground;technicalTrackBackground=null;technicalTrackActive=false;}stopStage5Memory();stopStage5RealPalm();releaseEquipmentCamera();if(key!=="cabin")stopCabinPhonePreview();if(sessionKind==='formal'){if(walker?.active)return false;if(!['dock','horizon','vessel'].includes(key)&&!(key==='terminal'&&readState().complete&&walker?.hasWhiteRoster?.())){key='dock';}selected=getStation(readState());}if(key==='terminal'&&camKey!=='terminal')terminalFraming='wide';if(paperDirector?.active&&!paperCameraInternal)paperFollow=false;if(stage2Preview&&!stage2CameraInternal)stage2Follow=false;if(key!=='overview')invalidateOverview();if(!force&&(window.ep07?.walk?.active||window.ep07?.islandWalk?.active))return;cancelMirrorTour();if(key!=='wristscan'&&scanIndex!==null){scanIndex=null;preflight?.clearScan();}cam.fov=52;cam.updateProjectionMatrix();camKey=key;viewFree=false;let s=st[selected-1];loadStation(selected);let lower=mode==='lower',sign=lower?-1:1,base=lower?-2.45:1.25, flip=v=>V(v.x,base+sign*v.y,v.z);
+function setCamera(key,force=false){opticPreview40=null;if(lensAction41){lensAction41.close();lensAction41=null;lensPose41=null;}if(lensPreview41){lensPreview41.dispose();lensPreview41=null;}if(technicalTrackActive){cam.layers.set(0);scene.background=technicalTrackBackground;technicalTrackBackground=null;technicalTrackActive=false;}stopStage5Memory();stopStage5RealPalm();releaseEquipmentCamera();if(key!=="cabin")stopCabinPhonePreview();if(sessionKind==='formal'){if(walker?.active)return false;if(!['dock','horizon','vessel'].includes(key)&&!(key==='terminal'&&readState().complete&&walker?.hasWhiteRoster?.())){key='dock';}selected=getStation(readState());}if(key==='terminal'&&camKey!=='terminal')terminalFraming='wide';if(paperDirector?.active&&!paperCameraInternal)paperFollow=false;if(stage2Preview&&!stage2CameraInternal)stage2Follow=false;if(key!=='overview')invalidateOverview();if(!force&&(window.ep07?.walk?.active||window.ep07?.islandWalk?.active))return;cancelMirrorTour();if(key!=='wristscan'&&scanIndex!==null){scanIndex=null;preflight?.clearScan();}cam.fov=52;cam.updateProjectionMatrix();camKey=key;viewFree=false;let s=st[selected-1];loadStation(selected);let lower=mode==='lower',sign=lower?-1:1,base=lower?-2.45:1.25, flip=v=>V(v.x,base+sign*v.y,v.z);
 if(key==='relay38'){
   if(sessionKind==='director'&&selected===2&&readState().variant==='v3'&&readState().docked)opticPreview40={station:2,side:'original',face:game.senderWindowLayer('original',2,readState().visit),followEye:true};
   // Legacy shot key retained for timeline compatibility; real booth only.
@@ -420,7 +476,14 @@ else if(key==='work'&&mode!=='section'){
 else {let shots=[[V(-39,10,-44),V(4,7,42)],[V(-34,7,-44),V(0,5,42)],[V(36,9,-41),V(-4,5,43)],[V(-45,12,-46),V(1,10,48)],[V(12,8,-44),V(0,9,43)],[V(43,10,-44),V(0,10,48)]];let heroPreset=window.EP07HeroCamera?.get(selected);let pose={hero:heroPreset?[V(...heroPreset.eye),V(...heroPreset.target)]:[V(-49,4.0,-92),V(0,9,47)],shore:[V(14,2.5,27.5),V(0,1.5,6.8)],aerial:[V(-52,48,-54),V(0,0,47)],dock:shots[selected-1],horizon:[V(-56,3.2,-120),V(0,.1,37)],human:[V(-3.5,1.65,8.8),V(0,1.07,19.8)],detail:[V(-2.0,.6,16),V(0,.25,18)]}[key]||[V(-26,7.7,-35),V(2,6,36)];if(mode==='section'){pose=[V(-52,.03,-85),V(1,0,43)];cam.up.set(0,1,0)}else{pose=pose.map(flip);cam.up.set(0,sign,0)}cam.position.copy(local(s,pose[0]));target.copy(local(s,pose[1]))}
 if(key==='hero'){cam.fov=mode==='section'?48:(window.EP07HeroCamera?.get(selected)?.fov||48);cam.updateProjectionMatrix()}if(key==='keys'){cam.fov=59;cam.updateProjectionMatrix()}cam.lookAt(target);renderer.toneMappingExposure=quality==='fast'?1.13:.97;sun.target.position.copy(st[selected-1].up.position);sun.position.copy(sun.target.position).add(V(-65,125,-55));lastInput=performance.now();renderer.shadowMap.needsUpdate=true;sky.position.copy(cam.position)}
 function changeMode(m,force=false){stopStage5Memory();if(sessionKind==='formal'&&(!force||m==='section')){toast('正式试炼由实际角色决定重力面；剖视和任意换层仅供导演勘景。');return false;}if(!force&&(window.ep07?.walk?.active||window.ep07?.islandWalk?.active)){toast('实走人物所属重力面不能由摄影机切换');return}cancelMirrorTour();mode=m;for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('active',b.dataset.mode===m);water.setMode?.(mode);shipObj.animation?.setCutaway?.(m==='section'?'both':'none');setCamera(camKey==='overview'?'dock':camKey,force);refresh()}
-function resize(){let w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);cam.aspect=w/h;if(camKey==='terminal'&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitTerminalFov();if(camKey==='corridor'&&!viewFree&&!window.ep07?.walk?.active){const hf=shipObj.anchors.previewCameras?.corridor?.horizontalFov||98;cam.fov=Math.min(68,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(hf/2))/cam.aspect)));}if((camKey==='vessel'||camKey==='passenger')&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitShipFov((camKey==='passenger'?currentPassengerPose()?.fov:null)??shipInspectionPose(camKey==='vessel'?shipExteriorKind:'passenger').fov,camKey==='passenger'?'passenger':shipExteriorKind);cam.updateProjectionMatrix();let dpr=quality==='high'?Math.min(devicePixelRatio,1.7):quality==='fast'?Math.min(.65,810/w,560/h):Math.min(devicePixelRatio,1.05)*adaptiveScale;const size=renderer.getSize(new T.Vector2()),ratioChanged=Math.abs(renderer.getPixelRatio()-dpr)>1e-6;if(!ratioChanged&&size.x===w&&size.y===h)return;if(ratioChanged)renderer.setPixelRatio(dpr);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false);viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;delete bootStatus.resizeError;lastInput=performance.now();if(window.ep07?.ready&&window.ep07.pauseRender)redrawAfterResize()}window.addEventListener('resize',resize);resize();
+// Software-confirmed SwiftShader only: preserve the exact viewport aspect
+// and real rasterized pixels, with a smaller live drawing-buffer work budget.
+// Normal hardware fast/auto/high retain their previous caps and PBR path.
+function fastPreviewDPR38(w,h,device,sharp=false){
+ const small=device==='software-confirmed'&&!sharp;
+ return Math.min(.65,(small?640:810)/Math.max(1,w),(small?416:560)/Math.max(1,h));
+}
+function resize(){if(captureBufferTemporary38)return;let w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);cam.aspect=w/h;if(camKey==='terminal'&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitTerminalFov();if(camKey==='corridor'&&!viewFree&&!window.ep07?.walk?.active){const hf=shipObj.anchors.previewCameras?.corridor?.horizontalFov||98;cam.fov=Math.min(68,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(hf/2))/cam.aspect)));}if((camKey==='vessel'||camKey==='passenger')&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitShipFov((camKey==='passenger'?currentPassengerPose()?.fov:null)??shipInspectionPose(camKey==='vessel'?shipExteriorKind:'passenger').fov,camKey==='passenger'?'passenger':shipExteriorKind);cam.updateProjectionMatrix();let dpr=quality==='high'?Math.min(devicePixelRatio,1.7):quality==='fast'?fastPreviewDPR38(w,h,bootStatus.device):Math.min(devicePixelRatio,1.05)*adaptiveScale;const size=renderer.getSize(new T.Vector2()),ratioChanged=Math.abs(renderer.getPixelRatio()-dpr)>1e-6;if(!ratioChanged&&size.x===w&&size.y===h)return;if(ratioChanged)renderer.setPixelRatio(dpr);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false);viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;delete bootStatus.resizeError;lastInput=performance.now();if(window.ep07?.ready&&window.ep07.pauseRender)redrawAfterResize()}window.addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());renderer.domElement.addEventListener('pointerdown',e=>{if(run38){if(run38.special||run38.transition)return;run38.playing=false;run38.orbit=true}stopStage5Memory();renderer.domElement.setPointerCapture(e.pointerId);if(sessionKind==='formal'||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||fingers?.size>=2)return;cancelMirrorTour();if(paperDirector?.active)paperFollow=false;if(stage2Preview)stage2Follow=false;drag={x:e.clientX,y:e.clientY,b:e.button};lastInput=performance.now()});renderer.domElement.addEventListener('pointerup',()=>{drag=null});renderer.domElement.addEventListener('pointercancel',()=>{drag=null});renderer.domElement.addEventListener('pointermove',e=>{if(sessionKind==='formal'||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||!drag)return;releaseEquipmentCamera();let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;let delta=cam.position.clone().sub(target),len=delta.length(),up=cam.up.clone().normalize(),right=new T.Vector3().crossVectors(delta,up).normalize();if(drag.b===0){delta.applyAxisAngle(up,-dx*.005);let d2=delta.clone().applyAxisAngle(right,dy*.005);if(Math.abs(d2.clone().normalize().dot(up))<.985)delta=d2;cam.position.copy(target).add(delta)}else{let d=right.multiplyScalar(dx*len*.0015).add(up.multiplyScalar(dy*len*.0015));cam.position.add(d);target.add(d)}cam.lookAt(target);viewFree=true;lastInput=performance.now()});
 // Two-finger scale and pan without forcing a collision or changing game state.
 const fingers=new Map();let pinchPrev=null;
@@ -563,7 +626,7 @@ window.ep07.previewStage5RealPalm=()=>{
 };
 window.ep07.stage5RealPalmState=()=>sessionKind==='director'?stage5RealPalmRun?.director.snapshot()??null:null;
 function drawStage5RealPalm(s,current,now){
- const r=stage5RealPalmRun;if(!r)return;
+ const r=stage5RealPalmRun;if(lensPreview41)return;if(!r)return;
  if(!stage5RealPalmAllowed(s)||Math.abs(s.elapsed-r.at)>.001){stopStage5RealPalm();return;}
  const dt=Math.max(0,Math.min(.10,now-r.last));r.last=now;
  const snap=r.director.sample(run38?.shot==="palm"?0:dt);if(!snap||snap.blocked){stopStage5RealPalm();setCamera("paint");return;}
@@ -761,9 +824,9 @@ function stepInspection(dt){if(inspectionDirector?.active){inspectionDirector.up
 
 // V6.1 director only. A fixed ship balcony receives the crew before the
 // approaching span has landed. Its hinged apron only opens during transit.
-let receivingStage61,shipReceiverTongue61;
+let receivingStage61,shipReceiverTongue61,receiverLiveNav61;
 function installReceivingStage61(){
- const group=new T.Group(),leaves=[],bars=[],sideTongues=[];
+ const group=new T.Group(),leaves=[],bars=[],sideTongues=[],wingSeams=[];
  group.name='V61 paired receiving balconies';ship.add(group);
  const plate=new T.MeshStandardMaterial({color:0x718083,roughness:.79,metalness:.38}),
   metal=new T.MeshStandardMaterial({color:0x40575c,roughness:.62,metalness:.55}),
@@ -782,8 +845,13 @@ function installReceivingStage61(){
   for(const x of [1.22,2.67])part(deck,'stanchion',x,.53,8.61,.059,1.07,.059,metal);
   for(const h of [.51,1.02])part(deck,'outboard rail',1.94,h,8.61,1.47,.048,.05,trim);
   const leaf=new T.Group();deck.add(leaf);leaf.position.set(2.72,.008,0);leaves.push(leaf);
-  part(leaf,'folding threshold',.977,-.046,7.73,1.954,.092,1.84,plate);
-  part(leaf,'anti-slip nose',1.92,.002,7.73,.061,.007,1.82,trim);
+  part(leaf,'folding threshold',.977,-.046,7.8025,1.954,.092,1.695,plate);
+  part(leaf,'anti-slip nose',1.92,.002,7.8025,.061,.007,1.675,trim);
+  // Native hinged heel flap laps the 45 mm shared watergate bearing
+  // clearance after the receiver wing seats. It stays above the shaft.
+  const heel=new T.Group();heel.name='receiver actual inboard seam hinge';leaf.add(heel);heel.position.set(.977,-.003,6.955);wingSeams.push(heel);
+  part(heel,'receiver actual inboard seam tread',0,0,-.030,1.91,.006,.060,plate);
+  for(let x of [-.70,.70])part(leaf,'receiver actual inboard heel hinge',.977+x,.008,6.955,.095,.020,.040,metal);
   for(const z of [6.91,7.7,8.51])part(deck,'hinge',2.71,0,z,.041,.056,.19,metal);
   // The moving bridge and fixed balcony leave a real lateral seam. A
   // miniature anti-slip hinged tongue bears on both surfaces when the guard
@@ -796,16 +864,18 @@ function installReceivingStage61(){
   for(const h of [.49,.99])part(guard,'sliding guard',1.19,h,7.81,.046,.045,1.53,metal);
   for(const z of [7.08,8.54])part(guard,'sliding post',1.19,.49,z,.046,.99,.05,metal);
  }
- return {group,leaves,bars,sideTongues};
+ return {group,leaves,bars,sideTongues,wingSeams};
 }
 function crewWindow61(s,enabled){
  const t=s.elapsed||0,stop=Math.floor((t+34)/180),u=t-stop*180,station=stop%6+1;
  if(!enabled||s.variant!=='v3'){if(receivingStage61)receivingStage61.group.visible=false;return null;}
  const r=receivingStage61||(receivingStage61=installReceivingStage61());r.group.visible=true;
+ if(walker?.nav&&window.EP07ReceiverLiveNavV41&&!receiverLiveNav61)receiverLiveNav61=EP07ReceiverLiveNavV41.bind(T,walker.nav,ship,r,shipReceiverTongue61);
  const active=stop<10&&u<65&&!(stop>=6&&[2,3].includes(station)&&s.solved?.[station-1]);
  const smooth=T.MathUtils.smoothstep;
  const wing=active?Math.max(smooth(u,-15,-13)-smooth(u,-2.5,-.5),smooth(u,30,31.5)-smooth(u,36,38)):0;
  for(const leaf of r.leaves)leaf.rotation.z=(1-wing)*Math.PI/2;
+ const heel=T.MathUtils.smoothstep(wing,.98,.999);for(const flap of r.wingSeams||[])flap.rotation.x=(1-heel)*Math.PI/2;
  const shortActive=!!shipReceiverTongue61&&[1,5].includes(station);
  const through=active?smooth(u,3.8,4.25)-smooth(u,shortActive?28.9:26.14,shortActive?29.3:26.5):0;
  for(const tongue of r.sideTongues)tongue.rotation.z=-(1-through)*Math.PI/2;
@@ -823,7 +893,7 @@ function actorBlocking61(c,k,role,mirror,s,cur){
  const a=shipObj.anchors,lane=(lo?a.candidatePathLower:a.candidatePathUpper)[k].map(x=>V(...x));
  const d=darkboxes[lo?1:0],desk=ship.worldToLocal(d.group.localToWorld(V(0,0,.67)));
  const P=(x,z)=>V(x,h,z),B=(x,z)=>V(x,h+(lo?-.008:.008),z);
- let target=null,foot,yaw,walking=false,crouch=false;
+ let target=null,targetHardware=null,foot,yaw,walking=false,crouch=false;
  const points=lane.slice(0,4);
  // Separate corridor windows. Both receivers pass their actual passenger
  // door while ashore bridges are stowed. Senders enter the staggered lock.
@@ -863,9 +933,9 @@ function actorBlocking61(c,k,role,mirror,s,cur){
     foot=V(...motion.position);yaw=motion.yaw;walking=motion.walking;gaitTime=motion.gaitTime;gaitAmount=motion.gaitAmount;
     const contact=s.events?.find(e=>e.type==='submit'&&e.station===station&&e.route===(lo?'down':'up')&&(e.side||'original')===logical&&s.elapsed>=e.time&&s.elapsed<=Math.max(e.time+1.1,e.confirmAt||e.time));
     if(motion.wetContact)target=(A.wetRailFar||A.wetRail).getWorldPosition(V());
-    else if(!walking&&contact)target=anchor.getWorldPosition(V());
+    else if(!walking&&contact){targetHardware=recipientGrips41?.get(layer,circuit.toLowerCase())||null;target=targetHardware?.anchor.getWorldPosition(V())||anchor.getWorldPosition(V());}
     crouch=station===4&&visit===1&&lo&&u>=6.45&&u<22&&!target;
-    return {foot,lo,yaw:ship.rotation.y+yaw,walking,crouch,target,gaitTime,gaitAmount,wetContact:!!motion.wetContact};
+    return {foot,lo,yaw:ship.rotation.y+yaw,walking,crouch,target,targetHardware,gaitTime,gaitAmount,wetContact:!!motion.wetContact};
    }
   }else if(!c.shortActive&&u>4.25&&u<26.14){
    const A=cur.m.anchors,layer=lo?'lower':'upper',smooth=T.MathUtils.smoothstep;
@@ -898,14 +968,14 @@ function actorBlocking61(c,k,role,mirror,s,cur){
     const route=lo?'down':'up';
     const contact=s.events?.find(e=>e.type==='submit'&&e.station===station&&e.route===route&&
      (e.side||'original')==='original'&&s.elapsed>=e.time&&s.elapsed<=Math.max(e.time+1.1,e.confirmAt||e.time));
-    if(contact)target=anchor.getWorldPosition(V());
+    if(contact){targetHardware=recipientGrips41?.get(layer,game.physicalWindowCircuit('original',station,visit))||null;target=targetHardware?.anchor.getWorldPosition(V())||anchor.getWorldPosition(V());}
     if(!target&&((station===1&&visit===2&&u>10.5&&u<11.22)||
       (station===4&&(visit===1?!lo:lo)&&((u>8&&u<9.3)||(u>17.2&&u<18.75)))||
       (station===2&&!lo&&u>11.6&&u<13.4))){walking=true;gaitTime=u;gaitAmount=1;}
    }
   }
  }
- return {foot,lo,yaw:ship.rotation.y+yaw,walking,crouch,target,gaitTime,gaitAmount};
+ return {foot,lo,yaw:ship.rotation.y+yaw,walking,crouch,target,targetHardware,gaitTime,gaitAmount};
 }
 
 // V39: no virtual feed is allocated to or shown inside a physical darkbox.
@@ -914,6 +984,14 @@ darkboxPhysical38?.fitControlLabels();
 const darkboxAction38=window.EP07DarkboxActionV39?.create(T,{ship:shipObj,rooms:darkboxes,cast:castFactory,actors:ppl,keys:tableKeys});
 window.ep07.darkboxActionStatus=()=>darkboxAction38?.status()||{active:false,certified:false};
 window.ep07.previewPhysicalOptics40=(station=2,side='original')=>{if(sessionKind!=='director'||!opticPorts40||![2,5].includes(station)||!['original','mirror'].includes(side)||walker?.active||window.ep07?.islandWalk?.active)return false;window.ep07.track38?.stop();playing=false;const elapsed=station===2?187:743;selectStation(station);game.seek(elapsed,{replay:true});state=readState();const face=game.senderWindowLayer(side,station,state.visit);syncMirrorSide(face);setCamera('darkbox');opticPreview40={station,side,face};syncWorld(state,performance.now()/1000);const role=EP07Game.PAIRS[station-1][0],actor=ppl.find(o=>o.name===(side==='mirror'?'mirror:':'orig:')+role),head=castFactory.native(actor)?.head;if(!head)return false;const eye=head.localToWorld(V(.032,.105,.093)),m=st[station-1].m,mesh=station===2?m.anchors.v61WetRail.wetTraces[2]:m.anchors.v61RedRail.paintFilms[2],a=mesh.geometry.attributes.position;let nearest=null,dist=Infinity;const aim=ship.localToWorld(V(-1.08,face==='lower'?-3.46:2.26,9.67));for(let i=0;i<a.count;i++){const p=mesh.localToWorld(V().fromBufferAttribute(a,i));if(p.distanceTo(aim)<dist){nearest=p;dist=p.distanceTo(aim);}}cam.position.copy(eye);target.copy(nearest);cam.up.set(0,face==='lower'?-1:1,0);cam.fov=28;cam.updateProjectionMatrix();cam.lookAt(target);cam.updateMatrixWorld(true);viewFree=true;lastInput=performance.now();return{face,side,station,eye:ship.worldToLocal(eye.clone()).toArray(),target:ship.worldToLocal(nearest.clone()).toArray(),certified:false};};
+// QA-only passive optical relay candidate; not bound to a formal rule or button.
+window.ep07.previewLensRelay41=()=>{const q=window.ep07.previewPhysicalOptics40(5,'original');if(!q||q.face!=='upper')return false;const actor=ppl.find(o=>o.name==='orig:cheng'),eye=castFactory.native(actor).head.localToWorld(V(.032,.105,.093));lensPreview41=EP07OpticalLensRelayV41.create(T,{ship:shipObj,room:darkboxes[0],scene,eye,excludeActor:actor});cam.position.copy(eye);target.copy(ship.localToWorld(lensPreview41.lenses.at(-1).position.clone()));cam.up.set(0,1,0);cam.fov=28;cam.updateProjectionMatrix();cam.lookAt(target);cam.updateMatrixWorld(true);viewFree=true;lastInput=performance.now();return{optics:lensPreview41.inspect(),formalCertified:false};};
+window.ep07.lensRelay41Status=()=>lensPreview41?.lastRender||null;
+window.ep07.previewScanPalm41=(options={})=>{if(sessionKind!=='director')return false;const chronological=!!options.chronological;if(!options.preserveTrack)window.ep07.track38?.stop();playing=false;selectStation(5);game.seek(735.2,{replay:true});state=readState();syncWorld(state,performance.now()/1000);if(!window.ep07.previewStage5RealPalm())return false;const dir=stage5RealPalmRun.director;let palmPoint;if(chronological){if(!window.EP07DarkboxScanDataV41)return false;palmPoint=ship.localToWorld(V(...EP07DarkboxScanDataV41.palmTarget));}else{for(let i=0;i<95;i++){let q=dir.sample(.1);if(!q||q.blocked)return false;if(q.elapsed>=742)break;}palmPoint=dir.fx.palm.getWorldPosition(V());}syncMirrorSide('upper');const actor=ppl.find(o=>o.name==='orig:cheng'),room=darkboxes[0],eye=castFactory.native(actor).head.localToWorld(V(.032,.105,.093));room.parts.cell.setObservationSeal({observationOpen:true,communicationOpen:true});lensPreview41=EP07OpticalLensRelayV41.create(T,{ship:shipObj,room,scene,eye,excludeActor:actor});const scanOrigin=V(-4.31,-3.92,7.04),direction=point=>{const d=ship.worldToLocal(point.clone()).sub(scanOrigin),distance=d.length()+.24;d.normalize();return{yaw:Math.atan2(d.x,d.z),pitch:Math.asin(d.y),distance};},scanEnd=direction(palmPoint),stair=st[4].B.anchors.s5BackStairPigment.mesh,att=stair.geometry.attributes.position,scanMid=direction(stair.localToWorld(V().fromBufferAttribute(att,Math.floor(att.count*.8))));lensAction41=EP07DarkboxScanActionV41.create(T,{shipObj,room,cast:castFactory,actor,optics:lensPreview41,scanEnd,scanMid,audit:!chronological,contactTable:chronological?EP07DarkboxScanDataV41.contacts:null});if(!lensAction41)return false;lensPose41={t:0,shot:'outside',chronological};camKey='darkbox';return{palm:ship.worldToLocal(palmPoint.clone()).toArray(),scanEnd,scanMid,formalCertified:false};};
+window.ep07.scanPalm41Seek=(t,shot='eye')=>{if(!lensAction41||!Number.isFinite(t))return false;lensPose41={...lensPose41,t,shot};return applyLensPose41();};
+function applyLensPose41(){if(!lensAction41||!lensPose41)return false;if(lensPose41.chronological){const d=stage5RealPalmRun?.director;if(!d)return false;for(let j=0;j<150;j++){let left=735+lensPose41.t-d.snapshot().elapsed;if(left<1e-6)break;let q=d.sample(Math.min(.1,left));if(!q||q.blocked)return false;}}darkboxes[0].parts.cell.setObservationSeal({communicationOpen:lensPose41.t>=1.7});const q=lensAction41.sample(lensPose41.t);if(!q)return false;if(lensPose41.shot==='eye'){cam.position.copy(ship.localToWorld(V(...q.eye)));target.copy(ship.localToWorld(lensPreview41.lenses.at(-1).position.clone()));cam.up.set(0,1,0);cam.fov=28;}else{const room=darkboxes[0];cam.position.copy(room.group.localToWorld(V(.75,1.94,1.25)));target.copy(room.group.localToWorld(V(.01,1.29,.30)));cam.up.set(0,1,0);cam.fov=49;}cam.updateProjectionMatrix();cam.lookAt(target);cam.updateMatrixWorld(true);viewFree=true;return q;}
+
+
 window.ep07.keyCustodyStatus=()=>sessionKind==='director'?keyCustody38?.status()||{active:false,certified:false}:null;
 function syncCustody38(s,r){
  if(!r||r.shot!=='keycustody'||sessionKind!=='director'||!automatic||walker?.active||window.ep07?.islandWalk?.active)return;
@@ -926,7 +1004,7 @@ function syncCustody38(s,r){
  }
  const x=keyCustody38,previous=x.status().elapsed;
  // Seek uses actual stage boundary poses, never introduces a substitute object.
- for(const u of Object.values(x.stages))if(u>previous+1e-8&&u<r.t-1e-8)x.sample(u,{transportAllowed:true,acceptReceipt:true});
+ let v=previous;const boundaries=Object.values(x.stages);while(v<r.t-1e-8){let u=Math.min(r.t,v+1/60);const cut=boundaries.find(q=>q>v+1e-8&&q<u-1e-8);if(cut!==undefined)u=cut;const a=x.sample(u,{transportAllowed:true,acceptReceipt:true});v=u;if(a.phase==='blocked')break;}
  x.sample(r.t,{transportAllowed:true,acceptReceipt:true});
  if(shuttleDirector.key)shuttleDirector.key.visible=true;
 }
@@ -965,7 +1043,8 @@ if(window.ep07.sleeve61)window.ep07.sleeve61.visible=false;let cur=st[current-1]
  // Director staging only. Runtime true contact is handled by walkActors below.
  // The original/mirror use identical costume/face meshes, never color-coded by truth.
  const activeVisible=peopleOn&&!window.ep07?.walk?.active&&!walker?.hasWhiteRoster?.();
- const blocking61=crewWindow61(s,!openingGatePose&&sessionKind==='director'&&!window.ep07?.walk?.active);
+ const physical61=crewWindow61(s,!openingGatePose);
+ const blocking61=sessionKind==='director'&&!window.ep07?.walk?.active?physical61:null;
  const k4=s.keys?.find(k=>k.id==='K4'),releaseBeat=automatic&&activeVisible&&s.variant==='text'&&current===4&&s.visit===2&&elapsed>=1620&&elapsed<=1624&&k4?.holder==='lin'&&k4.status==='held';
  if(!releaseBeat)restoreDirectorK4();
  const pendingSide=side=>game.isPending(side,current);
@@ -1023,6 +1102,7 @@ if(window.ep07.sleeve61)window.ep07.sleeve61.visible=false;let cur=st[current-1]
     const step=stageBoard61(s,role,k);localFoot=step.foot;w=step.w;lo=false;yaw=step.yaw;target=null;onPath=step.walking;
   }else if(boarded&&whiteBoat.visible&&sessionKind==='director'){const parks={lin:[-1.35,0],cheng:[-2.70,0],ji:[-3.85,-.80],zhou:[-6.35,0],aye:[-4,1],chen:[-5.35,0]};const p=parks[role];localFoot=V(p[0],1.25,p[1]);w=whiteBoat.localToWorld(localFoot.clone());lo=false;yaw=whiteBoat.rotation.y;target=null;}
   castFactory.update(g,{position:w,yaw,layer:lo?'lower':'upper',motionPosition:localFoot,motionFrame:boarded?'return':'ship',kind:dual||target?'hold':onPath?'walk':mark61?(crouch61?'crouch':'idle'):receiving&&lo&&current===4&&s.visit===1&&localT<22?'crouch':sending&&current===3&&localT>=5&&localT<14?'crouch':'idle',hand:'R',handTargetWorld:target,handTargetsWorld:dual,faceTarget:!!target,time:dual?elapsed:mark61?.walking&&!target&&elapsed<1684?mark61.gaitTime:onPath?elapsed:t,amount:mark61?.walking&&!target&&elapsed<1684?mark61.gaitAmount:1,force:!!dual||onPath,visible:activeVisible&&!crossed});
+  if(mark61?.targetHardware&&window.EP07NativeGraspV41){const zhouLow=lo;const L=EP07NativeGraspV41.cylinder(T,mark61.targetHardware.knob,{angle:zhouLow?60:0});if(L)EP07NativeGraspV41.solve(T,castFactory,g,{position:w,yaw,layer:lo?'lower':'upper',kind:'hold',hand:'L',handTargetWorld:L.point,faceTarget:!zhouLow,time:elapsed,force:true,visible:activeVisible&&!crossed},{L});}
   if(current===2&&receiving&&!lo&&s.variant==='v3'&&s.visit===1){
     const elbow=g.getObjectByName('forearm.R');
     if(elbow){
@@ -1045,7 +1125,7 @@ drawCabinPhonePreview(s,current,t);drawStage3Preview(s,current,t);drawStage5Prev
  preflight?.update({station:current,pregame:elapsed===0,director:automatic&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active,complete:!!s.complete&&s.variant==='text',showPrediction:predictionPreview,activeScan:scanIndex!==null&&scanAuthorized});
  if(scanIndex!==null&&scanAuthorized)preflight?.scan(scanIndex,{authorized:true,playerActive:false,time:t});
  for(let k of tableKeys)k.visible=(sessionKind==='director'&&shuttleDirector?.key===k&&!!shuttlePreview)||k===directorHeldK4||k===directorK2?.key||(camKey==='keys'&&automatic)||(s.elapsed??0)===0;figureGroup.visible=peopleOn&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active;// Cap active local practicals at six on the relevant face. Their fixtures remain visible; selection depends on physical distance, not the shot name.
-const localEye=ship.worldToLocal(cam.position.clone()),faceSign=mode==='lower'?-1:1,nearLights=cabinLights.filter(l=>l.sign===faceSign||mode==='section').sort((a,b)=>a.light.position.distanceToSquared(localEye)-b.light.position.distanceToSquared(localEye)).slice(0,6);const lightSet=new Set(nearLights);for(let l of cabinLights)l.light.visible=lightSet.has(l);for(let i=0;i<darkboxes.length;i++){let ob=darkboxes[i],physicalLayer=i===0?'upper':'lower',side=game.senderWindowLayer('original',current,s.visit)===physicalLayer?'original':'mirror',sel=s.selections?.[side]?.route??null,lock=game.windowLockRemaining(side,current)>0,pending=game.isPending(side,current),recorded=(s.events||[]).findLast(e=>e.type==='record'&&e.station===current&&(e.side||'original')===side),recordActive=!!recorded&&s.docked&&elapsed-recorded.time>=0&&elapsed-recorded.time<=.7;
+const localEye=ship.worldToLocal(cam.position.clone()),faceSign=mode==='lower'?-1:1;for(const {g,l,sign} of receiverTaskLights41){const d=localEye.distanceTo(g.position);l.intensity=60*(1-T.MathUtils.smoothstep(d,5.6,7.7));l.visible=(sign===faceSign||mode==='section')&&l.intensity>.025;}const nearLights=cabinLights.filter(l=>l.sign===faceSign||mode==='section').sort((a,b)=>a.light.position.distanceToSquared(localEye)-b.light.position.distanceToSquared(localEye)).slice(0,6);const lightSet=new Set(nearLights);for(let l of cabinLights)l.light.visible=lightSet.has(l);for(let i=0;i<darkboxes.length;i++){let ob=darkboxes[i],physicalLayer=i===0?'upper':'lower',side=game.senderWindowLayer('original',current,s.visit)===physicalLayer?'original':'mirror',sel=s.selections?.[side]?.route??null,lock=game.windowLockRemaining(side,current)>0,pending=game.isPending(side,current),recorded=(s.events||[]).findLast(e=>e.type==='record'&&e.station===current&&(e.side||'original')===side),recordActive=!!recorded&&s.docked&&elapsed-recorded.time>=0&&elapsed-recorded.time<=.7;
   // The lower mirrored sender desk is private. Render its own retained record, selection and locking.
   if(sessionKind==='director'&&s.variant==='v3'&&!stage5MemoryRun){
    const u=elapsed-180*Math.floor((elapsed+34)/180);
@@ -1059,8 +1139,12 @@ const localEye=ship.worldToLocal(cam.position.clone()),faceSign=mode==='lower'?-
  }if(opticPreview40&&!openingGatePose&&run38?.shot!=='keycustody'&&sessionKind==='director'&&s.docked&&current===opticPreview40.station&&!walker?.active&&!window.ep07?.islandWalk?.active){const ob=darkboxes[opticPreview40.face==='lower'?1:0];ob.parts.cell.setObservationSeal({communicationOpen:true});if(opticPreview40.station===2&&opticPreview40.side==='original'&&opticPreview40.face==='upper'){const a=ppl.find(o=>o.name==='orig:zhou'),foot=ob.group.localToWorld(V(-.20,0,.67)),aim=ob.group.localToWorld(V(-.23,0,-.41));castFactory.update(a,{position:foot,yaw:Math.atan2(aim.x-foot.x,aim.z-foot.z),layer:'upper',kind:'idle',force:true,time:elapsed});if(opticPreview40.followEye){const pupil=castFactory.native(a).head.localToWorld(V(.032,.105,.093));cam.position.copy(pupil);target.copy(ship.localToWorld(V(-1.08,2.26,9.67)));cam.up.set(0,1,0);cam.fov=28;cam.updateProjectionMatrix();cam.lookAt(target);cam.updateMatrixWorld(true);}}}
  if(run38?.shot!=='keycustody')darkboxAction38?.sample({state:s,track:run38,enabled:!openingGatePose&&sessionKind==='director'&&automatic&&!walker?.active&&!window.ep07?.islandWalk?.active,physicalFace:game.senderWindowLayer('original',current,s.visit)});let transferRows=(game.pending||[]).filter(q=>q.station===current).map(q=>({side:game.physicalWindowCircuit(q.side||'original',current,s.visit),logicalSide:q.side||'original',route:q.route,progress:Math.max(.02,Math.min(.98,1-(q.confirmAt-elapsed)/Math.max(1,q.confirmAt-(q.acceptedAt??q.startedAt??q.time??elapsed))))}));
  centralTransfer?.update({inspection:!openingGatePose&&automatic&&mode==='section'&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active,playerActive:!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active,docked:!!s.docked,station:current,transfers:transferRows});
- syncCustody38(s,run38);drawStage5Memory(s,current,t);drawStage5RealPalm(s,current,t);phoneBatches?.update(cam,!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active);if(performance.now()-lastLocalBatchCheck>750){lastLocalBatchCheck=performance.now();fixedLocalBatch?.update();for(const q of st)q.passengerLocalBatch?.update();}if(!farStatic&&window.ep07?.photoReady&&window.installEP07FarStatic)farStatic=installEP07FarStatic(T,shipObj);farStatic?.update(cam,!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active);for(let a of st)if(a.loaded)a.farMechanism?.update(cam,!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active);
+ syncCustody38(s,run38);drawStage5Memory(s,current,t);drawStage5RealPalm(s,current,t);phoneBatches?.update(cam,!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active);if(performance.now()-lastLocalBatchCheck>750){lastLocalBatchCheck=performance.now();fixedLocalBatch?.update();for(const q of st)q.passengerLocalBatch?.update();}farStatic?.update(cam,!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active);for(let a of st)if(a.loaded)a.farMechanism?.update(cam,!!window.ep07?.walk?.active||!!window.ep07?.islandWalk?.active);
  // V39: actual physical observation route is unresolved; do not display a remote camera as a window.
+ // Fast reflection is an explicit stationary still operation, never an
+ // automatic background pass at opening, idle, walking, or a moving shot.
+ const calmOutdoor=window.ep07?.ready&&quality==='fast'&&mode!=='section'&&!playing&&!dive&&!run38&&!openingGateMoving()&&!drag&&!pinchPrev&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&!window.ep07?.islandWalk?.pending&&!walkMoving&&['dock','hero','horizon','aerial','shore','work','vessel','passenger'].includes(camKey);
+ ctx.fastReflectionPermitted=!!(calmOutdoor&&ctx.sharpReflectionRequest);ctx.fastReflectionToken=[selected,mode,camKey,elapsed,peopleOn,routeOn,window.ep07?.photoState].join('|');
  applyOpeningGateActors();backdrop.userData.setViewerSide?.(cam.position.y,mode==='section'||dive?.phase==='cross'||run38?.transition||openingGatePose?.phase==='cross');ctx.reflectionMotion=!!(playing||dive||run38?.transition||openingGateMoving());water.setWake?.(hullFrame.getWorldPosition(V(0,0,0)),V(1,0,0).applyAxisAngle(V(0,1,0),p.yaw),EP07VoyageView.speed(elapsed,s.variant,R),shipLength,shipBeam);water.update?.(t,cam,dive?.phase==='cross'||run38?.transition||(openingGatePose?.space!=='ship'||openingGatePose?.cameraMode==='follow')&&openingGatePose?.phase==='cross'?'transit':mode);
 }
 $('tabLook').onclick=()=>{$('lookPanel').classList.remove('hide');$('gamePanel').classList.add('hide');$('tabLook').classList.add('active');$('tabRule').classList.remove('active')};$('tabRule').onclick=()=>{$('lookPanel').classList.add('hide');$('gamePanel').classList.remove('hide');$('tabRule').classList.add('active');$('tabLook').classList.remove('active')};$('overview').onclick=()=>{if(window.ep07?.walk?.active||window.ep07?.islandWalk?.active){toast('退出实走后查看总览');return}gradualOverview()};$('reset').onclick=()=>setCamera(camKey);$('interior').onclick=()=>setCamera('corridor');for(let b of document.querySelectorAll('[data-cam]'))b.onclick=()=>{if(window.ep07?.islandWalk?.active){window.ep07.walkToCamera(b.dataset.cam);return}if(window.ep07?.walk?.active){toast('退出规则实走后切换摄影机');return}if(b.dataset.cam==='cabin'&&camKey==='cabin'&&!cabinPhonePreview&&cabinPhoneAllowed()){window.ep07.previewCabinPhone();return;}if(b.dataset.cam==='terminal'&&version==='text'&&camKey==='terminal'&&!viewFree){window.ep07.setTerminalFraming(terminalFraming==='wide'?'slots':'wide');return;}if(b.dataset.cam==='terminal'&&automatic){game.seek(1668,{replay:true});selected=4;loadStation(4);state=readState();if(mode!=='upper')changeMode('upper');refresh()}if(b.dataset.cam==='passenger'&&camKey!=='passenger')passengerView='towardShore';if(b.dataset.cam==='overview')gradualOverview();else {setCamera(b.dataset.cam);if(b.dataset.cam==='cabin'&&cabinPhoneAllowed())toast('再次点击独立候验室，可检查原电话握取与归位。')}};for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>window.ep07?.islandWalk?.active?window.ep07.walkToFace(b.dataset.mode):changeMode(b.dataset.mode);
@@ -1159,22 +1243,24 @@ $('listen').onclick=()=>{if(!formalSenderSeat()||sessionKind==='formal'&&!playin
  if(sessionKind==='director'&&entry.station===4&&sample.tag.includes('两下敲击')){hear61('tap');toast('四岛录音拟音 · 两响之后，末段已删除。');return}
  if(sessionKind==='director'&&entry.station===1){hear61('old');toast('一岛首班 · 第一响拟音。');return}const segments=(sample.segments||[sample]).filter(q=>Array.isArray(q.waveform)&&q.waveform.length&&Number.isFinite(q.durationSeconds)&&q.durationSeconds>0);if(!segments.length){toast('保留片段记录；该样本没有可复听原声。');return;}try{const ac=new (window.AudioContext||window.webkitAudioContext)(),rate=ac.sampleRate,lengths=segments.map(x=>Math.max(1,Math.round(x.durationSeconds*rate))),buf=ac.createBuffer(1,lengths.reduce((a,b)=>a+b,0),rate),out=buf.getChannelData(0);let offset=0;for(let i=0;i<segments.length;i++){const w=segments[i].waveform,n=lengths[i];for(let j=0;j<n;j++){const k=j/Math.max(1,n-1)*(w.length-1),a=Math.floor(k),f=k-a;out[offset+j]=Math.max(-1,Math.min(1,w[a]*(1-f)+w[Math.min(w.length-1,a+1)]*f));}offset+=n;}const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);activePrivateReplay={src,ac};src.onended=()=>{if(activePrivateReplay?.src===src)activePrivateReplay=null;ac.close();};src.start();toast('播放本窗保留的机关拟音；录音不能验人。');}catch(e){toast('录音暂不可播：'+e.message)}};
 
-$('retry').onclick=()=>{if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active)window.ep07.islandWalk.exit();stopEquipment(true);clearEvidencePlayback();game.reset({auto:automatic,variant:version});navEpoch++;walker?.resetWorldScope?.();whiteVisualEpoch=null;whiteDirectorDeparture=false;state=readState();selected=1;loadStation(1);setCamera('dock');refresh()};$('route').onclick=()=>{if(sessionKind==='formal'){toast('正式试炼不显示内部路径标记');return;}routeOn=!routeOn;routeLayer.visible=routeOn;$('route').classList.toggle('active',routeOn)};$('figures').onclick=()=>{peopleOn=!peopleOn;figureGroup.visible=peopleOn;$('figures').classList.toggle('active',peopleOn)};$('quality').onchange=e=>{quality=e.target.value;adaptiveScale=1;resize();renderer.shadowMap.enabled=quality!=='fast';renderer.shadowMap.needsUpdate=true;ctx.waterOptions.reflectionScale=quality==='fast'?.43:quality==='high'?.90:.65;ctx.waterOptions.maxReflection=quality==='fast'?480:quality==='high'?1280:960;water.setReflection?.(quality!=='fast')};$('collapse').onclick=()=>{document.body.classList.remove('panelOpen');document.body.classList.add('collapsed');resize()};$('unfold').onclick=()=>{if(innerWidth<=720){document.body.classList.toggle('panelOpen');document.body.classList.remove('collapsed')}else document.body.classList.remove('collapsed');resize()};$('clean').onclick=()=>{document.body.classList.toggle('clean');$('clean').classList.toggle('active',document.body.classList.contains('clean'));lastInput=performance.now()};let hdrHandle=null;$('hdr').onclick=()=>{if(window.ep07?.walk?.active){toast('退出实走后切换光照对照');return}try{if(hdrHandle){hdrHandle.restore();hdrHandle=null;$('hdr').classList.remove('active');toast('恢复原本的阴天导演光组')}else{hdrHandle=window.EP07HDR.apply({T,renderer,scene,sky,lightingGain:.50,skyGain:.72,directionalScale:.60,hemisphereScale:.35});$('hdr').classList.add('active');toast('已启用真实摄影HDR环境光 · 与原导演光组独立对照')}lastInput=performance.now();renderer.shadowMap.needsUpdate=true;water.setReflection?.(quality!=='fast')}catch(e){toast('实拍HDR不可用，保留原光组：'+e.message)}};
+$('retry').onclick=()=>{if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active)window.ep07.islandWalk.exit();stopEquipment(true);clearEvidencePlayback();game.reset({auto:automatic,variant:version});navEpoch++;walker?.resetWorldScope?.();whiteVisualEpoch=null;whiteDirectorDeparture=false;state=readState();selected=1;loadStation(1);setCamera('dock');refresh()};$('route').onclick=()=>{if(sessionKind==='formal'){toast('正式试炼不显示内部路径标记');return;}routeOn=!routeOn;routeLayer.visible=routeOn;$('route').classList.toggle('active',routeOn)};$('figures').onclick=()=>{peopleOn=!peopleOn;figureGroup.visible=peopleOn;$('figures').classList.toggle('active',peopleOn)};$('quality').onchange=e=>{quality=e.target.value;adaptiveScale=1;resize();renderer.shadowMap.enabled=quality!=='fast';renderer.shadowMap.needsUpdate=true;ctx.waterOptions.reflectionScale=quality==='fast'?.43:quality==='high'?.90:.65;ctx.waterOptions.maxReflection=quality==='fast'?480:quality==='high'?1280:960;water.setReflection?.(quality!=='fast')};$('collapse').onclick=()=>{document.body.classList.remove('panelOpen');document.body.classList.add('collapsed');resize()};$('unfold').onclick=()=>{if(innerWidth<=720){document.body.classList.toggle('panelOpen');document.body.classList.remove('collapsed')}else document.body.classList.remove('collapsed');resize()};$('clean').onclick=()=>{document.body.classList.toggle('clean');$('clean').classList.toggle('active',document.body.classList.contains('clean'));lastInput=performance.now()};let hdrHandle=null,hdrBusy=false;$('hdr').onclick=async()=>{if(hdrBusy)return;if(window.ep07?.walk?.active||window.ep07?.islandWalk?.active||window.ep07?.islandWalk?.pending){toast('退出实走后切换光照对照');return}try{if(hdrHandle){hdrHandle.restore();hdrHandle=null;$('hdr').classList.remove('active');toast('恢复原本的导演光组')}else{if(!window.EP07HDR){hdrBusy=true;$('hdr').disabled=true;toast('正在载入实拍HDR对照资源');await window.EP07HDRDeferred?.load?.();}if(window.ep07?.walk?.active||window.ep07?.islandWalk?.active||window.ep07?.islandWalk?.pending){toast('HDR已载入；退出实走后可切换');return;}hdrHandle=window.EP07HDR.apply({T,renderer,scene,sky,lightingGain:.50,skyGain:.72,directionalScale:.60,hemisphereScale:.35});$('hdr').classList.add('active');toast('已启用真实摄影HDR环境光 · 与原导演光组独立对照')}lastInput=performance.now();renderer.shadowMap.needsUpdate=true;water.setReflection?.(quality!=='fast')}catch(e){toast('实拍HDR不可用，保留原光组：'+e.message)}finally{hdrBusy=false;$('hdr').disabled=false}};
 $('variant').onchange=e=>{stopPrivateReplay();if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active)window.ep07.islandWalk.exit();stopEquipment(true);clearEvidencePlayback();sessionStore.set(sessionKey(),game.checkpoint());version=e.target.value;let saved=sessionStore.get(sessionKey());if(saved)game.restoreCheckpoint(saved);else game.setVariant(version);game.setAuto(automatic);navEpoch++;walker?.resetWorldScope?.();whiteVisualEpoch=null;whiteDirectorDeparture=false;playing=false;state=readState();selected=getStation(state);loadStation(selected);$('board').textContent=version==='text'?'越界':'登白船';$('rules').textContent=version==='text'?'原舱本人交钥，双端握稳并推到底。每三分钟一站，靠泊30秒；离港同刻不收钥。六把钥匙齐后，归途门开放时由原六人亲自越过离场线。':'图册独立模式：双方真实握持后交钥，遵守靠泊窗口；原六人须实际抵达白船。';setCamera('dock');refresh()};// Local playable hand-off laboratory. Time may be paused explicitly while one person controls three actors.
 const walkActors=new T.Group();scene.add(walkActors);let walker;
 const povArms=new WeakMap();
 function restorePOVArms(model){let prev=povArms.get(model);if(prev){for(const [o,v] of prev)o.visible=v;povArms.delete(model);}}
-function showActualPOVArm(model){let prev=new Map();model.traverse(o=>{if(!o.isMesh)return;prev.set(o,o.visible);let own=o.userData?.jointShell===true&&o.name.endsWith('/R articulated sleeve');for(let p=o;p;p=p.parent)if(['upper arm.R','forearm.R','hand.R'].includes(p.name)){own=true;break;}if(!own)o.visible=false;});povArms.set(model,prev);}
+function showActualPOVArm(model,side='R'){let prev=new Map();model.traverse(o=>{if(!o.isMesh)return;prev.set(o,o.visible);let own=o.userData?.jointShell===true&&o.name.endsWith('/'+side+' articulated sleeve');for(let p=o;p;p=p.parent)if(['upper arm.'+side,'forearm.'+side,'hand.'+side].includes(p.name)){own=true;break;}if(!own)o.visible=false;});povArms.set(model,prev);}
 function poses(){
  if(!walker?.active&&!walker?.hasWhiteRoster?.()){walkActors.visible=false;return}walkActors.visible=peopleOn;let ids=new Set();
  for(let [id,a] of walker.nav.actors){ids.add(id);let model=walkActors.getObjectByName(id);if(!model){model=person(0,id);model.name=id;walkActors.add(model)}
   restorePOVArms(model);const own=walker.active&&walker.actor?.id===id,held=!!(own&&a.hold&&walker.nav.inReach(id,a.hold)),visible=peopleOn&&!a.exited;
   castFactory.updateFromNav(model,walker.nav,a,{time:performance.now()/1000,visible:visible&&(!own||held)});
-  if(held&&visible){const grip=castFactory.navAnchorWorld(walker.nav,a.hold);if(grip&&castFactory.contactError(model,grip,'R')<.035)showActualPOVArm(model);else model.visible=false;}
+  const match=typeof a.hold==='string'?a.hold.match(/station\d+:(upper|lower)(Original|Mirror)Grip/):null,hardware=match?recipientGrips41?.get(match[1],match[2].toLowerCase()):null;
+  if(hardware&&window.EP07NativeGraspV41){const L=EP07NativeGraspV41.cylinder(T,hardware.knob,{angle:0});if(L)EP07NativeGraspV41.solve(T,castFactory,model,{position:model.position.clone(),yaw:model.rotation.y,layer:a.layer,kind:'hold',hand:'L',handTargetWorld:L.point,faceTarget:true,time:performance.now()/1000,force:true,visible:visible&&(!own||held)},{L});}
+  if(held&&visible){const grip=castFactory.navAnchorWorld(walker.nav,a.hold),side=hardware?'L':'R';if(grip&&castFactory.contactError(model,grip,side)<.035)showActualPOVArm(model,side);else model.visible=false;}
  }
  for(let o of walkActors.children)if(!ids.has(o.name))o.visible=false;
 }
-if(window.EP07Walk?.mountProject){walker=EP07Walk.mountProject({T,shipObj,ship,st,darkboxes,game,actorProfile:id=>castFactory.profile(id),getState:readState,getScope:()=>sessionKind,getEpoch:()=>navEpoch,isFormal:()=>sessionKind==='formal',formalRigFor(id){let r=walkActors.getObjectByName(id);if(!r){r=person(0,id);r.name=id;walkActors.add(r);}return r;},formalKeyHeld(a,cfg){return window.ep07.formalKeyRegistry?.held?.(a,cfg)===true;},camera:cam,renderer,toast,loadStation,allowPrivateFeedback:()=>formalSenderSeat(),allowMirrorSeat:()=>sessionKind!=='formal',allowAction:()=>sessionKind!=='formal'&&!(sessionKind==='lab'&&walker?.isWhiteTerminal?.())||formalActionAllowed(),onRoles(list){$('walkRole').replaceChildren(...list.map(r=>{let o=document.createElement('option');o.value=r.key;o.textContent=r.label;return o}));},onEnter(a){cancelMirrorTour();playing=sessionKind==='formal';if(playing){last=performance.now();$('play').textContent='⏸ 暂停规则时钟';}lastInput=performance.now();$('walkControls').classList.remove('hide');$('walk').textContent='退出实走';$('walkNote').textContent=sessionKind==='formal'?'正式实走：1×时钟随行动，暂停时不能移动或操作。':'独立核验：可暂停定位，握持状态独立。';if(!walker?.isTerminal?.())document.querySelector('#walkRole').value='sender';},onExit(){stopPrivateReplay();playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';$('walkControls').classList.add('hide');$('walk').textContent='进入实走';$('walkNote').textContent='自由勘景可穿实体；实走按门、地面、机关碰撞约束。';walkActors.visible=false;if(sessionKind==='formal')setCamera('dock',true);},onActorPose(a){const next=a.layer==='lower'?'lower':'upper';if(next!==mode)syncMirrorSide(next);else water.setMode?.(mode);poses();lastInput=performance.now();},onInput(){lastInput=performance.now()},onCapture(p,event,side='original'){(window.ep07.captureVisualBySide??={})[side]=p;if(side==='original')window.ep07.captureVisual=p;lastInput=performance.now();},onBlur(){playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';},recordSample(cfg){let stn=st[cfg.station-1],a=walker.nav.actors.get(cfg.sender),src=stn?.m?.anchors?.[cfg.station===1?'looseRivet':'centralSlot'];if(!a||!src)return null;let q=src.getWorldPosition(V(0,0,0)),p=walker.nav.world(a),d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z),gain=Math.min(1,3/Math.max(3,d)),waveform=[];for(let k=0;k<384;k++){let t=k/384*1.2,signal=0;for(let tap of [.16,.47]){let z=t-tap-d/343;if(z>=0)signal+=Math.sin(z*2*Math.PI*21)*Math.exp(-z*31)*gain}let u=t-.78-d/343;if(u>=0&&u<.19)signal+=Math.sin(u*2*Math.PI*73+Math.sin(u*39))*Math.sin(u/.19*Math.PI)*gain*.48;waveform.push(Math.round(signal*10000)/10000)}return {tag:'机关拟音样本 · 非人物录音',waveform,description:'基于本站物理声源距离的可回放拟音，仅用于记录状态和声音证据机制验证，不代替剧本演员录音。'};}});window.ep07.walk=walker;
+if(window.EP07Walk?.mountProject){walker=EP07Walk.mountProject({T,shipObj,ship,st,darkboxes,recipientGrips:recipientGrips41,game,actorProfile:id=>castFactory.profile(id),getState:readState,getScope:()=>sessionKind,getEpoch:()=>navEpoch,isFormal:()=>sessionKind==='formal',formalRigFor(id){let r=walkActors.getObjectByName(id);if(!r){r=person(0,id);r.name=id;walkActors.add(r);}return r;},formalKeyHeld(a,cfg){return window.ep07.formalKeyRegistry?.held?.(a,cfg)===true;},camera:cam,renderer,toast,loadStation,allowPrivateFeedback:()=>formalSenderSeat(),allowMirrorSeat:()=>sessionKind!=='formal',allowAction:()=>sessionKind!=='formal'&&!(sessionKind==='lab'&&walker?.isWhiteTerminal?.())||formalActionAllowed(),onRoles(list){$('walkRole').replaceChildren(...list.map(r=>{let o=document.createElement('option');o.value=r.key;o.textContent=r.label;return o}));},onEnter(a){cancelMirrorTour();playing=sessionKind==='formal';if(playing){last=performance.now();$('play').textContent='⏸ 暂停规则时钟';}lastInput=performance.now();$('walkControls').classList.remove('hide');$('walk').textContent='退出实走';$('walkNote').textContent=sessionKind==='formal'?'正式实走：1×时钟随行动，暂停时不能移动或操作。':'独立核验：可暂停定位，握持状态独立。';if(!walker?.isTerminal?.())document.querySelector('#walkRole').value='sender';},onExit(){stopPrivateReplay();playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';$('walkControls').classList.add('hide');$('walk').textContent='进入实走';$('walkNote').textContent='自由勘景可穿实体；实走按门、地面、机关碰撞约束。';walkActors.visible=false;if(sessionKind==='formal')setCamera('dock',true);},onActorPose(a){const next=a.layer==='lower'?'lower':'upper';if(next!==mode)syncMirrorSide(next);else water.setMode?.(mode);poses();lastInput=performance.now();},onInput(){lastInput=performance.now()},onCapture(p,event,side='original'){(window.ep07.captureVisualBySide??={})[side]=p;if(side==='original')window.ep07.captureVisual=p;lastInput=performance.now();},onBlur(){playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';},recordSample(cfg){let stn=st[cfg.station-1],a=walker.nav.actors.get(cfg.sender),src=stn?.m?.anchors?.[cfg.station===1?'looseRivet':'centralSlot'];if(!a||!src)return null;let q=src.getWorldPosition(V(0,0,0)),p=walker.nav.world(a),d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z),gain=Math.min(1,3/Math.max(3,d)),waveform=[];for(let k=0;k<384;k++){let t=k/384*1.2,signal=0;for(let tap of [.16,.47]){let z=t-tap-d/343;if(z>=0)signal+=Math.sin(z*2*Math.PI*21)*Math.exp(-z*31)*gain}let u=t-.78-d/343;if(u>=0&&u<.19)signal+=Math.sin(u*2*Math.PI*73+Math.sin(u*39))*Math.sin(u/.19*Math.PI)*gain*.48;waveform.push(Math.round(signal*10000)/10000)}return {tag:'机关拟音样本 · 非人物录音',waveform,description:'基于本站物理声源距离的可回放拟音，仅用于记录状态和声音证据机制验证，不代替剧本演员录音。'};}});window.ep07.walk=walker;
 whiteBoarding=EP07WhiteBoarding.create(T,{blue:shipObj,white:whiteObj,nav:walker.nav,IslandNav:EP07IslandNav,game,onBoard(a,result){lastInput=performance.now();renderer.shadowMap.needsUpdate=true;}});
 walker.attachWhiteBoarding(whiteBoarding);window.ep07.whiteBoardingStatus=()=>({physical:whiteBoarding.inspect(),roster:walker.whiteStatus(),currentWhite:walker.whiteAboardCount?.()??0});
 $('walk').onclick=()=>{cancelMirrorTour();if(walker.active){walker.exit();setCamera('human');refresh();return}if(walker.hasWhiteRoster?.()){toast('终局原身位置仍保留，请用终局实走继续。');refresh();return}playing=false;if(automatic){const at=(selected-1)*180+8+(selected<=4&&readState().visit===2?1080:0);enterScope('lab',{fresh:true,at,replay:false});toast('独立分站核验样板，不写入正式试炼')}else{stopEquipment(true);selected=getStation(readState());loadStation(selected)}state=readState();if(!state.docked){toast('请推进到下一靠泊班次再进入实走');return}syncWorld(state,performance.now()/1000);walker.enter('sender');$('walkRole').value='sender';$('walkNote').textContent=sessionKind==='formal'?'正式实走：发件人/候验人各自到实际握柄，可交替角色但1×时钟继续。':'独立分站实走验证：可暂停时间定位。';refresh();};
@@ -1213,6 +1299,18 @@ function walkSpawnIsland(nav,group,spec){
  const localEye=group.worldToLocal(V(...spec.eye)),localTarget=group.worldToLocal(V(...spec.target)),p=V(localEye.x,localEye.y-1.66,localEye.z),anchors=group.userData.anchors||{},a=[];
  const push=q=>{if(Array.isArray(q)&&q.length===3&&q.every(Number.isFinite))a.push(q);else if(Array.isArray(q))q.forEach(push);else if(q&&typeof q==='object')Object.values(q).forEach(push);};
  const nominated=window.EP07WalkSpawnMap?.[spec.station]?.[spec.face]?.[spec.cameraKey],special=nominated?.position||nominated;
+ // For actual connected work districts use the dock-rooted path network
+ // instead of arbitrary legal roof/inside-prop camera landing. The candidate
+ // still ray-tests real surfaces; no collision rectangle or teleport by WASD.
+ if(spec.station>=1&&window.EP07IslandRouteNetwork){
+  const island=st[spec.station-1],lane=island?.m?.passenger?.[spec.face==='B'?'lower':'upper'];
+  const foot=lane?.group&&island.m.passenger.active()?group.worldToLocal(lane.group.localToWorld(V(0,0,20.65+lane.extra))).toArray():[0,0,20.6];
+  const paths=[{points:[foot,[foot[0],0,23.8],[foot[0],0,24.3],[0,0,24.3],[0,.10,34],[0,.10,35]]},...(anchors.servicePaths||[]).map(points=>({points})),...(anchors.walkWorkRoutes||[])];
+  if(anchors.netFishingWorkflow?.paths)for(const points of Object.values(anchors.netFishingWorkflow.paths))paths.push({points});
+  const aim=spec.freeView?p.toArray():localTarget.toArray(),found=EP07IslandRouteNetwork.connectedSpawn(nav,paths,aim,{limit:96});
+  if(found.ok)return found;
+  return {ok:false,code:'no_verified_connected_entrance'};
+ }
  // At a manually positioned camera, preserve the actual feet if the ground is
  // immediately below. Otherwise use the verified location associated with shot.
  if(nav.legal(p.x,p.y,p.z,true).ok){const hit=nav.legal(p.x,p.y,p.z,true).position;if(Math.abs(hit[1]-p.y)<.23&&Math.hypot(hit[0]-p.x,hit[2]-p.z)<.01)return nav.findSpawn(p.toArray(),[hit]);}
@@ -1230,14 +1328,14 @@ async function relocateWalk(key,station=null,face=null){
    if(mode==='section'){mode='upper';syncMirrorSide('upper');}
    walkOrdinaryKey=key||oldKey;setCamera(walkOrdinaryKey,true);if(station!==null)loadStation(selected);syncWorld(readState(),performance.now()/1000);
    const spec=getWalkSpec(walkOrdinaryKey),ok=await iw.relocate(spec);
-   if(!ok)throw Error('目的机位暂无经过验证的真实落脚点');return true;
+   if(!ok)throw Error('目的机位暂无经过验证的真实落脚点');if((station!==null&&station!==old.selected)||(face&&face!==old.mode))toast('勘景换岛／换面：这是机位定位，不是玩家跨岛动作。要验证真实路线请沿实际船岸、桥梁行走。');return true;
  }catch(e){walkOrdinaryKey=oldKey;if(automatic&&readState().elapsed!==oldElapsed){game.seek(oldElapsed,{replay:true});state=readState();}restoreWalkView(old);toast(e.message);return false;}finally{walkMoving=false;}
 }
 if(window.EP07IslandWalkUI&&window.EP07IslandNav){
  window.ep07.islandWalk=EP07IslandWalkUI.mount({
   T,camera:cam,canvas:renderer.domElement,Nav:EP07IslandNav,canInspect:()=>sessionKind!=='formal',getStation:()=>selected,getMode:()=>mode,getWalkSpec,findIslandSpawn:walkSpawnIsland,
   getShipGroup(face){return (face==='B'?shipObj.lower:shipObj.upper).layer;},
-  createShipNav(face,spec){if(sessionKind==='formal')return null;const n=spec?.station||selected,a=st[n-1],passenger=automatic&&getStation(readState())===n&&a?.m?.passenger?.active?.()?a.m.passenger:null;return window.EP07FreeShipNav?.create(T,shipObj,face,{darkboxes,whiteObj,passenger,passengerFrame:a?.mg,passengerLane:passenger?.[face==='B'?'lower':'upper']});},
+  createShipNav(face,spec){if(sessionKind==='formal')return null;const n=spec?.station||selected,a=st[n-1],passenger=automatic&&getStation(readState())===n&&a?.m?.passenger?.active?.()?a.m.passenger:null;return window.EP07FreeShipNav?.create(T,shipObj,face,{darkboxes,whiteObj,receiverStage:receivingStage61,receiverShort:shipReceiverTongue61,passenger,passengerFrame:a?.mg,passengerLane:passenger?.[face==='B'?'lower':'upper']});},
   getPassengerLink(selection){if(sessionKind==='formal')return null;const n=selection?.station||selected,a=st[n-1],p=a?.m?.passenger;if(!automatic||window.ep07?.walk?.active||getStation(readState())!==n||!p?.active?.()||!shipObj.anchors.passengerGateOpen)return null;return {station:n,face:selection?.face,frame:a.mg,provider:p,lane:p[selection?.face==='B'?'lower':'upper'],open:()=>p.active()&&shipObj.anchors.passengerGateOpen};},
   onContinuousCross(){walkOrdinaryKey='passenger';camKey='islandwalk';lastInput=performance.now();refresh();},
   getIsland(id,face){loadStation(id);return st[id-1][face]?.group||null;},
@@ -1245,7 +1343,7 @@ if(window.EP07IslandWalkUI&&window.EP07IslandNav){
   let m=st[id-1]?.m,lane=m?.[face==='B'?'lower':'upper'],groups=lane?.bank?[lane.bank]:[];
   // Actual docking geometry only. No invisible bridge, no pass-through window.
   const fullyDocked=!!lane?.moving?.visible&&lane.pieces?.length===3&&lane.pieces.every((p,i)=>Math.abs(p.position.y)<.01&&Math.abs(p.position.z+(13/3)*(i+.5))<.025);
-  if(fullyDocked){groups.push(...lane.pieces);if(m.shipHardware)groups.push(m.shipHardware);}
+  if(fullyDocked){groups.push(...lane.pieces);if(m.shipHardware)groups.push(m.shipHardware);if(receivingStage61?.group.visible)groups.push(receivingStage61.group);if(shipReceiverTongue61?.group.visible)groups.push(shipReceiverTongue61.group);}
   const passenger=m?.passenger;if(automatic&&getStation(readState())===id&&passenger?.active?.()&&shipObj.anchors.passengerGateOpen){const q=passenger[face==='B'?'lower':'upper'];if(q?.group)groups.push(q.group);const plate=(id===4&&face==='B'?shipObj.alternatePassengerPlates:shipObj.passengerPlates)?.[face==='B'?1:0];if(plate)groups.push(plate);for(const g of shipObj.passengerGates||[])if(g.face===face&&g.g)groups.push(g.g);}
   // Other real solid mechanism groups at the shore: static gear/ladder,
   // real ice cart (only when docked), and the unique B-side sign.
@@ -1422,10 +1520,12 @@ for(const [ch,row] of scenes61.entries()){
 // Added to tail to preserve every existing 0..78 track ID and portal mapping.
 path38(0,'开局连续物理调度 · 十二人','岸门复制一次 · 同12实体过原跳板登蓝船 · 实际候验与3秒样片 · 回候验室 · 同12第二幕换位 · 原位准备10秒。非正式主钟，部分前置尚未认证。',0,EP07OpeningSequence.duration(T,shipObj),'opening',{step:3});
 path38(0,'蓝船 · 3秒机关剖视教学','剖视教学：实心标接实体轨道，独立样例钥遇实际挡板退回；非玩家视野，不动正式钥、不计分。',0,3,'opening-sample',{step:4});
-path38(3,'二岛 · 周之之的原钥交给程希','同一真钥实际从槽口到夹爪、轨道、伸缩出口与接收者。导演核验，不计分；正式观察和双柄尚未认证。',193.95,199.88,'keycustody',{station:2,visit:1,berth:180,sender:'zhou',receiver:'cheng',face:'upper'});
+path38(3,'二岛 · 周之之的原钥交给程希','同一真钥实际从槽口到夹爪、轨道、伸缩出口与接收者。导演核验，不计分；双手实体握具和原钥实物预演；完整正式玩家与私窗观察仍未认证。',193.95,200.23,'keycustody',{station:2,visit:1,berth:180,sender:'zhou',receiver:'cheng',face:'upper'});
+path38(6,'程希 · 真实目镜扫视与拨挡','导演核验，不计分：挡片后实际远轨、背梯与纪衡原生红掌；同一物理扫描轮、眼位、皮肤贴合与连续脚点，再回原拨挡。',735,746,'scanoptic41',{station:5,visit:1,berth:720,sender:'cheng',receiver:'ji',face:'upper'});
 function stop38(){
  if(!run38)return;
  const r=run38;if(r.transition){r.face=mode;r.transition=null;syncMirrorSide(r.face);pose38();}run38=null;
+ if(r.shot==='scanoptic41'){lensAction41?.close();lensAction41=null;lensPose41=null;lensPreview41?.dispose();lensPreview41=null;syncMirrorSide('upper');setCamera('darkbox');}
  if(r.shot==='keycustody'){keyCustody38?.reset();if(shuttleDirector?.dispose()){keyCustody38=null;shuttleDirector=null;}centralTransfer?.setInspection(false);syncMirrorSide('upper');setCamera('darkbox');}
  playing=false;pauseEnd61=null;whiteDirectorDeparture=false;exitFilm61=null;
  stopStage5Memory();stopStage5RealPalm();cancelOpeningGate();
@@ -1434,8 +1534,9 @@ function stop38(){
  lastInput=performance.now();
 }
 function start38(id){
- const p=paths38[id];if(!p||!is61(readState())||(p.shot==='keycustody'&&sessionKind!=='director'))return false;
+ const p=paths38[id];if(!p||!is61(readState())||(['keycustody','scanoptic41'].includes(p.shot)&&sessionKind!=='director'))return false;
  stop38();
+ if(p.shot==='scanoptic41'){if(!window.ep07.previewScanPalm41({chronological:true,preserveTrack:true}))return false;run38={...p,t:0,speed:1,playing:true,lastPresented:performance.now(),special:true};sample38(0);refresh();return true;}
  if(shuttlePreview&&!restoreShuttleDirector())return false;
  if(p.station){
   stopEquipment(true);cancelMirrorTour();clearEvidencePlayback();playing=false;
@@ -1454,7 +1555,7 @@ function start38(id){
 }
 function sample38(sec){
  const r=run38;if(!r||r.transition||!Number.isFinite(sec))return;
- const t=sec>=r.duration-1e-6?r.duration:T.MathUtils.clamp(sec,0,r.duration),back=t<r.t-1e-6;
+ const t=sec>=r.duration-1e-6?r.duration:T.MathUtils.clamp(sec,0,r.duration),back=t<r.t-1e-6;if(r.shot==='scanoptic41'){if(back&&!window.ep07.previewScanPalm41({chronological:true,preserveTrack:true}))return false;run38=r;r.t=t;lensPose41={...lensPose41,t,shot:t>=2.8&&t<=6.4&&!(t>=4.55&&t<4.95)?'eye':'outside'};if(!applyLensPose41()){r.playing=false;return false;}if(t>=r.duration)r.playing=false;lastInput=performance.now();return;}
  if(back&&r.shot==='keycustody'){keyCustody38?.reset();darkboxAction38?.restore();game.seek(r.at,{replay:true});state=readState();r.t=0;syncWorld(state,r.at);}
  if(back&&['gate','swap','palm','opening','opening-sample'].includes(r.shot)){
   // Their physical solvers only move forward. Rebuild from this cut, never
@@ -1479,7 +1580,7 @@ function sample38(sec){
  if(t>=r.duration)r.playing=false;
 }
 function pose38(){
- const r=run38;if(!r||!r.station||r.orbit||r.transition)return;
+ const r=run38;if(!r||!r.station||r.orbit||r.transition||r.shot==='scanoptic41')return;
  const sign=r.face==='lower'?-1:1;
  cam.up.set(0,sign,0);
  if(r.shot==='keycustody'){
@@ -1490,7 +1591,14 @@ function pose38(){
    if(k){target.copy(k.getWorldPosition(V()));cam.position.copy(target).add(V(-.72,.48,1.12).transformDirection(ship.matrixWorld).multiplyScalar(1.4));}cam.up.set(0,1,0);cam.fov=49;
   }else{
    if(technicalTrackActive){cam.layers.set(0);scene.background=technicalTrackBackground;technicalTrackBackground=null;technicalTrackActive=false;}centralTransfer.setInspection(false);
-   if(r.t>=5.22){cam.position.copy(ship.localToWorld(V(1,3.23,8.25)));target.copy(ship.localToWorld(V(-.45,2.26,7.03)));cam.up.set(0,1,0);cam.fov=44;}
+   if(r.t>=5.22){
+     const anchor=k?.getWorldPosition(V())||ship.localToWorld(V(-.45,2.26,7.03)),q=ship.worldToLocal(anchor.clone());
+     // Same actor and key, side-on 3/4 view along the true portal face.
+     // Keep hand, opening and shoulder in the same shot.
+     const blend=T.MathUtils.smoothstep(r.t,5.60,5.93);
+     cam.position.copy(ship.localToWorld(q.clone().add(V(-.70+.12*blend,.34-.12*blend,.78-.18*blend))));
+     target.copy(ship.localToWorld(q.clone().add(V(0,.10,.045))));cam.up.set(0,1,0);cam.fov=44;
+   }
    else{const q=darkboxPhysical38?.cameraPose('upper','keyAction');if(q){cam.position.copy(q.eye);target.copy(q.target);cam.up.copy(q.up);cam.fov=q.fov;}}
   }
  }else if(r.shot==='receive'){
@@ -1566,24 +1674,94 @@ function tick38(dt){
 }
 window.ep07.track38={
  list:()=>paths38.map(p=>({...p})),start:start38,stop:stop38,
- state:()=>{const r=run38;return r&&{id:r.id,t:r.t,playing:r.playing,speed:r.speed,face:r.face,booth:r.shot==='send'?(game.senderWindowLayer('original',r.station,r.visit)===r.face?'original':'mirror'):null,dual:!!r.station&&r.shot!=='keycustody',slowDevice:bootStatus.device==='software-confirmed'&&Number(bootStatus.marks.firstRenderCPU)>700,duration:r.duration,custodyPhase:r.shot==='keycustody'?keyCustody38?.status().phase:null,preflightStage:openingGatePose?.preflightStage||null,preflightCaption:openingGatePose?.sampleStatus?.caption||null,prepareElapsed:openingGatePose?.prepareElapsed??null,transition:r.transition?{elapsed:r.transition.t,duration:r.transition.plan.duration,to:r.transition.toFace}:null}},
+ state:()=>{const r=run38;return r&&{id:r.id,t:r.t,playing:r.playing,speed:r.speed,face:r.face,booth:r.shot==='send'?(game.senderWindowLayer('original',r.station,r.visit)===r.face?'original':'mirror'):null,dual:!!r.station&&!['keycustody','scanoptic41'].includes(r.shot),slowDevice:bootStatus.device==='software-confirmed'&&Number(bootStatus.marks.firstRenderCPU)>700,duration:r.duration,custodyPhase:r.shot==='keycustody'?keyCustody38?.status().phase:null,preflightStage:openingGatePose?.preflightStage||null,preflightCaption:openingGatePose?.sampleStatus?.caption||null,prepareElapsed:openingGatePose?.prepareElapsed??null,transition:r.transition?{elapsed:r.transition.t,duration:r.transition.plan.duration,to:r.transition.toFace}:null}},
  seek:sample38,
  toggle(){const r=run38;if(!r||r.transition)return;if(r.t>=r.duration)sample38(0);r.playing=!r.playing;r.lastPresented=performance.now();lastInput=performance.now()},
  speed(n){if(run38&&!run38.transition&&[.5,1,1.5,2].includes(n))run38.speed=n},
- flip(continuous=false){if(!run38?.station||run38.transition||run38.shot==='keycustody')return false;if(continuous)return startTrackFlip38();run38.orbit=false;syncMirrorSide(run38.face=run38.face==='lower'?'upper':'lower');pose38();lastInput=performance.now();return true;}
+ flip(continuous=false){if(!run38?.station||run38.transition||['keycustody','scanoptic41'].includes(run38.shot))return false;if(continuous)return startTrackFlip38();run38.orbit=false;syncMirrorSide(run38.face=run38.face==='lower'?'upper':'lower');pose38();lastInput=performance.now();return true;}
 };
 
-fixedLocalBatch=window.EP07ExactLocalBatch?.fixed(T,centralTransfer);window.ep07.fixedLocalBatchStats=()=>fixedLocalBatch?.stats()||null;const boot=performance.now();bootStatus.phase='geometry';markBoot('stationBuildStart');loadStation(1);markBoot('stationBuildDone');setCamera('dock');water.setReflection?.(false);syncWorld(state,0);refresh();window.ep07.photoReady=false;window.ep07.photoState='loading';await presentInitialFrame();bootStatus.resizePending=false;setTimeout(()=>{water.setReflection?.(quality!=='fast');lastInput=performance.now()},500);$('loading').classList.add('hide');window.ep07.ready=true;window.ep07.firstReady=performance.now()-appStart;window.ep07.photoReady=false;window.ep07.getBootStatus=()=>({...bootStatus,marks:{...bootStatus.marks},photo:window.ep07.photoState});
+fixedLocalBatch=window.EP07ExactLocalBatch?.fixed(T,centralTransfer);window.ep07.fixedLocalBatchStats=()=>fixedLocalBatch?.stats()||null;const boot=performance.now();bootStatus.phase='geometry';markBoot('stationBuildStart');loadStation(1);markBoot('stationBuildDone');setCamera('dock');water.setReflection?.(false);syncWorld(state,0);refresh();window.ep07.photoReady=false;window.ep07.photoState='loading';await presentInitialFrame();bootStatus.resizePending=false;setTimeout(()=>{water.setReflection?.(quality!=='fast');if(quality!=='fast')lastInput=performance.now()},500);$('loading').classList.add('hide');window.ep07.ready=true;window.ep07.firstReady=performance.now()-appStart;window.ep07.photoReady=false;window.ep07.getBootStatus=()=>({...bootStatus,marks:{...bootStatus.marks},photo:window.ep07.photoState});
 // Do not parse 10MB of photo scripts immediately after the "ready" signal
 // while the operator is starting a route or crossing layers. While waiting,
 // the same actual model remains usable with honest procedural materials.
-function photoLoadBusy(){let choosingRoute=false;try{if(window.parent!==window){const d=window.parent.document,p=d.getElementById('studio-panel'),list=d.getElementById('pathList');choosingRoute=!!(p&&!p.hidden&&list&&list.offsetParent!==null);}}catch(_){}return !!(choosingRoute||run38||playing||dive||openingGateMoving()||drag||pinchPrev||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||performance.now()-lastInput<2200);}
-async function loadPhotographyWhenIdle(){if(photoLoadBusy()){setTimeout(loadPhotographyWhenIdle,800);return;}try{await window.EP07DeferredPhoto?.load?.();if(window.EP07PhotoPBR){let r=await EP07PhotoPBR.apply(ship,{kinds:['wood','metal'],select(m,o,k){if(k==='wood')return 'wood';if(m.name==='EP07 hull paint'||m.name==='EP07 exterior deck paint'||m.name==='EP07 hero painted steel')return 'metal';return null}});window.ep07.photoResult=r;let rock=window.EP07PhotoRock?await EP07PhotoRock.apply(upperGroup):null;let rockB=window.EP07PhotoRock?await EP07PhotoRock.apply(lowerGroup):null;window.ep07.rockResult=[rock,rockB];let planks=window.EP07PhotoPlanks?await EP07PhotoPlanks.apply(upperGroup,{THREE:T}):null;let planksB=window.EP07PhotoPlanks?await EP07PhotoPlanks.apply(lowerGroup,{THREE:T}):null;window.ep07.plankResult=[planks,planksB];window.ep07.cabinMaterialResult=await shipObj.cabinReady;if(window.installEP07PhoneInstances&&!phoneBatches){phoneBatches=installEP07PhoneInstances(T,shipObj);window.ep07.phoneBatches=phoneBatches;}window.ep07.photoReady=true;window.ep07.photoState='prepared';markBoot('photoSetupComplete');drainPhotoFaces();$('materialStatus').textContent='实拍PBR · '+r.materials+' 个船体材质 / 一岛扫描岩壁 / 栈道木纹；其余程序材质';lastInput=performance.now()}}catch(e){window.ep07.cabinMaterialResult=await shipObj.cabinReady;if(window.installEP07PhoneInstances&&!phoneBatches){phoneBatches=installEP07PhoneInstances(T,shipObj);window.ep07.phoneBatches=phoneBatches;}window.ep07.photoReady=true;window.ep07.photoState='fallback';markBoot('photoFallback');drainPhotoFaces();window.ep07.photoResult={ok:false,error:e.message};$('materialStatus').textContent='摄影材质未能加载，已保留程序材质';console.warn('EP07 photo material fallback',e.message)}}setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy});
+function photoLoadBusy(){let choosingRoute=false;try{if(window.parent!==window){const d=window.parent.document,p=d.getElementById('studio-panel'),list=d.getElementById('pathList');choosingRoute=!!(p&&!p.hidden&&list&&list.offsetParent!==null);}}catch(_){}return !!(captureBufferTemporary38||ctx.photoCaptureBusy||choosingRoute||run38||playing||dive||openingGateMoving()||drag||pinchPrev||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||window.ep07?.islandWalk?.pending||walkMoving||performance.now()-lastInput<2200);}
+// Yield a real input/event task before each decode/apply batch. Do not
+// perform the next mutation if walking/route selection started during decode.
+async function waitForPhotoIdle(){
+ await new Promise(r=>setTimeout(r,0));
+ while(photoLoadBusy())await new Promise(r=>setTimeout(r,350));
+}
+async function installPhotoBatches(){
+ await waitForPhotoIdle();
+ if(window.installEP07PhoneInstances&&!phoneBatches){try{phoneBatches=installEP07PhoneInstances(T,shipObj);window.ep07.phoneBatches=phoneBatches;}catch(e){console.warn('EP07 optional phone batching fallback',e.message);}}
+ await waitForPhotoIdle();
+ if(window.installEP07FarStatic&&!farStatic){try{farStatic=installEP07FarStatic(T,shipObj);}catch(e){console.warn('EP07 optional far batching fallback',e.message);}}
+}
+async function loadPhotographyWhenIdle(){
+ if(photoLoadBusy()){setTimeout(loadPhotographyWhenIdle,800);return;}
+ try{
+  await window.EP07DeferredPhoto?.load?.(waitForPhotoIdle);
+  if(!window.EP07PhotoPBR||!window.EP07PhotoRock||!window.EP07PhotoPlanks)throw Error('摄影材质模块未完整加载');
+  await waitForPhotoIdle();
+  const r=await EP07PhotoPBR.apply(ship,{kinds:['wood','metal'],beforeApply:waitForPhotoIdle,select(m,o,k){if(k==='wood')return 'wood';if(m.name==='EP07 hull paint'||m.name==='EP07 exterior deck paint'||m.name==='EP07 hero painted steel')return 'metal';return null}});
+  window.ep07.photoResult=r;
+  window.ep07.cabinMaterialResult=await shipObj.cabinReady;
+  await installPhotoBatches();
+  // The queue already contains both first-island faces. Do not run a global
+  // upper/lower apply in addition to the same per-face work.
+  photoModulesReady=true;
+  await drainPhotoFaces();
+  photoInitialComplete=true;window.ep07.photoReady=true;
+  markBoot('photoSetupComplete');$('materialStatus').textContent='实拍PBR · '+r.materials+' 个船体材质 / 一岛扫描岩壁 / 栈道木纹；其余程序材质';
+  finishPhotoFaces();
+ }catch(e){
+  window.ep07.cabinMaterialResult=await shipObj.cabinReady;
+  await installPhotoBatches();
+  photoHadFailure=true;photoInitialComplete=true;window.ep07.photoReady=true;window.ep07.photoState='fallback';markBoot('photoFallback');window.ep07.photoResult={ok:false,error:e.message};$('materialStatus').textContent='摄影材质未能加载，已保留程序材质';console.warn('EP07 photo material fallback',e.message);
+  // Failed modules cannot drain a queue; leave geometry intact and label it.
+ }
+}
+setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setSingleMatrixUpdateForQA=(enabled)=>{skipRedundantMatrixUpdate38=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();bootStatus.phase='context-lost';bootStatus.error='WebGL 图形上下文丢失，等待恢复';playing=false;window.ep07.pauseRender=true;toast('图形上下文丢失，场景资料保留，等待恢复');});
-renderer.domElement.addEventListener('webglcontextrestored',()=>{bootStatus.phase='interactive';bootStatus.error=null;resizeFailedRevision=-1;viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;window.ep07.pauseRender=false;renderer.shadowMap.needsUpdate=true;water.setReflection?.(quality!=='fast');lastInput=performance.now();toast('图形上下文恢复，继续当前机位');});
-window.ep07.draw=()=>{state=readState();if(openingGateRunning()&&run38?.special)applyOpeningGateFrame(performance.now());sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:performance.now()/1000);pose38();renderer.shadowMap.needsUpdate=true;draw38(cam);markResizeFrame();markPhotoFrame();refresh();return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}};
-// Capture the rendered scene synchronously, before the default framebuffer is discarded.
-window.ep07.capture=(sharp=true)=>{water.setCaptureMode?.(sharp===true);try{window.ep07.draw();return renderer.domElement.toDataURL('image/png')}finally{water.setCaptureMode?.(false)}};
+renderer.domElement.addEventListener('webglcontextrestored',()=>{bootStatus.phase='interactive';bootStatus.error=null;resizeFailedRevision=-1;viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;window.ep07.pauseRender=false;renderer.shadowMap.needsUpdate=true;ctx.fastReflectionFailed=false;water.setReflection?.(quality!=='fast');lastInput=performance.now();toast('图形上下文恢复，继续当前机位');});
+window.ep07.draw=()=>{state=readState();if(openingGateRunning()&&run38?.special)applyOpeningGateFrame(performance.now());sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:performance.now()/1000);pose38();renderer.shadowMap.needsUpdate=true;draw38(cam);if(!captureBufferTemporary38){markResizeFrame();markPhotoFrame();refresh();}return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}};
+// A sharp software still is rendered at the former actual fast buffer
+// limit, not an enlarged copy of the preview. Keep this temporary buffer
+// outside the public display-resize lifecycle; the restored live frame owns
+// a new revision and must really render/fence before reported presented.
+function prepareCaptureBuffer38(sharp){
+ if(captureBufferTemporary38||sharp!==true||quality!=='fast'||bootStatus.device!=='software-confirmed'||!window.ep07?.ready||initialFrameWaiting||bootStatus.resizePending||resizePresentFlight)return null;
+ const size=renderer.getSize(new T.Vector2()),prior=renderer.getPixelRatio(),dpr=fastPreviewDPR38(size.x,size.y,bootStatus.device,true);
+ if(dpr<=prior+1e-6)return null;
+ const spec={prior,dpr,width:size.x,height:size.y};
+ captureBufferTemporary38=true;bootStatus.captureBufferPending=true;
+ try{renderer.setPixelRatio(dpr);return spec;}
+ catch(e){captureBufferTemporary38=false;bootStatus.captureBufferPending=false;renderer.setPixelRatio(prior);throw e;}
+}
+function restoreCaptureBuffer38(spec){
+ if(!spec)return;
+ // Keep the real high-resolution frame on the canvas until the next
+ // rendering opportunity. Restore the smaller backing store and submit
+ // its actual render in the SAME task, rather than leave a cleared canvas
+ // while the caller downloads the PNG. This is not a cached image overlay.
+ const run=()=>{
+  captureBufferTemporary38=false;bootStatus.captureBufferPending=false;
+  try{
+   // Existing resize owns DPR, projection, viewport revision and pending
+   // lifecycle; it also observes any viewport/quality change during capture.
+   resize();lastInput=performance.now();
+   const gl=renderer.getContext();resizeGLCheck(gl);fastRenderBusy();draw38(cam);queueFastFence();markResizeFrame();markPhotoFrame();
+  }catch(e){try{renderer.setPixelRatio(spec.prior);}catch(_){}resizeFailure(viewportRevision,e);console.warn('EP07 sharp preview restoration',e.message);}
+ };
+ try{requestAnimationFrame(run);}catch(_){run();}
+}
+window.ep07.capture=(sharp=true)=>{
+ lastInput=performance.now();ctx.photoCaptureBusy=true;ctx.sharpReflectionRequest=sharp===true;water.setCaptureMode?.(sharp===true);let spec=null;
+ try{spec=prepareCaptureBuffer38(sharp);window.ep07.draw();const png=renderer.domElement.toDataURL('image/png');if(quality==='fast')lastFastCompleted=performance.now();window.ep07.lastCaptureBuffer={requestedSharp:sharp===true,actualWidth:renderer.getContext().drawingBufferWidth,actualHeight:renderer.getContext().drawingBufferHeight,temporarySharp:!!spec};return png;}
+ finally{ctx.photoCaptureBusy=false;lastInput=performance.now();ctx.sharpReflectionRequest=false;ctx.fastReflectionPermitted=false;if(quality==='fast'&&water.sea?.material?.uniforms?.uHasReflection)water.sea.material.uniforms.uHasReflection.value=0;water.setCaptureMode?.(false);restoreCaptureBuffer38(spec);}
+};
+
 if($('scanWrist'))$('scanWrist').onclick=()=>{if(!automatic||window.ep07?.walk?.active||window.ep07?.islandWalk?.active)return;stopEquipment(true);clearEvidencePlayback();playing=false;selected=1;loadStation(1);game.seek(0,{replay:true});state=readState();scanIndex=scanIndex===null?0:(scanIndex+1)%12;syncWorld(state,performance.now()/1000);setCamera('wristscan');toast('导演腕环触点检查 '+(scanIndex+1)+'/12 · 不参与身份判定');refresh();};
 if($('predictionPreview'))$('predictionPreview').onclick=()=>{if(!automatic||!readState().complete||window.ep07?.walk?.active||window.ep07?.islandWalk?.active)return;predictionPreview=!predictionPreview;setCamera('routechart');refresh();};
 if($('equipmentDemo'))$('equipmentDemo').onclick=toggleEquipment;if($('inspectCarrier'))$('inspectCarrier').onclick=()=>window.ep07.previewInspection();
@@ -1606,10 +1784,11 @@ const ADAPTIVE_SETTLE_MS=280;
 // Software WebGL must not queue another whole scene while the preceding
 // native frame is still executing. A non-blocking fence leaves portal clicks
 // and the path scheduler free to respond; no change to the actual geometry.
-let fastFrameFence=null;
-function fastRenderBusy(){if(!fastFrameFence)return false;const gl=renderer.getContext();try{if(gl.isContextLost()){fastFrameFence=null;return false;}const result=gl.clientWaitSync(fastFrameFence,0,0);if(result===gl.TIMEOUT_EXPIRED)return true;gl.deleteSync(fastFrameFence);}catch(_){}fastFrameFence=null;return false;}
+let fastFrameFence=null,lastFastCompleted=performance.now();
+function fastRenderBusy(){if(!fastFrameFence)return false;const gl=renderer.getContext();try{if(gl.isContextLost()){fastFrameFence=null;return false;}const result=gl.clientWaitSync(fastFrameFence,0,0);if(result===gl.TIMEOUT_EXPIRED)return true;if(result===gl.ALREADY_SIGNALED||result===gl.CONDITION_SATISFIED)lastFastCompleted=performance.now();gl.deleteSync(fastFrameFence);}catch(_){}fastFrameFence=null;return false;}
 function queueFastFence(){if(quality!=='fast'||fastFrameFence)return;const gl=renderer.getContext();if(!gl.fenceSync||!gl.clientWaitSync)return;try{fastFrameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}catch(_) {fastFrameFence=null;}}
-let slowSamples=0,fastSamples=0;let fps=0,frames=0,lastFPS=performance.now(),nextHUD=0,last=performance.now(),renderEvery=0,lastRender=0;
+let slowSamples=0,fastSamples=0;let fps=0,frames=0,lastFPS=performance.now(),nextHUD=0,last=performance.now(),renderEvery=0,lastRender=performance.now();
+window.ep07.framePacingState=()=>({quality,lastRenderAge:Math.max(0,performance.now()-lastRender),lastGpuCompletionAge:Math.max(0,performance.now()-lastFastCompleted),fastFencePending:!!fastFrameFence});
 let adaptivePose=null,adaptiveMoving=false,adaptiveLastMotion=performance.now(),adaptiveWindowStart=adaptiveLastMotion,adaptiveWindowFrames=0,adaptiveMovingFPS=null,adaptiveRestoreCount=0,adaptiveQuality=quality;
 function resetAdaptiveWindow(now){adaptiveWindowStart=now;adaptiveWindowFrames=0;slowSamples=fastSamples=0;adaptiveMovingFPS=null;}
 function adaptiveMotion(now){
@@ -1657,7 +1836,7 @@ function sampleAdaptiveMovingFrame(now,moving){
  adaptiveWindowFrames=0;adaptiveWindowStart=now;
 }
 window.ep07.getAdaptiveResolutionState=()=>({quality,scale:adaptiveScale,moving:adaptiveMoving,quietMs:Math.max(0,performance.now()-adaptiveLastMotion),restoreCount:adaptiveRestoreCount,movingFPS:adaptiveMovingFPS,dpr:renderer.getPixelRatio(),resizePending:bootStatus.resizePending});
-function frame(now){requestAnimationFrame(frame);// RAF timestamp may lag an input handler's performance.now(); use one monotonic wall-clock sample for both.
+function frame(now){requestAnimationFrame(frame);if(captureBufferTemporary38)return;// RAF timestamp may lag an input handler's performance.now(); use one monotonic wall-clock sample for both.
 let clockNow=Math.max(last,performance.now()),rawDt=(clockNow-last)/1000,dt=Math.min(.25,rawDt);last=clockNow;
 if(cabinPhonePreview||stage3Preview&&stage3Preview.clock<4)lastInput=now;updateEquipment(dt);stepInspection(dt);updatePaperDirector(dt);if(window.ep07?.islandWalk?.active){playing=false;window.ep07.islandWalk.update(dt)}if(sessionKind==='formal'||sessionKind==='lab'&&walker?.isWhiteTerminal?.()){
  if(playing&&(sessionKind!=='formal'||formalPreflightCertified()&&walker?.formalRosterSnapshot?.()?.allSame)){try{
@@ -1679,7 +1858,7 @@ if(cabinPhonePreview||stage3Preview&&stage3Preview.clock<4)lastInput=now;updateE
  }catch(e){console.error(e);playing=false}state=readState();if(stage2Preview&&stage2Allowed()){stage2DirectorBeat(state);if((state.elapsed??0)>=200.8-.001){playing=false;$('play').textContent='▶ 剧情演示';}}let cur=getStation(state);if(cur!==selected&&camKey!=='dispatch'){selected=cur;loadStation(cur);setCamera('dock')}if(state.complete||state.failed){playing=false;$('play').textContent='▶ 剧情演示'} }}
 
 const adaptiveNow=performance.now(),moving=adaptiveMotion(adaptiveNow),restoredResolution=recoverStoppedResolution(adaptiveNow,moving);
-if(window.ep07.pauseRender){resetAdaptiveWindow(adaptiveNow);return;}if(fastRenderBusy())return;if(!restoredResolution&&now-lastRender<(quality==='fast'?Math.max(65,renderEvery):renderEvery))return;if(!playing&&!equipmentRun?.paused&&equipmentRun){lastInput=now;}if(!restoredResolution&&!playing&&!whiteVisualMoving&&!whiteDirectorDeparture&&!dive&&!run38?.playing&&!run38?.transition&&!openingGateMoving()&&!shuttlePreview&&!stage5MemoryRun&&!stage5RealPalmRun&&!drag&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&now-lastInput>1500&&now-lastRender<1800)return;lastRender=now;if(run38){const n=performance.now(),step=Math.min(.12,Math.max(0,(n-run38.lastPresented)/1000));run38.lastPresented=n;tick38(step);}applyMirrorFrame(now);sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:now/1000);pose38();tickShuttleDirector(now/1000);if(walker?.active||walker?.hasWhiteRoster?.()){poses();if(walker.active&&(sessionKind==='formal'&&!state.docked&&!walker.isTerminal?.()||whiteVisualMoving&&walker.isWhiteTerminal?.()&&walker.actor?.frame==='white'))walker.followActorCamera?.();}try{if(playing&&now-lastInput>200&&Math.floor(now/500)!==Math.floor((now-dt*1000)/500))renderer.shadowMap.needsUpdate=true;draw38(cam);queueFastFence();markResizeFrame();markPhotoFrame();}catch(e){if(bootStatus.resizePending)resizeFailure(viewportRevision,e);console.error(e);return}frames++;sampleAdaptiveMovingFrame(performance.now(),moving);if(now-lastFPS>1500){fps=Math.round(frames*1000/(now-lastFPS));frames=0;lastFPS=now;$('perf').textContent='当前 '+fps+' FPS（设备实测） · '+st.filter(v=>v.loaded).length+'/6 站 · '+ renderer.info.render.calls+' draws';}
+if(window.ep07.pauseRender){resetAdaptiveWindow(adaptiveNow);return;}if(fastRenderBusy())return;if(!restoredResolution&&now-lastRender<(quality==='fast'?Math.max(65,renderEvery):renderEvery))return;if(!playing&&!equipmentRun?.paused&&equipmentRun){lastInput=now;}if(!restoredResolution&&!playing&&!whiteVisualMoving&&!whiteDirectorDeparture&&!dive&&!run38?.playing&&!run38?.transition&&!openingGateMoving()&&!shuttlePreview&&!stage5MemoryRun&&!stage5RealPalmRun&&!drag&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&now-lastInput>1500&&now-Math.max(lastRender,quality==='fast'?lastFastCompleted:0)<1800)return;lastRender=now;if(run38){const n=performance.now(),step=Math.min(.12,Math.max(0,(n-run38.lastPresented)/1000));run38.lastPresented=n;tick38(step);}applyMirrorFrame(now);sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:now/1000);pose38();tickShuttleDirector(now/1000);if(walker?.active||walker?.hasWhiteRoster?.()){poses();if(walker.active&&(sessionKind==='formal'&&!state.docked&&!walker.isTerminal?.()||whiteVisualMoving&&walker.isWhiteTerminal?.()&&walker.actor?.frame==='white'))walker.followActorCamera?.();}try{if(playing&&now-lastInput>200&&Math.floor(now/500)!==Math.floor((now-dt*1000)/500))renderer.shadowMap.needsUpdate=true;draw38(cam);queueFastFence();markResizeFrame();markPhotoFrame();}catch(e){if(bootStatus.resizePending)resizeFailure(viewportRevision,e);console.error(e);return}frames++;sampleAdaptiveMovingFrame(performance.now(),moving);if(now-lastFPS>1500){fps=Math.round(frames*1000/(now-lastFPS));frames=0;lastFPS=now;$('perf').textContent='当前 '+fps+' FPS（设备实测） · '+st.filter(v=>v.loaded).length+'/6 站 · '+ renderer.info.render.calls+' draws';}
 if(now>nextHUD){refresh();nextHUD=now+250}}
 requestAnimationFrame(frame);
 })().catch(e=>{console.error(e);let el=document.getElementById('loading');if(el)el.textContent='场景启动失败：'+e.message});

@@ -19,7 +19,7 @@ console.log('duration',c.duration,'reported',EP07ShipWaterSwap.duration(T,Q.ship
 let legal=0,bad=[];
 for(let face of ['A','B']){
  let nav=EP07FreeShipNav.create(T,Q.shipObj,face,{darkboxes:Q.darkboxes});
- for(let p of c.phases){let route=face==='A'?[p.fromB,p.toA]:[p.fromA,p.toB];
+ for(let p of c.phases){let route=[p.fromA,p.toA,p.fromB,p.toB].filter(r=>r.face===(face==='A'?'upper':'lower'));
   for(let r of route)for(let j=1;j<r.base.length;j++){let a=r.base[j-1],b=r.base[j],l=a.distanceTo(b),n=Math.ceil(l/.12);
    for(let i=0;i<=n;i++){let q=a.clone().lerp(b,i/n);if(q.z>6.63)continue;
     const v=nav.legalLocal(q.x,q.z);legal++;if(!v.ok)bad.push({f:face,role:p.role,lane:r.lane,q:q.toArray(),code:v.code});
@@ -52,7 +52,7 @@ for(let p of c.phases){for(let i=0;i<=Math.ceil((p.exit-p.entry+0.22)/.0333);i++
  const ce=S.worldToLocal(r.eye.clone()),ca=S.worldToLocal(r.aim.clone()),d=ca.clone().sub(ce).normalize();ray.set(r.eye,d.applyQuaternion(S.getWorldQuaternion(new T.Quaternion())));ray.near=.08;ray.far=ce.distanceTo(ca)-.22;
  if(ray.intersectObjects(nearby.map(z=>z.o),false)[0])cameraHits++;
  }}
-const start=c.sample(0),end=c.sample(c.duration);assert(start.rows.every(r=>r.face===(r.id.startsWith('orig')?'lower':'upper')));assert(end.rows.every(r=>r.face===(r.id.startsWith('orig')?'upper':'lower')));assert(start.rows.length===12&&end.rows.length===12);assert(c.finish());
+const start=c.sample(0),end=c.sample(c.duration);assert(start.rows.every(r=>r.face===((r.id.startsWith('orig')!==(r.id.endsWith(':aye')||r.id.endsWith(':ji')))?'lower':'upper')));assert(end.rows.every(r=>r.face===((r.id.startsWith('orig')!==(r.id.endsWith(':aye')||r.id.endsWith(':ji')))?'upper':'lower')));assert(start.rows.length===12&&end.rows.length===12);assert(c.finish());
 console.log('CROSS',JSON.stringify({rowCount,maxRootStep,maxQuat,pairHeadMin,pairBodyMin,footCrossings:[...footCrossings],cameraHits,collision:collision.length,first:collision.slice(0,10)}));
 if(bad.length||collision.length||cameraHits||maxRootStep>.25||maxQuat>.4||pairHeadMin<.45)process.exit(1);
 process.exit(0)

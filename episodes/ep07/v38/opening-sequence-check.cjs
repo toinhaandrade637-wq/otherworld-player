@@ -10,7 +10,7 @@ if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Pro
 
 setTimeout(()=>{const assert=require('node:assert/strict'),T=THREE,c=EP07OpeningSequence.create(T,{station:Q.st[0],shipObj:Q.shipObj,actors:Q.ppl,castFactory:Q.castFactory,centralTransfer:Q.centralTransfer,setSampleHardware(on,u=-7,cell=1){Q.crewWindow61({elapsed:u,variant:'v3',solved:[]},on);for(const d of Q.darkboxes)d.parts.cell.setCellEntry(on?cell:1)}});
 assert(c.ok,c.reason);c.start();console.log('cuts',c.cuts,'swapD',EP07ShipWaterSwap.duration(T,Q.shipObj));
-const rows=c.rowIDs,dt=1/30;let old=null,boardMin=Infinity,swapMin=Infinity,demoMin=Infinity,maxContinuity=0,seam=[],stageChanged=[],prepStart=null,prepMax=0,boardCount=0,swapCount=0,prepCount=0,near=[],lastStage='',formalNever=true;
+const rows=c.rowIDs,dt=1/30;let old=null,boardMin=Infinity,swapMin=Infinity,demoMin=Infinity,readyMin=Infinity,maxContinuity=0,seam=[],stageChanged=[],prepStart=null,prepMax=0,boardCount=0,swapCount=0,prepCount=0,near=[],lastStage='',formalNever=true;
 const gameBefore=JSON.stringify(Q.game.currentState());
 for(let t=0;t<=c.duration+.04;t+=dt){
  const q=c.sample(Math.min(c.duration,t));if(!q)throw Error('sample absent');const stage=q.preflightStage;
@@ -22,6 +22,7 @@ for(let t=0;t<=c.duration+.04;t+=dt){
    const d=Math.hypot(a.foot.x-b.foot.x,a.foot.z-b.foot.z);if(d<min){min=d;pair=[a.id,b.id]}}
   if(stage==='board-blue'||stage==='deploy-boardwalk'){if(min<boardMin){boardMin=min;near.push({stage,t,min,pair})}boardCount++}
   if(stage==='walk-to-sample'||stage==='return-to-candidate'){if(min<demoMin){demoMin=min;near.push({stage,t,min,pair})}}
+  if(stage==='walk-to-ready'){readyMin=Math.min(readyMin,min);}
   if(stage==='blue-watergate'){if(min<swapMin){swapMin=min;near.push({stage,t,min,pair})}swapCount++}
   if(stage.startsWith('prepare')||stage==='long-cue'){if(!prepStart)prepStart=Object.fromEntries(q.rows.map(a=>[a.id,a.foot.clone()]));for(const a of q.rows)prepMax=Math.max(prepMax,a.foot.distanceTo(prepStart[a.id]));prepCount++}
  }
@@ -31,5 +32,5 @@ for(let t=0;t<=c.duration+.04;t+=dt){
  // are independent. Sample controller is a unique real entity, never formal key.
  if(Math.round(t*30)%15===0)c.applyActors(q,true);
 }
-const st=c.state();console.log(JSON.stringify({boardMin,swapMin,demoMin,maxContinuity,prepMax,boardCount,swapCount,prepCount,stageChanged,near:near.slice(-8),seam:seam.filter(a=>a.jump).slice(0,10),state:st,gameUnchanged:JSON.stringify(Q.game.currentState())===gameBefore,formalNever}));
-assert(boardMin>.55,'boarding actor collision');assert(swapMin>.55,'swap actor collision');assert(demoMin>.55,'sample actor collision');assert(prepMax<1e-8,'prep movement');assert(st.sameRigs&&st.count===12&&formalNever,'identity/clock');assert(JSON.stringify(Q.game.currentState())===gameBefore,'game changed');c.finish();c.dispose();process.exit(0)},500);
+const st=c.state();console.log(JSON.stringify({boardMin,swapMin,demoMin,readyMin,maxContinuity,prepMax,boardCount,swapCount,prepCount,stageChanged,near:near.slice(-8),seam:seam.filter(a=>a.jump).slice(0,10),state:st,gameUnchanged:JSON.stringify(Q.game.currentState())===gameBefore,formalNever}));
+assert(boardMin>.55,'boarding actor collision');assert(swapMin>.55,'swap actor collision');assert(demoMin>.55,'sample actor collision');assert(readyMin>.55,'final first-station placement collision');assert(maxContinuity<.15,'discontinuous actor root');assert(prepMax<1e-8,'prep movement');assert(st.sameRigs&&st.count===12&&formalNever,'identity/clock');assert(JSON.stringify(Q.game.currentState())===gameBefore,'game changed');c.finish();c.dispose();process.exit(0)},500);

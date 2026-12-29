@@ -1,0 +1,25 @@
+global.Option=class{};global.Path2D=class{constructor(){return noop}};
+const fs=require('fs'),vm=require('vm');global.window=global;global.self=global;let no=()=>{},noop=new Proxy(no,{get:(o,k)=>k in o?o[k]:noop,apply:()=>noop});const el=()=>new Proxy({width:1120,height:640,style:{},classList:noop,children:[],clientWidth:1120,clientHeight:640,dataset:{},options:[],append(x){this.children.push(x)},appendChild(x){this.append(x);return x},getContext(){return new Proxy({measureText:()=>({width:130}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),canvas:this},{get:(o,k)=>o[k]||noop})},value:'1',querySelector:()=>null,querySelectorAll:()=>[],textContent:''},{get:(o,k)=>k in o?o[k]:noop})
+const elems={};global.document={body:el(),documentElement:el(),createElement:el,createElementNS:el,getElementById:id=>elems[id]??=el(),querySelector:()=>null,querySelectorAll:()=>[],addEventListener:no,removeEventListener:no};Object.assign(global,{Image:class{addEventListener(){}},location:{search:'?qa=1'},devicePixelRatio:1,innerWidth:1100,innerHeight:640,addEventListener:no,removeEventListener:no,matchMedia:()=>({matches:false,addEventListener:no}),requestAnimationFrame:no,ResizeObserver:class{observe(){}},cancelAnimationFrame:no})
+let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
+name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
+if(name==='main.js')code=code.replace('await presentInitialFrame();','window.Q={camKey:()=>camKey,crewWindow61,actorBlocking61,drawStage5RealPalm,stageBoard61,target,syncWorld,selectStation,game,whiteBoarding,ppl,darkboxes,shipObj,ship,centralTransfer,castFactory,st,whiteObj,whiteBoat,setCamera,changeMode,refresh};window.ep07.ready=true;return;')
+vm.runInThisContext(code,{filename:name})
+if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Proxy({domElement:el(),getPixelRatio:()=>1,getSize:()=>({x:1100,y:640}),getContext:()=>({getExtension:()=>null}),shadowMap:{},capabilities:{getMaxAnisotropy:()=>4}},{get:(o,k)=>o[k]||noop})}};THREE.PMREMGenerator=class{fromEquirectangular(){return {texture:null}}dispose(){}}}
+}
+
+
+setTimeout(()=>{const T=THREE,assert=require('node:assert/strict'),ship=Q.ship,V=(...x)=>new T.Vector3(...x),c=EP07OpeningSequence.create(T,{station:Q.st[0],shipObj:Q.shipObj,actors:Q.ppl,castFactory:Q.castFactory,centralTransfer:Q.centralTransfer,setSampleHardware(on,u=-7,cell=1){Q.crewWindow61({elapsed:u,variant:'v3',solved:[]},on);for(const d of Q.darkboxes)d.parts.cell.setCellEntry(on?cell:1)}});assert(c.ok,c.reason);c.start();
+let q=c.sample(c.cuts.readyStart);c.syncHardware(q);ship.updateWorldMatrix(true,true);const I=EP07IslandNav,report={samples:0,failures:[],maxSeam:0,prepareDrift:0,roles:[],physicalCertification:false};
+const ready=c.readyRoutes;
+for(const [id,r] of ready){const sign=r.face==='lower'?-1:1,frame=new T.Group();frame.scale.y=sign;ship.add(frame);frame.updateWorldMatrix(true,true);
+ const nav=I.create(T,frame,{extraGroups:[ship],radius:.25,height:Q.castFactory.profile(id).height,minHeight:0,step:.085,maxSlope:38,bounds:[-13,5,-1,9]});
+ const row=q.rows.find(a=>a.id===id);report.maxSeam=Math.max(report.maxSeam,V(...row.local).distanceTo(V(...r.route.points[0])));
+ for(const p of r.route.points){let a=nav.legal(p[0],p[1]*sign,p[2]);report.samples++;if(!a.ok)report.failures.push({id,p,a});}
+ ship.remove(frame);}
+let prep=c.sample(c.cuts.prepareStart);c.syncHardware(prep);ship.updateWorldMatrix(true,true);
+const before=new Map(prep.rows.map(r=>[r.id,r.foot.clone()]));
+for(let t=c.cuts.prepareStart;t<=c.cuts.prepareEnd;t+=1/30){q=c.sample(t);for(const r of q.rows)report.prepareDrift=Math.max(report.prepareDrift,r.foot.distanceTo(before.get(r.id)));}
+for(const [id,r] of ready){const row=prep.rows.find(a=>a.id===id),sign=r.face==='lower'?-1:1,frame=new T.Group();frame.scale.y=sign;ship.add(frame);frame.updateWorldMatrix(true,true);const n=I.create(T,frame,{extraGroups:[ship],radius:.25,height:Q.castFactory.profile(id).height,minHeight:0,step:.085,maxSlope:38,bounds:[row.local[0]-2,row.local[0]+2,row.local[2]-2,row.local[2]+2]});const legal=n.legal(row.local[0],row.local[1]*sign,row.local[2]);if(!legal.ok)report.failures.push({id,prep:true,legal});report.roles.push({id,face:row.face,type:r.type,local:row.local,rigUUID:c.actor(id).uuid,legal:legal.ok});ship.remove(frame);}
+report.assignment=Q.game.privateAssignment(1,1);for(const [id,r] of ready){const side=id.startsWith('orig:')?'original':'mirror',expected=r.type==='sender'?report.assignment[side].senderLayer:report.assignment[side].recipientLayer;if(r.face!==expected)report.failures.push({id,code:'wrong_native_assignment_face',face:r.face,expected});}report.duration=c.duration;report.clock=c.state().formalClockStarted;console.log(JSON.stringify({...report,failures:report.failures.slice(0,15),errorCount:report.failures.length}));c.dispose();assert(!report.failures.length&&report.maxSeam<.05&&report.prepareDrift<1e-8&&!report.clock);process.exit(0);
+},500);

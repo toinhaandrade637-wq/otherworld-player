@@ -1,0 +1,11 @@
+const T=require(__dirname+'/src/three.min.js'),fs=require('fs'),assert=require('assert');
+const src=fs.readFileSync(__dirname+'/src/main.js','utf8'),a=src.indexOf('let skipRedundantMatrixUpdate38='),b=src.indexOf('function markBoot',a);
+const scene=new T.Scene(),parent=new T.Group(),o=new T.Mesh(new T.BoxGeometry(2,3,4),new T.MeshStandardMaterial());parent.position.set(3,5,-20);parent.rotation.z=.71;scene.add(parent);parent.add(o);o.position.set(1,2,3);
+const cam=new T.PerspectiveCamera(52,1.5,.08,2600);cam.position.set(4,8,5);cam.lookAt(3,5,-20);
+let updates=0,pixels=[],fail=false;const previous=scene.updateMatrixWorld.bind(scene);scene.updateMatrixWorld=(...args)=>{updates++;return previous(...args)};
+const renderer={domElement:{width:728},getRenderTarget:()=>null,render(s,c){if(s.matrixWorldAutoUpdate===true)s.updateMatrixWorld();pixels.push(o.matrixWorld.elements.slice());if(fail)throw Error('test failure')}};
+const fn=new Function('T','renderer','scene','fastMats38','configureFastCoast38','opaqueSeaSide38','waterOcclusion38','quality',src.slice(a,b)+'\nreturn {draw38,set:v=>skipRedundantMatrixUpdate38=v};');
+const m=fn(T,renderer,scene,new WeakMap(),()=>{},()=>0,{},'fast');
+m.set(false);m.draw38(cam);assert.equal(updates,2);assert.equal(scene.matrixWorldAutoUpdate,true);updates=0;m.set(true);m.draw38(cam);assert.equal(updates,1);assert.deepEqual(pixels[0],pixels[1]);assert.equal(scene.matrixWorldAutoUpdate,true);assert(o.material.isMeshStandardMaterial);assert.equal(o.visible,true);
+o.position.x+=2;m.draw38(cam);assert.notDeepEqual(pixels[1],pixels[2]);fail=true;assert.throws(()=>m.draw38(cam));assert.equal(scene.matrixWorldAutoUpdate,true);assert(o.material.isMeshStandardMaterial);
+console.log('PASS one versus two full matrix updates, actual transforms identical, move and renderer failure restored');

@@ -65,7 +65,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep01-whole-ep07-v40-20261229"></script><script src="tools/studio-shots.js?v=ep07-v40-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-whole-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v40-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
+<script src="scene-catalog.js?v=ep01-whole-ep07-v41-20261229"></script><script src="tools/studio-shots.js?v=ep07-v41-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-whole-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v41-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -205,11 +205,14 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
    note=cue+'。镜头依次展示实体狭缝、拨挡、握柄和钥槽；观察光路暂未完成正式验证，同刻换舱为剪辑。';
   }else if(p.shot==='gate'||p.shot==='swap'){
    phase=p.shot==='gate'?(r.t<8.9?'观察首次入水':'观察首次出水与原／镜人数'):(p.focus?'蓝船外侧换位特写':'十二人换位调度核验');note=p.shot==='swap'?'蓝船第二幕；导演候选，不计主钟，不代表正式入场已接通。':'首次岸门复制，导演预演，不等同已完成正式水门实走。';
+  }else if(p.shot==='scanoptic41'){
+   phase=r.t<2.8?'程希 · 放挡片并靠近实际目镜':r.t<4.55?'真实目镜 · 扫描实心轨与背梯':r.t<6.4?'真实观察 · 纪衡红掌':'离开目镜，回真实拨挡';
+   note='物理视线来自实际镜组、眼盒与实体扫视轮；导演核验不计分，未宣称完整正式交接。';
   }else if(p.shot==='keycustody'){
-   phase=r.t<.80?'周之之 · 原钥离手并入实体钥槽':r.t<5.22?'机关剖视 · 同一钥匙沿轨道运输':r.t<5.93?'程希 · 原件接近手掌': '原件交接核验';
+   phase=r.t<.80?'周之之 · 实际双手准备与原钥入槽':r.t<5.22?'机关剖视 · 同一钥匙沿轨道运输':r.t<5.65?'真实出口 · 伸缩载座、转出握环':r.t<6.28?'程希 · 一手握实体柄，一手接原钥':'原件交接核验';
    note=r.custodyPhase==='blocked'?'检测到实体接触异常，停止该次预演。':r.custodyPhase==='received'?'同一枚真钥到达原程希手中；导演测试不计分，双柄正式验收仍未开放。':'同一枚K2，无复制；剖视段不是玩家视野。导演测试不启动主钟。';
   }else if(p.shot==='opening'||p.shot==='opening-sample'){
-   const stages={'shore-watergate':'首次岸门：原身生成镜像','deploy-boardwalk':'实际跳板展开','board-blue':'同12身份依次登蓝船','retract-after-board':'登船完成，原跳板撤收','deploy-sample-wing':'候验承台展开','walk-to-sample':'实际候验与观察位','three-second-instruction':'蓝船验窗 · 机关剖视教学','return-to-candidate':'返回独立候验位','retract-boardwalk':'登船后原跳板撤收','open-sample-cells':'教学结束，开启候验舱门','retract-sample-wing':'候验承台撤收，准备换位','blue-watergate':'蓝船第二幕：同12人换位','prepare-ten-seconds':'十秒原位准备','long-cue':'准备结束，长音'};
+   const stages={'shore-watergate':'首次岸门：原身生成镜像','deploy-boardwalk':'实际跳板展开','board-blue':'同12身份依次登蓝船','retract-after-board':'登船完成，原跳板撤收','deploy-sample-wing':'候验承台展开','walk-to-sample':'实际候验与观察位','three-second-instruction':'蓝船验窗 · 机关剖视教学','return-to-candidate':'返回独立候验位','retract-boardwalk':'登船后原跳板撤收','open-sample-cells':'教学结束，开启候验舱门','retract-sample-wing':'候验承台撤收，准备换位','blue-watergate':'蓝船第二幕：同12人换位','deploy-ready-wing':'展开实际接件承台','walk-to-ready':'四名首站角色真实就位','seal-ready':'关闭候验舱门并收起翼板','prepare-ten-seconds':'十秒原位准备','long-cue':'准备结束，长音'};
    phase=stages[r.preflightStage]||'开局连续物理调度';note=r.preflightCaption||'同一实体与角色的技术预演，暂不启动正式主钟；完整调度时长不是正片时长。';
    if(r.preflightStage==='prepare-ten-seconds'&&Number.isFinite(r.prepareElapsed))note='同12身份原位保持 · '+r.prepareElapsed.toFixed(1)+' / 10.0 秒；正式开钟尚未认证。';
   }else if(p.shot==='relay38')note='实体暗箱观察口。二岛上层直接光井有局部实体视线；其他光路与正式物证可读性仍未验收。';

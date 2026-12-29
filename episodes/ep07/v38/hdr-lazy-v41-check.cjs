@@ -1,0 +1,4 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm');const html=fs.readFileSync(__dirname+'/index.html','utf8');const code=html.slice(html.indexOf('window.EP07HDRDeferred='),html.indexOf('</script>',html.indexOf('window.EP07HDRDeferred=')));
+let appended=[],fail=true;global.window=global;global.document={createElement:()=>({}),head:{append(x){appended.push(x);setTimeout(()=>{if(fail)x.onerror();else {global.EP07HDR={apply(){}};x.onload();}},0);}}};
+vm.runInThisContext(code);assert.equal(appended.length,0);
+(async()=>{await assert.rejects(EP07HDRDeferred.load());assert.equal(appended.length,1);fail=false;const a=EP07HDRDeferred.load(),b=EP07HDRDeferred.load();assert.equal(a,b);await a;assert.equal(appended.length,2);await EP07HDRDeferred.load();assert.equal(appended.length,2);console.log('PASS no startup request, failure retry, deduplicated explicit loading');})().catch(e=>{console.error(e);process.exitCode=1});

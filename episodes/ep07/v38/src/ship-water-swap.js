@@ -28,18 +28,25 @@ function create(T,shipObj,actors,opt={}){
  function box(g,w,h,d,x,y,z,m,name){const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.name=name;q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;g.add(q);return q;}
  function rod(g,a,b,r,mat,name){const p=V(...a),q=V(...b),v=q.clone().sub(p),o=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),8),mat);o.name=name;o.position.copy(p.add(q).multiplyScalar(.5));o.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());o.castShadow=o.receiveShadow=true;g.add(o);return o;}
  for(const face of ['upper','lower']){
-  const sg=sign(face),h=RINGS[face],base=new T.Group();base.name=face+' gravity-side curtain threshold';base.position.set(gateX,h,6.68);base.scale.y=sg;group.add(base);
+  const sg=sign(face),h=RINGS[face],base=new T.Group();base.name=face+' gravity-side curtain threshold';const hingeZ=6.915,shaftDrop=.084;base.position.set(gateX,h-sg*shaftDrop,hingeZ);base.scale.y=sg;group.add(base);
   const leaf=new T.Group();leaf.name='swing-down non-slip landing deck';base.add(leaf);leaves.push(leaf);
-  const depth=tipZ-6.68;
-  box(leaf,1.78,.084,depth,0,-.042,depth/2,mats.deck,'actual load-bearing marine plate');
-  for(let z=.12;z<depth;z+=.15)box(leaf,1.66,.005,.016,0,.0025,z,mats.edge,'raised anti-slip tread');
-  box(leaf,1.78,.036,.075,0,-.016,depth-.022,mats.edge,'exposed plate nose');
+  const depth=tipZ-hingeZ;
+  // Axis lies beneath the tread; downward rotation moves the entire
+  // plate outside the landing edge instead of cutting into the hull.
+  const heel=.026;box(leaf,1.78,.084,depth-heel,0,.042,(depth+heel)/2,mats.deck,'actual load-bearing marine plate');
+  for(let z=.12;z<depth-.04;z+=.15)box(leaf,1.66,.005,.016,0,.0865,z,mats.edge,'raised anti-slip tread');
+  box(leaf,1.78,.036,.075,0,.068,depth-.038,mats.edge,'exposed plate nose');
+  // Real 10 mm threshold closure and a transverse X-axis steel pin.
+  box(base,1.76,.035,.046,0,.0665,.003,mats.deck,'fixed hinge threshold seam');
+  rod(base,[-.84,0,0],[.84,0,0],.024,mats.black,'transverse watergate hinge shaft');
   for(const x of [-.71,.71]){
-   rod(base,[x,-.105,-.04],[x,-.105,.08],.055,mats.black,'hinge pin welded to landing');
-   rod(leaf,[x,-.135,0],[x,-.135,depth],.039,mats.black,'longitudinal stiffener');
+   box(base,.11,.11,.13,x,-.026,-.065,mats.black,'watergate fixed bearing shoe');
+   box(leaf,.09,.038,depth-.18,x,-.019,(depth+.12)*.5,mats.black,'longitudinal stiffener');
    const side=x>0?1:-1;
-   for(let z of [.10,depth-.15])rod(leaf,[side*.855,0,z],[side*.855,1.02,z],.037,mats.edge,'edge safety stanchion');
-   for(let y of [.48,1.0])rod(leaf,[side*.855,y,.10],[side*.855,y,depth-.15],.028,mats.edge,'side rail to water gate');
+   // The real cabin gate opens along x=±.90. Keep .14 m centre clearance
+   // so its bars cannot overlap the watergate rail during their full sweep.
+   for(let z of [.12,depth-.15])rod(leaf,[side*.76,.084,z],[side*.76,1.104,z],.037,mats.edge,'edge safety stanchion');
+   for(let y of [.564,1.084])rod(leaf,[side*.76,y,.12],[side*.76,y,depth-.15],.028,mats.edge,'side rail to water gate');
   }
  }
  // Refractive translucent sheet: exactly one bounded 2-triangle visual
@@ -56,7 +63,7 @@ function create(T,shipObj,actors,opt={}){
    float opacity=(.13+.25*ribs+.30*foam)*rim*gain;
    gl_FragColor=vec4(c,opacity);}`
  });
- const curtain=new T.Mesh(new T.PlaneGeometry(1.81,7.35),curtainMat);curtain.name='water curtain / transparent physical transition plane';curtain.position.set(gateX,-.61,waterZ);curtain.renderOrder=9;group.add(curtain);
+ const curtain=new T.Mesh(new T.PlaneGeometry(1.81,7.35),curtainMat);curtain.name='water curtain / transparent physical transition plane';curtain.position.set(gateX,-.61,waterZ);curtain.renderOrder=9;curtain.userData.navExclude=true;curtain.userData.visualOnly=true;group.add(curtain);
  group.visible=false;
 
  // Path consists solely of measured ship anchors and the passenger opening
@@ -74,7 +81,7 @@ function create(T,shipObj,actors,opt={}){
  const phases=[];
  let total=2.2;
  for(const [role,start] of PARALLEL){
-  const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],fromA=route('lower',k,lanes[0]),toA=route('upper',k,lanes[0]),fromB=route('upper',k,lanes[1]),toB=route('lower',k,lanes[1]);
+  const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],f=opt.fromFaces?.[role]||(['aye','ji'].includes(role)?'upper':'lower'),fromA=route(f,k,lanes[0]),toA=route(other(f),k,lanes[0]),fromB=route(other(f),k,lanes[1]),toB=route(f,k,lanes[1]);
   const out=Math.max(fromA.length,fromB.length)/stepSpeed+.4,back=Math.max(toA.length,toB.length)/stepSpeed+.4,cross=4.4;
   const p={role,k,start,entry:start+out,exit:start+out+cross,finish:start+out+cross+back,fromA,toA,fromB,toB};
   phases.push(p);routes.set('orig:'+role,p);routes.set('mirror:'+role,p);total=Math.max(total,p.finish+.34);
@@ -146,11 +153,14 @@ function create(T,shipObj,actors,opt={}){
   const qWorld=ship.getWorldQuaternion(new T.Quaternion()).multiply(q1);
   return {id,local:local.toArray(),foot:shipLocal(local),face,kind,amount,yaw,roll,quaternion:qWorld,phase,airborne,swim:false};
  }
- function setVisual(t){
-  group.visible=true;const deploy=ease(t/2.2)*(1-ease((t-(duration-2.3))/2.3));
-  for(const leaf of leaves)leaf.rotation.x=-(1-deploy)*Math.PI/2;
-  curtainMat.uniforms.t.value=t;curtainMat.uniforms.gain.value=deploy;
-  shipObj.animation.setPassengerGate(deploy>.98);
+ function setVisual(t,manageGate=true){
+  group.visible=true;const deploy=ease((t-.45)/1.75)*(1-ease((t-(duration-2.3))/1.75)),gate=ease(t/.45)*(1-ease((t-(duration-.55))/.55));
+  // Stow down the OUTSIDE hull instead of upright across the only passenger
+  // door. The two opposed gravity faces fold toward the central hull band;
+  // grips remain on the native rig and the parked platform remains modeled.
+  for(const leaf of leaves)leaf.rotation.x=(1-deploy)*Math.PI/2;
+  curtainMat.uniforms.t.value=t;curtainMat.uniforms.gain.value=deploy;curtain.visible=deploy>1e-4;
+  if(manageGate){if(shipObj.animation.setPassengerGateProgress)shipObj.animation.setPassengerGateProgress(gate);else shipObj.animation.setPassengerGate(gate>.999);}
  }
  function sample(t,view={}){
   if(!state.active)return null;
@@ -180,13 +190,14 @@ function create(T,shipObj,actors,opt={}){
   const done=time>=duration;
   return {time,rows,count:12,first:false,copied:true,from:'lower',to:'upper',phase:done?'complete':phases.some(p=>time>=p.entry&&time<p.exit)?'cross':'approach',eye,aim,quaternion:camera.quaternion.clone(),up:V(0,1,0).applyQuaternion(camera.quaternion),fov,space:'ship',cameraMode,pairs:phases.map(p=>({role:p.role,start:p.start,entry:p.entry,exit:p.exit,finish:p.finish}))};
  }
+ function park(){setVisual(0,false);return true;}
  function start(){if(state.active)return false;state={...state,active:true,time:0};lastNow=null;group.visible=true;return true;}
  function advance(now){const dt=lastNow===null?0:clamp((now-lastNow)/1000,0,.25);lastNow=now;return sample(state.time+dt);}
  function finish(){if(!state.active||state.time<duration)return false;state.active=false;state.completed++;state.side='upper';setVisual(duration);return true;}
  function cancel(){state.active=false;shipObj.animation.setPassengerGate(false);group.visible=false;lastNow=null;}
  function dispose(){cancel();group.removeFromParent();group.traverse(o=>{if(o.isMesh)o.geometry.dispose();});for(const o of Object.values(mats))o.dispose();curtainMat.dispose();}
  function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
- return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,applyActor,actor:id=>map.get(id),state:()=>({...state}),duration,group,phases,routes};
+ return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,park,applyActor,actor:id=>map.get(id),state:()=>({...state}),duration,group,phases,routes};
 }
 function duration(T,shipObj){let end=0;const a=shipObj.anchors;
  for(let k=0;k<6;k++){let lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q}lengths.push(l)}

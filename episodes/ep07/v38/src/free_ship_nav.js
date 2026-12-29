@@ -2,7 +2,7 @@
  * walk provider (including V8 transfer penetrations and actual dynamic doors).
  * Separate actors/nav, never reads or mutates game state or scoring roles. */
 (function(G){'use strict';function create(T,shipObj,face,extras={}){const W=G.EP07Walk,ship=shipObj.group;if(!W||!T||!ship)throw Error('缺少真实船体动线');const layer=face==='B'?'lower':'upper',sign=face==='B'?-1:1,base=shipObj.anchors[layer+'Deck'][1];
- const nav=new W.NavWorld();nav.supportMargin=.25;nav.speed=2.15;W.bindGeometry(nav,{id:'ship',object:ship,provider:shipObj});const passenger=extras.passenger,passengerFrame=extras.passengerFrame;let passengerLocalY=base;if(passenger&&passengerFrame&&passenger.active?.()){
+ const nav=new W.NavWorld();nav.supportMargin=.25;nav.speed=2.15;W.bindGeometry(nav,{id:'ship',object:ship,provider:shipObj});if(G.EP07ReceiverLiveNavV41)G.EP07ReceiverLiveNavV41.bind(T,nav,ship,extras.receiverStage,extras.receiverShort);const passenger=extras.passenger,passengerFrame=extras.passengerFrame;let passengerLocalY=base;if(passenger&&passengerFrame&&passenger.active?.()){
  const lane=passenger[face==='B'?'lower':'upper'];if(lane?.worldFrame&&lane.localWalkSurfaces&&lane.localWalkObstacles){const q=lane.worldFrame(),f={position:new T.Vector3(q.x,q.y,q.z),rotation:{y:q.yaw}};passengerLocalY=0;W.bindGeometry(nav,{id:'passenger',object:f,provider:{getWalkSurfaces:()=>lane.localWalkSurfaces(),getWalkObstacles:()=>lane.localWalkObstacles()}});}
  else W.bindGeometry(nav,{id:'passenger',object:passengerFrame,provider:passenger});
  }ship.updateMatrixWorld(true);const inv=ship.matrixWorld.clone().invert();let n=0;

@@ -1469,12 +1469,16 @@
           }
           if (a.override) {hx=a.override.x;hy=a.override.y;hz=a.override.z;}
           alignPalm(handQ,0,-1,.10,-s,0,0);alignPalm(targetQ,dx,dy,dz,nx,ny0,nz0);
-          handQ.slerp(targetQ,A); a.hand.quaternion.copy(handQ);
+          handQ.slerp(targetQ,A);
+          const physicalOverride=a.override&&actor.handPoseOverride?.[R?'R':'L'];
+          if(physicalOverride?.quaternion?.isQuaternion)handQ.copy(physicalOverride.quaternion).normalize();
+          if(Number.isFinite(physicalOverride?.curl))curl=clamp(physicalOverride.curl,0,1.8);
+          a.hand.quaternion.copy(handQ);
           tmp.copy(wristOffset).applyQuaternion(handQ);
-          desired.set(mix(ix,hx,A),mix(iy,hy,A),mix(iz,hz,A)).sub(tmp);
+          const contactWeight=physicalOverride?1:A;desired.set(mix(ix,hx,contactWeight),mix(iy,hy,contactWeight),mix(iz,hz,contactWeight)).sub(tmp);
           elbow.set(mix(s*.31,ex,A),mix(-.103,ey,A),mix(-1,ez,A));
           solve(a.arm,a.fore,upperOrigin,desired,elbow,arm,fore,true);
-          a.hand.position.copy(tip); a.fingers.rotation.x=mix(.26,curl,A);
+          a.hand.position.copy(tip); a.fingers.rotation.x=physicalOverride?curl:mix(.26,curl,A);
         }
         updateClothes();return actor;
       }
@@ -1571,7 +1575,7 @@
         }
         updateClothes();return actor;
       }
-      const actor={root,height,pose,handL:left.mark,handR:right.mark,foldR:right.fingers,target,setSlipper,slipperR,slipperL,head,footL:left.foot,footR:right.foot};
+      const actor={root,height,pose,handL:left.mark,handR:right.mark,foldL:left.fingers,foldR:right.fingers,target,setSlipper,slipperR,slipperL,head,footL:left.foot,footR:right.foot};
       if(id==='ji'||id==='zhou')actor.panel=panel;
       return pose('idle',0,1,2,false);
     }

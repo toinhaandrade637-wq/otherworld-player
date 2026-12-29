@@ -232,6 +232,10 @@ function bridge(name,y,flip){
  // fixed quay-end deck and pockets; never carry the dock with the ship
  box(bank,0,-.14,1.824,2.62,.28,3.642,mat.iron);
  for(let k=0;k<8;k++)box(bank,0,.01,.23+k*.43,2.58,.027,.40,mat.dry);
+ // The first leaf is fixed. Seat a real replaceable steel seam tread over
+ // the 6mm bank/leaf clearance; foot support must exist in both directions.
+ const shoreSeam=box(bank,0,.027,0,2.03,.012,.24,mat.steel);shoreSeam.name='fixed bank bearing seam anti-slip tread';
+ for(let x of [-.88,0,.88]){const b=box(bank,x,.035,0,.13,.004,.022,mat.rust);b.name='fixed bank seam low traction rib';}
  for(const s of [-1,1]){
   const access=id===4&&name==="lower"&&s===-1;
   if(access){
@@ -265,7 +269,7 @@ function bridge(name,y,flip){
    }else point(bank,[s*1.22,-.24,.30],[s*1.22,-1.22,2.65],.083,mat.iron);
  }
  box(bank,0,2.02,1.39,2.60,.16,2.92,mat.iron);
- const pieces=[], markers=[];
+ const pieces=[], markers=[],jointTreads=[];
  for(let i=0;i<3;i++){
   const p=new T.Group();p.name=name+"_telescoping_"+i;moving.add(p);pieces.push(p);
   const w=2.10+.20*(2-i), rail=w/2+.035, off=-i*.009;
@@ -311,6 +315,14 @@ function bridge(name,y,flip){
    }
    box(fill,0,off-.087,-D/2+.033,w,.226,.064,mat.pale);
   }
+  if(i>0){
+   // Continuous, real hinged seam tread seated only when the adjacent
+   // structural leaves are horizontal. Same construction as passenger leaf.
+   const flap=objLocal(p,'actual receiver joint seam hinge '+i,0,.027+off,D/2-.055);
+   const tread=box(flap,0,.007,.074,1.90,.014,.148,mat.steel);tread.name='receiver bridge seam lap tread';
+   for(const x of [-.65,0,.65])box(p,x,.023+off,D/2-.055,.10,.026,.061,mat.iron).name='receiver bridge seam hinge bearing';
+   jointTreads.push(flap);
+  }
   if(i===2){
    // Identity-neutral physical bridge beams. Unique route marks are seated
    // below the moving beam by the shared actual-route assembly below.
@@ -319,7 +331,7 @@ function bridge(name,y,flip){
  }
  // Offset rails pass on separate lateral tracks, clear of the fixed rail.
  addBearings(pieces,D,.27,1.292,1.169);
- function move(q){seatLeaf(pieces,0,D,.27,0,q);}
+ function move(q){seatLeaf(pieces,0,D,.27,0,q);const seated=clamp((q-.975)/.024);for(const flap of jointTreads)flap.rotation.x=-(1-seated*seated*(3-2*seated))*Math.PI*.5;}
  function mark(isSolid,visible){for(const c of markers){c.solid.visible=!!isSolid&&visible;c.hollow.visible=!isSolid&&visible}}
  move(0);anchors[name+"Bank"]=anchor(bank,name+"Bank",0,0,0);anchors[name+"Grip"]=new T.Object3D();anchors[name+"Grip"].position.set(0,y+(flip?-1:1)*1.04,7);G.add(anchors[name+"Grip"]);
  for(const [side,x] of [["Original",-.45],["Mirror",.45]]){
@@ -378,12 +390,10 @@ const flaps=[];
 for(const [name,y,s] of [["upper",1.25,1],["lower",-2.45,-1]]){
  const q=pgroup(ship,"hands_"+name,y,3.25,s<0);
  for(const x of [-.45,.45]){
-  // Two independently accessible handles; actual geometry and trigger anchors agree.
-  for(const z of [-.45,.11]){
-   box(q,x,1.04,z-.045,.18,.12,.055,mat.iron);
-   const h=tor(q,x,1.04,z,.055,.013,mat.brass,20);h.rotation.y=Math.PI/2;
-   point(q,[x-.05,1.04,z],[x+.05,1.04,z],.016,mat.pale);
-  }
+  // V41: legacy brass grasp rings removed from the station duplicate
+  // interface. The real four receipt grips are attached to the ship's
+  // load-bearing outlet casing (native-grip module); the station keeps its
+  // actual docking and adapter structure, not a second cosmetic handle.
   // Both sides have equal, physical concealed output mouths at the shared
   // interface. Actual anchors x±.45, y2.32/-3.52, ship z6.65, face z6.93.
   // They sit behind the original hand-contact plane z7.11, not on a hand.
@@ -1614,7 +1624,7 @@ for(const [name,base,face] of [['upper',1.25,'A'],['lower',-2.45,'B']]){
  for(const x of [0,.55,1.10,1.66])point(shoreGate,[x,.08,0],[x,1.03,0],.029,mat.iron);
  let latch=box(shoreGate,1.60,.91,.04,.09,.12,.08,mat.brass);latch.name='actual_passenger_shore_latch';
  for(const sx of [-1,1])point(lane,[sx*.85,0,(20.50+extra)],[sx*.85,1.10,(20.50+extra)],.048,mat.steel);
- const moving=obj('telescoping_passenger_bridge_'+name,lane,0,0,0),pieces=[],seamTongues=[];
+ const moving=obj('telescoping_passenger_bridge_'+name,lane,0,0,0),pieces=[],seamTongues=[];let skewToe=null,skewRails=null;
  for(let i=0;i<3;i++){
   const q=obj('real_passenger_section_'+name+'_'+i,moving,0,0,0),w=1.78-i*.008;
   {
@@ -1625,31 +1635,53 @@ for(const [name,base,face] of [['upper',1.25,'A'],['lower',-2.45,'B']]){
    for(const x of [-.61,0,.61]){const h=box(q,x,-.006,segLen*.5-.055,.10,.026,.061,bearingTone);h.name='passenger_seam_hinge_bearing';}
    seamTongues.push(flap);
   }
-  let d=box(q,0,-.052,0,w,.104,segLen,marinePlate);d.name='actual_passenger_antiskid_deck_section';
+  const skew=i===2&&theta!==0,toe=i===2?(skew?1.10:.34):0,beamInset=i===2?(skew?1.65:.46):0;
+  const fromShip=(u,v)=>[-(Math.cos(theta)*u-Math.sin(theta)*v),Math.sin(theta)*u+Math.cos(theta)*v-pitch*.5];
+  let d=box(q,0,-.052,toe*.5,w,.104,segLen-toe,marinePlate);d.name='actual_passenger_antiskid_deck_section';
+  // The final overlap is a real thin lapped boarding shoe ABOVE the ship
+  // deck, not two solid 105mm plates occupying the same volume.
+  if(skew){
+   // S4 underside: the outer berth is skew, but the physical boarding shoe
+   // first meets the ship door square-on. Coordinates are inverse-rotated
+   // from the actual blue-ship transverse threshold, not an invented teleport.
+   const side=sx=>[fromShip(-sx*.74,.020),fromShip(-sx*.74,.70),[sx*w*.5,-segLen*.5+toe]];
+   const a=side(-1),b=side(1);skewToe=[...a,...b.slice().reverse()];const shape=new T.Shape();skewToe.forEach(([x,z],j)=>j?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
+   const shoe=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:.015,bevelEnabled:false}),marinePlate);shoe.name='S4B actual square-to-skew ship toe tread';shoe.rotation.x=-Math.PI/2;shoe.position.y=.010;shoe.castShadow=shoe.receiveShadow=true;q.add(shoe);
+   // Shallow longitudinal stiffening sits above the deck edge; no unsupported
+   // underdeck girder sweeps through the actual folded gate.
+   for(const sx of [-1,1]){const p=side(sx);for(let j=1;j<p.length;j++)point(q,[p[j-1][0]*.94,.045,p[j-1][1]],[p[j][0]*.94,.045,p[j][1]],.028,marineBeam);}
+  }else if(toe){const shoe=box(q,0,.0175,-segLen*.5+toe*.5,w,.015,toe,marinePlate);shoe.name='actual_passenger_ship_end_lap_tread';
+   for(let z=-segLen*.5+.04;z<-segLen*.5+toe-.035;z+=.09)box(q,0,.0265,z,w-.22,.003,.015,tractionTone).name='passenger ship-end traction rib';}
   // Few real transverse traction grooves, physically shallow like marine plate.
-  for(let z=-segLen*.5+.20;z<segLen*.5;z+=.38)box(q,0,.0015,z,w-.22,.003,.011,tractionTone);
+  for(let z=-segLen*.5+.20+toe;z<segLen*.5;z+=.38)box(q,0,.0015,z,w-.22,.003,.011,tractionTone);
   for(const sx of [-1,1]){
-   const x=sx*(.84-i*.004);
+   const x=sx*(.84-i*.004),railX=z=>toe?sx*(.75+.082*clamp((z+segLen*.5)/.85)):x;
    // Separate lateral telescoping lanes: outer first, inner last. Stow and
    // extend without new inter-section box-beam interference. Existing deck,
    // rails and navigation dimensions are untouched.
    const bx=sx*(1.15-i*.105),half=.043,top=-.058,depth=.34;
-   let tube=box(q,bx,top-depth*.5,0,half*2,depth,segLen-.03,marineBeam);tube.name='passenger_structural_box_girder';
-   for(const zz of [-segLen*.5+.19,segLen*.5-.19]){
+   let tube=box(q,bx,top-depth*.5,beamInset*.5,half*2,depth,segLen-.03-beamInset,marineBeam);tube.name='passenger_structural_box_girder';
+   for(const zz of [-segLen*.5+.19+beamInset,segLen*.5-.19]){
     let tab=box(q,sx*(Math.abs(bx)+.83)*.5,-.0425,zz,Math.abs(bx)-.83+half,.035,.23,marineBeam);tab.name='passenger_welded_deck_flange';
     let axle=cyl(q,bx,-.245,zz,.047,.080,bearingTone,12);axle.rotation.z=Math.PI/2;axle.name='passenger_girder_guide'; 
    }
-   for(let z of [-segLen*.5+.19,0,segLen*.5-.19]){
-    point(q,[x,.00,z],[x,1.04,z],.033,mat.steel);
-    // The side stringer is supported by telescoping chords, not the water.
-    point(q,[x,-.28,z-.14],[x,-.08,z+.14],.024,mat.iron);
+   if(skew){
+    const p=[fromShip(-sx*.68,.060),fromShip(-sx*.68,.70),[sx*.77,-segLen*.5+toe],[x,-segLen*.5+toe+.48],[x,segLen*.5-.10]];
+    if(!skewRails)skewRails=[];skewRails.push(p);
+    for(const [rx,z] of p)point(q,[rx,z<-segLen*.5+toe?.025:0,z],[rx,1.04,z],.033,mat.steel);
+    for(const h of [.48,1.04])for(let j=1;j<p.length;j++)point(q,[p[j-1][0],h,p[j-1][1]],[p[j][0],h,p[j][1]],.028,mat.steel);
+   }else{
+    for(let z of [-segLen*.5+.19,0,segLen*.5-.19]){
+     const rx=railX(z);point(q,[rx,toe&&z<-segLen*.5+toe?.025:.00,z],[rx,1.04,z],.033,mat.steel);
+     if(!toe||z>-segLen*.5+beamInset+.10)point(q,[rx,-.28,z-.14],[rx,-.08,z+.14],.024,mat.iron);
+    }
+    for(const h of [.48,1.04]){const z0=-segLen*.5+.10,z1=segLen*.5-.10;if(toe){const bend=-segLen*.5+.85;point(q,[railX(z0),h,z0],[railX(bend),h,bend],.028,mat.steel);point(q,[railX(bend),h,bend],[x,h,z1],.028,mat.steel);}else point(q,[x,h,z0],[x,h,z1],.028,mat.steel);}
    }
-   for(const h of [.48,1.04])point(q,[x,h,-segLen*.5+.10],[x,h,segLen*.5-.10],.028,mat.steel);
   }
   // Inner ship end retains its exact deck threshold and gets a low-profile
   // bearing shoe on the final segment, not another platform or collision.
   if(i===2)for(const sx of [-1,1]){
-   const foot=box(q,sx*.64,-.083,-segLen*.5+.075,.22,.035,.12,bearingTone);foot.name='passenger_ship_end_bearing_shoe';
+   const fp=skew?fromShip(-sx*.56,.095):[sx*.64,-segLen*.5+.075];const foot=box(q,fp[0],.013,fp[1],.22,.010,.12,bearingTone);foot.name='passenger_ship_end_bearing_shoe';
   }
   pieces.push(q);
  }
@@ -1657,8 +1689,13 @@ for(const [name,base,face] of [['upper',1.25,'A'],['lower',-2.45,'B']]){
  addBearings(pieces,pitch,1.13,1.09,.936);
  passageLanes[name]={group:lane,landing,gate:shoreGate,moving,pieces,face,base,
   theta,centerX,pitch,extra,seamTongues,start:[centerX,base,shipEnd],end:[centerX+Math.sin(theta)*((20.65+extra)-shipEnd),base,shipEnd+Math.cos(theta)*((20.65+extra)-shipEnd)]};
- const P=passageLanes[name];P.localWalkSurfaces=()=>{const sign=P.face==='A'?1:-1;const out=[{id:'passenger_'+P.face+'_shoreLanding',face:P.face,xMin:-.85,xMax:.85,zMin:(20.21+extra),zMax:(21.23+extra),y:sign*.012,active:true}];for(let i=0;i<3;i++){const q=P.pieces[i];out.push({id:'passenger_'+P.face+'_bridge'+i,face:P.face,xMin:-.80,xMax:.80,zMin:q.position.z-segLen/2,zMax:q.position.z+segLen/2,y:sign*q.position.y,active:passageReady});}return out;};
- P.localWalkObstacles=()=>{const sign=P.face==='A'?1:-1,yr=[0,sign*1.1].sort((a,b)=>a-b),out=[];for(const z of [-1,1])out.push({id:'passenger_'+P.face+'_rail'+z,face:P.face,xMin:z*.84-.042,xMax:z*.84+.042,zMin:shipEnd,zMax:(20.5+extra),yMin:yr[0],yMax:yr[1],active:passageReady});if(!passageReady)out.push({id:'passenger_'+P.face+'_closed_shore_gate',face:P.face,xMin:-.87,xMax:.87,zMin:(20.45+extra),zMax:(20.55+extra),yMin:yr[0],yMax:yr[1],active:true});return out;};
+ const P=passageLanes[name];
+ const skewSlices=[];if(skewToe){const z0=Math.min(...skewToe.map(p=>p[1])),z1=Math.max(...skewToe.map(p=>p[1])),n=Math.ceil((z1-z0)/.035);
+  const section=z=>{const xs=[];for(let i=0;i<skewToe.length;i++){const a=skewToe[i],b=skewToe[(i+1)%skewToe.length];if(z<Math.min(a[1],b[1])-1e-9||z>Math.max(a[1],b[1])+1e-9)continue;if(Math.abs(a[1]-b[1])<1e-9){xs.push(a[0],b[0]);continue;}xs.push(a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]));}return xs.length?[Math.min(...xs),Math.max(...xs)]:null;};
+  for(let j=0;j<n;j++){const a=z0+(z1-z0)*j/n,b=z0+(z1-z0)*(j+1)/n,A=section(a+1e-7),B=section(b-1e-7);if(A&&B){const x0=Math.max(A[0],B[0]),x1=Math.min(A[1],B[1]);if(x1>x0)skewSlices.push([x0,x1,a,b]);}}
+ }
+ P.localWalkSurfaces=()=>{const sign=P.face==='A'?1:-1;const out=[{id:'passenger_'+P.face+'_shoreLanding',face:P.face,xMin:-.85,xMax:.85,zMin:(20.21+extra),zMax:(21.23+extra),y:sign*.012,active:true}];for(let i=0;i<3;i++){const q=P.pieces[i];out.push({id:'passenger_'+P.face+'_bridge'+i,face:P.face,xMin:-.80,xMax:.80,zMin:q.position.z-segLen/2+(i===2?(P.theta===0?.34:1.10):0),zMax:q.position.z+segLen/2,y:sign*q.position.y,active:passageReady});if(i===2&&P.theta===0)out.push({id:'passenger_'+P.face+'_ship_lap_tread',face:P.face,xMin:-.80,xMax:.80,zMin:q.position.z-segLen/2,zMax:q.position.z-segLen/2+.34,y:sign*(q.position.y+.025),active:passageReady});if(i===2&&P.theta!==0)for(let j=0;j<skewSlices.length;j++){const [xMin,xMax,a,b]=skewSlices[j];out.push({id:'passenger_'+P.face+'_skew_toe_'+j,face:P.face,xMin,xMax,zMin:q.position.z+a,zMax:q.position.z+b,y:sign*(q.position.y+.025),active:passageReady});}}return out;};
+ P.localWalkObstacles=()=>{const sign=P.face==='A'?1:-1,yr=[0,sign*1.1].sort((a,b)=>a-b),out=[];for(const z of [-1,1]){out.push({id:'passenger_'+P.face+'_rail'+z,face:P.face,xMin:z*.84-.042,xMax:z*.84+.042,zMin:shipEnd+(P.theta===0?.85:1.65),zMax:(20.5+extra),yMin:yr[0],yMax:yr[1],active:passageReady});if(P.theta===0)out.push({id:'passenger_'+P.face+'_ship_tip_rail'+z,face:P.face,xMin:Math.min(z*.75,z*.832)-.034,xMax:Math.max(z*.75,z*.832)+.034,zMin:shipEnd,zMax:shipEnd+.85,yMin:yr[0],yMax:yr[1],active:passageReady});}if(skewRails)for(let i=0;i<skewRails.length;i++){const r=skewRails[i];for(let j=1;j<r.length;j++){const a=r[j-1],b=r[j],q=P.pieces[2];out.push({id:'passenger_'+P.face+'_skew_tiprail_'+i+'_'+j,face:P.face,xMin:Math.min(a[0],b[0])-.034,xMax:Math.max(a[0],b[0])+.034,zMin:q.position.z+Math.min(a[1],b[1]),zMax:q.position.z+Math.max(a[1],b[1]),yMin:yr[0],yMax:yr[1],active:passageReady});}}if(!passageReady)out.push({id:'passenger_'+P.face+'_closed_shore_gate',face:P.face,xMin:-.87,xMax:.87,zMin:(20.45+extra),zMax:(20.55+extra),yMin:yr[0],yMax:yr[1],active:true});return out;};
  P.worldFrame=()=>{lane.updateWorldMatrix(true,false);const q=lane.getWorldPosition(new T.Vector3()),d=new T.Vector3(0,0,1).transformDirection(lane.matrixWorld);return {x:q.x,y:q.y,z:q.z,yaw:Math.atan2(d.x,d.z)};};
 }
 function setPassengerAuthorized(on){passageAuthorized=!!on;return passageAuthorized;}
@@ -1678,12 +1715,12 @@ function updatePassenger(state={}){
 function passengerSurfaces(){let list=[];for(const l of Object.values(passageLanes)){if(l.theta!==0)continue;
  const sign=l.face==='A'?1:-1;
  list.push({id:'passenger_'+l.face+'_shoreLanding',face:l.face,xMin:l.centerX-.85,xMax:l.centerX+.85,zMin:20.21,zMax:21.23,y:l.base+sign*.012,active:true});
- for(let i=0;i<3;i++){const q=l.pieces[i];list.push({id:'passenger_'+l.face+'_bridge'+i,face:l.face,xMin:l.centerX-.80,xMax:l.centerX+.80,zMin:q.position.z-segLen/2,zMax:q.position.z+segLen/2,y:l.base+sign*q.position.y,active:passageReady});}
+ for(let i=0;i<3;i++){const q=l.pieces[i];list.push({id:'passenger_'+l.face+'_bridge'+i,face:l.face,xMin:l.centerX-.80,xMax:l.centerX+.80,zMin:q.position.z-segLen/2+(i===2?.34:0),zMax:q.position.z+segLen/2,y:l.base+sign*q.position.y,active:passageReady});if(i===2)list.push({id:'passenger_'+l.face+'_ship_lap_tread',face:l.face,xMin:l.centerX-.80,xMax:l.centerX+.80,zMin:q.position.z-segLen/2,zMax:q.position.z-segLen/2+.34,y:l.base+sign*(q.position.y+.025),active:passageReady});}
  }return list;}
 function passengerObstacles(){let list=[];for(const l of Object.values(passageLanes)){if(l.theta!==0)continue;const yy=l.base,sign=l.face==='A'?1:-1,yr=[yy,yy+sign*1.10].sort((a,b)=>a-b);
  // Keep the physical side rails and closed transverse shore gate in the
  // rectangle-based ship inspection adapter too.
- for(const s of [-1,1])list.push({id:'passenger_'+l.face+'_rail'+s,face:l.face,xMin:l.centerX+s*.84-.042,xMax:l.centerX+s*.84+.042,zMin:shipEnd,zMax:20.50,yMin:yr[0],yMax:yr[1],active:passageReady});
+ for(const s of [-1,1]){list.push({id:'passenger_'+l.face+'_rail'+s,face:l.face,xMin:l.centerX+s*.84-.042,xMax:l.centerX+s*.84+.042,zMin:shipEnd+.85,zMax:20.50,yMin:yr[0],yMax:yr[1],active:passageReady});list.push({id:'passenger_'+l.face+'_ship_tip_rail'+s,face:l.face,xMin:l.centerX+Math.min(s*.75,s*.832)-.034,xMax:l.centerX+Math.max(s*.75,s*.832)+.034,zMin:shipEnd,zMax:shipEnd+.85,yMin:yr[0],yMax:yr[1],active:passageReady});}
  if(!passageReady)list.push({id:'passenger_'+l.face+'_closed_shore_gate',face:l.face,xMin:l.centerX-.87,xMax:l.centerX+.87,zMin:20.45,zMax:20.55,yMin:yr[0],yMax:yr[1],active:true});
  }return list;}
 const passenger={group:passengerGroup,upper:passageLanes.upper,lower:passageLanes.lower,setAuthorized:setPassengerAuthorized,update:updatePassenger,active:()=>passageReady,get progress(){return passageProgress;},get authorized(){return passageAuthorized;},getWalkSurfaces:passengerSurfaces,getWalkObstacles:passengerObstacles};

@@ -86,7 +86,13 @@ function create(T,frame,actors,opts={}){
  function sample(time){
   if(!active)return null;const t=Math.max(active.time,clamp(time,0,duration)),from=active.from,to=from==='upper'?'lower':'upper';
   if(active.first&&t>=split&&!active.committed){copied=true;active.committed=true;}
-  const rows=[];for(let k=0;k<6;k++){const id=IDs[k];rows.push({id:'orig:'+id,...pose(id,k,to,from,t,active.first)});const m=mirrorPose(id,k,t,active.first,from,to);if(m)rows.push({id:'mirror:'+id,...m});}
+  const rows=[];for(let k=0;k<6;k++){const id=IDs[k];
+   // V41 first-station blocking candidate: Aye and Ji initially arrive on
+   // the opposite initial face before the second actual pair swap. The
+   // screenplay follows Cheng, not an explicit unanimous face for all six.
+   // Aye's required output and Ji's subsequent first-use output motivate this staging; other starting sides are rehearsal assumptions, not canon.
+   const start=opts.startFaces?.[id]||(['aye','ji'].includes(id)?'lower':'upper'),rf=from==='upper'?start:(start==='upper'?'lower':'upper'),rt=rf==='upper'?'lower':'upper';
+   rows.push({id:'orig:'+id,...pose(id,k,rt,rf,t,active.first)});const m=mirrorPose(id,k,t,active.first,rf,rt);if(m)rows.push({id:'mirror:'+id,...m});}
   if(active.first&&t>=split&&t<11.35){
    // 07-01: the counterpart reaches first, Cheng responds as she surfaces.
    // Their inside hands share local handedness under reversed gravity.

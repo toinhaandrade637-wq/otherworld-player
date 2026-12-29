@@ -1,0 +1,12 @@
+const fs=require('fs'),assert=require('node:assert/strict');const s=fs.readFileSync(__dirname+'/src/main.js','utf8');
+const a=s.indexOf('let fastFrameFence=null,lastFastCompleted='),b=s.indexOf('let slowSamples=',a);
+let now=0,wait=3,creates=0,deletes=0,lost=false;
+const performance={now:()=>now},gl={TIMEOUT_EXPIRED:1,ALREADY_SIGNALED:2,CONDITION_SATISFIED:3,SYNC_GPU_COMMANDS_COMPLETE:4,WAIT_FAILED:5,fenceSync:()=>({id:++creates}),clientWaitSync:()=>wait,deleteSync:()=>deletes++,flush:()=>{},isContextLost:()=>lost},renderer={getContext:()=>gl},quality='fast';
+const m=new Function('performance','renderer','quality',s.slice(a,b)+'\nreturn {fastRenderBusy,queueFastFence,last:()=>lastFastCompleted};')(performance,renderer,quality);
+m.queueFastFence();now=5000;wait=1;assert.equal(m.fastRenderBusy(),true);assert.equal(m.last(),0);
+wait=3;assert.equal(m.fastRenderBusy(),false);assert.equal(m.last(),5000);
+const due=(now,submitted,completion)=>now-Math.max(submitted,completion)>=1800;
+assert(!due(5001,0,m.last()));assert(!due(6799,0,m.last()));assert(due(6800,0,m.last()));
+m.queueFastFence();wait=5;now=7000;assert.equal(m.fastRenderBusy(),false);assert.equal(m.last(),5000);
+assert(s.includes("if(quality!=='fast')lastInput=performance.now()"));assert(s.includes("now-Math.max(lastRender,quality==='fast'?lastFastCompleted:0)<1800"));
+console.log('PASS completed-frame idle budget, no fake WAIT_FAILED completion, no extra initial fast reflection refresh');

@@ -1,40 +1,40 @@
-# 镜像群岛 · V40 机关、接件与连续开局修订（在制）
+# 镜像群岛 · V41 实际场景与机关修订（在制）
 
-[打开统一制作台](../../../index.html#ep07) → 人物动线。按人名、岛名或动作筛选；同一场景可播放、暂停、拖动、查看另一面及截帧。不另建玩法页面。V39基线提交 `03a663d038e597b07be0f10bdc1ee2e5ade8bd88`。V16和旧档保持独立。
+[打开统一制作台](../../../index.html#ep07) → 人物动线。在同一个场景切机位、暂停、拖动、查看另一面、实景步行与截帧，不另建玩法页面。V40已发布基线 `23aa3f088b2f968ee92a60eb677bc2cdc093cdf9`，旧独立档均保留。
 
-## 本轮重点
+## 本轮
+- 六岛十二面从实际靠岸点到各房屋与工作区连续可达；新增卸货、暂存、包装等真实工位，区分货物与人活动空间。候验舱→接件台、岸侧接件桥、真实船岸双向路径接通；四岛斜桥改真实方正口到陆桥的渐渡钢板，和侧门互锁。
+- 首道水门一次复制、同12实体登蓝船、实际三秒验窗演示、第二水幕真实交换、四人首站就位、十秒原位静止。技术调度约263秒而非正片时长；完整正式主钟尚未接入。
+- 五岛原程希的真实目镜：轨道红漆、背梯与真实纪衡着漆掌的实体光学观察，实际皮肤握扫描轮、拨挡及返回。二岛同K2原钥从真实柜槽、独立握具、载座、三级伸缩/转环到真人手；错误后原件退回。导演演示不计分。
+- 真实CC0扫描山石、木板实体接缝、作业屋材质、货仓和实际打包装具；快档首帧保留真实场景，软件设备采用真实低缓冲、显式锐图重新实际渲染，HDR按需、照片空闲排队。任何场景美术仍在制。
 
-- 蓝船连续开局：首次水门 → 从岸实走登船 → 互锁撤跳板／展开候验翼 → 独立教学钥退回 → 四人原路返位 → 第二水幕换面 → 同12身份原位准备10秒。技术调度全程约239秒，不是正片时长；第二水幕从约200秒缩到约112秒。
-- 一、五岛晚确认后的独立船载接件承台、折桥与安全栅；二、三、四岛真实桥面缝、铰接踏板、湿轨物证与接件位置修订。一至五岛双面44条真实脚点路线，相关数值验证见下。
-- 二岛同一原钥的手、槽、夹爪、实体轨道、伸缩出口、真实原接收人连续交接；错误后原件逆向退回独立诊断。二岛原身及五岛镜身的实体观察光井局部验证；跨面原身红漆不可读，未发布失败候选。
-- 快速预览只在完全不透明、连续海平面、无阴影且相机不处于剖面时剔除被海面完全遮住的几何；不会改变碰撞和实体。透明、跨面光路及剖视禁止此优化。真实天空方向反射与近水波纹层次得到改善。
-- 一岛山体分层与岩石色泽重新整理，二、三岛地表自然过渡；暂无照片级最终美术验收。
+## 验收和明确限制
 
-## 验收和已知限制
+[本轮实际整合验收与截图](evidence/V41-validation.md)，[正式规则/层位审计](FORMAL-CONTRACT-V41-AUDIT.md)，[机械扫掠](WATER-GATE-MECHANICAL-V41-QA.md)，[V40历史证据](evidence/V40-validation.md)。旧预览机位只作历史资料。
 
-[本次局部验收与实际预览](evidence/V40-validation.md)，[V39历史验收](evidence/V39-validation.md)，`FORMAL-CONTRACT-V39.md` 为正式规则适配契约。正式开赛入口继续关闭。CPU三角碰撞及实体导演动作与真实多人通关、实际玩家能从所有狭缝看见所需物证、Windows 渲染性能是不同的验收层级。人物、海岸、船、道具仍有明显预演模型感，不能标记为电影级完成。六岛全关物理认证、低配设备持久交互与最终美术需继续完善。
+**正式试炼仍关闭。** 只允许导演核验及独立勘景；真实6站完整交接、后续各150秒航段同身份换面与实时时钟、实际私窗声道/录音、最终同原身份白船登舷尚须接通。真实局部CPU几何、光路、接触和导演预演不等于正式多玩家通关。软件浏览器实渲与Windows硬件帧率不同，尚未认证电影级材质、人物真实表演或低配实时高刷新。
 
-主要本轮测试（本目录）：
+主要复验（本目录）：
 
 ```
-node opening-route-data-check.cjs
-node opening-demo-geometry-check.cjs
+node tracks.cjs
+node island-route-network-v41.cjs --stations=1,2,3,4,5,6 --faces=A,B
+node receiver-live-nav-v41-check.cjs
+node receiver-bank-v41-check.cjs
+node passenger-live-v41-check.cjs
+node water-fold-sweep-v41.cjs
+node water-fold-sweep-v41.cjs --passenger-only --station=4
+node opening-ready-v41-check.cjs
 node opening-sequence-check.cjs
 node opening-hardware-qa.cjs
-node preflight-sample-check.cjs
+node key-custody-dual-chain-v41.cjs up
+node key-custody-dual-chain-v41.cjs down
 node key-custody-entry-v40.cjs
 node key-custody-interop-v40.cjs
-node key-custody-endpoint-flow-v40.cjs up
-node key-custody-endpoint-flow-v40.cjs down
-node wrong-window-walk-check.cjs
-node optic-v40-privacy-check.cjs
-node receiver-route-qa-v40.cjs
-node receiver-route-sync-v40.cjs
-node receiver-late-short-sync-v40.cjs
-node receiver-short-tongue-clearance.cjs
-node cull-math.cjs
-node water-appearance-check.cjs
-node tracks.cjs
+node optic-v41-track-check.cjs
+node optic-v41-privacy-check.cjs
+node optic-v41-table-check.cjs
+node wood-seam-v41-check.cjs
+node formal-walk-fail-closed-v41.test.cjs
+node formal-session.test.cjs
 ```
-
-历史预演图使用历史标签，不冒充本版画面。

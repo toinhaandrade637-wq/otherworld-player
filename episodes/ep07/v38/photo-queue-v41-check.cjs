@@ -1,0 +1,26 @@
+const fs=require('fs'),assert=require('node:assert/strict');
+const s=fs.readFileSync(''+__dirname+'/src/main.js','utf8');
+const q=s.slice(s.indexOf('const photoFaceQueue=new Set()'),s.indexOf('let overviewToken=0;'));
+const a=s.indexOf('async function waitForPhotoIdle()'),b=s.indexOf('setTimeout(loadPhotographyWhenIdle,light38?9000:3000);',a);
+const pipe=s.slice(a,b);
+const log=[];let busy=false,rockCalls=0,plankCalls=0;
+const delay=n=>new Promise(r=>setTimeout(r,n));
+const mutate=(name)=>{assert(!busy,'mutation while movement pending: '+name);log.push(name);};
+const window=global;global.ep07={photoState:'loading',photoReady:false};const T={},ship={},shipObj={cabinReady:Promise.resolve({ok:true})},ctx={};const $=()=>({textContent:''}),markBoot=()=>{},photoLoadBusy=()=>busy;
+global.EP07DeferredPhoto={async load(wait){for(const k of ['pbr','rock','wood']){await wait();mutate('module '+k);if(k==='pbr'){busy=true;setTimeout(()=>busy=false,30);}}}};
+global.EP07PhotoPBR={async apply(g,opt){await opt.beforeApply();mutate('ship photo');return{materials:2}}};
+global.EP07PhotoRock={async apply(g,opt){rockCalls++;busy=true;setTimeout(()=>busy=false,30);await opt.beforeApply();mutate('rock '+g.name);if(g.name==='D')throw Error('test unavailable');return{ok:true}}};
+global.EP07PhotoPlanks={async apply(g,opt){plankCalls++;await opt.beforeApply();mutate('wood '+g.name);return{ok:true}}};
+global.installEP07PhoneInstances=()=>{mutate('phone batch');return{}};
+global.installEP07FarStatic=()=>{mutate('far batch');return{}};
+const make=(name)=>({name,uuid:name,parent:{}});
+(async()=>{
+ const fn=new Function('window','ctx','T','ship','shipObj','$','markBoot','photoLoadBusy','installEP07PhoneInstances','installEP07FarStatic','EP07PhotoPBR','let phoneBatches=null,farStatic=null,lastInput=0;\n'+q+'\n'+pipe+'\nreturn {enqueuePhotoFace,loadPhotographyWhenIdle,drainPhotoFaces,queue:()=>photoFaceQueue.size,report:()=>[...photoFaceReports.values()]};');
+ const m=fn(window,ctx,T,ship,shipObj,$,markBoot,photoLoadBusy,global.installEP07PhoneInstances,global.installEP07FarStatic,global.EP07PhotoPBR);
+ const A=make('A'),B=make('B');m.enqueuePhotoFace(A);m.enqueuePhotoFace(A);m.enqueuePhotoFace(B);
+ await m.loadPhotographyWhenIdle();assert.equal(m.queue(),0);assert.equal(rockCalls,2);assert.equal(plankCalls,2);assert.equal(ep07.photoReady,true);assert.equal(ep07.photoState,'prepared');
+ busy=true;m.enqueuePhotoFace(make('C'));assert.equal(ep07.photoState,'loading');await delay(10);assert.equal(rockCalls,2);busy=false;await m.drainPhotoFaces();assert.equal(rockCalls,3);assert.equal(plankCalls,3);assert.equal(ep07.photoState,'prepared');
+ m.enqueuePhotoFace(make('D'));await m.drainPhotoFaces();assert.equal(ep07.photoState,'fallback');assert.equal(m.queue(),0);assert.equal(rockCalls,4);assert.equal(plankCalls,3);
+ assert.equal(log.filter(x=>x==='phone batch').length,1);assert.equal(log.filter(x=>x==='far batch').length,1);assert.equal(log.filter(x=>x==='rock A').length,1);assert.equal(log.filter(x=>x==='wood A').length,1);
+ console.log('PASS',log,'reports',m.report().map(r=>[r.face,r.error||'OK']));
+})().catch(e=>{console.error(e);process.exitCode=1});

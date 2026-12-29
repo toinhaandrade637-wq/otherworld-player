@@ -9,7 +9,7 @@ if(name==='three.min.js'){THREE.WebGLRenderer=class{constructor(){return new Pro
 }
 
 setTimeout(()=>{if(!Q)process.exit(1);const T=THREE,V=(...a)=>new T.Vector3(...a),S=Q.st[0],ship=Q.ship,assert=require('node:assert/strict');
-const gate=EP07OpeningWaterGate.create(T,S.mg,Q.ppl);gate.start();const end=gate.sample(gate.duration);gate.finish();S.m.passenger.update({authorized:true,docked:true,dockProgress:1});Q.shipObj.animation.setPassengerGate(true);Q.ship.updateWorldMatrix(true,true);S.mg.updateWorldMatrix(true,true);
+const swap=EP07ShipWaterSwap.create(T,Q.shipObj,Q.ppl,{height:id=>Q.castFactory.profile(id).height});swap.park?.();Q.crewWindow61({elapsed:-.5,variant:'v3',solved:[]},true);const gate=EP07OpeningWaterGate.create(T,S.mg,Q.ppl);gate.start();const end=gate.sample(gate.duration);gate.finish();S.m.passenger.update({authorized:true,docked:true,dockProgress:1});Q.shipObj.animation.setPassengerGate(true);Q.ship.updateWorldMatrix(true,true);S.mg.updateWorldMatrix(true,true);
 let data={},reports=[];
 for(let face of ['A','B']){let side=face==='A'?'upper':'lower',h=face==='A'?1.25:-2.45,group=S[face].group,pass=S.m.passenger[side];group.updateWorldMatrix(true,true);
 const Lp=q=>group.worldToLocal(ship.localToWorld(V(...q))),Sp=q=>ship.worldToLocal(group.localToWorld(V(...q)));

@@ -14,8 +14,10 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  const shore=G.EP07OpeningWaterGate.create(T,station.mg,actors);
  const swap=G.EP07ShipWaterSwap.create(T,shipObj,actors,{height:id=>castFactory.profile(id).height});
  if(!shore.ok||!swap.ok)return {ok:false,reason:'水门实体未构建'};
- let teaching=null,swapActivated=false,shoreActivated=false,shoreFinished=false,preflightSample=null,lastNow=null;
- const boardRoutes=new Map(),demoRoutes=new Map(),startRoomYaw=new Map();
+ // The physically parked watergate remains present on the same hull.
+ swap.park?.();
+ let teaching=null,swapActivated=false,shoreActivated=false,shoreFinished=false,preflightSample=null,lastNow=null,swapEndRows=null;
+ const boardRoutes=new Map(),demoRoutes=new Map(),readyRoutes=new Map(),startRoomYaw=new Map();
  const roomFor=(id,face)=>shipObj.anchors[face==='upper'?'candidateUpper':'candidateLower'][IDS.indexOf(id.split(':')[1])];
  const rowsId=[...map.keys()];
  for(const id of rowsId){
@@ -29,13 +31,14 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  // the actual paired receiving balcony. No result or route answer inferred.
  for(const [role,type,delay] of [['chen','sender',0],['aye','receiver',1.70]]){
   const k=IDS.indexOf(role);
-  for(const original of [true,false]){const id=(original?'orig:':'mirror:')+role,face=original?'lower':'upper',path=G.EP07ActorRouteData?.[type+'-'+(face==='upper'?'A':'B')+'-'+k];
+  for(const original of [true,false]){const id=(original?'orig:':'mirror:')+role,face=D[id].face,path=G.EP07ActorRouteData?.[type+'-'+(face==='upper'?'A':'B')+'-'+k];
    if(!path||path.length<2)return {ok:false,reason:'缺少真实候验样片角色路径'+id};
    const route=RM.routeFromSamples(path),timing=RM.timing(route.length,1.38,.50);demoRoutes.set(id,{route,timing,face,start:delay,end:delay+timing.duration,type});
+   const readyFace=face==='upper'?'lower':'upper',readyPath=G.EP07ActorRouteData?.[type+'-'+(readyFace==='upper'?'A':'B')+'-'+k];if(!readyPath)return{ok:false,reason:'缺少换面后真实就位路径'+id};const readyRoute=RM.routeFromSamples(readyPath),readyTime=RM.timing(readyRoute.length,1.38,.50);readyRoutes.set(id,{route:readyRoute,timing:readyTime,face:readyFace,start:delay,end:delay+readyTime.duration,type});
   }
  }
  const boardDuration=Math.max(...[...boardRoutes.values()].map(r=>r.end))+.6;
- const demoTravel=Math.max(...[...demoRoutes.values()].map(r=>r.end))+.6;
+ const demoTravel=Math.max(...[...demoRoutes.values()].map(r=>r.end))+.6,readyTravel=Math.max(...[...readyRoutes.values()].map(r=>r.end))+.6;
  const cuts={shoreEnd:shore.duration};
  cuts.boardStart=cuts.shoreEnd+DEPLOY;
  cuts.boardEnd=cuts.boardStart+boardDuration;
@@ -47,7 +50,10 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  cuts.demoBackEnd=cuts.demoReturnStart+demoTravel;
  cuts.swapStart=cuts.demoBackEnd+WING;
  cuts.swapEnd=cuts.swapStart+swap.duration;
- cuts.prepareEnd=cuts.swapEnd+PREP;
+ cuts.readyStart=cuts.swapEnd+WING;
+ cuts.readyEnd=cuts.readyStart+readyTravel;
+ cuts.prepareStart=cuts.readyEnd+WING;
+ cuts.prepareEnd=cuts.prepareStart+PREP;
  const duration=cuts.prepareEnd+.01;
  let state={active:false,time:0,copied:false,completed:0,side:'upper',count:6,kind:'opening-sequence'},lastPose=null,actualSeam={};
  const camera=new T.PerspectiveCamera(52,1,.08,2600);
@@ -71,6 +77,10 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
    return s;
   });
  }
+ function readyRows(t){
+  // Use the exact final swap frame, not a newly instantiated role roster.
+  return swapEndRows.map(r=>{const path=readyRoutes.get(r.id);if(!path)return r;const s=routeRow(r.id,path,t);if(t<path.start+.24){const d=Math.atan2(Math.sin(s.yaw-r.yaw),Math.cos(s.yaw-r.yaw));s.yaw=r.yaw+d*ease((t-path.start)/.24);}return s;});
+ }
  function stageAt(t){
   if(t<cuts.shoreEnd)return'shore-watergate';
   if(t<cuts.boardStart)return'deploy-boardwalk';
@@ -83,6 +93,9 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   if(t<cuts.demoBackEnd)return'return-to-candidate';
   if(t<cuts.swapStart)return'retract-sample-wing';
   if(t<cuts.swapEnd)return'blue-watergate';
+  if(t<cuts.readyStart)return'deploy-ready-wing';
+  if(t<cuts.readyEnd)return'walk-to-ready';
+  if(t<cuts.prepareStart)return'seal-ready';
   if(t<cuts.prepareEnd)return'prepare-ten-seconds';
   return'long-cue';
  }
@@ -107,7 +120,7 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   const t=q.time,stage=q.preflightStage;
   // Stable physical bridge deployed and retracted independently of the main
   // game clock, which remains zero. No actors on span while moving.
-  if(stage==='shore-watergate'){pass.update({authorized:false,docked:true,dockProgress:0});shipObj.animation.setPassengerGate(false);setSampleHardware?.(false);return;}
+  if(stage==='shore-watergate'){pass.update({authorized:false,docked:true,dockProgress:0});shipObj.animation.setPassengerGate(false);setSampleHardware?.(true,-.5,1);return;}
   if(t<cuts.swapStart){
    // The passenger bridge's left handrail physically occupies the later
    // receiver wing. Never deploy the wing until the passenger bridge has
@@ -115,19 +128,26 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
    const p=t<cuts.boardStart?ease((t-cuts.shoreEnd)/DEPLOY):t<cuts.boardEnd?1:t<cuts.boardRetractEnd?1-ease((t-cuts.boardEnd)/RETRACT):0;
    pass.update({authorized:true,docked:true,dockProgress:p});
    const wing=t>=cuts.boardRetractEnd&&t<cuts.swapStart;
-   shipObj.animation.setPassengerGate(p>=.999||wing);
+   const gateProgress=wing?(t<cuts.demoStart?ease((t-(cuts.demoStart-.45))/.45):t<cuts.demoBackEnd?1:1-ease((t-cuts.demoBackEnd)/.45)):(p>=.999?1:0);
    if(wing){
-    const u=t<cuts.demoStart?-15+2*clamp((t-cuts.boardRetractEnd)/WING):t>=cuts.demoBackEnd?-2.5+2*clamp((t-cuts.demoBackEnd)/WING):-7;
+    const u=t<cuts.demoStart?-15+2*clamp((t-cuts.boardRetractEnd)/(WING-.45)):t>=cuts.demoBackEnd?-2.5+2*clamp((t-cuts.demoBackEnd-.45)/(WING-.45)):-7;
     // Both actual private cell leaves close only after the 4 performers have
     // reached their marks, and fully reopen before any returning movement.
     const cell=t<cuts.sampleStart-CELL?1:t<cuts.sampleStart?1-ease((t-cuts.sampleStart+CELL)/CELL):t<=cuts.sampleEnd?0:t<cuts.demoReturnStart?ease((t-cuts.sampleEnd)/CELL):1;
     setSampleHardware?.(true,u,cell);
-   }else setSampleHardware?.(false,-7,1);
+   }else setSampleHardware?.(true,-.5,1);
+   if(shipObj.animation.setPassengerGateProgress)shipObj.animation.setPassengerGateProgress(gateProgress);else shipObj.animation.setPassengerGate(gateProgress>=.999);
    return;
   }
-  pass.update({authorized:false,docked:true,dockProgress:0});setSampleHardware?.(false);
-  // During swap only the ship-side watergate controller owns its gate.
-  if(t>=cuts.swapEnd)shipObj.animation.setPassengerGate(false);
+  pass.update({authorized:false,docked:true,dockProgress:0});
+  if(t<cuts.swapEnd){setSampleHardware?.(true,-.5,1);return;}
+  // Following the second actual exchange, the same four actors approach
+  // their real booths / fixed receiving balconies before the ten-second hold.
+  // Never walk across a retracted passenger bridge or folding wing.
+  const u=t<cuts.readyStart?-15+2*clamp((t-cuts.swapEnd)/(WING-.45)):t<cuts.readyEnd?-7:t<cuts.prepareStart?-2.5+2*clamp((t-cuts.readyEnd-.45)/(WING-.45)):-.5;
+  setSampleHardware?.(true,u,t<cuts.readyEnd?1:1-ease((t-cuts.readyEnd)/CELL));
+  const gp=t<cuts.readyStart?ease((t-(cuts.readyStart-.45))/.45):t<cuts.readyEnd?1:1-ease((t-cuts.readyEnd)/.45);
+  if(shipObj.animation.setPassengerGateProgress)shipObj.animation.setPassengerGateProgress(gp);else shipObj.animation.setPassengerGate(gp>=.999);
  }
  function sample(t,view={}){
   if(!state.active)return null;
@@ -159,16 +179,18 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
    if(teaching){const end=teaching.sample(3);preflightSample=end?.status||preflightSample;teaching.dispose?.();teaching=null;}
    if(!swapActivated){syncHardware({time:cuts.swapStart,preflightStage:'blue-watergate'});swap.start();swapActivated=true;}
    if(t<cuts.swapEnd){
+    if(!swap.state().active)swap.start();
     q=swap.sample(t-cuts.swapStart,{focus:false});
     return lastPose={...q,preflightStage:stage,time:t,space:'ship',clock:0,physicalCertified:false,duration};
    }
-   if(swap.state().active){q=swap.sample(swap.duration);swap.finish();lastPose={...q};}
-   rows=lastPose?.rows||rowsId.map(roomRow);
-   cameraPose=poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(4.65,-.60,8.1)),55);
-   rows=rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));
+   if(swap.state().active){q=swap.sample(swap.duration);swap.finish();swapEndRows=q.rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));}
+   if(!swapEndRows)throw Error('second watergate final roster absent');
+   rows=readyRows(Math.max(0,Math.min(readyTravel,t-cuts.readyStart)));
+   cameraPose=poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(1.8,-.60,7.7)),55);
+   if(t>=cuts.readyEnd)rows=rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));
   }
   state.time=t;state.side=t>=cuts.swapEnd?'upper':'lower';
-  return lastPose={...cameraPose,rows,count:12,first:false,copied:true,space:'ship',cameraMode:'section',phase:t>=duration?'complete':'approach',preflightStage:stage,time:t,clock:0,physicalCertified:false,prepareElapsed:Math.max(0,Math.min(PREP,t-cuts.swapEnd)),longCue:t>=cuts.prepareEnd,sampleStatus:preflightSample,duration};
+  return lastPose={...cameraPose,rows,count:12,first:false,copied:true,space:'ship',cameraMode:'section',phase:t>=duration?'complete':'approach',preflightStage:stage,time:t,clock:0,physicalCertified:false,prepareElapsed:Math.max(0,Math.min(PREP,t-cuts.prepareStart)),longCue:t>=cuts.prepareEnd,sampleStatus:preflightSample,duration};
  }
  function applyActors(q,visible=true){
   if(!q)return;
@@ -188,15 +210,15 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  function finish(){if(!state.active||lastPose?.time<duration)return false;state.active=false;state.completed++;return true;}
  function cancel(){state.active=false;shore.cancel();swap.cancel();teaching?.dispose?.();teaching=null;pass.update({authorized:false,docked:true,dockProgress:0});shipObj.animation.setPassengerGate(false);setSampleHardware?.(false);}
  function dispose(){cancel();swap.dispose();}
- function status(){return {...state,time:lastPose?.time||0,preflightStage:lastPose?.preflightStage||'shore-watergate',cuts:{...cuts},physicalCertified:false,formalClockStarted:false,keyCustodyCertified:false,sampleStatus:preflightSample,actualSeams:{...actualSeam},sameRigs:rowsId.every(id=>map.get(id)?.uuid===uuid[id]),count:lastPose?.count||6,prepareElapsed:lastPose?.prepareElapsed||0,longCue:!!lastPose?.longCue};}
- return {ok:true,kind:'opening-sequence',start,sample,advance,finish,cancel,dispose,applyActors,syncHardware,state:status,duration,cuts,boardRoutes,demoRoutes,actor:id=>map.get(id),rowIDs:rowsId,actualSeam};
+ function status(){return {...state,time:lastPose?.time||0,preflightStage:lastPose?.preflightStage||'shore-watergate',cuts:{...cuts},physicalCertified:false,formalClockStarted:false,keyCustodyCertified:false,sampleStatus:preflightSample,actualSeams:{...actualSeam},sameRigs:rowsId.every(id=>map.get(id)?.uuid===uuid[id]),count:lastPose?.count||6,prepareElapsed:lastPose?.prepareElapsed||0,longCue:!!lastPose?.longCue,t0Roster:lastPose?.longCue?lastPose.rows.map(r=>({id:r.id,rigUUID:uuid[r.id],face:r.face,frame:'blue',position:r.foot.toArray(),local:r.local,stationRole:readyRoutes.get(r.id)?.type||'candidate',supportedCandidate:true,certified:false})):null,identityStaging:'上/下为物理位置，不是身份标记；首站四角色层位匹配，其他首用层位属制作调度，上一场接入与后续航段尚未认证'};}
+ return {ok:true,kind:'opening-sequence',start,sample,advance,finish,cancel,dispose,applyActors,syncHardware,state:status,duration,cuts,boardRoutes,demoRoutes,readyRoutes,actor:id=>map.get(id),rowIDs:rowsId,actualSeam};
 }
 function duration(T,shipObj){
  const RM=G.EP07ActorRouteMotion,D=G.EP07OpeningRouteData;
  let board=0,demo=0;
  for(const [id,row] of Object.entries(D||{})){const n=RM.routeFromSamples(row.points).length,k=SIX.indexOf(id.split(':')[1]);board=Math.max(board,(5-k)*.95+RM.timing(n,1.38,.46).duration)}
  for(const [role,type,delay] of [['chen','sender',0],['aye','receiver',1.7]])for(const f of ['A','B']){const path=G.EP07ActorRouteData?.[type+'-'+f+'-'+IDS.indexOf(role)];if(path)demo=Math.max(demo,delay+RM.timing(RM.routeFromSamples(path).length,1.38,.50).duration)}
- return 18.4+DEPLOY+board+.6+RETRACT+WING+(demo+.6)*2+3+CELL+WING+G.EP07ShipWaterSwap.duration(T,shipObj)+PREP+.01;
+ return 18.4+DEPLOY+board+.6+RETRACT+WING+(demo+.6)*2+3+CELL+WING+G.EP07ShipWaterSwap.duration(T,shipObj)+WING+(demo+.6)+WING+PREP+.01;
 }
 G.EP07OpeningSequence={create,duration};if(typeof module==='object'&&module.exports)module.exports=G.EP07OpeningSequence;
 })(typeof window!=='undefined'?window:globalThis);

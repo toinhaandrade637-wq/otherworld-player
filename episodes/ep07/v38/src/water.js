@@ -17,9 +17,9 @@ window.buildWater=function(ctx){
    const hash=(x,y)=>fract(Math.sin(x*127.1+y*311.7)*43758.5453);
    const noise=(x,y)=>{let i=Math.floor(x),j=Math.floor(y),a=fract(x),b=fract(y);a=a*a*(3-2*a);b=b*b*(3-2*b);return mix(mix(hash(i,j),hash(i+1,j),a),mix(hash(i,j+1),hash(i+1,j+1),a),b);};
    for(let y=0;y<h;y++){const theta=((y+.5)/h-.5)*Math.PI,yy=Math.abs(Math.sin(theta)),xz=Math.cos(theta)/(0.2+yy)*3;
-     for(let x=0;x<w;x++){let phi=((x+.5)/w-.5)*Math.PI*2,px=Math.cos(phi)*xz,pz=Math.sin(phi)*xz,a=.5,c=0;
+     for(let x=0;x<w;x++){let phi=(x/(w-1)-.5)*Math.PI*2,px=Math.cos(phi)*xz,pz=Math.sin(phi)*xz,a=.5,c=0;
        for(let i=0;i<5;i++){c+=a*noise(px,pz);px=px*2.08+3.17;pz=pz*2.08+3.17;a*=.52}
-       let k=Math.max(0,Math.min(1,(c-.28)/(.72-.28)));k=k*k*(3-2*k);let v=Math.pow(yy,.48),l=[.31,.40,.44],dark=[.075,.13,.16],bright=[.45,.55,.59],t=(y*w+x)*4;
+       let k=Math.max(0,Math.min(1,(c-.28)/(.72-.28)));k=k*k*(3-2*k);let v=Math.pow(yy,.48),l=[.39,.48,.54],dark=[.115,.225,.335],bright=[.62,.69,.72],t=(y*w+x)*4;
        for(let z=0;z<3;z++)d[t+z]=Math.round(255*mix(l[z],mix(dark[z],bright[z],k),v));d[t+3]=255;
      }
    }
@@ -181,7 +181,7 @@ window.buildWater=function(ctx){
  // objects. Do not paint global sine-wave light/dark bands over the water.
  // Only narrow, actual intersecting shore geometry gets a damp contact seam.
  float damp=smoothstep(.23,.88,shoreBand);
- col*=1.-min(.24,hullBand*.20+damp*.14);
+ col*=1.-min(.30,hullBand*.30+damp*.19);
  col+=vec3(.006,.013,.014)*hullRip*(.42+.42*ripple);
  col+=vec3(.005,.010,.012)*shoreBand*(1.-damp)*windZone;
  // Broken thin low-energy run-up, shared real shoreline field. It cannot
@@ -199,7 +199,7 @@ window.buildWater=function(ctx){
  const sea=new T.Mesh(new T.PlaneGeometry(opts.size||9000,opts.size||9000,1,1),M);sea.name='Y0 sea';sea.rotation.x=-Math.PI/2;sea.renderOrder=3;G.add(sea);
  const mirrorP=new T.PerspectiveCamera(),mirrorO=new T.OrthographicCamera(),plane=new T.Plane(),n=new T.Vector3(),p=new T.Vector3(),p2=new T.Vector3(),up=new T.Vector3(),dir=new T.Vector3(),lastP=new T.Vector3(Infinity,Infinity,Infinity),lastQ=new T.Quaternion(),bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
  const clip=new T.Vector4(),q=new T.Vector4(),size=new T.Vector2(),vp=new T.Vector4(),sc=new T.Vector4(),invP=new T.Matrix4(),projSig=new Array(16).fill(Infinity);
- let nearRT=false,captureMode=false;let mode='normal',lastRender=-Infinity,lastSide=0,dirty=true,inPass=false,enabled=opts.reflection!==false,lastCost=0,passes=0,errors=0,alive=true;
+ let nearRT=false,captureMode=false,lastFastToken='';let mode='normal',lastRender=-Infinity,lastSide=0,dirty=true,inPass=false,enabled=opts.reflection!==false,lastCost=0,passes=0,errors=0,alive=true;
  function normMode(v){v=String(v||'normal').toLowerCase();return /section|cutaway|crosssection|剖面|双面/.test(v)?'section':/transit|crosswater|underwater|穿水/.test(v)?'transit':/lower|invert|down|^b$|倒面|倒置/.test(v)?'lower':'upper';}
  function smooth(a,b,v){let x=T.MathUtils.clamp((v-a)/(b-a),0,1);return x*x*(3-2*x);}
  function setMode(v){let next=normMode(v);if(next!==mode){mode=next;dirty=true;}}
@@ -209,7 +209,7 @@ window.buildWater=function(ctx){
  // Hysteresis stops repeated texture allocations near the view-mode threshold.
  const y=Math.abs(p.y),range=Math.hypot(p.x-U.uWake.value.x,p.z-U.uWake.value.y);if(y<18&&range<175)nearRT=true;else if(y>28||range>220)nearRT=false;
  const nearFloor=nearRT?(opts.nearReflectionFloor??.91):0;
- const req=Math.max((opts.reflectionScale||1.0)*dw,cssW*nearFloor),maxW=softGL&&!captureMode?Math.min(384,opts.maxReflection||1280):(opts.maxReflection||1280);
+ const req=Math.max((opts.reflectionScale||1.0)*dw,cssW*nearFloor),maxW=ctx.fastReflectionPermitted?Math.min(384,opts.maxReflection||1280):softGL&&!captureMode?Math.min(384,opts.maxReflection||1280):(opts.maxReflection||1280);
  let w=Math.max(192,Math.round(Math.min(req,maxW))),h=Math.max(108,Math.round(w*dh/dw));
  const samples=opts.reflectionSamples??((!softGL&&maxW>=960&&R.capabilities?.isWebGL2)?2:0);
  if(target.samples!==samples){target.samples=samples;target.dispose();dirty=true;}
@@ -302,7 +302,7 @@ window.buildWater=function(ctx){
    if(!b)return;sphere.copy(b).applyMatrix4(o.matrixWorld);if(sphere.center.y*side+sphere.radius<-.03){o.visible=false;reflectedHidden.push(o);}
   });R.getViewport?.(vp);R.getScissor?.(sc);
   inPass=true;G.visible=false;if(sky&&oldSky)sky.position.copy(vc.position);
-  try{if(R.xr)R.xr.enabled=false;if(R.shadowMap)R.shadowMap.autoUpdate=false;R.setRenderTarget(target);R.setScissorTest?.(false);R.state?.buffers?.depth?.setMask(true);if(R.autoClear===false)R.clear();R.render(S,vc);passes++;return true;}
+  try{if(R.xr)R.xr.enabled=false;if(R.shadowMap)R.shadowMap.autoUpdate=false;R.setRenderTarget(target);R.setScissorTest?.(false);R.state?.buffers?.depth?.setMask(true);if(R.autoClear===false)R.clear();if(ctx.renderReflectionCamera)ctx.renderReflectionCamera(vc,side);else R.render(S,vc);passes++;return true;}
   finally{for(const o of reflectedHidden)o.visible=true;R.setRenderTarget(oldTarget);if(R.xr)R.xr.enabled=oldXr;if(R.shadowMap)R.shadowMap.autoUpdate=oldShadow;if(R.getViewport)R.setViewport(vp);if(R.getScissor)R.setScissor(sc);if(oldScissor!==undefined)R.setScissorTest(oldScissor);G.visible=oldVis;if(sky&&oldSky)sky.position.copy(oldSky);inPass=false;}
  }
  function update(t,camera,v){
@@ -320,14 +320,16 @@ window.buildWater=function(ctx){
   U.uMembranePresence.value=mode==='transit'?smooth(.42,1.06,Math.abs(p.y)):1;
   sea.visible=U.uMembranePresence.value>.001;
   const translucent=mode==='section'||U.uCross.value>.005;if(M.transparent!==translucent){M.transparent=translucent;M.depthWrite=!translucent;M.needsUpdate=true;}
-  if(!enabled||mode==='section'||!sea.visible||Math.abs(p.y)<.12||!R?.render||!S){U.uHasReflection.value=0;dirty=true;return;}
+  const idleFast=!!ctx.fastReflectionPermitted&&!ctx.fastReflectionFailed&&mode!=='transit';
+  if((!enabled&&!idleFast)||mode==='section'||!sea.visible||Math.abs(p.y)<.12||!R?.render||!S){U.uHasReflection.value=0;dirty=true;return;}
   updateTarget();
   camera.getWorldQuaternion?.(lastTmpQ);const posDelta=lastP.distanceTo(p),angle=lastQ.angleTo(lastTmpQ),changedProj=camera.projectionMatrix.elements.some((x,i)=>Math.abs(x-projSig[i])>1e-6);
   let now=(typeof performance!=='undefined'?performance.now():Date.now()),budget=softGL&&!captureMode?Math.max(1000,lastCost*1.35):lastCost>50?140:lastCost>25?85:42;
-  const needs=dirty||side!==lastSide||changedProj||posDelta>.12||angle>.005||(ctx.reflectionMotion?now-lastRender>Math.max(budget,150):now-lastRender>2400);
+  const fastToken=ctx.fastReflectionToken||'',tokenChanged=idleFast&&lastFastToken!==fastToken;if(tokenChanged)dirty=true;
+  const needs=dirty||side!==lastSide||changedProj||posDelta>.12||angle>.005||tokenChanged||(!idleFast&&(ctx.reflectionMotion?now-lastRender>Math.max(budget,150):now-lastRender>2400));
   if(softGL&&!captureMode&&!dirty&&side===lastSide&&now-lastRender<budget){if(posDelta>.55||angle>.021||changedProj)U.uHasReflection.value=0;return;}if(!needs||(!dirty&&side===lastSide&&!changedProj&&posDelta<.55&&angle<.021&&now-lastRender<budget))return;
-  try{let start=(typeof performance!=='undefined'?performance.now():Date.now());if(reflect(camera,side)){U.uHasReflection.value=1;lastRender=now;lastSide=side;lastP.copy(p);lastQ.copy(lastTmpQ);for(let i=0;i<16;i++)projSig[i]=camera.projectionMatrix.elements[i];dirty=false;}else{U.uHasReflection.value=0;dirty=true;}lastCost=(typeof performance!=='undefined'?performance.now():Date.now())-start;}
-  catch(err){U.uHasReflection.value=0;errors++;enabled=false;console.warn('EP07 reflection disabled after render failure',err);}
+  try{let start=(typeof performance!=='undefined'?performance.now():Date.now());if(reflect(camera,side)){U.uHasReflection.value=1;lastRender=now;lastFastToken=fastToken;lastSide=side;lastP.copy(p);lastQ.copy(lastTmpQ);for(let i=0;i<16;i++)projSig[i]=camera.projectionMatrix.elements[i];dirty=false;}else{U.uHasReflection.value=0;dirty=true;}lastCost=(typeof performance!=='undefined'?performance.now():Date.now())-start;}
+  catch(err){U.uHasReflection.value=0;errors++;enabled=false;ctx.fastReflectionPermitted=false;ctx.fastReflectionFailed=true;console.warn('EP07 reflection disabled after render failure',err);}
  }
  const lastTmpQ=new T.Quaternion();
  function setWake(position,heading,speed,length=32,beam=6.8){
@@ -336,7 +338,7 @@ window.buildWater=function(ctx){
  }
  function setReflection(v){enabled=!!v;dirty=true;if(!enabled)U.uHasReflection.value=0;}
  function dispose(){alive=false;sea.geometry.dispose();M.dispose();target.dispose();blank.dispose();hullProfile.dispose();skyProbe.dispose();for(let v of shoreCache.values())v.tex.dispose();shoreCache.clear();}
- return {group:G,update,setMode,setWake,setReflection,setCaptureMode(v){if(captureMode!==!!v){captureMode=!!v;dirty=true;}},dispose,sea,target,stats:()=>({mode,passes,lastCost,errors,reflectionEnabled:enabled,side:lastSide,hullSamples:hullSampleCount,shoreBuilds,shoreSegments,shorePosts,reflectionSamples:target.samples,softGL,reflectionAge:Math.max(0,(typeof performance!=='undefined'?performance.now():Date.now())-lastRender),target:[target.width,target.height]})};
+ return {group:G,update,setMode,setWake,setReflection,setCaptureMode(v){if(captureMode!==!!v){captureMode=!!v;dirty=true;}},dispose,sea,target,stats:()=>({mode,passes,lastCost,errors,reflectionEnabled:enabled,lowPowerReflection:!!ctx.fastReflectionPermitted&&!ctx.fastReflectionFailed,reflectionSampleValid:U.uHasReflection.value>.5,side:lastSide,hullSamples:hullSampleCount,shoreBuilds,shoreSegments,shorePosts,reflectionSamples:target.samples,softGL,reflectionAge:Math.max(0,(typeof performance!=='undefined'?performance.now():Date.now())-lastRender),target:[target.width,target.height]})};
 };
 // A single physical crossing in the ship's rigid LOCAL frame.
 // origin: waterline at ship centre. +X bow, +Z shore, +Y upper world.

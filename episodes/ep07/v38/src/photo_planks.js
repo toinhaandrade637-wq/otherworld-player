@@ -91,6 +91,7 @@ window.EP07PhotoPlanks={source:{...A,images:Object.fromEntries(Object.entries(A.
   const M=new T.Matrix4(),P=new T.Vector3(),Q=new T.Quaternion(),D=new T.Vector3(),C=new T.Color(),clones=new WeakMap();
   let texture=null;
   for(const o of meshes){
+   await opt.beforeApply?.();
    const orig=o.material;if(!orig?.isMeshStandardMaterial||orig.userData?.ep07PhotoPlanks)continue;
    let selected=[],keep=[];
    // In ordinary use, reject entire ineligible batches before touching their matrices.
@@ -98,7 +99,7 @@ window.EP07PhotoPlanks={source:{...A,images:Object.fromEntries(Object.entries(A.
    if(!opt.select&&!broadMaterial(orig)){used.add(o);continue;}
    for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(P,Q,D);
     if(broad(o,orig,[Math.abs(D.x),Math.abs(D.y),Math.abs(D.z)],opt))selected.push(i);else keep.push(i);}
-   used.add(o);if(!selected.length)continue;if(!texture)texture=await maps(T);
+   used.add(o);if(!selected.length)continue;if(!texture){texture=await maps(T);await opt.beforeApply?.();}
    let newMat=clones.get(orig);if(!newMat){newMat=material(T,orig,texture);clones.set(orig,newMat);}
    function write(mesh,data){
     // Selected instances are written to the new mesh first. Kept indices are in
