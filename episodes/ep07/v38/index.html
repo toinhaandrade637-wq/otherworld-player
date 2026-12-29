@@ -237,7 +237,7 @@ html.embedded #islandWalkPanel,html.ow-studio-ep07 #islandWalkPanel{position:fix
 <script src="src/mooring.js"></script>
 <script>/* Photo scripts have no pre-main consumers; load only after actual first-frame presentation. */
 window.EP07DeferredPhoto={promise:null,load(){return this.promise??=Promise.all(['photo_pbr.js','photo_rock.js','photo_planks.js'].map(name=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='src/'+name;s.async=true;s.onload=resolve;s.onerror=()=>reject(Error('摄影材质资源加载失败：'+name));document.head.append(s)})))}};</script>
-<script src="src/main.js"></script>
+<script src="src/main.js?v=38.1"></script>
 <script>
 (function(){const b=document.body,o=document.getElementById('unfold'),c=document.getElementById('collapse'),shade=document.getElementById('drawerBackdrop');
 function sync(){o.setAttribute('aria-expanded',String(!b.classList.contains('collapsed')&&(innerWidth>720||b.classList.contains('panelOpen'))));}

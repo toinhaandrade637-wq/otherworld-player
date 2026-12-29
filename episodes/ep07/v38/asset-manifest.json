@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 29678,
-    "sha256": "f0be5cded60a89a52a70f14305f11ae9998294f8401a793c7698e7bb377c8635"
+    "bytes": 29685,
+    "sha256": "625a9d8ff780ac74f26d134ecb52427d8a780bdd957d5bc58739cf7d79509ef4"
   },
   {
     "path": "src/actual-rail-palm.js",
@@ -141,8 +141,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 192216,
-    "sha256": "cb69e32b548bea0f108183e53148c183cdf1140a145979acac6937b1a325bb64"
+    "bytes": 194368,
+    "sha256": "65abaa9e03a8dabf78d04e8388ad2df3dd317411cd027ff503fbe39460b6d117"
   },
   {
     "path": "src/materials.js",
@@ -311,8 +311,8 @@
   },
   {
     "path": "verify.cjs",
-    "bytes": 5955,
-    "sha256": "4a9c3c31861088ee5f19514cb0498b4653477a4540c914087e7950c48a1f28d3"
+    "bytes": 5979,
+    "sha256": "a65d7621b637133e7308367a66236a328791610f6fc584d3cbce766c495f1e91"
   },
   {
     "path": "water-check.cjs",
