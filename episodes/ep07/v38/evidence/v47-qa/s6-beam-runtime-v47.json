@@ -1,0 +1,149 @@
+{
+  "route": 94,
+  "foot": [
+    -0.44999999999998863,
+    -2.458,
+    10.21666700000003
+  ],
+  "eye": [
+    -0.6433541360672166,
+    -3.923675002081084,
+    10.244033481307554
+  ],
+  "samples": 660,
+  "nav": {
+    "triangles": 28790,
+    "meshes": 2521,
+    "instances": 0,
+    "extraGroups": 3,
+    "cells": 45
+  },
+  "failures": [],
+  "failureCount": 0,
+  "maxJump": 0.06012377348884571,
+  "maxYaw": 0.0866530145051494,
+  "maxFoot": 0.025999999225139625,
+  "unchanged": true,
+  "rows": [
+    {
+      "clear": true,
+      "block": null,
+      "hit": [
+        1.3919069153125465e-7,
+        2.0130413650029776e-7
+      ],
+      "reflectedError": 6.207964332384714e-15,
+      "target": [
+        -361.6505773156975,
+        -2.1069999999999998,
+        207.91282550259552
+      ],
+      "mirror": [
+        -365.4377313736336,
+        -1.9500001718953517,
+        209.27661588875
+      ],
+      "nonScoring": true
+    },
+    {
+      "clear": true,
+      "block": null,
+      "hit": [
+        2.2557923839276113e-7,
+        -2.974546821268661e-7
+      ],
+      "reflectedError": 1.845148963160614e-15,
+      "target": [
+        -371.1522852524423,
+        -2.178,
+        212.81205126413965
+      ],
+      "mirror": [
+        -364.82821253158596,
+        -2.0999997737028835,
+        208.8323337444082
+      ],
+      "nonScoring": true
+    },
+    {
+      "clear": true,
+      "block": null,
+      "hit": [
+        2.1630557401962485e-7,
+        -2.2607801134741084e-7
+      ],
+      "reflectedError": 3.4699534542366316e-15,
+      "target": [
+        -367.39950850270975,
+        -2.169,
+        210.645384597473
+      ],
+      "mirror": [
+        -365.04802011968115,
+        -2.2699998318535792,
+        209.05161577434453
+      ],
+      "nonScoring": true
+    },
+    {
+      "clear": true,
+      "block": null,
+      "hit": [
+        8.782758632948998e-8,
+        1.1360821502407644e-7
+      ],
+      "reflectedError": 8.056196272552845e-15,
+      "target": [
+        -364.33955207600474,
+        -2.1599999999999997,
+        208.87871793080635
+      ],
+      "mirror": [
+        -365.30782750845395,
+        -2.5000001082165033,
+        209.2016158256659
+      ],
+      "nonScoring": true
+    }
+  ],
+  "bad": {
+    "clear": false,
+    "reason": "misses finite aperture",
+    "x": 0.18681845284412743,
+    "y": -0.0797938445335364
+  },
+  "track": {
+    "id": 94,
+    "t": 0.3,
+    "playing": false,
+    "speed": 1,
+    "face": "lower",
+    "booth": null,
+    "mechanismShot": null,
+    "mechanismAction": null,
+    "manualView": false,
+    "cutPending": null,
+    "cutError": null,
+    "dual": false,
+    "slowDevice": false,
+    "duration": 0.9500000000000455,
+    "voyageStage": null,
+    "voyageCameraFocus": null,
+    "voyageFixture": false,
+    "voyageElapsed": null,
+    "voyageAboard": null,
+    "voyageLoading": false,
+    "voyageError": null,
+    "custodyPhase": null,
+    "trackError": null,
+    "s1Contact": null,
+    "contactSlow46": false,
+    "guideHold": null,
+    "guideManual": false,
+    "preflightStage": null,
+    "preflightCaption": null,
+    "prepareElapsed": null,
+    "transition": null
+  },
+  "fault": null
+}

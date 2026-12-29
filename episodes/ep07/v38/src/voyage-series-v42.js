@@ -27,6 +27,14 @@ function create(T,opt){
  const headingSample=(route,d,back=false)=>RM.sample(route,d,back,.86);
  function dockPath(s,id,r){const original=id.startsWith('orig:'),lower=r.face==='lower',logical=s.station===4&&s.visit===1?(lower?'mirror':'original'):(original?'original':'mirror'),circuit=logical==='original'?'Original':'Mirror',key=s.station+'-'+(lower?'B':'A')+'-'+circuit;
  const timedKey=key+'-visit'+s.visit,cached=dockRoutes.get(timedKey);if(cached)return cached;const path=Dock[key];if(!path)return null;
+ // The static legacy station markers are not the actual grip assembly.
+ // Refuse a new/changed active window until the same measured endpoint
+ // has been verified against the real physical V41 receiver knob.
+ const native=ship.getObjectByName('actual receiver grip anchor '+r.face+' '+circuit.toLowerCase());
+ if(!native)throw Error('native receiving grip absent '+key);
+ const G=ship.worldToLocal(native.getWorldPosition(V())),target=V(G.x,lower?-2.458:1.258,G.z+.44);
+ if(V(...path.at(-1)).distanceTo(target)>.002)throw Error('unverified actual receiver endpoint '+key);
+
  // Exact receiving route and section opening window. Preserve the detailed
  // V6.1 retreat cues, never start walking before the key/evidence window.
  // Feet are still on the verified metre path; it is only heading that changes.

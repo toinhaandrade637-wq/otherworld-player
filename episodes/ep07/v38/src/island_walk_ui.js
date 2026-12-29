@@ -14,30 +14,54 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function mount(api){
  const T=api.T,camera=api.camera,canvas=api.canvas,doc=api.document||document,win=api.window||window;
  const Nav=api.Nav||win.EP07IslandNav;if(!T||!camera||!canvas||!Nav)throw Error('missing actual island walk dependencies');
- const shipButton=doc.getElementById('shipWalk'),button=doc.getElementById('islandWalk'),panel=doc.getElementById('islandWalkPanel'),status=doc.getElementById('islandWalkStatus'),exitButton=doc.getElementById('islandWalkExit');
+ const shipButton=doc.getElementById('shipWalk'),button=doc.getElementById('islandWalk'),panel=doc.getElementById('islandWalkPanel'),status=doc.getElementById('islandWalkStatus'),exitButton=doc.getElementById('islandWalkExit'),gateButton=doc.getElementById('islandWalkWatergate');
  if(!button||!panel||!status||!exitButton)throw Error('missing island walk UI');
- let active=false,pending=false,nav=null,group=null,saved=null,selection=null,yaw=0,pitch=0,drag=null,keys=new Set(),ticket=0,lastNotice=0,crossCache=null;
+ let active=false,pending=false,nav=null,group=null,saved=null,selection=null,yaw=0,pitch=0,drag=null,keys=new Set(),ticket=0,lastNotice=0,crossCache=null,watergate=null;
  const listener=[],on=(el,type,fn,opt=true)=>{el?.addEventListener(type,fn,opt);listener.push([el,type,fn,opt]);};
  const label=()=>{if(!selection)return '';const face=selection.face==='B'?'真实倒面':'水上正立',link=!!api.getPassengerLink?.(selection)?.provider?.active?.(),route=link?'人行接驳桥已开 · 可原路返回':'船岸未接通 · 不可跨海';return selection.kind==='ship'?'船舱与甲板 · '+face+' · 自由实走（不计分） · '+route:'第'+selection.station+'岛 · '+face+' · '+selection.scope.label+' · '+route+' · 钥匙窗不是通行门';};
  const notice=(m)=>{if(status.textContent!==m){status.textContent=m;api.invalidate?.();}};
  const consume=(e)=>{e.preventDefault?.();e.stopImmediatePropagation?.();};
  const moveKeys=new Map([['KeyW','W'],['ArrowUp','W'],['KeyS','S'],['ArrowDown','S'],['KeyA','A'],['ArrowLeft','A'],['KeyD','D'],['ArrowRight','D']]);
- const inControls=e=>e.target===button||e.target===shipButton||e.target===exitButton||panel.contains(e.target);
+ const inControls=e=>e.target===button||e.target===shipButton||e.target===exitButton||e.target===gateButton||panel.contains(e.target);
  // The inverted ship frame is reflected (negative determinant), while the
  // inverted island is a real 180-degree rotation (positive determinant).
  // Horizontal controls must follow the SCREEN axes, not fixed mesh X.
  const handedness=()=>group?.matrixWorld?.determinant()<0?-1:1;
+ function gateControl(){if(!gateButton)return;const eligible=active&&selection?.kind==='ship'&&!pending&&!!api.canWatergate?.(selection);gateButton.hidden=!eligible&&!watergate;gateButton.disabled=!!watergate;gateButton.textContent=watergate?'水幕移动中':'水幕换面 E';}
+ function beginWatergate(){
+  if(!active||pending||watergate||selection?.kind!=='ship'||nav?.actor?.frame!=='ship'||!api.canWatergate?.(selection))return false;
+  const p=nav.worldPose(),plan=api.prepareWatergate?.(selection,p,camera);
+  if(!plan?.ok){api.toast?.('请步行至航行母船右舷门内的真实水幕接驳位。');return false;}
+  const dest=api.createShipNav?.(plan.toFace,{...selection,face:plan.toFace,kind:'ship'}),dstGroup=api.getShipGroup?.(plan.toFace);
+  if(!dest||!dstGroup||!dest.spawnAtWorld?.(plan.endWorld)?.ok||dest.worldPose().position.distanceTo(plan.endWorld)>.025){plan.dispose();api.toast?.('另一面没有实际安全脚点，水幕暂不可用。');return false;}
+  watergate={plan,dest,dstGroup,frame:null};keys.clear();drag=null;exitButton.disabled=true;button.disabled=true;gateControl();return true;
+ }
+ function updateWatergate(dt){
+  if(!watergate)return false;
+  const w=watergate,delta=Math.min(.05,Math.max(0,dt)),p=w.aborting?w.plan.sample(Math.max(0,(w.frame?.t??0)-delta)):w.plan.advance(delta);if(!p){if(!w.aborting){w.aborting=true;api.toast?.('本段实体换面未通过，沿已走路径安全返回起点。');}else api.toast?.('无法继续验证水幕逆向动作，保持当前真实画面。');return false;}
+  w.frame=p;camera.position.copy(p.eye);camera.quaternion.copy(p.quaternion);camera.up.copy(p.up);camera.updateMatrixWorld(true);api.setTarget?.(p.target);api.onWatergateView?.(p.eye.y<0?'B':'A');
+  notice((w.aborting?'真实母船水幕 · 安全返回 · ':'真实母船水幕 · ')+({opening:'承台与门正在展开',approach:'沿实际承台接近水幕',crossing:'连续换面',return:'沿另一面承台返回',closing:'承台与门收回'}[p.phase]||p.phase)+' · 不计时不计分');
+  api.invalidate?.();
+  if(w.aborting&&w.plan.elapsed<=1e-7){w.plan.dispose();watergate=null;exitButton.disabled=button.disabled=false;api.onWatergateView?.(selection.face);gateControl();updatePose();if(w.exitAfter)return exit();notice(label()+' · 已原路回到真实脚点。');return true;}
+  if(!w.aborting&&w.plan.elapsed>=w.plan.total-1e-7){
+   const actual=w.dest.spawnAtWorld(p.foot);if(!actual?.ok||w.dest.worldPose().position.distanceTo(p.foot)>.025){w.aborting=true;api.toast?.('另一面脚点更新失败，沿水幕原路返回。');return false;}w.plan.dispose();
+   nav=w.dest;group=w.dstGroup;group.updateWorldMatrix(true,false);const worldDir=camera.getWorldDirection(new T.Vector3()),d=worldDir.transformDirection(group.matrixWorld.clone().invert());yaw=Math.atan2(d.x,d.z);pitch=clamp(Math.atan2(d.y,Math.hypot(d.x,d.z)),-1.35,1.35);
+   selection={...selection,face:w.plan.toFace,entrySight:null};crossCache={station:selection.station,face:selection.face,ship:{nav,group},island:null};watergate=null;
+   exitButton.disabled=button.disabled=false;api.onWatergateView?.(selection.face);gateControl();updatePose();notice(label()+' · 已沿真实水幕抵达另一面，可继续步行。');api.onWatergateComplete?.(selection);return true;
+  }
+  return true;
+ }
  function updatePose(){
-  if(!active||!nav||!group)return;
+  if(!active||!nav||!group||watergate)return;
   const p=nav.worldPose(),h=Math.cos(pitch),dir=new T.Vector3(Math.sin(yaw)*h,Math.sin(pitch),Math.cos(yaw)*h).transformDirection(group.matrixWorld);
-  camera.position.copy(p.eye);camera.up.copy(p.up);camera.lookAt(p.eye.clone().add(dir));api.setTarget?.(p.eye.clone().add(dir));api.invalidate?.();
+  camera.position.copy(p.eye);camera.up.copy(p.up);camera.lookAt(p.eye.clone().add(dir));api.setTarget?.(p.eye.clone().add(dir));api.invalidate?.();gateControl();
  }
  // One visible inspection walk control, independent of game roles.
  if(shipButton){shipButton.hidden=true;shipButton.style.display='none';}
  button.textContent='步行';button.title='在当前真实场景进入自由步行（不计分）';
  function activateUI(){canvas.tabIndex=0;canvas.focus({preventScroll:true});panel.classList.remove('hide');button.disabled=false;button.textContent='退出步行';button.setAttribute('aria-pressed','true');button.classList.add('active');exitButton.textContent='退出步行';notice(label()+' · WASD／方向键；拖动观察；可切换地点');}
  function resetUI(){panel.classList.add('hide');button.textContent='步行';button.removeAttribute('aria-pressed');button.classList.remove('active');button.disabled=false;exitButton.textContent='退出步行';}
- function exit(){if(!active&&!pending)return false;++ticket;const was=active,prev=selection,s=saved;pending=false;active=false;keys.clear();drag=null;nav=null;group=null;selection=null;saved=null;crossCache=null;resetUI();
+ function exit(){if(watergate){watergate.aborting=true;watergate.exitAfter=true;api.toast?.('正在沿实际水幕原路返回，回到脚点后退出。');return false;}if(!active&&!pending)return false;++ticket;const was=active,prev=selection,s=saved;pending=false;active=false;keys.clear();drag=null;nav=null;group=null;selection=null;saved=null;crossCache=null;resetUI();
   if(was){if(api.leaveWalkView)api.leaveWalkView(prev,s);else api.invalidate?.();}else if(s)api.restoreView(s);api.invalidate?.();return true;
  }
  function specFrom(input={}){const base=api.getWalkSpec?.()||{};let x={...base,...input};x.station=Number(x.station??api.getStation());x.face=x.face==='B'||x.face==='lower'?'B':x.face==='A'||x.face==='upper'?'A':api.getMode()==='lower'?'B':'A';x.kind=x.kind==='ship'?'ship':'island';if(!Array.isArray(x.eye))x.eye=camera.position.toArray();if(!Array.isArray(x.target))x.target=camera.position.clone().add(camera.getWorldDirection(new T.Vector3())).toArray();return x;}
@@ -97,7 +121,7 @@ function mount(api){
  }
  function buildIslandNav(actual,station,face){actual.updateWorldMatrix(true,false);const seaY=actual.worldToLocal(new T.Vector3(0,0,0)).y;return Nav.create(T,actual,{minHeight:seaY+.035,radius:.25,height:1.79,step:.205,maxSlope:38,extraGroups:api.getExtraGroups?.(station,face)||[]});}
  async function relocate(input={},first=false){
-  if(api.canInspect?.()===false){api.toast?.('正式试炼不能进入普通勘景步行。');return false;}if(pending||(!active&&!first))return false;if(api.shipActive?.()||api.tourActive?.()){api.toast?.('请先结束剧情交接或连续穿水，再自由步行。');return false;}
+  if(api.canInspect?.()===false){api.toast?.('正式试炼不能进入普通勘景步行。');return false;}if(watergate){api.toast?.('水幕连续换面完成后才可定位其他机位。');return false;}if(pending||(!active&&!first))return false;if(api.shipActive?.()||api.tourActive?.()){api.toast?.('请先结束剧情交接或连续穿水，再自由步行。');return false;}
   const spec=specFrom(input),station=spec.station,face=spec.face,kind=spec.kind,scope=kind==='ship'?{bounds:[-18.75,18.75,-2.15,7.05],label:'船内、实际舱门及甲板'}:SCOPES[station];if(!scope)return false;
   const old=active?{nav,group,selection,yaw,pitch,saved,crossCache}:null;if(!old)saved=api.captureView();const id=++ticket;keys.clear();drag=null;api.pauseView?.();pending=true;button.disabled=true;notice('正在定位真实可站脚点…');api.invalidate?.();
   await new Promise(r=>setTimeout(r,0));if(id!==ticket)return false;
@@ -149,6 +173,7 @@ function mount(api){
  }
  function update(dt){
   if(!active||pending||!nav)return;
+  if(watergate){updateWatergate(dt);return;}gateControl();
   let n=Number(keys.has('W'))-Number(keys.has('S')),rawE=Number(keys.has('D'))-Number(keys.has('A'));
   const length=Math.hypot(n,rawE);if(length>0){
    // Ship nav caps each movement at .12s while land nav can be fed .25s.
@@ -165,15 +190,15 @@ function mount(api){
  }
  on(button,'click',e=>{if(active){exit();return;}if(!pending)void enterAtCamera();},false);
  on(shipButton,'click',e=>{if(active){exit();return;}if(!pending)void enter('ship');},false);
- on(exitButton,'click',()=>exit(),false);
+ on(exitButton,'click',()=>exit(),false);if(gateButton)on(gateButton,'click',e=>{consume(e);beginWatergate();},false);
  // One input owner. Block all existing scene and rule commands while island
  // inspection is active; the clock and old role-selection state remain frozen.
  on(doc,'click',e=>{if(!active&&!pending)return;if(inControls(e)||e.target.closest?.('#capture'))return;if(active&&!pending&&e.target.closest?.('[data-cam],[data-station],[data-mode],#interior,#overview'))return;let el=e.target.closest?.('button,select,input,a');if(el){consume(e);api.toast?.('请先退出自由实走，再切换场景或规则。');}},true);
  for(let ev of ['input','change'])on(doc,ev,e=>{if((active||pending)&&!inControls(e)){consume(e);api.toast?.('自由实走中不推进规则或切换场景。');}},true);
- on(doc,'keydown',e=>{if(!active)return;let k=moveKeys.get(e.code);if(k){consume(e);keys.add(k);api.invalidate?.();}else if(e.code==='Escape'){consume(e);exit();}else if(e.code==='KeyR'||e.code==='KeyE'||e.code==='KeyH'){consume(e);}},true);
+ on(doc,'keydown',e=>{if(!active)return;if(watergate){consume(e);if(e.code==='Escape')exit();return;}if(e.code==='KeyE'&&api.canWatergate?.(selection)){consume(e);beginWatergate();return;}let k=moveKeys.get(e.code);if(k){consume(e);keys.add(k);api.invalidate?.();}else if(e.code==='Escape'){consume(e);exit();}else if(e.code==='KeyR'||e.code==='KeyE'||e.code==='KeyH'){consume(e);}},true);
  on(doc,'keyup',e=>{let k=moveKeys.get(e.code);if(active&&k){consume(e);keys.delete(k);}},true);
- on(canvas,'pointerdown',e=>{if(!active)return;consume(e);canvas.focus({preventScroll:true});if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{canvas.setPointerCapture?.(e.pointerId);}catch(_){}},true);
- on(canvas,'pointermove',e=>{if(!active)return;consume(e);if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.0043*handedness();pitch=clamp(pitch-(e.clientY-drag.y)*.0043,-1.35,1.35);drag.x=e.clientX;drag.y=e.clientY;updatePose();},true);
+ on(canvas,'pointerdown',e=>{if(!active)return;consume(e);if(watergate)return;canvas.focus({preventScroll:true});if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{canvas.setPointerCapture?.(e.pointerId);}catch(_){}},true);
+ on(canvas,'pointermove',e=>{if(!active)return;consume(e);if(watergate)return;if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.0043*handedness();pitch=clamp(pitch-(e.clientY-drag.y)*.0043,-1.35,1.35);drag.x=e.clientX;drag.y=e.clientY;updatePose();},true);
  for(let ev of ['pointerup','pointercancel','lostpointercapture'])on(canvas,ev,e=>{if(!active)return;consume(e);if(drag?.id===e.pointerId)drag=null;},true);
  on(canvas,'wheel',e=>{if(active)consume(e);},{capture:true,passive:false});
  on(canvas,'dblclick',e=>{if(active)consume(e);},true);
@@ -183,6 +208,6 @@ function mount(api){
   for(let ev of ['pointerup','pointercancel','lostpointercapture'])on(b,ev,e=>{keys.delete(k);if(active)consume(e);},false);
  }
  on(win,'blur',()=>{keys.clear();drag=null;});on(doc,'visibilitychange',()=>{if(doc.hidden){keys.clear();drag=null;}});
- return{enter,enterShip:()=>enter('ship'),enterAtCamera,relocate:(spec)=>relocate(spec,false),exit,update,dispose(){exit();for(const [e,t,f,o] of listener)e?.removeEventListener(t,f,o);},get active(){return active},get pending(){return pending},getState(){return{active,pending,...(selection?{kind:selection.kind,station:selection.station,face:selection.face,cameraKey:selection.cameraKey,entrySight:selection.entrySight||null,frame:nav?.actor?.frame||selection.kind,scope:selection.scope.label,position:nav?.position,heading:yaw,blocked:nav?.last?.code||nav?.last?.blocked?.code||null,triangles:nav?.stats.triangles}:{}),scoring:false};}};
+ return{enter,enterShip:()=>enter('ship'),enterAtCamera,relocate:(spec)=>relocate(spec,false),exit,update,dispose(){if(watergate){watergate.plan.dispose();watergate=null;}exit();for(const [e,t,f,o] of listener)e?.removeEventListener(t,f,o);},beginWatergate,get watergateActive(){return !!watergate},get active(){return active},get pending(){return pending},getState(){return{active,pending,watergate:watergate?{phase:watergate.frame?.phase||'opening',t:watergate.plan.elapsed,total:watergate.plan.total,from:watergate.plan.sourceFace,to:watergate.plan.toFace,foot:watergate.frame?.foot?.toArray()??null}:null,...(selection?{kind:selection.kind,station:selection.station,face:selection.face,cameraKey:selection.cameraKey,entrySight:selection.entrySight||null,frame:nav?.actor?.frame||selection.kind,scope:selection.scope.label,position:nav?.position,heading:yaw,blocked:nav?.last?.code||nav?.last?.blocked?.code||null,triangles:nav?.stats.triangles}:{}),scoring:false};}};
 }
 return{mount,SCOPES};});

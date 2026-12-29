@@ -8,7 +8,7 @@
  }ship.updateMatrixWorld(true);const inv=ship.matrixWorld.clone().invert();let n=0;
  function bindMesh(o,prefix){if(!o?.isMesh||!o.geometry?.attributes?.position||o.material?.transparent||o.userData?.visualOnly)return;let b=o.geometry.boundingBox;if(!b){o.geometry.computeBoundingBox();b=o.geometry.boundingBox;}b=b.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));let lo=sign*(b.min.y-base),hi=sign*(b.max.y-base);if(Math.max(lo,hi)<.025||Math.min(lo,hi)>1.79||b.max.x-b.min.x<.016||b.max.z-b.min.z<.016)return;nav.obstacle(prefix+':'+n++,'ship',layer,{x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z,y0:b.min.y,y1:b.max.y});}
  // Real darkbox counter and structural panels, not a blanket AABB over the room.
- const box=extras.darkboxes?.[face==='B'?1:0];if(box){box.group.updateMatrixWorld(true);const desk=box.group.getObjectByName('continuous_steel_counter');desk?.traverse(o=>bindMesh(o,'darkbox-counter'));
+ const box=extras.darkboxes?.[face==='B'?1:0];if(box){W.bindDarkboxCell?.(T,nav,ship,box,layer);box.group.updateMatrixWorld(true);const desk=box.group.getObjectByName('continuous_steel_counter');desk?.traverse(o=>bindMesh(o,'darkbox-counter'));
  // Other darkbox fittings live within the real receiving table / back-wall area;
  // their precise mesh intersections remain in visual-only transfer inspection.
  }

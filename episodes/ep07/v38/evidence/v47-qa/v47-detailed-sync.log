@@ -1,0 +1,2 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"frames":658,"receiverFrames":1308,"actualTongueFrames":261,"actualGripFrames":12,"maxRootError":0.000003387346700081964,"maxHandError":0.02863564212657239,"maxStep":0.05645339297015109,"maxTongueAngle":0,"contactDuringMotion":0,"errors":[],"errorCount":0}

@@ -1,0 +1,18 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "samples": 2297,
+  "external": {
+    "triangles": 2760,
+    "cells": 4370
+  },
+  "internal": {
+    "triangles": 3980,
+    "cells": 1091
+  },
+  "externalHits": 0,
+  "internalHits": 0,
+  "externalSummary": {},
+  "internalSummary": {},
+  "firstExternal": [],
+  "firstInternal": []
+}

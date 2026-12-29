@@ -1,0 +1,22 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+DIAG_ONLY_S3_ACTUAL_MESHES_NO_GAME_HISTORY {"s0":[-0.0700435683160947,1.082425376739034,0.166941275778413],"q0":[0.156782817723753,0.010819807689282368,-0.0071834073267659365,0.9875477094740006],"s1":[-0.36000000000004206,1.017,0.5099999999999909],"q1":[0,-1,0,-9.825473767932635e-15],"left":[0.2400000000000091,0.9100000000000001,0.2899999999999636],"qdiff":3.119952615970356,"env":108,"body":59}
+START {
+  ok: false,
+  err: 5.684341886080802e-14,
+  angle: 0,
+  contact: true,
+  hits: [ 'aye/L palm vs ', 'aye/L fingers vs ' ]
+}
+END {
+  ok: false,
+  err: 0,
+  angle: 0,
+  contact: true,
+  hits: [ 'aye/L palm vs ', 'aye/L fingers vs ' ]
+}
+DIRECT_FAIL {"i":14,"t":0.28174999999999994,"r":{"ok":false,"err":2.842170943040401e-14,"angle":0,"contact":true,"hits":["aye/R cuff vs key"]}}
+ROTATION_PASS {"P":[-0.25,1.14,0.22],"long":true,"pole":null}
+ROTATION_PASS {"P":[-0.25,1.14,0.22],"long":true,"pole":[-0.6509445549041193,-0.3905667329424716,0.6509445549041193]}
+ROTATION_PASS {"P":[-0.25,1.14,0.22],"long":true,"pole":[-0.8908708063747479,-0.0890870806374748,0.44543540318737396]}
+ROTATION_PASS {"P":[-0.25,1.14,0.22],"long":true,"pole":[-0.6509445549041193,-0.3905667329424716,-0.6509445549041193]}
+ROTATION_PASS {"P":[-0.25,1.14,0.28],"long":true,"pole":null}

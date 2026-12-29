@@ -1,0 +1,8 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"face":"A","x":3.85,"z":6.1,"frames":405,"meshes":129,"hit":[],"unsupported":[],"maxStep":0.1997213666206014,"maxAngle":0.08420992332108798,"plane":[6.452771288035149],"error":0,"pass":true}
+{"face":"A","x":3.68,"z":5.95,"frames":139,"meshes":129,"hit":[],"unsupported":[],"maxStep":0.5967578852719861,"maxAngle":0.25095588985501316,"plane":[6.676978707660059],"error":0,"pass":true}
+{"face":"A","x":4.02,"z":6.25,"frames":135,"meshes":129,"hit":[],"unsupported":[],"maxStep":0.5947842912434296,"maxAngle":0.25029098821054163,"plane":[6.456478575351538],"error":1.4210854715202004e-14,"pass":true}
+{"face":"B","x":3.85,"z":6.1,"frames":405,"meshes":129,"hit":[],"unsupported":[],"maxStep":0.19972136662060117,"maxAngle":0.08420992332107743,"plane":[6.652341534056855],"error":0,"pass":true}
+{"face":"B","x":3.68,"z":5.95,"frames":139,"meshes":129,"hit":[],"unsupported":[],"maxStep":0.5967578852719863,"maxAngle":0.2509558898550096,"plane":[6.876291504903643],"error":0,"pass":true}
+{"face":"B","x":4.02,"z":6.25,"frames":135,"meshes":129,"hit":[],"unsupported":[],"maxStep":0.5947842912434294,"maxAngle":0.25029098821053986,"plane":[6.655139454593124],"error":1.4210854715202004e-14,"pass":true}
+UNCHANGED true RESULT 6 6

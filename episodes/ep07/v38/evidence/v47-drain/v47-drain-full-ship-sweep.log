@@ -1,0 +1,533 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "samples": 901,
+  "meshCount": 20,
+  "shipAudit": {
+    "triangles": 1862,
+    "cells": 4355
+  },
+  "observed": [
+    "static_batch",
+    "static_batch",
+    "deck.lower.walk",
+    "lower.handoff_room",
+    "lower.handoff_room",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "ship.lower",
+    "ship.lower",
+    "EP07 exact local batch",
+    "EP07 exact local batch",
+    "EP07 exact local batch",
+    "actual tapered opaque light well liner lower 0",
+    "actual tapered opaque light well liner lower 1",
+    "real steel light well vertical flange",
+    "real steel light well horizontal flange",
+    "actual fixed steel branch",
+    "actual fixed steel branch",
+    "actual fixed arc-rail join",
+    "actual fixed steel branch",
+    "actual fixed steel branch",
+    "actual fixed arc-rail join",
+    "actual fixed steel branch",
+    "actual fixed arc-rail join",
+    "actual pivoting rail tongue",
+    "actual output selection tongue lower",
+    "fixed low opaque hood",
+    "fixed offshore opaque structural plate",
+    "fixed offshore opaque structural plate",
+    "fixed offshore opaque structural plate",
+    "offshore welded corner seam",
+    "welded transverse casing stiffener",
+    "actual fixed side outlet casing",
+    "actual fixed side outlet casing",
+    "outlet short forward lip",
+    "actual fixed side outlet casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "identical neutral actual outlet shutter lower",
+    "actual identical front outlet closure lower",
+    "front output closure welded vertical track",
+    "front output closure welded vertical track",
+    "actual outlet shutter welded exterior guide",
+    "actual outlet shutter welded exterior guide",
+    "actual hull welded bracket foot",
+    "actual hull welded bracket foot",
+    "actual cantilever casing support girder",
+    "actual triangulated casing support brace",
+    "actual casing bracket seat plate"
+  ],
+  "apparatusCollisions": 41,
+  "fragmentCollisions": 0,
+  "firstApparatus": [
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual 72mm curved bypass drainage floor",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9819999933242801,
+            -2.4303208516923056,
+            7.014999999403983
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual nested drain side wall V47 curved bypass",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 13,
+          "point": [
+            -0.9060000181198123,
+            -2.4499999982118608,
+            6.979642657220579
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual nested drain side wall V47 curved bypass",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 13,
+          "point": [
+            -0.9819999933242801,
+            -2.4499999982118608,
+            6.979642657220579
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual lower window drain terminal throat V47 exterior",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9819999994337536,
+            -2.433817584884564,
+            7.014999999403983
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual terminal stainless retaining grate bar",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9100000000949819,
+            -2.4499999982118608,
+            6.992649806195286
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual terminal stainless retaining grate bar",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9260000000950015,
+            -2.4499999982118608,
+            6.992649806195286
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual terminal stainless retaining grate bar",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9420000000949926,
+            -2.4499999982118608,
+            6.992649806195286
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual terminal stainless retaining grate bar",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9580000000949838,
+            -2.4499999982118608,
+            6.992649806195229
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3333333333333335,
+      "mesh": "actual terminal stainless retaining grate bar",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9740000000950033,
+            -2.4499999982118608,
+            6.992649806195286
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3666666666666667,
+      "mesh": "actual 72mm curved bypass drainage floor",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.98199999332428,
+            -2.373326899946964,
+            7.014999999403983
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3666666666666667,
+      "mesh": "actual nested drain side wall V47 curved bypass",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9060000181198123,
+            -2.3873295486589403,
+            7.014999999403983
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.3666666666666667,
+      "mesh": "actual nested drain side wall V47 curved bypass",
+      "hits": [
+        {
+          "name": "",
+          "parent": "ship.lower",
+          "uuid": "8172d121-1920-4d44-a79e-65514a605c30",
+          "n": 8,
+          "point": [
+            -0.9819999933242801,
+            -2.3873295486589403,
+            7.014999999403983
+          ]
+        }
+      ]
+    }
+  ],
+  "firstFragment": [],
+  "positions": [
+    {
+      "t": 3.8,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 3.8000000000000114,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 0,
+        "sourceCount": 18,
+        "departed": 0,
+        "impacted": 0,
+        "crushed": 0,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 4,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 4,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 0,
+        "sourceCount": 18,
+        "departed": 0,
+        "impacted": 0,
+        "crushed": 0,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 9,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 9,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 7,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 11
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 12,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 12,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 16,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 2
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 12.666666666666666,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 12.666666666666686,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 13,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 13,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 13.333333333333334,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 13.333333333333314,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 26.5,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 26.5,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 0,
+        "delivered": 4,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0133480000000006,
+        7.03000000000003
+      ]
+    },
+    {
+      "t": 30,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": false,
+        "localT": 30,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 0,
+        "delivered": 4,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -10.51365007388716,
+        11.878476242992917
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+FIRST {"first":{"firstReady":true,"returnReady":false,"firstContacts":9,"returnContacts":0,"scope":"director-native-contact-foley","identityProof":false},"clipSeconds":0.36,"hash":"46ccac4a155c0bd6f3cdc55bc20969abb50a57961ece5c1782bf6803847a976f"}
+LEGACY {"scope":"director","version":"text","status":null,"stored":false,"hash":null}
+RESTORED {"scope":"director","version":"v3","status":{"firstReady":false,"returnReady":false,"firstContacts":0,"returnContacts":0,"scope":"director-native-contact-foley","identityProof":false},"stored":false,"hash":null}
+RETRY {"firstReady":false,"returnReady":false,"firstContacts":0,"returnContacts":0,"scope":"director-native-contact-foley","identityProof":false}

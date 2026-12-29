@@ -81,6 +81,31 @@ function bindGeometry(nav,{id,object,provider}){nav.frame(id,threePose(object));
  return nav;
 }
  function bindObjectAnchor(nav,id,frameId,layer,obj,frameObject,opts={}){if(!obj)return nav;return nav.anchor(id,frameId,layer,()=>{if(Array.isArray(obj))return vec(...obj);let p=obj.getWorldPosition(obj.position.clone());if(frameObject){frameObject.worldToLocal(p);return vec(p.x,p.y,p.z);}return vec(p.x,p.y,p.z);},opts);}
+/* The actual private cell is constructed after the ship provider. Register
+ * each native structural panel independently, including the existing moving
+ * entry leaf. Rectangles are measured from axis-aligned physical box meshes,
+ * in the same rigid ship datum; no fictitious enclosure or gate state.
+ * Visual face culling is not permission for a player to enter solid steel. */
+function bindDarkboxCell(T,nav,ship,darkbox,layer){
+ const cell=darkbox?.parts?.cell,room=cell?.room,leaf=cell?.entryLeaf;
+ if(!T||!nav||!ship||!room||!leaf||!layers[layer])return null;
+ const prefix='darkbox-cell-live:'+layer+':';nav.clearPrefix(prefix);
+ const actual=[],names=/^window_cell_(?:opaque_shoulder_partition|opaque_ceiling|entry_return_baffle|entry_header|slider_header|door_panel)$/;
+ const inLeaf=o=>{for(let q=o;q&&q!==room;q=q.parent)if(q===leaf)return true;return false;};
+ room.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes?.position||!names.test(o.name)&&!inLeaf(o))return;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();actual.push({o,rect:null});});
+ const inv=new T.Matrix4(),mat=new T.Matrix4(),b=new T.Box3();
+ function recalc(){
+  ship.updateWorldMatrix(true,false);room.updateWorldMatrix(true,true);inv.copy(ship.matrixWorld).invert();let changed=false;
+  for(const r of actual){const o=r.o;mat.multiplyMatrices(inv,o.matrixWorld);b.copy(o.geometry.boundingBox).applyMatrix4(mat);
+   const next={x0:b.min.x,x1:b.max.x,z0:b.min.z,z1:b.max.z,y0:b.min.y,y1:b.max.y};
+   if(!r.rect||Object.keys(next).some(k=>Math.abs(next[k]-r.rect[k])>1e-6)){r.rect=next;changed=true;}
+  }
+  return changed;
+ }
+ recalc();for(let i=0;i<actual.length;i++){const r=actual[i];nav.obstacle(prefix+i+':'+r.o.name,'ship',layer,()=>r.rect);}
+ nav.providerRefresh.push({id:prefix,refresh:recalc});
+ return {actual,recalc};
+}
 function bindStation(nav,station,recipientGrips=null,ship=null){if(!station?.m||!station.mg)return nav;let p='station'+station.id;bindGeometry(nav,{id:p,object:station.mg,provider:station.m});let a=station.m.anchors;for(let layer of ['upper','lower'])for(let side of ['Original','Mirror'])for(let type of ['Grip','Sender']){let k=layer+side+type,actual=type==='Grip'?recipientGrips?.get(layer,side.toLowerCase())?.anchor:null;if(actual&&ship)bindObjectAnchor(nav,p+':'+k,'ship',layer,actual,ship,{radius:.78});else bindObjectAnchor(nav,p+':'+k,p,layer,a[k],station.mg,{radius:.78});}return nav;}
 // EP07 V2 project adapter. This is a local station playable interaction, not a full
 // six-character navigated campaign. Mount once, then explicitly enter each new visit.
@@ -95,6 +120,7 @@ function mountProject(api){
     top.geometry.computeBoundingBox();bb.copy(top.geometry.boundingBox).applyMatrix4(new T.Matrix4().multiplyMatrices(inv,top.matrixWorld));nav.obstacle(prefix+'desk','ship',layer,{x0:bb.min.x,x1:bb.max.x,z0:bb.min.z,z1:bb.max.z,y0:bb.min.y,y1:bb.max.y});}
  }
  darkBind('upper',darkboxes[0]);darkBind('lower',darkboxes[1]);
+ bindDarkboxCell(T,nav,ship,darkboxes[0],'upper');bindDarkboxCell(T,nav,ship,darkboxes[1],'lower');
  // Production A22.08 rod: reserve a measured upper collision envelope for all
  // hinge angles, install lazily with station6, invalidate grid on visibility.
  const paperRodOn=()=>!!ship.getObjectByName('A22.08 independent window paper return rod')?.visible;
@@ -211,4 +237,4 @@ function mountProject(api){
  controller.enterSingleStation=controller.enter;controller.exit=()=>{origExit();if(!whiteTerminal)terminal=false;};
  return controller;
 }
-return {NavWorld,PhysicalAdapter,install,localToWorld,worldToLocal,vec,bindGeometry,bindObjectAnchor,bindStation,mountProject};});
+return {NavWorld,PhysicalAdapter,install,localToWorld,worldToLocal,vec,bindGeometry,bindObjectAnchor,bindDarkboxCell,bindStation,mountProject};});

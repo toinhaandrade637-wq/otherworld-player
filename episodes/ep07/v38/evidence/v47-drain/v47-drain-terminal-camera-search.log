@@ -1,0 +1,1594 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "term": [
+    -0.9399999999999977,
+    -2.0185840000000006,
+    7.250000000000057
+  ],
+  "best": [
+    {
+      "eye": [
+        -0.89,
+        -2.115,
+        8.35
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.06719969183317254,
+            0.11562293830283465
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.4653283430680662,
+            -0.839148852481358
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -0.7677538745483466,
+            0.30263502653511026
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.7404850303520831,
+            0.12591940942873256
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.5370715190966058,
+            0.1940280486123989
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "V47 actual offset deck hanger outside channel",
+          "xy": [
+            -0.44165422746515776,
+            0.21716220244782947
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.07323497486404063,
+            0.10460307950373543
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.03394981888444654,
+            0.3894895882678193
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.89,
+        -2.115,
+        8.35
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.05347058311718036,
+            0.09200080780314589
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.37026029682651573,
+            -0.6677080986574021
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -0.6108993396054466,
+            0.24080573733416386
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.5892016061734909,
+            0.1001936774448366
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.4273461160062823,
+            0.15438750710568236
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "V47 actual offset deck hanger outside channel",
+          "xy": [
+            -0.35142287761314117,
+            0.1727952804415177
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.058272838814109565,
+            0.083232340868511
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.027013763946725465,
+            0.30991563851889725
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.218,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.06525233714300754,
+            0.16886374734689913
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.1795103510915858,
+            -0.4765376426221756
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -2.2650401759445273,
+            2.041505518740307
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.1003788645138295,
+            0.6109103983538288
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.7123431408519413,
+            0.574713735535253
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5601918258156361,
+            0.5501467790463497
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.07234613401920287,
+            0.1701560931268298
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.013449745145309423,
+            0.41451267394966723
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.218,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.051921079124251354,
+            0.13436435185456772
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.14283582091813463,
+            -0.3791795011731868
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -1.8022853332760118,
+            1.624419510657635
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.8755679963748053,
+            0.4860994796437893
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5668091933432727,
+            0.4572979090560834
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.44574287123521544,
+            0.437750059162111
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.057565590953660574,
+            0.13539266732085692
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.010701919846337012,
+            0.3298264289749196
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.218,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04143108087969269,
+            0.10338774504637299
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.08521215478612618,
+            -0.22020920277049963
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            4.8800868418656025,
+            -3.214609978851595
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.45964059884839,
+            0.5167874145513887
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.7723995129715918,
+            0.4547870489188842
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5623834833850506,
+            0.4242645920875953
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04642249015529114,
+            0.10128042743015173
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.027914342092254435,
+            0.30529471692524146
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.218,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.03296658055087456,
+            0.08226530306900888
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.06780304315080798,
+            -0.17521976900042188
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            3.8830697281296405,
+            -2.5578550343686417
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.1614314267347,
+            0.41120611791320777
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.6145958594653765,
+            0.3618726222763739
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.4474867662596258,
+            0.3375859995193878
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.0369382291888673,
+            0.0805885170796893
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.022211354074521066,
+            0.24292204459974678
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.195,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.0653713140179052,
+            0.14407044552728812
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.18256709133327204,
+            -0.41462102085975566
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -2.1579156051932387,
+            1.5631971491377266
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.0866269704449718,
+            0.46192042671703365
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.7055469243487291,
+            0.4600314118661432
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5555652112429524,
+            0.44904145598717565
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.07246074117719833,
+            0.14250318845638119
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.013430740494743168,
+            0.38406548278545966
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.195,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.05201574864883834,
+            0.1146363996939237
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.14526805949991975,
+            -0.3299126402699916
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -1.7170466497643493,
+            1.2438310476038104
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.8646256575817498,
+            0.3675486285207048
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5614014652792882,
+            0.36604554535412
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.4420614885932535,
+            0.3573008720788418
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.0576567835082728,
+            0.11338933817935659
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.010686797905744807,
+            0.30559969487214833
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.195,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04149227821904237,
+            0.0871659949552074
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.0858459140007307,
+            -0.1879947717759412
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            5.291906624079332,
+            -2.6635937960883798
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.443802251077525,
+            0.3512664453380507
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.7670915235880775,
+            0.34884035489911525
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5592636516438103,
+            0.33661108876556756
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04648629197594006,
+            0.08302478670599239
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.027898923474986216,
+            0.2852170989807935
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.195,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.033015275081027626,
+            0.06935770761888183
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.06830732336157025,
+            -0.1495868477313261
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            4.210753431632701,
+            -2.119413193407583
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.1488289033031447,
+            0.27950160408999014
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.6103723090327211,
+            0.27757117156974964
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.4450043259703795,
+            0.26784038302864527
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.03698899609658624,
+            0.06606256125950677
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.022199085529328342,
+            0.22694634724448534
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.17,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.06548443060174897,
+            0.11654963314893307
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.18549538527189216,
+            -0.34267555821399837
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -2.070300578221666,
+            1.095779065543499
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.0750438872971397,
+            0.3028608089455591
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.6996561529664047,
+            0.3367468525905095
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5515047017148772,
+            0.3399899192679672
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.0725727195561456,
+            0.1118539774934458
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.013408016163067039,
+            0.35029855893575923
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.17,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.05210575515829326,
+            0.09273817597316042
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.14759809376295233,
+            -0.2726658622660939
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -1.647331648784466,
+            0.8719079508231687
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.8554090348069466,
+            0.2409853916869587
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5567141970459033,
+            0.26794840987650476
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.4388305539520938,
+            0.27052890781631755
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.05774588435167683,
+            0.0890018575590863
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.010668716226610213,
+            0.2787314599284634
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.17,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04155037807219897,
+            0.06930050765904792
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.08643900692856751,
+            -0.15189772730710838
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            5.717594564411926,
+            -1.9042639443330787
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.4308269099454785,
+            0.17453266933393444
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.7625797698430323,
+            0.2347660522714673
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5565721051929277,
+            0.2419326511839862
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04654812678295759,
+            0.0629377472699577
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.02787810499841667,
+            0.26308414273300434
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.17,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.033061504951173736,
+            0.05514219565240194
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.06877924553604747,
+            -0.12086454315071953
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            4.549471984867184,
+            -1.5152168222034619
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -1.1385044652358205,
+            0.13887509522293165
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.6067823207895072,
+            0.18680260829525244
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.442862670937601,
+            0.19250504847564284
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.03703819785775464,
+            0.05007936725306686
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.022182520333098747,
+            0.20933522367543167
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.14,
+        8.35
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.09514172989978284,
+            0.12999662420853744
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.5887583429820812,
+            -0.8315989737844289
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -0.8668836846340585,
+            0.44477568767630865
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.7631604834475588,
+            0.22825891920211433
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "V47 actual offset deck hanger outside channel",
+          "xy": [
+            -0.5678057962277425,
+            0.2684015084136396
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.47779326606268324,
+            0.2795797736905006
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.10378727951791696,
+            0.1249072224887692
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.02308707093077993,
+            0.3559561355026678
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.14,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.0655982042346414,
+            0.0828629622828374
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.18838493951644059,
+            -0.2507576255375622
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -1.9976774351050706,
+            0.5832401098902859
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -1.0656207166478813,
+            0.11451590042097795
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.6946126165497727,
+            0.1900676036940302
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5479538613162891,
+            0.20991100101595983
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.07269040584323953,
+            0.07439100792352733
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.013378258784622928,
+            0.3089964247086217
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.14,
+        8.6
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 55,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.052196284479606524,
+            0.06593379807573832
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.14989730297343948,
+            -0.19952705277071217
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": null,
+          "xy": [
+            -1.58954564256457,
+            0.46408231827288166
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.8479110476036806,
+            0.0911199412476468
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.5527010710059871,
+            0.15123619355926943
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.4360051614318438,
+            0.16702552230297213
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.05783952695961364,
+            0.05919269067811736
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.010645038374315961,
+            0.24586748182285378
+          ]
+        }
+      ],
+      "score": 7
+    },
+    {
+      "eye": [
+        -0.85,
+        -2.14,
+        8.85
+      ],
+      "target": [
+        -0.94,
+        -2.045,
+        7.82
+      ],
+      "fov": 45,
+      "rows": [
+        {
+          "n": "ice0",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.04160847315921017,
+            0.047595293798350695
+          ]
+        },
+        {
+          "n": "ice1",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.08701088558591154,
+            -0.10733428419622397
+          ]
+        },
+        {
+          "n": "ice2",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            6.150860021064165,
+            -0.7823494536772715
+          ]
+        },
+        {
+          "n": "ice3",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -1.4208727460908515,
+            -0.03494394098588223
+          ]
+        },
+        {
+          "n": "ice4",
+          "inside": false,
+          "block": "actual nested drain side wall V47 curved bypass",
+          "xy": [
+            -0.7588663622598713,
+            0.09884117739567808
+          ]
+        },
+        {
+          "n": "ice5",
+          "inside": false,
+          "block": "lower_telescoping_2",
+          "xy": [
+            -0.5542955575064527,
+            0.1288555432764806
+          ]
+        },
+        {
+          "n": "terminal",
+          "inside": true,
+          "block": null,
+          "xy": [
+            -0.046612001848479835,
+            0.03855525606207764
+          ]
+        },
+        {
+          "n": "lower_window",
+          "inside": true,
+          "block": null,
+          "xy": [
+            0.02784776506352288,
+            0.23616090032190226
+          ]
+        }
+      ],
+      "score": 7
+    }
+  ]
+}

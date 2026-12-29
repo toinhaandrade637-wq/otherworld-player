@@ -1,0 +1,22 @@
+[
+  {
+    "pair": [
+      "centre-prev",
+      "centre"
+    ],
+    "meanAbsRGBAll": 0.5843502604166667,
+    "fractionPixelsAnyChannelDeltaAbove25": 0.00197265625,
+    "sheetROImeanAbsRGB": 2.254609504818877,
+    "backgroundROImeanAbsRGB": 0.383230605738576
+  },
+  {
+    "pair": [
+      "centre",
+      "centre-next"
+    ],
+    "meanAbsRGBAll": 0.5527825520833334,
+    "fractionPixelsAnyChannelDeltaAbove25": 0.00230859375,
+    "sheetROImeanAbsRGB": 2.3283482884679296,
+    "backgroundROImeanAbsRGB": 0.27156925256818987
+  }
+]

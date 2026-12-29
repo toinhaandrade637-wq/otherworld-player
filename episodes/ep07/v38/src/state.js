@@ -452,7 +452,7 @@ const AUTO_V61=AUTO.filter(e=>e.action!=="board").map(e=>{
  if(q.time===368)q.time=373.4;
  if(q.time===905)q.time=909;
  if(q.time===908)q.time=912;
- if(q.time===29){q.data={...q.data,tag:"一岛_首班尾音",description:"首班不交；为重听留档（导演拟音占位，非演员原声）"};}
+ if(q.time===29){q.data={...q.data,tag:"一岛_首班尾音",waveform:null,durationSeconds:null,description:"首班不交；本项仅是导演剧本记录位。可复听的接触拟声须在实际连续过桥中留存，不生成虚构波形。"};}
  if(q.time===725){q.time=735;q.label="挡片落下，实心轨新漆沿背面楼梯接下窗";}
  if(q.time===728)q.time=741;
  if(q.time===734){q.time=744;q.delay=2;}

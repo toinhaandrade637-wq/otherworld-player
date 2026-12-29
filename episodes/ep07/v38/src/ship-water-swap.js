@@ -49,21 +49,100 @@ function create(T,shipObj,actors,opt={}){
    for(let y of [.564,1.084])rod(leaf,[side*.76,y,.12],[side*.76,y,depth-.15],.028,mats.edge,'side rail to water gate');
   }
  }
- // Refractive translucent sheet: exactly one bounded 2-triangle visual
- // surface outside hull. No hidden screen, particle storm or separate world.
+ // Continuous local membrane, not a whole-ocean cutaway. Physical plane
+ // stays 1.81 x 7.35 m at z=8.33; the shading is optical only. The shared
+ // ocean's real angular sky radiance is reused when present. No second
+ // render target, fake reflected ship, hidden hull or new navigation mesh.
+ const skyProbe=G.ep07?.water?.sea?.material?.uniforms?.uSkyProbe?.value||null;
+ const contact0=new T.Vector4(0,0,0,.23),contact1=new T.Vector4(0,0,0,.23);
  const curtainMat=new T.ShaderMaterial({
-  uniforms:{t:{value:0},gain:{value:0}},transparent:true,side:T.DoubleSide,depthWrite:false,
-  vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec2 p;uniform float t;uniform float gain;
-   void main(){float k=p.x*24.;float ribs=sin(k+sin(p.y*9.-t*2.5)*.49)*.5+.5;
-   float cells=sin(p.x*165.+p.y*19.+sin(p.y*33.+t*2.1)*1.8)*.5+.5;
-   float rim=smoothstep(0.,.11,p.x)*smoothstep(0.,.11,1.-p.x)*smoothstep(0.,.06,p.y)*smoothstep(0.,.06,1.-p.y);
-   float foam=pow(ribs,4.)*.12+pow(cells,8.)*.10;
-   vec3 c=mix(vec3(.12,.35,.40),vec3(.69,.82,.78),.28+foam*2.);
-   float opacity=(.13+.25*ribs+.30*foam)*rim*gain;
-   gl_FragColor=vec4(c,opacity);}`
+  uniforms:{t:{value:0},gain:{value:0},skyProbe:{value:skyProbe},hasSkyProbe:{value:skyProbe?1:0},contact0:{value:contact0},contact1:{value:contact1}},
+  transparent:true,side:T.DoubleSide,depthWrite:false,depthTest:true,toneMapped:true,
+  vertexShader:`
+   varying vec2 p;varying vec3 w,tx,ty,n0;
+   void main(){p=uv;vec4 world=modelMatrix*vec4(position,1.);w=world.xyz;
+    tx=normalize(mat3(modelMatrix)*vec3(1.,0.,0.));
+    ty=normalize(mat3(modelMatrix)*vec3(0.,1.,0.));
+    n0=normalize(cross(tx,ty));
+    gl_Position=projectionMatrix*viewMatrix*world;}`,
+  fragmentShader:`
+   #include <common>
+   varying vec2 p;varying vec3 w,tx,ty,n0;
+   uniform float t;uniform float gain,hasSkyProbe;
+   uniform sampler2D skyProbe;uniform vec4 contact0,contact1;
+   // Advected metre-scale surface waves. Unresolved subpixel frequencies
+   // fade continuously, rather than creating a picket fence or flicker.
+   float resolved(float q){return 1.-smoothstep(.75,2.8,fwidth(q));}
+   float wave(float q){return sin(q)*resolved(q);}
+   vec2 contactFlow(vec2 m,vec4 c){
+    vec2 d=m-c.xy;float r=length(d*vec2(1.,.72));
+    float v=c.z*exp(-r*r/max(.018,c.w*c.w*5.6));
+    float front=wave(r*31.-t*8.)*.50+wave(r*51.-t*10.7)*.20;
+    return vec2(v,v*front);
+   }
+   void main(){
+    vec2 m=(p-.5)*vec2(1.81,7.35);
+    // Both mirrored gravity fields move towards the common water line.
+    // A smooth sign transition at y0 avoids a moving seam at the middle.
+    float vertical=sqrt((m.y-.61)*(m.y-.61)+.014);
+    float a=m.x*11.4+vertical*1.8+t*2.15;
+    float b=m.x*24.7-vertical*4.9-t*3.2;
+    float c=m.x*43.+vertical*6.3+sin(m.x*9.7-vertical*4.3-t*.9)*1.10+t*4.0;
+    float thickness=.44+.18*wave(a)+.11*wave(b)+.07*wave(c);
+    vec2 h=contactFlow(m,contact0)+contactFlow(m,contact1);
+    vec2 slope=vec2(wave(a)*.105-wave(b)*.049+wave(c)*.018,
+                    wave(a*.81+vertical*2.6)*.038+wave(b*.77)*.025);
+    // Only a physically intersecting actor modulates the local sheet.
+    slope+=vec2(h.y,h.x*.06)*vec2(.27,.13);
+    vec3 N=normalize(n0+tx*slope.x+ty*slope.y),V=normalize(cameraPosition-w);
+    if(dot(N,V)<0.)N=-N;
+    float F=.02037+.97963*pow(1.-clamp(dot(N,V),0.,1.),5.);
+    vec3 refl=reflect(-V,N);float pi=3.141592653589793;
+    vec2 skyUV=vec2(atan(refl.z,refl.x)/(2.*pi)+.5,asin(clamp(refl.y,-1.,1.))/pi+.5);
+    vec3 sky=mix(vec3(.19,.29,.35),vec3(.51,.61,.67),sqrt(abs(refl.y)));
+    if(hasSkyProbe>.5)sky=texture2D(skyProbe,skyUV).rgb;
+    // Transmitted colour is water absorption, not a copied camera image.
+    // Reflection is actual angular environment radiance; hull/actors remain
+    // visible through the sheet under normal depth testing.
+    vec3 transmission=mix(vec3(.075,.19,.22),vec3(.17,.34,.35),thickness);
+    float glint=pow(max(0.,wave(a+b*.23)),7.)*.055;
+    float edge=(1.-smoothstep(.0,.075,min(p.x,1.-p.x)))*
+               smoothstep(.015,.10,min(p.y,1.-p.y));
+    float whiteContact=min(.32,h.x*.10+abs(h.y)*.22);
+    vec3 col=mix(transmission,sky,.26+F*.66);
+    col+=vec3(.36,.47,.49)*(glint+edge*.065+whiteContact);
+    // Same bounded see-through coverage as the earlier sheet. No opaque
+    // texture layer: the native deck and identity remain readable.
+    float rim=smoothstep(.0,.075,min(p.x,1.-p.x))*smoothstep(.0,.055,min(p.y,1.-p.y));
+    float alpha=clamp(.10+.29*thickness+.18*F+glint*.4+whiteContact*.18,.0,.445)*rim*gain;
+    gl_FragColor=vec4(col,alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`
  });
- const curtain=new T.Mesh(new T.PlaneGeometry(1.81,7.35),curtainMat);curtain.name='water curtain / transparent physical transition plane';curtain.position.set(gateX,-.61,waterZ);curtain.renderOrder=9;curtain.userData.navExclude=true;curtain.userData.visualOnly=true;group.add(curtain);
+ const curtain=new T.Mesh(new T.PlaneGeometry(1.81,7.35),curtainMat);
+ curtain.name='water curtain / transparent physical transition plane';curtain.position.set(gateX,-.61,waterZ);
+ curtain.renderOrder=9;curtain.userData.navExclude=true;curtain.userData.visualOnly=true;group.add(curtain);
+ // Pose-derived contacts are analytic and contemporaneous: the rendered
+ // capsule's actual foot and world orientation determine the intersection
+ // with z=8.33. This is not a scripted splash at a guessed timestamp.
+ function updateCurtainContacts(rows,time=0){
+  const localQ=ship.getWorldQuaternion(new T.Quaternion()).invert(),hits=[];
+  for(const r of rows){if(r.phase!=='crossing'||!r.airborne)continue;
+   const h=opt.height?.(r.id)||1.72,up=V(0,1,0).applyQuaternion(localQ.clone().multiply(r.quaternion));
+   const foot=V(...r.local),a=foot.clone().addScaledVector(up,.13*h),b=foot.clone().addScaledVector(up,.93*h);
+   const dz=b.z-a.z,u=Math.abs(dz)<1e-8?.5:clamp((waterZ-a.z)/dz),hit=a.clone().lerp(b,u);
+   const gap=Math.abs(hit.z-waterZ),rad=.19+.028*h;
+   const phase=routes.get(r.id),edge=phase?ease((time-phase.entry)/.24)*ease((phase.exit-time)/.24):0;
+   const strength=edge*Math.exp(-gap*gap/(rad*rad*1.7))*
+        ease((.905-Math.abs(hit.x-gateX))/.11)*ease((3.675-Math.abs(hit.y+.61))/.15);
+   if(strength>1e-5)hits.push({id:r.id,x:hit.x-gateX,y:hit.y+.61,weight:strength,rad});
+  }
+  // Stable role order; the original and mirror never exchange uniform slots.
+  hits.sort((a,b)=>a.id.localeCompare(b.id));
+  [contact0,contact1].forEach((u,i)=>{const h=hits[i];u.set(h?.x||0,h?.y||0,h?.weight||0,h?.rad||.23);});
+  return hits;
+ }
  group.visible=false;
 
  // Path consists solely of measured ship anchors and the passenger opening
@@ -179,6 +258,7 @@ function create(T,shipObj,actors,opt={}){
   if(!state.active)return null;
   const time=clamp(t,0,duration);state.time=time;ship.updateWorldMatrix(true,false);setVisual(time);
   const rows=[];for(let k=0;k<6;k++)for(const mirror of [false,true])rows.push(pose((mirror?'mirror:':'orig:')+IDS[k],k,mirror,time));
+  updateCurtainContacts(rows,time);
   // Stable 3/4 exterior camera; watches both gravity faces simultaneously.
   // Do not switch the entire world's orientation in the middle of the shot.
   let eye,aim,fov,cameraMode='section';
@@ -203,12 +283,12 @@ function create(T,shipObj,actors,opt={}){
   const done=time>=duration;
   return {time,rows,count:12,first:false,copied:true,from:'lower',to:'upper',phase:done?'complete':phases.some(p=>time>=p.entry&&time<p.exit)?'cross':'approach',eye,aim,quaternion:camera.quaternion.clone(),up:V(0,1,0).applyQuaternion(camera.quaternion),fov,space:'ship',cameraMode,pairs:phases.map(p=>({role:p.role,start:p.start,entry:p.entry,exit:p.exit,finish:p.finish}))};
  }
- function park(){setVisual(0,false);return true;}
+ function park(){updateCurtainContacts([]);setVisual(0,false);return true;}
  function configureSubset(selected,faces){if(state.active||!Array.isArray(selected)||new Set(selected).size!==selected.length||selected.some(id=>!IDS.includes(id))||IDS.some(id=>!['upper','lower'].includes(faces?.[id])))return false;setup(subsetSchedule(T,shipObj,selected),faces);state={...state,time:0};park();return true;}
  function start(){if(state.active)return false;state={...state,active:true,time:0};lastNow=null;group.visible=true;return true;}
  function advance(now){const dt=lastNow===null?0:clamp((now-lastNow)/1000,0,.25);lastNow=now;return sample(state.time+dt);}
  function finish(){if(!state.active||state.time<duration)return false;state.active=false;state.completed++;state.side='upper';setVisual(duration);return true;}
- function cancel(){state.active=false;shipObj.animation.setPassengerGate(false);group.visible=false;lastNow=null;}
+ function cancel(){state.active=false;updateCurtainContacts([]);shipObj.animation.setPassengerGate(false);group.visible=false;lastNow=null;}
  function dispose(){cancel();group.removeFromParent();group.traverse(o=>{if(o.isMesh)o.geometry.dispose();});for(const o of Object.values(mats))o.dispose();curtainMat.dispose();}
  function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time:q.kind==='walk'?q.gaitTime:time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0,motionPosition:V(...q.local),motionFrame:ship.uuid});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
  return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,park,configureSubset,applyActor,actor:id=>map.get(id),state:()=>({...state}),get duration(){return duration},group,phases,routes};

@@ -147,13 +147,14 @@ function ep07Adapter(where,outerFrame){
   add(route,'time:speed',$('speed'),{label:'演示速度'});
   add(route,'time:timeline',$('timeline'),{label:'全局时间轴',disabled:walkActive()||isDisabled($('timeline'))});
   const space=group('space','空间与重力');
+  if(director)add(space,'space:transitTime',$('timeline'),{type:'range',label:'导演时段定位（秒）',disabled:walkActive()||walkPending()||isDisabled($('timeline')),description:'航行换面：定位至当前站65–145秒、进入船舱步行，走至右舷水幕门内按E。仅勘景，不计分。'});
   for(const e of d.querySelectorAll('button[data-mode]')){const face=e.dataset.mode,id='mode:'+face;add(space,id,e,{type:'toggle',disabled:walkBlocked()||isDisabled(e)||(!director&&face==='section')||(freeWalk()&&!['upper','lower'].includes(face))});if(freeWalk())actions.set(id,()=>['upper','lower'].includes(face)?walkCall(()=>w.ep07.walkToFace?.(face)):false);}
   add(space,'mode:dive',$('dive'),{disabled:walkActive()||isDisabled($('dive'))});
   // Single actual observer walk mode. No independent ship/shore entry or fake click.
   if(typeof w.ep07?.openWalkAtCamera==='function'){
    actions.set('space:walk',async()=>{
     islandError=null;if(walkBlocked())return false;
-    if(freeWalk()){const ok=await (w.ep07.closeWalk?.()??w.ep07.closeIslandWalk?.());modeModule()?.setGameplay?.(null);return ok===true;}
+    if(freeWalk()){const ok=await (w.ep07.closeWalk?.()??w.ep07.closeIslandWalk?.());if(ok===true)modeModule()?.setGameplay?.(null);return ok===true;}
     toggleNativePanel(false);const ok=await walkCall(()=>w.ep07.openWalkAtCamera());if(ok)modeModule()?.setGameplay?.(true);return ok;
    });
   }

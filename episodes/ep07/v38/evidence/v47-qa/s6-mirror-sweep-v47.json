@@ -1,0 +1,150 @@
+{
+  "samples": 432,
+  "meshes": 33,
+  "foreign": 2096,
+  "broad": 110004,
+  "hits": 0,
+  "firstHits": [],
+  "firstBroad": [
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual side stringer backing clamp",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "inspection backbone triangulated support",
+      "o": "actual_full_length_lower_route_steel",
+      "parent": "v61_lower_route_section_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "inspection backbone triangulated support",
+      "o": "route_rail_welded_outboard_support",
+      "parent": "v61_lower_route_section_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual side stringer backing clamp",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "inspection backbone triangulated support",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual finite polished mirror 4",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual mirror backing plate",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "mirror edge retaining strip",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "mirror edge retaining strip",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual side stringer backing clamp",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "inspection backbone triangulated support",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual side stringer backing clamp",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "inspection backbone triangulated support",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual mirror backing plate",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "mirror edge retaining strip",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "mirror edge retaining strip",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual side stringer backing clamp",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "inspection backbone triangulated support",
+      "o": "",
+      "parent": "lower_telescoping_1"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual finite polished mirror 1",
+      "o": "actual_full_length_lower_route_steel",
+      "parent": "v61_lower_route_section_2"
+    },
+    {
+      "p": 0,
+      "t": 900,
+      "c": "actual mirror backing plate",
+      "o": "actual_full_length_lower_route_steel",
+      "parent": "v61_lower_route_section_2"
+    }
+  ]
+}

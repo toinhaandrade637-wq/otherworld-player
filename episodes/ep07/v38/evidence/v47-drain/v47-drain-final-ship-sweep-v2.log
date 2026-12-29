@@ -1,0 +1,355 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "samples": 901,
+  "meshCount": 22,
+  "shipAudit": {
+    "triangles": 3316,
+    "cells": 6419
+  },
+  "observed": [
+    "static_batch",
+    "static_batch",
+    "deck.lower.walk",
+    "lower.roof",
+    "lower.handoff_room",
+    "lower.handoff_room",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "static_batch",
+    "ship.lower",
+    "ship.lower",
+    "contact.counter_leg",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "actual finite observation wall steel",
+    "actual finite observation wall steel",
+    "actual finite observation wall steel",
+    "actual finite observation wall steel",
+    "actual finite observation wall steel",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "darkbox.static_batch",
+    "window_cell_opaque_shoulder_partition",
+    "window_cell_opaque_ceiling",
+    "EP07 exact local batch",
+    "EP07 exact local batch",
+    "EP07 exact local batch",
+    "actual tapered opaque light well liner lower 0",
+    "actual tapered opaque light well liner lower 1",
+    "actual tapered opaque light well liner lower 2",
+    "real steel light well vertical flange",
+    "real steel light well horizontal flange",
+    "real steel light well horizontal flange",
+    "bolted header backplate",
+    "actual M6 fastening",
+    "weatherproof cast task light body",
+    "recessed frosted lens",
+    "actual fixed steel branch",
+    "actual fixed steel branch",
+    "actual fixed arc-rail join",
+    "actual fixed steel branch",
+    "actual fixed steel branch",
+    "actual fixed arc-rail join",
+    "actual fixed steel branch",
+    "actual fixed arc-rail join",
+    "actual pivoting rail tongue",
+    "actual output selection tongue lower",
+    "fixed low opaque hood",
+    "fixed offshore opaque structural plate",
+    "fixed offshore opaque structural plate",
+    "fixed offshore opaque structural plate",
+    "offshore welded corner seam",
+    "welded transverse casing stiffener",
+    "actual fixed side outlet casing",
+    "actual fixed side outlet casing",
+    "outlet short forward lip",
+    "actual fixed side outlet casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "actual opaque throat casing",
+    "identical neutral actual outlet shutter lower",
+    "actual identical front outlet closure lower",
+    "front output closure welded vertical track",
+    "front output closure welded vertical track",
+    "actual outlet shutter welded exterior guide",
+    "actual outlet shutter welded exterior guide",
+    "actual hull welded bracket foot",
+    "actual hull welded bracket foot",
+    "actual cantilever casing support girder",
+    "actual triangulated casing support brace",
+    "actual casing bracket seat plate"
+  ],
+  "apparatusCollisions": 0,
+  "fragmentCollisions": 0,
+  "firstApparatus": [],
+  "firstFragment": [],
+  "positions": [
+    {
+      "t": 3.8,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 3.8000000000000114,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 0,
+        "sourceCount": 18,
+        "departed": 0,
+        "impacted": 0,
+        "crushed": 0,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 4,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 4,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 0,
+        "sourceCount": 18,
+        "departed": 0,
+        "impacted": 0,
+        "crushed": 0,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 9,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 9,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 7,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 11
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 12,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 12,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 16,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 2
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 12.666666666666666,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 12.666666666666686,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 13,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 13,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 13.333333333333334,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 13.333333333333314,
+        "cart": [
+          -1.81,
+          -2.5865,
+          21.04
+        ],
+        "loaded": 4,
+        "delivered": 0,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 26.5,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": true,
+        "localT": 26.5,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 0,
+        "delivered": 4,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -2.0185840000000006,
+        7.250000000000057
+      ]
+    },
+    {
+      "t": 30,
+      "state": {
+        "ready": true,
+        "preparedAt": 3.8000000000000114,
+        "legalSpan": false,
+        "localT": 30,
+        "cart": [
+          -1.81,
+          -2.5865,
+          23.1
+        ],
+        "loaded": 0,
+        "delivered": 4,
+        "fragments": 18,
+        "sourceCount": 18,
+        "departed": 18,
+        "impacted": 18,
+        "crushed": 18,
+        "flowing": 0
+      },
+      "terminal": [
+        -0.9399999999999977,
+        -10.31049878017681,
+        11.963075105631958
+      ]
+    }
+  ]
+}

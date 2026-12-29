@@ -65,7 +65,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep01-r9-r10-ep07-v46-20261229"></script><script src="tools/studio-shots.js?v=ep07-v46-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v44-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-wip-20261229"></script>
+<script src="scene-catalog.js?v=ep01-r9-r10-ep07-v47-20261229"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=light-v16-20261228"></script><script src="portal-capture.js?v=ep07-v44-wip-20261229"></script><script src="tools/studio-mode.js?v=ep07-v16-20261228"></script><script src="tools/studio-legacy.js?v=light-v16-20261228"></script><script async src="tools/ep07-lighting-v16.js?v=ep07-v16-20261228"></script><script src="tools/studio-bridge.js?v=ep01-r9-r10-ep07-v47-20261229"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -204,10 +204,11 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
    phase=u<4.25?'阶段 01 · 等待过桥':u<8?'阶段 02 · 进入接收位':u<20?'阶段 03 · 观察当班实物':u<26.14?'阶段 04 · 接收／核验':'阶段 05 · 撤回';
    note=p.action+'；本段只检查实际桥面人物进出与接收站位，不等同完成交钥。切层可比较另一面。';
    if(p.station===1&&r.s1Contact){const c=r.s1Contact,hit=c.last;phase='一岛 · '+(p.visit===2?'回泊':'首班')+' · '+(c.seated?'实际船底支架已接合':'实际承座未接合');note=hit?((c.lastByFace?.A&&c.lastByFace?.B?'上、下两桥':hit.face==='B'?'下桥':'上桥')+'实际鞋触踏面；'+(c.lastByFace?.B?.joined?'船底支架耦合与短促表面拟音':hit.joined?'船底支架耦合拟音':'短促表面拟音')+'。真实接触触发，非实录，不验身份。'):'观察鞋底和真实承座：接合与实际踩踏才触发本段拟音；拖动不播放。';if(r.contactSlow46)note+=' 慢设备：为保留真实接触采样，本段自动降速。';}
+   if(p.station===1){const tape=r.s1Evidence47;note+=p.visit===1?(tape?.firstReady?' 首班实际脚步拟声已留存，回泊可复听第一响。':' 从本段开头连续播放才会留存首班拟声。'):(tape?.returnReady?' 回泊同步脚步拟声已留存，可复听上下桥。':' 从本段开头连续播放以留存同步脚步。');}
 
   }else if(p.shot==='send'){
    phase=u<12?'阶段 01 · 候验观察':u<20?'阶段 02 · 查物证及选择':p.station===1&&p.visit===1?'阶段 03 · 留钥等下一班':p.station===4&&p.visit===1&&u>=21?'阶段 03 · 错交退钥、九十秒锁定':'阶段 03 · 送钥／等待验收';
-   const cue=p.station===1?(p.visit===1?'先比两声，不凭旧录音验真；首班留钥':'复听第一声，再核对干木与船腹支架'):({2:'画纸挡反光，观察实物湿轨及袖肘',3:'观察运冰车与碎冰前段；窄沟末端与固定钢壳交叠，暗箱视线尚未成立',4:'先看调度牌及连续轨道、断齿和锯痕',5:'挡片放下，再追踪背梯漆痕与接收掌心',6:'实际四角压图；湿旗与梁的完整玩家视线仍待实体复验'})[p.station];
+   const cue=p.station===1?(p.visit===1?'先比两声，不凭旧录音验真；首班留钥':'复听第一声，再核对干木与船腹支架'):({2:'画纸挡反光，观察实物湿轨及袖肘',3:'观察运冰车、轨缘斜槽、壳外窄沟；实体碰撞已复验，原人暗箱完整视线尚未成立',4:'先看调度牌及连续轨道、断齿和锯痕',5:'挡片放下，再追踪背梯漆痕与接收掌心',6:'实际四角压图、下层有限镜反射数梁；纪衡私窗完整光路仍待实体复验'})[p.station];
    const names={entry:'独立暗箱入口',slit:'实体观察狭缝',recorder:'实际录音与复听处',selector:'实体选择拨挡',key:'原钥槽口与握柄',keyAction:'双手及原钥槽口',controls:'实际控制器'};
    const actions={reach:'左手正在靠近拨柄',turn:'左手实际拨动选择器', 'grasp-hold':'握住拨柄保持',release:'放开拨柄', 'approach-keyslot':'双手正在靠近原钥槽'};
    const steps={entry:'原身与镜像分别候验，不按上下层猜身份。',slit:'从窄缝观察局部物证，不能把全岛视角当作窗口视野。',recorder:'留存和复听真实线索；熟悉动作本身不是证据。',selector:'先凭物证判断，再拨到对应轨道；拨挡本身不计分。',key:'本人持真钥；接收者同时握稳、推到底才验收。',keyAction:'本人持真钥；接收者同时握稳、推到底才验收。',controls:'每窗每次靠岸只交一次，离港同刻不收；误交退钥并锁90秒。'};
@@ -233,7 +234,10 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
    const stages={'shore-watergate':'首次岸门：原身生成镜像','deploy-boardwalk':'实际跳板展开','board-blue':'同12身份依次登蓝船','retract-after-board':'登船完成，原跳板撤收','deploy-sample-wing':'候验承台展开','walk-to-sample':'实际候验与观察位','three-second-instruction':'蓝船验窗 · 机关剖视教学','return-to-candidate':'返回独立候验位','retract-boardwalk':'登船后原跳板撤收','open-sample-cells':'教学结束，开启候验舱门','retract-sample-wing':'候验承台撤收，准备换位','blue-watergate':'蓝船第二幕：同12人换位','deploy-ready-wing':'展开实际接件承台','walk-to-ready':'四名首站角色真实就位','seal-ready':'关闭候验舱门并收起翼板','prepare-ten-seconds':'十秒原位准备','long-cue':'准备结束，长音'};
    phase=stages[r.preflightStage]||'开局连续物理调度';note=r.preflightCaption||'同一实体与角色的技术预演，暂不启动正式主钟；完整调度时长不是正片时长。';
    if(r.preflightStage==='prepare-ten-seconds'&&Number.isFinite(r.prepareElapsed))note='同12身份原位保持 · '+r.prepareElapsed.toFixed(1)+' / 10.0 秒；正式开钟尚未认证。';
-  }else if(p.shot==='relay38')note='固定眼位技术勘查，不替代正常人物动线。二岛上层直接光井有局部实体视线；其他光路与正式物证可读性仍未验收。';
+  }else if(p.shot==='beam-eye47'){note='实际下层林序眼位，经四片有限实体镜观察三段钢轨与末梁。物理射线已查，最终反射画面尚未GPU复验，不代表纪衡私窗。';}
+  else if(p.shot==='tape61'&&p.at<1250){note=r.s1Evidence47?.firstReady?'复听本次连续首班实际接触生成并留存的第一响拟声。非测得的声学或人声，不能验人。':'没有首班实物脚步样本。请先播放一岛首班过桥动线，再回此处。';}
+  else if(p.shot==='brace'){note=r.s1Evidence47?.returnReady?'复听本次实际保存的上下桥脚步对照，同时查看真实承座。非声学实录。':'查看承座本身；先播放一岛回泊过桥动线，才有实际留存的上下桥拟声可复听。';}
+  else if(p.shot==='relay38')note='固定眼位技术勘查，不替代正常人物动线。二岛上层直接光井有局部实体视线；其他光路与正式物证可读性仍未验收。';
   else if(p.shot==='darkboxtrack')note='剖视真实机关与交接路径，不代表人物可以穿过机关。';
   if(r.guideHold)note=r.guideHold.label+'。'+(r.guideHold.phase==='shown'?'关键动作停留展示。':'正在渲染这个实际状态，不跳过。')+' '+note;
   if(r.guideManual)note+=' 手动跳看，不代表连续验收。';

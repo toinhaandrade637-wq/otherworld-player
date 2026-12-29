@@ -1,8 +1,12 @@
-# 镜像群岛 · V46 航段、实体物证与场景迭代（在制）
+# 镜像群岛 · V47 实体动线与物证修订（在制）
 
 [统一制作台](../../../index.html#ep07) → 人物路线 / 空间。V42已确认线上基线 `e35d1a739a86577fa76728b55c52b31121c7c3e6`，历史版本保留。
 
-## V46 当前审查
+## V47 当前审查
+
+[本轮实体动线、物证与限制](V47-ITERATION-AUDIT.md) · [S1实际接触拟声留存](V47-S1-EVIDENCE-QA.md) · [水幕材质](V47-WATER-LOOKDEV-QA.md) · [三岛排水实体](V47-S3-PHYSICAL-DRAIN-QA.md) · [六岛有限镜面](V47-S6-FINITE-MIRROR-QA.md) · [人物步行换面](V47-INSPECTION-WATERGATE-QA.md) · [程序化离线参考](V47-CINEMATIC-CITY-RESEARCH.md)。正式入口仍关闭。
+
+## V46 历史审查
 
 [本轮全局审查与剩余缺口](V46-ITERATION-AUDIT.md) · [Megascans研究](V46-MEGASCANS-AND-GAMEPLAY-RESEARCH.md) · [航段与角色](V46-ROUTE-MOTION-QA.md) · [水幕真实机位](V46-WATERGATE-CAMERA-QA.md) · [二/三岛实体物证](V46-S2-S3-PHYSICAL-EVIDENCE-QA.md) · [真实接件锚点](V46-NATIVE-RECEIVER-QA.md) · [一岛地貌](V46-S1-LOOKDEV-QA.md) · [六岛物证](V46-S6-PROPS-QA.md) · [双原钥工程夹具](evidence/v46-double-custody/README.md)。仍是工程制作预演，正式游戏关闭。
 

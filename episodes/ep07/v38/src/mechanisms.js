@@ -626,38 +626,108 @@ if(id===3){
  function chip(p,x,y,z,w,h,d,seed){let geo=new T.BoxGeometry(w,h,d,2,1,2),at=geo.attributes.position;for(let k=0;k<at.count;k++){let q=Math.sin(at.getX(k)*177+at.getZ(k)*119+seed*17),v=Math.cos(at.getY(k)*233+at.getX(k)*79+seed*9);at.setXYZ(k,at.getX(k)+w*.065*q,at.getY(k)+h*.08*v,at.getZ(k)+d*.055*(q+v)*.5)}at.needsUpdate=true;geo.computeVertexNormals();let e=mesh(p,geo,iceSkin,x,y,z);e.rotation.y=seed*.71;e.castShadow=false;return e}
  function track(parent,z0,z1,yy,i){
   const q=obj('V61_K3_actual_ice_track_'+i,parent,0,0,0);variantVisuals.v3.push(q);
-  const fixed=i<0, cx=fixed?1.55:1.485-i*.10, rails=[],dr=obj('V61_K3_actual_narrow_gutter_'+i,q,0,0,0),L=z1-z0-.008;
+  const fixed=i<0, cx=fixed?1.49:1.485-i*.10, rails=[],dr=obj('V61_K3_actual_narrow_gutter_'+i,q,0,0,0),L=z1-z0-.008;
   dr.name='actual narrow drainage gutter '+i;gutterGroups.push(dr);
   if(fixed){
    for(let x of [1.63,1.99]){let o=box(q,x,yy-.003,(z0+z1)/2,.050,.062,L,railSteel);o.name='actual fixed quay narrow gauge rail';rails.push(o);}
    for(let z=z0+.18;z<z1-.14;z+=.60){let o=box(q,1.81,yy-.0615,z,.48,.055,.092,railOx);o.name='actual fixed quay rail sleeper';for(let x of [1.65,1.98])box(q,x,.010,z,.105,.020,.13,railOx).name='actual quay rail anchoring sole plate';}
   }
   const fy=fixed?.048:-.20-i*.035,dx=fixed?0:.10,dy=fixed?.04:.035;
-  // 72 mm trough follows the nested side beams, moving independently at
-  // their real z/y stroke. The taper makes consecutive ends truly meet.
-  function P(z){let u=(z-z0)/(z1-z0);return [cx+dx*(u-.5),fy+dy*(u-.5),z];}
-  let A=P(z0+.004),B=P(z1-.004),v=new T.Vector3(...B).sub(new T.Vector3(...A)),mid=A.map((x,j)=>(x+B[j])*.5),Q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),v.clone().normalize());
-  const floor=box(dr,mid[0],mid[1]-.008,mid[2],.072,.016,v.length(),railSteel);floor.quaternion.copy(Q);floor.name='actual 72mm nested drainage floor';
-  for(let side of [-1,1]){let lip=box(dr,mid[0]+side*.034,mid[1]+.018,mid[2],.008,.036,v.length(),mat.iron);lip.quaternion.copy(Q);lip.name='actual nested drain side wall';}
-  if(!fixed)for(let z=z0+.25;z<z1-.1;z+=.9){let k=P(z);point(q,[1.335-i*.1,-.18-i*.009,z],[k[0],k[1]-.015,z],.011,mat.iron).name='actual welded drain frame clip';}
-  let film=box(dr,mid[0],mid[1]+.001,mid[2],.051,.0014,v.length(),wetFilm);film.name='actual advancing meltwater film on gutter';film.quaternion.copy(Q);film.castShadow=false;film.visible=false;flowFilms.push({o:film,start:new T.Vector3(...B).add(new T.Vector3(0,.001,0)),end:new T.Vector3(...A).add(new T.Vector3(0,.001,0)),i});
-  tracks.push({q,parent,z0,z1,yy,i,rails,dr,floor,fy,P});return tracks.at(-1);
+  const curve=i===2, bendA=-.0166666666667,bendB=-.5966666666667,insideX=.94,insideY=-.400;
+  // The third lower leaf now carries an actual open U-channel *around*
+  // the permanent opaque key casing. No holes in its privacy or key walls.
+  // At dock z~9.15 the drain leaves its old outer alignment, turns smoothly
+  // below the walking deck and remains outside the casing's right plane;
+  // it finishes at the matching lower receiving window, on the SAME leaf.
+  const baseP=z=>{let u=(z-z0)/(z1-z0);return [cx+dx*(u-.5),fy+dy*(u-.5),z];};
+  const H=(a,b,da,db,t)=>{let t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a+(t3-2*t2+t)*da+(-2*t3+3*t2)*b+(t3-t2)*db;};
+  function P(z){
+   if(!curve||z>=bendA)return baseP(z);
+   if(z<=bendB)return [insideX,insideY+.0238*(z-bendB),z];
+   const a=baseP(bendA),L=bendA-bendB,t=(bendA-z)/L;
+   return [H(a[0],insideX,-dx/(z1-z0)*L,0,t),H(a[1],insideY,-dy/(z1-z0)*L,-.0238*L,t),z];
+  }
+  function frameAt(z){const d=new T.Vector3(...P(Math.min(z1,z+.002))).sub(new T.Vector3(...P(Math.max(z0,z-.002)))).normalize(),u=new T.Vector3(d.z,0,-d.x).normalize(),n=d.clone().cross(u).normalize();return {d,u,n};}
+  const widthAt=z=>.088+(curve?.008*T.MathUtils.smoothstep(.30-z,0,.30):0); // 72mm clear between two 8mm walls
+  function range(a,b,step=.028){let N=Math.max(1,Math.ceil(Math.abs(b-a)/step));return Array.from({length:N+1},(_,k)=>a+(b-a)*k/N);}
+  const channelMin=curve?z0+.22:z0;
+  const zs=curve?range(channelMin+.004,z1-.004):[channelMin+.004,z1-.004];
+  function sweep(profile,name,material,samples=zs){
+   const versus=[],uv=[],idx=[];
+   for(let i=0;i<samples.length;i++){const z=samples[i],center=new T.Vector3(...P(z)),f=frameAt(z),section=profile(widthAt(z));for(let j=0;j<section.length;j++){const [u,v]=section[j];versus.push(...center.clone().addScaledVector(f.u,u).addScaledVector(f.n,v).toArray());uv.push(j/(section.length-1),(z-z0)/(z1-z0));}}
+   const N=profile(.088).length;for(let i=0;i<samples.length-1;i++)for(let j=0;j<N;j++){let a=i*N+j,b=i*N+(j+1)%N,c=(i+1)*N+(j+1)%N,d=(i+1)*N+j;idx.push(a,b,c,a,c,d);}
+   for(let k=1;k<N-1;k++){idx.push(0,k+1,k);let a=(samples.length-1)*N;idx.push(a,a+k,a+k+1);}
+   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(versus,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingBox();
+   const o=mesh(dr,geo,material);o.name=name;return o;
+  }
+  let A=P(z0+.004),B=P(z1-.004),v=new T.Vector3(...B).sub(new T.Vector3(...A)),mid=A.map((x,j)=>(x+B[j])*.5),Q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),v.clone().normalize()),floor;
+  const walls=[],support=[];
+  floor=sweep(w=>[[-w/2,-.014],[w/2,-.014],[w/2,0],[-w/2,0]],curve?'actual 72mm curved bypass drainage floor':'actual 72mm nested drainage floor',railSteel);
+  const feedLo=1.62,feedHi=2.88;
+  for(let side of [-1,1]){
+   const shape=w=>{let a=side*w/2,b=side*(w/2-.008);return [[Math.min(a,b),0],[Math.max(a,b),0],[Math.max(a,b),.036],[Math.min(a,b),.036]];},name=curve?'actual nested drain side wall V47 curved bypass':'actual nested drain side wall';
+   if(fixed&&side===1){for(let interval of [[z0+.004,feedLo],[feedHi,z1-.004]])walls.push(sweep(shape,name+' rail feed opening jamb',mat.iron,interval));}
+   else walls.push(sweep(shape,name,mat.iron));
+  }
+  if(!fixed)for(let z=channelMin+.25;z<z1-.1;z+=.65){
+   const k=new T.Vector3(...P(z)),f=frameAt(z),under=k.clone().addScaledVector(f.n,-.030),w=widthAt(z);
+   // Attach to the real outside-beam underside upstream. At the new bend,
+   // use a true J-hanger from deck underside around the channel wall:
+   // the vertical leg never crosses the water lumen or any ice path.
+   if(curve&&z<bendA+.10){
+    const outer=k.clone().addScaledVector(f.u,-(w*.5+.034)).addScaledVector(f.n,-.035),x=Math.min(.98,outer.x),y=yy-.20;
+    const pad=box(q,x,y-.008,z,.084,.016,.082,railSteel);pad.name='V47 actual welded underside drain mounting pad';support.push(pad);
+    const a=point(q,[x,y-.012,z],outer.toArray(),.008,mat.iron),b=point(q,outer.toArray(),under.toArray(),.008,mat.iron);
+    a.name='V47 actual offset deck hanger outside channel';b.name='V47 actual under-channel support toe';support.push(a,b);
+   }else{
+    const x=1.335-i*.10,y=yy-.250;
+    const o=point(q,[x,y,z],under.toArray(),.008,mat.iron);o.name='actual welded drain frame clip below water lumen';support.push(o);
+   }
+  }
+  if(curve){
+   // Real progressing film follows the entire swept curved route. No long
+   // straight decal across the bend. Draw range is the measured water length.
+   let pos=[],ind=[],lengths=[0],reverse=zs.slice().reverse();
+   for(let k=0;k<reverse.length;k++){let z=reverse[k],c=new T.Vector3(...P(z)),f=frameAt(z);if(k)lengths.push(lengths.at(-1)+c.distanceTo(new T.Vector3(...P(reverse[k-1]))));for(let side of [-1,1])pos.push(...c.clone().addScaledVector(f.u,side*.025).addScaledVector(f.n,.0012).toArray());if(k){let a=2*(k-1),b=2*k;ind.push(a,a+1,b+1,a,b+1,b);}}
+   let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(ind);geo.computeVertexNormals();geo.setDrawRange(0,0);
+   let film=mesh(dr,geo,wetFilm);film.name='actual advancing meltwater film on curved gutter';film.castShadow=false;film.visible=false;flowFilms.push({o:film,curved:true,lengths,i});
+  }else{
+   let film=box(dr,mid[0],mid[1]+.001,mid[2],.051,.0014,v.length(),wetFilm);film.name='actual advancing meltwater film on gutter';film.quaternion.copy(Q);film.castShadow=false;film.visible=false;flowFilms.push({o:film,start:new T.Vector3(...B).add(new T.Vector3(0,.001,0)),end:new T.Vector3(...A).add(new T.Vector3(0,.001,0)),i});
+  }
+  tracks.push({q,parent,z0,z1,yy,i,rails,dr,floor,walls,support,fy,P,curve,channelMin,frameAt,widthAt,range,feedLo,feedHi});return tracks.at(-1);
  }
  // Meltwater flush nozzle at the rail. The 72 mm trough carries
  // crushed pieces in a narrow pumped stream, independent of cart travel.
- const wash=obj('K3 drain rinse nozzle',bot.bank,1.55,.053,3.59);
+ const wash=obj('K3 drain rinse nozzle',bot.bank,1.49,.053,3.59);
  variantVisuals.v3.push(wash);
  point(wash,[0,.045,.18],[0,.045,.015],.028,railSteel);
  point(wash,[0,.045,.18],[0,-.13,.18],.028,railSteel);
  const waterJet=point(wash,[0,.045,.014],[0,.007,-.30],.011,wetFilm);
  const bankTrack=track(bot.bank,.45,4.10,.1085,-1),bridgeTracks=[];for(let i=0;i<3;i++)bridgeTracks.push(track(bot.pieces[i],-D/2,D/2,-i*.009,i));
- const hinge=obj('V61_K3_actual_folded_gutter_joint',bankTrack.dr,1.55,.028,.454);variantVisuals.v3.push(hinge);
+ // Physical side chute bridges the edge of the real rail to the bank
+ // narrow drain opening. Its sheet is above the sleeper top at crossing;
+ // no ice or washwater is animated through a steel sidewall.
+ const feedX0=1.605,feedX1=1.49+.044,feedY0=bankTrack.yy+.028;
+ const feedY=(x,z)=>{const f=clamp((feedX0-x)/(feedX0-feedX1));return feedY0+(bankTrack.P(z)[1]-feedY0)*f;};
+ const feedStrip=(xA,xB,zA,zB,name,material,thick=.010)=>{
+  let P=[],ind=[];const zlist=bankTrack.range(zA,zB,.07);for(let z of zlist)P.push(xA,feedY(xA,z),z,xB,feedY(xB,z),z,xB,feedY(xB,z)-thick,z,xA,feedY(xA,z)-thick,z);
+  for(let k=0;k<zlist.length-1;k++)for(let j=0;j<4;j++){let a=k*4+j,b=k*4+(j+1)%4,c=(k+1)*4+(j+1)%4,d=(k+1)*4+j;ind.push(a,b,c,a,c,d);}
+  let n=(zlist.length-1)*4;ind.push(0,2,1,0,3,2,n,n+1,n+2,n,n+2,n+3);
+  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingBox();let o=mesh(bankTrack.dr,g,material);o.name=name;return o;
+ };
+ const feedFloor=feedStrip(feedX0,feedX1,bankTrack.feedLo,bankTrack.feedHi,'actual rail-edge sloping ice feed floor',railSteel);
+ // Riveted ends retain chips in the physical entrance. The feed sheet is
+ // flush with the inner rail edge; neither strip overlaps the actual tread.
+ const feedEnds=[];for(let z of [bankTrack.feedLo-.005,bankTrack.feedHi+.005]){let x0=feedX0-.016,x1=feedX1,ya=feedY(x0,z)+.012,yb=feedY(x1,z)+.012;let o=point(bankTrack.dr,[x0,ya,z],[x1,yb,z],.008,railSteel);o.name='actual rail feed end rim';feedEnds.push(o);}
+
+ const hinge=obj('V61_K3_actual_folded_gutter_joint',bankTrack.dr,1.49,.028,.454);variantVisuals.v3.push(hinge);
  // Pivot at the real fixed drain seaward mouth. One short 0.54 m
  // tapered channel physically extends to the moving first segment.
- const mouthA=[0,-.012,0],mouthB=[-.015,-.210,-.450],mv=new T.Vector3(...mouthB),ml=mv.length(),mq=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),mv.clone().normalize());
- let jointFloor=box(hinge,mv.x*.5,mv.y*.5-.008,mv.z*.5,.072,.016,ml,railSteel);jointFloor.quaternion.copy(mq);jointFloor.name='actual hinged gutter joint floor';
- for(let d of [-1,1]){let t=box(hinge,mv.x*.5+d*.034,mv.y*.5+.018,mv.z*.5,.008,.036,ml,mat.iron);t.quaternion.copy(mq);t.name='actual hinged gutter joint rim';}
- for(let d of [-1,1]){let t=cyl(bankTrack.dr,1.55+d*.046,.028,.454,.014,.026,railOx,12);t.rotation.z=Math.PI/2;t.name='actual folded gutter pivot';}
+ const mouthA=[0,0,0],mouthB=[.045,-.210,-.450],mv=new T.Vector3(...mouthB),ml=mv.length(),hingeT=mv.clone().negate().normalize(),hingeU=new T.Vector3(hingeT.z,0,-hingeT.x).normalize(),hingeN=hingeT.clone().cross(hingeU).normalize(),mq=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(hingeU,hingeN,hingeT));
+ // Same physically hinged joining channel, 72 mm clear across slope.
+ let jointFloor=box(hinge,0,0,0,.088,.014,ml,railSteel);jointFloor.position.copy(mv.clone().multiplyScalar(.5).addScaledVector(hingeN,-.007));jointFloor.quaternion.copy(mq);jointFloor.name='actual hinged gutter joint floor';
+ for(let d of [-1,1]){let t=box(hinge,0,0,0,.008,.036,ml,mat.iron);t.position.copy(mv.clone().multiplyScalar(.5).addScaledVector(hingeU,d*.040).addScaledVector(hingeN,.018));t.quaternion.copy(mq);t.name='actual hinged gutter joint rim';}
+ for(let d of [-1,1]){let t=cyl(bankTrack.dr,1.49+d*.054,.028,.454,.014,.026,railOx,12);t.rotation.z=Math.PI/2;t.name='actual folded gutter pivot';}
  // Source bin is on the unchanged lower quay at z23.2, outside the handoff
  // lane. Open top, real insulated walls, structural feet and short loading
  // chute on the cart side; no decorative duplicate cart or machine.
@@ -684,12 +754,19 @@ if(id===3){
  // Actual lower-side metal continuation from its unique marker seat to
  // the drainage edge. No new marker or answer glyph. Keep original seat
  // identity; original/mirror choice remains entirely in the rule engine.
- const middle=bridgeTracks[1],seat=routePhysicalMarkers.seats.B.group;let link=box(middle.q,1.29,-.23,-1.68,.12,.026,.06,railSteel);link.name='actual original seat to outside drain guide';
+ const middle=bridgeTracks[1],seat=routePhysicalMarkers.seats.B.group;let link=box(middle.q,1.29,middle.P(-1.68)[1]-.029,-1.68,.12,.018,.06,railSteel);link.name='actual original seat to outside drain guide';
  // Actual end throat follows the last lower bridge edge to the matching
  // lower window shore-facing interface, never crosses the foot lane.
- let throat=box(last.q,last.P(-D/2+.03)[0],last.P(-D/2+.03)[1]-.008,-D/2+.033,.072,.012,.026,railSteel);throat.name='actual lower window drain terminal throat';
+ const tz=last.channelMin+.030,tc=new T.Vector3(...last.P(tz)),tf=last.frameAt(tz),tq=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(tf.u,tf.n,tf.d));
+ let throat=box(last.dr,0,0,0,.096,.012,.026,railSteel);throat.position.copy(tc.clone().addScaledVector(tf.n,-.022));throat.quaternion.copy(tq);throat.name='actual lower window drain terminal throat V47 exterior';
+ // A finite stainless retaining grille sits at the actual last trough end.
+ // Water drains between bars; 25–39mm crushed ice remains visible upstream.
+ const terminalBars=[];const ez=last.channelMin+.014,ec=new T.Vector3(...last.P(ez)),ef=last.frameAt(ez),eq=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(ef.u,ef.n,ef.d));
+ for(let x of [-.040,-.024,-.008,.008,.024,.040]){let b=box(last.dr,0,0,0,.004,.034,.006,railSteel);b.position.copy(ec.clone().addScaledVector(ef.u,x).addScaledVector(ef.n,.017));b.quaternion.copy(eq);b.name='actual terminal stainless retaining grate bar';terminalBars.push(b);}
+ const terminalAt=anchor(last.dr,'V47 lower window exterior drain end',...tc.toArray());
  const evidenceRoot=obj('V61_K3_one_original_ice_batch',G,0,0,0);variantVisuals.v3.push(evidenceRoot);const V=(...q)=>new T.Vector3(...q);
- for(let i=0;i<3;i++){let tr=bridgeTracks[i],e=evidenceGroup(bot,i,'V61_K3_drain_residue_'+i);variantVisuals.v3.push(e);for(let j=0;j<6;j++){let z=(i===2&&j===0)?-D/2+.12:-D*.35+j*D*.135,w=.025+(j%3)*.007,h=.026+(j%2)*.007,d=.027+(j%3)*.007,o=chip(tray,-.18,.075+Math.floor((i*6+j)/7)*.022,-.34+(j%5)*.12,w,h,d,80+i*6+j),wet=box(tr.dr,tr.P(z)[0],tr.P(z)[1]+.001,z,.049,.002,.10,wetFilm);wet.visible=false;residue.push({i,j,tr,e,o,wet,z,h,w,d,id:o.uuid,home:o.position.clone(),rot:o.quaternion.clone()});}}
+ for(let i=0;i<3;i++){let tr=bridgeTracks[i],e=evidenceGroup(bot,i,'V61_K3_drain_residue_'+i);variantVisuals.v3.push(e);for(let j=0;j<6;j++){let z=(i===2&&j===0)?last.channelMin+.12:-D*.35+j*D*.135,w=.025+(j%3)*.007,h=.026+(j%2)*.007,d=.027+(j%3)*.007,o=chip(tray,-.18,.075+Math.floor((i*6+j)/7)*.022,-.34+(j%5)*.12,w,h,d,80+i*6+j),wet=box(tr.dr,tr.P(z)[0],tr.P(z)[1]+.001,z,.049,.002,.10,wetFilm);wet.visible=false;if(tr.curve){const f=tr.frameAt(z),q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(f.u,f.n,f.d));wet.position.copy(new T.Vector3(...tr.P(z)).addScaledVector(f.n,.0014));wet.quaternion.copy(q);}
+ residue.push({i,j,tr,e,o,wet,z,h,w,d,id:o.uuid,home:o.position.clone(),rot:o.quaternion.clone()});}}
  const trailGroups=bridgeTracks.map(r=>r.dr);anchors.iceCart=cart;anchors.iceTrail=anchor(last.dr,'iceTrail',...last.P(-D/2+1.235));
  // G-local coordinates, measured from the actual physical rail meshes and
  // each lower moving segment, not from a camera or a score state.
@@ -717,12 +794,54 @@ if(id===3){
    const iceTop=Math.max(...pts.map(p=>p.y)),uy=rail.y-iceTop;
    let f=Math.sqrt(Math.max(.001,2*(uy-P.y)/9.81)),z=P.z+a.vz*f,R=V(-1.63,uy,z);
    let bankZ=clamp((z-20-bankTrack.z0)/(bankTrack.z1-bankTrack.z0))*(bankTrack.z1-bankTrack.z0)+bankTrack.z0;
-   const bankPoint=z=>loc(bankTrack.dr,V(...bankTrack.P(z)).add(V(0,c.h*.32,0))),bridgePoint=(r,z)=>loc(r.dr,V(...r.P(z)).add(V(0,c.h*.32,0)));
-   let points=[bankPoint(bankZ),bankPoint(bankTrack.z0+.004)];
-   // One real hinged metal chute, actual end meshes align with the next
-   // lower nested section. Use the same physical drain on each section.
-   points.push(loc(hinge,V(0,c.h*.32,0)),loc(hinge,V(...mouthB).add(V(0,c.h*.32,0))));
-   for(let j=0;j<=c.i;j++){const r=bridgeTracks[j];points.push(bridgePoint(r,r.z1-.004),bridgePoint(r,j===c.i?c.z:r.z0+.004));}
+   function planeCenter(parent,P0,n){
+    const rot=parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(G.getWorldQuaternion(new T.Quaternion())).multiply(flightRot);
+    let offset=0;for(let i=0;i<at.count;i++){const v=V().fromBufferAttribute(at,i);v.y*=.64;offset=Math.max(offset,-v.applyQuaternion(rot).dot(n));}
+    return P0.clone().addScaledVector(n,offset+.00065);
+   }
+   function bridgeLocal(r,z){return planeCenter(r.dr,V(...r.P(z)),r.frameAt(z).n);}
+   const bridgePoint=(r,z)=>loc(r.dr,bridgeLocal(r,z)),bankPoint=z=>bridgePoint(bankTrack,z);
+   const hingePoint=u=>loc(hinge,planeCenter(hinge,mv.clone().multiplyScalar(u),hingeN));
+   // A rigid chip straddles two actual slopes at the narrow moving seam.
+   // Take the highest support across both real finite floors while any
+   // transformed vertex still overhangs the previous one; interpolation
+   // can no longer lower a trailing corner through the angled hinge.
+   const crushedPts=[],crushedAt=[];for(let i=0;i<at.count;i++){let v=V().fromBufferAttribute(at,i);v.y*=.64;v.applyQuaternion(flightRot);crushedAt.push(v);if(!crushedPts.some(q=>q.distanceToSquared(v)<1e-12))crushedPts.push(v);}
+   const crushedTriangles=[];for(let i=0;i<(ix?.count||at.count);i+=3)crushedTriangles.push([0,1,2].map(k=>crushedAt[ix?ix.getX(i+k):i+k]));
+   const bankInv=new T.Matrix4().multiplyMatrices(bankTrack.dr.matrixWorld.clone().invert(),G.matrixWorld);
+   const floorSet=[bankTrack.floor,feedFloor,...bankTrack.rails,jointFloor,bridgeTracks[0].floor],rayDir=V(0,1,0).transformDirection(G.matrixWorld);
+   function junctionSupport(center,railEdge=false){let improve=0,samples=crushedPts;
+    if(railEdge){
+     // The chip straddles the real rail/chute edge. The maximum support
+     // may lie along a triangle-edge crossing (all its vertices can be
+     // outside that finite ledge). Sample exact edge-plane intersections,
+     // on each side of the measured real cross-section boundaries.
+     samples=crushedPts.slice();const bounds=[-1.655,-1.605,-feedX1,-(1.49-.044)];
+     for(let tri of crushedTriangles)for(let k=0;k<3;k++){let a=tri[k],b=tri[(k+1)%3],d=b.x-a.x;if(Math.abs(d)<1e-8)continue;for(let x of bounds){let u=(x-center.x-a.x)/d;if(u>0&&u<1)for(let t of [u-.012,u,u+.012])samples.push(a.clone().lerp(b,clamp(t)));}}
+     // Analytic support of the *actual* rail top and piecewise-linear
+     // sloping sheet: avoids tens of thousands of UI-time ray allocations.
+     for(let v of samples){const p=center.clone().add(v).applyMatrix4(bankInv),z=p.z,x=p.x;let f=-Infinity;
+      if(z>=bankTrack.z0+.002&&z<=bankTrack.z1-.002){if(x>=1.605-.0001&&x<=1.655+.0001)f=Math.max(f,feedY0);
+       if(x<=feedX0+.0001&&x>=feedX1-.0001&&z>=bankTrack.feedLo&&z<=bankTrack.feedHi)f=Math.max(f,feedY(x,z));
+       if(Math.abs(x-1.49)<.0441)f=Math.max(f,bankTrack.P(z)[1]);
+      }
+      if(Number.isFinite(f))improve=Math.max(improve,f-p.y+.0022);
+     }
+     if(improve>0)center.y-=improve;return center;
+    }
+    for(let v of samples){let p=center.clone().add(v),r=new T.Raycaster(G.localToWorld(p.clone().add(V(0,-.075,0))),rayDir,.001,.150),hit=r.intersectObjects(floorSet,false)[0];if(hit){let q=G.worldToLocal(hit.point.clone());improve=Math.max(improve,p.y-q.y+(railEdge?.0018:.00075));}}
+    if(improve>0)center.y-=improve;return center;
+   }
+   let points=[bankPoint(bankZ),junctionSupport(bankPoint(bankTrack.z0+.004))],startIndices={[-1]:0};
+   const transfer=[R.clone().add(V(0,iceTop*(1-.64),0))]; // crushed same chip on same actual rail
+   for(let k=1;k<48;k++){const x=1.63-(1.63-1.49)*k/48,y=x>=feedX0?feedY0:x>=feedX1?feedY(x,bankZ):bankTrack.P(bankZ)[1];transfer.push(junctionSupport(loc(bankTrack.dr,V(x,y+iceTop*.64,bankZ)),true));}
+   transfer.push(points[0].clone());const transferLengths=[0];for(let k=1;k<transfer.length;k++)transferLengths.push(transferLengths[k-1]+transfer[k].distanceTo(transfer[k-1]));
+   for(let i=0;i<=20;i++)points.push(junctionSupport(hingePoint(i/20)));
+   for(let j=0;j<=c.i;j++){const r=bridgeTracks[j],end=j===c.i?c.z:r.z0+.004;startIndices[j]=points.length;
+    if(r.curve){for(let z of r.range(r.z1-.004,end,.026))points.push(bridgePoint(r,z));}
+    else if(j===0){const cut=Math.max(end,r.z1-.18);for(let z of r.range(r.z1-.004,cut,.010))points.push(junctionSupport(bridgePoint(r,z)));if(end<cut-.000001)points.push(bridgePoint(r,end));}
+    else points.push(bridgePoint(r,r.z1-.004),bridgePoint(r,end));
+   }
    let lengths=[0];for(let j=1;j<points.length;j++)lengths.push(lengths[j-1]+points[j].distanceTo(points[j-1]));
    const impact=release+f;
    // Actual front wheel first reaches the ice lying on its inner tread,
@@ -743,14 +862,15 @@ if(id===3){
    }
    let l=impact,r=CART_STOP;for(let k=0;k<32;k++){let mid=(l+r)/2,W=localPose(mid,[-.18,.11,-.30]);if(W.z>z)l=mid;else r=mid;}let axle=(l+r)/2;
    if(wheelContact(axle)>.002)return false;l=impact;r=axle;for(let k=0;k<32;k++){let mid=(l+r)/2;if(wheelContact(mid)>0)l=mid;else r=mid;}const crush=(l+r)/2,flowStart=crush+.17,flowEnd=flowStart+lengths.at(-1)/FLOW_SPEED;
-   pending.push({...c,release,impact,crush,fall:f,launch:P,vz:a.vz,R,iceTop,flightRot,settleRot,contactError:wheelContact(crush),points,lengths,flowStart,flowEnd,target:points.at(-1)});
+   pending.push({...c,release,impact,crush,fall:f,launch:P,vz:a.vz,R,iceTop,flightRot,settleRot,settleLocal:bridgeLocal(c.tr,c.z),contactError:wheelContact(crush),points,lengths,startIndices,transfer,transferLengths,flowStart,flowEnd,target:points.at(-1)});
   }
   if(pending.length!==residue.length)return false;prepared=pending;return true;
  }
  function attachAt(o,p,pos){if(o.parent!==p)p.add(o);o.position.copy(pos);}
  function showBatch(t,valid){for(let c of residue)c.wet.visible=false;
   for(let f of flowFilms){f.o.visible=false;if(!valid||!prepared?.length)continue;
-   let lo=1,hi=0,L=f.start.distanceTo(f.end);for(let c of prepared){if(f.i>c.i)continue;const k=f.i<0?0:4+2*f.i,d=(t-c.flowStart)*FLOW_SPEED-c.lengths[k];if(d<=0)continue;
+   if(f.curved){let d=0;for(let c of prepared)if(c.i===f.i)d=Math.max(d,(t-c.flowStart)*FLOW_SPEED-c.lengths[c.startIndices[f.i]]);let count=0;while(count+1<f.lengths.length&&f.lengths[count+1]<=d)count++;f.o.geometry.setDrawRange(0,count*6);f.o.visible=count>0;continue;}
+   let lo=1,hi=0,L=f.start.distanceTo(f.end);for(let c of prepared){if(f.i>c.i)continue;const k=c.startIndices[f.i],d=(t-c.flowStart)*FLOW_SPEED-c.lengths[k];if(d<=0)continue;
     const begin=f.i<0?clamp((f.start.z-(c.points[0].z-20))/Math.abs(f.start.z-f.end.z)):0;
     lo=Math.min(lo,begin);hi=Math.max(hi,clamp(begin+d/L));
    }
@@ -763,9 +883,9 @@ if(id===3){
    if(t<c.impact){let u=t-c.release;attachAt(p,G,c.launch.clone().add(V(0,.5*9.81*u*u,c.vz*u)));continue;}
    if(t<c.crush){attachAt(p,G,c.R);continue;}
    p.scale.y=.64;
-   if(t<c.flowStart){let crushed=c.R.clone().add(V(0,c.iceTop*(1-.64),0));attachAt(p,G,crushed.lerp(c.points[0],clamp((t-c.crush)/(c.flowStart-c.crush))));continue;}
+   if(t<c.flowStart){const d=c.transferLengths.at(-1)*clamp((t-c.crush)/(c.flowStart-c.crush));let j=1;while(j<c.transferLengths.length-1&&c.transferLengths[j]<d)j++;let u=(d-c.transferLengths[j-1])/Math.max(.000001,c.transferLengths[j]-c.transferLengths[j-1]);attachAt(p,G,c.transfer[j-1].clone().lerp(c.transfer[j],u));continue;}
    if(t<c.flowEnd){let d=Math.min(c.lengths.at(-1),(t-c.flowStart)*FLOW_SPEED),j=1;while(j<c.lengths.length-1&&c.lengths[j]<d)j++;let u=(d-c.lengths[j-1])/Math.max(.000001,c.lengths[j]-c.lengths[j-1]);attachAt(p,G,c.points[j-1].clone().lerp(c.points[j],u));continue;}
-   attachAt(p,c.tr.dr,V(...c.tr.P(c.z)).add(V(0,c.h*.32,0)));p.quaternion.copy(c.settleRot);c.wet.visible=true;
+   attachAt(p,c.tr.dr,c.settleLocal);p.quaternion.copy(c.settleRot);c.wet.visible=true;
   }
  }
  function bulkPose(t){let tilt=t<12.6?0:t<13.25?clamp((t-12.6)/.65):t<14.4?1:1-clamp((t-14.4)/.80);tray.rotation.z=-.43*tilt;flap.rotation.z=-1.10*tilt;tray.updateWorldMatrix(true,true);
@@ -780,7 +900,7 @@ if(id===3){
   // until stow; never send a cart onto a partly extended bridge.
   let show=!!prepared&&(valid||localT>=26||!on);const mt=valid&&prepared?localT:show?26:0;bulkPose(mt);showBatch(mt,show&&!!prepared);iceStatus={ready:!!prepared,preparedAt,legalSpan:valid,localT,cart:[a.x,a.y,a.z],loaded:bulk.filter(b=>b.o.parent===tray).length,delivered:bulk.filter(b=>b.o.parent===receiver).length,fragments:residue.filter(c=>c.wet.visible).length,sourceCount:residue.length,departed:prepared?.filter(c=>mt>=c.release).length||0,impacted:prepared?.filter(c=>mt>=c.impact).length||0,crushed:prepared?.filter(c=>mt>=c.crush).length||0,flowing:prepared?.filter(c=>mt>=c.flowStart&&mt<c.flowEnd).length||0};
  }
- stage3Ice={startAt:CART_START,stopAt:CART_STOP,hinge,tracks,bridgeTracks,cart,wheels,tray,flap,depot,receiver,bulk,residue,link,throat,pathAt,poseAt,railAt,refreshRails,prepare,update:updateIce,get physical(){return iceStatus;},get events(){return prepared?.map(x=>({id:x.id,release:x.release,impact:x.impact,crush:x.crush,contactError:x.contactError,flowStart:x.flowStart,flowEnd:x.flowEnd,source:x.launch.toArray(),rail:x.R.toArray(),points:x.points.map(p=>p.toArray()),target:x.target.toArray()}))||[];},sameSources:()=>bulk.every(x=>x.id===x.o.uuid)&&residue.every(x=>x.id===x.o.uuid)};
+ stage3Ice={startAt:CART_START,stopAt:CART_STOP,hinge,feedFloor,feedEnds,tracks,bridgeTracks,cart,wheels,tray,flap,depot,receiver,bulk,residue,link,throat,terminalBars,terminalAt,pathAt,poseAt,railAt,refreshRails,prepare,update:updateIce,get physical(){return iceStatus;},get events(){return prepared?.map(x=>({id:x.id,release:x.release,impact:x.impact,crush:x.crush,contactError:x.contactError,flowStart:x.flowStart,flowEnd:x.flowEnd,source:x.launch.toArray(),rail:x.R.toArray(),transfer:x.transfer.map(p=>p.toArray()),points:x.points.map(p=>p.toArray()),target:x.target.toArray()}))||[];},sameSources:()=>bulk.every(x=>x.id===x.o.uuid)&&residue.every(x=>x.id===x.o.uuid)};
  // Text-only upper trace. Real open fibres on the outer guard, not a copper
  // fence: the lone yellow brass wire is tied around the net and physically
  // follows the guide beneath the bridge to the fixed solid-circle input.
@@ -1629,6 +1749,8 @@ if(id===6){
  anchors.lastBeam=anchor(last,"lastBeam",1.235,beamY,beamZ);
  anchors.lastBeamWindow=routeEnd;
  anchors.v61FlagEvidence={cloth,flagRoot,railPieces,railEnds,routeEnd,poseFlag,get lift(){return currentLift;},get roll(){return currentRoll;},dimensions:{flX,flY,flZ,W,L,N,K,rollRadius}};
+ const beamInspection47=window.EP07S6BeamInspectionV47?.build(T,{last,beam:cross,rails:railPieces.map(o=>o.getObjectByName('actual_full_length_lower_route_steel')),materials:mat});
+ if(beamInspection47){anchors.s6BeamInspection47=beamInspection47;variantVisuals.v3.push(beamInspection47.group);}
  // The working chart is on the reachable upper receiving leaf, not a
  // distant shore table. Actual rail clamps carry a shallow weather-proof
  // chart shelf. It moves with the same leaf and leaves 1.85m clear passage.

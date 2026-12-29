@@ -1,0 +1,464 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "samples": 2205,
+  "external": {
+    "triangles": 2708,
+    "cells": 4372
+  },
+  "internal": {
+    "triangles": 3744,
+    "cells": 1030
+  },
+  "externalHits": 65,
+  "internalHits": 1896,
+  "externalSummary": {
+    "actual fixed quay rail sleeper": 41,
+    "actual welded drain frame clip": 12,
+    "actual original seat to outside drain guide": 9,
+    "V47 actual drain support from bridge underside": 3
+  },
+  "internalSummary": {
+    "actual 72mm nested drainage floor": 1751,
+    "actual nested drain side wall": 139,
+    "actual hinged gutter joint floor": 132,
+    "actual hinged gutter joint rim": 7,
+    "actual 72mm curved bypass drainage floor": 2,
+    "actual nested drain side wall V47 curved bypass": 27
+  },
+  "firstExternal": [
+    {
+      "t": 5.466666666666667,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.5500000000000114,
+        -2.503832499084735,
+        21.843615541482166
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "531c7d96-5cae-486d-a894-a3af4be440e4",
+          "n": 9,
+          "point": [
+            -1.5700000053644203,
+            -2.515270750818515,
+            21.839248691738625
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.533333333333333,
+      "id": "6a47fd6b-b9d8-459f-b6f4-29afdbdfcddd",
+      "i": 0,
+      "j": 2,
+      "p": [
+        -1.549999999999983,
+        -2.5013912910042797,
+        21.825255304140626
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "531c7d96-5cae-486d-a894-a3af4be440e4",
+          "n": 13,
+          "point": [
+            -1.5700000053644203,
+            -2.5082443517667676,
+            21.844971392412464
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.6,
+      "id": "22e9d4f3-1199-4587-a3b7-86c671f41379",
+      "i": 0,
+      "j": 5,
+      "p": [
+        -1.549999999999983,
+        -2.5038397563027974,
+        21.844277762630384
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "531c7d96-5cae-486d-a894-a3af4be440e4",
+          "n": 9,
+          "point": [
+            -1.5700000053644203,
+            -2.505517413454012,
+            21.839675488777416
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.7,
+      "id": "182a3a8e-f7ed-42eb-835d-3d84d8028203",
+      "i": 1,
+      "j": 1,
+      "p": [
+        -1.549999999999983,
+        -2.5034587443394987,
+        21.80951042097928
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "531c7d96-5cae-486d-a894-a3af4be440e4",
+          "n": 7,
+          "point": [
+            -1.5700000053644203,
+            -2.5084504723467242,
+            21.816027921661235
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.7,
+      "id": "7507192b-5bf7-4fea-a8a5-24157bb9fe42",
+      "i": 1,
+      "j": 2,
+      "p": [
+        -1.5499999999999545,
+        -2.5019968678534275,
+        21.88051419162531
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "531c7d96-5cae-486d-a894-a3af4be440e4",
+          "n": 9,
+          "point": [
+            -1.5733490804668588,
+            -2.504530809642885,
+            21.876000000089505
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.733333333333333,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.549999999999983,
+        -2.497403661372775,
+        21.25698410026581
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "62132ca5-9a33-4847-9f8a-43b2d868f899",
+          "n": 7,
+          "point": [
+            -1.5700000053644203,
+            -2.4884853011275165,
+            21.252588110940508
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.733333333333333,
+      "id": "7507192b-5bf7-4fea-a8a5-24157bb9fe42",
+      "i": 1,
+      "j": 2,
+      "p": [
+        -1.549999999999983,
+        -2.501193263139432,
+        21.80718526147325
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "531c7d96-5cae-486d-a894-a3af4be440e4",
+          "n": 7,
+          "point": [
+            -1.5700000053644203,
+            -2.4986145409608405,
+            21.80767777165598
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.766666666666667,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.5500000000000114,
+        -2.496600056658781,
+        21.183655170113866
+      ],
+      "hits": [
+        {
+          "name": "actual fixed quay rail sleeper",
+          "parent": "V61_K3_actual_ice_track_-1",
+          "uuid": "62132ca5-9a33-4847-9f8a-43b2d868f899",
+          "n": 6,
+          "point": [
+            -1.5700000053644203,
+            -2.50744889794927,
+            21.184554296987635
+          ]
+        }
+      ]
+    }
+  ],
+  "firstInternal": [
+    {
+      "t": 5.233333333333333,
+      "id": "dd5489f2-b2bd-4f95-bcf7-c7d9e6fc7f3f",
+      "i": 0,
+      "j": 0,
+      "p": [
+        -1.5500000000000114,
+        -2.5067058286638666,
+        22.310206865577925
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 9,
+          "point": [
+            -1.5660782951547105,
+            -2.4984959834292475,
+            22.320214618943254
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.266666666666667,
+      "id": "dd5489f2-b2bd-4f95-bcf7-c7d9e6fc7f3f",
+      "i": 0,
+      "j": 0,
+      "p": [
+        -1.5500000000000114,
+        -2.5059022239498727,
+        22.236877935425923
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 9,
+          "point": [
+            -1.5660782951547105,
+            -2.4976923787152527,
+            22.246885688791252
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.266666666666667,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.5499999999999545,
+        -2.508654127368704,
+        22.28358912239429
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 17,
+          "point": [
+            -1.5717259266673762,
+            -2.49805896732043,
+            22.280336899013633
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.3,
+      "id": "dd5489f2-b2bd-4f95-bcf7-c7d9e6fc7f3f",
+      "i": 0,
+      "j": 0,
+      "p": [
+        -1.549999999999983,
+        -2.505098619235877,
+        22.163549005273865
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 9,
+          "point": [
+            -1.566078295154682,
+            -2.4968887740012575,
+            22.173556758639194
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.3,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.5499999999999545,
+        -2.5078505226547088,
+        22.21026019224223
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 17,
+          "point": [
+            -1.5717259266673762,
+            -2.4972553626064347,
+            22.207007968861575
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.333333333333333,
+      "id": "dd5489f2-b2bd-4f95-bcf7-c7d9e6fc7f3f",
+      "i": 0,
+      "j": 0,
+      "p": [
+        -1.5500000000000114,
+        -2.5042950145218827,
+        22.09022007512192
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 9,
+          "point": [
+            -1.5660782951547105,
+            -2.4960851692872636,
+            22.10022782848725
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.333333333333333,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.549999999999983,
+        -2.5070469179407144,
+        22.136931262090286
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 17,
+          "point": [
+            -1.5717259266674046,
+            -2.496451757892441,
+            22.13367903870963
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.333333333333333,
+      "id": "6a47fd6b-b9d8-459f-b6f4-29afdbdfcddd",
+      "i": 0,
+      "j": 2,
+      "p": [
+        -1.549999999999983,
+        -2.50621291928825,
+        22.26522888505292
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 13,
+          "point": [
+            -1.53101071507611,
+            -2.4981419442466497,
+            22.287908543531227
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.366666666666666,
+      "id": "dd5489f2-b2bd-4f95-bcf7-c7d9e6fc7f3f",
+      "i": 0,
+      "j": 0,
+      "p": [
+        -1.549999999999983,
+        -2.5034914098078875,
+        22.016891144969804
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 9,
+          "point": [
+            -1.566078295154682,
+            -2.495281564573268,
+            22.026898898335133
+          ]
+        }
+      ]
+    },
+    {
+      "t": 5.366666666666666,
+      "id": "8abe8f9b-c687-4da5-8fd0-e3196f0e3e84",
+      "i": 0,
+      "j": 1,
+      "p": [
+        -1.549999999999983,
+        -2.506243313226719,
+        22.063602331938228
+      ],
+      "hits": [
+        {
+          "name": "actual 72mm nested drainage floor",
+          "parent": "actual narrow drainage gutter -1",
+          "uuid": "37a2b9ab-da6e-4afe-959f-a5fed08ee768",
+          "n": 17,
+          "point": [
+            -1.5717259266674046,
+            -2.4956481531784456,
+            22.06035010855757
+          ]
+        }
+      ]
+    }
+  ]
+}
