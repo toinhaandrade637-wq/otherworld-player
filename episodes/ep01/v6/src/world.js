@@ -606,7 +606,15 @@
         c.globalCompositeOperation='destination-over';trace();c.lineWidth=(2*r-.021)*px;c.strokeStyle='rgba(105,72,45,.11)';c.stroke();c.globalCompositeOperation='source-over';
       });
       const m=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-      const decal=plane(16,9,m,0,.0102,0,-PI/2,0,0);decal.name='brownSweptBand';decal.receiveShadow=false;
+      // Use floor and carpet surface decals, rather than a single 10.2mm
+      // hovering rectangle that blocks a 30mm person's low hand ray.
+      // The same world UV mapping preserves the exact metric patrol border.
+      function mark(x,z,w,d,y){
+        const decal=plane(w,d,m,x,y,z,-PI/2,0,0),uv=decal.geometry.attributes.uv;
+        for(let i=0;i<uv.count;i++){let u=uv.getX(i),v=uv.getY(i);uv.setXY(i,(x+(u-.5)*w+8)/16,1-(z+(.5-v)*d+4.5)/9)}
+        uv.needsUpdate=true;decal.name='brownSweptBand';decal.userData.nonSolidDecal=true;decal.receiveShadow=false;return decal;
+      }
+      mark(0,0,16,9,.00025);mark(-.60,.40,8.45,4.95,.00625);
     }
 
     /* ================= 接触阴影（AO 贴片）与墙脚暗边 ================= */

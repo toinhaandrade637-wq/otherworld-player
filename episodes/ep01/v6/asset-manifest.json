@@ -336,8 +336,8 @@
   },
   {
     "path": "src/first-live.js",
-    "bytes": 30070,
-    "sha256": "6ca422b7909c12bbc7f76093bf38bf8940fe2b2a1d1d4d5b125becda727ecdfc"
+    "bytes": 38691,
+    "sha256": "47442999efd25c02d440d40c5740a262c670071ee30c31721a9d82c1ab194a59"
   },
   {
     "path": "src/generate_rug.py",
@@ -351,8 +351,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 40755,
-    "sha256": "60a9ea08f7b8bf741f96f3b43d0f43af1a90ee8835eac704e657501518bd929b"
+    "bytes": 42960,
+    "sha256": "b7f2e0c0b815c1a05eb6901bc0f9b0bcc05c712dc53b62c9815105955224ff9e"
   },
   {
     "path": "src/space.js",
@@ -366,8 +366,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 28214,
-    "sha256": "0abc766ba46614cde192f55159fb3cfa1161c544bebb3a00ae0c3804fe5d13df"
+    "bytes": 30178,
+    "sha256": "0635dfd3967096c4772112f2c0be0d23a62d302b28a7e7495530bfd08575e365"
   },
   {
     "path": "src/state.js",
@@ -421,7 +421,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 45821,
-    "sha256": "f286fddd1f6fb911624a1dc60cfcda39ef01d8f48f49c5960a901d78bf6bae3a"
+    "bytes": 46366,
+    "sha256": "a06c1bbb43d701fd4b449b9eac49451d348436575fe90d2cf43a7d958c9a9455"
   }
 ]

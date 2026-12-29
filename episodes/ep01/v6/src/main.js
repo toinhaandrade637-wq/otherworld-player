@@ -164,6 +164,7 @@
   /* ---------- First chip: real interactive rehearsal ---------- */
   const liveRay=new T.Raycaster(),worldV=p=>new T.Vector3(...p);
   function opaqueHit(o){
+    if(o.userData.nonSolidDecal)return false; // a painted floor mark cannot obstruct vision
     for(let p=o;p;p=p.parent)if(!p.visible)return false;
     const mats=Array.isArray(o.material)?o.material:[o.material];
     return mats.some(m=>m&&(!m.transparent||m.opacity>.45));
@@ -208,33 +209,50 @@
     pawMesh.skeleton.update();let min=Infinity,v=new T.Vector3();for(let i of pawIndices){pawMesh.getVertexPosition(i,v);v.applyMatrix4(pawMesh.matrixWorld);if(v.distanceTo(toe)<.07)min=Math.min(min,v.y)}
     return Math.abs(min-.0116)<.0020;
   }
+  // Evaluate the native shoe sole meshes, not only the centre radius.
+  // Use the actual vertex positions on the rendered planted foot.
+  // The visual brown line and this test share Space.beltClearance.
+  function actualFootCrossing(id,next,yaw){
+    const a=stageView.actors[id],rig=stageView.cast.native(a),delta=yaw===undefined?0:yaw-a.rotation.y,co=Math.cos(delta),si=Math.sin(delta),v=new T.Vector3();
+    let best=null;
+    for(const side of ['L','R']){
+      const foot=rig['foot'+side],shoe=foot.children.find(o=>o.isMesh&&/ shoe$| sandal$/.test(o.name));if(!shoe)continue;
+      shoe.updateWorldMatrix(true,false);const pos=shoe.geometry.attributes.position;let sole=Infinity,points=[];
+      for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(shoe.matrixWorld);points.push(v.toArray());sole=Math.min(sole,v.y);}
+      // A foot that is lifted clear of the floor is not yet a planted heel.
+      if(sole-Story.floorHeight([a.position.x,a.position.z])>.003)continue;
+      for(let p of points)if(p[1]<=sole+.0015){let x=p[0]-a.position.x,z=p[2]-a.position.z,q=[next[0]+co*x+si*z,next[1]-si*x+co*z],clear=Space.beltClearance(q);if(!best||clear<best.clearance)best={side,point:q,clearance:clear,soleY:sole};}
+    }
+    return best&&best.clearance<0?best:null;
+  }
   const live=new window.EP01FirstLive.FirstLive({
     contact:(id,target,hand)=>stageView.auditContact(id,target,hand),
     visible:actualVisible,reflection:actualReflection,
-    pawContact:actualPawContact,
+    pawContact:actualPawContact,footCrossing:actualFootCrossing,
     hand:(id,hand)=>stageView.cast.handWorld(stageView.actors[id],hand)?.toArray()
   });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&liveMode&&live.rescueContact){live.release(live.rescueContact.id);live.message='页面离开可见状态，连续按压中断，救援归零';}});
   function liveRender(){let q=live.sample();stageView.render(q);if(hooks.robot){const p=Space.robotPosition(q.t);hooks.robot.position.set(p[0],0,p[1]);}scene.updateMatrixWorld(true);let r=live.afterRender();dirty=true;return r}
   function refreshLive(){
    const q=live.snapshot(),s=q.rule;
    $('liveBody').hidden=!liveMode;
    if(!liveMode)return;
-   $('liveReadout').textContent=q.message+'\n'+'芯片 '+s.chipsIn+'/3 · '+Story.names[liveActor]+' 能力 '+q.players[liveActor].charges+'/2 · '+(q.skill?'剩 '+Math.max(0,q.skill.until-s.elapsed).toFixed(1)+'s':'未释放')+'\n'+'翻板 '+Math.round(q.flip/.95*100)+'% · 布端 '+Object.keys(q.cloth).length+'/3 · 爪 '+(q.pawPressed?'压实':'未压')+' · 空轴 '+(q.probeDone?'往返完成':q.probeIn?'进入':'未探')+' · 芯 '+q.first.state;
+   $('liveReadout').textContent=q.message+'\n'+'芯片 '+s.chipsIn+'/3 · '+Story.names[liveActor]+' 能力 '+q.players[liveActor].charges+'/2 · '+(q.skill?'剩 '+Math.max(0,q.skill.until-s.elapsed).toFixed(1)+'s':'未释放')+'\n'+'翻板 '+Math.round(q.flip/.95*100)+'% · 布端 '+Object.keys(q.cloth).length+'/3 · 爪 '+(q.pawPressed?'压实':'未压')+' · 空轴 '+(q.probeDone?'往返完成':q.probeIn?'进入':'未探')+' · 芯 '+q.first.state+'\n出局 '+s.outCount+' · 救援 '+s.rescue.progress.toFixed(2)+'/45s · 挡板 '+Math.round((q.pod.door-.005)*1000)+'mm'+(q.pod.green?' · 绿灯':'');
    $('phase').textContent=s.phase==='prep'?'实体互动 · 准备 '+Math.ceil(s.prepLeft)+'s':s.phase==='gap'?'实体互动 · 空一秒':'实体互动 · '+(s.phase==='running'?'进行中':s.phase);
    $('clock').textContent=s.clock;$('summary').textContent=q.message+' · 芯片 '+s.chipsIn+'/3';
   }
   function startLive(mode){
     liveMode=true;storyMode=false;storyPlaying=false;clockOn=false;clearScout();coldOpen=false;storyActor='';
-    live.reset(mode);applyCameraPreset(mode==='local'?'under_sofa':'green');liveRender();refreshLive();
+    live.reset(mode);applyCameraPreset(mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
     return true;
   }
   function leaveLive(){liveMode=false;$('liveBody').hidden=true;return true}
   function liveCommand(cmd,val){
-   if(cmd==='startLocal')return startLive('local');if(cmd==='startFull')return startLive('full');
+   if(cmd==='startDesk')return startLive('desk');if(cmd==='startLocal')return startLive('local');if(cmd==='startFull')return startLive('full');
    if(cmd==='exit'){leaveLive();selectBeat('07');return true}
    if(!liveMode)return false;
    if(cmd==='actor'||cmd==='receiver'){if(!Story.ids.includes(val))return false;if(cmd==='actor'){liveActor=val;$('liveActor').value=val;}else{liveReceiver=val;$('liveReceiver').value=val;}refreshLive();return true}
-   let r;if(['sofa','green','slot','chip','reflector'].includes(cmd))r=live.moveTo(liveActor,cmd);
+   let r;if(['sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle'].includes(cmd))r=live.moveTo(liveActor,cmd);
    else r=live.request(liveActor,cmd,{to:liveReceiver,target:val});
    if(r.ok){const done=liveRender();if(done)r=done;if(r.ok)liveRender();}refreshLive();return !!r.ok;
   }
@@ -242,7 +260,7 @@
    for(let id of Story.ids){for(let dst of [$('liveActor'),$('liveReceiver')]){let o=document.createElement('option');o.value=id;o.textContent=Story.names[id];dst.appendChild(o)}}
    $('liveReceiver').value=liveReceiver;$('liveActor').onchange=e=>liveCommand('actor',e.target.value);$('liveReceiver').onchange=e=>liveCommand('receiver',e.target.value);
    for(let [id,label] of window.EP01FirstLive.actions){let b=document.createElement('button');b.className='act-btn';b.dataset.live=id;b.textContent=label;$('liveActions').appendChild(b)}
-   $('liveStart').onclick=()=>liveCommand('startLocal');$('liveFull').onclick=()=>liveCommand('startFull');
+   $('liveStart').onclick=()=>liveCommand('startLocal');$('liveFull').onclick=()=>liveCommand('startFull');$('liveDesk').onclick=()=>liveCommand('startDesk');
    $('liveBody').addEventListener('click',e=>{let c=e.target.closest('[data-live]')?.dataset.live;if(c)liveCommand(c)});
    let down=null;const c=renderer.domElement;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
    c.addEventListener('pointerup',e=>{if(!liveMode||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;let box=c.getBoundingClientRect(),v=new T.Vector2((e.clientX-box.left)/box.width*2-1,-(e.clientY-box.top)/box.height*2+1);liveRay.setFromCamera(v,camera);
@@ -478,7 +496,7 @@
     return {
       cameras: CAMERAS.map(c => ({ id: c.id, label: c.label, group: c.group, active: c.id === activeCamId })),
       activeCamera: activeCamId,
-      groups: [{id:'route',label:'第一芯 · 实体互动（非导演跳步）',items:[{id:'ep01:live:startLocal',label:'沙发口试演（首芯未取得）',type:'button'},{id:'ep01:live:startFull',label:'从绿垫真实起跑',type:'button'},...(liveMode?[{id:'ep01:live:actor',label:'当前人物',type:'select',value:liveActor,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},{id:'ep01:live:receiver',label:'交接对象',type:'select',value:liveReceiver,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},...['sofa','reflector','green','chip','slot'].map((k,i)=>({id:'ep01:live:'+k,label:['走向沙发口','走向反光片','返回绿垫','走近芯片','第一槽边'][i],type:'button'})),...window.EP01FirstLive.actions.map(([k,label])=>({id:'ep01:live:'+k,label,type:'button'})),{type:'info',label:$('liveReadout').textContent},{id:'ep01:live:exit',label:'退出实体互动',type:'button'}]:[])]},{id:'route',label:'分场预演',items:[...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',active:storyMode&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:play',label:'播放/暂停',type:'button',active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排（与实体互动分开）', items:liveMode?[{type:'info',label:'请退出第一芯实体互动后使用导演试排；不能凭按钮归芯。'}]:items }],
+      groups: [{id:'route',label:'第一芯／越线救援 · 实体互动（非导演跳步）',items:[{id:'ep01:live:startLocal',label:'沙发口试演（首芯未取得）',type:'button'},{id:'ep01:live:startFull',label:'从绿垫真实起跑',type:'button'},{id:'ep01:live:startDesk',label:'书桌避险仓独立试演（不赠芯）',type:'button'},...(liveMode?[{id:'ep01:live:actor',label:'当前人物',type:'select',value:liveActor,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},{id:'ep01:live:receiver',label:'交接对象',type:'select',value:liveReceiver,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},...['sofa','reflector','green','chip','slot','desk','lever','safeToe','dangerToe','axle'].map((k,i)=>({id:'ep01:live:'+k,label:['走向沙发口','走向反光片','返回绿垫','走近芯片','第一槽边','走向书桌','走向救援杆','走到棕线安全侧','从安全点继续越线','走近运输轴'][i],type:'button'})),...window.EP01FirstLive.actions.map(([k,label])=>({id:'ep01:live:'+k,label,type:'button'})),{type:'info',label:$('liveReadout').textContent},{id:'ep01:live:exit',label:'退出实体互动',type:'button'}]:[])]},{id:'route',label:'分场预演',items:[...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',active:storyMode&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:play',label:'播放/暂停',type:'button',active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排（与实体互动分开）', items:liveMode?[{type:'info',label:'请退出第一芯实体互动后使用导演试排；不能凭按钮归芯。'}]:items }],
       nativePanel: { available: false, open: false },
       readout: { phase: s.phase, clock: s.clock, summary: liveMode?live.message:storyMode?$('storyReadout').textContent:game.getSummaryText(), running: liveMode?s.phase==='running':storyMode?storyPlaying:s.phase === 'running' }
     };

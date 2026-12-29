@@ -21,11 +21,11 @@ function create(T,L,D,world,TX){
  rubber.metalness=0;
  const linen=mat(0xb9a17f,.92,0,{map:TX.v6linenColor,normalMap:TX.v6linenNormal,roughnessMap:TX.v6linenRough,normalScale:new T.Vector2(.65,.65),side:T.DoubleSide});
  const paint=mat(0x738878,.85,.04,{normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,normalScale:new T.Vector2(.32,.32)});
-  const glass=new T.MeshPhysicalMaterial({name:'polycarbonate_sheet',color:0xe2eeed,roughness:.12,metalness:0,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide,ior:1.46});
+  const glass=new T.MeshPhysicalMaterial({name:'polycarbonate_sheet',color:0xe2eeed,roughness:.105,metalness:0,transparent:true,opacity:.105,clearcoat:.8,clearcoatRoughness:.06,depthWrite:false,side:T.DoubleSide,ior:1.46});
  wood.normalScale.set(.42,.42);const V=(x,y,z)=>new T.Vector3(x,y,z);
  function mesh(geo,m,x=0,y=0,z=0,parent=stage){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=!m.transparent;o.receiveShadow=true;parent.add(o);return o}
  function box(x,y,z,w,h,d,m,parent=stage){const bevel=Math.min(w,h,d)*.10;const sh=new T.Shape();sh.moveTo(-w/2+bevel,-h/2+bevel);sh.lineTo(w/2-bevel,-h/2+bevel);sh.lineTo(w/2-bevel,h/2-bevel);sh.lineTo(-w/2+bevel,h/2-bevel);sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth:d-2*bevel,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,steps:1,curveSegments:1});g.translate(0,0,-d/2+bevel);
- const uv=g.attributes.uv,fac=m===linen?40:m===wood?8:m===rubber||m===paint?55:10;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*fac,uv.getY(i)*fac);uv.needsUpdate=true;return mesh(g,m,x,y,z,parent);}
+ const uv=g.attributes.uv,fac=m===linen?40:m===wood?40:m===rubber||m===paint?55:10;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*fac,uv.getY(i)*fac);uv.needsUpdate=true;return mesh(g,m,x,y,z,parent);}
  function cylinder(x,y,z,r,h,m,parent=stage){return mesh(new T.CylinderGeometry(r,r,h,32),m,x,y,z,parent);}
  function torus(x,y,z,r,t,m,parent=stage){let q=mesh(new T.TorusGeometry(r,t,8,36),m,x,y,z,parent);q.rotation.x=Math.PI/2;return q;}
  function group(name,x=0,y=0,z=0,p=stage){const g=new T.Group();g.name=name;g.position.set(x,y,z);p.add(g);return g}
@@ -60,6 +60,16 @@ function create(T,L,D,world,TX){
  const ref=group('A15.05_Refuge',pod.x,0,pod.z),hw=pod.w/2,hd=pod.d/2;
  // Plywood base, bolted aluminium uprights, clear acrylic panels with metal glazing channels.
  box(0,.0025,0,.12,.005,.125,wood,ref);
+ // Unobstructed egress off the 5mm plinth: keep the ramp offset from the
+ // lever. The floor profile in FirstLive uses these same endpoints.
+ const rampShape=new T.Shape();rampShape.moveTo(-.090,0);rampShape.lineTo(-.060,0);rampShape.lineTo(-.060,.005);rampShape.closePath();
+ const exitRampGeo=new T.ExtrudeGeometry(rampShape,{depth:.034,bevelEnabled:false});exitRampGeo.translate(0,0,.011);
+ const exitRamp=mesh(exitRampGeo,wood,0,0,0,ref);exitRamp.name='refugeExitRamp';
+ // Thin elastomer panel seals distinguish clear acrylic edges from metal.
+ const seal=mat(0x43494a,.88);
+ for(let z of [-hd,hd])box(0,.0065,z,.077,.002,.0022,seal,ref);
+ box(hw,.0065,0,.0022,.002,.096,seal,ref);
+
  for(let x of [-.052,.052])for(let z of [-.054,.054]){cylinder(x,.0052,z,.0023,.0008,steel,ref);box(x,.0057,z,.0024,.00017,.00045,dark,ref);}
  for(let z of [-hd,hd])box(0,.030,z,pod.w,.050,.0015,glass,ref);
  box(hw,.030,0,.0015,.050,pod.d,glass,ref);
@@ -86,6 +96,10 @@ function create(T,L,D,world,TX){
  // Pivot, 17 mm arm, 1.6 mm stroke, spring and fixed pressure contact.
  const bx=A.lever[0]+.017,bz=A.lever[1];
  box(bx-.012,.0025,bz,.041,.005,.024,wood);
+ const pressRampShape=new T.Shape();pressRampShape.moveTo(-.028,0);pressRampShape.lineTo(-.0155,0);pressRampShape.lineTo(-.0155,.005);pressRampShape.closePath();
+ const pressRampGeo=new T.ExtrudeGeometry(pressRampShape,{depth:.024,bevelEnabled:false});pressRampGeo.translate(0,0,-.012);
+ const pressRamp=mesh(pressRampGeo,wood,A.lever[0],0,bz);pressRamp.name='rescuePressureBoardEntry';
+
  for(let z of [-.007,.007])box(bx,.0107,bz+z,.008,.010,.003,iron);
  const pin=cylinder(bx,.0141,bz,.0021,.017,steel);pin.rotation.x=Math.PI/2;
  const lever=group('rescueLeverPivot',bx,.0141,bz);
@@ -100,7 +114,7 @@ function create(T,L,D,world,TX){
  const clockMount=group('A24_dualClock',pod.x-.072,.097,pod.z+.071);clockMount.rotation.y=-Math.PI/3;segment(V(pod.x-.040,.097,pod.z+.050),V(pod.x-.072,.097,pod.z+.071),.0017,steel);
  box(0,0,-.007,.008,.018,.010,steel,clockMount);box(0,0,-.001,.049,.022,.003,iron,clockMount);mesh(new T.PlaneGeometry(.046,.020),new T.MeshBasicMaterial({map:clockTex}),0,0,.0006,clockMount);
  let clockKey='';
- function renderClock(q){let main=Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState;if(key===clockKey)return;clockKey=key;cg.fillStyle='#142923';cg.fillRect(0,0,512,216);cg.strokeStyle='#5e8c75';cg.lineWidth=3;cg.strokeRect(5,5,502,206);cg.fillStyle='#b5d6bd';cg.font='27px sans-serif';cg.fillText('MASTER',22,42);cg.fillText('RESCUE',280,42);cg.font='bold 72px monospace';const f=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');cg.fillText(f(main),16,145);cg.fillStyle=q.t>=765&&q.t<790?'#6ce99c':'#f4d179';cg.fillText(String(Math.ceil(q.rescue)).padStart(2,'0'),310,145);clockTex.needsUpdate=true;}
+ function renderClock(q){let main=Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState;if(key===clockKey)return;clockKey=key;cg.fillStyle='#142923';cg.fillRect(0,0,512,216);cg.strokeStyle='#5e8c75';cg.lineWidth=3;cg.strokeRect(5,5,502,206);cg.fillStyle='#b5d6bd';cg.font='27px sans-serif';cg.fillText('MASTER',22,42);cg.fillText('RESCUE',280,42);cg.font='bold 72px monospace';const f=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');cg.fillText(f(main),16,145);cg.fillStyle=(q.live?q.podState==='green-open':q.t>=765&&q.t<790)?'#6ce99c':'#f4d179';cg.fillText(String(Math.ceil(q.rescue)).padStart(2,'0'),310,145);clockTex.needsUpdate=true;}
  const hook=group('laceReleaseHook',A.hook[0],.006,A.hook[1]);
  box(0,0,0,.013,.003,.008,wood,hook);let hookFinger=box(.004,.003,0,.004,.007,.003,iron,hook);hookFinger.rotation.z=-.35;box(-.012,.004,0,.008,.003,.006,brass,hook);
  // Sofa opening has a 50×8mm throat. The 6mm axis is geometrically able
@@ -220,10 +234,16 @@ function create(T,L,D,world,TX){
    let yaw=p.yaw;if(target){let d=target.clone().sub(V(p.p[0],p.y,p.p[1]));yaw=Math.atan2(d.x,d.z);}
    const rig=cast.native(a);rig.lean=p.kind==='reach'?.16:0;
    const pulse=(t,c,w)=>Math.max(0,1-Math.abs(t-c)/w);
-   rig.rescueStrain=id==='chen'&&q.t>=720&&q.t<=765?(.60*pulse(q.t,728,2.7)+.25*pulse(q.t,739,2)+.48*pulse(q.t,751,3)+.07*Math.sin(q.t*13)*pulse(q.t,751,3)):0;
-   rig.footLiftR=id==='cheng'&&q.t>=1311&&q.t<1410?.13:0;rig.footLiftL=id==='ji'&&q.t>=1311&&q.t<1410?.20:0;
+   rig.rescueStrain=q.live?(q.rule.rescue.holder===id?Math.min(.45,q.rule.rescue.progress/45*.4)*(1+.12*Math.sin(q.t*6)):0):id==='chen'&&q.t>=720&&q.t<=765?(.60*pulse(q.t,728,2.7)+.25*pulse(q.t,739,2)+.48*pulse(q.t,751,3)+.07*Math.sin(q.t*13)*pulse(q.t,751,3)):0;
+   rig.footLiftR=!q.live&&id==='cheng'&&q.t>=1311&&q.t<1410?.13:0;rig.footLiftL=!q.live&&id==='ji'&&q.t>=1311&&q.t<1410?.20:0;
 
-   cast.update(a,{position:V(p.p[0],p.y,p.p[1]),yaw,time:q.t,kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:1,charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined});
+   const pose={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.t,kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:1,charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
+   cast.update(a,pose);
+   // Calibrate the input of the native contact solver, not the game target.
+   // Some transitional poses miss by 2-3mm even within reachable space.
+   // The measured hand must still touch the unmodified physical target.
+   if(q.live&&target&&p.hand){let command=target.clone();for(let n=0;n<2;n++){let h=cast.handWorld(a,p.hand);if(!h)break;let err=target.clone().sub(h);if(err.length()<=.0012||err.length()>.006)break;command.add(err);let delta=command.clone().sub(target);if(delta.length()>.004)command.copy(target).add(delta.setLength(.004));cast.update(a,{...pose,handTargetWorld:command});}}
+
   }
   // Stage time drives geometry; repeat/scrub never leaves a stale transform.
   const ps=q.props.spool;let beltPath=null;
@@ -255,17 +275,17 @@ function create(T,L,D,world,TX){
   const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
   // A green confirmation precedes motion. The leaf remains in its rails
   // throughout the closing and 1.5 second powered/counterbalanced opening.
-  door.position.y=q.live?(q.rule.outCount?.005:.065):q.t<690?.065:q.t<690.75?.065-.06*ease((q.t-690)/.75):q.t<765.25?.005:.005+.06*ease((q.t-765.25)/1.50);
-  setColor(leverRing.material,q.podState==='green-open'||q.t>=766&&q.t<790?0x57d396:q.rescueActive?0xffbd62:0x9aa59d);
-  const active=!q.live&&(q.rescueActive||q.t>=710&&q.t<712||q.t>=765&&q.t<765.12);lever.rotation.z=(active?1:q.t>=765.12&&q.t<765.28?1-ease((q.t-765.12)/.16):0)*Math.asin(.0016/.017);
+  door.position.y=q.live?q.live.door:q.t<690?.065:q.t<690.75?.065-.06*ease((q.t-690)/.75):q.t<765.25?.005:.005+.06*ease((q.t-765.25)/1.50);
+  setColor(leverRing.material,q.podState==='green-open'||!q.live&&q.t>=766&&q.t<790?0x57d396:q.rescueActive?0xffbd62:0x9aa59d);
+  const active=q.live?q.live.rescueDown>0:(q.rescueActive||q.t>=710&&q.t<712||q.t>=765&&q.t<765.12);lever.rotation.z=(q.live?q.live.rescueDown:active?1:q.t>=765.12&&q.t<765.28?1-ease((q.t-765.12)/.16):0)*Math.asin(.0016/.017);
   const travel=door.position.y-.005;counter.position.y=.095-travel;
   const top=door.position.y+.0535; cable.position.y=(.122+top)/2;cable.scale.y=Math.max(.0003,.122-top)/.055;
   const topCounter=counter.position.y+.0075;counterCable.position.y=(.117+topCounter)/2;counterCable.scale.y=(.117-topCounter)/.038;
   spring.scale.y=active?.78:1;spring.position.y=active?.0012:0;flap.rotation.z=q.flip*.95;
-  hookFinger.rotation.z=q.t>=1538&&q.t<1560?-.95:-.35;
+  hookFinger.rotation.z=!q.live&&q.t>=1538&&q.t<1560?-.95:-.35;
   if(hooks.cat){hooks.cat.position.set(q.cat.p[0],floor(q.cat.p),q.cat.p[1]);hooks.cat.rotation.y=q.cat.yaw;}
   if(hooks.catRig)hooks.catRig.update(q);
-  if(hooks.catEar)hooks.catEar.rotation.z=q.t>=58&&q.t<403||q.t>=1390&&q.t<1618?.24*Math.sin(q.t*1.8):0;
+  if(hooks.catEar)hooks.catEar.rotation.z=(q.live?q.live.reflect:q.t>=58&&q.t<403||q.t>=1390&&q.t<1618)?.24*Math.sin(q.t*1.8):0;
   glints[0].visible=q.live?!!q.live.reflect:q.t>=58&&q.t<403||q.t>=960&&q.t<1120;glints[0].scale.setScalar(q.live?.35:1);
   if(q.live?.reflection&&liveRamp.visible){
    liveRamp.updateMatrixWorld(true);let a=V(...q.live.reflection.mirror),dir=V(...q.live.reflection.out);

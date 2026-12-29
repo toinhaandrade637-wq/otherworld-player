@@ -97,11 +97,11 @@
     <div id="storyReadout" style="font-variant-numeric:tabular-nums;font-size:11px;color:#d6dbc7"></div>
     <label style="display:block;margin-top:5px"><input type="checkbox" id="storyPaths"> 显示本场六人真实路线</label><label style="display:block;margin-top:5px">角色与机位 <select id="storyActor"><option value="">导演自由机位</option></select></label>
   </div>
-  <h2>第一芯 · 实体互动（在制）</h2>
+  <h2>第一芯／越线救援 · 实体互动（在制）</h2>
   <div id="liveControls">
-    <div style="display:flex;gap:5px"><button id="liveStart" class="act-btn">沙发口试演</button><button id="liveFull" class="act-btn">从绿垫起跑</button></div>
+    <div style="display:flex;gap:5px"><button id="liveStart" class="act-btn">沙发口试演</button><button id="liveFull" class="act-btn">从绿垫起跑</button><button id="liveDesk" class="act-btn">书桌避险仓独立试演</button></div>
     <div id="liveBody" hidden><label>当前人物 <select id="liveActor"></select></label>
-    <div style="display:flex;gap:5px"><button data-live="sofa" class="act-btn">走向沙发口</button><button data-live="reflector" class="act-btn">走向反光片</button><button data-live="green" class="act-btn">返回绿垫</button><button data-live="chip" class="act-btn">走近芯片</button><button data-live="slot" class="act-btn">第一槽边</button></div>
+    <div style="display:flex;gap:5px"><button data-live="sofa" class="act-btn">走向沙发口</button><button data-live="reflector" class="act-btn">走向反光片</button><button data-live="green" class="act-btn">返回绿垫</button><button data-live="chip" class="act-btn">走近芯片</button><button data-live="slot" class="act-btn">第一槽边</button></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button data-live="desk" class="act-btn">走向书桌</button><button data-live="lever" class="act-btn">走向救援杆</button><button data-live="safeToe" class="act-btn">棕线安全侧</button><button data-live="dangerToe" class="act-btn">继续越线</button><button data-live="axle" class="act-btn">走近轴</button></div>
     <label>交接对象 <select id="liveReceiver"></select></label><div id="liveActions"></div>
     <div id="liveReadout" style="font-size:12px;color:#e9cf99;white-space:pre-line"></div>
     <button data-live="exit" class="act-btn">退出实体互动，返回导演预演</button></div>
@@ -123,14 +123,14 @@
 <script src="src/space.js"></script>
 <script src="src/state.js"></script>
 <script src="src/story.js"></script>
-<script src="src/first-live.js?v=20261229-first-live"></script>
+<script src="src/first-live.js?v=20261229-rescue-live"></script>
 <script src="assets/models/desk-details.js"></script>
 <script src="assets/room/parts.js"></script>
 <script src="../../ep07/v38/src/characters.js"></script>
 <script src="src/cat.js"></script>
-<script src="src/world.js"></script>
-<script src="src/stage-view.js?v=20261229-first-live"></script>
-<script src="src/main.js?v=20261229-first-live"></script>
+<script src="src/world.js?v=20261229-rescue-live"></script>
+<script src="src/stage-view.js?v=20261229-rescue-live"></script>
+<script src="src/main.js?v=20261229-rescue-live"></script>
 <div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
 <rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>

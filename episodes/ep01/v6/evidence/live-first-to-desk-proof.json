@@ -1,0 +1,53 @@
+{
+  "before": {
+    "clock": 129.90000000000313,
+    "chipCount": 1,
+    "player": {
+      "p": [
+        -3.7320630757013538,
+        2.834605123198551
+      ],
+      "moving": false,
+      "queued": 0,
+      "charges": 2
+    },
+    "axle": {
+      "p": [
+        -3.734,
+        2.852999999999999
+      ],
+      "yaw": -2.9441970937398487,
+      "spin": -1244.0662920202547,
+      "motion": null,
+      "holder": null,
+      "paused": null,
+      "gripU": 1
+    }
+  },
+  "arrival": {
+    "clock": 283.8749999999798,
+    "chipCount": 1,
+    "player": {
+      "p": [
+        4.062,
+        1.544
+      ],
+      "moving": false,
+      "queued": 0,
+      "charges": 2
+    },
+    "axle": {
+      "p": [
+        4.0495,
+        1.5656506350946113
+      ],
+      "yaw": -6.211877842394307,
+      "spin": -5040.584112750807,
+      "motion": null,
+      "holder": "aye",
+      "paused": null,
+      "gripU": 1
+    }
+  },
+  "scope": "same session, no reset, physical hand transport to desk"
+}

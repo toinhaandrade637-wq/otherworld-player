@@ -1100,6 +1100,15 @@
       "wind": 1,
       "world": null
     },
+    "pod": {
+      "door": 0.065,
+      "green": false,
+      "openAt": null,
+      "occupants": {},
+      "exitPaths": {}
+    },
+    "rescueContact": null,
+    "lastHazard": null,
     "pending": false,
     "transfer": null,
     "depositing": null,
