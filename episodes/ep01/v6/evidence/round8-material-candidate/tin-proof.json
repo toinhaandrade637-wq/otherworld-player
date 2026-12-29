@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "scope": "actual original authored Canvas2D ornament and derived PBR maps via native canvas, no WebGL or scene acceptance",
+  "originalArtUnchanged": true,
+  "lidPlacementAndGeometryUnchanged": true,
+  "reliefRangeMM": [
+    -0.008999722012958955,
+    0.22895628353580832
+  ],
+  "normalDeviation": 17,
+  "embossRoughness": 169.5333308834338,
+  "fieldRoughness": 203.99890074740168
+}

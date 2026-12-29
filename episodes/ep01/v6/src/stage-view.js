@@ -81,31 +81,37 @@ function create(T,L,D,world,TX){
  function padSurface(){
   const w=1024,h=683,cs=['color','normal','roughness'].map(()=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c;});
   const gs=cs.map(c=>c.getContext('2d')),ims=gs.map(g=>g.createImageData(w,h));let sd=9183;
-  const noise=()=>((sd=(Math.imul(sd,1664525)+1013904223)>>>0)/4294967296);
+  // Keep deterministic PRNG for individual rub marks; material fields use
+  // the existing two-dimensional value noise. The former local noise()
+  // ignored its x/y arguments, so every scale was uncorrelated salt-pepper.
+  const rand=()=>((sd=(Math.imul(sd,1664525)+1013904223)>>>0)/4294967296);
+  const contact=[...A.slot.map(p=>({x:p[0],z:p[1],r:.0082,w:.0021,gain:.35})),...D.order.map(id=>({x:D.palms[id][0],z:D.palms[id][1],r:.0041,w:.00165,gain:.19}))];
   function roughen(x,y){
-   let h=noise(x*.38,y*.32)*.58+noise(x*.13+23,y*.16)*.36;
-   let pore=noise(x*.77+51,y*.77);return h-.20*Math.pow(Math.max(0,pore-.7)*3.33,2);
+   const h=noise(x*.56,y*.56)*.56+noise(x*.23+23,y*.21)*.34;
+   const pore=noise(x*.93+51,y*.93);return h-.19*Math.pow(Math.max(0,pore-.72)*3.57,2);
   }
   const hfield=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)hfield[y*w+x]=roughen(x,y);
   const at=(x,y)=>hfield[Math.max(0,Math.min(h-1,y))*w+Math.max(0,Math.min(w-1,x))];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   let k=(y*w+x)*4,ed=Math.min(x,w-1-x,y,h-1-y),m=hfield[y*w+x],v=noise()-.5;
-   // Shoe scuffs: discontinuous, desaturated wear in the outer 2.8mm,
-   // not a hard neon outline. A second very subtle wiped arc stays flat.
-   let wear=Math.max(0,1-ed/9)*(.48+.30*Math.sin(x*.058+y*.082)+.18*v);
-   let wiped=Math.exp(-Math.pow((Math.hypot((x-w*.45)*.85,y-h*.72)-158)/3.4,2))*.029;
-   // Dust accumulates against rim and in unworn corners; the centre
-   // shows less vivid pigment after repeated contact. No checker tiling.
-   let dust=(noise(x*.007,y*.009)-.28)*16,clean=Math.exp(-Math.pow((y-h*.50)/(h*.31),2))*.35;
-   let pat=m*10+v*4+dust+wiped*80;
-   let c=[111+pat+clean*6,132+pat-clean*9,113+pat-clean*4];for(let i=0;i<3;i++)ims[0].data[k+i]=c[i]+wear*([175,186,176][i]-c[i]);ims[0].data[k+3]=255;
-   let dx=at(x+1,y)-at(x-1,y),dy=at(x,y+1)-at(x,y-1);
-   ims[1].data.set([128-dx*16,128-dy*16,254,255],k);
-   let rr=239+Math.round(m*7+v*6-wear*22);ims[2].data.set([rr,rr,rr,255],k);
+   const k=(y*w+x)*4,ed=Math.min(x,w-1-x,y,h-1-y),m=hfield[y*w+x],v=hash(x+293,y)-.5;
+   // Physically localized pressed wear around actual metal insert rims
+   // and palm contact areas, not painted gameplay indicators or extra slots.
+   const X=gm.x+(x/(w-1)-.5)*.36,Z=gm.z+(y/(h-1)-.5)*.24;
+   let local=0;for(const c of contact){const dx=X-c.x,dz=Z-c.z,lim=c.r+3*c.w;if(Math.abs(dx)>lim||Math.abs(dz)>lim)continue;
+    const f=Math.exp(-Math.pow((Math.hypot(dx,dz)-c.r)/c.w,2)),broken=.30+.70*noise(x*.065+51,y*.052);local=Math.max(local,c.gain*f*broken);}
+   const wear=Math.max(Math.max(0,1-ed/9)*(.43+.40*noise(x*.057,y*.081)+.08*v),local);
+   const wiped=Math.exp(-Math.pow((Math.hypot((x-w*.45)*.85,y-h*.72)-158)/3.4,2))*.021;
+   // Real macro dust/cleaning varies over centimetres, micro rubber
+   // texture varies below 1mm. Both remain matte and low-contrast.
+   const dust=(noise(x*.008,y*.009)-.4)*10+(noise(x*.022+7,y*.020)-.5)*4,clean=Math.exp(-Math.pow((y-h*.50)/(h*.31),2))*.30;
+   const pat=m*10+v*2.4+dust+wiped*80,c=[111+pat+clean*6,132+pat-clean*9,113+pat-clean*4];
+   for(let i=0;i<3;i++)ims[0].data[k+i]=c[i]+wear*([172,180,169][i]-c[i]);ims[0].data[k+3]=255;
+   const dx=at(x+1,y)-at(x-1,y),dy=at(x,y+1)-at(x,y-1),l=1/Math.hypot(dx*.66,dy*.66,1);
+   ims[1].data.set([128-dx*83*l,128-dy*83*l,128+127*l,255],k);
+   const rr=239+Math.round(m*7+v*4-wear*25);ims[2].data.set([rr,rr,rr,255],k);
   }
-  // Long barely perceptible sole rubs, not six painted footprints.
-  gs.forEach((g,i)=>g.putImageData(ims[i],0,0));gs[0].strokeStyle='rgba(205,219,202,.11)';gs[0].lineWidth=1.7;gs[0].lineCap='round';
-  for(let k=0;k<23;k++){let x=35+noise()*(w-70),y=32+noise()*(h-64);gs[0].beginPath();gs[0].moveTo(x,y);gs[0].quadraticCurveTo(x+noise()*13,y+3,x+6+noise()*22,y-1-noise()*4);gs[0].stroke();}
+  gs.forEach((g,i)=>g.putImageData(ims[i],0,0));gs[0].strokeStyle='rgba(205,219,202,.075)';gs[0].lineWidth=1.4;gs[0].lineCap='round';
+  for(let k=0;k<23;k++){const x=35+rand()*(w-70),y=32+rand()*(h-64);gs[0].beginPath();gs[0].moveTo(x,y);gs[0].quadraticCurveTo(x+rand()*13,y+3,x+6+rand()*22,y-1-rand()*4);gs[0].stroke();}
   return cs.map((c,i)=>{const tx=new T.CanvasTexture(c);tx.colorSpace=i===0?T.SRGBColorSpace:T.NoColorSpace;tx.wrapS=tx.wrapT=T.ClampToEdgeWrapping;tx.anisotropy=8;return tx;});
  }
  const [padColor,padNormal,padRough]=padSurface();
@@ -299,7 +305,12 @@ function create(T,L,D,world,TX){
  // Digits retain the same real state; macro framing preserves legibility.
  clockMount.scale.setScalar(.84);box(0,0,-.004,.008,.018,.006,steel,clockMount);
  box(0,0,-.001,.049,.022,.003,iron,clockMount);box(0,0,.00045,.047,.0204,.0005,rubber,clockMount);
- mesh(new T.PlaneGeometry(.045,.0187),new T.MeshBasicMaterial({map:clockTex,toneMapped:false}),0,0,.00076,clockMount);
+ // Transflective LCD under a thin real face coating, not an
+ // unlit screen pasted into a shadowed refuge. Actual timer canvas and
+ // digit/state contrast remain; very low screen backlight supports
+ // legibility in the desk shadow without a fake room light.
+ const lcdMat=new T.MeshPhysicalMaterial({name:'refuge_transflective_dual_lcd',map:clockTex,roughness:.64,metalness:0,clearcoat:.13,clearcoatRoughness:.38,emissive:0xffffff,emissiveMap:clockTex,emissiveIntensity:.22,envMapIntensity:.16});
+ mesh(new T.PlaneGeometry(.045,.0187),lcdMat,0,0,.00076,clockMount).name='refuge_real_dual_clock_face';
  for(let x of [-.0235,.0235]){let s=cylinder(x,0,.00072,.00062,.00015,steel,clockMount);s.rotation.x=Math.PI/2;}
  let clockKey='';
  function renderClock(q){let main=Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState;if(key===clockKey)return;clockKey=key;
@@ -381,13 +392,15 @@ function create(T,L,D,world,TX){
  const filmMat=brushed(0xbfc0aa,1,.22);box(0,.00059,0,.0158,.00008,.0158,filmMat,foilTab);
  box(0,-.0065,0,.004,.013,.004,iron,foil);foil.visible=false;
  const liveRampGeo=new T.BufferGeometry(),liveRamp=mesh(liveRampGeo,linen,0,0,0,stage);liveRamp.name='live_tensioned_cloth';liveRamp.visible=false;
+ let liveClothShape=null;
  function updateCloth(pressed,tension){
+  const amount=Math.max(0,Math.min(1,Number(pressed))),key=[amount,!!tension];if(liveClothShape&&liveClothShape[0]===key[0]&&liveClothShape[1]===key[1])return;liveClothShape=key;
   const P=[],uv=[],idx=[],nx=24,nz=12,layer=(nx+1)*(nz+1);
   for(let side=0;side<2;side++)for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
    const u=i/nx,v=j/nz,x=-3.865+.080*u,width=.050+.025*u*u,z=.35+(v-.5)*width;
    // Central running surface matches the 6mm shaft support equation; the
    // outer edge lifts in slack and settles against the paw when pressed.
-   const edge=Math.pow(Math.abs(v-.5)*2,3),y=floor([x,z])+.0013+.0044*u+(pressed?.0002: .005)*Math.sin(u*Math.PI/2)*edge+(tension?0:.0025)*Math.sin(Math.PI*u)*(1-edge)-side*.0009;
+   const edge=Math.pow(Math.abs(v-.5)*2,3),y=floor([x,z])+.0013+.0044*u+(.005+(.0002-.005)*amount)*Math.sin(u*Math.PI/2)*edge+(tension?0:.0025)*Math.sin(Math.PI*u)*(1-edge)-side*.0009;
    P.push(x,y,z);uv.push(u*.080/.025,v*width/.025);if(i&&j){let k=side*layer+i*(nz+1)+j;if(!side)idx.push(k,k-1,k-nz-2,k,k-nz-2,k-nz-1);else idx.push(k,k-nz-2,k-1,k,k-nz-1,k-nz-2)}
   }
   // Close the fabric hem faces (0.9mm folded edge); the upper support
@@ -560,7 +573,7 @@ function create(T,L,D,world,TX){
   // Stage time drives geometry; repeat/scrub never leaves a stale transform.
   const ps=q.props.spool;let beltPath=null;
   notchFocus.visible=!!q.live?.skill;
-  if(q.live){spool.position.set(ps[0],floor(ps)+q.live.support,ps[1]);spool.rotation.y=q.live.yaw;roll.rotation.z=q.live.spin;beltPath=q.live.beltPath;foil.visible=true;foilTab.quaternion.identity();if(q.live.reflection)foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...q.live.reflection.normal));liveRamp.visible=q.flip>.02;clothRamp.visible=false;if(liveRamp.visible)updateCloth(q.live.pawPressed,!!beltPath);}
+  if(q.live){spool.position.set(ps[0],floor(ps)+q.live.support,ps[1]);spool.rotation.y=q.live.yaw;roll.rotation.z=q.live.spin;beltPath=q.live.beltPath;foil.visible=true;foilTab.quaternion.identity();if(q.live.reflection)foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...q.live.reflection.normal));liveRamp.visible=q.flip>.02;clothRamp.visible=false;if(liveRamp.visible)updateCloth(q.live.pawPressAmount??Number(q.live.pawPressed),!!beltPath);}
   else {spoolPose(q.t);foil.visible=false;liveRamp.visible=q.t>=88&&q.t<403;clothRamp.visible=!liveRamp.visible;if(liveRamp.visible)updateCloth(q.t>=110&&q.t<380,q.t>=95&&q.t<380);}
   if(!q.live){
   if(q.t>=70.1&&q.t<403)beltPath=[ps,[-3.861,.35],[-3.849,.371],[-3.845,.386],[-3.835,.389],[-3.791,.389],[-3.791,.35]];
@@ -613,7 +626,7 @@ function create(T,L,D,world,TX){
   spring.scale.y=active?.78:1;spring.position.y=active?.0012:0;flap.rotation.z=q.flip*.95;
   hookFinger.rotation.z=q.live?.third?.hook?-.35-.60*Math.max(0,Math.min(1,q.live.third.hook.open||0)):!q.live&&q.t>=1538&&q.t<1560?-.95:-.35;
   if(hooks.cat){hooks.cat.position.set(q.cat.p[0],floor(q.cat.p),q.cat.p[1]);hooks.cat.rotation.y=q.cat.yaw;}
-  if(hooks.catRig)hooks.catRig.update(q,chipGroups[2],floor);
+  if(hooks.catRig)hooks.catRig.update(q,chipGroups[2],floor,liveRamp);
   if(hooks.catEar)hooks.catEar.rotation.z=(q.live?q.live.reflect:q.t>=58&&q.t<403||q.t>=1390&&q.t<1618)?.24*Math.sin(q.t*1.8):0;
   glints[0].visible=q.live?!!q.live.reflect:q.t>=58&&q.t<403||q.t>=1108&&q.t<1118;glints[0].scale.setScalar(q.live?.35:1);
   if(q.live?.reflection&&liveRamp.visible){

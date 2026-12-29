@@ -347,6 +347,8 @@
         "historicalActualFullPermutations": [
           "123",
           "132",
+          "213",
+          "231",
           "312",
           "321"
         ],
@@ -373,6 +375,54 @@
             "actions": 665,
             "sampledMaxHandGapM": 0.0017350525360652232,
             "sampledMinActorGapM": 0.025975389364879718,
+            "sourceManifestPresent": true
+          },
+          {
+            "order": "213",
+            "validated": true,
+            "checks": {
+              "known_order": true,
+              "real_full_start": true,
+              "scope": true,
+              "one_clock": true,
+              "three_ordered_steps": true,
+              "actual_stop": true,
+              "real_slot_geometry": true,
+              "real_key_geometry": true,
+              "sampled_contact_and_collision": true,
+              "resources": true,
+              "no_failure_or_page_error": true,
+              "actual_shortcoat_loaded": true,
+              "real_exact_paw_stages": true
+            },
+            "terminalSeconds": 1564.9750000005836,
+            "actions": 709,
+            "sampledMaxHandGapM": 0.0017337537954059973,
+            "sampledMinActorGapM": 0.025949568102688877,
+            "sourceManifestPresent": true
+          },
+          {
+            "order": "231",
+            "validated": true,
+            "checks": {
+              "known_order": true,
+              "real_full_start": true,
+              "scope": true,
+              "one_clock": true,
+              "three_ordered_steps": true,
+              "actual_stop": true,
+              "real_slot_geometry": true,
+              "real_key_geometry": true,
+              "sampled_contact_and_collision": true,
+              "resources": true,
+              "no_failure_or_page_error": true,
+              "actual_shortcoat_loaded": true,
+              "real_exact_paw_stages": true
+            },
+            "terminalSeconds": 1435.9750000005054,
+            "actions": 666,
+            "sampledMaxHandGapM": 0.0017336990533785243,
+            "sampledMinActorGapM": 0.025949568102688877,
             "sourceManifestPresent": true
           },
           {
@@ -428,6 +478,69 @@
       },
       "requirement": "123/132/213/231/312/321分别真实完成，不能把夹具算验收",
       "evidence": "evidence/free-orders"
+    },
+    {
+      "id": "r8-object-lifecycle",
+      "title": "道具全流转与实时实体所有权",
+      "status": "partial",
+      "measured": {
+        "historicalVersionedRuns": 6,
+        "independentLocalMechanicsEvidence": true,
+        "unresolved": [
+          "软布重抓及长度约束",
+          "真实归鞋全身与衣物",
+          "导演拾取支撑姿态",
+          "统一源完整六序道具网格覆盖"
+        ]
+      },
+      "requirement": "每件使用道具初始→掌触拾取/交接→支撑和载运→合法使用/释放→最终实际落点，人物手脚身体无违规穿透与瞬移，唯一可见实体及真实所有权",
+      "evidence": "tests/R8_FULL_QUALITY_GATE.md"
+    },
+    {
+      "id": "r8-combined-visual",
+      "title": "统一当前源实际整屋质感和物理动线",
+      "status": "partial",
+      "measured": {
+        "doorV4TechnicalEvidence": "PASS_TECHNICAL_AB_ONLY",
+        "materialABTechnicalEvidence": "PASS_TECHNICAL_AB_ONLY",
+        "note": "独立真实A/B不是当前全部组合通过；织物摩尔纹候选拒绝，隐藏承重铰接、实鞋归还、猫全动画、实际指针和目标设备待复验"
+      },
+      "requirement": "最终一致源全屋真实自主步行及材质实景核验、近景可审查、零关键错误、用户满意",
+      "evidence": "tests/R8_FULL_QUALITY_GATE.md"
+    },
+    {
+      "id": "r8-ui-candidate",
+      "title": "真实点地行走、按键和不同窗口独立复验",
+      "status": "passed",
+      "measured": {
+        "candidate": "R8-UI-candidate-only",
+        "sourceManifestSHA256": "e67a6bca5f19a345590486ef3a463e87b8a2085cfd3b7288312d5b73f44eb2ad",
+        "scope": "isolated current R8 UI candidate, not later final source matrix"
+      },
+      "requirement": "真实前3地面点/物理轴阻挡/同局第4点击行走/障碍恢复；普通RAF真实键鼠、松键停止及可见UI入口/退出，800×450、1280×720、390×844",
+      "evidence": "evidence/round8-ui-candidate/actual-after-fix-proof.json.gz"
+    },
+    {
+      "id": "r8-door-input",
+      "title": "当前V4真实门实体键鼠开闭与前厅返程",
+      "status": "passed",
+      "measured": {
+        "actualMilestones": 17,
+        "note": "当前整合候选单项真实输入；初次仅等待lastStop而超时，实际前向体积探针及持续W主轴停止复跑通过"
+      },
+      "requirement": "实体关门挡人、扫掠拒绝、开门后实际键鼠前厅纵深往返、关闭后同UUID与射线及主钟复核",
+      "evidence": "evidence/round8-door-candidate/actual-portal/door-real-input-proof.json"
+    },
+    {
+      "id": "r8-gallery",
+      "title": "当前默认21真实机位分批实际图",
+      "status": "partial",
+      "measured": {
+        "actualStationCount": 21,
+        "scope": "21 actual default review stations on one unchanged runtime source, across multiple independent software GPU contexts. First 5 1280x720 complete and next capture target crashed; two separate 800x450 batches 8+8 passed errors/warnings zero. Does not claim one continuous 21 gallery or hardware performance. Actor follow real each batch."
+      },
+      "requirement": "同实际场景、统一候选源并区分分批证据；目标设备连续运行性能、人工视觉及全部实体还需最终验收",
+      "evidence": "evidence/round8-default-real/21-station-versioned-proof.json"
     }
   ]
 }

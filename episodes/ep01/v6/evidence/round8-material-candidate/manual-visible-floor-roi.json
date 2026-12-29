@@ -1,0 +1,39 @@
+{
+  "scope": "actual lossless same-camera GPU capture, visually checked unobstructed lower desk floor region; native automatic floor-ray mask had zero common samples, so manual screenshot ROI explicitly distinguished from ray-confirmed surfaces",
+  "finish56": {
+    "sampleRectXYXY": [
+      35,
+      405,
+      765,
+      440
+    ],
+    "rgbMedian": [
+      148.0,
+      117.0,
+      81.0
+    ],
+    "lumaP10P50P90": [
+      107.78,
+      121.06,
+      130.92
+    ]
+  },
+  "finish567": {
+    "sampleRectXYXY": [
+      35,
+      405,
+      765,
+      440
+    ],
+    "rgbMedian": [
+      129.0,
+      98.0,
+      66.0
+    ],
+    "lumaP10P50P90": [
+      89.5,
+      102.42,
+      112.56
+    ]
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "scope": "native Three r159 fixture, not actual GPU/world, original structural dims/source hardware",
+  "report": {
+    "ok": true,
+    "version": "original-door-continuous-profile-v3-candidate",
+    "source": "original mother front and authorized local door crop, vector redraw only",
+    "snakeSizeMetres": [
+      0.268,
+      0.067
+    ],
+    "motifSizeMetres": [
+      0.65,
+      2.232
+    ],
+    "motifMeshes": [
+      {
+        "side": -1,
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          0.721,
+          1.05,
+          0.0236
+        ],
+        "sidePreserved": true,
+        "profile": "continuous rail & lobe"
+      },
+      {
+        "side": 1,
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          -0.721,
+          1.05,
+          0.0236
+        ],
+        "sidePreserved": true,
+        "profile": "continuous rail & lobe"
+      }
+    ],
+    "rails": [],
+    "integralRails": true,
+    "closedDegrees": 0,
+    "originalStructuralDoorGeometryChanged": false,
+    "decorativeRailMeshesAdded": 0,
+    "roomPullHardwareMoved": []
+  },
+  "pulls": {
+    "ok": true,
+    "version": "recessed-room-finger-pull-v1-candidate",
+    "leaves": [
+      {
+        "pivot": "eastDoorPivotNorth",
+        "removedRoomSideHardware": [
+          "eastDoorHandleBackplate",
+          "eastDoorPullHandle",
+          "roomSidePullReturnPost",
+          "roomSidePullReturnPost"
+        ],
+        "leafDepth": 0.047,
+        "backingWoodThickness": 0.024,
+        "openingMetres": [
+          0.04,
+          0.146,
+          0.023
+        ],
+        "pocketCenterFromFreeSeam": 0.39,
+        "frontFaceUnchanged": 0.0235,
+        "actualRecessMesh": "eastDoorRoomSideRecessedFingerPull"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "removedRoomSideHardware": [
+          "eastDoorHandleBackplate",
+          "eastDoorPullHandle",
+          "roomSidePullReturnPost",
+          "roomSidePullReturnPost"
+        ],
+        "leafDepth": 0.047,
+        "backingWoodThickness": 0.024,
+        "openingMetres": [
+          0.04,
+          0.146,
+          0.023
+        ],
+        "pocketCenterFromFreeSeam": 0.39,
+        "frontFaceUnchanged": 0.0235,
+        "actualRecessMesh": "eastDoorRoomSideRecessedFingerPull"
+      }
+    ],
+    "hallPullsPreserved": true,
+    "hingesPreserved": true
+  },
+  "profileTopology": [
+    {
+      "name": "eastDoorSplitMotif",
+      "bounds": [
+        [
+          -0.32499998807907104,
+          -1.034999966621399,
+          0
+        ],
+        [
+          0,
+          1.1970000267028809,
+          0.000699999975040555
+        ]
+      ],
+      "width": 0.32499998807907104,
+      "height": 2.23199999332428,
+      "faceUVVertices": 867,
+      "uvError": 0,
+      "uniqueVerticesAt1um": 582,
+      "connectedComponents": 1,
+      "nonManifoldOrBoundaryEdges": 0
+    },
+    {
+      "name": "eastDoorSplitMotif",
+      "bounds": [
+        [
+          0,
+          -1.034999966621399,
+          0
+        ],
+        [
+          0.32499998807907104,
+          1.1970000267028809,
+          0.000699999975040555
+        ]
+      ],
+      "width": 0.32499998807907104,
+      "height": 2.23199999332428,
+      "faceUVVertices": 867,
+      "uvError": 0,
+      "uniqueVerticesAt1um": 582,
+      "connectedComponents": 1,
+      "nonManifoldOrBoundaryEdges": 0
+    }
+  ],
+  "unchangedOpening": [
+    1.5,
+    2.26
+  ],
+  "beforeSweep": [
+    0.7215053707358693,
+    0.7215053707358693
+  ],
+  "profileSweep": [
+    0.7214093775373223,
+    0.7214093775373223
+  ],
+  "afterSweep": [
+    0.7214093775373223,
+    0.7214093775373223
+  ],
+  "testedOffPocketStructuralRays": [
+    {
+      "a": 0,
+      "z": 3.5,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "z": 3.6,
+      "structural": []
+    },
+    {
+      "a": 0,
+      "z": 3.7,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "a": 15,
+      "z": 3.5,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088221
+        }
+      ]
+    },
+    {
+      "a": 15,
+      "z": 3.6,
+      "structural": []
+    },
+    {
+      "a": 15,
+      "z": 3.7,
+      "structural": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088212
+        }
+      ]
+    },
+    {
+      "a": 45,
+      "z": 3.5,
+      "structural": []
+    },
+    {
+      "a": 45,
+      "z": 3.6,
+      "structural": []
+    },
+    {
+      "a": 45,
+      "z": 3.7,
+      "structural": []
+    },
+    {
+      "a": 90,
+      "z": 3.5,
+      "structural": []
+    },
+    {
+      "a": 90,
+      "z": 3.6,
+      "structural": []
+    },
+    {
+      "a": 90,
+      "z": 3.7,
+      "structural": []
+    },
+    {
+      "a": 92,
+      "z": 3.5,
+      "structural": []
+    },
+    {
+      "a": 92,
+      "z": 3.6,
+      "structural": []
+    },
+    {
+      "a": 92,
+      "z": 3.7,
+      "structural": []
+    }
+  ],
+  "pocketBefore": [
+    {
+      "z": 3.21,
+      "hits": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "z": 3.99,
+      "hits": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    }
+  ],
+  "pocketAfter": [
+    {
+      "z": 3.21,
+      "hits": [
+        {
+          "name": "recessedPullBacking",
+          "d": 1.029999999993481
+        },
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0314999999762513
+        }
+      ]
+    },
+    {
+      "z": 3.99,
+      "hits": [
+        {
+          "name": "recessedPullBacking",
+          "d": 1.029999999993481
+        },
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0314999999762513
+        }
+      ]
+    }
+  ]
+}

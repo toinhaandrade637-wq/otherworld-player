@@ -1,0 +1,215 @@
+{
+  "scope": "actual individual WebGL scene review batch; not all 21 unless selected all",
+  "stations": [
+    {
+      "id": "sofa_gap",
+      "camera": "under_sofa",
+      "time": 120,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -3.71,
+        0.085,
+        0.215
+      ],
+      "fov": 56,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "sofa_reverse",
+      "camera": "axle_inner",
+      "time": 118,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -3.923,
+        0.04,
+        0.371
+      ],
+      "fov": 61,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "desk_mechanism",
+      "camera": "desk_under",
+      "time": 660,
+      "phase": "running",
+      "chips": 1,
+      "position": [
+        3.84,
+        0.13,
+        1.67
+      ],
+      "fov": 61,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "rescue",
+      "camera": "pod",
+      "time": 740,
+      "phase": "running",
+      "chips": 1,
+      "position": [
+        4.173,
+        0.112,
+        1.725
+      ],
+      "fov": 53,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "cup",
+      "camera": "cup_floor",
+      "time": 1112,
+      "phase": "running",
+      "chips": 2,
+      "position": [
+        0.57,
+        0.035,
+        1.48
+      ],
+      "fov": 56,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "cat",
+      "camera": "cat",
+      "time": 1613,
+      "phase": "running",
+      "chips": 2,
+      "position": [
+        0.83,
+        0.052,
+        1.81
+      ],
+      "fov": 50,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "hook",
+      "camera": "cat_hook",
+      "time": 1175,
+      "phase": "running",
+      "chips": 2,
+      "position": [
+        1.32,
+        0.065,
+        1.46
+      ],
+      "fov": 58,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "slots",
+      "camera": "green_slots",
+      "time": 1797,
+      "phase": "running",
+      "chips": 3,
+      "position": [
+        -3.54,
+        0.12,
+        2.66
+      ],
+      "fov": 59,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    }
+  ],
+  "allStationIds": [
+    "whole",
+    "reference_front",
+    "entry_door",
+    "orange_seat",
+    "cat_coat",
+    "plan",
+    "window",
+    "console",
+    "south",
+    "desk_room",
+    "green",
+    "palm",
+    "sofa_shell",
+    "sofa_gap",
+    "sofa_reverse",
+    "desk_mechanism",
+    "rescue",
+    "cup",
+    "cat",
+    "hook",
+    "slots"
+  ],
+  "actorCamera": {
+    "focus": {
+      "position": [
+        -3.607,
+        0.0844,
+        2.896
+      ],
+      "target": [
+        -3.7020000000000004,
+        0.0324,
+        2.896
+      ],
+      "distance": 0.10830050784737826,
+      "occluded": false,
+      "angle": 0
+    },
+    "camera": {
+      "position": [
+        -3.7685000000000013,
+        0.0844,
+        2.896
+      ],
+      "target": [
+        -3.673500000000001,
+        0.0324,
+        2.896
+      ],
+      "distance": 0.10830050784737826,
+      "occluded": false,
+      "angle": 0
+    },
+    "observedDt": 0.2999999999999998,
+    "walkDistance": 0.028499999999999304,
+    "expectedDistance": 0.028499999999999998,
+    "unchanged": true,
+    "chips": [
+      false,
+      false,
+      false
+    ]
+  },
+  "errors": [],
+  "criticalWarnings": []
+}

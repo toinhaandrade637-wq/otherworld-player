@@ -27,6 +27,18 @@ function endwood(u,v,x,y){
  const ray=Math.pow(Math.max(0,Math.cos(a*69+warp*.75)),11),fiber=n(u*70,v*67),pore=clamp((hash(x,y+11)-.965)*28),f=(warp-.5)*23+(fiber-.5)*9-11*late-4*ray-9*pore;
  return [161+f,123+f*.94,92+f*.87,.23*warp+.085*fiber-.060*late-.032*ray-.065*pore,223+late*11+pore*6];
 }
+// Old sofa frame/wood spike wear is NOT the clean spindle timber.
+ // Narrow aged splits, tannin/mineral staining, burnished high fibres and
+ // dark pores retain anisotropic wood structure. Same physical UV tile.
+ function agedwood(u,v,x,y){
+  const base=longwood(u,v,x,y),stain=n(u*4.5+31,v*8.5+19),along=n(u*2.7+51,v*64+7),split=clamp((along-.79)*5)*clamp((n(u*13+9,v*3)-.25)*2),
+    pore=clamp((hash(x+311,y+29)-.964)*28),burnish=clamp((n(u*6,v*34)-.70)*2.6),f=12*(stain-.5)-12*split-7*pore+5*burnish-5;
+  return[base[0]+f,base[1]+f*.93,base[2]+f*.82,base[3]-.09*split-.055*pore+.028*burnish,clamp(base[4]+8*split+6*pore-7*burnish,185,254)];
+ }
+ function agedend(u,v,x,y){
+  const a=endwood(u,v,x,y),z=n(u*9+7,v*8+16),pore=clamp((hash(x+27,y+311)-.966)*27),f=8*(z-.5)-6*pore-5;
+  return[a[0]+f,a[1]+f*.89,a[2]+f*.8,a[3]-.055*pore,clamp(a[4]+pore*9,185,254)];
+ }
 function metal(u,v,x,y){
  // 8.3mm tile. Thin directional abrasive marks interrupted by broad
  // oxidation variation; unlike over-bright repetitive chrome stripes.
@@ -54,13 +66,15 @@ function maps(T,w,h,field,gain){
 }
 function apply(T,view){
  if(view.stage.userData.ep01MicroLook)return view.stage.userData.ep01MicroLook;
- const wood=maps(T,512,256,longwood,1.5),end=maps(T,256,256,endwood,1.45),mt=maps(T,256,256,metal,1.7);
- let touched={longwood:0,endwood:0,metal:0},seen=new Set();
+ const wood=maps(T,512,256,longwood,1.5),end=maps(T,256,256,endwood,1.45),mt=maps(T,256,256,metal,1.7),aged=maps(T,512,256,agedwood,1.5),agedEnd=maps(T,256,256,agedend,1.45);
+ let touched={longwood:0,endwood:0,metal:0,agedwood:0,agedend:0},seen=new Set();
  const old=new Map();
  view.stage.traverse(o=>{
   if(!o.isMesh)return;let mats=Array.isArray(o.material)?o.material:[o.material];
   for(const m of mats){if(!m||seen.has(m))continue;seen.add(m);let tex=null,type=null,name=m.name||'';
-   if(/_sawn_end$/.test(name)){tex=end;type='endwood';}
+   if(/^sofa_aged_oak_sawn_end$/.test(name)){tex=agedEnd;type='agedend';}
+   else if(/^sofa_aged_oak$/.test(name)){tex=aged;type='agedwood';}
+   else if(/_sawn_end$/.test(name)){tex=end;type='endwood';}
    else if(/solid_wood_longitudinal_grain|sofa_aged_oak|plywood_cut_edge|plywood_light_veneer/.test(name)){tex=wood;type='longwood';}
    else if(m.userData?.propMetal){tex=mt;type='metal';}
    if(!tex)continue;
@@ -71,7 +85,7 @@ function apply(T,view){
   }
  });
  const out={...touched,geometryChanged:false,
-  rollback(){for(const [m,t] of old){[m.map,m.normalMap,m.roughnessMap]=t;m.needsUpdate=true;}for(const v of [...wood,...end,...mt])v.dispose();delete view.stage.userData.ep01MicroLook;}};
+  rollback(){for(const [m,t] of old){[m.map,m.normalMap,m.roughnessMap]=t;m.needsUpdate=true;}for(const v of [...wood,...end,...mt,...aged,...agedEnd])v.dispose();delete view.stage.userData.ep01MicroLook;}};
  view.stage.userData.ep01MicroLook=out;return out;
 }
 // Optional one-shot local probe. Render actual opaque room only, 6*96²
@@ -99,5 +113,5 @@ function captureProbe(T,renderer,scene,world,view,station='cup',resolution=96){
  finally{for(const [o,vis] of hidden)o.visible=vis;scene.onBeforeRender=oldHook;renderer.shadowMap.autoUpdate=oldAuto;renderer.shadowMap.needsUpdate=true;renderer.setRenderTarget(oldRenderTarget);scene.remove(cube);rt.dispose();}
  return result;
 }
-const api={apply,captureProbe,fields:{longwood,endwood,metal}};if(typeof module==='object'&&module.exports)module.exports=api;else root.EP01MicroLook=api;
+const api={apply,captureProbe,fields:{longwood,endwood,metal,agedwood,agedend}};if(typeof module==='object'&&module.exports)module.exports=api;else root.EP01MicroLook=api;
 })(globalThis);

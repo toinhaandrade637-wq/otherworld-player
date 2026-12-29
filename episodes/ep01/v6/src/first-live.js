@@ -17,6 +17,14 @@
  // not the apartment floor. Same dimensions as stage-view.js.
  const actorGround=p=>Math.abs(p[1]-A.lever[1])<=.012&&p[0]>=A.lever[0]-.028&&p[0]<=A.lever[0]+.0255?Math.max(F(p),.005*clamp((p[0]-(A.lever[0]-.028))/.0125,0,1)):F(p);
  const DESK_GUIDES=[[4.08,1.535],[4.16,1.385],[4.39,1.37]],DESK_RISK=[3.47,1.307],DESK_SAFE=[3.47,1.339];
+ // Shared authored longitudinal ramp (see physical desk fairleads).
+ // Absolute support height, not an inferred floor event or score gate.
+ const DESK_SLOPE=.251/.562,DESK_L=Math.hypot(1,DESK_SLOPE),deskStation=x=>(x-3.47)*DESK_L;
+ function deskRampHeight(p){const [x,z]=p,u=((x-3.47)+DESK_SLOPE*(z-1.307))/DESK_L,v=((z-1.307)-DESK_SLOPE*(x-3.47))/DESK_L;if(Math.abs(v)>.027||u<deskStation(3.599)||u>deskStation(3.668))return 0;if(u>=deskStation(3.639))return .0062*(deskStation(3.668)-u)/(deskStation(3.668)-deskStation(3.639));if(u>=deskStation(3.611))return .0062;return .006+.0002*(u-deskStation(3.599))/(deskStation(3.611)-deskStation(3.599));}
+ const deskSurface=p=>Math.max(F(p),deskRampHeight(p));
+ function deskWrapClearance(turns,spin){let r=.003;for(let [R,n] of [[.0038,Math.ceil(clamp(2-turns,0,1)*36)],[.00435,Math.ceil(clamp(1-turns,0,1)*36)]])if(n>0)for(let k=0;k<=n;k++)r=Math.max(r,R*Math.cos(Math.PI/12+k*Math.PI*1.92/36+spin));r=Math.max(r,.0014-.0023*Math.sin(spin));return r-.003+.00035;}
+ function deskCarrierSurface(p){let h=deskSurface(p);for(let dx of [-.007,0,.007])for(let dz of [-.007,0,.007])h=Math.max(h,deskSurface([p[0]+dx,p[1]+dz]));return h;}
+ function deskBeltSurface(p,a,b){let dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,h=deskSurface(p);for(let f of [-1,-.5,0,.5,1])h=Math.max(h,deskSurface([p[0]-dz/l*.0125*f,p[1]+dx/l*.0125*f]));return h;}
  const SECOND_ROLES={deskHold:'zhou',deskTighten:'ji',deskPush:'aye',deskUnwind:'ji',deskFlip:'chen',deskHaul:'aye',deskGuide:'ji'};
  const labels={idle:'等待开始',prep:'准备期',gap:'空一秒',running:'进行中',failed:'任务失败'};
  const moves=[['dockSofa','握轴：按实物偏移精确停在沙发口'],['dockDesk','握轴：精确停在书桌斜缝入口'],['dockThird','握轴：精确停在第三芯牵引端'],...Third.moves];
@@ -32,7 +40,7 @@
    for(let id of ids){let a=this.actors[id];a.lastSafe=a.p.slice();a.routeOutcome={status:'arrived',target:a.p.slice(),error:0,reason:null};}
    this.pod={door:.065,green:false,openAt:null,occupants:{},exitPaths:{}};this.rescueContact=null;this.lastHazard=null;
    this.hands={};this.charges=Object.fromEntries(ids.map(id=>[id,2]));this.skill=null;this.sightDone=false;this.knowledge=null;
-   this.liftTried=false;this.flip=0;this.holdingFlap=false;this.cloth={};this.reflect=false;this.reflection=null;this.cat={p:(mode==='third'?Third.PAW:mode==='local'?CAT_WAIT:D.catAt(0).p).slice(),yaw:mode==='third'?-Math.PI/2:0,moving:false};this.catRoute=[];this.catLeaving=false;this.pawPressed=false;
+   this.liftTried=false;this.flip=0;this.holdingFlap=false;this.cloth={};this.reflect=false;this.reflection=null;this.cat={p:(mode==='third'?Third.PAW:mode==='local'?CAT_WAIT:D.catAt(0).p).slice(),yaw:mode==='third'?-Math.PI/2:0,moving:false};this.catRoute=[];this.catLeaving=false;this.pawPressed=false;this.pawContactNow=false;this.pawPressRaw=0;this.pawPressAmount=0;
    this.spool={p:(mode==='third'?[.944,1.583]:mode==='desk'?[4.032,1.558]:mode==='local'?MOUTH:add(this.actors.aye.p,[-.016,-.014])).slice(),yaw:mode==='desk'?Math.PI/2:0,spin:0,motion:null,holder:null,binding:null,cargo:null,dockYaw:null};
    this.second={state:'hidden',active:false,stage:'waiting',p:A.chip2.slice(),owner:null,world:null,turns:0,flip:0,attached:false,held:{},drive:null,chipY:F(A.chip2)};
    this.first={state:'hidden',p:INNER.slice(),owner:null};
@@ -48,12 +56,35 @@
   handTarget(id){return this.hands[id]?.target||null}
   probe(id,target,hand='R'){return !!(this.probes.contact&&this.probes.contact(id,target,hand)<=.002)}
   los(id,target,tag=''){return !!this.probes.visible?.(id,target,tag)}
+  handoffClear(from,to,target,tag){return this.los(from,target,tag)&&this.los(to,target,tag)&&(!this.probes.handoffSolid||this.probes.handoffSolid(from,to,target,tag)===true)}
   near(id,target,r=.035){let a=this.actors[id];return a&&d([a.p[0],actorGround(a.p)+.012,a.p[1]],target)<=r}
   shaftClear(p,id,yaw=this.spool.yaw){
    if(S.obstacleClearance(p)<.023||S.beltClearance(p)<.023||d(p,A.cups)<.070)return false;
    if(this.third?.catReady&&this.third.paw<.55&&d(p,Third.PAW)<.063)return false;
    const axis=[Math.sin(yaw),Math.cos(yaw)];for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p,v=[o[0]-p[0],o[1]-p[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);if(d(o,[p[0]+axis[0]*u,p[1]+axis[1]*u])<S.personRadius+.003)return false;}
    return true;
+  }
+  // Sample actual capsule sweep along each observed translation and turn,
+  // rather than only its endpoints. The fixed conservative shaft radius
+  // and person radius remain identical to the verified route guard.
+  deskAttachmentGap(o,p,yaw,spin,turns,flip){
+   if(this.spool.binding!=='desk'||!this.second.attached)return Infinity;
+   let ax=[Math.sin(yaw),Math.cos(yaw)],rad=[ax[1],-ax[0]],a=flip*Math.PI,co=Math.cos(a),si=Math.sin(a);
+   // Authored axial wraps, two crank pegs, four latch boxes and hinge.
+   // Their projected surfaces are separate from the 42x6mm bare shaft.
+   const boxes=[[[.004,0,0],[.013,.0012,.020]],[[.004,-.0008,0],[.012,.0006,.020]],[[.004,.001,-.009],[.016,.002,.002]],[[.004,.001,.009],[.016,.002,.002]]].map(([v,sz])=>{let xs=[];for(let x of [v[0]-sz[0]/2,v[0]+sz[0]/2])for(let y of [v[1]-sz[1]/2,v[1]+sz[1]/2])xs.push(x*co-y*si);return[Math.min(...xs),Math.max(...xs),v[2]-sz[2]/2,v[2]+sz[2]/2];});boxes.push([-.0015,.0015,-.012,.012]);
+   const wrapR=turns<1?.00435:turns<2?.0038:0,crankX=.0023*Math.cos(spin),R=S.personRadius+.00005;
+   let v=[o[0]-p[0],o[1]-p[1]],x=v[0]*rad[0]+v[1]*rad[1],z=v[0]*ax[0]+v[1]*ax[1],gap=Infinity;
+   if(wrapR)gap=Math.min(gap,Math.hypot(Math.max(0,Math.abs(x)-wrapR),Math.max(0,Math.abs(z)-.0125))-R);
+   for(let end of [-.022,.022])gap=Math.min(gap,Math.hypot(Math.max(0,Math.abs(x-crankX)-.0014),Math.max(0,Math.abs(z-end)-.0015))-R);
+   for(let b of boxes)gap=Math.min(gap,Math.hypot(Math.max(b[0]-x,0,x-b[1]),Math.max(b[2]-z,0,z-b[3]))-R);return gap;
+  }
+  deskAttachmentClear(p,id,yaw,spin,turns,flip){
+   if(this.spool.binding!=='desk'||!this.second.attached)return true;for(let k of ids)if(k!==id&&!this.game.out[k]&&!this.pod.occupants[k]&&this.deskAttachmentGap(this.actors[k].p,p,yaw,spin,turns,flip)<0)return false;return true;
+  }
+  shaftSweepClear(from,to,id,yaw0=this.spool.yaw,yaw1=yaw0,opt={}){
+   const turn=Math.atan2(Math.sin(yaw1-yaw0),Math.cos(yaw1-yaw0)),spin0=opt.spin0??this.spool.spin,spin1=opt.spin1??spin0,turns0=opt.turns0??this.second.turns,turns1=opt.turns1??turns0,flip0=opt.flip0??this.second.flip,flip1=opt.flip1??flip0,attached=this.spool.binding==='desk'&&this.second.attached,n=Math.max(1,Math.ceil(d(from,to)/(attached?.00025:.0025)),Math.ceil(Math.abs(turn)/(attached?.01:.06)),Math.ceil(Math.abs(spin1-spin0)/(attached?.025:.10)),Math.ceil(Math.abs(flip1-flip0)*Math.PI/(attached?.01:.06)));
+   for(let j=1;j<=n;j++){let u=j/n,p=mix(from,to,u),y=yaw0+turn*u;if(!this.shaftClear(p,id,y)||!this.deskAttachmentClear(p,id,y,spin0+(spin1-spin0)*u,turns0+(turns1-turns0)*u,flip0+(flip1-flip0)*u))return false;}return true;
   }
   shaftDistance(p,center=this.spool.p,yaw=this.spool.yaw){let axis=[Math.sin(yaw),Math.cos(yaw)],v=[p[0]-center[0],p[1]-center[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);return d(p,[center[0]+axis[0]*u,center[1]+axis[1]*u]);}
   available(id,p,permitDanger=false,carrierPlan=true,from=null){
@@ -71,10 +102,16 @@
     // yaw happens to miss a teammate. Only allow escape from an initial
     // close but nonintersecting contact if the separation increases.
     for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p,old=d(this.spool.p,o),next=d(q,o);if(next<.036&&next<old+1e-7)return false;}}
+   else if(this.spool.binding==='desk'&&['slipping','pushing'].includes(this.second.stage)&&!(this.second.drive?.id===id&&this.second.drive.action==='deskPush')){let start=from||this.actors[id].p,now=this.shaftDistance(start),next=this.shaftDistance(p);if(next<S.personRadius+.003&&next<now+1e-7)return false;const g=q=>this.deskAttachmentGap(q,this.spool.p,this.spool.yaw,this.spool.spin,this.second.turns,this.second.flip),oldGap=g(start),newGap=g(p);if(newGap<0&&newGap<oldGap+1e-7)return false;}
    else if(!this.spool.binding&&this.spool.holder!==id&&d(this.spool.p,MOUTH)>.004&&d(this.spool.p,[4.032,1.558])>.025&&d(this.spool.p,[.944,1.583])>.025){let now=this.shaftDistance(from||this.actors[id].p),next=this.shaftDistance(p);if(next<S.personRadius+.003&&next<now+1e-7)return false;}
    return ids.every(k=>k===id||this.game.out[k]||d(p,this.actors[k].p)>=.0259);
   }
   clearSegment(id,a,b,allowDanger=false){
+   // Exact swept standing-body centre clearance for the proposed straight
+   // segment. A 3mm discrete route check can miss a tangent 25.9mm
+   // boundary and later stop the actor on the otherwise identical path.
+   const dx=b[0]-a[0],dz=b[1]-a[1],den=dx*dx+dz*dz;
+   for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p;if(d(a,o)<.0259-1e-9)continue;let u=clamp(((o[0]-a[0])*dx+(o[1]-a[1])*dz)/(den||1),0,1);if(d(o,[a[0]+dx*u,a[1]+dz*u])<.0259-1e-9)return false;}
    let n=Math.max(1,Math.ceil(d(a,b)/.003)),from=a;for(let i=1;i<=n;i++){let next=mix(a,b,i/n);if(!this.available(id,next,allowDanger,true,from))return false;from=next;}return true;
   }
   localPath(id,start,end){
@@ -219,7 +256,13 @@
      const foot=[4.098,1.58];if(this.available(id,foot)){const route=this.localPath(id,a.p,foot);if(route)return this.walk(id,route);}
     }
     if(where==='secondSlot'){const foot=[A.slot[1][0],A.slot[1][1]+.013];path=this.localPath(id,a.p,foot);}
-    else {let target=where==='deskTail'?this.secondTarget(id,id==='ji'?'deskGuide':'deskHold'):where==='deskDrive'?this.secondTarget(id,id==='ji'?'deskUnwind':'deskPush'):where==='deskBuckle'?this.secondTarget(id,'deskFlip'):this.secondTarget(id,'takeSecond');
+    else if(where==='deskDrive'&&id==='ji'){
+     // The current pin alone is not the full two-turn grip envelope.
+     // The ±2.3mm transverse endpoints bound every intermediate phase.
+     const center=this.spool.p,axis=[Math.sin(this.spool.yaw),Math.cos(this.spool.yaw)],cross=[axis[1],-axis[0]],candidates=[];
+     for(const side of [-1,1]){const c=add(center,axis.map(v=>v*.022*side));for(const r of [.013,.014,.015,.016,.017])for(let i=0;i<48;i++){let p=[c[0]+r*Math.cos(i*Math.PI/24),c[1]+r*Math.sin(i*Math.PI/24)];if(this.crankReachEnvelope(p)>.017||this.shaftDistance(p)<S.personRadius+.003+.0003||!this.available(id,p))continue;candidates.push(p);}}
+     candidates.sort((u,v)=>d(u,a.p)-d(v,a.p));for(let c of candidates){path=this.localPath(id,a.p,c);if(path)break}
+    }else {let target=where==='deskTail'?this.secondTarget(id,id==='ji'?'deskGuide':'deskHold'):where==='deskDrive'?this.secondTarget(id,id==='ji'?'deskUnwind':'deskPush'):where==='deskBuckle'?this.secondTarget(id,'deskFlip'):this.secondTarget(id,'takeSecond');
      let c=xz(target),candidates=[];for(let r of where==='deskDrive'||where==='deskTail'&&id==='ji'?[.014,.017]:where==='deskBuckle'?[.012,.014,.016,.017]:[.014,.017,.020,.023])for(let i=0;i<24;i++){let p=[c[0]+r*Math.cos(i*Math.PI/12),c[1]+r*Math.sin(i*Math.PI/12)];if(this.available(id,p)&&(where!=='deskBuckle'||d(p,[this.spool.p[0]-.0065*Math.cos(this.spool.yaw),this.spool.p[1]+.0065*Math.sin(this.spool.yaw)])<.017))candidates.push(p)}
      candidates.sort((u,v)=>d(u,a.p)-d(v,a.p));for(let c of candidates){path=this.localPath(id,a.p,c);if(path)break}
     }
@@ -249,7 +292,18 @@
    const high=[a[0]+dx/l*.009,F(a)+.021,a[1]+dz/l*.009];
    return mix(this.spindleGrip(id),high,this.spool.gripU||0);
   }
-  support(p){if(this.second?.active&&['slipping','risk','pushing','safe','unwinding','marked','flipping','flipped','hauling','loaded'].includes(this.second.stage)&&p[0]>=3.625&&p[0]<=3.656&&Math.abs(p[1]-(1.307+(p[0]-3.47)*(.251/.562)))<.035){let y=.006*clamp((3.656-p[0])/.031,0,1);return Math.max(.0007,y-F(p)+.0007)}if(this.pawPressed&&d(p,MOUTH)<.15&&Math.abs(p[1]-.35)<.008){let x=p[0];return x>=-3.865?.0013+Math.min(.08,x+3.865)*.055:x>=-3.870?.00065+.00065*(x+3.870)/.005:.00065}return .0007}
+  support(p){if(this.second?.active&&this.spool.binding==='desk'&&d(p,this.spool.p)<1e-7){let clearance=this.second.attached?deskWrapClearance(this.second.turns,this.spool.spin):.0007;return deskSurface(p)-F(p)+clearance;}if(this.second?.active&&this.second.state==='onAxle'&&this.spool.cargo===2)return deskSurface(p)-F(p)+.0007;if(this.flip>.02&&d(p,MOUTH)<.15){
+    // Same authored cloth height field as stage-view.updateCloth. The
+    // shaft rests on the visible cloth even when optical/paw contact is
+    // interrupted; never drop to apartment floor through the ramp.
+    const height=(x,z)=>{let u=(x+3.865)/.080;if(u<0||u>1)return null;let width=.050+.025*u*u,v=Math.abs(z-.35)*2/width;if(v>1)return null;return F([x,z])+.0013+.0044*u+(.005+(.0002-.005)*this.pawPressAmount)*Math.sin(u*Math.PI/2)*v*v*v;};
+    if(d(p,this.spool.p)>.0000001){let h=height(p[0],p[1]);return h===null?.0007:Math.max(.0007,h-F(p));}
+    let best=.0007,onCloth=false,ax=[Math.sin(this.spool.yaw),Math.cos(this.spool.yaw)],rad=[ax[1],-ax[0]];
+    // Exact finite shaft model: ferrules radius3mm near both ends,
+    // barrel2.8mm. Sample actual circular underside and cloth surface.
+    for(let a of [-.021,-.01975,-.0186,-.012,-.006,0,.006,.012,.0186,.01975,.021]){let r=Math.abs(a)>=.0185?.003:.0028;for(let f of [-1,-.75,-.5,-.25,0,.25,.5,.75,1]){let u=r*f,x=p[0]+ax[0]*a+rad[0]*u,z=p[1]+ax[1]*a+rad[1]*u,h=height(x,z);if(h!==null){onCloth=true;best=Math.max(best,h-F(p)-(.003-Math.sqrt(Math.max(0,r*r-u*u))));}}}
+    return best+(onCloth?.00012:0);
+   }return .0007}
   chipPosition(){
    let a=this.spool.yaw,trail=[-.009*Math.cos(a),.009*Math.sin(a)],p=add(this.spool.p,trail);
    if(this.first.state==='winding')return mix(INNER,p,this.first.wind||0);
@@ -261,6 +315,8 @@
    if(s.state==='held')return s.world?xz(s.world):this.actors[s.owner].p.slice();
    return s.p.slice();
   }
+  secondChipY(p=this.secondPos()){let s=this.second;if(s.state==='hauling')return deskCarrierSurface(p)+.0009;if(s.state==='onAxle')return Math.max(deskCarrierSurface(p)+.0009,F(p)+this.support(p)+.0008);return F(p);}
+  crankReachEnvelope(foot){let p=this.spool.p,a=[Math.sin(this.spool.yaw),Math.cos(this.spool.yaw)],cross=[a[1],-a[0]],side=(foot[0]-p[0])*a[0]+(foot[1]-p[1])*a[1]>=0?1:-1,c=add(p,a.map(v=>v*.022*side));return Math.max(...[-1,1].map(s=>d(foot,add(c,cross.map(v=>v*.0023*s)))));}
   secondTarget(id,action){
    let s=this.second,p=this.spool.p,base=F(p)+this.support(p);
    if(action==='deskHold')return[DESK_GUIDES[0][0],F(DESK_GUIDES[0])+.004,DESK_GUIDES[0][1]];
@@ -274,7 +330,7 @@
     return[p[0]+u*axis[0]+r*Math.cos(theta)*axis[1],base+.003+r*Math.sin(theta),p[1]+u*axis[1]-r*Math.cos(theta)*axis[0]];
    }
    if(action==='deskFlip'){let a=this.spool.yaw,angle=Math.PI*s.flip,u=.0065*Math.cos(angle)-.00045*Math.sin(angle),v=.0065*Math.sin(angle)+.00045*Math.cos(angle),dx=u*Math.cos(a),dz=-u*Math.sin(a);return[p[0]+dx,base+.005+v,p[1]+dz]}
-   if(action==='takeSecond'){let c=this.secondPos();return[c[0],F(c)+(s.state==='onAxle'?this.support(c):0)+.0025,c[1]]}
+   if(action==='takeSecond'){let c=this.secondPos();return[c[0],s.state==='onAxle'?this.secondChipY(c)+.0017:F(c)+.0025,c[1]]}
    if(action==='depositSecond')return[A.slot[1][0],F(A.slot[1])+.0018,A.slot[1][1]];
   }
   deskRequest(id,action,opts){
@@ -324,25 +380,26 @@
   deskTick(t){
    const s=this.second;if(!s.active)return;
    if(s.stage==='slipping'&&this.deskHeld('zhou','deskHold')&&this.deskHeld('ji','deskTighten')){
-    let p=this.spool.p,target=s.seamAligned?DESK_RISK:[4.032,1.558],l=d(p,target),n=mix(p,target,Math.min(1,.065*t/(l||1))),delta=n.map((v,i)=>v-p[i]);if(l>1e-8)this.spool.yaw=Math.atan2(-delta[1],delta[0]);
-    if(S.beltClearance(n)<.023||S.obstacleClearance(n)<.023)return;this.spool.p=n;this.spool.spin-=d(p,n)/.003;
+    let p=this.spool.p,target=s.seamAligned?DESK_RISK:[4.032,1.558],l=d(p,target),yaw0=this.spool.yaw,want=l>1e-8?Math.atan2(p[1]-target[1],target[0]-p[0]):yaw0,turn=Math.atan2(Math.sin(want-yaw0),Math.cos(want-yaw0)),yaw=yaw0+clamp(turn,-1.0*t,1.0*t),n=mix(p,target,Math.min(1,.065*t/(l||1)));
+    let nextSpin=this.spool.spin-((n[0]-p[0])*Math.cos(yaw)-(n[1]-p[1])*Math.sin(yaw))/.003;if(!this.shaftSweepClear(p,n,null,yaw0,yaw,{spin1:nextSpin})){if(!s.slipBlocked){s.slipBlocked=true;this.message='斜缝轴真实扫掠包络被人物或实体挡住，先让开，再保持两端接触';this.log('desk-sweep-blocked',{p:p.slice(),target:n.slice()});}return;}
+    if(s.slipBlocked){s.slipBlocked=false;this.log('desk-sweep-resume',{p:p.slice()});}this.spool.yaw=yaw;this.spool.p=n;this.spool.spin=nextSpin;
     if(!s.seamAligned&&d(n,[4.032,1.558])<1e-6){s.seamAligned=true;return;}
     if(d(n,DESK_RISK)<1e-6){s.stage='risk';this.message='轴滚至棕线边，松开导带，由阿野推回合法侧';this.log('desk-risk',{p:n});}
    }
    let drive=s.drive;if(!drive)return;let {id,action}=drive,h=this.hands[id];if(!this.can(id)||h?.action!==action||!this.probe(id,h.target)||action==='deskHaul'&&!this.deskHeld('ji','deskGuide')){s.drive=null;delete this.hands[id];this.message='书桌机构接触中断，保持原位置，重新握持继续';this.log('desk-pause',{id,action});return}
    if(action==='deskPush'){
     let p=this.spool.p,l=d(p,DESK_SAFE),n=mix(p,DESK_SAFE,Math.min(1,.022*t/(l||1))),delta=n.map((v,i)=>v-p[i]),a=this.actors[id],next=add(a.p,delta);
-    if(!this.available(id,next)||S.beltClearance(n)<.023){s.drive=null;delete this.hands[id];this.message='推轴时合法包络受阻，重新走位';return}
-    a.p=next;a.lastSafe=next.slice();this.spool.p=n;this.spool.spin-=d(p,n)/.003;h.target=this.secondTarget(id,action);
+    let nextSpin=this.spool.spin-((n[0]-p[0])*Math.cos(this.spool.yaw)-(n[1]-p[1])*Math.sin(this.spool.yaw))/.003;if(!this.available(id,next)||!this.shaftSweepClear(p,n,id,this.spool.yaw,this.spool.yaw,{spin1:nextSpin})){s.drive=null;delete this.hands[id];this.message='推轴时合法包络受阻，重新走位';return}
+    a.p=next;a.lastSafe=next.slice();this.spool.p=n;this.spool.spin=nextSpin;h.target=this.secondTarget(id,action);
     if(d(n,DESK_SAFE)<1e-6){s.stage='safe';s.drive=null;delete this.hands[id];this.ok('轴回安全侧；可由纪衡倒转解扣，若实际越线才触发救援','desk-pushed',{p:n})}
    }else if(action==='deskUnwind'){
-    let u=Math.min(2,s.turns+t*.65),delta=u-s.turns;s.turns=u;this.spool.spin+=delta*Math.PI*2;h.target=this.secondTarget(id,action);
+    let u=Math.min(2,s.turns+t*.65),delta=u-s.turns,nextSpin=this.spool.spin+delta*Math.PI*2;if(!this.shaftSweepClear(this.spool.p,this.spool.p,id,this.spool.yaw,this.spool.yaw,{spin1:nextSpin,turns1:u})){s.drive=null;delete this.hands[id];this.message='倒转时实物绕带或摇柄被队友挡住，先让开';return;}s.turns=u;this.spool.spin=nextSpin;h.target=this.secondTarget(id,action);
     if(u===2){s.stage='marked';s.drive=null;delete this.hands[id];this.ok('确实倒转两整圈，救援标志从布绕下露出','desk-mark',{turns:2})}
    }else if(action==='deskFlip'){
-    let u=Math.min(1,s.flip+t/.95);s.flip=u;h.target=this.secondTarget(id,action);h.kind=h.target[1]-actorGround(this.actors[id].p)>.012?'kneelPress':'floorPress';
+    let u=Math.min(1,s.flip+t/.95);if(!this.shaftSweepClear(this.spool.p,this.spool.p,id,this.spool.yaw,this.spool.yaw,{flip1:u})){s.drive=null;delete this.hands[id];this.message='翻扣旋转包络受阻，先让开';return;}s.flip=u;h.target=this.secondTarget(id,action);h.kind=h.target[1]-actorGround(this.actors[id].p)>.012?'kneelPress':'floorPress';
     if(u===1){s.stage='flipped';s.drive=null;delete this.hands[id];this.ok('带扣绕真实铰轴翻至外侧','desk-flipped')}
    }else if(action==='deskHaul'){
-    let p=s.p,goal=s.haulPath[s.haulIndex],l=d(p,goal),n=mix(p,goal,Math.min(1,.045*t/(l||1)));s.p=n;this.spool.spin+=d(p,n)/.003;
+    let p=s.p,goal=s.haulPath[s.haulIndex],l=d(p,goal),n=mix(p,goal,Math.min(1,.045*t/(l||1))),nextSpin=this.spool.spin+d(p,n)/.003;if(!this.shaftSweepClear(this.spool.p,this.spool.p,id,this.spool.yaw,this.spool.yaw,{spin1:nextSpin})){s.drive=null;delete this.hands[id];this.message='卷带摇柄实际旋转包络受阻，保持芯片位置';return;}s.p=n;this.spool.spin=nextSpin;
     if(d(n,goal)<1e-6){s.haulIndex++;if(s.haulIndex>=s.haulPath.length){if(!this.loadCargo(2))throw Error('duplicate cargo');s.stage='loaded';s.attached=false;s.drive=null;delete this.hands[id];this.ok('第二芯在实体平布袋上，尚未计分；松开导带再携轴返垫','desk-loaded')}}
    }
   }
@@ -448,11 +505,11 @@
    // No proxy radius is used to score a deliberate browser crossing.
    if(this.probes.footCrossing)for(let id of ids){const a=this.actors[id];if(this.can(id)&&a.allowDanger&&S.beltClearance(a.p)<.035){let foot=this.probes.footCrossing(id,a.p);if(foot)this.enterHazard(id,a.p,foot);}}
    // Cat's toe is checked against the actual model, not inferred from elapsed time.
-   this.pawPressed=this.reflect&&d(this.cat.p,PAW)<.001&&!!this.probes.pawContact?.();
+   const pawProof=this.reflect&&d(this.cat.p,PAW)<.001?this.probes.pawContact?.():null;this.pawContactNow=(pawProof===true||pawProof?.contact===true)&&this.tension();this.pawPressed=this.pawContactNow&&this.pawPressAmount>=.99;
    if(this.first.state==='held'&&this.first.owner){const hand=this.probes.hand?.(this.first.owner,'R');if(hand)this.first.world=hand.slice()}
    if(this.second.state==='held'&&this.second.owner){const hand=this.probes.hand?.(this.second.owner,'R');if(hand)this.second.world=hand.slice()}
    this.thirdMechanism.afterRender();
-   if(this.transfer?.ready){let h=this.transfer,c=this.chip(h.chip||1);if(this.can(h.from)&&this.can(h.to)&&c.owner===h.from&&this.probe(h.from,h.target)&&this.probe(h.to,h.target)){c.owner=h.to;c.world=h.target.slice();this.ok('双方手掌同位接触后完成交接，尚未计分。','chip-handoff',{id:h.from,to:h.to});}delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;}
+   if(this.transfer?.ready){let h=this.transfer,c=this.chip(h.chip||1);if(this.can(h.from)&&this.can(h.to)&&c.owner===h.from&&this.probe(h.from,h.target)&&this.probe(h.to,h.target)&&this.handoffClear(h.from,h.to,h.target,['','passChip','passSecond','passThird'][h.chip||1])){c.owner=h.to;c.world=h.target.slice();this.ok('双方手掌同位接触后完成交接，尚未计分。','chip-handoff',{id:h.from,to:h.to});}delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;}
    if(this.depositing?.ready){let h=this.depositing,i=h.chip||1,c=this.chip(i);if(c.owner===h.id&&this.can(h.id)&&this.probe(h.id,h.target)&&c.world&&d(c.world,h.target)<=.002){let r=this.game.deliverChip(i,h.id);if(r.ok){c.state='slotted';if(i!==1)c.stage='slotted';c.owner=null;c.p=A.slot[i-1].slice();c.world=null;this.ok('第'+(i===1?'一':i===2?'二':'三')+'芯真正进入对应槽位，芯片计数 '+this.game.getState().chipsIn+'/3。','socket-entry',{id:h.id,chip:i});}}delete this.hands[h.id];this.depositing=null;}
    if(!this.pending)return null;
    const p=this.pending;this.pending=null;const {id,action,target,to,hand,toHand}=p;
@@ -462,7 +519,7 @@
    }
    // The low operation points are outside the furniture shell; ray checks
    // protect actual opaque obstructions, including the unopened panel.
-   if(!this.los(id,target,action)){delete this.hands[id];if(to)delete this.hands[to];return this.reject('blocked',id,action)}
+   if(to&&['passChip','passSecond','passThird'].includes(action)?!this.handoffClear(id,to,target,action):!this.los(id,target,action)){delete this.hands[id];if(to)delete this.hands[to];return this.reject('blocked',id,action)}
    if(Third.actions.some(x=>x[0]===action))return this.thirdMechanism.after(id,action,target,to);
    if(SECOND_ROLES[action]||['takeSecond','passSecond','depositSecond'].includes(action))return this.deskAfter(id,action,target,to);
    if(action==='pressRescue'){
@@ -516,6 +573,7 @@
     if(end){this.skill=null;this.log('skill-end',{id:sk.id,reason:this.game.elapsed>=sk.until?'10s':'lost-target'});}
    }
    if(this.game.phase!=='running')return;
+   this.pawPressRaw=clamp(this.pawPressRaw+(this.pawContactNow&&this.reflect?t/.35:-t/.25),0,1);this.pawPressAmount=this.pawPressRaw*this.pawPressRaw*(3-2*this.pawPressRaw);
    for(let id of ids){let a=this.actors[id];if(this.pod.exitPaths[id])continue;a.moving=false;if(!this.can(id)||!a.path.length)continue;
     let dest=a.path[0],len=d(a.p,dest);if(len<1e-9){a.path.shift();if(!a.path.length)this.routeFinish(id);continue}
     let n=mix(a.p,dest,Math.min(1,.095*t/len));
@@ -528,19 +586,19 @@
     if(this.spool.holder===id){
      let grip=this.transportGrip(id);if(!this.probe(id,grip)){a.path=[];this.routeStatus(id,'blocked','轴端实际掌接触丢失');this.message='轴端接触丢失：运输停止';this.log('transport-stop',{reason:'contact'});continue}
      let delta=n.map((v,i)=>v-a.p[i]),next=add(this.spool.p,delta),desired=Math.atan2(-delta[1],delta[0]),diff=Math.atan2(Math.sin(desired-this.spool.yaw),Math.cos(desired-this.spool.yaw)),yaw=this.spool.yaw+clamp(diff,-1.6*t,1.6*t);
-     if(!this.shaftClear(next,id,yaw)){a.path=[];this.routeStatus(id,'blocked','运输轴下一真实旋转包络被挡');this.message='运输轴实体包络被挡，停止';this.log('transport-stop',{reason:'envelope'});continue}
+     if(!this.shaftSweepClear(this.spool.p,next,id,this.spool.yaw,yaw)){a.path=[];this.routeStatus(id,'blocked','运输轴下一真实旋转包络被挡');this.message='运输轴实体包络被挡，停止';this.log('transport-stop',{reason:'envelope'});continue}
      this.spool.yaw=yaw;this.spool.p=next;this.spool.spin-=(delta[0]*Math.cos(this.spool.yaw)-delta[1]*Math.sin(this.spool.yaw))/.003;
     }
     a.waitForActor=0;a.yaw=nextYaw;a.walkDistance=(a.walkDistance||0)+d(a.p,n);a.p=n;if(!S.inDanger(n))a.lastSafe=n.slice();a.moving=true;this.routeStatus(id,'pending');if(d(n,dest)<1e-8)a.path.shift();if(!a.path.length)this.routeFinish(id);
    }
    if(this.spool.holder&&this.spool.dockYaw!==null&&this.spool.dockYaw!==undefined&&!this.actors[this.spool.holder].path.length&&d(this.spool.p,this.spool.dockTarget)<.002){let id=this.spool.holder,dy=Math.atan2(Math.sin(this.spool.dockYaw-this.spool.yaw),Math.cos(this.spool.dockYaw-this.spool.yaw)),y=this.spool.yaw+clamp(dy,-1.6*t,1.6*t);
-    if(this.probe(id,this.transportGrip(id))&&this.shaftClear(this.spool.p,id,y)){this.spool.dockWait=0;this.spool.yaw=y;if(Math.abs(dy)<.001){this.spool.dockYaw=null;this.routeFinish(id);this.ok('运输轴实际对准夹具；停稳后可松手','dock-arrive',{p:this.spool.p.slice(),yaw:this.spool.yaw});}}else {this.spool.dockWait=(this.spool.dockWait||0)+t;if(this.spool.dockWait<2.5)this.routeStatus(id,'waiting','真实轴转向包络或手接触受阻');else{this.spool.dockYaw=null;this.routeStatus(id,'blocked','真实轴转向受阻，需让开再请求停靠');}}}
+    if(this.probe(id,this.transportGrip(id))&&this.shaftSweepClear(this.spool.p,this.spool.p,id,this.spool.yaw,y)){this.spool.dockWait=0;this.spool.yaw=y;if(Math.abs(dy)<.001){this.spool.dockYaw=null;this.routeFinish(id);this.ok('运输轴实际对准夹具；停稳后可松手','dock-arrive',{p:this.spool.p.slice(),yaw:this.spool.yaw});}}else {this.spool.dockWait=(this.spool.dockWait||0)+t;if(this.spool.dockWait<2.5)this.routeStatus(id,'waiting','真实轴转向包络或手接触受阻');else{this.spool.dockYaw=null;this.routeStatus(id,'blocked','真实轴转向受阻，需让开再请求停靠');}}}
    if(this.spool.holder&&(this.spool.gripU||0)<1){
     let id=this.spool.holder,g=this.transportGrip(id);if(this.probe(id,g)){this.spool.gripU=Math.min(1,this.spool.gripU+t/.65);if(this.spool.gripU===1)this.message='布环已提稳；可以沿通道运输。'}
     else{this.message='布环接触不稳，停止提起；松手再试';}
    }
    if(this.transfer){let h=this.transfer;
-    if(!this.can(h.from)||!this.can(h.to)||!this.probe(h.from,h.target)||!this.probe(h.to,h.target)){delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;this.log('handoff-cancel',{reason:'contact'});}
+    if(!this.can(h.from)||!this.can(h.to)||!this.probe(h.from,h.target)||!this.probe(h.to,h.target)||!this.handoffClear(h.from,h.to,h.target,['','passChip','passSecond','passThird'][h.chip||1])){delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;this.log('handoff-cancel',{reason:'contact'});}
     else if((h.remaining-=t)<=0)h.ready=true;
    }
    if(this.depositing){let h=this.depositing;
@@ -555,8 +613,8 @@
    }
    this.cat.moving=false;if((this.reflect||this.catLeaving)&&this.catRoute.length){let p=this.catRoute[0],len=d(this.cat.p,p),n=mix(this.cat.p,p,Math.min(1,.22*t/(len||1)));if(len>1e-6){this.cat.yaw=Math.atan2(n[1]-this.cat.p[1],this.cat.p[0]-n[0]);this.cat.moving=true}this.cat.p=n;if(d(n,p)<1e-8)this.catRoute.shift();if(!this.catRoute.length){this.cat.yaw=-Math.PI/2;this.cat.moving=false;this.catLeaving=false}}
    if(this.first.state==='winding'){
-    if(!this.tension()||!this.pawPressed){this.message='卷芯接触失效，芯片留在内侧';this.first.state='hidden';this.first.wind=0;}
-    else{this.first.wind=Math.min(1,this.first.wind+t/.85);this.spool.spin-=t*1.5;if(this.first.wind===1){if(!this.loadCargo(1))throw Error('duplicate cargo');this.message='芯片已卷到轴上，尚未归槽';this.log('chip-wound',{at:this.spool.p.slice()})}}
+    if(!this.tension()||!this.pawPressed){if(!this.first.windPaused){this.first.windPaused=true;this.message='卷芯接触失效，芯片保持实际卷入位置，恢复张力再继续';this.log('chip-wind-pause',{wind:this.first.wind,p:this.chipPosition()});}}
+    else{if(this.first.windPaused){this.first.windPaused=false;this.log('chip-wind-resume',{wind:this.first.wind,p:this.chipPosition()});}this.first.wind=Math.min(1,this.first.wind+t/.85);this.spool.spin-=t*1.5;if(this.first.wind===1){if(!this.loadCargo(1))throw Error('duplicate cargo');this.message='芯片已卷到轴上，尚未归槽';this.log('chip-wound',{at:this.spool.p.slice()})}}
    }
    if(this.spool.motion){
     let m=this.spool.motion;if(!this.tension()||!this.pawPressed||['probeBack','loadBack'].includes(m.action)&&(!this.hands.aye||!this.probe('aye',[-3.820,.010,.329]))){this.message='布带张力、回卷手或猫爪支撑丢失：轴停止';this.spool.paused=m;this.spool.motion=null;this.log('axis-stop',{reason:'support',position:this.spool.p.slice()});}
@@ -564,7 +622,7 @@
       if(d(n,m.to)<1e-8){this.spool.motion=null;if(['probeBack','loadBack'].includes(m.action))delete this.hands.aye;
        if(m.action==='probeIn'){this.probeIn=true;this.message='空轴进入内侧；还需逆向通过同一窄缝';}
        if(m.action==='probeBack'){this.probeDone=true;this.message='空轴已完整正反通过，未获得芯片';}
-       if(m.action==='loadIn'&&this.probeDone&&d(n,INNER)<.001){this.first.state='winding';this.first.wind=0;this.message='布带接触芯片，沿轴面逐步卷入';}
+       if(m.action==='loadIn'&&this.probeDone&&d(n,INNER)<.001){this.first.state='winding';this.first.wind=0;this.first.windPaused=false;this.message='布带接触芯片，沿轴面逐步卷入';}
        if(m.action==='loadBack'){this.message='载芯轴已返回口外；须接触轴端运输';}
        this.log('axis-arrive',{action:m.action,position:n,chip:this.first.state});
       }
@@ -582,18 +640,18 @@
    }
    let chip=['onAxle','winding'].includes(this.first.state)?this.chipPosition():this.first.state==='held'?this.first.world?xz(this.first.world):this.actors[this.first.owner].p:this.first.p;
    let belt=this.flip>.02&&d(this.spool.p,MOUTH)<.20&&!this.spool.holder?[[...this.spool.p,F(this.spool.p)+this.support(this.spool.p)+.002],[-3.861,.35,.0073],[-3.849,.371,.0115],[-3.845,.386,.013],[-3.855,.389,holders.chen[1]-.0005],[-3.818,.365,.0095],[holders.zhou[0],holders.zhou[2],holders.zhou[1]-.0005],[holders.ji[0],holders.ji[2],holders.ji[1]-.0005]]:null;
-   const second=this.second,chip2=this.secondPos(),chip2Y=F(chip2)+(second.state==='onAxle'?this.support(chip2)+.0008:second.state==='hauling'?.0009:0);
+   const second=this.second,chip2=this.secondPos(),chip2Y=this.secondChipY(chip2);
    if(second.active&&second.attached){
     let path=second.state==='hauling'&&second.haulPath?[this.spool.p.slice(),...second.haulPath.slice(second.haulIndex,4).reverse(),second.p.slice()]:this.deskBeltPath();
-    let anchors=path.map((p,i)=>[...p,F(p)+(i===0?this.support(p)+.0058:i===path.length-1?.0010:.004)]),slack=second.stage==='risk'||second.stage==='safe'||second.stage==='marked'||second.stage==='flipped'||!Object.keys(second.held).length;
+    let anchors=path.map((p,i)=>[...p,i===0?F(p)+this.support(p)+.0058:Math.max(deskSurface(p)+(i===path.length-1?.0010:.004),deskCarrierSurface(p)+.00065)]),slack=second.stage==='risk'||second.stage==='safe'||second.stage==='marked'||second.stage==='flipped'||!Object.keys(second.held).length;
     // Cloth bridge runs over the guides, sinks to the actual floor profile
     // if a holder releases, and preserves a little sag even under tension.
-    belt=[anchors[0]];for(let i=1;i<anchors.length;i++){let a=anchors[i-1],b=anchors[i],len=d(a.slice(0,2),b.slice(0,2)),n=Math.min(64,Math.max(1,Math.ceil(len/.014)));for(let j=1;j<=n;j++){let u=j/n,p=mix(a,b,u);if(j<n)p[2]=Math.max(F(p.slice(0,2))+.00065,p[2]-(slack?.008:.0025)*Math.sin(Math.PI*u));belt.push(p)}}
+    belt=[anchors[0]];for(let i=1;i<anchors.length;i++){let a=anchors[i-1],b=anchors[i],len=d(a.slice(0,2),b.slice(0,2)),n=Math.min(64,Math.max(1,Math.ceil(len/.014)));for(let j=1;j<=n;j++){let u=j/n,p=mix(a,b,u);p[2]=Math.max(deskBeltSurface(p.slice(0,2),a.slice(0,2),b.slice(0,2))+.00065,p[2]-(j<n?(slack?.008:.0025)*Math.sin(Math.PI*u):0));belt.push(p)}}
    }
    const third=this.thirdMechanism.data(),thirdBelt=this.thirdMechanism.belt();if(thirdBelt)belt=thirdBelt;
-   return{t:rule.elapsed,beat:{id:'live',label:'实体互动 · 三芯／救援'},players,rule,cat:{...this.cat,pressRise:this.reflect&&d(this.cat.p,PAW)<.001?.0042:0,...(third.active&&third.catReady&&!this.reflect&&!this.catLeaving?{thirdPressY:.0173,attention:!!third.light}: {})},props:{spool:this.spool.p.slice(),chips:[chip.slice(),chip2.slice(),third.p.slice()]},chips:rule.chips,key:'hidden',rescue:this.pod.green?0:Math.max(0,45-rule.rescue.progress),rescueActive:!!this.rescueContact,podState:this.pod.green?'green-open':rule.outCount?'closed':'open',palms:D.order.map(()=>false),phase:rule.phase,flip:this.flip/.95,paw:third.active&&third.catReady&&!this.reflect&&!this.catLeaving?third.paw:0,shoe:{chengR:'owner',jiL:'owner',chenL:third.hook.caught?'caught':'owner'},live:{third,second:{active:second.active,stage:second.stage,state:second.state,turns:second.turns,flip:second.flip,attached:second.attached,owner:second.owner,world:second.world,chipY:chip2Y,buckle:[this.spool.p[0],F(this.spool.p)+this.support(this.spool.p)+.005,this.spool.p[1]]},mode:this.mode,door:this.pod.door,rescueDown:this.rescueContact?.down||0,spin:this.spool.spin,yaw:this.spool.yaw,support:this.support(this.spool.p),beltPath:belt,reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,skill:this.skill,chipState:this.first.state,chipOwner:this.first.owner,chipWorld:this.first.world,wind:this.first.wind||0,chipSupport:this.support(chip),gripTarget:this.spool.holder?this.transportGrip(this.spool.holder):null,shaftAnchor:this.spool.holder?this.spindleGrip(this.spool.holder):null,spoolHolder:this.spool.holder}};
+   return{t:rule.elapsed,beat:{id:'live',label:'实体互动 · 三芯／救援'},players,rule,cat:{...this.cat,pressRise:this.reflect&&d(this.cat.p,PAW)<.001?.0042:0,...(third.active&&third.catReady&&!this.reflect&&!this.catLeaving?{thirdPressY:.0173,attention:!!third.light}: {})},props:{spool:this.spool.p.slice(),chips:[chip.slice(),chip2.slice(),third.p.slice()]},chips:rule.chips,key:'hidden',rescue:this.pod.green?0:Math.max(0,45-rule.rescue.progress),rescueActive:!!this.rescueContact,podState:this.pod.green?'green-open':rule.outCount?'closed':'open',palms:D.order.map(()=>false),phase:rule.phase,flip:this.flip/.95,paw:third.active&&third.catReady&&!this.reflect&&!this.catLeaving?third.paw:0,shoe:{chengR:'owner',jiL:'owner',chenL:third.hook.caught?'caught':'owner'},live:{third,second:{active:second.active,stage:second.stage,state:second.state,turns:second.turns,flip:second.flip,attached:second.attached,owner:second.owner,world:second.world,chipY:chip2Y,buckle:[this.spool.p[0],F(this.spool.p)+this.support(this.spool.p)+.005,this.spool.p[1]]},mode:this.mode,door:this.pod.door,rescueDown:this.rescueContact?.down||0,spin:this.spool.spin,yaw:this.spool.yaw,support:this.support(this.spool.p),beltPath:belt,reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,pawPressAmount:this.pawPressAmount,pawContactNow:this.pawContactNow,skill:this.skill,chipState:this.first.state,chipOwner:this.first.owner,chipWorld:this.first.world,wind:this.first.wind||0,chipSupport:this.support(chip),gripTarget:this.spool.holder?this.transportGrip(this.spool.holder):null,shaftAnchor:this.spool.holder?this.spindleGrip(this.spool.holder):null,spoolHolder:this.spool.holder}};
   }
-  snapshot(){return{mode:this.mode,resource:this.resourceAudit(),rule:this.game.getState(),players:Object.fromEntries(ids.map(id=>[id,{p:this.actors[id].p.slice(),moving:this.actors[id].moving,queued:this.actors[id].path.length,routeOutcome:{...this.actors[id].routeOutcome},charges:this.charges[id]}])),flip:this.flip,liftTried:this.liftTried,sightDone:this.sightDone,skill:this.skill,knowledge:this.knowledge,cloth:{...this.cloth},reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,cat:this.cat,spool:{...this.spool,p:this.spool.p.slice()},probeIn:this.probeIn,probeDone:this.probeDone,first:{...this.first},second:{...this.second,held:{...this.second.held}},third:this.thirdMechanism.data(),pod:{...this.pod,occupants:{...this.pod.occupants}},rescueContact:this.rescueContact,lastHazard:this.lastHazard,pending:!!this.pending,transfer:this.transfer,depositing:this.depositing,message:this.message,events:this.events.slice(-30)}}
+  snapshot(){return{mode:this.mode,resource:this.resourceAudit(),rule:this.game.getState(),players:Object.fromEntries(ids.map(id=>[id,{p:this.actors[id].p.slice(),moving:this.actors[id].moving,queued:this.actors[id].path.length,routeOutcome:{...this.actors[id].routeOutcome},charges:this.charges[id]}])),flip:this.flip,liftTried:this.liftTried,sightDone:this.sightDone,skill:this.skill,knowledge:this.knowledge,cloth:{...this.cloth},reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,pawPressAmount:this.pawPressAmount,pawContactNow:this.pawContactNow,cat:this.cat,spool:{...this.spool,p:this.spool.p.slice()},probeIn:this.probeIn,probeDone:this.probeDone,first:{...this.first},second:{...this.second,held:{...this.second.held}},third:this.thirdMechanism.data(),pod:{...this.pod,occupants:{...this.pod.occupants}},rescueContact:this.rescueContact,lastHazard:this.lastHazard,pending:!!this.pending,transfer:this.transfer,depositing:this.depositing,message:this.message,events:this.events.slice(-30)}}
  }
- return{FirstLive,actions,moves,ERR,holders,MOUTH,INNER,PAW};
+ return{FirstLive,actions,moves,ERR,holders,MOUTH,INNER,PAW,deskRampHeight,deskSurface,deskWrapClearance,deskCarrierSurface,deskBeltSurface};
 });

@@ -4,16 +4,17 @@ Camera close-up audit is intentionally omitted: root captured actual full-qualit
 """
 import os,json,math,time,re
 from pathlib import Path
+from tempfile import gettempdir
 from playwright.sync_api import sync_playwright
 ROOT=os.getenv('EP01_ROOT','http://127.0.0.1:8799')
-OUT=Path(os.getenv('EP01_OUT','/tmp/ep01qa-r11-door-ui'));OUT.mkdir(exist_ok=True,parents=True)
+OUT=Path(os.getenv('EP01_OUT',str(Path(gettempdir()) / "ep01qa-r11-door-ui")));OUT.mkdir(exist_ok=True,parents=True)
 proof={'scope':'actual portal controls, actual keyboard and pointer events; read-only geometry; no game clock or camera state injection','milestones':[]}
 def record(name,value):
     proof['milestones'].append({'name':name,'value':value})
     (OUT/'door-real-input-proof.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2))
     print(name,json.dumps(value,ensure_ascii=False)[:600],flush=True)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/tmp/chromium131/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swshader'])
+    b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swshader'])
     page=b.new_page(viewport={'width':640,'height':360});err=[]
     page.on('pageerror',lambda e:err.append(str(e)))
     page.goto(ROOT+'/#ep01',wait_until='domcontentloaded')
@@ -42,6 +43,9 @@ with sync_playwright() as p:
         canvas.focus();before=W();page.keyboard.down(key)
         try:
             f.wait_for_function(pred,arg=goal,polling=100,timeout=max_ms)
+        except Exception as e:
+            record('actual-key-timeout',{'key':key,'before':before,'lastObserved':W(),'door':D(),'pageErrors':err,'error':str(e)})
+            raise
         finally:page.keyboard.up(key)
         f.wait_for_function('()=>!EP01.walkView.state().moving',polling=100,timeout=15000)
         s=W();page.wait_for_timeout(200)
@@ -63,19 +67,33 @@ with sync_playwright() as p:
           const ray=new T.Raycaster(new T.Vector3(7.10,1.05+dy,E.centerZ+dz),new T.Vector3(1,0,0),.001,1.3);rays.push(ray.intersectObject(g,true)[0]?.object?.name||null);}
           g.traverse(o=>{if(o.isMesh&&/eastDoorSplitMotif|eastDoorSilverInlay/.test(o.name)){let b=new T.Box3().setFromObject(o,true);parts.push({uuid:o.uuid,name:o.name,pivot:o.parent.name,min:b.min.toArray(),max:b.max.toArray()})}});
           let center=[-.022,.022].map(z=>{const ray=new T.Raycaster(new T.Vector3(7.10,1.05,E.centerZ+z),new T.Vector3(1,0,0),.001,1.3);return ray.intersectObject(g,true)[0]?.object?.name||null});
-          return {state:I.entryDoor.state(),center,rays,parts,emblem:I.doorEmblem,grade:I.lightingQuality.grade};}""")
+          return {state:I.entryDoor.state(),center,rays,parts,emblem:I.doorEmblem,pull:I.doorPull,grade:I.lightingQuality.grade};}""")
     route('东南门 · 实体尺寸／通行净空')
     f.wait_for_function("()=>EP01.getStudioState().activeCamera==='door_clearance'")
     before=rule();closed=rays();assert closed['state']['degrees']==0 and all(closed['center']) and closed['emblem']['ok'] and closed['grade']==3
-    assert len(closed['parts'])==6 and len({x['pivot'] for x in closed['parts']})==2
+    expected_parts=2 if closed['emblem'].get('integralRails') else 6
+    assert len(closed['parts'])==expected_parts and len({x['pivot'] for x in closed['parts']})==2
+    if closed['emblem'].get('integralRails'):
+        assert closed['emblem']['motifSizeMetres']==[.65,2.232]
+        if closed['pull'] is not None:assert closed['pull']['ok'] and len(closed['pull']['leaves'])==2
     assert sum(r=='eastDoorSplitMotif' for r in closed['rays'])>100
     record('closed-real-mesh',closed)
     walk.click();f.wait_for_function('()=>EP01.walkView.state().active')
     route('快速穿行');assert abs(W()['speed']-2.2275)<1e-8
     toward([6.42,3.60]);turn(math.pi/2)
-    s=key_until('KeyW','()=>!!EP01.walkView.state().lastStop',None,60000)
-    assert s['p'][0]<7.932 and s['p'][0]>7.15, s
-    record('actual-closed-leaf-stops-body',s)
+    # Axis sliding may allow a few harmless millimetres tangentially to
+    # the actual closed leaf, so a blank lastStop does NOT prove pass-through.
+    # Require actual near-leaf position AND a blocked forward real-volume
+    # probe; continue a real held key to verify the principal axis stops.
+    blocked_pred="()=>{const w=EP01.walkView,s=w.state(),p=s.p;return p[0]>7.15&&p[0]<7.932&&!w.canStand([p[0]+.018,p[1]])}"
+    s=key_until('KeyW',blocked_pred,None,60000)
+    x0=s['p'][0]
+    canvas.focus();page.keyboard.down('KeyW')
+    try:page.wait_for_timeout(800)
+    finally:page.keyboard.up('KeyW')
+    held=W();assert abs(held['p'][0]-x0)<.035 and held['p'][0]<7.932,(s,held)
+    assert q("()=>!EP01.walkView.canStand([7.932,3.60])") and all(rays()['center'])
+    record('actual-closed-leaf-stops-body',{'initial':s,'heldProbe':held,'principalAxisAdvance':held['p'][0]-x0})
     route('实际开门核对');assert D()['degrees']==0 and D()['last']['ok']==False,D()
     record('actual-sweep-refuses-observer',D())
     # retreat straight along observed direction to outside swing envelope.

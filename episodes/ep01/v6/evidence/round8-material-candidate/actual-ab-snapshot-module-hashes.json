@@ -1,0 +1,9 @@
+{
+  "scope": "Selected exact module hashes read from preserved original independent A/B snapshot, not final integrated tree; native optional switches differentiated by original raw evidence; runtime source manifest was not emitted during capture.",
+  "moduleSHA256": {
+    "main.js": "f11e06097496303ead29e4b7dd6dbdfef826e07f214f4060ea01d5e980ab0b8d",
+    "visual-grade5-reference.js": "35f736f63356e0ce45b26f83c1910584c3a56762794925f3ece7c0d4b085876b",
+    "visual-grade6-textiles.js": "e98a1931cdb850f6f2d1b77bb32aac0e1a0264cf5a0c25dfcb1ebe70e65bc0bf",
+    "visual-grade7-envelope.js": "076f1d35bf372467311261eb3dceb6403e91040b82989e6311f2db5ea89bcccc"
+  }
+}

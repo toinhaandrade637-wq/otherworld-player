@@ -1,0 +1,215 @@
+{
+  "scope": "actual individual WebGL scene review batch; not all 21 unless selected all",
+  "stations": [
+    {
+      "id": "plan",
+      "camera": "top",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0,
+        14,
+        0.15
+      ],
+      "fov": 38,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "window",
+      "camera": "window",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        2.8,
+        1.55,
+        0.9
+      ],
+      "fov": 62,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "console",
+      "camera": "console",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0.3,
+        1.45,
+        0.4
+      ],
+      "fov": 50,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "south",
+      "camera": "south_room",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        2.65,
+        1.48,
+        -0.95
+      ],
+      "fov": 64,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "desk_room",
+      "camera": "desk",
+      "time": 630,
+      "phase": "running",
+      "chips": 1,
+      "position": [
+        2.4,
+        1.4,
+        0.6
+      ],
+      "fov": 48,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "green",
+      "camera": "green",
+      "time": -8,
+      "phase": "prep",
+      "chips": 0,
+      "position": [
+        -3.72,
+        0.089,
+        3.13
+      ],
+      "fov": 58,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "palm",
+      "camera": "palm_box",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -1.84,
+        0.4,
+        3.58
+      ],
+      "fov": 52,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "sofa_shell",
+      "camera": "sofa_frame",
+      "time": 71,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -3.14,
+        0.28,
+        0.09
+      ],
+      "fov": 53,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    }
+  ],
+  "allStationIds": [
+    "whole",
+    "reference_front",
+    "entry_door",
+    "orange_seat",
+    "cat_coat",
+    "plan",
+    "window",
+    "console",
+    "south",
+    "desk_room",
+    "green",
+    "palm",
+    "sofa_shell",
+    "sofa_gap",
+    "sofa_reverse",
+    "desk_mechanism",
+    "rescue",
+    "cup",
+    "cat",
+    "hook",
+    "slots"
+  ],
+  "actorCamera": {
+    "focus": {
+      "position": [
+        -3.607,
+        0.0844,
+        2.896
+      ],
+      "target": [
+        -3.7020000000000004,
+        0.0324,
+        2.896
+      ],
+      "distance": 0.10830050784737826,
+      "occluded": false,
+      "angle": 0
+    },
+    "camera": {
+      "position": [
+        -3.7685000000000013,
+        0.0844,
+        2.896
+      ],
+      "target": [
+        -3.673500000000001,
+        0.0324,
+        2.896
+      ],
+      "distance": 0.10830050784737826,
+      "occluded": false,
+      "angle": 0
+    },
+    "observedDt": 0.2999999999999998,
+    "walkDistance": 0.028499999999999304,
+    "expectedDistance": 0.028499999999999998,
+    "unchanged": true,
+    "chips": [
+      false,
+      false,
+      false
+    ]
+  },
+  "errors": [],
+  "criticalWarnings": []
+}

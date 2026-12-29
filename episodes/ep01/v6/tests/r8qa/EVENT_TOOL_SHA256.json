@@ -1,0 +1,35 @@
+{
+  "scope": "offline event trace delta, zero browser or current gameplay proof",
+  "files": [
+    {
+      "name": "README-event-trace.md",
+      "sha256": "bd27e41d2d991eff5aded6c85ac843830916a34728c9b71de7aa5c5a80d8658f",
+      "priorSHA256": null
+    },
+    {
+      "name": "archive_r8_order.py",
+      "sha256": "93347074be632d48d7afc9e26f0c6f325a531472c687b2763577905e083c1684",
+      "priorSHA256": "3ba87e3e78aae9d0cc783123b85e23065293b016290f75df22e09906bb45f4fc"
+    },
+    {
+      "name": "r8_all_orders_browser.py",
+      "sha256": "6afb6800d7b1820d65df6d73a6c13914f4359a9cfa6e55da987c82ca4a332807",
+      "priorSHA256": "9bbc90ebae7a5de42c120a4b6b2cb87a6a2abbdc495e815362c1327ab0c093c4"
+    },
+    {
+      "name": "r8_matrix_gate.py",
+      "sha256": "1090a04f92d9fb0f5259fdde5a875c147b4eb685e13c993881cae77426a3480a",
+      "priorSHA256": "ecfcaace1cdccd5edf81cd72504aa46cbba2bcec61959674b994d36bd26c8e5d"
+    },
+    {
+      "name": "r8_prop_lifecycle_audit.js",
+      "sha256": "a223d5dea38322e7920125e46804fd49cdaa694d563cb8d65aa417c92fb1bf78",
+      "priorSHA256": "5720d9003eebc0e93e30268b4161a4d9f5d871299312d85f4a0410e5f447e564"
+    },
+    {
+      "name": "test_r8_prop_lifecycle_mock.js",
+      "sha256": "13ac3466d3313f33d7b17f87478a5f071c8ee8b39584888674d4ec9f06fffcff",
+      "priorSHA256": "7b281b9abd81790e68d0ab5d6f9a2ceeb4cf96e76162c8161efd2f3bdcf204c3"
+    }
+  ]
+}

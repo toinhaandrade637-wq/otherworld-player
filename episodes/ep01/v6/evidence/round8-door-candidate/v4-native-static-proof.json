@@ -1,0 +1,145 @@
+{
+  "scope": "native representative fixture, not actual WebGL",
+  "report": {
+    "ok": true,
+    "version": "original-door-continuous-profile-v4-flush-satin-candidate",
+    "source": "original mother front and authorized local door crop, vector redraw only",
+    "snakeSizeMetres": [
+      0.268,
+      0.067
+    ],
+    "motifSizeMetres": [
+      0.65,
+      2.232
+    ],
+    "motifMeshes": [
+      {
+        "side": -1,
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          0.721,
+          1.05,
+          0.0236
+        ],
+        "sidePreserved": true,
+        "profile": "continuous rail & lobe"
+      },
+      {
+        "side": 1,
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorSplitMotif",
+        "localPosition": [
+          -0.721,
+          1.05,
+          0.0236
+        ],
+        "sidePreserved": true,
+        "profile": "continuous rail & lobe"
+      }
+    ],
+    "rails": [],
+    "integralRails": true,
+    "closedDegrees": 0,
+    "originalStructuralDoorGeometryChanged": false,
+    "decorativeRailMeshesAdded": 0,
+    "roomPullHardwareMoved": [],
+    "flushSeamTrims": [
+      {
+        "name": "eastDoorLeafStile",
+        "pivot": "eastDoorPivotNorth",
+        "frontDepthAboveLeaf": -0.00015000000000000083
+      },
+      {
+        "name": "eastDoorLeafStile",
+        "pivot": "eastDoorPivotSouth",
+        "frontDepthAboveLeaf": -0.00015000000000000083
+      }
+    ]
+  },
+  "mid": {
+    "y": 1.05,
+    "first": -0.326,
+    "last": 0.326,
+    "totalHitWidth": 0.65,
+    "outerSpan": 0.652
+  },
+  "profileTopology": [
+    {
+      "name": "eastDoorSplitMotif",
+      "bounds": [
+        [
+          -0.32499998807907104,
+          -1.034999966621399,
+          0
+        ],
+        [
+          0,
+          1.1970000267028809,
+          0.000699999975040555
+        ]
+      ],
+      "width": 0.32499998807907104,
+      "height": 2.23199999332428,
+      "faceUVVertices": 867,
+      "uvError": 0,
+      "uniqueVerticesAt1um": 582,
+      "connectedComponents": 1,
+      "nonManifoldOrBoundaryEdges": 0
+    },
+    {
+      "name": "eastDoorSplitMotif",
+      "bounds": [
+        [
+          0,
+          -1.034999966621399,
+          0
+        ],
+        [
+          0.32499998807907104,
+          1.1970000267028809,
+          0.000699999975040555
+        ]
+      ],
+      "width": 0.32499998807907104,
+      "height": 2.23199999332428,
+      "faceUVVertices": 867,
+      "uvError": 0,
+      "uniqueVerticesAt1um": 582,
+      "connectedComponents": 1,
+      "nonManifoldOrBoundaryEdges": 0
+    }
+  ],
+  "afterSweep": [
+    0.7214093775373223,
+    0.7214093775373223
+  ],
+  "pocketAfter": [
+    {
+      "z": 3.21,
+      "hits": [
+        {
+          "name": "recessedPullBacking",
+          "d": 1.029999999993481
+        },
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0314999999762513
+        }
+      ]
+    },
+    {
+      "z": 3.99,
+      "hits": [
+        {
+          "name": "recessedPullBacking",
+          "d": 1.029999999993481
+        },
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0314999999762513
+        }
+      ]
+    }
+  ]
+}

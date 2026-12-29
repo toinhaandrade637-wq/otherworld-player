@@ -1,0 +1,99 @@
+{
+  "scope": "portable QA tooling, final-source actual six-order acceptance not yet run",
+  "installRelativeToRepo": "episodes/ep01/v6/tests/r8qa",
+  "priorActualUI": {
+    "candidate": "R8-UI-candidate-only",
+    "status": "PASS",
+    "frozenSourceManifestSHA256": "e67a6bca5f19a345590486ef3a463e87b8a2085cfd3b7288312d5b73f44eb2ad",
+    "proofSHA256": "4d85aff78bda1d6ed9ba782759c3b1e5c73f2642320ea4e40fe55f59b425bf9a",
+    "actualMainSHA256": "20f8a2c0ca7a223932c2b884319eb0cd45b96b686408d429621603c500ebafe7",
+    "actualDriverSHA256": "0e5edb0cf221539548f44ead71816f95aa2126d5dd8ed6e6b3f37d6a232b81f2",
+    "actualRunnerSHA256": "b5b4ddc865197da69448654cc2bb5d064c14f4ffe49a01c6309b758d029a2694",
+    "actualFreezeToolSHA256": "24cc91e911de445429db25dddc6b02733c4233169d5029f6a1892474e450761b",
+    "actualCoverage": "4 actual canvas clicks 800x450; real W/mouse normal viewport 800x450,1280x720,390x844, no page errors; no full-game certification"
+  },
+  "toolFiles": [
+    {
+      "file": "README.md",
+      "priorToolSHA256": "516a1022068377a312a0caef0de355e8dc75696bde37a7009631aff201dac77f",
+      "portableToolSHA256": "2ba22ccd2459b0151a72a9daef5b283d6aebc0f42b90420ac626d28970f6aa4e",
+      "byteIdentical": false
+    },
+    {
+      "file": "archive_r8_order.py",
+      "priorToolSHA256": "3ba87e3e78aae9d0cc783123b85e23065293b016290f75df22e09906bb45f4fc",
+      "portableToolSHA256": "3ba87e3e78aae9d0cc783123b85e23065293b016290f75df22e09906bb45f4fc",
+      "byteIdentical": true
+    },
+    {
+      "file": "freeze_r8_candidate.py",
+      "priorToolSHA256": "24cc91e911de445429db25dddc6b02733c4233169d5029f6a1892474e450761b",
+      "portableToolSHA256": "24cc91e911de445429db25dddc6b02733c4233169d5029f6a1892474e450761b",
+      "byteIdentical": true
+    },
+    {
+      "file": "r8_all_orders_browser.py",
+      "priorToolSHA256": "731a4143f7d32fe18ed2819df166eaf62ffa154b2a8103c4805ff4c25fee1b3b",
+      "portableToolSHA256": "9bbc90ebae7a5de42c120a4b6b2cb87a6a2abbdc495e815362c1327ab0c093c4",
+      "byteIdentical": false
+    },
+    {
+      "file": "r8_matrix_gate.py",
+      "priorToolSHA256": "ecfcaace1cdccd5edf81cd72504aa46cbba2bcec61959674b994d36bd26c8e5d",
+      "portableToolSHA256": "ecfcaace1cdccd5edf81cd72504aa46cbba2bcec61959674b994d36bd26c8e5d",
+      "byteIdentical": true
+    },
+    {
+      "file": "r8_portal_pointer_sweep_regression.py",
+      "priorToolSHA256": "0e5edb0cf221539548f44ead71816f95aa2126d5dd8ed6e6b3f37d6a232b81f2",
+      "portableToolSHA256": "0e5edb0cf221539548f44ead71816f95aa2126d5dd8ed6e6b3f37d6a232b81f2",
+      "byteIdentical": true
+    },
+    {
+      "file": "r8_prop_lifecycle_audit.js",
+      "priorToolSHA256": "5720d9003eebc0e93e30268b4161a4d9f5d871299312d85f4a0410e5f447e564",
+      "portableToolSHA256": "5720d9003eebc0e93e30268b4161a4d9f5d871299312d85f4a0410e5f447e564",
+      "byteIdentical": true
+    },
+    {
+      "file": "r8_step_audit.js",
+      "priorToolSHA256": "063c3333ee277196a2bab74027ee9062cacbfc8e29a4fd3b18d2ead05209a750",
+      "portableToolSHA256": "063c3333ee277196a2bab74027ee9062cacbfc8e29a4fd3b18d2ead05209a750",
+      "byteIdentical": true
+    },
+    {
+      "file": "run_r8_actual_matrix.sh",
+      "priorToolSHA256": "ee131127ffc121c01ee45c91d27d284210c2f1aa69612ad1701fffa5051dea56",
+      "portableToolSHA256": "7b51116b94c93a1fc986d1b1dfd910c2d5edbc56d9a89ec68764a24a7a62134d",
+      "byteIdentical": false
+    },
+    {
+      "file": "run_r8_pointer_sweep.sh",
+      "priorToolSHA256": "b5b4ddc865197da69448654cc2bb5d064c14f4ffe49a01c6309b758d029a2694",
+      "portableToolSHA256": "28b01c1790066c49f38e5e04ddcd41e28efd37dc564f4d660ff292cce184e141",
+      "byteIdentical": false
+    },
+    {
+      "file": "test_r8_prop_lifecycle_mock.js",
+      "priorToolSHA256": "b6cca6a2b4485cd5cda1a7a4079d10c52d894e00f5ba47aaf12bc0d5933e17ea",
+      "portableToolSHA256": "7b281b9abd81790e68d0ab5d6f9a2ceeb4cf96e76162c8161efd2f3bdcf204c3",
+      "byteIdentical": false
+    },
+    {
+      "file": "test_r8_step_audit_mock.js",
+      "priorToolSHA256": "dbd31c7254e4f19d08f176a21273837b29d7ee3cb3475ab98398c5b83af6fb8b",
+      "portableToolSHA256": "75fb3c9ff1199b642b08c490ea1498dfccc67e9b703bdcf36e6fc5fa1088e025",
+      "byteIdentical": false
+    }
+  ],
+  "offlineChecks": {
+    "pythonSyntax": "PASS",
+    "shellSyntax": "PASS",
+    "nodeSyntax": "PASS",
+    "embeddedLiteralJS": "PASS (29 matrix and 11 UI expressions)",
+    "nativeObserverMock": "PASS including deliberate negative examples",
+    "propLifecycleMock": "PASS including overlap/duplicate/missing geometry negatives",
+    "emptyMatrixNegative": "PASS: rejected with NOT_CERTIFIED",
+    "actualBrowserRunsForPortablePackage": 0
+  }
+}

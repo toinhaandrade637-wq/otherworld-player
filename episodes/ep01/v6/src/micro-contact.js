@@ -83,7 +83,7 @@ function create(T,scene,world,view,D,L,options={}){
   fragmentShader:'varying float vContact; void main(){gl_FragColor=vec4(.050,.044,.035,clamp(vContact,0.,.80));}'});
  const mesh=new T.Mesh(geom,material);mesh.name='EP01_microContactAmbient';mesh.renderOrder=-20;mesh.frustumCulled=false;mesh.castShadow=false;mesh.receiveShadow=false;mesh.userData.nonSolidDecal=true;mesh.raycast=()=>{};
  scene.add(mesh);
- let sampleCache=new WeakMap(),staticSources=null,count=0,stats={shadows:0,soles:0,body:0,props:0,static:0,vertices:0,lifted:0,penetrating:0,sourceGaps:[]};const v=new T.Vector3();
+ let suppressedActors=new Set(),sampleCache=new WeakMap(),staticSources=null,count=0,stats={shadows:0,soles:0,body:0,props:0,static:0,vertices:0,lifted:0,penetrating:0,sourceGaps:[]};const v=new T.Vector3();
  function allVisible(o){for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;}
  function isOpaque(o){const m=Array.isArray(o.material)?o.material:[o.material];return m.some(x=>x&&(!x.transparent||x.opacity>.45))}
  function sourceSamples(o){
@@ -165,7 +165,7 @@ function create(T,scene,world,view,D,L,options={}){
    if(!q||!q.players)return stats;count=0;stats={shadows:0,soles:0,body:0,props:0,static:0,vertices:0,lifted:0,penetrating:0,sourceGaps:[]};
    if(!staticSources)staticSources=supportStatic(q);
    for(const x of staticSources)shadow(x.footprint.poly,x.footprint.gap,q,x.mode,'static',.44,camera);
-   for(const id of D.ids||[]){const a=view.actors[id],p=q.players[id];if(!a||!p)continue;
+   for(const id of D.ids||[]){if(suppressedActors.has(id))continue;const a=view.actors[id],p=q.players[id];if(!a||!p)continue;
     if(camera&&Math.hypot(camera.position.x-p.p[0],camera.position.z-p.p[1])>2.9)continue;
     const rig=view.cast.native(a);drawSole(id,rig.footL,q,camera);drawSole(id,rig.footR,q,camera);
     // Kneel/sit/prone contacts use the actual calf, thigh and articulated
@@ -192,7 +192,7 @@ function create(T,scene,world,view,D,L,options={}){
  // controller step() or forces a second renderer/shadow-map pass.
  function attach(){if(world.root.userData.ep01MicroContact)return world.root.userData.ep01MicroContact;const previous=scene.onBeforeRender;
   scene.onBeforeRender=function(renderer,s,camera,renderTarget){previous?.call(this,renderer,s,camera,renderTarget);if(mesh.visible){if(camera.position.y>.65){geom.setDrawRange(0,0);stats.skipped='human-camera';}else update(camera);}};
-  const api={mesh,update,stats:()=>({...stats}),detach(){scene.onBeforeRender=previous;scene.remove(mesh);geom.dispose();material.dispose();delete world.root.userData.ep01MicroContact;}};
+  const api={mesh,update,setSuppressedActors(ids){suppressedActors=new Set(ids||[]);},stats:()=>({...stats}),detach(){scene.onBeforeRender=previous;scene.remove(mesh);geom.dispose();material.dispose();delete world.root.userData.ep01MicroContact;}};
   world.root.userData.ep01MicroContact=api;return api;
  }
  return {mesh,update,stats:()=>({...stats}),attach};

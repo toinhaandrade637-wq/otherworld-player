@@ -1,0 +1,8 @@
+{
+  "scope": "Runtime source tested before publishing; only nested query cache labels and portal preview metadata are changed after successful tests. Loaded application code logic is unchanged. The tested actor asset has the same public hash in parent EP07 V44.",
+  "mainBefore": "20f8a2c0ca7a223932c2b884319eb0cd45b96b686408d429621603c500ebafe7",
+  "mainPublished": "de2944049c8b1c36ae64d0aaf61476fa7f4ce40d98f8cd06f8fcd15df849bcee",
+  "indexBefore": "d30efdb74a7176474af79cca4fffafa8a9de102b0a1821ba07442f087fa236b9",
+  "indexPublished": "e75f4c736c9322720611a53c883569dc378e0b90fc36f56d609ba0e572bc1fc3",
+  "note": "The actual UI source candidate and final preview release are not claimed to be a final common full six-order source."
+}

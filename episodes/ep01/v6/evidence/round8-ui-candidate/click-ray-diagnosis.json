@@ -1,0 +1,10 @@
+{
+  "sourceScope": "actual integrated R8-UI candidate before isolation; full input defect retained, not final acceptance",
+  "actualRawFailureSHA256": "5af94062eedec7844ee840bd16dec416369dd83e6ce49fe6d1190d3996fc2fe0",
+  "failure": "Fourth physical click correctly hits canvas and same actual ground ray, engine shared Raycaster had stale centimetre far; no walk event",
+  "fix": "Independent floor Raycaster near=0 far=Infinity; contact ray unchanged",
+  "nativeRegression": "tests/floor_ray_isolation_native.js",
+  "afterFix": "actual same four clicks and axis blocked\u2192resumed risk, normal RAF real W/keyup/drag/menus at 800x450,1280x720,390x844 passed; isolated root candidate only",
+  "actualAfterFixSHA256": "4d85aff78bda1d6ed9ba782759c3b1e5c73f2642320ea4e40fe55f59b425bf9a",
+  "sameSourceManifestSHA256": "e67a6bca5f19a345590486ef3a463e87b8a2085cfd3b7288312d5b73f44eb2ad"
+}

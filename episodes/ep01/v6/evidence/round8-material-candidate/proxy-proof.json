@@ -1,0 +1,46 @@
+{
+  "scope": "actual native posed V9 proxy exact shared skin/geometry matrices; fake renderer used only to capture scene and state, not GPU/shader compile",
+  "state": {
+    "enabled": true,
+    "active": true,
+    "casts": 1,
+    "meshes": 1,
+    "skinMeshes": 1,
+    "passes": 1,
+    "lastMs": 1.2294229999997697,
+    "receiverMaterials": 1,
+    "reason": "cat",
+    "actorIds": [],
+    "span": 1.013671394750323
+  },
+  "actorState": {
+    "enabled": true,
+    "active": true,
+    "casts": 22,
+    "meshes": 23,
+    "skinMeshes": 1,
+    "passes": 2,
+    "lastMs": 0.7005559999997786,
+    "receiverMaterials": 1,
+    "reason": "actors",
+    "actorIds": [
+      "test"
+    ],
+    "span": 0.34
+  },
+  "actualActorMeshes": 22,
+  "matchedActualActorMeshes": 22,
+  "maxActorProxyVertexDelta": 0,
+  "maxNativeProxyVertexDelta": 0,
+  "sampledVertices": 9253,
+  "priorShaderPreserved": true,
+  "renderStateRestored": true,
+  "depthCameraNear": 0.001,
+  "depthCameraFar": 0.53,
+  "depthCameraPosition": [
+    -3.508700793638501,
+    -0.025,
+    0.5402740260319407
+  ],
+  "receiverRestore": true
+}

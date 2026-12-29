@@ -1,0 +1,64 @@
+{
+  "actualNativeVertices": 16802,
+  "actualNativeTriangles": 29004,
+  "actualDepthPixelHits": 83,
+  "pixelMm": 0.6640625,
+  "lowestRasterY": 0.006000000052154064,
+  "source": "actual EP07 native 30mm actor posed rigid meshes with original sole positions; software orthographic ray raster and projected area coverage, non-GPU",
+  "rays": {
+    "L": {
+      "actualGapMm": 0.37499997612427255,
+      "at": [
+        -0.4979950458638919,
+        0.006374999976124273,
+        0.5030724342357256
+      ],
+      "estimatedOcclusion": 0.2880534830323512,
+      "shadowAtActualSole": 0.7465129349315309
+    },
+    "R": {
+      "actualGapMm": 0.3749999761242769,
+      "at": [
+        -0.502004954136108,
+        0.006374999976124277,
+        0.5024587978720891
+      ],
+      "estimatedOcclusion": 0.294826030783998,
+      "shadowAtActualSole": 0.7405530929100818
+    },
+    "between_feet": {
+      "at": [
+        -0.5,
+        0.006,
+        0.5025
+      ],
+      "estimatedOcclusion": 0.5446799672267361
+    },
+    "actor_body_projection": {
+      "at": [
+        -0.5,
+        0.006,
+        0.5
+      ],
+      "estimatedOcclusion": 0.5559550431557614
+    },
+    "nearby": {
+      "at": [
+        -0.5,
+        0.006,
+        0.522
+      ],
+      "estimatedOcclusion": 0.006552571262345944
+    },
+    "away": {
+      "at": [
+        -0.6,
+        0.006,
+        0.5
+      ],
+      "estimatedOcclusion": 2.7308798843635003e-05
+    }
+  },
+  "maxAO": 0.5543181980649071,
+  "meanAO": 0.00042699371521992503
+}

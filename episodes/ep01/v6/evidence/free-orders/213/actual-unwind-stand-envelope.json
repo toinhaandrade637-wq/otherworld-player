@@ -1,0 +1,66 @@
+{
+  "scope": "derived from actual paused spool pose and same secondTarget formula; XZ geometric envelope only, not measured palm error at every phase",
+  "spool": {
+    "p": [
+      3.47,
+      1.339
+    ],
+    "yaw": 2.7215537433562567,
+    "spin": -4066.2360193168556,
+    "motion": null,
+    "holder": null,
+    "binding": "desk",
+    "cargo": null,
+    "dockYaw": null,
+    "gripU": 1,
+    "dockTarget": [
+      4.032,
+      1.558
+    ],
+    "dockWait": 0
+  },
+  "observedActualOldFailed": true,
+  "replannedFullTwoTurnsActualPassed": true,
+  "sampledStandEnvelope": {
+    "old": {
+      "p": [
+        3.495707138424127,
+        1.3283115239438446
+      ],
+      "xzMinMetres": 0.016905368954901592,
+      "xzMaxMetres": 0.021485768777786365,
+      "phasesOver18mm": 243,
+      "phases": 360
+    },
+    "replanned": {
+      "p": [
+        3.4925861297054572,
+        1.3269176214734066
+      ],
+      "xzMinMetres": 0.013510424441095023,
+      "xzMaxMetres": 0.018081246362960185,
+      "phasesOver18mm": 31,
+      "phases": 360
+    },
+    "prior132": {
+      "p": [
+        3.4916040120328318,
+        1.3264789888473763
+      ],
+      "xzMinMetres": 0.01244473144895431,
+      "xzMaxMetres": 0.01701104224656684,
+      "phasesOver18mm": 0,
+      "phases": 360
+    },
+    "prior312": {
+      "p": [
+        3.491770283446925,
+        1.3265532488561615
+      ],
+      "xzMinMetres": 0.012625033701587015,
+      "xzMaxMetres": 0.01719217908176027,
+      "phasesOver18mm": 0,
+      "phases": 360
+    }
+  }
+}

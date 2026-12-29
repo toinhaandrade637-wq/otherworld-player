@@ -121,12 +121,35 @@ export async function loadCat(){
     }
     apply(h,cached?.settle??0,shift);
   }
+  // FIRST LIVE only: restore native idle limb pose for every trial, then
+  // solve the existing articulated leg to actual projected cloth triangles.
+  // The cat root, source skin, bone lengths, third-chip solver and clips
+  // are untouched. A previous solution is merely a numerical seed; only
+  // the fresh render geometry may approve real contact.
+  let firstPressProof=null,firstWasActive=false,firstSeed=null;
+  function firstClothAim(q,ramp){
+    if(!ramp||!idleChainBase){firstPressProof=null;return;}
+    const amount=Math.max(0,Math.min(1,q.live?.pawPressAmount||0)),target=-.00010,nominal=.02314-.01035*Math.min(amount,.61256),footBone=bones.frontFootL;
+    const rootBefore=group.getWorldPosition(v()),restore=()=>{idleBones.forEach((b,i)=>{b.quaternion.copy(idleChainBase[i].q);b.position.copy(idleChainBase[i].p)});group.updateMatrixWorld(true);};
+    let best=null,attempts=0;const apply=(h,offset=0)=>{restore();aimFoot(group.localToWorld(v(0,h,0)));group.updateMatrixWorld(true);if(footBone&&offset){let p=footBone.getWorldPosition(v());p.y+=offset;footBone.position.copy(footBone.parent.worldToLocal(p));group.updateMatrixWorld(true);}};
+    function trial(h,o=0){h=Math.max(.014,Math.min(.027,h));o=Math.max(-.0015,Math.min(.0015,o));apply(h,o);const m=contactDisc({chip:ramp,paw:0});attempts++;const e=Number.isFinite(m?.discGap)?target-m.discGap:null;let r={h,o,m,e};if(Number.isFinite(e)&&(!best||Math.abs(e)<Math.abs(best.e)))best=r;return r;}
+    // Stable deterministic joint height trajectory; a small residual at the
+    // existing paw pad is solved continuously from the actual contact gap.
+    // Prefer this pose over jumping between numerically equivalent height
+    // solutions near the flex limit of the original CCD chain.
+    let r=trial(nominal,firstSeed?.o??0);
+    function settle(x){for(let i=0;i<8&&Number.isFinite(x.e)&&Math.abs(x.e)>.000045;i++){let o=Math.max(-.0015,Math.min(.0015,x.o+x.e));if(Math.abs(o-x.o)<.00001)break;x=trial(x.h,o);}return x;}
+    r=settle(r);
+    if(!best||Math.abs(best.e)>.00015){for(let dh of [-.0004,.0004,-.0008,.0008])settle(trial(nominal+dh,r.o));}
+    if(best){if(r!==best)r=trial(best.h,best.o);firstSeed={h:r.h,o:r.o,amount};}
+    const m=r.m,actualToe=toe.getWorldPosition(v());firstPressProof={scope:'current V3 actual native paw triangles on actual cloth triangles',amount,actualGap:m?.discGap??null,contact:!!m?.contact&&m.penetrationArea<=1e-12,contactPatchArea:m?.contactPatchArea??null,penetrationArea:m?.penetrationArea??null,point:m?.point??null,chipPoint:m?.chipPoint??null,covered:m?.covered??false,toe:actualToe.toArray(),toeHeight:r.h,settle:r.o,attempts,rootShift:rootBefore.distanceTo(group.getWorldPosition(v()))};
+  }
   const walkSupport=createCatWalkSupport(T,{group,root,bones});
-  function update(q,chipGroup,floorAt){
+  function update(q,chipGroup,floorAt,firstRampGroup){
     walkSupport.beforeFrame();
-    const walking=!!q.cat?.moving,third=q.cat?.thirdPressY!=null&&!walking;
+    const walking=!!q.cat?.moving,third=q.cat?.thirdPressY!=null&&!walking,first=!!q.live&&!!q.cat?.pressRise&&!walking&&!third;
     if(thirdWasActive&&!third&&idleChainBase)idleBones.forEach((b,i)=>b.position.copy(idleChainBase[i].p));
-    thirdWasActive=third;
+    if(firstWasActive&&!first&&idleChainBase){idleBones.forEach((b,i)=>b.position.copy(idleChainBase[i].p));firstSeed=null;firstPressProof=null;}firstWasActive=first;thirdWasActive=third;
     const m=walking?'walk':'idle';if(mode!==m){mix.stopAllAction();actions[m].play();mode=m;}
     // Set absolute state for scrubbing. Idle uses one weight-bearing pose,
     // avoiding sliding feet from an uncontrolled looping animation.
@@ -136,12 +159,13 @@ export async function loadCat(){
     if(!walking&&toe){
       if(!idleChainBase)idleChainBase=idleBones.map(b=>({q:b.quaternion.clone(),p:b.position.clone()}));
       if(q.cat?.thirdPressY!=null)thirdContactAim(q,chipGroup);
+      else if(first)firstClothAim(q,firstRampGroup);
       else {const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0206 : .0148)+(q.paw||0)*.041,0));aimFoot(target);}
       const attention=!!q.cat?.attention||!q.live&&(q.t>=58&&q.t<403||q.t>=1390&&q.t<1618);
       if(attention){bones.head.rotateY(.055*Math.sin(q.t*.48));bones.earL_01?.rotateZ(.09*Math.sin(q.t*1.6));}
     }
     group.updateMatrixWorld(true);
   }
-  update({t:0,paw:0});return {group,update,bones,toe,pressToeY:.0206,pressProof:()=>lastPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v)};
+  update({t:0,paw:0});return {group,update,bones,toe,pressToeY:.0206,pressProof:()=>lastPressProof,firstPressProof:()=>firstPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v)};
  }};
 }

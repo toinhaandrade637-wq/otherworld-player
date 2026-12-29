@@ -1,0 +1,21 @@
+{
+  "scope": "portable defaults only; raw earlier proof keeps original run identity. Current door/gallery test harness also includes later explicit diagnostics and review batching; these are not claims of same test hash as historical runs.",
+  "edits": {
+    "portal_door_real_input_short.py": {
+      "prePortableEditSHA256": "ab76686a27578d85b58590dfc62f5f7aa7855cbf4b4240def32c6e76d78ca696",
+      "portableSHA256": "56b520b90158f11349e8baf485f8939e40552bec44fb004d26891d2f2ef64482"
+    },
+    "round4_integrated_browser.py": {
+      "prePortableEditSHA256": "eb10cc432b30dbfa17501b0f2f4cdc040aaa18989dc4c7474cdcf62c1ea59ed6",
+      "portableSHA256": "bd51134a3b384e1d8371b862b41bd9b531ca557f5032fe4750660dd6ed2e4ac4"
+    },
+    "first_second_physical_local_browser.py": {
+      "prePortableEditSHA256": "3d83d7fbcf20fb3f75f7924b6b5c9f47fe778b4084f7b0d29c3c09f3da8e02fe",
+      "portableSHA256": "75425aa940c84519f8a32e2a8caeb341508760e5ea536151716a1db5748e204b"
+    },
+    "free_order_213_231_browser.py": {
+      "prePortableEditSHA256": "aff30a6bf34a39ca55f99c629b822691e2f2632b74c02ee751ccb1862034338f",
+      "portableSHA256": "0ac5acebdbea76912f67a230a4342433660a0287a92cb8edea3ea7a8fdc72996"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "isolated state metric only; mocked actual geometry boolean, no movement changes",
+  "foyer": {
+    "active": true,
+    "mode": "human",
+    "p": [
+      9.124188657551478,
+      1.9822732927989422
+    ],
+    "height": 1.55,
+    "radius": 0.19,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
+    "yaw": 0,
+    "pitch": 0,
+    "clearance": null,
+    "clearanceScope": "entry-mesh-boolean-only",
+    "roomPlanClearance": -1.1241886575514783,
+    "surveyRegion": "foyer",
+    "lastStop": ""
+  },
+  "throat": {
+    "active": true,
+    "mode": "human",
+    "p": [
+      7.9,
+      3.6
+    ],
+    "height": 1.55,
+    "radius": 0.19,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
+    "yaw": 0,
+    "pitch": 0,
+    "clearance": null,
+    "clearanceScope": "entry-mesh-boolean-only",
+    "roomPlanClearance": 0.09999999999999964,
+    "surveyRegion": "entry-throat",
+    "lastStop": ""
+  },
+  "room": {
+    "active": true,
+    "mode": "human",
+    "p": [
+      6.347542380469958,
+      3.596888018617166
+    ],
+    "height": 1.55,
+    "radius": 0.19,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
+    "yaw": 0,
+    "pitch": 0,
+    "clearance": 0.9031119813828341,
+    "clearanceScope": "room-plan",
+    "roomPlanClearance": 0.9031119813828341,
+    "surveyRegion": "room",
+    "lastStop": ""
+  },
+  "micro": {
+    "active": true,
+    "mode": "micro",
+    "p": [
+      9.124188657551478,
+      1.9822732927989422
+    ],
+    "height": 1.55,
+    "radius": 0.012,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
+    "yaw": 0,
+    "pitch": 0,
+    "clearance": -1.1241886575514783,
+    "clearanceScope": "room-plan",
+    "roomPlanClearance": -1.1241886575514783,
+    "surveyRegion": "room",
+    "lastStop": ""
+  }
+}

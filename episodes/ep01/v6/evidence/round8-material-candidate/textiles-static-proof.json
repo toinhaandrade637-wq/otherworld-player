@@ -1,0 +1,398 @@
+{
+  "scope": "actual exported native world5 drape 2673 vertices/5120 triangles + exact source curtain geometry; representative cabinet boards and stage cloth; no GPU or actual entry rendering",
+  "ms": 769.087376,
+  "report": {
+    "ok": true,
+    "version": "reference-textiles-v1",
+    "geometryChanged": false,
+    "lightSourcesChanged": false,
+    "throwSurfaces": [
+      {
+        "name": "sofaBlueGrayDrapedWovenThrow",
+        "kind": "woven cloth",
+        "oldMaps": {
+          "color": "procedural",
+          "normal": "procedural",
+          "roughness": "procedural"
+        },
+        "newTile": [
+          0.18,
+          0.18
+        ],
+        "uvRange": [
+          2.777777671813965,
+          8.05555534362793
+        ],
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "physicalDrape": {
+          "topRays": 1782,
+          "topHits": 1766,
+          "sideRays": 957,
+          "sideHits": 955,
+          "minY": 0.064,
+          "minDistToChip": 0.3906374305913766
+        }
+      },
+      {
+        "name": "sofaWovenThrowBoundHem",
+        "kind": "original bound hem",
+        "sidePreserved": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "sofaWovenThrowBoundHem",
+        "kind": "original bound hem",
+        "sidePreserved": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "sofaWovenThrowBoundHem",
+        "kind": "original bound hem",
+        "sidePreserved": true,
+        "shaderPreserved": true
+      }
+    ],
+    "curtains": [
+      {
+        "name": "linenCurtainVolume",
+        "actualSurfaceArcMetres": [
+          2.2956587352958717,
+          2.5905263800483347
+        ],
+        "uvRange": [
+          1,
+          1
+        ],
+        "repeat": [
+          12.753659640532621,
+          14.391813222490748
+        ],
+        "oldMaps": {
+          "color": "rough_linen_diff.jpg",
+          "normal": "rough_linen_nor_gl.jpg",
+          "roughness": "rough_linen_rough.jpg"
+        },
+        "newMaps": {
+          "color": "rough_linen_diff.jpg",
+          "normal": "rough_linen_nor_gl.jpg",
+          "roughness": "rough_linen_rough.jpg"
+        },
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "sourceImageUnchanged": true
+      },
+      {
+        "name": "linenCurtainVolume",
+        "actualSurfaceArcMetres": [
+          2.3013892356912358,
+          2.5908450257528135
+        ],
+        "uvRange": [
+          1,
+          1
+        ],
+        "repeat": [
+          12.785495753840198,
+          14.39358347640452
+        ],
+        "oldMaps": {
+          "color": "rough_linen_diff.jpg",
+          "normal": "rough_linen_nor_gl.jpg",
+          "roughness": "rough_linen_rough.jpg"
+        },
+        "newMaps": {
+          "color": "rough_linen_diff.jpg",
+          "normal": "rough_linen_nor_gl.jpg",
+          "roughness": "rough_linen_rough.jpg"
+        },
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "sourceImageUnchanged": true
+      }
+    ],
+    "cabinet": [
+      {
+        "name": "entryBlueCabinetPlinth",
+        "originalHex": "44647a",
+        "newHex": "46525a",
+        "grainAxis": "u",
+        "physicalSpan": [
+          1.3300000429153442,
+          0.3199999928474426
+        ],
+        "uvRange": [
+          1,
+          1
+        ],
+        "repeat": [
+          2.293103522267835,
+          1.5238094897497267
+        ],
+        "sidePreserved": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "(source cabinet board)",
+        "originalHex": "6589a1",
+        "newHex": "748a96",
+        "grainAxis": "u",
+        "physicalSpan": [
+          1.399999976158142,
+          0.3630000054836273
+        ],
+        "uvRange": [
+          1,
+          1
+        ],
+        "repeat": [
+          2.4137930623416244,
+          1.7285714546839397
+        ],
+        "sidePreserved": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "(source cabinet board)",
+        "originalHex": "6589a1",
+        "newHex": "748a96",
+        "grainAxis": "v",
+        "physicalSpan": [
+          0.36000001430511475,
+          0.5600000023841858
+        ],
+        "uvRange": [
+          1,
+          1
+        ],
+        "repeat": [
+          1.7142857824053084,
+          0.9655172454899755
+        ],
+        "sidePreserved": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "(source cabinet board)",
+        "originalHex": "44647a",
+        "newHex": "46525a",
+        "grainAxis": "u",
+        "physicalSpan": [
+          1.3650000095367432,
+          0.5600000023841858
+        ],
+        "uvRange": [
+          1,
+          1
+        ],
+        "repeat": [
+          2.35344829230473,
+          2.6666666780199324
+        ],
+        "sidePreserved": true,
+        "shaderPreserved": true
+      }
+    ],
+    "sourceTexturesRetained": true,
+    "physical": {
+      "throwTileMetres": [
+        0.18,
+        0.18
+      ],
+      "throwYarnPitchMm": 2.142857142857143,
+      "throwCheckPitchMm": 30,
+      "curtainLinenTileMetres": [
+        0.18,
+        0.18
+      ]
+    }
+  },
+  "positionUVIndexWorldAndMaterialRaySideExact": true,
+  "actualDrapeRays": [
+    {
+      "x": -4.55,
+      "z": 1.44,
+      "before": [
+        0.7211212196333574
+      ],
+      "after": [
+        0.7211212196333574
+      ]
+    },
+    {
+      "x": -4.45,
+      "z": 1.28,
+      "before": [
+        0.795381232145696
+      ],
+      "after": [
+        0.795381232145696
+      ]
+    },
+    {
+      "x": -4.25,
+      "z": 1.2,
+      "before": [
+        0.9737071600288484
+      ],
+      "after": [
+        0.9737071600288484
+      ]
+    },
+    {
+      "x": -4.1,
+      "z": 1,
+      "before": [
+        0.9950207832099098
+      ],
+      "after": [
+        0.9950207832099098
+      ]
+    },
+    {
+      "x": -3.9,
+      "z": 0.9,
+      "before": [
+        1.0681422921763646
+      ],
+      "after": [
+        1.0681422921763646
+      ]
+    },
+    {
+      "x": -4.6,
+      "z": 1.5,
+      "before": [],
+      "after": []
+    }
+  ],
+  "firstSlotFabricMaterialUntouched": true,
+  "unrelatedBlueMaterialUntouched": true,
+  "lightIntensityUnchanged": true,
+  "samples": {
+    "sofaBlueGrayDrapedWovenThrow": {
+      "albedo": {
+        "width": 1024,
+        "height": 1024,
+        "min": [
+          30,
+          45,
+          57
+        ],
+        "max": [
+          210,
+          204,
+          188
+        ],
+        "mean": [
+          101.34049129486084,
+          108.8239631652832,
+          112.08610820770264
+        ],
+        "colorSpace": "srgb"
+      },
+      "normal": {
+        "width": 1024,
+        "height": 1024,
+        "min": [
+          21,
+          21,
+          196
+        ],
+        "max": [
+          235,
+          234,
+          255
+        ],
+        "mean": [
+          128.0002031326294,
+          127.99700355529785,
+          240.35823917388916
+        ],
+        "colorSpace": ""
+      },
+      "roughness": {
+        "width": 1024,
+        "height": 1024,
+        "min": [
+          231,
+          231,
+          231
+        ],
+        "max": [
+          252,
+          252,
+          252
+        ],
+        "mean": [
+          238.9292449951172,
+          238.9292449951172,
+          238.9292449951172
+        ],
+        "colorSpace": ""
+      }
+    },
+    "entryBlueCabinetPlinth": {
+      "albedo": {
+        "width": 512,
+        "height": 512,
+        "min": [
+          230,
+          230,
+          230
+        ],
+        "max": [
+          248,
+          248,
+          248
+        ],
+        "mean": [
+          238.8867950439453,
+          238.8867950439453,
+          238.8867950439453
+        ],
+        "colorSpace": "srgb"
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "min": [
+          127,
+          124,
+          255
+        ],
+        "max": [
+          129,
+          133,
+          255
+        ],
+        "mean": [
+          127.99992752075195,
+          127.99962997436523,
+          255
+        ],
+        "colorSpace": ""
+      },
+      "roughness": {
+        "width": 512,
+        "height": 512,
+        "min": [
+          209,
+          209,
+          209
+        ],
+        "max": [
+          234,
+          234,
+          234
+        ],
+        "mean": [
+          220.95621871948242,
+          220.95621871948242,
+          220.95621871948242
+        ],
+        "colorSpace": ""
+      }
+    }
+  }
+}

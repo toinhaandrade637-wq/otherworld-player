@@ -1,0 +1,11 @@
+{
+  "scope": "Actual 1280x720 default snapshot, first five distinct stations. Chromium target crashed during the next capture; do not claim one uninterrupted 21-station run or infer a GPU crash mechanism. Other stations reviewed in separately identified same-source batches.",
+  "captured": [
+    "whole",
+    "reference_front",
+    "entry_door",
+    "orange_seat",
+    "cat_coat"
+  ],
+  "parent": "9e94515637328a3a5972b9f4844b4a8e84534b48"
+}

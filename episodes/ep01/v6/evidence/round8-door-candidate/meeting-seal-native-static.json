@@ -1,0 +1,233 @@
+{
+  "scope": "native Three real source-dimension fixture, SAT geometry at every 2 degree; no actual scene GPU",
+  "seal": {
+    "ok": true,
+    "version": "paired-flexible-meeting-edge-seal-v1-candidate",
+    "closedOriginalGap": 0.004,
+    "protrusionEach": 0.0016,
+    "closedRunningClearance": 0.0008,
+    "leaves": [
+      {
+        "pivot": "eastDoorPivotNorth",
+        "height": 2.2379999580383303,
+        "freeEdgeX": 0.7210000078678132,
+        "localZ": 0.015499999195337295,
+        "darkSealDepth": 0.009,
+        "flexibleLipMetres": 0.0016
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "height": 2.2379999580383303,
+        "freeEdgeX": -0.7210000078678132,
+        "localZ": 0.015499999195337295,
+        "darkSealDepth": 0.009,
+        "flexibleLipMetres": 0.0016
+      }
+    ]
+  },
+  "sealSweepBefore": [
+    0.7214093775373224,
+    0.7214093775373224
+  ],
+  "sealSweepAfter": [
+    0.7228767331102962,
+    0.7228767331102962
+  ],
+  "gaps": [
+    {
+      "deg": 0,
+      "sealOverlap": false
+    },
+    {
+      "deg": 2,
+      "sealOverlap": false
+    },
+    {
+      "deg": 4,
+      "sealOverlap": false
+    },
+    {
+      "deg": 6,
+      "sealOverlap": false
+    },
+    {
+      "deg": 8,
+      "sealOverlap": false
+    },
+    {
+      "deg": 10,
+      "sealOverlap": false
+    },
+    {
+      "deg": 12,
+      "sealOverlap": false
+    },
+    {
+      "deg": 14,
+      "sealOverlap": false
+    },
+    {
+      "deg": 16,
+      "sealOverlap": false
+    },
+    {
+      "deg": 18,
+      "sealOverlap": false
+    },
+    {
+      "deg": 20,
+      "sealOverlap": false
+    },
+    {
+      "deg": 22,
+      "sealOverlap": false
+    },
+    {
+      "deg": 24,
+      "sealOverlap": false
+    },
+    {
+      "deg": 26,
+      "sealOverlap": false
+    },
+    {
+      "deg": 28,
+      "sealOverlap": false
+    },
+    {
+      "deg": 30,
+      "sealOverlap": false
+    },
+    {
+      "deg": 32,
+      "sealOverlap": false
+    },
+    {
+      "deg": 34,
+      "sealOverlap": false
+    },
+    {
+      "deg": 36,
+      "sealOverlap": false
+    },
+    {
+      "deg": 38,
+      "sealOverlap": false
+    },
+    {
+      "deg": 40,
+      "sealOverlap": false
+    },
+    {
+      "deg": 42,
+      "sealOverlap": false
+    },
+    {
+      "deg": 44,
+      "sealOverlap": false
+    },
+    {
+      "deg": 46,
+      "sealOverlap": false
+    },
+    {
+      "deg": 48,
+      "sealOverlap": false
+    },
+    {
+      "deg": 50,
+      "sealOverlap": false
+    },
+    {
+      "deg": 52,
+      "sealOverlap": false
+    },
+    {
+      "deg": 54,
+      "sealOverlap": false
+    },
+    {
+      "deg": 56,
+      "sealOverlap": false
+    },
+    {
+      "deg": 58,
+      "sealOverlap": false
+    },
+    {
+      "deg": 60,
+      "sealOverlap": false
+    },
+    {
+      "deg": 62,
+      "sealOverlap": false
+    },
+    {
+      "deg": 64,
+      "sealOverlap": false
+    },
+    {
+      "deg": 66,
+      "sealOverlap": false
+    },
+    {
+      "deg": 68,
+      "sealOverlap": false
+    },
+    {
+      "deg": 70,
+      "sealOverlap": false
+    },
+    {
+      "deg": 72,
+      "sealOverlap": false
+    },
+    {
+      "deg": 74,
+      "sealOverlap": false
+    },
+    {
+      "deg": 76,
+      "sealOverlap": false
+    },
+    {
+      "deg": 78,
+      "sealOverlap": false
+    },
+    {
+      "deg": 80,
+      "sealOverlap": false
+    },
+    {
+      "deg": 82,
+      "sealOverlap": false
+    },
+    {
+      "deg": 84,
+      "sealOverlap": false
+    },
+    {
+      "deg": 86,
+      "sealOverlap": false
+    },
+    {
+      "deg": 88,
+      "sealOverlap": false
+    },
+    {
+      "deg": 90,
+      "sealOverlap": false
+    },
+    {
+      "deg": 92,
+      "sealOverlap": false
+    }
+  ],
+  "closedInlayProfileUnchanged": true,
+  "seamOffCenterRay": [
+    {
+      "name": "eastDoorFlexibleMeetingEdgeSeal",
+      "d": 0.962000000998378
+    }
+  ]
+}

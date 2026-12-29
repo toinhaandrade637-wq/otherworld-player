@@ -4,10 +4,11 @@ No image manipulation beyond image format/thumb conversion.
 """
 import os,json,base64,io
 from pathlib import Path
+from tempfile import gettempdir
 from playwright.sync_api import sync_playwright
 from PIL import Image
 ROOT=os.environ.get('EP01_ROOT','http://127.0.0.1:8788')
-OUT=Path(os.environ.get('CAPTURE_DIR','/tmp/ep01-round2-integrated'))
+OUT=Path(os.environ.get('CAPTURE_DIR',str(Path(gettempdir()) / "ep01-round2-integrated")))
 OUT.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
  opts={'headless':True,'args':['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
@@ -15,6 +16,8 @@ with sync_playwright() as p:
  b=p.chromium.launch(**opts);page=b.new_page(viewport={'width':800,'height':450});errors=[];warnings=[];page.on('console',lambda m:warnings.append(m.text) if m.type=='warning' and ('short coat' in m.text.lower() or 'shader' in m.text.lower() or 'rig loading' in m.text.lower()) else None);page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append(m.text) if m.type=='error' and ('shader' in m.text.lower() or 'webglprogram' in m.text.lower()) else None)
  page.add_init_script("window.requestAnimationFrame=()=>0;window.cancelAnimationFrame=()=>{};")
  query='?qa=1' if os.environ.get('EP01_USE_DEFAULT')=='1' else '?qa=1&grade='+os.environ.get('EP01_GRADE','2')+'&details='+os.environ.get('EP01_DETAILS','0')
+ for k in ('FINISH','CABINET','OPTICS','OPTICSGUIDE','DOOR','PULL','ENVELOPE','WOVEN','CONCRETE','FLOOR','NATIVECONTACT','HINGE','DOORFINISH','LAMP','TABLES','SEAL','ARCHITECTURE','CEILING','GLAZING','WATER','CEILINGTINT'):
+  if 'EP01_'+k in os.environ:query+='&'+({'OPTICSGUIDE':'opticsGuide','NATIVECONTACT':'nativeContact','DOORFINISH':'doorFinish','CEILINGTINT':'ceilingTint'}.get(k,k.lower()))+'='+os.environ['EP01_'+k]
  page.goto(ROOT+'/episodes/ep01/v6/index.html'+query)
  page.wait_for_function("()=>window.EP01?.ready",polling=100,timeout=180000)
  cameraProof=page.evaluate("""()=>{const I=EP01,L=I.firstLive,a=(x,v)=>{if(!I.invoke('ep01:live:'+x,v))throw Error('rejected '+x+' '+L.state().message)},assert=(ok,m)=>{if(!ok)throw Error(m)},delta=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
@@ -36,6 +39,11 @@ with sync_playwright() as p:
  print('actual follow and observed step',cameraProof['walkDistance'],flush=True)
  stations=page.evaluate("()=>EP01.reviewStations")
  assert len(stations)==21 and {'entry_door','reference_front','orange_seat','cat_coat'}<=set(x['id'] for x in stations)
+ all_stations=stations[:]
+ wanted=os.environ.get('EP01_STATION_IDS','')
+ if wanted:
+  ids=wanted.split(',');assert len(set(ids))==len(ids) and set(ids)<=set(s['id'] for s in stations)
+  stations=[s for s in stations if s['id'] in ids]
  rows=[]
  for s in stations:
   v=page.evaluate("""(r)=>{const app=EP01,root=app.world.root,scene=app.scene,rule=app.getState();
@@ -43,7 +51,8 @@ with sync_playwright() as p:
           let actual=app.getStudioState(),cur=app.story.view.last(),camera=app.camera;
           if(app.world.root!==root||app.scene!==scene||actual.activeCamera!==r.camera||Math.abs(cur.t-r.time)>.001)throw Error('review not same world '+r.id);
           return {id:r.id,camera:r.camera,time:cur.t,phase:app.getState().phase,chips:cur.rule.chipsIn,position:camera.position.toArray(),fov:camera.fov,near:camera.near};}""",s)
-  w,h=(1280,720) if s['id'] in ('whole','entry_door','reference_front','orange_seat','cat_coat') else (800,450)
+  fixed=os.environ.get('EP01_REVIEW_SIZE','')
+  w,h=tuple(map(int,fixed.split('x'))) if fixed else ((1280,720) if s['id'] in ('whole','entry_door','reference_front','orange_seat','cat_coat') else (800,450))
   img=page.evaluate("""([w,h])=>{const a=EP01,r=a.renderer,c=a.camera;r.setPixelRatio(1);r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();return a.capture()}""",[w,h])
   im=Image.open(io.BytesIO(base64.b64decode(img.split(',')[1]))).convert('RGB')
   im.save(OUT/(s['id']+'.webp'),quality=91,method=4)
@@ -51,6 +60,11 @@ with sync_playwright() as p:
   v['imageSize']=list(im.size);rows.append(v)
   (OUT/'station-proof.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
   print('station',s['id'],flush=True)
+ if os.environ.get('EP01_REVIEW_ONLY')=='1':
+  assert not errors and not warnings,(errors,warnings)
+  (OUT/'review-batch-proof.json').write_text(json.dumps({'scope':'actual individual WebGL scene review batch; not all 21 unless selected all','stations':rows,'allStationIds':[s['id'] for s in all_stations],'actorCamera':cameraProof,'errors':errors,'criticalWarnings':warnings},ensure_ascii=False,indent=2))
+  print('actual review batch complete',len(rows),flush=True)
+  b.close();raise SystemExit(0)
  # Close view of the real default closed emblem; no replacement geometry,
  # no image compositing. World x is the door depth and z its midpoint.
  close=page.evaluate("""()=>{const a=EP01,r=a.renderer,c=a.camera;if(!a.invoke('ep01:review:entry_door'))throw Error('entry station');
@@ -106,7 +120,7 @@ with sync_playwright() as p:
  mat_summary={'materials':len(report['surfaces']),'contact':report['contact'],'potentialMapIssues':report['potentialMapIssues'],'room':report['room'],'mechanisms':report['mechanisms']}
  (OUT/'physical-material-proof.json').write_text(json.dumps(mat_summary,ensure_ascii=False,indent=2))
  print('materials',len(report['surfaces']),'map issues',len(report['potentialMapIssues']),flush=True)
- extras=page.evaluate("""()=>{const I=EP01,V=I.story.view,T=THREE,W=I.world.root;return{door:I.entryDoor.state(),seat:W.getObjectByName('eggChairStructure').userData.ergonomics,cat:I.catMaterial,morph:I.catMorph,lighting:I.lightingQuality,details:I.residentialDetails,doorEmblem:I.doorEmblem}}""")
+ extras=page.evaluate("""()=>{const I=EP01,V=I.story.view,T=THREE,W=I.world.root;return{door:I.entryDoor.state(),seat:W.getObjectByName('eggChairStructure').userData.ergonomics,cat:I.catMaterial,morph:I.catMorph,lighting:I.lightingQuality,details:I.residentialDetails,doorEmblem:I.doorEmblem,doorPull:I.doorPull,concealedPivot:I.concealedPivot,finish:I.referenceFinish,textiles:I.referenceTextiles,envelope:I.referenceEnvelope,nativeContact:!!I.nativeContact,optics:!!I.physicalOptics}}""")
  assert extras['door']['degrees']==0 and extras['cat']['ok'] and extras['morph'] and extras['morph']['protectedSkinUnchanged'] and extras['doorEmblem'] and extras['doorEmblem']['ok'] and not warnings,(extras,warnings)
  (OUT/'latest-visual-state-proof.json').write_text(json.dumps(extras,ensure_ascii=False,indent=2))
  live=page.evaluate("""()=>{const a=EP01;a.invoke('ep01:live:startLocal');let before=a.firstLive.state(),r=a.world.root; a.invoke('ep01:review:whole');a.invoke('ep01:review:rescue');a.invoke('ep01:review:cat');let after=a.firstLive.state();if(JSON.stringify(before)!==JSON.stringify(after)||r!==a.world.root)throw Error('review changed live game');if(a.invoke('ep01:story:whole'))throw Error('director replaced live');a.invoke('ep01:live:exit');return{preservesLive:true,blocksDirectorDuringLive:true}}""")

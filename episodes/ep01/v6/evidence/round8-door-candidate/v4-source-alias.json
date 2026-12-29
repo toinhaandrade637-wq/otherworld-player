@@ -1,0 +1,19 @@
+{
+  "scope": "Actual isolated V4 run used legacy query alias door3 to run a V4 replacement module, not the rejected V3 profile. Raw proof unaltered; file hash measured from the preserved isolated snapshot, not current integrated root.",
+  "actualRuntimeVersion": "original-door-continuous-profile-v4-flush-satin-candidate",
+  "queryAlias": "door3",
+  "snapshotRelativeModule": "episodes/ep01/v6/src/door-emblem-v3.js",
+  "moduleSHA256": "c492bedd7d992f6a070696ca07f6d12cbf0278e2d569abe4ab044c384a55d9ab",
+  "actualV4FlushTrims": [
+    {
+      "name": "eastDoorLeafStile",
+      "pivot": "eastDoorPivotNorth",
+      "frontDepthAboveLeaf": -0.00015000000000000083
+    },
+    {
+      "name": "eastDoorLeafStile",
+      "pivot": "eastDoorPivotSouth",
+      "frontDepthAboveLeaf": -0.00015000000000000083
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "scope": "native Three r159 source-dimension architectural representative fixture, actual licensed base maps replicated from grade2; no GPU, not actual full scene",
+  "ms": 706.7488819999999,
+  "report": {
+    "ok": true,
+    "version": "reference-architecture-envelope-7-candidate",
+    "woven": [
+      {
+        "name": "eastWovenInset",
+        "span": [
+          1.148333,
+          2.64
+        ],
+        "repeat": [
+          2.392360416666667,
+          6.111111111111112
+        ],
+        "pitchMm": [
+          10.67,
+          8
+        ],
+        "actualReliefMm": [
+          0,
+          1.1
+        ],
+        "independentNormalRough": true,
+        "shaderHook": true
+      },
+      {
+        "name": "eastWovenInset",
+        "span": [
+          1.148333,
+          2.64
+        ],
+        "repeat": [
+          2.392360416666667,
+          6.111111111111112
+        ],
+        "pitchMm": [
+          10.67,
+          8
+        ],
+        "actualReliefMm": [
+          0,
+          1.1
+        ],
+        "independentNormalRough": true,
+        "shaderHook": true
+      },
+      {
+        "name": "eastWovenInset",
+        "span": [
+          1.148333,
+          2.64
+        ],
+        "repeat": [
+          2.392360416666667,
+          6.111111111111112
+        ],
+        "pitchMm": [
+          10.67,
+          8
+        ],
+        "actualReliefMm": [
+          0,
+          1.1
+        ],
+        "independentNormalRough": true,
+        "shaderHook": true
+      },
+      {
+        "name": "eastWovenInset",
+        "span": [
+          1.148333,
+          2.64
+        ],
+        "repeat": [
+          2.392360416666667,
+          6.111111111111112
+        ],
+        "pitchMm": [
+          10.67,
+          8
+        ],
+        "actualReliefMm": [
+          0,
+          1.1
+        ],
+        "independentNormalRough": true,
+        "shaderHook": true
+      },
+      {
+        "name": "eastWovenInset",
+        "span": [
+          1.148333,
+          2.64
+        ],
+        "repeat": [
+          2.392360416666667,
+          6.111111111111112
+        ],
+        "pitchMm": [
+          10.67,
+          8
+        ],
+        "actualReliefMm": [
+          0,
+          1.1
+        ],
+        "independentNormalRough": true,
+        "shaderHook": true
+      },
+      {
+        "name": "eastWovenInset",
+        "span": [
+          1.148333,
+          2.64
+        ],
+        "repeat": [
+          2.392360416666667,
+          6.111111111111112
+        ],
+        "pitchMm": [
+          10.67,
+          8
+        ],
+        "actualReliefMm": [
+          0,
+          1.1
+        ],
+        "independentNormalRough": true,
+        "shaderHook": true
+      }
+    ],
+    "concrete": [
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      },
+      {
+        "name": "rearConcretePanel",
+        "repeat": [
+          1.84,
+          1.26
+        ],
+        "normalPreserved": true,
+        "roughPreserved": true,
+        "aoPreserved": true,
+        "shaderHook": true
+      }
+    ],
+    "floor": [
+      {
+        "name": "floor12cmBoards",
+        "existingVertexColor": true,
+        "existingNormal": true,
+        "existingRoughness": true,
+        "shaderHook": true
+      }
+    ],
+    "changedLighting": false,
+    "changedGeometry": false
+  },
+  "positionUVIndexWorldSideAndShaderHooksExact": true,
+  "actualFixtureRaysIdentical": [
+    [],
+    [
+      {
+        "name": "eastWovenInset",
+        "d": 3.982000000000001
+      }
+    ],
+    [
+      {
+        "name": "floor12cmBoards",
+        "d": 1.0000000000000004
+      }
+    ]
+  ],
+  "unrelatedStageMaterialExact": true,
+  "lightIntensityUnchanged": true,
+  "samples": [
+    {
+      "name": "eastWovenInset",
+      "slot": "map",
+      "size": [
+        512,
+        512
+      ],
+      "colorSpace": "srgb",
+      "min": [
+        37,
+        25,
+        17
+      ],
+      "max": [
+        236,
+        161,
+        104
+      ],
+      "mean": [
+        142.5810661315918,
+        95.89542770385742,
+        60.175540924072266
+      ]
+    },
+    {
+      "name": "eastWovenInset",
+      "slot": "normalMap",
+      "size": [
+        512,
+        512
+      ],
+      "colorSpace": "",
+      "min": [
+        72,
+        63,
+        236
+      ],
+      "max": [
+        183,
+        191,
+        255
+      ],
+      "mean": [
+        127.49847793579102,
+        127.50277709960938,
+        252.54823684692383
+      ]
+    },
+    {
+      "name": "eastWovenInset",
+      "slot": "roughnessMap",
+      "size": [
+        512,
+        512
+      ],
+      "colorSpace": "",
+      "min": [
+        195,
+        195,
+        195
+      ],
+      "max": [
+        248,
+        248,
+        248
+      ],
+      "mean": [
+        215.35283660888672,
+        215.35283660888672,
+        215.35283660888672
+      ]
+    },
+    {
+      "name": "rearConcretePanel",
+      "slot": "map",
+      "size": [
+        768,
+        768
+      ],
+      "colorSpace": "srgb",
+      "min": [
+        130,
+        126,
+        116
+      ],
+      "max": [
+        230,
+        220,
+        204
+      ],
+      "mean": [
+        179.38139004177518,
+        170.24904547797308,
+        155.6294420030382
+      ]
+    },
+    {
+      "name": "floor12cmBoards",
+      "slot": "map",
+      "size": [
+        66,
+        1024
+      ],
+      "colorSpace": "srgb",
+      "min": [
+        89,
+        74,
+        55
+      ],
+      "max": [
+        161,
+        140,
+        110
+      ],
+      "mean": [
+        137.01848070549244,
+        110.33339251893939,
+        81.84650213068181
+      ]
+    }
+  ]
+}

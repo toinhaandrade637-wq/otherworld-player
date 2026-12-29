@@ -1,0 +1,269 @@
+{
+  "scope": "native Three r159 representative source-sized geometry, texture generation only; no GPU or actual scene",
+  "ms": 2212.6193070000004,
+  "report": {
+    "ok": true,
+    "version": "reference-finish-v1",
+    "geometryChanged": false,
+    "lightSourcesChanged": false,
+    "ceilingPanels": 1,
+    "corduroyPanels": 4,
+    "corduroySeams": 3,
+    "stonePedestals": 2,
+    "optionalCabinet": 0,
+    "materials": [
+      {
+        "object": "corduroySeat",
+        "original": "corduroyFabricRound2",
+        "kind": "cord",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "corduroyBack",
+        "original": "corduroyFabricRound2",
+        "kind": "cord",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "corduroyBase",
+        "original": "corduroyFabricRound2_base",
+        "kind": "cord",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "corduroyBackSupport",
+        "original": "corduroyFabricRound2_base",
+        "kind": "cord",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "corduroyFrontSewnDart",
+        "original": "",
+        "kind": "seam",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "corduroySeatSideJoin",
+        "original": "",
+        "kind": "seam",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "corduroyBackSideJoin",
+        "original": "",
+        "kind": "seam",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "deskStonePedestal",
+        "original": "deskHonedTravertine",
+        "kind": "stone",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      },
+      {
+        "object": "deskStonePedestal",
+        "original": "deskHonedTravertine",
+        "kind": "stone",
+        "sidePreserved": true,
+        "shaderPreserved": true,
+        "vertexColorsPreserved": true
+      }
+    ],
+    "physical": {
+      "ceilingPitchMm": 38,
+      "corduroyPitchMm": 20.833333333333332,
+      "stoneTileMetres": [
+        0.42,
+        0.31
+      ],
+      "textureFamilies": {
+        "cord": {
+          "tile": [
+            0.125,
+            0.125
+          ],
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        "stone": {
+          "tile": [
+            0.42,
+            0.31
+          ],
+          "pixels": [
+            1024,
+            1024
+          ]
+        }
+      }
+    }
+  },
+  "positionUVIndexMatrixSideAndRayExactlySame": true,
+  "lightIntensityUnchanged": true,
+  "samples": {
+    "glazedCeilingPanel": {
+      "albedo": {
+        "width": 1024,
+        "height": 512,
+        "min": [
+          232,
+          232,
+          231
+        ],
+        "max": [
+          255,
+          255,
+          254
+        ],
+        "mean": [
+          248.63372802734375,
+          248.2567081451416,
+          247.3372859954834
+        ],
+        "colorSpace": "srgb"
+      }
+    },
+    "corduroySeat": {
+      "albedo": {
+        "width": 512,
+        "height": 512,
+        "min": [
+          152,
+          111,
+          100
+        ],
+        "max": [
+          211,
+          170,
+          158
+        ],
+        "mean": [
+          184.58677673339844,
+          143.75030136108398,
+          132.7545509338379
+        ],
+        "colorSpace": "srgb"
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "min": [
+          84,
+          111,
+          246
+        ],
+        "max": [
+          174,
+          145,
+          255
+        ],
+        "mean": [
+          128.00215530395508,
+          127.99963760375977,
+          253.78567504882812
+        ],
+        "colorSpace": ""
+      },
+      "roughness": {
+        "width": 512,
+        "height": 512,
+        "min": [
+          225,
+          225,
+          225
+        ],
+        "max": [
+          250,
+          250,
+          250
+        ],
+        "mean": [
+          236.14129257202148,
+          236.14129257202148,
+          236.14129257202148
+        ],
+        "colorSpace": ""
+      }
+    },
+    "deskStonePedestal": {
+      "albedo": {
+        "width": 1024,
+        "height": 1024,
+        "min": [
+          114,
+          99,
+          84
+        ],
+        "max": [
+          215,
+          199,
+          178
+        ],
+        "mean": [
+          175.19847965240479,
+          157.67596435546875,
+          137.06126880645752
+        ],
+        "colorSpace": "srgb"
+      },
+      "normal": {
+        "width": 1024,
+        "height": 1024,
+        "min": [
+          90,
+          79,
+          244
+        ],
+        "max": [
+          165,
+          175,
+          255
+        ],
+        "mean": [
+          127.99971675872803,
+          128.00055694580078,
+          254.81324577331543
+        ],
+        "colorSpace": ""
+      },
+      "roughness": {
+        "width": 1024,
+        "height": 1024,
+        "min": [
+          210,
+          210,
+          210
+        ],
+        "max": [
+          247,
+          247,
+          247
+        ],
+        "mean": [
+          220.61241817474365,
+          220.61241817474365,
+          220.61241817474365
+        ],
+        "colorSpace": ""
+      }
+    }
+  }
+}

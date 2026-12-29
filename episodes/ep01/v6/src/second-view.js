@@ -39,17 +39,35 @@
  }
  function cylinder(name,p,r,h,m,parent=group){let o=new T.Mesh(new T.CylinderGeometry(r,r,h,32),m);o.name=name;o.position.set(...p);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
  function beam(name,a,b,w,h,m){let p=V(a),r=V(b),delta=r.clone().sub(p),mid=p.add(r).multiplyScalar(.5);let o=box(name,mid.toArray(),[delta.length(),h,w],m);o.quaternion.setFromUnitVectors(new T.Vector3(1,0,0),delta.normalize());return o;}
- // These rails represent the low oblique lifting edge, flush to the floor.
- // Segmented through the carpet edge rather than a floating, long plank.
+ // True carpet-edge transfer shoe: its rise is along the actual oblique
+ // axle rolling direction, not the global X axis. Both 42mm ferrules
+ // share one elevation; the level landing reaches 6.2mm before any part
+ // of the shaft meets the 6mm carpet edge. Shared controller profile.
+ const slope=.251/.562,sl=Math.hypot(1,slope),station=x=>(x-3.47)*sl;
+ const seamFrame=(u,v,y)=>[3.47+(u-slope*v)/sl,y,1.307+(slope*u+v)/sl];
+ const rampStations=[[3.599,.006],[3.611,.0062],[3.639,.0062],[3.668,0]];
+ const rampHeight=p=>{const u=((p[0]-3.47)+slope*(p[1]-1.307))/sl,v=((p[1]-1.307)-slope*(p[0]-3.47))/sl;
+  if(Math.abs(v)>.027||u<station(3.599)||u>station(3.668))return 0;
+  if(u>=station(3.639))return .0062*(station(3.668)-u)/(station(3.668)-station(3.639));
+  if(u>=station(3.611))return .0062;
+  return .006+.0002*(u-station(3.599))/(station(3.611)-station(3.599));};
+ {const P=[],uv=[],ind=[],W=.027;
+  const face=(a,b,c,d)=>{const k=P.length/3;for(const p of [a,b,c,d]){P.push(...p);uv.push((p[0]-3.47)/.04,(p[2]-1.307)/.04);}ind.push(k,k+1,k+2,k,k+2,k+3);};
+  for(let i=0;i<rampStations.length-1;i++){const [x,ya]=rampStations[i],[xx,yb]=rampStations[i+1],u=station(x),v=station(xx),a=seamFrame(u,-W,ya),b=seamFrame(u,W,ya),c=seamFrame(v,W,yb),d=seamFrame(v,-W,yb);
+   face(a,b,c,d); // actual upper running surface
+   face(a,d,seamFrame(v,-W,0),seamFrame(u,-W,0));
+   face(b,seamFrame(u,W,0),seamFrame(v,W,0),c);
+   face(seamFrame(u,-W,0),seamFrame(v,-W,0),seamFrame(v,W,0),seamFrame(u,W,0));}
+  const [x,y]=rampStations[0];face(seamFrame(station(x),-W,y),seamFrame(station(x),-W,0),seamFrame(station(x),W,0),seamFrame(station(x),W,y));
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ind);g.computeVertexNormals();
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({name:'desk_taper_solid_aged_wood',color:0xd0bfa1,map:woodColor,bumpMap:woodHeight,bumpScale:.00014,roughnessMap:woodRough,roughness:.95,metalness:0,side:T.DoubleSide}));m.name='DeskSeamCarpetTaper';m.receiveShadow=m.castShadow=true;group.add(m);}
+ // The lifted metal seam follows the support surface, with a small lip
+ // embedded in the timber; it no longer crosses through the ferrules.
  const seam=[[4.032,1.558],[3.47,1.307]];
- for(let i=1;i<seam.length;i++){let a=seam[i-1],b=seam[i];let l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(l/.035);
- for(let j=0;j<n;j++){let p=a.map((v,k)=>v+(b[k]-v)*j/n),q=a.map((v,k)=>v+(b[k]-v)*(j+1)/n);beam('DeskSeamLiftedEdge',[p[0],Math.max(F(p),.006*Math.max(0,Math.min(1,(3.656-p[0])/.031)))+.00045,p[1]],[q[0],Math.max(F(q),.006*Math.max(0,Math.min(1,(3.656-q[0])/.031)))+.00045,q[1]],.004,.0008,edge);}}
- // A shallow taper climbs the real 6mm carpet edge and supports the
- // full 42mm shaft width. A 6mm vertical snap would violate the spindle physics.
- {const a=[3.656,1.307+(3.656-3.47)*(.251/.562)],b=[3.625,1.307+(3.625-3.47)*(.251/.562)],w=.027;
- const P=[a[0],0,a[1]-w,a[0],0,a[1]+w,b[0],.006,b[1]+w,b[0],.006,b[1]-w,b[0],0,b[1]+w,b[0],0,b[1]-w];
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex([0,1,2,0,2,3,1,4,2,0,3,5,3,2,4,3,4,5]);g.computeVertexNormals();
- const m=new T.Mesh(g,new T.MeshStandardMaterial({color:0xd0bfa1,map:woodColor,bumpMap:woodHeight,bumpScale:.00014,roughnessMap:woodRough,roughness:.95,metalness:0,side:T.DoubleSide}));m.name='DeskSeamCarpetTaper';m.receiveShadow=m.castShadow=true;group.add(m);}
+ {const end=station(4.032),breaks=[0,...rampStations.map(r=>station(r[0])),end],W=.002;
+  for(let k=1;k<breaks.length;k++){const a=breaks[k-1],b=breaks[k],n=Math.ceil((b-a)/.035);
+   for(let j=0;j<n;j++){const u=a+(b-a)*j/n,v=a+(b-a)*(j+1)/n,p=seamFrame(u,0,0),q=seamFrame(v,0,0),h=P=>Math.max(F([P[0],P[2]]),rampHeight([P[0],P[2]]))-.00020;
+    beam('DeskSeamLiftedEdge',[p[0],h(p),p[2]],[q[0],h(q),q[2]],W*2,.00065,edge);}}}
  // Guide cheek and actual translucent screen at the far side of the pod;
  // chip remains on the far side outside the refuge. A 16mm gap is left
  // below the edge of the screen for the 25mm ribbon laid flat horizontally.
@@ -57,8 +75,23 @@
  box('SecondChipScreen',[4.405,.029,1.30],[.002,.046,.064],screenMat);
  for(let z of [1.267,1.333]){box('ScreenUpright',[4.405,.027,z],[.005,.054,.005],metal);box('ScreenFoot',[4.405,.0015,z],[.016,.003,.016],wood)}
  box('ScreenTop',[4.405,.050,1.30],[.005,.004,.066],metal);
- const rails=[[4.08,1.535],[4.16,1.385],[4.39,1.37]];
- for(let [i,p] of rails.entries()){box('SecondBeltGuideBase',[p[0],F(p)+.0015,p[1]],[.023,.003,.025],wood);for(let z of [-.014,.014])cylinder('SecondBeltGuidePin',[p[0],F(p)+.006,p[1]+z],.0025,.010,metal);}
+ // A one-sided fairlead at each direction change. The roller is on
+ // the inside of the bend, seated in an outboard timber mounting shoe;
+ // the carrier travels in unobstructed floor corridor, not through a
+ // decorative 3mm-high solid block. The open side also leaves Ji's loop
+ // and Zhou's grasp unchanged. Each pin has a fixed stem and free sleeve.
+ const rails=[[4.08,1.535],[4.16,1.385],[4.39,1.37]],railPath=[[3.47,1.339],...rails,D.anchors.chip2];
+ const fairlead=[[-1,.0215,.00325],[1,.0185,.0042],[-1,.0165,.0037]];
+ const unit=(a,b)=>{let x=b[0]-a[0],z=b[1]-a[1],l=Math.hypot(x,z);return[x/l,z/l];};
+ for(let i=0;i<rails.length;i++){const p=rails[i],a=unit(railPath[i],p),b=unit(p,railPath[i+2]),k=Math.hypot(a[0]+b[0],a[1]+b[1]),[side,offset,rollerRadius]=fairlead[i],n=[-side*(a[1]+b[1])/k,side*(a[0]+b[0])/k];
+  const pin=[p[0]+offset*n[0],p[1]+offset*n[1]],foot=[pin[0]+.0038*n[0],pin[1]+.0038*n[1]],h=F(pin);
+  const shoe=box('SecondBeltFairleadTimberFoot',[foot[0],h+.0015,foot[1]],[.011,.003,.010],wood);shoe.rotation.y=Math.atan2(-n[1],n[0]);
+  cylinder('SecondBeltFairleadStem',[pin[0],h+.005,pin[1]],.0012,.010,edge);
+  cylinder('SecondBeltFairleadMountWasher',[pin[0],h+.0031,pin[1]],.00255,.0005,brass);
+  cylinder('SecondBeltFairleadSideRoller',[pin[0],h+.0062,pin[1]],rollerRadius,.0060,metal);
+  cylinder('SecondBeltFairleadPinCap',[pin[0],h+.00955,pin[1]],.00238,.00070,brass);
+  cylinder('SecondBeltFairleadFootScrew',[foot[0]+.0032*n[0],h+.0031,foot[1]+.0032*n[1]],.00078,.00035,edge);
+ }
  // A separate linen loop reaches Ji's grasp pad; Zhou keeps the
  // primary return tail, so their hands are separated rather than overlapped.
  beam('DeskReturnLoop',[4.080,.004,1.535],[4.115,.004,1.580],.008,.001,cloth);

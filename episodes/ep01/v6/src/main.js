@@ -90,15 +90,16 @@
   const fill = new T.DirectionalLight(0xbdd0e0, 0.12); fill.position.set(6, 6, 5); scene.add(fill);
   const pChand = new T.PointLight(0xffd7a2, 10, 10, 1.8); pChand.position.set(-0.3, 2.0, 0.35); scene.add(pChand);
   const pFloor = new T.PointLight(0xffcf94, 3.4, 5, 1.8); pFloor.position.set(6.95, 1.7, -3.5); scene.add(pFloor);
-  const pDesk = new T.PointLight(0xffd39a, 2.4, 4, 1.8); pDesk.position.set(5.35, 1.08, 0.45); scene.add(pDesk);
+  const pDesk = new T.PointLight(0xffd39a, 2.4, 4, 1.8); pDesk.name='EP01DeskLanternBulbLight';pDesk.position.set(5.35, 1.08, 0.45); scene.add(pDesk);
 
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
   if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
   const TX = await loadTextures();
-  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-physical6-cat")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
+  try{window.EP01RiggedCat=await (await import("./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}catch(e){console.warn("CC0 rig loading failed",e);}
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;
+  if(hooks.deskLamp?.source)pDesk.position.copy(hooks.deskLamp.source);
   const stageView=window.EP01StageView.create(T,L,Story,world,TX);
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
@@ -107,9 +108,28 @@
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
   const areaGrade=useAreaLighting?window.EP01VisualGrade3?.apply(T,world,scene,renderer,{stage:stageView.stage}):null;
+  // Bind to the final calibrated point source after both lighting grades.
+  hooks.deskLamp?.bindLight(pDesk);
   const detailGrade=new URLSearchParams(location.search).get("details")!=="0"?window.EP01ResidentialDetailGrade?.apply(T,world,scene,renderer):null;
-  const doorEmblem=window.EP01DoorEmblem?.apply(T,world);
+  const doorQuery=new URLSearchParams(location.search);
+  // V4 passed real same-camera shape, reflectance and open/close review;
+  // keep the previous versions for explicit diagnostic comparison.
+  const doorRevision=doorQuery.get('door')||'4';
+  const doorProfile=doorRevision==='2'?window.EP01DoorEmblem:doorRevision==='3'?window.EP01DoorEmblemV3:window.EP01DoorEmblemV4;
+  const recessedPull=doorRevision!=='2'&&doorQuery.get('pull')!=='0';
+  const doorEmblem=doorProfile?.apply(T,world,{clearancePulls:!recessedPull});
+  const doorPull=recessedPull?window.EP01DoorRecessedPull?.apply(T,world):null;
+  const concealedPivot=doorRevision==='4'&&recessedPull&&doorQuery.get('hinge')==='1'?window.EP01ConcealedPivotDoor?.apply(T,world,{finishes:doorQuery.get('doorFinish')==='1'}):null;
+  const doorSeal=doorRevision==='4'&&doorQuery.get('seal')==='1'?window.EP01DoorMeetingSeal?.apply(T,world):null;
+  const finishQuery=new URLSearchParams(location.search);
+  const referenceFinish=finishQuery.get("finish")!=="0"?window.EP01ReferenceFinish5?.apply(T,world,scene,renderer):null;
+  const referenceTextiles=finishQuery.get("finish")!=="0"?window.EP01ReferenceTextiles6?.apply(T,world,scene,renderer,{cabinet:finishQuery.get("cabinet")==="1"}):null;
+  const envelopeProvider=finishQuery.get('woven')==='1'?window.EP01Envelope7b:window.EP01Envelope7;
+  const referenceEnvelope=finishQuery.get('envelope')!=='0'?envelopeProvider?.apply(T,world,scene,renderer,{woven:finishQuery.get('woven')==='1',concrete:finishQuery.get('concrete')!=='0',floor:finishQuery.get('floor')!=='0'}):null;
+  const architectureLight=finishQuery.get('architecture')==='1'?window.EP01ArchitectureLight8?.apply(T,world,scene,renderer,{ceiling:finishQuery.get('ceiling')!=='0',glazing:finishQuery.get('glazing')!=='0',water:finishQuery.get('water')!=='0',coupledCeilingTint:finishQuery.get('ceilingTint')==='1',windowProbe:false,waterProbe:false}):null;
   const microAO=window.EP01MicroContact?.create(T,scene,world,stageView,Story,L).attach();
+  const nativeContact=new URLSearchParams(location.search).get('nativeContact')==='1'?window.EP01NativeContactLight?.create(T,scene,world,stageView,Story,{renderer}):null;
+  function updateNativeContact(){const p=nativeContact?.update(renderer,camera,stageView.last());microAO?.setSuppressedActors?.(p?.active?p.actorIds:[]);}
   let microLook=window.EP01MicroLook?.apply(T,stageView);
   const propConstruction=window.EP01PropConstruction?.apply(T,world,stageView,Story);
   const physicalOptics=new URLSearchParams(location.search).get("optics")==="1"?window.EP01PhysicalOptics?.apply(T,scene,world,stageView,Story):null;
@@ -222,6 +242,9 @@
 
   /* ---------- First chip: real interactive rehearsal ---------- */
   const liveRay=new T.Raycaster(),worldV=p=>new T.Vector3(...p);
+  // Viewport clicks need an unbounded floor ray; actualVisible changes its
+  // own ray near/far to centimetre-scale line-of-sight probes.
+  const floorRay=new T.Raycaster();
   function opaqueHit(o){
     if(o.userData.nonSolidDecal)return false; // a painted floor mark cannot obstruct vision
     for(let p=o;p;p=p.parent)if(!p.visible)return false;
@@ -262,20 +285,20 @@
   }
   let pawMesh=null,pawIndices=null;
   function actualPawContact(){
-    let c=hooks.catRig;if(!c?.toe||!c.group)return false;c.group.updateMatrixWorld(true);
-    const toe=c.toe.getWorldPosition(new T.Vector3());if(Math.hypot(toe.x+3.79,toe.z-.386)>.003||Math.abs(toe.y-(Story.floorHeight([-3.79,.386])+(c.pressToeY||.0191)))>.003)return false;
-    if(!pawMesh){c.group.traverse(o=>{if(o.isSkinnedMesh)pawMesh=o});if(!pawMesh)return false;
+    const c=hooks.catRig,proof=c?.firstPressProof?.();if(!c?.toe||!c.group||!proof)return {contact:false,reason:'no actual first paw/cloth proof'};c.group.updateMatrixWorld(true);
+    // Exact projection by the native calibrated paw and current rendered
+    // cloth. A toe bone height or proximity alone never grants pressing.
+    const current=proof.amount===live.pawPressAmount&&proof.rootShift<1e-9&&proof.contact===true&&proof.penetrationArea<=1e-12;
+    const toe=c.toe.getWorldPosition(new T.Vector3());
+    if(!pawMesh){c.group.traverse(o=>{if(o.isSkinnedMesh)pawMesh=o});if(!pawMesh)return {contact:false,reason:'native skin absent'};
       const ids=new Set(pawMesh.skeleton.bones.map((b,i)=>/frontToeL|frontFootL/.test(b.name)?i:-1).filter(i=>i>=0)),ix=pawMesh.geometry.attributes.skinIndex,w=pawMesh.geometry.attributes.skinWeight;pawIndices=[];
       for(let i=0;i<ix.count;i++){let a=[ix.getX(i),ix.getY(i),ix.getZ(i),ix.getW(i)],b=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)];if(a.reduce((n,k,j)=>n+(ids.has(k)?b[j]:0),0)>.5)pawIndices.push(i)}
     }
     pawMesh.skeleton.update();let min=Infinity,v=new T.Vector3(),patch=new T.Box3();const floor=Story.floorHeight([-3.79,.386]);
     for(let i of pawIndices){pawMesh.getVertexPosition(i,v);v.applyMatrix4(pawMesh.matrixWorld);if(v.distanceTo(toe)<.07){min=Math.min(min,v.y);if(v.y<floor+.033)patch.expandByPoint(v);}}
-    // A true planted paw may not simultaneously occupy a miniature actor's
-    // standing envelope. Stop the mechanism and let the obstructing person move.
-    let obstruction=null;
-    if(!patch.isEmpty())for(const id of Story.ids){if(live.game.out[id])continue;let a=live.actors[id].p,dx=Math.max(patch.min.x-a[0],0,a[0]-patch.max.x),dz=Math.max(patch.min.z-a[1],0,a[1]-patch.max.z);if(Math.hypot(dx,dz)<L.SCALE.walkRadius){obstruction=id;break;}}
-    live.pawAudit={min,box:[patch.min.toArray(),patch.max.toArray()],obstruction};
-    return Math.abs(min-.0116)<.0020&&!obstruction;
+    // Preserve actual skin-based obstruction protection for all six actors.
+    let obstruction=null;if(!patch.isEmpty())for(const id of Story.ids){if(live.game.out[id])continue;let a=live.actors[id].p,dx=Math.max(patch.min.x-a[0],0,a[0]-patch.max.x),dz=Math.max(patch.min.z-a[1],0,a[1]-patch.max.z);if(Math.hypot(dx,dz)<L.SCALE.walkRadius){obstruction=id;break;}}
+    live.pawAudit={...proof,min,box:[patch.min.toArray(),patch.max.toArray()],obstruction,contact:current&&!obstruction};return live.pawAudit;
   }
   // Evaluate the native shoe sole meshes, not only the centre radius.
   // Use the actual vertex positions on the rendered planted foot.
@@ -303,6 +326,7 @@
   const live=new window.EP01FirstLive.FirstLive({
     contact:(id,target,hand)=>stageView.auditContact(id,target,hand),
     visible:actualVisible,reflection:actualReflection,
+    handoffSolid:(from,to,target,tag)=>{const M=window.EP01MechanicalContact;if(!M)return false;for(let id of [from,to]){let r=M.check(T,stageView.stage,stageView.cast,stageView.actors[id],target,'R');if(!r.ok){live.lastBlock={tag,id,...r};return false;}}return true;},
     pawContact:actualPawContact,footCrossing:actualFootCrossing,
     ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footLandingPlan','groundShoePlan','groundShoeContact','footCatch'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
     hand:(id,hand)=>stageView.cast.handWorld(stageView.actors[id],hand)?.toArray()
@@ -354,11 +378,12 @@
    if($('liveFocus'))$('liveFocus').textContent=liveFocus?'退出人物跟随':'近身跟随当前人物';
    if($('livePathToggle'))$('livePathToggle').textContent=livePaths?'隐藏实际待走路线':'显示六人实际待走路线';drawLivePaths();
    const currentRoute=q.players[liveActor].routeOutcome||{},routeText={arrived:'已到达',blocked:'实体阻挡',waiting:'等待队友',pending:'行进中'}[currentRoute.status]||(q.players[liveActor].moving?'行进中':'停留'),heldFixture={sofa:'沙发',desk:'书桌',cat:'猫爪'}[q.spool.binding]||'未绑定',carrier=Story.names[q.spool.holder]||'地面／支架',cargo=q.spool.cargo??([q.first,q.second,q.third].findIndex(c=>c?.state==='onAxle')+1||null);
-   $('liveReadout').textContent=q.message+'\n'+'当前人物 '+Story.names[liveActor]+' · '+routeText+' · 余 '+q.players[liveActor].queued+' 路点'+(currentRoute.reason?' · '+currentRoute.reason:'')+'\n'+'运输轴 '+carrier+' · '+heldFixture+' · '+(cargo?'载第 '+cargo+' 芯':'无载芯')+'\n'+'芯片 '+s.chipsIn+'/3 · '+Story.names[liveActor]+' 能力 '+q.players[liveActor].charges+'/2 · '+(q.skill?'剩 '+Math.max(0,q.skill.until-s.elapsed).toFixed(1)+'s':'未释放')+'\n'+'翻板 '+Math.round(q.flip/.95*100)+'% · 布端 '+Object.keys(q.cloth).length+'/3 · 爪 '+(q.pawPressed?'压实':'未压')+' · 空轴 '+(q.probeDone?'往返完成':q.probeIn?'进入':'未探')+' · 首芯 '+q.first.state+' · 第二芯 '+q.second.stage+'／倒卷 '+q.second.turns.toFixed(2)+'圈'+(q.third?' · 第三芯 '+q.third.stage:'')+'\n出局 '+s.outCount+' · 救援 '+s.rescue.progress.toFixed(2)+'/45s · 挡板 '+Math.round((q.pod.door-.005)*1000)+'mm'+(q.pod.green?' · 绿灯':'')+'\n钥 '+(s.keyInserted?'已插':s.keyTakenBy?'持有人 '+Story.names[s.keyTakenBy]:s.keyReady?'已解锁':'未解锁')+' · 本人掌印 '+Object.values(s.palms).filter(v=>v!=null).length+'/6';
+   $('liveReadout').textContent=(liveInputNotice?liveInputNotice+'\n':'')+q.message+'\n'+'当前人物 '+Story.names[liveActor]+' · '+routeText+' · 余 '+q.players[liveActor].queued+' 路点'+(currentRoute.reason?' · '+currentRoute.reason:'')+'\n'+'运输轴 '+carrier+' · '+heldFixture+' · '+(cargo?'载第 '+cargo+' 芯':'无载芯')+'\n'+'芯片 '+s.chipsIn+'/3 · '+Story.names[liveActor]+' 能力 '+q.players[liveActor].charges+'/2 · '+(q.skill?'剩 '+Math.max(0,q.skill.until-s.elapsed).toFixed(1)+'s':'未释放')+'\n'+'翻板 '+Math.round(q.flip/.95*100)+'% · 布端 '+Object.keys(q.cloth).length+'/3 · 爪 '+(q.pawPressed?'压实':'未压')+' · 空轴 '+(q.probeDone?'往返完成':q.probeIn?'进入':'未探')+' · 首芯 '+q.first.state+' · 第二芯 '+q.second.stage+'／倒卷 '+q.second.turns.toFixed(2)+'圈'+(q.third?' · 第三芯 '+q.third.stage:'')+'\n出局 '+s.outCount+' · 救援 '+s.rescue.progress.toFixed(2)+'/45s · 挡板 '+Math.round((q.pod.door-.005)*1000)+'mm'+(q.pod.green?' · 绿灯':'')+'\n钥 '+(s.keyInserted?'已插':s.keyTakenBy?'持有人 '+Story.names[s.keyTakenBy]:s.keyReady?'已解锁':'未解锁')+' · 本人掌印 '+Object.values(s.palms).filter(v=>v!=null).length+'/6';
    $('phase').textContent=s.phase==='prep'?'实体互动 · 准备 '+Math.ceil(s.prepLeft)+'s':s.phase==='gap'?'实体互动 · 空一秒':'实体互动 · '+(s.phase==='running'?'进行中':s.phase);
    $('clock').textContent=s.clock;$('summary').textContent=q.message+' · 芯片 '+s.chipsIn+'/3';
   }
   function startLive(mode){
+    liveInputTrace=[];liveInputNotice='';
     liveMode=true;storyMode=false;storyPlaying=false;clockOn=false;clearScout();coldOpen=false;storyActor='';
     livePaths=false;clearLivePaths();entryDoorView.change(false);live.reset(mode);finalLive.reset();applyCameraPreset(mode==='third'?'cup_floor':mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
     return true;
@@ -368,6 +393,7 @@
    if(cmd==='startThird'&&window.EP01ThirdLive)return startLive('third');if(cmd==='startDesk')return startLive('desk');if(cmd==='startLocal')return startLive('local');if(cmd==='startFull')return startLive('full');
    if(cmd==='exit'){leaveLive();selectBeat('07');return true}
    if(!liveMode)return false;
+   liveInputNotice='';
    if(cmd==='paths'){livePaths=!livePaths;drawLivePaths(true);refreshLive();return true;}
    if(cmd==='focus'||cmd==='focusOff'){
      if(cmd==='focusOff'||liveFocus){liveFocus=false;applyCameraPreset(activeCamId);refreshLive();return true;}
@@ -386,6 +412,10 @@
    if(r.ok){const done=liveRender();if(done)r=done;if(r.ok)liveRender();}refreshLive();return !!r.ok;
   }
   function liveActionRows(){return [...new Map([...window.EP01FirstLive.actions,...(window.EP01FirstLive.moves||[]),...window.EP01FinalLive.moves,...window.EP01FinalLive.actions].map(x=>[x[0],x])).values()] }
+  // Read-only input trace for actual UI verification. It never changes a rule,
+  // actor position, collision threshold, or destination.
+  let liveInputTrace=[],liveInputNotice='';
+  function noteLiveInput(event,extra={}){liveInputTrace.push({type:event.type,x:event.clientX,y:event.clientY,pointerId:event.pointerId,actor:liveActor,...extra});if(liveInputTrace.length>24)liveInputTrace.shift();}
   function initLive(){
    for(let id of Story.ids){for(let dst of [$('liveActor'),$('liveReceiver')]){let o=document.createElement('option');o.value=id;o.textContent=Story.names[id];dst.appendChild(o)}}
    $('liveReceiver').value=liveReceiver;$('liveActor').onchange=e=>liveCommand('actor',e.target.value);$('liveReceiver').onchange=e=>liveCommand('receiver',e.target.value);
@@ -394,10 +424,23 @@
    $('liveFocus')?.addEventListener('click',()=>liveCommand('focus'));
    $('liveStart').onclick=()=>liveCommand('startLocal');$('liveFull').onclick=()=>liveCommand('startFull');$('liveDesk').onclick=()=>liveCommand('startDesk');if($('liveThird'))$('liveThird').onclick=()=>liveCommand('startThird');
    $('liveBody').addEventListener('click',e=>{let c=e.target.closest('[data-live]')?.dataset.live;if(c)liveCommand(c)});
-   let down=null;const c=renderer.domElement;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-   c.addEventListener('pointerup',e=>{if(!liveMode||walkView?.active||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;let box=c.getBoundingClientRect(),v=new T.Vector2((e.clientX-box.left)/box.width*2-1,-(e.clientY-box.top)/box.height*2+1);liveRay.setFromCamera(v,camera);
-     const floorObjects=['floorSupport','floor12cmBoards','rug','greenMat'].map(n=>world.root.getObjectByName(n)).filter(Boolean),hit=liveRay.intersectObjects(floorObjects,true)[0];
-     if(hit){live.clickWalk(liveActor,[hit.point.x,hit.point.z]);refreshLive()}
+   let down=null;const c=renderer.domElement;
+   document.addEventListener('pointerdown',e=>{if(liveMode&&!walkView?.active)noteLiveInput(e,{surface:e.target===c?'canvas':e.target?.id||e.target?.tagName||'other'});},{capture:true});
+   document.addEventListener('pointerup',e=>{if(liveMode&&!walkView?.active&&e.target!==c)noteLiveInput(e,{surface:e.target?.id||e.target?.tagName||'other',result:'outside-canvas-event'});},{capture:true});
+   c.addEventListener('pointerdown',e=>{if(!liveMode||walkView?.active||!e.isPrimary||e.button!==0){down=null;return;}down={x:e.clientX,y:e.clientY,id:e.pointerId};});
+   c.addEventListener('pointercancel',e=>{if(down?.id===e.pointerId){noteLiveInput(e,{result:'cancelled'});down=null;}});
+   c.addEventListener('pointerup',e=>{
+     const start=down;down=null;
+     if(!liveMode||walkView?.active)return;
+     if(!start||start.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>4){noteLiveInput(e,{result:'not-a-click'});return;}
+     const box=c.getBoundingClientRect();if(box.width<=0||box.height<=0||e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom){noteLiveInput(e,{result:'outside-canvas'});return;}
+     const v=new T.Vector2((e.clientX-box.left)/box.width*2-1,-(e.clientY-box.top)/box.height*2+1);
+     // Raycast current actual camera, not a stale matrix from a previous
+     // rendered frame (particularly immediately after a view selection).
+     camera.updateMatrixWorld(true);world.root.updateWorldMatrix(true,true);floorRay.near=0;floorRay.far=Infinity;floorRay.setFromCamera(v,camera);
+     const floorObjects=['floorSupport','floor12cmBoards','rug','greenMat'].map(n=>world.root.getObjectByName(n)).filter(Boolean),hit=floorRay.intersectObjects(floorObjects,true)[0];
+     if(!hit){liveInputNotice='未命中可步行地面；请从正面或俯视机位重新点选。';noteLiveInput(e,{result:'no-floor'});refreshLive();return;}
+     const goal=[hit.point.x,hit.point.z],r=live.clickWalk(liveActor,goal);liveInputNotice=r.ok?'':'未能开始步行：'+(r.reason||'当前动作不可移动');noteLiveInput(e,{result:r.ok?'route-requested':'route-refused',floor:hit.object.name,goal,reason:r.reason||null});refreshLive();
    });
   }
 
@@ -650,7 +693,7 @@
       if(movingWalk&&renderMs<29&&fastFrames>=12&&walkRatio<basePixelRatio){walkRatio=Math.min(basePixelRatio,walkRatio*1.12);renderer.setPixelRatio(walkRatio);fastFrames=0;dirty=true;}
       if(!movingWalk&&walkRatio!==basePixelRatio){walkRatio=basePixelRatio;renderer.setPixelRatio(basePixelRatio);dirty=true;}
     }
-    if (dirty) {const t=performance.now();renderer.render(scene, camera);renderMs=performance.now()-t;const interval=Math.max(renderMs,rawDt*1000);slowFrames=interval>75?slowFrames+1:0;fastFrames=interval<29?fastFrames+1:0;dirty = false; }
+    if (dirty) {const t=performance.now();updateNativeContact();renderer.render(scene, camera);renderMs=performance.now()-t;const interval=Math.max(renderMs,rawDt*1000);slowFrames=interval>75?slowFrames+1:0;fastFrames=interval<29?fastFrames+1:0;dirty = false; }
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
@@ -708,7 +751,7 @@
     return true;
   }
 
-  function captureFullQuality(){const r=renderer.getPixelRatio();if(r!==basePixelRatio)renderer.setPixelRatio(basePixelRatio);renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');if(r!==basePixelRatio){renderer.setPixelRatio(r);dirty=true;}return data;}
+  function captureFullQuality(){const r=renderer.getPixelRatio();if(r!==basePixelRatio)renderer.setPixelRatio(basePixelRatio);updateNativeContact();renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');if(r!==basePixelRatio){renderer.setPixelRatio(r);dirty=true;}return data;}
   window.EP01 = {
     ready: true, version: 'V6', scene: 'ep01',
     game,
@@ -725,7 +768,7 @@
     invoke,
     capture: captureFullQuality,
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
-    propConstruction,physicalOptics,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
+    liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
   window.__OWCapture = { kind: 'ep01', ready: true, capture: captureFullQuality };
 

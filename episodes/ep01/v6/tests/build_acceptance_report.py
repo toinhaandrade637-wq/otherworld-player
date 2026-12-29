@@ -73,6 +73,19 @@ for proof_path in sorted((E/'free-orders').glob('*/actual-order-*-proof.json.gz'
  except (ValueError,KeyError,TypeError, OSError):continue
 historic=(['123'] if sole_game_ok else [])+[a['order'] for a in orders]
 gates.append(gate('free-orders','全部六种实际自由取芯顺序','partial',{'controllerPreflight':6,'historicalActualFullPermutations':sorted(set(historic)),'actualRuns':orders,'note':'不同frozen源的真实验收不继承给新候选；当前正式六序须在最终一致源上复核，控制器预飞与分场夹具不算真实局'},'123/132/213/231/312/321分别真实完成，不能把夹具算验收','evidence/free-orders'))
+# Current integration must pass separate ownership/geometry/visual gates.
+matrix=load(E/'free-orders/six-actual-permutations-versioned-matrix.json')
+door8=load(E/'round8-door-candidate/v4-actual-webgl-proof.json.gz')
+materials8=load(E/'round8-material-candidate/actual-grade56-567-webgl-proof.json.gz')
+mechanics8=load(E/'round8-mechanics/scope.json')
+gates.append(gate('r8-object-lifecycle','道具全流转与实时实体所有权','partial',{'historicalVersionedRuns':len(matrix.get('rows',[])),'independentLocalMechanicsEvidence':bool(mechanics8),'unresolved':['软布重抓及长度约束','真实归鞋全身与衣物','导演拾取支撑姿态','统一源完整六序道具网格覆盖']},'每件使用道具初始→掌触拾取/交接→支撑和载运→合法使用/释放→最终实际落点，人物手脚身体无违规穿透与瞬移，唯一可见实体及真实所有权','tests/R8_FULL_QUALITY_GATE.md'))
+gates.append(gate('r8-combined-visual','统一当前源实际整屋质感和物理动线','partial',{'doorV4TechnicalEvidence':door8.get('status'),'materialABTechnicalEvidence':materials8.get('status'),'note':'独立真实A/B不是当前全部组合通过；织物摩尔纹候选拒绝，隐藏承重铰接、实鞋归还、猫全动画、实际指针和目标设备待复验'},'最终一致源全屋真实自主步行及材质实景核验、近景可审查、零关键错误、用户满意','tests/R8_FULL_QUALITY_GATE.md'))
+ui8=load(E/'round8-ui-candidate/actual-after-fix-proof.json.gz')
+gates.append(gate('r8-ui-candidate','真实点地行走、按键和不同窗口独立复验',yes(ui8.get('status')=='PASS' and not ui8.get('errors')) if ui8 else 'pending',{'candidate':ui8.get('candidate'),'sourceManifestSHA256':ui8.get('sourceManifestSHA256'),'scope':'isolated current R8 UI candidate, not later final source matrix'},'真实前3地面点/物理轴阻挡/同局第4点击行走/障碍恢复；普通RAF真实键鼠、松键停止及可见UI入口/退出，800×450、1280×720、390×844','evidence/round8-ui-candidate/actual-after-fix-proof.json.gz'))
+v4ui=load(E/'round8-door-candidate/actual-portal/door-real-input-proof.json')
+v4gallery=load(E/'round8-default-real/21-station-versioned-proof.json')
+gates.append(gate('r8-door-input','当前V4真实门实体键鼠开闭与前厅返程',yes(v4ui.get('status')=='PASS' and v4ui.get('clockAndRuleUnchanged') and not v4ui.get('errors')) if v4ui else 'pending',{'actualMilestones':len(v4ui.get('milestones',[])),'note':'当前整合候选单项真实输入；初次仅等待lastStop而超时，实际前向体积探针及持续W主轴停止复跑通过'},'实体关门挡人、扫掠拒绝、开门后实际键鼠前厅纵深往返、关闭后同UUID与射线及主钟复核','evidence/round8-door-candidate/actual-portal/door-real-input-proof.json'))
+gates.append(gate('r8-gallery','当前默认21真实机位分批实际图','partial',{'actualStationCount':v4gallery.get('completeStationCount',0),'scope':v4gallery.get('scope')},'同实际场景、统一候选源并区分分批证据；目标设备连续运行性能、人工视觉及全部实体还需最终验收','evidence/round8-default-real/21-station-versioned-proof.json'))
 out={'scope':'evidence checklist, not visual acceptance score','formalAcceptance':'not_ready' if any(x['status']!='passed' for x in gates) else 'review_required','explanation':'必须全部重要门槛通过且人工视觉审查满意，不能以部分通过的平均分替代。','gates':gates}
 a.output.parent.mkdir(parents=True,exist_ok=True)
 a.output.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')

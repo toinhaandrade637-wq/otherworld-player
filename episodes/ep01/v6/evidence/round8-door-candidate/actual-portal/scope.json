@@ -1,0 +1,6 @@
+{
+  "scope": "Actual current R8 candidate on public EP07 V44 parent: user input with actual door real-world collisions, return and restore; no clock/actor injection. Initial test waiting for lastStop timed out despite possible tangential sliding; explicit closed-door-volume and principal axis motion check rerun passed. Actual held probe has zero principal-axis advance.",
+  "proofSHA256": "2697d7c2ad7e9f515effea27a2a132f84763eebd977282962c6b76897119bc78",
+  "initialPartialProofSHA256": "ea4b4595c888d01243ade3600fd85654a5e7976ee835b3f62004d6ed5508064e",
+  "sourceManifest": "../../round8-default-real/source.sha256"
+}

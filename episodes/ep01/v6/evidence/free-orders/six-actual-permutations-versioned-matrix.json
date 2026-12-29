@@ -1,0 +1,335 @@
+{
+  "scope": "Six independent complete actual public games on explicitly labeled prior candidates. Four exact R7/R11/V41; two older freeze sources. No claim that all six are same latest revision or that there are no defects. 213/231 independently reproduced initial desk turning grip reach failure and normal same-game regrasp. Candidate future R13 still needs separate actual validation.",
+  "rows": [
+    {
+      "order": "123",
+      "candidate": "earlier Round5/6 integrated actual, older cat/actor/logic, not R7 exact",
+      "seconds": 1492.9,
+      "remainingSeconds": 307.1,
+      "publicActions": 191,
+      "observedSteps": 20068,
+      "pageErrors": 0,
+      "normalRecovery": "actual intended full 45s rescue and actual out→exit, not technical fixture",
+      "evidenceSummarySHA256": "fa99fca2a843d667b913650b59734219dbf7c8482bf0ea36dd3a41e2043b6f0d"
+    },
+    {
+      "order": "132",
+      "candidate": "R7/R11/V41 grade3 v3",
+      "seconds": 1447.9750000005126,
+      "remainingSeconds": 352.02499999948736,
+      "actualScorePoints": [
+        {
+          "id": 1,
+          "t": 256.6749999999839,
+          "chips": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": 3,
+          "t": 794.5750000001166,
+          "chips": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": 2,
+          "t": 1261.9000000003998,
+          "chips": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "publicActions": 176,
+      "observedSteps": 19469,
+      "pageErrors": 0,
+      "outCount": 0,
+      "normalRecovery": null,
+      "evidenceSummarySHA256": "0ed08a9871b8dc3a884a68a11e8856aefaa17519b4437c65f384e78fc1630635"
+    },
+    {
+      "order": "213",
+      "candidate": "R7/R11/V41 grade3 v3",
+      "seconds": 1564.9750000005836,
+      "remainingSeconds": 235.02499999941642,
+      "actualScorePoints": [
+        {
+          "id": 2,
+          "t": 561.9249999999755,
+          "chips": [
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": 1,
+          "t": 875.5000000001656,
+          "chips": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": 3,
+          "t": 1413.4000000004917,
+          "chips": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "publicActions": 181,
+      "observedSteps": 21029,
+      "pageErrors": 0,
+      "outCount": 0,
+      "normalRecovery": {
+        "scope": "documented normal public re-position/re-grasp, no state edits/reset, no contact threshold changed",
+        "reason": "deskUnwind handle phase shifted after 0.2925 turns; regrip failed at old 20.403mm horizontal stance",
+        "tRejected": 339.09999999997143,
+        "previousTurns": 0.29250000000000004,
+        "spool": {
+          "p": [
+            3.47,
+            1.339
+          ],
+          "yaw": 2.7215537433562567,
+          "spin": -4066.2360193168556,
+          "motion": null,
+          "holder": null,
+          "binding": "desk",
+          "cargo": null,
+          "dockYaw": null,
+          "gripU": 1,
+          "dockTarget": [
+            4.032,
+            1.558
+          ],
+          "dockWait": 0
+        },
+        "oldJi": [
+          3.495707138424127,
+          1.3283115239438446
+        ],
+        "actualReposition": {
+          "t": 339.09999999997143,
+          "id": "ji",
+          "op": "deskDrive",
+          "success": true,
+          "expected": null,
+          "msg": "纪衡开始独立步行",
+          "stage": "unwinding",
+          "thirdStage": "waiting",
+          "spool": [
+            3.47,
+            1.339
+          ],
+          "p": [
+            3.495707138424127,
+            1.3283115239438446
+          ],
+          "count": 0,
+          "blocked": null,
+          "diagnostic": null,
+          "plannedRoute": [
+            [
+              3.4925861297054572,
+              1.3269176214734066
+            ]
+          ]
+        },
+        "newJi": [
+          3.4925861297054572,
+          1.3269176214734066
+        ],
+        "movedMetres": 0.0034181368490899663,
+        "computedTargetXZ": [
+          3.477863697841122,
+          1.3184176214734067
+        ],
+        "oldDistanceMetres": 0.020402884059215132,
+        "newDistanceMetres": 0.017,
+        "successReachedTwoTurnsSeconds": 348.09999999997007,
+        "actualDynamicContactErrors": [
+          0.0010461277864294313,
+          0.0008310522308936281,
+          0.0009932687922874957
+        ]
+      },
+      "evidenceSummarySHA256": "5881a884b8585f31594fa982931b6c89755e9da86797a2cff823c9e7851c0ec7"
+    },
+    {
+      "order": "231",
+      "candidate": "R7/R11/V41 grade3 v3",
+      "seconds": 1435.9750000005054,
+      "remainingSeconds": 364.02499999949464,
+      "actualScorePoints": [
+        {
+          "id": 2,
+          "t": 561.9249999999755,
+          "chips": [
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": 3,
+          "t": 1060.825000000278,
+          "chips": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": 1,
+          "t": 1338.4000000004462,
+          "chips": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "publicActions": 181,
+      "observedSteps": 19309,
+      "pageErrors": 0,
+      "outCount": 0,
+      "normalRecovery": {
+        "scope": "independently reproduced identical actual initial desk rotation contact break; documented normal public re-position/re-grasp, no state edits/reset, no contact threshold changed",
+        "reason": "deskUnwind handle phase shifted after 0.2925 turns; regrip failed at old 20.403mm horizontal stance",
+        "tRejected": 339.09999999997143,
+        "previousTurns": 0.29250000000000004,
+        "spool": {
+          "p": [
+            3.47,
+            1.339
+          ],
+          "yaw": 2.7215537433562567,
+          "spin": -4066.2360193168556,
+          "motion": null,
+          "holder": null,
+          "binding": "desk",
+          "cargo": null,
+          "dockYaw": null,
+          "gripU": 1,
+          "dockTarget": [
+            4.032,
+            1.558
+          ],
+          "dockWait": 0
+        },
+        "oldJi": [
+          3.495707138424127,
+          1.3283115239438446
+        ],
+        "actualReposition": {
+          "t": 339.09999999997143,
+          "id": "ji",
+          "op": "deskDrive",
+          "success": true,
+          "expected": null,
+          "msg": "纪衡开始独立步行",
+          "stage": "unwinding",
+          "thirdStage": "waiting",
+          "spool": [
+            3.47,
+            1.339
+          ],
+          "p": [
+            3.495707138424127,
+            1.3283115239438446
+          ],
+          "count": 0,
+          "blocked": null,
+          "diagnostic": null,
+          "plannedRoute": [
+            [
+              3.4925861297054572,
+              1.3269176214734066
+            ]
+          ]
+        },
+        "newJi": [
+          3.4925861297054572,
+          1.3269176214734066
+        ],
+        "movedMetres": 0.0034181368490899663,
+        "computedTargetXZ": [
+          3.477863697841122,
+          1.3184176214734067
+        ],
+        "oldDistanceMetres": 0.020402884059215132,
+        "newDistanceMetres": 0.017,
+        "successReachedTwoTurnsSeconds": 348.09999999997007,
+        "actualDynamicContactErrors": [
+          0.0010461277864294313,
+          0.0008310522308936281,
+          0.0009932687922874957
+        ]
+      },
+      "evidenceSummarySHA256": "733f9c192de0ded6312ca3a284175e6d28f1ee80f657bde158e2edc83774f181"
+    },
+    {
+      "order": "312",
+      "candidate": "R7/R11/V41 grade3 v3",
+      "seconds": 1534.9750000005654,
+      "remainingSeconds": 265.0249999994346,
+      "actualScorePoints": [
+        {
+          "id": 3,
+          "t": 531.9999999999574,
+          "chips": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": 1,
+          "t": 809.5750000001257,
+          "chips": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": 2,
+          "t": 1348.9000000004526,
+          "chips": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "publicActions": 176,
+      "observedSteps": 20629,
+      "pageErrors": 0,
+      "outCount": 0,
+      "normalRecovery": null,
+      "evidenceSummarySHA256": "444b04ef26bf458b2926c172110e855769dba3a13d89a28b7d8874c948e58a03"
+    },
+    {
+      "order": "321",
+      "candidate": "earlier exact native paw/shortcoat V1 frozen, grade2, not R7 exact",
+      "seconds": 1413.4750000004917,
+      "remainingSeconds": 386.5249999995083,
+      "publicActions": 177,
+      "observedSteps": 19009,
+      "pageErrors": 0,
+      "outCount": 0,
+      "evidenceSummarySHA256": "c8b61ef2f1f0182e56c6c4934b58a5b52567ad830d56fe60a50d8a26da6baa3c"
+    }
+  ]
+}

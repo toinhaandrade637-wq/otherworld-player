@@ -1,0 +1,15 @@
+{
+  "scope": "Actual independent short first and second local browser runs on frozen candidate, NOT a whole game, NOT exact integrated R8; original failed desk pointer attempts retained separately.",
+  "proofs": {
+    "first-complete-then-camera-harness-failed": {
+      "rawSha256": "2c0d48fa30363f074d0fc188fe6f3940cba95f5371cc3375e7ff6020e55a893e",
+      "gzipSha256": "b6ed7dcbb2c8a086ca0dab8b0c7edb4838fa5f4f227153408dfb98673215f595",
+      "scope": "First local chip complete; subsequent independent desk test stopped before an input due to camera harness matrix."
+    },
+    "desk-complete": {
+      "rawSha256": "5fb2877cfb7ac17c8761c8c7f80b3597150c7630048b52cf944ae2d458aaf6a3",
+      "gzipSha256": "a54c630bc53b875fcfff78e84fadd9416fc85dffe9520a0322fe59e97dcbe4d4",
+      "scope": "Separate local second chip full route, real obstruction, 0.2925 turn interrupted and direct same-foot regrip; original threshold."
+    }
+  }
+}

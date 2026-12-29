@@ -1,0 +1,446 @@
+{
+  "scope": "native Three source-dimension fixture with exact original physical side hinges, new true drilled sockets and pin geometry; no full-scene GPU",
+  "concealed": {
+    "ok": true,
+    "version": "native-offset-concealed-pivot-candidate-v1",
+    "clearOpening": [
+      1.5,
+      2.26
+    ],
+    "sameAxis": true,
+    "leaves": [
+      {
+        "pivot": "eastDoorPivotNorth",
+        "axis": [
+          -0.723,
+          0
+        ],
+        "bearingInnerRadius": 0.008,
+        "pinRadius": 0.0075,
+        "radialClearance": 0.0005,
+        "lowerPinEngagement": 0.012,
+        "upperPinEngagement": 0.022,
+        "lowerBearingRange": [
+          -0.021,
+          0.003
+        ],
+        "baseRange": [
+          -0.039,
+          -0.015
+        ],
+        "upperBearingRange": [
+          2.2609999999999997,
+          2.3129999999999997
+        ],
+        "lowerThrustClearance": 0.00005,
+        "embeddedStrap": [
+          0.072,
+          0.006,
+          0.033
+        ],
+        "pinOnExactOriginalAxis": true
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "axis": [
+          0.723,
+          0
+        ],
+        "bearingInnerRadius": 0.008,
+        "pinRadius": 0.0075,
+        "radialClearance": 0.0005,
+        "lowerPinEngagement": 0.012,
+        "upperPinEngagement": 0.022,
+        "lowerBearingRange": [
+          -0.021,
+          0.003
+        ],
+        "baseRange": [
+          -0.039,
+          -0.015
+        ],
+        "upperBearingRange": [
+          2.2609999999999997,
+          2.3129999999999997
+        ],
+        "lowerThrustClearance": 0.00005,
+        "embeddedStrap": [
+          0.072,
+          0.006,
+          0.033
+        ],
+        "pinOnExactOriginalAxis": true
+      }
+    ],
+    "removedVisibleSideAssembly": [
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorHingeBarrel"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorLeafHingePlate"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "old barrel cap"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorHingeBarrel"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorLeafHingePlate"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "old barrel cap"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorHingeBarrel"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "eastDoorLeafHingePlate"
+      },
+      {
+        "pivot": "eastDoorPivotNorth",
+        "name": "old barrel cap"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorHingeBarrel"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorLeafHingePlate"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "old barrel cap"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorHingeBarrel"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorLeafHingePlate"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "old barrel cap"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorHingeBarrel"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "eastDoorLeafHingePlate"
+      },
+      {
+        "pivot": "eastDoorPivotSouth",
+        "name": "old barrel cap"
+      },
+      {
+        "name": "eastDoorJambHingePlate",
+        "parent": "eastDoubleLeafDoor"
+      },
+      {
+        "name": "eastDoorJambHingePlate",
+        "parent": "eastDoubleLeafDoor"
+      },
+      {
+        "name": "eastDoorJambHingePlate",
+        "parent": "eastDoubleLeafDoor"
+      },
+      {
+        "name": "eastDoorJambHingePlate",
+        "parent": "eastDoubleLeafDoor"
+      },
+      {
+        "name": "eastDoorJambHingePlate",
+        "parent": "eastDoubleLeafDoor"
+      },
+      {
+        "name": "eastDoorJambHingePlate",
+        "parent": "eastDoubleLeafDoor"
+      }
+    ],
+    "mechanicalLoadPath": "bottom pin/thrust collar/annular bearing/embedded plate; upper pin/annular guide/header; original jamb/wood thickness unchanged",
+    "headerActualSocketHole": true,
+    "thresholdActualSocketHole": true,
+    "finishes": {
+      "pull": "warm lower-contrast satin bronze candidate",
+      "wood": "warmer vertical licensed oak veneer, no baked height gradient"
+    }
+  },
+  "sweepBefore": [
+    0.7214093775373224,
+    0.7214093775373224
+  ],
+  "sweepAfter": [
+    0.7214093775373224,
+    0.7214093775373224
+  ],
+  "originalFrameEnvelopeUnchanged": true,
+  "sockets": [
+    {
+      "pivot": "eastDoorPivotNorth",
+      "emptyHeader": [],
+      "emptyThreshold": [],
+      "solidHeader": [
+        0.020000000149011488
+      ],
+      "solidThreshold": [
+        0.016999999986961483
+      ],
+      "positions": [
+        {
+          "deg": 0,
+          "lower": [
+            7.932,
+            0.011,
+            2.8770000000000002
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            2.8770000000000002
+          ]
+        },
+        {
+          "deg": 15,
+          "lower": [
+            7.932,
+            0.011,
+            2.8770000000000002
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            2.8770000000000002
+          ]
+        },
+        {
+          "deg": 45,
+          "lower": [
+            7.932,
+            0.011,
+            2.8770000000000002
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            2.8770000000000002
+          ]
+        },
+        {
+          "deg": 90,
+          "lower": [
+            7.932,
+            0.011,
+            2.8770000000000002
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            2.8770000000000002
+          ]
+        },
+        {
+          "deg": 92,
+          "lower": [
+            7.932,
+            0.011,
+            2.8770000000000002
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            2.8770000000000002
+          ]
+        }
+      ]
+    },
+    {
+      "pivot": "eastDoorPivotSouth",
+      "emptyHeader": [],
+      "emptyThreshold": [],
+      "solidHeader": [
+        0.020000000149011488
+      ],
+      "solidThreshold": [
+        0.016999999986961483
+      ],
+      "positions": [
+        {
+          "deg": 0,
+          "lower": [
+            7.932,
+            0.011,
+            4.323
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            4.323
+          ]
+        },
+        {
+          "deg": 15,
+          "lower": [
+            7.932,
+            0.011,
+            4.323
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            4.323
+          ]
+        },
+        {
+          "deg": 45,
+          "lower": [
+            7.932,
+            0.011,
+            4.323
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            4.323
+          ]
+        },
+        {
+          "deg": 90,
+          "lower": [
+            7.932,
+            0.011,
+            4.323
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            4.323
+          ]
+        },
+        {
+          "deg": 92,
+          "lower": [
+            7.932,
+            0.011,
+            4.323
+          ],
+          "upper": [
+            7.932,
+            2.26,
+            4.323
+          ]
+        }
+      ]
+    }
+  ],
+  "closedInlayProfileUnchanged": true,
+  "actualStructuralRays": [
+    {
+      "a": 0,
+      "z": 3.5,
+      "hits": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "z": 3.6,
+      "hits": []
+    },
+    {
+      "a": 0,
+      "z": 3.7,
+      "hits": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 1.0085000008046627
+        }
+      ]
+    },
+    {
+      "a": 15,
+      "z": 3.5,
+      "hits": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088221
+        }
+      ]
+    },
+    {
+      "a": 15,
+      "z": 3.6,
+      "hits": []
+    },
+    {
+      "a": 15,
+      "z": 3.7,
+      "hits": [
+        {
+          "name": "eastDoorLeafWood",
+          "d": 0.8407386637088212
+        }
+      ]
+    },
+    {
+      "a": 45,
+      "z": 3.5,
+      "hits": []
+    },
+    {
+      "a": 45,
+      "z": 3.6,
+      "hits": []
+    },
+    {
+      "a": 45,
+      "z": 3.7,
+      "hits": []
+    },
+    {
+      "a": 90,
+      "z": 3.5,
+      "hits": []
+    },
+    {
+      "a": 90,
+      "z": 3.6,
+      "hits": []
+    },
+    {
+      "a": 90,
+      "z": 3.7,
+      "hits": []
+    },
+    {
+      "a": 92,
+      "z": 3.5,
+      "hits": []
+    },
+    {
+      "a": 92,
+      "z": 3.6,
+      "hits": []
+    },
+    {
+      "a": 92,
+      "z": 3.7,
+      "hits": []
+    }
+  ]
+}

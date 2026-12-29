@@ -715,6 +715,48 @@
     /* ================= 茶几区 ================= */
     {
       const ot = ob('orange_table');
+      const tablesCandidate=new URLSearchParams(globalThis.location?.search||'').get('tables')==='1';
+      function tableFinishMaps(kind){
+        const N=384,field=new Float32Array(N*N),color=new Float32Array(N*N),rough=new Float32Array(N*N),red=kind==='red',metal=kind==='rim';
+        const hash=(x,y,s)=>{let h=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d)^Math.imul(s|0,0x165667b1);return((h^(h>>>16))>>>0)/4294967295;};
+        const noise=(u,v,nx,ny,seed)=>{let x=u*nx,y=v*ny,i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b);const at=(i,j)=>hash((i%nx+nx)%nx,(j%ny+ny)%ny,seed);return(at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b;};
+        for(let y=0;y<N;y++)for(let x=0;x<N;x++){let u=x/N,v=y/N,k=y*N+x,cloud=noise(u,v,7,9,9),fine=noise(u,v,104,96,19),pin=noise(u,v,161,142,31),polish=noise(u,v,28,12,37),wipe=noise(u,v,11,58,61);
+          color[k]=5*(cloud-.5)+2.7*(fine-.5)+1.8*(pin-.5);
+          field[k]=metal?.000025*(noise(u,v,154,5,89)-.5)+.000013*(pin-.5):.000052*(fine-.5)+.000021*(pin-.5)+.000011*(wipe-.5);
+          rough[k]=(red?116:metal?112:132)+28*(cloud-.5)+19*(polish-.5)+11*(fine-.5);}
+        function mk(mode){const t=canvasTex(N,N,(g,w,h)=>{let im=g.createImageData(w,h),a=im.data,at=(x,y)=>field[((y+N)%N)*N+(x+N)%N];for(let y=0;y<N;y++)for(let x=0;x<N;x++){let k=y*N+x,i=k*4,d=color[k];
+          if(mode==='color'){let c=red?[170,62,30]:metal?[61,57,53]:[41,38,36];a[i]=c[0]+d;a[i+1]=c[1]+d*(red?.69:.96);a[i+2]=c[2]+d*(red?.42:.91);}
+          else if(mode==='normal'){let dx=(at(x+1,y)-at(x-1,y))/(.12/N*2),dy=(at(x,y+1)-at(x,y-1))/(.12/N*2),q=1/Math.hypot(dx,dy,1);a[i]=128-127*dx*q;a[i+1]=128-127*dy*q;a[i+2]=128+127*q;}
+          else a[i]=a[i+1]=a[i+2]=rough[k];a[i+3]=255;}g.putImageData(im,0,0);},[mode==='normal'?2:1,mode==='normal'?2:1]);if(mode!=='color')t.colorSpace=T.NoColorSpace;t.needsUpdate=true;return t;}
+        return{map:mk('color'),normalMap:mk('normal'),roughnessMap:mk('rough')};
+      }
+      // Use metric Cartesian grain for round horizontal faces (no polar
+      // fan), cylindrical wrapping for the tall pedestal/banded wall.
+      function tableFinishUV(o,flat=false){let g=o.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,maxR=0;for(let i=0;i<P.count;i++)maxR=Math.max(maxR,Math.hypot(P.getX(i),P.getZ(i)));
+        const turns=Math.max(1,Math.round(2*PI*maxR/.24));
+        for(let i=0;i<U.count;i++){if(flat||Math.abs(N.getY(i))>.86)U.setXY(i,P.getX(i)/.24+.43,P.getZ(i)/.24+.31);else U.setXY(i,U.getX(i)*turns+.13,P.getY(i)/.24+.23);}U.needsUpdate=true;return o;}
+      if(tablesCandidate){
+      // Reference low orange lacquer table: uninterrupted round top and
+      // load-bearing cylindrical pedestal. No jagged AI-generated top.
+      const orangeTable=new T.Group();orangeTable.name='orangeTableStructure';add(orangeTable);
+      // Real satin lacquer/enamel: low-frequency spray/hand polishing
+      // variation, 20–55um orange-peel microrelief and independent
+      // roughness, not smooth plastic or a bright printed highlight.
+      const orangeLacquer=new T.MeshPhysicalMaterial({name:'ochreTableLacquer',color:0xffffff,...tableFinishMaps('red'),roughness:1,metalness:0,specularIntensity:.70,clearcoat:.24,clearcoatRoughness:.36,envMapIntensity:.48});orangeLacquer.normalScale.set(.53,.53);
+      // Painted wood pedestal and separately fitted circular top: the load
+      // runs through the actual flared foot and tabletop mounting flange.
+      cyl(.214,.22,.009,M(0x3c3129,.92),ot.x,.0105,ot.z,64,orangeTable).name='orangeTableFeltFoot';
+      tableFinishUV(lathe([[0,0],[.208,0],[.229,.014],[.227,.036],[.209,.15],[.197,.30],[.205,.407],[.22,.422],[0,.422]],orangeLacquer,ot.x,.0149,ot.z,80,orangeTable)).name='orangeTablePaintedPedestal';
+      cyl(.182,.192,.012,M(0x98523b,.76),ot.x,.429,ot.z,64,orangeTable).name='orangeTableMountingPlate';
+      for(let i=0;i<6;i++){let a=i*PI/3;cyl(.006,.006,.003,M(0x6f6050,.51,.64),ot.x+.129*Math.cos(a),.422,ot.z+.129*Math.sin(a),12,orangeTable);}
+      tableFinishUV(lathe([[0,0],[.443,0],[.481,.006],[.494,.016],[.496,.028],[.49,.042],[.476,.049],[0,.049]],orangeLacquer,ot.x,.432,ot.z,96,orangeTable),true).name='orangeTablePaintedSolidTop';
+      // Table-top paper coaster and a single resting drinking glass; keep
+      // the original small skill target in stage-view entirely separate.
+      const clearDrink=new T.MeshPhysicalMaterial({color:0xd5e7e2,roughness:.06,transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide});
+      cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.4825,ot.z+.11,40,orangeTable).name='orangeTablePaperCoaster';
+      lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.484,ot.z+.11,48,orangeTable).name='orangeTableDrinkGlass';
+
+      }else{
       // Reference low orange lacquer table: uninterrupted round top and
       // load-bearing cylindrical pedestal. No jagged AI-generated top.
       const orangeTable=new T.Group();orangeTable.name='orangeTableStructure';add(orangeTable);
@@ -732,6 +774,8 @@
       const clearDrink=new T.MeshPhysicalMaterial({color:0xd5e7e2,roughness:.06,transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide});
       cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.483,ot.z+.11,40);
       lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.486,ot.z+.11,48,orangeTable);
+
+      }
 
       // 玻璃圆茶几
       const gt = ob('glass_table');
@@ -764,6 +808,52 @@
       for (let i = 0; i < 3; i++) sph(0.03, M(0xe8832a, 0.6), gt.x + 0.02 + (i - 1) * 0.04, 0.535, gt.z + 0.14 + (i % 2) * 0.03);
 
       const st=ob('side_table'),fb=ob('fruit_bowl'),pk=ob('pink_chair');
+      if(tablesCandidate){
+
+      const sideTable=new T.Group();sideTable.name='sideTableStructure';add(sideTable);
+      // Dark coated steel drum and separate formed dark tray. The black
+      // coating is dielectric; only rolled rim exposes dark metal.
+      const blackMaps=tableFinishMaps('black'),rimMaps=tableFinishMaps('rim');
+      const sideM=new T.MeshPhysicalMaterial({name:'blackTableSatinEnamel',color:0xffffff,...blackMaps,roughness:.94,metalness:0,specularIntensity:.78,clearcoat:.21,clearcoatRoughness:.35,envMapIntensity:.49});sideM.normalScale.set(.46,.46);
+      const rimM=new T.MeshPhysicalMaterial({name:'blackTableOxidisedRolledSteel',color:0xffffff,...rimMaps,roughness:.95,metalness:.78,specularIntensity:1,anisotropy:.34,anisotropyRotation:PI/2,envMapIntensity:.62});rimM.normalScale.set(.38,.38);
+      tableFinishUV(lathe([[0,0],[.216,0],[.229,.008],[.224,.020],[.217,.398],[.231,.409],[.235,.423],[.233,.431],[.001,.431]],sideM,st.x,.006,st.z,72,sideTable)).name='blackSideTableFormedDrum';
+      {const rim=torus(.229,.0038,rimM,st.x,.437,st.z,PI/2,0,0,sideTable);rim.name='blackSideTableRolledRim';const uv=rim.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*6,uv.getY(i));uv.needsUpdate=true;}
+      const fruitBase=sideM.clone();fruitBase.name='fruitPedestalBlackSatinEnamel';fruitBase.roughness=1;fruitBase.clearcoat=.12;
+      const fruitTray=sideM.clone();fruitTray.name='fruitTrayDarkHonedEnamel';fruitTray.color.setHex(0xd8d5d0);fruitTray.roughness=1;fruitTray.clearcoat=.16;
+      tableFinishUV(cyl(.102,.105,.164,fruitBase,fb.x,.09,fb.z,44)).name='fruitTrayPedestal';
+      // Four-millimetre felt foot fills the actual 2mm rug-side air gap.
+      cyl(.101,.103,.004,M(0x34302b,.98),fb.x,.008,fb.z,44).name='fruitTrayPedestalFeltPad';
+      tableFinishUV(cyl(.116,.116,.012,fruitBase,fb.x,.012,fb.z,48)).name='fruitTrayPedestalLowerFlange';
+      tableFinishUV(lathe([[.001,0],[.117,0],[.197,.019],[.203,.028],[.197,.036],[.178,.037],[.001,.018]],fruitTray,fb.x,.17,fb.z,64),true).name='fruitTrayFormedBasin';
+      // The peel has fine dimpled porosity, mottled rind, and a genuine
+      // recessed stem on each individually distorted orange.
+      // Real citrus pores: jittered physical submillimetre depressions
+      // with correlated rind colour, roughness and bump; independent fruit
+      // tint retained. No shiny plastic candy or stamped dot texture.
+      const peelW=512,peelH=256,peelField=new Float32Array(peelW*peelH),peelTone=new Float32Array(peelW*peelH);
+      const peelHash=(x,y,k)=>{let h=Math.imul(x+127,0x45d9f3b)^Math.imul(y+251,0x27d4eb2d)^Math.imul(k,0x165667b1);return((h^(h>>>15))>>>0)/4294967295;};
+      for(let y=0;y<peelH;y++)for(let x=0;x<peelW;x++){let u=x/peelW*112,v=y/peelH*56,i=Math.floor(u),j=Math.floor(v),dist=Infinity,str=.5;
+       for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let a=i+dx,b=j+dy,ax=(a%112+112)%112,bx=(b%56+56)%56,px=a+.22+.56*peelHash(ax,bx,3),py=b+.22+.56*peelHash(ax,bx,7),d=Math.hypot(u-px,v-py);if(d<dist){dist=d;str=.65+.35*peelHash(ax,bx,13);}}
+       let k=y*peelW+x,pore=str*Math.exp(-Math.pow(dist/.22,2));peelField[k]=pore;peelTone[k]=4.2*Math.sin(x*.041+y*.067)*Math.sin(y*.052)-8*pore+3*(peelHash(x,y,17)-.5);}
+      function peelMapOf(mode){const t=canvasTex(peelW,peelH,(g,w,h)=>{let im=g.createImageData(w,h),a=im.data;for(let k=0;k<peelField.length;k++){let i=k*4,p=peelField[k],d=peelTone[k];if(mode==='color'){a[i]=205+d;a[i+1]=119+d*.78;a[i+2]=33+d*.43;}else if(mode==='bump')a[i]=a[i+1]=a[i+2]=192-105*p;else a[i]=a[i+1]=a[i+2]=179+49*p+d*.6;a[i+3]=255;}g.putImageData(im,0,0);},[2,2]);if(mode!=='color')t.colorSpace=T.NoColorSpace;t.needsUpdate=true;return t;}
+      const orangeMat=new T.MeshPhysicalMaterial({name:'orangeRind',color:0xffffff,map:peelMapOf('color'),bumpMap:peelMapOf('bump'),roughnessMap:peelMapOf('rough'),bumpScale:.00042,roughness:1,specularIntensity:.36,envMapIntensity:.30});
+      // Actual native tray triangle fit: outer fruit formerly penetrated
+      // the sloping inside by ~9mm. Compact the six-fruit ring 6mm and
+      // seat every fruit on actual tray/underlying fruit surfaces.
+      const fruitCenters=[],seatedY=[.23173516,.23231643,.23241916,.23177277,.23185707,.23211591,.22370064,.28957454,.28954720,.28984547];
+      for(let i=0;i<7;i++){let a=i*PI/3,r=i===6?0:.077;fruitCenters.push([fb.x+Math.cos(a)*r,seatedY[i],fb.z+Math.sin(a)*r]);}
+      for(let i=0;i<3;i++){let a=(i*2+.5)*PI/3;fruitCenters.push([fb.x+Math.cos(a)*.0443,seatedY[i+7],fb.z+Math.sin(a)*.0443]);}
+      const calyx=M(0x777246,.97);
+      fruitCenters.forEach(([x,y,z],i)=>{
+        const g=new T.SphereGeometry(1,36,28),a=g.attributes.position;
+        for(let j=0;j<a.count;j++){let ax=a.getX(j),ay=a.getY(j),az=a.getZ(j),k=1+.025*Math.sin(ax*11+az*7+i)*Math.cos(ay*8-i);
+          a.setXYZ(j,.038*ax*k,.0353*ay*k-.0032*Math.exp(-22*(ax*ax+az*az))*Math.max(0,ay),.038*az*k);}
+        g.computeVertexNormals();let m=orangeMat.clone();m.color.setHex([0xffffff,0xf5e1c7,0xf7c9a3][i%3]);let o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.y=i*2.399;o.castShadow=true;o.receiveShadow=true;o.name='actualOrangeFruit';add(o);
+        for(let k=0;k<5;k++){let t=k*PI*2/5+i*.4;puffR(.0025,calyx,x+Math.cos(t)*.002,y+.0325,z+Math.sin(t)*.002,1.2,.45,.6,t);}
+      });
+
+      }else{
+
       const sideTable=new T.Group();sideTable.name='sideTableStructure';add(sideTable);
       const sideM=M(0x2d2d2a,.47,.36);
       lathe([[0,0],[.216,0],[.229,.008],[.224,.020],[.217,.398],[.231,.409],[.235,.423],[.233,.431],[.001,.431]],sideM,st.x,.006,st.z,72,sideTable);
@@ -790,6 +880,8 @@
         g.computeVertexNormals();let m=orangeMat.clone();m.color.setHex([0xffffff,0xf5e1c7,0xf7c9a3][i%3]);let o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.y=i*2.399;o.castShadow=true;o.receiveShadow=true;o.name='actualOrangeFruit';add(o);
         for(let k=0;k<5;k++){let t=k*PI*2/5+i*.4;puffR(.0025,calyx,x+Math.cos(t)*.002,y+.0325,z+Math.sin(t)*.002,1.2,.45,.6,t);}
       });
+
+      }
 
       // Pair of curved lounge chairs: an upholstered composite shell,
       // visible rim thickness and four real metal legs/ferrules.
@@ -1057,6 +1149,62 @@
       // Two small jade porcelain tea bowls, glazed inside and placed on the slab.
       const ceramic=new T.MeshPhysicalMaterial({color:0x8dafa3,roughness:.20,clearcoat:.72,clearcoatRoughness:.18,envMapIntensity:.83});
       for(let k=0;k<2;k++)lathe([[.002,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[.001,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
+      if(new URLSearchParams(globalThis.location?.search||'').get('lamp')==='1'){
+      // Native table lantern: real load-bearing socket and bulb, thin
+      // stretched woven shade with an open brass crown, actual inner wire
+      // ribs and finished cloth hems. Source lies INSIDE the actual bulb.
+      {const lx=cx+.11,lz=cz-.16,lampH=.188,sy=Y+.218,source=new T.Vector3(lx,Y+.300,lz);
+      const lamp=new T.Group();lamp.name='deskNativeLantern';add(lamp);
+      const redCeramic=M(0x704138,.82,.02,{name:'desk_lantern_satin_fired_ceramic',envMapIntensity:.19});
+      cyl(.068,.079,.023,redCeramic,lx,Y+.0115,lz,56,lamp).name='deskLanternFootCeramic';
+      cyl(.062,.062,lampH,redCeramic,lx,Y+.106,lz,56,lamp).name='deskLanternCeramicColumn';
+      for(let i=0;i<20;i++){let a=i*PI/10;rod([lx+.061*Math.cos(a),Y+.025,lz+.061*Math.sin(a)],[lx+.061*Math.cos(a),Y+.198,lz+.061*Math.sin(a)],.0031,redCeramic,lamp).name='deskLanternGlazedFlute';}
+      cyl(.034,.035,.028,bronze,lx,Y+.211,lz,32,lamp).name='deskLanternBrassShoulder';
+      const socket=M(0x696059,.88,.16,{name:'desk_lantern_oxidised_socket'});
+      cyl(.021,.022,.036,socket,lx,Y+.239,lz,32,lamp).name='deskLanternSocket';
+      cyl(.011,.012,.022,bronze,lx,Y+.265,lz,24,lamp).name='deskLanternBulbNeck';
+      const bulb=sph(.025,M(0xffe6bf,.64,0,{name:'desk_lantern_opal_bulb_glass',emissive:0xffd5a0,emissiveIntensity:.18,envMapIntensity:.12}),source.x,source.y,source.z,1,1.06,1,lamp);
+      bulb.name='deskLanternActualOpalBulb';bulb.castShadow=false;bulb.receiveShadow=false;
+      // 80mm repeat, mean ivory, low-contrast fine linen fibres. Real
+      // shallow fibre normal rather than embossed plastic stripes.
+      const N=384,field=new Float32Array(N*N),tint=new Float32Array(N*N);
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){let u=x/N,v=y/N,k=y*N+x,warp=Math.sin(2*PI*(u*106+.12*Math.sin(v*2*PI*7))),weft=Math.sin(2*PI*(v*100+.10*Math.sin(u*2*PI*9))),n=hsh(x+177,y+263)-.5;field[k]=.000032*warp+.000026*weft+.000018*n;tint[k]=2.5*warp+1.8*weft+4.0*n+3.2*(ns(u,v,7,9,83)-.5);}
+      function lampMap(kind){const t=canvasTex(N,N,(g,w,h)=>{const im=g.createImageData(w,h),a=im.data,at=(x,y)=>field[((y+N)%N)*N+(x+N)%N];
+       for(let y=0;y<N;y++)for(let x=0;x<N;x++){let k=y*N+x,i=k*4,d=tint[k];if(kind==='color'){a[i]=239+d;a[i+1]=229+d;a[i+2]=207+d*.84;}else if(kind==='normal'){let dx=(at(x+1,y)-at(x-1,y))/(.08/N*2),dy=(at(x,y+1)-at(x,y-1))/(.08/N*2),q=1/Math.hypot(dx,dy,1);a[i]=128-127*dx*q;a[i+1]=128-127*dy*q;a[i+2]=128+127*q;}else a[i]=a[i+1]=a[i+2]=237+d*.7;a[i+3]=255;}g.putImageData(im,0,0);},[1,1]);if(kind!=='color')t.colorSpace=T.NoColorSpace;t.needsUpdate=true;return t;}
+      const shadeMat=S({name:'desk_lantern_thin_linen',map:lampMap('color'),normalMap:lampMap('normal'),roughnessMap:lampMap('rough'),color:0xf8f1e5,roughness:.98,side:T.FrontSide,envMapIntensity:.12});shadeMat.normalScale.set(.33,.33);
+      const inside=shadeMat.clone();inside.name='desk_lantern_inner_linen';
+      // Thin textile diffuse transmission uses the actual existing point
+      // source and its physical distance/decay. No fictitious secondary
+      // source or opaque bright dot. Effective transmittance 1.8%, with
+      // Lambertian redistribution. Outside receives only transmitted light.
+      const lampU={epLampPosition:{value:source.clone()},epLampColor:{value:new T.Color(0xffd39a)},epLampPower:{value:2.4},epLampDecay:{value:1.8},epLampRange:{value:4}};
+      shadeMat.onBeforeCompile=shader=>{Object.assign(shader.uniforms,lampU);
+       shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vDeskLanternWorld;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvDeskLanternWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
+       shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vDeskLanternWorld;uniform vec3 epLampPosition,epLampColor;uniform float epLampPower,epLampDecay,epLampRange;').replace('#include <opaque_fragment>',`vec3 epL=epLampPosition-vDeskLanternWorld;float epD=max(.027,length(epL));vec3 epN=inverseTransformDirection(normal,viewMatrix);float epFacing=max(0.,dot(epN,-normalize(epL)));float epCut=pow(clamp(1.-pow(epD/max(.1,epLampRange),4.),0.,1.),2.);float epTrans=.018*epLampPower*epFacing*epCut/max(.001,pow(epD,epLampDecay))/3.14159265;outgoingLight+=diffuseColor.rgb*epLampColor*epTrans;\n#include <opaque_fragment>`);};
+      shadeMat.customProgramCacheKey=()=> 'desk_actual_lantern_thin_transmission_v1';
+      // Monotone continuous dome profile. Sixteen cloth panels dip 2.2mm
+      // between actual ribs; the circular top/bottom hems stay tensioned.
+      const profile=[[.13,0],[.148,.007],[.158,.042],[.151,.089],[.133,.125],[.09,.154],[.036,.165]],slope=i=>(profile[i+1][0]-profile[i][0])/(profile[i+1][1]-profile[i][1]);
+      const tangent=i=>i===0?slope(0):i===profile.length-1?slope(i-1):slope(i-1)*slope(i)<=0?0:2*slope(i-1)*slope(i)/(slope(i-1)+slope(i));
+      function dome(y){let i=Math.max(0,Math.min(profile.length-2,profile.findIndex(p=>p[1]>=y)-1));if(y>=.165)i=profile.length-2;let a=profile[i],b=profile[i+1],d=b[1]-a[1],u=Math.max(0,Math.min(1,(y-a[1])/d)),u2=u*u,u3=u2*u;
+       return Math.min(.158,(2*u3-3*u2+1)*a[0]+(u3-2*u2+u)*d*tangent(i)+(-2*u3+3*u2)*b[0]+(u3-u2)*d*tangent(i+1));}
+      const radius=(y,a)=>dome(y)-.0022*(.5-.5*Math.cos(a*16))*Math.pow(Math.max(0,Math.sin(PI*y/.165)),.8),R=96,H=44,th=.00065,P=[],uv=[],idx=[],g=new T.BufferGeometry();
+      function ringVertex(y,a,inner){let r=radius(y,a)-(inner?th:0);P.push(r*Math.cos(a),y,r*Math.sin(a));uv.push(a*(.132/.08),y/.08);}
+      for(let inside=0;inside<2;inside++){const start=P.length/3,first=idx.length;for(let i=0;i<=H;i++)for(let j=0;j<=R;j++)ringVertex(.165*i/H,2*PI*j/R,inside);
+       for(let i=0;i<H;i++)for(let j=0;j<R;j++){let a=start+i*(R+1)+j,b=a+1,c=b+R+1,d=a+R+1;if(!inside)idx.push(a,d,b,b,d,c);else idx.push(a,b,d,b,c,d);}g.addGroup(first,idx.length-first,inside);}
+      for(let top of [false,true]){const first=idx.length,start=P.length/3,y=top?.165:0;for(let j=0;j<=R;j++){const a=2*PI*j/R;ringVertex(y,a,0);ringVertex(y,a,1);}
+       for(let j=0;j<R;j++){let a=start+j*2,b=a+1,c=a+2,d=a+3;if(top)idx.push(a,b,c,c,b,d);else idx.push(a,c,b,c,d,b);}g.addGroup(first,idx.length-first,1);}
+      g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+      const n=g.attributes.normal,layer=(H+1)*(R+1);for(let k=0;k<2;k++)for(let i=0;i<=H;i++){let a=k*layer+i*(R+1),b=a+R,v=new T.Vector3().fromBufferAttribute(n,a).add(new T.Vector3().fromBufferAttribute(n,b)).normalize();n.setXYZ(a,v.x,v.y,v.z);n.setXYZ(b,v.x,v.y,v.z);}n.needsUpdate=true;
+      const shade=new T.Mesh(g,[shadeMat,inside]);shade.position.set(lx,sy,lz);shade.name='deskLanternShade';shade.castShadow=shade.receiveShadow=true;add(shade,lamp);
+      const thread=M(0xbfa787,.96,0,{envMapIntensity:.10}),wire=M(0x897050,.76,.45,{envMapIntensity:.22});
+      for(let i=0;i<16;i++){let a=i*PI/8;
+       for(const inner of [true,false]){const pts=[];for(let j=0;j<=20;j++){let y=j*.165/20,r=radius(y,a)+(inner?-.0010:.00018);pts.push(new T.Vector3(lx+r*Math.cos(a),sy+y,lz+r*Math.sin(a)));}
+        const tube=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),26,inner?.00055:.00032,6,false),inner?wire:thread);tube.name=inner?'deskLanternInteriorWireRib':'deskLanternOuterFineSeam';tube.castShadow=true;add(tube,lamp);}}
+      torus(.130-.0003,.00155,thread,lx,sy,lz,PI/2,0,0,lamp).name='deskLanternLowerBoundHem';
+      torus(.036-.0003,.0018,bronze,lx,sy+.165,lz,PI/2,0,0,lamp).name='deskLanternTopBrassAperture';
+      hooks.deskLamp={group:lamp,shade,bulb,source,bindLight(light){lampU.epLampPosition.value=light.position;lampU.epLampColor.value=light.color;lampU.epLampPower.value=light.intensity;lampU.epLampDecay.value=light.decay;lampU.epLampRange.value=light.distance;}};}
+      }else{
       // Ribbed ceramic lamp base, shade frame and warm translucent lantern shade.
       const lx=cx+.11,lz=cz-.16,lampH=.188,redCeramic=M(0x754037,.54,.08);
       cyl(.068,.079,.023,redCeramic,lx,Y+.012,lz,56);cyl(.062,.062,lampH,redCeramic,lx,Y+.106,lz,56);
@@ -1068,6 +1216,7 @@
       const thread=M(0xc1a78b,.94);
       for(let i=0;i<12;i++){const a=i*PI/6,pts=profile.map(([r,y])=>new T.Vector3(lx+(r+.001)*Math.cos(a),Y+.218+y,lz+(r+.001)*Math.sin(a))),tube=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.0015,6,false),thread);tube.castShadow=true;add(tube);}
       torus(.13,.0025,thread,lx,Y+.219,lz,PI/2,0,0);
+      }
       // Coherent timber architectural model (base, columns, beams, joists and rafters).
       const hx=cx+.30,hz=cz+.60,house=new T.Group();house.position.set(hx,Y,hz);house.rotation.y=-.11;house.name='deskArchitecturalTimberModel';add(house);
       const miniWood=M(0xc29764,.87),miniShadow=M(0xa17648,.9),miniLath=M(0xcbb18a,.90);
@@ -1558,9 +1707,25 @@
         for(let i=0;i<18;i++){g.save();g.rotate(i*2*PI/18);g.beginPath();g.moveTo(0,-111);g.bezierCurveTo(19,-137,13,-156,0,-178);g.bezierCurveTo(-13,-156,-19,-137,0,-111);g.stroke();g.restore();}
         for(let i=0;i<8;i++){g.save();g.rotate(i*PI/4);g.beginPath();g.ellipse(0,-45,21,42,0,0,2*PI);g.stroke();g.restore();}
       });
+      // The original radial artwork is relief in lacquer, not a flat
+      // orange sticker. Derive the very same authored motif's 0.22mm
+      // rounded embossing and wear from its raster coverage; actual lid
+      // volume, rim, support, place and walking envelope are unchanged.
+      const lidN=512,art=lidTex.image.getContext('2d').getImageData(0,0,lidN,lidN).data,H=new Float32Array(lidN*lidN),mark=new Float32Array(lidN*lidN),pitch=.388/lidN;
+      const lhash=(x,y)=>{let a=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d);a=Math.imul(a^(a>>>16),0x7feb352d);return((a^(a>>>15))>>>0)/4294967295;};
+      const lc=v=>Math.max(0,Math.min(1,v));
+      for(let j=0;j<lidN;j++)for(let i=0;i<lidN;i++){let k=j*lidN+i;mark[k]=lc((art[k*4]-126)/70);}
+      const get=(a,x,y)=>a[Math.max(0,Math.min(lidN-1,y))*lidN+Math.max(0,Math.min(lidN-1,x))];
+      for(let j=0;j<lidN;j++)for(let i=0;i<lidN;i++){const k=j*lidN+i;let v=(4*get(mark,i,j)+get(mark,i-1,j)+get(mark,i+1,j)+get(mark,i,j-1)+get(mark,i,j+1))/8;
+        H[k]=.00022*v+.000018*(lhash(i+61,j+19)-.5);}
+      function lidFinish(kind){const t=canvasTex(lidN,lidN,(g,w,h)=>{const im=g.createImageData(w,h),p=im.data;
+        for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i,ix=k*4,relief=mark[k];
+          if(kind==='normal'){const dx=(get(H,i+1,j)-get(H,i-1,j))/(2*pitch),dy=(get(H,i,j+1)-get(H,i,j-1))/(2*pitch),l=1/Math.hypot(dx,dy,1);p[ix]=128-127*dx*l;p[ix+1]=128+127*dy*l;p[ix+2]=128+127*l;}
+          else{let r=204-36*relief+9*(lhash(i,j)-.5);p[ix]=p[ix+1]=p[ix+2]=r;}p[ix+3]=255;}g.putImageData(im,0,0);});t.colorSpace=T.NoColorSpace;return t;}
+      const lidMat=new T.MeshPhysicalMaterial({name:'engravedLacquerTinLid',map:lidTex,normalMap:lidFinish('normal'),roughnessMap:lidFinish('rough'),roughness:.69,metalness:.06,clearcoat:.24,clearcoatRoughness:.39,envMapIntensity:.38});lidMat.normalScale.set(1,1);
       const lid=new T.Group();lid.name='redTinEngravedLid';lid.position.set(px+.182,.063,pz);lid.rotation.z=-.232;add(lid);
       cyl(.202,.202,.020,lacquer,0,0,0,72,lid);
-      const top=new T.Mesh(new T.CircleGeometry(.194,72),S({map:lidTex,roughness:.55,metalness:.06}));top.rotation.x=-PI/2;top.position.y=.011;lid.add(top);
+      const top=new T.Mesh(new T.CircleGeometry(.194,72),lidMat);top.name='redTinLacquerEmbossedFace';top.rotation.x=-PI/2;top.position.y=.011;lid.add(top);
       torus(.201,.004,rim,0,.009,0,PI/2,0,0,lid);
     }
 

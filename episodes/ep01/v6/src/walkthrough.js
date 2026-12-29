@@ -85,7 +85,16 @@ class Walkthrough{
  requestMouse(){if(!this.active)return false;if(document.pointerLockElement===this.canvas){document.exitPointerLock?.();return true;}if(!this.canvas.requestPointerLock)return false;try{const p=this.canvas.requestPointerLock();if(p?.catch)p.catch(()=>{this.locked=false;this.onChange?.(this.state());});return true;}catch(_){return false;}}
  interacting(now=performance.now()){return this.active&&(this.keys.size>0||!!this.drag||now-this.lastInteraction<320);}
  step(dir){let pair={forward:[1,0],back:[-1,0],left:[0,-1],right:[0,1]}[dir];return pair?this.translate(...pair,this.mode==='micro'?.020:.26):false}
- state(){return{active:this.active,mode:this.mode,p:this.p?.slice(),height:this.height,radius:this.radius,speed:this.speed*this.speedScale,locked:this.locked,moving:this.keys.size>0,yaw:this.yaw,pitch:this.pitch,clearance:this.p?this.space.obstacleClearance(this.p,this.mode==='micro'?['desk']:[]):null,lastStop:this.lastStop};}
+ state(){
+  const p=this.p,plan=p?this.space.obstacleClearance(p,this.mode==='micro'?['desk']:[]):null;
+  // The original 16x9 gameplay plan has no L-foyer. Its signed distance
+  // naturally becomes negative there; it is not the observer collision
+  // result. Keep that numeric diagnostic explicitly scoped, and never
+  // invent a metric distance from the entry's actual swept boolean test.
+  const entry=!!(p&&this.mode==='human'&&this.entryLegal?.(p,this.radius));
+  const surveyRegion=entry?(p[0]>this.layout.ROOM.x1?'foyer':'entry-throat'):'room';
+  return{active:this.active,mode:this.mode,p:p?.slice(),height:this.height,radius:this.radius,speed:this.speed*this.speedScale,locked:this.locked,moving:this.keys.size>0,yaw:this.yaw,pitch:this.pitch,clearance:entry?null:plan,clearanceScope:entry?'entry-mesh-boolean-only':'room-plan',roomPlanClearance:plan,surveyRegion,lastStop:this.lastStop};
+ }
 }
 root.EP01Walkthrough={Walkthrough,buttons};
 })(window);

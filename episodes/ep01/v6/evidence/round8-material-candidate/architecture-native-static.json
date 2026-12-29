@@ -1,0 +1,130 @@
+{
+  "scope": "native r159 source-dimension representative actual panel/beam/window/pond geometry; no WebGL compilation, no real scene screenshots or probe performance",
+  "default": {
+    "ms": 322.963346,
+    "coupled": false,
+    "report": {
+      "ok": true,
+      "version": "architecture-light-and-interface-8-candidate",
+      "ceiling": {
+        "panels": 32,
+        "beams": 14,
+        "edgeIntegratedGain": 1.0423836388033303,
+        "hemisphereNormalization": 0.9788095238,
+        "previousRibPitchPreserved": true,
+        "ribsMetres": 0.038
+      },
+      "glazing": [
+        {
+          "name": "residentialWindowGlass",
+          "ior": 1.52,
+          "normalInterfaceReflectance": 0.0426,
+          "sidePreserved": true,
+          "depthWrite": false,
+          "transmissionApprox": "two physically modeled transparent faces with Fresnel alpha; not ray-traced glass"
+        },
+        {
+          "name": "residentialWindowGlass",
+          "ior": 1.52,
+          "normalInterfaceReflectance": 0.0426,
+          "sidePreserved": true,
+          "depthWrite": false,
+          "transmissionApprox": "two physically modeled transparent faces with Fresnel alpha; not ray-traced glass"
+        }
+      ],
+      "water": {
+        "ior": 1.333,
+        "dielectricF0": 0.020373187841971414,
+        "tile": 0.48,
+        "repeat": [
+          4.4375,
+          11.770833333333334
+        ],
+        "realRipplesMaxMetres": 0.000815,
+        "metalness": 0
+      },
+      "sky": null,
+      "probes": [],
+      "geometryChanged": false,
+      "gameLightsChanged": false,
+      "ceilingPowerChanged": false
+    },
+    "originalLightAndMicroLightPreserved": true,
+    "allGeometryPositionUVIndexWorldSideUnchanged": true,
+    "stageMaterialUnchanged": true,
+    "actualR159ShaderChunkInjectionsFound": true,
+    "originalGrade5MapUntouched": true,
+    "diffuserIntegratedLinearPowerRatio": 1
+  },
+  "coupled": {
+    "ms": 204.83938999999987,
+    "coupled": true,
+    "report": {
+      "ok": true,
+      "version": "architecture-light-and-interface-8-candidate",
+      "ceiling": {
+        "panels": 32,
+        "beams": 14,
+        "edgeIntegratedGain": 1.0423836388033303,
+        "hemisphereNormalization": 0.9788095238,
+        "previousRibPitchPreserved": true,
+        "ribsMetres": 0.038,
+        "sourceTint": {
+          "before": [
+            0.9301108583738498,
+            0.8796223968851662,
+            0.7912979403281551
+          ],
+          "after": [
+            0.9944361769976472,
+            0.8707925887471275,
+            0.6893521791218673
+          ],
+          "luminanceTimesIntensityBefore": 0.3801110637547249,
+          "luminanceTimesIntensityAfter": 0.380111063754725,
+          "unchangedIntensity": 0.43
+        }
+      },
+      "glazing": [
+        {
+          "name": "residentialWindowGlass",
+          "ior": 1.52,
+          "normalInterfaceReflectance": 0.0426,
+          "sidePreserved": true,
+          "depthWrite": false,
+          "transmissionApprox": "two physically modeled transparent faces with Fresnel alpha; not ray-traced glass"
+        },
+        {
+          "name": "residentialWindowGlass",
+          "ior": 1.52,
+          "normalInterfaceReflectance": 0.0426,
+          "sidePreserved": true,
+          "depthWrite": false,
+          "transmissionApprox": "two physically modeled transparent faces with Fresnel alpha; not ray-traced glass"
+        }
+      ],
+      "water": {
+        "ior": 1.333,
+        "dielectricF0": 0.020373187841971414,
+        "tile": 0.48,
+        "repeat": [
+          4.4375,
+          11.770833333333334
+        ],
+        "realRipplesMaxMetres": 0.000815,
+        "metalness": 0
+      },
+      "sky": null,
+      "probes": [],
+      "geometryChanged": false,
+      "gameLightsChanged": false,
+      "ceilingPowerChanged": false
+    },
+    "originalLightAndMicroLightPreserved": true,
+    "allGeometryPositionUVIndexWorldSideUnchanged": true,
+    "stageMaterialUnchanged": true,
+    "actualR159ShaderChunkInjectionsFound": true,
+    "originalGrade5MapUntouched": true,
+    "diffuserIntegratedLinearPowerRatio": 1
+  }
+}
