@@ -109,7 +109,19 @@ window.buildWater=function(ctx){
  vec3 N=normalize(vec3(-slope.x,uEyeSide,-slope.y));
  float cosVN=clamp(dot(V,N),0.,1.);
  float fresnel=.02037+.97963*pow(1.-cosVN,5.);
- vec3 fallback=mix(uHorizon*vec3(.72,.83,.88),uHorizon,clamp(1.-abs(V.y),0.,1.));
+ // Low-power analytic environment only when the true scene reflection
+ // is unavailable: integrate the same gradient through the *reflected*
+ // normal, not the camera pitch. This preserves water ripples without
+ // inventing upside-down objects or moving the exact Y=0 membrane.
+ vec3 reflectedDirection=reflect(-V,N);
+ float elev=clamp(reflectedDirection.y*uEyeSide,0.,1.);
+ vec3 skyDir=normalize(vec3(-.44,.75*uEyeSide,-.49));
+ float skyPatch=pow(max(0.,dot(reflectedDirection,skyDir)),8.);
+ vec3 fallback=mix(uHorizon*vec3(1.07,1.02,.97),uSky*vec3(.73,.90,1.12),smoothstep(.0,1.,elev));
+ fallback+=vec3(.105,.124,.132)*skyPatch;
+ // Roughness limits sharp distant patches instead of flashing them.
+ float skyRough=smoothstep(.0000008,.000014,lostVar);
+ fallback=mix(fallback,mix(uHorizon,uSky,.35),skyRough*.24);
  vec2 uv=vReflect.xy/max(abs(vReflect.w),.00001);
  float slopeUV=clamp(.067/max(abs(V.y),.20),.047,.30);
  uv+=slope*slopeUV;

@@ -11,14 +11,35 @@ box(hull,[-2.12,.03,0],[.06,.56,1.38],paint,'transom');for(let side of [-1,1]){l
 box(boat,[.25,.48,0],[.65,.46,.60],trim,'low helm console');box(boat,[.13,.73,0],[.48,.05,.52],dark,'helm top');
 let ws=add(boat,new T.BoxGeometry(.025,.30,.57),glass,[.50,.88,0],'low helm windscreen');ws.rotation.z=-.30;
 box(boat,[-.68,.42,0],[.65,.19,1.0],dark,'low operator bench');box(boat,[-.95,.59,0],[.12,.37,1.0],dark,'operator seat back');box(boat,[-2.22,.38,0],[.36,.52,.42],dark,'outboard engine cover');box(boat,[-2.30,.05,0],[.18,.42,.16],steel,'engine leg');
-const centerCurve=new T.CatmullRomCurve3([V(-19,0,9.8),V(-13,0,8.95),V(-7.1,0,8.9),V(-4.9,0,10.0),V(-6.1,0,12.5),V(-11.8,0,15.4),V(-19,0,16.0)],false,'centripetal');const motionSeconds=7.8;
+// Real west-side harbour lane. The earlier centreline crossed the pontoon
+// at x=-8.8 and the fixed tension stays, then clipped the blue ship side.
+// Keep the two established endpoints, stay outside the mooring and use
+// contiguous straight / circular / straight runs with a 3.1m turn radius.
+// The curve is parameterised by length, so neither the hull nor the wake
+// accelerates artificially at the turn. No removed/hidden port hardware.
+const routeX=-16.2,routeZ=12.9,turnR=3.1,straight=2.8,arc=Math.PI*turnR,total=2*straight+arc;
+class HarborTurn extends T.Curve{
+ getPoint(u,out=V()){const l=Math.max(0,Math.min(total,u*total));if(l<=straight)return out.set(-19+l,0,9.8);if(l>=straight+arc)return out.set(routeX-(l-straight-arc),0,16.0);const a=(l-straight)/turnR;return out.set(routeX+turnR*Math.sin(a),0,routeZ-turnR*Math.cos(a));}
+ getPointAt(u,out){return this.getPoint(u,out)}
+ getLength(){return total}
+ getTangent(u,out=V()){const l=Math.max(0,Math.min(total,u*total));if(l<=straight)return out.set(1,0,0);if(l>=straight+arc)return out.set(-1,0,0);const a=(l-straight)/turnR;return out.set(Math.cos(a),0,Math.sin(a));}
+ getTangentAt(u,out){return this.getTangent(u,out)}
+}
+const centerCurve=new HarborTurn(),motionSeconds=7.8;
 // Foam from actual launch trajectory; no screen-space overlay. Thin surface
 // patches with life / expansion, and gravity-falling spray droplets.
-const foamMat=new T.MeshBasicMaterial({color:0xe2e6e3,transparent:true,opacity:.67,depthWrite:false,side:T.DoubleSide}),sprayMat=new T.MeshStandardMaterial({color:0xd0e1e3,transparent:true,opacity:.52,roughness:.25,depthWrite:false});
-const foam=new T.InstancedMesh(new T.CircleGeometry(1,10),foamMat,84),spray=new T.InstancedMesh(new T.SphereGeometry(.055,6,4),sprayMat,48);foam.name='surface propeller wake real-world patches';spray.name='ballistic bow spray';root.add(foam,spray);foam.frustumCulled=spray.frustumCulled=false;const fake=new T.Object3D(),sample=(u)=>centerCurve.getPointAt(Math.max(0,Math.min(1,u))),tangent=(u)=>centerCurve.getTangentAt(Math.max(0,Math.min(1,u))).normalize();
-function update(seconds,active=true){let t=seconds,u=Math.max(0,Math.min(1,t/motionSeconds)),q=sample(u),d=tangent(u);boat.position.copy(q);boat.rotation.y=Math.atan2(-d.z,d.x);boat.visible=!!active;foam.visible=spray.visible=!!active&&t>0&&t<motionSeconds+2;
- for(let i=0;i<84;i++){let age=(i*.064),past=(t-age)/motionSeconds,p=sample(past),a=tangent(past),n=V(-a.z,0,a.x),side=i%2?1:-1,j=Math.floor(i/2);p.addScaledVector(a,-1.55-.15*age);p.addScaledVector(n,side*(.12+.36*age));fake.position.set(p.x,.019+.002*Math.sin(i*1.5),p.z);fake.rotation.set(-Math.PI/2,0,Math.atan2(a.z,a.x));let r=(.12+.075*age)*Math.max(0,1-age/5.6);if(past<0||past>1)r=0;fake.scale.set(r*1.9,r,1);fake.updateMatrix();foam.setMatrixAt(i,fake.matrix);}
- for(let i=0;i<48;i++){let age=(i%24)*.038,past=(t-age)/motionSeconds,p=sample(past),a=tangent(past),n=V(-a.z,0,a.x),side=i<24?1:-1;p.addScaledVector(a,1.25-.8*age).addScaledVector(n,side*(.26+2.05*age));let y=.20+2.7*age-4.905*age*age;let scale=(past>=0&&past<=1&&y>.045)?(.8+.3*Math.sin(i*2.81))*(1-age*.7):0;fake.position.set(p.x,Math.max(.02,y),p.z);fake.rotation.set(0,0,0);fake.scale.setScalar(Math.max(0,scale));fake.updateMatrix();spray.setMatrixAt(i,fake.matrix);}
+// Soft-edged, irregular real surface patches; alpha fades in geometry, not
+// a white disk/screen overlay. The spray remains in world coordinates.
+function wakePatch(){const P=[0,0,0],C=[1,1,1,.78],I=[],N=22;
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2,r=.79+.13*Math.sin(i*2.17)+.08*Math.cos(i*1.23);P.push(.77*r*Math.cos(a),.77*r*Math.sin(a),0);C.push(1,1,1,.39+.11*Math.sin(i*1.7));}
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2,r=.93+.10*Math.sin(i*2.17)+.07*Math.cos(i*1.23);P.push(r*Math.cos(a),r*Math.sin(a),0);C.push(1,1,1,0);}
+ for(let i=0;i<N;i++){const j=(i+1)%N;I.push(0,1+i,1+j,1+i,1+N+i,1+j,1+j,1+N+i,1+N+j);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,4));g.setIndex(I);g.computeVertexNormals();return g;}
+const foamMat=new T.MeshBasicMaterial({color:0xe2e6e3,vertexColors:true,transparent:true,opacity:.86,depthWrite:false,side:T.DoubleSide}),sprayMat=new T.MeshStandardMaterial({color:0xd0e1e3,transparent:true,opacity:.42,roughness:.25,depthWrite:false});
+const foam=new T.InstancedMesh(wakePatch(),foamMat,84),spray=new T.InstancedMesh(new T.SphereGeometry(.032,8,5),sprayMat,48);foam.name='surface propeller wake real-world patches';spray.name='ballistic bow spray';root.add(foam,spray);foam.frustumCulled=spray.frustumCulled=false;const fake=new T.Object3D(),sample=(u)=>centerCurve.getPointAt(Math.max(0,Math.min(1,u))),tangent=(u)=>centerCurve.getTangentAt(Math.max(0,Math.min(1,u))).normalize();
+function update(seconds,active=true){let t=seconds,u=Math.max(0,Math.min(1,t/motionSeconds)),q=sample(u),d=tangent(u);boat.position.copy(q);boat.rotation.y=Math.atan2(-d.z,d.x);boat.visible=!!active;foam.visible=!!active&&t>0&&t<motionSeconds+5.4;spray.visible=!!active&&t>0&&t<motionSeconds+1.0;
+ for(let i=0;i<84;i++){let age=(i*.064),past=(t-age)/motionSeconds,p=sample(past),a=tangent(past),n=V(-a.z,0,a.x),side=i%2?1:-1,j=Math.floor(i/2);p.addScaledVector(a,-1.55-.15*age);p.addScaledVector(n,side*(.12+.36*age));fake.position.set(p.x,.019+.002*Math.sin(i*1.5),p.z);fake.rotation.set(-Math.PI/2,0,-Math.atan2(a.z,a.x));let r=(.12+.075*age)*Math.max(0,1-age/5.6);if(past<0||past>1)r=0;fake.scale.set(r*1.9,r,1);fake.updateMatrix();foam.setMatrixAt(i,fake.matrix);}
+ for(let i=0;i<48;i++){let age=(i%24)*.038,past=(t-age)/motionSeconds,p=sample(past),a=tangent(past),n=V(-a.z,0,a.x),side=i<24?1:-1;p.addScaledVector(a,1.25-.8*age).addScaledVector(n,side*(.26+2.05*age));let y=.20+2.7*age-4.905*age*age;let scale=(past>=0&&past<=1&&y>.045)?(.8+.3*Math.sin(i*2.81))*(1-age*.7):0;fake.position.set(p.x,Math.max(.02,y),p.z);const dv=a.clone().multiplyScalar(-.8).addScaledVector(n,side*2.05);dv.y=2.7-9.81*age;fake.quaternion.setFromUnitVectors(V(0,1,0),dv.normalize());fake.scale.set(.58*scale,1.4*scale,.58*scale);fake.updateMatrix();spray.setMatrixAt(i,fake.matrix);}
  foam.instanceMatrix.needsUpdate=spray.instanceMatrix.needsUpdate=true;return{boat:boat.position.toArray(),t:seconds,moving:t>0&&t<motionSeconds,visible:boat.visible};}
- update(0,false);return {root,boat,foam,spray,centerCurve,update,motionSeconds,scope:'local harbor launch and physical water-level spray; not verified optical occlusion or formal score'};}
+ update(0,false);return {root,boat,foam,spray,centerCurve,update,motionSeconds,scope:'west-side harbour U-turn, fixed real mooring retained; world-space wake and spray; optical occlusion and formal score still unverified'};}
 G.EP07S4Workboat={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07S4Workboat;})(typeof window==='undefined'?globalThis:window);

@@ -1,0 +1,192 @@
+/* EP07 V6.1 pre-clock scene 07-02: physical ship-local water-curtain staging.
+ * Standalone director candidate, never a formal scoring certificate.
+ * Six pairs sequentially use the existing two passenger doors. No teleport,
+ * island re-entry, scene duplication, whole hull cutaway or identity recolor.
+ */
+(function(G){'use strict';
+const IDS=['aye','zhou','cheng','ji','chen','lin'],sign=f=>f==='lower'?-1:1,other=f=>f==='lower'?'upper':'lower';
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),ease=x=>{x=clamp(x);return x*x*x*(10+x*(-15+6*x))};
+const RINGS={upper:1.25,lower:-2.45},gateX=3.85,gateZ=6.60,tipZ=8.03,waterZ=8.33,outerZ=9.65;
+function create(T,shipObj,actors,opt={}){
+ const ship=shipObj?.group, a=shipObj?.anchors;
+ const map=new Map(actors?.map(o=>[o.name,o])||[]);
+ if(!ship||!a||map.size!==12||IDS.some(i=>!map.has('orig:'+i)||!map.has('mirror:'+i)))return {ok:false,reason:'蓝船水幕需要同一船体及12个确切身份模型'};
+ const V=(...v)=>new T.Vector3(...v),shipLocal=(v)=>ship.localToWorld(v.clone());
+ const mats={
+  deck:new T.MeshStandardMaterial({color:0x596b6d,roughness:.68,metalness:.42}),
+  edge:new T.MeshStandardMaterial({color:0x9faaa3,roughness:.54,metalness:.61}),
+  black:new T.MeshStandardMaterial({color:0x354246,roughness:.79,metalness:.22})
+ };
+ // A short inspection platform is hinged to the EXISTING ship passenger plate.
+ // It only opens during 07-02. Edge y agrees with original deck 1.25/-2.45.
+ // Nothing protrudes into the primary bridge X range around zero.
+ const group=new T.Group();group.name='07-02 ship-local paired water curtain landing';ship.add(group);
+ const leaves=[];
+ function box(g,w,h,d,x,y,z,m,name){const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.name=name;q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;g.add(q);return q;}
+ function rod(g,a,b,r,mat,name){const p=V(...a),q=V(...b),v=q.clone().sub(p),o=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),8),mat);o.name=name;o.position.copy(p.add(q).multiplyScalar(.5));o.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());o.castShadow=o.receiveShadow=true;g.add(o);return o;}
+ for(const face of ['upper','lower']){
+  const sg=sign(face),h=RINGS[face],base=new T.Group();base.name=face+' gravity-side curtain threshold';base.position.set(gateX,h,6.68);base.scale.y=sg;group.add(base);
+  const leaf=new T.Group();leaf.name='swing-down non-slip landing deck';base.add(leaf);leaves.push(leaf);
+  const depth=tipZ-6.68;
+  box(leaf,1.78,.084,depth,0,-.042,depth/2,mats.deck,'actual load-bearing marine plate');
+  for(let z=.12;z<depth;z+=.15)box(leaf,1.66,.005,.016,0,.0025,z,mats.edge,'raised anti-slip tread');
+  box(leaf,1.78,.036,.075,0,-.016,depth-.022,mats.edge,'exposed plate nose');
+  for(const x of [-.71,.71]){
+   rod(base,[x,-.105,-.04],[x,-.105,.08],.055,mats.black,'hinge pin welded to landing');
+   rod(leaf,[x,-.135,0],[x,-.135,depth],.039,mats.black,'longitudinal stiffener');
+   const side=x>0?1:-1;
+   for(let z of [.10,depth-.15])rod(leaf,[side*.855,0,z],[side*.855,1.02,z],.037,mats.edge,'edge safety stanchion');
+   for(let y of [.48,1.0])rod(leaf,[side*.855,y,.10],[side*.855,y,depth-.15],.028,mats.edge,'side rail to water gate');
+  }
+ }
+ // Refractive translucent sheet: exactly one bounded 2-triangle visual
+ // surface outside hull. No hidden screen, particle storm or separate world.
+ const curtainMat=new T.ShaderMaterial({
+  uniforms:{t:{value:0},gain:{value:0}},transparent:true,side:T.DoubleSide,depthWrite:false,
+  vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec2 p;uniform float t;uniform float gain;
+   void main(){float k=p.x*24.;float ribs=sin(k+sin(p.y*9.-t*2.5)*.49)*.5+.5;
+   float cells=sin(p.x*165.+p.y*19.+sin(p.y*33.+t*2.1)*1.8)*.5+.5;
+   float rim=smoothstep(0.,.11,p.x)*smoothstep(0.,.11,1.-p.x)*smoothstep(0.,.06,p.y)*smoothstep(0.,.06,1.-p.y);
+   float foam=pow(ribs,4.)*.12+pow(cells,8.)*.10;
+   vec3 c=mix(vec3(.12,.35,.40),vec3(.69,.82,.78),.28+foam*2.);
+   float opacity=(.13+.25*ribs+.30*foam)*rim*gain;
+   gl_FragColor=vec4(c,opacity);}`
+ });
+ const curtain=new T.Mesh(new T.PlaneGeometry(1.81,7.35),curtainMat);curtain.name='water curtain / transparent physical transition plane';curtain.position.set(gateX,-.61,waterZ);curtain.renderOrder=9;group.add(curtain);
+ group.visible=false;
+
+ // Path consists solely of measured ship anchors and the passenger opening
+ // checked against the actual corridor/door/deck provider. Sequential pairs
+ // leave their original slots free before returning opposite.
+ const routes=new Map(),stepSpeed=1.38;
+ function route(face,k,lane){
+  const h=RINGS[face],base=a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k].map(p=>V(...p));
+  for(const [x,z] of [[3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93]])base.push(V(x,h,z));
+  const len=[0];for(let i=1;i<base.length;i++)len.push(len[i-1]+base[i].distanceTo(base[i-1]));
+  return {base,len,length:len.at(-1),face,lane};
+ }
+ // Pair order places Cheng first for the director's key reveal; all twelve
+ // still take the exact same mechanism. One pair on the landing at a time.
+ const order=['cheng','chen','aye','zhou','ji','lin'],phases=[];
+ let total=2.2;
+ for(const role of order){
+  const k=IDS.indexOf(role),lanes=[gateX-.43,gateX+.43],fromA=route('lower',k,lanes[0]),toA=route('upper',k,lanes[0]),fromB=route('upper',k,lanes[1]),toB=route('lower',k,lanes[1]);
+  const out=Math.max(fromA.length,fromB.length)/stepSpeed+.4,back=Math.max(toA.length,toB.length)/stepSpeed+.4,cross=4.4;
+  const p={role,k,start:total,entry:total+out,exit:total+out+cross,finish:total+out+cross+back,fromA,toA,fromB,toB};
+  phases.push(p);routes.set('orig:'+role,p);routes.set('mirror:'+role,p);total=p.finish+.34;
+ }
+ const duration=total+2.3,camera=new T.PerspectiveCamera(50,1,.08,2600);
+ let state={active:false,time:0,copied:true,completed:0,side:'lower',count:12,kind:'ship-swap'},lastNow=null;
+ function distanceAt(r,dt,duration){
+  const e=.52,u=clamp(dt,0,duration),denom=duration-e;
+  const dist=u<e?(u*u/(2*e)):u>duration-e?denom-(duration-u)*(duration-u)/(2*e):u-e/2;
+  return r.length*clamp(dist/denom);
+ }
+ function atPath(r,d){
+  const n=r.base.length-1,d0=clamp(d,0,r.length);let i=1;while(i<n&&r.len[i]<d0)i++;
+  const p=r.base[i-1],q=r.base[i],f=(d0-r.len[i-1])/Math.max(1e-9,r.len[i]-r.len[i-1]),w=p.clone().lerp(q,f);
+  const d1=q.clone().sub(p).normalize();
+  // Smooth only heading near physical path corners. Feet stay on the measured polyline.
+  const smoothHeading=(a,b,t)=>{const d=b.clone().sub(a).normalize();return d.applyAxisAngle(V(0,1,0),0).lerp(d1,ease(t)).normalize()};
+  let tangent=d1;
+  if(i>1&&d0-r.len[i-1]<.30)tangent=smoothHeading(r.base[i-2],p,(d0-r.len[i-1]+.30)/.60);
+  if(i<n&&r.len[i]-d0<.30){const future=r.base[i+1].clone().sub(q).normalize();tangent=d1.clone().lerp(future,ease((.30-(r.len[i]-d0))/.60)).normalize();}
+  return {foot:w,yaw:Math.atan2(tangent.x,tangent.z)};
+ }
+ function pose(id,k,mirror,t){
+  const p=routes.get(id),from=mirror?p.fromB:p.fromA,to=mirror?p.toB:p.toA,fromSign=sign(from.face),toSign=-fromSign;
+  const out=t-p.start,back=t-p.exit,ft=from.base[0],tt=to.base[0];
+  let local=ft.clone(),face=from.face,roll=face==='lower'?Math.PI:0,yaw=atPath(from,0).yaw,kind='idle',amount=1,phase='wait',progress=0,airborne=false;
+  if(t>=p.start&&t<p.entry){
+   const d=distanceAt(from,out,p.entry-p.start),v=atPath(from,d);local.copy(v.foot);yaw=v.yaw;kind=d<from.length?'walk':'idle';phase='approach';
+  }else if(t>=p.entry&&t<p.exit){
+   // Piecewise C2 curve: step off dry metal nose, rotate around torso
+   // centre outside ship hull, enter the opposite plate. Keep mirror lanes
+   // distinct. This is explicitly fantasy water-gate gravity, not ordinary
+   // freefall or a claim of a real-world swim.
+   const u=clamp((t-p.entry)/(p.exit-p.entry)),h=opt.height?.(id)||1.72;
+   const lift=ease(u/.24),turn=ease((u-.22)/.56),land=ease((u-.76)/.24);
+   local.x=from.lane;
+   roll=(from.face==='lower'?Math.PI:0)+(from.face==='lower'?-Math.PI:Math.PI)*turn;
+   const centreY=(RINGS[from.face]+fromSign*h*.5)*(1-turn)+(RINGS[to.face]+toSign*h*.5)*turn;
+   // Keep pelvis entirely beyond plate while rotating, never pass hull.
+   local.y=centreY;
+   // Turn rotates in the sagittal Y/Z plane, not across adjacent lanes.
+   local.z=u<.24?7.93+(outerZ-7.93)*lift:u>.76?outerZ-(outerZ-7.93)*land:outerZ;
+   local.y=centreY-Math.cos(roll)*h*.5;
+   local.z-=Math.sin(roll)*h*.5;
+   yaw=0;
+   airborne=true;
+   kind='waterBrace';amount=.67*ease(u/.22)*(1-ease((u-.78)/.22));phase='crossing';progress=turn;face=turn<.5?from.face:to.face;
+  }else if(t>=p.exit&&t<p.finish){
+   const d=Math.max(0,to.length-distanceAt(to,back,p.finish-p.exit)),v=atPath(to,d);local.copy(v.foot);face=to.face;roll=face==='lower'?Math.PI:0;yaw=v.yaw+Math.PI;kind=d>0?'walk':'idle';phase='return';
+  }else if(t>=p.finish){local.copy(tt);face=to.face;roll=face==='lower'?Math.PI:0;yaw=atPath(to,0).yaw+Math.PI;phase='arrived';}
+  // While crossing, rotate about camera-local lateral / actor sagittal axis,
+  // but rest meshes on the standard roll convention at BOTH ends. Blend the
+  // ship-relative orientation via quaternion slerp, preserving up and shoulder
+  // handedness. For geometry certification, use the same orientation as renderer.
+  const q1=new T.Quaternion().setFromEuler(new T.Euler(0,yaw,face==='lower'?Math.PI:0,'YXZ'));
+  if(airborne){
+   const fromQ=new T.Quaternion().setFromEuler(new T.Euler(0,0,from.face==='lower'?Math.PI:0,'YXZ'));
+
+   // Exact pitch around a lateral actor axis maintains lane centre.
+   // The final pitch equals opposite-gravity convention facing the ship.
+   const flip=new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI*progress);
+
+   q1.copy(fromQ).multiply(flip).normalize();
+   // Recompute against actual up, not a nominal Euler approximation.
+   const up=V(0,1,0).applyQuaternion(q1),ctrY=(RINGS[from.face]+fromSign*(opt.height?.(id)||1.72)*.5)*(1-progress)+(RINGS[to.face]+toSign*(opt.height?.(id)||1.72)*.5)*progress;
+   const centreZ=local.z+Math.sin(roll)*(opt.height?.(id)||1.72)*.5;
+   local.set(from.lane,ctrY,centreZ).addScaledVector(up,-(opt.height?.(id)||1.72)*.5);
+  }
+  const qWorld=ship.getWorldQuaternion(new T.Quaternion()).multiply(q1);
+  return {id,local:local.toArray(),foot:shipLocal(local),face,kind,amount,yaw,roll,quaternion:qWorld,phase,airborne,swim:false};
+ }
+ function setVisual(t){
+  group.visible=true;const deploy=ease(t/2.2)*(1-ease((t-(duration-2.3))/2.3));
+  for(const leaf of leaves)leaf.rotation.x=-(1-deploy)*Math.PI/2;
+  curtainMat.uniforms.t.value=t;curtainMat.uniforms.gain.value=deploy;
+  shipObj.animation.setPassengerGate(deploy>.98);
+ }
+ function sample(t,view={}){
+  if(!state.active)return null;
+  const time=clamp(t,0,duration);state.time=time;ship.updateWorldMatrix(true,false);setVisual(time);
+  const rows=[];for(let k=0;k<6;k++)for(const mirror of [false,true])rows.push(pose((mirror?'mirror:':'orig:')+IDS[k],k,mirror,time));
+  // Stable 3/4 exterior camera; watches both gravity faces simultaneously.
+  // Do not switch the entire world's orientation in the middle of the shot.
+  let eye,aim,fov,cameraMode='section';
+  camera.up.set(0,1,0);
+  if(view.focus===true){
+   // Follow the SAME original Cheng through the genuine water plane, not
+   // a translucent whole-ocean cutaway. True hull/service enclosure remain.
+   const r=rows.find(x=>x.id==='orig:cheng'),p=V(...r.local),h=opt.height?.(r.id)||1.62,shipQ=ship.getWorldQuaternion(new T.Quaternion());
+   const upLocal=V(0,1,0).applyQuaternion(shipQ.clone().invert().multiply(r.quaternion));
+   const ctr=p.clone().addScaledVector(upLocal,h*.61),roll=r.roll;
+   // Frontal, tight, from the passenger opening side: fixed black keyway
+   // enclosure at x=-4..-1 drops out of frame without hiding or cutting it.
+   const e=V(4.20,ctr.y+.60*Math.cos(roll),13.28+.25*Math.abs(Math.cos(roll)));
+   eye=shipLocal(e);aim=shipLocal(V(4.20,ctr.y*(1-.14*Math.sin(roll))-.6*.14*Math.sin(roll),ctr.z));
+   camera.position.copy(eye);camera.lookAt(aim);camera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),roll));fov=42;
+   cameraMode='follow';
+  }else{
+   // Complete route QA uses a stationary director sectional overview, NOT
+   // the cinematic focus clip. Preserve both real gravity decks in frame.
+   eye=shipLocal(V(4.9,.38,15.2));aim=shipLocal(V(4.65,-.60,8.1));camera.position.copy(eye);camera.lookAt(aim);fov=55;
+  }
+  const done=time>=duration;
+  return {time,rows,count:12,first:false,copied:true,from:'lower',to:'upper',phase:done?'complete':phases.some(p=>time>=p.entry&&time<p.exit)?'cross':'approach',eye,aim,quaternion:camera.quaternion.clone(),up:V(0,1,0).applyQuaternion(camera.quaternion),fov,space:'ship',cameraMode,pairs:phases.map(p=>({role:p.role,start:p.start,entry:p.entry,exit:p.exit,finish:p.finish}))};
+ }
+ function start(){if(state.active)return false;state={...state,active:true,time:0};lastNow=null;group.visible=true;return true;}
+ function advance(now){const dt=lastNow===null?0:clamp((now-lastNow)/1000,0,.25);lastNow=now;return sample(state.time+dt);}
+ function finish(){if(!state.active||state.time<duration)return false;state.active=false;state.completed++;state.side='upper';setVisual(duration);return true;}
+ function cancel(){state.active=false;shipObj.animation.setPassengerGate(false);group.visible=false;lastNow=null;}
+ function dispose(){cancel();group.removeFromParent();group.traverse(o=>{if(o.isMesh)o.geometry.dispose();});for(const o of Object.values(mats))o.dispose();curtainMat.dispose();}
+ function applyActor(cast,rig,q,time,visible){cast.update(rig,{position:q.foot,kind:q.kind,time,amount:q.amount??1,force:q.airborne,visible,layer:q.face,yaw:0});rig.quaternion.copy(q.quaternion);rig.updateWorldMatrix(true,true);}
+ return {ok:true,kind:'ship-swap',start,sample,advance,finish,cancel,dispose,applyActor,actor:id=>map.get(id),state:()=>({...state}),duration,group,phases,routes};
+}
+function duration(T,shipObj){let sum=2.2+2.3;const a=shipObj.anchors;
+ for(let k=0;k<6;k++){let lengths=[];for(const face of ['lower','upper'])for(const lane of [gateX-.43,gateX+.43]){let last=null,l=0;for(const p of [...a[face==='upper'?'candidatePathUpper':'candidatePathLower'][k],...[ [3.75,2.25],[3.75,5.30],[3.85,5.82],[3.85,6.40],[lane,6.61],[lane,7.93] ].map(([x,z])=>[x,RINGS[face],z])]){const q=new T.Vector3(...p);if(last)l+=last.distanceTo(q);last=q}lengths.push(l)}
+ sum+=(Math.max(...lengths)/1.38+.4)*2+4.4+.34;}return sum}
+ G.EP07ShipWaterSwap={create,IDS,duration};if(typeof module==='object'&&module.exports)module.exports=G.EP07ShipWaterSwap;
+})(typeof window!=='undefined'?window:globalThis);

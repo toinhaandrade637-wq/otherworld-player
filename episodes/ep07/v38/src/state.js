@@ -18,6 +18,8 @@
  only; manual gameplay is not forced to match the demo seconds.
 */
 const STATION_SECONDS=180,DOCK_SECONDS=30,END=1800,BOARD_CUTOFF=END;
+// Unexported switch: observed physical transit is never resolved merely by elapsed time.
+const OBSERVED_TRANSIT=Symbol("observed transit");
 const ROUTES=["down","up","down","down","down","down"];
 const TEXT_ROUTES=["down","down","up","down","down","down"];
 const PLAYERS=[
@@ -163,15 +165,36 @@ class EP07Game{
    this._log("return_unheld",{station:i.station,side:w,route:r});
    return this._result(false,"not_held","双方没有握稳，钥匙弹回，不产生签收。");
   }
-  let delay=opts.delay!==undefined?Number(opts.delay):opts.delaySeconds!==undefined?Number(opts.delaySeconds):0;
+  const observed=opts[OBSERVED_TRANSIT]===true;
+  if(observed&&this._replay)return this._result(false,"replay_not_observed","导演回放不能启动实体交付。");
+  let delay=observed?0:opts.delay!==undefined?Number(opts.delay):opts.delaySeconds!==undefined?Number(opts.delaySeconds):0;
   if(!Number.isFinite(delay)||delay<0)return this._result(false,"invalid_delay","提交时长无效。");
   if(this.elapsed+delay>=i.dockEnd)return this._result(false,"missed_dock","靠泊时间不足，不能跨离岸时刻结算签收。");
   const p={station:i.station,visit:i.visit,side:w,route:r,actor:a,acceptedAt:this.elapsed,confirmAt:tRound(this.elapsed+delay),correct:r===(w==="original"?correctAt(i.station,i.visit,this.variant):opposite(correctAt(i.station,i.visit,this.variant)))};
-  this._log("submit",{station:i.station,visit:i.visit,side:w,actor:a,route:r,confirmAt:p.confirmAt});
-  if(delay===0)return this._resolve(p);
+  if(observed){p.observed=true;p.confirmAt=null;p.custodyToken=opts.custodyToken;}
+  this._log("submit",{station:i.station,visit:i.visit,side:w,actor:a,route:r,confirmAt:p.confirmAt,observed});
+  if(!observed&&delay===0)return this._resolve(p);
   this.pending.push(p);
   if(w==="original"){this.keys[idx].status="processing";this.keys[idx].deliveredAt=p.acceptedAt;}
-  return this._result(true,"processing","钥匙进入透明滑座，等待本班结算。",{confirmAt:p.confirmAt});
+  return this._result(true,"processing","钥匙进入滑座，等待本班结算。",{confirmAt:p.confirmAt});
+ }
+ // A local physical-session adapter owns the observed key UUID and witness.
+ // These methods deliberately do not bless a caller-provided screen coordinate
+ // as geometry proof. They are state-transaction plumbing, not authentication.
+ beginObservedSubmit(opts={}){
+  if(this.auto||this._replay||typeof opts.custodyToken!=="string"||!opts.custodyToken)
+   return this._result(false,"not_observed_session","仅实际操作状态可开始实体传送。");
+  const w=side(opts.side),sel=this.selected[w],i=this._info();
+  if(!sel||sel.station!==i.station||sel.visit!==i.visit||sel.route!==route(opts.route))
+   return this._result(false,"not_selected","请由本窗本人先完成实际拨挡。");
+  return this.submit({...opts,[OBSERVED_TRANSIT]:true});
+ }
+ confirmObservedSubmit(opts={}){
+  if(this.auto||this._replay||!validWindowIdentity(opts.side))return this._result(false,"not_observed_session","不接受导演预置或错误窗身份。");
+  const w=side(opts.side),i=this._info(),p=this.pending.find(q=>q.observed&&q.side===w&&q.station===opts.station&&q.visit===opts.visit&&q.custodyToken===opts.custodyToken);
+  if(!p)return this._result(false,"no_observed_transfer","缺少同一实体钥匙的在途记录。");
+  if(!i.docked||i.station!==p.station||i.visit!==p.visit||this.elapsed>=i.dockEnd)return this._result(false,"missed_dock","不能在离岸后签收。");
+  p.confirmAt=this.elapsed;return this._resolve(p);
  }
  cancelPending(windowSide="original",reason="contact_lost"){
   const w=side(windowSide),i=this._info();const pending=this.pending.filter(p=>p.side===w&&p.station===i.station);
@@ -260,6 +283,10 @@ class EP07Game{
    if(this.solved[i.station-1])this._log("sealed_visit",{station:i.station});
   }else if(t>0&&t%STATION_SECONDS===DOCK_SECONDS){
    const i=this._info();
+   // An observed transfer may not settle because time elapsed. On exact
+   // departure close it WITHOUT burning the attempt, waiting for physical
+   // return confirmation in the external custody adapter.
+   for(const w of ["original","mirror"])if(this.pending.some(p=>p.observed&&p.side===w&&p.station===i.station))this.cancelPending(w,"dock_closed");
    this._log("depart",{station:i.station,visit:i.visit,solved:this.solved[i.station-1],nextStation:i.station%6+1});
    this.selected={original:null,mirror:null};
   }
@@ -306,12 +333,12 @@ class EP07Game{
    for(const t of MILESTONES){if(t>cur){possible.push(t);break;}}
    if(this.variant==="text"&&this.gateOpensAt!=null&&this.gateOpensAt>cur)possible.push(this.gateOpensAt);
    for(const lock of this.locks){if(lock>cur)possible.push(lock);}
-   for(const p of this.pending){if(p.confirmAt>cur)possible.push(p.confirmAt);}
+   for(const p of this.pending){if(!p.observed&&p.confirmAt>cur)possible.push(p.confirmAt);}
    while(this._scriptIndex<timeline.length&&timeline[this._scriptIndex].time<=cur)this._scriptIndex++;
    if(runScript&&this._scriptIndex<timeline.length)possible.push(timeline[this._scriptIndex].time);
    this.elapsed=tRound(Math.min(...possible));
    this._processMilestone(this.elapsed);
-   for(const p of this.pending.slice())if(p.confirmAt<=this.elapsed)this._resolve(p);
+   for(const p of this.pending.slice())if(!p.observed&&p.confirmAt<=this.elapsed)this._resolve(p);
    while(this._scriptIndex<timeline.length&&timeline[this._scriptIndex].time<=this.elapsed){
     const ev=timeline[this._scriptIndex++];if(runScript&&ev.time===this.elapsed&&this.elapsed<END)this._autoevent(ev);
    }

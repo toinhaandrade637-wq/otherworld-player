@@ -149,7 +149,13 @@ function punchWall(T,mesh,datum,lo,hi){
    // Sleeve straight sections stop before real open junction chambers. No overlapped
    // solid elbow walls bisect the key path as with ordinary overlapping cuboids.
    for(let {a,b} of segments){let A=V(a),B=V(b),d=B.clone().sub(A).normalize(),na=nodes.get(idOf(a)),nb=nodes.get(idOf(b));let aa=A.addScaledVector(d,na.dirs.length>1?na.r:0),bb=B.addScaledVector(d,-(nb.dirs.length>1?nb.r:0));if(aa.distanceTo(bb)>.008)straightGuide(aa.toArray(),bb.toArray());}
-   for(let n of nodes.values())if(n.dirs.length>1){let p=V(n.p),r=n.r;for(let axis=0;axis<3;axis++)for(let sg of [-1,1]){let norm=new T.Vector3();norm.setComponent(axis,sg);if(n.dirs.some(d=>d.dot(norm)>.90))continue;let pos=p.clone().addScaledVector(norm,r),size=[2*r+.012,2*r+.012,2*r+.012];size[axis]=.018;box(size,pos.toArray(),axis===2&&sg===1?coat:frame,axis===2&&sg===1?guards:shell,null,'hollow_transfer_junction_wall');}}
+   for(let n of nodes.values())if(n.dirs.length>1){let p=V(n.p),r=n.r;for(let axis=0;axis<3;axis++)for(let sg of [-1,1]){let norm=new T.Vector3();norm.setComponent(axis,sg);if(n.dirs.some(d=>d.dot(norm)>.90))continue;let pos=p.clone().addScaledVector(norm,r),size=[2*r+.012,2*r+.012,2*r+.012];size[axis]=.018;
+   // Small blind-side chamber enlargement at the real lower two-axis elbow.
+   // Existing adjacent sealing plates extend with the widened chamber; no
+   // wall is removed, and both active aperture mouths keep their old datum.
+   const lowerElbow=Math.abs(p.x-ins[1].start[0])<1e-5&&Math.abs(p.y+2.06)<1e-5&&Math.abs(p.z-riseZ[1])<1e-5;
+   if(lowerElbow){const widening=.072;if(axis===0&&sg<0)pos.x-=widening;else if(axis!==0){pos.x-=widening*.5;size[0]+=widening;}}
+   box(size,pos.toArray(),axis===2&&sg===1?coat:frame,axis===2&&sg===1?guards:shell,null,'hollow_transfer_junction_wall');}}
  }
  function anchor(name,p){let a=new T.Object3D();a.name=name;a.position.copy(V(p));group.add(a);return a;}
  const anchors={intakeUpper:anchor('ship.transfer.original_intake',ins[0].start),intakeLower:anchor('ship.transfer.mirror_intake',ins[1].start),centre:anchor('ship.transfer.shared_central_housing',[-.92,-.61,5.70]),coupler:anchor('ship.transfer.dock_coupler',[-.92,-.58,6.57])};
@@ -157,7 +163,11 @@ function punchWall(T,mesh,datum,lo,hi){
  box([.54,.07,.60],[-.92,-.91,5.70],dark,shell);box([.54,.07,.60],[-.92,-.31,5.70],dark,shell);
  for(let x of [-1.16,-.68])for(let y of [-.86,-.36])rod([x,y,5.41],[x,y,5.99],.024,frame,shell);
  // brackets fasten to underside/deck plating via real long uprights, no floating box.
- for(let x of [-1.19,-.65])for(let z of [5.43,5.97]){rod([x,-.28,z],[x,1.25,z],.035,dark,shell);box([.16,.03,.14],[x,1.237,z],frame,shell);rod([x,-.94,z],[x,-2.45,z],.035,dark,shell);box([.16,.03,.14],[x,-2.437,z],frame,shell);}
+ for(let x of [-1.19,-.65])for(let z of [5.43,5.97]){rod([x,-.28,z],[x,1.25,z],.035,dark,shell);box([.16,.03,.14],[x,1.237,z],frame,shell);
+  // Lower aft pair must stay inside the solid central case base but clear the
+  // real mirror-side carriage lane at z=6.01. Shift bearing feet and posts,
+  // preserving both original load paths instead of deleting the supports.
+  const lowerZ=z===5.97?5.74:z;rod([x,-.94,lowerZ],[x,-2.45,lowerZ],.035,dark,shell,'fixed lower structural service post');box([.16,.03,.14],[x,-2.437,lowerZ],frame,shell,null,'fixed lower structural service foot');}
  // Shared hatch cover and divider between mirrored cells. The hatch itself is not a new puzzle input.
  box([.56,.62,.04],[-.92,-.61,5.37],coat,shell);box([.56,.62,.04],[-.92,-.61,6.19],coat,guards);box([.49,.032,.54],[-.92,-.61,5.70],dark,shell);
  // Coupled docking feature inside original shell, solid mount, no additional independently moving station carrier.

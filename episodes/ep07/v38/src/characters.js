@@ -1305,6 +1305,7 @@
         part(a.hand,tag+' palm',b=>palm(b,o,s),skinMat);
         a.fingers=part(a.hand,tag+' fingers',b=>fingers(b,o,s),skinMat); a.fingers.position.y=-.093;
         a.mark=g(a.hand,'hand'+tag); a.mark.position.copy(wristOffset);
+        a.shoeBounds=()=>{const out=new T.Box3();for(const shoe of a.foot.children)if(shoe.visible&&shoe.isMesh){if(!shoe.geometry.boundingBox)shoe.geometry.computeBoundingBox();shoe.updateMatrix();out.union(shoe.geometry.boundingBox.clone().applyMatrix4(shoe.matrix));}return out};
         sides.push(a);
       }
       const clothes=[];
@@ -1345,7 +1346,7 @@
         }
         const walk=kind==='walk', run=kind==='run', push=kind==='push', sit=kind==='sit';
         const hoseReach=kind==='hoseReach', low=kind==='crouch'||kind==='rescue'||hoseReach, kneel=kind==='kneel'||kind==='kneelPress', prone=kind==='prone';
-        const swim=kind==='swim',stroke=sin(t*4.55+phase);const hang=kind==='hang',clutch=kind==='clutch',lift=clutch?clamp(actor.lift||0,0,1):0,fall=kind==='fall', press=kind==='press'||kind==='rescue'||kneel;
+        const waterBrace=kind==='waterBrace',swim=kind==='swim',stroke=sin(t*4.55+phase);const hang=kind==='hang',clutch=kind==='clutch',lift=clutch?clamp(actor.lift||0,0,1):0,fall=kind==='fall', press=kind==='press'||kind==='rescue'||kneel;
         const carry=kind==='carry', hold=kind==='hold'||kind==='wheel', point=kind==='point', reach=kind==='reach';
         const wave=kind==='wave'||kind==='signal', listen=kind==='listen', high=kind==='highfive';
         const spin=t*(run?10.9:push?5.3:7.1)+phase, step=sin(spin), gait=walk||run||push;
@@ -1357,6 +1358,7 @@
           y=hipY-(run?.069:push?.05:.027)+(run?.041:.020)*cos(2*spin); x=.024*cos(spin); z=push?-.042:0;
         } else if(sit) {y=.518;z=-.055; pitch=old?.167:.087; nod=.055;}
         else if(swim){y=.235+.025*cos(t*9.1+phase);z=.035;pitch=1.18+.075*stroke;nod=-.42;roll=.018*stroke;}
+        else if(waterBrace){y=hipY-.115-.012*breath;z=-.025;pitch=.28+.024*breath;nod=-.18;roll=.030*sway;}
         else if(prone) {y=.189;z=0;pitch=1.471;nod=-.47;look=.13;roll=.025*sway;}
         else if(kneel) {y=id==='chen'||id==='ji'?.509:.501;z=-.084;pitch=.278;roll=.061;nod=-.19;}
         else if(low) {const extension=hoseReach?clamp(actor.hoseLean||0,0,.18):0;y=kind==='rescue'?.600:hoseReach?.50:.479; z=hoseReach?.062+extension:-.159; pitch=kind==='rescue'?.399:hoseReach?.90+extension*.6:.683; nod=hoseReach?-.31:-.26;}
@@ -1384,6 +1386,7 @@
             footAngle=lift*lift*(run?.53:.26);
           } else if(sit) {fx=s*.124;fz=.394+s*.037;}
           else if(swim){fx=s*.105;fz=-.64+s*.13*stroke;fy=.16+.065*s*stroke;footAngle=.72+.15*s*stroke;}
+          else if(waterBrace){fx=s*.10;fz=.15+s*.085;fy=.16+s*.035;footAngle=.19+s*.035;}
           else if(prone) {fx=s*.153;fz=-.785+s*.016;fy=.175;footAngle=1.23;}
           else if(kneel) {
             if(s===1) {fx=.146;fz=.311;} else {fx=-.139;fz=-.473;fy=.189;footAngle=1.39;}
@@ -1400,6 +1403,13 @@
           if(rollFoot>0) {
             const c=cos(rollFoot), u=sin(rollFoot);
             p.y=Math.max(p.y,bare?.054*c+.176*u:Math.max(.076*c+.182*u,.070*c+.189*u,.062*c+.191*u,id==='aye'?Math.max(.056*c+.201*u,.044*c+.205*u):.048*c+.193*u));
+          }
+          // Optional EP07 actual stair gait: real native leg IK, not moving the
+          // whole character root against a hypothetical ramp. Default EP02/EP07
+          // animation remains unchanged unless its caller explicitly supplies it.
+          if(typeof actor.stairFootOverride==='function'){
+            const override=actor.stairFootOverride({side:s,goal:p.clone(),scale,bounds:a.shoeBounds(),rotation:a.foot.quaternion.clone()});
+            if(override?.position){p.copy(override.position);if(override.rotation)a.foot.quaternion.copy(override.rotation);}
           }
           const dx=p.x-(x+s*.086),dz=p.z-z, L=thigh+shin-.0007;
           y=Math.min(y,p.y+Math.sqrt(Math.max(.0001,L*L-dx*dx-dz*dz)));
@@ -1450,6 +1460,8 @@
             hx=s*.125;hy=.642;hz=.307+s*.034;dx=.045;dy=-.33;dz=1;nx=0;ny0=-1;nz0=-.20;ex=s*.57;ey=-.65;ez=-1;curl=.26;
           } else if(low||kneel) {
             hx=s*.194;hy=kind==='rescue'?.625:kneel?.498:.488;hz=.361+s*.064;dy=-1;dz=.38;ex=s*.73;ey=-.88;ez=-.54;curl=.48;
+          } else if(waterBrace) {
+            hx=s*.168;hy=1.13+s*.065+.022*breath;hz=.38+s*.045;dx=-s*.09;dy=.06;dz=.98;nx=-s*.75;ny0=-.61;nz0=0;ex=s*.67;ey=-.78;ez=-.55;curl=.48;
           } else if(hang||clutch) {
             hx=s*.147;hy=1.003+s*.083;hz=.415;dx=-s*.66;dy=-.58;dz=.56;nx=-s;ny0=.29;nz0=-.27;ex=s;ey=-.48;ez=-.69;curl=.96;
           } else if(fall) {

@@ -279,7 +279,7 @@ function bridge(name,y,flip){
    box(p,s*rail,off-(sideExit?.127:.12),0,.10,sideExit?.245:.27,D-.006,mat.steel);
    box(p,s*rail,off+.10,cut*.5,.07,.18,D-.006-cut,mat.rust);
    const capRail61=point(p,[s*rail,.99+off,-D/2+.03+cut],[s*rail,.99+off,D/2-.03],.039,mat.pale);
-   if(id===5&&i===2&&s===1&&flip)capRail61.name="S5 real paint contact tube";
+   if(id===5&&s===1&&flip)capRail61.name=i===2?"S5 real paint contact tube":"S5 real lower rail contact tube "+i;
    point(p,[s*rail,.55+off,-D/2+.03+cut],[s*rail,.55+off,D/2-.03],.028,mat.steel);
    for(const j of (sideExit?[-.075,.18,.44]:[-.44,0,.44])){
     const z=j*D;box(p,s*rail,.49+off,z,.066,.97,.066,mat.iron);box(p,s*rail,.03+off,z,.13,.046,.14,mat.rust);
@@ -911,7 +911,7 @@ if(id===3){
 if(id===4){
  // V6.1 first berth water disturbance from an actual low harbor launch,
  // not screen-whiteout or an answer-dependent shader. No scoring.
- const s4Launch=window.EP07S4Workboat?.create(T,G);if(s4Launch){anchors.s4Launch=s4Launch.boat;anim.push((a,t,v,upper,variant,state)=>{const elapsed=Number(state.elapsed??0),on=variant==='v3',visit=Number(state.visit??1),sec=a&&visit===1?elapsed-540:elapsed>=540?s4Launch.motionSeconds+3:-1;
+ const s4Launch=window.EP07S4Workboat?.create(T,G);if(s4Launch){anchors.s4Launch=s4Launch.boat;anim.push((a,t,v,upper,variant,state)=>{const elapsed=Number(state.elapsed??0),on=variant==='v3',sec=elapsed-540; // actual berth time, independent of bridge extension
  s4Launch.update(sec,on);});}
  // AGY V3 p.7–8 central section: one coupled missing-tooth selector at the quay,
  // not two separate decorative gears or a second distant landmark flywheel.
@@ -1210,6 +1210,66 @@ if(id===5){
   let q=mesh(group,geo,railPaintMat);q.name='V61 red paint film attached to actual rail '+i;q.castShadow=false;q.userData.navExclude=true;v61Paints.push(q);
  }
  anchors.v61RedRail={paintFilms:v61Paints,handContact:v61RailGrip};
+ // Physical continuation of the same red witness at the lower rail. The
+ // previous three independent red strips stopped at the rail section gaps.
+ // Actual telescoping offset couplers seat only when both bridge leaves are
+ // aligned. In stow the short inner sleeves retract into the existing rails;
+ // the original deck, key route, grip and collision bounds are unmodified.
+ const chainPaint=new T.Group();chainPaint.name='S5 bank and seated rail paint witness';bot.bank.add(chainPaint);
+ chainPaint.visible=false;
+ function smearRod(rod,r,desired,name){
+  const len=rod.geometry.parameters.height,N=rod.geometry.parameters.radialSegments||8,P=[],I=[];
+  for(let j=0;j<N;j++){
+   const a=2*Math.PI*j/N,b=2*Math.PI*(j+1)/N;
+   const normal=new T.Vector3(Math.sin((a+b)*.5),0,Math.cos((a+b)*.5));
+   if(normal.clone().applyQuaternion(rod.quaternion).dot(new T.Vector3(...desired))<.42)continue;
+   const A=new T.Vector3(Math.sin(a)*r,0,Math.cos(a)*r),B=new T.Vector3(Math.sin(b)*r,0,Math.cos(b)*r);
+   let k=P.length/3,steps=Math.max(3,Math.ceil(len/.065));
+   for(let i=0;i<=steps;i++){
+    const y=(i/steps-.5)*Math.max(.002,len-.004),l=.045+.16*Math.sin(i*1.2+j)**2,h=.88+.075*Math.cos(i*1.1+j);
+    for(const t of [l,h]){const p=A.clone().lerp(B,t).addScaledVector(normal,.00085);p.y=y;P.push(...p.toArray());}
+   }
+   for(let i=0;i<steps;i++){let a=k+2*i;I.push(a,a+2,a+1,a+1,a+2,a+3);}
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setIndex(I);geo.computeVertexNormals();
+  const film=mesh(rod,geo,railPaintMat);film.material.side=T.DoubleSide;film.name=name;film.castShadow=false;film.userData.navExclude=true;film.visible=false;return film;
+ }
+ const joins=[],joinPaint=[];
+ for(let i=0;i<2;i++){
+  let x0=(2.10+.20*(2-i))/2+.035,x1=(2.10+.20*(1-i))/2+.035,z=-(i+1)*D,
+      A=new T.Vector3(x0,.99-i*.009,z+.03),B=new T.Vector3(x1,.99-(i+1)*.009,z-.03),u=B.clone().sub(A).normalize();
+  const rod=point(bot.moving,A.clone().addScaledVector(u,-.018).toArray(),B.clone().addScaledVector(u,.018).toArray(),.027,mat.steel);
+  rod.name='S5 seated offset handrail coupler '+i;rod.visible=false;
+  const film=smearRod(rod,.027,[0,1,0],'S5 attached pigment across seated coupler '+i);
+  joins.push(rod);joinPaint.push(film);
+ }
+ // Real fixed grab rail along the exterior of the existing solid bank wall.
+ // Its brackets land on the wall at x=1.185, not in the foot passage. It
+ // reaches the bank deck via a supported vertical end and the red rub can
+ // continue onto the quay and back staircase without a floating line.
+ const bankRail=point(bot.bank,[1.285,.99,-.045],[1.285,.99,2.76],.039,mat.pale);
+ bankRail.name='S5 actual bank exterior maintenance grab rail';
+ for(const z of [.10,1.36,2.63]){let q=point(bot.bank,[1.174,.99,z],[1.285,.99,z],.021,mat.iron);q.name='S5 bank grab rail anchored bracket';}
+ const endRail=point(bot.bank,[1.285,.012,2.76],[1.285,.99,2.76],.039,mat.pale);
+ endRail.name='S5 bank maintenance grab rail supported end';
+ const bankRailFilms=[smearRod(bankRail,.039,[0,1,0],'S5 actual bank rail paint rub'),smearRod(endRail,.039,[1,0,0],'S5 bank rail paint reaches deck')];
+ // Supported thin smears on real bank boards and the steel deck gaps.
+ const bankDeckRubs=[];
+ function deckRub(z0,z1,y,name){if(z1-z0<.002)return;let p=[],idx=[],N=Math.max(2,Math.ceil((z1-z0)/.030));
+  for(let j=0;j<=N;j++){let z=z0+(z1-z0)*j/N,r=.015+.006*Math.sin(j*1.4)**2;for(let k of [-1,1])p.push(1.265+k*r,y+.0012,z);}
+  for(let j=0;j<N;j++){let a=j*2;idx.push(a,a+2,a+1,a+1,a+2,a+3);}
+  const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(p,3));gg.setIndex(idx);gg.computeVertexNormals();let ob=mesh(chainPaint,gg,railPaintMat);ob.name=name;ob.castShadow=false;ob.userData.navExclude=true;bankDeckRubs.push(ob);
+ }
+ // Existing planks have measured 0.0235m tops; where there is a seam the
+ // red trace transfers onto the actual steel slab at 0.0m, not in midair.
+ let cur=2.76;
+ for(let j=0;j<8;j++){let a=.23+j*.43-.20,b=.23+j*.43+.20;if(b<=cur)continue;
+  if(a>cur)deckRub(cur,a,0,'S5 paint rub on steel between bank boards');
+  deckRub(Math.max(a,cur),b,.0235,'S5 paint rub on existing bank board');cur=b;
+ }
+ deckRub(cur,3.645,0,'S5 bank deck paint to stone quay seam');
+ anchors.s5V61PaintChain={joins,joinPaint,bankRail,endRail,bankRailFilms,bankDeckRubs,chainPaint,scope:'native bank/back-stair connected surface evidence; optical visibility still unverified'};
+
  // ONE actual sign on the B gravity face, coordinated with island-nav's
  // x=+4.2,z21.6,ground=0 mounting pads. B is physically flipped around Z.
  // No small stage-bank red sign. Red face and grey reverse are the same sheet.
@@ -1370,6 +1430,14 @@ if(id===5){
   const local=now%180;signState.v61Exposed=!text&&a&&local>=15&&local<30;
   panel.rotation.x=text?-v*Math.PI*.46:-(local>=10?clamp((local-10)/5):0)*Math.PI*.46;
   for(const q of v61Paints)q.visible=signState.v61Exposed;
+  const seated=!!a&&bot.pieces.slice(1).every(q=>Math.abs(q.rotation.x)<.002);
+  for(let i=0;i<joins.length;i++){joins[i].visible=seated;joinPaint[i].visible=seated&&signState.v61Exposed;}
+  chainPaint.visible=signState.v61Exposed;
+  for(const film of bankRailFilms)film.visible=signState.v61Exposed;
+  let sceneRoot=G;while(sceneRoot.parent)sceneRoot=sceneRoot.parent;
+  const stairPigment=sceneRoot.getObjectByName('s5_back_stair_pigment_attached');
+  if(stairPigment)stairPigment.visible=signState.v61Exposed;
+
   paint.visible=signState.v61Exposed;
   let f=text?(signState.manual!==null?signState.manual:(a&&state.auto!==false?clamp((v-.23)/.49):signState.flip)):0;
   if(!text){if(!signState.v61Exposed)stationSign.reset();f=0;}flip(f);stamp.visible=text&&signState.stamped;

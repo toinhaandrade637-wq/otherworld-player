@@ -26,7 +26,7 @@ ep07.reviewScene(i,j);const s=Q.game.currentState();Q.syncWorld(s,performance.no
 beats++;
 if(Q.camKey()==='relay38'){
  const st=Q.st[s.station-1];testSpan(st);
- const panes=Q.darkboxes[0].group.children.filter(o=>o.name.startsWith('paired inspection')).map(o=>o.children[0]);assert(panes.length===2&&panes.every(p=>p.visible),'two live panes '+i);
+ const panes=Q.darkboxes[0].group.children.filter(o=>o.name.startsWith('paired inspection')).map(o=>o.children[0]);assert.equal(panes.length,0,'no fake remote inspection panels');assert.equal(ep07.darkboxPhysicalStatus().certified,false,'unverified physical path must remain closed');
  for(let h of st.eyes38){
  const target=h.resolve(),cam=h.camera,d=target.clone().sub(cam.position),dist=d.length(),r=new THREE.Raycaster(cam.position,d.normalize(),.025,dist+.12),arr=[];
  ep07.scene.traverseVisible(o=>{if(o.isMesh&&o.material?.opacity>.56)arr.push(o)});

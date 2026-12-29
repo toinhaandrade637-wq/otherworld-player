@@ -4511,6 +4511,37 @@ else if(s===5){
   const backLoop=[[8,0,23.95],[8,rearY,27.45],[8,rearY,28.25],[8,returnLow,returnEnd+.38],[8,.10,34],[0,.10,34],[0,0,24.1],[6.10,0,24.1],[6.10,0,23.65],[8,0,23.65],[8,0,23.95]];
   const windowApproach=[[8,0,23.95],[8,0,23.65],[6.10,0,23.65],[6.10,0,24.1],[0,0,24.1],[0,0,23.5],[0,0,20.6]];
   anchors.s5BackLoop=backLoop;anchors.s5WindowApproach=windowApproach;anchors.servicePaths.push(backLoop,windowApproach);
+  // V6.1 wet-paint transfer witness on the ACTUAL quay and back stair.
+  // No extra rail across the walking corridor, no fake glowing path. The
+  // bank-side steel fixture and lower transfer rail are built in mechanisms.
+  // Paint at each tread/riser is a shallow surface film; group is revealed
+  // by the same V6.1 12:15 window beat as the native lower-window rail.
+  const stain=new T.Group();stain.name='s5_back_stair_pigment_attached';stain.visible=false;g.add(stain);
+  const stainMat=new T.MeshStandardMaterial({name:'S5 actual thin transferred red pigment',color:0xa22d20,roughness:.45,metalness:.03,vertexColors:true,side:T.DoubleSide});
+  const P=[],C=[],I=[],trace=[],eps=.0015;
+  const addRub=(A,B,N,W,kind)=>{
+   let d=new T.Vector3(...B).sub(new T.Vector3(...A)),L=d.length(),u=d.clone().normalize(),n=new T.Vector3(...N),w=new T.Vector3().crossVectors(n,u).normalize(),steps=Math.max(3,Math.ceil(L/.045)),k=P.length/3;
+   for(let j=0;j<=steps;j++){let f=j/steps,p=new T.Vector3(...A).lerp(new T.Vector3(...B),f),r=W*(.77+.23*Math.sin((j+k)*1.13)**2),side=.003*Math.sin((j+k)*1.73);p.addScaledVector(n,eps);for(let a of [-1,1]){let q=p.clone().addScaledVector(w,side+a*r);P.push(...q.toArray());const c=.80+.20*Math.sin(j*1.7+k)**2;C.push(c,c,c);}}
+   for(let j=0;j<steps;j++){let a=k+j*2;I.push(a,a+2,a+1,a+1,a+2,a+3);}
+   trace.push({start:A,end:B,normal:N,halfWidth:W,kind});
+  };
+  // Measured 0.0m top of massive wharf paving. Low rub on actual stone
+  // follows the existing clear bypass behind the red plaque. It has no
+  // scoring authority and does not extend the rail through empty space.
+  const shoreTrace=[[1.285,0,23.646],[1.31,0,24.10],[6.10,0,24.10],[6.10,0,23.65],[7.72,0,23.65],[7.72,0,24.297]];
+  for(let j=1;j<shoreTrace.length;j++)addRub(shoreTrace[j-1],shoreTrace[j],[0,1,0],.020,'fixed quay stone');
+  // Every vertical riser and horizontal tread is individually painted on
+  // its own actual masonry surface, not a diagonal quad bridging the air.
+  for(let j=0;j<rearN;j++){
+    const z0=rearStart+j*rearT-.003,z1=rearStart+(j+1)*rearT-.003,y0=j*rearR,y1=(j+1)*rearR;
+    addRub([7.72,y0+.002,z0],[7.72,y1-.001,z0],[0,0,-1],.018,'actual stair riser '+j);
+    addRub([7.72,y1,z0+.003],[7.72,y1,z1-.002],[0,1,0],.018,'actual stair tread '+j);
+  }
+  addRub([7.72,rearY,rearEnd-.002],[7.72,rearY,27.16],[0,1,0],.019,'actual stair landing');
+  const pigmentGeo=new T.BufferGeometry();pigmentGeo.setAttribute('position',new T.Float32BufferAttribute(P,3));pigmentGeo.setAttribute('color',new T.Float32BufferAttribute(C,3));pigmentGeo.setIndex(I);pigmentGeo.computeVertexNormals();
+  const witness=new T.Mesh(pigmentGeo,stainMat);witness.name='s5 physical red trace on wharf, risers and treads';witness.castShadow=false;witness.receiveShadow=true;witness.userData.navExclude=true;stain.add(witness);
+  anchors.s5BackStairPigment={group:stain,mesh:witness,trace,contactThickness:eps,scope:'surface trace only; formal narrow-window optical proof not established'};
+
 
  }
 

@@ -24,7 +24,7 @@ function staticPoster(){
  const css=getComputedStyle(box);if(css.display==='none'||css.visibility==='hidden'||Number(css.opacity)===0)return null;
  return {img,id,src:img.currentSrc||img.src,version:img.dataset.version||''};
 }
-function defaultTitle(){return captureMode==='static-preview'?'保存当前真实静态预览 PNG':captureMode==='material-fallback'?'导出实时三维材质回退预览 PNG':'导出当前三维画面 PNG';}
+function defaultTitle(){return captureMode==='static-preview'?'保存当前真实静态预览 PNG':captureMode==='material-fallback'?'导出实时三维材质回退预览 PNG':captureMode==='material-pending'?'导出当前真实三维预览 PNG（摄影材质尚未就绪）':'导出当前三维画面 PNG';}
 function setReady(ready,mode=ready?'live':null){lastReady=!!ready;captureMode=ready?mode:null;const b=button();if(b){b.disabled=!ready||busy;b.setAttribute('aria-disabled',String(!ready||busy));b.setAttribute('aria-busy',String(busy));if(!b.dataset.captureState){b.title=ready?defaultTitle():'等待真实三维场景或完整静态预览加载';b.setAttribute('aria-label',b.title);}}}
 function inspect(frame){
  let w=frame?.contentWindow;
@@ -33,7 +33,7 @@ function inspect(frame){
    try{
     if(w.__OWCapture){const a=w.__OWCapture;return {win:w,doc,kind:a.kind,ready:typeof a.ready==='function'?!!a.ready():!!a.ready,capture:()=>a.capture()};}
     if(w.ep07){const p=w.ep07;
-      if(typeof p.capture==='function'||(typeof p.draw==='function'&&p.renderer?.domElement))return{win:w,doc,kind:'ep07',ready:!!p.ready&&(!p.photoState?p.photoReady!==false:['complete','fallback'].includes(p.photoState)),photoState:p.photoState||null,capture:()=>{if(typeof p.capture==='function')return p.capture();p.draw();return p.renderer.domElement.toDataURL('image/png');}};
+      if(typeof p.capture==='function'||(typeof p.draw==='function'&&p.renderer?.domElement))return{win:w,doc,kind:'ep07',ready:!!p.ready&&(!w.EP07BootStatus||w.EP07BootStatus.firstPresented===true),photoState:p.photoState||null,capture:()=>{if(typeof p.capture==='function')return p.capture(!p.photoState||p.photoState==='complete');p.draw();return p.renderer.domElement.toDataURL('image/png');}};
     }
     // Nested archive iframe is a local view, not an arbitrary external embed.
     const next=doc.querySelector('iframe#view');if(!next)return null;w=next.contentWindow;
@@ -65,7 +65,7 @@ function request(frame,type,ms){return new Promise((resolve,reject)=>{
 function current(frame,id){return frame?.isConnected&&activeFrame()===frame&&state().id===id;}
 async function refresh(){
  if(busy)return;const poster=staticPoster();if(poster){setReady(true,'static-preview');return;}if(probeBusy)return;const f=activeFrame(),s=state();if(!f||!s.id){setReady(false);return;}
- let a=inspect(f);if(a){setReady(a.ready,a.photoState==='fallback'?'material-fallback':a.ready?'live':null);return;}
+ let a=inspect(f);if(a){setReady(a.ready,a.photoState==='fallback'?'material-fallback':a.photoState&&a.photoState!=='complete'?'material-pending':a.ready?'live':null);return;}
  // file: sibling origins can be opaque, so use the verified wrapper's narrow bridge.
  probeBusy=true;try{const r=await request(f,'ow:capture-probe',700);if(current(f,s.id))setReady(!!r.ready);}catch{if(current(f,s.id))setReady(false);}finally{probeBusy=false;}
 }
@@ -149,11 +149,11 @@ async function capture(opt={}){
  if(a){if(!a.ready)throw Error('场景尚未完成实时渲染');data=await a.capture();meta=backgroundOf(a.doc);kind=a.kind;}
  else{let d=await request(frame,'ow:capture',180000);if(!d.ok)throw Error(d.error||'场景截图失败');data=d.data;meta=d.background;kind=d.kind;}
  if(!current(frame,id))throw Error('场景已切换，本次截图已取消');
- const p=await pngResult(data,meta,opt);if(!current(frame,id))throw Error('场景已切换，本次截图已取消');return {...p,scene:id,kind,materialFallback:a?.photoState==='fallback',filename:a?.photoState==='fallback'?nameFor(id).replace('.png','_材质回退预览.png'):nameFor(id)};
+ const p=await pngResult(data,meta,opt);if(!current(frame,id))throw Error('场景已切换，本次截图已取消');return {...p,scene:id,kind,materialFallback:a?.photoState==='fallback',materialPending:!!a?.photoState&&!['complete','fallback'].includes(a.photoState),filename:a?.photoState==='fallback'?nameFor(id).replace('.png','_材质回退预览.png'):a?.photoState&&a.photoState!=='complete'?nameFor(id).replace('.png','_摄影材质未完成真实预览.png'):nameFor(id)};
 }
 async function download(){
  if(busy)return null;busy=true;const token=++busyToken,frame=activeFrame(),id=state().id,was=lastReady,mode=captureMode;setReady(was,mode);notify(mode==='static-preview'?'正在保存当前真实静态预览…':'正在保存当前三维画面…','capturing');
- try{const p=await capture();if(token!==busyToken||(p.static?state().id!==id:!current(frame,id)))throw Error('场景已切换，本次截图已取消');const u=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=u;a.download=p.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);notify((p.static?'静态预览 PNG':p.materialFallback?'实时三维材质回退预览 PNG':'实时三维 PNG')+' 已生成、下载已发起 · '+p.width+' × '+p.height,'done');return p;}
+ try{const p=await capture();if(token!==busyToken||(p.static?state().id!==id:!current(frame,id)))throw Error('场景已切换，本次截图已取消');const u=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=u;a.download=p.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);notify((p.static?'静态预览 PNG':p.materialFallback?'实时三维材质回退预览 PNG':p.materialPending?'实时三维预览 PNG（摄影材质未完成）':'实时三维 PNG')+' 已生成、下载已发起 · '+p.width+' × '+p.height,'done');return p;}
  catch(e){if(token===busyToken&&state().id===id&&(!frame||current(frame,id)))notify(String(e?.message||e),'error');throw e;}
  finally{if(token===busyToken){busy=false;setReady(lastReady,captureMode);void refresh();}}
 }

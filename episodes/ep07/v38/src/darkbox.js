@@ -15,7 +15,11 @@ if(window.EP07PBR?.make){
  palette.bronze=EP07PBR.make('brass',0x8c8065);palette.wood=EP07PBR.make('wood',0x69533c);
  palette.rubber=EP07PBR.make('rubber',0x202422);palette.cloth=EP07PBR.make('fabric',0x343735);palette.cloth.side=T.DoubleSide;
 }
-palette.plastic.metalness=0;palette.screen.metalness=0;palette.drilled.metalness=0;
+// Industrial instrument metals retain a restrained directional highlight
+// even in the interactive software fallback. Distinguish old brass, steel
+// and the dark enclosure; retain original PBR maps in the full-quality path.
+for(const k of ['steel','edge','dark','bronze'])palette[k].userData.ep07FastMarineMetal=k;
+palette.plastic.metalness=0;palette.plastic.roughness=.49;palette.plastic.color.setHex(0x292523);palette.screen.metalness=0;palette.drilled.metalness=0;
 palette.glass=new T.MeshPhysicalMaterial({color:0xd9e2df,roughness:.10,metalness:0,ior:1.5,clearcoat:.22,transparent:true,opacity:.14,depthWrite:false,side:T.DoubleSide});
 palette.glass.name='Darkbox observation glazing';palette.glass.userData.ep07Glass=true;
 let seed=773001;function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
@@ -52,6 +56,7 @@ const screws=(p,x0,x1,z0,z1,y,r=.010)=>{for(const x of [x0,x1])for(const z of [z
 const anchors={},parts={};
 const desk=g(group,"continuous_steel_counter",0,.82,0);
 const ds=new T.Shape();ds.moveTo(-1.17,-.36);ds.lineTo(1.17,-.36);ds.lineTo(1.17,.36);ds.lineTo(-1.17,.36);ds.closePath();const dh=new T.Path();dh.moveTo(.181,-.105);dh.lineTo(.181,-.075);dh.lineTo(.299,-.075);dh.lineTo(.299,-.105);dh.closePath();ds.holes.push(dh);const topFinish=window.EP07LocalMetalFinish?.(T,{width:2.34,depth:.72,seed:9241,pads:[{x:-.73,y:.16,rx:.31,ry:.11,amount:.26},{x:-.73,y:-.145,rx:.15,ry:.10,amount:.33},{x:0,y:-.105,rx:.10,ry:.14,amount:.30},{x:.24,y:-.09,rx:.105,ry:.12,amount:.28},{x:.818,y:-.016,rx:.35,ry:.20,amount:.21}]})||palette.steel;
+topFinish.userData.ep07FastMarineMetal='counter';
 const dtop=mesh(desk,new T.ExtrudeGeometry(ds,{depth:.067,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:1}),[topFinish,palette.dark],0,-.071,0);dtop.rotation.x=-Math.PI/2;
 b(desk,0,-.018,.362,2.34,.02,.01,palette.edge);
 for(const z of [-.315,.315])b(desk,0,-.093,z,2.30,.065,.026,palette.dark);
