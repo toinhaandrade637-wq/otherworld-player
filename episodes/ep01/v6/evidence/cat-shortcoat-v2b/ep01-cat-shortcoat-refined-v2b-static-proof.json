@@ -1,0 +1,147 @@
+{
+  "nativeVertices": 288364,
+  "bones": 55,
+  "baseProtectedPawContactAdjacency": 2767,
+  "protectedPawAny": 12379,
+  "protectedCentralFace": 9876,
+  "protectedTotalV1": 66675,
+  "protectedChangedVsV1": 0,
+  "strictOriginalProtectedCount": 22302,
+  "strictOriginalProtectedChanged": 0,
+  "legCoreVertices": 53970,
+  "legCoreV1Changed": 0,
+  "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+  "all300kFinalDirectV1Reversals": 0,
+  "all300kNewSourceDirectReversals": 0,
+  "bothDirectReversals": 0,
+  "all300kNewCollapsedFaces": 0,
+  "legBoundaryNewDirectV1Reversals": 0,
+  "affectedTotal": 211315,
+  "earFactor": 1.0,
+  "earRoundFactor": 1.0,
+  "chestFactor": 0.78,
+  "cheekFactor": 0.47455200000000003,
+  "tipLiftFactor": 1.0,
+  "earDetMin": 0.2299999999985077,
+  "earRoundDetMin": 0.35401454256505716,
+  "chestDetMin": 0.2980522308894126,
+  "cheekDetMin": 0.488655508844241,
+  "tipLiftDetMin": 0.41304351252086846,
+  "earFacesAudited": 7890,
+  "chestFacesAudited": 107452,
+  "orientationFailuresEarChest": 0,
+  "maxNativeDelta": 0.08918107716535852,
+  "maxIncrementNativeDelta": 0.06871023270977264,
+  "deltaBytes": 3381056,
+  "deltaSha256": "77424583d11eb2bf9d9bf2b7bea27d212d6754b54f9849007abd50913c528399",
+  "metrics": {
+    "earFront": {
+      "vertices": 6392,
+      "beforeMax": [
+        0.10044823586940765,
+        0.6894416213035583,
+        0.4489416480064392
+      ],
+      "afterMax": [
+        0.09093597531318665,
+        0.658301591873169,
+        0.444684773683548
+      ],
+      "beforeMin": [
+        -0.08418731391429901,
+        0.6100507974624634,
+        0.3679044246673584
+      ],
+      "afterMin": [
+        -0.07308967411518097,
+        0.6100507974624634,
+        0.3679044246673584
+      ],
+      "beforeFrontP95": 0.4419293999671936,
+      "afterFrontP95": 0.44020843505859375,
+      "beforeAbsXP95": 0.08211413025856018,
+      "afterAbsXP95": 0.078671894967556
+    },
+    "chestFront": {
+      "vertices": 28076,
+      "beforeMax": [
+        0.11989960074424744,
+        0.42498835921287537,
+        0.4676002860069275
+      ],
+      "afterMax": [
+        0.1104968786239624,
+        0.42498835921287537,
+        0.46289271116256714
+      ],
+      "beforeMin": [
+        -0.11985832452774048,
+        0.19029147922992706,
+        0.36003851890563965
+      ],
+      "afterMin": [
+        -0.11009963601827621,
+        0.205509215593338,
+        0.3575218915939331
+      ],
+      "beforeFrontP95": 0.4546733498573303,
+      "afterFrontP95": 0.4404648542404175,
+      "beforeAbsXP95": 0.10654585063457489,
+      "afterAbsXP95": 0.09836727380752563
+    },
+    "lowerRuff": {
+      "vertices": 10387,
+      "beforeMax": [
+        0.07496024668216705,
+        0.30998748540878296,
+        0.46705150604248047
+      ],
+      "afterMax": [
+        0.07162153720855713,
+        0.32524624466896057,
+        0.4091985523700714
+      ],
+      "beforeMin": [
+        -0.07497993111610413,
+        0.1806572526693344,
+        0.37003856897354126
+      ],
+      "afterMin": [
+        -0.07257315516471863,
+        0.20989786088466644,
+        0.361488401889801
+      ],
+      "beforeFrontP95": 0.44744158983230575,
+      "afterFrontP95": 0.3989847004413605,
+      "beforeAbsXP95": 0.061911359429359436,
+      "afterAbsXP95": 0.05861634388566017
+    },
+    "sideMane": {
+      "vertices": 21685,
+      "beforeMax": [
+        0.13434600830078125,
+        0.5799896121025085,
+        0.39796561002731323
+      ],
+      "afterMax": [
+        0.11569171398878098,
+        0.5799896121025085,
+        0.39796561002731323
+      ],
+      "beforeMin": [
+        -0.1341267228126526,
+        0.30023130774497986,
+        0.2494741827249527
+      ],
+      "afterMin": [
+        -0.11696495860815048,
+        0.30035510659217834,
+        0.2494741827249527
+      ],
+      "beforeFrontP95": 0.39333146810531616,
+      "afterFrontP95": 0.3913801908493042,
+      "beforeAbsXP95": 0.12049409151077269,
+      "afterAbsXP95": 0.1057090163230896
+    }
+  }
+}

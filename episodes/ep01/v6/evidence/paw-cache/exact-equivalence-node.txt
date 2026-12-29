@@ -1,0 +1,31 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{
+  "fixture": {
+    "skinTriangles": 1352,
+    "tokenTriangles": 796,
+    "reference": "frozen prior module"
+  },
+  "checks": 12,
+  "stable": {
+    "calls": 180,
+    "oldMs": 2344.348672,
+    "newMs": 23.820742999999766,
+    "speedup": 98.41626988713253,
+    "stats": {
+      "calls": 185,
+      "hits": 184,
+      "misses": 1,
+      "skinChanges": 1,
+      "discBuilds": 1
+    }
+  },
+  "dynamic": {
+    "calls": 60,
+    "oldMs": 535.4065729999984,
+    "newMs": 716.1430089999976,
+    "speedup": 0.7476252176888879
+  },
+  "contact": true,
+  "discGap": 0.0001000003790715704
+}
+PASS exact result equivalence for all gate states, actual child geometry invalidation, public result isolation. Node only.

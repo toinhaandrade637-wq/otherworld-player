@@ -1,0 +1,33 @@
+{
+  "nativeMeshVertices": 288364,
+  "shortcoatRuntime": {
+    "nativeVertices": 288364,
+    "bones": 55,
+    "affected": 167655,
+    "maxNativeDisplacement": 0.08918107716535852,
+    "protectedSkinUnchanged": true,
+    "reversibleBindPositionOnly": true
+  },
+  "envelope": {
+    "min": [
+      -0.10631874793096163,
+      -0.004162102822814332,
+      -0.08751608125419526
+    ],
+    "max": [
+      0.4244131141593029,
+      0.3701436683717174,
+      0.0887633460038888
+    ]
+  },
+  "sampleCount": 2872,
+  "possibleOverlap": 65,
+  "actualBoxesOverlapping": 48,
+  "fullNativePoseSamples": 48,
+  "skinnedVerticesNearBlanket": 879889,
+  "nearestEnvelopeGap": 0,
+  "nearestExactBoxGap": 0,
+  "nearestSkinToBlanket": 0.012,
+  "nearSurfaceUnder4mm": [],
+  "scope": "native rig actual mesh pose; material textures excluded only for Node loader; conservative sampled envelope and exact skin vertices where boxes overlap"
+}

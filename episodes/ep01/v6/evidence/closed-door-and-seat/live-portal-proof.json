@@ -1,0 +1,507 @@
+{
+  "scope": "actual portal visible footer toggle and route panel; real user keyboard and mouse input",
+  "before": {
+    "camera": [
+      -1.3,
+      1.42,
+      3.75
+    ],
+    "clock": "00:00"
+  },
+  "entered": {
+    "active": true,
+    "mode": "human",
+    "p": [
+      -1.3,
+      3.75
+    ],
+    "height": 1.55,
+    "radius": 0.19,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
+    "yaw": 0.24273651441777042,
+    "pitch": -0.10500093883156579,
+    "clearance": 0.34999999999999964,
+    "lastStop": ""
+  },
+  "motions": [
+    {
+      "key": "w",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.3,
+          3.75
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.34999999999999964,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.2852378618948999,
+          3.6903836730370947
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.40961632696290495,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "s",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.2852378618948999,
+          3.6903836730370947
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.40961632696290495,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.300086089124339,
+          3.7503476676175236
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.34965233238247606,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "a",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.300086089124339,
+          3.7503476676175236
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.34965233238247606,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.359080467542966,
+          3.7357395358186256
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.36426046418137403,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "d",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.359080467542966,
+          3.7357395358186256
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.36426046418137403,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.299533491356648,
+          3.7504845013504755
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.24273651441777042,
+        "pitch": -0.10500093883156579,
+        "clearance": 0.34951549864952414,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "d",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.299533491356648,
+          3.7504845013504755
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.5083365144177705,
+        "pitch": -0.19140093883156578,
+        "clearance": 0.34951549864952414,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.2466277759455315,
+          3.7799623376826132
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.5083365144177705,
+        "pitch": -0.19140093883156578,
+        "clearance": 0.3200376623173864,
+        "lastStop": ""
+      }
+    },
+    {
+      "key": "a",
+      "start": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.2466277759455315,
+          3.7799623376826132
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.5083365144177705,
+        "pitch": -0.19140093883156578,
+        "clearance": 0.3200376623173864,
+        "lastStop": ""
+      },
+      "end": {
+        "active": true,
+        "mode": "human",
+        "p": [
+          -1.2997190638607055,
+          3.750381104659592
+        ],
+        "height": 1.55,
+        "radius": 0.19,
+        "speed": 1.35,
+        "locked": false,
+        "moving": false,
+        "yaw": 0.5083365144177705,
+        "pitch": -0.19140093883156578,
+        "clearance": 0.3496188953404076,
+        "lastStop": ""
+      }
+    }
+  ],
+  "drag": {
+    "before": {
+      "active": true,
+      "mode": "human",
+      "p": [
+        -1.299533491356648,
+        3.7504845013504755
+      ],
+      "height": 1.55,
+      "radius": 0.19,
+      "speed": 1.35,
+      "locked": false,
+      "moving": false,
+      "yaw": 0.24273651441777042,
+      "pitch": -0.10500093883156579,
+      "clearance": 0.34951549864952414,
+      "lastStop": ""
+    },
+    "after": {
+      "active": true,
+      "mode": "human",
+      "p": [
+        -1.299533491356648,
+        3.7504845013504755
+      ],
+      "height": 1.55,
+      "radius": 0.19,
+      "speed": 1.35,
+      "locked": false,
+      "moving": false,
+      "yaw": 0.5083365144177705,
+      "pitch": -0.19140093883156578,
+      "clearance": 0.34951549864952414,
+      "lastStop": ""
+    }
+  },
+  "exit": {
+    "camera": [
+      -1.3,
+      1.42,
+      3.75
+    ],
+    "clock": "00:00",
+    "active": "hero"
+  },
+  "routeButtonEntryExit": true,
+  "entryDoorWalk": {
+    "center": [
+      7.932,
+      0,
+      3.6
+    ],
+    "metrics": {
+      "center": [
+        7.932,
+        3.6
+      ],
+      "clearWidth": 1.5,
+      "clearHeight": 2.26,
+      "leafWidth": 0.721,
+      "leafThickness": 0.047,
+      "hingeX": 7.932,
+      "nominalMaxSwingRadius": 0.726350466372811,
+      "defaultDegrees": 0,
+      "maxDegrees": 92,
+      "clearSill": 0.009,
+      "motifCenter": [
+        3.6,
+        1.05
+      ],
+      "motifSize": [
+        0.452,
+        0.52
+      ]
+    },
+    "orangeBounds": {
+      "min": [
+        4.063065026709795,
+        0,
+        3.4481499069694843
+      ],
+      "max": [
+        5.0369238185876,
+        1.092973283359497,
+        4.3269831464213295
+      ]
+    },
+    "points": [
+      [
+        5.15,
+        3.14
+      ],
+      [
+        5.299999999999994,
+        3.000000000000003
+      ],
+      [
+        6.400000000000027,
+        3.600000000000001
+      ],
+      [
+        7.740000000000013,
+        3.600000000000001
+      ],
+      [
+        8.850000000000039,
+        3.600000000000001
+      ],
+      [
+        9.119999999999985,
+        3.300000000000002
+      ],
+      [
+        9.119999999999985,
+        2.0000000000000027
+      ]
+    ],
+    "length": 5.611787975313206,
+    "stop": {
+      "active": true,
+      "mode": "human",
+      "p": [
+        9.358805970149243,
+        2.0000000000000027
+      ],
+      "height": 1.55,
+      "radius": 0.19,
+      "speed": 1.35,
+      "locked": false,
+      "moving": false,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.11698744316792252,
+      "clearance": -1.358805970149243,
+      "lastStop": "家具/墙体碰撞包络"
+    },
+    "surveyOnly": true,
+    "clockUnchanged": true,
+    "defaultClosed": true,
+    "closedRay": {
+      "state": {
+        "degrees": 0,
+        "open": false,
+        "center": [
+          7.932,
+          0,
+          3.6
+        ],
+        "metrics": {
+          "center": [
+            7.932,
+            3.6
+          ],
+          "clearWidth": 1.5,
+          "clearHeight": 2.26,
+          "leafWidth": 0.721,
+          "leafThickness": 0.047,
+          "hingeX": 7.932,
+          "nominalMaxSwingRadius": 0.726350466372811,
+          "defaultDegrees": 0,
+          "maxDegrees": 92,
+          "clearSill": 0.009,
+          "motifCenter": [
+            3.6,
+            1.05
+          ],
+          "motifSize": [
+            0.452,
+            0.52
+          ]
+        },
+        "last": null
+      },
+      "hit": "eastDoorSplitMotif",
+      "boxes": [
+        {
+          "min": [
+            7.904999999986962,
+            0.7900000095367432,
+            3.372000003933907
+          ],
+          "max": [
+            7.9065,
+            1.3099999904632569,
+            3.5980000000000003
+          ]
+        },
+        {
+          "min": [
+            7.904999999986962,
+            0.7900000095367432,
+            3.6020000000000003
+          ],
+          "max": [
+            7.9065,
+            1.3099999904632569,
+            3.8279999960660938
+          ]
+        }
+      ],
+      "sight": [
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif",
+        "eastDoorSplitMotif"
+      ]
+    },
+    "restoredClosed": true
+  },
+  "orangeChairSeat": {
+    "ergonomics": {
+      "outerRadius": 0.487,
+      "innerRadius": 0.46599999999999997,
+      "shellCenterY": 0.612,
+      "openTiltDegrees": 12,
+      "nominalSeatWidth": 0.624,
+      "nominalSeatDepth": 0.525,
+      "seatPanY": 0.333,
+      "seatCentroidY": 0.405,
+      "seatPitchDegrees": -4.297183463481174,
+      "oneOpening": true
+    },
+    "seatHeight": 0.4555720250410652,
+    "hipPaths": 25,
+    "hipBlocked": [],
+    "footPaths": 40,
+    "footBlocked": [],
+    "loadBraces": 4
+  },
+  "catMaterial": {
+    "ok": true,
+    "mode": "original dark brown/black mackerel short-fibre PBR on existing native articulated mesh",
+    "materials": 1,
+    "skins": [
+      {
+        "name": "maine-coon-cat",
+        "vertices": 288364,
+        "tailVertices": 107654,
+        "legVertices": 78925,
+        "faceVertices": 4065,
+        "earVertices": 8918,
+        "bones": 55,
+        "uv": true
+      }
+    ],
+    "geometryPositionsChanged": false,
+    "boneStateChanged": false,
+    "raySidednessChanged": false,
+    "sourceCoatPixelsUsed": false,
+    "limitations": "existing native CC0 Maine Coon silhouette retains its sculpted long coat/tail; no gameplay contact mesh reshaping"
+  },
+  "errors": []
+}

@@ -24,8 +24,8 @@ def get(p,*keys,default=None):
 def gate(id,title,status,measured,requirement,evidence):
  return dict(id=id,title=title,status=status,measured=measured,requirement=requirement,evidence=evidence)
 def yes(x):return 'passed' if x else 'not_passed'
-doors=load(E/'entry-door/ep01-entry3-static-proof.json')
-walk=load(E/'entry-door/walk-ui-proof.json')
+doors=load(E/'closed-door-and-seat/ep01-world5-static-proof.json') or load(E/'entry-door/ep01-entry3-static-proof.json')
+walk=load(E/'closed-door-and-seat/live-portal-proof.json') or load(E/'entry-door/walk-ui-proof.json')
 whole=load(E/'whole-room/integrated-proof.json')
 micro=load(E/'micro-contact/ab-proof.json')
 game=load(a.game)
@@ -48,14 +48,26 @@ slots_phys_ok=len(slotproof)==3 and [x['physicalSlot'] for x in slotproof]==[1,2
 key_phys_ok=bool(keyproof and math.dist(keyproof['tip'],keyproof['target'])<.0008 and abs(keyproof['yaw']+math.pi/2)<.01)
 sole_game_ok=sole_game_ok and slots_phys_ok and key_phys_ok and bool(contacts) and max(contacts)<=.002001 and route_min>=.0259
 gates=[]
-gates.append(gate('entry','门原址、实体门洞与入口净空',yes(doors.get('doorCenter')==[7.932,0,3.6] and doors.get('strictMinWidth',0)>=1.35 and doors.get('clearHeight',0)>=2.2 and not get(doors,'path','failures',default=[1]) and not get(doors,'robotAudit','failures',default=[1]) and get(walk,'entryDoorWalk','clockUnchanged',default=False)),{'entry':doors.get('metrics'),'widthM':doors.get('strictMinWidth'),'sweepClearanceM':doors.get('minimumSweepDistance'),'actualPortalWalkM':get(walk,'entryDoorWalk','length')},'原中心不动；真实门洞，橙椅/真人/扫地机不撞；实际门户进出','evidence/entry-door'))
+gates.append(gate('entry','门原址、实体门洞与入口净空',('passed' if get(walk,'entryDoorWalk','defaultClosed',default=False) and get(walk,'entryDoorWalk','restoredClosed',default=False) and doors.get('doorCenter')==[7.932,0,3.6] and doors.get('strictMinWidth',0)>=1.35 and doors.get('clearHeight',0)>=2.2 and not get(doors,'path','failures',default=[1]) and not get(doors,'robotAudit','failures',default=[1]) and get(walk,'entryDoorWalk','clockUnchanged',default=False) and len(get(walk,'entryDoorWalk','closedRay','sight',default=[]))==8 and all(x=='eastDoorSplitMotif' for x in get(walk,'entryDoorWalk','closedRay','sight',default=[])) and .42<get(walk,'orangeChairSeat','seatHeight',default=0)<.49 and not get(walk,'orangeChairSeat','hipBlocked',default=[1]) and not get(walk,'orangeChairSeat','footBlocked',default=[1]) else 'partial'),{'entry':doors.get('metrics'),'widthM':doors.get('strictMinWidth'),'sweepClearanceM':doors.get('minimumSweepDistance'),'actualPortalWalkM':get(walk,'entryDoorWalk','length'),'actualClosedMotif':get(walk,'entryDoorWalk','closedRay'),'actualSeat':walk.get('orangeChairSeat')},'原中心不动；闭合原图案完整、默认关；实际开门核对门洞/扫掠，橙椅真实可坐且不挡门','evidence/closed-door-and-seat'))
 gates.append(gate('walk','整屋真实观察动线',yes(len(whole.get('stations',[]))>=19 and get(whole,'walk','walkLength',default=0)>40 and get(whole,'live','preservesLive',default=False) and not whole.get('errors') and walk.get('routeButtonEntryExit') and not walk.get('errors')),{'stations':len(whole.get('stations',[])),'routeM':get(whole,'walk','walkLength'),'portalInputs':len(walk.get('motions',[])),'observedClockStep':whole.get('actorCamera')},'真实机位、全屋路径、人高与3cm碰撞、不改变游戏状态','evidence/whole-room/integrated-proof.json'))
 gates.append(gate('software-performance','实际目标设备交互性能','pending',{'softwareInputVerified':bool(walk),'windowsGpuVerified':False},'需目标Windows/GPU实际连续键鼠帧率和输入延迟，不用软件浏览器一次按钮测试代替','evidence/entry-door/walk-ui-proof.json'))
-gates.append(gate('props','实物构造与微距接触材质','partial',{'sameCameraAB':len(micro) if isinstance(micro,list) else 0,'materialClasses':whole.get('materialCount'),'knownRemaining':'玻璃实反射、布面手部穿透、完整参考审查'},'材料符合实物逻辑，所有光路真实，曝光/反射与支撑真实；不允许靠阴影遮穿模','tests/MICRO_CONTACT_SCOPE.md'))
+gates.append(gate('props','实物构造与微距接触材质','partial',{'sameCameraAB':len(micro) if isinstance(micro,list) else 0,'materialClasses':whole.get('materialCount'),'knownRemaining':'玻璃实反射、布面手部穿透、橙椅真实坐姿、门纹及完整参考审查'},'材料符合实物逻辑，所有光路真实，曝光/反射与支撑真实；不允许靠阴影遮穿模','tests/MICRO_CONTACT_SCOPE.md'))
 gates.append(gate('light','灯光与完整画面质感','partial',{'knownDefect':'面积光候选已因错误粉椅遮挡拒绝，当前仍未达照片/影视级'},'同机位真实A/B、真实阴影与反射、视觉细节逐件对照参考，人工复审所有异常','tests/LIGHTING_CANDIDATE_REVIEW.md'))
-gates.append(gate('actors','六人物动线与剧本物证','partial',{'knownRemaining':'导演双鞋手锚、脚背截鞋、不同朝向猫初始压芯、布面非承重手穿透'},'关键每一物件归属可追溯，真实手掌毫米接触，真实脚底/体碰撞及原剧本物证','tests/ROUND3_ENTRY_AND_PHYSICS.md'))
+gates.append(gate('actors','六人物动线与剧本物证','partial',{'knownRemaining':'导演双鞋手锚、脚背截鞋、不同朝向猫初始压芯、深色传统狸花短毛及布面手穿透'},'关键每一物件归属可追溯，真实手掌毫米接触，真实脚底/体碰撞及原剧本物证','tests/ROUND3_ENTRY_AND_PHYSICS.md'))
 gates.append(gate('canonical','一次真实起跑三芯至六掌',yes(sole_game_ok) if end else 'in_progress',{'slots':[first.get('elapsed'),second.get('elapsed'),third.get('elapsed')],'slotBits':[first.get('chips'),second.get('chips'),third.get('chips')],'terminalSeconds':end.get('elapsed'),'palmCount':end.get('palmCount'),'maxSampledPalmErrorM':max(contacts) if contacts else None,'minSampledActorGapM':route_min,'actions':len(actions),'contactSamples':len(samples),'noPageErrors':not game.get('pageErrors'),'physicalSlots':slotproof,'physicalKey':keyproof},'一次真实起跑，无重置/赠芯/导演或注入，三个真实槽、钥与六本人掌，1800秒内；同一资源连续','evidence/continuous-full/continuous-three-final-proof.json.gz'))
-gates.append(gate('free-orders','全部六种实际自由取芯顺序','partial',{'controllerPreflight':6,'actualFullPermutations':1 if sole_game_ok else 0,'note':'控制器预飞包含分场姿态注入；正式必须六个实际会话各自从起跑至终段'},'123/132/213/231/312/321分别真实完成，不能把夹具算验收','tests/free_order_permutation_browser.py'))
+# Each result belongs only to its frozen source manifest, never an
+# automatic pass for a different visual/game build.
+from actual_permutation_evidence import assess as assess_order, read as read_order
+orders=[]
+for proof_path in sorted((E/'free-orders').glob('*/actual-order-*-proof.json.gz')):
+ try:
+  result=assess_order(read_order(proof_path))
+  manifest=load(proof_path.parent/'frozen-source-manifest.json')
+  result['sourceManifestPresent']=bool(manifest)
+  if result['validated'] and manifest:orders.append(result)
+ except (ValueError,KeyError,TypeError, OSError):continue
+historic=(['123'] if sole_game_ok else [])+[a['order'] for a in orders]
+gates.append(gate('free-orders','全部六种实际自由取芯顺序','partial',{'controllerPreflight':6,'historicalActualFullPermutations':sorted(set(historic)),'actualRuns':orders,'note':'不同frozen源的真实验收不继承给新候选；当前正式六序须在最终一致源上复核，控制器预飞与分场夹具不算真实局'},'123/132/213/231/312/321分别真实完成，不能把夹具算验收','evidence/free-orders'))
 out={'scope':'evidence checklist, not visual acceptance score','formalAcceptance':'not_ready' if any(x['status']!='passed' for x in gates) else 'review_required','explanation':'必须全部重要门槛通过且人工视觉审查满意，不能以部分通过的平均分替代。','gates':gates}
 a.output.parent.mkdir(parents=True,exist_ok=True)
 a.output.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')

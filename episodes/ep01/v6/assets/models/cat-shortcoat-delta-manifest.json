@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "format": "CSD2+CSN1+gzip",
+  "bytes": 3550288,
+  "sha256": "bff0f6ebf825e8acea327500def860b40792fcbb1c624c980b4b2e305455a0ef",
+  "positionBytes": 3381056,
+  "positionSha256": "77424583d11eb2bf9d9bf2b7bea27d212d6754b54f9849007abd50913c528399",
+  "normalPatchBytes": 169232,
+  "normalPatchSha256": "77df642d0e19a4619f10045fddba8e3f8d266d026170899afd455f00c17bd0b3",
+  "compressedBytes": 1823439,
+  "compressedSha256": "6937c1a5ab56c47de8a01712c5bdea1dc4a23b493e2d747af3923890234bc7df",
+  "parts": [
+    {
+      "file": "cat-shortcoat-delta.gz.part00",
+      "bytes": 740000,
+      "sha256": "eec192f6f48ca938c3208be81ae3cbca22b85cd9d5fdd153bbcbd202b3389da0"
+    },
+    {
+      "file": "cat-shortcoat-delta.gz.part01",
+      "bytes": 740000,
+      "sha256": "cec30c021e82b73846231f52dece6c9e29440cf367e9e2f7a55b6827746515b2"
+    },
+    {
+      "file": "cat-shortcoat-delta.gz.part02",
+      "bytes": 343439,
+      "sha256": "50f045a7af33d48461b612de138f83ef3415c9527d3fcd64be3c581e8a1d3c63"
+    }
+  ],
+  "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+  "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91"
+}

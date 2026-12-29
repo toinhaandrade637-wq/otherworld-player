@@ -1,0 +1,49 @@
+{
+  "scope": "CPU diagnostic of actual rest geometry shader pigment masks; derivative close-view approximation; no room/GPU render",
+  "regions": {
+    "1": {
+      "lowLeg": {
+        "points": 37834,
+        "meanPigment": 0.39490805866298057,
+        "solidDarkOver065": 0.3637997568324787
+      },
+      "frontChest": {
+        "points": 28502,
+        "meanPigment": 0.38688423904569424,
+        "solidDarkOver065": 0.33162585081748647
+      },
+      "face": {
+        "points": 2735,
+        "meanPigment": 0.42474617837280637,
+        "solidDarkOver065": 0.15319926873857403
+      },
+      "bodyFlank": {
+        "points": 19110,
+        "meanPigment": 0.3111389366758099,
+        "solidDarkOver065": 0.2893772893772894
+      }
+    },
+    "2": {
+      "lowLeg": {
+        "points": 37834,
+        "meanPigment": 0.2455298014203821,
+        "solidDarkOver065": 0.24329967753872178
+      },
+      "frontChest": {
+        "points": 28502,
+        "meanPigment": 0.12196635213682575,
+        "solidDarkOver065": 0.00406988983229247
+      },
+      "face": {
+        "points": 2735,
+        "meanPigment": 0.22549613559749693,
+        "solidDarkOver065": 0.016087751371115174
+      },
+      "bodyFlank": {
+        "points": 19110,
+        "meanPigment": 0.20997633553410547,
+        "solidDarkOver065": 0.1869178440607012
+      }
+    }
+  }
+}

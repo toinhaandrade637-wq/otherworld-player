@@ -1,0 +1,673 @@
+{
+  "scope": "actual Three r159 material/texture generation with representative room geometry; no GPU or actual EP01 entry rendering",
+  "three": "159",
+  "ms": 1052.680231,
+  "report": {
+    "ok": true,
+    "version": "residential-finish-detail-v1",
+    "geometryChanged": false,
+    "lightSourcesChanged": false,
+    "shaderHooksPreserved": true,
+    "surfaces": [
+      {
+        "name": "eggChairOuterShell",
+        "type": "gelcoat",
+        "originalName": "eggChairFibreglassLacquer",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "SphereGeometry",
+        "physicalSpan": [
+          3.0599112445964582,
+          0.994471154493849
+        ],
+        "uvSpan": [
+          1.0059523810632527,
+          1
+        ],
+        "repeat": [
+          12.674188585689029,
+          4.143629810391038
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairInnerShell",
+        "type": "upholstery",
+        "originalName": "eggChairUpholstery",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "SphereGeometry",
+        "physicalSpan": [
+          2.927964353145687,
+          0.9515884147723483
+        ],
+        "uvSpan": [
+          1.0059523810632527,
+          1
+        ],
+        "repeat": [
+          24.25532599971699,
+          7.929903456436237
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggCutEdgeRim",
+        "type": "gelcoat",
+        "originalName": "",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "TorusGeometry",
+        "physicalSpan": [
+          2.670353755551324,
+          0.08482300164692441
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          11.126473981463851,
+          0.3534291735288517
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatCushion",
+        "type": "upholstery",
+        "originalName": "eggChairUpholstery",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "SphereGeometry",
+        "physicalSpan": [
+          2.183099979162216,
+          0.6179600101709366
+        ],
+        "uvSpan": [
+          6.150000289082527,
+          3
+        ],
+        "repeat": [
+          2.958129914017582,
+          1.7165555838081572
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairBackCushion",
+        "type": "upholstery",
+        "originalName": "eggChairUpholstery",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "PlaneGeometry",
+        "physicalSpan": [
+          0.5699999928474426,
+          0.4580000042915344
+        ],
+        "uvSpan": [
+          5,
+          4
+        ],
+        "repeat": [
+          0.949999988079071,
+          0.9541666756073635
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "entryPlasterWall",
+        "type": "plaster",
+        "originalName": "",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          16.299999237060547,
+          2.75
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          16.979165871938072,
+          2.8645833333333335
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eastEntryHallEndWall",
+        "type": "plaster",
+        "originalName": "",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          3.049999952316284,
+          2.440000057220459
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          3.177083283662796,
+          2.5416667262713117
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eastEntryHallRoof",
+        "type": "plaster",
+        "originalName": "",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          1.5499999523162842,
+          1.6799999475479126
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          1.614583283662796,
+          1.749999945362409
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eastDoorSplitMotif",
+        "type": "ivory",
+        "originalName": "",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "ExtrudeGeometry",
+        "physicalSpan": [
+          0.1899999976158142,
+          0.41999998688697815
+        ],
+        "uvSpan": [
+          0.41999998688697815,
+          1.209999993443489
+        ],
+        "repeat": [
+          10,
+          10
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "(unnamed courtyard screen)",
+        "type": "slats",
+        "originalName": "",
+        "originalMap": "slats.jpg",
+        "originalBump": "slats.jpg",
+        "geometry": "PlaneGeometry",
+        "physicalSpan": [
+          3.1,
+          2.1
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          6.458333333333334,
+          2
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      }
+    ],
+    "families": {
+      "gelcoat": 2,
+      "upholstery": 3,
+      "plaster": 3,
+      "ivory": 1,
+      "slats": 1
+    },
+    "removedColorHeightProxies": 1,
+    "textures": {
+      "gelcoat": {
+        "pixels": [
+          512,
+          512
+        ],
+        "tileMetres": [
+          0.24,
+          0.24
+        ],
+        "separateColorNormalRoughness": true
+      },
+      "upholstery": {
+        "pixels": [
+          512,
+          512
+        ],
+        "tileMetres": [
+          0.12,
+          0.12
+        ],
+        "separateColorNormalRoughness": true
+      },
+      "plaster": {
+        "pixels": [
+          1024,
+          1024
+        ],
+        "tileMetres": [
+          0.96,
+          0.96
+        ],
+        "separateColorNormalRoughness": true
+      },
+      "ivory": {
+        "pixels": [
+          256,
+          256
+        ],
+        "tileMetres": [
+          0.1,
+          0.1
+        ],
+        "separateColorNormalRoughness": true
+      },
+      "slats": {
+        "pixels": [
+          512,
+          1024
+        ],
+        "tileMetres": [
+          0.48,
+          1.05
+        ],
+        "separateColorNormalRoughness": true
+      }
+    }
+  },
+  "positionUVIndexWorldAndMaterialRaySideExact": true,
+  "unchangedNativeRayDistance": 1.499999997019768,
+  "samples": {
+    "gelcoat": {
+      "name": "EP01_finish_gelcoat_eggChairOuterShell",
+      "dim": "512x512",
+      "stats": {
+        "albedo": {
+          "min": [
+            181,
+            78,
+            42
+          ],
+          "max": [
+            187,
+            82,
+            46
+          ],
+          "mean": [
+            183.3846092224121,
+            79.51202774047852,
+            43.600341796875
+          ],
+          "repeat": [
+            12.674188585689029,
+            4.143629810391038
+          ],
+          "mips": true
+        },
+        "normal": {
+          "min": [
+            124,
+            124,
+            255
+          ],
+          "max": [
+            131,
+            131,
+            255
+          ],
+          "mean": [
+            128.00109481811523,
+            128.00029754638672,
+            255
+          ],
+          "repeat": [
+            12.674188585689029,
+            4.143629810391038
+          ],
+          "mips": true
+        },
+        "roughness": {
+          "min": [
+            191,
+            191,
+            191
+          ],
+          "max": [
+            218,
+            218,
+            218
+          ],
+          "mean": [
+            204.07177352905273,
+            204.07177352905273,
+            204.07177352905273
+          ],
+          "repeat": [
+            12.674188585689029,
+            4.143629810391038
+          ],
+          "mips": true
+        }
+      }
+    },
+    "upholstery": {
+      "name": "EP01_finish_upholstery_eggChairInnerShell",
+      "dim": "512x512",
+      "stats": {
+        "albedo": {
+          "min": [
+            157,
+            111,
+            79
+          ],
+          "max": [
+            191,
+            139,
+            102
+          ],
+          "mean": [
+            175.2706756591797,
+            126.22739028930664,
+            91.1770133972168
+          ],
+          "repeat": [
+            24.25532599971699,
+            7.929903456436237
+          ],
+          "mips": true
+        },
+        "normal": {
+          "min": [
+            74,
+            75,
+            242
+          ],
+          "max": [
+            181,
+            180,
+            255
+          ],
+          "mean": [
+            127.99828720092773,
+            127.9990348815918,
+            251.2289161682129
+          ],
+          "repeat": [
+            24.25532599971699,
+            7.929903456436237
+          ],
+          "mips": true
+        },
+        "roughness": {
+          "min": [
+            228,
+            228,
+            228
+          ],
+          "max": [
+            248,
+            248,
+            248
+          ],
+          "mean": [
+            236.5522575378418,
+            236.5522575378418,
+            236.5522575378418
+          ],
+          "repeat": [
+            24.25532599971699,
+            7.929903456436237
+          ],
+          "mips": true
+        }
+      }
+    },
+    "plaster": {
+      "name": "EP01_finish_plaster_entryPlasterWall",
+      "dim": "1024x1024",
+      "stats": {
+        "albedo": {
+          "min": [
+            195,
+            189,
+            179
+          ],
+          "max": [
+            212,
+            206,
+            194
+          ],
+          "mean": [
+            204.76808643341064,
+            198.7726707458496,
+            187.7912015914917
+          ],
+          "repeat": [
+            16.979165871938072,
+            2.8645833333333335
+          ],
+          "mips": true
+        },
+        "normal": {
+          "min": [
+            117,
+            117,
+            254
+          ],
+          "max": [
+            139,
+            139,
+            255
+          ],
+          "mean": [
+            127.99993133544922,
+            128.00015354156494,
+            254.999981880188
+          ],
+          "repeat": [
+            16.979165871938072,
+            2.8645833333333335
+          ],
+          "mips": true
+        },
+        "roughness": {
+          "min": [
+            226,
+            226,
+            226
+          ],
+          "max": [
+            250,
+            250,
+            250
+          ],
+          "mean": [
+            236.13905239105225,
+            236.13905239105225,
+            236.13905239105225
+          ],
+          "repeat": [
+            16.979165871938072,
+            2.8645833333333335
+          ],
+          "mips": true
+        }
+      }
+    },
+    "ivory": {
+      "name": "EP01_finish_ivory_eastDoorSplitMotif",
+      "dim": "256x256",
+      "stats": {
+        "albedo": {
+          "min": [
+            196,
+            182,
+            155
+          ],
+          "max": [
+            202,
+            188,
+            159
+          ],
+          "mean": [
+            199.1158905029297,
+            185.11048889160156,
+            157.0968017578125
+          ],
+          "repeat": [
+            10,
+            10
+          ],
+          "mips": true
+        },
+        "normal": {
+          "min": [
+            126,
+            126,
+            255
+          ],
+          "max": [
+            129,
+            130,
+            255
+          ],
+          "mean": [
+            128.0017547607422,
+            128.00006103515625,
+            255
+          ],
+          "repeat": [
+            10,
+            10
+          ],
+          "mips": true
+        },
+        "roughness": {
+          "min": [
+            210,
+            210,
+            210
+          ],
+          "max": [
+            229,
+            229,
+            229
+          ],
+          "mean": [
+            218.9376983642578,
+            218.9376983642578,
+            218.9376983642578
+          ],
+          "repeat": [
+            10,
+            10
+          ],
+          "mips": true
+        }
+      }
+    },
+    "slats": {
+      "name": "EP01_finish_slats_courtyardScreen",
+      "dim": "512x1024",
+      "stats": {
+        "albedo": {
+          "min": [
+            67,
+            44,
+            31
+          ],
+          "max": [
+            156,
+            99,
+            63
+          ],
+          "mean": [
+            131.67245864868164,
+            81.87516593933105,
+            51.88048553466797
+          ],
+          "repeat": [
+            6.458333333333334,
+            2
+          ],
+          "mips": true
+        },
+        "normal": {
+          "min": [
+            34,
+            128,
+            213
+          ],
+          "max": [
+            222,
+            128,
+            255
+          ],
+          "mean": [
+            128.0013542175293,
+            128,
+            251.6352767944336
+          ],
+          "repeat": [
+            6.458333333333334,
+            2
+          ],
+          "mips": true
+        },
+        "roughness": {
+          "min": [
+            210,
+            210,
+            210
+          ],
+          "max": [
+            244,
+            244,
+            244
+          ],
+          "mean": [
+            222.00057411193848,
+            222.00057411193848,
+            222.00057411193848
+          ],
+          "repeat": [
+            6.458333333333334,
+            2
+          ],
+          "mips": true
+        }
+      }
+    }
+  }
+}

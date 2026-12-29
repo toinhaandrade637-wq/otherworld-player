@@ -1,0 +1,1798 @@
+{
+  "mode": "same frozen 58707e6 page + same world4 candidate; single browser A/B; deterministic cameras; requestAnimationFrame disabled to measure explicitly rendered actual frames",
+  "worldSHA256": "8ecedcc710a0c16a52b03de508525c22a800556581e76151489feb4a04366fb3",
+  "shots": [
+    {
+      "ms": 10904.599999997765,
+      "info": {
+        "frame": 35,
+        "calls": 1427,
+        "triangles": 819810,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -1.3,
+          1.42,
+          3.75
+        ],
+        "q": [
+          -0.05209033408821817,
+          -0.12090369741754678,
+          -0.006353339176168784,
+          0.991276211823252
+        ],
+        "fov": 78
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "whole",
+      "wallSeconds": 11.03
+    },
+    {
+      "ms": 726.6999999992549,
+      "info": {
+        "frame": 36,
+        "calls": 106,
+        "triangles": 305318,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          5.15,
+          1.48,
+          3.14
+        ],
+        "q": [
+          -0.037800372761891354,
+          -0.7615260834683812,
+          -0.04459536755719272,
+          0.6454923773436901
+        ],
+        "fov": 58
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "entry",
+      "wallSeconds": 0.82
+    },
+    {
+      "ms": 670.5999999977648,
+      "info": {
+        "frame": 37,
+        "calls": 49,
+        "triangles": 302706,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          8.32,
+          1.44,
+          3.6
+        ],
+        "q": [
+          -0.11909160589762614,
+          -0.4227468465502001,
+          -0.056149661338453644,
+          0.8966323152040434
+        ],
+        "fov": 64
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "hall",
+      "wallSeconds": 0.8
+    },
+    {
+      "ms": 4773.5,
+      "info": {
+        "frame": 38,
+        "calls": 1210,
+        "triangles": 1030668,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          2.8,
+          1.55,
+          0.9
+        ],
+        "q": [
+          -0.02267005643576689,
+          0.642654898042618,
+          0.019029950872169948,
+          0.7655838370373517
+        ],
+        "fov": 62
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "window",
+      "wallSeconds": 4.89
+    },
+    {
+      "ms": 1976.1000000014901,
+      "info": {
+        "frame": 39,
+        "calls": 576,
+        "triangles": 586422,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -1.65,
+          1.17,
+          1.96
+        ],
+        "q": [
+          -0.12833939263025107,
+          0.38009853789066955,
+          0.053345640040028695,
+          0.9144442817806853
+        ],
+        "fov": 48
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "sofa",
+      "wallSeconds": 2.1
+    },
+    {
+      "ms": 2104.099999997765,
+      "info": {
+        "frame": 40,
+        "calls": 444,
+        "triangles": 550682,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -2.84,
+          1.01,
+          1.87
+        ],
+        "q": [
+          -0.14949719386840649,
+          0.4826673713648709,
+          0.08401627920738446,
+          0.8588504307930134
+        ],
+        "fov": 43
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "throw_micro",
+      "wallSeconds": 2.19
+    },
+    {
+      "ms": 2441,
+      "info": {
+        "frame": 41,
+        "calls": 683,
+        "triangles": 462864,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          0.72,
+          0.96,
+          0.56
+        ],
+        "q": [
+          0.05820918884939034,
+          0.9081541466523914,
+          0.13484540423406463,
+          -0.3920260874081146
+        ],
+        "fov": 49
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "pink",
+      "wallSeconds": 2.54
+    },
+    {
+      "ms": 1625.4000000022352,
+      "info": {
+        "frame": 42,
+        "calls": 719,
+        "triangles": 472790,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          1.14,
+          0.13,
+          1.45
+        ],
+        "q": [
+          0.0032660947310128386,
+          -0.8391410111999109,
+          0.005039181631770319,
+          0.5438807797634341
+        ],
+        "fov": 54
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "pink_micro",
+      "wallSeconds": 1.71
+    },
+    {
+      "ms": 8404.89999999851,
+      "info": {
+        "frame": 43,
+        "calls": 489,
+        "triangles": 616331,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -3.71,
+          0.085,
+          0.215
+        ],
+        "q": [
+          -0.06499625455965763,
+          0.8988870295505828,
+          0.14280224265686592,
+          0.40912725953071816
+        ],
+        "fov": 56
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 120,
+        "remaining": 1680,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "02:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade2",
+      "id": "sofa_gap",
+      "wallSeconds": 8.5
+    },
+    {
+      "ms": 17316.10000000149,
+      "info": {
+        "frame": 47,
+        "calls": 1427,
+        "triangles": 819810,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -1.3,
+          1.42,
+          3.75
+        ],
+        "q": [
+          -0.05209033408821817,
+          -0.12090369741754678,
+          -0.006353339176168784,
+          0.991276211823252
+        ],
+        "fov": 78
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "whole",
+      "wallSeconds": 17.41
+    },
+    {
+      "ms": 1126.5999999977648,
+      "info": {
+        "frame": 48,
+        "calls": 106,
+        "triangles": 305318,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          5.15,
+          1.48,
+          3.14
+        ],
+        "q": [
+          -0.037800372761891354,
+          -0.7615260834683812,
+          -0.04459536755719272,
+          0.6454923773436901
+        ],
+        "fov": 58
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "entry",
+      "wallSeconds": 1.19
+    },
+    {
+      "ms": 521.1999999992549,
+      "info": {
+        "frame": 49,
+        "calls": 49,
+        "triangles": 302706,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          8.32,
+          1.44,
+          3.6
+        ],
+        "q": [
+          -0.11909160589762614,
+          -0.4227468465502001,
+          -0.056149661338453644,
+          0.8966323152040434
+        ],
+        "fov": 64
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "hall",
+      "wallSeconds": 0.63
+    },
+    {
+      "ms": 4400.900000002235,
+      "info": {
+        "frame": 50,
+        "calls": 1210,
+        "triangles": 1030668,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          2.8,
+          1.55,
+          0.9
+        ],
+        "q": [
+          -0.02267005643576689,
+          0.642654898042618,
+          0.019029950872169948,
+          0.7655838370373517
+        ],
+        "fov": 62
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "window",
+      "wallSeconds": 4.49
+    },
+    {
+      "ms": 1984.8999999985099,
+      "info": {
+        "frame": 51,
+        "calls": 576,
+        "triangles": 586422,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -1.65,
+          1.17,
+          1.96
+        ],
+        "q": [
+          -0.12833939263025107,
+          0.38009853789066955,
+          0.053345640040028695,
+          0.9144442817806853
+        ],
+        "fov": 48
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "sofa",
+      "wallSeconds": 2.06
+    },
+    {
+      "ms": 1605.699999999255,
+      "info": {
+        "frame": 52,
+        "calls": 444,
+        "triangles": 550682,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -2.84,
+          1.01,
+          1.87
+        ],
+        "q": [
+          -0.14949719386840649,
+          0.4826673713648709,
+          0.08401627920738446,
+          0.8588504307930134
+        ],
+        "fov": 43
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "throw_micro",
+      "wallSeconds": 1.68
+    },
+    {
+      "ms": 2329.099999997765,
+      "info": {
+        "frame": 53,
+        "calls": 683,
+        "triangles": 462864,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          0.72,
+          0.96,
+          0.56
+        ],
+        "q": [
+          0.05820918884939034,
+          0.9081541466523914,
+          0.13484540423406463,
+          -0.3920260874081146
+        ],
+        "fov": 49
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "pink",
+      "wallSeconds": 2.4
+    },
+    {
+      "ms": 2116.5,
+      "info": {
+        "frame": 54,
+        "calls": 719,
+        "triangles": 472790,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          1.14,
+          0.13,
+          1.45
+        ],
+        "q": [
+          0.0032660947310128386,
+          -0.8391410111999109,
+          0.005039181631770319,
+          0.5438807797634341
+        ],
+        "fov": 54
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "pink_micro",
+      "wallSeconds": 2.19
+    },
+    {
+      "ms": 11144.5,
+      "info": {
+        "frame": 55,
+        "calls": 489,
+        "triangles": 616331,
+        "points": 0,
+        "lines": 0
+      },
+      "camera": {
+        "p": [
+          -3.71,
+          0.085,
+          0.215
+        ],
+        "q": [
+          -0.06499625455965763,
+          0.8988870295505828,
+          0.14280224265686592,
+          0.40912725953071816
+        ],
+        "fov": 56
+      },
+      "state": {
+        "phase": "running",
+        "elapsed": 120,
+        "remaining": 1680,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "02:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 4
+      },
+      "phase": "grade3",
+      "id": "sofa_gap",
+      "wallSeconds": 11.22
+    }
+  ],
+  "errors": [],
+  "bootSeconds": 16.9,
+  "baselineGeometry": {
+    "meshCount": 2206,
+    "vertCount": 1002637,
+    "hash": 2531701900,
+    "doorOpening": [
+      {
+        "name": "eastEntryHallEndWall",
+        "distance": 2.0500000013411057,
+        "point": [
+          9.550000001341106,
+          1.2,
+          3.6
+        ]
+      }
+    ],
+    "closedWall": [
+      {
+        "name": "eastWovenInset",
+        "distance": 0.4820000000000002,
+        "point": [
+          7.982,
+          1.2,
+          1.92
+        ]
+      },
+      {
+        "name": "deskConcreteBackingNorth",
+        "distance": 0.49999999701976705,
+        "point": [
+          7.999999997019767,
+          1.2,
+          1.92
+        ]
+      },
+      {
+        "name": "eastEntryHallTurnWall",
+        "distance": 1.0300000013411044,
+        "point": [
+          8.530000001341104,
+          1.2,
+          1.92
+        ]
+      }
+    ],
+    "entryAllowed": [
+      {
+        "p": [
+          7.97,
+          3.6
+        ],
+        "legal": true
+      },
+      {
+        "p": [
+          8.45,
+          3.6
+        ],
+        "legal": true
+      },
+      {
+        "p": [
+          9.02,
+          2.25
+        ],
+        "legal": true
+      },
+      {
+        "p": [
+          8,
+          1.8
+        ],
+        "legal": false
+      }
+    ],
+    "gameState": {
+      "phase": "running",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 4
+    }
+  },
+  "grade2FrameCost": {
+    "ms": [
+      18.100000001490116,
+      22.5
+    ],
+    "info": {
+      "frame": 46,
+      "calls": 1427,
+      "triangles": 819810,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "grade3": {
+    "version": "grade3-architectural-mask-candidate",
+    "tested": false,
+    "approximation": "finite rectangle LTC with static sparse real-triangle visible fraction; not full radiosity or path tracing",
+    "disabled": false,
+    "hallLight": {
+      "fixture": "eastEntryHallCeilingFixture",
+      "fixtureBox": [
+        [
+          8.649999998211861,
+          2.4160000000596047,
+          3.547500001639128
+        ],
+        [
+          8.99000000178814,
+          2.4379999999403954,
+          3.6524999983608724
+        ]
+      ],
+      "position": [
+        8.82,
+        2.398000000059605,
+        3.6
+      ],
+      "target": [
+        8.82,
+        0.015,
+        3.6
+      ],
+      "intensity": 11.5,
+      "shadowed": true,
+      "distance": 4
+    },
+    "rugNap": {
+      "colourMap": [
+        1536,
+        900
+      ],
+      "roughnessField": [
+        384,
+        224
+      ],
+      "scaleMetres": "0.08–0.60",
+      "preservedGrade2Fiber": true
+    },
+    "concreteMicro": {
+      "materials": 20,
+      "scale": "1–3mm aggregate and original larger panel pattern"
+    },
+    "wallAO": {
+      "geometryFootprints": 63,
+      "panels": 16,
+      "texture": [
+        1024,
+        176
+      ]
+    },
+    "occluders": 1258,
+    "triangleRays": 20922,
+    "rays": 14958,
+    "probes": 1915,
+    "probeBudget": 22000,
+    "budgetExceeded": 0,
+    "visibilityRanges": {
+      "window": [
+        0.035,
+        1
+      ],
+      "ceiling": [
+        0.035,
+        1
+      ],
+      "ambient": [
+        0.3880662794370777,
+        1
+      ]
+    },
+    "denseGeometryCount": 59,
+    "testedDenseTriangles": 53378,
+    "maskMode": "architectural",
+    "maskedMeshes": 98,
+    "maskedMaterials": 84,
+    "groundProbeCells": 699,
+    "emitters": {
+      "west": {
+        "width": 6.186999912261963,
+        "height": 2.4649999141693115,
+        "rectPosition": [
+          -7.992999999810009,
+          1.2974999999999999,
+          -0.8199999999999998
+        ],
+        "radiance": 2.9,
+        "samples": [
+          [
+            -7.992999999810009,
+            0.6073000240325925,
+            -2.9235799701690675
+          ],
+          [
+            -7.992999999810009,
+            0.7552000188827513,
+            1.0979699728012087
+          ],
+          [
+            -7.992999999810009,
+            2.036999974250793,
+            -1.9336599842071531
+          ],
+          [
+            -7.992999999810009,
+            1.963049976825714,
+            1.2217099710464479
+          ]
+        ]
+      },
+      "ceiling": {
+        "width": 13.316999974250791,
+        "height": 8.516999883651733,
+        "rectPosition": [
+          -4.440892098500626e-16,
+          2.7039999999999997,
+          0
+        ],
+        "radiance": 0.43,
+        "samples": [
+          [
+            -4.261439991760254,
+            2.7039999999999997,
+            -2.6402699639320373
+          ],
+          [
+            3.995099992275237,
+            2.7039999999999997,
+            -2.4699299662590026
+          ],
+          [
+            -3.8619299925327297,
+            2.7039999999999997,
+            2.725439962768555
+          ],
+          [
+            4.261439991760254,
+            2.7039999999999997,
+            2.5550999650955197
+          ]
+        ]
+      },
+      "sun": {
+        "shadowed": true,
+        "strength": 3.05
+      },
+      "visiblePanelMaterials": 32,
+      "physicalDiffuser": {
+        "pitchMm": 4.6,
+        "texture": [
+          2048,
+          384
+        ],
+        "mipmapped": true
+      }
+    },
+    "exposure": 1,
+    "enabled": true,
+    "gameGeometryChanged": false
+  },
+  "grade3Seconds": 2.54,
+  "grade3Geometry": {
+    "meshCount": 2208,
+    "vertCount": 1003413,
+    "hash": 3889779735,
+    "doorOpening": [
+      {
+        "name": "eastEntryHallEndWall",
+        "distance": 2.0500000013411057,
+        "point": [
+          9.550000001341106,
+          1.2,
+          3.6
+        ]
+      }
+    ],
+    "closedWall": [
+      {
+        "name": "eastWovenInset",
+        "distance": 0.4820000000000002,
+        "point": [
+          7.982,
+          1.2,
+          1.92
+        ]
+      },
+      {
+        "name": "deskConcreteBackingNorth",
+        "distance": 0.49999999701976705,
+        "point": [
+          7.999999997019767,
+          1.2,
+          1.92
+        ]
+      },
+      {
+        "name": "eastEntryHallTurnWall",
+        "distance": 1.0300000013411044,
+        "point": [
+          8.530000001341104,
+          1.2,
+          1.92
+        ]
+      }
+    ],
+    "entryAllowed": [
+      {
+        "p": [
+          7.97,
+          3.6
+        ],
+        "legal": true
+      },
+      {
+        "p": [
+          8.45,
+          3.6
+        ],
+        "legal": true
+      },
+      {
+        "p": [
+          9.02,
+          2.25
+        ],
+        "legal": true
+      },
+      {
+        "p": [
+          8,
+          1.8
+        ],
+        "legal": false
+      }
+    ],
+    "gameState": {
+      "phase": "running",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 4
+    }
+  },
+  "sameGeometry": false,
+  "grade3FrameCost": {
+    "ms": [
+      17.600000001490116,
+      26
+    ],
+    "info": {
+      "frame": 58,
+      "calls": 1427,
+      "triangles": 819810,
+      "points": 0,
+      "lines": 0
+    }
+  }
+}

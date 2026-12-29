@@ -173,7 +173,7 @@
   for(const side of ['L','R']){
    const foot=side==='L'?rig.footL:rig.footR;let ankle=foot.getWorldPosition(new T.Vector3()),want=ankle.clone(),lo=soleY(foot),floor=q.live?p.y:D.actorHeight(id,q.t,[ankle.x,ankle.z]),plant=false;
    const barefoot=(id==='cheng'&&side==='R'&&q.shoe?.chengR==='loan')||(id==='ji'&&side==='L'&&q.shoe?.jiL==='loan');
-   const specialLift=barefoot&&((id==='cheng'&&q.t>=1290&&q.t<1410)||(id==='ji'&&q.t>=1311&&q.t<1410));
+   const specialLift=barefoot&&((id==='cheng'&&q.t>=1290&&q.t<1410&&!(globalThis.EP01DirectorEvidence&&q.t>=1311))||(id==='ji'&&q.t>=1311&&q.t<1410));
    if(g&&p.moving&&side===g.g.stance&&!result.towFallback){
     const bodyYaw=Number.isFinite(p.walkYaw)?p.walkYaw:g.walkYaw,lateral=foot.position.x*scale*(g.reverse?-1:1);
     if(g.live){const ahead=(.5-g.g.u)*g.g.half;want.x=p.p[0]+Math.sin(bodyYaw)*ahead+Math.cos(bodyYaw)*lateral;want.z=p.p[1]+Math.cos(bodyYaw)*ahead-Math.sin(bodyYaw)*lateral;floor=p.y;}
@@ -184,14 +184,14 @@
     // raised kneeling toe or prone foot is not forced flat to the floor.
     plant=!['prone','sit','kneel','kneelPress','floorPress'].includes(pose.kind)||lo<floor+.0014;
    }
-   if(specialLift){const amp=id==='ji'?.004:.0026,pulse=id==='ji'?.0010*(.5+.5*Math.sin((q.t-1311)*Math.PI*3)):0;want.y=ankle.y+amp+pulse;plant=false;}
+   if(specialLift){const amp=id==='ji'?.004:.0026*(globalThis.EP01DirectorEvidence?1-ease((q.t-1307)/4):1),pulse=id==='ji'?.0010*(.5+.5*Math.sin((q.t-1311)*Math.PI*3)):0;want.y=ankle.y+amp+pulse;plant=false;}
    else if(Number.isFinite(lo)){
     if(plant)want.y+=clamp(floor-lo,-.0025,.0025);
     else if(lo<floor-.00020)want.y+=clamp(floor-lo,0,.002);
    }
    let solve=null;if(plant||specialLift||want.y!==ankle.y)solve=adjustLeg(T,rig,side,want,specialLift?.005:.0036);
    const rampBefore=rampPenetration(T,D,q,id,rig,side);let rampAfter=rampBefore;
-   if(rampBefore>.00018){for(let j=0;j<2&&rampAfter>.0002;j++){const up=foot.getWorldPosition(new T.Vector3()).add(new T.Vector3(0,Math.min(.0034,rampAfter+.0001),0));adjustLeg(T,rig,side,up,.0036);rampAfter=rampPenetration(T,D,q,id,rig,side);}}
+   if(rampBefore>.00018){for(let j=0;j<3&&rampAfter>.0002;j++){const up=foot.getWorldPosition(new T.Vector3()).add(new T.Vector3(0,Math.min(.0034,rampAfter+.0001),0));adjustLeg(T,rig,side,up,.0036);rampAfter=rampPenetration(T,D,q,id,rig,side);}}
    result.feet[side]={plant,floor,sole:soleY(foot),preSole:lo,ankle:foot.getWorldPosition(new T.Vector3()).toArray(),wanted:want.toArray(),solve,rampBefore,rampAfter};
   }
   if(!q.live&&id==='chen'&&q.t>=720&&q.t<=765&&p.target){result.pressureFatigue=pressurePosture(T,rig,q,p);}
@@ -206,5 +206,5 @@
   actor.updateWorldMatrix(true,true);stats.set(actor,result);
  }
  function inspect(actor){return stats.get(actor)||null;}
- return{prepare,finish,inspect,phaseFor,setEnabled(value){enabled=!!value;}};
+ return{prepare,finish,inspect,phaseFor,retargetLeg:adjustLeg,setEnabled(value){enabled=!!value;}};
 });

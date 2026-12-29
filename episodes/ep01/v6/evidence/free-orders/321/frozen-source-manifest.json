@@ -1,0 +1,203 @@
+{
+  "frozenCandidate": "root snapshot plus official asset symlink, no private source",
+  "capturedUTC": "2026-12-29T11:27:17.954095+00:00",
+  "rootHEAD": "9254a0d53b81dac2b80f3055678189c0b81e2997",
+  "files": {
+    "index.html": {
+      "sha256": "b56af83aa41c96c48763678209cc265596c4b2351803676462a998a8c55d20c5",
+      "bytes": 49394
+    },
+    "portal.js": {
+      "sha256": "d750f567f238ec00fcdb140baa0970082bc10850ed61763c9d862220e13dedfa",
+      "bytes": 16442
+    },
+    "portal.css": {
+      "sha256": "e60860e361c7eb24eb66ddd7df6327bf7308b5d2d8047dd9bca3d23824735e94",
+      "bytes": 17729
+    },
+    "scene-catalog.js": {
+      "sha256": "86930c8d9aa20f326d94054958789c24f998fdbf8e796b1a8480d520ba28a6a6",
+      "bytes": 2821
+    },
+    "portal-capture.js": {
+      "sha256": "b675f158494d35f4b80730ad036a622891894f57d969bdc9bf1cc5681c5ee5bb",
+      "bytes": 16473
+    },
+    "episodes/ep01/v6/index.html": {
+      "sha256": "65ad08df6d70928cb56b870458f5b8be4a33517b8225048ee324a59e5322be74",
+      "bytes": 88669
+    },
+    "episodes/ep01/v6/src/actor-realism.js": {
+      "sha256": "4e03aa859feba564899b418987019deb045615697a1966bd99afb12854627ec3",
+      "bytes": 16455
+    },
+    "episodes/ep01/v6/src/cat-tabby-grade.js": {
+      "sha256": "3950f1e6f3f456de8320b15182750991712d9fc9c8abd1f5dcf30f5ed75f02fe",
+      "bytes": 13537
+    },
+    "episodes/ep01/v6/src/cat.js": {
+      "sha256": "a256ae57dc0aa03efcbb83049c352d9adfba03a31b389298eba5ab8fa9b871a0",
+      "bytes": 8561
+    },
+    "episodes/ep01/v6/src/entry-door.js": {
+      "sha256": "72dbf073a5b6631d69cb42af7637a543037368af671b869edef0a8865a9fd01b",
+      "bytes": 1982
+    },
+    "episodes/ep01/v6/src/final-live.js": {
+      "sha256": "caa2338cd3c64966a1eca20b02dfcd8cad7c9331a363438178653439442b976b",
+      "bytes": 10583
+    },
+    "episodes/ep01/v6/src/first-live.js": {
+      "sha256": "3ef35b22c1833c9c5bafcbf106ddacdee78c0d503fa2250366e56d9bde5fa2b2",
+      "bytes": 75388
+    },
+    "episodes/ep01/v6/src/generate_rug.py": {
+      "sha256": "b3465b0d293128ee549016dbb8a56c6af5bcdd0e7c75ea622a87c7b155bce358",
+      "bytes": 2236
+    },
+    "episodes/ep01/v6/src/layout.js": {
+      "sha256": "5493d51d9f51f1ee4068e81a1a80ed2d8a06c4d63c2b2736dc1b927aa541c87d",
+      "bytes": 12920
+    },
+    "episodes/ep01/v6/src/live-camera.js": {
+      "sha256": "016424b7274668b107b4fa05769a714426a4eda46802460a9a9fb07fb4cc865a",
+      "bytes": 2394
+    },
+    "episodes/ep01/v6/src/main.js": {
+      "sha256": "0a01038ea57b4fe2c1a04227af1b8c9e97cd446e14ca7853120fa373b3790f35",
+      "bytes": 63976
+    },
+    "episodes/ep01/v6/src/micro-contact.js": {
+      "sha256": "588ad4855d2c9b0abbc6adfe2e4e41e7518b271660b745943bef69552a67cc39",
+      "bytes": 14984
+    },
+    "episodes/ep01/v6/src/micro-look.js": {
+      "sha256": "42e5e9efa718af71d8c4f815f9a3a4846c6a1449a0b6115742f40498da03752d",
+      "bytes": 8280
+    },
+    "episodes/ep01/v6/src/observed-step.js": {
+      "sha256": "614c49e17f7e84e365c9616a261072991936effaf9090363eda9be0f52a45934",
+      "bytes": 939
+    },
+    "episodes/ep01/v6/src/paw-contact.js": {
+      "sha256": "c6d0fc0b573030fd2847db0fac14ac98d8b8e4b97fbb55794b5b8330f8a71130",
+      "bytes": 8147
+    },
+    "episodes/ep01/v6/src/physical-space.js": {
+      "sha256": "43ec124b356f3141328416f7cdc4a58cae86e7a04d78dbea0e907390c7fd3960",
+      "bytes": 5061
+    },
+    "episodes/ep01/v6/src/prop-construction.js": {
+      "sha256": "02a246d5fa97aeb29475942387e4a17072647736ea216a3708aef604e7c823ad",
+      "bytes": 12123
+    },
+    "episodes/ep01/v6/src/rect-area-ltc-r159.js": {
+      "sha256": "8f604a84e0fbb169d61fa57d20ba8643efc9c9093f22cc5fc6aded98ce404a63",
+      "bytes": 315213
+    },
+    "episodes/ep01/v6/src/second-view.js": {
+      "sha256": "20d767735c3de6104eef43b5c0f31094c3e2964bee98b2e8eae0b86de9e7f1da",
+      "bytes": 10595
+    },
+    "episodes/ep01/v6/src/space.js": {
+      "sha256": "ed52051f7accd42c36d75a62ee58cbf7fdd7e119913e3c7a4f7d4fc07aa8b004",
+      "bytes": 4740
+    },
+    "episodes/ep01/v6/src/space_test.js": {
+      "sha256": "7be9ccec1f3e0761e53fdeb5b390820c5f5aec289eb926db855293f504a5c2df",
+      "bytes": 2381
+    },
+    "episodes/ep01/v6/src/stage-view.js": {
+      "sha256": "c229fd2f391e9541144654783c53bc863c9fbfb478fea948b686a78ad53fd1ff",
+      "bytes": 60735
+    },
+    "episodes/ep01/v6/src/state.js": {
+      "sha256": "644fe7efd16de874b14a86f78e7962962bb5f7281f89f6ccf36ec09cfe1a8b0a",
+      "bytes": 15099
+    },
+    "episodes/ep01/v6/src/story.js": {
+      "sha256": "b9e4e10ca7b08e6994c613fa166e34933210dfcff527d073bed973ca512ab3f7",
+      "bytes": 39814
+    },
+    "episodes/ep01/v6/src/story_test.js": {
+      "sha256": "61d5fa290cd4a923422d41ec86e5dd3e176ed7e6e912af099a79a9b6d810f018",
+      "bytes": 3541
+    },
+    "episodes/ep01/v6/src/third-mechanism.js": {
+      "sha256": "97da3ac1835465d301b33fa6fe299430a4f48786fcf829c5be1bfd3f6695cd15",
+      "bytes": 33590
+    },
+    "episodes/ep01/v6/src/third-view.js": {
+      "sha256": "c83ed7c5991d00039b731bd2c547410c9d8a099f7bd800cd50a7710c2ff09562",
+      "bytes": 24810
+    },
+    "episodes/ep01/v6/src/three.min.js": {
+      "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+      "bytes": 669884
+    },
+    "episodes/ep01/v6/src/vendor/cat-shortcoat.js": {
+      "sha256": "239d981e6ac09adf6abb0eb3fd0994a2e41387ac9eb3c1fea3006a26d5b2e8c3",
+      "bytes": 5459
+    },
+    "episodes/ep01/v6/src/vendor/exporters/GLTFExporter.js": {
+      "sha256": "56165ba067a569b158f7b74a720dd11b096e78f675df21a6d1898571428b4c17",
+      "bytes": 77731
+    },
+    "episodes/ep01/v6/src/vendor/loaders/GLTFLoader.js": {
+      "sha256": "58941662b1a7925a06c7889625f919aab30491e4353854ab9cd15f468a96977b",
+      "bytes": 108501
+    },
+    "episodes/ep01/v6/src/vendor/rigged-cat.js": {
+      "sha256": "b482733f9b510bbacf3bd651faf9f05affe761f77bfe3de673f880274f879163",
+      "bytes": 11804
+    },
+    "episodes/ep01/v6/src/vendor/three.module.min.js": {
+      "sha256": "e8414475393c59a7795d73f4f6e43a0f2ed629aea158774bb88955481a7c816c",
+      "bytes": 668802
+    },
+    "episodes/ep01/v6/src/vendor/utils/BufferGeometryUtils.js": {
+      "sha256": "c6ee6893d475c2f42e680f5c0130a25809cb8cd37d80345f0fa918f6133f694e",
+      "bytes": 31923
+    },
+    "episodes/ep01/v6/src/vendor/utils/TextureUtils.js": {
+      "sha256": "f6ac36f9b637c1ea0aada0d9247a9c318f745219769db36387057ac922dc521c",
+      "bytes": 2384
+    },
+    "episodes/ep01/v6/src/visual-grade.js": {
+      "sha256": "45ca6010d3f2d1a7ef2bd976af8d21a8f0fa9ed06dc441ece090fb02f3885fe0",
+      "bytes": 43693
+    },
+    "episodes/ep01/v6/src/visual-grade3.js": {
+      "sha256": "65291b29d6efef2ff74187fbc5bb4d70f540286f053aadd619009ca2d3b52f5d",
+      "bytes": 33837
+    },
+    "episodes/ep01/v6/src/walkthrough.js": {
+      "sha256": "6550c0a7c4ed3392f61e9a8032c7fe03b8197178b97c75d7bb0ba5e00b47b0bc",
+      "bytes": 9348
+    },
+    "episodes/ep01/v6/src/world.js": {
+      "sha256": "26dd3119bef9dd281a05383fba2a1a65477d8d32d5b0e3ef42a535ba253b3c8c",
+      "bytes": 128075
+    },
+    "episodes/ep01/v6/assets/models/cat-shortcoat-delta-manifest.json": {
+      "sha256": "97f173cac20303c15f4903a824e4e6fc3a38edc0ad3f3fba96a3bd3076224a09",
+      "bytes": 777
+    },
+    "episodes/ep01/v6/assets/models/cat-rigged-parts.json": {
+      "sha256": "15e47394d5f6850e949f43d14485175e5bbe5df3a7d65fda0326d2a6f1092994",
+      "bytes": 788
+    },
+    "episodes/ep01/v6/assets/models/cat-shortcoat-delta.gz.part00": {
+      "sha256": "8e9ee29eb43169ff981ac3bdf4dcf1eaa1571b353025e6c3c144c83585ed8450",
+      "bytes": 740000
+    },
+    "episodes/ep01/v6/assets/models/cat-shortcoat-delta.gz.part01": {
+      "sha256": "e79d3183116dbeaeae2c5b47d1cc19bc70893b03a7f645a31a70ac58d3c52299",
+      "bytes": 740000
+    },
+    "episodes/ep01/v6/assets/models/cat-shortcoat-delta.gz.part02": {
+      "sha256": "12a7a2417e452f611c71a358b5abf0f53877a6a8bf5c1358c1a921576e0df1f3",
+      "bytes": 8830
+    }
+  }
+}

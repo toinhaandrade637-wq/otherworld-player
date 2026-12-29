@@ -1,0 +1,281 @@
+{
+  "capturedUTC": "2026-12-29T11:35:01.008059+00:00",
+  "scope": "official public assets resolved by frozen candidate asset symlink; no private reference",
+  "files": {
+    "tex/wood_cabinet.jpg": {
+      "sha256": "d34dda18cc6a0b9e0be7f2d73d0f47da7625103aa17e06562c807133fee8bce6",
+      "size": 16183
+    },
+    "tex/under_sofa_tiger.jpg": {
+      "sha256": "5fbf0b7cb0698c0296ce12933fb6e71f23682818486e040b840046eb7718fa7e",
+      "size": 94449
+    },
+    "tex/tapestry.jpg": {
+      "sha256": "4a6aed281c536b561d492871f0022db55713daddea08f179cd117970c77c188a",
+      "size": 34943
+    },
+    "tex/slats.jpg": {
+      "sha256": "ce450d74fb7526fa7ea3c3ed4c17d782a808b0d7043c6b50f30867ca1a415224",
+      "size": 39101
+    },
+    "tex/rug2.jpg": {
+      "sha256": "5d860d8523feeac264cc37a5ba67a41ad64e22693cc5dd8c5efb1e2128885096",
+      "size": 725727
+    },
+    "tex/rattan_clean.jpg": {
+      "sha256": "07861e6465f47ceaeaaac1550b62b510ccd3f1d4ae6444085d80ccc6a1f4b220",
+      "size": 61761
+    },
+    "tex/painting_tiger.jpg": {
+      "sha256": "cac01c0d9e36f4f1b93140711ed8a4e28e11b020d77043182c484b13034f4393",
+      "size": 101756
+    },
+    "tex/painting_redround.jpg": {
+      "sha256": "77f97b6be03788f6e90b6797753bb8e8f151ee6bb25f763adc2a19367c99b47f",
+      "size": 6977
+    },
+    "tex/painting_red.jpg": {
+      "sha256": "96492d2d53291c180b591220a920745f1944986ae962a2b2ceed561a7b6333d2",
+      "size": 9779
+    },
+    "tex/painting_rabbit.jpg": {
+      "sha256": "cfd48b9a3beffe0c7cc123a0e6531365453159936060ca74fa86903807aa19dd",
+      "size": 6874
+    },
+    "tex/painting_photo.jpg": {
+      "sha256": "5ad574f5d567577ca1476f8b41058eca3924821b7be813bcedf8ca8f4547041e",
+      "size": 11489
+    },
+    "tex/painting_kite.jpg": {
+      "sha256": "84f2a408dc993d79cb0c53ed0c426af8d7ab5983a88bffacab58d856bc07cbf7",
+      "size": 70427
+    },
+    "tex/painting_kids.jpg": {
+      "sha256": "c39cc040b9c1bb7af09c60cbf8ddff670c863050a7333f21a941e8027d78e136",
+      "size": 13871
+    },
+    "tex/painting_kid.jpg": {
+      "sha256": "8977b05e8e3c2adae7e568646b7b6cffb29f3843af762625da4ad63a9dd98595",
+      "size": 10025
+    },
+    "tex/painting_chair.jpg": {
+      "sha256": "db42e4339dcae9e17d4e0b559a35e9e2a1973462d81e1a5b276f5c1c7a4d7e38",
+      "size": 63207
+    },
+    "tex/greenmat.jpg": {
+      "sha256": "8616df79cf6f3204019647b7c2f33503bcb6fcfb54d1b20cece9b1eefee7e27e",
+      "size": 43124
+    },
+    "tex/door.jpg": {
+      "sha256": "9e77ed46b357c6a9e6cf3469dcbb7095db47ea01c466687feaadbd283c709077",
+      "size": 74855
+    },
+    "tex/courtyard.jpg": {
+      "sha256": "ded1f336dd95d4823280736c1d9cf66d31ff0adba5f3eb74ef446abb5f1d928c",
+      "size": 318047
+    },
+    "tex/concrete_wide.jpg": {
+      "sha256": "6f456067cf732a002c0419d5de66a98fc6220c532a977649aeb7a54595bb0e39",
+      "size": 65228
+    },
+    "tex/concrete_panel.jpg": {
+      "sha256": "78f24769a7d80283b20e5c514b6eeedb3cc995bfd73d070dc593bc5f24f06aee",
+      "size": 59622
+    },
+    "tex/art_checker.jpg": {
+      "sha256": "731d227ff293772f0ab6e1b61869d8edc1d122d36ad438368caba2610da76567",
+      "size": 10019
+    },
+    "tex/art_cat.jpg": {
+      "sha256": "e1d000d3f5cbcfae6c2afef71ed32ae0a9f7fffb31778234ca30ca37824f76b9",
+      "size": 11669
+    },
+    "room/roughness.jpg": {
+      "sha256": "c43656781bf88b4351ee1b705f296a0670c6dc02b1e811382acd76eaa8388b40",
+      "size": 205948
+    },
+    "room/parts.js": {
+      "sha256": "24d57c83dc724e0c2ca1925fb8fcb10e29d0624f1f12ce24907694773398b865",
+      "size": 2346044
+    },
+    "room/normal.jpg": {
+      "sha256": "2b365fe1b9a48d6b33cf1046657f832edecbb550901df8446d8b73d36cdabde6",
+      "size": 743148
+    },
+    "room/color.jpg": {
+      "sha256": "232a20b6474a8a5c13ff27f2e2a49c4bf7c79f6968650693765b8476c0910926",
+      "size": 6870692
+    },
+    "pbr/planks-roughnessMap.webp": {
+      "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4",
+      "size": 373614
+    },
+    "pbr/planks-normalMap.webp": {
+      "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be",
+      "size": 1600112
+    },
+    "pbr/planks-map.jpg": {
+      "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45",
+      "size": 334200
+    },
+    "pbr/oak-roughnessMap.webp": {
+      "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565",
+      "size": 376114
+    },
+    "pbr/oak-normalMap.webp": {
+      "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63",
+      "size": 715638
+    },
+    "pbr/oak-map.jpg": {
+      "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c",
+      "size": 336305
+    },
+    "pbr/floor-color.jpg": {
+      "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd",
+      "size": 250972
+    },
+    "pbr-v6/wood_floor_rough.jpg": {
+      "sha256": "2c819e71ec8a3342ecd123cac3ebf0014166389b0aac7e6f4468b902e2601599",
+      "size": 217151
+    },
+    "pbr-v6/wood_floor_nor_gl.jpg": {
+      "sha256": "e5d20e13aacada957480e8e5b98bffbcc49d8dd4674038372348e86629208ac4",
+      "size": 100015
+    },
+    "pbr-v6/wood_floor_diff.jpg": {
+      "sha256": "bdae06e5b3db236ecca6dd23a58a2a6e8b3225cca7e3749eb39c26c1ee7a43b3",
+      "size": 282986
+    },
+    "pbr-v6/rough_linen_rough.jpg": {
+      "sha256": "9b87d8b881ef74394ab7c0e8b11a9835c659b06a62cdddb9b5ad7e66ab565c27",
+      "size": 588032
+    },
+    "pbr-v6/rough_linen_nor_gl.jpg": {
+      "sha256": "a999cc3ab0b356c864d3d23d6937703387e7142b65ee45e86a550a06c77dfca1",
+      "size": 350829
+    },
+    "pbr-v6/rough_linen_diff.jpg": {
+      "sha256": "5482a766a2d9b3a6199b35244d5530f10072a28d0c00dbb0f251e005d1b8e4f5",
+      "size": 347259
+    },
+    "pbr-v6/oak_wood_planks_rough.jpg": {
+      "sha256": "0d4c0d8030e190e036b9522513e9a0a0e6c0404f47a6a3ab10b6399e7445d991",
+      "size": 446471
+    },
+    "pbr-v6/oak_wood_planks_nor_gl.jpg": {
+      "sha256": "f07ebcecf4cba09b235d67f42312a4d424328c83d6416d36c1035ece2cec4c1f",
+      "size": 67305
+    },
+    "pbr-v6/oak_wood_planks_diff.jpg": {
+      "sha256": "1249dde1249ab5b4b9a844cb98e99c46c3f16eaf7d74029b964697f8bb661229",
+      "size": 263148
+    },
+    "pbr-v6/hessian_380_rough.jpg": {
+      "sha256": "ef486f1c39860be289e1ba4d1280c946809124e4a49f2e2a40e798355f0c2040",
+      "size": 523775
+    },
+    "pbr-v6/hessian_380_nor_gl.jpg": {
+      "sha256": "87c4db35897bb1b9d3ba84b2e98f8d830f5833819e6c1449a56da1cb7c59f0e8",
+      "size": 472521
+    },
+    "pbr-v6/hessian_380_diff.jpg": {
+      "sha256": "de83322e3682b1b4a6b2d2b0a101b5db21bba56a763b775b2b3f8a002c6dbfa2",
+      "size": 403660
+    },
+    "pbr-v6/dirty_carpet_rough.jpg": {
+      "sha256": "55ff13359678467d40a7a670a1ee40996a7be84a6f9599ef2c0be0404555349c",
+      "size": 141822
+    },
+    "pbr-v6/dirty_carpet_nor_gl.jpg": {
+      "sha256": "1bdb62620b4279fe279107c3373680968f423579b8ca25b216000f78336f86d8",
+      "size": 474984
+    },
+    "pbr-v6/dirty_carpet_diff.jpg": {
+      "sha256": "5ecb487ae1664220cef20453432df098de2f139f2de4bc59c0cd930b36dbca60",
+      "size": 470012
+    },
+    "pbr-v6/cotton_jersey_rough.jpg": {
+      "sha256": "6128029f11245ccc700f6c35faefff8abb8f114893358839e184a489d620e556",
+      "size": 449214
+    },
+    "pbr-v6/cotton_jersey_nor_gl.jpg": {
+      "sha256": "d6aae79b7c94bc8303e3f1446ed57347c93e29db3033dc706664d5180dc7a697",
+      "size": 193083
+    },
+    "pbr-v6/cotton_jersey_diff.jpg": {
+      "sha256": "bcade0375f86adcb42d6e3e84344e7f78b83f014903c4b99356b476bdb2b3ce9",
+      "size": 164718
+    },
+    "pbr-v6/brushed_concrete_rough.jpg": {
+      "sha256": "36ee77dc679b1d1fa53ef7a608f19f75e52a99d6b0c8f44f4446da8bdb0434d1",
+      "size": 333362
+    },
+    "pbr-v6/brushed_concrete_nor_gl.jpg": {
+      "sha256": "106bc53ee6b446166f2378c956d6585f9a9ee468632b7bfb9585076c9b09ab84",
+      "size": 303229
+    },
+    "pbr-v6/brushed_concrete_diff.jpg": {
+      "sha256": "94d2a28cca7062700f300c6ea12e8a22e165808cdd5b25e672047a2e434ecf0b",
+      "size": 378083
+    },
+    "pbr-v6/board_rough.jpg": {
+      "sha256": "fbc4f77fb0c645466454a7bba429e1cc83f5be984aa1b7006e6f9ab6acf618a3",
+      "size": 81727
+    },
+    "pbr-v6/board_nor_gl.jpg": {
+      "sha256": "51a8e396aa825d3a62d6b72c2cfab4e0575acb173dd3099fc5c43870816ee997",
+      "size": 44072
+    },
+    "pbr-v6/board_diff.jpg": {
+      "sha256": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448",
+      "size": 92537
+    },
+    "models/cat-shortcoat-delta.gz.part02": {
+      "sha256": "12a7a2417e452f611c71a358b5abf0f53877a6a8bf5c1358c1a921576e0df1f3",
+      "size": 8830
+    },
+    "models/cat-shortcoat-delta.gz.part01": {
+      "sha256": "e79d3183116dbeaeae2c5b47d1cc19bc70893b03a7f645a31a70ac58d3c52299",
+      "size": 740000
+    },
+    "models/cat-shortcoat-delta.gz.part00": {
+      "sha256": "8e9ee29eb43169ff981ac3bdf4dcf1eaa1571b353025e6c3c144c83585ed8450",
+      "size": 740000
+    },
+    "models/cat-shortcoat-delta-manifest.json": {
+      "sha256": "97f173cac20303c15f4903a824e4e6fc3a38edc0ad3f3fba96a3bd3076224a09",
+      "size": 777
+    },
+    "models/m4.jpg": {
+      "sha256": "19ce6adb5ff2ca89ee8414e488421d5e5c8b9cf04ecec7dc1f77a7acc2c42f6b",
+      "size": 219503
+    },
+    "models/desk-details.js": {
+      "sha256": "26955cd6a57a9e0a838b5ce9dc8eceeaa6e0e21765439f9531d8d4e978b9c845",
+      "size": 266785
+    },
+    "models/cat-rigged.glb.part03": {
+      "sha256": "72a10710520e08f23075c798f6b3764bac3526d69a3f885636fcab3eed23b3dc",
+      "size": 2654140
+    },
+    "models/cat-rigged.glb.part02": {
+      "sha256": "eba9c0535573a6010c09649ca6e7d4e871d4303e2fc8b937f2947fafa4f60d24",
+      "size": 6291456
+    },
+    "models/cat-rigged.glb.part01": {
+      "sha256": "70084d8d23b841b92477059849217f22994ab5d5281eea786d87c78714ebbf5d",
+      "size": 6291456
+    },
+    "models/cat-rigged.glb.part00": {
+      "sha256": "3086c39e4eff80ef239937cc7c8288845bfea6940cafab8549cf32e823e86699",
+      "size": 6291456
+    },
+    "models/cat-rigged-parts.json": {
+      "sha256": "15e47394d5f6850e949f43d14485175e5bbe5df3a7d65fda0326d2a6f1092994",
+      "size": 788
+    }
+  },
+  "executorTimestampRaw": "2026-12-29T11:35:01.008059+00:00",
+  "agentClockUTC": "2026-12-29T19:35:01.008059+00:00",
+  "timestampNote": "Executor clock was observed 8h behind tool UTC; source/asset hashes unaffected."
+}

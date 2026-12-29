@@ -18,7 +18,7 @@
   // Physical east entry opening. The rectangular 16×9 game room and all
   // chip coordinates remain unchanged. The optional hall lies beyond +X.
   // Clear throat excludes frame width; leaves pivot into the living room.
-  const ENTRY = {wall:'east',centerZ:3.60,clearWidth:1.50,clearHeight:2.26,frameWidth:.055,leafThickness:.047,centerX:7.932,hingeX:7.932,openDegrees:92,hallEndX:9.55};
+  const ENTRY = {wall:'east',centerZ:3.60,clearWidth:1.50,clearHeight:2.26,frameWidth:.055,leafThickness:.047,centerX:7.932,hingeX:7.932,openDegrees:0,maxOpenDegrees:92,hallEndX:9.55};
 
   // 八个分区（地面 XZ 中心）—— 全部按母图量取（V2 及以前是目测，V3 改为单应矩阵量取）
   const ZONES = {
@@ -107,8 +107,10 @@
   const CAMERAS = [
     { id: 'overview', label: '全屋 · 入口高机位', group: '总览', pos: [0.25, 2.55, 4.20], target: [0.0, 0.55, -1.0], fov: 70 },
     { id: 'hero',     label: '入口 · 电视墙',     group: '总览', pos: [-1.3, 1.42, 3.75], target: [0, .85, -1.5], fov: 78 },
-    { id: 'reference_wide', label:'正面 · 原参考构图对照', group:'总览',pos:[0.15,1.35,4.18],target:[.15,1.16,-2.9],fov:63 },
+    { id: 'reference_wide', label:'正面 · 原参考构图对照', group:'总览',pos:[0.15,1.40,4.22],target:[.15,.94,-1.8],fov:78 },
     { id:'door_clearance',label:'东南门 · 门框与入口净空',group:'分区',pos:[5.15,1.48,3.14],target:[7.92,1.15,3.60],fov:58 },
+    { id:'egg_seat',label:'橙色休闲椅 · 真实坐面与靠背',group:'分区',pos:[3.30,1.05,2.92],target:[4.55,.53,3.84],fov:52 },
+    { id:'cat_body',label:'狸花猫 · 身体与毛纹检查',group:'分区',pos:[.60,.35,1.84],target:[1.22,.18,1.69],fov:54 },
     { id: 'window',   label: '窗墙 · 庭院',       group: '总览', pos: [2.8, 1.55, 0.9],  target: [-8.0, 0.9, -1.0], fov: 62 },
     { id: 'console',  label: '装饰柜墙',           group: '分区', pos: [0.3, 1.45, 0.4], target: [-0.2, 1.3, -4.5], fov: 50 },
     { id: 'desk',     label: '东墙 · 竹藤书桌',    group: '分区', pos: [2.4, 1.40, 0.6],  target: [5.35, 0.90, 0.50], fov: 48 },
@@ -138,6 +140,8 @@
     {id:'whole',label:'01 整屋母图构图与空间',camera:'hero',time:0},
     {id:'reference_front',label:'整屋正面 · 原参考构图',camera:'reference_wide',time:0},
     {id:'entry_door',label:'东南门 · 实体尺寸／通行净空',camera:'door_clearance',time:0},
+    {id:'orange_seat',label:'橙色休闲椅 · 实际可坐构造',camera:'egg_seat',time:0},
+    {id:'cat_coat',label:'狸花猫 · 实体外观与毛纹',camera:'cat_body',time:0},
     {id:'plan',label:'02 俯视 · 家具占位与路线',camera:'top',time:0},
     {id:'window',label:'03 西侧窗墙 / 庭院',camera:'window',time:0},
     {id:'console',label:'04 北墙长柜与三幅画',camera:'console',time:0},

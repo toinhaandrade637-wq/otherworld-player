@@ -80,10 +80,10 @@
   // Eyelet at the real toe-side top of the existing shoe shell.
   const q=new T.Vector3((b.min.x+b.max.x)*.5,b.max.y,(b.min.z+b.max.z)*.5);shoe.updateWorldMatrix(true,false);return q.applyMatrix4(shoe.matrixWorld).toArray();
  }
- function placeShoe(s,p,normal){
+ function placeShoe(s,p,normal,orientation=null){
   if(!s||!p)return;
   s.original.updateWorldMatrix(true,false);s.original.matrixWorld.decompose(s.prop.position,s.prop.quaternion,s.prop.scale);
-  s.prop.visible=true;s.original.visible=false;s.bare.visible=true;
+  s.prop.visible=true;s.original.visible=false;s.bare.visible=true;if(orientation&&!normal)s.prop.quaternion.fromArray(orientation);
   if(normal){let n=V(normal),up=new T.Vector3(0,1,0).applyQuaternion(s.prop.quaternion);s.prop.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(up.normalize(),n.normalize()))}
   // Preserve scale; translate so the actual eyelet, not model origin, follows hand.
   s.prop.updateMatrixWorld(true);const b=s.prop.geometry.boundingBox|| (s.prop.geometry.computeBoundingBox(),s.prop.geometry.boundingBox);
@@ -120,10 +120,35 @@
   for(let o of longLace.segments){if(!o.visible)continue;o.updateWorldMatrix(true,false);const a=o.localToWorld(new T.Vector3(0,-.5,0)),b=o.localToWorld(new T.Vector3(0,.5,0)),m=a.clone().add(b).multiplyScalar(.5),r=Math.hypot(m.x-center.x,m.z-center.z);near=Math.min(near,r);far=Math.max(far,r);length+=a.distanceTo(b);if(Math.abs(r-.0012)<=.00038&&Math.abs(m.y-center.y)<.0015)contacts++;}
   return V(shoeWorld).distanceTo(p)<=.020&&p.distanceTo(center)<.0008&&p.distanceTo(point)<.022&&contacts>=4&&length<.060;
  }
- function footCatch(id,p){
-  if(!view)return false;let rig=view.cast.native(view.actors[id]),q=V(p),box=new T.Box3();
-  for(let side of ['L','R']){const f=rig['foot'+side];if(!f)continue;f.updateWorldMatrix(true,true);box.setFromObject(f,true).expandByScalar(.0025);if(box.containsPoint(q))return true;}return false;
+ // Shoe support is evaluated against actual rendered upper/sole triangles,
+ // not a generous AABB around the entire foot or a root-radius trigger.
+ function nativeShoe(id,side){const a=view?.actors?.[id],f=a&&view.cast.native(a)['foot'+side];return f?.children.find(o=>o.isMesh&&/ shoe$| sandal$/.test(o.name)&&o.visible)||null;}
+ const probeMaterial=new T.MeshBasicMaterial({side:T.DoubleSide});
+ function probeShoe(orientation,p){const rec=view?.shoes?.chengR;if(!rec)return null;const ghost=new T.Mesh(rec.prop.geometry,probeMaterial);rec.original.updateWorldMatrix(true,false);rec.original.matrixWorld.decompose(ghost.position,ghost.quaternion,ghost.scale);if(orientation)ghost.quaternion.fromArray(orientation);ghost.updateMatrixWorld(true);ghost.geometry.computeBoundingBox();const b=ghost.geometry.boundingBox,eyeLocal=new T.Vector3((b.min.x+b.max.x)*.5,b.max.y,(b.min.z+b.max.z)*.5),e=eyeLocal.applyMatrix4(ghost.matrixWorld);ghost.position.add(V(p).sub(e));ghost.updateMatrixWorld(true);return ghost;}
+ function shoeSurface(mesh,x,z,down,b){let orig=new T.Vector3(x,down?b.max.y+.002:b.min.y-.002,z),ray=new T.Raycaster(orig,new T.Vector3(0,down?-1:1,0),0,b.max.y-b.min.y+.0041),h=ray.intersectObject(mesh,false)[0];return h?.point.y??null;}
+ function soleProof(upper,lower){if(!upper||!lower)return null;upper.updateWorldMatrix(true,false);lower.updateWorldMatrix(true,false);const a=new T.Box3().setFromObject(upper,true),b=new T.Box3().setFromObject(lower,true),loX=Math.max(a.min.x,b.min.x),hiX=Math.min(a.max.x,b.max.x),loZ=Math.max(a.min.z,b.min.z),hiZ=Math.min(a.max.z,b.max.z);if(hiX-loX<.0004||hiZ-loZ<.0004)return null;
+  // Midpoints of a submillimetre physical sample lattice; vertical rays
+  // strike the true bottom of borrowed shoe and true shoe-back surface.
+  const nx=Math.max(3,Math.ceil((hiX-loX)/.00045)),nz=Math.max(3,Math.ceil((hiZ-loZ)/.00045));let contacts=0,count=0,minGap=Infinity,maxGap=-Infinity,nearest=null;
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let x=loX+(i+.5)*(hiX-loX)/nx,z=loZ+(j+.5)*(hiZ-loZ)/nz,top=shoeSurface(lower,x,z,true,b),bottom=shoeSurface(upper,x,z,false,a);if(top===null||bottom===null)continue;let gap=bottom-top;count++;if(gap<minGap){minGap=gap;nearest=[x,top,z];}maxGap=Math.max(maxGap,gap);if(gap>=-.00030&&gap<=.00065)contacts++;}
+  if(!count)return null;const patchArea=contacts*(hiX-loX)*(hiZ-loZ)/(nx*nz);return{minGap,maxGap,contacts,count,patchArea,nearest,upperBottom:a.min.y,lowerTop:b.max.y,catchOK:minGap>=-.00030&&minGap<=.00065&&contacts>=3&&patchArea>=.00000025};}
+ function footLandingPlan(id){if(!view||!last)return null;let rec=view.shoes.chengR;if(!rec)return null;let best=null;
+  // A foot-back interception is a temporary support, not attaching a shoe
+  // to the character. Predict the landing from the currently rendered shoe.
+  for(let side of ['L','R']){let foot=nativeShoe(id,side);if(!foot)continue;foot.updateWorldMatrix(true,false);let bb=new T.Box3().setFromObject(foot,true),center=bb.getCenter(new T.Vector3()),q=foot.getWorldQuaternion(new T.Quaternion()),up=new T.Vector3(0,1,0).applyQuaternion(q);q.premultiply(new T.Quaternion().setFromUnitVectors(up.normalize(),new T.Vector3(0,1,0)));
+   // Preserve the actual dorsum yaw; a crosswise shoe can balance on the
+   // instep even if native left/right foot widths differ.
+   for(let turn of [0,Math.PI/2,-Math.PI/2]){let rot=q.clone().premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),turn)).toArray();for(let x of [0,-.0008,.0008])for(let z of [0,-.0008,.0008]){let p=[center.x+x,0,center.z+z],ghost=probeShoe(rot,p),proof=soleProof(ghost,foot);if(!proof)continue;p[1]+=-proof.minGap+.00012;ghost=probeShoe(rot,p);proof=soleProof(ghost,foot);if(!proof?.catchOK)continue;let score=proof.patchArea-.000001*(Math.abs(x)+Math.abs(z))+(side==='R'?.0000001:0);if(!best||score>best.score)best={to:p,orientation:rot,side,proof,score};if(proof.patchArea>=.0000015&&proof.contacts>=6){rec.prop.updateWorldMatrix(true,false);best.fromOrientation=rec.prop.getWorldQuaternion(new T.Quaternion()).toArray();return best;}}}
+  }if(best){rec.prop.updateWorldMatrix(true,false);best.fromOrientation=rec.prop.getWorldQuaternion(new T.Quaternion()).toArray();}return best;
  }
+ function floorSurface(p){if(!world)return null;const meshes=[];world.root.traverse(o=>{if(o.isMesh&&/^(rug|floor12cmBoards|floorSupport|greenMat)/i.test(o.name||'')&&o.visible)meshes.push(o);});if(!meshes.length)return null;let y=F(p),ray=new T.Raycaster(new T.Vector3(p[0],y+.03,p[1]),new T.Vector3(0,-1,0),0,.065),hits=ray.intersectObjects(meshes,false);return hits[0]?{y:hits[0].point.y,mesh:hits[0].object.name}:null;}
+ function groundShoeContact(p){let m=view?.shoes?.chengR?.prop;if(!m?.visible||!p)return null;m.updateWorldMatrix(true,false);let box=new T.Box3().setFromObject(m,true),support=floorSurface([p[0],p[2]]);if(!support)return null;let gap=box.min.y-support.y;return{grounded:gap>=-.00025&&gap<=.00055,gap,bottom:box.min.y,floor:support.y,surface:support.mesh};}
+ function groundShoePlan(id,p,orientation){if(!view?.shoes?.chengR||!p)return null;let rec=view.shoes.chengR,rot=orientation;if(!rot){rec.original.updateWorldMatrix(true,false);let q=rec.original.getWorldQuaternion(new T.Quaternion()),up=new T.Vector3(0,1,0).applyQuaternion(q);q.premultiply(new T.Quaternion().setFromUnitVectors(up.normalize(),new T.Vector3(0,1,0)));rot=q.toArray();}
+  const feet=[];for(let name of D.ids)for(let side of ['L','R']){let m=nativeShoe(name,side);if(m)feet.push(new T.Box3().setFromObject(m,true));}
+  let candidates=[[p[0],p[2]]];for(let r of [.006,.010,.014,.018,.025,.035,.050])for(let k=0;k<8;k++){let a=k*Math.PI/4;candidates.push([p[0]+r*Math.cos(a),p[2]+r*Math.sin(a)]);}
+  for(let loc of candidates){let eye=[loc[0],0,loc[1]],g=probeShoe(rot,eye);if(!g)continue;let box=new T.Box3().setFromObject(g,true);eye[1]=(floorSurface(loc)?.y??F(loc))-box.min.y+.00012;g=probeShoe(rot,eye);box=new T.Box3().setFromObject(g,true);if(feet.some(b=>box.intersectsBox(b)))continue;rec.prop.updateWorldMatrix(true,false);return{to:eye,orientation:rot,fromOrientation:rec.prop.getWorldQuaternion(new T.Quaternion()).toArray()};}return null;
+ }
+ function footCatch(id,p,plan){if(!view||!plan?.side)return null;let upper=view.shoes.chengR?.prop,lower=nativeShoe(id,plan.side);if(!upper?.visible||!lower)return null;const proof=soleProof(upper,lower);return proof?{...proof,side:plan.side,caught:proof.catchOK}:null;}
  function loopSeated(p,seat){
   if(!world||!ring.visible)return false;let peg=world.root.getObjectByName('ThirdChairBarb');if(!peg)return false;peg.updateWorldMatrix(true,true);ring.updateWorldMatrix(true);
   const b=new T.Box3().setFromObject(peg,true),center=ring.getWorldPosition(new T.Vector3());
@@ -132,18 +157,8 @@
   const x=(b.min.x+b.max.x)/2,z=(b.min.z+b.max.z)/2,radius=Math.max(b.max.x-b.min.x,b.max.z-b.min.z)*.5;
   return Math.hypot(center.x-x,center.z-z)+radius<=.0056&&center.y>b.min.y+.002&&center.y<b.max.y-.002&&center.distanceTo(V(p))<.001;
  }
- let pawMesh=null,pawIds=null;
- function thirdPaw(chip,paw,pawAt){
-  let cat=world?.hooks?.catRig;if(!cat?.toe||!cat.group)return null;cat.group.updateMatrixWorld(true);
-  if(!pawMesh){cat.group.traverse(o=>{if(o.isSkinnedMesh)pawMesh=o});if(!pawMesh)return null;
-    const ids=new Set(pawMesh.skeleton.bones.map((b,i)=>/frontToeL|frontFootL/.test(b.name)?i:-1).filter(i=>i>=0)),ix=pawMesh.geometry.attributes.skinIndex,w=pawMesh.geometry.attributes.skinWeight;pawIds=[];
-    for(let i=0;i<ix.count;i++){let a=[ix.getX(i),ix.getY(i),ix.getZ(i),ix.getW(i)],b=[w.getX(i),w.getY(i),w.getZ(i),w.getW(i)];if(a.reduce((n,k,j)=>n+(ids.has(k)?b[j]:0),0)>.5)pawIds.push(i);}
-  }
-  pawMesh.skeleton.update();const toe=cat.toe.getWorldPosition(new T.Vector3());let min=Infinity,nearMin=Infinity,v=new T.Vector3(),count=0;
-  for(let i of pawIds){pawMesh.getVertexPosition(i,v);v.applyMatrix4(pawMesh.matrixWorld);if(v.distanceTo(toe)<.07){min=Math.min(min,v.y);if(Math.hypot(v.x-chip[0],v.z-chip[1])<.012){nearMin=Math.min(nearMin,v.y);count++}}}
-  const local=F(chip),clearance=Number.isFinite(nearMin)?nearMin-(local+.003):min-(local+.003);
-  return{min,nearMin:Number.isFinite(nearMin)?nearMin:null,clearance,overlap:count,clear:clearance>.006&&paw>=.55,toe:toe.toArray(),chip:chip.slice(),paw};
- }
+ let pawProbe=null;
+ function thirdPaw(chip,paw,pawAt){let cat=world?.hooks?.catRig;if(!cat||!view?.chipGroups?.[2])return null;if(cat.contactDisc)return cat.contactDisc({chip:view.chipGroups[2],chipXZ:chip,paw});if(!pawProbe)pawProbe=root.EP01PawContact?.create(T,cat,view.chipGroups[2]);return pawProbe?.measure(chip,paw)||null;}
  let lastShoeAudit=null;
  function shoeLight(id,s){
   lastShoeAudit={reason:'initial',sourceTests:[],targetTests:[]};
@@ -185,7 +200,7 @@
   const sh=s.shoe,ch=view.shoes.chengR,ji=view.shoes.jiL;
   if(sh.detached){
    let p=sh.world;const hand=sh.holder&&view.cast.handWorld(view.actors[sh.holder],sh.holder==='aye'?'L':'R');if(hand)p=hand.toArray();
-   if(p){placeShoe(ch,p,sh.holder==='aye'&&s.light?.normal);eye.position.set(...p);eye.visible=true;let n=s.light?.normal?V(s.light.normal):new T.Vector3(0,1,0);eye.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);
+   if(p){placeShoe(ch,p,sh.holder==='aye'&&s.light?.normal,!sh.holder?sh.orientation:null);eye.position.set(...p);eye.visible=true;let n=s.light?.normal?V(s.light.normal):new T.Vector3(0,1,0);eye.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);
     let pts;
     if(s.drive?.action==='laceUnlock'||s.hook.open>0&&s.hook.open<1){
      const k=[A.hook[0]-.012,.010,A.hook[1]-.0045];
@@ -199,7 +214,7 @@
   if(s.light?.hit){glow.position.copy(V(s.light.hit).addScaledVector(V(s.light.hitNormal),.0002));glow.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),V(s.light.hitNormal));glow.visible=true;}
   if(s.lightEver&&!s.hook.caught&&!s.hook.released){let pts=loosePoints();if(pts)drawRope(looseLace,pts);}
  }
- return{group,ring,bind,render,shoeAudit:()=>lastShoeAudit,cupReflection:solveCup,shoeEye,shoeLight,thirdPaw,loopSeated,laceCatch,laceAlign,hookLace,footCatch};
+ return{group,ring,bind,render,shoeAudit:()=>lastShoeAudit,cupReflection:solveCup,shoeEye,shoeLight,thirdPaw,loopSeated,laceCatch,laceAlign,hookLace,footLandingPlan,groundShoePlan,groundShoeContact,footCatch};
  }
  root.EP01ThirdView={create};
 })(globalThis);

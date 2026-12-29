@@ -1,0 +1,312 @@
+{
+  "before": {
+    "report": null,
+    "shots": [
+      {
+        "ms": 19743.699999999255,
+        "calls": 1363,
+        "transmission": 0.82,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "cup-near"
+      },
+      {
+        "ms": 2711.800000000745,
+        "calls": 805,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "cup-far"
+      },
+      {
+        "ms": 5835,
+        "calls": 1013,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "shaft"
+      },
+      {
+        "ms": 7654.10000000149,
+        "calls": 1539,
+        "transmission": 0.82,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "cup-actual"
+      },
+      {
+        "ms": 1352.5999999977648,
+        "calls": 458,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "ring"
+      },
+      {
+        "ms": 2075.60000000149,
+        "calls": 578,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "buckle"
+      },
+      {
+        "ms": 1440.5,
+        "calls": 603,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.48,
+        "stateUnchanged": true,
+        "name": "buckle-flipped"
+      }
+    ],
+    "cupOptics": {
+      "eye": [
+        0.808,
+        0.033,
+        1.394
+      ],
+      "hit": [
+        0.7287921855540276,
+        0.036898588077628316,
+        1.3401943864474968
+      ],
+      "edge": [
+        1.1962048845213855,
+        0.008406608040195605,
+        1.6784890475005798
+      ],
+      "normal": [
+        0.8178998537003046,
+        -0.04500850245876103,
+        0.5735974756076253
+      ],
+      "incoming": [
+        -0.8090908403179068,
+        0.049325466014928696,
+        -0.585609947418992
+      ],
+      "out": [
+        0.8265121340565591,
+        -0.040680712810803724,
+        0.561447033888752
+      ],
+      "cosine": 0.9999999983483125,
+      "directDistance": 0.48191481139526937,
+      "rayDistance": 0.6735272515784885
+    },
+    "ringContact": {
+      "ringCenter": [
+        1.5,
+        0.016,
+        1.64
+      ],
+      "pegCenter": [
+        1.5,
+        0.01525,
+        1.64
+      ],
+      "pegRadius": 0.0024999999441206455,
+      "stripClosestProjected": 0,
+      "positiveClearance": -0.0024999999441206455,
+      "stripY": [
+        0.007064449600875378,
+        0.01600000075995922
+      ],
+      "pegY": [
+        0.00599999988079071,
+        0.02450000011920929
+      ],
+      "seated": true
+    },
+    "secondFlipped": 1,
+    "aperture": [],
+    "errors": [],
+    "shaderErrors": []
+  },
+  "after": {
+    "report": {
+      "cupGeometryChanged": false,
+      "anchorChanged": false,
+      "materialSources": {
+        "wood": "sofa_aged_oak",
+        "flax": "coarse_flax_weave_0p39mm",
+        "metal": "stage physical metal"
+      },
+      "beveled": [
+        "DeskReturnLoop",
+        "DeskReturnLoopHandle",
+        "BuckleSatinFace",
+        "BuckleDarkReverse",
+        "BuckleRail",
+        "BuckleRail",
+        "RescueMarkCopper"
+      ],
+      "guideMounts": 6,
+      "hingeSleeves": 6,
+      "wood": 5,
+      "textile": 4,
+      "stripGeometry": "actual 0.32mm thick sewn side attachment; no ring-centre penetration"
+    },
+    "shots": [
+      {
+        "ms": 18481.800000000745,
+        "calls": 1387,
+        "transmission": 0.97,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "cup-near"
+      },
+      {
+        "ms": 4381.39999999851,
+        "calls": 817,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "cup-far"
+      },
+      {
+        "ms": 5706.39999999851,
+        "calls": 1025,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "shaft"
+      },
+      {
+        "ms": 8994.60000000149,
+        "calls": 1539,
+        "transmission": 0.97,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "cup-actual"
+      },
+      {
+        "ms": 1329.7999999970198,
+        "calls": 466,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "ring"
+      },
+      {
+        "ms": 1877.5,
+        "calls": 584,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "buckle"
+      },
+      {
+        "ms": 1458.6000000014901,
+        "calls": 609,
+        "transmission": 0,
+        "opacity": 0.095,
+        "ior": 1.51,
+        "stateUnchanged": true,
+        "name": "buckle-flipped"
+      }
+    ],
+    "cupOptics": {
+      "eye": [
+        0.808,
+        0.033,
+        1.394
+      ],
+      "hit": [
+        0.7287921855540276,
+        0.036898588077628316,
+        1.3401943864474968
+      ],
+      "edge": [
+        1.1962048845213855,
+        0.008406608040195605,
+        1.6784890475005798
+      ],
+      "normal": [
+        0.8178998537003046,
+        -0.04500850245876103,
+        0.5735974756076253
+      ],
+      "incoming": [
+        -0.8090908403179068,
+        0.049325466014928696,
+        -0.585609947418992
+      ],
+      "out": [
+        0.8265121340565591,
+        -0.040680712810803724,
+        0.561447033888752
+      ],
+      "cosine": 0.9999999983483125,
+      "directDistance": 0.48191481139526937,
+      "rayDistance": 0.6735272515784885
+    },
+    "ringContact": {
+      "ringCenter": [
+        1.5,
+        0.016,
+        1.64
+      ],
+      "pegCenter": [
+        1.5,
+        0.01525,
+        1.64
+      ],
+      "pegRadius": 0.0024999999441206455,
+      "stripClosestProjected": 0.006450009132811273,
+      "positiveClearance": 0.003950009188690627,
+      "stripY": [
+        0.006947963498532772,
+        0.01600000075995922
+      ],
+      "pegY": [
+        0.00599999988079071,
+        0.02450000011920929
+      ],
+      "seated": true
+    },
+    "secondFlipped": 1,
+    "aperture": [
+      {
+        "x": -3.8571250000000012,
+        "top": 0.007727641623915288,
+        "width": 0.041999999944120625
+      },
+      {
+        "x": -3.8605000000000014,
+        "top": 0.00754704947706329,
+        "width": 0.041999999944120625
+      },
+      {
+        "x": -3.8638750000000015,
+        "top": 0.007359956356801348,
+        "width": 0.041999999944120625
+      },
+      {
+        "x": -3.8672500000000016,
+        "top": 0.007004849786092924,
+        "width": 0.041999999944120625
+      },
+      {
+        "x": -3.8706250000000018,
+        "top": 0.00664981647283922,
+        "width": 0.041999999944120625
+      }
+    ],
+    "errors": [],
+    "shaderErrors": []
+  }
+}

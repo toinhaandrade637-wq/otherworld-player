@@ -330,7 +330,7 @@
     if(world.root.userData.ep01Grade)return world.root.userData.ep01Grade;
     const info={version:'residential-material-light-v2',materials:0,concrete:0,floor:0,carpet:0,weave:0,stone:0,wood:0,metal:0,fabric:0,protectedMaterials:0,shadowDecals:0,lightSources:0,materialClasses:{},rayGeometryChanged:false};
     const cache=new Map(),seen=new WeakSet(),woodCache=new WeakMap();let wv=null,st=null,ca=null,bm=null;
-    const tx=options.textures||{},matTint=(m,hex)=>m.color?.setHex(hex),isProtected=m=>/sofaFabricRound2|corduroyFabricRound2|glassPedestalBronze|ochreTableLacquer|blackLoungeUpholsteryRound2|pleatedOrangePillowFabric|sofaLoosePillowFabricRound2|eggChairFibreglassLacquer|eggChairUpholstery|orangeRind|thickTemperedGlassTop|thirdChairAgedTimber/.test(m?.name||'');
+    const tx=options.textures||{},matTint=(m,hex)=>m.color?.setHex(hex),isProtected=m=>/sofaFabricRound2|corduroyFabricRound2|glassPedestalBronze|ochreTableLacquer|blackLoungeUpholsteryRound2|pleatedOrangePillowFabric|sofaLoosePillowFabricRound2|eggChairFibreglassLacquer|eggChairUpholstery|orangeRind|thickTemperedGlassTop|thirdChairAgedTimber|deskHonedTravertine|deskWarmOakSlab/.test(m?.name||'');
     const dims=o=>{o.geometry?.computeBoundingBox();let b=o.geometry?.boundingBox;if(!b)return new T.Vector3();return b.getSize(new T.Vector3()).multiply(o.getWorldScale(new T.Vector3()));};
     world.root.updateMatrixWorld(true);
     // Warm afternoon daylight with genuine geometric aperture and shadowing.

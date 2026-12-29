@@ -1,0 +1,213 @@
+{
+  "scope": "exact source box geometry and actual door-clearance camera projection; no actual GPU render",
+  "coplanarVisibleWestFacesBefore": [
+    {
+      "hall": "eastEntryHallRoof",
+      "masonry": "eastDoorConcreteLintel",
+      "x": 8,
+      "y": [
+        2.44,
+        2.52
+      ],
+      "z": [
+        2.795,
+        4.404999999999999
+      ],
+      "areaM2": 0.12880000000000008
+    },
+    {
+      "hall": "eastEntryHallRoof",
+      "masonry": "deskConcreteBackingNorth",
+      "x": 8,
+      "y": [
+        2.44,
+        2.52
+      ],
+      "z": [
+        2.67,
+        2.795
+      ],
+      "areaM2": 0.010000000000000009
+    },
+    {
+      "hall": "eastEntryHallRoof",
+      "masonry": "deskConcreteBackingSouth",
+      "x": 8,
+      "y": [
+        2.44,
+        2.52
+      ],
+      "z": [
+        4.404999999999999,
+        4.529999999999999
+      ],
+      "areaM2": 0.010000000000000009
+    },
+    {
+      "hall": "eastEntryHallSouthWall",
+      "masonry": "deskConcreteBackingSouth",
+      "x": 8,
+      "y": [
+        0,
+        2.44
+      ],
+      "z": [
+        4.47,
+        4.59
+      ],
+      "areaM2": 0.2928000000000002
+    },
+    {
+      "hall": "eastEntryHallNorthReturn",
+      "masonry": "deskConcreteBackingNorth",
+      "x": 8,
+      "y": [
+        0,
+        2.44
+      ],
+      "z": [
+        2.61,
+        2.73
+      ],
+      "areaM2": 0.2928000000000002
+    },
+    {
+      "hall": "eastEntryHallSkirting",
+      "masonry": "deskConcreteBackingSouth",
+      "x": 8,
+      "y": [
+        0,
+        0.06
+      ],
+      "z": [
+        4.443,
+        4.471
+      ],
+      "areaM2": 0.001680000000000028
+    }
+  ],
+  "after": [],
+  "projectedRoofBand1280x720": [
+    [
+      407.05897903213724,
+      21.539778526923268
+    ],
+    [
+      842.7319594957678,
+      48.922212849167124
+    ],
+    [
+      407.89435809259385,
+      42.57163967480284
+    ],
+    [
+      842.0806197614713,
+      67.67617100642545
+    ]
+  ],
+  "rayTests": [
+    {
+      "y": 1.2,
+      "z": 3.6,
+      "before": [],
+      "after": []
+    },
+    {
+      "y": 1.2,
+      "z": 1.92,
+      "before": [
+        {
+          "object": "deskConcreteBackingNorth",
+          "d": 0.49999999701976705
+        }
+      ],
+      "after": [
+        {
+          "object": "deskConcreteBackingNorth",
+          "d": 0.49999999701976705
+        }
+      ]
+    },
+    {
+      "y": 2.48,
+      "z": 3.6,
+      "before": [
+        {
+          "object": "eastDoorConcreteLintel",
+          "d": 0.49999999701976705
+        },
+        {
+          "object": "eastEntryHallRoof",
+          "d": 0.5000000238418583
+        }
+      ],
+      "after": [
+        {
+          "object": "eastDoorConcreteLintel",
+          "d": 0.49999999701976705
+        },
+        {
+          "object": "eastEntryHallRoof",
+          "d": 0.6500000119209304
+        }
+      ]
+    },
+    {
+      "y": 1.2,
+      "z": 4.52,
+      "before": [
+        {
+          "object": "deskConcreteBackingSouth",
+          "d": 0.49999999701976705
+        },
+        {
+          "object": "eastEntryHallSouthWall",
+          "d": 0.5000000238418583
+        }
+      ],
+      "after": [
+        {
+          "object": "deskConcreteBackingSouth",
+          "d": 0.49999999701976705
+        },
+        {
+          "object": "eastEntryHallSouthWall",
+          "d": 0.6500000119209304
+        }
+      ]
+    },
+    {
+      "y": 1.2,
+      "z": 2.65,
+      "before": [
+        {
+          "object": "deskConcreteBackingNorth",
+          "d": 0.49999999701976705
+        },
+        {
+          "object": "eastEntryHallNorthReturn",
+          "d": 0.49999999880790824
+        }
+      ],
+      "after": [
+        {
+          "object": "deskConcreteBackingNorth",
+          "d": 0.49999999701976705
+        },
+        {
+          "object": "eastEntryHallNorthReturn",
+          "d": 0.6500000017881398
+        }
+      ]
+    }
+  ],
+  "unchangedClearOpening": [
+    1.5,
+    2.26
+  ],
+  "unchangedHallFloor": [
+    8,
+    9.55
+  ],
+  "unchangedDoorAndGameplay": true
+}

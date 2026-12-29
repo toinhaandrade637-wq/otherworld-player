@@ -15,30 +15,131 @@
           ],
           "clearWidth": 1.5,
           "clearHeight": 2.26,
-          "leafWidth": 0.719,
+          "leafWidth": 0.721,
           "leafThickness": 0.047,
           "hingeX": 7.932,
-          "nominalMaxSwingRadius": 0.7243652393647834,
-          "defaultDegrees": 92,
-          "clearSill": 0.009
+          "nominalMaxSwingRadius": 0.726350466372811,
+          "defaultDegrees": 0,
+          "maxDegrees": 92,
+          "clearSill": 0.009,
+          "motifCenter": [
+            3.6,
+            1.05
+          ],
+          "motifSize": [
+            0.452,
+            0.52
+          ]
         },
-        "widthM": 1.401904697665569,
+        "widthM": 1.4019046976655685,
         "sweepClearanceM": [
-          2.1756710794362704,
-          1.15864333594086,
-          1.2788025792498063
+          2.173573108720209,
+          1.1649997342539167,
+          1.280604518743723
         ],
-        "actualPortalWalkM": 5.611787975313206
+        "actualPortalWalkM": 5.611787975313206,
+        "actualClosedMotif": {
+          "state": {
+            "degrees": 0,
+            "open": false,
+            "center": [
+              7.932,
+              0,
+              3.6
+            ],
+            "metrics": {
+              "center": [
+                7.932,
+                3.6
+              ],
+              "clearWidth": 1.5,
+              "clearHeight": 2.26,
+              "leafWidth": 0.721,
+              "leafThickness": 0.047,
+              "hingeX": 7.932,
+              "nominalMaxSwingRadius": 0.726350466372811,
+              "defaultDegrees": 0,
+              "maxDegrees": 92,
+              "clearSill": 0.009,
+              "motifCenter": [
+                3.6,
+                1.05
+              ],
+              "motifSize": [
+                0.452,
+                0.52
+              ]
+            },
+            "last": null
+          },
+          "hit": "eastDoorSplitMotif",
+          "boxes": [
+            {
+              "min": [
+                7.904999999986962,
+                0.7900000095367432,
+                3.372000003933907
+              ],
+              "max": [
+                7.9065,
+                1.3099999904632569,
+                3.5980000000000003
+              ]
+            },
+            {
+              "min": [
+                7.904999999986962,
+                0.7900000095367432,
+                3.6020000000000003
+              ],
+              "max": [
+                7.9065,
+                1.3099999904632569,
+                3.8279999960660938
+              ]
+            }
+          ],
+          "sight": [
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif",
+            "eastDoorSplitMotif"
+          ]
+        },
+        "actualSeat": {
+          "ergonomics": {
+            "outerRadius": 0.487,
+            "innerRadius": 0.46599999999999997,
+            "shellCenterY": 0.612,
+            "openTiltDegrees": 12,
+            "nominalSeatWidth": 0.624,
+            "nominalSeatDepth": 0.525,
+            "seatPanY": 0.333,
+            "seatCentroidY": 0.405,
+            "seatPitchDegrees": -4.297183463481174,
+            "oneOpening": true
+          },
+          "seatHeight": 0.4555720250410652,
+          "hipPaths": 25,
+          "hipBlocked": [],
+          "footPaths": 40,
+          "footBlocked": [],
+          "loadBraces": 4
+        }
       },
-      "requirement": "原中心不动；真实门洞，橙椅/真人/扫地机不撞；实际门户进出",
-      "evidence": "evidence/entry-door"
+      "requirement": "原中心不动；闭合原图案完整、默认关；实际开门核对门洞/扫掠，橙椅真实可坐且不挡门",
+      "evidence": "evidence/closed-door-and-seat"
     },
     {
       "id": "walk",
       "title": "整屋真实观察动线",
       "status": "passed",
       "measured": {
-        "stations": 19,
+        "stations": 21,
         "routeM": 46.17707565421902,
         "portalInputs": 6,
         "observedClockStep": {
@@ -103,8 +204,8 @@
       "status": "partial",
       "measured": {
         "sameCameraAB": 4,
-        "materialClasses": 656,
-        "knownRemaining": "玻璃实反射、布面手部穿透、完整参考审查"
+        "materialClasses": 686,
+        "knownRemaining": "玻璃实反射、布面手部穿透、橙椅真实坐姿、门纹及完整参考审查"
       },
       "requirement": "材料符合实物逻辑，所有光路真实，曝光/反射与支撑真实；不允许靠阴影遮穿模",
       "evidence": "tests/MICRO_CONTACT_SCOPE.md"
@@ -124,7 +225,7 @@
       "title": "六人物动线与剧本物证",
       "status": "partial",
       "measured": {
-        "knownRemaining": "导演双鞋手锚、脚背截鞋、不同朝向猫初始压芯、布面非承重手穿透"
+        "knownRemaining": "导演双鞋手锚、脚背截鞋、不同朝向猫初始压芯、深色传统狸花短毛及布面手穿透"
       },
       "requirement": "关键每一物件归属可追溯，真实手掌毫米接触，真实脚底/体碰撞及原剧本物证",
       "evidence": "tests/ROUND3_ENTRY_AND_PHYSICS.md"
@@ -227,11 +328,40 @@
       "status": "partial",
       "measured": {
         "controllerPreflight": 6,
-        "actualFullPermutations": 1,
-        "note": "控制器预飞包含分场姿态注入；正式必须六个实际会话各自从起跑至终段"
+        "historicalActualFullPermutations": [
+          "123",
+          "321"
+        ],
+        "actualRuns": [
+          {
+            "order": "321",
+            "validated": true,
+            "checks": {
+              "known_order": true,
+              "real_full_start": true,
+              "scope": true,
+              "one_clock": true,
+              "three_ordered_steps": true,
+              "actual_stop": true,
+              "real_slot_geometry": true,
+              "real_key_geometry": true,
+              "sampled_contact_and_collision": true,
+              "resources": true,
+              "no_failure_or_page_error": true,
+              "actual_shortcoat_loaded": true,
+              "real_exact_paw_stages": true
+            },
+            "terminalSeconds": 1413.4750000004917,
+            "actions": 654,
+            "sampledMaxHandGapM": 0.0017338177507843495,
+            "sampledMinActorGapM": 0.025959724182826535,
+            "sourceManifestPresent": true
+          }
+        ],
+        "note": "不同frozen源的真实验收不继承给新候选；当前正式六序须在最终一致源上复核，控制器预飞与分场夹具不算真实局"
       },
       "requirement": "123/132/213/231/312/321分别真实完成，不能把夹具算验收",
-      "evidence": "tests/free_order_permutation_browser.py"
+      "evidence": "evidence/free-orders"
     }
   ]
 }

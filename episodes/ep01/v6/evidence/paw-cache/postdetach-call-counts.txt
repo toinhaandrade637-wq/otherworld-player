@@ -1,0 +1,22 @@
+{
+  "optimized": {
+    "before": 10,
+    "bound": 14,
+    "detached": 0,
+    "manual": 1,
+    "returnNear": 14,
+    "phase": "last actual linked disc; not a current contact claim",
+    "current": false
+  },
+  "baseline": {
+    "before": 10,
+    "bound": 14,
+    "detached": 612,
+    "manual": 1,
+    "returnNear": 14,
+    "phase": null,
+    "current": null
+  },
+  "scope": "100 simulated seconds, actual controller decisions, physical probe mocked for call counts only"
+}
+PASS no suppression while linked/held/nearby; detached far only periodic paused; explicit probe alive.

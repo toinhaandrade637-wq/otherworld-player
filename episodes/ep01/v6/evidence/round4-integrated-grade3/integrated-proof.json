@@ -1,0 +1,828 @@
+{
+  "stations": [
+    {
+      "id": "whole",
+      "camera": "hero",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -1.3,
+        1.42,
+        3.75
+      ],
+      "fov": 78,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "reference_front",
+      "camera": "reference_wide",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0.15,
+        1.4,
+        4.22
+      ],
+      "fov": 78,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "entry_door",
+      "camera": "door_clearance",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        5.15,
+        1.48,
+        3.14
+      ],
+      "fov": 58,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "orange_seat",
+      "camera": "egg_seat",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        3.3,
+        1.05,
+        2.92
+      ],
+      "fov": 52,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "cat_coat",
+      "camera": "cat_body",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0.6,
+        0.35,
+        1.84
+      ],
+      "fov": 54,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "plan",
+      "camera": "top",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0,
+        14,
+        0.15
+      ],
+      "fov": 38,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "window",
+      "camera": "window",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        2.8,
+        1.55,
+        0.9
+      ],
+      "fov": 62,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "console",
+      "camera": "console",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0.3,
+        1.45,
+        0.4
+      ],
+      "fov": 50,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "south",
+      "camera": "south_room",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        2.65,
+        1.48,
+        -0.95
+      ],
+      "fov": 64,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "desk_room",
+      "camera": "desk",
+      "time": 630,
+      "phase": "running",
+      "chips": 1,
+      "position": [
+        2.4,
+        1.4,
+        0.6
+      ],
+      "fov": 48,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "green",
+      "camera": "green",
+      "time": -8,
+      "phase": "prep",
+      "chips": 0,
+      "position": [
+        -3.72,
+        0.089,
+        3.13
+      ],
+      "fov": 58,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "palm",
+      "camera": "palm_box",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -1.84,
+        0.4,
+        3.58
+      ],
+      "fov": 52,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "sofa_shell",
+      "camera": "sofa_frame",
+      "time": 71,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -3.14,
+        0.28,
+        0.09
+      ],
+      "fov": 53,
+      "near": 0.045,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "sofa_gap",
+      "camera": "under_sofa",
+      "time": 120,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -3.71,
+        0.085,
+        0.215
+      ],
+      "fov": 56,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "sofa_reverse",
+      "camera": "axle_inner",
+      "time": 118,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        -3.923,
+        0.04,
+        0.371
+      ],
+      "fov": 61,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "desk_mechanism",
+      "camera": "desk_under",
+      "time": 660,
+      "phase": "running",
+      "chips": 1,
+      "position": [
+        3.84,
+        0.13,
+        1.67
+      ],
+      "fov": 61,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "rescue",
+      "camera": "pod",
+      "time": 740,
+      "phase": "running",
+      "chips": 1,
+      "position": [
+        4.173,
+        0.112,
+        1.725
+      ],
+      "fov": 53,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "cup",
+      "camera": "cup_floor",
+      "time": 1112,
+      "phase": "running",
+      "chips": 2,
+      "position": [
+        0.57,
+        0.035,
+        1.48
+      ],
+      "fov": 56,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "cat",
+      "camera": "cat",
+      "time": 1613,
+      "phase": "running",
+      "chips": 2,
+      "position": [
+        0.83,
+        0.052,
+        1.81
+      ],
+      "fov": 50,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "hook",
+      "camera": "cat_hook",
+      "time": 1175,
+      "phase": "running",
+      "chips": 2,
+      "position": [
+        1.32,
+        0.065,
+        1.46
+      ],
+      "fov": 58,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    },
+    {
+      "id": "slots",
+      "camera": "green_slots",
+      "time": 1797,
+      "phase": "running",
+      "chips": 3,
+      "position": [
+        -3.54,
+        0.12,
+        2.66
+      ],
+      "fov": 59,
+      "near": 0.0003,
+      "imageSize": [
+        800,
+        450
+      ]
+    }
+  ],
+  "walk": {
+    "room": [
+      16,
+      9
+    ],
+    "humanPath": [
+      [
+        -1.3,
+        3.75
+      ],
+      [
+        -5.8999999999999755,
+        3.6000000000000068
+      ],
+      [
+        -6.300000000000004,
+        3.9000000000000057
+      ],
+      [
+        -6.500000000000076,
+        -2.9000000000000155
+      ],
+      [
+        2.949723798550963e-14,
+        -2.9500000000000526
+      ],
+      [
+        6.800000000000039,
+        -2.8999999999999337
+      ],
+      [
+        3.899999999999904,
+        -0.8000000000000173
+      ],
+      [
+        4.099999999999957,
+        2.7999999999999985
+      ],
+      [
+        4.199999999999999,
+        3.000000000000003
+      ],
+      [
+        0.30000000000001237,
+        4.199999999999999
+      ],
+      [
+        -0.4499999999999999,
+        4.199999999999999
+      ],
+      [
+        -0.4999999999999997,
+        4
+      ],
+      [
+        -2.7000000000000113,
+        0.4000000000000209
+      ],
+      [
+        -1.2999999999999976,
+        -1.199999999999999
+      ],
+      [
+        -2.609024107869118e-15,
+        -2.950000000000014
+      ]
+    ],
+    "walkLength": 46.17707565421902,
+    "wallStop": {
+      "active": true,
+      "mode": "human",
+      "p": [
+        -2.609024107869118e-15,
+        -3.8500000000000214
+      ],
+      "height": 1.55,
+      "radius": 0.19,
+      "speed": 1.35,
+      "locked": false,
+      "moving": false,
+      "yaw": 0,
+      "pitch": -0.10500093883156579,
+      "clearance": 0.19999999999997842,
+      "lastStop": "家具/墙体碰撞包络"
+    },
+    "microUnder": {
+      "active": true,
+      "mode": "micro",
+      "p": [
+        5.350000000000176,
+        0.6
+      ],
+      "height": 0.027,
+      "radius": 0.012,
+      "speed": 0.095,
+      "locked": false,
+      "moving": false,
+      "yaw": 1.5707963267948966,
+      "pitch": -0.16780134167652097,
+      "clearance": 1.1922205101854488,
+      "lastStop": ""
+    },
+    "microPedestalStop": {
+      "active": true,
+      "mode": "micro",
+      "p": [
+        5.350000000000176,
+        1.024999999999991
+      ],
+      "height": 0.027,
+      "radius": 0.012,
+      "speed": 0.095,
+      "locked": false,
+      "moving": false,
+      "yaw": 3.141592653589793,
+      "pitch": -0.16780134167652097,
+      "clearance": 1.0594356998078123,
+      "lastStop": "家具/墙体碰撞包络"
+    },
+    "clockUnchanged": true,
+    "actualOccupancy": {
+      "meshCount": 297,
+      "types": {
+        "human": {
+          "triangles": 210300,
+          "bins": 590,
+          "activeMeshes": 246,
+          "body": [
+            0.045,
+            1.74
+          ],
+          "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+        },
+        "micro": {
+          "triangles": 13358,
+          "bins": 1327,
+          "activeMeshes": 95,
+          "body": [
+            0.002,
+            0.039
+          ],
+          "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+        }
+      },
+      "lastHit": null
+    }
+  },
+  "live": {
+    "preservesLive": true,
+    "blocksDirectorDuringLive": true
+  },
+  "materialCount": 677,
+  "actorCamera": {
+    "focus": {
+      "position": [
+        -3.607,
+        0.0844,
+        2.896
+      ],
+      "target": [
+        -3.7020000000000004,
+        0.0324,
+        2.896
+      ],
+      "distance": 0.10830050784737826,
+      "occluded": false,
+      "angle": 0
+    },
+    "camera": {
+      "position": [
+        -3.7685000000000013,
+        0.0844,
+        2.896
+      ],
+      "target": [
+        -3.673500000000001,
+        0.0324,
+        2.896
+      ],
+      "distance": 0.10830050784737826,
+      "occluded": false,
+      "angle": 0
+    },
+    "observedDt": 0.2999999999999998,
+    "walkDistance": 0.028499999999999304,
+    "expectedDistance": 0.028499999999999998,
+    "unchanged": true,
+    "chips": [
+      false,
+      false,
+      false
+    ]
+  },
+  "visualState": {
+    "door": {
+      "degrees": 0,
+      "open": false,
+      "center": [
+        7.932,
+        0,
+        3.6
+      ],
+      "metrics": {
+        "center": [
+          7.932,
+          3.6
+        ],
+        "clearWidth": 1.5,
+        "clearHeight": 2.26,
+        "leafWidth": 0.721,
+        "leafThickness": 0.047,
+        "hingeX": 7.932,
+        "nominalMaxSwingRadius": 0.726350466372811,
+        "defaultDegrees": 0,
+        "maxDegrees": 92,
+        "clearSill": 0.009,
+        "motifCenter": [
+          3.6,
+          1.05
+        ],
+        "motifSize": [
+          0.452,
+          0.52
+        ]
+      },
+      "last": {
+        "ok": true,
+        "unchanged": true
+      }
+    },
+    "seat": {
+      "outerRadius": 0.487,
+      "innerRadius": 0.46599999999999997,
+      "shellCenterY": 0.612,
+      "openTiltDegrees": 12,
+      "nominalSeatWidth": 0.624,
+      "nominalSeatDepth": 0.525,
+      "seatPanY": 0.333,
+      "seatCentroidY": 0.405,
+      "seatPitchDegrees": -4.297183463481174,
+      "oneOpening": true
+    },
+    "cat": {
+      "ok": true,
+      "mode": "refined irregular narrow mackerel stripes, agouti and broken hair pigment; original native articulated mesh",
+      "materials": 1,
+      "skins": [
+        {
+          "name": "maine-coon-cat",
+          "vertices": 288364,
+          "tailVertices": 107654,
+          "legVertices": 78925,
+          "faceVertices": 4065,
+          "earVertices": 8918,
+          "bones": 55,
+          "uv": true
+        }
+      ],
+      "geometryPositionsChanged": false,
+      "boneStateChanged": false,
+      "raySidednessChanged": false,
+      "sourceCoatPixelsUsed": false,
+      "limitations": "existing native CC0 Maine Coon silhouette retains its sculpted long coat/tail; no gameplay contact mesh reshaping"
+    },
+    "morph": {
+      "nativeVertices": 288364,
+      "bones": 55,
+      "affected": 167655,
+      "maxNativeDisplacement": 0.08918107716535852,
+      "protectedSkinUnchanged": true,
+      "reversibleBindPositionOnly": true,
+      "deltaSHA256": "f0d47a1f3487a62ab6844731fa738ee0f35b9bd8da8312c0aa5ebac1c0c7cfa7",
+      "compressedBytes": 1488830
+    },
+    "lighting": {
+      "grade": 3,
+      "report": {
+        "version": "grade3-architectural-mask-candidate",
+        "tested": false,
+        "approximation": "finite rectangle LTC with static sparse real-triangle visible fraction; not full radiosity or path tracing",
+        "disabled": false,
+        "hallLight": {
+          "fixture": "eastEntryHallCeilingFixture",
+          "fixtureBox": [
+            [
+              8.649999998211861,
+              2.4160000000596047,
+              3.547500001639128
+            ],
+            [
+              8.99000000178814,
+              2.4379999999403954,
+              3.6524999983608724
+            ]
+          ],
+          "position": [
+            8.82,
+            2.398000000059605,
+            3.6
+          ],
+          "target": [
+            8.82,
+            0.015,
+            3.6
+          ],
+          "intensity": 11.5,
+          "shadowed": true,
+          "distance": 4
+        },
+        "rugNap": {
+          "colourMap": [
+            1536,
+            900
+          ],
+          "roughnessField": [
+            384,
+            224
+          ],
+          "scaleMetres": "0.08–0.60",
+          "preservedGrade2Fiber": true
+        },
+        "concreteMicro": {
+          "materials": 20,
+          "scale": "1–3mm aggregate and original larger panel pattern"
+        },
+        "wallAO": {
+          "geometryFootprints": 63,
+          "panels": 16,
+          "texture": [
+            1024,
+            176
+          ]
+        },
+        "occluders": 1238,
+        "dynamicDoorExcluded": 46,
+        "triangleRays": 20584,
+        "rays": 14958,
+        "probes": 1915,
+        "probeBudget": 22000,
+        "budgetExceeded": 0,
+        "visibilityRanges": {
+          "window": [
+            0.035,
+            1
+          ],
+          "ceiling": [
+            0.035,
+            1
+          ],
+          "ambient": [
+            0.3880662794370777,
+            1
+          ]
+        },
+        "denseGeometryCount": 59,
+        "testedDenseTriangles": 53637,
+        "maskMode": "architectural",
+        "maskedMeshes": 98,
+        "maskedMaterials": 84,
+        "groundProbeCells": 699,
+        "emitters": {
+          "west": {
+            "width": 6.186999912261963,
+            "height": 2.4649999141693115,
+            "rectPosition": [
+              -7.992999999810009,
+              1.2974999999999999,
+              -0.8199999999999998
+            ],
+            "radiance": 2.9,
+            "samples": [
+              [
+                -7.992999999810009,
+                0.6073000240325925,
+                -2.9235799701690675
+              ],
+              [
+                -7.992999999810009,
+                0.7552000188827513,
+                1.0979699728012087
+              ],
+              [
+                -7.992999999810009,
+                2.036999974250793,
+                -1.9336599842071531
+              ],
+              [
+                -7.992999999810009,
+                1.963049976825714,
+                1.2217099710464479
+              ]
+            ]
+          },
+          "ceiling": {
+            "width": 13.316999974250791,
+            "height": 8.516999883651733,
+            "rectPosition": [
+              -4.440892098500626e-16,
+              2.7039999999999997,
+              0
+            ],
+            "radiance": 0.43,
+            "samples": [
+              [
+                -4.261439991760254,
+                2.7039999999999997,
+                -2.6402699639320373
+              ],
+              [
+                3.995099992275237,
+                2.7039999999999997,
+                -2.4699299662590026
+              ],
+              [
+                -3.8619299925327297,
+                2.7039999999999997,
+                2.725439962768555
+              ],
+              [
+                4.261439991760254,
+                2.7039999999999997,
+                2.5550999650955197
+              ]
+            ]
+          },
+          "sun": {
+            "shadowed": true,
+            "strength": 3.05
+          },
+          "visiblePanelMaterials": 32,
+          "physicalDiffuser": {
+            "pitchMm": 4.6,
+            "texture": [
+              2048,
+              384
+            ],
+            "mipmapped": true
+          }
+        },
+        "exposure": 1,
+        "enabled": true,
+        "gameGeometryChanged": false
+      }
+    }
+  },
+  "errors": []
+}

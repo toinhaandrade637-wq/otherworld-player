@@ -23,8 +23,13 @@ function named(o){for(let a=o;a;a=a.parent)if(TAG.test(a.name||''))return a.name
 class SceneOccupancy{
  constructor(T,world){
   this.T=T;this.world=world;this.bins={};this.lastHit=null;
+  this.meshes=[];this.rescan();
+ }
+ rescan(){
+  const T=this.T,world=this.world;this.bins={};this.lastHit=null;
   world.root.updateWorldMatrix(true,true);
-  this.meshes=[];world.root.traverse(o=>{
+  // Keep the array identity for the actual actor-follow camera.
+  this.meshes.length=0;world.root.traverse(o=>{
     if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.userData.nonSolidDecal||!o.visible)return;
     const name=named(o);if(!name)return;
     let b=new T.Box3().setFromObject(o);if(b.isEmpty()||!o.geometry?.attributes.position)return;

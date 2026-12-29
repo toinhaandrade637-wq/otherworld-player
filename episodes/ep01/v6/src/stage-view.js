@@ -408,9 +408,14 @@ function create(T,L,D,world,TX){
  const shaftUv=shaftGeo.attributes.uv,shaftN=shaftGeo.attributes.normal,shaftP=shaftGeo.attributes.position;
  for(let i=0;i<shaftUv.count;i++)if(Math.abs(shaftN.getY(i))>.9)shaftUv.setXY(i,shaftP.getX(i)/.04+.5,shaftP.getZ(i)/.04+.5);else shaftUv.setXY(i,shaftUv.getY(i)*.037/.20,shaftUv.getX(i)*.0176/.060);
  shaftUv.needsUpdate=true;const barrel=mesh(shaftGeo,[wood,endMaterial(wood),endMaterial(wood)],0,0,0,roll);barrel.rotation.x=Math.PI/2;barrel.name='turned_wooden_shaft_real_end_grain';
- for(let z of [-.01975,.01975]){let cap=cylinder(0,0,z,.003,.0025,brass,roll);cap.rotation.x=Math.PI/2;
-  let pin=cylinder(0,0,z,.0012,.0025,steel,roll);pin.rotation.x=Math.PI/2;
-  const face=z+Math.sign(z)*.00118;for(let r of [.0016,.00245]){let ann=torus(0,0,face,r,.00005,iron,roll);ann.rotation.x=0;}
+ // Turned ferrules actually surround the steel axle pin. Former cap
+ // was a solid cylinder overlapping a coplanar pin face; preserve the
+ // 6mm rolling diameter and 42mm axial envelope with a real 2.5mm bore.
+ const collarProfile=[[.00125,-.00125],[.00288,-.00125],[.003,-.00113],[.003,.00113],
+ [.00288,.00125],[.00250,.00125],[.00245,.00119],[.00240,.00125],[.00166,.00125],
+ [.00160,.00119],[.00154,.00125],[.00125,.00125],[.00125,-.00125]].map(a=>new T.Vector2(...a));
+ for(let z of [-.01975,.01975]){let cap=mesh(new T.LatheGeometry(collarProfile,48),brass,0,0,z,roll);cap.name='machined_brass_ferrule_open_bore';cap.rotation.x=z>0?Math.PI/2:-Math.PI/2;
+  let pin=cylinder(0,0,z,.0012,.0025,steel,roll);pin.name='flush_steel_axle_pin';pin.rotation.x=Math.PI/2;
  }
  // Asymmetric longitudinal mark makes contact-driven rolling visually traceable.
  let mark=box(0,.00273,0,.00058,.00016,.035,dark,roll);mark.name='shaft_longitudinal_witness_mark';
@@ -526,6 +531,7 @@ function create(T,L,D,world,TX){
   const bare=mesh(new T.SphereGeometry(.15,16,10),mat(0xd3ad8e,.85),0,0,.06,foot);bare.scale.set(.53,.34,1.22);bare.visible=false;
   shoes[tag]={original,prop,bare,foot,actor:actors[id]};
  }
+ const directorEvidence=window.EP01DirectorEvidence?.create(T,stage,D,cast,actors,shoes);
  const lace=group('ChenLace'),laceSegments=Array.from({length:4},()=>mesh(new T.CylinderGeometry(.00028,.00028,1,8),thread,0,0,0,lace));
  // Tie endpoint to the actual visible shoe's top eyelet rather than the
  // root/ankle. Two tight segments wrap around the keeper, with a short end.
@@ -542,7 +548,8 @@ function create(T,L,D,world,TX){
    rig.footLiftR=!q.live&&id==='cheng'&&q.t>=1311&&q.t<1410?.13:0;rig.footLiftL=!q.live&&id==='ji'&&q.t>=1311&&q.t<1410?.20:0;
 
    const pose0={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.live?q.t:(p.poseTime??q.t),kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:(!q.live?(p.amount??1):1),charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
-   const pose=window.EP01ActorRealism?.prepare(T,D,q,id,cast,a,pose0)||pose0;
+   const gaitPose=window.EP01ActorRealism?.prepare(T,D,q,id,cast,a,pose0)||pose0;
+   const pose=window.EP01DirectorEvidence?.prepare(T,D,q,id,cast,a,gaitPose)||gaitPose;
    cast.update(a,pose);
    // Calibrate the input of the native contact solver, not the game target.
    // Some transitional poses miss by 2-3mm even within reachable space.
@@ -606,7 +613,7 @@ function create(T,L,D,world,TX){
   spring.scale.y=active?.78:1;spring.position.y=active?.0012:0;flap.rotation.z=q.flip*.95;
   hookFinger.rotation.z=q.live?.third?.hook?-.35-.60*Math.max(0,Math.min(1,q.live.third.hook.open||0)):!q.live&&q.t>=1538&&q.t<1560?-.95:-.35;
   if(hooks.cat){hooks.cat.position.set(q.cat.p[0],floor(q.cat.p),q.cat.p[1]);hooks.cat.rotation.y=q.cat.yaw;}
-  if(hooks.catRig)hooks.catRig.update(q);
+  if(hooks.catRig)hooks.catRig.update(q,chipGroups[2]);
   if(hooks.catEar)hooks.catEar.rotation.z=(q.live?q.live.reflect:q.t>=58&&q.t<403||q.t>=1390&&q.t<1618)?.24*Math.sin(q.t*1.8):0;
   glints[0].visible=q.live?!!q.live.reflect:q.t>=58&&q.t<403||q.t>=1108&&q.t<1118;glints[0].scale.setScalar(q.live?.35:1);
   if(q.live?.reflection&&liveRamp.visible){
@@ -615,7 +622,7 @@ function create(T,L,D,world,TX){
    if(hits.length){glints[0].position.copy(hits[0].point).add(V(0,.00025,0))}else glints[0].visible=false;
   }else glints[0].position.set(A.chip1[0]+.1,floor(A.chip1)+.002,A.chip1[1]-.05);
   glints[1].visible=!q.live&&q.t>=1390&&q.t<1618;glints[1].position.set(1.31,.010,1.40);
-  for(let [tag,s] of Object.entries(shoes)){
+  if(q.live||!directorEvidence)for(let [tag,s] of Object.entries(shoes)){
    const detached=q.shoe[tag]==='loan';s.original.visible=!detached;s.bare.visible=detached;s.prop.visible=detached;
    if(detached){s.original.updateWorldMatrix(true,false);s.original.matrixWorld.decompose(s.prop.position,s.prop.quaternion,s.prop.scale);
     const hand=id=>cast.handWorld(actors[id],'R')||V(q.players[id].p[0],q.players[id].y+.010,q.players[id].p[1]);
@@ -640,9 +647,10 @@ function create(T,L,D,world,TX){
   lace.visible=q.shoe.chenL==='caught';
   if(lace.visible){const foot=cast.native(actors.chen).footL,shoe=foot.children.find(o=>o.isMesh&&/ shoe$| sandal$/.test(o.name));let f=foot.getWorldPosition(V(0,0,0));if(shoe){shoe.updateWorldMatrix(true,false);shoe.geometry.computeBoundingBox();const b=shoe.geometry.boundingBox;f=V((b.min.x+b.max.x)/2,b.max.y,(b.min.z+b.max.z)*.5).applyMatrix4(shoe.matrixWorld);}hookFinger.updateWorldMatrix(true,false);setLace(f,hookFinger.localToWorld(V(0,-.0048,0))); }
   thirdView?.render(q);
+  directorEvidence?.render(q);
  }
  function auditContact(id,target,side='R'){return cast.contactError(actors[id],V(...target),side)}
- return{render,auditContact,actors,cast,stage,thirdView,secondView,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
+ return{render,auditContact,actors,cast,stage,thirdView,secondView,directorEvidence,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
 }
 root.EP01StageView={create};
 })(window);

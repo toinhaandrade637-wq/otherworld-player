@@ -1,0 +1,49 @@
+{
+  "scope": "actual native CC0 bind position, UV, weights and bone names, no browser or GPU compile",
+  "three": "159",
+  "ms": 467.92532200000005,
+  "report": {
+    "ok": true,
+    "mode": "refined irregular narrow mackerel stripes, agouti and broken hair pigment; original native articulated mesh",
+    "materials": 1,
+    "skins": [
+      {
+        "name": "maine-coon-cat",
+        "vertices": 288364,
+        "tailVertices": 107656,
+        "legVertices": 78925,
+        "faceVertices": 4065,
+        "earVertices": 8918,
+        "bones": 55,
+        "uv": true
+      }
+    ],
+    "geometryPositionsChanged": false,
+    "boneStateChanged": false,
+    "raySidednessChanged": false,
+    "sourceCoatPixelsUsed": false,
+    "limitations": "existing native CC0 Maine Coon silhouette retains its sculpted long coat/tail; no gameplay contact mesh reshaping"
+  },
+  "before": {
+    "p": "cdefae1afb1ef97cc95ecc5856ab1876d773a3aee917e8b25d77141df4733be9",
+    "uv": "3c0bee993d25318f7c124764774b86632251c13515ad15dc70f7c32e26dcc7ef",
+    "skin": "2af3d50adc20e125e2b4bf5883130d5ae5679953cb5d5973e5ac063f8ae1b619",
+    "weight": "b7af09a7aa74aa484499941588b67ba3d738a0b18e165e70b825185fdcec085d",
+    "side": 0
+  },
+  "after": {
+    "p": "cdefae1afb1ef97cc95ecc5856ab1876d773a3aee917e8b25d77141df4733be9",
+    "uv": "3c0bee993d25318f7c124764774b86632251c13515ad15dc70f7c32e26dcc7ef",
+    "skin": "2af3d50adc20e125e2b4bf5883130d5ae5679953cb5d5973e5ac063f8ae1b619",
+    "weight": "b7af09a7aa74aa484499941588b67ba3d738a0b18e165e70b825185fdcec085d",
+    "side": 0
+  },
+  "positionUVSkinExact": true,
+  "originalRaySidePreserved": true,
+  "tailArcRangeMetres": [
+    0.0020565935410559177,
+    0.4850323796272278
+  ],
+  "regionWeightMaximum": 1.0001813620328903,
+  "shaderInjection": true
+}

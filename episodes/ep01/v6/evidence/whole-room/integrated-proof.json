@@ -26,10 +26,10 @@
       "chips": 0,
       "position": [
         0.15,
-        1.35,
-        4.18
+        1.4,
+        4.22
       ],
-      "fov": 63,
+      "fov": 78,
       "near": 0.045,
       "imageSize": [
         1280,
@@ -48,6 +48,42 @@
         3.14
       ],
       "fov": 58,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "orange_seat",
+      "camera": "egg_seat",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        3.3,
+        1.05,
+        2.92
+      ],
+      "fov": 52,
+      "near": 0.045,
+      "imageSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "cat_coat",
+      "camera": "cat_body",
+      "time": 0,
+      "phase": "running",
+      "chips": 0,
+      "position": [
+        0.6,
+        0.35,
+        1.84
+      ],
+      "fov": 54,
       "near": 0.045,
       "imageSize": [
         1280,
@@ -464,12 +500,12 @@
     },
     "clockUnchanged": true,
     "actualOccupancy": {
-      "meshCount": 263,
+      "meshCount": 297,
       "types": {
         "human": {
-          "triangles": 188704,
-          "bins": 589,
-          "activeMeshes": 225,
+          "triangles": 213788,
+          "bins": 590,
+          "activeMeshes": 246,
           "body": [
             0.045,
             1.74
@@ -477,9 +513,9 @@
           "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
         },
         "micro": {
-          "triangles": 11070,
-          "bins": 1352,
-          "activeMeshes": 81,
+          "triangles": 13358,
+          "bins": 1327,
+          "activeMeshes": 95,
           "body": [
             0.002,
             0.039
@@ -494,7 +530,7 @@
     "preservesLive": true,
     "blocksDirectorDuringLive": true
   },
-  "materialCount": 656,
+  "materialCount": 686,
   "actorCamera": {
     "focus": {
       "position": [
@@ -536,5 +572,778 @@
       false
     ]
   },
-  "errors": []
+  "visualState": {
+    "door": {
+      "degrees": 0,
+      "open": false,
+      "center": [
+        7.932,
+        0,
+        3.6
+      ],
+      "metrics": {
+        "center": [
+          7.932,
+          3.6
+        ],
+        "clearWidth": 1.5,
+        "clearHeight": 2.26,
+        "leafWidth": 0.721,
+        "leafThickness": 0.047,
+        "hingeX": 7.932,
+        "nominalMaxSwingRadius": 0.726350466372811,
+        "defaultDegrees": 0,
+        "maxDegrees": 92,
+        "clearSill": 0.009,
+        "motifCenter": [
+          3.6,
+          1.05
+        ],
+        "motifSize": [
+          0.452,
+          0.52
+        ]
+      },
+      "last": {
+        "ok": true,
+        "unchanged": true
+      }
+    },
+    "seat": {
+      "outerRadius": 0.487,
+      "innerRadius": 0.46599999999999997,
+      "shellCenterY": 0.612,
+      "openTiltDegrees": 12,
+      "nominalSeatWidth": 0.624,
+      "nominalSeatDepth": 0.525,
+      "seatPanY": 0.333,
+      "seatCentroidY": 0.405,
+      "seatPitchDegrees": -4.297183463481174,
+      "oneOpening": true
+    },
+    "cat": {
+      "ok": true,
+      "mode": "refined anatomically directed fine agouti bundles, interrupted leg stripes, melanin-aware fur sheen and muted iris; original native articulated mesh",
+      "materials": 1,
+      "skins": [
+        {
+          "name": "maine-coon-cat",
+          "vertices": 288364,
+          "tailVertices": 107654,
+          "legVertices": 78925,
+          "faceVertices": 4065,
+          "earVertices": 8918,
+          "bones": 55,
+          "uv": true
+        }
+      ],
+      "geometryPositionsChanged": false,
+      "boneStateChanged": false,
+      "raySidednessChanged": false,
+      "sourceCoatPixelsUsed": false,
+      "limitations": "existing native CC0 Maine Coon silhouette retains its sculpted long coat/tail; no gameplay contact mesh reshaping"
+    },
+    "morph": {
+      "nativeVertices": 288364,
+      "bones": 55,
+      "affected": 211315,
+      "maxNativeDisplacement": 0.08918107716535852,
+      "protectedSkinUnchanged": true,
+      "pawTriangleNeighborsProtected": true,
+      "centralFaceProtected": true,
+      "reversibleBindPositionOnly": true,
+      "refinedEarsRuff": true,
+      "legCoreV1PositionsExact": true,
+      "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+      "legCoreV1NormalsExact": true,
+      "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+      "normalPatchRecords": 10576,
+      "deltaSHA256": "77424583d11eb2bf9d9bf2b7bea27d212d6754b54f9849007abd50913c528399",
+      "combinedSHA256": "bff0f6ebf825e8acea327500def860b40792fcbb1c624c980b4b2e305455a0ef",
+      "compressedBytes": 1823439
+    },
+    "lighting": {
+      "grade": 3,
+      "report": {
+        "version": "grade3-architectural-mask-candidate",
+        "tested": false,
+        "approximation": "finite rectangle LTC with static sparse real-triangle visible fraction; not full radiosity or path tracing",
+        "disabled": false,
+        "hallLight": {
+          "fixture": "eastEntryHallCeilingFixture",
+          "fixtureBox": [
+            [
+              8.649999998211861,
+              2.4160000000596047,
+              3.547500001639128
+            ],
+            [
+              8.99000000178814,
+              2.4379999999403954,
+              3.6524999983608724
+            ]
+          ],
+          "position": [
+            8.82,
+            2.398000000059605,
+            3.6
+          ],
+          "target": [
+            8.82,
+            0.015,
+            3.6
+          ],
+          "intensity": 11.5,
+          "shadowed": true,
+          "distance": 4
+        },
+        "rugNap": {
+          "colourMap": [
+            1536,
+            900
+          ],
+          "roughnessField": [
+            384,
+            224
+          ],
+          "scaleMetres": "0.08–0.60",
+          "preservedGrade2Fiber": true
+        },
+        "concreteMicro": {
+          "materials": 20,
+          "scale": "1–3mm aggregate and original larger panel pattern"
+        },
+        "wallAO": {
+          "geometryFootprints": 63,
+          "panels": 16,
+          "texture": [
+            1024,
+            176
+          ]
+        },
+        "occluders": 1238,
+        "dynamicDoorExcluded": 46,
+        "triangleRays": 20335,
+        "rays": 14958,
+        "probes": 1915,
+        "probeBudget": 22000,
+        "budgetExceeded": 0,
+        "visibilityRanges": {
+          "window": [
+            0.035,
+            1
+          ],
+          "ceiling": [
+            0.035,
+            1
+          ],
+          "ambient": [
+            0.3880662794370777,
+            1
+          ]
+        },
+        "denseGeometryCount": 61,
+        "testedDenseTriangles": 52425,
+        "maskMode": "architectural",
+        "maskedMeshes": 98,
+        "maskedMaterials": 84,
+        "groundProbeCells": 699,
+        "emitters": {
+          "west": {
+            "width": 6.186999912261963,
+            "height": 2.4649999141693115,
+            "rectPosition": [
+              -7.992999999810009,
+              1.2974999999999999,
+              -0.8199999999999998
+            ],
+            "radiance": 2.9,
+            "samples": [
+              [
+                -7.992999999810009,
+                0.6073000240325925,
+                -2.9235799701690675
+              ],
+              [
+                -7.992999999810009,
+                0.7552000188827513,
+                1.0979699728012087
+              ],
+              [
+                -7.992999999810009,
+                2.036999974250793,
+                -1.9336599842071531
+              ],
+              [
+                -7.992999999810009,
+                1.963049976825714,
+                1.2217099710464479
+              ]
+            ]
+          },
+          "ceiling": {
+            "width": 13.316999974250791,
+            "height": 8.516999883651733,
+            "rectPosition": [
+              -4.440892098500626e-16,
+              2.7039999999999997,
+              0
+            ],
+            "radiance": 0.43,
+            "samples": [
+              [
+                -4.261439991760254,
+                2.7039999999999997,
+                -2.6402699639320373
+              ],
+              [
+                3.995099992275237,
+                2.7039999999999997,
+                -2.4699299662590026
+              ],
+              [
+                -3.8619299925327297,
+                2.7039999999999997,
+                2.725439962768555
+              ],
+              [
+                4.261439991760254,
+                2.7039999999999997,
+                2.5550999650955197
+              ]
+            ]
+          },
+          "sun": {
+            "shadowed": true,
+            "strength": 3.05
+          },
+          "visiblePanelMaterials": 32,
+          "physicalDiffuser": {
+            "pitchMm": 4.6,
+            "texture": [
+              2048,
+              384
+            ],
+            "mipmapped": true
+          }
+        },
+        "exposure": 1,
+        "enabled": true,
+        "gameGeometryChanged": false
+      }
+    },
+    "details": {
+      "ok": true,
+      "version": "residential-finish-detail-v1",
+      "geometryChanged": false,
+      "lightSourcesChanged": false,
+      "shaderHooksPreserved": true,
+      "surfaces": [
+        {
+          "name": "entryPlasterWall",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            16.299999237060547,
+            2.75
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            16.979165871938072,
+            2.8645833333333335
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallSouthWall",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            1.399999976158142,
+            2.440000057220459
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            1.4583333084980648,
+            2.5416667262713117
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallNorthReturn",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            0.4099999964237213,
+            2.440000057220459
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            0.42708332960804307,
+            2.5416667262713117
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallEndWall",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            3.049999952316284,
+            2.440000057220459
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            3.177083283662796,
+            2.5416667262713117
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallTurnWall",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            1.309999942779541,
+            2.440000057220459
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            1.3645832737286887,
+            2.5416667262713117
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallFarWall",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            0.8999999761581421,
+            2.440000057220459
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            0.9374999751647314,
+            2.5416667262713117
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallRoof",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            1.399999976158142,
+            1.8600000143051147
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            1.4583333084980648,
+            1.9375000149011612
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastEntryHallTurnRoof",
+          "type": "plaster",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "BoxGeometry",
+          "physicalSpan": [
+            1.0199999809265137,
+            1.4299999475479126
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            1.0624999801317851,
+            1.4895832786957424
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "(unnamed courtyard screen)",
+          "type": "slats",
+          "originalName": "",
+          "originalMap": "slats.jpg",
+          "originalBump": "slats.jpg",
+          "geometry": "PlaneGeometry",
+          "physicalSpan": [
+            3.1,
+            2.1
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            6.458333333333334,
+            2
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastDoorSplitMotif",
+          "type": "ivory",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "ExtrudeGeometry",
+          "physicalSpan": [
+            0.22599999606609344,
+            0.5199999809265137
+          ],
+          "uvSpan": [
+            0.5199999809265137,
+            1.2599999904632568
+          ],
+          "repeat": [
+            10,
+            10
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eastDoorSplitMotif",
+          "type": "ivory",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "ExtrudeGeometry",
+          "physicalSpan": [
+            0.22599999606609344,
+            0.5199999809265137
+          ],
+          "uvSpan": [
+            0.5199999809265137,
+            1.2599999904632568
+          ],
+          "repeat": [
+            10,
+            10
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairOuterShell",
+          "type": "gelcoat",
+          "originalName": "eggChairFibreglassLacquer",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "SphereGeometry",
+          "physicalSpan": [
+            3.0599112445964582,
+            0.9944711544938488
+          ],
+          "uvSpan": [
+            1.0059523810632527,
+            1
+          ],
+          "repeat": [
+            12.674188585689029,
+            4.143629810391037
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairInnerShell",
+          "type": "upholstery",
+          "originalName": "eggChairTailoredInnerLining",
+          "originalMap": "hessian_380_diff.jpg",
+          "originalBump": null,
+          "geometry": "SphereGeometry",
+          "physicalSpan": [
+            2.9279643531456867,
+            0.9515884147723481
+          ],
+          "uvSpan": [
+            1.0059523810632527,
+            1
+          ],
+          "repeat": [
+            24.255325999716987,
+            7.929903456436235
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggCutEdgeRim",
+          "type": "gelcoat",
+          "originalName": "",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "TorusGeometry",
+          "physicalSpan": [
+            2.6676181118082867,
+            0.0848230016469244
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            11.11507546586786,
+            0.35342917352885167
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairLoadBearingSeatPan",
+          "type": "upholstery",
+          "originalName": "eggChairUpholsterySeatPanTrim",
+          "originalMap": "hessian_380_diff.jpg",
+          "originalBump": null,
+          "geometry": "ExtrudeGeometry",
+          "physicalSpan": [
+            0.6140000224113463,
+            0.5189999938011168
+          ],
+          "uvSpan": [
+            0.6100000143051147,
+            1.259499967098236
+          ],
+          "repeat": [
+            8.333333333333334,
+            8.333333333333334
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairSeatCushion",
+          "type": "upholstery",
+          "originalName": "eggChairUpholstery",
+          "originalMap": "hessian_380_diff.jpg",
+          "originalBump": null,
+          "geometry": "SphereGeometry",
+          "physicalSpan": [
+            2.1830999791622157,
+            0.6145478305220603
+          ],
+          "uvSpan": [
+            6.10714265704155,
+            3
+          ],
+          "repeat": [
+            2.9788889580589384,
+            1.707077307005723
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairBackCushion",
+          "type": "upholstery",
+          "originalName": "eggChairUpholsteryBack",
+          "originalMap": "hessian_380_diff.jpg",
+          "originalBump": null,
+          "geometry": "BufferGeometry",
+          "physicalSpan": [
+            0.5699999928474425,
+            0.4580000042915344
+          ],
+          "uvSpan": [
+            5,
+            3.999999772757292
+          ],
+          "repeat": [
+            0.9499999880790709,
+            0.9541667298142213
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairSwivelPedestal",
+          "type": "gelcoat",
+          "originalName": "eggChairFibreglassLacquer",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "LatheGeometry",
+          "physicalSpan": [
+            1.753008789086763,
+            0.10000000149011612
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            7.304203287861513,
+            0.41666667287548387
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        },
+        {
+          "name": "eggChairIntegratedLoadCup",
+          "type": "gelcoat",
+          "originalName": "eggChairFibreglassLacquer",
+          "originalMap": "procedural",
+          "originalBump": null,
+          "geometry": "LatheGeometry",
+          "physicalSpan": [
+            0.5906193986515015,
+            0.0560000017285347
+          ],
+          "uvSpan": [
+            1,
+            1
+          ],
+          "repeat": [
+            2.460914161047923,
+            0.23333334053556126
+          ],
+          "sidePreserved": true,
+          "shadowSidePreserved": true,
+          "shaderHookPreserved": true
+        }
+      ],
+      "families": {
+        "plaster": 8,
+        "slats": 1,
+        "ivory": 2,
+        "gelcoat": 4,
+        "upholstery": 4
+      },
+      "removedColorHeightProxies": 1,
+      "textures": {
+        "plaster": {
+          "pixels": [
+            1024,
+            1024
+          ],
+          "tileMetres": [
+            0.96,
+            0.96
+          ],
+          "separateColorNormalRoughness": true
+        },
+        "slats": {
+          "pixels": [
+            512,
+            1024
+          ],
+          "tileMetres": [
+            0.48,
+            1.05
+          ],
+          "separateColorNormalRoughness": true
+        },
+        "ivory": {
+          "pixels": [
+            256,
+            256
+          ],
+          "tileMetres": [
+            0.1,
+            0.1
+          ],
+          "separateColorNormalRoughness": true
+        },
+        "gelcoat": {
+          "pixels": [
+            512,
+            512
+          ],
+          "tileMetres": [
+            0.24,
+            0.24
+          ],
+          "separateColorNormalRoughness": true
+        },
+        "upholstery": {
+          "pixels": [
+            512,
+            512
+          ],
+          "tileMetres": [
+            0.12,
+            0.12
+          ],
+          "separateColorNormalRoughness": true
+        }
+      }
+    }
+  },
+  "errors": [],
+  "criticalWarnings": []
 }

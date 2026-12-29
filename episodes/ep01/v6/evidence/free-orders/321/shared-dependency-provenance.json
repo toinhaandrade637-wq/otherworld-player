@@ -1,0 +1,1 @@
+{"dependency":"episodes/ep07/v38/src/characters.js","sourceCommit":"9254a0d53b81dac2b80f3055678189c0b81e2997","sha256":"95306c8fe945143cc3f2ff90f68c8b48d4b7931e7589815a774b8f35ec75eca3","note":"Frozen QA used the already-public shared EP07 actor library. No library duplicate is included. Newer EP07 main may change this dependency and requires rechecking its integration."}

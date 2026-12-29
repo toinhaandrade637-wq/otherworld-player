@@ -11,7 +11,7 @@ OUT=Path(os.getenv('EP01_WALK_UI_OUT','/tmp/ep01qa-walk-ui'));OUT.mkdir(parents=
 with sync_playwright() as p:
   opts={'headless':True,'args':['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swshader']}
   if os.getenv('CHROMIUM'):opts['executable_path']=os.environ['CHROMIUM']
-  b=p.chromium.launch(**opts);page=b.new_page(viewport={'width':900,'height':506});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+  b=p.chromium.launch(**opts);page=b.new_page(viewport={'width':900,'height':506});errs=[];page.on('pageerror',lambda e:errs.append(str(e)));page.on('console',lambda m:errs.append(m.text) if m.type=='error' and ('shader' in m.text.lower() or 'webglprogram' in m.text.lower()) else None)
   page.goto(ROOT+'/#ep01');page.wait_for_function("()=>[...document.querySelectorAll('iframe')].some(f=>{try{return f.contentWindow.EP01?.ready}catch{return false}})",timeout=180000)
   f=next(x for x in page.frames if '/episodes/ep01/v6/index.html' in x.url)
   cat=f.evaluate("()=>{const r=EP01.world.hooks.catRig,g=r.group;g.updateWorldMatrix(true,true);const b=new THREE.Box3().setFromObject(g,true),nodes=[];g.traverse(o=>{if(o.isMesh)nodes.push({name:o.name,mat:(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,color:m.color?.getHexString()}))})});return{scale:r.scale,box:{min:b.min.toArray(),max:b.max.toArray()},size:b.getSize(new THREE.Vector3()).toArray(),meshes:nodes}}")
@@ -67,6 +67,19 @@ with sync_playwright() as p:
   page.get_by_role('button',name='东南门 · 实体尺寸／通行净空',exact=True).click()
   f.wait_for_function("()=>EP01.getStudioState().activeCamera==='door_clearance'",polling=100)
   if page.locator('#panel-close').is_visible():page.locator('#panel-close').click()
+  data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'entry-door-closed.webp',quality=92)
+  closed=f.evaluate("""()=>{const I=EP01,T=THREE,E=EP01Layout.ENTRY,g=I.world.root.getObjectByName('eastDoubleLeafDoor');const ray=new T.Raycaster(new T.Vector3(7.1,1.05,E.centerZ+.20),new T.Vector3(1,0,0),.001,1.3),hits=ray.intersectObject(g,true),motifs=[];
+    g.traverse(o=>{if(o.name==='eastDoorSplitMotif')motifs.push(o)});
+    const boxes=motifs.map(o=>{const b=new T.Box3().setFromObject(o,true);return {min:b.min.toArray(),max:b.max.toArray()}});
+    const sight=[-.218,-.16,-.08,-.022,.022,.08,.16,.218].map(dz=>{const r=new T.Raycaster(new T.Vector3(7.45,1.05,E.centerZ+dz),new T.Vector3(1,0,0),0,.65);return r.intersectObject(g,true)[0]?.object?.name||null});
+    return {state:I.entryDoor.state(),hit:hits[0]?.object?.name||null,boxes,sight};}""")
+  assert closed['state']['degrees']==0 and closed['hit'],closed
+  assert len(closed['boxes'])==2 and all(x=='eastDoorSplitMotif' for x in closed['sight']),closed
+  assert max(abs(x['min'][1]-.79) for x in closed['boxes'])<.001 and max(abs(x['max'][1]-1.31) for x in closed['boxes'])<.001,closed
+  page.get_by_role('button',name='路线',exact=True).click()
+  page.get_by_role('button',name='实际开门核对',exact=True).click()
+  f.wait_for_function('()=>EP01.entryDoor.state().degrees===92',polling=100)
+  if page.locator('#panel-close').is_visible():page.locator('#panel-close').click()
   data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'entry-door.webp',quality=92)
   walk.click();f.wait_for_function('()=>EP01.walkView.state().active',polling=100)
   door=f.evaluate("""()=>{const I=EP01,W=I.walkView,E=EP01Layout.ENTRY,T=THREE,root=I.world.root;
@@ -88,8 +101,32 @@ with sync_playwright() as p:
   }""")
   data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'entry-foyer.webp',quality=92)
   walk.click();f.wait_for_function('()=>!EP01.walkView.state().active',polling=100)
+  page.get_by_role('button',name='路线',exact=True).click()
+  page.get_by_role('button',name='关闭实体门',exact=True).click()
+  f.wait_for_function('()=>EP01.entryDoor.state().degrees===0',polling=100)
+  door['defaultClosed']=True;door['closedRay']=closed;door['restoredClosed']=True
+  if not page.get_by_role('button',name='橙色休闲椅 · 实际可坐构造',exact=True).is_visible():page.get_by_role('button',name='路线',exact=True).click()
+  page.get_by_role('button',name='橙色休闲椅 · 实际可坐构造',exact=True).click()
+  f.wait_for_function("()=>EP01.getStudioState().activeCamera==='egg_seat'",polling=100)
+  if page.locator('#panel-close').is_visible():page.locator('#panel-close').click()
+  data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'orange-seat.webp',quality=92)
+  seat=f.evaluate("""()=>{const I=EP01,T=THREE,root=I.world.root,egg=root.getObjectByName('eggChairStructure'),g=n=>egg.getObjectByName(n),seat=g('eggChairSeatCushion'),deck=g('eggChairLoadBearingSeatPan'),shellOut=g('eggChairOuterShell'),shellInner=g('eggChairInnerShell'),rim=g('eggCutEdgeRim'),back=g('eggChairBackCushion');egg.updateMatrixWorld(true);
+   const hit=(p,d,objects,far=3)=>{const a=egg.localToWorld(new T.Vector3(...p)),v=new T.Vector3(...d).transformDirection(egg.matrixWorld),r=new T.Raycaster(a,v,0,far),q=r.intersectObjects(objects,false)[0];return q?{name:q.object.name,local:egg.worldToLocal(q.point.clone()).toArray()}:null};
+   const center=hit([0,.85,.04],[0,-1,0],[seat],.75),hip=[],feet=[];
+   for(const x of [-.225,-.15,0,.15,.225])for(const y of [.48,.54,.61,.68,.75]){const q=hit([x,y,.78],[0,0,-1],[shellOut,shellInner,rim,back,seat],1.4);hip.push({x,y,clear:!q||q.local[2]<.12})}
+   for(const x of [-.14,.14])for(const z of [.44,.50,.57,.65,.74])for(const y of [.06,.15,.25,.35]){const q=hit([x,y,.83],[0,0,-1],[shellOut,shellInner,rim,deck,seat],.83-z);feet.push({x,y,z,clear:!q})}
+   let supports=0;egg.traverse(o=>{if(o.name==='eggChairSeatLoadBrace')supports++});
+   return {ergonomics:egg.userData.ergonomics,seatHeight:center?.local?.[1],hipPaths:hip.length,hipBlocked:hip.filter(x=>!x.clear),footPaths:feet.length,footBlocked:feet.filter(x=>!x.clear),loadBraces:supports};}""")
+  assert .42<seat['seatHeight']<.49 and seat['loadBraces']==4 and not seat['hipBlocked'] and not seat['footBlocked'],seat
+  if not page.get_by_role('button',name='狸花猫 · 实体外观与毛纹',exact=True).is_visible():page.get_by_role('button',name='路线',exact=True).click()
+  page.get_by_role('button',name='狸花猫 · 实体外观与毛纹',exact=True).click()
+  f.wait_for_function("()=>EP01.getStudioState().activeCamera==='cat_body'",polling=100)
+  if page.locator('#panel-close').is_visible():page.locator('#panel-close').click()
+  data=f.evaluate('()=>EP01.capture()');Image.open(BytesIO(base64.b64decode(data.split(',',1)[1]))).convert('RGB').save(OUT/'cat-tabby.webp',quality=92)
+  catProof=f.evaluate('()=>EP01.catMaterial')
+  assert catProof['ok'] and not catProof['geometryPositionsChanged'] and not catProof['boneStateChanged'],catProof
   assert not errs,errs
-  result={'scope':'actual portal visible footer toggle and route panel; real user keyboard and mouse input','before':before,'entered':entered,'motions':motion,'drag':{'before':rotation0,'after':rotation1},'exit':after,'routeButtonEntryExit':True,'entryDoorWalk':door,'errors':errs}
+  result={'scope':'actual portal visible footer toggle and route panel; real user keyboard and mouse input','before':before,'entered':entered,'motions':motion,'drag':{'before':rotation0,'after':rotation1},'exit':after,'routeButtonEntryExit':True,'entryDoorWalk':door,'orangeChairSeat':seat,'catMaterial':catProof,'errors':errs}
   (OUT/'walk-ui-proof.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
   print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
   b.close()

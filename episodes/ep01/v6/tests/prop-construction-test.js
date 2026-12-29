@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const BASE=process.env.EP01_SRC||path.resolve(__dirname,'../src');
+const T=require(path.join(BASE,'three.min.js')),D=require(path.join(BASE,'story.js')),P=require(path.join(BASE,'prop-construction.js'));
+const current=fs.readFileSync(path.join(BASE,'stage-view.js'),'utf8'),base=process.env.EP01_PREVIOUS_STAGE?fs.readFileSync(process.env.EP01_PREVIOUS_STAGE,'utf8'):require('node:child_process').execFileSync('git',['show','58707e6:episodes/ep01/v6/src/stage-view.js'],{cwd:BASE,encoding:'utf8'});
+const eq=(x,y,t=1e-8)=>assert.ok(Math.abs(x-y)<=t,x+' != '+y);
+const V=a=>new T.Vector3(...a);
+const extract=(s,key)=>{const r=s.match(new RegExp('const '+key+'=(\\[\\[[\\s\\S]*?\\]\\])\\.map'));assert.ok(r,key);return JSON.parse(r[1].replace(/(?<![0-9])\.(?=\d)/g,'0.').replace(/-\.(?=\d)/g,'-0.'));};
+const profile=extract(current,'profile'); // first profile is cup (chip uses const profile inline, select cup below)
+const cupArray=s=>JSON.parse(s.match(/const profile=(\[\[0,0\][\s\S]*?\]\])\.map\(x=>new T\.Vector2/)[1].replace(/(?<![0-9])\.(?=\d)/g,'0.'));
+assert.deepEqual(cupArray(current),cupArray(base),'cup physical lathe unchanged');
+assert.equal(current.match(/const cupGlass=new T\.MeshPhysicalMaterial\([^\n]+/)[0],base.match(/const cupGlass=new T\.MeshPhysicalMaterial\([^\n]+/)[0],'retain verified physical cup material while alternate refraction is still candidate');
+const cpts=extract(current,'collarProfile'),g=new T.LatheGeometry(cpts.map(p=>new T.Vector2(...p)),48);g.computeBoundingBox();
+eq(g.boundingBox.max.x,.003);eq(g.boundingBox.min.x,-.003);eq(g.boundingBox.max.y,.00125);eq(g.boundingBox.min.y,-.00125);
+const mat=new T.MeshBasicMaterial({side:T.DoubleSide}),collar=new T.Mesh(g,mat);
+const ray=(origin,dir,mesh)=>new T.Raycaster(V(origin),V(dir),0,1).intersectObject(mesh,true);
+assert.equal(ray([0,.01,0],[0,-1,0],collar).length,0,'real central bore open');
+assert.ok(ray([.002,.01,0],[0,-1,0],collar).length,'brass face exists');
+const pin=new T.Mesh(new T.CylinderGeometry(.0012,.0012,.0025,24),mat);assert.ok(ray([0,.01,0],[0,-1,0],pin).length,'steel pin occupies bore');
+eq((.01975+.00125)*2,.042);eq(.003*2,.006);assert.ok(.006<.008);
+const box=new T.BoxGeometry(.013,.0012,.020),bevel=P.bevelBox(T,box,.00013);bevel.computeBoundingBox();box.computeBoundingBox();
+assert.ok(bevel.boundingBox.min.distanceTo(box.boundingBox.min)<1e-8);assert.ok(bevel.boundingBox.max.distanceTo(box.boundingBox.max)<1e-8);
+const ctr=[1.50,D.floorHeight([1.50,1.64])+.010,1.64],end=[1.11,D.floorHeight([1.11,1.643])+.00146,1.643];
+const cloth=P.rampStrip(T,D,ctr,end,true),slack=P.rampStrip(T,D,ctr,end,false);
+let min=Infinity;for(let i=0;i<cloth.P.length;i+=3){const x=cloth.P[i],y=cloth.P[i+1],z=cloth.P[i+2];min=Math.min(min,Math.hypot(x-ctr[0],z-ctr[2]));assert.ok(y>=D.floorHeight([x,z])+.0008,'cloth not through floor')}
+assert.ok(min>.0056&&min<.0074,'cloth joins actual loaded ring side, not hole or float');
+let e=new Map();for(let i=0;i<cloth.I.length;i+=3){const a=cloth.I.slice(i,i+3);for(let j=0;j<3;j++){let b=a[j],c=a[(j+1)%3],k=Math.min(b,c)+':'+Math.max(b,c);e.set(k,(e.get(k)||0)+1)}}assert.ok([...e.values()].every(n=>n===2),'closed ribbon manifold');
+const layer=26*5;for(let i=0;i<layer;i++)eq(cloth.P[i*3+1]-cloth.P[(i+layer)*3+1],.00032);
+assert.ok(slack.P.some((x,i)=>i%3===1&&x<cloth.P[i]-1e-5),'slack lowers physically');
+let geo=new T.BufferGeometry();P.replaceGeometry(T,geo,cloth);assert.ok(geo.index.count>0&&geo.attributes.normal.count===geo.attributes.position.count);
+console.log(JSON.stringify({pass:true,three:T.REVISION,cupProfileVertices:cupArray(current).length,glassPhysicalProfileUnchanged:true,shaftEnvelopeMM:[6,42],collarOpenBoreMM:2.5,metalPinMM:2.4,bevelEnvelopeUnchanged:true,ringOpeningMM:5.6,closestStripRadiusMM:min*1000,stripThicknessMM:.32,closedRibbonEdges:e.size,scope:'actual Three authored geometry and source invariant audit, no WebGL image/game acceptance'},null,2));

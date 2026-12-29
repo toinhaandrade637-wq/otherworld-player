@@ -119,12 +119,12 @@
   },
   "clockUnchanged": true,
   "actualOccupancy": {
-    "meshCount": 263,
+    "meshCount": 297,
     "types": {
       "human": {
-        "triangles": 188704,
-        "bins": 589,
-        "activeMeshes": 225,
+        "triangles": 213788,
+        "bins": 590,
+        "activeMeshes": 246,
         "body": [
           0.045,
           1.74
@@ -132,9 +132,9 @@
         "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
       },
       "micro": {
-        "triangles": 11070,
-        "bins": 1352,
-        "activeMeshes": 81,
+        "triangles": 13358,
+        "bins": 1327,
+        "activeMeshes": 95,
         "body": [
           0.002,
           0.039

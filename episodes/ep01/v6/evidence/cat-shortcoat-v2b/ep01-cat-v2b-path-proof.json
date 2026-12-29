@@ -1,0 +1,44 @@
+{
+  "nativeMeshVertices": 288364,
+  "shortcoatRuntime": {
+    "nativeVertices": 288364,
+    "bones": 55,
+    "affected": 211315,
+    "maxNativeDisplacement": 0.08918107716535852,
+    "protectedSkinUnchanged": true,
+    "pawTriangleNeighborsProtected": true,
+    "centralFaceProtected": true,
+    "reversibleBindPositionOnly": true,
+    "refinedEarsRuff": true,
+    "legCoreV1PositionsExact": true,
+    "legCoreV1PositionSHA256": "660743b40fe02999ebc871dc89976e0bbadbc033a270b4901be2ccf8cb6a1987",
+    "legCoreV1NormalsExact": true,
+    "legCoreV1NormalSHA256": "c8fe5f1a66a8b85220e38b7253e0e28c659b91d768086bfcfd7a6ef7354c8a91",
+    "normalPatchRecords": 10576,
+    "deltaSHA256": "77424583d11eb2bf9d9bf2b7bea27d212d6754b54f9849007abd50913c528399",
+    "combinedSHA256": "bff0f6ebf825e8acea327500def860b40792fcbb1c624c980b4b2e305455a0ef",
+    "compressedBytes": 1823439
+  },
+  "envelope": {
+    "min": [
+      -0.10631874793096163,
+      -0.004162102822814332,
+      -0.08343973402981061
+    ],
+    "max": [
+      0.4244131141593029,
+      0.3581575758998041,
+      0.0887633460038888
+    ]
+  },
+  "sampleCount": 2872,
+  "possibleOverlap": 65,
+  "actualBoxesOverlapping": 48,
+  "fullNativePoseSamples": 48,
+  "skinnedVerticesNearBlanket": 879889,
+  "nearestEnvelopeGap": 0,
+  "nearestExactBoxGap": 0,
+  "nearestSkinToBlanket": 0.012,
+  "nearSurfaceUnder4mm": [],
+  "scope": "native rig actual mesh pose; material textures excluded only for Node loader; conservative sampled envelope and exact skin vertices where boxes overlap"
+}

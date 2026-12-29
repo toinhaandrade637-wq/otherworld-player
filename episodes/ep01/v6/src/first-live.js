@@ -105,6 +105,14 @@
    if(loaded.length>1||((loaded[0]||null)!==this.spool.cargo))errors.push('cargo');if(this.spool.holder&&this.spool.binding)errors.push('holder-bound');if(this.spool.binding&&this.spool.cargo&&this.spool.binding!==[null,'sofa','desk','cat'][this.spool.cargo])errors.push('foreign-cargo-binding');if(this.spool.holder&&!this.hands[this.spool.holder])errors.push('holder-no-contact');
    for(let id of ids)if([1,2,3].filter(i=>this.chip(i).owner===id).length>1)errors.push('duplicate-hand:'+id);
    return{ok:errors.length===0,errors,cargo:this.spool.cargo,binding:this.spool.binding,loaded};}
+  greenFootPath(id,preferred){let a=this.actors[id].p,choices=[preferred.slice()],gm=L.GREEN_MAT;
+   // The six nominal marks are not commands to walk through a parked shaft
+   // or a teammate. Keep the assigned mark first; choose a nearby legal
+   // substitute only if the exact mark cannot actually be reached.
+   for(let r of [.022,.030,.040,.055,.075,.095])for(let k=0;k<16;k++){let th=k*Math.PI/8;choices.push([preferred[0]+r*Math.cos(th),preferred[1]+r*Math.sin(th)]);}
+   const valid=p=>Math.abs(p[0]-gm.x)<gm.w/2-S.personRadius&&Math.abs(p[1]-gm.z)<gm.d/2-S.personRadius&&this.available(id,p)&&this.shaftDistance(p)>=S.personRadius+.003+.0003&&A.slot.every(q=>d(p,q)>.020)&&ids.every(k=>k===id||d(p,D.at(k,477).p)>=.0259);
+   for(let p of choices.filter(valid)){let path=d(a,p)<.4?this.localPath(id,a,p):this.routePath(id,p);if(path?.length)return{path,foot:p,alternate:d(preferred,p)>.001};}return null;
+  }
   pickupPath(id,i){let state=this.chip(i),a=this.actors[id].p,loaded=state.state==='onAxle';if(!loaded&&state.state!=='dropped')return null;
    let center=loaded?this.chipPosition():state.p.slice(),target=loaded?this.spool.p:null,candidates=[];this.actors[id].routeIntent=center.slice();
    // The disc sits 9mm outside the shaft centreline. Approach its exposed
@@ -179,6 +187,8 @@
      let offset=[this.spool.p[0]-a.p[0],this.spool.p[1]-a.p[1]];for(let park of [[-3.754,2.810],[-3.798,2.810],[-3.754,2.785],[-3.796,2.853]]){let g=[park[0]-offset[0],park[1]-offset[1]];if(!this.available(id,g))continue;path=this.routePath(id,g);if(path?.length)break;}
      if(!path?.length)return this.reject('绿垫轴停车位被占用，请先让开',''+id,'walk');
     }
+    else if(this.shaftDistance(foot)<S.personRadius+.003+.0003||!this.available(id,foot)){let route=this.greenFootPath(id,foot);if(!route){this.routeStart(id,[foot]);this.routeStatus(id,'blocked','绿垫名义集合点与邻近安全位置均被轴或队友占用');return this.reject('绿垫集合区无可达安全站位，请让开停车轴或队友',id,'walk');}path=route.path;
+     let r=this.walk(id,path);if(r.ok){this.actors[id].routeOutcome.preferred=foot.slice();this.actors[id].routeOutcome.alternate=true;this.message='名义集合点被占：前往真实邻近安全站位';this.log('green-alternate',{id,preferred:foot.slice(),target:route.foot.slice()});}return r;}
     else if(d(a.p,foot)<.4){path=this.localPath(id,a.p,foot);if(!path)return this.reject('route-blocked',id,'walk')}
     else if(this.third?.active&&a.p[0]>-1&&a.p[0]<2){path=this.thirdMechanism.closestPath(id,foot,true)||this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}
     else if(a.p[0]>-2.8){let route=D.routeToDesk.slice().reverse().map(p=>add(p,D.offsets[id]));for(let c of route.map((p,i)=>({p,i})).sort((x,y)=>d(a.p,x.p)-d(a.p,y.p))){if(d(a.p,c.p)>1.3)continue;let pre=this.localPath(id,a.p,c.p);if(pre){path=[...pre,...route.slice(c.i+1)];break}}if(!path?.length)path=this.routePath(id,foot);if(!path?.length)return this.reject('route-blocked',id,'walk')}

@@ -1,0 +1,147 @@
+{
+  "room": [
+    16,
+    9
+  ],
+  "humanPath": [
+    [
+      -1.3,
+      3.75
+    ],
+    [
+      -5.8999999999999755,
+      3.6000000000000068
+    ],
+    [
+      -6.300000000000004,
+      3.9000000000000057
+    ],
+    [
+      -6.500000000000076,
+      -2.9000000000000155
+    ],
+    [
+      2.949723798550963e-14,
+      -2.9500000000000526
+    ],
+    [
+      6.800000000000039,
+      -2.8999999999999337
+    ],
+    [
+      3.899999999999904,
+      -0.8000000000000173
+    ],
+    [
+      4.099999999999957,
+      2.7999999999999985
+    ],
+    [
+      4.199999999999999,
+      3.000000000000003
+    ],
+    [
+      0.30000000000001237,
+      4.199999999999999
+    ],
+    [
+      -0.4499999999999999,
+      4.199999999999999
+    ],
+    [
+      -0.4999999999999997,
+      4
+    ],
+    [
+      -2.7000000000000113,
+      0.4000000000000209
+    ],
+    [
+      -1.2999999999999976,
+      -1.199999999999999
+    ],
+    [
+      -2.609024107869118e-15,
+      -2.950000000000014
+    ]
+  ],
+  "walkLength": 46.17707565421902,
+  "wallStop": {
+    "active": true,
+    "mode": "human",
+    "p": [
+      -2.609024107869118e-15,
+      -3.8500000000000214
+    ],
+    "height": 1.55,
+    "radius": 0.19,
+    "speed": 1.35,
+    "locked": false,
+    "moving": false,
+    "yaw": 0,
+    "pitch": -0.10500093883156579,
+    "clearance": 0.19999999999997842,
+    "lastStop": "家具/墙体碰撞包络"
+  },
+  "microUnder": {
+    "active": true,
+    "mode": "micro",
+    "p": [
+      5.350000000000176,
+      0.6
+    ],
+    "height": 0.027,
+    "radius": 0.012,
+    "speed": 0.095,
+    "locked": false,
+    "moving": false,
+    "yaw": 1.5707963267948966,
+    "pitch": -0.16780134167652097,
+    "clearance": 1.1922205101854488,
+    "lastStop": ""
+  },
+  "microPedestalStop": {
+    "active": true,
+    "mode": "micro",
+    "p": [
+      5.350000000000176,
+      1.024999999999991
+    ],
+    "height": 0.027,
+    "radius": 0.012,
+    "speed": 0.095,
+    "locked": false,
+    "moving": false,
+    "yaw": 3.141592653589793,
+    "pitch": -0.16780134167652097,
+    "clearance": 1.0594356998078123,
+    "lastStop": "家具/墙体碰撞包络"
+  },
+  "clockUnchanged": true,
+  "actualOccupancy": {
+    "meshCount": 297,
+    "types": {
+      "human": {
+        "triangles": 210300,
+        "bins": 590,
+        "activeMeshes": 246,
+        "body": [
+          0.045,
+          1.74
+        ],
+        "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+      },
+      "micro": {
+        "triangles": 13358,
+        "bins": 1327,
+        "activeMeshes": 95,
+        "body": [
+          0.002,
+          0.039
+        ],
+        "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+      }
+    },
+    "lastHit": null
+  }
+}

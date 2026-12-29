@@ -152,7 +152,7 @@
  // Travel from cat station back toward refuge along the safe outer lane.
  group(1410,1488,catDesk);
  goLocal('chen',1490,1496,[pod.x-.098,1.650]);
- goLocal('aye',1497,1503,[pod.x-.098,1.620]);
+ goLocal('aye',1497,1503,[pod.x-.098,1.622]);
  goLocal('aye',1545,1550,dest('aye','desk'));goLocal('chen',1550,1556,dest('chen','desk'));
  group(1565,1608,catDesk.slice().reverse());
  group(1631,1750,routeToCat.slice().reverse());
@@ -171,6 +171,11 @@
  goLocal('zhou',1763.2,1766,palmFeet.zhou);
  goLocal('lin',1766,1766.8,lockFoot);
  goLocal('lin',1768,1772,palmFeet.lin);
+ // After Cheng has returned the third chip, she changes back into her own
+ // shoe. Aye collects Ji's loan from the mat without walking through Ji;
+ // his final pressure-foot anchors remain the same.
+ go('aye',1762.2,1764.8,[[-3.674,2.918],[-3.7355,2.918],[-3.7355,2.923]]);
+ go('aye',1767.2,1769.3,[[-3.7355,2.918],[-3.674,2.918],palmFeet.aye]);
  // Aye's own shoe, not either borrowed shoe, occludes Chen's circle.
  goLocal('aye',1795.4,1796.9,blockFoot);
  goLocal('aye',1798,1798.55,palmFeet.aye);
@@ -231,7 +236,7 @@
    if(id==='lin'&&t>=329&&t<385)kind='listen';
    if(t>=80&&t<88.3&&id==='cheng'){let u=t<84?0:Math.min(1,(t-84)/4),angle=u*.95;kind=u<.4?'floorPress':'reach';hand='R';target=[-3.87+.022*Math.cos(angle),floorHeight(p)+.009+.022*Math.sin(angle),.35];}
    if(t>=95&&t<330&&id==='chen'){kind='floorPress';hand='R';target=[-3.855,Math.max(floorHeight(p)+.004,actorHeight(id,t,[-3.855,.389])+.0005),.389];}
-   if(t>=100&&t<330&&id==='zhou'){kind='floorPress';hand='R';target=[-3.791,Math.max(floorHeight(p)+.004,actorHeight(id,t,[-3.791,.314])+.0005),.314];}
+   if(t>=100&&t<330&&id==='zhou'){kind='floorPress';hand='R';target=[-3.791,Math.max(floorHeight(p)+.0054,...[.315,.316,.318].map(z=>actorHeight(id,t,[-3.791,z])+.0014)),.314];}
    if(t>=100&&t<330&&id==='ji'){kind='floorPress';hand='R';target=[-3.791,Math.max(floorHeight(p)+.004,actorHeight(id,t,[-3.791,.35])+.0005),.35];}
    if(t>=330&&t<380&&id==='aye'){kind='floorPress';hand='R';target=[-3.82,floorHeight(p)+.005,.329];}
   }
@@ -253,25 +258,33 @@
   if(t>=1108&&t<1118)kind=id==='cheng'?'crouch':id==='lin'?'point':'listen';
   if(t>=1128&&t<1280){kind=id==='ji'?(t>=1146&&t<1150?'floorPress':t>=1150&&t<1160?'point':t>=1160&&t<1167?'crouch':'idle'):id==='lin'?'point':id==='cheng'?'crouch':id==='chen'?'kneel':'listen';if(id==='ji'&&t>=1146&&t<1150){hand='R';target=ringAt(t).p;}}
   if(t>=1280&&t<1410){
-    kind=id==='cheng'?(t<1288?'crouch':'sit'):id==='ji'?(t<1305?'crouch':t<1311?'floorPress':'idle'):id==='aye'?(t<1367?'crouch':t<1370?'reach':'floorPress'):id==='lin'?'point':id==='chen'?'crouch':'listen';
-    if(id==='cheng'&&t<1370){hand='R';kind=t<1288?'floorPress':'sit';target=[p[0]+.006,floorHeight(p)+(t<1288?.004:.014),p[1]-.004];}
-    if(id==='ji'&&t>=1305&&t<1311||id==='aye'&&t>=1370){hand='R';target=[p[0]+.006,floorHeight(p)+.004,p[1]-.004];}
+    kind=id==='cheng'?'crouch':id==='ji'?(t<1305?'crouch':t<1311?'kneel':'idle'):id==='aye'?'crouch':id==='lin'?'point':id==='chen'?'crouch':'listen';
+    if(id==='cheng'&&t<1369.88){hand='R';kind='crouch';const extending=ease((t-1367.5)/2.38);target=[p[0]+.006-.00465*extending,floorHeight(p)+.014+.0043*extending,p[1]-.004-.0042*extending];}
+    if(id==='ji'&&t>=1305&&t<1311){hand='R';target=[p[0]-.008,floorHeight(p)+.012,p[1]];}if(id==='aye'&&t>=1370&&t<1372){hand='L';target=[p[0]+.003,floorHeight(p)+.012,p[1]+.008];}
     if(t>=1403&&id!=='aye'&&id!=='cheng')kind=id==='zhou'?'signal':id==='ji'?'idle':'crouch';
   }
   if(t>=1488&&t<1545&&id!=='aye'&&id!=='chen')kind=id==='lin'?'point':id==='zhou'?'signal':'listen';
   if(t>=1496&&t<1545&&id==='chen'){
    // Sit back, feet toward the caught eyelet. A prone pose facing the
    // release previously sent the lace through his own torso from behind.
-   kind='sit';hand='L';target=[p[0]+.005,.009,p[1]-.004];if(t>=1503&&t<1518){target=[pod.x-.098,.020,1.637];}
+   kind='sit';hand='L';target=[p[0]+.005,.009,p[1]-.004];if(t>=1503&&t<1518){const pull=ease((t-1503)/2.0)*ease((1518-t)/.9);target=[pod.x-.098-.0002-.0017*pull,.0196-.0005*pull,1.6384-.00035*pull];}
   }
   if(t>=1503&&t<1545&&id==='aye'){
    // Go down into a squat beside the keeper instead of diving head-first
    // under the wooden block. The shoe/long lace follows his actual palm.
    const released=clamp((t-1538)/1.8);kind='crouch';hand='R';target=[A.hook[0]-.012-.005*released,.010+.004*released,A.hook[1]];
-   if(t<1518){kind='reach';target=[pod.x-.098,.020,1.637];}
+   if(t<1518){kind='reach';const pull=ease((t-1503)/2.0)*ease((1518-t)/.9);target=[pod.x-.098-.0002-.0017*pull,.0196-.0005*pull,1.63715-.00035*pull];}
   }
   if(t>=1608&&t<1631&&id==='lin')kind='signal';
   if(t>=1608&&t<1631&&['aye','chen'].includes(id)){kind='floorPress';hand='R';target=[p[0]+.009,floorHeight(p)+.004,p[1]];}
+  if(id==='cheng'&&t>=1758&&t<1761){kind='crouch';hand='R';target=[p[0]+.004,floorHeight(p)+.006,p[1]-.009];}
+  if(id==='aye'&&t>=1764.8&&t<1767.2){
+   const lift=ease((t-1765.25)/.60),turn=Math.PI*ease((t-1765.8)/1.4),// The ground grip is exact, and the rise turns the elbow into
+   // its actually reachable measured carrying position beside the hip
+   // rather than demanding an impossible 8mm forward extension.
+   cx=.000209+.003941*lift,cz=.010506-.008956*lift;
+   kind='floorPress';hand='L';target=[p[0]+cx*Math.cos(turn)+cz*Math.sin(turn),floorHeight(p)+.001618+.012282*lift,p[1]-cx*Math.sin(turn)+cz*Math.cos(turn)];
+  }
   if(t>=1750&&t<1800&&kind==='idle')kind=id==='zhou'?'kneel':id==='aye'?'listen':id==='chen'?'crouch':id==='lin'?'point':'listen';
   if(id==='cheng'&&t>=1754.7&&t<=1755.25){kind='floorPress';hand='R';target=[A.slot[2][0],gm.h+.003,A.slot[2][1]];}
   if(t>=1759.8&&t<1760.35&&id==='zhou'){kind='floorPress';hand='R';target=[A.key[0],gm.h+.004,A.key[1]];}
@@ -299,7 +312,7 @@
   [1410,1505,{aye:'翻鞋后撤，发现陈默停住',zhou:'沿棕线外撤',cheng:'根据桌脚影子控制反光',ji:'保留木刺布环',chen:'浅钩缠鞋带，腕环仍绿',lin:'提示撤退顺序'}],
   [1505,1631,{aye:'先松腕，长带勾释放扣，合拉',zhou:'守路，准备撤回',cheng:'调鞋眼亮点、收回右鞋',ji:'收回垫脚鞋',chen:'指释放扣、合拉第三芯',lin:'数三声同步拉布'}],
   [1631,1755,{aye:'携轴送第三芯回垫',zhou:'引导回收',cheng:'将第三芯推入正确槽',ji:'稳定回程布带',chen:'确认所有人回安全线',lin:'等待钥匙'}],
-  [1755,1800.1,{aye:'按实自己掌印并挪开脚',zhou:'取安全钥匙当面递交',cheng:'按本人掌印',ji:'按本人掌印',chen:'本人补末掌',lin:'接钥匙、插入和按本人掌'}]
+  [1755,1800.1,{aye:'取纪衡左鞋，按本人掌再挪脚拨还',zhou:'取安全钥匙当面递交',cheng:'更回本人右鞋，再按本人掌印',ji:'按本人掌印，等左鞋被拨回',chen:'本人补末掌',lin:'接钥匙、插入和按本人掌'}]
  ];
  function focusAt(id,t,p){
   if(id==='cheng'&&t>=110&&t<120)return[-3.861,.015,.35];
@@ -338,7 +351,7 @@
  const ease=u=>{u=clamp(u);return u*u*(3-2*u)};
  function actingSample(id,t,q){
   let v=rawIntent(id,t),r=v.r,focus=v.focus,yaw=v.yaw,kind=v.kind,amount=1,poseTime=t,bridge=null;
-  const fixed=id==='aye'&&(t>=688&&t<690||t>=1796.9&&t<=1798),faceLocked=id==='chen'&&t>=1496&&t<1545;
+  const fixed=id==='aye'&&(t>=688&&t<690||t>=1796.9&&t<=1798),faceLocked=id==='chen'&&t>=1496&&t<1545||id==='aye'&&t>=1764.8&&t<1767.2;
   // Turn the feet/body over the surrounding 360 ms of intended yaw, no
   // instant 90-degree rotation at the exact waypoint. Contacts and the
   // two calibrated boundary-foot moments are not redefined here.
@@ -365,7 +378,7 @@
       if(near&&near.r.target&&!near.q.moving){const w=ease(1-d/.40);bridge={kind:near.r.kind,hand:near.r.hand,target:near.r.target.slice(),weight:w};break;}}
   }
   const skill=id==='cheng'&&t>=110&&t<120?'齿口远看':id==='cheng'&&t>=1108&&t<1118?'杯影远看':id==='ji'&&t>=1150&&t<1160?'布环牵引':null;
-  if(faceLocked)yaw=Math.atan2(A.hook[0]-q.p[0],A.hook[1]-q.p[1]);
+  if(faceLocked)yaw=id==='chen'?Math.atan2(A.hook[0]-q.p[0],A.hook[1]-q.p[1]):Math.PI*ease((t-1765.8)/1.4);
   return{...r,focus,yaw,walkYaw:q.yaw,faceLocked,kind,amount,poseTime,bridge,task:(taskRoles.find(a=>t>=a[0]&&t<a[1])||taskRoles.at(-1))[2][id],skill};
  }
 
@@ -477,8 +490,8 @@
   t>=1410&&t<1488?'overview':t>=1496&&t<1545?'pod_hook':t>=1488&&t<1565?'pod':t>=1565&&t<1608?'overview':t>=1608&&t<1631?'cat_hook':t>=1631&&t<1750?'overview':t>=1750?'green_slots':beat.camera;
   return {t,beat,cameraId,directorTow,directorRing:ringAt(t),players,rule,cat:catAt(t),props:propsAt(t),chips:bits,key,rescue,rescueActive:rule.rescue.active,podState:rule.outCount?'closed':t>=765&&t<766?'green-open':'open',palms:order.map(id=>rule.palms[id]!==null),phase:rule.phase,
     flip:t<84?0:t<88?(t-84)/4:t<398?1:0,
-    paw:t>=476&&t<495?.75+.2*Math.sin((t-476)*.7):t<1405?0:t<1530?.12:t<1611?.12:t<1613?.12+.88*(t-1611)/2:1,
-    shoe:{chengR:t>=1288&&t<1630?'loan':'owner',jiL:t>=1305&&t<1632?'loan':'owner',chenL:t>=1496&&t<1545?'caught':'owner'},
+    paw:t>=476&&t<495?.75+.2*Math.sin((t-476)*.7):t<1405?0:t<1530?.12:t<1611?.12:t<1613?.12+.88*(t-1611)/2:t<1625?1:t<1630?1-ease((t-1625)/5):0,
+    shoe:{chengR:t>=1288&&t<1761?'loan':'owner',jiL:t>=1305&&t<1799.5?'loan':'owner',chenL:t>=1496&&t<1539.8?'caught':'owner'},
     spool:t<50?'green':t<403?'sofa':t<477?'return1':t<630?'deskTransit':t<684?'desk':t<765?'safe':t<935?'return2':t<1128?'catTransit':t<1630?'cat':'return3'
   };
  }

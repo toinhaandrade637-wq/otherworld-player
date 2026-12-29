@@ -1,0 +1,1 @@
+PASS 57 third controller actions: optical/range/skills, fall/seat, shoe, snag, release, interrupted pulses, transport, real slot. Injected probes only; browser geometry separate.

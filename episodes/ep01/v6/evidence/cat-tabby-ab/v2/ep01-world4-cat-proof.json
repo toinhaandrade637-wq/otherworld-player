@@ -1,0 +1,25 @@
+{
+  "nativeMeshVertices": 288364,
+  "envelope": {
+    "min": [
+      -0.10631874793096163,
+      -0.004162102822814332,
+      -0.09734690494544573
+    ],
+    "max": [
+      0.42355337433265233,
+      0.3701436683717174,
+      0.11132318443644493
+    ]
+  },
+  "sampleCount": 2872,
+  "possibleOverlap": 74,
+  "actualBoxesOverlapping": 51,
+  "fullNativePoseSamples": 51,
+  "skinnedVerticesNearBlanket": 879230,
+  "nearestEnvelopeGap": 0,
+  "nearestExactBoxGap": 0,
+  "nearestSkinToBlanket": 0.012,
+  "nearSurfaceUnder4mm": [],
+  "scope": "native rig actual mesh pose; material textures excluded only for Node loader; conservative sampled envelope and exact skin vertices where boxes overlap"
+}
