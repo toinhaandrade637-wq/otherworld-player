@@ -1,0 +1,75 @@
+import {K} from './kit.js';
+import { RoomEnvironment } from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
+const {T}=K;
+export function stage(canvas){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
+ renderer.toneMapping=T.ACESFilmicToneMapping;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,1,.083,204);
+ const room=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer),env=pm.fromScene(room,.035);
+ // Warm bounce for the velvet rooms, avoiding the white studio softbox on the polished floor.
+ for(const m of room.children)if(m.material?.isMeshBasicMaterial){
+  m.material.color.multiply(new T.Color(1,.55,.32));
+  if(m.position.z>13)m.material.color.multiplyScalar(.038);
+ }
+ const amber=pm.fromScene(room,.036);
+ room.dispose();pm.dispose();scene.environment=env.texture;
+ const hemi=new T.HemisphereLight(0xffffff,0x836852,.36),sun=new T.DirectionalLight(0xffefce,2),rim=new T.DirectionalLight(0xffdfbf,.54);
+ scene.add(hemi,sun,sun.target,rim);
+ const crown=new T.PointLight(0xffe8cc,0,19);
+ const rakes=[-1,1].map(k=>{const o=new T.PointLight(0xffad62,0,9);o.position.set(k*7.42,3.78,-5.5);return o});
+ scene.add(crown,...rakes);
+ const bulbs=Array.from({length:5},()=>new T.PointLight(0xffdea7,0,6));scene.add(...bulbs);
+ sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.025;sun.shadow.bias=-.00022;sun.shadow.radius=2;
+ let last='',mode=1;
+ const V=(...a)=>new T.Vector3(...a);
+ function light(area,zone,reset=false){
+  const {root,lamps}=area,g=zone==='garden',m=zone==='museum',p=root.worldToLocal(camera.position.clone()),hall=!m&&!g;
+  const key=zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco;
+  if(last!==key||reset){
+   crown.intensity=hall&&p.z<20?69:0;crown.position.set(0,6.8,0);
+   for(const r of rakes)r.intensity=hall&&p.z<20?18:0;
+   scene.environment=hall?amber.texture:env.texture;
+   scene.background=new T.Color(g?0xd3dbc9:m?0x152329:0x220f12);
+   scene.fog=new T.FogExp2(g?0xb9c6b0:m?0x3f575c:0x542225,g?.017:m?.021:.012);
+   scene.environmentIntensity=g?.33:m?.228:.365;
+   renderer.toneMappingExposure=(g?1.05:m?1.04:1.12)*mode;
+   hemi.color.set(g?0xeaf6ff:m?0xcee2f6:0xffe3cd);hemi.groundColor.set(g?0x66754b:m?0x5b5153:0xa06057);
+   hemi.intensity=g?.57:m?.48:.575;
+   sun.color.set(g?0xffe1b3:m?0xc3eaff:0xffddb4);sun.intensity=g?3.9:m?1.28:.56;
+   const anchor=g?V(0,0,-20):m?V(0,13.44*Math.round(p.y/13.44),-24):V(0,0,p.z>20?35:0);
+   const from=g?V(-18,26,-12):m?V(7,18,-5):V(2,6,9);
+   sun.position.copy(root.localToWorld(from.add(anchor)));sun.target.position.copy(root.localToWorld(anchor));
+   rim.position.copy(V(g?7:-4,4,-9).applyQuaternion(root.quaternion));rim.color.set(g?0xfff1d6:m?0xe2f1ff:0xffab6b);rim.intensity=g?.44:m?.46:.19;
+   const r=g?25:m?25:16;
+   Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.05,far:90});sun.shadow.camera.updateProjectionMatrix();
+   sun.castShadow=!K.eco;renderer.shadowMap.needsUpdate=true;
+   last=key;
+  }
+  // The cased clock and flooded arcade need local pools of light even from their far end.
+  if(m){
+   const deep=p.y< -19,high=p.y> -6;
+   const distance=p.distanceTo(V(0,8.62,-28));
+   crown.intensity=deep?86:high?Math.min(101,Math.max(0,(distance-7)*11)):0;
+   crown.color.set(deep?0x94bede:0xffedbe);
+   crown.position.copy(root.localToWorld(deep?V(2,-20.1,-12):V(1.45,10,-23.6)));
+   for(const [j,r] of rakes.entries()){
+    const k=j*2-1;
+    r.position.copy(root.localToWorld(deep?V(k*4.44,-24,-17):high?V(k*4,11.58,-17.59):V(k*8.6,-10.13,-17.73)));
+    r.intensity=deep?26:high?92:29;
+    r.color.set(deep?0xffac61:high?0xb1eaff:0xc1e5f0)
+   }
+  }else if(hall){crown.color.set(0xffe8cc);for(const [j,r] of rakes.entries()){r.position.set((j*2-1)*7.42,3.78,-5.5);r.color.set(0xffad62)}}
+  const sources=lamps.map(a=>{
+   const w=a.getWorldPosition(V()),data=a.userData.pilot;
+   return {w,data,cost:(5+w.distanceToSquared(camera.position))/Math.sqrt(data.intensity+.01)}
+  }).sort((a,b)=>a.cost-b.cost);
+  bulbs.forEach((b,i)=>{const s=sources[i];if(s){b.position.copy(s.w);b.color.set(s.data.color);b.distance=s.data.distance;b.intensity=s.data.intensity*(m&&s.data.intensity>74&&p.y>3?.18:1)}else b.intensity=0});
+ }
+ function resize(w=innerWidth,h=innerHeight){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,K.eco?1:1.75,Math.sqrt((K.eco?910000:3400000)/(w*h))));
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
+ }
+ function exposure(n){mode=n;last=''}
+ return {scene,camera,renderer,light,resize,exposure};
+}

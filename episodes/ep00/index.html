@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16110f"><title>万界骰庭 · 异界玩家</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:#f9edd6;background:#120c0b;overflow:hidden}
+#view{width:100%;height:100%;display:block;touch-action:none;outline:0}button,select,input{font:inherit;accent-color:#f4c88c;color:inherit;cursor:pointer}
+button,select,.panel{background:#180f0de8;border:1px solid #ffe3b04a;border-radius:9px;padding:7px 12px}button:hover,button:focus-visible,select:hover{background:#583922}button[aria-pressed=true]{background:#deb77c;color:#331e12}
+[hidden]{display:none!important}#load,#note{position:fixed;top:49%;left:50%;transform:translate(-50%,-50%);padding:16px 22px;letter-spacing:2px;text-align:center;max-width:92vw}
+#note{top:23%;pointer-events:none;font-size:13px}
+header{display:flex;position:fixed;top:14px;left:16px;right:16px;align-items:center;gap:8px;flex-wrap:wrap}
+header b{font:600 19px serif;letter-spacing:.1em;text-shadow:1px 2px 8px #000;margin-right:auto}
+#tray{position:fixed;left:50%;bottom:23px;transform:translateX(-50%);max-width:96vw;width:max-content;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;box-shadow:0 4px 22px #0006}
+#tray label{font-size:12px;color:#c7ad8c}#tray button{padding:5px 10px;background:#fff1dd15;white-space:nowrap}#tray button:hover{background:#634325}
+#seek{width:min(23vw,330px)}#meter{font:12px monospace}#where{font-weight:600;letter-spacing:1px;padding:0 5px}
+#pad{position:fixed;bottom:118px;left:18px;display:grid;grid-template-columns:repeat(3,44px);gap:4px;touch-action:none;user-select:none}#pad button{height:44px}
+#pad button:first-child{grid-column:2/3}#pad button:nth-child(2){grid-column:1/2}
+body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:none}
+#plan{position:fixed;bottom:100px;left:18px;width:min(426px,86vw,70vh);height:auto;border:1px solid #caa67d70;box-shadow:0 6px 26px #0006;cursor:pointer;border-radius:12px}body.clean #plan{display:none}@media(max-width:760px){#plan{top:62px;bottom:auto;width:min(76vw,63vh);left:10px}}@media(max-height:480px){#plan{top:45px;width:54vh;bottom:auto}}
+@media(max-width:760px){header{top:7px;left:7px;right:7px;gap:4px}header b{display:none}header select{max-width:44vw}button,select{padding:6px 9px}#tray{font-size:12px;bottom:9px;max-width:94vw;padding:7px}#help{display:none}#seek{width:39vw}}
+</style></head>
+<body>
+<canvas id="view" tabindex="0" aria-label="万界三维场景，拖动环视，滚轮缩放，WASD 步行"></canvas>
+<header hidden id="menu"><b>万界骰庭</b><select id="shot" aria-label="机位"></select><select id="route" aria-label="路线"><option value="">选择路线</option></select><button id="walk">步行</button><select id="action" aria-label="空间操作"></select><button id="png">截帧</button></header>
+<div id="pad" hidden><button data-k="KeyW">↑</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
+<div class="panel" id="tray" hidden>
+<span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门自动开</span>
+<button id="reverse">折返</button><button id="pause">暂停</button><input id="seek" aria-label="路线进度" type="range" min="0" max="1000" step="1"><span id="meter"></span>
+<button id="pace">1×</button><button id="take">接手步行</button><button id="planToggle" aria-pressed="false" title="M 切换动线图">动线图</button><button id="end">返回机位</button></div>
+<canvas id="plan" hidden aria-label="步行位置、路线与相对标高，点击关闭"></canvas>
+<div class="panel" id="note" role="status" hidden></div><div class="panel" id="load">万界骰庭 · 正在准备三维场景</div>
+<script>
+if(self!==top)document.body.classList.add('embed');
+const fail=message=>{let n=document.getElementById('load');n.hidden=false;n.textContent='场景未能载入 · '+message};
+import('./main.js').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+</script></body></html>

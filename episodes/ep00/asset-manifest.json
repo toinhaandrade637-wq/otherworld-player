@@ -1,0 +1,521 @@
+{
+  "episode": "EP00",
+  "title": "万界骰庭",
+  "status": "三域勘景 · 在制",
+  "date": "2026-12-29",
+  "unit": "m",
+  "up": "Y",
+  "origin": "长桌中心地面",
+  "gate": "-Z",
+  "dependencies": [
+    {
+      "path": "../../assets/props/vendor/three-r170/",
+      "license": "MIT",
+      "name": "Three.js r170"
+    },
+    {
+      "path": "../../assets/props/bagua-red/part-00{0..3}.bin",
+      "name": "公共道具 Bagua_Red.glb（点选时加载）",
+      "sha256": "638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c"
+    }
+  ],
+  "stills": [
+    {
+      "id": "court",
+      "label": "三门庭",
+      "file": "stills/court.webp"
+    },
+    {
+      "id": "cHigh",
+      "label": "长桌俯视",
+      "file": "stills/cHigh.webp"
+    },
+    {
+      "id": "cBack",
+      "label": "长桌回望",
+      "file": "stills/cBack.webp"
+    },
+    {
+      "id": "cTable",
+      "label": "名册与红笔",
+      "file": "stills/cTable.webp"
+    },
+    {
+      "id": "cPaper",
+      "label": "桌脚折纸",
+      "file": "stills/cPaper.webp"
+    },
+    {
+      "id": "cSnake",
+      "label": "双头蛇环",
+      "file": "stills/cSnake.webp"
+    },
+    {
+      "id": "cRegistry",
+      "label": "观察侧",
+      "file": "stills/cRegistry.webp"
+    },
+    {
+      "id": "cMain",
+      "label": "七槽出发门",
+      "file": "stills/cMain.webp"
+    },
+    {
+      "id": "cGarden",
+      "label": "左门 · 万象花园",
+      "file": "stills/cGarden.webp"
+    },
+    {
+      "id": "cMuseum",
+      "label": "右门 · 地狱遗失博物馆",
+      "file": "stills/cMuseum.webp"
+    },
+    {
+      "id": "cGallery",
+      "label": "入口走廊",
+      "file": "stills/cGallery.webp"
+    },
+    {
+      "id": "cLounge",
+      "label": "环形休息区",
+      "file": "stills/cLounge.webp"
+    },
+    {
+      "id": "cHorn",
+      "label": "留声机",
+      "file": "stills/cHorn.webp"
+    },
+    {
+      "id": "cChair",
+      "label": "高背椅与脚踏",
+      "file": "stills/cChair.webp"
+    },
+    {
+      "id": "cSofa",
+      "label": "弧形沙发",
+      "file": "stills/cSofa.webp"
+    },
+    {
+      "id": "cDais",
+      "label": "八面骰台",
+      "file": "stills/cDais.webp"
+    },
+    {
+      "id": "gGate",
+      "label": "入园 · 一树三桥",
+      "file": "stills/gGate.webp"
+    },
+    {
+      "id": "gTree",
+      "label": "蟠桃仙树",
+      "file": "stills/gTree.webp"
+    },
+    {
+      "id": "gOrb",
+      "label": "玻璃球",
+      "file": "stills/gOrb.webp"
+    },
+    {
+      "id": "gGallery",
+      "label": "百鸟长廊",
+      "file": "stills/gGallery.webp"
+    },
+    {
+      "id": "gPavilion",
+      "label": "六角亭",
+      "file": "stills/gPavilion.webp"
+    },
+    {
+      "id": "gFruit",
+      "label": "亭中果盘",
+      "file": "stills/gFruit.webp"
+    },
+    {
+      "id": "gDeer",
+      "label": "白鹿饮水",
+      "file": "stills/gDeer.webp"
+    },
+    {
+      "id": "gMountain",
+      "label": "远山瀑影",
+      "file": "stills/gMountain.webp"
+    },
+    {
+      "id": "gPlan",
+      "label": "穹顶下的园路",
+      "file": "stills/gPlan.webp"
+    },
+    {
+      "id": "mClock",
+      "label": "钟表大厅",
+      "file": "stills/mClock.webp"
+    },
+    {
+      "id": "mDial",
+      "label": "天文钟芯",
+      "file": "stills/mDial.webp"
+    },
+    {
+      "id": "mShaft",
+      "label": "螺旋石阶",
+      "file": "stills/mShaft.webp"
+    },
+    {
+      "id": "mRail",
+      "label": "石阶扶手",
+      "file": "stills/mRail.webp"
+    },
+    {
+      "id": "mGallery",
+      "label": "遗物走廊",
+      "file": "stills/mGallery.webp"
+    },
+    {
+      "id": "mPhone",
+      "label": "旧电话",
+      "file": "stills/mPhone.webp"
+    },
+    {
+      "id": "mTheatre",
+      "label": "无人剧场",
+      "file": "stills/mTheatre.webp"
+    },
+    {
+      "id": "mBasin",
+      "label": "沉没展厅",
+      "file": "stills/mBasin.webp"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5769,
+      "sha256": "8ce412a9a7e4d455be2f9bd5a67288a0403531cf661523b534b69d48d4a2a267",
+      "kind": "使用与空间说明"
+    },
+    {
+      "path": "art/garden.webp",
+      "bytes": 67156,
+      "sha256": "b717cd0338b411a76ad9f59e013f1adf1fef7d4376f804cdf83162937f945e1b",
+      "kind": "授权图像局部 · 花园门浮雕"
+    },
+    {
+      "path": "art/main.webp",
+      "bytes": 138346,
+      "sha256": "ca7a8e03ca80ba8947097115c7e6c82af4ecb6c73600de37d566a33ce68429bd",
+      "kind": "授权图像局部 · 出发门浮雕"
+    },
+    {
+      "path": "art/museum.webp",
+      "bytes": 187636,
+      "sha256": "9f90de29d5414b3b7971c2893de78d97fb77eeccd0e7134435771564550699f4",
+      "kind": "授权图像局部 · 博物馆门浮雕"
+    },
+    {
+      "path": "art/seal.webp",
+      "bytes": 211018,
+      "sha256": "94c0cd7bb95d53fef7aa64a435b6b92f96cf72f8b55711f0bb8c47d4d830168d",
+      "kind": "授权图像局部 · 出发门铜盘"
+    },
+    {
+      "path": "audit.html",
+      "bytes": 2789,
+      "sha256": "304ff37197d6690747882391457ca702c49202cc6c8a26855a96ce72c2bf24fc",
+      "kind": "路线复测"
+    },
+    {
+      "path": "court.js",
+      "bytes": 39430,
+      "sha256": "5376dcc7ea5a6bb2972ff442230f155bdcca6cbad35abc283a823f42470c6ec1",
+      "kind": "场景源码"
+    },
+    {
+      "path": "doors.js",
+      "bytes": 6789,
+      "sha256": "08b0abfc3bcddb150658e482e134c37d675da2e27a734e35210a03eddcbf74d8",
+      "kind": "场景源码"
+    },
+    {
+      "path": "finish.js",
+      "bytes": 6771,
+      "sha256": "7e27d01cd497b7f5798a687778e1439b1a1e61bafb476d220bb8002780389fc2",
+      "kind": "场景源码"
+    },
+    {
+      "path": "garden.js",
+      "bytes": 34447,
+      "sha256": "fc16cdf43374c019429f2e82f438ebdb73e48133d0dbd24f3c566e4d78ceab26",
+      "kind": "场景源码"
+    },
+    {
+      "path": "index.html",
+      "bytes": 4462,
+      "sha256": "5120426ba08b0676a9f0cec9143c69133fa44d8af2a79a4ebf1264f55d14a6f2",
+      "kind": "运行入口"
+    },
+    {
+      "path": "kit.js",
+      "bytes": 10760,
+      "sha256": "da89cdcdbb5e21ed99820a90dd6fc5994b8c864aa035424445aedbf5efe7a82a",
+      "kind": "场景源码"
+    },
+    {
+      "path": "light.js",
+      "bytes": 4758,
+      "sha256": "c8a82b7b327d6551cdbcc2611e89e266d5a89d4532e3280cebf3fe217951cfe1",
+      "kind": "场景源码"
+    },
+    {
+      "path": "main.js",
+      "bytes": 16556,
+      "sha256": "274422234494b39aa6b4ef8b72f949a70016a4ecc3713c2b9707529d1cf0f703",
+      "kind": "场景源码"
+    },
+    {
+      "path": "museum.js",
+      "bytes": 32801,
+      "sha256": "70f699f0eb2bd4e37159243daaceac1bb61d33e4ef8a114a83c9a0b7335c7dae",
+      "kind": "场景源码"
+    },
+    {
+      "path": "navigation.json",
+      "bytes": 4724,
+      "sha256": "0cc28aa55cad68884f752280fd63009dd5c1b73113c8963ed785910c64b8c536",
+      "kind": "路线复测"
+    },
+    {
+      "path": "plan.js",
+      "bytes": 3576,
+      "sha256": "daf63ef0e1fff34e52eea298a87a3016a29bc4ae275cad75c9ebbf89cc438998",
+      "kind": "场景源码"
+    },
+    {
+      "path": "props.js",
+      "bytes": 2318,
+      "sha256": "af6de0a470c6b92f953f785357c22e9a05ed82d4ecdf7fb8ca6136831a888631",
+      "kind": "场景源码"
+    },
+    {
+      "path": "stills/cBack.webp",
+      "bytes": 7854,
+      "sha256": "4506d31c9a5fe327033f998f6a351bdaaa883b898ddf7468640a7e0b3e66511e",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cChair.webp",
+      "bytes": 7120,
+      "sha256": "3802f9bbceeb3b5ef251bad2df4d45f33778c0990cb38f94e165fa5b346db029",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cDais.webp",
+      "bytes": 8820,
+      "sha256": "3daf63702a77ba1f4c7ae4d80dba016acc740b8871831fbefc2d099f9f2ed95c",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cGallery.webp",
+      "bytes": 8126,
+      "sha256": "f56cc3fa92f6eb422c2ae8b22330d1540518ac514f3d0fb440c9b56cb429ddd2",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cGarden.webp",
+      "bytes": 11482,
+      "sha256": "8c0c5806e6cdd55eeb9fa8d67b2431d5e9f1ead605cacc5c34d7a391f13c9a2d",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cHigh.webp",
+      "bytes": 9554,
+      "sha256": "e5f3f45ce095845811683ec19e05ccc57f69cea3a1edaa5579b2e63265905f9f",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cHorn.webp",
+      "bytes": 8738,
+      "sha256": "8751c7194073ba048402b981c420fa03fa77d2662b28cce890d209b46edb5a78",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cLounge.webp",
+      "bytes": 7722,
+      "sha256": "f30d06dbe6058bfc11ee2d2783ba2c2c0006ff4d2ef7993ff9c5902520b7daed",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cMain.webp",
+      "bytes": 9618,
+      "sha256": "6b324721566c6672b4b8d8645b68472f4e207afc16c5ef14a6ff3019d5baed46",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cMuseum.webp",
+      "bytes": 12026,
+      "sha256": "09e8863bcfb85fb5cf23fa48377618f7ea6891113724ea761639ab8d7ca15344",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cPaper.webp",
+      "bytes": 6510,
+      "sha256": "3b28f40ab66f5819a76ef9d974be5addabd962309eff8ca575f44b565745690d",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cRegistry.webp",
+      "bytes": 9764,
+      "sha256": "0c7c47ed5ac0e9716a9266d05b7e636d119ccd701f696263d2e4a8c8b60a8d64",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cSnake.webp",
+      "bytes": 9922,
+      "sha256": "83d28ba5ad3b8ee1d810f93248b4eefac82e99c095ccd0e64f41d537ee6df761",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cSofa.webp",
+      "bytes": 7622,
+      "sha256": "6bd4de9ff2d052050928f4eb8a0e28e2f152be6667bed0273f540ddf4628c335",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cTable.webp",
+      "bytes": 4812,
+      "sha256": "0f5d829f7f7966ac4af60b8ce672e9025e8f4d9c03e582d97f2b8f4182bf6dc9",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/court.webp",
+      "bytes": 9264,
+      "sha256": "6d6c16e09b571605aada34bb045e351a1ddab8d525a0f0820d24f055f079080f",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gDeer.webp",
+      "bytes": 9584,
+      "sha256": "57e3d98caf6101b7158d42e6299a3c41162a8d631b2d5da7bcf2522a38092f48",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gFruit.webp",
+      "bytes": 11068,
+      "sha256": "571f84aed5586eecd95f232baee080ff66c534c7d8069a3f6ae2f331f98e10b9",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gGallery.webp",
+      "bytes": 11554,
+      "sha256": "4ee7eecd8838cca25f0892d5bcf33e06ca7077cd499f00b913530327967a4b04",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gGate-full.webp",
+      "bytes": 231310,
+      "sha256": "5c2109a639f7e4d3177e0389bcc964639165e4b5304dd38bfe31fd303981e427",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gGate.webp",
+      "bytes": 14206,
+      "sha256": "6d6da1786daf7a7d2305bb8f2c7d6e5a17ef7f2bdff65341d389f5cb12506435",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gMountain.webp",
+      "bytes": 11978,
+      "sha256": "a8463651c4595c05bbd52e7396ee199d755df9215b2e067a5d8d0cf2739a204c",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gOrb.webp",
+      "bytes": 13260,
+      "sha256": "dcda5cff56515019b532d203cc972f3c65865819073598c70adcfa54aaff3cde",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gPavilion.webp",
+      "bytes": 12482,
+      "sha256": "bc97eb5c97a0ca76e4141a2f644090908f2d4c922e10bfe1791aad942dda8126",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gPlan.webp",
+      "bytes": 14098,
+      "sha256": "075afe0d3a9129324cb32682a0667175bfbe48e3bfd602507e7194b84b7bebb1",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/gTree.webp",
+      "bytes": 18210,
+      "sha256": "1863b656e5ccd021aa51ddc223522a9af44f8a394f845427e12078e1e8a76034",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/hero.webp",
+      "bytes": 130640,
+      "sha256": "4ccc367a856fe859efb26f1246a46b854bf232611c156867316c5b007c6dd933",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mBasin.webp",
+      "bytes": 10922,
+      "sha256": "bfb83e934c394694d85d28a4cadf11f6a74cfd0dfac43861362bad2d0e79ea14",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mClock-full.webp",
+      "bytes": 223648,
+      "sha256": "a5881833c5af5b52d3d91b42ec39943aeca200a775fbe13d8a8778515118d2c6",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mClock.webp",
+      "bytes": 13278,
+      "sha256": "baa73d3dcabaeeef28d46f04755897d0d65453148a7c91495571fd9c81988b4d",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mDial.webp",
+      "bytes": 13322,
+      "sha256": "7deadaa508d28802c7adb0bb636c102906802c01b088fa5da41ae7b57730e758",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mGallery.webp",
+      "bytes": 9310,
+      "sha256": "2d7facd8d8bff38e4335e8982b88883628c00ec427547de4d82f3c562882116f",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mPhone.webp",
+      "bytes": 7534,
+      "sha256": "da0adcc87cf163f98424c2b2ceee1eb2c5111e57913dd1f4537fe11ed0c95e3e",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mRail.webp",
+      "bytes": 11942,
+      "sha256": "465b12d4d5334523611c941d303d414b3f81666859d28d8ca02796fe803ff37b",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mShaft.webp",
+      "bytes": 11460,
+      "sha256": "96a29340d2bbaf64a51f44643d01897fa76e04f28c72ace6a0034887e6201cb2",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/mTheatre.webp",
+      "bytes": 7424,
+      "sha256": "af68dcfcb373378bc4f224daf560ec97801dc1848d83a493a3bf0f640d08bfa0",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "walk.js",
+      "bytes": 3591,
+      "sha256": "e40056c5259f292e739619469d283534d1e79c1fde2306dc44e25614f8a2621d",
+      "kind": "场景源码"
+    }
+  ]
+}
