@@ -21,7 +21,7 @@ function create(T,{m,cast,actor,Nav,FX,authorize}) {
     let d=Math.min(tick*1.55,len),q=nav.move(dx*d/len,dz*d/len);if(!q.ok){blocked=q.blocked;close();return snapshot();}
     steps++;distance+=d;cast.update(actor,{position:fx.actualFoot(),layer:'lower',yaw,kind:'walk',time:elapsed,force:true,visible:true});
    }else if(elapsed>=735.2&&!contact){contact=fx.touch(elapsed);if(!contact.ok){blocked=contact;close();return snapshot();}}
-   else if(contact?.ok&&elapsed>=740.8){show=fx.show(elapsed,Math.max(0,Math.min(1,(elapsed-740.8)/.5)));}
+   else if(contact?.ok&&elapsed>=740.04){show=fx.show(elapsed,Math.max(0,Math.min(1,(elapsed-740.8)/.5)));}
   }
   return snapshot();
  }

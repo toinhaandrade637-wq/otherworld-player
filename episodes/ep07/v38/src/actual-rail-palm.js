@@ -4,7 +4,7 @@
   const n=cast.native(actor),hand=n?.handR, V=(...x)=>new T.Vector3(...x),paint=m.anchors.v61RedRail,grip=paint.handContact;
   if(!hand||!nav||!frame||typeof permit!=='function')throw Error('actual actor/nav/permission required');
   const palm=hand.parent.children.find(x=>/ palm$/.test(x.name)),finger=hand.parent.children.find(x=>/ fingers$/.test(x.name)),originalGeometry=palm.geometry;
-  let touched=false,closed=false;
+  let touched=false,closed=false,railPoint=null;
   function actualFoot(){const p=nav.position;if(!p||!nav.legal(...p).ok)throw Error('foot lacks true support');return frame.localToWorld(V(...p));}
   function contactError(mesh){let worst=Infinity,near=Infinity;const pos=mesh.geometry.attributes.position,rail=m.lower.pieces[2];
     const tube=rail.children.find(o=>o.geometry?.type==='CylinderGeometry'&&Math.abs(o.geometry.parameters.radiusTop-.039)<1e-6&&Math.abs(o.position.x-1.085)<.07&&Math.abs(o.position.y-.972)<.001&&o.position.x>0);
@@ -23,11 +23,13 @@
     }
     if(!found)return {ok:false,reason:'actual_skin_not_touching_or_penetration',skin,digits,error};
     if(!m.stationSign.touchV61Rail(hand))return{ok:false,reason:'actual_transfer_refused'};
-    touched=true;return{ok:true,skin,digits,error,handUUID:hand.uuid,palmUUID:palm.uuid};
+    railPoint=hand.getWorldPosition(V());touched=true;return{ok:true,skin,digits,error,handUUID:hand.uuid,palmUUID:palm.uuid};
   }
   function show(t,amount=1){if(closed||!touched||!permit(actor,t)||m.stationSign.state.paintedHand!==hand)throw Error('same actual painted hand required');
     const p=actualFoot(),up=V(0,-1,0),target=p.clone().addScaledVector(up,1.37).add(V(-.20,0,-.37).applyAxisAngle(V(0,1,0),yaw-Math.PI));
-    cast.update(actor,{position:p,layer:'lower',yaw,kind:'signal',handTargetWorld:target,force:true,time:t});
+    const lift=T.MathUtils.smoothstep(t,740.04,740.80);
+    target.lerp(railPoint,1-lift);target.y-=.085*Math.sin(Math.PI*lift);
+    cast.update(actor,{position:p,layer:'lower',yaw,kind:'wave',handTargetWorld:target,force:true,time:0});
     actor.updateWorldMatrix(true,true);
     const base=hand.parent.quaternion.clone();
     // turn native wrist about its actual longitudinal axis; wrist root and limb length remain invariant.

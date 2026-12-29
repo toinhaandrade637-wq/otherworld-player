@@ -1,18 +1,18 @@
 [
   {
     "path": "README.md",
-    "bytes": 526,
-    "sha256": "ce6d8101451c13e0b6e356c43f218c607559a63b6306bc5aa4745b6dec8b7ead"
+    "bytes": 805,
+    "sha256": "5a717e22ad66408ca05488e1f0b68878533e1da4f0bf6bd71a15e5656170d46d"
   },
   {
     "path": "index.html",
-    "bytes": 29685,
-    "sha256": "625a9d8ff780ac74f26d134ecb52427d8a780bdd957d5bc58739cf7d79509ef4"
+    "bytes": 25257,
+    "sha256": "7b62faa8e9fc0bf60f1914e60ce15f95b0397c4fb7bc08f86d1f51853ac8f6d8"
   },
   {
     "path": "src/actual-rail-palm.js",
-    "bytes": 4015,
-    "sha256": "ee498691101ff27f0b0bd1f572946d05fbdf8a7a52b192001b937a82610d6c25"
+    "bytes": 4194,
+    "sha256": "bbd19e9c5ce147baf03b8a12f3c112c587d46a9fb92a70235f7b0c27688f8816"
   },
   {
     "path": "src/actual-shuttle.js",
@@ -136,13 +136,13 @@
   },
   {
     "path": "src/local-director.js",
-    "bytes": 2572,
-    "sha256": "10e7e5658ebd664390955b100e2565e86f105c30fb3c592138caac82be1413e4"
+    "bytes": 2573,
+    "sha256": "eeae53a21f034e62ffc52a5d1a396395d9187dd007bc4f9e297141438b50a23e"
   },
   {
     "path": "src/main.js",
-    "bytes": 194368,
-    "sha256": "65abaa9e03a8dabf78d04e8388ad2df3dd317411cd027ff503fbe39460b6d117"
+    "bytes": 197562,
+    "sha256": "08711fbbcf4848e1be81f424b7fa9a6b41fd11ea641706c51dbcb2ad2e49ce2f"
   },
   {
     "path": "src/materials.js",
@@ -308,6 +308,11 @@
     "path": "src/white-boarding.js",
     "bytes": 15621,
     "sha256": "27174725b4b214befb876ee286c0dfd6f3d0a80ed94edff9aeb129abbcbd53b9"
+  },
+  {
+    "path": "tracks.cjs",
+    "bytes": 4263,
+    "sha256": "fffe28790ca12db84fbd317e167c5b372464a714b39e0c82f548002cac435aaa"
   },
   {
     "path": "verify.cjs",
