@@ -35,12 +35,15 @@ function fitOut(T,world,view,TX){
   // Individual irregular tufts at the south border, combed flat under the
   // six shoes and parting around the actual front paw. Open lanes are real.
   const positions=[],colors=[],index=[],v=new T.Color();
+  // Optional visual-only 14mm pile, in the actual director's long-pile scale.
+  // Preserve root positions, compressed lanes, underlying physical mat/knots.
+  const pileScale=new URLSearchParams(root.location?.search||'').get('rugPile')!=='legacy'?(.014+.00013)/(.904*.049):1;
   for(let k=0;k<12600;k++){
     const x=(random()-.5)*.51,z=(random()-.50)*.245+.018;
     let gap=Math.min(...Object.values(marks).map(m=>Math.hypot(x-m[0],z-m[1])));
     const path=smooth((Math.abs(x)-.045-z*.73)/.050),sides=smooth((Math.abs(x)-.064)/.064);
     const fall=smooth((gap-.009)/.029);
-    const h=(.001+(.023+.025*random())*(.04+.96*Math.max(.96*sides,path*.66))*fall)*smooth((.257-Math.abs(x))/.047);
+    const h=(.001+(.023+.025*random())*(.04+.96*Math.max(.96*sides,path*.66))*fall)*smooth((.257-Math.abs(x))/.047)*pileScale;
     const skew=(random()-.5)*.34+.25*Math.sin(x*76+z*89),a=random()*6.28;
     const w=.00019+random()*.00055,r=positions.length/3;
     v.setHex([0x30664e,0x487b60,0x4c7454,0x36694d,0x1b473c,0x6b8949][k%6]);

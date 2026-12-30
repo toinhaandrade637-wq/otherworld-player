@@ -1,0 +1,632 @@
+{
+  "base": "5a79b893d33c94c0f9482e38174128b4da63de8c",
+  "sourceManifestSHA256": "8b7e7b85cea5f7e566fdddcdd986c05d495adeccfe2180f23f18a047d03958a6",
+  "scope": "exact R19 + isolated camera-only cut candidate, production storyLens extracted unchanged except added one bounded event condition; actual native world and V37 geometry, source images, explicit immediate boundary frames; finite external ray visibility not WebGL",
+  "nativeExit": 0,
+  "routingExit": 0,
+  "frames": 12,
+  "files": {
+    "director-discrete-cut.patch": {
+      "sha256": "ba4cd2ec0f4d8a1e701b897e9a72da7af021ba3ea992ff1a9123e2dca2d89310",
+      "bytes": 487
+    },
+    "cut-boundaries.json.gz": {
+      "sha256": "259483d096337f62cf1b71f0ac2864243c700dfcbb8d1492aa29ed578556372c",
+      "bytes": 1318
+    },
+    "README.md": {
+      "sha256": "84044b6f0b62a8e66a3133ce4e9df82bfc34b693946b2ec92cb4643fa450b5dd",
+      "bytes": 1934
+    },
+    "cut-routing.cjs": {
+      "sha256": "d8598e07efdbda89e3e5c78a7337d8c8beaf134aef2e881bf9a06c92427c50ac",
+      "bytes": 4957
+    },
+    "cut-routing.json": {
+      "sha256": "be109e82dd6799d93bd632eee49579280e8d814881946b286729a34c0a0cba4d",
+      "bytes": 5385
+    },
+    "cut-source.sha256": {
+      "sha256": "8b7e7b85cea5f7e566fdddcdd986c05d495adeccfe2180f23f18a047d03958a6",
+      "bytes": 9274
+    },
+    "camera-cut-boundaries.cjs": {
+      "sha256": "a19008242dc92f6251de69d8e9c95f3d0b4a75e260ea90bb3a23ddebe71f3bab",
+      "bytes": 13188
+    }
+  },
+  "boundaries": [
+    {
+      "t": 1287.999,
+      "id": "cat",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "chip": {
+          "wide": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          }
+        },
+        "cat": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1288,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 9,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 9,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 71,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 71,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1288.001,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 7,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 7,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 71,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 71,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1289.999,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 59,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 59,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1290,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 60,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 60,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 72,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1290.001,
+      "id": "cat",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "chip": {
+          "wide": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          }
+        },
+        "cat": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1367.999,
+      "id": "cat",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "chip": {
+          "wide": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          }
+        },
+        "cat": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1368,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 16,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 16,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 62,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 62,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 63,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 63,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1368.001,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 16,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 16,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 62,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 62,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 63,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 63,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1371.999,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 72,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 72,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 51,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 51,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1372,
+      "id": "shoe_handoff",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "shoe": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 24,
+            "clear": 19,
+            "nearClipped": 0
+          }
+        },
+        "cheng": {
+          "wide": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 72,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 75,
+            "onscreen": 75,
+            "clear": 72,
+            "nearClipped": 0
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 48,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 72,
+            "onscreen": 72,
+            "clear": 48,
+            "nearClipped": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 1372.001,
+      "id": "cat",
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      },
+      "rows": {
+        "chip": {
+          "wide": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 9,
+            "onscreen": 9,
+            "clear": 8,
+            "nearClipped": 0
+          }
+        },
+        "cat": {
+          "wide": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          },
+          "portrait": {
+            "samples": 24,
+            "onscreen": 15,
+            "clear": 15,
+            "nearClipped": 0
+          }
+        }
+      }
+    }
+  ]
+}

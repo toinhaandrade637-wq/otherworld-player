@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "5a79b893d33c94c0f9482e38174128b4da63de8c",
+  "patchSHA256": "e9226356215d722c87327b2d56aefa795cc9d3e069a91fd042aa5e9e1bc6fc50",
+  "scope": "actual R19 world/stage/Residence geometry and static occupancy, real tuft tip and mat ray; mocked visual host, no GPU raster/dynamic sight-line guarantee; only decorative borderChenille heights/leans shortened, not physical mat or knots",
+  "oldMaxTipAboveMatMm": 42.496,
+  "newMaxTipAboveMatMm": 13.467,
+  "defaultEqualsShortExceptQuery": true,
+  "legacyEqualsR19ExceptQuery": true,
+  "proofSHA256": {
+    "rug-baseline": "3c5a2d78664919c744d09315b390d6beb0d75e3d8ebc7edb1633eec661a5983c",
+    "rug-candidate": "82d5ac7901391944abeb0af15336d10bf55f9739d98ba4da3a4498678b9db3b3",
+    "rug-new-default": "0f8253566d65a8d5206fa10db10f433e026d90cd1ab969d95de04553ee9f1c86",
+    "rug-new-legacy": "c2ed0982d611396981c95a9d29f6a3dd2b34fae2d5e914b45809fd2c42a6f5f1"
+  }
+}

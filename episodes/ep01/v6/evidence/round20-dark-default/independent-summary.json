@@ -1,0 +1,21 @@
+{
+  "scope": "actual R19 native V37 geometry/contact/pose and shader source strings only, no GPU raster compile",
+  "patchSHA256": "2c70b74ecbeefd4a04430c80c041fec4dda74af6206820d9338f7bf421a21f3f",
+  "proofSHA256": {
+    "old-dark": "11bc36ef1ec010c4db2971a708e9c32ca2cd47e2c87b84588bffa6dd9914ba69",
+    "new-default": "3bbe2e2c956a2904d1117f83760898c18a6ce7ef67b64f06434dc5fcbb59e4ef",
+    "old-grey": "9cd51b9bf39a8a99317cce280e25e10fa6f82b325a02d2ee4780617e7dd270d8",
+    "new-grey": "f16477d6c23548c71c0e6b70110aeb7014b8b9fc1f49059ca2e134b9599b9906"
+  },
+  "testSHA256": "0e071dd115d6ee38b5b76ea084db5196a59119f562ee80ea138dfdacb218151f",
+  "oldDarkNewDefaultParityExceptGuardCacheKey": true,
+  "oldGreyNewGreyParityExceptGuardCacheKey": true,
+  "defaultCoat": "natural dark mackerel, original UV markings",
+  "greyFallbackCoat": "smoky grey tabby, asymmetric ivory bib and paws",
+  "guardProgramKeys": {
+    "old-dark": "tabby-groom-r18",
+    "new-default": "ep01-domestic-native-dark-r18|tabby-groom-r18",
+    "old-grey": "tabby-groom-r18",
+    "new-grey": "ep01-guarded-tabby-r18|tabby-groom-r18"
+  }
+}

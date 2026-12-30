@@ -109,7 +109,7 @@
     if (!skin.geometry.boundingBox) skin.geometry.computeBoundingBox();
     ribbon.boundingBox=skin.geometry.boundingBox.clone().expandByScalar(.008);
     ribbon.boundingSphere=skin.geometry.boundingSphere?.clone()||new T.Sphere(new T.Vector3(0,.3,0),.9);
-    const m=makeMaterial(T,skin.material), set=m.onBeforeCompile;
+    const m=makeMaterial(T,skin.material), set=m.onBeforeCompile, coatKey=m.customProgramCacheKey();
     m.normalMap=null;m.roughnessMap=null;m.metalnessMap=null;
     m.name='A29 | groomed short guard hairs';
     m.transparent=true;m.depthWrite=false;m.side=T.DoubleSide;m.forceSinglePass=true;
@@ -148,7 +148,7 @@
            outgoingLight*=fibre.z*(1.+h*.34);
            #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey=()=>'tabby-groom-r18';
+    m.customProgramCacheKey=()=>coatKey+'|tabby-groom-r18';
     const mesh=new T.Mesh(ribbon,m);
     mesh.name='A29 | skinned guard coat';mesh.userData.nonSolidDecal=true;
     mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.raycast=()=>{};

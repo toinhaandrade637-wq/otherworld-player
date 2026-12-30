@@ -1,0 +1,19 @@
+{
+  "scope": "current combined R20 working source native full startup (dark default, default short decorative pile, named shoe camera, direct walk; mock visual hosts; no raster). Both arms same source and fixture; only query toggles final relative radiance. Direct light, scene light list, nonpanel object SHA, panel geometry/texture/matrix and exposure/depth exact.",
+  "parent": "adc5a3a1b27042ec6b8bac3cf895263d57156360",
+  "sourceSHA256": {
+    "photography.js": "b709ad8657c7ce5df97abf02360e55f6f461b46655dbff6ff769c0dabd9982af",
+    "residence.js": "89225a93f9e47cdb7dd06fd1348ec3e505f6ab23445e09046d3b87830f523983",
+    "tabby-domestic.js": "43f2e3fc53174505367f2f3eb50fe02d6a234bec1bfaad2421ab8a4ac76cb551",
+    "tabby-guard.js": "5b64464967d5d2de24af3a1bee56adcf1b9fae70ee4b93304bee8f9c6cec1e90",
+    "stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129"
+  },
+  "baselineRatio": 4.238562877826859,
+  "matchRatio": 1.0000000000000002,
+  "lightExact": true,
+  "nonPanelExact": true,
+  "panelNonColorExact": true,
+  "defaultSHA256": "dc89e09e4179060d193bd055fddaf03be478576f99cfcd46e107be80d59cec86",
+  "matchSHA256": "ff043cd6c7096a8a9d30d83d7574eded1f384e70349aafed9790519fb9582a06"
+}

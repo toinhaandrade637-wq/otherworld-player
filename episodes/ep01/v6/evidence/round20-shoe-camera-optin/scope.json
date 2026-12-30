@@ -1,0 +1,969 @@
+{
+  "commit": "5a79b893d33c94c0f9482e38174128b4da63de8c",
+  "scope": "actual exact R19 native room + source-derived BaseColor/normal images, full structural cat coat; shader guard hairs documented non-solid, excluded; shoe event camera-only external geometry ray visibility, not WebGL; finite surface centroid probes exclude target self-occlusion, external clear upper bound not rendered pixels. 390:844 and 16:9 projection; UI overlay not tested. Camera inside six directional side-independent triangle intersections, parity on closed meshes only; not continuous collision cert.",
+  "frames": 40,
+  "original": [
+    {
+      "t": 1289,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1368,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1369,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1369.88,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1369.94,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1370,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1370.35,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1370.7,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1371,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1372,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 0,
+          "clear": 0,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 0,
+            "nearClipped": 0,
+            "clear": 0,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "t": 1289,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 17,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 17,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 48,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 48,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2
+            },
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 48,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 48,
+            "transparentForeground": 0,
+            "occluders": {},
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1368,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 16,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 16,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1369,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 17,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 17,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 45,
+            "transparentForeground": 0,
+            "occluders": {
+              "detached_jiL": 2,
+              "firstChipFlatClothPocket": 1,
+              "detached_chengR": 2
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 45,
+            "transparentForeground": 0,
+            "occluders": {
+              "detached_jiL": 2,
+              "firstChipFlatClothPocket": 1,
+              "detached_chengR": 2
+            },
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 43,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 43,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5
+            },
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1369.88,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 21,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 21,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1369.94,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 23,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 23,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1370,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 20,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 20,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 46,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2,
+              "detached_jiL": 2
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 46,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2,
+              "detached_jiL": 2
+            },
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 38,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5,
+              "detached_chengR": 5
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 38,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5,
+              "detached_chengR": 5
+            },
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1370.35,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 20,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 20,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1370.7,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 20,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 20,
+          "nearClipped": 0
+        }
+      },
+      "actors": {},
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1371,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 21,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 21,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 46,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2,
+              "detached_jiL": 2
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 46,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2,
+              "detached_jiL": 2
+            },
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 35,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5,
+              "detached_chengR": 7,
+              "ChengRightShoeReflectiveEyelet": 1
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 35,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5,
+              "detached_chengR": 7,
+              "ChengRightShoeReflectiveEyelet": 1
+            },
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    },
+    {
+      "t": 1372,
+      "shoe": {
+        "wide": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 19,
+          "nearClipped": 0
+        },
+        "portrait": {
+          "samples": 24,
+          "onscreen": 24,
+          "clear": 19,
+          "nearClipped": 0
+        }
+      },
+      "actors": {
+        "cheng": {
+          "wide": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 46,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2,
+              "detached_jiL": 2
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 50,
+            "onscreen": 50,
+            "nearClipped": 0,
+            "clear": 46,
+            "transparentForeground": 0,
+            "occluders": {
+              "firstChipFlatClothPocket": 2,
+              "detached_jiL": 2
+            },
+            "transparent": {}
+          }
+        },
+        "aye": {
+          "wide": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 35,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5,
+              "detached_chengR": 7,
+              "ChengRightShoeReflectiveEyelet": 1
+            },
+            "transparent": {}
+          },
+          "portrait": {
+            "samples": 48,
+            "onscreen": 48,
+            "nearClipped": 0,
+            "clear": 35,
+            "transparentForeground": 0,
+            "occluders": {
+              "ji/hair": 5,
+              "detached_chengR": 7,
+              "ChengRightShoeReflectiveEyelet": 1
+            },
+            "transparent": {}
+          }
+        }
+      },
+      "room": {
+        "insideClosedParityCandidates": [],
+        "ambiguousOpenSurfaceParity": {},
+        "minRayExitOfContainingBounds": null,
+        "near": 0.0003
+      }
+    }
+  ],
+  "files": {
+    "result.json.gz": {
+      "sha256": "471358a0ec7ded1ed9695b708763d33791d1d1b41276d88f9cbd6ba79d20d154",
+      "bytes": 1947
+    },
+    "source.sha256": {
+      "sha256": "da65d0d9aa4d2319d605ac7941b9609bb6c60d5b1a4bcb7cb0d8a393e9295dbd",
+      "bytes": 9274
+    }
+  },
+  "candidatePatch": {
+    "sha256": "bc3ccb97c780e0da66eb996f6bf21f3d1459a100d7cf28098c1c66a378ec18af",
+    "scope": "optional named shot + review station only; no auto time override, no change to story/actors/rules"
+  }
+}

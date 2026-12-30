@@ -110,7 +110,7 @@
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
   $('loadText').textContent='正在载入客厅与道具材质…';
   const TX = await (earlyTextureLoad||loadTextures());
-  $('loadText').textContent='正在载入灰白虎斑猫与骨骼…';
+  $('loadText').textContent='正在载入狸花猫与骨骼…';
   try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){$('loadText').textContent='猫的模型未能载入，请刷新或打开实拍对照。';throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}
   $('loadText').textContent='正在布置灯光和人物…';
   const world = window.buildEP01World(T, L, TX);
@@ -245,6 +245,9 @@
   walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear,entrySurvey);
   function refreshWalk(){
     const w=walkView.state();const el=$('walkReadout');if(el)el.textContent=w.active?('步行浏览 · '+(w.mode==='micro'?'3cm':'1.55m')+' 眼高 · X '+w.p[0].toFixed(2)+'m Z '+w.p[1].toFixed(2)+'m'+(w.lastStop?' · '+w.lastStop:'')+' · '+w.speed.toFixed(2)+'m/s · '+(w.locked?'鼠标自由转向，Esc退出':'WASD/方向键，拖动看向')):'固定机位 · 可进入实景步行';
+    const quick=$('walkQuick'),pad=$('walkQuickPad');
+    if(quick){const on=String(w.active);if(quick.getAttribute('aria-pressed')!==on){quick.setAttribute('aria-pressed',on);quick.textContent=w.active?'退出':'步行';quick.setAttribute('aria-label',w.active?'退出步行探景':'进入人高步行探景');}}
+    if(pad)pad.hidden=!w.active;
   }
   function doorCommand(cmd){
     if(liveMode)return false;
@@ -679,6 +682,8 @@
     if(t< -10)return 'salon';
     if(t<0)return 'green';
     if(t>=9.1 && t<=15.2)return 'crossing';
+    // Director cut only: keep cat and chip framing before/after the real shoe handoff.
+    if((t>=1288&&t<=1290)||(t>=1368&&t<=1372))return 'shoe_handoff';
     if(t>=480.25&&t<=484)return 'cat_listen';
     if(t>=1608&&t<1611)return 'cat_glint';
     if(t>=1611&&t<=1631)return 'release';
@@ -762,6 +767,8 @@
     $('storyPlay').addEventListener('click',()=>{if(liveMode)return;storyMode=true;if(storyT>=storyEnd-.001&&coldOpen){seekStory(-21);}else if(storyT>=storyEnd-.001){const b=Story.beats.find(b=>b.id===beat.value)||Story.beats[0];storyEnd=b.end;seekStory(b.start)}storyPlaying=!storyPlaying;$('storyPlay').textContent=storyPlaying?'⏸ 暂停':'▶ 播放场次'});
     actor.addEventListener('change',()=>{if(liveMode)return;storyActor=actor.value;seekStory(storyT,!!storyActor);drawActorPaths()});$('storyPaths').addEventListener('change',()=>{drawActorPaths();if($('storyPaths').checked){storyActor='';actor.value='';applyCameraPreset('top');}});
     $('doorOpen')?.addEventListener('click',()=>doorCommand('open'));$('doorClose')?.addEventListener('click',()=>doorCommand('close'));
+    $('walkQuick')?.addEventListener('click',()=>{if(walkView.active)walkCommand('stop');else if(walkCommand('start'))document.body.classList.add('collapsed');});
+    document.querySelectorAll('[data-walk-quick]').forEach(button=>button.addEventListener('click',()=>walkCommand(button.dataset.walkQuick)));
     for(const [id,label] of window.EP01Walkthrough.buttons){let x=document.createElement('button');x.className='act-btn';x.textContent=label;x.onclick=()=>walkCommand(id);$('walkButtons').appendChild(x)}
     refreshWalk();
     const review=$('reviewStation');for(const r of L.REVIEW_STATIONS){let o=document.createElement('option');o.value=r.id;o.textContent=r.label;review.appendChild(o);}

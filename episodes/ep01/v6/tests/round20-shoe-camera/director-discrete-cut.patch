@@ -1,0 +1,11 @@
+--- a/episodes/ep01/v6/src/main.js
++++ b/episodes/ep01/v6/src/main.js
+@@ -679,6 +679,8 @@
+     if(t< -10)return 'salon';
+     if(t<0)return 'green';
+     if(t>=9.1 && t<=15.2)return 'crossing';
++    // Director cut only: keep cat and chip framing before/after the real shoe handoff.
++    if((t>=1288&&t<=1290)||(t>=1368&&t<=1372))return 'shoe_handoff';
+     if(t>=480.25&&t<=484)return 'cat_listen';
+     if(t>=1608&&t<1611)return 'cat_glint';
+     if(t>=1611&&t<=1631)return 'release';

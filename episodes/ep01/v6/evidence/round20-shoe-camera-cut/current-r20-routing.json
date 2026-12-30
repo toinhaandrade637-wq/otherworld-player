@@ -1,0 +1,287 @@
+{
+  "scope": "Production storyLens, seekStory, reviewStation and frame prefix extracted verbatim from isolated candidate; actual Story.sample, Layout and Game imported; camera/DOM/live state sinks are test doubles, not real browser/live proof. Native geometry boundary ray evidence separate.",
+  "baseMain": "b3c98739554a7ce6dc3175f5c8234b3e3345c1c89a2cbf270e94a90317bab772",
+  "candidateMain": "4c1e01c5938cebe6abd659a3962977dbd86c96a4c75cf89a6b0785d28bb6f83f",
+  "rows": [
+    {
+      "t": -10.9,
+      "before": "salon",
+      "after": "salon"
+    },
+    {
+      "t": -10,
+      "before": "green",
+      "after": "green"
+    },
+    {
+      "t": -0.1,
+      "before": "green",
+      "after": "green"
+    },
+    {
+      "t": 0,
+      "before": "procession",
+      "after": "procession"
+    },
+    {
+      "t": 9.1,
+      "before": "crossing",
+      "after": "crossing"
+    },
+    {
+      "t": 15.2,
+      "before": "crossing",
+      "after": "crossing"
+    },
+    {
+      "t": 74,
+      "before": "under_sofa",
+      "after": "under_sofa"
+    },
+    {
+      "t": 478.65,
+      "before": "wrapper_reveal",
+      "after": "wrapper_reveal"
+    },
+    {
+      "t": 480.25,
+      "before": "cat_listen",
+      "after": "cat_listen"
+    },
+    {
+      "t": 484,
+      "before": "cat_listen",
+      "after": "cat_listen"
+    },
+    {
+      "t": 699,
+      "before": "desk_unwind",
+      "after": "desk_unwind"
+    },
+    {
+      "t": 720,
+      "before": "pod",
+      "after": "pod"
+    },
+    {
+      "t": 765,
+      "before": "pod",
+      "after": "pod"
+    },
+    {
+      "t": 1112,
+      "before": "cup_floor",
+      "after": "cup_floor"
+    },
+    {
+      "t": 1287.999,
+      "before": "cat",
+      "after": "cat"
+    },
+    {
+      "t": 1288,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1288.001,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1289.999,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1290,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1290.001,
+      "before": "cat",
+      "after": "cat"
+    },
+    {
+      "t": 1367.999,
+      "before": "cat",
+      "after": "cat"
+    },
+    {
+      "t": 1368,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1368.001,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1371.999,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1372,
+      "before": "cat",
+      "after": "shoe_handoff"
+    },
+    {
+      "t": 1372.001,
+      "before": "cat",
+      "after": "cat"
+    },
+    {
+      "t": 1410,
+      "before": "procession",
+      "after": "procession"
+    },
+    {
+      "t": 1608,
+      "before": "cat_glint",
+      "after": "cat_glint"
+    },
+    {
+      "t": 1611,
+      "before": "release",
+      "after": "release"
+    },
+    {
+      "t": 1631,
+      "before": "release",
+      "after": "release"
+    },
+    {
+      "t": 1763,
+      "before": "green_key",
+      "after": "green_key"
+    },
+    {
+      "t": 1774,
+      "before": "seal",
+      "after": "seal"
+    },
+    {
+      "t": 1800,
+      "before": "seal",
+      "after": "seal"
+    }
+  ],
+  "transitions": [
+    {
+      "t": 1288.001,
+      "camera": "shoe_handoff",
+      "calls": [
+        "shoe_handoff"
+      ],
+      "renderCount": 1,
+      "liveClock": 42,
+      "stepCount": 0,
+      "storyPlaying": true,
+      "liveMode": false,
+      "q": 1288.001
+    },
+    {
+      "t": 1290.001,
+      "camera": "cat",
+      "calls": [
+        "cat"
+      ],
+      "renderCount": 1,
+      "liveClock": 42,
+      "stepCount": 0,
+      "storyPlaying": true,
+      "liveMode": false,
+      "q": 1290.001
+    },
+    {
+      "t": 1368.001,
+      "camera": "shoe_handoff",
+      "calls": [
+        "shoe_handoff"
+      ],
+      "renderCount": 1,
+      "liveClock": 42,
+      "stepCount": 0,
+      "storyPlaying": true,
+      "liveMode": false,
+      "q": 1368.001
+    },
+    {
+      "t": 1372.001,
+      "camera": "cat",
+      "calls": [
+        "cat"
+      ],
+      "renderCount": 1,
+      "liveClock": 42,
+      "stepCount": 0,
+      "storyPlaying": true,
+      "liveMode": false,
+      "q": 1372.001
+    }
+  ],
+  "liveFrame": {
+    "t": 1367.999,
+    "camera": "cat",
+    "calls": [],
+    "renderCount": 0,
+    "liveClock": 42,
+    "stepCount": 0,
+    "storyPlaying": true,
+    "liveMode": true,
+    "q": 1367.999
+  },
+  "liveReview": {
+    "t": 1369.94,
+    "camera": "shoe_handoff",
+    "calls": [
+      "shoe_handoff"
+    ],
+    "renderCount": 0,
+    "liveClock": 42,
+    "stepCount": 0,
+    "storyPlaying": true,
+    "liveMode": true,
+    "q": 1369.94
+  },
+  "pausedReview": {
+    "t": 1370.35,
+    "camera": "shoe_handoff",
+    "calls": [
+      "shoe_handoff"
+    ],
+    "renderCount": 1,
+    "liveClock": 42,
+    "stepCount": 0,
+    "storyPlaying": false,
+    "liveMode": false,
+    "q": 1370.35
+  },
+  "pathView": {
+    "t": 1368.001,
+    "camera": "top",
+    "calls": [],
+    "renderCount": 1,
+    "liveClock": 42,
+    "stepCount": 0,
+    "storyPlaying": true,
+    "liveMode": false,
+    "q": 1368.001
+  },
+  "deliberateSeek": {
+    "t": 1288.001,
+    "camera": "shoe_handoff",
+    "calls": [
+      "shoe_handoff"
+    ],
+    "renderCount": 1,
+    "liveClock": 42,
+    "stepCount": 0,
+    "storyPlaying": false,
+    "liveMode": false,
+    "q": 1288.001
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "concrete_wide": {
+    "src": "assets/tex/concrete_wide.jpg",
+    "width": 600,
+    "height": 650
+  },
+  "concrete_panel": {
+    "src": "assets/tex/concrete_panel.jpg",
+    "width": 768,
+    "height": 672
+  },
+  "rattan_clean": {
+    "src": "assets/tex/rattan_clean.jpg",
+    "width": 325,
+    "height": 490
+  },
+  "slats": {
+    "src": "assets/tex/slats.jpg",
+    "width": 430,
+    "height": 476
+  },
+  "door": {
+    "src": "assets/tex/door.jpg",
+    "width": 354,
+    "height": 1045
+  },
+  "courtyard": {
+    "src": "assets/tex/courtyard.jpg",
+    "width": 1200,
+    "height": 694
+  },
+  "rug2": {
+    "src": "assets/tex/rug2.jpg",
+    "width": 2048,
+    "height": 1200
+  },
+  "wood_cabinet": {
+    "src": "assets/tex/wood_cabinet.jpg",
+    "width": 640,
+    "height": 118
+  },
+  "tapestry": {
+    "src": "assets/tex/tapestry.jpg",
+    "width": 395,
+    "height": 427
+  },
+  "greenmat": {
+    "src": "assets/tex/greenmat.jpg",
+    "width": 420,
+    "height": 420
+  },
+  "painting_tiger": {
+    "src": "assets/tex/painting_tiger.jpg",
+    "width": 454,
+    "height": 588
+  },
+  "painting_chair": {
+    "src": "assets/tex/painting_chair.jpg",
+    "width": 436,
+    "height": 566
+  },
+  "painting_kite": {
+    "src": "assets/tex/painting_kite.jpg",
+    "width": 348,
+    "height": 544
+  },
+  "painting_rabbit": {
+    "src": "assets/tex/painting_rabbit.jpg",
+    "width": 108,
+    "height": 166
+  },
+  "painting_kids": {
+    "src": "assets/tex/painting_kids.jpg",
+    "width": 182,
+    "height": 194
+  },
+  "painting_red": {
+    "src": "assets/tex/painting_red.jpg",
+    "width": 138,
+    "height": 164
+  },
+  "painting_redround": {
+    "src": "assets/tex/painting_redround.jpg",
+    "width": 128,
+    "height": 128
+  },
+  "under_sofa_tiger": {
+    "src": "assets/tex/under_sofa_tiger.jpg",
+    "width": 520,
+    "height": 440
+  },
+  "painting_photo": {
+    "src": "assets/tex/painting_photo.jpg",
+    "width": 140,
+    "height": 242
+  },
+  "painting_kid": {
+    "src": "assets/tex/painting_kid.jpg",
+    "width": 162,
+    "height": 249
+  },
+  "art_checker": {
+    "src": "assets/tex/art_checker.jpg",
+    "width": 161,
+    "height": 161
+  },
+  "art_cat": {
+    "src": "assets/tex/art_cat.jpg",
+    "width": 224,
+    "height": 236
+  },
+  "m4": {
+    "src": "assets/models/m4.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "floorColor": {
+    "src": "assets/pbr/floor-color.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "oakNormal": {
+    "src": "assets/pbr/oak-normalMap.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "oakRough": {
+    "src": "assets/pbr/oak-roughnessMap.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "woodColor": {
+    "src": "assets/pbr/oak-map.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "oldPlank": {
+    "src": "assets/pbr/planks-map.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "oldNormal": {
+    "src": "assets/pbr/planks-normalMap.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "oldRough": {
+    "src": "assets/pbr/planks-roughnessMap.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6floorColor": {
+    "src": "assets/pbr-v6/board_diff.jpg",
+    "width": 131,
+    "height": 2048
+  },
+  "v6floorNormal": {
+    "src": "assets/pbr-v6/board_nor_gl.jpg",
+    "width": 131,
+    "height": 2048
+  },
+  "v6floorRough": {
+    "src": "assets/pbr-v6/board_rough.jpg",
+    "width": 131,
+    "height": 2048
+  },
+  "v6oakColor": {
+    "src": "assets/pbr-v6/oak_wood_planks_diff.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6oakNormal": {
+    "src": "assets/pbr-v6/oak_wood_planks_nor_gl.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6oakRough": {
+    "src": "assets/pbr-v6/oak_wood_planks_rough.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6linenColor": {
+    "src": "assets/pbr-v6/rough_linen_diff.jpg",
+    "width": 1022,
+    "height": 1024
+  },
+  "v6linenNormal": {
+    "src": "assets/pbr-v6/rough_linen_nor_gl.jpg",
+    "width": 1022,
+    "height": 1024
+  },
+  "v6linenRough": {
+    "src": "assets/pbr-v6/rough_linen_rough.jpg",
+    "width": 1022,
+    "height": 1024
+  },
+  "v6carpetColor": {
+    "src": "assets/pbr-v6/dirty_carpet_diff.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6carpetNormal": {
+    "src": "assets/pbr-v6/dirty_carpet_nor_gl.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6carpetRough": {
+    "src": "assets/pbr-v6/dirty_carpet_rough.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6concreteColor": {
+    "src": "assets/pbr-v6/brushed_concrete_diff.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6concreteNormal": {
+    "src": "assets/pbr-v6/brushed_concrete_nor_gl.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6concreteRough": {
+    "src": "assets/pbr-v6/brushed_concrete_rough.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6jerseyColor": {
+    "src": "assets/pbr-v6/cotton_jersey_diff.jpg",
+    "width": 1023,
+    "height": 1024
+  },
+  "v6jerseyNormal": {
+    "src": "assets/pbr-v6/cotton_jersey_nor_gl.jpg",
+    "width": 1023,
+    "height": 1024
+  },
+  "v6jerseyRough": {
+    "src": "assets/pbr-v6/cotton_jersey_rough.jpg",
+    "width": 1023,
+    "height": 1024
+  },
+  "v6hessianColor": {
+    "src": "assets/pbr-v6/hessian_380_diff.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6hessianNormal": {
+    "src": "assets/pbr-v6/hessian_380_nor_gl.jpg",
+    "width": 1024,
+    "height": 1024
+  },
+  "v6hessianRough": {
+    "src": "assets/pbr-v6/hessian_380_rough.jpg",
+    "width": 1024,
+    "height": 1024
+  }
+}

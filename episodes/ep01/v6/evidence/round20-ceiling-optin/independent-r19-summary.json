@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "5a79b893d",
+  "sourceHashes": {
+    "stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "tabby-domestic.js": "cbe7237b91814c64bc3e0badcf800c3c1a08a3880758223aeb29dcd1e8d7d602",
+    "photography.js": "b709ad8657c7ce5df97abf02360e55f6f461b46655dbff6ff769c0dabd9982af"
+  },
+  "scope": "R19 native actual room/actor stage and mock canvas/render host, no GPU for ceiling or handoff; existing public R19 actual station screenshots not full validation",
+  "ceiling": {
+    "patchSHA256": "a5d4e98925720bc6f88e787af75c877ec4b5fde56c184c8d399efa972aff01c6",
+    "baselineRatio": 4.238562877826859,
+    "candidateRatio": 1.0000000000000002,
+    "defaultByteIdentical": true,
+    "opticsGuardByteIdentical": true,
+    "allLightsExact": true,
+    "unrelatedHashExact": true,
+    "proofSHA256": {
+      "baseline": "09a5450e9ae4822a3516ab747882440629ae5f2770339c64a17da5c80272b8b5",
+      "default": "09a5450e9ae4822a3516ab747882440629ae5f2770339c64a17da5c80272b8b5",
+      "candidate": "b33168c92e7d73ad4fd52758bd9edc990d8a4334a63cf431c7183fb2e33043f1",
+      "guard": "09a5450e9ae4822a3516ab747882440629ae5f2770339c64a17da5c80272b8b5"
+    }
+  },
+  "handoff": {
+    "samples": 101,
+    "oldPropCrossings": 4690,
+    "currentPropCrossings": 4690,
+    "propRegressedFrames": 0,
+    "currentBodyCrossings": 0,
+    "oldSelfCrossings": 18934,
+    "currentSelfCrossings": 18602,
+    "oldPressureTargetMaxGapMm": 15.381358621480775,
+    "scope": "R19 intentional tow target change makes old pressure proof not applicable; reconstructed new target still 7.419mm max residual at1630.8, endpoint attached to actual hand does not prove wrist reaches independent target",
+    "proofSHA256": {
+      "r15_handoff_dynamic": "68da2f9b16e5e68c67223b6c1b7b837e9fa7de290582b95f41e0d29949411501",
+      "r15_handoff_body": "6b74051e7071761ba54ff9156ab58cad76fe933f0fbeb0a89a7302b9e121db64"
+    }
+  }
+}

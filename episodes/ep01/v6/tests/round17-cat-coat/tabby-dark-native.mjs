@@ -88,7 +88,7 @@ const hash=a=>crypto.createHash('sha256').update(a).digest('hex'), arr=a=>hash(B
 const shader=m=>{const s={vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader,uniforms:{}};m.onBeforeCompile(s);return {vertex:hash(s.vertexShader),fragment:hash(s.fragmentShader),key:m.customProgramCacheKey(),darkCall:s.fragmentShader.includes('diffuseColor.rgb=tabbyDark('),uniforms:Object.keys(s.uniforms)}};
 const seam=skin.getObjectByName('A29 | closed UV boundaries'),whiskers=rig.group.getObjectByName('A29 | tapered vibrissae');
 const proof={mapSame:skin.material.map===original.map,normalSame:skin.material.normalMap===original.normalMap,geometrySame:skin.geometry===g,vertexCount:g.attributes.position.count,indexHash:arr(g.index.array),uvHash:arr(g.attributes.uv.array),positionHash:arr(g.attributes.position.array),seamIndex:arr(seam.geometry.index.array),whiskerPosition:arr(whiskers.geometry.attributes.position.array),materialScalars:[skin.material.roughness,skin.material.envMapIntensity,skin.material.sheen,skin.material.specularIntensity],shader:shader(skin.material),seamShader:shader(seam.material)};
-assert(proof.mapSame&&proof.normalSame&&proof.geometrySame);assert.equal(proof.shader.darkCall,location.search.includes('catCoat=dark'));assert.equal(proof.seamShader.darkCall,proof.shader.darkCall);
+assert(proof.mapSame&&proof.normalSame&&proof.geometrySame);assert.equal(proof.shader.darkCall,new URLSearchParams(location.search).get('catCoat')!=='grey');assert.equal(proof.seamShader.darkCall,proof.shader.darkCall);
 assert(coat.originalNormals&&coat.originalUV&&coat.whiskers===32&&coat.seamTriangles>0);
 frame(0);
 const baseline=Array.from(skin.skeleton.boneMatrices);

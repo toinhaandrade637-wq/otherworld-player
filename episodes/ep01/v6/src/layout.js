@@ -135,6 +135,7 @@
     { id: 'green',    label: '绿垫起点 · 六人近景', group: '贴地', pos: [-3.795,.043,3.027], target: [-3.722,.054,2.86], fov: 44 },
     { id: 'pod',      label: '透明避险点 · 双钟近景', group: '贴地', pos: [4.173,.112,1.725], target: [4.307,.053,1.55], fov: 53 },
     { id: 'cat',      label: '猫爪 / 第三芯 · 贴地', group: '贴地', pos: [.83,.052,1.81], target: [1.20,.048,1.68], fov: 50 },
+    { id:'shoe_handoff',label:'鞋子交接 · 真实脚背与双人动作',group:'贴地',pos:[1.024,.091,1.655],target:[.932,.024,1.574],fov:58 },
     // Complete-room review: real cameras inside the same world; these do not
     // load a different scene or change any live game state.
     { id:'south_room',label:'南墙 · 装饰柜 / 橙椅',group:'分区',pos:[2.65,1.48,-.95],target:[1.9,1.00,4.15],fov:64 },
@@ -163,6 +164,7 @@
     {id:'enamel',label:'虎牌与锁孔',camera:'enamel',time:1773},
     {id:'salon',label:'住宅剖视 · 沙发、书桌与猫',camera:'salon',time:0},
     {id:'journey',label:'第二趟 · 向书桌出发',camera:'procession',time:560},
+    {id:'shoe_handoff',label:'鞋子交接 · 脚背接住',camera:'shoe_handoff',time:1370.35},
     {id:'key',label:'钥匙交接',camera:'green_key',time:1763},
     {id:'cold',label:'冷开 · 长绒间仰看',camera:'dust',time:-17},
     {id:'crossing',label:'起步 · 棕线外急停',camera:'crossing',time:12},
@@ -177,7 +179,7 @@
     {id:'cat_reach',label:'冷开 · 前爪落下前',camera:'cat_reach',time:-11.27},
     {id:'cat_listen',label:'耳朵先转 · 听声',camera:'cat_listen',time:480.7},
     {id:'cat_glint',label:'猫与鞋眼反光',camera:'cat_glint',time:1610},
-    {id:'cat_portrait',label:'灰白虎斑 · 眼神',camera:'cat_portrait',time:0},
+    {id:'cat_portrait',label:'狸花猫 · 眼神',camera:'cat_portrait',time:0},
     {id:'cat_coat',label:'狸花猫 · 实体外观与毛纹',camera:'cat_body',time:0},
     {id:'plan',label:'02 俯视 · 家具占位与路线',camera:'top',time:0},
     {id:'window',label:'03 西侧窗墙 / 庭院',camera:'window',time:0},

@@ -33,6 +33,31 @@ function create(T,scene,renderer,camera,world) {
     if(m.name==='glazedCeilingPanel')m.material.color.multiplyScalar(1.36);
   });
   renderer.toneMappingExposure=.96;
+  // Comparison only: couple the visible unlit ribbed panel radiance to
+  // the final modeled direct emitter, after Photography changes both.
+  // Match area-integrated linear luminance; retain the existing panel
+  // drift and rib transmission. No change to light power, PMREM or geometry.
+  const query=options;
+  if(query.get('ceilingRadiance')==='match'&&query.get('architecture')!=='1'&&query.get('finish')!=='0'&&query.get('grade')!=='2'&&query.get('optics')!=='1'){
+   const light=scene.getObjectByName('EP01Grade3_ceilingArea'),rows=[],means=new Map();
+   const lin=x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4);
+   const lum=(r,g,b)=>.2126*r+.7152*g+.0722*b;
+   world.root.updateMatrixWorld(true);
+   world.root.traverse(o=>{if(o.name!=='glazedCeilingPanel')return;
+    const m=o.material,g=o.geometry,p=g?.parameters,t=m?.map,im=t?.image;
+    if(!m?.isMeshBasicMaterial||!m.toneMapped||!im?.data||t.colorSpace!==T.SRGBColorSpace||!p?.width||!p?.height){rows.push(null);return;}
+    if(!means.has(t)){const v=[0,0,0],d=im.data,n=d.length/4;for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)v[k]+=lin(d[i+k]/255);means.set(t,v.map(v=>v/n));}
+    const rgb=means.get(t),scale=o.getWorldScale(new T.Vector3()),area=p.width*p.height*Math.abs(scale.x*scale.y),L=lum(m.color.r*rgb[0],m.color.g*rgb[1],m.color.b*rgb[2]);
+    rows.push({m,area,L});
+   });
+   if(light?.isRectAreaLight&&rows.length&&rows.every(Boolean)){
+    const before=rows.reduce((n,x)=>n+x.area*x.L,0),target=light.width*light.height*light.intensity*lum(light.color.r,light.color.g,light.color.b),gain=target/before;
+    if(Number.isFinite(gain)&&gain>0&&gain<=1){for(const x of rows)x.m.color.multiplyScalar(gain);
+     world.root.userData.ep01CeilingRadianceMatch={ok:true,panels:rows.length,visibleArea:rows.reduce((n,x)=>n+x.area,0),emitterArea:light.width*light.height,before,target,gain,after:before*gain,lightIntensityUnchanged:light.intensity,scope:'relative modeled area-integrated linear visible radiance; no absolute photometric calibration'};
+    }else world.root.userData.ep01CeilingRadianceMatch={ok:false,reason:'invalid or upward source match refused'};
+   }else world.root.userData.ep01CeilingRadianceMatch={ok:false,reason:'actual Grade3 rectangular source and Grade5 tone-mapped data panels required'};
+  }
+
   // Broad contact occlusion fills in the penumbra outside the screen-space
   // kernel. Shadows follow the four toe bones and the actual floor levels.
   const occluders=new T.Group();occluders.name='Soft floor contacts';scene.add(occluders);

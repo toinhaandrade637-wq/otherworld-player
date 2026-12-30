@@ -364,7 +364,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
       attr.setZ(i,z-.039*u*u);
     }
     attr.needsUpdate=true;
-    const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')==='dark';
+    const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')!=='grey';
     skin.material=material(T,original,dark);
     const seams=closeSeams(T,skin,dark);
     const count=root.EP01TabbyWhiskers.create(T,skin,rig.bones.head);
