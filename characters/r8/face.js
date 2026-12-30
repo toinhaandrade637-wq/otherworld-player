@@ -152,7 +152,7 @@ export function addFace(c,head){
  reliefMap.wrapS=reliefMap.wrapT=T.RepeatWrapping;reliefMap.repeat.set(3.1,3.4)
  const variation=new T.DataTexture(finish,size,size,T.RGBAFormat)
  for(const m of [variation,reliefMap]){m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true}
- skinMat.bumpMap=reliefMap;skinMat.bumpScale=.000058;skinMat.roughnessMap=variation
+ skinMat.bumpMap=reliefMap;skinMat.bumpScale=.000082;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
  function envelope(y){
@@ -280,7 +280,7 @@ export function addFace(c,head){
   glass.transparent=true;glass.depthWrite=false;glass.opacity=.033;glass.forceSinglePass=true
   const rim=(s,a,r=1)=>{
    const p=r*Math.sign(cos(a))*pow(abs(cos(a)),.66),q=r*Math.sign(sin(a))*pow(abs(sin(a)),.79)
-   return [s*(34+25.7*p),-2.4+15.3*q+p,97.3-5.1*p+.42*q+1.35*(1-r*r)]
+   return [s*(32+21.8*p),-2.4+12.6*q+.88*p,97.3-4.55*p+.42*q+1.35*(1-r*r)]
   }
   for(const s of [-1,1]){
    const ring=sample(72,u=>rim(s,2*PI*u*71/72))
@@ -302,8 +302,8 @@ export function addFace(c,head){
    // Build a flared endpiece, a working-height pivot and a separate
    // curved temple. The earpiece clears the top of the helix and then
    // returns into the groove between the pinna and the skull.
-   const end=rim(s,.31),hinge=[s*67.8,end[1]+.4,86.75]
-   curve(h,'镜腿',metal,[end,[s*63.2,end[1]+.13,91.85],[s*66.5,hinge[1],89.52],hinge],1.08,steel)
+   const end=rim(s,.31),hinge=[s*62.0,end[1]+.4,86.75]
+   curve(h,'镜腿',metal,[end,[s*58.0,end[1]+.13,91.85],[s*61.0,hinge[1],89.52],hinge],1.08,steel)
    const pin=patch(h,'镜铰',metal,14,6,(u,v)=>{
     const a=u*2*PI,k=Math.round(6*v),r=[.01,1.12,1.23,1.24,1.23,1.12,.01][k]
     return [hinge[0]+r*cos(a),hinge[1]+[-2.24,-2.23,-1.98,0,1.98,2.23,2.24][k],hinge[2]+r*sin(a),k===1||k===5?joint:steel]
@@ -313,9 +313,9 @@ export function addFace(c,head){
    // space behind the brow. The old 20mm rise read as a floating silver
    // line in profile. Keep the arm at the ear's physical height, then let
    // the soft end return into the hair at the occiput.
-   const top=[s*78.49,8.2,-7.5]
-   curve(h,'镜腿',metal,[hinge,[s*70,hinge[1]+.2,81.5],[s*74.8,6.2,58],[s*78.6,7.4,22],[s*78.55,8.1,4.5],top],.97,steel)
-   curve(h,'镜腿',metal,[top,[s*78.33,8.45,-13.3],[s*77.95,7.7,-20.8],[s*77.37,5.8,-26],[s*76.35,2.6,-29.6],[s*74.69,-1.8,-31.2]],1.33,C(0x584d48))
+   const top=[s*74.2,8.2,-7.5]
+   curve(h,'镜腿',metal,[hinge,[s*65.0,hinge[1]+.2,81.5],[s*70.5,6.2,58],[s*74.6,7.4,22],[s*74.3,8.1,4.5],top],.97,steel)
+   curve(h,'镜腿',metal,[top,[s*73.9,8.45,-13.3],[s*73.3,7.7,-20.8],[s*72.8,5.8,-26],[s*71.8,2.6,-29.6],[s*70.2,-1.8,-31.2]],1.33,C(0x584d48))
   }
   curve(h,'双镜鼻梁',metal,[rim(-1,PI-.35),[-5,4.9,103.2],[0,5.94,103.9],[5,4.9,103.2],rim(1,PI-.35)],.91,steel)
  }else if(i===0){
