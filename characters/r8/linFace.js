@@ -1,7 +1,7 @@
 import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {gaze} from './gaze.js'
-import {identityDeformation} from './landmarks.js'
+import {identityDeformation,frontFitFor} from './landmarks.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H,EW,EH} from './linSkin.js'
@@ -89,7 +89,14 @@ export function addFace(c,head){
  // Lin Xu has a narrow, long lower face in the reference plate. Keep his
  // profile independent from the generic cast ratios instead of compensating
  // with a camera crop or a global head scale.
- const f=false,i=0,ex=30.4,tilt=.72,ap=6.9,ns=1.16,ny=-38.8,mw=19.8,sm=-.20
+ const f=false,i=0
+ let ex=30.4,tilt=.72,ap=6.9,ns=1.16,ny=-38.8,mw=19.8,sm=-.20
+ const plate=frontFitFor(0)
+ ex=ex*.82+plate.eyeOuter*.18
+ mw=mw*.82+plate.mouthHalf*.18
+ tilt+=plate.eyeRise*.025
+ ns*=1+.06*(plate.noseWing/12.8-1)
+ ny=ny*.9+plate.noseY*.1
  h.userData.chin=.965
  const skin=C(c.skin),flush=C(0xb4584d)
  const tissue=mat('肤色 • 耳廓',.56)
