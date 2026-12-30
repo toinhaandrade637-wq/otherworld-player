@@ -52,7 +52,7 @@ function anatomy(c,b){
  // Keep the neck in the same calibrated skin family as the face. The former
  // dark mix made the jaw-to-neck join read as a hard triangular seam in side
  // view under the studio key light.
- const skin=blend(c.skin,0xa9655f,.24)
+ const skin=blend(c.skin,0xa9655f,.12)
  function surface(a,y){
   const [rx,rz,bz,move]=spline(rows,y)
   const q=cos(a),wing=ga(y-.528,.037)*ga(q+.29,.47)
