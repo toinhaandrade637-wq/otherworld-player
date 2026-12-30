@@ -570,7 +570,7 @@ else if(key==='helm'){
  // without relying on the distant dock composition.
  const sp=shipPos(readState());ship.position.set(sp.x,0,sp.z);ship.rotation.y=sp.yaw;ship.updateWorldMatrix(true,false);
  const helmBase=lower?-2.45:1.25,helmSign=lower?-1:1;
- const eye=V(8.05,helmBase+helmSign*1.62,-.96),aim=V(10.58,helmBase+helmSign*1.66,-.96);
+ const eye=V(8.05,helmBase+helmSign*1.62,-.96),aim=V(10.58,helmBase+helmSign*1.18,-.96);
  cam.position.copy(ship.localToWorld(eye));target.copy(ship.localToWorld(aim));cam.up.set(0,helmSign,0);cam.fov=62;cam.updateProjectionMatrix();
 }
 else if(key==='routechart'||key==='wristscan'){
