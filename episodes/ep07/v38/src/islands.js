@@ -875,6 +875,11 @@ let seed=(s*13371+(B?72183:24859))>>>0;const R=()=>{seed=(Math.imul(seed,1664525
 const field48=window.EP07Terrain48(T,s,B);
 const {cfg,w,d,cy,h,kind,village1,village2,whiteFloor,s2RearLaneZ,s2RearLaneY,s2RearLaneW,s2Gaps,wave,peak,ridge,smooth,macroBed,foldedMassField,foldedDomain,foldedErosion,faultRidge,shore,height,noise2}=field48;
 const cache=ctx.__islandMats||(ctx.__islandMats={});
+// Structural shoreline entities are recorded at placement time so black
+// rubber fenders and their iron bollards retain a source/role contract after
+// batching. Rendering may merge the instance geometry, but the measured
+// semantic row remains available to nav and QA.
+const shoreEntities=[];
 // V45: local captured diffuse and linear displacement/roughness. Only two
 // CC0 surfaces requested when station 2 is built; no global prefetch or
 // runtime external service. Texture identities remain stable after loading,
@@ -1229,6 +1234,23 @@ function cyl(x,y,z,r,h,mat){inst(cyGeo,mat,x,y,z,r,h,r);}
 function rod(a,b,w,mat,d=w,isPipe=false){let va=new T.Vector3(...a),vb=new T.Vector3(...b),dv=vb.clone().sub(va);if(dv.length()<.00001)return;let p=va.add(vb).multiplyScalar(.5),q=new T.Quaternion().setFromUnitVectors(up,dv.clone().normalize());inst(isPipe?cyGeo:bx,mat,p.x,p.y,p.z,w,dv.length(),d,q);}
 function beam(a,b,w,mat,d=w){rod(a,b,w,mat,d,false);}function pipe(a,b,r,mat){rod(a,b,r,mat,r,true);}
 function mesh(geo,mat,name){const o=new T.Mesh(geo,mat);o.name=name;o.receiveShadow=true;o.castShadow=true;g.add(o);return o;}
+// The quay fender is a real mounted assembly.  Keep it out of the passenger
+// collision lane while preserving the visual evidence that the black pad is
+// attached to the steel quay edge rather than floating beside it.
+function dockFenderAssembly(x,z,entity){
+ const id=entity?.id||`s${s}${f}.fender.${shoreEntities.length}`;
+ const root=new T.Group();root.name='shore.dock.fender_assembly';root.userData={shoreFender:true,navExclude:true,collisionRole:'quay-contact',collisionShape:'box',station:s,face:f,datum:'quay-edge',entityId:id};g.add(root);
+ const make=(geo,mat,name,pos,sc)=>{const o=new T.Mesh(geo,mat);o.name=name;o.position.set(...pos);o.scale.set(...sc);o.castShadow=true;o.receiveShadow=true;o.userData={shoreFender:true,navExclude:true,collisionRole:'quay-contact',entityId:id};root.add(o);return o;};
+ // Rubber pad spans below the quay cap and remains on the seaward edge.
+ const pad=make(bx,m.rubber,'shore.fender.rubber_pad',[x,-.405,z-.035],[.30,.72,.18]);
+ // A steel backplate and two clamp shoes make the mounting direction legible.
+ make(bx,m.iron,'shore.fender.backplate',[x,-.405,z+.12],[.36,.78,.045]);
+ for(const y of [-.705,-.105])make(bx,m.iron,'shore.fender.clamp',[x,y,z+.105],[.39,.055,.16]);
+ root.userData.dimensions={pad:[.30,.72,.18],bottomY:-.765,topY:-.045,quayTopY:0,edgeZ:z-.035};
+ root.userData.collision={type:'mesh-box',mesh:pad.name,dimensions:[.30,.72,.18],center:[x,-.405,z-.035],active:true};
+ if(entity?.fender){entity.fender.center=[x,-.405,z-.035];entity.fender.assemblyId=id;entity.fender.meshName=pad.name;entity.fender.collision={type:'mesh-box',mesh:pad.name,dimensions:[.30,.72,.18],center:[x,-.405,z-.035],active:true};}
+ return root;
+}
 function rock(x,y,z,a,b,c,mat=m.rock){inst(rocks[Math.floor(R()*rocks.length)],mat,x,y,z,a,b,c,new T.Quaternion().setFromEuler(new T.Euler(rr(-.4,.4),rr(0,6.28),rr(-.35,.35))));}
 // V2 terrain: independent broad terrain masses and working waterfronts; not a row of miniature conical mountains.
 const {seg,rings,pos,basePos,colors,uv,idx,v41Refined,v41RefinementReport}=ctx.takeTerrain48?.(s,face)||field48.compute();
@@ -1562,7 +1584,7 @@ for(let i=0;i<85;i++){let x=rr(-w*.84,w*.84),z=rr(47,cy+d*.92),q=surface(x,z);if
 
 function deck(x,z,wx,wz,wood=false){box(x,-.27,z,wx,.54,wz,wood?m.darkwood:m.stone);box(x,-.055,z,wx,.11,wz,wood?m.wood:m.wet);for(let j=1;j<wz;j+=wood?.8:2.4)box(x,.003,z-wz/2+j,wx,.009,.015,wood?m.darkwood:m.stone);for(let i=-wx/2+1;i<wx/2;i+=4)for(let zz of [z-wz/2+.55,z+wz/2-.55])box(x+i,-1.1,zz,.31,1.75,.31,wood?m.darkwood:m.stone);if(wood)for(let i=-wx/2+1;i<wx/2-2;i+=4)beam([x+i,-1.95,z-wz/2+.6],[x+i+2,-.35,z-wz/2+.6],.13,m.darkwood);}
 function rail(x1,z1,x2,z2,y=0,mat=m.iron){let dx=x2-x1,dz=z2-z1,n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/2.2)),wood=s===1;if(wood)mat=coastalFinish('trim');else if((s===4||s===6)&&mat===m.iron)mat=portFinish('coat',0x526367,'EP07 V11 marine safety rail');for(let i=0;i<=n;i++){let x=x1+dx*i/n,z=z1+dz*i/n;if(wood)beam([x,y,z],[x,y+1.03,z],.10,mat);else pipe([x,y,z],[x,y+1.03,z],.055,mat);}if(wood){beam([x1,y+1.03,z1],[x2,y+1.03,z2],.10,mat);beam([x1,y+.52,z1],[x2,y+.52,z2],.078,mat);}else{pipe([x1,y+1.03,z1],[x2,y+1.03,z2],.045,mat);pipe([x1,y+.52,z1],[x2,y+.52,z2],.035,mat);}}
-function bollard(x,z){cyl(x,.11,z,.17,.22,m.iron);cyl(x,.28,z,.115,.28,m.iron);cyl(x,.44,z,.19,.05,m.rust);}
+function bollard(x,z,withFender=true){cyl(x,.11,z,.17,.22,m.iron);cyl(x,.28,z,.115,.28,m.iron);cyl(x,.44,z,.19,.05,m.rust);if(!withFender)return null;const id=`s${s}${f}.fender.${shoreEntities.length}`;const row={id,kind:'quay-mooring-bollard',station:s,face:f,center:[x,.44,z],fender:{material:'rubber',dimensions:[.30,.72,.18],center:[x,-.405,z-.035],role:'black-contact-bumper',collision:'mesh',collisionShape:'box',structuralRole:'quay-contact'} };shoreEntities.push(row);return row;}
 function roof(x,y,z,w,d,rise,mat){let u=w/2+.38,v=d/2+.33,p=[-u,0,-v,u,0,-v,-u,0,v,u,0,v,-u,rise,0,u,rise,0],id=[0,5,1,0,4,5,4,3,5,4,2,3,0,2,4,1,5,3,0,1,3,0,3,2],uv=[0,0,1,0,0,1,1,1,0,.5,1,.5];let ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(p,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(id);ge=ge.toNonIndexed();ge.computeVertexNormals();let o=mesh(ge,mat,'pitched roof');o.position.set(x,y,z);for(let a of [-1,1])beam([x-u,y,z+a*v],[x+u,y,z+a*v],.08,m.darkwood);beam([x-u,y+rise,z],[x+u,y+rise,z],.09,m.steel);for(let x0=x-u+.25;x0<x+u;x0+=.85)for(let sign of [-1,1])beam([x0,y+rise+.02,z],[x0,y+.025,z+sign*v],.027,m.darkwood);}
 function gable(x,y,z,w,d,rise,mat,wall,realSkin=false){let u=w/2+.3,v=d/2+.28,p=[-u,0,-v,u,0,-v,-u,0,v,u,0,v,0,rise,-v,0,rise,v],ids=[0,5,4,0,2,5,1,5,3,1,4,5],uv=[0,0,1,0,0,1,1,1,.5,0,.5,1];let ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(p,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(ids);ge=ge.toNonIndexed();ge.computeVertexNormals();let a=mesh(ge,mat,'gable roof');a.position.set(x,y,z);
 for(let zz of [-d/2,d/2]){let p2=[-w/2,0,zz,w/2,0,zz,0,rise,zz],gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(p2,3));gg.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,.5,1],2));gg.setIndex(zz<0?[0,2,1]:[0,1,2]);gg.computeVertexNormals();let o=mesh(gg,wall,'gable end');o.position.set(x,y,z);}for(let zz=z-v+.3;zz<z+v;zz+=.7){const ky=realSkin?-.092:.025,ey=realSkin?-.092:.01;beam([x,y+rise+ky,zz],[x-u,y+ey,zz],.032,m.darkwood);beam([x,y+rise+ky,zz],[x+u,y+ey,zz],.032,m.darkwood);}beam([x,y+rise+.035,z-v],[x,y+rise+.035,z+v],.10,m.steel);}
@@ -3158,10 +3180,17 @@ for(let i=-qw/2+2;i<qw/2-1;i+=6)if(Math.abs(i)>3.5){
  let sx=B?1:-1;if(s===3&&Math.abs(i-sx*33.1)<4.1)continue;let x=i;
  if(s===5&&B&&Math.abs(i-4)<.01)x=7.35;
  // Preserve the mooring pair but clear the actual independent passenger landing.
- if(Math.abs(x-(B?-3.85:3.85))<1.25)x=(B?-1:1)*(s===4&&B?8.6:6.4);
+ // Both faces use the same physical passenger landing x=+3.85. The B
+ // gravity flip changes height, not the transverse berth datum. Keep the
+ // black rubber bollard/fender pair outside that 1.6m bridge envelope on
+ // both faces so the landing has a real foot-width connection.
+ // Keep every fender assembly outside the full passenger interface width,
+ // including the negative-x side where the old loop could place one at -2m.
+ // Preserve its lateral side while moving it to a service berth.
+ if(Math.abs(x)<4.2)x=(x<0?-1:1)*(s===4&&B?8.6:6.4);
  // Original mooring pair relocated outside actual watergate emergence lane, not removed.
  if(s===1&&Math.abs(x-(B?15:-15))<.01)x=B?10.2:-10.2;
- bollard(x,20.62);box(x,-.39,19.94,.18,.65,.18,m.rubber);
+ const shoreEntity=bollard(x,20.62,true);dockFenderAssembly(x,19.94,shoreEntity);
 }
 for(let x of [-qw/2+.3,qw/2-.3]){if(s===1&&Math.sign(x)===(B?1:-1)){rail(x,20.45,x,22.95,0,m.darkwood);rail(x,27.05,x,28.8,0,m.darkwood);}else rail(x,20.45,x,28.8,0,s<=3?m.darkwood:m.iron);}
 for(let i=-2.4;i<=2.4;i+=.6)box(i,.007,20.27,.018,.012,.3,m.darkwood);
@@ -3636,7 +3665,8 @@ else if(s===3){
  // end-grain and board faces meet. Its continuous bearing face is a real
  // 1.56 x 2.26m cap over the original joist/deck, not a hidden nav surface.
  box(sx*44.0,.119,34,1.56,.084,2.26,fishingTimber('board',3));
- bollard(...[PP(.72,-sx*2.02)[0],PP(.72,-sx*2.02)[2]]);
+ const sideMooring=PP(.72,-sx*2.02),sideBollard=bollard(sideMooring[0],sideMooring[2],true);
+ dockFenderAssembly(sideMooring[0],sideMooring[2]-.68,sideBollard);
  // Two moored open skiffs on the seaward side of the outer end. All
  // positions follow the true pier vector; both remain outside ferry sweep.
  // Shared real low landing and continuous marine stair. All components
@@ -5319,7 +5349,7 @@ else if(s===6){
  stonePier(sx*50,(pierSeaEnd+pierLandEnd)/2,10.3,pierLandEnd-pierSeaEnd,.03,B?-3.2:-2.65,true);
  rail(sx*50-4.9,pierSeaEnd+.15,sx*50-4.9,30.8,.03);rail(sx*50+4.9,pierSeaEnd+.15,sx*50+4.9,30.8,.03);
  rail(sx*50-4.9,pierSeaEnd+.15,sx*50+4.9,pierSeaEnd+.15,.03);
- for(let z=pierSeaEnd+.70;z<30;z+=5.1)bollard(sx*50-4.15,z);
+ for(let z=pierSeaEnd+.70;z<30;z+=5.1){const sideBollard=bollard(sx*50-4.15,z,true);dockFenderAssembly(sx*50-4.15,z-.68,sideBollard);}
  // Separate dielectric marine paint / bare running head / oxide and concrete base.
  const coat=industrial('paint',0x4b6064,'S6 V9 weathered steel coat'),head=industrial('steel',0x899699,'S6 V9 bare steel rail head'),oxide=industrial('rust',0x6f5748,'S6 V9 marine oxide'),jamb=industrial('paint',0x536568,'S6 V9 dark painted framing'),
  wallCladding=industrial('paint',0x788480,'S6 V9 weathered sheet cladding'),wallPlinth=industrial('concrete',0x74827e,'S6 V9 cargo splash plinth');
@@ -6453,5 +6483,9 @@ if(s===6&&cargoDemo&&ctx.castFactory&&window.EP07WarehouseOperationV42){
  workRoute('cargo-live-pack-front',[P.points.packWait,P.points.pack]);
  workRoute('cargo-live-shelf-front',[P.points.shelfWait,P.points.shelf]);
 }
-g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};return {group:g,anchors,surfaceHeight:s1Cliff42?((x,z)=>z>81?(surface(x,z,false,true,false)?.y??height(x,z)):height(x,z)):height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null),...(netWashDemo?{netWashDemo}:null)};
+anchors.shoreEntities=shoreEntities;
+g.userData={...g.userData,station:s,face:f,localGravity:[0,-1,0],anchors,faceBounds:{x:[-w,w],z:[19,cy+d],y:[B?-3.20:-2.8,h]}};
+ const shoreConnection=window.EP07ShoreConnection?.attachIsland?.(g,s,f,anchors)||null;
+ const walkProvider=window.EP07IslandWalkManifest?.attach?.(g,s,f,anchors)||null;
+ return {group:g,anchors,walkProvider,walkManifest:walkProvider?.manifest,shoreConnection,surfaceHeight:s1Cliff42?((x,z)=>z>81?(surface(x,z,false,true,false)?.y??height(x,z)):height(x,z)):height,...(factoryFlow?{factoryFlow}:null),...(cargoDemo?{cargoDemo}:null),...(netWashDemo?{netWashDemo}:null)};
 };})();
