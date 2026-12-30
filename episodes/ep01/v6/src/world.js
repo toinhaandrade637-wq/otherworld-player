@@ -679,7 +679,8 @@
         // offset left most sections floating above the cloth with a 1.24mm
         // cord radius. Keep radius/path construction unchanged; embed the
         // cord by a modest real sewing allowance instead of a hovering wire.
-        const seamOffset=new URLSearchParams(globalThis.location?.search||'').get('sofaSeam')==='1'?.00038:.00112;
+        const seamSetting=new URLSearchParams(globalThis.location?.search||'').get('sofaSeam');
+        const seamOffset=seamSetting==='0'||seamSetting==='legacy'?.00112:.00038;
         for(let j=0;j<seg;j++){const ix=row*(seg+1)+j,p=new T.Vector3().fromBufferAttribute(a,ix),normal=new T.Vector3().fromBufferAttribute(n,ix).normalize();pts.push(p.addScaledVector(normal,seamOffset));}
         const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),112,.00124,7,true),piping);
         m.name='sofaSeatStitchedPerimeter';m.position.copy(cushion.position);m.quaternion.copy(cushion.quaternion);m.castShadow=m.receiveShadow=true;sofa.add(m);
@@ -1917,7 +1918,15 @@
         const back=new T.Mesh(g,backMat);back.castShadow=back.receiveShadow=true;back.name='eggChairBackCushion';grp.add(back);
         // Tiny upholstery fastening tabs actually bridge the rear lining.
         for(const x of [-.18,.18])for(const y of [.50,.77]){
-          const z=-Math.sqrt(Math.max(.001,ir*ir-x*x-(y-yg)*(y-yg)));box(.036,.044,.007,panMat,x,y,z+.001,0,grp).name='eggChairBackMount';
+          const posterior=(xx,yy)=>-Math.sqrt(Math.max(.001,ir*ir-xx*xx-(yy-yg)*(yy-yg)));
+          const z=posterior(x,y),geo=new T.BoxGeometry(.036,.044,.007,4,4,1),p=geo.attributes.position;
+          // The original flat 36x44mm tab partly floated across the
+          // doubly curved shell/foam. Thermoform the same 7mm tab to
+          // the existing liner at each vertex; its center, footprint,
+          // upholstery, seat geometry and exterior envelope are unchanged.
+          for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+posterior(x+p.getX(i),y+p.getY(i))-z);
+          p.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
+          const tab=new T.Mesh(geo,panMat);tab.position.set(x,y,z+.001);tab.castShadow=tab.receiveShadow=true;tab.name='eggChairBackMount';grp.add(tab);
         }
         grp.userData.ergonomics={outerRadius:r,innerRadius:ir,shellCenterY:yg,openTiltDegrees:12,nominalSeatWidth:.624,nominalSeatDepth:.525,seatPanY:seatDeckY,seatCentroidY:.405,seatPitchDegrees:seatTilt*180/PI,oneOpening:true};
         // The shell is actually held in a metal swivel collar and base.

@@ -1,0 +1,56 @@
+{
+ "scope":"Actual deployed R31 ordinary cloud-browser terminal observations, one session. Not a pre-rendered poster claim; no GPU FPS or full scene/game acceptance. Actual browser screenshots were inspected but local screenshot bytes were not exported.",
+ "commit":"e066b3bf46c93811f97b64a6e833e96d42fa354f",
+ "tree":"348fa037731ba33422cc05aaac051b3ac89064c7",
+ "httpExact9":true,
+ "entry":"https://toinhaandrade637-wq.github.io/otherworld-player/#ep01",
+ "child":"episodes/ep01/v6/index.html?v=ep01-r31-20261230",
+ "ordinaryQuery":true,
+ "quality":"流畅 (existing setting unchanged)",
+ "observedHeader":"R31 · 材质分段生成与猫爪复核",
+ "boot":{
+  "staticPosterInitiallyVisible":true,
+  "observedStages":["正在载入狸花猫与骨骼…","正在配置狸花猫表面与毛发…","正在生成木纹、织物与墙面材质…","正在准备首个真实三维画面…"],
+  "intermittentFailures":["Page.getFrameTree timed out (~10 s)","Page.getLayoutMetrics timed out (~20 s)"],
+  "intermediateStageLabelsNotIndividuallyCaptured":true,
+  "actualFirstFrameObserved":true,
+  "actualFirstFrameWitness":"Static loading poster gone; first frame depicts live brown-black short-haired tabby unlike prior gray poster, actual six characters and room lit, 50 real camera cards, quality selector and walk controls enabled.",
+  "priorR29LastStagePassed":true,
+  "notClaimed":"No causality benchmark or guarantee the prior R29 browser timeout is universally resolved. No measured cold-load duration; no repeated runs."
+ },
+ "directorFilmstrip": {
+  "initial":"actual default 01-01 · 14 mm 棋垫上仰看 (cat near green mat)",
+  "action":"clicked actual twentieth film card 猫 · 胡须与眼神, no route panel",
+  "actualResult":"Close-up actual brown/black short-haired tabby in pink-chair region; whiskers and eyes visible; correct selected card 20/50. Previously R28 filmstrip alone had shown only pink chair.",
+  "verified":true,
+  "ordinaryCamera":"clicked 入口 · 电视墙, room brightly rendered and cat still right lower region, visual context unchanged rather than moving back to cold-open position",
+  "liveAndActiveWalkStatePreservation":"Native source contract evidence separate; no full live-game state check in this browser session."
+ },
+ "humanWalk":{
+  "actualMode":"1.55m eye height, 1.35m/s",
+  "startXZ":[-0.48,3.86],
+  "afterActualPadForwardXZ":[-0.48,3.60],
+  "afterPhysicalKeyboardW300msXZ":[-0.47,3.42],
+  "displayedDisplacementApproxMetres":0.4403,
+  "actualViewChanged":true,
+  "actualExitConfirmed":true
+ },
+ "additionalViews":{
+  "door":"Actual closed double wooden doors with black recessed pulls, silver central elongated motif and faint gray snake. Direct camera central seam continuous; oblique chair view white seam dotted and micro desk view emblem visibly fragmented. Depth/overlap appearance suspect; exact GPU cause unverified.",
+  "orangeChair":"Actual horizontal thick seat and curved back with textile, separated from door by floor space. Outer orange shell still has sharp glossy plastic-like highlight; material candidate requires real follow-up.",
+  "desk":"Actual broad thick timber slab with independent two pale stone supports, visible lamp, papers, books, wooden model and chairs behind; no obvious former melted desk silhouette from this view. Not a close-up actual cane A/B.",
+  "microWalk":{
+   "actualMode":"3cm eye height from desk camera, 0.10m/s",
+   "startXZ":[2.40,0.60],
+   "afterActualPadForwardXZ":[2.42,0.60],
+   "displayedDisplacementApproxMetres":0.02,
+   "actualViewChanged":true,
+   "actualExitConfirmed":true,
+   "witness":"Rug surface, two desk supports, underside and small mechanism props at apparent miniature scale; no full route / moving cat collision acceptance."
+  }
+ },
+ "console":{"last30Captured":"One Three.js multiple instances warning and extension metadata errors; no page shader/texture/context error observed in this window. Not a complete startup log."},
+ "optionalComparatorsNotStarted":true,
+ "actualTabClosedAndReleased":true,
+ "result":"R31 current ordinary deployment actual first frame, filmstrip semantic cat camera, bright room and short human/micro walk both verified. Current door oblique artifact and chair/other aesthetics remain WIP. Full actual game, long routes and optional material A/B not verified."
+}

@@ -29,7 +29,8 @@ export async function loadCat(observer=null){
   // The old Maine Coon UV grade must not be applied to this new atlas.
   root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;for(const mat of Array.isArray(o.material)?o.material:[o.material]){mat.envMapIntensity=.38;mat.metalness=0;mat.roughness=Math.max(.82,mat.roughness??.95);}}});
   const mix=new T.AnimationMixer(root),actions=Object.fromEntries(catAnimations.map(a=>[a.name,mix.clipAction(a)]));
-  let mode='',routeGaitEnabled=new URLSearchParams(globalThis.location?.search||'').get('catGait')==='route',routeTerrainEnabled=new URLSearchParams(globalThis.location?.search||'').get('catTerrain')==='footprint';
+  const gaitQuery=new URLSearchParams(globalThis.location?.search||''),exactRoute=gaitQuery.getAll('catGait').length===1&&gaitQuery.get('catGait')==='route';
+  let mode='',routeGaitEnabled=exactRoute,routeTerrainEnabled=exactRoute&&gaitQuery.getAll('catTerrain').length===1&&['footprint','rearClear'].includes(gaitQuery.get('catTerrain'));
   const v=(x,y,z)=>new T.Vector3(x,y,z);
   const thirdPressCalibration=new Map(),directorPressCalibration=new Map();let pressMesh=null,pressVertices=null,lastPressProof=null,idleChainBase=null,thirdWasActive=false;
   const idleBones=Object.values(bones);

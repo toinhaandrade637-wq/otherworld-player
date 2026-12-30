@@ -1,0 +1,12 @@
+--- a/episodes/ep01/v6/src/world.js
++++ b/episodes/ep01/v6/src/world.js
+@@ -679,7 +679,8 @@
+         // offset left most sections floating above the cloth with a 1.24mm
+         // cord radius. Keep radius/path construction unchanged; embed the
+         // cord by a modest real sewing allowance instead of a hovering wire.
+-        const seamOffset=new URLSearchParams(globalThis.location?.search||'').get('sofaSeam')==='1'?.00038:.00112;
++        const seamSetting=new URLSearchParams(globalThis.location?.search||'').get('sofaSeam');
++        const seamOffset=seamSetting==='0'||seamSetting==='legacy'?.00112:.00038;
+         for(let j=0;j<seg;j++){const ix=row*(seg+1)+j,p=new T.Vector3().fromBufferAttribute(a,ix),normal=new T.Vector3().fromBufferAttribute(n,ix).normalize();pts.push(p.addScaledVector(normal,seamOffset));}
+         const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),112,.00124,7,true),piping);
+         m.name='sofaSeatStitchedPerimeter';m.position.copy(cushion.position);m.quaternion.copy(cushion.quaternion);m.castShadow=m.receiveShadow=true;sofa.add(m);

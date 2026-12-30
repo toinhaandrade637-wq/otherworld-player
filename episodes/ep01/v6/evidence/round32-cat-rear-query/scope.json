@@ -1,0 +1,69 @@
+{
+  "baseCommit": "e066b3bf46c93811f97b64a6e833e96d42fa354f",
+  "scope": "R31 historical literal old/fixed/explicit forced actual native current extracted four knots; fixed production R32 selector and ESM current source; current R32 world sofa seam and four hidden chair backing tabs differ, NOT R32 full room.",
+  "sourceSHA256": {
+    "episodes/ep01/v6/src/main.js": "85e9cf52cdc41dbdfa07a9acb6f3e2e40e83a7fd861d092c551c02d722779d62",
+    "episodes/ep01/v6/src/world.js": "31c542ffbf66be05b5e8fb7ab00f0121abb422a1d14c8a8e0fb7dea7800b99e3",
+    "episodes/ep01/v6/src/prop-finishes.js": "6bf0e5c4b244faf46b3c385de9b1f2c3cff46e00058b379ba20dedb150fc22ea",
+    "episodes/ep01/v6/src/layout.js": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e",
+    "episodes/ep01/v6/src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "episodes/ep01/v6/src/stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "episodes/ep01/v6/src/tabby-domestic.js": "910400bcf1b6d931043ae27cf7f627467c9a03f2fe7064328086155673fbe333",
+    "episodes/ep01/v6/src/vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js": "17f14bd844ed5d2833c7048efeb6b29c01dea7e38e5a3a4646bee0a502c27e29",
+    "episodes/ep01/v6/src/vendor/cat-retarget-support-route-terrain-rear-clearance.js": "1b5390ec68c255a23dae8f27106498c035319c9408526416ea6b42b8039aa862",
+    "portal.js": "21ddd7a6bd35f3c812079c9428d73ae89c3fe487c00f50f1d758fd6d0d6a4308"
+  },
+  "metrics": {
+    "actualQuerySamplesPerMode": 15,
+    "publishedRear": {
+      "terrainActive": 0,
+      "properCrossings": 3593,
+      "containedVertices": 13
+    },
+    "fixedRearLiteral": {
+      "terrainActive": 15,
+      "properCrossings": 0,
+      "containedVertices": 0,
+      "rearCorrectionSamples": 7
+    },
+    "historicalForcedEquivalent": {
+      "actualFullSkinAndProofExactSamples": 15,
+      "properCrossings": 0,
+      "containedVertices": 0
+    },
+    "default": {
+      "gait": 0,
+      "terrain": 0,
+      "terminal": 0,
+      "properCrossings": 341,
+      "containedVertices": 1
+    },
+    "routeOnly": {
+      "gait": 15,
+      "terrain": 0,
+      "properCrossings": 3593,
+      "containedVertices": 13
+    },
+    "footprint": {
+      "gait": 15,
+      "terrain": 15,
+      "properCrossings": 115,
+      "containedVertices": 0
+    },
+    "settle": {
+      "gait": 0,
+      "terrain": 0,
+      "terminal": 2,
+      "properCrossings": 341,
+      "containedVertices": 1
+    },
+    "currentSelectorCases": 4546,
+    "currentESMLoaders": 7
+  },
+  "notes": [
+    "Historical forced test intentionally calls setters; actual old/fixed literal tests do not.",
+    "Default and route-only early terrain collisions remain; fixed rearClear remains optional, no default or full game claim.",
+    "Current portal forwards exact rearClear pair and exact settle only; route-only opt-in is direct scene URL, not #ep01 portal path.",
+    "R32 world sofa seam and four chair backing tabs changed independently, actual prop-finishes/layout/story/closed-skin/knot source unchanged. No heavy current full-room or GPU evidence."
+  ]
+}

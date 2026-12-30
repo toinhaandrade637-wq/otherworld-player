@@ -66,7 +66,7 @@
   const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
   const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
   const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
-  const useRearClearance=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="rearClear";
+  const useRearClearance=useRouteGait&&new URLSearchParams(location.search).getAll("catGait").length===1&&new URLSearchParams(location.search).getAll("catTerrain").length===1&&new URLSearchParams(location.search).get("catTerrain")==="rearClear";
   const useTerminalSettle=useDomesticCat&&new URLSearchParams(location.search).getAll("catGait").length===1&&new URLSearchParams(location.search).get("catGait")==="settle"&&new URLSearchParams(location.search).getAll("catTerrain").length===0;
   const useTurnGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="turn";
   // Transport callbacks are informational only. With optional boot overlap
@@ -86,7 +86,7 @@
     };
     await bootStage('cat-'+event.phase,labels[event.phase]||'正在载入狸花猫与骨骼…');
   }
-  async function loadRiggedCat(){return await (await import(useTerminalSettle?"./vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js?v=settle-9d6b996fabc7":useRearClearance?"./vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js?v=rear-clear-v6-ad8ec826a5f8":useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-076d147f69f5":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-8fd76cc43863":useTurnGait?"./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=turn-52cba33f4196":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-23c71e4eaaae":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&new URLSearchParams(location.search).get("catProgress")!=="0"?catBootProgress:null);}
+  async function loadRiggedCat(){return await (await import(useTerminalSettle?"./vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js?v=settle-9d6b996fabc7":useRearClearance?"./vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js?v=rear-clear-v7-17f14bd844ed":useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-076d147f69f5":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-8fd76cc43863":useTurnGait?"./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=turn-52cba33f4196":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-23c71e4eaaae":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&new URLSearchParams(location.search).get("catProgress")!=="0"?catBootProgress:null);}
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;

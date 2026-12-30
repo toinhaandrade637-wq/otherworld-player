@@ -1,0 +1,522 @@
+{
+  "scope": "actual production local sofa seat/back cross-section rays at physical sitting heights; current upholstery and bearing geometry, reference only used privately; no actor ergonomics rating or raster claim",
+  "worldSHA": "55990f15c7848c75221e37dce45aaf4eb45c960d8e4b4f66e00b105d984d58c6",
+  "rows": [
+    {
+      "i": 0,
+      "center": [
+        -4.18,
+        0.295,
+        1.42
+      ],
+      "seatCrown": 0.5059999954700469,
+      "seatHeightAboveRug": 0.4999999954700469,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.4920802497109156,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": null,
+          "upperBack": null,
+          "usableDepth": null,
+          "backReclineAngle": null
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.49220628118201404,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.18854210932548038,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "upperBack": {
+            "x": 0.2887897799462652,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "usableDepth": 0.6807483905074945,
+          "backReclineAngle": 36.59666881387504
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.4908877309977653,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.1441090032079395,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "upperBack": {
+            "x": 0.18891838267319688,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "usableDepth": 0.6349967342057048,
+          "backReclineAngle": 18.362106325120248
+        }
+      ],
+      "frontEdgeHeight": 0.46099999547004694,
+      "backHeight": 0.2700000045299531
+    },
+    {
+      "i": 1,
+      "center": [
+        -4.5,
+        0.298,
+        0.75
+      ],
+      "seatCrown": 0.49149999725818644,
+      "seatHeightAboveRug": 0.48549999725818643,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.4277705342686208,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.09654195560225289,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "upperBack": {
+            "x": 0.13602313205307204,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "usableDepth": 0.5243124898708736,
+          "backReclineAngle": 16.30172569390068
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.4277560185785744,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.10247326159503992,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "upperBack": {
+            "x": 0.14246703457404097,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "usableDepth": 0.5302292801736144,
+          "backReclineAngle": 16.501931814132117
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.4275001457899162,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.09539436428854207,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "upperBack": {
+            "x": 0.13666330860046721,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "usableDepth": 0.5228945100784582,
+          "backReclineAngle": 16.998176651802666
+        }
+      ],
+      "frontEdgeHeight": 0.44649999725818645,
+      "backHeight": 0.2845000027418136
+    },
+    {
+      "i": 2,
+      "center": [
+        -4.42,
+        0.301,
+        0.05
+      ],
+      "seatCrown": 0.49449999725818633,
+      "seatHeightAboveRug": 0.4884999972581863,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.4450108017891577,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.1131674791404918,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "upperBack": {
+            "x": 0.16107402615597025,
+            "name": "sofaTailoredBackPanel1"
+          },
+          "usableDepth": 0.5581782809296495,
+          "backReclineAngle": 19.537906861747885
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.4462851210419637,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.15822501175986461,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "upperBack": {
+            "x": 0.23983105822738549,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.6045101328018283,
+          "backReclineAngle": 31.152510034924436
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.44621438399120505,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.11756951330155457,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "upperBack": {
+            "x": 0.1640380000162055,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.5637838972927596,
+          "backReclineAngle": 18.994027184595407
+        }
+      ],
+      "frontEdgeHeight": 0.44949999725818635,
+      "backHeight": 0.2815000027418137
+    },
+    {
+      "i": 3,
+      "center": [
+        -4.02,
+        0.295,
+        -0.62
+      ],
+      "seatCrown": 0.48849999725818644,
+      "seatHeightAboveRug": 0.48249999725818643,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.46394524643564694,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.11644341836407673,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "upperBack": {
+            "x": 0.15456540737881755,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.5803886647997236,
+          "backReclineAngle": 15.768889246429048
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.4650806815873875,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.12247124455513564,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "upperBack": {
+            "x": 0.1604666697320497,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.5875519261425232,
+          "backReclineAngle": 15.71912869841866
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.4636981046592239,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.12402678542569344,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "upperBack": {
+            "x": 0.16231860152648336,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.5877248900849174,
+          "backReclineAngle": 15.83562107631411
+        }
+      ],
+      "frontEdgeHeight": 0.44349999725818645,
+      "backHeight": 0.2875000027418136
+    },
+    {
+      "i": 4,
+      "center": [
+        -3.35,
+        0.298,
+        -1.22
+      ],
+      "seatCrown": 0.4914999972581863,
+      "seatHeightAboveRug": 0.4854999972581863,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.49966859964309984,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.1505979762208095,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "upperBack": {
+            "x": 0.19772525808721536,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.6502665758639093,
+          "backReclineAngle": 19.24363379280604
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.4995664813207056,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.19257205900765623,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "upperBack": {
+            "x": 0.2763119710848927,
+            "name": "sofaTailoredBackPanel2"
+          },
+          "usableDepth": 0.6921385403283618,
+          "backReclineAngle": 31.811146982706557
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.49851352084650447,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.1432863539397475,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "upperBack": {
+            "x": 0.18996203671387968,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "usableDepth": 0.641799874786252,
+          "backReclineAngle": 19.07261157800714
+        }
+      ],
+      "frontEdgeHeight": 0.44649999725818634,
+      "backHeight": 0.2845000027418137
+    },
+    {
+      "i": 5,
+      "center": [
+        -2.7,
+        0.301,
+        -1.48
+      ],
+      "seatCrown": 0.49449999725818644,
+      "seatHeightAboveRug": 0.48849999725818644,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.4628861393961575,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.12067365349556204,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "upperBack": {
+            "x": 0.16197578776338972,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "usableDepth": 0.5835597928917196,
+          "backReclineAngle": 17.01105816148909
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.4635687987856369,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.12422428573290684,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "upperBack": {
+            "x": 0.16449520831834577,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "usableDepth": 0.5877930845185437,
+          "backReclineAngle": 16.61000678167485
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.46363865114850633,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.10047275149922318,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "upperBack": {
+            "x": 0.1413645058758469,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "usableDepth": 0.5641114026477295,
+          "backReclineAngle": 16.851659501656563
+        }
+      ],
+      "frontEdgeHeight": 0.44949999725818646,
+      "backHeight": 0.2815000027418136
+    },
+    {
+      "i": 6,
+      "center": [
+        -2.08,
+        0.295,
+        -1.35
+      ],
+      "seatCrown": 0.4884999972581863,
+      "seatHeightAboveRug": 0.4824999972581863,
+      "depth": [
+        {
+          "sectionZ": -0.14,
+          "front": {
+            "x": -0.40061182262285744,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": {
+            "x": 0.10184144432779903,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "upperBack": {
+            "x": 0.1414834366157013,
+            "name": "sofaTailoredBackPanel3"
+          },
+          "usableDepth": 0.5024532669506565,
+          "backReclineAngle": 16.36458025230157
+        },
+        {
+          "sectionZ": 0.001,
+          "front": {
+            "x": -0.4022175964318035,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": null,
+          "upperBack": null,
+          "usableDepth": null,
+          "backReclineAngle": null
+        },
+        {
+          "sectionZ": 0.14,
+          "front": {
+            "x": -0.40133359800273655,
+            "name": "sofaUpholsterySeat"
+          },
+          "back": null,
+          "upperBack": null,
+          "usableDepth": null,
+          "backReclineAngle": null
+        }
+      ],
+      "frontEdgeHeight": 0.44349999725818634,
+      "backHeight": 0.2875000027418137
+    }
+  ],
+  "support": [
+    {
+      "center": [
+        -4.18,
+        0.032,
+        1.42
+      ],
+      "samples": 74,
+      "minEmbed": 0.0014999981510105953,
+      "maxEmbed": 0.0015000014607449014,
+      "floorGap": -5.364418024372819e-10
+    },
+    {
+      "center": [
+        -4.5,
+        0.032,
+        0.75
+      ],
+      "samples": 74,
+      "minEmbed": 0.0013778501304232138,
+      "maxEmbed": 0.0017785079479217675,
+      "floorGap": -5.364418024372819e-10
+    },
+    {
+      "center": [
+        -4.42,
+        0.032,
+        0.05
+      ],
+      "samples": 74,
+      "minEmbed": 0.0014999991086132591,
+      "maxEmbed": 0.0015000008520799218,
+      "floorGap": -5.364418024372819e-10
+    },
+    {
+      "center": [
+        -4.02,
+        0.032,
+        -0.62
+      ],
+      "samples": 74,
+      "minEmbed": 0.0014999991216390618,
+      "maxEmbed": 0.0015000009231126016,
+      "floorGap": -5.364418024372819e-10
+    },
+    {
+      "center": [
+        -3.35,
+        0.032,
+        -1.22
+      ],
+      "samples": 74,
+      "minEmbed": 0.0010888005545802715,
+      "maxEmbed": 0.0017516333239684378,
+      "floorGap": -5.364418024372819e-10
+    },
+    {
+      "center": [
+        -2.7,
+        0.032,
+        -1.48
+      ],
+      "samples": 74,
+      "minEmbed": 0.0014999991588971612,
+      "maxEmbed": 0.0015000008216810717,
+      "floorGap": -5.364418024372819e-10
+    },
+    {
+      "center": [
+        -2.08,
+        0.032,
+        -1.35
+      ],
+      "samples": 74,
+      "minEmbed": 0.0014999972549602225,
+      "maxEmbed": 0.0015000022487604708,
+      "floorGap": -5.364418024372819e-10
+    }
+  ]
+}

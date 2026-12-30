@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 91694,
-    "sha256": "c974fb834d2c0011b72fee1150e2cbdaf235b217f109e712c74a43e8b4a70c28"
+    "bytes": 91831,
+    "sha256": "85e9cf52cdc41dbdfa07a9acb6f3e2e40e83a7fd861d092c551c02d722779d62"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -806,8 +806,8 @@
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js",
-    "bytes": 30621,
-    "sha256": "ad8ec826a5f83feb4de61acdd793a0b69c28365ee94a9875429e48ce40358117"
+    "bytes": 30746,
+    "sha256": "17f14bd844ed5d2833c7048efeb6b29c01dea7e38e5a3a4646bee0a502c27e29"
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js",
@@ -896,7 +896,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 187760,
-    "sha256": "55990f15c7848c75221e37dce45aaf4eb45c960d8e4b4f66e00b105d984d58c6"
+    "bytes": 188522,
+    "sha256": "31c542ffbf66be05b5e8fb7ab00f0121abb422a1d14c8a8e0fb7dea7800b99e3"
   }
 ]
