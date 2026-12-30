@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {stage} from './stage.js';
+import {stage} from './stage.js?v=1.1';
 import {shots} from './shots.js';
 import {cast,tideSeconds,startState,start,next,act,advance,release,close} from './rules.js';
 import {tours,way,dist,legal,clear,route} from './route.js';
@@ -303,7 +303,7 @@ function snapshot(){
  {id:'light',label:'沿河光线',items:[btn('light:night','夜景',!s.day),btn('light:day','日景',s.day)]},
  {id:'route',label:'人物与街道',items:[btn('space:play','六人入市 · 分场排演',mode==='play',mode==='play'),...tours.map(([n],i)=>btn('tour:'+i,n,mode==='tour'&&tourIndex===i,mode==='play'))]},
  {id:'space',label:'实地走位',items:[btn('space:walk',mode==='walk'?'结束步行':'自由步行',mode==='walk',mode==='play'),btn('space:cast','六人和摊主站位',s.figures,mode!=='orbit'),btn('space:plan','动线图',!$('plan').hidden,mode==='orbit'),{type:'info',label:'点「六人入市」排演零币取票、本人登记、清账、看秤和离港。巡市与勘景不修改比赛状态。'}]},
- {id:'settings',label:'画面',items:[btn('settings:reset','机位复位',false,live),btn('settings:gray','灰模对照',view.mono),btn('settings:fast','流畅画质',view.fast),{type:'info',label:'实景采用水面倒影、月光投影与独立材质贴图。流畅档采用顶点光照，低分辨率反射。'}]}
+ {id:'settings',label:'画面',items:[btn('settings:reset','机位复位',false,live),btn('settings:gray','灰模对照',view.mono),btn('settings:fast','流畅画质',view.fast),{type:'info',label:view.renderer.cpu?'当前为 CPU 三维绘制，使用同一套场景、人物和路径，反射与光影简化。关闭流畅画质可提高静帧分辨率。':'实景采用水面倒影、月光投影与独立材质贴图。流畅档采用顶点光照，低分辨率反射。'}]}
  ]};
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>({play:begin,tour:()=>launchTour(0),walk})[b.dataset.act]());
@@ -358,7 +358,7 @@ function shutdown(){
 window.addEventListener('ep06:dispose',shutdown,{once:true});
 window.addEventListener('pagehide',ev=>{if(!ev.persisted)shutdown()});
 window.EP06={get ready(){return ready},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({mode,shot:view.shot.id,active:next(s),state:structuredClone(s),path,feet,auto,walking,rate:rates[rate],remaining,render:{...view.renderer.info.render},camera:view.camera.position.toArray()})};
+ inspect:()=>({mode,shot:view.shot.id,active:next(s),state:structuredClone(s),path,feet,auto,walking,rate:rates[rate],remaining,render:{...view.renderer.info.render,cpu:!!view.renderer.cpu},camera:view.camera.position.toArray()})};
 window.__OWCapture={kind:'ep06',ready:()=>ready,capture};
 view.render(s,0,true);ready=true;$('loading').hidden=true;refresh();
 if(embedded)parent.postMessage({type:'ep06-ready'},location.origin);

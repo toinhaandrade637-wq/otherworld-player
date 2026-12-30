@@ -2,13 +2,14 @@
   "id": "A21",
   "episode": "EP06",
   "title": "织梦 · 梦境集市",
-  "version": "R1",
+  "version": "R1.1",
   "status": "三维分场排演，人物为动作替身",
   "basis": "《人间乐园》V7.4.2 分场剧本、规则与项目文档",
   "entry": "index.html",
   "units": "m",
   "source": "原创程序化场景、材质、道具、人物与实时渲染截图。构图参考项目平面图和六景日夜图。未打包参考原图与剧本。",
   "modules": {
+    "raster.js": "改编自仓库 EP03 R1.1 的 CPU 光栅化，新增集市灯光、河面与动态材质",
     "market.js": "北岸街市、两岸、水门和屋面",
     "fleet.js": "河心双舟、桥面、离港船、三闸与绞索",
     "props.js": "票簿、双联押条、秤、玻璃罐、旧饭桌和蒸汽",
@@ -48,8 +49,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 6062,
-      "sha256": "cba135e9f36a65e4d8bc1f2c9302116d6f83f961f5452862f3ded244fc64b7c1"
+      "bytes": 6836,
+      "sha256": "21b9f743d5b3138d98cd5842c91cf66422c8a6d8ba42912331357ec886364430"
     },
     {
       "path": "company.js",
@@ -63,8 +64,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 2396,
-      "sha256": "b7ce16d2c1f89f377d6d18c0f73de5b6d32a46411a80be87744e1d632e277751"
+      "bytes": 2406,
+      "sha256": "4c91e43e2f9637ba518018fdcedd80612fe0193c736d172fc41c3fdd98216f2b"
     },
     {
       "path": "kit.js",
@@ -73,8 +74,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 19799,
-      "sha256": "083d70035d6038a9264bcfe389ea8bcd5c0a20928ec06f7566b0ef97e469d99b"
+      "bytes": 19990,
+      "sha256": "05e46efac3bc7a54052b46b9989ebf17dc6223c66eaa803faa2d14338fb8cdd9"
     },
     {
       "path": "market.js",
@@ -90,6 +91,11 @@
       "path": "props.js",
       "bytes": 31198,
       "sha256": "f12f877c406bbb074840c43792700cfb9f6c5854505a1ffcce494664705903cb"
+    },
+    {
+      "path": "raster.js",
+      "bytes": 12903,
+      "sha256": "f36b409d949e7fb420564738351a60da1d2a8218e238ea2541c3c29e1b407493"
     },
     {
       "path": "river.js",
@@ -123,8 +129,8 @@
     },
     {
       "path": "stage.js",
-      "bytes": 4419,
-      "sha256": "94da36814de0ac09d00a955ff16da23cf384296efc75cf15783356c777182257"
+      "bytes": 4833,
+      "sha256": "a568a3760a1c1c52738a39a8a35749e340ddba41c544d92a754c90f0be692180"
     },
     {
       "path": "stills/action28.webp",
@@ -165,6 +171,16 @@
       "path": "stills/clay.webp",
       "bytes": 27782,
       "sha256": "99fd2747571545c6685b21720902ad6eb9fdf6e7998d66ff4b2d678b7e4f2f17"
+    },
+    {
+      "path": "stills/cpu-beat28.webp",
+      "bytes": 57682,
+      "sha256": "19c40c448af71f9d8458f0af2c661115a6a05b850595653a7fc6397454c9bc8e"
+    },
+    {
+      "path": "stills/cpu-river.webp",
+      "bytes": 48480,
+      "sha256": "2e8c7cec5a51a498888d0c19d7639f19283e445c09e0d29aaabc910586eacd49"
     },
     {
       "path": "stills/day.webp",

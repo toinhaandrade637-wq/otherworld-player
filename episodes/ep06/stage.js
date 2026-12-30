@@ -1,3 +1,4 @@
+import {raster} from './raster.js';
 import {speed} from './speed.js';
 import * as T from 'three';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
@@ -9,7 +10,13 @@ import {river} from './river.js';
 import {shots} from './shots.js';
 import {company} from './company.js';
 export function stage(canvas){
- const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
+ const opts={antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true};
+ let context=null;
+ if(!new URLSearchParams(location.search).has('cpu')){
+  try{context=canvas.getContext('webgl2',opts)}catch{}
+ }
+ const renderer=context?new T.WebGLRenderer({canvas,context,...opts}):raster(canvas);
+ const cpu=!!renderer.cpu;
  renderer.toneMapping=T.ACESFilmicToneMapping;
  renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.026,290);
@@ -17,14 +24,14 @@ export function stage(canvas){
  const root=new T.Group();scene.add(root);
  const k=kit(root),builds=[market(k),props(k),fleet(k),company(k)];
  k.batch();
- const water=river(scene,k,renderer),gray=new T.MeshStandardMaterial({color:0x939393,roughness:.89});
- const webgl=renderer.getContext(),ext=webgl.getExtension('WEBGL_debug_renderer_info');
- const software=ext&&/swiftshader|llvmpipe/i.test(webgl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+ const water=cpu?{update(){},reflect(){},dispose(){}}:river(scene,k,renderer),gray=new T.MeshStandardMaterial({color:0x939393,roughness:.89});
+ const webgl=context,ext=context&&webgl.getExtension('WEBGL_debug_renderer_info');
+ const software=cpu||ext&&/swiftshader|llvmpipe/i.test(webgl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
  let shot=shots[0],fast=(innerWidth<690||software||location.search.includes('fast'))&&!location.search.includes('full'),mono=false,mode='orbit',dirty=true,last=-50,reflection=true,t=0,prior='',staticLens;
- const choose=speed(scene),hidden=[];
+ const choose=cpu?()=>{}:speed(scene),hidden=[];
  scene.traverse(o=>{if(o.isSprite||o.isPoints||o.material?.alphaTest>0||o.material?.transparent)hidden.push(o)});
  function layout(moving=false){
-  const q=Math.min(devicePixelRatio,Math.sqrt((fast?830000:2300000)/(innerWidth*innerHeight)))*(moving?(fast?(software?.51:.68):.85):1);
+  const q=Math.min(devicePixelRatio,Math.sqrt((cpu?(fast?660000:1480000):fast?830000:2300000)/(innerWidth*innerHeight)))*(moving?(fast?(software?.51:.68):.85):1);
   if(renderer.getPixelRatio()!==q||canvas.width!==Math.floor(innerWidth*q)||canvas.height!==Math.floor(innerHeight*q)){
    renderer.setDrawingBufferSize(innerWidth,innerHeight,q);
    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=reflection=true
@@ -42,7 +49,7 @@ export function stage(canvas){
  function resize(){layout();if(mode==='orbit'&&staticLens)show(shot.id)}
  window.addEventListener('resize',resize);orbit.addEventListener('change',()=>{staticLens=false;dirty=reflection=true});
  function render(s,time,force=false,moving=false){
-  if(!force&&!dirty&&time-last<(moving?.025:software?1.1:fast?.19:.097))return;
+  if(!force&&!dirty&&time-last<(moving?.025:cpu?(s.started?.3:1.2):software?1.1:fast?.19:.097))return;
   t=time;layout(moving&&!force);
   const flags=[s.day,s.closed,s.chairs,s.pawn,s.redeemed,s.steam,s.index,s.watching,s.hoist,s.gate,mono,fast].join();
   if(flags!==prior){prior=flags;renderer.shadowMap.needsUpdate=true;reflection=true}
@@ -55,7 +62,7 @@ export function stage(canvas){
   renderer.shadowMap.needsUpdate ||= moving&&!fast;
   camera.updateMatrixWorld();
   if(!mono&&(force||reflection||time-last>.45)){water.reflect(camera,fast);reflection=false}
-  renderer.render(scene,camera);
+  if(cpu)renderer.render(scene,camera,s,time,moving&&!force);else renderer.render(scene,camera);
   if(mono){scene.overrideMaterial=null;edited.forEach(v=>v.visible=true)}
   last=time;dirty=false
  }

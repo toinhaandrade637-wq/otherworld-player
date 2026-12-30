@@ -3,7 +3,7 @@
 <title>梦境集市 · 织梦 | 人间乐园</title><link rel="icon" href="data:,">
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
 <link rel="stylesheet" href="scene.css">
-<script>if(top!==self)document.documentElement.classList.add('embedded');function failed(error){const p=document.getElementById('loading'); if(!p)return;p.hidden=false;p.innerText='场景加载中断 · '+error+'\n请从仓库的 HTTP 地址打开，并检查 WebGL 2。';if(self!==top)parent.postMessage({type:'ep06-fail',reason:String(error)},location.origin)}
+<script>if(top!==self)document.documentElement.classList.add('embedded');function failed(error){const p=document.getElementById('loading'); if(!p)return;p.hidden=false;p.innerText='场景加载中断 · '+error+'\n请通过 HTTP 打开，并检查浏览器的画布支持。';if(self!==top)parent.postMessage({type:'ep06-fail',reason:String(error)},location.origin)}
 window.addEventListener('error',e=>{if(e.message)failed(e.message)});window.addEventListener('unhandledrejection',e=>failed(e.reason));</script>
 </head><body><canvas id="view" tabindex="0" aria-label="梦境集市三维场景"></canvas>
 <div id="loading">渡灯将明　·　搭建两岸与河心双舟</div>
@@ -16,4 +16,4 @@ window.addEventListener('error',e=>{if(e.message)failed(e.message)});window.addE
  <div id="pad" hidden><button data-move="KeyW">↑</button><button data-move="KeyA">←</button><button data-move="KeyS">↓</button><button data-move="KeyD">→</button></div>
 </section>
 <aside id="plan" hidden><div><b>北岸与河心双舟</b><button id="fold" aria-label="收起">×</button></div><canvas id="diagram" width="960" height="350"></canvas><div id="cast"></div><p>浅色为可通行面，橙线为本段行程。点位显示人物脚下的位置。双印借物和承诺要清账，私人押条单独结算。</p></aside>
-<script type="module" src="main.js"></script></body></html>
+<script type="module" src="main.js?v=1.1"></script></body></html>
