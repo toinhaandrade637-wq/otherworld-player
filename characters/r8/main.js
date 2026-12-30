@@ -575,7 +575,7 @@ bridge.diagnostics=()=>{
  const photos=document.body.classList.contains('photos')
  return {gi:lightSettings.gi,tier:lightSettings.quality,quality:lightSettings.quality!=='performance',
   id:photos?window.folioSelection?.id??id:id,ep:photos?window.folioSelection?.ep??world:world,voice:window.playingVoice?.()||false,mode:photos?'folio':'studio',ready:bridge.ready,pureScene:false,cameraMode:photos?'photo':view===3?'firstPerson':'orbit',
-  reaction:actor&&!photos?acting.report():null,screen:view,yawDeg:Math.round(ang*180/Math.PI),clip:action,moment:time,surface:review.mode?.(),software:sw,draws:renderer.info?.render.calls,triangles:renderer.info?.render.triangles,pixels:[canvas.width,canvas.height],frames:shotCount,elapsed:+canvas.dataset.ms,actorVisible:!photos&&!!actor,visibleActors:photos?0:Number(!!actor),camera:photos?null:camera.position.toArray()}
+  reaction:actor&&!photos?acting.report():null,hero:actor?.root.userData.heroAudit||null,screen:view,yawDeg:Math.round(ang*180/Math.PI),clip:action,moment:time,surface:review.mode?.(),software:sw,draws:renderer.info?.render.calls,triangles:renderer.info?.render.triangles,pixels:[canvas.width,canvas.height],frames:shotCount,elapsed:+canvas.dataset.ms,actorVisible:!photos&&!!actor,visibleActors:photos?0:Number(!!actor),camera:photos?null:camera.position.toArray()}
 }
 if(!gl)document.body.classList.add('cpu')
 else if($('inspection')){

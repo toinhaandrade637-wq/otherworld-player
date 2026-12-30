@@ -8,7 +8,13 @@ const tau=PI*2,clamp=(u,a=0,b=1)=>max(a,min(b,u))
 const lerp=(a,b,k)=>a+(b-a)*k
 function neck(c,base,m){
  const g=group(base,'neck base')
- const skin=m(c.skin,.58),f=c.female?.90:c.id===4?1.07:1
+ const skin=new T.MeshPhysicalMaterial({
+  name:'颈肩 · 肌肤',color:c.skin,roughness:.68,metalness:0,vertexColors:true,
+  side:T.DoubleSide,clearcoat:.028,clearcoatRoughness:.34,ior:1.39,
+  specularIntensity:.24,sheen:.035,sheenRoughness:.62
+ })
+ skin.sheenColor?.setRGB(.40,.11,.08)
+ const f=c.female?.90:c.id===4?1.07:1
  loft(g,skin,[[.413,.143,.071,-.014,0,.6],[.466,.123,.074,-.014,0,.9],[.499,.081,.067,-.022],[.527,.062,.06,-.02],[.563,.053,.057,-.014,0,.89],[.596,.051,.056,-.009,0,.76],[.632,.056,.063,-.005,0,.64],[.653,.06,.062,-.007,0,.5]],48,{steps:3,warp:(u,x,z)=>{
   u[0]*=f
   if(z>0){
@@ -75,7 +81,10 @@ function handModel(c,p,s,m){
  }
  const thumb=group(p,'thumb',inward*.013,-.018,.026)
  const last=group(thumb,'thumb distal',0,-.043,0)
- const size=c.female?.921:c.id===4?1.062:1
+ // Hands were authored slightly undersized for the first mobile preview.
+ // Preserve the delicate female taper while restoring a believable palm and
+ // finger span in the hero camera.
+ const size=c.female?.975:c.id===4?1.10:1.07
  p.scale.setScalar(size)
  // Flexion in radians for a 35 mm cylinder. Each digit has a different
  // metacarpal offset, length, and distal pad, including the short little finger.

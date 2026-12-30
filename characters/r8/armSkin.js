@@ -125,7 +125,12 @@ function limb(c,arm){
  g.setIndex(s===1?triangles:triangles.slice().reverse())
  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(rgb,3))
  g.computeVertexNormals()
- const skin=new T.MeshStandardMaterial({name:'手臂 · 肌肤',color:c.skin,roughness:.58,vertexColors:true})
+ const skin=new T.MeshPhysicalMaterial({
+  name:'手臂 · 肌肤',color:c.skin,roughness:.56,metalness:0,vertexColors:true,
+  clearcoat:.055,clearcoatRoughness:.25,ior:1.39,specularIntensity:.3,
+  sheen:.065,sheenRoughness:.54
+ })
+ skin.sheenColor?.setRGB(.52,.17,.12)
  const mesh=new T.Mesh(g,skin)
  const coordinates=new Float32Array(n*2),rest=new Float32Array(n*3)
  for(let j=0;j<n;j++){

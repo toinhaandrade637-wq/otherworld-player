@@ -15,6 +15,7 @@ import {addHair} from './hair.js'
 import {buildBody} from './body.js'
 import {dress} from './wardrobe.js'
 import {enhanceCharacterMaterials} from './realism.js'
+import {auditHero} from './heroAudit.js'
 
 export function performer(id=0,world=0){
  const c=design(id,world),rig=buildBody(c)
@@ -27,6 +28,14 @@ export function performer(id=0,world=0){
  if(id===0)rig.head.scale.set(.993/ease,1.016,.998)
  else rig.head.scale.x=.991/ease
  rig.head.scale.z/=depth
+ // The first pass was built for a narrow game-preview frame. Bring the
+ // skull up to a believable adult head-to-shoulder ratio and let the lower
+ // cheek overlap the neck transition instead of leaving a long cylinder.
+ const headGain=c.female?1.055:1.075
+ rig.head.scale.x*=headGain
+ rig.head.scale.y*=1.035
+ rig.head.scale.z*=1.045
+ rig.head.position.y-=.004
  const eyes=id===0?linFace(c,rig.head):addFace(c,rig.head)
  fitSamples(rig.head.getObjectByName('面部 • 骨相').material.map,id)
  // A submillimetre wire is narrower than the studio shadow-map texel.
@@ -65,13 +74,14 @@ export function performer(id=0,world=0){
    if(!o.isMesh)return
    items.add(o.geometry)
    for(const m of [o.material].flat()){
-    items.add(m);for(const k of Object.values(m))if(k?.isTexture)items.add(k)
+    items.add(m);for(const k of Object.values(m))if(k?.isTexture&&!k.userData?.sharedCharacterTexture)items.add(k)
    }
   })
   items.forEach(k=>k.dispose())
   rig.root.removeFromParent()
  }
  pose(0)
+ auditHero(rig.root,c)
  return {...rig,pose,deform,dispose,c}
 }
 export function lights(scene){

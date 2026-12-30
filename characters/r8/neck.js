@@ -41,13 +41,21 @@ function refine(group,c){
  const old=group.children.find(o=>o.isMesh)
  if(!old)return
  const f=c.female?.9:c.id===4?1.07:1
- const rows=[[.413,.143,.071,-.014,0,.64],[.466,.123,.074,-.014,0,.91],
-  [.499,.081,.067,-.022],[.527,.062,.060,-.020],[.552,.054,.057,-.016],
-  [.566,.052,.056,-.013],[.584,.051,.056,-.010],[.596,.051,.056,-.009],
-  [.632,.056,.063,-.005],[.653,.060,.062,-.007]]
+ // The first neck pass left a long, nearly constant barrel between the
+ // clavicles and jaw. Bring the upper insert down by about 8 mm and keep a
+ // broader lower trapezius so the neck reads as tissue joining the shoulder.
+ const rows=[[.421,.146,.073,-.014,0,.64],[.469,.128,.076,-.014,0,.91],
+  [.500,.084,.069,-.022],[.528,.064,.062,-.020],[.551,.056,.059,-.016],
+  [.564,.053,.058,-.013],[.579,.052,.057,-.010],[.591,.052,.057,-.009],
+  [.623,.057,.064,-.005],[.644,.061,.063,-.007]]
  const replacement=loft(group,old.material,rows,76,{steps:6,warp:(p,dx,dz)=>{
   p[0]*=f
   const x=p[0],y=p[1]
+  // Let the lower third flare laterally into the clavicle instead of ending
+  // as a perfectly round tube under the collar.
+  const base=fade(.458,.535,y)
+  p[0]*=1+.075*base
+  p[2]*=1+.028*base
   if(dz>0){
    const line=.026+(y-.548)*.36
    p[2]+=dz*(.0034*bell(abs(x)-line,.011)*bell(y-.55,.067)

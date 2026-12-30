@@ -71,8 +71,8 @@ function fibreResponse(m){
 }
 export function textiles(id){
  const mk=(name,opts)=>{const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,...opts});m.name=name;return m}
- return {cloth:mk('梭织面料',{roughness:.82,map:twill(id)}),
-  trim:mk('皮革与包边',{roughness:.51}),
+ return {cloth:mk('梭织面料',{roughness:.91,map:twill(id)}),
+  trim:mk('皮革与包边',{roughness:.58}),
   metal:mk('拉丝五金',{roughness:.32,metalness:.63})}
 }
 export function tailor(group,materials,name){

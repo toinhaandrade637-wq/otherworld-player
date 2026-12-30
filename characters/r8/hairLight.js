@@ -61,7 +61,11 @@ export function lightHair(group){
  group.traverse(o=>{
   if(!o.isMesh||!o.material.transparent)return
   if(/^(碎发|Filaments|Flyaways)$/.test(o.name))o.userData.silkLOD=silkLOD
-  if(!o.material.isMeshBasicMaterial)return
+  // Studio strands can use a physical transparent material for restrained
+  // cuticle highlights. Keep the directional fibre shader on both material
+  // families so the move away from an unlit BasicMaterial does not erase the
+  // comb-aligned glint and warm internal return.
+  if(!o.material.isMeshBasicMaterial&&!o.material.isMeshPhysicalMaterial)return
   if(!/^(底层发束|表层发束|Locks|Lengths|Wisps|Edges)$/.test(o.name))return
   if(!combDirection(o.geometry))return
   o.userData.silkLOD=silkLOD
