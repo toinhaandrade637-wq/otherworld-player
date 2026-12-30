@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#152329">
+<meta name="description" content="《人间乐园》第四集归铃校园，旧校舍三维探索与动线实走场景">
 <title>归铃校园 · EP04</title>
 <link rel="stylesheet" href="scene.css?v=15">
 </head>
 <body>
-<canvas id="view" tabindex="0" role="img" aria-label="归铃校园三维场景"></canvas>
+<canvas id="view" tabindex="0" aria-label="归铃校园三维场景" aria-describedby="canvasHelp">归铃校园三维场景。请启用支持 WebGL 的浏览器。</canvas>
 <div id="loading" role="status" aria-live="polite">归铃校园　·　正在准备教学楼与操场</div>
 <main id="hud" aria-label="归铃校园游戏界面" hidden>
+  <h1 class="sr-only">人间乐园 EP04 · 归铃校园</h1>
+  <p id="canvasHelp" class="sr-only">使用 W、A、S、D 或方向键行走，点击画面后移动鼠标环视，靠近节点后按 E 互动。</p>
   <header>
     <div class="brand">人间乐园　<span>EP04 · 归铃校园</span></div>
     <div class="status" aria-live="polite"><b id="bellState">第一铃未响</b><span id="clock">00:36</span></div>
@@ -18,7 +21,7 @@
   <aside id="panel" class="panel" aria-label="场景与交互">
     <h2>归铃校园</h2>
     <p id="nodeText">WASD 行走，拖动鼠标环视，靠近节点后按 E 互动。</p>
-    <div class="route" id="route" aria-label="节点进度"></div>
+    <ol class="route" id="route" aria-label="节点进度"></ol>
     <div class="buttons">
       <button id="bellBtn" type="button">响铃</button>
       <button id="broadcastBtn" type="button">广播 60 秒</button>
