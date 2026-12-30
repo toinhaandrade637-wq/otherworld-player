@@ -1825,13 +1825,13 @@ if(window.EP07IslandWalkUI&&window.EP07IslandNav){
   restoreView:restoreWalkView,
   setTarget(p){target.copy(p);},invalidate(){lastInput=performance.now();}
  });
- window.ep07.openWalkAtCamera=()=>{if(sessionKind==='formal'){toast('正式试炼使用规则交付实走；普通勘景不计分且不可绕过。');return false;}stopEquipment(true);clearEvidencePlayback();window.ep07.wetRailV46?.clear();const spec=getWalkSpec();walkOrdinaryKey=spec.cameraKey;return window.ep07.islandWalk.enterAtCamera(spec);};
+window.ep07.openWalkAtCamera=(override={})=>{if(sessionKind==='formal'){toast('正式试炼使用规则交付实走；普通勘景不计分且不可绕过。');return false;}stopEquipment(true);clearEvidencePlayback();window.ep07.wetRailV46?.clear();const spec={...getWalkSpec(),...override};walkOrdinaryKey=spec.cameraKey;return window.ep07.islandWalk.enterAtCamera(spec);};
  window.ep07.closeWalk=()=>window.ep07.islandWalk.exit();
  window.ep07.walkToCamera=key=>relocateWalk(key);
  window.ep07.walkToStation=id=>relocateWalk(mode==='lower'?'dock-lower':'dock',Number(id),mode==='lower'?'lower':'upper');
  window.ep07.walkToFace=face=>{if(face==='section'){toast('剖视机位没有可站立的重力面，请选正面或倒面');return false;}return relocateWalk(walkOrdinaryKey,null,face);};
- window.ep07.openIslandWalk=()=>window.ep07.openWalkAtCamera();
- window.ep07.openShipWalk=()=>window.ep07.openWalkAtCamera();
+window.ep07.openIslandWalk=()=>window.ep07.openWalkAtCamera({kind:'island'});
+window.ep07.openShipWalk=()=>window.ep07.openWalkAtCamera({kind:'ship'});
  window.ep07.closeShipWalk=()=>window.ep07.islandWalk.exit();
  window.ep07.closeIslandWalk=()=>window.ep07.islandWalk.exit();
  window.ep07.islandWalkState=()=>window.ep07.islandWalk.getState();
