@@ -160,7 +160,7 @@ try{
  renderer=window.EP07CanvasView(T);bootStatus.device='canvas-cpu';stream48?.discardTextures();
 }
 markBoot('rendererCreated');
-const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||requestedQuality48==='fast';
+const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||requestedQuality48==='fast'||liteMode;
 if(light38)$('quality').value='fast';
 let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false,captureBufferTemporary38=false;
 function bootFrameWait(gl,initial=true){if(renderer.isSoftware38)return Promise.resolve();
@@ -2347,8 +2347,8 @@ async function loadPhotographyWhenIdle(){
   // Failed modules cannot drain a queue; leave geometry intact and label it.
  }
 }
-if(renderer.isSoftware38){window.ep07.photoState='canvas';$('quality').disabled=true;photoFaceQueue.clear()}
-else setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setSingleMatrixUpdateForQA=(enabled)=>{skipRedundantMatrixUpdate38=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy});
+if(renderer.isSoftware38||liteMode){window.ep07.photoState='canvas';$('quality').disabled=true;photoFaceQueue.clear();if(liteMode)$('materialStatus').textContent='轻量验收模式 · 已跳过实拍纹理后台队列'}
+else setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(query48.get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};if(query48.get('qa')==='1')window.ep07.setSingleMatrixUpdateForQA=(enabled)=>{skipRedundantMatrixUpdate38=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy,lite:liteMode});
 // Keep the original canvas as the input surface. The fallback shares all
 // scene objects, the same camera and live game state. Never replay a run.
 function useCanvas48(){
