@@ -13,4 +13,5 @@ assert(main.includes("query48.get('lite')==='1'"),'lite query switch must be ava
 assert(main.includes("lite:liteMode"),'lifecycle status must report lite mode');
 assert(main.includes('const actorCount=liteMode?6:12'),'lite must retain six original rigs');
 assert(main.includes("if(!liteMode)throw e"),'lite inspection helper failures must not abort startup');
+assert(main.includes('peopleOn=!liteMode'),'lite must hide retained rigs by default');
 console.log(JSON.stringify({ok:true,ship:'openShipWalk',island:'openIslandWalk',hostBinding:true}));
