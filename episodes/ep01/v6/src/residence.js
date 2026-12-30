@@ -23,11 +23,20 @@ function cameraAt(s){
  // 36 mm horizontal gate at 14 mm, composed in 16:9. Cut to the space
  // between the two pairs for the last insert so the actors stay clear.
  const z=Z+.146+.042*smooth(s/7.95);
- if(s>9.26)return {pos:[X-.005,.015,Z-.004],at:[X+.006,.105,Z-.005],fov:58-24*smooth((s-9.26)/.59)};
  // Keep the floor-level perspective while avoiding the ultra-wide stretch
  // that made the giant cat's chest and forelegs read as a long deformed body.
  // This is still below a human eye line, with a restrained documentary lens.
- return {pos:[X-.004,.090,z+.082],at:[X,.090+.44*(z-Z+.11),Z-.11],fov:60};
+ const basePos=[X-.004,.090,z+.082], baseAt=[X,.090+.44*(z-Z+.11),Z-.11];
+ // The late insert used to put the camera 90mm from its target, inside the
+ // cat's depth envelope. Blend to a still-close pose with >=300mm clearance
+ // so the chest and forelegs retain their native proportions in perspective.
+ const cut=smooth((s-8.8)/1.2), closePos=[X-.004,.12,Z+.25], closeAt=[X+.006,.18,Z-.11];
+ if(s<=8.8)return {pos:basePos,at:baseAt,fov:60};
+ return {
+   pos:basePos.map((v,i)=>v+(closePos[i]-v)*cut),
+   at:baseAt.map((v,i)=>v+(closeAt[i]-v)*cut),
+   fov:60-6*cut
+ };
 }
 function fitOut(T,world,view,TX){
  const room=world.root;
