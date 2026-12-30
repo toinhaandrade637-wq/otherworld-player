@@ -69,7 +69,16 @@ export function addFace(c,head){
  const f=c.female,i=c.id,[jaw,ch,ex,tilt,ap,ns,ny,mw,sm,pitch,by]=prop[i]
  h.userData.chin=[.936,.913,.898,.914,.95,.951,.971,.994][i]
  const skin=C(c.skin),flush=C(0xb4584d)
- const tissue=mat('肤色 • 耳廓',.60),skinMat=mat('肤色 • '+c.name,.58)
+ const tissue=mat('肤色 • 耳廓',.60)
+ // The face is the hero surface. Keep a physical clearcoat and a restrained
+ // red sheen on the epidermis so a broad key produces a soft, moist rolloff
+ // instead of the dry Lambert highlight used by the utility meshes.
+ const skinMat=new T.MeshPhysicalMaterial({
+  name:'肤色 • '+c.name,vertexColors:true,roughness:.56,metalness:0,
+  side:T.DoubleSide,clearcoat:.075,clearcoatRoughness:.24,ior:1.39,
+  specularIntensity:.31,sheen:.075,sheenRoughness:.54
+ })
+ skinMat.sheenColor?.setRGB(.52,.17,.12)
  tissue.map=detailSample(1)
  skinMat.map=tintMap(i)
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
@@ -148,6 +157,41 @@ export function addFace(c,head){
  })
  fairSkin(skull.geometry,i,304,272,h.userData.chin,my)
  const {position,uv}=skull.geometry.attributes
+
+ // Give the mouth a small, continuous volume. The old relief-only lips were
+ // readable from the front, yet collapsed into a painted stripe at close
+ // range. These two thin vermilion shells follow the same facial surface as
+ // the head, so they remain registered when the jaw and cheeks are fitted.
+ const lipMat=mat('唇部 · 真实体积',.43)
+ const lipTone=C(f?0xa85b61:0x9d5557),lipShadow=C(f?0x713841:0x6c3439)
+ const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
+ const mouthHalf=mw*.98
+ const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
+  const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x=t*mouthHalf
+  const centre=lipCentre(t),thickness=upper?2.25:2.65
+  const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
+  const z=surface(x,y)+.34+.38*sin(PI*v)*edge
+  const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
+  const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
+  c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
+  return [x,y,z,c]
+ })
+ lipShell('上唇 · 唇峰',true)
+ lipShell('下唇 · 唇珠',false)
+ const mouthLine=mat('口裂 · 湿润阴影',.37)
+ curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
+  const t=k/24*2-1,x=t*mouthHalf*.92,y=lipCentre(t)+.11
+  return [x,y,surface(x,y)+.71]
+ }),.34,C(0x4b252b))
+ // Two shallow nostril openings break the unbroken nose highlight and keep
+ // the alar wings legible under a soft key light.
+ const nostril=mat('鼻孔 · 湿润阴影',.34)
+ for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
+  const q=u*2-1,x=side*(9.5+q*3.15),y=ny-2.4+(v-.5)*2.45
+  const z=surface(x,y)+.43+.18*sin(PI*v)*(1-q*q)
+  return [x,y,z,C(0x43272a).multiplyScalar(.72+.23*v)]
+ },side<0)
+
  for(const sign of [-1,1]){
   rootBlend(patch(h,'耳廓',tissue,78,49,(u,r)=>pinna(u,r,sign,i,f,envelope,T.Color),sign>0),T.BufferAttribute,envelope,h.userData.chin)
  }
