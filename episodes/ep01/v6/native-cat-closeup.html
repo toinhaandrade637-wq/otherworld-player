@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>EP01 Native Maine Coon Face Close-up</title>
+<title>EP01 Native Tabby Face Close-up</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#202124;color:#eee;font:14px system-ui,sans-serif}
 #status{position:fixed;left:18px;top:16px;z-index:2;padding:9px 12px;background:#111b;border:1px solid #fff2;border-radius:8px}
@@ -12,6 +12,7 @@ canvas{display:block;width:100%;height:100%}
 import * as T from './src/vendor/three.module.min.js';
 import {loadCat} from './src/vendor/rigged-cat.js?v=R44-maine-native-closeup';
 const status=document.querySelector('#status'),canvas=document.querySelector('#view');
+history.replaceState(null,'','?catAsset=maine-native&catShape=original&catMaterial=source');
 
 const renderer=new T.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -24,7 +25,7 @@ const asset=await loadCat();const rig=asset.build(T);scene.add(rig.group);rig.gr
 const head=rig.bones.head, target=head.getWorldPosition(new T.Vector3());
 // The original asset faces toward negative X after the native holder transform.
 camera.position.copy(target).add(new T.Vector3(-.19,.018,.008));camera.lookAt(target.clone().add(new T.Vector3(-.012,.004,0)));
-status.textContent='原始 Maine Coon · 固定头部与眼眶 · 白膜材质';
+status.textContent='原始狸花猫 · 固定头部与眼眶 · 原生 UV 材质';
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 function frame(){requestAnimationFrame(frame);renderer.render(scene,camera)} frame();
