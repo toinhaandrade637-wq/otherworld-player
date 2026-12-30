@@ -38,7 +38,7 @@ const V3_THUMBS={
 const CAM_GROUP={
  overview:'整体',dock:'海岛与船',horizon:'海岛与船',waterline:'海岛与船',human:'交接空间',detail:'物证',work:'交接空间',passenger:'交接空间',routechart:'道具',wristscan:'道具',
  corridor:'船舱',keys:'道具',darkbox:'暗箱',terminal:'终局',
- cabin:'船舱',handoff:'交接空间',shore:'海岛与船',aerial:'整体',hero:'海岛与船',
+ cabin:'船舱',handoff:'交接空间',helm:'船舱 · 驾驶舱',shore:'海岛与船',aerial:'整体',hero:'海岛与船',
 };
 function ep07Adapter(where,outerFrame){
  const w=where.win,d=where.doc,$=id=>d.getElementById(id);
