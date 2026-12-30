@@ -100,7 +100,13 @@
     const old = activeFrame;
     activeFrame = null;
     if(!allowRest)releaseResting();
-    if(old&&!(allowRest&&tryRest(old)))old.remove();
+    if(old&&!(allowRest&&tryRest(old))){
+      // Close EP00's GPU context before the next viewer creates one.
+      if(old.dataset.worldId==='ep00'){
+        try{old.contentWindow?.dispatchEvent(new Event('ep00:dispose'))}catch{}
+      }
+      old.remove();
+    }
     // Guard against a previously injected or leftover portal-owned frame only.
     host?.querySelectorAll('iframe[data-portal-frame]').forEach(f => f.remove());
   }
@@ -130,7 +136,8 @@
   }
   function openFrame(row, url, force) {
     const light=row.id==='props'||row.id==='ep07';
-    discardFrame(!force&&(light||navigator.deviceMemory>=8));
+    // Never retain a second WebGL world alongside the three connected EP00 spaces.
+    discardFrame(!force&&row.id!=='ep00'&&(light||navigator.deviceMemory>=8));
     if(row.id==='ep07'&&resumeIsland(url))return null;
     const token = generation;
     const frame = document.createElement('iframe');
@@ -210,7 +217,7 @@
       display(empty, true);
       if (!id) {
         title('制作总览');
-        emptyCopy('异界玩家 · 制作总览', '请选择已归档的场景或公共道具。每次只加载一个制作台。');
+        emptyCopy('人间乐园 · 制作总览', '请选择已归档的场景或公共道具。每次只加载一个制作台。');
         status('尚未打开场景。', 'overview');
       } else if (!row) {
         title('未找到场景');

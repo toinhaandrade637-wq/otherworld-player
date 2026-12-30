@@ -17,6 +17,18 @@
       "path": "../../assets/props/bagua-red/part-00{0..3}.bin",
       "name": "公共道具 Bagua_Red.glb（点选时加载）",
       "sha256": "638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c"
+    },
+    {
+      "path": "../../assets/brand/the-human-game.svg",
+      "name": "人间乐园 · THE HUMAN GAME，项目方提供的展示标志",
+      "bytes": 44091,
+      "sha256": "af6078fc7162620b59517a8002735474ab06422c7bab9692b1f519503bac9ab3"
+    },
+    {
+      "path": "../../tools/test_ep00_isolation.html",
+      "name": "万界载入与释放复测",
+      "bytes": 3160,
+      "sha256": "553bb7fb0b96a558b355b59a12a612ec2964665886f0c88b299ded78a9b689ee"
     }
   ],
   "stills": [
@@ -197,8 +209,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 19286,
-      "sha256": "f2e5026cf8e898b5a84093f9e3dbe1ec7d09f286e1023d48b23a599442d5e1a5",
+      "bytes": 20909,
+      "sha256": "8b041f07687cfa32b09a42818e64ebc89d715fc0aa2161ed6ef4184cfa3533f6",
       "kind": "使用与空间说明"
     },
     {
@@ -227,8 +239,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 8500,
-      "sha256": "9917ee7c501bff8acd630c90987767eb120def72374eff7119bfd2f5f8cd631f",
+      "bytes": 8499,
+      "sha256": "8e43a9f0492abb9fe6eae9d3233b8101a102af37e576043ea3e53d66c0678253",
       "kind": "路线复测"
     },
     {
@@ -269,8 +281,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6454,
-      "sha256": "258e830e90f794c82586f78321a21d46fdb4524452b72777140e9e5f57c0e6ff",
+      "bytes": 7792,
+      "sha256": "23e37e861d528334172f0bd6ca209dd1a3d6227f3e84f444a950319810501d37",
       "kind": "运行入口"
     },
     {
@@ -287,8 +299,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 29133,
-      "sha256": "4e6e5e38963e1d1c230b70f1cac2d4599b63797a7fb124a299bc4ef7ddb0e11d",
+      "bytes": 30413,
+      "sha256": "413b98f8aad0c9fb56bf73cfa95ddc7b02a8cf13a17f4b90474f8709faa71425",
       "kind": "场景源码"
     },
     {

@@ -15,8 +15,28 @@ import {build as museum,layout as museumLayout} from './museum.js';
 const startup={modules:Math.round(performance.now())};
 const T=K.T,$=id=>document.getElementById(id),canvas=$('view'),params=new URLSearchParams(location.search);
 K.eco=params.has('eco')||matchMedia('(max-width:700px)').matches;
+// Tabs opened in the background can fetch the module graph without
+// allocating a second GPU context or building geometry before first use.
+if(document.hidden)await new Promise(resolve=>{
+ const resume=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',resume);resolve()}};
+ document.addEventListener('visibilitychange',resume);
+});
 const {scene,camera,renderer,light,resize,exposure,lights}=stage(canvas);
+// A rapid navigation can discard the frame even during the hardware probe.
+let disposed=false,loopID=null,shutdown=()=>{};
+function dispose(){
+ if(disposed)return;
+ disposed=true;
+ try{shutdown()}finally{
+  renderer.dispose();
+  renderer.forceContextLoss();
+ }
+}
+window.addEventListener('ep00:dispose',dispose,{once:true});
+window.addEventListener('pagehide',e=>{if(!e.persisted)dispose()});
 K.fast=K.compact=await preferLightPass(renderer);
+function checkOpen(){if(disposed)throw new DOMException('场景已经关闭','AbortError')}
+checkOpen();
 startup.device=Math.round(performance.now())-startup.modules;
 const simplify=lightweight(scene,renderer,lights),submit=visibleParts();
 K.motionScale=1;
@@ -295,16 +315,33 @@ function paceMotion(now){
  const scale=reduced?walkScale:1;
  if(K.motionScale!==scale){K.motionScale=scale;dirty=true}
 }
-document.addEventListener('visibilitychange',()=>{keys.clear();drag=null;moving=false;prev=0;dirty=true});
+function stopFrames(){
+ if(loopID!==null)cancelAnimationFrame(loopID);
+ loopID=null;
+}
+function queueFrame(){
+ if(!disposed&&isReady&&!document.hidden&&loopID===null)loopID=requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',()=>{
+ keys.clear();drag=null;moving=false;prev=0;dirty=true;
+ if(document.hidden)stopFrames();else queueFrame();
+});
 // Keep a single in-flight motion frame on software renderers. Never make
 // the UI wait synchronously for a GPU fence, including at the two portals.
 const gl=renderer.getContext();
 let pendingFrame=null;
+shutdown=()=>{
+ isReady=false;stopFrames();keys.clear();clearTimeout(noteTime);
+ if(pendingFrame)gl.deleteSync(pendingFrame);
+ pendingFrame=null;
+ controls.dispose();
+};
 function tick(now){
- if(document.hidden){requestAnimationFrame(tick);return}
+ loopID=null;
+ if(disposed||document.hidden)return;
  if(pendingFrame){
   if(K.fast&&gl.clientWaitSync(pendingFrame,0,0)===gl.TIMEOUT_EXPIRED){
-   requestAnimationFrame(tick);return
+   queueFrame();return
   }
   gl.deleteSync(pendingFrame);pendingFrame=null;
  }
@@ -339,7 +376,7 @@ function tick(now){
   render();lastDraw=now;
   if(K.fast){pendingFrame=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
  }
- requestAnimationFrame(tick);
+ queueFrame();
 }
 // Clip the far side only when the complete portal and its reflected sill
 // are outside the current lens. The door leaves stay in the current room.
@@ -459,7 +496,7 @@ canvas.addEventListener('pointermove',e=>{
 });
 canvas.addEventListener('lostpointercapture',()=>drag=null);
 for(const e of ['pointerup','pointercancel'])canvas.addEventListener(e,()=>drag=null);
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();notify('图形上下文已中断，请刷新场景。',60000)});
+canvas.addEventListener('webglcontextlost',e=>{if(disposed)return;e.preventDefault();notify('图形上下文已中断，请刷新场景。',60000)});
 for(const b of $('pad').children){
  b.onpointerdown=e=>{keys.add(b.dataset.k);b.setPointerCapture(e.pointerId)};
  b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.k)
@@ -493,12 +530,13 @@ if(top===self){
  $('shot').onchange=e=>show(e.target.value);$('route').onchange=e=>{if(e.target.value!=='')start(+e.target.value)};
 }
 await waitForArt;
+checkOpen();
 const firstDraw=performance.now();
 startup.images=Math.round(firstDraw)-startup.build-startup.device-startup.modules;
 layout();show(params.get('shot')||'court')||show('court');render();
 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+checkOpen();
 startup.draw=Math.round(performance.now()-firstDraw);
 $('load').hidden=true;$('menu').hidden=top!==self;isReady=true;
 if(top!==self)parent.postMessage({type:'ep00-ready'},location.origin);
-requestAnimationFrame(tick);
-
+queueFrame();

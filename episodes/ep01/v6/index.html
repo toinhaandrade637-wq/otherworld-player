@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>异界玩家 · EP01 巨人住宅 · 实体与材质校核（在制）</title>
+<title>人间乐园 · EP01 巨人住宅 · 实体与材质校核（在制）</title>
 <style>
   :root { color-scheme: dark; --ink:#eef3ee; --muted:#a9b7b0; --panel:#13201de8; --line:#3f534b; --gold:#e3c184; --green:#79d6a4; }
   * { box-sizing: border-box; }
@@ -19,6 +19,8 @@
     padding:8px 14px; background:linear-gradient(#0b1513f2,#0b1513cc 70%,transparent); pointer-events:none; }
   #top > * { pointer-events:auto; }
   #brand { font-weight:650; letter-spacing:.04em; font-size:14px; }
+  @media (max-width:425px){ #brand .brand-scene{display:none} }
+  #brand img { vertical-align:middle; width:clamp(64px,10vw,80px); height:auto; }
   #brand small { font-weight:400; color:var(--muted); margin-left:8px; font-size:11px; }
   #clockwrap { margin-left:auto; display:flex; align-items:center; gap:10px; }
   #phase { color:var(--muted); font-size:12px; }
@@ -78,13 +80,14 @@
 <div id="loading">正在载入 EP01 巨人住宅 · 实体与材质校核…</div>
 
 <header id="top">
-  <div id="brand">异界玩家 · EP01 巨人住宅 <small>实体机关与真实材质 · 在制 · 16×9 m · 3 cm 人</small></div>
+  <div id="brand"><span id="game-name">人间乐园</span><span class="brand-scene"> · EP01 巨人住宅</span> <small>实体机关与真实材质 · 在制 · 16×9 m · 3 cm 人</small></div>
   <div id="clockwrap">
     <span id="phase">未开始</span>
     <span id="clock" class="clock">00:00</span>
     <button id="collapse" title="收起/展开面板">≡</button>
   </div>
 </header>
+<script>if(self===top)document.getElementById('game-name').innerHTML='<img class="game-mark" src="../../../assets/brand/the-human-game.svg" width="80" height="36" alt="人间乐园 · THE HUMAN GAME">';</script>
 
 <aside id="panel" aria-label="EP01 控制面板">
   <h2>机位（真实相机）</h2>

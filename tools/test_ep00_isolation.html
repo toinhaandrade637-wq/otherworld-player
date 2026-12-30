@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间乐园 · 万界独立载入复测</title>
+<style>body{background:#171717;color:#eee;font:15px/1.65 system-ui;margin:16px}iframe{width:100%;height:68vh;border:0}pre{white-space:pre-wrap}</style>
+<iframe title="万界制作台" src="../index.html#ep00"></iframe>
+<pre role="status">准备复测…</pre>
+<script type="module">
+const frame=document.querySelector('iframe'), output=document.querySelector('pre');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+async function until(fn,label){
+ const deadline=performance.now()+60000;
+ while(!fn()){check(performance.now()<deadline,'超时 · '+label);await sleep(50)}
+}
+async function run(){
+ await until(()=>frame.contentWindow?.OtherworldPortal,'制作台初始化');
+ const w=frame.contentWindow,doc=w.document;
+ const all=()=>[...doc.querySelectorAll('#portal-view iframe')],current=()=>doc.querySelector('iframe[data-portal-frame]');
+ const loaded=()=>current()?.contentWindow?.EP00?.ready;
+ await until(loaded,'首轮进入万界');
+ const portal=w.OtherworldPortal,mark=doc.querySelector('.brand img');
+ check(mark?.alt.includes('人间乐园')&&mark.naturalWidth>0,'标志不可用');
+ const resources=win=>win.performance.getEntriesByType('resource').map(x=>new URL(x.name).pathname);
+ const requests=[...resources(w),...resources(current().contentWindow)];
+ check(!requests.some(p=>/\/(episodes\/ep(?!00)|_packs\/|bagua-red\/)/.test(p)),'首开请求了别的场景或完整道具');
+ check(!requests.some(p=>/(studio-shots|ep01-visual-review)\.js$/.test(p)),'首开额外请求了其他场景的镜头表');
+ check(requests.filter(p=>p.endsWith('/the-human-game.svg')).length===1,'重复标志');
+ for(let turn=0;turn<2;turn++){
+  await until(loaded,'重新载入万界');
+  const f=current(),child=f.contentWindow,api=child.EP00;
+  check(all().length===1&&f.dataset.worldId==='ep00','后台还有其它场景');
+  check(!child.document.querySelector('.game-mark'),'嵌入页重复显示标志');
+  check(api.inspect().built.join(',')==='court','提前建造了两翼');
+  if(turn)break;
+  const gl=child.document.getElementById('view').getContext('webgl2');
+  const canRelease=!!gl?.getExtension('WEBGL_lose_context');
+  check(gl&&!gl.isContextLost(),'未取得活动 WebGL 画布');
+  doc.querySelector('.brand').click();
+  await until(()=>!f.isConnected&&all().length===0,'返回总览后仍有场景');
+  check(!api.ready,'离开后渲染器仍在运行');
+  if(canRelease)await until(()=>gl.isContextLost(),'未释放 WebGL 上下文');
+  output.textContent=canRelease?'已释放旧 WebGL 上下文。':'浏览器无主动释放扩展，已停止帧循环。';
+  portal.navigate('ep00');
+ }
+ output.textContent+='\n通过 · 首开只创建三门庭，点击标志返回总览后清空旧画布，重新打开只保留一个万界。';
+ document.body.dataset.result='pass';
+}
+run().catch(e=>{document.body.dataset.result='fail';output.textContent='失败 · '+e.message;console.error(e)});
+</script></html>

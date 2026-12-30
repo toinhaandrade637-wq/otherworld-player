@@ -2,7 +2,7 @@
 if(!location.hash||/^#(ep00|overview|home)$/i.test(location.hash)){
  const p=document.createElement('link');p.rel='preload';p.as='image';p.href='episodes/ep00/stills/hero.webp?v=r2';document.head.append(p)
 }
-</script><title>异界玩家 · 三维场景</title><link rel="stylesheet" href="portal.css?v=20261230-r2"><style>
+</script><title>人间乐园 · 三维场景</title><link rel="stylesheet" href="portal.css?v=20261230-r2-hg1"><style>
 #two-doors{pointer-events:auto;flex:none;font-size:14px;min-height:40px;padding:0 14px;margin-top:7px;white-space:nowrap;letter-spacing:.04em;background:#301c17d9;border-color:#d4ad76a3;color:#ffe1ac}#two-doors:hover{background:#613c2e}@media(max-width:760px){#two-doors{font-size:12px;padding:0 10px;margin-top:4px;height:44px}}
 body.ep00-moving .studio-footer{display:none!important}
 body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidden]{display:none!important}
@@ -30,7 +30,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
 }
 </style></head>
 <body class="no-scene">
-<main id="portal-stage" aria-label="异界玩家三维制作台">
+<main id="portal-stage" aria-label="人间乐园三维制作台">
  <section id="portal-view" class="viewport" aria-label="三维实时渲染">
   <div id="portal-empty" class="empty">
    <div id="welcome" class="welcome"><div class="cover-copy"><span class="cover-code">EP00　 / 　世界中枢</span><h1>万界骰庭</h1><p>三门庭　·　万象花园　·　地狱遗失博物馆</p><a class="enter" data-scene="ep00" href="#ep00">进入三维场景 <span aria-hidden="true">→</span></a></div><div id="quicklinks" class="quicklinks"></div></div>
@@ -40,7 +40,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <div id="stage-poster" class="stage-poster" hidden><img id="stage-preview" fetchpriority="high" decoding="async" alt="当前场景的真实预渲染图"><span class="preview-hint"><i class="spinner"></i><span id="poster-text">实景预览 · 正在载入三维模型</span></span></div>
  <div class="studio-shade studio-ui" aria-hidden="true"></div>
  <header class="studio-header studio-ui">
-  <a class="brand" href="#overview" aria-label="制作总览"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m24 3 20 19-5 16-15 7L9 38 4 22z" stroke="currentColor" stroke-width="1.5"/><path d="m24 3 .2 12L44 22 24.2 34.5 9 38M4 22l20.2-7 15 23M24.2 34.5 24 45" stroke="currentColor" stroke-width="1.2"/><path d="m24.2 15 10 10.2-10 9.3-10-9.3z" fill="#e7c080"/></svg><span><b>异界玩家</b><small>OTHERWORLD STUDIO</small></span></a>
+  <a class="brand" href="#overview" aria-label="人间乐园 · 制作总览" title="返回制作总览"><img class="game-mark" src="assets/brand/the-human-game.svg" width="136" height="61" alt="人间乐园 · THE HUMAN GAME"></a>
   <div class="scene-switch"><nav id="world-tabs" aria-label="已制作世界"></nav><button class="icon-button more" id="nav-toggle" aria-label="所有场景" aria-expanded="false" aria-controls="sidebar" title="所有场景"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
   <div class="top-actions"><div id="light-control" class="light-control"><button class="pill light" id="studio-light" title="光照" aria-label="光照" aria-haspopup="menu" aria-expanded="false" aria-controls="light-menu" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2m9.6 9.6L19 19M19 5l-2.2 2.2m-9.6 9.6L5 19"/></svg><span id="light-text">光照</span><i>⌄</i></button><div id="light-menu" class="light-menu" role="menu" aria-label="光照模式" hidden></div></div><button class="icon-button" data-portal-action="capture" aria-label="导出当前三维画面 PNG" title="导出当前三维画面 PNG" disabled><svg viewBox="0 0 24 24"><path d="M4 7h4l1.6-2h4.8L16 7h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><button class="icon-button" data-portal-action="fullscreen" aria-label="全屏查看" title="全屏查看" disabled><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
  </header>
@@ -71,7 +71,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v485-ep00-r81"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=ep07-v483"></script>
+<script src="scene-catalog.js?v=ep07-v485-ep00-r9"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script></template><script src="portal.js?v=ep07-v483-hg1"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -429,6 +429,38 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   input.oninput=fill;wrap.append(input,list);panel.replaceChildren(wrap);fill();
   $('studio-panel').scrollTop=pathScroll;
  }
+ // EP00 supplies its own preview and live camera list. The other shot
+ // indices are ordered overrides and are only needed after leaving EP00.
+ let indexTask,selection=0,indexReady=false;
+ function loadShotIndex(){
+  if(indexTask)return indexTask;
+  const scripts=$('shot-index').content.querySelectorAll('script');
+  indexTask=Promise.all(Array.from(scripts,source=>new Promise(done=>{
+   const tag=document.createElement('script');
+   tag.async=false;tag.src=source.getAttribute('src');
+   tag.onload=tag.onerror=done;document.head.append(tag);
+  }))).then(()=>{
+   indexReady=true;
+   for(const img of $('quicklinks').querySelectorAll('[data-preview]')){
+    const id=img.closest('[data-scene]').dataset.scene;
+    if(!img.dataset.preview)img.dataset.preview=thumbs()[id]?.entries?.[0]?.url||'';
+    if(!row&&img.dataset.preview&&!img.hasAttribute('src'))img.src=img.dataset.preview;
+   }
+  });
+  return indexTask;
+ }
+ function onSelection(ev){
+  const token=++selection,detail=ev.detail;
+  if(detail?.row?.id==='ep00'||indexReady)return sceneChange(ev);
+  const pending=loadShotIndex();
+  if(!detail?.available)return sceneChange(ev);
+  // A slow or missing thumbnail list must never block opening a model.
+  detail.previewGate=Promise.race([pending,new Promise(r=>setTimeout(r,400))]).then(()=>{
+   if(selection!==token)return 'scene-cancelled';
+   const next={...detail,previewGate:null};sceneChange({detail:next});
+   return next.previewGate||'scene-without-poster';
+  });
+ }
  const loadedTools=new Set();
  function addTool(url){
   if(loadedTools.has(url))return;
@@ -438,7 +470,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
  }
  function sceneTools(scene){
   if(!scene){
-   for(const img of $('quicklinks').querySelectorAll('[data-preview]'))if(!img.hasAttribute('src'))img.src=img.dataset.preview;
+   for(const img of $('quicklinks').querySelectorAll('[data-preview]'))if(img.dataset.preview&&!img.hasAttribute('src'))img.src=img.dataset.preview;
    return
   }
   if(scene.status!=='ready')return;
@@ -465,7 +497,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   showPoster(poster,!isHistorical(p)&&!!p.preview&&p.preview===poster&&!p.thumbnailOnly);$('poster-text').textContent=posterLabel()+'正在载入三维模型';}else{$('stage-preview').removeAttribute('src');$('stage-preview').removeAttribute('data-static-capture');}$('stage-poster').hidden=!poster||row?.status!=='ready';$('studio-tools').hidden=row?.status!=='ready';document.querySelectorAll('[data-tool]').forEach(b=>b.hidden=row?.id==='props'&&['route','space'].includes(b.dataset.tool));$('bagua-unfold').hidden=true;$('bagua-unfold').disabled=true;$('bagua-unfold-label').textContent='展开';$('light-control').hidden=row?.id==='props';closeLight();lightSig='';renderLight({ready:false,groups:[]});document.body.classList.toggle('no-scene',row?.status!=='ready');toggleNav(false);showPanel(null);renderFilm();updateStudio();
  }
  function clean(on){closeLight();if(on&&(studio.nativePanel?.open||document.body.classList.contains('formal-shell'))){toast('请先退出原场景操作界面，再切换净画面。');return}document.body.classList.toggle('studio-clean',on);$('studio-restore').hidden=!on;toggleNav(false);showPanel(null)}
- nav();$('nav-toggle').onclick=()=>toggleNav();$('drawer-close').onclick=()=>toggleNav(false);$('catalog').addEventListener('click',e=>{if(e.target.closest('[data-scene]'))toggleNav(false)});
+ nav();if(location.hash.toLowerCase()!=='#ep00')loadShotIndex();$('nav-toggle').onclick=()=>toggleNav();$('drawer-close').onclick=()=>toggleNav(false);$('catalog').addEventListener('click',e=>{if(e.target.closest('[data-scene]'))toggleNav(false)});
  document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>showPanel(openPanel===b.dataset.tool?null:b.dataset.tool));$('panel-close').onclick=()=>showPanel(null);$('studio-light').onclick=()=>{const open=$('light-menu').hidden;if(open){showPanel(null);toggleNav(false);$('light-menu').hidden=false;$('studio-light').setAttribute('aria-expanded','true')}else closeLight()};document.addEventListener('pointerdown',e=>{if(!$('light-control').contains(e.target))closeLight()});
  $('two-doors').onclick=()=>command('tour:6');
  $('portal-walk').onclick=()=>{if(row?.id==='ep01'){showPanel(null);toggleNav(false);closeLight();return command(studio.readout?.freeWalking?'ep01:walk:stop':'ep01:walk:start')}return command('space:walk')};$('bagua-unfold').onclick=()=>command('unfold');$('film-prev').onclick=()=>stepCamera(-1);$('film-next').onclick=()=>stepCamera(1);$('native-close').onclick=async()=>{if(document.body.classList.contains('formal-shell')){const ok=await api()?.returnDirector?.();if(ok===false)toast('尚未返回导演，请重试。');}else api()?.toggleNativePanel?.(false);};$('studio-clean').onclick=()=>clean(true);$('studio-restore').onclick=()=>clean(false);
@@ -476,6 +508,6 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   if(e.data?.type==='ep00-fail'){ $('poster-text').textContent='三维未启动 · '+String(e.data.reason).slice(0,105);toast('可从顶部切换场景或刷新重试') }
  });
  window.addEventListener('message',e=>{const f=document.querySelector('iframe[data-portal-frame]');if(!f||e.source!==f.contentWindow||e.data?.type!=='ow:pack-progress')return;const d=e.data;const phase=d.phase||d.detail?.phase;const names={chunks:'读取模型分包',decode:'解码模型',decompress:'解压资源',verify:'校验文件',verified:'准备三维场景'};const cam=(studio.cameras||[]).find(c=>String(c.id)===String(studio.activeCamera));const m=cameraMeta(cam||{});if(!$('stage-poster').hidden)$('poster-text').textContent=(isHistorical(m)?'历史'+(m.version||'')+'静态参考 · ':'静态预览 · ')+(names[phase]||'正在载入三维模型')+(phase==='chunks'&&Number.isFinite(d.count)&&Number.isFinite(d.total)?' '+d.count+'/'+d.total:'')});
- window.addEventListener('otherworld:scenechange',sceneChange);window.addEventListener('otherworld:studiochange',updateStudio);window.addEventListener('otherworld:toggleclean',()=>clean(!document.body.classList.contains('studio-clean')));window.addEventListener('DOMContentLoaded',()=>{if(!row&&document.documentElement.dataset.portalScene!=='overview')sceneChange();updateStudio()},{once:true});
+ window.addEventListener('otherworld:scenechange',onSelection);window.addEventListener('otherworld:studiochange',updateStudio);window.addEventListener('otherworld:toggleclean',()=>clean(!document.body.classList.contains('studio-clean')));window.addEventListener('DOMContentLoaded',()=>{if(!row&&document.documentElement.dataset.portalScene!=='overview')sceneChange();updateStudio()},{once:true});
 })();
 </script></body></html>
