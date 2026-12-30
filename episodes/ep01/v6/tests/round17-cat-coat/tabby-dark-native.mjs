@@ -16,7 +16,9 @@ const story=require(path.join(ep,'src/story.js'));
 globalThis.EP01PawContact=require(path.join(ep,'src/paw-contact.js'));
 globalThis.window=globalThis;
 globalThis.self=globalThis;
-globalThis.location={search:process.env.EP01_NATIVE_QUERY||''};
+const testQuery=new URLSearchParams(process.env.EP01_NATIVE_QUERY||'');
+if(!testQuery.has('catMaterial'))testQuery.set('catMaterial','grade');
+globalThis.location={search:`?${testQuery}`};
 // Node has no image decoder. Preserve material handles without rendering.
 globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
 const fallback=globalThis.fetch;
