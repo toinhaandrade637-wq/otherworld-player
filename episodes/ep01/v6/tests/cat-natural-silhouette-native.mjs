@@ -37,6 +37,8 @@ for(let i=0;i<position.count;i++) {
 }
 assert.equal(coat.faceProfile,'native');
 assert.equal(coat.tailProfile,'native');
+assert.equal(coat.materialProfile,'native-original');
+assert.equal(coat.guardHairs,0);
 rig.update({t:0,cat:{p:[0,0],yaw:0,moving:false,lookDown:0},players:{}},null,()=>0,null,null);
 for(const {name,bone,p,q} of bodyRest){
   assert.ok(bone.position.distanceTo(p)<1e-7,`native idle translation ${name}`);
