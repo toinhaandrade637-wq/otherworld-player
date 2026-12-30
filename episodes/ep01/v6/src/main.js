@@ -10,11 +10,11 @@
   let activeCamId = CAMERAS[0].id, activeReviewId=null, playWhole=false, walkView=null, liveFocus=false, livePaths=false, livePathGroup=null, lastPathDraw=-Infinity;
 
   /* ---------- 观感贴图（概念图裁切 /assets/tex，look-dev 临时材质） ---------- */
-  const TEX_FILES = ['concrete_wide', 'concrete_panel', 'rattan_clean', 'slats', 'door', 'courtyard', 'rug2', 'wood_cabinet', 'tapestry', 'greenmat',
+  const TEX_FILES = ['concrete_wide', 'concrete_panel', 'rattan_clean', 'slats', 'door', 'courtyard', 'rug2', 'tapestry', 'greenmat',
     'painting_tiger', 'painting_chair', 'painting_kite', 'painting_rabbit', 'painting_kids', 'painting_red', 'painting_redround',
-    'under_sofa_tiger', 'painting_photo', 'painting_kid', 'art_checker', 'art_cat', 'm4'];
-  const MORE_TEX={floorColor:'assets/pbr/floor-color.jpg',oakNormal:'assets/pbr/oak-normalMap.webp',oakRough:'assets/pbr/oak-roughnessMap.webp',woodColor:'assets/pbr/oak-map.jpg',oldPlank:'assets/pbr/planks-map.jpg',oldNormal:'assets/pbr/planks-normalMap.webp',oldRough:'assets/pbr/planks-roughnessMap.webp'};
-  for(const [label,key] of Object.entries({floor:'board',oak:'oak_wood_planks',linen:'rough_linen',carpet:'dirty_carpet',concrete:'brushed_concrete',jersey:'cotton_jersey',hessian:'hessian_380'})){
+    'under_sofa_tiger', 'painting_photo', 'painting_kid', 'art_checker', 'art_cat'];
+  const MORE_TEX={oakNormal:'assets/pbr/oak-normalMap.webp',woodColor:'assets/pbr/oak-map.jpg',oldPlank:'assets/pbr/planks-map.jpg',oldNormal:'assets/pbr/planks-normalMap.webp',oldRough:'assets/pbr/planks-roughnessMap.webp'};
+  for(const [label,key] of Object.entries({floor:'board',oak:'oak_wood_planks',linen:'rough_linen',carpet:'dirty_carpet',concrete:'brushed_concrete',hessian:'hessian_380'})){
     for(const [type,suffix] of Object.entries({Color:'diff',Normal:'nor_gl',Rough:'rough'})) MORE_TEX['v6'+label+type]='assets/pbr-v6/'+key+'_'+suffix+'.jpg';
   }
   TEX_FILES.push(...Object.keys(MORE_TEX));
@@ -59,6 +59,16 @@
     const el = $('loading'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
     throw e;
   }
+  const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
+  const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
+  const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
+  async function loadRiggedCat(){return await (await import(useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-c78505cb14de":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
+  // Opt-in network scheduling test only: both exact payloads are still
+  // required before world construction. Observe early rejections immediately.
+  const earlyTextureLoad=bootOverlap?loadTextures():null;
+  const earlyCatLoad=bootOverlap?loadRiggedCat():null;
+  earlyTextureLoad?.catch(()=>{});
+  earlyCatLoad?.catch(()=>{});
   let renderMs=0,qualityStorage=null;
   try{qualityStorage=window.localStorage;}catch(_){}
   const graphicsQuality=window.EP01GraphicsQuality.create({renderer,viewport:()=>({width:window.innerWidth,height:window.innerHeight}),devicePixelRatio:()=>window.devicePixelRatio,storage:qualityStorage,deterministic:new URLSearchParams(location.search).get('qa')==='1'});
@@ -95,9 +105,8 @@
 
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
   if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
-  const TX = await loadTextures();
-  const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
-  try{window.EP01RiggedCat=await (await import(useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}catch(e){if(useDomesticCat)throw Error("V37 genuine domestic cat asset failed: "+e.message);console.warn("CC0 rig loading failed",e);}
+  const TX = await (earlyTextureLoad||loadTextures());
+  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat)throw Error("V37 genuine domestic cat asset failed: "+e.message);console.warn("CC0 rig loading failed",e);}
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;

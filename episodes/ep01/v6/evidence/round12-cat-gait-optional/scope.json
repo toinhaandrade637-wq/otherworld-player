@@ -1,0 +1,68 @@
+{
+  "status": "OPTIONAL_ROUTE_GAIT_NATIVE_PASS_WITH_RESIDUAL_STANCE_AND_WEBGL_PENDING",
+  "query": "catGait=route",
+  "defaultUnchanged": true,
+  "actualGaitSamples": 739,
+  "onePawSupportBeforeAfter": [
+    480,
+    11
+  ],
+  "frontLeftSupportSamplesBeforeAfter": [
+    120,
+    497
+  ],
+  "frontRightSupportSamplesBeforeAfter": [
+    113,
+    496
+  ],
+  "actualFullBodySamples": 355,
+  "actualBodyMaxGroundPenetrationMMBeforeAfter": [
+    0.14773,
+    0.14657
+  ],
+  "actualActorMeshSamples": 651,
+  "actualActorStrictCrossOrInside": 0,
+  "actualContactSeekSamplesUnchanged": 40,
+  "actualLiveSamplesUnchanged": 18,
+  "stanceToleranceResidualSamples": 10,
+  "worstPlannedStanceGapMM": 5.93,
+  "scope": "Current R11 native actual poses and skinned mesh, finite samples not continuous visual or all-room browser acceptance. Existing default loader, model and support remain exact; new optional two source modules only, no duplicated model data. Not active in default game or live route. Actual GPU visual and final exact source required.",
+  "proofs": [
+    {
+      "file": "summary-r11.json.gz",
+      "rawSHA256": "f1fbffc31412b3b94102946593f692e3920a673984d86c8cfa958bd24edf675d",
+      "gzipBytes": 962
+    },
+    {
+      "file": "loader-contract.json.gz",
+      "rawSHA256": "834dddb1efd31049b5388949be2118b2736d71f4b9d71088f9d18aebd9717838",
+      "gzipBytes": 648
+    },
+    {
+      "file": "contact-native-r11.json.gz",
+      "rawSHA256": "30dabf3717005aa2a44da83ebe2b5c4116273cdc000f088ac5b07e31d7834afb",
+      "gzipBytes": 2182
+    },
+    {
+      "file": "live-native-r11.json.gz",
+      "rawSHA256": "09e1e9bae242d03d3eaf8f64c80a27b9a163d3067d9210d87a2d69cb017e7350",
+      "gzipBytes": 327
+    },
+    {
+      "file": "actor-dense-r11.ndjson.gz",
+      "rawSHA256": "f17bf6dfc84f71108a7b62a39f3de693eced91037ab2e37c4e2fe74b71b98237",
+      "gzipBytes": 2554
+    },
+    {
+      "file": "body-native-r11.json.gz",
+      "rawSHA256": "4ef27c3d30de1de7ab3db689e3d17a44316eea6a6422ea10ff6b20ca89e0c1e6",
+      "gzipBytes": 36290
+    },
+    {
+      "file": "full-r11.json.gz",
+      "rawSHA256": "1ebb5f4db4130e553e4f20a7c61da49e9c4d5d7e04d5cdd162398473d38c9f48",
+      "gzipBytes": 1524624,
+      "transport": "full-r11-transport.json"
+    }
+  ]
+}

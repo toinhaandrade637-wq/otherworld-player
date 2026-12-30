@@ -461,8 +461,8 @@
   },
   {
     "path": "src/director-evidence.js",
-    "bytes": 25911,
-    "sha256": "2cb0ce18e3844bf9bc69356f556013c924950105a3b49b2bc9d99f1cac553f2c"
+    "bytes": 27252,
+    "sha256": "944d4b16aacf86ace088ac5fdc7fea5bf39f7dbd0b644d6136857d15756b09f9"
   },
   {
     "path": "src/director-wrapper.js",
@@ -541,8 +541,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 73512,
-    "sha256": "ef24bd5f75050531cde7aef20e98932e4a03c26cd1241a603778474c0a82a603"
+    "bytes": 74091,
+    "sha256": "514f18a8d4374f0ea62c96cb70618daa3bb5d00b0ca26bbe485f91be0ae8ceec"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -680,6 +680,11 @@
     "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   },
   {
+    "path": "src/vendor/cat-retarget-support-route-gait.js",
+    "bytes": 15145,
+    "sha256": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840"
+  },
+  {
     "path": "src/vendor/cat-retarget-support.js",
     "bytes": 8054,
     "sha256": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15"
@@ -713,6 +718,11 @@
     "path": "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js",
     "bytes": 27044,
     "sha256": "b97af2fc6c3b108793fb19d5fbdbf314db7f6f9eec3184f2e546dc4debb63967"
+  },
+  {
+    "path": "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js",
+    "bytes": 27774,
+    "sha256": "c78505cb14ded20a0866317a06ed1009b38cd3455e0a9b3ef90dc5270475b740"
   },
   {
     "path": "src/vendor/rigged-cat.js",

@@ -1,0 +1,40 @@
+{
+  "default": {
+    "query": "",
+    "exactAllFieldsExceptCandidateBoolean": true,
+    "counts": {
+      "objects": 2575,
+      "geos": 2359,
+      "mats": 786,
+      "textures": 435
+    },
+    "textureKeys": 41,
+    "fingerprints": {
+      "objects": "fa66a2478c7e32e888ef602d382ba66b0a647d20b4ca0d4c737f01513b79c839",
+      "geos": "2922587937bb94817b31f6923b9624564bca3f0751df41abcc576c84a77cbbb8",
+      "mats": "475b28d18dc58ca9229887469fd54698de8a93489fff5fe31fb17307a5e41a19",
+      "textures": "eb177372f572a51a46399c066f5c9cf133fbd65284e3643e3bb351080d82d177"
+    },
+    "baselineSHA256": "fcb31d2b334dfe76e55494b60f045c170e44c78eff6660d524c9b278404b89f4",
+    "candidateSHA256": "912e9b520b4cf43e325c463cdf0d4ce1e1a6485f48fc977ebb96bf19eb7b5a23"
+  },
+  "allOpt": {
+    "query": "?tables=1&lamp=1&cabinet=1&woven=1&architecture=1",
+    "exactAllFieldsExceptCandidateBoolean": true,
+    "counts": {
+      "objects": 2600,
+      "geos": 2383,
+      "mats": 813,
+      "textures": 481
+    },
+    "textureKeys": 41,
+    "fingerprints": {
+      "objects": "0234a40f8207b885f0a88cd05a525933ae40c295f0c9d740d0ef7475a9882322",
+      "geos": "706436ba6925a69aebe490f8e35b98a8e8b959a6b58e5dc2d51497379b3de85b",
+      "mats": "be5007822b2c8941c29e73a8c55ecbdba48f42c7e9062dba9be2611737b02a0b",
+      "textures": "3b0d9c7d2ed5edcb219fcdfa2d1e85ad72ece22ee71b9ef817995486ead65fe6"
+    },
+    "baselineSHA256": "5f675acd12c6f65052c1e3d6473c706bdf88bf152c52be685ec3381cc2d5a253",
+    "candidateSHA256": "ea160c9514ee72b66a2a9e0dbdf7f5fffdd7996a755b24af3046aa2882736136"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "original": 51,
+  "candidate": 44,
+  "removed": [
+    "floorColor",
+    "m4",
+    "oakRough",
+    "v6jerseyColor",
+    "v6jerseyNormal",
+    "v6jerseyRough",
+    "wood_cabinet"
+  ],
+  "changedRetained": 0,
+  "retainedURLsAndSamplerSettingsExact": true,
+  "scope": "actual texture registry and hidden preload path resolution, mocked network; no transfer timing"
+}

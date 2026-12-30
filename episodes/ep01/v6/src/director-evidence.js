@@ -50,6 +50,7 @@
    const lightLift=u(t,1608,1610)*(1-u(t,1618,1620)),carry=turn(.008+.002*lightLift,.016+.004*lightLift,.009+.003*lightLift);
    if(t>=1518&&t<1540.5){const at=v(D.anchors.hook[0]-.020,.014,D.anchors.hook[1]+.003);left=carry.clone().lerp(at,u(t,1518,1518.75)).lerp(carry,u(t,1539.0,1540.5));}
    else if(t>=1627.2){const handoff=v(D.at('aye',t).p[0]+.003,p.y+.020,D.at('aye',t).p[1]+.013);left=carry.lerp(handoff,u(t,1627.2,1628.2));}
+   else if(t>=1370.22&&t<1372){const contact=v(.91861,.013103,1.55971);const hover=contact.clone().add(v(0,.003,0));left=t<1370.53?carry.clone().lerp(hover,u(t,1370.22,1370.53)):t<1370.70?hover.lerp(contact,u(t,1370.53,1370.70)):contact.lerp(v(.925,.018,1.562),u(t,1370.70,1372));}
    else if(t>=1372&&t<1372.65)left=v(p.p[0]+.003,p.y+.012,p.p[1]+.008).lerp(carry,u(t,1372,1372.65));
    else left=carry;
   }
@@ -66,7 +67,7 @@
   if(left){
    const worlds={...(pose.handTargetsWorld||{}),L:left};
    if(pose.hand==='R'&&pose.handTargetWorld)worlds.R=pose.handTargetWorld;
-   if(pose.hand==='L'&&pose.handTargetWorld)worlds.L=pose.handTargetWorld;
+   if(pose.hand==='L'&&pose.handTargetWorld&&!(id==='aye'&&t>=1370.22&&t<1372))worlds.L=pose.handTargetWorld;
    return {...pose,handTargetsWorld:worlds};
   }
   return pose;
@@ -85,7 +86,8 @@
   const V=(...a)=>new T.Vector3(...a),F=p=>D.floorHeight([p.x,p.z]),up=V(0,1,0);
   const h=(id,side)=>cast.handWorld(actors[id],side)||V(...D.at(id,0).p);
   const foot=(id,side)=>cast.native(actors[id])['foot'+side];
-  function footMesh(id,side){return foot(id,side).children.find(o=>o.isMesh&&o.visible&&(/ shoe$| sandal$/.test(o.name)||o.name==='')); }
+  function fingerCenter(id,side){const o=actors[id].getObjectByName(id+'/'+side+' fingers');return o?new T.Box3().setFromObject(o,true).getCenter(V()):h(id,side);}
+ function footMesh(id,side){return foot(id,side).children.find(o=>o.isMesh&&o.visible&&(/ shoe$| sandal$/.test(o.name)||o.name==='')); }
   function bounds(o){o.geometry.computeBoundingBox();return o.geometry.boundingBox;}
   // Determine actual triangle surface marks by a local vertical ray,
   // not an AABB top corner which may contain no shoe material.
@@ -165,32 +167,38 @@
    const oldLace=stage.getObjectByName('ChenLace');if(oldLace)oldLace.visible=false;
    activeChengGrip=null;audit={t,states:S,ch:null,ji:null,wrist:null,pin:null,balance:{}};
    if(t>=1311&&t<1410&&!q.players.ji.moving&&!q.players.ji.target)audit.balance.ji=balance('ji','R',u(t,1311,1312)*(1-u(t,1408.5,1410)));
-   if(t>=1368&&t<1372){const k=u(t,1368,1369.2)*(1-u(t,1370.7,1372));const f=foot('aye','R'),point=f.getWorldPosition(V()).add(V(0,.0028*k,.0025*k));retarget('aye','R',point,.0042);if(!q.players.aye.target)audit.balance.aye=balance('aye','L',k);}
+   if(t>=1368&&t<1372){const k=u(t,1368,1369.2)*(1-u(t,1370.7,1372));const f=foot('aye','R'),point=f.getWorldPosition(V()).add(V(0,.0028*k,.0025*k));retarget('aye','R',point,.0042);if(!q.players.aye.target)audit.balance.aye=balance('aye','L',k);
+     // Move the native ankle forward under the incoming shoe to keep the
+     // knee/shin and trouser cuff behind the physical sandal support.
+     retarget('aye','R',f.getWorldPosition(V()).add(V(0,.0004*k,.0023*k)),.0042);}
    const chOwner=S.ch==='owner',jiOwner=S.ji==='owner';
    for(const [s,owner] of [[ch,chOwner],[ji,jiOwner]]){s.original.visible=owner;s.bare.visible=!owner;s.prop.visible=!owner;}
    if(!chOwner){
     let p,rot;
-    const Hc=h('cheng','R'),Ha=h('aye','L'),Hcl=h('cheng','L'),fore=footMesh('aye','R'),dorsal=fore?mark(fore,'eye'):foot('aye','R').getWorldPosition(V());
+    const Hc=h('cheng','R'),Ha=h('aye','L'),Hcl=h('cheng','L'),fore=foot('aye','R').children.find(o=>o.isMesh&&o.visible&&o.name.endsWith(' sandal')),dorsal=fore?mark(fore,'eye'):foot('aye','R').getWorldPosition(V());
+    // R11: measured on the real outer sandal plus underlying shoe, not
+    // the nominal shin-side inner shoe. The persistent prop pose is in
+    // the receiving ankle's local world frame; eye is a real surface mark.
+    const catchRot=new T.Quaternion().setFromEuler(new T.Euler(-.24,-Math.PI/2,-.25,'YXZ')),catchScale=clonePose(ch.original).s,
+      catchOrigin=foot('aye','R').getWorldPosition(V()).add(V(.0007966832248218,.0013438942101209,.0022277726734124)),
+      catchEye=catchOrigin.clone().add(local(ch.prop,'eye').multiply(catchScale).applyQuaternion(catchRot));
     switch(S.ch){
-     case 'remove':p=lerp(mark(ch.original,'eye'),Hc,u(t,1288,1290));rot=orientation(ch,'cheng',q,u(t,1288,1290));break;
-     case 'chengR':p=Hc;rot=yaw('cheng',q);break;
+     case 'remove':{const k=u(t,1288,1290),j=u(t,1289.1,1290),r=u(t,1289,1289.7),f=fingerCenter('cheng','R').add(V(0,-.00025,0));p=lerp(lerp(mark(ch.original,'eye'),Hc,k),f,j);rot=orientation(ch,'cheng',q,k).slerp(new T.Quaternion().setFromAxisAngle(up,-.8),r);break;}
+     case 'chengR':{const k=u(t,1369.15,1369.65);p=fingerCenter('cheng','R').add(V(0,-.00025+.00055*k,0));rot=new T.Quaternion().setFromAxisAngle(up,-.8*(1-k));break;}
      case 'flight':{
-      const launchEye=V(.92335,.02431,1.58179),launchQ=yaw('cheng',q),scale=clonePose(ch.original).s,
-       offset=local(ch.prop,'sole').sub(local(ch.prop,'eye')).multiply(scale).applyQuaternion(launchQ);
-      p=V(...flight(launchEye.clone().add(offset).toArray(),dorsal.toArray(),t-1369.88,.12));rot=launchQ.slerp(foot('aye','R').getWorldQuaternion(new T.Quaternion()),u(t,1369.88,1370));break;}
-     case 'ayeFoot':p=dorsal;rot=foot('aye','R').getWorldQuaternion(new T.Quaternion());break;
+      const launchEye=V(.92354952,.02371833,1.58170427),launchQ=new T.Quaternion();
+      p=V(...flight(launchEye.toArray(),catchEye.toArray(),t-1369.88,.12));rot=launchQ.slerp(catchRot,u(t,1369.88,1370));break;}
+     case 'ayeFoot':p=catchEye;rot=catchRot;break;
      case 'ayeLift':{
-      const startQ=foot('aye','R').getWorldQuaternion(new T.Quaternion()),scale=clonePose(ch.original).s,
-       offset=local(ch.prop,'eye').sub(local(ch.prop,'sole')).multiply(scale).applyQuaternion(startQ);
-      p=lerp(dorsal.clone().add(offset),Ha,u(t,1370.70,1372));rot=startQ.slerp(yaw('aye',q),u(t,1370.7,1372));break;}
-     case 'ayeL':p=Ha;rot=yaw('aye',q);break;
+      const g=fingerCenter('aye','L').add(V(0,.0003,0));p=lerp(catchEye,g,u(t,1370.70,1370.86));rot=catchRot.slerp(new T.Quaternion().setFromAxisAngle(up,Math.PI),u(t,1370.7,1372));break;}
+     case 'ayeL':{const k=1-u(t,1387.8,1389.8);p=lerp(Ha,fingerCenter('aye','L').add(V(0,.0003,0)),k);rot=yaw('aye',q).slerp(new T.Quaternion().setFromAxisAngle(up,Math.PI),k);break;}
      case 'return':p=lerp(Ha,Hcl,u(t,1628,1630));rot=yaw('aye',q).slerp(yaw('cheng',q),u(t,1628,1630));break;
      case 'chengL':p=Hcl;rot=yaw('cheng',q);break;
      case 'dress':p=lerp(Hcl,mark(ch.original,'eye'),u(t,1759,1761));rot=orientation(ch,'cheng',q,1-u(t,1759,1761));break;
     }
     // Catch on the foot's DORSAL surface with the incoming shoe's SOLE;
     // all held states use the eyelet-side grip rather than model origin.
-    let grip=S.ch==='ayeFoot'||S.ch==='flight'?'sole':'eye';if(S.ch==='ayeL'){const shift=Math.max(u(t,1387.8,1389.8)*(1-u(t,1409.5,1411.0)),u(t,1606.8,1608)*(1-u(t,1618,1620)));if(shift>0){grip=local(ch.prop,'eye').lerp(local(ch.prop,'heel'),shift);activeChengGrip=grip.clone();}}
+    let grip='eye';if(S.ch==='ayeL'){const shift=Math.max(u(t,1387.8,1389.8)*(1-u(t,1409.5,1411.0)),u(t,1606.8,1608)*(1-u(t,1618,1620)));if(shift>0){grip=local(ch.prop,'eye').lerp(local(ch.prop,'heel'),shift);activeChengGrip=grip.clone();}}
     anchor(ch,grip,p,rot);
     const e=mark(ch.prop,'eye');eyelet.position.copy(e);eyelet.quaternion.copy(ch.prop.quaternion).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI/2));eyelet.visible=true;
     let pts;

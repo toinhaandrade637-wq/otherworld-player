@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "query": "",
+      "order": [
+        "texture",
+        "cat"
+      ],
+      "mode": "ok",
+      "events": [
+        "PMREM",
+        "textureStart",
+        "textureEnd",
+        "import:./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310",
+        "catStart",
+        "catEnd",
+        "world"
+      ],
+      "result": true
+    },
+    {
+      "query": "?bootOverlap=1",
+      "order": [
+        "texture",
+        "cat"
+      ],
+      "mode": "ok",
+      "events": [
+        "textureStart",
+        "import:./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310",
+        "PMREM",
+        "catStart",
+        "textureEnd",
+        "catEnd",
+        "world"
+      ],
+      "result": true
+    },
+    {
+      "query": "?bootOverlap=1",
+      "order": [
+        "cat",
+        "texture"
+      ],
+      "mode": "ok",
+      "events": [
+        "textureStart",
+        "import:./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310",
+        "PMREM",
+        "catStart",
+        "catEnd",
+        "textureEnd",
+        "world"
+      ],
+      "result": true
+    },
+    {
+      "query": "?bootOverlap=1",
+      "order": [
+        "cat",
+        "texture"
+      ],
+      "mode": "catError",
+      "events": [
+        "textureStart",
+        "import:./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310",
+        "PMREM",
+        "catStart",
+        "catEnd",
+        "textureEnd"
+      ],
+      "result": false
+    },
+    {
+      "query": "?bootOverlap=1&catShape=legacy",
+      "order": [
+        "cat",
+        "texture"
+      ],
+      "mode": "legacyError",
+      "events": [
+        "textureStart",
+        "import:./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+        "PMREM",
+        "catStart",
+        "catEnd",
+        "textureEnd",
+        "legacyWarn",
+        "world"
+      ],
+      "result": true
+    },
+    {
+      "query": "?bootOverlap=1&catGait=route",
+      "order": [
+        "texture",
+        "cat"
+      ],
+      "mode": "ok",
+      "events": [
+        "textureStart",
+        "import:./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-c78505cb14de",
+        "PMREM",
+        "catStart",
+        "textureEnd",
+        "catEnd",
+        "world"
+      ],
+      "result": true
+    }
+  ],
+  "unhandled": [],
+  "scope": "actual startup fragments with controlled asynchronous import/texture promises and PMREM marker; no actual network/GPU timing"
+}

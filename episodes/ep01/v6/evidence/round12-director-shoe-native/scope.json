@@ -1,0 +1,73 @@
+{
+  "status": "NATIVE_BOUNDED_TRANSFER_PASS_NOT_FULL_DIRECTOR_OR_WEBGL",
+  "patchSHA256": "8b0854d35db40ef169c98dcfa944e9dd92e4d194223f9c2313299fd76e8c588e",
+  "actualTransferSamples": 50,
+  "actualTransferInterval": [
+    1369.88,
+    1372.001
+  ],
+  "actualNonHandCrosses": 0,
+  "actualParkedSamples": 17,
+  "externalSandalSupportGapMM": 0.07,
+  "projectedSupportHullMarginMM": 0.1876998,
+  "supportHullAreaMM2": 1.4829329,
+  "actualFingerMeshGapMaxMMAfterPickup": 0.011067,
+  "oldRelease1msSnapMM": 1.4752,
+  "newRelease1msSnapMM": 0.0004,
+  "scope": "Actual native shoe and all actual visible non-hand actor mesh finite samples; actual external sandal supports and native hand reaches. Earlier carry and later carry have known residual old sleeve intersections. Not live gameplay or GPU visual pass; director only.",
+  "proofs": [
+    {
+      "file": "shoe-boundaries-old.json.gz",
+      "rawSha256": "7ad1a226509bf64f8b1e9dde0734d10068a3d861742310f296b166c36bc3bb86"
+    },
+    {
+      "file": "shoe-r11-final-boundaries.json.gz",
+      "rawSha256": "41c9e9893b600d5906d627cffa00338ebb790a5ab12a9d16fe84e15506e7aec1"
+    },
+    {
+      "file": "shoe-r11-allmesh-crossings.json.gz",
+      "rawSha256": "b910638a0b094de809701dc58d0d4c37de4c90fa641021b904429e5153802c9b"
+    },
+    {
+      "file": "shoe-r11-transfer-hover.json.gz",
+      "rawSha256": "b4f0cc17579c122c6efdbd491231efd6344e0017444cfa3d3cd23408e5006a07"
+    },
+    {
+      "file": "shoe-r11-final-parked.json.gz",
+      "rawSha256": "28188cb5b0f34301082d076f6c6aa5d8d9864c92f3dfed811aea99b34145a489"
+    }
+  ],
+  "independentCurrentRootNativeProofSHA256": "2c0f8b136d9fa6469fa7f821bc76fd14a41a2b9e63dfeab18e2f5b62dbad8283",
+  "independentActualPostPickupMaxFingerMeshGapMM": 0.00829,
+  "independentOutOfScopeCrossingFrames": 7,
+  "followup": {
+    "patchSHA256": "56667801dd655359e0903a1b4e82c59b66d8882165392b9325bf0c97f4767912",
+    "actualTransferSamples": 70,
+    "actualNonHandCrosses": 0,
+    "actualParkedSamples": 17,
+    "pairedActualTimes": 76,
+    "crossingsBefore": 30262,
+    "crossingsAfter": 6859,
+    "framesWithIncrease": 0,
+    "maxHeldFingerMeshGapMM": 0.008286,
+    "residual": "Earlier wind-up at 1367.9 and 1368 has 51 and 110 sleeve intersections; rejected elbow adjustments that increased actual self contact. No full director pass, GPU or actual live flow claim.",
+    "proofs": [
+      {
+        "file": "hold-before.json.gz",
+        "rawSha256": "4e4720ab5e0144323a66be66438fa8520498e22973663de21e5d6eb7483b28c2"
+      },
+      {
+        "file": "hold-after-removal-fixed.json.gz",
+        "rawSha256": "548bcc83ee496bf20e5952835c24c395abe9d4cad11d503e2a00645debdc2247"
+      },
+      {
+        "file": "hold-transfer-final.json.gz",
+        "rawSha256": "efde9a2c1006d7e294845687e46972a6fda2a9c916cb231823aea023029036e1"
+      },
+      {
+        "file": "parked-final.json.gz",
+        "rawSha256": "28188cb5b0f34301082d076f6c6aa5d8d9864c92f3dfed811aea99b34145a489"
+      }
+    ]
+  }
+}

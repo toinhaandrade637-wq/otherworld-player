@@ -19,10 +19,10 @@ function deadline(dt){
  const r=f.request('chen','pressOwnPalm');if(!r.ok)throw Error(JSON.stringify(r));f.afterRender();f.op.elapsed=.25;
  // Evaluate current source's actual frame ordering, not a parallel simulation.
  const main=require('fs').readFileSync(path.join(src,'main.js'),'utf8');
- const a=main.indexOf('function liveStep(dt)'),b=main.indexOf('function liveRender()',a);
+ const a=main.indexOf('function liveStep(dt,observed=true)'),b=main.indexOf('function followLiveActor(q)',a);
  if(a<0||b<0)throw Error('liveStep boundaries not found');
- const frame=new Function('finalLive','live','liveRender','refreshLive','liveState','dt',main.slice(a,b)+'\nreturn liveStep(dt);');
- frame(f,{game,tick:n=>game.tick(n)},()=>f.afterRender(),()=>{},()=>game.getState(),dt);
+ const frame=new Function('window','finalLive','live','liveRender','liveFocus','followLiveActor','liveSample','refreshLive','liveState','dt',main.slice(a,b)+'\nreturn liveStep(dt);');
+ frame({EP01ObservedStep:require(path.join(src,'observed-step.js'))},f,{game,tick:n=>game.tick(n)},()=>f.afterRender(),false,()=>{throw Error('unexpected focus')},()=>{},()=>{},()=>game.getState(),dt);
  return{dt:dt,contactCompleteAt:1800,result:game.getState().phase,successAt:game.getState().successAt,elapsed:game.getState().elapsed}
 }
 function receiverBusy(){

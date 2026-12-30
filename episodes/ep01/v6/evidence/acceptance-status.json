@@ -603,7 +603,7 @@
       "id": "r10-final-combined",
       "title": "最终全场统一验收",
       "status": "pending",
-      "scope": "Not ready: terminal key release/handoff, paper reveal and actor shoe/buckle candidate work, combined full six actual orders, adversarial true blocking, whole artistic quality and device perf pending. Additional known open defects from true native audits: director shoe parked against Aye leg and held pickup, live outer sandal versus under-sock mesh selection, and actual key handoff/lock; all require isolated repair and unified verification. New R11 paper actual and key drop native candidates tested separately but are not included in this WIP release."
+      "scope": "R12 WIP not ready: paper and cavity integrated in R11, bounded director shoe passes R12 native; earlier wind-up residual, full key custody and lock, optional cat gait residual, unified six actual orders, adversarial real blocking, artistic quality, latest browser and hardware performance pending."
     },
     {
       "id": "r10-v46-short",
@@ -646,6 +646,27 @@
       "status": "partial",
       "scope": "17 finite native actual key/structure/cavity reveal samples and opaque cover ray evidence; existing hand/drop/handoff not yet resolved; no complete browser game.",
       "evidence": "round11-key-cavity-native/scope.json"
+    },
+    {
+      "id": "r12-shoe-native",
+      "title": "真实鞋交接及持鞋动作",
+      "status": "partial",
+      "scope": "70 bounded real native samples zero nonhand crossings; earlier wind-up sleeve remains; 76 paired times no increases; not full director or live game.",
+      "evidence": "round12-director-shoe-native/scope.json"
+    },
+    {
+      "id": "r12-cat-route-optional",
+      "title": "短毛狸花猫可选真实落脚",
+      "status": "partial",
+      "scope": "739 native samples; single support 480→11; ten planned stance misses; optional only, no browser.",
+      "evidence": "round12-cat-gait-optional/scope.json"
+    },
+    {
+      "id": "r12-startup-native",
+      "title": "进一步启动精简",
+      "status": "partial",
+      "scope": "1,669,787 bytes of unused textures omitted; default and optional native graph exact equivalence; runtime timing pending.",
+      "evidence": "round12-startup-native/scope.json"
     }
   ]
 }

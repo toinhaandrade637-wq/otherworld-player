@@ -1,0 +1,47 @@
+{
+  "status": "NATIVE_FULL_GRAPH_LOAD_REMOVAL_EQUIVALENCE_OPTIONAL_OVERLAP_PENDING_REAL_NETWORK_GPU",
+  "startupDeadPatchSHA256": "03454e33349278b85f9ebc99d6d6e0608c13d8f4526f2393d9ee9dc7d57c0cc3",
+  "removedUnusedInitialNetworkBytes": 1669787,
+  "initialTextureRequestsBeforeAfter": [
+    51,
+    44
+  ],
+  "totalR11PlusR12RemovedUnusedNetworkBytes": 11835619,
+  "defaultActualObjects": 2575,
+  "allOptActualObjects": 2600,
+  "actualTXKeysInBoth": 41,
+  "defaultAndAllOptGeometryMaterialTextureObjectHashesEqual": true,
+  "bootOverlapQuery": "bootOverlap=1",
+  "bootOverlapDefaultUnchanged": true,
+  "scope": "Native actual world, real shared actor and material/stage code with deterministic canvas stubs. Same object, geometry/material/map and actual texture access, no startup wall-clock or WebGL render pass. Two Three builds are revisions 160 and 159 and deliberately retained.",
+  "proofs": [
+    {
+      "file": "grade-native-summary.json",
+      "sha256": "bd8adc7ecbb259662a39e11480c51ccad70f269c7226f04a42ee1f56d79d80fb"
+    },
+    {
+      "file": "grade-full-native-baseline.json",
+      "sha256": "fcb31d2b334dfe76e55494b60f045c170e44c78eff6660d524c9b278404b89f4"
+    },
+    {
+      "file": "grade-full-native-candidate.json",
+      "sha256": "912e9b520b4cf43e325c463cdf0d4ce1e1a6485f48fc977ebb96bf19eb7b5a23"
+    },
+    {
+      "file": "grade-opt-native-baseline.json",
+      "sha256": "5f675acd12c6f65052c1e3d6473c706bdf88bf152c52be685ec3381cc2d5a253"
+    },
+    {
+      "file": "grade-opt-native-candidate.json",
+      "sha256": "ea160c9514ee72b66a2a9e0dbdf7f5fffdd7996a755b24af3046aa2882736136"
+    },
+    {
+      "file": "texture-registry-native.json",
+      "sha256": "163ab3aebdeb8a7e8098f009f843513f6bd04e8655407186d1cc910a1556f782"
+    },
+    {
+      "file": "boot-overlap-native.json",
+      "sha256": "2eb7999de0d7a8a8d1b456ca2cae2b4ddaea9c952fdd6971e60a570f24f36b4e"
+    }
+  ]
+}

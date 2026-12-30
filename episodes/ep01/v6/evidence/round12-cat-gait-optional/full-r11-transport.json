@@ -1,0 +1,28 @@
+{
+  "file": "full-r11.json.gz",
+  "gzipBytes": 1524624,
+  "gzipSha256": "c393375ed7b63545d3a36ee93f0ddeba047cd97682633555a2c4892de9f2c3a2",
+  "parts": [
+    {
+      "path": "full-r11.json.gz.part00",
+      "bytes": 500000,
+      "sha256": "1a45c4ebef25b8619cc05875ca925d0e11c02fa9f59bc9bac8b809fc387ea97e"
+    },
+    {
+      "path": "full-r11.json.gz.part01",
+      "bytes": 500000,
+      "sha256": "bf32d3d7bc47b53abb96accba97db5c8abccad729a842de2d9a2d1cf4f7cb5b1"
+    },
+    {
+      "path": "full-r11.json.gz.part02",
+      "bytes": 500000,
+      "sha256": "e49744bd932348c08af1104f1bb591f6b85da3546ffe40c4f740ba9573eb5978"
+    },
+    {
+      "path": "full-r11.json.gz.part03",
+      "bytes": 24624,
+      "sha256": "482faf479e25f530eb810603baf7ead9546760120b3d7e1bf9c88099361b7600"
+    }
+  ],
+  "reconstruction": "concatenate parts in listed order, then decompress gzip"
+}
