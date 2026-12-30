@@ -17,6 +17,9 @@
   for(const [label,key] of Object.entries({floor:'board',oak:'oak_wood_planks',linen:'rough_linen',carpet:'dirty_carpet',concrete:'brushed_concrete',hessian:'hessian_380'})){
     for(const [type,suffix] of Object.entries({Color:'diff',Normal:'nor_gl',Rough:'rough'})) MORE_TEX['v6'+label+type]='assets/pbr-v6/'+key+'_'+suffix+'.jpg';
   }
+  // Two cotton maps are used on the upholstered items added in R15.
+  MORE_TEX.v6jerseyNormal='assets/pbr-v6/cotton_jersey_nor_gl.jpg';
+  MORE_TEX.v6jerseyRough='assets/pbr-v6/cotton_jersey_rough.jpg';
   TEX_FILES.push(...Object.keys(MORE_TEX));
   function texUrl(name) {
     if(MORE_TEX[name])return MORE_TEX[name];
@@ -54,9 +57,9 @@
   /* ---------- 渲染器 ---------- */
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer = new T.WebGLRenderer({ antialias: new URLSearchParams(location.search).get("quality")==="lite", alpha: false, powerPreference: 'high-performance' });
   } catch (e) {
-    const el = $('loading'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
+    const el = $('loadText'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
     throw e;
   }
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
@@ -104,9 +107,11 @@
   const pDesk = new T.PointLight(0xffd39a, 2.4, 4, 1.8); pDesk.name='EP01DeskLanternBulbLight';pDesk.position.set(5.35, 1.08, 0.45); scene.add(pDesk);
 
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
-  if ($('loading')) $('loading').textContent = '正在载入 EP01 巨人住宅 · 实体与材质在制场景…';
+  $('loadText').textContent='正在载入客厅与道具材质…';
   const TX = await (earlyTextureLoad||loadTextures());
-  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat)throw Error("V37 genuine domestic cat asset failed: "+e.message);console.warn("CC0 rig loading failed",e);}
+  $('loadText').textContent='正在载入灰白虎斑猫与骨骼…';
+  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){$('loadText').textContent='猫的模型未能载入，请刷新或打开实拍对照。';throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}
+  $('loadText').textContent='正在布置灯光和人物…';
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;
@@ -115,6 +120,7 @@
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
   const catGrade=useDomesticCat?(()=>{const skins=[];hooks.catRig?.group?.traverse(o=>{if(!o.isSkinnedMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));skins.push({name:o.name,visible,vertices:o.geometry.attributes.position.count,triangles:o.geometry.index.count/3,bones:o.skeleton.bones.length,materials});});const ok=skins.length===1&&skins[0].visible&&skins[0].vertices===83336&&skins[0].triangles===123141&&skins[0].bones===55&&skins[0].materials.every(m=>m.map&&m.normalMap);if(!ok)throw Error("V37 actual visible source PBR skin guard failed");return{ok,mode:"genuine CC0 domestic short-hair V37 actual retarget",sourceUV:true,oldNativeUVGradeSkipped:true,exactSteadyPoseReuse:true,skins};})():window.EP01CatTabbyGrade?.apply(T,world);
+  if(useDomesticCat&&window.EP01TabbyDomestic)catGrade.coat=window.EP01TabbyDomestic.apply(T,world);
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
@@ -151,6 +157,29 @@
   const propConstruction=window.EP01PropConstruction?.apply(T,world,stageView,Story);
   const physicalOptics=new URLSearchParams(location.search).get("optics")==="1"?window.EP01PhysicalOptics?.apply(T,scene,world,stageView,Story):null;
 
+  // A 4K albedo upload may be 85 MiB with mipmaps. Share each resized
+  // source across its UV variants. Keep original artwork for the closeups.
+  const lite=finishQuery.get('quality')==='lite';
+  const resized=new Map();
+  scene.traverse(o=>{
+    if(!o.material)return;
+    for(const m of [].concat(o.material))for(const k of ['map','roughnessMap','normalMap','bumpMap','aoMap','emissiveMap']){
+      const t=m[k],im=t?.image;
+      if(!im||im.data||!im.width||!im.height||t.isVideoTexture)continue;
+      const size=Math.max(im.width,im.height),cap=lite?640:1280;
+      if(size<=cap)continue;
+      if(!resized.has(im)){
+        const c=document.createElement('canvas');c.width=Math.round(im.width*cap/size);c.height=Math.round(im.height*cap/size);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);resized.set(im,c);
+      }
+      t.image=resized.get(im);t.needsUpdate=true;
+    }
+  });
+  resized.clear();
+  const Residence=window.EP01Residence;
+  const firstGlass=window.EP01SofaGlass.mount(T,world,stageView.foil);
+  const interior=Residence.fitOut(T,world,stageView,TX);
+  const photo=window.EP01Photography.create(T,scene,renderer,camera,world);
   /* ---------- 机位 / 轨道控制 ---------- */
   const target = new T.Vector3();
   let orbitR = 8, orbitTheta = 0, orbitPhi = 1.2;
@@ -161,7 +190,8 @@
     if(walkView?.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
     const c = CAMERAS.find(x => x.id === id) || CAMERAS[0];
     activeCamId = c.id;
-    camera.fov = c.fov || 55; camera.near = c.group==='贴地'?.0003: .045; camera.updateProjectionMatrix();
+    camera.userData.cutaway=c.id==='salon';
+    camera.fov = c.fov || 55; camera.near = c.near ?? (c.group==='贴地'?.0003: .045); camera.updateProjectionMatrix();
     const pos = c.pos, tg = c.target;
     camera.position.set(pos[0], pos[1], pos[2]); target.set(tg[0], tg[1], tg[2]);
     localSun.visible=c.group==='贴地';if(localSun.visible){localSun.target.position.set(...tg);localSun.position.set(tg[0]-.75,tg[1]+1.2,tg[2]+.75);}
@@ -178,6 +208,9 @@
     dirty = true;if(walkView)refreshWalk();
   }
   function updateOrbit() {
+    if(activeCamId==='salon'){
+      camera.near=Math.max(.045,orbitR-2.73);camera.updateProjectionMatrix();
+    }
     camera.position.set(
       target.x + orbitR * Math.sin(orbitPhi) * Math.sin(orbitTheta),
       target.y + orbitR * Math.cos(orbitPhi),
@@ -287,18 +320,23 @@
   // outside the sofa shadow; the curved glass solver lives in third-view.js.
   function actualReflection(){
    scene.updateMatrixWorld(true);
-   const mirror=stageView.foil.getWorldPosition(new T.Vector3()),desired=new T.Vector3(-3.790,.016,.386);
+   const mirror=stageView.foil.getWorldPosition(new T.Vector3());
+   // Survey the curved cloth after tension, instead of aiming above it.
+   const contact=new T.Raycaster(new T.Vector3(-3.79,.052,.385),new T.Vector3(0,-1,0),0,.055).intersectObject(stageView.liveRamp,false)[0];
+   if(!contact)return null;
+   const desired=contact.point;
    function clear(a,b,skip=[]){let delta=b.clone().sub(a),len=delta.length();const r=new T.Raycaster(a,delta.normalize(),.001,Math.max(.001,len-.004));return !r.intersectObject(world.root,true).some(h=>opaqueHit(h.object)&&!skip.some(g=>belongs(h.object,g)))}
    const ignore=[stageView.foil,hooks.people,hooks.cat,stageView.liveRamp];
-   const source=[[-3.15,2.62,.8],[-2.5,2.62,.35],[-3.1,2.62,-.5]].map(worldV).find(p=>clear(mirror,p,ignore));
-   if(!source)return null;
+   const light=firstGlass.incidence(clear,ignore);
+   if(!light)return null;
+   const {source}=light;
    let d=desired.clone().sub(mirror).normalize(),rr=new T.Raycaster(mirror,d,.002,.32),hit=rr.intersectObject(stageView.liveRamp,false)[0];
    if(!hit||Math.hypot(hit.point.x+.0+3.79,hit.point.z-.386)>.018||!clear(mirror,hit.point,ignore))return null;
    let incoming=mirror.clone().sub(source).normalize(),out=hit.point.clone().sub(mirror).normalize(),normal=incoming.clone().sub(out).normalize();
    if(normal.y<0)normal.multiplyScalar(-1);
    let reflected=incoming.clone().reflect(normal);
    if(reflected.dot(out)<.99999)return null;
-   return{source:source.toArray(),mirror:mirror.toArray(),hit:hit.point.toArray(),incoming:incoming.toArray(),out:reflected.toArray(),normal:normal.toArray(),cosine:reflected.dot(out)};
+   return{ceiling:light.ceiling,bevelCosine:light.bevelCosine,source:source.toArray(),mirror:mirror.toArray(),hit:hit.point.toArray(),incoming:incoming.toArray(),out:reflected.toArray(),normal:normal.toArray(),cosine:reflected.dot(out)};
   }
   hooks.directorFirstReflection=actualReflection;
   let pawMesh=null,pawIndices=null;
@@ -382,7 +420,14 @@
     let off=path.pos.clone().sub(target);orbitR=off.length();orbitTheta=Math.atan2(off.x,off.z);orbitPhi=Math.acos(Math.max(-1,Math.min(1,off.y/orbitR)));
     world.ceiling.visible=true;localSun.visible=true;localSun.target.position.copy(target);localSun.position.copy(target).add(new T.Vector3(-.75,1.2,.75));dirty=true;return true;
   }
-  function liveRender(visual=true){let q=liveSample();stageView.render(q);if(hooks.robot){const p=Space.robotPosition(q.t);hooks.robot.position.set(p[0],0,p[1]);}scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
+  function syncVacuum(t){
+    if(!hooks.robot)return;
+    const p=Space.robotPosition(t), motion=Space.robotPose?.(t);
+    hooks.robot.position.set(p[0],Story.floorHeight(p),p[1]);
+    hooks.robot.rotation.y=motion?.yaw||0;
+    if(hooks.robotBrush)hooks.robotBrush.rotation.y=t*9;
+  }
+  function liveRender(visual=true){let q=liveSample();stageView.render(q);syncVacuum(q.t);scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
   function clearLivePaths(){
    if(livePathGroup){scene.remove(livePathGroup);livePathGroup.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});livePathGroup=null;}
   }
@@ -476,7 +521,7 @@
     for (const c of CAMERAS) {
       if (c.group !== lastGroup) { lastGroup = c.group; const h = document.createElement('h4'); h.textContent = c.group; camList.appendChild(h); }
       const b = document.createElement('button'); b.className = 'cam-btn'; b.dataset.cam = c.id; b.textContent = c.label;
-      b.addEventListener('click', () => {storyActor='';$('storyActor').value='';coldOpen=false;applyCameraPreset(c.id);});
+      b.addEventListener('click', () => {storyActor='';$('storyActor').value='';applyCameraPreset(c.id);});
       camList.appendChild(b);
     }
     applyCameraPreset(CAMERAS[0].id);
@@ -485,13 +530,13 @@
   const ACTIONS = [
     { id: 'reset', label: '重置', run() { game.reset(); clockOn = false; clearScout(); } },
     { id: 'prep', label: '开始准备 10s', run() { if (game.phase === 'idle') { game.startPrep(); clockOn = true; } } },
-    { id: 'skip', label: '跳过准备 → 开钟', run() { if (game.phase === 'idle') { game.startPrep(); game.tick(11); clockOn = true; } } },
+    { id: 'skip', label: '跳过准备 → 开钟', run() { if (game.phase === 'idle') { game.startPrep(); game.tick(10); clockOn = true; } } },
     { id: 'pause', label: '暂停/继续主钟', run() { if (game.phase === 'prep' || game.phase === 'gap' || game.phase === 'running') clockOn = !clockOn; } },
     { id: 'chip1', label: '送第 1 枚芯片', run() { game.deliverChip(1, 'aye'); } },
     { id: 'chip2', label: '送第 2 枚芯片', run() { game.deliverChip(2, 'cheng'); } },
     { id: 'chip3', label: '送第 3 枚芯片', run() { game.deliverChip(3, 'ji'); } },
     { id: 'takeKey', label: '周之之取钥', run() { game.takeKey('zhou'); } },
-    { id: 'insertKey', label: '林序插钥', run() { game.transferKey('zhou','lin');game.insertKey('lin'); } },
+    { id: 'insertKey', label: '林序插钥', run() { if(game.keyTakenBy==='zhou')game.transferKey('zhou','lin');game.insertKey('lin'); } },
     { id: 'outAye', label: '阿野越棕线（出局）', run() { game.crossLine('aye'); } },
     { id: 'rescueDown', label: '陈默按住救援杆', run() { game.pressRescue('chen'); } },
     { id: 'rescueUp', label: '松手（进度归零）', run() { game.releaseRescue(); } },
@@ -506,7 +551,7 @@
     actList.innerHTML = '';
     for (const a of ACTIONS) {
       const b = document.createElement('button'); b.className = 'act-btn'; b.dataset.act = a.id; b.textContent = a.label;
-      b.addEventListener('click', () => { if(liveMode)return;storyMode=false;storyPlaying=false;if(!a.id.startsWith('route_'))clearScout(); a.run(); refreshUI(); });
+      b.addEventListener('click', () => { if(liveMode)return;storyMode=false;storyPlaying=false;if(!a.id.startsWith('route_'))clearScout(); a.run(); if(!preview)refreshUI(); });
       actList.appendChild(b); actButtons[a.id] = b;
     }
     const h = document.createElement('h4'); h.textContent = '掌印（本人，插钥后）'; actList.appendChild(h);
@@ -518,39 +563,46 @@
   }
 
   function demoTrial() {
-    game.reset(); game.startPrep(); game.tick(11);
+    game.reset(); game.startPrep(); game.tick(10);
     const adv=t=>{let delta=t-game.elapsed;if(delta>0)game.tick(delta)};
-    // Undated beats below are staging estimates; hard anchors derive from V6.1.
+    // Undated beats below are staging estimates; hard anchors derive from V7.4.2.
     adv(480); game.deliverChip(1,'aye');
     adv(690); game.crossLine('aye');
     adv(710); game.pressRescue('zhou'); adv(712); game.releaseRescue();
     adv(720); game.pressRescue('chen'); adv(765);
-    adv(820); game.deliverChip(2,'cheng');
-    adv(1720); game.deliverChip(3,'cheng');
-    adv(1730); game.takeKey('zhou'); adv(1732); game.transferKey('zhou','lin');game.insertKey('lin');
+    adv(938); game.deliverChip(2,'cheng');
+    adv(1755); game.deliverChip(3,'cheng');
+    adv(1760); game.takeKey('zhou'); adv(1763); game.transferKey('zhou','lin');adv(1767);game.insertKey('lin');
     const times = {zhou:1780,lin:1784,cheng:1788,ji:1792,aye:1795,chen:1800};
     for(const id of ['zhou','lin','cheng','ji','aye','chen']){adv(times[id]);game.pressPalm(id);}
     clockOn=false; clearScout();
   }
 
+  // These previews inspect the actual timed six-person rehearsal. They
+  // neither move the old placeholder nor advance an interactive attempt.
+  const trips={first:[0,480,'aye','第一趟 · 沙发底'],second:[495,938,'cheng','第二趟 · 书桌下'],
+    third:[1005,1755,'ji','第三趟 · 猫爪'],rescue:[675,765,'chen','陈默 · 安全侧救援']};
   function previewRoute(key){
-    if(!Space.routes[key])return false;
-    clockOn=false; clearScout();
-    preview={key,elapsed:0,duration:Space.audit().routes[key].length/.16}; // 16cm/s scout speed
-    const points=Space.pointsFor(key).map(p=>new T.Vector3(p[0],.019,p[1]));
-    scoutLine=new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0xb64e35,depthTest:true}));
-    scene.add(scoutLine);
-    applyCameraPreset('top'); dirty=true; return true;
+    if(liveMode||!Object.hasOwn(trips,key))return false;
+    clockOn=false;storyMode=storyPlaying=playWhole=false;clearScout();
+    const [start,end,actor,label]=trips[key];
+    preview={key,start,end,actor,label,elapsed:0,duration:(end-start)/16};
+    if(stagePaths){$('storyPaths').checked=false;drawActorPaths();}
+    const points=[];
+    for(let t=start;t<=end;t+=.25){
+      const p=Story.at(actor,t).p;
+      points.push(new T.Vector3(p[0],Story.floorHeight(p)+.007,p[1]));
+    }
+    scoutLine=new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0xf29451,depthTest:true}));
+    scene.add(scoutLine);applyCameraPreset('top');updateRoute(0);return true;
   }
-
   function updateRoute(dt){
-    if(!preview)return;
+    if(!preview||preview.elapsed===preview.duration)return;
     preview.elapsed=Math.min(preview.duration,preview.elapsed+dt);
-    const p=Space.routePosition(preview.key,preview.elapsed/preview.duration);
-    const first=hooks.people.children[0],y=Math.abs(p[0]-L.GREEN_MAT.x)<=L.GREEN_MAT.w/2&&Math.abs(p[1]-L.GREEN_MAT.z)<=L.GREEN_MAT.d/2?L.GREEN_MAT.h:0;
-    const current=[first.position.x,first.position.z];first.position.set(p[0],y,p[1]);
-    if(Math.hypot(p[0]-current[0],p[1]-current[1])>.0001)first.rotation.y=Math.atan2(p[0]-current[0],p[1]-current[1]);
-    $('summary').textContent='勘景 · '+({first:'第一趟 沙发底',second:'第二趟 书桌下',third:'第三趟 猫爪',rescue:'安全侧救援'}[preview.key])+' · '+Math.round(100*preview.elapsed/preview.duration)+'%（独立于比赛主钟）';
+    const t=preview.start+16*preview.elapsed;
+    stageView.render(Story.sample(t));syncVacuum(t);
+    $('phase').textContent='勘景 ×16';$('clock').textContent=Game.fmt(t);
+    $('summary').textContent=preview.label+' · '+Story.names[preview.actor]+' · '+Math.round(100*preview.elapsed/preview.duration)+'%';
     dirty=true;
   }
 
@@ -582,7 +634,7 @@
     PALM_ORDER.forEach(([id], i) => { const r = hooks['palmRing' + i]; if (r) r.material.color.set(s.palms[id] != null ? 0x6fe0a8 : 0xd8d8d8); });
     if (hooks.key) hooks.key.visible = s.keyReady&&!s.keyInserted;
     for(let i=1;i<=3;i++){const c=hooks['chip'+i],origin=L.CHIPS[i-1],slot=hooks['slot'+i];if(c)c.position.set(s.chips[i-1]?slot.position.x:origin.x,s.chips[i-1]?.021:.012,s.chips[i-1]?slot.position.z:origin.z);}
-    if(hooks.robot){const p=Space.robotPosition(s.elapsed);hooks.robot.position.set(p[0],0,p[1]);}
+    syncVacuum(s.elapsed);
 
     if (hooks.pod) hooks.pod.material.color.set(s.outCount > 0 ? 0xffd9cf : 0xd9f2f4);
     if (hooks.leverRing) hooks.leverRing.material.color.set(s.rescue.active ? 0xffc35a : 0x6fe0a8);
@@ -616,7 +668,37 @@
 
   /* ---------- 主循环 ---------- */
   function fmtTime(t){return t<0?'准备 '+Math.ceil(-t)+'s':Game.fmt(t)}
+  function sampleStory(t){
+    return t< -11?Residence.opening(Story,Math.max(0,t+21)):Story.sample(t);
+  }
+  function storyLens(q){
+    const t=q.t;
+    if(t< -11)return 'dust';
+    if(t< -10)return 'salon';
+    if(t<0)return 'green';
+    if(t>=9.1 && t<=15.2)return 'crossing';
+    if(t>=1608&&t<=1631)return 'release';
+    if(t>1755.3 && t<1758.8)return 'relief';
+    if(t>1767.4&&t<1774)return 'enamel';
+    if(t>=1774)return 'seal';
+    if(q.cameraId==='overview')return 'procession';
+    return q.cameraId||q.beat.camera;
+  }
   function applyStoryCamera(q){
+    if(!storyActor && activeCamId==='procession'){
+      // A fixed side of the action axis per trip prevents shot reversals at
+      // corners. The ray test shortens the dolly before it can enter a leg.
+      const id=q.t<403?'aye':q.t<495?'zhou':q.t<1005?'cheng':q.t<1565?'chen':'ji';
+      const person=q.players[id],yaw=q.t<52?-.82:q.t<495?-1.06:q.t<630?-.68:Math.PI+.38;
+      const path=actorCamera.frame(stageView.actors[id],{...person,yaw},.164,.028);
+      if(path){
+        camera.position.copy(path.pos);target.copy(path.at);target.y+=.012;camera.lookAt(target);
+        const d=camera.position.clone().sub(target);
+        orbitR=d.length();orbitTheta=Math.atan2(d.x,d.z);orbitPhi=Math.acos(d.y/orbitR);
+        localSun.target.position.copy(target);localSun.position.copy(target).add(new T.Vector3(-.75,1.2,.75));
+      }
+      return;
+    }
     if(!storyActor&&activeCamId==='carrier_watch'&&q.directorCamera&&!coldOpen){const c=q.directorCamera;camera.position.set(...c.pos);target.set(...c.target);camera.near=.0003;camera.fov=c.fov;camera.lookAt(target);camera.updateProjectionMatrix();localSun.visible=true;localSun.target.position.copy(target);localSun.position.copy(target).add(new T.Vector3(-.75,1.2,.75));world.ceiling.visible=true;const off=camera.position.clone().sub(target);orbitR=off.length();orbitTheta=Math.atan2(off.x,off.z);orbitPhi=Math.acos(Math.max(-1,Math.min(1,off.y/orbitR)));return;}
     if(!storyActor)return;
     const p=q.players[storyActor];if(!p)return;
@@ -626,20 +708,26 @@
   function seekStory(t,keepCamera=true){
     if(liveMode)leaveLive();
     if(!Number.isFinite(t))return false;storyMode=true;clearScout();clockOn=false;
-    storyT=Math.max(-11,Math.min(1800,t));
-    const q=Story.sample(storyT);stageView.render(q);
-    if(hooks.robot){const p=Space.robotPosition(Math.max(0,storyT));hooks.robot.position.set(p[0],0,p[1]);}
-    if(!keepCamera)applyCameraPreset(q.cameraId||q.beat.camera);if(coldOpen&&!storyActor){camera.position.set(-3.86,.042,2.91);camera.near=.0005;camera.fov=72;camera.lookAt(-3.70,.039,2.83);camera.updateProjectionMatrix();}applyStoryCamera(q);
+    storyT=Math.max(-21,Math.min(1800,t));coldOpen=storyT< -11;
+    const q=sampleStory(storyT);stageView.render(q);
+    syncVacuum(Math.max(0,storyT));
+    if(!keepCamera)applyCameraPreset(storyLens(q));if(coldOpen&&!storyActor&&activeCamId==='dust'){
+      const shot=Residence.cameraAt(storyT+21);
+      camera.position.set(...shot.pos);camera.near=.0004;camera.fov=shot.fov;target.set(...shot.at);camera.lookAt(target);
+      const off=camera.position.clone().sub(target);orbitR=off.length();orbitTheta=Math.atan2(off.x,off.z);orbitPhi=Math.acos(off.y/orbitR);
+      localSun.visible=true;localSun.target.position.set(-4.01,.09,3.39);localSun.position.set(-4.41,.56,3.96);
+      camera.updateProjectionMatrix();
+    }applyStoryCamera(q);
     $('storyTime').value=storyT;$('storyBeat').value=coldOpen?'01':q.beat.id;
     $('storyReadout').textContent='EP01-'+q.beat.id+' · '+fmtTime(storyT)+' · 芯 '+q.chips.filter(Boolean).length+'/3 · 掌 '+q.palms.filter(Boolean).length+'/6'+(q.rescueActive?' · 救援剩 '+q.rescue.toFixed(1)+'s':'')+(storyActor&&q.players[storyActor]?.task?' · '+Story.names[storyActor]+'：'+q.players[storyActor].task+(q.players[storyActor].skill?' · '+q.players[storyActor].skill:''):'');
     $('phase').textContent=q.phase==='success'?'挑战成功':storyT<0?'准备':'分场预演';$('clock').textContent=storyT<0?'00:00':Game.fmt(storyT);
-    $('summary').textContent=q.beat.label+' · '+$('storyReadout').textContent;if(coldOpen){$('phase').textContent='冷开 · 剪辑视图';$('clock').textContent='未计时';$('storyReadout').textContent='EP01-01 · 与首芯回收同一空间事件（不新增一趟）';}dirty=true;
+    $('summary').textContent=q.beat.label+' · '+$('storyReadout').textContent;if(coldOpen){$('phase').textContent='冷开 · 剪辑视图';$('clock').textContent='未计时';$('storyReadout').textContent='EP01-01 · 地板冷开 · 长绒之间 · 主钟未启动';}dirty=true;
     return true;
   }
   function drawActorPaths(){
     if(stagePaths){scene.remove(stagePaths);stagePaths.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});stagePaths=null;}
     if(!$('storyPaths').checked)return;
-    const q=Story.sample(storyT),b=q.beat;stagePaths=new T.Group();stagePaths.name='sixActorPaths';
+    if(coldOpen)return;const q=Story.sample(storyT),b=q.beat;stagePaths=new T.Group();stagePaths.name='sixActorPaths';
     const colors=[0xd25835,0xd8ba71,0x976bb3,0xc93636,0x4284b5,0x9da8b1];
     Story.ids.forEach((id,i)=>{const pts=[];let prev=Story.at(id,b.start).p;for(let k of Story.tracks[id]){if(k.t<=b.start||k.t>=b.end)continue;if(k.cut){prev=k.p;continue;}pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(k.p[0],Story.floorHeight(k.p)+.014,k.p[1]));prev=k.p;}const end=Story.at(id,b.end).p;pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(end[0],Story.floorHeight(end)+.014,end[1]));if(pts.length)stagePaths.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:colors[i],transparent:true,opacity:storyActor&&storyActor!==id?.25:1})));});scene.add(stagePaths);dirty=true;
   }
@@ -649,29 +737,33 @@
     // While playing the real game this is only a camera switch: no resets or
     // time jumps. A director review may seek the corresponding timeline.
     if(!liveMode){playWhole=false;storyPlaying=false;coldOpen=false;storyEnd=1800;seekStory(r.time);}
-    applyCameraPreset(r.camera);return true;
+    applyCameraPreset(r.camera);
+    if(!liveMode && (coldOpen||r.camera==='procession'))seekStory(r.time);
+    $('reviewStation').value=id;
+    $('storyPlay').textContent=storyPlaying?'⏸ 暂停':'▶ 播放场次';
+    return true;
   }
   function startWholePlayback(){
     if(liveMode)return false;if(walkView.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
     entryDoorView.change(false);playWhole=true;activeReviewId=null;coldOpen=false;storyActor='';$('storyActor').value='';storyEnd=1800;
     seekStory(-11,false);storyPlaying=true;$('storyPlay').textContent='⏸ 暂停整场';return true;
   }
-  function selectBeat(id){if(liveMode)return false;playWhole=false;activeReviewId=null;if(id==='01'){coldOpen=true;storyPlaying=false;storyEnd=495;seekStory(480,false);return true;}coldOpen=false;const b=Story.beats.find(b=>b.id===id);if(!b)return false;storyPlaying=false;storyEnd=b.end;seekStory(b.start,false);drawActorPaths();return true;}
+  function selectBeat(id){if(liveMode)return false;playWhole=false;activeReviewId=null;$('storyPlay').textContent='▶ 播放场次';if(id==='01'){coldOpen=true;storyPlaying=false;storyEnd=-11.001;seekStory(-21,false);drawActorPaths();return true;}coldOpen=false;const b=Story.beats.find(b=>b.id===id);if(!b)return false;storyPlaying=false;storyEnd=b.end;seekStory(b.start,false);drawActorPaths();return true;}
   function initStory(){
-    const beat=$('storyBeat'),actor=$('storyActor');const cold=document.createElement('option');cold.value='01';cold.textContent='01-01 冷开 · 首芯回收同一事件';beat.appendChild(cold);
+    const beat=$('storyBeat'),actor=$('storyActor');const cold=document.createElement('option');cold.value='01';cold.textContent='01-01 地板冷开 · 尚未计时';beat.appendChild(cold);
     for(const b of Story.beats){const x=document.createElement('option');x.value=b.id;x.textContent='01-'+b.id+' '+b.label;beat.appendChild(x)}
     for(const id of Story.ids){const x=document.createElement('option');x.value=id;x.textContent=Story.names[id]+' · 3cm 眼高';actor.appendChild(x)}
     beat.addEventListener('change',()=>selectBeat(beat.value));
-    $('storyTime').addEventListener('input',e=>{if(liveMode)return;coldOpen=false;storyPlaying=false;storyEnd=1800;seekStory(Number(e.target.value))});
-    $('storyPlay').addEventListener('click',()=>{if(liveMode)return;storyMode=true;if(storyT>=storyEnd-.001&&coldOpen){seekStory(480);}else if(storyT>=storyEnd-.001){const b=Story.beats.find(b=>b.id===beat.value)||Story.beats[0];storyEnd=b.end;seekStory(b.start)}storyPlaying=!storyPlaying;$('storyPlay').textContent=storyPlaying?'⏸ 暂停':'▶ 播放场次'});
-    actor.addEventListener('change',()=>{if(liveMode)return;storyActor=actor.value;seekStory(storyT);drawActorPaths()});$('storyPaths').addEventListener('change',()=>{drawActorPaths();if($('storyPaths').checked){storyActor='';actor.value='';applyCameraPreset('top');}});
+    $('storyTime').addEventListener('input',e=>{if(liveMode)return;coldOpen=false;storyPlaying=false;storyEnd=1800;seekStory(Number(e.target.value),false)});
+    $('storyPlay').addEventListener('click',()=>{if(liveMode)return;storyMode=true;if(storyT>=storyEnd-.001&&coldOpen){seekStory(-21);}else if(storyT>=storyEnd-.001){const b=Story.beats.find(b=>b.id===beat.value)||Story.beats[0];storyEnd=b.end;seekStory(b.start)}storyPlaying=!storyPlaying;$('storyPlay').textContent=storyPlaying?'⏸ 暂停':'▶ 播放场次'});
+    actor.addEventListener('change',()=>{if(liveMode)return;storyActor=actor.value;seekStory(storyT,!!storyActor);drawActorPaths()});$('storyPaths').addEventListener('change',()=>{drawActorPaths();if($('storyPaths').checked){storyActor='';actor.value='';applyCameraPreset('top');}});
     $('doorOpen')?.addEventListener('click',()=>doorCommand('open'));$('doorClose')?.addEventListener('click',()=>doorCommand('close'));
     for(const [id,label] of window.EP01Walkthrough.buttons){let x=document.createElement('button');x.className='act-btn';x.textContent=label;x.onclick=()=>walkCommand(id);$('walkButtons').appendChild(x)}
     refreshWalk();
     const review=$('reviewStation');for(const r of L.REVIEW_STATIONS){let o=document.createElement('option');o.value=r.id;o.textContent=r.label;review.appendChild(o);}
     review.addEventListener('change',()=>{if(review.value)reviewStation(review.value)});
     $('storyWhole').addEventListener('click',()=>startWholePlayback());
-    selectBeat('04');
+    selectBeat('01');
   }
   function setGraphicsQuality(mode){
     if(!graphicsQuality.set(mode))return false;
@@ -720,20 +812,20 @@
     requestAnimationFrame(frame);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
     if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
-    if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=playWhole&&(Story.sample(storyT).cameraId||Story.sample(storyT).beat.camera)!==(Story.sample(next).cameraId||Story.sample(next).beat.camera);seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
+    if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=!$('storyPaths').checked && storyLens(stageView.last())!==storyLens(sampleStory(next));seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
     if(!liveMode&&!storyMode&&preview)updateRoute(dt);
     if (!liveMode && !storyMode && !preview && clockOn && (game.phase === 'prep' || game.phase === 'gap' || game.phase === 'running')) {
       game.tick(dt); refreshUI();
     }
-    if(walkView?.active)walkView.update(dt);
+    if(walkView?.active){camera.userData.cutaway=false;walkView.update(dt);}
     const movingWalk=walkView?.interacting(now);
     if(graphicsQuality.beforeFrame(movingWalk,rawDt*1000,renderMs))dirty=true;
-    if (dirty) {const t=performance.now();updateNativeContact();renderer.render(scene, camera);renderMs=performance.now()-t;const boot=window.EP01Boot;if(boot&&!boot.firstFrameRendered){boot.firstRenderedAt=performance.now();boot.firstRenderMs=renderMs;boot.firstFrameRendered=true;}graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false; }
+    if (dirty) {const t=performance.now();updateNativeContact();photo.draw();renderMs=performance.now()-t;const boot=window.EP01Boot;if(boot&&!boot.firstFrameRendered){boot.firstRenderedAt=performance.now();boot.firstRenderMs=renderMs;boot.firstFrameRendered=true;}graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false; }
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
   function studioState() {
-    const s = liveMode?live.game.getState():storyMode?Story.ruleAt(storyT):game.getState();
+    const s = liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState();
     const items = [
       { id: 'ep01:prep', label: '开始准备 10s', type: 'button', disabled: !(s.phase === 'idle' || s.phase === 'prep') },
       { id: 'ep01:skip', label: '跳过准备 → 开钟', type: 'button', disabled: s.phase !== 'idle' },
@@ -753,9 +845,9 @@
       cameras: CAMERAS.map(c => ({ id: c.id, label: c.label, group: c.group, active: c.id === activeCamId })),
       activeCamera: activeCamId,
       graphicsQuality:graphicsQuality.state(),
-      groups: [graphicsQuality.group(),{id:'route',label:'真实住宅 · 步行漫游',items:[...window.EP01Walkthrough.buttons.map(([k,label])=>({id:'ep01:walk:'+k,label,type:'button',disabled:k!=='start'&&k!=='micro'&&!walkView.active})),{type:'info',label:walkView.active?'点击画布，用 WASD／方向键走动，鼠标拖动看向；只改变观察机位，不写入判分；游戏进行时主钟照常走':'可从当前机位进入人高或3cm视高漫游；不穿越家具包络'}]},{id:'route',label:'实体门扇查看（默认关闭）',items:[{id:'ep01:door:open',label:'实际开门核对',type:'button',disabled:liveMode||entryDoorView.state().open},{id:'ep01:door:close',label:'关闭实体门',type:'button',disabled:liveMode||!entryDoorView.state().open},{type:'info',label:'仅观察：真门扇与真实墙洞，不影响游戏状态；站在开合范围内会拒绝。'}]},{id:'route',label:'整屋统一审查（同一真实场景）',items:[{id:'ep01:review:whole',label:'房间总览',type:'button',active:activeReviewId==='whole'},...L.REVIEW_STATIONS.filter(r=>r.id!=='whole').map(r=>({id:'ep01:review:'+r.id,label:r.label,type:'button',active:activeReviewId===r.id})),{type:'info',label:liveMode?'仅换机位，不改变本局游戏状态':'审查机位进入对应导演时点，不作为自由玩法成功'}]},{id:'route',label:'实体游戏 · 三芯／书桌救援／终端（在制）',items:[{id:'ep01:live:startLocal',label:'沙发口试演（首芯未取得）',type:'button'},{id:'ep01:live:startFull',label:'从绿垫真实起跑',type:'button'},{id:'ep01:live:startDesk',label:'书桌避险仓独立试演（不赠芯）',type:'button'},...(window.EP01ThirdLive?[{id:'ep01:live:startThird',label:'杯影/猫爪独立试演（不赠芯）',type:'button'}]:[]),...(liveMode?[{id:'ep01:live:actor',label:'当前人物',type:'select',value:liveActor,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},{id:'ep01:live:focus',label:liveFocus?'退出人物跟随':'近身跟随当前人物',type:'button',active:liveFocus},{id:'ep01:live:paths',label:livePaths?'隐藏实际待走路线':'显示六人实际待走路线',type:'button',active:livePaths},{id:'ep01:live:receiver',label:'交接对象',type:'select',value:liveReceiver,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},...['sofa','reflector','green','chip','slot','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].map((k,i)=>({id:'ep01:live:'+k,label:['走向沙发口','走向反光片','返回绿垫','走近芯片','第一槽边','走向书桌','走向救援杆','走到棕线安全侧','从安全点继续越线','走近运输轴','走近导带','走近轴端','走近带扣','走近第二芯','第二槽边','避开猫前爪'][i],type:'button'})),...liveActionRows().map(([k,label])=>({id:'ep01:live:'+k,label,type:'button'})),{type:'info',label:$('liveReadout').textContent},{id:'ep01:live:exit',label:'退出实体互动',type:'button'}]:[])]},{id:'route',label:'分场预演',items:[...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',disabled:liveMode,active:storyMode&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:whole',label:'从开始连续预演全场（导演）',type:'button',disabled:liveMode,active:playWhole&&storyPlaying},{id:'ep01:story:speed',label:'导演预演速度',type:'select',disabled:liveMode,value:$('storySpeed').value,options:[{value:'1',label:'1× 实时'},{value:'4',label:'4×'},{value:'16',label:'16× 审查'},{value:'64',label:'64× 速览'}]},{id:'ep01:story:play',label:'播放/暂停',type:'button',disabled:liveMode,active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排（与实体互动分开）', items:liveMode?[{type:'info',label:'请退出第一芯实体互动后使用导演试排；不能凭按钮归芯。'}]:items }],
+      groups: [graphicsQuality.group(),{id:'route',label:'真实住宅 · 步行漫游',items:[...window.EP01Walkthrough.buttons.map(([k,label])=>({id:'ep01:walk:'+k,label,type:'button',disabled:k!=='start'&&k!=='micro'&&!walkView.active})),{type:'info',label:walkView.active?'点击画布，用 WASD／方向键走动，鼠标拖动看向；只改变观察机位，不写入判分；游戏进行时主钟照常走':'可从当前机位进入人高或3cm视高漫游；不穿越家具包络'}]},{id:'route',label:'实体门扇查看（默认关闭）',items:[{id:'ep01:door:open',label:'实际开门核对',type:'button',disabled:liveMode||entryDoorView.state().open},{id:'ep01:door:close',label:'关闭实体门',type:'button',disabled:liveMode||!entryDoorView.state().open},{type:'info',label:'仅观察：真门扇与真实墙洞，不影响游戏状态；站在开合范围内会拒绝。'}]},{id:'route',label:'整屋统一审查（同一真实场景）',items:[{id:'ep01:review:whole',label:'房间总览',type:'button',active:activeReviewId==='whole'},...L.REVIEW_STATIONS.filter(r=>r.id!=='whole').map(r=>({id:'ep01:review:'+r.id,label:r.label,type:'button',active:activeReviewId===r.id})),{type:'info',label:liveMode?'仅换机位，不改变本局游戏状态':'审查机位进入对应导演时点，不作为自由玩法成功'}]},{id:'route',label:'实体游戏 · 三芯／书桌救援／终端（在制）',items:[{id:'ep01:live:startLocal',label:'沙发口试演（首芯未取得）',type:'button'},{id:'ep01:live:startFull',label:'从绿垫真实起跑',type:'button'},{id:'ep01:live:startDesk',label:'书桌避险仓独立试演（不赠芯）',type:'button'},...(window.EP01ThirdLive?[{id:'ep01:live:startThird',label:'杯影/猫爪独立试演（不赠芯）',type:'button'}]:[]),...(liveMode?[{id:'ep01:live:actor',label:'当前人物',type:'select',value:liveActor,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},{id:'ep01:live:focus',label:liveFocus?'退出人物跟随':'近身跟随当前人物',type:'button',active:liveFocus},{id:'ep01:live:paths',label:livePaths?'隐藏实际待走路线':'显示六人实际待走路线',type:'button',active:livePaths},{id:'ep01:live:receiver',label:'交接对象',type:'select',value:liveReceiver,options:Story.ids.map(id=>({value:id,label:Story.names[id]}))},...['sofa','reflector','green','chip','slot','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].map((k,i)=>({id:'ep01:live:'+k,label:['走向沙发口','走向杯影','返回绿垫','走近芯片','第一槽边','走向书桌','走向救援杆','走到棕线安全侧','从安全点继续越线','走近运输轴','走近导带','走近轴端','走近带扣','走近第二芯','第二槽边','避开猫前爪'][i],type:'button'})),...liveActionRows().map(([k,label])=>({id:'ep01:live:'+k,label,type:'button'})),{type:'info',label:$('liveReadout').textContent},{id:'ep01:live:exit',label:'退出实体互动',type:'button'}]:[])]},{id:'route',label:'分场预演',items:[{id:'ep01:story:01',label:'01-01 地板冷开 · 未计时',type:'button',disabled:liveMode,active:storyMode&&coldOpen},...Story.beats.map(b=>({id:'ep01:story:'+b.id,label:'01-'+b.id+' '+b.label,type:'button',disabled:liveMode,active:storyMode&&!coldOpen&&Story.sample(storyT).beat.id===b.id})),{id:'ep01:story:whole',label:'从开始连续预演全场（导演）',type:'button',disabled:liveMode,active:playWhole&&storyPlaying},{id:'ep01:story:speed',label:'导演预演速度',type:'select',disabled:liveMode,value:$('storySpeed').value,options:[{value:'1',label:'1× 实时'},{value:'4',label:'4×'},{value:'16',label:'16× 审查'},{value:'64',label:'64× 速览'}]},{id:'ep01:story:play',label:'播放/暂停',type:'button',disabled:liveMode,active:storyPlaying}]},{id:'route',label:'三趟空间勘景',items:['first','second','third','rescue'].map((k,i)=>({id:'ep01:route:'+k,label:['沙发底往返','书桌下往返','猫爪往返','救援安全侧'][i],type:'button',active:preview?.key===k}))},{ id: 'rule', label: '导演规则试排（与实体互动分开）', items:liveMode?[{type:'info',label:'请退出第一芯实体互动后使用导演试排；不能凭按钮归芯。'}]:items }],
       nativePanel: { available: false, open: false },
-      readout: { canFreeWalk:true,freeWalking:walkView.active,walking:walkView.active,walkLocation:walkView.active?$('walkReadout').textContent:'',phase: s.phase, clock: s.clock, summary: liveMode?live.message:storyMode?$('storyReadout').textContent:game.getSummaryText(), running: liveMode?s.phase==='running':storyMode?storyPlaying:s.phase === 'running' }
+      readout: { canFreeWalk:true,freeWalking:walkView.active,walking:walkView.active,walkLocation:walkView.active?$('walkReadout').textContent:'',phase: s.phase, clock: (preview||storyMode&&coldOpen)?$('clock').textContent:s.clock, summary: liveMode?live.message:storyMode?$('storyReadout').textContent:preview?$('summary').textContent:game.getSummaryText(), running: liveMode?s.phase==='running':storyMode?storyPlaying:s.phase === 'running' }
     };
   }
   function invoke(id, value) {
@@ -768,14 +860,14 @@
     if(cmd.startsWith('door:'))return doorCommand(cmd.slice(5));
     if(cmd.startsWith('review:'))return reviewStation(cmd.slice(7));
     if(cmd.startsWith('live:'))return liveCommand(cmd.slice(5),value);
-    if(cmd.startsWith('story:')){if(liveMode)return false;const id=cmd.slice(6);if(walkView.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}if(id==='whole')return startWholePlayback();if(id==='speed'){if(liveMode||!['1','4','16','64'].includes(String(value)))return false;$('storySpeed').value=String(value);return true;}if(liveMode)leaveLive();if(id==='play'){storyPlaying=!storyPlaying;return true;}if(id==='seek'){seekStory(Number(value));return true;}return selectBeat(id);}
+    if(cmd.startsWith('story:')){if(liveMode)return false;const id=cmd.slice(6);if(walkView.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}if(id==='whole')return startWholePlayback();if(id==='speed'){if(liveMode||!['1','4','16','64'].includes(String(value)))return false;$('storySpeed').value=String(value);return true;}if(liveMode)leaveLive();if(id==='play'){$('storyPlay').click();return true;}if(id==='seek'){storyEnd=1800;seekStory(Number(value),false);return true;}return selectBeat(id);}
     if(liveMode)return false;
     if(cmd.startsWith('route:')){storyMode=false;storyPlaying=false;return previewRoute(cmd.slice(6));}
     storyMode=false;storyPlaying=false;
     clearScout();
     if (cmd === 'reset') { game.reset(); clockOn = false; }
     else if (cmd === 'prep') { if (game.phase === 'idle') { game.startPrep(); clockOn = true; } else if (game.phase === 'prep') clockOn = !clockOn; }
-    else if (cmd === 'skip') { if (game.phase === 'idle') { game.startPrep(); game.tick(11); clockOn = true; } }
+    else if (cmd === 'skip') { if (game.phase === 'idle') { game.startPrep(); game.tick(10); clockOn = true; } }
     else if (cmd === 'pause') { if (['prep', 'gap', 'running'].includes(game.phase)) clockOn = !clockOn; }
     else if (cmd.startsWith('chip:')) { const r = game.deliverChip(Number(cmd.slice(5)),['aye','cheng','ji'][Number(cmd.slice(5))-1]); if (!r.ok) return false; }
     else if (cmd === 'takeKey') { if (!game.takeKey('zhou').ok) return false; }
@@ -794,18 +886,18 @@
     const r=renderer.getPixelRatio(),full=graphicsQuality.captureRatio();
     try{
       if(r!==full)renderer.setPixelRatio(full);
-      updateNativeContact();renderer.render(scene,camera);
+      updateNativeContact();photo.draw();
       return renderer.domElement.toDataURL('image/png');
     }finally{
       if(r!==full){renderer.setPixelRatio(r);dirty=true;}
     }
   }
   window.EP01 = {
-    ready: true, version: 'V6', scene: 'ep01',catPaperProof:()=>hooks.catRig?.paperPressProof?.(),catWalkProof:()=>hooks.catRig?.walkProof?.(),catGrade,
+    interior,photo,firstGlass,ready: true, version: 'V6', scene: 'ep01',catPaperProof:()=>hooks.catRig?.paperPressProof?.(),catWalkProof:()=>hooks.catRig?.walkProof?.(),catGrade,
     game,
-    getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(storyT):game.getState(),
+    getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
-    story: {seek:seekStory,select:selectBeat,sample:Story.sample,actors:stageView.actors,view:stageView,beats:Story.beats},
+    story: {seek:seekStory,select:selectBeat,sample:sampleStory,actors:stageView.actors,view:stageView,beats:Story.beats},
     walkView:{invoke:walkCommand,state:()=>walkView.state(),look:(yaw,pitch)=>walkView.look(yaw,pitch),step:(f,s,m)=>walkView.translate(f,s,m),canStand:p=>walkView.legal(p),actualOccupancy:()=>roomOccupancy.info(),entryAllowed:p=>entrySurvey(p,walkView.radius)},
     entryDoor:{invoke:doorCommand,state:()=>entryDoorView.state()},
     auditSpace:()=>Space.audit(),reviewStations:L.REVIEW_STATIONS,reviewStation,
@@ -823,8 +915,12 @@
 
   /* ---------- 启动 ---------- */
   buildCams(); buildActions(); initGraphicsQuality(); resize(); refreshUI(); initStory(); initLive();
+  const requested=finishQuery.get('shot');
+  if(requested)reviewStation(requested);
+  if((requested||innerWidth<1060) && window.self===window.top)document.body.classList.add('collapsed');
+  document.querySelectorAll('[data-take]').forEach(b=>b.addEventListener('click',()=>reviewStation(b.dataset.take)));
   $('collapse').addEventListener('click', () => document.body.classList.toggle('collapsed'));
   if ($('loading')) $('loading').style.display = 'none';
-  requestAnimationFrame(frame);
+  if(!(qaManual&&finishQuery.get("stills")==="1"))requestAnimationFrame(frame);
   window.EP01Boot = { ready: true, at: performance.now(), firstFrameRendered:false, firstRenderedAt:null, firstRenderMs:null };
 })();

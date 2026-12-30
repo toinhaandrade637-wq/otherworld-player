@@ -35,6 +35,7 @@
   // 家具占位（静态障碍）。rect: x0<x<x1, z0<z<z1；circle: 圆心 + 半径。
   // 弧形沙发用 7 个圆近似母图轮廓（自下向上再向右弯）。
   const OBSTACLES = [
+    { id: 'sofaGlass', type:'circle', x:-3.56, z:.152, r:.039 },
     { id: 'sofa_1', type: 'circle', x: -4.18, z: 1.42,  r: 0.55 },
     { id: 'sofa_2', type: 'circle', x: -4.50, z: 0.75,  r: 0.48 },
     { id: 'sofa_3', type: 'circle', x: -4.42, z: 0.05,  r: 0.50 },
@@ -105,8 +106,10 @@
 
   // 相机预设：pos/target 为米；fov 度；hideCeiling 用于俯视校核。
   const CAMERAS = [
+    { id:'salon',label:'客厅 · 剖开南墙看三趟',group:'总览',pos:[-.46,6.2,8.8],target:[-.46,.455,0],fov:36,near:7.48 },
+    { id:'procession',label:'六人 · 侧向跟拍',group:'贴地',pos:[-3.68,.046,3.02],target:[-3.72,.038,2.87],fov:52 },
     { id: 'overview', label: '全屋 · 入口高机位', group: '总览', pos: [0.25, 2.55, 4.20], target: [0.0, 0.55, -1.0], fov: 70 },
-    { id: 'hero',     label: '入口 · 电视墙',     group: '总览', pos: [-1.3, 1.42, 3.75], target: [0, .85, -1.5], fov: 78 },
+    { id: 'hero',     label: '入口 · 电视墙',     group: '总览', pos: [-.48, 1.33, 3.86], target: [-.39, .66, -.85], fov: 60 },
     { id: 'reference_wide', label:'正面 · 原参考构图对照', group:'总览',pos:[0.15,1.40,4.22],target:[.15,.94,-1.8],fov:78 },
     { id:'door_clearance',label:'东南门 · 门框与入口净空',group:'分区',pos:[5.15,1.48,3.14],target:[7.92,1.15,3.60],fov:58 },
     { id:'egg_seat',label:'橙色休闲椅 · 真实坐面与靠背',group:'分区',pos:[3.30,1.05,2.92],target:[4.55,.53,3.84],fov:52 },
@@ -116,9 +119,16 @@
     { id: 'desk',     label: '东墙 · 竹藤书桌',    group: '分区', pos: [2.4, 1.40, 0.6],  target: [5.35, 0.90, 0.50], fov: 48 },
     { id: 'table',    label: '茶几杯机位',          group: '分区', pos: [-1.45, 0.72, 1.05], target: [-0.44, 0.42, 0.29], fov: 42 },
     { id: 'sofa',     label: '沙发底机位',          group: '分区', pos: [-1.70, 0.78, 1.05], target: [-4.2, 0.45, 0.95], fov: 52 },
+    { id:'dust',label:'01-01 · 14 mm 长绒间仰看',group:'贴地',pos:[-4.014,.020,3.55],target:[-4.01,.123,3.34],fov:71.75 },
+    { id:'crossing',label:'01-06 · 贴地看扫地机折返',group:'贴地',pos:[-4.365,.041,2.552],target:[-4.62,.047,2.442],fov:50 },
+    { id:'enamel',label:'虎牌与锁孔',group:'贴地',pos:[-3.661,.048,2.894],target:[-3.72,.026,2.873],fov:39 },
+    { id:'relief',label:'三芯 · 虎、云、双鱼',group:'贴地',pos:[-3.72,.078,2.852],target:[-3.72,.017,2.792],fov:47 },
+    { id:'seal',label:'01-19 · 最后一掌',group:'贴地',pos:[-3.72,.135,3.067],target:[-3.72,.026,2.943],fov:36 },
+    { id:'desk_leaf',label:'书桌 · 院落手稿与榫卯',group:'分区',pos:[4.03,1.94,.71],target:[5.35,.82,.51],fov:54 },
+    { id:'understory',label:'沙发暗格 · 纸老虎',group:'贴地',pos:[-3.898,.027,.35],target:[-4.045,.029,.349],fov:65 },
     { id: 'under_sofa',label:'01-07 · 沙发底 · 道具近景',group:'贴地',pos:[-3.71,.085,.215],target:[-3.865,.018,.35],fov:56 },
     { id:'axle_inner',label:'01-07 · 内侧反打 / 8mm 缝',group:'贴地',pos:[-3.923,.040,.371],target:[-3.864,.006,.35],fov:61 },
-    { id: 'green',    label: '绿垫起点 · 六人近景', group: '贴地', pos: [-3.72, .089, 3.13], target: [-3.72, .023, 2.86], fov: 58 },
+    { id: 'green',    label: '绿垫起点 · 六人近景', group: '贴地', pos: [-3.795,.043,3.027], target: [-3.722,.054,2.86], fov: 44 },
     { id: 'pod',      label: '透明避险点 · 双钟近景', group: '贴地', pos: [4.173,.112,1.725], target: [4.307,.053,1.55], fov: 53 },
     { id: 'cat',      label: '猫爪 / 第三芯 · 贴地', group: '贴地', pos: [.83,.052,1.81], target: [1.20,.048,1.68], fov: 50 },
     // Complete-room review: real cameras inside the same world; these do not
@@ -135,9 +145,10 @@
     { id:'carrier_watch',label:'运输 · 实际吊带与步态跟拍',group:'贴地',pos:[3.58,.094,1.60],target:[3.646,.025,1.53],fov:50 },
     { id:'wrapper_reveal',label:'包装纸 · 猫爪遮挡与真实银膜显露',group:'贴地',pos:[-3.57,.11,2.82],target:[-3.5125,.0122,2.78625],fov:47 },
     { id:'green_cargo',label:'三芯 · 实体握持与入槽',group:'贴地',pos:[-3.738,.081,2.681],target:[-3.738,.029,2.795],fov:55 },
-    { id:'green_key',label:'真实钥匙 · 双手交接与锁孔',group:'贴地',pos:[-3.642,.076,2.876],target:[-3.72,.027,2.873],fov:51 },
+    { id:'green_key',label:'真实钥匙 · 双手交接与锁孔',group:'贴地',pos:[-3.68,.056,2.926],target:[-3.71,.029,2.857],fov:46 },
     { id:'green_relationship',label:'绿垫 · 肩碰肩',group:'贴地',pos:[-3.86,.070,2.97],target:[-3.79,.029,2.89],fov:50 },
-    { id:'cat_hook',label:'椅脚 · 布环与木刺',group:'贴地',pos:[1.32,.065,1.46],target:[1.50,.024,1.64],fov:58 },
+    { id:'release',label:'撤手 · 六人与银扣',group:'贴地',pos:[1.10,.092,1.295],target:[1.08,.036,1.63],fov:48 },
+    { id:'cat_hook',label:'椅脚 · 布环与木刺',group:'贴地',pos:[1.29,.085,1.29],target:[1.35,.024,1.655],fov:54 },
     { id:'green_slots',label:'绿垫 · 三槽 / 钥匙 / 六掌',group:'贴地',pos:[-3.54,.12,2.66],target:[-3.72,.017,2.87],fov:59 },
     { id: 'top',      label: '正俯视 · 校核',        group: '校核', pos: [0, 14, 0.15], target: [0, 0, 0.15], fov: 38, hideCeiling: true }
   ];
@@ -145,6 +156,16 @@
   // Review labels intentionally separate visual review from playable and
   // scripted state. Representative time is only used in director review.
   const REVIEW_STATIONS=[
+    {id:'enamel',label:'虎牌与锁孔',camera:'enamel',time:1773},
+    {id:'salon',label:'住宅剖视 · 沙发、书桌与猫',camera:'salon',time:0},
+    {id:'journey',label:'第二趟 · 向书桌出发',camera:'procession',time:560},
+    {id:'key',label:'钥匙交接',camera:'green_key',time:1763},
+    {id:'cold',label:'冷开 · 长绒间仰看',camera:'dust',time:-17},
+    {id:'crossing',label:'起步 · 棕线外急停',camera:'crossing',time:12},
+    {id:'understory',label:'纸老虎与发条蛙',camera:'understory',time:70},
+    {id:'desk_leaf',label:'书桌 · 展开手稿',camera:'desk_leaf',time:630},
+    {id:'relief',label:'三芯归槽',camera:'relief',time:1757},
+    {id:'seal',label:'六掌齐亮',camera:'seal',time:1800},
     {id:'whole',label:'01 整屋母图构图与空间',camera:'hero',time:0},
     {id:'reference_front',label:'整屋正面 · 原参考构图',camera:'reference_wide',time:0},
     {id:'entry_door',label:'东南门 · 实体尺寸／通行净空',camera:'door_clearance',time:0},
@@ -163,8 +184,8 @@
     {id:'desk_mechanism',label:'12 书桌下 · 斜缝与第二芯',camera:'desk_under',time:660},
     {id:'rescue',label:'13 救援仓 · 连续45秒',camera:'pod',time:740},
     {id:'cup',label:'14 茶几杯壁 / 光学路线',camera:'cup_floor',time:1112},
-    {id:'cat',label:'15 猫爪与第三芯',camera:'cat',time:1613},
-    {id:'hook',label:'16 椅脚木刺 / 布环',camera:'cat_hook',time:1175},
+    {id:'cat',label:'15 猫爪与第三芯',camera:'release',time:1613},
+    {id:'hook',label:'16 椅脚木刺 / 布环',camera:'cat_hook',time:1157},
     {id:'slots',label:'17 三芯归槽、钥匙、六掌',camera:'green_slots',time:1797}
   ];
   return { REVIEW_STATIONS, ROOM, ENTRY, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, CHAIR_HOOK, PALM_BOX, CAMERAS };

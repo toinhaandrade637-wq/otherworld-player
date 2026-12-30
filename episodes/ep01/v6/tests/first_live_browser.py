@@ -32,26 +32,27 @@ with sync_playwright() as p:
    }
    if(s.spool.holder) moves.push({actor:s.players[s.spool.holder].p,spool:s.spool.p,step:Math.hypot(s.players[s.spool.holder].p[0]-prev.players[s.spool.holder].p[0],s.players[s.spool.holder].p[1]-prev.players[s.spool.holder].p[1])});prev=s;
   }return state()};
-  assert(EP01.getStudioState().groups.some(g=>g.label.includes('第一芯')),'not exposed in original studio');
-  EP01.invoke('ep01:live:startFull');a('aye','gripAxle',undefined,false);a('cheng','sight',undefined,false);tick(11.1);assert(state().rule.phase==='running','11 seconds prep');a('cheng','sight',undefined,false);assert(state().players.cheng.charges===2,'distance rejection consumed charge');
+  assert(EP01.getStudioState().groups.some(g=>g.items.some(i=>i.id==='ep01:live:startLocal')),'not exposed in original studio');
+  EP01.invoke('ep01:live:startFull');a('aye','gripAxle',undefined,false);a('cheng','sight',undefined,false);tick(10.1);assert(state().rule.phase==='running','10 seconds prep');a('cheng','sight',undefined,false);assert(state().players.cheng.charges===2,'distance rejection consumed charge');
   a('aye','gripAxle');tick(1);a('aye','sofa');tick(48);assert(Math.hypot(state().spool.p[0]+3.82,state().spool.p[1]-.35)<.001,'full start axle actually reaches sofa');
   EP01.invoke('ep01:live:startLocal');
   assert(!EP01.invoke('ep01:chip:1'),'director cheat must be blocked in live mode');
   a('aye','deposit',undefined,false);a('aye','sight',undefined,false);a('cheng','sight','cat',false);
-  a('aye','lift');assert(state().flip===0,'failed lift must not open by itself');a('cheng','flip');tick(3);assert(state().flip===.95,'flap reached physical end');
-  a('cheng','sight');a('cheng','skillStop');assert(state().players.cheng.charges===1,'early end consumes one use');
-  a('cheng','sight');tick(10.2);assert(state().skill===null&&state().players.cheng.charges===0,'10s automatic end');a('cheng','sight',undefined,false);
+  a('aye','lift');assert(state().flip===0,'failed lift must not open by itself');a('cheng','reshape');tick(4.2);assert(state().formed,'aluminium grooves');a('cheng','flip');tick(3);assert(state().flip===.95,'flap reached physical end');
+  a('cheng','sight');a('cheng','skillStop');assert(state().players.cheng.charges===1,'only reshape consumes one use');
+  a('cheng','sight');tick(10.2);assert(state().skill===null&&state().players.cheng.charges===1,'10s observation ends without consuming a charge');a('cheng','sight');a('cheng','skillStop');
   // Reset so actual first-chip solution uses only the scripted first sight.
   EP01.invoke('ep01:live:startLocal');a('aye','lift');a('cheng','flip');tick(3);a('cheng','sight');a('cheng','skillStop');
   a('chen','hold');a('zhou','hold');a('ji','hold');a('aye','probeIn',undefined,false);
-  a('cheng','reflector');tick(5);a('cheng','light');tick(3);assert(state().pawPressed&&state().reflection?.cosine>.99999,'physical paw/optical geometry '+JSON.stringify(I.controller.pawAudit));
-  a('aye','loadIn',undefined,false);a('aye','probeIn');tick(.9,true);a('ji','release');tick(.15,true);let x=state().spool.p.slice();assert(state().spool.paused,'support loss pauses spindle');tick(.9,true);assert(Math.hypot(state().spool.p[0]-x[0],state().spool.p[1]-x[1])<1e-8,'spindle moved after release');
-  a('ji','hold');a('aye','probeIn');tick(3,true);assert(state().probeIn,'inward probe actual completion');a('aye','probeBack');tick(3,true);assert(state().probeDone&&state().rule.chipsIn===0,'empty reverse cannot score');
+  a('cheng','reflector');tick(5);a('cheng','light');tick(3);assert(state().pawPressed&&state().reflection?.bevelCosine>.99999&&state().reflection.cosine>.99999,'physical paw/optical geometry '+JSON.stringify(I.controller.pawAudit));
+  assert(EP01.reviewStation('seal')&&state().rule.chipsIn===0&&state().pawPressed,'review changed live score');a('aye','loadIn',undefined,false);a('aye','probeIn');tick(.9,true);a('ji','release');tick(.15,true);let x=state().spool.p.slice();assert(state().spool.paused,'support loss pauses spindle');tick(.9,true);assert(Math.hypot(state().spool.p[0]-x[0],state().spool.p[1]-x[1])<1e-8,'spindle moved after release');
+  a('ji','hold');a('aye','probeIn',undefined,false);tick(.525);a('aye','probeIn');tick(3,true);assert(state().probeIn,'inward probe actual completion');a('aye','probeBack');tick(3,true);assert(state().probeDone&&state().rule.chipsIn===0,'empty reverse cannot score');
   a('aye','loadIn');tick(4,true);assert(state().first.state==='onAxle'&&state().rule.chipsIn===0,'loaded but not credited');a('aye','loadBack');tick(3,true);
   a('aye','gripAxle',undefined,false);for(let id of ['chen','zhou','ji'])a(id,'release');
   a('aye','gripAxle');tick(1);a('aye','green');tick(48);assert(Math.hypot(state().spool.p[0]+3.72,state().spool.p[1]-2.86)<.1,'actual return to mat');
   a('aye','release');a('aye','chip');tick(3);a('aye','takeChip');assert(state().first.owner==='aye'&&state().rule.chipsIn===0,'pickup not score');
-  a('zhou','deposit',undefined,false);a('zhou','green');tick(48);EP01.invoke('ep01:live:receiver','zhou');a('aye','passChip');assert(state().first.owner==='aye'&&state().transfer,'handoff must wait on contact');tick(.5);assert(state().first.owner==='zhou'&&state().rule.chipsIn===0,'two-hand handoff not score');
+  a('zhou','deposit',undefined,false);a('zhou','green');tick(48);EP01.invoke('ep01:live:receiver','zhou');a('aye','passChip',undefined,false);
+  a('aye','green');tick(2);a('zhou','meetChip');tick(.6);a('aye','passChip');assert(state().first.owner==='aye'&&state().transfer,'handoff must wait on contact');tick(.5);assert(state().first.owner==='zhou'&&state().rule.chipsIn===0,'two-hand handoff not score');
   a('zhou','slot');tick(3);a('zhou','deposit');assert(state().rule.chipsIn===0&&state().depositing,'slot contact must precede count');tick(.45);assert(state().rule.chipsIn===1&&state().first.state==='slotted','only actual slot scores');a('zhou','deposit',undefined,false);
   const A=D.anchors.slot[0],pos=V.chipGroups[0].position.toArray();assert(Math.hypot(pos[0]-A[0],pos[2]-A[1])<1e-7&&Math.abs(pos[1]-(EP01Layout.GREEN_MAT.h+.0012))<1e-7,'rendered chip not seated on recessed cup');
   assert(bounds.some(b=>b.kind==='shaft')&&bounds.some(b=>b.kind==='flatChip'),'missing aperture samples');

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微尘 · 巨人住宅 ｜ 场景实拍</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f1ecdd;--light:#ddbb77;--muted:#abb8ad}
+body{margin:0;background:#101714;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1320px;margin:auto;padding:clamp(15px,3vw,36px)}
+header,.line,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-top:1px solid #738375;padding-top:16px;margin-bottom:20px}
+small,time,.index,footer{font:12px/1.6 ui-monospace,monospace;letter-spacing:.095em;color:var(--muted)}
+h1,h2{font:500 clamp(24px,3.4vw,44px)/1.2 "Songti SC","Noto Serif CJK SC",serif;margin:4px 0 0}
+h2{font-size:clamp(20px,2vw,28px);margin:0}
+a{text-decoration:none;color:var(--light)}
+a:hover{text-decoration:underline}
+nav a:last-child{background:var(--light);color:#192419;padding:.46em 1em}
+#strip{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:18px}
+figure{margin:0;min-width:0}
+#pic{width:100%;display:block;aspect-ratio:16/9;background:#090d0b;object-fit:contain}
+#rail{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px;height:min(calc((100vw - 325px)*.5625),567px);scrollbar-width:thin}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid #394941}
+#rail button{border:1px solid transparent;display:flex;align-items:center;gap:12px;padding:4px;text-align:left}
+#rail button[aria-current=true]{border-color:#cfae73;background:#242f29;color:var(--light)}
+#rail img{display:block;width:86px;aspect-ratio:16/9;object-fit:cover}
+#rail span{display:block;font-size:14px;white-space:nowrap}
+#rail small{display:block;font-size:10px}
+button:hover{background:#29372f}
+.line{margin:1em 0 .2em}
+#lineButton{display:flex;gap:8px}
+#lineButton button{padding:5px 13px}
+#note{color:#bdc8be;margin:.6em 0;max-width:70ch;min-height:3.3em}
+footer{padding-top:17px;margin-top:22px;border-top:1px solid #435247}
+@media(max-width:860px){
+ #strip{display:flex;flex-direction:column}
+ #rail{height:auto;flex-direction:row}
+ #rail button{flex-direction:column;align-items:flex-start;gap:5px}
+ #rail img{width:104px}
+ h1{font-size:27px}nav,body{font-size:14px}#lineButton button{padding:6px 10px}
+}
+</style>
+<main>
+<header><div><small>EP 01　 /　住宅场景实拍　 ·　R15</small><h1>微尘　巨人住宅</h1></div><nav><a href="../../../index.html#ep01">制作台</a><a href="index.html" id="enter">进入此镜头的三维场景 ↗</a></nav></header>
+<div id="strip">
+<figure>
+<img id="pic" alt="">
+<figcaption aria-live="polite">
+<div class="line"><h2 id="heading"></h2><div id="lineButton"><button hidden id="clay">查看灰模</button><button hidden id="before">查看旧版</button><button id="prev" aria-label="上一镜">←</button><button id="next" aria-label="下一镜">→</button></div></div>
+<p id="note"></p>
+</figcaption>
+</figure>
+<div id="rail" aria-label="镜头选择"></div>
+</div>
+<footer><span>16 × 9 m　／　人物身高 30 mm　／　主钟 30:00</span><span>WebGL 实时场景截帧 · 各分场时点含排演估时</span></footer>
+</main>
+<script>
+const takes=[
+ ['cold','冷开场','长绒之间','六个人的视线越过绒毛，抬头才看清猫的脸。采用 14 mm 镜头的水平视场，主钟尚未开始。','opening'],
+ ['salon','开场定位','客厅全貌','剖视时移去挡住镜头的南侧构件。沿沙发看向书桌，再回到地毯上的杯子和猫。'],
+ ['green','准备','绿垫上的六人','只有十秒观察时间。木轴、三槽、锁孔和掌印都和六人处于同一套米制坐标中。','green'],
+ ['crossing','00:12','棕线外急停','扫地机在第十二秒开始掉头，第十五秒才让出近路。六个人贴着合法通道等候。'],
+ ['understory','01:10','暗格的纸老虎','从卡口内侧看旧画、竹蜻蜓、发条青蛙和弹珠。木轴要从这些旧物之间穿过。'],
+ ['sofa_gap','02:00','第一趟 · 沙发底','猫爪压住衬布，六毫米的空轴穿过八毫米卡口。','sofa_gap'],
+ ['journey','09:20','第二趟 · 地毯','六人的眼线只有 27 毫米。沙发脚和茶几底座在跟拍中成为前后参照。'],
+ ['desk_leaf','10:30','书桌上方','模型的飞檐、翻开的书和散落的图纸属于桌面。运输轴走的是桌下的斜缝。'],
+ ['rescue','12:20','透明避险仓','阿野在隔板内，陈默在安全侧。主钟继续走，救援还有 25 秒，提前松手会清零。','rescue'],
+ ['cat_coat','外形复核','灰白虎斑','保留短毛猫的骨架，按灰褐条纹、浅色口鼻、白胸和白袜重新分色。','cat_coat'],
+ ['cat','26:53','猫爪离开银扣','木轴、布带和六个人同时入画。猫爪抬起后，第三芯才有退出的空间。'],
+ ['relief','29:17','虎头、云头和双鱼','最后一枚归槽，三种浮雕在侧光下可辨。轴身停在插槽后侧，留出交接空间。'],
+ ['key','29:23','交钥','周之之取钥，交给林序。手到达同一个握点后，持有人才会改变。'],
+ ['enamel','29:33','插钥后','虎纹珐琅牌、金属钥身和锁孔保持固定比例。插钥完成后才轮到各人按掌。'],
+ ['seal','30:00','最后一掌','阿野移开鞋，陈默按下最后一掌。恰好三十分钟仍然有效。']
+];
+const el=k=>document.getElementById(k),rail=el('rail');
+let now=0,older=false,neutral=false;
+function frame(i,scroll=true){
+ now=(i+takes.length)%takes.length;
+ const [id,mark,title,caption,base]=takes[now];
+ if(!base)older=false;
+ el('heading').textContent=title;
+ el('pic').style.aspectRatio=id==='salon'?'1408 / 600':'16 / 9';
+ el('clay').hidden=id!=='cat_coat';el('clay').textContent=neutral?'返回材质':'查看灰模';
+ el('pic').src='evidence/r15/'+(neutral?'clay':older?'old-'+base:id)+'.webp';
+ el('pic').alt=title;
+ el('note').textContent=neutral?'同机位、同灯位的灰模。关闭透明贴花，检查猫的轮廓和四足落点。':older?(base==='green'||base==='opening'?'旧版对应段落，构图和调度已调整。':'旧版同机位实拍。'):caption;
+ el('before').hidden=!base;el('before').textContent=older?'返回新版':'查看旧版';
+ el('enter').href='index.html?shot='+id+'&v=r15';
+ Array.from(rail.children).forEach((b,n)=>b.setAttribute('aria-current',String(n===now)));
+ if(scroll)rail.children[now].scrollIntoView({block:'nearest',inline:'nearest'});
+ history.replaceState(null,'','#'+id);
+}
+function select(i){neutral=false;older=false;frame(i)}
+takes.forEach(([id,mark,title],i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<img alt="" src="evidence/r15/'+id+'-thumb.webp"><span><small>'+mark+'</small>'+title+'</span>';
+ b.onclick=()=>select(i);rail.append(b);
+});
+el('clay').onclick=()=>{older=false;neutral=!neutral;frame(now,false)};
+el('before').onclick=()=>{neutral=false;older=!older;frame(now,false)};
+el('prev').onclick=()=>select(now-1);el('next').onclick=()=>select(now+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')select(now+1);if(e.key==='ArrowLeft')select(now-1)});
+function byHash(){select(Math.max(0,takes.findIndex(t=>location.hash==='#'+t[0])))}
+addEventListener('hashchange',byHash);byHash();
+</script>
+</html>

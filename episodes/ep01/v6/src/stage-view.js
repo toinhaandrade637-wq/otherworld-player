@@ -224,6 +224,7 @@ function create(T,L,D,world,TX){
  // the stem; rising from the actual tray only after the lid clears.
  const liftPins=[[-.004,.0035,.00035],[-.004,-.0035,.00035],[.0091,.00065,.0003],[.0091,-.00065,.0003]].map(([x,z,bottom])=>{const m=cylinder(x,.0002,z,.00065,1,steel,pad);m.name='actual_key_lift_pin';return {m,bottom};});
  function liftKey(reveal){let y=.00006+.00394*Math.max(0,Math.min(1,reveal));for(let {m,bottom} of liftPins){let top=y+bottom-.00012,base=.00024;let h=Math.max(.00002,top-base);m.scale.y=h;m.position.y=base+h/2;}}
+ liftKey(0); // Unit cylinders must start inside the well, even before the first update.
  // Refuge: actual separate transparent leaf and rigid frame, not a solid glass box.
  const ref=group('A15.05_Refuge',pod.x,0,pod.z),hw=pod.w/2,hd=pod.d/2;
  // Plywood base, bolted aluminium uprights, clear acrylic panels with metal glazing channels.
@@ -387,13 +388,23 @@ function create(T,L,D,world,TX){
  notchFocus.visible=false;
  
  const paper=mat(0xd3bd91,.98,0,{map:TX.under_sofa_tiger,name:'aged_tiger_paper'});
+ // Feather the print into the backing, clear the photographed support
+ // and keep only one three-dimensional rotor at the opening.
+ if(paper.map?.image){
+   const c=document.createElement('canvas');c.width=384;c.height=224;
+   const g=c.getContext('2d'),a=g.createLinearGradient(0,0,384,0),b=g.createLinearGradient(0,0,0,224);
+   for(let f of [a,b])for(let [t,v] of [[0,0],[.08,1],[.88,1],[1,0]])f.addColorStop(t,'rgba(255,255,255,'+v+')');
+   g.fillStyle=a;g.fillRect(0,0,384,224);g.globalCompositeOperation='destination-in';g.fillStyle=b;g.fillRect(0,0,384,224);
+   g.globalCompositeOperation='destination-out';g.fillStyle='#fff';g.beginPath();g.moveTo(262,221);g.lineTo(384,137);g.lineTo(384,224);g.closePath();g.fill();
+   g.globalCompositeOperation='source-in';g.drawImage(paper.map.image,0,0,384,224);
+   paper.map=new T.CanvasTexture(c);paper.map.colorSpace=T.SRGBColorSpace;paper.transparent=true;paper.depthWrite=false;
+ }
  const paperGeom=new T.PlaneGeometry(.09,.052);let tiger=mesh(paperGeom,paper,-.113,.035,0,cavity);tiger.rotation.y=Math.PI/2;
  // Slight lifted paper corners and old pinheads, at the existing rear wall.
  for(let z of [-.041,.041])for(let y of [.011,.059]){let p=cylinder(-.112,y,z,.0009,.00035,iron,cavity);p.rotation.z=Math.PI/2;}
  // The throat has a true 8mm lower lintel; spindle's common axis is Z, roll radius 3.0mm.
  const clothRamp=box(.105,.0030,0,.080,.001,.050,linen,cavity);clothRamp.rotation.z=.055;
- // A local reflective packaging tab is a transparent prototype substitute for
- // the still-unfinished long-distance glass/cup optical path.
+ // Re-aim the first tumbler bevel reflection at the actual cloth edge.
  const foil=group('live_reflector_tab',-3.56,.019,.35);
  // Metallic film faces outward; paper/heavy-wrapper backing remains distinct.
  // Reflection solver continues to use the exact centre and plane normal.
@@ -623,7 +634,7 @@ function create(T,L,D,world,TX){
      }else key.position.set(h.x+.004,h.y-.001,h.z);}}
    else if(f.world)key.position.set(...f.world);
   }else if(q.live){
-   hatch.position.x=q.key==='hidden'?0:.030;key.visible=q.key!=='hidden';key.rotation.set(0,0,0);
+   liftKey(q.key==='hidden'?0:1);hatch.position.x=q.key==='hidden'?0:.030;key.visible=q.key!=='hidden';key.rotation.set(0,0,0);
    let keypos=A.key;
    if(q.key==='zhou'||q.key==='lin'){let hand=cast.handWorld(actors[q.key],'R');if(hand)key.position.copy(hand);}
    else key.position.set((q.key==='inserted'?A.lock:keypos)[0],gm.h+.004,(q.key==='inserted'?A.lock:keypos)[1]);
@@ -631,7 +642,7 @@ function create(T,L,D,world,TX){
    // The authored physical key transform uses the same measured grip and
    // seat as live play, with a native-audited two-hand overlap.
    const k=D.directorKeyPose(q.t,q.key,cast.handWorld(actors.zhou,'R')?.toArray(),cast.handWorld(actors.lin,'R')?.toArray());
-   hatch.position.x=.030*k.hatch;key.visible=k.visible;key.rotation.set(0,0,k.rotation);key.position.set(...k.p);
+   liftKey(k.reveal);hatch.position.x=.030*k.hatch;key.visible=k.visible;key.rotation.set(0,0,k.rotation);key.position.set(...k.p);
   }
   const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
   // A green confirmation precedes motion. The leaf remains in its rails

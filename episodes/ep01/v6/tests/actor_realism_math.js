@@ -21,6 +21,6 @@ for(let i=0;i<=128;i++){const t=1146+i*.125,r=D.ringAt(t),h=r.p[1]-D.floorHeight
 let hookClearance=Infinity,pawGap=Infinity;for(let t=1128;t<1186;t+=.025){const a=D.at('ji',t).p,c=D.catAt(t).p;hookClearance=Math.min(hookClearance,S.obstacleClearance(a),S.beltClearance(a));pawGap=Math.min(pawGap,Math.hypot(a[0]-c[0],a[1]-c[1]));}
 assert(hookClearance>=.012);assert(pawGap>=.07);
 let bridge=D.sample(719.88).players.chen;assert(!bridge.target&&bridge.bridge?.target,'bridge is visual only before rule contact');assert(D.sample(720).players.chen.target,'authored contact remains exact');
-let prep=D.sample(1149).players.ji,skill=D.sample(1152).players.ji,stop=D.sample(1160).players.ji;assert(prep.target&&prep.charges===2);assert(skill.skill==='布环牵引'&&skill.charges===1&&!skill.target);assert(!stop.skill&&stop.charges===1);
+let prep=D.sample(1149).players.ji,skill=D.sample(1152).players.ji,stop=D.sample(1160).players.ji;assert(prep.target&&prep.charges===2);assert(!skill.skill&&skill.charges===2&&skill.target);assert(!stop.skill&&stop.charges===2&&!stop.target);
 const out={scope:'deterministic metrical gait, planted-stance math, story ring/route/bridge; no rendered mesh claim',phaseSamples:n,maxIdealPhaseSlipM:phaseSlip,travelLookupSamples:samples,maxTravelLookupErrorM:reconstruct,thirdHookClearanceM:hookClearance,thirdCatPawCentreGapM:pawGap,ring};
 console.log(JSON.stringify(out,null,2));

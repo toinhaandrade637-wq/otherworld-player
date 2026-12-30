@@ -221,6 +221,7 @@
   // seams, woven yarn, a bound edge and an original Greek-key-like border.
   // No photograph of a room/mat, perspective bake or alpha cutout is used.
   function greenMatArtwork(T,w,d){
+    if(root.EP01PropFinishes) return root.EP01PropFinishes.weave(T,w,d);
     const W=1152,H=Math.round(W*d/w),[c,color]=canvasTexture(T,W,H,true),ctx=c.getContext('2d'),img=ctx.createImageData(W,H),height=new Float32Array(W*H);
     const B=.086,PX=(w-2*B)/5,PZ=(d-2*B)/5;
     // Five individually dyed warp/weft pieces per row, intentionally muted.

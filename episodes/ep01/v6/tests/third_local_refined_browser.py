@@ -137,13 +137,13 @@ with sync_playwright() as pw:
    if s['third']['seen']:break
    tick(2);action('cheng','cupSight',None)
   s=checkpoint('third_real_cup')
-  s=require_state(lambda x:x['third']['seen'] and x['players']['cheng']['charges']==before_cheng-1,'actual cup optic and one charge')
+  s=require_state(lambda x:x['third']['seen'] and x['players']['cheng']['charges']==before_cheng,'actual cup reflection without ability use')
   o=s['third']['optics'];assert o['cosine']>.9999 and o['directDistance']<=.5
   paw=s['third']['pawAudit'];assert paw['contact'] and paw['discGap'] is not None and abs(paw['discGap'])<=.00035 and paw['contactPatchArea']>0 and paw['penetrationArea']<=1e-12,paw
   exact_repeat('initial_press',True);checkpoint('third_exact_press');capture_near('third-exact-pressed-disc',paw['chipPoint'],(.037,.041,.052))
   if s['skill']:action('cheng','skillStop')
   action('ji','loopAbility');tick(3)
-  s=checkpoint('third_real_ring');s=require_state(lambda x:x['third']['loop']['seated'] and not x['skill'] and x['players']['ji']['charges']==1,'actual ring seated and one charge')
+  s=checkpoint('third_real_ring');s=require_state(lambda x:x['third']['loop']['seated'] and not x['skill'] and x['players']['ji']['charges']==2,'actual physical ring seated without ability use')
   action('cheng','loanShoe');move('ji','thirdShoeMeet',16);action('ji','loanPad');tick(.8)
   move('aye','thirdShoeMeet',16);action('cheng','tossShoe');tick(.8)
   landing=checkpoint('third_actual_shoe_landing')['third']['shoe']

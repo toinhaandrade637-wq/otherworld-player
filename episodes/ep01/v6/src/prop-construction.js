@@ -152,6 +152,7 @@ function apply(T,world,view,D){
    };
   }
  }
+ if(root.EP01PropFinishes&&metal&&flax&&end)report.finish=root.EP01PropFinishes.apply(T,world,view,D,metal,flax,end);
  stage.userData.ep01PropConstruction=report;return report;
 }
 const api={apply,rampStrip,replaceGeometry,reuvBox,bevelBox};if(typeof module==='object'&&module.exports)module.exports=api;else root.EP01PropConstruction=api;

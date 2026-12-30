@@ -17,13 +17,13 @@ with sync_playwright() as p:
  const Q=qa;Q.assert=(x,m)=>{if(!x)throw Error(m)};
  Q.s=()=>Q.I.state();Q.a=(id,op,expected=true)=>{EP01.invoke('ep01:live:actor',id);let ok=EP01.invoke('ep01:live:'+op),s=Q.s();Q.log.push({id,op,ok,msg:s.message});Q.assert(ok===expected,id+' '+op+': '+s.message+' blocker '+JSON.stringify(Q.I.controller.lastBlock));return s;};
  Q.tick=(secs,measure=false)=>{for(let i=0;i<Math.round(secs/.075);i++){let s=Q.I.step(.075);if(measure&&Math.abs(s.spool.p[0]+3.864)<.007){let q=Q.I.sample();Q.V.spool.updateMatrixWorld(true);let bb=new Q.T.Box3().setFromObject(Q.V.spool,true);Q.samples.push({kind:'shaft',top:bb.max.y-Q.D.floorHeight(q.props.spool)});if(s.first.state==='onAxle'){let cp=q.props.chips[0];if(Math.abs(cp[0]+3.864)<.007){bb=new Q.T.Box3().setFromObject(Q.V.chipGroups[0],true);Q.samples.push({kind:'chip',top:bb.max.y-Q.D.floorHeight(cp)})}}}}return Q.s()};
- Q.assert(EP01.getStudioState().groups.some(g=>g.label.includes('第一芯')),'live API missing');EP01.invoke('ep01:live:startLocal');}""")
+ Q.assert(EP01.getStudioState().groups.some(g=>g.items.some(i=>i.id==='ep01:live:startLocal')),'live API missing');EP01.invoke('ep01:live:startLocal');}""")
  def run(js):return page.evaluate('()=>{const {I,D,V,T,a,s,tick,assert}=qa;'+js+'}')
  run("""a('aye','lift');a('cheng','flip');tick(3);a('cheng','sight');a('cheng','skillStop');a('chen','hold');a('zhou','hold');a('ji','hold');""")
  print('PASS lift/flip/sight and 3 grips',flush=True)
  run("""a('cheng','reflector');tick(5);a('cheng','light');tick(3);assert(s().pawPressed&&s().reflection?.cosine>.99999,'reflection/paw regressed');""")
  print('PASS actual reflector/paw',flush=True)
- run("""a('aye','probeIn');tick(.9,true);a('ji','release');tick(.15,true);let x=s().spool.p.slice();assert(s().spool.paused,'support loss did not pause');tick(.9);assert(Math.hypot(s().spool.p[0]-x[0],s().spool.p[1]-x[1])<1e-8,'paused prop moved');a('ji','hold');a('aye','probeIn');tick(3,true);a('aye','probeBack');tick(3,true);assert(s().probeDone,'empty axle reverse failed');""")
+ run("""a('aye','probeIn');tick(.9,true);a('ji','release');tick(.15,true);let x=s().spool.p.slice();assert(s().spool.paused,'support loss did not pause');tick(.9);assert(Math.hypot(s().spool.p[0]-x[0],s().spool.p[1]-x[1])<1e-8,'paused prop moved');a('ji','hold');a('aye','probeIn',undefined,false);tick(.525);a('aye','probeIn');tick(3,true);a('aye','probeBack');tick(3,true);assert(s().probeDone,'empty axle reverse failed');""")
  print('PASS empty shaft aperture and failure/recovery',flush=True)
  run("""a('aye','loadIn');tick(4,true);assert(s().first.state==='onAxle'&&s().rule.chipsIn===0,'loaded incorrect');a('aye','loadBack');tick(3,true);assert(qa.samples.every(x=>x.top<.0082),'aperture changed');""")
  print('PASS loaded shaft passes 8mm opening',flush=True)

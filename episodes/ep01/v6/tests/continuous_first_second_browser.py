@@ -124,7 +124,7 @@ with sync_playwright() as pw:
   s=checkpoint('second_actual_slot');assert s['rule']['chipsIn']==2 and s['rule']['chips'][0] and s['rule']['chips'][1] and not s['rule']['chips'][2]
   assert s['first']['state']=='slotted' and s['second']['state']=='slotted' and s['mode']=='full'
   assert s['rule']['elapsed']>checkpoints['first_actual_slot']['rule']['elapsed']
-  assert s['players']['cheng']['charges']==checkpoints['first_actual_slot']['players']['cheng']['charges']==1
+  assert s['players']['cheng']['charges']==checkpoints['first_actual_slot']['players']['cheng']['charges']==2
   assert not errs,errs;capture('two-actual-slots','slots')
   print('PASS actual full start to two slots, no reset',s['rule']['elapsed'],flush=True)
  except Exception:

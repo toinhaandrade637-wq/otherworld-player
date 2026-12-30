@@ -16,8 +16,8 @@ const t=sec=>{for(let i=0;i<Math.round(sec/.075);i++){c.tick(.075);c.afterRender
 const move=(id,op,sec=5)=>{a(id,op);t(sec);assert.equal(c.actors[id].path.length,0,id+' '+op+' incomplete');};
 c.reset('third');assert.deepEqual(c.game.getState().chips,[false,false,false]);
 a('aye','cupSight',false);a('ji','loopAbility',false);pawPressed=false;a('cheng','cupSight',false);assert.equal(c.charges.cheng,2);pawPressed=true; optical=false;a('cheng','cupSight',false);assert.equal(c.charges.cheng,2);optical=true;
-a('cheng','cupSight');assert.equal(c.charges.cheng,1);a('cheng','skillStop');a('ji','loopAbility');t(.15);a('ji','skillStop');t(1);assert.equal(c.third.loop.seated,false);assert.equal(c.charges.ji,1);
-a('ji','loopAbility');t(3);assert.equal(c.third.loop.seated,true);assert.equal(c.skill,null);assert.equal(c.charges.ji,0);
+a('cheng','cupSight');assert.equal(c.charges.cheng,2);a('cheng','skillStop');a('ji','loopAbility');t(.15);a('ji','skillStop');t(1);assert.equal(c.third.loop.seated,false);assert.equal(c.charges.ji,2);
+a('ji','loopAbility');t(3);assert.equal(c.third.loop.seated,true);assert.equal(c.skill,null);assert.equal(c.charges.ji,2);
 a('cheng','loanShoe');
 move('ji','thirdShoeMeet',12);a('ji','loanPad');t(.8);
 move('aye','thirdShoeMeet');a('cheng','tossShoe');t(.8);assert.equal(c.third.shoe.holder,null);assert(c.third.shoe.world);move('aye','thirdShoePick');a('aye','catchShoe');assert.equal(c.third.shoe.holder,'aye');

@@ -5,7 +5,7 @@
  * static furniture. The conservative gameplay plan remains separate. */
 (function(root){
 'use strict';
-const TAG=/^(referencePart_(sofa|black1|black2|chair_black_1|chair_black_2|pink)|writingDeskStructure|deskStone|orangeTableStructure|sideTableStructure|glassTable|fruitTrayPedestal|realCane_|console(Inset|Lower|Top|Backing|Divider|WoodDoor)|entryBlueCabinet|coloredRackShelf|leatherChair|floorLampWeightedBase|openRedTinWall|redTinEngravedLid|sofaLoadFoot|sofaLowerBacking|pinkChairSupport|pinkChairFoot|ThirdChairFootSupport|ThirdChairBarb|eggChairStructure|eastDoubleLeafDoor|eastDoorConcreteLintel|deskConcreteBacking|eastEntryHall)/;
+const TAG=/^(sofaGlass|referencePart_(sofa|black1|black2|chair_black_1|chair_black_2|pink)|writingDeskStructure|deskStone|orangeTableStructure|sideTableStructure|glassTable|fruitTrayPedestal|realCane_|console(Inset|Lower|Top|Backing|Divider|WoodDoor)|entryBlueCabinet|coloredRackShelf|leatherChair|floorLampWeightedBase|openRedTinWall|redTinEngravedLid|sofaLoadFoot|sofaLowerBacking|pinkChairSupport|pinkChairFoot|ThirdChairFootSupport|ThirdChairBarb|eggChairStructure|eastDoubleLeafDoor|eastDoorConcreteLintel|deskConcreteBacking|eastEntryHall)/;
 const sq=x=>x*x,pointDist=(x,z,p)=>{let a=p[0],b=p[1],c=p[2],d=p[3],dx=c-a,dz=d-b,u=(sq(dx)+sq(dz))?Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(sq(dx)+sq(dz)))):0;return sq(x-a-u*dx)+sq(z-b-u*dz)};
 function triDist(x,z,t){
  let [a,b,c,d,e,f]=t,cr=(p,q,r,s)=>(r-p)*(z-q)-(s-q)*(x-p),u=cr(a,b,c,d),v=cr(c,d,e,f),w=cr(e,f,a,b),area=(c-a)*(f-b)-(d-b)*(e-a);

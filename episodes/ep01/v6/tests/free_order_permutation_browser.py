@@ -151,7 +151,7 @@ with sync_playwright() as pw:
   checkpoint('fixture_%d_arrival'%i)
  def do_first(before_n,before_cheng):
   action('aye','lift');action('cheng','flip');tick(3)
-  action('cheng','sight');action('cheng','skillStop');assert state()['players']['cheng']['charges']==before_cheng-1
+  action('cheng','sight');action('cheng','skillStop');assert state()['players']['cheng']['charges']==before_cheng
   action('chen','hold');action('zhou','hold');action('ji','hold')
   action('cheng','reflector');tick(5);action('cheng','light')
   for _ in range(25):
@@ -229,13 +229,13 @@ with sync_playwright() as pw:
    if s['third']['seen']:break
    tick(2);action('cheng','cupSight',None)
   s=checkpoint('third_real_cup')
-  s=require_state(lambda x:x['third']['seen'] and x['players']['cheng']['charges']==before_cheng-1,'actual cup optic and one charge')
+  s=require_state(lambda x:x['third']['seen'] and x['players']['cheng']['charges']==before_cheng,'actual cup reflection without ability use')
   o=s['third']['optics'];assert o['cosine']>.9999 and o['directDistance']<=.5
   paw=s['third']['pawAudit'];assert paw['contact'] and paw['discGap'] is not None and abs(paw['discGap'])<=.00035 and paw['contactPatchArea']>0 and paw['penetrationArea']<=1e-12,paw
   checkpoint('third_exact_press');capture_near('third-exact-pressed-disc',paw['chipPoint'],(.037,.041,.052))
   if s['skill']:action('cheng','skillStop')
   action('ji','loopAbility');tick(3)
-  s=checkpoint('third_real_ring');s=require_state(lambda x:x['third']['loop']['seated'] and not x['skill'] and x['players']['ji']['charges']==1,'actual ring seated and one charge')
+  s=checkpoint('third_real_ring');s=require_state(lambda x:x['third']['loop']['seated'] and not x['skill'] and x['players']['ji']['charges']==2,'actual physical ring seated without ability use')
   action('cheng','loanShoe');move('ji','thirdShoeMeet',16);action('ji','loanPad');tick(.8)
   move('aye','thirdShoeMeet',16);action('cheng','tossShoe');tick(.8)
   landing=checkpoint('third_actual_shoe_landing')['third']['shoe']
@@ -332,7 +332,7 @@ with sync_playwright() as pw:
     palm=f.evaluate("()=>{let p=EP01Story.palms.chen;return[p[0],EP01Layout.GREEN_MAT.h+.0026,p[1]]}");capture_near('actual-last-palm-contact',palm,(.038,.036,.045))
    tick(.5)
   s=checkpoint('six_actual_palms');assert s['rule']['phase']=='success' and all(x is not None for x in s['rule']['palms'].values()),s
-  assert s['rule']['chips']==[True,True,True] and s['mode']=='full' and s['players']['cheng']['charges']==0
+  assert s['rule']['chips']==[True,True,True] and s['mode']=='full' and s['players']['cheng']['charges']==2
   success=s['rule']['elapsed'];tick(1);assert state()['rule']['elapsed']==success and success<=1800
   assert not errs,errs;capture('six-real-palms','slots')
   print('PASS actual free order',ORDER,'→ key → six palms, no reset',success,flush=True)

@@ -25,7 +25,7 @@ with sync_playwright() as p:
   const assert=(x,m)=>{if(!x)throw Error(m)};
   const oldAnchors={aye:[-3.824,.321],cheng:[-3.849,.35],chen:[-3.847,.389]};
   for(let [id,p] of Object.entries(oldAnchors))assert(Math.hypot(...D.at(id,71).p.map((v,i)=>v-p[i]))<1e-8,'first-chip local feet changed '+id);
-  const tow=[];for(let t of [0,.2,2,9.4,11,20,40,51.75,403,410,444,476.5,495,530,600,629.9,790,812,871,934.9,1005,1020,1099,1119.9,1631,1655,1700,1749.8]){
+  const tow=[];for(let t of [.35,.6,2,9.4,11,20,40,51.75,403,410,444,476.5,495,530,600,629.9,790,812,871,934.9,1005,1020,1099,1119.9,1631,1655,1700,1749.8]){
    A.seek(t);const q=A.sample(t),w=q.directorTow,a=q.players[w.actor];
    let h=cast.handWorld(A.actors[w.actor],'R').toArray(),error=Math.hypot(...h.map((v,i)=>v-w.gripTarget[i]));
    const anchorDistance=Math.hypot(w.shaftAnchor[0]-q.props.spool[0],w.shaftAnchor[2]-q.props.spool[1]);
@@ -59,7 +59,7 @@ with sync_playwright() as p:
    const src=A.actors.cheng,within=(o,ancestor)=>{for(let n=o;n;n=n.parent)if(n===ancestor)return true;return false},visible=o=>{for(let n=o;n;n=n.parent)if(!n.visible)return false;return true};
    const blocks=ray.intersectObject(EP01.world.root,true).filter(h=>visible(h.object)&&!within(h.object,src)&&!h.object.userData.nonSolidDecal&&(Array.isArray(h.object.material)?h.object.material:[h.object.material]).some(m=>m&&(!m.transparent||m.opacity>.45)));
    cup.push({t,skill:a.skill,charges:a.charges,eye:eye.toArray(),target:target.toArray(),distance:eye.distanceTo(target),blocked:blocks.map(h=>h.object.name||h.object.parent?.name).slice(0,4)});
-   assert(a.skill==='杯影远看'&&a.charges===0&&eye.distanceTo(target)<=.5,'actual cup eye radius/charge '+t);
+   assert(a.skill===null&&a.charges===1&&eye.distanceTo(target)<=.5,'actual cup eye radius/charge '+t);
   }
   const taskFrames=[];for(let t of [-10,12,75,110,350,480,640,705,729,751,775,938,985,1112,1155,1335,1504,1555,1615,1755,1800]){
    const q=A.sample(t);taskFrames.push({t,scene:q.beat.id,camera:q.cameraId,actors:Object.fromEntries(Object.entries(q.players).map(([id,a])=>[id,{kind:a.kind,task:a.task,skill:a.skill,poseTime:a.poseTime,p:a.p,y:a.y,focus:a.focus}]))});

@@ -77,7 +77,7 @@ assert.deepEqual(setCalls,['auto','low','standard','high','standard','invalid'])
 // Capture restores the actual screen ratio even when encoding throws.
 const captureSource=main.slice(to,main.indexOf('  window.EP01 =',to));
 let ratio=.72;
-const cc={renderer:{getPixelRatio:()=>ratio,setPixelRatio:n=>ratio=n,render:()=>{},domElement:{toDataURL:()=>{throw Error('capture unavailable')}}},graphicsQuality:{captureRatio:()=>1},updateNativeContact:()=>{},scene:{},camera:{},dirty:false};
+const cc={photo:{draw(){assert.equal(ratio,1)}},renderer:{getPixelRatio:()=>ratio,setPixelRatio:n=>ratio=n,render:()=>{},domElement:{toDataURL:()=>{throw Error('capture unavailable')}}},graphicsQuality:{captureRatio:()=>1},updateNativeContact:()=>{},scene:{},camera:{},dirty:false};
 vm.createContext(cc);vm.runInContext(captureSource,cc);
 assert.throws(()=>cc.captureFullQuality(),/capture unavailable/);close(ratio,.72);assert.equal(cc.dirty,true);
 console.log(JSON.stringify({status:'PASS_NATIVE_CONTROLLER_AND_INVOKE_GUARDS',viewport:'800x450 CSS @ DPR1',ratios:{auto:1,low:.72,standard:1,high:1.5},notes:'No WebGL browser or portal header asserted by this native controller test.'},null,2));

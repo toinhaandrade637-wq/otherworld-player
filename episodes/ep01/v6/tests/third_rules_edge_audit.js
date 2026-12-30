@@ -4,14 +4,14 @@ const assert=require('node:assert/strict'),src=process.argv[2]||require('node:pa
 const D=require(src+'/story.js'),Third=require(src+'/third-mechanism.js'),{FirstLive}=require(src+'/first-live.js');
 const report=[];
 function fresh(mode='third'){
- let c=new FirstLive({visible:()=>true,contact:()=>0,pawContact:()=>true,reflection:()=>({cosine:1}),cupReflection:(_id,eye)=>({hit:[eye[0]-.1,eye[1],eye[2]],edge:[eye[0]+.1,eye[1],eye[2]],cosine:1}),shoeEye:(id,side)=>{const p=c.actors[id].p;return[p[0],.005,p[1]]},hand:(id)=>{return c.hands[id]?.target||[c.actors[id].p[0],.012,c.actors[id].p[1]]},loopSeated:()=>true,thirdPaw:()=>({clear:true}),shoeLight:()=>({hit:[1.5,.01,1.64],normal:[0,1,0],cosine:1}),laceCatch:()=>true,hookLace:()=>true});
+ let c=new FirstLive({visible:()=>true,contact:()=>0,pawContact:()=>true,reflection:()=>({cosine:1}),cupReflection:(_id,eye)=>({hit:[eye[0]-.1,eye[1],eye[2]],edge:[eye[0]+.1,eye[1],eye[2]],cosine:1}),shoeEye:(id,side)=>{const p=c.actors[id].p;return[p[0],.005,p[1]]},hand:(id)=>{return c.hands[id]?.target||[c.actors[id].p[0],.012,c.actors[id].p[1]]},loopSeated:()=>true,thirdPaw:()=>({clear:true,contact:true}),shoeLight:()=>({hit:[1.5,.01,1.64],normal:[0,1,0],cosine:1}),laceCatch:()=>true,hookLace:()=>true});
  c.reset(mode);
  return c
 }
 function act(c,id,op,opts={}){let r=c.request(id,op,opts);return r.ok?(c.afterRender()||r):r}
 function check(name,f){try{report.push({name,...f()})}catch(e){report.push({name,error:String(e)})}}
 check('legitimate court sequence: first sight before axle pickup',()=>{
- let c=fresh('full');c.game.tick(11);c.game.deliverChip(1,'aye');c.game.deliverChip(2,'aye');c.first.state='slotted';c.second.state='slotted';c.third.catReady=true;c.actors.cheng.p=Third.ZONE.cheng.slice();
+ let c=fresh('full');c.game.tick(10);c.game.deliverChip(1,'aye');c.game.deliverChip(2,'aye');c.first.state='slotted';c.second.state='slotted';c.third.catReady=true;c.actors.cheng.p=Third.ZONE.cheng.slice();
  let sight=act(c,'cheng','cupSight'),grip=act(c,'aye','gripAxle');
  return{sight,grip,gripMessage:c.message,bug:sight.ok&&!grip.ok}
 });
@@ -43,7 +43,7 @@ check('shoe pad lending bypassed by direct shine',()=>{
  let r=act(c,'aye','shineShoe');return{r,jiPad:s.shoe.jiPad,bug:r.ok&&!s.shoe.jiPad}
 });
 check('out player skill cancellation is immediate',()=>{
- let c=fresh(),s=c.third;s.seen=true;c.actors.ji.p=[1.46,1.603];let r=act(c,'ji','loopAbility');
+ let c=fresh(),s=c.third;s.seen=true;c.actors.ji.p=Third.ZONE.ji.slice();let r=act(c,'ji','loopAbility');
  c.enterHazard('ji',[3.50,1.279]);let skillBeforeTick=!!c.skill;
  return{r,skillBeforeTick,out:c.game.out.ji,bug:r.ok&&skillBeforeTick}
 });
@@ -53,22 +53,22 @@ check('cup sight direct range boundary and no spent invalid charge',()=>{
   let c=fresh();c.probes.cupReflection=(_id,e)=>({hit:[e[0]-.1,e[1],e[2]],edge:[e[0]+dist,e[1],e[2]],cosine:1});
   let r=act(c,'cheng','cupSight');cases.push({dist,ok:r.ok,charges:c.charges.cheng})
  }
- return{cases,bug:cases.some(x=>x.ok!==(x.dist<=.5)||x.charges!==(x.dist<=.5?1:2))}
+ return{cases,bug:cases.some(x=>x.ok!==(x.dist<=.5)||x.charges!==2)}
 });
-check('cup then notch use shared two charges; early stop consumes; 10s cap',()=>{
- let c=fresh('full');c.game.tick(11);c.actors.cheng.p=Third.ZONE.cheng.slice();c.third.active=true;c.third.catReady=true;
+check('cup and notch are ordinary observations; preserve both charges',()=>{
+ let c=fresh('full');c.game.tick(10);c.actors.cheng.p=Third.ZONE.cheng.slice();c.third.active=true;c.third.catReady=true;
  let a=act(c,'cheng','cupSight'),stop=act(c,'cheng','skillStop'),repeat=act(c,'cheng','cupSight');
  // Only this isolated boundary fixture relocates the actor; browser replay uses actual walking.
  c.actors.cheng.p=[-3.849,.35];let b=act(c,'cheng','sight');
  for(let i=0;i<136;i++){c.tick(.075);c.afterRender()}
  let after=c.skill,again=act(c,'cheng','sight');
- return{a,stop,repeat,b,after,again,charges:c.charges.cheng,bug:!a.ok||!stop.ok||repeat.ok||!b.ok||!!after||again.ok||c.charges.cheng!==0}
+ return{a,stop,repeat,b,after,again,charges:c.charges.cheng,bug:!a.ok||!stop.ok||repeat.ok||!b.ok||!!after||!again.ok||c.charges.cheng!==2}
 });
 check('loop interruption causes actual ring fall and no phantom seating',()=>{
- let c=fresh(),s=c.third;s.seen=true;c.actors.ji.p=[1.46,1.603];
+ let c=fresh(),s=c.third;s.seen=true;c.actors.ji.p=Third.ZONE.ji.slice();
  let r=act(c,'ji','loopAbility');c.tick(.075);let high=s.loop.p[1],stop=act(c,'ji','skillStop');
  for(let i=0;i<15;i++){c.tick(.075);c.afterRender()}
- return{r,stop,high,low:s.loop.p[1],seated:s.loop.seated,charges:c.charges.ji,bug:!r.ok||!stop.ok||s.loop.seated||s.loop.p[1]>=high||c.charges.ji!==1}
+ return{r,stop,high,low:s.loop.p[1],seated:s.loop.seated,charges:c.charges.ji,bug:!r.ok||!stop.ok||s.loop.seated||s.loop.p[1]>=high||c.charges.ji!==2}
 });
 check('third pull must finish exactly three independent contact pulses',()=>{
  let c=fresh(),s=c.third;s.loop.seated=true;s.hook.released=true;s.shoe.holder='aye';s.shoe.detached=true;s.shoe.jiPad=true;s.light={cosine:1};s.paw=.66;s.pawAudit={clear:true};s.held.chen='thirdHold';c.hands.chen={action:'thirdHold',target:Third.PULL.chen};c.actors.aye.p=[1.005,1.59];c.actors.chen.p=[1.03,1.625];s.lightAt=c.actors.aye.p.slice();c.spool.p=[.944,1.583];

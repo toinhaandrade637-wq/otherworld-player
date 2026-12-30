@@ -1,0 +1,122 @@
+{
+  "version": "EP01 R15",
+  "date": "2026-12-30",
+  "stage": "interactive previsualization",
+  "nativeExitCodes": {
+    "src/space_test.js": 0,
+    "src/story_test.js": 0,
+    "tests/blocking_v742.js": 0,
+    "tests/tabby_domestic_native.mjs": 0,
+    "tests/prop-finishes-native.js": 0,
+    "tests/first_live_rules_test.js": 0,
+    "tests/second_live_rules_test.js": 0,
+    "tests/third_live_rules_test.js": 0,
+    "tests/third_rules_edge_audit.js": 0,
+    "tests/final_rules_edge_audit.js": 0,
+    "tests/actor_realism_math.js": 0,
+    "tests/rescue_deadline_edge.js": 0,
+    "tests/free_order_rules_test.js": 0,
+    "tests/graphics_quality_native.js": 0,
+    "tests/key-cavity-native.cjs": 0,
+    "tests/green_park_route_test.js": 0
+  },
+  "actorTracks": {
+    "scope": "six actor tracks at 25ms, physical envelopes; actual triangle probe separate",
+    "samples": 72441,
+    "distancesM": {
+      "aye": 60.70739108750085,
+      "zhou": 57.23170676775141,
+      "cheng": 57.410107402539886,
+      "ji": 59.5162150148432,
+      "chen": 58.78742510391115,
+      "lin": 56.419348593672716
+    },
+    "maxSpeedMps": 0.1625397571315962,
+    "minPlayerCentreGapM": 0.015600000000000058,
+    "minStaticClearanceM": 0.013999999999999624,
+    "robotClearanceM": 0.20151010416936924,
+    "spoolSweptBandClearanceM": 0.010162462474551874,
+    "spoolMax25msStepM": 0.00424481134061576,
+    "chipMax25msStepM": 0.003921578718684254,
+    "rule": {
+      "rescue720to765": true,
+      "interruptionResets": true,
+      "firstHazardPriority": true,
+      "verifiedOwnerHandoff": true,
+      "lastPalm1800": true,
+      "late1801Fails": true
+    }
+  },
+  "browser": {
+    "runtime": "Chromium, ANGLE / SwiftShader. Local portal #ep01. For reproducible steps qa=1 and stills=1 were applied to the child URL only. No GPU frame-rate inference.",
+    "gallery": {
+      "viewportWidthsCssPx": [
+        390,
+        1366
+      ],
+      "shots": 15,
+      "comparisons": 5
+    },
+    "firstTrip": {
+      "scope": "Full start to sofa, then local mechanical restart through real press, pause and recovery, full shaft out and back, handoff and deposit. Separate from director seek. Real geometry probes, fixed 75ms commands.",
+      "measuredApertureSamples": 36,
+      "maximumTopAboveFloorM": {
+        "shaft": 0.00792732028204121,
+        "flatChip": 0.005491875026077243
+      },
+      "transportSamples": 1306,
+      "maxCarrierStepM": 0.0071250000000002344,
+      "chipCentreM": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "slotCount": 1,
+      "ownerAfterDeposit": null
+    },
+    "director": {
+      "fourLiftPinsInRangeAtSeconds": [
+        1755.31,
+        1755.52,
+        1763,
+        -21
+      ],
+      "sampleCount": 28,
+      "cameraFinite": true,
+      "discreteChipAndPalmCounts": true,
+      "firstPawGapM": -0.00014771894900912803,
+      "firstBounceCosines": [
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "thirdPawGapM": -0.00011020967690663491,
+      "releasedGapM": 0.051476525212546004,
+      "inFrustumAtRelease": 6,
+      "terminal": {
+        "lens": "seal",
+        "n": 6,
+        "beat": "19",
+        "clock": "30:00",
+        "chips": 3,
+        "palms": 6
+      }
+    }
+  },
+  "orderController": {
+    "orders": [
+      "123",
+      "132",
+      "213",
+      "231",
+      "312",
+      "321"
+    ],
+    "scope": "Controller with injected contact probes. Full six-order browser runs pending."
+  },
+  "limitations": [
+    "Not an offline cinematic render. Textiles and whiskers can alias in close shots. Some set dressing is visual only.",
+    "Full key sequence, general skill combinations, all camera occlusions, Windows and mobile WebGL performance not certified.",
+    "A combined stills and live browser run crashed under load. Captures and the integrated controller tests completed in separate processes.",
+    "Actor centres inside the frustum are not a test for occlusion. The glass bevel and foil are geometric reflection approximations."
+  ]
+}

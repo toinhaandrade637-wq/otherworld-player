@@ -182,7 +182,7 @@ with sync_playwright() as pw:
   s=checkpoint('second_actual_slot');assert s['rule']['chipsIn']==2 and s['rule']['chips'][0] and s['rule']['chips'][1] and not s['rule']['chips'][2]
   assert s['first']['state']=='slotted' and s['second']['state']=='slotted' and s['mode']=='full'
   assert s['rule']['elapsed']>checkpoints['first_actual_slot']['rule']['elapsed']
-  assert s['players']['cheng']['charges']==checkpoints['first_actual_slot']['players']['cheng']['charges']==1
+  assert s['players']['cheng']['charges']==checkpoints['first_actual_slot']['players']['cheng']['charges']==2
   assert not errs,errs;verify_slot(2);capture('two-actual-slots','slots')
   print('PASS same actual game to second slot',s['rule']['elapsed'],flush=True)
   # Third trip: the prior game still has one physical axle, one cat, all
@@ -224,11 +224,11 @@ with sync_playwright() as pw:
    if s['third']['seen']:break
    tick(2);action('cheng','cupSight',None)
   s=checkpoint('third_real_cup')
-  assert s['third']['seen'] and s['players']['cheng']['charges']==0,s
+  assert s['third']['seen'] and s['players']['cheng']['charges']==2,s
   o=s['third']['optics'];assert o['cosine']>.9999 and o['directDistance']<=.5
   if s['skill']:action('cheng','skillStop')
   action('ji','loopAbility');tick(3)
-  s=checkpoint('third_real_ring');assert s['third']['loop']['seated'] and not s['skill'] and s['players']['ji']['charges']==1,s
+  s=checkpoint('third_real_ring');assert s['third']['loop']['seated'] and not s['skill'] and s['players']['ji']['charges']==2,s
   action('cheng','loanShoe');move('ji','thirdShoeMeet',16);action('ji','loanPad');tick(.8)
   move('aye','thirdShoeMeet',16);action('cheng','tossShoe');tick(.8)
   move('aye','thirdShoePick',10);action('aye','catchShoe')
@@ -285,7 +285,7 @@ with sync_playwright() as pw:
   for id in ['zhou','lin','cheng','ji','aye','chen']:
    move(id,'finalPalm',12);action(id,'pressOwnPalm');tick(.5)
   s=checkpoint('six_actual_palms');assert s['rule']['phase']=='success' and all(x is not None for x in s['rule']['palms'].values()),s
-  assert s['rule']['chips']==[True,True,True] and s['mode']=='full' and s['players']['cheng']['charges']==0
+  assert s['rule']['chips']==[True,True,True] and s['mode']=='full' and s['players']['cheng']['charges']==2
   success=s['rule']['elapsed'];tick(1);assert state()['rule']['elapsed']==success and success<=1800
   assert not errs,errs;capture('six-real-palms','slots')
   print('PASS actual full-start 1→2→3→key→six palms, no reset',success,flush=True)

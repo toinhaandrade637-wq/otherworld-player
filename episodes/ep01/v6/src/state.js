@@ -1,15 +1,15 @@
 /* EP01 巨人住宅 · 规则引擎 V1（纯逻辑，可在 Node 与浏览器同用）
- * 依据：episodes/ep01/spec/rules-ep01-v01.md §03「游戏规则与解法」/ §04 触发表；
+ * 依据：《人间乐园》第一季八个世界游戏规则 V7.4.2 与 01-05、01-12、01-19；
  * 约定：所有方法返回 {ok, reason?}；时间单位秒；不读 DOM / 不依赖 THREE。
  * 规则原文要点：
- *  - 两句短音后读规则；10 秒准备（只能观察/说话/打手势）；倒数后空 1 秒，长音起主钟走；时限 30:00。
+ *  - 两句短音后读规则；10 秒准备（只能观察/说话/打手势）；最后一秒结束即开主钟；时限 30:00。
  *  - 三枚不同芯片进绿垫接收槽才算齐（同一枚送两遍只算一次）→ 钥匙弹出 → 取钥 → 插钥 → 六人各按本人掌印。
  *  - 判分只查六个有效记录，不要求同时按；插钥匙前按下的不补记，替人按也不算。
  *  - 越棕线 → 暂时出局（可说话，不能操作：不能碰任务物 / 压杆 / 按掌印）；已归垫芯片仍算数。
  *  - 任一在场队友连续压杆 45 秒可救人；松手或换人从头算；主钟不停；仓内不能自救。
  *  - 同一帧既越界又碰目标 → 先判越界；六人全出局 → 立即失败；超时未集齐六掌 → 失败。
  *  - 压哨：30:00 整完成有效，30:01 失败（规则手册「换手晚一秒」判例）。
- * 原 V1 仅抽象判分；first-live.js 另以实际交互约束首芯远看（两次/10秒）及物证。其他异能和全关实体仍未完成。
+ * 判分与人物接触分层。first-live.js、third-mechanism.js 及 final-live.js 另管实体互动。
  */
 (function (root, factory) {
   const API = factory();
@@ -29,7 +29,7 @@
   const IDS = PLAYERS.map(p => p.id);
   // 剧情里的按掌顺序（周、林、程、纪、阿野、陈默）；规则判分不要求这个顺序。
   const DRAMA_PALM_ORDER = ['zhou', 'lin', 'cheng', 'ji', 'aye', 'chen'];
-  const DEFAULTS = { prepSeconds: 10, gapSeconds: 1, limitSeconds: 1800, rescueSeconds: 45 };
+  const DEFAULTS = { prepSeconds: 10, gapSeconds: 0, limitSeconds: 1800, rescueSeconds: 45 };
   const EPS = 1e-9;
 
   function fmt(t) {
@@ -82,13 +82,13 @@
       return { ok: true };
     }
     tick(dt) {
-      if (!(dt > 0) || this.phase === 'idle' || this.phase === 'success' || this.phase === 'failed') return;
+      if (!Number.isFinite(dt) || !(dt > 0) || this.phase === 'idle' || this.phase === 'success' || this.phase === 'failed') return;
       let t = dt, guard = 0;
       while (t > 1e-12 && guard++ < 8) {
         if (this.phase === 'prep') {
           const use = Math.min(t, this.prepLeft);
           this.prepLeft -= use; t -= use;
-          if (this.prepLeft <= 1e-12) { this.prepLeft = 0; this.phase = 'gap'; this.gapLeft = this.options.gapSeconds; this._log('gap', {}); }
+          if (this.prepLeft <= 1e-12) { this.prepLeft = 0; this.gapLeft = this.options.gapSeconds; this.phase = this.gapLeft > 0 ? 'gap' : 'running'; this._log(this.gapLeft > 0 ? 'gap' : 'start', {}); }
         } else if (this.phase === 'gap') {
           const use = Math.min(t, this.gapLeft);
           this.gapLeft -= use; t -= use;

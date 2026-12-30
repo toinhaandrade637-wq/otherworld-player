@@ -7,7 +7,7 @@ const G=require(path.join(src,'state.js')),L=require(path.join(src,'layout.js'))
 global.window={EP01Story:D,EP01Layout:L};require(path.join(src,'final-live.js'));
 const {FinalStage}=window.EP01FinalLive;
 function setup(){
- let game=new G();game.startPrep();game.tick(11);
+ let game=new G();game.startPrep();game.tick(10);
  for(let i=1;i<=3;i++)game.deliverChip(i,'zhou');game.takeKey('zhou');
  const c={game,actors:Object.fromEntries(D.ids.map((id,i)=>[id,{p:[-.01+(i%2)*.033,0],path:[],moving:false,lastSafe:[0,0]}])),
   pending:null,transfer:null,depositing:null,rescueContact:null,spool:{holder:null},hands:{},probes:{hand:()=>[0,0,0]},

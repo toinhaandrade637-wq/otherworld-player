@@ -327,6 +327,7 @@
       box(12.8,.025,.055,trim,0,2.695,-4.465,0,ceiling);
       const led=box(12.75,.006,.017,new T.MeshBasicMaterial({color:0xffe0ad,toneMapped:false}),0,2.697,-4.426,0,ceiling);led.castShadow=false;
     }
+    ceiling.children.forEach(o=>o.userData.southReturn=true);
     // 枝形吊灯（挂在天花板组里，俯视校核时一起隐藏）
     {
       const brass = M(0x9a7440, 0.35, 0.75);
@@ -708,7 +709,7 @@
     /* ================= 茶几区 ================= */
     {
       const ot = ob('orange_table');
-      const tablesCandidate=new URLSearchParams(globalThis.location?.search||'').get('tables')==='1';
+      const tablesCandidate=new URLSearchParams(globalThis.location?.search||'').get('tables')!=='0';
       function tableFinishMaps(kind){
         const N=384,field=new Float32Array(N*N),color=new Float32Array(N*N),rough=new Float32Array(N*N),red=kind==='red',metal=kind==='rim';
         const hash=(x,y,s)=>{let h=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d)^Math.imul(s|0,0x165667b1);return((h^(h>>>16))>>>0)/4294967295;};
@@ -1171,7 +1172,7 @@
       // Two small jade porcelain tea bowls, glazed inside and placed on the slab.
       const ceramic=new T.MeshPhysicalMaterial({color:0x8dafa3,roughness:.20,clearcoat:.72,clearcoatRoughness:.18,envMapIntensity:.83});
       for(let k=0;k<2;k++)lathe([[.002,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[.001,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
-      if(new URLSearchParams(globalThis.location?.search||'').get('lamp')==='1'){
+      if(new URLSearchParams(globalThis.location?.search||'').get('lamp')!=='0'){
       // Native table lantern: real load-bearing socket and bulb, thin
       // stretched woven shade with an open brass crown, actual inner wire
       // ribs and finished cloth hems. Source lies INSIDE the actual bulb.
@@ -1527,6 +1528,7 @@
       const handle=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hp),28,.0037,8,false),chromeRack);handle.castShadow=true;add(handle);
 
       // Leather cantilever chair, rounded cushions and continuous steel rails.
+      const chairStart=root.children.length;
       const lc=ob('leather_chair'),lea=M(0x292523,.64,.03,{envMapIntensity:.62}),chrome=M(0xb7b6b0,.22,.82,{envMapIntensity:1.1});
       roundSlab(.51,.50,.105,.055,lea,lc.x,.423,lc.z).name='leatherChairSeat';
       const backPanel=roundSlab(.52,.415,.075,.057,lea,lc.x,.69,lc.z+.245);backPanel.rotation.x=PI/2+.15;backPanel.name='leatherChairBack';
@@ -1536,6 +1538,7 @@
         roundSlab(.042,.43,.026,.016,lea,x,.602,z-.015);
         for(let zz of [-.16,.19])roundSlab(.031,.06,.022,.006,M(0x282724,.93),x,.011,z+zz).name='leatherChairGroundGlide';
       }
+      root.children.slice(chairStart).forEach(o=>o.userData.southReturn=true);
 
       // Vintage fibreglass egg chair: a rigid thick outer shell and
       // separate upholstered cushions resting inside. No floating sphere
@@ -1762,7 +1765,7 @@
 
     /* Single metric danger decal derived from actual patrol paths. */
     {
-      const tex=canvasTex(4096,2304,(c,w,h)=>{
+      const tex=canvasTex(2048,1152,(c,w,h)=>{
         const to=p=>[(p[0]+8)*w/16,(p[1]+4.5)*h/9];
         const paths=[SSpace.westLoop||SSpace.patrol,SSpace.transfer||[],SSpace.eastLoop||[]];
         function trace(){c.beginPath();for(let path of paths){if(!path.length)continue;let a=to(path[0]);c.moveTo(...a);for(let p of path.slice(1))c.lineTo(...to(p));}}

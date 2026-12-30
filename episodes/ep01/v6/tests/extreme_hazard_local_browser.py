@@ -131,10 +131,10 @@ with sync_playwright() as pw:
   assert f.evaluate("()=>EP01.invoke('ep01:live:startThird')")
   assert checkpoint('zero_start')['rule']['chips']==[False,False,False]
   action('aye','cupSight',False);action('ji','loopAbility',False);action('cheng','cupSight');action('cheng','skillStop');action('cheng','cupSight',False)
-  assert state()['players']['cheng']['charges']==1
+  assert state()['players']['cheng']['charges']==2
   action('ji','loopAbility');tick(.075);action('ji','skillStop');tick(1.5)
-  s=checkpoint('actual_ring_abort');assert not s['third']['loop']['seated'] and not s['skill'] and s['players']['ji']['charges']==1,s['third']['loop']
-  action('ji','loopAbility');tick(3);s=checkpoint('real_ring_recovered');assert s['third']['loop']['seated'] and not s['skill'] and s['players']['ji']['charges']==0
+  s=checkpoint('actual_ring_abort');assert not s['third']['loop']['seated'] and not s['skill'] and s['players']['ji']['charges']==2,s['third']['loop']
+  action('ji','loopAbility');tick(3);s=checkpoint('real_ring_recovered');assert s['third']['loop']['seated'] and not s['skill'] and s['players']['ji']['charges']==2
   action('cheng','loanShoe');action('cheng','loanShoe',False);move('ji','thirdShoeMeet',16);action('ji','loanPad');tick(.8);action('ji','loanPad',False)
   move('aye','thirdShoeMeet',16);action('cheng','tossShoe');action('aye','catchShoe',False);tick(.8)
   s=checkpoint('shoe_actual_landing');sh=s['third']['shoe'];assert sh.get('caught') and sh.get('footProof',{}).get('caught') or sh.get('groundProof',{}).get('grounded'),sh

@@ -28,25 +28,25 @@
  function deskBeltSurface(p,a,b){let dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,h=deskSurface(p);for(let f of [-1,-.5,0,.5,1])h=Math.max(h,deskSurface([p[0]-dz/l*.0125*f,p[1]+dx/l*.0125*f]));return h;}
  const SECOND_ROLES={deskHold:'zhou',deskTighten:'ji',deskPush:'aye',deskUnwind:'ji',deskFlip:'chen',deskHaul:'aye',deskGuide:'ji'};
  const labels={idle:'等待开始',prep:'准备期',gap:'空一秒',running:'进行中',failed:'任务失败'};
- const moves=[['dockSofa','握轴：按实物偏移精确停在沙发口'],['dockDesk','握轴：精确停在书桌斜缝入口'],['dockThird','握轴：精确停在第三芯牵引端'],...Third.moves];
+ const moves=[['meetChip','绿垫接应 · 走到首芯交接位'],['dockSofa','握轴：按实物偏移精确停在沙发口'],['dockDesk','握轴：精确停在书桌斜缝入口'],['dockThird','握轴：精确停在第三芯牵引端'],...Third.moves];
  const actions=[
- ['lift','阿野：试抬沙发'],['flip','程希：握住翻板开启'],['sight','程希：远看可见齿口（一次能力）'],['skillStop','提前收回能力'],['hold','陈默/周之之/纪衡：固定各自布带'],['light','程希：调整包装反光片'],['probeIn','阿野：推空轴进入'],['probeBack','阿野：收回空轴'],['loadIn','阿野：再次送轴至芯片'],['loadBack','阿野：卷布收轴'],['gripAxle','阿野：接触轴端并控制运输'],['takeChip','拾取轴上的第一芯'],['passChip','递给相邻队友'],['deposit','将持有的第一芯压入第一槽'],['deskHold','周之之：抓住书桌导带'],['deskTighten','纪衡：收紧带端，观察实际斜缝滑轴'],['deskPush','阿野：掌抵轴身，向安全侧推'],['deskUnwind','纪衡：握轴倒转两整圈'],['deskFlip','陈默：翻扣至外侧'],['deskGuide','纪衡：握导带重新展平'],['deskHaul','阿野：接触轴端卷带拖回第二芯'],['takeSecond','拾取轴上的第二芯'],['passSecond','第二芯真实双掌交接'],['depositSecond','将持有的第二芯压入第二槽'],['pressRescue','按住实体救援杆（连续45秒）'],['exitPod','避险者：挡板完全开启后步行出仓'],['release','松开所持布/翻板/轴/救援杆'],...moves,...Third.actions]
- const ERR={'not-running':'准备期/停钟时不可操作','not-eligible':'该人物已出局或不在场','wrong-role':'这一分场动作属于另一名人物','too-far':'身体未走到可触及范围','blocked':'实体/人物遮挡了目标','no-palm':'当前姿态的手没有真正碰到目标','busy':'前一接触动作尚未完成','need-lift':'先完成无法抬起沙发的尝试','need-flap':'翻板尚未开启','need-sight':'未完成齿口实际观察','need-tension':'三名布带持握者必须接触在位','need-paw':'反光未引来猫爪或爪尚未压实','bad-probe':'空轴未完整进入及回到口外','wrong-axle':'轴未处于对应位置或正在移动','chip-not-loaded':'芯片尚未被卷布带上轴','not-held':'手上没有这枚芯片','slot-contact':'芯片尚未真实到达第一槽','ability-empty':'本局两次能力已用完','ability-busy':'另一次能力正在使用','forbidden-target':'技能不能操纵活物、时钟、记录或身份','not-visible':'齿口未在实际视线内','moving':'须停稳才能操作','route-blocked':'通路被家具、危险区或队友阻挡','wrong-handoff':'接收人不可达、出局或不是另一人','not-at-green':'运输轴尚未返回绿垫','not-transporting':'先接触轴端获得运输控制','need-release':'载芯已在轴侧布袋，三名布带持握者须先释放才能离沙发','reflection-blocked':'光源到反光片或反光片到衬布被实体遮挡'};
+ ['lift','阿野：试抬沙发'],['reshape','程希：按住铝片重塑双槽（消耗一格）'],['flip','程希：握住翻板开启'],['sight','程希：就地观察齿口宽度'],['skillStop','停止观察／松开布环'],['hold','陈默/周之之/纪衡：固定各自布带'],['light','程希：用反光片接住杯影'],['probeIn','阿野：推空轴进入'],['probeBack','阿野：收回空轴'],['loadIn','阿野：再次送轴至芯片'],['loadBack','阿野：卷布收轴'],['gripAxle','阿野：接触轴端并控制运输'],['takeChip','拾取轴上的第一芯'],['passChip','递给相邻队友'],['deposit','将持有的第一芯压入第一槽'],['deskHold','周之之：抓住书桌导带'],['deskTighten','纪衡：收紧带端，观察实际斜缝滑轴'],['deskPush','阿野：掌抵轴身，向安全侧推'],['deskUnwind','纪衡：握轴倒转两整圈'],['deskFlip','陈默：翻扣至外侧'],['deskGuide','纪衡：握导带重新展平'],['deskHaul','阿野：接触轴端卷带拖回第二芯'],['takeSecond','拾取轴上的第二芯'],['passSecond','第二芯真实双掌交接'],['depositSecond','将持有的第二芯压入第二槽'],['pressRescue','按住实体救援杆（连续45秒）'],['exitPod','避险者：挡板完全开启后步行出仓'],['release','松开所持布/翻板/轴/救援杆'],...moves,...Third.actions]
+ const ERR={'not-running':'准备期/停钟时不可操作','not-eligible':'该人物已出局或不在场','wrong-role':'这一分场动作属于另一名人物','too-far':'身体未走到可触及范围','blocked':'实体/人物遮挡了目标','no-palm':'当前姿态的手没有真正碰到目标','busy':'前一接触动作尚未完成','need-lift':'先完成无法抬起沙发的尝试','need-flap':'翻板尚未开启','need-sight':'未完成齿口实际观察','need-tension':'三名布带持握者必须接触在位','need-paw':'等三端重新拉紧、猫爪压实后再推轴','bad-probe':'空轴未完整进入及回到口外','wrong-axle':'轴未处于对应位置或正在移动','chip-not-loaded':'芯片尚未被卷布带上轴','not-held':'手上没有这枚芯片','slot-contact':'芯片尚未真实到达第一槽','ability-empty':'本局两次能力已用完','ability-busy':'请先停止原观察或手部动作','forbidden-target':'技能不能操纵活物、时钟、记录或身份','not-visible':'齿口未在实际视线内','moving':'须停稳才能操作','route-blocked':'通路被家具、危险区或队友阻挡','wrong-handoff':'请让另一名在场队友空出双手，走到交接位后再传递','not-at-green':'运输轴尚未返回绿垫','not-transporting':'先接触轴端获得运输控制','need-release':'载芯已在轴侧布袋，三名布带持握者须先释放才能离沙发','reflection-blocked':'光源到反光片或反光片到衬布被实体遮挡'};
  class FirstLive{
   constructor(probes={}){this.probes=probes;this.game=new Game();this.reset('local')}
   reset(mode='local'){
-   this.mode=mode;this.game.reset();this.game.startPrep();if(mode!=='full')this.game.tick(11);
+   this.mode=mode;this.game.reset();this.game.startPrep();if(mode!=='full')this.game.tick(10);
    this.actors=Object.fromEntries(ids.map(id=>[id,{p:(mode==='third'?Third.ZONE[id]:actorAnchor(id,mode==='desk'?630:mode==='local'?71:-11).p).slice(),yaw:-Math.PI/2,path:[],moving:false,walkDistance:0}]));
    if(mode==='local')this.actors.lin.p=[-3.825,.438];
    for(let id of ids){let a=this.actors[id];a.lastSafe=a.p.slice();a.routeOutcome={status:'arrived',target:a.p.slice(),error:0,reason:null};}
    this.pod={door:.065,green:false,openAt:null,occupants:{},exitPaths:{}};this.rescueContact=null;this.lastHazard=null;
    this.hands={};this.charges=Object.fromEntries(ids.map(id=>[id,2]));this.skill=null;this.sightDone=false;this.knowledge=null;
-   this.liftTried=false;this.flip=0;this.holdingFlap=false;this.cloth={};this.reflect=false;this.reflection=null;this.cat={p:(mode==='third'?Third.PAW:mode==='local'?CAT_WAIT:D.catAt(0).p).slice(),yaw:mode==='third'?-Math.PI/2:0,moving:false};this.catRoute=[];this.catLeaving=false;this.pawPressed=false;this.pawContactNow=false;this.pawPressRaw=0;this.pawPressAmount=0;
+   this.formed=false;this.reshapeDepth=0;this.reshape=null;this.liftTried=false;this.flip=0;this.holdingFlap=false;this.cloth={};this.reflect=false;this.reflection=null;this.cat={p:(mode==='third'?Third.PAW:mode==='local'?CAT_WAIT:D.catAt(0).p).slice(),yaw:mode==='third'?-Math.PI/2:0,moving:false};this.catRoute=[];this.catLeaving=false;this.pawPressed=false;this.pawContactNow=false;this.pawPressRaw=0;this.pawPressAmount=0;
    this.spool={p:(mode==='third'?[.944,1.583]:mode==='desk'?[4.032,1.558]:mode==='local'?MOUTH:add(this.actors.aye.p,[-.016,-.014])).slice(),yaw:mode==='desk'?Math.PI/2:0,spin:0,motion:null,holder:null,binding:null,cargo:null,dockYaw:null};
    this.second={state:'hidden',active:false,stage:'waiting',p:A.chip2.slice(),owner:null,world:null,turns:0,flip:0,attached:false,held:{},drive:null,chipY:F(A.chip2)};
    this.first={state:'hidden',p:INNER.slice(),owner:null};
    this.thirdMechanism=new Third.ThirdMechanism(this);this.thirdMechanism.reset(mode);this.third=this.thirdMechanism.s;this.probeIn=false;this.probeDone=false;
-   this.pending=null;this.transfer=null;this.depositing=null;this.message=mode==='third'?'第三芯独立实体试演：不赠前两芯，需真实杯影、挂环、借鞋反光与解扣。':mode==='desk'?'书桌/避险仓独立试演：首芯未计分；须实际越线、按杆、出仓。':mode==='local'?'沙发口独立试演：主钟从零开始，首芯未获得。':'绿垫真实起跑：先等10秒准备＋1秒空拍。';
+   this.pending=null;this.transfer=null;this.depositing=null;this.message=mode==='third'?'第三芯独立实体试演：不赠前两芯，需真实杯影、挂环、借鞋反光与解扣。':mode==='desk'?'书桌/避险仓独立试演：首芯未计分；须实际越线、按杆、出仓。':mode==='local'?'沙发口独立试演：主钟从零开始，首芯未获得。':'绿垫真实起跑：准备10秒，长音起即开表。';
    this.events=[];this.log('reset',{mode});return this.snapshot();
   }
   log(type,data={}){this.events.push({t:+this.game.elapsed.toFixed(3),type,...data});if(this.events.length>250)this.events.shift()}
@@ -185,6 +185,7 @@
    a.path=path;a.allowDanger=false;this.routeStart(id,path,target);sp.dockYaw=which==='dockSofa'?0:which==='dockDesk'?Math.PI/2:0;sp.dockTarget=target.slice();sp.dockWait=0;return this.ok('按真实持轴偏移前往夹具；停稳后旋转到位再松手','dock-route',{id,which,target,goal,path});
   }
   release(id){
+   if(this.reshape?.id===id){this.formed=this.reshape.progress>0;this.reshape=null;this.log('reshape-end',{id,reason:'release'});}
    if(this.game.rescue.holder===id){this.game.releaseRescue();this.rescueContact=null;this.log('rescue-reset',{id,reason:'release'});}
    if(this.transfer&&(this.transfer.to===id||this.transfer.from===id)){delete this.hands[this.transfer.from];delete this.hands[this.transfer.to];this.log('handoff-cancel',{id});this.transfer=null;}
    if(this.depositing?.id===id){this.depositing=null;this.log('deposit-cancel',{id});}
@@ -202,6 +203,24 @@
   moveTo(id,where){
    const a=this.actors[id];if(!a)return this.reject('not-eligible',id,'walk');
    const navGoals={sofa:id==='lin'?[-3.825,.438]:actorAnchor(id,71).p,green:actorAnchor(id,477).p,desk:actorAnchor(id,630).p,lever:A.leverFoot,safeToe:A.safeToe,dangerToe:S.P.dangerToe,axle:this.spool.p,slot:[A.slot[0][0],A.slot[0][1]+.013],secondSlot:[A.slot[1][0],A.slot[1][1]+.013],chip:this.chipPosition(),secondChip:this.secondPos(),reflector:[-3.547,.35],catSafe:id==='lin'?[-3.825,.438]:[-3.65,.50]};a.routeIntent=navGoals[where]?.slice()||null;
+   if(where==='meetChip'){
+    // Route to the *current* holder. Keep clear of parked shafts and silver
+    // cups. Only passChip may begin a handoff after both actors arrive.
+    const owner=this.first.owner,holder=this.actors[owner];
+    if(this.first.state!=='held'||!holder||owner===id||!this.can(owner)||holder.path.length||this.handBusy(id))
+      return this.reject('wrong-handoff',id,where);
+    if(d(a.p,A.green)>.36||d(holder.p,A.green)>.36)
+      return this.reject('请先回到绿垫，在持芯人停稳后再接应',id,where);
+    const side=a.p[0]<holder.p[0]?-1:1;
+    // Prefer the outward diagonal, then try other reachable shoulder angles.
+    for(const r of [.028,.025,.031])for(const u of [.009,-.009,.015,-.015]){
+      const foot=add(holder.p,[side*r,u]);
+      if(A.slot.some(s=>d(s,foot)<.020)||this.shaftDistance(foot)<S.personRadius+.0033||!this.available(id,foot))continue;
+      const approach=this.localPath(id,a.p,foot);
+      if(approach?.length){a.routeIntent=foot.slice();return this.walk(id,approach)}
+    }
+    return this.reject('交接位受阻，请先让开木轴或队友',id,where);
+   }
    if(['dockSofa','dockDesk','dockThird'].includes(where))return this.dock(id,where);
    if(this.spool.holder===id&&['sofa','desk','thirdZone'].includes(where))return this.dock(id,where==='sofa'?'dockSofa':where==='desk'?'dockDesk':'dockThird');
    if(Third.moves.some(x=>x[0]===where))return this.thirdMechanism.moveTo(id,where);
@@ -406,6 +425,7 @@
   }
   targetFor(id,action){
    if(action==='pressRescue')return this.rescueTarget(false);
+   if(action==='reshape')return[-3.843,.00635,.34];
    if(action==='lift')return[-3.824,.024,.329];
    if(action==='flip')return this.flapTarget();
    if(action==='hold')return holders[id];
@@ -430,17 +450,18 @@
     if(this.game.rescue.active)return this.reject('已有队友握杆，先松手再换人',id,action);
    }
    if(action==='release'){this.release(id);return this.ok('已松手，持握丧失时机关会停止','release',{id})}
+   if(this.reshape?.id===id)return this.reject('busy',id,action);
    if(this.third?.shoe?.padReturn?.owner===id)return this.reject('正在持实际左鞋穿回，先松手才能操作其他道具',id,action);
    if(this.rescueContact?.id===id&&action!=='release')return this.reject('按杆中的手不能同时操作其他道具',id,action);
-   if(action==='skillStop'){if(!this.skill||this.skill.id!==id)return this.reject('ability-busy',id,action);this.skill=null;return this.ok('能力已停止（已消耗一次）','skill-end',{id})}
+   if(action==='skillStop'){if(!this.skill||this.skill.id!==id)return this.reject('ability-busy',id,action);if(this.skill.kind==='loop')this.release(id);this.skill=null;return this.ok('已停止观察或放开布环','focus-end',{id})}
    if(action==='sight'){
     if(id!=='cheng')return this.reject('wrong-role',id,action);
     if(opts.target&&opts.target!=='notch')return this.reject('forbidden-target',id,action);
-    if(this.skill)return this.reject('ability-busy',id,action);if(this.charges[id]<=0)return this.reject('ability-empty',id,action);
+    if(this.skill||this.actors[id].moving||this.actors[id].path.length)return this.reject('busy',id,action);
     const target=[-3.861,.015,.35],eye=[this.actors[id].p[0],F(this.actors[id].p)+.027,this.actors[id].p[1]];
     if(d(eye,target)>.5+1e-9)return this.reject('too-far',id,action);
     if(!this.los(id,target,'notch'))return this.reject('not-visible',id,action);
-    this.charges[id]--;this.skill={id,target,until:this.game.elapsed+10};this.sightDone=true;this.knowledge={opening:[.050,.008],shaft:[.042,.006],person:.030};return this.ok('实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。能力最多10秒。','skill-start',{id,target,charges:this.charges[id]});
+    this.skill={id,target,until:this.game.elapsed+10};this.sightDone=true;this.knowledge={opening:[.050,.008],shaft:[.042,.006],person:.030};return this.ok('实际齿口可见：50×8mm；6mm轴可过，30mm人不能过。','observe-notch',{id,target,charges:this.charges[id]});
    }
    if(this.actors[id].moving||this.actors[id].path.length)return this.reject('moving',id,action);
    const heldChip=this.heldChip(id),allowedChip=heldChip===1?['passChip','deposit']:heldChip===2?['passSecond','depositSecond']:heldChip===3?['passThird','depositThird']:[];
@@ -454,6 +475,17 @@
     if(this.spool.binding||this.spool.holder||this.spool.motion||this.spool.paused||this.handBusy(id))return this.reject('运输轴仍受夹具、接触或其他人控制',id,action);
     if(!this.shaftClear(this.spool.p,id))return this.reject('轴身周围有人或实体，请先让开运输包络',id,action);
     if(this.spool.cargo===3&&(this.third.shoe.detached||this.third.shoe.jiPad))return this.reject('第三芯装轴后先归还程希右鞋与纪衡垫脚鞋',id,action);
+   }
+   if(action==='reshape'){
+    if(id!=='cheng')return this.reject('wrong-role',id,action);
+    if(!this.liftTried)return this.reject('need-lift',id,action);
+    if(this.flip||this.holdingFlap||this.formed)return this.reject('请在翻板前按住尚未定形的铝片',id,action);
+    if(this.charges[id]<=0)return this.reject('ability-empty',id,action);
+    const target=this.targetFor(id,action);
+    if(!this.near(id,target,.019)||this.handBusy(id))return this.reject('too-far',id,action);
+    // The actor has committed. Failed optical or rendered hand contact
+    // still costs a use. Contact break never grants a replacement.
+    this.charges[id]--;
    }
    if(action==='lift'&&id!=='aye'||['flip','light'].includes(action)&&id!=='cheng'||action==='hold'&&!holders[id]||['probeIn','probeBack','loadIn','loadBack','gripAxle'].includes(action)&&id!=='aye')return this.reject('wrong-role',id,action);
    if(action==='flip'&&!this.liftTried)return this.reject('need-lift',id,action);
@@ -528,10 +560,11 @@
     let r=this.game.pressRescue(id);if(!r.ok){delete this.hands[id];return this.reject(r.reason,id,action)}
     this.rescueContact={id,down:0};this.hands[id]={kind:'kneelPress',action,target:this.rescueTarget(false)};return this.ok('手掌接触实际杆面，按到底后才开始连续45秒','rescue-contact',{id});
    }
+   if(action==='reshape'){this.reshape={id,target,progress:0};return this.ok('程希按住普通铝片，保持四秒压成双槽。松手即定形。','reshape-start',{id})}
    if(action==='lift'){this.liftTried=true;delete this.hands[id];return this.ok('手确实碰到沙发支撑；远重于三厘米人物，沙发不动。','lift-failed',{id})}
    if(action==='flip'){this.holdingFlap=true;return this.ok('手掌握住活动边，随实际铰轴开启。','flap-grip',{id})}
    if(action==='hold'){this.cloth[id]=true;return this.ok(D.names[id]+'的手已固定布带','cloth-grip',{id})}
-   if(action==='light'){const optical=this.probes.reflection?.();if(!optical){delete this.hands[id];return this.reject('reflection-blocked',id,action)}this.reflect=true;this.third.catReady=false;this.third.light=null;this.reflection=optical;delete this.hands[id];this.catRoute=this.mode==='local'?[PAW.slice()]:[...D.catRoute.slice(1),[-3.56,2.15],[-3.55,1.10],CAT_WAIT,PAW.slice()];return this.ok('反光片接收无遮挡顶光，入射与出射方向实际计算；猫循光斑接近。','reflect',{id,optical})}
+   if(action==='light'){const optical=this.probes.reflection?.();if(!optical){delete this.hands[id];return this.reject('reflection-blocked',id,action)}this.reflect=true;this.third.catReady=false;this.third.light=null;this.reflection=optical;delete this.hands[id];this.catRoute=this.mode==='local'?[PAW.slice()]:[...D.catRoute.slice(1),[-3.56,2.15],[-3.55,1.10],CAT_WAIT,PAW.slice()];return this.ok('反光片接住杯壁亮点，折向衬布外沿；猫循光斑接近。','reflect',{id,optical})}
    if(this.spool.paused?.action===action){this.spool.motion=this.spool.paused;this.spool.paused=null;return this.ok('恢复布端接触，轴从原停止位置继续','axis-resume',{id,action})}
    if(action==='probeBack'||action==='loadBack'){this.spool.motion={to:MOUTH.slice(),action};return this.ok('手碰布端，三端保持张力，轴沿卡口逆向滚回','axis-motion',{action,id})}
    if(action==='probeIn'||action==='loadIn'){if(!this.bind('sofa')){delete this.hands[id];return this.reject('wrong-axle',id,action);}delete this.hands[id];this.spool.motion={to:INNER.slice(),action};return this.ok('轴由接触推入斜坡，保持布带支点。','axis-motion',{id,action})}
@@ -575,6 +608,14 @@
     if(end){this.skill=null;this.log('skill-end',{id:sk.id,reason:this.game.elapsed>=sk.until?'10s':'lost-target'});}
    }
    if(this.game.phase!=='running')return;
+   if(this.reshape){
+    const {id,target}=this.reshape;
+    if(!this.can(id)||dt>.75||!this.probe(id,target)){this.release(id);this.message='重塑中断，铝片保持松手时的形状。';}
+    else{
+     this.reshapeDepth=this.reshape.progress=Math.min(1,this.reshape.progress+dt/4);
+     if(this.reshape.progress>=1-1e-9){this.formed=true;this.reshape=null;delete this.hands[id];this.ok('铝片两道浅槽已定形。可以翻开底板。','reshape-end',{id});}
+    }
+   }
    this.pawPressRaw=clamp(this.pawPressRaw+(this.pawContactNow&&this.reflect?t/.35:-t/.25),0,1);this.pawPressAmount=this.pawPressRaw*this.pawPressRaw*(3-2*this.pawPressRaw);
    for(let id of ids){let a=this.actors[id];if(this.pod.exitPaths[id])continue;a.moving=false;if(!this.can(id)||!a.path.length)continue;
     let dest=a.path[0],len=d(a.p,dest);if(len<1e-9){a.path.shift();if(!a.path.length)this.routeFinish(id);continue}
@@ -651,9 +692,9 @@
     belt=[anchors[0]];for(let i=1;i<anchors.length;i++){let a=anchors[i-1],b=anchors[i],len=d(a.slice(0,2),b.slice(0,2)),n=Math.min(64,Math.max(1,Math.ceil(len/.014)));for(let j=1;j<=n;j++){let u=j/n,p=mix(a,b,u);p[2]=Math.max(deskBeltSurface(p.slice(0,2),a.slice(0,2),b.slice(0,2))+.00065,p[2]-(j<n?(slack?.008:.0025)*Math.sin(Math.PI*u):0));belt.push(p)}}
    }
    const third=this.thirdMechanism.data(),thirdBelt=this.thirdMechanism.belt();if(thirdBelt)belt=thirdBelt;
-   return{t:rule.elapsed,beat:{id:'live',label:'实体互动 · 三芯／救援'},players,rule,cat:{...this.cat,pressRise:this.reflect&&d(this.cat.p,PAW)<.001?.0042:0,...(third.active&&third.catReady&&!this.reflect&&!this.catLeaving?{thirdPressY:.0173,attention:!!third.light}: {})},props:{spool:this.spool.p.slice(),chips:[chip.slice(),chip2.slice(),third.p.slice()]},chips:rule.chips,key:'hidden',rescue:this.pod.green?0:Math.max(0,45-rule.rescue.progress),rescueActive:!!this.rescueContact,podState:this.pod.green?'green-open':rule.outCount?'closed':'open',palms:D.order.map(()=>false),phase:rule.phase,flip:this.flip/.95,paw:third.active&&third.catReady&&!this.reflect&&!this.catLeaving?third.paw:0,shoe:{chengR:'owner',jiL:'owner',chenL:third.hook.caught?'caught':'owner'},live:{third,second:{active:second.active,stage:second.stage,state:second.state,turns:second.turns,flip:second.flip,attached:second.attached,owner:second.owner,world:second.world,chipY:chip2Y,buckle:[this.spool.p[0],F(this.spool.p)+this.support(this.spool.p)+.005,this.spool.p[1]]},mode:this.mode,door:this.pod.door,rescueDown:this.rescueContact?.down||0,spin:this.spool.spin,yaw:this.spool.yaw,support:this.support(this.spool.p),beltPath:belt,reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,pawPressAmount:this.pawPressAmount,pawContactNow:this.pawContactNow,skill:this.skill,chipState:this.first.state,chipOwner:this.first.owner,chipWorld:this.first.world,wind:this.first.wind||0,chipSupport:this.support(chip),gripTarget:this.spool.holder?this.transportGrip(this.spool.holder):null,shaftAnchor:this.spool.holder?this.spindleGrip(this.spool.holder):null,spoolHolder:this.spool.holder}};
+   return{t:rule.elapsed,beat:{id:'live',label:'实体互动 · 三芯／救援'},players,rule,cat:{...this.cat,pressRise:this.reflect&&d(this.cat.p,PAW)<.001?.0042:0,...(third.active&&third.catReady&&!this.reflect&&!this.catLeaving?{thirdPressY:.0173,attention:!!third.light}: {})},props:{spool:this.spool.p.slice(),chips:[chip.slice(),chip2.slice(),third.p.slice()]},chips:rule.chips,key:'hidden',rescue:this.pod.green?0:Math.max(0,45-rule.rescue.progress),rescueActive:!!this.rescueContact,podState:this.pod.green?'green-open':rule.outCount?'closed':'open',palms:D.order.map(()=>false),phase:rule.phase,flip:this.flip/.95,paw:third.active&&third.catReady&&!this.reflect&&!this.catLeaving?third.paw:0,shoe:{chengR:'owner',jiL:'owner',chenL:third.hook.caught?'caught':'owner'},live:{formed:this.formed,reshapeDepth:this.reshapeDepth,third,second:{active:second.active,stage:second.stage,state:second.state,turns:second.turns,flip:second.flip,attached:second.attached,owner:second.owner,world:second.world,chipY:chip2Y,buckle:[this.spool.p[0],F(this.spool.p)+this.support(this.spool.p)+.005,this.spool.p[1]]},mode:this.mode,door:this.pod.door,rescueDown:this.rescueContact?.down||0,spin:this.spool.spin,yaw:this.spool.yaw,support:this.support(this.spool.p),beltPath:belt,reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,pawPressAmount:this.pawPressAmount,pawContactNow:this.pawContactNow,skill:this.skill,chipState:this.first.state,chipOwner:this.first.owner,chipWorld:this.first.world,wind:this.first.wind||0,chipSupport:this.support(chip),gripTarget:this.spool.holder?this.transportGrip(this.spool.holder):null,shaftAnchor:this.spool.holder?this.spindleGrip(this.spool.holder):null,spoolHolder:this.spool.holder}};
   }
-  snapshot(){return{mode:this.mode,resource:this.resourceAudit(),rule:this.game.getState(),players:Object.fromEntries(ids.map(id=>[id,{p:this.actors[id].p.slice(),moving:this.actors[id].moving,queued:this.actors[id].path.length,routeOutcome:{...this.actors[id].routeOutcome},charges:this.charges[id]}])),flip:this.flip,liftTried:this.liftTried,sightDone:this.sightDone,skill:this.skill,knowledge:this.knowledge,cloth:{...this.cloth},reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,pawPressAmount:this.pawPressAmount,pawContactNow:this.pawContactNow,cat:this.cat,spool:{...this.spool,p:this.spool.p.slice()},probeIn:this.probeIn,probeDone:this.probeDone,first:{...this.first},second:{...this.second,held:{...this.second.held}},third:this.thirdMechanism.data(),pod:{...this.pod,occupants:{...this.pod.occupants}},rescueContact:this.rescueContact,lastHazard:this.lastHazard,pending:!!this.pending,transfer:this.transfer,depositing:this.depositing,message:this.message,events:this.events.slice(-30)}}
+  snapshot(){return{mode:this.mode,resource:this.resourceAudit(),rule:this.game.getState(),players:Object.fromEntries(ids.map(id=>[id,{p:this.actors[id].p.slice(),moving:this.actors[id].moving,queued:this.actors[id].path.length,routeOutcome:{...this.actors[id].routeOutcome},charges:this.charges[id]}])),flip:this.flip,formed:this.formed,reshapeDepth:this.reshapeDepth,liftTried:this.liftTried,sightDone:this.sightDone,skill:this.skill,knowledge:this.knowledge,cloth:{...this.cloth},reflect:this.reflect,reflection:this.reflection,pawPressed:this.pawPressed,pawPressAmount:this.pawPressAmount,pawContactNow:this.pawContactNow,cat:this.cat,spool:{...this.spool,p:this.spool.p.slice()},probeIn:this.probeIn,probeDone:this.probeDone,first:{...this.first},second:{...this.second,held:{...this.second.held}},third:this.thirdMechanism.data(),pod:{...this.pod,occupants:{...this.pod.occupants}},rescueContact:this.rescueContact,lastHazard:this.lastHazard,pending:!!this.pending,transfer:this.transfer,depositing:this.depositing,message:this.message,events:this.events.slice(-30)}}
  }
  return{FirstLive,actions,moves,ERR,holders,MOUTH,INNER,PAW,deskRampHeight,deskSurface,deskWrapClearance,deskCarrierSurface,deskBeltSurface};
 });
