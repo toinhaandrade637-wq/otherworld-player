@@ -180,14 +180,14 @@ function glazedFloor08(x,z,w,d,strength){
  screen.rotation.x=-PI*.5;screen.renderOrder=-5;
  film.addEventListener('dispose',()=>rt.dispose());
  const last=new THREE.Matrix4(),stamp=new THREE.Matrix4();
- let saved=-5;
+ let saved=-5,revision=-1;
  layout.reflect=()=>{
   screen.visible=false;
   if(mono||fast||camera.position.y<.12)return;
   camera.updateMatrixWorld();
   stamp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-  if(last.equals(stamp)&&elapsed-saved<.43){screen.visible=true;return}
-  last.copy(stamp);saved=elapsed;
+  if(last.equals(stamp)&&revision===layout.castRevision&&!renderer.shadowMap.needsUpdate&&elapsed>=saved&&elapsed-saved<.43){screen.visible=true;return}
+  last.copy(stamp);saved=elapsed;revision=layout.castRevision;
   virtual.position.copy(camera.position);virtual.position.y*=-1;
   const dir=camera.getWorldDirection(v3());dir.y*=-1;
   virtual.lookAt(virtual.position.clone().add(dir));
@@ -197,4 +197,67 @@ function glazedFloor08(x,z,w,d,strength){
   try{renderer.clippingPlanes=[plane];renderer.setRenderTarget(rt);renderer.render(scene,virtual)}
   finally{renderer.setRenderTarget(target);renderer.clippingPlanes=planes;renderer.shadowMap.needsUpdate=prev;screen.visible=true}
  }
+}
+
+// A crown is made from three-dimensional sprays, each with its own midrib,
+// branch tips and translucent young leaves. An alpha-tested texture gives
+// the shadow map the same silhouette as the camera, including the gaps.
+function boughs08(clusters,seed){
+ if(renderer.cpu)return;
+ const rand=rng08(seed),tex=paintCanvas(512,512,(c,w,h)=>{
+  function twig(x,y,theta,length,depth,width){
+   const X=x+Math.sin(theta)*length,Y=y-Math.cos(theta)*length;
+   c.strokeStyle=depth?'#564932':'#8b9042';c.lineWidth=width;
+   c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();
+   if(depth){
+    for(let j=0;j<5;j++){
+     const u=.32+j*.167;
+     twig(x+(X-x)*u,y+(Y-y)*u,theta+(j===4?0:j%2?1:-1)*(.51+rand()*.52),length*(.48+rand()*.19),depth-1,width*.52)
+    }
+   }else{
+    for(let i=0;i<8;i++){
+     const side=i%2?1:-1,t=.13+i*.12;
+     c.save();c.translate(x+(X-x)*t,y+(Y-y)*t);c.rotate(theta+side*(.29+rand()*.91));
+     const l=19+rand()*25,b=l*(.21+rand()*.19);
+     const g=c.createLinearGradient(-b,0,b,0);
+     const a=26+rand()*18;
+     g.addColorStop(0,'hsl(85,35%,'+a+'%)');g.addColorStop(.45,'hsl(82,40%,'+(a+8)+'%)');
+     g.addColorStop(.5,'hsl(88,36%,'+(a-6)+'%)');g.addColorStop(1,'hsl(77,39%,'+(a+6)+'%)');
+     c.fillStyle=g;c.beginPath();c.moveTo(0,0);
+     c.quadraticCurveTo(-b,-l*.47,0,-l);c.quadraticCurveTo(b,-l*.58,0,0);c.fill();c.restore()
+    }
+   }
+  }
+  twig(w*.5,h,0,173,3,6);
+ });
+ tex.alphaTest=.37;tex.anisotropy=4;
+ const m=new THREE.MeshStandardMaterial({map:tex,roughness:.89,side:THREE.DoubleSide,alphaTest:.335});
+ m.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+   float backlit=pow(max(0.,dot(normalize(vViewPosition),normalize((viewMatrix*vec4(.7,-.65,-.23,0.)).xyz))),2.);
+   outgoingLight+=diffuseColor.rgb*(.19+backlit*.47)*vec3(1.01,1.,.68);
+   #include <opaque_fragment>`);
+ };
+ const total=clusters.reduce((n,c)=>n+c[5],0);
+ const geom=new THREE.PlaneGeometry(1,1,2,2);
+ const pos=geom.attributes.position;
+ for(let i=0;i<pos.count;i++)pos.setZ(i,Math.abs(pos.getX(i))*.242-Math.pow(pos.getY(i),2)*.41);
+ geom.computeVertexNormals();
+ const spray=new THREE.InstancedMesh(geom,m,total),dummy=new THREE.Object3D();
+ spray.castShadow=spray.receiveShadow=true;
+ let index=0;
+ for(const [x,y,z,r,h,count] of clusters){
+  const offset=rand()*2*PI;
+  for(let j=0;j<count;j++){
+   const a=j*2.39996+offset,b=2*((j+.5)/count)-1,rad=Math.sqrt(1-b*b),reach=.62+.4*rand();
+   const dx=Math.sin(a)*rad,dz=Math.cos(a)*rad;
+   dummy.position.set(x+dx*r*reach,y+b*h*reach,z+dz*r*reach);
+   dummy.rotation.set(-.38-b*.85+rand()*.48,a+(rand()-.5)*1.48,(rand()-.5)*2.96,'YXZ');
+   dummy.scale.setScalar((.4+.49*rand())*Math.min(r,1.52));dummy.updateMatrix();
+   spray.setMatrixAt(index,dummy.matrix);
+   const tint=(.66+.21*b+.28*rand())*(1+.2*dx);
+   spray.setColorAt(index++,new THREE.Color(.77,1.014,.86).multiplyScalar(tint))
+  }
+ }
+ spray.computeBoundingSphere();world.add(spray)
 }

@@ -83,7 +83,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
       if(!v.length)return;
       const g=new THREE.BufferGeometry();
       g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
-      mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97,side:THREE.DoubleSide}));
+      mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97,side:THREE.DoubleSide})).userData.performer=true;
     }
     return {person,done};
   }
@@ -93,7 +93,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
     const action=[
       [0,.13,30.47,0,31.34],[.04,1.26,-31.4,0,-30.73],
       [0,.13,30.47,0,31.34],[.04,1.26,-31.4,0,-30.73],
-      [2.73,1.53,-31.37,1.97,-31.37],[3.082,.59,-30.66,2.31,-30.66]
+      [2.73,1.53,-31.37,1.97,-31.37],[3.132,.59,-30.66,2.31,-30.66]
     ][phase];
     const far=phase>=4;
     room({bounds:[parting?-7.86:-1.83,2.89,-38,36],
@@ -102,7 +102,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
         ['七道起跑器',.87,.48,31.73,0,.14,30.43],
         ['直道全景',-12,8,35,-1,1,-7],
         ['终点回望',-1.55,1.31,-34,.1,.9,-28.33],
-        ['看台与水瓶',1.21,1.41,-30.93,throwing?.04:3.08,throwing?1.35:.98,throwing?-31.55:-31.27]
+        phase===5?['看台边的水瓶',2.518,.809,-30.509,3.132,.573,-30.66,38]:['看台与水瓶',1.21,1.41,-30.93,throwing?.04:3.08,throwing?1.35:.98,throwing?-31.55:-31.27]
       ],sky:night?'night':'day',sun:night?[-44,43,-34]:[-47,37,17],
       intensity:night?1.17:3.18,ambient:night?.62:1.54,span:84});
     if(action)target(...action);
@@ -175,14 +175,24 @@ function venue(i,phase,resolvedDay=false,transition='') {
     for(let q=0;q<8;q++){
       const x=1.22-q*1.22;
       const g=group(x,0,30.10);
-      box(0,.035,.41,.078,.068,.82,'steel',.008,g);
+      box(0,.035,.41,.078,.068,.82,satin08(),.008,g);
+      for(const a of [.025,.797]){
+        box(0,.013,a,.108,.025,.067,'rubber',.005,g);
+        cyl(0,.0698,a,.009,.004,'chrome',.009,g);
+        box(0,.072,a,.012,.001,.002,'rubber',0,g).rotation.y=a*4;
+      }
       for(let k=0;k<13;k++)box(0,.071,.06+.055*k,.067,.006,.014,'rubber',0,g);
       for(const d of [-1,1]){
         const z=.43+d*.136;
         box(d*.117,.035,z,.18,.065,.24,'steel',.012,g);
         box(d*.119,.115,z,.165,.23,.045,'steel',.009,g).rotation.x=.59;
-        box(d*.119,.125,z-.024,.142,.207,.026,'rubber',.008,g).rotation.x=.59;
-        for(let k=0;k<6;k++)box(d*.119,.065+.025*k,z-.08+.017*k,.13,.009,.009,'#47464a',0,g);
+        const heel=group(d*.119,.127,z-.023,g);heel.rotation.x=.59;
+        box(0,0,0,.142,.207,.026,'rubber',.008,heel);
+        for(const edge of [-1,1]){
+          box(edge*.067,0,-.013,.004,.189,.003,'#403e42',.001,heel);
+          cyl(edge*.052,.081,-.013,.005,.002,'steel',.005,heel).rotation.x=pi/2;
+        }
+        for(let k=0;k<8;k++)box(0,-.085+.021*k,-.014,.125,.004,.004,'#49474a',.001,heel);
         cyl(d*.184,.069,z,.027,.061,'chrome',.027,g).rotation.z=pi/2;
       }
       if(x!==0||!throwing)block(x,30.51,.436,.81);
@@ -195,6 +205,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
     // Two-link knees solve for the track contact point on every stride.
     function athlete(x,kit,bib,skinTone,factor){
       const root=group(x,0,30.55);
+      root.userData.performer=true;
       const shirt=paint(kit,.88),shorts=paint('#22283a',.86),skin=paint(skinTone,.73);
       const v=(y,z)=>new THREE.Vector3(0,y,z),Y=v(1,0);
       const body=group(0,0,0,root);
@@ -323,6 +334,11 @@ function venue(i,phase,resolvedDay=false,transition='') {
     shade(3.29,-31.27,1.01,3.9);
     if(throwing){
       const father=actor(8,.236,-31.94,0,'give');
+      if(phase===3&&!nightCut){
+        // On the second run the first-person runner keeps the bottle until
+        // the return is confirmed. Never put it back in Father's hand early.
+        father.userData.bottle.visible=false;
+      }
       if(resolvedDay){
         // Transfer the very same bottle to the runner. One owner and one mesh.
         const runner=actor(1,-.18,-30.74,pi,'receive');
@@ -330,14 +346,14 @@ function venue(i,phase,resolvedDay=false,transition='') {
         runner.userData.grip.add(bottle);
         bottle.position.set(0,-.092,0);bottle.scale.setScalar(.98/1.025);
         runner.userData.bottle=bottle;delete father.userData.bottle;
-        shade(-.18,-30.74,.82,.71);
+        shade(-.18,-30.74,.82,.71).userData.performer=true;
       }
-      shade(.236,-31.94,1.11,.68);block(.236,-31.94,.52,.39);
+      shade(.236,-31.94,1.11,.68).userData.performer=true;block(.236,-31.94,.52,.39);
     }else{
       if(bench)block(2.73,-31.37,.44,.5);
       actor(8,bench?2.73:3.26,-31.37,-pi/2,phase===4?'cheer':bench?'stand':'cheerSit');
     }
-    if(phase===5)prop(1,3.082,.46,-30.66);
+    if(phase===5)prop(1,3.132,.46,-30.66);
     for(const z of [-32.56,-31.29,-30.05])for(const x of [3.08,3.5]){
       box(x,.009,z,.122,.018,.122,'rubber',.004);shade(x,z,.32,.26);
       for(const d of [-1,1])cyl(x+.043*d,.021,z,.008,.007,'steel');
@@ -361,7 +377,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
       shots:[
         ['发布会全场',-8.7,4.02,13.8,0,3.11,-1.28],
         ['舞台反打',.04,1.56,-1.42,.28,1.67,8],
-        ['作者栏',-2.35,1.31,.21,-2.26,1.14,-.91],
+        phase>=5?['话筒与作品页',-1.9,1.378,-.638,-1.861,.969,-.862,41]:['作者栏',-2.35,1.31,.21,-2.26,1.14,-.91],
         ['麦克风',-.86,1.51,.81,.34,1.39,.27]
       ],sky:'night',sun:[-6,12,-4],intensity:0,ambient:blackout?.31:.59,span:16});
     if(phase<6){
@@ -408,7 +424,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
         }
       }
     }
-    const title=paperMap(1536,640,(c,w,h)=>{
+    const title=blackout?null:paperMap(1536,640,(c,w,h)=>{
       const gradient=c.createLinearGradient(0,0,.2*w,h);
       for(const [p,s] of [[0,'#101b31'],[.6,'#344764'],[1,'#be8668']])gradient.addColorStop(p,s);
       c.fillStyle=gradient;c.fillRect(0,0,w,h);
@@ -504,7 +520,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
       }
     }
     // Presenter, clicker laptop and live microphone at human scale.
-    actor(10,1.29,.02,-.75);block(1.29,.02,.55,.42);shade(1.29,.02,1,.69);
+    actor(10,1.29,.02,-.75);block(1.29,.02,.55,.42);shade(1.29,.02,1,.69).userData.performer=true;
     const desk=group(-2.06,0,-.91);
     box(0,.92,0,1.11,.081,.59,'walnut',.021,desk);
     box(0,.844,0,.99,.071,.48,black,.009,desk);
@@ -517,7 +533,18 @@ function venue(i,phase,resolvedDay=false,transition='') {
     const lid=group(0,.011,-.122,laptop);lid.rotation.x=-.22;
     box(0,.127,0,.383,.26,.011,black,.005,lid);
     const lcd=mesh(new THREE.PlaneGeometry(.366,.215),screen,lid);lcd.position.set(0,.128,.0066);
-    if(phase<6)prop(2,.286,.962,.072,desk);
+    if(phase<6)prop(2,.286,.9605,.072,desk);
+    // Felt cradle between the laptop and Chen's signed page. The mic goes
+    // here after the final sentence; the centre-stage clip stays empty.
+    const rest=group(.092,.9605,.03,desk);
+    box(0,.004,0,.08,.008,.261,'rubber',.004,rest);
+    for(const sign of [-1,1]){
+      box(.022*sign,.012,.021,.012,.011,.16,carbon,.004,rest);
+      box(.011*sign,.012,-.056,.008,.013,.083,carbon,.003,rest);
+    }
+    for(const x of [-.138,.138])cyl(x,.01,-.121,.009,.066,'steel',.009,laptop).rotation.z=pi/2;
+    for(const x of [-.173,.173])for(let n=0;n<13;n++)
+      box(x,.0079,-.095+.011*n,.014,.001,.0018,carbon,0,laptop);
     box(-.399,.973,.179,.089,.025,.041,black,.009,desk);
     cyl(-.42,.986,.179,.012,.004,blackout?'rubber':hot,.012,desk);
     const pole=group(.05,0,.18);
@@ -527,20 +554,38 @@ function venue(i,phase,resolvedDay=false,transition='') {
     rod([0,1.35,0],[0,1.39,.01],.026,black,pole);
     // The grille and capsule stay together on the clip or in Chen Mo's hand.
     for(const s of [-1,1])rod([0,1.371,.002],[.023*s,1.416,.038],.006,black,pole);
-    // The live player carries it off the stand in first-person phase 5.
-    if(phase===5){block(.05,.18,.28,.28);return}
+    // One complete microphone, attached to the same recipient as its grille.
     let handset;
     if(resolvedDay){
       const speaker=actor(2,-.101,.965,pi,'receive');
-      shade(-.101,.965,.82,.72);
+      shade(-.101,.965,.82,.72).userData.performer=true;
       handset=group(0,0,0,speaker.userData.grip);
       handset.rotation.x=.67;
+    }else if(phase>=5){
+      handset=group(0,.034,-.015,rest);handset.rotation.x=pi/2-.065;
+      shade(0,.006,.109,.29,.0083,rest);
     }else{
       handset=group(0,1.396,.011,pole);handset.rotation.x=1.056;
     }
+    handset.name='陈默 · 话筒';
     cyl(0,-.003,0,.017,.205,black,.021,handset);
+    cyl(0,-.105,0,.017,.005,'rubber',.017,handset);
+    box(0,.035,.019,.011,.027,.003,carbon,.001,handset);
+    box(0,.035,.021,.007,.011,.002,'steel',.001,handset);
     cyl(0,.074,0,.021,.009,'brass',.021,handset);
-    oval(0,.116,0,.032,.038,.032,paint('#898d91',.42,.79),handset);
+    const grille=paperMap(256,128,c=>{
+      c.fillStyle='#383b3f';c.fillRect(0,0,256,128);
+      for(const slope of [-1,1]){
+        c.lineWidth=1.55;c.strokeStyle=slope===1?'#b4b9bb':'#83878c';
+        c.beginPath();
+        for(let k=-32;k<96;k++){c.moveTo(4*k,0);c.lineTo(4*k+slope*128,128)}
+        c.stroke();
+      }
+    });
+    const cap=new THREE.MeshStandardMaterial({map:grille,roughness:.43,metalness:.76,bumpMap:grille,bumpScale:.00047});
+    const capsule=mesh(new THREE.SphereGeometry(1,40,22),cap,handset);
+    capsule.position.y=.116;capsule.scale.set(.032,.038,.032);
+    capsule.castShadow=capsule.receiveShadow=true;
     for(let k=-3;k<=3;k++){
       const r=.0324*Math.sqrt(1-(k*.25)**2);
       const rim=mesh(new THREE.TorusGeometry(r,k?.0008:.002,4,20),carbon,handset);
@@ -555,7 +600,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
     start:[.497,1.6,4.43,-1.23,1.17,-4.74],
     shots:[
       ['海风与长桌',.52,1.26,3.74,-1.1,1.23,-5.47],
-      ['桌边的人',-3.81,1.49,1.58,.09,1.01,-1.01],
+      phase===5?['手机来信',.653,.994,1.563,.415,.783,1.55,36]:['桌边的人',-3.81,1.49,1.58,.09,1.01,-1.01],
       ['日历特写',.466,1.001,2.196,.367,.781,2.19],
       ['回头望',-3.19,1.7,-5,.87,1.12,1.77]
     ],sky:night?'night':'dusk',sun:[-3.04,1.6,-16],
@@ -621,6 +666,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
   });
   const sea=mesh(new THREE.PlaneGeometry(580,580),water);
   sea.rotation.x=-pi/2; sea.position.y=-3.1; sea.castShadow=false;
+  bindSea08(sea,water,night);coast08(night);
   motion(t=>{water.uniforms.tm.value=t},sea);
   const stone=paint('#d7c9b6',.6), join=paint('#9e8e7e',.64), soffit=coat('ivory');
   const paving=['#fff4de','#f8eddf','#f4e6d4','#f1e3d4'].map(color=>{
@@ -667,8 +713,12 @@ function venue(i,phase,resolvedDay=false,transition='') {
   const bend=z=>.057*(z-1.56)**2-.14;
   const tray=(u,s,y)=>[bend(6.6*u-3.3)+.766*s,y,6.6*u-3.3];
   const oak=coat('oak'),endgrain=coat('walnut');
-  oak.roughness=.97; oak.roughnessMap=null;oak.color.set('#ffe1bc');
+  oak.roughness=.74;oak.color.set('#efcfad');
   const face=skin(56,6,(u,v)=>tray(u,2*v-1,.77),oak);face.receiveShadow=true;
+  // Align grain along the length of this 6.6 m slab. Keep its projected
+  // scale independent of the short endgrain and the chair legs.
+  const grain=face.geometry.attributes.uv;
+  for(let j=0;j<grain.count;j++)grain.setX(j,grain.getX(j)*3.62);
   skin(56,1,(u,v)=>tray(u,2*v-1,.69),oak);
   for(const s of [-1,1]){
     skin(56,1,(u,v)=>tray(u,s,.69+.08*v),endgrain);
@@ -794,11 +844,124 @@ function venue(i,phase,resolvedDay=false,transition='') {
     motion(t=>{written.material.opacity=1-clamp((t-1.24)*1.42,0,1)},written);
   }
   if(nightCut||phase===4){
-    const leaf=box(-.065,-.0007,-.392,.237,.002,.195,'paper',0,diary);leaf.rotation.y=.25;
+    // The discarded page sits ON the timber, not below it. Avoid the prints
+    // to the left of the binding and the linen at the next place setting.
+    const scrap=group(.012,0,-.382,diary);scrap.rotation.y=.165;
+    scrap.name='纪衡 · 撕下的日历页';
+    shade(0,0,.317,.219,.0001,scrap);
+    const leaf=skin(30,16,(u,v)=>[(u-.5)*.241,
+      .00032+.0035*(1+sin(10*u+v*3))*v**4+.01*(1-v)**14,
+      (v-.5)*.173+.0035*(1-v)**6*cos(28*pi*u)],coat('paper'),scrap);
+    leaf.receiveShadow=true;
+    for(let d=0;d<16;d++)oval((d-7.5)*.0146,.0064,-.083,.0023,.0004,.0029,'#845237',scrap);
   }
   const phone=group(.415,.7757,1.55);shade(.415,1.55,.245,.16,.7708);phone.rotation.y=1.33;
-  box(0,0,0,.081,.011,.162,'black',.005,phone);
-  box(0,.0054,0,.073,.001,.151,phase===5?lit('#4573ac',1.7):'#19202a',0,phone);
-  if(phase===5)for(let k=0;k<4;k++)box(0,.0067,-.044+k*.024,.059,.0005,.016,ice,0,phone);
+  phone.name='纪衡 · 手机';
+  box(0,0,0,.081,.011,.162,'steel',.005,phone);
+  box(0,.0055,0,.079,.002,.16,paint('#10181f',.14,.17),.0009,phone);
+  if(phase===5){
+    const messages=paperMap(368,720,c=>{
+      const g=c.createLinearGradient(0,0,300,720);
+      g.addColorStop(0,'#243247');g.addColorStop(1,'#796959');c.fillStyle=g;c.fillRect(0,0,368,720);
+      c.fillStyle='#121819';c.fillRect(131,12,106,22);
+      c.font='bold 37px sans-serif';c.fillStyle='#fff2db';c.fillText('消息',29,122);
+      for(const [k,who] of ['朋友','同事','家人'].entries()){
+        const y=168+155*k;
+        c.fillStyle='#f3ede7';c.fillRect(21,y,326,138);
+        c.fillStyle='#7a4f3a';c.font='bold 28px sans-serif';c.fillText(who,43,y+50);
+        c.fillStyle='#2e3746';c.font='31px sans-serif';c.fillText('明天做什么？',43,y+106);
+      }
+    });
+    const screen=mesh(new THREE.PlaneGeometry(.074,.15),new THREE.MeshBasicMaterial({map:messages}),phone);
+    screen.position.y=.0069;screen.rotation.x=-pi/2;
+  }
   if(nightCut)nightCut08(i);
+}
+
+// The table is on a terrace, 3.1 m above the tide. This distant headland
+// gives the water a real silhouette to reflect. No new exit or interaction.
+function coast08(night){
+ const rnd=rng08(8485),pi=Math.PI;
+ const rock=paint('#504d4b',.947),rail=paint('#403e38',.7,.32),copper=paint('#9f5e39',.567,.41);
+ const lamp=new THREE.MeshBasicMaterial({color:new THREE.Color(night?3.62:1.5,night?1.81:.88,.43)});
+ scene.fog=new THREE.FogExp2(night?'#243651':'#e8c4ae',night?.011:.0068);
+ const stone=matOf('concrete').clone();stone.color.set('#c0b8a8');stone.normalScale.setScalar(.44);
+ // The terrace is carried by curved ribs, with the tide flowing underneath.
+ box(0,-.425,0,13.83,.312,14.78,stone,.15);
+ for(let x of [-5.27,0,5.27])for(let z of [-5.24,0,5.24]){
+  cyl(x,-2.381,z,.57,3.8,stone,.834);
+  cyl(x,-1.013,z,.8,.97,stone,1.79);
+  cyl(x,-.71,z,1.48,.08,rail,1.54);
+  cyl(x,-2.87,z,.646,.13,rail)
+ }
+ box(0,-.369,-7.401,13.641,.092,.07,rail);
+ // A low asymmetric island with separate striated shelves at the waterline.
+ function crag(x,z,w,d,h,seed){
+  const top=(a,v)=>.92+.092*Math.sin(5*a+seed+v)+.073*Math.cos(13*a+3*v+seed)+.059*Math.sin(a*22+seed);
+  const g=new THREE.PlaneGeometry(56,9,56,9),p=g.attributes.position;
+  for(let j=0;j<=9;j++)for(let i=0;i<=56;i++){
+   const a=i/28*pi,v=j/9,R=top(a,v)*Math.pow(1-v,.446)*(.96+.09*Math.cos(19*v));
+   p.setXYZ(j*57+i,Math.sin(a)*w*R+v*w*.15,-4.09+h*v*(1+.064*Math.sin(4*a+seed)*R),Math.cos(a)*d*R)
+  }
+  g.computeVertexNormals();
+  const o=mesh(g,rock,x,0,z);o.material.side=THREE.DoubleSide;o.castShadow=false;
+  return o
+ }
+ for(let j=0;j<7;j++)crag(-91+j*34,-137-rnd()*35,38+rnd()*27,31,4+rnd()*12,j);
+ const x=-25,z=-46;
+ const headland=crag(x,z,14.4,7.2,6.36,.31);
+ for(let k=0;k<16;k++)crag(x-15+1.98*k,z+4+rnd()*3,1.46+rnd()*2.02,1.59,1.2+rnd()*1.46,k);
+ // Painted steel light tower on a concrete collar. Lens and railing are
+ // separate so the open lantern gallery reads against the sky.
+ const X=x+2,Z=z+.2;
+ headland.updateMatrixWorld(true);
+ const place=new THREE.Raycaster(),down=v3(0,-1,0);
+ function ground(a,b){
+  place.set(v3(a,10,b),down);
+  return place.intersectObject(headland,false)[0]?.point.y??-4
+ }
+ const shades=['#857468','#6b5a4e','#91877c','#63574b','#37383c'].map(c=>paint(c,.923));
+ for(let k=0;k<296;k++){
+  const a=-38.8+rnd()*27.36,b=-45+rnd()*6.53;
+  const y=ground(a,b);
+  if(y< -3.65||Math.hypot(a-X,b-Z)<2.31)continue;
+  const r=.225+rnd()*.93;
+  const stone=mesh(cached(geoCache,'headland-stone',()=>new THREE.DodecahedronGeometry(1,0)),shades[k%5],a,y-.087,b);
+  stone.rotation.set(.56*rnd(),rnd()*3.14,rnd()*.91-.43);
+  stone.scale.set(r,.18+r*.39,.22+r*.46);stone.castShadow=false
+ }
+ cyl(X,1.07,Z,2.41,2.57,stone,2.18);
+ cyl(X,1.95,Z,2.24,1.4,stone,2.1);
+ cyl(X,6.48,Z,1.694,7.68,'ivory',1.04);
+ for(const h of [2.69,10.28,10.47,12.24])cyl(X,h,Z,h<4?1.78:1.48,.169,rail);
+ cyl(X,11.39,Z,.768,1.74,'glass');
+ cyl(X,11.41,Z,.421,1.297,lamp);
+ cyl(X,12.65,Z,1.41,.782,copper,.224);
+ rod([X,12.86,Z],[X,14.198,Z],.032,rail);
+ for(let k=0;k<16;k++){
+  const a=k*pi/8,dx=Math.sin(a),dz=Math.cos(a);
+  rod([X+dx*1.39,10.49,Z+dz*1.39],[X+dx*1.39,11.239,Z+dz*1.39],.025,rail);
+  if(k%2===0)rod([X+dx*.79,10.49,Z+dz*.79],[X+dx*.79,12.24,Z+dz*.79],.051,rail);
+  if(k<6){
+   const y=3.45+k*1.05,z=Z+1.6-k*.088;
+   box(X+.44,y,z,.269,.542,.19,rail,.018);
+   box(X+.44,y-.281,z+.073,.364,.064,.216,'ivory',.014)
+  }
+ }
+ for(const y of [10.933,11.22])mesh(new THREE.TorusGeometry(1.39,.028,6,36),rail,X,y,Z).rotation.x=pi/2;
+ // Set every trunk onto the irregular rock with a vertical triangle test.
+ const bush=[paint('#344638',.971),paint('#3e4b32',.919),paint('#25372b',.887)];
+ for(let k=0;k<13;k++){
+  const x=-34.4+.614*k,z=-46+rnd()*2.22,h=1.06+rnd()*2.37;
+  const foot=ground(x,z);
+  if(foot< -1.3)continue;
+  cyl(x,foot+.32,z,.09,1.47,'walnut',.061);
+  for(let j=0;j<5;j++){
+   const w=(1-j*.163)*(.36+h*.064);
+   const b=cyl(x+.078*Math.sin(j+k),foot+.47+h*(j+.53)/5,z,w,h*.329,bush[j%3],w*.32);
+   b.rotation.z=.16*Math.sin(j+k)
+  }
+ }
+ layout.shots.push(['海面与远岸',-4.59,1.305,-5.88,-17.2,1.108,-40.3,42],
+                   ['从海上回望',-11.59,-.41,-19.65,-1.69,.812,-2.67,43])
 }

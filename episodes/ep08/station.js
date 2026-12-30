@@ -34,20 +34,21 @@ function flare08(x,z,r,h,R,p=world){
 }
 function station(stage=0,selected=0,people=false){
  room({bounds:[-10.9,10.9,-7.17,28.05],start:[-6.12,1.54,6.55,-1.25,1.53,-3.3],
- shots:[['云海站台',-6.04,1.316,2.8,1.4,1.194,-5.2],['空列车',-4.51,1.11,-5.35,3.8,1.112,-5.35],['车门内侧',0,1.57,-5.98,0,1.32,5.5],['钥匙与长椅',3.53,.666,-.267,3.4,.457,-.485],['车站外观',-30.7,3.1,-14.6,0,4.59,6.83],['无人街',-3.08,1.76,10.31,1.4,2.4,23.54],['蒸笼',-4.185,1.64,14.48,-5.21,1.295,15.471],['六段生活',.1,1.64,18.6,0,2.37,27.8],['入口全貌',-12,14,14,.2,1,22]],sky:'day',ambient:.785,intensity:3.68,sun:[-18,9.3,-10.8],span:48});
- scene.fog=new THREE.FogExp2('#d1deeb',.0126);
+ shots:[['云海站台',5.381,1.479,4.03,-.779,1.18,-4.7,51],['空列车',-4.51,1.11,-5.35,3.8,1.112,-5.35],['车门内侧',0,1.57,-5.98,0,1.32,5.5],['钥匙与长椅',3.53,.666,-.267,3.4,.457,-.485],['车站外观',-30.7,3.1,-14.6,0,4.59,6.83],['无人街',-3.08,1.76,10.31,1.4,2.4,23.54],['蒸笼',-4.185,1.64,14.48,-5.21,1.295,15.471],['六段生活',.1,1.64,18.6,0,2.37,27.8],['入口全貌',-12,14,14,.2,1,22]],sky:'day',ambient:.513,intensity:4.68,sun:[-15.8,8.85,-14.25],span:48});
+ scene.fog=new THREE.FogExp2('#bdd1e3',.0161);
  scene.backgroundIntensity=1.15;
- scene.environmentIntensity=.57;
- light(0,1.843,-5.29,'#ffedcf',1.92,5.1);
+ scene.environmentIntensity=.48;
+ light(0,1.843,-5.29,'#ffedcf',2.56,5.1);
  // Open side of the concourse illuminates the upholstery across the shadow line.
- const fill=new THREE.DirectionalLight(0xfff2df,.79);
+ const fill=new THREE.DirectionalLight(0xf3f8ff,.48);
  fill.position.set(-12,3.12,4.8);world.add(fill);
+ // The panel lights are recessed above a polished soffit, with a reveal at each ring.
  layout.terminal=true;layout.gateDelay=stage===2?.95:0;
  sun.target.position.z=9;sun.position.z+=9;
  const metal='steel',white='ivory',dark='#27363c',tile=matOf('concrete').clone(),warm=paint('#f5eee1',.24,.18);
  tile.map=limestone08();
- tile.normalScale.setScalar(.126);tile.roughness=.49;tile.metalness=.036;
- const boards=['#fffcf7','#f9f5ee','#f7f4f2','#fff9f2'].map(c=>{
+ tile.normalScale.setScalar(.218);tile.roughness=.637;tile.metalness=.014;
+ const boards=['#dfdedb','#dcdada','#dad7d4','#e4dfd8'].map(c=>{
   const m=tile.clone();m.color.set(c);return m
  });
  // Tapered terminal and support mast. The platform is independent of the open vestibule.
@@ -59,7 +60,14 @@ function station(stage=0,selected=0,people=false){
  }
  for(let x of [-8,8]){
   flare08(x,4.6,1.02,4.28,6.12);block(x,4.6,2.9,2.9);
-  for(let j=0;j<13;j++){let a=j*2*PI/13;cyl(x+Math.cos(a)*4.83,4.23,4.6+Math.sin(a)*4.83,.077,.04,'glow')}
+  for(const [r,h,d,m] of [[6.046,4.247,.039,'chrome'],[5.902,4.255,.024,'black'],[5.78,4.254,.016,'glow'],[4.93,4.245,.036,'steel']]){
+   const ring=mesh(cached(geoCache,'r'+r,()=>new THREE.TorusGeometry(r,d,6,100)),m,x,h,4.6);ring.rotation.x=PI/2;
+  }
+  for(let j=0;j<17;j++){
+   const a=j*2*PI/17,X=x+Math.cos(a)*5.28,Z=4.6+Math.sin(a)*5.28;
+   cyl(X,4.249,Z,.127,.047,'steel');cyl(X,4.223,Z,.088,.013,'glow');
+   rod([x+Math.cos(a)*4.93,4.263,4.6+Math.sin(a)*4.93],[x+Math.cos(a)*5.9,4.263,4.6+Math.sin(a)*5.9],.007,'steel')
+  }
  }
  box(0,4.49,7.143,11.59,.272,4.7,white,.118);
  for(let i=-20;i<=20;i++)box(i*.214,4.249,7.08,.038,.18,3.82,i%11?'steel':'glow',.013);
@@ -77,12 +85,13 @@ function station(stage=0,selected=0,people=false){
  else if(stage===1)target(0,1.57,19.65,0,18.85);
  else target(gates08[selected],1.23,26.7,gates08[selected],25.9);
  city08(stage,selected);
- glazedFloor08(0,12.48,21.94,30.92,.247);
+ glazedFloor08(0,12.48,21.94,30.92,.285);
 }
 function city08(stage,selected){
  // Quiet transit stop and automated shop. Passenger lane is separated by the glazed edge.
  const white='ivory',dark='#1c3039',rail='#60808b',silver='steel';
  district08();
+ const sprays=[];
  for(let side of [-1,1]){
   box(side*8.56,.29,20.5,3.51,.61,2.8,white,.27);block(side*8.56,20.5,3.52,2.8);
   for(let q=0;q<18;q++){
@@ -92,7 +101,8 @@ function city08(stage,selected){
   for(let j=0;j<19;j++){
    const X=side*8.56+Math.sin(j*2.4)*1.02,Y=3.13+Math.cos(j*1.36)*.56,Z=20.5+Math.cos(j*2.4)*1.08;
    rod([side*8.56,1.98,20.5],[X,Y,Z],.037,'walnut');
-   for(let k=0;k<19;k++){
+   sprays.push([X,Y,Z,.83,.65,38]);
+   if(renderer.cpu)for(let k=0;k<19;k++){
     const u=k*2.4,r=.62*Math.sqrt(k/19);
     const leaf=mesh(cached(geoCache,'leaves',()=>new THREE.IcosahedronGeometry(1,0)),['#738853','#365947','#a1a951','#486749'][k%4],X+Math.sin(u)*r,Y+.18*Math.sin(k*1.57),Z+Math.cos(u)*r);
     leaf.scale.set(.39,.23,.36);leaf.rotation.set(.4,u,.2);
@@ -101,10 +111,28 @@ function city08(stage,selected){
   box(side*10.97,2.17,27.6,.42,4.34,.67,white,.18);
   for(let i=0;i<5;i++)box(side*(.13+i*.065),.006,16.7,.021,.01,16.35,silver);
  }
+ boughs08(sprays,85091);
  // Bus decelerates, stops and departs on a dedicated guideway.
  box(13.61,-.22,49,4.5,.38,84,'#56636b');for(let x of [12.2,15.1])box(x,-.01,49,.13,.04,84,white);
- const bus=group(13.63,0,18);
- box(0,1.65,0,2.79,2.77,8.3,white,.66,bus);box(0,1.81,0,2.84,1.35,8.36,paint('#294756',.19,.48),.49,bus);
+ const bus=layout.bus=group(13.63,0,18);
+ // Continuous enamel shoulder and smoked glass band, recessed wheels, door seals.
+ box(0,1.65,0,2.79,2.77,8.3,white,.66,bus);
+ box(0,1.81,0,2.84,1.35,8.36,paint('#294756',.19,.48),.49,bus);
+ box(0,.638,0,2.76,.287,8.198,paint('#454d51',.43,.61),.14,bus);
+ box(0,3.053,.47,1.736,.183,4.201,paint('#b5bcb9',.473,.327),.083,bus);
+ for(let s of [-1,1]){
+  for(const y of [.788,1.191,2.451])box(s*1.399,y,0,.063,.03,7.368,'steel',.013,bus);
+  for(let k=0;k<5;k++)box(s*1.42,2.18,k-2.5,.014,.044,.89,paint('#69919e',.196,.43),.006,bus);
+  for(const x of [-.99,.99]){
+   box(x,.954,4.135*s,.32,.106,.06,'chrome',.019,bus);
+   box(x,.96,4.17*s,.22,.057,.02,s===1?'glow':'#b34233',.009,bus)
+  }
+  for(let k=0;k<8;k++)box(s*1.26,2.845,.09*k-2.43,.108,.069,.041,rail,.01,bus);
+  for(let z of [-2.6,2.6]){
+   cyl(s*1.478,.474,z,.334,.031,silver,.328,bus).rotation.z=PI/2;
+   cyl(s*1.497,.474,z,.214,.022,white,.201,bus).rotation.z=PI/2
+  }
+ }
  for(let d of [-1,1]){box(0,1.02,4.118*d,2.22,.05,.08,'glow',.022,bus);
  for(let i=-3;i<=3;i++)box(d*1.414,1.83,i,.06,1.43,.073,silver,0,bus);
  for(let z of [-2.6,2.6])cyl(d*1.22,.474,z,.474,.49,'rubber',.474,bus).rotation.z=PI/2}

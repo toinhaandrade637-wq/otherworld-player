@@ -80,7 +80,11 @@ function target(x,y,z,a,b){focusPoint={x,y,z,a,b}}
 function skyTexture(mode){
  if(backgrounds[mode])return backgrounds[mode];
  let pic=textures.sky.image;
- const t=paintCanvas(3328,1664,(c,w,h)=>{
+ // Keep a smaller backing store on the software path. Draw sky details
+ // in source pixels so the horizon, sun disc and stars keep their scale.
+ const W=renderer.cpu?1664:3328;
+ const t=paintCanvas(W,W/2,(c,w,h)=>{
+  c.scale(W/3328,W/3328);w=3328;h=1664;
   c.drawImage(pic,0,0,w,h);
   if(mode==='night'){
    c.fillStyle='#142a56';c.globalCompositeOperation='multiply';c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';
@@ -103,22 +107,26 @@ function room(opts){
  sun=new THREE.DirectionalLight(sky==='night'?0xb6d3ff:sky==='dusk'?0xffbc83:0xffe4c2,intensity);
  sun.position.set(...dir).normalize().multiplyScalar(span*2.4);sun.castShadow=shadows;
  Object.assign(sun.shadow.camera,{left:-span/2,right:span/2,top:span/2,bottom:-span/2,near:.1,far:span*5});sun.shadow.camera.updateProjectionMatrix();
- sun.shadow.mapSize.setScalar(shadows?(typeof fast!=='undefined'&&fast?768:innerWidth>900?2048:1024):512);sun.shadow.bias=-.00028;sun.shadow.normalBias=.012;sun.shadow.radius=2.25;
- world.add(sun,sun.target);
+ sun.shadow.mapSize.setScalar(shadows?(typeof fast!=='undefined'&&fast?768:innerWidth>900?2048:1024):512);sun.shadow.bias=-.00017;sun.shadow.normalBias=Math.min(.013,span*.00028);sun.shadow.radius=2.25;
+ world.add(sun,sun.target);updateShadow08();
+ if(sky==='day'&&(roomID==='station'||roomID==='class'))skyWindow08();
 }
 function batch(){
  // Bake static opaque meshes into one indexed draw per material. Never bake moving roots or glass.
  const sets=new Map(),drop=new Set();world.updateMatrixWorld(true);
- function visit(o){
+ // Keep the actor layer separate even when it shares cloth, glass or metal with the set.
+ function visit(o,person=false){
+  person=person||!!o.userData.performer;
   if(o.userData.live||!o.visible)return;
+  if(o.isMesh&&o.material.userData?.lowIron&&!renderer.cpu)glaze08(o.material);
   if(o.isMesh&&!o.material.transparent&&!o.material.isShaderMaterial&&!o.isInstancedMesh&&!Array.isArray(o.material)&&o.geometry.attributes.normal&&!o.geometry.attributes.color&&(!o.material.map?.isCanvasTexture||o.material.userData.batch||o.material.map.userData.persistent)){
    const zone=layout.terminal?(o.matrixWorld.elements[14]>8.6?'street':o.matrixWorld.elements[14]<-2.99?'vehicle':'platform'):'';
-   const k=o.material.uuid+'-'+o.castShadow+'-'+o.receiveShadow+zone;cached(sets,k,()=>[]).push(o)
+   const k=o.material.uuid+'-'+o.castShadow+'-'+o.receiveShadow+zone+(person?'-cast':'');cached(sets,k,()=>[]).push(o)
   }
-  o.children.forEach(visit)
+  o.children.forEach(c=>visit(c,person))
  }
  visit(world);
- for(const items of sets.values()){
+ for(const [key,items] of sets){
   if(items.length<2)continue;
   let n=0,l=0;for(const o of items){let g=o.geometry;n+=g.attributes.position.count;l+=g.index?.count??g.attributes.position.count}
   const pos=new Float32Array(n*3),norm=new Float32Array(n*3),uv=new Float32Array(n*2),idx=n>65535?new Uint32Array(l):new Uint16Array(l);
@@ -139,14 +147,21 @@ function batch(){
   const g=new THREE.BufferGeometry();
   for(const [k,a,s] of [['position',pos,3],['normal',norm,3],['uv',uv,2]])g.setAttribute(k,new THREE.BufferAttribute(a,s));
   g.setIndex(new THREE.BufferAttribute(idx,1));let o=mesh(g,items[0].material,0,0,0);o.castShadow=items[0].castShadow;o.receiveShadow=items[0].receiveShadow;
+  if(key.endsWith('-cast'))o.userData.performer=true;
  }
  for(const o of drop)o.visible=false;
+ layout.castLayer=[];layout.heads=[];
+ world.traverse(o=>{
+  if(o.userData.performer)layout.castLayer.push(o);
+  if(o.userData.eyes)layout.heads.push(o)
+ });
+ layout.castRevision=0;
  renderer.shadowMap.needsUpdate=true;
 }
 function clearWorld(){
  if(world){
   const gm=new Set(),mm=new Set(materials.values()),maps=new Set();
-  world.traverse(o=>{if(o.geometry)gm.add(o.geometry);if(o.material)[].concat(o.material).forEach(m=>mm.add(m));if(o.shadow)o.shadow.dispose()});
+  world.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)gm.add(o.geometry);if(o.material)[].concat(o.material).forEach(m=>mm.add(m));if(o.shadow)o.shadow.dispose()});
   gm.forEach(g=>g.dispose());mm.forEach(m=>{if(m.map?.isCanvasTexture&&!m.map.userData.persistent)maps.add(m.map);if(m.isCanvasTexture)maps.add(m);m.dispose()});// Free the backing store of scene-local label and facade canvases now.
   // Do not release shared scans, the sky, or the stone finish across cuts.
   maps.forEach(t=>{
@@ -154,7 +169,8 @@ function clearWorld(){
    if(!t.userData.persistent&&t.isCanvasTexture&&t.image){t.image.width=0;t.image.height=0}
   });
  }
- geoCache.clear();materials.clear();moves=[];obstacles=[];focusPoint=null;elapsed=0;
+ // Drop closures and references to the old cast before generating a new set.
+ layout=null;sun=null;geoCache.clear();materials.clear();moves=[];obstacles=[];focusPoint=null;elapsed=0;
  scene=new THREE.Scene();world=new THREE.Group();scene.add(world);dirty=true
 }
 async function bootGraphics(){
@@ -172,8 +188,8 @@ async function bootGraphics(){
  }
  camera=new THREE.PerspectiveCamera(57,1,.035,520);camera.rotation.order='YXZ';
  const load=async(url,srgb=true)=>{let t=await new THREE.TextureLoader().loadAsync(url);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t};
- textures.sky=await load('clouds.webp?v=3');
- textures.lives=await Promise.all(Array.from({length:6},(_,k)=>load('stills/life'+k+'.webp?v=3')));
+ textures.sky=await load('clouds.webp?v=5');
+ textures.lives=await Promise.all(Array.from({length:6},(_,k)=>load('stills/life'+k+'.webp?v=5')));
  await Promise.all([['stone','brushed_concrete'],['cloth','rough_linen'],['wood','oak_wood_planks']].map(async ([id,k])=>{
   const prefix='../ep01/v6/assets/pbr-v6/'+k+'_';
   try{const [map,normalMap,roughnessMap]=await Promise.all(['diff','nor_gl','rough'].map((name,i)=>load(prefix+name+'.jpg',i===0)));textures[id]={map,normalMap,roughnessMap}}

@@ -17,7 +17,7 @@ parser.add_argument('--chromium', help='Chromium executable. Defaults to Playwri
 parser.add_argument('--cpu', action='store_true', help='Disable WebGL and exercise the compatible renderer.')
 parser.add_argument('--port', type=int, default=0)
 parser.add_argument('--out', type=Path)
-cases=('scale','crossings','script','mixed','stay','rule','branches')
+cases=('scale','crossings','script','mixed','stay','rule','branches','visibility')
 parser.add_argument('--case',choices=cases,action='append',help='Run only this case. Repeat to select more.')
 args=parser.parse_args()
 here=Path(__file__).absolute().parent
@@ -41,7 +41,7 @@ def run(pw, mode):
     page.evaluate('''()=>{
         disposed=true;foley08.event=()=>{};
         const clear=clearWorld;let n=0;
-        clearWorld=()=>{clear();if(++n%5===0)window.gc?.()}
+        clearWorld=()=>{clear();if(++n%2===0)window.gc?.()}
     }''')
     results['renderer']=page.evaluate("renderer.cpu?'CPU':'WebGL2'")
     if args.cpu: assert results['renderer']=='CPU'
@@ -52,8 +52,11 @@ def run(pw, mode):
     elif mode=='crossings':
         page.add_script_tag(path=str(here/'navigation-tests.js'))
         results['navigation']=page.evaluate('testNavigation08()')
-        results['doors']=page.evaluate('testGates08()')
-        results['contact']=page.evaluate('testContact08()')
+        results['doors']=page.evaluate('window.gc?.();testGates08()')
+        results['contact']=page.evaluate('window.gc?.();testContact08()')
+    elif mode=='visibility':
+        page.add_script_tag(path=str(here/'visibility-tests.js'))
+        results['visibility']=page.evaluate('testVisibility08()')
     elif mode=='branches':
         page.add_script_tag(path=str(here/'classroom-tests.js'))
         results['branches']=page.evaluate("testClassBranches08()")

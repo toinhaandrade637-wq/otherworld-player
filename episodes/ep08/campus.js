@@ -13,7 +13,9 @@ function campus(showQuestion=true){
       ['箱子与帽穗',2.14,.99,1.62,1.412,.58,-.05],
       ['校门回望',1.66,1.66,-12.71,0,1.44,1],
       ['草坪全景',.92,8.53,8.8,0,.31,-2.1]
-    ],sky:'day',sun:[-7.8,17,9.6],intensity:2.39,ambient:1.03,span:30});
+    ],sky:'day',sun:[-9.7,10.65,8.45],intensity:3.87,ambient:.671,span:32});
+  scene.fog=new THREE.FogExp2('#b3c7db',.015);
+  scene.environmentIntensity=.38;
   const cream='#e4d6b7', pale='#f4ead6',iron=paint('#32413b',.49,.54), tile='#566264', ember='#9d4937';
   let seed=62380;
   function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
@@ -177,18 +179,19 @@ function campus(showQuestion=true){
     emblem.position.set(0,4.926,-13.43);world.add(emblem);
   }
   // Foliage is one draw with directional colour variation, solid crowns and fine edge leaves.
-  const verts=[],colors=[],normals=[];
+  const verts=[],colors=[],normals=[],sprays=[];
   function tri(a,b,c,color,normal) {
     verts.push(...a,...b,...c);
     for(let j=0;j<3;j++){colors.push(color.r,color.g,color.b);normals.push(...normal)}
   }
   function canopy(x,y,z,r,h){
+    sprays.push([x,y,z,r,h,r<.65?21:Math.abs(z)>14?32:68]);
     const green=new THREE.Color().setHSL(.216+rnd()*.048,.46+rnd()*.168,.215+rnd()*.096);
     const a=11,steps=6,pts=[];
     for(let k=0;k<=steps;k++){
       const u=k*pi/steps;
       for(let j=0;j<a;j++){
-        const v=(j+(k%2)*.5)*2*pi/a,q=.78+.13*rnd();
+        const v=(j+(k%2)*.5)*2*pi/a,q=(renderer.cpu?.78:.56)+.13*rnd();
         pts.push([x+sin(u)*sin(v)*r*q,y+cos(u)*h*q,z+sin(u)*cos(v)*r*q]);
       }
       if(!k)continue;
@@ -201,8 +204,8 @@ function campus(showQuestion=true){
         if(k>1)tri(pts[j1],pts[j0-a],pts[j1-a],tint,n);
       }
     }
-    for(let j=0;j<176;j++){
-      const a=rnd()*pi*2,b=rnd()*pi,R=.74+.29*rnd(),dx=cos(a)*sin(b),dz=sin(a)*sin(b),dy=cos(b);
+    for(let j=0;j<(renderer.cpu?176:49);j++){
+      const a=rnd()*pi*2,b=rnd()*pi,R=(renderer.cpu?.74:.483)+.29*rnd(),dx=cos(a)*sin(b),dz=sin(a)*sin(b),dy=cos(b);
       const X=x+dx*r*R,Y=y+dy*h*R,Z=z+dz*r*R,c=green.clone().multiplyScalar(.86+dy*.47+rnd()*.63);
       const w=.031+r*.039*rnd(),l=w*(1.8+rnd()),n=[dx,.42+dy*.36,dz];
       tri([X-w,Y,Z+w],[X+w,Y-w,Z-w],[X+dx*l,Y+w*1.84,Z+dz*l],c,n);
@@ -273,7 +276,7 @@ function campus(showQuestion=true){
   const geo=new THREE.BufferGeometry();
   for(const [k,array] of [['position',verts],['normal',normals],['color',colors]])geo.setAttribute(k,new THREE.Float32BufferAttribute(array,3));
   const leaves=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,vertexColors:true,roughness:1}));
-  leaves.castShadow=leaves.receiveShadow=true;world.add(leaves);
+  leaves.castShadow=leaves.receiveShadow=true;world.add(leaves);boughs08(sprays,639318);
   for(let j=0;j<17;j++){
     const h=11*rnd()+7;
     box((j-8)*6,h/2,-36-rnd()*27,4+rnd()*3,h,7,'#b6bdb2');
@@ -406,7 +409,7 @@ function campus(showQuestion=true){
     const suitcase=i===3?prop(3,0,0,0,world,3):null;
     let caseBlock;
     if(suitcase){
-      suitcase.userData.live=true;packGraduation08([suitcase]);
+      suitcase.userData.performer=true;suitcase.userData.live=true;packGraduation08([suitcase]);
       block(0,0,.445,.331);caseBlock=obstacles.at(-1);
     }
     layout.graduates.push({student,suitcase});
@@ -434,7 +437,7 @@ function campus(showQuestion=true){
     },student);
     const H=2.47+.104*i+.39*sin(i),dx=.19*sin(2.15*i),Z=z+.885+.165*cos(1.85*i);
     const hat=group(x,H,Z),cloth=paint('#25233a',.94);
-    hat.name='学士帽';
+    hat.name='学士帽';hat.userData.performer=true;
     cyl(0,.052,0,.096,.103,cloth,.098,hat);
     box(0,.117,0,.277,.022,.277,cloth,.005,hat);
     cyl(0,.135,0,.015,.014,'brass',.014,hat);
@@ -448,7 +451,7 @@ function campus(showQuestion=true){
     }
     const fallTime=Math.sqrt(2*H/9.81),rest=-.38+i*.71;
     const contact=shade(x,Z,.48,.44,.004);
-    contact.material=contact.material.clone();contact.visible=false;
+    contact.material=contact.material.clone();contact.visible=false;contact.userData.performer=true;
     packGraduation08([hat,cord]);
     hat.traverse(o=>{if(o.isMesh)o.castShadow=false;});
     motion(t=>{

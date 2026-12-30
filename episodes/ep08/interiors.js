@@ -34,6 +34,17 @@ function interior(i,phase,resolvedDay=false,transition='') {
   }
   const wall=finish(home?'#e1ccb1':bed?'#f4eade':'#ded3c3',.044);
   const boards=(home?['#a07554','#a57856','#a27553','#9b7253']:bed?['#c99d74','#c69870','#c89e7a','#d1a47c']:['#986240','#995f3d','#935c3e','#a46a43']).map(k=>finish(k,.085,true));
+  // Stained oak preserves the four plank colours. The scan is used only for
+  // linear channels so the floor does not pick up a second layer of colour.
+  for(const m of boards){
+    m.roughness=.71;
+    m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;
+    if(textures.wood?.normalMap){
+      m.normalMap=textures.wood.normalMap;
+      m.roughnessMap=textures.wood.roughnessMap||null;
+      m.normalScale.set(.12,.23);
+    }
+  }
   const textiles=['#c1a48d','#be7249','#647373','#e4ceac','#e9dfca'];
   function art(kind){
     return canvas(256,344,(q,w,h)=>{
@@ -87,7 +98,10 @@ function interior(i,phase,resolvedDay=false,transition='') {
             stroke(x-R-15,y,x+R+15,y);stroke(x,y-R-15,x,y+R+15);
           }
         }
-        for(let j=0;j<5;j++)stroke(23,285+j*8,171+72*rand(),285+j*8,2,'#846c51');
+        for(let j=0;j<5;j++){
+          const end=171+72*rand();
+          if(kind===5)stroke(23,285+j*8,end,285+j*8,2,'#846c51');
+        }
       }
       for(let n=0;n<2500;n++){q.fillStyle=n%2?'#fff7de28':'#6d513724';q.fillRect(rand()*w,rand()*h,rand()*4,2)}
     });
@@ -157,7 +171,9 @@ function interior(i,phase,resolvedDay=false,transition='') {
       const g=slab[Math.floor(rand()*boards.length)],v=g.coords.length/3;
       const l=a+.001,r=b-.001,n=row*d-Z+.001,f=n+d-.002;
       g.coords.push(l,0,n,l,0,f,r,0,f,r,0,n);
-      g.uv.push(0,0,0,1,1,1,1,0);
+      const start=row*.137+(a+X)*.41,end=start+(r-l)*.73;
+      const u0=(row*.241)%1,u1=u0+(f-n)*.76;
+      g.uv.push(start,u0,start,u1,end,u1,end,u0);
       g.index.push(v,v+1,v+2,v+2,v+3,v);
       a=b;b=Math.min(X,a+1.64+rand()*.76);if(X-b<.28)b=X;
     }
@@ -245,7 +261,7 @@ function interior(i,phase,resolvedDay=false,transition='') {
   box(0,H-.033,.019,2*X,.066,.038,trim,.005,door);
   box(0,H-.018,.043,2*X,.036,.022,trim,.005,door);
   plane(0,H-.222,.004,2*X,.444,corner,door);
-  const opened=bed&&(resolvedDay||phase>=2);
+  const opened=bed&&(resolvedDay||phase===2||phase===3||phase===6);
   {
     // Swing outward, away from the playable room. The name stays on the leaf.
     const leaf=rotate(-width/2+.043,0,-.04,opened?1.67:0,door);
@@ -312,8 +328,20 @@ function interior(i,phase,resolvedDay=false,transition='') {
   }
   function mug(x,y,z,G,colour='porcelain'){
     shade(x,z,.16,.157,y+.0015,G);
-    cyl(x,y+.047,z,.039,.094,colour,.047,G);cyl(x,y+.095,z,.042,.003,'#523124',.042,G);
-    const g=new THREE.Mesh(new THREE.TorusGeometry(.029,.007,6,18),matOf(colour));(G||world).add(g);g.position.set(x+.052,y+.056,z);
+    const mug=group(x,y,z,G);
+    const profile=[[.026,0],[.033,0],[.035,.003],[.037,.009],[.039,.014],
+      [.046,.082],[.046,.093],[.045,.095],[.043,.095],[.042,.093],
+      [.042,.084],[.035,.014],[.029,.009],[0,.009]];
+    const clay=matOf(colour).clone();clay.roughness=.34;
+    const cup=new THREE.Mesh(new THREE.LatheGeometry(profile.map(v=>new THREE.Vector2(...v)),36),clay);
+    cup.castShadow=cup.receiveShadow=true;mug.add(cup);
+    const loop=new THREE.Mesh(new THREE.TorusGeometry(.026,.0054,8,31,PI*1.22),clay);
+    loop.rotation.z=-PI*.61;loop.position.set(.05,.051,0);mug.add(loop);
+    cyl(0,.08,0,.0413,.003,paint('#311a10',.18),.0414,mug);
+    for(let j=0;j<24;j++){
+      const r=.035+.0045*s(11*j),a=2.399*j;
+      oval(c(a)*r,.0815,s(a)*r,.0014+j%4*.0004,.00024,.0017,paint('#b7814f',.48),mug);
+    }
   }
   function standingLamp(x,y,z,G){
     shade(x,z,.372,.369,y+.003,G);
@@ -542,23 +570,53 @@ function interior(i,phase,resolvedDay=false,transition='') {
       rod(u(j),u(j+1),.023,'chrome');
     }
     cyl(2.909,1.147,0,.03,.037,'chrome');
+    // Perforated inset, brushed drain flange and a small aerator below the spout.
+    for(const [r,y,z,thick] of [[.055,.693,.154,.004],[.049,.692,.154,.0015],[.027,1.129,0,.0018]]){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(r,thick,6,38),matOf('chrome'));
+      ring.position.set(z?2.896:2.909,y,z);ring.rotation.x=p;world.add(ring);
+    }
+    cyl(2.909,1.128,0,.02,.002,'rubber');
     if(phase>=5){
       // The bone stays in the strainer after the stream stops.
       rod([2.866,.698,.126],[2.925,.698,.176],.002,'paper');
       for(let j=0;j<5;j++)rod([2.872+.009*j,.698,.131+.008*j],[2.872+.009*j,.698,.151+.008*j],.0015,'paper');
     }
     if(phase===5){
-      prop(0,2.91,.689,0);cyl(2.909,.944,0,.008,.375,'#bbd8db',.011);
-      const bubbles=group(2.91,.753,0);
+      prop(0,2.91,.689,0);
+      const wet=paint('#acc6c7',.12,.13).clone();
+      wet.transparent=!renderer.cpu;wet.opacity=renderer.cpu?1:.63;wet.depthWrite=!!renderer.cpu;
+      const stream=cyl(2.909,.937,0,.0065,.382,wet,.0105);
+      stream.name='冲洗水流';stream.castShadow=false;
+      cyl(2.91,.745,0,.065,.003,wet,.066);
+      const flecks=group(),beads=Array.from({length:18},(_,j)=>oval(0,0,0,.0016,.0028,.0016,j%3?wet:'porcelain',flecks));
+      motion(t=>beads.forEach((o,j)=>{
+        const u=(t*(2.4+.14*(j%4))+j*.718)%1,a=2.4*j,r=.009+.044*u;
+        o.position.set(2.91+r*c(a),.747+(.068+.033*(j%4))*u*(1-u),r*s(a));
+      }),flecks);
+
+      const bubbles=group(2.91,.747,0);
       for(let k=0;k<3;k++){
-        const rim=new THREE.Mesh(new THREE.TorusGeometry(.047,.0012,5,22),paint('#b7ced1',.24,.18));
+        const rim=new THREE.Mesh(new THREE.TorusGeometry(.056,.00072,5,38),paint('#b7ced1',.16,.11));
         rim.rotation.x=-p;bubbles.add(rim);
       }
       motion(t=>bubbles.children.forEach((o,k)=>{
         const y=(t*1.26+k/3)%1;
         o.scale.setScalar(.1+.94*y);o.position.y=.001+s(y*PI)*.004;
       }),bubbles);
-      for(let j=0;j<5;j++)oval(2.91+.031*s(j),.753,.03*c(j),.014,.008,.011,'#deeef2');
+      const foam=paint('#daecee',.22,.08);
+      for(let j=0;j<46;j++){
+        const radius=.0011+.00087*(1+c(j*2.06)),a=2.401*j,dist=.011+.006*s(18*a);
+        oval(2.91+dist*c(a),.747,dist*s(a),radius,radius*.77,radius,j%3?foam:wet);
+      }
+    }
+    if(phase>=5){
+      // Fine wet glints on the basin, retained after the last rinse.
+      const bead=paint('#8c9ea1',.112,.5);
+      for(let j=0;j<42;j++){
+        const r=.076+.079*(.5+.5*s(j*8.21)),a=2.41*j,k=.00085+.0019*(1+c(j*2.06));
+        const x=2.91+r*c(a),z=r*s(a);
+        if(Math.hypot(x-2.896,z-.154)>.062)oval(x,.689,z,k,k*.4,k*.86,bead);
+      }
 
     }
     // A cupboard rail and a small drip tray at the sink.
@@ -698,24 +756,51 @@ function interior(i,phase,resolvedDay=false,transition='') {
     for(let j=0;j<3;j++)scrawl(-.415,.749+j*.003,-.015,j,j*.281-.15,desk);
     books(desk,-.857,.749,-.172,.276,.235);
     mug(.681,.749,.163,desk,'#b88d6c');chair(.003,-1.903,PI-.23);
-    const phone=rotate(.894,.749,-2.623,-.149);
+    const phone=rotate(.894,.749,-2.623,-.149);phone.name='周之之 · 私人手机';
     shade(0,0,.148,.241,.0007,phone);
-    box(0,.008,0,.082,.016,.161,'#362728',.007,phone);
-    box(0,.016,0,.074,.003,.152,'black',.001,phone);
-    if(phase<6){
-      const screen=canvas(384,750,q=>{
-        q.fillStyle='#f2eee7';q.fillRect(0,0,384,750);q.fillStyle='#3b494a';q.font='bold 29px sans-serif';q.fillText('家人',160,73);
+    // One brushed rim, a black glass inset and a separate emissive display.
+    box(0,.0051,0,.082,.0102,.161,'steel',.0049,phone);
+    box(0,.0104,0,.079,.0024,.157,paint('#111923',.165,.15),.001,phone);
+    for(const z of [-.045,-.024])box(-.041,.0052,z,.0011,.0031,.016,'steel',.0005,phone);
+    const sent=phase===6;
+    const screen=canvas(384,750,q=>{
+      q.fillStyle='#f5f0e8';q.fillRect(0,0,384,750);
+      q.fillStyle='#193b3e';q.fillRect(0,0,384,105);
+      q.fillStyle='#f8efdb';q.font='bold 29px sans-serif';q.textAlign='center';
+      q.fillText(phase>=4?'给两个家庭':'家人',192,70);
+      q.fillStyle='#0f1417';q.fillRect(157,9,70,12);
+      q.textAlign='left';
+      if(sent){
+        for(let a=0;a<2;a++){
+          const yy=164+a*268;
+          q.fillStyle='#5e635b';q.font='26px sans-serif';q.fillText(a?'爸爸那边':'妈妈那边',25,yy);
+          q.fillStyle='#cee0ce';q.fillRect(49,yy+25,306,125);
+          q.fillStyle='#1a3437';q.font='32px sans-serif';
+          q.fillText('我这周不回去。',73,yy+76);
+          q.fillText('下周也不一定。',73,yy+124);
+          q.fillStyle='#42645e';q.font='22px sans-serif';q.fillText('已发送',286,yy+186);
+        }
+      }else{
         const msg=['妈妈','周末回来吃饭吗？','爸爸','你房间还留着。','家人','什么时候回家？'];
         for(let a=0;a<3;a++){
-          const yy=131+a*194;
+          const yy=152+a*187;
           q.fillStyle='#776859';q.font='25px sans-serif';q.fillText(msg[2*a],31,yy);
           q.fillStyle='#243f3d';q.font='30px sans-serif';q.fillText(msg[2*a+1],32,yy+48);
-          if(phase>0){
-            q.fillStyle='#d1e4d3';q.fillRect(159,yy+75,189,66);q.fillStyle='#2c4b3c';q.fillText(['都可以。','再看吧。','我没事。'][a],189,yy+120);
+          if(phase>0&&phase<4){
+            q.fillStyle='#d1e4d3';q.fillRect(159,yy+68,189,59);q.fillStyle='#2c4b3c';q.fillText(['都可以。','再看吧。','我没事。'][a],189,yy+109);
           }
         }
-      },true);
-      flat(0,.018,0,.07,.146,screen,phone);
+      }
+      q.fillStyle='#647570';q.fillRect(144,729,96,6);
+    },true);
+    const display=flat(0,.0119,0,.074,.15,screen,phone);
+    display.name=sent?'同一条消息 · 已发送两份':'家人来信';
+    if(sent){
+      screen.transparent=true;screen.depthWrite=false;
+      motion(t=>{
+        screen.opacity=1-clamp((t-2.5)/.46,0,1);
+        display.visible=screen.opacity>0;
+      },display);
     }
     // Easel, bookcase and narrow wardrobe.
     const easel=rotate(1.558,0,-.91,-.52);
@@ -738,7 +823,8 @@ function interior(i,phase,resolvedDay=false,transition='') {
         box(.35+j*1.83,1.532,4.059,.11,3.065,1.852,wall);
         // The door opens into the hall on the father's side. A symmetric
         // sidestep would send his shoulder and bowl through the open leaf.
-        const steppedBack=nightCut||phase>=4;
+        if(phase===6)continue; // Zhou opens the same door onto a quiet, empty landing.
+        const steppedBack=nightCut;
         const parentX=steppedBack?(j<0?-.22:.678):.35+j*.302;
         const parentZ=steppedBack?4.088:3.624;
         const fig=actor(j<0?9:8,parentX,parentZ,PI+j*.09,'soup');
@@ -747,7 +833,7 @@ function interior(i,phase,resolvedDay=false,transition='') {
           cyl(0,.055,0,.067,.004,'#c79046',.067,b);
           for(let a=0;a<4;a++)oval(.02*c(a),.059,.033*s(a),.007,.003,.008,'#54723d',b);
         }
-        shade(parentX,parentZ,.82,.72);
+        shade(parentX,parentZ,.82,.72).userData.performer=true;
       }
       picture(.36,1.618,4.818,.667,.711,PI,0);
     }
@@ -762,7 +848,13 @@ function interior(i,phase,resolvedDay=false,transition='') {
         // Keep the lid sweep free even before opening.
         block(-1.725,zz,1.234,.414);
       }
-      if(phase>=5)box(-1.887,.708,-1.179,.329,.067,.278,'#9a6355',.025).rotation.y=.199;
+      if(phase>=5){
+        const stack=rotate(-1.887,.68,-1.179,.199);
+        const fabric=matOf('linen').clone();fabric.color.set('#c48879');
+        box(0,.026,0,.329,.067,.278,fabric,.025,stack);
+        for(const u of [-1,1])box(.106*u,.066,.024,.084,.03,.193,fabric,.014,stack).rotation.y=u*.18;
+        box(0,.063,-.101,.13,.019,.056,'linen',.008,stack);
+      }
     }
     if(phase===0||phase===5)target(.894,.771,-2.623,.886,-1.997);
     if(phase===1)target(-.197,1,3.072,-.198,2.508);
@@ -826,21 +918,26 @@ function interior(i,phase,resolvedDay=false,transition='') {
     try{r.setRenderTarget(rt);r.clear();r.render(sc,mirrorCamera)}
     finally{mirror.visible=true;r.setRenderTarget(last)}
   };
-  // Dressmaker's stand and the characteristic dark overcoat.
+  // Bare muslin dress form, not a second copy of the black-and-red coat.
   const stand=rotate(2.046,0,2.132,-2.291);
   block(2.046,2.132,.582,.558);shade(2.046,2.132,1.18,1.08);
   cyl(0,.539,0,.022,1.054,'brass',.023,stand);cyl(0,.039,0,.236,.077,'walnut',.12,stand);
-  cyl(0,1.57,0,.069,.175,'linen',.06,stand);cyl(0,1.666,0,.058,.045,'oak',.061,stand);
-  const coat='#24212a',red='#8c2233';
-  oval(0,1.343,0,.211,.275,.137,coat,stand);
-  const skirt=cyl(0,.898,0,.332,.686,coat,.161,stand);skirt.scale.z=.738;
-  for(const u of [-1,1]){
-    const sleeve=oval(.256*u,1.22,0,.078,.319,.107,coat,stand);sleeve.rotation.z=u*.283;
-    oval(u*.324,.968,0,.069,.057,.091,red,stand).rotation.z=u*.277;
-    box(.073*u,1.421,.116,.097,.294,.043,red,.016,stand).rotation.z=-u*.367;
-    rod([u*.017,1.161,.132],[u*.056,.564,.239],.011,red,stand);
+  const coat=matOf('linen').clone(),red='#8c2233';
+  coat.color.set('#2d252f');coat.roughness=.87;
+  const profile=[[.0,.743],[.183,.743],[.2,.76],[.203,.79],[.19,.91],[.168,.982],
+    [.14,1.051],[.136,1.08],[.143,1.14],[.179,1.246],[.185,1.292],[.176,1.351],
+    [.183,1.428],[.188,1.463],[.153,1.483],[.086,1.51],[.068,1.528],[.064,1.592],[.0,1.592]];
+  const body=new THREE.Mesh(new THREE.LatheGeometry(profile.map(v=>new THREE.Vector2(...v)),44),matOf('linen'));
+  body.scale.z=.72;body.castShadow=body.receiveShadow=true;stand.add(body);
+  for(const a of [-.63,0,.63,PI]){
+    const points=profile.slice(1,-1).map(([r,y])=>[s(a)*(r+.0007),y,c(a)*(r+.0007)*.72]);
+    for(let n=1;n<points.length;n++)rod(points[n-1],points[n],.0014,'#8c7352',stand);
   }
-  for(let j=0;j<6;j++)oval(.02,1.341-j*.05,.139,.009,.009,.007,'brass',stand);
+  cyl(0,1.592,0,.074,.024,'walnut',.068,stand);
+  cyl(0,1.625,0,.029,.047,'brass',.026,stand);
+  oval(0,1.662,0,.051,.042,.051,'walnut',stand);
+  cyl(0,.737,0,.189,.019,'walnut',.189,stand).scale.z=.72;
+  cyl(0,1.081,0,.138,.019,'#794236',.138,stand).scale.z=.72;
   // Iron-legged machine, curved arm, flywheel, presser foot and belt.
   table(0,.138,1.675,2.47,.868,0,'walnut');
   const machine=rotate(-.36,.868,-.518,-.17);
@@ -858,6 +955,13 @@ function interior(i,phase,resolvedDay=false,transition='') {
   cyl(.075,.426,0,.006,.11,'steel',.006,machine);
   cyl(.075,.426,0,.025,.07,red,.025,machine);
   rod([.073,.455,0],[-.223,.373,.044],.001,red,machine);
+  // Tension discs, take-up eye, needle eye and the continuous red thread.
+  cyl(-.131,.33,.084,.024,.028,'steel',.024,machine).rotation.x=p;
+  cyl(-.131,.33,.102,.014,.015,'brass',.014,machine).rotation.x=p;
+  for(const x of [-.218,-.204])rod([x,.196,.063],[x,.189,.074],.003,'steel',machine);
+  const path=[[-.223,.373,.044],[-.131,.306,.092],[-.207,.191,.074],[-.211,.085,.008],[-.211,.061,0]];
+  for(let j=1;j<path.length;j++)rod(path[j-1],path[j],.0009,red,machine);
+  for(let j=0;j<9;j++)rod([-.25,.058,.052-.006*j],[-.23,.058,.052-.006*j],.001,'black',machine);
   // Rolls, grainline, chalk, cutting shears and pattern sheet.
   // Fitting swatches and a curved cloth tape mark the working side.
   const swatches=rotate(.558,.868,.46,.16);
@@ -893,7 +997,15 @@ function interior(i,phase,resolvedDay=false,transition='') {
     const loop=new THREE.Mesh(new THREE.TorusGeometry(.033,.006,7,24),matOf('brass'));
     loop.rotation.x=p;loop.scale.set(.776,1.233,1);loop.position.set(sign*.033,0,.109);shears.add(loop);
     rod([sign*.032,0,.075],[0,0,.017],.006,'brass',shears);
-    const blade=box(-sign*.013,.005*sign,-.067,.012,.005,.173,'steel',.002,shears);blade.rotation.y=.143*sign;
+    // Two forged blades converge on a common pivot and taper to the tip.
+    const blade=group(0,.0025*sign,.013,shears);
+    blade.rotation.y=.143*sign;
+    const shape=new THREE.Shape();
+    shape.moveTo(-.008,0);shape.lineTo(-.007,.083);shape.lineTo(.004,.166);shape.lineTo(.01,.027);
+    shape.lineTo(.009,0);shape.closePath();
+    const cut=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.0025,bevelSegments:2,bevelThickness:.0007,bevelSize:.0007}),matOf('steel'));
+    cut.rotation.x=-p;cut.castShadow=cut.receiveShadow=true;blade.add(cut);
+    rod([.009,.003,-.023],[.004,.003,-.158],.0005,'chrome',blade);
   }
   cyl(0,.004,.013,.011,.017,'brass',.011,shears);
   mug(.593,.868,-.067,world,'#7d4936');
@@ -934,12 +1046,17 @@ function interior(i,phase,resolvedDay=false,transition='') {
       for(let n=0;n<5;n++)cyl(0,.089,.084-n*.037,.007,.005,'brass',.007,jacket);
     }
     const sheet=scrawl(.463,.868,1.017,4,.143);
-    if(phase===5)panel(.019,.0041,.106,.157,.058,'程希\n不是给谁满意。','#8b2225','#f1e7c8',sheet).rotation.x=-p;
+    if(phase===5){
+      // Pigment lies on the drawing, aligned to the actual lower corner.
+      const sign=canvas(512,193,q=>{
+        q.fillStyle='#842623';q.font='italic 72px serif';q.fillText('程希。',22,76);
+        q.font='italic 57px serif';q.fillText('不是给谁满意。',19,157);
+      });
+      sign.transparent=true;sign.depthWrite=false;
+      flat(.019,.0029,.106,.157,.058,sign,sheet);
+    }
     rod([.651,.876,.852],[.696,.876,1.051],.007,'black');
     rod([.696,.876,1.051],[.701,.876,1.075],.004,'brass');
-  }else{
-    cyl(.456,.899,.946,.031,.373,'paper').rotation.z=p;
-    cyl(.456,.899,.946,.033,.028,red).rotation.z=p;
   }
   if(phase===0||phase===1||phase===3)target(-.061,.957,.784,-.061,1.717);
   if(phase===2)target(.531,.875,.183,1.237,.183);

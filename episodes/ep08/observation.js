@@ -75,10 +75,13 @@ function observation08(accept){
   if(!live)continue;
   const scale=lamp?1:.973,Z=z-.45,X=x+.23*scale;
   const resident=actor(lamp?11:12,X,Z,0,'collect');
-  block(X,Z,.47,.38);shade(X,Z,.9,.58);
+  block(X,Z,.47,.38);shade(X,Z,.9,.58).userData.performer=true;
   const {reach,head,grip}=resident.userData;
   const glow=lamp?light(x,.982,z+.096,'#ffb648',.43,1.66):null;
-  const entry={item,grip};contacts.push(entry);
+  // Only props actually off the bench follow the residents into the hidden layer.
+  const entry={item,grip};
+  layout.carried=layout.carried||[];
+  layout.carried.push({entry,item,glow,base});contacts.push(entry);
   motion(()=>{
    const ramp=(a,b)=>{const r=clamp((observe-a)/(b-a),0,1);return r*r*(3-2*r)};
    const lag=lamp?0:5;
@@ -91,7 +94,7 @@ function observation08(accept){
    head.rotation.y=-.27+Math.sin(observe*.62+lag)*.052;
    item.position.set(x,y,Z+zHand);base.visible=lift<.29;
    if(glow)glow.position.set(x,y-.147,Z+zHand+.095);
-   entry.held=move===1;
+   entry.held=move===1;entry.lifted=lift>0;
   })
  }
 }

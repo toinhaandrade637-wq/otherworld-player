@@ -2,7 +2,7 @@
 function coach08(stage,selected,people){
  const Z=-5.35,X=4.21;
  const silver=satin08(),rubber=paint('#282522',.66),chrome=matOf('chrome'),
-       hull=paint('#f7f4ed',.205,.235),liner=paint('#f8f1e4',.306,.09),
+       hull=paint('#e3e4e4',.268,.39),liner=paint('#e7e4df',.398,.124),
        seal=paint('#433d36',.313,.515),bronze=paint('#bca78c',.284,.823),
        glow=matOf('glow'), glass=matOf('glass');
  const {sin,cos,abs}=Math, mix=(a,b,v)=>a+(b-a)*v;
@@ -49,6 +49,15 @@ function coach08(stage,selected,people){
      surface08(2,n,(u,v)=>contour(mix(a,b,v),s,j*mix(gap(v),X,u)),m)
    }
   }
+ }
+ // Pressed skin, windscreen gasket and a recessed belt below the glazing.
+ for(const k of [5.667,5.73,11.342,12.43])run(k,.0075,k===5.73?'chrome':seal,1.003,.015);
+ for(const sign of [-1,1]){
+  for(const k of [5.26,11.61])for(let i=0;i<8;i++){
+   const a=contour(k,1,sign*(1.163+i*.394),.01);
+   oval(...a,.012,.012,.009,silver)
+  }
+  line(28,t=>end(11.093,sign,t,.026),.015,chrome);
  }
  shell(0,4,hull);shell(4,6,hull);shell(6,11,glass);shell(11,12,hull);shell(12,16,hull);
  for(const [k,r,m] of [[3,.015,seal],[3.085,.034,silver],[5.86,.026,chrome],[5.98,.015,rubber],
@@ -180,7 +189,7 @@ function coach08(stage,selected,people){
  function binding(w,d,y,c,p){
   line(32,t=>[w*.5*spow(cos(t*2*PI),.56),y,d*.5*spow(sin(t*2*PI),.56)],.003,c,p)
  }
- const porcelain=upholstery08('#f1e4d0'),cognac=upholstery08('#be5528'),deep=upholstery08('#b74719');
+ const porcelain=upholstery08('#f1e4d0'),cognac=upholstery08('#ae461f'),deep=upholstery08('#9e421b');
  const creamLine=paint('#ccbda5',.5),umber=paint('#8a391d',.62),gold=paint('#d08b55',.61);
  // Fixed wraparound settee beyond the inter-car partition. Not part of the six individual seats.
  surface08(32,8,(u,v)=>{const a=(u-.5)*PI,r=1.42+.17*v;
@@ -226,7 +235,7 @@ function coach08(stage,selected,people){
    const dr=(.061-.011*k)*roll-.094*(1-h)**3+front*roll*.018;
    return [Math.sign(q)*width+dr*nx,y,depth+dr*nz-.045*h*back+front*roll*.067]
   };
-  surface08(36,16,side,hide,a);
+  surface08(52,24,side,hide,a);
   for(const t of [0,1]){
    const end=side(t,.25);
    surface08(16,1,(u,v)=>side(t,u).map((n,c)=>mix(n,end[c],v)),hide,a)

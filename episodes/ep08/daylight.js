@@ -33,8 +33,8 @@ function radiance08(mode){
 }
 // A thin sheet stays clear head-on, while grazing views pick up the environment.
 function lowIron08(){
- const m=new THREE.MeshStandardMaterial({color:0xb6cdda,roughness:.092,metalness:.46,
- envMapIntensity:1.56,transparent:true,opacity:.191,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true});
+ const m=new THREE.MeshStandardMaterial({color:0xa4b5bd,roughness:.064,metalness:.68,
+ envMapIntensity:1.56,transparent:true,opacity:.145,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true});
  m.userData.lowIron=true;return m
 }
 function glaze08(m){
@@ -48,10 +48,12 @@ function glaze08(m){
    float band=smoothstep(.21,.26,r.y)*(1.-smoothstep(.275,.35,r.y));
    float high=pow(max(r.y,0.),.68);
    float line=1.-smoothstep(.005,.019,abs(r.y-.278));
-   diffuseColor.a=clamp(diffuseColor.a*(.99+rim*2.48+high*.82),0.,.74);
-   outgoingLight=mix(outgoingLight,vec3(.32,.505,.683),.26+high*.25);
+   diffuseColor.a=clamp(diffuseColor.a*(.79+rim*3.11+high*.72),0.,.74);
+   outgoingLight=mix(outgoingLight,vec3(.22,.362,.495),.24+high*.275);
    outgoingLight+=vec3(.93,.862,.74)*(band*.92+line*.57)*max(0.,r.z);
    outgoingLight+=vec3(.054,.068,.091)*rim;
+   float skyLine=exp(-pow(abs(r.y-.014)*8.,2.));
+   outgoingLight+=vec3(.47,.538,.612)*skyLine*(.28+rim*.7);
    #include <opaque_fragment>`);
  };
 }
@@ -69,7 +71,7 @@ function finish08(){
   ortho.position.z=1;
   const m=new THREE.ShaderMaterial({
    depthTest:false,depthWrite:false,uniforms:{
-    frameColor:{value:target.texture},zBuf:{value:target.depthTexture},pixel:{value:new THREE.Vector2()},
+    ...opticUniforms08(),frameColor:{value:target.texture},zBuf:{value:target.depthTexture},pixel:{value:new THREE.Vector2()},
     scale:{value:new THREE.Vector2()},planes:{value:new THREE.Vector2()},radius:{value:.37}
    },vertexShader:`
     varying vec2 tc;
@@ -84,6 +86,7 @@ function finish08(){
       float z=planes.x*planes.y/(planes.y*(1.-d)+planes.x*d);
       return vec3((uv*2.-1.)*scale*z,-z);
     }
+    ${opticsShader08}
     vec3 shorter(vec3 a,vec3 b){return abs(a.z)<abs(b.z)?a:b;}
     float contact(vec3 p){
       if(p.z< -115.)return 0.;
@@ -123,6 +126,8 @@ function finish08(){
       haze+=min(vec3(4.),max(s-1.36,vec3(0.)));
      }
      color+=haze*.0065;
+     color=defocus08(color,-p.z);
+     color=scatter08(p,color);
      vec2 film=tc*(1.-tc);
      color*=.903+.097*pow(max(.0001,16.*film.x*film.y),.44);
      gl_FragColor=vec4(color,1.);
@@ -141,8 +146,37 @@ function finish08(){
    u.planes.value.set(camera.near,camera.far);u.radius.value=layout.flyOnly?1.77:.38;
    try{renderer.setRenderTarget(target);renderer.render(scene,camera)}
    finally{renderer.setRenderTarget(null)}
-   renderer.render(pass,ortho);
+   configureOptics08(u,size);renderer.render(pass,ortho);
   }
  }
  resolve08()
+}
+// Let the sun and the cloud tops retain a range of luminance in the HDR pass.
+// Keep the background at infinity. The horizon is a little below eye height.
+function skyWindow08(){
+ if(renderer.cpu)return;
+ const m=new THREE.ShaderMaterial({
+  depthWrite:false,side:THREE.BackSide,uniforms:{radiance:{value:skyTexture('day')}},
+  vertexShader:`varying vec3 bearing;
+   void main(){bearing=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=p.xyww;}`,
+  fragmentShader:`varying vec3 bearing;uniform sampler2D radiance;
+   void main(){
+    vec3 d=normalize(bearing);
+    float h=asin(d.y);
+    vec2 coord=vec2(.5+atan(d.z,d.x)/6.283185,.5+(h-.034)/3.14159);
+    vec3 plate=texture2D(radiance,coord).rgb;
+    float light=dot(d,normalize(vec3(-.743,.358,-.565)));
+    float v=smoothstep(-.038,.108,h);
+    vec3 cloud=pow(max(plate,vec3(.002)),vec3(1.46))*vec3(1.32,1.285,1.26);
+    vec3 sky=mix(vec3(.74,.84,.96),vec3(.117,.274,.548),smoothstep(.009,.636,d.y));
+    float aureole=.21*pow(max(0.,light),9.)+1.21*pow(max(0.,light),94.)+12.*pow(max(0.,light),2158.);
+    vec3 color=mix(cloud,sky,v)+aureole*vec3(1.,.86,.706);
+    gl_FragColor=vec4(color,1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`
+ });
+ const o=mesh(new THREE.SphereGeometry(294,40,20),m,0,0,0);
+ o.castShadow=o.receiveShadow=false;o.renderOrder=-40;o.frustumCulled=false;
+ layout.cloudDome=o
 }

@@ -1,7 +1,9 @@
 // Teaching bay. Metres. The desk, chair and lectern surfaces are the prop datums.
 function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,rounded){
  const start=-5.23,end=4.36,L=end-start,mid=(start+end)/2;
- const chalk=paint('#eeeee9',.53,.046),ceramic=paint('#f5f3ee',.415,.057);
+ const chalk=paint('#eeeee9',.53,.046),ceramic=matOf('concrete').clone();
+ ceramic.color.set('#fffdf7');ceramic.normalScale.setScalar(.065);ceramic.map=limestone08();
+ ceramic.roughness=.774;ceramic.metalness=.048;
  const satin=paint('#cecaca',.286,.859),enamel=paint('#d9dddb',.316,.226);
  const groove=paint('#6b6761',.629,.18),emitter=matOf('glow');
  const diffuser=new THREE.MeshBasicMaterial({color:new THREE.Color(1.98,1.85,1.71)});
@@ -50,27 +52,37 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
  // Broad illumination is from the open sky and west glazing. Keep a cooler
  // falloff near the outer edge, and warm working light on the lectern.
  if(day){
-  light(-3.96,2.136,-2.32,'#fff2da',6.94,8.86);
-  light(-1.15,.55,-2.49,'#ffe9cb',5.66,7.27);
+  light(-4.48,2.682,-2.32,'#fff2da',6.36,8.86);
+  light(-2.02,1.27,-2.65,'#ffebd2',3.82,7.27);
   light(4.19,3.45,-2.977,'#e0efff',2.8,6.37)
  }else{
-  for(const sign of [-1,1])light(sign*2.37,3.452,.434,'#ffefd8',13.3,8.78);
-  light(0,3.805,-3.14,'#ffedd4',11.74,7.63)
+  for(const sign of [-1,1])light(sign*2.37,3.353,.434,'#ffefd8',14.6,8.78);
+  light(.3,3.175,-3.377,'#ffedd4',9.17,7.63)
  }
- const floor=matOf('concrete').clone();floor.map=limestone08();floor.normalScale.setScalar(.139);
- floor.roughness=.512;floor.metalness=.048;floor.color.set(0xeae8e2);
+ const floor=matOf('concrete').clone();floor.map=limestone08();floor.normalScale.setScalar(.219);
+ floor.roughness=.638;floor.metalness=.029;floor.color.set(0xdedcd7);
  box(0,-.188,mid,10.63,.317,L,pearl);
  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
   const pitch=L/7;
   box(i*1.5,-.017,mid+j*pitch,1.498,.034,pitch-.002,floor,.002)
  }
  const far=layout.floorMirrorEnd||end;
- glazedFloor08(0,(far+start)*.5,10.27,far-start,.246);
+ glazedFloor08(0,(far+start)*.5,10.27,far-start,day?.349:.389);
  for(const sign of [-1,1]){
   const glass=matOf('glass').clone();
   glass.opacity=sign<0?.061:.277;glass.color.set(sign<0?0xc5d4e1:0x648592);
   const curve=t=>sign*(5.25-.232*Math.pow(Math.abs(2*t-1),7));
   const pitch=L/6;
+  // A cast return joins glazing to the teaching wall, widening under the cove.
+  const bow=t=>.121+.85*(1-t)**4+.23*t**4;
+  const cheek=(u,t)=>[sign*Math.max(4.96,Math.abs(curve(t))-.028-.148*Math.sin(PI*u)),
+   4.4*t,start+u*bow(t)];
+  surface08(12,24,cheek,porous);
+  const fillet=Array.from({length:31},(_,j)=>{
+   const t=j/30;
+   return [sign*(Math.abs(curve(t))-.042),4.4*t,start+bow(t)]
+  });
+  path08(fillet,.031,pearl);path08(fillet.map(([x,y,z])=>[x+.016*sign,y,z+.024]),.014,edge);
   for(let i=0;i<=6;i++){
    const z=start+i*pitch;
    const rib=Array.from({length:23},(_,j)=>[curve(j/22),4.4*j/22,z]);
@@ -108,7 +120,7 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
   const glassX=5.232,rt=new THREE.WebGLRenderTarget(416,234,{type:THREE.HalfFloatType});
   const eye=new THREE.PerspectiveCamera(),plane=new THREE.Plane(v3(-1,0,0),5.204);
   const m=new THREE.ShaderMaterial({
-   uniforms:{plate:{value:rt.texture},amount:{value:day?.534:.614}},
+   uniforms:{plate:{value:rt.texture},amount:{value:day?.437:.457}},
    vertexShader:`
     varying vec4 clip;
     varying vec3 eyeRay;
@@ -125,7 +137,7 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
     varying vec3 eyeRay;
     void main(){
      vec2 uv=clip.xy/clip.w*vec2(-.5,.5)+.5;
-     vec3 bounce=texture2D(plate,uv).rgb*vec3(.692,.797,.82);
+     vec3 bounce=texture2D(plate,uv).rgb*vec3(.647,.781,.846);
      float grazing=pow(1.-abs(normalize(eyeRay).x),2.);
      gl_FragColor=vec4(bounce,min(.74,amount+.29*grazing));
      #include <tonemapping_fragment>
@@ -136,7 +148,7 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
   mirror.rotation.y=-PI*.5;mirror.renderOrder=1;
   m.addEventListener('dispose',()=>rt.dispose());
   const ground=layout.reflect,prev=new THREE.Matrix4(),stamp=new THREE.Matrix4();
-  let when=-1;
+  let when=-1,revision=-1;
   layout.reflect=()=>{
    mirror.visible=false;ground?.();
    if(fast||mono||camera.position.x>5.208)return;
@@ -144,7 +156,8 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
    const dir=camera.getWorldDirection(v3());
    if(dir.x<-.934)return;
    stamp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-   if(!prev.equals(stamp)||elapsed-when>.444){
+   if(!prev.equals(stamp)||elapsed-when>.444||revision!==layout.castRevision||renderer.shadowMap.needsUpdate){
+    revision=layout.castRevision;
     when=elapsed;prev.copy(stamp);eye.position.copy(camera.position);
     eye.position.x=2*glassX-camera.position.x;dir.x*=-1;
     eye.lookAt(eye.position.clone().add(dir));eye.projectionMatrix.copy(camera.projectionMatrix);
@@ -177,8 +190,9 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
  }
  function top(g,w,d,h){
   slab(g,w,d,h,.041,.063,ceramic,.007);
-  slab(g,w-.026,d-.026,h-.041,.009,.058,edge,.002);
-  slab(g,w-.049,d-.049,h-.05,.021,.049,pearl,.005)
+  slab(g,w-.022,d-.022,h-.041,.01,.058,edge,.002);
+  slab(g,w-.041,d-.041,h-.051,.004,.055,groove,.001);
+  slab(g,w-.048,d-.048,h-.055,.016,.049,pearl,.005)
  }
  function notes(parent,j,h){
   const book=group(-.076+j%3*.024,h,.034,parent);
@@ -193,6 +207,10 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
   slab(book,.264,.191,.0248,.003,.004,cloth,.001);
   box(-.13,.012,0,.008,.0248,.191,cover,.003,book);
   box(-.119,.025,0,.001,.0007,.188,cover,0,book);
+  // Bound spine, inset foil mark, and exposed endpaper on the fore-edge.
+  for(const x of [-.115,-.108])box(x,.02497,0,.0018,.0005,.178,edge,0,book);
+  box(.062,.025,-.051,.075,.0008,.006,'brass',0,book);
+  box(.075,.025,-.041,.049,.0008,.0016,cover,0,book);
   box(-.035,.009,.097,.006,.001,.027,'brass',0,book);
   shade(0,0,.422,.292,.001,book);
   const pen=group(.177,.0052,.004,book);pen.rotation.y=.167;
@@ -207,6 +225,8 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
   const shell=matOf('glass').clone();shell.opacity=.328;
   const liquid=matOf('glass').clone();liquid.opacity=.51;liquid.color.set('#a5c1cd');
   cyl(0,.082,0,.039,.156,shell,.038,cup);
+  cyl(0,.112,0,.0354,.0014,shell,.0353,cup);
+  for(const y of [.011,.166,.17])cyl(0,y,0,.0395,.0017,satin,.0395,cup);
   cyl(0,.059,0,.035,.106,liquid,.034,cup);
   cyl(0,.004,0,.039,.008,satin,.039,cup);
   cyl(0,.163,0,.039,.021,edge,.039,cup);
@@ -218,9 +238,9 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
   const depth=t=>-.262+.478*(1-(1-clamp(t/.65,0,1))**1.58)+.061*t**4;
   const shell=(s,t,e)=>{
    const k=s*2-1,v=clamp((t-.39)/.61,0,1),b=clamp(t/.649,0,1);
-   const x=k*(.248+.024*Math.sin(PI*t)-.023*v**2);
-   const y=.4603+.415*v**1.91+.065*k**4*(1-.33*v)+.017*(1-b)**6-.036*k**6*v**9;
-   const z=depth(t)-.097*k**4*(.19+.81*v)-.019*k**6*(1-b)**7;
+   const x=k*(.248+.024*Math.sin(PI*t)-.023*v**2-.013*(1-b)**8);
+   const y=.4603+.415*v**1.91+.065*k**4*(1-.33*v)*(1-.8*(1-b)**7)-.011*(1-b)**6-.036*k**6*v**9;
+   const z=depth(t)-.097*k**4*(.19+.81*v)+.061*k**6*(1-b)**7;
    const h=clamp((t-.424)/.269,0,1);
    return [x,y-.022*e*(1-h),z+.022*e*h]
   };
@@ -229,18 +249,25 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
    surface08(23,1,(u,v)=>shell(u,end,v),chalk,g);
    surface08(23,1,(u,v)=>shell(end,u,v),chalk,g)
   }
+  // Roll the leading lip into the underside, carrying the curve to both corners.
+  surface08(22,6,(u,v)=>{
+   const [x,y,z]=shell(u,0,.5);
+   return [x,y+.011*Math.cos(PI*v),z-.011*Math.sin(PI*v)]
+  },ceramic,g);
   // A raised rolled arm leaves an open cutout between the seat and the back.
   for(const s of [-1,1]){
    const curve=new THREE.CatmullRomCurve3([
-    [.244,.508,-.15],[.279,.55,-.14],[.291,.627,-.115],
+    [.249,.5,-.15],[.273,.55,-.14],[.288,.627,-.115],
     [.291,.644,-.057],[.274,.663,.098],[.241,.706,.182]
    ].map(([x,y,z])=>v3(x*s,y,z)));
-   surface08(12,18,(u,t)=>{
+   surface08(16,20,(u,t)=>{
     const p=curve.getPoint(t),a=2*PI*u,b=curve.getTangent(t);
-    return [p.x+.027*Math.cos(a),p.y+b.z*.015*Math.sin(a),p.z-b.y*.015*Math.sin(a)]
+    const flare=.014*(1-t)**7+.019*t**6;
+    return [p.x+(.028+flare)*Math.cos(a),p.y+b.z*(.016+flare)*Math.sin(a),p.z-b.y*(.016+flare)*Math.sin(a)]
    },ceramic,g);
    // Softly close the join at the top of the arm and under the seat rim.
-   oval(s*.247,.703,.168,.022,.019,.027,ceramic,g)
+   oval(s*.247,.703,.168,.027,.024,.027,ceramic,g);
+   oval(s*.247,.507,-.147,.027,.023,.036,ceramic,g)
   }
   surface08(30,17,(u,t)=>{
    const a=2*PI*u,k=.033+.114*t**5+.177*(1-t)**4;
@@ -248,6 +275,13 @@ function studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,
   },enamel,g);
   cyl(0,.0115,0,.216,.023,edge,.212,g);cyl(0,.026,0,.212,.014,pearl,.202,g);
   cyl(0,.437,0,.138,.012,edge,.156,g);
+  cyl(0,.406,0,.103,.021,seal,.119,g);
+  // Rolled shell, chrome clamping ring and a dark compliant seat bushing.
+  for(const k of [-1,1]){
+   const bead=Array.from({length:19},(_,i)=>shell(k>0?1:0,i/18,.53));
+   path08(bead,.0035,stile,g)
+  }
+  mesh(cached(geoCache,'shoe-lip',()=>new THREE.TorusGeometry(.204,.005,7,52)),satin,0,.03,0,g).rotation.x=PI/2;
   shade(0,0,.742,.728,.004,g)
  }
  for(const [i,[x,z]] of seats.entries()){

@@ -1,6 +1,17 @@
 'use strict';
 const $=id=>document.getElementById(id),embed=parent!==window,liveActs=['key','city','gate','life','choice','unseal','invite','yieldPen','offer','sensor','open','pass','teacher','campus','withdraw'];
 let story=opening08(),feet={x:0,z:0},preview=null,shot=-1,fly=null,path08Now=null,standby=null,heading=0,tilt=0;
+const params08=new URLSearchParams(location.search);
+let empty08=params08.get('empty')==='1',depth08=params08.get('lens')==='close';
+function castUI08(){
+ const btn=$('people');
+ btn.setAttribute('aria-pressed',String(empty08));
+ btn.querySelector('span').textContent=empty08?'显示人物':'隐藏人物';
+}
+function showSet08(empty){
+ empty08=!!empty;castUI08();
+ layout.castRevision++;renderer.shadowMap.needsUpdate=true;dirty=true
+}
 let crossing=null,takeTools=true,classCast=true;
 // Store blocking per person. A cut must never hand the previous person's feet to the next speaker.
 let marks08={class:[],station:[]};
@@ -61,7 +72,7 @@ function buildWorld(preserve=false){
   if(preserve||a==='city'||a==='gate'||p!==null)elapsed=1.16;
   if(a==='gate'&&!s.dayDone.length&&working&&!s.revealed)elapsed=0;
  }else if(roomID==='class'){
-  classroom(working?s:{act:'preview',day:p===8,first:p===9,choices:p===12?Array(6).fill('leave'):[],returned:[0,1,2,3,4,5]},!working,working?classCast:blocking);
+  classroom(working?s:{act:'preview',day:p===8,first:p===9,choices:p===12?Array(6).fill('leave'):[],returned:[0,1,2,3,4,5]},!working,classCast);
   if(a==='withdraw'&&working)target(0,.013,4.45,0,3.9);
 
  }else if(roomID==='campus')campus(!working||s.invited&&!s.refused&&!s.seventh);
@@ -106,7 +117,10 @@ function buildWorld(preserve=false){
  else if(preserve&&before===roomID&&a==='cut'){camera.rotation.set(saveAngles[1],saveAngles[0],0,'YXZ');heading=saveAngles[0];tilt=saveAngles[1];viewpoint()}
  else {viewpoint();if(a==='gate')lookGround(0,2.54,27.38)}
  if(working&&a==='life'&&s.who===1&&s.phase%2===1&&s.phase<4)lookGround(0,1,-30.8);
- if(working&&a==='cut'&&s.phase===6&&s.who===0)setCamera(5);
+ if(working&&a==='cut'&&s.phase===6){
+  const insert=[5,null,null,4,null,3][s.who];
+  if(insert!==null)setCamera(insert)
+ }
  if(working&&a==='campus')elapsed=0;
  if(a==='teacher'&&working)setCamera(4);
  if(a==='withdraw'&&working)lookGround(0,.56,4.46);
@@ -193,12 +207,13 @@ function issue(cmd){
  }
  if(a==='observation'&&observe<180)return false;
  const next=storyStep(story,cmd,role,{seconds:observe,takeTools});if(!next)return false;
- if(!Number.isInteger(cmd))foley08.event(story);
+
  if(cmd==='use'&&['gate','pass','withdraw','campus'].includes(a)){
   const end=a==='campus'?layout.campusExit:a==='withdraw'?{x:0,z:5.06}:a==='pass'?{x:doorX[role],z:returnZ08+.89}:{x:gates08[role],z:27.48};
   if(!end||!segment(feet,end,true)){note('门口受阻，请重新对准入口');return false}
-  crossing={end,next,role};clearWalk();refresh();return true
+  foley08.event(story);crossing={end,next,role};clearWalk();refresh();return true
  }
+ if(!Number.isInteger(cmd))foley08.event(story);
  return commitBeat(next,a)
 }
 function commitBeat(next,a){
@@ -294,17 +309,23 @@ function menu(kind){
   if(roomID!=='watch'&&!layout.flyOnly)entry('回到脚下','人物视角',()=>{closeMenu();survey(true)},shot===-1);
   layout.shots.forEach(([t],i)=>entry(t,String(i+1).padStart(2,'0'),()=>setCamera(i),shot===i))
  }else{
-  text('拖动画面环视，滚轮调焦。WASD 或方向键步行，E 走近或操作，H 净画面。移动端可拖动左侧摇杆。');
+  text('拖动画面环视，滚轮调焦。WASD 或方向键步行，E 走近或操作，H 净画面，V 隐藏或显示人物。隐藏时仍保留原有走位和碰撞。移动端可拖动左侧摇杆。');
   entry('净画面','H',()=>{closeMenu();if(embed)parent.document.getElementById('studio-clean').click();else cleanMode(true)});
   entry('现场音效',foley08.on?'开启':'关闭',()=>{foley08.toggle();closeMenu()});
-  entry('现场画质',fast?'流畅':'精细',()=>{fast=!fast;resize();closeMenu()});
+  if(!renderer.cpu){
+   entry('现场画质',fast?'流畅':'精细',()=>{setQuality08(!fast);closeMenu()});
+   if(renderer.extensions.has('EXT_color_buffer_float'))entry('镜头景深',depth08&&!fast?'关闭景深':'开启 · 人眼优先',()=>{
+    depth08=fast||!depth08;
+    if(depth08&&fast)setQuality08(false);
+    dirty=true;closeMenu();note(depth08?'近景优先对焦中央人物的眼睛，空景对焦画面中心。':'已恢复全景清晰')
+   });
+  }else text('当前使用 CPU 兼容画质。');
   entry('同机位材质对照',mono?'恢复材质':'灰模',()=>{mono=!mono;dirty=true;closeMenu()});
   if(story.act==='withdraw'&&preview===null)entry('观察排演',takeTools?'居民接手':'留在原处',()=>{takeTools=!takeTools;closeMenu();note('本次观察 · '+(takeTools?'居民接手':'留在原处'))});
-  if(roomID==='class'||roomID==='station'&&(preview===0||preview===null&&['key','arrival'].includes(story.act))){
-   const seated=roomID==='class'&&preview===null;
-   entry('群像站位',(seated?classCast:blocking)?'收起人物':'显示人物',()=>{
+  if(roomID==='station'&&(preview===0||preview===null&&['key','arrival'].includes(story.act))){
+   entry('站台群像站位',blocking?'撤下群演':'安排群演',()=>{
     const take=snapshot08();
-    if(seated)classCast=!classCast;else blocking=!blocking;
+    blocking=!blocking;if(blocking)showSet08(false);
     closeMenu();buildWorld(true);restore08(take);
     if(!stands(feet.x,feet.z)){
      classCast=take.classCast;blocking=take.blocking;buildWorld(true);restore08(take);
@@ -347,12 +368,22 @@ function frameWalk(dt){
   viewpoint();if(wasReady!==(focusPoint&&nearby()&&facing()))refresh()
  }
 }
+function setQuality08(low){
+ fast=low;resize();updateShadow08();layout.castRevision++;dirty=true
+}
 function draw(){
  scene.overrideMaterial=mono?shadeGray:null;
  const hidden=[],bg=scene.background;
+ // Hide for the full render graph (shadows, reflections, CPU and PNG capture).
+ // Never override the visibility the controller chose for the first-person actor.
+ const hide=o=>{if(o?.visible){o.visible=false;hidden.push(o)}};
+ if(empty08){
+  layout.castLayer.forEach(hide);
+  for(const {entry,item,glow,base} of layout.carried||[])if(entry.lifted){hide(item);hide(glow);hide(base)}
+ }
  if(mono){scene.background=new THREE.Color('#b8c1ce');world.traverseVisible(o=>{if(o.isMesh&&(o.material.isShaderMaterial&&o.renderOrder===-40||o.material.transparent||o.material.isMeshBasicMaterial&&o.geometry.type==='PlaneGeometry')){hidden.push(o);o.visible=false}})}
- layout.reflect?.();finish08();dirty=false;
- hidden.forEach(o=>o.visible=true);scene.background=bg
+ try{layout.reflect?.();finish08();dirty=false}
+ finally{hidden.forEach(o=>o.visible=true);scene.background=bg}
 }
 function tick(t){
  if(disposed)return;requestAnimationFrame(tick);if(document.hidden)return;
@@ -366,14 +397,21 @@ function tick(t){
  let rest=budget;
  while(rest>0){const step=Math.min(rest,.05);frameWalk(step);rest-=step}
  // The bus is invisible from the train. Hold the arrival shot after the door opens.
+ // The people flag is visual only. Do not redraw an empty room for blinking.
+ const hiddenIdle=(empty08||renderer.cpu)&&roomID==='class'&&elapsed>busyUntil+.5;
  const still=roomID==='station'&&camera.position.z<7.8&&camera.getWorldDirection(v3()).z<.03;
  if(moves.length&&(elapsed<2.2||(!still&&t-hold>(fast?110:42)))){
-  moves.forEach(f=>f(elapsed,dt));hold=t;dirty=true
+  moves.forEach(f=>f(elapsed,dt));hold=t;if(!hiddenIdle||elapsed<2.2)dirty=true
  }
- if(dirty)draw()
+ foley08.frame();if(dirty)draw()
 }
 function attach(){
- let drag=null;
+ window.addEventListener('pointerdown',foley08.start,{once:true,capture:true});
+ window.addEventListener('keydown',foley08.start,{once:true,capture:true});
+ let drag=null;castUI08();$('people').onclick=()=>{
+  showSet08(!empty08);
+  if(!layout.castLayer.length)note(empty08?'已隐藏人物，切换场景后保持。':'已恢复人物显示。本机位所在场景未安排人物。')
+ };
  for(const k of ['tour','options','lens'])$(k).onclick=()=>menu(k);
  $('close').onclick=closeMenu;$('restore').onclick=()=>cleanMode(false);
  canvas.onpointerdown=e=>{closeMenu();canvas.focus();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];if(path08Now||standby){clearWalk();refresh()}};
@@ -396,6 +434,7 @@ function attach(){
  window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   const k=e.key.toLowerCase();
+  if(k==='v'&&!e.repeat)showSet08(!empty08);
   if(k==='h'&&!e.repeat){if(embed)parent.document.getElementById(parent.document.body.classList.contains('studio-clean')?'studio-restore':'studio-clean').click();else cleanMode(!clean)}
   if(k==='escape'){closeMenu();clearWalk();if(!embed)cleanMode(false);refresh()}
   if(k==='e'&&!e.repeat&&!dialog&&!clean&&$('actions').children.length===1)$('actions').firstChild.click();
@@ -405,7 +444,7 @@ function attach(){
  });
  window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
  window.addEventListener('resize',resize);window.addEventListener('blur',()=>{keys.clear();stick=[0,0]});
- document.addEventListener('visibilitychange',()=>{prevTime=0;keys.clear();stick=[0,0]});
+ document.addEventListener('visibilitychange',()=>{foley08.pause(document.hidden);prevTime=0;keys.clear();stick=[0,0]});
  if(embed){
   document.body.classList.add('embed');
   try{let sync=()=>cleanMode(parent.document.body.classList.contains('studio-clean'));let ob=new MutationObserver(sync);ob.observe(parent.document.body,{attributes:true,attributeFilter:['class']});sync();addEventListener('pagehide',()=>ob.disconnect())}catch{}
@@ -415,13 +454,18 @@ function capture(){draw();return canvas.toDataURL('image/png')}
 function studio(){return {cameras:layout.shots.map(([label],i)=>({id:String(i),label,active:i===shot,group:location08()})),activeCamera:String(shot),groups:[{id:'light',label:'光照',items:[[1.13,'实景'],[.8,'低照'],[1.45,'提亮']].map(([k,label])=>({id:'light:'+k,label,type:'button',active:renderer.toneMappingExposure===k}))}],nativePanel:{available:false,open:false}}}
 async function launch(){
  try{
-  await bootGraphics();shadeGray=new THREE.MeshStandardMaterial({color:'#babbb8',roughness:.84,side:THREE.DoubleSide});attach();resize();buildWorld();draw();
+  await bootGraphics();if(!renderer.cpu&&depth08)fast=false;shadeGray=new THREE.MeshStandardMaterial({color:'#babbb8',roughness:.84,side:THREE.DoubleSide});attach();resize();buildWorld();
+  if(!embed){
+   if(params08.get('take')==='class')startLesson08();
+   else if(/^([0-9]|1[0-2])$/.test(params08.get('scene')))previewScene(+params08.get('scene'));
+   if(params08.has('shot')&&/^\d{1,2}$/.test(params08.get('shot')))setCamera(+params08.get('shot'));
+  }
+  draw();
   ready=true;$('loading').hidden=true;
   if(renderer.cpu)note('已启用兼容绘制，镜面与水面效果简化。');
-  window.EP08={ready:true,getStudioState:studio,setCamera,invoke(id){if(id.startsWith('light:')){renderer.toneMappingExposure=Number(id.split(':')[1]);dirty=true;return true}return false},inspect:()=>({state:structuredClone(story),roomID,feet:{...feet},shot,goal:goalFoot(),ready:nearby(),path:path08Now?.length||0})};
+  window.EP08={ready:true,getStudioState:studio,setCamera,invoke(id){if(id.startsWith('light:')){renderer.toneMappingExposure=Number(id.split(':')[1]);dirty=true;return true}return false},showSet:showSet08,inspect:()=>({empty:empty08,state:structuredClone(story),roomID,feet:{...feet},shot,goal:goalFoot(),ready:nearby(),path:path08Now?.length||0})};
   window.__OWCapture={kind:'ep08',ready:()=>ready,capture};
-  addEventListener('pagehide',e=>{if(!e.persisted){disposed=true;ready=false;renderer.dispose();renderer.forceContextLoss()}});
-  if(!embed&&new URLSearchParams(location.search).get('take')==='class')startLesson08();
+  addEventListener('pagehide',e=>{if(!e.persisted){disposed=true;ready=false;foley08.dispose();renderer.dispose();renderer.forceContextLoss()}});
   requestAnimationFrame(tick)
  }catch(e){console.error(e);$('loading').textContent='场景未能启动。请通过 HTTP 打开，并检查三维资源。'+e.message}
 }
