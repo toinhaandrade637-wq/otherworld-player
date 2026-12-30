@@ -16,20 +16,22 @@
   const at=(i,j)=>hash((i%nx+nx)%nx,(j%ny+ny)%ny,seed);
   return mix(mix(at(i,j),at(i+1,j),a),mix(at(i,j+1),at(i+1,j+1),a),b);
  }
+ function drain(work){let next;do{next=work.next();}while(!next.done);return next.value;}
+ async function drainAsync(work,yieldTask){let next;do{next=work.next();if(!next.done)await yieldTask(next.value);}while(!next.done);return next.value;}
  const rgba=(a,i,r,g,b)=>{const q=i*4;a[q]=clamp(Math.round(r),0,255);a[q+1]=clamp(Math.round(g),0,255);a[q+2]=clamp(Math.round(b),0,255);a[q+3]=255;};
  function dataTex(T,renderer,W,H,d,col,n){
   const t=new T.DataTexture(d,W,H,T.RGBAFormat,T.UnsignedByteType);t.name=n;t.colorSpace=col?T.SRGBColorSpace:T.NoColorSpace;
   t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(12,renderer?.capabilities?.getMaxAnisotropy?.()||8);t.needsUpdate=true;return t;
  }
- function fromHeight(T,renderer,name,W,H,tile,C,R,field){
+ function* fromHeight(T,renderer,name,W,H,tile,C,R,field){
   const N=new Uint8Array(W*H*4),dx=tile[0]/W,dy=tile[1]/H;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  for(let y=0;y<H;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<W;x++){
    const k=y*W+x,a=field[y*W+(x+W-1)%W],b=field[y*W+(x+1)%W],c=field[((y+H-1)%H)*W+x],d=field[((y+1)%H)*W+x],nx=-(b-a)/(2*dx),ny=-(d-c)/(2*dy),l=Math.hypot(nx,ny,1);
    rgba(N,k,128+127*nx/l,128+127*ny/l,128+127/l);
-  }
+  }}
   return{tile,pixels:[W,H],map:dataTex(T,renderer,W,H,C,true,name+' albedo'),normal:dataTex(T,renderer,W,H,N,false,name+' physical height normal'),rough:dataTex(T,renderer,W,H,R,false,name+' roughness')};
  }
- function throwMaps(T,renderer){
+ function* throwMaps(T,renderer){
   const W=1024,H=1024,tile=[.18,.18],C=new Uint8Array(W*H*4),R=new Uint8Array(W*H*4),field=new Float32Array(W*H);
   const threads=84,cellThreads=14; // 2.143mm yarn, 30mm small check interval.
   // Independently dyed warp and weft yarns form the dark navy/cream check,
@@ -44,7 +46,7 @@
    return [base[0]+z,base[1]+z*.84,base[2]+z*.72,pale?1:0];
   }
   const warp=Array.from({length:threads},(_,i)=>yarn(i,0)),weft=Array.from({length:threads},(_,i)=>yarn(i,1));
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  for(let y=0;y<H;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<W;x++){
    const u=(x+.5)/W,v=(y+.5)/H,xx=u*threads,yy=v*threads,i=Math.floor(xx),j=Math.floor(yy),fx=xx-i,fy=yy-j;
    const k=y*W+x,wx=Math.pow(Math.max(0,Math.cos((fx-.5)*Math.PI)),.66),wy=Math.pow(Math.max(0,Math.cos((fy-.5)*Math.PI)),.66);
    // Two-over/two-under actual twill. Each dyed thread rises over alternate
@@ -60,10 +62,10 @@
    let h=.00078*crest+.00009*(fibre-.5)+.000075*(twist-.5);
    let rough=236+(1-crest)*12+(nap-.5)*10;
    field[k]=h;rgba(C,k,r,g,bl);rgba(R,k,rough,rough,rough);
-  }
-  return fromHeight(T,renderer,'EP01 navy ivory twill throw',W,H,tile,C,R,field);
+  }}
+  return yield* fromHeight(T,renderer,'EP01 navy ivory twill throw',W,H,tile,C,R,field);
  }
- function knitMaps(T,renderer){
+ function* knitMaps(T,renderer){
   // Original chunky looped navy/ivory yarn field. Metric .18m tile with
   // 28 wales and 24 courses (6.43 x 7.50mm), ~2.1mm yarn diameter.
   // Height-field approximation only: actual draped cloth mesh unchanged.
@@ -76,21 +78,21 @@
     if(z>field[k]){field[k]=z;dye[k]=d;}
    }
   }
-  for(let j=0;j<courses;j++)for(let i=0;i<wales;i++){
+  for(let j=0;j<courses;j++){if(j>0&&j%2===0)yield "knit courses";for(let i=0;i<wales;i++){
    const w=W/wales,h=H/courses,x=(i+.5)*w,y=(j+.5)*h,r=(.00105+.00016*(hash(i,j,73)-.5))*W/.18,d=hash(i,j,79);
    const p=[[x-w*.42,y+h*.48],[x-w*.24,y+h*.22],[x-w*.12,y-h*.12],[x-w*.24,y-h*.39],[x,y-h*.53],[x+w*.24,y-h*.39],[x+w*.12,y-h*.12],[x+w*.24,y+h*.22],[x+w*.42,y+h*.48]];
    for(let k=0;k<p.length-1;k++)strand(...p[k],...p[k+1],r,d);
-  }
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  }}
+  for(let y=0;y<H;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<W;x++){
    const k=y*W+x,p=field[k],d=dye[k],f=p>0?1:0,t=f*(d>.65?1:.35+.42*d),base=[31,45,62],light=[158,171,185],twist=(hash(x,y,83)-.5)*5*f;
    rgba(C,k,mix(base[0],light[0],t)+twist,mix(base[1],light[1],t)+twist,mix(base[2],light[2],t)+twist);
    const rough=255*(.96-.055*f+.03*d);rgba(R,k,rough,rough,rough);
-  }
-  return fromHeight(T,renderer,'EP01 original navy ivory chunky loop knit',W,H,tile,C,R,field);
+  }}
+  return yield* fromHeight(T,renderer,'EP01 original navy ivory chunky loop knit',W,H,tile,C,R,field);
  }
- function paintedWood(T,renderer,grainAxis){
+ function* paintedWood(T,renderer,grainAxis){
   const W=512,H=512,tile=grainAxis==='u'?[.58,.21]:[.21,.58],C=new Uint8Array(W*H*4),R=new Uint8Array(W*H*4),field=new Float32Array(W*H);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  for(let y=0;y<H;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<W;x++){
    let u=(x+.5)/W,v=(y+.5)/H;if(grainAxis==='u'){const q=u;u=v;v=q;}
    const k=y*W+x,grain=noise(u,v,77,9,33),long=noise(u,v,31,5,44),fine=noise(u,v,192,111,59),pores=clamp((noise(u,v,168,26,91)-.84)*5);
    // Grain under a thin satin pigmented/sealed wood finish. Very low
@@ -98,8 +100,8 @@
    const grey=239+(grain-.5)*9+(long-.5)*7+(fine-.5)*3-3*pores;
    const rgb=grey;rgba(C,k,rgb,rgb,rgb);let rough=221+(grain-.5)*17+(fine-.5)*7+6*pores;rgba(R,k,rough,rough,rough);
    field[k]=(grain-.5)*.000034+(fine-.5)*.000012-.000020*pores;
-  }
-  return fromHeight(T,renderer,'EP01 painted slate timber '+grainAxis,W,H,tile,C,R,field);
+  }}
+  return yield* fromHeight(T,renderer,'EP01 painted slate timber '+grainAxis,W,H,tile,C,R,field);
  }
  function clone(old){const m=old.clone();m.onBeforeCompile=old.onBeforeCompile;m.customProgramCacheKey=old.customProgramCacheKey;return m;}
  function cloneTexture(t,repeat,offset){
@@ -127,19 +129,19 @@
   if(d.y<d.x&&d.y<d.z) return{axis:'u',span:[d.x,d.z]}; // horizontal shelf
   return {axis:'u',span:[d.x,d.y]}; // wide back board
  }
- function apply(T,world,scene,renderer,opt={}){
+ function* applySteps(T,world,scene,renderer,opt={}){
   if(!world?.root)return{ok:false};if(world.root.userData.ep01ReferenceTextiles6)return world.root.userData.ep01ReferenceTextiles6;
   world.root.updateMatrixWorld(true);const report={ok:true,version:'reference-textiles-v1',geometryChanged:false,lightSourcesChanged:false,throwSurfaces:[],curtains:[],cabinet:[],sourceTexturesRetained:true,physical:{throwTileMetres:[.18,.18],throwYarnPitchMm:.18/84*1000,throwCheckPitchMm:.18/6*1000,curtainLinenTileMetres:[.18,.18]}};
   const knitted=new URLSearchParams(root.location?.search||'').get('throwKnit')==='1';
   if(knitted)report.physical={...report.physical,throwYarnPitchMm:.18/28*1000,throwCoursePitchMm:.18/24*1000,throwYarnDiameterMm:2.1,throwLoopHeightMm:1.9,throwCheckPitchMm:null,throwWeave:'original looped knit height field'};
-  let throwP=null;const paint={};world.root.traverse(o=>{
-   if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!o.geometry?.attributes?.uv)return;
+  let throwP=null;const paint={},nodes=[];world.root.traverse(o=>nodes.push(o));for(const o of nodes){
+   if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!o.geometry?.attributes?.uv)continue;
    const originals=Array.isArray(o.material)?o.material:[o.material],next=[];
    for(const old of originals){
     if(!old?.isMeshStandardMaterial){next.push(old);continue;}
     let m=null;
     if(o.name==='sofaBlueGrayDrapedWovenThrow'&&old.name==='blueGrayWovenThrowCloth'){
-     const p=throwP||(throwP=knitted?knitMaps(T,renderer):throwMaps(T,renderer));m=clone(old);
+     const p=throwP||(throwP=knitted?(yield* knitMaps(T,renderer)):(yield* throwMaps(T,renderer)));m=clone(old);
      // UV already measured on the original 0.5x1.45m drape in .18m tiles.
      // Preserve all geometry, UV, material side and native collision rays.
      m.map=p.map;m.normalMap=p.normal;m.roughnessMap=p.rough;m.bumpMap=null;m.bumpScale=0;
@@ -161,7 +163,7 @@
      // Only the actual known cabinet board colours within original
      // footprint; books, model car, plants, and other décor excluded.
      if(pos.x>=1.69&&pos.x<=3.11&&pos.z>=4.09&&pos.z<=4.51&&pos.y>=-.01&&pos.y<=.70&&['6589a1','44647a'].includes(hex)){
-      const s=cabinetSpan(T,o),p=paint[s.axis]||(paint[s.axis]=paintedWood(T,renderer,s.axis)),uv=uvSpan(o),repeat=[s.span[0]/(p.tile[0]*uv[0]),s.span[1]/(p.tile[1]*uv[1])];
+      const s=cabinetSpan(T,o),p=paint[s.axis]||(paint[s.axis]=(yield* paintedWood(T,renderer,s.axis))),uv=uvSpan(o),repeat=[s.span[0]/(p.tile[0]*uv[0]),s.span[1]/(p.tile[1]*uv[1])];
       const seed=Math.round(pos.x*1731+pos.y*1139+pos.z*641),offset=[hash(seed,15,37),hash(seed,22,41)];
       m=clone(old);m.map=cloneTexture(p.map,repeat,offset);m.normalMap=cloneTexture(p.normal,repeat,offset);m.roughnessMap=cloneTexture(p.rough,repeat,offset);
       m.color.setHex(hex==='44647a'?0x46525a:0x748a96);m.metalness=0;m.roughness=.80;m.envMapIntensity=hex==='44647a'?.20:.30;m.normalScale.set(.68,.68);
@@ -172,8 +174,10 @@
     if(m){m.needsUpdate=true;next.push(m);}else next.push(old);
    }
    o.material=Array.isArray(o.material)?next:next[0];
-  });
+  }
   world.root.userData.ep01ReferenceTextiles6=report;return report;
  }
- root.EP01ReferenceTextiles6={apply};
+ function apply(T,world,scene,renderer,opt={}){return drain(applySteps(T,world,scene,renderer,opt));}
+ async function applyAsync(T,world,scene,renderer,opt={},yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0))){return await drainAsync(applySteps(T,world,scene,renderer,opt),yieldTask);}
+ root.EP01ReferenceTextiles6={apply,applyAsync};
 })(window);

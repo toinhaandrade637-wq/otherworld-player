@@ -1,0 +1,199 @@
+{
+  "scope": "Actual source localURL/entryURL constructors, real current catalog; 37 query cases x all catalog rows each; only exact terminal settle flag newly forwarded; existing doorSamples and deskWood exact options preserved; existing renderProbe behavior preserved exactly and all unrelated flag forwarding refused. No browser or child renderer claim.",
+  "passed": true,
+  "baseline": "376a0732075cbabbee3927f80838116980b995a980652dc35b78684f5587da5f",
+  "candidate": "21ddd7a6bd35f3c812079c9428d73ae89c3fe487c00f50f1d758fd6d0d6a4308",
+  "catalogRows": 10,
+  "urlCases": 370,
+  "ep01CasesChanged": 6,
+  "forwardedNewValues": 6,
+  "invalidSourceRejected": 6,
+  "plannedRejected": true,
+  "examples": [
+    {
+      "query": "?catGait=settle&doorSamples=metric&deskWood=widegrain",
+      "expected": "?v=ep01-r31-20261230&doorSamples=metric&deskWood=widegrain&catGait=settle",
+      "actual": "?v=ep01-r31-20261230&doorSamples=metric&deskWood=widegrain&catGait=settle"
+    },
+    {
+      "query": "?catGait=settle&doorSamples=metric&deskWood=Widegrain",
+      "expected": "?v=ep01-r31-20261230&doorSamples=metric&catGait=settle",
+      "actual": "?v=ep01-r31-20261230&doorSamples=metric&catGait=settle"
+    },
+    {
+      "query": "?catGait=settle&doorSamples=metric&doorSamples=metric",
+      "expected": "?v=ep01-r31-20261230&catGait=settle",
+      "actual": "?v=ep01-r31-20261230&catGait=settle"
+    },
+    {
+      "query": "?catGait=settle&deskWood=widegrain&deskWood=widegrain",
+      "expected": "?v=ep01-r31-20261230&catGait=settle",
+      "actual": "?v=ep01-r31-20261230&catGait=settle"
+    },
+    {
+      "query": "?catGait=settle&catTerrain=rearClear&doorSamples=metric&deskWood=widegrain",
+      "expected": "?v=ep01-r31-20261230&doorSamples=metric&deskWood=widegrain",
+      "actual": "?v=ep01-r31-20261230&doorSamples=metric&deskWood=widegrain"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear&doorSamples=metric&deskWood=widegrain",
+      "expected": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear&doorSamples=metric&deskWood=widegrain",
+      "actual": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear&doorSamples=metric&deskWood=widegrain"
+    },
+    {
+      "query": "?catGait=settle",
+      "expected": "?v=ep01-r31-20261230&catGait=settle",
+      "actual": "?v=ep01-r31-20261230&catGait=settle"
+    },
+    {
+      "query": "?catGait=Settle",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=settle&catTerrain=",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=settle&catTerrain=rearClear",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=settle&catGait=settle",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=settle&catGait=route",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=settle&chairCane=weave&eggFinish=satin&renderProbe=1&evil=1",
+      "expected": "?v=ep01-r31-20261230&renderProbe=1&chairCane=weave&eggFinish=satin&catGait=settle",
+      "actual": "?v=ep01-r31-20261230&renderProbe=1&chairCane=weave&eggFinish=satin&catGait=settle"
+    },
+    {
+      "query": "",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?renderProbe=1",
+      "expected": "?v=ep01-r31-20261230&renderProbe=1",
+      "actual": "?v=ep01-r31-20261230&renderProbe=1"
+    },
+    {
+      "query": "?renderProbe=0",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?renderProbe=1&renderProbe=0",
+      "expected": "?v=ep01-r31-20261230&renderProbe=1",
+      "actual": "?v=ep01-r31-20261230&renderProbe=1"
+    },
+    {
+      "query": "?chairCane=weave",
+      "expected": "?v=ep01-r31-20261230&chairCane=weave",
+      "actual": "?v=ep01-r31-20261230&chairCane=weave"
+    },
+    {
+      "query": "?eggFinish=satin",
+      "expected": "?v=ep01-r31-20261230&eggFinish=satin",
+      "actual": "?v=ep01-r31-20261230&eggFinish=satin"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear",
+      "expected": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?catTerrain=rearClear&catGait=route",
+      "expected": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear&renderProbe=1&grade=2&photoPass=direct&guard=instanced&v=evil&evil=1",
+      "expected": "?v=ep01-r31-20261230&renderProbe=1&chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r31-20261230&renderProbe=1&chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?chairCane=weave&chairCane=weave",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?chairCane=weave&chairCane=other",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?eggFinish=satin&eggFinish=other",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?chairCane=Weave&eggFinish=Satin",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?chairCane=weave%26other=1&eggFinish=satin%20",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=route",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catTerrain=rearClear",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=route&catTerrain=other",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=other&catTerrain=rearClear",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=route&catGait=route&catTerrain=rearClear",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear&catTerrain=other",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=route%20&catTerrain=rearClear",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear&chairCane=bad&foo=https://example.com/path",
+      "expected": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r31-20261230&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?grade=2&photoPass=direct&catShape=legacy&guardHairs=0&renderProbe=false",
+      "expected": "?v=ep01-r31-20261230",
+      "actual": "?v=ep01-r31-20261230"
+    },
+    {
+      "query": "?chairCane=weave&eggFinish=&catGait=route&catTerrain=rearclear",
+      "expected": "?v=ep01-r31-20261230&chairCane=weave",
+      "actual": "?v=ep01-r31-20261230&chairCane=weave"
+    }
+  ]
+}

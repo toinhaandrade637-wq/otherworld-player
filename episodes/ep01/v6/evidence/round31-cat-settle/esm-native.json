@@ -1,0 +1,135 @@
+{
+  "scope": "Exact combined R31 current candidate public-source actual ESM imports for seven loader URLs and transitive versioned imports, no model parse/browser. All nonlegacy main cache keys match actual source SHA prefix; current diagnostic source preserved separately.",
+  "rows": [
+    {
+      "query": "./vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js?v=settle-9d6b996fabc7",
+      "sha256": "9d6b996fabc7b555426860ae98d91a5ab9a7509f1cdb9b2939f3c024a2901131",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-retarget-support-terminal-settle.js?v=4d0871c9d1d2",
+          "sha256": "4d0871c9d1d2b40f1e9a9d958e7cdde9c59919693f1e3392f77ae706c4d8eb57",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "createCatWalkSupport"
+          ]
+        },
+        {
+          "query": "./cat-retarget-transport.js?v=3c4320a9cd24",
+          "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "loadCatRetargetTransport",
+            "reportCatRetargetProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "./vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js?v=rear-clear-v6-ad8ec826a5f8",
+      "sha256": "ad8ec826a5f83feb4de61acdd793a0b69c28365ee94a9875429e48ce40358117",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-retarget-support-route-terrain-rear-clearance.js?v=1b5390ec68c2",
+          "sha256": "1b5390ec68c255a23dae8f27106498c035319c9408526416ea6b42b8039aa862",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "createCatWalkSupport",
+            "directorGait",
+            "directorTerrainHeight",
+            "renderedTerrainFloor"
+          ]
+        },
+        {
+          "query": "./cat-retarget-transport.js?v=3c4320a9cd24",
+          "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "loadCatRetargetTransport",
+            "reportCatRetargetProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-076d147f69f5",
+      "sha256": "076d147f69f5bd19500677e6676d3f1ba1480b869b37aefee0dd4888ea2885f5",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-retarget-transport.js?v=3c4320a9cd24",
+          "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "loadCatRetargetTransport",
+            "reportCatRetargetProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-8fd76cc43863",
+      "sha256": "8fd76cc438636d1bb81270198936effb74a0018e841917b8126951ae06b7206d",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-retarget-transport.js?v=3c4320a9cd24",
+          "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "loadCatRetargetTransport",
+            "reportCatRetargetProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=turn-52cba33f4196",
+      "sha256": "52cba33f419664e4ff973a2717bd771aaed69af55ec49726bd8589d5a7295d52",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-retarget-transport.js?v=3c4320a9cd24",
+          "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "loadCatRetargetTransport",
+            "reportCatRetargetProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-23c71e4eaaae",
+      "sha256": "23c71e4eaaae2ba04d9ad56b19a3f3a96b2d5528c4045426022404ac0758d994",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-retarget-transport.js?v=3c4320a9cd24",
+          "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+          "legacyHistoricalCacheKey": false,
+          "exports": [
+            "loadCatRetargetTransport",
+            "reportCatRetargetProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "sha256": "d467c50bd85fa6f5c965fb7a0adb1d4a8ec4d284ad511f76390fd9ab9b5345bf",
+      "actualLoadCatExport": true,
+      "transitiveVersionedImports": [
+        {
+          "query": "./cat-shortcoat.js?v=20261229-physical6",
+          "sha256": "36d9435ceaf553992264bd589ee291776ef5efd435b768b90373fa8a783a1465",
+          "legacyHistoricalCacheKey": true,
+          "exports": [
+            "applyShortcoatMorph"
+          ]
+        }
+      ]
+    }
+  ]
+}

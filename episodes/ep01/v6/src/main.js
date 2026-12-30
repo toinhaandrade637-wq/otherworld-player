@@ -67,6 +67,7 @@
   const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
   const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
   const useRearClearance=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="rearClear";
+  const useTerminalSettle=useDomesticCat&&new URLSearchParams(location.search).getAll("catGait").length===1&&new URLSearchParams(location.search).get("catGait")==="settle"&&new URLSearchParams(location.search).getAll("catTerrain").length===0;
   const useTurnGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="turn";
   // Transport callbacks are informational only. With optional boot overlap
   // do not replace the visible room-texture label until cat-assets is active.
@@ -85,7 +86,7 @@
     };
     await bootStage('cat-'+event.phase,labels[event.phase]||'正在载入狸花猫与骨骼…');
   }
-  async function loadRiggedCat(){return await (await import(useRearClearance?"./vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js?v=rear-clear-v6-ad8ec826a5f8":useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-076d147f69f5":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-8fd76cc43863":useTurnGait?"./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=turn-52cba33f4196":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-23c71e4eaaae":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&new URLSearchParams(location.search).get("catProgress")!=="0"?catBootProgress:null);}
+  async function loadRiggedCat(){return await (await import(useTerminalSettle?"./vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js?v=settle-9d6b996fabc7":useRearClearance?"./vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js?v=rear-clear-v6-ad8ec826a5f8":useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-076d147f69f5":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-8fd76cc43863":useTurnGait?"./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=turn-52cba33f4196":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-23c71e4eaaae":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&new URLSearchParams(location.search).get("catProgress")!=="0"?catBootProgress:null);}
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -183,8 +184,21 @@
   const doorSeal=doorRevision==='4'&&doorQuery.get('seal')==='1'?window.EP01DoorMeetingSeal?.apply(T,world):null;
   const finishQuery=new URLSearchParams(location.search);
   await bootStage('materials','正在生成木纹、织物与墙面材质…');
-  const referenceFinish=finishQuery.get("finish")!=="0"?window.EP01ReferenceFinish5?.apply(T,world,scene,renderer):null;
-  const referenceTextiles=finishQuery.get("finish")!=="0"?window.EP01ReferenceTextiles6?.apply(T,world,scene,renderer,{cabinet:finishQuery.get("cabinet")==="1"}):null;
+  const finishEnabled=finishQuery.get('finish')!=='0';
+  // Yield a real rendering opportunity between byte-identical texture rows.
+  const finishYield=()=>typeof globalThis.scheduler?.yield==='function'?globalThis.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0));
+  async function requireFinish(provider,opt,stage,label){
+    if(!finishEnabled)return null;
+    try{
+      if(typeof provider?.applyAsync!=='function')throw Error('Required async material module unavailable: '+stage);
+      const report=await provider.applyAsync(T,world,scene,renderer,opt,finishYield);
+      if(!report?.ok)throw Error('Required material stage did not complete: '+stage);
+      return report;
+    }catch(e){setBootLabel(stage+'-failed',label);throw e;}
+  }
+  const referenceFinish=await requireFinish(window.EP01ReferenceFinish5,{},'materials','木纹与墙面材质未能载入，请刷新后重试。');
+  await bootStage('textiles','正在生成沙发披毯与真实织物材质…');
+  const referenceTextiles=await requireFinish(window.EP01ReferenceTextiles6,{cabinet:finishQuery.get('cabinet')==='1'},'textiles','沙发与织物材质未能载入，请刷新后重试。');
   const envelopeProvider=finishQuery.get('woven')==='1'?window.EP01Envelope7b:window.EP01Envelope7;
   await bootStage('envelope','正在整理墙面、庭院与装饰…');
   const referenceEnvelope=finishQuery.get('envelope')!=='0'?envelopeProvider?.apply(T,world,scene,renderer,{woven:finishQuery.get('woven')==='1',concrete:finishQuery.get('concrete')!=='0',floor:finishQuery.get('floor')!=='0'}):null;

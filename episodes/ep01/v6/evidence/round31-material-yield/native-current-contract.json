@@ -1,0 +1,546 @@
+{
+  "scope": "Current actual production main stage extracted and native instrumented asynchronous execution; no full world, shader or browser claims. Real candidate module hashes match independently tested source and synchronous API remains available.",
+  "main": "c974fb834d2c0011b72fee1150e2cbdaf235b217f109e712c74a43e8b4a70c28",
+  "grade5": "1bbe8f734761214d58fd70b1f1087b0cfa26707c23f0333efa673a1366a37fe4",
+  "grade6": "07e5e1216cebc66dbd4d52cdb66376b8d3c0688774c6ff71d1f5cbfb23ff2c55",
+  "results": [
+    {
+      "query": "?cabinet=1",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": {
+        "referenceFinish": {
+          "ok": true,
+          "kind": "finish"
+        },
+        "referenceTextiles": {
+          "ok": true,
+          "kind": "textiles"
+        }
+      },
+      "error": null,
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "stage",
+          "textiles"
+        ],
+        [
+          "textiles",
+          "begin",
+          {
+            "cabinet": true
+          }
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "textiles",
+          "yielded"
+        ],
+        [
+          "textiles",
+          "end"
+        ]
+      ]
+    },
+    {
+      "query": "?cabinet=1",
+      "scheduler": "fallback",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": {
+        "referenceFinish": {
+          "ok": true,
+          "kind": "finish"
+        },
+        "referenceTextiles": {
+          "ok": true,
+          "kind": "textiles"
+        }
+      },
+      "error": null,
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "timer-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "stage",
+          "textiles"
+        ],
+        [
+          "textiles",
+          "begin",
+          {
+            "cabinet": true
+          }
+        ],
+        [
+          "timer-yield"
+        ],
+        [
+          "textiles",
+          "yielded"
+        ],
+        [
+          "textiles",
+          "end"
+        ]
+      ]
+    },
+    {
+      "query": "?finish=0&cabinet=1",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": {
+        "referenceFinish": null,
+        "referenceTextiles": null
+      },
+      "error": null,
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "stage",
+          "textiles"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "finish",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": null,
+      "error": "Error: intentional-finish",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "failureLabel",
+          "materials-failed",
+          "木纹与墙面材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "finish",
+      "out": null,
+      "error": "Error: Required material stage did not complete: materials",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "failureLabel",
+          "materials-failed",
+          "木纹与墙面材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "EP01ReferenceFinish5",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": null,
+      "error": "Error: Required async material module unavailable: materials",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "failureLabel",
+          "materials-failed",
+          "木纹与墙面材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "EP01ReferenceFinish5",
+      "reportBad": "",
+      "out": null,
+      "error": "Error: Required async material module unavailable: materials",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "failureLabel",
+          "materials-failed",
+          "木纹与墙面材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "textiles",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": null,
+      "error": "Error: intentional-textiles",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "stage",
+          "textiles"
+        ],
+        [
+          "textiles",
+          "begin",
+          {
+            "cabinet": false
+          }
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "textiles",
+          "yielded"
+        ],
+        [
+          "failureLabel",
+          "textiles-failed",
+          "沙发与织物材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "",
+      "reportBad": "textiles",
+      "out": null,
+      "error": "Error: Required material stage did not complete: textiles",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "stage",
+          "textiles"
+        ],
+        [
+          "textiles",
+          "begin",
+          {
+            "cabinet": false
+          }
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "textiles",
+          "yielded"
+        ],
+        [
+          "textiles",
+          "end"
+        ],
+        [
+          "failureLabel",
+          "textiles-failed",
+          "沙发与织物材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "EP01ReferenceTextiles6",
+      "methodMissing": "",
+      "reportBad": "",
+      "out": null,
+      "error": "Error: Required async material module unavailable: textiles",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "stage",
+          "textiles"
+        ],
+        [
+          "failureLabel",
+          "textiles-failed",
+          "沙发与织物材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "",
+      "methodMissing": "EP01ReferenceTextiles6",
+      "reportBad": "",
+      "out": null,
+      "error": "Error: Required async material module unavailable: textiles",
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "finish",
+          "begin",
+          {}
+        ],
+        [
+          "scheduler-yield"
+        ],
+        [
+          "finish",
+          "yielded"
+        ],
+        [
+          "finish",
+          "end"
+        ],
+        [
+          "stage",
+          "textiles"
+        ],
+        [
+          "failureLabel",
+          "textiles-failed",
+          "沙发与织物材质未能载入，请刷新后重试。"
+        ]
+      ]
+    },
+    {
+      "query": "?finish=0",
+      "scheduler": "available",
+      "fail": "",
+      "moduleMissing": "EP01ReferenceFinish5",
+      "methodMissing": "EP01ReferenceTextiles6",
+      "reportBad": "",
+      "out": {
+        "referenceFinish": null,
+        "referenceTextiles": null
+      },
+      "error": null,
+      "events": [
+        [
+          "stage",
+          "materials"
+        ],
+        [
+          "stage",
+          "textiles"
+        ]
+      ]
+    }
+  ],
+  "portalCases": [
+    {
+      "scenario": "normal",
+      "accepted": true,
+      "ready": false,
+      "posterHidden": false,
+      "text": "static · 木纹与墙面材质未能载入，请刷新后重试。"
+    },
+    {
+      "scenario": "spoofSource",
+      "accepted": false,
+      "ready": false,
+      "posterHidden": false,
+      "text": "before"
+    },
+    {
+      "scenario": "wrongOrigin",
+      "accepted": false,
+      "ready": false,
+      "posterHidden": false,
+      "text": "before"
+    },
+    {
+      "scenario": "wrongScene",
+      "accepted": false,
+      "ready": false,
+      "posterHidden": false,
+      "text": "before"
+    },
+    {
+      "scenario": "alreadyReady",
+      "accepted": false,
+      "ready": true,
+      "posterHidden": false,
+      "text": "before"
+    },
+    {
+      "scenario": "errorState",
+      "accepted": false,
+      "ready": false,
+      "posterHidden": false,
+      "text": "before"
+    },
+    {
+      "scenario": "hiddenPoster",
+      "accepted": true,
+      "ready": false,
+      "posterHidden": true,
+      "text": "before"
+    },
+    {
+      "scenario": "falseStatusType",
+      "accepted": false,
+      "ready": false,
+      "posterHidden": false,
+      "text": "before"
+    }
+  ]
+}

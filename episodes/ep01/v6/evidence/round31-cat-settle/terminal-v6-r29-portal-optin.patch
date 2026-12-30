@@ -1,0 +1,9 @@
+diff --git a/portal.js b/portal.js
+--- a/portal.js
++++ b/portal.js
+@@ -60,4 +60,5 @@
+         if (exact('chairCane', 'weave')) url.searchParams.set('chairCane', 'weave');
+         if (exact('eggFinish', 'satin')) url.searchParams.set('eggFinish', 'satin');
++        if (exact('catGait', 'settle') && query.getAll('catTerrain').length === 0) url.searchParams.set('catGait', 'settle');
+         if (exact('catGait', 'route') && exact('catTerrain', 'rearClear')) {
+           url.searchParams.set('catGait', 'route');

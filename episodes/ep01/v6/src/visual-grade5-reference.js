@@ -18,15 +18,17 @@
   const at=(i,j)=>hash((i%nx+nx)%nx,(j%ny+ny)%ny,seed);
   return mix(mix(at(i,j),at(i+1,j),a),mix(at(i,j+1),at(i+1,j+1),a),b);
  }
+ function drain(work){let next;do{next=work.next();}while(!next.done);return next.value;}
+ async function drainAsync(work,yieldTask){let next;do{next=work.next();if(!next.done)await yieldTask(next.value);}while(!next.done);return next.value;}
  const rgba=(a,i,r,g,b)=>{const q=i*4;a[q]=clamp(Math.round(r),0,255);a[q+1]=clamp(Math.round(g),0,255);a[q+2]=clamp(Math.round(b),0,255);a[q+3]=255;};
  function tex(T,renderer,w,h,data,color,name){
   const q=new T.DataTexture(data,w,h,T.RGBAFormat,T.UnsignedByteType);q.name=name;q.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;
   q.wrapS=q.wrapT=T.RepeatWrapping;q.magFilter=T.LinearFilter;q.minFilter=T.LinearMipmapLinearFilter;q.generateMipmaps=true;q.anisotropy=Math.min(12,renderer?.capabilities?.getMaxAnisotropy?.()||8);q.needsUpdate=true;return q;
  }
- function palette(T,renderer,kind){
+ function* palette(T,renderer,kind){
   const [N,M,tw,th]=kind==='cord'? [512,512,.125,.125]:kind==='stone'?[1024,1024,.42,.31]:[512,512,.25,.25];
   const C=new Uint8Array(N*M*4),R=new Uint8Array(N*M*4),D=new Uint8Array(N*M*4),hf=new Float32Array(N*M);
-  for(let y=0;y<M;y++)for(let x=0;x<N;x++){
+  for(let y=0;y<M;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<N;x++){
    let u=(x+.5)/N,v=(y+.5)/M,k=y*N+x,r,g,b,h,rough;
    if(kind==='cord'){
     // Mother crop has ~40–50 chunky soft wales over the 1m chair.
@@ -75,13 +77,13 @@
     r=g=b=a;h=(wood-.5)*.000045+(fine-.5)*.000015;rough=215+(wood-.5)*15+(fine-.5)*8;
    }
    hf[k]=h;rgba(C,k,r,g,b);rgba(R,k,rough,rough,rough);
-  }
-  for(let y=0;y<M;y++)for(let x=0;x<N;x++){const k=y*N+x,a=hf[y*N+(x+N-1)%N],b=hf[y*N+(x+1)%N],c=hf[((y+M-1)%M)*N+x],d=hf[((y+1)%M)*N+x];let nx=-(b-a)/(2*tw/N),ny=-(d-c)/(2*th/M),l=Math.hypot(nx,ny,1);rgba(D,k,128+127*nx/l,128+127*ny/l,128+127/l);}
+  }}
+  for(let y=0;y<M;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<N;x++){const k=y*N+x,a=hf[y*N+(x+N-1)%N],b=hf[y*N+(x+1)%N],c=hf[((y+M-1)%M)*N+x],d=hf[((y+1)%M)*N+x];let nx=-(b-a)/(2*tw/N),ny=-(d-c)/(2*th/M),l=Math.hypot(nx,ny,1);rgba(D,k,128+127*nx/l,128+127*ny/l,128+127/l);}}
   return {tile:[tw,th],pixels:[N,M],map:tex(T,renderer,N,M,C,true,'EP01 '+kind+' albedo'),normal:tex(T,renderer,N,M,D,false,'EP01 '+kind+' actual-height normal'),rough:tex(T,renderer,N,M,R,false,'EP01 '+kind+' roughness')};
  }
- function diffuser(T,renderer,width,height){
+ function* diffuser(T,renderer,width,height){
   const N=1024,M=512,pitch=.038,C=new Uint8Array(N*M*4),cycles=width/pitch;
-  for(let y=0;y<M;y++)for(let x=0;x<N;x++){
+  for(let y=0;y<M;y++){if(y>0&&y%8===0)yield "texture rows";for(let x=0;x<N;x++){
    const u=(x+.5)/N,v=(y+.5)/M,k=y*N+x,phase=u*cycles*2*Math.PI;
    // Reference FFT: ~6px in the original near 240px panel = ~40 ribs;
    // physical plate width ~1.63m -> 38–41mm pitch. Current 4.6mm pitch
@@ -91,32 +93,33 @@
    const f=.962-.10*Math.exp(-edge/.064)+.052*Math.cos(phase)+.007*Math.cos(phase*2)+(noise(u,v,21,14,211)-.5)*.015;
    const r=clamp(f,0,1);
    rgba(C,k,255*Math.pow(r,1/2.2),255*Math.pow(r*.996,1/2.2),255*Math.pow(r*.988,1/2.2));
-  }
+  }}
   const q=tex(T,renderer,N,M,C,true,'EP01 38mm ribbed translucent panel');q.wrapS=q.wrapT=T.ClampToEdgeWrapping;return q;
  }
  function clone(old){const m=old.clone();m.onBeforeCompile=old.onBeforeCompile;m.customProgramCacheKey=old.customProgramCacheKey;return m;}
  function shaderPreserved(a,b){return a.onBeforeCompile===b.onBeforeCompile&&a.customProgramCacheKey===b.customProgramCacheKey;}
- function apply(T,world,scene,renderer,opt={}){
+ function* applySteps(T,world,scene,renderer,opt={}){
   if(!world?.root)return{ok:false};if(world.root.userData.ep01ReferenceFinish5)return world.root.userData.ep01ReferenceFinish5;
   const report={ok:true,version:'reference-finish-v1',geometryChanged:false,lightSourcesChanged:false,ceilingPanels:0,corduroyPanels:0,corduroySeams:0,stonePedestals:0,optionalCabinet:0,materials:[]};
   const texs={},cache=new Map();let pane=null;
-  world.root.traverse(o=>{
-   if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh)return;
+  const nodes=[];world.root.traverse(o=>nodes.push(o));
+  for(const o of nodes){
+   if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh)continue;
    const old=Array.isArray(o.material)?o.material:[o.material];let kind=null;
    if(o.name==='glazedCeilingPanel'){
     const p=o.geometry.parameters||{},w=p.width||1.63,h=p.height||2.10;
-    pane=pane||diffuser(T,renderer,w,h);
+    pane=pane||(yield* diffuser(T,renderer,w,h));
     const list=old.map(m=>{if(!m?.isMeshBasicMaterial)return m;const q=clone(m);q.map=pane;q.needsUpdate=true;report.ceilingPanels++;return q;});
-    o.material=Array.isArray(o.material)?list:list[0];return;
+    o.material=Array.isArray(o.material)?list:list[0];continue;
    }
    if(/^corduroy(?:Base|Seat|BackSupport|Back)$/.test(o.name||''))kind='cord';
    else if(/^corduroy(?:FrontSewnDart|SeatSideJoin|BackSideJoin)$/.test(o.name||''))kind='seam';
    else if(o.name==='deskStonePedestal')kind='stone';
    // Optional paint only on exact existing colours and cabinet location.
    if(!kind&&opt.cabinet===true){const pos=o.getWorldPosition(new T.Vector3()),c=old[0]?.color?.getHexString();if(pos.z>4.05&&pos.z<4.55&&['6589a1','44647a'].includes(c))kind='cabinet';else if(o.name==='coloredRackShelf')kind='rack';}
-   if(!kind)return;
-   const list=old.map(m=>{
-    if(!m?.isMeshStandardMaterial)return m;
+   if(!kind)continue;
+   const list=[];for(const m of old){
+    if(!m?.isMeshStandardMaterial){list.push(m);continue;}
     const key=kind+':'+m.uuid;let q=cache.get(key);
     if(!q){
      q=clone(m);
@@ -125,7 +128,7 @@
       q.color.setHex(0x845b54);q.metalness=0;q.roughness=1;q.envMapIntensity=.09;
       if(q.isMeshPhysicalMaterial)q.specularIntensity=.11;
      }else{
-      const family=kind==='cord'?'cord':kind==='stone'?'stone':'paint',p=texs[family]||(texs[family]=palette(T,renderer,family));
+      const family=kind==='cord'?'cord':kind==='stone'?'stone':'paint',p=texs[family]||(texs[family]=(yield* palette(T,renderer,family)));
       q.map=p.map;q.normalMap=p.normal;q.roughnessMap=p.rough;q.bumpMap=null;q.bumpScale=0;
       if(kind==='cord'){
        // Retain existing darker lower cushion tint and sewn geometry.
@@ -142,12 +145,14 @@
      q.name='EP01_refinish_'+kind+'_'+(m.name||o.name);q.needsUpdate=true;cache.set(key,q);
     }
     if(kind==='cord')report.corduroyPanels++;else if(kind==='seam')report.corduroySeams++;else if(kind==='stone')report.stonePedestals++;else report.optionalCabinet++;
-    report.materials.push({object:o.name,original:m.name,kind,sidePreserved:m.side===q.side,shaderPreserved:shaderPreserved(m,q),vertexColorsPreserved:m.vertexColors===q.vertexColors});return q;
-   });
+    report.materials.push({object:o.name,original:m.name,kind,sidePreserved:m.side===q.side,shaderPreserved:shaderPreserved(m,q),vertexColorsPreserved:m.vertexColors===q.vertexColors});list.push(q);
+   }
    o.material=Array.isArray(o.material)?list:list[0];
-  });
+  }
   report.physical={ceilingPitchMm:38,corduroyPitchMm:.125/6*1000,stoneTileMetres:[.42,.31],textureFamilies:Object.fromEntries(Object.entries(texs).map(([k,v])=>[k,{tile:v.tile,pixels:v.pixels}]))};
   world.root.userData.ep01ReferenceFinish5=report;return report;
  }
- root.EP01ReferenceFinish5={apply};
+ function apply(T,world,scene,renderer,opt={}){return drain(applySteps(T,world,scene,renderer,opt));}
+ async function applyAsync(T,world,scene,renderer,opt={},yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0))){return await drainAsync(applySteps(T,world,scene,renderer,opt),yieldTask);}
+ root.EP01ReferenceFinish5={apply,applyAsync};
 })(window);

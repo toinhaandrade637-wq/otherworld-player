@@ -1,0 +1,114 @@
+{
+  "scope": "Actual Three DataTexture/MeshStandard/Physical material source methods on faithful named-surface fixture, not full room and not GPU. Source digest equality includes every final RGBA byte, sampler state, independent UV transforms, source aliasing, geometry arrays and reports. Low-load Node timing uses setImmediate for async segment scheduling.",
+  "passed": true,
+  "all": [
+    {
+      "optional": false,
+      "baseline": [
+        {
+          "wallMs": 5600.923,
+          "cpuMs": 5818.622,
+          "longestSegmentMs": 5600.917,
+          "segments": 1,
+          "peakRSS": 80470016,
+          "peakArrayBuffers": 22192839,
+          "beforeRSS": 47198208,
+          "beforeArrayBuffers": 172743,
+          "afterArrayBuffers": 22192839
+        },
+        {
+          "wallMs": 796.896,
+          "cpuMs": 894.883,
+          "longestSegmentMs": 796.894,
+          "segments": 1,
+          "peakRSS": 96714752,
+          "peakArrayBuffers": 34775751,
+          "beforeRSS": 80470016,
+          "beforeArrayBuffers": 22192839,
+          "afterArrayBuffers": 34775751
+        }
+      ],
+      "candidate": [
+        {
+          "wallMs": 4189.182,
+          "cpuMs": 4395.703,
+          "longestSegmentMs": 190.8,
+          "segments": 444,
+          "peakRSS": 93360128,
+          "peakArrayBuffers": 22192839,
+          "beforeRSS": 68718592,
+          "beforeArrayBuffers": 172743,
+          "afterArrayBuffers": 22192839
+        },
+        {
+          "wallMs": 2292.188,
+          "cpuMs": 2468.416,
+          "longestSegmentMs": 122.938,
+          "segments": 255,
+          "peakRSS": 106336256,
+          "peakArrayBuffers": 34775751,
+          "beforeRSS": 93360128,
+          "beforeArrayBuffers": 22192839,
+          "afterArrayBuffers": 34775751
+        }
+      ],
+      "sourceCount": 11,
+      "contentSHA": "5b07dd8e3574855bd8dc96d30b8f7602353bec4d27cbe75593eaab203dfed7f4",
+      "reportSHA": "77ede570f2e5886ebe5e86391742884c57c9862cf9bef0f382d4c1a3e87b4faa"
+    },
+    {
+      "optional": true,
+      "baseline": [
+        {
+          "wallMs": 3722.831,
+          "cpuMs": 3914.613,
+          "longestSegmentMs": 3722.827,
+          "segments": 1,
+          "peakRSS": 102592512,
+          "peakArrayBuffers": 26387143,
+          "beforeRSS": 73043968,
+          "beforeArrayBuffers": 172743,
+          "afterArrayBuffers": 26387143
+        },
+        {
+          "wallMs": 483.557,
+          "cpuMs": 597.125,
+          "longestSegmentMs": 483.554,
+          "segments": 1,
+          "peakRSS": 119762944,
+          "peakArrayBuffers": 42115783,
+          "beforeRSS": 102592512,
+          "beforeArrayBuffers": 26387143,
+          "afterArrayBuffers": 42115783
+        }
+      ],
+      "candidate": [
+        {
+          "wallMs": 4838.196,
+          "cpuMs": 4932.467,
+          "longestSegmentMs": 160.107,
+          "segments": 570,
+          "peakRSS": 107503616,
+          "peakArrayBuffers": 26387143,
+          "beforeRSS": 79060992,
+          "beforeArrayBuffers": 172743,
+          "afterArrayBuffers": 26387143
+        },
+        {
+          "wallMs": 323.009,
+          "cpuMs": 412.353,
+          "longestSegmentMs": 22.957,
+          "segments": 266,
+          "peakRSS": 124411904,
+          "peakArrayBuffers": 42115783,
+          "beforeRSS": 107503616,
+          "beforeArrayBuffers": 26387143,
+          "afterArrayBuffers": 42115783
+        }
+      ],
+      "sourceCount": 14,
+      "contentSHA": "3d1943b2a3134969391e2c704102f47aabfadd07471f930515d88dc101cb011a",
+      "reportSHA": "5217ec521773f216de4e3226a2b4aa2b171c5dfcf378f01b4ba65e86c9ade242"
+    }
+  ]
+}

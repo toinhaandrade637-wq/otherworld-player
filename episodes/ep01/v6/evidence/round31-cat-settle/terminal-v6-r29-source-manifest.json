@@ -1,0 +1,19 @@
+{
+  "baseCommit": "2bfba555ec50e34c2eb14efea1f125b8309728b9",
+  "assetGitTree": "b9ba9ec109c3547a6976a5ebbfd26cc308f693ae",
+  "scope": "isolated R29 source integration plus explicit optional terminal and portal patches; default cat loader, story, stage, actual shared actor and tabby material preserved",
+  "sha256": {
+    "episodes/ep01/v6/src/main.js": "b7ac20b55b2c6e8b626bce18c805ea80b07f3ed7ed0f8b55da147402322edf63",
+    "episodes/ep01/v6/src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "episodes/ep01/v6/src/stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "episodes/ep01/v6/src/layout.js": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e",
+    "episodes/ep01/v6/src/world.js": "f5b11663eeadbeabf3e7921b5427331a8272a0c0f45f9b9c9f6d7bfde7216c28",
+    "episodes/ep01/v6/src/visual-grade4-details.js": "77e154489c4f54171e7a4318359e6666db5dcf364949691a4d0769fd5ca226fd",
+    "episodes/ep01/v6/src/tabby-domestic.js": "910400bcf1b6d931043ae27cf7f627467c9a03f2fe7064328086155673fbe333",
+    "episodes/ep07/v38/src/characters.js": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208",
+    "episodes/ep01/v6/src/vendor/rigged-cat-short-hair-v37-paper-candidate.js": "23c71e4eaaae2ba04d9ad56b19a3f3a96b2d5528c4045426022404ac0758d994",
+    "episodes/ep01/v6/src/vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js": "9d6b996fabc7b555426860ae98d91a5ab9a7509f1cdb9b2939f3c024a2901131",
+    "episodes/ep01/v6/src/vendor/cat-retarget-support-terminal-settle.js": "4d0871c9d1d2b40f1e9a9d958e7cdde9c59919693f1e3392f77ae706c4d8eb57",
+    "portal.js": "f2461ac626cbcb1c22e67460a7e07295190a3f868ef8e3acc2a6c40a2717231e"
+  }
+}

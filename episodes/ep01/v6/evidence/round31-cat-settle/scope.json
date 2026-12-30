@@ -1,0 +1,92 @@
+{
+  "baseCommit": "2bfba555ec50e34c2eb14efea1f125b8309728b9",
+  "scope": "exact R29 production ESM actual V37 default vs isolated terminal opt-in; 82 stage visits plus 25 actual full-room checks. No GPU, no whole dynamic animal mass or full game acceptance. No source published by this worker.",
+  "metrics": {
+    "stageSamples": 82,
+    "threeAnchorCoreSamples": 46,
+    "threeAnchorBaselineSamples": 2,
+    "threeAnchorCandidateSamples": 46,
+    "maxSupportGapMM": {
+      "default": 45.81447286320385,
+      "candidate": 0.2476195822113843
+    },
+    "medianContactToeDriftMM": {
+      "default": 8.977008692588038,
+      "candidate": 0.01949319502371859
+    },
+    "maxContactToeDriftMM": {
+      "default": 34.08683225456981,
+      "candidate": 0.43508254692755827
+    },
+    "maxAdjacentWholeSkinMM": {
+      "default": 159.07462400739988,
+      "candidate": 40.62091576313894
+    },
+    "reverseBoundaryAt535MM": {
+      "default": 159.07462400739988,
+      "candidate": 8.741681462706149
+    },
+    "pressBoundaryAt536MM": {
+      "default": 115.94215947194846,
+      "candidate": 2.7188270682041895
+    },
+    "earlyChipContacts": {
+      "default": 0,
+      "candidate": 0
+    },
+    "earlyChipPenetration": {
+      "default": 0,
+      "candidate": 0
+    },
+    "prePressGapAt53599MM": 1.4038633002007392,
+    "authoredPressAt536GapMM": -0.044107243195144405,
+    "postPressExactSamples": 11,
+    "outsideOptionalWindowExactSamples": 35,
+    "actualRoomSamples": 25,
+    "taggedMeshes": 347,
+    "extraVisibleVolumetricMeshes": 466,
+    "sixActorAndRoomCrossingsAndContainment": {
+      "default": 0,
+      "candidate": 0
+    },
+    "authoredBezelContactCrossings": {
+      "default": 68,
+      "candidate": 68
+    },
+    "authoredBezelInsideVertices": {
+      "default": 2,
+      "candidate": 2,
+      "maxDepthMM": 0.0495207422811635
+    },
+    "minimumFloorGapMM": {
+      "default": -0.1268485194446181,
+      "candidate": -0.1452207858627227
+    },
+    "rootQuatDrift": 0,
+    "selectorCases": 4540,
+    "portalCases": 310,
+    "explicitLiveExclusionExactSamples": 24
+  },
+  "knownResidual": [
+    "Earlier baseline single-paw phase at 534.9 remains in both; uniform-density displayed closed-skin centroid proxy has transient -4.31mm footprint margin at 535.2 and is not actual dynamic mass balance.",
+    "Largest candidate adjacent movement 40.62mm during active entry at534.86; no huge t535 or t536 discontinuity.",
+    "Actual authored silver bezel contact at t536 and536.02 existing crossing/containment unchanged, NOT zero total collisions.",
+    "Current GPU/multi-angle visual and formal whole game acceptance pending."
+  ],
+  "patchHashes": {
+    "terminal-v6-r29-optin.patch": "24d0b4a91d3489899131883ce3c968dc66212f941f6043371891a0f706717e2e",
+    "terminal-v6-r29-portal-optin.patch": "5fda689f90027d2b5f6d554ea725d546fa05d22a0388232ff4a208859dbd0616"
+  },
+  "integrationR31": {
+    "parent": "ec8a70fd3d240e4d26bf7397018d75fc782811e8",
+    "mainSHA": "c974fb834d2c0011b72fee1150e2cbdaf235b217f109e712c74a43e8b4a70c28",
+    "selectorCases": 4540,
+    "settleCases": 108,
+    "portalCases": 370,
+    "portalChangedEP01Only": 6,
+    "actualESMImports": 7,
+    "historicalFullRoomCommit": "2bfba555ec50e34c2eb14efea1f125b8309728b9",
+    "optionOnly": true,
+    "selectorRawSHA": "86b6481d2dc1adf5d0b96387b07df2cae7fbd31ac47afd888f4c02f0d8e2a277"
+  }
+}
