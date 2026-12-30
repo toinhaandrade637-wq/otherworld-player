@@ -26,7 +26,10 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#bfc9c3');
 scene.fog = new THREE.FogExp2('#b9c4bf', .0072);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .05, 220);
-camera.position.set(-18, 1.72, -28);
+// EP04 starts at the broadcast room, matching the V2 route plan. The player sees
+// the lost-property desk and the first long corridor instead of spawning at the
+// final playground bell frame.
+camera.position.set(-17, 1.72, 4.15);
 let yaw = Math.PI, pitch = -0.04;
 const clock = new THREE.Clock();
 const world = new THREE.Group();
