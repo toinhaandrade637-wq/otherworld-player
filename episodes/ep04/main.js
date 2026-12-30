@@ -428,8 +428,10 @@ function buildCharacters() {
   // Each body part has real thickness, joints and cast shadows. There are no billboard or 2D stand-ins.
   const skin = new THREE.MeshStandardMaterial({ color: '#b97961', roughness: .82, metalness: 0 });
   const skinLight = new THREE.MeshStandardMaterial({ color: '#c88b70', roughness: .8, metalness: 0 });
-  const schoolBlue = new THREE.MeshStandardMaterial({ color: '#355978', roughness: .9, metalness: 0, map: surfaceTexture('#355978', '#90a8b0', 3.5, 3.5), bumpMap: surfaceTexture('#808080', '#b8b8b8', 6, 6), bumpScale: .025 });
-  const coat = new THREE.MeshStandardMaterial({ color: '#25333c', roughness: .92, metalness: 0, map: surfaceTexture('#25333c', '#6c7679', 2.8, 2.8), bumpMap: surfaceTexture('#808080', '#ababab', 5, 5), bumpScale: .018 });
+  const schoolMaps = surfaceTexture('#355978', '#90a8b0', 3.5, 3.5, false, 211);
+  const schoolBlue = new THREE.MeshStandardMaterial({ color: '#355978', roughness: .9, metalness: 0, map: schoolMaps.colorMap, roughnessMap: schoolMaps.roughnessMap, bumpMap: schoolMaps.bumpMap, bumpScale: .025 });
+  const coatMaps = surfaceTexture('#25333c', '#6c7679', 2.8, 2.8, false, 223);
+  const coat = new THREE.MeshStandardMaterial({ color: '#25333c', roughness: .92, metalness: 0, map: coatMaps.colorMap, roughnessMap: coatMaps.roughnessMap, bumpMap: coatMaps.bumpMap, bumpScale: .018 });
   const shirt = new THREE.MeshStandardMaterial({ color: '#d8d6cb', roughness: .88 });
   const hairMat = new THREE.MeshStandardMaterial({ color: '#1b2428', roughness: .94, metalness: 0 });
   const soleMat = new THREE.MeshStandardMaterial({ color: '#181d20', roughness: .82, metalness: .05 });
