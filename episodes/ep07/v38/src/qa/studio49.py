@@ -3,6 +3,7 @@ Uses only HTTP loopback. No screenshots or session files are written by this tes
 """
 from pathlib import Path
 from functools import partial
+import shutil
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os, threading
 from playwright.sync_api import sync_playwright
@@ -72,12 +73,29 @@ if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        candidates=[os.environ.get('CHROMIUM'), p.chromium.executable_path, shutil.which('chromium'), shutil.which('google-chrome'), shutil.which('google-chrome-stable')]
+        def usable_browser(path):
+            if not path:
+                return False
+            q=Path(path)
+            if not q.is_file() or not os.access(q,os.X_OK):
+                return False
+            try:
+                header=q.read_bytes()[:256]
+            except OSError:
+                return False
+            # Debian's managed /usr/bin/chromium shell wrapper can exist while its
+            # target is absent. Do not hand that wrapper to Playwright.
+            return b'Chromium launcher' not in header and not header.startswith(b'#!')
+        executable=next((x for x in candidates if usable_browser(x)),None)
+        if not executable:
+            raise RuntimeError('No usable Chromium executable. Set CHROMIUM to a real browser binary. The managed /usr/bin/chromium wrapper points to a missing /opt/codex/browsers/chromium binary.')
+        b=p.chromium.launch(executable_path=executable,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
         page=b.new_page(viewport={'width':1260,'height':760});errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:print(m.type,m.text[:300]) if m.type=='error' and '404' not in m.text else None)
         page.goto(f'http://127.0.0.1:{server.server_port}/index.html?quality=cpu#ep07')
-        elem=page.wait_for_selector('iframe[data-world-id="ep07"]',timeout=15000)
+        elem=page.wait_for_selector('iframe[data-portal-frame],iframe[data-world-id="ep07"]',timeout=15000)
         check_scene(page,elem.content_frame())
         assert not errors,errors
         b.close()
