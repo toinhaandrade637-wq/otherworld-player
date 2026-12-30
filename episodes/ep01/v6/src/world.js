@@ -1289,7 +1289,8 @@
       const writingDeskStructure=new T.Group();writingDeskStructure.name='writingDeskStructure';add(writingDeskStructure);
       const slab=roundSlab(dw,dd,.058,.143,slabMat,cx,.751,cz,0,writingDeskStructure);slab.name='deskStoneSlab';
       {const g=slab.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,long=dd>=dw;
-       const wideGrain=new URLSearchParams(globalThis.location?.search||'').get('deskWood')==='widegrain';
+       const grainValues=new URLSearchParams(globalThis.location?.search||'').getAll('deskWood');
+       const wideGrain=!(grainValues.length===1&&grainValues[0]==='legacy');
        for(let i=0;i<u.count;i++){const a=long?p.getZ(i):p.getX(i),b=long?p.getX(i):p.getZ(i);
          if(wideGrain){
            // The original wood source is a 12-board oak map. 0.55m across

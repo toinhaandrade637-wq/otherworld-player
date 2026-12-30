@@ -1,0 +1,10 @@
+{
+  "scope": "Actual R32 vs R33 portal URL code using actual current ten-scene catalog. Existing query forwarding and order preserved except approved EP01 exact singleton values. No GPU or renderer claim.",
+  "baseline": "21ddd7a6bd35f3c812079c9428d73ae89c3fe487c00f50f1d758fd6d0d6a4308",
+  "candidate": "8a1464cb7bb4bb4d697ac2845a9996b4a6807d8aed7dd836511085e9fd2c45ff",
+  "total": 260,
+  "changed": 6,
+  "invalidSourceRejected": 6,
+  "plannedRejected": true,
+  "passed": true
+}

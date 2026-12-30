@@ -1,0 +1,17 @@
+--- a/episodes/ep01/v6/src/visual-grade4-details.js
++++ b/episodes/ep01/v6/src/visual-grade4-details.js
+@@ -185,11 +185,12 @@
+      // conserving broad highlight from the existing real window/ceiling.
+      m.roughness=.47;m.envMapIntensity=.67;m.normalScale.set(.95,.95);
+      m.ior=1.50;m.specularIntensity=.83;m.clearcoat=.38;m.clearcoatRoughness=.29;
+-     // Optional vintage satin finish. Preserve the existing real pigment,
++     // Default vintage satin finish; exact prior gloss via legacy. Preserve the existing real pigment,
+      // orange-peel slopes, roughness microfield, dielectric Fresnel and
+      // environment gain. A less polished pigmented polyester gelcoat
+      // has a broad lobe and only a small residual second clearcoat lobe.
+-     if(new URLSearchParams(root.location?.search||'').get('eggFinish')==='satin'){
++     const eggFinishValues=new URLSearchParams(root.location?.search||'').getAll('eggFinish');
++     if(!(eggFinishValues.length===1&&eggFinishValues[0]==='legacy')){
+       m.roughness=.76;m.clearcoat=.09;m.clearcoatRoughness=.58;
+      }
+     }else if(kind==='ivory'){

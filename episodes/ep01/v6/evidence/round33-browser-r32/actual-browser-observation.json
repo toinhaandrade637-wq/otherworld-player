@@ -1,0 +1,55 @@
+{
+ "scope":"Actual deployed R32 opt-in combination scene in one ordinary portal tab, real browser observations. R31 baseline was previously observed on different source; cross-version same-camera qualitative comparisons only, not controlled single-factor same-source A/B, not camera pose/physical gait certification, and not GPU benchmark. No screenshot bytes exported locally.",
+ "commit":"0182b673ae2f58eb4c30f3ceac60dfc7b13359a1",
+ "tree":"900b3cfcd1bcb0e3792dc88c57ed43a0e5376839",
+ "httpExact10":true,
+ "entry":"https://toinhaandrade637-wq.github.io/otherworld-player/?eggFinish=satin&chairCane=weave&doorSamples=metric&deskWood=widegrain&catGait=route&catTerrain=rearClear#ep01",
+ "actualObservedChild":"episodes/ep01/v6/index.html?v=ep01-r32-20261230&chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear&doorSamples=metric&deskWood=widegrain",
+ "actualHeader":"R32 · 沙发与座椅实体、猫步态开关",
+ "quality":"流畅 (same setting as R31 baseline)",
+ "boot":{
+  "actualStagesObserved":["正在配置六位人物及实体机关…","正在配置狸花猫表面与毛发…","正在生成沙发披毯与真实织物材质…","正在准备首个真实三维画面…"],
+  "intermittentProtocolTimeout":"Page.getLayoutMetrics timeout ~20s, subsequent same-tab observations advanced",
+  "firstFrameVerified":true,
+  "actualWitness":"Poster dismissed; short-haired brown/black tabby, actual six characters and bright scene visible, current quality/walk controls and 50 live camera cards",
+  "noMeasuredColdLoadOrFPS":true
+ },
+ "sameViewComparisonsAgainstR31":{
+  "orangeChair":{
+   "camera":"橙色休闲椅 · 真实坐面与靠背",
+   "R31":"Prominent sharp white specular hotspot on orange shell; seat and back substantial",
+   "R32":"White hotspot gone, broad diffuse/satin orange shell, seat shape and textile still visibly intact. This is a positive qualitative appearance difference, not material-only causal proof."
+  },
+  "door":{
+   "camera":"东南门 · 门框与入口净空",
+   "R32":"Closed double wooden doors; silver motif and pale gray snake visible in straight view, seam appears continuous.",
+   "obliqueFromOrangeChair":"White center seam remains regularly dotted/fragmented.",
+   "microFromDesk":"Same displayed X2.42m Z0.60m and 3cm eye-height after real forward input compared to R31 micro view. Silver central motif still severely broken into bright speckles; metric texture candidate did not resolve this visible failure.",
+   "verdict":"Not accepted as corrected. Physical cause not established: visual symptom suggests depth/overlap or grazing-angle raster precision."
+  },
+  "desk":{
+   "camera":"东墙 · 竹藤书桌",
+   "R32":"Broad grain visibly stronger especially along the thick front edge, independent two stone support columns, desktop prop placement and lamp intact. Actual perforated gold-beige lattice visible in chair backs behind desk; former plain darker rectangular panel not visible in these sampled surfaces.",
+   "verdict":"Positive qualitative material/shape candidate, not controlled source-equivalent A/B or chair-load geometric proof."
+  }
+ },
+ "actualMicroWalk":{
+  "entry":"路线 → 3cm 视高步行浏览 from desk",
+  "startXZ":[2.40,0.60],
+  "afterActualForwardPadXZ":[2.42,0.60],
+  "approxDisplayedDistanceMetres":0.02,
+  "actualViewChanged":true,
+  "actualExitVerified":true
+ },
+ "catAction":{
+  "camera":"侧上方 · 猫看鞋眼",
+  "actualSinglePose":"Brown-black short-haired tabby side view with four legs, surrounding small actors/straps and chair base. No continuous gait/contact measured.",
+  "actualPlayback":"Clicked actual route playback from selected director shot. A subsequent rendered frame showed changed camera framing, miniature people, cloth and axle, part of cat body. UI marked 01-17 director scene and playback control selected.",
+  "observedLimit":"Observation and input protocol intermittently timed out; pause input attempt timed out and tab was closed.",
+  "recordedFailure":"Accessibility.getFullAXTree timed out (~21s); Input.dispatchMouseEvent timed out (~7s)",
+  "fullGaitPhysicalAcceptance":false
+ },
+ "notPerformed":"No second baseline tab, no separate one-factor mode restart, no complete scene game/dynamic acceptance, no complete log export.",
+ "actualTabClosedAndReleased":true,
+ "result":"R32 exact opt-in combination rendered; orange satin, desk wide wood and visible cane changes are promising; door grazing/micro fragmentation persists and remains a concrete defect. Actual micro walk and a short changed director view observed, not full cat gait or physical-contact pass."
+}

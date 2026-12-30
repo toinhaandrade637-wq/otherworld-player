@@ -486,8 +486,8 @@
   },
   {
     "path": "src/door-emblem-v4.js",
-    "bytes": 11788,
-    "sha256": "4e88246c84c04b1ffa60ca2d694f97674aab171f2797d15e0f73c70182268fcb"
+    "bytes": 12327,
+    "sha256": "49714bc92e4d6b0956fa57cf11596f8c5b5aa7a66225570be7189891d3732853"
   },
   {
     "path": "src/door-emblem.js",
@@ -856,8 +856,8 @@
   },
   {
     "path": "src/visual-grade4-details.js",
-    "bytes": 14692,
-    "sha256": "77e154489c4f54171e7a4318359e6666db5dcf364949691a4d0769fd5ca226fd"
+    "bytes": 14803,
+    "sha256": "cc75cd34e60b97488d8609e3ddb9df99c28507c5e5512deb4bb3d229d5509e2c"
   },
   {
     "path": "src/visual-grade5-reference.js",
@@ -896,7 +896,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 188522,
-    "sha256": "31c542ffbf66be05b5e8fb7ab00f0121abb422a1d14c8a8e0fb7dea7800b99e3"
+    "bytes": 188590,
+    "sha256": "d191e036eeb0e696e27fd2c886e6b37996af8b3a848a7722fcf36417f16b37d8"
   }
 ]

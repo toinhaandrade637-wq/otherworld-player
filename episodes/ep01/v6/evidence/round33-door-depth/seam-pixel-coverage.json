@@ -1,0 +1,678 @@
+{
+  "scope": "Actual measured current V4 closed seam/rail footprint from source and real native door geometry; exact perspective raster sample center coverage (no actual fragment shading/MSAA), physical front plane only. True visibility through seam is audited separately by depth-native.",
+  "door": [
+    3.5980000078678134,
+    3.6019999921321872
+  ],
+  "frontX": 7.907700000015461,
+  "loY": 0.015000033378601119,
+  "hiY": 2.2470000267028807,
+  "samples": [
+    {
+      "id": "door_clearance",
+      "W": 1280,
+      "H": 720,
+      "trueSeam": {
+        "n": 512,
+        "covered": 512,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.8693256316651059,
+        "widthMaxPx": 0.9534964892508242
+      },
+      "straightUpperRail": {
+        "n": 215,
+        "covered": 215,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 2.4083610088855494,
+        "widthMaxPx": 2.5008131052973113
+      },
+      "straightLowerRail": {
+        "n": 156,
+        "covered": 156,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 2.2839290370311573,
+        "widthMaxPx": 2.3510058888593903
+      },
+      "stroke3p2mmProxy": {
+        "n": 215,
+        "covered": 215,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.733774616607775,
+        "widthMaxPx": 0.7619427364821831
+      }
+    },
+    {
+      "id": "door_clearance",
+      "W": 960,
+      "H": 540,
+      "trueSeam": {
+        "n": 383,
+        "covered": 383,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.6521383519295796,
+        "widthMaxPx": 0.7150605977178088
+      },
+      "straightUpperRail": {
+        "n": 161,
+        "covered": 161,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.806324759056963,
+        "widthMaxPx": 1.875447821794637
+      },
+      "straightLowerRail": {
+        "n": 117,
+        "covered": 117,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.712892683537973,
+        "widthMaxPx": 1.7630921339384713
+      },
+      "stroke3p2mmProxy": {
+        "n": 161,
+        "covered": 0,
+        "missed": 161,
+        "maxConsecutiveMissed": 161,
+        "widthMinPx": 0.550347415796864,
+        "widthMaxPx": 0.5714076923384823
+      }
+    },
+    {
+      "id": "door_clearance",
+      "W": 640,
+      "H": 360,
+      "trueSeam": {
+        "n": 255,
+        "covered": 0,
+        "missed": 255,
+        "maxConsecutiveMissed": 255,
+        "widthMinPx": 0.4347863542732284,
+        "widthMaxPx": 0.4766247061847366
+      },
+      "straightUpperRail": {
+        "n": 107,
+        "covered": 107,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.20428850922832,
+        "widthMaxPx": 1.2500825382920198
+      },
+      "straightLowerRail": {
+        "n": 78,
+        "covered": 78,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.1422890839276647,
+        "widthMaxPx": 1.1756111329003716
+      },
+      "stroke3p2mmProxy": {
+        "n": 107,
+        "covered": 107,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.36692021498595295,
+        "widthMaxPx": 0.3808726481947815
+      }
+    },
+    {
+      "id": "egg_seat",
+      "W": 1280,
+      "H": 720,
+      "trueSeam": {
+        "n": 303,
+        "covered": 254,
+        "missed": 49,
+        "maxConsecutiveMissed": 2,
+        "widthMinPx": 0.7820202822899773,
+        "widthMaxPx": 0.8864943464234898
+      },
+      "straightUpperRail": {
+        "n": 49,
+        "covered": 49,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 2.2787060899506173,
+        "widthMaxPx": 2.322203876658648
+      },
+      "straightLowerRail": {
+        "n": 130,
+        "covered": 130,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 2.0571077795126484,
+        "widthMaxPx": 2.174497558900015
+      },
+      "stroke3p2mmProxy": {
+        "n": 49,
+        "covered": 32,
+        "missed": 17,
+        "maxConsecutiveMissed": 2,
+        "widthMinPx": 0.6939928957415589,
+        "widthMaxPx": 0.7072403939990579
+      }
+    },
+    {
+      "id": "egg_seat",
+      "W": 960,
+      "H": 540,
+      "trueSeam": {
+        "n": 227,
+        "covered": 139,
+        "missed": 88,
+        "maxConsecutiveMissed": 3,
+        "widthMinPx": 0.5866449394461597,
+        "widthMaxPx": 0.664827517241406
+      },
+      "straightUpperRail": {
+        "n": 37,
+        "covered": 37,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.7089162919767489,
+        "widthMaxPx": 1.7415396320077718
+      },
+      "straightLowerRail": {
+        "n": 97,
+        "covered": 97,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.5431720839931415,
+        "widthMaxPx": 1.6305319198163204
+      },
+      "stroke3p2mmProxy": {
+        "n": 37,
+        "covered": 22,
+        "missed": 15,
+        "maxConsecutiveMissed": 3,
+        "widthMinPx": 0.5204601731128093,
+        "widthMaxPx": 0.530395796805891
+      }
+    },
+    {
+      "id": "egg_seat",
+      "W": 640,
+      "H": 360,
+      "trueSeam": {
+        "n": 152,
+        "covered": 62,
+        "missed": 90,
+        "maxConsecutiveMissed": 4,
+        "widthMinPx": 0.39092365599256595,
+        "widthMaxPx": 0.443160688059308
+      },
+      "straightUpperRail": {
+        "n": 25,
+        "covered": 25,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.1391264940028663,
+        "widthMaxPx": 1.1608753873568958
+      },
+      "straightLowerRail": {
+        "n": 65,
+        "covered": 65,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.028326390183878,
+        "widthMaxPx": 1.0865662807326402
+      },
+      "stroke3p2mmProxy": {
+        "n": 25,
+        "covered": 8,
+        "missed": 17,
+        "maxConsecutiveMissed": 4,
+        "widthMinPx": 0.3469274504840314,
+        "widthMaxPx": 0.3535511996127525
+      }
+    },
+    {
+      "id": "human-chair-front",
+      "W": 1280,
+      "H": 720,
+      "trueSeam": {
+        "n": 358,
+        "covered": 0,
+        "missed": 358,
+        "maxConsecutiveMissed": 358,
+        "widthMinPx": 0.6149699947176259,
+        "widthMaxPx": 0.6664583060512541
+      },
+      "straightUpperRail": {
+        "n": 149,
+        "covered": 149,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.6925453207553574,
+        "widthMaxPx": 1.7485477224893202
+      },
+      "straightLowerRail": {
+        "n": 110,
+        "covered": 110,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.615145082673621,
+        "widthMaxPx": 1.656433148968631
+      },
+      "stroke3p2mmProxy": {
+        "n": 149,
+        "covered": 149,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.5157361324036174,
+        "widthMaxPx": 0.5328006456675212
+      }
+    },
+    {
+      "id": "human-chair-front",
+      "W": 960,
+      "H": 540,
+      "trueSeam": {
+        "n": 269,
+        "covered": 0,
+        "missed": 269,
+        "maxConsecutiveMissed": 269,
+        "widthMinPx": 0.4612815803988042,
+        "widthMaxPx": 0.49993387013955726
+      },
+      "straightUpperRail": {
+        "n": 113,
+        "covered": 113,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.269267092589189,
+        "widthMaxPx": 1.3116472884958625
+      },
+      "straightLowerRail": {
+        "n": 82,
+        "covered": 82,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.2115008581048414,
+        "widthMaxPx": 1.2421828156267907
+      },
+      "stroke3p2mmProxy": {
+        "n": 113,
+        "covered": 0,
+        "missed": 113,
+        "maxConsecutiveMissed": 113,
+        "widthMinPx": 0.3867588615158297,
+        "widthMaxPx": 0.3996725472289313
+      }
+    },
+    {
+      "id": "human-chair-front",
+      "W": 640,
+      "H": 360,
+      "trueSeam": {
+        "n": 180,
+        "covered": 0,
+        "missed": 180,
+        "maxConsecutiveMissed": 180,
+        "widthMinPx": 0.30744894111842314,
+        "widthMaxPx": 0.3332652092660737
+      },
+      "straightUpperRail": {
+        "n": 75,
+        "covered": 75,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.8463672590291935,
+        "widthMaxPx": 0.8743684598962318
+      },
+      "straightLowerRail": {
+        "n": 56,
+        "covered": 56,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.8074778439369652,
+        "widthMaxPx": 0.8283112718841039
+      },
+      "stroke3p2mmProxy": {
+        "n": 75,
+        "covered": 0,
+        "missed": 75,
+        "maxConsecutiveMissed": 75,
+        "widthMinPx": 0.25789689139315897,
+        "widthMaxPx": 0.266429148025054
+      }
+    },
+    {
+      "id": "human-front",
+      "W": 1280,
+      "H": 720,
+      "trueSeam": {
+        "n": 523,
+        "covered": 102,
+        "missed": 421,
+        "maxConsecutiveMissed": 421,
+        "widthMinPx": 0.8687803246916701,
+        "widthMaxPx": 1.0315720069448844
+      },
+      "straightUpperRail": {
+        "n": 230,
+        "covered": 230,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 2.520418713026288,
+        "widthMaxPx": 2.7078871708058614
+      },
+      "straightLowerRail": {
+        "n": 150,
+        "covered": 150,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 2.2805573238146053,
+        "widthMaxPx": 2.402534617304468
+      },
+      "stroke3p2mmProxy": {
+        "n": 230,
+        "covered": 230,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.7681276077794337,
+        "widthMaxPx": 0.825260852055294
+      }
+    },
+    {
+      "id": "human-front",
+      "W": 960,
+      "H": 540,
+      "trueSeam": {
+        "n": 392,
+        "covered": 0,
+        "missed": 392,
+        "maxConsecutiveMissed": 392,
+        "widthMinPx": 0.651624226201136,
+        "widthMaxPx": 0.7735620571611435
+      },
+      "straightUpperRail": {
+        "n": 172,
+        "covered": 172,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.8906210246022965,
+        "widthMaxPx": 2.030608388271787
+      },
+      "straightLowerRail": {
+        "n": 113,
+        "covered": 113,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.71052032280528,
+        "widthMaxPx": 1.8022079528110453
+      },
+      "stroke3p2mmProxy": {
+        "n": 172,
+        "covered": 96,
+        "missed": 76,
+        "maxConsecutiveMissed": 76,
+        "widthMinPx": 0.576189264640675,
+        "widthMaxPx": 0.6188520802352855
+      }
+    },
+    {
+      "id": "human-front",
+      "W": 640,
+      "H": 360,
+      "trueSeam": {
+        "n": 261,
+        "covered": 0,
+        "missed": 261,
+        "maxConsecutiveMissed": 261,
+        "widthMinPx": 0.4344681277108293,
+        "widthMaxPx": 0.515552107377232
+      },
+      "straightUpperRail": {
+        "n": 115,
+        "covered": 115,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.2600046966247191,
+        "widthMaxPx": 1.3533296057377129
+      },
+      "straightLowerRail": {
+        "n": 75,
+        "covered": 75,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 1.1404833217957275,
+        "widthMaxPx": 1.201062648763866
+      },
+      "stroke3p2mmProxy": {
+        "n": 115,
+        "covered": 0,
+        "missed": 115,
+        "maxConsecutiveMissed": 115,
+        "widthMinPx": 0.38400143135226017,
+        "widthMaxPx": 0.4124433084153907
+      }
+    },
+    {
+      "id": "micro-desk",
+      "W": 1280,
+      "H": 720,
+      "trueSeam": {
+        "n": 250,
+        "covered": 0,
+        "missed": 250,
+        "maxConsecutiveMissed": 250,
+        "widthMinPx": 0.3520854738342223,
+        "widthMaxPx": 0.38843235868716874
+      },
+      "straightUpperRail": {
+        "n": 94,
+        "covered": 94,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.9225221094095559,
+        "widthMaxPx": 0.9580917496322172
+      },
+      "straightLowerRail": {
+        "n": 87,
+        "covered": 87,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.9885127647082754,
+        "widthMaxPx": 1.0215269611197755
+      },
+      "stroke3p2mmProxy": {
+        "n": 94,
+        "covered": 0,
+        "missed": 94,
+        "maxConsecutiveMissed": 94,
+        "widthMinPx": 0.28098123849520107,
+        "widthMaxPx": 0.29181501847779145
+      }
+    },
+    {
+      "id": "micro-desk",
+      "W": 960,
+      "H": 540,
+      "trueSeam": {
+        "n": 188,
+        "covered": 0,
+        "missed": 188,
+        "maxConsecutiveMissed": 188,
+        "widthMinPx": 0.264082351803836,
+        "widthMaxPx": 0.2913790082998844
+      },
+      "straightUpperRail": {
+        "n": 70,
+        "covered": 70,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.6919393907134577,
+        "widthMaxPx": 0.7183297689430788
+      },
+      "straightLowerRail": {
+        "n": 65,
+        "covered": 65,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.7417204737853353,
+        "widthMaxPx": 0.766289178091597
+      },
+      "stroke3p2mmProxy": {
+        "n": 70,
+        "covered": 0,
+        "missed": 70,
+        "maxConsecutiveMissed": 70,
+        "widthMinPx": 0.21075049040365457,
+        "widthMaxPx": 0.21878845619721687
+      }
+    },
+    {
+      "id": "micro-desk",
+      "W": 640,
+      "H": 360,
+      "trueSeam": {
+        "n": 125,
+        "covered": 0,
+        "missed": 125,
+        "maxConsecutiveMissed": 125,
+        "widthMinPx": 0.17607922977339285,
+        "widthMaxPx": 0.19417968648730266
+      },
+      "straightUpperRail": {
+        "n": 47,
+        "covered": 47,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.4613566720171889,
+        "widthMaxPx": 0.4789502575036977
+      },
+      "straightLowerRail": {
+        "n": 43,
+        "covered": 43,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.49454429685766854,
+        "widthMaxPx": 0.510667509058635
+      },
+      "stroke3p2mmProxy": {
+        "n": 47,
+        "covered": 47,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.14051974231205122,
+        "widthMaxPx": 0.14587838617444504
+      }
+    },
+    {
+      "id": "micro-far-room",
+      "W": 1280,
+      "H": 720,
+      "trueSeam": {
+        "n": 134,
+        "covered": 0,
+        "missed": 134,
+        "maxConsecutiveMissed": 134,
+        "widthMinPx": 0.23108079465418996,
+        "widthMaxPx": 0.2373172901536691
+      },
+      "straightUpperRail": {
+        "n": 53,
+        "covered": 53,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.606369022275203,
+        "widthMaxPx": 0.612767335102717
+      },
+      "straightLowerRail": {
+        "n": 44,
+        "covered": 44,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.6178921179787267,
+        "widthMaxPx": 0.623186878816341
+      },
+      "stroke3p2mmProxy": {
+        "n": 53,
+        "covered": 53,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.1847764051381091,
+        "widthMaxPx": 0.1867261373964766
+      }
+    },
+    {
+      "id": "micro-far-room",
+      "W": 960,
+      "H": 540,
+      "trueSeam": {
+        "n": 100,
+        "covered": 0,
+        "missed": 100,
+        "maxConsecutiveMissed": 100,
+        "widthMinPx": 0.17332818009452922,
+        "widthMaxPx": 0.17797038351142191
+      },
+      "straightUpperRail": {
+        "n": 39,
+        "covered": 39,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.4548229083853812,
+        "widthMaxPx": 0.45949859852851205
+      },
+      "straightLowerRail": {
+        "n": 33,
+        "covered": 33,
+        "missed": 0,
+        "maxConsecutiveMissed": 0,
+        "widthMinPx": 0.46340369673737314,
+        "widthMaxPx": 0.46734398387229703
+      },
+      "stroke3p2mmProxy": {
+        "n": 39,
+        "covered": 0,
+        "missed": 39,
+        "maxConsecutiveMissed": 39,
+        "widthMinPx": 0.13859636442276724,
+        "widthMaxPx": 0.1400211687653723
+      }
+    },
+    {
+      "id": "micro-far-room",
+      "W": 640,
+      "H": 360,
+      "trueSeam": {
+        "n": 66,
+        "covered": 0,
+        "missed": 66,
+        "maxConsecutiveMissed": 66,
+        "widthMinPx": 0.11557556553481163,
+        "widthMaxPx": 0.1186234768691179
+      },
+      "straightUpperRail": {
+        "n": 26,
+        "covered": 0,
+        "missed": 26,
+        "maxConsecutiveMissed": 26,
+        "widthMinPx": 0.30327679449567313,
+        "widthMaxPx": 0.3063529064319823
+      },
+      "straightLowerRail": {
+        "n": 22,
+        "covered": 0,
+        "missed": 22,
+        "maxConsecutiveMissed": 22,
+        "widthMinPx": 0.30891527549607645,
+        "widthMaxPx": 0.31150108892842354
+      },
+      "stroke3p2mmProxy": {
+        "n": 26,
+        "covered": 0,
+        "missed": 26,
+        "maxConsecutiveMissed": 26,
+        "widthMinPx": 0.09241632370736852,
+        "widthMaxPx": 0.09335369498546697
+      }
+    }
+  ]
+}

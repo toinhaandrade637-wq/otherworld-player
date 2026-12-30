@@ -130,9 +130,16 @@
   for(const pivot of leaves){
    const motif=pivot.getObjectByName('eastDoorSplitMotif'),leaf=pivot.getObjectByName('eastDoorLeafWood');
    if(!motif?.isMesh||!leaf?.isMesh){report.ok=false;continue;}
+   const side=pivot.position.x<0?-1:1;
+   // Optional local depth-tie diagnosis. Three sorts opaque equal-order
+   // draws by material.id, and LEQUAL ties overwrite the previous draw.
+   // Allocate this physical buried substrate just before its inlay;
+   // keep every other material order, shader, and actual depth unchanged.
+   const depthValues=typeof location!=="undefined"?new URLSearchParams(location.search).getAll('doorDepth'):[];
+   const substrateFirst=depthValues.length===1&&depthValues[0]==='layered';
+   if(substrateFirst)veneer(T,leaf,side);
    const old=Array.isArray(motif.material)?motif.material[0]:motif.material,m=cloneMat(T,old);
    m.map=color;m.metalnessMap=metal;m.roughnessMap=rough;m.bumpMap=null;m.bumpScale=0;m.needsUpdate=true;motif.material=m;
-   const side=pivot.position.x<0?-1:1;
    const shape=new T.Shape();shape.moveTo(0,Y1);
    shape.lineTo(side*edge[0][0],edge[0][1]);
    for(let i=0;i<edge.length-1;i++){const [a,b,q]=controls(i);shape.bezierCurveTo(side*a[0],a[1],side*b[0],b[1],side*q[0],q[1]);}
@@ -142,7 +149,7 @@
    // remains exactly +0.80mm above it; same original edge/profile envelope.
    motif.position.z=leaf.geometry.parameters.depth*.5-.0001;
    motif.castShadow=false;motif.receiveShadow=true;motif.userData.nonSolidDecal=true;
-   veneer(T,leaf,side);
+   if(!substrateFirst)veneer(T,leaf,side);
    const face=leaf.geometry.parameters.depth*.5;
    for(const trim of pivot.children){
     if(!trim.isMesh||trim.name!=='eastDoorLeafStile'||Math.abs(trim.position.x-motif.position.x)>.030)continue;

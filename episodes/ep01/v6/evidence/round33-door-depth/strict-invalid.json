@@ -1,0 +1,91 @@
+{
+  "worldSHA": "31c542ffbf66be05b5e8fb7ab00f0121abb422a1d14c8a8e0fb7dea7800b99e3",
+  "emblemSHA": "49714bc92e4d6b0956fa57cf11596f8c5b5aa7a66225570be7189891d3732853",
+  "query": "?doorDepth=unknown",
+  "mats": [
+    {
+      "name": "eastDoorLeafWood",
+      "parent": "eastDoorPivotNorth",
+      "materialId": 109,
+      "objectId": 77,
+      "renderOrder": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "side": 0,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "material": "EP01_vertical_satin_walnut_veneer",
+      "color": [
+        0.4452011945063733,
+        0.24228112245478564,
+        0.11697066774917994
+      ],
+      "map": null
+    },
+    {
+      "name": "eastDoorSplitMotif",
+      "parent": "eastDoorPivotNorth",
+      "materialId": 108,
+      "objectId": 103,
+      "renderOrder": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "side": 0,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "material": "EP01_satin_silver_snake_inlay",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "map": "EP01 original vector door emblem color"
+    },
+    {
+      "name": "eastDoorLeafWood",
+      "parent": "eastDoorPivotSouth",
+      "materialId": 111,
+      "objectId": 107,
+      "renderOrder": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "side": 0,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "material": "EP01_vertical_satin_walnut_veneer",
+      "color": [
+        0.4452011945063733,
+        0.24228112245478564,
+        0.11697066774917994
+      ],
+      "map": null
+    },
+    {
+      "name": "eastDoorSplitMotif",
+      "parent": "eastDoorPivotSouth",
+      "materialId": 110,
+      "objectId": 133,
+      "renderOrder": 0,
+      "depthFunc": 3,
+      "depthTest": true,
+      "depthWrite": true,
+      "side": 0,
+      "polygonOffset": false,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": 0,
+      "material": "EP01_satin_silver_snake_inlay",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "map": "EP01 original vector door emblem color"
+    }
+  ]
+}

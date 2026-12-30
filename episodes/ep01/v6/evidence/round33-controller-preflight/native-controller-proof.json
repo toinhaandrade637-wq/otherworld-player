@@ -1,0 +1,69 @@
+{
+  "scope": "Current R32 exact public controller source regression, injected deterministic probes isolate state/permission/resource semantics; NOT actual physical contacts, uninterrupted game, all six gameplay orders or browser acceptance.",
+  "base": "0182b673ae2f58eb4c30f3ceac60dfc7b13359a1",
+  "sourceHashes": {
+    "first-live.js": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b",
+    "third-mechanism.js": "85292039b6c58415e7a84dfb41bd3e20a6400491cb4b02ced9e9b728d3f453e0",
+    "final-live.js": "c07ecc2a64ef6341cd34416a89a88e52469e20f4bf0c90a427ef7badb729518d",
+    "state.js": "b2aac01ecef50186bd8143251d1c728c1f9577a81c0e456f3cfb2513b8e6e8a2",
+    "story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "layout.js": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e"
+  },
+  "tests": [
+    {
+      "script": "first_live_rules_test.js",
+      "testSHA": "1cf183b7d0a3c99637b8bc8bcdb1e80b6f4fa4dea3d0921acf6eac586c663fe9",
+      "exitCode": 0,
+      "result": "PASS: 0.49/0.50/0.51m 3D radius, occlusion flag, forbidden target, owner, no ability cost, 10s, early release/prep. Pure contract checks, browser geometry separate."
+    },
+    {
+      "script": "second_live_rules_test.js",
+      "testSHA": "46a454b72e95c658b1bef6d84abc6cd7e95b73efde0aefe3d74131a8ef549144",
+      "exitCode": 0,
+      "result": "PASS 56 actions, interruption/identity/risk/actual-slot contract. Probes mocked; no browser/render claim."
+    },
+    {
+      "script": "third_live_rules_test.js",
+      "testSHA": "f7161c00aa5d4f1e48810902bc902993467ac98ee687670682e57b65843df835",
+      "exitCode": 0,
+      "result": "PASS 57 third controller actions: optical/range/skills, fall/seat, shoe, snag, release, interrupted pulses, transport, real slot. Injected probes only; browser geometry separate."
+    },
+    {
+      "script": "final_rules_edge_audit.js",
+      "testSHA": "872fe543724dd891f0bea6abc5a2d085587c0a6cf4e80fa5eda0387fc27b6b23",
+      "exitCode": 0,
+      "result": {
+        "scope": "state-only edge audit; actual rendered geometry intentionally bypassed",
+        "exactDeadline": {
+          "dt": 0.05,
+          "contactCompleteAt": 1800,
+          "result": "success",
+          "successAt": 1800,
+          "elapsed": 1800
+        },
+        "frameOvershoot": {
+          "dt": 0.075,
+          "contactCompleteAt": 1800,
+          "result": "success",
+          "successAt": 1800,
+          "elapsed": 1800
+        },
+        "receiverBusy": {
+          "request": {
+            "ok": false,
+            "reason": "交接者未持钥或接收者不可操作"
+          },
+          "receiverFormerlyHeldAxle": true,
+          "spoolHolderAfterRequest": "lin",
+          "receiverHand": {
+            "action": "gripAxle"
+          }
+        },
+        "bugs": {
+          "frameOvershoot": false,
+          "receiverAutoRelease": false
+        }
+      }
+    }
+  ]
+}
