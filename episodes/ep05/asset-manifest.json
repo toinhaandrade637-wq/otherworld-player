@@ -14,8 +14,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 5759,
-      "sha256": "312c8a3e542cee5058a1ee36a5faa25209e048c660a20de096daa9def358ff26"
+      "bytes": 6096,
+      "sha256": "026711e4abe97bf90696e451561e899bd17dd53407d25e0d031aa25986dfd814"
     },
     {
       "path": "actors.js",
@@ -34,8 +34,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8832,
-      "sha256": "7bd4c6be761c8050fea6200fe594e3b588bcfec223f1bf42ae65d6bc90fb2274"
+      "bytes": 8893,
+      "sha256": "57acee4f2a5acd56236684bab70407a0ab7b6903235b37ff36e82c1dbec20cb2"
     },
     {
       "path": "kit.js",
@@ -49,13 +49,18 @@
     },
     {
       "path": "main.js",
-      "bytes": 21073,
-      "sha256": "ec741ec9fbec317a16aea45d1bb7ecf5e2982f973703405533c90c495a6daebb"
+      "bytes": 22500,
+      "sha256": "2e74c42e8d2fc8fd0a38e5211968ad903531d5ddb4a98d125a8af39e0a41a5ac"
     },
     {
       "path": "pack.py",
       "bytes": 2035,
       "sha256": "2cd6aafcc68fa48f94befd5523ac73ac5f456201dfcd4013c5425289a32dc2ea"
+    },
+    {
+      "path": "raster.js",
+      "bytes": 11694,
+      "sha256": "a51b828b8f40efbedb1e778a4aab80e35fa7877cfcc8e0913ef6963a6471d2da"
     },
     {
       "path": "route.js",

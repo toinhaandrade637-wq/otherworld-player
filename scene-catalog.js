@@ -5,7 +5,7 @@ window.SCENE_CATALOG=[
  {id:"ep02",group:"episode",code:"EP02",title:"重力倒置城市",status:"ready",version:"V18",src:"episodes/ep02/index.html",description:"山城水厂 · 双重力 · 隔音双舱 · 实景通行",details:"实体通路及隔音双舱专项已核验，Windows GPU与实际声学未验收。"},
  {id:"ep03",group:"episode",code:"EP03",title:"时间循环森林",status:"ready",version:"四季勘景 · R1 在制",src:"episodes/ep03/index.html?v=forest-r1",description:"同一片森林的四季变化、六人分队与三坛机关。",details:"V7.4.2 走位排演，实时三维勘景、路线与机关联排。人物是尺度替身。"},
  {id:"ep04",group:"episode",code:"EP04",title:"归铃校园",status:"planned",version:"待制作",description:"广播室、柜巷与签收规则。"},
- {id:"ep05",group:"episode",code:"EP05",title:"机械王国",status:"ready",version:"天工 · R1 排演",src:"episodes/ep05/index.html?v=1.0.1",description:"工场、三车接力与动力塔",details:"V7.4.2。31 个机位、分段排演、沿线步行和限时接力挑战。人物为动作替身，车辆采用轨道约束。",thumbnail:"episodes/ep05/stills/track.webp",poster:"episodes/ep05/stills/cover.webp"},
+ {id:"ep05",group:"episode",code:"EP05",title:"机械王国",status:"ready",version:"天工 · R1 排演",src:"episodes/ep05/index.html?v=1.0.2",description:"工场、三车接力与动力塔",details:"V7.4.2。31 个机位、分段排演、沿线步行和限时接力挑战。人物为动作替身，车辆采用轨道约束。",thumbnail:"episodes/ep05/stills/track.webp",poster:"episodes/ep05/stills/cover.webp"},
  {id:"ep06",group:"episode",code:"EP06",title:"梦境集市",status:"planned",version:"待制作",description:"记忆容器、水位、渡灯和绞链衔接。"},
  {id:"ep07",group:"episode",code:"EP07",title:"镜像群岛",status:"ready",version:"V48 · 渐进载入与人物动线（在制）",src:"episodes/ep07/v38/index.html?v=48.5",description:"六岛十二面 · 双重力 · 实体桥梁与交接",details:"暗箱真实门控、接件路由、首班脚步留档、实际水幕材质；正式全关未接通。",thumbnail:"episodes/ep07/v38/evidence/v46-landscape/initial-real-canvas-thumb.webp",poster:"episodes/ep07/v38/evidence/v46-landscape/initial-real-canvas.webp"},
  {id:"ep08",group:"episode",code:"EP08",title:"第零号世界",status:"planned",version:"待制作",description:"答卷、归途与回环。"},

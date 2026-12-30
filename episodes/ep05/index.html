@@ -8,7 +8,7 @@ button,select{font:inherit;color:inherit;border:1px solid var(--edge);background
 button:hover,select:hover,button.on{background:#304446}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
 button:disabled{opacity:.6;cursor:default}.accent{background:var(--gold);color:#2b1d10;font-weight:700}.accent:hover{background:#ffedc9}
 [hidden],.clean .hud,.embedded .solo,.embedded #dock,.embedded #header{display:none!important}
-#view,#fallback,#boot{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover}#view{touch-action:none;outline:none}
+#raster,#view,#fallback,#boot{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover}#view{touch-action:none;outline:none}
 #boot{background:#102024;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:19px;pointer-events:none}
 #boot img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.64}
 #boot span{font-size:14px;letter-spacing:2px;position:relative;padding:12px 22px;border-radius:24px;background:var(--glass)}
@@ -30,7 +30,7 @@ button:disabled{opacity:.6;cursor:default}.accent{background:var(--gold);color:#
 #meter h3{font-size:17px;letter-spacing:.06em;margin:0 0 7px}#clock{float:right;font:17px ui-monospace,monospace;letter-spacing:.06em;color:var(--gold)}
 #hint{font-size:13px;line-height:1.65;color:#e6e0d1;margin:4px 0 10px}#meter button{padding:8px 12px}#commands{flex-wrap:wrap}#meter input{width:100%;margin:0 0 10px;accent-color:var(--gold);height:6px}
 #walkRow{flex-wrap:wrap}#walkRow span{flex-basis:100%;line-height:1.6}
-#fallback{object-fit:contain}#fallbackNote{position:fixed;right:3%;top:90px;max-width:min(38vw,320px);font-size:13px;background:var(--glass);padding:10px 18px;border-radius:6px}
+#fallback{object-fit:contain}#fallbackNote{pointer-events:none;position:fixed;right:3%;top:90px;max-width:min(38vw,320px);font-size:13px;background:var(--glass);padding:10px 18px;border-radius:6px}
 #restore{position:fixed;bottom:3%;right:3%;opacity:.44}
 #black{position:fixed;inset:0;background:#050504;display:grid;place-items:center;text-align:center;z-index:2}#black h2{font-weight:400;letter-spacing:.25em}#black small{color:var(--gold);letter-spacing:.2em}
 #routeLegend{position:fixed;top:18%;right:11%;background:var(--glass);border:1px solid var(--edge);padding:18px 20px;border-radius:10px;font-size:13px;line-height:2}
@@ -63,7 +63,7 @@ button:disabled{opacity:.6;cursor:default}.accent{background:var(--gold);color:#
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
 <script src="kit.js"></script><script src="vehicles.js"></script><script src="actors.js"></script>
 <script src="workshop.js"></script><script src="tower.js"></script><script src="route.js"></script><script src="city.js"></script>
-<script src="sequence.js"></script><script src="rules.js"></script><script src="light.js?r=2"></script><script src="main.js?r=2"></script>
+<script src="sequence.js"></script><script src="rules.js"></script><script src="light.js?r=2"></script><script src="raster.js"></script><script src="main.js?r=3"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
