@@ -38,11 +38,42 @@ export function phase(t){
  return {pull,positions,label:t<7?'六路到桌':t<8?'拉椅':t<11?'绕至座前':t<12?'座前站位':t<15?'退回侧道':'两列前往出发门'};
 }
 
+// Dolly around the suspended ring, keeping the two columns in frame.
+export function blockLens(camera,t){
+ const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
+ const ease=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+ const sweep=ease((t-14.8)/8.8),gather=1-ease(t/5.6);
+ const slide=ease((t-13)/4.9)*(1-ease((t-19.7)/3.9));
+ const narrow=clamp((1.55-camera.aspect)/.65,0,1)*gather;
+ camera.position.set(7.2*slide,7.4+1.18*narrow-2.4*slide,10.81-14.8*sweep-3.8*narrow-3.19*slide);
+ camera.lookAt(0,.88,.12-13*sweep+3.9*gather+1.5*narrow);
+ const lens=clamp(360/Math.PI*Math.atan((.64+.76*gather)/camera.aspect),66,153);
+ if(camera.fov!==lens){camera.fov=lens;camera.updateProjectionMatrix()}
+}
+
 export function checkBlocking(rooms){
+ // Check the ray to each head against a padded envelope around the ring
+ // and its three hangers. This is independent of actor-to-actor spacing.
+ const box=(x,y,z,w,h,d)=>new T.Box3(new T.Vector3(x-w,y,z-d),new T.Vector3(x+w,y+h,z+d));
+ const hardware=[box(0,3.54,-.74,1.98,.85,.87),box(0,3.94,-.15,.12,7.3,.12),
+  ...[-1.028,1.028].map(x=>box(x,3.94,-.74,.12,7.3,.12))];
+ const ray=new T.Ray(),v=new T.Vector3();
+ const views=[21/9,16/9,4/3,9/16].map(a=>new T.PerspectiveCamera(51,a,.083,204));
  let min=Infinity,previous;
  try{
   for(let i=0;i<=duration*60;i++){
    const t=i/60,{pull,positions}=phase(t);
+   for(const view of views){
+    blockLens(view,t);view.updateMatrixWorld();ray.origin.copy(view.position);
+    for(const [x,,z] of positions){
+     ray.direction.set(x,1.64,z).sub(ray.origin).normalize();
+     if(hardware.some(b=>ray.intersectsBox(b)))throw Error('吊饰挡住头部 · '+t);
+     for(const h of [0,1.78]){
+      v.set(x,h,z).project(view);
+      if(Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))>=1)throw Error('排演出画 · '+t+' / '+view.aspect)
+     }
+    }
+   }
    rooms.court.seats(pull);
    for(let k=0;k<6;k++){
     const p=positions[k],a=previous?.[k]||p;
@@ -54,7 +85,7 @@ export function checkBlocking(rooms){
    }
    previous=positions;
   }
-  return {samples:6*(duration*60+1),spacing:+min.toFixed(3)}
+  return {samples:6*(duration*60+1),spacing:+min.toFixed(3),aspects:views.length}
  }finally{rooms.court.seats(0)}
 }
 

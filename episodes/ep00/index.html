@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16110f"><title>万界骰庭 · 异界玩家</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./draft.js":"./draft.js?v=r5","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r2","./court.js":"./court.js?v=r4","./finish.js":"./finish.js?v=r3","./garden.js":"./garden.js?v=r6","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r5","./museum.js":"./museum.js?v=r6","./main.js":"./main.js?v=r7","./walk.js":"./walk.js?v=r3","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r3","./plan.js":"./plan.js?v=r3"}}</script>
+<script type="importmap">{"imports":{"./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r8","./court.js":"./court.js?v=r4","./finish.js":"./finish.js?v=r3","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r8","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r7">
+<link rel="modulepreload" href="./main.js?v=r8">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
@@ -46,7 +46,7 @@ body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:non
 <header hidden id="menu"><b>万界骰庭</b><select id="shot" aria-label="机位"></select><select id="route" aria-label="路线"><option value="">选择路线</option></select><button id="walk">步行</button><select id="action" aria-label="空间操作"></select><button id="png">截帧</button></header>
 <div id="pad" hidden><button data-k="KeyW">↑</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
 <div class="panel" id="tray" hidden>
-<span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门按 E</span><button id="pushDoor" hidden></button>
+<span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门按 E</span><button id="pushDoor" hidden></button><button id="waterView" hidden>看脚下</button>
 <button id="reverse">折返</button><button id="pause">暂停</button><input id="seek" aria-label="路线进度" type="range" min="0" max="1000" step="1"><span id="meter"></span>
 <button id="pace">1×</button><button id="take">接手步行</button><button id="planToggle" aria-pressed="false" title="M 切换动线图">动线图</button><button id="end">返回机位</button></div>
 <canvas id="plan" hidden aria-label="步行位置、路线与相对标高，点击关闭"></canvas>
@@ -55,5 +55,5 @@ body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:non
 if(self!==top)document.body.classList.add('embed');
 else document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r2)';
 const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top!==self)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
-import('./main.js?v=r7').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r8').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

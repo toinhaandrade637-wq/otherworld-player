@@ -1,12 +1,12 @@
 import {lightweight,preferLightPass,visibleParts} from './draft.js';
-import {wings,gateAt,caption,occupied,clearOfGate,glance} from './passage.js';
-import {checkBlocking,createFigures,phase,duration} from './blocking.js';
+import {wings,gateAt,caption,occupied,clearOfGate} from './passage.js';
+import {checkBlocking,blockLens,createFigures,phase,duration} from './blocking.js';
 import {survey} from './plan.js';
 import {K,batch} from './kit.js';
 import {stage} from './light.js';
 import {finish,polish} from './finish.js';
 import {readyArt,prepareRelief,reliefCount} from './doors.js';
-import {side,world,local,sector,support,travel,tours,audit} from './walk.js';
+import {side,world,local,sector,support,travel,tours,audit,framing,guidedStep,verifyView} from './walk.js';
 import {approaches,originalDie} from './props.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
 import {build as court} from './court.js';
@@ -78,15 +78,7 @@ function endBlocking(){
 function blockPose(){
  const {pull,label}=figures.frame(playhead);
  if(chair!==pull){chair=subject=pull;hall.seats(pull);if(pull===0||pull===1)renderer.shadowMap.needsUpdate=true}
- const sweep=smooth(clamp((playhead-14.8)/8.8,0,1));
- // On narrow screens move forward under the rising vault before raising
- // the lens. At the entrance wall the ceiling starts at 7.50 m.
- const gather=1-smooth(clamp(playhead/5.6,0,1));
- const narrow=clamp((1.55-camera.aspect)/.65,0,1)*gather;
- camera.position.set(0,7.4+1.18*narrow,10.81-14.8*sweep-3.8*narrow);
- camera.lookAt(0,.88,.12-13*sweep+3.9*gather+1.5*narrow);
- const lens=clamp(360/Math.PI*Math.atan((.64+.76*gather)/camera.aspect),66,153);
- if(camera.fov!==lens){camera.fov=lens;camera.updateProjectionMatrix()}
+ blockLens(camera,playhead);
  $('seek').value=Math.round(playhead*1000/duration);
  $('meter').textContent=playhead.toFixed(1)+' / '+duration+' s';$('where').textContent=label;dirty=true
 }
@@ -140,10 +132,25 @@ function togglePortal(id){
  if(mode!=='orbit')return false;
  const target=id==='garden'?'cGarden':id==='museum'?'cMuseum':'cMain';
  if(active!==target)show(target);
- if(id!=='main')ensureRoom(id);
  want[id]=1-want[id];dirty=true;return true;
 }
+// Looking down in the flooded hall must not replace the arrival view.
+const watch=$('waterView');
+let previousPitch=null;
+watch.onclick=()=>{
+ if(mode!=='walk'||!inPool())return;
+ if(previousPitch==null){previousPitch=pitch;pitch=-1.09}
+ else{pitch=previousPitch;previousPitch=null}
+ camera.rotation.set(pitch,yaw,0,'YXZ');
+ dirty=true;gateButton();focus()
+};
+function inPool(){return area==='museum'&&rooms.museum.wakes?.wet(local('museum',feet))}
 function gateButton(){
+ const wet=mode==='walk'&&inPool();
+ if(!wet&&previousPitch!=null){if(mode==='walk'){pitch=previousPitch;dirty=true}previousPitch=null}
+ if(watch.hidden===wet)watch.hidden=!wet;
+ const viewLabel=previousPitch==null?'看脚下':'抬头';
+ if(watch.textContent!==viewLabel)watch.textContent=viewLabel;
  const b=$('pushDoor'),id=mode==='walk'&&gateAt(feet);
  const label=id?caption(feet,open,want):'';
  if(b.textContent!==label)b.textContent=label;
@@ -188,7 +195,13 @@ function manual(reset=false){
  if(mode==='walk')return show(active);
  if(chair!==subject){chair=subject;hall.seats(chair);renderer.shadowMap.needsUpdate=true}
  if(mode==='orbit'||reset){
-  const [x,y,z]=camera.position.toArray();
+  // Some tripods sit on furniture, over water, or above the canopy.
+  // Select a nearby standing mark on the same connected floor for hero views.
+  // An orbit the operator moved by hand still uses the actual lens location.
+  const marks={cSofa:[-9.18,1.63,36.07],cHorn:[3.62,1.34,36],cPaper:[1.71,1.63,2.65],
+   gPlan:[-21.4,2.59,0],gOrb:[-24.64,2.59,-.87],mShaft:[45.914,1.63,0],mDial:[28.9,1.63,0]};
+  const mark=!modified&&marks[active];
+  const [x,y,z]=mark||camera.position.toArray();
   let h=support(rooms,x,y-1.63,z);
   // A high/low tripod is not a floor. Project to the same deck before
   // falling back to a known connected sample, never through museum slabs.
@@ -210,15 +223,19 @@ function manual(reset=false){
    feet=found.slice();aim.copy(controls.target).sub(V(feet)).sub(new T.Vector3(0,1.63,0)).normalize();
    if(best>3)notify('已移到这个机位附近的可行走地面')
   }
-  yaw=Math.atan2(-aim.x,-aim.z);pitch=clamp(Math.asin(aim.y),-.65,.52);
+  if(!modified){
+   const target=active==='gPlan'?V([-32,5.7,0]):active==='mShaft'?V([47.39,.36,4.17]):controls.target;
+   aim.copy(target).sub(V(feet)).sub(new T.Vector3(0,1.63,0)).normalize();
+  }
+  yaw=Math.atan2(-aim.x,-aim.z);pitch=clamp(Math.asin(aim.y),-1.12,1.12);
   if(active==='mBasin'&&!modified){
-   pitch=-1.03;notify('后退一两步，停下看水纹散开。拖动画面可抬头。');
+   pitch=-.13;notify('点击「看脚下」观察涉水，再点「抬头」看展厅。',3500);
   }
  }else{
   const aim=camera.getWorldDirection(new T.Vector3());yaw=Math.atan2(-aim.x,-aim.z);pitch=Math.asin(aim.y);
  }
  const handoff=mode==='tour';
- mode='walk';pause=false;area=sector(feet[0]);ensureRoom(area);path=null;want.main=0;eye=feet[1]+1.63;autoDoors(!handoff&&occupied(feet)&&Math.abs(feet[0])>10.35&&Math.abs(feet[0])<13.65);keys.clear();walk(0);layout();sync();focus();return true;
+ mode='walk';pause=false;area=sector(feet[0]);ensureRoom(area);path=null;want.main=0;eye=handoff?camera.position.y:feet[1]+1.63;autoDoors(!handoff&&occupied(feet)&&Math.abs(feet[0])>10.35&&Math.abs(feet[0])<13.65);keys.clear();walk(0);layout();sync();focus();return true;
 }
 function disturb(from,to,dt){
  const wakes=rooms.museum.wakes;
@@ -241,30 +258,8 @@ function tourPose(snap=false,dt=0){
  const before=feet;
  feet=path.at(metres);area=sector(feet[0]);ensureRoom(area);autoDoors(snap);
  if(snap)rooms.museum.wakes?.clear();else disturb(before,feet,dt);
- const a=path.at(metres-dir*.95),b=path.at(metres+dir*2.02),next=path.at(metres+dir*.25),last=path.at(metres-dir*.25);
- const y=1.63+.5*feet[1]+.25*(last[1]+next[1]);camera.position.set(feet[0],y,feet[2]);
- const x=b[0]-a[0],z=b[2]-a[2],d=Math.hypot(x,z)||1;
- const lift=area==='museum'&&stateZone().includes('钟表')&&x>0?.21:area==='garden'&&stateZone().includes('白玉')?.1:-.065;
- let yaw=Math.atan2(x,-z),tilt=Math.atan2(.65*(b[1]-a[1])+d*lift,d);
- if(path.id===6){
-  const frame=glance(feet,x*feet[0]>0);
-  if(feet[0]>18.7){
-   // Turn across the clock face at a bounded rate, even when backing out.
-   const weight=smooth(clamp((feet[0]-18.7)/4.35,0,1));
-   const t=smooth(clamp(((metres-path.turn)*dir+1.4)/5.2,0,1));
-   const aim=Math.atan2(39.05-feet[0],feet[2]);
-   const delta=aim+(Math.PI*.5+dir*Math.PI-aim)*t-yaw;
-   yaw+=weight*Math.atan2(Math.sin(delta),Math.cos(delta));
-   const up=Math.atan2(8.62-y,39.05-feet[0]);
-   tilt+=weight*(up*(1-t)-.065*t-tilt);
-  }
-  if(frame){
-   const [[u,h,v],weight]=frame;
-   const delta=Math.atan2(u-feet[0],feet[2]-v)-yaw;
-   yaw+=weight*Math.atan2(Math.sin(delta),Math.cos(delta));
-   tilt+=(Math.atan2(h-y,Math.hypot(u-feet[0],v-feet[2]))-tilt)*weight;
-  }
- }
+ const {yaw,tilt,y}=framing(path,metres,dir,feet);
+ camera.position.set(feet[0],y,feet[2]);
  camera.rotation.set(tilt,-yaw,0,'YXZ');
  $('seek').value=Math.round(1000*metres/path.length);$('meter').textContent=Math.round(metres)+' / '+Math.round(path.length)+' m';dirty=true;
 }
@@ -287,7 +282,8 @@ function paceMotion(now){
   if(autoTier&&adaptive&&!K.fast&&streak>=2&&elapsed>240){
    K.fast=true;layout();notify('移动较慢，已开启流畅走位。可在设置中切换。')
   }
-  if(streak>=3){budget=elapsed>110?.62:Math.max(.72,budget-.14);streak=0}
+  // Another burst of slow frames must never raise the raster size.
+  if(streak>=3){budget=Math.min(budget,elapsed>110?.62:Math.max(.72,budget-.14));streak=0}
   if(quick>45){budget=Math.min(1,budget+.10);quick=0}
  }else {streak=quick=0;if(lastArea!==area)budget=1}
  lastArea=area;lastMotion=now;moving=active;
@@ -321,7 +317,7 @@ function tick(now){
   autoDoors();
   const portal=feet[0]<0?'garden':'museum';
   const atSubject=path.id===6&&((feet[0]<-30&&feet[2]>6.5)||feet[0]>22.8);
-  const target=clamp(metres+dt*dir*pace*(atSubject?.87:1.85),0,path.length);
+  const target=guidedStep(path,metres,clamp(metres+dt*dir*pace*(atSubject?.87:1.85),0,path.length),dir);
   const ahead=path.at(target),distance=Math.abs(Math.abs(ahead[0])-11);
   const waiting=gateAt(ahead)&&distance<(Math.abs(ahead[0])>11?3.6:2.55)&&open[portal]<.997;
   if(!waiting)metres=target;
@@ -435,7 +431,8 @@ function snapshot(){
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
+ inspect:()=>({active,area,mode,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
+ verifyView:()=>verifyView(guides),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
  __OWCapture:{kind:'ep00',ready:()=>isReady,capture}});
@@ -443,6 +440,7 @@ controls.addEventListener('change',()=>{modified=true;dirty=true});
 canvas.addEventListener('pointerdown',e=>{focus();if(mode==='walk'){drag=[e.clientX,e.clientY,e.pointerId];canvas.setPointerCapture(e.pointerId)}});
 canvas.addEventListener('pointermove',e=>{
  if(!drag||mode!=='walk'||e.pointerId!==drag[2])return;
+ if(e.clientY!==drag[1])previousPitch=null;
  yaw-=(e.clientX-drag[0])*.004;pitch=clamp(pitch-(e.clientY-drag[1])*.004,-1.4,1.4);
  drag=[e.clientX,e.clientY,e.pointerId];dirty=true
 });

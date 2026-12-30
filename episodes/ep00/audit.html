@@ -4,10 +4,10 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r7"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r8"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
-import {layout,basinWakes} from './museum.js?v=r6';
+import {layout,basinWakes} from './museum.js?v=r8';
 const frame=document.getElementById('frame'),el=document.getElementById('status');
 const check=(v,message)=>{if(!v)throw Error(message)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -44,8 +44,10 @@ try {
  for(let i=0;i<800&&!frame.contentWindow.EP00?.ready;i++)await wait(150);
  const w=frame.contentWindow,api=w.EP00;
  check(api?.ready,'图形环境不可用，或 120 秒内未完成加载');
+ const view=api.verifyView();
+ check(view.samples===39008&&view.peak<3&&view.lift<.031&&view.maxFrame<=6,'镜头连续性复测异常');
  const block=api.verifyBlocking();
- check(block.samples===8646&&block.spacing>=.64,'六人走位间距不足');
+ check(block.samples===8646&&block.spacing>=.64&&block.aspects===4,'六人走位间距不足');
  const {cameras,groups}=api.getStudioState();
  check(cameras.length===33&&new Set(cameras.map(s=>s.id)).size===33,'机位数或编号异常');
  const routes=groups.find(g=>g.id==='route').items,rows=api.verify();
@@ -93,7 +95,23 @@ try {
   check(api.inspect().mode==='walk'&&api.inspect().feet.every((f,i)=>f===before[i]),'接手时脚点改变');
   api.setCamera('court');
  }
+ for(const [id,test] of [
+  ['mShaft',([x,y,z])=>z>.8&&y>-.5],
+  ['cSofa',([x,y,z])=>x<-.2&&z<-.4],
+  ['gOrb',([x,y,z])=>y>.5&&x<-.5]
+ ]){
+  api.setCamera(id);api.invoke('space:walk');
+  const a=api.inspect();
+  check(a.mode==='walk'&&test(a.looking),'步行接管朝向错误 · '+id);
+ }
  api.setCamera('mBasin');api.invoke('space:walk');
+ const look=w.document.getElementById('waterView'),arrival=api.inspect();
+ check(!look.hidden&&arrival.looking[1]>-.3,'入水时未望向展厅');
+ look.click();
+ check(api.inspect().looking[1]<-.8,'无法观察脚下水面');
+ look.click();
+ const raised=api.inspect();
+ check(raised.looking.every((v,i)=>Math.abs(v-arrival.looking[i])<.00001)&&raised.feet.every((v,i)=>v===arrival.feet[i]),'抬头后脚点或视线改变');
  const down=code=>w.dispatchEvent(new w.KeyboardEvent('keydown',{code}));
  const up=code=>w.dispatchEvent(new w.KeyboardEvent('keyup',{code}));
  down('KeyW');
@@ -107,7 +125,8 @@ try {
  api.setCamera('court');
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ '七条路线正反向每 4 厘米测一次，共 '+view.samples+' 段。最大视线变化 '+view.peak+'°，最大视高变化 '+(view.lift*100).toFixed(2)+' 厘米。模拟长帧快进，最大转角 '+view.maxFrame+'°。涉水低头、抬头均保持原脚点。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';
 } catch(e) {el.textContent='复测失败 · '+e.message;document.body.dataset.result='fail';console.error(e)}

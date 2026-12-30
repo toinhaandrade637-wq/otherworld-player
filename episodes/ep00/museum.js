@@ -52,7 +52,7 @@ export function basinWakes(ground){
   for(let i=3;i<marks.length;i+=4)if(marks[i]>0)live++
   return {live,count}
  }
- return {marks,advance,clear,report}
+ return {marks,advance,clear,report,wet}
 }
 
 export function layout(){

@@ -1,6 +1,6 @@
 // Walk and guided tours share these exact support surfaces, with no position warps at doors.
 // References use +Y towards the exit and +Z up. Here x=X, y=Z, z=16.5-Y.
-import {crossing} from './passage.js';
+import {crossing,glance} from './passage.js';
 export const side={garden:-1,museum:1,court:0};
 export const world=(id,[x,y,z])=>side[id]?[side[id]*(11-z),y,side[id]*x]:[x,y,z];
 export const local=(id,[x,y,z])=>side[id]?[side[id]*z,y,11-side[id]*x]:[x,y,z];
@@ -58,7 +58,20 @@ export function tours(rooms){
   }
   // The tip of the clock-hall loop is a camera cue, not a change of floor.
   const turn=id===6?dist[points.reduce((m,q,i)=>q[0]>points[m][0]?i:m,0)]:null;
-  return {id,name,length:dist.at(-1),at,points,dist,turn,waypoints:pts};
+  // Integrate the piecewise linear ground once. The lens bridges a step,
+  // while collision and foot contacts still follow the exact tread height.
+  const size=dist.length,area=new Float64Array(size);
+  for(let j=1;j<size;j++)area[j]=area[j-1]+.5*(points[j][1]+points[j-1][1])*(dist[j]-dist[j-1]);
+  function integral(s){
+   if(s<=0)return s*points[0][1];
+   if(s>=dist.at(-1))return area[size-1]+(s-dist.at(-1))*points.at(-1)[1];
+   let lo=0,hi=size-1;
+   while(hi-lo>1){const j=(lo+hi)>>1;if(dist[j]<s)lo=j;else hi=j}
+   const h=s-dist[lo],rise=points[hi][1]-points[lo][1];
+   return area[lo]+h*(points[lo][1]+.5*h*rise/(dist[hi]-dist[lo]))
+  }
+  const level=s=>(integral(s+.34)-integral(s-.34))/.68;
+  return {id,name,length:dist.at(-1),at,level,points,dist,turn,waypoints:pts};
  })
 }
 export function audit(rooms,paths){
@@ -81,4 +94,83 @@ export function audit(rooms,paths){
   if(!travel(rooms,[sign*9,0,0],sign*5,0,{garden:1,museum:1},false))throw Error('门槛不通');
  }
  return rows
+}
+
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),smooth=x=>x*x*(3-2*x);
+export function framing(path,metres,dir,feet=path.at(metres)){
+ const a=path.at(metres-dir*.95),b=path.at(metres+dir*2.02);
+ const y=1.63+path.level(metres);
+ const x=b[0]-a[0],z=b[2]-a[2],d=Math.hypot(x,z)||1;
+ // Let the gaze rise before arriving, then settle before passing under the clock.
+ // No camera angle depends on a zone label or on the edge of one riser.
+ const ramp=(a,b,v)=>smooth(clamp((v-a)/(b-a),0,1));
+ const clock=ramp(13.7,21,feet[0])*(1-ramp(31,38,feet[0]))*ramp(-1.3,-.1,feet[1])*ramp(0,.86,x/d);
+ const jade=ramp(14,17,-feet[0])*(1-ramp(19,22,-feet[0]));
+ const lift=-.065+.275*clock+.165*jade;
+ const slope=path.level(metres+dir*2.02)-path.level(metres-dir*.95);
+ let yaw=Math.atan2(x,-z),tilt=Math.atan2(.65*slope+d*lift,d);
+ if(path.id===6){
+  const frame=glance(feet,x*feet[0]>0);
+  if(feet[0]>18.7){
+   // Turn across the clock face at a bounded rate, even when backing out.
+   const weight=smooth(clamp((feet[0]-18.7)/4.35,0,1));
+   const t=smooth(clamp(((metres-path.turn)*dir+1.4)/5.2,0,1));
+   const aim=Math.atan2(39.05-feet[0],feet[2]);
+   const delta=aim+(Math.PI*.5+dir*Math.PI-aim)*t-yaw;
+   yaw+=weight*Math.atan2(Math.sin(delta),Math.cos(delta));
+   const up=Math.atan2(8.62-y,39.05-feet[0]);
+   tilt+=weight*(up*(1-t)-.065*t-tilt);
+  }
+  if(frame){
+   const [[u,h,v],weight]=frame;
+   const delta=Math.atan2(u-feet[0],feet[2]-v)-yaw;
+   yaw+=weight*Math.atan2(Math.sin(delta),Math.cos(delta));
+   tilt+=(Math.atan2(h-y,Math.hypot(u-feet[0],v-feet[2]))-tilt)*weight;
+  }
+ }
+ return {yaw,tilt,y}
+}
+function rotationBetween(a,b){
+ const d=Math.sin(a.tilt)*Math.sin(b.tilt)+Math.cos(a.tilt)*Math.cos(b.tilt)*Math.cos(a.yaw-b.yaw);
+ return Math.acos(clamp(d,-1,1))*180/Math.PI
+}
+// A missed frame or 4× replay can span many tread samples. Spend fewer
+// metres on tight turns rather than snapping the view to the new heading.
+export function guidedStep(path,s,to,dir){
+ if(Math.abs(to-s)<=.08)return to;
+ const before=framing(path,s,dir);
+ for(let i=0;i<7;i++){
+  const angle=rotationBetween(before,framing(path,to,dir));
+  if(angle<=6)break;
+  to=s+(to-s)*clamp(5.8/angle,.15,.64);
+ }
+ return to
+}
+// Compare unit directions, including turns across ±π. The test runs only on demand.
+export function verifyView(paths){
+ let samples=0,peak=0,lift=0,maxFrame=0;
+ for(const path of paths)for(const dir of [1,-1]){
+  const n=Math.ceil(path.length/.04);
+  let last;
+  for(let i=0;i<=n;i++){
+   const s=dir===1?Math.min(i*.04,path.length):Math.max(path.length-i*.04,0);
+   const v=framing(path,s,dir);
+   if(last){
+    const angle=rotationBetween(v,last);
+    const step=Math.abs(v.y-last.y);
+    if(!(angle<3 && step<.031))throw Error(path.name+' · 视线突变 '+s.toFixed(2)+' m / '+dir+' / '+angle.toFixed(3)+'° / '+step.toFixed(3)+' m');
+    peak=Math.max(peak,angle);lift=Math.max(lift,step);samples++;
+   }
+   last=v;
+  }
+  let at=dir>0?0:path.length;
+  // Simulate the largest possible advance allowed by the real-time clock.
+  while(dir>0?at<path.length:at>0){
+   const next=guidedStep(path,at,clamp(at+dir*1.221,0,path.length),dir);
+   const jump=rotationBetween(framing(path,at,dir),framing(path,next,dir));
+   if(!(jump<=6 && (next-at)*dir>0))throw Error(path.name+' · 快进视线异常 '+at+' m');
+   maxFrame=Math.max(maxFrame,jump);at=next
+  }
+ }
+ return {samples,peak:+peak.toFixed(3),lift:+lift.toFixed(4),maxFrame:+maxFrame.toFixed(3)}
 }

@@ -63,7 +63,8 @@ export function survey(rooms,canvas){
    const f=doors[id],cx=X(11*sign);
    if(storey===0||sign<0){
     const tint=f>=.997?'#b0efc5':'#ffba7a';
-    const k=f*Math.PI*.49;
+    // Same release stroke and easing as the side leaves.
+    const k=Math.max(0,(f*f*(3-2*f)-.095)/.905)*Math.PI*.49;
     for(const z of [-1,1])line(c,[[cx,Z(2.1*z)],[cx+sign*unit*2.1*Math.sin(k),Z(2.1*z*(1-Math.cos(k)))]],tint,2.7);
     text(c,(sign<0?'花园':'钟厅')+(f===0?' · 关':f>=.997?' · 开':' · 动'),cx,72,tint,'center',11)
    }

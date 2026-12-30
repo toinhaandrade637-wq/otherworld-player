@@ -522,6 +522,7 @@ export function build(K) {
   }
   const glass=new T.MeshPhysicalMaterial({color:0xcee6d2,metalness:.36,roughness:.08,transparent:true,opacity:.39,side:T.FrontSide,depthWrite:false,clearcoat:1})
   const bead=new T.MeshBasicMaterial({color:0xffefb7})
+  glass.name='garden_orb'
   glass.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
       float fresnel=pow(max(0.,1.-abs(dot(normal,normalize(vViewPosition)))),2.);

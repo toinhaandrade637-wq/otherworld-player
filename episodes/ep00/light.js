@@ -88,6 +88,16 @@ export function stage(canvas){
    hemi.intensity=.575*f+(day?.57:.48)*k;
    sun.color.copy(tint(0xffddb4,day?0xffe1b3:0xc3eaff,k));
    sun.intensity=.56*f+(day?3.9:1.28)*k;
+   // Stay in world coordinates on both sides of the seam. Blend the light
+   // direction before projecting highlights onto the bronze door leaves.
+   const wing=rooms[gate].root;
+   if(wing){
+    const to=wing.localToWorld(V(0,0,day?-20:-24));
+    const source=V(2,6,9).lerp((day?V(-18,26,-12):V(7,18,-5)).applyQuaternion(wing.quaternion),k);
+    sun.target.position.copy(to).multiplyScalar(k);
+    sun.position.copy(sun.target.position).add(source);
+    rim.position.set(-4,4,-9).lerp(V(day?7:-4,4,-9).applyQuaternion(wing.quaternion),k);
+   }
    rim.color.copy(tint(0xffab6b,day?0xfff1d6:0xe2f1ff,k));
    rim.intensity=.19*f+(day?.44:.46)*k;
    crown.position.copy(V(0,6.8,0));crown.color.set(0xffe8cc);crown.intensity=69*f;

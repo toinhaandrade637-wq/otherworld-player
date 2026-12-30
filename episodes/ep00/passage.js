@@ -34,7 +34,8 @@ export function glance([x,y,z],inbound){
 // gate uses a separate control and cannot be unlocked by entering either wing.
 export const wings=['garden','museum'];
 export const name={garden:'万象花园',museum:'遗失博物馆'};
-export function gateAt([x,,z]){
+export function gateAt([x,y,z]){
+ if(Math.abs(y)>.21)return null;
  const d=Math.abs(x)-11;
  return d>=-4.2&&d<=6.3&&Math.abs(z)<3.5?(x<0?'garden':'museum'):null
 }
@@ -51,5 +52,5 @@ export function caption(feet,open,want){
  if(!id)return '';
  const isBack=Math.abs(feet[0])>11;
  const to=isBack?'回三门庭':name[id];
- return !want[id]?'推门 · '+to:open[id]<.997?'开门中 · '+to:'已开 · '+name[id]
+ return !want[id]?'推门 · '+to:open[id]<.997?'开门中 · '+to:Math.abs(feet[2])>1.38?'已开 · 靠近门心':'已开 · '+to
 }

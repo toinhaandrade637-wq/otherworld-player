@@ -3,6 +3,9 @@
 import * as T from 'three';
 const vertexShader=`
  varying vec2 coords;
+ #ifdef SEPARATE_GLOW
+ varying vec2 glowUV;
+ #endif
  varying vec3 world,dir,tint;
  uniform vec4 st;
  void main(){
@@ -21,16 +24,28 @@ const vertexShader=`
    tint*=color;
   #endif
   coords=uv*st.xy+st.zw;
+  #ifdef SEPARATE_GLOW
+   glowUV=uv;
+  #endif
   dir=normalize(normalMatrix*n)*mat3(viewMatrix);
   world=(modelMatrix*p).xyz;
   gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
  }`;
 const fragmentShader=`
  varying vec2 coords;
+ #ifdef SEPARATE_GLOW
+ varying vec2 glowUV;
+ #endif
  varying vec3 world,dir,tint;
  uniform vec3 ink,selfLit,sky,ground,sun,sunDir,mist,glint;
  uniform vec4 spots[4],details;
  uniform sampler2D image;
+ #ifdef SEPARATE_GLOW
+ uniform sampler2D emission;
+ #endif
+ float strip(float d,float w,float px){
+  return clamp(min(2.*w,w+.5*px-abs(d))/px,0.,1.);
+ }
  uniform float haze,exposure,stone;
  void main(){
   vec4 texel=texture2D(image,coords);
@@ -58,7 +73,12 @@ const fragmentShader=`
    light+=glint*(fall*(.074+max(0.,dot(N,L))));
    highlights+=glint*fall*h*(.44+2.*gloss);
   }
-  vec3 col=albedo*(light*(1.-.44*metal)+bounce*metal*.72)+selfLit*texel.rgb;
+  vec3 col=albedo*(light*(1.-.44*metal)+bounce*metal*.72);
+  #ifdef SEPARATE_GLOW
+   col+=selfLit*texture2D(emission,glowUV).rgb;
+  #else
+   col+=selfLit*texel.rgb;
+  #endif
   col+=highlights*mix(vec3(.012+.094*fresnel),albedo,metal)*(.46+gloss);
   col+=fresnel*(.025*gloss*sky+albedo*.14);
   if(stone>.5&&world.z<11.5&&abs(world.y)<.025){
@@ -75,14 +95,32 @@ const fragmentShader=`
    v2=vec2(v2.x*v2.x-v2.y*v2.y,2.*v2.x*v2.y);
    v2=vec2(v2.x*v2.x-v2.y*v2.y,2.*v2.x*v2.y);
    float lobes=1.-abs(2.*v2.x*v2.y);
-   float band=1./(1.+13.*f*f);
+   // Carry the same inlay dimensions as the full pass. Integrate thin
+   // lines over a pixel so distant pairs merge instead of flashing.
    float radius=length(p);
-   float rim=min(abs(radius-3.505),min(abs(radius-9.695),abs(radius-5.76)));
-   float width=max(.001,fwidth(radius));
-   float brass=clamp(min(.025,.0125+.5*width-rim)/width,0.,1.);
-   col=col*.73+vec3(.26,.112,.049)*(.05+fresnel)*(.07+.43*band+1.6/(1.+lobes*67.+f*f*2.));
-   col=mix(col,vec3(.31,.119,.027),brass*.57);
+   float dr=max(.0001,fwidth(radius)),px=max(.0001,length(fwidth(p))*.62);
+   float a=atan(p.y,p.x+.000001)/6.28318531;
+   float rim=max(strip(abs(radius-3.505)-.024,.008,dr),strip(abs(radius-9.695)-.03,.011,dr));
+   rim=max(rim,max(strip(radius-10.4,.012,dr),strip(radius-5.76,.009,dr)));
+   float cuts=(fract(a*32.+.5)-.5)*radius*.19634954;
+   float recess=strip(cuts,.006,px)*step(3.505,radius)*step(radius,10.4);
+   float star=abs(fract(a*8.+.5)-.5)*radius*.78539816;
+   float knot=min(abs(star-(radius-5.76)*.079),abs(star-(9.66-radius)*.079));
+   rim=max(rim,strip(knot,.009,px)*step(5.76,radius)*step(radius,9.66));
+   float vein=clamp(texel.r*3.,.0,1.);
+   float pool=(.62+.47*vein)/(1.+lobes*80.+f*f*2.5);
+   float shade=smoothstep(.0,.62,length(max(abs(p)-vec2(1.13,2.11),vec2(.0))));
+   col=col*(.71-.25*recess)+vec3(.32,.136,.067)*(.08+fresnel)*(.042+2.2*pool);
+   col=mix(col,vec3(.34,.144,.056),rim*.72)*(.42+.58*shade);
   }
+  #ifdef ORB_GLASS
+   // Thin, clear centre and bright grazing angles. The miniature behind
+   // the front surface remains actual geometry in both quality modes.
+   float sparkle=pow(max(0.,dot(R,sunDir)),56.);
+   float arc=smoothstep(.91,.985,R.y);
+   col=col*.64+vec3(.52,.69,.55)*fresnel+vec3(1.,.89,.61)*(.76*arc+3.5*sparkle);
+   texel.a=clamp(.17+.76*fresnel+.56*arc+sparkle,0.,1.)/details.z;
+  #endif
   col*=exposure;
   col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);
   col=mix(col,mist,clamp(dot(eye,eye)*haze,0.,.97));
@@ -97,8 +135,11 @@ export function lightweight(scene,renderer,lights){
   sunDir:{value:new T.Vector3()},exposure:{value:1},spots:{value:Array.from({length:4},()=>new T.Vector4())}};
  const materials=new WeakMap(),meshes=new WeakMap();
  function build(m){
+  // The gramophone has an independent, non-repeating throat gradient.
+  const separate=m.emissiveMap&&m.map!==m.emissiveMap;
   const shader=new T.ShaderMaterial({
-   uniforms:{...shared,stone:{value:m.name==='court_polished'?1:0},st:{value:new T.Vector4()},ink:{value:m.color},selfLit:col(),image:{value:m.map||flat},details:{value:new T.Vector4(m.metalness||0,m.roughness??.78,m.opacity,m.alphaTest)}},
+   defines:separate?{SEPARATE_GLOW:1}:m.name==='garden_orb'?{ORB_GLASS:1}:{},
+   uniforms:{...shared,emission:{value:m.emissiveMap||flat},stone:{value:m.name==='court_polished'?1:0},st:{value:new T.Vector4()},ink:{value:m.color},selfLit:col(),image:{value:m.map||flat},details:{value:new T.Vector4(m.metalness||0,m.roughness??.78,m.opacity,m.alphaTest)}},
    name:m.name,vertexShader,fragmentShader,side:m.side,depthWrite:m.depthWrite,depthTest:m.depthTest,
    vertexColors:m.vertexColors,blending:m.blending,transparent:m.transparent,forceSinglePass:true,
    polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits
@@ -240,7 +281,7 @@ export function visibleParts(){
    return (z-e.z)*dd-right*sx>nr*r||left*sx-(z-e.z)*dd>nl*r||(y-e.y)*dd-top*sx>nt*r
   }
   function select(o){
-   if(!o.isInstancedMesh||o.count<4||o.geometry.attributes.drift||o.userData.live&&!o.instanceColor)return;
+   if(!o.isInstancedMesh||!o.frustumCulled||o.count<4||o.geometry.attributes.drift||o.userData.live&&!o.instanceColor)return;
    const item=cache.get(o)||index(o);
    if(!sight.intersectsSphere(node.copy(o.boundingSphere).applyMatrix4(o.matrixWorld)))return;
    const {m,bounds:b,count,colors}=item,dst=o.instanceMatrix.array,col=o.instanceColor?.array;
