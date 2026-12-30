@@ -586,6 +586,11 @@ else if($('inspection')){
  $('studioTier').onchange=e=>bridge.setQuality(e.currentTarget.value)
 }
 updatePlay()
+// Neutral review mode shows the complete render target. The former CSS
+// vignette clipped hair and torso, making a presentation mask look like a bad
+// alpha matte during character review.
+const reviewCanvas=$('view')
+if(reviewCanvas){reviewCanvas.style.maskImage='none';reviewCanvas.style.webkitMaskImage='none'}
 if(window.fittingRequest?.pureScene)enterField('folio')
 else if(!window.fittingRequest&&query.get('pureScene')==='1')enterField('studio')
 else{
