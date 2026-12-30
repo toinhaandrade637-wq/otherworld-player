@@ -23,8 +23,8 @@ renderer.toneMappingExposure = .92;
 renderer.physicallyCorrectLights = true;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#c4cdc7');
-scene.fog = new THREE.FogExp2('#b9c4bf', .0105);
+scene.background = new THREE.Color('#bfc9c3');
+scene.fog = new THREE.FogExp2('#b9c4bf', .0072);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .05, 220);
 camera.position.set(-18, 1.72, -28);
 let yaw = Math.PI, pitch = -0.04;
@@ -118,7 +118,14 @@ applySurface(palette.woodLight, surfaceTexture('#967052', '#ddba8a', 3.1, 1.5, f
 applySurface(palette.metal, surfaceTexture('#62645f', '#d0c6ac', 3.5, 3.5, false, 97), .025); palette.metal.roughness = .52; palette.metal.metalness = .72;
 applySurface(palette.locker, surfaceTexture('#66786f', '#bcc8bd', 4.8, 2.8, true, 109), .035); palette.locker.roughness = .78; palette.locker.metalness = .12;
 applySurface(palette.curtain, surfaceTexture('#83aaa1', '#c7ddd3', 2.2, 4.5, false, 127), .03); palette.curtain.roughness = .9;
-palette.glass.roughness = .32; palette.glass.clearcoat = .3; palette.glass.clearcoatRoughness = .16;
+// The facade in the reference is tiled, with warm white glaze and grey grout. Keep a separate material so the interior plaster remains chalky.
+const facadeTile = palette.tile.clone();
+const facadeMaps = surfaceTexture('#d8d3c4', '#777168', 6.5, 6.5, true, 151);
+applySurface(facadeTile, facadeMaps, .026);
+facadeTile.color.set('#e0dbcc'); facadeTile.roughness = .58; facadeTile.clearcoat = .12; facadeTile.clearcoatRoughness = .28;
+const glassMaps = surfaceTexture('#a9bdb5', '#65726b', 2.6, 1.9, false, 167);
+palette.glass.map = glassMaps.colorMap; palette.glass.roughnessMap = glassMaps.roughnessMap; palette.glass.bumpMap = glassMaps.bumpMap; palette.glass.bumpScale = .018;
+palette.glass.roughness = .4; palette.glass.clearcoat = .22; palette.glass.clearcoatRoughness = .2; palette.glass.transmission = .16; palette.glass.thickness = .035; palette.glass.ior = 1.48; palette.glass.opacity = .72;
 for (const mat of Object.values(palette)) if (mat.isMaterial) mat.needsUpdate = true;
 
 const obstacles = [];
@@ -209,14 +216,14 @@ function tree(x, z, s = 1) {
   const drift = (seed % 17) / 17;
   const trunkMat = palette.wood.clone(); trunkMat.color.offsetHSL((drift - .5) * .025, 0, (drift - .5) * .08);
   cyl('tree-trunk', x, 2.1 * s, z, (.22 + drift * .08) * s, 4.2 * s, trunkMat, 12);
-  const crowns = [[0, 0, 2.8], [1.45, .35, 2.05], [-1.25, -.25, 2.2], [.55, -1.15, 1.5]];
+  const crowns = [[0, 0, 2.8], [1.45, .35, 2.05], [-1.25, -.25, 2.2], [.55, -1.15, 1.5], [-.7, .95, 1.45], [1.05, -.75, 1.3], [-1.65, .6, 1.25]];
   for (let i = 0; i < crowns.length; i++) {
     const [dx, dz, r] = crowns[i];
     const tones = ['#2d4f3b', '#3a6444', '#426c48', '#284736'];
     const mat = new THREE.MeshStandardMaterial({ color: tones[(seed + i * 3) % tones.length], roughness: .98 });
-    const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * s, 22, 14), mat);
+    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 2), mat);
     const lean = 1 + (((seed + i * 5) % 9) - 4) * .018;
-    leaf.scale.set((1.05 + drift * .18) * lean, .72 + ((seed + i) % 5) * .035, .88 + ((seed + i * 2) % 4) * .035);
+    leaf.scale.set((1.05 + drift * .18) * lean, .64 + ((seed + i) % 5) * .05, .82 + ((seed + i * 2) % 4) * .05);
     leaf.rotation.set(0, ((seed + i * 7) % 13) * .08, ((seed + i * 11) % 7 - 3) * .035);
     leaf.position.set(x + dx * s + ((seed + i) % 5 - 2) * .08, (4.8 + r * .45) * s + ((seed + i) % 4) * .08, z + dz * s);
     leaf.castShadow = true; leaf.receiveShadow = true; world.add(leaf);
@@ -226,6 +233,24 @@ function tree(x, z, s = 1) {
     const branch = cyl('tree-branch', x + dx * s, dy * s, z + dz * s, .075 * s, 1.5 * s, trunkMat, 8);
     branch.rotation.z = rot; branch.rotation.x = .12; branch.castShadow = true;
   }
+}
+
+function facadeTileGrid(x, y, z, w, h, cols = 7, rows = 6) {
+  const points = [];
+  const grout = new THREE.LineBasicMaterial({ color: '#6f6a61', transparent: true, opacity: .24, depthWrite: false });
+  for (let i = 1; i < cols; i++) {
+    const xx = -w / 2 + (w / cols) * i;
+    points.push(xx, -h / 2, 0, xx, h / 2, 0);
+  }
+  for (let i = 1; i < rows; i++) {
+    const yy = -h / 2 + (h / rows) * i;
+    points.push(-w / 2, yy, 0, w / 2, yy, 0);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  const lines = new THREE.LineSegments(geometry, grout);
+  lines.position.set(x, y, z); lines.name = 'facade-tile-grout'; world.add(lines);
+  return lines;
 }
 
 function buildGround() {
@@ -243,14 +268,14 @@ function buildGround() {
   }
   box('front-steps', 0, .25, -8.2, 12, .5, 2.2, palette.plasterShade, { obstacle: true });
   // The front façade is split around the covered central entrance so the player never walks through a solid wall.
-  box('building-front-west-outer', -22, 4, 10, 2, 8, .45, palette.plaster, { obstacle: true });
-  box('building-front-west-inner', -8, 4, 10, 10, 8, .45, palette.plaster, { obstacle: true });
-  box('building-front-east', 15, 4, 10, 16, 8, .45, palette.plaster, { obstacle: true });
-  box('building-back', 0, 4, 27, 46, 8, .45, palette.plaster, { obstacle: true });
+  box('building-front-west-outer', -22, 4, 10, 2, 8, .45, facadeTile, { obstacle: true });
+  box('building-front-west-inner', -8, 4, 10, 10, 8, .45, facadeTile, { obstacle: true });
+  box('building-front-east', 15, 4, 10, 16, 8, .45, facadeTile, { obstacle: true });
+  box('building-back', 0, 4, 27, 46, 8, .45, facadeTile, { obstacle: true });
   // Continuous rear wall gives the deep classroom bays a believable lit surface instead of a black void.
   box('building-back-lit', 0, 10, 26.78, 44.5, 19.4, .22, palette.plaster, { cast: false });
-  box('building-left', -23, 4, 18.5, .45, 8, 34, palette.plaster, { obstacle: true });
-  box('building-right', 23, 4, 18.5, .45, 8, 34, palette.plaster, { obstacle: true });
+  box('building-left', -23, 4, 18.5, .45, 8, 34, facadeTile, { obstacle: true });
+  box('building-right', 23, 4, 18.5, .45, 8, 34, facadeTile, { obstacle: true });
   for (let floor = 0; floor < 4; floor++) {
     const y = 2 + floor * 4.05;
     // Each level has a pale concrete balcony slab. The former dark full-width strip read as a floating game band.
@@ -261,14 +286,17 @@ function buildGround() {
     box('floor-back-light', 0, y + 1.9, 26.65, 44.5, 3.65, .16, palette.plaster, { cast: false });
     for (let windowIndex = 0, x = -18; x <= 18; x += 4.5, windowIndex++) {
       // A shallow plaster bay sits behind every window. Without this interior return the open floors read as a black cut-out.
-      const bayWall = new THREE.MeshStandardMaterial({ color: '#c9c3ad', roughness: .94, map: palette.plaster.map, bumpMap: palette.plaster.bumpMap, bumpScale: .08 });
+      const bayWall = new THREE.MeshStandardMaterial({ color: '#c9c3ad', roughness: .94, map: palette.plaster.map, roughnessMap: palette.plaster.roughnessMap, bumpMap: palette.plaster.bumpMap, bumpScale: .08 });
+      // Tile skin sits behind the window returns, giving each bay the small-square facade visible in the reference.
+      box('front-facade-tile-bay', x, y + 1.9, 9.76, 4.28, 3.74, .035, facadeTile, { cast: false });
+      facadeTileGrid(x, y + 1.9, 9.735, 4.18, 3.64, 8, 7);
       box('front-bay-wall', x, y + 1.9, 9.88, 4.18, 3.64, .16, bayWall, { cast: false });
       box('front-window-sill', x, y + 1.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
       box('front-window-lintel', x, y + 3.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
       box('facade-column', x, y + 1.9, 9.65, .22, 3.85, .35, palette.plasterShade);
-      windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0, floor * 11 + windowIndex);
+      windowUnit(x, y + 2.2, 9.60, 2.7, 1.55, 0, floor * 11 + windowIndex);
       const warmGlass = new THREE.MeshBasicMaterial({ color: '#e6bb7c', transparent: true, opacity: .10, depthWrite: false });
-      const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.2), warmGlass); glow.position.set(x, y + 2.2, 9.30); world.add(glow);
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.2), warmGlass); glow.position.set(x, y + 2.2, 9.54); world.add(glow);
     }
   }
   box('front-roof', 0, 18.2, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
@@ -306,6 +334,9 @@ function buildInterior() {
   plane('main-corridor', 0, .04, 11, 40, 4.5, palette.terrazzo);
   box('corridor-tile-left', -22.24, 1, 11, .08, 1.8, 32, palette.tile, { cast: false });
   box('corridor-tile-right', 22.24, 1, 11, .08, 1.8, 32, palette.tile, { cast: false });
+  // Dark terrazzo skirting collects mop water and grounds the wall-to-floor junction.
+  box('corridor-skirting-left', -22.29, .16, 11, .1, .24, 32, palette.plasterShade, { cast: false });
+  box('corridor-skirting-right', 22.29, .16, 11, .1, .24, 32, palette.plasterShade, { cast: false });
   for (let x = -18; x <= 18; x += 2.4) box('terrazzo-seam', x, .052, 11, .018, .012, 4.4, palette.tileDark, { cast: false });
   for (let x = -18; x <= 18; x += 4.8) { box('class-door-sign', x, 2.95, 9.45, 1.2, .32, .05, palette.wood, { cast: false }); box('class-door-frame', x, 1.35, 9.38, 1.35, 2.7, .08, palette.frame, { cast: false }); }
   plane('broadcast-connector-floor', -17, .045, 7.7, 7, 6.7, palette.terrazzo);
@@ -457,14 +488,14 @@ function buildCharacters() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', 2.25));
-  scene.add(new THREE.AmbientLight('#87938d', .62));
-  const sun = new THREE.DirectionalLight('#ffdca6', 4.8); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
-  const fill = new THREE.DirectionalLight('#a8c7cb', 1.15); fill.position.set(42, 18, 30); scene.add(fill);
-  for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .58, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
+  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', 1.15));
+  scene.add(new THREE.AmbientLight('#87938d', .24));
+  const sun = new THREE.DirectionalLight('#ffdca6', 4.2); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
+  const fill = new THREE.DirectionalLight('#a8c7cb', .48); fill.position.set(42, 18, 30); scene.add(fill);
+  for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .22, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
   // Low-level room bounce keeps the window returns warm without flattening the daylight.
   for (const x of [-18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18]) {
-    const roomLight = new THREE.PointLight('#d99a63', .22, 5.5, 2.1); roomLight.position.set(x, 2.35, 9.72); world.add(roomLight);
+    const roomLight = new THREE.PointLight('#d99a63', .10, 5.5, 2.1); roomLight.position.set(x, 2.35, 9.72); world.add(roomLight);
   }
 }
 
