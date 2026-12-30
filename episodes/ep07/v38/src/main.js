@@ -570,8 +570,11 @@ else if(key==='helm'){
  // without relying on the distant dock composition.
  const sp=shipPos(readState());ship.position.set(sp.x,0,sp.z);ship.rotation.y=sp.yaw;ship.updateWorldMatrix(true,false);
  const helmBase=lower?-2.45:1.25,helmSign=lower?-1:1;
- const eye=V(8.05,helmBase+helmSign*1.62,-.96),aim=V(10.58,helmBase+helmSign*1.18,-.96);
- cam.position.copy(ship.localToWorld(eye));target.copy(ship.localToWorld(aim));cam.up.set(0,helmSign,0);cam.fov=62;cam.updateProjectionMatrix();
+ // Keep the eye at a human helm height and far enough aft to frame the
+ // wheel before the forward glazing. The previous 10.58 m aim put the
+ // wheel below the crop and left only a windshield mullion in view.
+ const eye=V(7.35,helmBase+helmSign*1.36,-.96),aim=V(9.72,helmBase+helmSign*1.12,-.96);
+ cam.position.copy(ship.localToWorld(eye));target.copy(ship.localToWorld(aim));cam.up.set(0,helmSign,0);cam.fov=60;cam.updateProjectionMatrix();
 }
 else if(key==='routechart'||key==='wristscan'){
  syncMirrorSide(key==='wristscan'&&scanIndex>=6?'lower':'upper');const pos=shipPos(readState());ship.position.set(pos.x,0,pos.z);ship.rotation.y=pos.yaw;ship.updateWorldMatrix(true,false);let v=key==='wristscan'&&scanIndex!==null?preflight?.scanTarget(scanIndex):{eye:[5.50,2.77,3.98],target:[6.69,2.75,4.12]};
