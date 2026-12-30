@@ -59,7 +59,8 @@
     const weave=new T.DataTexture(weaveBytes,weaveSize,weaveSize,T.RGBAFormat,T.UnsignedByteType);
     weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.magFilter=T.LinearFilter;weave.minFilter=T.LinearMipmapLinearFilter;weave.generateMipmaps=true;weave.needsUpdate=true;
     const cloth = new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.87,metalness:0,side:T.DoubleSide,bumpMap:weave,bumpScale:.00055,sheen:.28,sheenColor:0xffffff,sheenRoughness:.87});
-    const skinMat=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.65,metalness:0,side:T.DoubleSide});
+    const skinMat=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.67,metalness:0,clearcoat:.055,clearcoatRoughness:.44,side:T.DoubleSide});
+    skinMat.userData.ep07Skin=true;
     const strandSize=128,strandBytes=new Uint8Array(strandSize*strandSize*4);
     for(let y=0;y<strandSize;y++)for(let x=0;x<strandSize;x++){
       const u=x/strandSize*TAU,v=y/strandSize*TAU;
