@@ -131,6 +131,7 @@ function drawCore49(camera,reflectedSide=0){
 }
 function markBoot(name){bootStatus.marks[name]=performance.now()-appStart;}
 const stream48=window.EP07Stream48;
+const query48=new URLSearchParams(location.search),liteMode=query48.get('lite')==='1';
 let parked48=false,building48=0;
 const yield48=()=>globalThis.scheduler?.yield?globalThis.scheduler.yield():new Promise(done=>setTimeout(done,0));
 function progress48(text){
@@ -206,7 +207,7 @@ function redrawAfterResize(){
  });
 }
 renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0xa8b8c1,.00130);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=true,dive=null,viewFree=false;await stage48('准备船体与海面材质');
-if(!renderer.isSoftware38&&stream48){
+if(!liteMode&&!renderer.isSoftware38&&stream48){
  await stream48.prepare('pbr');window.EP07Prefill48=stream48.take('pbr')?.maps;
  stream48.prepare('coast');
 }
@@ -219,7 +220,7 @@ const envCanvas=document.createElement('canvas');envCanvas.width=256;envCanvas.h
  if(renderer.isSoftware38||scene.environment)return;
  try{let pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(envTex).texture;pm.dispose()}catch(e){console.warn('IBL fallback',e.message)}
 }
-if(!light38)setHarborProbe49();
+if(!light38&&!liteMode)setHarborProbe49();
 // Distant three-part coast; separate positive/negative gravity geometry.
 await stage48('铺设海岸');
 const backdrop=window.buildEP07OuterCoast(T);scene.add(backdrop);
@@ -399,9 +400,9 @@ const castFactory=window.EP07Characters?.create(T);ctx.castFactory=castFactory;
 if(!castFactory)throw new Error('未加载EP02原人物资产 characters.js');
 const figureGroup=new T.Group();scene.add(figureGroup);
 function person(k=0,identity=null){const who=identity||EP07Game.PLAYERS[k]?.id;if(!who)throw Error('未知角色');return castFactory.make(who);}
-let ppl=[];for(let i=0;i<12;i++){let id=EP07Game.PLAYERS[i%6].id,p=person(i%6,(i<6?'orig:':'mirror:')+id);figureGroup.add(p);ppl.push(p)};figureGroup.visible=peopleOn;const inspectionLin=window.EP07InspectionLin?.create({THREE:T,carrier:inspectionCarrier,cast:castFactory,actor:ppl.find(g=>g.name==='orig:lin')});let lastLinFrame=0,inspectionLinState=null;const waistClips=ppl.filter(p=>p.userData?.characterId==='zhou').map(p=>window.EP07Stage2WaistClip?.attach(T,p)).filter(q=>q?.ok);for(const q of waistClips)q.group.visible=false;
+let ppl=[];if(!liteMode)for(let i=0;i<12;i++){let id=EP07Game.PLAYERS[i%6].id,p=person(i%6,(i<6?'orig:':'mirror:')+id);figureGroup.add(p);ppl.push(p)};figureGroup.visible=peopleOn;const inspectionLin=window.EP07InspectionLin?.create({THREE:T,carrier:inspectionCarrier,cast:castFactory,actor:ppl.find(g=>g.name==='orig:lin')});let lastLinFrame=0,inspectionLinState=null;const waistClips=ppl.filter(p=>p.userData?.characterId==='zhou').map(p=>window.EP07Stage2WaistClip?.attach(T,p)).filter(q=>q?.ok);for(const q of waistClips)q.group.visible=false;
 const preflight=window.EP07PreflightStory?.install({THREE:T,shipObj,heroObj,castFactory,actors:ppl});let scanIndex=null,predictionPreview=false;
-let showCast49=new URLSearchParams(location.search).get('people')!=='0',maskBusy49=false;
+let showCast49=!liteMode&&query48.get('people')!=='0',maskBusy49=false;
 let airOn49=true,focusOn49=false,castReport49={};
 const cinema49=window.EP07Cinema49?.({T,scene,cam,renderer,sun,underside,hemi,hemiB,sky,water});
 const sound49=window.EP07Harbor49?.({T,cam,ship});
@@ -1790,6 +1791,7 @@ async function relocateWalk(key,station=null,face=null){
 if(window.EP07IslandWalkUI&&window.EP07IslandNav){
  window.ep07.islandWalk=EP07IslandWalkUI.mount({
   T,camera:cam,canvas:renderer.domElement,Nav:EP07IslandNav,canInspect:()=>sessionKind!=='formal',getStation:()=>selected,getMode:()=>mode,getWalkSpec,findIslandSpawn:walkSpawnIsland,
+  bindButtons:false,
   getShipGroup(face){return (face==='B'?shipObj.lower:shipObj.upper).layer;},
   canWatergate(selection){const s=readState();return sessionKind==='director'&&version==='v3'&&!!selection&&selection.kind==='ship'&&!s.docked&&!s.complete&&!s.failed&&getStation(s)===selection.station&&s.elapsed%180>=65&&s.elapsed%180<146&&!run38&&!openingGatePose&&!dive&&!st.some(q=>q.m?.passenger?.active?.());},
   prepareWatergate(selection,p,camera){if(!p?.position||!window.EP07InspectionWatergateV47||sessionKind!=='director'||version!=='v3'||readState().docked)return {ok:false};return EP07InspectionWatergateV47.create(T,{shipObj,actors:ppl,sourceFace:selection.face,sourceFoot:p.position,sourceCamera:camera.quaternion.clone()});},
@@ -1833,6 +1835,11 @@ if(window.EP07IslandWalkUI&&window.EP07IslandNav){
  window.ep07.closeShipWalk=()=>window.ep07.islandWalk.exit();
  window.ep07.closeIslandWalk=()=>window.ep07.islandWalk.exit();
  window.ep07.islandWalkState=()=>window.ep07.islandWalk.getState();
+ // Keep the two visible launch buttons explicit. Their handlers live in the
+ // page host so browser automation can target the intended physical frame.
+ const bindWalkButton=(id,open,activeLabel,restLabel)=>{const el=$(id);if(!el)return;el.hidden=false;el.style.display='';el.onclick=()=>{if(window.ep07?.islandWalk?.active){window.ep07.closeWalk?.();return;}if(window.ep07?.islandWalk?.pending)return;void open();};el.dataset.walkRestLabel=restLabel;el.dataset.walkActiveLabel=activeLabel;};
+ bindWalkButton('shipWalk',()=>window.ep07.openShipWalk(),'退出船内／甲板实走','船内／甲板实走');
+ bindWalkButton('islandWalk',()=>window.ep07.openIslandWalk(),'退出岛岸实走','岛岸实走');
 }else if($('islandWalk'))$('islandWalk').disabled=true;
 // Both the main timeline and the bridge insert use measured deck paths.
 // The optional role result keeps the per-actor inspection hook available.
