@@ -57,7 +57,7 @@ export function addFace(c,head){
  const f=false,i=0,ex=32.35,tilt=.83,ap=8.4,ns=1,ny=-38.8,mw=23,sm=-.28
  h.userData.chin=.92
  const skin=C(c.skin),flush=C(0xb4584d)
- const tissue=mat('肤色 • 耳廓',.62),skinMat=mat('肤色 • '+c.name,.655)
+ const tissue=mat('肤色 • 耳廓',.56),skinMat=mat('肤色 • '+c.name,.57)
  tissue.map=tintMap(1)
  skinMat.map=tintMap(0)
  // Stochastic pore relief and regional sheen. No lights in the normal map.
