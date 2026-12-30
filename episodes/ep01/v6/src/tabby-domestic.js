@@ -369,7 +369,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     // too tightly in the giant low-angle shots. Opt into it with catTail=sculpt.
     const attr=skin.geometry.attributes.position;
     const query=new URLSearchParams(globalThis.location?.search||'');
-    const faceMode=query.get('catFace'),tailMode=query.get('catTail');
+    const faceMode=query.get('catFace')||'natural',tailMode=query.get('catTail');
     if(tailMode==='sculpt') {
       for(let i=0;i<attr.count;i++) {
         const y=attr.getY(i),z=attr.getZ(i);
@@ -393,7 +393,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     return rig.group.userData.domesticCoat={
       mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, guardHairs:fibres, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,
-      rootScale:rig.scale, coldOpen:true, faceProfile:faceMode==='natural'?'native':'sculpt',
+      rootScale:rig.scale, coldOpen:true, faceProfile:faceMode==='sculpt'?'sculpt':'native',
       tailProfile:tailMode==='sculpt'?'sculpt':'native'
     };
   }
