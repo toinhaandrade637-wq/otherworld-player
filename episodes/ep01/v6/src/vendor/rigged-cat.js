@@ -12,7 +12,8 @@ export async function loadCat(){
  const merged=new Uint8Array(manifest.bytes);let ofs=0;for(const b of buffers){merged.set(new Uint8Array(b),ofs);ofs+=b.byteLength;}if(ofs!==manifest.bytes)throw Error('cat asset length mismatch');
  let gltf=await new GLTFLoader().parseAsync(merged.buffer,base);
  let morphProof=null;
- const nativeMaine=new URLSearchParams(location.search).get('catAsset')==='maine-native';
+ const catQuery=new URLSearchParams(location.search);
+ const nativeMaine=catQuery.get('catAsset')!=='v37'&&catQuery.get('catShape')!=='v37';
   if(new URLSearchParams(location.search).get('catShape')!=='original'){
   try{morphProof=await applyShortcoatMorph(gltf);}catch(e){console.warn('Short coat candidate rejected; restore clean native cat',e);gltf=await new GLTFLoader().parseAsync(merged.buffer,base);}
  }
