@@ -72,25 +72,34 @@
     geometry.computeBoundingSphere();
   }
 
-  // Keep the imported V37 head as the default silhouette. The former R22
-  // sculpt remapped the whole skull by up to several centimetres in bind
-  // space, which made the giant close-up read as stretched at some angles.
-  // Preserve the source coordinates for the coat shader and for diagnostics.
+  // Preserve the imported V37 head coordinates for the explicit natural-face
+  // diagnostic mode. The production face uses the balanced R22 remap below.
   function naturalRest(T,geometry) {
     const p=geometry.attributes.position;
-    geometry.setAttribute('furSource',new T.BufferAttribute(new Float32Array(p.array),3));
+    const source=new Float32Array(p.count*3);
+    for(let i=0;i<p.count;i++) source.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);
+    geometry.setAttribute('furSource',new T.BufferAttribute(source,3));
   }
 
   function apply(T, rig, skin) {
     if (installed.has(rig)) return;
     const {bones: b, group} = rig;
-    const faceMode=new URLSearchParams(root.location?.search||'').get('catFace');
-    if (faceMode==='sculpt') cheeks(T, skin.geometry);
-    else naturalRest(T, skin.geometry);
+    const query=new URLSearchParams(root.location?.search||'');
+    // The imported V37 scan has a strong bind-space cheek asymmetry. The
+    // balanced R22 remap is the default visible face. Keep the untouched
+    // source as an explicit diagnostic mode instead of exposing the skewed
+    // scan as the production silhouette.
+    const faceMode=query.get('catFace')||'sculpt';
+    const poseMode=query.get('catPose')||'natural';
+    if(faceMode==='natural') naturalRest(T, skin.geometry);
+    else cheeks(T, skin.geometry);
     const V = (...p) => new T.Vector3(...p), Q = () => new T.Quaternion();
     const headIndex = skin.skeleton.bones.indexOf(b.head);
     const bind = skin.skeleton.boneInverses[headIndex].clone().multiply(skin.bindMatrix);
-    const eyeMidpoint = V(-.007, .5095, .4735).applyMatrix4(bind);
+    // Center gaze on the midpoint of the two measured corneal caps
+    // (-49.2mm and +10.6mm in bind space), rather than the former -7mm
+    // director estimate that pulled the whole head visibly off-axis.
+    const eyeMidpoint = V(-.0193, .5095, .4735).applyMatrix4(bind);
     const forward = V(0, 0, 1).transformDirection(bind);
     const point = bone => bone.getWorldPosition(V());
     const orient = bone => bone.getWorldQuaternion(Q());
@@ -219,7 +228,12 @@
         bend = -.50 * strength * envelope(t, release - .32, release + .24, end - 1.2, end);
       } else {
         const still = 1 - ease(t, 33.6, 35);
-        loadForequarters(side, up, (.72 + .13 * Math.sin(.61 * t)) * still, .42 * still, breath * still, 0);
+        // The authored idle clip is the body reference. The earlier R22
+        // director overlay splayed the shoulders and narrowed the thorax in
+        // every ordinary idle frame. Keep that overlay opt-in for shot
+        // comparisons while the default uses the native body pose.
+        if (poseMode==='director')
+          loadForequarters(side, up, (.72 + .13 * Math.sin(.61 * t)) * still, .42 * still, breath * still, 0);
         target = actor('aye');
         attention = (.54 + .16 * Math.sin(.46 * t)) * still;
         pitchLimit = .44;
@@ -267,5 +281,10 @@
     };
     installed.add(rig);
   }
-  root.EP01TabbyLife = {apply,skull};
+  root.EP01TabbyLife = {
+    apply,
+    skull,
+    facePoint: new URLSearchParams(root.location?.search||'').get('catFace')==='natural'
+      ? ((x,y,z)=>[x,y,z]) : skull
+  };
 })(window);

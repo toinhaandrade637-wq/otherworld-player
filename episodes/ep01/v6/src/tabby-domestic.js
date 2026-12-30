@@ -383,7 +383,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     return rig.group.userData.domesticCoat={
       mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, guardHairs:fibres, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,
-      rootScale:rig.scale, coldOpen:true, faceProfile:faceMode==='sculpt'?'sculpt':'native',
+      rootScale:rig.scale, coldOpen:true, faceProfile:faceMode==='natural'?'native':'sculpt',
       tailProfile:tailMode==='sculpt'?'sculpt':'native'
     };
   }

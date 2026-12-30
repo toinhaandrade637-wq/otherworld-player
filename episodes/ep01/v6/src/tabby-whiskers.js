@@ -83,7 +83,10 @@
     for(const side of [-1,1])follicles.forEach(([u,y,zL,zR,run,drop,sweep],i)=>{
       const brow=i>=12;
       const x=(brow?-17:-9)+side*u, z=(side<0?zL:zR)-.32;
-      const [rx,ry,rz]=root.EP01TabbyLife?.skull?.(x,y,z)??[x,y,z];
+      // Keep whisker roots on the active face profile. The old unconditional
+      // skull map offset native-face diagnostics away from the cheek surface.
+      const facePoint=root.EP01TabbyLife?.facePoint||root.EP01TabbyLife?.skull;
+      const [rx,ry,rz]=facePoint?.(x,y,z)??[x,y,z];
       const rooted=(a,b,c)=>V(rx+a-x,ry+b-y,rz+c-z);
       const jitter=Math.sin(i*3.71+side*1.63);
       const dx=side*(run+4*jitter), dy=drop+2.8*jitter, dz=sweep+4*jitter;

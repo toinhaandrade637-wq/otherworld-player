@@ -6,7 +6,7 @@ import * as T from '../src/vendor/three.module.min.js';
 import {loadCat} from '../src/vendor/rigged-cat-short-hair-v37-paper-candidate.js';
 
 globalThis.window=globalThis.self=globalThis;
-globalThis.location={search:'?catFace=sculpt&catTail=sculpt'};
+globalThis.location={search:'?catFace=sculpt&catTail=sculpt&catPose=director'};
 globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
 const realFetch=globalThis.fetch;
 globalThis.fetch=async p=>String(p).startsWith('assets/models/')
