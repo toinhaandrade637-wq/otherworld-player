@@ -47,6 +47,16 @@
     return [x+w*(u-x),y+w*(v-y),z+w*(depth-z)];
   }
 
+  // Eye aim must use the same face-space map as the visible skin. Keep this
+  // pure helper exported so a regression cannot silently reintroduce the old
+  // raw-coordinate gaze offset.
+  function gazeMidpoint(faceMode='sculpt') {
+    if(faceMode==='natural') return [-.0193,.509375,.47315];
+    const left=skull(-49.2,509.5,473), right=skull(10.6,509.25,473);
+    return [(left[0]+right[0])*.0005,(left[1]+right[1])*.0005,
+      (left[2]+right[2])*.0005];
+  }
+
   function cheeks(T,geometry) {
     const {position:p,normal:n}=geometry.attributes;
     const original=new T.BufferAttribute(new Float32Array(p.count*3),3);
@@ -100,13 +110,7 @@
     // used by the skin. The raw V37 midpoint is -19.3mm, but the production
     // sculpt maps both caps around -7mm. Using raw coordinates here pulls the
     // head and eyes left even when the rendered face is centered.
-    const eyeMidRaw = [-.0193, .509375, .47315];
-    const eyeMid = faceMode === 'natural' ? eyeMidRaw : (() => {
-      const left = skull(-49.2, 509.5, 473), right = skull(10.6, 509.25, 473);
-      return [(left[0] + right[0]) * .0005, (left[1] + right[1]) * .0005,
-        (left[2] + right[2]) * .0005];
-    })();
-    const eyeMidpoint = V(...eyeMid).applyMatrix4(bind);
+    const eyeMidpoint = V(...gazeMidpoint(faceMode)).applyMatrix4(bind);
     const forward = V(0, 0, 1).transformDirection(bind);
     const point = bone => bone.getWorldPosition(V());
     const orient = bone => bone.getWorldQuaternion(Q());
@@ -291,6 +295,7 @@
   root.EP01TabbyLife = {
     apply,
     skull,
+    gazeMidpoint,
     facePoint: new URLSearchParams(root.location?.search||'').get('catFace')==='natural'
       ? ((x,y,z)=>[x,y,z]) : skull
   };

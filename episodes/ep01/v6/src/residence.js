@@ -24,7 +24,10 @@ function cameraAt(s){
  // between the two pairs for the last insert so the actors stay clear.
  const z=Z+.146+.042*smooth(s/7.95);
  if(s>9.26)return {pos:[X-.005,.015,Z-.004],at:[X+.006,.105,Z-.005],fov:58-24*smooth((s-9.26)/.59)};
- return {pos:[X-.004,.020,z],at:[X,.020+.52*(z-Z+.11),Z-.11],fov:71.75};
+ // Keep the floor-level perspective while avoiding the ultra-wide stretch
+ // that made the giant cat's chest and forelegs read as a long deformed body.
+ // This is still below a human eye line, with a restrained documentary lens.
+ return {pos:[X-.004,.075,z],at:[X,.075+.46*(z-Z+.11),Z-.11],fov:64.5};
 }
 function fitOut(T,world,view,TX){
  const room=world.root;

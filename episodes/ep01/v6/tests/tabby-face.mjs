@@ -23,6 +23,11 @@ EP01TabbyDomestic.apply(T,{hooks:{catRig:rig}});
 const {position:p,furSource:source,normal:n}=skin.geometry.attributes;
 assert.equal(p.count,source.count);
 const warp=EP01TabbyLife.skull,eps=.01;
+const rawGaze=EP01TabbyLife.gazeMidpoint('natural');
+const sculptGaze=EP01TabbyLife.gazeMidpoint('sculpt');
+assert.ok(Math.abs(rawGaze[0]+.0193)<1e-8,'natural gaze midpoint drifted');
+assert.ok(Math.abs(sculptGaze[0]+.007)<.0015,'sculpt gaze did not follow the mapped face');
+assert.ok(Math.abs(sculptGaze[1]-.5062)<.0015,'sculpt gaze y does not follow the mapped face');
 let samples=0,lowest=Infinity,widest=-Infinity;
 const v=new T.Vector3(),m=new T.Matrix3();
 for(let i=0;i<p.count;i++){
