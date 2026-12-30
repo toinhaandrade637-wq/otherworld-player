@@ -161,8 +161,8 @@ export function software08(T,surface){
   for(let h=0;h<order.length;h+=3){
    const i=order[h],j=order[h+1],k=order[h+2];
    if(p[i*3+2]<near||p[j*3+2]<near||p[k*3+2]<near){
-    if(p[i*3+2]>=near||p[j*3+2]>=near||p[k*3+2]>=near)clipped(a,p,i,j,k,mat,tx,mesh.col,i*3)
-   }else triangle(a,p,i,j,k,mat,tx,mesh.col,i*3)
+    if(p[i*3+2]>=near||p[j*3+2]>=near||p[k*3+2]>=near)clipped(a,p,i,j,k,mat,tx,mat.vertexColors?mesh.col:null,i*3)
+   }else triangle(a,p,i,j,k,mat,tx,mat.vertexColors?mesh.col:null,i*3)
   }
  }
  function compose(camera,light){
@@ -211,8 +211,7 @@ export function software08(T,surface){
   moving=!!(path08Now||crossing||keys.size||stick.some(Boolean));
   points=scene.children.flatMap(o=>o.children.filter(c=>c.isPointLight));
   const sunLight=world.children.find(o=>o.isDirectionalLight);
-  const aspect=camera.aspect,area=moving?112000:fast?286000:700000;
-  let width=Math.ceil(Math.sqrt(area*aspect)),height=Math.ceil(width/aspect);
+  const width=requestedW,height=requestedH;
   if(width!==W||height!==H){
    surface.width=W=width;surface.height=H=height;
    pixels=ctx.createImageData(W,H);rgba=pixels.data;depth=new Float32Array(W*H);shade=new Float32Array(W*H)
@@ -246,7 +245,8 @@ export function software08(T,surface){
   compose(camera,light);
   ctx.putImageData(pixels,0,0)
  }
+ let requestedW=surface.width,requestedH=surface.height;
  const api={render,domElement:surface,cpu:true,shadowMap:{},toneMappingExposure:1.13,
-    setPixelRatio(){},setSize(){},dispose(){water.dispose();nightWater.dispose();glass.dispose()},forceContextLoss(){}};
+    setPixelRatio(){},setSize(w,h){requestedW=w;requestedH=h},dispose(){water.dispose();nightWater.dispose();glass.dispose()},forceContextLoss(){}};
  return api
 }

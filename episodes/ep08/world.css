@@ -68,3 +68,13 @@ section b{font-size:17px;letter-spacing:.12em}
  .embed #controls{max-width:60%}
  .embed #joystick{top:46%;width:62px;height:62px}
 }
+
+.pure :is(#story,#aim){display:none!important}
+.pure footer{justify-content:flex-end}
+.pure #controls{margin-left:auto}
+@media(max-width:360px){nav{gap:4px}nav button{padding-inline:7px}}
+
+#contents .quality08{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:11px 0 1px}
+#contents .quality08 button{display:block;padding:7px 3px;min-height:37px;text-align:center;font-size:13px;line-height:1.4;background:#cceaff13;border-radius:7px;border:1px solid transparent}
+#contents .quality08 button.on{color:#152226;background:#f6e7ce}
+#contents #liveStats{white-space:pre-line;color:#e3eff3;font-variant-numeric:tabular-nums;padding-block:9px}

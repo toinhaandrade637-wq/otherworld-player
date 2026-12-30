@@ -241,7 +241,7 @@ function ensure(){
  catch(e){return {scene,adapter:null,error:String(e?.message||e)};}
  if(!adapter)return {scene,adapter:null};
  const keyHandler=ev=>{
-   if(scene==='ep03')return; // The forest owns both the H shortcut and its restore button.
+   if(scene==='ep03'||scene==='ep08')return; // These episodes own H.
    if(ev.key?.toLowerCase()!=='h'||ev.altKey||ev.ctrlKey||ev.metaKey||ev.repeat||ev.target?.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target?.tagName||''))return;
    let snap;try{snap=adapter.snapshot?.();}catch{return;}if(snap?.nativePanel?.open||snap?.readout?.walking||(where.win.ep07?.walk?.active||where.win.ep07?.islandWalk?.active)||where.win.EP02&&where.win.EP02.mode!=='look')return;
    ev.preventDefault();ev.stopImmediatePropagation();window.dispatchEvent(new CustomEvent('otherworld:toggleclean',{detail:{scene,from:'child'}}));

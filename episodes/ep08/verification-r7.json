@@ -1,0 +1,4682 @@
+{
+  "edition": "R7-environment",
+  "script": "V7.4.2",
+  "status": "environment rehearsal, temporary character meshes",
+  "rounds": {
+    "r7Aoutside": {
+      "errors": [],
+      "frames": {
+        "station": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 1,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 25873.1,
+          "gaps": 0,
+          "gapMs": 0,
+          "idle": true,
+          "calls": 968,
+          "triangles": 2345194,
+          "geometries": 204,
+          "textures": 43,
+          "geometryMiB": 23.61,
+          "textureMiB": 143.27,
+          "estimatedMiB": 166.87,
+          "geometryBuffers": 5253,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 73474.29999999702,
+          "scene": 0,
+          "shot": 13,
+          "eye": [
+            -66,
+            1.7,
+            -13
+          ],
+          "quaternion": [
+            0.011424213017024915,
+            -0.7974995556609586,
+            0.01510857480138849,
+            0.6030221198637624
+          ],
+          "fov": 29.8,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              102,
+              105,
+              108,
+              255
+            ],
+            [
+              224,
+              225,
+              228,
+              255
+            ],
+            [
+              235,
+              235,
+              236,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "8f2149852d1c5d22492fba3fe502728c5c8f7872a6d8f040a545d6a17c4621b6"
+        },
+        "platform": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 2,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 82.2,
+          "gaps": 1,
+          "gapMs": 52321.7,
+          "idle": true,
+          "calls": 573,
+          "triangles": 2113378,
+          "geometries": 204,
+          "textures": 43,
+          "geometryMiB": 23.61,
+          "textureMiB": 143.27,
+          "estimatedMiB": 166.87,
+          "geometryBuffers": 5253,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 45884.10000000149,
+          "scene": 0,
+          "shot": 0,
+          "eye": [
+            -9.98,
+            1.385,
+            4.14
+          ],
+          "quaternion": [
+            0.009266098984797726,
+            -0.38841521752058916,
+            0.003905988982876627,
+            0.9214295965824534
+          ],
+          "fov": 49.849999999999994,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              235,
+              235,
+              236,
+              255
+            ],
+            [
+              171,
+              167,
+              164,
+              255
+            ],
+            [
+              149,
+              177,
+              204,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "2b3b55c5f35b54a4e4ff10a40329c378f7b9a4daf76427795df441a60183c209"
+        },
+        "cabin": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 3,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 8.7,
+          "gaps": 2,
+          "gapMs": 99272.4,
+          "idle": true,
+          "calls": 336,
+          "triangles": 1260102,
+          "geometries": 205,
+          "textures": 43,
+          "geometryMiB": 23.61,
+          "textureMiB": 143.27,
+          "estimatedMiB": 166.87,
+          "geometryBuffers": 5253,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 23852.300000000745,
+          "scene": 0,
+          "shot": 1,
+          "eye": [
+            12.064,
+            1.008,
+            -5.35
+          ],
+          "quaternion": [
+            -0.0016020659903012015,
+            -0.7071049663130381,
+            -0.0016020659903012012,
+            0.7071049663130381
+          ],
+          "fov": 61,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              224,
+              222,
+              219,
+              255
+            ],
+            [
+              131,
+              53,
+              27,
+              255
+            ],
+            [
+              170,
+              168,
+              169,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "7b8269682f3ffbf686041bf277d6f1135ddb7fca52f47a914d82a6849cd14cd3"
+        },
+        "street": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 4,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 13371.3,
+          "gaps": 3,
+          "gapMs": 129671.3,
+          "idle": true,
+          "calls": 644,
+          "triangles": 1396872,
+          "geometries": 170,
+          "textures": 48,
+          "geometryMiB": 23.31,
+          "textureMiB": 143.52,
+          "estimatedMiB": 166.83,
+          "geometryBuffers": 5270,
+          "textureImages": 51,
+          "vramMiB": null,
+          "syncMs": 45213.900000002235,
+          "scene": 1,
+          "shot": 5,
+          "eye": [
+            -3.08,
+            1.76,
+            10.31
+          ],
+          "quaternion": [
+            -0.003720531281557372,
+            0.986445327291392,
+            -0.022587227721441235,
+            -0.16248566415478383
+          ],
+          "fov": 54,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              149,
+              145,
+              139,
+              255
+            ],
+            [
+              153,
+              160,
+              168,
+              255
+            ],
+            [
+              149,
+              143,
+              137,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "e32c72e5e058603424e9ffe20b21c1b68eae5c24c666f7d344b01852bc480e9d"
+        }
+      },
+      "device": {
+        "mode": "native",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hdr": true,
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      }
+    },
+    "r7Aroom": {
+      "errors": [],
+      "frames": {
+        "gi-on": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 1,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 10659.4,
+          "gaps": 0,
+          "gapMs": 0,
+          "idle": true,
+          "calls": 354,
+          "triangles": 1168820,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 34798.400000002235,
+          "scene": 8,
+          "shot": 0,
+          "eye": [
+            1.29,
+            1.684,
+            6.47
+          ],
+          "quaternion": [
+            0.022276896702149246,
+            0.13505443769665443,
+            -0.0030371948154404604,
+            0.9905830677835228
+          ],
+          "fov": 66.55,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              103,
+              105,
+              110,
+              255
+            ],
+            [
+              131,
+              137,
+              146,
+              255
+            ],
+            [
+              195,
+              188,
+              179,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "ba8c865769fe7532480eeee118f8c899137fa2838beb0480fb41dc7d7bb37818"
+        },
+        "gi-off": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 2,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 40.3,
+          "gaps": 1,
+          "gapMs": 26098,
+          "idle": true,
+          "calls": 354,
+          "triangles": 1168820,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 15933.89999999851,
+          "scene": 8,
+          "shot": 0,
+          "eye": [
+            1.29,
+            1.684,
+            6.47
+          ],
+          "quaternion": [
+            0.022276896702149246,
+            0.13505443769665443,
+            -0.0030371948154404604,
+            0.9905830677835228
+          ],
+          "fov": 66.55,
+          "pure": true,
+          "gi": false,
+          "probes": [
+            [
+              96,
+              99,
+              106,
+              255
+            ],
+            [
+              123,
+              132,
+              143,
+              255
+            ],
+            [
+              181,
+              174,
+              168,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "5247f0f96ae9c5112c2bd6dd5e5a020049e3152b0ee2eca5bc80b23c2b2042af"
+        },
+        "pov": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 3,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 23.6,
+          "gaps": 2,
+          "gapMs": 43196,
+          "idle": true,
+          "calls": 336,
+          "triangles": 1165688,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 14463.70000000298,
+          "scene": 8,
+          "shot": -1,
+          "eye": [
+            -1.28,
+            1.68,
+            3.86
+          ],
+          "quaternion": [
+            -0.0016680182626487893,
+            -0.07718895838890116,
+            -0.0001291380593029457,
+            0.9970150779909368
+          ],
+          "fov": 65,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              86,
+              85,
+              85,
+              255
+            ],
+            [
+              131,
+              122,
+              111,
+              255
+            ],
+            [
+              217,
+              216,
+              216,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "20e05087bb09ca4b7948ae61aee1c3f713fe064038e87c229217034b57277312"
+        },
+        "desktop": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 4,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 63.4,
+          "gaps": 3,
+          "gapMs": 59803.5,
+          "idle": true,
+          "calls": 444,
+          "triangles": 1314670,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 19027.199999999255,
+          "scene": 8,
+          "shot": 9,
+          "eye": [
+            -3.61,
+            1.059,
+            3.32
+          ],
+          "quaternion": [
+            -0.09670717588660449,
+            -0.39748717308922227,
+            -0.04217105104096519,
+            0.9115225020895954
+          ],
+          "fov": 53,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              196,
+              193,
+              190,
+              255
+            ],
+            [
+              150,
+              154,
+              160,
+              255
+            ],
+            [
+              106,
+              105,
+              107,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "3645acb35fb890ed282b8c1ed635bf02f740f0234b6e5e0690b420830547bb97"
+        },
+        "grazing": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 5,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 28.5,
+          "gaps": 4,
+          "gapMs": 79893.8,
+          "idle": true,
+          "calls": 300,
+          "triangles": 1115430,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 13078.199999999255,
+          "scene": 8,
+          "shot": 0,
+          "eye": [
+            1.29,
+            0.185,
+            3.6
+          ],
+          "quaternion": [
+            -0.0023918051441601663,
+            0.01165403352470424,
+            2.7876150171772602e-05,
+            0.9999292284925358
+          ],
+          "fov": 43,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              131,
+              131,
+              133,
+              255
+            ],
+            [
+              132,
+              137,
+              144,
+              255
+            ],
+            [
+              123,
+              116,
+              109,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "aeec7085700100ec4a99cb05a42f7ff51bd410771870f200d16d8de30a9ea374"
+        },
+        "cast": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 6,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 16136.9,
+          "gaps": 5,
+          "gapMs": 97563.7,
+          "idle": true,
+          "calls": 717,
+          "triangles": 1570034,
+          "geometries": 204,
+          "textures": 41,
+          "geometryMiB": 25.1,
+          "textureMiB": 167.46,
+          "estimatedMiB": 192.55,
+          "geometryBuffers": 4817,
+          "textureImages": 46,
+          "vramMiB": null,
+          "syncMs": 40631.79999999702,
+          "scene": 9,
+          "shot": 0,
+          "eye": [
+            -0.41,
+            3.51,
+            6.37
+          ],
+          "quaternion": [
+            -0.11499022616511917,
+            -0.035593615400148326,
+            -0.0041229321133056255,
+            0.992720173996696
+          ],
+          "fov": 59.99999999999999,
+          "pure": false,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              175,
+              164,
+              255
+            ],
+            [
+              148,
+              151,
+              168,
+              255
+            ],
+            [
+              237,
+              235,
+              233,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "6d86f2f979f614741da950311e53000a53f83abaf67a13ae89781de824665220"
+        },
+        "empty": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 7,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 45.5,
+          "gaps": 6,
+          "gapMs": 123305.5,
+          "idle": true,
+          "calls": 266,
+          "triangles": 1115166,
+          "geometries": 204,
+          "textures": 41,
+          "geometryMiB": 25.1,
+          "textureMiB": 167.46,
+          "estimatedMiB": 192.55,
+          "geometryBuffers": 4817,
+          "textureImages": 46,
+          "vramMiB": null,
+          "syncMs": 16717.60000000149,
+          "scene": 9,
+          "shot": 0,
+          "eye": [
+            -0.41,
+            3.51,
+            6.37
+          ],
+          "quaternion": [
+            -0.11499022616511917,
+            -0.035593615400148326,
+            -0.0041229321133056255,
+            0.992720173996696
+          ],
+          "fov": 59.99999999999999,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              175,
+              164,
+              255
+            ],
+            [
+              148,
+              151,
+              168,
+              255
+            ],
+            [
+              237,
+              235,
+              233,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "8a0de57c7920bc63d3b8070d746ef722d2ef46f630a7584cc8ec9ac3514d30da"
+        },
+        "restored": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 8,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 33.4,
+          "gaps": 7,
+          "gapMs": 141235.6,
+          "idle": true,
+          "calls": 692,
+          "triangles": 1569734,
+          "geometries": 204,
+          "textures": 41,
+          "geometryMiB": 25.1,
+          "textureMiB": 167.46,
+          "estimatedMiB": 192.55,
+          "geometryBuffers": 4817,
+          "textureImages": 46,
+          "vramMiB": null,
+          "syncMs": 20454.20000000298,
+          "scene": 9,
+          "shot": 0,
+          "eye": [
+            -0.41,
+            3.51,
+            6.37
+          ],
+          "quaternion": [
+            -0.11499022616511917,
+            -0.035593615400148326,
+            -0.0041229321133056255,
+            0.992720173996696
+          ],
+          "fov": 59.99999999999999,
+          "pure": false,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              175,
+              164,
+              255
+            ],
+            [
+              148,
+              151,
+              168,
+              255
+            ],
+            [
+              237,
+              235,
+              233,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "6d86f2f979f614741da950311e53000a53f83abaf67a13ae89781de824665220"
+        },
+        "doors": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 9,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 15009.1,
+          "gaps": 8,
+          "gapMs": 166855.5,
+          "idle": true,
+          "calls": 193,
+          "triangles": 1025280,
+          "geometries": 83,
+          "textures": 39,
+          "geometryMiB": 31.64,
+          "textureMiB": 177.04,
+          "estimatedMiB": 208.68,
+          "geometryBuffers": 5807,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 32671.60000000149,
+          "scene": 12,
+          "shot": 5,
+          "eye": [
+            0,
+            1.317,
+            3.62
+          ],
+          "quaternion": [
+            0,
+            0.9998432679827522,
+            -0.017704221800749917,
+            0
+          ],
+          "fov": 83,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              184,
+              171,
+              163,
+              255
+            ],
+            [
+              176,
+              169,
+              169,
+              255
+            ],
+            [
+              238,
+              236,
+              234,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "1420891115c53aa97c2ecaab794beacdcd9821c79a34c6d688afe6cfcbce5376"
+        }
+      },
+      "device": {
+        "mode": "native",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hdr": true,
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "cast-empty": {
+        "meanRGB": [
+          3.4382315779320987,
+          4.091407696759259,
+          4.303447145061728
+        ],
+        "bbox": [
+          279,
+          486,
+          1920,
+          1080
+        ]
+      },
+      "cast-restored": {
+        "meanRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox": null
+      },
+      "gi-off-gi-on": {
+        "meanRGB": [
+          9.220298032407408,
+          8.297483603395062,
+          6.671906828703704
+        ],
+        "bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      }
+    },
+    "r7Boutside": {
+      "errors": [],
+      "frames": {
+        "station": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 1,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 24896.1,
+          "gaps": 0,
+          "gapMs": 0,
+          "idle": true,
+          "calls": 992,
+          "triangles": 2373874,
+          "geometries": 212,
+          "textures": 43,
+          "geometryMiB": 24.1,
+          "textureMiB": 143.27,
+          "estimatedMiB": 167.36,
+          "geometryBuffers": 5369,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 58986.10000000149,
+          "scene": 0,
+          "shot": 13,
+          "eye": [
+            -68.5,
+            1.68,
+            -5.9
+          ],
+          "quaternion": [
+            0.012064629625986577,
+            -0.7639100987640753,
+            0.014287680687815725,
+            0.645051678471432
+          ],
+          "fov": 29.55,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              124,
+              124,
+              123,
+              255
+            ],
+            [
+              236,
+              234,
+              233,
+              255
+            ],
+            [
+              250,
+              249,
+              249,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "eeb7d66ecdc38d1d68ee281291f99a0c6bb5193b09aeb7d2f6a38e8cec5dd529"
+        },
+        "exterior": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 2,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 14759.7,
+          "gaps": 1,
+          "gapMs": 36723.3,
+          "idle": true,
+          "calls": 992,
+          "triangles": 2373874,
+          "geometries": 212,
+          "textures": 43,
+          "geometryMiB": 24.1,
+          "textureMiB": 143.27,
+          "estimatedMiB": 167.36,
+          "geometryBuffers": 5369,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 40970.5,
+          "scene": 11,
+          "shot": 0,
+          "eye": [
+            -68.5,
+            1.68,
+            -5.9
+          ],
+          "quaternion": [
+            0.012064629625986577,
+            -0.7639100987640753,
+            0.014287680687815725,
+            0.645051678471432
+          ],
+          "fov": 29.55,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              124,
+              124,
+              123,
+              255
+            ],
+            [
+              236,
+              234,
+              233,
+              255
+            ],
+            [
+              250,
+              249,
+              249,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "eeb7d66ecdc38d1d68ee281291f99a0c6bb5193b09aeb7d2f6a38e8cec5dd529"
+        },
+        "platform": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 3,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 17537.8,
+          "gaps": 2,
+          "gapMs": 65470.4,
+          "idle": true,
+          "calls": 582,
+          "triangles": 2128814,
+          "geometries": 175,
+          "textures": 30,
+          "geometryMiB": 24.1,
+          "textureMiB": 143.27,
+          "estimatedMiB": 167.36,
+          "geometryBuffers": 5369,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 39433.10000000149,
+          "scene": 0,
+          "shot": 0,
+          "eye": [
+            -9.57,
+            1.493,
+            2.918
+          ],
+          "quaternion": [
+            0.009870203099502779,
+            -0.4228917068460832,
+            0.004606510352607484,
+            0.906114762838545
+          ],
+          "fov": 48.33,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              212,
+              218,
+              226,
+              255
+            ],
+            [
+              250,
+              250,
+              248,
+              255
+            ],
+            [
+              104,
+              154,
+              202,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "acc5d79794abcff41c24bea901c0a065b5d8bcf7761bf6f1d9ed687482f22730"
+        },
+        "cabin": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 4,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 36.8,
+          "gaps": 3,
+          "gapMs": 88366.8,
+          "idle": true,
+          "calls": 346,
+          "triangles": 1269878,
+          "geometries": 190,
+          "textures": 30,
+          "geometryMiB": 24.1,
+          "textureMiB": 143.27,
+          "estimatedMiB": 167.36,
+          "geometryBuffers": 5369,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 17997.800000000745,
+          "scene": 0,
+          "shot": 1,
+          "eye": [
+            12.022,
+            1.055,
+            -5.35
+          ],
+          "quaternion": [
+            -0.012997863495288644,
+            -0.7069873093235535,
+            -0.012997863495288644,
+            0.7069873093235535
+          ],
+          "fov": 63.50000000000001,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              188,
+              189,
+              189,
+              255
+            ],
+            [
+              149,
+              78,
+              56,
+              255
+            ],
+            [
+              162,
+              161,
+              163,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "81bb238d4bf35e9049a170ab3c8f5dd5ca51b43d72f19d01de0d883b764310ec"
+        },
+        "street": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 5,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 9454.2,
+          "gaps": 4,
+          "gapMs": 108613.9,
+          "idle": true,
+          "calls": 658,
+          "triangles": 1426798,
+          "geometries": 175,
+          "textures": 48,
+          "geometryMiB": 23.8,
+          "textureMiB": 143.52,
+          "estimatedMiB": 167.31,
+          "geometryBuffers": 5386,
+          "textureImages": 51,
+          "vramMiB": null,
+          "syncMs": 24975.39999999851,
+          "scene": 1,
+          "shot": 5,
+          "eye": [
+            -2.264,
+            1.68,
+            10.31
+          ],
+          "quaternion": [
+            -0.00208295286134728,
+            0.9949314431861795,
+            -0.0210826627887895,
+            -0.0982985554144995
+          ],
+          "fov": 53.43,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              135,
+              98,
+              255
+            ],
+            [
+              155,
+              161,
+              168,
+              255
+            ],
+            [
+              124,
+              116,
+              107,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "9329e7e6a93ed767e90b469f893fcb6cdcc175e1f4239454097c2b2d4ea010f4"
+        }
+      },
+      "device": {
+        "mode": "native",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hdr": true,
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "station-exterior": {
+        "meanRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox": null
+      }
+    },
+    "r7Broom": {
+      "errors": [],
+      "frames": {
+        "gi-on": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 1,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 9282.6,
+          "gaps": 0,
+          "gapMs": 0,
+          "idle": true,
+          "calls": 347,
+          "triangles": 1134086,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 23277.900000002235,
+          "scene": 8,
+          "shot": 0,
+          "eye": [
+            2.73,
+            1.684,
+            6.5
+          ],
+          "quaternion": [
+            0.02089701217627611,
+            0.23098678591015834,
+            -0.004962306425646099,
+            0.9727197927111061
+          ],
+          "fov": 65,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              215,
+              215,
+              216,
+              255
+            ],
+            [
+              143,
+              151,
+              161,
+              255
+            ],
+            [
+              239,
+              237,
+              235,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "69fdf45556590d178dd4e2d7f6c4e8738413561f55d18563e0752ed19875431d"
+        },
+        "gi-off": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 2,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 33.8,
+          "gaps": 1,
+          "gapMs": 15358.1,
+          "idle": true,
+          "calls": 347,
+          "triangles": 1134086,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 14945.099999997765,
+          "scene": 8,
+          "shot": 0,
+          "eye": [
+            2.73,
+            1.684,
+            6.5
+          ],
+          "quaternion": [
+            0.02089701217627611,
+            0.23098678591015834,
+            -0.004962306425646099,
+            0.9727197927111061
+          ],
+          "fov": 65,
+          "pure": true,
+          "gi": false,
+          "probes": [
+            [
+              210,
+              211,
+              214,
+              255
+            ],
+            [
+              141,
+              149,
+              160,
+              255
+            ],
+            [
+              237,
+              236,
+              234,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "6e4e401f9af9ad2713dd198a0e52f01ad1b0be9ec52a6ef46098aa4cb1daac7f"
+        },
+        "pov": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 3,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 37.7,
+          "gaps": 2,
+          "gapMs": 31834,
+          "idle": true,
+          "calls": 336,
+          "triangles": 1165688,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 14362.39999999851,
+          "scene": 8,
+          "shot": -1,
+          "eye": [
+            -1.28,
+            1.68,
+            3.86
+          ],
+          "quaternion": [
+            -0.0016680182626487893,
+            -0.07718895838890116,
+            -0.0001291380593029457,
+            0.9970150779909368
+          ],
+          "fov": 65,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              87,
+              86,
+              87,
+              255
+            ],
+            [
+              131,
+              123,
+              111,
+              255
+            ],
+            [
+              217,
+              216,
+              216,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "4ed511e735ba5e47e0038e7cc1f2d3a886c7779295c5b58397b56846bcd2acf1"
+        },
+        "desktop": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 4,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 17.9,
+          "gaps": 3,
+          "gapMs": 47392.1,
+          "idle": true,
+          "calls": 444,
+          "triangles": 1314670,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 28347.099999997765,
+          "scene": 8,
+          "shot": 9,
+          "eye": [
+            -3.61,
+            1.059,
+            3.32
+          ],
+          "quaternion": [
+            -0.09670717588660449,
+            -0.39748717308922227,
+            -0.04217105104096519,
+            0.9115225020895954
+          ],
+          "fov": 53,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              196,
+              193,
+              190,
+              255
+            ],
+            [
+              150,
+              155,
+              160,
+              255
+            ],
+            [
+              106,
+              106,
+              107,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "47a3dcd09921c992ec296bcc63c0b7a07f3bde7b7a9d8a50e28b826887345ddd"
+        },
+        "grazing": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 5,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 71.4,
+          "gaps": 4,
+          "gapMs": 77075.8,
+          "idle": true,
+          "calls": 300,
+          "triangles": 1115430,
+          "geometries": 88,
+          "textures": 33,
+          "geometryMiB": 27.6,
+          "textureMiB": 142.13,
+          "estimatedMiB": 169.73,
+          "geometryBuffers": 5220,
+          "textureImages": 43,
+          "vramMiB": null,
+          "syncMs": 16458.5,
+          "scene": 8,
+          "shot": 0,
+          "eye": [
+            1.29,
+            0.185,
+            3.6
+          ],
+          "quaternion": [
+            -0.0023918051441601663,
+            0.01165403352470424,
+            2.7876150171772602e-05,
+            0.9999292284925358
+          ],
+          "fov": 43,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              133,
+              133,
+              136,
+              255
+            ],
+            [
+              137,
+              142,
+              149,
+              255
+            ],
+            [
+              123,
+              116,
+              109,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "b00c2c1161d568cbf0e6c81f67056571bc26eeb569c61b497b83d4e23725ed22"
+        },
+        "cast": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 6,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 10250.3,
+          "gaps": 5,
+          "gapMs": 95521.7,
+          "idle": true,
+          "calls": 717,
+          "triangles": 1570034,
+          "geometries": 204,
+          "textures": 41,
+          "geometryMiB": 25.1,
+          "textureMiB": 167.46,
+          "estimatedMiB": 192.55,
+          "geometryBuffers": 4817,
+          "textureImages": 46,
+          "vramMiB": null,
+          "syncMs": 24824.60000000149,
+          "scene": 9,
+          "shot": 0,
+          "eye": [
+            -0.41,
+            3.51,
+            6.37
+          ],
+          "quaternion": [
+            -0.11499022616511917,
+            -0.035593615400148326,
+            -0.0041229321133056255,
+            0.992720173996696
+          ],
+          "fov": 59.99999999999999,
+          "pure": false,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              175,
+              164,
+              255
+            ],
+            [
+              148,
+              151,
+              168,
+              255
+            ],
+            [
+              237,
+              235,
+              233,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "6d86f2f979f614741da950311e53000a53f83abaf67a13ae89781de824665220"
+        },
+        "empty": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 7,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 17.4,
+          "gaps": 6,
+          "gapMs": 111430.9,
+          "idle": true,
+          "calls": 266,
+          "triangles": 1115166,
+          "geometries": 204,
+          "textures": 41,
+          "geometryMiB": 25.1,
+          "textureMiB": 167.46,
+          "estimatedMiB": 192.55,
+          "geometryBuffers": 4817,
+          "textureImages": 46,
+          "vramMiB": null,
+          "syncMs": 8509.5,
+          "scene": 9,
+          "shot": 0,
+          "eye": [
+            -0.41,
+            3.51,
+            6.37
+          ],
+          "quaternion": [
+            -0.11499022616511917,
+            -0.035593615400148326,
+            -0.0041229321133056255,
+            0.992720173996696
+          ],
+          "fov": 59.99999999999999,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              175,
+              164,
+              255
+            ],
+            [
+              148,
+              151,
+              168,
+              255
+            ],
+            [
+              237,
+              235,
+              233,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "8a0de57c7920bc63d3b8070d746ef722d2ef46f630a7584cc8ec9ac3514d30da"
+        },
+        "restored": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 8,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 18.7,
+          "gaps": 7,
+          "gapMs": 120538.4,
+          "idle": true,
+          "calls": 692,
+          "triangles": 1569734,
+          "geometries": 204,
+          "textures": 41,
+          "geometryMiB": 25.1,
+          "textureMiB": 167.46,
+          "estimatedMiB": 192.55,
+          "geometryBuffers": 4817,
+          "textureImages": 46,
+          "vramMiB": null,
+          "syncMs": 13332.20000000298,
+          "scene": 9,
+          "shot": 0,
+          "eye": [
+            -0.41,
+            3.51,
+            6.37
+          ],
+          "quaternion": [
+            -0.11499022616511917,
+            -0.035593615400148326,
+            -0.0041229321133056255,
+            0.992720173996696
+          ],
+          "fov": 59.99999999999999,
+          "pure": false,
+          "gi": true,
+          "probes": [
+            [
+              189,
+              175,
+              164,
+              255
+            ],
+            [
+              148,
+              151,
+              168,
+              255
+            ],
+            [
+              237,
+              235,
+              233,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "6d86f2f979f614741da950311e53000a53f83abaf67a13ae89781de824665220"
+        },
+        "doors": {
+          "backend": "WebGL2",
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1,
+          "frames": 9,
+          "samples": 0,
+          "fps": null,
+          "p95Ms": null,
+          "frameMs": null,
+          "submitMs": 6651.9,
+          "gaps": 8,
+          "gapMs": 135514.5,
+          "idle": true,
+          "calls": 193,
+          "triangles": 1025280,
+          "geometries": 83,
+          "textures": 39,
+          "geometryMiB": 31.64,
+          "textureMiB": 177.04,
+          "estimatedMiB": 208.68,
+          "geometryBuffers": 5807,
+          "textureImages": 50,
+          "vramMiB": null,
+          "syncMs": 14739.300000000745,
+          "scene": 12,
+          "shot": 5,
+          "eye": [
+            0,
+            1.317,
+            3.62
+          ],
+          "quaternion": [
+            0,
+            0.9998432679827522,
+            -0.017704221800749917,
+            0
+          ],
+          "fov": 83,
+          "pure": true,
+          "gi": true,
+          "probes": [
+            [
+              184,
+              171,
+              163,
+              255
+            ],
+            [
+              176,
+              169,
+              169,
+              255
+            ],
+            [
+              238,
+              236,
+              234,
+              255
+            ]
+          ],
+          "lost": false,
+          "error": 0,
+          "sha256": "1420891115c53aa97c2ecaab794beacdcd9821c79a34c6d688afe6cfcbce5376"
+        }
+      },
+      "device": {
+        "mode": "native",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "hdr": true,
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+      },
+      "cast-empty": {
+        "meanRGB": [
+          3.4382315779320987,
+          4.091407696759259,
+          4.303447145061728
+        ],
+        "bbox": [
+          279,
+          486,
+          1920,
+          1080
+        ]
+      },
+      "cast-restored": {
+        "meanRGB": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox": null
+      },
+      "gi-off-gi-on": {
+        "meanRGB": [
+          8.225656346450616,
+          7.369293499228395,
+          5.8653804976851855
+        ],
+        "bbox": [
+          0,
+          0,
+          1920,
+          1080
+        ]
+      },
+      "stress": {
+        "backend": "WebGL2",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "frames": 15,
+        "samples": 0,
+        "fps": null,
+        "p95Ms": null,
+        "frameMs": null,
+        "submitMs": 18.7,
+        "gaps": 14,
+        "gapMs": 187556.2,
+        "idle": true,
+        "calls": 131,
+        "triangles": 667848,
+        "geometries": 83,
+        "textures": 39,
+        "geometryMiB": 31.64,
+        "textureMiB": 177.04,
+        "estimatedMiB": 208.68,
+        "geometryBuffers": 5807,
+        "textureImages": 50,
+        "vramMiB": null,
+        "completedFrames": 6,
+        "completedFPS": 0.11723902105417419,
+        "completedP95Ms": 9784.800000000745,
+        "times": [
+          7547.699999999255,
+          7856.300000000745,
+          8488.099999997765,
+          8592,
+          8908.60000000149,
+          9784.800000000745
+        ]
+      }
+    }
+  },
+  "proofs": {
+    "stills/r7/a-station.webp": {
+      "shot": "station",
+      "sourcePNG": "8f2149852d1c5d22492fba3fe502728c5c8f7872a6d8f040a545d6a17c4621b6",
+      "from": "r7Aoutside"
+    },
+    "stills/r7/a-platform.webp": {
+      "shot": "platform",
+      "sourcePNG": "2b3b55c5f35b54a4e4ff10a40329c378f7b9a4daf76427795df441a60183c209",
+      "from": "r7Aoutside"
+    },
+    "stills/r7/a-street.webp": {
+      "shot": "street",
+      "sourcePNG": "e32c72e5e058603424e9ffe20b21c1b68eae5c24c666f7d344b01852bc480e9d",
+      "from": "r7Aoutside"
+    },
+    "stills/r7/a-gi-on.webp": {
+      "shot": "gi-on",
+      "sourcePNG": "ba8c865769fe7532480eeee118f8c899137fa2838beb0480fb41dc7d7bb37818",
+      "from": "r7Aroom"
+    },
+    "stills/r7/station.webp": {
+      "shot": "station",
+      "sourcePNG": "eeb7d66ecdc38d1d68ee281291f99a0c6bb5193b09aeb7d2f6a38e8cec5dd529",
+      "from": "r7Boutside"
+    },
+    "stills/r7/platform.webp": {
+      "shot": "platform",
+      "sourcePNG": "acc5d79794abcff41c24bea901c0a065b5d8bcf7761bf6f1d9ed687482f22730",
+      "from": "r7Boutside"
+    },
+    "stills/r7/cabin.webp": {
+      "shot": "cabin",
+      "sourcePNG": "81bb238d4bf35e9049a170ab3c8f5dd5ca51b43d72f19d01de0d883b764310ec",
+      "from": "r7Boutside"
+    },
+    "stills/r7/street.webp": {
+      "shot": "street",
+      "sourcePNG": "9329e7e6a93ed767e90b469f893fcb6cdcc175e1f4239454097c2b2d4ea010f4",
+      "from": "r7Boutside"
+    },
+    "stills/r7/gi-on.webp": {
+      "shot": "gi-on",
+      "sourcePNG": "69fdf45556590d178dd4e2d7f6c4e8738413561f55d18563e0752ed19875431d",
+      "from": "r7Broom"
+    },
+    "stills/r7/gi-off.webp": {
+      "shot": "gi-off",
+      "sourcePNG": "6e4e401f9af9ad2713dd198a0e52f01ad1b0be9ec52a6ef46098aa4cb1daac7f",
+      "from": "r7Broom"
+    },
+    "stills/r7/pov.webp": {
+      "shot": "pov",
+      "sourcePNG": "4ed511e735ba5e47e0038e7cc1f2d3a886c7779295c5b58397b56846bcd2acf1",
+      "from": "r7Broom"
+    },
+    "stills/r7/desktop.webp": {
+      "shot": "desktop",
+      "sourcePNG": "47a3dcd09921c992ec296bcc63c0b7a07f3bde7b7a9d8a50e28b826887345ddd",
+      "from": "r7Broom"
+    },
+    "stills/r7/grazing.webp": {
+      "shot": "grazing",
+      "sourcePNG": "b00c2c1161d568cbf0e6c81f67056571bc26eeb569c61b497b83d4e23725ed22",
+      "from": "r7Broom"
+    },
+    "stills/r7/cast.webp": {
+      "shot": "cast",
+      "sourcePNG": "6d86f2f979f614741da950311e53000a53f83abaf67a13ae89781de824665220",
+      "from": "r7Broom"
+    },
+    "stills/r7/empty.webp": {
+      "shot": "empty",
+      "sourcePNG": "8a0de57c7920bc63d3b8070d746ef722d2ef46f630a7584cc8ec9ac3514d30da",
+      "from": "r7Broom"
+    },
+    "stills/r7/restored.webp": {
+      "shot": "restored",
+      "sourcePNG": "6d86f2f979f614741da950311e53000a53f83abaf67a13ae89781de824665220",
+      "from": "r7Broom"
+    },
+    "stills/r7/doors.webp": {
+      "shot": "doors",
+      "sourcePNG": "1420891115c53aa97c2ecaab794beacdcd9821c79a34c6d688afe6cfcbce5376",
+      "from": "r7Broom"
+    }
+  },
+  "tests": {
+    "arrival": {
+      "renderer": "CPU",
+      "arrival": {
+        "rates": [
+          8,
+          30,
+          60
+        ],
+        "frames": 4217,
+        "views": 72,
+        "duration": 43,
+        "shots": [
+          "三门齐开",
+          "腕环",
+          "越过三节",
+          "空驾驶室",
+          "站牌",
+          "问答",
+          "陈默",
+          "接驳板",
+          "长椅",
+          "放下钥匙",
+          "分流",
+          "集合"
+        ],
+        "walkSpeed": 1.77,
+        "closest": 0.76,
+        "lens": 0.69616,
+        "metres": [
+          7.41912,
+          5.88474,
+          10.23248,
+          32.58566,
+          14.18072,
+          16.24264,
+          32.06861
+        ],
+        "exits": [
+          [
+            6,
+            0,
+            25.23333
+          ],
+          [
+            5,
+            16.84,
+            31.93333
+          ],
+          [
+            1,
+            0,
+            31.98333
+          ],
+          [
+            2,
+            8.42,
+            32.26667
+          ],
+          [
+            0,
+            0,
+            34.41667
+          ],
+          [
+            4,
+            8.42,
+            34.43333
+          ],
+          [
+            3,
+            0,
+            35.91667
+          ]
+        ],
+        "passage": [
+          12.63,
+          4.21
+        ],
+        "gazes": [
+          0,
+          0,
+          0.08172,
+          0,
+          0,
+          0
+        ],
+        "taps": 2,
+        "arm": 2.7755575615628914e-16,
+        "handGap": 2.220446049250313e-16,
+        "release": 1.0512031238508672e-10,
+        "keySpeed": 2.4082
+      },
+      "city": {
+        "rates": [
+          8,
+          30,
+          60
+        ],
+        "frames": 1669,
+        "views": 36,
+        "duration": 17,
+        "shots": [
+          "离站",
+          "玻璃廊",
+          "蒸笼",
+          "无人公交",
+          "屏幕前"
+        ],
+        "walkSpeed": 1.54,
+        "closest": 1.04691,
+        "lens": 1.30452,
+        "metres": [
+          20.41629,
+          17.85401,
+          18.99721,
+          17.99467,
+          16.95307,
+          19.30577,
+          15.24141
+        ],
+        "atSign": [
+          [
+            6,
+            1.71,
+            3.98333
+          ],
+          [
+            4,
+            0.73,
+            5.38333
+          ],
+          [
+            1,
+            -1.28,
+            6.41667
+          ],
+          [
+            3,
+            -0.32,
+            6.71667
+          ],
+          [
+            2,
+            -0.64,
+            7.85
+          ],
+          [
+            5,
+            1.52,
+            7.86667
+          ],
+          [
+            0,
+            -1.84,
+            8.7
+          ]
+        ]
+      }
+    },
+    "flow": {
+      "renderer": "CPU",
+      "flow": {
+        "clips": [
+          {
+            "duration": 43,
+            "feet": {
+              "x": 1.28,
+              "z": 0.55
+            }
+          },
+          {
+            "duration": 17,
+            "feet": {
+              "x": -2.9499999999999997,
+              "z": 18.85
+            }
+          }
+        ],
+        "gates": [
+          [
+            0,
+            -2.9499999999999997,
+            -7.5
+          ],
+          [
+            1,
+            -1.77,
+            -4.5
+          ],
+          [
+            2,
+            -0.59,
+            -1.5
+          ],
+          [
+            3,
+            0.59,
+            1.5
+          ],
+          [
+            4,
+            1.77,
+            4.5
+          ],
+          [
+            5,
+            2.9499999999999997,
+            7.5
+          ]
+        ]
+      }
+    },
+    "framing": {
+      "renderer": "CPU",
+      "framing": {
+        "report": [
+          {
+            "id": 0,
+            "meshCount": 770,
+            "faces": 819748,
+            "bounds": [
+              -10.9,
+              22.9,
+              -7.17,
+              28.05
+            ],
+            "eye": 1.68,
+            "elevation": 17.25,
+            "azimuth": 99.26,
+            "shadowMetresPerMetre": 3.22,
+            "lenses": [
+              "云海站台",
+              "车尾会客舱",
+              "车门内侧",
+              "钥匙与长椅",
+              "车站外观",
+              "无人街",
+              "蒸笼",
+              "六段生活",
+              "入口全貌",
+              "第二节 · 向驾驶室",
+              "第三节 · 过道",
+              "驾驶室门前",
+              "接驳侧台",
+              "云上全景",
+              "站台西侧",
+              "从车头看车尾",
+              "三节列车全景"
+            ]
+          },
+          {
+            "id": 1,
+            "meshCount": 854,
+            "faces": 819774,
+            "bounds": [
+              -10.9,
+              22.9,
+              -7.17,
+              28.05
+            ],
+            "eye": 1.68,
+            "elevation": 17.25,
+            "azimuth": 99.26,
+            "shadowMetresPerMetre": 3.22,
+            "lenses": [
+              "云海站台",
+              "车尾会客舱",
+              "车门内侧",
+              "钥匙与长椅",
+              "车站外观",
+              "无人街",
+              "蒸笼",
+              "六段生活",
+              "入口全貌",
+              "第二节 · 向驾驶室",
+              "第三节 · 过道",
+              "驾驶室门前",
+              "接驳侧台",
+              "云上全景",
+              "站台西侧",
+              "从车头看车尾",
+              "三节列车全景"
+            ]
+          },
+          {
+            "id": 2,
+            "meshCount": 187,
+            "faces": 126264,
+            "bounds": [
+              -3.25,
+              3.25,
+              -3.65,
+              3.65
+            ],
+            "eye": 1.68,
+            "elevation": 14.78,
+            "azimuth": -169.85,
+            "shadowMetresPerMetre": 3.791,
+            "lenses": [
+              "十二年前的光",
+              "三只碗",
+              "窗边反打",
+              "厨房水池",
+              "饭桌一角",
+              "水池滤网"
+            ]
+          },
+          {
+            "id": 3,
+            "meshCount": 71,
+            "faces": 66608,
+            "bounds": [
+              -1.83,
+              2.89,
+              -38,
+              36
+            ],
+            "eye": 1.68,
+            "elevation": 36.51,
+            "azimuth": -70.11,
+            "shadowMetresPerMetre": 1.351,
+            "lenses": [
+              "七道起跑器",
+              "直道全景",
+              "终点回望",
+              "看台与水瓶"
+            ]
+          },
+          {
+            "id": 4,
+            "meshCount": 108,
+            "faces": 138530,
+            "bounds": [
+              -7.9,
+              7.9,
+              -3.6,
+              2.51
+            ],
+            "eye": 1.68,
+            "elevation": 59,
+            "azimuth": -123.69,
+            "shadowMetresPerMetre": 0.601,
+            "lenses": [
+              "发布会全场",
+              "舞台反打",
+              "作者栏",
+              "麦克风"
+            ]
+          },
+          {
+            "id": 5,
+            "meshCount": 150,
+            "faces": 56512,
+            "bounds": [
+              -2.65,
+              2.65,
+              -3.15,
+              3.15
+            ],
+            "eye": 1.68,
+            "elevation": 26.65,
+            "azimuth": -124.99,
+            "shadowMetresPerMetre": 1.993,
+            "lenses": [
+              "回到自己的房间",
+              "床头的画",
+              "门外",
+              "写给两家人",
+              "手机屏幕",
+              "床脚与箱子"
+            ]
+          },
+          {
+            "id": 6,
+            "meshCount": 177,
+            "faces": 65964,
+            "bounds": [
+              -2.85,
+              2.85,
+              -3.55,
+              3.55
+            ],
+            "eye": 1.68,
+            "elevation": 20.15,
+            "azimuth": -164.89,
+            "shadowMetresPerMetre": 2.726,
+            "lenses": [
+              "裁衣台",
+              "针脚和内衬",
+              "图纸墙",
+              "门口的镜子",
+              "衣领和内衬",
+              "设计图"
+            ]
+          },
+          {
+            "id": 7,
+            "meshCount": 689,
+            "faces": 230896,
+            "bounds": [
+              -5.78,
+              5.79,
+              -5.98,
+              6.64
+            ],
+            "eye": 1.68,
+            "elevation": 5.61,
+            "azimuth": -169.24,
+            "shadowMetresPerMetre": 10.179,
+            "lenses": [
+              "海风与长桌",
+              "桌边的人",
+              "日历特写",
+              "回头望",
+              "海面与远岸",
+              "从海上回望"
+            ]
+          },
+          {
+            "id": 8,
+            "meshCount": 145,
+            "faces": 334278,
+            "bounds": [
+              -6.87,
+              6.87,
+              -5.13,
+              8.43
+            ],
+            "eye": 1.68,
+            "elevation": 20.98,
+            "azimuth": -109.65,
+            "shadowMetresPerMetre": 2.608,
+            "lenses": [
+              "教室全景",
+              "六张课桌",
+              "从讲台看门区",
+              "讲台",
+              "黑板与讲台",
+              "后墙与接缝",
+              "第七个位置",
+              "回望徐主任",
+              "从窗边看两区",
+              "窗边座位",
+              "课桌通道",
+              "讲台侧面",
+              "前排近景"
+            ]
+          },
+          {
+            "id": 9,
+            "meshCount": 97,
+            "faces": 282108,
+            "bounds": [
+              -6.87,
+              6.87,
+              -5.13,
+              8.43
+            ],
+            "eye": 1.68,
+            "elevation": 26.12,
+            "azimuth": -101.31,
+            "shadowMetresPerMetre": 2.04,
+            "lenses": [
+              "教室全景",
+              "六张课桌",
+              "从讲台看门区",
+              "讲台",
+              "黑板与讲台",
+              "后墙与接缝",
+              "第七个位置",
+              "回望徐主任",
+              "从窗边看两区",
+              "窗边座位",
+              "课桌通道",
+              "讲台侧面",
+              "前排近景"
+            ]
+          },
+          {
+            "id": 10,
+            "meshCount": 147,
+            "faces": 111150,
+            "bounds": [
+              -8.3,
+              8.3,
+              -17.16,
+              10.1
+            ],
+            "eye": 1.68,
+            "elevation": 39.62,
+            "azimuth": -48.94,
+            "shadowMetresPerMetre": 1.208,
+            "lenses": [
+              "毕业合影",
+              "林序的视线",
+              "檐上白乌鸦",
+              "窗内最后一行",
+              "箱子与帽穗",
+              "校门回望",
+              "草坪全景"
+            ]
+          },
+          {
+            "id": 11,
+            "meshCount": 770,
+            "faces": 819748,
+            "bounds": [
+              -10.9,
+              22.9,
+              -7.17,
+              28.05
+            ],
+            "eye": null,
+            "elevation": 17.25,
+            "azimuth": 99.26,
+            "shadowMetresPerMetre": 3.22,
+            "lenses": [
+              "云上全景",
+              "站台西侧",
+              "云海站台",
+              "三节列车全景"
+            ]
+          },
+          {
+            "id": 12,
+            "meshCount": 130,
+            "faces": 371240,
+            "bounds": [
+              -6.87,
+              6.87,
+              -5.13,
+              8.43
+            ],
+            "eye": 1.68,
+            "elevation": 26.12,
+            "azimuth": -101.31,
+            "shadowMetresPerMetre": 2.04,
+            "lenses": [
+              "教室全景",
+              "六张课桌",
+              "从讲台看门区",
+              "竹条点名册",
+              "黑板与讲台",
+              "归途门正面",
+              "第七个位置",
+              "回望徐主任",
+              "从窗边看两区",
+              "门把与感应光",
+              "课桌通道",
+              "讲台侧面",
+              "重聚近景"
+            ]
+          }
+        ],
+        "hits": [],
+        "eyeErrors": []
+      }
+    },
+    "integration": {
+      "studio": [
+        {
+          "pureScene": true,
+          "clean": false
+        },
+        {
+          "pureScene": false,
+          "clean": false
+        },
+        {
+          "pureScene": true,
+          "clean": false
+        },
+        {
+          "pureScene": false,
+          "clean": false
+        },
+        {
+          "pureScene": false,
+          "clean": true
+        },
+        {
+          "pureScene": false,
+          "clean": false
+        },
+        {
+          "pureScene": true,
+          "clean": false
+        }
+      ]
+    },
+    "life": {
+      "renderer": "CPU",
+      "life": {
+        "interactions": 45,
+        "moves": 36,
+        "footsteps": 1010,
+        "replays": 7,
+        "returns": [
+          "瓷碗",
+          "水瓶",
+          "作品页",
+          "行李箱",
+          "黑红外套",
+          "日历"
+        ],
+        "contacts": [
+          [
+            "瓷碗",
+            -0.85,
+            0.76,
+            1.142
+          ],
+          [
+            "瓷碗",
+            2.91,
+            0.689,
+            0
+          ],
+          [
+            "水瓶",
+            3.132,
+            0.46,
+            -30.66
+          ],
+          [
+            "作品页",
+            -1.774,
+            0.9605,
+            -0.838
+          ],
+          [
+            "行李箱",
+            -1.457,
+            0,
+            1.623
+          ],
+          [
+            "行李箱",
+            -1.457,
+            0,
+            1.037
+          ],
+          [
+            "行李箱",
+            -1.457,
+            0,
+            0.451
+          ],
+          [
+            "行李箱",
+            -1.457,
+            0,
+            -0.135
+          ],
+          [
+            "行李箱",
+            -1.735,
+            0,
+            0.451
+          ],
+          [
+            "黑红外套",
+            -0.061,
+            0.868,
+            0.784
+          ],
+          [
+            "海台 · 插花瓶",
+            0.5424,
+            0.77,
+            -1.9
+          ],
+          [
+            "海台 · 插花瓶",
+            0.1359,
+            0.77,
+            -0.64
+          ],
+          [
+            "海台 · 插花瓶",
+            -0.0698,
+            0.77,
+            0.45
+          ],
+          [
+            "日历",
+            0.367,
+            0.7703,
+            2.19
+          ]
+        ],
+        "sprints": [
+          62.07,
+          62.07
+        ],
+        "chairFeet": {
+          "count": 32,
+          "maxGapMM": 0
+        }
+      }
+    },
+    "portals": {
+      "renderer": "CPU",
+      "portals": {
+        "samples": 1464,
+        "result": [
+          {
+            "x": -7.5,
+            "span": [
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          {
+            "x": -4.5,
+            "span": [
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          {
+            "x": -1.5,
+            "span": [
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          {
+            "x": 1.5,
+            "span": [
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          {
+            "x": 4.5,
+            "span": [
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          {
+            "x": 7.5,
+            "span": [
+              2.1,
+              2.1,
+              2.1
+            ]
+          }
+        ]
+      }
+    },
+    "pure": {
+      "renderer": "CPU",
+      "pure": [
+        {
+          "flag": true,
+          "pressed": "true",
+          "story": "none",
+          "actors": 0,
+          "clock": 0,
+          "feet": {
+            "x": -3.6260000000000003,
+            "z": 0.273
+          },
+          "shot": 0,
+          "act": "choice"
+        },
+        {
+          "flag": false,
+          "pressed": "false",
+          "story": "block",
+          "actors": 49,
+          "clock": 0,
+          "feet": {
+            "x": -3.6260000000000003,
+            "z": 0.273
+          },
+          "shot": 0,
+          "act": "choice"
+        },
+        {
+          "flag": true,
+          "pressed": "true",
+          "story": "none",
+          "actors": 0,
+          "clock": 0,
+          "feet": {
+            "x": -3.6260000000000003,
+            "z": 0.273
+          },
+          "shot": 0,
+          "act": "choice"
+        },
+        {
+          "flag": false,
+          "pressed": "false",
+          "story": "block",
+          "actors": 49,
+          "clock": 0,
+          "feet": {
+            "x": -3.6260000000000003,
+            "z": 0.273
+          },
+          "shot": 0,
+          "act": "choice"
+        },
+        {
+          "flag": true,
+          "pressed": "true",
+          "story": "none",
+          "actors": 0,
+          "clock": 0,
+          "feet": {
+            "x": -3.6260000000000003,
+            "z": 0.273
+          },
+          "shot": 0,
+          "act": "choice"
+        }
+      ]
+    },
+    "scale": {
+      "renderer": "CPU",
+      "scale": {
+        "units": "m",
+        "coach": {
+          "opening": 1.8854,
+          "headroom": 2.1311,
+          "walkWidth": 1.86,
+          "eye": 1.68,
+          "platformSeat": 0.45,
+          "keyBase": 0.45,
+          "floor": [
+            -0.006,
+            -0.006,
+            0.0002,
+            0.0002,
+            0
+          ],
+          "cushions": [
+            0.4626,
+            0.4626,
+            0.4626,
+            0.4626,
+            0.4626,
+            0.4626
+          ],
+          "walkToKey": 7.8054
+        },
+        "classroom": {
+          "eye": 1.68,
+          "bearingCount": 19,
+          "floorGapMM": 0,
+          "clockJointsMM": [
+            0,
+            0
+          ],
+          "outerGalleryJointsMM": [
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ],
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ],
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ],
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ],
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ],
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ],
+            [
+              0,
+              0.0001,
+              0.0001,
+              0
+            ]
+          ],
+          "deskTops": [
+            0.769,
+            0.769,
+            0.769,
+            0.769,
+            0.769,
+            0.769
+          ],
+          "seats": [
+            0.4598,
+            0.4598,
+            0.4598,
+            0.4598,
+            0.4598,
+            0.4598
+          ],
+          "lectern": 0.992,
+          "aisles": [
+            1.34,
+            1.34
+          ],
+          "boardDriftMM": 0,
+          "boardToDoors": 13.5415,
+          "windowChecks": 202
+        },
+        "doors": [
+          {
+            "width": 1.247,
+            "height": 2.1,
+            "sill": 0.011,
+            "clear": [
+              2.1,
+              2.1,
+              2.1
+            ],
+            "openLeverToAxis": 0.5315,
+            "walkWidth": 1.052
+          },
+          {
+            "width": 1.247,
+            "height": 2.1,
+            "sill": 0.011,
+            "clear": [
+              2.1,
+              2.1,
+              2.1
+            ],
+            "openLeverToAxis": 0.5315,
+            "walkWidth": 1.052
+          },
+          {
+            "width": 1.247,
+            "height": 2.1,
+            "sill": 0.011,
+            "clear": [
+              2.1,
+              2.1,
+              2.1
+            ],
+            "openLeverToAxis": 0.5316,
+            "walkWidth": 1.052
+          },
+          {
+            "width": 1.247,
+            "height": 2.1,
+            "sill": 0.011,
+            "clear": [
+              2.1,
+              2.1,
+              2.1
+            ],
+            "openLeverToAxis": 0.5316,
+            "walkWidth": 1.052
+          },
+          {
+            "width": 1.247,
+            "height": 2.1,
+            "sill": 0.011,
+            "clear": [
+              2.1,
+              2.1,
+              2.1
+            ],
+            "openLeverToAxis": 0.5315,
+            "walkWidth": 1.052
+          },
+          {
+            "width": 1.247,
+            "height": 2.1,
+            "sill": 0.011,
+            "clear": [
+              2.1,
+              2.1,
+              2.1
+            ],
+            "openLeverToAxis": 0.5315,
+            "walkWidth": 1.052
+          }
+        ],
+        "returnChecks": [
+          {
+            "label": "key",
+            "feet": 0,
+            "eye": 0,
+            "angleDegrees": 0,
+            "fovDegrees": 0
+          },
+          {
+            "label": "bridge",
+            "feet": 0,
+            "eye": 0,
+            "angleDegrees": 0,
+            "fovDegrees": 0
+          },
+          {
+            "label": "register",
+            "feet": 0,
+            "eye": 0,
+            "angleDegrees": 0,
+            "fovDegrees": 0
+          },
+          {
+            "label": "campus",
+            "feet": 0,
+            "eye": 0,
+            "angleDegrees": 0,
+            "fovDegrees": 0,
+            "graduates": 0
+          }
+        ],
+        "route": {
+          "lessonRestored": true,
+          "campusToGate": 18.29
+        },
+        "offscreen": [
+          {
+            "width": 390,
+            "height": 820,
+            "fov": 72,
+            "projectedX": 1.1724,
+            "rejected": true
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "fov": 25,
+            "projectedX": 1.0279,
+            "rejected": true
+          }
+        ],
+        "standingHeights": [
+          1.7837,
+          1.8102,
+          1.7689,
+          1.766,
+          1.6494,
+          1.8278,
+          1.6954
+        ],
+        "holds": [
+          {
+            "actor": "林序",
+            "prop": "瓷碗",
+            "gapMM": [
+              -0.1,
+              -0.1
+            ],
+            "baseMM": 1123.1
+          },
+          {
+            "actor": "阿野",
+            "prop": "水瓶",
+            "gapMM": [
+              -0.2
+            ],
+            "baseMM": 1042.5
+          },
+          {
+            "actor": "陈默",
+            "prop": "作品页",
+            "gapMM": [
+              -0.3,
+              -0.3
+            ],
+            "baseMM": 1038.2
+          },
+          {
+            "actor": "周之之",
+            "prop": "行李箱",
+            "gapMM": [
+              -0.4
+            ],
+            "baseMM": 0
+          },
+          {
+            "actor": "程希",
+            "prop": "黑红外套",
+            "gapMM": [
+              -0.1,
+              -0.0
+            ],
+            "baseMM": 994.8
+          },
+          {
+            "actor": "纪衡",
+            "prop": "日历",
+            "gapMM": [
+              -0.3,
+              -0.3
+            ],
+            "baseMM": 1022.7
+          }
+        ],
+        "track": {
+          "insidePaintLength": 59.947,
+          "insidePaintWidth": 1.173
+        }
+      }
+    },
+    "sound": {
+      "coach": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.006977,
+          "actorPeak": 0,
+          "ambientPeak": 0.034885,
+          "out": 0.0069774240255355835,
+          "verb": 0.03726813569664955
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "out": 0,
+          "verb": 0
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.005734,
+          "actorPeak": 0,
+          "ambientPeak": 0.03069,
+          "rate": 44100,
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "impulses": 1,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1169.7471923828125,
+              "gain": 0.3104608356952667
+            },
+            {
+              "x": 72.01124040525615,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1169.7471923828125,
+              "gain": 0.3104608356952667
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18394.46875,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1169.7471923828125,
+              "gain": 0.3104608356952667
+            }
+          ]
+        },
+        "frames": 16,
+        "axes": {
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "position": [
+            0,
+            1.6799999475479126,
+            -5.300000190734863
+          ],
+          "camera": [
+            0,
+            1.68,
+            -5.3
+          ],
+          "aim": [
+            -0.0,
+            -0.0,
+            1
+          ]
+        }
+      },
+      "turn": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.008813,
+          "actorPeak": 0,
+          "ambientPeak": 0.043134,
+          "out": 0.00881262868642807,
+          "verb": 0.040290363132953644
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.005984,
+          "actorPeak": 0,
+          "ambientPeak": 0.027831,
+          "out": 0.005983594339340925,
+          "verb": 0.029804224148392677
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.009809,
+          "actorPeak": 0,
+          "ambientPeak": 0.047192,
+          "rate": 44100,
+          "forward": [
+            0.9551573261744536,
+            0.29609877111408067,
+            2.220446049250313e-16
+          ],
+          "impulses": 1,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 72.01124040525615,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            }
+          ]
+        },
+        "frames": 21,
+        "axes": {
+          "forward": [
+            0.9551573395729065,
+            0.2960987687110901,
+            2.220446049250313e-16
+          ],
+          "position": [
+            0,
+            1.6799999475479126,
+            -5.300000190734863
+          ],
+          "camera": [
+            0,
+            1.68,
+            -5.3
+          ],
+          "aim": [
+            0.9551573261744536,
+            0.29609877111408067,
+            2.220446049250313e-16
+          ]
+        }
+      },
+      "shut": {
+        "max": {
+          "duck": 1,
+          "wet": 0.146,
+          "peak": 0.007,
+          "actorPeak": 0,
+          "ambientPeak": 0.032863,
+          "out": 0.007000208832323551,
+          "verb": 0.04710222780704498
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.146,
+          "peak": 0.004667,
+          "actorPeak": 0,
+          "ambientPeak": 0.022436,
+          "out": 0.004667273256927729,
+          "verb": 0.029392387717962265
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "canopy",
+          "wet": 0.146,
+          "peak": 0.004489,
+          "actorPeak": 0,
+          "ambientPeak": 0.022908,
+          "rate": 44100,
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 72.01124040525615,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1199.8306884765625,
+              "gain": 0.31220176815986633
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18370.166015625,
+              "gain": 0.997797966003418
+            }
+          ]
+        },
+        "frames": 15,
+        "axes": {
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "position": [
+            0,
+            1.6799999475479126,
+            -1.2999999523162842
+          ],
+          "camera": [
+            0,
+            1.68,
+            -1.3
+          ],
+          "aim": [
+            -0.0,
+            -0.0,
+            1
+          ]
+        }
+      },
+      "platform": {
+        "max": {
+          "duck": 1,
+          "wet": 0.146,
+          "peak": 0.008624,
+          "actorPeak": 0,
+          "ambientPeak": 0.042572,
+          "out": 0.00862384494394064,
+          "verb": 0.056615497916936874
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.146,
+          "peak": 0.004821,
+          "actorPeak": 0,
+          "ambientPeak": 0.021036,
+          "out": 0.0048212287947535515,
+          "verb": 0.03558068722486496
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "canopy",
+          "wet": 0.146,
+          "peak": 0.007337,
+          "actorPeak": 0,
+          "ambientPeak": 0.037891,
+          "rate": 44100,
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18378.126953125,
+              "gain": 0.998336911201477
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            }
+          ]
+        },
+        "frames": 15,
+        "axes": {
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "position": [
+            0,
+            1.6799999475479126,
+            -1.2999999523162842
+          ],
+          "camera": [
+            0,
+            1.68,
+            -1.3
+          ],
+          "aim": [
+            -0.0,
+            -0.0,
+            1
+          ]
+        }
+      },
+      "coachOpen": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.009712,
+          "actorPeak": 0,
+          "ambientPeak": 0.047448,
+          "out": 0.009712107479572296,
+          "verb": 0.05225251242518425
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.00575,
+          "actorPeak": 0,
+          "ambientPeak": 0.026905,
+          "out": 0.005750408861786127,
+          "verb": 0.03770231455564499
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.006803,
+          "actorPeak": 0,
+          "ambientPeak": 0.032963,
+          "rate": 44100,
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1174.3978271484375,
+              "gain": 0.3103904128074646
+            }
+          ]
+        },
+        "frames": 20,
+        "axes": {
+          "forward": [
+            -0.0,
+            -0.0,
+            1
+          ],
+          "position": [
+            0,
+            1.6799999475479126,
+            -5.300000190734863
+          ],
+          "camera": [
+            0,
+            1.68,
+            -5.3
+          ],
+          "aim": [
+            -0.0,
+            -0.0,
+            1
+          ]
+        }
+      },
+      "wetCrossing": [
+        0.199,
+        0.199,
+        0.199,
+        0.18815375507137494,
+        0.17177735236664166,
+        0.1545539053343351,
+        0.146,
+        0.146,
+        0.146
+      ],
+      "steps": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.011515,
+          "actorPeak": 0.052096,
+          "ambientPeak": 0.038866,
+          "out": 0.011514710262417793,
+          "verb": 0.04373699054121971
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.004774,
+          "actorPeak": 0,
+          "ambientPeak": 0.023171,
+          "out": 0.004774369765073061,
+          "verb": 0.027972694486379623
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.006553,
+          "actorPeak": 0.005665,
+          "ambientPeak": 0.025883,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170.14013671875,
+              "gain": 0.3100184202194214
+            }
+          ]
+        },
+        "frames": 35
+      },
+      "fadeActors": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.006002,
+          "actorPeak": 0,
+          "ambientPeak": 0.03409,
+          "out": 0.006001835688948631,
+          "verb": 0.03139781951904297
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.004468,
+          "actorPeak": 0,
+          "ambientPeak": 0.023067,
+          "out": 0.0044677043333649635,
+          "verb": 0.02317090332508087
+        },
+        "last": {
+          "on": true,
+          "pure": true,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 0,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.005989,
+          "actorPeak": 0,
+          "ambientPeak": 0.03135,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            }
+          ]
+        },
+        "frames": 17
+      },
+      "noSteps": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.007327,
+          "actorPeak": 0,
+          "ambientPeak": 0.041191,
+          "out": 0.0073274048045277596,
+          "verb": 0.04489848017692566
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.003951,
+          "actorPeak": 0,
+          "ambientPeak": 0.018443,
+          "out": 0.0039506941102445126,
+          "verb": 0.02222626470029354
+        },
+        "last": {
+          "on": true,
+          "pure": true,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 0,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.00491,
+          "actorPeak": 0,
+          "ambientPeak": 0.022068,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            }
+          ]
+        },
+        "frames": 42
+      },
+      "restoreActors": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.006653,
+          "actorPeak": 0,
+          "ambientPeak": 0.03544,
+          "out": 0.006653415039181709,
+          "verb": 0.03440849110484123
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.003303,
+          "actorPeak": 0,
+          "ambientPeak": 0.018474,
+          "out": 0.0033025797456502914,
+          "verb": 0.021047359332442284
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.003737,
+          "actorPeak": 0,
+          "ambientPeak": 0.018837,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            }
+          ]
+        },
+        "frames": 20
+      },
+      "stepsAgain": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.012669,
+          "actorPeak": 0.060234,
+          "ambientPeak": 0.024867,
+          "out": 0.012669216841459274,
+          "verb": 0.03845839202404022
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.00313,
+          "actorPeak": 6e-05,
+          "ambientPeak": 0.013986,
+          "out": 0.0031303574796766043,
+          "verb": 0.01717374660074711
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.003804,
+          "actorPeak": 0.002476,
+          "ambientPeak": 0.018948,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            }
+          ]
+        },
+        "frames": 32
+      },
+      "fadeAll": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0.011825,
+          "out": 0,
+          "verb": 0.01566118560731411
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "out": 0,
+          "verb": 3.6695331800729036e-05
+        },
+        "last": {
+          "on": false,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": []
+        },
+        "frames": 28
+      },
+      "off": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "out": 0,
+          "verb": 1.7084163118852302e-05
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "out": 0,
+          "verb": 5.692694458048209e-07
+        },
+        "last": {
+          "on": false,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": []
+        },
+        "frames": 10
+      },
+      "on": {
+        "max": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0.006274,
+          "actorPeak": 0,
+          "ambientPeak": 0.03272,
+          "out": 0.006273985840380192,
+          "verb": 0.03288751095533371
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.199,
+          "peak": 0,
+          "actorPeak": 0,
+          "ambientPeak": 0,
+          "out": 0,
+          "verb": 0
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "carriage",
+          "wet": 0.199,
+          "peak": 0.006775,
+          "actorPeak": 0,
+          "ambientPeak": 0.034619,
+          "rate": 44100,
+          "forward": [
+            -1.2246467991473532e-16,
+            -0.0,
+            1
+          ],
+          "impulses": 2,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 1.18,
+              "z": 15,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1169.280517578125,
+              "gain": 0.31119126081466675
+            },
+            {
+              "x": 66.44082687230228,
+              "y": 0.83,
+              "z": 31.5,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1169.280517578125,
+              "gain": 0.31119126081466675
+            },
+            {
+              "x": 0.3,
+              "y": 2.21,
+              "z": -6,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18384.166015625,
+              "gain": 1
+            },
+            {
+              "x": -11,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1169.280517578125,
+              "gain": 0.31119126081466675
+            }
+          ]
+        },
+        "frames": 20
+      },
+      "quietDoor": {
+        "max": {
+          "duck": 1,
+          "wet": 0.233,
+          "peak": 0.002823,
+          "actorPeak": 0,
+          "ambientPeak": 0.014737,
+          "out": 0.0028228131122887135,
+          "verb": 0.013935951516032219
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.233,
+          "peak": 0.001103,
+          "actorPeak": 0,
+          "ambientPeak": 0.005387,
+          "out": 0.0011026146821677685,
+          "verb": 0.007188485004007816
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "corridor",
+          "wet": 0.233,
+          "peak": 0.002823,
+          "actorPeak": 0,
+          "ambientPeak": 0.014737,
+          "rate": 44100,
+          "forward": [
+            -0.11438728464301823,
+            -0.6622421742490533,
+            0.7405071584784875
+          ],
+          "impulses": 3,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 0.74,
+              "z": 0,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 1,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            }
+          ]
+        },
+        "frames": 34
+      },
+      "invalid": {
+        "max": {
+          "duck": 1,
+          "wet": 0.233,
+          "peak": 0.001988,
+          "actorPeak": 0,
+          "ambientPeak": 0.01041,
+          "out": 0.001987844007089734,
+          "verb": 0.013074099086225033
+        },
+        "min": {
+          "duck": 1,
+          "wet": 0.233,
+          "peak": 0.001513,
+          "actorPeak": 0,
+          "ambientPeak": 0.007897,
+          "out": 0.001513474271632731,
+          "verb": 0.008940278552472591
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "corridor",
+          "wet": 0.233,
+          "peak": 0.001642,
+          "actorPeak": 0,
+          "ambientPeak": 0.008639,
+          "rate": 44100,
+          "forward": [
+            -0.11438728464301823,
+            -0.6622421742490533,
+            0.7405071584784875
+          ],
+          "impulses": 3,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 0.74,
+              "z": 0,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 1,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            }
+          ]
+        },
+        "frames": 9
+      },
+      "door": {
+        "max": {
+          "duck": 0.9222173690795898,
+          "wet": 0.233,
+          "peak": 0.018805,
+          "actorPeak": 0,
+          "ambientPeak": 0.011138,
+          "out": 0.018805015832185745,
+          "verb": 0.0827450156211853
+        },
+        "min": {
+          "duck": 0.33000001311302185,
+          "wet": 0.233,
+          "peak": 0.001428,
+          "actorPeak": 0,
+          "ambientPeak": 0.006803,
+          "out": 0.0014281063340604305,
+          "verb": 0.010435877367854118
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "corridor",
+          "wet": 0.233,
+          "peak": 0.001575,
+          "actorPeak": 0,
+          "ambientPeak": 0.007501,
+          "rate": 44100,
+          "forward": [
+            -0.11438728464301823,
+            -0.6622421742490533,
+            0.7405071584784875
+          ],
+          "impulses": 3,
+          "duck": 0.93406081199646,
+          "beds": [
+            {
+              "x": -5,
+              "y": 0.74,
+              "z": 0,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 1,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            }
+          ]
+        },
+        "frames": 20
+      },
+      "release": {
+        "max": {
+          "duck": 1,
+          "wet": 0.233,
+          "peak": 0.002503,
+          "actorPeak": 0,
+          "ambientPeak": 0.013325,
+          "out": 0.0025025764480233192,
+          "verb": 0.018017785623669624
+        },
+        "min": {
+          "duck": 0.9427660703659058,
+          "wet": 0.233,
+          "peak": 0.001338,
+          "actorPeak": 0,
+          "ambientPeak": 0.005971,
+          "out": 0.0013383557088673115,
+          "verb": 0.008080889470875263
+        },
+        "last": {
+          "on": true,
+          "pure": false,
+          "state": "running",
+          "channels": 1,
+          "master": 0.19499999284744263,
+          "actors": 1,
+          "zone": "corridor",
+          "wet": 0.233,
+          "peak": 0.002116,
+          "actorPeak": 0,
+          "ambientPeak": 0.009104,
+          "rate": 44100,
+          "forward": [
+            -0.11438728464301823,
+            -0.6622421742490533,
+            0.7405071584784875
+          ],
+          "impulses": 3,
+          "duck": 1,
+          "beds": [
+            {
+              "x": -5,
+              "y": 0.74,
+              "z": 0,
+              "pan": "HRTF",
+              "blocked": true,
+              "cutoff": 1170,
+              "gain": 0.3100000023841858
+            },
+            {
+              "x": 1,
+              "y": 0.74,
+              "z": 3,
+              "pan": "HRTF",
+              "blocked": false,
+              "cutoff": 18400,
+              "gain": 1
+            }
+          ]
+        },
+        "frames": 87
+      },
+      "native": {
+        "real": true,
+        "rate": 44100,
+        "output": 2,
+        "seconds": 15.801179138321995,
+        "hrtf": 14,
+        "convolution": [
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.74
+          ],
+          [
+            2,
+            0.74
+          ],
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.74
+          ],
+          [
+            2,
+            0.74
+          ],
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.46
+          ],
+          [
+            2,
+            0.92
+          ],
+          [
+            2,
+            0.92
+          ]
+        ]
+      }
+    },
+    "studio": {
+      "studio": [
+        {
+          "pureScene": true,
+          "clean": false
+        },
+        {
+          "pureScene": false,
+          "clean": false
+        },
+        {
+          "pureScene": true,
+          "clean": false
+        },
+        {
+          "pureScene": false,
+          "clean": false
+        },
+        {
+          "pureScene": false,
+          "clean": true
+        },
+        {
+          "pureScene": false,
+          "clean": false
+        },
+        {
+          "pureScene": true,
+          "clean": false
+        }
+      ]
+    },
+    "train": {
+      "renderer": "CPU",
+      "train": {
+        "doors": [
+          {
+            "x": 0,
+            "widths": [
+              1.9048,
+              1.9036,
+              1.9028
+            ],
+            "heights": [
+              2.1311,
+              2.1311,
+              2.1311
+            ],
+            "walkWidth": 1.86
+          },
+          {
+            "x": 8.42,
+            "widths": [
+              1.9048,
+              1.9036,
+              1.9028
+            ],
+            "heights": [
+              2.1311,
+              2.1311,
+              2.1311
+            ],
+            "walkWidth": 1.86
+          },
+          {
+            "x": 16.84,
+            "widths": [
+              1.9048,
+              1.9036,
+              1.9028
+            ],
+            "heights": [
+              2.1311,
+              2.1311,
+              2.1311
+            ],
+            "walkWidth": 1.86
+          }
+        ],
+        "gangways": [
+          {
+            "x": 4.21,
+            "z": -5.35,
+            "width": [
+              1.28,
+              1.28,
+              1.28
+            ],
+            "height": [
+              2.2,
+              2.2,
+              2.2
+            ],
+            "walkWidth": 1.24
+          },
+          {
+            "x": 12.629999999999999,
+            "z": -5.35,
+            "width": [
+              1.28,
+              1.28,
+              1.28
+            ],
+            "height": [
+              2.2,
+              2.2,
+              2.2
+            ],
+            "walkWidth": 1.24
+          }
+        ],
+        "seatHeights": [
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626,
+          0.4626
+        ],
+        "samples": 287,
+        "crossings": 6,
+        "keys": {
+          "points": 24,
+          "maxErrorMM": 0
+        },
+        "toCab": 23.75,
+        "transit": {
+          "views": 60,
+          "contacts": 452,
+          "topSpeed": 10.0132,
+          "maxErrorMM": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No discrete GPU, mobile hardware, headset listening test or browser VRAM counters. SwiftShader results include gl.readPixels.",
+    "Unsuccessful runs on the shared machine are not benchmark samples. Some Chromium targets crashed during testing. See GATES.md.",
+    "Raw PNG hashes identify captures. WebP files are lossy full-dimension copies, not the raw buffers."
+  ]
+}

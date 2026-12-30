@@ -1,0 +1,6042 @@
+{
+ "release": false,
+ "runtime": "Chromium / WebGL 2 / ANGLE SwiftShader, CPU only",
+ "metrics": "syncMs includes gl.readPixels, excludes PNG. EstimatedMiB excludes driver and some render targets. No hardware VRAM or FPS collected.",
+ "rounds": {
+  "toggles": {
+   "errors": [],
+   "frames": {
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 590,
+     "triangles": 1428486,
+     "geometries": 170,
+     "textures": 35,
+     "geometryMiB": 23.16,
+     "textureMiB": 234.12,
+     "estimatedMiB": 257.29,
+     "vramMiB": null,
+     "syncMs": 68441.69999999925,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      1.52,
+      6.23
+     ],
+     "quaternion": [
+      -0.0028539873667443485,
+      -0.03627170201241246,
+      -0.00010358756623337662,
+      0.9993378846310438
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "sha256": "a1c889c7a510352fc5617870e49a8de9850554c2823d8a24f68e497230bd10d0"
+    },
+    "empty": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 241,
+     "triangles": 1006718,
+     "geometries": 170,
+     "textures": 35,
+     "geometryMiB": 23.16,
+     "textureMiB": 234.12,
+     "estimatedMiB": 257.29,
+     "vramMiB": null,
+     "syncMs": 29037.699999999255,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      1.52,
+      6.23
+     ],
+     "quaternion": [
+      -0.0028539873667443485,
+      -0.03627170201241246,
+      -0.00010358756623337662,
+      0.9993378846310438
+     ],
+     "fov": 59.99999999999999,
+     "pure": true,
+     "gi": true,
+     "sha256": "eddd6a2d7171dd33c6d5dfc03351c120a1b709f935653621f85b7872134b55da"
+    },
+    "restored": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 590,
+     "triangles": 1428486,
+     "geometries": 170,
+     "textures": 35,
+     "geometryMiB": 23.16,
+     "textureMiB": 234.12,
+     "estimatedMiB": 257.29,
+     "vramMiB": null,
+     "syncMs": 25248.89999999851,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      1.52,
+      6.23
+     ],
+     "quaternion": [
+      -0.0028539873667443485,
+      -0.03627170201241246,
+      -0.00010358756623337662,
+      0.9993378846310438
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "sha256": "a1c889c7a510352fc5617870e49a8de9850554c2823d8a24f68e497230bd10d0"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "cast-empty": {
+    "meanRGB": [
+     4.049692804783951,
+     4.516473283179012,
+     4.838611111111111
+    ],
+    "bbox": [
+     188,
+     502,
+     1804,
+     1080
+    ]
+   },
+   "cast-restored": {
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null
+   }
+  },
+  "passA": {
+   "errors": [],
+   "frames": {
+    "gi-off": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 337,
+     "triangles": 1113364,
+     "geometries": 77,
+     "textures": 33,
+     "geometryMiB": 25.56,
+     "textureMiB": 167.13,
+     "estimatedMiB": 192.69,
+     "vramMiB": null,
+     "syncMs": 59944.10000000149,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": false,
+     "sha256": "28ab4c753eebe822567db7da38e541646877fe5b53f1cb95a98fe36a2c3797b9"
+    },
+    "gi-on": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 337,
+     "triangles": 1113364,
+     "geometries": 77,
+     "textures": 33,
+     "geometryMiB": 25.56,
+     "textureMiB": 167.13,
+     "estimatedMiB": 192.69,
+     "vramMiB": null,
+     "syncMs": 21577.800000000745,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": true,
+     "sha256": "7655787559c398b2039a060db1667928a469587d230ef3a5f3375faac88beaf0"
+    },
+    "pov": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 319,
+     "triangles": 1110232,
+     "geometries": 77,
+     "textures": 33,
+     "geometryMiB": 25.56,
+     "textureMiB": 167.13,
+     "estimatedMiB": 192.69,
+     "vramMiB": null,
+     "syncMs": 21640.099999997765,
+     "scene": 8,
+     "shot": -1,
+     "eye": [
+      -1.28,
+      1.68,
+      3.86
+     ],
+     "quaternion": [
+      -0.0016680182626487893,
+      -0.07718895838890116,
+      -0.0001291380593029457,
+      0.9970150779909368
+     ],
+     "fov": 65,
+     "pure": true,
+     "gi": true,
+     "sha256": "85874c8e42f9bc06f1dbca9de856f83cd7141ba14603c767fed3ed1d5d48044c"
+    },
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 425,
+     "triangles": 1227918,
+     "geometries": 77,
+     "textures": 33,
+     "geometryMiB": 25.56,
+     "textureMiB": 167.13,
+     "estimatedMiB": 192.69,
+     "vramMiB": null,
+     "syncMs": 32887.800000000745,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "sha256": "187475a2ea2a3fbfa9ac362c71845144e6d8536c56a98ffdeb2b37a8ec731d46"
+    },
+    "grazing": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 283,
+     "triangles": 1059938,
+     "geometries": 77,
+     "textures": 33,
+     "geometryMiB": 25.56,
+     "textureMiB": 167.13,
+     "estimatedMiB": 192.69,
+     "vramMiB": null,
+     "syncMs": 15746.29999999702,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.29,
+      0.185,
+      3.6
+     ],
+     "quaternion": [
+      -0.0023918051441601663,
+      0.01165403352470424,
+      2.7876150171772602e-05,
+      0.9999292284925358
+     ],
+     "fov": 43,
+     "pure": true,
+     "gi": true,
+     "sha256": "420e64e99ad848f8a9f8348610f6ada7bc88b69aa292d147747ac2eea2c4079f"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "incomplete": "Capture rejected at night cast. No PNG was kept for the rejected image."
+  },
+  "passAt": {
+   "errors": [],
+   "frames": {
+    "station": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 1487,
+     "triangles": 2004258,
+     "geometries": 244,
+     "textures": 43,
+     "geometryMiB": 19.82,
+     "textureMiB": 167.27,
+     "estimatedMiB": 187.09,
+     "vramMiB": null,
+     "syncMs": 62925.300000000745,
+     "scene": 0,
+     "shot": 13,
+     "eye": [
+      25.3,
+      5.52,
+      -23.7
+     ],
+     "quaternion": [
+      -0.029219798562741057,
+      0.9303219457828954,
+      0.07602023359340664,
+      0.3575866393632235
+     ],
+     "fov": 45.99999999999999,
+     "pure": true,
+     "gi": true,
+     "sha256": "5039802b40ac54eb5a781a626f6c78ee87fabf3180faa73fe9fb73b5c5cdc7e5"
+    },
+    "key": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 767,
+     "triangles": 1769854,
+     "geometries": 245,
+     "textures": 44,
+     "geometryMiB": 19.82,
+     "textureMiB": 167.27,
+     "estimatedMiB": 187.09,
+     "vramMiB": null,
+     "syncMs": 26814.20000000298,
+     "scene": 0,
+     "shot": 3,
+     "eye": [
+      3.53,
+      0.666,
+      -0.267
+     ],
+     "quaternion": [
+      -0.32552984897080034,
+      0.25002998612319954,
+      0.08969307158546354,
+      0.9074527405754227
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "sha256": "8861e03378ae90900147e1f3ceabc7ebb42da82c15774f87accf2a5383ce87f8"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "passB": {
+   "errors": [],
+   "frames": {
+    "gi-off": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 340,
+     "triangles": 1091284,
+     "geometries": 78,
+     "textures": 33,
+     "geometryMiB": 25.78,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.16,
+     "vramMiB": null,
+     "syncMs": 44609.20000000298,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": false,
+     "probes": [
+      [
+       77,
+       82,
+       88,
+       255
+      ],
+      [
+       124,
+       136,
+       153,
+       255
+      ],
+      [
+       163,
+       166,
+       174,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "2cce3e036d77d2eb466712f3d3ebbc9e6b082100100e8ac49bd2e730fc7ccca6"
+    },
+    "gi-on": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 340,
+     "triangles": 1091284,
+     "geometries": 78,
+     "textures": 33,
+     "geometryMiB": 25.78,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.16,
+     "vramMiB": null,
+     "syncMs": 20908.699999999255,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       81,
+       86,
+       91,
+       255
+      ],
+      [
+       130,
+       141,
+       156,
+       255
+      ],
+      [
+       181,
+       182,
+       186,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "f1274ea963123cc5552be9591d4690cc317e1b2d8326150254c8f5a552c4542e"
+    },
+    "pov": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 322,
+     "triangles": 1088152,
+     "geometries": 78,
+     "textures": 33,
+     "geometryMiB": 25.78,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.16,
+     "vramMiB": null,
+     "syncMs": 19806,
+     "scene": 8,
+     "shot": -1,
+     "eye": [
+      -1.28,
+      1.68,
+      3.86
+     ],
+     "quaternion": [
+      -0.0016680182626487893,
+      -0.07718895838890116,
+      -0.0001291380593029457,
+      0.9970150779909368
+     ],
+     "fov": 65,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       68,
+       68,
+       69,
+       255
+      ],
+      [
+       122,
+       115,
+       107,
+       255
+      ],
+      [
+       209,
+       209,
+       212,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "5942a9a81101f389c753fd8ab34116185967217cda9639ac8bcd270c1dc46a39"
+    },
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 429,
+     "triangles": 1227918,
+     "geometries": 78,
+     "textures": 33,
+     "geometryMiB": 25.78,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.16,
+     "vramMiB": null,
+     "syncMs": 22479.300000000745,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       191,
+       190,
+       188,
+       255
+      ],
+      [
+       151,
+       156,
+       164,
+       255
+      ],
+      [
+       83,
+       84,
+       85,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "e593c2002ce6ee058395a19df1a871a8197780656d4eb5ff21807ed20e4fedaf"
+    },
+    "grazing": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 286,
+     "triangles": 1037858,
+     "geometries": 78,
+     "textures": 33,
+     "geometryMiB": 25.78,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.16,
+     "vramMiB": null,
+     "syncMs": 13501.60000000149,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.29,
+      0.185,
+      3.6
+     ],
+     "quaternion": [
+      -0.0023918051441601663,
+      0.01165403352470424,
+      2.7876150171772602e-05,
+      0.9999292284925358
+     ],
+     "fov": 43,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       126,
+       129,
+       137,
+       255
+      ],
+      [
+       130,
+       136,
+       145,
+       255
+      ],
+      [
+       127,
+       120,
+       115,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "6ad6cc65155ee6a3500ad0878b55b6df0c3f2436e62c73ab3b98140cc4c6e2ec"
+    },
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 697,
+     "triangles": 1438706,
+     "geometries": 199,
+     "textures": 42,
+     "geometryMiB": 23.38,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.75,
+     "vramMiB": null,
+     "syncMs": 54172.79999999702,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      1.52,
+      6.23
+     ],
+     "quaternion": [
+      -0.0028539873667443485,
+      -0.03627170201241246,
+      -0.00010358756623337662,
+      0.9993378846310438
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       103,
+       88,
+       74,
+       255
+      ],
+      [
+       13,
+       9,
+       12,
+       255
+      ],
+      [
+       189,
+       179,
+       170,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "fdbcc881d11d35c22f9872a84ee36a3b16f55a2d07f87860047895abe52fd2fb"
+    },
+    "empty": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 244,
+     "triangles": 984638,
+     "geometries": 199,
+     "textures": 42,
+     "geometryMiB": 23.38,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.75,
+     "vramMiB": null,
+     "syncMs": 21333.5,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      1.52,
+      6.23
+     ],
+     "quaternion": [
+      -0.0028539873667443485,
+      -0.03627170201241246,
+      -0.00010358756623337662,
+      0.9993378846310438
+     ],
+     "fov": 59.99999999999999,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       103,
+       88,
+       74,
+       255
+      ],
+      [
+       169,
+       169,
+       179,
+       255
+      ],
+      [
+       189,
+       179,
+       170,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "079cdbc27cb327d984862cc05f2b652f845a74f72edd10428a868fe3dd224092"
+    },
+    "restored": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 672,
+     "triangles": 1438406,
+     "geometries": 199,
+     "textures": 42,
+     "geometryMiB": 23.38,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.75,
+     "vramMiB": null,
+     "syncMs": 21343.10000000149,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      1.52,
+      6.23
+     ],
+     "quaternion": [
+      -0.0028539873667443485,
+      -0.03627170201241246,
+      -0.00010358756623337662,
+      0.9993378846310438
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       103,
+       88,
+       74,
+       255
+      ],
+      [
+       13,
+       9,
+       12,
+       255
+      ],
+      [
+       189,
+       179,
+       170,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "fdbcc881d11d35c22f9872a84ee36a3b16f55a2d07f87860047895abe52fd2fb"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "cast-empty": {
+    "meanRGB": [
+     3.9770592206790125,
+     4.374328221450617,
+     4.709878472222222
+    ],
+    "bbox": [
+     189,
+     506,
+     1804,
+     1080
+    ]
+   },
+   "cast-restored": {
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null
+   },
+   "gi-off-gi-on": {
+    "meanRGB": [
+     9.809856288580248,
+     8.7820703125,
+     7.10498649691358
+    ],
+    "bbox": [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   }
+  },
+  "passBt": {
+   "errors": [],
+   "frames": {
+    "station": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 1497,
+     "triangles": 2004854,
+     "geometries": 245,
+     "textures": 43,
+     "geometryMiB": 19.84,
+     "textureMiB": 167.27,
+     "estimatedMiB": 187.11,
+     "vramMiB": null,
+     "syncMs": 78211.10000000149,
+     "scene": 0,
+     "shot": 13,
+     "eye": [
+      19.35,
+      6.32,
+      -32.67
+     ],
+     "quaternion": [
+      -0.005195958153251903,
+      0.9807334092006512,
+      0.026335430206083203,
+      0.19349787392216486
+     ],
+     "fov": 44.6,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       244,
+       242,
+       239,
+       255
+      ],
+      [
+       103,
+       141,
+       200,
+       255
+      ],
+      [
+       232,
+       230,
+       226,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "5d9a5c3aff329a94f9d142a5e7e98822a6dc2b978a7e604020db26cc9c5ea5e6"
+    },
+    "key": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 767,
+     "triangles": 1769990,
+     "geometries": 246,
+     "textures": 44,
+     "geometryMiB": 19.84,
+     "textureMiB": 167.27,
+     "estimatedMiB": 187.11,
+     "vramMiB": null,
+     "syncMs": 30334.70000000298,
+     "scene": 0,
+     "shot": 3,
+     "eye": [
+      3.53,
+      0.666,
+      -0.267
+     ],
+     "quaternion": [
+      -0.34097183518948265,
+      0.2676686136565742,
+      0.10193177150902687,
+      0.8953779284903752
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       64,
+       61,
+       58,
+       255
+      ],
+      [
+       89,
+       25,
+       17,
+       255
+      ],
+      [
+       118,
+       72,
+       67,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "4c7d6a3ab3409b342924f3dc8976c3a143da8814ce469f150445d58ab998deff"
+    },
+    "cabin": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 1184,
+     "triangles": 1862242,
+     "geometries": 246,
+     "textures": 44,
+     "geometryMiB": 19.84,
+     "textureMiB": 167.27,
+     "estimatedMiB": 187.11,
+     "vramMiB": null,
+     "syncMs": 34395.5,
+     "scene": 0,
+     "shot": 1,
+     "eye": [
+      -5.095,
+      1.259,
+      -5.35
+     ],
+     "quaternion": [
+      -0.0029809777846102363,
+      -0.7071004976461605,
+      -0.002980977784610236,
+      0.7071004976461603
+     ],
+     "fov": 65.50000000000001,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       235,
+       236,
+       240,
+       255
+      ],
+      [
+       219,
+       134,
+       100,
+       255
+      ],
+      [
+       186,
+       185,
+       183,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "ac70a540b8def3b4aa620a2b1ffe312ae650252065874f0d6f0ca6c0fa6d2a14"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "passCt": {
+   "errors": [],
+   "frames": {
+    "station": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 1494,
+     "triangles": 2015970,
+     "geometries": 247,
+     "textures": 43,
+     "geometryMiB": 19.56,
+     "textureMiB": 167.27,
+     "estimatedMiB": 186.83,
+     "vramMiB": null,
+     "syncMs": 36348.400000002235,
+     "scene": 0,
+     "shot": 13,
+     "eye": [
+      19.35,
+      6.32,
+      -32.67
+     ],
+     "quaternion": [
+      -0.005195958153251903,
+      0.9807334092006512,
+      0.026335430206083203,
+      0.19349787392216486
+     ],
+     "fov": 44.6,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       244,
+       242,
+       239,
+       255
+      ],
+      [
+       103,
+       141,
+       200,
+       255
+      ],
+      [
+       232,
+       230,
+       226,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7f2899210a1c02d270ef4f1ced2daec23b09424aa295c9b43d05af36135e78d0"
+    },
+    "key": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 762,
+     "triangles": 1765362,
+     "geometries": 248,
+     "textures": 44,
+     "geometryMiB": 19.56,
+     "textureMiB": 167.27,
+     "estimatedMiB": 186.83,
+     "vramMiB": null,
+     "syncMs": 16456.400000002235,
+     "scene": 0,
+     "shot": 3,
+     "eye": [
+      3.53,
+      0.666,
+      -0.267
+     ],
+     "quaternion": [
+      -0.34097183518948265,
+      0.2676686136565742,
+      0.10193177150902687,
+      0.8953779284903752
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       64,
+       61,
+       58,
+       255
+      ],
+      [
+       89,
+       25,
+       17,
+       255
+      ],
+      [
+       118,
+       72,
+       67,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "4c7d6a3ab3409b342924f3dc8976c3a143da8814ce469f150445d58ab998deff"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "passC": {
+   "errors": [],
+   "frames": {
+    "gi-off": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 343,
+     "triangles": 1091284,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 23368.699999999255,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": false,
+     "probes": [
+      [
+       75,
+       79,
+       85,
+       255
+      ],
+      [
+       124,
+       136,
+       153,
+       255
+      ],
+      [
+       163,
+       166,
+       174,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7feb311eb6c2e4e0e94d2e514bb2fe187eff6703fc4bd6e984e943b73d65e181"
+    },
+    "gi-on": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 343,
+     "triangles": 1091284,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 11805.599999997765,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       79,
+       83,
+       88,
+       255
+      ],
+      [
+       130,
+       141,
+       156,
+       255
+      ],
+      [
+       181,
+       182,
+       186,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "86242ade3c2b1d1c7ed5dcd097388148fd2c9f77bb46286ca23eb71d752633e0"
+    },
+    "pov": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 325,
+     "triangles": 1088152,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 12145.699999999255,
+     "scene": 8,
+     "shot": -1,
+     "eye": [
+      -1.28,
+      1.68,
+      3.86
+     ],
+     "quaternion": [
+      -0.0016680182626487893,
+      -0.07718895838890116,
+      -0.0001291380593029457,
+      0.9970150779909368
+     ],
+     "fov": 65,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       68,
+       68,
+       69,
+       255
+      ],
+      [
+       119,
+       111,
+       103,
+       255
+      ],
+      [
+       209,
+       209,
+       212,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "20748d6f1e1bb2ee9aa8374805edf46b9cbbdb483e6ef276c3d1860bb4078485"
+    },
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 433,
+     "triangles": 1227918,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 24166.800000000745,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       191,
+       190,
+       188,
+       255
+      ],
+      [
+       151,
+       156,
+       164,
+       255
+      ],
+      [
+       83,
+       84,
+       85,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "0577d87532cdb8b549d60b5201ec0df65b100059057168f41f1c957f74c170b7"
+    },
+    "grazing": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 289,
+     "triangles": 1037858,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 13863.599999997765,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.29,
+      0.185,
+      3.6
+     ],
+     "quaternion": [
+      -0.0023918051441601663,
+      0.01165403352470424,
+      2.7876150171772602e-05,
+      0.9999292284925358
+     ],
+     "fov": 43,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       126,
+       128,
+       137,
+       255
+      ],
+      [
+       130,
+       136,
+       145,
+       255
+      ],
+      [
+       127,
+       120,
+       115,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "2a15f79499ead09c50d7ebeaf34cb70150885993c278daad13ddfa9f47db57b5"
+    },
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 696,
+     "triangles": 1475116,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.78,
+     "vramMiB": null,
+     "syncMs": 35838.5,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      2.96,
+      6.23
+     ],
+     "quaternion": [
+      -0.07689476285902555,
+      -0.036164315077073364,
+      -0.0027909518568561375,
+      0.9963792191468033
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       193,
+       187,
+       185,
+       255
+      ],
+      [
+       146,
+       150,
+       166,
+       255
+      ],
+      [
+       196,
+       188,
+       179,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "79e3ae534f3909646b4d2da585dab7e3469dd94033002cb49fa31ac7c30824c5"
+    },
+    "empty": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 251,
+     "triangles": 1028324,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.78,
+     "vramMiB": null,
+     "syncMs": 12306.699999999255,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      2.96,
+      6.23
+     ],
+     "quaternion": [
+      -0.07689476285902555,
+      -0.036164315077073364,
+      -0.0027909518568561375,
+      0.9963792191468033
+     ],
+     "fov": 59.99999999999999,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       193,
+       187,
+       185,
+       255
+      ],
+      [
+       146,
+       150,
+       166,
+       255
+      ],
+      [
+       196,
+       188,
+       179,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "2272c7fa67156c5f7709aee27365ab6bd5efb440b5e44912080e331beb03e36e"
+    },
+    "restored": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 671,
+     "triangles": 1474816,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.78,
+     "vramMiB": null,
+     "syncMs": 10318,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      2.96,
+      6.23
+     ],
+     "quaternion": [
+      -0.07689476285902555,
+      -0.036164315077073364,
+      -0.0027909518568561375,
+      0.9963792191468033
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       193,
+       187,
+       185,
+       255
+      ],
+      [
+       146,
+       150,
+       166,
+       255
+      ],
+      [
+       196,
+       188,
+       179,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "79e3ae534f3909646b4d2da585dab7e3469dd94033002cb49fa31ac7c30824c5"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "cast-empty": {
+    "meanRGB": [
+     3.8935980902777776,
+     4.655213155864198,
+     4.9663966049382715
+    ],
+    "bbox": [
+     234,
+     509,
+     1920,
+     1080
+    ]
+   },
+   "cast-restored": {
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null
+   },
+   "gi-off-gi-on": {
+    "meanRGB": [
+     9.812044270833333,
+     8.784575135030865,
+     7.1095978009259255
+    ],
+    "bbox": [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   },
+   "stress": {
+    "backend": "WebGL2",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "frames": 16,
+    "calls": 502,
+    "triangles": 982192,
+    "geometries": 200,
+    "textures": 42,
+    "geometryMiB": 23.41,
+    "textureMiB": 237.37,
+    "estimatedMiB": 260.78,
+    "geometryBuffers": 4693,
+    "textureImages": 50,
+    "vramMiB": null,
+    "completedFrames": 8,
+    "completedFPS": 0.11384092154226592,
+    "completedP95Ms": 10490.89999999851,
+    "times": [
+     6746.29999999702,
+     7279.199999999255,
+     7697.20000000298,
+     8163.900000002235,
+     9709.099999997765,
+     9932.79999999702,
+     10254.10000000149,
+     10490.89999999851
+    ]
+   }
+  },
+  "reset": {
+   "errors": [],
+   "frames": {
+    "grazing": {
+     "backend": "WebGL2",
+     "width": 960,
+     "height": 540,
+     "dpr": 1,
+     "calls": 289,
+     "triangles": 1037858,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 164.86,
+     "estimatedMiB": 190.67,
+     "vramMiB": null,
+     "syncMs": 12530.199999999255,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.29,
+      0.185,
+      3.6
+     ],
+     "quaternion": [
+      -0.0023918051441601663,
+      0.01165403352470424,
+      2.7876150171772602e-05,
+      0.9999292284925358
+     ],
+     "fov": 43,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       121,
+       123,
+       132,
+       255
+      ],
+      [
+       131,
+       137,
+       146,
+       255
+      ],
+      [
+       125,
+       118,
+       113,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "c6c5ad53eeb473fed8bd3109c421d43a421a9caff626d335d6dec86f383c8345"
+    },
+    "cast": {
+     "backend": "WebGL2",
+     "width": 960,
+     "height": 540,
+     "dpr": 1,
+     "calls": 703,
+     "triangles": 1483246,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 232.85,
+     "estimatedMiB": 256.26,
+     "vramMiB": null,
+     "syncMs": 25044.199999999255,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       182,
+       176,
+       177,
+       255
+      ],
+      [
+       147,
+       150,
+       167,
+       255
+      ],
+      [
+       189,
+       181,
+       172,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "b891f088463592e558d0728ee89fc52a34c2a148d3f4bb7bd474afeed3e15077"
+    }
+   },
+   "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "recovery": {
+    "comparedWith": "cast",
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null,
+    "sha256": "b891f088463592e558d0728ee89fc52a34c2a148d3f4bb7bd474afeed3e15077"
+   }
+  },
+  "returns": {
+   "errors": [],
+   "frames": {
+    "doors": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 188,
+     "triangles": 962692,
+     "geometries": 81,
+     "textures": 30,
+     "geometryMiB": 29.95,
+     "textureMiB": 245.21,
+     "estimatedMiB": 275.16,
+     "vramMiB": null,
+     "syncMs": 10118.60000000149,
+     "scene": 12,
+     "shot": 5,
+     "eye": [
+      0,
+      1.47,
+      3.62
+     ],
+     "quaternion": [
+      0,
+      0.9999763180548576,
+      -0.006882102109823217,
+      0
+     ],
+     "fov": 81.99999999999999,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       185,
+       183,
+       190,
+       255
+      ],
+      [
+       173,
+       174,
+       182,
+       255
+      ],
+      [
+       242,
+       241,
+       240,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "2308ec30d1bc652c417f74451093505e6769b3126d652d25b6bc318f84ca563f"
+    },
+    "lever": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 154,
+     "triangles": 632842,
+     "geometries": 81,
+     "textures": 30,
+     "geometryMiB": 29.95,
+     "textureMiB": 245.21,
+     "estimatedMiB": 275.16,
+     "vramMiB": null,
+     "syncMs": 9226.800000000745,
+     "scene": 12,
+     "shot": 9,
+     "eye": [
+      5.736,
+      1.219,
+      8.016
+     ],
+     "quaternion": [
+      -0.044639687844158366,
+      0.9305167451291011,
+      0.12120137010433611,
+      0.3427187085473325
+     ],
+     "fov": 49,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       40,
+       39,
+       41,
+       255
+      ],
+      [
+       169,
+       167,
+       175,
+       255
+      ],
+      [
+       32,
+       30,
+       28,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7a49f7dea175e0064be31983a77ec6dbdb3070cfbf23c1a7326805f1acaeed34"
+    },
+    "sea": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 242,
+     "triangles": 245216,
+     "geometries": 83,
+     "textures": 40,
+     "geometryMiB": 8.52,
+     "textureMiB": 302.57,
+     "estimatedMiB": 311.09,
+     "vramMiB": null,
+     "syncMs": 16712.300000000745,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      0.52,
+      1.26,
+      3.74
+     ],
+     "quaternion": [
+      -0.001597958745421497,
+      0.0869473030981449,
+      0.00013946655556461643,
+      0.9962116208722357
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       206,
+       196,
+       196,
+       255
+      ],
+      [
+       237,
+       230,
+       225,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "9ccba79e7e6e6563de0726ee3172c1e1c9adcc948041ca613cbc985f472ead82"
+    },
+    "campus": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 255,
+     "triangles": 336968,
+     "geometries": 72,
+     "textures": 38,
+     "geometryMiB": 15.27,
+     "textureMiB": 298.87,
+     "estimatedMiB": 314.13,
+     "vramMiB": null,
+     "syncMs": 22751.199999999255,
+     "scene": 10,
+     "shot": 0,
+     "eye": [
+      -0.07,
+      1.35,
+      4.94
+     ],
+     "quaternion": [
+      -0.004999200172329711,
+      -0.006999398094705671,
+      -3.49926866486714e-05,
+      0.9999630069154862
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       156,
+       171,
+       181,
+       255
+      ],
+      [
+       140,
+       158,
+       78,
+       255
+      ],
+      [
+       85,
+       54,
+       53,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7163d5b99187731b38c02223cc5cdae2057afc61a436cf85fec4c835b2433571"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "uhd": {
+   "errors": [],
+   "frames": {
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 3840,
+     "height": 2160,
+     "dpr": 3,
+     "calls": 433,
+     "triangles": 1227918,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 189.38,
+     "estimatedMiB": 215.19,
+     "vramMiB": null,
+     "syncMs": 33079.800000000745,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       189,
+       188,
+       186,
+       255
+      ],
+      [
+       151,
+       156,
+       164,
+       255
+      ],
+      [
+       83,
+       84,
+       85,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "f891df141638d9e2ff618a43b28cc11f6aa6dc9a1c7cbdd86ae5694b1f8f3830"
+    }
+   },
+   "device": {
+    "mode": "4k",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "passD": {
+   "errors": [],
+   "frames": {
+    "grazing": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 289,
+     "triangles": 1037858,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 15660.800000000745,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.29,
+      0.185,
+      3.6
+     ],
+     "quaternion": [
+      -0.0023918051441601663,
+      0.01165403352470424,
+      2.7876150171772602e-05,
+      0.9999292284925358
+     ],
+     "fov": 43,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       126,
+       128,
+       137,
+       255
+      ],
+      [
+       130,
+       136,
+       145,
+       255
+      ],
+      [
+       127,
+       120,
+       115,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "2a15f79499ead09c50d7ebeaf34cb70150885993c278daad13ddfa9f47db57b5"
+    },
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 703,
+     "triangles": 1483246,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.78,
+     "vramMiB": null,
+     "syncMs": 36290.900000002235,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       148,
+       151,
+       168,
+       255
+      ],
+      [
+       184,
+       176,
+       168,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "b5661dc0e11adecb6d3fab7c04d174015ebd303a5da138df0f1b891edb5a1618"
+    },
+    "empty": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 252,
+     "triangles": 1028378,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.78,
+     "vramMiB": null,
+     "syncMs": 16448.699999999255,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       148,
+       151,
+       168,
+       255
+      ],
+      [
+       184,
+       176,
+       168,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "77e94282beef157f464c595f10352b3c56896e64c9b6e40c064e2c31ffbbeaf1"
+    },
+    "restored": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 678,
+     "triangles": 1482946,
+     "geometries": 200,
+     "textures": 42,
+     "geometryMiB": 23.41,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.78,
+     "vramMiB": null,
+     "syncMs": 8178.29999999702,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       148,
+       151,
+       168,
+       255
+      ],
+      [
+       184,
+       176,
+       168,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "b5661dc0e11adecb6d3fab7c04d174015ebd303a5da138df0f1b891edb5a1618"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "cast-empty": {
+    "meanRGB": [
+     3.388181423611111,
+     4.050610050154321,
+     4.296536458333334
+    ],
+    "bbox": [
+     279,
+     486,
+     1920,
+     1080
+    ]
+   },
+   "cast-restored": {
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null
+   },
+   "stress": {
+    "backend": "WebGL2",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "frames": 12,
+    "calls": 510,
+    "triangles": 1067672,
+    "geometries": 200,
+    "textures": 42,
+    "geometryMiB": 23.41,
+    "textureMiB": 237.37,
+    "estimatedMiB": 260.78,
+    "geometryBuffers": 4693,
+    "textureImages": 50,
+    "vramMiB": null,
+    "completedFrames": 8,
+    "completedFPS": 0.1025263781147252,
+    "completedP95Ms": 13326,
+    "times": [
+     7684.599999997765,
+     8345.10000000149,
+     8412.699999999255,
+     8572.699999999255,
+     9272.699999999255,
+     10678.39999999851,
+     11736.5,
+     13326
+    ]
+   }
+  },
+  "metal": {
+   "errors": [],
+   "frames": {
+    "doors": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 188,
+     "triangles": 962692,
+     "geometries": 81,
+     "textures": 31,
+     "geometryMiB": 29.95,
+     "textureMiB": 245.96,
+     "estimatedMiB": 275.91,
+     "vramMiB": null,
+     "syncMs": 25029.199999999255,
+     "scene": 12,
+     "shot": 5,
+     "eye": [
+      0,
+      1.47,
+      3.62
+     ],
+     "quaternion": [
+      0,
+      0.9999763180548576,
+      -0.006882102109823217,
+      0
+     ],
+     "fov": 81.99999999999999,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       185,
+       183,
+       190,
+       255
+      ],
+      [
+       173,
+       174,
+       182,
+       255
+      ],
+      [
+       242,
+       241,
+       240,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "694740971240cec4e25d254d8626aad828dabbae5f229cbdb60127993b2a7e5b"
+    },
+    "lever": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 154,
+     "triangles": 632842,
+     "geometries": 81,
+     "textures": 31,
+     "geometryMiB": 29.95,
+     "textureMiB": 245.96,
+     "estimatedMiB": 275.91,
+     "vramMiB": null,
+     "syncMs": 11942.5,
+     "scene": 12,
+     "shot": 9,
+     "eye": [
+      5.736,
+      1.219,
+      8.016
+     ],
+     "quaternion": [
+      -0.044639687844158366,
+      0.9305167451291011,
+      0.12120137010433611,
+      0.3427187085473325
+     ],
+     "fov": 49,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       58,
+       55,
+       57,
+       255
+      ],
+      [
+       169,
+       167,
+       174,
+       255
+      ],
+      [
+       32,
+       30,
+       28,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "58046d84c0b29dd84df3a7eb5c6284496ca4cbe5eb70502a5dbc7a2d60c771d3"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "uhd2": {
+   "errors": [],
+   "frames": {
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 3840,
+     "height": 2160,
+     "dpr": 3,
+     "calls": 433,
+     "triangles": 1227918,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 189.38,
+     "estimatedMiB": 215.19,
+     "vramMiB": null,
+     "syncMs": 58639.39999999851,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       189,
+       188,
+       186,
+       255
+      ],
+      [
+       151,
+       156,
+       164,
+       255
+      ],
+      [
+       83,
+       84,
+       85,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "60a06570e2fff9df4e328c3c77624e0e486b380c11ab1058f78a5165b825d8e5"
+    }
+   },
+   "device": {
+    "mode": "4k",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "coast": {
+   "errors": [],
+   "frames": {
+    "sea": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 218,
+     "triangles": 230092,
+     "geometries": 86,
+     "textures": 33,
+     "geometryMiB": 6.65,
+     "textureMiB": 233.07,
+     "estimatedMiB": 239.72,
+     "vramMiB": null,
+     "syncMs": 15625.400000002235,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      0.52,
+      1.26,
+      3.74
+     ],
+     "quaternion": [
+      -0.001597958745421497,
+      0.0869473030981449,
+      0.00013946655556461643,
+      0.9962116208722357
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       210,
+       200,
+       200,
+       255
+      ],
+      [
+       237,
+       230,
+       225,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "3fa570c221a63290c17f6557b696ef2942e914cb9ec15139037123d9c8928dbc"
+    },
+    "campus": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 248,
+     "triangles": 247537,
+     "geometries": 69,
+     "textures": 32,
+     "geometryMiB": 10.67,
+     "textureMiB": 230.7,
+     "estimatedMiB": 241.37,
+     "vramMiB": null,
+     "syncMs": 40459.300000000745,
+     "scene": 10,
+     "shot": 0,
+     "eye": [
+      -0.07,
+      1.35,
+      4.94
+     ],
+     "quaternion": [
+      -0.004999200172329711,
+      -0.006999398094705671,
+      -3.49926866486714e-05,
+      0.9999630069154862
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       202,
+       204,
+       203,
+       255
+      ],
+      [
+       164,
+       169,
+       99,
+       255
+      ],
+      [
+       85,
+       54,
+       53,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "9f4118603efd09dfd293a7b759df9bacfb52e220a5019e12e358abb659ac3bbb"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "close": {
+   "errors": [],
+   "frames": {
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 433,
+     "triangles": 1227918,
+     "geometries": 79,
+     "textures": 33,
+     "geometryMiB": 25.81,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.19,
+     "vramMiB": null,
+     "syncMs": 30127.199999999255,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       191,
+       190,
+       188,
+       255
+      ],
+      [
+       150,
+       156,
+       164,
+       255
+      ],
+      [
+       83,
+       84,
+       85,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "be1cb32e6256fb349f2153bb59121e17707045bffb4ae6ad00a1a1352e25461c"
+    },
+    "key": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 781,
+     "triangles": 1765590,
+     "geometries": 218,
+     "textures": 39,
+     "geometryMiB": 19.56,
+     "textureMiB": 172.35,
+     "estimatedMiB": 191.91,
+     "vramMiB": null,
+     "syncMs": 36230.10000000149,
+     "scene": 0,
+     "shot": 3,
+     "eye": [
+      3.53,
+      0.666,
+      -0.267
+     ],
+     "quaternion": [
+      -0.34097183518948265,
+      0.2676686136565742,
+      0.10193177150902687,
+      0.8953779284903752
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       64,
+       61,
+       58,
+       255
+      ],
+      [
+       89,
+       25,
+       17,
+       255
+      ],
+      [
+       118,
+       73,
+       68,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "e7718cdc2f42161cc436e01ab5e2e10a3ae6c1d1fe2fb550d69a60567bca1d04"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "fast": {
+   "errors": [],
+   "frames": {
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 394,
+     "triangles": 828030,
+     "geometries": 197,
+     "textures": 34,
+     "geometryMiB": 23.41,
+     "textureMiB": 214.37,
+     "estimatedMiB": 237.78,
+     "vramMiB": null,
+     "syncMs": 12769.099999997765,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       153,
+       155,
+       172,
+       255
+      ],
+      [
+       188,
+       180,
+       172,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "2ebd161db0cf204f969b2884100f2f0db4d6888861a3f04b8f01717bfb1640e9"
+    }
+   },
+   "device": {
+    "mode": "fast",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "stress": {
+    "backend": "WebGL2",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "frames": 9,
+    "calls": 230,
+    "triangles": 417752,
+    "geometries": 197,
+    "textures": 34,
+    "geometryMiB": 23.41,
+    "textureMiB": 214.37,
+    "estimatedMiB": 237.78,
+    "geometryBuffers": 4693,
+    "textureImages": 49,
+    "vramMiB": null,
+    "completedFrames": 8,
+    "completedFPS": 0.12999653884215806,
+    "completedP95Ms": 11367.699999999255,
+    "times": [
+     5477.60000000149,
+     6306.199999999255,
+     6377.5,
+     6393.699999999255,
+     7433.79999999702,
+     8134.5,
+     10049.10000000149,
+     11367.699999999255
+    ]
+   }
+  },
+  "exterior": {
+   "errors": [],
+   "frames": {
+    "station": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 1494,
+     "triangles": 2015970,
+     "geometries": 247,
+     "textures": 43,
+     "geometryMiB": 19.56,
+     "textureMiB": 167.27,
+     "estimatedMiB": 186.83,
+     "vramMiB": null,
+     "syncMs": 45904.400000002235,
+     "scene": 0,
+     "shot": 13,
+     "eye": [
+      19.35,
+      6.32,
+      -32.67
+     ],
+     "quaternion": [
+      -0.005195958153251903,
+      0.9807334092006512,
+      0.026335430206083203,
+      0.19349787392216486
+     ],
+     "fov": 44.6,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       244,
+       242,
+       239,
+       255
+      ],
+      [
+       103,
+       141,
+       200,
+       255
+      ],
+      [
+       232,
+       230,
+       226,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7f2899210a1c02d270ef4f1ced2daec23b09424aa295c9b43d05af36135e78d0"
+    },
+    "exterior": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 1494,
+     "triangles": 2015970,
+     "geometries": 247,
+     "textures": 43,
+     "geometryMiB": 19.56,
+     "textureMiB": 167.27,
+     "estimatedMiB": 186.83,
+     "vramMiB": null,
+     "syncMs": 44932.10000000149,
+     "scene": 11,
+     "shot": 0,
+     "eye": [
+      19.35,
+      6.32,
+      -32.67
+     ],
+     "quaternion": [
+      -0.005195958153251903,
+      0.9807334092006512,
+      0.026335430206083203,
+      0.19349787392216486
+     ],
+     "fov": 44.6,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       244,
+       242,
+       239,
+       255
+      ],
+      [
+       103,
+       141,
+       200,
+       255
+      ],
+      [
+       232,
+       230,
+       226,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7f2899210a1c02d270ef4f1ced2daec23b09424aa295c9b43d05af36135e78d0"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "station-exterior": {
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null
+   }
+  },
+  "shore": {
+   "errors": [],
+   "frames": {
+    "sea": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 218,
+     "triangles": 260276,
+     "geometries": 86,
+     "textures": 33,
+     "geometryMiB": 6.7,
+     "textureMiB": 233.07,
+     "estimatedMiB": 239.77,
+     "vramMiB": null,
+     "syncMs": 15927.800000000745,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      0.52,
+      1.26,
+      3.74
+     ],
+     "quaternion": [
+      -0.001597958745421497,
+      0.0869473030981449,
+      0.00013946655556461643,
+      0.9962116208722357
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       210,
+       200,
+       200,
+       255
+      ],
+      [
+       237,
+       230,
+       225,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "e84f3571bf73348cd60c34f9ab6efd56f7cedfba7c5b712b2f0fb4484b972fae"
+    },
+    "water": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 98,
+     "triangles": 214320,
+     "geometries": 86,
+     "textures": 33,
+     "geometryMiB": 6.7,
+     "textureMiB": 233.07,
+     "estimatedMiB": 239.77,
+     "vramMiB": null,
+     "syncMs": 4460.900000002235,
+     "scene": 7,
+     "shot": 4,
+     "eye": [
+      -4.59,
+      1.305,
+      -5.88
+     ],
+     "quaternion": [
+      -0.002645715336170809,
+      0.1746843277146677,
+      0.00046938374034337496,
+      0.9846208232208675
+     ],
+     "fov": 42,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       118,
+       105,
+       103,
+       255
+      ],
+      [
+       217,
+       199,
+       181,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "c94787d88492c2738d3d8f04838550e7d707729947c268e0bff42537015bcac8"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "yard": {
+   "errors": [],
+   "frames": {
+    "campus": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 158,
+     "triangles": 307255,
+     "geometries": 75,
+     "textures": 20,
+     "geometryMiB": 11.2,
+     "textureMiB": 161.7,
+     "estimatedMiB": 172.89,
+     "vramMiB": null,
+     "syncMs": 16643.099999997765,
+     "scene": 10,
+     "shot": 0,
+     "eye": [
+      -0.07,
+      1.35,
+      4.94
+     ],
+     "quaternion": [
+      -0.004999200172329711,
+      -0.006999398094705671,
+      -3.49926866486714e-05,
+      0.9999630069154862
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       156,
+       171,
+       181,
+       255
+      ],
+      [
+       164,
+       169,
+       99,
+       255
+      ],
+      [
+       88,
+       56,
+       55,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "96122e771ada1d4094a5ba77d15fbf31426085d7e9fccb33bc4b719cb519ce5e"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "contact": {
+   "errors": [],
+   "frames": {
+    "gi-off": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 352,
+     "triangles": 1096108,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 25.99,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.37,
+     "vramMiB": null,
+     "syncMs": 24679.300000000745,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": false,
+     "probes": [
+      [
+       75,
+       79,
+       85,
+       255
+      ],
+      [
+       124,
+       136,
+       153,
+       255
+      ],
+      [
+       163,
+       166,
+       174,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "cb1dd2141481d6b9ca6b93ab593c2cf9bdcbde5558be22041e5ad2ffa58bfe98"
+    },
+    "gi-on": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 352,
+     "triangles": 1096108,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 25.99,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.37,
+     "vramMiB": null,
+     "syncMs": 15684.699999999255,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.087,
+      1.657,
+      6.49
+     ],
+     "quaternion": [
+      0.013600134383770937,
+      0.10612441549411496,
+      -0.001451640487903974,
+      0.9942587880027363
+     ],
+     "fov": 60.4,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       79,
+       83,
+       87,
+       255
+      ],
+      [
+       130,
+       140,
+       155,
+       255
+      ],
+      [
+       179,
+       180,
+       184,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "a329babeaeb02755b728cdb593aa2f3c811abb2bd18fc1d0713b3943bb353798"
+    },
+    "pov": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 334,
+     "triangles": 1092976,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 25.99,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.37,
+     "vramMiB": null,
+     "syncMs": 8896.699999999255,
+     "scene": 8,
+     "shot": -1,
+     "eye": [
+      -1.28,
+      1.68,
+      3.86
+     ],
+     "quaternion": [
+      -0.0016680182626487893,
+      -0.07718895838890116,
+      -0.0001291380593029457,
+      0.9970150779909368
+     ],
+     "fov": 65,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       67,
+       68,
+       68,
+       255
+      ],
+      [
+       114,
+       107,
+       98,
+       255
+      ],
+      [
+       208,
+       208,
+       211,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "c202367761621e1be59631cb7889f0162534cd35219817ef5a8c80e56e0c224e"
+    },
+    "desktop": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 442,
+     "triangles": 1232742,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 25.99,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.37,
+     "vramMiB": null,
+     "syncMs": 14879.89999999851,
+     "scene": 8,
+     "shot": 9,
+     "eye": [
+      -3.61,
+      1.059,
+      3.32
+     ],
+     "quaternion": [
+      -0.09670717588660449,
+      -0.39748717308922227,
+      -0.04217105104096519,
+      0.9115225020895954
+     ],
+     "fov": 53,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       184,
+       183,
+       182,
+       255
+      ],
+      [
+       146,
+       152,
+       160,
+       255
+      ],
+      [
+       82,
+       83,
+       84,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "b937338bc7f261158889422b94488e10ccd3b98418282438f51d5af4061a910e"
+    },
+    "grazing": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 298,
+     "triangles": 1042682,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 25.99,
+     "textureMiB": 169.38,
+     "estimatedMiB": 195.37,
+     "vramMiB": null,
+     "syncMs": 11335.300000000745,
+     "scene": 8,
+     "shot": 0,
+     "eye": [
+      1.29,
+      0.185,
+      3.6
+     ],
+     "quaternion": [
+      -0.0023918051441601663,
+      0.01165403352470424,
+      2.7876150171772602e-05,
+      0.9999292284925358
+     ],
+     "fov": 43,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       126,
+       128,
+       137,
+       255
+      ],
+      [
+       126,
+       133,
+       143,
+       255
+      ],
+      [
+       117,
+       111,
+       105,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "37ea6fb1b070b1503c83a0c0aad7300490afb248dd9afce6ddb8a11e12f977a7"
+    },
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 712,
+     "triangles": 1488070,
+     "geometries": 203,
+     "textures": 42,
+     "geometryMiB": 23.49,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.86,
+     "vramMiB": null,
+     "syncMs": 49099.400000002235,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       148,
+       151,
+       168,
+       255
+      ],
+      [
+       184,
+       176,
+       168,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "35724205861c7123a3ffe94b00898aadbcaa8732af8dc5b311dcd6ced765657f"
+    },
+    "empty": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 261,
+     "triangles": 1033202,
+     "geometries": 203,
+     "textures": 42,
+     "geometryMiB": 23.49,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.86,
+     "vramMiB": null,
+     "syncMs": 15193.699999999255,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       148,
+       151,
+       168,
+       255
+      ],
+      [
+       184,
+       176,
+       168,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "7963fbd1774d4c7264b85d0fd16f2cad6ccab626f3ce936dbce30e4d2d001ea2"
+    },
+    "restored": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 687,
+     "triangles": 1487770,
+     "geometries": 203,
+     "textures": 42,
+     "geometryMiB": 23.49,
+     "textureMiB": 237.37,
+     "estimatedMiB": 260.86,
+     "vramMiB": null,
+     "syncMs": 14587.5,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       148,
+       151,
+       168,
+       255
+      ],
+      [
+       184,
+       176,
+       168,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "35724205861c7123a3ffe94b00898aadbcaa8732af8dc5b311dcd6ced765657f"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "cast-empty": {
+    "meanRGB": [
+     3.3881119791666667,
+     4.050568094135802,
+     4.296493055555556
+    ],
+    "bbox": [
+     279,
+     486,
+     1920,
+     1080
+    ]
+   },
+   "cast-restored": {
+    "meanRGB": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox": null
+   },
+   "gi-off-gi-on": {
+    "meanRGB": [
+     8.548355034722222,
+     7.580126350308642,
+     5.933907214506172
+    ],
+    "bbox": [
+     0,
+     0,
+     1920,
+     1080
+    ]
+   },
+   "stress": {
+    "backend": "WebGL2",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "frames": 16,
+    "calls": 519,
+    "triangles": 1072496,
+    "geometries": 203,
+    "textures": 42,
+    "geometryMiB": 23.49,
+    "textureMiB": 237.37,
+    "estimatedMiB": 260.86,
+    "geometryBuffers": 4728,
+    "textureImages": 50,
+    "vramMiB": null,
+    "completedFrames": 8,
+    "completedFPS": 0.11733801120870455,
+    "completedP95Ms": 9780.400000002235,
+    "times": [
+     6687.10000000149,
+     7951.800000000745,
+     8323,
+     8325.199999999255,
+     8381,
+     9355.800000000745,
+     9374.800000000745,
+     9780.400000002235
+    ]
+   }
+  },
+  "tidal": {
+   "errors": [],
+   "frames": {
+    "sea": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 256,
+     "triangles": 388868,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 8.02,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.09,
+     "vramMiB": null,
+     "syncMs": 14647.099999997765,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      0.52,
+      1.26,
+      3.74
+     ],
+     "quaternion": [
+      -0.001597958745421497,
+      0.0869473030981449,
+      0.00013946655556461643,
+      0.9962116208722357
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       210,
+       200,
+       200,
+       255
+      ],
+      [
+       237,
+       230,
+       225,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "75f993b8ab4984108e3a07a1533b03c0482a4a19c92eaa432a59aa0a7b60b0b5"
+    },
+    "water": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 102,
+     "triangles": 334544,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 8.02,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.09,
+     "vramMiB": null,
+     "syncMs": 4579.099999997765,
+     "scene": 7,
+     "shot": 4,
+     "eye": [
+      -4.59,
+      1.305,
+      -5.88
+     ],
+     "quaternion": [
+      -0.002645715336170809,
+      0.1746843277146677,
+      0.00046938374034337496,
+      0.9846208232208675
+     ],
+     "fov": 42,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       117,
+       102,
+       100,
+       255
+      ],
+      [
+       217,
+       199,
+       181,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "085a414b77a87be2b11e43cafe141fe6024a6aa4aa435bf16266c1bc19cfd4a7"
+    },
+    "campus": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 183,
+     "triangles": 307555,
+     "geometries": 75,
+     "textures": 31,
+     "geometryMiB": 11.2,
+     "textureMiB": 229.37,
+     "estimatedMiB": 240.56,
+     "vramMiB": null,
+     "syncMs": 20167.900000002235,
+     "scene": 10,
+     "shot": 0,
+     "eye": [
+      -0.07,
+      1.35,
+      4.94
+     ],
+     "quaternion": [
+      -0.004999200172329711,
+      -0.006999398094705671,
+      -3.49926866486714e-05,
+      0.9999630069154862
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       156,
+       171,
+       181,
+       255
+      ],
+      [
+       164,
+       169,
+       99,
+       255
+      ],
+      [
+       88,
+       56,
+       55,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "f4009c1b95783650ab281ed485237cfc3e6ddfe09817660012b1b83a8b41bd8d"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "contactFast": {
+   "errors": [],
+   "frames": {
+    "cast": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 397,
+     "triangles": 829638,
+     "geometries": 200,
+     "textures": 34,
+     "geometryMiB": 23.49,
+     "textureMiB": 214.37,
+     "estimatedMiB": 237.86,
+     "vramMiB": null,
+     "syncMs": 12376.79999999702,
+     "scene": 9,
+     "shot": 0,
+     "eye": [
+      -0.41,
+      3.51,
+      6.37
+     ],
+     "quaternion": [
+      -0.11499022616511917,
+      -0.035593615400148326,
+      -0.0041229321133056255,
+      0.992720173996696
+     ],
+     "fov": 59.99999999999999,
+     "pure": false,
+     "gi": true,
+     "probes": [
+      [
+       183,
+       177,
+       177,
+       255
+      ],
+      [
+       153,
+       155,
+       172,
+       255
+      ],
+      [
+       188,
+       180,
+       172,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "daefaf7ae645f636b0319b16f68b25974bf989cdd83ec5919b33f54c73e1cf50"
+    }
+   },
+   "device": {
+    "mode": "fast",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   },
+   "stress": {
+    "backend": "WebGL2",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "frames": 9,
+    "calls": 233,
+    "triangles": 419360,
+    "geometries": 200,
+    "textures": 34,
+    "geometryMiB": 23.49,
+    "textureMiB": 214.37,
+    "estimatedMiB": 237.86,
+    "geometryBuffers": 4728,
+    "textureImages": 49,
+    "vramMiB": null,
+    "completedFrames": 8,
+    "completedFPS": 0.13226791527580153,
+    "completedP95Ms": 9646.199999999255,
+    "times": [
+     5192.900000002235,
+     6616.300000000745,
+     6645.099999997765,
+     7213.39999999851,
+     8008.79999999702,
+     8562.89999999851,
+     8597.699999999255,
+     9646.199999999255
+    ]
+   }
+  },
+  "mineral": {
+   "errors": [],
+   "frames": {
+    "sea": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 256,
+     "triangles": 388868,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 8.02,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.09,
+     "vramMiB": null,
+     "syncMs": 18069,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      0.52,
+      1.26,
+      3.74
+     ],
+     "quaternion": [
+      -0.001597958745421497,
+      0.0869473030981449,
+      0.00013946655556461643,
+      0.9962116208722357
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       210,
+       200,
+       200,
+       255
+      ],
+      [
+       237,
+       230,
+       225,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "155ef272906e8be5be42827de6cf6afb3cacbfe1e338b7d555a64aacb0bc0f1f"
+    },
+    "water": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 102,
+     "triangles": 334544,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 8.02,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.09,
+     "vramMiB": null,
+     "syncMs": 6973.70000000298,
+     "scene": 7,
+     "shot": 4,
+     "eye": [
+      -4.59,
+      1.305,
+      -5.88
+     ],
+     "quaternion": [
+      -0.002645715336170809,
+      0.1746843277146677,
+      0.00046938374034337496,
+      0.9846208232208675
+     ],
+     "fov": 42,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       116,
+       102,
+       99,
+       255
+      ],
+      [
+       217,
+       199,
+       181,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "319044f72dc52c0400890c0314b6411e5fef5968ada56b55df4d8d0ef4d9ccc0"
+    },
+    "vase": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 132,
+     "triangles": 161798,
+     "geometries": 88,
+     "textures": 33,
+     "geometryMiB": 8.02,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.09,
+     "vramMiB": null,
+     "syncMs": 11522.10000000149,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      1.48,
+      1.42,
+      0.72
+     ],
+     "quaternion": [
+      -0.11135402499916446,
+      0.6366100742995462,
+      0.0936025223585982,
+      0.7573417077019593
+     ],
+     "fov": 19,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       52,
+       48,
+       22,
+       255
+      ],
+      [
+       197,
+       166,
+       140,
+       255
+      ],
+      [
+       151,
+       129,
+       114,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "d715c01f19c8a28cf96cafa5b6f95ad69782e5e5b1d7333b9cd98047bf0b16e1"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "leaves": {
+   "errors": [],
+   "frames": {
+    "campus": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 158,
+     "triangles": 307255,
+     "geometries": 75,
+     "textures": 20,
+     "geometryMiB": 11.2,
+     "textureMiB": 161.7,
+     "estimatedMiB": 172.89,
+     "vramMiB": null,
+     "syncMs": 17984.199999999255,
+     "scene": 10,
+     "shot": 0,
+     "eye": [
+      -0.07,
+      1.35,
+      4.94
+     ],
+     "quaternion": [
+      -0.004999200172329711,
+      -0.006999398094705671,
+      -3.49926866486714e-05,
+      0.9999630069154862
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       156,
+       171,
+       181,
+       255
+      ],
+      [
+       164,
+       169,
+       99,
+       255
+      ],
+      [
+       88,
+       56,
+       55,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "4ebed5c9a36140997436abdb11d83ce777756d46808450fcbd28b1815b7d765c"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "flowers": {
+   "errors": [],
+   "frames": {
+    "vase": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 133,
+     "triangles": 234122,
+     "geometries": 90,
+     "textures": 33,
+     "geometryMiB": 8.06,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.13,
+     "vramMiB": null,
+     "syncMs": 20309.10000000149,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      1.48,
+      1.42,
+      0.72
+     ],
+     "quaternion": [
+      -0.11135402499916446,
+      0.6366100742995462,
+      0.0936025223585982,
+      0.7573417077019593
+     ],
+     "fov": 19,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       49,
+       63,
+       25,
+       255
+      ],
+      [
+       197,
+       165,
+       140,
+       255
+      ],
+      [
+       151,
+       129,
+       114,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "aa5b6598418d67bbd9403c8c7b2c5725252bdc34a7bdeb5a63ee3530dc25c08c"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  },
+  "bloom": {
+   "errors": [],
+   "frames": {
+    "vase": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 133,
+     "triangles": 234122,
+     "geometries": 90,
+     "textures": 33,
+     "geometryMiB": 8.06,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.13,
+     "vramMiB": null,
+     "syncMs": 11888.599999997765,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      1.48,
+      1.42,
+      0.72
+     ],
+     "quaternion": [
+      -0.11135402499916446,
+      0.6366100742995462,
+      0.0936025223585982,
+      0.7573417077019593
+     ],
+     "fov": 19,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       49,
+       63,
+       25,
+       255
+      ],
+      [
+       197,
+       165,
+       140,
+       255
+      ],
+      [
+       151,
+       129,
+       114,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "aa5b6598418d67bbd9403c8c7b2c5725252bdc34a7bdeb5a63ee3530dc25c08c"
+    },
+    "sea": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 257,
+     "triangles": 461192,
+     "geometries": 90,
+     "textures": 33,
+     "geometryMiB": 8.06,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.13,
+     "vramMiB": null,
+     "syncMs": 6800.5,
+     "scene": 7,
+     "shot": 0,
+     "eye": [
+      0.52,
+      1.26,
+      3.74
+     ],
+     "quaternion": [
+      -0.001597958745421497,
+      0.0869473030981449,
+      0.00013946655556461643,
+      0.9962116208722357
+     ],
+     "fov": 54,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       210,
+       200,
+       200,
+       255
+      ],
+      [
+       237,
+       230,
+       225,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "03c89df17d67c7faaab47166c202198ab5dbe0970c0e21ad129c4a63dae2a59f"
+    },
+    "water": {
+     "backend": "WebGL2",
+     "width": 1920,
+     "height": 1080,
+     "dpr": 1,
+     "calls": 102,
+     "triangles": 334544,
+     "geometries": 90,
+     "textures": 33,
+     "geometryMiB": 8.06,
+     "textureMiB": 233.07,
+     "estimatedMiB": 241.13,
+     "vramMiB": null,
+     "syncMs": 4048.199999999255,
+     "scene": 7,
+     "shot": 4,
+     "eye": [
+      -4.59,
+      1.305,
+      -5.88
+     ],
+     "quaternion": [
+      -0.002645715336170809,
+      0.1746843277146677,
+      0.00046938374034337496,
+      0.9846208232208675
+     ],
+     "fov": 42,
+     "pure": true,
+     "gi": true,
+     "probes": [
+      [
+       116,
+       102,
+       99,
+       255
+      ],
+      [
+       217,
+       199,
+       181,
+       255
+      ],
+      [
+       227,
+       209,
+       190,
+       255
+      ]
+     ],
+     "lost": false,
+     "error": 0,
+     "sha256": "319044f72dc52c0400890c0314b6411e5fef5968ada56b55df4d8d0ef4d9ccc0"
+    }
+   },
+   "device": {
+    "mode": "native",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hdr": true,
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36"
+   }
+  }
+ },
+ "open": [
+  "Measured software rendering is far below real time. Hardware GPU stress and headset listening tests not conducted.",
+  "The first cross-scene capture failed the usable pixel test. Cause not reproduced or established.",
+  "Procedural characters and some prop handoffs remain previs."
+ ],
+ "audio": {
+  "native": {
+   "real": true,
+   "rate": 44100,
+   "output": 2,
+   "seconds": 14.802721088435375,
+   "hrtf": 16,
+   "convolution": [
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.74
+    ],
+    [
+     2,
+     0.74
+    ],
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.74
+    ],
+    [
+     2,
+     0.74
+    ],
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.46
+    ],
+    [
+     2,
+     0.92
+    ],
+    [
+     2,
+     0.92
+    ]
+   ]
+  },
+  "wetCrossing": [
+   0.199,
+   0.199,
+   0.199,
+   0.18815375507137494,
+   0.17177735236664166,
+   0.1545539053343351,
+   0.146,
+   0.146,
+   0.146
+  ],
+  "coach": {
+   "duck": 1,
+   "wet": 0.199,
+   "peak": 0.007033,
+   "actorPeak": 0,
+   "ambientPeak": 0.035145,
+   "out": 0.007033251691609621,
+   "verb": 0.03775844722986221
+  },
+  "shut": {
+   "duck": 1,
+   "wet": 0.146,
+   "peak": 0.007388,
+   "actorPeak": 0,
+   "ambientPeak": 0.034478,
+   "out": 0.007387800142168999,
+   "verb": 0.04534254968166351
+  },
+  "platform": {
+   "duck": 1,
+   "wet": 0.146,
+   "peak": 0.009011,
+   "actorPeak": 0,
+   "ambientPeak": 0.044732,
+   "out": 0.00901082158088684,
+   "verb": 0.0580156072974205
+  },
+  "steps": {
+   "duck": 1,
+   "wet": 0.199,
+   "peak": 0.009701,
+   "actorPeak": 0.052491,
+   "ambientPeak": 0.047317,
+   "out": 0.00970142986625433,
+   "verb": 0.044234298169612885
+  },
+  "noSteps": {
+   "duck": 1,
+   "wet": 0.199,
+   "peak": 0.007257,
+   "actorPeak": 0,
+   "ambientPeak": 0.040965,
+   "out": 0.007257171906530857,
+   "verb": 0.04466404765844345
+  },
+  "stepsAgain": {
+   "duck": 1,
+   "wet": 0.199,
+   "peak": 0.012541,
+   "actorPeak": 0.055965,
+   "ambientPeak": 0.025086,
+   "out": 0.012540925294160843,
+   "verb": 0.0521843284368515
+  },
+  "door": {
+   "duck": 0.9454047083854675,
+   "wet": 0.233,
+   "peak": 0.018451,
+   "actorPeak": 0,
+   "ambientPeak": 0.010851,
+   "out": 0.018451416864991188,
+   "verb": 0.08034913241863251
+  },
+  "release": {
+   "duck": 1,
+   "wet": 0.233,
+   "peak": 0.002488,
+   "actorPeak": 0,
+   "ambientPeak": 0.012953,
+   "out": 0.0024877083487808704,
+   "verb": 0.017695659771561623
+  }
+ },
+ "tests": {
+  "visibility": {
+   "renderer": "CPU",
+   "visibility": {
+    "views": 33,
+    "transitions": 99,
+    "removed": 3059
+   }
+  },
+  "train": {
+   "renderer": "CPU",
+   "train": {
+    "doors": [
+     {
+      "x": 0,
+      "widths": [
+       1.9048,
+       1.9036,
+       1.9028
+      ],
+      "heights": [
+       2.1311,
+       2.1311,
+       2.1311
+      ],
+      "walkWidth": 1.86
+     },
+     {
+      "x": 8.42,
+      "widths": [
+       1.9048,
+       1.9036,
+       1.9028
+      ],
+      "heights": [
+       2.1311,
+       2.1311,
+       2.1311
+      ],
+      "walkWidth": 1.86
+     },
+     {
+      "x": 16.84,
+      "widths": [
+       1.9048,
+       1.9036,
+       1.9028
+      ],
+      "heights": [
+       2.1311,
+       2.1311,
+       2.1311
+      ],
+      "walkWidth": 1.86
+     }
+    ],
+    "gangways": [
+     {
+      "x": 4.21,
+      "z": -5.35,
+      "width": [
+       1.28,
+       1.28,
+       1.28
+      ],
+      "height": [
+       2.2,
+       2.2,
+       2.2
+      ],
+      "walkWidth": 1.24
+     },
+     {
+      "x": 12.629999999999999,
+      "z": -5.35,
+      "width": [
+       1.28,
+       1.28,
+       1.28
+      ],
+      "height": [
+       2.2,
+       2.2,
+       2.2
+      ],
+      "walkWidth": 1.24
+     }
+    ],
+    "seatHeights": [
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626,
+     0.4626
+    ],
+    "samples": 287,
+    "crossings": 6,
+    "keys": {
+     "points": 24,
+     "maxErrorMM": 0
+    },
+    "toCab": 23.75
+   }
+  },
+  "flow": {
+   "renderer": "CPU",
+   "flow": {
+    "clips": [
+     {
+      "duration": 43,
+      "feet": {
+       "x": 1.28,
+       "z": 0.55
+      }
+     },
+     {
+      "duration": 17,
+      "feet": {
+       "x": -2.9499999999999997,
+       "z": 18.85
+      }
+     }
+    ],
+    "gates": [
+     [
+      0,
+      -2.9499999999999997,
+      -7.5
+     ],
+     [
+      1,
+      -1.77,
+      -4.5
+     ],
+     [
+      2,
+      -0.59,
+      -1.5
+     ],
+     [
+      3,
+      0.59,
+      1.5
+     ],
+     [
+      4,
+      1.77,
+      4.5
+     ],
+     [
+      5,
+      2.9499999999999997,
+      7.5
+     ]
+    ]
+   }
+  },
+  "pure": {
+   "renderer": "CPU",
+   "pure": [
+    {
+     "flag": true,
+     "pressed": "true",
+     "story": "none",
+     "actors": 0,
+     "clock": 0,
+     "feet": {
+      "x": -3.6260000000000003,
+      "z": 0.273
+     },
+     "shot": 0,
+     "act": "choice"
+    },
+    {
+     "flag": false,
+     "pressed": "false",
+     "story": "block",
+     "actors": 49,
+     "clock": 0,
+     "feet": {
+      "x": -3.6260000000000003,
+      "z": 0.273
+     },
+     "shot": 0,
+     "act": "choice"
+    },
+    {
+     "flag": true,
+     "pressed": "true",
+     "story": "none",
+     "actors": 0,
+     "clock": 0,
+     "feet": {
+      "x": -3.6260000000000003,
+      "z": 0.273
+     },
+     "shot": 0,
+     "act": "choice"
+    },
+    {
+     "flag": false,
+     "pressed": "false",
+     "story": "block",
+     "actors": 49,
+     "clock": 0,
+     "feet": {
+      "x": -3.6260000000000003,
+      "z": 0.273
+     },
+     "shot": 0,
+     "act": "choice"
+    },
+    {
+     "flag": true,
+     "pressed": "true",
+     "story": "none",
+     "actors": 0,
+     "clock": 0,
+     "feet": {
+      "x": -3.6260000000000003,
+      "z": 0.273
+     },
+     "shot": 0,
+     "act": "choice"
+    }
+   ]
+  },
+  "arrival": {
+   "renderer": "CPU",
+   "arrival": {
+    "rates": [
+     8,
+     30,
+     60
+    ],
+    "frames": 4217,
+    "views": 72,
+    "duration": 43,
+    "shots": [
+     "三门齐开",
+     "腕环",
+     "越过三节",
+     "空驾驶室",
+     "站牌",
+     "问答",
+     "陈默",
+     "接驳板",
+     "长椅",
+     "放下钥匙",
+     "分流",
+     "集合"
+    ],
+    "walkSpeed": 1.77,
+    "closest": 0.76,
+    "lens": 0.69616,
+    "metres": [
+     7.41912,
+     5.88474,
+     10.23248,
+     32.58566,
+     14.18072,
+     16.24264,
+     32.06861
+    ],
+    "exits": [
+     [
+      6,
+      0,
+      25.23333
+     ],
+     [
+      5,
+      16.84,
+      31.93333
+     ],
+     [
+      1,
+      0,
+      31.98333
+     ],
+     [
+      2,
+      8.42,
+      32.26667
+     ],
+     [
+      0,
+      0,
+      34.41667
+     ],
+     [
+      4,
+      8.42,
+      34.43333
+     ],
+     [
+      3,
+      0,
+      35.91667
+     ]
+    ],
+    "passage": [
+     12.63,
+     4.21
+    ],
+    "gazes": [
+     0,
+     0,
+     0.08172,
+     0,
+     0,
+     0
+    ],
+    "taps": 2,
+    "arm": 2.7755575615628914e-16,
+    "handGap": 2.220446049250313e-16,
+    "release": 1.0512031238508672e-10,
+    "keySpeed": 2.4082
+   },
+   "city": {
+    "rates": [
+     8,
+     30,
+     60
+    ],
+    "frames": 1669,
+    "views": 36,
+    "duration": 17,
+    "shots": [
+     "离站",
+     "玻璃廊",
+     "蒸笼",
+     "无人公交",
+     "屏幕前"
+    ],
+    "walkSpeed": 1.54,
+    "closest": 1.04691,
+    "lens": 1.30452,
+    "metres": [
+     20.41629,
+     17.85401,
+     18.99721,
+     17.99467,
+     16.95307,
+     19.30577,
+     15.24141
+    ],
+    "atSign": [
+     [
+      6,
+      1.71,
+      3.98333
+     ],
+     [
+      4,
+      0.73,
+      5.38333
+     ],
+     [
+      1,
+      -1.28,
+      6.41667
+     ],
+     [
+      3,
+      -0.32,
+      6.71667
+     ],
+     [
+      2,
+      -0.64,
+      7.85
+     ],
+     [
+      5,
+      1.52,
+      7.86667
+     ],
+     [
+      0,
+      -1.84,
+      8.7
+     ]
+    ]
+   }
+  },
+  "crossings": {
+   "renderer": "CPU",
+   "navigation": {
+    "rates": [
+     20,
+     30,
+     60
+    ],
+    "starts": 14,
+    "walks": 42,
+    "thresholds": [
+     "gate",
+     "pass",
+     "withdraw",
+     "campus"
+    ]
+   },
+   "doors": {
+    "train": true,
+    "life": 36,
+    "return": 36,
+    "preview": 13
+   },
+   "contact": {
+    "frames": 362,
+    "held": 212
+   }
+  },
+  "framing": {
+   "renderer": "CPU",
+   "framing": {
+    "report": [
+     {
+      "id": 0,
+      "meshCount": 719,
+      "faces": 661424,
+      "bounds": [
+       -10.9,
+       22.9,
+       -7.17,
+       28.05
+      ],
+      "eye": 1.68,
+      "elevation": 22.58,
+      "azimuth": -132.05,
+      "shadowMetresPerMetre": 2.404,
+      "lenses": [
+       "云海站台",
+       "空列车",
+       "车门内侧",
+       "钥匙与长椅",
+       "车站外观",
+       "无人街",
+       "蒸笼",
+       "六段生活",
+       "入口全貌",
+       "第二节 · 向驾驶室",
+       "第三节 · 过道",
+       "驾驶室门前",
+       "接驳侧台",
+       "三节列车全景"
+      ]
+     },
+     {
+      "id": 1,
+      "meshCount": 803,
+      "faces": 661450,
+      "bounds": [
+       -10.9,
+       22.9,
+       -7.17,
+       28.05
+      ],
+      "eye": 1.68,
+      "elevation": 22.58,
+      "azimuth": -132.05,
+      "shadowMetresPerMetre": 2.404,
+      "lenses": [
+       "云海站台",
+       "空列车",
+       "车门内侧",
+       "钥匙与长椅",
+       "车站外观",
+       "无人街",
+       "蒸笼",
+       "六段生活",
+       "入口全貌",
+       "第二节 · 向驾驶室",
+       "第三节 · 过道",
+       "驾驶室门前",
+       "接驳侧台",
+       "三节列车全景"
+      ]
+     },
+     {
+      "id": 2,
+      "meshCount": 187,
+      "faces": 126264,
+      "bounds": [
+       -3.25,
+       3.25,
+       -3.65,
+       3.65
+      ],
+      "eye": 1.68,
+      "elevation": 14.78,
+      "azimuth": -169.85,
+      "shadowMetresPerMetre": 3.791,
+      "lenses": [
+       "十二年前的光",
+       "三只碗",
+       "窗边反打",
+       "厨房水池",
+       "饭桌一角",
+       "水池滤网"
+      ]
+     },
+     {
+      "id": 3,
+      "meshCount": 71,
+      "faces": 66608,
+      "bounds": [
+       -1.83,
+       2.89,
+       -38,
+       36
+      ],
+      "eye": 1.68,
+      "elevation": 36.51,
+      "azimuth": -70.11,
+      "shadowMetresPerMetre": 1.351,
+      "lenses": [
+       "七道起跑器",
+       "直道全景",
+       "终点回望",
+       "看台与水瓶"
+      ]
+     },
+     {
+      "id": 4,
+      "meshCount": 108,
+      "faces": 138530,
+      "bounds": [
+       -7.9,
+       7.9,
+       -3.6,
+       2.51
+      ],
+      "eye": 1.68,
+      "elevation": 59,
+      "azimuth": -123.69,
+      "shadowMetresPerMetre": 0.601,
+      "lenses": [
+       "发布会全场",
+       "舞台反打",
+       "作者栏",
+       "麦克风"
+      ]
+     },
+     {
+      "id": 5,
+      "meshCount": 150,
+      "faces": 56512,
+      "bounds": [
+       -2.65,
+       2.65,
+       -3.15,
+       3.15
+      ],
+      "eye": 1.68,
+      "elevation": 26.65,
+      "azimuth": -124.99,
+      "shadowMetresPerMetre": 1.993,
+      "lenses": [
+       "回到自己的房间",
+       "床头的画",
+       "门外",
+       "写给两家人",
+       "手机屏幕",
+       "床脚与箱子"
+      ]
+     },
+     {
+      "id": 6,
+      "meshCount": 177,
+      "faces": 65964,
+      "bounds": [
+       -2.85,
+       2.85,
+       -3.55,
+       3.55
+      ],
+      "eye": 1.68,
+      "elevation": 20.15,
+      "azimuth": -164.89,
+      "shadowMetresPerMetre": 2.726,
+      "lenses": [
+       "裁衣台",
+       "针脚和内衬",
+       "图纸墙",
+       "门口的镜子",
+       "衣领和内衬",
+       "设计图"
+      ]
+     },
+     {
+      "id": 7,
+      "meshCount": 689,
+      "faces": 230896,
+      "bounds": [
+       -5.78,
+       5.79,
+       -5.98,
+       6.64
+      ],
+      "eye": 1.68,
+      "elevation": 5.61,
+      "azimuth": -169.24,
+      "shadowMetresPerMetre": 10.179,
+      "lenses": [
+       "海风与长桌",
+       "桌边的人",
+       "日历特写",
+       "回头望",
+       "海面与远岸",
+       "从海上回望"
+      ]
+     },
+     {
+      "id": 8,
+      "meshCount": 144,
+      "faces": 312862,
+      "bounds": [
+       -6.87,
+       6.87,
+       -5.13,
+       8.43
+      ],
+      "eye": 1.68,
+      "elevation": 20.98,
+      "azimuth": -109.65,
+      "shadowMetresPerMetre": 2.608,
+      "lenses": [
+       "教室全景",
+       "六张课桌",
+       "从讲台看门区",
+       "讲台",
+       "黑板与讲台",
+       "后墙与接缝",
+       "第七个位置",
+       "回望徐主任",
+       "从窗边看两区",
+       "窗边座位",
+       "课桌通道",
+       "讲台侧面",
+       "前排近景"
+      ]
+     },
+     {
+      "id": 9,
+      "meshCount": 96,
+      "faces": 260692,
+      "bounds": [
+       -6.87,
+       6.87,
+       -5.13,
+       8.43
+      ],
+      "eye": 1.68,
+      "elevation": 26.12,
+      "azimuth": -101.31,
+      "shadowMetresPerMetre": 2.04,
+      "lenses": [
+       "教室全景",
+       "六张课桌",
+       "从讲台看门区",
+       "讲台",
+       "黑板与讲台",
+       "后墙与接缝",
+       "第七个位置",
+       "回望徐主任",
+       "从窗边看两区",
+       "窗边座位",
+       "课桌通道",
+       "讲台侧面",
+       "前排近景"
+      ]
+     },
+     {
+      "id": 10,
+      "meshCount": 147,
+      "faces": 111150,
+      "bounds": [
+       -8.3,
+       8.3,
+       -17.16,
+       10.1
+      ],
+      "eye": 1.68,
+      "elevation": 39.62,
+      "azimuth": -48.94,
+      "shadowMetresPerMetre": 1.208,
+      "lenses": [
+       "毕业合影",
+       "林序的视线",
+       "檐上白乌鸦",
+       "窗内最后一行",
+       "箱子与帽穗",
+       "校门回望",
+       "草坪全景"
+      ]
+     },
+     {
+      "id": 11,
+      "meshCount": 719,
+      "faces": 661424,
+      "bounds": [
+       -10.9,
+       22.9,
+       -7.17,
+       28.05
+      ],
+      "eye": null,
+      "elevation": 22.58,
+      "azimuth": -132.05,
+      "shadowMetresPerMetre": 2.404,
+      "lenses": [
+       "三节列车全景",
+       "车站外观",
+       "云海站台"
+      ]
+     },
+     {
+      "id": 12,
+      "meshCount": 129,
+      "faces": 349824,
+      "bounds": [
+       -6.87,
+       6.87,
+       -5.13,
+       8.43
+      ],
+      "eye": 1.68,
+      "elevation": 26.12,
+      "azimuth": -101.31,
+      "shadowMetresPerMetre": 2.04,
+      "lenses": [
+       "教室全景",
+       "六张课桌",
+       "从讲台看门区",
+       "竹条点名册",
+       "黑板与讲台",
+       "归途门正面",
+       "第七个位置",
+       "回望徐主任",
+       "从窗边看两区",
+       "门把与感应光",
+       "课桌通道",
+       "讲台侧面",
+       "重聚近景"
+      ]
+     }
+    ],
+    "hits": [],
+    "eyeErrors": []
+   }
+  },
+  "portals": {
+   "renderer": "CPU",
+   "portals": {
+    "samples": 1464,
+    "result": [
+     {
+      "x": -7.5,
+      "span": [
+       2.1,
+       2.1,
+       2.1
+      ]
+     },
+     {
+      "x": -4.5,
+      "span": [
+       2.1,
+       2.1,
+       2.1
+      ]
+     },
+     {
+      "x": -1.5,
+      "span": [
+       2.1,
+       2.1,
+       2.1
+      ]
+     },
+     {
+      "x": 1.5,
+      "span": [
+       2.1,
+       2.1,
+       2.1
+      ]
+     },
+     {
+      "x": 4.5,
+      "span": [
+       2.1,
+       2.1,
+       2.1
+      ]
+     },
+     {
+      "x": 7.5,
+      "span": [
+       2.1,
+       2.1,
+       2.1
+      ]
+     }
+    ]
+   }
+  },
+  "life": {
+   "renderer": "CPU",
+   "life": {
+    "interactions": 45,
+    "moves": 36,
+    "footsteps": 1010,
+    "replays": 7,
+    "returns": [
+     "瓷碗",
+     "水瓶",
+     "作品页",
+     "行李箱",
+     "黑红外套",
+     "日历"
+    ],
+    "contacts": [
+     [
+      "瓷碗",
+      -0.85,
+      0.76,
+      1.142
+     ],
+     [
+      "瓷碗",
+      2.91,
+      0.689,
+      0
+     ],
+     [
+      "水瓶",
+      3.132,
+      0.46,
+      -30.66
+     ],
+     [
+      "作品页",
+      -1.774,
+      0.9605,
+      -0.838
+     ],
+     [
+      "行李箱",
+      -1.457,
+      0,
+      1.623
+     ],
+     [
+      "行李箱",
+      -1.457,
+      0,
+      1.037
+     ],
+     [
+      "行李箱",
+      -1.457,
+      0,
+      0.451
+     ],
+     [
+      "行李箱",
+      -1.457,
+      0,
+      -0.135
+     ],
+     [
+      "行李箱",
+      -1.735,
+      0,
+      0.451
+     ],
+     [
+      "黑红外套",
+      -0.061,
+      0.868,
+      0.784
+     ],
+     [
+      "海台 · 插花瓶",
+      0.5424,
+      0.77,
+      -1.9
+     ],
+     [
+      "海台 · 插花瓶",
+      0.1359,
+      0.77,
+      -0.64
+     ],
+     [
+      "海台 · 插花瓶",
+      -0.0698,
+      0.77,
+      0.45
+     ],
+     [
+      "日历",
+      0.367,
+      0.7703,
+      2.19
+     ]
+    ],
+    "sprints": [
+     62.07,
+     62.07
+    ],
+    "chairFeet": {
+     "count": 32,
+     "maxGapMM": 0
+    }
+   }
+  },
+  "scale": {
+   "renderer": "CPU",
+   "scale": {
+    "units": "m",
+    "coach": {
+     "opening": 1.8854,
+     "headroom": 2.1311,
+     "walkWidth": 1.86,
+     "eye": 1.68,
+     "platformSeat": 0.45,
+     "keyBase": 0.45,
+     "floor": [
+      -0.006,
+      -0.006,
+      0.0002,
+      0.0002,
+      0
+     ],
+     "cushions": [
+      0.4626,
+      0.4626,
+      0.4626,
+      0.4626,
+      0.4626,
+      0.4626
+     ],
+     "walkToKey": 7.8054
+    },
+    "classroom": {
+     "eye": 1.68,
+     "bearingCount": 19,
+     "floorGapMM": 0,
+     "clockJointsMM": [
+      0,
+      0
+     ],
+     "outerGalleryJointsMM": [
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ],
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ],
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ],
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ],
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ],
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ],
+      [
+       0,
+       0.0001,
+       0.0001,
+       0
+      ]
+     ],
+     "deskTops": [
+      0.769,
+      0.769,
+      0.769,
+      0.769,
+      0.769,
+      0.769
+     ],
+     "seats": [
+      0.4598,
+      0.4598,
+      0.4598,
+      0.4598,
+      0.4598,
+      0.4598
+     ],
+     "lectern": 0.992,
+     "aisles": [
+      1.34,
+      1.34
+     ],
+     "boardDriftMM": 0,
+     "boardToDoors": 13.5415,
+     "windowChecks": 202
+    },
+    "doors": [
+     {
+      "width": 1.247,
+      "height": 2.1,
+      "sill": 0.011,
+      "clear": [
+       2.1,
+       2.1,
+       2.1
+      ],
+      "openLeverToAxis": 0.5315,
+      "walkWidth": 1.052
+     },
+     {
+      "width": 1.247,
+      "height": 2.1,
+      "sill": 0.011,
+      "clear": [
+       2.1,
+       2.1,
+       2.1
+      ],
+      "openLeverToAxis": 0.5315,
+      "walkWidth": 1.052
+     },
+     {
+      "width": 1.247,
+      "height": 2.1,
+      "sill": 0.011,
+      "clear": [
+       2.1,
+       2.1,
+       2.1
+      ],
+      "openLeverToAxis": 0.5316,
+      "walkWidth": 1.052
+     },
+     {
+      "width": 1.247,
+      "height": 2.1,
+      "sill": 0.011,
+      "clear": [
+       2.1,
+       2.1,
+       2.1
+      ],
+      "openLeverToAxis": 0.5316,
+      "walkWidth": 1.052
+     },
+     {
+      "width": 1.247,
+      "height": 2.1,
+      "sill": 0.011,
+      "clear": [
+       2.1,
+       2.1,
+       2.1
+      ],
+      "openLeverToAxis": 0.5315,
+      "walkWidth": 1.052
+     },
+     {
+      "width": 1.247,
+      "height": 2.1,
+      "sill": 0.011,
+      "clear": [
+       2.1,
+       2.1,
+       2.1
+      ],
+      "openLeverToAxis": 0.5315,
+      "walkWidth": 1.052
+     }
+    ],
+    "returnChecks": [
+     {
+      "label": "key",
+      "feet": 0,
+      "eye": 0,
+      "angleDegrees": 0,
+      "fovDegrees": 0
+     },
+     {
+      "label": "bridge",
+      "feet": 0,
+      "eye": 0,
+      "angleDegrees": 0,
+      "fovDegrees": 0
+     },
+     {
+      "label": "register",
+      "feet": 0,
+      "eye": 0,
+      "angleDegrees": 0,
+      "fovDegrees": 0
+     },
+     {
+      "label": "campus",
+      "feet": 0,
+      "eye": 0,
+      "angleDegrees": 0,
+      "fovDegrees": 0,
+      "graduates": 0
+     }
+    ],
+    "route": {
+     "lessonRestored": true,
+     "campusToGate": 18.29
+    },
+    "offscreen": [
+     {
+      "width": 390,
+      "height": 820,
+      "fov": 72,
+      "projectedX": 1.1724,
+      "rejected": true
+     },
+     {
+      "width": 1280,
+      "height": 720,
+      "fov": 25,
+      "projectedX": 1.0279,
+      "rejected": true
+     }
+    ],
+    "standingHeights": [
+     1.7837,
+     1.8102,
+     1.7689,
+     1.766,
+     1.6494,
+     1.8278,
+     1.6954
+    ],
+    "holds": [
+     {
+      "actor": "林序",
+      "prop": "瓷碗",
+      "gapMM": [
+       -0.1,
+       -0.1
+      ],
+      "baseMM": 1123.1
+     },
+     {
+      "actor": "阿野",
+      "prop": "水瓶",
+      "gapMM": [
+       -0.2
+      ],
+      "baseMM": 1042.5
+     },
+     {
+      "actor": "陈默",
+      "prop": "作品页",
+      "gapMM": [
+       -0.3,
+       -0.3
+      ],
+      "baseMM": 1038.2
+     },
+     {
+      "actor": "周之之",
+      "prop": "行李箱",
+      "gapMM": [
+       -0.4
+      ],
+      "baseMM": 0
+     },
+     {
+      "actor": "程希",
+      "prop": "黑红外套",
+      "gapMM": [
+       -0.1,
+       -0.0
+      ],
+      "baseMM": 994.8
+     },
+     {
+      "actor": "纪衡",
+      "prop": "日历",
+      "gapMM": [
+       -0.3,
+       -0.3
+      ],
+      "baseMM": 1022.7
+     }
+    ],
+    "track": {
+     "insidePaintLength": 59.947,
+     "insidePaintWidth": 1.173
+    }
+   }
+  },
+  "branches": {
+   "renderer": "CPU",
+   "branches": {
+    "walks": 7334,
+    "passes": 1344,
+    "visits": 448,
+    "states": 8223,
+    "choices": 6,
+    "signs": 1728,
+    "crossings": 1344,
+    "byRole": [
+     224,
+     224,
+     224,
+     224,
+     224,
+     224
+    ],
+    "sweep": {
+     "samples": 546,
+     "minGapMM": 7,
+     "exitClearanceMM": 75,
+     "turns": 6,
+     "propWidths": [
+      0.1505,
+      0.0684,
+      0.21,
+      0.404,
+      0.4475,
+      0.27
+     ]
+    }
+   }
+  },
+  "studio": {
+   "studio": [
+    {
+     "pureScene": true,
+     "clean": false
+    },
+    {
+     "pureScene": false,
+     "clean": false
+    },
+    {
+     "pureScene": true,
+     "clean": false
+    },
+    {
+     "pureScene": false,
+     "clean": false
+    },
+    {
+     "pureScene": false,
+     "clean": true
+    },
+    {
+     "pureScene": false,
+     "clean": false
+    },
+    {
+     "pureScene": true,
+     "clean": false
+    }
+   ]
+  },
+  "script": {
+   "steps": 116,
+   "metres": 408.692,
+   "result": {
+    "seventh": false,
+    "exited": 6,
+    "passed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "deskSupport": {
+   "report": {
+    "布面笔记本": {
+     "count": 7,
+     "maxGapMM": 0
+    },
+    "签字笔": {
+     "count": 7,
+     "maxGapMM": 0
+    },
+    "随行水杯": {
+     "count": 7,
+     "maxGapMM": 0
+    },
+    "讲台电脑": {
+     "count": 1,
+     "maxGapMM": 0
+    }
+   },
+   "nightCleared": true,
+   "sweep": {
+    "samples": 546,
+    "minGapMM": 7,
+    "exitClearanceMM": 75,
+    "turns": 6,
+    "propWidths": [
+     0.1505,
+     0.0684,
+     0.21,
+     0.404,
+     0.4475,
+     0.27
+    ]
+   }
+  },
+  "rules": {
+   "routes": 576,
+   "steps": 9367,
+   "choices": 64,
+   "dayOrders": 720
+  }
+ },
+ "proofs": {
+  "stills/r6/first.webp": {
+   "from": "passA",
+   "shot": "gi-on",
+   "sourcePNG": "7655787559c398b2039a060db1667928a469587d230ef3a5f3375faac88beaf0"
+  },
+  "stills/r6/gi-on.webp": {
+   "from": "contact",
+   "shot": "gi-on",
+   "sourcePNG": "a329babeaeb02755b728cdb593aa2f3c811abb2bd18fc1d0713b3943bb353798"
+  },
+  "stills/r6/gi-off.webp": {
+   "from": "contact",
+   "shot": "gi-off",
+   "sourcePNG": "cb1dd2141481d6b9ca6b93ab593c2cf9bdcbde5558be22041e5ad2ffa58bfe98"
+  },
+  "stills/r6/grazing.webp": {
+   "from": "contact",
+   "shot": "grazing",
+   "sourcePNG": "37ea6fb1b070b1503c83a0c0aad7300490afb248dd9afce6ddb8a11e12f977a7"
+  },
+  "stills/r6/desktop.webp": {
+   "from": "contact",
+   "shot": "desktop",
+   "sourcePNG": "b937338bc7f261158889422b94488e10ccd3b98418282438f51d5af4061a910e"
+  },
+  "stills/r6/pov.webp": {
+   "from": "contact",
+   "shot": "pov",
+   "sourcePNG": "c202367761621e1be59631cb7889f0162534cd35219817ef5a8c80e56e0c224e"
+  },
+  "stills/r6/key.webp": {
+   "from": "close",
+   "shot": "key",
+   "sourcePNG": "e7718cdc2f42161cc436e01ab5e2e10a3ae6c1d1fe2fb550d69a60567bca1d04"
+  },
+  "stills/r6/station.webp": {
+   "from": "exterior",
+   "shot": "station",
+   "sourcePNG": "7f2899210a1c02d270ef4f1ced2daec23b09424aa295c9b43d05af36135e78d0"
+  },
+  "stills/r6/cast.webp": {
+   "from": "contact",
+   "shot": "cast",
+   "sourcePNG": "35724205861c7123a3ffe94b00898aadbcaa8732af8dc5b311dcd6ced765657f"
+  },
+  "stills/r6/empty.webp": {
+   "from": "contact",
+   "shot": "empty",
+   "sourcePNG": "7963fbd1774d4c7264b85d0fd16f2cad6ccab626f3ce936dbce30e4d2d001ea2"
+  },
+  "stills/r6/doors.webp": {
+   "from": "metal",
+   "shot": "doors",
+   "sourcePNG": "694740971240cec4e25d254d8626aad828dabbae5f229cbdb60127993b2a7e5b"
+  },
+  "stills/r6/lever.webp": {
+   "from": "metal",
+   "shot": "lever",
+   "sourcePNG": "58046d84c0b29dd84df3a7eb5c6284496ca4cbe5eb70502a5dbc7a2d60c771d3"
+  },
+  "stills/r6/sea.webp": {
+   "from": "bloom",
+   "shot": "sea",
+   "sourcePNG": "03c89df17d67c7faaab47166c202198ab5dbe0970c0e21ad129c4a63dae2a59f"
+  },
+  "stills/r6/water.webp": {
+   "from": "bloom",
+   "shot": "water",
+   "sourcePNG": "319044f72dc52c0400890c0314b6411e5fef5968ada56b55df4d8d0ef4d9ccc0"
+  },
+  "stills/r6/campus.webp": {
+   "from": "leaves",
+   "shot": "campus",
+   "sourcePNG": "4ebed5c9a36140997436abdb11d83ce777756d46808450fcbd28b1815b7d765c"
+  },
+  "stills/r6/vase.webp": {
+   "from": "bloom",
+   "shot": "vase",
+   "sourcePNG": "aa5b6598418d67bbd9403c8c7b2c5725252bdc34a7bdeb5a63ee3530dc25c08c"
+  },
+  "stills/r6/uhd.webp": {
+   "from": "uhd2",
+   "shot": "desktop",
+   "sourcePNG": "60a06570e2fff9df4e328c3c77624e0e486b380c11ab1058f78a5165b825d8e5"
+  },
+  "stills/r6/doors-v1.webp": {
+   "from": "returns",
+   "shot": "doors",
+   "sourcePNG": "2308ec30d1bc652c417f74451093505e6769b3126d652d25b6bc318f84ca563f"
+  },
+  "stills/r6/sea-v1.webp": {
+   "from": "returns",
+   "shot": "sea",
+   "sourcePNG": "9ccba79e7e6e6563de0726ee3172c1e1c9adcc948041ca613cbc985f472ead82"
+  },
+  "stills/r6/campus-v1.webp": {
+   "from": "returns",
+   "shot": "campus",
+   "sourcePNG": "7163d5b99187731b38c02223cc5cdae2057afc61a436cf85fec4c835b2433571"
+  },
+  "stills/r6/uhd-v1.webp": {
+   "from": "uhd",
+   "shot": "desktop",
+   "sourcePNG": "f891df141638d9e2ff618a43b28cc11f6aa6dc9a1c7cbdd86ae5694b1f8f3830"
+  }
+ }
+}

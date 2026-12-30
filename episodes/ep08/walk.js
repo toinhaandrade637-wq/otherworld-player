@@ -1,6 +1,6 @@
 'use strict';
 // Character navigation uses the same swept disc for manual control, path visibility and execution.
-const radius08=.26,clearanceSq08=radius08*radius08-1e-7;
+const eye08=1.68,bodyHeight08=1.90,radius08=.26,clearanceSq08=radius08*radius08-1e-7;
 function walkBounds08(x,z,exiting){
  const [l,r,b,t]=layout.bounds,R=radius08;
  if(!Number.isFinite(x+z)||x<l+R||x>r-R||z<b+R||z>t-R)return false;
@@ -11,16 +11,19 @@ function walkBounds08(x,z,exiting){
  if(roomID==='class'&&preview===null&&story.act==='pass'&&z>returnZ08-.67&&(!confirmed||elapsed<layout.exitDelay))return false;
  if(layout.campusExit&&story.act==='campus'&&preview===null&&z< -13.40&&!confirmed)return false;
  if(layout.terminal&&elapsed<1.02&&Math.abs(z+3.23)<.34)return false;
- if(layout.terminal&&z<-3.05&&Math.abs(x)>4.98)return false;
+
  return true
 }
+// A vertical cylinder moving over the level floor sweeps an extruded
+// capsule. Intersect intervals first, then test sides, caps and all four corners.
+const inBody08=o=>o.bottom<bodyHeight08&&o.top>.016;
 function discHits08(x,z,o){
  const u=Math.max(Math.abs(x-o.x)-o.w*.5,0),v=Math.max(Math.abs(z-o.z)-o.d*.5,0);
  return u*u+v*v<clearanceSq08
 }
 function stands(x,z,exiting=false){
  if(!walkBounds08(x,z,exiting))return false;
- for(const o of obstacles)if(discHits08(x,z,o))return false;
+ for(const o of obstacles)if(inBody08(o)&&discHits08(x,z,o))return false;
  return true
 }
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z),goalFoot=()=>focusPoint&&({x:focusPoint.a,z:focusPoint.b});
@@ -38,11 +41,12 @@ function segment(a,b,exiting=false){
  if(layout.departure&&z0<=4.32-radius08&&z1>4.32-radius08&&Math.abs(a.x+dx*((4.32-radius08-a.z)/dz))>.65)return false;
  if(layout.terminal){
   if(elapsed<1.02&&z0< -3.23&&z1> -3.23)return false;
-  if(z0< -3.05&&z1>= -3.05&&Math.abs(a.x+dx*((-3.05-a.z)/dz))>4.98)return false
+
  }
  // Exact segment-to-box distance. First reject separated bounds. For a
  // disjoint segment the nearest pair includes an endpoint or a box corner.
  for(const o of obstacles){
+  if(!inBody08(o))continue;
   const hw=o.w*.5,hd=o.d*.5,l=o.x-hw,r=o.x+hw,near=o.z-hd,far=o.z+hd;
   if(x0>=r+radius08||x1<=l-radius08||z0>=far+radius08||z1<=near-radius08)continue;
   if(discHits08(a.x,a.z,o)||discHits08(b.x,b.z,o))return false;

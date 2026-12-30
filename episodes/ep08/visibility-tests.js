@@ -7,7 +7,7 @@ function testVisibility08(){
  function prove(occupied=false){
   const state=stamp(),oldDraw=finish08,mirror=layout.reflect,records=[];
   const roots=layout.castLayer;
-  const visibility=roots.map(o=>o.visible);
+  showSet08(false);const visibility=roots.map(o=>o.visible);
   function record(){
    const shown=new Set();
    world.traverseVisible(o=>{if(o.isMesh||o.isLight)shown.add(o.uuid)});
@@ -26,7 +26,7 @@ function testVisibility08(){
    for(const v of [false,true,false]){
     showSet08(v);draw();
     assert(stamp()===state,'controller changed on toggle');
-    assert(roots.every((o,j)=>o.visible===visibility[j]),'visibility was overwritten');
+    assert(roots.every((o,j)=>o.visible===(v?false:visibility[j])),'visibility was overwritten');
     assert($('people').getAttribute('aria-pressed')===String(v),'wrong UI state');
     transitions++
    }
@@ -50,6 +50,13 @@ function testVisibility08(){
  for(let i of [1,2,3]){
   story={...opening08(),act:'cut',phase:2,who:i};buildWorld();prove(true)
  }
+ story={...opening08(),act:'key',landing:{...arrivalMarks08[0]}};blocking=true;buildWorld();
+ assert(layout.heads.length===6,'duplicate station cast '+layout.heads.length);prove(true);
+ blocking=false;story={...opening08(),act:'choice'};showSet08(true);buildWorld();
+ assert(layout.currentStudent,'missing viewpoint');setCamera(0);survey(true);showSet08(false);
+ assert(shot===-1&&!layout.currentStudent.visible,'body restored over first person');
+ showSet08(true);setCamera(0);showSet08(false);
+ assert(layout.currentStudent.visible,'owner missing from reverse shot');prove(true);
  story={...opening08(),act:'assemble',choices:Array(6).fill('leave'),returned:[0,1,2,3,4,5]};
  buildWorld();prove(true);
  story={...opening08(),act:'observation',takeTools:true,who:6,seventh:true,exited:7};

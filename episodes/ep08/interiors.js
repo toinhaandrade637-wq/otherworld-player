@@ -1,3 +1,30 @@
+// A line in the script can involve several physical stations. Keep the
+// intermediate state on this take, so a camera tour or rehearsal can safely
+// rebuild it. Only the final local interaction releases the next story beat.
+function lifeBeat08(id,phase,labels){
+  const state=story.lifeStep;
+  const step=state?.id===id&&state.phase===phase?state.step:0;
+  if(preview!==null||story.act!=='life'||story.who!==id||story.phase!==phase)return 0;
+  const beat=layout.life={id,phase,step,label:labels[step],advance(){
+    if(layout.life!==beat||story.act!=='life'||story.who!==id||story.phase!==phase)return false;
+    if(step+1>=labels.length){delete story.lifeStep;return false}
+    story.lifeStep={id,phase,step:step+1};
+    buildWorld(true);return true
+  }};
+  return step
+}
+// Walk cameras use the owner's eyes. A fixed lens can see the same person
+// at the actual controller position, holding the item until it is set down.
+function lifeCarrier08(id,pose){
+  const owner=actor(id,0,0,0,pose);
+  layout.currentStudent=owner;
+  motion(()=>{
+    owner.position.set(feet.x,0,feet.z);
+    owner.rotation.y=heading+Math.PI;
+  },owner);
+  return owner
+}
+
 // Three private interiors, authored in metres. props and goals share coordinates.
 function interior(i,phase,resolvedDay=false,transition='') {
   const nightCut=transition==='nightCut'&&phase===3;
@@ -37,7 +64,7 @@ function interior(i,phase,resolvedDay=false,transition='') {
   // Stained oak preserves the four plank colours. The scan is used only for
   // linear channels so the floor does not pick up a second layer of colour.
   for(const m of boards){
-    m.roughness=.71;
+    m.roughness=.71;m.userData.finish='wood';
     m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;
     if(textures.wood?.normalMap){
       m.normalMap=textures.wood.normalMap;
@@ -121,7 +148,7 @@ function interior(i,phase,resolvedDay=false,transition='') {
     ['饭桌一角',-.92,1.142,1.441,-.85,.813,1.093],['水池滤网',2.666,1.274,.238,2.913,.701,.079]
   ]:bed?[
     ['回到自己的房间',1.16,1.51,2.54,-.38,1.15,-1.05],['床头的画',-.03,1.48,-.07,-1.44,1.27,-2.48],['门外',.14,1.53,.5,.35,1.26,3.25],['写给两家人',1.21,1.35,-1.92,.89,.81,-2.78],
-    ['手机屏幕',.882,.946,-2.538,.894,.765,-2.619],['床脚与箱子',-.29,1.798,.785,-1.587,.051,.646]
+    phase===6?['第二只箱子的位置',-.426,1.19,.623,-1.641,.011,.462]:['手机屏幕',.882,.946,-2.538,.894,.765,-2.619],['床脚与箱子',-.29,1.798,.785,-1.587,.051,.646]
   ]:[
     ['裁衣台',.65,1.5,3.25,-.17,1.28,-.9],['针脚和内衬',-.44,1.53,1.78,-.12,.86,.69],['图纸墙',-.9,1.6,-1.45,-2.8,1.45,-2.53],['门口的镜子',1.53,1.52,-1.92,-2.37,1.47,.53],
     ['衣领和内衬',-.054,1.19,.907,-.064,.918,.797],['设计图',.463,1.152,1.179,.463,.867,1.052]
@@ -129,6 +156,9 @@ function interior(i,phase,resolvedDay=false,transition='') {
   room({bounds:[-X,X,-Z,Z],start:[views[0][1],1.6,...views[0].slice(3)],shots:views,
     sky:night?'night':'day',sun:bed?[-8,4.9,-5.6]:home?[-1.79,2.68,-10]:[-2.7,3.8,-10],span:10.5,
     intensity:night?.34:bed?6.7:7.5,ambient:night?.43:bed?.61:home?.41:.38});
+  const step=phase===5?lifeBeat08(i,phase,home?['把碗放进水池，打开水龙头','洗净碗，关水取出']:
+    bed?['给两个家庭发消息，关掉手机','合上第二只箱子，带走空箱']:['卷起署名图纸','带上剪开内衬的外套']):
+    bed&&phase===4?lifeBeat08(i,phase,['打开第四只箱子','打开第三只箱子','打开第二只箱子','打开第一只箱子，取出衣服']):0;
   scene.environmentIntensity=night?.155:bed?.19:.123;
   if(!night){
     sun.color.set(home?'#ffda98':studio?'#ffdda9':'#ffe7c1');
@@ -250,14 +280,14 @@ function interior(i,phase,resolvedDay=false,transition='') {
   boundary(0,-Z,0,X*2,home?[[-1.28,1.94],[2.16,1.4]]:bed?[[.9,2.04]]:[[.44,2.11]]);
   boundary(-X,0,p,Z*2,bed?[[-.61,1.78,.66]]:[]);
   boundary(X,0,-p,Z*2);
-  const doorX=bed?.35:home?-.7:0,door=rotate(doorX,0,Z,PI),width=bed?1.36:.98;
+  const doorX=bed?.35:home?-.7:0,door=rotate(doorX,0,Z,PI),width=bed?1.36:1.064;
   for(let j of [-1,1]){
     const span=X+j*doorX-width/2;
     box(j*(span+width)/2,H/2,-.08,span,H,.16,wall,0,door);
     box(j*(span+width)/2,.05,.013,span,.1,.026,trim,.003,door);
-    box(j*width/2,1.13,-.041,.081,2.26,.172,frame,.005,door);
+    box(j*width/2,1.084,-.041,.081,2.168,.172,frame,.005,door);
   }
-  box(0,2.64,-.08,width,.84,.16,wall,0,door);box(0,2.24,-.04,width+.16,.086,.17,frame,.006,door);
+  box(0,(H+2.18)/2,-.08,width,H-2.18,.16,wall,0,door);box(0,2.143,-.04,width+.16,.086,.17,frame,.006,door);
   box(0,H-.033,.019,2*X,.066,.038,trim,.005,door);
   box(0,H-.018,.043,2*X,.036,.022,trim,.005,door);
   plane(0,H-.222,.004,2*X,.444,corner,door);
@@ -266,8 +296,8 @@ function interior(i,phase,resolvedDay=false,transition='') {
     // Swing outward, away from the playable room. The name stays on the leaf.
     const leaf=rotate(-width/2+.043,0,-.04,opened?1.67:0,door);
     const width0=width-.085,slab=group(width0/2,0,.04,leaf);
-    box(0,1.106,-.04,width0,2.21,.058,frame,.009,slab);
-    for(let j of [.53,1.61]){
+    box(0,1.051,-.04,width0,2.088,.058,frame,.009,slab);
+    for(let j of [.53,1.552]){
       box(0,j,-.008,width0-.13,.88,.018,trim,.009,slab);
       box(0,j,.005,width0-.18,.83,.017,frame,.007,slab);
     }
@@ -576,12 +606,14 @@ function interior(i,phase,resolvedDay=false,transition='') {
       ring.position.set(z?2.896:2.909,y,z);ring.rotation.x=p;world.add(ring);
     }
     cyl(2.909,1.128,0,.02,.002,'rubber');
-    if(phase>=5){
+    const washing=phase===5&&step===1;
+    if(phase===5&&!washing)lifeCarrier08(0,'return');
+    if(washing||phase===6){
       // The bone stays in the strainer after the stream stops.
       rod([2.866,.698,.126],[2.925,.698,.176],.002,'paper');
       for(let j=0;j<5;j++)rod([2.872+.009*j,.698,.131+.008*j],[2.872+.009*j,.698,.151+.008*j],.0015,'paper');
     }
-    if(phase===5){
+    if(washing){
       prop(0,2.91,.689,0);
       const wet=paint('#acc6c7',.12,.13).clone();
       wet.transparent=!renderer.cpu;wet.opacity=renderer.cpu?1:.63;wet.depthWrite=!!renderer.cpu;
@@ -609,7 +641,7 @@ function interior(i,phase,resolvedDay=false,transition='') {
         oval(2.91+dist*c(a),.747,dist*s(a),radius,radius*.77,radius,j%3?foam:wet);
       }
     }
-    if(phase>=5){
+    if(washing||phase===6){
       // Fine wet glints on the basin, retained after the last rinse.
       const bead=paint('#8c9ea1',.112,.5);
       for(let j=0;j<42;j++){
@@ -762,7 +794,7 @@ function interior(i,phase,resolvedDay=false,transition='') {
     box(0,.0051,0,.082,.0102,.161,'steel',.0049,phone);
     box(0,.0104,0,.079,.0024,.157,paint('#111923',.165,.15),.001,phone);
     for(const z of [-.045,-.024])box(-.041,.0052,z,.0011,.0031,.016,'steel',.0005,phone);
-    const sent=phase===6;
+    const sent=phase===6||phase===5&&step===1;
     const screen=canvas(384,750,q=>{
       q.fillStyle='#f5f0e8';q.fillRect(0,0,384,750);
       q.fillStyle='#193b3e';q.fillRect(0,0,384,105);
@@ -795,7 +827,9 @@ function interior(i,phase,resolvedDay=false,transition='') {
     },true);
     const display=flat(0,.0119,0,.074,.15,screen,phone);
     display.name=sent?'同一条消息 · 已发送两份':'家人来信';
-    if(sent){
+    if(phase===6){
+      display.visible=false; // Already dark after the walk back to the luggage.
+    }else if(sent){
       screen.transparent=true;screen.depthWrite=false;
       motion(t=>{
         screen.opacity=1-clamp((t-2.5)/.46,0,1);
@@ -842,11 +876,12 @@ function interior(i,phase,resolvedDay=false,transition='') {
         // The action marker is on the second case. Once carried out it
         // no longer occupies the bedroom or blocks the gap on the floor.
         if(phase===6&&k===1)continue;
-        const zz=-.135+k*.586,flat=phase===4;
-        const bag=rotate(flat?-1.441:-1.735,0,zz,p);
+        const zz=-.135+k*.586,flat=phase===4&&k<4-step;
+        // The near half stays in place when the second shell swings open.
+        const bag=rotate(flat?-1.457:-1.735,0,zz,p);
         prop(3,0,0,0,bag,flat?2:1);
         // Keep the lid sweep free even before opening.
-        block(-1.725,zz,1.234,.414);
+        block(-1.735,zz,1.234,.414);
       }
       if(phase>=5){
         const stack=rotate(-1.887,.68,-1.179,.199);
@@ -856,11 +891,15 @@ function interior(i,phase,resolvedDay=false,transition='') {
         box(0,.063,-.101,.13,.019,.056,'linen',.008,stack);
       }
     }
-    if(phase===0||phase===5)target(.894,.771,-2.623,.886,-1.997);
+    if(phase===0||phase===5&&!step)target(.894,.761,-2.623,.886,-1.997);
     if(phase===1)target(-.197,1,3.072,-.198,2.508);
     if(phase===2)target(.048,1.121,3.33,.063,2.738);
     if(phase===3)target(.35,1.091,3.137,.35,2.783);
-    if(phase===4)target(-1.39,.239,.451,-.803,.451);
+    if(phase===4){
+      const z=-.135+(3-step)*.586;
+      target(-1.457,.24,z,-.803,z)
+    }
+    if(phase===5&&step)target(-1.457,.047,.451,-.803,.451);
     if(nightCut)nightCut08(i);
     return;
   }
@@ -1042,24 +1081,27 @@ function interior(i,phase,resolvedDay=false,transition='') {
     }
     if(!phase){
       // Closed outside, before turning the jacket to reveal its lining.
-      box(0,.077,.003,.195,.016,.257,coat,.007,jacket);
-      for(let n=0;n<5;n++)cyl(0,.089,.084-n*.037,.007,.005,'brass',.007,jacket);
+      box(0,.064,.003,.195,.016,.257,coat,.007,jacket);
+      for(let n=0;n<5;n++)cyl(0,.0745,.084-n*.037,.007,.005,'brass',.007,jacket);
     }
-    const sheet=scrawl(.463,.868,1.017,4,.143);
-    if(phase===5){
-      // Pigment lies on the drawing, aligned to the actual lower corner.
-      const sign=canvas(512,193,q=>{
-        q.fillStyle='#842623';q.font='italic 72px serif';q.fillText('程希。',22,76);
-        q.font='italic 57px serif';q.fillText('不是给谁满意。',19,157);
-      });
-      sign.transparent=true;sign.depthWrite=false;
-      flat(.019,.0029,.106,.157,.058,sign,sheet);
+    if(!(phase===5&&step)){
+      const sheet=scrawl(.463,.868,1.017,4,.143);
+      if(phase===5){
+        // Pigment lies on the drawing, aligned to the actual lower corner.
+        const sign=canvas(512,193,q=>{
+          q.fillStyle='#842623';q.font='italic 72px serif';q.fillText('程希。',22,76);
+          q.font='italic 57px serif';q.fillText('不是给谁满意。',19,157);
+        });
+        sign.transparent=true;sign.depthWrite=false;
+        flat(.019,.0029,.106,.157,.058,sign,sheet);
+      }
     }
-    rod([.651,.876,.852],[.696,.876,1.051],.007,'black');
-    rod([.696,.876,1.051],[.701,.876,1.075],.004,'brass');
   }
+  rod([.651,.875,.852],[.696,.875,1.051],.007,'black');
+  rod([.696,.875,1.051],[.701,.875,1.075],.004,'brass');
   if(phase===0||phase===1||phase===3)target(-.061,.957,.784,-.061,1.717);
   if(phase===2)target(.531,.875,.183,1.237,.183);
-  if(phase===4||phase===5)target(.463,.881,1.017,.491,1.757);
+  if(phase===4||phase===5&&!step)target(.463,.871,1.017,.491,1.757);
+  if(phase===5&&step)target(-.061,.93,.784,-.061,1.717);
   if(nightCut)nightCut08(i);
 }

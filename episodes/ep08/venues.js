@@ -105,6 +105,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
         phase===5?['看台边的水瓶',2.518,.809,-30.509,3.132,.573,-30.66,38]:['看台与水瓶',1.21,1.41,-30.93,throwing?.04:3.08,throwing?1.35:.98,throwing?-31.55:-31.27]
       ],sky:night?'night':'day',sun:night?[-44,43,-34]:[-47,37,17],
       intensity:night?1.17:3.18,ambient:night?.62:1.54,span:84});
+    const step=phase===3&&!nightCut?lifeBeat08(i,phase,['再次越线，接水','把水还给父亲']):0;
     if(action)target(...action);
     if(night){
       light(-2,5.9,29,'#dceaff',89,21);
@@ -334,19 +335,14 @@ function venue(i,phase,resolvedDay=false,transition='') {
     shade(3.29,-31.27,1.01,3.9);
     if(throwing){
       const father=actor(8,.236,-31.94,0,'give');
-      if(phase===3&&!nightCut){
-        // On the second run the first-person runner keeps the bottle until
-        // the return is confirmed. Never put it back in Father's hand early.
-        father.userData.bottle.visible=false;
-      }
-      if(resolvedDay){
-        // Transfer the very same bottle to the runner. One owner and one mesh.
-        const runner=actor(1,-.18,-30.74,pi,'receive');
+      if(resolvedDay||step){
+        // On both runs, transfer the bottle at the finish, not at the start.
+        const runner=step?lifeCarrier08(1,'receive'):actor(1,-.18,-30.74,pi,'receive');
         const bottle=father.userData.bottle;
         runner.userData.grip.add(bottle);
         bottle.position.set(0,-.092,0);bottle.scale.setScalar(.98/1.025);
         runner.userData.bottle=bottle;delete father.userData.bottle;
-        shade(-.18,-30.74,.82,.71).userData.performer=true;
+        if(!step)shade(-.18,-30.74,.82,.71).userData.performer=true;
       }
       shade(.236,-31.94,1.11,.68).userData.performer=true;block(.236,-31.94,.52,.39);
     }else{
@@ -380,10 +376,13 @@ function venue(i,phase,resolvedDay=false,transition='') {
         phase>=5?['话筒与作品页',-1.9,1.378,-.638,-1.861,.969,-.862,41]:['作者栏',-2.35,1.31,.21,-2.26,1.14,-.91],
         ['麦克风',-.86,1.51,.81,.34,1.39,.27]
       ],sky:'night',sun:[-6,12,-4],intensity:0,ambient:blackout?.31:.59,span:16});
+    const step=phase===5?lifeBeat08(i,phase,['把话筒放回桌上的托架','取走署名作品页']):0;
     if(phase<6){
       if(mic)target(.05,1.449,.18,.03,1.02);
-      else if(phase===5)target(-1.77,.97,-.766,-1.77,-.09);
-      else target(-2.23,phase===3?.979:1.11,phase===3?-.731:-1.05,-2.25,-.122);
+      else if(phase===5&&!step)target(-1.968,.977,-.88,-1.968,-.09);
+      else if(phase===5)target(-1.774,.963,-.838,-1.774,-.09);
+      else if(phase===3)target(-2.48,.988,-.731,-2.48,-.122);
+      else target(-2.23,1.11,-1.05,-2.25,-.122);
     }
     light(-2.4,4.43,.11,'#ffc591',blackout?31:74,9);
     light(1.41,4.72,2.61,'#daeeff',blackout?55:85,11);
@@ -556,13 +555,13 @@ function venue(i,phase,resolvedDay=false,transition='') {
     for(const s of [-1,1])rod([0,1.371,.002],[.023*s,1.416,.038],.006,black,pole);
     // One complete microphone, attached to the same recipient as its grille.
     let handset;
-    if(resolvedDay){
-      const speaker=actor(2,-.101,.965,pi,'receive');
-      shade(-.101,.965,.82,.72).userData.performer=true;
+    if(resolvedDay||phase===5&&!step){
+      const speaker=resolvedDay?actor(2,-.101,.965,pi,'receive'):lifeCarrier08(2,'receive');
+      if(resolvedDay)shade(-.101,.965,.82,.72).userData.performer=true;
       handset=group(0,0,0,speaker.userData.grip);
       handset.rotation.x=.67;
     }else if(phase>=5){
-      handset=group(0,.034,-.015,rest);handset.rotation.x=pi/2-.065;
+      handset=group(0,.03945,-.015,rest);handset.rotation.x=pi/2-.055;
       shade(0,.006,.109,.29,.0083,rest);
     }else{
       handset=group(0,1.396,.011,pole);handset.rotation.x=1.056;
@@ -605,9 +604,14 @@ function venue(i,phase,resolvedDay=false,transition='') {
       ['回头望',-3.19,1.7,-5,.87,1.12,1.77]
     ],sky:night?'night':'dusk',sun:[-3.04,1.6,-16],
     intensity:night?.86:3.46,ambient:night?.495:1.47,span:11});
-  if(phase===0)target(-.02,.782,2.97,-.02,3.73);
+  const step=phase===5?lifeBeat08(i,phase,['把手机调成静音','带走空白日历']):0;
+  if(phase===0)target(-.02,.7745,2.97,-.02,3.73);
   if(phase>=1&&phase<=4)target(.367,.795,2.19,1.242,2.19);
-  if(phase===5)target(.415,.8,1.55,1.24,1.55);
+  if(phase===5&&!step)target(.415,.783,1.55,1.24,1.55);
+  if(phase===5&&step){
+    layout.shots[1][0]='手机已静音';
+    target(.367,.781,2.19,1.242,2.19)
+  }
   light(.09,2.44,2.24,'#ffd49a',night?10:2.83,6.3);
   light(.54,2.81,-1.73,'#ffca7a',night?13:3.4,7.3);
   light(3.42,2.54,-3.32,'#edc086',night?9:2.8,6);
@@ -713,7 +717,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
   const bend=z=>.057*(z-1.56)**2-.14;
   const tray=(u,s,y)=>[bend(6.6*u-3.3)+.766*s,y,6.6*u-3.3];
   const oak=coat('oak'),endgrain=coat('walnut');
-  oak.roughness=.74;oak.color.set('#efcfad');
+  oak.roughness=.79;oak.color.set('#e5c4a3');oak.envMapIntensity=.79;
   const face=skin(56,6,(u,v)=>tray(u,2*v-1,.77),oak);face.receiveShadow=true;
   // Align grain along the length of this 6.6 m slab. Keep its projected
   // scale independent of the short endgrain and the chair legs.
@@ -744,7 +748,11 @@ function venue(i,phase,resolvedDay=false,transition='') {
     block(x,z,.59,.61);
     shade(x,z,.91,.97);
     for(const a of [-1,1]){
-      for(const b of [-1,1])rod([a*.248,.011,b*.221],[a*.198,.409,b*.172],.021,'walnut',chair);
+      for(const b of [-1,1]){
+        rod([a*.248,.011,b*.221],[a*.198,.409,b*.172],.021,'walnut',chair);
+        cyl(a*.248,.006,b*.221,.022,.012,'rubber',.021,chair).name='海台 · 脚垫';
+        shade(a*.248,b*.221,.137,.126,.00065,chair)
+      }
       rod([a*.244,.633,-.229],[a*.244,.618,.156],.022,'oak',chair);
       rod([a*.244,.618,.156],[a*.216,.421,.163],.017,'walnut',chair);
       rod([a*.218,.412,-.18],[a*.244,.819,-.253],.023,'walnut',chair);
@@ -753,7 +761,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
     box(0,.44,.008,.487,.04,.442,'linen',.017,chair);
     skin(14,1,(u,v)=>[(2*u-1)*.249,.628+.211*v,-.274+(2*u-1)**2*.039-.017*v],endgrain,chair);
     box(0,.831,-.268,.51,.036,.049,'walnut',.015,chair);
-    const setting=group(bend(z)+side*.456,.7704,z);setting.rotation.y=yaw;
+    const setting=group(bend(z)+side*.456,.77,z);setting.rotation.y=yaw;
     shade(0,0,.47,.45,.0005,setting);shade(-.141,.194,.116,.123,.0007,setting);
     for(const s of [-1,1])shade(.193*s,0,.052,.289,.0004,setting);
     cyl(0,.006,0,.108,.012,china,.166,setting);
@@ -772,16 +780,78 @@ function venue(i,phase,resolvedDay=false,transition='') {
     const rim=mesh(new THREE.TorusGeometry(.031,.0012,5,19),matOf('steel'),setting);
     rim.position.set(-.141,.201,.194);rim.rotation.x=pi/2;
   }
+  // A cupped petal tapers into the calyx. Vary the tilt of the corollas
+  // independently of the positions so the travel-print seed stays stable.
+  const buds=[],centres=[],leaves=[],pollen=[],garden=rng08(528067);
+  function blade(length,width,green){
+    const g=new THREE.PlaneGeometry(1,1,width,length),tints=[];
+    for(let j=0;j<=length;j++)for(let k=0;k<=width;k++){
+      const t=j/length,u=2*k/width-1;
+      // Narrow petiole, convex midrib and rolled sides. The tip of each
+      // petal is rounded and ruffled rather than ending in a polygonal notch.
+      const w=green?Math.pow(sin(pi*t),.84):.067+Math.pow(sin(pi*t),.46)*(.65+.48*t);
+      const vein=.043*Math.cos(13*u+1.8*t)*t;
+      const h=green?.39*sin(t*pi)-.22*u*u+.09*cos(5*u)-.45*t*t:
+        .56*t*t+.115*u*u*w+vein+.074*sin(6*t+u);
+      g.attributes.position.setXYZ(j*(width+1)+k,u*w+.07*t*t,h,t);
+      if(green)tints.push(.72+.16*t,.76+.21*t+.12*Math.exp(-u*u*57),.64+.29*t);
+      else tints.push(1,.55+.45*Math.sqrt(t),.31+.69*Math.sqrt(t))
+    }
+    g.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));
+    g.computeVertexNormals();
+    return g
+  }
+  const petal=blade(10,6,false),leaf=blade(8,4,true);
+  // Hollow porcelain with a rolled lip, a recessed foot ring and a
+  // darker inner glaze. Stems flare out only once clear of the neck.
+  const vessel=new THREE.LatheGeometry([[0,.004],[.048,.004],[.05,0],[.065,0],
+    [.067,.002],[.067,.005],[.077,.009],[.082,.016],[.083,.039],
+    [.072,.086],[.057,.111],[.054,.126],[.056,.133],[.055,.136],
+    [.052,.137],[.05,.135],[.049,.126],[.052,.109],[.067,.085],
+    [.077,.038],[.074,.019],[.069,.014],[0,.014]].map(p=>new THREE.Vector2(...p)),36);
+  const clay=paint('#c9b298',.412);
   for(const z of [-1.9,-.64,.45]){
-    const vase=group(bend(z),.7702,z);shade(0,0,.285,.273,.0006,vase);
-    cyl(0,.067,0,.084,.134,'porcelain',.065,vase);
+    const vase=group(bend(z),.77,z);shade(0,0,.285,.273,.0006,vase);
+    vase.name='海台 · 插花瓶';
+    mesh(vessel,clay,vase).castShadow=true;
+    cyl(0,.08,0,.067,.003,'#44503a',.067,vase);
     for(let j=0;j<14;j++){
-      const x=.169*cos(j*2.4),y=.18+.173*rand(),q=.148*sin(j*2.4);
-      rod([0,.052,0],[x,y,q],.003,'#566644',vase);
-      oval(x*.87,y*.83,q*.87,.043,.012,.022,'#6f7742',vase).rotation.z=j;
-      oval(x,y,q,.041,.029,.042,j%2?'#fff0cf':'#d69979',vase);
+      const a=j*2.4+.22*garden(),r=.48+.53*garden();
+      const x=.169*r*cos(a),y=.217+.127*rand()+.045*(1-r),q=.148*r*sin(a);
+      const mouth=[.036*cos(a),.14,.033*sin(a)];
+      rod([.026*cos(a),.014,.023*sin(a)],mouth,.00165,'#566644',vase);
+      rod(mouth,[x,y,q],.00165,'#566644',vase);
+      const u=bend(z)+x,v=.77+y,w=z+q;
+      const tilt=new THREE.Quaternion().setFromEuler(new THREE.Euler(.68*sin(a),0,-.64*cos(a)));
+      const rot=new THREE.Euler().setFromQuaternion(tilt);
+      const heart=v3(0,.0042,0).applyQuaternion(tilt).add(v3(u,v,w));
+      centres.push([...heart.toArray(),.009,.006,.009,rot.x,rot.y,rot.z,j%3?'#a77526':'#a65f1d']);
+      for(let k=0;k<18;k++){
+        const angle=k*2.39996,d=.007*Math.sqrt(k/18);
+        const pt=v3(d*cos(angle),.006-.002*k/18,d*sin(angle)).applyQuaternion(tilt).add(heart);
+        pollen.push([...pt.toArray(),.0013,.00155,.0013,rot.x,rot.y,rot.z,k%2?'#f6c355':'#ef9930']);
+      }
+      for(let l=0;l<2;l++){
+        const t=.39+l*.29;
+        leaves.push([bend(z)+mouth[0]*(1-t)+x*t,.91+(y-.14)*t,z+mouth[2]*(1-t)+q*t,
+          .009+.006*garden(),.019,.036+.026*garden(),-.3+.52*garden(),a+1.2+3.04*l,.55*garden(),
+          l?'#7a893f':'#526138']);
+      }
+      const size=.031+.012*garden();
+      for(let l=0;l<10;l++){
+        const axis=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.02+.17*sin(l+j),a+l*pi*.2,.18*garden()-.09,'YXZ'));
+        const turn=new THREE.Euler().setFromQuaternion(axis.premultiply(tilt));
+        const tint=j%2?(l%2?'#fff1d8':'#fffbeb'):(l%2?'#da785b':'#ef9f73');
+        buds.push([u,v+.001,w,size*.37,size*.5,size*(.94+.11*garden()),turn.x,turn.y,turn.z,tint]);
+      }
     }
   }
+  const tissue=new THREE.MeshStandardMaterial({roughness:.73,side:THREE.DoubleSide,vertexColors:true});
+  tissue.userData.finish='paper';
+  coastScatter08(petal,buds,world,tissue);
+  coastScatter08(leaf,leaves,world,tissue);
+  coastScatter08(new THREE.SphereGeometry(1,14,8),centres);
+  if(!renderer.cpu)coastScatter08(new THREE.IcosahedronGeometry(1,0),pollen);
   // Small original travel prints. No reference art is projected on the set.
   for(const [k,x,z] of [[0,-.02,2.97],[1,-.37,2.71],[2,.291,2.85],[3,.282,1.79],[4,-.181,1.45],[5,-.107,2.29],[6,.026,1.02]]){
     const print=group(x,.7722,z);print.rotation.y=k*.313-.67;
@@ -843,10 +913,10 @@ function venue(i,phase,resolvedDay=false,transition='') {
     written.position.set(0,.01115,.0163);written.rotation.x=-pi/2;
     motion(t=>{written.material.opacity=1-clamp((t-1.24)*1.42,0,1)},written);
   }
-  if(nightCut||phase===4){
+  if(nightCut||phase>=4){
     // The discarded page sits ON the timber, not below it. Avoid the prints
     // to the left of the binding and the linen at the next place setting.
-    const scrap=group(.012,0,-.382,diary);scrap.rotation.y=.165;
+    const scrap=group(-.47,0,.169,diary);scrap.rotation.y=.165;
     scrap.name='纪衡 · 撕下的日历页';
     shade(0,0,.317,.219,.0001,scrap);
     const leaf=skin(30,16,(u,v)=>[(u-.5)*.241,
@@ -859,7 +929,7 @@ function venue(i,phase,resolvedDay=false,transition='') {
   phone.name='纪衡 · 手机';
   box(0,0,0,.081,.011,.162,'steel',.005,phone);
   box(0,.0055,0,.079,.002,.16,paint('#10181f',.14,.17),.0009,phone);
-  if(phase===5){
+  if(phase===5&&!step){
     const messages=paperMap(368,720,c=>{
       const g=c.createLinearGradient(0,0,300,720);
       g.addColorStop(0,'#243247');g.addColorStop(1,'#796959');c.fillStyle=g;c.fillRect(0,0,368,720);
@@ -876,6 +946,21 @@ function venue(i,phase,resolvedDay=false,transition='') {
     screen.position.y=.0069;screen.rotation.x=-pi/2;
   }
   if(nightCut)nightCut08(i);
+}
+
+// Single-colour instances share geometry. The software path can only draw
+// individual meshes, so keep their transforms identical to the GPU batches.
+function coastScatter08(g,parts,parent=world,finish=null){
+ if(!parts.length)return;
+ const batch=renderer.cpu?null:new THREE.InstancedMesh(g,finish||new THREE.MeshStandardMaterial({roughness:.91,side:THREE.DoubleSide}),parts.length);
+ const tmp=new THREE.Object3D();
+ parts.forEach(([x,y,z,w,h,d,u,v,t,color],i)=>{
+  const o=batch?tmp:new THREE.Mesh(g,paint(color,.91));
+  o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.set(u,v,t);o.updateMatrix();
+  if(batch){batch.setMatrixAt(i,o.matrix);batch.setColorAt(i,new THREE.Color(color))}
+  else parent.add(o);
+ });
+ if(batch){batch.computeBoundingSphere();parent.add(batch)}
 }
 
 // The table is on a terrace, 3.1 m above the tide. This distant headland
@@ -895,22 +980,73 @@ function coast08(night){
   cyl(x,-2.87,z,.646,.13,rail)
  }
  box(0,-.369,-7.401,13.641,.092,.07,rail);
- // A low asymmetric island with separate striated shelves at the waterline.
+ // Oblique bedding undercuts the coast. Continuous Cartesian sampling
+ // avoids radial normals at the summit and the identical tips of tidal rocks.
+ rock.userData.finish='limestone';
+ function banding(m){
+  m.userData.finish='limestone';
+  m.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+    #include <normal_fragment_maps>
+    vec3 outcrop=cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz;
+    // The packed finish tile supplies non-periodic distortion at outcrop
+    // scale. The same metre coordinates continue across separate stones.
+    vec2 axis=vec2(outcrop.x-.41*outcrop.z,outcrop.y+.26*outcrop.z);
+    float fold=texture2D(relief08,axis*.061).b-.5;
+    float salt=texture2D(relief08,axis*.181+vec2(.38,.13)+fold*.031).b-.5;
+    float wet=1.-smoothstep(-3.08,-2.48,outcrop.y+.23*salt);
+    float seam=outcrop.y*5.6+outcrop.x*.79+.28*outcrop.z+3.1*fold+1.32*salt;
+    float veins=smoothstep(.79,1.,sin(seam))*smoothstep(-.21,.27,fold+salt);
+    float mineral=.86+.79*fold+.53*salt+.24*veins;
+    diffuseColor.rgb*=max(.24,mineral)*mix(vec3(1.),vec3(.34,.38,.44),wet);
+    roughnessFactor=clamp(roughnessFactor-wet*.43-veins*.11,.16,1.);
+   `);
+  };
+  return m
+ }
+ banding(rock);
  function crag(x,z,w,d,h,seed){
-  const top=(a,v)=>.92+.092*Math.sin(5*a+seed+v)+.073*Math.cos(13*a+3*v+seed)+.059*Math.sin(a*22+seed);
-  const g=new THREE.PlaneGeometry(56,9,56,9),p=g.attributes.position;
-  for(let j=0;j<=9;j++)for(let i=0;i<=56;i++){
-   const a=i/28*pi,v=j/9,R=top(a,v)*Math.pow(1-v,.446)*(.96+.09*Math.cos(19*v));
-   p.setXYZ(j*57+i,Math.sin(a)*w*R+v*w*.15,-4.09+h*v*(1+.064*Math.sin(4*a+seed)*R),Math.cos(a)*d*R)
+  const big=w>7,n=big?146:24,m=big?84:18;
+  const g=new THREE.PlaneGeometry(1,1,n,m),p=g.attributes.position;
+  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+   const a=2.52*(i/n-.5),b=2.52*(j/m-.5);
+   const X=w*a,Z=d*b,q=X*.83+Z*.64+seed,r=Z*.94-X*.31+seed;
+   const fissure=.087*Math.sin(q*1.21)+.065*Math.sin(2.12*r+.46*Math.cos(q*3.3))+
+     .035*Math.sin(5.64*q+2.78*r)+.018*Math.cos(11.31*r+6.42*q);
+   const squeeze=.072*Math.cos(seed+X*.61);
+   const u=a-.116+squeeze+.064*b,v=b+fissure*.43;
+   const crest=big?1-u*u*.89-v*v*1.02+fissure*.67:
+     .78-u*u*.79-v*v*.78+.32*u*Math.sin(seed)+fissure;
+   const c=Math.max(0,crest),rise=Math.min(1,Math.pow(c,.76)*1.29);
+   const shelf=(.092*Math.sin(19*rise+q*.4)+.063*Math.sin(41*rise+Z))*(big?1:.6);
+   const y=-4.09+h*rise+(big?1.19:.73)*fissure+shelf;
+   p.setXYZ(j*(n+1)+i,X+.129*rise+fissure*.57,y,Z+.082*Math.sin(y*8+.4*q))
   }
   g.computeVertexNormals();
   const o=mesh(g,rock,x,0,z);o.material.side=THREE.DoubleSide;o.castShadow=false;
   return o
  }
- for(let j=0;j<7;j++)crag(-91+j*34,-137-rnd()*35,38+rnd()*27,31,4+rnd()*12,j);
+ // Eroded saddles continue below the waterline. Offset the spurs fore
+ // and aft so the mountain silhouette never terminates on a vertical wall.
+ const horizon=new THREE.MeshStandardMaterial({roughness:1,vertexColors:true});
+ for(let j=0;j<7;j++){
+  const x=-91+j*34,z=-137-rnd()*35,w=38+rnd()*27,d=31,h=4+rnd()*12;
+  const n=104,m=7,g=new THREE.PlaneGeometry(1,1,n,m),p=g.attributes.position,tints=[];
+  for(let k=0;k<=m;k++)for(let i=0;i<=n;i++){
+   const a=i*2/n-1,b=k*2/m-1,r=a+.092*b+3.5*j;
+   const fold=.72+.15*Math.sin(6*r)+.091*Math.cos(14*r)+.048*Math.sin(31*r)+.027*Math.cos(67*r)+.016*Math.sin(122*r);
+   const y=h*fold*Math.pow(1-a*a,.62)*Math.pow(1-b*b,.82);
+   p.setXYZ(k*(n+1)+i,w*a,y-4.09,d*(b+.13*Math.sin(r*8)));
+   const c=new THREE.Color(night?'#303c51':'#78747b').lerp(new THREE.Color(night?'#4d5c72':'#bba294'),Math.max(0,.55-y*.051+.12*Math.cos(12*r)));
+   tints.push(c.r,c.g,c.b);
+  }
+  g.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));
+  g.computeVertexNormals();
+  const o=mesh(g,horizon,x,0,z);o.castShadow=o.receiveShadow=false;
+ }
  const x=-25,z=-46;
  const headland=crag(x,z,14.4,7.2,6.36,.31);
- for(let k=0;k<16;k++)crag(x-15+1.98*k,z+4+rnd()*3,1.46+rnd()*2.02,1.59,1.2+rnd()*1.46,k);
+ for(let k=0;k<16;k++)crag(x-15+1.98*k,z+4+rnd()*3,1.46+rnd()*2.02,1.59,1.18+rnd()*1.15,k);
  // Painted steel light tower on a concrete collar. Lens and railing are
  // separate so the open lantern gallery reads against the sky.
  const X=x+2,Z=z+.2;
@@ -920,16 +1056,26 @@ function coast08(night){
   place.set(v3(a,10,b),down);
   return place.intersectObject(headland,false)[0]?.point.y??-4
  }
- const shades=['#857468','#6b5a4e','#91877c','#63574b','#37383c'].map(c=>paint(c,.923));
+ // Smooth the worn facets and shear each strata template separately.
+ function worn(seed){
+  const g=new THREE.SphereGeometry(1,12,8),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+   const t=1+.14*Math.sin(7*x+seed+3*y)*Math.cos(5*z+seed)+.08*Math.cos(12*y+z);
+   p.setXYZ(i,x*t+y*.18,Math.min(.74,y*t)+x*.13,z*t);
+  }
+  g.computeVertexNormals();return g;
+ }
+ const shades=['#645c54','#68594e','#75695d','#534e49','#434345'],shelves=[[],[],[]];
  for(let k=0;k<296;k++){
   const a=-38.8+rnd()*27.36,b=-45+rnd()*6.53;
   const y=ground(a,b);
   if(y< -3.65||Math.hypot(a-X,b-Z)<2.31)continue;
-  const r=.225+rnd()*.93;
-  const stone=mesh(cached(geoCache,'headland-stone',()=>new THREE.DodecahedronGeometry(1,0)),shades[k%5],a,y-.087,b);
-  stone.rotation.set(.56*rnd(),rnd()*3.14,rnd()*.91-.43);
-  stone.scale.set(r,.18+r*.39,.22+r*.46);stone.castShadow=false
+  const r=.21+rnd()**2*.94;
+  shelves[k%3].push([a,y-.074,b,r*1.15,.13+r*.37,.21+r*.43,.25*rnd(),rnd()*.68-.32,rnd()*.36-.06,shades[k%5]]);
  }
+ const shale=banding(new THREE.MeshStandardMaterial({roughness:.875,side:THREE.DoubleSide}));
+ shelves.forEach((parts,i)=>coastScatter08(worn(i),parts,world,shale));
  cyl(X,1.07,Z,2.41,2.57,stone,2.18);
  cyl(X,1.95,Z,2.24,1.4,stone,2.1);
  cyl(X,6.48,Z,1.694,7.68,'ivory',1.04);
@@ -950,18 +1096,43 @@ function coast08(night){
  }
  for(const y of [10.933,11.22])mesh(new THREE.TorusGeometry(1.39,.028,6,36),rail,X,y,Z).rotation.x=pi/2;
  // Set every trunk onto the irregular rock with a vertical triangle test.
- const bush=[paint('#344638',.971),paint('#3e4b32',.919),paint('#25372b',.887)];
+ // Salt wind bends the trunks towards shore. Staggered overlapping
+ // boughs leave glimpses of sky under their crowns.
+ const breeze=rng08(8785),needles=[],bark=[],green=['#344638','#485338','#25372b','#47513d'];
  for(let k=0;k<13;k++){
   const x=-34.4+.614*k,z=-46+rnd()*2.22,h=1.06+rnd()*2.37;
   const foot=ground(x,z);
   if(foot< -1.3)continue;
-  cyl(x,foot+.32,z,.09,1.47,'walnut',.061);
-  for(let j=0;j<5;j++){
-   const w=(1-j*.163)*(.36+h*.064);
-   const b=cyl(x+.078*Math.sin(j+k),foot+.47+h*(j+.53)/5,z,w,h*.329,bush[j%3],w*.32);
-   b.rotation.z=.16*Math.sin(j+k)
+  const lean=.12+breeze()*.24,H=h*.94;
+  bark.push([x+H*lean*.5,foot+H*.5-.09,z,.085,H*Math.hypot(1,lean)+.21,.085,0,0,-Math.atan(lean),'#41372e']);
+  // A continuous branch starts on the leaning trunk. Tapered sprays
+  // overlap the branch along its outer two thirds, in the prevailing wind.
+  for(let j=0;j<16;j++){
+   const t=.32+.66*(j+breeze()*.65)/16,a=j*2.39+k;
+   const len=(.19+.53*(1-t))*(.69+breeze()*.65)*Math.sqrt(H*.64);
+   const dx=len*(Math.cos(a)+.21),dz=len*Math.sin(a);
+   const by=foot+t*H,dy=len*(.44+breeze()*.36);
+   const ax=x+lean*H*t;
+   const rot=new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(v3(0,1,0),v3(dx,dy,dz).normalize()));
+   bark.push([ax+dx*.5,by+dy*.5,z+dz*.5,.036,Math.hypot(dx,dy,dz),.036,rot.x,rot.y,rot.z,'#564438']);
+   for(let n=1;n<=3;n++){
+    const u=.19+n*.255,w=.09+(.125+.073*breeze())*Math.sqrt(len);
+    needles.push([ax+dx*u,by+dy*u,z+dz*u,w*1.57,w*.88,w,.28*breeze(),-a,breeze()*.51,green[(j+n+k)%4]]);
+   }
   }
  }
+ coastScatter08(new THREE.CylinderGeometry(.36,1,1,6),bark);
+ // Crossed branchlets with jagged terminal whorls, lit on both faces.
+ const twigs=[];
+ for(let j=0;j<17;j++){
+  const a=j*2.39996,u=.39+breeze()*.65,xx=Math.cos(a)*u,zz=Math.sin(a)*u;
+  const yy=.22+breeze()*.89;
+  twigs.push(0,-.24,0,xx,yy,zz,xx*.45-zz*.5,.09,zz*.45+xx*.5);
+  twigs.push(0,-.24,0,xx*.45+zz*.5,.09,zz*.45-xx*.5,xx,yy,zz);
+ }
+ const sprays=new THREE.BufferGeometry();
+ sprays.setAttribute('position',new THREE.Float32BufferAttribute(twigs,3));sprays.computeVertexNormals();
+ coastScatter08(sprays,needles);
  layout.shots.push(['海面与远岸',-4.59,1.305,-5.88,-17.2,1.108,-40.3,42],
                    ['从海上回望',-11.59,-.41,-19.65,-1.69,.812,-2.67,43])
 }

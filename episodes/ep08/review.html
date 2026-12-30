@@ -32,24 +32,61 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 #roles{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{padding:9px 6px;border-radius:5px}
 .chooser{padding:8px 12px}.fine{font-size:13px;color:#a0b3b9;margin-top:18px}.play{display:inline-block;color:#ffce9d;font-size:15px;margin:14px 18px 6px 0}
 @media(max-width:760px){h1{font-size:clamp(19px,6.35vw,28px);text-wrap:balance}#plan{grid-template-columns:minmax(0,1fr);padding:9px}.chooser{padding:5px}#layout{max-height:56vh}header{gap:6px}}
+details{margin:28px 0;padding:15px 0;border-block:1px solid #36404a}summary{cursor:pointer;color:#ffce9d}details[open] summary{margin-bottom:12px}
+#r7 figcaption,#takes{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#r7 figcaption{justify-content:space-between}
+#r7 .play{margin:8px 0}
+#r7 img{border-radius:3px;background:#1e2a34;object-fit:contain}
+#takes button{padding:6px 12px}
+@media(max-width:600px){#takes button{flex:1 1 28%}#legend{width:100%}}
 </style>
 </head>
 <body>
-<header><b>EP08　/　人间　R5</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
+<header><b>EP08　/　人间　R7　·　环境排演版</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
 <main>
-<h1>第零号世界 · 两次回到教室</h1>
-<p>黑板留在讲台后，归途门在教室另一头。拖动分隔线对照空景、人物和随身物件。进入三维场景后，按 V 切换人物，按 H 收起界面。<br><a class="play" href="#routes">按人查看走位 ↓</a><a class="play" href="./index.html?v=5&amp;take=class">单独试排教室 ↗</a><a class="play" href="./index.html?v=5&amp;scene=8&amp;empty=1">白天 · 纯场景 ↗</a></p>
-<nav aria-label="对照镜头"><button aria-pressed="true">日夜 · 教室</button><button aria-pressed="false">入座 · 群像</button><button aria-pressed="false">后墙 · 六门</button><button aria-pressed="false">讲台 · 名册</button><button aria-pressed="false">前后版本</button><button aria-pressed="false">灰模 · 材质</button><button aria-pressed="false">重聚 · 六物</button><button aria-pressed="false">校园 · 合影</button></nav>
+<h1>第零号世界</h1>
+<div id="r7">
+ <figure>
+  <a id="stillLink" href="stills/r7/station.webp"><img id="still" src="stills/r7/station.webp" alt="第零号世界云上站台"></a>
+  <figcaption><span aria-live="polite" id="legend"></span><a id="enter" class="play" href="./index.html?v=7&amp;scene=11&amp;pureScene=1">进入这个机位 ↗</a></figcaption>
+ </figure>
+ <div role="group" id="takes" aria-label="实拍镜头"></div>
+ <p class="fine">1920 × 1080　·　Chromium / WebGL 2　·　SwiftShader 软件渲染　·　<a href="verification-r7.json">拍摄记录</a>　·　<a href="plan.svg">米制平面</a></p>
+</div>
+<h2>两次回到教室</h2>
+<p>黑板留在讲台后，归途门在教室另一头。拖动分隔线对照空景、人物和随身物件。进入三维场景后，按 H 切换人物，按 U 收起界面。<br><a class="play" href="#routes">按人查看走位 ↓</a><a class="play" href="./index.html?v=7&amp;take=class">单独试排教室 ↗</a><a class="play" href="./index.html?v=7&amp;scene=8&amp;empty=1">白天 · 纯场景 ↗</a></p>
+<p>前两组是 R7，随后七组是 R6 的 1920 × 1080 和 3840 × 2160 浏览器实拍，使用 WebP 查看副本。其余八组保留 R5 历史镜头。<a href="verification.json">查看逐帧记录</a></p>
+<nav aria-label="对照镜头"><button aria-pressed="true">R7 · 人物显隐</button><button aria-pressed="false">R7 · 间接光</button><button aria-pressed="false">R6 · 人物显隐</button><button aria-pressed="false">R6 · 间接光</button><button aria-pressed="false">R6 · 材质调整</button><button aria-pressed="false">R6 · 门扇</button><button aria-pressed="false">R6 · 海岸</button><button aria-pressed="false">R6 · 校园</button><button aria-pressed="false">R6 · 4K 近景</button><button aria-pressed="false">日夜 · 教室</button><button aria-pressed="false">入座 · 群像</button><button aria-pressed="false">后墙 · 六门</button><button aria-pressed="false">讲台 · 名册</button><button aria-pressed="false">前后版本</button><button aria-pressed="false">灰模 · 材质</button><button aria-pressed="false">重聚 · 六物</button><button aria-pressed="false">校园 · 合影</button></nav>
 <section>
 <div id="frame">
-<img id="after" src="stills/blackboard.webp?v=5" alt="第一次回到教室">
-<img id="before" src="stills/classroom.webp?v=5" alt="日间教室">
-<span id="left">日间勘景</span><span id="right">第一次返回</span><i id="bar" aria-hidden="true"></i>
+<img id="after" src="stills/r7/cast.webp?v=7" alt="第一次回到教室">
+<img id="before" src="stills/r7/empty.webp?v=7" alt="夜间空景">
+<span id="left">纯场景</span><span id="right">六人与徐主任</span><i id="bar" aria-hidden="true"></i>
 <input type="range" min="0" max="100" value="36" aria-label="左侧画面占比">
 </div>
-<aside aria-live="polite"><small id="num">01 / 08</small><h3 id="title">同一间教室，两个时刻</h3>
+<aside aria-live="polite"><small id="num">01 / 17</small><h3 id="title">同一间教室，两个时刻</h3>
 <p id="copy">勘景时的书、杯子和笔在剧情开始时撤走。第一次返回是夜晚，黑板给出选择，讲台上还没有点名册。</p>
-<a href="./index.html?v=5&amp;take=class">从第一次返回开始 ↗</a></aside></section>
+<a id="sourceA" href="stills/r6/empty.webp">左图原尺寸</a>　<a id="sourceB" href="stills/r6/cast.webp">右图原尺寸</a><br><a href="./index.html?v=7&amp;take=class">从第一次返回开始 ↗</a></aside></section>
+<details><summary>R7 全尺寸复核</summary>
+<div class="grid"><figure><a href="stills/r7/pov.webp"><img loading="lazy" src="stills/r7/pov.webp" alt="第一人称 · 眼高 1.68 米"></a><figcaption>第一人称 · 眼高 1.68 米</figcaption></figure>
+<figure><a href="stills/r7/grazing.webp"><img loading="lazy" src="stills/r7/grazing.webp" alt="低机位 · 离地 18.5 厘米"></a><figcaption>低机位 · 离地 18.5 厘米</figcaption></figure>
+<figure><a href="stills/r7/empty.webp"><img loading="lazy" src="stills/r7/empty.webp" alt="纯场景 · 黑板与玻璃"></a><figcaption>纯场景 · 黑板与玻璃</figcaption></figure>
+<figure><a href="stills/r7/restored.webp"><img loading="lazy" src="stills/r7/restored.webp" alt="同帧恢复人物"></a><figcaption>同帧恢复人物</figcaption></figure></div></details>
+<details id="evidence"><summary>R6 历史记录 · 查看站台、桌面、门把和反射等全尺寸画面</summary>
+<p>拍摄使用 Chromium 的 WebGL 2 和 SwiftShader 软件渲染。点开单张查看，像素差和复原验证使用压缩前的 PNG。另有 <a href="stills/r6/uhd.webp">3840 × 2160 桌面细节</a>。</p>
+<div class="grid">
+<figure><a href="stills/r6/station.webp"><img loading="lazy" src="stills/r6/station.webp" alt="站台与三节列车"></a><figcaption>站台与三节列车</figcaption></figure>
+<figure><a href="stills/r6/key.webp"><img loading="lazy" src="stills/r6/key.webp" alt="长椅上的五把钥匙"></a><figcaption>长椅上的五把钥匙</figcaption></figure>
+<figure><a href="stills/r6/pov.webp"><img loading="lazy" src="stills/r6/pov.webp" alt="从过道看讲台 · 眼高 1.68 米"></a><figcaption>从过道看讲台 · 眼高 1.68 米</figcaption></figure>
+<figure><a href="stills/r6/desktop.webp"><img loading="lazy" src="stills/r6/desktop.webp" alt="书脊、笔与杯底"></a><figcaption>书脊、笔与杯底</figcaption></figure>
+<figure><a href="stills/r6/grazing.webp"><img loading="lazy" src="stills/r6/grazing.webp" alt="掠射倒影 · 离地 18.5 厘米"></a><figcaption>掠射倒影 · 离地 18.5 厘米</figcaption></figure>
+<figure><a href="stills/r6/doors.webp"><img loading="lazy" src="stills/r6/doors.webp" alt="归途门区 · 第二次返回"></a><figcaption>归途门区 · 第二次返回</figcaption></figure>
+<figure><a href="stills/r6/lever.webp"><img loading="lazy" src="stills/r6/lever.webp" alt="锁具与门框"></a><figcaption>锁具与门框</figcaption></figure>
+<figure><a href="stills/r6/vase.webp"><img loading="lazy" src="stills/r6/vase.webp" alt="瓶颈与花梗"></a><figcaption>花瓶口沿与花梗</figcaption></figure>
+<figure><a href="stills/r6/sea.webp"><img loading="lazy" src="stills/r6/sea.webp" alt="海边餐桌"></a><figcaption>海边餐桌</figcaption></figure>
+<figure><a href="stills/r6/campus.webp"><img loading="lazy" src="stills/r6/campus.webp" alt="毕业校园"></a><figcaption>毕业校园</figcaption></figure>
+<figure><a href="stills/r6/water.webp"><img loading="lazy" src="stills/r6/water.webp" alt="水面倒影与远岸"></a><figcaption>水面倒影与远岸</figcaption></figure>
+</div></details>
 <h2 id="routes">从哪一张椅子，到哪一扇门</h2>
 <p>选人，再选动作。图上方是黑板，朝下走到教室后方的门区。面朝六门时，林序的门在左手边。</p>
 <section id="plan">
@@ -79,7 +116,7 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 <b>02　/　动作</b><div id="beats" class="tabs"></div>
 <div aria-live="polite"><h3 id="pathTitle"></h3><p id="pathText"></p></div>
 <p class="fine">选用六人离开、全员邀请的排演。白点为起步位置，金线为行走轨迹。选择、重聚和签名之间保留分场剪辑。尺寸单位为米。</p>
-<a class="play" href="./index.html?v=5&amp;take=class">进入教室试排　↗</a>
+<a class="play" href="./index.html?v=7&amp;take=class">进入教室试排　↗</a>
 </div></section>
 <script>
 (()=>{
@@ -117,28 +154,28 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 <figure><a href="stills/return.webp?v=5"><img src="stills/return.webp?v=5" alt="六物与七人"></a><figcaption><strong>六物与七人</strong>六个人各自带回告别时的物品，中间留给没有门的徐主任。</figcaption></figure><figure><a href="stills/doors.webp?v=5"><img src="stills/doors.webp?v=5" alt="六门打开"></a><figcaption><strong>六门打开</strong>从门口能看见毕业当天的现实地点。此处收起群像，以便检查门洞。</figcaption></figure><figure><a href="stills/reverse.webp?v=5"><img src="stills/reverse.webp?v=5" alt="门前回望"></a><figcaption><strong>门前回望</strong>徐主任留在黑板前。学生依次走过自己的门槛。</figcaption></figure><figure><a href="stills/teacher.webp?v=5"><img src="stills/teacher.webp?v=5" alt="只剩徐主任"></a><figcaption><strong>只剩徐主任</strong>原来的字被擦去。六个记号仅表示邀请，由她亲自回答。</figcaption></figure>
 </div>
 <h2>云端建筑与归途门</h2>
-<p>从「场景」里选择「云端建筑」，可切换三个外景机位。塔翼外景独立供勘景使用。剧本仍经无人城进入六段生活，归途门在六人作出选择后出现。</p>
+<p>从「场景」里选择「云端建筑」，可切换三个外景机位。这些机位与可步行站台使用同一套模型，只提供取景。下图保留旧版构图供比较。剧本仍经无人城进入六段生活，归途门在六人作出选择后出现。</p>
 <div class="grid">
-<figure><a href="stills/pavilion.webp?v=5"><img src="stills/pavilion.webp?v=5" alt="云海上方的站房和白色塔翼"></a><figcaption><strong>云端全景</strong>从挑出的站台沿玻璃立面看到塔翼。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=0&amp;shot=3&amp;lens=close"><img src="stills/keys.webp?v=5" alt="站台长椅上的钥匙"></a><figcaption><strong>长椅</strong>钥匙的放置点高 45.1 厘米，与座面取样高度相差不到 1 毫米。</figcaption></figure>
+<figure><a href="stills/pavilion.webp?v=5"><img src="stills/pavilion.webp?v=5" alt="云海上方的站房和白色塔翼"></a><figcaption><strong>R5 云端全景</strong>从挑出的站台沿玻璃立面看到塔翼。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=0&amp;shot=3&amp;lens=close"><img src="stills/keys.webp?v=5" alt="站台长椅上的钥匙"></a><figcaption><strong>长椅</strong>钥匙的放置点高 45.1 厘米，与座面取样高度相差不到 1 毫米。</figcaption></figure>
 <figure><a href="stills/classroom.webp?v=5"><img src="stills/classroom.webp?v=5" alt="云上教室的六套桌椅和讲台"></a><figcaption><strong>白天 · 比例</strong>课桌高 76.9 厘米，椅面高 46.0 厘米。两条主过道各宽 1.34 米。</figcaption></figure>
-<figure><a href="stills/hall.webp?v=5"><img src="stills/hall.webp?v=5" alt="夜间教室内六扇银色的归途门"></a><figcaption><strong>夜间 · 净空</strong>六门内宽各约 1.182 米。按把手转开后的最窄位置，将通行宽度限制在 1.052 米。</figcaption></figure>
+<figure><a href="stills/hall.webp?v=5"><img src="stills/hall.webp?v=5" alt="夜间教室内六扇银色的归途门"></a><figcaption><strong>夜间 · 净空</strong>R5 六门内宽各约 1.182 米。按把手转开后的最窄位置，将通行宽度限制在 1.052 米。</figcaption></figure>
 </div>
 <h2>近景对焦</h2>
-<p>点图进入实时近景，按 V 隐藏人物。眼睛移出中央取景区后，焦点回到画面中心。人物仍为风格化排演模型。</p>
+<p>点图进入实时近景，按 H 隐藏人物。眼睛移出中央取景区后，焦点回到画面中心。人物仍为风格化排演模型。</p>
 <div class="grid">
-<figure><a href="./index.html?v=5&amp;scene=8&amp;shot=12&amp;lens=close"><img src="stills/lin.webp?v=5" alt="林序坐在窗侧前排"></a><figcaption><strong>林序 · 窗边第一排 ↗</strong>白天的勘景机位，后排在焦点以外。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=12&amp;shot=12&amp;lens=close"><img src="stills/zhou.webp?v=5" alt="周之之在自己的归途门前"></a><figcaption><strong>周之之 · 重聚 ↗</strong>六人选择离开后，回到自己的门前。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=8&amp;shot=12&amp;lens=close"><img src="stills/lin.webp?v=5" alt="林序坐在窗侧前排"></a><figcaption><strong>林序 · 窗边第一排 ↗</strong>白天的勘景机位，后排在焦点以外。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=12&amp;shot=12&amp;lens=close"><img src="stills/zhou.webp?v=5" alt="周之之在自己的归途门前"></a><figcaption><strong>周之之 · 重聚 ↗</strong>六人选择离开后，回到自己的门前。</figcaption></figure>
 </div>
 <h2>进入三维场景</h2>
 <p>点图打开对应机位。精细画质需要支持浮点颜色附件的 WebGL 2，较小屏幕可在设置内切换画质。</p>
 <div class="grid">
-<figure><a href="./index.html?v=5&amp;scene=0&amp;shot=1&amp;empty=1"><img src="stills/carriage.webp?v=5" alt="客舱内侧"></a><figcaption><strong>客舱内侧 ↗</strong>看座面包边、门边密封条和窗外的云层。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=8&amp;shot=9&amp;empty=1"><img src="stills/desk-detail.webp?v=5" alt="日间窗边"></a><figcaption><strong>日间窗边 ↗</strong>从椅背看到桌沿，检查杯底、书脊和地面接触。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=12&amp;shot=9&amp;empty=1"><img src="stills/handle.webp?v=5" alt="门把与感应光"></a><figcaption><strong>门把与感应光 ↗</strong>进入试排后需本人到位并朝向门把才能开门。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=1&amp;shot=5&amp;empty=1"><img src="stills/street.webp?v=5" alt="无人城入口"></a><figcaption><strong>无人城入口 ↗</strong>六个入口各对应一段生活。这里通往理想人生。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=7&amp;shot=4&amp;empty=1"><img src="stills/coast.webp?v=5" alt="远岸与海面"></a><figcaption><strong>远岸与海面 ↗</strong>转动镜头，观察灯塔礁石的倒影与水纹。</figcaption></figure>
-<figure><a href="./index.html?v=5&amp;scene=7&amp;shot=5&amp;empty=1"><img src="stills/terrace.webp?v=5" alt="从海上回望"></a><figcaption><strong>从海上回望 ↗</strong>从低处核对餐台下的承重柱、水线及屋檐。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=0&amp;shot=1&amp;empty=1"><img src="stills/carriage.webp?v=5" alt="客舱内侧"></a><figcaption><strong>客舱内侧 ↗</strong>看座面包边、门边密封条和窗外的云层。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=8&amp;shot=9&amp;empty=1"><img src="stills/desk-detail.webp?v=5" alt="日间窗边"></a><figcaption><strong>日间窗边 ↗</strong>从椅背看到桌沿，检查杯底、书脊和地面接触。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=12&amp;shot=9&amp;empty=1"><img src="stills/handle.webp?v=5" alt="门把与感应光"></a><figcaption><strong>门把与感应光 ↗</strong>进入试排后需本人到位并朝向门把才能开门。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=1&amp;shot=5&amp;empty=1"><img src="stills/street.webp?v=5" alt="无人城入口"></a><figcaption><strong>无人城入口 ↗</strong>六个入口各对应一段生活。这里通往理想人生。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=7&amp;shot=4&amp;empty=1"><img src="stills/coast.webp?v=5" alt="远岸与海面"></a><figcaption><strong>远岸与海面 ↗</strong>转动镜头，观察灯塔礁石的倒影与水纹。</figcaption></figure>
+<figure><a href="./index.html?v=7&amp;scene=7&amp;shot=5&amp;empty=1"><img src="stills/terrace.webp?v=5" alt="从海上回望"></a><figcaption><strong>从海上回望 ↗</strong>从低处核对餐台下的承重柱、水线及屋檐。</figcaption></figure>
 </div>
 <h2>生活里的动作</h2>
 <p>下方保留 R2 的动作截帧，供对照调度。点图可查看原尺寸。</p>
@@ -153,7 +190,38 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 <footer><a href="https://github.com/toinhaandrade637-wq/otherworld-player/tree/main/episodes/ep08">分场说明与实测记录 ↗</a><a href="../../#ep08">进入在线制作台 ↗</a></footer>
 <script>
 const el=id=>document.getElementById(id),slider=document.querySelector('input');
+const takes=[
+ ['station','云上站台',11,0,'从西侧看站台、列车与塔身。'],
+ ['cabin','会客舱',0,1,'车尾的六张独立座椅，朝向中间的通道。'],
+ ['platform','下车',0,0,'雨棚下的两组长椅。钥匙放在其中一张橙色坐垫上。'],
+ ['street','无人街',1,5,'越过站牌，从早食铺走向六段生活的入口。'],
+ ['gi-on','毕业教室',8,0,'日间勘景。六套桌椅，两条过道，讲台和黑板都朝向学生席。'],
+ ['desktop','课桌',8,9,'书脊、纸边、杯底和笔。'],
+ ['doors','归途门',12,5,'第二次返回。六扇门和徐主任的位置。']
+];
+const buttons7=takes.map(([key,label,scene,shot,desc],i)=>{
+ const button=document.createElement('button');
+ button.type='button';button.textContent=label;el('takes').append(button);
+ button.addEventListener('click',()=>{
+  buttons7.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  el('still').src=el('stillLink').href='stills/r7/'+key+'.webp';
+  el('still').alt=label+' · '+desc;
+  el('legend').textContent='0'+(i+1)+'　/　'+desc;
+  el('enter').href='./index.html?v=7&pureScene=1&scene='+scene+'&shot='+shot;
+ });
+ return button
+});
+buttons7[0].click();
 const shots=[
+ ["r7/empty","r7/cast","第一次返回","同一机位检查人物、衣物、影子和玻璃倒影。","夜间教室","纯场景","六人与徐主任"],
+ ["r7/gi-off","r7/gi-on","白天的教室","比较窗下、顶棚、椅背和过道上的反弹光。","日间教室","关闭反弹","开启反弹"],
+ ["r6/empty","r6/cast","玻璃里的第七个人","看右窗中的徐主任，再看讲台前和座椅下的影子。按 H 隐藏后再用按钮复原，核对同一帧。","夜间教室","纯场景","六人与徐主任"],
+ ["r6/gi-off","r6/gi-on","窗边的光怎样抵达背面","切换 G，观察右排桌下、前墙和顶棚。保留直接日照和接触遮蔽，间接光由烘焙数据和屏幕采样共同产生。","日间教室","关闭反弹","开启反弹"],
+ ["r6/first","r6/gi-on","地面与椅背","比较右侧的受光与阴影交界，第一轮的桌脚和地面过亮。镜头和曝光不变，调整遮光和表面响应。","日间教室","第一轮","第三轮"],
+ ["r6/doors-v1","r6/doors","门板上的拉丝","对比从侧方看向金属表面时的横纹。保留锁轴、门缝和感应光，降低表面凹凸幅度。","归途门","首拍","复拍"],
+ ["r6/sea-v1","r6/sea","灯塔和山脊","观察树梢的轮廓、潮湿岩石的层次和海平线。近处是三组独立花器。","海边餐桌","首拍","复拍"],
+ ["r6/campus-v1","r6/campus","从草坪望向校门","以门柱为参照，检查树枝与叶簇的连接、草坪轮廓和花坛里的花梗。","毕业校园","首拍","复拍"],
+ ["r6/uhd-v1","r6/uhd","近景的焦平面","看书页、杯沿和后方桌角。两张均由 3840 × 2160 的 WebGL 绘制缓冲直接读回。","桌面","首拍","复拍"],
  [
   "classroom",
   "blackboard",
@@ -241,12 +309,15 @@ const buttons=document.querySelectorAll('nav button');
 buttons.forEach((button,i)=>button.addEventListener('click',()=>{
  const [prior,name,title,copy,scene,left,right]=shots[i];
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- el('after').src='stills/'+name+'.webp?v=5';el('before').src='stills/'+prior+'.webp?v=5';
+ const src=key=>'stills/'+key+'.webp?v='+(key.startsWith('r7/')?'7':key.startsWith('r6/')?'6':'5');
+ el('after').src=src(name);el('before').src=src(prior);
+ el('sourceA').href=src(prior);el('sourceB').href=src(name);
  el('left').textContent=left;el('right').textContent=right;
  el('before').alt=scene+' · '+el('left').textContent;el('after').alt=scene+' · '+el('right').textContent;
- el('num').textContent='0'+(i+1)+' / 08';el('title').textContent=title;el('copy').textContent=copy;
+ el('num').textContent=String(i+1).padStart(2,'0')+' / '+shots.length;el('title').textContent=title;el('copy').textContent=copy;
  slider.value=i?50:36;split();
 }));
+buttons[0].click();
 </script>
 </body>
 </html>

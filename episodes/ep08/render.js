@@ -18,6 +18,7 @@ function matOf(k){
   if(k==='glass')return lowIron08();
   const [color,roughness,metalness=0,f]=finishes[k];
   const m=new THREE.MeshStandardMaterial({color,roughness,metalness,...(textures[f]||{})});
+  m.userData.finish=f==='cloth'?'textile':f==='wood'?'wood':f==='stone'?'limestone':k==='paper'?'paper':undefined;
   if(f)m.normalScale.setScalar(f==='cloth'?.36:f==='wood'?.46:.28);
   return m;
  });
@@ -75,14 +76,20 @@ function shade(x,z,w,d,y=.006,p=world){
 }
 function light(x,y,z,c,i,d){let o=new THREE.PointLight(c,i,d);o.position.set(x,y,z);world.add(o);return o}
 function motion(fn,o){if(o)o.userData.live=true;moves.push(fn)}
-function block(x,z,w,d){obstacles.push({x,z,w,d})}
+// Y bands are measured above the finished floor. Defaults are solid walls.
+function block(x,z,w,d,bottom=0,top=3){
+ const obstacle={x,z,w,d,bottom,top};obstacles.push(obstacle);return obstacle
+}
 function target(x,y,z,a,b){focusPoint={x,y,z,a,b}}
 function skyTexture(mode){
  if(backgrounds[mode])return backgrounds[mode];
  let pic=textures.sky.image;
  // Keep a smaller backing store on the software path. Draw sky details
  // in source pixels so the horizon, sun disc and stars keep their scale.
- const W=renderer.cpu?1664:3328;
+ // The cloud dome samples the full panorama directly. Only use a
+ // reduced sky source for legacy cube backgrounds in other venues.
+ const W=renderer.cpu?2048:Math.min(pic.width,mode==='day'?4096:3072,renderer.capabilities.maxTextureSize);
+ if(mode==='day'&&!renderer.cpu&&W===pic.width){textures.sky.mapping=THREE.EquirectangularReflectionMapping;return backgrounds[mode]=textures.sky}
  const t=paintCanvas(W,W/2,(c,w,h)=>{
   c.scale(W/3328,W/3328);w=3328;h=1664;
   c.drawImage(pic,0,0,w,h);
@@ -109,7 +116,10 @@ function room(opts){
  Object.assign(sun.shadow.camera,{left:-span/2,right:span/2,top:span/2,bottom:-span/2,near:.1,far:span*5});sun.shadow.camera.updateProjectionMatrix();
  sun.shadow.mapSize.setScalar(shadows?(typeof fast!=='undefined'&&fast?768:innerWidth>900?2048:1024):512);sun.shadow.bias=-.00017;sun.shadow.normalBias=Math.min(.013,span*.00028);sun.shadow.radius=2.25;
  world.add(sun,sun.target);updateShadow08();
- if(sky==='day'&&(roomID==='station'||roomID==='class'))skyWindow08();
+ if(sky==='day'&&(roomID==='station'||roomID==='class')&&!renderer.cpu){
+  // Avoid a second 4k to cube conversion behind the depth-filling sky.
+  scene.background=null;skyWindow08()
+ }
 }
 function batch(){
  // Bake static opaque meshes into one indexed draw per material. Never bake moving roots or glass.
@@ -130,9 +140,19 @@ function batch(){
   if(items.length<2)continue;
   let n=0,l=0;for(const o of items){let g=o.geometry;n+=g.attributes.position.count;l+=g.index?.count??g.attributes.position.count}
   const pos=new Float32Array(n*3),norm=new Float32Array(n*3),uv=new Float32Array(n*2),idx=n>65535?new Uint32Array(l):new Uint16Array(l);
+  // One per-piece tint survives batching without cloning a shader per tile.
+  const vary=!renderer.cpu&&!key.endsWith('-cast')&&items[0].material.isMeshStandardMaterial;
+  const color=vary?new Uint8Array(n*3):null;
   const tmp=v3(),nm=new THREE.Matrix3();let at=0,j=0;
   for(const o of items){
    let g=o.geometry,attrs=g.attributes,ct=attrs.position.count;nm.getNormalMatrix(o.matrixWorld);
+   if(vary){
+    const a=o.matrixWorld.elements;
+    const seed=Math.round((a[12]*74541+a[13]*189333+a[14]*52221+ct)*71);
+    const prng=rng08(seed),t=234+prng()*20;
+    const r=Math.min(255,t+prng()*3),b=t-prng()*3;
+    for(let k=at*3;k<(at+ct)*3;k+=3){color[k]=r;color[k+1]=t;color[k+2]=b}
+   }
    for(let i=0;i<ct;i++){
     tmp.fromBufferAttribute(attrs.position,i).applyMatrix4(o.matrixWorld).toArray(pos,(at+i)*3);
     tmp.fromBufferAttribute(attrs.normal,i).applyNormalMatrix(nm).toArray(norm,(at+i)*3);
@@ -146,15 +166,35 @@ function batch(){
   }
   const g=new THREE.BufferGeometry();
   for(const [k,a,s] of [['position',pos,3],['normal',norm,3],['uv',uv,2]])g.setAttribute(k,new THREE.BufferAttribute(a,s));
-  g.setIndex(new THREE.BufferAttribute(idx,1));let o=mesh(g,items[0].material,0,0,0);o.castShadow=items[0].castShadow;o.receiveShadow=items[0].receiveShadow;
+  g.setIndex(new THREE.BufferAttribute(idx,1));
+  let finish=items[0].material;
+  if(vary){
+   g.setAttribute('color',new THREE.BufferAttribute(color,3,true));
+   const m=finish.clone();m.onBeforeCompile=finish.onBeforeCompile;m.vertexColors=true;
+   m.color.multiplyScalar(255/244);finish=m
+  }
+  let o=mesh(g,finish,0,0,0);o.castShadow=items[0].castShadow;o.receiveShadow=items[0].receiveShadow;
   if(key.endsWith('-cast'))o.userData.performer=true;
  }
  for(const o of drop)o.visible=false;
+ installFinishes08();
+ lightStage08();
  layout.castLayer=[];layout.heads=[];
  world.traverse(o=>{
   if(o.userData.performer)layout.castLayer.push(o);
   if(o.userData.eyes)layout.heads.push(o)
  });
+ // Scene visibility is a mask over the director's latest choice. Animating,
+ // posing or switching shots while hidden updates the underlying choice.
+ function gate(object,held){
+  if(!object||object.userData.castGate)return;
+  let staged=object.visible;
+  object.userData.castGate=true;
+  Object.defineProperty(object,'visible',{configurable:true,enumerable:true,
+   get(){return staged&&(!empty08||held&&!held.lifted)===true},set(value){staged=!!value}})
+ }
+ layout.castLayer.forEach(o=>gate(o,null));
+ for(const {entry,item,glow,base} of layout.carried||[])for(const o of [item,glow,base])gate(o,entry);
  layout.castRevision=0;
  renderer.shadowMap.needsUpdate=true;
 }
@@ -178,7 +218,7 @@ async function bootGraphics(){
  canvas=document.getElementById('view');
  const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
  if(!gl){
-  renderer=(await import('./software.mjs?v=3')).software08(THREE,canvas);
+  renderer=(await import('./software.mjs?v=6')).software08(THREE,canvas);
   fast=true;shadows=false
  }else{
   renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -188,11 +228,13 @@ async function bootGraphics(){
  }
  camera=new THREE.PerspectiveCamera(57,1,.035,520);camera.rotation.order='YXZ';
  const load=async(url,srgb=true)=>{let t=await new THREE.TextureLoader().loadAsync(url);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t};
- textures.sky=await load('clouds.webp?v=5');
- textures.lives=await Promise.all(Array.from({length:6},(_,k)=>load('stills/life'+k+'.webp?v=5')));
+ const fields=loadFields08();
+ textures.sky=await load(renderer.cpu?'clouds-compact.webp?v=7':'clouds.webp?v=71');
+ textures.lives=await Promise.all(Array.from({length:6},(_,k)=>load('stills/life'+k+'.webp?v=6')));
  await Promise.all([['stone','brushed_concrete'],['cloth','rough_linen'],['wood','oak_wood_planks']].map(async ([id,k])=>{
   const prefix='../ep01/v6/assets/pbr-v6/'+k+'_';
-  try{const [map,normalMap,roughnessMap]=await Promise.all(['diff','nor_gl','rough'].map((name,i)=>load(prefix+name+'.jpg',i===0)));textures[id]={map,normalMap,roughnessMap}}
+  try{const [normalMap,roughnessMap]=await Promise.all(['nor_gl','rough'].map(name=>load(prefix+name+'.jpg',false)));textures[id]={normalMap,roughnessMap}}
   catch(e){console.warn('材质降级',id,e)}
  }));
+ await fields;
 }

@@ -101,7 +101,7 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v485-ep00-r9-ep05-r50-ep03-r30-ep08r5-ep06-r11-ep01r34-ep02v19-still19"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v19-still19"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1-ep01r34-look"></script>
+<script src="scene-catalog.js?v=ep07-v485-ep00-r9-ep05-r50-ep03-r30-ep08r7-ep06-r11-ep01r34-ep02v19-still19"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v19-still19"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1-ep01r34-look"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -309,6 +309,10 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   document.body.classList.toggle('ep00-moving',['ep00','ep06'].includes(next.scene)&&!!next.readout?.walking);document.body.classList.toggle('studio-island-walk',next.scene==='ep07'&&(iw||ip));document.body.classList.toggle('studio-house-walk',next.scene==='ep01'&&iw);if(ip&&openPanel)showPanel(null);renderLight(next);renderQuality(next);if(row?.id==='props'){const btn=$('bagua-unfold'),unfolded=!!next.unfolded;btn.hidden=!next.hasUnfold;btn.disabled=!next.ready||!!next.animating;btn.setAttribute('aria-label',unfolded?'折叠八卦骰':'展开八卦骰');btn.title=btn.getAttribute('aria-label');$('bagua-unfold-label').textContent=unfolded?'折叠':'展开'}const inFormal=next.scene==='ep07'&&next.ready&&next.scope&&next.scope!=='director';document.body.classList.toggle('formal-shell',!!inFormal);document.body.classList.toggle('native-open',!!next.nativePanel?.open);const close=$('native-close');close.hidden=!inFormal&&!next.nativePanel?.open;close.textContent=inFormal?'返回导演':'返回统一界面';close.title=inFormal?'返回导演勘景，保留正式进度':'关闭原生面板，返回统一界面';close.setAttribute('aria-label',close.title);const mat=$('stream-state'),photo=next.boot?.photo;mat.hidden=!next.ready||(!loadLabel48&&!['loading','prepared','fallback','canvas'].includes(photo));mat.textContent=loadLabel48||(photo==='canvas'?'兼容预览 · 简化材质':photo==='fallback'?'部分摄影材质未加载，保留原程序材质':'真实三维已可操作 · 摄影材质仍在加载');if(next.ready&&['complete','fallback'].includes(photo)&&perf.materialReady==null)perf.materialReady=performance.now()-sceneStarted;renderFilm();if(openPanel)renderPanel()
  }
  const epFrame=()=>document.querySelector('iframe[data-portal-frame]');
+ // Forward the documented EP08 inspector only while its live iframe is selected.
+ if(!('__WORLD__' in window))Object.defineProperty(window,'__WORLD__',{
+  configurable:true,get:()=>row?.id==='ep08'?epFrame()?.contentWindow?.__WORLD__:undefined
+ });
  const tracks=()=>row?.id==='ep07'?epFrame()?.contentWindow?.ep07?.track38:null;
  let activePath=null,pathTimer=0,pathFilter='',pathScroll=0,pathScrub=false,pathSeekTimer=0,pathSeekValue=null,pathEpoch=0,pathFlipPending=false;
  const pathButton=document.querySelector('[data-tool="route"]');
@@ -542,7 +546,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   if(scene.id==='ep07')addTool('tools/studio-mode.js?v=ep07-v16-20261228');
   if(scene.id==='ep02')addTool('tools/studio-legacy.js?v=light-v16-20261228');
   addTool('portal-capture.js?v=ep07-v44-wip-20261229');
-  addTool('tools/studio-bridge.js?v=ep07-v485-ep05-r1-ep03-r1-ep08r1-ep06-r1-ep01r29-review');
+  addTool('tools/studio-bridge.js?v=ep07-v485-ep05-r1-ep03-r1-ep08r7-ep06-r1-ep01r29-review');
  }
  window.addEventListener('otherworld:leaving',()=>endPath());
  window.addEventListener('message',e=>{
@@ -564,7 +568,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
  }
  window.addEventListener('message',ep01BootProgress);
  function sceneChange(ev){$('stage-poster').classList.remove('ep02-stills');endPath();loadLabel48='';perf.warmResume=!!ev?.detail?.warmResume;pathScroll=0;pathFilter='';endPreviewAttempt();settlePreviewGate('scene-cancelled');previewGate=null;previewHistory.clear();
-  row=ev?.detail?.row||cat.find(s=>s.id===location.hash.slice(1))||null;document.body.classList.toggle('ep08-stage',row?.id==='ep08');sceneTools(row);previewSelection=null;previewEpoch++;sceneStarted=performance.now();perf.previewFirstPaint=perf.previewFirstPaintSource=perf.previewDecodeReady=perf.previewPaintOpportunity=perf.iframeLaunch=perf.previewGateOutcome=perf.liveReady=perf.materialReady=null;perf.sceneStartedAt=sceneStarted;perf.scene=row?.id||null;
+  row=ev?.detail?.row||cat.find(s=>s.id===location.hash.slice(1))||null;document.body.classList.toggle('ep08-stage',row?.id==='ep08');$('studio-clean').title='隐藏界面 '+(row?.id==='ep08'?'U':'H');$('studio-restore').querySelector('small').textContent=row?.id==='ep08'?'U':'H';sceneTools(row);previewSelection=null;previewEpoch++;sceneStarted=performance.now();perf.previewFirstPaint=perf.previewFirstPaintSource=perf.previewDecodeReady=perf.previewPaintOpportunity=perf.iframeLaunch=perf.previewGateOutcome=perf.liveReady=perf.materialReady=null;perf.sceneStartedAt=sceneStarted;perf.scene=row?.id||null;
   const label=row?.id==='ep07'?'人物动线':'路线';pathButton.querySelector('span').textContent=label;pathButton.setAttribute('aria-label',label);pathButton.title=label;
   const meta=thumbs()[row?.id]||{},staticShots=row?.id==='ep07'?startCameras48:staticCameras(),active=meta.posterCamera??null;studio={scene:row?.id,ready:false,cameras:staticShots.map(c=>({...c,active:String(c.id)===String(active)})),activeCamera:active,groups:[]};
   $('two-doors').hidden=true;$('portal-walk').hidden=true;$('walk-location').hidden=true;document.body.classList.remove('studio-island-walk','studio-house-walk','ep00-moving');$('portal-badge').textContent=row?.code||'总览';$('portal-version').textContent=row?.status==='ready'?row.version:'';$('welcome').hidden=!!row;$('planned-content').hidden=!row||row.status==='ready';
@@ -577,7 +581,14 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
  document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>showPanel(openPanel===b.dataset.tool?null:b.dataset.tool));$('panel-close').onclick=()=>showPanel(null);$('studio-light').onclick=()=>{const open=$('light-menu').hidden;if(open){closeQuality();showPanel(null);toggleNav(false);$('light-menu').hidden=false;$('studio-light').setAttribute('aria-expanded','true')}else closeLight()};$('studio-quality').onclick=()=>{if($('studio-quality').disabled)return;const open=$('quality-menu').hidden;if(open){closeLight();showPanel(null);toggleNav(false);$('quality-menu').hidden=false;$('studio-quality').setAttribute('aria-expanded','true')}else closeQuality()};document.addEventListener('pointerdown',e=>{if(!$('light-control').contains(e.target))closeLight();if(!$('quality-control').contains(e.target))closeQuality()});
  $('two-doors').onclick=()=>command('tour:6');
  $('portal-walk').onclick=()=>{if(row?.id==='ep01'){showPanel(null);toggleNav(false);closeLight();return command(studio.readout?.freeWalking?'ep01:walk:stop':'ep01:walk:start')}return command('space:walk')};$('bagua-unfold').onclick=()=>command('unfold');$('film-prev').onclick=()=>stepCamera(-1);$('film-next').onclick=()=>stepCamera(1);$('native-close').onclick=async()=>{if(document.body.classList.contains('formal-shell')){const ok=await api()?.returnDirector?.();if(ok===false)toast('尚未返回导演，请重试。');}else api()?.toggleNativePanel?.(false);};$('studio-clean').onclick=()=>clean(true);$('studio-restore').onclick=()=>clean(false);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('quality-menu').hidden)closeQuality();else if(!$('light-menu').hidden)closeLight();else if(navOpen)toggleNav(false);else if(openPanel)showPanel(null);else if(document.body.classList.contains('studio-clean'))clean(false);else if(activePath||!$('pathBar').hidden)endPath()}else if(e.key.toLowerCase()==='h'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))clean(!document.body.classList.contains('studio-clean'))});
+ document.addEventListener('keydown',e=>{
+  if(row?.id==='ep08'&&['h','v','u','g'].includes(e.key.toLowerCase())){
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+   const child=epFrame()?.contentWindow;
+   if(child?.EP08?.ready)child.dispatchEvent(new child.KeyboardEvent('keydown',{key:e.key}));
+   return
+  }
+  if(e.key==='Escape'){if(!$('quality-menu').hidden)closeQuality();else if(!$('light-menu').hidden)closeLight();else if(navOpen)toggleNav(false);else if(openPanel)showPanel(null);else if(document.body.classList.contains('studio-clean'))clean(false);else if(activePath||!$('pathBar').hidden)endPath()}else if(e.key.toLowerCase()==='h'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))clean(!document.body.classList.contains('studio-clean'))});
  window.addEventListener('message',e=>{
   const f=epFrame();if(!f||e.source!==f.contentWindow||!['ep00','ep06'].includes(row?.id))return;
   if(e.data?.type===row.id+'-ready')api()?.refresh?.();

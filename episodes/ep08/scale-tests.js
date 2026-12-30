@@ -56,7 +56,7 @@ function testScale08(){
   previewScene(2);
   if(label==='key'){
    previewScene(11);
-   require(layout.flyOnly,'external view walkable');
+   require(layout.flyOnly&&roomID==='station'&&layout.terminal&&layout.keyRing,'exterior must use the live train and station');
    const start={...feet};
    keys.add('w');frameWalk(.05);keys.clear();
    require(!distance(feet,start),'fly camera moved actor')
@@ -82,7 +82,7 @@ function testScale08(){
  car.keyBase=round(P.y);
  car.floor=[-5.98,-3.7,-3.22,-2.92,-1.41].map(z=>down(U,0,.4,z));
  car.cushions=layout.coachSeats.map(({x,z})=>down(U,x,.88,z));
- require(car.eye>=1.45&&car.eye<=1.75&&car.walkWidth>.84,'car scale');
+ require(Math.abs(car.eye-1.68)<.0005&&car.walkWidth>=.90,'car scale');
  require(car.floor.every(y=>Math.abs(y)<.03),'coach sill');
  require(Math.abs(P.y-car.platformSeat)<.018,'floating key');
  require(car.opening>.84&&car.headroom>1.95&&car.walkWidth<=car.opening+.004,'train doorway');
@@ -100,9 +100,38 @@ function testScale08(){
  let classInfo=result.classroom;
  classCast=false;load('choice');
  let C=sample();const loc=layout.desks;
+ viewpoint();classInfo.eye=round(camera.position.y);
+ require(Math.abs(classInfo.eye-1.68)<.0005,'class eye level');
+ // Check world-space intersections between adjacent support bounds, including
+ // the internal links. Floor reference comes from the exposed slab by each foot.
+ const contacts=layout.bearings.map(({kind,chain})=>{
+  const boxes=chain.map(o=>new THREE.Box3().setFromObject(o,true));
+  const base=boxes[0],centre=base.getCenter(pt(0,0,0));
+  const floor=down(C,base.max.x+.056,.083,centre.z);
+  require(Number.isFinite(floor)&&Math.abs(floor)<.001,'floor reference '+kind);
+  require(Math.abs(base.min.y-floor)<.001,'grounding '+kind+' '+base.min.y);
+  for(let i=1;i<boxes.length;i++)require(boxes[i-1].intersectsBox(boxes[i]),'separated support '+kind+' '+i);
+  return round(Math.abs(base.min.y-floor)*1000)
+ });
+ classInfo.bearingCount=contacts.length;
+ classInfo.floorGapMM=Math.max(...contacts);
+ require(contacts.length===19,'missing support chain');
+ // The paired faces must meet within 0.1 mm. A model origin does not
+ // certify either the underside of the fitting or its mating surface.
+ function jointMM(chain,axis){
+  const bounds=chain.map(o=>new THREE.Box3().setFromObject(o,true));
+  return bounds.slice(1).map((b,i)=>{
+   const gap=(b.min[axis]-bounds[i].max[axis])*1000;
+   require(Math.abs(gap)<.1&&b.clone().expandByScalar(.0001).intersectsBox(bounds[i]),'joint '+axis+' '+gap);
+   return round(gap)
+  })
+ }
+ classInfo.clockJointsMM=jointMM(layout.clockJoints,'z');
+ classInfo.outerGalleryJointsMM=layout.postJoints.map(chain=>jointMM(chain,'y'));
+ require(classInfo.outerGalleryJointsMM.length===7,'seven outer supports');
  const board=layout.board.slice(),front=C(pt(0,2.39,-4),pt(0,0,-1))[0];
  require(!layout.bays&&layout.rosterStatus==='absent'&&!layout.doorPivots.length,'premature doors or roster');
- require(!stands(0,-4.73)&&stands(0,-4.49),'front tray clearance');
+ require([-2.6,0,2.6].every(x=>!stands(x,-4.73)&&stands(x,-4.49)),'front tray clearance');
  for(const side of [-1,1]){
   require(!stands(side*6.7,5.3)&&stands(side*6.58,5.3),'skirting intrusion');
   for(let j=0;j<=100;j++){
@@ -114,11 +143,11 @@ function testScale08(){
  classInfo.seats=loc.map(([x,z])=>down(C,x,.57,z+.686));
  classInfo.lectern=down(C,.165,1.30,-2.667);
  classInfo.aisles=[(loc[0][0]+loc[1][0])/2,(loc[1][0]+loc[2][0])/2].map(x=>corridor(x,loc[0][1]));
- require(classInfo.deskTops.length===6&&classInfo.deskTops.every(y=>y>.69&&y<.83),'desk height');
+ require(classInfo.deskTops.length===6&&classInfo.deskTops.every(y=>Math.abs(y-.769)<.002),'desk height');
  C=null;
- require(classInfo.seats.every(y=>y>.38&&y<.54),'chair height');
- require(classInfo.lectern>.89&&classInfo.lectern<1.23,'lectern height');
- require(classInfo.aisles.every(v=>v>.9),'classroom clearance');
+ require(classInfo.seats.every(y=>Math.abs(y-.46)<.003),'chair height');
+ require(Math.abs(classInfo.lectern-.992)<.002,'lectern height');
+ require(classInfo.aisles.every(v=>Math.abs(v-1.34)<.002),'classroom clearance');
  const all={choices:Array(6).fill('leave'),doors:Array(6).fill(true)};
  load('pass',0,6,all);
  let D=sample();
@@ -129,11 +158,18 @@ function testScale08(){
  classInfo.windowChecks=202;
  for(let k=0;k<6;k++){
   const x=doorX[k],z=returnZ08;
-  const w=gap(D,x,1.26,z),h=round(D(pt(x,.25,z),pt(0,1,0))[0]+.25);
+  const w=gap(D,x,1.26,z),sill=down(D,x,.25,z);
+  const clear=[-.45,0,.45].map(dx=>{
+   const y=down(D,x+dx,.25,z);
+   const head=D(pt(x+dx,.25,z),pt(0,1,0))[0]+.25;
+   return round(head-y)
+  });
+  const h=Math.min(...clear);
+  require(clear.every(v=>Math.abs(v-2.1)<.001)&&Math.abs(sill-.011)<.001,'threshold datums '+k+' '+[sill,...clear]);
   // With the leaf turned through ninety degrees its lever projects into the alcove.
   const leverLeft=round(D(pt(x,1.02,returnZ08+1.04),pt(1,0,0),1)[0]);
-  const open={width:w,height:h,openLeverToAxis:leverLeft};
-  require(w>.80&&w<1.65&&h>2&&h<3.12,'physical opening '+k);
+  const open={width:w,height:h,sill,clear,openLeverToAxis:leverLeft};
+  require(w>=.90&&w<1.65&&h>=1.9,'physical opening '+k);
   result.doors.push(open)
  }
  D=null;
@@ -141,7 +177,7 @@ function testScale08(){
   if(k)load('pass',k,6,all);
   const width=corridor(doorX[k],returnZ08+.09,true);
   const d=result.doors[k];d.walkWidth=width;
-  require(width>.76&&width<=Math.min(d.width,2*d.openLeverToAxis)+.002,'walk width '+k);
+  require(width>=.9&&width<=Math.min(d.width,2*d.openLeverToAxis)+.002,'walk width '+k);
   require(!issue('use')&&!stands(doorX[k],returnZ08+.09),'remote or early crossing');
   walk();require(issue('use')&&crossing,'crossing not armed');
   require(!issue('use')&&!setCamera(0),'crossing interrupted');

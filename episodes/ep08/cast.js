@@ -8,7 +8,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     [.99,'#22314b','#17232e','#519aba','#16202a','#ddaa89'],
     [1,'#f5e5c8','#ba936e','#d59769','#543127','#efba99'],
     [.934,'#251e29','#27212b','#c52736','#201c26','#e1a280'],
-    [1.035,'#c54b28','#464047','#ffc278','#96301e','#d99066'],
+    [1.035,'#ae5333','#464047','#edb978','#773725','#d99066'],
     [.96,'#23232d','#21222b','#c3b398','#28212a','#dda17d'],
     [1.015,'#a99e87','#484954','#e2ddcd','#282126','#dea580'],
     [.98,'#486a63','#514037','#dae1c7','#52423b','#c48961'],
@@ -21,13 +21,23 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     [.971,'#e8b573','#604640','#f2efcc','#483036','#e4ae8f']
   ][i];
   const holds=pose==='return'&&i<6?keepsake08(i,root,scale,skin):[];
-  const graduate=pose==='graduate', dine=pose==='dining', legs=[],arms=[];
-  // Cloth response uses the shared linear roughness and normal channels.
+  const ceremony=pose==='graduate',graduate=ceremony||pose==='arrival', dine=pose==='dining', legs=[],arms=[];
+  // Portrait materials are private. A shared skin or thread colour must not
+  // retag paint used on the set or in a keepsake.
+  function portrait(name,color,roughness,vertexColors=false){
+    return cached(materials,['cast',name,color,roughness,vertexColors].join('|'),()=>{
+      const m=new THREE.MeshStandardMaterial({color,roughness,vertexColors});
+      m.userData.finish=name;
+      return m
+    })
+  }
+  const complexion=portrait('castSkin',skin,.623);
+  const hairMat=portrait('castHair',hair,.558);
   function cloth(tint){
-    if(!textures.cloth?.normalMap)return paint(tint,.87);
     return cached(materials,'tailor'+tint,()=>{
-      const m=new THREE.MeshStandardMaterial({color:tint,roughness:.96,normalMap:textures.cloth.normalMap,roughnessMap:textures.cloth.roughnessMap});
-      m.normalScale.setScalar(.17);return m;
+      const m=new THREE.MeshStandardMaterial({color:tint,roughness:.971,
+        normalMap:textures.cloth?.normalMap||null,roughnessMap:textures.cloth?.roughnessMap||null});
+      m.normalScale.setScalar(.234);m.userData.finish='castCloth';return m;
     })
   }
   coat=cloth(coat);pants=cloth(pants);
@@ -46,7 +56,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
   torso.rotation.y=advance*.11;
   const half=slim?.159:broad?.196:.18, thick=slim?.85:broad?1.01:.94;
   function mesh(geom,color,p) {
-    const m=new THREE.Mesh(geom,typeof color==='string'?matOf(color):color);
+    const m=new THREE.Mesh(geom,color===skin?complexion:color===hair?hairMat:typeof color==='string'?matOf(color):color);
     m.castShadow=m.receiveShadow=true;
     p.add(m);return m;
   }
@@ -85,12 +95,12 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     const d=new V().subVectors(b,a), l=d.length(), f=group(a.x,a.y,a.z,p);
     f.quaternion.setFromUnitVectors(new V(0,1,0),d.normalize());
     // Ease the sleeve cap into the shoulder instead of overlapping two lobes.
-    const cap=m===coat&&r>.07;
+    const cap=m===coat&&(r>.07||pose==='sit'||pose==='stand'&&i===6)&&r>.064;
     const rows=cap?[[-.814*r,.235*r],[-.72*r,.48*r],[-.52*r,.743*r],[-.251*r,.905*r],[.09*r,.978*r],[l*.17,r],[l*.43,r*.92],[l*.61,(r+R)*.5]]:
       [[-.58*r,r*.56],[-r*.20,r*.92],[l*.14,r],[l*.43,r*.92],[l*.61,(r+R)*.5]];
     if(wrinkle) rows.push([l*.72,R*1.07],[l*.76,R*1.16],[l*.79,R*.98],[l*.84,R*1.12]);
     rows.push([l*.96,R],[l+.14*R,R*.89],[l+.38*R,R*.61]);
-    loft(f,m,rows,10);return [f,l];
+    loft(f,m,rows,cap&&(sit||i===6)?16:10);return [f,l];
   }
   function joint(p,mat,a,b,r) { return rod(a,b,r,mat,p); }
   function loop(p,m,x,y,z,r,t,sx=1,sy=1) {
@@ -138,7 +148,22 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     [1.195,slim?.142:.164,.111],[1.295,half,.132,.008],[1.39,half+.01,.117],
     [1.438,half,.10,-.006],[1.47,.128,.081],[1.482,.078,.068]
   ];
-  loft(torso,coat,jacketRows,16);
+  // Dye darkens in the underarm fold, below the hood and at the seat.
+  // Work in the original garment coordinates, before static batching.
+  const jacket=loft(torso,coat,jacketRows,16);
+  const shell=jacket.geometry.attributes.position;
+  const shades=new Float32Array(shell.count*3);
+  const gaussian=x=>Math.exp(-x*x);
+  for(let j=0;j<shell.count;j++){
+    const x=shell.getX(j),y=shell.getY(j),z=shell.getZ(j);
+    const underarm=gaussian((Math.abs(x)-half)/.038)*gaussian((y-1.29)/.135);
+    const back=z<0?gaussian(x/.132)*gaussian((y-1.389)/.078):0;
+    const crease=gaussian((y-.954)/.022)+.41*gaussian((y-1.092)/.038);
+    const value=1-.265*underarm-(i===2||i===5?.36:.096)*back-.127*crease;
+    shades.set([value,value,value],j*3)
+  }
+  jacket.geometry.setAttribute('color',new THREE.BufferAttribute(shades,3));
+  jacket.material=cached(materials,'yoke-'+i,()=>{const m=coat.clone();m.vertexColors=true;return m});
   // Follow the actual front contour, including the waist and shoulder folds.
   function front(x,y) {
     const k=jacketRows.findIndex(r=>r[0]>=y);
@@ -224,7 +249,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
       peb(torso,suit?'brass':trim,0,Y,front(0,Y)+(folded&&Y>1.25?.008:.003),.0045,.0045,.0023,10);
   }
   if(i<=5){
-    if(graduate&&i===0)for(const s of [-1,1]){
+    if(ceremony&&i===0)for(const s of [-1,1]){
       const pocket=box(.109*s,1.013,.083,.112,.115,.036,coat,.016,torso);
       pocket.rotation.set(0,s*.48,-s*.35);
       joint(torso,trim,[s*.066,1.048,.126],[s*.151,1.076,.079],.005);
@@ -246,6 +271,14 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     let elbow=new V(s*(half+.035),1.103,-.019-s*advance*.119);
     let wrist=new V(s*(half+.045),.852,.047-s*advance*.221);
     let palm=new V(s*(half+.046),.797,.061-s*advance*.234);
+    if(i===6&&pose==='stand'&&roomID==='class'){
+      // Rest the arms asymmetrically, preserving the shoulder–elbow and
+      // elbow–wrist lengths measured on the original standing rig.
+      const u=elbow.distanceTo(shoulder),l=wrist.distanceTo(elbow),m=palm.distanceTo(wrist);
+      elbow.set(.14*s,-1,-.095+s*.04).setLength(u).add(shoulder);
+      wrist.set(-.112*s,-1,.42+.1*s).setLength(l).add(elbow);
+      palm.set(-.19*s,-1,.15).setLength(m).add(wrist)
+    }
     if(sit){
       elbow.set(s*.222,1.10,.007);
       wrist.set(s*.137,1.046,.232);
@@ -265,10 +298,10 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
         elbow.set(.251,1.115,.055);wrist.set(.185,1.218,.292);palm.set(.156,1.218,.354);
       }
     }
-    if(graduate&&i===3&&s===-1){
+    if(ceremony&&i===3&&s===-1){
       elbow.set(-.304,1.141,-.078);wrist.set(-.398,.904,.001);palm.set(-.398,.85,.001);
     }
-    if(graduate&&i===0){
+    if(ceremony&&i===0){
       elbow.set(s*.246,1.133,-.109);wrist.set(s*.142,1.067,.085);palm.set(s*.103,1.017,.045);
     }
     if(receiving){
@@ -322,7 +355,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
       root.userData.grip=group(0,.07,0,hand);
     }
     if(graduate)arms.push({s,upper,lower,hand,shoulder,elbow,wrist});
-    const grip=presenting||waving||taking||receiving||dine&&s===-1||graduate&&(i===3&&s===-1||i===0);
+    const grip=presenting||waving||taking||receiving||dine&&s===-1||ceremony&&(i===3&&s===-1||i===0);
     peb(hand,skin,0,.046,0,.027,.059,.039);
     for(let j=0;j<4;j++){
       const len=[.047,.054,.052,.044][j];
@@ -337,7 +370,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
         joint(torso,'brass',a,a.map((q,k)=>q+(b[k]-q)*.05),.0045);
       }
     }
-    if(graduate&&i===3&&s===-1)root.userData.grip=group(-.397,.839,.001,torso);
+    if(ceremony&&i===3&&s===-1)root.userData.grip=group(-.397,.839,.001,torso);
     if(presenting||waving){
       const pos=presenting?[-.20,1.17,.54]:[-.315,1.50,.21];
       root.userData.bottle=prop(1,...pos,torso);
@@ -348,13 +381,25 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
   head.rotation.x=sit?.13:i===2?.115:0;
   if(pose==='collect'){root.userData.head=head;head.userData.live=true}
   head.rotation.y=[0,-.12,.055,-.084,.14,-.064,.01,.084,-.063,.021,.12,-.25,-.23,-.21,.19,-.16][i];
+  if(pose==='sit'&&roomID==='class'&&i<6){
+    // Eye-line to the lecturer or the centre of the written choice. Share
+    // large turns with the shoulders, keeping the hips on the seat.
+    const writing=i===1||i===2||i===4;
+    const dx=(writing?0:1.38)-x,dz=(writing?-4.99:-3.253)-z;
+    const aim=Math.atan2(-dx,-dz);
+    torso.rotation.y=clamp(aim*.29,-.18,.18);
+    head.rotation.y=aim-torso.rotation.y;
+    const eyes=(1.522+.106-drop)*scale;
+    head.rotation.x=-Math.atan2((writing?1.99:1.564)-eyes,Math.hypot(dx,dz));
+    head.rotation.z=[.029,-.044,.026,.051,-.031,-.046][i]
+  }
   // The orbit, cheek, nose, mouth and chin share a single surface. Profile
   // measurements below are in mm from the underside of the jaw. Local +Z faces out.
   const elder=i>=6&&i!==7, crop=i===1, swept=[0,6,8,10,13].includes(i);
   const jaw=[.98,1.08,.945,.95,.887,1.03,.935,1.04,1.13,.995][i]??(slim?.925:1.01);
   const eyeY=[108,105,110,103,108,106,109,108,104,104][i]??(slim?104:107);
   const eyeX=[31.5,33,31.2,31.6,30,31.6,31.4,32.5,33,32][i]??32;
-  const smile=holds.length?.2:graduate&&i===3?1.05:[3,5,7,8,9,13,14,15].includes(i)?.77:.17;
+  const smile=holds.length?.2:ceremony&&i===3?1.05:[3,5,7,8,9,13,14,15].includes(i)?.77:.17;
   const profile=[
     [-1,0,44,44],[0,18,70,16],[3,29,82,8],[9,39,85,0],[16,49,85,-8],[23,56,84,-19],
     [32,62,88,-31],[43,66,90,-46],[55,68,88,-59],[65,70,87,-70],
@@ -397,11 +442,10 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     if(colors.length)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
     g.setIndex(indices);g.computeVertexNormals();return mesh(g,mat,parent)
   }
-  const tint=(name,roughness)=>cached(materials,'portrait-'+name,()=>
-    new THREE.MeshStandardMaterial({vertexColors:true,roughness}));
+  const tint=(name,roughness)=>portrait(name,0xffffff,roughness,true);
   const warmth=new THREE.Color(skin);
   const levels=[-1,0,3,9,16,23,30,36,39,42,46,50,55,59,62,65,68,71,74,78,83,88,93,98,101,104,107,110,113,117,121,127,133,139,149,157,169,179,190,201,218,227,230];
-  patch(head,tint('skin',.69),72,levels.length-1,(u,v)=>{
+  patch(head,tint('castSkin',.623),72,levels.length-1,(u,v)=>{
     const y=levels[Math.round(v*(levels.length-1))],a=pi*(u*2-1)-.44*Math.sin(pi*(u*2-1)),s=Math.sin(a),c=Math.cos(a);
     const [w,f,b]=at(y),x=w*s,d=Math.abs(x);
     const z=c>0&&w>0?depth(x,y):b+(f-b)*.5*(1+c);
@@ -409,8 +453,10 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     const shade=1-.26*socket-.27*fall(d/19,(y-61)/3)-.08*fall(d/16,(y-31)/5)
       -.17*fall(d/90,(y-165)/14)-.11*fall((d-65)/9,(y-50)/30);
     const rose=fall((d-44)/21,(y-84)/14)+.8*fall(x/15,(y-70)/9);
+    const temple=fall((d-63)/12,(y-124)/32),chin=fall(x/39,(y-18)/11);
+    const pigment=1-.077*temple-.049*chin;
     return [x,y,z,
-      warmth.r*shade*(1+.056*rose),warmth.g*shade*(1-.18*rose),warmth.b*shade*(1-.14*rose)]
+      warmth.r*shade*pigment*(1+.051*rose),warmth.g*shade*pigment*(1-.153*rose),warmth.b*shade*pigment*(1-.121*rose)]
   });
   // Camera targets stay in the moving head frame even when the lids blink.
   head.userData.eyes=[-1,1].map(s=>[s*eyeX*.001,(eyeY+1.6)*.001,(depth(s*eyeX,eyeY+1.6)+4.8)*.001]);
@@ -438,7 +484,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
       const h=(i===4?1.54:i===8?.77:1.16)*q*s+(v*(elder?8.3:slim?9.7:8.94)-3.42)*span;
       return [x,h,depth(x,eyeY+h)+2.26+2.6*span*Math.sin(v*pi)]
     };
-    patch(lids,tint('eyes',.3),36,9,(u,v)=>{
+    patch(lids,tint('castEye',.235),36,9,(u,v)=>{
       const [x,y,z]=shape(u,v),r=Math.hypot(x-X+s*.56,y-1.64);
       const F=.5+.47*Math.sin(pi*u)-.29*v;
       const a=r<2.9||r>5.22&&r<6.05?[.009,.006,.005]:r<6?[.085,.046,.033]:[.80*F,.72*F,.67*F];
@@ -462,16 +508,35 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
   }
   // Sculpt the fringe as tapered overlapping locks following the part. Raised
   // ridges and varying roughness separate the hair from the skin under side light.
-  const hairMat=paint(hair,.78),sheen=new THREE.Color(hair);
-  loft(head,hairMat,[[.045,.061,.047,-.05],[.091,.079,.069,-.043],[.144,.087,.084,-.025],[.181,.084,.101,-.01],[.207,.075,.092,-.011],[.232,.057,.062,-.016],[.242,.031,.038,-.017],[.244,.005,.012]],26);
+  const sheen=new THREE.Color(hair),hairTint=tint('castHair',.558);
+  // Follow the original eight head sections. Taper the hairline into the
+  // nape and open narrow channels between strands without enlarging the head.
+  const rings=[[.045,.061,.047,-.05],[.091,.079,.069,-.043],[.144,.087,.084,-.025],[.181,.084,.101,-.01],[.207,.075,.092,-.011],[.232,.057,.062,-.016],[.242,.031,.038,-.017],[.244,.005,.012]];
+  const sectors=104,cap=loft(head,hairTint,rings,sectors);
+  const scalp=cap.geometry.attributes.position,dye=new Float32Array(3*scalp.count);
+  for(let j=0;j<scalp.count;j++){
+    const row=Math.floor(j/sectors),v=row/(rings.length-1),a=2*pi*(j%sectors)/sectors;
+    const comb=a+.127*v+.022*Math.sin(a*5+v*3+i);
+    const streak=Math.cos(19*comb+Math.sin(4*comb))+.48*Math.sin(37*comb+v*1.53);
+    const groove=Math.min(1,Math.max(0,streak*.82));
+    const notch=.00158*groove*(1-v*v);
+    const line=row===0?.004+.0028*Math.sin(5*a)+.0056*groove:0;
+    scalp.setXYZ(j,scalp.getX(j)-notch*Math.sin(a),scalp.getY(j)+line,scalp.getZ(j)-notch*Math.cos(a));
+    const tone=(.79+.21*Math.sin(pi*v))*(1-.27*groove+.093*Math.sin(9*comb+i));
+    dye.set([sheen.r*tone,sheen.g*tone,sheen.b*tone],3*j)
+  }
+  cap.geometry.setAttribute('color',new THREE.BufferAttribute(dye,3));
+  cap.geometry.computeVertexNormals();
   if([2,3,4,9,12,13,15].includes(i)){
     const long=i===3||i===15, blunt=i===4||i===13;
     const len=long?.17:i===2?.088:blunt?.035:.06;
-    patch(head,tint('locks',.78),68,10,(u,v)=>{
-      const a=(.51+u*.98)*pi, edge=2.2*Math.cos(50*pi*u)+2*Math.sin(27*pi*u);
+    patch(head,hairTint,106,12,(u,v)=>{
+      const wave=u+.008*Math.sin(14*u+2*v+i)+.0033*Math.sin(47*u-3*v);
+      const a=(.51+u*.98)*pi, edge=1.62*Math.cos(42*pi*wave)+1.23*Math.sin(73*pi*wave);
       const r=86+edge+9*(1-v)-11*v**6,x=r*Math.sin(a),z=(r+5)*Math.cos(a)-14;
-      const y=-len*1000+(len*1000+177)*v+edge*2*(1-v);
-      const tone=1+.12*edge;
+      const taper=(1-v)**5*(long?1:.48)*(7.8+6.3*Math.sin(29*u+i)+3.2*Math.sin(63*u)+5.8*Math.cos(13*u-i));
+      const y=-len*1000+(len*1000+177)*v+edge*1.94*(1-v)+taper;
+      const tone=(.86+.16*Math.sin(v*pi))*(1+.115*edge+.11*Math.sin(57*wave));
       return [x,y,z,sheen.r*tone,sheen.g*tone,sheen.b*tone]
     }).material.side=THREE.DoubleSide;
     for(const s of [-1,1])for(let n=0;n<4;n++){
@@ -486,8 +551,8 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     const tipY=(crop?170:swept?161:140)-edge**3*36+17*fall(gap/.27)+5.5*Math.sin(j*13.3);
     const tipX=81*v+(crop?0:3.5*Math.sin(j*3.61));
     const base=part*68+v*42;
-    const lockMat=i===4&&j===5?paint('#932831',.66):
-      paint('#'+sheen.clone().multiplyScalar(1.04+.17*Math.sin(2.6*j)).getHexString(),.76+.05*Math.cos(2.68*j));
+    const tint=i===4&&j===5?'#932831':'#'+sheen.clone().multiplyScalar(1.04+.17*Math.sin(2.6*j)).getHexString();
+    const lockMat=portrait('castHair',tint,.558);
     const rows=[];
     for(let k=0;k<=9;k++){
       const q=k/9,arc=Math.sin(pi*q),x=tipX*(1-q)+base*q+h*10.1*arc;
@@ -558,7 +623,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     root.userData.walk=(d,weight,look,tilt)=>{
       const step=.528*scale, phase=d/step,beat=phase%1;
       const liftHip=(.006+.05*(2*beat-1)**2)*weight;
-      torso.position.y=i===3?0:-liftHip;
+      torso.position.y=ceremony&&i===3?0:-liftHip;
       head.rotation.y=yaw0+look;head.rotation.x=tilt+(i===2?.105:0);
       for(const leg of legs){
         const {s,upper,k,thigh,shin,lt,l,shoe,shadow,ankle,footZ}=leg;
@@ -578,7 +643,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
         shin.position.copy(k);shin.quaternion.setFromUnitVectors(axis,ankle.clone().sub(k).normalize());
       }
       for(const {s,upper,lower,hand,shoulder,elbow,wrist} of arms){
-        if(i===0||i===3&&s===-1)continue;
+        if(ceremony&&(i===0||i===3&&s===-1))continue;
         const angle=s*.34*Math.cos(pi*phase)*weight;
         const v=elbow.clone().sub(shoulder).applyAxisAngle(new V(1,0,0),angle);
         upper.quaternion.setFromUnitVectors(axis,v.clone().normalize());
@@ -590,6 +655,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
       }
     };
   }
+  if(pose==='arrival')root.userData.arrivalRig={body,torso,head,arms,legs,scale};
   return root;
 }
 
@@ -987,23 +1053,46 @@ function prop(index,x,y,z,parent=world,marks=0) {
     shade(0,0,closed?.36:.7,.43,.0005,p);
   }
   if(index===7){
-    hoop(.027,.0024,'chrome',0,.006,0);
-    hoop(.026,.0015,'steel',0,.009,0);
-    for(let k=0;k<5;k++){
-      const a=k*.67-1.34;
-      const key=group(.027*Math.sin(a),.00281+k*.00008,.027*Math.cos(a),p);
-      key.rotation.y=a;
-      const m=['brass','steel','chrome','brass','steel'][k];
-      hoop(.0105,.00295,m,0,0,.002,key);
-      box(0,0,.017,.016,.005,.011,m,.002,key);
-      const len=[.047,.035,.05,.037,.045][k];
-      box(0,0,.017+len*.5,.007,.004,len,m,.001,key);
-      box(-.002,.002,.017+len*.5,.002,.001,len,'rubber',0,key);
-      for(let j=0;j<4;j++){
-        box(.003+.001*((j+k)%3),0,.014+len-.005*j,.005+.002*((j+k)%3),.003,.003,m,.0006,key);
-      }
+    // A split ring, five independent oval links, pierced bows and cut
+    // blades. Local y=0 is the underside of the keys, not the wire centre.
+    const nickel=paint('#d0c8bc',.236,.922);nickel.envMapIntensity=1.67;
+    for(const [y,angle] of [[.0056,0],[.0083,pi]]){
+      const loop=object(new THREE.TorusGeometry(.027,.00134,10,80,pi*1.93),nickel,0,y,0);
+      loop.rotation.set(pi/2,0,angle+.37)
     }
-    shade(0,.025,.21,.155,.00035,p);
+    for(let k=0;k<5;k++){
+      const a=[-1.403,-.684,-.035,.684,1.33][k],key=group(0,0,0,p);
+      key.rotation.y=a;
+      const link=object(new THREE.TorusGeometry(.0054,.0006,8,38),nickel,0,.006,.0302,key);
+      link.rotation.y=pi/2;
+      const alloy=paint(['#cc9a56','#c9bda8','#d0cabe','#e3b063','#a5aab2'][k],.286+.027*k,.864);alloy.envMapIntensity=1.56;
+      const shape=new THREE.Shape(),L=[.082,.076,.092,.087,.079][k],b=.00027,h=.00243;
+      shape.moveTo(-.0041,.0292);
+      shape.lineTo(.0041,.0292);shape.quadraticCurveTo(.0114,.0296,.0114,.0382);
+      shape.lineTo(.0114,.042);shape.lineTo(.0063,.0485);shape.lineTo(.0046,.049);
+      shape.lineTo(.0046,.053);shape.lineTo(.00365,.054);
+      const cuts=[[3,1,2,0,2],[2,2,1,3,1],[3,2,1,0,1,2],[0,2,0,3,2],[0,2,1,1,3]][k];
+      cuts.forEach((d,j)=>{
+        const z=L-.0035-(cuts.length-1-j)*.0041;
+        shape.lineTo(.00365,z-.00188);
+        shape.lineTo(.0029-d*.00078,z);
+        shape.lineTo(.00365,z+.00179)
+      });
+      shape.lineTo(.0012,L);shape.lineTo(-.0025,L);shape.lineTo(-.0041,L-.0026);
+      shape.lineTo(-.0041,.053);shape.lineTo(-.0057,.052);shape.lineTo(-.0057,.0486);
+      shape.lineTo(-.0114,.042);shape.lineTo(-.0114,.037);
+      shape.quadraticCurveTo(-.0114,.0302,-.0041,.0292);
+      const hole=new THREE.Path();hole.absarc(0,.0344,.00391,0,2*pi,true);shape.holes.push(hole);
+      const cut=new THREE.ExtrudeGeometry(shape,{depth:h,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:12});
+      const blank=object(cut,alloy,0,h+b,0,key);blank.rotation.x=pi/2;
+      const face=h+b*2;
+      for(const side of [-1,1]){
+        const ridge=box(-.00196+side*.00089,face+.00016,(L+.048)/2,.00056,.00033,L-.053,alloy,.000105,key);
+        ridge.rotation.z=.072*side
+      }
+      for(let j=-1;j<2;j++)box(0,face+.00014,.0418+.0018*j,.015-.0016*(j+1),.00029,.00063,alloy,.00012,key);
+    }
+    if(renderer.cpu)shade(0,.025,.174,.135,.00035,p);
   }
   return p;
 }
@@ -1018,7 +1107,8 @@ function packGraduation08(anchors){
     const scan=o=>{
       if(o!==root&&roots.has(o))return;
       if(o.isMesh&&!o.material.transparent&&!o.material.map&&!o.geometry.attributes.color){
-        const k=o.material.metalness>.3?'metal':o.material.normalMap?'woven':o.material.roughness>.72?'fibre':'matte';
+        const k=o.material.userData.finish?.startsWith('cast')?o.material.userData.finish:
+          o.material.metalness>.3?'metal':o.material.normalMap?'woven':o.material.roughness>.72?'fibre':'matte';
         if(!items.has(k))items.set(k,[]);
         items.get(k).push(o);
       }

@@ -49,6 +49,15 @@ function testNavigation08(){
  }
  load('arrival');
  load('key');
+ // Thin tibia, shoulder and head obstructions must stop a long sweep in
+ // both directions. The 11 mm sill and the 2.10 m lintel are clear.
+ const low={x:-.48,z:-5.35},high={x:.48,z:-5.35};
+ assert(segment(low,high),'interior sweep baseline');
+ for(const [bottom,top,blocked] of [[0,.011,false],[.02,.023,true],[1.25,1.41,true],[1.89,2.3,true],[2.1,3,false]]){
+  block(0,-5.35,.004,1,bottom,top);
+  assert(segment(low,high)!==blocked&&segment(high,low)!==blocked&&stands(0,-5.35)!==blocked,'swept cylinder band '+bottom);
+  obstacles.pop()
+ }
  const benchA={x:-2.609398072492332,z:-1.5644195186672736},benchB={x:-.5293980724923317,z:-.13441951866727342};
  assert(!segment(benchA,benchB)&&!segment(benchB,benchA),'bench corner missed');
  walkFrom(-5.859398072492332,-1.5644195186672736);
@@ -69,7 +78,7 @@ function testNavigation08(){
  }
  const all={choices:Array(6).fill('leave'),doors:Array(6).fill(true)};
  load('pass',0,6,all);
- threshold({x:doorX[0],z:returnZ08+.89});
+ threshold(layout.returnExit);
  const returned={...all,passed:[0,1,2,3,4,5],exited:6,invited:true,marks:Array(6).fill(true)};
  load('withdraw',6,6,{...returned,seventh:true});
  threshold({x:0,z:5.06});

@@ -2,30 +2,72 @@
 
 [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep08)　[独立场景](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/)　[镜头对照和动作近景](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html)　[资产与依赖](asset-manifest.json)　[走位记录](routes.json)
 
-**V7.4.2 三维排演 R5**　[直接从教室试排](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=5&take=class)　[按人物看路线](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html#routes)　[R4 完整历史](https://github.com/toinhaandrade637-wq/otherworld-player/tree/22da3214a8783b149e38a31008c6393cbacd06be/episodes/ep08)　[R3 完整历史](https://github.com/toinhaandrade637-wq/otherworld-player/tree/4caae27eec363ea4ba30ffda1a40e636235bce2e/episodes/ep08)
+## R7 环境排演版
+
+[云上站台](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/?pureScene=1&scene=11)　[会客舱](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/?pureScene=1&scene=0&shot=1)　[毕业教室](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/?pureScene=1&scene=8)　[单独试排第一次返回](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/?take=class)　[全程互动](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/?v=7)
+
+![R7 · 云上站台，实机 WebGL 2](stills/r7/station.webp)
+
+| 会客舱 | 毕业教室 |
+| --- | --- |
+| ![会客舱](stills/r7/cabin.webp) | ![白天从后排望向黑板](stills/r7/gi-on.webp) |
+| ![下车](stills/r7/platform.webp) | ![无人街的六面屏幕](stills/r7/street.webp) |
+| ![日间课桌](stills/r7/desktop.webp) | ![归途区](stills/r7/doors.webp) |
+
+本版按 V7.4.2 排演。从三节贯通车厢依次走到长椅、站牌、无人城的早餐铺与六面预告屏。各自进入生活，第一次回教室作选择，离开者回去告别。第二次集合后按本人决定开门。钥匙在站台触发查看，归途区只认本人的门权。徐主任有第七个位置。人物沿用排演模型，正式模型、表情和逐指交接留到下一阶段。其余历史图保留用于对照。
+
+[米制平面](plan.svg) · [制作与核验记录](GATES.md) · [实机复核页](review.html) · [R7 帧指标与检测数据](verification-r7.json) · [R6 历史记录](verification.json) · [R5 源码](https://github.com/toinhaandrade637-wq/otherworld-player/tree/7dd9510/episodes/ep08)
+
+## 启动与操作
+
+在仓库根目录运行 `python3 -m http.server 8080`。本机打开 `/episodes/ep08/?pureScene=1&scene=8` 看日间教室，或打开 `/episodes/ep08/?take=class` 试排首次返回。首页使用 `/?pureScene=1#ep08`。人物可通过按钮、H、兼容键 V 或 `window.__WORLD__.setPureScene(true)` 控制。U 收起界面。G 切换间接光。WASD 或方向键走动，拖动环视，滚轮改视场角。开场可以暂停或两倍速跟拍。系统会在七人落位后交回林序的视角。
+
+设置内可查看绘制缓冲实际尺寸。性能档和精细档均按视口 1 倍绘制，性能档跳过镜面和景深。原生按设备像素比绘制。4K 档直接绘制 3840 × 2160 或竖向 2160 × 3840，视口比例不同时留边。`window.__WORLD__.inspect()` 返回全部通道的绘制计数。缓冲和图像估算排除了部分离屏目标和浏览器驱动。浏览器未暴露驱动显存计数器。
+
+离线重建漫反射场需要 Embree 4、C++17、OpenMP、ImageMagick 和 Playwright。可在本目录运行以下命令。验收截图脚本还需要 Pillow。
+
+```bash
+g++ -std=c++17 -O3 -fopenmp bake.cpp -lembree4 -o /tmp/ep08-bake
+python3 bake.py --baker /tmp/ep08-bake
+python3 test_browser.py --cpu --case train --case flow --case pure --case studio --case portals
+python3 test_browser.py --cpu --case scale --case life --case arrival --case framing
+python3 test_audio.py
+python3 test_frames.py --width 1920 --shots station exterior platform cabin street --out /tmp/r7Boutside
+python3 test_frames.py --width 1920 --shots gi-off gi-on pov desktop grazing cast empty restored doors --stress 6 --out /tmp/r7Broom
+python3 test_frames.py --width 1920 --quality fast --shots cast --stress 8 --out /tmp/ep08-fast
+python3 test_frames.py --width 1920 --shots sea water campus vase --out /tmp/ep08-outside
+python3 test_frames.py --width 960 --shots grazing cast --restore-check --out /tmp/ep08-reset
+python3 test_frames.py --width 1280 --quality 4k --shots desktop --out /tmp/ep08-uhd
+```
+
+运行 `python3 verify_r7.py` 和 `python3 verify_evidence.py`（历史记录） 可核对照片尺寸、资产摘要、相机记录、声轨和性能统计。加上 `--raw` 和原始拍摄目录可重算 PNG 摘要。仓库只收录查看副本及原始摘要，缺少原始缓冲时无法重新判断像素。
+
+上述测试默认使用浏览器选择的设备。需要强制 ANGLE 软件渲染时，为 test_frames.py 加上 `--swiftshader`。判读帧率以连续摇镜的 completedFPS 和 completedP95Ms 为准。中断测试会在本次无头测试的标签页主动丢失一次图形上下文，核对恢复事件绘出的第一帧。
+
+旧入口 `?scene=11` 在同一套列车、站台和无人城中选择 13、14、0、16 号机位，外景不提供步行起点。
 
 ## 一键看空景
 
-[日间教室](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=5&scene=8&empty=1)　[归途门区](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=5&scene=12&empty=1)　[海边反射](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=5&scene=7&shot=4&empty=1)　[前排人像](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=5&scene=8&shot=12&lens=close)
+[日间教室](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=7&scene=8&pureScene=1)　[归途门区](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=7&scene=12&pureScene=1)　[海边反射](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=7&scene=7&shot=4&pureScene=1)　[前排人像](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/index.html?v=7&scene=8&shot=12&lens=close)
 
-点顶栏「隐藏人物」或按 **V**，再次点击或按键恢复。**H** 单独收起或恢复界面。两种开关互相独立。隐藏状态跨场景保留至刷新。导出的 PNG 采用当前人物开关，画面不带操作栏。
+点顶栏「纯场景模式」或按 **H**（兼容 **V**），再次点击或按键恢复。**U** 单独收起或恢复界面。两种开关互相独立。隐藏状态跨场景保留至刷新。导出的 PNG 采用当前人物开关，画面不带操作栏。
 
 | 归途区 · 保留随身物件 | 同机位 · 隐藏人物 |
 |---|---|
 | ![重聚](stills/return.webp) | ![门区空景](stills/return-empty.webp) |
 | ![校园](stills/campus.webp) | ![校园空景](stills/campus-empty.webp) |
 
-隐藏覆盖群演、手持物、脚下接触影和镜面中的人物。固定桌椅、桌上未拿走的物件、照片、工作室的人台和黑板字保留。它只改变绘制结果，原有人物占用的位置仍会阻挡行走，观察计时也继续。空站台按剧情本来无人，可在设置内安排群演。
+隐藏覆盖群演、手持物、脚下接触影和镜面中的人物。固定桌椅、桌上未拿走的物件、照片、工作室的人台和黑板字保留。人物声道同步静音，保留环境和物件声。原有人物占用的位置仍会阻挡行走，观察计时也继续。车中七人登上站台后进入无人城。
 
 ## 同一间教室，两次返回
 
-![从后排看黑板](stills/first.webp)
+![第一次返回](stills/r7/cast.webp)
 
 从制作台的「场景」选择「单独试排教室」，可从第一次返回开始。进度和选项独立，随时能从「场景」结束试排并返回原位置。新开独立链接时，原进度为站台开场。要走完整叙事，选「从车厢出发」。自由勘景不记录剧情动作。
 
 | 讲台方向 | 转身朝后 |
 |---|---|
-| ![日景](stills/classroom.webp) | ![归途区](stills/hall.webp) |
+| ![日景](stills/r7/gi-on.webp) | ![归途区](stills/r7/doors.webp) |
 | ![点名册与红笔](stills/register.webp) | ![各自带回的物件](stills/return.webp) |
 
 ### 空间决定怎样行动
@@ -47,15 +89,15 @@
 
 ### 角色尺度和碰撞核验
 
-下表单位为米。数值来自 [scale-tests.js](scale-tests.js) 在 Three.js 网格上发射射线、测量包围盒及查询行走控制器。尺寸为本次数字布景设计值，参考图没有提供施工尺寸。具体读数见 [routes.json](routes.json) 中的 scale。
+下表单位为米。数值来自 [scale-tests.js](scale-tests.js) 在 Three.js 网格上发射射线、测量包围盒及查询行走控制器。尺寸为本次数字布景设计值，参考图没有提供施工尺寸。R6 实测值见 [verification.json](verification.json) 中的 tests。
 
 | 位置 | 量得的数值 | 对玩法的影响 |
 |---|---|---|
-| 七人和相机 | 身高约 1.65–1.83，眼高 1.60 | 第一人称脚点与取景机位独立 |
+| 七人和相机 | 身高约 1.65–1.83，眼高 1.68 | 第一人称脚点与取景机位独立 |
 | 车门中段 | 宽约 1.885，高约 2.13，可通行宽 1.86 | 门尚未完全打开时禁止穿越 |
-| 车厢和长椅 | 软座中心约 0.463，钥匙锚点 0.451，旁侧座面约 0.451 | 检查 6 个主座、接驳板与钥匙支撑高度 |
+| 车厢和长椅 | 软座中心约 0.463，钥匙锚点和承托面 0.450 | 检查 18 个主座、接驳板与钥匙支撑高度 |
 | 课桌和椅子 | 桌 0.769，椅 0.460，讲台 0.992 | 两条纵向通道各宽 1.34 |
-| 六扇门 | 宽约 1.182，高约 2.59 | 开门把手距轴线 0.532，碰撞通道宽 1.052，人物直径 0.52 |
+| 六扇门 | 框内宽约 1.247，净高 2.100 | 开门把手距轴线 0.532，碰撞通道宽 1.052，人物直径 0.52 |
 | 赛道 | 标线内侧距离 59.947，内宽 1.173 | 以 60 米、1.22 米分道设计，实测内侧扣除漆线 |
 
 - 修正 R2 勘景后在车门处后退、长椅旁转身、讲台前丢失焦距及出校队列回跳。分别在长椅、接驳处、签名站位和校门口保存后再返回，比较视角、位置和队列。
@@ -79,12 +121,12 @@
 - 角色头部、眼睑随时间轻微活动，手掌和道具仍保持固定接触。阿野越线后交水，陈默的手持话筒与台面状态衔接，周之之在房门口和两位家长对话并分别发消息。程希的外套只保留当前阶段的摆位，纪衡的日历字迹与手机提示分开触发。
 - 第一次手势之后启用 Web Audio。公交、门口及海风随距离和镜头方向改变声量与声像，脚步按行走距离与表面切换。设置内可关闭现场音效。声音由滤波噪声与包络合成，未加入对白录音或配乐。
 
-精细档使用高动态范围环境反射、平面倒影、深度采样接触阴影和轻微高光扩散。流畅档关闭屏幕空间后处理与倒影。CPU 兼容模式保留同一套网格和走位，简化材质、光照和透明效果。可在[审片页](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html)拖动比较教室 R4 与 R5 的同机位夜景、两个时刻、灰模及群像开关。R2 留存在 [R2 历史提交](https://github.com/toinhaandrade637-wq/otherworld-player/tree/bb1adb5b45fd7f32d3551fba5dd94a966ff8d2d2/episodes/ep08)。
+精细档使用高动态范围环境反射、平面倒影、深度采样接触阴影和轻微高光扩散。性能档关闭屏幕空间后处理与倒影。CPU 兼容模式保留同一套网格和走位，简化材质、光照和透明效果。可在[审片页](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html)拖动比较教室 R4 与 R5 的同机位夜景、两个时刻、灰模及群像开关。R2 留存在 [R2 历史提交](https://github.com/toinhaandrade637-wq/otherworld-player/tree/bb1adb5b45fd7f32d3551fba5dd94a966ff8d2d2/episodes/ep08)。
 
 ## R2 历史修改
 
 - **从车厢到六扇门。** 在座椅、门边与接驳处检查人体比例，补上座面缝线、扶手、车身密封条、早食铺食物和蒸汽。城中窗格按楼层变化。原先入口的亮色遮挡面盖住了生活预览，现让六扇门内的画面与横屏一一对应。
-- **云层和反射。** 重新计算云层遮光，调整建筑立面、玻璃和地面受光。精细模式在支持浮点颜色附件的 WebGL 2 设备上增加随相机更新的地面反射。流畅档和灰模不执行该反射，不同档次的倒影会有差异。
+- **云层和反射。** 重新计算云层遮光，调整建筑立面、玻璃和地面受光。精细模式在支持浮点颜色附件的 WebGL 2 设备上增加随相机更新的地面反射。性能档和灰模不执行该反射，不同档次的倒影会有差异。
 - **操作后的镜头。** 首轮行动完成后能看到阿野接到的水瓶、陈默手里的话筒、周之之门外的两碗汤和程希剪过的内衬。纪衡写下的「空着」随时间褪去。人物和近景依剧情状态切换，部分动作使用剪辑。
 - **群像调度。** 教室连续排演默认显示群像。发起邀请时各人从自己的站位到讲台，签名或拒绝后让出讲台，回到自己的位置。决定离开的人分别操作门把，再逐人过门。毕业场的六人从两侧穿过校门，跟拍相机沿中间通道走到门外。
 - **路口和障碍。** 修复部分斜向走近长椅、工台等障碍时被边角卡住的问题。沿整段路线检查人物圆盘。生活入口、归途门、观察前退出线、校门都要走近并确认，跨过门槛才结束该段。
@@ -95,18 +137,18 @@ R2 原审片页与截图保存在 [R2 历史版本](https://github.com/toinhaand
 
 - 拖动画面环视，滚轮调焦距。WASD、方向键或触屏摇杆控制步行。切换机位只调整相机。「回到脚下」返回人物位置。
 - 在动作按钮上点「走近」，按人物可达路线移动，到位后再操作道具。走动时可停下或接管方向。单个可用动作支持 E 键。出现个人选择时请直接点选。
-- 设置内可看俯视路线图、灰模对照、画质档、现场音效及部分场景的群像站位。H 隐藏界面，制作台右上角相机输出实时 PNG。页面只在本次运行保存排演进度，刷新、切换集数或关闭页面会重置。
+- 设置内可看俯视路线图、灰模对照、画质档、现场音效及部分场景的群像站位。U 隐藏界面，制作台右上角相机输出实时 PNG。页面只在本次运行保存排演进度，刷新、切换集数或关闭页面会重置。
 - 本地请从仓库根运行 `python3 -m http.server 8080`，再打开 [制作台](http://localhost:8080/#ep08)。优先使用 WebGL 2。如果没有可用的 WebGL 2 上下文，会切到 CPU 绘制。两者需要同仓库的共享贴图与引擎。可在无外网时从本地 HTTP 运行。
 
 ## 调度和尺度
 
 使用本集 V7.4.2 分场、游戏规则、项目文档及 13 张制作参考。采用云海、白色弧面站体、金属窗肋、橙色座面、玻璃教室和六扇窄门的构图。概念图中的旧流程没有并入本版。没有公开原始文档及参考图压缩包。
 
-场景按米建立，Y 向上。视高 1.60 米，行走圆盘半径 0.26 米。站台的 +Z 通向城中，桌面标高 0.77 米，讲台 0.99 米，门把约 1.02 米。云站和城中共享连续地面。六段生活与教室通过剧情切场连接，分别使用局部坐标。60 米直道、1.22 米分道、房间尺寸和人物尺度均为本次排演的设计值。
+场景按米建立，Y 向上。视高 1.68 米，行走圆盘半径 0.26 米。站台的 +Z 通向城中，桌面标高 0.77 米，讲台 0.99 米，门把约 1.02 米。云站和城中共享连续地面。六段生活与教室通过剧情切场连接，分别使用局部坐标。60 米直道、1.22 米分道、房间尺寸和人物尺度均为本次排演的设计值。
 
 | 场景 | 调度要点 | 实时机位 |
 |---|---|---:|
-| 列车、站台与无人城 | 中门、接驳板、站牌、钥匙、早食铺、自动公交、校钟、六联屏与入口 | 9 |
+| 列车、站台与无人城 | 三节车厢、驾驶室、接驳板、站牌、钥匙、早食铺、自动公交、校钟、六联屏与入口 | 14 |
 | 林序的饭厅 | 三只碗、挑鱼、复位、吃完、从桌边到水池 | 6 |
 | 阿野的跑道 | 两次起跑、越线交水、前排长椅和水瓶 | 4 |
 | 陈默的发布厅 | 署名屏、话筒、熄屏、作品页 | 4 |
@@ -136,7 +178,7 @@ R2 原审片页与截图保存在 [R2 历史版本](https://github.com/toinhaand
 
 工作台、提灯、扳手和两位街廊居民是对规则中「灯和工具」的排演设计。默认演示居民接手。在徐主任跨线前可从设置中的「观察排演」切换为「留在原处」，比较两种结果。观察期间只能拍摄，无法移动已离场的角色或干预居民。街廊四个机位只在此时出现，与常规机位及 3 个外景机位分开。结果单独记录，不改六人的个人选择和归途记录。
 
-## 检查与限制
+## R5 历史检查与限制
 
 在本目录运行 `node rules.test.mjs`。穷举 720 种首轮顺序和 64 种个人选择组合，覆盖拒绝、全员签名、暂不回答、答到与观察资格，共 576 条规则路径。另运行 `python3 test_browser.py --out routes.json`，依赖 Python Playwright 和 Chromium，可通过 `--chromium` 指定路径。添加 `--cpu` 可专测禁用 WebGL 后的布局与控制器。
 
@@ -156,7 +198,7 @@ R2 原审片页与截图保存在 [R2 历史版本](https://github.com/toinhaand
 - 自动测试覆盖 720 种日间顺序、64 种去留组合，含 576 条结局规则路径。独立的 [教室分支复测](classroom-tests.js) 在已冻结的测试页末尾运行，复用固定碰撞、实时重算人物及手中物品的阻挡，省略绘制。检查 448 组重聚后的邀请分支和 1,344 次过门，每人 224 次。
 - [比例检查](scale-tests.js) 覆盖 202 组窗侧脚点、讲台、书桌、座面、门把与门洞、六件手持物的十处接触、箱轮、合册和翻开后的笔底。碰撞按半径 0.26 米的人物圆盘设计。六件物品十处握持点的最大绝对偏差为 0.4 毫米，仅代表被测姿态。
 - 六段人生的夜返镜头分别在三个时刻取七条射线，检查横竖屏可见性和遮挡。机关过门按六人对六门分别检查生活入口和归途门，错人或尚未开启时阻挡。14 个易卡位置各按 20、30、60 Hz 测试走近。观察分支抽样 362 个状态，计时器用边界值测试。
-- 手持是固定姿态。递笔、收物及视角切换部分采用剪辑，未完成连续逐指抓握、口型和面部表演。建筑全景是独立的远景三维模型。可步行范围从一节车厢经站台到无人城，未还原周之之穿过全部三节车厢。人物为调度模型，手机真机、Windows 独显、长时性能和电影级材质尚未验收。
+- 手持是固定姿态。递笔、收物及视角切换部分采用剪辑，未完成连续逐指抓握、口型和面部表演。R5 的建筑全景使用独立远景模型，R6 已与可走站台共用同一模型。R5 可步行范围从一节车厢经站台到无人城，未还原周之之穿过全部三节车厢。人物为调度模型，手机真机、Windows 独显、长时性能和电影级材质尚未验收。
 
 ## 工程与来源
 
@@ -164,5 +206,5 @@ R2 原审片页与截图保存在 [R2 历史版本](https://github.com/toinhaand
 - 另参考 [Afterlight 的浏览器制作过程](https://developers.openai.com/zh-Hans/blog/building-afterlight-with-astra/)、[三维场景声音设计](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better) 与 [电车场景示例](https://cyber-tv.jp/gift/densha-3cd1db49c5/)。本集使用本地着色器、程序建模和浏览器拟音，未引入这些示例的媒体资产。
 - 场景代码在 architecture.js、pavilion.js、coach.js、station.js、interiors.js、venues.js、classroom.js、studio.js、threshold.js、campus.js，人物和物件在 cast.js。sequence.js 管分场状态，walk.js 管路由与碰撞，main.js 负责相机和交互，rehearsal.js 提供拟音和俯视图，optics.js、daylight.js 与 render.js 负责灯光、材质、网格合批和资源释放。
 - observation.js 管街廊条件分支和手持道具。software.mjs 的 CPU 光栅化改编自同仓库的 [EP05 实现](../ep05/raster.js)，使用本集的机位、三维网格、贴图和灯光。
-- 引擎沿用仓库 [Three.js r170 / MIT](../../assets/props/vendor/three-r170/LICENSE.txt)。三组摄影贴图取自 EP01 的 Poly Haven CC0 材质，见[许可与来源](../ep01/v6/licenses/素材来源与许可.md)。颜色按 sRGB，法线与粗糙度按线性读取。
+- 引擎沿用仓库 [Three.js r170 / MIT](../../assets/props/vendor/three-r170/LICENSE.txt)。三组法线与粗糙度贴图取自 EP01 的 Poly Haven CC0 材质，见[许可与来源](../ep01/v6/licenses/素材来源与许可.md)。法线与粗糙度按线性读取。R6 不读这三组材质的漫反射照片。
 - 云层由 sky.cpp 离线体积采样生成。运行时使用烘焙环境图。海面使用着色器，镜面使用第二视点。stills 中的画面为历次场景渲染样本，用于入口海报与城中屏幕，场景本身采用实时三维网格。

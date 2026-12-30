@@ -24,24 +24,44 @@ function campus(showQuestion=true){
     return new THREE.MeshStandardMaterial({map:t,roughness:.94,bumpMap:t,bumpScale:.009});
   };
   const turf=tex(512,(g,n)=>{
-    g.fillStyle='#698637';g.fillRect(0,0,n,n);
+    g.fillStyle='#708543';g.fillRect(0,0,n,n);
+    // Seamless broad patches under fine, crossed, clipped blades.
+    const grain=rng08(578);
+    for(let j=0;j<280;j++){
+      const x=grain()*n,y=grain()*n,r=12+grain()*76,shade=grain()<.5?'#29421f32':'#d9c57426';
+      for(const dx of [0,x<256?n:-n])for(const dy of [0,y<256?n:-n]){
+        const a=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);
+        a.addColorStop(0,shade);a.addColorStop(1,'#78914300');
+        g.fillStyle=a;g.fillRect(x+dx-r,y+dy-r,r*2,r*2);
+      }
+    }
+    for(let j=0;j<46000;j++){
+      const x=grain()*n,y=grain()*n,a=grain()*pi*2,l=2+grain()*5;
+      g.strokeStyle=grain()<.53?'#25462270':'#cbd87762';g.lineWidth=.45+grain();
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+sin(a)*l,y+cos(a)*l);g.stroke();
+    }
     for(let j=0;j<17000;j++){
       const x=rnd()*n,z=rnd()*n;
-      g.strokeStyle=rnd()<.5?'#2d531d6d':'#dae1764d';g.lineWidth=rnd()*2.4+.45;
+      g.strokeStyle=rnd()<.5?'#2d531d56':'#dae1763d';g.lineWidth=rnd()*1.1+.39;
       g.beginPath();g.moveTo(x,z);g.lineTo(x+rnd()*6-2,z-rnd()*9);g.stroke();
     }
-  },10);
-  const brick=tex(512,(g,n)=>{
-    g.fillStyle='#b69b82';g.fillRect(0,0,n,n);
-    for(let j=0;j<16;j++)for(let k=-1;k<6;k++){
-      let a=127+rnd()*30;
-      g.fillStyle='rgb('+a+','+(a*.56)+','+(a*.42)+')';
-      g.fillRect(102.4*(k+(j%2)*.5)+1,32*j+1,100,30);
+  },14);
+  const brick=paint('#9d5c47',.78);
+  // Inset masonry behind the trims. Each facing has a rolled edge and
+  // stands 12 mm clear of the continuous mortar bed. No painted joint.
+  const faces08=[],clay=rng08(88076);
+  function coursing(parent){
+    if(renderer.cpu)return;
+    parent.updateWorldMatrix(true,false);
+    const at=new THREE.Matrix4(),w=.388,h=.126;
+    for(let j=0;j<6;j++)for(let k=-6;k<6;k++){
+      const x=(k+(j%2)*.5)*w,l=Math.max(-1.985,x),r=Math.min(1.985,x+w);
+      if(r-l<.03)continue;
+      at.makeScale(r-l-.007,h-.007,.011+clay()*.002);
+      at.setPosition((l+r)*.5,2.636+(j+.5)*h,.125);
+      faces08.push([at.clone().premultiply(parent.matrixWorld),.951+clay()*.098]);
     }
-    for(let j=0;j<8300;j++){
-      g.fillStyle=rnd()>.5?'#13090316':'#ffe6b71f';g.fillRect(rnd()*n,rnd()*n,1+rnd()*4,1+rnd()*3);
-    }
-  },2);
+  }
   // The walking plane remains level through the paved crossing.
   box(0,-.14,0,180,.24,180,'#607c38');
   box(0,-.092,1.05,17.2,.184,23.5,turf);
@@ -69,7 +89,8 @@ function campus(showQuestion=true){
       for(let f=0;f<3;f++){
         const floor=group(0,f*3.2,0,bay);
         const open=blackboard&&!f;
-        box(0,2.964,-1.41,4.41,.884,3.07,brick,0,floor);
+        box(0,2.964,-1.41,4.4,.884,3.07,renderer.cpu?brick:'#b0947d',0,floor);
+        coursing(floor);
         box(0,.787,.057,4.4,.126,.29,pale,0,floor);
         box(0,2.571,.066,4.3,.127,.31,pale,0,floor);
         box(0,3.033,.087,4.4,.087,.21,cream,0,floor);
@@ -111,6 +132,25 @@ function campus(showQuestion=true){
       roof.rotation.x=d*.314;
     }
     box(0,11.511,-3.179,32.47,.22,.26,'#374442',0,wing);
+  }
+  if(faces08.length){
+    // Outer edge, bevel shoulder and front cap in local panel coordinates.
+    const pos=[],idx=[];
+    for(const [u,v,z] of [[.5,.5,0],[.5,.5,.76],[.491,.476,1]]){
+      pos.push(-u,-v,z,u,-v,z,u,v,z,-u,v,z)
+    }
+    for(let j=0;j<8;j++){
+      const k=j%4===3?j-3:j+1;idx.push(j,k,k+4,j,k+4,j+4)
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setIndex(idx.concat([8,9,10,8,10,11]));g.computeVertexNormals();
+    const wall=new THREE.InstancedMesh(g,brick,faces08.length);
+    faces08.forEach(([transform,tint],i)=>{
+      wall.setMatrixAt(i,transform);
+      wall.setColorAt(i,new THREE.Color(tint,tint*tint,tint));
+    });
+    wall.computeBoundingSphere();wall.receiveShadow=true;world.add(wall)
   }
   // School gate. Open leaves fold outwards and leave an unobstructed central passage.
   for(const s of [-1,1]){
@@ -178,54 +218,74 @@ function campus(showQuestion=true){
     const emblem=new THREE.Mesh(new THREE.TorusGeometry(.203-.04*j,.013,6,32),matOf('brass'));
     emblem.position.set(0,4.926,-13.43);world.add(emblem);
   }
-  // Foliage is one draw with directional colour variation, solid crowns and fine edge leaves.
-  const verts=[],colors=[],normals=[],sprays=[];
-  function tri(a,b,c,color,normal) {
+  // A forked skeleton for each crown. All sprigs root on a real branch.
+  const sprays=[],anchors=[],verts=[],colors=[],normals=[];
+  const wood=[],uv=[],faces=[];
+  const bark=tex(512,(g,n)=>{
+    g.fillStyle='#72624d';g.fillRect(0,0,n,n);
+    for(let j=0;j<3800;j++){
+      const x=rnd()*n,y=rnd()*n,l=4+rnd()*107;
+      g.strokeStyle=rnd()<.46?'#231f1958':'#c4bb992e';g.lineWidth=.6+4*rnd();
+      g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+6*rnd()-3,y+l*.7,x+3*rnd(),y+l);g.stroke();
+    }
+  });
+  bark.bumpScale=.003;
+  function limb(points,radii,n=6){
+    const axis=points.at(-1).clone().sub(points[0]).normalize();
+    const u=v3(0,0,1).cross(axis).normalize(),v=axis.clone().cross(u);
+    for(let i=0;i<points.length;i++){
+      const base=wood.length/3;
+      for(let j=0;j<=n;j++){
+        const a=pi*2*j/n,r=radii[i]*(1+.08*sin(5*a+i*.34)+.036*sin(a*3));
+        const p=points[i].clone().addScaledVector(u,r*cos(a)).addScaledVector(v,r*sin(a));
+        wood.push(p.x,p.y,p.z);uv.push(j/n,points[0].distanceTo(points[i])*.59);
+        if(i&&j){
+          const k=base+j,t=k-n-1;faces.push(t-1,t,k,t-1,k,k-1);
+        }
+      }
+    }
+  }
+  function tri(a,b,c,color,normal=[0,1,0]){
     verts.push(...a,...b,...c);
     for(let j=0;j<3;j++){colors.push(color.r,color.g,color.b);normals.push(...normal)}
   }
-  function canopy(x,y,z,r,h){
-    sprays.push([x,y,z,r,h,r<.65?21:Math.abs(z)>14?32:68]);
-    const green=new THREE.Color().setHSL(.216+rnd()*.048,.46+rnd()*.168,.215+rnd()*.096);
-    const a=11,steps=6,pts=[];
-    for(let k=0;k<=steps;k++){
-      const u=k*pi/steps;
-      for(let j=0;j<a;j++){
-        const v=(j+(k%2)*.5)*2*pi/a,q=(renderer.cpu?.78:.56)+.13*rnd();
-        pts.push([x+sin(u)*sin(v)*r*q,y+cos(u)*h*q,z+sin(u)*cos(v)*r*q]);
-      }
-      if(!k)continue;
-      for(let j=0;j<a;j++){
-        const v=(j+(k%2)*.5)*2*pi/a;
-        const j0=k*a+j,j1=k*a+(j+a-1)%a;
-        const n=[sin(u)*sin(v)*.76,.6+.3*cos(u),sin(u)*cos(v)*.76];
-        const tint=green.clone().multiplyScalar(.78+.53*cos(u)+rnd()*.22);
-        if(k<steps)tri(pts[j1],pts[j0],pts[j0-a],tint,n);
-        if(k>1)tri(pts[j1],pts[j0-a],pts[j1-a],tint,n);
-      }
-    }
-    for(let j=0;j<(renderer.cpu?176:49);j++){
-      const a=rnd()*pi*2,b=rnd()*pi,R=(renderer.cpu?.74:.483)+.29*rnd(),dx=cos(a)*sin(b),dz=sin(a)*sin(b),dy=cos(b);
-      const X=x+dx*r*R,Y=y+dy*h*R,Z=z+dz*r*R,c=green.clone().multiplyScalar(.86+dy*.47+rnd()*.63);
-      const w=.031+r*.039*rnd(),l=w*(1.8+rnd()),n=[dx,.42+dy*.36,dz];
-      tri([X-w,Y,Z+w],[X+w,Y-w,Z-w],[X+dx*l,Y+w*1.84,Z+dz*l],c,n);
-      tri([X-w,Y-.061,Z-w],[X+w,Y,Z+w],[X+dx*l,Y+w*1.97,Z+dz*l],c,n);
+  const fallbackCanopy=renderer.cpu?new THREE.SphereGeometry(1,10,7):null;
+  function canopy(root,r,h,count,base=root){
+    const {x,y,z}=root;
+    sprays.push([x,y,z,r,h,count]);anchors.push([root,base]);
+    // Compatibility rendering has no alpha-tested twig instances.
+    if(renderer.cpu){
+      const lobe=mesh(fallbackCanopy,rnd()<.5?'#537332':'#4b642c',x,y,z);
+      lobe.scale.set(r*.82,h*.78,r*.84);lobe.rotation.z=rnd()-.5;
     }
   }
   function tree(x,z,s,active){
-    const bark='#67543d';
-    cyl(x,s*1.66,z,.157*s,3.32*s,bark,.084*s);
+    const base=v3(x,-.029,z),fork=v3(x+.072*s,1.93*s,z-.046*s);
+    const leader=v3(x-.22*s,3.37*s,z+.118*s),top=v3(x+.17*s,4.86*s,z-.054*s);
+    limb([base,v3(x,.22,z),v3(x-.036*s,1.07*s,z),fork,leader,top],
+      [.197,.144,.124,.109,.075,.021].map(r=>r*s),14);
     for(let j=0;j<5;j++){
-      const a=j*pi*.4+rnd()*.32,X=x+sin(a)*s*1.24,Z=z+cos(a)*s*1.24,Y=s*(3.54+rnd()*.76);
-      rod([x,(1.74+.21*j)*s,z],[X,Y,Z],.064*s,bark);
-      rod([X,Y,Z],[X+cos(a)*.47,Y+.54,Z+sin(a)*.47],.038*s,bark);
-      canopy(X,Y+s*.45,Z,s*(1.19+rnd()*.26),s*1.25);
+      const a=j*pi*.4+rnd()*.44;
+      const start=fork.clone().lerp(leader,j*.116);
+      const reach=s*(1.16+rnd()*.42);
+      const tip=v3(x+sin(a)*reach,s*(3.59+rnd()*.82),z+cos(a)*reach);
+      const bend=start.clone().lerp(tip,.5).add(v3(s*.19*cos(a),-.21*s,-s*.19*sin(a)));
+      limb([start,bend,tip],[.08*s,.062*s,.015*s],8);
+      const spur=bend.clone().add(v3(-cos(a)*s*.61,s*.86,sin(a)*s*.61));
+      limb([bend,spur],[.037*s,.009*s]);
+      canopy(tip,s*(1.12+.18*rnd()),s*1.18,active?55:30,bend);
+      canopy(spur,s*.72,s*.81,active?22:13,bend);
     }
-    canopy(x,5.32*s,z,s*1.74,s*1.53);
+    canopy(top,1.54*s,s*1.39,active?64:38,leader);
     if(active){block(x,z,.405*s,.405*s);shade(x,z,s*2.33,s*2.4,.01)}
   }
   for(const s of [-1,1]){
-    for(const z of [-11.63,-6.23,5.11,9.09])tree(s*4.92,z,.84+rnd()*.28,true);
+    // Keep the collision radii independent of changes to foliage density.
+    const sizes=s<0?[1.051537501225248,1.1052587971184402,1.0763061046693474,1.0886491504404694]:
+      [.9912784933764487,.8431733742076903,.9763438516575843,.9039002772886305];
+    const cpuWidths=s<0?[.4258726879962254,.35175916411676444,.42724092562613075,.4129965080334339]:
+      [.4163292953575496,.3718678455260117,.43487420119629244,.37393501479034313];
+    [-11.63,-6.23,5.11,9.09].forEach((z,i)=>tree(s*4.92,z,renderer.cpu?cpuWidths[i]/.405:sizes[i],true));
     for(let j=0;j<5;j++)tree(s*(3.52+rnd()*4.4),-18.82-4.02*j,1.23+rnd()*.41,false);
     tree(s*5.5,12.53,1.4,false);
     // Park benches face the lawn.
@@ -254,32 +314,116 @@ function campus(showQuestion=true){
       box(X,.253,z,1.78,.025,.968,'#604830');
       block(X,z,1.96,1.14);shade(X,z,2.78,1.71,.018);
       for(let j=-2;j<=2;j++) {
-        canopy(X+.35*j,.482,z,.489,.479);
-        for(let k=0;k<5;k++){
-          const x=X+.35*j+rnd()*.31-.15,a=z+rnd()*.64-.3;
-          const q=oval(x,.874+rnd()*.1,a,.057,.043,.059,['#fac183','#f9f1c4','#b64542'][k%3]);q.rotation.z=.27;
+        const root=v3(X+.33*j,.262,z),tip=root.clone().add(v3(.026,.185,0));
+        limb([root,tip],[.022,.011]);
+        canopy(tip,.385,.322,26,root);
+        for(let k=0;k<7;k++){
+          const x=root.x+rnd()*.294-.147,y=.62+rnd()*.193,a=z+rnd()*.54-.27;
+          const flower=v3(x,y,a),elbow=tip.clone().lerp(flower,.56);
+          limb([tip,elbow,flower],[.005,.0035,.002],4);
+          const col=new THREE.Color(['#ecab74','#f4e7b9','#bd533d','#f2dac4'][k%4]);
+          const width=.025+rnd()*.017,tilt=rnd()*.81+.19,spin=rnd()*2*pi;
+          const tiltAxis=[sin(spin)*sin(tilt),cos(tilt),cos(spin)*sin(tilt)];
+          function point(angle,d,e){
+            const p=d*cos(angle),q=d*sin(angle)*cos(tilt)+e*sin(tilt);
+            return [x+p*cos(spin)+q*sin(spin),y-d*sin(angle)*sin(tilt)+e*cos(tilt),a-p*sin(spin)+q*cos(spin)];
+          }
+          const center=new THREE.Color('#bc8128');
+          for(let l=0;l<7;l++){
+            const theta=l*2*pi/7,w=width*(.86+.25*rnd());
+            const A=point(theta-.47,w*.69,.007),B=point(theta,w,w*.39);
+            const C=point(theta+.47,w*.69,.007),O=[x,y,a];
+            tri(O,A,B,col,tiltAxis);tri(O,B,C,col,tiltAxis);
+            tri(point(theta-.46,w*.31,.005),point(theta+.46,w*.31,.005),point(theta,0,.011),center,tiltAxis);
+          }
         }
       }
     }
   }
-  for(let j=0;j<14870;j++){
-    const x=11.04*rnd()-5.52,z=20.7*rnd()-10.28;
-    if(z<-3&&Math.abs(x)<3.1||z<-7.59&&z>-10.72)continue;
-    const c=new THREE.Color().setHSL(.19+rnd()*.066,.53,.178+rnd()*.206);
-    tri([x-.009,.0008,z],[x+.009,.0008,z+.01],[x+.014,.019+rnd()*.036,z-.021],c,[0,.9,.35]);
+  // Vertical grass only at the edges. Thin curved ribbons merge with the
+  // mown centre texture, without bright detached triangular flecks.
+  for(let j=0;j<3150;j++){
+    const x=(j%2?1:-1)*(3.16+2.32*rnd()),z=20.7*rnd()-10.28;
+    if(z<-7.59&&z>-10.72)continue;
+    const a=rnd()*pi*2,h=.012+rnd()*.021;
+    const dx=.0022*sin(a),dz=.0022*cos(a),lx=.017*cos(a),lz=-.017*sin(a);
+    const c=new THREE.Color().setHSL(.198+rnd()*.045,.39,.195+rnd()*.105);
+    const left=[x-dx,-.001,z-dz],right=[x+dx,-.001,z+dz];
+    const mid=[x+lx*.3,h*.64,z+lz*.3],b=[mid[0]-dx,mid[1],mid[2]-dz];
+    tri(left,right,mid,c);tri(left,mid,b,c);tri(b,mid,[x+lx,h,z+lz],c);
   }
-  for(let j=0;j<396;j++){
-    const x=(rnd()-.5)*15.46,z=rnd()*18.9-11.7,y=.009+rnd()*.003;
-    let col=new THREE.Color(['#fff2cc','#cb7541','#fff1da','#efc14f','#ece69c'][j%5]);
-    tri([x-.027,y,z],[x+.019,y+.002,z+.015],[x+.024,y,z-.031],col,[0,1,0]);
-  }
+  const trunkGeo=new THREE.BufferGeometry();
+  trunkGeo.setAttribute('position',new THREE.Float32BufferAttribute(wood,3));
+  trunkGeo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  trunkGeo.setIndex(faces);trunkGeo.computeVertexNormals();
+  mesh(trunkGeo,bark,0,0,0);
   const geo=new THREE.BufferGeometry();
   for(const [k,array] of [['position',verts],['normal',normals],['color',colors]])geo.setAttribute(k,new THREE.Float32BufferAttribute(array,3));
   const leaves=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,vertexColors:true,roughness:1}));
-  leaves.castShadow=leaves.receiveShadow=true;world.add(leaves);boughs08(sprays,639318);
+  leaves.receiveShadow=true;world.add(leaves);
+  if(!renderer.cpu){
+    // Reuse the shared twig atlas and its translucency shader. Place the
+    // lower midpoint of each bent card on the fork, never in open air.
+    boughs08(sprays,639318);
+    const crown=world.children.at(-1),pos=crown.geometry.attributes.position;
+    // A twig contains many leaves, each facing a different direction. Mix
+    // their two-sided response with the local canopy normal so that the
+    // whole spray cannot catch the sun like one large flat mirror.
+    const twigShader=crown.material.onBeforeCompile;
+    crown.material.customProgramCacheKey=()=>'ep08-canopy-2';
+    crown.material.onBeforeCompile=function(shader,renderer){
+      twigShader.call(this,shader,renderer);
+      shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',`
+        #include <normal_fragment_begin>
+        vec3 direction=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+        float fold=clamp((diffuseColor.g-diffuseColor.r)*8.,.0,1.);
+        normal=normalize(direction*.65+normal*(.19+fold*.23));
+      `).replace('float backlit=',`
+        outgoingLight=outgoingLight/(1.+max(outgoingLight.g-.087,0.)*1.28);
+        float backlit=`);
+    };
+    const heel=v3().fromBufferAttribute(pos,7);
+    const obj=new THREE.Object3D(),north=v3(0,1,0);
+    const growth=rng08(703503);
+    let idx=0;
+    sprays.forEach(([x,y,z,r,h,count],i)=>{
+      const phase=rnd()*2*pi;
+      const [tip,base]=anchors[i],span=tip.distanceTo(base);
+      const spread=Math.min(.55,.27/span);
+      const breadth=.78+growth()*.39,vertical=.75+growth()*.36;
+      const hue=new THREE.Color(.702+.39*growth(),.87+.11*growth(),.68+.29*growth());
+      for(let j=0;j<count;j++){
+        const angle=j*2.399963+phase+.69*growth();
+        const elevation=(j+growth())/count*1.84-.84,extent=Math.sqrt(1-elevation*elevation);
+        const axis=v3(sin(angle)*extent*r*breadth,elevation*h*vertical,cos(angle)*extent*r);
+        const length=axis.length()*(.67+.7*rnd());
+        obj.quaternion.setFromUnitVectors(north,axis.normalize());
+        obj.rotateY(rnd()*pi*2);
+        obj.scale.set(length*(.51+.31*growth()),length,length*.66);
+        obj.position.lerpVectors(tip,base,spread*growth()).sub(heel.clone().multiply(obj.scale).applyQuaternion(obj.quaternion));
+        obj.updateMatrix();crown.setMatrixAt(idx,obj.matrix);
+        const tint=.63+.19*elevation+.35*rnd();
+        crown.setColorAt(idx++,hue.clone().multiplyScalar(tint));
+      }
+    });
+    crown.computeBoundingSphere();
+  }
+  // Rear facades must stay behind the shop backs at Z = -35.195.
+  // Use their own seed so that planting edits cannot move the street.
+  const skyline=rng08(8814);
   for(let j=0;j<17;j++){
-    const h=11*rnd()+7;
-    box((j-8)*6,h/2,-36-rnd()*27,4+rnd()*3,h,7,'#b6bdb2');
+    const x=(j-8)*6,z=-45-skyline()*22,w=4.1+skyline()*1.67;
+    const levels=3+Math.floor(skyline()*4),height=levels*2.89+.47;
+    box(x,height*.5,z,w,height,7,['#acaba0','#b4a996','#9e998b'][j%3]);
+    box(x,height,z,w+.19,.206,7.24,pale);
+    for(let level=2;level<levels;level++){
+      const y=level*2.89+1.51;
+      box(x,y-.846,z+3.571,w-.22,.094,.192,cream);
+      for(const k of [-1,0,1]){
+        box(x+w*.308*k,y,z+3.533,w*.233,1.52,.064,'#445a5d');
+        box(x+w*.308*k,y,z+3.597,.068,1.59,.073,pale);
+      }
+    }
   }
   for(let j=-4;j<=4;j++){
     const px=3.85*j;

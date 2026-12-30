@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960">
+<defs><pattern id="metre" patternUnits="userSpaceOnUse" width="1" height="1"><path stroke="#c0cfcd" fill="none" stroke-width=".018" d="M0 1V0H1"/></pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path fill="#ae481d" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect width="1400" height="960" fill="#f6f4ee"/>
+<g fill="#173e40" font-family="sans-serif">
+<text x="50" y="52" font-size="26" font-weight="bold">第零号世界　／　EP08　人间</text>
+<text x="1350" y="50" text-anchor="end" font-size="17">V7.4.2　·　行进方向与站位　　X 向右　Z 向下　每格 1 m</text>
+<path stroke="#173e40" d="M50 74H1350"/>
+<text x="50" y="108" font-size="20">01　列车 — 站台 — 六段生活入口</text>
+<text x="754" y="108" font-size="20">02　两次返回　／　同一间教室</text>
+<g transform="translate(260 280) scale(18)"><path d="M-11 -3.1H23V4.9H11V28H-11Z" stroke="#143a3d" stroke-width=".09" fill="url(#metre)"/>
+<path d="M13.61 7.1 V20.5 A11 11 0 0 0 24.61 31.5 H25.6" fill="none" stroke="#dce3e3" stroke-width="4.5"/>
+<path d="M13.61 7.1 V20.5 A11 11 0 0 0 24.61 31.5 H25.6" fill="none" stroke="#446872" stroke-width=".12" stroke-dasharray=".44 .28"/>
+<rect x="12.19" y="10.82" rx=".66" width="2.84" height="8.36" fill="#a8c1c7" stroke="#36575a" stroke-width=".065"/>
+<path stroke="#36575a" stroke-width=".065" d="M12.34 11.66 H14.88 M12.34 18.34 H14.88"/>
+<text x="16" y="14.2" font-size=".63">停靠 6 秒</text>
+<text x="18" y="25.9" font-size=".63">弯道半径 11 m</text>
+<rect x="-4.21" y="-7.25" width="8.42" height="3.8" fill="url(#metre)" stroke="#183f40" stroke-width=".051"/>
+<rect x="-3.31" y="-6.8" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="-3.31" y="-4.56" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="-1.87" y="-6.8" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="-1.87" y="-4.56" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="1.3" y="-6.8" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="1.3" y="-4.56" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="-0.925" y="-3.45" width="1.85" height="0.38" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="0" y="-7.56" font-size="0.7" fill="#153b3e" text-anchor="middle">1　X = 0.00</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M0 -5V-1.62" marker-end="url(#tip)"/>
+<rect x="4.21" y="-7.25" width="8.42" height="3.8" fill="url(#metre)" stroke="#183f40" stroke-width=".051"/>
+<rect x="5.11" y="-6.8" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="5.11" y="-4.56" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="6.55" y="-6.8" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="6.55" y="-4.56" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="9.72" y="-6.8" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="9.72" y="-4.56" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="7.495" y="-3.45" width="1.85" height="0.38" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="8.42" y="-7.56" font-size="0.7" fill="#153b3e" text-anchor="middle">2　X = 8.42</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M8.42 -5V-1.62" marker-end="url(#tip)"/>
+<rect x="12.63" y="-7.25" width="8.42" height="3.8" fill="url(#metre)" stroke="#183f40" stroke-width=".051"/>
+<rect x="13.53" y="-6.8" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="13.53" y="-4.56" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="14.97" y="-6.8" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="14.97" y="-4.56" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="18.14" y="-6.8" width="0.76" height="0.66" fill="#f9f8f4" stroke="#183f40" stroke-width=".051"/>
+<rect x="18.14" y="-4.56" width="0.76" height="0.66" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="15.915" y="-3.45" width="1.85" height="0.38" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="16.84" y="-7.56" font-size="0.7" fill="#153b3e" text-anchor="middle">3　X = 16.84</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M16.84 -5V-1.62" marker-end="url(#tip)"/>
+<rect x="-5.87" y="-7.25" width="1.06" height="3.8" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M17.73 -5.35H-4.35" marker-end="url(#tip)"/>
+<rect x="-4.56" y="-0.995" width="2.32" height="0.81" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<rect x="2.24" y="-0.995" width="2.32" height="0.81" fill="#d6986f" stroke="#183f40" stroke-width=".051"/>
+<text x="5.8" y="-0.4" font-size="0.62" fill="#153b3e" text-anchor="middle">钥匙</text>
+<rect x="-2.29" y="8.535" width="4.58" height="0.13" fill="#f2d2bd" stroke="#183f40" stroke-width=".051"/>
+<rect x="-11" y="8.53" width="8.7" height="0.14" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="2.3" y="8.53" width="8.7" height="0.14" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="-10.5" y="12.5" width="5" height="5" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="-8" y="15.2" font-size="0.62" fill="#153b3e" text-anchor="middle">早食铺</text>
+<rect x="6.92" y="11.34" width="3.56" height="5.32" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="8.7" y="14.2" font-size="0.62" fill="#153b3e" text-anchor="middle">公交</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M0 -1.62V.55H1.28" marker-end="url(#tip)"/>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M1.28 .55L3.4 .19" marker-end="url(#tip)"/>
+<path fill="none" stroke="#ae481d" stroke-width="0.11" stroke-linejoin="round" d="M3.4 .19L0 6V18.85" marker-end="url(#tip)"/>
+<text x="4.4" y="7.9" font-size="0.7" fill="#153b3e" text-anchor="middle">站牌　Z 8.60</text>
+<text x="-4.5" y="19" font-size="0.62" fill="#153b3e" text-anchor="middle">六联屏前</text>
+<text x="16" y="2.7" font-size="0.75" fill="#153b3e" text-anchor="middle">侧站台 +12 m</text>
+<rect x="-8.63" y="26.375" width="2.26" height="1.45" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="-7.5" y="27.32" font-size="0.65" fill="#153b3e" text-anchor="middle">01</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.075" stroke-linejoin="round" d="M0 19.55L-7.5 25.9" marker-end="url(#tip)"/>
+<rect x="-5.63" y="26.375" width="2.26" height="1.45" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="-4.5" y="27.32" font-size="0.65" fill="#153b3e" text-anchor="middle">02</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.075" stroke-linejoin="round" d="M0 19.55L-4.5 25.9" marker-end="url(#tip)"/>
+<rect x="-2.63" y="26.375" width="2.26" height="1.45" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="-1.5" y="27.32" font-size="0.65" fill="#153b3e" text-anchor="middle">03</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.075" stroke-linejoin="round" d="M0 19.55L-1.5 25.9" marker-end="url(#tip)"/>
+<rect x="0.37" y="26.375" width="2.26" height="1.45" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="1.5" y="27.32" font-size="0.65" fill="#153b3e" text-anchor="middle">04</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.075" stroke-linejoin="round" d="M0 19.55L1.5 25.9" marker-end="url(#tip)"/>
+<rect x="3.37" y="26.375" width="2.26" height="1.45" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="4.5" y="27.32" font-size="0.65" fill="#153b3e" text-anchor="middle">05</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.075" stroke-linejoin="round" d="M0 19.55L4.5 25.9" marker-end="url(#tip)"/>
+<rect x="6.37" y="26.375" width="2.26" height="1.45" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="7.5" y="27.32" font-size="0.65" fill="#153b3e" text-anchor="middle">06</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.075" stroke-linejoin="round" d="M0 19.55L7.5 25.9" marker-end="url(#tip)"/>
+</g><g transform="translate(1050 361) scale(43)"><path d="M-4.95 -5.23H4.95V4.36H6.87V8.56H-6.87V4.36H-4.95Z" stroke="#143a3d" stroke-width=".052" fill="url(#metre)"/>
+<rect x="-2.674" y="-5.07" width="5.348" height="0.14" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="0" y="-4.5" font-size="0.33" fill="#153b3e" text-anchor="middle">黑板　5.348 m</text>
+<rect x="-0.8215" y="-3.015" width="1.643" height="0.71" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<text x="0" y="-2.56" font-size="0.32" fill="#153b3e" text-anchor="middle">讲台</text>
+<rect x="-3.2" y="-0.71" width="1.24" height="0.62" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="-2.865" y="0.03" width="0.57" height="0.5" fill="#faf9f6" stroke="#183f40" stroke-width=".051"/>
+<text x="-2.58" y="-0.30600000000000005" font-size="0.29" fill="#153b3e" text-anchor="middle">林序</text>
+<rect x="5.1265" y="8.4025" width="1.247" height="0.155" fill="#183f40" stroke="#183f40" stroke-width=".051"/>
+<text x="5.75" y="7.99" font-size="0.33" fill="#153b3e" text-anchor="middle">林序</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M4.77 6.52L5.75 7.55" marker-end="url(#tip)"/>
+<rect x="-0.62" y="-0.71" width="1.24" height="0.62" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="-0.285" y="0.03" width="0.57" height="0.5" fill="#faf9f6" stroke="#183f40" stroke-width=".051"/>
+<text x="0.0" y="-0.30600000000000005" font-size="0.29" fill="#153b3e" text-anchor="middle">阿野</text>
+<rect x="2.8265" y="8.4025" width="1.247" height="0.155" fill="#183f40" stroke="#183f40" stroke-width=".051"/>
+<text x="3.45" y="7.99" font-size="0.33" fill="#153b3e" text-anchor="middle">阿野</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M2.91 6.52L3.45 7.55" marker-end="url(#tip)"/>
+<rect x="1.96" y="-0.71" width="1.24" height="0.62" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="2.295" y="0.03" width="0.57" height="0.5" fill="#faf9f6" stroke="#183f40" stroke-width=".051"/>
+<text x="2.58" y="-0.30600000000000005" font-size="0.29" fill="#153b3e" text-anchor="middle">陈默</text>
+<rect x="0.5265" y="8.4025" width="1.247" height="0.155" fill="#183f40" stroke="#183f40" stroke-width=".051"/>
+<text x="1.1500000000000004" y="7.99" font-size="0.33" fill="#153b3e" text-anchor="middle">陈默</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M1.083 6.52L1.1500000000000004 7.55" marker-end="url(#tip)"/>
+<rect x="-3.2" y="1.71" width="1.24" height="0.62" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="-2.865" y="2.45" width="0.57" height="0.5" fill="#faf9f6" stroke="#183f40" stroke-width=".051"/>
+<text x="-2.58" y="2.114" font-size="0.29" fill="#153b3e" text-anchor="middle">周之之</text>
+<rect x="-1.7735" y="8.4025" width="1.247" height="0.155" fill="#183f40" stroke="#183f40" stroke-width=".051"/>
+<text x="-1.1499999999999995" y="7.99" font-size="0.33" fill="#153b3e" text-anchor="middle">周之之</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M-1.083 6.52L-1.1499999999999995 7.55" marker-end="url(#tip)"/>
+<rect x="-0.62" y="1.71" width="1.24" height="0.62" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="-0.285" y="2.45" width="0.57" height="0.5" fill="#faf9f6" stroke="#183f40" stroke-width=".051"/>
+<text x="0.0" y="2.114" font-size="0.29" fill="#153b3e" text-anchor="middle">程希</text>
+<rect x="-4.0735" y="8.4025" width="1.247" height="0.155" fill="#183f40" stroke="#183f40" stroke-width=".051"/>
+<text x="-3.4499999999999993" y="7.99" font-size="0.33" fill="#153b3e" text-anchor="middle">程希</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M-2.91 6.52L-3.4499999999999993 7.55" marker-end="url(#tip)"/>
+<rect x="1.96" y="1.71" width="1.24" height="0.62" fill="#cbdbd7" stroke="#183f40" stroke-width=".051"/>
+<rect x="2.295" y="2.45" width="0.57" height="0.5" fill="#faf9f6" stroke="#183f40" stroke-width=".051"/>
+<text x="2.58" y="2.114" font-size="0.29" fill="#153b3e" text-anchor="middle">纪衡</text>
+<rect x="-6.3735" y="8.4025" width="1.247" height="0.155" fill="#183f40" stroke="#183f40" stroke-width=".051"/>
+<text x="-5.75" y="7.99" font-size="0.33" fill="#153b3e" text-anchor="middle">纪衡</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M-4.77 6.52L-5.75 7.55" marker-end="url(#tip)"/>
+<text x="0" y="6.61" font-size="0.29" fill="#153b3e" text-anchor="middle">徐主任</text>
+<text x="0" y="5.17" font-size="0.36" fill="#153b3e" text-anchor="middle">门区宽 13.74 m</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M1.29 -1.46V4.24" marker-end="url(#tip)"/>
+<text x="4.32" y="1" font-size="0.31" fill="#153b3e" text-anchor="middle">玻璃廊</text>
+<path fill="none" stroke="#ae481d" stroke-width="0.052" stroke-linejoin="round" d="M-1.29 -1.46V4.24" marker-end="url(#tip)"/>
+<text x="-4.32" y="1" font-size="0.31" fill="#153b3e" text-anchor="middle">云窗</text>
+</g><text x="50" y="930" font-size="16">以地面为 Y = 0　·　两图比例不同　·　橙线为分流方向，实际路线由障碍和个人门权决定，六段生活按分场进入。</text></g></svg>

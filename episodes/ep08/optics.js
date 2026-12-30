@@ -2,7 +2,7 @@
 // requested in grey, CPU or low quality modes.
 function updateShadow08(){
  if(renderer.cpu||!sun?.shadow)return;
- const s=sun.shadow,side=fast?1024:innerWidth<680?1536:2048;
+ const s=sun.shadow,side=fast?1024:canvas.width<780?1536:canvas.width>=2600?3072:2048;
  if(s.mapSize.x!==side){s.dispose();s.map=null;s.mapSize.setScalar(side)}
  renderer.shadowMap.needsUpdate=true;
 }
@@ -77,15 +77,16 @@ function opticUniforms08(){
 }
 function configureOptics08(u,size){
  const day=(layout.sky||'day')==='day',light=sun.shadow;
- const strength=roomID==='campus'?.018:roomID==='class'?.016:roomID==='station'?.007:
+ const strength=roomID==='campus'?.018:roomID==='class'?.0102:roomID==='station'?.0052:
    ['life0','life3','life4'].includes(roomID)?.026:0;
  u.shaft.value=day&&!mono&&light.map?strength:0;
  u.sunDepth.value=light.map?.texture||null;
  u.eyeToLight.value.multiplyMatrices(light.matrix,camera.matrixWorld);
  u.lightVector.value.subVectors(sun.position,sun.target.position).normalize().transformDirection(camera.matrixWorldInverse);
- // Full frame sensor height, f/1.6. Limit defocus to preserve small text.
+ // Wider depth of field for floor inspection and close work.
  const f=.012/Math.tan(camera.fov*PI/360);
- u.lens.value=depth08&&!mono?size.y*f*f/(.024*3.2):0;
+ const aperture=camera.position.y<.34?8:camera.position.y<.94?3.5:2.2;
+ u.lens.value=depth08&&!mono?size.y*f*f/(.048*aperture):0;
  if(u.lens.value)focusEyes08(u.portrait.value);
 }
 const opticsShader08=`
@@ -97,7 +98,7 @@ const opticsShader08=`
  // Integrate only up to the first opaque surface. Window mullions, rafters,
  // canopy and moving doors all use the same light-space depth as the set.
  vec3 scatter08(vec3 p,vec3 rgb){
-  if(shaft<=0.)return rgb;
+  if(shaft<=0.||p.z< -180.)return rgb;
   float reach=min(length(p),18.);
   vec3 direction=normalize(p);
   vec3 start=eyeToLight[3].xyz,stepL=(mat3(eyeToLight)*direction)*reach/24.;
@@ -112,7 +113,7 @@ const opticsShader08=`
    lit+=step(q.z-.00014,d)*exp(-t*reach*.0029);
   }
   float air=shaft*reach/24.;
-  return rgb*exp(-air*4.1)+lit*air*vec3(1.,.866,.654)*(.51+1.6*phase);
+  return rgb*exp(-air*2.2)+lit*air*vec3(1.,.866,.654)*(.51+1.6*phase);
  }
  float z08(vec2 uv){return -eye(uv).z;}
  float center08(){
@@ -125,7 +126,10 @@ const opticsShader08=`
  vec3 defocus08(vec3 rgb,float z){
   if(lens<=0.)return rgb;
   float focus=center08();
-  float blur=min(13.,lens*abs(1./max(.1,z)-1./focus));
+  // Stop down for near work. Keep the eye-priority portrait aperture.
+  // Working distance, not image resolution, controls the entrance pupil.
+  float pupil=lens*(portrait.z>0.?1.:mix(.39,1.,smoothstep(.91,1.82,focus)));
+  float blur=min(13.,pupil*abs(1./max(.1,z)-1./focus));
   if(blur<.6)return rgb;
   vec2 v=vec2(1.,0.);
   vec3 sum=rgb;float total=1.;
@@ -133,8 +137,12 @@ const opticsShader08=`
    v=mat2(-.73737,.67549,-.67549,-.73737)*v;
    vec2 q=clamp(tc+pixel*blur*sqrt((float(i)+.5)/24.)*v,.001,.999);
    float z1=z08(q);
-   float w=smoothstep(.07,.74,lens*abs(1./z1-1./focus));
-   w*=smoothstep(.69,.99,z1/z);
+   float neighbour=pupil*abs(1./z1-1./focus);
+   float w=smoothstep(.07,.74,neighbour);
+   // Two surfaces behind the focal plane both cover the edge. A hard
+   // depth rejection on only one side leaves a cut-out, stair-stepped rim.
+   float spread=smoothstep(.84,1.94,neighbour)*smoothstep(focus,1.15*focus,min(z1,z));
+   w*=mix(smoothstep(.69,.99,z1/z),1.,spread);
    sum+=texture2D(frameColor,q).rgb*w;
    total+=w;
   }
