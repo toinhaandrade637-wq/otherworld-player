@@ -236,12 +236,12 @@ function enamelKey(T,key,metal){
  bezel.computeVertexNormals();
  const stones=new T.MeshPhysicalMaterial({color:0x006b78,roughness:.37,clearcoat:.4,metalness:.22});
  for(let j=0;j<16;j++){
-  const a=j*pi/8,stone=new T.OctahedronGeometry(.00046,1);stone.scale(1,.67,1);
-  for(const s of [-1,1])mesh(T,key,stone,j%2?pin:stones,[-.004+Math.cos(a)*.00347,.001+s*.00058,Math.sin(a)*.00347],'turquoise_cabochon');
+  const a=j*pi/8,stone=new T.OctahedronGeometry(.00046,1);stone.scale(1,.50,1); // Keep the cabochons inside the spring well's real thickness.
+  for(const s of [-1,1])mesh(T,key,stone,j%2?pin:stones,[-.004+Math.cos(a)*.00347,.001+s*.00045,Math.sin(a)*.00347],'turquoise_cabochon');
  }
  for(let j=0;j<3;j++){
   const o=mesh(T,key,new T.CylinderGeometry(.00110,.00110,.00035,20),pin,[.001+j*.00077,.001,0],'key_grip_knurl');
-  o.rotation.z=pi/2;
+  o.rotation.z=pi/2;o.scale.x=.62; // Flatten only the thickness axis; retain the raised lateral collars.
  }
 }
 // An automatic cover travels on each of the six existing stops.

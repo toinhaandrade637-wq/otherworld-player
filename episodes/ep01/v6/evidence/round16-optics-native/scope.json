@@ -1,0 +1,55 @@
+{
+  "scope": "R15 actual whole-room Three native mesh geometry (including new Residence fitout/sofa optic), explicit stage fixture prerequisite, controlled texture/canvas, fallback cat controller; not actual WebGL or entire game. Current integrated R15 furniture+optics native ray positive/wrong angle/blocker.",
+  "baseCommit": "8786bfccbea267e970affbd3c2f9957a2acef1cd",
+  "patchSHA256": "97900edb719575f2d4ca58450fe3d07431cb566d6e114ba5654c1d39b417bf8b",
+  "publicStation": [
+    0.99,
+    1.49
+  ],
+  "actualReflectingMesh": "ThirdActualReflectiveShoeEyelet",
+  "actualReceiver": "ThirdChairBearingFoot",
+  "actualReflectionCosine": 0.9999999999999999,
+  "actualAfterRenderOnly": true,
+  "controllerPawBeforeAfter": [
+    0,
+    0.02625
+  ],
+  "wrongAngleReject": true,
+  "actualRoomBlockerRejectAndClear": true,
+  "noChipAward": true,
+  "files": [
+    {
+      "file": "candidate-positive.log.gz",
+      "rawSHA256": "52cabcdfc6d25a7b4342ef7e56d57aa53d174d88f1aa7164fd237bfe208f0646"
+    },
+    {
+      "file": "candidate-negative.log.gz",
+      "rawSHA256": "c6bd169204f1f55339680fda3e237b520b674bdeea24ed79cf865f5109f3ca3b"
+    },
+    {
+      "file": "integrated-positive-negative.log.gz",
+      "rawSHA256": "c6bd169204f1f55339680fda3e237b520b674bdeea24ed79cf865f5109f3ca3b"
+    },
+    {
+      "file": "actual-pull-optics-negative-current.log.gz",
+      "rawSHA256": "73e3787bcb8055356979a770c2617998ab72f13086970f2f2293c11ce6fdc3fe"
+    },
+    {
+      "file": "final-integrated-positive-negative.log.gz",
+      "rawSHA256": "c6bd169204f1f55339680fda3e237b520b674bdeea24ed79cf865f5109f3ca3b",
+      "scope": "exact combined furniture/finished key/current-frame optics current root native"
+    }
+  ],
+  "actualPullCurrentFrameDeltaSHA256": "9909803531c86b35d6d509dd58ef3fbc256d6492cf9516f19c5a858a216fd39f",
+  "actualPullCurrentFrame": {
+    "blockedBetweenTickAndRenderTravel": 0,
+    "blockedPulses": 0,
+    "requiresNewPublicReflection": true,
+    "actual75msAdvanceM": 0.00285,
+    "duplicateAfterRenderAdvance": 0,
+    "unobservedTicksNotAccumulated": true,
+    "oneLegalPulseM": 0.094102995,
+    "actualRayChecks": 44,
+    "scope": "Actual shoe-eye metal and support ray; contact/paw/loop injected fixture, no full game."
+  }
+}

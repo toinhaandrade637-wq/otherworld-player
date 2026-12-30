@@ -603,7 +603,7 @@
       "id": "r10-final-combined",
       "title": "最终全场统一验收",
       "status": "pending",
-      "scope": "R13 WIP not ready: bounded director shoe and opt-in materials; key custody candidate not included due public route bug; residual prop/cloth, cat gait, unified six actual orders, actual UI/WebGL, artistic quality and hardware performance pending."
+      "scope": "Current R16 WIP preserves R15 gallery and revised scene. Native furniture support, shoe optics and finished key terminal fixture; authoritative rule version, remaining actor/prop chronology, latest full cat and actual browser/device, full six real orders pending."
     },
     {
       "id": "r10-v46-short",
@@ -702,6 +702,47 @@
       "status": "partial",
       "scope": "Same real static occupancy grid, components and zones as historical V45; no actual UI/continuous current WebGL or moving actors.",
       "evidence": "round13-room-native/scope.json"
+    },
+    {
+      "id": "r16-furniture",
+      "title": "家具真实承重及器皿内外支撑",
+      "status": "partial",
+      "scope": "R15 exact native source finite actual rays and physical occupancy default and legacy unchanged; actual GPU visual not checked.",
+      "evidence": "round16-furniture-native/scope.json"
+    },
+    {
+      "id": "r16-optics",
+      "title": "实际鞋眼金属表面和反射门槛",
+      "status": "partial",
+      "scope": "Actual continuous current observed-frame optical pulling, duplicate/unobserved requests not counted; positive/negative actual native full-room and local ray fixture. Explicit hand/paw/loop fixture; full third and actual GPU pending.",
+      "evidence": "round16-optics-native/scope.json"
+    },
+    {
+      "id": "r16-rule-version",
+      "title": "权威规则版本一致性",
+      "status": "pending",
+      "scope": "Latest version precedence and actual full rule/dynamic acceptance pending. No rule rollback included."
+    },
+    {
+      "id": "r16-key",
+      "title": "新增珐琅钥匙真实承重与流转",
+      "status": "partial",
+      "scope": "Actual native finished R15 meshes, stable cavity, true named receiver route and stationary donor, 18+8+75 actual surface and closed containment samples zero; explicit reset+three chip prerequisites, not full actual game or browser.",
+      "evidence": "round16-key-native/scope.json"
+    },
+    {
+      "id": "r16-room",
+      "title": "最新R16真实原生整屋通行",
+      "status": "partial",
+      "scope": "347 actual tagged furniture, 60 actual swept native paths plus one expected closed-door blocked portal, 1038 segments, 19,060 stationary physical-space samples, 126 real actor roots; no new obstruction vs R15. Not actual keyboard/browser or whole actor body.",
+      "evidence": "round16-room-native/scope.json"
+    },
+    {
+      "id": "r16-six-synthetic",
+      "title": "当前发布规则配置六序控制器测试",
+      "status": "partial",
+      "scope": "Six public route/no score or arrival injection, current R15 declared rule profile and synthetic contact, support, body and optics; after-render mock branch also passed. Not actual game or authoritative rule certification.",
+      "evidence": "round16-key-native/integrated-six-synthetic-summary.json.gz"
     }
   ]
 }

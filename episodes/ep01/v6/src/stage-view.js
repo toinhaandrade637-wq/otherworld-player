@@ -572,12 +572,17 @@ function create(T,L,D,world,TX){
   last=q;renderClock(q);updateCupOptics();
   for(let id of D.ids){const a=actors[id],p=q.players[id],target=p.target?V(...p.target):null;
    let yaw=p.yaw;if(target&&!p.faceLocked){let d=target.clone().sub(V(p.p[0],p.y,p.p[1]));yaw=Math.atan2(d.x,d.z);}
-   const rig=cast.native(a);rig.lean=p.kind==='reach'?.16:0;
+   const rig=cast.native(a);if(rig.ep01KeyHandOverride){rig.handPoseOverride=null;rig.ep01KeyHandOverride=false;}if(p.keyReceiver||p.keyCarry&&(p.moving||p.amount<.949)){rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5)}};rig.ep01KeyHandOverride=true;}
+   if(p.keyReceiver&&q.live?.final?.heldRotation){
+    const f=q.live.final,side=f.active?.to===id?1-f.gripSide:f.gripSide,kr=new T.Quaternion(...f.heldRotation),invYaw=new T.Quaternion().setFromAxisAngle(V(0,1,0),-yaw);
+    const inward=V(0,0,side?1:-1).applyQuaternion(kr).applyQuaternion(invYaw).normalize(),normal=V(0,1,0).applyQuaternion(kr).applyQuaternion(invYaw).normalize(),fore=inward.clone().negate(),axis=fore.clone().cross(normal).normalize(),up=axis.clone().cross(fore).normalize(),desired=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(axis,fore,up));
+    rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5),quaternion:desired,curl:.42}};
+   }rig.lean=p.kind==='reach'?.16:0;
    const pulse=(t,c,w)=>Math.max(0,1-Math.abs(t-c)/w);
    rig.rescueStrain=q.live?(q.rule.rescue.holder===id?Math.min(.45,q.rule.rescue.progress/45*.4)*(1+.12*Math.sin(q.t*6)):0):id==='chen'&&q.t>=720&&q.t<=765?(.60*pulse(q.t,728,2.7)+.25*pulse(q.t,739,2)+.48*pulse(q.t,751,3)+.07*Math.sin(q.t*13)*pulse(q.t,751,3)):0;
    rig.footLiftR=!q.live&&id==='cheng'&&q.t>=1311&&q.t<1410?.13:0;rig.footLiftL=!q.live&&id==='ji'&&q.t>=1311&&q.t<1410?.20:0;
 
-   const pose0={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.live?q.t:(p.poseTime??q.t),kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:(!q.live?(p.amount??1):1),charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
+   const pose0={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.live?q.t:(p.poseTime??q.t),kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.keyCarry?(p.amount??1):p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:(!q.live?(p.amount??1):1),charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
    if(!q.live&&p.deskBrace&&target){const dx=target.x-p.p[0],dz=target.z-p.p[1],l=Math.hypot(dx,dz)||1,left=p.pushBack||p.buckleFlip?(()=>{const sp=q.props.spool,ux=p.p[0]-sp[0],uz=p.p[1]-sp[1],h=Math.hypot(ux,uz)||1;return[p.p[0]+ux/h*.010,p.p[1]+uz/h*.010]})():p.faceLocked?[p.p[0]+Math.cos(yaw)*.009,p.p[1]-Math.sin(yaw)*.009]:[p.p[0]+dz/l*.009-dx/l*.002,p.p[1]-dx/l*.009-dz/l*.002];pose0.handTargetsWorld={L:V(left[0],p.buckleFlip?p.y+.016:D.actorHeight(id,q.t,left)+.0018,left[1]),R:target};}
    const gaitPose=window.EP01ActorRealism?.prepare(T,D,q,id,cast,a,pose0)||pose0;
    const pose=window.EP01DirectorEvidence?.prepare(T,D,q,id,cast,a,gaitPose)||gaitPose;
@@ -624,14 +629,19 @@ function create(T,L,D,world,TX){
   // Live key hatch has a real travel; the ring remains at the measured
   // hand position and the blade rotates down into the lock.
   if(q.live?.final){
-   const f=q.live.final;hatch.position.x=.030*f.hatch;key.visible=true;liftKey(f.reveal);key.rotation.set(0,0,0);
-   if(f.inserted){key.rotation.z=-Math.PI/2;key.position.set(...f.world);}
-   else if(f.holder){const h=cast.handWorld(actors[f.holder],'R');if(h){if(f.active?.action==='insertPhysicalKey'){
-      key.rotation.z=-Math.PI/2;const grip=V(...f.grip);
-      // The real guide centres a blade only while the ring remains within
-      // measured hand reach; outside it, retain the actual held position.
-      if(h.distanceTo(grip)<=.002)key.position.set(...f.seat);else key.position.set(h.x-.001,h.y-.004,h.z);
-     }else key.position.set(h.x+.004,h.y-.001,h.z);}}
+   const f=q.live.final;hatch.position.x=.030*f.hatch;key.visible=true;liftKey(f.reveal);
+   key.rotation.set(0,0,0);
+   // A released key retains its last actual world quaternion/position; the
+   // drop solver, not an actor-centre offset, supplies every falling pose.
+   if(f.pose){key.position.set(...f.pose.position);key.quaternion.set(...f.pose.quaternion);}
+   else if(f.inserted){key.rotation.z=-Math.PI/2;key.position.set(...f.world);}
+   else if(f.holder){const h=cast.handWorld(actors[f.holder],'R');if(h){
+      const off=V(...(f.gripLocal||[-.004,.001,.004]));
+      if(f.active?.action==='insertPhysicalKey'){
+       key.rotation.z=-Math.PI/2;const grip=V(...f.grip);
+       if(h.distanceTo(grip)<=.002)key.position.set(...f.seat);else key.position.copy(h).sub(off.applyQuaternion(key.quaternion));
+      }else {if(f.heldRotation)key.quaternion.set(...f.heldRotation);key.position.copy(h).sub(off.applyQuaternion(key.quaternion));if(f.gripResidual)key.position.add(V(...f.gripResidual));}
+     }}
    else if(f.world)key.position.set(...f.world);
   }else if(q.live){
    liftKey(q.key==='hidden'?0:1);hatch.position.x=q.key==='hidden'?0:.030;key.visible=q.key!=='hidden';key.rotation.set(0,0,0);

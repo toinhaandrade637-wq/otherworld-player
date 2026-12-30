@@ -1,0 +1,75 @@
+{
+  "scope": "Exact R15 source world+layout+space+story+physical-space, actual added sofa optic and Residence.fitOut, finite native true geometry rays/support/occupancy. No new raster or actual mouse/keyboard.",
+  "baseCommit": "8786bfccbea267e970affbd3c2f9957a2acef1cd",
+  "patchSHA256": "ff8fb86335e276d298e51363a78300b650157312576b1e1b2a221db0d674b287",
+  "actualDeskAndEggGeometryUnchanged": true,
+  "sofaFoot6GapMMBeforeAfter": [
+    [
+      1.269,
+      1.802
+    ],
+    [
+      -1.508,
+      -1.461
+    ]
+  ],
+  "glassVaseBowlSupportGapMMBeforeAfter": [
+    4,
+    0
+  ],
+  "opposingVesselGapMMBeforeAfter": [
+    -12.059,
+    6.821
+  ],
+  "fruitSeatCapPenetrationMMBeforeAfter": [
+    -15,
+    0
+  ],
+  "fruitPairGapMM": 0.622,
+  "actualStemSideSamples": 5244,
+  "minBoreClearanceMM": 14.374,
+  "actualOccupancySamplesEach": 17846,
+  "defaultHumanBlocked": 6699,
+  "defaultMicroBlocked": 424,
+  "legacyHumanBlocked": 6699,
+  "legacyMicroBlocked": 419,
+  "newlyBlockedSamples": 0,
+  "files": [
+    {
+      "file": "r15-native-summary.json.gz",
+      "rawSHA256": "2ed9a5fe72ba4d823f5d033afeb2da41867300445e871b52b819b0fb774c6134",
+      "gzipSHA256": "79e12f1ea83f3443a010260372d99eed713c8a414ae02cfb6762f4f7525fd483",
+      "gzipBytes": 1029
+    },
+    {
+      "file": "r15-default-baseline.json.gz",
+      "rawSHA256": "faa15610a2d845b8ff714c2d5cb7a8a73a54bec601d985c0df3f339474edc056",
+      "gzipSHA256": "5aa03b7f3b4b5dfb494e7440ddc7a8c02afa0e943ee863c50bdd5b7b8bf815fc",
+      "gzipBytes": 158123
+    },
+    {
+      "file": "r15-default-candidate.json.gz",
+      "rawSHA256": "654d8320adcceff6177bd7cfb51f415413a8dedc944dfdc9f9f9efb809dd30a2",
+      "gzipSHA256": "bce49d50fab60b2606fcd8024c8f6864bd0e84991706ebc66216e8e880b22487",
+      "gzipBytes": 159472
+    },
+    {
+      "file": "r15-legacy-baseline.json.gz",
+      "rawSHA256": "de898bbe4f91920bab57b08a305b42bf0e4f51e7401c7252f12db83063d22ef1",
+      "gzipSHA256": "11c77d12df6e957472813cad2211c81c650b46ef240d533101b5343e79af07b7",
+      "gzipBytes": 158156
+    },
+    {
+      "file": "r15-legacy-candidate.json.gz",
+      "rawSHA256": "803f07083175fd30a3234cf324a48bad87145adc99e0881eed3715232140a6f1",
+      "gzipSHA256": "548baa99e660a065d4a95367151d42779258ad949985f4c188b5e270b4f1310c",
+      "gzipBytes": 159477
+    },
+    {
+      "file": "r15-vessel-stem-native.json.gz",
+      "rawSHA256": "79fd97af8d189a911f8d289c7099df4571799873153f5303dd8740795f5f4d25",
+      "gzipSHA256": "18aea74c0c7b448155c0dbd80320c25428109e8607b8d04d3b257cf0bbf8bf3d",
+      "gzipBytes": 814
+    }
+  ]
+}

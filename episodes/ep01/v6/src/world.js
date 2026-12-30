@@ -683,12 +683,12 @@
       }
       // Original surveyed supports and exact underframe/cavity clearances.
       // The curved end deck rises above the ordinary lower frame. Fit the
-      // four unsupported bearing tops to the true underside, not a flat
+      // five unsupported bearing tops to the true underside, not a flat
       // overlong pillar. The original footprint, rug contact and chip gap
       // remain unchanged. Timber enters the concealed upholstery backing
       // by 1.5mm only to avoid a raster seam at the real bearing joint.
       foundation.updateWorldMatrix(true,false);
-      const bearingRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,1,0),0,.4),bearingFit=new Set(['sofa_1','sofa_3','sofa_4','sofa_7']);
+      const bearingRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,1,0),0,.4),bearingFit=new Set(['sofa_1','sofa_3','sofa_4','sofa_6','sofa_7']);
       for(const o of supports){
         const foot=cyl(.031,.034,.052,M(0x453327,.88),o.x,.032,o.z,24);foot.name='sofaLoadFoot';
         if(bearingFit.has(o.id)){
@@ -766,8 +766,10 @@
       // Table-top paper coaster and a single resting drinking glass; keep
       // the original small skill target in stage-view entirely separate.
       const clearDrink=new T.MeshPhysicalMaterial({color:0xd5e7e2,roughness:.06,transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide});
-      cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.483,ot.z+.11,40);
-      lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.486,ot.z+.11,48,orangeTable);
+      // Same actual support stack as the verified optional table finish.
+      // Top is .481m; 3mm coaster and glass must actually bear on it.
+      cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.4825,ot.z+.11,40,orangeTable).name='orangeTablePaperCoaster';
+      lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.484,ot.z+.11,48,orangeTable).name='orangeTableDrinkGlass';
 
       }
 
@@ -791,15 +793,30 @@
       const bevelGlass=new T.MeshPhysicalMaterial({color:0xb9d1c4,roughness:.075,transparent:true,opacity:.37,depthWrite:false,envMapIntensity:1.1});
       torus(gt.r-.008,.0044,bevelGlass,gt.x,.46,gt.z,PI/2,0,0);
       // 桌上的干花 + 白碗
-      cyl(0.055, 0.045, 0.15, S({ color: 0xd8d0bc, roughness: 0.4, transparent: true, opacity: 0.55, depthWrite: false }), gt.x - 0.02, 0.545, gt.z - 0.02, 16);
+      // Existing tabletop remains the actual .466m surface. A dry-flower
+      // vase is a real open vessel, 2mm wall and 4mm base, not a solid
+      // transparent cylinder suspended 4mm above its support.
+      const vaseX=gt.x-.02,vaseZ=gt.z-.02,vaseBase=.466,stemR=.0018;
+      lathe([[0,0],[.045,0],[.055,.15],[.053,.15],[.043,.004],[0,.004]],S({color:0xd8d0bc,roughness:.4,transparent:true,opacity:.55,depthWrite:false}),vaseX,vaseBase,vaseZ,48).name='tabletopDryFlowerHollowVase';
       const stalk=M(0x687050,.93),petal=M(0xf1e9d8,.94),petalCenter=M(0xc7ab79,.95);
-      for(let i=0;i<23;i++){const a=i*2.399,rr=.034+(i%7)*.017,x=gt.x-.02+Math.cos(a)*rr,z=gt.z-.02+Math.sin(a)*rr,y=.635+(i%8)*.018;
-        rod([gt.x-.02,.556,gt.z-.02],[x,y,z],.0018,stalk);
+      for(let i=0;i<23;i++){const a=i*2.399,rr=.034+(i%7)*.017,x=vaseX+Math.cos(a)*rr,z=vaseZ+Math.sin(a)*rr,y=.635+(i%8)*.018;
+        // Keep the original flower heads. Stems bear on the actual inner
+        // floor, remain inside the bore, then spread only above the rim.
+        const rb=.017+(i%2)*.010,rt=.025+(i%2)*.007,lowerY=vaseBase+.004,upperY=vaseBase+.153,
+          dx=(rt-rb)*Math.cos(a),dz=(rt-rb)*Math.sin(a),drop=stemR*Math.hypot(dx,dz)/Math.hypot(upperY-lowerY,dx,dz),
+          foot=[vaseX+rb*Math.cos(a),lowerY+drop,vaseZ+rb*Math.sin(a)],mouth=[vaseX+rt*Math.cos(a),upperY,vaseZ+rt*Math.sin(a)];
+        rod(foot,mouth,stemR,stalk).name='tabletopDryFlowerStemLower';
+        rod(mouth,[x,y,z],stemR,stalk).name='tabletopDryFlowerStemUpper';
         for(let j=0;j<4;j++){let b=j*PI/2+a;puffR(.016,petal,x+Math.cos(b)*.012,y+.008,z+Math.sin(b)*.012,.82,.5,1.1,b);}
         sph(.007,petalCenter,x,y+.015,z);
       }
-      lathe([[0.001, 0], [0.09, 0], [0.125, 0.045], [0.13, 0.05], [0.001, 0.05]], M(0xf0e7d4, 0.75), gt.x + 0.02, 0.47, gt.z + 0.14, 26);
-      for (let i = 0; i < 3; i++) sph(0.03, M(0xe8832a, 0.6), gt.x + 0.02 + (i - 1) * 0.04, 0.535, gt.z + 0.14 + (i % 2) * 0.03);
+      // Preserve the white bowl's surveyed exterior radius/height and
+      // colors, but leave a genuine 5mm rim, 7mm bottom and open cavity.
+      // Fruit rests on the interior floor, not intersecting a solid lid.
+      // 20mm tabletop-only separation clears the vase and bowl rims.
+      const bowlX=gt.x+.02,bowlZ=gt.z+.16;
+      lathe([[0,0],[.09,0],[.125,.045],[.13,.05],[.125,.05],[.12,.044],[.085,.007],[0,.007]],M(0xf0e7d4,.75),bowlX,.466,bowlZ,48).name='tabletopWhiteHollowFruitBowl';
+      for(let i=0;i<3;i++){const a=PI/2+i*PI*2/3;sph(.03,M(0xe8832a,.6),bowlX+.035*Math.cos(a),.503,bowlZ+.035*Math.sin(a)).name='tabletopBowlFruit';}
 
       const st=ob('side_table'),fb=ob('fruit_bowl'),pk=ob('pink_chair');
       if(tablesCandidate){

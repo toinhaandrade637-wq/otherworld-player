@@ -170,7 +170,7 @@
     if(d(c.actors[id].p,A.cat)>.2)return c.reject('到鞋眼反光位再试',id,action);
     const optical=c.probes.shoeLight?.(id,s);
     if(!optical||!optical.hit||!optical.normal||optical.cosine<.998)return c.reject('实际鞋眼不能照到桌／椅脚受光面',id,action);
-    s.light=optical;s.lightEver=true;s.lightAt=c.actors[id].p.slice();s.stage=s.hook.released?'paw-lifting':'half-paw';
+    if(c.probes.shoeLightActual){s.lightCandidate=optical;s.light=null;s.lightAt=c.actors[id].p.slice();return c.ok('先转动实际鞋眼，待渲染金属光路确认','shoe-light-pending',{id});}s.light=optical;s.lightEver=true;s.lightAt=c.actors[id].p.slice();s.stage=s.hook.released?'paw-lifting':'half-paw';
     return c.ok('鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物','shoe-light',{optical});
    }
    if(action==='testSnag'){
@@ -203,6 +203,7 @@
    if(action==='laceUnlock'&&(!s.hook.caught||!s.hook.wristFree||s.shoe.holder!==id||s.drive))return c.reject('先松开手腕并持程希长带鞋到实际释放扣',id,action);
    if(action==='thirdHold'&&(!s.hook.released||!s.loop.seated||!s.light||s.pulses>=3))return c.reject('布环、解扣及鞋光齐后才能固定带端',id,action);
    if(action==='thirdPull'){
+    if(!this.validateLight())return c.reject('当前实际鞋眼光路未成立，重新转鞋',id,action);
     s.pawAudit=c.probes.thirdPaw?.(this.pos(),s.paw,PAW)||null;s.pawAuditCurrent=!!s.pawAudit;s.pawAuditScope='actual current linked/nearby disc';
     if(s.pulses>=3||!s.loop.seated||!s.hook.released||!s.light||s.paw<.55||!s.pawAudit?.clear||!this.holds('chen','thirdHold')||d(c.spool.p,A.cat)>.14||c.spool.holder||s.drive||c.spool.binding&&c.spool.binding!=='cat'||c.spool.cargo!==null)return c.reject('先挂环、解扣、重新照光，确认实际猫爪抬起且陈默握带、轴在位',id,action);
    }
@@ -243,7 +244,7 @@
    if(action==='wristPull'){s.hook.tugged=true;s.hook.wristFree=false;return c.ok('手确实碰住手腕，但鞋带张紧，拉人失败','wrist-tight',{id})}
    if(action==='laceUnlock'){s.drive={id,action};s.stage='unlocking';return c.ok('鞋的实际长带绕到释放扣，保持接触拨动','lace-unlock',{id})}
    if(action==='thirdHold'){s.held[id]=action;return c.ok('陈默实际掌按牵引带','third-hold',{id})}
-   if(action==='thirdPull'){if(!c.bind('cat'))return c.reject('wrong-axle',id,action);s.drive={id,action};s.state='hauling';s.stage='hauling';
+   if(action==='thirdPull'){if(!this.validateLight()){delete c.hands[id];return c.reject('当前实际鞋眼光路未成立，重新转鞋',id,action);}if(!c.bind('cat'))return c.reject('wrong-axle',id,action);s.drive={id,action};s.state='hauling';s.stage='hauling';
     if(!s.path){s.path=[A.chip3.slice(),[1.11,1.643],[1.02,1.612],c.chipPosition()];s.length=s.path.slice(1).reduce((n,p,i)=>n+d(p,s.path[i]),0);s.travel=0}
     return c.ok('两人真实接触，进行第'+(s.pulses+1)+'次牵引','third-pull-start',{id,pulse:s.pulses+1})}
    if(action==='returnShoe'){s.drive={id,action,to,target:target.slice(),time:.35};return c.ok('两掌实际同位接触，归还鞋','return-shoe-contact',{id,to})}
@@ -256,6 +257,21 @@
    const c=this.c,s=this.s;if(sk.kind==='cup')return c.can(sk.id)&&d(this.bodyEye(sk.id),sk.edge)<=.5&&d(this.bodyEye(sk.id),sk.eye)<.003&&c.los(sk.id,sk.target,'cupSight');
    if(sk.kind==='loop')return c.can(sk.id)&&c.hands[sk.id]?.action==='loopAbility'&&c.probe(sk.id,D.ringGrip(s.loop.p));
    return false;
+  }
+  validateLight(){
+   const c=this.c,s=this.s;if(!s.light)return false;
+   // Only the real installed production probe may refresh a visible ray.
+   // Older isolated rule fixtures intentionally inject no actual optical probe.
+   if(!c.probes.shoeLightActual)return true;
+   const trace=c.probes.shoeLightActual('aye',s,s.light);
+   if(trace?.actualAfterRotation&&trace.cosine>=.998){s.light=trace;s.lightChecked=c.game.elapsed;return true;}
+   s.light=null;s.lightAt=null;c.message='当前真实鞋眼光路失去；需重新转鞋反光';return false;
+  }
+  advancePull(drive,t){
+   const c=this.c,s=this.s,{id,action}=drive,h=c.hands[id];
+   if(!c.can(id)||h?.action!==action||!c.probe(id,h.target,h.hand||'R')||!this.holds('chen','thirdHold')||!s.light||!s.pawAudit?.clear||!s.loop.seated){s.drive=null;if(h?.action===action)delete c.hands[id];c.message='牵引中断：须真实双手、挂环、光点与爪净空';return;}
+   let limit=s.length*(s.pulses+1)/3,old=s.travel;s.travel=Math.min(limit,s.travel+.038*t);s.p=this.pathAt(s,s.travel);c.spool.spin+=(s.travel-old)/.003;s.pulseProgress=(s.travel-s.pulses*s.length/3)/(s.length/3);
+   if(s.travel>=limit-1e-8){s.pulses++;s.pulseProgress=0;s.drive=null;delete c.hands[id];c.log('third-pull-complete',{pulse:s.pulses,p:s.p.slice()});if(s.pulses===3){if(!c.loadCargo(3))throw Error('duplicate cargo');s.stage='loaded';c.ok('真实第三芯已被连续三次牵引到轴旁平布袋，尚未计入','third-loaded')}else c.ok('第'+s.pulses+'次真实牵引完成；林序数下一次','third-pulse',{pulse:s.pulses})}
   }
   livePawRelevant(){const c=this.c,s=this.s;return s.catReady&&(['hidden','hauling'].includes(s.state)||s.drive?.action==='thirdPull'||c.spool.binding==='cat'||Object.keys(s.held).length>0||d(this.pos(),PAW)<.08);}
   syncReturnFit(){let f=this.returnFlow,s=this.s.shoe;if(!f)return;s.padReturn=f.state;s.padWorld=f.state.world?.slice()||s.padWorld;s.padOrientation=f.state.orientation?.slice()||s.padOrientation;}
@@ -296,7 +312,8 @@
    if(this.livePawRelevant()){
     if(s.drive?.action==='thirdPull'||!s.pawAudit||s.pawAuditCurrent===false||c.game.elapsed-(s.pawChecked||0)>.15){s.pawChecked=c.game.elapsed;s.pawAudit=c.probes.thirdPaw?.(this.pos(),s.paw,PAW)||null;s.pawAuditCurrent=!!s.pawAudit;s.pawAuditScope='actual current linked/nearby disc';}
    }else if(s.pawAudit){s.pawAuditCurrent=false;s.pawAuditScope='last actual linked disc; not a current contact claim';}
-   if(s.light&&c.game.elapsed-(s.lightChecked||0)>.25){s.lightChecked=c.game.elapsed;let trace=c.probes.shoeLight?.('aye',s);if(trace&&trace.cosine>=.998)s.light=trace;else{s.light=null;c.message='鞋眼光路被挡，猫自行落爪；重新找实际光点';}}
+   if(s.lightCandidate){const p=s.lightCandidate;s.lightCandidate=null;const actual=c.probes.shoeLightActual?.('aye',s,p);if(actual?.actualAfterRotation&&actual.cosine>=.998){s.light=actual;s.lightEver=true;s.lightChecked=c.game.elapsed;s.stage=s.hook.released?'paw-lifting':'half-paw';c.ok('鞋眼实际金属面反射到木件，猫自行察觉光点','shoe-light',{optical:actual});}else{s.light=null;c.message='真实鞋眼转动后光路仍不成立，继续调整';}}
+   if(s.light&&c.probes.shoeLightActual)this.validateLight();else if(s.light&&c.game.elapsed-(s.lightChecked||0)>.25){s.lightChecked=c.game.elapsed;let trace=c.probes.shoeLight?.('aye',s);if(trace&&trace.cosine>=.998)s.light=trace;else{s.light=null;c.message='鞋眼光路被挡，猫自行落爪；重新找实际光点';}}
 
    if(s.loop.verifySeat){
     s.loop.verifySeat=false;
@@ -304,12 +321,13 @@
     else{s.stage='loop-loose';s.loop.seated=false;s.loop.fall=true;c.message='未套稳，待布环落下后重新握住';}
    }
    if(s.loop.seated&&!c.probes.loopSeated?.(s.loop.p,LOOP_SEAT)){s.loop.seated=false;s.loop.fall=true;s.stage='loop-loose';}
+   if(c.probes.shoeLightActual&&s.drive?.action==='thirdPull'&&s.drive.opticalDt>0){const drive=s.drive,t=drive.opticalDt;drive.opticalDt=0;this.advancePull(drive,t);}
   }
   pathAt(s,x){for(let i=1;i<s.path.length;i++){let a=s.path[i-1],b=s.path[i],l=d(a,b);if(x<=l)return mix(a,b,x/(l||1));x-=l}return s.path.at(-1).slice()}
   tick(t){
    const c=this.c,s=this.s;if(!s.active||c.game.phase!=='running')return;
    const catBusy=!!(c.reflect||c.catLeaving||c.catRoute.length);
-   if(catBusy){s.catReady=false;s.light=null;s.paw=0;}
+   if(catBusy){s.catReady=false;s.light=null;s.lightCandidate=null;s.paw=0;}
    else {
     if(d(c.cat.p,PAW)>.025)s.catReady=false;
     // Actual cat transfer is independent of the already-flying shoe and
@@ -359,9 +377,8 @@
     s.hook.open=Math.min(1,s.hook.open+t/.65);
     if(s.hook.open===1){s.hook.caught=false;s.hook.released=true;s.drive=null;delete c.hands[id];s.stage='lace-released';c.ok('长带拨开真实扣，陈默鞋带已脱钩','lace-released')}
    }else if(action==='thirdPull'){
-    if(!this.holds('chen','thirdHold')||!s.light||!s.pawAudit?.clear||!s.loop.seated){s.drive=null;delete c.hands[id];c.message='牵引中断：必须保持实际双手、挂环、光点与爪净空';return}
-    let limit=s.length*(s.pulses+1)/3,old=s.travel;s.travel=Math.min(limit,s.travel+.038*t);s.p=this.pathAt(s,s.travel);c.spool.spin+=(s.travel-old)/.003;s.pulseProgress=(s.travel-s.pulses*s.length/3)/(s.length/3);
-    if(s.travel>=limit-1e-8){s.pulses++;s.pulseProgress=0;s.drive=null;delete c.hands[id];c.log('third-pull-complete',{pulse:s.pulses,p:s.p.slice()});if(s.pulses===3){if(!c.loadCargo(3))throw Error('duplicate cargo');s.stage='loaded';c.ok('真实第三芯已被连续三次牵引到轴旁平布袋，尚未计入','third-loaded')}else c.ok('第'+s.pulses+'次真实牵引完成；林序数下一次','third-pulse',{pulse:s.pulses})}
+    if(c.probes.shoeLightActual){if(!s.light){s.drive=null;delete c.hands[id];return;}drive.opticalDt=t;return;}
+    this.advancePull(drive,t);
    }
   }
   data(){const s=this.s,c=this.c,p=this.pos();return{...s,p,chipY:F(p)+(s.state==='onAxle'?c.support(p)+.0008:s.state==='hauling'?.0009:0),barb:LOOP_SEAT.slice(),shoe:{...s.shoe},loop:{...s.loop,p:s.loop.p.slice()},hook:{...s.hook},paw:s.paw}}

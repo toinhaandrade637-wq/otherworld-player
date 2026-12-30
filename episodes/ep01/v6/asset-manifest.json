@@ -120,6 +120,41 @@
     "sha256": "19ce6adb5ff2ca89ee8414e488421d5e5c8b9cf04ecec7dc1f77a7acc2c42f6b"
   },
   {
+    "path": "assets/pbr/floor-color.jpg",
+    "bytes": 250972,
+    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
+  },
+  {
+    "path": "assets/pbr/oak-map.jpg",
+    "bytes": 336305,
+    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
+  },
+  {
+    "path": "assets/pbr/oak-normalMap.webp",
+    "bytes": 715638,
+    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
+  },
+  {
+    "path": "assets/pbr/oak-roughnessMap.webp",
+    "bytes": 376114,
+    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
+  },
+  {
+    "path": "assets/pbr/planks-map.jpg",
+    "bytes": 334200,
+    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
+  },
+  {
+    "path": "assets/pbr/planks-normalMap.webp",
+    "bytes": 1600112,
+    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
+  },
+  {
+    "path": "assets/pbr/planks-roughnessMap.webp",
+    "bytes": 373614,
+    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
+  },
+  {
     "path": "assets/pbr-v6/board_diff.jpg",
     "bytes": 92537,
     "sha256": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448"
@@ -238,41 +273,6 @@
     "path": "assets/pbr-v6/wood_floor_rough.jpg",
     "bytes": 217151,
     "sha256": "2c819e71ec8a3342ecd123cac3ebf0014166389b0aac7e6f4468b902e2601599"
-  },
-  {
-    "path": "assets/pbr/floor-color.jpg",
-    "bytes": 250972,
-    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
-  },
-  {
-    "path": "assets/pbr/oak-map.jpg",
-    "bytes": 336305,
-    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
-  },
-  {
-    "path": "assets/pbr/oak-normalMap.webp",
-    "bytes": 715638,
-    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
-  },
-  {
-    "path": "assets/pbr/oak-roughnessMap.webp",
-    "bytes": 376114,
-    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
-  },
-  {
-    "path": "assets/pbr/planks-map.jpg",
-    "bytes": 334200,
-    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
-  },
-  {
-    "path": "assets/pbr/planks-normalMap.webp",
-    "bytes": 1600112,
-    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
-  },
-  {
-    "path": "assets/pbr/planks-roughnessMap.webp",
-    "bytes": 373614,
-    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
   },
   {
     "path": "assets/room/color.jpg",
@@ -511,8 +511,8 @@
   },
   {
     "path": "src/final-live.js",
-    "bytes": 10584,
-    "sha256": "4a9846665e0c67b379269a07fb95f4dbc7691dc6afd483bcf976c9e378eed9d7"
+    "bytes": 22208,
+    "sha256": "c07ecc2a64ef6341cd34416a89a88e52469e20f4bf0c90a427ef7badb729518d"
   },
   {
     "path": "src/first-live.js",
@@ -530,6 +530,11 @@
     "sha256": "c48ac1ec5b56dc54a8c787af85883e63756fa33b7b5c1275205f96db40b47928"
   },
   {
+    "path": "src/key-drop-physics.js",
+    "bytes": 17198,
+    "sha256": "7290da12ab92620c75fd9b3f565a838e3f90ae3d4d88380724200614dd2ab0b3"
+  },
+  {
     "path": "src/layout.js",
     "bytes": 16120,
     "sha256": "83616e7daa84cb15f320410cd4c175a6af3984032ad2fae656e76c09496fcc04"
@@ -541,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 79191,
-    "sha256": "6f5e32030ce2da7e1c29dd0fb869bd49772412cac1f5e5f93ebb5fc627874731"
+    "bytes": 79649,
+    "sha256": "b601b256a83707a614c5da7968e0a92ae47016df3e856504b669e34da86826bc"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -601,8 +606,8 @@
   },
   {
     "path": "src/prop-finishes.js",
-    "bytes": 22996,
-    "sha256": "30e0e46954ae4f3a872442aebcf1f25ca2143066199ae6ee8f832bbb45ddab2a"
+    "bytes": 23144,
+    "sha256": "9e488dbe50a4af30ef4bebebb37eb26d124eac8d6750a883dd5cd8d15661a42f"
   },
   {
     "path": "src/rect-area-ltc-r159.js",
@@ -666,8 +671,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 68281,
-    "sha256": "fdf5cf531c717e553bd282d1c54f995b63dc25972c6a0317148dea1d67e7fa41"
+    "bytes": 69541,
+    "sha256": "e1384cb893161c9ff40e4e8e1ff55ad9901dc687cd0f63fb296234d9286f08d9"
   },
   {
     "path": "src/state.js",
@@ -691,13 +696,13 @@
   },
   {
     "path": "src/third-mechanism.js",
-    "bytes": 43507,
-    "sha256": "7dde7e368779c9e3ee3db72ee4022d48d1513b3a82995731c5e8fef0fb841ace"
+    "bytes": 45528,
+    "sha256": "85292039b6c58415e7a84dfb41bd3e20a6400491cb4b02ced9e9b728d3f453e0"
   },
   {
     "path": "src/third-view.js",
-    "bytes": 39502,
-    "sha256": "b9842a2e7ede5aaf64ab56efd47e7cd4d8c530c4bd8f2047f975480dca2891a4"
+    "bytes": 42139,
+    "sha256": "19db619b300f88157d0c58f175e5aa64b2f22d3a696a6cb903f182a4b19cb046"
   },
   {
     "path": "src/three.min.js",
@@ -821,7 +826,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 160136,
-    "sha256": "8c14e13da75ac50c31a916b3ce9b250bc01f7fd9b8a3fe5800707a73a749c739"
+    "bytes": 161644,
+    "sha256": "db281b5d2a5b318c3fba8d4a1dae4b6fea0db5c43379f49ab6aabcfccd5fa873"
   }
 ]

@@ -1,0 +1,46 @@
+{
+  "scope": "Current R15 and R16 actual native room Three geometry/control; no browser/real keyboard, no full moving actor body collision. Current source snapshot includes new key and optical delta.",
+  "baseCommit": "8786bfccbea267e970affbd3c2f9957a2acef1cd",
+  "actualTaggedMeshes": 347,
+  "humanClosedLegalConnected": [
+    10220,
+    10003
+  ],
+  "humanOpenLegalConnected": [
+    10220,
+    10220
+  ],
+  "microLegalConnected": [
+    77217,
+    77213
+  ],
+  "actualNativePaths": 60,
+  "actualNativeSweptSegments": 1038,
+  "actualDistanceM": 674.44,
+  "currentLayoutActualStaticSpacePathSamples": 19060,
+  "actualStageRootSamples": 126,
+  "actualStaticNewBlockedOrRouteRegression": 0,
+  "files": [
+    {
+      "file": "R15-native-room.json.gz",
+      "rawSHA256": "cb6855f1a56dd19aaf3d4ffa125fbca6f41f4e751dbd0f5f9dcedaf1e6275ac5"
+    },
+    {
+      "file": "R16-current-native-room.json.gz",
+      "rawSHA256": "afe4533f4bc7ad8da526decaa9f66247a1a16210000af8869fa2080b55076aef"
+    },
+    {
+      "file": "R15-source-manifest.json",
+      "rawSHA256": "8e30957ac1c22072e2937f555ba381e2712ddf4c088d883b31f8e2707513c2ff"
+    },
+    {
+      "file": "R16-source-manifest.json",
+      "rawSHA256": "2086b80dde66d8710356c4cb17123f910b5ec9c74ca80e3a6fab3dd16ad7c81b"
+    },
+    {
+      "file": "independent-scope.json",
+      "rawSHA256": "048d7116b4316e515f7974875aaf1cdf6723da56c4a655b2394ab37561a70eb6"
+    }
+  ],
+  "expectedClosedHallIsolatedPath": 1
+}

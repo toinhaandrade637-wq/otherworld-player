@@ -1,0 +1,77 @@
+{
+  "scope": "Actual native finished R15 key geometry and terminal public named routes; full reset with explicit three-chip prerequisite, no inserted actor endpoint. Canvas pixels stubbed, native real geometry/optics not browser or complete actual six. R15 appearance preserved, actual bone/skin mesh + closed component containment.",
+  "baseCommit": "8786bfccbea267e970affbd3c2f9957a2acef1cd",
+  "patchSHA256": "27f610cf61f0f4906f2c1f1c9242cbeca6cbc85f6aaa11e28abf5f904ca8a380",
+  "sharedActorSHA256": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208",
+  "stageSHA256": "e1384cb893161c9ff40e4e8e1ff55ad9901dc687cd0f63fb296234d9286f08d9",
+  "finalStageSHA256": "c07ecc2a64ef6341cd34416a89a88e52469e20f4bf0c90a427ef7badb729518d",
+  "physicsSHA256": "7290da12ab92620c75fd9b3f565a838e3f90ae3d4d88380724200614dd2ab0b3",
+  "propFinishesSHA256": "9e488dbe50a4af30ef4bebebb37eb26d124eac8d6750a883dd5cd8d15661a42f",
+  "actualComponents": 43,
+  "supportGapMMBeforeAfter": [
+    -0.1182,
+    0.09
+  ],
+  "cavityActualSamplesNoCross": 17,
+  "actualOppositeRimReachMM": 12.465,
+  "gripRimSideMM": 4.0,
+  "cancelKeyDisplacementMM": 0,
+  "actualTransferWalkInsertSamplesNoSurfaceOrContainment": [
+    18,
+    8,
+    75
+  ],
+  "ordinaryActualLiftFallSamplesNoCross": [
+    34,
+    9
+  ],
+  "interruptedHazardSamplesNoCross": [
+    9,
+    8
+  ],
+  "supportGapOnDropMM": 0.12,
+  "actualSoleHazardClearanceMM": -2.19,
+  "sameUUID": true,
+  "duplicateInsertRejected": true,
+  "files": [
+    {
+      "file": "r15-original-finished-key-support-fail.json.gz",
+      "rawSHA256": "b2460bb6d3adbeaff724060b816be08654676b08d5ccd96423d5d826d06017e1"
+    },
+    {
+      "file": "r15-finished-key-support.json.gz",
+      "rawSHA256": "4857d3d0e248bd9e6016335c3dd30f36bc2930dec931bb19a26920235760cdc1"
+    },
+    {
+      "file": "r15-finished-cavity.json.gz",
+      "rawSHA256": "04fda42f1e08794ce884e6280ae913339964b48889ba4c36af97e428abe79794"
+    },
+    {
+      "file": "native-key-public-meet-lock.json.gz",
+      "rawSHA256": "2e1507989af9b2ddbc20bcc36d62d0dc64a16d65229f3053130aae2d7b522248"
+    },
+    {
+      "file": "native-key-ordinary.json.gz",
+      "rawSHA256": "59685c10870054505f125fd7ae33d8faa9e42a4a166376b5378cf9abea853174"
+    },
+    {
+      "file": "native-key-handoff-actual-foot.json.gz",
+      "rawSHA256": "687ec1f41cbae1ac63eea5aeb76e3f65091012286fd8471a1ea89e896f00abe2"
+    },
+    {
+      "file": "integrated-six-synthetic-summary.json.gz",
+      "rawSHA256": "16cbea16560923c25cf7edc683cf80e0a268f20e81de107f66d7ab60d94a9a54"
+    },
+    {
+      "file": "independent-actual-stage-ray.json.gz",
+      "rawSHA256": "2b7e1b28528b1fe3b05c0caa1722b1019af0a81377c09b4f31ad50f0f9ddffc7"
+    }
+  ],
+  "currentSyntheticSix": {
+    "ruleProfile": "current R15 published configuration, authority pending",
+    "publicNoPositionOrScoreInjection": true,
+    "syntheticContactOpticsSupportBody": true,
+    "ordinaryAndAfterRenderOpticsMockedBothPass": true,
+    "maxSec": 1662.15
+  }
+}

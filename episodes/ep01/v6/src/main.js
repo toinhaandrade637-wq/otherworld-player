@@ -390,7 +390,7 @@
     returnFitMeasure:()=>stageView.returnFit?.measure(),
     returnFitDrop:()=>stageView.returnFit?.drop(),
     returnFitLanded:()=>stageView.returnFit?.landed(),
-    ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footLandingPlan','groundShoePlan','groundShoeContact','footCatch','padLandingPlan','padSupport','padCurrent'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
+    ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','shoeLightActual','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footLandingPlan','groundShoePlan','groundShoeContact','footCatch','padLandingPlan','padSupport','padCurrent'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
     hand:(id,hand)=>stageView.cast.handWorld(stageView.actors[id],hand)?.toArray()
   });
 
@@ -399,7 +399,8 @@
     const tip=k.localToWorld(new T.Vector3(.0095,.001,0)),target=new T.Vector3(Story.anchors.lock[0],L.GREEN_MAT.h+.003,Story.anchors.lock[1]);
     return tip.distanceTo(target)<.0008&&Math.abs(k.rotation.z+Math.PI/2)<.01;
   }
-  const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated});
+  const keyPhysics=window.EP01KeyDropPhysics.create(T,stageView.key,()=>[stageView.keyPad,world.hooks.greenMat,world.root.getObjectByName("rug"),world.root.getObjectByName("floor12cmBoards"),world.root.getObjectByName("floorSupport")]);
+  const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated,keyPhysics,keyBodyClear:ids=>keyPhysics.bodyCrossings(stageView.actors,ids).count===0});
   function liveSample(){return finalLive.decorate(live.sample())}
   function liveState(){return {...live.snapshot(),final:finalLive.snapshot()}}
   function liveStep(dt,observed=true){
@@ -471,7 +472,7 @@
    }
    if(cmd==='actor'||cmd==='receiver'){if(!Story.ids.includes(val))return false;if(cmd==='actor'){liveActor=val;$('liveActor').value=val;if(liveFocus)followLiveActor(liveSample());}else{liveReceiver=val;$('liveReceiver').value=val;}refreshLive();return true}
    let r;const finalMoves=window.EP01FinalLive.moves.map(x=>x[0]),finalActions=window.EP01FinalLive.actions.map(x=>x[0]),thirdMoves=(window.EP01ThirdLive?.moves||[]).map(x=>x[0]),firstMoves=(window.EP01FirstLive.moves||[]).map(x=>x[0]);
-   if(cmd==='release')finalLive.release(liveActor);
+   if(cmd==='release'){const owned=finalLive.holder===liveActor&&!live.game.keyInserted,done=finalLive.release(liveActor);if(owned&&!done){refreshLive();return false;}}
    if(finalLive.op&&cmd!=='release'&&!finalActions.includes(cmd))return false;
    if(finalLive.holder===liveActor&&!live.game.keyInserted&&!finalActions.includes(cmd)&&!finalMoves.includes(cmd)&&!thirdMoves.includes(cmd)&&!firstMoves.includes(cmd)&&!['release','skillStop','sight','sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].includes(cmd))return false;
    if(finalMoves.includes(cmd))r=finalLive.moveTo(liveActor,cmd,liveReceiver);

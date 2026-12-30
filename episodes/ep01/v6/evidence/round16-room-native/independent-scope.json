@@ -1,0 +1,175 @@
+{
+  "scope": "R15 published versus latest frozen R16 actual native Three geometry/decoded public textures, actual SceneOccupancy+Walkthrough and actual door model. CPU canvas and renderer adapter, cat fallback excluded from static occupancy, no WebGL/browser, no guarantee full body or continuous game correctness. Historical R13 native and earlier V45 actual browser separately labeled.",
+  "headR15": "8786bfc",
+  "sourceR15": "8e30957ac1c22072e2937f555ba381e2712ddf4c088d883b31f8e2707513c2ff",
+  "sourceR16": "2086b80dde66d8710356c4cb17123f910b5ec9c74ca80e3a6fab3dd16ad7c81b",
+  "status": "PASS_NATIVE_SAMPLED_ROUTES_ONLY",
+  "R13HistoricalCounts": [
+    [
+      10235,
+      10018
+    ],
+    [
+      10235,
+      10235
+    ],
+    [
+      77223,
+      77219
+    ]
+  ],
+  "currentCounts": [
+    {
+      "mode": "human",
+      "open": false,
+      "legal": 10220,
+      "connected": 10003,
+      "components": [
+        {
+          "id": 1,
+          "count": 10003,
+          "seed": [
+            -1.2999999999999998,
+            3.700000000000001
+          ]
+        },
+        {
+          "id": 2,
+          "count": 217,
+          "seed": [
+            8.900000000000002,
+            1.7000000000000002
+          ]
+        }
+      ],
+      "routes": 21,
+      "actualSweptRoutes": 20,
+      "metres": 223.2,
+      "segments": 306,
+      "maxEndpointError": 6.840271371877089e-14,
+      "allRequestedNearestPathsPassed": true
+    },
+    {
+      "mode": "human",
+      "open": true,
+      "legal": 10220,
+      "connected": 10220,
+      "components": [
+        {
+          "id": 1,
+          "count": 10220,
+          "seed": [
+            -1.2999999999999998,
+            3.700000000000001
+          ]
+        }
+      ],
+      "routes": 21,
+      "actualSweptRoutes": 21,
+      "metres": 249.40000000000032,
+      "segments": 338,
+      "maxEndpointError": 2.845291731937278e-14,
+      "allRequestedNearestPathsPassed": true
+    },
+    {
+      "mode": "micro",
+      "open": false,
+      "legal": 77217,
+      "connected": 77213,
+      "components": [
+        {
+          "id": 1,
+          "count": 77213,
+          "seed": [
+            -1.2800000000000002,
+            3.74
+          ]
+        },
+        {
+          "id": 2,
+          "count": 2,
+          "seed": [
+            7.92,
+            2.8200000000000003
+          ]
+        },
+        {
+          "id": 3,
+          "count": 2,
+          "seed": [
+            7.92,
+            4.380000000000001
+          ]
+        }
+      ],
+      "routes": 19,
+      "actualSweptRoutes": 19,
+      "metres": 201.839999999998,
+      "segments": 394,
+      "maxEndpointError": 9.630293639439282e-14,
+      "allRequestedNearestPathsPassed": true
+    }
+  ],
+  "R15R16SameSweptRouteRows": true,
+  "R15R16SameStaticRouteSamples": true,
+  "R15R16SameNativeActorRootSamples": true,
+  "R15R16SameFurnitureBboxes": true,
+  "nativeRoutePhysicalSamples": [
+    {
+      "route": "first",
+      "samples": 3014,
+      "blocked": 0,
+      "first": null,
+      "by": {}
+    },
+    {
+      "route": "second",
+      "samples": 9406,
+      "blocked": 0,
+      "first": null,
+      "by": {}
+    },
+    {
+      "route": "third",
+      "samples": 6282,
+      "blocked": 0,
+      "first": null,
+      "by": {}
+    },
+    {
+      "route": "rescue",
+      "samples": 358,
+      "blocked": 0,
+      "first": null,
+      "by": {}
+    }
+  ],
+  "directorFiniteActorRootSamples": 126,
+  "directorRootErrors": 0,
+  "publishedAssetGitChanges": [],
+  "priorHarnessFailure": {
+    "scope": "initial native harness lacked Path2D; actual runtime not adjudicated, fixed by binding real CPU canvas Path2D before retry",
+    "originalRawSHA256": "8dc70c793031a4f8a4cc7c830b0c5ee36a7ea0ded250b5fe1e653bfb18fdfcea",
+    "originalRetainedLocally": true
+  },
+  "files": [
+    {
+      "name": "R15-native-room.json.gz",
+      "rawSHA256": "cb6855f1a56dd19aaf3d4ffa125fbca6f41f4e751dbd0f5f9dcedaf1e6275ac5",
+      "gzipSHA256": "43e6d161e1a89d19fea050abd6f58d5e56bfe027765cd6dc7e436e9587aa72ba"
+    },
+    {
+      "name": "R15-source-manifest.json",
+      "sha256": "8e30957ac1c22072e2937f555ba381e2712ddf4c088d883b31f8e2707513c2ff"
+    },
+    {
+      "name": "R16-current-native-room.json.gz",
+      "rawSHA256": "afe4533f4bc7ad8da526decaa9f66247a1a16210000af8869fa2080b55076aef",
+      "gzipSHA256": "ffef4b0a596cc420fdeb2b59231a9591c446ece5fa375f0ece17cfccf8083cee"
+    },
+    {
+      "name": "R16-source-manifest.json",
+      "sha256": "2086b80dde66d8710356c4cb17123f910b5ec9c74ca80e3a6fab3dd16ad7c81b"
+    }
+  ]
+}
