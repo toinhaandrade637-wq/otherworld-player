@@ -75,7 +75,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   const contour=smooth((d+32)/14)*smooth((end-d)/2.6)
   const frontal=contour*smooth(cs/.76)
   const sideWeight=.68+.32*smooth(cs/.76)
-  if(fade===0)return 0
+  if(contour===0)return 0
   if(y!==lastY){lastY=y;delta=profile(d)-front-relief(0,y)}
   const alar=bell((d-h-3.7)/6)
   const point=bell((d-h)/8.2)
