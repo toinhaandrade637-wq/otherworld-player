@@ -1,8 +1,10 @@
-# 人间乐园 · 共用人物 R11 · Hero 人物完成层（在制）
+# 人间乐园 · 共用人物 R12 · Hero 人物完成层（在制）
 
 [定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [林序三维试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0) · [纪衡 · 巨人住宅](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=5&ep=1) · [文件清单和校验值](assets.json)
 
 [建模复盘和打回条件](LESSONS.md) · [八人侧脸与全身复测](PROFILE.md) · [连续臂腕与资产来源](ARM.md) · [林序正侧试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0&yaw=90)
+
+R12 在 R11 的共享完成层上补足近景面部体积与展示图抠图。脸部切换为受控物理皮肤材质，增加上下唇体积、湿润口裂和鼻孔开口，保留同一曲面上的形变注册。透明定妆图清理隐藏 RGB，针对触边主体保留安全边距，移除重复 CSS 遮罩，半身图使用稳定的容器适配比例。互动表情材质会继承电影级皮肤回调。
 
 `actors.js` 是给其他场景使用的稳定入口。为避免已有场景断链，沿用 `r8/` 目录名，版本以 [清单](assets.json) 为准。R11 在 R10 的皮肤完成层上继续建立共享 Hero 角色完成层。皮肤微孔与粗糙度使用独立的线性通道，浅表散射在标准材质光照阶段参与计算，角膜使用物理高光材质，8 位角色在完成服装、头发和姿态后执行比例审计并把结果暴露在 `window.__WORLD__.diagnostics().hero`。脸部继续保留局部肤色与表情形变，颈肩、手臂、腿和眼睛从同一套人物完成规则出发。WebGL 使用 ACES 电影色调和 sRGB 输出，软件渲染器继续走同一套材质语义。三维页在材质切换下方显示实际渲染尺寸，支持性能、精细、原生、4K 四档。WebGL 2 模式下，原生跟随设备像素比，4K 按视口比例适配横向或纵向 UHD。浏览器的无 WebGL 兼容路径不支持全部材质。
 
