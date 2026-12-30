@@ -107,8 +107,8 @@ export function addFace(c,head){
  // instead of the dry Lambert highlight used by the utility meshes.
  const skinMat=new T.MeshPhysicalMaterial({
   name:'肤色 • '+c.name,vertexColors:true,roughness:.68,metalness:0,
-  side:T.DoubleSide,clearcoat:.028,clearcoatRoughness:.34,ior:1.39,
-  specularIntensity:.20,sheen:.035,sheenRoughness:.62
+  side:T.DoubleSide,clearcoat:.012,clearcoatRoughness:.42,ior:1.39,
+  specularIntensity:.16,sheen:.035,sheenRoughness:.66
  })
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)

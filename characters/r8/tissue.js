@@ -220,11 +220,11 @@ export function tissue(root,id){
     diffuseColor.rgb*=1.+(.26*pore+.19*grain)*skinMask;
     roughnessFactor+=.62*pore+.44*grain;
    #endif
-   roughnessFactor=clamp(roughnessFactor-oil*(1.+1.6*uFlush.x),.36,.94);
+   roughnessFactor=clamp(roughnessFactor-oil*(.66+1.08*uFlush.x),.46,.94);
   `)
  }
  m.customProgramCacheKey=()=> 'actor-skin-v8'
- if(m.bumpMap)m.bumpScale=id===0?.00018:id===1?.00027:.00024
+ if(m.bumpMap){m.bumpScale=id===0?.00042:id===1?.00054:.00046;m.bumpMap.repeat?.set(4.6,5.2)}
  if(id===0)bridge(m.map)
  const brows=[]
  root.traverse(o=>{

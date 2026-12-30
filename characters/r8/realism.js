@@ -122,7 +122,7 @@ export function enhanceCharacterMaterials(root,c){
    uvFor(mesh)
    // Keep a film-matte floor. The previous upper clamp pushed already
    // moderate skin roughness down and made the neck read as wet plastic.
-   material.roughness=Math.max(Number.isFinite(material.roughness)?material.roughness:.72,.66)
+   material.roughness=Math.max(Number.isFinite(material.roughness)?material.roughness:.72,.74)
    material.metalness=0
    if('specularIntensity' in material)material.specularIntensity=.24
    if('specularColor' in material)material.specularColor.setRGB(1,.73,.68)

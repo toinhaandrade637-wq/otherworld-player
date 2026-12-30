@@ -102,7 +102,7 @@
     },
     "r8/face.js": {
       "bytes": 17191,
-      "sha256": "a3286d16e8075815839f3033c147aec5f4b5a3c3d222aa1d5807c27be53fe808"
+      "sha256": "890a6a664142b86f2e989e20db1a7ca62e534c842b0f54018271c1cf1a8af679"
     },
     "r8/faceSamples.js": {
       "bytes": 4983,
@@ -289,8 +289,8 @@
       "sha256": "05ddc5c1d693b69daacc542f2926e3bae953c8cc8087627dba6d40fe3bf52970"
     },
     "r8/tissue.js": {
-      "bytes": 15806,
-      "sha256": "3d2932f4021de6376467ef88347512f03f6639479f81c3234c3aabd66f1bd4ae"
+      "bytes": 15841,
+      "sha256": "2caf0517ed57ef116b9f148288d6c8287894e852e15f9ee5c5e1fc470ee14f65"
     },
     "r8/traces.js": {
       "bytes": 227034,
@@ -338,7 +338,7 @@
     },
     "r8/realism.js": {
       "bytes": 6270,
-      "sha256": "05d5f19fb6f62e72d734a07b0e1d6bb64cf468d5f64b95a81bb8d04af311b031"
+      "sha256": "fe57975dd70b210d197d4dd194f6bc36cae0f213ebb6026fd836e80a4628a741"
     },
     "r8/heroAudit.js": {
       "bytes": 1443,
