@@ -822,8 +822,11 @@ export function addHair(c,head,torso){
     }
    }
    // Narrow curved face-framing sections lie inside the glasses' temples.
-   const front=[[-6,84,61],[14*s-6,81,78],[35*s-3,64,86],[53*s,37,83],[61*s,8,77],
-    [65*s,-21,70],[67*s,-55,71],[63*s,-89,80],[55*s,-111,94],[41*s,-134,105]]
+   // Keep the face-framing sections on the temporal plane. The previous
+   // guides stayed anterior through the whole cheek and read as a floating
+   // black wire in profile. They now tuck behind the helix at jaw height.
+   const front=[[-6,84,61],[14*s-6,80,74],[33*s-3,63,69],[48*s,43,57],[56*s,22,43],
+    [59*s,2,32],[58*s,-18,22],[53*s,-31,18]]
    const count=s>0?8:4
    for(let j=0;j<count;j++){
     const w=j-(count-1)*.5
