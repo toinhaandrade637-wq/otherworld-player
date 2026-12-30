@@ -119,7 +119,7 @@ function mount(api){
  function localDefaultSpawn(candidate,actual,spec){if(typeof candidate.findSpawn==='function'){let eye=actual.worldToLocal(new T.Vector3(...spec.eye)),target=actual.worldToLocal(new T.Vector3(...spec.target)),q=candidate.findSpawn([eye.x,eye.y-1.66,eye.z],[[target.x,target.y,target.z],[0,.0235,20.6]]);if(q?.ok)return q;}
   const q=actual.worldToLocal(new T.Vector3(...spec.eye));for(let [x,y,z] of [[q.x,q.y-1.66,q.z],[0,.0235,20.6]]){let a=candidate.legal(x,y,z,true);if(a.ok)return a;}return {ok:false,code:'no_climbable_support'};
  }
- function buildIslandNav(actual,station,face){actual.updateWorldMatrix(true,false);const seaY=actual.worldToLocal(new T.Vector3(0,0,0)).y;return Nav.create(T,actual,{minHeight:seaY+.035,radius:.25,height:1.79,step:.205,maxSlope:38,extraGroups:api.getExtraGroups?.(station,face)||[]});}
+ function buildIslandNav(actual,station,face){actual.updateWorldMatrix(true,false);const seaY=actual.worldToLocal(new T.Vector3(0,0,0)).y;const provider=actual.userData?.ep07WalkProvider||api.getIslandWalkProvider?.(station,face)||null;return Nav.create(T,actual,{minHeight:seaY+.035,radius:.25,height:1.79,step:.205,maxSlope:38,provider,extraGroups:api.getExtraGroups?.(station,face)||[]});}
  async function relocate(input={},first=false){
   if(api.canInspect?.()===false){api.toast?.('正式试炼不能进入普通勘景步行。');return false;}if(watergate){api.toast?.('水幕连续换面完成后才可定位其他机位。');return false;}if(pending||(!active&&!first))return false;if(api.shipActive?.()||api.tourActive?.()){api.toast?.('请先结束剧情交接或连续穿水，再自由步行。');return false;}
   const spec=specFrom(input),station=spec.station,face=spec.face,kind=spec.kind,scope=kind==='ship'?{bounds:[-18.75,18.75,-2.15,7.05],label:'船内、实际舱门及甲板'}:SCOPES[station];if(!scope)return false;
