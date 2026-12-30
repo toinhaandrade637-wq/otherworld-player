@@ -123,9 +123,9 @@ applySurface(palette.locker, surfaceTexture('#66786f', '#bcc8bd', 4.8, 2.8, true
 applySurface(palette.curtain, surfaceTexture('#83aaa1', '#c7ddd3', 2.2, 4.5, false, 127), .03); palette.curtain.roughness = .9;
 // The facade in the reference is tiled, with warm white glaze and grey grout. Keep a separate material so the interior plaster remains chalky.
 const facadeTile = palette.tile.clone();
-const facadeMaps = surfaceTexture('#d8d3c4', '#777168', 6.5, 6.5, true, 151);
+const facadeMaps = surfaceTexture('#d8d3c4', '#777168', 6.5, 6.5, false, 151);
 applySurface(facadeTile, facadeMaps, .026);
-facadeTile.color.set('#e0dbcc'); facadeTile.roughness = .58; facadeTile.clearcoat = .12; facadeTile.clearcoatRoughness = .28;
+facadeTile.color.set('#e0dbcc'); facadeTile.roughness = .64; facadeTile.clearcoat = .08; facadeTile.clearcoatRoughness = .34;
 const glassMaps = surfaceTexture('#a9bdb5', '#65726b', 2.6, 1.9, false, 167);
 palette.glass.map = glassMaps.colorMap; palette.glass.roughnessMap = glassMaps.roughnessMap; palette.glass.bumpMap = glassMaps.bumpMap; palette.glass.bumpScale = .018;
 palette.glass.roughness = .4; palette.glass.clearcoat = .22; palette.glass.clearcoatRoughness = .2; palette.glass.transmission = .16; palette.glass.thickness = .035; palette.glass.ior = 1.48; palette.glass.opacity = .72;
@@ -240,7 +240,7 @@ function tree(x, z, s = 1) {
 
 function facadeTileGrid(x, y, z, w, h, cols = 7, rows = 6) {
   const points = [];
-  const grout = new THREE.LineBasicMaterial({ color: '#6f6a61', transparent: true, opacity: .24, depthWrite: false });
+  const grout = new THREE.LineBasicMaterial({ color: '#6f6a61', transparent: true, opacity: .12, depthWrite: false });
   for (let i = 1; i < cols; i++) {
     const xx = -w / 2 + (w / cols) * i;
     points.push(xx, -h / 2, 0, xx, h / 2, 0);
@@ -257,10 +257,13 @@ function facadeTileGrid(x, y, z, w, h, cols = 7, rows = 6) {
 }
 
 function buildGround() {
-  const campusConcrete = new THREE.MeshStandardMaterial({ color: '#9a9a8d', roughness: .93, metalness: 0 });
+  const campusMaps = surfaceTexture('#9a9a8d', '#5f5c54', 3.5, 3.5, false, 181);
+  const campusConcrete = new THREE.MeshStandardMaterial({ color: '#9a9a8d', roughness: .93, metalness: 0, map: campusMaps.colorMap, roughnessMap: campusMaps.roughnessMap, bumpMap: campusMaps.bumpMap, bumpScale: .018 });
   plane('campus-ground', 0, 0, 0, 120, 120, campusConcrete);
-  plane('playground', 0, .012, -31, 45, 20, new THREE.MeshStandardMaterial({ color: '#5d8c7e', roughness: .92 }));
-  plane('running-track', 0, .02, -31, 52, 4.5, new THREE.MeshStandardMaterial({ color: '#8d5648', roughness: .9 }));
+  const courtMaps = surfaceTexture('#5d8c7e', '#334d47', 5, 3, false, 187);
+  const trackMaps = surfaceTexture('#8d5648', '#4b302c', 6, 2, false, 193);
+  plane('playground', 0, .012, -31, 45, 20, new THREE.MeshStandardMaterial({ color: '#5d8c7e', roughness: .92, map: courtMaps.colorMap, roughnessMap: courtMaps.roughnessMap, bumpMap: courtMaps.bumpMap, bumpScale: .012 }));
+  plane('running-track', 0, .02, -31, 52, 4.5, new THREE.MeshStandardMaterial({ color: '#8d5648', roughness: .9, map: trackMaps.colorMap, roughnessMap: trackMaps.roughnessMap, bumpMap: trackMaps.bumpMap, bumpScale: .012 }));
   for (let x = -20; x <= 20; x += 10) box('court-line', x, .035, -31, .08, .012, 20, palette.cream || palette.plaster, { cast: false });
   const jointMat = new THREE.MeshBasicMaterial({ color: '#68685f', transparent: true, opacity: .24, depthWrite: false });
   for (const x of [-28, -14, 0, 14, 28]) box('campus-expansion-joint', x, .012, 8, .026, .008, 56, jointMat, { cast: false });
@@ -292,7 +295,7 @@ function buildGround() {
       const bayWall = new THREE.MeshStandardMaterial({ color: '#c9c3ad', roughness: .94, map: palette.plaster.map, roughnessMap: palette.plaster.roughnessMap, bumpMap: palette.plaster.bumpMap, bumpScale: .08 });
       // Tile skin sits behind the window returns, giving each bay the small-square facade visible in the reference.
       box('front-facade-tile-bay', x, y + 1.9, 9.76, 4.28, 3.74, .035, facadeTile, { cast: false });
-      facadeTileGrid(x, y + 1.9, 9.735, 4.18, 3.64, 8, 7);
+      facadeTileGrid(x, y + 1.9, 9.735, 4.18, 3.64, 10, 9);
       box('front-bay-wall', x, y + 1.9, 9.88, 4.18, 3.64, .16, bayWall, { cast: false });
       box('front-window-sill', x, y + 1.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
       box('front-window-lintel', x, y + 3.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
@@ -301,6 +304,10 @@ function buildGround() {
       const warmGlass = new THREE.MeshBasicMaterial({ color: '#e6bb7c', transparent: true, opacity: .10, depthWrite: false });
       const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.2), warmGlass); glow.position.set(x, y + 2.2, 9.54); world.add(glow);
     }
+    // Interior corridor returns keep the open balcony bays readable without
+    // turning the building into a stack of black cut-outs.
+    box('front-corridor-return', 0, y + 1.92, 14.9, 43.5, 3.62, .16, palette.plasterShade, { cast: false });
+    box('front-corridor-shadow-band', 0, y + .44, 14.72, 43.5, .18, .22, palette.dark, { cast: false });
   }
   box('front-roof', 0, 18.2, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
   for (const x of [-20, -10, 0, 10, 20]) box('front-pillar', x, 2.1, -7.5, .36, 4.2, .45, palette.plasterShade);
