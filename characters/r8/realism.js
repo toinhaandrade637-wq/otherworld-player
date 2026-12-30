@@ -41,15 +41,15 @@ function skinShader(material,detail){
   // dermal response to the exposed body and neck surfaces.
   shader.fragmentShader=shader.fragmentShader.replace(
    '#include <lights_fragment_begin>',
-   `vec2 realSkinUV=vRealSkinPosition.xy*vec2(.73,.91)+vRealSkinPosition.zz*vec2(.27,.13);
-    realSkinDetail=texture2D(uRealSkinDetail,realSkinUV).rgb;
-    float melaninShift=(realSkinDetail.r-.5)*.032+(realSkinDetail.g-.5)*.018;
+   `float melaninShift=(realSkinDetail.r-.5)*.032+(realSkinDetail.g-.5)*.018;
     diffuseColor.rgb*=vec3(1.0+melaninShift,1.0+melaninShift*.28,1.0-melaninShift*.42);
     #include <lights_fragment_begin>`
   )
   shader.fragmentShader=shader.fragmentShader.replace(
    '#include <roughnessmap_fragment>',
-   `#include <roughnessmap_fragment>
+   `vec2 realSkinUV=vRealSkinPosition.xy*vec2(.73,.91)+vRealSkinPosition.zz*vec2(.27,.13);
+    realSkinDetail=texture2D(uRealSkinDetail,realSkinUV).rgb;
+    #include <roughnessmap_fragment>
     float dermalOil=(realSkinDetail.b-.5)*.055;
     roughnessFactor=clamp(roughnessFactor+dermalOil,.38,.94);`
   )
