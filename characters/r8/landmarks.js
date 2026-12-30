@@ -12,7 +12,8 @@ const sideRows = [
   {radix:[89,36],pronasale:[105.8,39],subnasale:[94.7,32],upperLip:[94.1,29],lowerLip:[92,26],labiomental:[83.4,20.7],pogonion:[85,18.5]},
   {radix:[90.1,36.35],pronasale:[108,40],subnasale:[96,33],upperLip:[95,29.8],lowerLip:[93,26.2],labiomental:[84,20.8],pogonion:[86,18.5]},
   {radix:[90.5,36.65],pronasale:[106.3,39.6],subnasale:[95,32.2],upperLip:[94.8,29],lowerLip:[92.4,25.8],labiomental:[83.6,20.4],pogonion:[85.5,18.2]},
-  {radix:[89.7,35],pronasale:[105.3,38],subnasale:[94.3,31.4],upperLip:[93.4,28.1],lowerLip:[91.2,25.1],labiomental:[82.8,20],pogonion:[84.4,17.9]},
+  // Director Xu side plate. Keep the nose-to-vermilion interval short and let the chin return forward before the neck, matching the supplied profile instead of the generic recessed jaw.
+  {radix:[89.7,35],pronasale:[104.2,38],subnasale:[96.0,31.4],upperLip:[95.5,28.1],lowerLip:[94.0,25.1],labiomental:[87.2,20],pogonion:[88.5,17.9]},
   {radix:[90.8,38.7],pronasale:[108.6,41.3],subnasale:[96,33.6],upperLip:[95.2,30.6],lowerLip:[93,27],labiomental:[84.6,21.3],pogonion:[86.2,19]}
 ]
 const frontRows = [
