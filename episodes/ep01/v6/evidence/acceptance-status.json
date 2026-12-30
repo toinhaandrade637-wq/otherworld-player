@@ -603,7 +603,7 @@
       "id": "r10-final-combined",
       "title": "最终全场统一验收",
       "status": "pending",
-      "scope": "R17 WIP, current localized return handoff native passes; actual earlier/later carry and right shoe dressing, cat full route solid contacts, authoritative rule version, actual full six and GPU/device/visual acceptance pending."
+      "scope": "R18 WIP; optional terrain-aware cat route and coat, current native actor return/key/room and physical optics partial. Actual live shoe handoff, dressing, authoritative rule version, real whole six, visual/browser/device acceptance pending."
     },
     {
       "id": "r10-v46-short",
@@ -757,6 +757,13 @@
       "status": "partial",
       "scope": "Opt-in natural UV material, exact native default and physical behavior unchanged; historical actual captures not a new GPU A/B.",
       "evidence": "round17-dark-coat-optin/scope.json"
+    },
+    {
+      "id": "r18-cat-terrain-optin",
+      "title": "真实地垫和绳结可选跨步",
+      "status": "partial",
+      "scope": "Actual finite current R16 room/props/humans and unchanged R17 terrain-active source, 515 room and237 dense body samples; count regressions zero, residual yarn surface contacts, no raster/force/performance proof. Both query flags only.",
+      "evidence": "round18-cat-terrain-optin/scope.json"
     }
   ]
 }

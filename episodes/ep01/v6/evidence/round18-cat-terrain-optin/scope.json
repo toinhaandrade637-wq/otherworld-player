@@ -1,0 +1,116 @@
+{
+  "scope": "Exact R16 published actual room mesh+stage+current human actors, real decoded source textures/canvas; R17 early terrain-active story/room unchanged and independent latest selector/actor track. Finite native actual geometry surface/containment, not GPU or continuous force simulation. No default/route-only/coat changes.",
+  "query": "catGait=route&catTerrain=footprint",
+  "patchSHA256": "4fc4eecd2ca93a9d27a376bda3f0124522ee81007a18f3743266015dd2985f12",
+  "sourceSummarySHA256": "e4654b1b83b90be01b709f77aba1cba0de75a98847e753451b21daa78b57a5fa",
+  "actualRoomSamples": 515,
+  "roomTaggedMeshes": 347,
+  "roomAdditionalVisibleVolumetricMeshes": 463,
+  "actualHumanAndStagePropCrossingsBoth": 0,
+  "actualExtraRoomYarnTriangleCrossingsBeforeAfter": [
+    5790,
+    141
+  ],
+  "actualContainedVerticesBeforeAfter": [
+    18,
+    0
+  ],
+  "actualDenseAllSkinSolidSamples": 237,
+  "worstSurfaceGapBeforeAfterMM": [
+    -5.116,
+    -0.144
+  ],
+  "rootProfileSamples": 16952,
+  "rootMaxStepMMper10ms": 0.334,
+  "oldRootJumpMM": 12,
+  "noNewActualCategoryCountRegression": true,
+  "actualKnotTriangleRayPoints": 4624,
+  "actualKnotTriangleCount": 12760,
+  "actualCatContactLiveFlatNoKnotExact": [
+    43,
+    18,
+    146,
+    136
+  ],
+  "residual": "Remaining 141 actual soft yarn proper surface crossings at sampled intervals, not zero. Native prior active CPU median +9.49ms, V7 exact triangle query extra performance unknown; actual GPU unverified.",
+  "files": [
+    {
+      "file": "summary-r16-knot-v7.json.gz",
+      "rawSHA256": "e4654b1b83b90be01b709f77aba1cba0de75a98847e753451b21daa78b57a5fa"
+    },
+    {
+      "file": "knot-surface-ray-v7.json.gz",
+      "rawSHA256": "9ee924a803e8eef08edefb655726992ec1b313ba95bce511d41016c725535d59"
+    },
+    {
+      "file": "loader-r16-terrain-v7.json.gz",
+      "rawSHA256": "1009d89d4432c77a7c8df536f77a8ed6098e186731b2d35fbe3d551b9870e692"
+    },
+    {
+      "file": "contact-r16-terrain-v7.json.gz",
+      "rawSHA256": "700720d135fd07abe465ac6ee21aed09b0168d5b1254300152bca8a23814cc48"
+    },
+    {
+      "file": "flat-exact-r16-terrain-v7.json.gz",
+      "rawSHA256": "19343044c9425e27f84662f9341a51c46394a39d8bb90e141cf3ee94a2d88020"
+    },
+    {
+      "file": "live-r16-terrain-v7.json.gz",
+      "rawSHA256": "09e1e9bae242d03d3eaf8f64c80a27b9a163d3067d9210d87a2d69cb017e7350"
+    },
+    {
+      "file": "no-knot-equivalence-v6-v7.json.gz",
+      "rawSHA256": "3c266612f7a1842b48ed95d3b477a892e9bb6ced525d9ebe837bef113a2b4d9e"
+    },
+    {
+      "file": "profile-r16-knot-v7.json.gz",
+      "rawSHA256": "bd0f9be6ac86ca10a94ee87dd214335713ef76a14d2d93e26f3f92c080086158"
+    },
+    {
+      "file": "room-r16-active-knot-v7.ndjson.gz",
+      "rawSHA256": "ed1b61170be5a6a5733501747e3709a77476a6171c2ad60a737e7453e2dc8bda"
+    },
+    {
+      "file": "room-r16-knot-dense-v7.ndjson.gz",
+      "rawSHA256": "d7fd2906cac48131d0d86d77d733be7c051e237441e4ef3c3dd940dbfc1d3a4d"
+    },
+    {
+      "file": "room-r16-knot-focus-v7-expanded.json.gz",
+      "rawSHA256": "0b065313e5a4003e623e7b33a4493ef3d03e514576347029d2f5edcfbbb13f3d"
+    },
+    {
+      "file": "support-r16-actual-mesh.json.gz",
+      "rawSHA256": "49523c9877758270db26b77815d5b7852e82b9a8a1875141f920dec1fa60fe9e"
+    },
+    {
+      "file": "independent-r17-summary.json.gz",
+      "rawSHA256": "aeaccc4274b706bb7bb915a1544091d73f4dc66abde07b105cd31f629660438f"
+    },
+    {
+      "file": "independent-r17-selector.json.gz",
+      "rawSHA256": "fd8376e572b4dc8936a8d3cf3898d149b330db0bfa90e7f3bfecafd5f68fbe00"
+    },
+    {
+      "file": "independent-r17-knot-focus.ndjson.gz",
+      "rawSHA256": "e61e69b2d45febc2f1a531047bc3abff74e54ca2ec765c60c23c43b7ecf4f3b4"
+    },
+    {
+      "file": "loader-current.json.gz",
+      "rawSHA256": "b9c8005ec3fcc1f24b111fba29d86cd44edcafaed7f64bb6e5cc4583ed50da59"
+    }
+  ],
+  "independentR17": {
+    "actualRoomFocusedSamples": 19,
+    "countRegressions": 0,
+    "actualTaggedRoomHumanAndStageCrossingsAndContainmentBoth": 0,
+    "actualKnotPairsBeforeAfter": [
+      239,
+      57
+    ],
+    "containedBoth": 0,
+    "actualSurfaceRayChecks": 4624,
+    "maxRayHeightErrorM": 1.388e-17,
+    "actualSelectorTests": 14
+  },
+  "currentIntegratedActualSelectorTests": 16
+}

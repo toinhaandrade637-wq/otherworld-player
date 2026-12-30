@@ -65,7 +65,8 @@
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
   const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
   const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
-  async function loadRiggedCat(){return await (await import(useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-c78505cb14de":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
+  const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
+  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v7-ae02a45f1bd8":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-c78505cb14de":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-derived-2b0ac310":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
