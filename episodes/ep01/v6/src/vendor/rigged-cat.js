@@ -13,7 +13,7 @@ export async function loadCat(){
  let gltf=await new GLTFLoader().parseAsync(merged.buffer,base);
  let morphProof=null;
  const nativeMaine=new URLSearchParams(location.search).get('catAsset')==='maine-native';
- if(!nativeMaine&&new URLSearchParams(location.search).get('catShape')!=='original'){
+  if(new URLSearchParams(location.search).get('catShape')!=='original'){
   try{morphProof=await applyShortcoatMorph(gltf);}catch(e){console.warn('Short coat candidate rejected; restore clean native cat',e);gltf=await new GLTFLoader().parseAsync(merged.buffer,base);}
  }
  return {build(Three){
