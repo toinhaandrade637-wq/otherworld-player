@@ -47,8 +47,8 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
  const mouth=-my*scale,end=115*scale
  const profile=interpolator([
   [-36,86.8],[-23,90],[-13,root+2.55],[-4,root+.34],[.5,root],
-  [6.5,root+1.5],[.70*h,tip-5.72],[h-4,tip-1.28],[h,tip],[h+2.96,tip-1.46],
-  [h+5.4,tip-4.06],[h+8,base+2.42],[h+10.9,base],
+  [6.5,root+1.5],[.70*h,tip-5.25],[h-4.8,tip-.86],[h-1.4,tip],[h+1.55,tip-.18],[h+3.9,tip-1.56],
+  [h+5.9,tip-3.85],[h+8.2,base+2.35],[h+10.9,base],
   [mouth-9,base+.05],[mouth-5.7,upper-.54],[mouth-3.44,upper],
   [mouth-.9,upper-2.23],[mouth+1.22,lower-.33],[mouth+6.96,lower],
   [mouth+9.22,lower-.93],[mouth+13.7,fold+2.25],[mouth+17.65,fold],

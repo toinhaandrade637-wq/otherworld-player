@@ -3,7 +3,10 @@
 // These authored targets are separate from render code so measured reference
 // plates can replace them without rewriting the sculpt or camera.
 const sideRows = [
-  {radix:[88.1,36.3],pronasale:[103.9,39],subnasale:[94.2,31.8],upperLip:[92.6,28.7],lowerLip:[91.2,25.4],labiomental:[84.8,20.2],pogonion:[88.0,18]},
+  // Lin Xu side plate. Keep the nasal tip rounded and bring the vermilion
+  // into the same facial plane as the reference instead of leaving a long
+  // generic muzzle between nose and chin.
+  {radix:[88.1,36.3],pronasale:[102.4,39],subnasale:[95.0,31.8],upperLip:[95.0,28.7],lowerLip:[94.0,25.4],labiomental:[87.6,20.2],pogonion:[90.0,18]},
   {radix:[89.6,34.1],pronasale:[101.8,37],subnasale:[94.8,30.9],upperLip:[92.7,28.3],lowerLip:[91,25.5],labiomental:[83.8,20.5],pogonion:[86,18.4]},
   {radix:[89.1,32.85],pronasale:[104.8,37],subnasale:[94,30.2],upperLip:[93.2,27.4],lowerLip:[91.2,24.7],labiomental:[82,19.5],pogonion:[83.8,17.8]},
   {radix:[89,36],pronasale:[105.8,39],subnasale:[94.7,32],upperLip:[94.1,29],lowerLip:[92,26],labiomental:[83.4,20.7],pogonion:[85,18.5]},

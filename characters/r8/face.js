@@ -309,9 +309,13 @@ export function addFace(c,head){
     return [hinge[0]+r*cos(a),hinge[1]+[-2.24,-2.23,-1.98,0,1.98,2.23,2.24][k],hinge[2]+r*sin(a),k===1||k===5?joint:steel]
    },true)
    pin.castShadow=false
-   const top=[s*78.49,19.8,-7.5]
-   curve(h,'镜腿',metal,[hinge,[s*70,hinge[1]+.4,81.5],[s*74.8,8.4,58],[s*78.6,13.8,22],[s*78.55,17.8,4.5],top],.97,steel)
-   curve(h,'镜腿',metal,[top,[s*78.33,20.93,-13.3],[s*77.95,18.6,-20.8],[s*77.37,12,-26],[s*76.35,2,-29.6],[s*74.69,-5.1,-31.2]],1.33,C(0x584d48))
+   // The temple follows the superior helix instead of lifting into empty
+   // space behind the brow. The old 20mm rise read as a floating silver
+   // line in profile. Keep the arm at the ear's physical height, then let
+   // the soft end return into the hair at the occiput.
+   const top=[s*78.49,8.2,-7.5]
+   curve(h,'镜腿',metal,[hinge,[s*70,hinge[1]+.2,81.5],[s*74.8,6.2,58],[s*78.6,7.4,22],[s*78.55,8.1,4.5],top],.97,steel)
+   curve(h,'镜腿',metal,[top,[s*78.33,8.45,-13.3],[s*77.95,7.7,-20.8],[s*77.37,5.8,-26],[s*76.35,2.6,-29.6],[s*74.69,-1.8,-31.2]],1.33,C(0x584d48))
   }
   curve(h,'双镜鼻梁',metal,[rim(-1,PI-.35),[-5,4.9,103.2],[0,5.94,103.9],[5,4.9,103.2],rim(1,PI-.35)],.91,steel)
  }else if(i===0){
