@@ -1,0 +1,51 @@
+--- a/episodes/ep01/v6/src/observer-cat-space.js
++++ b/episodes/ep01/v6/src/observer-cat-space.js
+@@ -7,7 +7,19 @@
+  constructor(T,rig,story,physical){
+   this.T=T;this.rig=rig;this.story=story;this.physical=physical;this.skin=null;this.last=null;this.stats={boundsBuilds:0,posedBuilds:0,posedVertices:0,queries:0,broadMiss:0,parityTests:0};this.cell=.045;this.pose=null;this.posedToken=null;this.box=new T.Box3();this.boneBoxes=[];this.ready=false;this.groups=[];this.serial=0;this.stats.groupBuilds=0;this.stats.posedGroups=0;
+   rig?.group?.traverse(m=>{if(m.isSkinnedMesh&&m.geometry?.attributes?.position?.count===83336)this.skin=m;});
+-  if(this.skin)this.prepare();
++  this.available=!!this.skin;this.coarseBox=new T.Box3();this.stats.coarseBuilds=0;this.stats.coarseMisses=0;
++ }
++ // Cheap initial miss-only bound. One source box (including all active
++ // morph displacements) transformed by every actual bone encloses the
++ // convex skin blend, even before detailed influence clusters are built.
++ // It is intentionally loose and is NEVER accepted as a collision.
++ coarseBounds(token){
++  if(this.coarseToken===token&&this.coarseReady)return this.coarseBox;const T=this.T,m=this.skin,g=m.geometry;
++  if(!this.coarseSource){const a=g.attributes.position,w=g.attributes.skinWeight;this.coarseSource=new T.Box3().setFromBufferAttribute(a);this.coarseMorph=(g.morphAttributes.position||[]).map(v=>{let b=new T.Box3().setFromBufferAttribute(v),lo=b.min.clone(),hi=b.max.clone();if(!g.morphTargetsRelative){lo.sub(this.coarseSource.max);hi.sub(this.coarseSource.min);}return new T.Vector3(Math.max(Math.abs(lo.x),Math.abs(hi.x)),Math.max(Math.abs(lo.y),Math.abs(hi.y)),Math.max(Math.abs(lo.z),Math.abs(hi.z)));});let d=0;for(let i=0;i<w.count;i++)d=Math.max(d,Math.abs(1-w.getX(i)-w.getY(i)-w.getZ(i)-w.getW(i)));this.coarseWeightDeviation=d;}
++  m.updateWorldMatrix(true,true);m.skeleton.update();const ext=new T.Vector3(),influences=m.morphTargetInfluences||[];for(let i=0;i<this.coarseMorph.length;i++)ext.addScaledVector(this.coarseMorph[i],Math.abs(influences[i]||0));
++  const source=this.coarseSource.clone();source.min.sub(ext);source.max.add(ext);this.coarseBox.makeEmpty();const mat=new T.Matrix4(),b=new T.Box3();
++  if(this.coarseWeightDeviation>.01){this.coarseBox.setFromObject(m,true);}else{for(let i=0;i<m.skeleton.bones.length;i++){mat.copy(m.matrixWorld).multiply(m.bindMatrixInverse).multiply(m.skeleton.bones[i].matrixWorld).multiply(m.skeleton.boneInverses[i]).multiply(m.bindMatrix);b.copy(source).applyMatrix4(mat);this.coarseBox.union(b)}const mx=Math.max(...this.coarseBox.min.toArray().map(Math.abs),...this.coarseBox.max.toArray().map(Math.abs),1);this.coarseBox.expandByScalar(.001+this.coarseWeightDeviation*(mx+5));}
++  this.coarseToken=token;this.coarseReady=true;this.stats.coarseBuilds++;return this.coarseBox;
+  }
+  prepare(){
+   const T=this.T,m=this.skin,g=m.geometry,a=g.attributes.position,j=g.attributes.skinIndex,w=g.attributes.skinWeight,mo=g.morphAttributes.position||[],boxes=m.skeleton.bones.map(()=>new T.Box3()),v=new T.Vector3(),lo=new T.Vector3(),hi=new T.Vector3(),p=new T.Vector3(),lows=new Float32Array(a.count*3),highs=new Float32Array(a.count*3),basePos=new Float64Array(a.count*3),deltas=mo.map(()=>new Float64Array(a.count*3)),indices=new Uint16Array(a.count*4),weights=new Float64Array(a.count*4);let dev=0;
+@@ -27,6 +39,7 @@
+   this.groups=[...groups.values()];this.boneBoxes=boxes;this.weightDeviation=dev;this.basePos=basePos;this.deltas=deltas;this.indices=indices;this.weights=weights;this.ready=true;
+  }
+  bounds(token){
++  if(!this.ready)return this.coarseBounds(token);
+   if(this.pose===token&&this.boundsReady)return this.box;
+   const T=this.T,m=this.skin;m.updateWorldMatrix(true,true);m.skeleton.update();
+   const signature=[...m.matrixWorld.elements,...m.bindMatrixInverse.elements,...m.bindMatrix.elements,...(m.morphTargetInfluences||[])];for(const b of m.skeleton.bones)signature.push(...b.matrixWorld.elements);
+@@ -144,7 +157,9 @@
+   const ok=this.testExact(p,r,h,token);if(this.pose===token&&this.queryCache&&this.nearQuery){if(this.queryCache.size>=4096)this.queryCache.delete(this.queryCache.keys().next().value);this.queryCache.set(key,{ok,last:this.last});}return ok;
+  }
+  testExact(p,r,h,token){
+-  this.last=null;this.nearQuery=false;if(!this.ready)return true;const floor=this.story.floorHeight(p),low=floor+.001,high=floor+h+.005,eye=floor+h,box=this.bounds(token),x=p[0],z=p[1];
++  this.last=null;this.nearQuery=false;if(!this.available)return true;const floor=this.story.floorHeight(p),low=floor+.001,high=floor+h+.005,eye=floor+h,x=p[0],z=p[1],miss=box=>x+r<box.min.x||x-r>box.max.x||z+r<box.min.z||z-r>box.max.z||high<box.min.y||low>box.max.y;
++  if(!this.ready){if(miss(this.coarseBounds(token))){this.stats.coarseMisses++;this.stats.broadMiss++;return true;}this.prepare();}
++  const box=this.bounds(token);
+   if(x+r<box.min.x||x-r>box.max.x||z+r<box.min.z||z-r>box.max.z||high<box.min.y||low>box.max.y){this.stats.broadMiss++;return true;}
+   this.nearQuery=true;this.poseSkin(token);const slices=this.surfaceSlices(x,z,low,high),triDist=this.physical.triDist,r2=r*r;
+   for(const row of slices){if(row.maxX<x-r||row.minX>x+r||row.maxZ<z-r||row.minZ>z+r)continue;let d=triDist(x,z,row.tri);if(d<r2-1e-10){this.last={kind:'native-skin-cylinder',triangle:row.triangle,distance:Math.sqrt(Math.max(0,d)),p:p.slice()};return false}}
+@@ -162,7 +177,7 @@
+   // on the same support level. No legal equal-height point can be closer.
+   return Math.max(0,r-Math.sqrt(Math.max(0,min))-.000002);
+  }
+- info(){return{ready:this.ready,scope:'native posed V37 observer-only cat skin; exact cached clipped XZ band triangles + original vertical closed-surface parity with fine posed clusters; conservative bounds only for broadphase',stats:{...this.stats},weightDeviation:this.weightDeviation,last:this.last,sampledActualBounds:this.actual&&!this.actual.isEmpty()?{min:this.actual.min.toArray(),max:this.actual.max.toArray()}:null,clusterCount:this.groups.length,broad:this.boundsReady?{min:this.box.min.toArray(),max:this.box.max.toArray()}:null};}
++ info(){return{available:this.available,ready:this.ready,scope:'native posed V37 observer-only cat skin; exact cached clipped XZ band triangles + original vertical closed-surface parity with fine posed clusters; conservative bounds only for broadphase',stats:{...this.stats},weightDeviation:this.weightDeviation,last:this.last,sampledActualBounds:this.actual&&!this.actual.isEmpty()?{min:this.actual.min.toArray(),max:this.actual.max.toArray()}:null,clusterCount:this.groups.length,broad:this.boundsReady?{min:this.box.min.toArray(),max:this.box.max.toArray()}:this.coarseReady?{min:this.coarseBox.min.toArray(),max:this.coarseBox.max.toArray()}:null};}
+ }
+ const api={ObserverCatSpace};if(typeof module==='object'&&module.exports)module.exports=api;else root.EP01ObserverCatSpace=api;
+ })(typeof globalThis!=='undefined'?globalThis:this);

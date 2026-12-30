@@ -1,0 +1,176 @@
+--- a/episodes/ep01/v6/src/world.js
++++ b/episodes/ep01/v6/src/world.js
+@@ -641,6 +641,14 @@
+         wool.normalScale.set(.48,.48);
+         const clothEdge=M(0x677985,.98),U=32,topRows=52,tailRows=28,V=topRows+tailRows,P=[],UV=[],tri=[],edge=[[],[]],hem=[];
+         sofa.updateMatrixWorld(true);
++        // Pay out the existing drape from its rear edge, rather than
++        // stretching the 0.36–0.39m old hanging tail. Fitted to native
++        // column arclengths and actual rug support; original source can
++        // be inspected with throwContact=0.
++        const throwContact=new URLSearchParams(globalThis.location?.search||'').get('throwContact')==='1';
++        const clothPayOut=[0.05953, 0.06206, 0.06335, 0.0558, 0.05145, 0.05434, 0.05519, 0.05361, 0.05968, 0.05992, 0.06223, 0.06464, 0.06364, 0.05544, 0.056, 0.05702, 0.05963, 0.05599, 0.05765, 0.0629, 0.06347, 0.06389, 0.06023, 0.06389, 0.05559, 0.0587, 0.05706, 0.05681, 0.06008, 0.06248, 0.06157, 0.06091, 0.05767];
++        const hemFloors=['floorSupport','floor12cmBoards','rug','greenMat'].map(n=>root.getObjectByName(n)).filter(Boolean);hemFloors.forEach(o=>o.updateWorldMatrix(true,false));
++        const hemRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,3);
+         const furniture=sofa.children.filter(o=>/^sofa(Upholstery(?:Seat|Base)|TailoredBackPanel|SeatLoadEndBridge)/.test(o.name));
+         const down=new T.Vector3(0,-1,0),ray=new T.Raycaster(),audit={topRays:0,topHits:0,sideRays:0,sideHits:0,minY:1,minDistToChip:99};
+         function topHit(x,z){ray.set(new T.Vector3(x,1.5,z),down);ray.far=1.5;audit.topRays++;const hit=ray.intersectObjects(furniture,false)[0];if(hit)audit.topHits++;return hit;}
+@@ -651,6 +659,9 @@
+           const fold=(.006*Math.sin(u*PI*13+.2)+.004*Math.sin(u*PI*21+1.1)),front=outerHit(p,n,.423)??-.49;
+           let start=.39;
+           for(let j=0;j<12;j++){const q=p.clone().addScaledVector(n,start);if(topHit(q.x,q.z))break;start-=.012;}
++          const hemProbe=p.clone().addScaledVector(n,front-.035);hemRay.ray.origin.set(hemProbe.x,1.5,hemProbe.z);
++          const hemSupport=throwContact?hemRay.intersectObjects(hemFloors,false)[0]:null;
++          if(hemSupport)start-=clothPayOut[i];
+           let lastOff=front-.010-Math.abs(fold),lastY=.423;
+           for(let j=0;j<=V;j++){
+             let off,y;
+@@ -663,7 +674,7 @@
+               else lastY=y;
+             }else{
+               const v=(j-topRows)/tailRows;
+-              y=lastY+(.067-lastY)*v+.003*Math.sin(u*PI*7)*v;
++              y=lastY+((hemSupport?hemSupport.point.y+.002:.067)-lastY)*v+.003*Math.sin(u*PI*7)*v*(hemSupport?1-v:1);
+               // A hanging textile cannot follow the underside inward.
+               // Keep each leg at or outward of the actual seat profile.
+               const side=outerHit(p,n,y);
+@@ -678,7 +689,7 @@
+           }
+         }
+         const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(UV,2));geo.setIndex(tri);geo.computeVertexNormals();
+-        const blanket=new T.Mesh(geo,wool);blanket.name='sofaBlueGrayDrapedWovenThrow';blanket.castShadow=blanket.receiveShadow=true;blanket.userData.physicalDrape=audit;sofa.add(blanket);
++        const blanket=new T.Mesh(geo,wool);blanket.name='sofaBlueGrayDrapedWovenThrow';blanket.castShadow=blanket.receiveShadow=true;blanket.userData.physicalDrape=throwContact?{...audit,rugContact:true}:audit;sofa.add(blanket);
+         for(const pts of [...edge,hem]){const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,false),Math.max(32,pts.length*2),.0019,6,false),clothEdge);m.name='sofaWovenThrowBoundHem';m.castShadow=true;sofa.add(m);}
+       }
+       // Original surveyed supports and exact underframe/cavity clearances.
+--- a/episodes/ep01/v6/src/main.js
++++ b/episodes/ep01/v6/src/main.js
+@@ -229,6 +229,20 @@
+   // Room inspection checks actual tagged furniture triangles in addition
+   // to the conservative layout contract. This is separate from game hazard.
+   const roomOccupancy=new window.EP01PhysicalSpace.SceneOccupancy(T,world);
++  // When explicitly inspecting the new rug-contact blanket, use its real
++  // low-height mesh for both player planning/steps and transport clearance.
++  const throwMesh=world.root.getObjectByName('sofaBlueGrayDrapedWovenThrow');
++  const clothCollider=throwMesh?.userData.physicalDrape?.rugContact===true?window.EP01PhysicalSpace.staticClothClearance(T,throwMesh.parent.children.filter(o=>o===throwMesh||o.name==='sofaWovenThrowBoundHem')):null;
++  // Miniature observation can travel under the real upholstery adjacent
++  // to the drape, rather than get trapped in a tiny gap between its new
++  // real hem and an abstract sofa circle. Never relax the game route or
++  // the protected first-chip cavity/other furniture: true triangle tests
++  // still decide collisions in this local actual furniture zone.
++  const throwZone=clothCollider?new T.Box3().setFromObject(throwMesh,true).expandByScalar(.16):null;
++  const sofaPlanIds=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_')).map(o=>o.id);
++  function throwSurveyExceptions(p){return throwZone&&p[0]>=throwZone.min.x&&p[0]<=throwZone.max.x&&p[1]>=throwZone.min.z&&p[1]<=throwZone.max.z&&Math.hypot(p[0]-Story.anchors.chip1[0],p[1]-Story.anchors.chip1[1])>.22?sofaPlanIds:[];}
++
++
+   let observerCat=null;
+   const observerCatLiveOptIn=new URLSearchParams(location.search).get('observerCatLive')==='1';
+   function observerCatClear(p,r,h,mode){if(mode!=='micro')return true;if(!observerCat)observerCat=new window.EP01ObserverCatSpace.ObserverCatSpace(T,hooks.catRig,Story,window.EP01PhysicalSpace);return observerCat.test(p,r,h,stageView.last());}
+@@ -246,7 +260,7 @@
+     const turn=x>=e.hallEndX-.90+r&&x<=e.hallEndX-r&&z>=1.42+r&&z<=north+r;
+     return straight||turn;
+   }
+-  walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear,entrySurvey,observerCatClear);
++  walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear,entrySurvey,observerCatClear,clothCollider?throwSurveyExceptions:null);
+   function refreshWalk(){
+     const w=walkView.state();const el=$('walkReadout');if(el)el.textContent=w.active?('步行浏览 · '+(w.mode==='micro'?'3cm':'1.55m')+' 眼高 · X '+w.p[0].toFixed(2)+'m Z '+w.p[1].toFixed(2)+'m'+(w.lastStop?' · '+w.lastStop:'')+' · '+w.speed.toFixed(2)+'m/s · '+(w.locked?'鼠标自由转向，Esc退出':'WASD/方向键，拖动看向')) :'固定机位 · 可进入实景步行';if(el&&w.active&&w.mode==='micro'&&liveMode&&observerCatLiveOptIn)el.textContent+=' · 实验动态观察，近猫可能有延迟';
+     const quick=$('walkQuick'),pad=$('walkQuickPad');
+@@ -394,6 +408,7 @@
+     }}return null;
+   }
+   const live=new window.EP01FirstLive.FirstLive({
++    ...(clothCollider?{clothClear:(p,r,from)=>clothCollider.clear(p,r,from)}:{}),
+     contact:(id,target,hand)=>stageView.auditContact(id,target,hand),
+     visible:actualVisible,reflection:actualReflection,
+     handoffSolid:(from,to,target,tag)=>{const M=window.EP01MechanicalContact;if(!M)return false;for(let id of [from,to]){let r=M.check(T,stageView.stage,stageView.cast,stageView.actors[id],target,'R');if(!r.ok){live.lastBlock={tag,id,...r};return false;}}return true;},
+--- a/episodes/ep01/v6/src/walkthrough.js
++++ b/episodes/ep01/v6/src/walkthrough.js
+@@ -4,8 +4,8 @@
+ 'use strict';
+ const buttons=[['start','进入房间步行（人高）'],['micro','3cm 视高步行浏览'],['stop','退出步行 / 返回机位'],['forward','前进一步'],['back','后退一步'],['left','左移一步'],['right','右移一步'],['speedSlow','慢速探景'],['speedNormal','正常步速'],['speedFast','快速穿行'],['mouse','鼠标自由转向（Esc退出）']];
+ class Walkthrough{
+- constructor(T,camera,canvas,space,layout,onChange,geometryLegal,entryLegal,observerLegal){
+-  this.T=T;this.cam=camera;this.canvas=canvas;this.space=space;this.layout=layout;this.onChange=onChange;this.geometryLegal=geometryLegal;this.entryLegal=entryLegal;this.observerLegal=observerLegal;this.observerRelocation=null;this.active=false;this.keys=new Set();this.drag=null;this.height=1.55;this.radius=.19;this.speed=1.35;this.yaw=0;this.pitch=0;this.lastStop='';this.speedScale=1;this.ramp=0;this.lastInteraction=0;this.locked=false;
++ constructor(T,camera,canvas,space,layout,onChange,geometryLegal,entryLegal,observerLegal,microFurnitureExceptions){
++  this.T=T;this.cam=camera;this.canvas=canvas;this.space=space;this.layout=layout;this.onChange=onChange;this.geometryLegal=geometryLegal;this.entryLegal=entryLegal;this.observerLegal=observerLegal;this.microFurnitureExceptions=microFurnitureExceptions;this.observerRelocation=null;this.active=false;this.keys=new Set();this.drag=null;this.height=1.55;this.radius=.19;this.speed=1.35;this.yaw=0;this.pitch=0;this.lastStop='';this.speedScale=1;this.ramp=0;this.lastInteraction=0;this.locked=false;
+   const eventTime=e=>{let t=e.timeStamp,n=performance.now();return Number.isFinite(t)&&Math.abs(t-n)<60000?t:n};
+   const key=e=>{let code=e.code||e.key;if(!this.active||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(code))return;
+    if(e.type==='keyup'){this.advanceInput(eventTime(e));this.keys.delete(code);if(!this.keys.size)this.ramp=0;this.lastInteraction=performance.now();return;}
+@@ -31,7 +31,8 @@
+   // Human observer only may inspect the built, physically walled foyer;
+   // gameplay/micro bounds are unchanged. All actual door triangles still apply.
+   if(!micro&&this.entryLegal?.(p,this.radius))return this.geometryLegal?.(p,this.radius,this.height,this.mode)!==false;
+-  const base=this.space.obstacleClearance(p,micro?['desk']:[])>=this.radius+1e-6;
++  const ignore=micro?['desk',...(this.microFurnitureExceptions?.(p)||[])]:[];
++  const base=this.space.obstacleClearance(p,ignore)>=this.radius+1e-6;
+   if(!base)return false;
+   const measured=this.geometryLegal?.(p,this.radius,this.height,this.mode);
+   if(measured!==undefined)return measured;
+@@ -106,7 +107,7 @@
+  interacting(now=performance.now()){return this.active&&(this.keys.size>0||!!this.drag||now-this.lastInteraction<320);}
+  step(dir){let pair={forward:[1,0],back:[-1,0],left:[0,-1],right:[0,1]}[dir];return pair?this.translate(...pair,this.mode==='micro'?.020:.26):false}
+  state(){
+-  const p=this.p,plan=p?this.space.obstacleClearance(p,this.mode==='micro'?['desk']:[]):null;
++  const p=this.p,plan=p?this.space.obstacleClearance(p,this.mode==='micro'?['desk',...(this.microFurnitureExceptions?.(p)||[])]:[]):null;
+   // The original 16x9 gameplay plan has no L-foyer. Its signed distance
+   // naturally becomes negative there; it is not the observer collision
+   // result. Keep that numeric diagnostic explicitly scoped, and never
+--- a/episodes/ep01/v6/src/first-live.js
++++ b/episodes/ep01/v6/src/first-live.js
+@@ -60,7 +60,7 @@
+   handoffClear(from,to,target,tag){return this.los(from,target,tag)&&this.los(to,target,tag)&&(!this.probes.handoffSolid||this.probes.handoffSolid(from,to,target,tag)===true)}
+   near(id,target,r=.035){let a=this.actors[id];return a&&d([a.p[0],actorGround(a.p)+.012,a.p[1]],target)<=r}
+   shaftClear(p,id,yaw=this.spool.yaw){
+-   if(S.obstacleClearance(p)<.023||S.beltClearance(p)<.023||d(p,A.cups)<.070)return false;
++   if(S.obstacleClearance(p)<.023||S.beltClearance(p)<.023||d(p,A.cups)<.070||this.probes.clothClear?.(p,.023)===false)return false;
+    if(this.third?.catReady&&this.third.paw<.55&&d(p,Third.PAW)<.063)return false;
+    const axis=[Math.sin(yaw),Math.cos(yaw)];for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p,v=[o[0]-p[0],o[1]-p[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);if(d(o,[p[0]+axis[0]*u,p[1]+axis[1]*u])<S.personRadius+.003)return false;}
+    return true;
+@@ -89,7 +89,7 @@
+   }
+   shaftDistance(p,center=this.spool.p,yaw=this.spool.yaw){let axis=[Math.sin(yaw),Math.cos(yaw)],v=[p[0]-center[0],p[1]-center[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);return d(p,[center[0]+axis[0]*u,center[1]+axis[1]*u]);}
+   available(id,p,permitDanger=false,carrierPlan=true,from=null){
+-   if(S.obstacleClearance(p)<S.personRadius-1e-6)return false;
++   if(S.obstacleClearance(p)<S.personRadius-1e-6||this.probes.clothClear?.(p,S.personRadius,from)===false)return false;
+    if(!permitDanger&&S.inDanger(p))return false;
+    // The cup and planted third paw have actual occupied envelopes.
+    if(d(p,A.cups)<.047+S.personRadius)return false;
+@@ -163,7 +163,7 @@
+   routeStart(id,path,shaftTarget=null){let a=this.actors[id],goal=path.at(-1);a.routeOutcome={status:'pending',target:goal.slice(),error:d(a.p,goal),reason:null,shaftTarget:shaftTarget?.slice()||null,shaftError:shaftTarget?d(this.spool.p,shaftTarget):null};}
+   routeStatus(id,status,reason=null){let a=this.actors[id],r=a.routeOutcome;if(!r)return;r.status=status;r.reason=reason;r.error=d(a.p,r.target);if(r.shaftTarget)r.shaftError=d(this.spool.p,r.shaftTarget);}
+   routeFinish(id){let a=this.actors[id],r=a.routeOutcome;if(!r||r.status==='blocked')return;if(r.shaftTarget&&d(this.spool.p,r.shaftTarget)>.002){this.routeStatus(id,'blocked','轴未抵达真实停车或夹具目标');return;}if(d(a.p,r.target)>.0001){this.routeStatus(id,'blocked','route ended before actual target');return;}if(this.spool.holder===id&&this.spool.dockYaw!==null&&this.spool.dockYaw!==undefined){this.routeStatus(id,'waiting','轴仍在实际转向对准夹具');return;}this.routeStatus(id,'arrived');}
+-  walkBlockReason(id,p){let k=ids.find(k=>k!==id&&!this.game.out[k]&&d(this.actors[k].p,p)<.0259);if(k)return '队友'+D.names[k]+'占据通路';if(S.inDanger(p))return '棕线危险区';if(S.obstacleClearance(p)<S.personRadius)return '家具或墙体';if(d(p,A.cups)<.047+S.personRadius)return '真实杯壁';if(this.third?.catReady&&d(p,Third.PAW)<.052)return '真实猫爪包络';return '轴、夹具或其他实体包络';}
++  walkBlockReason(id,p){let k=ids.find(k=>k!==id&&!this.game.out[k]&&d(this.actors[k].p,p)<.0259);if(k)return '队友'+D.names[k]+'占据通路';if(S.inDanger(p))return '棕线危险区';if(S.obstacleClearance(p)<S.personRadius)return '家具或墙体';if(this.probes.clothClear?.(p,S.personRadius)===false)return '真实垂落毛毯';if(d(p,A.cups)<.047+S.personRadius)return '真实杯壁';if(this.third?.catReady&&d(p,Third.PAW)<.052)return '真实猫爪包络';return '轴、夹具或其他实体包络';}
+   routePath(id,goal){
+    const a=this.actors[id].p,off=D.offsets[id],nodes=[],edges=[],key=new Map();
+    const node=p=>{p=add(p,off);let k=p.map(v=>v.toFixed(5)).join(',');if(!key.has(k)){key.set(k,nodes.length);nodes.push(p);edges.push([]);}return key.get(k);};
+@@ -620,7 +620,7 @@
+    for(let id of ids){let a=this.actors[id];if(this.pod.exitPaths[id])continue;a.moving=false;if(!this.can(id)||!a.path.length)continue;
+     let dest=a.path[0],len=d(a.p,dest);if(len<1e-9){a.path.shift();if(!a.path.length)this.routeFinish(id);continue}
+     let n=mix(a.p,dest,Math.min(1,.095*t/len));
+-    if(!this.available(id,n,a.allowDanger,false)){
++    if(!this.available(id,n,a.allowDanger,false,a.p)){
+      const movingBlock=ids.some(k=>k!==id&&!this.game.out[k]&&d(n,this.actors[k].p)<.0259&&(this.actors[k].moving||this.actors[k].path.length));
+      if(movingBlock&&(a.waitForActor||0)<2.5){a.waitForActor=(a.waitForActor||0)+t;this.routeStatus(id,'waiting',this.walkBlockReason(id,n));continue;}
+      a.waitForActor=0;a.path=[];this.routeStatus(id,'blocked',this.walkBlockReason(id,n));this.message=D.names[id]+'：通路被挡，停在最后合法点';this.log('walk-stop',{id,p:a.p});continue}
+--- a/episodes/ep01/v6/src/physical-space.js
++++ b/episodes/ep01/v6/src/physical-space.js
+@@ -70,5 +70,17 @@
+  }
+  info(){return{meshCount:this.meshes.length,types:Object.fromEntries(Object.entries(this.bins).map(([k,v])=>[k,{triangles:v.tris.length,bins:v.grid.size,activeMeshes:v.active,body:v.body,scope:v.scope}])),lastHit:this.lastHit}}
+ }
+-root.EP01PhysicalSpace={SceneOccupancy,triDist,clip};
++// Static low-height cloth body slices from the actual authored triangles.
++// Independent of story hazards, doors and all other gameplay rules.
++function staticClothClearance(T,objects){
++ const tris=[],bounds=[],b=[Infinity,Infinity,-Infinity,-Infinity],v=new T.Vector3();
++ for(const o of objects){if(!o?.isMesh)continue;o.updateWorldMatrix(true,false);const g=o.geometry,a=g.attributes.position,ix=g.index,pts=[];
++  for(let i=0;i<a.count;i++)pts.push(v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld).toArray());
++  for(let i=0;i<(ix?ix.count:a.count);i+=3){let p=[pts[ix?ix.getX(i):i],pts[ix?ix.getX(i+1):i+1],pts[ix?ix.getX(i+2):i+2]];p=clip(clip(p,.002,true),.039,false);if(p.length<3)continue;for(let j=1;j+1<p.length;j++){let t=[p[0][0],p[0][2],p[j][0],p[j][2],p[j+1][0],p[j+1][2]];tris.push(t);bounds.push([Math.min(t[0],t[2],t[4]),Math.min(t[1],t[3],t[5]),Math.max(t[0],t[2],t[4]),Math.max(t[1],t[3],t[5])]);for(let k=0;k<6;k+=2){b[0]=Math.min(b[0],t[k]);b[1]=Math.min(b[1],t[k+1]);b[2]=Math.max(b[2],t[k]);b[3]=Math.max(b[3],t[k+1]);}}}
++ }
++ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
++ const segmentDist=(a,c,d,e)=>{const u=cross(a,c,d),v=cross(a,c,e),w=cross(d,e,a),z=cross(d,e,c);if(u*v<=0&&w*z<=0&&Math.max(Math.min(a[0],c[0]),Math.min(d[0],e[0]))<=Math.min(Math.max(a[0],c[0]),Math.max(d[0],e[0]))&&Math.max(Math.min(a[1],c[1]),Math.min(d[1],e[1]))<=Math.min(Math.max(a[1],c[1]),Math.max(d[1],e[1])))return 0;return Math.min(pointDist(a[0],a[1],[...d,...e]),pointDist(c[0],c[1],[...d,...e]),pointDist(d[0],d[1],[...a,...c]),pointDist(e[0],e[1],[...a,...c]));};
++ return {triangles:tris.length,clear(p,r,from=null){if(!tris.length)return true;const a=from||p;if(Math.max(a[0],p[0])+r<b[0]||Math.min(a[0],p[0])-r>b[2]||Math.max(a[1],p[1])+r<b[1]||Math.min(a[1],p[1])-r>b[3])return true;const r2=r*r-1e-10,x0=Math.min(a[0],p[0])-r,x1=Math.max(a[0],p[0])+r,z0=Math.min(a[1],p[1])-r,z1=Math.max(a[1],p[1])+r;for(let i=0;i<tris.length;i++){const t=tris[i],q=bounds[i];if(x1<q[0]||x0>q[2]||z1<q[1]||z0>q[3])continue;if(triDist(p[0],p[1],t)<r2)return false;if(from&&(triDist(a[0],a[1],t)<r2||segmentDist(a,p,t.slice(0,2),t.slice(2,4))<r2||segmentDist(a,p,t.slice(2,4),t.slice(4,6))<r2||segmentDist(a,p,t.slice(4,6),t.slice(0,2))<r2))return false;}return true;}};
++}
++root.EP01PhysicalSpace={SceneOccupancy,triDist,clip,staticClothClearance};
+ })(window);

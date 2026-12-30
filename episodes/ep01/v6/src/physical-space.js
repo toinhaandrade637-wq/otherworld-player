@@ -70,5 +70,17 @@ class SceneOccupancy{
  }
  info(){return{meshCount:this.meshes.length,types:Object.fromEntries(Object.entries(this.bins).map(([k,v])=>[k,{triangles:v.tris.length,bins:v.grid.size,activeMeshes:v.active,body:v.body,scope:v.scope}])),lastHit:this.lastHit}}
 }
-root.EP01PhysicalSpace={SceneOccupancy,triDist,clip};
+// Static low-height cloth body slices from the actual authored triangles.
+// Independent of story hazards, doors and all other gameplay rules.
+function staticClothClearance(T,objects){
+ const tris=[],bounds=[],b=[Infinity,Infinity,-Infinity,-Infinity],v=new T.Vector3();
+ for(const o of objects){if(!o?.isMesh)continue;o.updateWorldMatrix(true,false);const g=o.geometry,a=g.attributes.position,ix=g.index,pts=[];
+  for(let i=0;i<a.count;i++)pts.push(v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld).toArray());
+  for(let i=0;i<(ix?ix.count:a.count);i+=3){let p=[pts[ix?ix.getX(i):i],pts[ix?ix.getX(i+1):i+1],pts[ix?ix.getX(i+2):i+2]];p=clip(clip(p,.002,true),.039,false);if(p.length<3)continue;for(let j=1;j+1<p.length;j++){let t=[p[0][0],p[0][2],p[j][0],p[j][2],p[j+1][0],p[j+1][2]];tris.push(t);bounds.push([Math.min(t[0],t[2],t[4]),Math.min(t[1],t[3],t[5]),Math.max(t[0],t[2],t[4]),Math.max(t[1],t[3],t[5])]);for(let k=0;k<6;k+=2){b[0]=Math.min(b[0],t[k]);b[1]=Math.min(b[1],t[k+1]);b[2]=Math.max(b[2],t[k]);b[3]=Math.max(b[3],t[k+1]);}}}
+ }
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const segmentDist=(a,c,d,e)=>{const u=cross(a,c,d),v=cross(a,c,e),w=cross(d,e,a),z=cross(d,e,c);if(u*v<=0&&w*z<=0&&Math.max(Math.min(a[0],c[0]),Math.min(d[0],e[0]))<=Math.min(Math.max(a[0],c[0]),Math.max(d[0],e[0]))&&Math.max(Math.min(a[1],c[1]),Math.min(d[1],e[1]))<=Math.min(Math.max(a[1],c[1]),Math.max(d[1],e[1])))return 0;return Math.min(pointDist(a[0],a[1],[...d,...e]),pointDist(c[0],c[1],[...d,...e]),pointDist(d[0],d[1],[...a,...c]),pointDist(e[0],e[1],[...a,...c]));};
+ return {triangles:tris.length,clear(p,r,from=null){if(!tris.length)return true;const a=from||p;if(Math.max(a[0],p[0])+r<b[0]||Math.min(a[0],p[0])-r>b[2]||Math.max(a[1],p[1])+r<b[1]||Math.min(a[1],p[1])-r>b[3])return true;const r2=r*r-1e-10,x0=Math.min(a[0],p[0])-r,x1=Math.max(a[0],p[0])+r,z0=Math.min(a[1],p[1])-r,z1=Math.max(a[1],p[1])+r;for(let i=0;i<tris.length;i++){const t=tris[i],q=bounds[i];if(x1<q[0]||x0>q[2]||z1<q[1]||z0>q[3])continue;if(triDist(p[0],p[1],t)<r2)return false;if(from&&(triDist(a[0],a[1],t)<r2||segmentDist(a,p,t.slice(0,2),t.slice(2,4))<r2||segmentDist(a,p,t.slice(2,4),t.slice(4,6))<r2||segmentDist(a,p,t.slice(4,6),t.slice(0,2))<r2))return false;}return true;}};
+}
+root.EP01PhysicalSpace={SceneOccupancy,triDist,clip,staticClothClearance};
 })(window);

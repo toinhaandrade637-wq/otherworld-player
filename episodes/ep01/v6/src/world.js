@@ -641,6 +641,15 @@
         wool.normalScale.set(.48,.48);
         const clothEdge=M(0x677985,.98),U=32,topRows=52,tailRows=28,V=topRows+tailRows,P=[],UV=[],tri=[],edge=[[],[]],hem=[];
         sofa.updateMatrixWorld(true);
+        // Pay out the existing drape from its rear edge, rather than
+        // stretching the 0.36–0.39m old hanging tail. Fitted to native
+        // column arclengths and actual rug support; original source can
+        // be inspected with throwContact=legacy (or throwContact=0).
+        const throwSetting=new URLSearchParams(globalThis.location?.search||'').get('throwContact');
+        const throwContact=throwSetting!=='0'&&throwSetting!=='legacy';
+        const clothPayOut=[0.05953, 0.06206, 0.06335, 0.0558, 0.05145, 0.05434, 0.05519, 0.05361, 0.05968, 0.05992, 0.06223, 0.06464, 0.06364, 0.05544, 0.056, 0.05702, 0.05963, 0.05599, 0.05765, 0.0629, 0.06347, 0.06389, 0.06023, 0.06389, 0.05559, 0.0587, 0.05706, 0.05681, 0.06008, 0.06248, 0.06157, 0.06091, 0.05767];
+        const hemFloors=['floorSupport','floor12cmBoards','rug','greenMat'].map(n=>root.getObjectByName(n)).filter(Boolean);hemFloors.forEach(o=>o.updateWorldMatrix(true,false));
+        const hemRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,3);
         const furniture=sofa.children.filter(o=>/^sofa(Upholstery(?:Seat|Base)|TailoredBackPanel|SeatLoadEndBridge)/.test(o.name));
         const down=new T.Vector3(0,-1,0),ray=new T.Raycaster(),audit={topRays:0,topHits:0,sideRays:0,sideHits:0,minY:1,minDistToChip:99};
         function topHit(x,z){ray.set(new T.Vector3(x,1.5,z),down);ray.far=1.5;audit.topRays++;const hit=ray.intersectObjects(furniture,false)[0];if(hit)audit.topHits++;return hit;}
@@ -651,6 +660,9 @@
           const fold=(.006*Math.sin(u*PI*13+.2)+.004*Math.sin(u*PI*21+1.1)),front=outerHit(p,n,.423)??-.49;
           let start=.39;
           for(let j=0;j<12;j++){const q=p.clone().addScaledVector(n,start);if(topHit(q.x,q.z))break;start-=.012;}
+          const hemProbe=p.clone().addScaledVector(n,front-.035);hemRay.ray.origin.set(hemProbe.x,1.5,hemProbe.z);
+          const hemSupport=throwContact?hemRay.intersectObjects(hemFloors,false)[0]:null;
+          if(hemSupport)start-=clothPayOut[i];
           let lastOff=front-.010-Math.abs(fold),lastY=.423;
           for(let j=0;j<=V;j++){
             let off,y;
@@ -663,7 +675,7 @@
               else lastY=y;
             }else{
               const v=(j-topRows)/tailRows;
-              y=lastY+(.067-lastY)*v+.003*Math.sin(u*PI*7)*v;
+              y=lastY+((hemSupport?hemSupport.point.y+.002:.067)-lastY)*v+.003*Math.sin(u*PI*7)*v*(hemSupport?1-v:1);
               // A hanging textile cannot follow the underside inward.
               // Keep each leg at or outward of the actual seat profile.
               const side=outerHit(p,n,y);
@@ -678,7 +690,7 @@
           }
         }
         const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('uv',new T.Float32BufferAttribute(UV,2));geo.setIndex(tri);geo.computeVertexNormals();
-        const blanket=new T.Mesh(geo,wool);blanket.name='sofaBlueGrayDrapedWovenThrow';blanket.castShadow=blanket.receiveShadow=true;blanket.userData.physicalDrape=audit;sofa.add(blanket);
+        const blanket=new T.Mesh(geo,wool);blanket.name='sofaBlueGrayDrapedWovenThrow';blanket.castShadow=blanket.receiveShadow=true;blanket.userData.physicalDrape=throwContact?{...audit,rugContact:true}:audit;sofa.add(blanket);
         for(const pts of [...edge,hem]){const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,false),Math.max(32,pts.length*2),.0019,6,false),clothEdge);m.name='sofaWovenThrowBoundHem';m.castShadow=true;sofa.add(m);}
       }
       // Original surveyed supports and exact underframe/cavity clearances.

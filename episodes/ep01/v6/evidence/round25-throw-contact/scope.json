@@ -1,0 +1,191 @@
+{
+  "baseline": "4dd8eb2141a244f2016c1bb426b4b867fd88b9e8",
+  "proposed": "R25 true cloth rug contact + actual native game and observer static collision, default-on, legacy aliases throwContact=0 and throwContact=legacy. Independent optional knit material not default.",
+  "verified": {
+    "R24CurrentLocalActualFirst": {
+      "frames": 1999,
+      "elapsedS": 149.925,
+      "allEightRecordedRoutesArrived": true,
+      "actualCallbackCount": 1786,
+      "rejectCount": 0,
+      "maximumErrorM": 0.001365742753015175,
+      "dynamicShaftChecks": 545,
+      "dynamicShaftMaxErrorM": 0.0005194216388681827,
+      "sameSpoolAndChipUUIDEveryFrame": true,
+      "clothCrossings": 0,
+      "shaftCrossings": 0,
+      "final": [
+        true,
+        false,
+        false
+      ]
+    },
+    "R23PreviousUninterruptedActualFirst": {
+      "frames": 3933,
+      "elapsedS": 284.975,
+      "scope": "actual inherited disabled-route V37 loader, real actor/optical/paw, no production arm-panel callback; separate exact R24 local run includes it",
+      "sha256": "68e96d7bf617f920735c78b130c3a7680112d050ce27b2f61b0f59616f6b17da"
+    },
+    "R24CurrentObserver": {
+      "humanStations": 38,
+      "microStations": 38,
+      "humanLegalComponent": 9216,
+      "microLegalComponent": 20071,
+      "actualObserverQueries": 737591,
+      "oldBlockedRecovery": 22,
+      "catEnclosedRecovery": 6
+    },
+    "currentGameStaticPockets": {
+      "gridSamples": 65780,
+      "mainComponent": 44642,
+      "otherComponents": [
+        100,
+        1
+      ],
+      "all21AuthoredMarksClearInMain": true,
+      "scope": "existing conservative gameplay rule + true fixed cloth; isolated non-target pockets not reachable from official reset or routes, do not claim every mathematically legal point reachable. No actor-circle relaxation. Camera uses separate real geometry in local cloth zone and remains connected."
+    },
+    "R25CurrentLazyCombinedObserver": {
+      "sourceHash": "00fcdb9bf031232bd3a3fb149508bfe9d5eaf416eb3ce6dc41f791f305e6f9a2",
+      "humanStations": 38,
+      "microStations": 38,
+      "humanLegalComponent": 9216,
+      "microLegalComponent": 20071,
+      "allStationRecordsIdenticalR24": true,
+      "all22ClothRecoveryRecordsIdentical": true,
+      "allSixCatRecoveryRecordsIdentical": true,
+      "actualQueries": 748613,
+      "coarseMisses": 13348,
+      "actualPosedDefaultControlComparisons": 16064,
+      "allEqual": true
+    },
+    "FinalSelector": {
+      "defaultSameAsR24TrueQuery": true,
+      "legacyExplicitSameAsR24Original": true,
+      "legacyZeroFinal": true
+    }
+  },
+  "knownLimits": [
+    "No new actual WebGL/raster same-camera A/B. R24 native actor chain covers first chip only; six permutations with actual cloth callback but mocked unrelated mechanisms are separate R23 proof. No final whole-game/cinematic acceptance. Current R25 lazy observer combined actual native test passed; final default and both legacy aliases native-equivalent."
+  ],
+  "manifest": {
+    "baseline-world": {
+      "sha256": "71e835cb008b3377224172cb85019f20de4db719858c8ac1a0d2fb7ea72d5a9f",
+      "gzip": "99282be21d6469a052ca453f44c0b7691fbd7a0689af84afd1f018950c4569be"
+    },
+    "off-default-world": {
+      "sha256": "a3754ccced6f054e61628b10aafe417a7d8651f61454aa30283ac4862d9b67ed",
+      "gzip": "a8e3a67a93c7059ebdc0ac1b3faa71600beaf880b5741df00360cfc82402cd65"
+    },
+    "true-drape-world": {
+      "sha256": "85e667939b5813da5592e183e4543071640ead9136fd0328f608709f85b32aab",
+      "gzip": "878fc30453cc3f93a3d83f1ca9dfad52d7c44118f700750d6356b704dc30082b"
+    },
+    "default-selected-world": {
+      "sha256": "c6721071145bd58b65fb8baab8a686e3a2badb8d55b35b838c02633b4867436b",
+      "gzip": "66881038bdeb4de0527ab26dd7ca80b2fed929976f0d02456bf98994297b2ee7"
+    },
+    "legacy-zero-world": {
+      "sha256": "c5955123d5960656ca0428e14c403e3b83154e94135ba372c7713a0e08c3849d",
+      "gzip": "c8d005914ddc81a6424106b8c3b88f3635688caa15a42f11b8e5b8453c6c51b0"
+    },
+    "local-collider": {
+      "sha256": "9f7c599b423306a28c8018fb4800cf72444a8bb735830b52f60f8e0dc0fe3d70",
+      "gzip": "1de4e84be9cbcc34fdc78266fe9cc53561f9db3dcd02e3d699199ca2443d29e2"
+    },
+    "default-walk-control": {
+      "sha256": "b1e4d536b633b4c2b5da02248812ea9bbd06a8dec9f777980883d9945be157f8",
+      "gzip": "de1bcf5be5d9a35c9fd02d55f08a27643118df8434593d730e70a884b349e0a7"
+    },
+    "game-pockets": {
+      "sha256": "c2ea5b0a7414719d22ed2ceeb7e3b18a91b1238da4057cfd8c85359f04e22565",
+      "gzip": "28fd1a212d1e21d0dc0a84f16229b1dd4920fcd9eb0d6088d8056e9511e4ccb9"
+    },
+    "actual-first-local": {
+      "sha256": "48fcc287a4fc77c6c2faa7120c7dc4930ccd74b872464fe125b5a5ec18d0d30a",
+      "gzip": "cee9544ae9eb6278a3af099dfd41753ad1a18e5c95b2c02bb307de99cdff1aff"
+    },
+    "actual-first-source": {
+      "sha256": "001f8e800375154ed31065fd4e6599f30453714b0bc69c67ebc4895ab5d7b5c0",
+      "gzip": "d576f72d6f5176a83861beb6333473f471e8d6c2fde4a0bc1b24a93613e7fa84"
+    },
+    "actual-observer": {
+      "sha256": "54b13bbb03325632ce940566aa507f5d6fa36968e8320807b72237fa27884375",
+      "gzip": "f4ff8d9e1d7e89def54e39e5a587d9f1ab2edc3a2fb24c4e5286efed90b2904e"
+    },
+    "actual-observer-source": {
+      "sha256": "e3d302d4a5796e817b9ba9f941228bb20cc83239641bcac7b1b286b8c7794586",
+      "gzip": "6bbc5a320bbc6a7e64783043d18e24dec81ccf7a86499e3943f9256251f7e25b"
+    },
+    "world.js": {
+      "baseline": "50ed42e7e493619bfdeb127ed0f9b7e828b1fe5e7a19a85c44bc6b01d4ac4f7d",
+      "optIn": "5f8dea52b28197065c1609ce2d24ea271c4ff67a2178269cfacba8347491e8d4",
+      "finalDefault": "78e582d709bac4533abf29adca073aa66c9a8f36328615d6c0d8dedecfa782a4"
+    },
+    "residence.js": {
+      "baseline": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70",
+      "optIn": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70",
+      "finalDefault": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70"
+    },
+    "first-live.js": {
+      "baseline": "7ffb7189aa4c3083c4023f91d8e422735f426f084fe70bf087cdb62bc33e02ed",
+      "optIn": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b",
+      "finalDefault": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b"
+    },
+    "physical-space.js": {
+      "baseline": "ab11b3d006b1ad982fe7ac520f48d3e308df8795a4c224fe6c097e007f3d5dc8",
+      "optIn": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b",
+      "finalDefault": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b"
+    },
+    "main.js": {
+      "baseline": "40b23b8dc19d01f4eb1f46e308cb556b0c99affbeae3ecb9c11a6cb6dcdd271a",
+      "optIn": "fb648694290d355261bbfe8f4e8544a6b83cd34ae114ba659e86294120f626bc",
+      "finalDefault": "fb648694290d355261bbfe8f4e8544a6b83cd34ae114ba659e86294120f626bc"
+    },
+    "walkthrough.js": {
+      "baseline": "8c2f4c3bac3bb1db218884c906b68c1c9a23452866d518b5f6b8ddc259834e85",
+      "optIn": "8eff283e5ae16218cc6cc36a50ff719468cf934be638782ffe699c99fdffd69b",
+      "finalDefault": "8eff283e5ae16218cc6cc36a50ff719468cf934be638782ffe699c99fdffd69b"
+    },
+    "throw-r25-default.patch": {
+      "sha256": "13fb60df6ca12262cdf10fecce554a71e4c77178398a90f7d5ccfa1f283b8690"
+    },
+    "throw-r24-optin.patch": {
+      "sha256": "d53371ba137ffd00e5c2cee1bb78ec29a7d143a0af3724a50f0fb7635c457a79"
+    },
+    "throw-default-selector.patch": {
+      "sha256": "4b3d0354a1af02fd44254dc1817ca0f113656c77bde2961abef77c0d9e37d480"
+    },
+    "throw-knit-r24-optin.patch": {
+      "sha256": "0c0b1526261732d674aba60781fc0a38c5ce534617b833648d368e03e939cb9c"
+    },
+    "observer-cat-space.js": {
+      "R24": "ddb0148b50340a1933265a3567d1406040da22420e8d5b1d6e1f4ca6c37e25d1",
+      "R25CurrentLazy": "00fcdb9bf031232bd3a3fb149508bfe9d5eaf416eb3ce6dc41f791f305e6f9a2"
+    },
+    "default-on-final": {
+      "sha256": "10e240c2fede4153faebd47d979d27d399115f1e4108fcc537f52c0a8370a1e5",
+      "gzip": "46a59fc8ce37f45a6d9f1f7e9df58d69dc92907bc3b17a2b00652298d76bf74a"
+    },
+    "legacy-explicit": {
+      "sha256": "b5b9786752032bc40bc62fa43565748866b702e38c961250ed510f13b78ba266",
+      "gzip": "f5aa3804ad1ce62bf71603515dd7e970231b5279d9bee375686dfe0c58d4e244"
+    },
+    "R25-lazy-combined-walk": {
+      "sha256": "454913a55b348105e5ce4965b5578c553dcfd7a14a936c4f48f0294615106aee",
+      "gzip": "10fe2f54c3746aa40af790fc14eb220460c871b926b9244a623fa9845ddef5b8"
+    },
+    "R25-lazy-combined-source": {
+      "sha256": "ec3996230236ec8ef87f3dc882566b2d84708be1c3285340c923733aaa135f81",
+      "gzip": "74f10064358376348fdc0e558322493efa3438676b025401905bb37084522068"
+    },
+    "R25-actual-observer-default-control": {
+      "sha256": "074c3cae30df111586f4a26db672f712a1198604db5450f2e82bc5210701b17b",
+      "gzip": "a282fcb1fb021cecfea3e4b5b79edffd83a7ced6a03eac67f15ca5ffb647600f"
+    },
+    "legacy-zero-final": {
+      "sha256": "b5b9786752032bc40bc62fa43565748866b702e38c961250ed510f13b78ba266",
+      "gzip": "f5aa3804ad1ce62bf71603515dd7e970231b5279d9bee375686dfe0c58d4e244"
+    }
+  }
+}

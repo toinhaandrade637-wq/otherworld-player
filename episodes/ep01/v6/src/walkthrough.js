@@ -4,8 +4,8 @@
 'use strict';
 const buttons=[['start','进入房间步行（人高）'],['micro','3cm 视高步行浏览'],['stop','退出步行 / 返回机位'],['forward','前进一步'],['back','后退一步'],['left','左移一步'],['right','右移一步'],['speedSlow','慢速探景'],['speedNormal','正常步速'],['speedFast','快速穿行'],['mouse','鼠标自由转向（Esc退出）']];
 class Walkthrough{
- constructor(T,camera,canvas,space,layout,onChange,geometryLegal,entryLegal,observerLegal){
-  this.T=T;this.cam=camera;this.canvas=canvas;this.space=space;this.layout=layout;this.onChange=onChange;this.geometryLegal=geometryLegal;this.entryLegal=entryLegal;this.observerLegal=observerLegal;this.observerRelocation=null;this.active=false;this.keys=new Set();this.drag=null;this.height=1.55;this.radius=.19;this.speed=1.35;this.yaw=0;this.pitch=0;this.lastStop='';this.speedScale=1;this.ramp=0;this.lastInteraction=0;this.locked=false;
+ constructor(T,camera,canvas,space,layout,onChange,geometryLegal,entryLegal,observerLegal,microFurnitureExceptions){
+  this.T=T;this.cam=camera;this.canvas=canvas;this.space=space;this.layout=layout;this.onChange=onChange;this.geometryLegal=geometryLegal;this.entryLegal=entryLegal;this.observerLegal=observerLegal;this.microFurnitureExceptions=microFurnitureExceptions;this.observerRelocation=null;this.active=false;this.keys=new Set();this.drag=null;this.height=1.55;this.radius=.19;this.speed=1.35;this.yaw=0;this.pitch=0;this.lastStop='';this.speedScale=1;this.ramp=0;this.lastInteraction=0;this.locked=false;
   const eventTime=e=>{let t=e.timeStamp,n=performance.now();return Number.isFinite(t)&&Math.abs(t-n)<60000?t:n};
   const key=e=>{let code=e.code||e.key;if(!this.active||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(code))return;
    if(e.type==='keyup'){this.advanceInput(eventTime(e));this.keys.delete(code);if(!this.keys.size)this.ramp=0;this.lastInteraction=performance.now();return;}
@@ -31,7 +31,8 @@ class Walkthrough{
   // Human observer only may inspect the built, physically walled foyer;
   // gameplay/micro bounds are unchanged. All actual door triangles still apply.
   if(!micro&&this.entryLegal?.(p,this.radius))return this.geometryLegal?.(p,this.radius,this.height,this.mode)!==false;
-  const base=this.space.obstacleClearance(p,micro?['desk']:[])>=this.radius+1e-6;
+  const ignore=micro?['desk',...(this.microFurnitureExceptions?.(p)||[])]:[];
+  const base=this.space.obstacleClearance(p,ignore)>=this.radius+1e-6;
   if(!base)return false;
   const measured=this.geometryLegal?.(p,this.radius,this.height,this.mode);
   if(measured!==undefined)return measured;
@@ -106,7 +107,7 @@ class Walkthrough{
  interacting(now=performance.now()){return this.active&&(this.keys.size>0||!!this.drag||now-this.lastInteraction<320);}
  step(dir){let pair={forward:[1,0],back:[-1,0],left:[0,-1],right:[0,1]}[dir];return pair?this.translate(...pair,this.mode==='micro'?.020:.26):false}
  state(){
-  const p=this.p,plan=p?this.space.obstacleClearance(p,this.mode==='micro'?['desk']:[]):null;
+  const p=this.p,plan=p?this.space.obstacleClearance(p,this.mode==='micro'?['desk',...(this.microFurnitureExceptions?.(p)||[])]:[]):null;
   // The original 16x9 gameplay plan has no L-foyer. Its signed distance
   // naturally becomes negative there; it is not the observer collision
   // result. Keep that numeric diagnostic explicitly scoped, and never

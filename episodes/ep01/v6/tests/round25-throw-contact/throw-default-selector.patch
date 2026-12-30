@@ -1,0 +1,14 @@
+--- a/episodes/ep01/v6/src/world.js
++++ b/episodes/ep01/v6/src/world.js
+@@ -644,8 +644,9 @@
+         // Pay out the existing drape from its rear edge, rather than
+         // stretching the 0.36–0.39m old hanging tail. Fitted to native
+         // column arclengths and actual rug support; original source can
+-        // be inspected with throwContact=0.
+-        const throwContact=new URLSearchParams(globalThis.location?.search||'').get('throwContact')==='1';
++        // be inspected with throwContact=legacy (or throwContact=0).
++        const throwSetting=new URLSearchParams(globalThis.location?.search||'').get('throwContact');
++        const throwContact=throwSetting!=='0'&&throwSetting!=='legacy';
+         const clothPayOut=[0.05953, 0.06206, 0.06335, 0.0558, 0.05145, 0.05434, 0.05519, 0.05361, 0.05968, 0.05992, 0.06223, 0.06464, 0.06364, 0.05544, 0.056, 0.05702, 0.05963, 0.05599, 0.05765, 0.0629, 0.06347, 0.06389, 0.06023, 0.06389, 0.05559, 0.0587, 0.05706, 0.05681, 0.06008, 0.06248, 0.06157, 0.06091, 0.05767];
+         const hemFloors=['floorSupport','floor12cmBoards','rug','greenMat'].map(n=>root.getObjectByName(n)).filter(Boolean);hemFloors.forEach(o=>o.updateWorldMatrix(true,false));
+         const hemRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,3);

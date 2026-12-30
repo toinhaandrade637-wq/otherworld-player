@@ -60,7 +60,7 @@
   handoffClear(from,to,target,tag){return this.los(from,target,tag)&&this.los(to,target,tag)&&(!this.probes.handoffSolid||this.probes.handoffSolid(from,to,target,tag)===true)}
   near(id,target,r=.035){let a=this.actors[id];return a&&d([a.p[0],actorGround(a.p)+.012,a.p[1]],target)<=r}
   shaftClear(p,id,yaw=this.spool.yaw){
-   if(S.obstacleClearance(p)<.023||S.beltClearance(p)<.023||d(p,A.cups)<.070)return false;
+   if(S.obstacleClearance(p)<.023||S.beltClearance(p)<.023||d(p,A.cups)<.070||this.probes.clothClear?.(p,.023)===false)return false;
    if(this.third?.catReady&&this.third.paw<.55&&d(p,Third.PAW)<.063)return false;
    const axis=[Math.sin(yaw),Math.cos(yaw)];for(let k of ids){if(k===id||this.game.out[k])continue;let o=this.actors[k].p,v=[o[0]-p[0],o[1]-p[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);if(d(o,[p[0]+axis[0]*u,p[1]+axis[1]*u])<S.personRadius+.003)return false;}
    return true;
@@ -89,7 +89,7 @@
   }
   shaftDistance(p,center=this.spool.p,yaw=this.spool.yaw){let axis=[Math.sin(yaw),Math.cos(yaw)],v=[p[0]-center[0],p[1]-center[1]],u=clamp(v[0]*axis[0]+v[1]*axis[1],-.021,.021);return d(p,[center[0]+axis[0]*u,center[1]+axis[1]*u]);}
   available(id,p,permitDanger=false,carrierPlan=true,from=null){
-   if(S.obstacleClearance(p)<S.personRadius-1e-6)return false;
+   if(S.obstacleClearance(p)<S.personRadius-1e-6||this.probes.clothClear?.(p,S.personRadius,from)===false)return false;
    if(!permitDanger&&S.inDanger(p))return false;
    // The cup and planted third paw have actual occupied envelopes.
    if(d(p,A.cups)<.047+S.personRadius)return false;
@@ -163,7 +163,7 @@
   routeStart(id,path,shaftTarget=null){let a=this.actors[id],goal=path.at(-1);a.routeOutcome={status:'pending',target:goal.slice(),error:d(a.p,goal),reason:null,shaftTarget:shaftTarget?.slice()||null,shaftError:shaftTarget?d(this.spool.p,shaftTarget):null};}
   routeStatus(id,status,reason=null){let a=this.actors[id],r=a.routeOutcome;if(!r)return;r.status=status;r.reason=reason;r.error=d(a.p,r.target);if(r.shaftTarget)r.shaftError=d(this.spool.p,r.shaftTarget);}
   routeFinish(id){let a=this.actors[id],r=a.routeOutcome;if(!r||r.status==='blocked')return;if(r.shaftTarget&&d(this.spool.p,r.shaftTarget)>.002){this.routeStatus(id,'blocked','轴未抵达真实停车或夹具目标');return;}if(d(a.p,r.target)>.0001){this.routeStatus(id,'blocked','route ended before actual target');return;}if(this.spool.holder===id&&this.spool.dockYaw!==null&&this.spool.dockYaw!==undefined){this.routeStatus(id,'waiting','轴仍在实际转向对准夹具');return;}this.routeStatus(id,'arrived');}
-  walkBlockReason(id,p){let k=ids.find(k=>k!==id&&!this.game.out[k]&&d(this.actors[k].p,p)<.0259);if(k)return '队友'+D.names[k]+'占据通路';if(S.inDanger(p))return '棕线危险区';if(S.obstacleClearance(p)<S.personRadius)return '家具或墙体';if(d(p,A.cups)<.047+S.personRadius)return '真实杯壁';if(this.third?.catReady&&d(p,Third.PAW)<.052)return '真实猫爪包络';return '轴、夹具或其他实体包络';}
+  walkBlockReason(id,p){let k=ids.find(k=>k!==id&&!this.game.out[k]&&d(this.actors[k].p,p)<.0259);if(k)return '队友'+D.names[k]+'占据通路';if(S.inDanger(p))return '棕线危险区';if(S.obstacleClearance(p)<S.personRadius)return '家具或墙体';if(this.probes.clothClear?.(p,S.personRadius)===false)return '真实垂落毛毯';if(d(p,A.cups)<.047+S.personRadius)return '真实杯壁';if(this.third?.catReady&&d(p,Third.PAW)<.052)return '真实猫爪包络';return '轴、夹具或其他实体包络';}
   routePath(id,goal){
    const a=this.actors[id].p,off=D.offsets[id],nodes=[],edges=[],key=new Map();
    const node=p=>{p=add(p,off);let k=p.map(v=>v.toFixed(5)).join(',');if(!key.has(k)){key.set(k,nodes.length);nodes.push(p);edges.push([]);}return key.get(k);};
@@ -620,7 +620,7 @@
    for(let id of ids){let a=this.actors[id];if(this.pod.exitPaths[id])continue;a.moving=false;if(!this.can(id)||!a.path.length)continue;
     let dest=a.path[0],len=d(a.p,dest);if(len<1e-9){a.path.shift();if(!a.path.length)this.routeFinish(id);continue}
     let n=mix(a.p,dest,Math.min(1,.095*t/len));
-    if(!this.available(id,n,a.allowDanger,false)){
+    if(!this.available(id,n,a.allowDanger,false,a.p)){
      const movingBlock=ids.some(k=>k!==id&&!this.game.out[k]&&d(n,this.actors[k].p)<.0259&&(this.actors[k].moving||this.actors[k].path.length));
      if(movingBlock&&(a.waitForActor||0)<2.5){a.waitForActor=(a.waitForActor||0)+t;this.routeStatus(id,'waiting',this.walkBlockReason(id,n));continue;}
      a.waitForActor=0;a.path=[];this.routeStatus(id,'blocked',this.walkBlockReason(id,n));this.message=D.names[id]+'：通路被挡，停在最后合法点';this.log('walk-stop',{id,p:a.p});continue}

@@ -516,8 +516,8 @@
   },
   {
     "path": "src/first-live.js",
-    "bytes": 89319,
-    "sha256": "7ffb7189aa4c3083c4023f91d8e422735f426f084fe70bf087cdb62bc33e02ed"
+    "bytes": 89504,
+    "sha256": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b"
   },
   {
     "path": "src/generate_rug.py",
@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 82408,
-    "sha256": "40b23b8dc19d01f4eb1f46e308cb556b0c99affbeae3ecb9c11a6cb6dcdd271a"
+    "bytes": 83755,
+    "sha256": "fb648694290d355261bbfe8f4e8544a6b83cd34ae114ba659e86294120f626bc"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -576,8 +576,8 @@
   },
   {
     "path": "src/observer-cat-space.js",
-    "bytes": 17217,
-    "sha256": "ddb0148b50340a1933265a3567d1406040da22420e8d5b1d6e1f4ca6c37e25d1"
+    "bytes": 19758,
+    "sha256": "00fcdb9bf031232bd3a3fb149508bfe9d5eaf416eb3ce6dc41f791f305e6f9a2"
   },
   {
     "path": "src/paw-contact.js",
@@ -601,8 +601,8 @@
   },
   {
     "path": "src/physical-space.js",
-    "bytes": 5071,
-    "sha256": "ab11b3d006b1ad982fe7ac520f48d3e308df8795a4c224fe6c097e007f3d5dc8"
+    "bytes": 7390,
+    "sha256": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b"
   },
   {
     "path": "src/prop-construction.js",
@@ -861,12 +861,12 @@
   },
   {
     "path": "src/walkthrough.js",
-    "bytes": 12335,
-    "sha256": "8c2f4c3bac3bb1db218884c906b68c1c9a23452866d518b5f6b8ddc259834e85"
+    "bytes": 12526,
+    "sha256": "8eff283e5ae16218cc6cc36a50ff719468cf934be638782ffe699c99fdffd69b"
   },
   {
     "path": "src/world.js",
-    "bytes": 162333,
-    "sha256": "50ed42e7e493619bfdeb127ed0f9b7e828b1fe5e7a19a85c44bc6b01d4ac4f7d"
+    "bytes": 163721,
+    "sha256": "78e582d709bac4533abf29adca073aa66c9a8f36328615d6c0d8dedecfa782a4"
   }
 ]

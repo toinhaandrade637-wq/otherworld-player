@@ -229,6 +229,20 @@
   // Room inspection checks actual tagged furniture triangles in addition
   // to the conservative layout contract. This is separate from game hazard.
   const roomOccupancy=new window.EP01PhysicalSpace.SceneOccupancy(T,world);
+  // When explicitly inspecting the new rug-contact blanket, use its real
+  // low-height mesh for both player planning/steps and transport clearance.
+  const throwMesh=world.root.getObjectByName('sofaBlueGrayDrapedWovenThrow');
+  const clothCollider=throwMesh?.userData.physicalDrape?.rugContact===true?window.EP01PhysicalSpace.staticClothClearance(T,throwMesh.parent.children.filter(o=>o===throwMesh||o.name==='sofaWovenThrowBoundHem')):null;
+  // Miniature observation can travel under the real upholstery adjacent
+  // to the drape, rather than get trapped in a tiny gap between its new
+  // real hem and an abstract sofa circle. Never relax the game route or
+  // the protected first-chip cavity/other furniture: true triangle tests
+  // still decide collisions in this local actual furniture zone.
+  const throwZone=clothCollider?new T.Box3().setFromObject(throwMesh,true).expandByScalar(.16):null;
+  const sofaPlanIds=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_')).map(o=>o.id);
+  function throwSurveyExceptions(p){return throwZone&&p[0]>=throwZone.min.x&&p[0]<=throwZone.max.x&&p[1]>=throwZone.min.z&&p[1]<=throwZone.max.z&&Math.hypot(p[0]-Story.anchors.chip1[0],p[1]-Story.anchors.chip1[1])>.22?sofaPlanIds:[];}
+
+
   let observerCat=null;
   const observerCatLiveOptIn=new URLSearchParams(location.search).get('observerCatLive')==='1';
   function observerCatClear(p,r,h,mode){if(mode!=='micro')return true;if(!observerCat)observerCat=new window.EP01ObserverCatSpace.ObserverCatSpace(T,hooks.catRig,Story,window.EP01PhysicalSpace);return observerCat.test(p,r,h,stageView.last());}
@@ -246,7 +260,7 @@
     const turn=x>=e.hallEndX-.90+r&&x<=e.hallEndX-r&&z>=1.42+r&&z<=north+r;
     return straight||turn;
   }
-  walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear,entrySurvey,observerCatClear);
+  walkView=new window.EP01Walkthrough.Walkthrough(T,camera,renderer.domElement,Space,L,()=>{dirty=true;refreshWalk()},surveyClear,entrySurvey,observerCatClear,clothCollider?throwSurveyExceptions:null);
   function refreshWalk(){
     const w=walkView.state();const el=$('walkReadout');if(el)el.textContent=w.active?('步行浏览 · '+(w.mode==='micro'?'3cm':'1.55m')+' 眼高 · X '+w.p[0].toFixed(2)+'m Z '+w.p[1].toFixed(2)+'m'+(w.lastStop?' · '+w.lastStop:'')+' · '+w.speed.toFixed(2)+'m/s · '+(w.locked?'鼠标自由转向，Esc退出':'WASD/方向键，拖动看向')) :'固定机位 · 可进入实景步行';if(el&&w.active&&w.mode==='micro'&&liveMode&&observerCatLiveOptIn)el.textContent+=' · 实验动态观察，近猫可能有延迟';
     const quick=$('walkQuick'),pad=$('walkQuickPad');
@@ -394,6 +408,7 @@
     }}return null;
   }
   const live=new window.EP01FirstLive.FirstLive({
+    ...(clothCollider?{clothClear:(p,r,from)=>clothCollider.clear(p,r,from)}:{}),
     contact:(id,target,hand)=>stageView.auditContact(id,target,hand),
     visible:actualVisible,reflection:actualReflection,
     handoffSolid:(from,to,target,tag)=>{const M=window.EP01MechanicalContact;if(!M)return false;for(let id of [from,to]){let r=M.check(T,stageView.stage,stageView.cast,stageView.actors[id],target,'R');if(!r.ok){live.lastBlock={tag,id,...r};return false;}}return true;},

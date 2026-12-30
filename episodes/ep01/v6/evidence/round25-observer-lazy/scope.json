@@ -1,0 +1,210 @@
+{
+  "scope": "Exact published R24 plus one-file lazy observer candidate. True native Three room, V37 skin and production observation controls (DOM/live-state fixture, not browser). Coarse source influence bounds only prove misses; exact existing clipped posed skin and parity unchanged. Actual native moving director pose tests are sampled, not continuous guarantee. Concurrent native workload affects timings; no baseline far latency comparison and no GPU/FPS claim.",
+  "baseHEAD": "4dd8eb2141a244f2016c1bb426b4b867fd88b9e8",
+  "nativeExit": 0,
+  "equivalenceExit": 0,
+  "farStartMs": 112.96712300000218,
+  "farPrepared": false,
+  "farPosedVertices": 0,
+  "farSteps": 4,
+  "coarseFourPoseVertices": 333344,
+  "nearMoves": 80,
+  "medianMs": 0.479020999999193,
+  "p95Ms": 23.56091000000015,
+  "maxMs": 45.77653700000519,
+  "staticCache": {
+    "initialMs": 1014.2462129999985,
+    "buildsBefore": 1,
+    "buildsAfter": 1,
+    "verticesBefore": 10960,
+    "verticesAfter": 13043,
+    "queriesBefore": 268,
+    "queriesAfter": 1076
+  },
+  "scopeEvents": [
+    "ordinary-far-start-coarse-only",
+    "ordinary-far-forward",
+    "ordinary-far-left",
+    "ordinary-far-back",
+    "ordinary-far-right",
+    "ordinary-micro-start-recovered",
+    "live-micro-explicit-refusal",
+    "live-human-unchanged",
+    "ordinary-micro-pauses-route-preview",
+    "explicit-live-opt-in-admits-experimental-micro"
+  ],
+  "equivalenceComparisons": 557,
+  "equivalenceMismatches": 0,
+  "movingFrames": 25,
+  "movingRecoveries": [
+    {
+      "t": 534.5,
+      "from": [
+        1.2,
+        1.68
+      ],
+      "to": [
+        1.2025,
+        1.68
+      ],
+      "independentParity": [
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "staticSweep": [
+        {
+          "p": [
+            1.2,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.2025,
+            1.68
+          ],
+          "staticLegal": true
+        }
+      ]
+    },
+    {
+      "t": 536,
+      "from": [
+        1.2025,
+        1.68
+      ],
+      "to": [
+        1.1849999999999998,
+        1.68
+      ],
+      "independentParity": [
+        2,
+        0,
+        4,
+        0,
+        0,
+        6
+      ],
+      "staticSweep": [
+        {
+          "p": [
+            1.2025,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.2003125,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1981249999999999,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1959374999999999,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1937499999999999,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1915624999999999,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1893749999999998,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1871874999999998,
+            1.68
+          ],
+          "staticLegal": true
+        },
+        {
+          "p": [
+            1.1849999999999998,
+            1.68
+          ],
+          "staticLegal": true
+        }
+      ]
+    }
+  ],
+  "exactNativeVertexChecks": 2166736,
+  "maxAcceleratedError": 9.930136612989092e-16,
+  "groupChecks": 1275932,
+  "groupMisses": 0,
+  "coldCoarsePoseCount": 26,
+  "coldCoarseActualVertexChecks": 2166736,
+  "coldCoarseAllContained": true,
+  "nativeWeightDeviation": 5.052424967288971e-08,
+  "files": {
+    "base-head.txt": {
+      "sha256": "a43909a7ee58f1a960ad43165ca0afc3eac01e1b72d720a93a620088e423e95f",
+      "bytes": 41
+    },
+    "base-source.sha256": {
+      "sha256": "6cd2196c258d8c4f6a4eb9d774e88022d34b2f5616bf858c9819056a1858e77c",
+      "bytes": 9521
+    },
+    "cat-assets.sha256": {
+      "sha256": "cb4217b540dc377acce2e60fe157896da365052a6a6b00a941ca3e004caa8285",
+      "bytes": 1560
+    },
+    "equivalence-native.cjs": {
+      "sha256": "dc25938931744c8552c65f7cd73e3dba0daa792a1790c8f865d2013f2d9cefe2",
+      "bytes": 26706
+    },
+    "equivalence-native.json.gz": {
+      "sha256": "2b6a6441d6488233014c3e5e96a005cb8b2d9b506e625ab07da4716032ccfd61",
+      "bytes": 19276
+    },
+    "full-grid-baseline.js": {
+      "sha256": "38b530577e667329599ad48192959fa817f06b2050f1eb5adb021caafadbe9a8",
+      "bytes": 7362
+    },
+    "lazy-far-start.patch": {
+      "sha256": "176769b5146262c81e531f8f80b3dd6333d8c01adc455240520a08c596c5d5d8",
+      "bytes": 6978
+    },
+    "lazy-native.cjs": {
+      "sha256": "3ff5925df424a9dfcf1103dee3707c6027e86d9b7023ffe2b0967bd61c83b3b9",
+      "bytes": 25011
+    },
+    "lazy-native.json.gz": {
+      "sha256": "dfe20223b398c0f942c31f1d11c00de8fd20e39509941168f6b54c02d1f86340",
+      "bytes": 11055
+    },
+    "source.sha256": {
+      "sha256": "eea1cd001b48123d75cf5fbc617f2df757d7fe83af3a26f8a24ac4557a65f9c9",
+      "bytes": 9521
+    }
+  }
+}

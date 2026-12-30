@@ -1,0 +1,39 @@
+--- a/episodes/ep01/v6/src/world.js
++++ b/episodes/ep01/v6/src/world.js
+@@ -639,6 +639,36 @@
+         for(const t of [wovenC,wovenN]){t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;}
+         const wool=new T.MeshPhysicalMaterial({name:'blueGrayWovenThrowCloth',color:0xffffff,map:wovenC,normalMap:wovenN,roughnessMap:TX.v6linenRough,roughness:1,specularIntensity:.10,sheen:.35,sheenColor:0x9eabb3,sheenRoughness:1,envMapIntensity:.12,side:T.DoubleSide});
+         wool.normalScale.set(.48,.48);
++        if(new URLSearchParams(globalThis.location?.search||'').get('throwKnit')==='1'){
++          // Reference chunky blue-gray knitted textile, original generated
++          // yarn field: 6.43mm wales × 7.50mm courses, 2mm twisted yarn.
++          // The independent physical drape, folds and hem remain unchanged.
++          const K=384,H=new Float32Array(K*K),D=new Float32Array(K*K),C=28,R=24;
++          const kr=(i,j)=>((Math.imul(i+21,1597334677)^Math.imul(j+33,3812015801))>>>0)/4294967295;
++          function strand(x0,y0,x1,y1,r,d){
++            const dx=x1-x0,dy=y1-y0,q=dx*dx+dy*dy;
++            for(let y=Math.floor(Math.min(y0,y1)-r-1);y<=Math.ceil(Math.max(y0,y1)+r+1);y++)for(let x=Math.floor(Math.min(x0,x1)-r-1);x<=Math.ceil(Math.max(x0,x1)+r+1);x++){
++              const t=Math.max(0,Math.min(1,((x-x0)*dx+(y-y0)*dy)/q)),u=(x-x0-t*dx)/r,v=(y-y0-t*dy)/r,c=u*u+v*v;if(c>=1)continue;
++              const k=((y%K+K)%K)*K+(x%K+K)%K,z=.0019*Math.sqrt(1-c)*(.93+.07*Math.sin(t*18+(x+y)*.4));
++              if(z>H[k]){H[k]=z;D[k]=d;}
++            }
++          }
++          for(let j=0;j<R;j++)for(let i=0;i<C;i++){
++            const w=K/C,h=K/R,x=(i+.5)*w,y=(j+.5)*h,r=(.00105+.00016*(kr(i,j)-.5))*K/.18,d=kr((i+C)%C,(j+R)%R);
++            // Two legs in the next course join the crown, not a square
++            // checkerboard. The smooth raised yarn is independently lit.
++            const p=[[x-w*.42,y+h*.48],[x-w*.24,y+h*.22],[x-w*.12,y-h*.12],[x-w*.24,y-h*.39],[x,y-h*.53],[x+w*.24,y-h*.39],[x+w*.12,y-h*.12],[x+w*.24,y+h*.22],[x+w*.42,y+h*.48]];
++            for(let k=0;k<p.length-1;k++)strand(...p[k],...p[k+1],r,d);
++          }
++          function knitMap(kind){const t=canvasTex(K,K,(g,w,h)=>{const im=g.createImageData(w,h),a=im.data,at=(x,y)=>H[((y+K)%K)*K+(x+K)%K];
++            for(let y=0;y<K;y++)for(let x=0;x<K;x++){const i=y*K+x,k=4*i,p=H[i],d=D[i],f=p>0?1:0;
++              if(kind==='color'){const t=f*(d>.65?1:.35+.42*d),base=[31,45,62],light=[158,171,185];for(let c=0;c<3;c++)a[k+c]=base[c]*(1-t)+light[c]*t;}
++              else if(kind==='normal'){const dx=(at(x+1,y)-at(x-1,y))/(.36/K),dy=(at(x,y+1)-at(x,y-1))/(.36/K),q=1/Math.hypot(dx,dy,1);a[k]=128-127*dx*q;a[k+1]=128-127*dy*q;a[k+2]=128+127*q;}
++              else a[k]=a[k+1]=a[k+2]=Math.round(255*(.96-.055*f+.03*d));a[k+3]=255;
++            }g.putImageData(im,0,0);});t.wrapS=t.wrapT=T.RepeatWrapping;if(kind!=='color')t.colorSpace=T.NoColorSpace;t.needsUpdate=true;return t;}
++          wool.map=knitMap('color');wool.normalMap=knitMap('normal');wool.roughnessMap=knitMap('roughness');wool.normalScale.set(.60,.60);
++          wool.specularIntensity=.13;wool.sheen=.41;wool.userData.referenceKnit={tileM:.18,wales:C,courses:R,yarnDiameterM:.0021,actualGeometryChanged:false};
++        }
+         const clothEdge=M(0x677985,.98),U=32,topRows=52,tailRows=28,V=topRows+tailRows,P=[],UV=[],tri=[],edge=[[],[]],hem=[];
+         sofa.updateMatrixWorld(true);
+         const furniture=sofa.children.filter(o=>/^sofa(Upholstery(?:Seat|Base)|TailoredBackPanel|SeatLoadEndBridge)/.test(o.name));
