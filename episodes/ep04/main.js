@@ -557,7 +557,7 @@ function nearestNode() {
   return { node: best, dist };
 }
 function updateRoute() {
-  routeEl.innerHTML = nodes.map(n => `<div class="${n.id === activeNode.id ? 'current' : ''} ${visited.has(n.id) ? 'done' : ''}">${n.id.replace('N','')}</div>`).join('');
+  routeEl.innerHTML = nodes.map(n => `<li class="${n.id === activeNode.id ? 'current' : ''} ${visited.has(n.id) ? 'done' : ''}" aria-label="${n.id} ${n.label}">${n.id.replace('N','')}</li>`).join('');
 }
 function updateHud() {
   const { node, dist } = nearestNode();
