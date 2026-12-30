@@ -573,7 +573,13 @@ else if(key==='helm'){
  // Keep the eye at a human helm height and far enough aft to frame the
  // wheel before the forward glazing. The previous 10.58 m aim put the
  // wheel below the crop and left only a windshield mullion in view.
- const eye=V(7.35,helmBase+helmSign*1.36,-.96),aim=V(9.72,helmBase+helmSign*1.12,-.96);
+ // Ship cabin coordinates are mounted on the hull child, whose measured
+ // fore/aft datum is +2.25 m in Z. Add that offset when converting the
+ // helm local station to the ship root, otherwise the eye lands outside the
+ // cabin beside the guard rail.
+ const hullOffset=ship.children.find(o=>o.name==='ship.v6.physical_hull_center')?.position.z??2.25;
+ const helmZ=-.96+hullOffset;
+ const eye=V(7.35,helmBase+helmSign*1.36,helmZ),aim=V(9.72,helmBase+helmSign*1.12,helmZ);
  cam.position.copy(ship.localToWorld(eye));target.copy(ship.localToWorld(aim));cam.up.set(0,helmSign,0);cam.fov=60;cam.updateProjectionMatrix();
 }
 else if(key==='routechart'||key==='wristscan'){
