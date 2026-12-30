@@ -328,15 +328,66 @@ function buildPlayground() {
 }
 
 function buildCharacters() {
+  // Hand-built human proportions keep the performers grounded in the same metric space as the school.
+  // Each body part has real thickness, joints and cast shadows. There are no billboard or 2D stand-ins.
+  const skin = new THREE.MeshStandardMaterial({ color: '#b97961', roughness: .82, metalness: 0 });
+  const skinLight = new THREE.MeshStandardMaterial({ color: '#c88b70', roughness: .8, metalness: 0 });
+  const schoolBlue = new THREE.MeshStandardMaterial({ color: '#355978', roughness: .9, metalness: 0, map: surfaceTexture('#355978', '#90a8b0', 3.5, 3.5), bumpMap: surfaceTexture('#808080', '#b8b8b8', 6, 6), bumpScale: .025 });
+  const coat = new THREE.MeshStandardMaterial({ color: '#25333c', roughness: .92, metalness: 0, map: surfaceTexture('#25333c', '#6c7679', 2.8, 2.8), bumpMap: surfaceTexture('#808080', '#ababab', 5, 5), bumpScale: .018 });
+  const shirt = new THREE.MeshStandardMaterial({ color: '#d8d6cb', roughness: .88 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: '#1b2428', roughness: .94, metalness: 0 });
+  const soleMat = new THREE.MeshStandardMaterial({ color: '#181d20', roughness: .82, metalness: .05 });
+  const tieMat = new THREE.MeshStandardMaterial({ color: '#6a3130', roughness: .75 });
+  const add = (group, geometry, material, name, x, y, z, sx = 1, sy = 1, sz = 1, rz = 0) => {
+    const mesh = new THREE.Mesh(geometry, material); mesh.name = name; mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); mesh.rotation.z = rz; mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); return mesh;
+  };
+  const capsule = (group, material, name, x, y, z, radius, length, sx = 1, sy = 1, sz = 1, rz = 0) => add(group, new THREE.CapsuleGeometry(radius, length, 8, 14), material, name, x, y, z, sx, sy, sz, rz);
+  const sphere = (group, material, name, x, y, z, radius, sx = 1, sy = 1, sz = 1) => add(group, new THREE.SphereGeometry(radius, 20, 14), material, name, x, y, z, sx, sy, sz);
+
   const girl = new THREE.Group(); girl.name = 'girl';
-  const dress = new THREE.Mesh(new THREE.CapsuleGeometry(.3, .72, 6, 12), palette.blue); dress.position.y = .83; girl.add(dress);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.24, 16, 12), new THREE.MeshStandardMaterial({ color: '#c8896e', roughness: .76 })); head.position.y = 1.45; girl.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.27, 16, 12, 0, Math.PI * 2, 0, Math.PI * .63), palette.dark); hair.position.y = 1.49; girl.add(hair);
+  // feet and legs
+  add(girl, new THREE.BoxGeometry(.18, .09, .34), soleMat, 'girl-shoe-left', -.11, .055, -.035, 1, 1, 1.05);
+  add(girl, new THREE.BoxGeometry(.18, .09, .34), soleMat, 'girl-shoe-right', .11, .055, .015, 1, 1, 1.05);
+  capsule(girl, schoolBlue, 'girl-leg-left', -.11, .34, 0, .085, .46, 1, 1, 1, -.035);
+  capsule(girl, schoolBlue, 'girl-leg-right', .11, .34, .015, .085, .46, 1, 1, 1, .025);
+  // skirt and fitted upper body with a separate collar and shirt front
+  add(girl, new THREE.CylinderGeometry(.31, .41, .38, 14), schoolBlue, 'girl-skirt', 0, .68, 0, 1, 1, .86);
+  capsule(girl, shirt, 'girl-shirt', 0, 1.08, 0, .24, .42, 1.08, 1, .72);
+  add(girl, new THREE.CylinderGeometry(.09, .16, .08, 8), schoolBlue, 'girl-collar', 0, 1.32, -.01, 1, 1, .8);
+  add(girl, new THREE.BoxGeometry(.035, .22, .025), tieMat, 'girl-ribbon', 0, 1.2, -.18, 1, 1, 1, 0);
+  // shoulders, arms and hands, with a small natural asymmetry
+  capsule(girl, schoolBlue, 'girl-arm-left', -.31, 1.06, 0, .065, .38, 1, 1, 1, -.13);
+  capsule(girl, schoolBlue, 'girl-arm-right', .31, 1.04, .02, .065, .38, 1, 1, 1, .16);
+  sphere(girl, skinLight, 'girl-hand-left', -.35, .82, -.01, .07, .85, 1.05, .8);
+  sphere(girl, skin, 'girl-hand-right', .35, .80, .03, .07, .85, 1.05, .8);
+  // neck, face and layered hair
+  add(girl, new THREE.CylinderGeometry(.085, .1, .15, 12), skinLight, 'girl-neck', 0, 1.43, 0);
+  sphere(girl, skinLight, 'girl-head', 0, 1.62, -.01, .205, .91, 1.08, .95);
+  sphere(girl, hairMat, 'girl-hair-crown', 0, 1.72, .035, .225, .96, .7, 1.0);
+  sphere(girl, hairMat, 'girl-hair-back', 0, 1.56, .12, .22, .98, 1.02, .72);
+  for (const [x, y, z, rz] of [[-.17, 1.64, -.12, -.18], [-.08, 1.70, -.16, -.05], [.08, 1.70, -.16, .05], [.17, 1.64, -.12, .18]]) {
+    add(girl, new THREE.BoxGeometry(.045, .16, .04), hairMat, 'girl-hair-fringe', x, y, z, 1, 1, 1, rz);
+  }
   girl.position.set(15, 0, 17); girl.castShadow = true; world.add(girl); props.push(girl); girlActor = girl;
+
   const director = new THREE.Group(); director.name = 'long-neck-director';
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.48, 1.2, 6, 14), palette.dark); body.position.y = 1.0; director.add(body);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.17, .22, 2.8, 12), palette.dark); neck.position.y = 2.9; director.add(neck);
-  const face = new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), palette.plasterShade); face.position.y = 4.35; director.add(face);
+  add(director, new THREE.BoxGeometry(.23, .1, .42), soleMat, 'director-shoe-left', -.18, .06, -.02, 1, 1, 1.04);
+  add(director, new THREE.BoxGeometry(.23, .1, .42), soleMat, 'director-shoe-right', .18, .06, .02, 1, 1, 1.04);
+  capsule(director, coat, 'director-leg-left', -.18, .42, 0, .11, .62, 1, 1, 1, -.025);
+  capsule(director, coat, 'director-leg-right', .18, .42, .02, .11, .62, 1, 1, 1, .02);
+  capsule(director, coat, 'director-torso', 0, 1.16, 0, .34, .62, 1.12, 1, .72);
+  add(director, new THREE.BoxGeometry(.3, .12, .12), shirt, 'director-collar', 0, 1.52, -.05, 1, 1, .8);
+  add(director, new THREE.BoxGeometry(.055, .37, .03), tieMat, 'director-tie', 0, 1.35, -.25, 1, 1, 1);
+  capsule(director, coat, 'director-arm-left', -.43, 1.22, .01, .095, .56, 1, 1, 1, -.12);
+  capsule(director, coat, 'director-arm-right', .43, 1.19, .02, .095, .56, 1, 1, 1, .15);
+  sphere(director, skin, 'director-hand-left', -.49, .92, .01, .09, .9, 1.05, .85);
+  sphere(director, skinLight, 'director-hand-right', .49, .90, .03, .09, .9, 1.05, .85);
+  add(director, new THREE.CylinderGeometry(.11, .13, .18, 12), skin, 'director-neck', 0, 1.66, 0);
+  sphere(director, skin, 'director-head', 0, 1.91, -.01, .27, .94, 1.08, .94);
+  sphere(director, hairMat, 'director-hair', 0, 2.05, .03, .285, .98, .58, .98);
+  for (const [x, y, z, rz] of [[-.21, 1.99, -.16, -.12], [-.08, 2.04, -.19, -.04], [.08, 2.04, -.19, .04], [.21, 1.99, -.16, .12]]) {
+    add(director, new THREE.BoxGeometry(.055, .18, .05), hairMat, 'director-hair-fringe', x, y, z, 1, 1, 1, rz);
+  }
   director.position.set(5, 0, 7); director.castShadow = true; world.add(director); props.push(director); directorActor = director;
 }
 
