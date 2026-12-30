@@ -1,0 +1,30 @@
+{
+  "bundledThreeSHA256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+  "verifiedExactTokens": {
+    "getEnvironmentPerDraw": {
+      "token": "a=i.isMeshStandardMaterial?e.environment:null",
+      "byteOffset": 433240
+    },
+    "materialEnvMapPrecedence": {
+      "token": "l=(i.isMeshStandardMaterial?_t:gt).get(i.envMap||a)",
+      "byteOffset": 433364
+    },
+    "programInvalidatesUponEnvIdentityChange": {
+      "token": "v.envMap!==l",
+      "byteOffset": 434395
+    },
+    "lightVisibilityTraversal": {
+      "token": "if(!1===t.visible)return;if(t.layers.test(e.layers))",
+      "byteOffset": 439514
+    },
+    "lightListPush": {
+      "token": "t.isLight)x.pushLight(t)",
+      "byteOffset": 439650
+    },
+    "lightStateInvalidatesProgram": {
+      "token": "v.needsLights&&v.lightsStateVersion!==y.state.version",
+      "byteOffset": 433961
+    }
+  },
+  "scope": "source proof of dynamic renderer environment/lighting cache invalidation; no real GPU visual output. No material/environment disposal or explicit material env map touch proposed."
+}

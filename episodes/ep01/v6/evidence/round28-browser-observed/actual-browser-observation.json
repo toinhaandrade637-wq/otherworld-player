@@ -1,0 +1,50 @@
+{
+  "scope":"Actual cloud browser UI observations of deployed EP01 R27. Not a local native fixture or pre-rendered image claim. Public portal resolved current child and exact source/cache HTTP verified separately. This is a text observation record, not a video, screenshot file, GPU benchmark, or full gameplay acceptance.",
+  "commit":"5f4a7c8cf30b804a1ebf4f131dfdcbe77f2eeaf0",
+  "httpExact10":true,
+  "ordinary":{
+    "entry":"https://toinhaandrade637-wq.github.io/otherworld-player/#ep01",
+    "child":"episodes/ep01/v6/index.html?v=ep01-r27-20261230",
+    "observedPhases":[
+      "静态预览 · 正在载入客厅与道具材质…",
+      "静态预览 · 正在解析狸花猫 GLTF、贴图与骨骼…",
+      "静态预览 · 正在校准实际灯光与房间细节…",
+      "静态预览 · 正在整理最终纹理内存预算…",
+      "child: 正在配置步行场景与相机…",
+      "static poster hidden; actual ready tools appeared"
+    ],
+    "actualReadyTools":true,
+    "coldOpenFirstObservedAfterReady":"blank dark canvas; no quality pass",
+    "actualVisibleFrameAfterSelectingHero":true,
+    "heroQuality":"Severely underlit black/speckled wall, floor/rug, cabinet and much furniture; lit ceiling/art/ceramics and specular table highlights remain. Does not match historical room quality.",
+    "qualityMenuActual":["自动","流畅","标准","高清"],
+    "qualitySelectionVerified":"自动→流畅; kept hero camera, black material issue persisted",
+    "walk":{
+      "eyeHeightMetres":1.55,
+      "begin":[-0.48,3.86],
+      "actualForwardButton":[-0.48,3.60],
+      "physicalW300msAfterCanvasFocus":[-0.47,3.41],
+      "actualExitVerified":true,
+      "sampledDistanceApproxMetres":0.45
+    },
+    "pageConsoleObservedWarnings":[
+      "Scripts build/three.js and build/three.min.js deprecated",
+      "sigmaRadians, 0.065, is too large and will clip, as it requested 32 samples when the maximum is set to 20 (twice)",
+      "WARNING: Multiple instances of Three.js being imported."
+    ],
+    "pageShaderCompileLinkTextureContextErrorsObserved":0,
+    "additionalConsoleErrors":"browser extension metadata errors, not scene shader evidence",
+    "uiPerformance":"Repeated actual accessibility/layout screenshot timeouts while startup and camera changes advanced; approximately 6–40s observed capture/interaction stalls. No GPU FPS measurement.",
+    "screenshotAvailability":"Actual browser screenshots observed in audit; documented API did not provide a local artifact path. No private activity references included in this portable summary.",
+    "closed":true
+  },
+  "directDiagnostic":{
+    "entry":"episodes/ep01/v6/index.html?v=ep01-r27-20261230&photoPass=direct&shot=whole",
+    "sameHeroCameraBySource":"review station whole→camera hero, position[-0.48,1.33,3.86], target[-0.39,0.66,-0.85], fov60",
+    "difference":"Standalone shell and director t0; ordinary portal camera changed from cold opening. Scene/V37 skin/grade/material sources left default; direct photo pass requested. No actual frame reached to verify.",
+    "observed":"navigation timeout; tab inventory confirmed exact title and target URL; accessibility enable timed out twice; no realtime frame observed",
+    "renderingComparison":"unknown, neither black nor restored proven",
+    "closed":true
+  },
+  "formalAcceptance":false
+}

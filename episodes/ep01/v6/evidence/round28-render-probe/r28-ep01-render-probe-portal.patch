@@ -1,0 +1,30 @@
+--- a/index.html
++++ b/index.html
+@@ -157,7 +157,14 @@
+  function toggleNav(force=!navOpen){navOpen=force;$('sidebar').hidden=!force;$('nav-toggle').setAttribute('aria-expanded',String(force));if(force)showPanel(null)}
+  function showPanel(name){if(name==='route'&&openPanel!==name)$('pathList')?.remove();openPanel=name;$('studio-panel').hidden=!name;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.tool)));if(name){toggleNav(false);$('panel-title').textContent=name==='route'&&row?.id==='ep07'?'人物动线':toolNames[name];renderPanel()}}
+  function toast(text){const n=$('portal-status');n.dataset.studioNotice='true';n.textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{delete n.dataset.studioNotice},3200)}
+- function command(id,value){if(!id.startsWith('light:')&&!qualityChoices(studio).some(q=>q.id===id))endPath();if(['space:walk','space:block','space:evidence','space:inspection'].includes(id)||(row?.id==='ep00'&&id.startsWith('tour:'))||(row?.id==='ep06'&&/^(tour:|space:play|space:plan)/.test(id))||(row?.id==='ep05'&&/^(tour|shot):/.test(id))){showPanel(null);toggleNav(false);closeLight();}return Promise.resolve(api()?.invoke?.(id,value)).then(r=>{if(r===false)toast((id==='space:walk')?(api()?.getState?.()?.readout?.islandWalkError||'当前机位没有可用的真实步行位置，请选择地面或室内机位。'):'当前场景不可执行该操作。');return r}).catch(()=>{toast('操作暂未完成，请重新尝试。');return false})}
++ // The in-place diagnostic can preserve a current route only for actual,
++ // enabled render-probe controls exposed by the ready EP01 adapter in an
++ // explicitly opted-in diagnostic session. Other commands keep their behavior.
++ function isEP01RenderProbeAction(id){
++  if(row?.id!=='ep01'||studio.scene!=='ep01'||!studio.ready||new URLSearchParams(location.search).get('renderProbe')!=='1'||typeof id!=='string'||!/^ep01:renderProbe:[A-Za-z][A-Za-z0-9_-]*$/.test(id))return false;
++  return (studio.groups||[]).some(g=>(g.items||[]).some(i=>i.id===id&&!i.disabled&&['button','toggle','select'].includes(i.type)));
++ }
++ function command(id,value){if(!id.startsWith('light:')&&!qualityChoices(studio).some(q=>q.id===id)&&!isEP01RenderProbeAction(id))endPath();if(['space:walk','space:block','space:evidence','space:inspection'].includes(id)||(row?.id==='ep00'&&id.startsWith('tour:'))||(row?.id==='ep06'&&/^(tour:|space:play|space:plan)/.test(id))||(row?.id==='ep05'&&/^(tour|shot):/.test(id))){showPanel(null);toggleNav(false);closeLight();}return Promise.resolve(api()?.invoke?.(id,value)).then(r=>{if(r===false)toast((id==='space:walk')?(api()?.getState?.()?.readout?.islandWalkError||'当前机位没有可用的真实步行位置，请选择地面或室内机位。'):'当前场景不可执行该操作。');return r}).catch(()=>{toast('操作暂未完成，请重新尝试。');return false})}
+  let lightSig='';
+  function closeLight(){ $('light-menu').hidden=true;$('studio-light').setAttribute('aria-expanded','false'); }
+  const LIGHT_ICONS={
+--- a/portal.js
++++ b/portal.js
+@@ -47,6 +47,9 @@
+     try {
+       const base = new URL('.', window.location.href), url = new URL(raw, base);
+       if (url.protocol !== base.protocol || url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !/\.html?$/i.test(url.pathname)) return null;
++      // One explicit EP01 visual diagnostic only. Never forward arbitrary
++      // root URL parameters or alter the other scene entries.
++      if (row.id === 'ep01' && new URLSearchParams(window.location.search).get('renderProbe') === '1') url.searchParams.set('renderProbe', '1');
+       return url;
+     } catch (_) { return null; }
+   }

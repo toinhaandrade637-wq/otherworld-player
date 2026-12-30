@@ -1,0 +1,779 @@
+{
+  "scope": "Exact candidate portal.js actual URL constructors and root index.html command/quality functions, real published catalog plus simulated ready EP01 diagnostic controls. DOM/adapter/route fixtures, no browser and no child implementation claims. Default paths and all non-EP01 scene URLs unchanged. Explicit flag forwards one parameter only; only current exposed enabled diagnostic controls preserve existing route/camera.",
+  "portalBefore": "c6f9a751bae103419bfd02332e45660bc10d00fe63bd765f0967d267130a39a9",
+  "portalAfter": "d7ca152a57002fec33dee36fabf2511d61cbbad210913f30a00e0685ac906bc7",
+  "indexBefore": "fd2598ae8dfe8720cdf158f7dcb4a1d8419145243b918f19a28170288a7c099d",
+  "indexAfter": "ef3c31f18a62d9d90ec84348729931ad4b6d09d3e11bfbfe3766b057966b2990",
+  "urlCases": 60,
+  "actualCatalogCount": 10,
+  "invalidURLsRejected": 6,
+  "commandCases": 18,
+  "urls": [
+    {
+      "id": "ep00",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "candidate": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "forwarded": false
+    },
+    {
+      "id": "ep01",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "candidate": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "forwarded": false
+    },
+    {
+      "id": "ep02",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "candidate": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "forwarded": false
+    },
+    {
+      "id": "ep03",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "candidate": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "forwarded": false
+    },
+    {
+      "id": "ep04",
+      "query": "",
+      "original": null,
+      "candidate": null,
+      "forwarded": false
+    },
+    {
+      "id": "ep05",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "candidate": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "forwarded": false
+    },
+    {
+      "id": "ep06",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "candidate": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "forwarded": false
+    },
+    {
+      "id": "ep07",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "candidate": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "forwarded": false
+    },
+    {
+      "id": "ep08",
+      "query": "",
+      "original": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "candidate": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "forwarded": false
+    },
+    {
+      "id": "props",
+      "query": "",
+      "original": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "candidate": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "forwarded": false
+    },
+    {
+      "id": "ep00",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "candidate": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "forwarded": false
+    },
+    {
+      "id": "ep01",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "candidate": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "forwarded": false
+    },
+    {
+      "id": "ep02",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "candidate": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "forwarded": false
+    },
+    {
+      "id": "ep03",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "candidate": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "forwarded": false
+    },
+    {
+      "id": "ep04",
+      "query": "?renderProbe=0",
+      "original": null,
+      "candidate": null,
+      "forwarded": false
+    },
+    {
+      "id": "ep05",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "candidate": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "forwarded": false
+    },
+    {
+      "id": "ep06",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "candidate": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "forwarded": false
+    },
+    {
+      "id": "ep07",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "candidate": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "forwarded": false
+    },
+    {
+      "id": "ep08",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "candidate": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "forwarded": false
+    },
+    {
+      "id": "props",
+      "query": "?renderProbe=0",
+      "original": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "candidate": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "forwarded": false
+    },
+    {
+      "id": "ep00",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "candidate": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "forwarded": false
+    },
+    {
+      "id": "ep01",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "candidate": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "forwarded": false
+    },
+    {
+      "id": "ep02",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "candidate": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "forwarded": false
+    },
+    {
+      "id": "ep03",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "candidate": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "forwarded": false
+    },
+    {
+      "id": "ep04",
+      "query": "?renderProbe=true",
+      "original": null,
+      "candidate": null,
+      "forwarded": false
+    },
+    {
+      "id": "ep05",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "candidate": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "forwarded": false
+    },
+    {
+      "id": "ep06",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "candidate": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "forwarded": false
+    },
+    {
+      "id": "ep07",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "candidate": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "forwarded": false
+    },
+    {
+      "id": "ep08",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "candidate": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "forwarded": false
+    },
+    {
+      "id": "props",
+      "query": "?renderProbe=true",
+      "original": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "candidate": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "forwarded": false
+    },
+    {
+      "id": "ep00",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "candidate": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "forwarded": false
+    },
+    {
+      "id": "ep01",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "candidate": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "forwarded": false
+    },
+    {
+      "id": "ep02",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "candidate": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "forwarded": false
+    },
+    {
+      "id": "ep03",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "candidate": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "forwarded": false
+    },
+    {
+      "id": "ep04",
+      "query": "?renderProbe=1%26grade=2",
+      "original": null,
+      "candidate": null,
+      "forwarded": false
+    },
+    {
+      "id": "ep05",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "candidate": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "forwarded": false
+    },
+    {
+      "id": "ep06",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "candidate": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "forwarded": false
+    },
+    {
+      "id": "ep07",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "candidate": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "forwarded": false
+    },
+    {
+      "id": "ep08",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "candidate": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "forwarded": false
+    },
+    {
+      "id": "props",
+      "query": "?renderProbe=1%26grade=2",
+      "original": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "candidate": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "forwarded": false
+    },
+    {
+      "id": "ep00",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "candidate": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "forwarded": false
+    },
+    {
+      "id": "ep01",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "candidate": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "forwarded": false
+    },
+    {
+      "id": "ep02",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "candidate": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "forwarded": false
+    },
+    {
+      "id": "ep03",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "candidate": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "forwarded": false
+    },
+    {
+      "id": "ep04",
+      "query": "?photoPass=direct&grade=2",
+      "original": null,
+      "candidate": null,
+      "forwarded": false
+    },
+    {
+      "id": "ep05",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "candidate": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "forwarded": false
+    },
+    {
+      "id": "ep06",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "candidate": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "forwarded": false
+    },
+    {
+      "id": "ep07",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "candidate": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "forwarded": false
+    },
+    {
+      "id": "ep08",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "candidate": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "forwarded": false
+    },
+    {
+      "id": "props",
+      "query": "?photoPass=direct&grade=2",
+      "original": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "candidate": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "forwarded": false
+    },
+    {
+      "id": "ep00",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "candidate": "https://example.test/otherworld-player/episodes/ep00/index.html?v=20261230-r9",
+      "forwarded": false
+    },
+    {
+      "id": "ep01",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230",
+      "candidate": "https://example.test/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r28-20261230&renderProbe=1",
+      "forwarded": true
+    },
+    {
+      "id": "ep02",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "candidate": "https://example.test/otherworld-player/episodes/ep02/index.html?v=19.2",
+      "forwarded": false
+    },
+    {
+      "id": "ep03",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "candidate": "https://example.test/otherworld-player/episodes/ep03/index.html?v=forest-r30",
+      "forwarded": false
+    },
+    {
+      "id": "ep04",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": null,
+      "candidate": null,
+      "forwarded": false
+    },
+    {
+      "id": "ep05",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "candidate": "https://example.test/otherworld-player/episodes/ep05/index.html?v=5.0.0",
+      "forwarded": false
+    },
+    {
+      "id": "ep06",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "candidate": "https://example.test/otherworld-player/episodes/ep06/index.html?v=dream-r11",
+      "forwarded": false
+    },
+    {
+      "id": "ep07",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "candidate": "https://example.test/otherworld-player/episodes/ep07/v38/index.html?v=49.1",
+      "forwarded": false
+    },
+    {
+      "id": "ep08",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "candidate": "https://example.test/otherworld-player/episodes/ep08/index.html?v=5",
+      "forwarded": false
+    },
+    {
+      "id": "props",
+      "query": "?renderProbe=1&photoPass=direct&grade=2&catShape=legacy&guardHairs=0",
+      "original": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "candidate": "https://example.test/otherworld-player/assets/props/bagua.html?v=unfold-20261228",
+      "forwarded": false
+    }
+  ],
+  "commands": [
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:baseline",
+      "expect": 0,
+      "endPath": 0,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:baseline"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 0,
+      "endPath": 0,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:noEnvironment",
+      "expect": 0,
+      "endPath": 0,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:noEnvironment"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:noRectArea",
+      "expect": 0,
+      "endPath": 0,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:noRectArea"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 0,
+      "endPath": 0,
+      "result": false,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": [
+        "当前场景不可执行该操作。"
+      ]
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=0",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep02",
+      "scene": "ep02",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep02",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": false,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:unlisted",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:unlisted"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:walk:start",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:walk:start"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "",
+      "id": "ep01:quality:low",
+      "expect": 0,
+      "endPath": 0,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:quality:low"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep02",
+      "scene": "ep02",
+      "ready": true,
+      "query": "",
+      "id": "light:day",
+      "expect": 0,
+      "endPath": 0,
+      "result": true,
+      "invocations": [
+        {
+          "id": "light:day"
+        }
+      ],
+      "pathPlaying": true,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    },
+    {
+      "row": "ep01",
+      "scene": "ep01",
+      "ready": true,
+      "query": "?renderProbe=1",
+      "id": "ep01:renderProbe:direct",
+      "expect": 1,
+      "endPath": 1,
+      "result": true,
+      "invocations": [
+        {
+          "id": "ep01:renderProbe:direct"
+        }
+      ],
+      "pathPlaying": false,
+      "walking": true,
+      "camera": "hero",
+      "toasts": []
+    }
+  ]
+}

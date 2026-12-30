@@ -113,7 +113,8 @@ function create(T,scene,renderer,camera,world) {
     if(small)small.visible=was;
   }
   scene.background=new T.Color(0xdce5e8);
-  if(!useDepth)return {draw:()=>{const was=prepare();try{renderer.render(scene,camera)}finally{restore(was)}},depth:false};
+  function drawDirect(){const was=prepare();try{renderer.render(scene,camera)}finally{restore(was)}}
+  if(!useDepth)return {draw:drawDirect,depth:false};
 
   // Three does not apply an output transform to an offscreen linear target.
   // Keep the HDR highlights for the final lens transfer. Colour and depth are
@@ -211,7 +212,10 @@ function create(T,scene,renderer,camera,world) {
     }`});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),lens);quad.frustumCulled=false;out.add(quad);
   const size=new T.Vector2();
+  let diagnosticDirect=false;
+  function setDiagnosticDirect(value){diagnosticDirect=value===true;return true;}
   function draw(){
+    if(diagnosticDirect)return drawDirect();
     renderer.getDrawingBufferSize(size);
     if(size.x===0||size.y===0)return;
     target.setSize(size.x,size.y);uniforms.pixel.value.set(1/size.x,1/size.y);
@@ -222,7 +226,7 @@ function create(T,scene,renderer,camera,world) {
     finally{renderer.setRenderTarget(old);restore(was);}
     renderer.render(out,cam);
   }
-  return {draw,depth:true};
+  return {draw,depth:true,setDiagnosticDirect};
 }
 root.EP01Photography={create};
 })(window);

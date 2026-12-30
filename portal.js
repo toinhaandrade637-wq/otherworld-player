@@ -47,6 +47,9 @@
     try {
       const base = new URL('.', window.location.href), url = new URL(raw, base);
       if (url.protocol !== base.protocol || url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !/\.html?$/i.test(url.pathname)) return null;
+      // One explicit EP01 visual diagnostic only. Never forward arbitrary
+      // root URL parameters or alter the other scene entries.
+      if (row.id === 'ep01' && new URLSearchParams(window.location.search).get('renderProbe') === '1') url.searchParams.set('renderProbe', '1');
       return url;
     } catch (_) { return null; }
   }

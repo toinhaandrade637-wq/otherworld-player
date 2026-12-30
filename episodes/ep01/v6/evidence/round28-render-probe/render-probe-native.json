@@ -1,0 +1,109 @@
+{
+  "status": "PASS_NATIVE_ONE_FACTOR_PROBE",
+  "scope": "actual Three Scene/RectAreaLight/material/geometry objects; actual child invoke extracted and exact photo-direct helper under renderer fixture, no WebGL/image/latency claim",
+  "modes": {
+    "id": "render-probe",
+    "label": "渲染排查 · 单因素测试（非正式画质）",
+    "items": [
+      {
+        "id": "ep01:renderProbe:baseline",
+        "label": "原画面对照",
+        "type": "button",
+        "active": true,
+        "disabled": false
+      },
+      {
+        "id": "ep01:renderProbe:direct",
+        "label": "只关闭 HDR 后处理",
+        "type": "button",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "ep01:renderProbe:environment",
+        "label": "只关闭环境反射",
+        "type": "button",
+        "active": false,
+        "disabled": false
+      },
+      {
+        "id": "ep01:renderProbe:area",
+        "label": "只关闭矩形面积光",
+        "type": "button",
+        "active": false,
+        "disabled": false
+      }
+    ]
+  },
+  "original": {
+    "environment": "a8eb1a18-4d90-49ca-aab3-e8476aadf538",
+    "visible": [
+      [
+        "2e5c6460-6db6-4092-932c-2ddb33ab62d0",
+        true
+      ],
+      [
+        "c9811cee-790c-4502-8ad5-6b69816c722b",
+        false
+      ],
+      [
+        "c558fb20-d0b8-4d63-a4c6-ed518131b8f3",
+        true
+      ],
+      [
+        "6e9d3215-daca-448b-bb48-f6a333a2dd32",
+        true
+      ],
+      [
+        "10cb642b-21b6-4e1a-8475-c9b3da863cc4",
+        true
+      ]
+    ],
+    "intensity": [
+      5.7,
+      0.29,
+      1,
+      0.34
+    ],
+    "geometry": "8bce60e4-9e98-4c79-bf88-9e82b421c321",
+    "material": "52ea4824-ded0-4b85-a23b-28704d962cd2",
+    "map": "cf21b990-444d-4e5f-90f7-ba07ad28500e",
+    "matVersion": 0
+  },
+  "area": {
+    "environment": "a8eb1a18-4d90-49ca-aab3-e8476aadf538",
+    "visible": [
+      [
+        "2e5c6460-6db6-4092-932c-2ddb33ab62d0",
+        false
+      ],
+      [
+        "c9811cee-790c-4502-8ad5-6b69816c722b",
+        false
+      ],
+      [
+        "c558fb20-d0b8-4d63-a4c6-ed518131b8f3",
+        true
+      ],
+      [
+        "6e9d3215-daca-448b-bb48-f6a333a2dd32",
+        true
+      ],
+      [
+        "10cb642b-21b6-4e1a-8475-c9b3da863cc4",
+        true
+      ]
+    ],
+    "intensity": [
+      5.7,
+      0.29,
+      1,
+      0.34
+    ],
+    "geometry": "8bce60e4-9e98-4c79-bf88-9e82b421c321",
+    "material": "52ea4824-ded0-4b85-a23b-28704d962cd2",
+    "map": "cf21b990-444d-4e5f-90f7-ba07ad28500e",
+    "matVersion": 0
+  },
+  "events": 6
+}

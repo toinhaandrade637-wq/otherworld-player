@@ -1,0 +1,8 @@
+{
+ "baseline":"5f4a7c8cf30b804a1ebf4f131dfdcbe77f2eeaf0",
+ "scope":"Actual R27 browser verified current. R28 single-factor probes tested on actual Three objects and production invoke/portal URL/routing code with native DOM and renderer fixtures. Actual browser R28 not yet checked.",
+ "optIn":"Only in root portal ?renderProbe=1#ep01 or direct EP01 child renderProbe=1. Default disabled; other scenes unaffected.",
+ "mutuallyExclusiveModes":["baseline","direct","environment","area"],
+ "areaProof":"Independent actual world+Residence+sofaGlass and production Grade1, Grade3 pane/panel lights and Photography (not actual Grade3 BVH/mask bake or real WebGL): only two actual named rectangular area lights visibility differs, other lights/exposure/env/material/geometry/345 collision entries/19 anchors unchanged.",
+ "limits":"No default visual change, no claim abnormal black shader or browser performance fixed. User-visible controls only explicit diagnostic query, same camera and scene, reversible. Prior direct diagnostic failed to produce a current frame so does not prove or disprove HDR causation."
+}

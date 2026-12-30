@@ -1,0 +1,977 @@
+{
+  "scope": "actual current world/residence/sofaGlass geometry with visual texture/cat/actor placeholders; execute exact R27 main initial lights, Grade1 lighting calibration, Grade3 real area/hall setup measured from actual pane/panel geometry, actual Photography.create; skip Grade3 material/visibility baking and WebGL PMREM; real light visibility guard only, no visual acceptance",
+  "sourceMainSHA": "4627577f08981ecf8d7a568097ba5dfe51ec180b5eaca9c7a9f6eb2debf2c4a3",
+  "candidateMainSHA": "a8ada2a8426acf2e149103ef8903a1e332b5e5d9bd39edf4ef6ee0ddfffc77a0",
+  "diagnosticSHA": "7cf173996cb36409a50371bbcb682ae6993402d3fa2dca41b4813536422fe641",
+  "sourceWorldSHA": "18accfc7602493eb7ad19f997e9af5a4ca6b4cf3f0e52b9d4329c384e993d59c",
+  "defaultExact": true,
+  "changes": [
+    {
+      "name": "EP01Grade3_westSkyAperture",
+      "changed": [
+        "visible"
+      ],
+      "before": true,
+      "after": false
+    },
+    {
+      "name": "EP01Grade3_ceilingArea",
+      "changed": [
+        "visible"
+      ],
+      "before": true,
+      "after": false
+    }
+  ],
+  "unchangedAllOtherFields": true,
+  "before": {
+    "meshCount": 1880,
+    "attributes": 5623,
+    "meshMaterialAttributeHash": "f24c445d9d4654e1c778663d8ba2f87fc23c018b9c8880b898be9f27ac76b45e",
+    "collisionMeshCount": 345,
+    "collisionBoxHash": "d5830574cced5ad1800648e24c1968403020ca159fdb2b7d3f6d31a846d66b30",
+    "collisionPoints": 19,
+    "collisionHash": "937e3ee177ea363e5076a0196bf7bfcbbfc6316a519b4b042cff1f1529584334",
+    "lights": [
+      {
+        "id": "29e9e878-5fd1-467e-ad10-6530d9f01d23",
+        "name": "",
+        "type": "HemisphereLight",
+        "visible": true,
+        "intensity": 0.27,
+        "color": [
+          0.8069522576650873,
+          0.8468732315065057,
+          0.8796223968851662
+        ],
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": null,
+        "target": null
+      },
+      {
+        "id": "68aa1327-7f97-46bb-943d-76765a951960",
+        "name": "",
+        "type": "DirectionalLight",
+        "visible": true,
+        "intensity": 7.95,
+        "color": [
+          1,
+          0.8387990117372213,
+          0.6307571363387763
+        ],
+        "position": [
+          -14.5,
+          3.5,
+          3.85
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": true,
+        "shadowMap": [
+          2048,
+          2048
+        ],
+        "target": [
+          0.5,
+          0,
+          -0.2
+        ]
+      },
+      {
+        "id": "1f5755b1-dbaf-4526-bee5-1548f525ff94",
+        "name": "",
+        "type": "DirectionalLight",
+        "visible": false,
+        "intensity": 0.94,
+        "color": [
+          0.8713671191959567,
+          0.775822218312646,
+          0.6444796819634361
+        ],
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": true,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "28d6c00f-b13f-427d-baa8-e22fd6210db9",
+        "name": "",
+        "type": "DirectionalLight",
+        "visible": false,
+        "intensity": 0,
+        "color": [
+          0.7454042095350284,
+          0.8148465722120952,
+          0.8713671191959567
+        ],
+        "position": [
+          -7.9,
+          2.3,
+          -0.7
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "6e0b7bad-3add-41ae-a469-69b125834a8d",
+        "name": "",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 3.1,
+        "color": [
+          1,
+          0.6938717612856897,
+          0.4452011945063733
+        ],
+        "position": [
+          -0.3,
+          2,
+          0.35
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 10,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "8a56d2ab-5f1f-41e6-bbf8-f910ed8e2481",
+        "name": "",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 3.8,
+        "color": [
+          1,
+          0.6938717612856897,
+          0.4452011945063733
+        ],
+        "position": [
+          6.95,
+          1.7,
+          -3.5
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 5,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "a9ee1efd-4475-4dba-8765-cda36c5b52af",
+        "name": "EP01DeskLanternBulbLight",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 0.34,
+        "color": [
+          1,
+          0.6938717612856897,
+          0.4452011945063733
+        ],
+        "position": [
+          5.49,
+          1.079,
+          0.365
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 1.75,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "663a1e77-45b6-44b4-8ca9-ff25e64dea62",
+        "name": "EP01Grade_ceilingDiffuse",
+        "type": "DirectionalLight",
+        "visible": false,
+        "intensity": 0,
+        "color": [
+          0.9386857284565036,
+          0.8227857543924378,
+          0.6653872982754769
+        ],
+        "position": [
+          -1,
+          2.68,
+          1.8
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "id": "bd0f72bc-de5f-4675-888f-3d4d192367b5",
+        "name": "EP01Grade_ceilingRearBounce",
+        "type": "DirectionalLight",
+        "visible": true,
+        "intensity": 0.72,
+        "color": [
+          1,
+          0.8307698767709715,
+          0.6583748172725346
+        ],
+        "position": [
+          -1.3,
+          1.53,
+          3.9
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          1.1,
+          -4
+        ]
+      },
+      {
+        "id": "2bbe211c-6a1f-4066-8a84-8b1f9429e2b3",
+        "name": "EP01Grade_courtyardSky",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 57,
+        "color": [
+          0.76052450467022,
+          0.8468732315065057,
+          0.8962693533719567
+        ],
+        "position": [
+          -11,
+          3.5,
+          -0.85
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 7.5,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "8333a4b2-de6d-4352-a012-18f0b7e257fe",
+        "name": "EP01Grade3_westSkyAperture",
+        "type": "RectAreaLight",
+        "visible": true,
+        "intensity": 5.7,
+        "color": [
+          0.775822218312646,
+          0.8468732315065057,
+          0.9046611743890203
+        ],
+        "position": [
+          -7.992999999810009,
+          1.2974999999999999,
+          -0.8199999999999998
+        ],
+        "quaternion": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865476
+        ],
+        "width": 6.186999912261963,
+        "height": 2.4649999141693115,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": null,
+        "target": null
+      },
+      {
+        "id": "fddb2df1-7394-4a36-9664-91acf49bc560",
+        "name": "EP01Grade3_ceilingArea",
+        "type": "RectAreaLight",
+        "visible": true,
+        "intensity": 0.29,
+        "color": [
+          0.9301108583738498,
+          0.8796223968851662,
+          0.7912979403281551
+        ],
+        "position": [
+          -4.440892098500626e-16,
+          2.7039999999999997,
+          0
+        ],
+        "quaternion": [
+          -0.7070714249637373,
+          0,
+          0,
+          0.7071421356415908
+        ],
+        "width": 13.316999974250791,
+        "height": 8.516999883651733,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": null,
+        "target": null
+      },
+      {
+        "id": "f680e4b7-d5f0-4abc-acca-901df6061fda",
+        "name": "EP01Grade3_hallCeilingFixture",
+        "type": "SpotLight",
+        "visible": true,
+        "intensity": 11.5,
+        "color": [
+          1,
+          0.7991027380100881,
+          0.5711248294565854
+        ],
+        "position": [
+          8.82,
+          2.398000000059605,
+          3.6
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 4,
+        "decay": 2,
+        "castShadow": true,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          8.82,
+          0.015,
+          3.6
+        ]
+      }
+    ],
+    "exposure": 0.96,
+    "environmentIdentity": true,
+    "camera": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "off": {
+    "meshCount": 1880,
+    "attributes": 5623,
+    "meshMaterialAttributeHash": "f24c445d9d4654e1c778663d8ba2f87fc23c018b9c8880b898be9f27ac76b45e",
+    "collisionMeshCount": 345,
+    "collisionBoxHash": "d5830574cced5ad1800648e24c1968403020ca159fdb2b7d3f6d31a846d66b30",
+    "collisionPoints": 19,
+    "collisionHash": "937e3ee177ea363e5076a0196bf7bfcbbfc6316a519b4b042cff1f1529584334",
+    "lights": [
+      {
+        "id": "29e9e878-5fd1-467e-ad10-6530d9f01d23",
+        "name": "",
+        "type": "HemisphereLight",
+        "visible": true,
+        "intensity": 0.27,
+        "color": [
+          0.8069522576650873,
+          0.8468732315065057,
+          0.8796223968851662
+        ],
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": null,
+        "target": null
+      },
+      {
+        "id": "68aa1327-7f97-46bb-943d-76765a951960",
+        "name": "",
+        "type": "DirectionalLight",
+        "visible": true,
+        "intensity": 7.95,
+        "color": [
+          1,
+          0.8387990117372213,
+          0.6307571363387763
+        ],
+        "position": [
+          -14.5,
+          3.5,
+          3.85
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": true,
+        "shadowMap": [
+          2048,
+          2048
+        ],
+        "target": [
+          0.5,
+          0,
+          -0.2
+        ]
+      },
+      {
+        "id": "1f5755b1-dbaf-4526-bee5-1548f525ff94",
+        "name": "",
+        "type": "DirectionalLight",
+        "visible": false,
+        "intensity": 0.94,
+        "color": [
+          0.8713671191959567,
+          0.775822218312646,
+          0.6444796819634361
+        ],
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": true,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "28d6c00f-b13f-427d-baa8-e22fd6210db9",
+        "name": "",
+        "type": "DirectionalLight",
+        "visible": false,
+        "intensity": 0,
+        "color": [
+          0.7454042095350284,
+          0.8148465722120952,
+          0.8713671191959567
+        ],
+        "position": [
+          -7.9,
+          2.3,
+          -0.7
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "6e0b7bad-3add-41ae-a469-69b125834a8d",
+        "name": "",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 3.1,
+        "color": [
+          1,
+          0.6938717612856897,
+          0.4452011945063733
+        ],
+        "position": [
+          -0.3,
+          2,
+          0.35
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 10,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "8a56d2ab-5f1f-41e6-bbf8-f910ed8e2481",
+        "name": "",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 3.8,
+        "color": [
+          1,
+          0.6938717612856897,
+          0.4452011945063733
+        ],
+        "position": [
+          6.95,
+          1.7,
+          -3.5
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 5,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "a9ee1efd-4475-4dba-8765-cda36c5b52af",
+        "name": "EP01DeskLanternBulbLight",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 0.34,
+        "color": [
+          1,
+          0.6938717612856897,
+          0.4452011945063733
+        ],
+        "position": [
+          5.49,
+          1.079,
+          0.365
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 1.75,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "663a1e77-45b6-44b4-8ca9-ff25e64dea62",
+        "name": "EP01Grade_ceilingDiffuse",
+        "type": "DirectionalLight",
+        "visible": false,
+        "intensity": 0,
+        "color": [
+          0.9386857284565036,
+          0.8227857543924378,
+          0.6653872982754769
+        ],
+        "position": [
+          -1,
+          2.68,
+          1.8
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          0,
+          -1
+        ]
+      },
+      {
+        "id": "bd0f72bc-de5f-4675-888f-3d4d192367b5",
+        "name": "EP01Grade_ceilingRearBounce",
+        "type": "DirectionalLight",
+        "visible": true,
+        "intensity": 0.72,
+        "color": [
+          1,
+          0.8307698767709715,
+          0.6583748172725346
+        ],
+        "position": [
+          -1.3,
+          1.53,
+          3.9
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          0,
+          1.1,
+          -4
+        ]
+      },
+      {
+        "id": "2bbe211c-6a1f-4066-8a84-8b1f9429e2b3",
+        "name": "EP01Grade_courtyardSky",
+        "type": "PointLight",
+        "visible": true,
+        "intensity": 57,
+        "color": [
+          0.76052450467022,
+          0.8468732315065057,
+          0.8962693533719567
+        ],
+        "position": [
+          -11,
+          3.5,
+          -0.85
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 7.5,
+        "decay": 2,
+        "castShadow": false,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": null
+      },
+      {
+        "id": "8333a4b2-de6d-4352-a012-18f0b7e257fe",
+        "name": "EP01Grade3_westSkyAperture",
+        "type": "RectAreaLight",
+        "visible": false,
+        "intensity": 5.7,
+        "color": [
+          0.775822218312646,
+          0.8468732315065057,
+          0.9046611743890203
+        ],
+        "position": [
+          -7.992999999810009,
+          1.2974999999999999,
+          -0.8199999999999998
+        ],
+        "quaternion": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865476
+        ],
+        "width": 6.186999912261963,
+        "height": 2.4649999141693115,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": null,
+        "target": null
+      },
+      {
+        "id": "fddb2df1-7394-4a36-9664-91acf49bc560",
+        "name": "EP01Grade3_ceilingArea",
+        "type": "RectAreaLight",
+        "visible": false,
+        "intensity": 0.29,
+        "color": [
+          0.9301108583738498,
+          0.8796223968851662,
+          0.7912979403281551
+        ],
+        "position": [
+          -4.440892098500626e-16,
+          2.7039999999999997,
+          0
+        ],
+        "quaternion": [
+          -0.7070714249637373,
+          0,
+          0,
+          0.7071421356415908
+        ],
+        "width": 13.316999974250791,
+        "height": 8.516999883651733,
+        "distance": null,
+        "decay": null,
+        "castShadow": false,
+        "shadowMap": null,
+        "target": null
+      },
+      {
+        "id": "f680e4b7-d5f0-4abc-acca-901df6061fda",
+        "name": "EP01Grade3_hallCeilingFixture",
+        "type": "SpotLight",
+        "visible": true,
+        "intensity": 11.5,
+        "color": [
+          1,
+          0.7991027380100881,
+          0.5711248294565854
+        ],
+        "position": [
+          8.82,
+          2.398000000059605,
+          3.6
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "width": null,
+        "height": null,
+        "distance": 4,
+        "decay": 2,
+        "castShadow": true,
+        "shadowMap": [
+          512,
+          512
+        ],
+        "target": [
+          8.82,
+          0.015,
+          3.6
+        ]
+      }
+    ],
+    "exposure": 0.96,
+    "environmentIdentity": true,
+    "camera": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}
