@@ -63,6 +63,8 @@
           url.searchParams.set('catGait', 'route');
           url.searchParams.set('catTerrain', 'rearClear');
         }
+        if (exact('doorSamples', 'metric')) url.searchParams.set('doorSamples', 'metric');
+        if (exact('deskWood', 'widegrain')) url.searchParams.set('deskWood', 'widegrain');
       }
       return url;
     } catch (_) { return null; }

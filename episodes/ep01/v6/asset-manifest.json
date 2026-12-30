@@ -486,8 +486,8 @@
   },
   {
     "path": "src/door-emblem-v4.js",
-    "bytes": 11199,
-    "sha256": "e0c24014ffbe68e64b6efb665169ebe012cc764bd3325a8389678604dd86cbd2"
+    "bytes": 11788,
+    "sha256": "4e88246c84c04b1ffa60ca2d694f97674aab171f2797d15e0f73c70182268fcb"
   },
   {
     "path": "src/door-emblem.js",
@@ -886,7 +886,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 186932,
-    "sha256": "f5b11663eeadbeabf3e7921b5427331a8272a0c0f45f9b9c9f6d7bfde7216c28"
+    "bytes": 187760,
+    "sha256": "55990f15c7848c75221e37dce45aaf4eb45c960d8e4b4f66e00b105d984d58c6"
   }
 ]

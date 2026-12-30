@@ -1,0 +1,72 @@
+{
+  "imageSHA": "1249dde1249ab5b4b9a844cb98e99c46c3f16eaf7d74029b964697f8bb661229",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "scope": "public existing oak source image derivative, approximate row seam repeat visually 12\u201313 planks, not user reference pixel reconstruction",
+  "seamBandPeaks": [
+    [
+      100,
+      10.001
+    ],
+    [
+      160,
+      13.891
+    ],
+    [
+      237,
+      10.296
+    ],
+    [
+      313,
+      12.896
+    ],
+    [
+      397,
+      10.128
+    ],
+    [
+      476,
+      10.344
+    ],
+    [
+      563,
+      13.281
+    ],
+    [
+      645,
+      8.19
+    ],
+    [
+      732,
+      9.456
+    ],
+    [
+      785,
+      10.463
+    ],
+    [
+      864,
+      9.097
+    ],
+    [
+      951,
+      8.224
+    ]
+  ],
+  "nominalRowsApprox": [
+    12,
+    13
+  ],
+  "baselineCrossTileMeters": 0.55,
+  "candidateCrossTileMeters": 1.62,
+  "estimatedBoardPitchMmBaseline": [
+    42.30769230769231,
+    45.833333333333336
+  ],
+  "estimatedBoardPitchMmCandidate": [
+    124.61538461538463,
+    135.0
+  ]
+}

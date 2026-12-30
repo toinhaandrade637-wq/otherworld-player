@@ -1,0 +1,31 @@
+{
+  "scope": "One actual ordinary R29 deployed cloud-browser startup, not an offline fixture. Not a successful rendering, gameplay or camera interaction test.",
+  "commit":"2bfba555ec50e34c2eb14efea1f125b8309728b9",
+  "tree":"b885beec120eb6eaa9d196d03ba98098ab721faa",
+  "httpExact9":true,
+  "entry":"https://toinhaandrade637-wq.github.io/otherworld-player/#ep01",
+  "child":"episodes/ep01/v6/index.html?v=ep01-r29-20261230",
+  "observedHeader":"R29 · 导演机位与室内物件复核",
+  "actualVisibleBootStages":[
+    "正在载入客厅与道具材质…",
+    "正在读取并校验狸花猫模型分包（4/11）…",
+    "正在解析狸花猫 GLTF、贴图与骨骼…",
+    "正在配置狸花猫表面与毛发…",
+    "正在生成木纹、织物与墙面材质…"
+  ],
+  "lastObservableState":"Static prior real preview plus new material generation progress label; no actual new frame confirmed.",
+  "terminalObservationFailures":[
+    "Page.getLayoutMetrics timed out (about 20s)",
+    "Page.getLayoutMetrics timed out (about 20s)",
+    "DOMSnapshot.captureSnapshot timed out (about 10s)"
+  ],
+  "browserReportedDocumentStatus":200,
+  "browserReportedFailedRequests":0,
+  "actualFirstFrameObserved":false,
+  "filmstripActualAcceptance":false,
+  "doorDeskOrangeAndCaneActualAcceptance":false,
+  "optionalComparatorNotStarted":true,
+  "noRestartOrOtherTab":true,
+  "resourcesReleased":true,
+  "conclusion":"All nine source URLs and actual portal header matched R29; this browser session did not establish a rendered frame after the last observed material stage and observation protocol timed out. No attribution to a particular scene module, no claim website crashed, and no new comparison with R28 black symptom. Current published source is deployed, but actual R29 visual and filmstrip acceptance remain unverified."
+}

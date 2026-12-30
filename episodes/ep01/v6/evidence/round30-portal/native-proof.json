@@ -1,0 +1,12 @@
+{
+  "scope": "Actual R29 and R30 portal localURL/entryURL with current real scene catalog. Existing flags and all other scenes preserved; new flags exact singleton only. No GPU claim.",
+  "baseline": "1fb060a0a7f812c6c50b8ca81d646fa3b514ab3bc1b8074c7cfc86b61c7b0214",
+  "candidate": "376a0732075cbabbee3927f80838116980b995a980652dc35b78684f5587da5f",
+  "catalogRows": 10,
+  "cases": 18,
+  "total": 180,
+  "ep01Changed": 5,
+  "invalidSourceRejected": 6,
+  "plannedRejected": true,
+  "passed": true
+}

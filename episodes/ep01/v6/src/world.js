@@ -1288,7 +1288,19 @@
       const writingDeskStructure=new T.Group();writingDeskStructure.name='writingDeskStructure';add(writingDeskStructure);
       const slab=roundSlab(dw,dd,.058,.143,slabMat,cx,.751,cz,0,writingDeskStructure);slab.name='deskStoneSlab';
       {const g=slab.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,long=dd>=dw;
-       for(let i=0;i<u.count;i++){const a=long?p.getZ(i):p.getX(i),b=long?p.getX(i):p.getZ(i);u.setXY(i,a/.95+.43,(Math.abs(n.getY(i))>.7?b:p.getY(i))/.55+.37);}u.needsUpdate=true;}
+       const wideGrain=new URLSearchParams(globalThis.location?.search||'').get('deskWood')==='widegrain';
+       for(let i=0;i<u.count;i++){const a=long?p.getZ(i):p.getX(i),b=long?p.getX(i):p.getZ(i);
+         if(wideGrain){
+           // The original wood source is a 12-board oak map. 0.55m across
+           // each tile turns it into ~46mm flooring slivers repeated nearly
+           // three times across a 1.48m desktop. Use broad joined timber:
+           // 1.62m across the tile (~135mm boards), 1.575m along the grain.
+           // Roll UVs smoothly over the true bevel/edge thickness instead
+           // of jumping to an unrelated vertical band at |normal.y|=.7.
+           const depth=Math.max(0,.028-p.getY(i)),na=Math.abs(long?n.getZ(i):n.getX(i)),nb=Math.abs(long?n.getX(i):n.getZ(i));
+           u.setXY(i,(a+Math.sign(a)*depth*na)/1.575+.43,(b+Math.sign(b)*depth*nb)/1.62+.37);
+         }else u.setXY(i,a/.95+.43,(Math.abs(n.getY(i))>.7?b:p.getY(i))/.55+.37);
+       }u.needsUpdate=true;}
       for(let b of [-1,1]){
         const foot=lathe([[0,0],[.244,0],[.265,.009],[.266,.025],[.243,.12],[.201,.35],[.174,.67],[.177,.728],[0,.728]],stoneMat,cx,0,cz+b*.78,72,writingDeskStructure);foot.name='deskStonePedestal';
         const g=foot.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,col=[];

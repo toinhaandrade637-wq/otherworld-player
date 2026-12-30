@@ -73,12 +73,20 @@
    g.putImageData(im,0,0);
   }
   // Thin scribed border on the actual existing concave four-tip shape.
-  platePath(g,px,py);g.strokeStyle=kind==='metal'?'#282828':kind==='rough'?'#e9e9e9':border;g.lineWidth=.0032*unit;g.stroke();
+  const metric=typeof location!=="undefined"&&new URLSearchParams(location.search).get('doorSamples')==='metric';
+  // A 1024×2048 map covers 0.65×2.232m, so texels are not square in
+  // physical space. Draw the exact same curves and widths in metres.
+  // Canvas's nonuniform scale maps the physical circular stroke to the
+  // proper raster ellipse, without touching texture UV or shader/light.
+  const sx=metric?x=>x:px,sy=metric?y=>y:py,scale=metric?1:unit;
+  if(metric){g.save();g.setTransform(n/W,0,0,-ny/H,n*.5,ny*Y1/H);}
+  platePath(g,sx,sy);g.strokeStyle=kind==='metal'?'#282828':kind==='rough'?'#e9e9e9':border;g.lineWidth=.0032*scale;g.stroke();
   // Trace separate dark engraving contours rather than a solid ribbon.
   // The actual reference's right interior lines terminate in a hook and
   // a taper. This avoids an invented arrow/head or circular overlap seam.
   g.strokeStyle=ink;g.lineCap='round';g.lineJoin='round';
-  for(const contour of snakeContours){snakePath(g,px,py,contour.p);g.lineWidth=contour.w*unit;g.stroke();}
+  for(const contour of snakeContours){snakePath(g,sx,sy,contour.p);g.lineWidth=contour.w*scale;g.stroke();}
+  if(metric)g.restore();
   const t=new T.CanvasTexture(c);t.name='EP01 original vector door emblem '+kind;t.colorSpace=kind==='color'?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;
   // ExtrudeGeometry front UV is local shape metres. A single full-map
   // coordinate system is sampled by both halves; not two duplicated logos.
@@ -129,10 +137,10 @@
    shape.lineTo(side*edge[0][0],edge[0][1]);
    for(let i=0;i<edge.length-1;i++){const [a,b,q]=controls(i);shape.bezierCurveTo(side*a[0],a[1],side*b[0],b[1],side*q[0],q[1]);}
    shape.lineTo(0,Y0);shape.closePath();
-   motif.geometry=new T.ExtrudeGeometry(shape,{depth:.0007,bevelEnabled:false,curveSegments:12});
-   // Existing leaf face at +.0235m. Flush inlay rises only 0.0008m,
-   // inside original 3.5mm decoration envelope.
-   motif.position.z=leaf.geometry.parameters.depth*.5+.0001;
+   motif.geometry=new T.ExtrudeGeometry(shape,{depth:.0009,bevelEnabled:false,curveSegments:12});
+   // Inlay back is mortised 0.10mm into timber while the visible face
+   // remains exactly +0.80mm above it; same original edge/profile envelope.
+   motif.position.z=leaf.geometry.parameters.depth*.5-.0001;
    motif.castShadow=false;motif.receiveShadow=true;motif.userData.nonSolidDecal=true;
    veneer(T,leaf,side);
    const face=leaf.geometry.parameters.depth*.5;
