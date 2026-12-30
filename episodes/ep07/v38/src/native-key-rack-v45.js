@@ -57,8 +57,9 @@ function create(T,{shipObj,actors,keys,cast,ledger,allowed,verifyBody}={}){
   if(r.phase==='withdrawing'&&c.e.max.z<r.cradle.min.z-.025){r.phase='released';r.audit=null;active=null;return{ok:true,code:'actual_original_key_cleared_rack',id,keyUUID:r.uuid,frames:r.frames};}
   return{ok:true,code:r.phase,id,keyUUID:r.uuid,frames:r.frames};
  }
+ const reset=()=>{active=null;for(const r of records.values()){r.holder.add(r.key);r.key.position.copy(r.home);r.key.quaternion.copy(r.homeQ);r.key.scale.set(1,1,1);r.key.visible=true;r.key.updateWorldMatrix(true,true);r.phase='seated';r.hand=null;r.rigUUID=null;r.frames=0;r.maxStep=0;r.reason=null;r.last=null;r.audit=null;}ledger.reset?.();return true;};
  const snapshot=()=>[...records.values()].map(r=>({id:r.id,uuid:r.uuid,owner:r.owner,rigUUID:r.rigUUID||null,phase:r.phase,frames:r.frames,maxStep:r.maxStep,reason:r.reason}));
- return Object.freeze({begin,sample,snapshot,matchesLedger:other=>other===ledger,allReleased:()=>!active&&[...records.values()].every(r=>r.phase==='released'),inventoryReady:()=>!active&&[...records.values()].every(r=>r.phase==='released')&&ledger.inventoryValid(null,{requireAll:true})===true,physicallyCertified:false});
+ return Object.freeze({begin,sample,snapshot,reset,matchesLedger:other=>other===ledger,allReleased:()=>!active&&[...records.values()].every(r=>r.phase==='released'),inventoryReady:()=>!active&&[...records.values()].every(r=>r.phase==='released')&&ledger.inventoryValid(null,{requireAll:true})===true,physicallyCertified:false});
 }
 G.EP07NativeRackV45={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07NativeRackV45;
 })(typeof window!=='undefined'?window:globalThis);
