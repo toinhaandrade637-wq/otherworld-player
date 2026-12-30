@@ -77,10 +77,10 @@ function surfaceTexture(base, fleck, repeatX = 3, repeatY = 3, grid = false) {
   return t;
 }
 palette.plaster.map = surfaceTexture('#d0cbbb', '#6b6455', 2.2, 2.2);
-palette.plaster.bumpMap = surfaceTexture('#808080', '#b8b8b8', 3.5, 3.5); palette.plaster.bumpScale = .055;
+palette.plaster.bumpMap = surfaceTexture('#808080', '#b8b8b8', 3.5, 3.5); palette.plaster.bumpScale = .08; palette.plaster.roughness = .94;
 palette.plasterShade.map = surfaceTexture('#aaa69a', '#5a584e', 2.4, 2.4);
 palette.tile.map = surfaceTexture('#c8d4cc', '#6a756f', 5, 5, true);
-palette.tile.bumpMap = surfaceTexture('#808080', '#b9b9b9', 8, 8, true); palette.tile.bumpScale = .028;
+palette.tile.bumpMap = surfaceTexture('#808080', '#b9b9b9', 8, 8, true); palette.tile.bumpScale = .045; palette.tile.roughness = .76;
 palette.terrazzo.map = surfaceTexture('#666861', '#c5bda8', 7, 7);
 palette.wood.map = surfaceTexture('#5f4634', '#c39769', 3.4, 1.4);
 palette.woodLight.map = surfaceTexture('#967052', '#ddba8a', 3.4, 1.6);
@@ -194,12 +194,26 @@ function buildGround() {
     for (let x = -20; x <= 20; x += 5) box('balcony-post', x, y + .66, 10.14, .08, 1.05, .12, palette.frame, { cast: false });
     box('floor-slab', 0, y - 1.88, 18.45, 44.5, .16, 16.25, palette.plasterShade, { cast: false });
     box('floor-back-light', 0, y + 1.9, 26.65, 44.5, 3.65, .16, palette.plaster, { cast: false });
-    for (let x = -18; x <= 18; x += 4.5) { box('facade-column', x, y + 1.9, 9.65, .22, 3.85, .35, palette.plasterShade); windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0); }
+    for (let x = -18; x <= 18; x += 4.5) {
+      // A shallow plaster bay sits behind every window. Without this interior return the open floors read as a black cut-out.
+      const bayWall = new THREE.MeshStandardMaterial({ color: '#c9c3ad', roughness: .94, map: palette.plaster.map, bumpMap: palette.plaster.bumpMap, bumpScale: .08 });
+      box('front-bay-wall', x, y + 1.9, 9.88, 4.18, 3.64, .16, bayWall, { cast: false });
+      box('front-window-sill', x, y + 1.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
+      box('front-window-lintel', x, y + 3.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
+      box('facade-column', x, y + 1.9, 9.65, .22, 3.85, .35, palette.plasterShade);
+      windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0);
+      const warmGlass = new THREE.MeshBasicMaterial({ color: '#e6bb7c', transparent: true, opacity: .10, depthWrite: false });
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.2), warmGlass); glow.position.set(x, y + 2.2, 9.30); world.add(glow);
+    }
   }
   box('front-roof', 0, 18.2, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
   for (const x of [-20, -10, 0, 10, 20]) box('front-pillar', x, 2.1, -7.5, .36, 4.2, .45, palette.plasterShade);
   for (const x of [-20, -10, 0, 10, 20]) windowUnit(x, 2.65, -7.18, 3.6, 1.8, 0);
-  for (let x = -18; x <= 18; x += 6) windowUnit(x, 6.5, 27.28, 3.8, 2.0, Math.PI);
+  for (let x = -18; x <= 18; x += 6) {
+    const rearGlow = new THREE.MeshStandardMaterial({ color: '#c8b58d', emissive: '#6a3e1d', emissiveIntensity: .08, roughness: .9, map: palette.plaster.map });
+    box('rear-room-return', x, 6.5, 26.54, 3.7, 1.9, .12, rearGlow, { cast: false });
+    windowUnit(x, 6.5, 27.28, 3.8, 2.0, Math.PI);
+  }
   for (const [x, z] of [[-27, -27], [28, -28], [-30, 2], [30, 31], [-28, 34]]) tree(x, z, 1.1);
 }
 
@@ -332,6 +346,10 @@ function buildLights() {
   const sun = new THREE.DirectionalLight('#ffdca6', 4.8); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
   const fill = new THREE.DirectionalLight('#a8c7cb', 1.15); fill.position.set(42, 18, 30); scene.add(fill);
   for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .58, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
+  // Low-level room bounce keeps the window returns warm without flattening the daylight.
+  for (const x of [-18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18]) {
+    const roomLight = new THREE.PointLight('#d99a63', .22, 5.5, 2.1); roomLight.position.set(x, 2.35, 9.72); world.add(roomLight);
+  }
 }
 
 function buildNodeMarkers() {
