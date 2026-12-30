@@ -1027,17 +1027,6 @@ export function addHair(c,head,torso){
    lock([[s*32,67,51],[s*58,51,69],[s*(63+9*x),24,54+x*6],[s*(68+7*x),-9,47+11*x],
     [s*(73-3*x),-45+17*x,46+8*x],[s*(63-4*x),-69+22*x,51+6*x]],R(.7,1.43),R(.44,.76),{n:17,power:R(.78,1.31)})
   }
-  // Break the uninterrupted cap at the part with a second family of
-  // narrower locks. Their roots stay close to the scalp and their tips
-  // separate over the cheek, which gives the front silhouette the small
-  // irregularities of real long hair instead of a single dark shell.
-  for(const s of [-1,1])for(let j=0;j<9;j++){
-   const u=(j+.5)/9,rootX=s*(7+22*u),rootY=76-5*u,rootZ=80+7*u
-   lock([[rootX,rootY,rootZ],[s*(17+25*u),58-8*u,90-4*u],
-    [s*(29+29*u),34-12*u,82-8*u],[s*(36+33*u),7-18*u,64-9*u],
-    [s*(41+26*u),-24-22*u,53-5*u],[s*(39+17*u),-57-13*u,48+5*u]],
-    .42+.31*(1-u),.30+.12*u,{n:15,power:.66+.24*u,tone:j%3===0?warm:hair})
-  }
  }
  if(id===7){
   lock([[12,87,62],[-2,102,86],[-21,88,94],[-27,68,91],[-22,48,94],[-11,36,96]],1.68,.63,{n:18,power:1.15})

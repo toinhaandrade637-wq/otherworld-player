@@ -208,8 +208,8 @@ export function tissue(root,id){
    vec3 spots=texture2D(uDermis,poresUV.yx/107.+.133).rgb;
    float outsideEye=smoothstep(4.,13.,abs(vLocalSkin.y)+.68*abs(uSkin.x-32.));
    float area=(1.-smoothstep(56.,92.,vLocalSkin.y))*outsideEye*(1.-lips);
-   float hue=area*((mark.r-.5)*.084+(spots.r-.5)*.047);
-   float freckle=area*max(mark.g,spots.g*.77)*(.054+.161*cheeks+.085*nose);
+   float hue=area*((mark.r-.5)*.12+(spots.r-.5)*.066);
+   float freckle=area*max(mark.g,spots.g*.77)*(.075+.19*cheeks+.11*nose);
    diffuseColor.rgb*=1.+hue*vec3(.35,-.79,-.62)-freckle*vec3(.81,1.,1.09)+area*(mark.b-.5)*.077;
    float oil=(.085*nose+.065*lips+.015*cheeks)*frontSkin;
    roughnessFactor+=area*((mark.r-.5)*.081+(mark.b-.5)*.136);
@@ -218,13 +218,13 @@ export function tissue(root,id){
     float grain=texture2D(bumpMap,vBumpMapUv*.43).x-.5;
     float skinMask=frontSkin*(.55+.45*cheeks)*(1.-smoothstep(77.,94.,abs(vLocalSkin.x)));
     diffuseColor.rgb*=1.+(.26*pore+.19*grain)*skinMask;
-    roughnessFactor+=.5*pore+.37*grain;
+    roughnessFactor+=.62*pore+.44*grain;
    #endif
    roughnessFactor=clamp(roughnessFactor-oil*(1.+1.6*uFlush.x),.36,.94);
   `)
  }
  m.customProgramCacheKey=()=> 'actor-skin-v8'
- if(m.bumpMap)m.bumpScale=id===0?.000168:.000205
+ if(m.bumpMap)m.bumpScale=id===0?.00018:id===1?.00027:.00024
  if(id===0)bridge(m.map)
  const brows=[]
  root.traverse(o=>{

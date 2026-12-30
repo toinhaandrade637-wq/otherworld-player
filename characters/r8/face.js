@@ -201,9 +201,13 @@ export function addFace(c,head){
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
  const nostril=mat('鼻孔 · 湿润阴影',.40)
- const nostrilTone=f?C(0x694447):C(0x43272a)
- for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
-  const q=u*2-1,span=f?2.25:3.15,x=side*(9.5+q*span),y=ny-2.4+(v-.5)*(f?2.05:2.45)
+ const nostrilTone=C(0x43272a)
+ // The fitted female albedo already carries a soft alar occlusion. A second
+ // dark insert made the nostrils read as two painted bars in the frontal view,
+ // so retain the geometric opening only on the casts that need the extra
+ // depth cue.
+ if(!f)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
+  const q=u*2-1,x=side*(9.5+q*3.15),y=ny-2.4+(v-.5)*2.45
   const z=surface(x,y)+.43+.18*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
   return [x,y,z,nostrilTone.clone().multiplyScalar((.56+.22*v)*edge)]
