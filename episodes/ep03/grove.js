@@ -1,5 +1,7 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js';
 
+import {rx,paths,nearest} from './layout.js?v=20';
+
 // Seeded planting plan. Keep tree SITES invariant under phenology and art changes.
 const PI=Math.PI, TAU=PI*2, {sin,cos,sqrt,abs,hypot,min,max,pow}=Math;
 const vec=(...p)=>new T.Vector3(...p);
@@ -17,7 +19,14 @@ function texture(g){
 }
 // Seamless multiscale relief. Vertical furrows follow the transported frame of
 // the branch. Albedo uses sRGB, the independent normal texture is linear.
-function surface(bark) {
+// Relief tiles are deterministic and do not change with the weather.
+// Reuse their pixel buffers while retaining a new texture per scene.
+const tiles=new Map()
+function surface(bark){
+ if(!tiles.has(bark))tiles.set(bark,makeSurface(bark))
+ return Object.fromEntries(Object.entries(tiles.get(bark)).map(([key,t])=>[key,t.isTexture?t.clone():t]))
+}
+function makeSurface(bark) {
   const R=rnd(bark?265:932), N=bark?512:256, H=new Float32Array(N*N), c=canvas(N,N), n=canvas(N,N);
   const roughness=new Uint8Array(N*N*4);
   const field=Float32Array.from({length:N*N},()=>R()-.5);
@@ -93,15 +102,15 @@ function spray(season,ground=false){
       const mx=243+(tx-243)*.56+R()*40-20,my=290+(ty-290)*.54+R()*40-20;
       line(243,290,mx,my,4,62);
       line(mx,my,tx,ty,2,94);
-      for(let k=0;k<12;k++){
+      for(let k=0;k<10;k++){
         const u=.18+R()*.86, a=TAU*R(),r=R()*58;
         const x=mx+(tx-mx)*u+cos(a)*r,y=my+(ty-my)*u+sin(a)*r;
         line(mx+(tx-mx)*u,my+(ty-my)*u,x,y,1.3,105);
         const key=168+R()*90+(233-y)*.23;
-        for(let j=0;j<9;j++){
+        for(let j=0;j<8;j++){
           const t=R()*TAU,xx=x+cos(t)*R()*39,yy=y+sin(t)*R()*36;
           line(x,y,xx,yy,1,120);
-          for(let u=0;u<6;u++)leaf(xx+R()*13-7,yy+R()*16-8,t+R()*4-2,
+          for(let u=0;u<5;u++)leaf(xx+R()*13-7,yy+R()*16-8,t+R()*4-2,
             6+R()*13,(snow?6:2.2)+R()*3,key+R()*72-27);
         }
       }
@@ -133,18 +142,42 @@ function spray(season,ground=false){
   return texture(g);
 }
 
+// Grow native buffers by cell. No boxed JS number arrays for an entire
+// forest; a season swap should never retain both a staging mesh and its copy.
 class Batch {
-  constructor(){ this.p=[];this.c=[];this.n=[];this.uv=[];this.idx=[]; }
+  count=0; size=0; used=0;
   put(p,n,c,u,v){
-    this.p.push(p.x,p.y,p.z);this.n.push(n.x,n.y,n.z);this.c.push(c.r,c.g,c.b);this.uv.push(u,v);
+    if(this.count===this.size){
+      this.size=this.size?Math.ceil(this.size*1.48):96;
+      const grow=(old,k)=>{
+        const a=new Float32Array(this.size*k);
+        if(old)a.set(old);
+        return a;
+      };
+      this.p=grow(this.p,3);this.n=grow(this.n,3);this.c=grow(this.c,3);this.uv=grow(this.uv,2);
+    }
+    const i=3*this.count,j=2*this.count++;
+    this.p[i]=p.x;this.p[i+1]=p.y;this.p[i+2]=p.z;
+    this.n[i]=n.x;this.n[i+1]=n.y;this.n[i+2]=n.z;
+    this.c[i]=c.r;this.c[i+1]=c.g;this.c[i+2]=c.b;
+    this.uv[j]=u;this.uv[j+1]=v;
   }
-  quad(a,b,c,d){this.idx.push(a,b,c,a,c,d)}
+  tri(a,b,c){
+    if(!this.idx||this.used===this.idx.length||(this.idx.BYTES_PER_ELEMENT===2&&Math.max(a,b,c)>=65535)){
+      const Type=this.size>=65535?Uint32Array:Uint16Array;
+      const next=new Type(this.idx?Math.ceil(this.used*.5)*3:384);
+      if(this.idx)next.set(this.idx);
+      this.idx=next;
+    }
+    this.idx[this.used++]=a;this.idx[this.used++]=b;this.idx[this.used++]=c;
+  }
+  quad(a,b,c,d){this.tri(a,b,c);this.tri(a,c,d)}
   emit(root,mat,shadow,label){
-    if(!this.p.length)return;
+    if(!this.count)return;
     const g=new T.BufferGeometry();
     for(const [name,src,size] of [['position',this.p,3],['normal',this.n,3],['color',this.c,3],['uv',this.uv,2]])
-      g.setAttribute(name,new T.Float32BufferAttribute(src,size));
-    g.setIndex(this.idx);
+      g.setAttribute(name,new T.BufferAttribute(src.slice(0,this.count*size),size));
+    g.setIndex(new T.BufferAttribute(this.idx.slice(0,this.used),1));
     const m=new T.Mesh(g,mat);m.name=label;
     m.castShadow=shadow;m.receiveShadow=true;root.add(m);
     this.p=this.n=this.c=this.uv=this.idx=null;
@@ -155,7 +188,7 @@ function card(batch,origin,angle,width,height,tilt,col,vbox=[0,0,1,1],base=.4){
   const sx=cos(angle),sz=sin(angle), c=cos(tilt),s=sin(tilt);
   const axis=vec(sx,0,sz).multiplyScalar(width/2), d=vec(sz*s,c,-sx*s).multiplyScalar(height);
   const l=vec(-sz*c,s,sx*c).normalize(),p=origin.clone().sub(axis),q=origin.clone().add(axis);
-  const k=batch.p.length/3,[u,v,U,V]=vbox;
+  const k=batch.count,[u,v,U,V]=vbox;
   const dark=col.clone().multiplyScalar(base);
   batch.put(p,l,dark,u,v);batch.put(q,l,dark,U,v);
   batch.put(q.add(d),l,col,U,V);batch.put(p.add(d),l,col,u,V);
@@ -166,7 +199,7 @@ function card(batch,origin,angle,width,height,tilt,col,vbox=[0,0,1,1],base=.4){
 function bough(batch,o,a,w,h,tilt,c,flip){
   const x=cos(a),z=sin(a),ct=cos(tilt),st=sin(tilt);
   const e=vec(x,0,z),d=vec(z*st,ct,-x*st),n=vec(-z*ct,st,x*ct);
-  const k=batch.p.length/3;
+  const k=batch.count;
   const q=(i,j,bulge,gain)=>{
     const p=o.clone().addScaledVector(e,i*w).addScaledVector(d,j*h).addScaledVector(n,bulge*w);
     const nor=n.clone().addScaledVector(e,i*1.24).addScaledVector(d,j*1.64).normalize();
@@ -174,13 +207,31 @@ function bough(batch,o,a,w,h,tilt,c,flip){
   };
   q(-.5,-.5,-.03,.52);q(.5,-.5,-.08,.61);
   q(.5,.5,.015,1.23);q(-.5,.5,-.06,1.06);q(0,0,.125,.77);
-  for(let i=0;i<4;i++)batch.idx.push(k+i,k+(i+1)%4,k+4);
+  for(let i=0;i<4;i++)batch.tri(k+i,k+(i+1)%4,k+4);
+}
+// Large sprays read as blades viewed edge-on, especially on the tower
+// approach. Wrap six unequal leaf fans over a lifted central leader. The
+// shared UVs describe a single crown and the rim breaks up its silhouette.
+function crownWhorl(batch,p,a,w,h,tilt,col,phase){
+  const k=batch.count,x=cos(a),z=sin(a),ca=cos(tilt),sa=sin(tilt);
+  const e=vec(x,0,z),d=vec(z*sa,ca,-x*sa),n=vec(-z*ca,sa,x*ca);
+  const put=(i,j,r,gain)=>{
+    const pt=p.clone().addScaledVector(e,i*w).addScaledVector(d,j*h).addScaledVector(n,r*w);
+    const nor=n.clone().addScaledVector(e,i*1.77).addScaledVector(d,j*1.83).normalize();
+    batch.put(pt,nor,col.clone().multiplyScalar(gain),sat(.5+i),sat(.5+j));
+  };
+  put(.036,-.03,.205,1.07);
+  for(let i=0;i<6;i++){
+    const t=i*PI/3+phase,flute=sin(phase*3.67+i*2.4);
+    put(.56*cos(t),.56*sin(t),-.036+.105*flute,.71+.24*sin(t)+.13*flute);
+    batch.tri(k,k+1+i,k+1+(i+1)%6);
+  }
 }
 const palette=[
-  {wood:0x786551,moss:0x72903b,leaf:[0x86a940,0x739e39,0xb6cd68,0x498454,0x86a952],stone:0x77736a},
-  {wood:0x4c4339,moss:0x477451,leaf:[0x3b7747,0x467d41,0x69a444,0x305c44,0x559357],stone:0x515754},
-  {wood:0x65472e,moss:0x9a6924,leaf:[0xc37919,0xea971c,0xdda52e,0xb25716,0xf8bb3b],stone:0x817261},
-  {wood:0x514a43,moss:0xe5ecf3,leaf:[0xcad6df,0xf3f6fa,0xedf2f5,0xb6bfc8,0xe3e5ea],stone:0x64615c}
+  {wood:0x665a48,moss:0x697f35,leaf:[0x778b3d,0x5a7836,0xa6b94c,0x426543,0x7b9547],stone:0x77736a},
+  {wood:0x4d4840,moss:0x426749,leaf:[0x3c704f,0x427447,0x618947,0x2f5945,0x508656],stone:0x515754},
+  {wood:0x65472e,moss:0x81602c,leaf:[0xb47720,0xcf7424,0xc69833,0x9d471c,0xa7a053],stone:0x817261},
+  {wood:0x514a43,moss:0xe5ecf3,leaf:[0x879898,0xcad5de,0xd7e0e9,0x748583,0xb9c9d0],stone:0x64615c}
 ];
 // Radially fluted, tapered sweep. Radii are real metres, texture scale is
 // carried by cumulative length rather than stretching a texture to fit.
@@ -188,7 +239,7 @@ function sweep(batch,points,radii,sides,col,moss,snow,phase){
   let across=vec(1,0,0),distance=0;
   const repeats=max(1,Math.round(TAU*radii[0]/1.43));
   for(let j=0;j<points.length;j++){
-    const start=batch.p.length/3;
+    const start=batch.count;
     const p=points[j], a=points[max(0,j-1)],b=points[min(points.length-1,j+1)];
     const axis=b.clone().sub(a).normalize();
     if(j===0&&abs(axis.x)>.88)across=vec(0,0,1);
@@ -197,14 +248,22 @@ function sweep(batch,points,radii,sides,col,moss,snow,phase){
     const dr=(radii[max(0,j-1)]-radii[min(points.length-1,j+1)])/max(.001,a.distanceTo(b));
     if(j>0)distance+=p.distanceTo(a);
     for(let k=0;k<=sides;k++){
-      const t=k*TAU/sides,spin=t+.07*j;
+      const t=k*TAU/sides,spin=t+.044*j;
+      const relief=sat((radii[j]-.22)*1.3);
       const normal=across.clone().multiplyScalar(cos(spin)).addScaledVector(next,sin(spin));
-      const v=.07*sin(3*t+phase+j*.14)+.07*sin(7*t+phase)+.032*cos(12*t-j*.17);
+      const ridge=.11*sin(3*t+phase+j*.14)+.057*sin(7*t+phase)+.027*cos(12*t-j*.17);
+      const heel=.07*cos(t*5+phase+.19*j)*sat((5-j)/4)*relief;
+      const v=ridge+heel;
       const pos=p.clone().addScaledVector(normal,radii[j]*(1+v));
+      // Rotate normals into the flutes, strongest on the heavy buttressed
+      // trunks. A low grazing sun can then pick up each individual fold.
+      const slope=relief*(.28*cos(3*t+phase+j*.14)+.23*cos(7*t+phase)-.16*sin(12*t-j*.17));
+      normal.addScaledVector(across,slope*sin(spin)).addScaledVector(next,-slope*cos(spin));
       normal.addScaledVector(axis,dr).normalize();
-      const mask=sat((normal.y+.2*sin(t*5+j*.62)-(snow?.19:.12))*1.72);
+      const damp=relief*sat((6-j)/5)*(.27+.19*sin(t*3+phase)+.22*cos(t*8+phase+j*.82));
+      const mask=sat((normal.y+.2*sin(t*5+j*.62)+(snow?0:damp)-(snow?.19:.12))*1.72);
       const tint=col.clone().multiplyScalar((.9+v*1.68+.075*cos(t*3+j*.11))*(1+.08*sin(4*t+phase+j*.34)))
-        .lerp(moss,mask*(snow?1:.43+.12*sin(t*4.2+j*1.3+phase)));
+        .lerp(moss,mask*(snow?1:.59+.19*sin(t*4+j*1.3+phase))).multiplyScalar(.72+.28*sat(j*.43)+v*.61);
       batch.put(pos,normal,tint,repeats*k/sides+phase,distance/2.8);
       if(j&&k<sides){
         const q=start+k;
@@ -219,7 +278,7 @@ function rock(batch,x,y,z,r,h,angle,R,pal,snow){
   const c=cos(angle),s=sin(angle);
   for(let j=0;j<=layers;j++){
     const a=PI*(.5-j/layers),cosA=cos(a),sinA=sin(a);
-    const ring=batch.p.length/3;
+    const ring=batch.count;
     for(let k=0;k<=steps;k++){
       const t=k*TAU/steps;
       const bulge=1+.16*sin(t*3+jitter)+.087*sin(t*4+a+jitter);
@@ -229,7 +288,11 @@ function rock(batch,x,y,z,r,h,angle,R,pal,snow){
       const factor=sat((n.y-.31+.26*sin(t*3+jitter))*2.5);
       const tint=color.clone().lerp(green,factor*(snow?1:.74)).multiplyScalar(.68+.32*sinA);
       batch.put(p,n,tint,(dx+dz*.65)*r/2,(dz+sinA*.72)*r/2);
-      if(j&&k<steps){const q=ring+k;batch.quad(q-steps-1,q-steps,q+1,q)}
+      if(j&&k<steps){
+        const q=ring+k;
+        if(j>1)batch.tri(q-steps-1,q-steps,q+1);
+        if(j<layers)batch.tri(q-steps-1,q+1,q);
+      }
     }
   }
 }
@@ -239,13 +302,17 @@ function segmentDistance(x,z,[a,b,c,d]){
   return hypot(a+u*dx-x,b+u*dz-z);
 }
 const sight=[
- [-61,77,-60,55],[-65,35,-65,21],[-56,-23,-46,-35],[-7,9,-17,-12],
- [34,63,45,52],[40,28,50,11],[53,-19,57,-30],[44,-27,44,-66]
+ [-88,116,-88,84],[-92,32,-92,16],[-56,-23,-46,-35],[-7,9,-17,-12],
+ [31,67,38,52],[28,16,52,9.2],[40,28,50,11],[55.5,-15,56,-30],[44,-27,44,-66]
 ];
 const cameraClear=(x,z)=>min(...sight.map(s=>segmentDistance(x,z,s)))-3.25;
 
 export function grove(scene,ctx){
   const {height,season,wet,clear}=ctx;
+  // The 10 m return ring has a dry apron for six performers. Keep the root
+  // system out of the shelter, the clothesline and the line of march.
+  const campFree=(x,z)=>hypot(x+88,z-101)>6.9 &&
+    !(z<103&&z>93&&x>-84&&x<-76) && !(z<102&&z>98&&x<-92&&x>-98);
   const root=new T.Group();root.name='四季林冠 · 乔木与林下层';scene.add(root);
   const pal=palette[season], snow=season===3;
   const moss=rgb(pal.moss);
@@ -271,10 +338,27 @@ export function grove(scene,ctx){
                      + scatter * (vec3(.018,.028,.008)+backSun * vec3(.187,.157,.04));
        #include <opaque_fragment>`);
   };
+  // A compound understory shoot. Each alternating leaf has a rolled spine,
+  // shaded underside and a tapered petiole, with a 6–18 cm blade. Geometry
+  // is confined to stems within a few metres of the principal viewpoints.
+  const blades=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+  function sprig(batch,p,a,len,drop,col,F){
+    const side=vec(-sin(a),0,cos(a)),axis=vec(cos(a),drop,sin(a)).normalize();
+    const up=side.clone().cross(axis).normalize(),k=batch.count;
+    const w=len*(.17+F()*.21), twist=F()*.8-.4;
+    const put=(x,y,z,gain)=>{
+      const point=p.clone().addScaledVector(axis,len*x).addScaledVector(side,w*y).addScaledVector(up,w*(z+twist*y));
+      const n=up.clone().addScaledVector(axis,x-.5).addScaledVector(side,y*.72-twist).normalize();
+      batch.put(point,n,col.clone().multiplyScalar(gain),0,0);
+    };
+    put(0,0,0,.39);put(.32,1,.17,.74);put(.74,.58,.22,.92);put(1,0,-.32,1.23);
+    put(.68,-.73,.1,.84);put(.26,-1,.14,.6);put(.44,0,.61,1.09);
+    for(let j=0;j<6;j++)batch.tri(k+j,k+6,k+(j+1)%6);
+  }
   const cells=new Map();
   function cell(x,z){
     const key=Math.floor((x+150)/38)+':'+Math.floor((z+150)/38);
-    if(!cells.has(key))cells.set(key,{limb:new Batch(),canopy:new Batch(),rock:new Batch(),floor:new Batch()});
+    if(!cells.has(key))cells.set(key,{limb:new Batch(),canopy:new Batch(),rock:new Batch(),floor:new Batch(),ivy:new Batch()});
     return cells.get(key);
   }
   function tree(x,z,h,r,quality,seed,arch=0){
@@ -283,24 +367,31 @@ export function grove(scene,ctx){
     const tint=rgb(pal.wood,.74+R()*.52);
     const paint=rgb(pal.leaf[Math.floor(R()*5)],.85+R()*.35);
     const trunk=(points,radii,sides)=>sweep(limb,points,radii,sides,tint,moss,snow,R()*3);
-    const leanAngle=TAU*R(),lean=(R()*.14+.03)*h;
+    const leanAngle=TAU*R(),lean=(R()*.18+.027)*h;
+    const bendAngle=leanAngle+.91+fiber()*1.3,bendAmp=h*(.016+fiber()*.042);
     const at=(a,l=sin(a*PI*.53))=>vec(
-      x+lean*cos(leanAngle)*l+r*sin(a*8)*.38,y+a*h,
-      z+lean*sin(leanAngle)*l+.35*r*(cos(a*11)-1));
+      x+lean*cos(leanAngle)*l+bendAmp*cos(bendAngle)*sin(5.7*a)+r*sin(a*8)*.38,y+a*h,
+      z+lean*sin(leanAngle)*l+bendAmp*sin(bendAngle)*sin(5.7*a)+.35*r*(cos(a*11)-1));
     const low=quality===0, hero=quality===2;
-    const heights=low?[-.09,.04,.39,.72,1]:[-.09,0,.065,.15,.31,.45,.58,.74,.87,1];
+    const heights=low?[-.09,.038,.31,.65,1]:[-.09,0,.046,.116,.26,.41,.57,.73,.87,1];
     const main=heights.map(f=>at(f));
     main[0].set(x,y-max(2.4,r*2.2),z);
-    trunk(main,(low?[1.63,1.18,.79,.46,.06]:[1.68,1.48,1.17,1.03,.9,.78,.64,.48,.28,.04]).map(v=>v*r),low?5:hero?18:9);
+    const mainStart=limb.count;
+    trunk(main,(low?[1.63,1.18,.79,.46,.06]:[1.68,1.48,1.17,1.03,.9,.78,.64,.48,.28,.04]).map(v=>v*r),low?5:hero?24:9);
     if(!low){
       const count=hero?11:5;
+      function rootFree(u,v,margin){
+        if(wet(u,v))return false;
+        if(arch)return abs(u+88)>6.56+margin&&campFree(u,v);
+        return clear(u,v)>.22+margin;
+      }
       for(let j=0;j<count;j++){
         const a=TAU*(j+R()*.56)/count,reach=(2.64+R()*2.15)*r*(arch?.78:1);
         const bend=R()-.5,points=[];
         let scale=1;
         for(let k=1;k<=5;k++){
-          const d=reach*k/5, xx=x+cos(a)*d,zz=z+sin(a)*d;
-          if(wet(xx,zz)||(arch?hypot(xx+60,zz-65)<6.45:clear(xx,zz)<.35)||abs(height(xx,zz)-y)>2.9){scale=(k-1)*.2;break}
+          const d=reach*k/5,theta=a+bend*k*.2,xx=x+cos(theta)*d,zz=z+sin(theta)*d;
+          if(!rootFree(xx,zz,r*(.52-.074*k))||abs(height(xx,zz)-y)>2.9){scale=(k-1)*.2;break}
         }
         if(scale*reach<1.42*r)continue;
         for(const u of [0,.18,.35,.6,.78,1]){
@@ -321,7 +412,7 @@ export function grove(scene,ctx){
             for(const u of [.21,.48,.79,1]){
               const d=u*length;
               const xx=sx+cos(axis+.2*sin(u*6))*d,zz=sz+sin(axis+.2*sin(u*6))*d;
-              if(wet(xx,zz)||(arch?hypot(xx+60,zz-65)<5.94:clear(xx,zz)<.4))break;
+              if(!rootFree(xx,zz,.16))break;
               const gy=height(xx,zz);
               if(abs(gy-from.y)>1.7*r)break;
               const lift=.28*pow(1-u,2)+.07*sin(u*5)-.07*u;
@@ -348,21 +439,59 @@ export function grove(scene,ctx){
         }
       }
     }
+    if(hero){
+      // Keep the climbing vine in contact by interpolating the same two
+      // fluted rings as the trunk. Avoid floating foliage at sharp bends.
+      const F=rnd(seed^51539),leafRand=rnd(seed^34375),{ivy}=cell(x,z);
+      const ring=25,stem=mainStart;
+      const vertex=(k,j)=>{
+        const p=3*(stem+j*ring+((k%24)+24)%24);
+        return vec(limb.p[p],limb.p[p+1],limb.p[p+2]);
+      };
+      function onStem(u,v){
+        const k=Math.floor(u),j=Math.floor(v),x=u-k,y=v-j;
+        const a=vertex(k,j),b=vertex(k+1,j+1);
+        if(x>y)return a.multiplyScalar(1-x).addScaledVector(vertex(k+1,j),x-y).addScaledVector(b,y);
+        return a.multiplyScalar(1-y).addScaledVector(vertex(k,j+1),y-x).addScaledVector(b,x);
+      }
+      for(let j=0;j<(arch?6:2);j++){
+        const pts=[],radii=[],side=j%2?-1:1;
+        const base=arch?(arch>0?22:14)+F()*3:j*8+F()*7;
+        const high=2.4+F()*2.34,L=arch?23:16;
+        for(let k=0;k<=L;k++){
+          const t=k/L,ang=base+side*(3*t+.46*sin(10*t+j)+.2*sin(22*t));
+          const u=.86+high*t,p=onStem(ang,u);
+          pts.push(p);radii.push(.012+.046*(1-t)*r);
+          if(k<2||k===L||snow&&k%4)continue;
+          const col=paint.clone().lerp(moss,.3).multiplyScalar(.58+leafRand()*.94);
+          for(let h=0;h<3;h++)sprig(ivy,p,-ang*TAU/24+.47+(h-1)*.87,.1+leafRand()*.24,-.52+leafRand()*.63,col,leafRand);
+        }
+        sweep(limb,pts,radii,4,tint.clone().multiplyScalar(.52),moss,snow,F());
+      }
+    }
     const rngEdge=rnd(seed^293051);
+    const vigour=.72+.35*sin(x*.097+z*.139)*cos(x*.031-z*.07);
+    // Prune upper branchlets at two small canopy gaps. Project the crown
+    // onto the glade along the actual 32 : 62 : -31 directional light.
+    function crownGap(p){
+      if(p.x> -42||p.z< -5)return 1;
+      const d=p.y-4,xx=p.x-d*32/62,zz=p.z+d*.5;
+      return sat((min(hypot(xx+89,zz-101),hypot(xx+92,zz-24))-1.1)*.21)*.76+.24;
+    }
     function crown(p,diam,k){
+      const opening=crownGap(p),age=sat((p.y-y)/h);
+      const breadth=diam*opening*(low?.97:.92)*(hero?.85:1);
       for(let j=0;j<k;j++){
-        const a=j*2.41+R()*.41, lean=.24+R()*1.24;
-        const w=diam*(.78+R()*.45), h=w*(.65+R()*.31);
+        const a=j*2.41+R()*.68+.092*p.z, lean=.35+R()*1.18;
+        const w=breadth*(.64+R()*.54), h=w*(.49+R()*.37);
         const ny=R()-.5;
-        const centre=p.clone().add(vec(w*(R()-.5)*.39,ny*h*.31,w*(R()-.5)*.39));
-        const fade=1.16+.6*ny+R()*.55;
+        const centre=p.clone().add(vec(w*(R()-.5)*.73,ny*h*.35,w*(R()-.5)*.73));
+        const fade=(.82+.88*ny+R()*.62)*(.56+.57*age)*(.65+.47*vigour);
         const col=paint.clone().lerp(rgb(pal.leaf[(j+Math.floor(p.y))%5]),.22+.24*ny)
           .multiplyScalar(fade*(.98+.14*sin(p.z*.64+p.x*.4)));
-        if(low){
-          const start=centre.addScaledVector(vec(sin(a)*sin(lean),cos(lean),-cos(a)*sin(lean)),-h*.5);
-          card(canopy,start,a,w,h,lean,col,undefined,.64);
-        }else{
-          bough(canopy,centre,a,w,h,lean,col,rngEdge()>.5?1:-1);
+        if(w>3.1)crownWhorl(canopy,centre,a,w,h,lean*.52+.66,col,rngEdge()*TAU);
+        else bough(canopy,centre,a,w,h,lean,col,rngEdge()>.5?1:-1);
+        if(!low){
           if(hero&&j<2){
             const edge=centre.clone().add(vec(.28*w*cos(a),-.16*h,.28*w*sin(a)));
             bough(canopy,edge,a+1.72,w*.53,h*.46,lean*.67,col.clone().multiplyScalar(.83),-1);
@@ -372,7 +501,7 @@ export function grove(scene,ctx){
     }
     // Repeated asymmetric side forks break the long bare lower trunk.
     // Use a separate stream to preserve the location of the upper canopy.
-    if(!low&&z>7&&z<70&&x<0){
+    if(!low&&(hero||x<0)){
       const F=rnd(seed^72118);
       for(let j=0;j<(hero?3:1);j++){
         const u=.25+.075*j+.043*F(),base=at(u);
@@ -388,26 +517,29 @@ export function grove(scene,ctx){
           const end=q.clone().addScaledVector(across,.68+F()*.65).addScaledVector(UP,F()*.9);
           sweep(limb,[p,q,end],[thick*.48,thick*.27,.013],4,tint,moss,snow,F());
           for(let k=0;k<4;k++){
-            const leaf=k===3?tip:end,h=.78+F()*1.38;
+            const leaf=k===3?tip:end;
+            const cap=clear(leaf.x,leaf.z)<1.7?max(.28,(leaf.y-height(leaf.x,leaf.z)-2.35)/.69):3;
+            const h=min(cap,.78+F()*1.38);
             const hue=paint.clone().lerp(rgb(pal.leaf[k]),.48).multiplyScalar(.95+F()*.74);
             bough(canopy,leaf,dir+1.97*k,h*1.3,h,.35+F()*.96,hue,sign);
           }
         }
       }
     }
-    const n=low?3:hero?10:6;
+    const n=low?3:hero?9:5;
     for(let j=0;j<n;j++){
       const level=(low?.58:.31)+(.94-(low?.58:.31))*(j+.4*R())/n;
       const anchor=at(level),angle=leanAngle+j*2.399+R()*.8;
-      const reach=h*(.14+.26*R())*(1.14-.58*level), rise=h*(.11+R()*.19);
+      const reach=h*(.14+.26*R())*(1.14-.58*level), rise=h*(.09+R()*.18);
+      const bend=sin(seed*1.39+j)*.17,archHeight=.13*cos(seed*.053+j*7.1);
       const dir=vec(cos(angle),0,sin(angle)),right=vec(-sin(angle),0,cos(angle));
-      const point=(f,a=0)=>anchor.clone().addScaledVector(dir,reach*f).addScaledVector(right,reach*a).addScaledVector(UP,rise*(f+.13*sin(5.8*f)));
+      const point=(f,a=0)=>anchor.clone().addScaledVector(dir,reach*f).addScaledVector(right,reach*(a+bend*sin(f*PI))).addScaledVector(UP,rise*(f+archHeight*sin(5.8*f)));
       const thick=r*(1.25-level)*.47;
       if(low)trunk([anchor,point(.54),point(1)],[thick,.6*thick,.05*thick],4);
       else trunk([anchor,point(.24,.08),point(.5,-.03),point(.76),point(1,.05)],[thick,thick*.84,thick*.59,thick*.31,.014],hero?7:5);
-      crown(point(.96),h*(low?.55:.34),low?3:4);
+      crown(point(.96),h*(low?.61:.38),low?2:4);
       if(!low){
-        for(let s=0;s<(hero?3:1);s++){
+        for(let s=0;s<(hero?2:1);s++){
           const side=(s%2?1:-1)*(.3+R()*.3);
           const start=point(.5,-.03);
           const end=point(.73+R()*.3,side);end.y+=rise*(R()-.46);
@@ -416,7 +548,7 @@ export function grove(scene,ctx){
         }
       }
     }
-    crown(at(.99),h*.5,low?4:7);
+    crown(at(.993),h*.5,low?3:6);
     if(!hero)return;
     function vine(p,d){
       const way=Array.from({length:7},(_,k)=>p.clone().add(vec(.09*sin(k*1.67),-d*k/6,.14*sin(k*1.22))));
@@ -435,8 +567,8 @@ export function grove(scene,ctx){
     // without closing the sightline at eye level or growing over the ring.
     if(arch){
       const way=[[0,1.94,0],[1.32,3.63,.13],[3.22,4.8,.58],[5.39,5.28,-.21],[7.4,6.56,-.57],[10.6,7.11,-2.43]]
-        .map(([u,v,w])=>vec(x+arch*u,y+v+(arch<0?.75:0),z+w));
-      const radius=[1.45,.97,.73,.47,.25,.06];
+        .map(([u,v,w])=>vec(x+arch*u,y+v-(arch<0?.49:.12),z+w-(arch<0?.17*u:0)));
+      const radius=[1.45,1.09,.8,.57,.32,.06];
       const curve=new T.CatmullRomCurve3(way);
       const spine=curve.getPoints(25);
       const widths=spine.map((p,i)=>{
@@ -468,6 +600,13 @@ export function grove(scene,ctx){
           const hue=paint.clone().lerp(rgb(pal.leaf[(j+k)%5]),.59).multiplyScalar(1.36+F());
           bough(canopy,c,F()*PI,.51+F()*.51,.41+F()*.34,.41+F()*.75,hue,1);
           bough(canopy,b,k*2.1,.48,.36,.43,hue,-1);
+          const leafRand=rnd(seed^k*673^j*472);
+          for(let m=0;m<9;m++){
+            if(snow&&m%3)continue;
+            const t=m/8,pt=b.clone().lerp(c,t);
+            sprig(cell(x,z).ivy,pt,(m%2?.93:-1.27)+(arch<0?PI:0)+.44*leafRand(),
+              .082+leafRand()*.156,-.42+.67*leafRand(),hue,leafRand);
+          }
         }
       }
       for(let i=5;i<18;i++){
@@ -504,56 +643,63 @@ export function grove(scene,ctx){
   // Hero trees stay registered across all four seasons. Two gateposts are
   // placed inside the broad clear pad, outside the 5 m camp and shed.
   const sites=[
-    [-68,70,22,1.84,1],[-51,72,24,2.13,-1],[-70,56,22,1.51],[-54,54,26,1.64],
-    [-74,28,20,1.65],[-57,17,21,1.26],[-73,-10,24,1.53],[-65,-29,24,1.37],
+    [-97.55,107.2,35,2.48,1],[-78.2,107.7,39,2.69,-1],[-101,88,32,1.92],[-76,91,34,2.43],
+    [-101.6,26,29,2.04],[-80.5,23,32,2.14],[-88,-11,32,2.04],[-65,-25,30,1.93],
     [-32,1,19,1.32],[5,-10,23,1.74],[53,58,23,1.82],[38,43,20,1.58],
     [31,23,18,1.29],[61,24,18,1.6],[41,-6,22,1.61],[64,-19,23,1.49],
-    [29,-38,24,1.73],[64,-34,19,1.36]
+    [29,-38,26,1.94],[64,-34,22,1.54],
+    [-101.6,99,29,1.56],[-83,76,34,2.19],[-109,63,35,2.32],[-99,44,30,1.85],
+    [-83,39,22,1.14],[-99,9,36,2.51],[-104,34,31,1.78],[-80,12,28,1.53],
+    [-69,24,28,1.85],[-35,54,32,2.01],[-16,37,29,1.46],[37,-6,31,1.76],
+    [67,54,35,2.17],[73,33,29,1.45],[59,37,28,1.67],[34,-19,33,1.86]
   ];
-  sites.forEach(([x,z,h,r,arch],i)=>{
-    if(arch||(!wet(x,z)&&clear(x,z)>r*1.25&&cameraClear(x,z)>r))tree(x,z,h,r,2,986+i*511,arch);
-  });
-  // A polypody colony and its winding rhizomes follow the saddle of the
-  // western buttress at the camp. Stem positions are local to that tree.
-  {
-    const [x,z]=sites[0],y=height(x,z),{limb,canopy,floor}=cell(x,z);
-    const R=rnd(1057),bark=rgb(pal.wood,.72);
-    const spine=[[3.12,.03,2.17],[3.07,.78,1.91],[2.85,1.37,1.45],
-      [2.63,1.91,1.23],[2.38,2.16,1.02],[2.17,2.41,1.02],[2.05,2.83,1.2]];
-    for(let j=0;j<5;j++){
-      const points=spine.map(([dx,dy,dz],i)=>vec(x+dx+.053*sin(i+j)-j*.053,
-        y+dy-.05*j,z+dz+.12*sin(i+j*.4)+j*.12));
-      sweep(limb,points,[.018,.052,.044,.048,.038,.026,.009],6,bark,moss,snow,j);
-      for(let i=0;i<17;i++){
-        const u=1+R()*4.25,k=Math.floor(u),a=R()*TAU;
-        const p=points[k].clone().lerp(points[k+1],u-k);
-        const c=rgb(pal.leaf[(i+j)%5],.55+R()*.74),w=.16+R()*.3;
-        if(i%3===0) bough(canopy,p,a,w*1.2,w,.56,c,-1);
-        card(floor,p,a,w,w*(snow?.48:1.26),.8+.39*R(),c,[.006,.51,.49,.996],.14);
-      }
-    }
+  // Fit a graded stand beneath the two sightlines to the south portal.
+  // Heights include a 25% allowance for side leaders above the main bole.
+  // Retain mature trees on both shoulders instead of clearing a straight lane.
+  function standHeight(x,z,h){
+    const up=z+66;
+    if(up<0||up>100||x<2||x>86)return h;
+    const overview=abs(x-(44-35*up/212));
+    const facade=up<=74?abs(x-(44+10*up/73)):100;
+    const shoulder=max(0,min(overview,facade)-9-.65*sin(z*.43));
+    const limit=(7+.391*up-height(x,z)+1.6*shoulder)/1.25;
+    return min(h,max(0,limit));
   }
+  sites.forEach(([x,z,h,r,arch],i)=>{
+    if(!arch&&i!==18&&(wet(x,z)||clear(x,z)<=r*1.24||cameraClear(x,z)<=r))return;
+    const top=standHeight(x,z,h);
+    if(top>=7)tree(x,z,top,r*Math.sqrt(top/h),2,986+i*511,arch);
+  });
   const R=rnd(41625);
-  for(let ix=-17;ix<=17;ix++)for(let iz=-16;iz<=16;iz++){
-    const x=ix*8+R()*6-3,z=iz*8+R()*6-3;
-    const h=9+R()*13+2*sin(z*.082+x*.08),r=h*(.024+.033*R()),seed=Math.floor(R()*1e8);
+  for(let ix=-18;ix<=18;ix++)for(let iz=-18;iz<=18;iz++){
+    const x=ix*8+R()*6.45-3.225,z=iz*8+R()*6.45-3.225;
+    // Shade-tolerant juveniles share the same irregular stands as the
+    // emergents. Stream margins are lower to keep the valley legible.
+    const groveHeight=sin(z*.067+x*.07)*cos(z*.034-x*.088);
+    const h=9+pow(R(),.76)*(16+8*groveHeight),r=h*(.021+.038*R()),seed=Math.floor(R()*1e8);
     const gap=clear(x,z);
-    if(gap<r*1.55||wet(x,z)||cameraClear(x,z)<r||sites.some(([a,b])=>hypot(x-a,z-b)<4.6))continue;
-    if((z>45&&z<81&&x>-70&&x<-50)||(z>-45&&z<-26&&x>-60&&x<-31))continue;
+    if(gap<r*1.74||wet(x,z)||cameraClear(x,z)<r||sites.some(([a,b])=>hypot(x-a,z-b)<4.6))continue;
+    // Narrow solar corridors above F02 and F04. A tree rooted in these
+    // two small ellipses would cast an unbroken shadow across the action.
+    if(segmentDistance(x,z,[-85,98,-70,83])<3.6||segmentDistance(x,z,[-89,21,-77,9])<3.4)continue;
+    if((z>82&&z<119&&x>-101&&x<-75)||(z>-45&&z<-26&&x>-60&&x<-31))continue;
     if((z<-24&&z>-64&&abs(x-44)<10)||(z>21&&z<32&&x>32&&x<56))continue;
-    tree(x,z,h,r,gap<10?1:0,seed);
+    const top=standHeight(x,z,h);
+    if(top>=5.8)tree(x,z,top,r*Math.sqrt(top/h),gap<7.4?1:0,seed);
   }
   const G=rnd(23551);
   // Saplings on the perimeter fill the gap between low herbs and mature trees.
   // Their upper shoots stay below the overhead branch crossing the clearing.
-  for(const [x,z,seed] of [[-69,61,33],[-71,65,65],[-68,54,173],[-56,52,293],
-    [-51,54,54],[-48,64,56],[-70,72,37],[-50,70,31],[-75,53,26],[-57,47,186]]){
+  for(const [x,z,seed] of [[-99,97,33],[-100,101,65],[-97,88,173],[-81,86,293],
+    [-79,92,54],[-75,101,56],[-99,109,37],[-77,109,31],[-103,89,26],[-85,83,186],
+    [-96,77,208],[-82,68,184],[-100,22,955],[-85,19,757],[-101,15,922],[-90,9,612],
+    [37,-8,245],[63,-10,934],[60,23,178],[38,-23,471],[63,-23,452],[53,-42,193]]){
     const r=rnd(seed),{limb,canopy}=cell(x,z);
     for(let i=0;i<8;i++){
       const a=r()*TAU,d=r()*1.3,xx=x+d*cos(a),zz=z+d*sin(a);
       const base=vec(xx,height(xx,zz)-.14,zz);
-      if(hypot(xx+60,zz-65)<6.9||zz<58&&abs(xx+60)<3.4)continue;
-      const h=.76+r()*1.86,lean=.26+r()*.59;
+      if(!campFree(xx,zz)||cameraClear(xx,zz)<.75||wet(xx,zz)||zz<85&&clear(xx,zz)<1.35)continue;
+      const h=.62+r()*2.34,lean=.26+r()*.59;
       const end=base.clone().add(vec(cos(a)*lean,h,sin(a)*lean));
       const elbow=base.clone().lerp(end,.52).add(vec(.1,.15,-.13));
       sweep(limb,[base,elbow,end],[.039,.022,.006],4,rgb(pal.wood),moss,snow,a);
@@ -566,6 +712,11 @@ export function grove(scene,ctx){
       }
     }
   }
+  // Preserve a central stepping strip even on the two narrower tracks.
+  function stepping(x,z){
+    const d=clear(x,z);
+    return d< -1.01 || (d<0 && (nearest(paths.bypass,x,z)[0]<1.27||nearest(paths.ridge,x,z)[0]<1.27));
+  }
   function undergrowth(x,z,r,d){
     const y=height(x,z), {floor,rock:stones}=cell(x,z);
     const w=min(r,d+.2),a=G()*TAU;
@@ -574,9 +725,9 @@ export function grove(scene,ctx){
     for(let i=0;i<count;i++){
       const theta=i*2.39+a,dr=w*(.6+G()*.62)+G()*.41;
       const xx=x+cos(theta)*dr,zz=z+sin(theta)*dr;
-      if(wet(xx,zz))continue;
+      if(wet(xx,zz)||zz>90&&!campFree(xx,zz))continue;
       const p=vec(xx,height(xx,zz)-.045,zz);
-      const species=G(),h=(.24+G()*.45)*(species<.48?.64:1.25);
+      const species=G(),h=(.16+G()*.48)*(species<.48?.58:1.19)*(d<1.25&&zz<85&&stepping(xx,zz)?.23:1);
       const col=rgb(pal.leaf[Math.floor(G()*5)],.55+G()*.86);
       const crop=species<.48?[0,.001,1,.499]:species<.85?[.003,.502,.495,.997]:[.502,.502,.998,.998];
       const angle=G()*TAU;
@@ -587,14 +738,14 @@ export function grove(scene,ctx){
       }
     }
   }
-  for(let i=0;i<3400;i++){
-    const x=R()*194-103,z=R()*172-84,d=clear(x,z);
+  for(let i=0;i<4580;i++){
+    const x=R()*219-128,z=R()*207-85,d=clear(x,z);
     if(wet(x,z)||d<-.26||d>21||(d>8&&R()<.6))continue;
     let r=(.1+1.5*pow(R(),3.5));
     if(cameraClear(x,z)<.6)r=min(r,.29);
     undergrowth(x,z,r,d);
   }
-  for(const [x,z] of [[-66,73],[-56,74],[-69,62],[-52,57],[-72,29],[-59,30],[40,59],[53,55],[45,26],[48,-25]]){
+  for(const [x,z] of [[-95,112],[-83,112],[-99,98],[-80,93],[-99,29],[-86,30],[40,59],[53,55],[45,26],[48,-25]]){
     for(let i=0;i<8;i++){
       const a=R()*TAU,d=R()*2;
       undergrowth(x+d*cos(a),z+d*sin(a),.1+R()*.58,1);
@@ -609,43 +760,51 @@ export function grove(scene,ctx){
       const a=TAU*F(),rad=width*sqrt(F()),u=x+rad*cos(a),v=z+rad*sin(a);
       if(wet(u,v))continue;
       const {floor,rock:stones}=cell(u,v),ground=height(u,v),p=vec(u,ground-.042,v);
-      const s=(.18+.29*F())*scale,theta=F()*TAU;
+      const onTrail=v<85&&stepping(u,v);
+      const s=(.18+.29*F())*scale*(onTrail?.23:1),theta=F()*TAU;
       const clr=rgb(pal.leaf[Math.floor(F()*5)],.73+F()*.74);
       if(j%23===0&&s>.24){
-        const pebble=clear(u,v)<-.55?min(.12,s):s;
+        const pebble=onTrail||clear(u,v)<-.55?min(.12,s):s;
         rock(stones,u,ground-.04,v,pebble*1.1,pebble*.77,a,F,pal,snow);
       }
+      const tilt=F(),cross=F();
       if(snow&&j%5)continue;
       const crop=j%5===0?[.004,.505,.496,.996]:j%4===0?[.503,.505,.996,.996]:[0,.002,1,.498];
-      const h=s*(snow?.56:1);
-      card(floor,p,theta,s*1.55,h,.22,clr,crop,.12);
-      card(floor,p,theta+1.55,s*1.48,h,.38,clr,crop,.19);
+      const h=s*(snow?.56:1)*(crop[0]===0?.73:1);
+      card(floor,p,theta,s*1.55,h,.18+.24*tilt,clr,crop,.12);
+      card(floor,p,theta+1.55,s*1.48,h,.23+.36*cross,clr,crop,.19);
     }
   }
   for(const [x,z,w,s] of [
-    [-66,73,2,1.43],[-65,76,1.8,1.84],[-56,74,2.1,1.67],[-52,70,2.5,1.23],
-    [-64,73.8,1.15,1.69],[-57.8,73,1.44,1.63],[-67,66.7,1.45,1.54],
-    [-67,64,2.1,.7],[-64,58,2.7,1.25],[-54,56,2,1.3],[-59,64,4,.38],
-    [-69,32,2.8,1.57],[-68,27,2.2,1.44],[-70,24,3,1.5],[-63,32,1.6,1.35],
-    [-61,28,1.8,1.35],[-62,21,1.8,1.21],[-69,18,3,1.43],[-74,27,2,1.6],
+    [-95,111,2,1.43],[-93,113,1.8,1.84],[-84,112,2.1,1.67],[-80,106,2.5,1.23],
+    [-92,111.8,1.15,1.69],[-85.8,111,1.44,1.63],[-95,102.7,1.45,1.54],
+    [-95,100,2.1,.7],[-92,94,2.7,1.25],[-82,92,2,1.3],[-87,100,4,.38],
+    [-96,32,2.8,1.57],[-95,27,2.2,1.44],[-97,24,3,1.5],[-90,32,1.6,1.35],
+    [-88,28,1.8,1.35],[-89,21,1.8,1.21],[-96,18,3,1.43],[-101,27,2,1.6],
     [-59,-25,2,1.2],[-51,-23,2.2,1.25],[-58,-34,2.1,.98],[37,61,2.8,1.23],
     [-58,-30,1.5,1.03],[-52,-28,1.42,.93],[-28,-9,3,1.16],[-24,-5,2.1,1.49],
     [-17,5,2.6,1.52],[3,4,2.7,1.51],[1,-6,3,1.72],
     [50,54,3,1.5],[39,48,2,1.16],[48,62,3.2,1.33],[44,24,2.2,.86],
     [44,-4,3,1.5],[57,-6,3,1.21],[48,-25,2.6,1.46],[61,-25,3.3,1.5],
-    [50,-41,2.6,1.42],[38,-43,2.6,1.61],[38,-51,2.8,1.45],[50,-54,2.8,1.53]
+    [50,-41,2.6,1.42],[38,-43,2.6,1.61],[38,-51,2.8,1.45],[50,-54,2.8,1.53],
+    [39,59,1.3,.76],[33,57,1.8,.82],[42,48,2.2,1.16],[37,44,1.9,1.54],
+    [38,39,2.28,1.3],[41,24,1.75,.93],[48,23,1.44,.68],[56,24,1.64,.95],
+    [45,-6,1.68,.85],[61,-26,2.1,1.4],[51,-29,2,.61],[58,-20,1.82,1.1],
+    [-95,106,1.35,1.32],[-81,106,1.52,1.1],[-94,111,1.8,1.8],[-85,111.4,1.15,1.42]
   ])verge(x,z,w,s);
   // At the low camp camera, individual pinnules follow the arch of each
   // frond. These tiny folded blades use real, two-sided geometry.
   {
     const leaves=new Batch(),F=rnd(421277);
     const step=(p,dir,length)=>p.clone().addScaledVector(dir,length);
-    const stems=cell(-62,74).limb;
+    const stems=cell(-88,112).limb;
     for(const [x,z,scale] of [
-      [-63.26,73.73,.76],[-62.68,73.67,.52],[-64.15,72.5,.79],
-      [-62.44,73.21,.37],[-58.21,73.56,.74],[-58.75,73.12,.53],
-      [-57.13,72.19,.85],[-57.67,71.95,.62],[-65.62,70.39,.67],
-      [-64.83,71.28,.73],[-65.46,68.56,.85],[-55.29,71.03,.72]
+      [-91.26,111.73,1.06],[-90.68,111.67,.82],[-92.15,110.5,1.12],
+      [-90.44,111.21,.67],[-86.21,111.56,.97],[-86.75,111.12,.67],
+      [-85.13,110.19,1.2],[-85.67,109.95,.62],[-93.62,106.39,.67],
+      [-92.83,107.28,.73],[-93.46,104.56,.85],[-83.29,107.03,.72],
+      [-94.05,29.16,1.02],[-94.48,28.52,1.06],[-95.14,28.21,.89],
+      [-90.06,28.92,.75],[-89.67,28.42,.87],[-89.34,27.63,.99]
     ]){
       const root=vec(x,height(x,z)-.031,z);
       for(let j=0;j<(snow?3:8);j++){
@@ -662,18 +821,111 @@ export function grove(scene,ctx){
           const l=.18*w*pow(sin(PI*u),.77)*(.79+.3*F()),b=.016*w*(1.24-u*.71);
           const rib=step(p,side,sign*l*.43).addScaledVector(v,l*.19).addScaledVector(UP,.018*w);
           const tip=step(p,side,sign*l).addScaledVector(v,l*.53).addScaledVector(UP,.032*w*sin(i*.33+j));
-          const start=leaves.p.length/3;
+          const start=leaves.count;
           const n=side.clone().cross(v).normalize();if(n.y<0)n.negate();
           const tint=leaf.clone().multiplyScalar(.55+.54*u+.19*F());
           const emit=(pt,r,val)=>leaves.put(pt,n.clone().addScaledVector(v,r).normalize(),tint.clone().multiplyScalar(val),0,0);
           emit(p,0,.47);emit(step(rib,v,b),.54,.81);emit(tip,0,1.22);emit(step(rib,v,-b),-.64,.58);
           emit(step(rib,n,.007*w),0,1.03);
-          for(let k=0;k<4;k++)leaves.idx.push(start+k,start+(k+1)%4,start+4);
+          for(let k=0;k<4;k++)leaves.tri(start+k,start+(k+1)%4,start+4);
         }
       }
     }
     leaves.emit(root,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),false,'营地前景 · 羽状蕨叶');
   }
+  // The cliffs are instanced asymmetric blocks. Probe from the open channel
+  // into the actual face, then bury the first rhizome segment in the hit.
+  // A missing shelf means no growth, never an unsupported ivy curtain.
+  function wallGarden(rocks,fall){
+    if(!rocks?.isInstancedMesh)return;
+    const stoneRay=new T.Raycaster(),hits=[];
+    const green=rgb(season===1?0x658f55:season===3?0xbccbc5:season===2?0x9c813a:0x99b54d);
+    function pocket(station,level,side,seed,pine=false){
+      const F=rnd(seed),leafRand=rnd(seed^80153);
+      const alongBank=fall&&side!==0;
+      const origin=alongBank?vec(rx(station),level,station):vec(station,level,fall?1:10);
+      const out=alongBank?vec(-side,0,0):vec(0,0,fall?1:-side),rim=alongBank?vec(0,0,1):vec(1,0,0);
+      stoneRay.set(origin,out.clone().negate());
+      hits.length=0;stoneRay.intersectObject(rocks,false,hits);
+      if(!hits.length||hits[0].distance>15||hits[0].distance<5.65)return;
+      const tip=hits[0].point,{limb,ivy,canopy,floor}=cell(tip.x,tip.z);
+      const p=tip.clone().addScaledVector(out,-.14);
+      const bark=rgb(pal.wood,.66),scale=.66+F()*.56;
+      const faceAngle=Math.atan2(out.z,out.x);
+      const offset=(u,v,h)=>p.clone().addScaledVector(out,u).addScaledVector(rim,v).addScaledVector(UP,h);
+      const leaf=green.clone().lerp(moss,.28+.28*F()).multiplyScalar(.9+F()*.75);
+      // A few wind-bent stems extend across the shadow and turn upwards to
+      // catch the light. Forks and the tips of each spray share endpoints.
+      if(pine){
+        const axis=[p,offset(.55,.14,.18),offset(.97,.29,.76),offset(1.46,.05,1.29),
+          offset(1.68,.31,1.97),offset(1.67,.14,2.72),offset(1.98,.13,3.11)];
+        sweep(limb,axis,[.23,.17,.143,.117,.079,.042,.006],8,bark,moss,snow,F());
+        for(let j=1;j<7;j++){
+          const drift=(j%2?-1:1)*(.68+F()*.65)*(1-j*.084);
+          const q=axis[j],elbow=q.clone().addScaledVector(rim,drift*.53).addScaledVector(out,.31).addScaledVector(UP,.18);
+          const end=elbow.clone().addScaledVector(rim,drift*.49).addScaledVector(UP,.28+F()*.18);
+          sweep(limb,[q,elbow,end],[.082-j*.01,.028,.003],5,bark,moss,snow,F());
+          for(let k=0;k<5;k++){
+            const size=1.53+F()*.84-.12*j,clr=leaf.clone().multiplyScalar(.51+F()*.54);
+            const c=elbow.clone().lerp(end,k*.25);
+            bough(canopy,c,F()*TAU,size,size*.6,.96+F()*.5,clr,k%2?1:-1);
+          }
+        }
+      }
+      // Moss seam, fern rosettes, then clustered trailing vines. Widths
+      // vary independently so no two hanging plants end in the same plane.
+      for(let k=0;k<5;k++){
+        const h=scale*(.33+.69*F()),a=faceAngle+PI/2+.73*(F()-.5);
+        const q=offset(.13+F()*.1,(F()-.5)*.4,F()*.11);
+        const crest=leaf.clone().multiplyScalar(.66+F()*.64);
+        card(floor,q,a,h*1.26,h*(snow?.42:1),.53+.84*F(),crest,
+          k%3?[.004,.505,.496,.996]:[.502,.502,.998,.998],.19);
+      }
+      const count=fall&&side<0?4:2;
+      for(let j=0;j<count;j++){
+        const length=min(level+(fall?-.12:9),.61+F()**1.53*(fall&&side<0?3.9:2.87));
+        const drift=(F()-.5)*1.13,pts=[p],radii=[.047];
+        for(let k=0;k<7;k++){
+          const u=k/6;
+          const drop=u*length;
+          const stem=offset(.29+.52*sqrt(u)+.11*sin(u*7+j),
+            drift*(.32+.68*u)+.09*sin(j+u*9),.04-drop);
+          pts.push(stem);radii.push(.033*(1-u)+.004);
+          if(snow&&k%3)continue;
+          const c=leaf.clone().multiplyScalar(.63+leafRand()*.53);
+          const w=scale*(.48+leafRand()*.48)*(1-.52*u);
+          if(k<6)bough(canopy,stem,faceAngle+1.55+leafRand()-.5,w,w*.94,.22+leafRand()*.56,c,k%2?-1:1);
+          if(j===0||fall&&side<0)for(let sign of [-1,1]){
+            sprig(ivy,stem,faceAngle+sign*(.76+leafRand()),.085+.17*leafRand(),-.51-.49*leafRand(),c,leafRand);
+          }
+        }
+        sweep(limb,pts,radii,3,bark,moss,snow,F());
+      }
+    }
+    if(fall){
+      // The wet western face carries the longest vines. A smaller eastern
+      // shelf holds a single bent tree above the spray. Leave the falls open.
+      const west=[[-7.9,5.3],[-7.2,5.1],[-6.7,8.2],[-4.2,3.2],[-3.4,3.47],[-2,7.6],
+        [-1.4,7.4],[.74,5.75],[1.4,5.32],[1.67,4.39],[3.24,2.36],[4.39,6.71]];
+      const east=[[-10.66,6.69],[-9.39,6.24],[-8.91,5.84],[-8.13,4.91],
+        [-7.53,7.76],[-6.83,7.52],[-6.09,2.56],[-5.41,3.34],[-4.14,6.11]];
+      west.forEach(([z,y],i)=>pocket(z,y,-1,1737+i*321));
+      east.forEach(([z,y],i)=>pocket(z,y,1,5961+i*547,i===1));
+      // Short upstream probes catch the return face of the east spur.
+      // Side probes alone would miss this recessed wall below the pine.
+      [[-8.82,4.65],[-8.34,4.51],[-7.05,3.78],[-5.68,6.2],[-5.28,5.87],[-4.74,2.55]]
+        .forEach(([x,y],i)=>pocket(x,y,0,734+i*313));
+    }else{
+      // No anchor, wedge or bridge station lies in the planted strips.
+      for(let i=0;i<25;i++){
+        const side=i%3?1:-1,x=30+i*1.88+sin(i*2.62);
+        if(abs(x-50)<4.5)continue;
+        pocket(x,-1.7+3.1*sin(i*3.23+.76),side,17394+i*167);
+      }
+    }
+  }
+  wallGarden(scene.getObjectByName('F06 rocks'),true);
+  wallGarden(scene.getObjectByName('F08 rocks'),false);
   // Hanging moss follows the rock lip down into the cleft. Keep the log
   // landing and both anchor stations clear, even when the bridge has fallen.
   const J=rnd(1849);
@@ -693,6 +945,7 @@ export function grove(scene,ctx){
     c.rock.emit(root,stone,true,'苔岩');
     c.canopy.emit(root,leaves,true,'透光林冠');
     c.floor.emit(root,meadow,false,'林下蕨草');
+    c.ivy.emit(root,blades,false,'林窗 · 附生藤叶与幼枝');
   }
   return root;
 }

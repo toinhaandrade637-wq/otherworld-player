@@ -2,8 +2,8 @@
 // Reads the same indexed geometry, planting, transforms and procedural textures.
 // The depth buffer is in positive view-space metres for both ortho and pinhole views.
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {smooth} from './layout.js'
-import {finish} from './cpu-finish.js'
+import {smooth} from './layout.js?v=20'
+import {finish} from './cpu-finish.js?v=20'
 
 const {min,max,abs,sqrt,floor,ceil,sin,cos}=Math
 const noise=new Float32Array(256*256)
@@ -33,7 +33,7 @@ export function raster(canvas){
  const info={render:{calls:0,triangles:0},reset(){this.render.calls=this.render.triangles=0}}
  const shadowMap={enabled:true,needsUpdate:true}
  // Vertex stride 10. Screen xy, eye depth, UV, linear albedo RGB, normal-light, normal-up.
- let v=new Float32Array(0),Z,albedo,frame,illum,lit,shade,W,H,season,env
+ let v=new Float32Array(0),ripple,Z,albedo,frame,illum,lit,shade,W,H,season,env
  let tex,threshold,water,seasonGray,ground
  function project(g,m,model,tone,cam){
   const attr=g.attributes,p=attr.position.array,n=attr.normal?.array,c=m.vertexColors?attr.color?.array:null,uv=attr.uv?.array
@@ -110,6 +110,7 @@ export function raster(canvas){
     if(tex&&!seasonGray){
      red*=tex.data[ix]**2/65025;green*=tex.data[ix+1]**2/65025;blue*=tex.data[ix+2]**2/65025
     }
+    ripple[i0]=0
     if(water){
      const xx=h*v[a+3]+f*v[b+3]+g*v[c+3],zz=h*v[a+4]+f*v[b+4]+g*v[c+4]
      const drop=smooth(-12.55,-11.65,zz)*(1-smooth(-9,-8.25,zz))
@@ -118,12 +119,14 @@ export function raster(canvas){
      const low=field(xx*.52,zz*.63-phase*.3)
      const mid=field(xx*2+low,zz*9+xx*.7-phase*3+low*2)
      const fine=field(xx*4+low,zz*22-phase*4+mid*1.7)
+     if(drop<.05&&season!==3)ripple[i0]=.04+fine*.92
      const spray=field(xx*19+mid,zz*2-phase*2.5)
      const froth=field(xx*6+mid,zz*31+low-phase*3.8)
      const lip=smooth(.46,.07,depth)*smooth(.46,.9,froth)
-     const streak=(.1+.53*spray*spray+.27*field(xx*2,zz+phase*.38))
+     const streak=(.055+.98*spray*spray+.27*field(xx*2,zz-phase*.38))*(.23+1.1*field(xx*.9,zz*.34))
      const glitter=max(0,.43*fine+.35*froth+.22*mid-.673)
-     const ripples=.11*low*low+.081*mid*mid+.44*lip+3.8*glitter*glitter
+     const spume=Math.exp(-abs(zz+8.13+mid)*1.35)*(.31+1.33*froth*froth)
+     const ripples=.053*low*low+.069*mid*mid+.59*lip+8.6*glitter*glitter+spume
      const white=season===3?.13+.09*mid:ripples+drop*streak
      red+=white*.83;green+=white*.94;blue+=white
     }
@@ -131,7 +134,7 @@ export function raster(canvas){
     illum[i0]=h*v[a+8]+f*v[b+8]+g*v[c+8]
     lit[i0]=water?1:h*v[a+9]+f*v[b+9]+g*v[c+9]
     if(ground&&!seasonGray&&(season===0||season===2)){
-     const x=(h*v[a+3]+f*v[b+3]+g*v[c+3])*6+60,z=(h*v[a+4]+f*v[b+4]+g*v[c+4])*6-65
+     const x=(h*v[a+3]+f*v[b+3]+g*v[c+3])*6+88,z=(h*v[a+4]+f*v[b+4]+g*v[c+4])*6-101
      if(abs(x)<18&&abs(z)<18){
       const slot=x*.49+(z+3.1)*.84,open=field(x*1.45+22,z*2)+field(x*4.81,z*5.61+3)*.42
       const pool=Math.exp(-.095*slot*slot-.006*(x*x+z*z))*(.27+.73*smooth(.53,.92,open))
@@ -165,7 +168,7 @@ export function raster(canvas){
   bounds.setFromProjectionMatrix(mvp)
   let previous=null
   scene.traverseVisible(o=>{
-   if(!o.isMesh||shade&&!o.castShadow)return
+   if(!o.isMesh||o.name==="云顶"||shade&&!o.castShadow)return
    const g=o.geometry,m=o.material
    if(!m?.visible||!g?.attributes.position)return
    water=!!g.attributes.bed
@@ -201,6 +204,34 @@ export function raster(canvas){
   const x=i/1800
   curve[i]=255*min(1,(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14))**.46
  }
+ // March the visible part of the camera ray through the same orthographic
+ // shadow atlas used on surfaces. A foreground leaf ends its ray immediately.
+ function scatter(pix,m,xx,yy,scale,s){
+  const stride=4,nx=Math.ceil(W/stride)+1,ny=Math.ceil(H/stride)+1
+  const fog=new Float32Array(nx*ny)
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const u=min(i*stride,W-1),v=min(j*stride,H-1)
+   const depth=min(39,Z[v*W+u])
+   if(depth<1)continue
+   const x=(u/W-.5)*xx,y=(.5-v/H)*yy
+   const sx=(m[0]*x+m[4]*y-m[8])*scale,sy=-(m[1]*x+m[5]*y-m[9])*scale,sz=-m[2]*x-m[6]*y+m[10]
+   const dt=depth/24
+   let path=0
+   for(let q=0;q<24;q++){
+    const d=(q+.21+.58*noise[(83*q+147*i+411*j)&65535])*dt
+    const a=floor(sx*d+m[12]*scale+size*.5),b=floor(sy*d-m[13]*scale+size*.5)
+    if(a<0||b<0||a>=size||b>=size||sz*d-m[14]>sunZ[a+b*size]+.066)continue
+    path+=dt*(1-d*.021)
+   }
+   fog[i+j*nx]=path*(.68+max(0,-sz)*.85)
+  }
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const i=y*W+x,u=(x>>2)+(y>>2)*nx,f=(x&3)*.25,g=(y&3)*.25
+   const k=i*4,veil=((1-g)*(fog[u]*(1-f)+fog[u+1]*f)+g*(fog[u+nx]*(1-f)+fog[u+nx+1]*f))
+   const light=min(veil,Z[i]*.7)*(s===0?1.72:s===2?1.48:.65)*max(0,1-pix[k+1]/236)
+   pix[k]+=light;pix[k+1]+=light*(s===0?.96:s===2?.82:1.1);pix[k+2]+=light*(s===0?.77:s===2?.65:1.35)
+  }
+ }
  let cameraZ
  function render(scene,cam,s,t){
   scene.updateMatrixWorld();cam.updateMatrixWorld()
@@ -212,7 +243,7 @@ export function raster(canvas){
    draw(scene,shadow,true)
    shadowMap.needsUpdate=false
   }
-  W=canvas.width;H=canvas.height;Z=cameraZ;Z.fill(Infinity)
+  W=canvas.width;H=canvas.height;Z=cameraZ;Z.fill(Infinity);ripple.fill(0)
   draw(scene,cam,false)
   const pix=frame.data,N=W*H
   const m=light.multiplyMatrices(shadow.matrixWorldInverse,cam.matrixWorld).elements
@@ -225,7 +256,13 @@ export function raster(canvas){
   for(let i=0;i<N;i++){
    const k=i*4,j=i*3,z=Z[i]
    pix[k+3]=255
-   if(!Number.isFinite(z)){pix[k]=sr;pix[k+1]=sg;pix[k+2]=sb;continue}
+   if(!Number.isFinite(z)){
+    const X=((i%W+.5)/W-.5)*xx,Y=(.5-((i/W|0)+.5)/H)*yy,e=cam.matrixWorld.elements
+    const alt=e[1]*X+e[5]*Y-e[9],az=e[0]*X+e[4]*Y-e[8]
+    const cloud=field(az*4,alt*28)*.43+field(az*13,alt*47)*.31+field(az*36,alt*128)*.2+field(az*107,alt*345)*.06
+    const over=smooth(-.088,.32,alt)*(.3+.7*smooth(.16,.8,cloud))
+    pix[k]=sr+6-96*over;pix[k+1]=sg+5-77*over;pix[k+2]=sb+2-34*over;continue
+   }
    let light=1
    if(shadowMap.enabled&&illum[i]>0){
     const x=((i%W+.5)/W-.5)*z*xx,y=(.5-((i/W|0)+.5)/H)*z*yy
@@ -237,8 +274,8 @@ export function raster(canvas){
                   g*((sunZ[n+size]>depth?1-f:0)+(sunZ[n+size+1]>depth?f:0))
     }
    }
-   const ambient=(.32+.148*lit[i])*(rain?.91:s===3?1.2:1)
-   const key=day*illum[i]*light
+   const ambient=(.26+.136*lit[i])*(rain?.91:s===3?1.2:1)
+   const key=day*illum[i]*light*(cam.position.y>36?.72:1.12)
    const red=albedo[j]*(ambient*br+key*sunColor.r)
    const green=albedo[j+1]*(ambient*bg+key*sunColor.g)
    const blue=albedo[j+2]*(ambient*bb+key*sunColor.b)
@@ -247,6 +284,29 @@ export function raster(canvas){
    pix[k+1]=fg*fogFactor+curve[min(8191,max(0,green*1800|0))]*v
    pix[k+2]=fb*fogFactor+curve[min(8191,max(0,blue*1800|0))]*v
   }
+  if(shadowMap.enabled&&!seasonGray&&cam.position.y<18&&s!==3){
+   const e=cam.matrixWorld.elements
+   for(let i=0;i<N;i++){
+    const d=Z[i],k=i*4
+    if(!ripple[i]||d>46)continue
+    const x=((i%W+.5)/W-.5)*xx,y=(.5-((i/W|0)+.5)/H)*yy
+    const up=e[1]*x+e[5]*y-e[9]
+    const dx=x-2*up*e[1],dy=y-2*up*e[5],dz=1+2*up*e[9]
+    for(let step=1;step<14;step++){
+     const u=step+noise[i&65535],t=.29*u+.169*u*u,h=d+dz*t
+     if(h<.3)break
+     const a=floor(W*(.5+(d*x+dx*t)/(xx*h)+.024*(ripple[i]-.5)))
+     const b=floor(H*(.5-(d*y+dy*t)/(yy*h)+.057*(ripple[i]-.5)))
+     if(a<0||a>=W||b<0||b>=H)break
+     const q=b*W+a
+     if(ripple[q]||Z[q]>h||Z[q]<d-.3)continue
+     const f=.11+.37*max(0,1-abs(up))**3
+     for(let c=0;c<3;c++)pix[k+c]+=(pix[q*4+c]-pix[k+c])*f
+     break
+    }
+   }
+  }
+  if(shadowMap.enabled&&!seasonGray&&cam.position.y<18)scatter(pix,m,xx,yy,scale,s)
   finish(pix,Z,W,H,s,t,cam,seasonGray)
   // Subpixel detail in distant leaf clusters and wet stone can alias on a small canvas.
   // Blend immediate neighbours in a separate pass to avoid directional smear.
@@ -268,7 +328,7 @@ export function raster(canvas){
    if(frame&&w===canvas.width&&h===canvas.height)return
    canvas.width=w;canvas.height=h
    frame=context.createImageData(w,h)
-   cameraZ=new Float32Array(w*h);lit=new Float32Array(w*h)
+   ripple=new Float32Array(w*h);cameraZ=new Float32Array(w*h);lit=new Float32Array(w*h)
    albedo=new Float32Array(3*w*h);illum=new Float32Array(w*h)
-  },dispose(){v=Z=lit=albedo=illum=frame=cameraZ=null},forceContextLoss(){}}
+  },dispose(){v=Z=ripple=lit=albedo=illum=frame=cameraZ=null},forceContextLoss(){}}
 }

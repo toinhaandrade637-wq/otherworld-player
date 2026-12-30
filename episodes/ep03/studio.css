@@ -118,3 +118,12 @@ body[data-mode=map] #plan{display:block;overflow:auto;padding-top:58px}
  #cmds button{font-size:11px}
  #seasons button{padding-inline:8px}
 }
+body.tour :is(#label,#reel,#readout),body.clean #ruler{display:none}
+#ruler{position:absolute;display:flex;align-items:center;gap:14px;bottom:max(var(--pad),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--edge);border-radius:14px;padding:10px 14px;width:min(750px,93vw);font-size:13px;z-index:4}
+#ruler button{flex:none;padding:5px 7px;color:var(--accent)}
+#metres{min-width:65px;flex:1;accent-color:var(--accent);cursor:ew-resize}
+#place{font-variant-numeric:tabular-nums}
+@media(max-width:635px){#ruler{flex-wrap:wrap;gap:5px;padding:8px}#metres{order:1;flex-basis:100%}#place{flex:1;font-size:11px}#ruler button{font-size:12px;padding:4px}}
+
+#view.premonition{filter:saturate(.54) contrast(1.08) brightness(1.18) hue-rotate(26deg)}
+#actions #tour{grid-column:1/-1;border:1px solid var(--edge);color:var(--accent)}

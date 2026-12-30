@@ -1,15 +1,15 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {height,clear,rx,mix,smooth,clamp} from './layout.js'
+import {height,clear,rx,mix,smooth,clamp} from './layout.js?v=20'
 // Reused sedimentary blocks. Unequal rings create a broken leading edge,
 // and a separate linear height / roughness map holds the smaller fractures.
 export function rockBatch(s,count){
- const g=new T.CylinderGeometry(.93,1,2,8,3),p=g.attributes.position
+ const g=new T.CylinderGeometry(.85,1,2,14,5),p=g.attributes.position
  const colours=[],rock=new T.Color(0xddd8ce)
  const cap=new T.Color(s===3?0xf1f6ff:s===2?0xb89d65:0x9dad6e)
  for(let i=0;i<p.count;i++){
   const x=p.getX(i),y=p.getY(i),z=p.getZ(i)
-  const a=Math.atan2(z,x),r=.88+.09*Math.sin(3*a+y*.38)+.055*Math.cos(5*a+1.67*y)
-  const h=.89*y+.051*x-.019*z+.031*Math.sin(x*5.6+z*4.1)
+  const a=Math.atan2(z,x),r=.91-.12*y**4+.12*Math.sin(3*a+y*.38)+.083*Math.cos(5*a+1.67*y)+.045*Math.sin(11*a-3*y)
+  const h=.88*y+.056*x-.049*z+.056*Math.sin(x*5.6+z*4.1)+.04*Math.cos(x*7+y*3-z*2.1)
   p.setXYZ(i,x*r+.08*y,h,z*r-.033*y)
   const col=rock.clone().lerp(cap,smooth(.16,.93,h)*(.84+.13*Math.sin(a*3.12)))
   colours.push(...col.multiplyScalar(.79+h*.23).toArray())
@@ -59,7 +59,7 @@ export function backlight(mat){
  mat.needsUpdate=true
 }
 // Moss is kept below shin height and grows into, rather than across, the departure line.
-export function detail(scene,s,r,facies){
+export function detail(scene,s,r,facies,rockRandom,ridgeRandom){
  const color=x=>new T.Color(x)
  const pos=[],col=[]
  function tri(a,b,c,f,k){
@@ -67,10 +67,10 @@ export function detail(scene,s,r,facies){
   col.push(f.r*.53,f.g*.53,f.b*.53,f.r*.78,f.g*.78,f.b*.78,f.r*k,f.g*k,f.b*k)
  }
  if(s!==3)for(let j=0;j<8700;j++){
-  const hx=j<3800?-60:j<6100?-65:j<7200?55:-55,hz=j<3800?65:j<6100?24:j<7200?-28:-29
+  const hx=j<3800?-88:j<6100?-92:j<7200?55:-55,hz=j<3800?101:j<6100?24:j<7200?-28:-29
   const a=r()*6.283,dis=12*Math.sqrt(r()),x=hx+Math.cos(a)*dis,z=hz+Math.sin(a)*dis
-  if(dis<1.2 || (hz===65&&Math.abs(dis-5)<.34)||Math.abs(x-rx(z))<8.5)continue
-  const h=height(x,z),v=dis<4.9&&hz===65?.05:.12
+  if(dis<1.2 || (hz===101&&Math.abs(dis-5)<.34)||Math.abs(x-rx(z))<8.5)continue
+  const h=height(x,z),v=dis<4.9&&hz===101?.05:.12
   const roots=smooth(-.98,.46,Math.sin(x*1.3+Math.sin(z*3))+Math.cos(z*1.32+x*.55))
   if(r()>.16+.83*roots)continue
   const m=clamp(.2+Math.abs(x-hx)*.4,.2,1),f=color(s===2?[0xb77926,0x957038,0x76452b][j%3]:s===1?0x537653:[0x9da948,0x708339,0x879c41,0x596d2d][j%4])
@@ -95,7 +95,8 @@ export function detail(scene,s,r,facies){
   const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));m.name='Forest floor · oxalis';m.receiveShadow=true;backlight(m.material);scene.add(m)
  }
  // Granite shelves and wet joints frame the fall. Leave the river and crest open.
- const count=425,rocks=facies?new T.InstancedMesh(facies.geometry,facies.material,count):rockBatch(s,count)
+ r=rockRandom
+ const count=725,rocks=facies?new T.InstancedMesh(facies.geometry,facies.material,count):rockBatch(s,count)
  let i=0
  const o=new T.Object3D()
  for(let a of [-1,1])for(let k=0;k<24;k++){
@@ -106,8 +107,10 @@ export function detail(scene,s,r,facies){
    if(clear(x,z)<2||Math.hypot(x+7,z-9)<4)continue
    o.position.set(x,y+.41*Math.sin(k+l),z+.34*Math.sin(l));o.rotation.set(.09*r(),r()*2.63,.17*r()-.085)
    o.scale.set(2.07+r()*.94,1.38+r()*.83,2.18+r()*1.31);o.updateMatrix()
+   const mossy=r()<.26,light=.82+r()*.64
+   if(x< -40&&z< -18&&y>6)continue
    rocks.setMatrixAt(i,o.matrix)
-   rocks.setColorAt(i++,color(s===3&&l===6?0xdde1e4:r()<.26?0x565b3d:0x494639).multiplyScalar(.7+r()*.57))
+   rocks.setColorAt(i++,color(s===3&&l===6?0xdde1e4:mossy?0x7b8649:0x656454).multiplyScalar(light))
   }
  }
  // Notches in the lip divide the sheet of water into separate channels.
@@ -124,22 +127,81 @@ export function detail(scene,s,r,facies){
   o.updateMatrix();rocks.setMatrixAt(i,o.matrix)
   rocks.setColorAt(i++,color(s===3?0x9ca3a0:0x59584b).multiplyScalar(.87+.22*Math.cos(x)))
  }
- rocks.count=i;rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks)
- // Distant ridges render only behind the working terrain.
- for(let j=0;j<3;j++){
-  const pts=[],c=[],idx=[],n=184
-  for(let i=0;i<=n;i++){
-   const a=i/n*Math.PI*2,radius=164+j*39+10*Math.cos(9*a)
-   const h=29+17*j+Math.sin(a*9+j)*10+9*Math.sin(6*a+j)+4*Math.sin(18*a+j)+4*r()
-   for(let k=0;k<3;k++){
-    const d=radius+k*14
-    pts.push(d*Math.sin(a),k===0?-6:k===1?h*.68:h,d*Math.cos(a))
-    c.push(...color([0x475f4b,0x294651,0x796145,0xb6c4c9][s]).multiplyScalar(.68+.5*r()).toArray())
-    const q=i*3+k
-    if(k<2&&i<n)idx.push(q,q+1,q+4,q,q+4,q+3)
-   }
-  }
-  const geom=new T.BufferGeometry();geom.setIndex(idx);geom.setAttribute('position',new T.Float32BufferAttribute(pts,3));geom.setAttribute('color',new T.Float32BufferAttribute(c,3))
-  scene.add(new T.Mesh(geom,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})))
+ // Heavy talus packed into the foot of the ledges, with just a few
+ // exposed upstream faces. They are fixed rather than following water level.
+ for(let k=0;k<245;k++){
+  const z=-11.7+r()*19,bank=k%2?1:-1,t=k%9===0
+  const x=rx(z)+bank*(t?2.2+r()*5.3:7.6+r()*3.4)
+  const w=t?.23+r()**3*.84:.27+r()**2*1.68
+  const y=(z<-9.9?.16:.025)+r()*.33
+  o.position.set(x,y,z);o.scale.set(w,.58+w*.47,w*(.71+r()*.84))
+  o.rotation.set(-.42+r()*.84,r()*3,.48-r()*.91);o.updateMatrix()
+  rocks.setMatrixAt(i,o.matrix)
+  rocks.setColorAt(i++,color(s===3?0xa6b1ad:k%5===0?0x777948:0x615f50).multiplyScalar(.68+r()*.71))
  }
+ rocks.name='F06 rocks';rocks.count=i;rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks)
+ watershed(scene,s,ridgeRandom)
+}
+
+// Nested drainage basins, not a set of vertical cyclorama walls. The main
+// channel cuts through the first two ridges north of the working watercourse.
+function watershed(scene,s,r){
+ const land=new T.Color([0x43552e,0x233e42,0x80613a,0xadbcc2][s])
+ const bare=new T.Color([0x777768,0x4a5660,0x826647,0x707c85][s])
+ const seed=Float32Array.from({length:16384},r)
+ function n(x,y){
+  const u=Math.floor(x),v=Math.floor(y),f=smooth(0,1,x-u),g=smooth(0,1,y-v)
+  const at=(x,z)=>seed[(x&127)+((z&127)<<7)]
+  return mix(mix(at(u,v),at(u+1,v),f),mix(at(u,v+1),at(u+1,v+1),f),g)
+ }
+ const grain=new Uint8Array(512*512*4)
+ for(let i=0;i<grain.length;i+=4){
+  const x=(i>>2)%512/512,z=(i>>11)/512
+  const crown=n(x*128,z*128),v=n(x*32,z*32)*.53+crown*.29+r()*.18
+  const f=clamp(86+v*211+(crown-n(x*128+.56,z*128+.45))*99,36,255)
+  grain.set([f,f,f*.97,255],i)
+ }
+ const tex=new T.DataTexture(grain,512,512)
+ tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.minFilter=T.LinearMipmapLinearFilter
+ tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.colorSpace=T.SRGBColorSpace;tex.needsUpdate=true
+ const mat=new T.MeshLambertMaterial({map:tex,side:T.DoubleSide,vertexColors:true})
+ for(let tile=0;tile<16;tile++){
+  const pos=[],idx=[],col=[],uv=[],nx=68,rows=55
+  for(let j=0;j<=rows;j++)for(let k=0;k<=nx;k++){
+   const u=(tile+k/nx)*Math.PI/8,h=j/rows
+   const d=145+620*h*h+95*h
+   const x=d*Math.sin(u),z=d*Math.cos(u)
+   const cut=smooth(8,43+38*h,Math.abs(x+40+21*Math.sin((z+150)*.023)))
+   const neck=.27+.73*mix(cut,1,smooth(-550,-200,z)*smooth(-200,20,z)+smooth(-255,-598,z))
+   const fold=n(x*.014,z*.014),small=n(x*.037,z*.037),fine=n(x*.18,z*.18)
+   const shade=n(x*.073,z*.073),a=n(x*.004,z*.004)
+   const peaks=14+(.5+.88*h)*(57*fold+42*a+14*small+6*shade+3.1*fine+16*Math.sin(u*11+h*14))
+   const y=mix(-40,neck*peaks*(.53+.47*h)+7.5*(n(x*1.5,z*1.5)-.5)+5*shade,smooth(0,4,j))
+   pos.push(x,y,z);uv.push((x-.53*y)/245,(z-.21*y)/245)
+   const c=land.clone().lerp(bare,smooth(.53,.87,fold)*small)
+   c.multiplyScalar(.41+.42*fold+.39*shade+.31*fine+.15*n(x*.65,z*.65))
+   col.push(c.r,c.g,c.b)
+   const l=j*(nx+1)+k
+   if(k<nx&&j<rows)idx.push(l,l+nx+1,l+1,l+1,l+nx+1,l+nx+2)
+  }
+  const g=new T.BufferGeometry()
+  g.setIndex(idx);g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals()
+  const mesh=new T.Mesh(g,mat);mesh.name='分水岭 · '+tile;scene.add(mesh)
+ }
+ // Sky gradient and stratified cloud gaps. The software path evaluates the
+ // same dome as a background, without putting a far plane in the walk view.
+ const dome=new T.SphereGeometry(1200,112,44),p=dome.attributes.position,hues=[]
+ const overcast=new T.Color([0xf7f5da,0x91b1c1,0xfce2bf,0xf1f3f5][s])
+ const blue=new T.Color([0x90adba,0x334b5c,0x9dabbe,0x91abbc][s])
+ for(let i=0;i<p.count;i++){
+  const x=p.getX(i)/1200,y=p.getY(i)/1200,z=p.getZ(i)/1200
+  const mass=.53*n(x*4+z*2,y*27)+.28*n(x*10,y*62)+.19*n(z*32,y*107)
+  const f=smooth(-.11,.37,y)*(.26+.74*smooth(.17,.79,mass))
+  const c=overcast.clone().lerp(blue,f).multiplyScalar(s===1?.78:1.22)
+  hues.push(c.r,c.g,c.b)
+ }
+ dome.setAttribute('color',new T.Float32BufferAttribute(hues,3))
+ const sky=new T.Mesh(dome,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,depthWrite:false,fog:false}))
+ sky.name='云顶';sky.renderOrder=-1;scene.add(sky)
 }

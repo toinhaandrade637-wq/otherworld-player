@@ -1,6 +1,6 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {smooth} from './layout.js'
-import {actor,teams} from './score.js'
+import {smooth} from './layout.js?v=20'
+import {actor,teams} from './score.js?v=20'
 const V=(...a)=>new T.Vector3(...a)
 const silver=0xc4ccc8,black=0x1a1c21,sole=0x26262a
 // Jacket, trousers, trim, hair, skin. Cast order follows score.js.
@@ -232,28 +232,34 @@ export function crew(scene){
   }
   return (t,poses,st)=>{
    const a=poses?.[i]||actor(t,i),move=a.moving?1:0,reach=a.target?(a.reach||0):0
-   const pace=(a.d??t)*4.35
+   const pace=(a.stride??a.d??t)*4.35
    body.position.set(a.x,a.y+.006,a.z);shade.position.set(a.x,a.y+.021,a.z)
    body.rotation.y=a.theta
+   const local=(x,y,z)=>{
+    const dx=x-a.x,dz=z-a.z,c=Math.cos(a.theta),s=Math.sin(a.theta)
+    return V(dx*c-dz*s,y-a.y,dx*s+dz*c)
+   }
    let contact
    if(reach>0){
     const [x,y,z]=a.target
-    body.rotation.y=Math.atan2(x-a.x,z-a.z)
-    contact=V(0,y-a.y,Math.hypot(x-a.x,z-a.z))
+    contact=local(x,y,z)
    }
    const bend=contact?reach*smooth(1.27,.21,contact.y):0
-   const lean=bend*1.03+reach*.26+.13*move
-   const hip=.89-.415*bend-.068*reach-.038*move+.025*move*Math.sin(pace*2)
-   trunk.rotation.x=lean;trunk.position.set(0,hip,-.1*bend)
+   const lean=bend*.62+reach*.20+.12*move
+   const hip=.89-.474*bend-.061*reach-.038*move+.025*move*Math.sin(pace*2)
+   trunk.rotation.x=lean;trunk.position.set(0,hip,-.19*bend)
    for(const {upper,lower,end,side,leg} of limbs){
     const f=side*move*Math.sin(pace),up=Math.max(0,-side*Math.cos(pace))*move
-    const source=leg?V(side*.097,hip,-.1*bend):V(side*.214,hip+.463*Math.cos(lean),.463*Math.sin(lean)-.1*bend)
+    const source=leg?V(side*.097,hip,-.19*bend):V(side*.214,hip+.463*Math.cos(lean),.463*Math.sin(lean)-.19*bend)
     const hand=V(side*.281,source.y-.635+.08*Math.abs(f),.13-f*.28)
-    if(contact)hand.lerp(contact.clone().add(V(.064*side,0,-.01)),reach)
+    const single=['signal','pull','touch','press','pass'].includes(a.pose)
+    if(contact&&(!single||side===1))hand.lerp(contact.clone().add(V(single?0:.064*side,0,-.01)),reach)
+    else if(contact)hand.lerp(V(-.4,source.y-.51,-.18),reach)
+    if(a.pose==='preview'&&side===1)hand.lerp(V(-.065,1.28,.346),poses?1:smooth(129,129.56,t)*(1-smooth(132.6,133.2,t)))
     const dest=leg?V(side*.126,.067+.129*up,.278*f):hand
     if(leg&&side===-1&&a.footTarget){
       const [fx,fy,fz]=a.footTarget
-      dest.lerp(V(a.x-fx,fy-a.y+.066,a.z-fz),a.footReach??reach)
+      dest.lerp(local(fx,fy+.066,fz),a.footReach??reach)
     }
     const L=leg?.423:.349,delta=dest.clone().sub(source),D=Math.min(delta.length(),2*L-.00001)
     delta.normalize();dest.copy(source).addScaledVector(delta,D)

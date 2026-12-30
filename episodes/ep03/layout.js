@@ -1,13 +1,13 @@
 // All stations in metres. Triples here are x,z,finished floor. North = -Z.
 export const paths = {
-  camp:[[-60,65,4],[-60,56,4],[-66,47,4.25],[-68,41,4.3],[-65,30,4],[-65,24,4]],
-  gate:[[-65,24,4],[-61,13,4.8],[-54,5,5.4],[-58,-10,6.5],[-55,-23,7.7],[-55,-32,8],[-51.9,-33,8]],
-  bypass:[[-65,24,4],[-77,13,5],[-81,1,6.3],[-78,-20,7],[-69,-34,8],[-59,-35,8],[-55,-32,8]],
-  shore:[[-65,24,4],[-60,26,4],[-46,32,3.9],[-34,44,3.5],[-19,46,3.25],[-8,48,2.9],[8,51,2.45],[14,51,2.45]],
+  camp:[[-88,101,4],[-88,88,4],[-91,79,4.56],[-98,69,5.6],[-100,61,6.16],[-97,53,5.94],[-91,45,5.34],[-90,37,4.74],[-92,30,4],[-92,24,4]],
+  gate:[[-92,24,4],[-90,14,4.55],[-83,7,5.3],[-77,4,5.92],[-68,3,6.12],[-60,-3,6.4],[-57,-12,6.85],[-55,-23,7.7],[-55,-32,8],[-51.9,-33,8]],
+  bypass:[[-92,24,4],[-101,16,4.7],[-108,1,6.28],[-107,-13,7.72],[-98,-25,8.7],[-84,-30,8.2],[-73,-32,8.04],[-64,-35,8],[-55,-32,8]],
+  shore:[[-92,24,4],[-87,26,4],[-77,32,4.6],[-60,33,5.41],[-45,37,5.2],[-34,44,4.45],[-25,47,3.64],[-17,47,3.22],[-8,48,2.9],[8,51,2.45],[14,51,2.45]],
   pontoon:[[14,51,2.45],[32,51,2.45]],
   ford:[[14,51,2.45],[12,59,1.4],[16,65,.45],[23,66,.25],[30,64,.45],[36,58,1.3],[38,54,1.35]],
   bank:[[32,51,2.45],[38,54,1.35],[41,55,1]],
-  climb:[[41,55,1],[47,47,1.5],[54,39,2.3],[55,31,2.8],[50,24,3],[50,21,3]],
+  climb:[[41,55,1],[48,50,1.75],[59,49,2.65],[65,45,3.45],[68,38,4.1],[65,32,4],[59,29,3.6],[54,28,3.18],[50,24,3],[50,21,3]],
   log:[[50,21,3],[50,-1,3]],
   ledge:[[50,-1,3],[50,-7,3.25],[56,-15,4.0],[54,-25,5],[54,-30,5]],
   tower:[[54,-30,5],[49,-38,5.4],[43,-46,6],[44,-55,7],[44,-60,7],[44,-65,7]],
@@ -20,7 +20,7 @@ export const routes = [
 ]
 export const ids=['01','02','04','05','06','07','08','09','10']
 export const names=['森林全貌','巨树营地','疯长花谷','水闸与春祭坛','瀑布河谷','河岸与夏祭坛','巨树峡谷','峡谷高地','中央钟塔']
-export const stations=[[0,0],[-60,65],[-65,24],[-55,-32],[-15,-8],[44,56],[50,10],[54,-30],[44,-66]]
+export const stations=[[0,0],[-88,101],[-92,24],[-55,-32],[-15,-8],[44,56],[50,10],[54,-30],[44,-66]]
 export function trace(keys){
  const out=[]
  for(const k of keys){
@@ -60,17 +60,23 @@ export function rx(z){
 }
 export function waterBase(z){return 6.45*(1-smooth(-12,-9,z))+.5*(1-smooth(-38,-12,z))}
 export function cut(x,z){return Math.min(x-14,z+1,21-z)}
-const pads=[[-60,65,4,10.6],[-65,24,4,6],[-55,-32,8,6],[44,56,1,6],[50,23,3,3],[50,-3,3,3],[55,-30,5,5.5],[44,-66,7,13]]
+const pads=[[-88,101,4,13.7],[-92,24,4,6],[-55,-32,8,6],[44,56,1,6],[50,23,3,3],[50,-3,3,3],[55,-30,5,5.5],[44,-66,7,13]]
 const sections=Object.entries(paths).filter(([k])=>k!=='log'&&k!=='pontoon')
+// Packed segment data is shared by all 160801 terrain samples and ground cover.
+const grades=sections.flatMap(([k,line])=>line.slice(1).map(([x,z,y],i)=>{
+ const [a,b,h]=line[i],dx=x-a,dz=z-b
+ return {a,b,h,dx,dz,dy:y-h,inv:1/(dx*dx+dz*dz),radius:k==='ridge'||k==='bypass'?1.3:2.35}
+}))
 function road(x,z){
  let best=500,y=2
- for(let i=0;i<sections.length;i++){
-   const [k,line]=sections[i],[d,v]=nearest(line,x,z),r=d-(k==='ridge'||k==='bypass'?1.3:2.35)
-   if(r<best){best=r;y=v}
+ for(let i=0;i<grades.length;i++){
+   const q=grades[i],a=x-q.a,b=z-q.b,t=clamp((a*q.dx+b*q.dz)*q.inv)
+   const r=Math.sqrt((a-t*q.dx)**2+(b-t*q.dz)**2)-q.radius
+   if(r<best){best=r;y=q.h+t*q.dy}
  }
- for(const [a,b,h,r] of pads){
-  const d=Math.sqrt((a-x)**2+(b-z)**2)-r
-  if(d<best){y=h;best=d}
+ for(let i=0;i<pads.length;i++){
+  const p=pads[i],d=Math.sqrt((p[0]-x)**2+(p[1]-z)**2)-p[3]
+  if(d<best){y=p[2];best=d}
  }
  return [best,y]
 }
@@ -78,8 +84,11 @@ export const clear=(x,z)=>road(x,z)[0]
 export const wet=(x,z)=>Math.abs(x-rx(z))<10||cut(x,z)>-1
 export function height(x,z,c=road(x,z)){
  const dis=Math.abs(x-rx(z)),f=Math.sin(x*.19+z*.08)*Math.sin(.16*z)+.27*Math.cos(.55*x-.16*z)+.09*Math.sin(x*1.22+z*.35)
- const rim=smooth(75,155,Math.max(Math.abs(x),Math.abs(z)))
+ const rim=smooth(96,158,Math.max(Math.abs(x),Math.abs(z)))
  let h=4.8+f*1.6+2.6*Math.sin(.08*x-.02*z)*Math.sin(.097*z)+rim*(22+10*Math.sin(.085*x)*Math.sin(.062*z))
+ // A saddle above the bend blocks the straight sightline to the floodplain.
+ // Keep the floor constraints below last so contours meet the route rather than cut through it.
+ h+=smooth(26,5,Math.hypot(x+71,z-57))*12+smooth(20,6,Math.hypot(x+90,z+10))*8
  h+=smooth(30,54,x)*smooth(-10,-70,z)*2.7
  h+=smooth(12,20,dis)*(1-smooth(20,32,dis))*(1-smooth(0,23,Math.abs(z+12)))*10
  const riverbed=waterBase(z)-1.8+smooth(3.8,10.6,dis)*3.2+.36*f
@@ -87,8 +96,8 @@ export function height(x,z,c=road(x,z)){
  if(x>31&&x<53&&z>47&&z<68)h=mix(h,1.12+.2*f,smooth(31,35,x)*smooth(53,48,x)*smooth(47,54,z)*smooth(68,60,z))
  h=mix(h,c[1]+.025*f,smooth(4.8,0,c[0]))
  if(c[0]<-.1)h=c[1]
- const ch=cut(x,z)
- if(ch>-.05)h=mix(h,-12+f*1.3,smooth(-.05,1.25,ch))
+ const ch=Math.min(cut(x,z),118-x+7*Math.sin(z*.53))
+ if(ch>-.05)h=mix(h,-24+f*2.65,smooth(-.05,1.65+.46*f,ch))
  if((x-50)**2<12 && (Math.abs(z-21)<.02||Math.abs(z+1)<.02))h=3
  return h
 }

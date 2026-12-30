@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>时间循环森林 · 人间乐园 EP03</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css"></head>
+<title>时间循环森林 · 人间乐园 EP03</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css?v=20"></head>
 <body data-mode="model">
 <header>
  <button id="menu" aria-controls="drawer" aria-expanded="false" title="打开场景菜单"><i></i>人间乐园<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button>
@@ -8,7 +8,7 @@
   <nav id="modes"><button data-mode="model">三维勘景</button><button data-mode="map">动线总图</button><button data-mode="drill">机关联排</button></nav>
   <div id="actions">
    <button id="timeline">剧情排演</button><button id="cast">六人走位</button>
-   <button id="walk">步行</button><button id="track">跟随队伍</button>
+   <button id="tour">人眼走线</button><button id="walk">自由步行</button><button id="track">跟随队伍</button>
    <button id="closeup">细部机位</button><button id="reset">机位复位</button>
    <button id="solo">跟随林序</button><button id="shade">灰模对照</button>
    <button id="tier">切至流畅</button><button id="photo">保存 PNG</button>
@@ -28,6 +28,11 @@
  <div id="shots" hidden></div>
  <button class="hud" id="reel" aria-label="剧情排演" title="展开剧情与走位"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9"/><path d="M9 7l6 4-6 4z"/></svg>排演</button>
 </main>
+<section id="ruler" hidden aria-label="人眼走线">
+ <button id="stride">行走</button><output id="place"></output>
+ <input id="metres" type="range" aria-label="路线距离（米）" step="any" min="0" value="0">
+ <button id="branch">切到林序</button><button id="endTour" aria-label="退出人眼走线">×</button>
+</section>
 <section id="console" hidden>
 <div class="controls"><b id="stamp"></b><span id="phase"></span>
 <button id="switchView">三维视角</button><select id="rate" aria-label="联排倍速"><option>1×</option><option>4×</option><option selected>12×</option><option>24×</option></select><button id="hold">暂停</button></div>
@@ -37,4 +42,4 @@
 <button id="restore" hidden>返回界面　H</button>
 <div id="toast" role="status" hidden></div>
 <dialog id="book"><button class="cross" aria-label="关闭" id="exit">×</button><div id="notes"></div></dialog>
-<script type="module" src="main.js?v=11"></script></body></html>
+<script type="module" src="main.js?v=20"></script></body></html>

@@ -1,14 +1,14 @@
 // EP03 director rehearsal. Coordinates in layout order (x, z, walking height).
 // Score is a reference performance. In this module changes are committed by contact,
 // never inferred from the jump cuts or timestamp of that performance.
-import {paths,trace,length,sample,dist,clamp,smooth,height} from './layout.js'
-import {teams,seasonText,allowed,state as opening,clock} from './score.js'
+import {paths,trace,length,sample,dist,clamp,smooth} from './layout.js?v=20'
+import {teams,seasonText,allowed,state as opening,clock,wheelGrip,footing} from './score.js?v=20'
 
 // Staging value only. The script specifies the 45 s rescue, not the speed of ice.
 const frostWindow=20
 const all=[0,1,2,3,4,5], five=all.slice(1)
 const instructions={
- start:'十秒准备',gate:'六人前往水闸',turn:'林序转动铜轮',spring:'周之之按嫩芽石',
+ start:'十秒准备',gate:'六人前往水闸',turn:'林序预见五秒后转动铜轮',spring:'周之之按嫩芽石',
  split:'花谷分队',vent:'林序踏杆卸压',copy:'程希重塑 · 陈默登记',raft:'五人搭浮桥',
  cross:'五人渡河',close:'林序关闸',drain:'退水 · 林序沿石脊返回',summer:'周之之按雨滴石',
  ford:'涉浅滩到南岸',fall:'风倒巨树 · 程希递楔',ahead:'五人先过桥',tie:'林序绑绳后过桥',
@@ -45,16 +45,18 @@ const wrong={
  pull:['enter','林序还在压绳结，其他五人进塔无法完成判定。'],
  enter:['turn','水闸已经关闭。所有人都要跨过塔门。']
 }
-const gateStand=[-51.02,-33.39,8],springStone=[-55,-34.57,9.19],rainStone=[44,56.43,2.19],leafStone=[57,-29.57,6.19]
-const wheel=[-51,-34,9.05],lever=[-51.74,-33.49,8.2],chip=[13.81,51.19,2.81],anchor=[50.45,-.72,3.017]
-const southStands=[[52.61,24.54,3],[49.93,24.81,3],[51.71,26.16,3],[50.52,26,3],[52.14,27.34,3],[49.01,27.83,3]]
-const west=[[0,0,0],[13.53,50.5,2.45],[13.4,51.58,2.45],[12.49,51.34,2.45],[11.63,50.54,2.45],[11.37,51.64,2.45]]
-const high=[[55.2,-30.31,5.32],[52.99,-31.12,5],[55.93,-28.15,5.32],[52.93,-29.78,5],[55.08,-27.04,5],[52.88,-28.6,5]]
+const gateStand=[-51.47,-33.44,8],springStone=[-55,-34.57,9.19],rainStone=[44,56.43,2.19],leafStone=[57,-29.57,6.19]
+const wheel=[-51.46,-33.96,9.49],lever=[-51.74,-33.49,8.2],chip=[11.67,51.08,3.05],anchor=[50.45,-.72,3.12]
+const work=[null,[13.84,51.14,2.95],chip,[11.67,51.08,2.98],[9.99,51.48,2.95],[8.87,51.48,2.95]]
+const southStands=[[52.61,24.54,3],[50.02,24.81,3],[51.71,26.16,3],[50.52,26,3],[52.14,27.34,3],[49.01,27.83,3]]
+const west=[null,...five.map(i=>[13.35-1.12*(i-1)-(i===1?.06:0),i>3?50.93:51,2.45])]
+const high=[[55.2,-30.31,5.32],[52.99,-31.12,5],[55.93,-28.15,5.32],[52.93,-29.78,5],[55.32,-27.04,5],[52.88,-28.6,5]]
 const east=[[38.8,53.95,1.23],[42.4,57.5,1.2],[41.5,53.01,1],[40.4,57.45,1],[40.45,54.56,1.1],[38.2,56.42,1.2]]
-const justNorth=[[50.44,-.21,3],[49.64,-1.43,3],[50.35,-3.24,3],[49.68,-5.44,3],[50.4,-2.04,3],[49.71,-4.27,3]]
+const justNorth=[[50.44,-.21,3],[49.64,-1.43,3],[50.51,-3.66,3],[49.68,-5.44,3],[50.4,-2.04,3],[49.56,-2.61,3]]
 const holderPoint=[49.05,24,3.91]
+const rescueLanes={0:[50.29,23.42,3],4:[49.06,26.05,3]}
 const position=a=>[a.x,a.z,a.y]
-const actorAt=(i)=>({name:teams[i],x:-60+(i%2?-.58:.58),z:65+(Math.floor(i/2)-1)*1.05,y:4,d:0,
+const actorAt=(i)=>({name:teams[i],x:paths.camp[0][0]+(i%2?-.58:.58),z:paths.camp[0][1]+(Math.floor(i/2)-1)*1.05,y:4,d:0,
  theta:Math.PI,moving:false,inside:false,pose:'idle',target:null,reach:0})
 const entered=a=>a.z<=-60.38+1e-8&&Math.abs(a.x-44)<=1.6&&a.y>=6.97
 
@@ -79,7 +81,7 @@ export function createDrill(){
   if(s===3)return fail('24:00 终钟。只有 '+actors.filter(a=>a.inside).length+' 人入塔，挑战失败。')
   if(st.lights<=s)return fail(clock(st.time)+' 钟响。'+seasonText[s]+'祭坛未亮，挑战失败。')
   st.season++;st.cue=[0,3,6,8][st.season];st.open=st.season===3&&st.lights===3
-  stage=0;actors=all.map(actorAt);st.pass=0;shot=1;detail=false
+  stage=0;actors=all.map(actorAt);st.pass=0;st.impact=0;shot=1;detail=false
   busy=false;queue=[];active=''
   message=seasonText[st.season]+'季开始，六人回营，签到清零。'+['','闸开，花根已冲开。','闸闭，低水位与靠岸浮桥保留。','三灯已亮，树桥加固，钟塔开放。'][st.season]
  }
@@ -88,24 +90,22 @@ export function createDrill(){
  }
  // Commands are queues of metric polylines and timed interactions. Paths may split per actor.
  function sole(x,z){
-  if(st.floating&&st.drop===0&&x>=14&&x<=32&&Math.abs(z-51)<=.95)return 2.45
-  if(st.fallen&&z<21&&z>-1&&Math.abs(x-50)<1.1)return 3
-  for(const [ax,az,h,first] of [[-55,-35,8,0],[44,56,1,1],[57,-30,5,2]]){
-   const d=Math.hypot(x-ax,z-az)
-   if(st.season>=first&&d<2.58)return h+(d<1.86?.316:d<2.22?.199:.082)
-  }
-  const ground=height(x,z)
-  return st.season===3&&z>=59&&z<=68&&x>=13&&x<=32?Math.max(ground,.27):ground
+  return footing(x,z,st.season,st.floating&&st.drop===0,st.fallen,st.sag)
+ }
+ function gesture(i,target,pose,reach){
+  const a=actors[i]
+  face(a,target);a.pose=pose;a.reach=reach
  }
  function phase(duration,view,run,end=()=>{},close=false){
   queue.push({duration,view,run,end,close,spent:0})
  }
  function walk(ids,route,goals,speed,view,order=ids){
   let tracks
+  const approachFord=active==='ice'||active==='ford'
   const prepare=()=>{
    tracks=ids.map(i=>{
     const source=position(actors[i]),raw=typeof route==='function'?route(i):route
-    const points=[source],side=i%2?.415:-.415
+    const points=[source],side=(i%2?1:-1)*(approachFord?.51:.415)
     for(let j=0;j<raw.length;j++){
      const [x,z,y]=raw[j],p=raw[Math.max(0,j-1)],q=raw[Math.min(j+1,raw.length-1)]
      const theta=raw.length===1?Math.PI:Math.atan2(q[0]-p[0],q[1]-p[1])
@@ -116,7 +116,7 @@ export function createDrill(){
     const goal=goals?.[i]
     if(goal&&dist(points.at(-1),goal)>.001)points.push(goal)
     const rank=Math.max(0,order.indexOf(i))
-    return {i,points,d0:actors[i].d,total:Math.max(0,length(points)-(goal?0:order.slice(0,rank).filter(k=>k%2===i%2).length*1.16)),delay:rank*.71+(active==='bridge'&&i===0?1.33:active==='bridge'&&i===1?1.08:0)}
+    return {i,points,d0:actors[i].d,total:Math.max(0,length(points)-(goal?0:order.slice(0,rank).filter(k=>k%2===i%2).length*1.16)),delay:rank*(approachFord?.80:.71)+(active==='bridge'&&i===0?1.33:active==='bridge'&&i===1?1.08:0)}
    })
    return Math.max(.05,...tracks.map(a=>a.total/speed+a.delay))
   }
@@ -129,6 +129,10 @@ export function createDrill(){
     }
     a.moving=d>0&&d<total;a.pose=a.moving?'walk':'idle'
    }
+   if(active==='bridge'){
+    st.sag=smooth(1.1,-.58,actors[4].z)
+    for(const a of actors)a.y=sole(a.x,a.z)
+   }
    st.pass=actors.filter(a=>a.inside).length
   })
  }
@@ -136,10 +140,14 @@ export function createDrill(){
   phase(duration,view,u=>{
    const a=actors[i]
    const arm=Math.hypot(a.x-target[0],a.z-target[1])
-   if(arm>.91||Math.abs(target[2]-a.y)>1.62||i===st.out){
+   if(arm>.70||Math.abs(target[2]-a.y)>1.62||i===st.out){
     fail(teams[i]+' 没有到达操作位，本次排演中止。');return
    }
    face(a,target);a.pose=pose;a.reach=smooth(0,.22,u)*smooth(1,.88,u);animate(u)
+   if(target===wheel){
+    const [x,y,z]=wheelGrip(st.lift)
+    face(a,[x,z,y])
+   }
    if(target===lever){
     a.pose='pedal';a.theta=Math.PI;a.footReach=st.pedal=a.reach
     a.footTarget=[target[0],8.238-.078*a.reach,target[1]];a.target=null;a.reach=0
@@ -199,42 +207,61 @@ export function createDrill(){
     break
    }
    case 'turn':
-    contact(0,wheel,'turn',11,3,()=>{st.roots=true;st.gate=true;st.lift=1;st.skills[0]--},u=>{st.lift=smooth(.18,.93,u);st.gate=st.lift>.01},true);break
+    st.skills[0]--
+    phase(5,3,()=>{st.preview=true;actors[0].pose='preview'},()=>{st.preview=false},true)
+    contact(0,wheel,'turn',11,3,()=>{st.roots=true;st.gate=true;st.lift=1},u=>{st.lift=smooth(.18,.93,u);st.gate=st.lift>.01},true);break
    case 'spring':
-    approach(1,[-55,-33.98,8.32],3)
+    approach(1,[-55,-34.02,8.32],3)
     contact(1,springStone,'press',2,3,()=>{st.lights=1;st.cue=2});break
    case 'split':
     walk(all,paths.camp,null,2.1,2)
-    walk(all,i=>i?paths.shore.slice(0,-1):paths.gate,[[-51.73,-32.93,8],...west.slice(1)],2.1,0)
+    phase(3,2,u=>{
+     const a=actors[2]
+     gesture(2,[a.x+.12,a.z-.54,a.y+1.42],'signal',smooth(0,.24,u)*smooth(1,.76,u))
+    })
+    // Leave a clear metre on the north side of the trestles before turning in.
+    walk(all,i=>i?[...paths.shore.slice(0,-2),[7,49.87,2.45],[west[i][0],49.87,2.45]]:paths.gate,
+      [[-51.86,-33.23,8],...west.slice(1)],2.1,0)
     phase(.6,3,()=>{});break
    case 'vent':
-    st.cue=4;contact(0,lever,'crouch',4,3,()=>{st.bypass=true},u=>{if(u>.54)st.bypass=true},true);break
+    st.cue=4;contact(0,lever,'crouch',4,3,()=>{st.bypass=true;st.impact=1},u=>{if(u>.54)st.bypass=true;st.impact=clamp((u-.55)/.45)},true);break
    case 'copy':
     contact(2,chip,'crouch',7,5,()=>{st.registered=true;st.skills[2]--},()=>{
      if(dist(position(actors[3]),position(actors[2]))>1.8)return fail('陈默未能在近旁看清完整动作。')
-     face(actors[3],chip)
+     gesture(1,work[1],'hold',.98)
+     gesture(3,chip,'crouch',.5)
     },true);break
    case 'raft':
-    phase(16,5,u=>{for(const i of five){const a=actors[i];a.pose='tie';a.reach=.75+.22*Math.sin(18*u+i);face(a,chip)}},()=>{st.floating=true},true);break
+    phase(16,5,u=>{
+     for(const i of five)gesture(i,work[i],i===1||i===5?'hold':'tie',.8+.18*Math.sin(18*u+i))
+    },()=>{st.floating=true},true);break
    case 'cross':
     if(!allowed('pontoon',st))return fail('浮桥还没接好。')
-    walk(five,paths.pontoon,[null,[32.36,48.52,2.43],[33.24,49.21,2.39],[32.24,49.74,2.45],[33.09,50.33,2.34],[32.33,51.36,2.37]],1.48,5)
+    walk(five,paths.pontoon,[null,[32.36,48.52,2.43],[33.24,49.21,2.39],[32.24,49.74,2.45],[32.33,51.62,2.37],[33.09,50.33,2.34]],1.48,5)
     break
    case 'close':
     approach(0,gateStand,3)
-    contact(0,wheel,'turn',8,3,()=>{st.gate=st.bypass=false;st.lift=0},u=>{st.lift=1-smooth(.04,.96,u)},true);break
+    contact(0,wheel,'turn',8,3,()=>{st.gate=st.bypass=false;st.lift=0},u=>{
+     st.lift=1-smooth(.04,.96,u)
+     gesture(4,[31.92,51.925,2.55],'tie',smooth(0,.2,u)*smooth(1,.8,u))
+    },true);break
    case 'drain':
     phase(24,5,u=>{st.drop=smooth(0,1,u)},()=>{st.low=true;st.drop=1},true)
-    walk(all,i=>i?paths.bank.slice(1,2):trace(['ridge','ford']),east,2.7,0,[4,5,2,3,1,0])
+    walk([0],paths.ridge,[[8,51,2.45]],2.32,0)
+    phase(4,5,u=>{
+     gesture(0,[8.46,51,4.04],'signal',smooth(0,.25,u)*smooth(.96,.7,u))
+     gesture(4,[31.8,51.62,3.82],'signal',smooth(.25,.5,u)*smooth(1,.8,u))
+    })
+    walk(all,i=>i?paths.bank.slice(1,2):paths.ford,east,1.85,5,[4,5,2,3,1,0])
     phase(.5,5,()=>{});break
    case 'summer':
-    approach(1,[44,57,1.32],5)
+    approach(1,[44,56.98,1.32],5)
     contact(1,rainStone,'press',2,5,()=>{st.lights=2;st.cue=5});break
    case 'ford':case 'ice':
     if(!allowed('ford',st)||!allowed('shore',st))return fail('藤口或河床没有通行条件。')
-    walk(all,paths.camp,null,1.88,2)
-    walk(all,trace(['shore','ford','bank']),null,1.9,5)
-    walk(all,paths.climb.slice(1,-2),southStands,1.9,6,[1,0,3,2,5,4]);break
+    walk(all,paths.camp,null,2.16,2)
+    walk(all,trace(['shore','ford','bank']),null,2.13,5)
+    walk(all,paths.climb.slice(1,-2),southStands,2.05,6,[1,0,3,2,5,4]);break
    case 'fall':
     phase(6,6,u=>{st.fallT=smooth(0,1,u)},()=>{st.fallen=true;st.fallT=1})
     approach(2,[52.05,25.36,3],6)
@@ -249,36 +276,49 @@ export function createDrill(){
     walk(five,trace(['log','ledge']).slice(0,-1),high,1.68,6)
     phase(.5,7,()=>{});break
    case 'tie':
-    approach(0,[48.87,22.58,3],6)
-    contact(0,[48.495,22.75,3.42],'tie',9,6,()=>{st.tied=true;st.lashing=false},()=>{st.lashing=true})
-    walk([0],trace(['log','ledge']),high,1.81,6)
+    approach(0,[50.6,23,3],6)
+    approach(0,[50.79,19.79,3],6)
+    contact(0,[51.21,19.66,3.09],'tie',9,6,()=>{st.tied=true;st.lashing=false},()=>{st.lashing=true})
+    walk([0],trace(['log','ledge']).slice(1),high,1.81,6)
     phase(.5,7,()=>{});break
    case 'clear':
-    approach(2,[57,-28.97,5.32],7)
+    approach(2,[57,-29.02,5.32],7)
     contact(2,leafStone,'crouch',2.5,7,()=>{st.swept=true},()=>{},true)
     approach(2,[58.07,-28.83,5.32],7);break
    case 'autumn':
     approach(0,[55.86,-28.82,5.32],7)
-    approach(0,[57,-28.98,5.32],7)
+    approach(0,[57,-29.02,5.32],7)
     contact(0,leafStone,'press',2,7,()=>{st.lights=3;st.cue=7},()=>{},true);break
    case 'crack':
-    st.cue=9;approach(3,[50.64,21.08,3],6)
+    st.cue=9;approach(3,[51,24.89,3],6);approach(3,[50.64,20.37,3],6)
     phase(2,6,()=>{st.crack=true});break
    case 'wedge':
     if(!st.registered||!st.tied)return fail('未登记重塑，或秋季没有加固树桥。')
     if(rescueUsed){
-     if(actors[0].x<51){approach(0,[50.29,23.42,3],6);approach(0,southStands[0],6)}
-     if(actors[4].x<51){approach(4,[49.06,26.05,3],6);approach(4,southStands[4],6)}
+     // A change of rescuer is legal even while approaching the lever. Return
+     // both people to their marks before the crossing order starts moving.
+     for(const i of [0,4]){
+      if(Math.hypot(actors[i].x-southStands[i][0],actors[i].z-southStands[i][1])<.06)continue
+      if(actors[i].x<rescueLanes[i][0])approach(i,rescueLanes[i],6)
+      approach(i,southStands[i],6)
+     }
     }
-    contact(3,[50.97,20.37,3.14],'crouch',6,6,()=>{st.wedge=true;st.iceProgress=0;st.skills[3]--});break
+    contact(3,[50.975,20.37,3.224],'crouch',6,6,()=>{st.wedge=true;st.iceProgress=0;st.skills[3]--});break
    case 'bridge':
     if(!allowed('log',st))return fail('桥脚仍在开裂。')
-    walk(all,paths.log.slice(0,1),justNorth,1.38,6,[3,5,2,4,1,0]);break
+    walk(all,i=>i===3?[]:paths.log.slice(0,1),justNorth,1.38,6,[3,5,2,4,1,0])
+    phase(1.5,6,u=>{
+     const a=actors[5],b=actors[4],grip=[(a.x+b.x)/2,(a.z+b.z)/2,4.09]
+     gesture(5,grip,'pull',smooth(0,.25,u)*smooth(1,.82,u))
+     gesture(4,grip,'pull',smooth(.25,.54,u)*smooth(1,.82,u))
+    },()=>{},true);break
    case 'press':
     st.cue=10;contact(0,anchor,'hold',4,6,()=>{st.knot=true},()=>{},true);break
    case 'pull':
-    approach(1,[49.83,-.45,3],6)
-    contact(1,[50.44,-.21,4.09],'pull',2,6,()=>{st.pulled=true},()=>{},true);break
+    approach(1,[49.83,-.78,3],6)
+    contact(1,[50.135,-.495,4.09],'pull',2,6,()=>{st.pulled=true},u=>{
+     gesture(0,[50.135,-.495,4.09],'pull',smooth(0,.22,u)*smooth(1,.88,u))
+    },true);break
    case 'enter':{
     if(!allowed('tower',st)||!st.pulled)return fail('塔门还没有开放，或林序仍留在桥头。')
     const runOrder=[3,5,2,4,1,0]
@@ -289,7 +329,7 @@ export function createDrill(){
    case 'rescue':case 'replace':{
     const i=id==='rescue'?0:4
     st.holder=i;st.rescue=0
-    if(actors[i].x>51)approach(i,i===0?[50.29,23.42,3]:[49.06,26.05,3],6)
+    if(actors[i].x>rescueLanes[i][0])approach(i,rescueLanes[i],6)
     approach(i,i===0?[49.12,23.49,3]:[48.55,24.43,3],6)
     contact(i,holderPoint,'hold',45,6,()=>{},u=>{st.rescue=u*45;actors[i].reach=1})
     break

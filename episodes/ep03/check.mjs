@@ -28,7 +28,7 @@ for(const f of readdirSync(root).filter(f=>f.endsWith('.js'))){
 }
 assert.doesNotMatch(html,/<img\b|data:image|https?:\/\//i)
 assert.equal(createHash('sha256').update(file('../../assets/props/vendor/three-r170/three.module.min.js')).digest('hex'),'08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7')
-assert.ok(Math.abs(length(paths.bypass)-length(paths.gate.slice(0,-1))-21.63)<.01)
+assert.ok(Math.abs(length(paths.bypass)-length(paths.gate.slice(0,-1))-27.21)<.01)
 assert.equal(length(paths.pontoon),18)
 assert.equal(length(paths.log),22)
 assert.ok(Math.abs(length(paths.ledge)+length(paths.tower)-4.62-65.23)<.02)
@@ -37,7 +37,7 @@ for(const [s,line] of mainLines.entries()){
    if(i)assert.ok(t>beats[s][i-1][0])
    assert.ok(t>=s*360&&t<(s+1)*360&&id>=0&&id<names.length)
  }
- assert.deepEqual(line[0],[-60,65,4])
+ assert.deepEqual(line[0],[-88,101,4])
 }
 for(const [path,t,yes] of [['shore',146,false],['shore',148,true],['pontoon',551,true],['pontoon',604,false],['ford',612,false],['ford',621,true],['log',748,false],['log',903,true],['log',1334,false],['log',1360,true],['tower',1079,false],['tower',1080,true]]){
  assert.equal(allowed(path,state(t)),yes,path+' @'+t)
@@ -49,3 +49,5 @@ for(const t of [525,1350,1410.8,1026,164,884,1350,525]){
 console.log('Geometry, cameras, metre scale, access, DOM controls, offline assets and vendor checksum OK')
 await import('./continuity.test.mjs')
 await import('./drill.test.mjs')
+await import('./traverse.test.mjs')
+await import('./props.test.mjs')

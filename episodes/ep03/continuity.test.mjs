@@ -2,7 +2,7 @@
 // Run in the module directory with node continuity.test.mjs
 import {strict as assert} from 'node:assert'
 import {actor,state,allowed,teams,mainLines,solo,acts,beats} from './score.js'
-import {length,height} from './layout.js'
+import {length,height,paths,smooth} from './layout.js'
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
 import {structures} from './structures.js'
 const hz=20, start=[0,360,720,1080]
@@ -13,11 +13,22 @@ const entered=t=>all(t).filter(a=>a.inside).length
 assert.equal(acts.length,12)
 for(let s=0;s<4;s++){
  const q=start[s]
- assert.ok(all(q).every(p=>Math.hypot(p.x+60,p.z-65)<5))
+ assert.ok(all(q).every(p=>Math.hypot(p.x+88,p.z-101)<5))
  assert.equal(state(q).season,s)
  assert.equal(state(q).lights,s)
  assert.ok(beats[s].every(([t,key,id])=>state(t).season===s&&key.length&&id<9))
 }
+// Distances are actual walks along the route, independently of camera scale.
+for(const [key,m] of [['camp',80],['gate',76],['shore',108],['climb',59]]){
+ assert.ok(length(paths[key])>m,key+' compressed below its metre budget')
+}
+const withinFork=t=>all(t).every(p=>Math.hypot(p.x+92,p.z-24)<=7.2)
+assert.ok(withinFork(48)&&withinFork(407)&&withinFork(1186))
+assert.ok(all(407).every(a=>!a.moving)&&actor(407,2).pose==='signal')
+assert.ok(all(1091).every((p,i)=>distance(p,actor(1080,i))<1e-6))
+assert.ok(!state(128.999).preview&&state(129).preview&&state(133.999).preview)
+assert.ok(!state(134).preview&&!state(134).gate&&actor(134,0).reach>.99)
+assert.deepEqual(state(1431).skills,[1,2,1,1,2,2])
 assert.equal(state(360).gate,true)
 assert.equal(state(360).roots,true)
 assert.equal(state(720).gate,false)
@@ -44,7 +55,14 @@ assert.ok(state(576).bypass)
 assert.equal(state(527.99).registered,false)
 assert.equal(state(528).registered,true)
 assert.deepEqual(actor(525,2).target,actor(525,3).target)
+assert.equal(actor(525,1).pose,'hold')
+assert.equal(actor(528.5,3).pose,'tie')
+assert.equal(actor(576,4).pose,'tie')
 assert.equal(actor(630,0).pose,'signal')
+assert.equal(actor(630,4).pose,'signal')
+assert.ok(actor(630,0).x<14&&actor(630,4).x>32)
+assert.ok(actor(630,0).target[0]>actor(630,0).x&&actor(630,4).target[0]<actor(630,4).x)
+assert.ok(all(670).every(a=>a.x>38&&Math.abs(a.z-56)<4))
 assert.ok(actor(515,0).z<0 && actor(515,1).z>49)
 assert.ok(!allowed('pontoon',state(528.99))&&allowed('pontoon',state(529)))
 assert.ok(!allowed('pontoon',state(580.001))&&!allowed('ford',state(619.999)))
@@ -62,10 +80,16 @@ assert.ok(state(934).lashing&&!state(934).tied)
 assert.deepEqual(actor(940,0).target,[51.21,3.09,19.66])
 assert.ok(state(944).tied&&!state(944).lashing)
 assert.ok(all(934).slice(1).every(p=>p.z< -1))
+assert.ok(!state(886).handed&&state(887).handed)
+assert.ok(actor(920,0).z>24&&!actor(920,0).moving)
+assert.ok(all(1349).every((a,i)=>i===3||a.z>=21&&!a.moving))
 assert.ok(actor(944,0).z>19&&actor(944,0).pose==='tie')
 assert.ok(!allowed('log',state(1332))&&allowed('log',state(1352)))
 assert.ok(actor(1352,3).target[2]>20 && actor(1410,0).target[2]<0)
 assert.deepEqual(actor(1393,4).target,actor(1393,5).target)
+close(state(502).impact,0);close(state(506).impact,.5);close(state(510).impact,1)
+close(state(1391.25).sag,0);close(state(1391.75).sag,.5);close(state(1392.25).sag,1)
+assert.ok(actor(1392.25,4).y<2.95&&actor(1392.25,5).y>=3)
 close(actor(1411,1).z-actor(1410,1).z,.65)
 assert.ok(actor(1411,1).pose==='pull')
 assert.equal(entered(1430.9999),5);assert.equal(entered(1431),6)
@@ -96,6 +120,13 @@ for(const season of [0,1,2,3]){
  const rotor=t=>{update(1000,state(t));return object('F05 • waterwheel').rotation.z}
  if(season===0){
   close(rotor(0),rotor(135));assert.ok(rotor(145)<rotor(138))
+  const grips=[135,137.5,139.3,144,146].map(t=>{
+   update(t,state(t))
+   const target=actor(t,0).target
+   assert.ok(nearestSurface(object('F05 • copper handwheel'),target)<.06)
+   return target[0]
+  })
+  assert.ok(Math.max(...grips)-Math.min(...grips)>.1)
  }else if(season===1){
   const speed=t=>Math.abs(rotor(t+.01)-rotor(t))/.01
   assert.ok(speed(572)>speed(578)&&speed(578)>speed(582))
@@ -109,6 +140,14 @@ for(const season of [0,1,2,3]){
   contacts.foot=nearestSurface(plate,[foot[0],foot[1]+.072,foot[2]-.043])
   assert.ok(contacts.foot<.068)
   update(562,state(562));close(plate.position.y,8)
+  const benches=object('F07 • salvage benches'),raft=object('F07 • pontoon')
+  update(525,state(525));assert.ok(benches.visible&&!raft.visible)
+  contacts.jig=Math.max(...[1,2,3,4,5].map(i=>nearestSurface(benches,actor(525,i).target)))
+  assert.ok(contacts.jig<.04)
+  update(529,state(529));assert.ok(!benches.visible&&raft.visible)
+  update(576,state(576));contacts.lastBoard=nearestSurface(raft,actor(576,4).target)
+  assert.ok(contacts.lastBoard<.08)
+  update(525,state(525));assert.ok(benches.visible&&!raft.visible)
  }else if(season===2){
   const turns=object('F08 • first wraps'),rope=object('F08 • lashings')
   update(933.9,state(933.9));assert.ok(!turns.visible&&!rope.visible)
@@ -121,6 +160,9 @@ for(const season of [0,1,2,3]){
  }else{
   close(rotor(1080),rotor(1431))
   assert.ok(object('F08 • first wraps').visible&&object('F08 • lashings').visible)
+  update(1352,state(1352))
+  contacts.key=nearestSurface(object('F08 • cedar key'),actor(1352,3).target)
+  assert.ok(contacts.key<.05)
  }
 }
 const peak=[0,0,0,0],nearest=[99,99,99,99],crossings=new Set(), ford=new Set()
@@ -131,11 +173,11 @@ for(let frame=0;frame<1440*hz;frame++){
  const t=frame/hz,st=state(t),s=st.season,P=all(t)
  for(let i=0;i<6;i++){
   const a=P[i]
-  assert.ok([a.x,a.y,a.z,a.d,a.theta].every(Number.isFinite))
+  assert.ok([a.x,a.y,a.z,a.d,a.stride,a.theta].every(Number.isFinite))
   if(frame%(360*hz)!==0){
    const b=prev[i],v=hz*Math.hypot(b.x-a.x,b.z-a.z,b.y-a.y)
    peak[s]=Math.max(peak[s],v)
-   assert.ok(v<4.4,'discontinuous move '+t+' '+i+' '+v)
+   assert.ok(v<3.8,'discontinuous move '+t+' '+i+' '+v)
    assert.ok(a.d+.0001>=b.d,'reversed route '+t+' '+i)
   }
   for(let k=0;k<i;k++)nearest[s]=Math.min(nearest[s],distance(a,P[k]))
@@ -154,13 +196,13 @@ for(let frame=0;frame<1440*hz;frame++){
   if(a.x>30&&a.z<21&&a.z> -1){
    assert.ok(st.fallen&&Math.abs(a.x-50)<=.9)
    if(st.crack&&!st.wedge)assert.ok(i===3&&a.z>=20.3)
-   close(a.y,3)
+   close(a.y,3+(.066-.12*st.sag)*smooth(.14,-.1,a.z)*smooth(-1,-.74,a.z))
   }
   if(a.inside)assert.ok(st.open&&Math.abs(a.x-44)<1.65)
  }
  prev=P
 }
-assert.ok(nearest.every(d=>d>.70))
+assert.ok(nearest.every(d=>d>.74),JSON.stringify(nearest))
 assert.ok(maxReach<.64)
 assert.deepEqual([...crossings].sort(),[1,2,3,4,5])
 assert.equal(ford.size,13)

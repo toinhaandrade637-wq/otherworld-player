@@ -1,6 +1,6 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js';
-import {clamp,mix,smooth,sample,nearest,length,height} from './layout.js';
-import {actor,mainLines} from './score.js';
+import {clamp,mix,smooth,sample,nearest,length,height} from './layout.js?v=20';
+import {actor,mainLines} from './score.js?v=20';
 
 // Local atmospheric effects for the four forest sets. All are visual only.
 // The clock used by the frost front is independent of the wind / water clock.
@@ -28,8 +28,8 @@ function shafts(root,s){
   const R=random(112),light=V(32,62,-31).normalize();
   const cuts=[];
   for(const [x,y,z,w,h] of [
-    [-62.6,4,65,4.9,14],[-57.3,4,58,2.8,12],[-63,4,52,3.4,17],
-    [-64.5,4,25.8,3.5,14],[-68,4,20.3,4.2,18],[-59,4,24,1.8,12],
+    [-90.6,4,101,4.9,14],[-85.3,4,94,2.8,12],[-91,4,88,3.4,17],
+    [-91.5,4,25.8,3.5,14],[-95,4,20.3,4.2,18],[-86,4,24,1.8,12],
     [-53,8,-31,3.4,16],[-15,0,-6,6,20],[41,1,55,4.4,17],
     [49,1.5,49,4,15],[50,-2,11,5,22],[53,5,-28,4,14],[44,7,-56,4,17]
   ]){
@@ -271,7 +271,7 @@ function rime(root){
       last=advance;lastTime=time;
       for(let r=0;r<rows;r++){
         const lag=r*.42,d=advance-lag;
-        const [x,z,y,theta]=d<0?[-60,65-d,4,Math.PI]:sample(line,d);
+        const [x,z,y,theta]=d<0?[-88,101-d,4,Math.PI]:sample(line,d);
         const bridge=smooth(25,22,z)*smooth(-5,-2,z)*smooth(6,3,Math.abs(x-50));
         const w=mix(5.7,mix(1.93,.95,bridge),smooth(-4,4,d));
         const u=cos(theta),v=-sin(theta);

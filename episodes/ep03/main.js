@@ -1,8 +1,9 @@
-import {createDrill} from './drill.js?v=11'
-import {ids,names,stations,clamp} from './layout.js'
-import {state,beats,acts,clock,seasonText,seasonName,actor,teams} from './score.js'
-import {plan,updatePlan} from './chart.js'
-import {makeScout} from './scout.js?v=11'
+import {traverse} from './traverse.js?v=20'
+import {createDrill} from './drill.js?v=20'
+import {ids,names,stations,clamp} from './layout.js?v=20'
+import {state,beats,acts,clock,seasonText,seasonName,actor,teams} from './score.js?v=20'
+import {plan,updatePlan} from './chart.js?v=20'
+import {makeScout} from './scout.js?v=20'
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],set=(e,s)=>{if(e.textContent!==s)e.textContent=s}
 const cameraNotes=[
  '钟塔在右，河谷从左后方折进画面。山脊、瀑布和树顶分作三层。',
@@ -76,13 +77,49 @@ function caption(){
  $('pads').hidden=!is3||!studio?.walking
  all('#shots button').forEach((b,j)=>btn(b,j===id))
 }
+let tour=null
+function endTour(){
+ if(!tour)return
+ const saved=tour.saved
+ tour=null;$('ruler').hidden=true;document.body.classList.remove('tour')
+ cast=saved.cast;seek(saved.time);studio.preset(id);caption();invalidate()
+}
+function distanceAt(d,auto=false){
+ tour.at=clamp(d,0,tour.path.metres)
+ studio.along(tour.path,tour.at)
+ const v=tour.path.at(tour.at)
+ tour.auto=auto&&tour.at<tour.path.metres
+ $('metres').value=tour.at
+ set($('place'),v.label+'　'+tour.at.toFixed(1)+' / '+tour.path.metres.toFixed(1)+' m')
+ set($('stride'),tour.auto?'暂停':'行走')
+ invalidate()
+}
+function beginTour(s,alone=false){
+ if(!studio||mode!=='model'||rehearsal)return
+ const saved=tour&&season===s?tour.saved:{time:s===season?t:[0,550,1027,1356][s],cast:tour?.saved.cast??cast}
+ timeline(false);shots(false);pop(false);cast=false
+ const path=traverse(s,alone)
+ tour={saved,path}
+ studio.preset(id);seek(path.time)
+ $('ruler').hidden=false;$('branch').hidden=s!==1
+ set($('branch'),alone?'切到五人':'切到林序')
+ $('metres').max=path.metres;document.body.classList.add('tour')
+ distanceAt(0);$('view').focus()
+}
+$('tour').onclick=()=>beginTour(season)
+$('branch').onclick=()=>beginTour(1,!tour.path.alone)
+$('stride').onclick=()=>distanceAt(tour.at>=tour.path.metres?0:tour.at,!tour.auto)
+$('metres').oninput=e=>distanceAt(+e.target.value)
+$('endTour').onclick=endTour
 function choose(j,keep=false){
+ endTour()
  id=(j+9)%9;close=false
  shots(false)
  if(mode==='model'&&studio){if(!keep)pause();studio.preset(id);invalidate()}
  caption()
 }
 function seasonChange(j){
+ if(tour)return beginTour(j)
  const resp=[0,550,1027,1356]
  pause()
  if(studio?.walking)studio.walk(false)
@@ -90,7 +127,7 @@ function seasonChange(j){
 }
 function detailBeat(j,n){
  if(!studio)return
- const tight=j===8&&n>=1427||j===5&&(n===547||n===616)||j===6&&n===1332
+ const tight=j===5&&(n===547||n===616)||j===6&&n===1332
  if(tight)studio.preset(j,true)
  close=tight||studio.insert(j,n)
  caption()
@@ -115,13 +152,14 @@ function seek(n){
  if(mode==='map')updatePlan(t)
  if(mode==='model'){
   const crossed=teams.filter((_,i)=>actor(t,i).inside).length
-  set($('readout'),(st.gate?'闸开':'闸闭')+'　'+st.lights+' / 3 灯　'+(st.open?'已入塔 '+crossed+'/6':'塔门关闭')+(st.won?'　完成':''))
+  set($('readout'),(st.preview&&cast?'预见 · 五秒　':'')+(st.gate?'闸开':'闸闭')+'　'+st.lights+' / 3 灯　'+(st.open?'已入塔 '+crossed+'/6':'塔门关闭')+(st.won?'　完成':''))
   caption()
  }
  if(t===1431)pause()
 }
 function pause(){play=false;set($('play'),'▶ 排演')}
 async function switchTo(next){
+ endTour()
  if(next==='drill')return enterDrill()
  if(rehearsal){rehearsal=false;document.body.classList.remove('drill');$('console').hidden=true;styleSeason()}
  pause();mode=next;document.body.dataset.mode=mode;const own=++token
@@ -148,7 +186,7 @@ window.addEventListener('click',e=>{
 },true)
 window.addEventListener('keydown',e=>{if(studio?.walking||e.key==='h'||e.key==='Escape')invalidate()})
 window.addEventListener('pointermove',e=>{if(e.buttons)dirt=true})
-const poses={pass:'交楔',pedal:'踩杆',walk:'移动',idle:'待命',turn:'转轮',press:'触碰',crouch:'俯身',tie:'打结',pull:'回拉',hold:'压杆',frozen:'冻结'}
+const poses={wheel:'转轮',touch:'触碰',signal:'示意',preview:'预见',pass:'交楔',pedal:'踩杆',walk:'移动',idle:'待命',turn:'转轮',press:'触碰',crouch:'俯身',tie:'打结',pull:'回拉',hold:'压杆',frozen:'冻结'}
 function refreshDrill(force=false){
  const q=drill.snapshot(),v=q.state
  if(force||lastMap!==q.season){
@@ -164,7 +202,7 @@ function refreshDrill(force=false){
   cache=stamp;dirt=true
   if(three&&studio){
    studio.preset(q.shot,q.detail||q.shot===8||q.shot===5&&q.state.floating&&!q.state.low)
-   if(p&&!(p.pose==='tie'&&q.shot===5))studio.insert(q.shot,q.time,q.actors)
+   if((q.shot===2||p)&&!(p?.pose==='tie'&&q.shot===5))studio.insert(q.shot,q.time,q.actors)
   }
  }
  const who=q.actors.filter(a=>a.inside).length
@@ -220,6 +258,7 @@ function frame(ts){
  const delta=Math.min((ts-lastLoad)/1000,studio?.cpu?.55:1.25)
  lastLoad=ts
  if(document.hidden){requestAnimationFrame(frame);return}
+ if(tour?.auto)distanceAt(tour.at+delta*1.45,true)
  if(play)seek(t+delta*parseInt($('speed').value))
  let snap=null
  if(rehearsal){
@@ -253,6 +292,7 @@ function clean(b){
  if(studio&&mode==='model')studio.resize();invalidate()
 }
 function pop(v){
+ if(v&&tour)endTour()
  $('drawer').hidden=!v;$('menu').setAttribute('aria-expanded',String(v))
  if(v)shots(false)
 }
@@ -309,14 +349,19 @@ $('info').onclick=()=>{
    $('notes').innerHTML='<div class="meta">A18　 /　 联排说明</div><h2>四季只有一场挑战</h2><p>从下方选择指令。执行指令时可调倍速，等候指令期间按原速计时，换视角保留机关状态。尝试越过步骤时，提示区会指出阻挡原因。前十秒只能观察，正式开始后，命令与等候都会消耗六分钟时限。</p><h3>谁动了机关</h3><p>春天林序开闸，周之之按嫩芽石。夏天林序先卸压，其余五人在河岸搭桥。程希重塑普通木楔，陈默登记。秋天让五人先过，林序绑绳，程希拨叶，林序按枯叶石。冬天陈默补楔，周之之拉回林序，六人全部进塔。</p><h3>判定</h3><p>未亮坛就等到当季结束会失败。本次联排在冬季检查桥脚后留出约 20 秒指令时间，超时冰封将追上纪衡。被冻住的队友需要一名队友连续按杆 45 秒，松手或换人须重来。冬季塔门需三灯齐亮，24:00 前六人入内。</p><p>这是导演指令联排，沿米制路线推进。没有六端联机或完整角色表演。平面视角为实际队列位置，三维可用鼠标转动镜头。</p>'
    $('book').showModal();return
  }
- const dimensions=['北向上，格距 10 m。F01 是观察机位，F06 用于交代上下游关系。','回营石环直径 10 m。六名替身各高 1.72 m，步行眼高 1.62 m。','分岔点 X −65、Z 24。北上闸边近路，到水闸西平台，西坡绕行比近路多约 21.63 m。','闸墙跨河，轮轴与踏杆在西岸。闸岸标高 8 m，机位从西南看向闸口。','河床自北向南降低，落水段在 Z −12 至 −9，落差约 6.45 m。','浮桥跨度 18 m，高水 2.20 m，浮桥面 2.45 m，低水 0.15 m。','树桥长 22 m，桥面约宽 2.3 m。南锚 Z 21，北锚 Z −1，桥面高 3 m。','高地标高 5 m。北锚到进塔判定线约 65 m，最后 21 秒平均速度约 3.3 m/s。','钟塔约高 45 m，塔门朝南，入口净宽 4 m。以六人中心各深入门内至少 0.38 m 为过线标准。']
- $('notes').innerHTML='<div class="meta">A18　 /　 EP 03　 ·　 V7.4.2</div><h2>F'+ids[id]+'　'+names[id]+'</h2><p>'+cameraNotes[id]+'</p><h3>尺度与视线</h3><p>'+dimensions[id]+'</p><h3>跨季连续性</h3>'+variations.map((a,s)=>'<p>'+seasonText[s]+'　'+a[id]+'</p>').join('')+'<h3>排演说明</h3><p>前三次钟响，六人回营，签到清零，场地改动和已点亮的灯保留。当季漏坛即失败。冬季冰封追上玩家后暂时出局，需一名队友连续压杆 45 秒。六人须在 24 分钟内全部进塔。</p><p>当前为实时三维勘景模型。'+(studio?.cpu?'此设备使用 CPU 光栅化，保留同一套网格与机位，水光和天气采用近似表现。':'')+'尺度、分段时点及人物站位为排演提案。时间轴沿成功路线播放，另进机关联排可试失败及救援。人物为走位替身。切季直达代表时刻，时间条可回到季初。</p><p>点击景名选景　← → 换景　1–4 换季　H 净画面　Esc 返回</p>'
+ const dimensions=['北向上，格距 10 m。F01 是观察机位，F06 用于交代上下游关系。','回营石环直径 10 m。六名替身各高 1.72 m，步行眼高 1.62 m。','分岔点 X −92、Z 24。北上闸边近路，到水闸西平台，西坡绕行比近路多约 27.21 m。','闸墙跨河，轮轴与踏杆在西岸。闸岸标高 8 m，机位从下游看向闸口。','河床自北向南降低，落水段在 Z −12 至 −9，落差约 6.45 m。','浮桥跨度 18 m，高水 2.20 m，浮桥面 2.45 m，低水 0.15 m。','树桥长 22 m，桥面约宽 2.3 m。南锚 Z 21，北锚 Z −1，桥面高 3 m。','高地标高 5 m。北锚到进塔判定线约 65 m，压绳后最后 20 秒均速约 3.3 m/s。','钟塔约高 62 m，塔门朝南，入口净宽 4 m。以六人中心各深入门内至少 0.38 m 为过线标准。']
+ $('notes').innerHTML='<div class="meta">A18　 /　 EP 03　 ·　 V7.4.2</div><h2>F'+ids[id]+'　'+names[id]+'</h2><p>'+cameraNotes[id]+'</p><h3>尺度与视线</h3><p>'+dimensions[id]+'</p><h3>跨季连续性</h3>'+variations.map((a,s)=>'<p>'+seasonText[s]+'　'+a[id]+'</p>').join('')+'<h3>排演说明</h3><p>前三次钟响，六人回营，签到清零，场地改动和已点亮的灯保留。当季漏坛即失败。冬季冰封追上玩家后暂时出局，需一名队友连续压杆 45 秒。六人须在 24 分钟内全部进塔。</p><p>当前为实时三维勘景模型。'+(studio?.cpu?'此设备使用 CPU 光栅化，保留同一套网格与机位，水光和天气采用近似表现。':'')+'尺度、分段时点及人物站位为排演提案。时间轴沿成功路线播放，另进机关联排可试失败及救援。人物为走位替身。切季直达代表时刻，时间条可回到季初。</p><p>人眼走线按 1.62 m 眼高查看。拖动米尺或用方向键前后走一米，夏天可切换到林序。走线期间固定机关、水位与时刻，退出后恢复原排演。</p><p>点击景名选景　← → 换景　1–4 换季　H 净画面　Esc 返回</p>'
  $('book').showModal()
 }
 $('exit').onclick=()=>$('book').close()
 window.addEventListener('resize',()=>{if(mode==='model')studio?.resize()})
 window.addEventListener('keydown',e=>{
  if($('book').open||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return
+ if(tour&&e.key==='Escape'){clean(false);endTour();return}
+ if(tour&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault()
+  return distanceAt(tour.at+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)*(e.shiftKey?10:1))
+ }
  if(e.key==='Escape'){clean(false);pop(false);shots(false);if(rehearsal)return;if(mode==='model'&&(studio?.walking||studio?.flying))choose(id);return}
  if(e.key.toLowerCase()==='h')return clean(!document.body.classList.contains('clean'))
  if(rehearsal||studio?.walking&&mode==="model"||/INPUT|SELECT/.test(e.target.tagName))return
@@ -330,7 +375,7 @@ $('view').addEventListener('webglcontextlost',e=>{
  notify('三维暂时中断，已保留动线和进度。')
 })
 $('view').addEventListener('webglcontextrestored',()=>{invalidate();notify('三维已恢复，可从菜单切回。')})
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(rehearsal)paused=true}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(tour)distanceAt(tour.at);pause();if(rehearsal)paused=true}})
 window.addEventListener('pagehide',e=>{if(!e.persisted)studio?.close()})
 populate();styleSeason();switchTo('model');requestAnimationFrame(frame)
-window.EP03={get ready(){return !!studio?.stats.frames},diagnostics:()=>({mode,season,time:t,shot:ids[id],...studio?.stats}),setCamera:j=>{if(Number.isInteger(+j)&&+j>=0&&+j<ids.length&&!rehearsal){choose(+j);return true}return false},getStudioState:()=>({activeCamera:String(id),cameras:names.map((name,i)=>({id:String(i),label:name,name,active:i===id})),groups:[]}),clean}
+window.EP03={get ready(){return !!studio?.stats.frames},diagnostics:()=>({mode,season,time:t,shot:ids[id],metres:tour?.at,section:tour?.path.at(tour.at).section,...studio?.stats}),setCamera:j=>{if(Number.isInteger(+j)&&+j>=0&&+j<ids.length&&!rehearsal){choose(+j);return true}return false},getStudioState:()=>({activeCamera:String(id),cameras:names.map((name,i)=>({id:String(i),label:name,name,active:i===id})),groups:[]}),clean}

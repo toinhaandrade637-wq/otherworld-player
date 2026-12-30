@@ -13,7 +13,7 @@ export function makeLens(renderer,cam,software){
    samples:software?0:Math.min(4,renderer.capabilities.maxSamples)
  })
  const quad=new T.Scene(),orth=new T.OrthographicCamera(-1,1,1,-1,0,1)
- const u={frame:{value:dst.texture},zbuffer:{value:depth},pixel:{value:new T.Vector2()},
+ const u={atlas:{value:null},intoSun:{value:new T.Matrix4()},rayGain:{value:0},worldUp:{value:new T.Vector3()},frame:{value:dst.texture},zbuffer:{value:depth},pixel:{value:new T.Vector2()},
           optics:{value:new T.Vector4()},grade:{value:new T.Vector3()},bare:{value:0}}
  const fx=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,
  vertexShader:`varying vec2 tc;
@@ -23,7 +23,11 @@ export function makeLens(renderer,cam,software){
  uniform vec2 pixel;
  uniform vec4 optics;
  uniform vec3 grade;
- uniform float bare;
+ uniform float bare,rayGain;
+ uniform mat4 intoSun;
+ uniform vec3 worldUp;
+ uniform sampler2D atlas;
+ #include <packing>
  uniform sampler2D frame;
  uniform highp sampler2D zbuffer;
  float lum(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
@@ -58,8 +62,43 @@ export function makeLens(renderer,cam,software){
    }
    return 1.-min(.46,.189*occlusion)*(1.-smoothstep(36.,64.,z));
  }
+ float canopyLight(vec3 ray,float d,float jitter){
+  if(rayGain<.001)return 0.;
+  vec3 eye=intoSun[3].xyz,stepRay=(intoSun*vec4(ray,0.)).xyz;
+  float dt=min(39.,d)/16.,path=0.;
+  for(int i=0;i<16;i++){
+   float z=(float(i)+jitter)*dt;
+   vec3 p=eye+stepRay*z;
+   if(any(lessThan(p,vec3(0.)))||any(greaterThan(p,vec3(1.))))continue;
+   float hit=unpackRGBAToDepth(texture2D(atlas,p.xy));
+   path+=step(p.z-.00036,hit)*dt*(1.-z*.021);
+  }
+  return path*rayGain;
+ }
+ vec3 riverReflection(vec3 p,vec3 col,float mask,float jitter){
+  // Alpha below one is written only by the opaque water pass. Reflected
+  // rays sample the current scene, terminating at banks and the frame edge.
+  if(mask<.01||mask>.94||p.z< -46.)return col;
+  vec3 v=normalize(p),dir=reflect(v,worldUp);
+  float glancing=pow(1.-abs(dot(v,worldUp)),3.);
+  vec2 q=tc;
+  for(int k=1;k<14;k++){
+   float t=float(k)+jitter;
+   vec3 point=p+dir*(.29*t+.169*t*t);
+   if(point.z>-.3)break;
+   q=.5-.5*point.xy/(point.z*optics.zw);
+   q+=vec2(mask-.51,jitter-.5)*vec2(.053,.016);
+   if(any(lessThan(q,vec2(.003)))||any(greaterThan(q,vec2(.997))))break;
+   float z=linearZ(q);
+   if(z> -point.z||z< -p.z-.15)continue;
+   vec4 sampleCol=texture2D(frame,q);
+   if(sampleCol.a>.98)return mix(col,min(sampleCol.rgb,vec3(1.26)),.13+.38*glancing);
+  }
+  return col;
+ }
  void main(){
-  vec3 col=texture2D(frame,tc).rgb;
+  vec4 object=texture2D(frame,tc);
+  vec3 col=object.rgb;
   float z=linearZ(tc),dither=interleave(gl_FragCoord.xy);
   float visibilityTerm=visibility(z,dither);
   vec3 mid=vec3(0.),bright=vec3(0.);
@@ -74,7 +113,9 @@ export function makeLens(renderer,cam,software){
   col*=visibilityTerm;
   if(bare<.5){
    vec2 v=tc*2.-1.;
-   col+=bright*.059;
+   vec3 ray=reconstruct(tc,1.);
+   col=riverReflection(ray*z,col,object.a,dither);
+   col+=bright*.059+vec3(1.,.93,.71)*canopyLight(ray,z,dither);
    col*=1.-.14*smoothstep(.32,1.75,dot(v,v));
    col=mix(vec3(lum(col)),col,grade.z);
    col*=mix(vec3(grade.x,1.,grade.y),vec3(1.04,1.,.978),smoothstep(.02,.86,lum(col)));
@@ -95,6 +136,14 @@ export function makeLens(renderer,cam,software){
    u.bare.value=scene.userData.gray?1:0
    renderer.setRenderTarget(dst)
    try {renderer.render(scene,cam)} finally {renderer.setRenderTarget(null)}
+   const sun=scene.children.find(o=>o.isDirectionalLight)
+   const available=renderer.shadowMap.enabled&&sun?.shadow.map&&cam.position.y<18
+   u.rayGain.value=available?[.00155,.00047,.00145,.00062][season]:0
+   if(available){
+    u.atlas.value=sun.shadow.map.texture
+    u.intoSun.value.multiplyMatrices(sun.shadow.matrix,cam.matrixWorld)
+   }else u.atlas.value=null
+   u.worldUp.value.set(0,1,0).transformDirection(cam.matrixWorldInverse)
    renderer.render(quad,orth)
   },
   dispose(){dst.dispose();geo.dispose();fx.dispose()}
