@@ -49,11 +49,18 @@ vec3 wetEye(vec3 base,vec2 a,float wet,vec3 dir,float nap,vec3 face){
   vec2 iris=a-focus;
   float r=length(iris);
   float theta=atan(iris.y,iris.x);
-  float pupil=length(iris/vec2(attention.z,.762));
+  // Cats have a narrow vertical pupil. A round pupil made the giant face
+  // read as a toy or cartoon eye even when the socket was aligned correctly.
+  // Keep the animated aperture, but compress it across X and preserve the
+  // tall slit through the iris.
+  vec2 pupilAxes=vec2(max(.20,attention.z*.58),.86);
+  float pupil=length(iris/pupilAxes);
   float blur=clamp(fwidth(pupil),.04,.25);
   float ray=strands(vec3(cos(theta),sin(theta),r*.22)*35.);
   float gild=smoothstep(.0,.94,r);
-  vec3 amber=mix(vec3(.067,.086,.056),vec3(.211,.171,.078),gild);
+  // Leave a readable green-gold iris around the slit instead of a nearly
+  // black circular disc. The source tabby remains responsible for markings.
+  vec3 amber=mix(vec3(.055,.090,.038),vec3(.285,.305,.105),gild);
   amber*=.96+.56*ray+.12*cos(67.*theta+1.9*sin(theta*22.)+r*3.);
   amber*=1.-.73*smoothstep(-.15,.83,a.y);
   amber*=1.-.87*smoothstep(.77,1.02,r);
@@ -189,7 +196,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
           if(eyeMask>.0001)outgoingLight=wetEye(outgoingLight,eyeCoord,eyeMask,eyeDirection,coatNap,coatRest);
           #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-r18':'ep01-guarded-tabby-r18';
+    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-r41-eye':'ep01-guarded-tabby-r41-eye';
     return m;
   }
 
@@ -250,7 +257,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
       shader.uniforms.bindMatrixInverse={value:skin.bindMatrixInverse};
       shader.uniforms.boneTexture={value:skin.skeleton.boneTexture};
     };
-    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-seams-r18':'ep01-domestic-bib-seams';
+    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-seams-r41-eye':'ep01-domestic-bib-seams-r41-eye';
     const o=new T.Mesh(patch,m);
     o.frustumCulled=false;
     o.morphTargetInfluences=skin.morphTargetInfluences;

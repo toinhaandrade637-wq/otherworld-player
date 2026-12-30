@@ -36,14 +36,25 @@
     const upper = ease(y,502,577)*(1-ease(y,577,625));
     const muzzle = ease(z,429,507)*(1-ease(y,467,500));
     const chin = (1-ease(y,430,460))*ease(z,448,526);
-    const u = mid + (x-axis)*width + orbit;
+    const rawU = mid + (x-axis)*width + orbit;
+    // The V37 scan's outer right cheek is visibly compressed against the
+    // broader left cheek. Balance only the outer zygomatic rim. Eye, nose and
+    // mouth landmarks stay on the calibrated map while the silhouette closes
+    // symmetrically around the facial midline.
+    const cheekBalance = envelope(y,400,440,505,545)*ease(radius,48,91)*ease(z,390,470);
+    const balance = 1 + cheekBalance*(x<mid ? -.08 : .09);
+    const u = mid + (rawU-mid)*balance;
     // Tuck the pointed lower jaw behind the nose and fill the lateral
     // whisker pads. Round the high forehead without lifting the ear tips.
     const v = y + (495-y)*.14*envelope(y,371,430,490,555)
       + 1.75*muzzle - 4*chin + 7*upper*(1-ease(radius,20,81)) - 1.8*socket;
-    const depth = z + 4.5*envelope(y,423,442,448,475)*envelope(radius,3,17,25,40)*ease(z,475,516) - 1.8*muzzle - 21*chin + 10.5*cheek*ease(z,368,462)
+    const rawDepth = z + 4.5*envelope(y,423,442,448,475)*envelope(radius,3,17,25,40)*ease(z,475,516) - 1.8*muzzle - 21*chin + 10.5*cheek*ease(z,368,462)
       + 6.6*upper*ease(z,392,459) + 8*ease(z,395,450)*envelope(y,342,388,405,438)
       + 8.5*Math.tanh((x-inner)*.04)*envelope(radius,31,62,76,100)*envelope(y,425,472,515,555)*ease(z,377,448);
+    // The outer scan also carries a shallow left/right depth bias. Pull that
+    // bias toward the same cheek plane so one side cannot look sunken in a
+    // frontal shot while the eye and muzzle landmarks remain untouched.
+    const depth = rawDepth + 2.6*Math.tanh((x-inner)*.04)*cheekBalance;
     return [x+w*(u-x),y+w*(v-y),z+w*(depth-z)];
   }
 
