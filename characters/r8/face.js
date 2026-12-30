@@ -149,8 +149,8 @@ export function addFace(c,head){
   const bridge=(10*ga((y+13)/26)+4.5*ga((y+26)/18))*ga(x/12.3)
   const tip=11.2*ga(x/10.7)*ga(ay/9)+4.2*ga(x/4.4)*ga((ay+7)/5.1)
   const wing=6.86*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
-  const chin=(i===7?4.7:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
-  const muzzle=5.1*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
+  const chin=(i===7?4.7:i===1?2.15:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
+  const muzzle=(i===1?3.85:5.1)*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
   const t=x/mw,py=my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
   const p=max(0,1-t*t),lip=2.35*p*(ga((y-py-2.4)/4.3)+1.21*ga((y-py+3.5)/4.8)-.46*ga((y-py)/1.05))
   const q=b/14.3,k=max(0,1-q*q),lid=y-q*tilt

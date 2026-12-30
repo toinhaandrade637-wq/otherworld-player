@@ -48,8 +48,8 @@ function refine(group,c){
  // clavicles and jaw. Bring the upper insert down by about 8 mm and keep a
  // broader lower trapezius so the neck reads as tissue joining the shoulder.
  const rows=[[.421,.146,.073,-.014,0,.64],[.469,.128,.076,-.014,0,.91],
-  [.500,.084,.069,-.022],[.528,.064,.062,-.020],[.551,.056,.059,-.016],
-  [.564,.053,.058,-.013],[.579,.052,.057,-.010],[.591,.052,.057,-.009],
+  [.500,.084,.077,-.018],[.528,.064,.061,-.023],[.551,.056,.055,-.018],
+  [.564,.053,.054,-.016],[.579,.052,.058,-.010],[.591,.052,.059,-.009],
   [.623,.057,.064,-.005],[.644,.061,.063,-.007]]
  const replacement=loft(group,old.material,rows,76,{steps:6,warp:(p,dx,dz)=>{
   p[0]*=f

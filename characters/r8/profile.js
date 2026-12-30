@@ -3,17 +3,17 @@
 // pronasale (height below eye, depth), subnasale, upper lip, lower lip,
 // labiomental fold and pogonion. Different shoots have different pitch.
 const profiles=[
- [88.1,36.3,107.65,93.4,94.0,90.1,80.25,81.7],
+ [88.1,36.3,105.5,95.0,94.0,92.0,83.0,85.0],
  // Zhou's profile had a receding chin and a compressed lower-face turn.
  // Bring the pogonion slightly forward and soften the jaw hinge for a real
  // photo-like nose-to-lip-to-chin relationship.
- [89.6,34.1,107.0,92.1,92.7,89.55,81.2,84.1],
- [89.1,32.85,106.8,92.3,92.36,88.9,79.7,81.36],
- [89.0,36.0,107.4,93.0,94.0,89.6,80.55,82.2],
- [90.1,36.35,109.3,93.5,94.45,90.25,80.9,83.25],
- [90.5,36.65,108.1,93.8,94.4,90.6,81.45,83.5],
- [89.7,35.0,106.7,91.9,92.8,90.25,81.1,82.76],
- [90.8,38.7,110.4,94.75,95.75,91.4,83.4,85.3]
+ [89.6,34.1,104.5,94.0,93.1,91.0,83.2,85.2],
+ [89.1,32.85,104.8,94.0,93.2,91.2,82.0,83.8],
+ [89.0,36.0,105.8,94.7,94.1,92.0,83.4,85.0],
+ [90.1,36.35,108.0,96.0,95.0,93.0,84.0,86.0],
+ [90.5,36.65,106.3,95.0,94.8,92.4,83.6,85.5],
+ [89.7,35.0,105.3,94.3,93.4,91.2,82.8,84.4],
+ [90.8,38.7,108.6,96.0,95.2,93.0,84.6,86.2]
 ]
 const {abs,min,max,exp}=Math
 const bell=q=>exp(-q*q)
@@ -37,7 +37,7 @@ function interpolator(knots){
 }
 // The distance from the orbital line to the mouth differs between
 // performers. Move the tissue and its UVs with it, leaving eye rims fixed.
-const jawDrop=[0,2.4,4.27,0,.15,.45,1.38,-.32]
+const jawDrop=[0,1.0,3.6,0,.15,.45,1.1,-.32]
 export function bite(id){return jawDrop[id]}
 export function palate(id,x,y,z,scale){
  const d=-y*scale
