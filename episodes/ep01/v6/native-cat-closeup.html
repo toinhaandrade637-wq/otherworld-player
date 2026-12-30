@@ -10,23 +10,4 @@ canvas{display:block;width:100%;height:100%}
 <canvas id="view"></canvas>
 <script type="module">
 import * as T from './src/vendor/three.module.min.js';
-import {loadCat} from './src/vendor/shortcoat-cat.js?v=A30-fixed-tabby-closeup2';
-const status=document.querySelector('#status'),canvas=document.querySelector('#view');
-const renderer=new T.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-const scene=new T.Scene();scene.background=new T.Color(0x202124);
-const camera=new T.PerspectiveCamera(38,1,.01,10);
-const key=new T.DirectionalLight(0xfff1df,3.2);key.position.set(-.18,.55,-.28);scene.add(key);
-const fill=new T.DirectionalLight(0xb9d6ff,1.4);fill.position.set(.28,.34,.24);scene.add(fill);
-scene.add(new T.HemisphereLight(0xc7d5e8,0x2a211d,1.3));
-const asset=await loadCat();const rig=asset.build(T);scene.add(rig.group);rig.group.updateMatrixWorld(true);
-// The source mesh keeps its authored skull, eye sockets and ear geometry in a
-// single fixed object. This camera is locked to the head's measured centre.
-const target=new T.Vector3(0,.56,.30);
-// The authored face is on the source -Y axis. Keep the camera on that axis.
-camera.position.copy(target).add(new T.Vector3(0,-.54,.015));camera.lookAt(target);
-status.textContent='短毛狸花猫 · 原始头骨与眼眶固定 · 无程序脸覆盖';
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();
-function frame(){requestAnimationFrame(frame);renderer.render(scene,camera)} frame();
-</script>
+import {loadCat} from './src/vendor/shortcoat-cat.js?v=A31-fixed-source-maps-closeup

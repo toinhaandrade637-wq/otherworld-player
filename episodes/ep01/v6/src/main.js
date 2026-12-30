@@ -64,7 +64,7 @@
   }
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
   const catQuery=new URLSearchParams(location.search);
-  const loadRiggedCat=async()=>await (await import("./vendor/shortcoat-cat.js?v=A30-fixed-tabby")).loadCat();
+  const loadRiggedCat=async()=>await (await import("./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
