@@ -7,7 +7,7 @@ const profiles=[
  // Zhou's profile had a receding chin and a compressed lower-face turn.
  // Bring the pogonion slightly forward and soften the jaw hinge for a real
  // photo-like nose-to-lip-to-chin relationship.
- [89.6,34.1,104.5,94.0,93.1,91.0,83.2,85.2],
+ [89.6,34.1,101.8,94.8,92.7,91.0,83.8,86.0],
  [89.1,32.85,104.8,94.0,93.2,91.2,82.0,83.8],
  [89.0,36.0,105.8,94.7,94.1,92.0,83.4,85.0],
  [90.1,36.35,108.0,96.0,95.0,93.0,84.0,86.0],

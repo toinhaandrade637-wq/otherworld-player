@@ -147,7 +147,7 @@ export function addFace(c,head){
   const cheek=(2.78+ch*.38+(i===1?.65:0))*ga((b-8)/23)*ga((y+(i===1?19:22))/18)-(f?.42:.81)*ga((b-14)/16)*ga((y+51)/20)
   const brow=(i===7?4.8:f?2.1:3.84)*ga(b/24)*ga((y-15)/8.1)
   const bridge=(10*ga((y+13)/26)+4.5*ga((y+26)/18))*ga(x/12.3)
-  const tip=11.2*ga(x/10.7)*ga(ay/9)+4.2*ga(x/4.4)*ga((ay+7)/5.1)
+  const tip=(i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+4.2*ga(x/4.4)*ga((ay+7)/5.1)
   const wing=6.86*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
   const chin=(i===7?4.7:i===1?2.15:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
   const muzzle=(i===1?3.85:5.1)*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
@@ -204,14 +204,14 @@ export function addFace(c,head){
   ior:1.42,specularIntensity:.30,sheen:.08,sheenRoughness:.48
  })
  lipMat.sheenColor?.setRGB(.56,.12,.13)
- const lipTone=C(f?0x96545a:0x955257),lipShadow=C(f?0x6b363e:0x683239)
+ const lipTone=C(f?0x8f5359:0x955257),lipShadow=C(f?0x6b3b40:0x683239)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
   const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x=t*mouthHalf
   const centre=lipCentre(t),thickness=upper?2.25:2.65
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
-  const z=surface(x,y)+.34+.38*sin(PI*v)*edge
+  const z=surface(x,y)+.20+.24*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -222,7 +222,7 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x=t*mouthHalf*.92,y=lipCentre(t)+.11
-  return [x,y,surface(x,y)+.71]
+  return [x,y,surface(x,y)+.45]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
