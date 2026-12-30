@@ -522,203 +522,214 @@ export function build(K) {
       }),wood);
     }
   }
-  const hall=group(root,0,0,36);
-  // Annular stone tiers: two real risers and a level, obstruction-free central circuit.
-  const loungeFloor=M('loungeFloor',0x692220,.356,.22,'marble',7);
-  const paving=arc(hall,loungeFloor,5.8,12.1,0,0,tau,112).geometry.getAttribute('position');
-  for(let i=0;i<paving.count;i++)if(paving.getY(i)>11.76)paving.setY(i,11.76);
-  for(let [r,y] of [[5.8,-.145],[5.39,-.29]]){
-    cyl(hall,stone,0,y-.056,0,r,r,.112,112);
-    mesh(hall,new T.CylinderGeometry(r,r,.145,112,1,true),wood,0,y+.0725,0);
-    flat(hall,bronze,0,y+.137,0,r,.015,112);
-    flat(hall,trim,0,y+.003,0,r-.077,.007,112);
-  }
-  engrave(loungeFloor);
-  for(let i=0;i<48;i++){
-    let q=group(hall,0,0,0,tau*i/48);
-    if(i%4===0){
-      ball(q,warm,0,-.058,5.775,.057,.021,.018,8);glow(q,0,-.041,5.73,0xff8e37,.28,.45);
-    }
-  }
-  // Eight independently faced segments. The central medallion is engraved into the podium, not the die itself.
-  cyl(hall,wood,0,-.09,0,2.1,2.14,.4,96);
-  for(let y of [-.249,.059,.097])flat(hall,y>.09?gold:bronze,0,y,0,2.11,.018);
-  for(let i=0;i<8;i++){
-    const a=i*pi/4,b=a+pi/4;
-    arc(hall,i%2?copper:bronze,.39,2.015,.112,a+.017,b-.017,16);
-    for(let r of [.52,1.915])arc(hall,gold,r,r+.014,.114,a+.038,b-.038,16);
-    const p=group(hall,0,.116,0,a+pi/8);
-    for(let j=0;j<3;j++){
-      const r=.92+.241*j;
-      if(i&(1<<j))box(p,dark,0,0,r,.57,.007,.074);
-      else for(let s of [-1,1])box(p,dark,.183*s,0,r,.21,.007,.074);
-    }
-  }
-  flat(hall,gold,0,.115,0,.342,.023,56);
-  cyl(hall,dark,0,.113,0,.31,.31,.017,48);
-  light(hall,0,3.27,0,0xffbc72,17,7);
-  // Maroon velvet canopy, ribbed ceiling and oculus.
-  cyl(hall,col,0,7.61,0,12.36,12.36,.32,80);
-  const canopy=patch(224,16,(u,v)=>{
-    const a=u*tau,r=2.41+2.4*v+.055*sin(84*a);
-    return [r*sin(a),5.94+1.65*v**1.75,r*cos(a)];
-  });
-  mesh(hall,canopy,wine);
-  for(let [r,y] of [[2.43,5.92],[2.5,6.04],[4.72,7.43],[9.91,7.36],[10.54,7.35],[11.58,7.27]])flat(hall,bronze,0,y,0,r,.065);
-  cyl(hall,dark,0,5.96,0,2.45,2.4,.148,84);
-  cyl(hall,warm,0,5.88,0,1.994,1.994,.03,72);
-  // The wall gap is exactly one 4.5 m chord. Tables are radial; lamps, glasses and cushions do not float.
+  // Allocate the exact mounting points now, even if the lounge is behind
+  // the initial lens. Its collision circles and rendered furniture share them.
+  const hall=group(root,0,0,36),loungeObstacles=[];
   const aperture=Math.asin(2.25/12),count=18,inc=(tau-2*aperture)/count;
-  const lampProfile=profile([[.15,0],[.158,.018],[.144,.045],[.09,.058],[.025,.116],[.017,.137],[.014,1.63],[.034,1.65],[.018,1.7]],16);
-  const sofaFabric=M('sofa',0x7d2921,.78,.015,'velvet',2);
-  sofaFabric.side=sand.side=T.DoubleSide;
-  sofaFabric.onBeforeCompile=sand.onBeforeCompile=velvet.onBeforeCompile;
-  const cushion=patch(K.compact?12:K.eco?18:28,K.compact?9:K.eco?12:18,(u,v)=>{
-    const a=tau*u,b=pi*(v-.5),round=t=>Math.sign(t)*Math.pow(abs(t),.46);
-    const x=round(cos(a))*round(cos(b)),y=round(sin(a))*round(cos(b)),z=round(sin(b));
-    const seam=.021*Math.exp(-abs(z)*8);
-    return [(.242+seam)*x,(.214+seam)*y,.118*z*(1+.16*x*y-.085*cos(9*pi*x)*abs(y)**8)];
-  });
-  function couch(p) {
-    // Curved upholstery on a shaped, brass-capped base, 2.96 m chord.
-    shade(p,0,0,.85,3.93,2.38);
-    for(let d of [-1,1])for(let v of [.52,1.18]) {
-      cyl(p,bronze,1.22*d,.12,v,.042,.024,.24,12);
-      ball(p,bronze,1.22*d,.034,v,.043,.037,.045,8);
-    }
-    for(let [y,r,dy,dr,m] of [[.223,10.96,.062,.455,wood],[.282,10.96,.02,.453,bronze],[.38,10.96,.108,.45,sofaFabric],[.646,11.27,.265,.16,wine]]){
-      // Close both ends in the same section as the upholstery. Ease the last 3 cm at the piping.
-      const surface=patch(28,20,(u,v)=>{
-        const i=Math.min(14,Math.round(28*abs(u-.5))), edge=i>11;
-        const a=edge?Math.sign(u-.5)*(i===12?.132:.135):(u-.5)*.302;
-        const taper=i===14?0:i===13?.91:1,l=tau*v;
-        const rv=r+Math.sign(cos(l))*abs(cos(l))**.39*dr*taper;
-        return [rv*sin(a),y+Math.sign(sin(l))*abs(sin(l))**.43*dy*taper,11.795-rv*cos(a)];
-      });
-      mesh(p,surface,m);
-    }
-    for(let d of [-1,1]){
-      const pillow=mesh(p,cushion,d<0?wine:sand,d*.986,.67,.859);
-      pillow.scale.x=d<0?1.117:.993;
-      pillow.rotation.set(-.38,-d*.35,d*.22);
-    }
-    // The seam follows both the curvature of the timber and the lower hem of the seat.
-    const welt=Array.from({length:13},(_,i)=>{const a=(i-6)*.0225;return [10.512*sin(a),.385,11.795-10.512*cos(a)]});
-    tube(p,wine,welt,.007,16,5);
-    cyl(p,dark,-.298,.434,1.71,.347,.347,.035,36);flat(p,bronze,-.298,.452,1.71,.344,.014,36);
-    cyl(p,bronze,-.298,.214,1.71,.037,.051,.421,12);cyl(p,wood,-.298,.021,1.71,.195,.21,.039);
-    cup(p,-.384,.452,1.635);cup(p,-.166,.452,1.796);shade(p,-.3,.001,1.71,.79,.84);
-    let a=group(p,1.465,0,1.652);mesh(a,lampProfile,bronze);
-    tube(a,bronze,[[0,1.69,0],[-.092,1.747,0],[-.315,1.752,0],[-.341,1.63,0]],.013,12,6);
-    cyl(a,ember,-.341,1.568,0,.105,.182,.173,22);
-    flat(a,gold,-.341,1.479,0,.181,.007,24);
-    glow(a,-.341,1.481,0,0xffbc76,.62,.43);light(a,-.341,1.405,0,0xffa859,5.1,4.24);
-  }
-  const sofa=group(),loungeObstacles=[];
-  couch(sofa);
+  const withSofa=new Set([1,3,6,8,10,16]);
+  const bays=Array.from({length:count},(_,i)=>polar(null,pi+aperture+(i+.5)*inc,12*cos(inc/2)));
+  const listeners=[-.88,-.439,.005,.465,.9,2.33,-2.33,-1.605].map(a=>polar(null,a,7.332));
   function keepClear(p,x,z,r){
     const pt=new T.Vector3(x,0,z).applyQuaternion(p.quaternion).add(p.position);
     loungeObstacles.push([pt.x,pt.z+36,(r+.315)**2]);
   }
-  for(let i=0;i<count;i++){
-    const a=pi+aperture+(i+.5)*inc,w=24*sin(inc/2);
-    const p=polar(hall,a,12*cos(inc/2));
-    box(p,wall,0,3.785,-.16,w+.035,7.57,.32);
-    for(let y of [.086,.19,1.06,5.811,6.036,7.24])box(p,bronze,0,y,.036,w+.04,.047,.106);
-    box(p,wood,0,.568,.027,w-.15,.856,.088);
-    box(p,stone,0,3.36,.011,w-.41,4.289,.06);
-    for(let s of [-1,1])box(p,bronze,s*(w/2-.211),3.36,.05,.025,4.289,.035);
-    for(let j of [-1,0,1])box(p,wood,w/2-.04+j*.109,3.752,.17,.104,7.5,.32);
-    if(i%3===0)column(p,-w/2,.222,H,.77);
-    if(i===0||i===17)curtain(p,i===0?w/2-.3:-w/2+.3,.112);
-    bounce(p,0,4.298,.21,w*.944,5.61).material=washM;
-    if([1,3,6,8,10,16].includes(i))bounce(p,1.047,1.49,.234,w*.83,3.31);
-    else if(i<12||i>15)bounce(p,0,1.851,.217,w*.936,3.75);
-    if([1,3,6,8,10,16].includes(i)){
-      copy(p,sofa);
-      keepClear(p,-.298,1.71,.372); // side table
-      keepClear(p,1.465,1.652,.158);keepClear(p,1.124,1.652,.182); // floor lamp and shade
+  for(const i of withSofa){
+    const p=bays[i];
+    keepClear(p,-.298,1.71,.372);
+    keepClear(p,1.465,1.652,.158);keepClear(p,1.124,1.652,.182);
+  }
+  for(const p of listeners)keepClear(p,0,0,.935);
+  function furnish(){
+    if(hall.children.length)return null;
+    // Annular stone tiers: two real risers and a level, obstruction-free central circuit.
+    const loungeFloor=M('loungeFloor',0x692220,.356,.22,'marble',7);
+    const paving=arc(hall,loungeFloor,5.8,12.1,0,0,tau,112).geometry.getAttribute('position');
+    for(let i=0;i<paving.count;i++)if(paving.getY(i)>11.76)paving.setY(i,11.76);
+    for(let [r,y] of [[5.8,-.145],[5.39,-.29]]){
+      cyl(hall,stone,0,y-.056,0,r,r,.112,112);
+      mesh(hall,new T.CylinderGeometry(r,r,.145,112,1,true),wood,0,y+.0725,0);
+      flat(hall,bronze,0,y+.137,0,r,.015,112);
+      flat(hall,trim,0,y+.003,0,r-.077,.007,112);
     }
-    else if(i<12||i>15)candles(p,0,.983,1.18);
-    if(i>=12&&i<=15)curtain(p,0,.037,2.485);
-    cyl(p,bronze,0,7.192,1.533,.119,.113,.207,12);cyl(p,warm,0,7.082,1.533,.099,.099,.019,12);
-    if(i%2===0)light(p,0,5.946,1.54,0xffb887,15,7.1);
-  }
-  box(hall,wall,0,6.733,-11.882,4.55,1.884,.259);
-  // Free-standing listening chairs with footrests and a short foot lamp, each on its own inset.
-  const throne=group(),listeningAngles=[-.88,-.439,.005,.465,.9,2.33,-2.33,-1.605];
-  cyl(throne,dark,0,.007,0,1.145,1.15,.017,48);
-  cyl(throne,ivory,0,.018,0,1.046,1.046,.011,48);
-  arc(throne,bronze,1.044,1.15,.024,0,tau,64);
-  arc(throne,gold,1.125,1.149,.026,0,tau,64);
-  for(let d of [-1,1]){
-    for(let e of [-1,1]){
-      mesh(throne,leg,bronze,d*.356,.02,e*.292).scale.y=.86;
-      cyl(throne,gold,d*.356,.054,e*.292,.035,.048,.06,12);
+    engrave(loungeFloor);
+    for(let i=0;i<48;i++){
+      let q=group(hall,0,0,0,tau*i/48);
+      if(i%4===0){
+        ball(q,warm,0,-.058,5.775,.057,.021,.018,8);glow(q,0,-.041,5.73,0xff8e37,.28,.45);
+      }
     }
-    const curve=[[.382*d,.343,.344],[.392*d,.515,.36],[.402*d,.585,.074],[.415*d,.881,-.286],[.445*d,1.93,-.504],[.449*d,2.305,-.601]];
-    tube(throne,bronze,curve,.025,24);
-    mesh(throne,patch(14,6,(u,v)=>{
-      const pt=new T.CatmullRomCurve3(curve.map(p=>new T.Vector3(...p))).getPoint(u);
-      return [pt.x,pt.y,pt.z*(1-v)+(-.324-.128*(pt.y-.343))*v];
-    }),wood);
-    cyl(throne,bronze,d*.138,.171,.698,.021,.034,.282,10);
+    // Eight independently faced segments. The central medallion is engraved into the podium, not the die itself.
+    cyl(hall,wood,0,-.09,0,2.1,2.14,.4,96);
+    for(let y of [-.249,.059,.097])flat(hall,y>.09?gold:bronze,0,y,0,2.11,.018);
+    for(let i=0;i<8;i++){
+      const a=i*pi/4,b=a+pi/4;
+      arc(hall,i%2?copper:bronze,.39,2.015,.112,a+.017,b-.017,16);
+      for(let r of [.52,1.915])arc(hall,gold,r,r+.014,.114,a+.038,b-.038,16);
+      const p=group(hall,0,.116,0,a+pi/8);
+      for(let j=0;j<3;j++){
+        const r=.92+.241*j;
+        if(i&(1<<j))box(p,dark,0,0,r,.57,.007,.074);
+        else for(let s of [-1,1])box(p,dark,.183*s,0,r,.21,.007,.074);
+      }
+    }
+    flat(hall,gold,0,.115,0,.342,.023,56);
+    cyl(hall,dark,0,.113,0,.31,.31,.017,48);
+    light(hall,0,3.27,0,0xffbc72,17,7);
+    // Maroon velvet canopy, ribbed ceiling and oculus.
+    cyl(hall,col,0,7.61,0,12.36,12.36,.32,80);
+    const canopy=patch(224,16,(u,v)=>{
+      const a=u*tau,r=2.41+2.4*v+.055*sin(84*a);
+      return [r*sin(a),5.94+1.65*v**1.75,r*cos(a)];
+    });
+    mesh(hall,canopy,wine);
+    for(let [r,y] of [[2.43,5.92],[2.5,6.04],[4.72,7.43],[9.91,7.36],[10.54,7.35],[11.58,7.27]])flat(hall,bronze,0,y,0,r,.065);
+    cyl(hall,dark,0,5.96,0,2.45,2.4,.148,84);
+    cyl(hall,warm,0,5.88,0,1.994,1.994,.03,72);
+    // The wall gap is exactly one 4.5 m chord. Tables are radial; lamps, glasses and cushions do not float.
+    const lampProfile=profile([[.15,0],[.158,.018],[.144,.045],[.09,.058],[.025,.116],[.017,.137],[.014,1.63],[.034,1.65],[.018,1.7]],16);
+    const sofaFabric=M('sofa',0x7d2921,.78,.015,'velvet',2);
+    sofaFabric.side=sand.side=T.DoubleSide;
+    sofaFabric.onBeforeCompile=sand.onBeforeCompile=velvet.onBeforeCompile;
+    const cushion=patch(K.compact?12:K.eco?18:28,K.compact?9:K.eco?12:18,(u,v)=>{
+      const a=tau*u,b=pi*(v-.5),round=t=>Math.sign(t)*Math.pow(abs(t),.46);
+      const x=round(cos(a))*round(cos(b)),y=round(sin(a))*round(cos(b)),z=round(sin(b));
+      const seam=.021*Math.exp(-abs(z)*8);
+      return [(.242+seam)*x,(.214+seam)*y,.118*z*(1+.16*x*y-.085*cos(9*pi*x)*abs(y)**8)];
+    });
+    function couch(p) {
+      // Curved upholstery on a shaped, brass-capped base, 2.96 m chord.
+      shade(p,0,0,.85,3.93,2.38);
+      for(let d of [-1,1])for(let v of [.52,1.18]) {
+        cyl(p,bronze,1.22*d,.12,v,.042,.024,.24,12);
+        ball(p,bronze,1.22*d,.034,v,.043,.037,.045,8);
+      }
+      for(let [y,r,dy,dr,m] of [[.223,10.96,.062,.455,wood],[.282,10.96,.02,.453,bronze],[.38,10.96,.108,.45,sofaFabric],[.646,11.27,.265,.16,wine]]){
+        // Close both ends in the same section as the upholstery. Ease the last 3 cm at the piping.
+        const surface=patch(28,20,(u,v)=>{
+          const i=Math.min(14,Math.round(28*abs(u-.5))), edge=i>11;
+          const a=edge?Math.sign(u-.5)*(i===12?.132:.135):(u-.5)*.302;
+          const taper=i===14?0:i===13?.91:1,l=tau*v;
+          const rv=r+Math.sign(cos(l))*abs(cos(l))**.39*dr*taper;
+          return [rv*sin(a),y+Math.sign(sin(l))*abs(sin(l))**.43*dy*taper,11.795-rv*cos(a)];
+        });
+        mesh(p,surface,m);
+      }
+      for(let d of [-1,1]){
+        const pillow=mesh(p,cushion,d<0?wine:sand,d*.986,.67,.859);
+        pillow.scale.x=d<0?1.117:.993;
+        pillow.rotation.set(-.38,-d*.35,d*.22);
+      }
+      // The seam follows both the curvature of the timber and the lower hem of the seat.
+      const welt=Array.from({length:13},(_,i)=>{const a=(i-6)*.0225;return [10.512*sin(a),.385,11.795-10.512*cos(a)]});
+      tube(p,wine,welt,.007,16,5);
+      cyl(p,dark,-.298,.434,1.71,.347,.347,.035,36);flat(p,bronze,-.298,.452,1.71,.344,.014,36);
+      cyl(p,bronze,-.298,.214,1.71,.037,.051,.421,12);cyl(p,wood,-.298,.021,1.71,.195,.21,.039);
+      cup(p,-.384,.452,1.635);cup(p,-.166,.452,1.796);shade(p,-.3,.001,1.71,.79,.84);
+      let a=group(p,1.465,0,1.652);mesh(a,lampProfile,bronze);
+      tube(a,bronze,[[0,1.69,0],[-.092,1.747,0],[-.315,1.752,0],[-.341,1.63,0]],.013,12,6);
+      cyl(a,ember,-.341,1.568,0,.105,.182,.173,22);
+      flat(a,gold,-.341,1.479,0,.181,.007,24);
+      glow(a,-.341,1.481,0,0xffbc76,.62,.43);light(a,-.341,1.405,0,0xffa859,5.1,4.24);
+    }
+    const sofa=group();
+    couch(sofa);
+    for(const [i,p] of bays.entries()){
+      hall.add(p);
+      const w=24*sin(inc/2);
+      box(p,wall,0,3.785,-.16,w+.035,7.57,.32);
+      for(let y of [.086,.19,1.06,5.811,6.036,7.24])box(p,bronze,0,y,.036,w+.04,.047,.106);
+      box(p,wood,0,.568,.027,w-.15,.856,.088);
+      box(p,stone,0,3.36,.011,w-.41,4.289,.06);
+      for(let s of [-1,1])box(p,bronze,s*(w/2-.211),3.36,.05,.025,4.289,.035);
+      for(let j of [-1,0,1])box(p,wood,w/2-.04+j*.109,3.752,.17,.104,7.5,.32);
+      if(i%3===0)column(p,-w/2,.222,H,.77);
+      if(i===0||i===17)curtain(p,i===0?w/2-.3:-w/2+.3,.112);
+      bounce(p,0,4.298,.21,w*.944,5.61).material=washM;
+      if(withSofa.has(i))bounce(p,1.047,1.49,.234,w*.83,3.31);
+      else if(i<12||i>15)bounce(p,0,1.851,.217,w*.936,3.75);
+      if(withSofa.has(i)){
+        copy(p,sofa);
+      }
+      else if(i<12||i>15)candles(p,0,.983,1.18);
+      if(i>=12&&i<=15)curtain(p,0,.037,2.485);
+      cyl(p,bronze,0,7.192,1.533,.119,.113,.207,12);cyl(p,warm,0,7.082,1.533,.099,.099,.019,12);
+      if(i%2===0)light(p,0,5.946,1.54,0xffb887,15,7.1);
+    }
+    box(hall,wall,0,6.733,-11.882,4.55,1.884,.259);
+    // Free-standing listening chairs with footrests and a short foot lamp, each on its own inset.
+    const throne=group();
+    cyl(throne,dark,0,.007,0,1.145,1.15,.017,48);
+    cyl(throne,ivory,0,.018,0,1.046,1.046,.011,48);
+    arc(throne,bronze,1.044,1.15,.024,0,tau,64);
+    arc(throne,gold,1.125,1.149,.026,0,tau,64);
+    for(let d of [-1,1]){
+      for(let e of [-1,1]){
+        mesh(throne,leg,bronze,d*.356,.02,e*.292).scale.y=.86;
+        cyl(throne,gold,d*.356,.054,e*.292,.035,.048,.06,12);
+      }
+      const curve=[[.382*d,.343,.344],[.392*d,.515,.36],[.402*d,.585,.074],[.415*d,.881,-.286],[.445*d,1.93,-.504],[.449*d,2.305,-.601]];
+      tube(throne,bronze,curve,.025,24);
+      mesh(throne,patch(14,6,(u,v)=>{
+        const pt=new T.CatmullRomCurve3(curve.map(p=>new T.Vector3(...p))).getPoint(u);
+        return [pt.x,pt.y,pt.z*(1-v)+(-.324-.128*(pt.y-.343))*v];
+      }),wood);
+      cyl(throne,bronze,d*.138,.171,.698,.021,.034,.282,10);
+    }
+    box(throne,wood,0,.33,0,.819,.063,.719);
+    box(throne,bronze,0,.37,0,.824,.023,.728);
+    panel(throne,.745,.658,.068,.072,wine,0,.431,0).rotation.x=pi/2;
+    let face=group(throne,0,1.355,-.438);face.rotation.x=-.124;
+    panel(face,.882,1.978,.057,.044,wood,0,0,-.019);
+    panel(face,.804,1.861,.048,.048,velvet,0,0,.039);
+    for(let s of [-1,1])for(let j of [0,1,2]) {
+      const x=.171*s,y=.661-.354*j;
+      cyl(face,gold,x,y,.077,.062,.062,.021,16).rotation.x=pi/2;
+      for(let n=0;n<3;n++)ball(face,dark,x+.029*sin(n*tau/3),y+.029*cos(n*tau/3),.089,.008,.008,.004,6);
+    }
+    ring(face,gold,0,.97,0,.066,.01,24);
+    ball(throne,wine,0,.313,.699,.234,.08,.114);shade(throne,0,.027,0,1.94,1.31,.79);
+    for(const p of listeners){hall.add(p);copy(p,throne)}
+    // Large brass flaring horn, circular sections along its acoustic axis. Faces toward the dais.
+    const phonograph=polar(hall,1.571,9.51);
+    for(let j=0;j<4;j++){
+      const r=3.116-.289*j,y=j*.144;
+      cyl(phonograph,stone,0,y+.066,0,r,r,.132,72);
+      cyl(phonograph,j===3?ivory:bronze,0,y+.138,0,r-.029,r-.011,.012,72);
+    }
+    for(let d of [-1,1]){
+      cyl(phonograph,dark,d*.913,.9,0,.086,.195,.652);
+      candles(phonograph,d*1.888,.407,.93,.577);
+    }
+    const bell=group(phonograph,0,2.534,.502);bell.rotation.x=pi/2;
+    const horn=profile([[.119,-2.437],[.151,-2.216],[.195,-1.99],[.237,-1.645],[.33,-1.289],[.508,-.811],[.773,-.454],[1.045,-.28],[1.398,-.122],[1.654,-.042],[1.804,-.03],[1.857,-.014],[1.885,.026],[1.833,.059],[1.647,.046],[1.403,-.04],[1.16,-.119],[.876,-.247],[.689,-.408],[.474,-.73],[.249,-1.25],[.169,-1.654],[.091,-2.382],[0,-2.38]],88);
+    const patina=copper.clone(),bands=[];
+    patina.vertexColors=true;patina.roughness=.391;
+    for(let i=0;i<horn.attributes.position.count;i++){
+      const h=horn.attributes.position.getY(i);
+      const c=.005+.995*Math.pow(Math.max(0,1+Math.min(0,h-.04)/1.46),3.28);
+      bands.push(c,.77*c+.18*c*c,.74*c+.13*c*c);
+    }
+    horn.setAttribute('color',new T.Float32BufferAttribute(bands,3));
+    patina.emissive.setHex(0xffffff);
+    patina.emissiveMap=tex(32,256,g=>{
+      const ramp=g.createLinearGradient(0,256,0,0);
+      for(let [at,c] of [[0,'#000000'],[.3,'#120705'],[.53,'#662e15'],[.59,'#441706'],[.68,'#512110'],[.824,'#1e0b02'],[1,'#000000']])ramp.addColorStop(at,c);
+      g.fillStyle=ramp;g.fillRect(0,0,32,256);
+    });
+    mesh(bell,horn,patina);
+    for(let [r,y] of [[1.86,.03],[1.695,.07],[1.36,-.035],[1.215,-.086],[.99,-.166],[.737,-.358]])flat(bell,gold,0,y,0,r,.013,80);
+    cyl(bell,shadow,0,-1.561,0,.202,.202,.039,44);
+    tube(phonograph,bronze,[[0,2.534,-1.824],[0,2.387,-2.153],[0,1.805,-1.991],[0,1.06,-1.36],[0,.602,-1.234]],.155,18,14);
+    light(phonograph,-.576,1.027,1.425,0xffb679,10,5.6);
+    const lamps=batch(hall);
+    hall.userData.live=true;
+    return {hall,lamps};
   }
-  box(throne,wood,0,.33,0,.819,.063,.719);
-  box(throne,bronze,0,.37,0,.824,.023,.728);
-  panel(throne,.745,.658,.068,.072,wine,0,.431,0).rotation.x=pi/2;
-  let face=group(throne,0,1.355,-.438);face.rotation.x=-.124;
-  panel(face,.882,1.978,.057,.044,wood,0,0,-.019);
-  panel(face,.804,1.861,.048,.048,velvet,0,0,.039);
-  for(let s of [-1,1])for(let j of [0,1,2]) {
-    const x=.171*s,y=.661-.354*j;
-    cyl(face,gold,x,y,.077,.062,.062,.021,16).rotation.x=pi/2;
-    for(let n=0;n<3;n++)ball(face,dark,x+.029*sin(n*tau/3),y+.029*cos(n*tau/3),.089,.008,.008,.004,6);
-  }
-  ring(face,gold,0,.97,0,.066,.01,24);
-  ball(throne,wine,0,.313,.699,.234,.08,.114);shade(throne,0,.027,0,1.94,1.31,.79);
-  for(let a of listeningAngles){
-    let p=polar(hall,a,7.332);copy(p,throne);
-    keepClear(p,0,0,.935); // The 26 mm decorative inlay is walkable. Keep feet clear of the footrest.
-  }
-  // Large brass flaring horn, circular sections along its acoustic axis. Faces toward the dais.
-  const phonograph=polar(hall,1.571,9.51);
-  for(let j=0;j<4;j++){
-    const r=3.116-.289*j,y=j*.144;
-    cyl(phonograph,stone,0,y+.066,0,r,r,.132,72);
-    cyl(phonograph,j===3?ivory:bronze,0,y+.138,0,r-.029,r-.011,.012,72);
-  }
-  for(let d of [-1,1]){
-    cyl(phonograph,dark,d*.913,.9,0,.086,.195,.652);
-    candles(phonograph,d*1.888,.407,.93,.577);
-  }
-  const bell=group(phonograph,0,2.534,.502);bell.rotation.x=pi/2;
-  const horn=profile([[.119,-2.437],[.151,-2.216],[.195,-1.99],[.237,-1.645],[.33,-1.289],[.508,-.811],[.773,-.454],[1.045,-.28],[1.398,-.122],[1.654,-.042],[1.804,-.03],[1.857,-.014],[1.885,.026],[1.833,.059],[1.647,.046],[1.403,-.04],[1.16,-.119],[.876,-.247],[.689,-.408],[.474,-.73],[.249,-1.25],[.169,-1.654],[.091,-2.382],[0,-2.38]],88);
-  const patina=copper.clone(),bands=[];
-  patina.vertexColors=true;patina.roughness=.391;
-  for(let i=0;i<horn.attributes.position.count;i++){
-    const h=horn.attributes.position.getY(i);
-    const c=.005+.995*Math.pow(Math.max(0,1+Math.min(0,h-.04)/1.46),3.28);
-    bands.push(c,.77*c+.18*c*c,.74*c+.13*c*c);
-  }
-  horn.setAttribute('color',new T.Float32BufferAttribute(bands,3));
-  patina.emissive.setHex(0xffffff);
-  patina.emissiveMap=tex(32,256,g=>{
-    const ramp=g.createLinearGradient(0,256,0,0);
-    for(let [at,c] of [[0,'#000000'],[.3,'#120705'],[.53,'#662e15'],[.59,'#441706'],[.68,'#512110'],[.824,'#1e0b02'],[1,'#000000']])ramp.addColorStop(at,c);
-    g.fillStyle=ramp;g.fillRect(0,0,32,256);
-  });
-  mesh(bell,horn,patina);
-  for(let [r,y] of [[1.86,.03],[1.695,.07],[1.36,-.035],[1.215,-.086],[.99,-.166],[.737,-.358]])flat(bell,gold,0,y,0,r,.013,80);
-  cyl(bell,shadow,0,-1.561,0,.202,.202,.039,44);
-  tube(phonograph,bronze,[[0,2.534,-1.824],[0,2.387,-2.153],[0,1.805,-1.991],[0,1.06,-1.36],[0,.602,-1.234]],.155,18,14);
-  light(phonograph,-.576,1.027,1.425,0xffb679,10,5.6);
   // Branch doors are mounted at y=0. Obstruction and animated leaf checks are shared with both adjoining worlds.
   const doors=K.portals(root);
   // Keep the axial rooms and each portal separate for frustum culling.
   // The outer batch pass scans pilots inside live groups without baking their existing transforms again.
   // Batch *within* a moving door leaf. Its parent hinge and all slot materials stay independent.
-  batch(hall);hall.userData.live=true;
   batch(passage);passage.userData.live=true;
   for(const portal of root.children.filter(o=>o.name.startsWith('portal-'))){
     for(const hinge of portal.children)if(hinge.userData.live&&hinge.children[0]?.isGroup){
@@ -800,5 +811,5 @@ export function build(K) {
     {name:'长桌至博物馆右门',points:[anchor,[2.86,0,3.498],[4.453,0,0],[8,0,0],[11,0,0]]},
     {name:'骰台环行至留声机',points:[entrance,[0,0,29.988],[0,-.145,30.48],...Array.from({length:31},(_,i)=>[-4.52*sin(tau*i/40),-.29,36-4.52*cos(tau*i/40)]),[5.52,-.145,36],[5.99,0,36]]},
   ];
-  return {root,shots,paths,ground,zone,doors,seats};
+  return {root,shots,paths,ground,zone,doors,seats,furnish};
 }

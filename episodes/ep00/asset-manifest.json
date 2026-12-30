@@ -197,8 +197,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 17909,
-      "sha256": "ddac7f9b1e721ab7f90ead37357ce6d8f89bf2230439b7b4a0a20e2b2292fa56",
+      "bytes": 19286,
+      "sha256": "f2e5026cf8e898b5a84093f9e3dbe1ec7d09f286e1023d48b23a599442d5e1a5",
       "kind": "使用与空间说明"
     },
     {
@@ -227,8 +227,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 8131,
-      "sha256": "2e6c603619d532fa383eb2c33aa5a5e1db60efbb90ff7c237291d7f9fc980791",
+      "bytes": 8500,
+      "sha256": "9917ee7c501bff8acd630c90987767eb120def72374eff7119bfd2f5f8cd631f",
       "kind": "路线复测"
     },
     {
@@ -239,8 +239,8 @@
     },
     {
       "path": "court.js",
-      "bytes": 43883,
-      "sha256": "c028026e4cf783d926971534cf8adbdeca0eb1c1f2b376c8741e9635cb3ebfc2",
+      "bytes": 44555,
+      "sha256": "37b6f33083b068d21429e81d0bf557f67df163851d7a26bab4e229bd19b9288f",
       "kind": "场景源码"
     },
     {
@@ -269,8 +269,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6450,
-      "sha256": "6f681a1ee00b6fa7b8f8411551fa663fcd8006f4fd624577e73e27d11744b251",
+      "bytes": 6454,
+      "sha256": "258e830e90f794c82586f78321a21d46fdb4524452b72777140e9e5f57c0e6ff",
       "kind": "运行入口"
     },
     {
@@ -287,8 +287,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 28548,
-      "sha256": "1f56e444972546ec412518dbb5220312fbf2b32f8fee870aa289646d2d183785",
+      "bytes": 29133,
+      "sha256": "4e6e5e38963e1d1c230b70f1cac2d4599b63797a7fb124a299bc4ef7ddb0e11d",
       "kind": "场景源码"
     },
     {

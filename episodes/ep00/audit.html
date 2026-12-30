@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>万界骰庭 · 路线复测</title>
+<link rel="icon" href="data:,"><title>万界骰庭 · 路线复测</title>
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r8"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r81"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r8';
@@ -59,7 +59,11 @@ try {
  const start=api.inspect();
  check(start.relief===(start.fast?0:4),'门雕高度图未按首次画质建立');
  check(Object.values(start.startup).length===5&&Object.values(start.startup).every(x=>Number.isFinite(x)&&x>=0),'缺少分段载入计时');
- check(start.built.join(',')==='court','初次进入不应构建两翼');
+ check(start.built.join(',')==='court'&&start.furnished===false,'初次进入提前建立了两翼或背后的休息区');
+ api.setCamera('cBack');api.capture();
+ check(api.inspect().furnished===true,'回望走廊时休息区尚未建立');
+ check(JSON.stringify(api.verify())===JSON.stringify(rows),'休息区显现前后地面或碰撞发生变化');
+ api.setCamera('court');
  check(api.invoke('tour:6'),'无法从主庭开始两门连走');
  const seekBoth=w.document.getElementById('seek');
  for(const [n,zone,gate] of [[0,'court'],[126,'court','garden'],[135,'garden','garden'],[326,'garden'],[503,'garden','garden'],[522,'court','garden'],[606,'court'],[683,'court','museum'],[706,'museum','museum'],[795,'museum'],[887,'museum','museum'],[918,'court','museum'],[1000,'court']]){
@@ -125,7 +129,7 @@ try {
  api.setCamera('court');
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
  '七条路线正反向每 4 厘米测一次，共 '+view.samples+' 段。最大视线变化 '+view.peak+'°，最大视高变化 '+(view.lift*100).toFixed(2)+' 厘米。模拟长帧快进，最大转角 '+view.maxFrame+'°。涉水低头、抬头均保持原脚点。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';

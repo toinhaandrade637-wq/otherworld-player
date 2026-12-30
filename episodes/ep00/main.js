@@ -34,17 +34,20 @@ function notify(message,ms=3200){
 // Walk surfaces are available before geometry, water or lighting is allocated.
 const builders={court,garden,museum},helpers=[];
 const cameraIndex={"garden": [["gGate", "入园 · 一树三桥"], ["gTree", "蟠桃仙树"], ["gOrb", "玻璃球"], ["gGallery", "百鸟长廊"], ["gPavilion", "六角亭"], ["gFruit", "亭中果盘"], ["gDeer", "白鹿饮水"], ["gMountain", "远山瀑影"], ["gPlan", "穹顶下的园路"]], "museum": [["mClock", "钟表大厅"], ["mDial", "天文钟芯"], ["mShaft", "螺旋石阶"], ["mRail", "石阶扶手"], ["mGallery", "遗物走廊"], ["mPhone", "旧电话"], ["mTheatre", "无人剧场"], ["mBasin", "沉没展厅"]]};
+function collectHelpers(root){
+ root.traverse(o=>{
+  if(o.visible&&(o.isSprite||o.isPoints||o.material?.transparent&&!o.material?.depthWrite)){
+   helpers.push(o);if(scene.overrideMaterial)o.visible=false;
+  }
+ });
+}
 function ensureRoom(id){
  if(rooms[id]?.root)return rooms[id];
  const r=builders[id](K,batch);r.lamps??=batch(r.root);r.root.visible=false;
  rooms[id]=r;
  r.root.rotation.y=-side[id]*Math.PI/2;r.root.position.x=side[id]*11;r.root.name=labels[id];
  scene.add(r.root);r.root.updateMatrixWorld(true);
- r.root.traverse(o=>{
-  if(o.visible&&(o.isSprite||o.isPoints||o.material?.transparent&&!o.material?.depthWrite)){
-   helpers.push(o);if(scene.overrideMaterial)o.visible=false;
-  }
- });
+ collectHelpers(r.root);
  for(const [key,label,pos,look,fov] of r.shots){
   const item={key,label,pos:world(id,pos),look:world(id,look),fov,id};
   const existing=shots.find(s=>s.key===key);
@@ -345,6 +348,10 @@ const apertures=Object.fromEntries(['garden','museum'].map(id=>{
  const u=11*side[id];
  return [id,new T.Box3(new T.Vector3(u-.45,-5.6,-2.65),new T.Vector3(u+.45,5.6,2.65))]
 }));
+// Test both the archway and its reflected opening before the first draw
+// that can see the lounge. The corridor and all walkable floors are live.
+const rearArch=new T.Box3(new T.Vector3(-2.56,-6.25,23.74),new T.Vector3(2.56,6.25,24.65));
+let furnished=false;
 function render(full=false){
  if(!K.fast)prepareRelief();
  const scale=K.motionScale; if(full)K.motionScale=1;
@@ -356,6 +363,12 @@ function render(full=false){
   const portal=id==='court'?area:id;
   r.root.visible=id===area||((id==='court'||area==='court')&&open[portal]>.001&&sight.intersectsBox(apertures[portal]));
   if(r.root.visible)r.tick?.(time,.03,V(local(id,[x,y,z])));
+ }
+ if(!furnished&&hall.root.visible&&(z>20||sight.intersectsBox(rearArch))){
+  const room=hall.furnish();
+  hall.lamps.push(...room.lamps);collectHelpers(room.hall);
+  room.hall.updateMatrixWorld(true);renderer.shadowMap.needsUpdate=true;
+  furnished=true;
  }
  // From inside either wing the far door still closes the sight line across the table.
  for(const {id,g} of portals)g.visible=hall.root.visible||id===area;
@@ -431,7 +444,7 @@ function snapshot(){
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
+ inspect:()=>({active,area,mode,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
  verifyView:()=>verifyView(guides),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
