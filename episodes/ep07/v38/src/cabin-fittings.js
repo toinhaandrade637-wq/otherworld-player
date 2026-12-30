@@ -55,6 +55,15 @@
    }
    for(const yy of [-.22,.29]){box(g,'helm.breaker_bus',[-.065,yy,0],[.022,.025,.84],yellow);for(const zz of [-.30,-.10,.10,.30]){const sw=box(g,'helm.breaker_switch',[-.080,yy,zz],[.026,.075,.025],steel);sw.rotation.z=.18;}}
    for(const zz of [-.72,.72])rod(g,'helm.instrument_guard',[.01,-.27,zz],[.01,.31,zz],.018,steel);
+   // The main console, wheel, seats and throttle pedestals are authored by
+   // the vessel builder. Keep this reusable fitting limited to the fluid
+   // compass and gauges so a white return vessel does not receive a second
+   // overlapping driver station.
+   const compass=new T.Group();compass.name='helm.fluid_compass';compass.position.set(-.20,.48,-.02);g.add(compass);
+   cyl(compass,'compass.base',[0,0,0],.13,.035,steel);
+   cyl(compass,'compass.dome',[0,.038,0],.105,.055,glass,.105);
+   ring(compass,'compass.bezel',[0,.068,0],.103,.010,black,'y');
+   rod(compass,'compass.course_mark',[0,.075,-.07],[0,.075,.07],.008,red);
    g.traverse(o=>{if(o.isMesh)o.userData.navExclude=true;});
    return g;
   }
