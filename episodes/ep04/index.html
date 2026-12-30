@@ -1,17 +1,37 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>归铃校园 · EP04</title><link rel="stylesheet" href="scene.css?v=12">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#152329">
+<title>归铃校园 · EP04</title>
+<link rel="stylesheet" href="scene.css?v=13">
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="归铃校园三维场景"></canvas>
-<div id="loading">归铃校园　·　正在准备教学楼与操场</div>
-<main id="hud" hidden>
-  <header><div class="brand">人间乐园　<span>EP04 · 归铃校园</span></div><div class="status"><b id="bellState">第一铃未响</b><span id="clock">00:36</span></div></header>
-  <aside id="panel" class="panel"><h2>归铃校园</h2><p id="nodeText">WASD 行走，拖动鼠标环视，靠近节点后按 E 互动。</p><div class="route" id="route"></div><div class="buttons"><button id="bellBtn">响铃</button><button id="broadcastBtn">广播 60 秒</button><button id="girlBtn">让女孩选择方向</button><button id="rescueBtn">救援杆</button></div><div class="meter"><div id="meterFill"></div></div><small id="hint">广播状态不可连续刷新，救援杆松手后进度归零。</small></aside>
-  <footer><strong id="location">广播室·失物台</strong><span id="interaction">探索校园并听见第一声铃</span></footer>
-  <div id="crosshair">＋</div>
+<canvas id="view" tabindex="0" role="img" aria-label="归铃校园三维场景"></canvas>
+<div id="loading" role="status" aria-live="polite">归铃校园　·　正在准备教学楼与操场</div>
+<main id="hud" aria-label="归铃校园游戏界面" hidden>
+  <header>
+    <div class="brand">人间乐园　<span>EP04 · 归铃校园</span></div>
+    <div class="status" aria-live="polite"><b id="bellState">第一铃未响</b><span id="clock">00:36</span></div>
+  </header>
+  <aside id="panel" class="panel" aria-label="场景与交互">
+    <h2>归铃校园</h2>
+    <p id="nodeText">WASD 行走，拖动鼠标环视，靠近节点后按 E 互动。</p>
+    <div class="route" id="route" aria-label="节点进度"></div>
+    <div class="buttons">
+      <button id="bellBtn" type="button">响铃</button>
+      <button id="broadcastBtn" type="button">广播 60 秒</button>
+      <button id="girlBtn" type="button">让女孩选择方向</button>
+      <button id="rescueBtn" type="button">救援杆</button>
+    </div>
+    <div class="meter" role="progressbar" aria-label="救援进度" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0"><div id="meterFill"></div></div>
+    <small id="hint">广播状态不可连续刷新，救援杆松手后进度归零。</small>
+  </aside>
+  <footer><strong id="location">广播室·失物台</strong><span id="interaction" aria-live="polite">探索校园并听见第一声铃</span></footer>
+  <div id="crosshair" aria-hidden="true">＋</div>
 </main>
-<script type="module" src="main.js?v=12"></script>
-</body></html>
+<noscript>此场景需要启用 JavaScript 与 WebGL。</noscript>
+<script type="module" src="main.js?v=13"></script>
+</body>
+</html>
