@@ -341,7 +341,7 @@ function buildCharacters() {
   const add = (group, geometry, material, name, x, y, z, sx = 1, sy = 1, sz = 1, rz = 0) => {
     const mesh = new THREE.Mesh(geometry, material); mesh.name = name; mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); mesh.rotation.z = rz; mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); return mesh;
   };
-  const capsule = (group, material, name, x, y, z, radius, length, sx = 1, sy = 1, sz = 1, rz = 0) => add(group, new THREE.CapsuleGeometry(radius, length, 8, 14), material, name, x, y, z, sx, sy, sz, rz);
+  const capsule = (group, material, name, x, y, z, radius, length, sx = 1, sy = 1, sz = 1, rz = 0) => add(group, new THREE.CylinderGeometry(radius * .98, radius * 1.04, length, 14, 2), material, name, x, y, z, sx, sy, sz, rz);
   const sphere = (group, material, name, x, y, z, radius, sx = 1, sy = 1, sz = 1) => add(group, new THREE.SphereGeometry(radius, 20, 14), material, name, x, y, z, sx, sy, sz);
 
   const girl = new THREE.Group(); girl.name = 'girl';
