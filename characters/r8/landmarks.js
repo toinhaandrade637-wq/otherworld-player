@@ -57,7 +57,7 @@ export const identityFeatures=[
 export function featuresFor(id){return identityFeatures[id]||identityFeatures[0]}
 export function identityDeformation(id,x,y){
  const p=fieldRows[id]||fieldRows[0],a=Math.abs(x),sg=Math.sign(x)||1
- const g=(v,w)=>Math.exp(-((v/w)**2))
+ const g=v=>Math.exp(-(v*v))
  const lower=g((y+79)/27),mid=g((y+42)/24),upper=g((y-11)/26)
  const temple=p.temple*g((a-42)/18)*g((y-8)/44)
  const cheek=p.cheek*g((a-24)/18)*mid
@@ -67,6 +67,23 @@ export function identityDeformation(id,x,y){
  const chin=p.chin*g(x/19)*g((y+94)/16)
  const brow=p.brow*g((a-18)/18)*upper
  return {x:sg*(.28*temple+.42*cheek+.24*jaw),z:.28*temple+.58*cheek+.38*jaw+nose+lip+chin+brow}
+}
+// Side-view identity correction. The shared skull envelope supplies the
+// animation topology, while these measured-fit deltas keep the bridge,
+// vermilion and chin transition distinct for every cast in profile.
+export function identityProfileDelta(id,d){
+ const s=sideRows[id]||sideRows[0]
+ const anchors=[
+  [s.pronasale[0]-104.8,39],
+  [s.upperLip[0]-94.1,69],
+  [s.lowerLip[0]-91.8,76],
+  [s.pogonion[0]-85.0,99]
+ ]
+ const g=v=>Math.exp(-(v*v))
+ return .22*anchors[0][0]*g((d-anchors[0][1])/11)
+  +.18*anchors[1][0]*g((d-anchors[1][1])/9)
+  +.16*anchors[2][0]*g((d-anchors[2][1])/10)
+  +.14*anchors[3][0]*g((d-anchors[3][1])/18)
 }
 export function landmarkCoverage(target){
  if(!target)return {views:0,points:0,complete:false}

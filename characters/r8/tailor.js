@@ -70,10 +70,16 @@ function fibreResponse(m){
  m.roughness=min(1,m.roughness*1.166)
 }
 export function textiles(id){
- const mk=(name,opts)=>{const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,...opts});m.name=name;return m}
- return {cloth:mk('梭织面料',{roughness:.91,map:twill(id)}),
-  trim:mk('皮革与包边',{roughness:.58}),
-  metal:mk('拉丝五金',{roughness:.32,metalness:.63})}
+ const mk=(name,opts)=>{
+  const m=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,...opts})
+  m.name=name
+  return m
+ }
+ const cloth=mk('梭织面料',{roughness:.86,map:twill(id),sheen:.075,sheenRoughness:.72,specularIntensity:.18,clearcoat:.018,clearcoatRoughness:.52})
+ cloth.sheenColor?.setRGB(.68,.61,.55)
+ return {cloth,
+  trim:mk('皮革与包边',{roughness:.53,clearcoat:.16,clearcoatRoughness:.28,specularIntensity:.34}),
+  metal:mk('拉丝五金',{roughness:.29,metalness:.72,clearcoat:.08,clearcoatRoughness:.24})}
 }
 export function tailor(group,materials,name){
  const bins={}
@@ -230,7 +236,8 @@ export function printCloth(mats,id){
  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.colorSpace=T.SRGBColorSpace
  tex.generateMipmaps=true;tex.minFilter=T.LinearMipMapLinearFilter;tex.magFilter=T.LinearFilter
  tex.anisotropy=4;tex.needsUpdate=true
- mats.print=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.87,map:tex})
+ mats.print=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.84,map:tex,sheen:.055,sheenRoughness:.76,specularIntensity:.17,clearcoat:.014,clearcoatRoughness:.54})
+ mats.print.sheenColor?.setRGB(.64,.58,.53)
  mats.print.name=charcoal?'斜织格纹':daisy?'纱罗碎花':moss?'双色大格纹':'细格斜纹'
  mats.print.repeat=id===5?9.8:charcoal?4.7:moss?5.85:daisy?6.7:15.6
  if(daisy){

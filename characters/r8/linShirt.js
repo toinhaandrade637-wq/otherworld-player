@@ -28,7 +28,10 @@ function cloth(seed,pattern){
  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipMapLinearFilter;tex.generateMipmaps=true
  tex.anisotropy=4;tex.needsUpdate=true;tex.name='Lin · '+pattern
- const m=new T.MeshStandardMaterial({map:tex,roughness:pattern==='skin'?.63:.92,side:T.DoubleSide,vertexColors:true})
+ const m=new T.MeshPhysicalMaterial({map:tex,roughness:pattern==='skin'?.63:.86,side:T.DoubleSide,vertexColors:true,
+  sheen:pattern==='skin'?0:.07,sheenRoughness:.74,specularIntensity:pattern==='skin'?.16:.18,
+  clearcoat:pattern==='skin'?.012:.018,clearcoatRoughness:.52})
+ if(pattern!=='skin')m.sheenColor?.setRGB(.66,.60,.55)
  if(pattern==='skin')tex.repeat.set(.186,.186)
  if(pattern==='wool')tex.repeat.set(.281,.281)
  m.name=({wool:'炭灰精纺 · 斜纹',stripe:'细条纹 · 府绸',skin:'肤色 · 锁骨颈肩'})[pattern]

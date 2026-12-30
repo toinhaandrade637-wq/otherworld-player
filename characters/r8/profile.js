@@ -1,4 +1,4 @@
-import {heroLandmarks} from './landmarks.js'
+import {heroLandmarks,identityProfileDelta} from './landmarks.js'
 // In head millimetres, +z is anterior. The side contour is sourced from the
 // same identity landmark record used by the front and 45 degree fit. Keeping
 // one source prevents the face mesh and side profile from drifting apart.
@@ -67,7 +67,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   const frontal=contour*smooth(cs/.76)
   const sideWeight=.68+.32*smooth(cs/.76)
   if(contour===0)return 0
-  if(y!==lastY){lastY=y;delta=profile(d)-front-relief(0,y)}
+  if(y!==lastY){lastY=y;delta=profile(d)-front-relief(0,y)+identityProfileDelta(id,d)}
   const alar=bell((d-h-3.7)/6)
   const point=bell((d-h)/8.2)
   const width=12.6+1.13*point+1.9*alar

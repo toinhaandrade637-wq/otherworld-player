@@ -648,6 +648,14 @@ body.photos #folio #negative,#continuity{display:none}
 #folio #lightbox.half #platePhoto{
   width:min(96cqw,calc(92cqh * var(--ratio)))!important;
 }
+#folio #lightbox.face #platePhoto{
+  mask-image:linear-gradient(to bottom,black 84%,transparent 100%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,black 84%,transparent 100%)!important;
+}
+#folio #lightbox.half #platePhoto{
+  mask-image:linear-gradient(to bottom,black 91%,transparent 100%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,black 91%,transparent 100%)!important;
+}
 #folio #lightbox:before{
   z-index:-1;
   pointer-events:none;
@@ -1300,20 +1308,29 @@ function cleanAlpha(img){
   if(found>=0){d[i]=source[found];d[i+1]=source[found+1];d[i+2]=source[found+2]}
   else if(alpha<128){d[i]=d[i+1]=d[i+2]=0;d[i+3]=Math.round(alpha*.18)}
  }
- c.putImageData(frame,0,0)
- // Keep a breathing margin for source plates whose subject touches the edge.
- // The canvas size stays unchanged, so every lens keeps one stable aspect ratio.
- if(maxX>=0&&(minX<2||minY<2||maxX>w-3||maxY>h-3)){
-  const margin=Math.max(8,Math.round(Math.min(w,h)*.035))
-  const scale=Math.min(1,(w-margin*2)/(maxX-minX+1),(h-margin*2)/(maxY-minY+1))
-  if(scale<.995){
-   const fitted=el('canvas');fitted.width=w;fitted.height=h
-   const fc=fitted.getContext('2d');fc.clearRect(0,0,w,h)
-   const fw=w*scale,fh=h*scale
-   fc.drawImage(cv,(w-fw)/2,(h-fh)/2,fw,fh);cv=fitted
+ // Some source mattes still contain fully opaque halo pixels directly beside
+ // transparency. Soften only that three-pixel boundary before canvas scaling.
+ // The interior remains unchanged, while hair and shoulder edges lose the
+ // bright stair-step inherited from the studio background.
+ const edgeAlpha=new Uint8Array(w*h)
+ for(let i=0,p=0;i<d.length;i+=4,p++)edgeAlpha[p]=d[i+3]
+ for(let i=0,p=0;i<d.length;i+=4,p++){
+  if(edgeAlpha[p]<8)continue
+  let dist=99
+  for(let r=1;r<=3&&dist===99;r++)for(let oy=-r;oy<=r&&dist===99;oy++)for(let ox=-r;ox<=r;ox++){
+   if(Math.max(Math.abs(ox),Math.abs(oy))!==r)continue
+   const xx=(p%w)+ox,yy=((p/w)|0)+oy
+   if(xx>=0&&xx<w&&yy>=0&&yy<h&&edgeAlpha[yy*w+xx]<8){dist=r;break}
   }
+  if(dist===99)continue
+  const factor=dist===1?.56:dist===2?.78:.92,alpha=edgeAlpha[p]
+  d[i]=Math.round(d[i]*factor);d[i+1]=Math.round(d[i+1]*factor);d[i+2]=Math.round(d[i+2]*factor);d[i+3]=Math.round(alpha*factor)
  }
- cv.dataset.matte='alpha-r2';alphaMattes.set(img,cv);return cv
+ c.putImageData(frame,0,0)
+ // Do not bbox-rescale a subject that touches the source edge. The authored
+ // plate already has the intended camera framing. Rescaling here made hair,
+ // shoes and transparent cutout edges drift against the surrounding plates.
+ cv.dataset.matte='alpha-r3';alphaMattes.set(img,cv);return cv
 }
 function usePlate(data,pair){
  ref=data.tag;source=pair[0];masked=pair[1]
