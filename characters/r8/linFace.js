@@ -86,8 +86,11 @@ export function addFace(c,head){
  // Keep the lead male's eye line slightly tighter than the source chart and
  // return a little projection to the nose. This is a restrained ratio pass,
  // enough to remove the wide-eyed mannequin read without changing identity.
- const f=false,i=0,ex=31.8,tilt=.83,ap=8.0,ns=1.05,ny=-38.8,mw=22.6,sm=-.28
- h.userData.chin=.92
+ // Lin Xu has a narrow, long lower face in the reference plate. Keep his
+ // profile independent from the generic cast ratios instead of compensating
+ // with a camera crop or a global head scale.
+ const f=false,i=0,ex=30.4,tilt=.72,ap=6.9,ns=1.16,ny=-38.8,mw=19.8,sm=-.20
+ h.userData.chin=.965
  const skin=C(c.skin),flush=C(0xb4584d)
  const tissue=mat('肤色 • 耳廓',.56)
  const skinMat=new T.MeshPhysicalMaterial({
@@ -130,7 +133,9 @@ export function addFace(c,head){
   const a=table[max(0,j-2)],b=table[j-1],d=table[j],e=table[min(j+1,table.length-1)]
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
-  return [cheekRadius(i,y,herm(1)+jawWidth(i,y)),herm(2),herm(3)]
+  const midFace=sat((y+108)/103)*sat((-y+8)/78)
+  const width=cheekRadius(i,y,herm(1)+jawWidth(i,y))*(1-.062*midFace)
+  return [width,herm(2),herm(3)]
  }
  const my=-68
  function relief(x,y){
@@ -142,9 +147,9 @@ export function addFace(c,head){
   const tip=11.3*ga(x/10.08)*ga(ay/10.82)+4.4*ga(x/4.4)*ga((ay+7)/5.1)
   const wing=6.9*ga((a-12.14)/5.23)*ga((ay+3)/6)-.62*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
   const chin=(i===7?4.7:2.34)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
-  const muzzle=6.23*ga(x/25)*ga((y-my)/16)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
+  const muzzle=5.30*ga(x/25)*ga((y-my)/16)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
   const t=x/mw,py=my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
-  const p=max(0,1-t*t),lip=3.36*p*(ga((y-py-2.4)/4.3)+1.21*ga((y-py+3.5)/4.8)-.165*ga((y-py)/1.05))
+  const p=max(0,1-t*t),lip=2.88*p*(ga((y-py-2.4)/4.3)+1.21*ga((y-py+3.5)/4.8)-.165*ga((y-py)/1.05))
   const q=b/14.3,k=max(0,1-q*q),lid=y-q*tilt
   const eye=3.1*ga(b/11)*ga(lid/8.8)+k*(.58*ga((lid-ap*.52*k)/1.8)+.32*ga((lid+ap*.42*k)/1.94)-.37*ga((lid-ap*.62*k-1.8)/1.28))
   return brow*.81+socket*.97+cheek+lip+eye+ns*(bridge+tip+wing*.84+(i===4?1.1:0)*ga((a-12)/6)*ga(ay/10))+muzzle+chin
