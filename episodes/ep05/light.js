@@ -19,7 +19,7 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
     float n(vec2 x){return texture2D(f,x/256.).r;}
     void main(){
      vec3 v=normalize(ray);float h=max(v.y,0.0);float a=max(dot(v,dir),0.0);
-     vec2 q=4.8*v.xz/(.06+h);float d=0.,w=.51;
+     vec2 q=2.34*v.xz/(.095+h);float d=0.,w=.51;
      for(int i=0;i<6;i++){d+=n(q)*w;w*=.53;q=mat2(1.58,1.23,-1.23,1.58)*q;}
      vec3 sky=mix(edge,topC,pow(h,.46));
      float c=smoothstep(.503,.702,d)*smoothstep(.015,.19,h);

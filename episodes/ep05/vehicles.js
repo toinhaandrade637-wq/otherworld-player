@@ -127,12 +127,18 @@ function makeVehicles(){
   }
   function chassis(name){
     let g=batch(null,name);g.userData.wheels=[]
-    g.userData.spin=distance=>{for(let [part,r] of g.userData.wheels)part.rotation.x=-distance/r}
+    g.userData.spin=distance=>{
+      for(let [part,r] of g.userData.wheels){
+        // The axle follows the pedals. A slipping tyre trails its painted hub.
+        part.rotation.x=-distance/r-(part.userData.hub?.rotation.x||0)
+      }
+      g.userData.drive?.(distance)
+    }
     g.userData.load=batch(g,'配重箱');g.userData.load.visible=false
     return g
   }
   function ballast(g,x,y,z,w=.46,h=.31,d=.41){
-    const l=g.userData.load;l.position.set(x,y,z)
+    const l=g.userData.load;l.position.set(x,y,z);l.userData.anchor=l.position.clone()
     bevel(l,green,0,h/2,0,w,h,d,.018)
     for(let s of sides){
       box(l,bronze,s*w*.34,h*.5,0,.03,h+.009,d+.008)
@@ -150,18 +156,19 @@ function makeVehicles(){
     if(!wide)for(let j=0;j<16;j++){
       const a=tau*j/16;box(w,tyre,0,(r-.006)*Math.cos(a),(r-.006)*Math.sin(a),t*1.45,.012,t*.75,a,.17)
     }
+    const center=mark?batch(w,'轮芯粉线'):w
     for(let i=0;i<(wide?10:6);i++){
       const a=tau*i/(wide?10:6),u=Math.cos(a),v=Math.sin(a)
       if(wide)rod(w,steel,.008,[s*dr*.5,hub*u*.8,hub*v*.8],[0,u*(r-.054),v*(r-.054)],6)
       else box(w,iron,0,u*r*.46,v*r*.46,t*.78,r*.44,.029,a)
-      drum(w,brass,s*dr*.74,hub*.72*u,hub*.72*v,.011,.02,'x',6)
+      drum(center,brass,s*dr*.74,hub*.72*u,hub*.72*v,.011,.02,'x',6)
     }
-    drum(w,black,0,0,0,hub,dr*1.3,'x',n)
-    drum(w,wide?copper:bronze,s*dr*.65,0,0,hub*.91,.017,'x',n)
-    drum(w,steel,s*dr*.85,0,0,hub*.52,.029,'x')
-    drum(w,brass,s*dr,0,0,hub*.28,.033,'x',6)
+    drum(center,black,0,0,0,hub,dr*1.3,'x',n)
+    drum(center,wide?copper:bronze,s*dr*.65,0,0,hub*.91,.017,'x',n)
+    drum(center,steel,s*dr*.85,0,0,hub*.52,.029,'x')
+    drum(center,brass,s*dr,0,0,hub*.28,.033,'x',6)
     if(mark){
-      const chalk=batch(w,'轮芯粉线',0,0,0);
+      const chalk=w.userData.hub=center;
       box(chalk,white,s*(dr+.018),hub*.53,0,.009,hub*.76,.014)
       box(chalk,white,s*(dr+.024),hub*.08,0,.009,hub*.38,.012);bake(chalk);
       g.userData.chalk??=[];g.userData.chalk.push(chalk)
@@ -264,19 +271,50 @@ function makeVehicles(){
     ballast(g,0,.464,.072,.214,.247,.194)
     return bake(g)
   }
-  // Bent low brake lever, built around a fixed journal. arm is a direct
-  // child of the vehicle so the motion follows tilt, transport and rewind.
+  // The sliding journal carries its own pin. The lower guide transmits
+  // the stroke through a sleeved cable to a shoe on the rear tyre.
   function brake(g,x,y,z,s=1){
-    let b=batch(g,'铜弯托',s*x,y,z)
-    drum(g,iron,s*x,y,z,.064,.107,'x')
-    drum(g,brass,s*(x+.066),y,z,.032,.024,'x',6)
+    const chair=x<.5,axleX=s*(chair?.579:.921),axleY=chair?.512:.531
+    const rimZ=(chair?.539:1.081)-axleY
+    let journal=batch(g,'刹杆轴座',s*x,y,z)
+    drum(journal,iron,0,0,0,.064,.107,'x')
+    drum(journal,brass,s*.066,0,0,.032,.024,'x',6)
+    let b=batch(journal,'铜弯托')
     pipe(b,copper,.024,[[0,0,0],[s*.024,.151,-.039],[s*.049,.21,-.087],[s*.094,.238,-.172],[s*.145,.228,-.194]],14)
     rod(b,brass,.034,[s*.054,.21,-.087],[s*.095,.24,-.17])
     bevel(b,wood,s*.129,.238,-.182,.109,.044,.162,.016,.19,0,-s*.14)
     box(b,brass,s*.128,.251,-.178,.071,.021,.111,.19,0,-s*.14)
     rod(b,steel,.019,[0,0,0],[-s*.025,-.091,.121])
-    bake(b)
-    return b
+    bake(b);bake(journal)
+    if(chair){
+      for(const dz of [-.04,.04])rod(g,iron,.014,[x,.393,z+dz],[x,.808,z+dz])
+      for(const h of [.419,.78]){
+        box(g,bronze,x-.027,h,z,.04,.082,.114)
+        for(const dz of [-.047,.047])drum(g,brass,x+.014,h,z+dz,.014,.042,'x',6)
+      }
+      rod(g,iron,.017,[.279,.391,-.128],[x,.78,z])
+      rod(g,iron,.021,[.276,.374,z],[x,.419,z])
+    }
+    const shoe=batch(g,'刹瓦',axleX,axleY,rimZ-.05)
+    box(shoe,tyre,0,0,.011,.053,.088,.018)
+    box(shoe,bronze,0,0,-.004,.061,.091,.017)
+    drum(shoe,steel,0,0,-.061,.011,.106,'z')
+    bake(shoe)
+    drum(g,iron,axleX,axleY,rimZ-.102,.023,.061,'z')
+    drum(g,brass,axleX,axleY,rimZ-.074,.027,.013,'z',8)
+    rod(g,iron,.018,[s*x,y,z],[axleX,axleY,rimZ-.12])
+    pipe(g,copper,.009,[[s*x,y-.044,z+.046],[s*(x+.029),y-.035,z+.097],[axleX,axleY-.038,rimZ-.152],[axleX,axleY,rimZ-.121]],9)
+    const link={journal,arm:b,shoe,rimZ,side:s,
+      pad:()=>b.localToWorld(V(s*.129,.252,-.182)),
+      stroke(t){
+        b.rotation.x=-(chair?.62:.61)*t
+        shoe.position.z=rimZ-.05+.03*t
+      }}
+    const links=g.userData.brakes??=[]
+    links.push(link)
+    g.userData.brakePad=(side=1)=>(links.find(l=>l.side===side)||links[0]).pad()
+    g.userData.brake=t=>links.forEach(l=>l.stroke(t))
+    return link
   }
   function makeChair(){
     const g=chassis('02 · 低刹轮椅车')
@@ -307,7 +345,10 @@ function makeVehicles(){
     rod(g,iron,.024,[-.27,.758,-.894],[.27,.758,-.894]);gauge(g,0,.826,-.912,.059)
     seat(g,0,.461,-.32);seat(g,0,.731,.42,true)
     const lever=brake(g,.34,.419,-.278)
-    g.userData.brake=t=>{lever.rotation.x=-.62*t};g.userData.fit=t=>{lever.position.set(.16+.18*t,.78-.361*t,-.278)}
+    g.userData.fit=t=>{
+      lever.journal.position.y=.78-.361*t
+      lever.journal.rotation.y=1.09*Math.max(0,1-3*t)
+    }
     for(const s of sides){
       box(g,iron,s*.147,.362,-.717,.164,.031,.288);box(g,bronze,s*.205,.489,.016,.129,.034,.283)
       rod(g,steel,.021,[s*.147,.349,-.703],[s*.147,.341,-.522]);rod(g,steel,.02,[s*.205,.487,.016],[s*.276,.384,.036])
@@ -349,6 +390,8 @@ function makeVehicles(){
     const g=chassis('03 · 双扇柜门车')
     doorBed(g,1.509,2.28,.431,0)
     for(let a of [-.809,.81])axle(g,.57,a,.184)
+    const links=g.userData.links=[]
+    rod(g,wood,.028,[-.7,.902,1.14],[.7,.902,1.14],14)
     for(let s of sides){
       box(g,iron,s*.338,.289,0,.081,.11,1.72)
       const x=s*.34,z=s*.29+.05
@@ -356,15 +399,54 @@ function makeVehicles(){
       seat(g,x,.711,z)
       tank(g,s*.427,.691,.896,.09,.331,true)
       rod(g,bronze,.018,[s*.427,.886,.895],[s*.216,.729,.955])
-      rod(g,steel,.025,[s*.623,.523,z-.187],[s*.591,1.012,z-.334])
-      ball(g,wood,s*.591,1.012,z-.334,.044)
-      drum(g,iron,s*.617,.538,z-.187,.046,.099,'x',10)
-      rod(g,copper,.019,[s*.635,.534,z-.187],[s*.63,.537,z+.179])
+      rod(g,iron,.027,[s*.62,.485,.94],[s*.62,.902,1.14])
+      drum(g,brass,s*.62,.902,1.14,.039,.063,'x')
+      rod(g,leather,.032,[s*.161,.902,1.14],[s*.572,.902,1.14])
+      // Each rocker and crank share a constant-length connecting rod.
+      // Solve the intersection of their arcs instead of stretching the link.
+      const pivot=z-.187,shaftZ=z+.262,shaftY=.575
+      const arm=batch(g,'划杆',s*.617,.54,pivot)
+      rod(arm,steel,.024,[0,0,0],[-s*.029,.468,-.128])
+      ball(arm,wood,-s*.029,.468,-.128,.043)
+      for(let h of [.102,.142])drum(arm,bronze,0,h,0,.018,.068,'x',10)
+      drum(arm,brass,0,0,0,.037,.087,'x',12);bake(arm)
+      drum(g,iron,s*.617,.54,pivot,.047,.059,'x',12)
+      box(g,iron,s*.617,.519,pivot,.052,.09,.061)
+      const crank=batch(g,'偏心曲柄',s*.617,shaftY,shaftZ)
+      cog(crank,0,0,0,.065,bronze,14)
+      drum(crank,brass,0,.038,0,.015,.095,'x',8);bake(crank)
+      box(g,iron,s*.617,.539,shaftZ,.064,.114,.049)
+      const length=Math.hypot(shaftZ-pivot,.54+.142-shaftY)
+      const bar=batch(g,'连杆')
+      rod(bar,copper,.013,[0,0,0],[0,0,length])
+      for(const d of [0,length]){
+        drum(bar,brass,0,0,d,.024,.024,'x')
+        drum(bar,steel,s*.013,0,d,.014,.027,'x',6)
+      }
+      bake(bar)
+      links.push({s,arm,crank,bar,length,handle:()=>arm.localToWorld(V(-s*.029,.468,-.128)),
+        move(distance,fit){
+          const phase=-distance/(.184*3)*(s===1?1:1+.19*(1-fit))
+          const r=.142-(s===1?0:.04*(1-fit))
+          crank.rotation.x=phase
+          const y=shaftY+.038*Math.cos(phase)-.54,d=shaftZ+.038*Math.sin(phase)-pivot
+          const radius=Math.hypot(y,d)
+          const angle=Math.atan2(d,y)-Math.acos(Math.max(-1,Math.min(1,(radius*radius+r*r-length*length)/(2*radius*r))))
+          arm.rotation.x=angle
+          const h=r*Math.cos(angle),w=r*Math.sin(angle)
+          bar.position.set(s*.661,.54+h,pivot+w)
+          bar.rotation.x=Math.atan2(h-y,d-w)
+        }})
       for(let f of sides){
         const p=x+f*.081,b=z-.412
         rod(g,iron,.014,[p,.498,b],[p,.592,b-.056]);box(g,tyre,p,.599,b-.061,.055,.016,.093,.831)
       }
     }
+    let distance=0,fit=0
+    g.userData.grip=side=>links[side===1?1:0].handle()
+    g.userData.drive=d=>{distance=d;links.forEach(l=>l.move(d,fit))}
+    g.userData.fit=t=>{fit=t;g.userData.drive(distance)}
+    g.userData.drive(0)
     steering(g,-.34,.498,-.871,.646);engine(g,0,.676,.951)
     const wheelChain=[[.431,.205,-.812],[.431,.157,-.629],[.431,.121,.251],[.431,.166,.812],[.431,.245,.812],[.431,.231,-.631],[.431,.205,-.812]]
     pipe(g,iron,.014,wheelChain)
@@ -439,8 +521,7 @@ function makeVehicles(){
       box(g,iron,x,.698,z,.087,.126,.056,0,a);box(g,brass,x,.748,z,.101,.028,.068,0,a)
       drum(g,steel,x,.771,z,.024,.028,'y',6)
     }
-    const levers=sides.map(s=>brake(g,.942,.538,.336,s))
-    g.userData.brake=t=>{for(const l of levers)l.rotation.x=-.61*t}
+    for(const s of sides)brake(g,.942,.538,.336,s)
     drawing(g)
     ballast(g,0,.65,0,.62,.462,.62)
     return bake(g)

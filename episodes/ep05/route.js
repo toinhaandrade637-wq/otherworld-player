@@ -1,6 +1,6 @@
 /* Track centre and support meshes share the same distance sampler. */
 function makeRoad(scene){
- const T=THREE, g=new T.Group(),pivots=[],vents=[],gates=[];
+ const T=THREE, g=new T.Group(),pivots=[],vents=[],gates=[],trunnions=[];
  const curve=new T.CatmullRomCurve3([[-75,0,66],[-75,0,74],[-69,0,81],[-54,0,83],[-30,1,85],[2,2,91],[32,3.5,85],[51,3.4,68],[50,2.6,52],[28,1.2,38],[20,1,27],[20,1,21]].map(a=>V(...a)));
  curve.arcLengthDivisions=600;
  const start=curve.getLength(),air=start+9,end=start+83;
@@ -29,7 +29,16 @@ function makeRoad(scene){
  // The test lanes converge on one paved departure apron.
  block(g,'dark',-75,-17,77,36,33.94,10);block(g,'tile',-75,-.12,77,36,.24,10);
  for(let x of [-9,9]){const path=new T.CatmullRomCurve3([V(-75+x,.023,66),V(-75+x,.023,74),V(-69+x*.5,.023,78.5),V(-59,.023,81)]);m05(g,new T.TubeGeometry(path,26,.012,5,false),'line',0,0,0)}
- for(let [a,b] of [[0,air],[air+7,end-3]]){
+ // Recess the two abutments beyond the swept underside of a lowered leaf.
+ // Thin, replaceable landing plates cantilever up to the hinge barrels.
+ const pocket=.98;
+ for(let s of [-1,1]){
+   const hinge=s>0?air:air+7, a=hinge-s*pocket,b=hinge-s*.022;
+   deck(Math.min(a,b),Math.max(a,b),0,7.95,.006,.016,'iron');
+   for(let x of [-1.2,1.2])deck(Math.min(a,b),Math.max(a,b),x,.13,.013,.012,'brass');
+   cyl05(g,'brass',20,s===1?1.95:1,s===1?12:5,.022,7.97,'x',10);
+ }
+ for(let [a,b] of [[0,air-pocket],[air+7+pocket,end-3]]){
   deck(a,b,0,8.4,-.26,1.2,'iron');deck(a,b,0,7.95,.006,.32,'tile');
   for(let s of [-1,1]){
    for(let [x,w,y,k,m] of [[3.94,.31,.21,.63,'dark'],[4.1,.22,-.52,.18,'brass'],[3.01,.095,.012,.025,'line'],[1.2,.12,.013,.03,'iron'],[1.22,.036,.017,.024,'brass']])deck(Math.max(a,31),b,s*x,w,y,k,m);
@@ -49,7 +58,7 @@ function makeRoad(scene){
      cyl05(g,'paint',p.x,p.y+2.79,p.z,.28,.35,'',8,.08)}
    }
   }
-  for(let d=a+12;d<=b-2;d+=14){
+  for(let d=a+12-(a?pocket:0);d<=b-2;d+=14){
     let p=at(d),parent=put05(g,new T.Group(),...p.toArray());parent.rotation.y=along(d);
     block(parent,'iron',0,-1.82,0,6.75,1.26,3.1);block(parent,'dark',0,-20,0,5.6,34,4.2);block(parent,'stone',0,-3,0,8.8,1.15,5.3);
     for(let s of [-1,1]){
@@ -61,11 +70,18 @@ function makeRoad(scene){
  }
  // Closed leaves rotate down around their actual opposite end hinges.
  for(let s of [-1,1]){
-  let root=put05(scene,new T.Group(),20,s===1?1.95:1,s===1?12:5);root.scale.z=Math.hypot(7,.95)/7;
+  let root=put05(scene,new T.Group(),20,s===1?1.95:1,s===1?12:5);root.name=s>0?'起跳桥叶':'落地桥叶';
   let leaf=new T.Group();block(leaf,'iron',0,-.38,-s*1.92,8.1,.63,3.16);
-  for(let i=0;i<9;i++)block(leaf,'wood',0,-.05,-s*(i+.5)*3.5/9,8,.1,.389);
-  for(let x of [-3.76,-1.2,1.2,3.76])block(leaf,'brass',x,.01,-s*1.75,.16,.05,3.5);
-  cyl05(g,'copper',20,(s===1?1.95:1)-.56,s===1?12:5,.4,8.9,'x');root.add(finishStatic(leaf));gates.push(root);
+  for(let i=0;i<9;i++){const cut=i?0:.023;block(leaf,'wood',0,-.05,-s*((i+.5)*3.5/9+cut/2),8,.1,3.5/9-cut)}
+  for(let x of [-3.76,-1.2,1.2,3.76])block(leaf,'brass',x,.01,-s*1.75,.16,.05,3.45);
+  // The sloping span length belongs to the leaf; its hinge stays at the
+  // support edge. Leave the central wheel path clear of the two stub axles.
+  for(let x of [-3.66,-1.22,1.22,3.66]){
+    block(leaf,'iron',x,-.73,-s*1.8,.14,.22,3.35);
+    for(let j of [1,4,7])cyl05(leaf,'brass',x,-.873,-s*(j+.5)*3.5/9,.083,.097,'',6)
+  }
+  leaf.scale.z=Math.hypot(7,.95)/7;
+  root.add(finishStatic(leaf));gates.push(root);
   let z=s===1?12:5,y=s===1?1.95:1;
   for(let j of [-1,1]){
    let x=20+j*4.22;beam05(g,'iron',V(x,-11,z+s*9),V(20,-11.5,s===1?22:-7),.62,.68);
@@ -76,11 +92,20 @@ function makeRoad(scene){
    cyl05(g,'brass',x,y+3.88,z+s*.42,.52,.2);
    cyl05(g,'hot',x,y+4.13,z+s*.42,.3,.41);
    cyl05(g,'iron',x,y+4.68,z+s*.42,.56,.83,'',12,.07);
-   put05(g,gear(1.27,18),x+j*.28,y-.64,z).rotation.y=Math.PI/2;
+   const casing=put05(g,new T.Group(),x,y,z);
+   cyl05(casing,'iron',j*.22,0,0,.238,1.65,'x',16);
+   cyl05(casing,'brass',j*.13,0,0,.41,.31,'x',16);
+   const hub=put05(scene,new T.Group(),x+j*.57,y,z);hub.rotation.y=Math.PI/2;
+   const pinion=finishStatic(gear(1.14,18));hub.add(pinion);trunnions.push([pinion,s]);
+   cyl05(casing,'gold',j*1.01,0,0,.19,.12,'x',12);
+   beam05(casing,'iron',V(0,-.23,0),V(0,-1.79,s*1.95),.22,.31);
+   beam05(g,'iron',V(x,-11,z+s*9),V(20+j*3.75,s===1?-.21:-1.21,z+s*15),.54,.46);
+   block(g,'stone',x,-21,z+s*9,1.28,22,1.3);
+   block(g,'dark',x,-10.97,z+s*9,1.8,.52,1.86);
   }
  }
  function wheel(parent,x,y,z,r,teeth,speed,ang=0){
-   const wheel=finishStatic(gear(r,teeth)),o=put05(parent,new T.Group(),x,y,z);o.rotation.y=ang;o.add(wheel);pivots.push([wheel,speed]);return wheel
+   const wheel=finishStatic(gear(r,teeth)),o=put05(parent,new T.Group(),x,y,z);o.rotation.y=ang;o.add(wheel);pivots.push([wheel,speed,r,teeth]);return wheel
  }
  // Porticos. The open central envelope is at least 4.5 m wide at axle height.
  for(let [d,rad] of [[35,7],[96,8],[start-28,6.5],[start+48,5.7]]){
@@ -97,23 +122,52 @@ function makeRoad(scene){
     for(let s of [-1,1])cyl05(a,'gold',Math.cos(angle)*rad,Math.sin(angle)*rad+4,s*1.1,.116,.26,'z',6)
    }
    for(let s of [-1,1])m05(a,new T.TorusGeometry(rad-.4,.152,6,32,Math.PI),'copper',0,4,s*1.12);
-   if(d>start){
-    for(let j of [-1,1]){wheel(b,j*6,3.55,1,3.56,32,j*.42);cyl05(a,'brass',j*6,3.55,0,.49,5,'z')}
-   }else{
-    let ax=rad*.49;
-    wheel(b,-ax,rad+2,.21,ax*1.055,32,.22);wheel(b,ax,rad+2,.21,ax*1.055,32,-.22).rotation.z=.098;
-    for(let s of [-1,1])cyl05(a,'brass',s*ax,rad+2,0,.38,3.88,'z')
+   const lower=d>start,ax=lower?6:rad*.49,h=lower?4.78:rad+2,r=lower?3.56:ax*1.038;
+   // Overhead gears run on the approach face of the arch. Side gears have
+   // backplates, bearing blocks and a clear central throat of 4.88 m.
+   for(const sign of [-1,1]){
+    const x=ax*sign,bracket=sign*(rad+.42),front=lower?3.13:2.02;
+    wheel(b,x,h,front,r,32,sign*(lower?.42:.22));
+    beam05(a,'iron',V(bracket,3.21,-.64),V(x,h,-.64),.47,.68);
+    beam05(a,'iron',V(x,h,-.64),V(sign*rad*.72,4+rad*.71,-.64),.54,.67);
+    block(a,'iron',x,h,0,1.63,1.4,2.26);
+    for(let dz of [-1.24,1.21])cyl05(a,'brass',x,h,dz,.76,.27,'z',16);
+    cyl05(a,'iron',x,h,(front-.98)*.5,.328,front+2.81,'z',16);
+    cyl05(a,'copper',x,h,front+.66,.43,.19,'z',16);
+    cyl05(a,'gold',x,h,front+.8,.28,.16,'z',8);
+    for(let i=0;i<6;i++){
+     const angle=i*TAU/6;
+     cyl05(a,'iron',x+.356*Math.cos(angle),h+.356*Math.sin(angle),front+.78,.05,.096,'z',6)
+    }
    }
  }
  for(let d of [start-46,start-38,start-30,start-19,start-9,start+65])for(let s of [-1,1]){
    let p=at(d,s*5.2),u=at(d,s*3.66,1.48);cyl05(g,'copper',p.x,p.y-3.3,p.z,.47,9.6);
    for(let j=0;j<4;j++)cyl05(g,'brass',p.x,p.y+.87-j*1.7,p.z,.57,.18);
    beam05(g,'copper',V(p.x,p.y+1.48,p.z),u,.31);beam05(g,'iron',u,at(d,s*3.92,1.48),.38);
+   // Flanged steam nozzle, return line and saddle tied to the track girder.
+   const outlet=at(d,s*3.55,1.48);
+   beam05(g,'gold',u,outlet,.39);
+   beam05(g,'black',outlet,at(d,s*3.54,1.48),.272);
+   beam05(g,'iron',V(p.x,p.y-1.62,p.z),at(d,s*3,-1.62),.39,.54);
+   beam05(g,'iron',V(p.x,p.y-4.72,p.z),at(d,s*3,-1.66),.21,.24);
+   beam05(g,'copper',V(p.x,p.y-7.74,p.z),at(d,s*3.16,-1.48),.31);
+   for(let t of [-1,1])beam05(g,'brass',V(p.x,p.y-2.43,p.z),at(d+1.28*t,4.03*s,-.89),.078);
    vents.push([u,at(d,s*1.2,2.4).sub(u).normalize()])
  }
  function stripe(z,col){block(g,col,20,.018,z,7.5,.008,.18)}
  for(let z of [-11,-36,-61]){
   for(let j of [-2,0,2])stripe(z+j,j?'line':'chalk');
+  // Distinctive twin, triple and finish flags remain readable in silhouette.
+  for(const side of [-1,1]){
+    const x=20+side*3.63,N=z===-11?1:z===-36?2:3;
+    cyl05(g,'iron',x,1.45,z,.068,2.9,'',10);
+    cyl05(g,'brass',x,2.93,z,.119,.13,'',10);
+    for(let n=0;n<N;n++){
+     block(g,N===1?'paint':N===2?'red':'iron',x-side*.288,2.58-.342*n,z,.58,.315,.062);
+     block(g,'chalk',x-side*.29,2.58-.342*n,z,.384,.06,.069)
+    }
+  }
   for(let j=0;j<14;j++)block(g,'black',16.76+j*.5,.024,z+(j%2?-.20:.20),.48,.008,.4)
  }
  // Plaza and 3 approach fans. A single central socket always receives the core.
@@ -131,7 +185,7 @@ function makeRoad(scene){
     let a=branch.getPointAt(j/22),b=branch.getPointAt((j+1)/22);
     let o=block(g,'dark',...a.clone().lerp(b,.5).toArray(),6,.48,a.distanceTo(b)+.36,Math.atan2(b.x-a.x,b.z-a.z));
     for(let s of [-1,1]){let u=V(2.85*s,.24,0).applyQuaternion(o.quaternion);beam05(g,'brass',a.clone().add(u),b.clone().add(u),.039)}
-    if(j%7===4)cyl05(g,'stone',a.x,-17,a.z,2.18,33.2);
+    if(j%7===4)cyl05(g,'stone',a.x,-16.95,a.z,2.18,33.1);
    }
   }
  }
@@ -139,8 +193,9 @@ function makeRoad(scene){
  for(let s of [-1,1])for(let j of [-1,1])block(g,'iron',26+s,.45,-69+j*.45,.09,.9,.09);
  scene.add(finishStatic(g));
  function update(t,opening){
-   for(let [w,s] of pivots)w.rotation.z=s*t+(s<0?Math.PI/32:0);
+   for(let [w,s] of pivots)w.rotation.z=s*t+(s<0?.63*TAU/32:0);
+   for(let [wheel,side] of trunnions)wheel.rotation.z=-side*opening*1.36;
    gates.forEach((o,i)=>o.rotation.x=-Math.atan(.95/7)+(i?-1:1)*opening*1.36)
  }
- return {at,point,along,air,start,end,update,vents,pivots,exchanges:[start+32,start+57,start+82]}
+ return {at,point,along,air,start,end,update,vents,pivots,gates,trunnions,pocket,exchanges:[start+32,start+57,start+82]}
 }

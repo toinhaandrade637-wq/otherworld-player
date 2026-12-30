@@ -18,7 +18,7 @@ src=(here/'index.html').read_text()
 a,rest=src.split('<!-- bundle:start -->')
 modules,b=rest.split('<!-- bundle:end -->')
 fns=re.findall(r'<script src="([^"]+)"',modules)
-a=a.replace('src="stills/cover.webp"','src="'+data(here/'stills/cover.webp')+'"')
+a=a.replace('src="stills/cover.webp?r=20"','src="'+data(here/'stills/cover.webp')+'"')
 tables={'SURFACE05':{x.stem:data(x) for x in (root/'episodes/ep07/v38/textures/v45').glob('*.webp')},
         'STILLS05':{x.stem:data(x) for x in (here/'stills').glob('*.webp') if x.stem!='cover'}}
 assert len(tables['SURFACE05'])==4 and len(tables['STILLS05'])==31

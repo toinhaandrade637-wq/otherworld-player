@@ -26,7 +26,18 @@ function raster05(surface){
    const cx=c.getContext('2d');cx.drawImage(src,0,0);
    try{bytes=cx.getImageData(0,0,w,h).data}catch{return null}
   }
-  const result={w,h,data:bytes,flip:map.flipY};texels.set(map,result);return result
+  // Mip levels are generated once. Choose a level from metres per pixel to
+  // keep distant stone, tiles and scratches from sparkling during a pan.
+  let lod={w,h,data:bytes,flip:map.flipY},result=lod;
+  while(w>=32&&h>=32){
+   const xw=w>>1,yh=h>>1,tiny=new Uint8Array(xw*yh*4);
+   for(let y=0;y<yh;y++)for(let x=0;x<xw;x++){
+    let id=(y*w+x)*8;
+    for(let j=0;j<3;j++,id++)tiny[(y*xw+x)*4+j]=(bytes[id]+bytes[id+4]+bytes[id+w*4]+bytes[id+w*4+4]+2)>>2
+   }
+   w=xw;h=yh;bytes=tiny;lod=lod.next={w,h,data:tiny,flip:map.flipY}
+  }
+  texels.set(map,result);return result
  }
  function setup(o){
   const g=o.geometry,a=g.attributes,src=a.position.array,n=a.position.count;
@@ -112,17 +123,24 @@ function raster05(surface){
   nx*=length;ny*=length;nz*=length;
   const dot=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z),metal=mat.metalness??.2,rough=mat.roughness??.62,
    spec=Math.pow(Math.max(0,nx*half.x+ny*half.y+nz*half.z),9+56*(1-rough));
-  const factor=.44+.16*ny+dot*sceneLight,bright=spec*(.08+metal*1.74)*dot;
+  const rim=Math.max(0,ny*(ny*2*view.elements[6]+nx*2*view.elements[2]+nz*2*view.elements[10])-view.elements[6]);
+  const factor=(.334+.098*ny+dot*sceneLight)*(1-metal*.54)+metal*(.095+rim*.39),
+      bright=spec*(.078+metal*2.13)*dot;
   const route=mat.depthTest===false;
   const r=mat.color.r*(col?col[index]:1),g=mat.color.g*(col?col[index+1]:1),b=mat.color.b*(col?col[index+2]:1);
   let R,G,Bb;
-  if(route){R=mat.color.r*255;G=mat.color.g*255;Bb=mat.color.b*255}
+  if(route){R=255*Math.sqrt(r);G=255*Math.sqrt(g);Bb=255*Math.sqrt(b)}
   else{
    R=lin(r*(factor+bright)+bright*.09+mat.emissive.r*mat.emissiveIntensity);
    G=lin(g*(factor*(.98-.08*dot)+bright)+bright*.075+mat.emissive.g*mat.emissiveIntensity);
    Bb=lin(b*(factor*(1.02-.24*dot)+bright)+bright*.05+mat.emissive.b*mat.emissiveIntensity)
   }
   const db=(m-y)/det,dc=(y-v)/det,za=1/p[ia+2],zb=1/p[ib+2],zc=1/p[ic+2];
+  if(tx){
+   const scale=mat.userData?.metres||1.5;
+   const footprint=Math.max(.08,focal*scale*(za+zb+zc)*.333);
+   while(tx.next&&tx.w>footprint*2.1)tx=tx.next
+  }
   for(let t=y0;t<=y1;t++){
    let s=(x0-x)*db-(t-y)*(l-x)/det,q=(x0-x)*dc+(t-y)*(u-x)/det;
    for(let h=x0;h<=x1;h++,s+=db,q+=dc){
@@ -153,7 +171,7 @@ function raster05(surface){
  }
  function compose(camera,light,map){
   const e=camera.matrixWorld.elements,ox=e[12],oy=e[13],oz=e[14],dusk=light==='dusk',soft=light==='soft';
-  const fog=map?.0007:dusk?.0047:.0036;
+  const fog=map?.0007:dusk?.0051:soft?.0048:.0042;
   const spacing=Math.max(3,W>>7),steps=[-spacing,spacing,-W*spacing,W*spacing,-spacing*2-W*spacing,spacing*2-W*spacing,-spacing*2+W*spacing,spacing*2+W*spacing];
   for(let y=0,idx=0;y<H;y++){
    let v=(H*.5-y)/focal;
@@ -163,13 +181,17 @@ function raster05(surface){
     rgba[i+3]=255;
     if(z>1e5)continue;
     if(!z){
-     const h=sat(ry*1.48),a=Math.max(0,(rx*sun.x+ry*sun.y+rz*sun.z)/Math.sqrt(1+v*v+u*u)),glow=92*Math.pow(a,14);
-     rgba[i]=(dusk?255:242)-h*(soft?90:173)+glow;rgba[i+1]=(dusk?154:224)-h*(dusk?55:82)+glow;
-     rgba[i+2]=(dusk?85:196)+h*(dusk?61:17)+glow;
+     const h=sat(Math.sqrt(ry>0?ry*1.85:0)),a=Math.max(0,(rx*sun.x+ry*sun.y+rz*sun.z)/Math.sqrt(1+v*v+u*u)),glow=92*Math.pow(a,14);
+     rgba[i]=(dusk?255:242)-h*(soft?100:178)+glow;rgba[i+1]=(dusk?154:224)-h*(dusk?55:97)+glow;
+     rgba[i+2]=(dusk?85:196)+h*(dusk?61:-26)+glow;
      if(h>0){
-      const t=5/(.07+ry),X=rx*t,Y=rz*t;
-      let clouds=sat((.55*field(X,Y)+.26*field(2*X,2*Y)+.14*field(5*X,5*Y)+.05*field(11*X,11*Y)-.45)*5)*sat(h*5);
-      for(let n=0;n<3;n++)rgba[i+n]+=((dusk?[253,186,125][n]:245)-rgba[i+n])*clouds;
+      const t=2.24/(.11+ry),X=rx*t+1.7,Y=rz*t+8.32;
+      const base=.49*field(X,Y)+.265*field(1.62*X+1.2*Y,1.62*Y-1.2*X)+.138*field(4.1*X,4.1*Y)+.075*field(8*X,8*Y)+.032*field(17*X,17*Y);
+      let clouds=sat((base-.472)*4.55)*sat(h*2.54);
+      const dim=sat((base-.626)*4.4),lit=246-46*dim;
+      rgba[i]+=((dusk?252:lit+6)-rgba[i])*clouds;
+      rgba[i+1]+=((dusk?181:lit+2)-rgba[i+1])*clouds;
+      rgba[i+2]+=((dusk?128:lit+5*dim)-rgba[i+2])*clouds;
      }
      continue
     }
@@ -177,8 +199,13 @@ function raster05(surface){
     let sh=0;
     if(shade[idx]>.012){
      const xx=Math.round((ox+rx*d-sx*worldY-midX)*span+dim*.5),yy=Math.round((oz+rz*d-sz*worldY-midZ)*span+dim*.5);
-     if(xx>=0&&xx<dim&&yy>=0&&yy<dim&&shadow[yy*dim+xx]>worldY+1.07/(span*Math.max(.12,shade[idx])))
-        sh=(soft?.22:.52)*Math.min(1,shade[idx]*2.6)
+     if(xx>0&&xx+1<dim&&yy>0&&yy+1<dim){
+       const id=yy*dim+xx,cut=worldY+.82/(span*Math.max(.12,shade[idx]));
+       let lit=shadow[id]>cut?4:0;
+       if(shadow[id-1]>cut)lit++;if(shadow[id+1]>cut)lit++;
+       if(shadow[id-dim]>cut)lit++;if(shadow[id+dim]>cut)lit++;
+       sh=(soft?.19:.505)*Math.min(1,shade[idx]*2.45)*lit*.125
+     }
     }
     let occ=0;
     if(x>2*spacing&&x<W-2*spacing&&y>spacing&&y<H-spacing){
@@ -187,10 +214,12 @@ function raster05(surface){
       if(diff>.009&&diff<.26)occ+=.05*(1-diff/.26)
      }
     }
-    const f=1-Math.exp(-d*d*fog*fog),w=(1-sh)*(1-f)*(1-occ);
-    rgba[i]=rgba[i]*w*(dusk?1.01:1)+f*(dusk?205:225);
-    rgba[i+1]=rgba[i+1]*w*(dusk?.82:1)+f*(dusk?140:207);
-    rgba[i+2]=rgba[i+2]*w*(dusk?.7:1)+f*(dusk?111:192)
+    // Cool skylight in occluded areas, pale warm scatter at long range.
+    const f=1-Math.exp(-d*d*fog*fog-d*(map?.0001:.00088)),w=(1-sh)*(1-f)*(1-occ*.97)*(map?1:1.054-.061*(u*u+v*v));
+    const lift=sh*11+2.8,luma=.25*rgba[i]+.63*rgba[i+1]+.12*rgba[i+2];
+    rgba[i]=lift+(rgba[i]*.862+.138*luma)*w*(dusk?1.04:1.01)+f*(dusk?209:221);
+    rgba[i+1]=lift*1.29+(rgba[i+1]*.856+.144*luma)*w*(dusk?.79:1)+f*(dusk?149:208);
+    rgba[i+2]=lift*1.84+(rgba[i+2]*.81+.19*luma)*w*(dusk?.65:.97)+f*(dusk?118:195)
    }
   }
  }
@@ -232,7 +261,8 @@ function raster05(surface){
    for(let v=Math.max(0,y-r|0);v<=Math.min(H-1,y+r);v++)for(let u=Math.max(0,x-r|0);u<=Math.min(W-1,x+r);u++){
     const i=v*W+u,a=1-((u-x)**2+(v-y)**2)/(r*r);
     if(a<=0||depth[i]>-1/p.z)continue;
-    const f=a*a*s.material.opacity*.44;
+    const turbulence=field((u-x)/r*3+s.position.x,(v-y)/r*3+s.position.z);
+    const f=a*a*s.material.opacity*(.21+.63*turbulence);
     for(let c=0;c<3;c++)rgba[4*i+c]+=(251-6*c-rgba[4*i+c])*f
    }
   }

@@ -284,11 +284,11 @@ function makeActors(){
       aim(A,a,mid);aim(B,mid,end);C.position.copy(end)
       C.quaternion.copy(B.quaternion)
     }
-    function pose(mode='stand',phase=0){
+    function pose(mode='stand',phase=0,grade=0,crouch=0){
       const seated=mode.indexOf('sit')===0,push=mode==='push',pull=mode==='pull',load=mode==='sitLoad',brake=mode==='brake'||mode==='sitBrake'
-      const walk=mode==='walk'||push||pull,stride=Math.sin(phase),rise=walk?Math.cos(phase):0
-      const y=seated?.099:brake?.818:walk?.924+.019*rise*rise:.958
-      const lean=push?-.52:pull?-.29:brake?(seated?-.068:-.45):seated?-.086:walk?-.113:-.019
+      const walk=mode==='walk'||push||pull||mode==='carry'||mode==='brace',stride=Math.sin(phase),rise=walk?Math.cos(phase):0
+      const y=mode==='repair'?.512:seated?.099:push?.8-crouch:pull?.90:mode==='brace'?.865:brake?.818:walk?.918+.015*rise*rise:.958
+      const lean=mode==='repair'?-.89:push?-.58:pull?-.19:mode==='brace'?-.31:brake?(seated?-.068:-.45):seated?-.086:walk?-.113:-.019
       hip.position.set(0,y,0);chest.position.copy(hip.position)
       chest.rotation.set(lean,walk?.088*stride:0,brake?(seated?-.232:.235):0)
       function relative(x,y,z){return v(x,y,z).applyQuaternion(chest.quaternion).add(hip.position)}
@@ -296,8 +296,9 @@ function makeActors(){
       for(let {s,upper,fore,hand,thigh,shin,shoe} of limbs){
         const isRear=id===1||id===3
         const z=walk?s*stride*(push||pull?.217:.281):s*.041,up=walk?.13*Math.max(0,-s*rise):0
-        let foot=v(s*(push?.153:.105),.089+up,z)
+        let foot=v(s*(push?.153:.105),.089+up-z*grade,z)
         let knee=v(s*.087,0,-1)
+        if(mode==='repair')foot.set(s*.186,.089,s<0?.32:-.31)
         if(seated){
           let offset=[.212,.212,.184,.324,.308,.308,.18,.17][id]
           let fore=[.45,.373,.377,.389,.356,.334,.363,.371][id]
@@ -305,12 +306,12 @@ function makeActors(){
           knee.set(s*(isRear?.226:.087),.25,-1)
         }
         solve(thigh,shin,shoe,hip.position.clone().add(v(s*.091,0,0)),foot,knee,.442,.436)
-        shoe.rotation.set(walk?-up*.82:seated?-.053:0,-s*.07,0)
+        shoe.rotation.set(walk?Math.atan(grade)-up*.82:seated?-.053:0,-s*.07,0)
         const anchor=relative(s*shoulder,.435,0)
         let handPos=v(s*(shoulder+.071),y-.169,-.113-(walk?s*stride*.278:0))
         let elbow=v(.47*s,-.45,1)
         if(seated){
-          const contacts=[[.155,.37,-.34],[.235,.241,-.303],[.252,.26,-.352],[.303,.329,-.263],[.151,.357,-.479],[.256,.216,-.289],[.256,.232,-.314],[.222,.316,-.267]][id]
+          const contacts=[[.17,.359,-.285],[.235,.27,-.303],[.252,.268,-.352],[.32,.291,-.341],[.17,.334,-.481],[.256,.216,-.289],[.256,.232,-.314],[.222,.316,-.267]][id]
           handPos.set(s*contacts[0],contacts[1],contacts[2]).divideScalar(scl)
         }
         if((load||brake&&seated)&&id===2){handPos.set(s*.265,.445,-.292).divideScalar(scl);elbow.set(s,.15,.5)}
@@ -328,6 +329,50 @@ function makeActors(){
         solve(upper,fore,hand,anchor,handPos,elbow,.304,.316)
       }
       return root
+    }
+    // Resolve against the live world-space handle after both roots are placed.
+    // Keep anatomical segment lengths, including when a target is out of range.
+    root.userData.grasp=(side,point,weight=1)=>{
+      if(!point||weight<=0)return
+      const {upper,fore,hand}=limbs[side===1?1:0]
+      const goal=hand.position.clone().lerp(root.worldToLocal(point.clone()),Math.min(weight,1))
+      solve(upper,fore,hand,upper.position.clone(),goal,v(side*.61,-.74,.43),.304,.316)
+    }
+    root.userData.transition=(mode,t,phase=0)=>{
+      if(t<=0)return
+      if(t>=1){pose(mode,phase);return}
+      const old=bones.map(b=>[b.position.clone(),b.quaternion.clone()])
+      pose(mode,phase)
+      bones.forEach((b,i)=>{b.position.lerp(old[i][0],1-t);b.quaternion.slerp(old[i][1],1-t)})
+    }
+    root.userData.knee=side=>limbs[side===1?1:0].shin.getWorldPosition(v())
+    root.userData.shoulder=side=>limbs[side===1?1:0].upper.getWorldPosition(v())
+    // At each stop the inner knee follows the pedal. Solve hip height from
+    // the femur and place the ankle on the road by intersecting the shank arc.
+    root.userData.kneel=(goal,ground,amount)=>{
+      if(!amount)return
+      const l=limbs[0],k=root.worldToLocal(goal.clone())
+      const sub=k.clone().sub(l.thigh.position)
+      const h=k.y+Math.sqrt(Math.max(.001,.442**2-sub.x**2-sub.z**2))
+      const dy=(h-hip.position.y)*amount
+      for(const b of [hip,chest,skull,...limbs.flatMap(x=>[x.thigh,x.upper,x.fore,x.hand])])b.position.y+=dy
+      const space=z=>(ground(root.position.z+z*scl)-root.position.y)/scl+.089
+      let lo=k.z,hi=k.z+.436
+      for(let n=0;n<17;n++){
+        const z=(lo+hi)*.5
+        if((z-k.z)**2+(space(z)-k.y)**2<.436**2)lo=z
+        else hi=z
+      }
+      const foot=v(k.x,space(hi),hi),pole=k.clone().sub(l.thigh.position)
+      if(amount===1){
+        aim(l.thigh,l.thigh.position.clone(),k)
+        const tip=foot.clone().sub(k).setLength(.436).add(k)
+        aim(l.shin,k,tip);l.shoe.position.copy(tip)
+      }else solve(l.thigh,l.shin,l.shoe,l.thigh.position.clone(),l.shoe.position.clone().lerp(foot,amount),pole,.442,.436)
+      l.shoe.rotation.set(Math.atan2(space(hi-.1)-space(hi+.1),.2),.06,0)
+      const r=limbs[1]
+      solve(r.thigh,r.shin,r.shoe,r.thigh.position.clone(),r.shoe.position.clone(),v(.1,0,-1),.442,.436)
+      r.shoe.rotation.set(Math.atan2(space(r.shoe.position.z-.1)-space(r.shoe.position.z+.1),.2),-.06,0)
     }
     root.userData.pose=pose
     root.userData.hand=side=>limbs[side===1?1:0].hand.getWorldPosition(v())

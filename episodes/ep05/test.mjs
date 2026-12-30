@@ -19,10 +19,11 @@ let t=trial()
 for(let k=0;k<=22;k++){
  if(k===2){assert(!t.start());for(let i of [2,0,1]){assert(t.take(i));assert(!t.take(i))}}
  assert(t.start());assert(!t.start())
- for(let n=0;n<=36;n++){
-  let f=n/36
+ const samples=k===20?100:36;
+ for(let n=0;n<=samples;n++){
+  let f=n/samples
   let s=stage.set(k,f,n*.1,k===22)
-  if(n) t.tick(acts[k][4]/36)
+  if(n) t.tick(acts[k][4]/samples)
   assert(t.inspect(stage),'event '+k+' / '+n)
   if(k!==22)assert(!s.lamp)
   if(k===9&&s.routeD[0]>stage.road.air&&s.routeD[0]<stage.road.air+7)assert.equal(s.opening,1)
