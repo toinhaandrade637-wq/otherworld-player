@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 91831,
-    "sha256": "85e9cf52cdc41dbdfa07a9acb6f3e2e40e83a7fd861d092c551c02d722779d62"
+    "bytes": 92192,
+    "sha256": "ce34031cb9795d08f48f5c234ebe14ff507a5ca6cebf1ac3be90be8ae2b37958"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -740,6 +740,11 @@
     "sha256": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840"
   },
   {
+    "path": "src/vendor/cat-retarget-support-route-terminal-plan.js",
+    "bytes": 39671,
+    "sha256": "149f4582d1efe9e4c416099dc5946b43de0b544db08981f52925643218b11d5f"
+  },
+  {
     "path": "src/vendor/cat-retarget-support-route-terrain-cache.js",
     "bytes": 31300,
     "sha256": "ed1746d01c3eaf714be531cd563aa9dfeba2ba5712cdc5fcf7974cd6f56d9c09"
@@ -798,6 +803,11 @@
     "path": "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js",
     "bytes": 29188,
     "sha256": "8fd76cc438636d1bb81270198936effb74a0018e841917b8126951ae06b7206d"
+  },
+  {
+    "path": "src/vendor/rigged-cat-short-hair-v37-route-terminal-plan-candidate.js",
+    "bytes": 35942,
+    "sha256": "2c879b44225e072cdd9d7e679470c3deafa4a8f0a76217c017fe2050e4d57146"
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js",
@@ -896,7 +906,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 188590,
-    "sha256": "d191e036eeb0e696e27fd2c886e6b37996af8b3a848a7722fcf36417f16b37d8"
+    "bytes": 191464,
+    "sha256": "aa5737b5b263f9218dd6656056b4fc885cc3c8a7be89101677c39d58808823db"
   }
 ]

@@ -1,0 +1,29 @@
+{
+  "scope": "Actual source localURL/entryURL, real catalog; exact singleton eggSeat=joined only EP01, preserve all other flags/scenes and source rejection. Also verifies independent after R34 cat portal source.",
+  "results": [
+    {
+      "P": "r33-portal.js",
+      "Q": "r33-portal-egg-seat.js",
+      "baselineSHA": "8a1464cb7bb4bb4d697ac2845a9996b4a6807d8aed7dd836511085e9fd2c45ff",
+      "candidateSHA": "58bddea2265e39eef6734490d0ad3468dbec8976afd8f1904c69f17b823a6f58",
+      "rows": 10,
+      "queries": 18,
+      "count": 180,
+      "changed": 7,
+      "invalidSourceRejected": 6,
+      "plannedRejected": true
+    },
+    {
+      "P": "r34-cat-portal.js",
+      "Q": "r34-cat-egg-portal.js",
+      "baselineSHA": "27b856fbdd920e31cc86acd4a8b3f8e1368ac80c1c803ba9ba307215a5a9d6cc",
+      "candidateSHA": "e80265b6bd9f1f0b4878b11a0f5e9390db12a323fd04857b9050df246e60f568",
+      "rows": 10,
+      "queries": 18,
+      "count": 180,
+      "changed": 7,
+      "invalidSourceRejected": 6,
+      "plannedRejected": true
+    }
+  ]
+}

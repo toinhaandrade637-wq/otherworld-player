@@ -1,0 +1,11 @@
+diff --git a/portal.js b/portal.js
+--- a/portal.js
++++ b/portal.js
+@@ -69,6 +69,7 @@
+         if (exact('doorDepth', 'layered')) url.searchParams.set('doorDepth', 'layered');
+         if (exact('eggFinish', 'legacy')) url.searchParams.set('eggFinish', 'legacy');
+         if (exact('deskWood', 'legacy')) url.searchParams.set('deskWood', 'legacy');
++        if (exact('catGait', 'continuous') && query.getAll('catTerrain').length === 0) url.searchParams.set('catGait', 'continuous');
+       }
+       return url;
+     } catch (_) { return null; }

@@ -1,0 +1,23 @@
+{
+  "scope": "Actual current production controller regression with injected deterministic contact, position and geometry fixtures. All acquisition/slot requests run controller and resource audit. This is NOT browser, uninterrupted route, true skin/mesh, timing of physical gameplay or final acceptance.",
+  "base": "f6f83510dcce69e2509712c723ba124dc646616d",
+  "test": "tests/free_order_rules_test.js",
+  "testSHA": "331282ead34428e198e112932f8ca1b6955d49274d2d83c58417e5d6e5585165",
+  "sourceHashes": {
+    "first-live.js": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b",
+    "third-mechanism.js": "85292039b6c58415e7a84dfb41bd3e20a6400491cb4b02ced9e9b728d3f453e0",
+    "state.js": "b2aac01ecef50186bd8143251d1c728c1f9577a81c0e456f3cfb2513b8e6e8a2",
+    "story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "layout.js": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e"
+  },
+  "exit": 0,
+  "passedOrders": [
+    "123",
+    "132",
+    "213",
+    "231",
+    "312",
+    "321"
+  ],
+  "raw": "order 123 actual mocked-contact slot 1 [ true, false, false ] 167.17\norder 123 actual mocked-contact slot 2 [ true, true, false ] 377.25\norder 123 actual mocked-contact slot 3 [ true, true, true ] 725.70\nPASS permutation resource/skills 123\norder 132 actual mocked-contact slot 1 [ true, false, false ] 167.17\norder 132 actual mocked-contact slot 3 [ true, false, true ] 515.62\norder 132 actual mocked-contact slot 2 [ true, true, true ] 725.70\nPASS permutation resource/skills 132\norder 213 actual mocked-contact slot 2 [ false, true, false ] 210.07\norder 213 actual mocked-contact slot 1 [ true, true, false ] 377.25\norder 213 actual mocked-contact slot 3 [ true, true, true ] 725.70\nPASS permutation resource/skills 213\norder 231 actual mocked-contact slot 2 [ false, true, false ] 210.07\norder 231 actual mocked-contact slot 3 [ false, true, true ] 558.52\norder 231 actual mocked-contact slot 1 [ true, true, true ] 725.70\nPASS permutation resource/skills 231\norder 312 actual mocked-contact slot 3 [ false, false, true ] 348.45\norder 312 actual mocked-contact slot 1 [ true, false, true ] 515.62\norder 312 actual mocked-contact slot 2 [ true, true, true ] 725.70\nPASS permutation resource/skills 312\norder 321 actual mocked-contact slot 3 [ false, false, true ] 348.45\norder 321 actual mocked-contact slot 2 [ false, true, true ] 558.52\norder 321 actual mocked-contact slot 1 [ true, true, true ] 725.70\nPASS permutation resource/skills 321\n"
+}

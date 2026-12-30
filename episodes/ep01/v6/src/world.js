@@ -1832,6 +1832,7 @@
         // Internal rigid seat pan carries load through four shaped braces
         // into the lower sphere. A plush cushion alone cannot float here.
         const panMat=M(0x6a5949,.86),braceMat=M(0x594b40,.64,.23),seatDeckY=.333,seatDeckZ=.040,seatTilt=-.075;
+        const joinValues=new URLSearchParams(globalThis.location?.search||'').getAll('eggSeat'),seatJoined=joinValues.length===1&&joinValues[0]==='joined';
         // Manufacturer-style upholstery-wrapped seat pan trim. The real
         // rigid pan and all support geometry are unchanged; its visible
         // narrow fascia is covered by the same woven cabin fabric.
@@ -1842,6 +1843,7 @@
         // unchanged. Each tapered corner fits the actual inner shell even
         // at both slab faces, with a small manufacturing clearance.
         const deckShape=new T.Shape(),deckH=.032,safetyRadius=ir-.010,Npan=48;
+        const deckMinZ=seatJoined?-.355:-.2575,deckMaxZ=.2575;
         function panHalfWidth(z){
           const ys=[-deckH/2-.001,deckH/2+.001];
           let sq=0;for(const y of ys){
@@ -1852,15 +1854,21 @@
           const h=Math.sqrt(Math.max(.002,safetyRadius*safetyRadius-sq));
           // Continuous rounded longitudinal ends, manufactured in one
           // plywood/composite pan with the same .61m max width.
-          const end=Math.min(1,(.2575-Math.abs(z))/.045);
+          const end=Math.min(1,(seatJoined?Math.min(z-deckMinZ,deckMaxZ-z):.2575-Math.abs(z))/.045);
           const round=Math.sqrt(Math.max(.002,1-Math.pow(1-Math.max(0,end),2)));
           return Math.min(.305,h)*round;
         }
-        for(let i=0;i<=Npan;i++){
-          const z=-.2575+.515*i/Npan,x=panHalfWidth(z);
+        const deckStations=[];
+        if(seatJoined){ // retain every original front station, extend rear only
+          const steps=Math.ceil((-.2575-deckMinZ)/(.515/Npan));
+          for(let i=0;i<steps;i++)deckStations.push(deckMinZ+(-.2575-deckMinZ)*i/steps);
+        }
+        for(let i=0;i<=Npan;i++)deckStations.push(-.2575+.515*i/Npan);
+        for(let i=0;i<deckStations.length;i++){
+          const z=deckStations[i],x=panHalfWidth(z);
           if(i===0)deckShape.moveTo(x,-z);else deckShape.lineTo(x,-z);
         }
-        for(let i=Npan;i>=0;i--){const z=-.2575+.515*i/Npan;deckShape.lineTo(-panHalfWidth(z),-z);}
+        for(let i=deckStations.length-1;i>=0;i--){const z=deckStations[i];deckShape.lineTo(-panHalfWidth(z),-z);}
         deckShape.closePath();
         const deckGeo=new T.ExtrudeGeometry(deckShape,{depth:deckH-.004,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:3,curveSegments:12});
         deckGeo.rotateX(-PI/2);deckGeo.translate(0,-(deckH-.004)/2,0);
@@ -1899,6 +1907,39 @@
           box(.078,.014,.055,panCover,x*.95,y1,z,0,grp).name='eggChairSeatPanMount';
         }
         const seat=paddedCushion(.624,.125,.525,innerM,0,.405,.042,0,0,grp,{name:'eggChairSeatCushion',phase:3,ex:.43,ey:.55,ez:.46,uTiles:6,vTiles:3});seat.rotation.x=seatTilt;
+        if(seatJoined){
+          // Candidate deep lounge rear seat section: original leading lip,
+          // sitting crown and front half remain exact; rear foam follows the
+          // newly extended, still shell-contoured rigid pan. Retain chair-
+          // space height while paying out the seat rear toward the back pad.
+          const p=seat.geometry.attributes.position,ct=Math.cos(seatTilt),st=Math.sin(seatTilt),limit=ir-.004;
+          grp.updateWorldMatrix(true,true);
+          const padRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,1.1);
+          for(let i=0;i<p.count;i++){
+            const x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=Math.max(0,Math.min(1,(-z-.04)/(.2625-.04)));
+            if(u<=0)continue;
+            const weight=u*u*(3-2*u);let nz=z-.108*weight,ny=y+(nz-z)*Math.tan(seatTilt);
+            let Y=.405+ny*ct-nz*st,Z=.042+ny*st+nz*ct;
+            const maxX=Math.sqrt(Math.max(0,limit*limit-(Y-yg)*(Y-yg)-Z*Z)),X=Math.sign(x)*Math.min(Math.abs(x),maxX);
+            // The actual extended pan receives the underside of the new
+            // rear foam; do not leave the lengthened cushion hovering over
+            // it. Fit lower vertices only, retain the visible upper crown,
+            // and taper at the natural rounded seam. Respect true shell.
+            if(y<-.002){
+              padRay.ray.origin.copy(grp.localToWorld(new T.Vector3(X,1,Z)));
+              const hit=padRay.intersectObject(deck,false)[0];
+              if(hit){
+                const panY=grp.worldToLocal(hit.point.clone()).y,lower=Math.max(0,Math.min(1,(-y-.002)/.018));
+                const blend=Math.min(1,weight*1.7)*lower*lower*(3-2*lower),floor=yg-Math.sqrt(Math.max(0,limit*limit-X*X-Z*Z));
+                Y=Math.max(floor,Y-Math.min(.035,Math.max(0,Y-panY+.0015))*blend);
+                ny=(Y-.405)*ct+(Z-.042)*st;nz=-(Y-.405)*st+(Z-.042)*ct;
+              }
+            }
+            p.setXYZ(i,X,ny,nz);
+          }
+          p.needsUpdate=true;seat.geometry.computeVertexNormals();seat.geometry.computeBoundingBox();seat.geometry.computeBoundingSphere();
+          grp.userData.joinedSeatCandidate={rearPayOut:.108,deckMinZ,originalFrontPositionAndUVUnchanged:true};
+        }
         // Real shell-contoured quilted back: posterior surface lies against
         // the interior sphere; variable foam thickness gives lumbar support
         // and a reclined back, rather than a detached vertical cushion.
@@ -1929,7 +1970,7 @@
           p.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
           const tab=new T.Mesh(geo,panMat);tab.position.set(x,y,z+.001);tab.castShadow=tab.receiveShadow=true;tab.name='eggChairBackMount';grp.add(tab);
         }
-        grp.userData.ergonomics={outerRadius:r,innerRadius:ir,shellCenterY:yg,openTiltDegrees:12,nominalSeatWidth:.624,nominalSeatDepth:.525,seatPanY:seatDeckY,seatCentroidY:.405,seatPitchDegrees:seatTilt*180/PI,oneOpening:true};
+        grp.userData.ergonomics={outerRadius:r,innerRadius:ir,shellCenterY:yg,openTiltDegrees:12,nominalSeatWidth:.624,nominalSeatDepth:seatJoined?.633:.525,seatPanY:seatDeckY,seatCentroidY:.405,seatPitchDegrees:seatTilt*180/PI,oneOpening:true};
         // The shell is actually held in a metal swivel collar and base.
         lathe([[0,0],[.267,0],[.279,.008],[.268,.023],[.22,.036],[.139,.075],[.12,.10],[0,.10]],shellM,0,.006,0,72,grp).name='eggChairSwivelPedestal';
         cyl(.055,.068,.036,M(0x6a5b4c,.45,.55),0,.113,0,36,grp).name='eggChairBearing';

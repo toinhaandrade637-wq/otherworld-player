@@ -69,6 +69,8 @@
         if (exact('doorDepth', 'layered')) url.searchParams.set('doorDepth', 'layered');
         if (exact('eggFinish', 'legacy')) url.searchParams.set('eggFinish', 'legacy');
         if (exact('deskWood', 'legacy')) url.searchParams.set('deskWood', 'legacy');
+        if (exact('catGait', 'continuous') && query.getAll('catTerrain').length === 0) url.searchParams.set('catGait', 'continuous');
+        if (exact('eggSeat', 'joined')) url.searchParams.set('eggSeat', 'joined');
       }
       return url;
     } catch (_) { return null; }

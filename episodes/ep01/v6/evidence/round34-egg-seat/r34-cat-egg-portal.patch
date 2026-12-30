@@ -1,0 +1,10 @@
+--- a/portal.js
++++ b/portal.js
+@@ -70,6 +70,7 @@
+         if (exact('eggFinish', 'legacy')) url.searchParams.set('eggFinish', 'legacy');
+         if (exact('deskWood', 'legacy')) url.searchParams.set('deskWood', 'legacy');
+         if (exact('catGait', 'continuous') && query.getAll('catTerrain').length === 0) url.searchParams.set('catGait', 'continuous');
++        if (exact('eggSeat', 'joined')) url.searchParams.set('eggSeat', 'joined');
+       }
+       return url;
+     } catch (_) { return null; }

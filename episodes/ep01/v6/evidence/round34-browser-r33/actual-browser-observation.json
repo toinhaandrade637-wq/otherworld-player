@@ -1,0 +1,35 @@
+{
+ "scope":"Actual same-published-R33 A and B browser UI. The baseline reproduction is positive and both views were reached at the same displayed coordinates, but B suffered widespread PBR black-material failure; this confounds visual judging of the isolated doorDepth candidate. NOT a valid silver-fragment A/B pass. No local screenshot bytes; actual screenshots were inspected in the browser.",
+ "commit":"f6f83510dcce69e2509712c723ba124dc646616d",
+ "tree":"5e2db67e4dd84af61ef24da46aa55092a51f5bbc",
+ "httpExact8":true,
+ "actualHeader":"R33 · 椅面木纹质感与门雕深度诊断",
+ "onlyInputDifference":"doorDepth=layered",
+ "qualityBoth":"流畅",
+ "sameSequence":"default paused cold open, actual film cards door→egg chair→desk; route 3cm walk, close panel, one real forward-pad click. No playing, seeking event time, or changing light/quality.",
+ "A":{
+  "entry":"https://toinhaandrade637-wq.github.io/otherworld-player/#ep01",
+  "child":"episodes/ep01/v6/index.html?v=ep01-r33-20261230",
+  "boot":"Model signature, GLTF, cat-coat, textiles, controls observed; once Page.getLayoutMetrics timeout, same tab advanced. Actual first frame bright short-haired tabby and six characters, playable camera and walk controls.",
+  "doorFront":"Silver star-like panel and faint gray looping snake, closed double wood doors, thin central line continuous.",
+  "eggOblique":"Orange matte/satin shell no white point highlight; door's white center seam dotted at oblique angle.",
+  "desk":"Broad front wood grain default visibly improved, supporting stone pillars and props visible.",
+  "micro":{"eyeHeight":0.03,"startXZ":[2.40,0.60],"afterActualPadXZ":[2.42,0.60],"door":"Silver panel dramatically fragmented into bright speckles in distance, visible against richly colored room. Reproduces R31/R32 visual defect."},
+  "closedBeforeB":true
+ },
+ "B":{
+  "entry":"https://toinhaandrade637-wq.github.io/otherworld-player/?doorDepth=layered#ep01",
+  "actualObservedChild":"episodes/ep01/v6/index.html?v=ep01-r33-20261230&doorDepth=layered",
+  "boot":"World geometry, cat-coat, textiles observed, one ~20s protocol timeout. Actual ready control panel appeared but cold-open first canvas was blank. Same tab then rendered dark real room after actual door card.",
+  "doorFront":"Panel and silver seam appear black, no readable snake; surrounding room excessively dark.",
+  "eggOblique":"Chair still orange but floor and wall largely black, door metal panel black silhouette. Not comparable to silver-lit A.",
+  "micro":{"eyeHeight":0.03,"startXZ":[2.40,0.60],"afterActualPadXZ":[2.42,0.60],"door":"Dark black silhouette instead of reflective silver; surrounding rug and wall black, stone legs still visible. Cannot judge whether silver fragmentation corrected.","actualExitVerified":true},
+  "heroActual":"Ceiling and art bright, ceramics and a few highlights visible. Floor/rug, broad wall surfaces, sofa, console and red tables largely black or noisy black metal, not localized to door.",
+  "consoleCapturedPageWarnings":["Three.js UMD deprecated","sigmaRadians, 0.065, is too large and will clip, as requested 32 samples when maximum is 20 (twice)","Multiple instances of Three.js being imported."],
+  "consolePageShaderTextureContextErrorsObserved":0,
+  "consoleExtensionMetadataErrors":19,
+  "noRestartOrOtherFactors":true,
+  "closedAndReleased":true
+ },
+ "result":"R33 actual baseline bright successfully reproduced door fragment defect. B only doorDepth URL forwarded and rendered matching former R27 widespread black-material artifact. Because illumination/material state was not equivalent, no valid conclusion on geometric depth mode efficacy; keep optional. The fact the dark silhouette looks continuous cannot count as a silver plate pass. Do not infer from one B sample that doorDepth caused the global black condition."
+}

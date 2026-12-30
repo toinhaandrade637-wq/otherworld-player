@@ -1,0 +1,79 @@
+{
+  "baseCommit": "0182b673ae2f58eb4c30f3ceac60dfc7b13359a1",
+  "scope": "Exact published R32 corrected rear baseline vs isolated optional continuous final-step planner, actual production ESM, stage/props/actors/whole room actual native. No GPU appearance, no default, no full game or force dynamics claim. R33 later source changes not covered by R32 room evidence.",
+  "candidate": {
+    "loaderSHA": "2c879b44225e072cdd9d7e679470c3deafa4a8f0a76217c017fe2050e4d57146",
+    "supportSHA": "149f4582d1efe9e4c416099dc5946b43de0b544db08981f52925643218b11d5f",
+    "query": "single catGait=continuous, no catTerrain",
+    "worldSHA": "31c542ffbf66be05b5e8fb7ab00f0121abb422a1d14c8a8e0fb7dea7800b99e3"
+  },
+  "metrics": {
+    "stageSamples": 92,
+    "activeSamples": 70,
+    "onePawBaseline": 38,
+    "onePawCandidate": 0,
+    "twoPawCandidate": 16,
+    "threePawCandidate": 54,
+    "sameStanceWorldAnchorDriftXZ": 0,
+    "actualToeDriftMedianMM": 0.03565638813544151,
+    "actualToeDriftWorstMM": 1.2461097902203806,
+    "maxRearRStanceAnchorErrorMM": 0.3760537685717231,
+    "maxActualLongBoneSegmentDeltaM": 1.743877068582922e-07,
+    "activeMaxAdjacentWholeSkinMM": 29.436711411870125,
+    "reverseBoundary535SkinJumpMM": 15.043088433194546,
+    "pressBoundary536SkinJumpMM": 2.589745247614321,
+    "actualStageHoverAt53599MM": 1.3969304518916328,
+    "actualStageOriginalPressGapMM": -0.044107243195144405,
+    "earlyChipContactOrPenetration": 0,
+    "outsideOptionalWindowExactStageSamples": 40,
+    "explicitLiveExactSamples": 24,
+    "actualRoomFocusedSamples": 39,
+    "actualTaggedRoomMeshes": 347,
+    "actualExtraVisibleVolumetricMeshes": 466,
+    "sixActorAndRoomCrossingsAndContainment": {
+      "base": 0,
+      "candidate": 0
+    },
+    "authoredBezelCrossingsAndContainedVerts": {
+      "baseCrossings": 68,
+      "candidateCrossings": 68,
+      "baseContained": 2,
+      "candidateContained": 2,
+      "maxDepthMM": 0.0495207422811635
+    },
+    "actualRoomOriginalPressGapMM": -0.11020967690663491,
+    "actualRoomEarlyChipContactOrPenetration": 0,
+    "actualRoomMinimumFloorGapMM": {
+      "base": -0.037228984661579964,
+      "candidate": -0.10553273088171299
+    },
+    "rootOrQuatDrift": 0,
+    "selectorCases": 5847,
+    "esmLoaders": 8,
+    "portalCases": 440
+  },
+  "notes": [
+    "Fixed rear base whole-route audit corrected early terrain and most support, still single-paw at start/end transition zones outside this terminal candidate.",
+    "Real final-step sequence: rearR lands535.16, frontR535.38, rearL535.72, frontL last swing begins535.56 to actual hover. Phase increments continuous positive, decelerates; no planted anchor XZ movement.",
+    "Actual full room only authored bezel contact crosses, unchanged. Not zero total collision, not formal dynamic animal mass balance.",
+    "Actual room original press gap differs from stage-only fixture, both A/B exact within each respective fixture.",
+    "Actual R32 optional portal patch historical, rebase required after R33 new flags."
+  ],
+  "R33Integration": {
+    "parent": "f6f83510dcce69e2509712c723ba124dc646616d",
+    "mainSHA": "ce34031cb9795d08f48f5c234ebe14ff507a5ca6cebf1ac3be90be8ae2b37958",
+    "portalSHA": "27b856fbdd920e31cc86acd4a8b3f8e1368ac80c1c803ba9ba307215a5a9d6cc",
+    "selectorCases": 5847,
+    "continuousCases": 108,
+    "ESMActualImports": 8,
+    "portalCases": 500,
+    "EP01ChangedOnly": 6,
+    "historicalRoomCommit": "0182b673ae2f58eb4c30f3ceac60dfc7b13359a1",
+    "scope": "Actual rebase source selector/ESM/portal only; real stage and full-room proof remain R32, not R33 or full current R34."
+  },
+  "R34FinalCombined": {
+    "portalSHA": "e80265b6bd9f1f0b4878b11a0f5e9390db12a323fd04857b9050df246e60f568",
+    "worldSHA": "aa5737b5b263f9218dd6656056b4fc885cc3c8a7be89101677c39d58808823db",
+    "notes": "Cat selector and loader source same as independently rebased R33. Separate strict eggSeat=joined option added after continuous; default geometry unaffected by that option. Actual combined portal 610 source contract cases recorded separately; room geometry evidence remains historical R32. No claim simultaneous optional physical full-room test."
+  }
+}
