@@ -96,10 +96,17 @@
     const V = (...p) => new T.Vector3(...p), Q = () => new T.Quaternion();
     const headIndex = skin.skeleton.bones.indexOf(b.head);
     const bind = skin.skeleton.boneInverses[headIndex].clone().multiply(skin.bindMatrix);
-    // Center gaze on the midpoint of the two measured corneal caps
-    // (-49.2mm and +10.6mm in bind space), rather than the former -7mm
-    // director estimate that pulled the whole head visibly off-axis.
-    const eyeMidpoint = V(-.0193, .5095, .4735).applyMatrix4(bind);
+    // Center gaze on the visible corneal midpoint after the same face map
+    // used by the skin. The raw V37 midpoint is -19.3mm, but the production
+    // sculpt maps both caps around -7mm. Using raw coordinates here pulls the
+    // head and eyes left even when the rendered face is centered.
+    const eyeMidRaw = [-.0193, .509375, .47315];
+    const eyeMid = faceMode === 'natural' ? eyeMidRaw : (() => {
+      const left = skull(-49.2, 509.5, 473), right = skull(10.6, 509.25, 473);
+      return [(left[0] + right[0]) * .0005, (left[1] + right[1]) * .0005,
+        (left[2] + right[2]) * .0005];
+    })();
+    const eyeMidpoint = V(...eyeMid).applyMatrix4(bind);
     const forward = V(0, 0, 1).transformDirection(bind);
     const point = bone => bone.getWorldPosition(V());
     const orient = bone => bone.getWorldQuaternion(Q());
