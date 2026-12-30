@@ -797,7 +797,7 @@ export function addHair(c,head,torso){
  }else if(id===6){
   // The silver is carried by individual swept fibres on the top layer.
   // A narrow off-centre part leads into a low tie beneath the occiput.
-  const ash=color(0xa4a4af),pewter=color(0x66646e)
+  const ash=color(0xc1bec5),pewter=color(0x77757e)
   for(const s of [-1,1]){
    for(let j=0;j<19;j++){
     const u=j/18,theta=mix(1.067,-.73,u),z=sin(theta),y=cos(theta)
