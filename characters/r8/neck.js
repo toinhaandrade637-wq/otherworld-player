@@ -5,7 +5,7 @@ import {loft} from './lower.js'
 const {abs,min,max,exp,sin,cos,round}=Math
 const bell=(x,width)=>exp(-((x/width)**2))
 const fade=(a,b,x)=>{const q=max(0,min(1,(x-a)/(b-a)));return q*q*(3-2*q)}
-const tones=[0xc49480,0xe2b19e,0xc89684,0xc5917c,0xad755e,0xca947b,0xd9ab9b,0xc29078]
+const tones=[0xc49480,0xe2b19e,0xc89684,0xc5917c,0xad755e,0xca947b,0xe0af9c,0xc29078]
 
 // Use separate linear height/roughness channels. Colour carries only the
 // fine variation of dermal pigment. No illumination or crease shadows.
