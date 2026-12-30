@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人间乐园 · 重力倒置城市</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b1a;color:#eef3ee;font:14px system-ui}iframe{display:block;border:0;width:100%;height:100dvh;background:#111b1a}#status{position:fixed;inset:0;display:grid;place-content:center;z-index:2;padding:20px;text-align:center;background:#111b1a}#status[hidden],body.ok #status{display:none}</style><iframe id="view" title="三维场景" allow="fullscreen" allowfullscreen></iframe><div id="status" role="status">正在准备三维场景…</div><script src="../../tools/embedded-ui.js"></script><script src="../../tools/portable-unpack.js?v=studio-20261228"></script><script>const info={"key": "b483a89cca3033", "size": 40884034, "sha256": "540be712559180e05ab815d67b66f98814bfbb85d3e08d0de2a24d68fbe4925c", "name": "index.html", "parts": ["../../_packs/b483a89cca3033/part-000.js", "../../_packs/b483a89cca3033/part-001.js", "../../_packs/b483a89cca3033/part-002.js", "../../_packs/b483a89cca3033/part-003.js", "../../_packs/b483a89cca3033/part-004.js", "../../_packs/b483a89cca3033/part-005.js"]};// The source archive stays untouched. Only label the standalone toolbar.
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人间乐园 · 重力倒置城市</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b1a;color:#eef3ee;font:14px system-ui}iframe{display:block;border:0;width:100%;height:100dvh;background:#111b1a}#status{position:fixed;inset:0;display:grid;place-content:center;z-index:2;padding:20px;text-align:center;background:#111b1a}#status[hidden],body.ok #status{display:none}</style><iframe id="view" title="三维场景" allow="fullscreen" allowfullscreen></iframe><div id="status" role="status">正在准备三维场景…</div><script src="../../tools/embedded-ui.js"></script><script src="../../tools/portable-unpack.js?v=studio-20261228"></script><script src="./v19.js?v=19.1"></script><script>const info={"key": "b483a89cca3033", "size": 40884034, "sha256": "540be712559180e05ab815d67b66f98814bfbb85d3e08d0de2a24d68fbe4925c", "name": "index.html", "parts": ["../../_packs/b483a89cca3033/part-000.js", "../../_packs/b483a89cca3033/part-001.js", "../../_packs/b483a89cca3033/part-002.js", "../../_packs/b483a89cca3033/part-003.js", "../../_packs/b483a89cca3033/part-004.js", "../../_packs/b483a89cca3033/part-005.js"]};// The source archive stays untouched. Only label the standalone toolbar.
 if(self===top){
  const mark=new URL('../../assets/brand/the-human-game.svg',location.href);
  document.getElementById('view').addEventListener('load',function(){
@@ -11,4 +11,10 @@ if(self===top){
   doc.head.append(style);doc.body.append(image);
  });
 }
+// Keep the V18 integrity check before applying the episode-specific revision.
+const adapt=OWUnpack.viewBlob.bind(OWUnpack);
+OWUnpack.viewBlob=(bytes,i)=>{
+ const source=EP02V19(new TextDecoder().decode(bytes));
+ return adapt(new TextEncoder().encode(source).buffer,i);
+};
 OWUnpack.mount(info).catch(()=>{});</script></html>

@@ -1,0 +1,83 @@
+{
+  "episode": "EP02",
+  "version": "V19",
+  "status": "实时三维排演 · 在制",
+  "baseline": {
+    "pack": "_packs/b483a89cca3033",
+    "entry": "v18.html",
+    "parts": 6,
+    "bytes": 40884034,
+    "sha256": "540be712559180e05ab815d67b66f98814bfbb85d3e08d0de2a24d68fbe4925c"
+  },
+  "entry": "index.html",
+  "patch": "v19.js",
+  "origin": "沿用 V18 原始内嵌资源和署名，本轮新增布景由 Three.js 几何与程序绘制材质构成。没有新增外部下载。",
+  "assets": [
+    "蓝、黄水塔和两座桥头备用锚",
+    "十层露台、滑轮、双腰索、前导绳与黄车",
+    "旧钢琴、倒扣桶、折伞、琴轮与雨水",
+    "骰庭升窗、折图、隔窗杯水、安全扣和车尾副索"
+  ],
+  "cover": {
+    "name": "towers-v19.jpg",
+    "source": "V19 布景开发期直接从 WebGL 画布导出的北峡实景帧，非性能验收",
+    "width": 739,
+    "height": 457
+  },
+  "cues": {
+    "scenes": 12,
+    "cuts": 78,
+    "seconds": 206.99,
+    "newViews": 23,
+    "allViews": 299
+  },
+  "files": {
+    "index.html": {
+      "bytes": 2413,
+      "sha256": "81900dc6d22db0a7b0039f6f17d83d604c53e13578a51a4e80c4be8b76399919"
+    },
+    "v18.html": {
+      "bytes": 2101,
+      "sha256": "538e4722d0efa704abd9375c341bbe2247ba6b26d046db320a82352a1ef1f399"
+    },
+    "v19.js": {
+      "bytes": 54553,
+      "sha256": "3037849f34451427d541e53c7769f094ecb107404f66d9a43f28c108ddff17c2"
+    },
+    "verify.cjs": {
+      "bytes": 6299,
+      "sha256": "fa184694bfd25bc61fe3ba4ad857b8628c9bd5e9f6dc04fa6670da81955adb8d"
+    },
+    "README.md": {
+      "bytes": 3526,
+      "sha256": "6c21b7b2f2b1f2ff13bb52e32b94b55460c0de2695e0c5b723f5ddf2710c7247"
+    },
+    "towers-v19.jpg": {
+      "bytes": 174132,
+      "sha256": "a08775f5ce4d67339742410f588fd6d5ec92caa0275a801bcba5ba13ade1f635"
+    }
+  },
+  "offlineBuild": {
+    "bytes": 40881168,
+    "sha256": "9f54b904c610f549aa20b3ca23a11b7ef6beb6e605849ad8b25cf9748e401f2c"
+  },
+  "tests": {
+    "rules": "verify.cjs",
+    "routes": 17,
+    "routeSteps": 10092,
+    "actorSteps": 7900,
+    "turns": 15,
+    "delivery": [
+      "黄先蓝后",
+      "蓝先黄后",
+      "延后至 350.1 秒交会"
+    ],
+    "geometry": "EPProbe，含三条独立观景记录。手动检查仍可从场景内重复运行。"
+  },
+  "pending": [
+    "Windows GPU 帧率与首启",
+    "低内存手机",
+    "实际隔音",
+    "全角度连续动作和角色细节"
+  ]
+}
