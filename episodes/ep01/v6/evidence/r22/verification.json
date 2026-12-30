@@ -1,0 +1,273 @@
+{
+  "version": "EP01 R22",
+  "date": "2026-12-30",
+  "stage": "实时三维预演",
+  "capture": {
+    "source": "EP01.capture() · Chromium / WebGL2 SwiftShader",
+    "stations": [
+      "cat",
+      "cat_coat",
+      "cat_glint",
+      "cat_listen",
+      "cat_portrait",
+      "cat_reach",
+      "clay",
+      "cold",
+      "crossing",
+      "dark-cold",
+      "dark-face",
+      "desk_leaf",
+      "enamel",
+      "green",
+      "journey",
+      "key",
+      "portrait-clay",
+      "relief",
+      "rescue",
+      "salon",
+      "seal",
+      "sofa_gap",
+      "understory",
+      "whole"
+    ],
+    "clay": "clay 与 portrait-clay 分别对应 cat_coat 和 cat_portrait，隐藏透明毛发与胡须并换成中性材质。",
+    "galleryWidthsCSSpx": [
+      390,
+      1366
+    ],
+    "gallery": "19 个镜头，另有整屋机位 whole。旧版对照沿用 R19 和 R15 的存档。灰白版使用本次猫脸、织物与机位代码，在合入 R20 步行和鞋交接改动前后分批截取。dark-face 和 dark-cold 为默认深色版。截图早于 R21 的橙桌装饰杯底、额外竖屏机位、步行触控与可选地形缓存合入。合并后复跑原生检查、实拍页与 WebGL 导演机位 28 个时点。"
+  },
+  "matRaycast": {
+    "query": "?rugPile=legacy",
+    "count": 0,
+    "heights": [
+      0.012000000052154175,
+      0.012000000052154175,
+      0.012000000052154175,
+      0.012000000052154175,
+      0.012000000052154175,
+      0.012000000052154175
+    ],
+    "actualMatSHA": "9e9fe13ff9f9a0aa28735ee2e7c0dc51ec2f8d90702eb6f18734546dccd23d9a",
+    "knotNames": [
+      "quilt_double_frog_knot",
+      "quilt_double_frog_knot",
+      "quilt_double_frog_knot",
+      "quilt_double_frog_knot"
+    ],
+    "allNondecorativeSHA": "d37059df3ebacfad60224fe627973e3483fb340ef415628e13150ab6af1cab81",
+    "occupancy": [
+      {
+        "mode": "human",
+        "n": 5699,
+        "sha": "7301b6c075ab1a3241e366531435bb0bded55c82398a29e8e00c02b6794075a7"
+      },
+      {
+        "mode": "micro",
+        "n": 5699,
+        "sha": "b639ac74495168f0a388258a514d1a599667d94008583a1add914111d48129e2"
+      }
+    ],
+    "scope": "R22 green mat surface and six raycast marks, native fixture"
+  },
+  "flatMat": {
+    "top": 0.012,
+    "actors": [
+      0.012,
+      0.012,
+      0.012,
+      0.012,
+      0.012,
+      0.012
+    ],
+    "tufts": false,
+    "quality": "auto",
+    "changed": true
+  },
+  "matNotes": "单位为米。冷开第 4 秒，预演角色脚底标记与棋垫顶部等高。没有 borderChenille 高绒网格。机关垫有独立标高。",
+  "face": {
+    "samples": 32354,
+    "lowest": 0.21158717557989629,
+    "widest": 1.558791699476577,
+    "noseOffsetMm": 0.4231224529264135,
+    "chinOffsetMm": 0.20949169180341487,
+    "skullVertices": 12312,
+    "poseCount": 50,
+    "maxDriftMm": 0
+  },
+  "notes": "samples 为头颈变形区域中核对的顶点数。lowest 和 widest 为局部变换的行列式极值，负值表示局部翻转。鼻尖和下巴相对眼窝中点的水平偏差使用模型标志点。maxDriftMm 指所选面部顶点随头骨刚性运动时的最大偏差。",
+  "tests": {
+    "tests/blocking_shared_tow.cjs": 0,
+    "tests/blocking_v742.js": 0,
+    "src/story_test.js": 0,
+    "src/space_test.js": 0,
+    "tests/first_live_rules_test.js": 0,
+    "tests/second_live_rules_test.js": 0,
+    "tests/third_live_rules_test.js": 0,
+    "tests/third_rules_edge_audit.js": 0,
+    "tests/final_rules_edge_audit.js": 0,
+    "tests/free_order_rules_test.js": 0,
+    "tests/rescue_deadline_edge.js": 0,
+    "tests/graphics_quality_native.js": 0,
+    "tests/green_park_route_test.js": 0,
+    "tests/key-cavity-native.cjs": 0,
+    "tests/prop-finishes-native.js": 0,
+    "tests/actor_realism_math.js": 0,
+    "tests/live-optical-pull-edge-native.js": 0,
+    "tests/tabby-life-native.mjs": 0,
+    "tests/tabby_domestic_native.mjs": 0,
+    "tests/tabby-arc.mjs": 0,
+    "tests/third_optics_geometry.js": 0,
+    "tests/shoe_return_flow_test.js": 0,
+    "tests/tabby-face.mjs": 0,
+    "tests/round20-quick-walk/quick-walk-ui.js": 0,
+    "tests/walk_input_clock.js": 0,
+    "tests/walk_input_natural.js": 0
+  },
+  "shoeReflection": [
+    {
+      "time": 1613.6,
+      "proof": true,
+      "cosine": 1.0000000000000002,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        -7.9,
+        1.9,
+        1.5
+      ],
+      "reason": null
+    },
+    {
+      "time": 1613,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        2.1,
+        2.62,
+        1
+      ],
+      "reason": null
+    },
+    {
+      "time": 1610,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        2.1,
+        2.62,
+        1
+      ],
+      "reason": null
+    },
+    {
+      "time": 1612,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        -7.9,
+        1.9,
+        1.5
+      ],
+      "reason": null
+    },
+    {
+      "time": 1615,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        -7.9,
+        1.9,
+        1.5
+      ],
+      "reason": null
+    }
+  ],
+  "cat": {
+    "defaultCapture": {
+      "mode": "natural dark mackerel, original UV markings",
+      "tufts": false,
+      "face": true
+    },
+    "materialOptions": {
+      "dark": "natural dark mackerel, original UV markings",
+      "grey": "smoky grey tabby, asymmetric ivory bib and paws",
+      "default": "natural dark mackerel, original UV markings"
+    },
+    "rotations": "角度为度，前脚趾的行程与复位偏差为猫组局部坐标的米数。",
+    "foreleg": [
+      {
+        "label": "opening",
+        "samples": 65,
+        "wrist": 39.455351899026766,
+        "step": 9.215369035997782,
+        "travel": 0.008652113253768084,
+        "drift": 0
+      },
+      {
+        "label": "release",
+        "samples": 65,
+        "wrist": 37.68966423399653,
+        "step": 15.062300079421197,
+        "travel": 0.010010822014347536,
+        "drift": 0
+      }
+    ],
+    "stationarySkin": {
+      "soleVertices": 11421,
+      "maxSoleError": 4.957513498464775e-08,
+      "coldLoad": 0.02347011255370866,
+      "ringEar": 0.006987543077967083,
+      "paperNeck": 0.04285447270547615,
+      "firstGlint": 0.02123280184185425,
+      "secondGlint": 0.038979765964738414
+    },
+    "contactsMetres": {
+      "firstRamp118": -0.00014771894900912803,
+      "thirdChip1400": -0.00011020967690663491,
+      "release1613": 0.04942404914568313
+    }
+  },
+  "director": {
+    "times": [
+      -21.0,
+      -17.0,
+      -11.4,
+      -11.0,
+      -8.0,
+      0.0,
+      12.0,
+      28.0,
+      57.0,
+      118.0,
+      480.0,
+      560.0,
+      690.0,
+      711.0,
+      713.0,
+      742.0,
+      765.0,
+      938.0,
+      1112.0,
+      1400.0,
+      1613.0,
+      1755.0,
+      1757.0,
+      1764.0,
+      1767.0,
+      1797.0,
+      1798.0,
+      1800.0
+    ],
+    "releaseCentresInFrustum": 6,
+    "checks": "机位、计时、槽位、掌数、钥匙顶针、反光、压布、压扣与松爪。六人投影仅检查中心是否落在画面内。"
+  },
+  "limitations": [
+    "眼睑与毛发为实时近似，口鼻没有独立表情绑定。",
+    "只抽查部分姿势与时间点，尚未逐帧复核全片和移动设备性能。",
+    "本地软件渲染受内存影响曾中断。分批复核画面，未据此推算实时帧率。"
+  ]
+}

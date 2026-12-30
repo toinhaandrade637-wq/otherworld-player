@@ -29,42 +29,9 @@ function cameraAt(s){
 function fitOut(T,world,view,TX){
  const room=world.root;
  const shell=new T.Group();shell.name='residentialJoinery';room.add(shell);
- let seed=19771;
+ // Retain the original dust and artwork sequence independently of the rug.
+ let seed=2980099979;
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
- function pile(){
-  // Individual irregular tufts at the south border, combed flat under the
-  // six shoes and parting around the actual front paw. Open lanes are real.
-  const positions=[],colors=[],index=[],v=new T.Color();
-  // Optional visual-only 14mm pile, in the actual director's long-pile scale.
-  // Preserve root positions, compressed lanes, underlying physical mat/knots.
-  const pileScale=new URLSearchParams(root.location?.search||'').get('rugPile')!=='legacy'?(.014+.00013)/(.904*.049):1;
-  for(let k=0;k<12600;k++){
-    const x=(random()-.5)*.51,z=(random()-.50)*.245+.018;
-    let gap=Math.min(...Object.values(marks).map(m=>Math.hypot(x-m[0],z-m[1])));
-    const path=smooth((Math.abs(x)-.045-z*.73)/.050),sides=smooth((Math.abs(x)-.064)/.064);
-    const fall=smooth((gap-.009)/.029);
-    const h=(.001+(.023+.025*random())*(.04+.96*Math.max(.96*sides,path*.66))*fall)*smooth((.257-Math.abs(x))/.047)*pileScale;
-    const skew=(random()-.5)*.34+.25*Math.sin(x*76+z*89),a=random()*6.28;
-    const w=.00019+random()*.00055,r=positions.length/3;
-    v.setHex([0x30664e,0x487b60,0x4c7454,0x36694d,0x1b473c,0x6b8949][k%6]);
-    for(let j=0;j<4;j++){
-     const t=j/3,dx=Math.cos(a)*w*(1-.66*t),dz=Math.sin(a)*w*(1-.66*t),cx=x+h*(skew*t*t+.083*Math.sin(4*t)),cz=z+Math.sin(a)*.18*h*t;
-     for(const sign of [-1,1]){
-       positions.push(cx+sign*dx,h*(t-.096*t*t*t)-.00013,cz+sign*dz);
-       const f=(.22+.77*t)*(sign>0?1.15:.83);
-       colors.push(v.r*f,v.g*f,v.b*f);
-     }
-     const i=r+j*2;if(j)index.push(i-2,i-1,i,i-1,i+1,i);
-    }
-  }
-  const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(index);g.computeVertexNormals();
-  const fibers=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1}));
-  fibers.name='borderChenille';fibers.castShadow=fibers.receiveShadow=true;fibers.position.set(X,.012,Z);
-  shell.add(fibers);
- }
- pile();
  // Separate fitted parts are attached to their owner and never to the camera.
  const V=(...p)=>new T.Vector3(...p);
  const material=(color,roughness=.77,metalness=0,props={})=>new T.MeshStandardMaterial({color,roughness,metalness,...props});

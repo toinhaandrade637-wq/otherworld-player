@@ -11,41 +11,65 @@
   };
   const envelope = (t, a, b, c, d) => ease(t, a, b) * (1 - ease(t, c, d));
 
-  // In the V37 bind pose one cheek runs out to +123 mm while its partner
-  // stops at -85 mm. This lobe folds against the neck in the down-look.
-  // Fair the contour once in bind space. Preserve UV seams, all five native
-  // morph indices, the eyelids, nose and the measured vibrissa attachment pads.
-  function cheeks(T, geometry) {
-    const {position: p, normal: n} = geometry.attributes;
-    const jacobian = new T.Matrix3(), normal = new T.Vector3();
-    const delta = (x, y, z) => {
-      const lobe = ease(x, .026, .137) * envelope(y, .31, .388, .405, .498)
-        * envelope(z, .23, .339, .42, .475);
-      const side = x + .009;
-      const cushion = envelope(Math.abs(side), .038, .065, .069, .106)
-        * envelope(y, .398, .434, .456, .484) * envelope(z, .389, .464, .481, .495);
-      // Fill the pinched transition between the chin and breast.
-      const ruff = envelope(y,.313,.372,.385,.432)*envelope(z,.321,.394,.422,.466)
-        *(1-ease(Math.abs(side),.025,.079));
-      const left = ease(-x,.033,.092)*envelope(y,.345,.405,.431,.490)*envelope(z,.32,.395,.432,.487);
-      return [-.043*lobe+.006*left+.003*Math.sign(side)*cushion,.006*cushion+.017*ruff];
-    };
-    const h = .00005;
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-      if (y <= .31 || y >= .498 || z <= .23 || z >= .495) continue;
-      const [dx, dz] = delta(x,y,z);
-      if (!dx && !dz) continue;
-      p.setXYZ(i, x + dx, y, z + dz);
-      // Inverse transpose of the local deformation gradient retains the
-      // imported smooth normals across coincident, split UV boundaries.
-      const X = delta(x+h,y,z), Y = delta(x,y+h,z), Z = delta(x,y,z+h);
-      jacobian.set(1+(X[0]-dx)/h, (Y[0]-dx)/h, (Z[0]-dx)/h,
-        0, 1, 0, (X[1]-dz)/h, (Y[1]-dz)/h, 1+(Z[1]-dz)/h);
-      normal.fromBufferAttribute(n,i).applyMatrix3(jacobian.invert().transpose()).normalize();
+  // V37 is an asymmetric posed scan. Work in the original (pre-scale) mm.
+  // The central muzzle line and the outer ruff have different lateral drift.
+  // Grade between them over the whole zygomatic arch, with a shared midline
+  // at the nose, mouth seam and eyes. Never stretch a rendered projection.
+  function skull(x, y, z) {
+    if (y <= 300 || z <= 230) return [x,y,z];
+    const w = ease(y,300,404)*ease(z,230,360);
+    const mid = -7;
+    const inner = 1 - 8.6*ease(y,425,456) - 11.7*ease(y,456,506);
+    const outer = 19 - 33*ease(y,417,507);
+    const radius = Math.abs(x-inner);
+    const jaw = ease(radius,33,97);
+    const rim = 1 - (1-jaw)*ease(z,369,460);
+    const axis = inner+(outer-inner)*rim;
+    // Match the visible width of the narrower eye to its partner. Both
+    // the eyelid and the corneal cap travel with their original UV islands.
+    const socket = envelope(y,474,499,519,547)*ease(z,433,464);
+    const orbit = (x-10.6)*.28*(1-ease(Math.abs(x-10.6),12,30))*socket;
+    const width = 1 + .052*ease(y,434,480) - .046*ease(y,495,550)
+      - rim*(.31*(1-ease(y,388,493)) + .043*ease(y,508,571)
+             + .054*envelope(y,443,477,493,532));
+    const cheek = envelope(y,399,452,466,522)*envelope(radius,24,56,81,111);
+    const upper = ease(y,502,577)*(1-ease(y,577,625));
+    const muzzle = ease(z,429,507)*(1-ease(y,467,500));
+    const chin = (1-ease(y,430,460))*ease(z,448,526);
+    const u = mid + (x-axis)*width + orbit;
+    // Tuck the pointed lower jaw behind the nose and fill the lateral
+    // whisker pads. Round the high forehead without lifting the ear tips.
+    const v = y + (495-y)*.14*envelope(y,371,430,490,555)
+      + 1.75*muzzle - 4*chin + 7*upper*(1-ease(radius,20,81)) - 1.8*socket;
+    const depth = z + 4.5*envelope(y,423,442,448,475)*envelope(radius,3,17,25,40)*ease(z,475,516) - 1.8*muzzle - 21*chin + 10.5*cheek*ease(z,368,462)
+      + 6.6*upper*ease(z,392,459) + 8*ease(z,395,450)*envelope(y,342,388,405,438)
+      + 8.5*Math.tanh((x-inner)*.04)*envelope(radius,31,62,76,100)*envelope(y,425,472,515,555)*ease(z,377,448);
+    return [x+w*(u-x),y+w*(v-y),z+w*(depth-z)];
+  }
+
+  function cheeks(T,geometry) {
+    const {position:p,normal:n}=geometry.attributes;
+    const original=new T.BufferAttribute(new Float32Array(p.count*3),3);
+    geometry.setAttribute('furSource',original);
+    const matrix=new T.Matrix3(), normal=new T.Vector3(), eps=.03;
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      original.setXYZ(i,x,y,z);
+      if(y<=.30 || z<=.23)continue;
+      const a=x*1000,b=y*1000,c=z*1000;
+      const q=skull(a,b,c),dx=skull(a+eps,b,c),dy=skull(a,b+eps,c),dz=skull(a,b,c+eps);
+      p.setXYZ(i,q[0]*.001,q[1]*.001,q[2]*.001);
+      // Preserve split normals: differentiate the same continuous map
+      // for every vertex, including both sides of each texture seam.
+      matrix.set(dx[0]-q[0],dy[0]-q[0],dz[0]-q[0],
+                 dx[1]-q[1],dy[1]-q[1],dz[1]-q[1],
+                 dx[2]-q[2],dy[2]-q[2],dz[2]-q[2]);
+      normal.fromBufferAttribute(n,i).applyMatrix3(matrix.invert().transpose()).normalize();
       n.setXYZ(i,normal.x,normal.y,normal.z);
     }
-    p.needsUpdate = n.needsUpdate = true;
+    p.needsUpdate=n.needsUpdate=true;
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
   }
 
   function apply(T, rig, skin) {
@@ -55,7 +79,7 @@
     const V = (...p) => new T.Vector3(...p), Q = () => new T.Quaternion();
     const headIndex = skin.skeleton.bones.indexOf(b.head);
     const bind = skin.skeleton.boneInverses[headIndex].clone().multiply(skin.bindMatrix);
-    const eyeMidpoint = V(-.0175, .5095, .4735).applyMatrix4(bind);
+    const eyeMidpoint = V(-.007, .5095, .4735).applyMatrix4(bind);
     const forward = V(0, 0, 1).transformDirection(bind);
     const point = bone => bone.getWorldPosition(V());
     const orient = bone => bone.getWorldQuaternion(Q());
@@ -232,5 +256,5 @@
     };
     installed.add(rig);
   }
-  root.EP01TabbyLife = {apply};
+  root.EP01TabbyLife = {apply,skull};
 })(window);

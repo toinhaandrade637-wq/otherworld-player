@@ -771,6 +771,13 @@
       "status": "partial",
       "scope": "开场与第三芯松爪的前肢转角、骨长及回放测试。灰模、角色近景和全屋取景可供人工审看。",
       "evidence": "r19/verification.json"
+    },
+    {
+      "id": "r22-face-mat",
+      "title": "猫脸轮廓和棋垫表面",
+      "status": "partial",
+      "scope": "脸部标志点、局部变形、50 个姿势与开场站位。实时近似，未覆盖每帧及移动设备。",
+      "evidence": "r22/verification.json"
     }
   ]
 }

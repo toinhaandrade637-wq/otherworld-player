@@ -50,7 +50,7 @@ vec3 wetEye(vec3 base,vec2 a,float wet,vec3 dir,float nap,vec3 face){
   float blur=clamp(fwidth(pupil),.04,.25);
   float ray=strands(vec3(cos(theta),sin(theta),r*.22)*35.);
   float gild=smoothstep(.0,.94,r);
-  vec3 amber=mix(vec3(.071,.094,.048),vec3(.255,.192,.068),gild);
+  vec3 amber=mix(vec3(.067,.086,.056),vec3(.211,.171,.078),gild);
   amber*=.96+.56*ray+.12*cos(67.*theta+1.9*sin(theta*22.)+r*3.);
   amber*=1.-.73*smoothstep(-.15,.83,a.y);
   amber*=1.-.87*smoothstep(.77,1.02,r);
@@ -58,12 +58,12 @@ vec3 wetEye(vec3 base,vec2 a,float wet,vec3 dir,float nap,vec3 face){
   vec3 cornea=mix(vec3(.0021,.0017,.0013),amber,smoothstep(1.-blur*.51,1.+blur*.40,pupil));
   // Window and pendant reflections travel across the convex surface.
   vec2 sky=a-vec2(-.308,.369)-clamp(dir.xy,vec2(-.75),vec2(.75))*.41;
-  float radius=length(sky*vec2(.74,1.12));
+  float radius=length(sky*vec2(.81,1.22));
   float aa=clamp(fwidth(radius),.034,.176);
   float key=1.-smoothstep(.08-aa*.48,.118+aa*.56,radius);
   float fill=exp(-7.*dot(sky,sky));
   float pin=length(sky-vec2(.29,.06));
-  cornea+=vec3(.044,.056,.079)*fill + vec3(.87,.94,1.06)*key
+  cornea+=vec3(.044,.056,.079)*fill + vec3(.61,.66,.79)*key
       +vec3(.28,.22,.15)*(1.-smoothstep(.019,.063+aa*.34,pin));
   float rim=smoothstep(.83,1.,length(a));
   cornea=mix(cornea,vec3(.011,.005,.004),rim);
@@ -72,8 +72,8 @@ vec3 wetEye(vec3 base,vec2 a,float wet,vec3 dir,float nap,vec3 face){
   float lidY=-.147+.117*a.x*a.x+.152*s*a.x;
   float profile=pow(max(0.,1.-a.x*a.x*.976),.68);
   float open=1.-attention.w;
-  float upper=lidY+1.072*open*profile;
-  float lower=lidY-.765*open*profile;
+  float upper=lidY+1.028*open*profile;
+  float lower=lidY-.733*open*profile;
   float margin=min(upper-a.y,a.y-lower);
   float up=smoothstep(-.04,.24,a.y-lidY);
   vec3 lidFur=mix(vec3(.166,.135,.115),vec3(.055,.047,.042),up);
@@ -115,20 +115,20 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
   float blaze=(1.-smoothstep(.001,.008,bridge+fuzz))*smoothstep(.477,.493,p.z)
             *(1.-smoothstep(.483,.502,p.y));
   float muzzle=(1.-smoothstep(.043,.063,abs(p.x+.009)+fuzz))
-            *(1.-smoothstep(.459,.479,p.y+fuzz))*smoothstep(.461,.494,p.z);
+            *(1.-smoothstep(.462,.483,p.y+fuzz))*smoothstep(.453,.491,p.z);
   float collar=abs(p.x+.002+.009*sin(23.*p.y))+fuzz;
   float width=.064+.016*sin((p.y-.287)*18.);
   float bib=(1.-smoothstep(width-.009,width+.006,collar))
-           *smoothstep(.326,.369,p.z+fuzz)*(1.-smoothstep(.410,.455,p.y));
+           *smoothstep(.326,.369,p.z+fuzz)*(1.-smoothstep(.410,.449,p.y));
   float belly=(1.-smoothstep(.185,.223,p.y+fuzz))*smoothstep(.009,.081,p.z)
             *(1.-smoothstep(.247,.315,p.z))*(1.-smoothstep(.031,.071,abs(p.x)));
   white=max(white,max(max(bib,belly),max(blaze,muzzle)));
-  vec3 ivory=vec3(.96,.921,.865)*(.41+.26*pigment+.11*hair);
+  vec3 ivory=vec3(.96,.921,.865)*(.40+.31*pigment+.085*hair);
   // Preserve the dark lip seam, nostrils, and individual whisker follicles.
   white*=mix(1.,smoothstep(.004,.095,luma),smoothstep(.414,.440,p.y));
   c=mix(c,ivory,white);
   c*=1.+hair*.36;
-  vec3 rose=vec3(1.1,.47,.46)*(.008+.86*luma);
+  vec3 rose=vec3(.96,.51,.48)*(.008+.86*luma);
   c=mix(c,rose,nose*(1.-smoothstep(.77,1.,texel.g/max(.001,texel.r))));
   // Retain the true pupil and eyelid contours in the original UV map.
   vec3 hazel=vec3(1.12,.88,.37)*(.007+.82*luma);
@@ -164,8 +164,8 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     m.specularIntensity=.36;
     m.onBeforeCompile = shader => {
       shader.uniforms.attention=focus;
-      shader.vertexShader='varying vec3 eyeDirection; varying vec3 coatRest;\n'+shader.vertexShader.replace(
-        '#include <begin_vertex>','#include <begin_vertex>\ncoatRest=position;')
+      shader.vertexShader='attribute vec3 furSource; varying vec3 eyeDirection; varying vec3 coatRest;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\ncoatRest=furSource;')
         .replace('#include <project_vertex>',`#include <project_vertex>
           vec3 direction=normalize(-mvPosition.xyz);
           eyeDirection=normalize(direction * mat3(modelViewMatrix) * mat3(skinMatrix));`);
@@ -366,10 +366,10 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     attr.needsUpdate=true;
     const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')!=='grey';
     skin.material=material(T,original,dark);
-    const seams=closeSeams(T,skin,dark);
-    const count=root.EP01TabbyWhiskers.create(T,skin,rig.bones.head);
     coldOpen(T,rig);
     root.EP01TabbyLife.apply(T,rig,skin);
+    const seams=closeSeams(T,skin,dark);
+    const count=root.EP01TabbyWhiskers.create(T,skin,rig.bones.head);
     attend(rig,skin);
     const fibres=root.EP01TabbyGuard?.groom(T,skin,(lib,m)=>material(lib,m,dark))??0;
     return rig.group.userData.domesticCoat={

@@ -83,17 +83,19 @@
     for(const side of [-1,1])follicles.forEach(([u,y,zL,zR,run,drop,sweep],i)=>{
       const brow=i>=12;
       const x=(brow?-17:-9)+side*u, z=(side<0?zL:zR)-.32;
+      const [rx,ry,rz]=root.EP01TabbyLife?.skull?.(x,y,z)??[x,y,z];
+      const rooted=(a,b,c)=>V(rx+a-x,ry+b-y,rz+c-z);
       const jitter=Math.sin(i*3.71+side*1.63);
       const dx=side*(run+4*jitter), dy=drop+2.8*jitter, dz=sweep+4*jitter;
       // Lift slightly out of the pad, then curl down under the weight of
       // the shaft. Inner and outer hairs also fan in depth in side views.
       const path=new T.CubicBezierCurve3(
-        V(x,y,z),
-        brow ? V(x+.08*dx,y+.31*dy,z+19) : V(x+.26*dx,y+1+.012*dy,z+23),
-        brow ? V(x+.57*dx,y+.82*dy,z+dz+9) : V(x+.72*dx,y+12+.36*dy,z+25+.53*dz),
-        V(x+dx,y+dy,z+dz)
+        rooted(x,y,z),
+        brow ? rooted(x+.08*dx,y+.31*dy,z+19) : rooted(x+.26*dx,y+1+.012*dy,z+23),
+        brow ? rooted(x+.57*dx,y+.82*dy,z+dz+9) : rooted(x+.72*dx,y+12+.36*dy,z+25+.53*dz),
+        rooted(x+dx,y+dy,z+dz)
       );
-      const width=(brow?.00020:.00034)*(1+.14*jitter);
+      const width=(brow?.00017:.000245)*(1+.14*jitter);
       for(let k=0;k<=segments;k++){
         const t=k/segments, center=path.getPoint(t), axis=path.getTangent(t);
         const across=front.clone().cross(axis).normalize();

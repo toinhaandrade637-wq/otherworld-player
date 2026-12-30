@@ -44,12 +44,25 @@ world.root.updateMatrixWorld(true);
 console.error('grades complete',Object.keys(grades));
 
 
-const rug=world.root.getObjectByName('borderChenille'),mat=world.hooks.greenMat,pa=rug.geometry.attributes.position,hash=b=>crypto.createHash('sha256').update(b).digest('hex'),arr=a=>hash(Buffer.from(a.buffer,a.byteOffset,a.byteLength));
-const roots=[],tips=[],relative=[],support=[];const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,2);
-for(let i=0;i<pa.count;i+=8){const a=rug.localToWorld(new T.Vector3().fromBufferAttribute(pa,i)),b=rug.localToWorld(new T.Vector3().fromBufferAttribute(pa,i+1)),p=a.clone().add(b).multiplyScalar(.5),q=rug.localToWorld(new T.Vector3().fromBufferAttribute(pa,i+6)),r=rug.localToWorld(new T.Vector3().fromBufferAttribute(pa,i+7)),tip=q.clone().add(r).multiplyScalar(.5);roots.push(p.toArray());tips.push(tip.toArray());ray.ray.origin.set(p.x,1,p.z);const h=ray.intersectObject(mat,false)[0];assert(h);relative.push((tip.y-h.point.y)*1000);support.push(h.point.y);}
-const sorted=relative.slice().sort((a,b)=>a-b),q=v=>sorted[Math.floor((sorted.length-1)*v)];
+const mat=world.hooks.greenMat, rug=world.root.getObjectByName('borderChenille');
+assert.equal(rug,undefined,'stand-up tufts have returned to the green quilt');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex'),arr=a=>hash(Buffer.from(a.buffer,a.byteOffset,a.byteLength));
+const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,2);
+const marks=Object.values(EP01Residence.opening(EP01Story,4).players);
+assert.equal(marks.length,6);
+const heights=marks.map(({p,y})=>{
+  ray.ray.origin.set(p[0],1,p[1]);
+  const hit=ray.intersectObject(mat,false)[0];
+  assert(hit&&Math.abs(hit.point.y-y)<1e-6,'flat textile must support each opening mark');
+  return hit.point.y;
+});
+const top=mat.material[2];
+assert(top.map&&top.normalMap,'missing patch colours or weave normals');
 const rest=[];world.root.traverse(o=>{if(!o.isMesh||o===rug)return;rest.push({name:o.name,matrix:o.matrixWorld.elements,position:o.geometry.attributes.position?arr(o.geometry.attributes.position.array):null,index:o.geometry.index?arr(o.geometry.index.array):null});});
 require(path.join(ep,'src/physical-space.js'));const occupancy=new EP01PhysicalSpace.SceneOccupancy(T,world),bits=[];
 for(const mode of ['human','micro']){const r=mode==='human'?.20:.014,rows=[];for(let x=-7.6;x<=7.61;x+=.19)for(let z=-4.1;z<=4.11;z+=.19)rows.push(occupancy.test([x,z],r,mode)?1:0);for(let x=-4.3;x<=-3.7;x+=.01)for(let z=3.28;z<=3.62;z+=.01)rows.push(occupancy.test([x,z],r,mode)?1:0);bits.push({mode,n:rows.length,sha:hash(Buffer.from(rows))});}
-const marks=[[-.079,.01],[-.056,-.019],[-.018,-.009],[.009,.006],[.041,-.016],[.082,.016]].map(([x,z])=>[x-4.01,z+3.45]);const floor=marks.map(p=>EP01Story.floorHeight(p));
-console.log(JSON.stringify({query:location.search,count:roots.length,rootSHA:hash(JSON.stringify(roots)),tipSHA:hash(JSON.stringify(tips)),colorSHA:arr(rug.geometry.attributes.color.array),indexSHA:arr(rug.geometry.index.array),heightMm:{min:q(0),median:q(.5),p95:q(.95),max:q(1)},supportY:[Math.min(...support),Math.max(...support)],actualMatSHA:arr(mat.geometry.attributes.position.array),knotNames:rest.filter(x=>/knot/i.test(x.name)).map(x=>x.name),allNondecorativeSHA:hash(JSON.stringify(rest)),occupancy:bits,floor,scope:'actual R19 world/material/stage/Residence pile world tip and actual green mat ray, native static support not browser raster'},null,2));
+console.log(JSON.stringify({query:location.search,count:0,heights,
+  actualMatSHA:arr(mat.geometry.attributes.position.array),
+  knotNames:rest.filter(x=>/knot/i.test(x.name)).map(x=>x.name),
+  allNondecorativeSHA:hash(JSON.stringify(rest)),occupancy:bits,
+  scope:'R22 green mat surface and six raycast marks, native fixture'},null,2));

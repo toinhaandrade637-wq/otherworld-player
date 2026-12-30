@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1
 #rail small{display:block;font-size:10px}
 button:hover{background:#29372f}
 .line{margin:1em 0 .2em}
-#lineButton{display:flex;gap:8px}
+#lineButton{display:flex;gap:8px;flex-wrap:wrap}
 #lineButton button{padding:5px 13px}
 #note{color:#bdc8be;margin:.6em 0;max-width:70ch;min-height:3.3em}
 footer{padding-top:17px;margin-top:22px;border-top:1px solid #435247}
@@ -40,12 +40,12 @@ footer{padding-top:17px;margin-top:22px;border-top:1px solid #435247}
 }
 </style>
 <main>
-<header><div><small>EP 01　 /　住宅场景实拍　 ·　R19</small><h1>微尘　巨人住宅</h1></div><nav><a href="../../../index.html#ep01">制作台</a><a href="index.html" id="enter">进入此镜头的三维场景 ↗</a></nav></header>
+<header><div><small>EP 01　 /　住宅实拍　 ·　R22</small><h1>微尘　巨人住宅</h1></div><nav><a href="../../../index.html#ep01">制作台</a><a href="index.html" id="enter">进入此镜头的三维场景 ↗</a></nav></header>
 <div id="strip">
 <figure>
 <img id="pic" alt="">
 <figcaption aria-live="polite">
-<div class="line"><h2 id="heading"></h2><div id="lineButton"><button hidden id="clay">查看灰模</button><button hidden id="before">查看旧版</button><button id="prev" aria-label="上一镜">←</button><button id="next" aria-label="下一镜">→</button></div></div>
+<div class="line"><h2 id="heading"></h2><div id="lineButton"><button hidden id="coat">看深色</button><button hidden id="clay">查看灰模</button><button hidden id="before">查看旧版</button><button id="prev" aria-label="上一镜">←</button><button id="next" aria-label="下一镜">→</button></div></div>
 <p id="note"></p>
 </figcaption>
 </figure>
@@ -55,9 +55,10 @@ footer{padding-top:17px;margin-top:22px;border-top:1px solid #435247}
 </main>
 <script>
 const r19=new Set(['cold','cat_reach','cat_coat','cat_glint','cat_listen','cat','cat_portrait']);
-const photoDir=id=>'evidence/'+(r19.has(id)?'r19/':'r15/');
+const photoDir=()=>'evidence/r22/';
+const clays={cat_coat:'clay',cat_portrait:'portrait-clay'};
 const takes=[
- ['cold','冷开场','长绒之间','六个人的视线越过绒毛，抬头才看清猫的脸。采用 14 mm 镜头的水平视场，主钟尚未开始。','cold'],
+ ['cold','冷开场','贴着棋垫仰看','六人站在拼布棋垫上，抬头看猫低下脸。采用 14 mm 镜头的水平视场，主钟尚未开始。','cold'],
  ['cat_reach','冷开场','伸爪的侧面','右前爪承重，左肩随动作前送。白爪即将触地，前腕和掌面仍朝着落点。'],
  ['salon','开场定位','客厅全貌','剖视时移去挡住镜头的南侧构件。沿沙发看向书桌，再回到地毯上的杯子和猫。'],
  ['green','准备','绿垫上的六人','只有十秒观察时间。木轴、三槽、锁孔和掌印都和六人处于同一套米制坐标中。','green'],
@@ -69,7 +70,7 @@ const takes=[
  ['desk_leaf','10:30','书桌上方','模型的飞檐、翻开的书和散落的图纸属于桌面。运输轴走的是桌下的斜缝。'],
  ['rescue','12:20','透明避险仓','阿野在隔板内，陈默在安全侧。主钟继续走，救援还有 25 秒，提前松手会清零。','rescue'],
  ['cat_coat','外形复核','灰白虎斑','按真实短毛猫的体态调整颈肩和四足，保留灰褐条纹、白胸和白袜。','cat_coat'],
- ['cat_portrait','细节','猫的眼睛','近看眼睑、虹膜和不同长度的胡须。眼内的窗光会随观察角度移动。'],
+ ['cat_portrait','细节','猫脸近景','可在原机位对照圆润的脸颊、鼻尖与下巴。切到灰模看清轮廓，切回材质看短毛和胡须。'],
  ['cat_glint','26:50','抬爪前','从斜上方观察猫、脚下的银扣和六人的距离。'],
  ['cat','26:53','猫爪离开银扣','木轴、布带和六个人同时入画。猫爪抬起后，第三芯才有退出的空间。','cat'],
  ['relief','29:17','虎头、云头和双鱼','最后一枚归槽，三种浮雕在侧光下可辨。轴身停在插槽后侧，留出交接空间。'],
@@ -78,31 +79,38 @@ const takes=[
  ['seal','30:00','最后一掌','阿野移开鞋，陈默按下最后一掌。恰好三十分钟仍然有效。']
 ];
 const el=k=>document.getElementById(k),rail=el('rail');
-let now=0,older=false,neutral=false;
+const darkTakes={cold:'dark-cold',cat_portrait:'dark-face'};
+let now=0,older=false,neutral=false,dark=false;
 function frame(i,scroll=true){
  now=(i+takes.length)%takes.length;
  const [id,mark,title,caption,base]=takes[now];
- if(!base)older=false;
+ const comparison=r19.has(id)||!!base;
+ if(!comparison)older=false;
  el('heading').textContent=title;
  el('pic').style.aspectRatio=id==='salon'?'1408 / 600':'16 / 9';
- el('clay').hidden=id!=='cat_coat';el('clay').textContent=neutral?'返回材质':'查看灰模';
- el('pic').src=neutral?'evidence/r19/clay.webp':older?'evidence/r15/'+(r19.has(id)?base:'old-'+base)+'.webp':photoDir(id)+id+'.webp';
+ el('coat').hidden=!darkTakes[id];el('coat').textContent=dark?'看灰白':'看深色';
+ el('clay').hidden=!clays[id];el('clay').textContent=neutral?'返回材质':'查看灰模';
+ const previous=r19.has(id)?'r19/'+id:'r15/old-'+base;
+ el('pic').src=(dark?photoDir()+darkTakes[id]:neutral?photoDir()+clays[id]:older?'evidence/'+previous:photoDir()+id)+'.webp';
  el('pic').alt=title;
- el('note').textContent=neutral?'同机位灰模，检查颈肩、前腕与四足轮廓。':older?(r19.has(id)?'R15 旧版实拍，'+(id==='cat'?'这是换侧前的机位。':'与本轮使用同一机位。'):'旧版对应段落，部分构图和调度已调整。'):caption;
- el('before').hidden=!base;el('before').textContent=older?'返回新版':'查看旧版';
- el('enter').href='index.html?shot='+id+'&v=ep01-r19';
+ const shape=id==='cat_portrait'?'同机位灰模，查看双眼到鼻梁、嘴边和下巴的弧线。':'同机位灰模，检查颈肩、前腕与四足轮廓。';
+ const coatNote=dark?'深色狸花 · 三维默认毛色。':darkTakes[id]?'灰白虎斑。':'';
+ el('note').textContent=neutral?shape:older?(r19.has(id)?'R19 同机位旧帧，可切换对照。':'旧版对应段落，部分构图和调度已调整。'):coatNote+caption;
+ el('before').hidden=!comparison;el('before').textContent=older?'返回新版':'查看旧版';
+ el('enter').href='index.html?shot='+id+'&catCoat='+(dark?'dark':'grey')+'&v=ep01-r22';
  Array.from(rail.children).forEach((b,n)=>b.setAttribute('aria-current',String(n===now)));
  if(scroll)rail.children[now].scrollIntoView({block:'nearest',inline:'nearest'});
  history.replaceState(null,'','#'+id);
 }
-function select(i){neutral=false;older=false;frame(i)}
+function select(i){dark=false;neutral=false;older=false;frame(i)}
 takes.forEach(([id,mark,title],i)=>{
  const b=document.createElement('button');
  b.innerHTML='<img alt="" src="'+photoDir(id)+id+'-thumb.webp"><span><small>'+mark+'</small>'+title+'</span>';
  b.onclick=()=>select(i);rail.append(b);
 });
-el('clay').onclick=()=>{older=false;neutral=!neutral;frame(now,false)};
-el('before').onclick=()=>{neutral=false;older=!older;frame(now,false)};
+el('coat').onclick=()=>{older=false;neutral=false;dark=!dark;frame(now,false)};
+el('clay').onclick=()=>{dark=false;older=false;neutral=!neutral;frame(now,false)};
+el('before').onclick=()=>{dark=false;neutral=false;older=!older;frame(now,false)};
 el('prev').onclick=()=>select(now-1);el('next').onclick=()=>select(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')select(now+1);if(e.key==='ArrowLeft')select(now-1)});
 function byHash(){select(Math.max(0,takes.findIndex(t=>location.hash==='#'+t[0])))}

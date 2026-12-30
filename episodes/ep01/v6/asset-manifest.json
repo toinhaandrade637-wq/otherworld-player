@@ -120,41 +120,6 @@
     "sha256": "19ce6adb5ff2ca89ee8414e488421d5e5c8b9cf04ecec7dc1f77a7acc2c42f6b"
   },
   {
-    "path": "assets/pbr/floor-color.jpg",
-    "bytes": 250972,
-    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
-  },
-  {
-    "path": "assets/pbr/oak-map.jpg",
-    "bytes": 336305,
-    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
-  },
-  {
-    "path": "assets/pbr/oak-normalMap.webp",
-    "bytes": 715638,
-    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
-  },
-  {
-    "path": "assets/pbr/oak-roughnessMap.webp",
-    "bytes": 376114,
-    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
-  },
-  {
-    "path": "assets/pbr/planks-map.jpg",
-    "bytes": 334200,
-    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
-  },
-  {
-    "path": "assets/pbr/planks-normalMap.webp",
-    "bytes": 1600112,
-    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
-  },
-  {
-    "path": "assets/pbr/planks-roughnessMap.webp",
-    "bytes": 373614,
-    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
-  },
-  {
     "path": "assets/pbr-v6/board_diff.jpg",
     "bytes": 92537,
     "sha256": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448"
@@ -273,6 +238,41 @@
     "path": "assets/pbr-v6/wood_floor_rough.jpg",
     "bytes": 217151,
     "sha256": "2c819e71ec8a3342ecd123cac3ebf0014166389b0aac7e6f4468b902e2601599"
+  },
+  {
+    "path": "assets/pbr/floor-color.jpg",
+    "bytes": 250972,
+    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
+  },
+  {
+    "path": "assets/pbr/oak-map.jpg",
+    "bytes": 336305,
+    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
+  },
+  {
+    "path": "assets/pbr/oak-normalMap.webp",
+    "bytes": 715638,
+    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
+  },
+  {
+    "path": "assets/pbr/oak-roughnessMap.webp",
+    "bytes": 376114,
+    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
+  },
+  {
+    "path": "assets/pbr/planks-map.jpg",
+    "bytes": 334200,
+    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
+  },
+  {
+    "path": "assets/pbr/planks-normalMap.webp",
+    "bytes": 1600112,
+    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
+  },
+  {
+    "path": "assets/pbr/planks-roughnessMap.webp",
+    "bytes": 373614,
+    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
   },
   {
     "path": "assets/room/color.jpg",
@@ -537,7 +537,7 @@
   {
     "path": "src/layout.js",
     "bytes": 17652,
-    "sha256": "cc105349d713de98549eb306ba4b5ed0d9b53acd74ab901a4a4982c941b46b47"
+    "sha256": "6bfd41a6762d085cde5a1d65229e44c8502495a5a682dc67c4dace401a95ecef"
   },
   {
     "path": "src/live-camera.js",
@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 80759,
-    "sha256": "4db9f1149ceebfc2c6464371789cca4e57b933bfa8bff1469bcf804f056f3aea"
+    "bytes": 80765,
+    "sha256": "e84a3a61fcaaede82b9138b601f79cc16e309c820f6364892c3b3d1acda8b8bc"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -606,8 +606,8 @@
   },
   {
     "path": "src/prop-finishes.js",
-    "bytes": 23144,
-    "sha256": "9e488dbe50a4af30ef4bebebb37eb26d124eac8d6750a883dd5cd8d15661a42f"
+    "bytes": 24062,
+    "sha256": "6bf0e5c4b244faf46b3c385de9b1f2c3cff46e00058b379ba20dedb150fc22ea"
   },
   {
     "path": "src/rect-area-ltc-r159.js",
@@ -616,8 +616,8 @@
   },
   {
     "path": "src/residence.js",
-    "bytes": 16296,
-    "sha256": "89225a93f9e47cdb7dd06fd1348ec3e505f6ab23445e09046d3b87830f523983"
+    "bytes": 14356,
+    "sha256": "f8b635e46eb71ad7c5cdc869cf254e11624e86fa12ff18addbed1bbcfce7d17a"
   },
   {
     "path": "src/second-view.js",
@@ -691,23 +691,23 @@
   },
   {
     "path": "src/tabby-domestic.js",
-    "bytes": 18245,
-    "sha256": "43f2e3fc53174505367f2f3eb50fe02d6a234bec1bfaad2421ab8a4ac76cb551"
+    "bytes": 18272,
+    "sha256": "4e1a0af5d503694acbf316b1e1532a7775d493dc020d2e06d3f1e8cbdcc38d80"
   },
   {
     "path": "src/tabby-guard.js",
-    "bytes": 8423,
-    "sha256": "5b64464967d5d2de24af3a1bee56adcf1b9fae70ee4b93304bee8f9c6cec1e90"
+    "bytes": 8586,
+    "sha256": "2fe6a540d6c370b57acb0417c082b612e599493df1c02b72b4b5c0f482161735"
   },
   {
     "path": "src/tabby-life.js",
-    "bytes": 11786,
-    "sha256": "032a51aaabffff1e4bd250de34e71b0d25ff08599da8276ab9db5d92bee638ff"
+    "bytes": 13072,
+    "sha256": "7f5de90c53d623394776bf628dfca44a84e0dc5830201adab1eaf72fcb53c4a3"
   },
   {
     "path": "src/tabby-whiskers.js",
-    "bytes": 6143,
-    "sha256": "4fbb8bb76e3d82b6e45d1f0534f1023a06220a6b0c0c3140da6be4a15cf08ae3"
+    "bytes": 6295,
+    "sha256": "c4f0502e3ee112019406b6f7dfd9497c36c3129bc63cccc1155366eabb92d118"
   },
   {
     "path": "src/third-mechanism.js",

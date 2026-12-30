@@ -7,6 +7,21 @@ function probe(){
  const a=window.EP01,stage=a.story.view,rig=a.world.hooks.catRig;
  const prove=(ok,label)=>{if(!ok)throw Error(label)};
  const report={},pins=[];
+ const mat=a.world.hooks.greenMat;
+ const top=mat.getWorldPosition(new THREE.Vector3()).y+mat.geometry.parameters.height/2;
+ prove(!a.world.root.getObjectByName('borderChenille'),'unexpected tall tuft mesh');
+ prove(Math.abs(top-.012)<1e-6,'mat height');
+ const opening=EP01Residence.opening(EP01Story,4);
+ prove(Object.values(opening.players).length===6&&
+   Object.values(opening.players).every(o=>Math.abs(o.y-top)<1e-6),'opening floor marks');
+ const green=a.reviewStation('green');
+ a.camera.updateMatrixWorld(true);
+ const centres=Object.values(stage.last().players).map(s=>
+   new THREE.Vector3(s.p[0],s.y+.015,s.p[1]).project(a.camera));
+ prove(green&&centres.length===6&&centres.every(v=>Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<1),
+   'green camera coverage');
+ centres.sort((a,b)=>a.x-b.x);
+ prove(centres.slice(1).every((v,i)=>v.x-centres[i].x>.065),'green camera overlap');
  stage.stage.traverse(o=>{if(o.name==='actual_key_lift_pin')pins.push(o)});
  prove(pins.length===4,'lift pin count');
  for(const [t,raised] of [[1755.31,false],[1755.52,true],[1763,true],[-21,false]]){
@@ -41,14 +56,19 @@ function probe(){
 }
 // Render the seven new cat views on demand. Use the same preset and capture path
 // as the studio. PNGs go to the caller's temporary directory, outside evidence.
-async function views(page,dir){
+async function views(page,dir,dark){
  const fs=require('node:fs'),path=require('node:path');
  fs.mkdirSync(dir,{recursive:true});
- for(const id of ['cold','cat_reach','cat_coat','cat','cat_glint','cat_listen','cat_portrait','clay']){
+ const ids=dark?['cold','cat_portrait']:['cold','cat_reach','cat_coat','cat','cat_glint','cat_listen','cat_portrait',
+                   'green','relief','enamel','seal','key','crossing','sofa_gap','journey','understory',
+                   'salon','desk_leaf','rescue','whole','clay','portrait-clay'];
+ for(const id of ids){
    const data=await page.evaluate(id=>{
-     const a=EP01, neutral=id==='clay', c=a.camera, rig=a.world.hooks.catRig;
-     const w=id==='cold'?1216:1152,h=w*9/16;
-     if(!a.reviewStation(neutral?'cat_coat':id))throw Error('unknown station '+id);
+     const a=EP01, neutral=id.endsWith('clay'), c=a.camera, rig=a.world.hooks.catRig;
+     const small=['green','enamel','seal','key','journey','understory','desk_leaf','whole'];
+     const w=id==='cold'?1216:id==='salon'?1408:small.includes(id)?1024:1152;
+     const h=id==='salon'?600:w*9/16;
+     if(!a.reviewStation(neutral?(id==='clay'?'cat_coat':'cat_portrait'):id))throw Error('unknown station '+id);
      const saved=[];
      if(neutral)rig.group.traverse(o=>{
        if(!o.isMesh)return;
@@ -70,7 +90,8 @@ async function views(page,dir){
        }
      }
    },id);
-   fs.writeFileSync(path.join(dir,id+'.png'),Buffer.from(data,'base64'));
+   const file=dark?(id==='cold'?'dark-cold':'dark-face'):id;
+   fs.writeFileSync(path.join(dir,file+'.png'),Buffer.from(data,'base64'));
  }
 }
 async function gallery(p){
@@ -86,15 +107,25 @@ async function gallery(p){
        const id=location.hash.slice(1);
        const selected=document.querySelector('#rail button[aria-current="true"]');
        if(!selected||!el('enter').href.includes('shot='+id)||!pic.src.endsWith('/'+id+'.webp'))throw Error('selection '+id);
+       if(!pic.src.includes('/r22/'))throw Error('stale preview '+id);
+       if(!el('enter').href.includes('catCoat=grey'))throw Error('coat selection '+id);
+       if(id==='cold'||id==='cat_portrait'){
+         const current=pic.src;
+         el('coat').click();await pic.decode();
+         if(!pic.src.endsWith(id==='cold'?'/dark-cold.webp':'/dark-face.webp')||
+            !el('enter').href.includes('catCoat=dark'))throw Error('alternate coat '+id);
+         el('coat').click();await pic.decode();
+         if(pic.src!==current||!el('enter').href.includes('catCoat=grey'))throw Error('grey '+id);
+       }else if(!el('coat').hidden)throw Error('unexpected alternate '+id);
        if(!el('before').hidden){
          const current=pic.src;
          el('before').click();await pic.decode();
          if(pic.src===current)throw Error('comparison '+id);
          el('before').click();await pic.decode();
          if(pic.src!==current)throw Error('return '+id);
-         if(id==='cat_coat'){
+         if(id==='cat_coat'||id==='cat_portrait'){
            el('clay').click();await pic.decode();
-           if(!pic.src.endsWith('/clay.webp'))throw Error('clay');
+           if(!pic.src.endsWith(id==='cat_coat'?'/clay.webp':'/portrait-clay.webp'))throw Error('clay');
            el('clay').click();await pic.decode();
            if(pic.src!==current)throw Error('restore materials');
          }
@@ -121,9 +152,11 @@ async function gallery(p){
    await gallery(p);
    if(!process.env.GALLERY_ONLY){
      await p.setViewportSize({width:800,height:450});
-     await p.goto(base+'index.html?qa=1&stills=1&shot=cold');
+     const dark=process.env.EP01_COAT==='dark';
+     await p.goto(base+'index.html?qa=1&stills=1&shot=cold'+(dark?'':'&catCoat=grey'));
      await p.waitForFunction(()=>window.EP01?.ready,null,{timeout:240000});
      assert.equal(await p.evaluate(()=>EP01.getStudioState().activeCamera),'dust');
+     assert.equal(await p.evaluate(()=>EP01.catGrade.coat.mode.includes('dark')),dark);
      const light=await p.evaluate(()=>[1613.6,1613,1610,1612,1615].map(t=>{
        EP01.story.seek(t,true);
        const {proof}=EP01.story.view.thirdView.directorOpticsAudit();
@@ -131,7 +164,7 @@ async function gallery(p){
      }));
      for(const hit of light)assert(hit.rotated&&hit.cosine>.998&&hit.receiver==='ThirdChairBearingFoot','shoe ray '+hit.t);
      console.log(JSON.stringify(await p.evaluate(probe)));
-     if(process.env.EP01_STILLS)await views(p,process.env.EP01_STILLS);
+     if(process.env.EP01_STILLS)await views(p,process.env.EP01_STILLS,dark);
    }
    assert.deepEqual(errors,[]);
  }finally{await b.close()}

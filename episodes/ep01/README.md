@@ -1,24 +1,32 @@
-# EP01 巨人住宅 · 三厘米视角 R21（在制）
+# EP01 巨人住宅 · 三厘米视角 R22
 
-[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
+[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R22 猫脸与棋垫检查](v6/evidence/r22/verification.json) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
 
-从长绒里抬头，先让猫爪和六人同框。再看客厅剖视，定位沙发、书桌和粉椅。回到人物视线后，家具仍在相同的位置。实拍页可用左右键逐镜查看。长绒、准备、沙发口、救援、猫和松爪有旧帧对照，猫另有同机位灰模。
+从棋垫上抬头，先让猫爪和六人同框。再看客厅剖视，定位沙发、书桌和粉椅。回到人物视线后，家具仍在相同的位置。实拍页可用左右键逐镜查看。开场、准备、沙发口、救援以及猫的动作均能切换旧帧。脸部和全身可查看同机位灰模。
 
-## R21 当前变化
+## 两种毛色与步行
+
+独立页沿用 R20 [自然深色](v6/index.html?shot=cat_portrait)，也可选择 [灰白虎斑](v6/index.html?shot=cat_portrait&catCoat=grey)。两种毛色共用 R22 修正的网格。实拍页以灰白版对照 R19。开场与猫脸近景可切换两种实时毛色，再从同一镜头进入三维。独立页顶部点「步行」可进入原有的方向键、WASD 或四方向单步观察。保留 [鞋交接机位](v6/index.html?shot=shoe_handoff) 和 [顶灯亮度对照](v6/index.html?ceilingRadiance=match)。旧长绒只保留在历史画面和提交里。
+
+## 保留的 R21 机位与步行
 
 装饰橙桌玻璃杯修正真实杯底，保持外形和真实承重。新增 [钥匙插入近景](v6/index.html?shot=lock_focus) 与 [六掌终局全组](v6/index.html?shot=seal_group)，在竖屏中留出实际人物和道具位置，表面被真实物体遮挡时不会视为可见或成功。既有可选地形步态计算复用，原默认及实时玩法不改。第三芯拉带、真实动态观察避让和全部实体玩法仍在制。
 
-## R20 已有变化
+## 棋垫与猫脸
 
-按原要求，默认采用自然深色短毛狸花，保留原UV虎斑、骨骼及实际接触，灰白旧版仍可 [显式选择](v6/index.html?shot=cat_coat&catCoat=grey)。新材质候选原生对照，不将下方 R19 灰白七镜历史实拍冒充新版颜色。独立页顶部可直接「步行」，四方向单步与原键鼠控制共用同一实际观察机制。地垫装饰绒穗修正至14mm尺度（实际最高13.467mm，旧版为42.496mm），原垫面与实体绳结不变；[旧长绒](v6/index.html?rugPile=legacy) 可对照。新增 [鞋交接审查机位](v6/index.html?shot=shoe_handoff)，导演仅在两个实体动作区间切入、之后回原猫/芯片镜头，实玩与自由审查不受影响。可选 [相对光度对照](v6/index.html?ceilingRadiance=match)，不改变实际光源；当前真实画面和全部物理游戏验收仍待。
+[从六人身后仰看](v6/review.html#cold) · [猫脸近景](v6/review.html#cat_portrait) · [棋垫与机关](v6/review.html#green)
 
-## R19 灰白虎斑的历史动作记录
+冷开场保留人物原来的脚底标高。暗绿和黄褐拼布用颜色、凹凸和粗糙度表现经纬与收褶，撤去高出垫面的绿色长条。准备镜头从棋垫侧前方看两列三排的六人。走位、压布和钥匙落点继续使用原有实体。
+
+复查时先看猫脸的灰模，再切回材质，检查鼻梁、口鼻和颈侧。若再次出现下巴前翘、鼻尖偏向一侧、眼睛与皮肤滑动或脸侧折痕，需回到头部网格和蒙皮复查。自动测试只检查标志点、局部形变和选定姿势，不能判断相貌是否自然。
+
+## 灰白虎斑的动作
 
 [伸爪侧面](v6/review.html#cat_reach) · [外形对照](v6/review.html#cat_coat) · [眼神](v6/review.html#cat_portrait) · [听声](v6/review.html#cat_listen) · [抬爪前](v6/review.html#cat_glint) · [离开银扣](v6/review.html#cat)
 
 冷开从肩胛前移开始伸爪。前腕保持掌面方向，肘关节按上臂和前臂的原长求解。播放和倒回时从同一个站姿开始计算。08:00 随落槽声先转耳再低头。第二段鞋眼反光改瞄准承重木脚露出的侧面，避开猫的后爪和椅面。26:50 从侧上方看人和猫，26:53 镜头切到抬爪一侧，可以看清白袜与银扣之间的间隙。交互模式下切换机位只改相机。
 
-保留[地垫绳结步态选项](v6/index.html?catGait=route&catTerrain=footprint)，本轮画面使用默认步态。沿用 V37 蒙皮和 55 根骨骼。[深色原纹对照](v6/index.html?shot=cat_coat&catCoat=dark)与灰白版共用姿势。右颊过宽的部分在绑定时收紧，尾端的尖角做了圆滑处理。瞳孔、虹膜、窗光和眨眼由眼部曲面着色。外层短毛沿三角面取样，继承各自的皮肤骨骼和纹理。胡须和短毛只参与显示，接触由原猫掌网格检测。灯光反射、毛发和眼睑仍有实时近似，口鼻没有独立表情绑定。
+保留[地垫绳结步态选项](v6/index.html?catGait=route&catTerrain=footprint)，本轮画面使用默认步态。沿用 V37 蒙皮和 55 根骨骼。[深色原纹对照](v6/index.html?shot=cat_coat&catCoat=dark)与灰白版共用姿势。鼻尖和下巴对齐双眼中线，耳根、脸颊、嘴边与颈侧平滑过渡。新旧两组坐标分别控制三维轮廓与毛色。瞳孔、虹膜、窗光和眨眼由眼部曲面着色。外层短毛沿三角面取样，继承各自的皮肤骨骼和纹理。胡须和短毛只参与显示，接触由原猫掌网格检测。灯光反射、毛发和眼睑仍有实时近似，口鼻没有独立表情绑定。
 
 ## 尺度和机位
 
@@ -64,10 +72,13 @@ node tests/tabby-arc.mjs
 node tests/blocking_shared_tow.cjs
 node tests/key-cavity-native.cjs
 node tests/free_order_rules_test.js
-EP01_STILLS=/tmp/ep01-r19 node tests/r15-browser.cjs
+node tests/tabby-face.mjs
+node tests/round20-materials/rug-pile-native.js
+EP01_STILLS=/tmp/ep01-r22 node tests/r15-browser.cjs
+EP01_COAT=dark EP01_STILLS=/tmp/ep01-r22 node tests/r15-browser.cjs
 DIRECT=1 python3 tests/first_live_browser.py
 ```
 
 导演轨迹采样、原生网格抽查、实际交互和控制器模拟分别记录。六种顺序使用模拟接触验证资源与机关，完整六序的逐网格联排、全部技能组合、鞋带各角度的穿插以及 Windows 和手机实机帧率仍待复验。重型场景首次加载需要解码分块资产，低内存设备可以先看实拍。此版是可交互预演，尚未完成影视成片验收。
 
-[原阶段说明](v6/说明-EP01-实体与材质在制.md) · [上一轮 R20 提交](https://github.com/toinhaandrade637-wq/otherworld-player/commit/22412a8180760080d9a468015a931818306f1cb6) · [资产台账](v6/asset-manifest.json) · [校验清单](v6/SHA256SUMS)
+[原阶段说明](v6/说明-EP01-实体与材质在制.md) · [上一轮提交](https://github.com/toinhaandrade637-wq/otherworld-player/commit/9853b331440fd1987ac98f1f6518f1d9009972f3) · [资产台账](v6/asset-manifest.json) · [校验清单](v6/SHA256SUMS)

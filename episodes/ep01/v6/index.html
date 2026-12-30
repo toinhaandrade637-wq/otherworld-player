@@ -15,7 +15,7 @@
     background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 50%, rgba(16,9,4,0.40) 100%); }
   #view canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
   #loading { position:fixed; inset:0; display:grid; place-content:center; background:#0e1716; z-index:30; color:#cfe0d8; }
-  #loading { place-content:end start; padding:clamp(24px,6vw,86px); background:linear-gradient(0deg,#0c1515f7,transparent 52%),#101614 url("evidence/r19/cold.webp") center/cover; }
+  #loading { place-content:end start; padding:clamp(24px,6vw,86px); background:linear-gradient(0deg,#0c1515f7,transparent 52%),#101614 var(--ep01-cover,url("evidence/r22/dark-cold.webp")) center/cover; }
   #loading strong {font:500 clamp(26px,4vw,52px)/1.5 "Songti SC","STSong",serif;color:#fff4dc}
   #loading span{color:#dcded5;letter-spacing:.045em}
   #loading a,#panel a{color:#e5c58b;text-decoration:none}
@@ -106,7 +106,11 @@
 </div>
 <div id="view"></div>
 <div id="vignette"></div>
-<div id="loading"><strong>巨人住宅</strong><span id="loadText" role="status">正在载入六人与客厅…</span><a href="review.html" target="_blank" rel="noopener">先看 15 个实拍镜头 ↗</a></div>
+<script>
+if(new URLSearchParams(location.search).get('catCoat')==='grey')
+  document.documentElement.style.setProperty('--ep01-cover','url("evidence/r22/cold.webp")');
+</script>
+<div id="loading"><strong>巨人住宅</strong><span id="loadText" role="status">正在载入六人与客厅…</span><a href="review.html?v=ep01-r22" target="_blank" rel="noopener">先看 19 个实拍镜头 ↗</a></div>
 
 <header id="top">
   <div id="brand"><span id="game-name">人间乐园</span><span class="brand-scene"> · EP01 巨人住宅</span> <small>实体机关与真实材质 · 在制 · 16×9 m · 3 cm 人</small></div>
@@ -123,9 +127,9 @@
 <script>if(self===top)document.getElementById('game-name').innerHTML='<img class="game-mark" src="../../../assets/brand/the-human-game.svg" width="80" height="36" alt="人间乐园 · THE HUMAN GAME">';</script>
 
 <aside id="panel" aria-label="EP01 控制面板">
-  <a href="review.html" target="_blank" rel="noopener">实拍对照 · 15 镜 ↗</a>
+  <a href="review.html?v=ep01-r22" target="_blank" rel="noopener">实拍对照 · 19 镜 ↗</a>
   <nav aria-label="场景选看">
-    <button data-take="cold">长绒间</button><button data-take="salon">整间客厅</button><button data-take="crossing">棕线外</button>
+    <button data-take="cold">棋垫仰看</button><button data-take="salon">整间客厅</button><button data-take="crossing">棕线外</button>
     <button data-take="understory">纸老虎</button><button data-take="desk_leaf">书桌</button><button data-take="rescue">救援</button>
     <button data-take="cat_reach">伸爪</button><button data-take="cat_portrait">猫的近景</button><button data-take="cat">抬爪</button><button data-take="relief">三芯</button><button data-take="seal">末掌</button>
   </nav>
@@ -169,7 +173,7 @@
 <footer id="hud"><span id="summary">未开始</span> <span class="note"> · 拖动旋转 · 滚轮缩放 · 机位在左上面板切换</span></footer>
 
 <script src="src/three.min.js"></script>
-<script src="src/layout.js?v=ep01-r21-props"></script>
+<script src="src/layout.js?v=ep01-r22"></script>
 <script src="src/space.js?v=ep01-r16-physical"></script>
 <script src="src/state.js?v=ep01-r16-physical"></script>
 <script src="src/director-wrapper.js?v=ep01-r16-physical"></script>
@@ -197,7 +201,7 @@
 <script src="src/director-assist-belt.js?v=ep01-r16-physical"></script>
 <script src="src/stage-view.js?v=ep01-r19"></script>
 <script src="src/visual-grade.js?v=ep01-r16-physical"></script>
-<script src="src/prop-finishes.js?v=ep01-r16-physical"></script>
+<script src="src/prop-finishes.js?v=ep01-r22"></script>
 <script src="src/prop-construction.js?v=ep01-r16-physical"></script>
 <script src="src/physical-optics.js?v=ep01-r16-physical"></script>
 <script src="src/micro-contact.js?v=ep01-r16-physical"></script>
@@ -225,15 +229,15 @@
 <script src="src/distant-city-scale.js?v=ep01-r16-physical"></script>
 <script src="src/visual-grade9-rug-artwork.js?v=ep01-r16-physical"></script>
 <script src="src/sofa-cloth10.js?v=ep01-r16-physical"></script>
-<script src="src/tabby-life.js?v=ep01-r19"></script>
-<script src="src/tabby-whiskers.js?v=ep01-r19"></script>
-<script src="src/tabby-guard.js?v=ep01-r20-explore"></script>
-<script src="src/tabby-domestic.js?v=ep01-r20-explore"></script>
+<script src="src/tabby-life.js?v=ep01-r22"></script>
+<script src="src/tabby-whiskers.js?v=ep01-r22"></script>
+<script src="src/tabby-guard.js?v=ep01-r22"></script>
+<script src="src/tabby-domestic.js?v=ep01-r22"></script>
 <script src="src/sofa-glass.js?v=ep01-r16-physical"></script>
-<script src="src/residence.js?v=ep01-r20-explore"></script>
+<script src="src/residence.js?v=ep01-r22"></script>
 <script src="src/photography.js?v=ep01-r20-explore"></script>
 <script src="src/graphics-quality.js?v=ep01-r16-physical"></script>
-<script src="src/main.js?v=ep01-r21-props"></script>
+<script src="src/main.js?v=ep01-r22"></script>
 <div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
 <rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>

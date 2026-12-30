@@ -730,7 +730,7 @@
     $('storyTime').value=storyT;$('storyBeat').value=coldOpen?'01':q.beat.id;
     $('storyReadout').textContent='EP01-'+q.beat.id+' · '+fmtTime(storyT)+' · 芯 '+q.chips.filter(Boolean).length+'/3 · 掌 '+q.palms.filter(Boolean).length+'/6'+(q.rescueActive?' · 救援剩 '+q.rescue.toFixed(1)+'s':'')+(storyActor&&q.players[storyActor]?.task?' · '+Story.names[storyActor]+'：'+q.players[storyActor].task+(q.players[storyActor].skill?' · '+q.players[storyActor].skill:''):'');
     $('phase').textContent=q.phase==='success'?'挑战成功':storyT<0?'准备':'分场预演';$('clock').textContent=storyT<0?'00:00':Game.fmt(storyT);
-    $('summary').textContent=q.beat.label+' · '+$('storyReadout').textContent;if(coldOpen){$('phase').textContent='冷开 · 剪辑视图';$('clock').textContent='未计时';$('storyReadout').textContent='EP01-01 · 地板冷开 · 长绒之间 · 主钟未启动';}dirty=true;
+    $('summary').textContent=q.beat.label+' · '+$('storyReadout').textContent;if(coldOpen){$('phase').textContent='冷开 · 剪辑视图';$('clock').textContent='未计时';$('storyReadout').textContent='EP01-01 · 地板冷开 · 贴着棋垫仰看 · 主钟未启动';}dirty=true;
     return true;
   }
   function drawActorPaths(){

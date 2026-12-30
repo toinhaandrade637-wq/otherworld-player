@@ -36,18 +36,37 @@ function disc(ctx,x,y,r,fill){
 function weave(T,w,d){
  const W=1536,H=Math.round(W*d/w),ctx=canvas(W,H),im=ctx.createImageData(W,H),p=im.data;
  const b=.094,px=(w-2*b)/8,pz=(d-2*b)/7,height=new Float32Array(W*H);
+ // The material already has a submillimetre hessian sampler. Bake the
+ // larger yarn bundles and the slight pull of a seam into these same two
+ // maps. All relief stays in the tangent frame, including on the insert.
+ function loom(n,span,seed){
+  const dye=new Float32Array(n),pull=new Float32Array(n);
+  for(let k=0;k<n;k++){
+   const m=(k+.5)*span/n;
+   dye[k]=(noise(k,seed)-.5)*6+(noise(k>>1,seed+1)-.5)*2;
+   pull[k]=.00055*Math.sin(m*91+seed)+.00026*Math.sin(m*289+seed);
+  }
+  return {dye,pull};
+ }
+ const warp=loom(W,w,17),weft=loom(H,d,31);
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
   const k=j*W+i,X=(i+.5)*w/W,Z=(j+.5)*d/H,edge=Math.min(X,w-X,Z,d-Z);
   let tint=[36,84,57],f=(noise(i,j)-.5)*10,h=0;
   if(edge>b){
-   const u=(X-b)/px,v=(Z-b)/pz,s=Math.floor(u),t=Math.floor(v),r=u-s,q=v-t;
+   const u=Math.min(7.999999,Math.max(0,(X-b+weft.pull[j])/px));
+   const v=Math.min(6.999999,Math.max(0,(Z-b+warp.pull[i])/pz));
+   const s=Math.floor(u),t=Math.floor(v),r=u-s,q=v-t;
    const x=Math.min(r,1-r)*px,z=Math.min(q,1-q)*pz,dist=Math.min(x,z);
    const dye=noise(s,t),taupe=(s+t)%2===0;
    const fold=Math.sin(18*r+q*(18*dye+3)+Math.sin(7*q)+s+t)*Math.sin(6*q+2*r+t);
-   const dent=Math.max(0,1-dist/.004),stitch=dist>.0018&&dist<.0035&&(x<z?Z:X)%.008<.004;
+   const along=x<z?Z:X,dent=Math.max(0,1-dist/.004);
+   const thread=Math.max(0,1-Math.abs(dist-.0027)/.0016);
+   const stitch=thread*Math.min(1,Math.max(0,(.0028-Math.abs(along%.008-.004))/.0016));
+   const gather=dist<.024?(1-dist/.024)*Math.sin(365*along+184*dist+fold):0;
+   const yarn=warp.dye[i]+weft.dye[j];
    tint=taupe?[156,145,91]:[39,66,52];
-   f+=(dye-.5)*14+fold*5+Math.sin(41*q+2*Math.sin(12*r+q))*1.8-dent*24+(stitch?21:0);
-   h=1.3*Math.sin(pi*r)*Math.sin(pi*q)+fold*.7-dent*1.28+(stitch?.36:0);
+   f=f*.55+yarn+(dye-.5)*14+fold*5+Math.sin(41*q+2*Math.sin(12*r+q))*1.8-dent*24+stitch*22+gather*5;
+   h=1.3*Math.sin(pi*r)*Math.sin(pi*q)+fold*.7-dent*1.28+stitch*.36+gather*.22+yarn*.009;
   }else{
    let side=Math.min(X,w-X)<Math.min(Z,d-Z),along=side?Z:X;
    h=.35;

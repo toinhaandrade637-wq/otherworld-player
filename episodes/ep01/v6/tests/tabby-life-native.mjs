@@ -50,9 +50,12 @@ let widest = -1;
 for (let i = 0; i < attrs.position.count; i++) {
   if (attrs.position.getY(i) < .075) soles.push(i);
   const y = rest.getY(i), z = rest.getZ(i);
-  if (y >= .498 || z >= .495 || y <= .31) {
-    for (const f of ['getX','getY','getZ'])
-      assert.equal(attrs.position[f](i),rest[f](i),'outside neck and cheeks');
+  // The R22 sculpt includes the eyes, mouth and forehead. Preserve the
+  // exact old positions for every pigment sample and for all body vertices.
+  for (const f of ['getX','getY','getZ']) {
+    assert.equal(attrs.furSource[f](i),rest[f](i),'original coat coordinates');
+    if (y <= .300 || z <= .230)
+      assert.equal(attrs.position[f](i),rest[f](i),'outside the head and neck');
   }
   if (y > .405 && y < .425 && z > .365)
     widest = Math.max(widest,attrs.position.getX(i));

@@ -1,4 +1,14 @@
-# R20 native material comparisons
+# R22 flat quilt
+
+The tall fringe geometry was retired. The rug fixture now checks absence of that mesh, casts against the six actual opening marks and verifies the top material. It also reports the occupancy fingerprints. Existing R20 results and the migration notes below refer to history only.
+
+From the repository root run the following check with R22 or later.
+
+    node episodes/ep01/v6/tests/round20-materials/rug-pile-native.js
+
+The R20 instructions below require the original files at commit 22412a8, including that version of the fixture. Both rugPile options are retired in R22.
+
+## R20 native material comparisons
 
 The actual R19 source geometry was used for these native tests; image handles, canvas, cat visual host/renderer as stated in each fixture may be mocked. No new GPU compile, raster or real-device performance claim. Original R19 screenshots are historical grey-white captures, not this dark default.
 

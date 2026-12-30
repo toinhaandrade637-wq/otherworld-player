@@ -18,6 +18,7 @@
       const a=new T.InstancedBufferAttribute(new Type(len*count),len);
       geo.setAttribute(key,a);return a;
     };
+    const pigment=attr('furSource',3);
     const loc=attr('anchor',4),tip=attr('comb',4),norm=attr('normal',3);
     const uv0=attr('uv',2),joints=attr('skinIndex',4,Uint8Array),weights=attr('skinWeight',4);
     geo.setAttribute('position',new T.Float32BufferAttribute([-1,0,0, 1,0,0, -.64,.56,0, .64,.56,0, 0,1,0],3));
@@ -47,9 +48,11 @@
       abc[0]=a;abc[1]=b;abc[2]=c;
       const mix=(arr,d)=>mass[0]*read(arr,a,d)+mass[1]*read(arr,b,d)+mass[2]*read(arr,c,d);
       const x=mix(p,0),y=mix(p,1),z=mix(p,2);
-      if(y<.027 || (z>.459&&(
-           Math.hypot(x+(x<-.019?.049:-.010),y-.509)<.018 ||
-           (z>.496&&Math.hypot(x+.009,y-.466)<.016))))continue;
+      const rest=attrib.furSource||p;
+      const X=mix(rest,0),Y=mix(rest,1),Z=mix(rest,2);
+      if(y<.027 || (Z>.459&&(
+           Math.hypot(X+(X<-.019?.049:-.010),Y-.509)<.018 ||
+           (Z>.496&&Math.hypot(X+.009,Y-.466)<.016))))continue;
       N.set(mix(n,0),mix(n,1),mix(n,2)).normalize();
       const head=sat((y-.396)*17)*sat((z-.28)*14),ear=sat((y-.55)*19)*head;
       const chest=sat((z-.27)*14)*(1-head);
@@ -69,6 +72,7 @@
       const loft=(.18+.248*rand())*len;
       flow.multiplyScalar(len).addScaledVector(N,loft);
       const i=used++;
+      pigment.setXYZ(i,X,Y,Z);
       loc.setXYZW(i,x,y,z,.54+.88*rand());
       norm.setXYZ(i,N.x,N.y,N.z);
       tip.setXYZW(i,flow.x,flow.y,flow.z,loft);
@@ -125,8 +129,8 @@
         uniform vec4 groomViewport;
         attribute vec4 anchor, comb;
         varying vec4 fibre;
-      `+shader.vertexShader.replace('coatRest=position;',`
-        coatRest=anchor.xyz;
+      `+shader.vertexShader.replace('coatRest=furSource;',`
+        coatRest=furSource;
         float t=position.y;
         transformed=anchor.xyz+comb.xyz*t+normal*(comb.w*t*(1.-t)*.65-.00032);
       `).replace('#include <project_vertex>',`
