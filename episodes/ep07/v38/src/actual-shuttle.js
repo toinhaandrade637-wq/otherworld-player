@@ -1,35 +1,58 @@
 /* Actual unique source key visual/mechanical rehearsal only, not gameplay.
  * Same source key group and rope meshes; no clone or synthetic score. */
 (function(G){'use strict';function create(T,{ship,transfer}){const root=ship.group||ship,V=(...p)=>new T.Vector3(...p),g=new T.Group();g.name='real same-key gimballed shuttle';transfer.group.add(g);const mat=new T.MeshStandardMaterial({name:'marine sliding carriage steel',color:0x6e7c7d,metalness:.68,roughness:.58});
- function box(name,p,d,parent=g){let o=new T.Mesh(new T.BoxGeometry(...d),mat);o.name=name;o.position.copy(V(...p));parent.add(o);return o;}
+ const bronze=new T.MeshStandardMaterial({name:'marine guide roller bronze',color:0x887353,metalness:.82,roughness:.4});
+ const lining=new T.MeshStandardMaterial({name:'opposing oil-resistant jaw pads',color:0x242927,metalness:0,roughness:.83});
+ const pin=new T.MeshStandardMaterial({name:'burnished shuttle spindle',color:0x8d9188,metalness:.88,roughness:.34});
+ function box(name,p,d,parent=g,material=mat){let o=new T.Mesh(new T.BoxGeometry(...d),material);o.name=name;o.position.copy(V(...p));parent.add(o);return o;}
  for(let x of [-.062,.062])box('physical shuttle runner', [x,0,-.037],[.006,.105,.018]);for(let y of [-.050,.050])box('physical shuttle cross strap',[0,y,-.037],[.125,.006,.018]);
- for(let x of [-.066,.066])for(let y of [-.044,.044]){let o=new T.Mesh(new T.CylinderGeometry(.008,.008,.012,12),mat);o.name='physical shuttle guide roller';o.rotation.z=Math.PI/2;o.position.set(x,y,-.017);g.add(o);}
+ const rollers=[];
+ // The old wheels sat 3 mm clear of the runners. Offset brackets and
+ // spindles keep both ends captive without widening the guide envelope.
+ for(const x of [-.066,.066])for(const y of [-.044,.044]){
+  box('roller fork cheek',[Math.sign(x)*.058,y,-.024],[.004,.009,.020]);
+  const axle=new T.Mesh(new T.CylinderGeometry(.0022,.0022,.016,12),pin);
+  axle.name='guide wheel spindle';axle.rotation.z=Math.PI/2;
+  axle.position.set(Math.sign(x)*.064,y,-.017);g.add(axle);
+  const wheel=new T.Mesh(new T.CylinderGeometry(.008,.008,.012,24),bronze);
+  wheel.name='physical shuttle guide roller';wheel.rotation.order='ZYX';wheel.rotation.z=Math.PI/2;
+  wheel.position.set(x,y,-.017);g.add(wheel);rollers.push(wheel);
+ }
  const tip=new T.Group();tip.name='actual telescoping load yoke';g.add(tip);const swivel=new T.Group();swivel.name='actual key gimbal pivot';tip.add(swivel);let bearing=new T.Mesh(new T.CylinderGeometry(.012,.012,.026,16),mat);bearing.rotation.x=Math.PI/2;bearing.position.z=-.025;tip.add(bearing);
- // 60 mm marine outlet stroke. The original carrier remains supported in its
+ // 120 mm marine outlet stroke. The original carrier remains supported in its
  // channel; a pair of actual keyed extension rods guides the jaw/gimbal.
  // Retracted sleeve stays within the carriage and no extra bridge is added.
- const extensions=[],sleeves=[],stroke=.12,L=.058;const loadYoke=box('bolted moving extension crossbeam',[0,0,-.027],[.076,.012,.016],tip);sleeves.push(loadYoke);
+ const extensions=[],stroke=.12,L=.058;box('bolted moving extension crossbeam',[0,0,-.027],[.076,.012,.016],tip);
  // Actual three-stage telescopic rods: 40mm per stage, 18mm mechanical
  // overlap at maximum extension, each sleeve has a real open bore.
  function hollow(r,inner){return new T.LatheGeometry([[inner,-L/2],[r,-L/2],[r,L/2],[inner,L/2],[inner,-L/2]].map(q=>new T.Vector2(...q)),16);}
  for(const x of [-.030,.030]){const sleeve=new T.Mesh(hollow(.010,.0078),mat),mid=new T.Mesh(hollow(.0074,.0057),mat),inner=new T.Mesh(hollow(.0053,.0041),mat),rod=new T.Mesh(new T.CylinderGeometry(.0037,.0037,L,16),mat);
   sleeve.name='actual outer telescoping load sleeve';mid.name='actual first nested extension guide sleeve';inner.name='actual second nested extension guide sleeve';rod.name='actual final telescoping load rod';
-  for(const q of [sleeve,mid,inner,rod]){q.position.set(x,-L/2,-.027);g.add(q);}sleeves.push(sleeve,mid,inner,rod);extensions.push({mid,inner,rod});}
+  for(const q of [sleeve,mid,inner,rod]){q.position.set(x,-L/2,-.027);g.add(q);}extensions.push({mid,inner,rod});}
  function extensionPose(d){const u=Math.min(.04,d),v=Math.min(.04,Math.max(0,d-u)),w=Math.max(0,d-u-v);tip.position.y=d;for(let {mid,inner,rod} of extensions){mid.position.y=-L/2+u;inner.position.y=-L/2+u+v;rod.position.y=-L/2+u+v+w;}g.updateWorldMatrix(true,true);}
  // Keyed jaws clamp the actual flat alloy stem; this is no longer a key
  // visually floating at a child transform. Bottom seat holds the tip first.
- const jawBack=box('native jaw backplate connected to actual bearing',[0,-.018,-.013],[.064,.052,.008],swivel);sleeves.push(jawBack);const jawParts=[];for(const sg of [-1,1]){const mount=new T.Group();mount.name='actual opposing keyed jaw '+sg;swivel.add(mount);mount.position.set(0,-.018,.022+sg*.017);
- const pad=box('native alloy jaw contact pad',[0,0,0],[.014,.014,.004],mount);
+ box('native jaw backplate connected to actual bearing',[0,-.018,-.013],[.064,.052,.008],swivel);const jawParts=[];for(const sg of [-1,1]){const mount=new T.Group();mount.name='actual opposing keyed jaw '+sg;swivel.add(mount);mount.position.set(0,-.018,.022+sg*.017);
+ const pad=box('native alloy jaw contact pad',[0,0,0],[.014,.014,.004],mount,lining);
  box('native jaw side support',[0,0,sg*.004],[.060,.009,.006],mount);
  jawParts.push({mount,pad,sg});}
- for(let x of [-.028,.028]){let o=new T.Mesh(new T.CylinderGeometry(.003,.003,.058,12),mat);o.name='actual keyed jaw guide pin';o.position.set(x,-.018,.015);o.rotation.x=Math.PI/2;swivel.add(o);sleeves.push(o);}
- const stop=box('native key tip seat',[0,-.068,.022],[.023,.005,.014],swivel);
+ for(let x of [-.028,.028]){let o=new T.Mesh(new T.CylinderGeometry(.003,.003,.058,12),mat);o.name='actual keyed jaw guide pin';o.position.set(x,-.018,.015);o.rotation.x=Math.PI/2;swivel.add(o);}
+ // The foot is welded to the backplate, clear of the extraction side.
+ box('tip seat back strap',[0,-.055,-.013],[.018,.024,.006],swivel);
+ box('tip seat load return',[0,-.068,0],[.018,.004,.032],swivel);
+ box('native key tip seat',[0,-.068,.022],[.023,.005,.014],swivel);
  function jawsPose(f){for(let w of jawParts){const centre=w.sg<0?.01708:.02673;w.mount.position.z=(.022+w.sg*.017)*(1-f)+centre*f;}g.updateWorldMatrix(true,true);return f;}
  function jawContact(){if(!key)return null;key.updateWorldMatrix(true,true);const blade=key.getObjectByName('Key.unique_cut_alloy');if(!blade)return null;const R=new T.Raycaster();return jawParts.map(({pad,sg})=>{const origin=pad.localToWorld(V(0,0,-sg*.002)),d=V(0,0,-sg).transformDirection(pad.matrixWorld);R.set(origin,d);R.near=.000001;R.far=.025;const hit=R.intersectObject(blade,false)[0];return {side:sg,padUUID:pad.uuid,actualKeyUUID:key.uuid,gap:hit?.distance??null};});}
  const forkGates={};for(let face of ['original','mirror']){let r=transfer.routes[face+':'+(face==='original'?'up':'down')],p=V(...r.fork),sg=face==='original'?1:-1,bs=face==='original'?5.55:6.01;
   let straight=new T.Group(),cross=new T.Group();straight.name='physical same-face slide gate '+face;cross.name='physical across-face slide gate '+face;transfer.group.add(straight,cross);
   straight.position.set(p.x,p.y,p.z+Math.sign(bs-p.z)*.09);box('solid route gate leaf',[0,0,0],[.146,.128,.012],straight);
   cross.position.set(p.x,p.y-sg*.10,p.z);cross.rotation.x=Math.PI/2;box('solid cross-water gate leaf',[0,0,0],[.146,.128,.012],cross);forkGates[face]={straight,cross,baseX:p.x};}
+ // Apply metric maps only to the moving hardware, before any key is
+ // parented here. The blade retains its own original brushed finish.
+ for(const part of [g,...Object.values(forkGates).flatMap(x=>[x.straight,x.cross])]){
+  G.EP07PBR?.finishTransfer?.(part);
+  part.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true;});
+ }
  function gate(face,route){let f=forkGates[face],same=(face==='original'&&route==='up')||(face==='mirror'&&route==='down');f.straight.position.x=f.baseX+(same?.18:0);f.cross.position.x=f.baseX+(same?0:.18);transfer.group.updateWorldMatrix(true,true);}
  // For the actual staged conveyor use parallel-transported frames. The
  // legacy minimum-vector quaternion has a 180° roll discontinuity when the
@@ -55,15 +78,20 @@
  for(let e of oldCord.entries){for(let i=0;i<e.points.length;i++){let q=e.points[i],p=curve.getPointAt(q.f),tan=curve.getTangentAt(q.f).normalize(),[u,v]=basis(tan);p.addScaledVector(u,q.u).addScaledVector(v,q.v).applyMatrix4(e.inv);e.a.setXYZ(i,p.x,p.y,p.z);}e.a.needsUpdate=true;e.m.geometry.computeVertexNormals();e.m.geometry.computeBoundingBox();}
  if(oldCord.knot)oldCord.knot.position.copy(curve.getPointAt(.82));return curve.getLength();}
  const nativePermit=Symbol('native observed key seat');
- function start({face='original',route='down',configuredRoute=route,keyId=1,now=0,director=false,staged=false,permit=null,nativeObject=null,nativeOutput=null}={}){if(director!==true&&permit!==nativePermit||active||now<lockedUntil||!choose(face,configuredRoute,now)||!['up','down'].includes(route))return false;key=permit===nativePermit?nativeObject:root.getObjectByName('ship.key_'+keyId);if(!key)return false;restore={parent:key.parent,pos:key.position.clone(),quat:key.quaternion.clone(),scale:key.scale.clone(),visible:key.visible};oldCord=prepareCord(key);if(!staged){swivel.add(key);key.position.set(0,.027,.022);key.quaternion.identity();key.scale.set(1,1,1);key.visible=true;}extensionPose(0);if(staged)jawsPose(0);for(const o of [...jawParts.map(q=>q.mount),stop,...sleeves])o.visible=staged;g.visible=true;active={face,route,configuredRoute,keyId,routeObj:transfer.routes[face+':'+route],progress:0,now,uuid:key.uuid,children:key.children.map(o=>o.uuid),stopAt:1,gateHit:null,returning:false,staged,seated:!staged,released:false,extension:0,presentation:0,presentationTurn:null,jaws:staged?0:1,nativeOutput:permit===nativePermit?nativeOutput:null};if(route!==configuredRoute){let r=active.routeObj,prev=null,ray=new T.Raycaster(),N=1200;for(let i=0;i<=N;i++){let q=r.curve.getPointAt(i/N);if(prev){let dir=q.clone().sub(prev),L=dir.length();const wa=root.localToWorld(prev.clone()),wb=root.localToWorld(q.clone()),worldDir=wb.sub(wa);ray.set(wa,worldDir.clone().normalize());ray.near=.00001;ray.far=worldDir.length()-.00001;let hit=ray.intersectObjects([forkGates[face].straight,forkGates[face].cross],true)[0];if(hit){active.stopAt=Math.max(0,(i-1)/N+hit.distance/r.curve.getLength()-.082/r.curve.getLength());active.gateHit={mesh:hit.object.name,point:root.worldToLocal(hit.point.clone()).toArray()};break;}}prev=q;}if(!active.gateHit){restoreSource(true);return false;}}lastAngle=0;sample(0);return true;}
+ function start({face='original',route='down',configuredRoute=route,keyId=1,now=0,director=false,staged=false,permit=null,nativeObject=null,nativeOutput=null}={}){if(director!==true&&permit!==nativePermit||active||now<lockedUntil||!choose(face,configuredRoute,now)||!['up','down'].includes(route))return false;key=permit===nativePermit?nativeObject:root.getObjectByName('ship.key_'+keyId);if(!key)return false;restore={parent:key.parent,pos:key.position.clone(),quat:key.quaternion.clone(),scale:key.scale.clone(),visible:key.visible};oldCord=prepareCord(key);if(!staged){swivel.add(key);key.position.set(0,.027,.022);key.quaternion.identity();key.scale.set(1,1,1);key.visible=true;}extensionPose(0);
+ // An isolated route starts already loaded. Keep the same jaws, liners
+ // and telescopic supports in view as in a hand-loaded transfer.
+ jawsPose(staged?0:1);g.visible=true;active={face,route,configuredRoute,keyId,routeObj:transfer.routes[face+':'+route],progress:0,now,uuid:key.uuid,children:key.children.map(o=>o.uuid),stopAt:1,gateHit:null,returning:false,staged,seated:!staged,released:false,extension:0,presentation:0,presentationTurn:null,jaws:staged?0:1,nativeOutput:permit===nativePermit?nativeOutput:null};if(route!==configuredRoute){let r=active.routeObj,prev=null,ray=new T.Raycaster(),N=1200;for(let i=0;i<=N;i++){let q=r.curve.getPointAt(i/N);if(prev){let dir=q.clone().sub(prev),L=dir.length();const wa=root.localToWorld(prev.clone()),wb=root.localToWorld(q.clone()),worldDir=wb.sub(wa);ray.set(wa,worldDir.clone().normalize());ray.near=.00001;ray.far=worldDir.length()-.00001;let hit=ray.intersectObjects([forkGates[face].straight,forkGates[face].cross],true)[0];if(hit){active.stopAt=Math.max(0,(i-1)/N+hit.distance/r.curve.getLength()-.082/r.curve.getLength());active.gateHit={mesh:hit.object.name,point:root.worldToLocal(hit.point.clone()).toArray()};break;}}prev=q;}if(!active.gateHit){restoreSource(true);return false;}}lastAngle=0;sample(0);return true;}
  function startNative({face,route,key,ledger,keyId,holder,now,selector,nativeOutput}={}){
  const witness=ledger?.verify?.('K'+keyId);if(!witness?.ok||witness.holderId!==holder||witness.keyUUID!==key?.uuid||key?.name!=='ship.key_'+keyId||key.userData.keyIndex!==keyId||selector?.route!==route||selector?.atDetent!==true||typeof nativeOutput!=='function') return false;
  return start({face,route,configuredRoute:route,keyId,now,staged:true,permit:nativePermit,nativeObject:key,nativeOutput});
  }
- function sample(p){if(!active)throw Error('actual source key not loaded');if(active.released||(!active.seated||active.staged&&active.jaws<.99999)&&p>1e-8||active.extension>1e-7&&p<1-1e-8)throw Error('native key not seated or outlet extension still open');p=Math.max(0,Math.min(active.stopAt,p));const f=active.route===active.configuredRoute?Math.max(0,Math.min(1,(p-.92)/.035)):0;transfer.setOutletPrivacyOpen?.(f*f*(3-2*f));active.nativeOutput?.(f*f*(3-2*f));let r=active.routeObj,pos=r.curve.getPointAt(p),tan=r.curve.getTangentAt(p).normalize();g.position.copy(pos);if(active.staged)g.quaternion.copy(frameAt(r,p,tan));else g.quaternion.setFromUnitVectors(V(0,1,0),tan);g.updateWorldMatrix(true,true);let gravity=V(0,pos.y>=0?-1:1,0).applyQuaternion(g.quaternion.clone().invert());let a=Math.hypot(gravity.x,gravity.y)>.2?Math.atan2(gravity.x,-gravity.y):lastAngle;while(a-lastAngle>Math.PI)a-=Math.PI*2;while(a-lastAngle<-Math.PI)a+=Math.PI*2;let q=Math.min(1,Math.max(0,Math.abs(pos.y)/.14));// During real staged transit the seated key is trapped by the keyed jaws;
+ function sample(p){if(!active)throw Error('actual source key not loaded');if(active.released||(!active.seated||active.staged&&active.jaws<.99999)&&p>1e-8||active.extension>1e-7&&p<1-1e-8)throw Error('native key not seated or outlet extension still open');p=Math.max(0,Math.min(active.stopAt,p));const f=active.route===active.configuredRoute?Math.max(0,Math.min(1,(p-.92)/.035)):0;transfer.setOutletPrivacyOpen?.(f*f*(3-2*f));active.nativeOutput?.(f*f*(3-2*f));let r=active.routeObj,pos=r.curve.getPointAt(p),tan=r.curve.getTangentAt(p).normalize();g.position.copy(pos);g.quaternion.copy(frameAt(r,p,tan));
+   for(const wheel of rollers)wheel.rotation.y=-p*r.curve.getLength()/.008;
+   g.updateWorldMatrix(true,true);let gravity=V(0,pos.y>=0?-1:1,0).applyQuaternion(g.quaternion.clone().invert());let a=Math.hypot(gravity.x,gravity.y)>.2?Math.atan2(gravity.x,-gravity.y):lastAngle;while(a-lastAngle>Math.PI)a-=Math.PI*2;while(a-lastAngle<-Math.PI)a+=Math.PI*2;let q=Math.min(1,Math.max(0,Math.abs(pos.y)/.14));// During transit the seated key is trapped by the keyed jaws;
    // latch the swivel at the intake detent rather than let a gravity projection
    // singularity swing the original key through the carriage wall.
-   if(!active.staged||!active.seated)lastAngle+=(a-lastAngle)*(.15+.85*q);swivel.rotation.z=lastAngle;let L=active.seated&&(!active.staged||oldCord?.entries.some(e=>e.m.visible))?poseCord(p):oldCord?.L;g.updateWorldMatrix(true,true);active.progress=p;return{pos:pos.toArray(),gravity:pos.y>=0?-1:1,gimbal:lastAngle,cordLength:L,keyUUID:key.uuid,keyParent:key.parent.uuid};}
+   if(!active.seated)lastAngle+=(a-lastAngle)*(.15+.85*q);swivel.rotation.z=lastAngle;let L=active.seated&&(!active.staged||oldCord?.entries.some(e=>e.m.visible))?poseCord(p):oldCord?.L;g.updateWorldMatrix(true,true);active.progress=p;return{pos:pos.toArray(),gravity:pos.y>=0?-1:1,gimbal:lastAngle,cordLength:L,keyUUID:key.uuid,keyParent:key.parent.uuid};}
  // Staged path: source retains the very same key until its rigid pose reaches
  // the physical carriage seat. Never reparent across a gap.
  function seatPose(){if(!active)return null;g.updateWorldMatrix(true,true);return{position:swivel.localToWorld(V(0,.027,.022)),quaternion:swivel.getWorldQuaternion(new T.Quaternion()),scale:swivel.getWorldScale(V(1,1,1))};}

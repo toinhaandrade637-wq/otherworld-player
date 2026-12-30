@@ -281,6 +281,23 @@ window.upgradeShipProps=function(ctx,shipObj){
   bx(.044,.008,.050,0,.027,-.130,M.bronze,p).name='actual cradle mounting tongue';
   // Backrest below the unoccupied head; leaves the ring and hand clear.
   bx(.033,.051,.007,0,.069,-.1545,M.cavity,p).name='actual blade cradle backrest';
+  // Curved enamel number plate, clear of the blade's withdrawal path.
+  const stamp=new T.MeshStandardMaterial({name:'Issuer enamel fired station index',color:0xf9edcf,roughness:.51,metalness:.09});
+  if(typeof document!=='undefined'){
+   const label=document.createElement('canvas');label.width=384;label.height=192;
+   const t=label.getContext('2d');t.fillStyle='#163738';t.fillRect(0,0,384,192);
+   t.strokeStyle='#d3c59b';t.lineWidth=7;t.strokeRect(10,10,364,172);
+   t.fillStyle='#f3e2bc';t.textAlign='center';t.font='600 120px Georgia,serif';t.fillText('0'+(i+1),192,138);
+   const map=new T.CanvasTexture(label);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;stamp.map=map;
+  }
+  const band=new T.CylinderGeometry(.0885,.0885,.064,22,1,true,Math.PI-.744,1.488);
+  m(band,stamp,[0,.207,0],p,'Sleeve.enamel.station.'+(i+1));
+  for(const side of [-1,1]){
+   const fastener=bolthead(side*.047,.207,-.0755,.0038,agedEdge,p,'z');fastener.rotation.y=-side*.554;
+   fastener.name='Sleeve.retaining stud';
+  }
+  tor(.0871,.0014,0,.158,0,oxidizedLip,p,'y',48);
+  tor(.0872,.0011,0,.164,0,agedEdge,p,'y',48);
   // Body seam and two restrained fasteners: actual fabrication of the brass sleeve.
   rod([-.077,.054,.024],[-.077,H+.002,.024],.0011,M.cavity,p,.0011,10);
   return p;
@@ -296,7 +313,7 @@ window.upgradeShipProps=function(ctx,shipObj){
   const kp=keyGeo.attributes.position,ku=keyGeo.attributes.uv;for(let j=0;j<ku.count;j++)ku.setXY(j,(kp.getX(j)+.035)/.07,(kp.getY(j)+.095)/.135);ku.needsUpdate=true;
   let k=m(keyGeo,[keyAlloy[i],keyEdge],[0,0,-.0018],q,'Key.unique_cut_alloy');
   // Engraving is a genuine face-space decal, not floating labels or colored hints.
-  // Recipient wording comes from the 12-26 script: identical text on both sides.
+  // Both faces use the designated recipient for the corresponding stop.
   const inscription='交给'+recipients[i],ink=new T.MeshStandardMaterial({name:'Hero.keyStampLocal',color:0x535655,roughness:.71,metalness:.08,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
   if(typeof document==='undefined')ink.opacity=0;
   if(typeof document!=='undefined'){let c=document.createElement('canvas');c.width=512;c.height=160;let gc=c.getContext('2d');gc.clearRect(0,0,512,160);gc.font='bold 94px sans-serif';gc.textAlign='center';gc.textBaseline='middle';gc.fillStyle='rgba(57,60,56,.92)';gc.fillText(inscription,256,80);const label=new T.CanvasTexture(c);label.colorSpace=T.SRGBColorSpace;label.anisotropy=4;ink.map=label;ink.color.set(0xffffff);}
@@ -318,7 +335,7 @@ window.upgradeShipProps=function(ctx,shipObj){
  plate(.655,.369,.014,bookX,.879,bookZ,M.binding,book,.010);
  for(let i=0;i<8;i++){let dy=.892+i*.002;for(let s of [-1,1]){let q=plate(.316-(i%3)*.001,.353-i*.0007,.0018,bookX+s*.161,dy,bookZ+(i%2)*.0006,i%4===0?M.paperEdge:M.paper,book,.005);q.rotation.z=s*(.008+i*.001);}}
  // Actual legible ledger, not randomly generated glyphs. The geometry and page edges are unchanged.
- function ledgerMat(side){if(typeof document==='undefined')return M.paper;let c=document.createElement('canvas');c.width=512;c.height=560;let q=c.getContext('2d');q.fillStyle='#d8d0bc';q.fillRect(0,0,512,560);q.strokeStyle='#a6a28e';for(let y=60;y<545;y+=43){q.beginPath();q.moveTo(32,y);q.lineTo(480,y);q.stroke()}q.fillStyle='#3f443d';q.font='bold 33px sans-serif';q.fillText(side<0?'领钥登记':'交接须知',32,47);q.font='26px sans-serif';let rows=side<0?['01  陈默 → 阿野','02  周之之 → 程希','03  阿野 → 周之之','04  林序 → 陈默','05  程希 → 纪衡','06  纪衡 → 林序']:['每站只收本站钥匙','靠泊 30 秒','双方在位才验','错交退钥 · 锁 90 秒','录音不能验人','六人共同离场'];rows.forEach((t,i)=>q.fillText(t,37,100+i*62));let m=M.paper.clone();let tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;m.map=tx;m.color.set(0xe4e0d5);m.side=T.DoubleSide;return m;}
+ function ledgerMat(side){if(typeof document==='undefined')return M.paper;let c=document.createElement('canvas');c.width=512;c.height=560;let q=c.getContext('2d');q.fillStyle='#d8d0bc';q.fillRect(0,0,512,560);q.strokeStyle='#a6a28e';for(let y=60;y<545;y+=43){q.beginPath();q.moveTo(32,y);q.lineTo(480,y);q.stroke()}q.fillStyle='#3f443d';q.font='bold 33px sans-serif';q.fillText(side<0?'领钥登记':'交接须知',32,47);q.font='28px sans-serif';let rows=side<0?['01  陈默 → 阿野','02  周之之 → 程希','03  阿野 → 周之之','04  林序 → 陈默','05  程希 → 纪衡','06  纪衡 → 林序']:['每站只收本站钥匙','靠泊 30 秒','双方在位才验','错交退钥 · 锁 90 秒','旧录音不能验真','六原身登上白船'];rows.forEach((t,i)=>q.fillText(t,37,100+i*62));let m=M.paper.clone();let tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;m.map=tx;m.color.set(0xe4e0d5);m.side=T.DoubleSide;return m;}
  // Page surfaces flex from spine toward broad edges; no hard toy-like slabs.
  for(let side of [-1,1]){let p=[],uv=[],idx=[];for(let i=0;i<=12;i++){let f=i/12,x=side*(.006+.317*f),y=.909+.012*Math.sin(f*Math.PI)*Math.exp(-f*1.8)+.002*f;for(let j=0;j<=6;j++){let t=j/6;let z=-.173+t*.346;p.push(bookX+x,y+.001*Math.pow(t-.5,2),bookZ+z);uv.push(side<0?1-f:f,1-t);if(i<12&&j<6){let n=i*7+j;idx.push(n,n+1,n+7,n+1,n+8,n+7);}}}let gg=new T.BufferGeometry();gg.setAttribute("position",new T.Float32BufferAttribute(p,3));gg.setAttribute("uv",new T.Float32BufferAttribute(uv,2));gg.setIndex(idx);gg.computeVertexNormals();M.paper.side=T.DoubleSide;m(gg,ledgerMat(side),null,book).name=side<0?"hero.ledger_page_left":"hero.ledger_page_right";
    tube([[bookX+side*.322,.911,bookZ-.173],[bookX+side*.322,.912,bookZ],[bookX+side*.322,.911,bookZ+.173]],.0009,M.paperEdge,book,10);}

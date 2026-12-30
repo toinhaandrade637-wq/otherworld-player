@@ -1636,12 +1636,12 @@ varying float vScanFade;varying vec3 vScanBed;`).replace('#include <map_fragment
 float scanL=max(.012,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
 // Keep the original scan's rock grain and real normal/roughness maps. Normalize exposure contrast 
 // to the continuous terrain material's interpolated base palette and meter-scale gray bedrock.
-vec3 bed=max(vScanBed,vec3(.026))*.99;
+vec3 bed=max(vScanBed,vec3(.04))*vec3(.69,.76,.78);
 vec3 hue=clamp(diffuseColor.rgb/scanL,vec3(.72),vec3(1.32));
 float grain=clamp(pow(scanL/.17,.72),.60,1.62);
 vec3 scanTone=bed*grain*mix(vec3(1.),hue,.32);
 diffuseColor.rgb=mix(bed,scanTone,smoothstep(.10,.85,vScanFade));
-diffuseColor.a*=vScanFade;`);
+diffuseColor.a*=vScanFade*.68;`);
         };
         mat.customProgramCacheKey=()=> 'ep07ScanIntrinsicBedrockExposure4';
      }
@@ -6432,6 +6432,8 @@ if(s===1){
  }
  anchors.v40UplandHeather={clusters,blades,minZ:82,maxZ:112,walkRoutesUnmodified:true};
 }
+yield;
+window.EP07Headlands49?.({T,g,s,B,w,d,cy,surface,noise2,terrain});
 yield;
 for(const b of batches.values()){let im=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);im.name='Island '+s+f+' V2 static '+b.mat.uuid.slice(0,8);for(let i=0;i<b.matrices.length;i++){im.setMatrixAt(i,b.matrices[i]);if(b.colors[i])im.setColorAt(i,b.colors[i]);}im.instanceMatrix.needsUpdate=true;im.castShadow=b.mat.name!=='V6 cargo hall translucent clerestory';im.receiveShadow=true;im.computeBoundingBox();im.computeBoundingSphere();g.add(im);}
 if(s===3&&netWashParams&&ctx.castFactory&&window.EP07NetWashV44){

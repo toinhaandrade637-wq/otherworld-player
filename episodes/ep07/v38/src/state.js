@@ -5,7 +5,7 @@
 })(typeof window!=="undefined"?window:globalThis,function(){
 "use strict";
 /*
- EP07 V6.1 uploaded screenplay (authoritative); internal v3 compatibility alias
+ EP07 V7.4.2 screenplay + locked rules; internal v3 compatibility alias
  Current authoritative art/rule variant requested for this build:
  02 first upper, 03 first lower; 04 09:00 lower, 27:00 upper.
  27:18 sixth key accepted physically, 27:24 sixth lamp confirmed.
@@ -18,6 +18,10 @@
  only; manual gameplay is not forced to match the demo seconds.
 */
 const STATION_SECONDS=180,DOCK_SECONDS=30,END=1800,BOARD_CUTOFF=END;
+// First five cues are staged, not rule deadlines. Each is the first clock
+// microsecond on the white side of the measured deck plane. The last crossing
+// is the authored 29:42. Manual play remains free to use another order.
+const BOARD_CUES=Object.freeze({lin:1702.735133,cheng:1717.407491,ji:1734.803987,zhou:1749.728918,aye:1776.465654,chen:1782});
 // Unexported switch: observed physical transit is never resolved merely by elapsed time.
 const OBSERVED_TRANSIT=Symbol("observed transit");
 const ROUTES=["down","up","down","down","down","down"];
@@ -88,11 +92,17 @@ class EP07Game{
  windowLockRemaining(windowSide="original",station=this._info().station){const locks=side(windowSide)==="mirror"?this.mirrorLocks:this.locks;return Math.max(0,(locks[station-1]||0)-this.elapsed);}
 
  _result(ok,code,message,extra={}){return {ok,code,message,...extra,state:this.currentState()};}
+ // On a later visit a sealed berth has no handoff on either layer.
+ // Do not expose the other booth's result during an active first visit.
+ _sealed(w,i){
+  const key=this.keys[i.station-1];
+  return !!this.solved[i.station-1]&&(w==="original"||(this.variant==="v3"&&key.confirmedAt!=null&&key.confirmedAt<i.dockStart));
+ }
  _availability(windowSide){
   const i=this._info(),idx=i.station-1;
   if(this.elapsed>=END||this.complete||this.failed)return ["finished","本局已结束。"];
   if(!i.docked)return ["not_docked","船已离岸，须等本站下一次靠泊。"];
-  if(windowSide==="original"&&this.solved[idx])return ["sealed","本站钥匙已签收，窗口封闭。"];
+  if(this._sealed(windowSide,i))return ["sealed","本站钥匙已签收，窗口封闭。"];
   if(this.pending.some(p=>p.station===i.station&&p.side===windowSide))return ["processing","提交正在结算，请等槽轮完成。"];
   if((windowSide==="original"?this.locks[idx]:this.mirrorLocks[idx])>this.elapsed)return ["locked","本站窗口尚在90秒锁定期。"];
   if(this.windowAttemptUsed(windowSide,i.station,i.visit))return ["attempt_used","本窗本班的唯一有效尝试已结算。"];
@@ -115,7 +125,7 @@ class EP07Game{
   const which=data.side??data.windowSide??windowSide;if(!validWindowIdentity(which))return this._result(false,"invalid_window_identity","物理面不是窗身份。");
   const w=side(which),i=this._info();
   if(!i.docked||this.elapsed>=END)return this._result(false,"not_docked","只有靠泊候验时可写入本站录音。");
-  if(w==="original"&&this.solved[i.station-1])return this._result(false,"sealed","已经签收的窗口不再写候验录音。");
+  if(this._sealed(w,i))return this._result(false,"sealed","已经签收的窗口不再写候验录音。");
   if((w==="original"?this.locks[i.station-1]:this.mirrorLocks[i.station-1])>this.elapsed)return this._result(false,"locked","本站正在锁定，不能重写被删录音。");
   if(this.windowAttemptUsed(w,i.station,i.visit))return this._result(false,"attempt_used","本窗本班已关闭，不能继续录音。");
   const rec={station:i.station,visit:i.visit,savedAt:this.elapsed,status:"retained",tag:data.tag||"候验片段",waveform:Array.isArray(data.waveform)?data.waveform.slice():null,description:data.description||"",durationSeconds:Number.isFinite(data.durationSeconds)&&data.durationSeconds>0?data.durationSeconds:null,segmentId:this._seq+1};
@@ -169,7 +179,7 @@ class EP07Game{
   if(observed&&this._replay)return this._result(false,"replay_not_observed","导演回放不能启动实体交付。");
   let delay=observed?0:opts.delay!==undefined?Number(opts.delay):opts.delaySeconds!==undefined?Number(opts.delaySeconds):0;
   if(!Number.isFinite(delay)||delay<0)return this._result(false,"invalid_delay","提交时长无效。");
-  if(this.elapsed+delay>=i.dockEnd)return this._result(false,"missed_dock","靠泊时间不足，不能跨离岸时刻结算签收。");
+  if(tRound(this.elapsed+delay)>=i.dockEnd)return this._result(false,"missed_dock","靠泊时间不足，不能跨离岸时刻结算签收。");
   const p={station:i.station,visit:i.visit,side:w,route:r,actor:a,acceptedAt:this.elapsed,confirmAt:tRound(this.elapsed+delay),correct:observed?opts.receiverId===playerId(PAIRS[idx][1],w):r===(w==="original"?correctAt(i.station,i.visit,this.variant):opposite(correctAt(i.station,i.visit,this.variant)))};
   if(observed){p.observed=true;p.confirmAt=null;p.custodyToken=opts.custodyToken;}
   this._log("submit",{station:i.station,visit:i.visit,side:w,actor:a,route:r,confirmAt:p.confirmAt,observed});
@@ -326,7 +336,7 @@ class EP07Game{
  }
  _advanceTo(target,runScript){
   if(target<this.elapsed)throw new RangeError("advance cannot seek backwards");
-  const timeline=this.variant==="text"?AUTO_TEXT:AUTO_V61;
+  const timeline=this.variant==="text"?AUTO_TEXT:AUTO_V742;
   while(this.elapsed<target&&!this.complete&&!this.failed){
    const cur=this.elapsed;
    const possible=[target];
@@ -360,7 +370,7 @@ class EP07Game{
   return {...this.publicState(),sender:s.sender,senderName:s.senderName,recipient:s.recipient,recipientName:s.recipientName,
    selectedRoute:this.selected[w]?.route??null,
    lockRemaining:this.windowLockRemaining(w,i),attemptUsed:this.windowAttemptUsed(w,i,s.visit),
-   pending:this.isPending(w,i),sealed:w==="original"&&!!this.solved[i-1],
+   pending:this.isPending(w,i),sealed:this._sealed(w,this._info()),
    recordings:this.recordings.map(rec=>({station:rec.station,sample:copy(rec[w])}))};
  }
  // Isolated director and formal history travel through this explicitly private
@@ -443,7 +453,7 @@ const AUTO_TEXT=AUTO.filter(e=>e.action!=="board").map(e=>{
  return q;
 }).concat([{time:1656,action:"cross",actor:"aye"},{time:1658,action:"cross",actor:"zhou"},{time:1660,action:"cross",actor:"cheng"},{time:1662,action:"cross",actor:"ji"},{time:1665,action:"cross",actor:"lin"},{time:1668,action:"cross",actor:"chen"}]);
 // Historical replay separate from the new authorial timeline.
-const AUTO_V61=AUTO.filter(e=>e.action!=="board").map(e=>{
+const AUTO_V742=AUTO.filter(e=>e.action!=="board").map(e=>{
  const q=copy(e);
  // V46 director order: physical wet rail and sleeve drip precede the
  // left-hand detent action. The historical text path is unchanged.
@@ -459,7 +469,7 @@ const AUTO_V61=AUTO.filter(e=>e.action!=="board").map(e=>{
  if(q.time===1085)q.label="重听首班：船底支架、干木、船身回震；下窗";
  if(q.time===1621)q.label="四岛重泊：实心圆缺齿咬合上桥豁口";
  return q;
-}).concat([{time:559,action:"record",data:{tag:"四岛_末段（导演拟音占位）",waveform:[0.12,0.08,0.05],durationSeconds:0.3}},{time:1771,action:"board",actor:"lin"},{time:1773,action:"board",actor:"cheng"},{time:1775,action:"board",actor:"ji"},{time:1777,action:"board",actor:"zhou"},{time:1779,action:"board",actor:"aye"},{time:1782,action:"board",actor:"chen"}]).sort((a,b)=>a.time-b.time);
+}).concat([{time:559,action:"record",data:{tag:"四岛_末段（导演拟音占位）",waveform:[0.12,0.08,0.05],durationSeconds:0.3}},...Object.entries(BOARD_CUES).map(([actor,time])=>({actor,time,action:"board"}))]).sort((a,b)=>a.time-b.time);
 // Formal clock/motion scheduler: advance each bounded interval before any
 // movement/scoring callback; split at the inclusive text endpoint. A stalled
 // frame spends wall-clock time but does not grant hypothetical movement.
@@ -486,7 +496,8 @@ EP07Game.stepFormalFrame=function(game,seconds,opts={}){
  return {state:game.currentState(),ticks,walked};
 };
 EP07Game.PLAYERS=copy(PLAYERS);EP07Game.PAIRS=copy(PAIRS);
-EP07Game.RULES=Object.freeze({version:"V6.1 最新完整剧本（内部v3兼容名）",stationSeconds:STATION_SECONDS,dockSeconds:DOCK_SECONDS,roundSeconds:1080,end:END,boardingDeadline:BOARD_CUTOFF,initialRoutes:ROUTES.slice(),fourthReturnRoute:"up"});
-EP07Game.AUTO=copy(AUTO_V61);EP07Game.AUTO_TEXT=copy(AUTO_TEXT);EP07Game.stationAt=stationAt;EP07Game.correctAt=correctAt;EP07Game.formatTime=fmt;
+EP07Game.BOARD_CUES=BOARD_CUES;
+EP07Game.RULES=Object.freeze({version:"V7.4.2 分场剧本与锁定规则（内部v3兼容名）",stationSeconds:STATION_SECONDS,dockSeconds:DOCK_SECONDS,roundSeconds:1080,end:END,boardingDeadline:BOARD_CUTOFF,initialRoutes:ROUTES.slice(),fourthReturnRoute:"up"});
+EP07Game.AUTO=copy(AUTO_V742);EP07Game.AUTO_TEXT=copy(AUTO_TEXT);EP07Game.stationAt=stationAt;EP07Game.correctAt=correctAt;EP07Game.formatTime=fmt;
 return EP07Game;
 });

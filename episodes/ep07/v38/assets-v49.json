@@ -1,0 +1,157 @@
+{
+  "version": "49.1",
+  "scope": "Changed EP07 files relative to this chapter. The ledger excludes itself and the shared studio entry points.",
+  "provenance": "Runtime materials, rigs, shaders and Web Audio are local procedural changes. Evidence files are native browser renders. Existing third-party scans retain their historical credits and licences.",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2626,
+      "sha256": "f408a6d441ccecb48529082f9d1262584a9f4e66591489527c3a55440fe538bb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11755,
+      "sha256": "933e1cc881e325920714183ad438235c4d8a4da12cb07ebb4aa95a062656d1a5"
+    },
+    {
+      "path": "evidence/v49/approach-v48.jpg",
+      "bytes": 90419,
+      "sha256": "824f7f94b6613de3e5ae407e88625fbfadc696d25398d910ee553f5940fdbfe6"
+    },
+    {
+      "path": "evidence/v49/approach.webp",
+      "bytes": 183306,
+      "sha256": "48373d76351d541dc2f75a3ee2a0d284624c810d302b0a1b1af0ee9df0734b09"
+    },
+    {
+      "path": "evidence/v49/deck.webp",
+      "bytes": 130432,
+      "sha256": "44004ae76b84bb26e2f2611a9fed1b7d15d236872296668007af4bde20524024"
+    },
+    {
+      "path": "evidence/v49/harbor.webp",
+      "bytes": 214240,
+      "sha256": "f7baa1dbff64d4ecb32d72fe476a21ee67795e4032714c56478bc9fd0de8e269"
+    },
+    {
+      "path": "evidence/v49/keys.webp",
+      "bytes": 159050,
+      "sha256": "3b365135dbc0eba97ef5b460a18fc6293ba58a5738741a08498784225726f3ae"
+    },
+    {
+      "path": "evidence/v49/reverse.webp",
+      "bytes": 178088,
+      "sha256": "1c1f805ed6f573196b84ab2917b8c713d6c36cc09fa86eca32af387471dd190b"
+    },
+    {
+      "path": "evidence/v49/rig-a.jpg",
+      "bytes": 297210,
+      "sha256": "9697f124f6822d71ed54f23b687af090d8609e82bf045c75bbe1642093a51c9b"
+    },
+    {
+      "path": "evidence/v49/rig-b.jpg",
+      "bytes": 266900,
+      "sha256": "b478f3a7007956d8a09cd1c760f2ed69d505f9fd3d754b77a4a996d9e7d0e0c5"
+    },
+    {
+      "path": "index.html",
+      "bytes": 29548,
+      "sha256": "e321bca55c0f053340e9d0204acf4aa079c4cfb4fc0fb2ff9626db67d434be90"
+    },
+    {
+      "path": "src/actual-shuttle.js",
+      "bytes": 20116,
+      "sha256": "40494e8b89cb2f881d000fc252b291e70bcdd6825897b38cb266b85111c3705b"
+    },
+    {
+      "path": "src/blocking49.js",
+      "bytes": 2591,
+      "sha256": "a2edb4168a4f3ba7d5beaa415c6a0a4e712a383b21b3e71555a623452b0ac10e"
+    },
+    {
+      "path": "src/characters.js",
+      "bytes": 137557,
+      "sha256": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208"
+    },
+    {
+      "path": "src/cinema49.js",
+      "bytes": 10751,
+      "sha256": "9fe5763788d60bda614edf9b047801feb60b889dd1c3548f9a95b26ca03c9566"
+    },
+    {
+      "path": "src/harbor49.js",
+      "bytes": 3775,
+      "sha256": "4699891c176f726a7ac5c4698fd3cdf585f3558697f39908d3d243ca8427fafc"
+    },
+    {
+      "path": "src/headlands49.js",
+      "bytes": 4586,
+      "sha256": "e239ec4ca98b5a759db4377a3cb94b53a0e08f99eacfd5577f8ef0afb63a22a2"
+    },
+    {
+      "path": "src/hero.js",
+      "bytes": 44003,
+      "sha256": "7854a407d6173b02bdc22b68e52309e3748a8b7bb4697ad004ac9342eda7d19f"
+    },
+    {
+      "path": "src/islands.js",
+      "bytes": 519801,
+      "sha256": "4081013df71f9e60f5451bb144f9268938d8302ce7a695c7764a038a7c2aa5ac"
+    },
+    {
+      "path": "src/k5-sender-window.js",
+      "bytes": 12555,
+      "sha256": "f4b91dcc0a68f3559580dd159a1c90e3d3f52e7f3fe58d85054f3b2e756460d3"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 299961,
+      "sha256": "9e83866add1f8e661830f6c71591261b30f694f823b15b6e855eb2bc61cba9f1"
+    },
+    {
+      "path": "src/materials.js",
+      "bytes": 30318,
+      "sha256": "b2d60517aa25343c936d2d043677dcd2af5c21137c7ee766c47f22b65850355a"
+    },
+    {
+      "path": "src/preflight_story.js",
+      "bytes": 13802,
+      "sha256": "68d076caec227505206985688d26d2bc8b874cd7ab1d46f3a0f0c77e87307f02"
+    },
+    {
+      "path": "src/qa/actors49.cjs",
+      "bytes": 4537,
+      "sha256": "af6f619aeb509e164fc34093548c9acf8608cd2d63c0ce42a65416dc1f00f681"
+    },
+    {
+      "path": "src/qa/blocking49.cjs",
+      "bytes": 13372,
+      "sha256": "86dc93d0962c4e7c7fc58307176c74fc57afa1caef400b7e5f22ebf5fdff8669"
+    },
+    {
+      "path": "src/qa/studio49.py",
+      "bytes": 4563,
+      "sha256": "61c9e570bbe04186a81f45fcdde6e2753dc99d5327876c78cc10cb3df59d5b77"
+    },
+    {
+      "path": "src/qa/surfaces49.cjs",
+      "bytes": 5285,
+      "sha256": "4b1dba5b4ebc1320d36e52031a3c17859b06294dae9fbf42b442ce3a6aa1172e"
+    },
+    {
+      "path": "src/state.js",
+      "bytes": 41252,
+      "sha256": "9d8a8072bb06ca0ea763b1c3bf1676214109d904cf2c07bfac83285323889ebc"
+    },
+    {
+      "path": "src/stream48.js",
+      "bytes": 7389,
+      "sha256": "efa1d7a895e2cc43ea45d3cd5f691bf2bbbdaf144d598609334d10955990be19"
+    },
+    {
+      "path": "src/water.js",
+      "bytes": 34139,
+      "sha256": "aeba3ed5309676d762ce99dfcf11c193e65d08352fb066afda7c47a6497e2158"
+    }
+  ]
+}

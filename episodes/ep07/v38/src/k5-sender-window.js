@@ -94,7 +94,7 @@ function create(T,d,memorySource){
  const frustum=new T.Frustum(),m4=new T.Matrix4();
  function beforeRender(r,S,camera,geo,matArg){
   if(matArg&&matArg!==mat)return;
-  if(!active||rendering||!allowedEye(camera)||r.getRenderTarget()!==null){uniforms.strength.value=0;return;}
+  if(!active||window.ep07?.studio48?.stats?.().figures===false||rendering||!allowedEye(camera)||r.getRenderTarget()!==null){uniforms.strength.value=0;return;}
   m4.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(m4);if(!frustum.intersectsObject(pane)){uniforms.strength.value=0;return;}
   uniforms.strength.value=alpha;
   if(!memory)memory=memorySource.makeMemory(T);if(!rt){rt=new T.WebGLRenderTarget(768,432,{depthBuffer:true,stencilBuffer:false});rt.texture.colorSpace=T.SRGBColorSpace;uniforms.mapTex.value=rt.texture;}

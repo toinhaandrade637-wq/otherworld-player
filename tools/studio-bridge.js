@@ -43,6 +43,15 @@ const CAM_GROUP={
 function ep07Adapter(where,outerFrame){
  const w=where.win,d=where.doc,$=id=>d.getElementById(id);
  const resumed=w.ep07?.studio48?.stats?.();
+ // A focused frame handles its own shortcut. Only the mounted EP07 adapter
+ // listens for a key delivered to the studio (for example after a panel click).
+ function toggleCast49(e){
+  if(disposed||!outerFrame?.isConnected||e.code!=='KeyV'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+    e.target?.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName))return;
+  const app=w.ep07;if(!app?.ready||!app.setCharactersVisible)return;
+  e.preventDefault();if(app.setCharactersVisible(!app.studio48.stats().figures))publish(true);
+ }
+ document.addEventListener('keydown',toggleCast49);
  let camKey=resumed?.camera||'dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=!!resumed;let lightingInit=!!resumed,lightingScheduled=false,islandError=null;
  const modeModule=()=>window.OWStudioMode;
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
@@ -184,13 +193,19 @@ function ep07Adapter(where,outerFrame){
   if(director&&$('inspectCarrier')&&!$('inspectCarrier').hidden){
    const id='space:inspection',disabled=walkActive()||walkPending()||isDisabled($('inspectCarrier'))||/暂停/.test(cleanText($('play')));space.items.push({id,label:'检修斗证据',type:'button',active:false,disabled,description:'完成红牌盖印后查看实物检修斗轨迹'});actions.set(id,()=>!disabled&&w.ep07?.sessionKind?.()==='director'&&w.ep07.previewInspection?.()===true);
   }
-  add(space,'space:figures',$('figures'),{type:'toggle',active:w.ep07?.studio48?.stats?.().figures??(figureTouched?isActive($('figures')):true)});
+  // Studio keeps a running path for light:* display changes. Menu placement
+  // stays in Space / Settings. Existing callers can keep using the old IDs.
+  add(space,'light:cast49',$('figures'),{type:'toggle',description:'V 键切换纯场景，保留当前动作和机位',active:w.ep07?.studio48?.stats?.().figures??(figureTouched?isActive($('figures')):true)});
   if(camKey==='vessel'&&w.ep07?.setShipExteriorView){const current=w.ep07.getShipExteriorView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['side','正侧'],['angle','斜侧'],['pad','压舷近景']]){const key='space:vessel:'+id,disabled=walkActive()||walkPending()||(id==='pad'&&!st.docked);space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setShipExteriorView(id)===true);}}
   if(director&&camKey==='passenger'&&w.ep07?.setPassengerView){const current=w.ep07.getPassengerView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['towardShore','船上看岸'],['towardShip','岸上看船']]){const key='space:passenger:'+id,disabled=walkActive()||walkPending()||!st.docked;space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setPassengerView(id)===true);}}
   if(director&&camKey==='terminal'&&w.ep07?.setTerminalFraming){const current=w.ep07.getTerminalFraming?.()||'wide';for(const [id,label] of [['wide','归途全景'],['slots','六槽近景']]){const key='space:terminal:'+id,disabled=walkActive()||walkPending();space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setTerminalFraming(id)===true);}}
-  const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!lightingInit&&!lightingScheduled&&w.ep07?.sessionKind?.()==='director'&&!walkActive()){lightingScheduled=true;const applyDefault=()=>{lightingScheduled=false;if(disposed||!outerFrame?.isConnected||w.ep07?.sessionKind?.()!=='director'||walkActive())return;lightingInit=true;if(L.getMode(w)==='original'){const mark=w.EP07BootStatus?.marks,t=w.performance?.now?.()||performance.now();try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}if(mark)mark.defaultLightingCPU=(w.performance?.now?.()||performance.now())-t;}publish(true);};if(window.requestIdleCallback)window.requestIdleCallback(applyDefault,{timeout:1500});else setTimeout(applyDefault,0);}const active=L.getMode(w);for(const [mode,label] of [['sun','晴日'],['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']].filter(([mode])=>!!L.labels?.[mode])){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
+  const light=group('light','光照'), L=window.EP07Lighting; if(L?.ready?.(w)&&w.ep07?.photoReady!==false){if(!w.ep07?.cinema49&&!lightingInit&&!lightingScheduled&&w.ep07?.sessionKind?.()==='director'&&!walkActive()){lightingScheduled=true;const applyDefault=()=>{lightingScheduled=false;if(disposed||!outerFrame?.isConnected||w.ep07?.sessionKind?.()!=='director'||walkActive())return;lightingInit=true;if(L.getMode(w)==='original'){const mark=w.EP07BootStatus?.marks,t=w.performance?.now?.()||performance.now();try{if(!L.apply(w,'day'))lightingInit=false}catch(_){lightingInit=false}if(mark)mark.defaultLightingCPU=(w.performance?.now?.()||performance.now())-t;}publish(true);};if(window.requestIdleCallback)window.requestIdleCallback(applyDefault,{timeout:1500});else setTimeout(applyDefault,0);}const active=L.getMode(w);if(w.ep07?.cinema49){light.items.push({id:'light:coast49',label:'海岬晨光',type:'button',active:active==='original',disabled:walkActive()});actions.set('light:coast49',()=>{if(walkActive())return false;if(L.getMode(w)!=='original')L.restore(w);return L.getMode(w)==='original'})}for(const [mode,label] of [['sun','晴日'],['day','日光'],['dusk','黄昏'],['night','夜景'],['afterrain','雨后']].filter(([mode])=>!!L.labels?.[mode])){const id='light:'+mode; light.items.push({id,label,type:'button',active:active===mode,disabled:walkActive()}); actions.set(id,()=>!walkActive()&&L.apply(w,mode)===true&&L.getMode(w)===mode)}}
+  if(actions.has('light:cast49'))actions.set('space:figures',actions.get('light:cast49'));
   const settings=group('settings','观察设置');
   add(settings,'settings:quality',$('quality'),{label:'画质'});
+  add(settings,'light:air49',$('air49'),{type:'toggle',description:'自适应或高画质下，使用实际太阳阴影与场景深度'});
+  add(settings,'light:focus49',$('focus49'),{type:'toggle',description:'近景优先对焦眼睛'});
+  add(settings,'light:sound49',$('sound49'),{type:'toggle',description:'潮声与近船环境音，默认关闭'});
   add(settings,'settings:reset',$('reset'),{disabled:walkActive()||isDisabled($('reset')),after(){modified=false;}});
   const rule=group('rule','规则与实走');
   add(rule,'rule:panel',$('tabRule'),{label:'打开原生规则面板',before(){toggleNativePanel(true,'rule');}});
@@ -209,7 +224,7 @@ function ep07Adapter(where,outerFrame){
    readout:{phase:cleanText($('phase')),clock:cleanText($('clock')),station:cleanText(st),gravity:cleanText(mode),walking:wa,freeWalking:freeWalk(),canFreeWalk:typeof w.ep07?.openWalkAtCamera==='function',islandWalking:freeWalk(),islandWalkPending:walkPending(),islandWalkError:freeState().error||islandError||null,walkLocation:freeWalk()?[freeState().kind==='ship'?'船舱／甲板':'第'+freeState().station+'岛',freeState().face==='B'?'倒面':'正面','自由步行'].join(' · '):'',walkPosition:freeState().position||null,walkFocus:lastWalkFocus}};
  }
  function invoke(id,value){const a=collect().actions.get(id);return a?a(value):false;}
- function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
+ function dispose(){disposed=true;document.removeEventListener('keydown',toggleCast49);d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
  return {ready,boot,snapshot,setCamera,invoke,toggleNativePanel,returnDirector,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
 }
 function episodeAdapter(where,scene){const w=where.win,api=()=>scene==='ep06'?w.EP06:scene==='ep08'?w.EP08:scene==='ep03'?w.EP03:scene==='ep05'?w.EP05:scene==='ep00'?w.EP00:w.EP01;return {ready:()=>!!api()?.ready,snapshot:()=>api()?.getStudioState?.()||{},setCamera:id=>api()?.setCamera?.(id),invoke:(id,value)=>api()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}

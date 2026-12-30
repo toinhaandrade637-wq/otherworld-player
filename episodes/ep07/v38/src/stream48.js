@@ -2,12 +2,12 @@
 // The worker reads the same evaluator as the synchronous offline fallback.
 (function(){
 'use strict';
-const version='ep07-schema-48-3';
+const version='ep07-schema-49-1';
 const columns=['pos','basePos','colors','uv','idx'];
 function valid(key,g){
  if(!g||g.version!==version||g.key!==key)return false;
- if(key==='pbr')return ['steel','iron','paint','rust','wood','concrete','rock','grass','deck','rubber','fabric','paper'].every(k=>
-  ['col','norm','rough'].every(c=>g.maps?.[k]?.[c]?.length===262144))&&g.maps.paint.metal?.length===262144;
+ if(key==='pbr')return ['steel','iron','brass','paint','rust','wood','concrete','rock','grass','deck','rubber','fabric','paper'].every(k=>
+  ['col','norm','rough'].every(c=>g.maps?.[k]?.[c]?.length===262144))&&['paint','steel','iron','brass'].every(k=>g.maps[k].metal?.length===262144);
  if(key==='coast')return ['roof','flat','horizontal','vertical','post'].every(k=>g.tiles?.[k]?.length===1048576);
  if(key==='hull')return g.w===2048&&g.h===512&&g.c?.length===4194304&&g.arm?.length===4194304;
  const n=g.pos?.length||0;
@@ -47,10 +47,10 @@ if(typeof document==='undefined'){
   }
   if(!self.THREE)importScripts('three.min.js');
   if(key==='pbr'){
-   if(!self.EP07RawMaps48)importScripts('materials.js?v=48.3');
+   if(!self.EP07RawMaps48)importScripts('materials.js?v=49.1');
    return {maps:self.EP07RawMaps48()};
   }
-  if(!self.EP07Terrain48)importScripts('coast-material-data.js?v=47.0-wip','islands.js?v=48.3');
+  if(!self.EP07Terrain48)importScripts('coast-material-data.js?v=47.0-wip','islands.js?v=49.1');
   if(key==='coast'){
    const {paint}=self.EP07Terrain48(self.THREE,1,false);
    return {tiles:Object.fromEntries(['roof','flat','horizontal','vertical','post'].map(k=>[k,paint(k,new Uint8ClampedArray(1048576))]))};

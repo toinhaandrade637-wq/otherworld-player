@@ -10,10 +10,20 @@ function install({THREE:T,shipObj,heroObj,castFactory,actors}){
  function cyl(r,h,x,y,z,mat,par,n,open=false){return meshes(new T.CylinderGeometry(r,r,h,36,1,open),mat,[x,y,z],par,n);}
  function ctex(w,h,paint){if(typeof document==='undefined')return null;const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');paint(q,w,h);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;return tx;}
  const font='"Noto Sans CJK SC","Microsoft YaHei",sans-serif';function txt(q,s,x,y,size=36,weight='500'){q.font=weight+' '+size+'px '+font;q.fillText(s,x,y);}
- function mapPaint(q,w,h,forecast=false){q.fillStyle='#d9d6c4';q.fillRect(0,0,w,h);q.strokeStyle='#6e7c7a';q.lineWidth=4;for(let x=36;x<w;x+=64){q.beginPath();q.moveTo(x,110);q.lineTo(x,h-55);q.stroke();}for(let y=110;y<h;y+=64){q.beginPath();q.moveTo(35,y);q.lineTo(w-35,y);q.stroke();}q.fillStyle='#263b40';q.fillRect(0,0,w,100);q.fillStyle='#e5dfcc';txt(q,forecast?'预测航线｜仅至第六次交付':'万界环线 · 六站航次图',40,70,52,'700');
-  let nodes=[[250,300],[710,245],[1130,330],[1130,670],[710,755],[250,680]];q.strokeStyle='#394e51';q.lineWidth=15;q.beginPath();nodes.forEach((p,i)=>i===0?q.moveTo(...p):q.lineTo(...p));if(!forecast)q.closePath();q.stroke();
+ function mapPaint(q,w,h,forecast=false){q.fillStyle='#d9d6c4';q.fillRect(0,0,w,h);q.strokeStyle='#6e7c7a';q.lineWidth=4;for(let x=36;x<w;x+=64){q.beginPath();q.moveTo(x,110);q.lineTo(x,h-55);q.stroke();}for(let y=110;y<h;y+=64){q.beginPath();q.moveTo(35,y);q.lineTo(w-35,y);q.stroke();}q.fillStyle='#263b40';q.fillRect(0,0,w,100);q.fillStyle='#e5dfcc';txt(q,forecast?'预测航线｜仅至第六次交付':'蓝船环线  /  六站靠泊',40,70,52,'700');
+  let nodes=[[250,300],[710,245],[1130,330],[1130,670],[710,655],[250,635]];q.strokeStyle='#394e51';q.lineWidth=15;q.beginPath();nodes.forEach((p,i)=>i===0?q.moveTo(...p):q.lineTo(...p));if(!forecast)q.closePath();q.stroke();
   nodes.forEach((p,i)=>{q.beginPath();q.arc(p[0],p[1],35,0,Math.PI*2);q.fillStyle='#d5cbb0';q.fill();q.strokeStyle='#324648';q.lineWidth=6;q.stroke();q.fillStyle='#25393d';txt(q,String(i+1),p[0]-13,p[1]+18,48,'700');q.fillStyle='#263b40';let label=STATIONS[i];txt(q,label,p[0]-Math.min(155,label.length*17),p[1]+(i<3?-62:82),33,'600');});
-  q.fillStyle='#34494a';txt(q,forecast?'路线示意：第六次交付后无记录':'3分钟一站    18分钟环回    靠泊 30秒',40,h-45,30,'700');if(!forecast){q.beginPath();q.moveTo(495,270);q.lineTo(520,245);q.lineTo(515,280);q.fill();}}
+  if(!forecast){
+    q.fillStyle='#f0d796';txt(q,'白船 30:00 离港',915,68,45,'700');
+    for(let i=0;i<6;i++){
+     const [x,y]=nodes[i];
+     q.fillStyle='#183e49';txt(q,('0'+i*3).slice(-2)+':00',x+54,y+15,38,'700');
+     if(i>=4){q.fillStyle='#8c3723';txt(q,'离港前仅此一班',x-116,y+130,33,'700')}
+     else{q.fillStyle='#3c545a';txt(q,'回站 '+(18+i*3)+':00',x-97,y+(i<3?92:-81),31,'700')}
+    }
+    q.fillStyle='#27414a';q.fillRect(0,h-76,w,76);q.fillStyle='#fbf3de';
+    txt(q,'每 3 分钟一站   /   靠泊 30 秒   /   18 分钟回站   /   每窗每班只验一次',44,h-25,34,'700');
+  }else{q.fillStyle='#34494a';txt(q,'路线示意：第六次交付后无记录',40,h-45,30,'700')}if(!forecast){q.beginPath();q.moveTo(495,270);q.lineTo(520,245);q.lineTo(515,280);q.fill();}}
  const matMap=paper.clone(),mt=ctex(1400,900,(...a)=>mapPaint(...a,false));if(mt)matMap.map=mt;const group=new T.Group();group.name='ship.preflight.route_chart_and_prediction_tube';ship.add(group);const O=shipObj.anchors.physicalCenterLocal?.[2]||2.25,base=shipObj.anchors.upperDeck[1],cx=6.80-.065-.025,z=O+1.57,y=base+1.52;
  // Actual chart fixed to existing upper wheelhouse transverse bulkhead; shallow mount, no blocking doorway.
  box(.035,.62,1.00,cx,y,z,coat,group,'preflight.chart_steel_backing');let chart=meshes(new T.PlaneGeometry(.94,.56),matMap,[cx-.019,y,z],group,'preflight.route_chart_six_stations');chart.rotation.y=-Math.PI/2;

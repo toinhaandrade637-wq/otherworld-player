@@ -28,7 +28,7 @@ window.buildWater=function(ctx){
  const shoreCache=new Map();let shoreBuilds=0,hullSampleCount=0,shoreSegments=0,shorePosts=0,hullRoot=null;
  const getSoftGL=()=>{try{let gl=R?.getContext?.(),ext=gl?.getExtension('WEBGL_debug_renderer_info'),name=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl?.getParameter(gl.RENDERER);return /swiftshader|llvmpipe|software/i.test(String(name||''));}catch{return false;}};
  const softGL=getSoftGL();
- const U={uSkyProbe:{value:skyProbe},uHullProfile:{value:hullProfile},uHullBounds:{value:new T.Vector3(-22,22,6.6)},uHullValid:{value:0},uShoreMap:{value:blank},uShoreFrame:{value:new T.Vector4(0,0,1,0)},uContactGain:{value:1},uReflectionWeight:{value:1},uMembranePresence:{value:1},uReflection:{value:target.texture},uTex:{value:new T.Matrix4()},uTime:{value:0},uHasReflection:{value:0},uSection:{value:0},uCross:{value:0},uEyeSide:{value:1},uTexel:{value:new T.Vector2(1/256,1/144)},uHorizon:{value:new T.Color().setRGB(.52,.62,.65)},
+ const U={uSun49:{value:new T.Vector3(-.80,.50,-.34)},uLight49:{value:new T.Color(.98,.78,.51)},uSkyProbe:{value:skyProbe},uHullProfile:{value:hullProfile},uHullBounds:{value:new T.Vector3(-22,22,6.6)},uHullValid:{value:0},uShoreMap:{value:blank},uShoreFrame:{value:new T.Vector4(0,0,1,0)},uContactGain:{value:1},uReflectionWeight:{value:1},uMembranePresence:{value:1},uReflection:{value:target.texture},uTex:{value:new T.Matrix4()},uTime:{value:0},uHasReflection:{value:0},uSection:{value:0},uCross:{value:0},uEyeSide:{value:1},uTexel:{value:new T.Vector2(1/256,1/144)},uHorizon:{value:new T.Color().setRGB(.52,.62,.65)},
  uWater:{value:new T.Color(0x17333e)},uSky:{value:new T.Color(0x8b9da8)},uWake:{value:new T.Vector4(1e5,1e5,1,0)},uWakeInfo:{value:new T.Vector4(0,16,3.4,0)}};
  const M=new T.ShaderMaterial({name:'EP07 Sea Fresnel',uniforms:U,side:T.DoubleSide,transparent:false,depthWrite:true,depthTest:true,toneMapped:true,extensions:{derivatives:true},
  vertexShader:`
@@ -39,12 +39,18 @@ window.buildWater=function(ctx){
  #include <logdepthbuf_vertex>
  }`,
  fragmentShader:`
+ uniform vec3 uSun49,uLight49;
  #include <common>
  #include <logdepthbuf_pars_fragment>
  uniform sampler2D uReflection,uHullProfile,uShoreMap,uSkyProbe;uniform vec3 uHullBounds;uniform vec4 uShoreFrame;uniform float uHullValid,uContactGain;uniform float uTime,uHasReflection,uReflectionWeight,uMembranePresence,uSection,uCross,uEyeSide;uniform vec3 uWater,uSky,uHorizon;uniform vec2 uTexel;uniform vec4 uWake,uWakeInfo;
  varying vec3 vWorld;varying vec4 vReflect;
  // Screen footprint filters each spectral wave analytically; high frequency
  // normals must not alias into apparent broad checkerboards in distant water.
+ float cell49(vec2 x){vec3 a=fract(x.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+ float surface49(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(cell49(i),cell49(i+vec2(1,0)),f.x),mix(cell49(i+vec2(0,1)),cell49(i+vec2(1)),f.x),f.y);
+ }
  float waveWeight(float phase){return 1.-smoothstep(.70,2.60,fwidth(phase));}
  float unresolvedSlope(float amplitude,float weight){return .5*amplitude*amplitude*(1.-weight*weight);}
  float sampledSin(float phase){float footprint=fwidth(phase);return sin(phase)*(1.-smoothstep(.70,2.60,footprint));}
@@ -95,6 +101,15 @@ window.buildWater=function(ctx){
  // It changes surface normals only: no collision plane or mirror identity
  // moves. The unresolved normal variance follows the same slope gain.
  float rippleGain=1.+2.05*nearSurface*fade*(1.-uSection)*(1.-uCross);
+ // Cross-swell and capillary peaks at two physical wavelengths.
+ float shelter=(1.-uSection)*(1.-uCross)*(1.-smoothstep(125.,450.,dist));
+ vec2 current=p+vec2(-.28,.12)*uTime;
+ float chop49=surface49(current*.42+vec2(9.3,17.4)), gust49=surface49(current*.109);
+ float grain49=surface49(current*vec2(1.21,2.64)+vec2(.2,-.35)*uTime);
+ float ea=dot(p,vec2(1.62,-.73))-.83*uTime+3.8*chop49+1.6*phaseWarp;
+ float eb=dot(p,vec2(4.1,2.6))-1.65*uTime+sin(ea)*.67+6.3*grain49;
+ float ec=dot(p,vec2(.52,3.14))-.97*uTime+3.5*chop49-4.5*grain49;
+ slope+=shelter*(.46+.69*gust49)*(vec2(.0078,-.005)*cos(ea)*waveWeight(ea)+vec2(.007,.006)*cos(eb)*waveWeight(eb)+vec2(.003,.009)*cos(ec)*waveWeight(ec)+vec2(.013,-.022)*(grain49-.5));
  slope*=rippleGain;lostVar*=rippleGain*rippleGain;
  vec2 d=p-uWake.xy;float along=dot(d,uWake.zw),side=dot(d,vec2(-uWake.w,uWake.z)),across=abs(side);
  float hCoord=(along-uHullBounds.x)/max(.01,uHullBounds.y-uHullBounds.x);
@@ -189,7 +204,14 @@ window.buildWater=function(ctx){
  float shoreFroth=littoral*chop*chop*(.55+.45*waveA);
  col+=vec3(.025,.040,.040)*shoreFroth;
  col+=vec3(.16,.22,.24)*froth+vec3(.063,.095,.104)*wake;
- float fog=smoothstep(420.,1700.,dist);float horizon=(1.-smoothstep(.0015,.014,abs(V.y)))*smoothstep(160.,800.,dist);col=mix(col,uHorizon,max(fog,horizon));
+ // Reflect the actual key. Widen the unresolved glint, without
+ // moving the crossing plane or leaking the opposite gravity side.
+ float gloss=max(0.,dot(reflectedDirection,normalize(uSun49)));
+ float haze=smoothstep(12.,230.,dist);
+ float gleam=pow(gloss,mix(1050.,120.,haze))*(1.65-haze)+.085*pow(gloss,12.);
+ col+=uLight49*gleam*(1.-uSection)*(1.-uCross)*(.14+.86*fresnel);
+ col+=vec3(.007,.034,.032)*shelter*(.28+.26*chop49+.41*grain49)*(.26+.74*shoreBand);
+ float fog=smoothstep(210.,1270.,dist);float horizon=(1.-smoothstep(.0015,.014,abs(V.y)))*smoothstep(160.,800.,dist);col=mix(col,uHorizon,max(fog,horizon));
  float alpha=mix(1.,.14+.13*fresnel,uSection);
  alpha*=mix(1.,.08+.22*fresnel,uCross)*uMembranePresence;
  gl_FragColor=vec4(col,alpha);
