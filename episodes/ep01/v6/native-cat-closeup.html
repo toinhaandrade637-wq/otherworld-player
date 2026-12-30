@@ -24,7 +24,7 @@ scene.add(new T.HemisphereLight(0xc7d5e8,0x2a211d,1.3));
 const asset=await loadCat();const rig=asset.build(T);scene.add(rig.group);rig.group.updateMatrixWorld(true);
 const head=rig.bones.head, target=head.getWorldPosition(new T.Vector3());
 // The original asset faces toward negative X after the native holder transform.
-camera.position.copy(target).add(new T.Vector3(-.19,.018,.008));camera.lookAt(target.clone().add(new T.Vector3(-.012,.004,0)));
+camera.position.copy(target).add(new T.Vector3(-.36,.035,.012));camera.lookAt(target.clone().add(new T.Vector3(-.012,.004,0)));
 status.textContent='原始狸花猫 · 固定头部与眼眶 · 原生 UV 材质';
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
