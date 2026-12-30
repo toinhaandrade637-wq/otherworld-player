@@ -6,11 +6,11 @@ export function finish(renderer,scene,camera,K){
  const supported=renderer.extensions.has('EXT_color_buffer_float');
  const rt=new T.WebGLRenderTarget(64,64,{type:supported?T.HalfFloatType:T.UnsignedByteType,depthTexture:new T.DepthTexture(64,64),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
  rt.isBeauty=true;
- const uniforms={source:{value:rt.texture},depthMap:{value:rt.depthTexture},inv:{value:camera.projectionMatrixInverse},pixels:{value:new T.Vector2()},look:{value:0},wide:{value:0}};
+ const uniforms={source:{value:rt.texture},depthMap:{value:rt.depthTexture},inv:{value:camera.projectionMatrixInverse},pixels:{value:new T.Vector2()},look:{value:0},mixWing:{value:0},wide:{value:0}};
  const mat=new T.ShaderMaterial({uniforms,depthWrite:false,depthTest:false,
  vertexShader:'varying vec2 coord; void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}',
  fragmentShader:`
- uniform sampler2D source,depthMap; uniform mat4 inv; uniform vec2 pixels; uniform float look,wide;
+ uniform sampler2D source,depthMap; uniform mat4 inv; uniform vec2 pixels; uniform float look,wide,mixWing;
  varying vec2 coord;
  vec3 positionAt(vec2 t){
   vec4 q=inv*vec4(t*2.-1.,texture2D(depthMap,t).r*2.-1.,1.);
@@ -62,16 +62,18 @@ export function finish(renderer,scene,camera,K){
   c+=max(vec3(0.),mid-.46)*.14+max(vec3(0.),low-.21)*.19+max(vec3(0.),haze-.13)*.14;
   vec2 v=(coord-.5)*1.6;
   c*=1.-.37*smoothstep(.15,1.15,dot(v,v));
-  if(look<.5){c*=vec3(1.,.935,.89);c=mix(c,vec3(dot(c,vec3(.21,.71,.08))),.087);}
-  else if(look>1.5){c*=vec3(.83,.956,.94);c+=vec3(.0008,.0024,.0032);}
-  else {c*=vec3(1.03,1.,.91);c+=vec3(.002,.005,.004);}
+  vec3 warm=c*vec3(1.,.935,.89);
+  warm=mix(warm,vec3(dot(warm,vec3(.21,.71,.08))),.087);
+  vec3 wing=look>1.5?c*vec3(.83,.956,.94)+vec3(.0008,.0024,.0032):c*vec3(1.03,1.,.91)+vec3(.002,.005,.004);
+  c=mix(warm,wing,mixWing);
   gl_FragColor=vec4(max(vec3(0.),c),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   gl_FragColor.rgb=clamp((gl_FragColor.rgb-.4)*1.047+.4+vec3((seed-.5)*.011),0.,1.);
  }`});
  pass.add(new T.Mesh(new T.PlaneGeometry(2,2),mat));
- return (zone,wide)=>{
+ return (zone,wide,blend)=>{
+  uniforms.mixWing.value=blend;
   uniforms.wide.value=wide?1:0;
   if(K.eco||!supported||scene.overrideMaterial){renderer.render(scene,camera);return}
   renderer.getDrawingBufferSize(size);

@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16110f"><title>万界骰庭 · 异界玩家</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r2","./court.js":"./court.js?v=r2","./finish.js":"./finish.js?v=r2","./garden.js":"./garden.js?v=r2","./kit.js":"./kit.js?v=r2","./light.js":"./light.js?v=r2","./museum.js":"./museum.js?v=r2"}}</script>
+<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r2","./court.js":"./court.js?v=r2","./finish.js":"./finish.js?v=r3","./garden.js":"./garden.js?v=r2","./kit.js":"./kit.js?v=r3","./light.js":"./light.js?v=r3","./museum.js":"./museum.js?v=r2","./main.js":"./main.js?v=r3","./walk.js":"./walk.js?v=r3","./doors.js":"./doors.js?v=r3","./passage.js":"./passage.js?v=r3","./plan.js":"./plan.js?v=r3"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r2">
+<link rel="modulepreload" href="./main.js?v=r3">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
@@ -25,13 +25,15 @@ header b{font:600 19px serif;letter-spacing:.1em;text-shadow:1px 2px 8px #000;ma
 body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:none}
 #plan{position:fixed;bottom:100px;left:18px;width:min(426px,86vw,70vh);height:auto;border:1px solid #caa67d70;box-shadow:0 6px 26px #0006;cursor:pointer;border-radius:12px}body.clean #plan{display:none}@media(max-width:760px){#plan{top:62px;bottom:auto;width:min(76vw,63vh);left:10px}}@media(max-height:480px){#plan{top:45px;width:54vh;bottom:auto}}
 @media(max-width:760px){header{top:7px;left:7px;right:7px;gap:4px}header b{display:none}header select{max-width:44vw}button,select{padding:6px 9px}#tray{font-size:12px;bottom:9px;max-width:94vw;padding:7px}#help{display:none}#seek{width:39vw}}
+#pushDoor{background:#f0d29d;color:#321e13;border:0;font-weight:bold;padding-inline:16px}
+#pushDoor:disabled{background:#d2ad7735;color:#ffeec9;font-weight:normal}
 </style></head>
 <body>
 <canvas id="view" tabindex="0" aria-label="万界三维场景，拖动环视，滚轮缩放，WASD 步行"></canvas>
 <header hidden id="menu"><b>万界骰庭</b><select id="shot" aria-label="机位"></select><select id="route" aria-label="路线"><option value="">选择路线</option></select><button id="walk">步行</button><select id="action" aria-label="空间操作"></select><button id="png">截帧</button></header>
 <div id="pad" hidden><button data-k="KeyW">↑</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
 <div class="panel" id="tray" hidden>
-<span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门自动开</span>
+<span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门按 E</span><button id="pushDoor" hidden></button>
 <button id="reverse">折返</button><button id="pause">暂停</button><input id="seek" aria-label="路线进度" type="range" min="0" max="1000" step="1"><span id="meter"></span>
 <button id="pace">1×</button><button id="take">接手步行</button><button id="planToggle" aria-pressed="false" title="M 切换动线图">动线图</button><button id="end">返回机位</button></div>
 <canvas id="plan" hidden aria-label="步行位置、路线与相对标高，点击关闭"></canvas>
@@ -40,5 +42,5 @@ body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:non
 if(self!==top)document.body.classList.add('embed');
 else document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r2)';
 const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top!==self)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
-import('./main.js?v=r2').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r3').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

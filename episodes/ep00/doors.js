@@ -35,7 +35,33 @@ export function mountDoors(K,root){
  for(const [name,X,Z,rot,r,h] of [['main',0,-15.5,0,2.4,5.6],['garden',-11,0,PI/2,2.1,5],['museum',11,0,-PI/2,2.1,5]]){
   const g=group(root,X,0,Z,rot),main=name==='main',leaves=[];
    g.name='portal-'+name;
+  const garden=name==='garden',bolts=[];
   const spring=h-r*.98;
+  // Both sides share the same line of bronze across the floor.
+  let seam,spill;
+  if(!main){
+   const sill=mat('sill '+name,garden?0xb2ab8e:0x344850,.32,.15,'stone',3);
+   box(g,sill,0,.005,-.13,r*2,.01,.57);
+   for(const z of [-.398,-.32,.06,.137])box(g,edge,0,.012,z,4.17,.004,.016);
+   for(let i=-12;i<=12;i++){
+    const a=i*.166;
+    if(garden)ball(g,gold,a,.012,-.13,.037,.0035,.104,8).rotation.y=(i%2?.41:-.41);
+    else box(g,gold,a,.012,-.13,.018,.005,i%3?.112:.244)
+   }
+   const hue=garden?0xffde91:0x92defd;
+   const glowMat=new T.MeshBasicMaterial({color:hue,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+   seam=box(g,glowMat,0,2.41,-.156,.014,4.75,.455);
+   const beams=tex(96,192,c=>{
+    for(let j=0;j<192;j++){
+     const k=j/192,g=c.createLinearGradient(0,0,96,0),v=(1-k)**2;
+     g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.15,'rgba(255,255,255,'+v*.74+')');
+     g.addColorStop(.48,'rgba(255,255,255,'+v+')');g.addColorStop(.85,'rgba(255,255,255,'+v*.74+')');
+     g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,j,96,1)
+    }
+   });
+   spill=mesh(g,new T.PlaneGeometry(1,4.45),new T.MeshBasicMaterial({map:beams,color:hue,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),0,.016,2.22);
+   spill.rotation.x=-PI/2;
+  }
   // Smooth pointed arch, tip at (0,h), jamb at (±r,spring).
   function point(u,i,d=0){const t=u*PI*.5;return [i*(r+d)*Math.cos(t),spring+(r*.98+d)*Math.sin(t)*(1-.18*Math.cos(t))]}
   const arc=(i,d=0,n=32)=>Array.from({length:n+1},(_,k)=>point(k/n,i,d));
@@ -74,8 +100,19 @@ export function mountDoors(K,root){
     }
    }
    if(!main){
-    const x=i*.143;rod(leaf,gold,[x,1.03,.268],[x,1.59,.268],.03);
-    for(let y of [1.03,1.59])rod(leaf,bronze,[x,y,.18],[x,y,.27],.048)
+    // Solid reverse face, hardware at hand height and sliding brass bolts.
+    const rear=mesh(leaf,geo,relief[name]);rear.rotation.y=PI;rear.scale.x=-1;
+    for(const dir of [-1,1]){
+     const x=i*.173;
+     rod(leaf,gold,[x,1.03,.283*dir],[x,1.59,.283*dir],.03);
+     for(let y of [1.03,1.59]){
+      rod(leaf,bronze,[x,y,.176*dir],[x,y,.287*dir],.048);
+      ring(leaf,edge,x,y,.229*dir,.065,.012,20);
+     }
+     const bolt=group(leaf,0,0,0);bolt.userData.live=true;bolts.push([bolt,i]);
+     rod(bolt,edge,[i*.006,.795,dir*.245],[i*.46,.795,dir*.245],.026);
+     for(const a of [.23,.47])box(leaf,bronze,i*a,.795,dir*.238,.068,.101,.094)
+    }
    }
   }
   let seal;
@@ -109,7 +146,14 @@ export function mountDoors(K,root){
   }
   for(const i of [-1,1])light(g,i*(r+.51),2.6,1.29,0xffb073,8,5.4);
   doors[name]=v=>{
-   const u=main?Math.max(0,(v-.31)/.69):v;
+   const u=main?Math.max(0,(v-.31)/.69):Math.max(0,(v-.095)/.905);
+   if(!main){
+    const released=Math.min(1,v/.095);
+    for(const [bolt,i] of bolts)bolt.position.x=.18*i*released;
+    seam.material.opacity=.88*released*Math.max(0,1-u*18);
+    spill.material.opacity=(garden?.23:.155)*released;
+    spill.scale.x=.08+4.78*Math.sin(u*1.52);
+   }
    if(seal)seal.position.y=2.37+Math.min(1,v/.31)*4.67;
    leaves.forEach(([hinge,i])=>hinge.rotation.y=-i*u*PI*.49)
   };

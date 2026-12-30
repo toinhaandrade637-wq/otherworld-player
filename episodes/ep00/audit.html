@@ -4,14 +4,14 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r2"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r3"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 const frame=document.getElementById('frame'),el=document.getElementById('status');
 const check=(v,message)=>{if(!v)throw Error(message)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 try {
- const test=await (await fetch('./navigation.json')).json();
+ const test=await (await fetch('./navigation.json?v=r3')).json();
  for(let i=0;i<800&&!frame.contentWindow.EP00?.ready;i++)await wait(150);
  const w=frame.contentWindow,api=w.EP00;
  check(api?.ready,'图形环境不可用，或 120 秒内未完成加载');
@@ -20,11 +20,24 @@ try {
  const {cameras,groups}=api.getStudioState();
  check(cameras.length===33&&new Set(cameras.map(s=>s.id)).size===33,'机位数或编号异常');
  const routes=groups.find(g=>g.id==='route').items,rows=api.verify();
- check(routes.length===6&&rows.length===36,'路线数或采样组数异常');
+ check(routes.length===7&&rows.length===42,'路线数或采样组数异常');
  for(const r of rows){
   const t=test.find(x=>x.id===r.id&&x.dir===r.dir&&x.pull===r.pull);
   check(t&&r.samples===t.samples&&Math.abs(r.metres-t.metres)<.02&&r.stairs===t.stairs&&r.maxStep<=.16,'路线变化，请核对 '+JSON.stringify(r));
  }
+ const start=api.inspect();
+ check(start.built.join(',')==='court','初次进入不应构建两翼');
+ check(api.invoke('tour:6'),'无法从主庭开始两门连走');
+ const seekBoth=w.document.getElementById('seek');
+ for(const [n,zone,gate] of [[0,'court'],[126,'court','garden'],[135,'garden','garden'],[326,'garden'],[503,'garden','garden'],[522,'court','garden'],[606,'court'],[683,'court','museum'],[706,'museum','museum'],[795,'museum'],[887,'museum','museum'],[918,'court','museum'],[1000,'court']]){
+  seekBoth.value=n;seekBoth.dispatchEvent(new w.Event('input'));
+  const a=api.inspect();
+  check(a.area===zone&&a.slots===start.slots&&a.doors.main===0,'穿门后区域或正门状态异常 '+n);
+  check(!gate||a.doors[gate]===1,'过门时门缝不够 '+n);
+  check(n>=683||!a.built.includes('museum'),'右门尚未到达就建立了钟厅');
+ }
+ check(api.inspect().feet[2]>3&&Object.values(api.inspect().doors).every(v=>v===0),'回庭终点或关门异常');
+ api.setCamera('court');
  for(const [id,area,y] of [[1,'garden',.96],[2,'museum',-26.88]]){
   check(api.invoke('tour:'+id),'无法启动导览');
   const seek=w.document.getElementById('seek');
@@ -38,7 +51,7 @@ try {
   api.setCamera('court');
  }
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、36 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两侧门禁、折返、接手与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、折返、接手与 PNG 输出。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';
 } catch(e) {el.textContent='复测失败 · '+e.message;document.body.dataset.result='fail';console.error(e)}

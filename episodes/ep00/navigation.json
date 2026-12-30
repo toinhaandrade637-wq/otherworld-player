@@ -108,6 +108,24 @@
     "stairs": 4
   },
   {
+    "id": 6,
+    "dir": 1,
+    "pull": 0,
+    "samples": 3351,
+    "metres": 147.54,
+    "maxStep": 0.16,
+    "stairs": 12
+  },
+  {
+    "id": 6,
+    "dir": -1,
+    "pull": 0,
+    "samples": 3351,
+    "metres": 147.54,
+    "maxStep": 0.16,
+    "stairs": 12
+  },
+  {
     "id": 0,
     "dir": 1,
     "pull": 0.5,
@@ -216,6 +234,24 @@
     "stairs": 4
   },
   {
+    "id": 6,
+    "dir": 1,
+    "pull": 0.5,
+    "samples": 3351,
+    "metres": 147.54,
+    "maxStep": 0.16,
+    "stairs": 12
+  },
+  {
+    "id": 6,
+    "dir": -1,
+    "pull": 0.5,
+    "samples": 3351,
+    "metres": 147.54,
+    "maxStep": 0.16,
+    "stairs": 12
+  },
+  {
     "id": 0,
     "dir": 1,
     "pull": 1,
@@ -322,5 +358,23 @@
     "metres": 27.23,
     "maxStep": 0.145,
     "stairs": 4
+  },
+  {
+    "id": 6,
+    "dir": 1,
+    "pull": 1,
+    "samples": 3351,
+    "metres": 147.54,
+    "maxStep": 0.16,
+    "stairs": 12
+  },
+  {
+    "id": 6,
+    "dir": -1,
+    "pull": 1,
+    "samples": 3351,
+    "metres": 147.54,
+    "maxStep": 0.16,
+    "stairs": 12
   }
 ]

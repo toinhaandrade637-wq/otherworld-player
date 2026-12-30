@@ -55,10 +55,23 @@ export function survey(rooms,canvas){
    text(b,'路线高差  '+(high-low).toFixed(2)+' m',19,274,'#f3ca88','left');
   }else text(b,'朝向与脚点随步行更新',18,301,'#f3ca88','left');
  }
- return function draw(position,forward,path,s,chair){
+ return function draw(position,forward,path,s,chair,doors){
   const [x,y,z]=position,storey=Math.min(2,Math.max(0,Math.round(-y/13.44))),key=[storey,path?.id,Math.round(chair*2)].join('/');
   if(cached!==key){build(storey,path);cached=key}
   c.drawImage(base,0,0,426,323);
+  for(const [id,sign] of [['garden',-1],['museum',1]]){
+   const f=doors[id],cx=X(11*sign);
+   if(storey===0||sign<0){
+    const tint=f>=.997?'#b0efc5':'#ffba7a';
+    const k=f*Math.PI*.49;
+    for(const z of [-1,1])line(c,[[cx,Z(2.1*z)],[cx+sign*unit*2.1*Math.sin(k),Z(2.1*z*(1-Math.cos(k)))]],tint,2.7);
+    text(c,(sign<0?'花园':'钟厅')+(f===0?' · 关':f>=.997?' · 开':' · 动'),cx,72,tint,'center',11)
+   }
+  }
+  if(path?.id===6){
+   text(c,'白鹿',X(-37.78),Z(7.84)+17,'#ffefc1','center',11);
+   text(c,'天文钟',X(39),Z(0)+18,'#ffefc1','center',11)
+  }
   const a=X(x),u=Z(z);
   c.save();c.translate(a,u);c.rotate(Math.atan2(forward.x,-forward.z));
   c.fillStyle='#ffedab';c.beginPath();c.moveTo(-5,-5);c.lineTo(0,-14);c.lineTo(5,-5);c.fill();c.restore();

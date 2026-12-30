@@ -31,9 +31,11 @@ export function stage(canvas){
  sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.025;sun.shadow.bias=-.00022;sun.shadow.radius=2;
  let last='',mode=1;
  const V=(...a)=>new T.Vector3(...a);
- function light(area,zone,reset=false){
+ const tint=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
+ function light(area,zone,reset=false,blend=0,gate,rooms,aperture=0){
   const {root,lamps}=area,g=zone==='garden',m=zone==='museum',p=root.worldToLocal(camera.position.clone()),hall=!m&&!g;
-  const key=zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco;
+  const cross=aperture>0&&blend>0&&blend<1;
+  const key=(cross?gate+'Transit':'')+zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco;
   if(last!==key||reset){
    crown.intensity=hall&&p.z<20?69:0;crown.position.set(0,6.8,0);
    for(const r of rakes)r.intensity=hall&&p.z<20?18:0;
@@ -68,7 +70,29 @@ export function stage(canvas){
     r.color.set(deep?0xffac61:high?0xb1eaff:0xc1e5f0)
    }
   }else if(hall){crown.color.set(0xffe8cc);for(const [j,r] of rakes.entries()){r.position.set((j*2-1)*7.42,3.78,-5.5);r.color.set(0xffad62)}}
-  const sources=lamps.map(a=>{
+  if(cross){
+   const day=gate==='garden',k=blend,f=1-k;
+   scene.fog.color.copy(tint(0x542225,day?0xb9c6b0:0x3f575c,k));
+   scene.fog.density=.012*f+(day?.017:.021)*k;
+   scene.background.copy(tint(0x220f12,day?0xd3dbc9:0x152329,k));
+   scene.environmentIntensity=.365*f+(day?.33:.228)*k;
+   renderer.toneMappingExposure=(1.12*f+(day?1.05:1.04)*k)*mode;
+   hemi.color.copy(tint(0xffe3cd,day?0xeaf6ff:0xcee2f6,k));
+   hemi.groundColor.copy(tint(0xa06057,day?0x66754b:0x5b5153,k));
+   hemi.intensity=.575*f+(day?.57:.48)*k;
+   sun.color.copy(tint(0xffddb4,day?0xffe1b3:0xc3eaff,k));
+   sun.intensity=.56*f+(day?3.9:1.28)*k;
+   rim.color.copy(tint(0xffab6b,day?0xfff1d6:0xe2f1ff,k));
+   rim.intensity=.19*f+(day?.44:.46)*k;
+   crown.position.copy(V(0,6.8,0));crown.color.set(0xffe8cc);crown.intensity=69*f;
+   for(const [j,r] of rakes.entries()){
+    r.position.set((day?-1:1)*(10.2+1.45*j),2.9-j*.65,(j*2-1)*1.36);
+    r.color.set(day?0xffedc5:0x9cdcff);
+    r.intensity=(day?13:7)*4*f*k*aperture
+   }
+  }
+  const nearby=cross&&rooms[gate].root?rooms.court.lamps.concat(rooms[gate].lamps):lamps;
+  const sources=nearby.map(a=>{
    const w=a.userData.worldPoint??=a.getWorldPosition(V()),data=a.userData.pilot;
    return {w,data,cost:(5+w.distanceToSquared(camera.position))/Math.sqrt(data.intensity+.01)}
   }).sort((a,b)=>a.cost-b.cost);

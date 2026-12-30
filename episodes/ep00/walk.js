@@ -1,5 +1,6 @@
 // Walk and guided tours share these exact support surfaces, with no position warps at doors.
 // References use +Y towards the exit and +Z up. Here x=X, y=Z, z=16.5-Y.
+import {crossing} from './passage.js';
 export const side={garden:-1,museum:1,court:0};
 export const world=(id,[x,y,z])=>side[id]?[side[id]*(11-z),y,side[id]*x]:[x,y,z];
 export const local=(id,[x,y,z])=>side[id]?[side[id]*z,y,11-side[id]*x]:[x,y,z];
@@ -32,7 +33,8 @@ export function tours(rooms){
   ['右门 · 下行至沉没展厅',[...right,...down]],
   ['花园 · 两翼沿池环行',bank],
   ['博物馆 · 西廊与无人剧场',loop],
-  ['休息区 · 绕骰台至留声机',horn]
+  ['休息区 · 绕骰台至留声机',horn],
+  ['两门连走 · 白鹿与天文钟',crossing({world,left,right,bridge})]
  ];
  return raw.map(([name,pts],id)=>{
   const points=[pts[0]],dist=[0];
@@ -54,7 +56,9 @@ export function tours(rooms){
    const t=(s-dist[lo])/(dist[hi]-dist[lo]);
    return points[lo].map((a,j)=>a+(points[hi][j]-a)*t)
   }
-  return {id,name,length:dist.at(-1),at,points,dist,waypoints:pts};
+  // The tip of the clock-hall loop is a camera cue, not a change of floor.
+  const turn=id===6?dist[points.reduce((m,q,i)=>q[0]>points[m][0]?i:m,0)]:null;
+  return {id,name,length:dist.at(-1),at,points,dist,turn,waypoints:pts};
  })
 }
 export function audit(rooms,paths){
