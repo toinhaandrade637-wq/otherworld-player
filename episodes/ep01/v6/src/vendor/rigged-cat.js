@@ -24,7 +24,16 @@ export async function loadCat(){
   // Retain the real sculpted silhouette and articulation but intentionally
   // remove the scan's painted fur, colour patches, and gloss. Matte clay.
   const clay=new T.MeshStandardMaterial({name:'EP01_cat_white_clay',color:0xe7e5df,roughness:.86,metalness:0,envMapIntensity:.38,vertexColors:false});
-  root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.material=Array.isArray(o.material)?o.material.map(()=>clay):clay;}});
+  const sourceCoat=nativeMaine&&new URLSearchParams(location.search).get('catMaterial')!=='clay';
+  root.traverse(o=>{
+   if(o.isBone)bones[o.name]=o;
+   if(!o.isMesh)return;
+   o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
+   if(sourceCoat){
+    const mats=Array.isArray(o.material)?o.material:[o.material];
+    mats.forEach(m=>{m.metalness=0;m.roughness=Math.max(.82,m.roughness??.82);m.envMapIntensity=.35;m.needsUpdate=true;});
+   } else o.material=Array.isArray(o.material)?o.material.map(()=>clay):clay;
+  });
   const mix=new T.AnimationMixer(root),actions=Object.fromEntries(gltf.animations.map(a=>[a.name,mix.clipAction(a)]));
   let mode='';
   const v=(x,y,z)=>new T.Vector3(x,y,z);
