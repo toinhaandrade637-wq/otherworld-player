@@ -177,6 +177,8 @@ function buildGround() {
   box('building-front-west-inner', -8, 4, 10, 10, 8, .45, palette.plaster, { obstacle: true });
   box('building-front-east', 15, 4, 10, 16, 8, .45, palette.plaster, { obstacle: true });
   box('building-back', 0, 4, 27, 46, 8, .45, palette.plaster, { obstacle: true });
+  // Continuous rear wall gives the deep classroom bays a believable lit surface instead of a black void.
+  box('building-back-lit', 0, 10, 26.78, 44.5, 19.4, .22, palette.plaster, { cast: false });
   box('building-left', -23, 4, 18.5, .45, 8, 34, palette.plaster, { obstacle: true });
   box('building-right', 23, 4, 18.5, .45, 8, 34, palette.plaster, { obstacle: true });
   for (let floor = 0; floor < 4; floor++) {
