@@ -58,7 +58,7 @@ export function gazeInput(h,who){
 export function gaze(h,skull,skinMat,surface,patch,mat,curve){
  const baseUV=skull.geometry.attributes.uv,base=baseUV.array.slice(),p=skull.geometry.attributes.position
  const moving=[],layers=[]
- const sclera=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+ const sclera=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.13,metalness:0,clearcoat:.32,clearcoatRoughness:.055,ior:1.38,specularIntensity:.92})
  sclera.name='眼表 · 角膜'
  sclera.map=irisTex(0,skinMat.map,32.14)
  const edges=mat('眼睑 · 水线',.47),root=mat('上睑缘',.61)
