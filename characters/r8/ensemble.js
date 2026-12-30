@@ -15,6 +15,7 @@ import {addHair} from './hair.js'
 import {buildBody} from './body.js'
 import {dress} from './wardrobe.js'
 import {enhanceCharacterMaterials} from './realism.js'
+import {auditHero} from './heroAudit.js'
 
 export function performer(id=0,world=0){
  const c=design(id,world),rig=buildBody(c)
@@ -65,13 +66,14 @@ export function performer(id=0,world=0){
    if(!o.isMesh)return
    items.add(o.geometry)
    for(const m of [o.material].flat()){
-    items.add(m);for(const k of Object.values(m))if(k?.isTexture)items.add(k)
+    items.add(m);for(const k of Object.values(m))if(k?.isTexture&&!k.userData?.sharedCharacterTexture)items.add(k)
    }
   })
   items.forEach(k=>k.dispose())
   rig.root.removeFromParent()
  }
  pose(0)
+ auditHero(rig.root,c)
  return {...rig,pose,deform,dispose,c}
 }
 export function lights(scene){
