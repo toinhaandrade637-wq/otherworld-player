@@ -8,7 +8,7 @@ const C=x=>new T.Color(x)
 export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,ap){
  const baseUV=skull.geometry.attributes.uv,base=baseUV.array.slice(),p=skull.geometry.attributes.position
  const moving=[],layers=[]
- const sclera=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+ const sclera=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.13,metalness:0,clearcoat:.32,clearcoatRoughness:.055,ior:1.38,specularIntensity:.92})
  sclera.name='眼表 · 角膜'
  sclera.map=irisTex(who,skinMat.map,ex)
  const edges=mat('眼睑 · 水线',.47),root=mat('上睑缘',.61)
