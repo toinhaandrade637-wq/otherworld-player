@@ -72,7 +72,9 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   const d=y<0?-y*scale:-y
   const t=d-mouth
   // Preserve a smooth connection at the pole of the chin and the forehead.
-  const fade=smooth((d+32)/14)*smooth((end-d)/2.6)*smooth(cs/.76)
+  const contour=smooth((d+32)/14)*smooth((end-d)/2.6)
+  const frontal=contour*smooth(cs/.76)
+  const sideWeight=.68+.32*smooth(cs/.76)
   if(fade===0)return 0
   if(y!==lastY){lastY=y;delta=profile(d)-front-relief(0,y)}
   const alar=bell((d-h-3.7)/6)
@@ -107,7 +109,8 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   // anterior teeth reads from a profile as well as from the front.
   const corner=bell((a-mw*.93)/6.85)*bell((arc+.47)/5.15)
   const groove=bell((a-mw*.98)/7.7)*bell((arc+.09)/1.25)
-  return fade*(delta*weight-1.68*corner-.52*groove+labial+.66*philtrum+alae+naris-.76*wing+muscle+upperCheek+eye+brow)
+  const sideContour=contour*sideWeight*delta*weight
+  return sideContour+frontal*(-1.68*corner-.52*groove+labial+.66*philtrum+alae+naris-.76*wing+muscle+upperCheek+eye+brow)
  }
 }
 

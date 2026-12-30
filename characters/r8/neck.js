@@ -66,6 +66,10 @@ function refine(group,c){
   const returnLine=bell(x,.052)*fade(.602,.64,y)
   p[2]-=.0062*throat
   p[2]+=.0031*returnLine
+  // Give the side silhouette a shallow hyoid-to-larynx return. The prior
+  // centre-only hollow vanished from profile and left a straight barrel.
+  const hyoid=bell(y-.548,.018),larynx=bell(y-.571,.030),underLarynx=bell(y-.604,.020)
+  p[2]+=.0038*hyoid+.0052*larynx-.0027*underLarynx
   if(dz>0){
    const line=.026+(y-.548)*.36
    p[2]+=dz*(.0034*bell(abs(x)-line,.011)*bell(y-.55,.067)

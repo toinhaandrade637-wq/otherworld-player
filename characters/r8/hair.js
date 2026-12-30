@@ -302,7 +302,7 @@ export function addHair(c,head,torso){
    // ribbon-like bands. Keep the guide flow and reduce only the cross-section
    // of this cast's locks so the scalp and the separated lengths remain
    // legible from profile.
-   if(id===1){width*=.80;depth*=.84}
+   if(id===1){width*=.61;depth*=.70}
    const spline=new T.CatmullRomCurve3(guide,false,'centripetal')
    spline.arcLengthDivisions=66
    silkGuide(spline,opt.bundle||fixed,n,width,depth,tone,power,fineSeed)

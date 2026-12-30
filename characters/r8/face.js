@@ -6,7 +6,33 @@ import {eyesForCast} from './castGaze.js'
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H} from './complexion.js'
 function tintMap(id){
- const data=atlas[id].slice()
+ const source=atlas[id],data=source.slice(),w=W,h=H
+ // The source atlas contains painted eye lines, nostril shadows and a lip
+ // silhouette. Those marks were previously layered under geometric eyes and
+ // lips, creating a flat second face that broke the profile. Locally soften
+ // only those feature zones toward neighbouring skin pixels. Low-frequency
+ // complexion remains, while the physical shells become the feature geometry.
+ const [,,ex,,ap,,ny,,mw]=prop[id],my=ny-33
+ const smoothFeature=(x,y)=>{
+  const eye=ga((abs(x)-ex)/15)*ga(y/9)
+  const brow=ga((abs(x)-ex*.82)/18)*ga((y-16)/7)
+  const nose=ga(x/13)*ga((y-ny)/14)
+  const mouth=ga(x/(mw*1.08))*ga((y-my)/9)
+  return sat(.80*eye+.26*brow+.42*nose+.88*mouth)
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let r=0,g=0,b=0,n=0
+  for(let oy=-2;oy<=2;oy++)for(let ox=-2;ox<=2;ox++){
+   const xx=max(0,min(w-1,x+ox)),yy=max(0,min(h-1,y+oy)),k=4*(xx+w*yy)
+   r+=source[k];g+=source[k+1];b+=source[k+2];n++
+  }
+  const k=4*(x+w*y),u=(x+.5)/w,v=(y+.5)/h
+  const localX=u*160-80,localY=v*190-120,m=smoothFeature(localX,localY)*.78
+  data[k]=Math.round(data[k]*(1-m)+r/n*m)
+  data[k+1]=Math.round(data[k+1]*(1-m)+g/n*m)
+  data[k+2]=Math.round(data[k+2]*(1-m)+b/n*m)
+  data[k+3]=255
+ }
  const a=new T.DataTexture(data,W,H,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
  a.generateMipmaps=true;a.anisotropy=4;a.colorSpace=T.SRGBColorSpace;a.needsUpdate=true
@@ -174,11 +200,11 @@ export function addFace(c,head){
  // the head, so they remain registered when the jaw and cheeks are fitted.
  const lipMat=new T.MeshPhysicalMaterial({
   name:'唇部 · 真实体积',vertexColors:true,side:T.DoubleSide,
-  roughness:.36,metalness:0,clearcoat:.18,clearcoatRoughness:.16,
-  ior:1.42,specularIntensity:.42,sheen:.12,sheenRoughness:.42
+  roughness:.43,metalness:0,clearcoat:.10,clearcoatRoughness:.22,
+  ior:1.42,specularIntensity:.30,sheen:.08,sheenRoughness:.48
  })
  lipMat.sheenColor?.setRGB(.56,.12,.13)
- const lipTone=C(f?0xa85b61:0x9d5557),lipShadow=C(f?0x713841:0x6c3439)
+ const lipTone=C(f?0x96545a:0x955257),lipShadow=C(f?0x6b363e:0x683239)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
