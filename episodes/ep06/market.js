@@ -18,6 +18,7 @@ export function market(k){
         foot=surface(0x746b5e,.75,0,'stone'),road=surface(0x776e64,.316,.09,'stone'),
         slate=surface(0x444849,.75,.03,'stone'),metal=surface(0xb38a4b,.47,.57,'bronze'),
         cloth=surface(0xb99974,.85,0,'cloth');
+  k.quay=road;road.userData.quay=true;
   const paper=(w,h,draw,repeat=false)=>{
     const c=document.createElement('canvas'); c.width=w;c.height=h;
     draw(c.getContext('2d'),w,h);
@@ -42,7 +43,47 @@ export function market(k){
     }
     weather(c,w,h,11500,'rgba(247,241,217,.065)');
   },true);
-  const roofMat=new T.MeshStandardMaterial({map:tiles,bumpMap:tiles,bumpScale:.024,roughness:.63,vertexColors:true,side:T.DoubleSide});
+  const roofMat=new T.MeshStandardMaterial({map:tiles,bumpMap:tiles,bumpScale:.013,roughness:.45,vertexColors:true,side:T.DoubleSide});
+  // Painted lintels. Each row has the same joinery but a different ground and
+  // flower. Wear has its own seed so a paint edit never moves a building.
+  const paintings=paper(1024,768,(c,w,h)=>{
+    let state=173;
+    const grain=()=>((state=Math.imul(state,1664525)+1013904223|0)>>>0)/4294967296;
+    const gild=(p,width)=>{
+      c.strokeStyle='#180f11';c.lineWidth=width+4;c.stroke(p);
+      c.strokeStyle='#c89b58';c.lineWidth=width;c.stroke(p);
+    };
+    for(let i=0;i<6;i++){
+      c.save();c.translate(0,i*128);
+      c.fillStyle=['#2a4443','#713c23','#2b5954','#554131','#582721','#30403f'][i];
+      c.fillRect(0,0,w,128);
+      for(let d of [0,1]){
+        c.save();c.translate(w*d,0);c.scale(1-d*2,1);
+        const scroll=new Path2D('M 4 64 H 45 C 45 44 61 41 70 49 Q 71 24 102 37 Q 114 16 151 29 C 201 46 148 87 136 58 Q 143 43 153 57 M 49 66 C 57 99 126 111 191 75 S 282 35 319 52 S 385 108 444 71 L 466 64 M 220 63 C 264 30 302 91 262 94 Q 237 94 251 79 M 323 55 C 391 10 458 48 422 63 Q 385 74 390 46');
+        gild(scroll,4);
+        for(const t of [1,-1]){
+          c.save();c.translate(0,64);c.scale(1,t);
+          const bar=new Path2D('M 512 52 H 110 L 80 39 H 22 V 20 H 39 V 31 H 32 M 512 48 H 123');
+          gild(bar,3);
+          c.restore();
+        }
+        c.restore();
+      }
+      c.translate(512,64);
+      for(let j=0;j<6+i;j++){
+        c.rotate(tau/(6+i));
+        const petal=new Path2D('M 0 9 Q -19 23 0 43 Q 19 23 0 9');
+        c.fillStyle='#a44224';c.fill(petal);gild(petal,3);
+      }
+      c.fillStyle='#d3a966';c.beginPath();c.arc(0,0,10,0,tau);c.fill();
+      c.restore();
+    }
+    for(let i=0;i<17000;i++){
+      c.fillStyle=i%4?'#220d0970':'#cba16752';
+      c.fillRect(grain()*w,grain()*h,grain()*22,grain()*2);
+    }
+  });
+  const carved=new T.MeshStandardMaterial({map:paintings,bumpMap:paintings,bumpScale:.006,roughness:.56,metalness:.08,vertexColors:true});
   const windowMap=paper(384,512,(c,w,h)=>{
     const g=c.createRadialGradient(94,388,18,185,341,340);
     g.addColorStop(0,'#fff4c4');g.addColorStop(.4,'#eda468');g.addColorStop(1,'#54312a');
@@ -60,12 +101,16 @@ export function market(k){
   }));
   const silk=paper(256,256,(c,w,h)=>{
     const g=c.createLinearGradient(0,0,0,h);
-    for(const [t,v] of [[0,'#ab3e13'],[.24,'#ff9e36'],[.52,'#fff4c2'],[.74,'#ffbf61'],[1,'#7e2012']])g.addColorStop(t,v);
+    for(const [t,v] of [[0,'#8c2b0c'],[.22,'#e97634'],[.52,'#ffe3ae'],[.78,'#f69648'],[1,'#761709']])g.addColorStop(t,v);
     c.fillStyle=g;c.fillRect(0,0,w,h);
     c.fillStyle='#52160346';
     for(let i=0;i<256;i+=16)c.fillRect(i,0,2,256);
     for(let i=0;i<256;i+=8)c.fillRect(0,i,256,1);
     c.fillStyle='#41150c55';for(let i=0;i<256;i+=32)c.fillRect(i,0,4,256);
+    for(let y of [11,235]){
+      c.fillStyle='#321207';c.fillRect(0,y,256,8);
+      c.fillStyle='#b37837';c.fillRect(0,y+3,256,3);
+    }
     weather(c,w,h,1800,'rgba(255,247,192,.16)');
   });
   const lampMat=new T.MeshBasicMaterial({map:silk,vertexColors:true,toneMapped:false}), spill=[];
@@ -91,7 +136,7 @@ export function market(k){
     }
     weather(c,w,h,23000,'rgba(20,14,7,.17)');
   });
-  const ink=new T.MeshStandardMaterial({map:badges,emissiveMap:badges,emissive:0xffd39b,roughness:.66,side:T.DoubleSide});
+  const ink=new T.MeshStandardMaterial({map:badges,emissiveMap:badges,emissive:0xffd39b,roughness:.72,side:T.DoubleSide,vertexColors:true});
   // Cull by stretch of street. Faces in one stretch share their own indexed buffers.
   let ox=0,oz=0,cs=1,sn=0,zone='岸',bank=new Map();
   const frame=(x,z,angle=0)=>{ox=x;oz=z;cs=Math.cos(angle);sn=Math.sin(angle)};
@@ -100,6 +145,7 @@ export function market(k){
     let b=bank.get(m);
     if(!b){b={v:[],uv:[],colors:[],ix:[]};bank.set(m,b)}
     const n=b.v.length/3;
+    if(zone==='水门'&&m!==lampMat)light*=m===ink?.51:.71;
     for(const p of [p0,p1,p2,p3]){
       b.v.push(...point(...p));
       b.colors.push(light,light,light);
@@ -148,18 +194,25 @@ export function market(k){
     const a=x-w/2,b=x+w/2,f=y-h/2,t=y+h/2;
     face(ink,[a,f,z],[b,f,z],[b,t,z],[a,t,z],1,.495,.246,i%2*.5+.0025,.752-Math.floor(i/2)*.25);
   }
+  function transom(i,x,y,z,w,h){
+    const l=x-w/2,r=x+w/2,b=y-h/2,t=y+h/2;
+    face(carved,[l,b,z],[r,b,z],[r,t,z],[l,t,z],1.35,1,.161,0,(5-i)/6+.002);
+    for(const d of [-1,1])box(ash,x,y+d*h/2,z-.008,w+.02,.047,.072);
+  }
   function lantern(x,y,z,r=.2,long=1,full=true){
     const p=point(x,y,z);
     if(Math.abs(p[0])<52&&p[2]>=-4.7&&p[2]<21.8)k.lamps.push(p);
+    const intensity=(.76+.24*Math.sin(p[0]*2.58+p[2]+y))*(zone==='水门'?.44:1);
     const n=full?12:7,levels=full?[.48,.85,1,.98,.86,.46]:[.48,1,1,.46];
     const step=1/(levels.length-1),height=r*2.23*long;
     const at=(i,j)=>[x+Math.sin(tau*i/n)*levels[j]*r,y+(step*j-.5)*height,z+Math.cos(tau*i/n)*levels[j]*r];
     for(let i=0;i<n;i++)for(let j=0;j<levels.length-1;j++)
-      face(lampMat,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1),1,1/n,step,i/n,j*step);
+      face(lampMat,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1),intensity*(.9+.12*Math.sin(i*1.2)),1/n,step,i/n,j*step);
     if(full){
       for(const d of [-1,1])box(ash,x,y+d*height/2,z,r,.065,r);
       box(metal,x,y-.53*height-.06,z,.026,.13,.026);
       box(post,x,y-.53*height-.175,z,.046,.15,.046);
+      for(const d of [-1,1])box(metal,x,y+d*(height/2+.037),z,r*.75,.023,r*.75);
       const g=glow(town,...p,r*10.8,'#ff8931',.45);
       if(g)g.material.toneMapped=false;
       if(g)spill.push(g);
@@ -178,10 +231,11 @@ export function market(k){
           A=[l+c,0,f-c],B=[r-c,0,f-c],G=[r-c,0,t+c],H=[l+c,0,t+c];
     const u=x*.503+z,v=z*.732-x*.913;
     face(road,A,B,G,H,tint,w*.58,d*.58,u,v);
-    face(road,a,b,B,A,tint*.77,w*.58,.014,u,v);
-    face(road,b,g,G,B,tint*.74,d*.58,.014,u,v);
-    face(road,g,h,H,G,tint*.67,w*.58,.014,u,v);
-    face(road,h,a,A,H,tint*.86,d*.58,.014,u,v);
+    // Only the worn top is polished. Broken edges show the rough stone body.
+    face(foot,a,b,B,A,tint*.77,w*.58,.014,u,v);
+    face(foot,b,g,G,B,tint*.74,d*.58,.014,u,v);
+    face(foot,g,h,H,G,tint*.67,w*.58,.014,u,v);
+    face(foot,h,a,A,H,tint*.86,d*.58,.014,u,v);
     if(deep)face(road,[l,y,f],[r,y,f],b,a,tint*.62,w*.65,-y*.65,u,v);
   }
   for(let j=0;j<16;j++){
@@ -201,8 +255,9 @@ export function market(k){
   // Paifang's local x runs north. 3 through bays, independent eaves, physical dougong.
   function roof(x,y,z,w,depth,rise,lift,grade=0){
     const half=w*.5,run=depth*.5,shrink=grade===2?.19:.08;
+    const hero=grade===2, close=hero||zone==='北岸铺面';
     const at=(a,b)=>[x+half*a*(1-shrink*(1-b)),y+rise*(1-b)*(1-.56*b)+lift*(.12+.88*b*b)*Math.pow(Math.abs(a),5),z+run*b];
-    const cols=[5,10,14][grade],rows=grade===0?2:4;
+    const cols=[5,10,18][grade],rows=grade===0?2:4;
     for(const side of [1,-1]){
       function pos(a,b){const p=at(a,b);p[2]=z+side*(p[2]-z);return p}
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
@@ -214,6 +269,13 @@ export function market(k){
         const a=pos(-1+i*2/cols,1),b=pos(-1+(i+1)*2/cols,1);
         a[1]-=.115;b[1]-=.115;
         rail(grade===2?slate:ash,a,b,.115,.13);
+        if(close){
+          const soffit=([X,Y,Z])=>[x+(X-x)*.93,Y-.142,z+(Z-z)*.59];
+          const p=soffit(a),q=soffit(b);
+          rail(post,p,q,.152,.155,.72);
+          if(side===1)face(ash,a,p,q,b,.76);else face(ash,b,q,p,a,.76);
+          if(hero)rail(metal,[a[0],a[1]+.019,a[2]+side*.06],[b[0],b[1]+.019,b[2]+side*.06],.031,.032,.9);
+        }
       }
       if(grade){
         for(let i of [-1,1])for(let j=0;j<rows;j++){
@@ -225,11 +287,40 @@ export function market(k){
           const u=-1+j*2/count,a=pos(u,.68),b=pos(u,1.02);
           a[1]-=.2;b[1]-=.17;
           rail(grade===2?foot:oak,a,b,.075,.085,.69);
+          if(close){
+            // Half-round pan ends catch a broken line of moonlight on the drip.
+            const tip=pos(u,1),back=pos(u,.76);
+            const rim=(p,dx,dy,dz)=>[p[0]+dx,p[1]+dy,p[2]+side*dz];
+            const l=rim(tip,-.076,-.023,.088),r=rim(tip,.076,-.023,.088),
+              t=rim(tip,0,.071,.088),v=rim(tip,0,-.096,.088),b=rim(back,0,.073,0);
+            face(roofMat,l,t,b,rim(back,-.077,-.022,0),1.26,.036,.29);
+            face(roofMat,t,r,rim(back,.077,-.022,0),b,1.4,.036,.29);
+            face(roofMat,l,v,r,t,1.74,.049,.048);
+          }
+        }
+        if(close)for(const d of [-1,1]){
+          const a=pos(d,1),b=[a[0]+d*.235,a[1]+.189,a[2]+side*.116],c=[b[0]+d*.1,b[1]+.234,b[2]+side*.065];
+          rail(slate,a,b,.167,.142);
+          rail(slate,b,c,.114,.102);
+          if(hero){
+            rail(metal,[b[0],b[1]+.083,b[2]],c,.127,.056);
+            box(metal,c[0],c[1]+.091,c[2],.098,.128,.098);
+          }
+          // Infill under the hip, terminating inside the front and back walls.
+          if(!hero)for(let j=0;j<rows;j++){
+            const p=pos(d,j/rows),q=pos(d,(j+1)/rows);
+            const r=[p[0],y-.023,p[2]],s=[q[0],y-.023,q[2]];
+            if(d*side>0)face(ash,p,q,s,r,.67);else face(ash,r,s,q,p,.67);
+          }
         }
       }
     }
     const top=rise+y+lift*.08;
     box(slate,x,top+.062,z,w*(1-shrink)+.12,.19,.225);
+    if(hero){
+      box(foot,x,top+.17,z,w*(1-shrink)+.08,.052,.265,.84);
+      for(let i=-3;i<=3;i++)box(slate,x+i*w*.093,top+.207,z,.091,.15,.287);
+    }
     if(grade)for(const side of [-1,1]){
       const edge=x+side*half*(1-shrink);
       rail(slate,[edge-side*.25,top+.13,z],[edge+side*.18,top+.355,z],.205,.147);
@@ -254,20 +345,23 @@ export function market(k){
         box(foot,x+d*.25,h*.51,.467,.071,h-1.91,.091,.76);
         box(foot,x+d*.15,h*.51,.475,.032,h-2.07,.038,.76);
       }
-      for(let j=0;j<6;j++)box(foot,x,.96+j*.53,.481,.063,.268,.038,.59);
+      for(let j=0;j<6;j++){
+        const y=.96+j*.53;
+        for(const d of [-1,1]){
+          rail(metal,[x,y-.188,.488],[x+.121*d,y,.488],.028,.051,.87);
+          rail(metal,[x+.121*d,y,.488],[x,y+.188,.488],.028,.051,.87);
+        }
+      }
       for(let y of [.27,.57,h-2.56,h-.21])box(foot,x,y,0,1.11,.195,1.09);
       for(let d of [-1,1])box(slate,x+d*.34,(h-.7)*.5,.44,.072,h-2.03,.08);
     }
     for(let i=0;i<3;i++){
-      const y=5.91+1.64*i,w=[18.4,12.14,7.88][i];
-      const inside=[4.37,2.47,0][i],outside=[8.04,5.36,3.22][i];
+      const y=5.91+1.78*i,w=[18.4,12.14,7.88][i];
+      const outside=[8.04,5.36,3.22][i];
       if(i===0){
         box(foot,0,5.275,0,7.372,.859,.698,.68);
         box(ash,0,5.272,.361,6.996,.553,.075,.61);
-        for(let a=-4;a<=4;a++)for(const d of [-1,1]){
-          rail(foot,[a*.741+d*.332,5.099,.423],[a*.741,5.38,.423],.062,.076,.74);
-          rail(foot,[a*.741+d*.21,5.127,.423],[a*.741,5.272,.423],.033,.043,.57);
-        }
+        for(let a=-1;a<=1;a++)transom(5,a*2.306,5.255,.412,2.256,.466);
         for(const side of [-1,1]){
           const x=side*5.8;
           for(const a of [-1,1])box(ash,x+a*1.36,3.61,.316,.114,2.177,.113);
@@ -280,31 +374,51 @@ export function market(k){
         sign(5,0,3.73,.25,4.62,1.51);
         for(const d of [-1,1]){
           box(foot,0,3.73+d*.898,0,7.53,.152,.52,.71);
-          box(ash,d*2.87,3.73,.23,.074,1.64,.125);
+          box(ash,d*2.96,3.73,.23,1.098,1.561,.116);
+          box(post,d*2.96,3.73,.3,.859,1.399,.036);
+          for(const s of [-1,1]){
+            const cx=d*2.96;
+            box(metal,cx+s*.496,3.73,.307,.036,1.51,.031);
+            rail(metal,[cx,3.133,.322],[cx+s*.337,3.707,.322],.036,.061);
+            rail(metal,[cx+s*.337,3.707,.322],[cx,4.281,.322],.036,.061);
+            rail(ash,[d*3.602,2.018+s*.121,.07],[d*2.637,2.733+s*.121,.07],.294,.174);
+          }
+          box(metal,d*2.96,3.73,.332,.163,.153,.051);
         }
       }else{
-        box(foot,0,y-1.57,0,2*inside+.58,1.73,.85,.81);
-        box(slate,0,y-1.47,.417,inside*1.74+.12,1.14,.086);
-        for(const side of [-1,1]){
-          box(foot,side*(inside+.078),y-1.375,0,.278,1.445,1.028,.72);
-          box(foot,side*(inside+.138),y-1.089,0,.452,.121,1.115,.76);
+        // Recessed timber gallery carries the next eave on real posts.
+        const span=i===1?4.84:2.847,n=i===1?9:5;
+        box(ash,0,y-1.397,0,2*span,1.459,1.76,.7);
+        for(let j=0;j<n;j++){
+          const x=((j+.5)/n*2-1)*span;
+          panel(litWindows[j===i?1:0],x,y-1.337,.897,2*span/n-.154,.786);
+          for(const d of [-1,1])box(post,x+d*span/n,y-1.354,.931,.104,1.423,.217,.87);
         }
+        box(oak,0,y-1.767,.937,2*span+.178,.145,.215);
+        box(metal,0,y-1.683,1.025,2*span+.153,.027,.055);
       }
-      for(const side of [-1,1]){
-        const len=outside-inside;
-        box(foot,side*(inside+len*.5),y-.89,0,len+.36,.36,.87,.93);
-        for(let j=0;j<Math.floor(len/.75);j++){
-          const x=side*(inside+.39+j*.78);
-          for(let n=0;n<3;n++)box(slate,x,y-.65+.167*n,0,.24+.166*n,.185,.65+.59*n);
+      const reach=outside-.121, n=i===0?14:i===1?10:6;
+      box(post,0,y-.89,0,reach*2+.53,.278,1.287,.83);
+      for(const side of [-1,1])box(metal,0,y-.89+side*.127,.652,reach*2+.51,.039,.046);
+      for(let j=0;j<=n;j++){
+        const x=reach*(2*j/n-1);
+        for(let step=0;step<3;step++){
+          box(step===1?post:ash,x,y-.68+.171*step,0,.222+.179*step,.179,1.388+.395*step);
+          box(step===1?oak:foot,x,y-.68+.171*step,.719+.197*step,.146+.084*step,.118,.08,.86);
         }
+        for(const d of [-1,1])rail(oak,[x,y-.645,.791],[x+d*.447,y-.311,.902],.19,.093,.93);
       }
-      if(i>0)box(foot,0,y-.91,0,2*inside+.22,.37,.99);
-      roof(0,y,0,w,3.05-i*.12,.68,.685,2);
+      roof(0,y,0,w,3.05-i*.12,.825,.58,2);
     }
     for(const side of [-1,1]){
       box(ash,side*3.18,2.816,.488,.88,.091,.11);
       box(ash,side*2.925,2.583,.488,.03,.441,.03);
-      lantern(side*2.925,2.02,.488,.237,1.31);
+      lantern(side*2.925,2.127,.488,.176,1.24);
+      const x=side*7.575;
+      box(ash,x,4.814,1.011,.137,.141,1.427);
+      box(ash,x,4.562,1.585,.029,.491,.029);
+      rail(ash,[x,4.117,.493],[x,4.795,1.366],.086,.112);
+      lantern(x,4.119,1.585,.19,1.18);
     }
   }
   gate();flush('北岸铺面');
@@ -336,7 +450,7 @@ export function market(k){
     }
     for(const s of [-1,1])box(oak,s*(w-.13)/2,y+.89,z-.45,.099,.081,.91);
   }
-  function sunshade(x,y,z,w,d,n){
+  function sunshade(x,y,z,w,d,n,braceDrop=1.61){
     // Faded bolt cloth, tied high at its back and sagging between two horns.
     const sections=10;
     const path=(u,t)=>[x+(u-.5)*w,y-.63*t-.12*Math.sin(Math.PI*t)-.16*Math.sin(u*Math.PI)+.018*Math.sin(13*u),z+t*d];
@@ -350,7 +464,7 @@ export function market(k){
     for(const s of [-1,1]){
       const X=x+s*w*.498;
       rail(oak,[X,y-.04,z],[X,y-.695,z+d+.07],.048,.073);
-      rail(ash,[X,y-1.61,z],[X,y-.723,z+d*.96],.064,.073);
+      rail(ash,[X,y-braceDrop,z],[X,y-.723,z+d*.96],.064,.073);
     }
   }
   function shop(i){
@@ -369,15 +483,37 @@ export function market(k){
     sign(i,0,3.51,-4.441,i===3?1.45:2.137,.474);
     for(const d of [-1,1]){
       const edge=width/2-.06,px=d*2.642;
+      const begin=i===3?.865:1.192;
+      transom(i,(begin+2.633)*d/2,3.51,-4.526,2.633-begin,.383);
       box(lime,d*edge,1.77,-6.244,.136,3.54,3.016,.68);
       box(ash,d*edge,1.028,-6.25,.17,.194,3.065);
       box(ash,d*edge,.166,-6.25,.17,.312,3.065);
+      // Replace the bare plaster behind the folded leaves with a recessed
+      // window. The opening stays behind the front line of the columns.
+      const inner=d*(edge-.112);
+      for(let t=0;t<7;t++)
+        box(i===4?ash:post,inner,.629,-4.965-t*.406,.081,.656,.395,.58+.176*Math.cos(i+t));
+      const glass=(u,y)=>[inner,y,-6.78+d*u];
+      face(litWindows[[1,2,1,1,0][i]],glass(-.655,1.267),glass(.655,1.267),glass(.655,2.754),glass(-.655,2.754));
+      for(let t of [-1,1]){
+        box(oak,inner,2.013,-6.78+t*.701,.142,1.667,.084);
+        box(post,inner,2.013+t*.793,-6.78,.167,.089,1.485);
+      }
       box(post,px,1.87,-4.84,.23,3.74,.259);
       box(foot,px,.153,-4.84,.375,.307,.394);
       box(slate,px,.329,-4.84,.316,.089,.354);
       box(metal,px,.423,-4.84,.252,.039,.277);
+      box(ash,px,.474,-4.84,.257,.053,.292);
+      for(let t of [-1,1])box(oak,px+t*.101,1.691,-4.705,.019,2.369,.024,.98);
       box(oak,px,3.132,-4.84,.381,.166,.342);
       box(ash,px,3.263,-4.84,.517,.1,.385);
+      for(let height of [.527,2.881]){
+        box(metal,px,height,-4.84,.252,.022,.277);
+        box(ash,px,height+.061,-4.84,.272,.094,.315);
+        for(let t of [-1,1])box(metal,px+t*.081,height+.062,-4.68,.024,.022,.018);
+      }
+      rail(oak,[px,2.732,-4.771],[px-d*.574,3.184,-4.771],.153,.087);
+      rail(ash,[px,2.614,-4.81],[px,3.362,-3.678],.131,.103);
       box(post,d*edge,1.8,-4.825,.126,3.6,.18);
       box(ash,d*edge,3.362,-5.312,.143,.135,4.686);
       rail(post,[d*edge,2.524,-4.81],[d*edge,3.327,-3.263],.118,.117);
@@ -388,6 +524,12 @@ export function market(k){
         for(let y of [.216,1.14,2.896])box(oak,x-.049*d,y,z,.041,.078,.605);
         for(let t=0;t<5;t++)box(ash,x-.05*d,1.99,z-.214+.107*t,.04,1.693,.031);
         for(let y of [1.33,2.697])box(metal,x-.07*d,y,z-.18,.022,.033,.232);
+        box(ash,x-.05*d,.666,z,.036,.771,.458,.86);
+        box(oak,x-.067*d,.666,z,.022,.684,.393,.68);
+        for(let t of [-1,1]){
+          box(metal,x-.082*d,.669+t*.305,z,.018,.016,.312,.83);
+          box(metal,x-.082*d,.669,z+t*.155,.018,.625,.014,.8);
+        }
       }
       for(let j=0;j<4;j++)box(ash,px,3.58,-4.758+j*.294,.243+.24*j,.12,.133);
     }
@@ -412,10 +554,11 @@ export function market(k){
       box(ash,gapX,1.799,-6.566,.564,3.598,.123,.57);
       for(let j=0;j<5;j++)box(post,gapX-.224+j*.112,1.422,-6.485,.102,2.844,.044,.54+.14*Math.sin(j*21.6));
     }
-    if(i===2)sunshade(.11,3.313,-4.528,5.179,1.591,.84);
+    if(i===2)sunshade(.11,3.313,-4.528,5.179,1.591,.84,1.124);
     for(const d of [-1,1]){
-      const x=d*(i===2?2.792:2.209),z=i===2?-3.772:-3.615;
-      const y=[2.603,2.791,2.367,2.825,2.588][i]+d*.035;
+      const x=d*(i===2?2.96:2.209),z=i===2?-3.832:-3.615;
+      // Clear the canopy edge and the tallest actor even at the tassel tip.
+      const y=[2.869,2.791,2.689,2.825,2.758][i]+d*.035;
       const r=i===4?.188:.226,long=i===0||i===4?1.49:.898;
       box(ash,x,3.469,-4.058,.092,.119,1.437);
       rail(oak,[x,3.457,-3.759],[x,3.858,-4.348],.076,.072);
@@ -426,7 +569,7 @@ export function market(k){
       const x=i===1?2.623:-2.632;
       box(ash,x,height-.182,-4.007,.097,.11,1.801);
       box(ash,x,height-1.165,-3.233,.032,2.03,.032);
-      for(let j=0;j<3;j++)lantern(x,height-.526-.579*j,-3.233,.199,1.058,false);
+      for(let j=0;j<2;j++)lantern(x,height-.83-.712*j,-3.233,.168,1.37,false);
     }
   }
   for(let i=0;i<5;i++)shop(i);
@@ -456,9 +599,15 @@ export function market(k){
   vendor(-4.468);vendor(32.619);
   flush('对岸');
   function facade(x,z,angle,w,layers,detail){
+    // The dyer's tall drying loft and the smaller warehouse across from it
+    // turn their gable ends to the arriving boat. Their upper floors project
+    // over the service passage on posts, leaving the stall below in shadow.
+    const loft=detail&&((angle&&x>-5&&x<0)||(!angle&&x>-15&&x< -11));
+    const gallery=loft?(angle?2.606:1.856):0;
     frame(x,z,angle);
-    const h=layers*2.943+range(.41,.98),d=range(4.74,6.82),tone=range(.53,.96);
-    box(pick([lime,lime,oak,post,foot]),0,h*.5,-d*.5,w,h,d,tone);
+    const rise=loft?(angle?2.28:1.82):detail?.43*Math.sin(x*4.64):0;
+    const h=layers*2.943+range(.41,.98)+rise,d=range(4.74,6.82),tone=range(.53,.96);
+    box(pick([lime,ash,oak,post,foot]),0,h*.5,-d*.5,w,h,d,tone*.61);
     if(detail){
       box(slate,0,.29,0,w,.569,.32);
       box(ash,0,.685,.146,w+.07,.12,.197,.806);
@@ -488,10 +637,11 @@ export function market(k){
       for(let j=0;j<n;j++){
         const xx=w*((j+.5)/n-.5);
         const state=pick([0,0,0,1,1,2,2,3]);
+        if(loft&&level>0)continue;
         if(detail)shutter(xx,y,.035,1.192,1.491,state,false);
         else panel(litWindows[state],xx,y,.052,1.167,1.363);
       }
-      if(detail&&level===1&&rnd()>.346)balcony(w-.256,y-1.478,.844);
+      if(detail&&level===1&&rnd()>.346&&!loft)balcony(w-.256,y-1.478,.844);
     }
     if(detail){
       for(let d of [-1,1]){
@@ -510,21 +660,75 @@ export function market(k){
           }
         }
         if(rnd()>.22){
+          const length=range(.91,1.42);
+          if(Math.sin(x*2.136+d*1.7)<-.13)continue;
           box(ash,px,3.158,.914,.122,.106,1.961);
           box(ash,px,2.871,1.926,.029,.591,.029);
-          lantern(px,2.431,1.926,.221,range(.91,1.42),Math.abs(x-12)<34);
+          lantern(px,2.431,1.926,.192,length,Math.abs(x-12)<34);
         }
       }
       if(rnd()>.47)sunshade(0,3.059,.128,w-.76,1.423,range(.42,1.02));
       else roof(0,2.94,0,w+.223,3.569,.453,.3);
     }
-    roof(0,h,-d*.5,w+.62,d+2.68,range(.948,1.504),range(.293,.59),detail&&Math.abs(x)<35?1:0);
+    const pitch=range(.948,1.504),kick=range(.293,.59);
+    if(!loft){
+      roof(0,h,-d*.5,w+.62,d+2.68,pitch,kick,detail&&Math.abs(x)<35?1:0);
+      return;
+    }
+    const bay=w-.224;
+    box(post,0,(h+3.17)/2,gallery*.5,bay,h-3.17,gallery,.69);
+    box(ash,0,3.179,gallery/2,bay+.13,.217,gallery+.248);
+    for(let j=-2;j<=2;j++){
+      const sx=j*(bay-.238)/4;
+      box(ash,sx,1.672,gallery-.227,.157,3.344,.18);
+      box(foot,sx,.221,gallery-.227,.29,.442,.308);
+      rail(oak,[sx,2.023,gallery-.231],[sx,3.064,gallery+.753],.158,.132,.68);
+      box(post,sx,(h+3.21)*.5,gallery,.136,h-3.21,.183,.64);
+      if(j!==2){
+        shutter(sx+(bay-.238)/8,4.71,gallery+.041,1.241,1.549,j===0?2:0);
+        shutter(sx+(bay-.238)/8,h-1.129,gallery+.041,1.123,1.34,j===0?2:j===1?3:0);
+      }
+    }
+    for(let a of [3.211,5.851,h-.14])box(ash,0,a,gallery,bay+.106,.181,.259);
+    roof(0,3.163,gallery-.111,bay+.713,2.276,.439,.186);
+    // The front wall of this frame faces east. The taller side lights sit
+    // above the roofline of the neighbouring house.
+    const mid=z-Math.cos(angle)*(d-gallery)/2,half=(d+gallery)*.5;
+    frame(x+bay*.5,mid,Math.PI*.5);
+    for(let j=-4;j<=4;j++)box(post,j*half*.241,(h+3.187)/2,.013,.134,h-3.187,.135,.56);
+    for(let j of [3.3,5.972,h-.222])box(ash,0,j,.017,half*2,.158,.179);
+    const a=(angle?1:-1)*(half-1.277);
+    shutter(a,4.762,.069,1.786,1.286,2,true);
+    shutter(a,h-1.427,.085,1.813,1.218,3,true);
+    box(oak,a,5.638,.675,.111,.087,1.354);
+    rail(ash,[a,4.867,.131],[a,5.566,1.147],.089,.092);
+    box(ash,a,5.368,1.276,.021,.56,.021);
+    lantern(a,4.847,1.276,.184,1.384);
+    frame(x,mid,Math.PI*.5);
+    roof(0,h,0,half*2+1.399,w+1.351,1.394,.257,1);
   }
   // Secondary embankment, descending washing steps, occasional mooring piles.
   function quay(a,b,z,side){
     frame((a+b)*.5,z,side);
-    box(foot,0,-1.081,-6.073,b-a,2.125,12.15,.75);
-    for(let j=0;j<4;j++)box(slate,0,-.088-j*.367,0,b-a,.141,.152,.72);
+    box(foot,0,-1.081,-6.073,b-a,2.125,12.15,.49);
+    // Staggered stretchers with a water-darkened bottom course. Only the
+    // near 80 m need individual returns behind the coping stones.
+    for(let j=0;j<4;j++){
+      const y=-.165-j*.348;
+      const start=Math.max(a,-40),end=Math.min(b,40);
+      for(let l=start;l<end;){
+        const s=Math.sin(l*5.61+j*8.1);
+        let span=1.198+.273*s;
+        if(l+span>end-.46)span=end-l;
+        const L=l-(a+b)*.5+.009,R=L+span-.018,F=.069+.019*Math.cos(l*4+j);
+        const A=[L,y-.162,F],B=[R,y-.162,F],C=[R,y+.162,F],D=[L,y+.162,F];
+        face(foot,A,B,C,D,(.75-.134*j)*(1+.217*s),span*.64,.29,l*.46,j*.21);
+        face(slate,[L,y-.162,0],A,D,[L,y+.162,0],.48,.048,.297);
+        face(slate,B,[R,y-.162,0],[R,y+.162,0],C,.48,.048,.297);
+        face(foot,D,C,[R,y+.162,0],[L,y+.162,0],.56,.85,.052);
+        l+=span;
+      }
+    }
     for(let x=a+1;x<b-1;x+=1.428)box(foot,x-(a+b)*.5,-.071,-.29,1.409,.162,.766,.61+.16*Math.sin(x*17));
     for(let x=a+3.813;x<b-1;x+=range(7.1,13)){
       frame(x,z,side);
@@ -553,7 +757,7 @@ export function market(k){
     const height=2.21*r*(j%4===0?1.41:.91);
     const p=(u,h)=>[x+r*(h===1?1:.55)*Math.sin(u*tau/6),y+(h-1)*height/2,z+r*(h===1?1:.55)*Math.cos(u*tau/6)];
     for(let a=0;a<6;a++)for(let h=0;h<=1;h++)
-      face(lampMat,p(a,h),p(a+1,h),p(a+1,h+1),p(a,h+1),1+(j%5)*.24,1/6,.5,a/6,h*.5);
+      face(lampMat,p(a,h),p(a+1,h),p(a+1,h+1),p(a,h+1),.57+.24*Math.sin(x+y*3+j+z*.265),1/6,.5,a/6,h*.5);
     return height;
   }
   function catenary(a,b,dip,ties,lit=true){
@@ -561,7 +765,7 @@ export function market(k){
     for(let j=0;j<ties;j++){
       const l=at(j/ties),r=at((j+1)/ties);
       rail(ash,l,r,.026,.029);
-      if(!lit||!j)continue;
+      if(!lit||!j||Math.sin(a[0]*17.23+j*2.67+a[2]*.9)<.34)continue;
       const [x,y,z]=l,h=.208+.096*Math.sin(j*.879);
       const radius=.121+.031*Math.sin(j*1.799+a[0]);
       const size=shade(x,y-h-radius,z,radius,j);
@@ -579,11 +783,11 @@ export function market(k){
       box(ash,x,y,-.219,.094,.096,1.69);
       rail(ash,[x,y-.822,-.357],[x,y-.073,.423],.079,.067);
       const top=[x,y,.497];
-      if(last)catenary(last,top,.647+.19*Math.cos(i*1.434),Math.ceil(Math.abs(last[0]-x)*.84));
+      if(last)catenary(last,top,.647+.19*Math.cos(i*1.434),Math.ceil(Math.abs(last[0]-x)*.84),i%3===0);
       last=top;
-      if(i%2===0){
-        box(ash,x,y-.956,.353,.026,1.93,.026);
-        for(let j=0;j<3;j++)shade(x,y-.41-j*.676,.357,.211,2);
+      if(i%3===1&&Math.abs(pos-9.67)>.2){
+        box(ash,x,y-.438,.353,.026,.891,.026);
+        lantern(x,y-.829,.357,.202,1.38);
       }
     }
   }
@@ -595,14 +799,57 @@ export function market(k){
     for(const z of [-.32,17.288])box(ash,x,2.054,z,.122,4.108,.135);
     catenary([x,4.033,-.32],[x,4.033,17.288],.916,14);
   }
+  // Projecting signs read in both directions along the towpath. Their reverse
+  // faces use their own UVs, so the return walk never shows a mirrored glyph.
+  const textile=paper(1280,384,(c,w,h)=>{
+    for(let i=0;i<5;i++){
+      c.save();c.translate(i*256,0);
+      c.fillStyle=['#295053','#79442c','#255052','#4c3930','#6d2420'][i];
+      c.fillRect(0,0,256,h);
+      c.strokeStyle='#b6975f';c.lineWidth=5;c.strokeRect(14,18,228,h-36);
+      c.lineWidth=2;c.strokeRect(22,25,212,h-50);
+      for(let y of [64,320])for(let j=-3;j<=3;j++){
+        c.beginPath();c.moveTo(128+j*24,y-10);c.lineTo(140+j*24,y);
+        c.lineTo(128+j*24,y+10);c.lineTo(116+j*24,y);c.closePath();c.stroke();
+      }
+      c.fillStyle='#eed49c';c.textAlign='center';c.textBaseline='middle';
+      c.font='bold 173px "Noto Serif CJK SC","STKaiti","KaiTi",serif';
+      c.fillText('渡饭梦秤当'[i],128,196,198);
+      c.fillStyle='#1c0d0f42';
+      for(let j=0;j<256;j+=4)c.fillRect(j,0,1,h);
+      for(let j=0;j<h;j+=3)c.fillRect(0,j,256,1);
+      c.restore();
+    }
+  });
+  const flag=new T.MeshStandardMaterial({map:textile,emissiveMap:textile,emissive:0xffbea2,roughness:.91,vertexColors:true});
+  function streamer(i,x,z){
+    box(ash,x,3.382,z-.79,.081,.088,2.548);
+    for(const d of [-1,1]){
+      box(metal,x,3.375,z+.334*d,.106,.103,.045);
+      box(cloth,x,3.31,z+.231*d,.046,.181,.073);
+      // Short folds in the warped hem. Bottom corners clear y=2.17 m.
+      const p=(u,t)=>{
+        const f=d===1?u:1-u;
+        return [x+d*.003+.036*Math.cos(f*15+i)*(.16+t)+.068*t*t,
+          3.253-t*(.998+.052*Math.sin(f*5+i)),z+(.5-f)*.631+.04*t*t];
+      };
+      for(let j=0;j<12;j++)for(let n=0;n<3;n++){
+        const u=j/12,v=u+1/12,a=n/3,b=(n+1)/3;
+        face(flag,p(u,b),p(v,b),p(v,a),p(u,a),1+.26*Math.sin((d===1?u:1-u)*15+i),.198/12,.996/3,.001+.2*i+.198*u,.002+.996*(1-b));
+      }
+    }
+  }
   // Shorter drops break the bay rhythm above the eaves of the five main shops.
   for(let i=0;i<5;i++){
     const x=i*7;
     frame(x,0);
-    const side=i%2?1:-1,z=i===2?-3.75:-3.241;
-    box(ash,side*2.93,3.366,-4.36,.117,.116,2.471);
-    box(ash,side*2.93,2.823,z,.021,1.085,.025);
-    for(let j=0;j<3;j++)shade(side*2.93,3.14-.45*j,z,.162,j+1);
+    const side=i%2?1:-1,z=i===3?-2.892:-3.241;
+    if(i===0||i===3||i===4)streamer(i,side*2.93,z);
+    else{
+      box(ash,side*2.93,3.366,-4.36,.117,.116,2.471);
+      box(ash,side*2.93,2.823,z,.021,1.085,.025);
+      for(let j=0;j<3;j++)shade(side*2.93,3.14-.406*j,z,.156,j+1);
+    }
   }
   // Timber crates, loading racks, cloth banners and partially covered stalls.
   function baggage(x,z,w){
@@ -623,8 +870,10 @@ export function market(k){
       box(post,u,h*.5,-.684,.087,h,.102);
       box(post,u,(h-.538)*.5,.61,.084,h-.538,.106);
       rail(post,[u,h-.963,-.67],[u,h-.602,.553],.069,.102);
-      box(ash,u-.228*d,h-.927,.867,.023,.548,.023);
-      shade(u-.228*d,h-1.153,.865,.184,idx);
+      if(d===(idx%2?1:-1)&&idx%4!==0){
+        box(ash,u-.228*d,h-.927,.867,.023,.548,.023);
+        lantern(u-.228*d,h-1.151,.865,.158,.92+.11*(idx%5),false);
+      }
     }
     box(ash,0,h,-.665,w+.372,.1,.145);
     box(ash,0,h-.619,.599,w+.259,.101,.117);
@@ -645,6 +894,74 @@ export function market(k){
   }
   [-18.1,-14.1,-7.2,-1.43,6.23,11.96,21.19,29.63,37.06].forEach((x,i)=>stand(x,18.639,Math.PI,i));
   for(const [j,x] of [-19.42,-8.76,37.661,44.2].entries())stand(x,-1.648,0,j);
+  // The working bank faces the players. Piles extend below the lowest tide,
+  // and each lashing follows the lean and taper of its own trunk.
+  frame(0,0);
+  function pile(x,z,h,r,dx,dz){
+    const footY=-2.19,n=10;
+    function around(i,y,rise=0){
+      const t=(y-footY)/(h-footY),a=i*tau/n;
+      const radius=r*(1.08-.18*t+.056*Math.sin(3*a+x)+.034*Math.cos(4*a))+rise;
+      return [x+t*dx+radius*Math.sin(a),y,z+t*dz+radius*Math.cos(a)];
+    }
+    const collar=(h>.95?.544:h-.165);
+    const heights=[footY,-.85,-.44,collar-.144,collar,h-.051,h];
+    for(let i=0;i<n;i++){
+      for(let j=0;j<heights.length-1;j++){
+        const a=heights[j],b=heights[j+1];
+        face(post,around(i,a),around(i+1,a),around(i+1,b),around(i,b),
+          [.18,.32,.49,.31,.56,.89][j]*(1+.18*Math.sin(i*7+x)),.087,b-a,.087*i,a);
+      }
+      if(i%2===0)face(oak,around(i,h),around(i+1,h),around(i+2,h),[x+dx,h,z+dz],.88);
+      for(let j=0;j<4;j++){
+        const y=collar-.147+.038*(i/n+j);
+        face(cloth,around(i,y,.009),around(i+1,y+.0038,.009),around(i+1,y+.036,.009),around(i,y+.033,.009),.42+.08*Math.sin(j*8+.73*i),.134,.033);
+      }
+    }
+    return [x+dx,h,z+dz];
+  }
+  for(const [x,z,h,r,dx,dz] of [
+    [10.11,16.12,.658,.127,-.137,-.062],[9.73,16.21,.418,.087,.193,-.033],
+    [8.32,16.17,.299,.086,-.087,.116],[7.36,16.48,.823,.117,.076,-.24],
+    [1.18,16.39,.611,.133,.093,-.134],[-.127,16.73,.387,.083,.166,-.191],
+    [-4.212,16.24,.491,.107,-.07,.23],[-7.883,16.54,.589,.138,.158,.098],
+    [-8.82,.43,.583,.122,.158,.098],[-10.158,.755,.277,.087,.034,-.144]
+  ])pile(x,z,h,r,dx,dz);
+  catenary([9.974,.443,16.061],[7.436,.587,16.24],.304,11,false);
+  catenary([7.436,.587,16.24],[6.263,.92,17.882],.218,9,false);
+  catenary([1.273,.435,16.256],[.039,.141,16.539],.124,7,false);
+  // Two drying racks above the quay. Worn fabric is held only at the
+  // corners and lifted away from the wood by the river breeze.
+  const sailcloth=surface(0x754234,.93,0,'cloth');
+  sailcloth.side=T.DoubleSide;
+  function dryingRack(x,z,height,span,fall,rake){
+    const start=pile(x,z,height,.087,-.496,-.693);
+    const end=[start[0]-span,start[1]+rake,start[2]-.87];
+    const line=(t)=>start.map((a,i)=>a+(end[i]-a)*t);
+    const lower=[x-.297,height-1.121,z-.4];
+    rail(oak,line(-.324),line(1.081),.078,.089,.92);
+    rail(post,lower,line(.391),.096,.121,.77);
+    catenary(line(-.249),line(.963),.139,9,false);
+    for(let u of [.154,.824]){
+      const [X,Y,Z]=line(u);
+      box(cloth,X,Y-.036,Z,.049,.239,.098,.59);
+    }
+    const warp=(u,t)=>{
+      const [X,Y,Z]=line(.154+.67*u),bow=Math.sin(u*Math.PI);
+      const fold=.61*Math.sin(u*13.34+1.42*t)+.36*Math.cos(u*24.3-.82*t);
+      return [X-.164*t*t+.082*fold*t,Y-.139-.234*bow-t*(fall+.245*fold-.13*u),Z-.248*bow-.107*fold-.167*t*t];
+    };
+    for(let j=0;j<7;j++)for(let i=0;i<18;i++){
+      const a=i/18,b=a+1/18,c=j/7,d=c+1/7;
+      face(sailcloth,warp(a,d),warp(b,d),warp(b,c),warp(a,c),.61+.155*Math.sin(i*.763)-j*.027,.084,.21,i*.084,c);
+      if(j===6||i===0||i===17)rail(ash,warp(a,d),warp(b,d),.019,.016,.8);
+    }
+    const [X,Y,Z]=line(-.25);
+    box(ash,X,Y-.245,Z,.018,.532,.019);
+    lantern(X,Y-.664,Z,.181,1.27);
+  }
+  dryingRack(8.83,16.914,4.463,2.25,1.12,-.218);
+  dryingRack(.559,16.793,3.381,1.93,.61,.271);
   for(const angle of [0,Math.PI]){
     frame(0,angle?17:0,angle);
     let previous;
@@ -668,6 +985,38 @@ export function market(k){
   flush('远巷');
   row(-69,74,28.83,Math.PI,false);
   row(-69,74,-12.47,0,false);
+  // Beyond the gate the stone bridge is framed by two staggered landings.
+  // All piles land in the bed, with >6 m of clear channel between the piers.
+  function landing(x,side,length){
+    frame(x,side?17:0,side?Math.PI:0);
+    box(ash,0,-.28,length/2,3.414,.23,length);
+    for(let j=-4;j<=4;j++)box(oak,j*.368,-.087,length*.5,.357,.164,length,.69);
+    box(post,0,.415,length-1.586,2.852,1.195,2.37,.63);
+    box(ash,0,1.731,length-2.693,2.895,1.878,.106);
+    for(const d of [-1,1]){
+      for(let a of [length-2.657,length-.34]){
+        box(post,1.485*d,.217,a,.173,4.817,.178);
+        box(metal,1.485*d,.15,a,.202,.067,.212,.87);
+      }
+      box(post,1.485*d,-.593,.411,.173,3.104,.178);
+      box(oak,1.485*d,.891,(length-2.246)*.5,.102,.097,length-3.068);
+      box(post,1.49*d,2.548,length-1.525,.192,.211,3.175);
+      rail(ash,[1.485*d,1.825,length-.34],[.921*d,2.44,length-.34],.108,.145);
+      for(let j=0;j<2;j++){
+        const z=length-1.045-j*1.144;
+        const pane=(u,v)=>[1.433*d,v,z-d*u];
+        face(litWindows[2+j],pane(-.474,1.07),pane(.474,1.07),pane(.474,2.239),pane(-.474,2.239));
+        panel(litWindows[2+j],d*(.326+.663*j),1.673,length-2.624,.59,1.3);
+      }
+      box(ash,d*1.17,2.016,length-.221,.026,.889,.026);
+      lantern(d*1.17,1.496,length-.221,.249,1.19,false);
+    }
+    box(post,0,2.453,length-.34,3.218,.183,.186);
+    box(oak,0,1.028,length-.422,3.193,.088,.331);
+    roof(0,2.639,length-1.47,4.371,3.892,.664,.251);
+  }
+  landing(-29.84,false,5.214);
+  landing(-23.57,true,5.17);
   // A raised, segmental stone bridge closes the vista without sealing the channel.
   for(const x of [-38.62,47.51]){
     frame(x,8.5,x<0?Math.PI*.5:-Math.PI*.5);
@@ -742,9 +1091,10 @@ export function market(k){
     if(last===stamp)return;
     last=stamp;
     const warmth=s.day?.017:s.closed?.25:1;
-    litWindows.forEach((m,i)=>m.emissiveIntensity=[.014,.16,.89,1.84][i]*warmth);
-    lampMat.color.set(s.day?0xb6a08d:s.closed?0xbe8050:0xffbb6e).multiplyScalar(s.day?1:s.closed?1.58:3.45);
-    ink.emissiveIntensity=s.day?.019:s.closed?.166:.38;
-    spill.forEach(g=>{g.visible=!s.day;g.material.opacity=s.closed?.186:.633});
+    litWindows.forEach((m,i)=>m.emissiveIntensity=[.006,.055,.39,1.55][i]*warmth);
+    lampMat.color.set(s.day?0xdfbb98:s.closed?0xc69e72:0xffca92).multiplyScalar(s.day?1:s.closed?.84:1.78);
+    ink.emissiveIntensity=s.day?.019:s.closed?.054:.113;
+    flag.emissiveIntensity=ink.emissiveIntensity*.56;
+    spill.forEach(g=>{g.visible=!s.day;g.material.opacity=s.closed?.073:.318});
   };
 }

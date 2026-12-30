@@ -1,13 +1,17 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>梦境集市 · 织梦 | 人间乐园</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
-<link rel="stylesheet" href="scene.css">
+<title>梦境集市 · 织梦 R3 | 人间乐园</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js","./acoustics.js":"./acoustics.js?v=3","./company.js":"./company.js?v=3","./finish.js":"./finish.js?v=3","./fleet.js":"./fleet.js?v=3","./kit.js":"./kit.js?v=3","./market.js":"./market.js?v=3","./plan.js":"./plan.js?v=3","./props.js":"./props.js?v=3","./raster.js":"./raster.js?v=3","./river.js":"./river.js?v=3","./route.js":"./route.js?v=3","./rules.js":"./rules.js?v=3","./shots.js":"./shots.js?v=3","./speed.js":"./speed.js?v=3","./stage.js":"./stage.js?v=3"}}</script>
+<link rel="stylesheet" href="scene.css?v=3">
 <script>if(top!==self)document.documentElement.classList.add('embedded');function failed(error){const p=document.getElementById('loading'); if(!p)return;p.hidden=false;p.innerText='场景加载中断 · '+error+'\n请通过 HTTP 打开，并检查浏览器的画布支持。';if(self!==top)parent.postMessage({type:'ep06-fail',reason:String(error)},location.origin)}
 window.addEventListener('error',e=>{if(e.message)failed(e.message)});window.addEventListener('unhandledrejection',e=>failed(e.reason));</script>
 </head><body><canvas id="view" tabindex="0" aria-label="梦境集市三维场景"></canvas>
 <div id="loading">渡灯将明　·　搭建两岸与河心双舟</div>
 <header class="native"><b>梦境集市</b><select id="lens" aria-label="选择机位"></select><button id="light">日景</button><button id="still">截帧</button><button id="fast">流畅</button></header>
+<div id="appearance" role="group" aria-label="场景选项">
+<button id="actors" type="button" title="切换纯场景与人物 · V" aria-pressed="false">显示人物</button>
+<button id="ambient" type="button" title="随观察位置改变的环境声 · B" aria-pressed="false">开启环境声</button>
+</div>
 <nav id="start"><button data-act="play" class="gold">六人入市</button><button data-act="tour">巡市</button><button data-act="walk">步行</button></nav>
 <section id="hud" hidden>
  <div id="meter"><b id="headline"></b><span id="score"></span><meter min="0" max="1" id="water"></meter></div>
@@ -16,4 +20,4 @@ window.addEventListener('error',e=>{if(e.message)failed(e.message)});window.addE
  <div id="pad" hidden><button data-move="KeyW">↑</button><button data-move="KeyA">←</button><button data-move="KeyS">↓</button><button data-move="KeyD">→</button></div>
 </section>
 <aside id="plan" hidden><div><b>北岸与河心双舟</b><button id="fold" aria-label="收起">×</button></div><canvas id="diagram" width="960" height="350"></canvas><div id="cast"></div><p>浅色为可通行面，橙线为本段行程。点位显示人物脚下的位置。双印借物和承诺要清账，私人押条单独结算。</p></aside>
-<script type="module" src="main.js?v=1.1"></script></body></html>
+<script type="module" src="main.js?v=3"></script></body></html>

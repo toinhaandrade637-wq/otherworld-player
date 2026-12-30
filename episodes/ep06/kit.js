@@ -25,12 +25,25 @@ function surface(kind){
   if(wood){
    const grain=Math.pow(.5+.5*Math.sin(tau*a*49/n),5),flaw=noise[(Math.floor(a+512)%512)*512+Math.floor(x/8)];
    p=.84+v*.19+f*.23-.22*grain+.13*flaw;
-   h+=.10*flaw-.19*grain;r=.79+grain*.18+f*.26;
+   const knot=Math.hypot((x-336)*.37,y-245+v*5);
+   const ring=knot<52?(1-knot/52)**2*(.6+.42*Math.cos(knot*1.7+v)):0;
+   p+=.041*Math.sin(tau*(a*11+x*.5)/512)-.39*ring;
+   const fibre=noise[(Math.floor(a+512)%512)*512+((x>>2)+193)],bruise=Math.max(0,-v-.21);
+   const split=Math.max(0,Math.abs(fibre)-.58)*Math.max(0,flaw+.33);
+   p+=fibre*.122-.20*bruise-.44*split;
+   h+=.10*flaw-.124*grain-.18*ring-.39*split;
+   r=.746+grain*.096+f*.19+.12*ring-.19*v+.165*bruise;
   }else if(cloth){let thread=(x%4<2?1:-1)*(y%4<2?1:-1);p+=thread*.09;h+=thread*.22}
-  else if(stone){p+=Math.min(0,f+.15)*.43; h+=f*.32;r=.74+v*.32}
+  else if(stone){const pit=Math.max(0,-f-.22),seam=Math.max(0,1.-Math.abs(v-f*.17)*58.);
+   p-=pit*.79+.10*seam;h+=f*.21-.56*pit-.14*seam;r=.685+v*.52+f*.087+pit*.46}
   else if(kind==='bronze'){p=.91+v*.12+f*.14;h=.52+f*.09;r=.7+v*.34+f*.18}
   let c=i*4;
   rgb[c]=byte(255*p);rgb[c+1]=byte(255*p-2*v);rgb[c+2]=byte(255*p-7*v);rgb[c+3]=255;
+  if(kind==='bronze'){
+   const patina=Math.min(1,Math.max(0,(-v-.31+f*.29)*2.6));
+   rgb[c]=byte(rgb[c]*(1-patina*.62));rgb[c+1]=byte(rgb[c+1]+7*patina);
+   rgb[c+2]=byte(rgb[c+2]+35*patina);r+=.42*patina;h-=.11*patina
+  }
   data[c]=byte(h*255);data[c+1]=byte(r*255);data[c+2]=255;data[c+3]=255;
  }
  function make(arr,c=false){
@@ -39,7 +52,19 @@ function surface(kind){
   if(c)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t
  }
  const map=make(rgb,true),d=make(data);
- return {map,bumpMap:d,roughnessMap:d,bumpScale:stone?.012:wood?.004:cloth?.001:.0017}
+ // Convert periodic heights to tangent normals. Red stores height and green
+ // stores roughness independently, so wet patches stay smooth between pits.
+ const packed=new Uint8Array(n*n*4);
+ const strength=stone?1.13:wood?.94:cloth?.38:.56;
+ const at=(x,y)=>data[4*((x&511)+(y&511)*512)]/255;
+ for(let i=0;i<n*n;i++){
+  const x=i&511,y=i>>9,b=i*4;
+  const a=(at(x-1,y)-at(x+1,y))*strength,c=(at(x,y-1)-at(x,y+1))*strength;
+  const s=127.49/Math.sqrt(1+a*a+c*c);
+  packed[b]=128+a*s;packed[b+1]=128+c*s;packed[b+2]=128+s;packed[b+3]=255
+ }
+ const normalMap=make(packed);
+ return {map,normalMap,roughnessMap:d,bumpMap:d,bumpScale:stone?.012:wood?.004:cloth?.001:.0017}
 }
 export function kit(root){
  const textures={},materials=new Map(),geo=new Map(),lamps=[];

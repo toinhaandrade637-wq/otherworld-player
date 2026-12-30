@@ -6,7 +6,7 @@ export function speed(scene){
  let on=false;
  scene.traverse(o=>{
   const m=o.material;
-  if(!m?.isMeshStandardMaterial||m.transparent)return;
+  if(!m?.isMeshStandardMaterial||m.transparent||m.userData.quay)return;
   if(!pairs.has(m)){
    const uniforms={day,mist,albedo:{value:m.color},em:{value:m.emissive},strength:{value:m.emissiveIntensity},
      fogTint:{value:scene.fog.color},map:{value:m.map||white},shine:{value:(1-m.roughness)*.25+m.metalness*.61}};
@@ -29,10 +29,14 @@ export function speed(scene){
      vec3 w=(modelMatrix*v).xyz; n=normalize(vec3(vec4(normalMatrix*n,0.)*viewMatrix));
      vec3 e=cameraPosition-w;
      vec3 sun=normalize(vec3(-25.,29.,13.)),l=vec3(clamp(floor(w.x/7.+.5),0.,4.)*7.,2.34,-4.06)-w;
-     vec3 base=mix(vec3(.148,.178,.254),vec3(.64,.635,.55),day)*(.9+.27*n.y);
-     base+=max(0.,dot(n,sun))*mix(vec3(.098,.15,.236),vec3(1.16,1.,.7),day);
-     vec3 p=vec3(1.,.407,.136)*(max(0.,dot(normalize(l),n))+.144)*mix(3.,.8,day)/(.35+dot(l,l));
-     vec3 gate=vec3(-10.,4.,8.6)-w;p+=(1.-day)*vec3(1.,.51,.22)*27./ (2.+dot(gate,gate));
+     vec3 base=mix(vec3(.084,.119,.18),vec3(.64,.635,.55),day)*(.9+.27*n.y);
+     base+=max(0.,dot(n,sun))*mix(vec3(.082,.132,.186),vec3(1.16,1.,.7),day);
+     vec3 p=vec3(1.,.407,.136)*(max(0.,dot(normalize(l),n))+.144)*mix(1.89,.57,day)/(.35+dot(l,l));
+     vec3 gate=vec3(-10.,4.,8.6)-w;p+=(1.-day)*vec3(1.,.51,.22)*7.3/ (2.+dot(gate,gate));
+     vec3 cool=vec3(28.,3.41,-6.32)-w;
+     p+=(1.-day)*vec3(.17,.68,1.)*3.85/(1.+dot(cool,cool));
+     vec3 lamp=vec3(22.86,-.03,11.72)-w;
+     p+=(1.-day)*vec3(1.,.42,.16)*.8/(.275+dot(lamp,lamp));
      C=albedo*(base+p);
      #ifdef USE_COLOR
       C*=color;

@@ -1,0 +1,135 @@
+import * as T from 'three';
+
+// A single scene-linear camera pass. All distances, including focus, use camera metres.
+// The focus plane is flat across the frame. Near brasswork must not blur a document
+// behind it, and high contrast neighbours must remain separated across the glass.
+export function finish(renderer){
+ const hdr=renderer.extensions.has('EXT_color_buffer_float');
+ const rt=new T.WebGLRenderTarget(8,8,{type:hdr?T.HalfFloatType:T.UnsignedByteType,
+   depthTexture:new T.DepthTexture(8,8,T.UnsignedIntType),generateMipmaps:true,minFilter:T.LinearMipMapLinearFilter});
+ const screen=new T.Scene(),quad=new T.OrthographicCamera(-1,1,1,-1,0,2);
+ const u={shadowTex:{value:null},sunUV:{value:new T.Matrix4()},cameraPose:{value:new T.Matrix4()},
+  shafts:{value:0},film:{value:rt.texture},bufferZ:{value:rt.depthTexture},inverse:{value:new T.Vector2()},
+  lens:{value:new T.Vector4()},limits:{value:new T.Vector2()},up:{value:new T.Vector3()},
+  altitude:{value:0},sun:{value:0},haze:{value:1},aspect:{value:1}};
+ const geo=new T.PlaneGeometry(2,2);
+ const mat=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,
+  vertexShader:`varying vec2 v;
+   void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`varying vec2 v;
+   #include <packing>
+   uniform sampler2D film,bufferZ,shadowTex;
+   uniform mat4 sunUV,cameraPose;
+   uniform float shafts;
+   uniform vec2 inverse,limits;uniform vec4 lens;
+   uniform vec3 up;uniform float altitude,sun,haze,aspect;
+   float metres(vec2 p){return 1./max(.003,limits.x-limits.y*texture2D(bufferZ,p).r);}
+   float Y(vec3 c){return dot(c,vec3(.243,.662,.095));}
+   float hash(vec2 p){return fract(52.982*fract(.06711*p.x+.005837*p.y));}
+   float thickness(float z,float d,float r){return (z-d)/r*(1.-smoothstep(.62,1.57,abs(z-d)/r));}
+   vec3 soft(vec2 v,float lod){return textureLod(film,v,lod).rgb;}
+   void main(){
+    float z=metres(v);
+    vec2 delta=v-.5;
+    float y=altitude+dot(vec3(delta*vec2(aspect,1.)*lens.x,-1.),up)*z;
+    float cell=hash(gl_FragCoord.xy);
+    float aperture=clamp(abs(1.-lens.y/z)*lens.z,0.,9.)*lens.w;
+    vec3 base=soft(v,0.);
+    // Point highlights spread across the aperture only where out of focus.
+    if(aperture>.37){
+     float d=log2(1.+aperture*.44);
+     vec3 col=base;float sum=1.;
+     vec2 p=vec2(0.,1.);
+     for(int i=0;i<12;i++){
+      p=mat2(-.73737,.67549,-.67549,-.73737)*p;
+      vec2 q=v+p*inverse*aperture*sqrt((float(i)+.38)/12.);
+      float m=metres(q);
+      float w=smoothstep(z*.66,z*.94,m)+.06;
+      vec3 c=soft(q,max(0.,d-.65));
+      w*=1.+min(Y(c)*.61,.85);
+      col+=w*c;sum+=w;
+     }
+     base=mix(base,col/sum,smoothstep(.37,1.46,aperture));
+    }
+    // Sample opposed depth pairs so that a flat sloping counter contributes no AO.
+    float ao=0.;
+    if(z<38.){
+     vec2 dir=vec2(cos(cell*3.14),sin(cell*3.14));
+     for(int j=0;j<6;j++){
+      float f=(float(j)+1.)/6.;
+      dir=mat2(.36236,.93204,-.93204,.36236)*dir;
+      float r=.034+.237*f*f;
+      vec2 tap=dir*min(r/(lens.x*z),.046)*vec2(1./aspect,1.);
+      float a=metres(v+tap),b=metres(v-tap);
+      ao+=clamp(thickness(z,a,r)+thickness(z,b,r)-.04,0.,.8);
+     }
+    }
+    base*=1.-min(.47,ao*.144);
+    vec3 bloom=soft(v,2.8)*.42+soft(v,4.3)*.33+soft(v,5.8)*.25;
+    float fog=(1.-exp(-max(0.,min(46.,z)-2.)*.023))*exp(-abs(y-.33)*.296)*haze;
+    vec3 mist=mix(vec3(.076,.111,.145),vec3(.38,.442,.48),sun);
+    base=mix(base,vec3(Y(base)),.36*smoothstep(9.,41.,z));
+    vec3 c=mix(base,mist,.49*fog)+bloom*(.072+.133*fog)+max(vec3(0.),bloom-.24)*.19;
+    float vignette=1.-smoothstep(.06,.51,dot(delta,delta))*mix(.386,.24,sun);
+    // Integrate the light that reaches the mist along the camera ray. Stop
+    // at the visible surface. Roofs, foliage and posts cut into the beam.
+    vec3 dir=(cameraPose*vec4(delta*vec2(aspect,1.)*lens.x,-1.,0.)).xyz;
+    vec3 eye=cameraPose[3].xyz;
+    if(shafts>.5){
+     float extent=min(z,32.);
+     vec4 start=sunUV*vec4(eye,1.);
+     vec4 stepUV=sunUV*vec4(dir*extent/16.,0.);
+     float lit=0.;
+     for(int k=0;k<16;k++){
+      float i=float(k)+cell;vec4 pt=start+i*stepUV;
+      vec3 s=pt.xyz/pt.w;
+      if(s.x<=0.||s.y<=0.||s.x>=1.||s.y>=1.)continue;
+      float d=unpackRGBAToDepth(texture2D(shadowTex,s.xy));
+      float hh=eye.y+dir.y*i*extent/16.;
+      lit+=smoothstep(-.0004,.0008,d-s.z)*exp(-abs(hh-1.25)*.455);
+     }
+     float mu=clamp(dot(normalize(dir),normalize(vec3(-25.,29.,13.))),0.,1.);
+     float phase=.41+.58*mu*mu;
+     c+=vec3(1.,.865,.646)*(extent/16.)*lit*phase*.0079;
+    }
+    if(sun<.5&&eye.z<4.&&eye.x>23.){
+     // Bounded dust cone in the pawnshop, with depth occlusion.
+     vec3 n=normalize(dir);vec3 centre=vec3(28.,1.68,-5.124);
+     float start=max(0.,dot(centre-eye,n)-1.44);
+     float end=min(z*length(dir),start+2.88);
+     float sum=0.;
+     if(end>start)for(int i=0;i<9;i++){
+      vec3 q=eye+n*mix(start,end,(float(i)+cell)/9.)-centre;
+      float radius=.153+(.55-q.y)*.466;
+      sum+=(1.-smoothstep(.39,1.,length(q.xz)/max(.09,radius)))*smoothstep(-.85,-.47,q.y)*(1.-smoothstep(.46,.56,q.y));
+     }
+     c+=sum*max(0.,end-start)*vec3(.0039,.0027,.0017);
+    }
+    c=mix(vec3(Y(c)),c,mix(.866,.93,sun))*vignette;
+    // Preserve paper and brass whites. Cooler bounce in the dark painted timber.
+    c+=vec3(.0029,.0058,.0108)*(1.-sun)*(1.-smoothstep(.002,.11,Y(c)));
+    c*=mix(vec3(1.02,.975,1.04),vec3(1.),sun);
+    gl_FragColor=vec4(c,1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    gl_FragColor.rgb+=(cell-.5)*.009;
+   }`});
+ screen.add(new T.Mesh(geo,mat));
+ function render(scene,camera,s,detail,moving){
+  const {width:w,height:h}=renderer.domElement;
+  if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
+  const {near:n,far:f}=camera,tm=camera.matrixWorld.elements;
+  u.inverse.value.set(1/w,1/h);u.sun.value=Number(s.day);u.up.value.set(tm[1],tm[5],tm[9]);
+  u.aspect.value=camera.aspect;u.altitude.value=camera.position.y;
+  u.limits.value.set(1/n,1/n-1/f);
+  u.lens.value.set(2/camera.projectionMatrix.elements[5],detail?.[0]||6,detail?.[1]||0,moving?0:Math.min(1.8,h/580));
+  u.haze.value=(s.closed?1.27:1)*(s.day?.39:1);
+  try{renderer.setRenderTarget(rt);renderer.render(scene,camera)}finally{renderer.setRenderTarget(null)}
+  const light=scene.userData.keyLight;
+  u.cameraPose.value.copy(camera.matrixWorld);
+  u.shafts.value=(s.day&&renderer.shadowMap.enabled&&light?.shadow.map)?1:0;
+  if(u.shafts.value){u.shadowTex.value=light.shadow.map.texture;u.sunUV.value.copy(light.shadow.matrix)}
+  renderer.render(screen,quad)
+ }
+ return {render,dispose(){mat.dispose();geo.dispose();rt.dispose()}}
+}

@@ -312,7 +312,8 @@ export function fleet(k) {
     box(bench,cedar,x,.389,0,.09,.047,.288)
   }
   box(bench,wet,0,.172,0,.773,.042,.049)
-  box(bench,timber,0,.431,0,1.04,.058,.3)
+  box(bench,cedar,0,.431,0,1.04,.058,.3)
+  for(const d of [-1,1])box(bench,brass,0,.446,d*.151,1.043,.014,.006)
   for(const x of [-.427,.427])for(const z of [-.084,.084])
     cyl(bench,brass,x,.461,z,.012,.012,.003,8)
 
@@ -644,6 +645,7 @@ export function fleet(k) {
   }
   rod(hoist,brass,[0,.841,.114],[0,.841,.478],.046)
   const crank=move(group(hoist,0,.841,.211))
+  k.crank=crank
   ring(crank,iron,0,0,0,.225,.024,24)
   for(let i=0;i<3;i++)rod(crank,brass,[0,0,0],[.222*sin(tau*i/3),.222*cos(tau*i/3),0],.016)
   rod(crank,pole,[0,.218,-.016],[0,.218,-.133],.034)
@@ -665,6 +667,22 @@ export function fleet(k) {
       box(cradle,iron,d*.521,.102,s*.429,.053,.251,.014)
     }
   }
+  // The throat of the flume runs above the shaft and below the top
+  // sheaves. A hinged tray rises inside the cradle and empties in three rows.
+  const fruit=[],fruitWood=[0xc57729,0x988d46,0x9c4a23].map(v=>mat(v,.71))
+  const tray=move(group(hoist,0,0,1.963))
+  box(tray,cedar,0,.014,0,.54,.028,.58)
+  for(const d of [-1,1])box(tray,iron,d*.247,.063,0,.021,.104,.58)
+  for(let j=0;j<9;j++)fruit.push(move(ball(hoist,fruitWood[j%3],0,0,0,.066,.069,.066,10)))
+  const lip=[[0,1.342,1.59],[0,1.233,.54],[.215,1.195,.334],[.468,1.158,.222]]
+  for(let i=1;i<lip.length;i++){
+    const [x,y,z]=lip[i-1],[X,Y,Z]=lip[i],a=group(hoist,(x+X)/2,(y+Y)/2,(z+Z)/2)
+    const L=Math.hypot(x-X,y-Y,z-Z)
+    a.rotation.order='YXZ';a.rotation.y=Math.atan2(x-X,z-Z);a.rotation.x=-Math.asin((y-Y)/L)
+    box(a,wet,0,-.018,0,.496,.036,L+.042)
+    for(const d of [-1,1])box(a,brass,d*.244,.042,0,.018,.088,L+.014)
+  }
+  for(const d of [-1,1])rod(hoist,iron,[d*.52,.84,.524],[d*.21,1.29,1.35],.017)
   const axis=new T.Matrix4()
   function updateLift(y) {
     if(y===cradle.position.y&&links.count<116)return
@@ -715,19 +733,57 @@ export function fleet(k) {
     rigid(p,true)
     return p
   }
+  // View from below a low bamboo awning. This tender floats with the tide,
+  // apart from the walkable ferries. The forward thwart carries both oars.
+  function tender(){
+    const p=new T.Group()
+    hull(p,6.58,2.01,1.04,[-1,1],true)
+    canopy(p,1.08,0,3.21,2.13,1.458,.402,cover,true)
+    const edge=[-.53,.48,1.56,2.67]
+    for(const d of [-1,1]){
+      for(const x of edge){
+        rod(p,pole,[x-.024,.04,d*.938],[x,1.558,d*.981],.047,14)
+        for(let i=0;i<5;i++)hoop(p,cord,x,1.412+.022*i,d*.981,.05,.011,14)
+        rod(p,keel,[x,.161,d*.936],[x+.27,.011,d*.79],.028)
+      }
+      for(const y of [.114,.3])rod(p,wet,[-3.32,y,d*.937],[3.32,y,d*.937],.057,12)
+      skin(p,pitch,10,3,(u,v)=>[(u-.5)*6.53,v*.298,d*.955])
+      for(let j=0;j<=11;j++){
+        const x=j*.553-3.024
+        box(p,keel,x,.135,d*.887,.083,.298,.06)
+        ball(p,iron,x,.21,d*.848,.014,.012,.011,7)
+      }
+      rope(p,[-.53,1.4,d*.97],[-2.82,.28,d*.934],.139,.012,23)
+      rod(p,wet,[-3.34,.052,d*.763],[-3.04,.291,d*.577],.052,12)
+      for(const g of [-1,1])rod(p,pitch,[-3.77,.411,d*.542],[-2.91,.347,d*.83+g*.04],.035)
+    }
+    for(const x of [-1.62,1.55,2.47])box(p,keel,x,.277,0,.31,.061,1.862)
+    paddle(p,[-.29,.436,.625],[-3.774,.511,.308])
+    paddle(p,[.32,.394,-.69],[-3.703,.475,-.476])
+    for(let i=0;i<3;i++)coil(p,-2.36+.052*i,.056+.043*i,.397,.32-.021*i)
+    rod(p,iron,[-3.12,0,0],[-3.12,.536,0],.083)
+    rod(p,iron,[-3.12,.433,-.192],[-3.12,.433,.192],.046)
+    for(let i=0;i<5;i++)hoop(p,cord,-3.12,.238+.03*i,0,.093,.015,15)
+    rope(p,[-3.12,.29,0],[-2.42,.098,.441],.038,.021,14)
+    rod(p,pole,[-.54,1.294,.986],[2.74,1.319,.986],.133,18)
+    for(let i=0;i<4;i++)rod(p,cord,[-.39+i*.991,1.288,.987],[-.355+i*.991,1.288,.987],.142,18)
+    lamp(p,-1.62,.56,-.714,.94,false)
+    rigid(p)
+    return p
+  }
   const boatTypes=[skiff(cover),skiff(keel)]
 
   const floaters=[
     [-22,5.3,.12,1],[-6.3,13.682,-.189,.936],[4.21,14.445,.122,.832],
-    [22.56,13.28,-.244,1.061],[34.61,6.547,pi-.087,.782],[46.611,11.158,-.12,.843]
+    [24.4,12.75,-.177,1],[34.61,6.547,pi-.087,.782],[46.611,11.158,-.12,.843]
   ].map(([x,z,a,r],i)=>{
-    const b=boatTypes[i%2].clone()
+    const b=i===3?tender():boatTypes[i%2].clone()
     base.add(b)
     b.position.set(x,0,z)
     b.rotation.y=a
     b.scale.setScalar(r)
     b.userData.live=true
-    const pt=b.localToWorld(new T.Vector3(-1.457,1.217,-.866))
+    const pt=b.localToWorld(i===3?new T.Vector3(-1.62,.56,-.714):new T.Vector3(-1.457,1.217,-.866))
     k.lamps?.push(pt.toArray())
     return b
   })
@@ -740,28 +796,51 @@ export function fleet(k) {
       fire.color.set(s.day?0xe4c197:s.closed?0xff943d:0xffb55e).multiplyScalar(s.day?.92:s.closed?1.15:2.27)
       spills.forEach(m=>m.opacity=s.day?.012:s.closed?.18:.51)
     }
-    bench.position.set(s.promise===3?1.1:.05,0,s.promise===3?5.09:5.17)
+    const ease=(name,t,start=0)=>s.action===name?T.MathUtils.smoothstep(s.actionTime||0,start,start+t):1
+    const slide=s.promise===3?ease('bench',1.1):0
+    bench.position.set(.05+1.05*slide,0,5.17-.08*slide)
     const tide=clamp(s.tide??0),water=-1.25+.89*tide
     pointer.position.y=water+1.552
     const fraction=clamp(s.hoist??0)
-    updateLift((water+.071)*(1-fraction)+.034*fraction)
+    const rise=(water+.071)*(1-fraction)+1.039*fraction
+    updateLift(rise)
+    const up=fraction===1?ease('winch',.205,1.92):0
+    tray.position.y=rise+.302*up
+    tray.rotation.x=-.108*up
+    const time=s.action==='winch'?s.actionTime:4
+    fruit.forEach((o,j)=>{
+      const row=Math.floor(j/3),u=(j%3-1)*.147
+      const p=up===1?clamp((time-2.125-row*.073)/.929):0
+      const dz=(row-1)*.148
+      const a=[[u,tray.position.y+.099+.108*up*dz,1.963+dz],
+        [u,1.419,1.59],[u,1.309,.54],[.215+.73*u,1.271,.334],[.468+.55*u,1.234,.222],
+        [.54+u,.349,-.55+dz]]
+      const w=[0,.187,.431,.509,.59,1]
+      let i=0;while(i<4&&p>w[i+1])i++;
+      const t=(p-w[i])/(w[i+1]-w[i])
+      const b=a[i].map((v,k)=>v+(a[i+1][k]-v)*(i===4&&k===1?t*t:t))
+      o.position.set(...b);o.visible=p<1||time<3.2
+    })
     const down=s.gate??(s.closed?3:0)
     if(down!==lastGate) {
       gates.forEach((gate,i)=>gate(clamp(down-i)))
       lastGate=down
     }
-    const tilt=s.repaired?0:.193
+    const trim=s.repaired?ease('repair',1.07,.41):0
+    const tilt=.193*(1-trim)*cos(trim*7.85)
     beam.rotation.z=tilt
-    shim.rotation.y=s.repaired?pi:0
+    const turn=s.repaired?ease('repair',.76):0
+    shim.position.z=-.106-.21*sin(pi*turn);shim.rotation.y=turn*pi
     pans.forEach((pan,j)=>{
       const dx=(j===0?-1:1)*.483
       pan.position.set(dx*cos(tilt),.533+dx*sin(tilt),0)
     })
-    chart.rotation.x=s.maps?pi:0
+    const leaf=s.maps?ease('maps',1.08):0
+    chart.rotation.x=leaf*pi;chart.position.y=.003+.224*sin(pi*leaf)
     const here=(i,x)=>!s.people||Math.hypot(s.people[i][0]-x,s.people[i][1]-5.21)<.76
-    wages.visible=!!s.repaired&&here(3,14)
+    wages.visible=trim===1&&here(3,14)
     sales.visible=s.maps?here(4,21):!s.started||s.index>=9
-    sales.count=s.maps?10:9
+    sales.count=leaf===1?10:9
     floaters.forEach((b,i)=>{
       b.position.y=water+.481*b.scale.x+.023*sin(.767*t+i)
       b.rotation.x=.021*sin(.574*t+i*2.5)

@@ -7,3 +7,23 @@ body.active header{display:none}nav{top:auto;bottom:28px;left:50%;transform:tran
 #actions{flex-direction:column;width:max-content;max-width:92vw;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 16px 15px;gap:9px;text-align:center}#line{font-size:14px;color:#f7e2c5;max-width:min(620px,84vw);white-space:pre-line}#row{justify-content:center;flex-wrap:wrap}#row button{font-size:13px}
 aside{left:22px;top:175px;width:min(480px,91vw);padding:14px;max-height:60vh;overflow:auto}aside div:first-child{justify-content:space-between}#diagram{width:100%}#cast,p{margin:6px 0;font-size:12px;white-space:pre-wrap}p{color:#c4d4d4}#pad{display:grid;grid-template-columns:repeat(3,42px);gap:3px;bottom:128px;left:24px}#pad button{padding:0;touch-action:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
 @media(max-width:720px),(max-height:510px){button,select{padding:6px 10px;font-size:12px;min-height:36px}header,nav,#meter,.embedded nav{left:10px}nav{transform:none}header b{display:none}header{flex-wrap:wrap;max-width:95vw}select{max-width:136px}.embedded nav,.embedded #meter{top:114px}#meter{min-width:0;font-size:11px;padding:8px 11px}#meter b{font-size:14px}#actions{padding:8px;bottom:10px}#row{gap:4px}#row button,#line{font-size:12px}aside{top:100px;left:10px}#pad{bottom:160px}}
+
+#appearance{position:fixed;right:20px;top:21px;display:flex;align-items:center;gap:7px;z-index:2}
+#appearance button{font-size:13px;letter-spacing:.035em;background:#0d1d28db}
+#appearance [aria-pressed=true]{border-color:#b99a69;color:#ffe0ad}
+#appearance button:hover{background:#314453}
+.embedded #appearance{right:auto;left:22px;top:140px}
+.embedded body.active #appearance{top:90px;right:106px;left:auto}
+.clean #appearance{display:none}
+#plan{z-index:3}
+@media(max-width:970px){html:not(.embedded) body:not(.active) #appearance{top:77px;left:23px;right:auto}}
+@media(max-width:720px),(max-height:510px){
+ #appearance button{font-size:12px;min-height:33px;padding:5px 9px}
+ #appearance,.embedded #appearance,.embedded body.active #appearance,html:not(.embedded) body:not(.active) #appearance{right:auto;left:10px;top:68px}
+ .embedded #appearance{top:157px}
+ body.active #appearance{top:109px}
+ .embedded body.active #appearance{top:202px}
+ #meter{max-width:92vw}
+}
+@media(max-width:335px){html:not(.embedded) body:not(.active) #appearance{top:111px}}
+@media(max-height:510px) and (min-width:590px){body.active #appearance,.embedded body.active #appearance{right:72px;left:auto;top:114px}}

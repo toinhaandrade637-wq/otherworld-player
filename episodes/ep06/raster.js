@@ -65,7 +65,7 @@ export function raster(canvas){
  function tri(a,b,c){
   const x=v[a],y=v[a+1],ex=v[b]-x,ey=v[b+1]-y,fx=v[c]-x,fy=v[c+1]-y
   const det=ex*fy-fx*ey
-  if(abs(det)<.012||front&&det>0)return
+  if(abs(det)<.012||front*det>0)return
   const left=max(0,ceil(min(x,v[b],v[c]))),right=min(W-1,floor(max(x,v[b],v[c])))
   if(left>right)return
   const top=max(0,ceil(min(y,v[b+1],v[c+1]))),bottom=min(H-1,floor(max(y,v[b+1],v[c+1])))
@@ -138,7 +138,7 @@ export function raster(canvas){
    const g=o.geometry,m=scene.overrideMaterial||o.material
    if(!m?.visible||!g?.attributes.position||m.isShaderMaterial)return
    if((m.transparent&&m.opacity<.999)!==blend)return
-   front=m.side===T.FrontSide
+   front=m.side===T.FrontSide?1:m.side===T.BackSide?-1:0
    alpha=m.opacity;unlit=m.isMeshBasicMaterial;metal=m.metalness||0
    threshold=m.transparent?12:m.alphaTest*255
    tex=m.map&&(!shade||threshold>0)&&g.attributes.uv?readMap(m.map):null
@@ -170,7 +170,32 @@ export function raster(canvas){
   curve[i]=255*min(1,(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14))**.46
  }
  let cameraZ,ratio,mirror
- function render(scene,cam,s,t,moving){
+ // Cache the lantern falloff in horizontal slices 50 cm apart. This keeps
+ // the CPU pass independent of how many storefront lights face the camera.
+ let pools
+ function bake(points){
+  const a=new Float32Array(224*72*20)
+  for(const [x,y,z] of points){
+   const X=x*2+112,Y=y*2+2,Z=z*2+20
+   for(let h=max(0,floor(Y-9));h<min(20,Y+10);h++)
+    for(let v=max(0,floor(Z-9));v<min(72,Z+10);v++)
+     for(let u=max(0,floor(X-9));u<min(224,X+10);u++){
+      const r=.25*((h-Y)**2+(u-X)**2+(v-Z)**2)
+      if(r<20)a[(h*72+v)*224+u]+=.79/(.44+r)-.79/20.44
+     }
+  }
+  return a
+ }
+ function sample(x,y,z){
+  if(x<0||x>=223||z<0||z>=71||y<0||y>=19)return 0
+  const u=floor(x),v=floor(z),h=floor(y),b=x-u,c=z-v,d=y-h
+  const i=(h*72+v)*224+u,j=i+16128
+  const lower=(pools[i]*(1-b)+pools[i+1]*b)*(1-c)+(pools[i+224]*(1-b)+pools[i+225]*b)*c
+  const upper=(pools[j]*(1-b)+pools[j+1]*b)*(1-c)+(pools[j+224]*(1-b)+pools[j+225]*b)*c
+  return lower+(upper-lower)*d
+ }
+ function render(scene,cam,s,t,moving,lens){
+  pools??=bake(scene.userData.lamps||[])
   info.reset();scene.updateMatrixWorld();cam.updateMatrixWorld()
   mono=!!scene.overrideMaterial
   const day=s.day,level=-1.25+.89*s.tide
@@ -187,7 +212,7 @@ export function raster(canvas){
   const e=cam.matrixWorld.elements,ox=e[12],oy=e[13],oz=e[14]
   const xx=2/cam.projectionMatrix.elements[0],yy=2/cam.projectionMatrix.elements[5],scale=size/52
   const fr=day?198:51,fg=day?207:66,fb=day?215:93,density=day?.021:s.closed?.038:.024
-  const lamp=day?.55:s.closed?1.3:3.5
+  const lamp=day?.47:s.closed?.77:1.7
   for(let j=0,i=0;j<H;j++){
    const v=(.5-j/H)*yy
    for(let l=0;l<W;l++,i++){
@@ -212,13 +237,16 @@ export function raster(canvas){
      }
     }
     const x=ox+rx*z,y=oy+ry*z,w=oz+rz*z,dx=x-max(0,min(4,Math.round(x/7)))*7
-    const light=lamp/(.48+dx*dx+(w+4.04)**2+(y-2.31)**2)+(day?4:29)/(2+(x+10)**2+(y-3.9)**2+(w-8.6)**2)
+    const spill=day||mono?0:sample(112+2*x,2+2*y,20+2*w)*(s.closed?.18:.51)
+    const light=spill+lamp/(.48+dx*dx+(w+4.04)**2+(y-2.31)**2)+(day?3:8)/(2+(x+10)**2+(y-3.9)**2+(w-8.6)**2)
     const ao=(z>.4&&l>3&&l<W-3&&j>3&&j<H-3)?1-.085*((Z[i-3]<z*.96)+(Z[i+3]<z*.96)+(Z[i-W*3]<z*.96)+(Z[i+W*3]<z*.96)):1
     const key=illum[i]*visibility,up=.94+.28*lit[i],basic=illum[i]<0
-    const red=albedo[a]*(basic?1.5:(day?.64*up+1.16*key:.172*up+.11*key)+light)
-    const green=albedo[a+1]*(basic?1.5:(day?.63*up+key:.211*up+.17*key)+light*.46)
-    const blue=albedo[a+2]*(basic?1.5:(day?.56*up+.7*key:.303*up+.28*key)+light*.19)
-    const fog=1-Math.exp(-density*density*z*z),amount=ao*(1-fog)
+    const cold=day?0:4.6/(.95+(28-x)**2+(y-3.47)**2+(w+6.19)**2)
+    const lantern=day?0:.61/(.29+(22.88-x)**2+(y-.04)**2+(w-11.76)**2)
+    const red=albedo[a]*(basic?1.5:(day?.64*up+1.16*key:.088*up+.069*key)+light+cold*.14+lantern)
+    const green=albedo[a+1]*(basic?1.5:(day?.63*up+key:.121*up+.126*key)+light*.54+cold*.6+lantern*.44)
+    const blue=albedo[a+2]*(basic?1.5:(day?.56*up+.7*key:.196*up+.21*key)+light*.28+cold+lantern*.186)
+    const fog=1-Math.exp(-density*density*z*z),amount=ao*(1-fog)*(1-.55*((l/W-.5)**2+(j/H-.5)**2))
     pix[k]=fr*fog+curve[min(8191,max(0,red*1800|0))]*amount
     pix[k+1]=fg*fog+curve[min(8191,max(0,green*1800|0))]*amount
     pix[k+2]=fb*fog+curve[min(8191,max(0,blue*1800|0))]*amount
@@ -241,18 +269,30 @@ export function raster(canvas){
     const p=(sy*W+sx)*4,k=i*4,f=min(.77,max(.09,(day?.47:.75)+ry*.72)),r=(swell+wave-.8)*(day?19:12)
     pix[k]=(day?40:12)+r+mirror[p]*f
     pix[k+1]=(day?76:26)+r+mirror[p+1]*f
-    pix[k+2]=(day?72:42)+r+mirror[p+2]*f
+    pix[k+2]=(day?72:36)+r+mirror[p+2]*f
+    Z[i]=dist
    }
   }
   if(!moving){
    mirror.set(pix)
    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
-    const i=(y*W+x)*4
-    for(let k=i;k<i+3;k++)
-     pix[k]=.59*mirror[k]+.1025*(mirror[k-4]+mirror[k+4]+mirror[k-4*W]+mirror[k+4*W])
+    const i=(y*W+x)*4,depth=Z[i>>2]
+    const r=lens?min(5,Math.round(abs(1-lens[0]/depth)*lens[1]*H/595)):0
+    const dx=min(r,x,W-1-x)*4,dz=min(r,y,H-1-y)*W*4
+    const grey=.18*mirror[i]+.63*mirror[i+1]+.19*mirror[i+2]
+    for(let k=i;k<i+3;k++){
+     let out=.46*mirror[k]+.135*(mirror[k-4]+mirror[k+4]+mirror[k-4*W]+mirror[k+4*W])
+     if(r>0)out=out*.29+.113*(mirror[k-dx]+mirror[k+dx]+mirror[k+dz]+mirror[k-dz])+
+       .0645*(mirror[k-dx-dz]+mirror[k+dx-dz]+mirror[k-dx+dz]+mirror[k+dx+dz])
+     pix[k]=day||mono?out:out*.81+grey*.145+(k-i)*3.5+2
+    }
    }
   }
   context.putImageData(frame,0,0)
+  if(!mono&&!moving&&!day){
+   context.save();context.filter='blur(4px) brightness(1.32)';context.globalAlpha=.109
+   context.globalCompositeOperation='lighter';context.drawImage(canvas,0,0);context.restore()
+  }
   // Additive lamp halos and animated puffs of steam, occluded by the depth buffer.
   if(!mono){
    context.globalCompositeOperation='lighter'

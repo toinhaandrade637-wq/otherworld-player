@@ -1,27 +1,61 @@
-import {startState,start,advance,act,next,cast,sign,buy,stamp,clearDebt,release,settle,close} from './rules.js';
-import {way,dist,route,tours,clear,legal} from './route.js';
+import {startState,start,advance,act,next,cast,sign,buy,stamp,clearDebt,release,settle,playingBeat,script} from './rules.js';
+import {way,dist,route,tours,clear,legal,scaleSeat,seat,basketHome,basketPosition,benchCenter,chairZ} from './route.js';
 import assert from 'node:assert/strict';
-let samples=0,len=0;
+let samples=0,len=0,restarts=0;
 function walk(a,b,s={},i=-1){
  let path=route(a,b,s,i);
  assert(path,'blocked '+[a,b,i,s.index,legal(...a,s,i),legal(...b,s,i)]+' '+JSON.stringify(s.people));
  for(let j=1;j<path.length;j++){
-  let u=path[j-1],v=path[j],d=dist(u,v),n=Math.ceil(d/.025);
+  let u=path[j-1],v=path[j],d=dist(u,v),n=Math.max(1,Math.ceil(d/.025));
   assert(clear(u,v,s,i));len+=d;
   for(let p=0;p<=n;p++){assert(legal(u[0]+(v[0]-u[0])*p/n,u[1]+(v[1]-u[1])*p/n,s,i));samples++}
  }
+ return path
 }
 for(let [name,r] of tours)for(let seq of [r,r.slice().reverse()])for(let j=1;j<seq.length;j++)walk(way[seq[j-1]],way[seq[j]]);
 console.log('Tours',samples,len);samples=len=0;
 let states=new Map();let s=startState();start(s);advance(s,12.999);assert(!next(s));advance(s,.01);
 while(next(s)){
  let [i,key,id]=next(s);
- const prev=structuredClone(s);
- walk(s.people[i],way[key],s,i);s.people[i]=way[key].slice();
- assert(!act(s,(i+1)%6,id));assert(act(s,i,id),id);states.set(id+'-'+prev.index,structuredClone(s));advance(s,4);if(s.closing)advance(s,720);if(s.watching)advance(s,177);
+ const path=walk(s.people[i],way[key],s,i);
+ // Replan from both ends and several interior points of every leg. Include
+ // the turn onto the cartographer's boat, where a shifted lattice can fail.
+ for(let j=1;j<path.length;j++){
+  const a=path[j-1],b=path[j];
+  if(dist(a,b)<.04)continue;
+  for(const t of [.02,.235,.5,.765,.98]){
+   const stop=a.map((x,k)=>x*(1-t)+b[k]*t);
+   const interrupted=structuredClone(s);interrupted.people[i]=stop;interrupted.moving=-1;
+   interrupted.yaw[i]=Math.atan2(b[0]-a[0],b[1]-a[1]);
+   const resume=route(stop,way[key],interrupted,i);
+   assert(resume&&resume.every((p,k)=>!k||clear(resume[k-1],p,interrupted,i)),'restart '+id+' at '+stop);
+   restarts++;
+  }
+ }
+ if(id==='atGate'){
+  assert.deepEqual(path.slice(-2),[way.approach,way.west]);
+  assert(!s.closed&&s.inside&&!s.boarded);
+  assert.deepEqual(route([-2.5,.5],way.west,s,i),[[-2.5,.5],way.west]);
+ }
+ if(id==='pass'){
+  assert(s.boarded&&s.closed&&s.gate===3);
+  assert.deepEqual(path,[way.west,way.pass]);
+  assert(way.pass[0]>1.76+.30);
+  for(const resume of [[-1,2.61],[.4,2.61]]){
+   const resumed=route(resume,way.pass,s,i);
+   assert(resumed?.every(([x,z])=>z>=resume[1]&&x>=resume[0]));
+  }
+ }
+ s.people[i]=way[key].slice();
+ s.yaw[i]=['map','repair','pier','outer','pass','exit','bench','basket'].includes(key)?0:key==='swap'?2.52:Math.PI;
+ // Stopping 8 cm short cannot operate a prop, even with the right owner.
+ const short=structuredClone(s);short.people[i][0]+=.08;
+ assert(!act(short,i,id),'stopped short '+id);
+ assert(!act(s,(i+1)%6,id));assert(act(s,i,id),id);states.set(id,structuredClone(s));advance(s,4);if(s.closing){advance(s,720);advance(s,4)}if(s.watching)advance(s,177);
 }
-assert(s.end&&s.won&&s.redeemed);
+assert(s.end&&s.won&&s.redeemed);assert.equal(s.index,script.length);
 console.log('Sequence',samples,len,s.index);
+console.log('Resumed walks',restarts);
 assert.deepEqual(s.names,cast);assert.equal(s.charges[5],1);
 assert.equal(s.watch,180);assert(s.closed&&!s.lost);advance(s,4);assert.equal(s.gate,3);
 assert(s.coins.every(c=>c===0)&&s.tickets.every(t=>!t));
@@ -51,21 +85,58 @@ for(const id of ['promise','loan']){
  assert(!failure.won&&failure.closed);assert(!clearDebt(failure,id));
  assert(clearDebt(both,id));assert(both.won);assert(!clearDebt(both,id))
 }
-const take=id=>structuredClone(states.get(id));
-let loss=take('sign-28');advance(loss,720);assert(loss.won&&loss.lost&&!loss.redeemed);
+const take=id=>{assert(states.has(id),id);return structuredClone(states.get(id))};
+const swap=take('swap');
+assert.deepEqual(swap.people[5],way.stool);assert.deepEqual(seat(swap),way.swap);
+assert(dist(swap.people[0],seat(swap))<.80&&dist(way.swap,way.stool)<10);
+assert(!legal(...seat(swap),swap,-1));assert(!legal(...basketHome,{}));
+const borrowed=take('loan'),hoist=take('winch');
+assert.deepEqual(basketPosition(hoist),[19.24,-.55]);
+assert(!legal(...basketPosition(borrowed),borrowed,0));
+assert(!clear([11,-.92],[11,-.43],borrowed,1),'basket overhang');
+assert(!clear([10,-.65],[14,-.65],{...borrowed,people:[[14.8,-.65],[10,-.65]]},1),'basket hits actor');
+assert(clear([10,-.65],[14,-.65],{...borrowed,people:[[14.8,-.65],[10,-.65]],loan:0},1));
+const paid=take('joint');
+assert.deepEqual(paid.names,[cast[0]]);assert(paid.tickets[1]&&!paid.tickets[0]);
+const bench=take('bench');
+assert.deepEqual(benchCenter(bench),[.05,5.17]);advance(bench,1.2);
+assert.deepEqual(benchCenter(bench),[1.1,5.09]);assert(!legal(1.1,5,bench,0));
+assert.equal(chairZ({chairs:1},0),-4.12);
+const meet=take('handshake');
+assert(meet.won&&meet.pawn&&!meet.redeemed&&playingBeat(meet));
+assert.deepEqual(meet.people[0],way.greet);assert.deepEqual(meet.people[5],way.book);
+assert.equal(meet.yaw[5],0);assert.equal(meet.yaw[0],Math.PI);
+const skipped=structuredClone(meet);skipped.people[5]=[...way.see];
+assert(!act(skipped,5,'show'));advance(skipped,3);assert(act(skipped,5,'show'));
+assert(take('show').showSlip&&take('support').sealBack);
+for(let t=0;t<=180;t+=.125){
+ const p=scaleSeat({watch:t});
+ assert(dist(p,way.scale)>.6&&dist(p,way.support)>.6);
+ assert(legal(...way.scale,{watch:t})&&legal(...way.support,{watch:t}));
+ assert(!legal(...p,{watch:t}));
+ if(t>=60&&t<=178)assert(dist(p,way.see)<1e-5);
+ if(t===180)assert(dist(p,way.see)>.6&&dist(p,way.counter)>.6);
+}
+let loss=take('sign');advance(loss,720);assert(loss.won&&loss.lost&&!loss.redeemed);
 assert.deepEqual(loss.names,cast);
-const wait=take('watch-31');
+const wait=take('watch');
 advance(wait,59);assert(!wait.seated);advance(wait,1);assert(wait.seated);
 advance(wait,112);assert.equal(wait.watch,172);assert(!act(wait,5,'take'));
 advance(wait,7.999);assert(!wait.stub&&wait.watching);assert(release(wait));assert.equal(wait.watch,0);
 assert(act(wait,4,'watch'));advance(wait,45);wait.people[4]=way.fold;
 advance(wait,.01);assert(!wait.watching&&wait.watch===0);
-const time=take('watch-31');time.elapsed=540;advance(time,180);
+const time=take('watch');time.elapsed=540;advance(time,180);
 assert(time.closed&&time.won&&time.lost&&!time.stub);
-const short=take('take-32');short.people[5]=way.pawn;assert(!act(short,5,'redeem'));
-const torn=take('compare-33');assert(!act(torn,5,'redeem'));
-const aligned=take('flip-34');assert(!act(aligned,0,'redeem'));
+const short=take('take');short.people[5]=way.pawn;assert(!act(short,5,'redeem'));
+const torn=take('compare');assert(!act(torn,5,'redeem'));
+const aligned=take('flip');advance(aligned,1);aligned.people[0]=way.pawn;assert(!act(aligned,0,'redeem'));
 advance(aligned,720);assert(!act(aligned,5,'redeem')&&aligned.lost);
-const full=take('redeem-35');advance(full,720);assert(full.redeemed&&!full.lost&&full.won);
-const end=take('touch-39');assert(end.hand&&end.touch&&end.closed&&end.redeemed);
+const full=take('redeem');advance(full,720);assert(full.redeemed&&!full.lost&&full.won);
+const waiting=take('atGate');
+assert(waiting.closing&&!waiting.closed&&waiting.boarded);
+waiting.people[0]=way.pass;assert(!act(waiting,0,'pass'));
+advance(waiting,720);assert(waiting.closed&&!act(waiting,0,'pass'));
+advance(waiting,3.1);assert(!act(waiting,0,'pass'));
+advance(waiting,.2);assert(act(waiting,0,'pass'));
+const end=take('touch');assert(end.hand&&end.touch&&end.closed&&end.redeemed);
 console.log('PASS — preparation, tickets, stamps, watch, expiry, owner, glass, shutters');

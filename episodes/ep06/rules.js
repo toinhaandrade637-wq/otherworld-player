@@ -32,6 +32,7 @@ export const script=[
  [4,'sign','leave','让出最后一行'],
  [5,'book','buy','付十枚梦币，按住最后一枚'],
  [5,'book','sign','签下第六个名字，翻簿验账'],
+ [0,'greet','handshake','举手等击掌，看纪衡怎样回应'],
  [5,'see','show','展开两道折痕的押条'],
  [0,'support','support','看清背面的秤铺印记'],
  [4,'scale','watch','双手接稳秤杆和秤砣'],
@@ -40,13 +41,14 @@ export const script=[
  [5,'pawn','flip','翻面，合拢毛边'],
  [5,'pawn','redeem','亲口赎回，核销两联'],
  [5,'pane','board','入舱，停在玻璃内侧'],
+ [0,'west','atGate','从西闸登船，等水到线'],
  [0,'pass','pass','沿舱外窄道走出窗框'],
  [5,'pane','hand','向旁挪半掌，贴上玻璃'],
  [0,'outer','touch','折回，隔窗击掌'],
  [0,'exit','end','两只小指慢慢错开']
 ];
 export const startState=()=>({
- figures:false,people:launch.map(p=>[...p]),yaw:cast.map(()=>Math.PI),stride:cast.map(()=>0),coins:cast.map(()=>0),tickets:cast.map(()=>false),charges:cast.map(()=>0),names:[],
+ figures:false,action:'',actionTime:0,greeting:null,showSlip:false,sealBack:false,people:launch.map(p=>[...p]),yaw:cast.map(()=>Math.PI),stride:cast.map(()=>0),coins:cast.map(()=>0),tickets:cast.map(()=>false),charges:cast.map(()=>0),names:[],
  day:false,started:false,prep:0,elapsed:0,tide:0,gate:0,closed:false,won:false,loan:0,promise:0,
  pawn:false,redeemed:false,lost:false,chairs:0,hoist:0,swap:false,steam:false,repaired:false,maps:false,bought:false,
  watching:false,watch:0,stub:false,flipped:false,seated:false,index:0,beat:'',hand:false,touch:false,end:false
@@ -57,7 +59,7 @@ export function settle(s){
  if(!s.closed&&cast.every(n=>s.names.includes(n))&&s.loan!==2&&s.promise!==2)s.won=true;
  return s.won
 }
-const present=(s,i,p)=>dist(s.people[i],way[p])<=.14;
+const present=(s,i,p)=>dist(s.people[i],way[p])<=.001;
 function open(s){return s.started&&!s.prep&&!s.closed}
 export function sign(s,i,owner=i){
  if(!open(s)||i!==owner||!s.tickets[i]||!present(s,i,'book')||s.names.includes(cast[i]))return false;
@@ -92,6 +94,8 @@ export function advance(s,dt){
   if(s.prep>0)return;
   s.charges.fill(2);s.beat='长音起，六人零币开市'
  }
+ s.actionTime+=dt;
+ if(s.greeting!=null)s.greeting=Math.min(3,s.actionTime);
  if(s.closed){s.gate=Math.min(3,s.gate+dt*.92);return}
  s.elapsed+=dt;s.tide=Math.min(1,s.elapsed/tideSeconds);
  if(s.loaded)s.hoist=Math.min(1,s.hoist+dt*.52);
@@ -107,8 +111,13 @@ export function advance(s,dt){
   else s.beat='林序双手看秤，移步或松手即归零'
  }
 }
+// Let the operation reach its physical endpoint before enabling another move.
+// The tide advances throughout. A failed or interrupted watch has no grace period.
+const duration={steam:2.15,chair:.85,winch:3.25,bench:1.15,swap:.6,repair:1.52,maps:1.13,pawn:1.16,
+ joint:1.25,buy:1.18,sign:1.25,handshake:3,show:1,support:1.35,flip:.91,redeem:1.7,hand:.55,touch:.75};
+export function playingBeat(s){return !s.end&&(s.boarded&&s.closed&&s.gate<3||(!s.closed||s.boarded)&&s.actionTime<(duration[s.action]||0))}
 export function act(s,i,id){
- const a=next(s);if(!a||s.watching||s.closing||i!==a[0]||id!==a[2]||!present(s,i,a[1]))return false;
+ const a=next(s);if(!a||playingBeat(s)||s.watching||s.closing||i!==a[0]||id!==a[2]||!present(s,i,a[1]))return false;
  let msg=a[3];
  switch(id){
   case 'chair': s.chairs++;break;
@@ -116,9 +125,10 @@ export function act(s,i,id){
   case 'ask':msg='婆婆　别让饭凉得那么快。';break;
   case 'swap':{
    if(s.won||s.charges[i]<1||s.swap)return false;
-   s.charges[i]--;const target=seat(s);
-   if(dist(target,s.people[i])>10||!legal(...target,{...s,hideSeat:true},i))return false;
-   s.people[i]=[...target];s.swap=true;msg='空凳留在周之之身边，纪衡抵达当铺一岸';break
+   const target=seat(s);
+   if(dist(target,s.people[i])>10||!legal(...target,{...s,hideSeat:true},i)
+      ||!legal(...s.people[i],{...s,hideSeat:true},i))return false;
+   s.charges[i]--;s.people[i]=[...target];s.swap=true;msg='空凳留在周之之身边，纪衡抵达当铺一岸';break
   }
   case 'pawn':s.pawn=true;s.coins[i]+=10;msg='纪衡忘了隔窗击掌，周之之仍然记得。';break;
   case 'repair':s.repaired=true;s.coins[i]+=10;break;
@@ -129,17 +139,29 @@ export function act(s,i,id){
   case 'steam':s.steam=true;s.tickets[i]=true;break;
   case 'buy':if(!buy(s,i))return false;break;
   case 'joint':if(!s.tickets[1]||!sign(s,i))return false;msg='船工　他手呢？第二行仍空着。';break;
-  case 'sign':if(!sign(s,i))return false;if(s.won)msg='挑战成功。周之之举起手，纪衡却握了两下。';break;
-  case 'watch':if(!s.won||!s.pawn)return false;s.grips=true;s.watching=true;s.beat='掌柜松手，沙漏从零起算';return true;
+  case 'sign':if(!sign(s,i))return false;if(s.won)msg='六行蓝字，借诺两清。挑战成功。纪衡的押条仍在口袋里。';break;
+  case 'handshake':
+   if(!s.won||!present(s,5,'book'))return false;
+   s.greeting=0;s.yaw[5]=0;s.yaw[0]=Math.PI;msg='周之之举手等击掌，纪衡却握了两下。';break;
+  case 'show':s.showSlip=true;msg='纪衡　刚才你一伸手，我就觉得我得干点儿什么。';break;
+  case 'support':if(!s.showSlip||!present(s,5,'see'))return false;s.sealBack=true;msg='周之之把押条翻过来，背后印着秤铺的记号。';break;
+  case 'watch':if(!s.won||!s.pawn)return false;s.showSlip=false;s.sealBack=false;s.action='watch';s.actionTime=0;s.grips=true;s.watching=true;s.beat='掌柜松手，沙漏从零起算';return true;
   case 'take':if(s.watch!==180||!s.pawn)return false;s.stub=true;break;
   case 'compare':if(!s.stub)return false;s.mismatch=true;msg='第一次没对上。翻过来，再看撕口。';break;
   case 'flip':if(!s.mismatch)return false;s.flipped=true;break;
   case 'redeem':if(!s.stub||!s.flipped||i!==5||!s.pawn||s.closed)return false;s.redeemed=true;msg='纪衡　师傅。赎。';break;
   case 'board':s.inside=true;break;
-  case 'pass':if(!s.inside)return false;s.boarded=true;s.closing=true;msg='她举起手，没有拍。等到水线。';break;
+  case 'atGate':
+   if(!s.inside||!s.redeemed||!present(s,5,'pane'))return false;
+   s.boarded=true;s.closing=true;msg='两人已经上船，等水到线。';break;
+  case 'pass':
+   if(!s.boarded||!s.closed||s.gate<3||!present(s,5,'pane'))return false;
+   msg='她举起手，没有拍，走出了窗框。';break;
   case 'hand':s.hand=true;break;
   case 'touch':if(!s.hand||!present(s,5,'pane'))return false;s.touch=true;msg='啪。周之之　算。';break;
   case 'end':s.end=true;s.touch=false;s.hand=false;msg='小指错开，隔窗击掌的记忆留了下来。';break;
  }
+ s.action=id;s.actionTime=0;
+ if(id!=='handshake')s.greeting=null;
  s.beat=msg;s.index++;return true
 }

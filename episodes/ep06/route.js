@@ -2,11 +2,11 @@
 export const dist=([x,z],[u,v])=>Math.hypot(x-u,z-v);
 export const chairs=[5.22,5.96,8.18];
 export const way={
-  dock:[0,-1.75],book:[0,-3.97],table:[7,-3.82],dream:[14,-3.95],
-  repair:[14,5.21],map:[21,5.21],pier:[18.7,-.51],basket:[3.62,-.61],ladder:[4.7,-.61],
+  dock:[0,-1.75],book:[0,-3.97],greet:[0,-3.06],table:[7,-3.82],dream:[14,-3.95],
+  repair:[14,5.21],map:[21,5.21],pier:[18.7,-.55],basket:[3.62,-1.0],ladder:[4.7,-.61],
   bridge:[21,2.28],swap:[23.84,4.53],stool:[27.6,-.65],pawn:[28,-3.96],
-  scale:[21,-3.98],see:[22.18,-3.37],sit:[22.14,-3.89],support:[22.89,-3.87],
-  counter:[21.62,-3.96],pane:[0,3.79],outer:[0,2.61],pass:[1.4,2.61],exit:[2.51,2.61],
+  scale:[21,-3.98],see:[22.18,-3.37],support:[22.73,-3.74],
+  counter:[21.62,-3.96],pane:[0,3.79],outer:[0,2.61],approach:[-2.5,-.65],west:[-2.5,2.61],pass:[2.12,2.61],exit:[2.51,2.61],
   cabin:[-2.5,4.13],gate:[-2.5,1.35],bench:[1.22,4.55],
   left:[5.22,-2.88],mid:[5.96,-2.88],right:[8.18,-2.88],ice:[14,-2.45],
   return:[1.2,-3.89],sign:[-.95,-3.94],promise:[6.87,-3.45],wait:[-1.8,-2.41],
@@ -15,38 +15,111 @@ export const way={
 export const launch=[[-2,-1.15],[-1.1,-1.15],[-.2,-1.15],[.7,-1.15],[1.6,-1.15],[2.5,-1.15]];
 export const gates=[-2.5,0,2.5];
 export function seat(s){return s.swap?way.swap:way.stool}
+// A 30 cm actor radius is already deducted from the edges of the allowed
+// walk strips. Keep the hull, shutter and chair envelopes in model units.
+export const banks=[14,21];
+export const basketHome=[3.62,-.39];
+export function basketPosition(s){
+ if(s.loan!==2||!s.people)return basketHome;
+ const [x,z]=s.people[1];
+ if(dist([x,z],way.pier)<.01&&s.moving!==1)return [19.24,-.55];
+ const yaw=s.yaw?.[1]||0;
+ return [x+Math.sin(yaw)*.43,z+Math.cos(yaw)*.43]
+}
+export function scaleSeat(s){
+ const f=Math.max(0,Math.min(1,((s.watch||0)-54)/6));
+ const end=Math.max(0,Math.min(1,((s.watch||0)-178)/2));
+ return [21.62+.56*f+.54*end,-3.67+.3*f+.37*end]
+}
+const fraction=(s,id,seconds)=>{
+ if(s.action!==id)return 1;
+ const t=Math.min(1,Math.max(0,(s.actionTime||0)/seconds));return t*t*(3-2*t)
+};
+export const chairZ=(s,i)=>-3.48-.64*(i===s.chairs-1?fraction(s,'chair',.85):i<s.chairs?1:0);
+export function benchCenter(s){
+ const f=s.promise===3?fraction(s,'bench',1.1):0;
+ return [.05+1.05*f,5.17-.08*f]
+}
+function touchesStool(x,z,p){
+ // A round body clears a diagonal corner sooner than either straight edge.
+ const dx=Math.abs(x-p[0]),dz=Math.abs(z-p[1]);
+ return dx<.515&&dz<.485&&Math.max(0,dx-.215)**2+Math.max(0,dz-.185)**2<.30**2
+}
+function furniture(x,z,s,ignore){
+ // Match the original 46 cm chair seats and projecting back rails.
+ if(x>4.6&&x<8.78&&z< -2.91)for(let i=0;i<3;i++){
+  if(Math.abs(chairs[i]-x)<.532&&Math.abs(z-chairZ(s,i))<.52)return false
+ }
+ // The two stools have independent duties. A seated actor is allowed to
+ // occupy his own stool, including the instant he rises from it.
+ if(!s.hideSeat&&touchesStool(x,z,seat(s)))return false;
+ if(x>21&&x<23.3){
+  const p=scaleSeat(s);
+  if(!(ignore===5&&s.watch>=54&&s.watch<180)&&touchesStool(x,z,p))return false
+ }
+ if(s.loan!==2){
+  if(x>3&&x<4.3&&Math.hypot(x-basketHome[0],z-basketHome[1])<.57)return false
+ }else if(ignore!==1&&s.people&&Math.abs(x-s.people[1][0])<1.12){
+  const [u,v]=basketPosition(s);
+  if(Math.hypot(x-u,z-v)<.57)return false
+ }
+ return true
+}
 export function legal(x,z,s={},ignore=-1){
- let a=Math.abs(x);
- if(z<=-.31){if(z< -4.09||x< -5.62||x>33.6)return false;
-  if(x>4.6&&x<8.78&&z< -2.91)for(let i=0;i<3;i++){
-   if(Math.abs(chairs[i]-x)<.53&&Math.abs(z+(i<s.chairs?4.12:3.48))<.53)return false
-  }
- }else if(z<2-.001&&a<3.3){
-   const i=gates.findIndex(u=>Math.abs(u-x)<=.33);
-   if(i<0||((s.closed||s.gate>i)&&Math.abs(z-1)<.5))return false
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ const a=Math.abs(x);
+ if(z<=-.31){
+  if(z< -4.09||x< -5.56||x>33.6)return false;
+ }else if(z<2.34&&a<3.3){
+  const i=gates.findIndex(u=>Math.abs(u-x)<=.33);
+  if(i<0||((s.closed||s.gate>i)&&Math.abs(z-1)<.5))return false
  }else if(a<=3.03&&z<=5.06){
-   if(z<2.34&&gates.every(u=>Math.abs(u-x)>.33))return false;
-   if(s.promise===3 ? (x>.27&&x<1.93&&z>4.63) : (x>-.78&&x<.88&&z>4.71))return false;
-   if(z>2.83&&z<3.59&&a<2.16)return false;
-   if(z>3.6&&z<4.03&&a>1.75&&a<2.14)return false;
- }else if(z<4.34){if(Math.min(Math.abs(x-14),Math.abs(x-21))>.55)return false}
- else if(x<10.92||x>24.08||z>5.36)return false;
- if(!s.hideSeat && dist([x,z],seat(s))<.55)return false;
- if(!(s.seated&&ignore===5)&&dist([x,z],s.seated?way.see:[22.18,-4.06])<.51)return false;
+  const [bx,bz]=benchCenter(s);
+  if(Math.abs(x-bx)<.822&&z>bz-.456)return false;
+  if(z>2.83&&z<3.60&&a<2.08)return false;
+ }else if(z<4.34){
+  if(Math.min(Math.abs(x-14),Math.abs(x-21))>.55)return false
+ }else if(x<10.92||x>24.08||z>5.36)return false;
+ if(!furniture(x,z,s,ignore))return false;
  if(s.people)for(let i=0;i<s.people.length;i++)if(i!==ignore&&dist([x,z],s.people[i])<.60)return false;
  return true
 }
 export function clear(a,b,s,actor){
- const n=Math.max(1,Math.ceil(dist(a,b)/.009));
- for(let j=0;j<=n;j++)if(!legal(a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n,s,actor))return false;
+ const d=dist(a,b),n=Math.max(1,Math.ceil(d/.009));
+ const carrying=s?.loan===2&&actor===1&&d>1e-7;
+ const dx=b[0]-a[0],dz=b[1]-a[1];
+ for(let j=0;j<=n;j++){
+  const x=a[0]+dx*j/n,z=a[1]+dz*j/n;
+  if(!legal(x,z,s,actor))return false;
+  // Keep room for the 54 cm wide basket ahead of the carrier's body.
+  if(carrying&&!legal(x+dx*.43/d,z+dz*.43/d,s,actor))return false
+ }
  return true
 }
 // A* on the actual supported surface. Diagonal corners and the final smoothed segments
 // use the same sweep test as manual WASD movement. There is no teleport fallback.
 export function route(a,b,s={},actor=-1){
+ // 06-12. The shortest path via the east gangway would never pass the
+ // central pane. Enter by the western gangway, then cross the entire window
+ // before turning back. Resuming a stopped walk must not rewind the walk.
+ if(actor===0&&s.inside&&!s.boarded&&dist(b,way.west)<.001){
+  const approach=a[1]>way.approach[1]&&Math.abs(a[0]-way.approach[0])<=.33?[a]:
+     findPath(a,way.approach,s,actor);
+  if(!approach||!clear(approach.at(-1),way.west,s,actor)||!clear(way.west,b,s,actor))return null;
+  return [...approach,way.west]
+ }
+ return findPath(a,b,s,actor)
+}
+function findPath(a,b,s,actor){
  if(!legal(...a,s,actor)||!legal(...b,s,actor))return null;
  if(clear(a,b,s,actor))return [a,b];
- const open=[],best=new Map(),step=.20;
+ // A pause can shift the origin of the lattice. On the cartographer's
+ // boat, the edge and the waiting actor leave a 16 cm band for the next
+ // actor's centre. Retry at 10 cm without shrinking anyone's clearance.
+ return search(a,b,s,actor,.20)||search(a,b,s,actor,.10)
+}
+function search(a,b,s,actor,step){
+ const open=[],best=new Map();
  function push(q){
   let i=open.length;open.push(q);
   while(i){let j=(i-1)>>1;if(open[j].f<=q.f)break;open[i]=open[j];i=j}open[i]=q
