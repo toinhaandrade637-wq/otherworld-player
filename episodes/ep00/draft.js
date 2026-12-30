@@ -146,3 +146,129 @@ export function lightweight(scene,renderer,lights){
   scene.traverseVisible(replace);
  };
 }
+
+// Short offscreen draw in the actual WebGL context. Only keep a mode flag.
+// The first draw warms the pipeline. Do not block the page waiting for the GPU.
+export async function preferLightPass(renderer){
+ const q=new URLSearchParams(location.search);
+ if(q.has('full'))return false;
+ if(q.has('fast'))return true;
+ const gl=renderer.getContext(),surface=new T.WebGLRenderTarget(416,240);
+ const scene=new T.Scene(),camera=new T.Camera(),geo=new T.PlaneGeometry(2,2,100,60);
+ const mat=new T.ShaderMaterial({depthTest:false,depthWrite:false,
+  vertexShader:`varying vec2 p; void main(){
+   vec4 v=instanceMatrix*vec4(position,1.);
+   p=uv+v.z;gl_Position=vec4(v.xy,0.,1.);
+  }`,
+  fragmentShader:`varying vec2 p; void main(){
+   vec3 a=vec3(p,.3);
+   for(int i=0;i<4;++i)a=normalize(a+vec3(p,float(i)*.15))+.27*a;
+   gl_FragColor=vec4(a,1.);
+  }`
+ });
+ const sample=new T.InstancedMesh(geo,mat,6);
+ sample.frustumCulled=false;scene.add(sample);
+ const matrix=new T.Matrix4();
+ for(let i=0;i<6;i++)sample.setMatrixAt(i,matrix.makeTranslation(0,0,i*.01));
+ async function draw(){
+  const t=performance.now();
+  renderer.render(scene,camera);
+  const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  gl.flush();
+  if(!fence)return Infinity;
+  try{
+   do{
+    await new Promise(resolve=>setTimeout(resolve,3));
+    if(gl.clientWaitSync(fence,0,0)!==gl.TIMEOUT_EXPIRED)break;
+   }while(performance.now()-t<160);
+   return performance.now()-t
+  }finally{gl.deleteSync(fence)}
+ }
+ try{
+  renderer.setRenderTarget(surface);
+  if(await draw()>=160)return true;
+  return await draw()>35;
+ }finally{
+  renderer.setRenderTarget(null);
+  renderer.renderLists.dispose();sample.dispose();mat.dispose();geo.dispose();surface.dispose()
+ }
+}
+
+
+// Repeated trim is normally submitted as a single batch. In the light pass
+// on slow devices, test instances individually against the lens and the door.
+// Restore the full batch immediately so its transforms never become scene state.
+export function visibleParts(){
+ const cache=new WeakMap(),changed=[];
+ const matrix=new T.Matrix4(),sphere=new T.Sphere(),node=new T.Sphere();
+ function index(o){
+  const m=o.instanceMatrix.array,count=o.count;
+  const bounds=new Float32Array(count*4);
+  const g=o.geometry;
+  if(!g.boundingSphere)g.computeBoundingSphere();
+  if(!o.boundingSphere)o.computeBoundingSphere();
+  for(let i=0;i<count;i++){
+   o.getMatrixAt(i,matrix);
+   sphere.copy(g.boundingSphere).applyMatrix4(matrix);
+   sphere.center.toArray(bounds,4*i);bounds[4*i+3]=sphere.radius;
+  }
+  const r={bounds,m:m.slice(),count,colors:o.instanceColor?.array.slice(),o};
+  cache.set(o,r);return r
+ }
+ function restore(){
+  for(const {o,count,m,colors} of changed){
+   o.count=count;
+   if(count===0)continue;
+   o.instanceMatrix.array.set(m);o.instanceMatrix.needsUpdate=true;
+   if(colors){o.instanceColor.array.set(colors);o.instanceColor.needsUpdate=true}
+  }
+  changed.length=0;
+ }
+ function submit(scene,camera,sight,render){
+  scene.updateMatrixWorld();
+  const e=camera.position;
+  const minimum=Math.tan(camera.fov*Math.PI/360)*.010;
+  const ex=Math.abs(e.x),side=e.x<0?-1:1,through=ex>11;
+  const dx=11-ex;
+  // Plane normals for the two side jambs and the upper lintel.
+  const right=2.2-e.z,left=-2.2-e.z,top=5.18-e.y;
+  const nr=Math.hypot(right,dx),nl=Math.hypot(left,dx),nt=Math.hypot(top,dx);
+  function behindWall(x,y,z,r){
+   const across=x*side;
+   if(ex<4||(through?across+r>=11:across-r<=11))return false;
+   const sx=Math.abs(across-ex),dd=Math.abs(dx);
+   return (z-e.z)*dd-right*sx>nr*r||left*sx-(z-e.z)*dd>nl*r||(y-e.y)*dd-top*sx>nt*r
+  }
+  function select(o){
+   if(!o.isInstancedMesh||o.count<4||o.geometry.attributes.drift||o.userData.live&&!o.instanceColor)return;
+   const item=cache.get(o)||index(o);
+   if(!sight.intersectsSphere(node.copy(o.boundingSphere).applyMatrix4(o.matrixWorld)))return;
+   const {m,bounds:b,count,colors}=item,dst=o.instanceMatrix.array,col=o.instanceColor?.array;
+   const mat=o.matrixWorld.elements,foliage=count>10000&&colors;
+   const scale=o.matrixWorld.getMaxScaleOnAxis();
+   let k=0;
+   for(let i=0;i<count;i++){
+    const off=i*4,a=b[off],h=b[off+1],c=b[off+2],r=b[off+3]*scale;
+    const x=mat[0]*a+mat[4]*h+mat[8]*c+mat[12],y=mat[1]*a+mat[5]*h+mat[9]*c+mat[13],z=mat[2]*a+mat[6]*h+mat[10]*c+mat[14];
+    const d=(x-e.x)**2+(y-e.y)**2+(z-e.z)**2;
+    if(r*r<minimum*minimum*d||behindWall(x,y,z,r))continue;
+    if(foliage&&d>25&&(i%(d>200?4:2)))continue;
+    sphere.center.set(x,y,z);sphere.radius=r;
+    if(!sight.intersectsSphere(sphere))continue;
+    if(k!==i){
+     for(let j=0;j<16;j++)dst[16*k+j]=m[16*i+j];
+     if(col)for(let j=0;j<3;j++)col[3*k+j]=colors[3*i+j];
+    }
+    k++;
+   }
+   if(k===count)return;
+   changed.push(item);o.count=k;
+   if(k){
+    o.instanceMatrix.needsUpdate=true;
+    if(col)o.instanceColor.needsUpdate=true;
+   }
+  }
+  try{scene.traverseVisible(select);render()}finally{restore()}
+ }
+ return submit
+}

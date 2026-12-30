@@ -1,4 +1,4 @@
-import {lightweight} from './draft.js';
+import {lightweight,preferLightPass,visibleParts} from './draft.js';
 import {wings,gateAt,caption,occupied,clearOfGate,glance} from './passage.js';
 import {checkBlocking,createFigures,phase,duration} from './blocking.js';
 import {survey} from './plan.js';
@@ -15,7 +15,8 @@ import {build as museum,layout as museumLayout} from './museum.js';
 const T=K.T,$=id=>document.getElementById(id),canvas=$('view'),params=new URLSearchParams(location.search);
 K.eco=params.has('eco')||matchMedia('(max-width:700px)').matches;
 const {scene,camera,renderer,light,resize,exposure,lights}=stage(canvas);
-const simplify=lightweight(scene,renderer,lights);
+K.fast=K.compact=await preferLightPass(renderer);
+const simplify=lightweight(scene,renderer,lights),submit=visibleParts();
 K.motionScale=1;
 const paint=finish(renderer,scene,camera,K),controls=new OrbitControls(camera,canvas);
 controls.minDistance=.19;controls.maxDistance=55;controls.zoomSpeed=.7;controls.rotateSpeed=.47;
@@ -49,7 +50,10 @@ function ensureRoom(id){
  }
  return r;
 }
+let autoTier=!params.has('full')&&!params.has('fast');
+const building=performance.now();
 const hall=ensureRoom('court');
+if(autoTier&&performance.now()-building>1100)K.fast=true;
 for(const [id,list] of Object.entries(cameraIndex))for(const [key,label] of list)shots.push({key,label,id});
 const reflection=polish(hall.root,K),landings=approaches(K,hall.root);
 // Keep the backs of the two working doors visible from their respective halls.
@@ -265,11 +269,16 @@ function paceMotion(now){
   if(elapsed>48){streak++;quick=0}
   else if(elapsed<25){quick++;streak=0}
   else streak=quick=0;
+  if(autoTier&&adaptive&&!K.fast&&streak>=2&&elapsed>240){
+   K.fast=true;layout();notify('移动较慢，已开启流畅走位。可在设置中切换。')
+  }
   if(streak>=3){budget=elapsed>110?.62:Math.max(.72,budget-.14);streak=0}
   if(quick>45){budget=Math.min(1,budget+.10);quick=0}
  }else {streak=quick=0;if(lastArea!==area)budget=1}
  lastArea=area;lastMotion=now;moving=active;
- const scale=K.fast?(active&&adaptive?(budget<.7?.43:.60):1):active&&adaptive&&!K.eco?budget:1;
+ const reduced=active&&adaptive;
+ const walkScale=K.fast?(budget<.7 ? .46 : .65):(K.eco?1:budget);
+ const scale=reduced?walkScale:1;
  if(K.motionScale!==scale){K.motionScale=scale;dirty=true}
 }
 document.addEventListener('visibilitychange',()=>{keys.clear();drag=null;moving=false;prev=0;dirty=true});
@@ -285,7 +294,9 @@ function tick(now){
   }
   gl.deleteSync(pendingFrame);pendingFrame=null;
  }
- const dt=Math.min(K.fast&&mode==='tour'?.16:.1,(now-prev)*.001)||.001;prev=now;time+=dt;
+ const elapsed=Math.max(.001,(now-(prev||now-16))*.001);
+ const limit=K.fast&&mode==='tour'?Math.min(.32,.66/pace):.1;
+ const dt=Math.min(limit,elapsed);prev=now;time+=dt;
  if(mode==='blocking'){
   if(!pause){
    playhead=clamp(playhead+dt*dir*pace,0,duration);blockPose();
@@ -302,14 +313,15 @@ function tick(now){
   tourPose();
   if((dir>0&&metres===path.length)||(dir<0&&!metres)){pause=true;sync();notify('已抵达 · 可折返或接手步行')}
  }else if(mode==='walk')walk(dt);
- updateRig(dt);
+ updateRig(K.fast?Math.min(.32,elapsed):dt);
  if(mode!=='orbit'&&mode!=='blocking'){
   const id=gateAt(feet);
   const zone=mode==='tour'&&id&&want[id]&&open[id]<.997?caption(feet,open,want):stateZone();
   if(lastWhere!==zone||$('where').textContent!==zone){lastWhere=zone;$('where').textContent=zone}
  }
  paceMotion(now);
- if(dirty||((area!=='court'||die?.visible)&&now-lastDraw>(K.fast?125:K.eco?65:35))){
+ const animate=!K.fast||(!pause&&mode!=='orbit');
+ if(dirty||(animate&&(area!=='court'||die?.visible)&&now-lastDraw>(K.fast?125:K.eco?65:35))){
   render();lastDraw=now;
   if(K.fast){pendingFrame=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
  }
@@ -347,7 +359,8 @@ function render(full=false){
  if(K.fast){
   const dpr=K.pixelRatio*K.motionScale;
   if(renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
-  renderer.render(scene,camera)
+  if(K.motionScale<1)submit(scene,camera,sight,()=>renderer.render(scene,camera));
+  else renderer.render(scene,camera)
  }else paint(key,mode==='orbit'&&active==='court'&&camera.aspect>1.26,blend);
  K.motionScale=scale;dirty=false
 }
@@ -376,7 +389,7 @@ function invoke(id,value){
   case 'settings:gray':scene.overrideMaterial=scene.overrideMaterial?null:gray;for(const o of helpers)o.visible=!scene.overrideMaterial;renderer.shadowMap.needsUpdate=true;break;
   case 'settings:adaptive':adaptive=!adaptive;break;
   case 'settings:fast':
-   K.fast=!K.fast;layout();notify(K.fast?'流畅走位 · 简化细节和反射':'实景光照 · 首次切换可能稍慢');break;
+   autoTier=false;K.fast=!K.fast;layout();notify(K.fast?'流畅走位 · 简化细节和反射':'实景光照 · 首次切换可能稍慢');break;
   case 'settings:eco':K.eco=!K.eco;layout();break;
   case 'settings:reset':return show(active);
   case 'settings:entry':return show('court');

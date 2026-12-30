@@ -2,13 +2,8 @@ import {K} from './kit.js';
 import { RoomEnvironment } from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
 const {T}=K;
 export function stage(canvas){
- // Only the rendering tier is kept. Never persist or transmit GPU information.
  const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
  if(!context)throw Error('无法创建 WebGL 2 画布');
- const ext=context.getExtension('WEBGL_debug_renderer_info');
- const opt=new URLSearchParams(location.search);
- K.fast=opt.has('fast')||(!opt.has('full')&&ext&&/swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL)))||false;
- K.compact=K.fast;
  const renderer=new T.WebGLRenderer({canvas,context,antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
  renderer.toneMapping=T.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
