@@ -34,15 +34,36 @@ export function createCatWalkSupport(T,{group,root,bones}){
   return{gap:Number.isFinite(gap)?gap:null,min:Number.isFinite(min)?min:null,point,ground,vertices:count,toe:leg.toe.getWorldPosition(V()).toArray()};
  }
  function aim(leg,target,worldRotation){
-  // IK the ankle rather than the toe and preserve the original paw's
-  // world rotation. Otherwise an upward toe correction can rotate its
-  // heel deeper into the rug even while the toe marker rises.
-  for(let n=0;n<16;n++){group.updateMatrixWorld(true);if(leg.foot.getWorldPosition(V()).distanceTo(target)<.00005)break;for(const b of leg.chain.filter(b=>b!==leg.foot)){group.updateMatrixWorld(true);const at=b.getWorldPosition(V()),cur=leg.foot.getWorldPosition(V()).sub(at),des=target.clone().sub(at);
-   if(cur.lengthSq()<1e-10||des.lengthSq()<1e-10)continue;cur.normalize();des.normalize();if(cur.dot(des)>.9999995)continue;
-   const rot=new T.Quaternion().setFromUnitVectors(cur,des),pq=b.parent.getWorldQuaternion(new T.Quaternion());b.quaternion.premultiply(pq.clone().invert().multiply(rot).multiply(pq)).normalize();
-  }}
+  // Solve a single pole-constrained two-bone chain. The previous CCD pass
+  // rotated the short wrist link independently on every iteration. Near a
+  // straight leg that lets the carpus choose the opposite hemisphere and
+  // fold the visible foreleg or hock through itself.
+  const chain=leg.chain,upper=chain[chain.length-1],lower=chain[chain.length-2];
+  if(!upper||!lower||!leg.foot)return;
   group.updateMatrixWorld(true);
-  leg.foot.quaternion.copy(leg.foot.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldRotation)).normalize();group.updateMatrixWorld(true);
+  const root=upper.getWorldPosition(V()),hinge=lower.getWorldPosition(V()),end=leg.foot.getWorldPosition(V());
+  const a=root.distanceTo(hinge),b=hinge.distanceTo(end),to=target.clone().sub(root),rawD=to.length();
+  if(!(a>1e-8&&b>1e-8&&rawD>1e-8))return;
+  const d=clamp(rawD,Math.abs(a-b)+.00001,a+b-.00001),dir=to.multiplyScalar(1/rawD);
+  const side=leg.id.endsWith('L')?1:-1,localPole=leg.id.startsWith('rear')?V(.35,0,.95*side):V(0,0,side);
+  const pole=localPole.applyQuaternion(group.getWorldQuaternion(new T.Quaternion()));
+  pole.addScaledVector(dir,-pole.dot(dir));
+  if(pole.lengthSq()<1e-10){pole.copy(hinge).sub(root);pole.addScaledVector(dir,-pole.dot(dir));}
+  pole.normalize();
+  const x=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-x*x));
+  const elbow=root.clone().addScaledVector(dir,x).addScaledVector(pole,h);
+  const align=(bone,child,point)=>{
+   group.updateMatrixWorld(true);const at=bone.getWorldPosition(V()),from=child.getWorldPosition(V()).sub(at),to=point.clone().sub(at);
+   if(from.lengthSq()<1e-12||to.lengthSq()<1e-12)return;
+   const rot=new T.Quaternion().setFromUnitVectors(from.normalize(),to.normalize()),pq=bone.parent.getWorldQuaternion(new T.Quaternion());
+   bone.quaternion.premultiply(pq.invert().multiply(rot).multiply(pq)).normalize();
+  };
+  align(upper,lower,elbow);
+  align(lower,leg.foot,target);
+  group.updateMatrixWorld(true);
+  // Keep the authored paw orientation while the ankle position is corrected.
+  leg.foot.quaternion.copy(leg.foot.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldRotation)).normalize();
+  group.updateMatrixWorld(true);
  }
  function solveLeg(leg,raw,desired,idleSupport=false){
   const origin=leg.foot.getWorldPosition(V()),originToe=leg.toe.getWorldPosition(V()),worldRotation=leg.foot.getWorldQuaternion(new T.Quaternion()),p0=leg.foot.position.clone();let now=raw,attempts=0,offset=0;

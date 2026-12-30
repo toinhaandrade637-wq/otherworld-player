@@ -354,16 +354,22 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     if(!skin || skin.geometry.attributes.position.count!==83336 || !rig.bones?.head)
       throw Error('A29 domestic coat requires the V37 short-haired skin');
     const original=skin.material;
-    // Ease the taper of the last caudal segment, originally a hard spike.
+    // Keep the imported caudal silhouette by default. The old R22 taper was
+    // useful as a comparison, but its large vertex pull made the tail curl
+    // too tightly in the giant low-angle shots. Opt into it with catTail=sculpt.
     const attr=skin.geometry.attributes.position;
-    for(let i=0;i<attr.count;i++) {
-      const y=attr.getY(i),z=attr.getZ(i);
-      if(z>-.28||y<.555)continue;
-      const u=(y-.555)/.09;
-      attr.setY(i,y-.032*u*u);
-      attr.setZ(i,z-.039*u*u);
+    const query=new URLSearchParams(globalThis.location?.search||'');
+    const faceMode=query.get('catFace'),tailMode=query.get('catTail');
+    if(tailMode==='sculpt') {
+      for(let i=0;i<attr.count;i++) {
+        const y=attr.getY(i),z=attr.getZ(i);
+        if(z>-.28||y<.555)continue;
+        const u=(y-.555)/.09;
+        attr.setY(i,y-.032*u*u);
+        attr.setZ(i,z-.039*u*u);
+      }
+      attr.needsUpdate=true;
     }
-    attr.needsUpdate=true;
     const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')!=='grey';
     skin.material=material(T,original,dark);
     coldOpen(T,rig);
@@ -377,7 +383,8 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     return rig.group.userData.domesticCoat={
       mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, guardHairs:fibres, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,
-      rootScale:rig.scale, coldOpen:true
+      rootScale:rig.scale, coldOpen:true, faceProfile:faceMode==='sculpt'?'sculpt':'native',
+      tailProfile:tailMode==='sculpt'?'sculpt':'native'
     };
   }
   root.EP01TabbyDomestic={apply};

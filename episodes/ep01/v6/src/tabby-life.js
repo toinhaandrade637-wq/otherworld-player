@@ -72,10 +72,21 @@
     geometry.computeBoundingSphere();
   }
 
+  // Keep the imported V37 head as the default silhouette. The former R22
+  // sculpt remapped the whole skull by up to several centimetres in bind
+  // space, which made the giant close-up read as stretched at some angles.
+  // Preserve the source coordinates for the coat shader and for diagnostics.
+  function naturalRest(T,geometry) {
+    const p=geometry.attributes.position;
+    geometry.setAttribute('furSource',new T.BufferAttribute(new Float32Array(p.array),3));
+  }
+
   function apply(T, rig, skin) {
     if (installed.has(rig)) return;
     const {bones: b, group} = rig;
-    cheeks(T, skin.geometry);
+    const faceMode=new URLSearchParams(root.location?.search||'').get('catFace');
+    if (faceMode==='sculpt') cheeks(T, skin.geometry);
+    else naturalRest(T, skin.geometry);
     const V = (...p) => new T.Vector3(...p), Q = () => new T.Quaternion();
     const headIndex = skin.skeleton.bones.indexOf(b.head);
     const bind = skin.skeleton.boneInverses[headIndex].clone().multiply(skin.bindMatrix);

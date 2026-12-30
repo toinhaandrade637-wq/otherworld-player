@@ -1,7 +1,7 @@
 import {felineReach} from './tabby-joints.mjs';
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
-import {createCatWalkSupport} from './cat-retarget-support.js';
+import {createCatWalkSupport} from './cat-retarget-support.js?v=R35-pole-ik-support';
 import {loadCatRetargetTransport,reportCatRetargetProgress} from './cat-retarget-transport.js?v=3c4320a9cd24';
 // CC0 model source: grab3d.com/models/animals/maine-coon-cat/.
 // Actual articulated CC0 native mesh, optional reversible bind-space short coat.
@@ -35,21 +35,19 @@ export async function loadCat(observer=null){
   const toe=bones.frontToeL,chain=['frontFootL','frontHorselinkL','frontLwrL','frontUprL'].map(n=>bones[n]).filter(Boolean);
   const reachLeft=felineReach(T,group,bones);
   function aimFoot(target,limitLift=false){
-    // Preserve the low contact solve. Start any high lift from the same
-    // pad-down configuration, before the short toe links can invert.
-    if(limitLift && target.y-group.getWorldPosition(v()).y>.019) {
-      const low=target.clone();low.y=group.getWorldPosition(v()).y+.019;
-      aimFoot(low);
-      reachLeft(target);
-      return;
-    }
+    // Use the pole-constrained two-bone solver for every forepaw placement.
+    // The previous CCD pass rotated the short wrist/toe links independently,
+    // which could flip the carpus through a half-turn and visibly fold the
+    // foreleg. Keep the low-first guard for high lifts, then solve the final
+    // target with one anatomical elbow plane.
     if(!toe)return;
-    for(let i=0;i<12;i++){for(const b of chain){
-      root.updateMatrixWorld(true);const at=b.getWorldPosition(v()),cur=toe.getWorldPosition(v()).sub(at).normalize(),des=target.clone().sub(at).normalize();
-      if(cur.dot(des)>.999999)continue;
-      const rot=new T.Quaternion().setFromUnitVectors(cur,des),pq=b.parent.getWorldQuaternion(new T.Quaternion());
-      b.quaternion.premultiply(pq.clone().invert().multiply(rot).multiply(pq)).normalize();
-    }}
+    const desired=target.clone(),rootY=group.getWorldPosition(v()).y;
+    if(limitLift && desired.y-rootY>.019) {
+      const low=desired.clone();low.y=rootY+.019;
+      reachLeft(low,0);
+    }
+    reachLeft(desired,0);
+    group.updateMatrixWorld(true);
   }
   // Third chip contact is a physical skin-surface constraint.  The
   // original toe bone is above the visible sole; a bone target alone left
@@ -250,17 +248,19 @@ export async function loadCat(observer=null){
       else if(first)firstPose=firstPressAim(q,firstRampGroup);
       else if(paper)paperContactAim(q,paperGroup);
       else {
-        // Three skips unchanged keys at idle time zero. Reset before IK,
-        // otherwise rewinding can reuse the preceding frame's wrist pose.
+        // Leave the authored native idle clip untouched. The old fallback
+        // ran forepaw IK and a four-leg floor solve on every still frame,
+        // which could rotate the wrists and hocks into visibly folded poses.
         idleBones.forEach((bone,i)=>{
           bone.quaternion.copy(idleChainBase[i].q);
           bone.position.copy(idleChainBase[i].p);
         });
         group.updateMatrixWorld(true);
-        const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0206 : .0148)+(q.paw||0)*.041,0));
-        aimFoot(target,true);
       }
-      walkSupport.solve(q,floorAt,{idleSupport:true,exclude:third||first||paper?['frontL']:[]});
+      // Stationary correction is intentionally disabled. The native idle
+      // clip already carries its authored stance. Floor IK stays limited to
+      // the explicit walking branch above, while contact poses use their
+      // local measured paw solver.
       const attention=!!q.cat?.attention||!q.live&&(q.t>=58&&q.t<403||q.t>=1390&&q.t<1618);
       if(attention){bones.head.rotateY(.055*Math.sin(q.t*.48));bones.earL_01?.rotateZ(.09*Math.sin(q.t*1.6));}
     }

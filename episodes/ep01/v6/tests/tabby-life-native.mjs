@@ -24,6 +24,7 @@ async function cat(active) {
   const rig = (await loadCat()).build(T);
   let skin;
   rig.group.traverse(o => {if(o.isSkinnedMesh)skin=o;});
+  globalThis.location = {search:active ? '?catFace=sculpt' : ''};
   globalThis.EP01TabbyLife = active ? life : {apply(){}};
   EP01TabbyDomestic.apply(T, {hooks:{catRig:rig}});
   if (active) {

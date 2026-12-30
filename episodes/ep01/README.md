@@ -1,5 +1,11 @@
 # EP01 巨人住宅 · 三厘米视角 R25（在制）
 
+## R35 猫肢体反扭修复
+
+默认狸花猫入口现使用 R35 版本的四肢解算。此前静止机位也会重复运行前掌与四腿地面 CCD，短腕骨可能翻到相反肘面，造成脚掌、前肢和后肢局部折叠。当前改为带肘部极点的两段式极点 IK，静止机位保留原生 idle 姿态，接触与行走仍使用实际蒙皮表面测量。默认脸型和尾部也回到 V37 原生轮廓，旧 R22 雕刻可用 `?catFace=sculpt&catTail=sculpt` 显式对照。
+
+已通过 `v6/tests/cat-anti-twist-native.mjs`、`cat-natural-silhouette-native.mjs`、`tabby-face.mjs`、`tabby-life-native.mjs`、`tabby_domestic_native.mjs`、`tabby-arc.mjs`、`cat_walk_support_native.mjs`、`src/story_test.js` 和 `src/space_test.js`。这组原生检查不能替代真实浏览器 GPU 画面验收，近景仍需观察耳、脸、毛发和脚掌在连续帧中的外观。
+
 [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R22 猫脸与棋垫检查](v6/evidence/r22/verification.json) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
 
 ## R25 当前变化
