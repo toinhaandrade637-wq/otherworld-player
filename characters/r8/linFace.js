@@ -1,6 +1,7 @@
 import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {gaze} from './gaze.js'
+import {identityDeformation} from './landmarks.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H,EW,EH} from './linSkin.js'
@@ -155,14 +156,18 @@ export function addFace(c,head){
  const profile=sculptProfile(i,h.userData.chin,my,sm,ex,mw,relief)
  function surface(x,y,r=envelope(y),cs=sqrt(max(0,1-sq(x/r[0])))){
   const [w,front,back]=r,rad=(front-back)/2
-  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.311-.157*ga((y+80)/28))*anterior(cs)+(cs>0?(relief(x,y)+cheekPad(i,x,y))*(sat(cs*1.72)**2*(3-2*sat(cs*1.72))):0)
+  const identity=identityDeformation(i,x,y)
+  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.311-.157*ga((y+80)/28))*anterior(cs)+identity.z+(cs>0?(relief(x,y)+cheekPad(i,x,y))*(sat(cs*1.72)**2*(3-2*sat(cs*1.72))):0)
  }
 
 
  const chalk=C(0xffffff)
  const skull=patch(h,'面部 • 骨相',skinMat,344,292,(u,v,ix,iy)=>{
   const t=u*2-1,a=PI*t*(.377+.623*t*t*t*t),y=facialRow(v)
-  const r=envelope(y),x=r[0]*sin(a),z=surface(x,y,r,cos(a))
+  const r=envelope(y)
+  let x=r[0]*sin(a)
+  x+=identityDeformation(i,x,y).x
+  const z=surface(x,y,r,cos(a))
   const X=abs(x),q=X-ex,cs=cos(a)
   const ambient=(1.09-.21*ga((y+69)/25)*ga((z+24)/34))-.199*ga((y-53)/34)-.055*ga((y+115)/8)+.009*ga((X-69)/11)-.12*ga((z+4)/15)*ga((y+12)/24)*ga((X-70)/10)
   const sx=templeUV(a,r[0],i)*(1-.05*ga((y-my)/10)*ga((abs(x)-mw)/10)*sat((z-42)/21))

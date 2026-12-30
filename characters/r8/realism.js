@@ -6,6 +6,7 @@ import {dermis} from './epidermis.js'
 
 const detailCache=new Map()
 const channelCache=new Map()
+const thicknessCache=new Map()
 const skinNames=new Set(['肤色','肌肤','颈肩','锁骨'])
 const isSkinName=name=>{
  const value=String(name||'')
@@ -51,17 +52,48 @@ function channelTexture(detail,id,channel){
  return texture
 }
 
-function skinShader(material,detail){
+// A thickness channel is intentionally separate from roughness. It is a
+// coarse tissue-depth field, not a painted red mask. Thin areas around ears,
+// nostrils and the cheek transition receive more back-scatter while the
+// forehead and jaw remain quieter. The shader uses it only at grazing angles.
+function thicknessTexture(detail,id){
+ const key=id+':thickness'
+ if(thicknessCache.has(key))return thicknessCache.get(key)
+ const {width,height}=detail.image
+ const data=new Uint8Array(width*height*4)
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const u=(x+.5)/width,v=(y+.5)/height
+  const cheek=Math.exp(-(((u-.28)/.18)**2+((v-.48)/.20)**2))+Math.exp(-(((u-.72)/.18)**2+((v-.48)/.20)**2))
+  const ear=Math.exp(-(((u-.10)/.10)**2+((v-.48)/.28)**2))+Math.exp(-(((u-.90)/.10)**2+((v-.48)/.28)**2))
+  const jaw=Math.exp(-(((u-.5)/.32)**2+((v-.76)/.18)**2))
+  const source=detail.image.data[(x+width*y)*4+1]/255
+  const value=Math.max(0,Math.min(1,.43+.18*cheek+.24*ear-.10*jaw+.09*(source-.5)))
+  const k=(x+width*y)*4,q=Math.round(255*value)
+  data[k]=data[k+1]=data[k+2]=q;data[k+3]=255
+ }
+ const texture=new T.DataTexture(data,width,height,T.RGBAFormat)
+ texture.name='film-skin-thickness-'+id
+ texture.userData.sharedCharacterTexture=true
+ texture.colorSpace=T.NoColorSpace
+ texture.wrapS=texture.wrapT=T.RepeatWrapping
+ texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter
+ texture.generateMipmaps=true;texture.anisotropy=4;texture.needsUpdate=true
+ thicknessCache.set(key,texture)
+ return texture
+}
+
+function skinShader(material,detail,thickness){
  const previous=material.onBeforeCompile
  const previousKey=material.customProgramCacheKey?.()
  material.onBeforeCompile=shader=>{
   previous?.(shader)
   shader.uniforms.uRealSkinDetail={value:detail}
+  shader.uniforms.uSkinThickness={value:thickness}
   shader.vertexShader='varying vec3 vRealSkinPosition;\n'+shader.vertexShader.replace(
    '#include <project_vertex>',
    'vRealSkinPosition=transformed;\n#include <project_vertex>'
   )
-  shader.fragmentShader='varying vec3 vRealSkinPosition;\nuniform sampler2D uRealSkinDetail;\nvec3 realSkinDetail;\n'+shader.fragmentShader
+  shader.fragmentShader='varying vec3 vRealSkinPosition;\nuniform sampler2D uRealSkinDetail;\nuniform sampler2D uSkinThickness;\nvec3 realSkinDetail;\n'+shader.fragmentShader
   if(!shader.fragmentShader.includes('#include <lights_fragment_begin>')||!shader.fragmentShader.includes('#include <roughnessmap_fragment>')){
    material.userData.realSkinShaderSkipped=true
    return
@@ -75,8 +107,9 @@ function skinShader(material,detail){
     diffuseColor.rgb*=vec3(1.0+melaninShift,1.0+melaninShift*.28,1.0-melaninShift*.42);
     #include <lights_fragment_begin>
     float filmScatter=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),2.35);
-    filmScatter*=.34+.66*filmSkinSample.g;
-    reflectedLight.directDiffuse+=vec3(.032,.010,.008)*filmScatter;
+    float tissueThickness=texture2D(uSkinThickness,vRealSkinPosition.xy*vec2(.73,.91)+vRealSkinPosition.zz*vec2(.27,.13)).r;
+    filmScatter*=.22+.42*filmSkinSample.g+.46*tissueThickness;
+    reflectedLight.directDiffuse+=vec3(.024,.0072,.0048)*filmScatter;
     float viewScatter=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),1.82);
     reflectedLight.directDiffuse+=vec3(.010,.0032,.0021)*viewScatter*(.72+.28*filmSkinSample.g);`
   )
@@ -86,7 +119,7 @@ function skinShader(material,detail){
     realSkinDetail=texture2D(uRealSkinDetail,realSkinUV).rgb;
     #include <roughnessmap_fragment>
     float dermalOil=(realSkinDetail.b-.5)*.055;
-    roughnessFactor=clamp(roughnessFactor+dermalOil,.38,.94);`
+    roughnessFactor=clamp(roughnessFactor+dermalOil,.48,.94);`
   )
  }
   material.customProgramCacheKey=()=>String(previousKey||material.name||'skin')+'-film-skin-r2'
@@ -106,6 +139,7 @@ export function enhanceCharacterMaterials(root,c){
   detail.anisotropy=4
   detailCache.set(id,detail)
  }
+ const thickness=thicknessTexture(detail,id)
  const heightMap=channelTexture(detail,id,'height')
  const roughnessMap=channelTexture(detail,id,'roughness')
  const bodyMaterialName='surface '+hex(c.skin)
@@ -137,7 +171,7 @@ export function enhanceCharacterMaterials(root,c){
    }
    if(!material.roughnessMap)material.roughnessMap=roughnessMap
    material.needsUpdate=true
-   skinShader(material,detail)
+   skinShader(material,detail,thickness)
   })
  })
 }

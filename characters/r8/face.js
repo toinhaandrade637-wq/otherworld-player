@@ -2,6 +2,7 @@ import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {tintMap as detailSample} from './linFace.js'
 import {eyesForCast} from './castGaze.js'
+import {identityDeformation} from './landmarks.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H} from './complexion.js'
@@ -164,13 +165,17 @@ export function addFace(c,head){
  const profile=sculptProfile(i,h.userData.chin,my,sm,ex,mw,relief)
  function surface(x,y,r=envelope(y),cs=sqrt(max(0,1-sq(x/r[0])))){
   const [w,front,back]=r,rad=(front-back)/2
-  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+(cs>0?(relief(x,y)+cheekPad(i,x,y))*sat(cs*1.8)**2*(3-2*sat(cs*1.8)):0)
+  const identity=identityDeformation(i,x,y)
+  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+identity.z+(cs>0?(relief(x,y)+cheekPad(i,x,y))*sat(cs*1.8)**2*(3-2*sat(cs*1.8)):0)
  }
 
  const eyeStrip=[],chalk=C(0xffffff)
  const skull=patch(h,'面部 • 骨相',skinMat,304,272,(u,v,ix,iy)=>{
   const t=u*2-1,a=PI*t*(.364+.636*t*t*t*t),y=facialRow(v)
-  const r=envelope(y),x=r[0]*sin(a),z=surface(x,y,r,cos(a))
+  const r=envelope(y)
+  let x=r[0]*sin(a)
+  x+=identityDeformation(i,x,y).x
+  const z=surface(x,y,r,cos(a))
   // The ears, temples and rear skull use unmarked edge samples. Keep
   // the projected front strictly within the anterior hemisphere.
   const front=cos(a)>.18&&y<65
@@ -208,9 +213,10 @@ export function addFace(c,head){
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
-  const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x=t*mouthHalf
+  const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x0=t*mouthHalf
   const centre=lipCentre(t),thickness=upper?2.25:2.65
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
+  const x=x0+identityDeformation(i,x0,y).x
   const z=surface(x,y)+.20+.24*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
@@ -221,7 +227,7 @@ export function addFace(c,head){
  lipShell('下唇 · 唇珠',false)
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
-  const t=k/24*2-1,x=t*mouthHalf*.92,y=lipCentre(t)+.11
+  const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityDeformation(i,x0,y).x
   return [x,y,surface(x,y)+.45]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep

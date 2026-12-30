@@ -2,10 +2,12 @@
 import {irisTex,lashes} from './eyeOptics.js'
 import * as T from './three.js'
 import {gazeInput,blendLid} from './gaze.js'
+import {featuresFor} from './landmarks.js'
 const {abs,exp,sqrt,cos,sin,min,max,pow,PI}=Math,clip=x=>max(0,min(1,x)),ga=x=>exp(-x*x)
 const ease=x=>clip(x)**2*(3-2*clip(x))
 const C=x=>new T.Color(x)
 export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,ap){
+ const identity=featuresFor(who)
  const baseUV=skull.geometry.attributes.uv,base=baseUV.array.slice(),p=skull.geometry.attributes.position
  const moving=[],layers=[]
  const sclera=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.09,metalness:0,clearcoat:.56,clearcoatRoughness:.03,ior:1.376,specularIntensity:.96})
@@ -24,8 +26,8 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
  glint.name='角膜 · 柔光箱反射'
  const axis=h.userData.chin
  function yEye(q,d){
-  const w=max(0,1-q*q),k=q*(tilt-[0,.32,.72,.28,.74,.8,.37,.44][who])+.1*d-.03
-  const open=ap*[1,.93,1.03,1.04,.99,1.01,1,1.03][who]
+  const w=max(0,1-q*q),k=q*(tilt+identity.eyeTilt-[0,.32,.72,.28,.74,.8,.37,.44][who])+.1*d-.03
+  const open=ap*identity.eyeOpen*[1,.93,1.03,1.04,.99,1.01,1,1.03][who]
   return [k-open*.455*pow(w,.78)-.21,k+open*.494*pow(w,.77)+.29-.42*q*w]
  }
  function chart(x,y){
@@ -38,7 +40,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
  let lid=0,sx=0,sy=0,seed=7771+who
  const ran=()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296
  const drop=[0,.39,.72,.3,.74,.76,.37,.4][who]
- const local=(u,d)=>d*(ex+(u*2-1)*14.15)
+ const local=(u,d)=>d*(ex*identity.eyeOpen+(u*2-1)*14.15*(1+identity.eyeSpacing*.018))
  for(const d of [-1,1]){
   const n=48,m=10
   // Keep the limbus under the lid. The static skin chart stays independent.
