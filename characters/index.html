@@ -625,6 +625,33 @@ body.photos #folio #negative,#continuity{display:none}
  body.photos #folio #f-name{margin:0;font-size:17px}
  body.photos #folio #contact{margin-top:36px}
 }
+/* R12 photo matte and framing. The assets already carry a real alpha channel.
+   Keep that contour intact instead of stacking viewport masks that cut hair, shoulders,
+   and the lower silhouette a second time. */
+#folio #lightbox,
+#folio #lightbox.face,
+#folio #lightbox.face.cut,
+#folio #lightbox.half{mask-image:none!important}
+#folio #lightbox #platePhoto,
+#folio #lightbox.face #platePhoto,
+#folio #lightbox.face.cut #platePhoto,
+#folio #lightbox.half #platePhoto{
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+  align-self:center!important;
+  position:relative!important;
+  top:auto!important;
+  translate:none!important;
+  background:transparent!important;
+  border-radius:0!important;
+}
+#folio #lightbox.half #platePhoto{
+  width:min(96cqw,calc(92cqh * var(--ratio)))!important;
+}
+#folio #lightbox:before{
+  z-index:-1;
+  pointer-events:none;
+}
 </style><link rel="preload" as="script" href="photos-404b5758c84b.js?v=9"><link rel="preload" as="script" href="photos-295c4d34f4c9.js?v=9"><link rel="preload" as="script" href="photos-4ae8e5417e9e.js?v=9"><link rel="preload" as="script" href="photos-592e72cb0448.js?v=9"><link rel="preload" as="script" href="photos-ebf05104df32.js"><link rel="preload" as="script" href="photos-b1b91939df46.js"><link rel="preload" as="script" href="photos-733576c45db0.js?v=9"><link rel="preload" as="script" href="photos-99d7b500e28c.js"><link rel="preload" as="script" href="photos-a6fdfac93200.js"></head>
 <body class="photos">
 <div class="plate" id="plate"></div>
@@ -1233,6 +1260,61 @@ let source=null,masked=null,ref='',frame=0,latest=0
 const recent=new Map()
 let fade
 const still=matchMedia('(prefers-reduced-motion: reduce)')
+// WebP alpha stores RGB in transparent texels. When a canvas is scaled, those
+// hidden colours can leak into a dark studio background as a pale or dark rim.
+// Normalize the matte once and keep the original image for export and labels.
+const alphaMattes=new WeakMap()
+function cleanAlpha(img){
+ const cached=alphaMattes.get(img);if(cached)return cached
+ let cv=el('canvas'),w=img.naturalWidth||img.width,h=img.naturalHeight||img.height
+ if(!(w&&h))return img
+ cv.width=w;cv.height=h
+ const c=cv.getContext('2d',{willReadFrequently:true});c.clearRect(0,0,w,h);c.drawImage(img,0,0)
+ const frame=c.getImageData(0,0,w,h),d=frame.data
+ let minX=w,minY=h,maxX=-1,maxY=-1
+ for(let i=0;i<d.length;i+=4){
+  const p=i>>2,x=p%w,y=(p/w)|0,a=d[i+3]
+  if(a>8){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}
+  if(a<8){d[i]=d[i+1]=d[i+2]=d[i+3]=0}
+  else if(a===0)d[i]=d[i+1]=d[i+2]=0
+ }
+ // Replace the RGB stored in translucent edge texels with the nearest opaque
+ // colour. This removes the red or white background fringe that WebP mattes
+ // can retain around hair while preserving the authored alpha coverage.
+ const source=d.slice(),radius=6
+ for(let i=0;i<d.length;i+=4){
+  const alpha=source[i+3]
+  if(alpha<8||alpha>244)continue
+  const p=i>>2,x=p%w,y=(p/w)|0
+  let found=-1
+  for(let r=1;r<=radius&&found<0;r++){
+   let best=Infinity
+   for(let oy=-r;oy<=r;oy++)for(let ox=-r;ox<=r;ox++){
+    if(Math.max(Math.abs(ox),Math.abs(oy))!==r)continue
+    const xx=x+ox,yy=y+oy
+    if(xx<0||xx>=w||yy<0||yy>=h)continue
+    const k=(yy*w+xx)*4,a=source[k+3],dist=ox*ox+oy*oy
+    if(a>244&&dist<best){best=dist;found=k}
+   }
+  }
+  if(found>=0){d[i]=source[found];d[i+1]=source[found+1];d[i+2]=source[found+2]}
+  else if(alpha<128){d[i]=d[i+1]=d[i+2]=0;d[i+3]=Math.round(alpha*.18)}
+ }
+ c.putImageData(frame,0,0)
+ // Keep a breathing margin for source plates whose subject touches the edge.
+ // The canvas size stays unchanged, so every lens keeps one stable aspect ratio.
+ if(maxX>=0&&(minX<2||minY<2||maxX>w-3||maxY>h-3)){
+  const margin=Math.max(8,Math.round(Math.min(w,h)*.035))
+  const scale=Math.min(1,(w-margin*2)/(maxX-minX+1),(h-margin*2)/(maxY-minY+1))
+  if(scale<.995){
+   const fitted=el('canvas');fitted.width=w;fitted.height=h
+   const fc=fitted.getContext('2d');fc.clearRect(0,0,w,h)
+   const fw=w*scale,fh=h*scale
+   fc.drawImage(cv,(w-fw)/2,(h-fh)/2,fw,fh);cv=fitted
+  }
+ }
+ cv.dataset.matte='alpha-r2';alphaMattes.set(img,cv);return cv
+}
 function usePlate(data,pair){
  ref=data.tag;source=pair[0];masked=pair[1]
  viewport.style.setProperty('--paper',data.bg)
@@ -1273,7 +1355,7 @@ function display(){
  img.onload=()=>{
   if(token!==latest||model&&!running)return
   let matte=null
-  if(window.folioData.alpha)matte=img;else if(window.studioMatte){
+  if(window.folioData.alpha)matte=cleanAlpha(img);else if(window.studioMatte){
    const cut=el('canvas')
    if(window.studioMatte(img,cut,pid,pworld,key)!==false&&cut.width===img.width&&cut.height===img.height)matte=cut
   }
