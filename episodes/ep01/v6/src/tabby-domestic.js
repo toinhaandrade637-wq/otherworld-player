@@ -79,10 +79,21 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
 }
 `;
 
-  function material(T, original) {
+  // Comparison only: the licensed UV pattern already carries mackerel
+  // stripes and the natural lighter muzzle. Do not paint new stockings,
+  // belly, bib or blaze on the actual short-haired skin.
+  const darkCoat = `
+vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
+  float luma=dot(texel,vec3(.2126,.7152,.0722));
+  vec3 c=mix(texel,vec3(luma),.12)*.93;
+  c*=1.+hair*.20;
+  return mix(c,texel,max(eyes,nose));
+}
+`;
+  function material(T, original, dark=false) {
     const m = new T.MeshPhysicalMaterial();
     T.MeshStandardMaterial.prototype.copy.call(m, original);
-    m.name='A29 | smoky grey mackerel · ivory bib and mittens';
+    m.name=dark?'A29 | natural dark mackerel · native UV markings':'A29 | smoky grey mackerel · ivory bib and mittens';
     m.sheen=.28;
     m.sheenRoughness=.84;
     m.sheenColor.set(0x867e78);
@@ -92,11 +103,11 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     m.onBeforeCompile = shader => {
       shader.vertexShader='varying vec3 coatRest;\n'+shader.vertexShader.replace(
         '#include <begin_vertex>','#include <begin_vertex>\ncoatRest=position;');
-      shader.fragmentShader=coat+shader.fragmentShader
+      shader.fragmentShader=coat+(dark?darkCoat:'')+shader.fragmentShader
         .replace('#include <map_fragment>',`#include <map_fragment>
           float eyeMask=cornea(coatRest), noseMask=rhinarium(coatRest);
           float coatNap=nap(coatRest)*(1.-max(eyeMask,noseMask));
-          diffuseColor.rgb=tabby(diffuseColor.rgb,coatRest,coatNap,eyeMask,noseMask);`)
+          diffuseColor.rgb=${dark?'tabbyDark':'tabby'}(diffuseColor.rgb,coatRest,coatNap,eyeMask,noseMask);`)
         .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
           roughnessFactor=mix(clamp(roughnessFactor+coatNap*.075,.79,.98),.46,noseMask);
           roughnessFactor=mix(roughnessFactor,.14,eyeMask);`)
@@ -106,7 +117,7 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
           #endif
           material.specularColor=mix(material.specularColor,vec3(.072),eyeMask);`);
     };
-    m.customProgramCacheKey=()=>'ep01-domestic-bind-ivory-r2';
+    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-r17':'ep01-domestic-bind-ivory-r2';
     return m;
   }
 
@@ -177,7 +188,7 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     return number;
   }
 
-  function closeSeams(T, skin) {
+  function closeSeams(T, skin, dark=false) {
     // The decimated UV islands of the source leave pinholes in the bib,
     // flank and neck. Stitch only short closed boundaries, never the feet,
     // eyes or mouth. Reuse the actual joints, morphs and UV vertices.
@@ -223,7 +234,7 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     patch.morphAttributes=source.morphAttributes;
     patch.morphTargetsRelative=source.morphTargetsRelative;
     patch.setIndex(fill);
-    const m=material(T,skin.material);
+    const m=material(T,skin.material,dark);
     m.normalMap=null;
     m.defines.USE_SKINNING='';
     if(!skin.skeleton.boneTexture)skin.skeleton.computeBoneTexture();
@@ -234,7 +245,7 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
       shader.uniforms.bindMatrixInverse={value:skin.bindMatrixInverse};
       shader.uniforms.boneTexture={value:skin.skeleton.boneTexture};
     };
-    m.customProgramCacheKey=()=>'ep01-domestic-bib-seams';
+    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-seams-r17':'ep01-domestic-bib-seams';
     const o=new T.Mesh(patch,m);
     o.frustumCulled=false;
     o.morphTargetInfluences=skin.morphTargetInfluences;
@@ -308,13 +319,14 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     rig.group.traverse(o=>{if(o.isSkinnedMesh)skin=o;});
     if(!skin || skin.geometry.attributes.position.count!==83336 || !rig.bones?.head)
       throw Error('A29 domestic coat requires the V37 short-haired skin');
+    const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')==='dark';
     const original=skin.material;
-    skin.material=material(T,original);
-    const seams=closeSeams(T,skin);
+    skin.material=material(T,original,dark);
+    const seams=closeSeams(T,skin,dark);
     const count=whiskers(T,skin,rig.bones.head);
     coldOpen(T,rig);
     return rig.group.userData.domesticCoat={
-      mode:'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, seamTriangles:seams,
+      mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,
       rootScale:rig.scale, coldOpen:true
     };

@@ -1,0 +1,43 @@
+{
+  "status": "NATIVE_MATERIAL_COMPARISON_ONLY",
+  "scope": "Actual V37 source UV/skin geometry and material hook in native engine; historical R15 old/current actual pictures referenced, no new raster. Optional only, preserves current default/rig/whiskers/skin/overlay/cold open. Written visual requirement is darker natural short-haired tabby; no white/mittens painted by this option.",
+  "query": "catCoat=dark",
+  "patchSHA256": "342d273706a021457c58507b16b41e928168171d2624369ec3f7aaa8d6d13b32",
+  "defaultNativeExact": true,
+  "actualNativeUVTriangleCentroids": 123141,
+  "sourceMedianLinearLumaBeforeAfter": [
+    0.1098,
+    0.1021
+  ],
+  "actualGeometryAndMapIdentityUnchanged": true,
+  "actualSeamTriangles": 4518,
+  "actualWhiskers": 32,
+  "historicalImages": [
+    "../r15/old-cat_coat.webp",
+    "../r15/cat_coat.webp"
+  ],
+  "files": [
+    {
+      "file": "atlas-native.json.gz",
+      "rawSHA256": "12f511f4fa784add065bcbce2eb519f8c229d01e34948fadb8ce1cd61acb6d96"
+    },
+    {
+      "file": "baseline.json.gz",
+      "rawSHA256": "4628fffe465dd2260852b26156f6e5851aadfec42a90e2873b0eaded4231f979"
+    },
+    {
+      "file": "default.json.gz",
+      "rawSHA256": "4628fffe465dd2260852b26156f6e5851aadfec42a90e2873b0eaded4231f979"
+    },
+    {
+      "file": "dark.json.gz",
+      "rawSHA256": "ecf9f016f53e2f60e1690737ea63cc2796418ef1038718f00a3e9dc252901b48"
+    }
+  ],
+  "integratedCurrentNativeProof": {
+    "baselineSHA256": "4628fffe465dd2260852b26156f6e5851aadfec42a90e2873b0eaded4231f979",
+    "defaultSHA256": "4628fffe465dd2260852b26156f6e5851aadfec42a90e2873b0eaded4231f979",
+    "darkSHA256": "ecf9f016f53e2f60e1690737ea63cc2796418ef1038718f00a3e9dc252901b48",
+    "identicalToIndependentNative": true
+  }
+}

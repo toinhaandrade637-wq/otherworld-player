@@ -603,7 +603,7 @@
       "id": "r10-final-combined",
       "title": "最终全场统一验收",
       "status": "pending",
-      "scope": "Current R16 WIP preserves R15 gallery and revised scene. Native furniture support, shoe optics and finished key terminal fixture; authoritative rule version, remaining actor/prop chronology, latest full cat and actual browser/device, full six real orders pending."
+      "scope": "R17 WIP, current localized return handoff native passes; actual earlier/later carry and right shoe dressing, cat full route solid contacts, authoritative rule version, actual full six and GPU/device/visual acceptance pending."
     },
     {
       "id": "r10-v46-short",
@@ -743,6 +743,20 @@
       "status": "partial",
       "scope": "Six public route/no score or arrival injection, current R15 declared rule profile and synthetic contact, support, body and optics; after-render mock branch also passed. Not actual game or authoritative rule certification.",
       "evidence": "round16-key-native/integrated-six-synthetic-summary.json.gz"
+    },
+    {
+      "id": "r17-true-return",
+      "title": "导演归鞋实际双手交接",
+      "status": "partial",
+      "scope": "Replacement natural-side current native finite 101 paired prop and38 actual body samples; old short-route garment regression explicitly rejected, 143 paired long carry, 126 bounded zero. Earlier optical carry and right-shoe dress residual; full director/browser pending.",
+      "evidence": "round17-return-handoff/scope.json"
+    },
+    {
+      "id": "r17-dark-coat-optin",
+      "title": "较深原始虎斑短毛候选",
+      "status": "partial",
+      "scope": "Opt-in natural UV material, exact native default and physical behavior unchanged; historical actual captures not a new GPU A/B.",
+      "evidence": "round17-dark-coat-optin/scope.json"
     }
   ]
 }

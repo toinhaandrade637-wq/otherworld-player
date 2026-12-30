@@ -1,0 +1,181 @@
+{
+  "scope": "Current R16 native actual director stage; old short micro approach rejected for garment self-intersections, new natural-left route with continuous shared shoe and palm-local long carry. No actual browser or full director proof; right-shoe dressing remains separate.",
+  "baseCommit": "a35d4acfb78904994720c728f29b3037e6824108",
+  "framesWithIncrease": 0,
+  "boundedNoNonHandCrossInterval": [
+    1620.5,
+    1633.3
+  ],
+  "actualDualHandInterval": [
+    1628.599,
+    1629.3
+  ],
+  "actualDualGapMaxMM": {
+    "aye": 0.000818,
+    "cheng": 0.003452
+  },
+  "pairedBodySamples": 27,
+  "actorToActorActualCrossings": 0,
+  "previousHeadCuffCrossingsNowZero": true,
+  "actualMicroApproachMM": 9.5,
+  "minActorCentresMM": 26.5,
+  "allOtherActorRouteAndRuleEventsExact": true,
+  "actualPressureErrorAtHoldMM": 0,
+  "bothAyeSoleGapsMM": 0,
+  "actualBorrowedPadGapMM": 0.12,
+  "maxBoundary1msDeltaMM": 0.02,
+  "maxBoundary1msRotationDeg": 0.133,
+  "remainingNativeGaitMotion1msMM": [
+    0.236,
+    0.163
+  ],
+  "files": [
+    {
+      "file": "r16-handoff-before.json.gz",
+      "rawSHA256": "eff475d885976bea0718f1f6fc6076877a6f2052ab2bfc7b8bc413cb41be560e"
+    },
+    {
+      "file": "r16-handoff-after.json.gz",
+      "rawSHA256": "82e2d9bbd3eb7ecad80c92debb1cf6402b595d1149738d58cd493193e0fe7352"
+    },
+    {
+      "file": "r16-body-before.json.gz",
+      "rawSHA256": "d94e9c5564fddd26a325de874876e3638c8693d487db2c06371985d36b54caa3"
+    },
+    {
+      "file": "r16-body-after.json.gz",
+      "rawSHA256": "5d9aa1831a99be7a5bb27be502e07f9f0034991f0b282d6247634b254f9518ca"
+    },
+    {
+      "file": "r16-route-diff.json.gz",
+      "rawSHA256": "64ed77ab377705977d1295df05aecb062094389569dd4ecd8dd5e975f90fd730"
+    },
+    {
+      "file": "independent-self-cross-classification.json.gz",
+      "rawSHA256": "23ae3024508c42aa258a593817c6d6f6d53f5f480d5f2a841dfd3e772ab7dd39"
+    },
+    {
+      "file": "leftside-dynamic-baseline.json.gz",
+      "rawSHA256": "b67ba12fd23007ae920daf1501ae5c1d5d08486e2efb162ec5c36cca9c971032",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "leftside-dynamic-final.json.gz",
+      "rawSHA256": "1dbac6f41a3ab32a4a6ae5dcaccd5c9930743b0299933f93fcde8e539d8d88cf",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "leftside-body-baseline.json.gz",
+      "rawSHA256": "b18f308622db8eb37842ceb04520f4cf0378a04880a14d029dc08a1c1dd52cb8",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "leftside-body-final.json.gz",
+      "rawSHA256": "a74fa40f6d17dde0ec96834d8508b028cc857c50846c8fd4afa045faadb96f61",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "leftside-route-diff.json.gz",
+      "rawSHA256": "9ccdb93366cde5c3f4475d49363299ec8b91780690282dad128da4fda5940de3",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "combined-carry-before.json.gz",
+      "rawSHA256": "a94650ddb8d11a552f873e8144c2cb6327e5599d9adfa36e5fbd7003e56bd347",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "combined-carry-after.json.gz",
+      "rawSHA256": "3b6fc3090d3bcf37a886b23eface95494f1d4af4ee0520ea78d5a3c8a4fbfb8a",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "combined-body-before.json.gz",
+      "rawSHA256": "16165ec353847441fd11289c3819dac0c0f19fecbc788c13c79460a0676233bd",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "combined-body-after.json.gz",
+      "rawSHA256": "16165ec353847441fd11289c3819dac0c0f19fecbc788c13c79460a0676233bd",
+      "scope": "current replacement natural-side candidate"
+    },
+    {
+      "file": "independent-current-route-audit.json.gz",
+      "rawSHA256": "1b9a58674a01cdd07c00b7d19f066d825610e7f3fbf2ab5097fd6da1a45505db",
+      "scope": "independent actual current source route"
+    }
+  ],
+  "supersededMicroApproach": {
+    "patchSHA256": "da258a316f7ed211dcb2e5d3dd8b82a1a08109b790ff3585e7c76991b590b2fc",
+    "actualPairedSamples": 82,
+    "properSurfaceCrossingsBeforeAfter": [
+      27724,
+      4827
+    ],
+    "independentBodyCaveat": "Despite aggregate 14459→13614, 9/27 aggregate self-cross frames increase; new real opposite cuff/sleeve and torso jacket pairs (up to254) require correction before default release. No new bare head/hair/skin or other-actor pair. Candidate not accepted pending.",
+    "scope": "Historical rejected candidate, not current source; first 5 raw proof files and classification only historical."
+  },
+  "replacementPatchSHA256": "c432a64f00176286284ceb2495ae7911800955bb8fc2a20abd758147f5d6e1e4",
+  "currentNaturalSide": {
+    "actualPairedPropSamples": 101,
+    "properCrossingsBeforeAfter": [
+      36183,
+      4690
+    ],
+    "sampledFrameIncreases": 0,
+    "boundedZeroNonHandStartSeconds": 1620.5,
+    "actualDualGapMaxMM": {
+      "aye": 0.009791,
+      "cheng": 0.005139
+    },
+    "pairedBodySamples": 38,
+    "meaningfulCuffTorsoOppositeSkinCrossIncreases": 0,
+    "actorToActorCrossings": 0,
+    "actualPressureAtHoldExact": true,
+    "maxPressureErrorBeforeAfterMM": [
+      0.683,
+      0.677
+    ],
+    "minActorCentresMM": 26.283,
+    "actualNativeFloorM": 0.006,
+    "routeIllegalSamples": 0,
+    "allOtherActorPositionsAndRulesExact": true,
+    "carryPairedActualSamples": 143,
+    "carryZeroNonHandSamples": 126,
+    "palmHeelActualContactNumericalExact": true,
+    "representativePostRouteBodyMatrixSamples": 15,
+    "actualNodesPerSample": 264,
+    "maxBodyWorldMatrixDelta": 0,
+    "keyBoundaryPosePer1msMM": 0.048,
+    "keyBoundaryRotationPer1msDeg": 0.248,
+    "routeStopPosePer1msMM": 0.051,
+    "routeStopRotationPer1msDeg": 0,
+    "remainingNativeWalkingDepartureMMper1ms": 0.291,
+    "remainingEarlierAndLaterCarryAndDressResidual": true
+  },
+  "independentCurrent": {
+    "actual101PropAnd38BodyAnd143CarryAnd15ActorMatricesRawByteIdentical": true,
+    "propCrossesFrameIncreases": 0,
+    "longCarryCrossesFrameIncreases": 0,
+    "bodyIncreasesOnlyAdjacentExistingGarment": true,
+    "noNewCuffTorsoOppositeHeadLegSkinOrActorPairs": true,
+    "shortResidualPropFrames": 11,
+    "carryDressResidualPropFrames": 8,
+    "carryExactZeroActualSamples1634_to1759": 113,
+    "rightPressureMaxErrorMM": 0.681,
+    "routeAuditTimes": 19721,
+    "routeBreakpoints": 569,
+    "otherActorPositionDeltaM": 0,
+    "chengOutsideIntervalPositionDeltaM": 0,
+    "newTravelM": 0.214,
+    "transientYawThrough": 1634.0264,
+    "ruleAtLiveMarksExact": true,
+    "liveDirectorAndKeyUntouched": true,
+    "rawProofSHAs": {
+      "r15_handoff_body.json": "a74fa40f6d17dde0ec96834d8508b028cc857c50846c8fd4afa045faadb96f61",
+      "r15_handoff_dynamic.json": "1dbac6f41a3ab32a4a6ae5dcaccd5c9930743b0299933f93fcde8e539d8d88cf",
+      "r17_carry_native.json": "3b6fc3090d3bcf37a886b23eface95494f1d4af4ee0520ea78d5a3c8a4fbfb8a",
+      "r17_combined_body_delta.json": "16165ec353847441fd11289c3819dac0c0f19fecbc788c13c79460a0676233bd"
+    }
+  }
+}

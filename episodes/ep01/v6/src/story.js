@@ -222,6 +222,13 @@
  // Zhou clears the actual small shoe-eye ray on the outer side, returns
  // only after the cat has fully released the third chip.
  goLocal('zhou',1608.05,1609.4,[.958,1.51]);goLocal('zhou',1621,1622.35,dest('zhou','cat'));
+ // Cheng receives from Aye's natural left side, after the shoe-eye
+ // optical task ends. The western approach clears the stationary row
+ // by the same 26mm swept centre envelope and returns to formation
+ // before the existing group departure. Aye keeps his pressure mark.
+ const shoeReturnArc=[[.892,1.576],[.892,1.554],[.899,1.529],[.925,1.5275]];
+ go('cheng',1620.35,1627.7,shoeReturnArc);
+ go('cheng',1630.1,1633.5,shoeReturnArc.slice(0,-1).reverse().concat([dest('cheng','cat')]));
  group(1634,1747,routeToCat.slice().reverse());
  // One short route from formation to distinct palm marks, separated in X.
  // Sequence is staggered to avoid crossing; all five positions remain distinct.

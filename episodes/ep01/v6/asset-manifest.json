@@ -461,8 +461,8 @@
   },
   {
     "path": "src/director-evidence.js",
-    "bytes": 27655,
-    "sha256": "a51a246e1609e67acebccaabb9760b19b4daece3348978c3663f86e31587e63d"
+    "bytes": 31450,
+    "sha256": "55fa0cf09e866489e5e981eb02365c458bd342a44b9090847edf68a71a694207"
   },
   {
     "path": "src/director-wrapper.js",
@@ -671,8 +671,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 69541,
-    "sha256": "e1384cb893161c9ff40e4e8e1ff55ad9901dc687cd0f63fb296234d9286f08d9"
+    "bytes": 69815,
+    "sha256": "169f03f0ed7db180171b8def7a52f633c82a2f97dc41619612975d00f54388f3"
   },
   {
     "path": "src/state.js",
@@ -681,8 +681,8 @@
   },
   {
     "path": "src/story.js",
-    "bytes": 73271,
-    "sha256": "a3ab8387b3523d03658e7eed646df9059b4e94d75365704a00458a7edb922a19"
+    "bytes": 73761,
+    "sha256": "c84d3548a479bc7133330d9266dd826702d650dc7512c539f74a2a5773c1ad46"
   },
   {
     "path": "src/story_test.js",
@@ -691,8 +691,8 @@
   },
   {
     "path": "src/tabby-domestic.js",
-    "bytes": 15043,
-    "sha256": "233e5e756325edb4cdbd902a29df0e222e5b47beea7b538e18b7651e793ca061"
+    "bytes": 15846,
+    "sha256": "a0f1159d8147f4910d8e70bb592fc00e67d23fc127a4e81da1459f739a837758"
   },
   {
     "path": "src/third-mechanism.js",
