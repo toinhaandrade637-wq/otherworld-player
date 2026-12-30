@@ -162,11 +162,22 @@
     }
   },
   {
+    "path": "episodes/ep07/v38/index.html",
+    "bytes": 30163,
+    "sha256": "6938131f27c0c27b48f0de88fbf895c1f1e4993653f8ebea222511fe1254495c",
+    "origin": "EP07 V49.1 船岸动线重构入口，2026-12-31",
+    "role": "current delivery",
+    "storage": {
+      "kind": "direct",
+      "path": "episodes/ep07/v38/index.html"
+    }
+  },
+  {
     "path": "episodes/ep07/index.html",
     "bytes": 10121856,
     "sha256": "499e7fdfc27ecd6baf3e9a7d71f9f9413a651e723b0aef847813b92f3075b78f",
     "origin": "已交付 V2 原HTML，2026-12-28",
-    "role": "current delivery",
+    "role": "history",
     "storage": {
       "kind": "direct",
       "path": "episodes/ep07/index.html"
