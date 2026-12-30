@@ -1,4 +1,4 @@
-import {gates,way,launch,legal,dist,seat} from './route.js';
+import {tradeClock,soldCount,gates,way,launch,legal,dist,seat} from './route.js';
 export const cast=['周之之','阿野','程希','陈默','林序','纪衡'];
 export const height=[1.72,1.84,1.62,1.77,1.79,1.81];
 export const tideSeconds=720; // Rehearsal setting only. V7.4.2 specifies a level, no fixed time.
@@ -53,7 +53,7 @@ export const startState=()=>({
  figures:false,action:'',actionTime:0,greeting:null,showSlip:false,sealBack:false,people:launch.map(p=>[...p]),yaw:cast.map(()=>Math.PI),stride:cast.map(()=>0),coins:cast.map(()=>0),tickets:cast.map(()=>false),charges:cast.map(()=>0),names:[],
  day:false,started:false,prep:0,elapsed:0,tide:0,gate:0,closed:false,won:false,loan:0,promise:0,
  pawn:false,redeemed:false,lost:false,chairs:0,hoist:0,swap:false,steam:false,repaired:false,maps:false,bought:false,
- watching:false,watch:0,stub:false,flipped:false,seated:false,index:0,beat:'',hand:false,touch:false,end:false
+ watching:false,watch:0,tradeTime:0,sold:0,stub:false,flipped:false,seated:false,index:0,beat:'',hand:false,touch:false,end:false
 });
 export function start(s){if(s.started)return false;s.started=true;s.prep=13;return true}
 export function next(s){return s.started&&!s.prep&&!s.end&&(!s.closed||s.boarded)?script[s.index]:undefined}
@@ -79,9 +79,15 @@ export function clearDebt(s,id){
  if(!open(s)||!['loan','promise'].includes(id)||s[id]!==2)return false;
  s[id]=3;settle(s);return true
 }
+function updateTrades(s,dt){
+ s.tradeTime=tradeClock(s,dt);
+ s.sold=soldCount(s);
+ s.seated=s.tradeTime>=63.7&&s.tradeTime<168.34;
+}
 export function release(s){
  if(!s.watching)return false;
- s.watching=false;s.watch=0;s.seated=false;s.grips=false;s.inspectTimer=false;s.watchShot=null;s.yaw[5]=Math.PI;s.beat='离开秤位，沙漏归零';return true
+ updateTrades(s,0);
+ s.watching=false;s.watch=0;s.grips=false;s.inspectTimer=false;s.watchShot=null;s.beat='离开秤位，沙漏归零';return true
 }
 export function close(s){
  if(s.closed||!open(s))return false;
@@ -111,6 +117,9 @@ export function advance(s,dt){
   s.charges.fill(2);s.beat='长音起，六人零币开市'
  }
  s.actionTime+=dt;
+ // Customers already at the scale finish their walk even after an
+ // interruption. No new sale starts until the watch reaches its cue.
+ if(s.tradeTime>0)updateTrades(s,dt);
  if(s.greeting!=null)s.greeting=Math.min(3,s.actionTime);
  if(s.closed){
   if(s.clearance>0){
@@ -129,12 +138,13 @@ export function advance(s,dt){
  if(s.watching){
   if(!present(s,4,'scale')||!s.grips){release(s);return}
   s.watch=Math.min(180,s.watch+dt);
+  updateTrades(s,0);
   // At sixty seconds the customer has yet to take the fish. The seated
   // flag follows actual contact with the seat, not the start of the turn.
-  s.seated=s.watch>=63.7&&s.watch<168.34;
-  s.yaw[5]=s.watch>=60&&s.watch<169.88?0:Math.PI;
+  s.yaw[5]=s.tradeTime>=60&&s.tradeTime<169.88?0:Math.PI;
   if(s.watch>=180){s.seated=false;s.watching=false;s.grips=false;s.index++;s.beat='掌柜接回秤，存根留在柜沿'}
   else if(s.watch>=172)s.beat='林序　哎！还八秒。';
+  else if(s.tradeTime>s.watch+.01)s.beat='沙漏重新计时。已成交 '+s.sold+' 笔，林序仍须连续看秤。';
   else if(s.watch>=169)s.beat='纪衡伸手要接，秤杆还在林序手里。';
   else if(s.watch>=126)s.beat='最后一篮鱼提走了。水还在涨，秤还不能放。';
   else if(s.watch>=119)s.beat='水爬上一级台阶，周之之的鞋始终没挪开。';

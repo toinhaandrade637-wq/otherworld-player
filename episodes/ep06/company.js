@@ -1,5 +1,5 @@
 import {height,cast} from './rules.js';
-import {seat,scaleSeat,basketPosition,benchCenter,fishSale} from './route.js';
+import {seat,scaleSeat,basketPosition,benchCenter,fishSale,tradeClock} from './route.js';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
 
 // The stage plane, not the centre of a mesh, is the reference for every pose.
@@ -54,7 +54,22 @@ export function company(k){
  const signatures=[0xe9a7ff,0xff7d49,0xc54668,0xf4f9ff,0x95dcff,0xffbf3f];
  const shadowMap=new T.MeshBasicMaterial({color:0x150a0c,map:k.halo,transparent:true,opacity:.94,depthWrite:false});
  const common=new T.MeshStandardMaterial({vertexColors:true,roughness:.76});
- const complexion=common.clone();complexion.roughness=.86;
+ const complexion=common.clone();complexion.roughness=.79;
+ const grain=k.texture('paper');
+ for(const m of [complexion,common]){
+  m.userData.personal=true;
+  m.roughnessMap=grain.roughnessMap;m.aoMap=grain.aoMap;m.normalMap=grain.normalMap;
+  m.normalScale.setScalar(m===complexion?.058:.14)
+ }
+ // A shallow, wrapped diffuse response from the hemisphere, with a
+ // softer terminator at the cheek. Specular still follows the normal.
+ complexion.onBeforeCompile=g=>{
+  g.fragmentShader=g.fragmentShader.replace('#include <opaque_fragment>',`
+   float facing=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+   vec3 skinLight=reflectedLight.indirectDiffuse*vec3(.53,.61,.63);
+   outgoingLight+=skinLight*(.71+.29*facing);
+   #include <opaque_fragment>`)
+ };
  // Use the tube's distance coordinate for root-to-tip streaks. The
  // pigment and fibre roughness stay registered as the head moves.
  const locks=common.clone(),strand=new Uint8Array(128*128*4);
@@ -68,11 +83,11 @@ export function company(k){
  fibres.wrapS=fibres.wrapT=T.RepeatWrapping;fibres.generateMipmaps=true;
  fibres.minFilter=T.LinearMipmapLinearFilter;fibres.magFilter=T.LinearFilter;
  fibres.anisotropy=4;fibres.needsUpdate=true;
- locks.roughness=.88;locks.map=locks.roughnessMap=fibres;
+ locks.userData.personal=true;locks.roughness=.88;locks.map=locks.roughnessMap=fibres;
  const weave=mat(0xffffff,.89,0,'cloth').clone();weave.vertexColors=true;
  // The canopy's four pixel checker reads as chainmail on a close sleeve.
  // Keep the diffuse threads and soften specular variations over the yarn.
- weave.roughnessMap=null;weave.bumpMap=null;weave.normalScale.setScalar(.21);
+ weave.userData.personal=true;weave.bumpMap=null;weave.normalScale.setScalar(.21);
  // A garment has a finer, quieter weave than the awnings outside.
  const plain=weave.map.image,threads=plain.data.slice();
  for(let i=0;i<threads.length;i+=4)for(let j=0;j<3;j++)threads[i+j]=177+threads[i+j]*.222;
@@ -190,9 +205,9 @@ export function company(k){
   const who=active(group(root,x,0,z));who.name=cast[i]||['船工','旧饭桌摊主','卖梦婆婆','秤铺掌柜','当铺掌柜','买鱼客'][i-6];
   const size=(height[i]||[1.68,1.7,1.66,1.78,1.73,1.71][i-6])/1.76,body=group(who);
   body.scale.setScalar(size);
-  const skin=mat([0xc49889,0x926550,0xbc9181,0xab806f,0xc59988,0xb88978][i]||0xa77f70);
-  const hair=mat(i===5?0x722323:i===1?0x562322:i===8?0xaaa49e:i===0?0x291c1e:0x211b1e);
-  const edge=mat(i===5?0x9c422c:i===1?0x873a2f:i===8?0xddd4b8:i===0?0x45312d:0x332927);
+  const skin=mat([0xc49889,0x926550,0xbc9181,0xab806f,0xc59988,0xbd8064][i]||(i===10?0xa77d6a:0xa77f70));
+  const hair=mat(i===5?0x2b201e:i===1?0x522525:i===8?0x817b73:i===0?0x291c1e:0x211b1e);
+  const edge=mat(i===5?0x46302a:i===1?0x703c30:i===8?0xb8afa2:i===0?0x392826:0x332927);
   const jacket=i===11?white:mat(fabric[i]),trim=mat(lining[i]),pants=mat([0xe2b297,0xc4b8a7,0xcab1a5,0x68605c,0xa6babd,0x20273c][i]||0x252533);
   const metal=i===3||i===4?silver:gold,torsoPivot=group(body),torso=group(torsoPivot,0,-.88,0);
   const trimB=mat(i===0?0xd9988b:i===5?0x5f2327:i===4?0x528862:i===3?0x655647:i===2?0x932932:0x161827);
@@ -242,7 +257,7 @@ export function company(k){
    }
    drape=skirt;
    if(i===0){
-    sections(torso,trim,[[1.372,.114,.104,.006],[1.382,.116,.101,.006],[1.425,.101,.091,.007],[1.437,.069,.079,.003]],.001);
+    sections(torso,trim,[[1.372,.114,.104,.006],[1.382,.116,.101,.006],[1.425,.101,.091,.007],[1.437,.069,.079,.003],[1.434,.054,.059,0,.8]],.001);
     for(const d of [-1,1]){
      sweep(torso,ivory,[[.079*d,1.428,.049],[.103*d,1.401,.069],[.065*d,1.374,.087],[0,1.37,.092]],.005);
      sweep(torso,trim,[[.088*d,1.366,.091],[.108*d,1.302,.112],[.091*d,1.199,.11],[.054*d,1.058,.114]],.0044);
@@ -250,7 +265,7 @@ export function company(k){
     }
     for(let j=0;j<6;j++)ball(torso,ivory,0,1.322-j*.055,.132,.006,.006,.004,6)
    }else{
-    sections(torso,trim,[[1.39,.106,.096,.011],[1.413,.094,.092,.009],[1.446,.064,.072,.003]],.001);
+    sections(torso,trim,[[1.39,.106,.096,.011],[1.413,.094,.092,.009],[1.446,.064,.072,.003],[1.446,.052,.053,0,.77]],.001);
     for(let j=0;j<3;j++){
      const x=[.072,-.036,-.086][j],y=[1.321,1.236,1.108][j],z=.13-.003*j;
      ring(torso,j===1?ivory:trimB,x,y,z,.031,.004,14);
@@ -271,11 +286,23 @@ export function company(k){
   }else if(i===1||i===4||i===5){
    const hood=i===4||i===5,base=i===1?slate:ivory;
    if(i===4)sections(torso,ivory,[[.802,.191,.128],[.823,.215,.135],[.856,.213,.138],[.903,.199,.124]],.005);
-   sections(torso,base,[[1.342,.069,.12,.012],[1.391,.1,.101,.011],[1.417,.096,.092,.008],[1.44,.063,.079,.005]],.001);
+   sections(torso,base,[[1.342,.069,.12,.012],[1.391,.1,.101,.011],[1.417,.096,.092,.008],[1.44,.063,.079,.005],[1.434,.052,.052,0,.71]],.001);
    if(hood){
     sections(torso,trimB,[[1.111,.011,.01,-.124,.42],[1.19,.102,.028,-.12,.59],[1.259,.142,.054,-.119,.68],[1.369,.149,.075,-.088],[1.432,.114,.058,-.078,.82],[1.45,.053,.03,-.058,.62]],.004);
     const hoodMesh=sections(torso,jacket,[[1.13,.019,.013,-.132],[1.164,.061,.025,-.13],[1.229,.126,.045,-.134],[1.293,.149,.06,-.124,.81],[1.338,.158,.059,-.113,.65],[1.37,.165,.068,-.102],[1.41,.143,.08,-.089,.93],[1.455,.111,.074,-.078,.71],[1.463,.092,.061,-.072,.52]],.006);
     if(i===4)patterned(hoodMesh,stripes);
+    // The folded return of the hood meets the back of the collar.
+    sections(torso,trimB,[[1.436,.085,.069,-.075,.72],[1.45,.103,.065,-.074,.77],[1.465,.101,.069,-.073,.85],[1.461,.067,.046,-.066,.51],[1.44,.012,.01,-.061,.32]],.0012,24);
+    for(const a of [-1,1])sweep(torso,jacket,[[a*.036,1.44,-.12],[a*.098,1.407,-.148],[a*.111,1.335,-.151],[a*.049,1.255,-.171],[.005*a,1.18,-.161]],.004,.004);
+    if(i===5){
+     const p=hoodMesh.geometry.attributes.position;
+     for(let j=0;j<p.count;j++){
+      const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+      const weight=1-smooth(y,1.22,1.46);
+      p.setXYZ(j,x+.017*weight,y+.012*sin(19*x)*weight,z+.012*weight*sin(46*x+15*y));
+     }
+     hoodMesh.geometry.computeVertexNormals();
+    }
    }
    for(const d of [-1,1]){
     sweep(torso,trimB,[[d*.08,1.452,-.028],[d*.119,1.424,-.1],[d*.136,1.361,-.153],[d*.081,1.319,-.176],[0,1.334,-.19]],.011);
@@ -299,7 +326,7 @@ export function company(k){
   }else{
    sections(torso,trimB,[[hem,.21,.128,0,.68],[hem+.007,.217,.132],[hem+.019,.216,.132]],.003);
    sections(torso,trimB,[[.957,.202,.129,0,.63],[.963,.206,.135],[.988,.205,.134],[.995,.205,.131,0,.7]],.002);
-   sections(torso,trim,[[1.39,.105,.096],[1.425,.102,.089],[1.445,.087,.078],[1.451,.079,.069]],.004);
+   sections(torso,trim,[[1.39,.105,.096],[1.425,.102,.089],[1.445,.087,.078],[1.451,.079,.069],[1.448,.071,.063,0,.86],[1.43,.054,.049,0,.51]],.003,20);
    for(const d of [-1,1])sweep(torso,trim,[[d*.082,1.438,.054],[d*.067,1.39,.093],[d*.048,1.345,.109],[d*.006,1.302,.13]],.013,.006);
    for(let j=0;j<4;j++)rod(torso,trim,[-.051,1.27-j*.067,.123],[.051,1.27-j*.067,.123],.005);
    sections(torso,trim,[[.727,.224,.137],[.749,.219,.139]],.003)
@@ -310,11 +337,11 @@ export function company(k){
   // bridge, cheeks, philtrum and chin are shaped in the same vertex grid.
   const head=group(torso,0,1.608,.009);
   head.scale.set(young?.77:.785,.893,.93);
-  const lip=mat(young?0x9f534c:0x8d5246),line=mat(0x4e2423);
+  const lip=mat(young?0xb1655f:0x965d53),line=mat(0x522e2b);
   const profile=[
-   [-.131,.005,.005,.048],[-.125,.033,.035,.023],[-.118,.046,.065,.009],
-   [-.106,.064,.073,.006],[-.09,young?.071:.081,.082,.002],
-   [-.08,.082,.089,0],[-.073,.087,.093,-.002],[-.065,.089,.094,-.001],
+   [-.131,.005,.005,.048],[-.127,.028,.03,.036],[-.119,.044,.06,.013],
+   [-.108,.057,.072,.006],[-.094,young?.067:.071,.081,.002],
+   [-.082,young?.076:.079,.088,0],[-.073,young?.082:.084,.092,-.001],[-.065,.088,.094,-.001],
    [-.053,.094,.097,-.001],[-.043,.098,.099,-.001],[-.036,.1,.1,-.001],
    [-.025,.103,.102,-.001],[-.015,.105,.103,-.001],[-.007,.105,.103,-.001],
    [.003,.106,.104,-.001],[.013,.106,.105,-.001],[.024,.105,.104,-.001],
@@ -326,30 +353,33 @@ export function company(k){
   const faceRows=[];
   for(let r=0;r<profile.length;r++){
    const b=profile[r],a=profile[r-1];
-   if(a&&i<6&&b[0]<.066)faceRows.push(a.map((q,k)=>(q+b[k])*.5));
+   if(a&&(i<6||i===10)&&b[0]<.066)faceRows.push(a.map((q,k)=>(q+b[k])*.5));
    faceRows.push(b)
   }
-  const res=i<6?76:44;
+  const res=i<6||i===10?76:44;
   sections(head,skin,faceRows,0,res);
   const face=head.children[0].geometry,pts=face.attributes.position,tones=[];
   const bell=(u,r)=>Math.exp(-(u*u)/(r*r));
   for(let j=0;j<pts.count;j++){
    const [y,w,depth,z0]=faceRows[Math.floor(j/(res+1))],u=((j%(res+1))/res-.5)*2;
    const theta=pi*(.31*u+.69*u**3),front=max(cos(theta),0);
-   const jawline=bell(y+.095,.028);
-   const x=sin(theta)*w*(1+jawline*([-.059,.081,-.035,-.019,.012,.023][i]||0)),X=abs(x);
+   const jawline=bell(y+.095,.039);
+   const x=sin(theta)*w*(1+jawline*([-.023,.091,-.042,-.011,.029,.047][i]||0)),X=abs(x);
    const socket=bell(X-.041,.024)*bell(y+.005,.016);
    const cheek=bell(X-.058,.031)*bell(y+.035,.025);
    const brow=bell(X-.042,.035)*bell(y-.017,.012);
    const wing=bell(X-.013,.008)*bell(y+.041,.007);
    const nostril=bell(X-.01,.006)*bell(y+.046,.004);
    const fold=bell(X-.021+.57*(y+.046),.004)*bell(y+.055,.013);
-   const bridge=.015*bell(y+.016,.036)+(young?.012:.016)*bell(y+.034,.011);
-   const nose=bridge*bell(x,.012)+.01*wing-.003*nostril;
+   const bridge=(young?.011:.014)*bell(y+.016,.042)+(young?.012:.015)*bell(y+.034,.011);
+   const nose=bridge*bell(x,.013)+.009*wing-.003*nostril;
    const dip=bell(x,.004)*bell(y+.057,.008);
-   const cushion=bell(x,.034)*(.005*bell(y+.068,.016)+.01*bell(y+.11,.016));
+   const cushion=bell(x,.039)*(.0045*bell(y+.068,.018)+.006*bell(y+.111,.017));
    const hollow=bell(X-.07,.022)*bell(y+.072,.021);
-   const surface=cushion+nose+.007*cheek-.0056*socket+.0036*brow-.002*dip-.003*hollow-.0013*fold;
+   const mature=i===8||i===10;
+   const smileLine=bell(X-.019+.65*(y+.046),.004)*bell(y+.06,.018);
+   const surface=cushion+nose+.005*cheek-.0056*socket+.0036*brow-.0016*dip-.002*hollow-.0011*fold
+    -(mature?.0016:.00045)*bell(y+.02-5*(X-.04)**2,.0028)*bell(X-.041,.019)-(mature?.002:.0006)*smileLine;
    pts.setXYZ(j,x,y,z0+depth*cos(theta)+front*surface);
    // Soft occlusion under bangs, vermilion border, orbital crease and jaw.
    // Warmer cheeks and ears, cooler lower face. No portrait texture.
@@ -359,8 +389,9 @@ export function company(k){
    const chin=bell(y+.082,.005)*bell(x,.023);
    const tint=.49+.574*front-.29*socket-.52*nostril-.26*under-.156*rim-.122*fold
     -.27*fringe-.176*bell(X-.016,.006)*bell(y+.026,.016)+.119*bell(x,.008)*bell(y+.026,.023)
-    -.134*hollow-.148*chin-.096*dip-.14*jawline+.052*brow;
-   const warmth=(young?.216:.141)*cheek+.125*bell(X,.02)*bell(y+.036,.013)+.095*wing;
+    -.134*hollow-.148*chin-.096*dip-.08*jawline+.025*brow
+    -(mature?.12:.034)*smileLine-(mature?.147:.102)*bell(y+.02-5*(X-.04)**2,.003)*bell(X-.041,.019);
+   const warmth=(young?.163:i===10?.087:.109)*cheek+.125*bell(X,.02)*bell(y+.036,.013)+.095*wing;
    const beard=young?0:bell(y+.09,.031)*(i>=6?.19:.106);
    const tone=max(.112,tint+.009*sin(447*x+139*y)*sin(183*y));
    tones.push(max(.06,tone+.073*cheek-beard),max(.055,tone-warmth-.62*beard),max(.05,tone-.78*warmth-.24*beard))
@@ -380,8 +411,36 @@ export function company(k){
    }
    g.computeVertexNormals();parent.add(new T.Mesh(g,m))
   }
+  // Anchor fine contours to the sampled cheek and brow surface. A tube with
+  // an independent depth left stray lines hanging in front of the cheeks.
+  function faceZ(x,y){
+   let r=1;
+   while(r<faceRows.length-1&&faceRows[r][0]<y)r++;
+   const f=clamp((y-faceRows[r-1][0])/(faceRows[r][0]-faceRows[r-1][0]));
+   const sample=row=>{
+    let j=row*(res+1)+res/2;
+    while(pts.getX(j+1)<abs(x)&&j<(row+1)*(res+1)-2)j++;
+    return mix(pts.getZ(j),pts.getZ(j+1),clamp((abs(x)-pts.getX(j))/max(.00001,pts.getX(j+1)-pts.getX(j))))
+   };
+   return mix(sample(r-1),sample(r),f)
+  }
+  function patch(parent,m,w,h,build,reverse=false){
+   const P=[],C=[],U=[],I=[];
+   for(let j=0;j<=h;j++)for(let n=0;n<=w;n++){
+    const u=n/w,v=j/h,k=j*(w+1)+n;
+    const [x,y,z,r=1,g=r,b=r]=build(u,v);
+    P.push(x,y,z);U.push(u,v);C.push(r,g,b);
+    if(n&&j){
+     const a=k-w-2,b=k-w-1;
+     if(reverse)I.push(a,k,b,a,k-1,k);else I.push(a,b,k,a,k,k-1)
+    }
+   }
+   const g=new T.BufferGeometry();
+   for(const [name,data,size] of [['position',P,3],['color',C,3],['uv',U,2]])g.setAttribute(name,new T.Float32BufferAttribute(data,size));
+   g.setIndex(I);g.computeVertexNormals();parent.add(new T.Mesh(g,m))
+  }
   const mouth=group(head,0,-.068,.096),jaw=group(mouth),eyeMovers=[];
-  const eyes=group(head,0,-.007,0),iris=mat(0x563b30),lash=mat(0x26191b);
+  const eyes=group(head,0,-.007,0),iris=mat(0x644539),lash=mat(0x26191b);
   const blush=mat(young?0xb76e62:0x995a49),crease=mat(young?0x774136:0x6c392d);
   // Shape a shallow almond over the inset socket. The iris moves on its own
   // but the sclera, lashes and eyelid fold close about the same pivot.
@@ -389,10 +448,10 @@ export function company(k){
    const pos=[],uv=[],indices=[],color=[];
    for(let r=0;r<5;r++)for(let n=0;n<=12;n++){
     const x=n/6-1,y=r/2-1,t=(1-x*x)**.78;
-    const h=(y>0?.0063:.0056)*t*y;
-    pos.push(.0198*x,h,.0014+.0045*t*(1-.43*y*y));
+    const h=(y>0?.0053:.0042)*t*y*(i===10?.85:1)+.00035*t*(.5-x*side);
+    pos.push(.0182*x,h,.0013+.0045*t*(1-.46*y*y));
     uv.push(n/12,r/4);
-    const light=.78-.39*max(0,y)-.21*x*x;
+    const light=.72-.35*max(0,y)-.3*x*x;
     color.push(light+.128*max(0,-x*side),light,light);
     const k=13*r+n;
     if(n&&r)indices.push(k-14,k-13,k,k-14,k,k-1)
@@ -402,7 +461,7 @@ export function company(k){
    g.setAttribute('color',new T.Float32BufferAttribute(color,3));
    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
    g.setIndex(indices);g.computeVertexNormals();
-   eye.add(new T.Mesh(g,mat(0xe4d5bd)))
+   eye.add(new T.Mesh(g,mat(i===10?0xb7a18f:0xcac0ae)))
   }
   for(const a of [-1,1]){
    ball(head,skin,.101*a,-.019,-.008,.014,.031,.016).rotation.z=-a*.18;
@@ -412,27 +471,44 @@ export function company(k){
     [a*.112,.008,-.008],[a*.108,.002,.005],[a*.106,-.012,.007]],.0043,.004,11);
    sweep(head,skin,[[a*.115,-.03,.004],[a*.116,-.018,-.009],[a*.115,-.006,-.006]],.0029);
    if(young)ball(head,metal,.106*a,-.05,.002,.004,.008,.004,8);
-   const eye=group(eyes,.041*a,0,.092);
-   eye.rotation.y=.36*a;eye.rotation.z=.067*a;
+   const eye=group(eyes,.040*a,0,.092);
+   eye.rotation.y=.36*a;eye.rotation.z=(i===10?.025:.067)*a;
    sclera(eye,a);
    const pupil=group(eye);eyeMovers.push(pupil);
-   ball(pupil,lash,-.0015*a,.0004,.0045,.0076,.0063,.0026,12);
-   ball(pupil,iris,-.0015*a,-.0003,.0055,.0065,.0051,.002,12);
-   ball(pupil,mat(0x171319),-.0015*a,.0005,.006,.0047,.0046,.002,10);
-   ball(pupil,mat(0xffedd4),-.003,.002,.008,.00153,.00143,.0011,6);
-   sweep(eye,skin,[[-a*.019,.001,.002],[-a*.007,.009,.003],[a*.007,.009,.004],[a*.022,.002,0]],.0032,.0031);
-   sweep(eye,crease,[[-a*.017,.005,.003],[-a*.007,.011,.005],[a*.007,.011,.005],[a*.019,.006,.001]],.00092);
-   sweep(head,blush,[[a*.022,-.016,.102],[a*.035,-.021,.095],[a*.055,-.018,.089],[a*.063,-.012,.079]],.00105);
+   // A flattened iris tucked under the upper lid. The dark limbus,
+   // amber lower arc and pupil share one mesh instead of layered spheres.
+   patch(pupil,iris,16,5,(u,v)=>{
+    const a0=2*pi*u,r=[.0001,.47,.56,.74,.89,1][Math.round(v*5)];
+    const y=sin(a0),x=cos(a0),shade=(.71-.42*y)*(.91+.12*sin(11*a0))*[.17,.17,.73,1,.61,.22][Math.round(v*5)];
+    return [-.00124*a+x*r*.0068,.00055+y*r*.0046,.0071-.0015*r*r,shade,shade,shade+.059]
+   },true);
+   ball(pupil,mat(0xf0d9be),-.0026,.00176,.00694,.00088,.00082,.00052,6);
    merge(pupil);
-   sweep(eye,lash,[[-a*.019,0,.002],[-a*.007,.006,.006],[a*.007,.006,.006],[a*.021,0,.003]],young?.0022:.0017);
-   if(young)sweep(eye,lash,[[a*.008,.006,.006],[a*.018,.002,.005],[a*.025,.003,.001]],.0014);
-   sweep(eye,lip,[[-a*.016,-.001,.003],[0,-.006,.004],[a*.018,-.001,.003]],.00084);
-   sweep(head,lash,[[a*.018,.014,.104],[a*.04,.021,.1],[a*.059,.022,.088],[a*.075,.017,.076]],young?.0046:.0058,.003);
-   for(let n=0;n<5;n++){
-    const x=.021+.0086*n,y=.016+.005*sin(.81*n),z=.104-.015*(n/5)**2;
-    sweep(head,lash,[[a*x,y-.001,z],[a*(x+.005),y+.004,z-.002],[a*(x+.011),y+.005,z-.005]],.00117)
-   }
-   ball(head,line,a*.01,-.044,.108,.0041,.0017,.002,7);
+   // Conforming lid margins conceal the ends of the iris on a blink.
+   patch(eye,skin,14,3,(u,v)=>{
+    const x=2*u-1,t=(1-x*x)**.78,h=.0055*t*(i===10?.85:1)+.00065*t*(.5-x*a);
+    const f=.57+.37*sin(v*pi);
+    return [.0182*x,h+(.00025+.0046*t)*v,.0014+.0042*t-.003*v+.001*sin(pi*v),f,f*.93,f*.91]
+   });
+   patch(eye,lash,14,2,(u,v)=>{
+    const x=2*u-1,q=(1-x*x)**.78,w=(young?.00225:.00168)*q;
+    return [.0188*x,.00527*q*(i===10?.85:1)+w*(v-.43)+.0004*(.5-x*a)*q,
+      .00156+.0051*q+.00033*sin(pi*v),1.33+.39*x*x]
+   });
+   sweep(eye,crease,[[-a*.015,.0055,.002],[-a*.006,.0098,.004],[a*.006,.009,.0039],[a*.017,.004,.001]],.00055,.0005,8);
+   sweep(eye,blush,[[-a*.017,-.0003,.0018],[0,-.0043,.0055],[a*.018,-.0004,.0017]],.0009,.0009,9);
+   const browMat=mat(i===8?0x776359:i===1?0x532d24:young?0x583733:0x392624);
+   patch(head,browMat,18,3,(u,v)=>{
+    const x=.0165+.056*u,curve=sin(pi*u),arch=young?.006:.004;
+    const y=.016+arch*curve+.0013*u-.003*smooth(u,.68,1)+
+      (.0005+(young?.0056:.0078)*curve**.54*(1.37-.83*u))*(v-.55)+.0004*sin(44*u+a*i);
+    const tone=.94+.81*(1-curve)+.145*cos(34*u+v*2)+.33*v;
+    return [a*x,y,faceZ(x,y)+.00063+.0007*sin(pi*v),tone,tone,tone];
+   },a<0);
+   patch(head,line,8,2,(u,v)=>{
+    const x=.0065+.0073*u,y=-.0447+.0018*(u-.5)+.00215*(v-.5)*sin(pi*u);
+    return [x*a,y,faceZ(x,y)+.00063,.93+.5*(1-sin(pi*u))]
+   },a<0);
    if(i===4){
     ring(head,silver,a*.044,-.007,.116,.032,.0023,18);
     rod(head,silver,[a*.077,0,.116],[a*.108,.013,-.007],.0024)
@@ -442,19 +518,53 @@ export function company(k){
     ring(head,silver,a*.146,-.006,-.007,.026,.003,14).rotation.y=pi/2;
     rod(head,trim,[a*.119,.022,-.002],[a*.067,.13,-.017],.012)
    }
-   if(i===8)sweep(head,lip,[[a*.021,-.049,.102],[a*.037,-.061,.087],[a*.038,-.082,.082]],.0014);
-   sweep(mouth,lip,[[0,.003,.003],[a*.007,.005,.003],[a*.018,.002,0],[a*.028,.0003,-.005]],.0045,.0038)
   }
-  const smile=i===0||i===5?.002:.0005;
-  sweep(jaw,blush,[[-.017,-.003,.001],[0,-.006,.005],[.017,-.003,.001]],.0024,.0018);
-  sweep(jaw,lip,[[-.026,-.001,-.004],[0,-.004,.002],[.026,-.001,-.004]],.0059,.0043);
-  sweep(mouth,line,[[-.029,-.001+smile,-.004],[0,0,.005],[.029,-.001+smile,-.004]],.0018,.0016);
+  // Two shaped lip surfaces share a closed seam, following the jaw profile
+  // out to the commissures. Only the lower surface moves on vowels.
+  const smile=i===0||i===5?.0019:.0006;
+  function lipEdge(x){return .00022-.00093*bell(x,.24)+smile*x*x}
+  for(const upper of [false,true]){
+   patch(upper?mouth:jaw,lip,22,5,(u,v)=>{
+    const t=2*u-1,x=t*(young?.025:.027),b=abs(t),q=1-b*b;
+    const h=upper?.0059+.0017*bell(b-.28,.17)-.0013*bell(b,.15):.0074;
+    const y=lipEdge(t)+(upper?v:v-1)*h*q;
+    const k=upper?v:1-v;
+    const z=faceZ(x,y-.068)-.096+.0004+q*(.003*(1-k)+(upper?.0013:.0021)*sin(pi*k));
+    const tone=(upper?.72:.92)+.2*sin(pi*k)+.04*cos(55*t)+.24*k*k;
+    return [x,y,z,tone,tone,tone];
+   })
+  }
+  patch(mouth,line,20,1,(u,v)=>{
+   const t=2*u-1,x=t*(young?.025:.027),y=lipEdge(t)+(.00021+.00095*(1-t*t))*(v-.5);
+   return [x,y,faceZ(x,y-.068)-.096+.00073+.00345*(1-t*t),1]
+  });
   merge(mouth);merge(jaw);
   if(i===4)rod(head,silver,[-.012,.001,.116],[.012,.001,.116],.0026);
   const scalp=group(head);
+  // The edge descends near the temples and breaks at each part.
+  // Keep roots registered to the skull as it turns or nods.
+  function hairline(x){
+   const part=i===0?.002:i===1?.024:i===4?-.034:-.016;
+   const base=i===0?.063:i===3?.058:i===1?.048:i===10?.064:.059;
+   return base-.027*(x/.085)**2-.012*bell(x-part,.018)
+     +.0018*sin(217*x+2*i)+.0024*sin(104*x+i)
+  }
   function cap(parent,rows,fold,steps){
    const mesh=sections(parent,hair,rows,fold,steps);
    const uv=mesh.geometry.attributes.uv;
+   if(parent===scalp&&i!==5&&i!==2){
+    const attr=mesh.geometry.attributes.position;
+    for(let n=0;n<attr.count;n++){
+     const x=attr.getX(n),y=attr.getY(n),z=attr.getZ(n);
+     const weight=smooth(z,.003,.048);
+     if(!weight||y<.021||y>.11)continue;
+     const contour=hairline(x);
+     const next=mix(y,y<.05?contour-.018:y<.085?contour+.01:y,weight);
+     const lift=y<.05?0:y>.085?.005:i===0?.032:.011;
+     attr.setXYZ(n,x,next,z+lift*weight)
+    }
+    mesh.geometry.computeVertexNormals();
+   }
    for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getY(j)*2,uv.getX(j)*6)
   }
   // Sculpted occiput and crown, with side swept hair growing from one part.
@@ -463,28 +573,50 @@ export function company(k){
   // hairline and leave room above the collar when the head pitches down.
   for(let j=-12;j<=12;j++){
    const a=j*.142,s=sin(a),c=cos(a),w=.108*s;
-   const tip=-(i===5?.145:.119)+.076*s*s+.009*sin(4*j+i);
+   const tip=i===5?-.113+.063*s*s+.015*sin(4*j+i)+.009*sin(1.7*j):-.119+.076*s*s+.009*sin(4*j+i);
    const path=[[.021,.15,-.009],[.082*s,.131,-.011-.087*c],[w,.088,-.014-.116*c],
     [.115*s,.028,-.042-.111*c],[.107*s,-.042,-.061-.079*c],
     [.089*s+.008*sin(2*j),tip,-.059-.058*c-.015*sin(j)]];
-   sweep(scalp,j%6===1?edge:hair,path,.017,.015,9);
+   if(i===5||i===10){
+    const drift=.009*sin(j*1.57+i);
+    path[4][0]+=drift;path[5][0]+=drift*1.8;
+    path[5][2]-=.008*c+.008*sin(j*2.1);
+    const strand=path.map(([x,y,z],n)=>[x+.005*s+drift*n*.18,y-.004*n,z-.009*c]);
+    sweep(scalp,i===10&&abs(j)>7?mat(0x75635a):edge,strand,.0039,.0031,14);
+    const wisps=strand.map(([x,y,z],n)=>[x+.004*sin(j+n),y+.01*sin(j),z-.002*cos(n)]);
+    sweep(scalp,hair,wisps,.0024,.0018,12);
+   }
+   sweep(scalp,j%6===1?edge:hair,path,i===5?.014:.017,i===5?.012:.015,i===5?14:9);
    if(i===5||i===0||i===11){
     sweep(scalp,j%3?edge:hair,path.map(([x,y,z])=>[x+.009*s,y-.004,z-.011*c]),.0028,.0021,8)
    }
   }
-  const part=young?.004:i===5?-.042:-.021;
+  const part=young?.004:i===5?-.042:i===4?-.034:i===1?.018:-.021;
+  if(i!==5&&i!==2){
+   // Blend the hairline into the larger locks. Stray ends seldom project
+   // more than a few millimetres in front of the forehead.
+   for(let l=-10;l<=10;l++){
+    const x=l*.0072,side=x>=part?1:-1,tip=hairline(x)-.002-.004*sin(i+2.43*l);
+    const mid=x-.008*side,root=x-.014*side;
+    sweep(scalp,l%5===2?edge:hair,[[root,.1,.091-.028*(root/.071)**2],
+      [mid,tip+.023,faceZ(mid,tip+.023)+.002],
+      [x,tip+.008,faceZ(x,tip+.008)+.0016],
+      [x+.003*side,tip,faceZ(x+.003*side,tip)+.00035]],.0043,.0025,4);
+   }
+  }
   for(const side of [-1,1]){
    for(let j=0;j<9;j++){
-    const t=j/8,vary=.007*sin(i+2.41*j),mid=side*(.028+.061*t);
-    const end=side*(.048+.061*t),tip=(young?.037:i===3?.011:i===4?.016:.028)+vary-(t>.78?.062:0);
-    const front=.109-.061*t*t;
+    const t=j/8,vary=.008*sin(i+2.41*j)+.004*cos(j*.72+side+i),mid=side*(.028+.061*t);
+    const fall=i===1?.024:i===4?.011:i>=6?.013:i===5?.013:0;
+    const end=side*(.03+.075*t+.008*sin(j+side+i))+(i===4?-.013:i===1?.009:0),tip=(young?.037:i===3?.011:i===4?.016:.028)+fall+vary-(t>.78?.062:0);
+    const front=.111-.061*t*t;
     const points=i===0?
      [[part,.142,-.019+.054*t],[part+.024*side,.135,.084-.034*t],
       [side*(.052+.035*t),.091,.095-.038*t],[side*(.085+.022*t),.044+vary,.077-.052*t],
       [side*(.091+.019*t),-.062+.016*t+vary,.047-.013*t]]:
-     [[part,.143-.013*t,-.023+.057*t],[part+mid*.54,.137-.025*t,.071],[mid,.097-.023*t,front],[end,tip,front-.008]];
-    sweep(scalp,j%5===1?edge:hair,points,.019-.005*t,.012,8);
-    if(i<6)sweep(scalp,j%2?edge:hair,points.map(([x,y,z])=>[x+side*.004,y+.004,z+.008]),.002,.0014,7)
+     [[part,.143-.013*t,-.023+.057*t],[part+mid*.54,.137-.025*t,.071],[mid,.097-.023*t,front],[end,tip,max(front-.005,(abs(end)<.088?faceZ(end,tip)+.003:.012))]];
+    sweep(scalp,j%5===1?edge:hair,points,.018-.005*t,.012,10);
+    if(i<6)sweep(scalp,j%2?edge:hair,points.map(([x,y,z],k)=>[x+side*(.004+.001*k*sin(j+k)),y+.004-.00065*k*k,z+.005]),.0018,.0013,7)
    }
    if(young)sweep(scalp,hair,[[.066*side,.107,.063],[.103*side,.034,.037],[.099*side,-.056,.049],[.09*side,-.117,.061]],.015,.015,9)
   }
@@ -548,7 +680,10 @@ export function company(k){
    const a=hairMesh.geometry.attributes.position;
    for(let n=0;n<a.count;n++){
     const y=a.getY(n),q=smooth(y,.028,.145),r=1-.159*q;
-    a.setXYZ(n,a.getX(n)*r,y-.015*q,a.getZ(n)*r-.012*q)
+    const x=a.getX(n),z=a.getZ(n);
+    const nape=(1-smooth(y,-.108,-.028))*(1-smooth(z,-.066,-.019));
+    const cut=.016*sin(117*x+17*z)+.007*cos(184*x-41*z);
+    a.setXYZ(n,x*r*(1-.11*nape),y-.015*q+nape*cut,z*r-.012*q+.012*nape)
    }
    hairMesh.geometry.computeVertexNormals()
   }
@@ -594,7 +729,7 @@ export function company(k){
    }
   }
   merge(head).material=complexion;
-  const syllable=i===0||i===5||i===4?ball(mouth,line,0,-.001,.004,.018,.009,.0015,10):null;
+  const syllable=i===0||i===5||i===4?ball(mouth,line,0,-.001,.001,.018,.009,.0015,10):null;
   k.eyes.push({who,eyes});
   for(const o of eyes.children)merge(o);
   const shade=new T.Mesh(new T.PlaneGeometry(1.1,.73),shadowMap);shade.rotation.x=-pi/2;shade.position.y=.009;who.add(shade);
@@ -638,7 +773,12 @@ export function company(k){
      let fit=width;
      if(arm){
       if(i===0)fit*=1+.296*sin(pi*clamp((f+.15)/.99))-.31*smooth(f,.72,.95);
-      if(i===1||i===5)fit*=1.07;
+      if(i===1)fit*=1.07;
+      if(i===5||i===10){
+       // Follow the shoulder slope instead of inflating a ball over the seam.
+       const shoulder=smooth(f,-.12,.45);
+       fit*=mix(.818,i===5?1.028:.984,shoulder);
+      }
       if(i===2)fit*=f<.64?1.088:.959;
       if(i===3)fit*=1-.29*smooth(f,.81,.94);
      }else if(i===0||i===2||i===1&&f>1.09){
@@ -662,8 +802,9 @@ export function company(k){
       if(i===2)linen=f>.94&&f<1.42?(r%3===0?trimB.color:r%3===1?jacket.color:ivory.color):f>=1.42?ivory.color:skin.color;
       if(i===3)linen=white.color;
      }
-     const edge=j===N/2?.87:1;
-     const level=bare?.98+.07*d*sn:luma*(1+.154*pleat)*edge*(1+(arm?.126:.082)*d*sn);
+     const edge=j===N/2?.79:j===N/2-1?1.046:1;
+     const tuck=arm?.154*bell(f-.077,.155)*(1-.67*d*sn):.032*bell(f-.1,.19);
+     const level=bare?.98+.07*d*sn:luma*(1+.134*pleat)*edge*(1+(arm?.112:.082)*d*sn)*(1-tuck);
      palette.push(linen.r*level,linen.g*level,linen.b*level);
      const slope=bare?0:.108*shine*sin(3*a+f*7.3+d);
      section.push([sn*radius,cs*radius*(arm?1:1.106),.15*rad*w,sn+slope*cs,cs-slope*sn,bare?0:-.139*pleat]);
@@ -671,6 +812,13 @@ export function company(k){
      const n=r*L+j;
      if(r&&j)ix.push(n-L-1,n-L,n,n-L-1,n,n-1)
     }
+   }
+   // Each moving sleeve needs a closed upper seam even when the arm lifts
+   // beyond the shoulder yoke. Reuse the animated ring itself so there is
+   // no independent cap to drift away from the first or last cross-section.
+   const endRing=(rings.length-1)*L;
+   for(let j=1;j<N-1;j++){
+    ix.push(0,j+1,j,endRing,endRing+j,endRing+j+1)
    }
    geom.setAttribute('position',pt);geom.setAttribute('normal',nm);geom.setIndex(ix);
    geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
@@ -692,7 +840,8 @@ export function company(k){
      // The cap enters the shoulder seam toward the spine, not the outer arm.
      if(arm&&f<.1){
       const q=1-smooth(f,-.24,.1);C.x-=.067*q*d;
-      C.y+=.007*q;
+      C.y+=(i===5||i===10?-.018:.007)*q;
+      if(i===5||i===10)C.x-=.011*d*q;
      }
      U.set(1,0,0).addScaledVector(axis,-axis.x);
      if(U.lengthSq()<.001)U.set(0,1,0).addScaledVector(axis,-axis.y);
@@ -830,7 +979,7 @@ export function company(k){
     const reach=a<=pi?.29-.58*a/pi:-.29+.58*(swing*swing*(3-2*swing));
     const foot=v(d*.099,.086+(swing?.108*sin(pi*swing)*gait:0),.032*d+gait*reach);
     if(seatPhase){
-     const fidget=sin(t*5)*.013*(1-smooth(s.watch,108,120));
+     const fidget=sin(t*5)*.013*(1-smooth(tradeClock(s),108,120));
      foot.lerp(v(d*.105,.086+max(0,fidget*d),.395+d*.045),seatPhase)
     }
     if(i===0&&stabilise&&right){
@@ -838,7 +987,7 @@ export function company(k){
      const yaw=who.rotation.y;
      foot.lerp(local(x-.108*sin(yaw),.208+.086*size,z-.108*cos(yaw)),stabilise)
     }
-    if(watching&&right&&s.watch>=53&&s.watch<57){
+    if(watching&&right&&s.watch>=53&&s.watch<57&&tradeClock(s)<=57){
      const push=smooth(s.watch,53,54)*(1-smooth(s.watch,55.25,57));
      foot.lerp(local(counterSeat.position.x-.222,.086*size,counterSeat.position.z-.13),push)
     }
@@ -908,8 +1057,12 @@ export function company(k){
      roll=pi/2;pitch=pi/2;curl=hook=-1.55
     }else if(signing){
      if(right){
-      wrist.copy(local(brush.position.x+.024,1.074,brush.position.z+.064));
-      pitch=1.79;roll=.43;curl=hook=1.49
+      // Locate the shaft in the gap between the index finger and
+      // thumb. Hand scale and the rising nib share one moving anchor.
+      pitch=1.1;roll=.43;curl=1.29;hook=.91;
+      const point=brush.localToWorld(v(.026,.118,.056));
+      const pinch=v(-.041,.044,-.001).applyEuler(new T.Euler(pitch,yaw,roll,'YXZ'));
+      wrist.copy(local(point.x,point.y,point.z)).sub(pinch)
      }else{
       if(i===1&&s.action==='sign'&&k.returnedTicket?.visible){
        const p=k.returnedTicket.position;
@@ -924,7 +1077,10 @@ export function company(k){
      const letGo=smooth(elapsed,.59,.88);
      wrist.lerp(v(.242*d,.893,.18),letGo)
     }else if(own==='repair'&&right){
-     wrist.copy(local(14,1.367,5.767));pitch=.89;roll=.43+elapsed*1.61;curl=hook=1.23
+     const out=smooth(elapsed,0,.23)-smooth(elapsed,.53,.76);
+     const turn=smooth(elapsed,.23,.53);
+     wrist.copy(local(14,1.368,5.825-.210*out-.037));
+     pitch=.89;yaw=pi*turn;roll=.43;curl=hook=1.23
     }else if(own==='maps'&&right){
      // The sheet rotates about X. Pinch the raised edge, then release
      // it before it crosses the far side of the desk.
@@ -1018,8 +1174,11 @@ export function company(k){
     const [u,w]=s.people[i];who.position.set(u,0,w);who.rotation.y=s.yaw[i];
     if(!moving&&s.action&&s.pose===i&&elapsed<(s.action==='redeem'?3.42:s.action==='drain'?2.15:1.73))own=s.action
    }else{who.visible=s.started||s.figures;if(!who.visible)return}
-   const seatPhase=i===5&&s.watching?smooth(s.watch,62.5,63.7)*(1-smooth(s.watch,168.34,169.88)):0;
-   const stabilise=i===0&&s.watching?smooth(s.watch,69,71)*(1-smooth(s.watch,176.9,178)):0;
+   // A failed watch resets the hourglass only. The seat, its occupant,
+   // the calendar and the steadying shoe stay where they actually are.
+   const market=tradeClock(s),atScale=market>=54&&market<180;
+   const seatPhase=i===5&&atScale?smooth(market,62.5,63.7)*(1-smooth(market,168.34,169.88)):0;
+   const stabilise=i===0&&atScale?smooth(market,69,71)*(1-smooth(market,176.9,178)):0;
    const watching=i===4&&s.watching;
    const shake=(i===0||i===5)&&s.greeting!=null&&abs(who.position.x)<.16&&!moving;
    const slip=!moving&&(s.showSlip&&i===5||s.sealBack&&i===0);
@@ -1035,15 +1194,15 @@ export function company(k){
    const hipY=mix(.91+bob-effort,.535,seatPhase),lean=cranking?.065:reachChair?.042:0;
    if(slip)who.rotation.y=i===0?-2.53:2.72;
    if(own==='bench')who.rotation.y=-.922+1.523*smooth(elapsed,0,1.1);
-   if(i===0&&s.watching)who.rotation.y=-1.135+.322*stabilise;
-   if(i===5&&s.watching&&s.watch>54){
+   if(i===0&&(s.watching||atScale))who.rotation.y=-1.135+.322*stabilise;
+   if(i===5&&atScale&&market>54){
     // The route marks the seat centre. Stand a half-step in front before
     // lowering onto it, then walk around its west corner on the way up.
-    const turn=smooth(s.watch,169.88,171.13);
-    const back=smooth(s.watch,54,56.3)*(1-seatPhase);
-    who.position.x-=.504*back*sin(turn*pi/2)*(1-smooth(s.watch,178,180));
+    const turn=smooth(market,169.88,171.13);
+    const back=smooth(market,54,56.3)*(1-seatPhase);
+    who.position.x-=.504*back*sin(turn*pi/2)*(1-smooth(market,178,180));
     who.position.z+=back*(.427+.087*sin(turn*pi))*cos(turn*pi/2);
-    who.rotation.y=pi*(1-smooth(s.watch,57.2,59.97))-1.96*turn;
+    who.rotation.y=pi*(1-smooth(market,57.2,59.97))-1.96*turn;
    }
    if(drape){
     drape.position.y=hipY-.91;drape.rotation.z=.044*gait*cos(phase);
@@ -1058,6 +1217,21 @@ export function company(k){
    const eyeTarget=shake?.02:glance?.08:.065;
    head.rotation.y=eyeTarget*sin(t+i)+(i===5&&s.watching?-.33:i===0&&s.watching?-.39:s.prep&&i===0?-.55:0);
    head.rotation.x=-.68*bend+(glance?.27:s.touch?i===0?-.074:.021:seatPhase?.093:i>=6?.17:.043)+.265*looking+scaleGlance;
+   // A shopkeeper follows the approaching guests on the customer side.
+   // Use smooth weights instead of jumping to the nearest guest at a tie.
+   // There is no hidden pose accumulator that could lag the timeline on H.
+   if(i>=6&&i<=10){
+    let weight=0,yaw=0;
+    for(const [px,pz] of s.people){
+     const dx=px-who.position.x,dz=pz-who.position.z;
+     const w=(1-smooth(hypot(dx,dz),1.96,3.73))*smooth(dz,.63,1.44);
+     weight+=w;yaw+=w*Math.atan2(dx,dz)
+    }
+    const engagement=smooth(weight,0,.89);
+    const rest=i===10?-.31:i===8?.09:-.16;
+    head.rotation.y+=mix(rest,Math.max(-.68,Math.min(.68,yaw/max(.01,weight))),engagement);
+    head.rotation.x+=mix(i===10?.112:.069,-.144,engagement)
+   }
    if(i===0&&s.action==='redeem'&&!moving&&s.moving!==5){
     head.rotation.x=.632-.573*smooth(elapsed,2.9,3.38);
     head.rotation.y=-.26+.74*smooth(elapsed,2.9,3.38)
@@ -1094,7 +1268,7 @@ export function company(k){
  return (s,t)=>{
   const [x,z]=seat(s),[cx,cz]=scaleSeat(s),[bx,bz]=basketPosition(s);
   stool.position.set(x,0,z);counterSeat.position.set(cx,0,cz);
-  calendar.visible=s.watch>=67;
+  calendar.visible=tradeClock(s)>=67;
   const down=s.loan!==2||hypot(bx-19.24,bz+.55)<.005;
   full.visible=s.loaded&&s.hoist===1&&s.loan===2&&(s.action!=='winch'||s.actionTime>=3.2);
   crate.position.set(bx,down?0:.738,bz);crate.rotation.y=down?0:s.yaw[1];

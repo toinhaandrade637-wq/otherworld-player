@@ -7,7 +7,7 @@ const gates=[-2.5,0,2.5],chairs=[5.22,5.96,8.18];
 
 // A sound can leave through the open ends of the cabin. Only rays that
 // intersect a real wall, pane, roof or lowered portion of a gate lose treble.
-function transmission(ear,p,gate){
+export function transmission(ear,p,gate){
  let pass=1;
  const dx=ear[0]-p[0],dy=ear[1]-p[1],dz=ear[2]-p[2];
  if(Math.abs(dz)>.0001){
@@ -28,7 +28,25 @@ function transmission(ear,p,gate){
   const u=(2.21-p[1])/dy;
   if(u>0&&u<1&&Math.abs(p[0]+dx*u)<2.11&&Math.abs(p[2]+dz*u-4.27)<1.48)pass*=.44
  }
- return pass
+ // The ten arcade posts and the backs of the five stalls. When a
+ // ray goes through the open portion of the shopfront it remains unfiltered.
+ if(Math.abs(dz)>.0001){
+  for(const [plane,h,loss] of [[-4.84,3.74,.65],[-7.757,3.718,.24],[-4.55,.90,.56]]){
+   const t=(plane-p[2])/dz;if(t<=0||t>=1)continue;
+   const x=p[0]+t*dx,y=p[1]+t*dy,bay=Math.round(x/7);
+   if(y<0||y>h||bay<0||bay>4)continue;
+   const local=Math.abs(x-bay*7);
+   if(plane===-4.84?Math.abs(local-2.642)<.12:local<(h<1?1.71:3.05))pass*=loss
+  }
+ }
+ if(Math.abs(dx)>.0001)for(let bay=0;bay<5;bay++){
+  const half=[6.1,6.58,6.11,6.69,6.56][bay]*.5-.06;
+  for(const side of [-1,1]){
+   const t=(bay*7+side*half-p[0])/dx,z=p[2]+t*dz,y=p[1]+t*dy;
+   if(t>0&&t<1&&z< -4.74&&z> -7.75&&y>=0&&y<3.54)pass*=.44
+  }
+ }
+ return Math.max(.06,pass)
 }
 
 // Material impulse responses. Duration, noise bandwidth, grain strength,
@@ -110,8 +128,16 @@ function soundBank(ctx){
     a[pos+j]+=g*clamp(t/.006)*Math.exp(-42*t)*Math.sin(TAU*f*t*(1+1.08*t))
    }
   }
-  for(let j=0;j<a.length;j++)a[j]*=clamp(Math.min(j,a.length-1-j)/(rate*.18));
-  return finish(buffer)
+  // Equal-power overlap gives a continuous loop at arbitrary offsets.
+  const cross=Math.round(.18*rate),loop=ctx.createBuffer(1,a.length-cross,rate),out=loop.getChannelData(0);
+  out.set(a.subarray(0,out.length));
+  for(let j=0;j<cross;j++){
+   const t=1.57079632679*j/cross;
+   out[j]=a[out.length+j]*Math.cos(t)+a[j]*Math.sin(t)
+  }
+  let peak=.001;for(const x of out)peak=Math.max(peak,Math.abs(x));
+  for(let j=0;j<out.length;j++)out[j]*=.86/peak;
+  return loop
  }
  return kind=>{
   if(!cache.has(kind))cache.set(kind,kind==='waterA'?lap(7.37):kind==='waterB'?lap(9.19):impact(kind));
@@ -119,20 +145,80 @@ function soundBank(ctx){
  }
 }
 
-function sceneAudio(ctx){
- const bank=soundBank(ctx),master=ctx.createGain(),dry=ctx.createGain();
- master.gain.value=0;dry.connect(master);master.connect(ctx.destination);
- // First reflections off the arcade and the opposite hull. Preserve spatial
- // stereo cues in the dry path and roll off reflections before the return.
- const shade=ctx.createBiquadFilter();shade.type='lowpass';shade.frequency.value=2080;
- dry.connect(shade);
- for(const [sec,level] of [[.033,.081],[.076,.046]]){
-  const delay=ctx.createDelay(.1),gain=ctx.createGain();
-  delay.delayTime.value=sec;gain.gain.value=level;
-  shade.connect(delay).connect(gain).connect(master)
+// Synthetic stereo impulse responses, never baked into mono point sources.
+// Each early arrival is a path length in metres. A decorrelated, damped
+// tail models the outdoor quay, timber stalls and smaller wooden cabin.
+function impulse(ctx,seconds,paths,seed){
+ const ir=ctx.createBuffer(2,Math.ceil(ctx.sampleRate*seconds),ctx.sampleRate);
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+ for(let channel=0;channel<2;channel++){
+  const a=ir.getChannelData(channel);let low=0;
+  for(let i=Math.floor(paths[0]/343*ctx.sampleRate);i<a.length;i++){
+   low+=.34*(random()*2-1-low);
+   a[i]=low*.048*Math.exp(-6.91*i/a.length)
+  }
+  for(let j=0;j<paths.length;j++){
+   const d=paths[j]+(.12+.32*random())*channel;
+   a[Math.round(d/343*ctx.sampleRate)]+=(j%2?-.65:.74)/(1+j*.62)
+  }
+ }
+ return ir
+}
+export function sceneAudio(ctx){
+ const bank=soundBank(ctx),master=ctx.createGain(),medium=ctx.createBiquadFilter();
+ medium.type='lowpass';medium.frequency.value=19000;medium.Q.value=.56;
+ master.gain.value=0;master.connect(medium).connect(ctx.destination);
+ const ir=[impulse(ctx,.64,[8.4,13,23,35],619),impulse(ctx,.43,[2.94,5.2,7.1,10.4],193),impulse(ctx,.265,[1.42,2.48,3.7,5.1],423)];
+ function field(){
+  const input=ctx.createGain(),output=ctx.createGain();
+  input.connect(output).connect(master);
+  const sends=ir.map((buffer,i)=>{
+   const convolver=ctx.createConvolver(),send=ctx.createGain();
+   convolver.normalize=false;convolver.buffer=buffer;send.gain.value=0;
+   input.connect(convolver).connect(send).connect(output);
+   return {convolver,send}
+  });
+  return {input,output,sends}
+ }
+ const props=field(),cast=field(),bed=ctx.createGain();
+ bed.connect(props.input);
+ let pureMode=false,ducks=0,zone='river',wet=0,submerged=0;
+ function pure(v){
+  if(pureMode===v)return;
+  pureMode=v;const g=cast.output.gain;
+  g.cancelScheduledValues(now());g.setValueAtTime(g.value,now());
+  g.linearRampToValueAtTime(v?0:1,now()+.026);
+  if(v)for(const voice of voices)if(voice.actor)voice.src.stop(now()+.027);
+  // On rapid H/H, clear only the actor convolvers. Never cut the water tail.
+  if(!v){
+   for(const voice of voices)if(voice.actor)voice.src.stop();
+   for(const [i,node] of cast.sends.entries()){
+    cast.input.disconnect(node.convolver);node.convolver.disconnect();
+    node.convolver=ctx.createConvolver();node.convolver.normalize=false;
+    node.convolver.buffer=ir[i];cast.input.connect(node.convolver).connect(node.send)
+   }
+  }
+ }
+ function room(y){
+  const [x,h,z]=ear;
+  const smooth=a=>{a=clamp(a);return a*a*(3-2*a)};
+  const cabin=smooth((1.93-Math.abs(x))/.47)*smooth((z-3.05)/.3)*smooth((5.59-z)/.3)*smooth((2.39-h)/.32);
+  const street=smooth((.19-z)/2.15)*smooth((6.9-h)/3.4)*smooth((20.6-Math.abs(x-14))/1.6);
+  const open=1-street-cabin;
+  zone=cabin>.5?'cabin':street>.5?'street':'river';
+  const levels=[.082*open,.168*street,.195*cabin];
+  wet=levels.reduce((s,n)=>s+n,0);
+  for(const bus of [props,cast])bus.sends.forEach(({send},i)=>set(send.gain,levels[i],.058));
+  submerged=z>=0&&z<=17?smooth((y+.04-h)/.08):0;
+  set(medium.frequency,Math.min(ctx.sampleRate*.46,19000)*Math.pow(.041,submerged),.022)
+ }
+ function duck(){
+  const t=now(),g=bed.gain;ducks++;
+  g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);
+  g.linearRampToValueAtTime(.32,t+.018);g.setTargetAtTime(1,t+.086,.127)
  }
  const voices=new Set(),beds=[];
- let ear=[0,1.64,0],gate=0,last=null,steps=0,stepNumber=0,lastFoot=-1,nextLap=0;
+ let ear=[0,1.68,0],gate=0,last=null,steps=0,stepNumber=0,lastFoot=-1,nextLap=0;
  const now=()=>ctx.currentTime;
  function set(param,target,tau=.023){
   param.setTargetAtTime(target,now(),tau)
@@ -170,7 +256,8 @@ function sceneAudio(ctx){
    set(v.filter.frequency,cutoff,.049);set(v.gain.gain,level,.055)
   }
  }
- function play(kind,xyz,volume,speed=1,ambient=false){
+ function play(kind,xyz,volume,speed=1,ambient=false,actor=false){
+  if(actor&&pureMode)return;
   if(!ambient&&voices.size>=14)return;
   const src=ctx.createBufferSource(),panner=ctx.createPanner(),gain=ctx.createGain();
   const filter=ctx.createBiquadFilter();
@@ -181,8 +268,8 @@ function sceneAudio(ctx){
    panner.positionX.value=xyz[0];panner.positionY.value=xyz[1];panner.positionZ.value=xyz[2]
   }else panner.setPosition(...xyz);
   src.buffer=bank(kind);src.loop=ambient;src.playbackRate.value=speed;
-  src.connect(filter).connect(panner).connect(gain).connect(dry);
-  const v={src,panner,filter,gain,ambient,xyz,volume};
+  src.connect(filter).connect(panner).connect(gain).connect(actor?cast.input:ambient?bed:props.input);
+  const v={src,panner,filter,gain,actor,ambient,xyz,volume};
   voices.add(v);acousticPath(v,true);
   src.onended=()=>{
    voices.delete(v);src.disconnect();filter.disconnect();panner.disconnect();gain.disconnect()
@@ -190,8 +277,11 @@ function sceneAudio(ctx){
   src.start(0,ambient?(beds.length*1.938)%src.buffer.duration:0);
   return v
  }
- function effect(kind,pos,volume,pitch=1){
-  play(kind,pos,volume,pitch*(.96+Math.random()*.08))
+ function effect(kind,pos,volume,pitch=1,actor=false){
+  actor=actor||kind==='palm'||kind==='sandal'||kind==='pen';
+  if(actor&&pureMode)return;
+  if(kind==='slam'||kind==='tumble'||kind==='stamp'||kind==='palm'||kind==='glass'&&volume>.1)duck();
+  play(kind,pos,volume,pitch*(.96+Math.random()*.08),false,actor)
  }
  function river(s,t){
   const tide=clamp(s.tide||0),y=-1.25+.89*tide;
@@ -226,6 +316,7 @@ function sceneAudio(ctx){
   if(d<=0||d>2.1)return p;
   steps+=d;
   if(steps>=.58){
+   if(s.hidePeople){steps%=.58;return p}
    steps%=.58;
    if(t-lastFoot<.167)return p;
    lastFoot=t;
@@ -233,7 +324,7 @@ function sceneAudio(ctx){
    const side=++stepNumber%2?.094:-.094;
    const angle=walking?Math.atan2(p[0]-prior.foot[0],p[1]-prior.foot[1]):s.yaw[actor];
    const where=[p[0]+side*Math.cos(angle),.036,p[1]-side*Math.sin(angle)];
-   effect(wood?'wood':'stone',where,slide?.062:.096,side>0?1.06:.96);
+   effect(wood?'wood':'stone',where,slide?.062:.096,side>0?1.06:.96,true);
    if(slide)effect('sandal',where,.048,wood?.84:1.15)
   }
   return p
@@ -244,7 +335,7 @@ function sceneAudio(ctx){
   const age=s.actionTime||0,id=s.action;
   const from=prev.id!==id||prev.index!==s.index||prev.age>age?-.001:prev.age;
   const hit=(time,kind,point,volume,speed=1)=>{
-   if(from<time&&age>=time&&age-time<.45)effect(kind,point,volume,speed)
+   if(from<time&&age>=time&&age-time<.45)effect(kind,point,volume,speed,id==="handshake"||id==="hand"||id==="touch")
   };
   const shelf=[28.42,.92,-4.8],book=[.11,.955,-4.77],paper=[22.46,1.19,-3.94];
   // Each gate has its own falling bar, 14 slats and a final contact.
@@ -313,7 +404,9 @@ function sceneAudio(ctx){
     if(prev.watching&&!s.watching&&n===0)effect('latch',[21.49,1.25,-4.5],.066);
     if(!s.watching&&n<180)break;
     const cross=(time,kind,p,level,speed=1)=>{
-     if(prev.watch<time&&n>=time&&n-time<.55)effect(kind,p,level,speed)
+     const sceneBeat=time>=54&&time<169;
+     const [before,after]=sceneBeat?[prev.trade,s.tradeTime??n]:[prev.watch,n];
+     if(before<time&&after>=time&&after-time<.55)effect(kind,p,level,speed)
     };
     cross(.001,'latch',[21,1.62,-4.49],.099,.77);
     cross(.18,'drop',[20.64,.24,-4.1],.084);
@@ -343,7 +436,7 @@ function sceneAudio(ctx){
  }
  function update(s,camera,t,mode,feet){
   if(!camera?.matrixWorld)return;
-  listener(camera);gate=s.gate||0;
+  listener(camera);gate=s.gate||0;pure(!!s.hidePeople);room(-1.25+.89*clamp(s.tide||0));
   river(s,t);
   for(const v of voices)acousticPath(v);
   const reset=!last||s!==last.state||mode!==last.mode||t<last.t;
@@ -355,7 +448,7 @@ function sceneAudio(ctx){
   const walking=mode==='walk'||mode==='tour',actor=walking?-2:s.moving;
   const p=reset?(walking?feet:actor>=0?s.people[actor]:null):footfall(s,mode,feet,t,last);
   last={state:s,mode,t,actor,foot:p&&[...p],stride:s.stride?.[actor]||0,id:s.action,
-   age:s.actionTime||0,index:s.index,gate,hoist:s.hoist||0,watch:s.watch||0,watching:s.watching}
+   age:s.actionTime||0,index:s.index,gate,trade:s.tradeTime??s.watch,hoist:s.hoist||0,watch:s.watch||0,watching:s.watching}
  }
  function pause(){
   last=null;masterTo(0,.008);
@@ -366,7 +459,14 @@ function sceneAudio(ctx){
   voices.clear();beds.length=0;master.disconnect();
   ctx.close().catch(()=>{})
  }
- return {ctx,update,pause,destroy}
+ function inspect(){
+  const list=[...voices];
+  return {zone,wet,submerged,actorGain:cast.output.gain.value,
+   actorVoices:list.filter(v=>v.actor).length,voices:list.length,
+   mono:list.every(v=>v.src.buffer.numberOfChannels===1),hrtf:list.every(v=>v.panner.panningModel==='HRTF'),
+   ducks,impulseLengths:ir.map(b=>b.length)}
+ }
+ return {ctx,update,pause,destroy,inspect,pure}
 }
 
 export function acoustics(){
@@ -390,6 +490,7 @@ export function acoustics(){
  document.addEventListener('visibilitychange',visibility);
  return {
   get enabled(){return !!active},
+  pure(value){active?.pure(value)},inspect(){return active?.inspect()??null},
   async toggle(){
    if(disposed)return false;
    if(active){shutdown();return false}

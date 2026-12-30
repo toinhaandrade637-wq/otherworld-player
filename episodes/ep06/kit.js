@@ -3,24 +3,27 @@ import * as T from 'three';
 const tau=2*Math.PI;
 export function seeded(seed=42){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
 // Periodic fBm. Luminance and surface response are independent data maps.
-function surface(kind){
+function texels(kind){
  const n=512, wood=kind==='wood'||kind==='vertical', cloth=kind==='cloth', stone=kind==='stone';
  const rgb=new Uint8Array(n*n*4),data=new Uint8Array(n*n*4),rng=seeded(kind.charCodeAt(1));
  const noise=new Float32Array(n*n),fine=new Float32Array(n*n);
  for(let step=128;step>=1;step/=2){
-  let m=n/step, g=Float32Array.from({length:m*m},()=>rng()-.5);
+  const m=n/step,g=new Float32Array(m*m),weight=Math.pow(step/128,.32);
+  for(let j=0;j<g.length;j++)g[j]=rng()-.5;
   for(let i=0;i<n*n;i++){
    let x=(i%n)/step,y=(i>>9)/step,u=x|0,v=y|0,a=x-u,b=y-v;
    a=a*a*(3-2*a);b=b*b*(3-2*b);
    let u1=(u+1)%m,v1=(v+1)%m,h=(g[v*m+u]*(1-a)+g[v*m+u1]*a)*(1-b)+(g[v1*m+u]*(1-a)+g[v1*m+u1]*a)*b;
-   noise[i]+=h*Math.pow(step/128,.32); if(step<=8)fine[i]+=h*.55;
+   noise[i]+=h*weight; if(step<=8)fine[i]+=h*.55;
   }
  }
  const byte=x=>Math.max(0,Math.min(255,x));
+ const warp=new Float64Array(n),weft=new Float64Array(n);
+ if(wood)for(let j=0;j<n;j++){warp[j]=1.2*Math.sin(tau*j/n*2);weft[j]=Math.sin(tau*j/n)}
  for(let i=0;i<n*n;i++){
   let x=i%n,y=i>>9,j=kind==='vertical'?x*n+y:i;
   if(kind==='vertical')[x,y]=[y,x];
-  const v=noise[j],f=fine[j],a=y+9*v+1.2*Math.sin(tau*x/n*2)+3*noise[(y>>1)*n+(x>>3)]*Math.sin(tau*y/n);
+  const v=noise[j],f=fine[j],a=wood?y+9*v+warp[x]+3*noise[(y>>1)*n+(x>>3)]*weft[y]:0;
   let p=.86+v*.17+f*.2,h=.5+v*.15+f*.24,r=.88-v*.15+f*.08;
   if(wood){
    const grain=Math.pow(.5+.5*Math.sin(tau*a*49/n),5),flaw=noise[(Math.floor(a+512)%512)*512+Math.floor(x/8)];
@@ -35,23 +38,17 @@ function surface(kind){
    r=.746+grain*.096+f*.19+.12*ring-.19*v+.165*bruise;
   }else if(cloth){let thread=(x%4<2?1:-1)*(y%4<2?1:-1);p+=thread*.09;h+=thread*.22}
   else if(stone){const pit=Math.max(0,-f-.22),seam=Math.max(0,1.-Math.abs(v-f*.17)*58.);
-   p-=pit*.79+.10*seam;h+=f*.21-.56*pit-.14*seam;r=.685+v*.52+f*.087+pit*.46}
+   p-=pit*.13;h+=f*.21-.56*pit-.14*seam;r=.685+v*.52+f*.087+pit*.46}
   else if(kind==='bronze'){p=.91+v*.12+f*.14;h=.52+f*.09;r=.7+v*.34+f*.18}
-  let c=i*4;
+  let c=i*4,oxide=0;
   rgb[c]=byte(255*p);rgb[c+1]=byte(255*p-2*v);rgb[c+2]=byte(255*p-7*v);rgb[c+3]=255;
   if(kind==='bronze'){
    const patina=Math.min(1,Math.max(0,(-v-.31+f*.29)*2.6));
-   rgb[c]=byte(rgb[c]*(1-patina*.62));rgb[c+1]=byte(rgb[c+1]+7*patina);
+   oxide=patina;rgb[c]=byte(rgb[c]*(1-patina*.62));rgb[c+1]=byte(rgb[c+1]+7*patina);
    rgb[c+2]=byte(rgb[c+2]+35*patina);r+=.42*patina;h-=.11*patina
   }
-  data[c]=byte(h*255);data[c+1]=byte(r*255);data[c+2]=255;data[c+3]=255;
+  data[c]=byte(h*255);data[c+1]=byte(r*255);data[c+2]=byte(255*(1-.83*oxide));data[c+3]=byte(255*h);
  }
- function make(arr,c=false){
-  let t=new T.DataTexture(arr,n,n); t.wrapS=t.wrapT=T.RepeatWrapping;
-  t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;
-  if(c)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t
- }
- const map=make(rgb,true),d=make(data);
  // Convert periodic heights to tangent normals. Red stores height and green
  // stores roughness independently, so wet patches stay smooth between pits.
  const packed=new Uint8Array(n*n*4);
@@ -63,14 +60,74 @@ function surface(kind){
   const s=127.49/Math.sqrt(1+a*a+c*c);
   packed[b]=128+a*s;packed[b+1]=128+c*s;packed[b+2]=128+s;packed[b+3]=255
  }
- const normalMap=make(packed);
- return {map,normalMap,roughnessMap:d,bumpMap:d,bumpScale:stone?.012:wood?.004:cloth?.001:.0017}
+ // R = ambient occlusion from multi-scale valleys, G = roughness,
+ // B = bare metal after oxidation, A = height for wet-film distortion.
+ function valley(x,y,z,d){
+  const row=(y<<11)+3,col=(x<<2)+3;
+  const sum=data[row+((x+d&511)<<2)]+data[row+((x-d&511)<<2)]+
+    data[col+((y+d&511)<<11)]+data[col+((y-d&511)<<11)];
+  return Math.max(0,sum*.25-z)/(1+.24*d)
+ }
+ for(let i=0;i<n*n;i++){
+  const x=i&511,y=i>>9,z=data[4*i+3];
+  const occlusion=valley(x,y,z,1)+valley(x,y,z,4)+valley(x,y,z,13);
+  data[i*4]=byte(Math.max(139,255-occlusion*1.32))
+ }
+ return {rgb,data,packed}
 }
-export function kit(root){
+// Only transfer typed arrays. Textures, space and object state have one
+// owner on the main thread. The fallback uses the identical seed and math.
+export async function prepareSurfaces(notify){
+ const all=['wood','stone','bronze','vertical','cloth','paper'],queue=all.slice(),out={};
+ let complete=0,url;
+ const done=(key,planes)=>{out[key]=planes;notify(++complete,all.length)};
+ try{
+  if(typeof Worker!=='undefined'){
+   const source='const tau=2*Math.PI;\n'+seeded.toString()+'\n'+texels.toString()+
+    '\nself.onmessage=e=>{const a=texels(e.data);postMessage(a,[a.rgb.buffer,a.data.buffer,a.packed.buffer])}';
+   url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+   const start=async()=>{
+    let worker;
+    try{
+     worker=new Worker(url);
+     while(queue.length){
+      const key=queue.shift();
+      const planes=await new Promise((resolve,reject)=>{
+       worker.onmessage=e=>resolve(e.data);
+       worker.onerror=e=>{e.preventDefault();reject(new Error('worker unavailable'))};
+       worker.onmessageerror=reject;
+       worker.postMessage(key)
+      });
+      done(key,planes)
+     }
+    }catch{/* Offline browser disabled worker creation. Fill missing maps below. */}
+    finally{worker?.terminate()}
+   };
+   await Promise.all(Array.from({length:navigator.hardwareConcurrency>=4?2:1},start))
+  }
+ }finally{if(url)URL.revokeObjectURL(url)}
+ for(const key of all)if(!out[key]){
+  await new Promise(resolve=>setTimeout(resolve,9));done(key,texels(key))
+ }
+ return out
+}
+function surface(kind,planes=texels(kind)){
+ const {rgb,data,packed}=planes,n=512,wood=kind==='wood'||kind==='vertical',cloth=kind==='cloth',stone=kind==='stone';
+ function make(arr,c=false){
+  let t=new T.DataTexture(arr,n,n); t.wrapS=t.wrapT=T.RepeatWrapping;
+  t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=c?4:1;
+  if(c)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t
+ }
+ const map=make(rgb,true),d=make(data);
+ const normalMap=make(packed);
+ return {map,normalMap,aoMap:d,roughnessMap:d,bumpScale:stone?.012:wood?.004:cloth?.001:.0017}
+}
+export function kit(root,planes={}){
  const textures={},materials=new Map(),geo=new Map(),lamps=[];
+ const texture=kind=>textures[kind]??=surface(kind,planes[kind]);
  function mat(color,roughness=.72,metalness=0,kind=''){
   const key=[color,roughness,metalness,kind].join('_');
-  if(!materials.has(key))materials.set(key,new T.MeshStandardMaterial({color,roughness,metalness,...(kind?(textures[kind]??=surface(kind)):null)}));
+  if(!materials.has(key))materials.set(key,new T.MeshStandardMaterial({color,roughness,metalness,...(kind?texture(kind):null)}));
   return materials.get(key)
  }
  function lit(color,intensity=1){
@@ -97,7 +154,7 @@ export function kit(root){
   o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o
  }
  function label(p,text,x,y,z,w,h,fg='#ffe3aa',bg='transparent'){
-  const canvas=document.createElement('canvas'), c=canvas.getContext('2d');
+  const canvas=document.createElement('canvas'), c=canvas.getContext('2d',{willReadFrequently:true});
   canvas.width=Math.min(1536,Math.max(128,Math.ceil(512*w/Math.max(w,h)),text.length*90));canvas.height=Math.min(1536,Math.round(canvas.width*h/w));
   c.fillStyle=bg;c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';
   const lines=h>w*1.25?[...text]:text.split('\n'),l=canvas.height/lines.length;
@@ -107,7 +164,7 @@ export function kit(root){
   return place(new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,side:T.DoubleSide})),p,x,y,z)
  }
  const gl=document.createElement('canvas');gl.height=gl.width=128;
- let ctx=gl.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64);
+ let ctx=gl.getContext('2d',{willReadFrequently:true}),g=ctx.createRadialGradient(64,64,0,64,64,64);
  [1,.6,.27,.135,.065,.03,0].forEach((v,i)=>g.addColorStop([0,.09,.2,.35,.52,.74,1][i],'rgba(255,255,255,'+v+')'));ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
  const halo=new T.CanvasTexture(gl);
  function glow(p,x,y,z,size,color='#ff983e',opacity=.4){
@@ -129,9 +186,19 @@ export function kit(root){
   for(const row of sets.values()){
    if(row.length<2)continue;
    const m=new T.InstancedMesh(row[0].geometry,row[0].material,row.length);
-   row.forEach((o,i)=>{m.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});root.add(m);
+   row.forEach((o,i)=>{
+    m.setMatrixAt(i,o.matrixWorld);
+    if(o.material.isMeshStandardMaterial){
+     const e=o.matrixWorld.elements,q=Math.sin(e[12]*52.71+e[13]*91.64+e[14]*23.7);
+     m.setColorAt(i,new T.Color(1+.048*q,1+.039*q,1+.034*q))
+    }
+    o.removeFromParent()});root.add(m);
   }
-  root.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!o.material.isMeshBasicMaterial){o.castShadow=true;o.receiveShadow=true}})
+  root.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!o.material.isMeshBasicMaterial){// Respect authored distant facade exclusions. Tiny loose objects
+    // receive contact shading without consuming shadow-map resolution.
+    if(o.name==='远巷'||o.material.userData.quay)return;
+    if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+    o.castShadow=o.isInstancedMesh||o.geometry.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()>.031;o.receiveShadow=true}})
  }
- return {T,root,group,box,cyl,ball,rod,ring,mat,lit,label,glow,lamps,batch,halo}
+ return {T,texture,root,group,box,cyl,ball,rod,ring,mat,lit,label,glow,lamps,batch,halo}
 }

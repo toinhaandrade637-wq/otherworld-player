@@ -19,6 +19,8 @@ console.log('Tours',samples,len);samples=len=0;
 for(const p of marks){
  const people=placeVisitors(p);
  assert(legal(...p,{people}));
+ assert.deepEqual(placeVisitors(p,people),people);
+ for(const [i,q] of people.entries())assert(clear(marks[i],q,{people:marks},i));
  for(const [i,q] of people.entries())assert(legal(...q,{people},i));
 }
 for(const [,r] of tours)for(const seq of [r,r.slice().reverse()]){
@@ -156,6 +158,23 @@ advance(wait,52);assert(!wait.seated);assert.equal(wait.watch,172);assert(!act(w
 advance(wait,7.999);assert(!wait.stub&&wait.watching);assert(release(wait));assert.equal(wait.watch,0);
 assert(act(wait,4,'watch'));advance(wait,45);wait.people[4]=way.fold;
 advance(wait,.01);assert(!wait.watching&&wait.watch===0);
+// A reset restarts only the continuous grip challenge. Fish do not
+// respawn. A customer already holding a purchase walks out as usual.
+for(const [t,sold] of [[61.5,1],[91.45,2],[125,3]]){
+ const order=take('watch');advance(order,t);
+ assert.equal(order.sold,sold);assert(fishSale(order));
+ order.hidePeople=false;const posed=structuredClone(order);
+ order.hidePeople=true;
+ assert(!fishSale(order));order.hidePeople=false;
+ assert.deepEqual(order,posed);
+ const buyer=fishSale(order),seatMark=scaleSeat(order),sitting=order.seated;assert(release(order));
+ assert.deepEqual(scaleSeat(order),seatMark);assert.equal(order.seated,sitting);
+ assert.equal(order.watch,0);assert.deepEqual(fishSale(order),buyer);
+ advance(order,6);assert(!fishSale(order));assert.equal(order.sold,sold);
+ assert(act(order,4,'watch'));advance(order,t);assert.equal(order.sold,sold);
+ assert(!fishSale(order),'same fish sold twice');
+ advance(order,180-t);assert.equal(order.sold,3);assert.equal(order.watch,180);
+}
 const time=take('watch');time.elapsed=540;advance(time,180);
 assert(time.closed&&time.won&&time.lost&&!time.stub);
 const atScale=take('watch');

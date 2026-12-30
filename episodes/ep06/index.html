@@ -1,26 +1,56 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>梦境集市 · 织梦 R5 | 人间乐园</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./lanterns.js":"./lanterns.js?v=5","three":"../../assets/props/vendor/three-r170/three.module.min.js","./acoustics.js":"./acoustics.js?v=5","./company.js":"./company.js?v=5","./finish.js":"./finish.js?v=5","./fleet.js":"./fleet.js?v=5","./kit.js":"./kit.js?v=5","./market.js":"./market.js?v=5","./plan.js":"./plan.js?v=5","./props.js":"./props.js?v=5","./raster.js":"./raster.js?v=5","./river.js":"./river.js?v=5","./route.js":"./route.js?v=5","./rules.js":"./rules.js?v=5","./shots.js":"./shots.js?v=5","./speed.js":"./speed.js?v=5","./stage.js":"./stage.js?v=5"}}</script>
-<link rel="stylesheet" href="scene.css?v=5">
-<script>if(top!==self)document.documentElement.classList.add('embedded');function failed(error){const p=document.getElementById('loading'); if(!p)return;p.hidden=false;p.innerText='场景加载中断 · '+error+'\n请通过 HTTP 打开，并检查浏览器的画布支持。';if(self!==top)parent.postMessage({type:'ep06-fail',reason:String(error)},location.origin)}
+<title>梦境集市 · 织梦 R6.2 | 人间乐园</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"./weather.js":"./weather.js?v=62","./clearance.js":"./clearance.js?v=62","./lanterns.js":"./lanterns.js?v=62","three":"../../assets/props/vendor/three-r170/three.module.min.js","./acoustics.js":"./acoustics.js?v=62","./company.js":"./company.js?v=62","./finish.js":"./finish.js?v=62","./fleet.js":"./fleet.js?v=62","./kit.js":"./kit.js?v=62","./market.js":"./market.js?v=62","./plan.js":"./plan.js?v=62","./props.js":"./props.js?v=62","./raster.js":"./raster.js?v=62","./river.js":"./river.js?v=62","./route.js":"./route.js?v=62","./rules.js":"./rules.js?v=62","./shots.js":"./shots.js?v=62","./speed.js":"./speed.js?v=62","./stage.js":"./stage.js?v=62"}}</script>
+<link rel="stylesheet" href="scene.css?v=62">
+<script>if(top!==self)document.documentElement.classList.add('embedded');function failed(error){const p=document.getElementById('loading'); if(!p)return;p.hidden=false;const node=p.querySelector('span')||p;node.innerText='场景加载中断 · '+error+'\n请通过 HTTP 打开，并检查浏览器的画布支持。';if(self!==top)parent.postMessage({type:'ep06-fail',reason:String(error)},location.origin)}
 window.addEventListener('error',e=>{if(e.message)failed(e.message)});window.addEventListener('unhandledrejection',e=>failed(e.reason));</script>
 </head><body><canvas id="view" tabindex="0" aria-label="梦境集市三维场景"></canvas>
 <div id="loading" role="status">
- <img src="stills/hero.webp?v=5" alt="" fetchpriority="high">
+ <button id="retryCPU" hidden onclick="const url=new URL(location.href);url.searchParams.set('cpu','1');url.searchParams.set('quality','fast');location.replace(url)">切换到兼容模式</button>
+ <img src="stills/hero.webp?v=62" alt="" fetchpriority="high">
  <div><small>第六集　·　织梦</small><strong>梦境集市</strong><span>正在铺设两岸与河心双舟</span></div>
 </div>
-<header class="native"><b>梦境集市</b><select id="lens" aria-label="选择机位"></select><button id="light">日景</button><button id="still">截帧</button><button id="fast">流畅</button></header>
+<script>
+if(top===self&&!new URLSearchParams(location.search).has('cpu'))setTimeout(()=>{
+ const load=document.getElementById('loading'),button=document.getElementById('retryCPU');
+ if(!load?.hidden&&button&&document.documentElement.dataset.compat!=='true')button.hidden=false
+},8000)
+</script>
+<header class="native"><b>梦境集市</b><select id="lens" aria-label="选择机位或步行导览"></select><button id="light">日景</button><button id="still">截帧</button></header>
 <div id="appearance" role="group" aria-label="场景选项">
-<button id="actors" type="button" title="切换纯场景与人物 · V" aria-pressed="false">显示人物</button>
+<button id="actors" type="button" title="切换纯场景与人物 · H" aria-pressed="false">显示人物</button>
 <button id="ambient" type="button" title="随观察位置改变的环境声 · B" aria-pressed="false">开启环境声</button>
+<details id="imagePanel">
+ <summary title="选择渲染分辨率，查看当前画幅和光照">画面参数</summary>
+ <div class="optics">
+  <div class="ruler"><strong id="pixels">—</strong><span id="device"></span></div>
+  <div class="levels" role="group" aria-label="渲染分辨率">
+   <button data-quality="fast" id="fast">流畅</button><button data-quality="quality">精细</button>
+   <button data-quality="native">原生</button><button data-quality="4k">4K</button>
+  </div>
+  <div class="lighting">
+   <button id="indirect">间接光 <kbd>G</kbd></button>
+   <button id="clay">灰模 <kbd>⇧ G</kbd></button>
+  </div>
+  <dl id="metrics">
+   <dt>场景版本</dt><dd>EP06 · R6.2</dd>
+   <dt title="最近 90 次常规画布提交，包含静止机位限帧">画布提交</dt><dd id="cadence">—</dd>
+   <dt>提交间隔 P95</dt><dd id="interval">—</dd>
+   <dt>绘制调用</dt><dd id="calls">—</dd>
+   <dt>三角面</dt><dd id="faces">—</dd>
+   <dt title="估算几何与纹理载荷，不含驱动以及渲染目标">几何与纹理估算</dt><dd id="weight">—</dd>
+   <dt>机位高度</dt><dd id="altitude">—</dd>
+  </dl>
+ </div>
+</details>
 </div>
 <nav id="start"><button data-act="play" class="gold">六人入市</button><button data-act="tour">巡市</button><button data-act="walk">步行</button></nav>
 <section id="hud" hidden>
  <div id="meter"><b id="headline"></b><span id="score"></span><meter min="0" max="1" id="water"></meter></div>
  <div id="actions">
- <div id="line"></div><div id="row"><button id="go" class="gold"></button><button id="alt"></button><button id="speed">1×</button><button id="chart">动线图</button><button id="exit">退出</button></div></div>
+ <div id="line" role="status"></div><div id="row"><button id="go" class="gold"></button><button id="alt"></button><button id="speed">1×</button><button id="chart">动线图</button><button id="decline" class="defer" hidden aria-describedby="line">不赎</button><button id="cancel" hidden>取消</button><button id="exit">退出</button></div></div>
  <div id="pad" hidden><button data-move="KeyW">↑</button><button data-move="KeyA">←</button><button data-move="KeyS">↓</button><button data-move="KeyD">→</button></div>
 </section>
 <aside id="plan" hidden><div><b>北岸与河心双舟</b><button id="fold" aria-label="收起">×</button></div><canvas id="diagram" width="960" height="350"></canvas><div id="cast"></div><p id="planHint">浅色为可通行面，橙线为本段行程。点位显示人物脚下的位置。双印借物和承诺要清账，私人押条单独结算。</p></aside>
-<script type="module" src="main.js?v=5"></script></body></html>
+<script type="module" src="main.js?v=62"></script></body></html>

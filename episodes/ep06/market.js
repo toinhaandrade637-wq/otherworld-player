@@ -15,13 +15,14 @@ export function market(k){
   };
   const oak=surface(0x764d3a,.71,0,'wood'),post=surface(0x6b422d,.58,0,'vertical'),
         ash=surface(0x382b22,.69,0,'wood'),lime=surface(0xb1a796,.94,0,'stone'),
-        foot=surface(0x746b5e,.75,0,'stone'),road=surface(0x776e64,.316,.09,'stone'),
+        foot=surface(0x746b5e,.75,0,'stone'),road=surface(0x776e64,.348,.015,'stone'),
         slate=surface(0x444849,.75,.03,'stone'),metal=surface(0xb38a4b,.47,.57,'bronze'),
         cloth=surface(0xb99974,.85,0,'cloth');
+  road.normalScale.setScalar(.67);
   k.quay=road;road.userData.quay=true;
   const paper=(w,h,draw,repeat=false)=>{
     const c=document.createElement('canvas'); c.width=w;c.height=h;
-    draw(c.getContext('2d'),w,h);
+    draw(c.getContext('2d',{willReadFrequently:true}),w,h);
     const tex=new T.CanvasTexture(c);
     tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
     if(repeat)tex.wrapT=tex.wrapS=T.RepeatWrapping;
@@ -31,19 +32,11 @@ export function market(k){
     ctx.fillStyle=color;
     for(let i=0;i<n;i++)ctx.fillRect(rnd()*w,rnd()*h,.4+rnd()*w*.044,.8+rnd()*2);
   }
-  // A common atlas for each family of hand-painted surfaces.
-  const tiles=paper(384,384,(c,w,h)=>{
-    for(let x=0;x<w;x+=48)for(let y=0;y<h;y+=32){
-      const grad=c.createLinearGradient(x,0,x+48,0);
-      for(const [t,v] of [[0,'#292724'],[.11,'#6d716c'],[.24,'#393d3e'],[.33,'#1e2424'],[.77,'#474b49'],[1,'#232629']])grad.addColorStop(t,v);
-      c.fillStyle=grad;c.fillRect(x,y,48,32);
-      c.fillStyle='rgba(0,0,0,'+rnd()*.23+')';c.fillRect(x,y,48,32);
-      c.fillStyle='#080c10a0';c.fillRect(x,y,48,3);
-      c.fillStyle='#ccd0c535';c.fillRect(x,y+30,48,1);
-    }
-    weather(c,w,h,11500,'rgba(247,241,217,.065)');
-  },true);
-  const roofMat=new T.MeshStandardMaterial({map:tiles,bumpMap:tiles,bumpScale:.013,roughness:.45,vertexColors:true,side:T.DoubleSide});
+  // The old painted roof consumed this segment of the layout generator.
+  // Reserve it exactly, independent of the tessellation and the material.
+  for(let i=0;i<96+11500*4;i++)rnd();
+  const roofMat=surface(0x384242,.58,.025,'stone');
+  roofMat.side=T.DoubleSide;
   // Painted lintels. Each row has the same joinery but a different ground and
   // flower. Wear has its own seed so a paint edit never moves a building.
   const paintings=paper(1024,768,(c,w,h)=>{
@@ -84,21 +77,18 @@ export function market(k){
     }
   });
   const carved=new T.MeshStandardMaterial({map:paintings,bumpMap:paintings,bumpScale:.006,roughness:.56,metalness:.08,vertexColors:true});
+  // Plain mulberry paper. All bars and reveals stand in front of this skin.
   const windowMap=paper(384,512,(c,w,h)=>{
-    const g=c.createRadialGradient(94,388,18,185,341,340);
-    g.addColorStop(0,'#fff4c4');g.addColorStop(.4,'#eda468');g.addColorStop(1,'#54312a');
-    c.fillStyle=g;c.fillRect(0,0,w,h);
-    weather(c,w,h,14000,'rgba(56,25,10,.08)');
-    c.fillStyle='#291a14'; c.strokeStyle='#201917'; c.lineWidth=10;
-    for(let x=0;x<=w;x+=96)for(let y=0;y<=h;y+=128){
-      c.strokeRect(x,y,96,128);c.lineWidth=5;c.strokeRect(x+16,y+12,64,104);c.lineWidth=9;
-      c.fillRect(x,y+60,16,8);c.fillRect(x+80,y+60,16,8);
-    }
-    c.lineWidth=16;c.strokeRect(0,0,w,h);
+    c.fillStyle='#e6ceaa';c.fillRect(0,0,w,h);
+    weather(c,w,h,14000,'rgba(87,58,29,.073)');
   });
-  const litWindows=[.012,.18,.57,1.22].map(()=>new T.MeshStandardMaterial({
-    color:0x473b35, roughness:.64,map:windowMap,emissiveMap:windowMap,emissive:0xffae61
-  }));
+  const litWindows=[.012,.18,.57,1.22].map((v,j)=>{
+    const m=surface([0x433830,0x645443,0x86725e,0x9d8061][j],.76,0,'paper');
+    m.map=m.emissiveMap=windowMap;
+    m.emissive.set(0xffab53);
+    m.emissiveIntensity=v;
+    return m;
+  });
   const silk=paper(256,256,(c,w,h)=>{
     const g=c.createLinearGradient(0,0,0,h);
     for(const [t,v] of [[0,'#8c2b0c'],[.22,'#e97634'],[.52,'#ffe3ae'],[.78,'#f69648'],[1,'#761709']])g.addColorStop(t,v);
@@ -143,27 +133,88 @@ export function market(k){
   const point=(x,y,z)=>[ox+cs*x+sn*z,y,oz+cs*z-sn*x];
   function face(m,p0,p1,p2,p3,light=1,w=1,h=1,u=0,v=0){
     let b=bank.get(m);
-    if(!b){b={v:[],uv:[],colors:[],ix:[]};bank.set(m,b)}
-    const n=b.v.length/3;
+    if(!b){b={chunks:[],count:0};bank.set(m,b)}
+    // Keep writes bounded. The old temporary double arrays expanded
+    // geometrically and duplicated all four vertex streams on each flush.
+    const slot=b.count++&1023;
+    if(!slot)b.chunks.push({v:new Float32Array(12288),uv:new Float32Array(8192),
+      rgb:m.vertexColors?new Float32Array(12288):null});
+    const chunk=b.chunks[b.chunks.length-1],pos=chunk.v,uv=chunk.uv,col=chunk.rgb;
     if(zone==='水门'&&m!==lampMat)light*=m===ink?.51:.71;
-    for(const p of [p0,p1,p2,p3]){
-      b.v.push(...point(...p));
-      if(Array.isArray(light))b.colors.push(...light);else b.colors.push(light,light,light);
+    const multi=Array.isArray(light);
+    const red=multi?light[0]:light,green=multi?light[1]:light,blue=multi?light[2]:light;
+    let g=slot*12;
+    for(let t=0;t<4;t++){
+      const p=t<2?(t?p1:p0):(t===2?p2:p3),x=p[0],z=p[2];
+      pos[g]=ox+cs*x+sn*z;pos[g+1]=p[1];pos[g+2]=oz+cs*z-sn*x;
+      if(col){col[g]=red;col[g+1]=green;col[g+2]=blue}
+      g+=3
     }
-    b.uv.push(u,v,u+w,v,u+w,v+h,u,v+h);
-    b.ix.push(n,n+1,n+2,n,n+2,n+3);
+    const k=slot*8;
+    uv[k]=uv[k+6]=u;uv[k+1]=uv[k+3]=v;
+    uv[k+2]=uv[k+4]=u+w;uv[k+5]=uv[k+7]=v+h
+  }
+  function packed(attribute,count,width,chunks){
+    const data=new Float32Array(count*width);
+    let offset=0;
+    for(const group of chunks){
+      const part=group[attribute];
+      data.set(part.subarray(0,Math.min(data.length-offset,part.length)),offset);
+      group[attribute]=null;offset+=part.length
+    }
+    return new T.BufferAttribute(data,width/4)
+  }
+  // The static town spans 178 m. A bounding sphere for each material alone
+  // makes even a close-up submit both banks. Sort opaque quads once along
+  // their longest street axis. Retain a contiguous range including every
+  // visible block, so each material still requires only one draw call.
+  const pv=new T.Matrix4(),frustum=new T.Frustum(),vtx=new T.Vector3();
+  function rangeLimit(mesh){
+    const g=mesh.geometry,ix=g.index.array,pos=g.attributes.position;
+    if(ix.length<384||mesh.material.transparent)return;
+    g.computeBoundingBox();
+    const extent=g.boundingBox.getSize(vtx),axis=extent.x>extent.z?'getX':'getZ';
+    const blocks=[],stride=6*32;
+    const centres=new Float32Array(ix.length/6);
+    for(let i=0;i<centres.length;i++){
+      const v=ix[i*6];
+      centres[i]=pos[axis](v)+pos[axis](v+1)+pos[axis](v+2)+pos[axis](v+3)
+    }
+    const order=Array.from(centres.keys()).sort((a,b)=>centres[a]-centres[b]);
+    for(let i=0;i<order.length;i++){
+      const n=4*order[i],j=i*6;
+      ix[j]=ix[j+3]=n;ix[j+1]=n+1;ix[j+2]=ix[j+4]=n+2;ix[j+5]=n+3;
+      if(j%stride===0)blocks.push(new T.Box3());
+      const b=blocks[blocks.length-1];
+      for(let k=0;k<4;k++)b.expandByPoint(vtx.fromBufferAttribute(pos,n+k))
+    }
+    for(const b of blocks)b.expandByScalar(.003);
+    mesh.onBeforeRender=function(renderer,scene,camera){
+      pv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(this.matrixWorld);
+      frustum.setFromProjectionMatrix(pv);
+      let a=0,b=blocks.length;
+      while(a<b&&!frustum.intersectsBox(blocks[a]))a++;
+      while(b>a&&!frustum.intersectsBox(blocks[b-1]))b--;
+      g.setDrawRange(Math.min(a*stride,ix.length),Math.max(0,Math.min(b*stride,ix.length)-a*stride))
+    };
+    // Do not let a camera crop bias the full shadow pass, picking or exports.
+    mesh.onAfterRender=()=>g.setDrawRange(0,Infinity)
   }
   function flush(name){
     for(const [m,b] of bank){
       const g=new T.BufferGeometry();
-      g.setAttribute('position',new T.Float32BufferAttribute(b.v,3));
-      if(m.vertexColors)g.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));
-      g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
-      g.setIndex(b.ix);g.computeVertexNormals();g.computeBoundingSphere();
+      g.setAttribute('position',packed('v',b.count,12,b.chunks));
+      if(m.vertexColors)g.setAttribute('color',packed('rgb',b.count,12,b.chunks));
+      g.setAttribute('uv',packed('uv',b.count,8,b.chunks));
+      const ix=b.count>=16384?new Uint32Array(6*b.count):new Uint16Array(6*b.count);
+      for(let j=0,n=0;j<ix.length;j+=6,n+=4){
+        ix[j]=ix[j+3]=n;ix[j+1]=n+1;ix[j+2]=ix[j+4]=n+2;ix[j+5]=n+3
+      }
+      g.setIndex(new T.BufferAttribute(ix,1));g.computeVertexNormals();g.computeBoundingSphere();
       const mesh=new T.Mesh(g,m);mesh.name=zone;
       mesh.castShadow=zone!=='远巷'&&m!==road&&m!==lampMat;
       mesh.receiveShadow=zone!=='远巷'&&m!==lampMat;
-      town.add(mesh);
+      rangeLimit(mesh);town.add(mesh);
     }
     bank.clear();zone=name;
   }
@@ -185,7 +236,16 @@ export function market(k){
     face(m,B,A,E,F,c,len,h);face(m,D,C,G,H,c,len,h);face(m,F,E,H,G,c,len,w);
     face(m,A,B,C,D,c*.52,len,w);face(m,A,D,H,E,c,w,h);face(m,C,B,F,G,c,w,h);
   }
-  function panel(m,x,y,z,w,h,light=1){
+  function panel(m,x,y,z,w,h,light=1,framed=false){
+    if(litWindows.includes(m)){
+      light*=.985+.051*Math.sin(ox*13.21+x*6.51+y*2.61);
+      if(!framed){
+        // Distant casements still have projecting wood, even in silhouette.
+        box(ash,x,y,z+.014,.033,h,.041,.89);
+        box(oak,x,y+h*.096,z+.016,w,.034,.038,.84);
+        for(const d of [-1,1])box(ash,x,y+d*h*.5,z+.011,w+.041,.047,.052);
+      }
+    }
     face(m,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],light);
   }
   function sign(i,x,y,z,w,h){
@@ -204,7 +264,7 @@ export function market(k){
   function lantern(x,y,z,r=.2,long=1,full=true,shape=0){
     const p=point(x,y,z);
     if(Math.abs(p[0])<52&&p[2]>=-4.7&&p[2]<21.8)k.lamps.push(p);
-    const intensity=(.76+.24*Math.sin(p[0]*2.58+p[2]+y))*(zone==='水门'?.52:1);
+    const intensity=(.76+.24*Math.sin(p[0]*2.58+p[2]+y))*(zone==='水门'?.79:1);
     const style=shape||(full&&Math.sin(p[2]*.71+p[0]*1.41)>.25?1:0);
     const n=!full?7:style===1?6:12;
     const levels=!full?[.48,1,1,.46]:style===1?[.62,.98,1,.98,.62]:
@@ -251,7 +311,9 @@ export function market(k){
   box(slate,0,-.93,-4.02,40,1.75,7.94,.35);
   box(foot,0,-1,-20,40,1.965,24,.38);
   // Flaked coping is broad enough for a shoulder-width hold at every join.
+  k.roadTiles=[];
   function slab(x,z,w,d,tint,deep){
+    k.roadTiles.push([x+14,z,w,d]);
     const y=deep?-.215:-.096,f=z+d/2,t=z-d/2;
     const l=x-w/2,r=x+w/2;
     const c=.009+.004*Math.sin(x*28+z*82);
@@ -281,13 +343,34 @@ export function market(k){
   }
   flush('水门');
   // Paifang's local x runs north. 3 through bays, independent eaves, physical dougong.
-  function roof(x,y,z,w,depth,rise,lift,grade=0){
+  function roof(x,y,z,w,depth,rise,lift,grade=0,house=null){
     const half=w*.5,run=depth*.5,shrink=grade===2?.19:.08;
     const hero=grade===2, close=hero||zone==='北岸铺面';
     const at=(a,b)=>[x+half*a*(1-shrink*(1-b)),y+rise*(1-b)*(1-.56*b)+lift*(.12+.88*b*b)*Math.pow(Math.abs(a),5),z+run*b];
     const cols=[5,10,18][grade],rows=grade===0?2:4;
     for(const side of [1,-1]){
       function pos(a,b){const p=at(a,b);p[2]=z+side*(p[2]-z);return p}
+      // Long views along the canal can see up into the eaves. Stitch all
+      // four sides of the overhang back to this house's actual wall plates,
+      // matching the same curved rows and corners as the fired-tile skin.
+      if(house){
+        const [width,length]=house;
+        const sill=(a,b)=>[x+a*width*.5,y-.021,z+side*b*length*.5];
+        for(const d of [-1,1])for(let j=0;j<rows;j++){
+          const b=j/rows,f=(j+1)/rows;
+          const A=pos(d,b),B=pos(d,f),C=sill(d,f),D=sill(d,b);
+          if(d*side>0)face(ash,A,B,C,D,.71,run/rows,rise*.84);
+          else face(ash,D,C,B,A,.71,run/rows,rise*.84);
+          if(!grade)rail(slate,A,B,.075,.084,.89)
+        }
+        for(let i=0;i<cols;i++){
+          const l=-1+2*i/cols,r=-1+2*(i+1)/cols;
+          const A=pos(l,1),B=pos(r,1),C=sill(r,1),D=sill(l,1);
+          if(side>0)face(oak,D,C,B,A,.59,w/cols,run-length*.5);
+          else face(oak,A,B,C,D,.59,w/cols,run-length*.5)
+        }
+        box(post,x,y-.045,z+side*(length*.5+.018),width+.12,.124,.115,.82)
+      }
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
         const l=-1+i*2/cols,r=l+2/cols,b=j/rows,f=(j+1)/rows;
         face(roofMat,pos(l,f),pos(r,f),pos(r,b),pos(l,b),1,w/cols/1.45,run/rows/1.37,i*w/cols/1.45,run*(1-f)/1.37);
@@ -310,20 +393,27 @@ export function market(k){
           const a=pos(i,j/rows),b=pos(i,(j+1)/rows);
           rail(slate,a,b,.15,.115);
         }
-        const count=Math.floor(w/(grade===2?.23:.33));
+        const count=Math.floor(w/(close?.235:.34));
         for(let j=1;j<count;j++){
           const u=-1+j*2/count,a=pos(u,.68),b=pos(u,1.02);
           a[1]-=.2;b[1]-=.17;
           rail(grade===2?foot:oak,a,b,.075,.085,.69);
-          if(close){
-            // Half-round pan ends catch a broken line of moonlight on the drip.
-            const tip=pos(u,1),back=pos(u,.76);
-            const rim=(p,dx,dy,dz)=>[p[0]+dx,p[1]+dy,p[2]+side*dz];
-            const l=rim(tip,-.076,-.023,.088),r=rim(tip,.076,-.023,.088),
-              t=rim(tip,0,.071,.088),v=rim(tip,0,-.096,.088),b=rim(back,0,.073,0);
-            face(roofMat,l,t,b,rim(back,-.077,-.022,0),1.26,.036,.29);
-            face(roofMat,t,r,rim(back,.077,-.022,0),b,1.4,.036,.29);
-            face(roofMat,l,v,r,t,1.74,.049,.048);
+          // Curved barrel courses follow the swept roof from ridge to drip.
+          // The cap profile and the exposed cut end receive the same light.
+          const shade=.96+.055*Math.sin((ox+x)*3.61+j*4.173+side);
+          const segments=close?4:2;
+          function barrel(q,i){
+            const p=pos(u,q/rows),a=i*Math.PI/segments;
+            return [p[0]-.078*Math.cos(a),p[1]-.012+.086*Math.sin(a),
+              p[2]+(q===rows?side*.071:0)];
+          }
+          for(let q=0;q<rows;q++)for(let i=0;i<segments;i++){
+            face(roofMat,barrel(q+1,i),barrel(q+1,i+1),barrel(q,i+1),barrel(q,i),
+              shade,.24/segments,run/rows,j*.164+i*.24/segments,q*run/rows);
+          }
+          if(close)for(let i=0;i<segments;i++){
+            const l=barrel(rows,i),r=barrel(rows,i+1);
+            face(roofMat,[l[0],b[1]+.084,l[2]],[r[0],b[1]+.084,r[2]],r,l,shade,.062,.136);
           }
         }
         if(close)for(const d of [-1,1]){
@@ -465,7 +555,17 @@ export function market(k){
   function shutter(x,y,z,w,h,state,near=false){
     const m=litWindows[state];
     box(ash,x,y,z,w+.103,h+.127,.085);
-    panel(m,x,y,z+.046,w,h);
+    panel(m,x,y,z+.046,w,h,1,true);
+    const spec=.92+.045*Math.sin(x+ox+3.7*y);
+    for(const d of [-1,1]){
+      box(ash,x+d*w*.252,y,z+.058,.023,h,.031,spec);
+      box(post,x,y+d*h*.146,z+.064,w,.022,.029,spec);
+      if(near){
+        box(ash,x+d*w*.391,y,z+.063,.017,h,.029,spec);
+        box(post,x,y+d*h*.425,z+.066,w,.024,.036,spec);
+      }
+    }
+    if(!near)box(oak,x,y,z+.068,.037,h,.048,.71);
     if(near){
       for(const d of [-1,1]){
         box(oak,x+d*(w/2+.013),y,z+.07,.047,h+.04,.075,.84);
@@ -745,6 +845,10 @@ export function market(k){
         box(i===4?ash:post,inner,.629,-4.965-t*.406,.081,.656,.395,.58+.176*Math.cos(i+t));
       const glass=(u,y)=>[inner,y,-6.78+d*u];
       face(litWindows[[1,2,1,1,0][i]],glass(-.655,1.267),glass(.655,1.267),glass(.655,2.754),glass(-.655,2.754));
+      for(let j=-2;j<=2;j++){
+        box(ash,inner-d*.015,2.01,-6.78+j*.219,.037,1.498,j?.029:.043);
+        box(oak,inner-d*.026,2.01+j*.249,-6.78,.033,.029,1.314,.82);
+      }
       for(let t of [-1,1]){
         box(oak,inner,2.013,-6.78+t*.701,.142,1.667,.084);
         box(post,inner,2.013+t*.793,-6.78,.167,.089,1.485);
@@ -925,7 +1029,38 @@ export function market(k){
     }
     const pitch=range(.948,1.504),kick=range(.293,.59);
     if(!loft){
-      roof(0,h,-d*.5,w+.62,d+2.68,pitch,kick,detail&&Math.abs(x)<35?1:0);
+      roof(0,h,-d*.5,w+.62,d+2.68,pitch,kick,detail&&Math.abs(x)<35?1:0,[w,d]);
+      if(!angle&&Math.abs(x-w/2-34.0735)<.01){
+        // West return of the first warehouse at the east end of the street.
+        // Street wall X=34.0735. All fittings below head height stay east
+        // of X=33.90, beyond the swept 30 cm shoulder at the walk limit.
+        frame(x-w/2,z-d*.5,-Math.PI/2);
+        const bay=(d-.31)/4;
+        box(slate,0,.213,.056,d,.426,.112,.84);
+        for(const y of [.432,.931,2.626,2.944,3.791,5.474,5.852])
+          box(ash,0,y,.054,d,.132,.131,.89);
+        for(let i=-2;i<=2;i++){
+          const X=bay*i;
+          box(oak,X,h/2,.047,.157,h,.144,.874+.04*Math.sin(i*4));
+          box(foot,X,.237,.078,.249,.474,.166);
+          for(const y of [.517,2.881])box(metal,X,y,.126,.169,.049,.024,.67);
+          if(i===2)continue;
+          const mid=X+bay*.5;
+          shutter(mid,1.777,.011,bay-.283,1.438,[0,1,2,3][i+2],true);
+          shutter(mid,4.626,.011,bay-.283,1.382,[2,0,1,2][i+2],true);
+          for(const y of [.688,3.36])for(let n=-3;n<=3;n++)
+            box(post,mid+(bay-.166)*n/7,y,.04,(bay-.166)/7-.008,
+              y<1?.365:.687,.082,.851+.049*Math.cos(i*18+n*13));
+          for(let y of [2.786,5.678])transom(i+2,mid,y,.046,bay-.187,.171);
+        }
+        for(const X of [-bay,bay]){
+          box(post,X,2.918,.347,.105,.115,.728);
+          rail(ash,[X,2.525,.11],[X,2.871,.438],.076,.091);
+          box(metal,X,2.837,.582,.026,.164,.026);
+          lantern(X,2.521,.582,.164,1.12,true,1);
+        }
+        frame(x,z,angle);
+      }
       return;
     }
     const bay=w-.224;
@@ -958,7 +1093,7 @@ export function market(k){
     box(ash,a,5.368,1.276,.021,.56,.021);
     lantern(a,4.847,1.276,.184,1.384);
     frame(x,mid,Math.PI*.5);
-    roof(0,h,0,half*2+1.399,w+1.351,1.394,.257,1);
+    roof(0,h,0,half*2+1.399,w+1.351,1.394,.257,1,[half*2,bay]);
   }
   // A float line and corks, with an open knotted mesh slung from the
   // moorings. Both ends use the same local frame as the stair and piles.
@@ -1020,7 +1155,14 @@ export function market(k){
     for(let x=a+1;x<b-1;x+=1.428)box(foot,x-(a+b)*.5,-.071,-.29,1.409,.162,.766,.61+.16*Math.sin(x*17));
     for(let x=a+3.813;x<b-1;x+=range(7.1,13)){
       frame(x,z,side);
-      for(let j=0;j<6;j++)box(foot,0,-.312-j*.209,.128+j*.352,2.893,.573,.41,range(.68,1.139));
+      // The coping is at +10 mm and projects 93 mm. Eight 170 × 290 mm
+      // courses descend below low water, each founded on the same bed.
+      // Keep the old six random draws so changing a flight moves no houses.
+      for(let j=0;j<8;j++){
+        const top=.01-(j+1)*.17,bed=-1.82;
+        const shade=j<6?range(.68,1.139):.72+.08*Math.sin(13*x+j);
+        box(foot,0,(top+bed)/2,.093+(j+.5)*.29,2.893,top-bed,.29,shade);
+      }
       if(side&&x>11&&x<14){
         // The lower flights descend into the river. The handline is tied
         // along the outer cheek, leaving the full tread open to the quay.
@@ -1055,6 +1197,17 @@ export function market(k){
     const p=(u,h)=>[x+r*(h===1?1:.55)*Math.sin(u*tau/6),y+(h-1)*height/2,z+r*(h===1?1:.55)*Math.cos(u*tau/6)];
     for(let a=0;a<6;a++)for(let h=0;h<=1;h++)
       face(lampMat,p(a,h),p(a+1,h),p(a+1,h+1),p(a,h+1),.57+.24*Math.sin(x+y*3+j+z*.265),1/6,.5,a/6,h*.5);
+    // A cord must attach to the frame. Close both hexagonal ends with
+    // separate rolled collars and two halves of a ferrule plate.
+    for(const d of [-1,1]){
+      const h=1+d,cap=i=>{
+        const a=p(i,h);
+        a[1]+=d*.017;
+        return a
+      };
+      for(let i=0;i<6;i++)face(ash,p(i,h),p(i+d,h),cap(i+d),cap(i),.68);
+      for(const i of [0,3])face(metal,cap(i),cap(i+d),cap(i+2*d),cap(i+3*d),.72);
+    }
     return height;
   }
   function catenary(a,b,dip,ties,lit=true){
@@ -1067,7 +1220,8 @@ export function market(k){
       const [x,y,z]=l,h=.208+.096*Math.sin(j*.879);
       const radius=(across?.16:.121)+.031*Math.sin(j*1.799+a[0]);
       const size=shade(x,y-h-radius,z,radius,j);
-      box(ash,x,y-h*.5,z,.021,h+.111,.021);
+      const lead=h+radius-size*.5;
+      box(ash,x,y-lead*.5,z,.021,lead+.009,.021);
       if(j%2===0)box(post,x,y-h-radius-size*.5-.084,z,.036,.17,.039);
     }
   }
@@ -1145,9 +1299,15 @@ export function market(k){
     if(i===0||i===3||i===4)streamer(i,side*2.93,z);
     else{
       box(ash,side*2.93,3.366,-4.36,.117,.116,2.471);
-      box(ash,side*2.93,2.823,z,.021,1.085,.025);
       const n=i===1?2:3;
-      for(let j=0;j<n;j++)shade(side*2.93,3.059-(i===1?.495:.43)*j,z,i===1?.142:.137,i===1?4:j+1);
+      let high=3.366;
+      for(let j=0;j<n;j++){
+        const y=3.059-(i===1?.495:.43)*j;
+        const h=shade(side*2.93,y,z,i===1?.142:.137,i===1?4:j+1);
+        const crown=y+h*.5;
+        box(ash,side*2.93,(high+crown)*.5,z,.021,high-crown,.025);
+        high=y-h*.5
+      }
     }
   }
   // Timber crates, loading racks, cloth banners and partially covered stalls.
@@ -1222,13 +1382,13 @@ export function market(k){
   for(const [x,z,h,r,dx,dz] of [
     [10.11,16.12,.658,.127,-.137,-.062],[9.73,16.21,.418,.087,.193,-.033],
     [8.32,16.17,.299,.086,-.087,.116],[7.36,16.48,.823,.117,.076,-.24],
-    [1.18,16.39,.611,.133,.093,-.134],[-.127,16.73,.387,.083,.166,-.191],
-    [-4.212,16.24,.491,.107,-.07,.23],[-7.883,16.54,.589,.138,.158,.098],
+    [.84,16.39,.611,.133,.093,-.134],[-.127,16.73,.387,.083,.166,-.191],
+    [-4.212,16.24,.491,.107,-.07,.23],[-7.112,16.54,.589,.138,.158,.098],
     [-8.82,.43,.583,.122,.158,.098],[-10.158,.755,.277,.087,.034,-.144]
   ])pile(x,z,h,r,dx,dz);
   catenary([9.974,.443,16.061],[7.436,.587,16.24],.304,11,false);
   catenary([7.436,.587,16.24],[6.263,.92,17.882],.218,9,false);
-  catenary([1.273,.435,16.256],[.039,.141,16.539],.124,7,false);
+  catenary([.933,.435,16.256],[.039,.141,16.539],.124,7,false);
   // Two drying racks above the quay. Worn fabric is held only at the
   // corners and lifted away from the wood by the river breeze.
   const sailcloth=surface(0x754234,.93,0,'cloth');
@@ -1276,8 +1436,8 @@ export function market(k){
       if(j%5===2){
         box(post,x,.817,z-.312,.095,1.633,.093);
         box(ash,x,1.577,z-.062,.071,.08,.794);
-        box(ash,x,1.437,z+.231,.021,.325,.021);
-        shade(x,1.106,z+.231,.146,4);
+        const at=1.106+.5*shade(x,1.106,z+.231,.146,4);
+        box(ash,x,(1.577+at)*.5,z+.231,.021,1.577-at,.021);
       }
     }
   }
@@ -1305,6 +1465,8 @@ export function market(k){
         const z=length-1.045-j*1.144;
         const pane=(u,v)=>[1.433*d,v,z-d*u];
         face(litWindows[2+j],pane(-.474,1.07),pane(.474,1.07),pane(.474,2.239),pane(-.474,2.239));
+        box(ash,d*1.446,1.654,z,.052,1.17,.041);
+        for(const q of [-1,1])box(oak,d*1.452,1.654+q*.211,z,.038,.041,.954);
         panel(litWindows[2+j],d*(.326+.663*j),1.673,length-2.624,.59,1.3);
       }
       box(ash,d*1.17,2.016,length-.221,.026,.889,.026);
@@ -1332,13 +1494,29 @@ export function market(k){
       const A=[l,lo(a),1.441],B=[r,lo(b),1.441],C=[r,hi(b),1.441],D=[l,hi(a),1.441];
       face(foot,A,B,C,D,.593+.134*Math.cos(i*1.53));
       rail(slate,A,B,.196,.302);
-      rail(foot,D,C,2.88,.173);
+      // The dress stone faces the boats. Centre the barrel and coping on
+      // the axis of the two abutments, with deck edges at +/-1.44 m.
+      const rear=([u,v])=>[u,v,-1.44];
+      const centre=([u,v])=>[u,v,0];
+      rail(foot,centre(D),centre(C),2.88,.173);
+      face(foot,rear(B),rear(A),rear(D),rear(C),.55);
+      face(foot,A,rear(A),rear(B),B,.43);
+      rail(slate,rear(B),rear(A),.196,.302);
       const p=[l,hi(a)+.866,1.42],q=[r,hi(b)+.866,1.42];
       rail(slate,p,q,.116,.131);
+      rail(slate,rear(q),rear(p),.116,.131);
+      box(foot,l,hi(a)+.499,-1.42,.129,.917,.134,.71);
       box(foot,l,hi(a)+.499,1.421,.129,.917,.134,.71);
       if(i%2===0){
-        shade(l,hi(a)-.524,1.621,.159,1);
-        if(x>0&&i>1)k.lamps.push(point(l,hi(a)-.524,1.621));
+        const r=.149+.022*Math.cos(5.7*i+x),top=hi(a)-.063;
+        const hang=.214+.073*Math.sin(2.85*i+x);
+        // The bracket bears on the arched parapet, then the link drops
+        // to the crown of the shade. Never rely on emissive paper to hide a gap.
+        box(ash,l,top,1.583,.088,.09,.386);
+        box(metal,l,top-hang*.5,1.696,.026,hang,.026);
+        const y=top-hang-1.105*r*(i%4===0?1.41:.91);
+        shade(l,y,1.696,r,i);
+        if(x>0&&i>1)k.lamps.push(point(l,y,1.696));
       }
     }
     for(const s of [-1,1]){

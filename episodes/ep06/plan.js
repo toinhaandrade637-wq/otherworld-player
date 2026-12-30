@@ -84,7 +84,7 @@ export function diagram(s,mode,feet,path,walking,pending){
   c.fillStyle='#ffaf5f';c.fill();c.strokeStyle='#813f22';c.lineWidth=3;c.stroke()
  }
  c.canvas.style.cursor=mode==='walk'?'crosshair':'default';
- const p=mode==='play'?s.people:[...(s.figures?s.people:[]),feet];
+ const p=mode==='play'?(s.hidePeople?[]:s.people):[...(s.figures?s.people:[]),feet];
  p.forEach(([x,z],i)=>{
   if(mode==='play'&&i===(pending?.actor??s.moving)){
    c.beginPath();c.arc(X(x),Y(z),11,0,2*Math.PI);c.strokeStyle='#fff9d9';c.lineWidth=2;c.stroke();
@@ -94,7 +94,7 @@ export function diagram(s,mode,feet,path,walking,pending){
  });
  c.restore();
  const list=document.getElementById('cast');
- if(mode!=='play'){if(list.childElementCount)list.replaceChildren();return}
+ if(mode!=='play'||s.hidePeople){if(list.childElementCount)list.replaceChildren();return}
  if(!list.childElementCount)for(const [i,name] of cast.entries()){
   const row=document.createElement('div'),mark=document.createElement('span');
   mark.style.color=colors[i];mark.textContent='● '+name+'　';

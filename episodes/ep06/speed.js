@@ -37,7 +37,7 @@ export function speed(scene,bounce){
      p+=(1.-day)*vec3(.17,.68,1.)*3.85/(1.+dot(cool,cool));
      vec3 lamp=vec3(22.86,-.03,11.72)-w;
      p+=(1.-day)*vec3(1.,.42,.16)*.8/(.275+dot(lamp,lamp));
-     C=albedo*(base+p+lampDiffuse(lanternField(w),n));
+     C=albedo*(base+p+lampDiffuse(lanternField(w),n)+lampBounce(w+.12*n));
      #ifdef USE_COLOR
       C*=color;
      #endif

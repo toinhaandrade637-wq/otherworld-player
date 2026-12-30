@@ -12,12 +12,13 @@ function field(x,z){
 }
 const white=new T.Color(1,1,1),black=new T.Color(0,0,0)
 const atlas=new WeakMap()
+const linear=Float64Array.from({length:256},(_,i)=>i*i/65025)
 function readMap(t){
  if(!t?.image)return null
  if(atlas.get(t)?.version===t.version)return atlas.get(t)
  const im=t.image,w=im.width,h=im.height
  const data=im.data||im.getContext('2d').getImageData(0,0,w,h).data
- const tex={version:t.version,data,w,h,us:t.repeat.x*w,vs:(t.flipY?-1:1)*t.repeat.y*h}
+ const tex={version:t.version,data,w,h,pot:!(w&(w-1))&&!(h&(h-1)),us:t.repeat.x*w,vs:(t.flipY?-1:1)*t.repeat.y*h}
  atlas.set(t,tex);return tex
 }
 
@@ -32,7 +33,7 @@ export function raster(canvas){
  // Vertex stride 10. Screen xy, eye depth, UV, linear albedo RGB, normal-light, normal-up.
  let v=new Float32Array(0),Z,albedo,frame,illum,lit,shade,W,H
  let tex,threshold,mono,translucent,alpha,unlit,metal,front
- function project(g,m,model,tone,cam){
+ function project(g,m,model,tone,cam,quads,first,end){
   const attr=g.attributes,p=attr.position.array,n=attr.normal?.array,c=m.vertexColors?attr.color?.array:null,uv=attr.uv?.array
   const count=attr.position.count,stride=attr.color?.itemSize||3
   if(v.length<10*count+30)v=new Float32Array(10*count+30)
@@ -42,7 +43,11 @@ export function raster(canvas){
   const col=m.color||white,em=m.emissive||black,glow=m.emissiveIntensity||0
   const R=col.r*tone.r,G=col.g*tone.g,B=col.b*tone.b
   const leaves=m.alphaTest>0
-  for(let i=0,k=0;i<count;i++,k+=10){
+  // Street quads use four private vertices per six indices. Only indices
+  // are sorted along the bank, so a subset need not be contiguous in p.
+  const length=quads?(end-first)/6*4:count
+  for(let cursor=0;cursor<length;cursor++){
+   const i=quads?quads[first+6*(cursor>>2)]+(cursor&3):cursor,k=10*i
    const j=3*i,x=p[j],z=p[j+2]
    let y=p[j+1]
    const d=-(a[2]*x+a[6]*y+a[10]*z+a[14]),q=shade?1:1/d
@@ -75,7 +80,23 @@ export function raster(canvas){
   const qa=1/da,qb=1/db,qc=1/dc
   for(let j=top;j<=bottom;j++){
    let u=bdx*(left-x)+bdY*(j-y),w=cdx*(left-x)+cdY*(j-y)
-   for(let i=left,i0=j*W+left;i<=right;i++,i0++,u+=bdx,w+=cdx){
+   // Wide, oblique faces (especially near-plane clips) can have mostly
+   // empty bounding boxes. Solve their three half-spaces for this row,
+   // rounding outwards; the original pixel coverage test still decides.
+   let lo=0,hi=right-left
+   if(hi>48){
+    const sum=bdx+cdx
+    if(bdx>0)lo=max(lo,(-.000002-u)/bdx)
+    else if(bdx<0)hi=min(hi,(-.000002-u)/bdx)
+    if(cdx>0)lo=max(lo,(-.000002-w)/cdx)
+    else if(cdx<0)hi=min(hi,(-.000002-w)/cdx)
+    if(sum<0)lo=max(lo,(1.000002-u-w)/sum)
+    else if(sum>0)hi=min(hi,(1.000002-u-w)/sum)
+    if(lo>hi)continue
+    lo=floor(lo);hi=ceil(hi)
+    u+=lo*bdx;w+=lo*cdx
+   }
+   for(let i=left+lo,i0=j*W+i;i<=left+hi;i++,i0++,u+=bdx,w+=cdx){
     if(u<-.000001||w<-.000001||u+w>1.000001)continue
     const A=1-u-w
     const d=shade?A*da+u*db+w*dc:1/(qa*A+qb*u+qc*w)
@@ -85,14 +106,18 @@ export function raster(canvas){
     if(tex){
      const tx=floor((h*v[a+3]+f*v[b+3]+g*v[c+3])*tex.us)
      const ty=floor((h*v[a+4]+f*v[b+4]+g*v[c+4])*tex.vs)
-     ix=4*(((tx%tex.w)+tex.w)%tex.w+tex.w*(((ty%tex.h)+tex.h)%tex.h))
+     if(tex.pot)ix=4*((tx&(tex.w-1))+tex.w*(ty&(tex.h-1)))
+     else{
+      const u=tx%tex.w,vv=ty%tex.h
+      ix=4*((u<0?u+tex.w:u)+tex.w*(vv<0?vv+tex.h:vv))
+     }
      if(tex.data[ix+3]<threshold)continue
     }
     if(shade){Z[i0]=d;continue}
     const k=i0*3
     let red=h*v[a+5]+f*v[b+5]+g*v[c+5],green=h*v[a+6]+f*v[b+6]+g*v[c+6],blue=h*v[a+7]+f*v[b+7]+g*v[c+7]
     if(tex&&!mono){
-     red*=tex.data[ix]**2/65025;green*=tex.data[ix+1]**2/65025;blue*=tex.data[ix+2]**2/65025
+     red*=linear[tex.data[ix]];green*=linear[tex.data[ix+1]];blue*=linear[tex.data[ix+2]]
     }
     if(translucent){
      const opacity=alpha*(tex?tex.data[ix+3]/255:1)
@@ -126,14 +151,16 @@ export function raster(canvas){
   if(out.length>=3)tri(out[0],out[1],out[2])
   if(out.length===4)tri(out[0],out[2],out[3])
  }
- function draw(scene,cam,shadowOnly,blend=false){
+ const layer=()=>({view:new T.Matrix4(),model:new T.Matrix4()})
+ let street=layer(),sun=layer()
+ function draw(scene,cam,shadowOnly,blend=false,cache=null,stamp=''){
   translucent=blend
   shade=shadowOnly
   cam.updateMatrixWorld()
   mvp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
   bounds.setFromProjectionMatrix(mvp)
 
-  scene.traverseVisible(o=>{
+  function paint(o){
    if(!o.isMesh||shade&&!o.castShadow)return
    const g=o.geometry,m=scene.overrideMaterial||o.material
    if(!m?.visible||!g?.attributes.position||m.isShaderMaterial)return
@@ -152,17 +179,47 @@ export function raster(canvas){
     }
     sphere.copy(g.boundingSphere).applyMatrix4(model)
     if(!bounds.intersectsSphere(sphere))continue
-    project(g,m,model,tone,cam)
-    info.render.calls++;info.render.triangles+=N/3
+    let first=0,end=N
+    // Reuse the town's conservative block bounds separately for each
+    // camera. Restore the full range immediately, even on an empty pass.
+    if(!o.isInstancedMesh&&arr&&N===count*1.5&&
+       Object.hasOwn(o,'onBeforeRender')&&Object.hasOwn(o,'onAfterRender')){
+     try{
+      o.onBeforeRender(null,scene,cam)
+      first=g.drawRange.start;end=min(N,first+g.drawRange.count)
+     }finally{o.onAfterRender(null,scene,cam)}
+     if(first>=end)continue
+    }
+    project(g,m,model,tone,cam,first||end<N?arr:null,first,end)
+    info.render.calls++;info.render.triangles+=(end-first)/3
     const near=cam.near
-    for(let j=0;j<N;j+=3){
+    for(let j=first;j<end;j+=3){
      const a=10*(arr?arr[j]:j),b=10*(arr?arr[j+1]:j+1),c=10*(arr?arr[j+2]:j+2)
      if(v[a+2]<near||v[b+2]<near||v[c+2]<near){
       if(!shade&&(v[a+2]>=near||v[b+2]>=near||v[c+2]>=near))clip(a,b,c,near,count*10)
      }else tri(a,b,c)
     }
    }
-  })
+  }
+  // Cache the first static opaque batch only. Repaint people, loose props,
+  // boats, transparent layers, lamp sprites and water every frame. The sun
+  // uses a separate depth snapshot so turning people off leaves no shadows.
+  const town=cache&&scene.getObjectByName('北岸五铺 · 水门 · 对岸街坊')
+  if(!town?.visible||!town.parent?.visible){scene.traverseVisible(paint);return}
+  if(cache.town===town&&cache.stamp===stamp&&cache.view.equals(mvp)&&cache.model.equals(town.matrixWorld)){
+   Z.set(cache.depth)
+   if(!shade){albedo.set(cache.rgb);lit.set(cache.lit);illum.set(cache.light)}
+  }else{
+   town.traverseVisible(paint)
+   cache.town=town;cache.stamp=stamp;cache.view.copy(mvp);cache.model.copy(town.matrixWorld)
+   cache.depth??=new Float32Array(Z.length);cache.depth.set(Z)
+   if(!shade){
+    cache.rgb??=new Float32Array(albedo.length);cache.rgb.set(albedo)
+    cache.lit??=new Float32Array(lit.length);cache.lit.set(lit)
+    cache.light??=new Float32Array(illum.length);cache.light.set(illum)
+   }
+  }
+  scene.traverseVisible(o=>{if(o.parent!==town)paint(o)})
  }
  const curve=new Uint8ClampedArray(8192)
  for(let i=0;i<curve.length;i++){
@@ -202,11 +259,13 @@ export function raster(canvas){
   if(shadowMap.needsUpdate&&!moving){
    shadow.position.set(-13,29,15);shadow.lookAt(12,0,2)
    W=H=size;Z=sunZ;Z.fill(Infinity)
-   draw(scene,shadow,true)
+   draw(scene,shadow,true,false,sun,mono)
    shadowMap.needsUpdate=false
   }
   W=canvas.width;H=canvas.height;Z=cameraZ;Z.fill(Infinity)
-  draw(scene,cam,false);if(!mono)draw(scene,cam,false,true)
+  // Bound extra scratch space to 48 MiB. Larger views render directly.
+  draw(scene,cam,false,false,!moving&&W*H<=2097152?street:null,`${mono}/${day}/${s.closed}`)
+  if(!mono)draw(scene,cam,false,true)
   const pix=frame.data,N=W*H
   const m=light.multiplyMatrices(shadow.matrixWorldInverse,cam.matrixWorld).elements
   const e=cam.matrixWorld.elements,ox=e[12],oy=e[13],oz=e[14]
@@ -315,9 +374,9 @@ export function raster(canvas){
    ratio=q
    const w=max(1,floor(width*q)),h=max(1,floor(height*q))
    if(frame&&w===canvas.width&&h===canvas.height)return
-   canvas.width=w;canvas.height=h
+   canvas.width=w;canvas.height=h;street=layer()
    frame=context.createImageData(w,h);mirror=new Uint8ClampedArray(4*w*h)
    cameraZ=new Float32Array(w*h);lit=new Float32Array(w*h)
    albedo=new Float32Array(3*w*h);illum=new Float32Array(w*h)
-  },dispose(){v=Z=lit=albedo=illum=frame=cameraZ=mirror=null},forceContextLoss(){}}
+  },dispose(){v=Z=lit=albedo=illum=frame=cameraZ=mirror=street=sun=null},forceContextLoss(){}}
 }

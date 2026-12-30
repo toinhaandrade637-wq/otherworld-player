@@ -57,3 +57,45 @@ aside{left:22px;top:175px;width:min(480px,91vw);padding:14px;max-height:60vh;ove
  #plan:has(#cast:not(:empty)) #diagram{grid-area:3/1/4/2}
  #plan:has(#cast:not(:empty)) #cast{grid-area:3/2/4/3;line-height:1.85}
 }
+
+/* Optical controls stay with the actor and sound switches in both hosts. */
+#imagePanel summary{display:flex;align-items:center;gap:7px;min-height:39px;padding:7px 14px;list-style:none;font-size:13px;cursor:pointer;border:1px solid #ffedca40;border-radius:24px;background:#0d1d28db;backdrop-filter:blur(12px)}
+#imagePanel summary::-webkit-details-marker{display:none}
+#imagePanel summary:after{content:"";width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin-top:-3px}
+#imagePanel[open] summary:after{transform:rotate(225deg);margin-top:3px}
+#imagePanel[open] summary{color:#ffda9e;border-color:#b99a69}
+.optics{position:absolute;right:0;top:calc(100% + 8px);width:min(284px,94vw);padding:14px;overflow:auto;max-height:min(64vh,320px);border:1px solid #eac18c42;border-radius:15px;box-shadow:0 12px 36px #04131f5c;background:#0e1c26f2;backdrop-filter:blur(16px);font-size:12px;font-variant-numeric:tabular-nums;color:#bed0d5}
+.ruler,.levels,.lighting,#metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.ruler{grid-template-columns:auto 1fr;text-align:right;margin-bottom:12px}
+.ruler strong{color:#ffe0ad;font-size:18px;letter-spacing:.04em}
+.levels{grid-template-columns:repeat(4,1fr);margin-bottom:6px}
+#appearance .optics button{font-size:12px;min-height:35px;padding:5px;border-radius:8px;letter-spacing:0}
+#appearance .optics button[aria-pressed=true]{background:#58412d}
+kbd{margin-left:4px;opacity:.7;font:11px monospace}
+#metrics{margin:12px 0 0;gap:3px;padding-top:9px;border-top:1px solid #ecd8b22e}
+#metrics dd{margin:0;text-align:right;color:#fff3dc}
+.embedded body:not(.active) .optics{left:0;right:auto}
+@media(max-width:970px){body:not(.active) .optics{right:auto;left:0}}
+@media(max-width:720px),(max-height:510px){
+ #imagePanel summary{min-height:33px;font-size:12px;padding:5px 10px}
+ .optics,.embedded body.active .optics{left:0;right:auto;max-height:calc(100dvh - 168px)}
+ .embedded .optics{max-height:calc(100dvh - 209px)}
+ .embedded body.active .optics{max-height:calc(100dvh - 254px)}
+}
+@media(max-height:510px){
+ #appearance #imagePanel .optics{position:fixed;top:8px;bottom:auto;left:auto;right:10px;max-height:calc(100dvh - 16px)}
+}
+@media(max-width:350px){#appearance{gap:4px}#appearance>button{padding-inline:7px}}
+
+/* Keep the irreversible branch distinct from the playback controls. */
+#row .defer{border-color:#e6a58163;color:#f9c297;background:#211c1ae6}
+#row .defer.confirm{border-color:#ffb58e;color:#fff2e3;background:#7b362a}
+#row .defer:hover{background:#824436}
+#score{font-variant-numeric:tabular-nums}
+#meter{max-width:min(96vw,490px)}
+@media(max-width:720px){#meter{max-width:calc(100vw - 20px)}#score{font-size:10px}#row button{padding-inline:9px}}
+
+#retryCPU{position:absolute;inset:auto auto max(24px,8vh) 50%;transform:translateX(-50%);white-space:nowrap}
+@media(max-height:440px){#retryCPU{bottom:9px;min-height:29px}}
+
+@media(min-height:660px){#imagePanel .optics{max-height:min(63dvh,390px)}}

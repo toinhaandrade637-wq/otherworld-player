@@ -29,12 +29,33 @@ export function basketPosition(s){
 // Locked watch sequence. No free movement until the handover is over.
 // Walk in from the west, then back away with the catch in hand. The last
 // customer carries the shallow wicker insert, leaving the brass pan behind.
+// Sales have their own clock. Pausing the hourglass cannot return a fish,
+// move a buyer back to their starting mark or replay a completed purchase.
+const deliveries=[[2,60.75],[0,91],[1,124.6]];
+export function tradeClock(s,dt=0){
+ let elapsed=s.tradeTime||0;
+ for(const [,start] of deliveries){
+  if(elapsed>=start-3.34&&elapsed<start+4.45){
+   elapsed=Math.min(elapsed+dt,start+4.45);break
+  }
+ }
+ return Math.max(elapsed,s.watch||0)
+}
+export function soldCount(s){
+ const t=tradeClock(s);
+ let count=0;
+ for(const [,start] of deliveries)if(t>start)count++;
+ return Math.max(count,s.sold||0)
+}
+// Rendering a customer and transferring ownership are independent.
 export function fishSale(s){
- if(!s.watching||s.hidePeople)return null;
+ if(s.hidePeople)return null;
+ const elapsed=tradeClock(s);
+ if(!elapsed)return null;
  const ramp=x=>{const u=Math.min(1,Math.max(0,x));return u*u*(3-2*u)};
- for(const [item,start] of [[2,60.75],[0,91],[1,124.6]]){
-  const t=s.watch-start;
-  if(t< -3.34||t>=4.45)continue;
+ for(const [item,start] of deliveries){
+  const t=elapsed-start;
+  if(t< -3.34||elapsed>=start+4.45)continue;
   const last=item===1,enter=1-ramp((t+3.34)/2.64),exit=ramp((t-1.3)/3.15);
   const position=[(last?20.37:20.24)-2.72*(enter+exit),-4.02+.96*enter+1.27*exit];
   const stride=2.88*(1-enter)+3.003*exit,turn=ramp((t-1.29)/1.26);
@@ -45,8 +66,9 @@ export function fishSale(s){
  return null
 }
 export function scaleSeat(s){
- const f=Math.max(0,Math.min(1,((s.watch||0)-54)/6));
- const end=Math.max(0,Math.min(1,((s.watch||0)-178)/2));
+ const market=tradeClock(s);
+ const f=Math.max(0,Math.min(1,(market-54)/6));
+ const end=Math.max(0,Math.min(1,(market-178)/2));
  return [21.62+.56*f+.54*end,-3.67+.3*f+.37*end]
 }
 const fraction=(s,id,seconds)=>{
@@ -73,7 +95,7 @@ function furniture(x,z,s,ignore){
  if(!s.hideSeat&&touchesStool(x,z,seat(s)))return false;
  if(x>21&&x<23.3){
   const p=scaleSeat(s);
-  if(!(ignore===5&&s.watch>=54&&s.watch<180)&&touchesStool(x,z,p))return false
+  if(!(ignore===5&&tradeClock(s)>=54&&tradeClock(s)<180)&&touchesStool(x,z,p))return false
  }
  if(s.loan!==2){
   if(x>3&&x<4.3&&Math.hypot(x-basketHome[0],z-basketHome[1])<.57)return false
@@ -184,8 +206,8 @@ export const tours=[
 // directed tour paths. Revealing the cast must never relocate a visitor.
 export const marks=[[-1.16,-3.54],[4.62,-.33],[12.1,-1.61],[15.37,4.53],[20.09,4.51],[26.77,-2.34]];
 export const standAngles=[2.31,-1.37,2.45,-.84,.86,2.5];
-export function placeVisitors(feet){
- const people=marks.map(p=>p.slice());
+export function placeVisitors(feet,sites=marks){
+ const people=sites.map(p=>p.slice());
  if(!feet)return people;
  for(let i=0;i<people.length;i++){
   const [x,z]=people[i];
@@ -194,7 +216,7 @@ export function placeVisitors(feet){
   for(let n=0;n<3&&!set;n++)for(let k=0;k<16;k++){
    const a=Math.PI*k/8,step=.73+.24*n;
    const candidate=[x+step*Math.cos(a),z+step*Math.sin(a)];
-   if(dist(candidate,feet)>.66&&legal(...candidate,{people},i)){
+   if(dist(candidate,feet)>.66&&clear(people[i],candidate,{people},i)){
     people[i]=candidate;set=true;break
    }
   }

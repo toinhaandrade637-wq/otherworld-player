@@ -129,7 +129,7 @@ export function fleet(k) {
     hoop(p,cord,x-.014,y+.042,z,r-.026,.015,18)
     rope(p,[x-r,y+.025,z],[x-r-.25,y+.018,z+.19],.009,.014,5)
   }
-  function lamp(p,x,y,z,scale=1,near=true) {
+  function lamp(p,x,y,z,scale=1,near=true,hanging=true) {
     const f=group(p,x,y,z)
     f.scale.setScalar(scale)
     cyl(f,fire,0,0,0,.136,.13,.31,12)
@@ -145,8 +145,10 @@ export function fleet(k) {
         rod(f,cedar,[.137*cos(a),-.156,.137*sin(a)],[.137*cos(a),.156,.137*sin(a)],.0048,5)
       }
       for(const yy of [-.15,.15]) hoop(f,timber,0,yy,0,.136,.006,12)
-      cyl(f,vermilion,0,-.316,0,.011,.019,.151,8)
-      ball(f,brass,0,-.264,0,.028,.028,.028,8)
+      if(hanging){
+        cyl(f,vermilion,0,-.316,0,.011,.019,.151,8)
+        ball(f,brass,0,-.264,0,.028,.028,.028,8)
+      }
     }
     const haze=glow(f,0,0,0,1.76,'#ff913b',.45)
     haze.material.toneMapped=false
@@ -296,6 +298,7 @@ export function fleet(k) {
       }
       for(let i=1;i<8;i++) curve(p,timber,u=>space(u,i/8,.006),5,.015)
     }
+    return space
   }
   // Tied-back sailcloth. Kept completely clear of the deck opening.
   function curtain(p,x,z,inset) {
@@ -326,7 +329,7 @@ export function fleet(k) {
     const p=group(base,0,0,3.8)
     p.name='离港客船 · 同一扇窗'
     hull(p,7,3.6,1.67,[-1,1],true)
-    canopy(p,0,.47,4.22,2.96,2.21,.52,cover)
+    const roof=canopy(p,0,.47,4.22,2.96,2.21,.52,cover)
     for(const z of [-.6,1.64]) {
       box(p,pitch,0,.367,z,3.4,.734,.087)
       for(let i=0;i<10;i++) {
@@ -338,7 +341,7 @@ export function fleet(k) {
         box(p,Math.abs(x)>1.6?pole:lacquer,x,1.182,z,.091,2.357,.106)
         if(Math.abs(x)>1.6) {
           box(p,brass,x,.756,z,.101,.033,.132)
-          rod(p,timber,[x,2.001,z],[Math.sign(x)*2.04,2.208,z],.045)
+          rod(p,timber,[x,2.114,z],[Math.sign(x)*1.972,2.319,z],.045)
         }
       }
       for(const x of [-1.435,-.9175,0,.9175,1.435]) {
@@ -357,12 +360,12 @@ export function fleet(k) {
       box(p,keel,0,2.385,z,3.918,.047,.145)
     }
     for(const x of [-1.696,1.696]) {
-      box(p,timber,x,2.106,.5,.139,.16,2.34)
+      box(p,timber,x,2.19,.5,.139,.16,2.34)
       curtain(p,x,-.6,.058)
       curtain(p,x,1.64,-.023)
       rod(p,iron,[x,2.174,.5],[x,2.724,.5],.014)
       lamp(p,x*.781,2.237,1.204,.72)
-      rod(p,cord,[x*.781,2.392,1.204],[x*.781,2.473,1.204],.013)
+      rod(p,cord,[x*.781,2.405,1.204],roof(.5+x*.781/4.22,.75),.013)
     }
     coil(p,3.354,.004,1.585,.11)
     paddle(p,[-3.12,.162,1.742],[-.517,.109,1.745])
@@ -404,6 +407,8 @@ export function fleet(k) {
       rope(p,[x,2.185,-.177],[x,2.252,1.22],.032,.012)
     }
     box(p,keel,0,2.133,1.203,2.63,.093,.104)
+    // Cross rail between the two cantilevers carries the lamp and shingle.
+    rod(p,timber,[-1.22,2.16,.588],[1.22,2.16,.588],.033)
     const sunshade=(u,v)=>[(u-.5)*2.89,
       2.204+.091*v-.077*sin(u*pi)+.018*sin(u*12*pi)*v+.034*sin(v*pi)*cos(u*13+s),
       .056+v*1.38]
@@ -443,7 +448,7 @@ export function fleet(k) {
     box(p,keel,0,.723,.68,1.998,.126,.557)
     for(let i=0;i<3;i++)box(p,i%2?timber:worn,0,.798,.68+(i-1)*.196,2.096,.072,.19)
     for(const d of [-1,1])box(p,cedar,0,.784,.68+d*.293,2.105,.049,.014)
-    rod(p,cord,[-.915,2.14,.611],[-.915,1.903,.611],.01)
+    rod(p,cord,[-.915,2.16,.611],[-.915,1.903,.611],.01)
     lamp(p,-.915,1.69,.611,.906)
     box(p,timber,.86,1.715,.556,.403,.582,.045)
     face(p,s<0?'试秤':'绘图',.86,1.715,.529,.306,.507)
@@ -473,16 +478,18 @@ export function fleet(k) {
   cyl(balance,iron,0,.136,0,.069,.109,.121)
   cyl(balance,brass,0,.374,.047,.037,.045,.395)
   for(const y of [.215,.41,.482])cyl(balance,iron,0,y,.047,.046,.046,.023)
-  rod(balance,brass,[0,.533,-.143],[0,.533,.098],.039)
+  // Ø60 axle and Ø67 end fit the 74 mm bore of the removable shim.
+  rod(balance,brass,[0,.533,-.143],[0,.533,.098],.03)
   const beam=move(group(balance,0,.533,0))
   box(beam,brass,0,0,0,1.063,.037,.043)
   box(beam,keel,0,0,-.025,.951,.013,.008)
   rod(beam,brass,[0,.025,0],[0,.165,0],.011)
   ball(beam,vermilion,0,.174,0,.021,.026,.021)
   const shim=move(group(balance,0,.533,-.106))
+  shim.name='试秤 · 可翻垫片'
   ring(shim,brass,0,0,0,.051,.014,16)
   box(shim,vermilion,0,.057,0,.042,.025,.023)
-  rod(balance,iron,[0,.533,-.164],[0,.533,-.139],.044,18)
+  rod(balance,iron,[0,.533,-.164],[0,.533,-.139],.0335,18)
   box(balance,brass,0,.533,-.166,.051,.009,.008)
   // Contrasting faces on the removable shim, marked with a small red tab.
   ring(shim,iron,0,0,.013,.053,.011,24)
@@ -532,7 +539,7 @@ export function fleet(k) {
   // Ink on both sides of the same folded sheet, with the old table,
   // dream stall and the two gangways in the exact order of the walk.
   function drawMap(back) {
-    const page=document.createElement('canvas'),c=page.getContext('2d')
+    const page=document.createElement('canvas'),c=page.getContext('2d',{willReadFrequently:true})
     page.width=1408;page.height=848
     c.fillStyle='#f4d499';c.fillRect(0,0,1408,848)
     const dark='#462c1c',blue='#5d7369',red='#9d3120'
@@ -610,6 +617,27 @@ export function fleet(k) {
     chart.add(inks)
   }
   drawMap(false);drawMap(true)
+  chart.name='绘图 · 双面渡口图'
+  // Sample both actual skins after their local UV-facing transforms.
+  // The lowest point moves across the folded paper as the sheet turns.
+  const profile=[],vertex=new T.Vector3()
+  for(const skin of chart.children){
+    skin.updateMatrix()
+    const pos=skin.geometry.attributes.position
+    for(let i=0;i<pos.count;i++){
+      vertex.fromBufferAttribute(pos,i).applyMatrix4(skin.matrix)
+      profile.push(vertex.y,vertex.z)
+    }
+  }
+  function turnChart(angle){
+    if(chart.userData.angle===angle)return
+    const c=cos(angle),s=sin(angle)
+    let low=Infinity
+    for(let i=0;i<profile.length;i+=2)low=Math.min(low,c*profile[i]-s*profile[i+1])
+    chart.rotation.x=angle
+    chart.position.y=(.798+.072/2)-mapDesk.position.y-low
+    chart.userData.angle=angle
+  }
   for(let j=0;j<3;j++) {
     const x=-.479-j*.079
     rod(mapDesk,paper,[x,.039,-.206],[x,.039,.206],.039,16)
@@ -673,7 +701,9 @@ export function fleet(k) {
       box(p,pole,edge,.455,1,.173,4.41,.191)
       for(const z of [.937,1.063])box(p,brass,s*.677,1.146,z,.071,2.277,.025)
       for(const y of [.091,2.239,2.611])box(p,iron,edge,y,1,.2,.084,.23)
-      rod(p,timber,[edge,2.007,1],[s*.426,2.293,1],.052)
+      // Knees flank the descending leaf, leaving the whole throat clear
+      // through 2.10 m. A brace in the centre would foul a moving shutter.
+      for(const z of [.88,1.12])rod(p,timber,[edge,2.109,z],[s*.426,2.315,z],.052)
     }
     box(p,pitch,0,2.471,1,1.793,.416,.433)
     for(const z of [.754,1.246]) {
@@ -688,7 +718,7 @@ export function fleet(k) {
     const slats=move(new T.InstancedMesh(new T.BoxGeometry(),timber,14))
     p.add(slats)
     slats.frustumCulled=false
-    const lower=move(box(p,iron,0,2.276,1,1.331,.091,.107))
+    const lower=move(box(p,iron,0,2.276,1,1.331,.091,.097))
     const matrix=new T.Matrix4()
     return q=>{
       const depth=2.23*q
@@ -710,7 +740,7 @@ export function fleet(k) {
   const gauge=group(base,4.5,0,.25)
   gauge.name='水尺 · 开市 −1.25 至闭市 −0.36'
   const signal=lit(0xff572b,2)
-  box(gauge,pole,0,.006,.041,.281,3.44,.197)
+  box(gauge,pole,0,-.206,.041,.281,3.016,.197)
   for(const d of [-1,1]) {
     const z=.041+d*.104
     for(const yy of [0,1.552]) {
@@ -731,7 +761,11 @@ export function fleet(k) {
   }
   box(gauge,pitch,0,1.322,.041,.542,.062,.428)
   box(gauge,keel,0,1.374,.041,.465,.045,.332)
-  lamp(gauge,0,1.603,.041,.846)
+  // A seated signal lamp has no hanging tassel or post inside the shade.
+  lamp(gauge,0,1.603,.041,.846,true,false)
+  for(const d of [-1,1])for(const side of [-1,1])
+    box(gauge,keel,d*.195,1.609,.041+side*.131,.027,.424,.027)
+  for(const y of [1.399,1.813])cyl(gauge,brass,0,y,.041,.081,.081,.019,12)
   box(gauge,keel,0,1.846,.041,.573,.05,.453)
   const pointer=move(group(gauge))
   box(pointer,brass,0,0,-.131,.481,.034,.019)
@@ -1060,7 +1094,9 @@ export function fleet(k) {
   const boatTypes=[skiff(cover),skiff(keel)]
 
   const floaters=[
-    [-22,5.3,.12,1],[-6.3,13.682,-.189,.936],[3.64,13.97,.713,.855],
+    // Leave clear water between the angled stern and the submerged steps
+    // at x=2.604 even at the bottom of the roll on the opening tide.
+    [-22,5.3,.12,1],[-6.3,13.682,-.189,.936],[3.64,11.84,.713,.855],
     [24.4,12.75,-.177,1],[34.61,6.547,pi-.087,.782],[46.611,11.158,-.12,.843]
   ].map(([x,z,a,r],i)=>{
     const b=i===3?tender():boatTypes[i%2].clone()
@@ -1117,23 +1153,27 @@ export function fleet(k) {
       gates.forEach((gate,i)=>gate(clamp(down-i)))
       lastGate=down
     }
-    const trim=s.repaired?ease('repair',1.07,.41):0
+    const trim=s.repaired?ease('repair',.76,.76):0
     const tilt=.193*(1-trim)*cos(trim*7.85)
     beam.rotation.z=tilt
-    const turn=s.repaired?ease('repair',.76):0
-    shim.position.z=-.106-.21*sin(pi*turn);shim.rotation.y=turn*pi
+    // Pull clear of the pin before flipping, then return coaxially.
+    // Pure scene only changes rendering. No elapsed time is consumed.
+    const pull=s.repaired?ease('repair',.23)-ease('repair',.23,.53):0
+    const turn=s.repaired?ease('repair',.30,.23):0
+    shim.position.z=-.106-.21*pull;shim.rotation.y=turn*pi
+    shim.visible=!s.hidePeople||pull===0
     pans.forEach((pan,j)=>{
       const dx=(j===0?-1:1)*.483
       pan.position.set(dx*cos(tilt),.533+dx*sin(tilt),0)
     })
     const leaf=s.maps?ease('maps',1.08):0
-    chart.rotation.x=leaf*pi;chart.position.y=.006+.224*sin(pi*leaf)
+    turnChart(leaf*pi)
     const here=(i,x)=>!s.people||Math.hypot(s.people[i][0]-x,s.people[i][1]-5.21)<.76
-    wages.visible=trim===1&&here(3,14)
-    sales.visible=s.maps?here(4,21):!s.started||s.index>=9
+    wages.visible=trim===1&&here(3,14)&&(!s.coins||s.coins[3]>=10)
+    sales.visible=s.maps?here(4,21)&&(!s.coins||s.coins[4]>=10):!s.started||s.index>=9
     sales.count=leaf===1?10:9
     // After the map changes hands the buyer takes it away.
-    chart.visible=!s.maps||here(4,21)
+    chart.visible=!s.maps||(s.action==='maps'&&here(4,21)&&(!s.hidePeople||leaf===0||leaf===1))
     floaters.forEach((b,i)=>{
       b.position.y=water+.481*b.scale.x+.023*sin(.767*t+i)
       b.rotation.x=.021*sin(.574*t+i*2.5)

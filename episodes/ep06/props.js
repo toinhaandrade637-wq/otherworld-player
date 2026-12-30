@@ -1,4 +1,4 @@
-import {fishSale} from './route.js';
+import {fishSale,soldCount} from './route.js';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
 
 // EP06 / A21. Shop interiors. All horizontal document graphics face a visitor on +Z.
@@ -25,7 +25,7 @@ export function props(k) {
   };
   const print=(w,h,paint)=>{
     const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-    const c=canvas.getContext('2d'),map=new T.CanvasTexture(canvas);
+    const c=canvas.getContext('2d',{willReadFrequently:true}),map=new T.CanvasTexture(canvas);
     map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
     const material=new T.MeshStandardMaterial({map,roughness:.87,side:T.DoubleSide});
     const update=(...args)=>{paint(c,...args);map.needsUpdate=true};
@@ -80,8 +80,28 @@ export function props(k) {
   const tea=mat('#5d3018',.092,.12),umber=mat('#523726',.29,0,'bronze'),
     rush=mat('#9e7547',.88,0,'cloth'),celadon=mat('#536c64',.18,.06);
   const shapes=new Map(),ceramicGlaze=new Map();
+  // Unlit material channels. A periodic layer of throwing marks crosses
+  // individual pinholes. Red is relief/AO, green is local roughness.
+  function firedSurface(blown){
+    const w=256,h=128,px=new Uint8Array(w*h*4);
+    let seed=blown?182311:40871;
+    const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const u=i/w*TAU,v=j/h*TAU,idx=(i+j*w)*4;
+      const drag=Math.sin(v*(blown?6:31)+.41*Math.sin(3*u+v)+.17*Math.sin(7*u-v));
+      const oxide=Math.sin(u*7+v*3)*Math.sin(11*v-u*2);
+      const pit=random()<(blown?.0014:.006)?1:0;
+      const relief=Math.round(208+(blown?4:14)*drag+8*oxide-71*pit+7*random());
+      px[idx]=relief;px[idx+1]=Math.min(252,144+26*drag+37*oxide+65*pit+16*random());
+      px[idx+2]=relief;px[idx+3]=255;
+    }
+    const m=new T.DataTexture(px,w,h);
+    m.generateMipmaps=true;m.minFilter=T.LinearMipmapLinearFilter;m.magFilter=T.LinearFilter;
+    m.wrapS=m.wrapT=T.RepeatWrapping;m.needsUpdate=true;return m
+  }
+  const clayMap=firedSurface(false),blownMap=firedSurface(true);
   // Glaze crazing and pinholes stay fixed to the clay as the object turns.
-  // The same thin lines scatter the reflection as well as darkening the glaze.
+  // A separate relief map breaks up specular reflections on the glaze.
   const crazing=print(384,256,c=>{
     c.fillStyle='#faf7ed';c.fillRect(0,0,384,256);
     for(let i=0;i<490;i++){
@@ -89,7 +109,7 @@ export function props(k) {
       c.fillStyle=i%5?'#8b562917':'#462a1a51';
       c.beginPath();c.ellipse(u,v,.3+i%4*.28,.3+i%5*.42,i,0,TAU);c.fill();
     }
-    c.strokeStyle='#453b3148';c.lineWidth=.74;
+    c.strokeStyle='#453b3125';c.lineWidth=.54;
     for(let i=0;i<16;i++)for(let j=0;j<13;j++){
       const point=(x,y)=>[24*x+7*Math.sin(y*14+x*7),21*y+8*Math.cos(x*47+y*9)];
       c.beginPath();c.moveTo(...point(i,j+1));c.lineTo(...point(i,j));
@@ -112,9 +132,9 @@ export function props(k) {
       for(let i=0;i<p.count;i++){
         const u=i%profile.length,inner=u>=(kind==='bowl'?10:13);
         const a=Math.atan2(p.getX(i),p.getZ(i)),height=p.getY(i);
-        const thickness=.64+.23*Math.cos(a-1.08)+.063*Math.sin(a*4+height*13);
+        const thickness=.98+.071*Math.sin(a*4+height*13)+.046*Math.cos(7*a-height*25);
         const band=kind==='bowl'&&u===7||kind==='pot'&&u===11;
-        const l=band?1.21:thickness*(inner?.57:.94)*(.47+.6*height);
+        const l=band?1.13:thickness*(inner?.91:.97)*(.69+.35*height);
         color.setXYZ(i,l,l*(.89+.16*height),l*(.81+.24*height))
       }
       geo.setAttribute('color',color);
@@ -123,16 +143,17 @@ export function props(k) {
     if(!ceramicGlaze.has(m)){
       const toned=m.clone();toned.vertexColors=true;
       toned.map=crazing.material.map;
-      toned.bumpMap=toned.map;toned.bumpScale=.00018;
-      toned.roughnessMap=bronze.roughnessMap;toned.roughness=.46+m.roughness*.29;
+      toned.bumpMap=clayMap;toned.bumpScale=.00031;
+      toned.roughnessMap=clayMap;toned.roughness=.32+m.roughness*.5;
+      toned.aoMap=clayMap;toned.aoMapIntensity=.38;toned.metalness=0;
       toned.normalMap=null;ceramicGlaze.set(m,toned)
     }
     const o=add(g,ceramicGlaze.get(m),shapes.get(kind),x,y,z);
     o.rotation.y=3.4*Math.sin(x*78+z*17+r*49);o.scale.set(r,h,r);return o
   }
   const biscuit=mat('#896044',.827,0,'paper');
-  function bowl(g,x,y,z,r=.105,m=china){
-    ao(g,x,y,z,r*2.81);
+  function bowl(g,x,y,z,r=.105,m=china,nested=false){
+    if(!nested)ao(g,x,y,z,r*2.81);
     thrown(g,m,x,y,z,r,r,'bowl',[[0,0],[.44,0],[.44,.13],[.53,.16],[.76,.34],
       [.9,.56],[1,.81],[.989,.845],[.946,.84],[.86,.58],[.68,.35],[.48,.23],[.33,.2],[0,.2]],28);
     const pigment=m===china?cobalt:umber;
@@ -200,7 +221,13 @@ export function props(k) {
   function teaCup(g,x,y,z,r,m=glaze){
     bowl(g,x,y,z,r,m);
     C(g,tea,x,y+.559*r,z,.844*r,.8*r,.018*r,24);
-    horizontal(g,umber,x,y+.567*r,z,.843*r,.012*r,24)
+    horizontal(g,umber,x,y+.567*r,z,.843*r,.012*r,24);
+    // Brew fragments ride the meniscus, including a short broken stem.
+    for(let i=0;i<3;i++){
+      const a=x*4+z*8+2.43*i;
+      const leaf=F(g,blackwood,x+.43*r*Math.sin(a),y+.568*r,z+.43*r*Math.cos(a),.14*r,.008*r,.043*r,8);
+      leaf.rotation.y=a+.71;
+    }
   }
   function brushes(g,x,z,y=.9){
     ao(g,x,y,z,.335);
@@ -227,7 +254,7 @@ export function props(k) {
   // facade planks keep the rougher relief used by the surrounding buildings.
   const topBoards=[oak,chestnut].map((m,i)=>{
     const q=m.clone();q.roughness=i?.754:.734;q.normalScale.setScalar(.254);
-    q.bumpScale=.0009;return q
+    q.color.multiply(new T.Color(.84,1.025,1.13));q.bumpScale=.0009;return q
   });
   function counter(g,dining=false){
     const y=dining?.777:.9;
@@ -481,7 +508,7 @@ export function props(k) {
     C(d,ink,.516,.026,.012,.087,.08,.052,20);
     horizontal(d,bronze,.516,.049,.012,.085,.005);
     C(d,cobalt,.516,.053,.012,.066,.066,.002,20);
-    const resting=live(d,0,0,0);
+    const resting=live(d,0,0,0);resting.name="票簿 · 搁笔";
     R(resting,oak,[.662,.065,-.084],[.416,.065,.144],.012);
     R(resting,brass,[.433,.065,.128],[.416,.065,.144],.0128);
     R(resting,cobalt,[.416,.065,.144],[.399,.065,.158],.008);
@@ -497,8 +524,8 @@ export function props(k) {
     }
     let prior;
     return s=>{
-      resting.visible=s.hidePeople||(s.greeting==null||s.greeting>=2.97)&&!(s.pose>=0&&s.actionTime<1.2&&['joint','sign'].includes(s.action));
-      const stroke=(s.action==='joint'||s.action==='sign')&&!s.hidePeople&&s.pose>=0?
+      resting.visible=(s.greeting==null||s.greeting>=2.97)&&!(s.pose>=0&&s.actionTime<1.2&&['joint','sign'].includes(s.action));
+      const stroke=(s.action==='joint'||s.action==='sign')&&s.pose>=0?
         Math.min(10,Math.floor(s.actionTime*9.1)):10;
       const state=[s.names?.join(),s.loan,s.promise,s.closed,stroke].join('/');
       if(prior!==state){register.update(s,stroke);prior=state}
@@ -545,8 +572,14 @@ export function props(k) {
         B(place,rush,a*(.292+gap),.005,0,.004,.001,.376)
     }
     const floor=i===1?0:.004;
-    bowl(place,0,floor,0,.111,i===2?glaze:china);
-    if(i===1)bowl(place,.008,.052,0,.103,glaze);
+    if(i===1){
+      const lower=group(place),upper=group(place);
+      lower.name='茶席 · 底碗';upper.name='茶席 · 叠碗';
+      bowl(lower,0,floor,0,.111,china);
+      // Contact at the foot of the off-centre bowl measured against the
+      // faceted interior (including the fired clay's out-of-round rim).
+      bowl(upper,.008,.02633141879,0,.103,glaze,true);
+    }else bowl(place,0,floor,0,.111,i===2?glaze:china);
     if(i!==1){
       B(place,celadon,.186,.013,.059,.059,.018,.016);
       for(const d of sides){
@@ -560,7 +593,7 @@ export function props(k) {
   }
   // A folded and often re-opened inventory from the former dining hall.
   // Each loose sheet is lifted slightly at its handled corners.
-  const scraps=group(food,.289,.777,-4.793);
+  const scraps=group(food,.289,.777,-4.793);scraps.name='茶席 · 旧物单';
   const inventory=print(420,270,c=>{
     fibre(c,420,270);
     lettering(c,22,'#4e3422');c.fillText('旧 物 单',210,39);
@@ -572,14 +605,38 @@ export function props(k) {
     }
     seal(c,315,190,'旧',28)
   });
+  function stock(top,nx,ny,thickness){
+    const a=top.attributes.position,uv=top.attributes.uv,n=a.count;
+    const g=new T.BufferGeometry(),xyz=[],st=[],ix=Array.from(top.index.array);
+    for(let side=0;side<2;side++)for(let i=0;i<n;i++){
+      xyz.push(a.getX(i),a.getY(i),a.getZ(i)+(1-side)*thickness);
+      st.push(side?.02:uv.getX(i),side?.05:uv.getY(i))
+    }
+    for(let i=0;i<top.index.count;i+=3)ix.push(n+ix[i+2],n+ix[i+1],n+ix[i]);
+    const edge=(i,j)=>ix.push(i,n+i,n+j,i,n+j,j);
+    const pitch=nx+1;
+    for(let x=0;x<nx;x++){edge(x+1,x);edge(x+ny*pitch,x+1+ny*pitch)}
+    for(let y=0;y<ny;y++){
+      edge(y*pitch,(y+1)*pitch);
+      edge((y+1)*pitch+nx,y*pitch+nx)
+    }
+    g.setIndex(ix);
+    g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(st,2));
+    g.computeVertexNormals();return g
+  }
   inventory.update();ao(scraps,0,0,0,.548,.315);
   for(let j=0;j<4;j++){
     const geo=leaf(14,9,(u,v)=>{
       const fold=.0044*Math.exp(-Math.abs(u-.5)*38);
       const edge=(2*u-1)**8*(.0056+.0049*Math.sin(v*8+u*4));
-      return [(.418+.002*Math.cos(v*57))*(u-.5),.25*(.5-v),edge+fold+.0023*Math.cos(8*v)]
+      return [(.418+.002*Math.cos(v*57))*(u-.5),.25*(.5-v),j===3?edge+fold:0]
     });
-    const page=add(scraps,j===3?inventory.material:j===2?flax:paper,geo,.009*(j-1),.0032+.002*j,.005*j);
+    geo.computeBoundingBox();
+    const page=j===3?
+      add(scraps,inventory.material,stock(geo,14,9,.00037),.003*(j-1),.00037*j-geo.boundingBox.min.z,.002*j):
+      B(scraps,j===2?flax:paper,.003*(j-1),(.5+j)*.00037,.002*j,.418,.250,.00037);
+    geo.dispose();
     page.rotation.set(-PI/2,0,[.05,-.12,.09,-.066][j])
   }
   bundle(food,-.809,.777,-5.211,-.105,flax);
@@ -626,7 +683,8 @@ export function props(k) {
   // Glass has a thick rolled lip and a second, offset liquid meniscus. Do not
   // use a second scene render or a fixed camera-facing plate for the memory.
   const glass=new T.MeshStandardMaterial({
-    color:'#64847c',roughness:.163,metalness:.087,transparent:true,opacity:.067,
+    color:'#71938a',roughness:.235,metalness:0,transparent:true,opacity:.083,
+    roughnessMap:blownMap,bumpMap:blownMap,bumpScale:.00009,envMapIntensity:1.38,
     depthWrite:false,side:T.DoubleSide
   });
   glass.forceSinglePass=true;
@@ -634,10 +692,13 @@ export function props(k) {
     // Keep the centre clear. Edge reflectance tracks the viewer even in the
     // motion pass where screen-space refraction would need a second render.
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-      float grazing=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
-      diffuseColor.a+=.245*grazing;
-      outgoingLight+=vec3(.026,.061,.068)*grazing;
-      diffuseColor.a+=min(.365,dot(outgoingLight,vec3(.12,.15,.08)));
+      float cosine=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
+      float grazing=.041+.959*pow(1.-cosine,5.);
+      // Resolve real scene specular energy instead of painting fixed catchlights.
+      vec3 response=reflectedLight.directSpecular+reflectedLight.indirectSpecular;
+      float luminanceGlass=dot(response,vec3(.2126,.7152,.0722));
+      diffuseColor.a+=.49*grazing+.55*luminanceGlass/(.18+luminanceGlass);
+      outgoingLight+=response*min(1.4, .13/max(.073,diffuseColor.a));
       #include <opaque_fragment>
     `);
   };
@@ -645,39 +706,6 @@ export function props(k) {
   const liquids=['#396a66','#74401c','#294c51'].map(color=>new T.MeshStandardMaterial({
     color,roughness:.182,metalness:.045,transparent:true,opacity:.293,depthWrite:false
   }));
-  const reflected=['#efc187','#adddeb','#f2e2b8'].map((color,i)=>new T.MeshBasicMaterial({
-    color,transparent:true,opacity:[.361,.279,.121][i],depthWrite:false,side:T.DoubleSide
-  }));
-  // Narrow broken strips follow the curved shoulder and heel of each vessel.
-  // They suggest the river and hanging lanterns in the software renderer too.
-  function glints(jar,r,h,a,radiusAt){
-    const panes=reflected.map(()=>[]);
-    for(const [i,angle,spread,start,stop] of [
-      [1,-1.26+a,.056,.073,.237],[1,-1.268+a,.027,.522,.71],[0,.78+a,.035,.539,.796],
-      [2,1.42+a,.08,.089,.263],[2,1.391+a,.06,.582,.742],[2,.13+a,.074,.71,.806],
-      [0,-.69+a,.061,.697,.792],[1,-1.066+a,.383,.068,.091],
-      [2,.89+a,.083,.147,.374],[1,-.93+a,.021,.132,.214]
-    ]){
-      const geo=new T.PlaneGeometry(1,1,1,16),p=geo.attributes.position;
-      for(let t=0;t<p.count;t++){
-        const v=.5+p.getY(t),y=start+(stop-start)*v;
-        const d=r*(radiusAt(y)+.0055);
-        const b=angle+.024*Math.sin(y*7)+spread*p.getX(t)*Math.sin(PI*v)**.47;
-        p.setXYZ(t,d*Math.sin(b),y*h,d*Math.cos(b))
-      }
-      panes[i].push(geo)
-    }
-    for(const [i,v,start,span] of [
-      [0,.938,-.89,1.12],[1,.072,1.145,1.41],[1,.718,.046,.813]
-    ]){
-      const arc=new T.TorusGeometry(r*radiusAt(v),r*.012,4,16,span);
-      arc.rotateZ(start).rotateX(PI/2).translate(0,v*h,0);panes[i].push(arc)
-    }
-    panes.forEach((parts,i)=>{
-      const q=add(jar,reflected[i],mergeGeometries(parts),0,0,0);q.renderOrder=3;
-      parts.forEach(p=>p.dispose());
-    })
-  }
   // The two fragments are cast in smoked amber and moonlit jade. Tinted
   // knuckles and a grazing highlight remain readable through the jar.
   function trace(color,light){
@@ -720,8 +748,16 @@ export function props(k) {
        ...outside.slice(3,8).reverse().map(([u,v])=>[u-.045,v-.005]),
        [.78-waist*.77,.051],[0,.051]];
     const shape=new T.LatheGeometry([...outside,...inside].map(([a,b])=>new T.Vector2(a*r,b*h)),hero?42:32);
+    // Slightly uneven blown section with a thicker heel. Apply identical
+    // offsets inside and out so there is no break in the rolled lip.
+    const p=shape.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const phi=Math.atan2(p.getX(i),p.getZ(i)),v=p.getY(i)/h;
+      const d=1+.0036*Math.sin(3*phi+serial+v)+.0021*Math.sin(7*phi+serial*3+v*5);
+      p.setXYZ(i,p.getX(i)*d,p.getY(i),p.getZ(i)*d);
+    }
+    shape.computeVertexNormals();
     const skin=add(jar,glass,shape,0,0,0);skin.renderOrder=1;
-    glints(jar,r,h,hero?0:.258*Math.sin(serial*2.1),radiusAt);
     horizontal(jar,rim,0,h*.913,0,r*.594*neck,.003);
     horizontal(jar,rim,0,h*.032,0,r*(radiusAt(.032)-.017),.0025,28);
     horizontal(jar,bronze,0,h*.868,0,r*.561*neck,.004);
@@ -800,18 +836,26 @@ export function props(k) {
   drape(dream,0,2.914,-5.657,4.512,.556,flax);
   stand(dream,.893,-5.176,'补 梦');
   for(const [i,x,z,r,h] of [
-    [0,-1.368,-4.931,.145,.395],[1,-1.046,-4.773,.116,.249],
-    [2,-.75,-4.731,.108,.265],[3,-.534,-5.026,.128,.444],
+    [0,-1.56,-4.625,.145,.395],[1,-1.155,-4.73,.116,.249],
+    [2,-.83,-4.803,.108,.265],[3,-.508,-4.875,.128,.444],
     [4,.657,-4.723,.078,.197],[5,1.041,-4.829,.129,.328]
   ]){
-    glassJar(dream,x,.908,z,r,h,false,i);
+    glassJar(dream,x,.908,z,r,h,false,i).name='补梦罐 '+i;
   }
   brushes(dream,1.49,-5.151,.908);
   bundle(dream,1.456,.908,-4.741,-.147);
   spool(dream,1.279,.908,-4.963);
   pot(dream,-1.556,.908,-5.206,.086,.175,umber);
   pot(dream,-.885,.908,-5.154,.101,.171,celadon);
-  teaCup(dream,.504,.908,-5.154,.076,ink);
+  teaCup(dream,.504,.908,-5.154,.076,celadon);
+  stains(dream,.468,.908,-5.022,.378,-.37);
+  // Broken rice grains scattered beyond the tray edge.
+  for(let i=0;i<13;i++){
+    const a=i*2.39996,r=.314+.081*(.5+.5*Math.sin(i*5.712));
+    const x=r*Math.cos(a),z=-4.824+r*.68*Math.sin(a);
+    if(Math.hypot(x,z+4.824)<.294)continue;
+    F(dream,i%3?china:flax,x,.9098,z,.004+i%3*.001,.0018,.0024,7).rotation.y=a;
+  }
   // Hand-stitched hem and short, uneven tassels along the visitor side.
   const hem=(x,t,off=0)=>{
     const [u,v,w]=folds(x,t,.633);
@@ -832,15 +876,29 @@ export function props(k) {
   bowl(meal,0,.018,0,.146);
   // Seat each grain on the steamed dome. A second, cooler shade picks
   // out the uneven wet surface without the dark gaps of detached grains.
-  const rice=mat('#d8c7a5',.621,0,'paper'),dampRice=mat('#e3d3b6',.427);
-  F(meal,rice,0,.122,0,.131,.056,.131,28);
-  for(let i=0;i<151;i++){
-    const a=2.39996*i,r=.124*Math.sqrt(i/151),u=Math.cos(a),v=Math.sin(a);
-    const y=.122+.056*Math.sqrt(1-(r/.131)**2)+.00095*Math.sin(a*4);
-    const grain=F(meal,i%4?rice:dampRice,r*u,y,r*v,.006+.0014*Math.sin(i*7),.003,.0034,6);
-    grain.rotation.set(.351*Math.sin(i*17),a*5.41,.377*Math.cos(i*6))
+  const rice=mat('#e7d6b5',.69),dampRice=mat('#ebdebd',.49);
+  F(meal,rice,0,.122,0,.131,.056,.131,52);
+  // Follow the tangent of the rice mound. Keep individual grains partly
+  // embedded, with continuous contact from the steamed rice below them.
+  const grainsOnBowl=new T.InstancedMesh(new T.SphereGeometry(1,10,6),dampRice,370);
+  meal.add(grainsOnBowl);grainsOnBowl.name='补梦 · 饭粒';
+  const grain=new T.Object3D(),upAxis=new T.Vector3(0,1,0),outward=new T.Vector3();
+  for(let i=0;i<grainsOnBowl.count;i++){
+    const a=2.39996*i,r=.123*Math.sqrt((i+.31)/grainsOnBowl.count),x=r*Math.cos(a),z=r*Math.sin(a);
+    const y=.056*Math.sqrt(1-(r/.131)**2);
+    outward.set(x/.131**2,y/.056**2,z/.131**2).normalize();
+    grain.position.set(x,.122+y-.00062+.00032*Math.sin(17*i),z);
+    grain.scale.set(.0042+.00072*Math.sin(i*7),.00179,.0022);
+    grain.quaternion.setFromUnitVectors(upAxis,outward);grain.rotateY(a*5.41);
+    grain.updateMatrix();grainsOnBowl.setMatrixAt(i,grain.matrix);
+    grainsOnBowl.setColorAt(i,new T.Color().setScalar(.94+.057*Math.cos(i*31.1)));
   }
-  for(const s of sides)R(meal,blackwood,[.167,0.029,-.153+.014*s],[.237,.029,.13+.014*s],.0055);
+  const sticks=live(meal,0,0,0);sticks.name='补梦 · 竹筷';
+  for(const side of sides){
+    const stick=R(sticks,blackwood,[.157,0,-.116+.012*side],[.211,0,.097+.012*side],.0055,12);
+    stick.updateWorldMatrix(true,true);
+    stick.position.y=.908+.018-new T.Box3().setFromObject(stick,true).min.y;
+  }
   const steam=live(meal,0,.17,0), vapor=[];
   const bite=live(meal,0,.18,0);k.bite=bite;
   for(const d of sides)R(bite,oak,[d*.012,0,0],[d*.029,.133,-.293],.005);
@@ -1072,14 +1130,6 @@ export function props(k) {
     C(bulb,oak,0,.158*a,0,.082,.082,.011,24);
     horizontal(bulb,brass,0,.152*a,0,.081,.004,24);
     horizontal(bulb,bronze,0,.164*a,0,.078,.0025,24);
-    for(const side of sides){
-      const highlight=leaf(1,16,(u,v)=>{
-        const h=.005+.144*v,r=radius(h)+.0036;
-        const t=side*(.73+.14*v)+(u-.5)*.076*Math.sin(PI*v);
-        return [r*Math.sin(t),a*h,r*Math.cos(t)]
-      });
-      const o=add(bulb,reflected[side>0?0:1],highlight,0,0,0);o.renderOrder=2
-    }
   }
   horizontal(bulb,brass,0,0,0,.0067,.0025);
   // The top surface of each fill is horizontal. Moving the level only
@@ -1191,22 +1241,70 @@ export function props(k) {
       doc.material.side=T.FrontSide;reverse.material.side=T.BackSide;
       add(holder,reverse.material,back,0,0,0).rotation.x=-PI/2;
     }
+    // The two folded edges do not have identical relief. Support each
+    // face on the lowest vertex, measured in the desk's normal direction.
+    geo.computeBoundingBox();
+    const {min,max}=geo.boundingBox;
+    const rest=.90-min.z,reversed=.90+max.z;
     let last=0;
-    return {holder,status:(s)=>{
+    return {holder,rest,reversed,status:(s)=>{
       const q=s.redeemed?1:s.closed?2:0;
       if(q!==last){doc.update(q===1,q===2);last=q}
     }};
   }
   const slip=halves(false),stub=halves(true);
   cabinet(pawn,0,11,10,.272);
+  // Raised brick toe, brass-bound recessed panels and a lockable receipts
+  // chest. Keep the entire ornament inside the swept edge of the counter.
+  const masonry=[0x454348,0x39393c,0x504a45,0x4d4847].map(c=>mat(c,.91,0,'stone'));
+  B(pawn,blackwood,0,.086,-4.496,3.35,.172,.048);
+  for(let j=0;j<2;j++)for(let i=0;i<12;i++){
+    const lo=Math.max(-1.675,-1.675+(i-j*.5)*.305),hi=Math.min(1.675,-1.675+(i+1-j*.5)*.305);
+    if(hi-lo<.03)continue;
+    B(pawn,masonry[(i*7+j*3+i*i*3)%4],(lo+hi)/2,.043+j*.086,-4.466,hi-lo-.004,.081,.034+.003*Math.cos(3*i));
+  }
+  B(pawn,oak,0,.191,-4.486,3.38,.039,.06);
+  R(pawn,bronze,[-1.67,.211,-4.46],[1.67,.211,-4.46],.006);
+  for(let i=-2;i<=2;i++){
+    const x=i*.64;
+    B(pawn,leg,x,.432,-4.527,.526,.385,.016);
+    for(const d of sides){
+      B(pawn,oak,x+d*.263,.432,-4.507,.023,.413,.033);
+      B(pawn,oak,x,.432+d*.201,-4.507,.536,.019,.033);
+      for(const end of sides){
+        const u=x+d*.252,v=.432+.188*end;
+        B(pawn,bronze,u-.033*d,v,-4.486,.091,.018,.01);
+        B(pawn,bronze,u,v-.038*end,-4.486,.018,.067,.01);
+        F(pawn,brass,u,v,-4.48,.006,.006,.004,7);
+      }
+    }
+  }
+  const chest=group(pawn,-1.135,.900,-5.123);
+  ao(chest,0,0,0,.49,.32);
+  for(const y of [0,.089]){
+    B(chest,y?chestnut:leg,0,y+.04,0,.348,.08,.176);
+    B(chest,oak,0,y+.0845,0,.354,.009,.18);
+    for(const d of sides){
+      B(chest,bronze,d*.148,y+.045,.09,.019,.089,.006);
+      B(chest,bronze,d*.148,y+.089,0,.019,.001,.18);
+    }
+    B(chest,bronze,0,y+.056,.09,.049,.043,.005);
+    R(chest,bronze,[0,y+.053,.091],[0,y+.053,.102],.004);
+    ring(chest,brass,0,y+.041,.098,.012,.0025,10);
+  }
   for(const a of sides){
     shelf(pawn,a*1.954,4,.682);
     B(pawn,blackwood,a*1.207,.925,-5.276,1.109,.05,.067);
     B(pawn,oak,a*1.207,1.184,-5.276,1.109,.045,.059);
+    R(pawn,bronze,[a*.676,1.188,-5.244],[a*1.754,1.188,-5.244],.005);
+    R(pawn,brass,[a*.672,.934,-5.242],[a*1.756,.934,-5.242],.0035);
     for(let i=0;i<11;i++){
       const x=a*(.693+i*.102);
       C(pawn,leg,x,1.054,-5.276,.011,.017,.234,8);
       C(pawn,bronze,x,1.127,-5.276,.022,.019,.027,8);
+      C(pawn,bronze,x,.968,-5.276,.015,.026,.036,10);
+      C(pawn,oak,x,1.059,-5.276,.022,.011,.034,10);
+      horizontal(pawn,brass,x,1.076,-5.276,.021,.002,10);
     }
     C(pawn,leg,a*.664,1.075,-5.276,.036,.043,.346);
     F(pawn,brass,a*.664,1.27,-5.276,.048,.049,.048);
@@ -1245,7 +1343,7 @@ export function props(k) {
     for(let j=0;j<5;j++)F(tally,(i+j)%4?blackwood:oak,x,.014,
       j===0?-.055+.011*(i%3):.059-(j-1)*.014-(j<=(i*3)%5?.016:0),.012,.011,.0065,6)
   }
-  const stopper=live(jar,0,.536,0);
+  const stopper=live(jar,0,.536,0);stopper.name="当铺 · 玻璃塞";
   C(stopper,bronze,0,.015,0,.114,.114,.029,24);
   C(stopper,glaze,0,-.031,0,.087,.074,.064,20);
   C(stopper,bronze,0,.053,0,.071,.092,.059,22);
@@ -1327,6 +1425,9 @@ export function props(k) {
     return p
   }
   const fingers=[palm(-1),palm(1)];
+  // The two silhouettes are a projection of people. The jar, suspended
+  // flecks and the memory light are physical props and survive a clean take.
+  for(const [i,f] of fingers.entries()){f.name='记忆手影'+i;f.userData.figural=true}
   const pulse=glow(memory,0,0,0,.49,'#a9daca',.245);
   // A spiral of very small suspended inclusions puts the two hands at
   // different depths without placing a flat drawing on the glass.
@@ -1349,7 +1450,7 @@ export function props(k) {
   hole.moveTo(-.009,.009);hole.lineTo(.009,.009);hole.lineTo(.009,-.009);hole.lineTo(-.009,-.009);hole.closePath();
   const coin=new T.Shape();coin.absarc(0,0,.035,0,TAU,false);coin.holes.push(hole);
   const blanks=new T.ExtrudeGeometry(coin,{depth:.004,bevelThickness:.0008,bevelSize:.0007,bevelSegments:1,curveSegments:10});
-  const money=live(pawn,-.69,.948,-4.797);
+  const money=live(pawn,-.69,.9468,-4.797);money.name="当铺 · 十枚梦币";
   const ticket=live(dock,-.612,.912,-4.756);
   B(ticket,paper,0,.002,0,.139,.004,.192);
   const ticketArt=print(320,456,c=>{
@@ -1372,6 +1473,7 @@ export function props(k) {
     }
     return c
   });
+  const coinBounds=new T.Box3();
   const second=ticket.clone();dock.add(second);
   ticket.name='渡口 · 受理票';second.name='渡口 · 阿野退票';k.returnedTicket=second;
   second.position.set(-.448,.915,-4.866);second.rotation.y=.21;
@@ -1406,6 +1508,9 @@ export function props(k) {
     
     book(demo?{...s,names:s.prep<12.1?['示例']:[],closed:s.prep<10.74}:s);
     chairs.forEach((g,i)=>g.position.z=-3.48-.64*(i===s.chairs-1?push:i<s.chairs?1:0));
+    // The tray casts the load-bearing shadow. Sub-pixel grains should
+    // only receive light, not stamp an aliasing pattern into that atlas.
+    grainsOnBowl.castShadow=false;sticks.visible=!s.steam;
     steam.visible=fineSteam.visible=bite.visible=!!s.steam;
     if(s.steam){
       const lift=progress('steam',1.9,.14);
@@ -1436,9 +1541,12 @@ export function props(k) {
     const buyer=fishSale(s);
     k.purchase=null;
     fish.position.set(0,-.486,0);fish.rotation.y=0;
-    fish.visible=n<125.76||!!buyer?.last;
-    catchOfDay[2].visible=n<61.91||buyer?.item===2;
-    catchOfDay[0].visible=n<92.16||buyer?.item===0;
+    // Visibility only determines whether to draw the customer's grip.
+    // Inventory stays sold on the very first frame the fish leaves the pan.
+    const sold=soldCount(s);
+    fish.visible=sold<3||!!buyer?.last;
+    catchOfDay[2].visible=sold<1||buyer?.item===2;
+    catchOfDay[0].visible=sold<2||buyer?.item===0;
     for(const j of [0,2]){
       const trout=catchOfDay[j];
       trout.position.set((j-1)*.006,.064,(j-1)*.076);
@@ -1455,60 +1563,79 @@ export function props(k) {
       k.purchase=target;
     }
     const splash=T.MathUtils.clamp(n/.49,0,1);
-    slosh.visible=!!active&&n>0&&splash<1&&!s.hidePeople;
+    slosh.visible=!!active&&n>0&&splash<1;
     slosh.position.set(.07+.15*splash,-.91*splash*splash,-.157+.552*splash);
     timerPose(active||n>=180,n,t);
     drawer.position.z=-4.659+(n>=180&&!s.stub?.048:0);
     const x=s.people?.[5]?.[0]??28,z=s.people?.[5]?.[1]??-3.96;
     const atPawn=Math.hypot(x-28,z+3.96)<.27;
-    const inspecting=!!s.showSlip&&!s.closed&&!s.hidePeople;
-    const receiving=s.action==='take'&&age<.62&&!s.hidePeople&&s.moving!==5;
-    stub.holder.visible=n>=180&&(!s.stub||atPawn||s.redeemed||receiving);
+    const inspecting=!!s.showSlip&&!s.closed;
+    const receiving=s.action==='take'&&age<.62&&s.moving!==5;
+    stub.holder.visible=n>=180&&(!s.stub||atPawn||s.redeemed||receiving&&(!s.hidePeople||age===0));
     stub.holder.position.x=s.stub?28.62:21.51;
     stub.holder.position.z=s.stub?-4.81:-4.601;
-    stub.holder.position.y=s.stub?.905:.908;
+    stub.holder.position.y=stub.rest;
     if(receiving){
       const q=progress('take',.62);
-      stub.holder.position.set(21.51-.041*q,.908+.127*q,-4.601+.224*q);
+      stub.holder.position.set(21.51-.041*q,stub.rest+.127*q,-4.601+.224*q);
     }
-    slip.holder.visible=!!s.pawn&&(atPawn||inspecting||s.redeemed);
     // Both sides turn about the same torn edge. The back shares the same
     // physical paper with reversed winding, including on the CPU renderer.
     const back=s.sealBack?progress('support',.96):0,turn=s.flipped?progress('flip',.89):0;
-    const backward=s.stub?1-(s.hidePeople?Number(!!s.flipped):turn):0;
+    const backward=s.stub?1-turn:0;
+    const held=inspecting||turn>0&&turn<1;
+    slip.holder.visible=!!s.pawn&&(atPawn||inspecting||s.redeemed)&&!(s.hidePeople&&held);
     slip.holder.position.set(inspecting?22.54:28.62-.081*backward,
-      inspecting?1.19:.905+(s.hidePeople?0:Math.sin(turn*PI)*.154),inspecting?-3.938:-4.81);
+      inspecting?1.19:T.MathUtils.lerp(slip.rest,slip.reversed,backward)+Math.sin(turn*PI)*.154,inspecting?-3.938:-4.81);
     slip.holder.rotation.x=PI*(inspecting?back:backward);
     slip.holder.rotation.y=backward*(s.mismatch?.19:.47);
     slip.holder.scale.z=inspecting?.28+.72*progress('show',.65):1;
     stub.status(s);slip.status(s);
     const locked=s.pawn&&!s.redeemed;
-    const lid=s.hidePeople?Number(!!locked):locked?progress('pawn',.73):s.redeemed?1-progress('redeem',1.08):0;
-    stopper.position.set(.427*(1-lid),.021+.519*lid+.31*Math.sin(PI*lid),-.307*(1-lid));
+    const lid=locked?progress('pawn',.73):s.redeemed?1-progress('redeem',1.08):0;
+    // Local floor = .900 - .942. The open plug extends .063 below
+    // its origin. Locked, the lower brass rim bears on the glass lip.
+    stopper.visible=!s.hidePeople||lid===0||lid===1;
+    stopper.position.set(.427*(1-lid),T.MathUtils.lerp(.021,.572*.946-.0005,lid)+.31*Math.sin(PI*lid),-.307*(1-lid));
     // Cash moves off the pawn counter before the transaction at the quay.
     // The three commission holders bypass the coin tray entirely.
     const atBook=i=>s.people&&Math.hypot(s.people[i][0],s.people[i][1]+3.97)<.19;
     const paying=[3,4,5].some(i=>atBook(i)&&(s.coins?.[i]===10||(s.action==='buy'&&age<1.18)));
     const transferring=paying&&s.action==='buy'&&age<1.18;
     const showCoin=i=>transferring?(i===9?1:1-progress('buy',.29,i*.091)):
-      atPawn&&s.action==='pawn'&&!s.hidePeople?progress('pawn',.22,.18+i*.077):1;
+      atPawn&&s.action==='pawn'?progress('pawn',.22,.18+i*.077):1;
     coins.forEach((c,i)=>{
       const t=showCoin(i);
       const turn=transferring&&i===9?1-progress('buy',.28,.735):0;
       c.rotation.x=Math.sin(age*18)*.25*turn;
       c.rotation.y=turn*age*5.6;
       c.visible=t>.001;
-      c.position.y=transferring?.001+.036*Math.abs(Math.sin(c.rotation.x)):.087*(1-t);
+      c.position.y=transferring?0:.087*(1-t);
       c.position.z=(Math.floor(i/5)-.5)*.105-(transferring?.354*(1-t):0);
     });
     money.visible=paying||atPawn&&!!s.pawn&&!s.bought;
-    if(paying)money.position.set(-28.804,.902,-4.807);
-    else money.position.set(-.69,.948,-4.797);
+    if(paying)money.position.set(-28.804,.9008,-4.807);
+    else money.position.set(-.69,.9468,-4.797);
+    let support=.9;
+    if(transferring){
+      const last=coins[9];
+      // The leaning coin pivots on the actual bevel. A bounding sphere
+      // would let the coin rock below the desk as it settles.
+      last.updateWorldMatrix(true,true);
+      coinBounds.setFromObject(last,true);
+      last.position.y+=.9-coinBounds.min.y;
+      support+=coinBounds.max.y-coinBounds.min.y;
+    }
     ticket.visible=!!s.tickets?.some((held,i)=>atBook(i)&&held)&&(!transferring||age>.91);
-    ticket.position.x=-.663;ticket.position.z=-4.75;ticket.position.y=transferring?.912:.901;
+    ticket.position.x=-.663;ticket.position.z=-4.75;ticket.position.y=.9;
+    // 06-07. The ticket catches the spinning tenth coin, then shares
+    // the same support plane as its raised rim instead of levitating.
+    if(transferring&&ticket.visible){
+      ticket.position.x=-.602;ticket.position.y=support;
+    }
     if(transferring)ticket.position.z=-4.99+.24*progress('buy',.255,.91);
     second.visible=demo?s.prep>11.22:atBook(0)&&s.tickets[1]&&!!(s.tickets[0]||s.action==='joint');
-    second.position.set(-.472,.901,-4.866+(demo?.234*T.MathUtils.smoothstep(13-s.prep,1.03,1.78):0));
+    second.position.set(-.472,.900,-4.866+(demo?.234*T.MathUtils.smoothstep(13-s.prep,1.03,1.78):0));
     if(demo){ticket.visible=true;ticket.position.z=-4.75-.199*T.MathUtils.smoothstep(13-s.prep,.27,1.2)}
     if(s.action==='joint'&&atBook(0)){
       // The unregistered ticket stays in view until its actual owner
@@ -1522,11 +1649,11 @@ export function props(k) {
     const taking=atBook(1)&&s.action==='sign'&&s.names.length===2&&age<1.14;
     if((s.names.length===1&&s.tickets[1])||taking){
       if(!atBook(0)||s.action!=='joint')ticket.visible=false;
-      second.visible=true;
       const f=taking?progress('sign',.79,.05):0;
       if(s.action!=='joint'||age>1.17)second.position.z=-4.612+.063*f;
       second.position.x=-.472+.087*f;
-      second.position.y=.901+.087*f+.038*Math.sin(f*PI)
+      second.visible=!s.hidePeople||f===0;
+      second.position.y=.900+.087*f+.038*Math.sin(f*PI)
     }
     memory.visible=!s.started||s.pawn||atPawn;
     const merge=s.redeemed?progress('redeem',.7,.88):0;
@@ -1535,6 +1662,7 @@ export function props(k) {
     flecks.visible=memory.visible;flecks.rotation.y=t*.13;flecks.position.y=.207+.008*Math.sin(t*.61);
     pulse.material.opacity=(s.pawn?.185:.127)+.031*Math.sin(t*2.3)+.26*Math.sin(merge*PI);
     fingers.forEach((p,i)=>{
+      p.visible=!s.hidePeople;
       const a=i===0?-1:1;
       const sep=.073+.007*drift*Math.sin(t*1.31);
       p.position.x=a*T.MathUtils.lerp(sep,.0168,merge);

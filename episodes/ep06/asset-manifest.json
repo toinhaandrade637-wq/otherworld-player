@@ -2,15 +2,23 @@
   "id": "A21",
   "episode": "EP06",
   "title": "织梦 · 梦境集市",
-  "version": "R5",
-  "status": "三维分场排演，人物为动作替身",
+  "version": "R6.2",
+  "status": "在线排演，人物为动作替身",
   "basis": "《人间乐园》V7.4.2 分场剧本、规则与项目文档",
   "entry": "index.html",
   "units": "m",
   "source": "原创程序化场景、材质、道具、人物、浏览器实拍与 Cycles 静帧。构图参考项目平面图和六景日夜图。未打包参考原图与剧本。",
   "modules": {
+    "weather.js": "材质微观响应、潮痕、接触磨损和杂物",
+    "clearance.js": "实模胶囊扫掠与镜头滑动",
+    "audit-studio.py": "制作台按键与镜头联调",
+    "audit-flow.mjs": "慢帧连演与两条结局",
+    "audit-camera.mjs": "几何相机和材质通道",
+    "audit-audio.py": "离线音频测试",
+    "audit-pixels.py": "WebGL2 实拍与帧时",
+    "audit-play.py": "交互快进",
     "plan.js": "履约、走位预览与置换示意",
-    "shots.js": "二十二组摄影机和对焦参数",
+    "shots.js": "二十四组摄影机和对焦参数",
     "main.js": "交互、剧情走位、制作台接口",
     "lanterns.js": "静态灯火的三维照度场与雾中散射",
     "speed.js": "分辨率和绘制频率调节",
@@ -61,28 +69,68 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 3001,
-      "sha256": "23418aa24c2280f194591f35340ab7ecf7d6661d613b324403de3b3615fd8fac"
+      "bytes": 5460,
+      "sha256": "96103796a249edc6cfd448c9d570b6a0da0de5be60329b47c46ff9555c3becf4"
     },
     {
       "path": "README.md",
-      "bytes": 13947,
-      "sha256": "e0e9cefdf2b41fcc4eb900af56ff03b2c35d1626a1134371c755d85facd558d3"
+      "bytes": 16943,
+      "sha256": "ae3e6051a7ccbc09493b009c87394bbaa05f571002b6ae361d56590003cb725e"
     },
     {
       "path": "acoustics.js",
-      "bytes": 16846,
-      "sha256": "3d1cf4ed46dfb2d3569369b85c64c084ec963808f3dee5e83d47796889c68d5b"
+      "bytes": 21747,
+      "sha256": "a4cc79dea498fa414de14c15bd7d9e1803237c188148ed7dbb77d69ed0c906f1"
+    },
+    {
+      "path": "audit-audio.py",
+      "bytes": 6688,
+      "sha256": "cb6cca13d4015284ae3c7364775c951c46a6311717e058a6269c9b856a7e3900"
+    },
+    {
+      "path": "audit-camera.mjs",
+      "bytes": 12885,
+      "sha256": "e90418f12cd43926ca7b0cabc5a21cc4620ad1511823dc1524eb226663b5362b"
+    },
+    {
+      "path": "audit-flow.mjs",
+      "bytes": 9374,
+      "sha256": "9c3f02fd85ed5e758ef579bb64ee133e520cea6f27cc71e5bcf174d936606c46"
     },
     {
       "path": "audit-mesh.mjs",
-      "bytes": 13203,
-      "sha256": "e7d7d615b158fb41950384a9ec855347ac3035c239703bd9efe8589dfe2dbebb"
+      "bytes": 18998,
+      "sha256": "9d94d6b067384649002efe90b97cae2b14baddf8dc629fb331cdf7d4428a711d"
+    },
+    {
+      "path": "audit-pixels.py",
+      "bytes": 6084,
+      "sha256": "444ac3fd111a03b1beaa2d698c0711e430bb5bc0e404ccc6cfe76cf439f09414"
+    },
+    {
+      "path": "audit-play.py",
+      "bytes": 8241,
+      "sha256": "f14ebbe842d0b2e78940debfbcc15d26d8b0060e481b96e5cf62591a4566c560"
+    },
+    {
+      "path": "audit-studio.py",
+      "bytes": 3364,
+      "sha256": "094ea41d864919917c98d392c133d08143ac9fb84e52d0bef1dad3ef696cd77d"
+    },
+    {
+      "path": "blueprint.md",
+      "bytes": 2290,
+      "sha256": "6a89ac09c902c283b5f77042e67fe8bd2bfcd15c93231e66b086d5d080c74e45"
+    },
+    {
+      "path": "clearance.js",
+      "bytes": 9113,
+      "sha256": "4d69fdf913c5c1d9635f9219366e8f6b8bcaa8b658c7f59ab78d6b9d3359430f"
     },
     {
       "path": "company.js",
-      "bytes": 62437,
-      "sha256": "072cbd60bacaef947e33b53de0a69dd79dbe601a0a55f5a5f17744d042903eaa"
+      "bytes": 71145,
+      "sha256": "11a32c9d33417cbd3650041e5ecd2d1343b870cf307c625e1a6ad51445a9766d"
     },
     {
       "path": "film/extract.py",
@@ -96,88 +144,98 @@
     },
     {
       "path": "finish.js",
-      "bytes": 8248,
-      "sha256": "a22a462d0775d1da9d0ef715958caa2eb69f9528e4b925af1cd4ff22656f2324"
+      "bytes": 10439,
+      "sha256": "5163811240b34dec3bf9f667ddc04fc9c7aa8380b3725776405fa6cdaa5c8456"
     },
     {
       "path": "fleet.js",
-      "bytes": 49355,
-      "sha256": "5cd7ab4cc6f1e81519fa3c149a767a5cb3b5e55a617dec669ccaad9160129e6e"
+      "bytes": 51421,
+      "sha256": "1af2fb2d7a8396953dbefa84af45d099fdbd17ff292820da25380b75eccd8df5"
+    },
+    {
+      "path": "ground-plan.svg",
+      "bytes": 6086,
+      "sha256": "90f17ab40d990873236c757988d40d379c731f50afb73903af3c7093286a7c0f"
     },
     {
       "path": "index.html",
-      "bytes": 3390,
-      "sha256": "69366f47f229666cbb7652e9bba94e5e3ccc9738728c12a76d2ed542335ecaff"
+      "bytes": 5307,
+      "sha256": "15d10db254e60bb91c92331f77745ba4f94f4f508adc7304736eb35cd570f0ab"
     },
     {
       "path": "kit.js",
-      "bytes": 7548,
-      "sha256": "99d0cb4b6fe122ac600aa8df5f38782ad9d6682be2f202246cc7f02f8ced9d05"
+      "bytes": 10682,
+      "sha256": "d5311b1ab406ce35b61006676d3c215e243373fff669201adbea58b3ffc77a11"
     },
     {
       "path": "lanterns.js",
-      "bytes": 3239,
-      "sha256": "ac07cc67cb3a9141cc4b17069e8ea7a1eb240f3a8d216564f343150ec7ccd387"
+      "bytes": 6014,
+      "sha256": "8fad121696e7ab8ae1a52c586b96f8ecd333bce76e8645c8e57717104ae806f8"
     },
     {
       "path": "main.js",
-      "bytes": 29849,
-      "sha256": "28793e991c7bed0371176604fc82d150f4a58e78353cd9ef13f99c2ebd5975af"
+      "bytes": 39340,
+      "sha256": "008ad6045e9d8a4294ce672245a8f4162600a867264c4e2485683921b1867090"
     },
     {
       "path": "market.js",
-      "bytes": 66218,
-      "sha256": "90f85ea55f456b56411ac96f19ffce2d6029d75cf9bf48d9c80c88fe8c9eb852"
+      "bytes": 74418,
+      "sha256": "8b3c151843904c40b991840ff3235475c39c8e55ab329b595c43a2f312911bfe"
     },
     {
       "path": "plan.js",
-      "bytes": 5251,
-      "sha256": "af9a624213f5194edbc947a0d8ab8933a307078962c01b28ae1a4fc3a2d809ba"
+      "bytes": 5283,
+      "sha256": "8c67af79ec5bda5d9d9114ddc7ef08c1aafd9eab487940748853c9abe0d8956d"
     },
     {
       "path": "props.js",
-      "bytes": 75095,
-      "sha256": "da65322c01f610099c9baf9c92f1cf39dcd61501fb722959d62c367f71989142"
+      "bytes": 81895,
+      "sha256": "06962ce269c843bf52de920c997ea44e7abf25a20ab48fa50d37316a7d695c73"
     },
     {
       "path": "raster.js",
-      "bytes": 14896,
-      "sha256": "5c8b9c3b5528da776ccac995e71f9de8432317acb9700fa36488e239627b48db"
+      "bytes": 17897,
+      "sha256": "5184cb13057e05fdf28f77aa32435c1f59beb540787139c2976388d3453b479f"
+    },
+    {
+      "path": "review.md",
+      "bytes": 14645,
+      "sha256": "3639a6333bf788bdb2d18f8b3e3252e3ca3a3232cd0fbb4fda5913cb99c86058"
     },
     {
       "path": "river.js",
-      "bytes": 12409,
-      "sha256": "6cc12c091abed3a1428ef876c4c98d6d71fab1e45b23aa3ed0d111e37e80009b"
+      "bytes": 16441,
+      "sha256": "1d35ea8607e7d4f7820d264bf1531d70ae118eaa96de36258a9909d5772b7e0d"
     },
     {
       "path": "route.js",
-      "bytes": 8893,
-      "sha256": "b1f7ba55c02bc49f61b2a8145b237db918b39caa993d49e93253790f63c1ca42"
+      "bytes": 9645,
+      "sha256": "cf940f631103305e8a7a256206c1b3b2e5d02b062cf6f1196f92863d50addacf"
     },
     {
       "path": "rules.js",
-      "bytes": 11765,
-      "sha256": "42f165573a9102d7a6036f7d602e3cbf5cab234838250e26cb5f2848bc27a4ee"
+      "bytes": 12208,
+      "sha256": "f511130cff985b1b9f423aee179e85b73811452af3eea9b5b3839a7d36692b48"
     },
     {
       "path": "scene.css",
-      "bytes": 6266,
-      "sha256": "007c87e5a99a5dde5cfb70e0f6fdf156e3e234ed26499ef7e0052b2e7c122e48"
+      "bytes": 9287,
+      "sha256": "4f87ff513acec6367cd14ec959a148297c8f34ef174944e54fca198d4b02f761"
     },
     {
       "path": "shots.js",
-      "bytes": 2004,
-      "sha256": "016dbb1cac90221bb92b72dd70114e7bf195ca068a85c646f47bac717aa8e450"
+      "bytes": 2172,
+      "sha256": "f1d01dc0ad0d2c6bef4bec42cd1a73309e423079ad4df6c1e95006b6386f4295"
     },
     {
       "path": "speed.js",
-      "bytes": 3053,
-      "sha256": "342761a260194c0422e649f20228fa0889fc652163411ad31f8346bfa4c10555"
+      "bytes": 3073,
+      "sha256": "713b2001e2b05dabcedc8be8623bbdd5399e05b8a39f19e3b8c47e85178c83f7"
     },
     {
       "path": "stage.js",
-      "bytes": 6786,
-      "sha256": "e471040771a3869c72991b7fa77ab10127e9064b8a701d8df1659971866014fe"
+      "bytes": 14364,
+      "sha256": "f197366ab38627c33df2c1abd1b05229a8b691b5fec5e9d0064cb308a6afdc31"
     },
     {
       "path": "stills/action28.webp",
@@ -266,8 +324,8 @@
     },
     {
       "path": "stills/dream.webp",
-      "bytes": 9572,
-      "sha256": "737450b1ee52f5ead2eb137858e98ca00d610bcea66bf52fab9ac4292fa3df47"
+      "bytes": 14478,
+      "sha256": "4b668800d512df188786326a79f360628c90864da3dafd201fb15d7e31d99db2"
     },
     {
       "path": "stills/gate.webp",
@@ -285,14 +343,19 @@
       "sha256": "9fe0e67863229b9dd867f73c90e72154f0e0870d34b441addb559dd48c6a07a0"
     },
     {
+      "path": "stills/grazing.webp",
+      "bytes": 16392,
+      "sha256": "87d7a37459918ae7c676a41e4094957d29f9da9c5e7a24784acfea581d2a121f"
+    },
+    {
       "path": "stills/handshake.webp",
       "bytes": 44212,
       "sha256": "219b7a326f5680496391d63dd3886bc5382fba5582f85b7f83217869ac5673c3"
     },
     {
       "path": "stills/hero.webp",
-      "bytes": 61960,
-      "sha256": "25131b889e1fddcb0b7226335c178fcffad73f72a468396eba8030fa81515d76"
+      "bytes": 135144,
+      "sha256": "80d22767aa0cbaccf32f6f89509a08377394a7e214b9f4a109d95332fbfec3ce"
     },
     {
       "path": "stills/hoist.webp",
@@ -325,6 +388,11 @@
       "sha256": "e2ae31918d7f350e4aad07939ff4af968939d5937e79d3b9890f63cf5e276ab0"
     },
     {
+      "path": "stills/net.webp",
+      "bytes": 15906,
+      "sha256": "430f86e26bfe1b81b72c36e4e82b5465c44199abeaa282f0a917de09fa51f4dc"
+    },
+    {
       "path": "stills/overview.webp",
       "bytes": 6562,
       "sha256": "8ed50b3ab3564e7a5db848cd844dc7fb3d3ee1330701648b6b668da9da1ddcb3"
@@ -351,8 +419,8 @@
     },
     {
       "path": "stills/pawn.webp",
-      "bytes": 8854,
-      "sha256": "b713197f58db8082b4b694e07cb53e622a6312ac80cf85f4da58d19aa159b6cf"
+      "bytes": 13742,
+      "sha256": "4f80e2e87dae66b470651cab49c8d9d82c0ba80c9e06ad13a16af302830c938a"
     },
     {
       "path": "stills/peel.webp",
@@ -371,8 +439,8 @@
     },
     {
       "path": "stills/river.webp",
-      "bytes": 9892,
-      "sha256": "eb9afec21f9aaa413b419f5c6c9ff3f33579c5a84457d3b156de0ca397d9fe05"
+      "bytes": 15092,
+      "sha256": "15359bbdf406dd6dd9b8e2797108f691846f933594acbef35712caf19e79e758"
     },
     {
       "path": "stills/scale-detail.webp",
@@ -406,8 +474,8 @@
     },
     {
       "path": "stills/tea.webp",
-      "bytes": 9270,
-      "sha256": "a4834e75296200e7280f5e34408aa7467b24cea85e176ba7a5fd8305a44e8055"
+      "bytes": 14336,
+      "sha256": "140778f035758de848c8d26a3d3feef95f6d7b23f5eac5a7397dfcde6ba226f4"
     },
     {
       "path": "stills/threshold.webp",
@@ -431,8 +499,13 @@
     },
     {
       "path": "test.mjs",
-      "bytes": 11258,
-      "sha256": "92954b5b6c9fdd71a839cbb43ec8ab701d4076b81f3f9ede68375dd8eb7c8101"
+      "bytes": 12383,
+      "sha256": "d2583f28c9dee7375b32bc11ca99ab0d7936b481936fc02b215b96a6c0d0e32e"
+    },
+    {
+      "path": "weather.js",
+      "bytes": 4463,
+      "sha256": "e2f24ccb27ccc8d29d0eb16b5f01327c3bafcb55f4c03ad82fded3c3e3bdb0cf"
     }
   ]
 }

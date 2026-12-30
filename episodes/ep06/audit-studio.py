@@ -1,0 +1,62 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import functools,http.server,threading,os
+root=Path(__file__).resolve().parents[2]
+out=Path(os.getenv('OUT','studio-preview'))
+out.mkdir(exist_ok=True,parents=True)
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as q:
+ b=q.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-webgl','--disable-gpu','--disable-dev-shm-usage','--no-sandbox','--js-flags=--max-old-space-size=512'])
+ p=b.new_page(viewport={'width':1440,'height':900})
+ errors=[]; bad=[]
+ p.on('console',lambda e:errors.append(e.text[:320]) if e.type=='error' else None)
+ p.on('response',lambda r:bad.append([r.url,r.status]) if r.status>=400 else None)
+ p.on('pageerror',lambda e:errors.append(str(e)[:380]))
+ p.set_default_timeout(90000)
+ p.goto(f'http://127.0.0.1:{server.server_port}/?pureScene=1#ep06',wait_until="domcontentloaded")
+ try:
+  p.wait_for_function("window.OWStudio?.getState()?.ready&&!!window.__WORLD__",polling=450)
+  f=next(f for f in p.frames if '/ep06/' in f.url)
+  assert 'R6.2' in f.title() and 'R6.2' in f.locator('#metrics').text_content()
+  initial=p.evaluate("()=>{const s=OWStudio.getState();return [s.scene,s.cameras.length,s.groups.find(g=>g.id==='route').items.length, __WORLD__.pureScene,document.getElementById('portal-version').textContent]}")
+  print('studio',initial)
+  assert initial[:4]==['ep06',24,6,True],initial
+  assert f.evaluate("document.querySelector('#lens').options.length===29")
+  p.screenshot(path=out/'online.png')
+  def check(pure,clean=False):
+   state=p.evaluate("[__WORLD__.pureScene,document.body.classList.contains('studio-clean')]")
+   assert state==[pure,clean],state
+  check(True)
+  p.locator('#studio-clean').focus()
+  p.keyboard.press('h');check(False)
+  f.locator('canvas#view').focus()
+  p.keyboard.press('h');check(True)
+  p.keyboard.press('Shift+h');check(True,True)
+  p.keyboard.press('Shift+h');check(True)
+  f.locator('#actors').click();check(False)
+  p.evaluate('__WORLD__.setPureScene(true)');check(True)
+  print('H in studio, iframe, Shift+H, button, API pass')
+  p.locator('[data-tool=cameras]').click()
+  p.locator('.panel-button').filter(has_text='南岸渔网').first.click()
+  assert f.evaluate("EP06.inspect().shot==='net'")
+  p.locator('[data-tool=route]').click()
+  p.locator('.panel-button').filter(has_text='六人入市').first.click()
+  assert f.evaluate("EP06.inspect().mode==='play'")
+  check(True)
+  f.locator('canvas#view').focus();p.keyboard.press('h');check(False)
+  p.keyboard.press('m');assert f.locator('#plan').is_visible()
+  p.keyboard.press('Escape');assert not f.locator('#plan').is_visible()
+  f.locator('#exit').click();f.locator('#cancel').click()
+  assert f.evaluate("EP06.inspect().mode==='play'")
+  p.screenshot(path=out/'livegame.png')
+  f.locator('#exit').click();f.locator('#exit').click()
+  assert f.evaluate("EP06.inspect().mode==='orbit'")
+  p.set_viewport_size(dict(width=390,height=844));p.wait_for_timeout(2000)
+  p.screenshot(path=out/'mobile.png')
+  check(False)
+  print('Studio UI, camera, route, map and cancel pass')
+  assert not errors and not bad,(errors,bad)
+ finally:
+  print('page',errors,'bad',bad)
+  b.close()

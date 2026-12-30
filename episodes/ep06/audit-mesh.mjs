@@ -140,7 +140,32 @@ for(const [a,b] of [[way.book,way.basket],[way.wait,way.basket],[way.wait,way.bo
 }
 state.action='sign';state.names.push('阿野');state.tickets[1]=false;
 state.actionTime=.47;sync(state,10);assert(returned.visible&&returned.position.y>.925&&!first.visible);
+const handPose=returned.position.clone();
+state.hidePeople=true;sync(state,10);assert(!returned.visible&&!first.visible);
+state.hidePeople=false;sync(state,10);assert(returned.visible&&returned.position.equals(handPose));
 state.actionTime=1.21;sync(state,11);assert(!returned.visible&&!first.visible);
+const bounds=o=>{o.updateWorldMatrix(true,true);return new T.Box3().setFromObject(o,true)};
+const glassStop=world.getObjectByName('当铺 · 玻璃塞');
+const cash=world.getObjectByName('当铺 · 十枚梦币');
+const restPen=world.getObjectByName('票簿 · 搁笔');
+Object.assign(state,{action:'pawn',pose:5,actionTime:.27,pawn:true,showSlip:false});
+state.people[5]=way.pawn;sync(state,12);
+const coins=()=>cash.children.map(c=>[c.visible,c.position.y]);
+const before=coins(),lid=glassStop.position.clone();
+assert(glassStop.visible&&cash.visible);
+state.hidePeople=true;sync(state,12);
+assert(!glassStop.visible&&glassStop.position.equals(lid));assert.deepEqual(coins(),before);
+state.actionTime=1.3;sync(state,13);assert(glassStop.visible);
+assert(Math.abs(bounds(cash).min.y-.946)<.00001,'pawn coin support');
+assert(Math.abs(bounds(slip).min.y-.9)<.00001,'paper rests on desk');
+state.redeemed=true;state.action='redeem';state.actionTime=1.1;sync(state,14);
+assert(Math.abs(bounds(glassStop).min.y-.9)<.00001,'stopper on counter');
+state.people[5]=way.book;state.action='buy';state.actionTime=1.1;state.tickets[5]=true;sync(state,15);
+assert(cash.visible&&first.visible);
+assert(Math.abs(bounds(cash.children[9]).max.y-bounds(first).min.y)<.0001,'tenth coin must touch ticket');
+state.actionTime=1.2;sync(state,16);
+assert(Math.abs(bounds(first).min.y-.9)<.00001,'ticket on desk');
+state.action='sign';state.actionTime=.47;sync(state,17);assert(!restPen.visible);
 console.log('One returned ticket remains until its owner signs');
 world.updateMatrixWorld();let tris=0;
 world.traverse(o=>{if(!o.geometry)return;const geo=o.geometry,p=geo.attributes.position;
@@ -218,7 +243,12 @@ for(const time of [60.75,61.44,62.18,91.74,124.65,125.31,125.95,126.53]){
   const hand=new T.Box3().setFromObject(rootNode.getObjectByName('买鱼客·'+side),true);
   assert(hand.intersectsBox(item),'no grip on '+k.purchase.name+' at '+time)
  }
+ const carried=k.purchase,pose=carried.getWorldPosition(new T.Vector3());
  s.hidePeople=true;review(time);assert(!buyer.visible&&!k.purchase);
+ const visible=new Set();rootNode.traverseVisible(o=>visible.add(o));
+ assert.equal(visible.has(carried),time===60.75,'fish returned to pan at '+time);
+ s.hidePeople=false;review(time);
+ assert(k.purchase===carried&&carried.getWorldPosition(new T.Vector3()).distanceTo(pose)<1e-7);
  s.hidePeople=false;
 }
 for(const time of [60,61.5,64,120,172]){
@@ -259,4 +289,85 @@ for(const t of [1.73,2.5,2.82]){
  }
 }
 console.log('Buyer, seating and pawn-counter contacts OK')
+}
+// G7. In an overlap of two triangles projected onto the support plane,
+// the signed height difference is linear. Its extrema occur at an included
+// vertex (test both ways) or an intersection of the projected edges.
+{
+ const table=new T.Group(),kitTable=kit(table),sync=props(kitTable),state=startState();
+ sync(state,0);table.updateMatrixWorld(true);
+ const named=name=>{const o=table.getObjectByName(name);assert(o,name);return o};
+ const bounds=o=>new T.Box3().setFromObject(o,true);
+ function triangles(node){
+  const list=[];
+  node.traverseVisible(o=>{
+   if(!o.isMesh||o.material.transparent)return;
+   const p=o.geometry.attributes.position,ix=o.geometry.index;
+   const v=Array.from({length:p.count},(_,i)=>new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld));
+   for(let j=0;j<(ix?.count||p.count);j+=3){
+    const tri=[j,j+1,j+2].map(i=>v[ix?ix.getX(i):i]);
+    list.push({tri,box:new T.Box3().setFromPoints(tri)})
+   }
+  });
+  return list
+ }
+ const det=(a,b,c)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+ function over(p,[a,b,c],sign){
+  const area=det(a,b,c);if(Math.abs(area)<1e-15)return Infinity;
+  const u=det(a,p,c)/area,w=det(a,b,p)/area;
+  if(u< -1e-9||w< -1e-9||u+w>1+1e-9)return Infinity;
+  return sign*(p.y-a.y-u*(b.y-a.y)-w*(c.y-a.y))
+ }
+ function edge(a,b,c,d){
+  const denominator=det(a,b,d)-det(a,b,c);
+  if(Math.abs(denominator)<1e-15)return Infinity;
+  const u=det(c,d,a)/denominator,w=-det(a,b,c)/denominator;
+  if(Math.min(u,w)< -1e-9||Math.max(u,w)>1+1e-9)return Infinity;
+  return a.y+u*(b.y-a.y)-c.y-w*(d.y-c.y)
+ }
+ function clearance(top,base){
+  const high=triangles(top),low=triangles(base);
+  let gap=Infinity;
+  for(const {tri:a,box:u} of high)for(const {tri:b,box:l} of low){
+   if(u.min.x>l.max.x||u.max.x<l.min.x||u.min.z>l.max.z||u.max.z<l.min.z||u.min.y-l.max.y>gap)continue;
+   for(let i=0;i<3;i++){
+    gap=Math.min(gap,over(a[i],b,1),over(b[i],a,-1));
+    for(let j=0;j<3;j++)gap=Math.min(gap,edge(a[i],a[(i+1)%3],b[j],b[(j+1)%3]))
+   }
+  }
+  return gap
+ }
+ const gap=clearance(named('茶席 · 叠碗'),named('茶席 · 底碗'));
+ console.log('Nested bowls signed clearance (mm)',gap*1000);
+ assert(Math.abs(gap)<1e-7,'bowl gap or penetration '+gap);
+ const pages=named('茶席 · 旧物单').children.filter(o=>o.isMesh&&!o.material.isMeshBasicMaterial);
+ assert.equal(pages.length,4);
+ const sheet=pages[3].geometry.attributes.position;
+ assert.equal(sheet.count,2*15*10);
+ for(let j=0;j<sheet.count/2;j++){
+  const thickness=sheet.getZ(j)-sheet.getZ(j+sheet.count/2);
+  assert(Math.abs(thickness-.00037)<1e-8,'top sheet is coplanar or delaminated')
+ }
+ assert(Math.abs(bounds(pages[0]).min.y-.777)<1e-7);
+ for(let i=1;i<4;i++)assert(Math.abs(clearance(pages[i],pages[i-1]))<1e-7,'inventory sheet '+i);
+ const sticks=named('补梦 · 竹筷');
+ for(const o of sticks.children){
+  const m=bounds(o);
+  assert(Math.abs(m.min.y-.926)<1e-7);
+  for(const x of [m.min.x,m.max.x])for(const z of [m.min.z,m.max.z])
+   assert(Math.hypot(x-14,z+4.824)<.271,'chopstick crosses tray rim')
+ }
+ const jars=[];
+ for(let i=0;i<6;i++){
+  const jar=named('补梦罐 '+i),body=jar.children.find(o=>o.geometry?.type==='LatheGeometry');
+  const b=bounds(body);
+  assert(Math.abs(b.min.y-.908)<1e-7&&b.max.z< -4.437&&b.min.x>12.244,'unsupported dream jar '+i);
+  for(const other of jars)assert(!b.intersectsBox(other),'overlapping jars '+i);
+  jars.push(b)
+ }
+ state.steam=true;state.action='steam';state.actionTime=1;sync(state,1);
+ assert(!sticks.visible&&kitTable.bite.visible);
+ state.hidePeople=true;sync(state,1);assert(!sticks.visible&&!kitTable.bite.visible);
+ assert(!named('补梦 · 饭粒').castShadow);
+ console.log('Paper layering, tray, chopsticks and six dream jars supported')
 }
