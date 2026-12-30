@@ -1051,37 +1051,6 @@ export function addHair(c,head,torso){
  const rootMat=shellInk||new T.MeshStandardMaterial({vertexColors:true,roughness:.8,map:tex})
  const strays=studio?new T.MeshPhysicalMaterial({...filament,roughness:.67,specularIntensity:.21}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,side:T.DoubleSide})
  strays.userData.filament=true
- // A groom needs a visible root-to-tip shaft layer in addition to the
- // coverage cards. These narrow tubes are rooted on the same scalp field as
- // `point()` and give the profile a real directional break-up at the part,
- // temples and nape. Keep the count bounded so the browser preview remains
- // lightweight. The wide cards below provide density while these curves
- // provide strand scale and a stable root.
- const strandMaterial=new T.MeshPhysicalMaterial({
-  name:'头皮发丝 · 根部曲线',color:hair,roughness:.72,metalness:0,
-  clearcoat:.045,clearcoatRoughness:.36,specularIntensity:.18,side:T.FrontSide
- })
- const strandCount=studio?24:retro?18:12
- for(let k=0;k<strandCount;k++){
-  const a=(k/strandCount-.5)*TAU+R(-.035,.035)
-  const drift=(id===1?.18:id===6?-.12:id===7?.14:.07)*sin(a)
-  const points=[]
-  for(let j=0;j<6;j++){
-   const t=.035+j*.172
-   const turn=a+drift*t+.018*sin(k*2.41+t*7.2)
-   const over=2.1+1.4*sin(PI*t)*(.7+.3*R(0,1))
-   const p=point(turn,t,over)
-   if(j>3&&((id===1&&abs(a)>1.35)||(id===6&&a<-.6)))p.y-=2.2*(j-3)
-   points.push(p)
-  }
-  const curve=new T.CatmullRomCurve3(points,false,'centripetal')
-  curve.arcLengthDivisions=24
-  const geometry=new T.TubeGeometry(curve,18,.11+R(0,.045),5,false)
-  const mesh=new T.Mesh(geometry,strandMaterial)
-  mesh.name='头皮根部发丝 '+(k+1)
-  mesh.castShadow=true;mesh.receiveShadow=true
-  group.add(mesh)
- }
  shell.finish(group,rootMat,'Hairline')
  locks.finish(group,cuticle,'Locks')
  filaments.finish(group,strays,'Filaments')
