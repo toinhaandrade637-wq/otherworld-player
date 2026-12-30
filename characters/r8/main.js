@@ -8,6 +8,7 @@ import {performer,lights} from './ensemble.js'
 import {cast,looks} from './design.js'
 import {glb,clipName} from './export.js'
 import {software} from './software.js'
+import {landmarksFor} from './landmarks.js'
 const $=id=>document.getElementById(id)
 const V=(...args)=>new T.Vector3(...args)
 const canvas=$('view'),stage=$('stage'),portrait=$('portrait')
@@ -297,7 +298,15 @@ function layout(){
 }
 function applyLens(rect,size,center,yaw,up){
  camera.aspect=rect.width/rect.height
- camera.fov=size<.7?16:20
+ // Use the same calibrated lens metadata as the identity plates for close
+ // facial views. The former fixed 16°/20° values introduced a projection
+ // mismatch between the reference photographs and the 3D face.
+ const plate=landmarksFor(id).camera
+ const facing=Math.abs(((yaw*180/Math.PI+540)%360)-180)
+ const lens=facing>67?plate.side:plate.front
+ const sensorHeight=plate.sensorHeight||24
+ const calibrated=2*Math.atan(sensorHeight/(2*lens.focalLength))*180/Math.PI
+ camera.fov=size<.7?calibrated:20
  const d=size/(2*Math.tan(camera.fov*Math.PI/360))
  camera.position.copy(center).add(V(Math.sin(yaw)*Math.cos(up)*d,Math.sin(up)*d,Math.cos(yaw)*Math.cos(up)*d))
  camera.lookAt(center)

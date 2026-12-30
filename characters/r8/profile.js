@@ -52,8 +52,8 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   [mouth-9,base+.05],[mouth-5.7,upper-.54],[mouth-3.44,upper],
   [mouth-.9,upper-2.23],[mouth+1.22,lower-.33],[mouth+6.96,lower],
   [mouth+9.22,lower-.93],[mouth+13.7,fold+2.25],[mouth+17.65,fold],
-  [mouth+22.7,chin+.15],[end-16,chin+.75],[end-10,chin-.63],[end-6,chin-3.0],
-  [end-3,chin-6.33],[end-1.25,chin-10.48],[end,58]
+  [mouth+22.7,chin+.15],[end-16,chin+.75],[end-10,chin-.35],[end-6,chin-2.45],
+  [end-3,chin-4.75],[end-1.25,chin-7.55],[end,58]
  ])
  const seam=id===1?1.32:1
  let lastY,delta=0

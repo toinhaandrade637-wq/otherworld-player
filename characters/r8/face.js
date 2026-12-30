@@ -2,7 +2,7 @@ import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {tintMap as detailSample} from './linFace.js'
 import {eyesForCast} from './castGaze.js'
-import {identityDeformation,featuresFor} from './landmarks.js'
+import {identityDeformation,featuresFor,frontFitFor} from './landmarks.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H} from './complexion.js'
@@ -105,6 +105,14 @@ export function addFace(c,head){
  // live only in the gaze layer, so lips, nose wings and the mandible still
  // shared one generic cast even when their identity record differed.
  const fit=featuresFor(i)
+ const plate=frontFitFor(i)
+ // Blend the cast's authored plate into the legacy sculpt controls. The
+ // plate values are now a live constraint instead of documentation only.
+ ex=ex*.55+plate.eyeOuter*.45
+ mw=mw*.55+plate.mouthHalf*.45
+ tilt+=plate.eyeRise*.055
+ ns*=1+.12*(plate.noseWing/12.8-1)
+ ny=ny*.85+plate.noseY*.15
  ex*=1+fit.eyeSpacing*.032
  ap*=fit.eyeOpen
  mw*=fit.lipWidth

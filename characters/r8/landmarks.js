@@ -3,7 +3,7 @@
 // These authored targets are separate from render code so measured reference
 // plates can replace them without rewriting the sculpt or camera.
 const sideRows = [
-  {radix:[88.1,36.3],pronasale:[105.5,39],subnasale:[95,31.8],upperLip:[94,28.7],lowerLip:[92,25.4],labiomental:[83,20.2],pogonion:[85,18]},
+  {radix:[88.1,36.3],pronasale:[103.9,39],subnasale:[94.2,31.8],upperLip:[92.6,28.7],lowerLip:[91.2,25.4],labiomental:[84.8,20.2],pogonion:[88.0,18]},
   {radix:[89.6,34.1],pronasale:[101.8,37],subnasale:[94.8,30.9],upperLip:[92.7,28.3],lowerLip:[91,25.5],labiomental:[83.8,20.5],pogonion:[86,18.4]},
   {radix:[89.1,32.85],pronasale:[104.8,37],subnasale:[94,30.2],upperLip:[93.2,27.4],lowerLip:[91.2,24.7],labiomental:[82,19.5],pogonion:[83.8,17.8]},
   {radix:[89,36],pronasale:[105.8,39],subnasale:[94.7,32],upperLip:[94.1,29],lowerLip:[92,26],labiomental:[83.4,20.7],pogonion:[85,18.5]},
@@ -22,13 +22,33 @@ const frontRows = [
   {eyeOuter:[-30.6,3],eyeInner:[-9.7,2],browPeak:[-19,19],noseWing:[-13,-34],mouthCorner:[-21,-34],chin:[0,-95],earTop:[-52,7],earBottom:[-48,-40],hairline:[0,67]},
   {eyeOuter:[-30.95,3],eyeInner:[-9.8,2],browPeak:[-19,16],noseWing:[-13.2,-37],mouthCorner:[-22.5,-37],chin:[0,-97],earTop:[-53,8],earBottom:[-49,-41],hairline:[0,69]}
 ]
-const camera = {front:{focalLength:85,azimuth:0,scale:1},threeQuarter:{focalLength:85,azimuth:45,scale:1},side:{focalLength:100,azimuth:90,scale:1}}
+const camera = {sensorWidth:36,sensorHeight:24,front:{focalLength:85,azimuth:0,scale:1},threeQuarter:{focalLength:85,azimuth:45,scale:1},side:{focalLength:100,azimuth:90,scale:1}}
 export const heroLandmarks = sideRows.map((side,id)=>({
  id, schema:'identity-landmarks-v1', units:'mm', camera, side, front:frontRows[id],
  threeQuarter:{...frontRows[id],eyeOuter:[frontRows[id].eyeOuter[0]*.72,frontRows[id].eyeOuter[1]],eyeInner:[frontRows[id].eyeInner[0]*.72,frontRows[id].eyeInner[1]],noseWing:[frontRows[id].noseWing[0]*.72,frontRows[id].noseWing[1]],mouthCorner:[frontRows[id].mouthCorner[0]*.72,frontRows[id].mouthCorner[1]]},
  source:'authored fit targets pending measured scan/photogrammetry replacement',measured:false,referenceIds:[]
 }))
 export function landmarksFor(id){return heroLandmarks[id]||heroLandmarks[0]}
+// Convert the authored front plate into dimensions that the facial builder
+// actually consumes. Keeping this adapter here means a later calibrated scan
+// can replace frontRows without changing face.js or the animation topology.
+export function frontFitFor(id){
+ const f=frontRows[id]||frontRows[0]
+ const abs=Math.abs
+ return {
+  eyeOuter:abs(f.eyeOuter[0]),
+  eyeInner:abs(f.eyeInner[0]),
+  eyeRise:f.eyeOuter[1]-f.eyeInner[1],
+  browRise:f.browPeak[1],
+  noseWing:abs(f.noseWing[0]),
+  noseY:f.noseWing[1],
+  mouthHalf:abs(f.mouthCorner[0]),
+  mouthY:f.mouthCorner[1],
+  chinLength:abs(f.chin[1]),
+  earTop:abs(f.earTop[0]),
+  earBottom:abs(f.earBottom[0])
+ }
+}
 // Identity deformation field. This is the geometry layer between landmarks
 // and the shared topology. Each cast gets a different cranial, cheek, jaw,
 // nasal and chin response while keeping the same animation-friendly mesh.
