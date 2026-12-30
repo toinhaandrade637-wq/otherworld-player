@@ -1080,6 +1080,10 @@ export function addHair(c,head,torso){
   const curve=new T.CatmullRomCurve3(points,false,'centripetal')
   curve.arcLengthDivisions=24
   const geometry=new T.TubeGeometry(curve,18,.11+R(0,.045),5,false)
+  // Hair guides are authored in millimetres, while the batch fibre layers
+  // already emit metres. Keep the root-to-tip shafts in the same metric
+  // space or they become 1000x too large and disappear from the scalp.
+  geometry.scale(.001,.001,.001)
   const mesh=new T.Mesh(geometry,strandMaterial)
   mesh.name='头皮根部发丝 '+(k+1)
   mesh.castShadow=true;mesh.receiveShadow=true
