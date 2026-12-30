@@ -2,7 +2,7 @@ import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {tintMap as detailSample} from './linFace.js'
 import {eyesForCast} from './castGaze.js'
-import {identityDeformation} from './landmarks.js'
+import {identityDeformation,featuresFor} from './landmarks.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H} from './complexion.js'
@@ -99,7 +99,17 @@ function curve(parent,name,m,points,r,color,closed=false){
 const sample=(n,fn)=>Array.from({length:n},(_,i)=>fn(i/(n-1)))
 export function addFace(c,head){
  const h=new T.Group();h.scale.setScalar(.001);head.add(h);h.name='头面 · '+c.name
- const f=c.female,i=c.id,[jaw,ch,ex,tilt,ap,ns,ny,mw,sm,pitch,by]=prop[i]
+ const f=c.female,i=c.id
+ let [jaw,ch,ex,tilt,ap,ns,ny,mw,sm,pitch,by]=prop[i]
+ // Apply identity ratios to the actual facial geometry. These values used to
+ // live only in the gaze layer, so lips, nose wings and the mandible still
+ // shared one generic cast even when their identity record differed.
+ const fit=featuresFor(i)
+ ex*=1+fit.eyeSpacing*.032
+ ap*=fit.eyeOpen
+ mw*=fit.lipWidth
+ ns*=fit.noseWing
+ jaw+=(fit.mandible-1)*5.2
  h.userData.chin=[.936,.913,.898,.914,.95,.951,.971,.994][i]
  const identityAt=(x,y)=>{
   const q=identityDeformation?.(i,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0)
