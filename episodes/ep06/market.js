@@ -642,7 +642,7 @@ export function market(k){
         box(ash,px-.048*d,l-.008,-4.652,.026,.044,.042,.81);
       }
       if(i!==0||d>0)notice(i===3?5:i,px,1.86+.071*i+.156*d,-4.699,.161,.332,.078*d,.87);
-      if(i===4||i===0||d===-1&&i!==1){
+      if(i===0||d===-1&&i!==1){
         const x=d*2.133;
         hamper(x,-4.85,.213,.437+.057*i,3);
       }
@@ -652,7 +652,8 @@ export function market(k){
       // A hanging work label seen edge-on from the arcade, broadside
       // through the doorway. The suspension is fixed to the cross beam.
       const d=i===3?1:-1;
-      frame(base+d*1.947,-4.959,-d*1.015);
+      const offset=i===3?2.27:1.947,drop=i===3?-4.749:-4.959;
+      frame(base+d*offset,drop,-d*1.015);
       box(oak,0,1.839,0,.438,.277,.04,1.34);
       for(const s of [-1,1]){
         box(ash,0,1.839+s*.142,0,.462,.024,.055);
@@ -663,7 +664,7 @@ export function market(k){
       box(metal,0,3.142,0,.047,.063,.051,.78);
       notice(i===3?5:i,0,1.839,.025,.389,.228,.014,.939);
       frame(base,0);
-      box(ash,d*1.947,3.184,-5.035,.072,.064,.241);
+      box(ash,d*offset,3.184,(drop-5.106)/2,.072,.064,5.165+drop);
       if(i===2)notice(2,0,1.678,-7.551,.679,1.112,-.023,1.37);
       if(i===3){
         box(post,.318,1.617,-7.514,.892,1.97,.162,.92);
@@ -672,8 +673,52 @@ export function market(k){
       }
     }
   }
+  // A high, river-facing light well above the pawn drawers. Laths sit ahead
+  // of the oiled paper. Folded indigo draught screens hang behind the jambs.
+  const bluePaper=surface(0x526c73,.86,0,'cloth');
+  bluePaper.emissive.set(0x599bbc);bluePaper.emissiveMap=bluePaper.map;
+  const drape=surface(0x394447,.894,0,'cloth');
+  drape.side=T.DoubleSide;
+  function lightWell(){
+    const z=-6.967;
+    box(ash,0,3.052,z-.064,4.746,.526,.126);
+    for(let j=-3;j<=3;j++){
+      const x=j*.64,shade=.69+.27*Math.cos(j*1.38+.35);
+      panel(bluePaper,x,3.051,z+.001,.598,.373,shade);
+      box(post,x-.31,3.051,z+.032,.042,.444,.066);
+      for(let n=-3;n<=3;n++)box(ash,x+n*.078,3.051,z+.019,.014,.386,.023,.78);
+      for(let d of [-1,1]){
+        box(oak,x,3.051+.116*d,z+.019,.61,.019,.037);
+        box(ash,x+.197*d,3.051,z+.033,.018,.232,.023);
+        box(ash,x+.225*d,3.051,z+.033,.071,.018,.023);
+      }
+    }
+    for(let d of [-1,1]){
+      box(oak,0,3.051+.218*d,z+.053,4.73,.083,.153);
+      box(metal,0,3.051+.185*d,z+.135,4.59,.008,.009,.42);
+      // The roll presses into the tie at waist height, then fans out again.
+      const fold=(u,v)=>{
+        const pinch=Math.exp(-((v-.643)**2)*73);
+        const a=u*Math.PI*10+.33*Math.sin(v*7+u*5)+d*.21;
+        const w=.395-.232*pinch+.116*Math.cos(v*5.42);
+        return [d*(2.491-w*u),3.133-2.841*v+.051*Math.cos(a*.52)*v*v-.23*u*v*(1-v),
+          -5.127+(.055*Math.cos(a)+.016*Math.cos(2*a))*(1-.51*pinch)+.159*v+.026*pinch]
+      };
+      for(let i=0;i<36;i++)for(let j=0;j<20;j++){
+        const s=i/36,t=(i+1)/36,u=j/20,v=(j+1)/20;
+        const hem=j===18||i===33||i===35;
+        face(hem?cloth:drape,fold(s,v),fold(t,v),fold(t,u),fold(s,u),hem?.52:.94+.163*Math.sin(i*1.8),.037,.136,s*1.332,1-v*2.72);
+      }
+      for(let j=0;j<3;j++)box(j===1?metal:oak,d*2.435,1.298+j*.024,-4.917,.207,.021,.06,.69);
+      for(let j=0;j<4;j++){
+        const x=d*(2.377+.014*j);
+        box(j%2?cloth:post,x,1.219,-4.906,.012,.177+.013*Math.cos(j),.014,.76);
+      }
+    }
+  }
   function shop(i){
     frame(i*7,0);
+    if(i===4)lightWell();
     const height=[4.13,6.89,4.52,6.69,7.77][i];
     const width=[6.1,6.58,6.11,6.69,6.56][i];
     // Counter access stays clear to |X| <= 2.4 from z=-4.42 to -7.5.
@@ -1076,7 +1121,7 @@ export function market(k){
   });
   const flag=new T.MeshStandardMaterial({map:textile,emissiveMap:textile,emissive:0xffbea2,roughness:.91,vertexColors:true});
   function streamer(i,x,z){
-    box(ash,x,3.382,z-.79,.081,.088,2.548);
+    box(ash,x,3.382,(z+.476-5.121)*.5,.081,.088,z+5.597);
     for(const d of [-1,1]){
       box(metal,x,3.375,z+.334*d,.106,.103,.045);
       box(cloth,x,3.31,z+.231*d,.046,.181,.073);
@@ -1096,7 +1141,7 @@ export function market(k){
   for(let i=0;i<5;i++){
     const x=i*7;
     frame(x,0);
-    const side=i%2?1:-1,z=i===3?-2.892:-3.241;
+    const side=i%2?1:-1,z=i===3?-2.61:i===4?-3.71:-3.241;
     if(i===0||i===3||i===4)streamer(i,side*2.93,z);
     else{
       box(ash,side*2.93,3.366,-4.36,.117,.116,2.471);
@@ -1271,6 +1316,12 @@ export function market(k){
   }
   landing(-29.84,false,5.214);
   landing(-23.57,true,5.17);
+  // Beyond the east bridge, break the uniform horizon into staggered
+  // floating light and silhouettes, while preserving the central fairway.
+  const previousSeed=seed;
+  landing(54.53,false,4.34);
+  landing(61.4,true,4.91);
+  seed=previousSeed;
   // A raised, segmental stone bridge closes the vista without sealing the channel.
   for(const x of [-38.62,47.51]){
     frame(x,8.5,x<0?Math.PI*.5:-Math.PI*.5);
@@ -1285,7 +1336,10 @@ export function market(k){
       const p=[l,hi(a)+.866,1.42],q=[r,hi(b)+.866,1.42];
       rail(slate,p,q,.116,.131);
       box(foot,l,hi(a)+.499,1.421,.129,.917,.134,.71);
-      if(i%2===0)shade(l,hi(a)-.524,1.621,.159,1);
+      if(i%2===0){
+        shade(l,hi(a)-.524,1.621,.159,1);
+        if(x>0&&i>1)k.lamps.push(point(l,hi(a)-.524,1.621));
+      }
     }
     for(const s of [-1,1]){
       box(foot,s*8.092,.111,.01,1.509,4.013,2.88);
@@ -1327,9 +1381,11 @@ export function market(k){
       const a=j*2.4,l=h*range(.097,.229),dx=l*Math.cos(a),dz=l*Math.sin(a),dy=h*range(.746,.978);
       rail(ash,[0,h*.466,0],[dx,dy,dz],.104,.263);
       for(let d of [0,1,2,3]){
-        const u=Math.sin(a+1.386*d)*h*.219,v=Math.cos(a+1.386*d)*h*.219;
-        const y=dy-h*.136,t=dy+h*.176;
-        face(leaf,[dx-u,y,dz-v],[dx+u,y,dz+v],[dx+u+.52,t,dz+v+.311],[dx-u+.52,t,dz-v+.311],range(.68,1.311));
+        const scale=h*(.168+.028*Math.sin(a+d));
+        const u=Math.sin(a+1.386*d)*scale,v=Math.cos(a+1.386*d)*scale;
+        const y=dy-h*(.11+.035*Math.cos(d+a)),t=dy+h*.153;
+        const sinTilt=.73*Math.sin(d+2*a);
+        face(leaf,[dx-u,y,dz-v],[dx+u,y,dz+v],[dx+u+sinTilt,t,dz+v+.47],[dx-u+sinTilt,t,dz-v+.47],range(.68,1.311));
       }
     }
   }
@@ -1338,6 +1394,14 @@ export function market(k){
   }
   for(const x of [-16,4,12,33])tree(x,18.24,range(6.81,9.95));
   for(const x of [-5.56,34.15])tree(x,-6.735,7.31);
+  // Low lanterns on the water side of the two piers behind the gate.
+  for(const [x,z] of [[-29.84,5.214],[-23.57,11.83],[54.53,4.34],[61.4,12.09]]){
+    frame(x,z,x<0?Math.PI/2:-Math.PI/2);
+    const side=z<8?(x<0?-1:1):(x<0?1:-1);
+    box(post,.07*side,.286,1.55,.119,1.335,.132);
+    box(ash,-.041*side,.933,1.73,.365,.072,.445);
+    lantern(-.103*side,.625,1.861,.183,1.24,false);
+  }
   flush();
   let last;
   return s=>{
@@ -1345,6 +1409,7 @@ export function market(k){
     if(last===stamp)return;
     last=stamp;
     const warmth=s.day?.017:s.closed?.25:1;
+    bluePaper.emissiveIntensity=s.day?.36:s.closed?.087:.235;
     litWindows.forEach((m,i)=>m.emissiveIntensity=[.006,.055,.39,1.55][i]*warmth);
     lampMat.color.set(s.day?0xdfbb98:s.closed?0xc69e72:0xffca92).multiplyScalar(s.day?1:s.closed?.84:1.78);
     ink.emissiveIntensity=s.day?.019:s.closed?.054:.113;

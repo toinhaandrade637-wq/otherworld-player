@@ -1,5 +1,5 @@
-import {cast} from './rules.js';
-import {seat,chairs,chairZ,basketPosition,scaleSeat,benchCenter,banks,gates} from './route.js';
+import {cast,next,playingBeat} from './rules.js';
+import {dist,route,way,seat,chairs,chairZ,basketPosition,scaleSeat,benchCenter,banks,gates} from './route.js';
 
 const colors=['#f6d9a6','#ee846a','#dfa3d7','#83acd8','#c1d9e0','#ff693f'];
 const X=x=>168+x*22,Y=z=>162+z*22;
@@ -7,7 +7,19 @@ export function readPlan(e){
  const r=e.currentTarget.getBoundingClientRect();
  return [((e.clientX-r.left)*960/r.width-168)/22,((e.clientY-r.top)*350/r.height-162)/22]
 }
-export function diagram(s,mode,feet,path,walking){
+// Preview only stationary, actionable beats. Moving furniture is allowed
+// to settle first. A pause preserves the exact route already swept on foot.
+export function preview(s,paused){
+ const task=next(s);
+ if(!task||playingBeat(s)||s.watching||s.closing)return null;
+ const [actor,key,operation]=task,from=s.people[actor],to=way[key];
+ if(dist(from,to)<=.001){
+  if(operation==='swap')return {actor,exchange:true,points:[from,seat(s)]};
+  return {actor,points:[]}
+ }
+ return {actor,points:paused||route(from,to,s,actor)||[]}
+}
+export function diagram(s,mode,feet,path,walking,pending){
  const c=document.getElementById('diagram').getContext('2d');
  c.save();c.fillStyle='#152c3b';c.fillRect(0,0,960,350);
  c.lineCap=c.lineJoin='round';c.textAlign='center';c.textBaseline='middle';
@@ -52,6 +64,18 @@ export function diagram(s,mode,feet,path,walking){
  for(const [x,z] of [seat(s),scaleSeat(s)])rect(x-.22,z-.19,.44,.38,wood);
  const [cx,cz]=basketPosition(s);
  c.fillStyle='#946136';c.beginPath();c.arc(X(cx),Y(cz),6,0,2*Math.PI);c.fill();
+ if(pending?.points.length>1){
+  const jump=pending.exchange,pts=pending.points;
+  c.save();c.beginPath();
+  for(const [x,z] of pts)c.lineTo(X(x),Y(z));
+  c.setLineDash(jump?[1,9]:[8,7]);
+  c.lineWidth=7;c.strokeStyle=jump?'#122832':'#713b20';c.stroke();
+  c.lineWidth=3.6;c.strokeStyle=jump?'#75f1ef':'#ffd19b';c.stroke();
+  c.restore();
+  const [x,z]=pts.at(-1);
+  c.lineWidth=3;c.strokeStyle=jump?'#75f1ef':'#713b20';
+  c.beginPath();c.arc(X(x),Y(z),10,0,Math.PI*2);c.stroke()
+ }
  if(walking&&path.length>1){
   c.beginPath();for(const [x,z] of path)c.lineTo(X(x),Y(z));
   c.strokeStyle='#7e391f';c.lineWidth=8;c.stroke();c.strokeStyle='#ff9c48';c.lineWidth=4;c.stroke();
@@ -62,6 +86,9 @@ export function diagram(s,mode,feet,path,walking){
  c.canvas.style.cursor=mode==='walk'?'crosshair':'default';
  const p=mode==='play'?s.people:[...(s.figures?s.people:[]),feet];
  p.forEach(([x,z],i)=>{
+  if(mode==='play'&&i===(pending?.actor??s.moving)){
+   c.beginPath();c.arc(X(x),Y(z),11,0,2*Math.PI);c.strokeStyle='#fff9d9';c.lineWidth=2;c.stroke();
+  }
   c.beginPath();c.arc(X(x),Y(z),7,0,2*Math.PI);
   c.fillStyle=mode!=='play'&&i===p.length-1?'#fff':colors[i];c.fill();c.lineWidth=2;c.strokeStyle='#182733';c.stroke()
  });

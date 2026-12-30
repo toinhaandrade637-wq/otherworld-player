@@ -45,7 +45,7 @@ export function river(scene,k,renderer){
  const rt=new T.WebGLRenderTarget(720,420,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
  uniforms.reflection.value=rt.texture;
  // Each narrow glint comes from a real river-facing lantern, including boat lamps.
- const lights=k.lamps.filter(([x,y,z])=>x>-16&&x<29&&y<3.18&&z>3&&z<20);
+ const lights=k.lamps.filter(([x,y,z])=>x>-33&&x<48&&y<3.18&&z>3&&z<20);
  const floats=k.floatLights||[];
  uniforms.sources={value:lights.slice(0,19).map(p=>new T.Vector3(...p))};
  const quayRT=new T.WebGLRenderTarget(640,384,{type:rt.texture.type});
@@ -108,14 +108,14 @@ export function river(scene,k,renderer){
       float along=dot(tangent,toward);
       float gap=abs(dot(tangent.yx*vec2(-1.,1.),toward)+delta.y*.32);
       float stretch=abs(along/max(.001,len)-e.y*d/max(.02,e.y*d+sources[i].y-W.y));
-      float width=.061+along*.025;
+      float width=.052+along*.023;
       if(along>0.&&along<len&&gap<width*2.7){
        float spread=1./(1.+pow(gap/width,2.)+stretch*stretch*22.);
-       glint+=spread*spread*pow(clamp(.245+abs(q)*3.9,0.,1.),4.);
+       glint+=spread*spread*pow(clamp(.245+abs(q)*3.48,0.,1.),4.);
       }
     }
     C+=glint*mix(vec3(2.17,.818,.235),vec3(.16,.132,.074),day);
-    C=mix(C,skyline,.41*smoothstep(18.,76.,d));
+    C=mix(C,skyline,.77*smoothstep(20.,72.,d));
     gl_FragColor=vec4(C,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -155,8 +155,8 @@ export function river(scene,k,renderer){
  Object.assign(sun.shadow.camera,{left:-26,right:26,top:18,bottom:-18,near:1,far:96});
  sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00023;sun.shadow.normalBias=.018;
  scene.userData.keyLight=sun;sun.castShadow=true;bounce.position.set(8,4,19);
- const pawn=new T.PointLight(0x73c7ed,6.6,4.32,2);
- pawn.position.set(28.12,3.25,-5.96);scene.add(pawn);
+ const pawn=new T.PointLight(0x60c7fa,6.6,3.44,2);
+ pawn.position.set(28.32,3.031,-6.461);scene.add(pawn);
  const boatLight=new T.PointLight(0xffa257,1.22,3.76,2);
  boatLight.position.set(22.86,-.03,11.72);scene.add(boatLight);
  const sideLight=new T.PointLight(0x8cbada,1,7.86,2);
@@ -212,8 +212,8 @@ export function river(scene,k,renderer){
   sun.position.set(-13,29,15);sun.color.set(d?0xffe3b2:0x96beff);sun.intensity=d?5.68:.86;
   bounce.color.set(d?0xfff5e2:0x88b6ed);bounce.intensity=d?.37:.16;
   edgeLights.forEach((l,i)=>l.intensity=(d?.08:1)*[3.23,3.66,4.84,1.61,.86][i]);
-  points.forEach((l,i)=>l.intensity=[5.52,7.27,5.16,7.34,4.61,18.7][i]*(d?.19:s.closed?.54:1));
-  pawn.intensity=d?.72:13.8;boatLight.intensity=d?.18:.95;sideLight.intensity=d?.7:4.26;
+  points.forEach((l,i)=>l.intensity=[5.52,6.19,4.54,6.28,3.38,18.7][i]*(d?.19:s.closed?.54:1));
+  pawn.intensity=d?.87:6.89;boatLight.intensity=d?.18:.95;sideLight.intensity=d?.7:4.26;
   renderer.shadowMap.enabled=!fast;renderer.shadowMap.needsUpdate=true;
   quayRT.setSize(fast?336:680,fast?195:399);rt.setSize(fast?448:1024,fast?254:570);motes.visible=!d
  }

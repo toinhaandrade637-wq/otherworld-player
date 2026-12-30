@@ -48,7 +48,12 @@ export function stage(canvas){
  }
  function show(id){
   shot=shots.find(v=>v.id===id)||shots[0];mode='orbit';orbit.enabled=true;
-  aim(shot.eye,shot.aim,shot.fov);orbit.target.fromArray(shot.aim);orbit.update();staticLens=true;return true
+  // A portrait crop needs a new optical axis or the subject can fall
+  // outside the frame altogether. Keep the camera on the same physical mark.
+  const centre={scale:[21,1.417,-4.704],dream:[14,1.267,-4.892],table:[7,1.206,-4.878]}[shot.id];
+  const crop=centre?1-T.MathUtils.smoothstep(camera.aspect,.72,1.91):0;
+  const target=crop?shot.aim.map((v,i)=>T.MathUtils.lerp(v,centre[i],crop)):shot.aim;
+  aim(shot.eye,target,shot.fov);orbit.target.fromArray(target);orbit.update();staticLens=true;return true
  }
  function resize(){layout();if(mode==='orbit'&&staticLens)show(shot.id)}
  window.addEventListener('resize',resize);orbit.addEventListener('change',()=>{staticLens=false;dirty=reflection=true});

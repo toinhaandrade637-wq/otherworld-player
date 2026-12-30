@@ -1,4 +1,4 @@
-import {way,launch,legal,dist,seat} from './route.js';
+import {gates,way,launch,legal,dist,seat} from './route.js';
 export const cast=['周之之','阿野','程希','陈默','林序','纪衡'];
 export const height=[1.72,1.84,1.62,1.77,1.79,1.81];
 export const tideSeconds=720; // Rehearsal setting only. V7.4.2 specifies a level, no fixed time.
@@ -85,6 +85,20 @@ export function release(s){
 }
 export function close(s){
  if(s.closed||!open(s))return false;
+ // The optional wait only accelerates the tide. The same two people
+ // waiting in the same places also board when the water rises naturally.
+ if(next(s)?.[2]==='atGate'&&s.inside&&s.redeemed&&present(s,0,'west')&&present(s,5,'pane')){
+  s.boarded=true;s.index++;s.action='atGate';s.actionTime=0;
+ }
+ // Lock transactions immediately. A walker under a lintel finishes one
+ // safety step on this same plank before any of the gates descend.
+ const sidestep=[];
+ for(const [actor,[x,z]] of s.people.entries()){
+  if(Math.abs(z-1)>=.5||!gates.some(g=>Math.abs(g-x)<=.33))continue;
+  const dest=z<=1?.49:1.51;
+  sidestep.push({actor,z,dest})
+ }
+ if(sidestep.length){s.sidestep=sidestep;s.clearance=.38}
  s.closed=true;s.closing=false;s.tide=1;release(s);s.lost=s.pawn&&!s.redeemed;
  s.beat=s.won?(s.lost?'胜局保留，记忆永久留在集市':'闸板落下，六行蓝字都还在'):'闭市，未能在水到线前完成亲登和清账';
  return true
@@ -98,8 +112,18 @@ export function advance(s,dt){
  }
  s.actionTime+=dt;
  if(s.greeting!=null)s.greeting=Math.min(3,s.actionTime);
- if(s.closed){s.gate=Math.min(3,s.gate+dt*.92);return}
- s.elapsed+=dt;s.tide=Math.min(1,s.elapsed/tideSeconds);
+ if(s.closed){
+  if(s.clearance>0){
+   const move=Math.min(s.clearance,dt);dt-=move;s.clearance-=move;
+   const fraction=1-s.clearance/.38,f=fraction*fraction*(3-2*fraction);
+   for(const {actor,z,dest} of s.sidestep){
+    const old=s.people[actor][1],w=z+(dest-z)*f;
+    s.stride[actor]+=Math.abs(w-old);s.people[actor]=[s.people[actor][0],w]
+   }
+  }
+  s.gate=Math.min(3,s.gate+dt*.92);return
+ }
+ s.elapsed=Math.min(tideSeconds,s.elapsed+dt);s.tide=s.elapsed/tideSeconds;
  if(s.loaded)s.hoist=Math.min(1,s.hoist+dt*.52);
  if(s.tide>=1){close(s);return}
  if(s.watching){

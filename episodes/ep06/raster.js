@@ -241,7 +241,7 @@ export function raster(canvas){
     const light=spill+lamp/(.48+dx*dx+(w+4.04)**2+(y-2.31)**2)+(day?3:8)/(2+(x+10)**2+(y-3.9)**2+(w-8.6)**2)
     const ao=(z>.4&&l>3&&l<W-3&&j>3&&j<H-3)?1-.085*((Z[i-3]<z*.96)+(Z[i+3]<z*.96)+(Z[i-W*3]<z*.96)+(Z[i+W*3]<z*.96)):1
     const key=illum[i]*visibility,up=.94+.28*lit[i],basic=illum[i]<0
-    const cold=day?0:4.6/(.95+(28-x)**2+(y-3.47)**2+(w+6.19)**2)
+    const cold=day?0:5.33/(.83+(28.32-x)**2+(y-3.03)**2+(w+6.46)**2)
     const lantern=day?0:.61/(.29+(22.88-x)**2+(y-.04)**2+(w-11.76)**2)
     const red=albedo[a]*(basic?1.5:(day?.64*up+1.16*key:.088*up+.069*key)+light+cold*.14+lantern)
     const green=albedo[a+1]*(basic?1.5:(day?.63*up+key:.121*up+.126*key)+light*.54+cold*.6+lantern*.44)

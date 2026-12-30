@@ -80,6 +80,23 @@ export function props(k) {
   const tea=mat('#5d3018',.092,.12),umber=mat('#523726',.29,0,'bronze'),
     rush=mat('#9e7547',.88,0,'cloth'),celadon=mat('#536c64',.18,.06);
   const shapes=new Map(),ceramicGlaze=new Map();
+  // Glaze crazing and pinholes stay fixed to the clay as the object turns.
+  // The same thin lines scatter the reflection as well as darkening the glaze.
+  const crazing=print(384,256,c=>{
+    c.fillStyle='#faf7ed';c.fillRect(0,0,384,256);
+    for(let i=0;i<490;i++){
+      const u=(i*137.52)%384,v=(i*117.3+i*i*.71)%256;
+      c.fillStyle=i%5?'#8b562917':'#462a1a51';
+      c.beginPath();c.ellipse(u,v,.3+i%4*.28,.3+i%5*.42,i,0,TAU);c.fill();
+    }
+    c.strokeStyle='#453b3148';c.lineWidth=.74;
+    for(let i=0;i<16;i++)for(let j=0;j<13;j++){
+      const point=(x,y)=>[24*x+7*Math.sin(y*14+x*7),21*y+8*Math.cos(x*47+y*9)];
+      c.beginPath();c.moveTo(...point(i,j+1));c.lineTo(...point(i,j));
+      if((i+j)%3)c.lineTo(...point(i+1,j));
+      c.stroke()
+    }
+  });crazing.update();
   function thrown(g,m,x,y,z,r,h,kind,profile,n=20){
     if(!shapes.has(kind)){
       const geo=new T.LatheGeometry(profile.map(p=>new T.Vector2(...p)),n);
@@ -104,23 +121,30 @@ export function props(k) {
       geo.computeVertexNormals();shapes.set(kind,geo)
     }
     if(!ceramicGlaze.has(m)){
-      const toned=m.clone();toned.vertexColors=true;ceramicGlaze.set(m,toned)
+      const toned=m.clone();toned.vertexColors=true;
+      toned.map=crazing.material.map;
+      toned.bumpMap=toned.map;toned.bumpScale=.00018;
+      toned.roughnessMap=bronze.roughnessMap;toned.roughness=.46+m.roughness*.29;
+      toned.normalMap=null;ceramicGlaze.set(m,toned)
     }
-    const o=add(g,ceramicGlaze.get(m),shapes.get(kind),x,y,z);o.scale.set(r,h,r);return o
+    const o=add(g,ceramicGlaze.get(m),shapes.get(kind),x,y,z);
+    o.rotation.y=3.4*Math.sin(x*78+z*17+r*49);o.scale.set(r,h,r);return o
   }
+  const biscuit=mat('#896044',.827,0,'paper');
   function bowl(g,x,y,z,r=.105,m=china){
     ao(g,x,y,z,r*2.81);
     thrown(g,m,x,y,z,r,r,'bowl',[[0,0],[.44,0],[.44,.13],[.53,.16],[.76,.34],
       [.9,.56],[1,.81],[.989,.845],[.946,.84],[.86,.58],[.68,.35],[.48,.23],[.33,.2],[0,.2]],28);
-    horizontal(g,cobalt,x,y+r*.70,z,r*.957,r*.013,28);
-    horizontal(g,cobalt,x,y+r*.824,z,r*.978,r*.011,28);
-    horizontal(g,cobalt,x,y+r*.235,z,r*.48,r*.015,22);
+    const pigment=m===china?cobalt:umber;
+    horizontal(g,pigment,x,y+r*.70,z,r*.957,r*.013,28);
+    if(m===china)horizontal(g,pigment,x,y+r*.75,z,r*.976,r*.009,28);
+    horizontal(g,biscuit,x,y+r*.042,z,r*.435,r*.024,22);
   }
   function pot(g,x,y,z,r,h,m){
     ao(g,x,y,z,r*2.4);
     thrown(g,m,x,y,z,r,h,'pot',[[0,0],[.65,0],[.7,.065],[.84,.17],[.98,.43],
       [1,.61],[.936,.738],[.756,.816],[.55,.866],[.55,.929],[.631,.953],[.611,1],
-      [.483,1],[.478,.797],[.17,.637],[0,.62]],16);
+      [.483,1],[.478,.797],[.17,.637],[0,.62]],24);
     horizontal(g,umber,x,y+h*.93,z,r*.553,r*.035,16);
     C(g,blackwood,x,y+.846*h,z,r*.464,r*.464,.003);
   }
@@ -202,7 +226,7 @@ export function props(k) {
   // Tight endgrain and polish belong to the counter tops only. The broad
   // facade planks keep the rougher relief used by the surrounding buildings.
   const topBoards=[oak,chestnut].map((m,i)=>{
-    const q=m.clone();q.roughness=i?.681:.628;q.normalScale.setScalar(.38);
+    const q=m.clone();q.roughness=i?.754:.734;q.normalScale.setScalar(.254);
     q.bumpScale=.0009;return q
   });
   function counter(g,dining=false){
@@ -254,24 +278,56 @@ export function props(k) {
     B(g,bronze,0,y-.043,-4.475,3.5,.009,.005);
   }
   // Wall of individually framed pigeonholes. Recessed handle plates and label slips.
+  // One shared sheet of yellowed labels. No legible story text is added
+  // behind the actors. A little vermilion survives on the oldest slips.
+  const tagSheet=print(512,256,c=>{
+    for(let i=0;i<16;i++){
+      const u=i%4*128,v=Math.floor(i/4)*64;
+      c.fillStyle=['#9b825e','#a5987d','#746855','#b99f70','#88694b'][i%5];
+      c.fillRect(u,v,128,64);
+      c.fillStyle='#32211577';c.fillRect(u+4,v+4,120,2);c.fillRect(u+5,v+58,116,2);
+      c.fillStyle='#372219b0';
+      for(let j=0;j<18;j++){
+        const a=18+((j*23+i*9)%68),b=18+(j*17+i*3)%24;
+        c.fillRect(u+a,v+b,j%2?3:13,j%2?13:3)
+      }
+      if(i%3){c.fillStyle='#782411ad';c.fillRect(u+95,v+25,15,16)}
+    }
+  });tagSheet.update();
   function cabinet(g,x,cols,rows,step){
+    const tabs=[];
     const w=step*cols,h=.224*rows;
     B(g,blackwood,x,.508+h*.5,-7.235,w+.082,h+.068,.432);
     B(g,chestnut,x,.25,-7.23,w+.08,.5,.46);
     for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
       const u=x+(i-(cols-1)/2)*step,v=.62+j*.224,serial=i+cols*j;
       const seed=Math.floor(9731*Math.abs(Math.sin(serial*17.391+x*5.736+.19)))%203;
-      const drawer=group(g,u,v,seed===20?.043:seed%15===1?.008:0);
-      B(drawer,seed%5===0?leg:chestnut,0,0,-6.986,step-.017,.208,.073);
+      const lift=seed===20?.043:seed%15===1?.008:-.00052*(seed%12);
+      const drawer=group(g,u,v,lift);
+      B(drawer,seed%5===0?leg:seed%7===3?blackwood:chestnut,0,0,-6.986,step-.017,.208,.073);
+      B(drawer,leg,0,.092,-6.948,step-.032,.01,.008);
+      B(drawer,blackwood,0,-.022,-6.948,.068,.049,.007);
       B(drawer,bronze,0,-.023,-6.939,.052,.036,.022);
+      C(drawer,bronze,0,-.023,-6.924,.008,.011,.01,8).rotation.x=PI/2;
       if(seed%5!==1){
         const pull=ring(drawer,bronze,0,-.047,-6.922,.021,.003,10);
         pull.rotation.x=-.14-(seed%6)*.029;
       }
-      if(seed%13!==0&&seed%4!==3)B(drawer,ink,-.008,.028,-6.941,.017+seed%7*.006,.006,.003);
-      if(seed%13!==0)B(drawer,serial%7?paper:flax,0,.029,-6.947,.087,.033,.008);
-      if(seed%14===1)B(drawer,paper,.051,-.067,-6.921,.051,.084,.006).rotation.z=.21;
+      if(seed%13!==0&&seed%11!==3){
+        const w=.069+(seed%6)*.005,h=.025+(seed%4)*.002;
+        const dx=.011*Math.sin(seed),dy=.039+.007*Math.cos(seed);
+        const tag=new T.PlaneGeometry(w,h),uv=tag.attributes.uv;
+        for(let l=0;l<4;l++)uv.setXY(l,(seed%4+.04+.92*uv.getX(l))/4,
+          (Math.floor(seed/4)%4+.04+.92*uv.getY(l))/4);
+        tag.rotateZ(.092*Math.sin(seed*4)).translate(u+dx,v+dy,-6.943+lift);
+        tabs.push(tag);
+        B(drawer,blackwood,dx,dy,-6.947,w+.005,h+.007,.007).rotation.z=.092*Math.sin(seed*4);
+      }
+      if(seed%14===1)B(drawer,flax,.051,-.067,-6.947,.051,.084,.006).rotation.z=.21;
     }
+    add(g,tagSheet.material,mergeGeometries(tabs),0,0,0);
+    tabs.forEach(t=>t.dispose());
+    for(let j=0;j<=rows;j++)B(g,blackwood,x,.508+.224*j,-6.971,w,.012,.074);
     B(g,oak,x,.535+h,-7.215,w+.124,.064,.504);
   }
   function shelf(g,x,count,width=1){
@@ -476,15 +532,29 @@ export function props(k) {
     const x=[-1.20,-.16,.91][i],z=[-4.84,-4.905,-4.788][i];
     const place=group(food,x,.777,z);place.rotation.y=[-.067,.102,-.18][i];
     if(i!==1){
-      B(place,i?cloth:flax,0,.002,0,.653,.004,.38);
-      for(const a of sides)B(place,rush,a*.292,.004,0,.009,.001,.38)
+      // Worn place mats cup slightly at their edges, flat under the foot.
+      const matTop=leaf(36,16,(u,v)=>{
+        const edge=(u*2-1)**12,lip=(v*2-1)**10;
+        const wear=.004*edge*(.5+.5*Math.sin(17*v+6*u))+.002*lip*Math.cos(15*u);
+        return [(.653+.005*Math.sin(v*19))*(u-.5),.004+wear,
+          (.38+.004*Math.sin(u*44))*(v-.5)]
+      });
+      B(place,i?cloth:flax,0,.001,0,.647,.002,.375);
+      add(place,i?cloth:flax,matTop,0,0,0);
+      for(const a of sides)for(const gap of [0,.014])
+        B(place,rush,a*(.292+gap),.005,0,.004,.001,.376)
     }
     const floor=i===1?0:.004;
     bowl(place,0,floor,0,.111,i===2?glaze:china);
     if(i===1)bowl(place,.008,.052,0,.103,glaze);
     if(i!==1){
       B(place,celadon,.186,.013,.059,.059,.018,.016);
-      for(const d of sides)B(place,chestnut,.186+.01*d,.018,-.009,.008,.008,.258).rotation.x=-.12
+      for(const d of sides){
+        const taper=C(place,d>0?chestnut:leg,.186+.009*d,.0195,-.009,.0046,.0023,.258,8);
+        taper.rotation.set(PI/2-.102,0,-.012*d);
+        for(const t of [0,.009])
+          C(place,bronze,.186+.0104*d,.031+t*.102,.096+t,.00472,.00472,.0031,8).rotation.x=PI/2-.102
+      }
     }
     if(i!==2)teaCup(place,-.207,floor,-.098,.067,i?celadon:china)
   }
@@ -517,19 +587,46 @@ export function props(k) {
   pot(food,-.511,.777,-5.243,.075,.142,umber);
   teaCup(food,1.462,.777,-4.749,.066);
   B(food,oak,.511,.81,-5.17,.43,.066,.215);
-  for(let j=0;j<3;j++)pot(food,.37+j*.141,.843,-5.166,.057,.125+j*.039,[ink,crimson,cobalt][j]);
+  const oxblood=mat('#733c30',.52),saltGlaze=mat('#506062',.39);
+  for(let j=0;j<3;j++){
+    const x=.37+j*.141,z=-5.166+.014*Math.cos(9*j),rad=[.061,.054,.059][j];
+    const h=[.121,.169,.193][j];
+    pot(food,x,.843,z,rad,h,[ink,oxblood,saltGlaze][j]);
+    if(j!==2){
+      C(food,leg,x,.843+h,z,rad*.53,rad*.47,.018,16);
+      horizontal(food,rush,x,.843+h*.90,z,rad*.564,.0024,20);
+    }
+  }
   pot(food,1.465,.777,-5.059,.139,.302,ink);
   F(food,ink,1.465,1.081,-5.059,.088,.036,.088);F(food,bronze,1.465,1.124,-5.059,.019,.022,.019);
   // Bent wicker bail and a poured spout on the table's tea urn.
   const bail=add(food,rush,new T.TorusGeometry(.129,.008,6,22,PI),1.465,1.037,-5.059);
   bail.scale.y=1.44;
   for(const d of sides)F(food,bronze,1.465+d*.126,1.038,-5.059,.019,.022,.019,8);
-  R(food,ink,[1.465,.936,-4.96],[1.456,1.047,-4.857],.022);
-  horizontal(food,bronze,1.456,1.047,-4.857,.023,.003);
+  for(let j=0;j<16;j++){
+    const a=(j+1)*PI/17;
+    const binding=ring(food,j%5?umber:bronze,1.465+.129*Math.cos(a),1.037+.18576*Math.sin(a),-5.059,.0087,.0019,8);
+    binding.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),
+      new T.Vector3(-Math.sin(a),1.44*Math.cos(a),0).normalize());
+  }
+  const spout=new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(-.004,.039,.066),
+    new T.Vector3(-.007,.092,.087),new T.Vector3(-.009,.111,.103)]);
+  const nose=new T.TubeGeometry(spout,15,.022,12,false),np=nose.attributes.position;
+  for(let i=0;i<np.count;i++){
+    const u=nose.attributes.uv.getX(i),centre=spout.getPointAt(u);
+    const point=new T.Vector3().fromBufferAttribute(np,i).sub(centre);
+    point.multiplyScalar(.76+.94*(1-u)**3+.16*u**12).add(centre);np.setXYZ(i,point.x,point.y,point.z)
+  }
+  nose.computeVertexNormals();
+  add(food,ink,nose,1.465,.936,-4.96);
+  const tilt=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),spout.getTangentAt(1));
+  ring(food,umber,1.456,1.047,-4.857,.019,.0028).quaternion.copy(tilt);
+  const mouth=add(food,blackwood,new T.CircleGeometry(.019,16),1.456,1.045,-4.859);
+  mouth.quaternion.copy(tilt);
   // Glass has a thick rolled lip and a second, offset liquid meniscus. Do not
   // use a second scene render or a fixed camera-facing plate for the memory.
   const glass=new T.MeshStandardMaterial({
-    color:'#577772',roughness:.117,metalness:.35,transparent:true,opacity:.057,
+    color:'#64847c',roughness:.163,metalness:.087,transparent:true,opacity:.067,
     depthWrite:false,side:T.DoubleSide
   });
   glass.forceSinglePass=true;
@@ -540,36 +637,46 @@ export function props(k) {
       float grazing=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
       diffuseColor.a+=.245*grazing;
       outgoingLight+=vec3(.026,.061,.068)*grazing;
-      diffuseColor.a+=min(.43,dot(outgoingLight,vec3(.13,.17,.09)));
+      diffuseColor.a+=min(.365,dot(outgoingLight,vec3(.12,.15,.08)));
       #include <opaque_fragment>
     `);
   };
-  const rim=new T.MeshStandardMaterial({color:'#547270',roughness:.123,metalness:.57});
+  const rim=new T.MeshStandardMaterial({color:'#405a53',roughness:.235,metalness:.37});
   const liquids=['#396a66','#74401c','#294c51'].map(color=>new T.MeshStandardMaterial({
-    color,roughness:.14,metalness:.18,transparent:true,opacity:.235,depthWrite:false
+    color,roughness:.182,metalness:.045,transparent:true,opacity:.293,depthWrite:false
   }));
   const reflected=['#efc187','#adddeb','#f2e2b8'].map((color,i)=>new T.MeshBasicMaterial({
-    color,transparent:true,opacity:[.58,.45,.22][i],depthWrite:false,side:T.DoubleSide
+    color,transparent:true,opacity:[.361,.279,.121][i],depthWrite:false,side:T.DoubleSide
   }));
   // Narrow broken strips follow the curved shoulder and heel of each vessel.
   // They suggest the river and hanging lanterns in the software renderer too.
-  function glints(jar,r,h,a){
+  function glints(jar,r,h,a,radiusAt){
+    const panes=reflected.map(()=>[]);
     for(const [i,angle,spread,start,stop] of [
-      [1,-1.26+a,.052,.07,.721],[0,.78+a,.031,.364,.796],
-      [2,1.42+a,.079,.082,.737],[2,.13+a,.074,.71,.806],
+      [1,-1.26+a,.056,.073,.237],[1,-1.268+a,.027,.522,.71],[0,.78+a,.035,.539,.796],
+      [2,1.42+a,.08,.089,.263],[2,1.391+a,.06,.582,.742],[2,.13+a,.074,.71,.806],
       [0,-.69+a,.061,.697,.792],[1,-1.066+a,.383,.068,.091],
-      [2,.89+a,.083,.107,.632],[1,-.93+a,.012,.102,.454]
+      [2,.89+a,.083,.147,.374],[1,-.93+a,.021,.132,.214]
     ]){
       const geo=new T.PlaneGeometry(1,1,1,16),p=geo.attributes.position;
       for(let t=0;t<p.count;t++){
         const v=.5+p.getY(t),y=start+(stop-start)*v;
-        const d=r*(y<.684?1.008:y<.716?1.008-(y-.684)*.9375:
-          y<.75?.978-(y-.716)*1.765:.918-(y-.750)*4.5375);
-        const b=angle+.032*Math.sin(y*7)+spread*p.getX(t)*Math.sin(PI*v)**.47;
+        const d=r*(radiusAt(y)+.0055);
+        const b=angle+.024*Math.sin(y*7)+spread*p.getX(t)*Math.sin(PI*v)**.47;
         p.setXYZ(t,d*Math.sin(b),y*h,d*Math.cos(b))
       }
-      const q=add(jar,reflected[i],geo,0,0,0);q.renderOrder=3;
+      panes[i].push(geo)
     }
+    for(const [i,v,start,span] of [
+      [0,.938,-.89,1.12],[1,.072,1.145,1.41],[1,.718,.046,.813]
+    ]){
+      const arc=new T.TorusGeometry(r*radiusAt(v),r*.012,4,16,span);
+      arc.rotateZ(start).rotateX(PI/2).translate(0,v*h,0);panes[i].push(arc)
+    }
+    panes.forEach((parts,i)=>{
+      const q=add(jar,reflected[i],mergeGeometries(parts),0,0,0);q.renderOrder=3;
+      parts.forEach(p=>p.dispose());
+    })
   }
   // The two fragments are cast in smoked amber and moonlit jade. Tinted
   // knuckles and a grazing highlight remain readable through the jar.
@@ -589,47 +696,103 @@ export function props(k) {
   function glassJar(g,x,y,z,r,h,hero=false,serial=0){
     const jar=group(g,x,y,z);
     ao(jar,0,0,0,r*3);
-    const points=[[.02,0],[.74,0],[.91,.018],[.995,.075],[1,.684],[.97,.716],
-      [.91,.75],[.547,.83],[.543,.884],[.613,.897],[.61,.929],[.571,.946],
-      [.514,.94],[.493,.911],[.492,.825],[.883,.722],[.939,.68],[.943,.07],[.86,.051]];
-    const shape=new T.LatheGeometry(points.map(([a,b])=>new T.Vector2(a*r,b*h)),hero?42:26);
+    // Keep the story vessel's original neck and stopper seat. On the
+    // working jars, vary the shoulder, taper and bore together. The same
+    // section drives the inner wall, waterline, hanging tags and glints.
+    const [waist,shoulder,neck]=hero?[0,.684,1]:[
+      [.028,.643,.83],[.121,.563,1.08],[.179,.493,.91],
+      [.05,.712,.73],[.063,.63,1.16],[.215,.526,.795]
+    ][serial];
+    const outside=[[.02,0],[.74,0],[.91-waist*.71,.018],[.995-waist*.74,.075],
+      [1,.372],[1-waist*.24,shoulder],[.97-waist*.56,shoulder+(.83-shoulder)*.219],
+      [.91-waist*.72,shoulder+(.83-shoulder)*.452],
+      [.547*neck,.83],[.543*neck,.884],[.613*neck,.897],[.61*neck,.929],[.571*neck,.946]];
+    if(hero)outside.splice(4,1);
+    const radiusAt=y=>{
+      for(let i=2;i<outside.length;i++){
+        const [x0,y0]=outside[i-1],[x1,y1]=outside[i];
+        if(y<=y1)return x0+(x1-x0)*(y-y0)/(y1-y0)
+      }
+      return .571*neck
+    };
+    const inside=hero?[[.514,.94],[.493,.911],[.492,.825],[.883,.722],[.939,.68],[.943,.07],[.86,.051]]:
+      [[.514*neck,.94],[.493*neck,.911],[.492*neck,.825],
+       ...outside.slice(3,8).reverse().map(([u,v])=>[u-.045,v-.005]),
+       [.78-waist*.77,.051],[0,.051]];
+    const shape=new T.LatheGeometry([...outside,...inside].map(([a,b])=>new T.Vector2(a*r,b*h)),hero?42:32);
     const skin=add(jar,glass,shape,0,0,0);skin.renderOrder=1;
-    glints(jar,r,h,.12*Math.sin(serial*2.1));
-    horizontal(jar,rim,0,h*.913,0,r*.594,.003);
-    horizontal(jar,rim,0,h*.032,0,r*.895,.0025,28);
-    // Partial highlights on the rolled rim. Filtered glass colour stays on
-    // the remaining circumference instead of outlining the whole jar.
-    for(const [i,v,radius,start,span] of [
-      [0,.938,.567,-.89,1.12],[1,.072,.988,1.145,1.41],[1,.718,.976,.046,.813]
-    ]){
-      const arc=add(jar,reflected[i],new T.TorusGeometry(r*radius,r*.012,4,16,span),0,v*h,0);
-      arc.rotation.set(PI/2,0,start);arc.renderOrder=3
-    }
-    horizontal(jar,bronze,0,h*.868,0,r*.561,.004);
+    glints(jar,r,h,hero?0:.258*Math.sin(serial*2.1),radiusAt);
+    horizontal(jar,rim,0,h*.913,0,r*.594*neck,.003);
+    horizontal(jar,rim,0,h*.032,0,r*(radiusAt(.032)-.017),.0025,28);
+    horizontal(jar,bronze,0,h*.868,0,r*.561*neck,.004);
     if(!hero){
-      const fill=[.24,.41,.32,.16,.48,.285][serial];
-      const fluid=C(jar,liquids[serial%3],0,h*(.055+fill*.5),0,r*.94,r*.925,h*fill,24);
-      fluid.renderOrder=2;
-      horizontal(jar,rim,0,h*(.055+fill),0,r*.941,.00145,28);
-      const cap=serial%2?rush:umber;
-      C(jar,cap,0,h*.966,0,r*.567,r*.642,.084*h);
-      C(jar,cap,0,h*.916,0,r*.702,r*.761,.099*h,11);
-      for(let n=0;n<3;n++)horizontal(jar,rush,0,.896*h+n*.006,0,r*.744,.0035,16);
-      R(jar,rush,[r*.22,.908*h,r*.712],[r*.36,.709*h,r*.991],.0026);
-      R(jar,rush,[r*.36,.709*h,r*.991],[r*.397,.59*h,r*.985],.0025);
+      const fill=[.24,.41,.32,.16,.48,.285][serial]+.055;
+      const run=[.074,.125,.25,.372,.48].filter(t=>t<fill-.018);
+      const level=radiusAt(fill)-.068;
+      const fluid=[[0,.055],[.75-waist*.7,.055],...run.map(v=>[radiusAt(v)-.068,v]),
+         [level,fill+.009],[level-.025,fill],[0,fill]];
+      add(jar,liquids[serial%3],new T.LatheGeometry(fluid.map(([u,v])=>new T.Vector2(r*u,h*v)),28),0,0,0).renderOrder=2;
+      horizontal(jar,rim,0,h*(fill+.005),0,r*level,.00127,28);
+      const mouth=r*neck;
+      C(jar,serial%2?leg:umber,0,h*.966,0,mouth*.567,mouth*.642,.084*h,18);
+      // A puckered cloth seal held in the groove with two uneven turns.
+      const seal=leaf(40,6,(u,v)=>{
+        const a=TAU*u,crease=.033*Math.cos(11*a+serial)+.031*Math.sin(9*a);
+        const span=mouth*(.618+.24*v**4+.045*Math.cos(v*TAU)+crease*v);
+        return [span*Math.sin(a),h*(.957-.133*v+.044*Math.cos(4*a)*v**4),span*Math.cos(a)]
+      });
+      const wrap=serial%2?rush:serial===0?flax:umber;
+      add(jar,wrap,seal,0,0,0);
+      const cord=serial%2?umber:rush;
+      for(let n=0;n<2;n++)horizontal(jar,cord,0,.884*h+n*.005,0,mouth*.603,.0034,24);
+      const knot=[mouth*.184,.895*h,mouth*.588];
+      F(jar,cord,...knot,.007,.006,.007,7);
+      for(const d of sides){
+        const mid=[r*(.35+.08*d),.778*h,r*(radiusAt(.778)+.025)];
+        const tail=[r*(.32+.19*d),(.644+.059*d)*h,r*radiusAt(.644+.059*d)];
+        R(jar,cord,knot,mid,.0022,6);R(jar,cord,mid,tail,.0018,6)
+      }
+      if(serial%3===0){
+        const tag=leaf(6,9,(u,v)=>{
+          const a=.292+.062*v+.061/r*(u-.5),t=.782-.085*v/h;
+          const radius=r*radiusAt(t)+.005+.004*v**3;
+          return [Math.sin(a)*radius,h*t,Math.cos(a)*radius]
+        });
+        add(jar,flax,tag,0,0,0);
+        const y=.782-.06/h,d=r*radiusAt(y)+.008;
+        B(jar,crimson,d*.333,h*y,d*.945,.021,.019,.002).rotation.y=.34
+      }
       if(serial===2||serial===3)glow(jar,0,h*.176,0,r*1.58,'#8dcfbe',.17);
     }
     return jar;
   }
+  // Sample both fabric and stitching on the same folds. The rolled top
+  // stays pinned to the counter and the hem never widens the walk boundary.
+  function folds(a,v,h){
+    const pleat=24*a+1.64*v*Math.sin(4.1*a)+.66*Math.sin(8*a);
+    const sag=.049*Math.sin(3.65*a)+.017*Math.cos(15*a)+.006*Math.sin(23.7*a);
+    const tear=.009*Math.sin(54*a)+.004*Math.cos(37*a);
+    const y=h*(.5-v)-v*sag-v**11*tear;
+    const z=.011*(1-v)**7+(.002+.011*v)*Math.cos(pleat)
+      +v*(.005*Math.sin(8*a+v*1.4)+.003*Math.sin(pleat*2));
+    return [a,y,z]
+  }
   function drape(g,x,y,z,w,h,m){
-    const geo=new T.PlaneGeometry(w,h,68,8);
-    const p=geo.attributes.position;
+    const rows=[0,.018,.049,.122,.21,.36,.53,.68,.78,.824,.84,.862,.891,.902,.948,.98,1];
+    const geo=new T.PlaneGeometry(1,1,144,rows.length-1);
+    const {position:p,uv}=geo.attributes;
+    const tone=new T.BufferAttribute(new Float32Array(3*p.count),3);
     for(let i=0;i<p.count;i++){
-      const a=p.getX(i),v=(.5-p.getY(i)/h);
-      p.setZ(i,(.006+.009*v)*Math.cos(24*a)+.006*Math.sin(8*a+v*1.4));
-      p.setY(i,p.getY(i)-v*(.049*Math.sin(3.65*a)+.017*Math.cos(15*a)+.006*Math.sin(23.7*a)));
+      const a=w*(uv.getX(i)-.5),v=rows[Math.floor(i/145)];
+      p.setXYZ(i,...folds(a,v,h));uv.setXY(i,a*1.7,1.2-v*h*1.7);
+      const dirt=Math.max(0,v-.61-.091*Math.sin(a*9)-.043*Math.cos(a*21));
+      const light=.94+.138*Math.cos(a*23+v)-dirt*.87;
+      const edge=v===.84||v===.891||v===.98;
+      tone.setXYZ(i,light*(edge?2.48:1),light*(edge?1.51:1),light*(edge?1.15:1))
     }
-    geo.computeVertexNormals();return add(g,m,geo,x,y,z);
+    geo.setAttribute('color',tone);geo.computeVertexNormals();
+    const dyed=m.clone();dyed.vertexColors=true;dyed.side=T.DoubleSide;
+    return add(g,dyed,geo,x,y,z)
   }
   shelf(dream,-1.264,5,1.63);shelf(dream,1.264,5,1.63);
   B(dream,cloth,0,.904,-4.93,3.512,.008,.986);
@@ -641,11 +804,7 @@ export function props(k) {
     [2,-.75,-4.731,.108,.265],[3,-.534,-5.026,.128,.444],
     [4,.657,-4.723,.078,.197],[5,1.041,-4.829,.129,.328]
   ]){
-    const j=glassJar(dream,x,.908,z,r,h,false,i);
-    if(i%3===0){
-      B(j,flax,r*.4,h*.71,r*.925,.062,.087,.004).rotation.set(-.3,.29,.245);
-      B(j,crimson,r*.4,h*.69,r*.976,.021,.022,.004).rotation.set(-.3,.29,.245);
-    }
+    glassJar(dream,x,.908,z,r,h,false,i);
   }
   brushes(dream,1.49,-5.151,.908);
   bundle(dream,1.456,.908,-4.741,-.147);
@@ -654,21 +813,32 @@ export function props(k) {
   pot(dream,-.885,.908,-5.154,.101,.171,celadon);
   teaCup(dream,.504,.908,-5.154,.076,ink);
   // Hand-stitched hem and short, uneven tassels along the visitor side.
+  const hem=(x,t,off=0)=>{
+    const [u,v,w]=folds(x,t,.633);
+    return [u,.591+v,-4.45+w+off]
+  };
   for(let i=0;i<70;i++){
     const x=(i-34.5)*.0494;
-    const z=-4.45+.015*Math.cos(24*x)+.006*Math.sin(8*x+1.4);
-    const y=.2745-.049*Math.sin(3.65*x)-.017*Math.cos(15*x)-.006*Math.sin(23.7*x);
-    R(dream,rush,[x,y+.015,z+.004],[x+.022,y+.015,z+.004],.0018,5);
-    if(i%5===2)R(dream,cloth,[x,y+.004,z],[x+.008,y-.027-.011*Math.sin(i),z+.008],.003,5)
+    R(dream,rush,hem(x,.978,.003),hem(x+.022,.978,.003),.0018,5);
+    if(i%5===2||i%13===1){
+      const [u,v,z]=hem(x,1);
+      for(let j=0;j<3;j++)R(dream,j===1?rush:cloth,[u,v+.007,z],
+        [u+.008*j,v-.026-.013*Math.sin(i*4+j),z+.002],j===1?.001:.0029,5)
+    }
   }
   const meal=group(dream,0,.908,-4.824);
   ao(meal,0,0,0,.71,.606);
   C(meal,oak,0,.009,0,.285,.267,.018,22);horizontal(meal,bronze,0,.022,0,.277,.006);
   bowl(meal,0,.018,0,.146);
-  F(meal,china,0,.122,0,.131,.056,.131,16);
-  for(let i=0;i<32;i++){
-    const a=2.39996*i,r=.111*Math.sqrt(i/32);
-    F(meal,paper,r*Math.cos(a),.177-r*r*2,Math.sin(a)*r,.011,.005,.005,6).rotation.y=-a;
+  // Seat each grain on the steamed dome. A second, cooler shade picks
+  // out the uneven wet surface without the dark gaps of detached grains.
+  const rice=mat('#d8c7a5',.621,0,'paper'),dampRice=mat('#e3d3b6',.427);
+  F(meal,rice,0,.122,0,.131,.056,.131,28);
+  for(let i=0;i<151;i++){
+    const a=2.39996*i,r=.124*Math.sqrt(i/151),u=Math.cos(a),v=Math.sin(a);
+    const y=.122+.056*Math.sqrt(1-(r/.131)**2)+.00095*Math.sin(a*4);
+    const grain=F(meal,i%4?rice:dampRice,r*u,y,r*v,.006+.0014*Math.sin(i*7),.003,.0034,6);
+    grain.rotation.set(.351*Math.sin(i*17),a*5.41,.377*Math.cos(i*6))
   }
   for(const s of sides)R(meal,blackwood,[.167,0.029,-.153+.014*s],[.237,.029,.13+.014*s],.0055);
   const steam=live(meal,0,.17,0), vapor=[];
@@ -754,8 +924,34 @@ export function props(k) {
     F(basket,brass,a*.231,-.033,0,.016,.016,.016);
   }
   basket.name='秤铺 · 铜盘';
-  C(basket,bronze,0,-.529,0,.247,.156,.087,24);
-  horizontal(basket,brass,0,-.485,0,.248,.009,24);
+  // The rolled-over copper lip encloses a hammered well. The dry seat
+  // is raised on three ribs so that the basket clears the rim on transfer.
+  const hammered=mat('#91613e',.613,.58,'bronze').clone();
+  hammered.vertexColors=true;hammered.normalScale.setScalar(.69);
+  const section=[[0,-.5725],[.123,-.5725],[.15,-.569],[.181,-.558],[.207,-.54],
+    [.23,-.514],[.244,-.492],[.249,-.49],[.251,-.484],[.248,-.479],[.242,-.48],
+    [.239,-.485],[.239,-.49],[.223,-.514],[.202,-.535],[.178,-.551],
+    [.152,-.561],[.128,-.565],[0,-.565]];
+  const copper=new T.LatheGeometry(section.map(t=>new T.Vector2(...t)),56);
+  const cp=copper.attributes.position,tarnish=new T.BufferAttribute(new Float32Array(cp.count*3),3);
+  for(let i=0;i<cp.count;i++){
+    const j=i%section.length,angle=Math.atan2(cp.getX(i),cp.getZ(i));
+    const dent=Math.cos(13*angle+j*.673)*Math.cos(19*angle+j*.91);
+    const l=(j>14?.41:j>11?.62:j>=7&&j<=11?1.49:.91)+.054*dent;
+    tarnish.setXYZ(i,l,l*(1+.124*dent),l*(1+.196*dent));
+    cp.setXYZ(i,cp.getX(i)*(1+.003*dent),cp.getY(i),cp.getZ(i)*(1+.003*dent));
+    copper.attributes.uv.setXY(i,copper.attributes.uv.getX(i)*2,j*.055)
+  }
+  copper.setAttribute('color',tarnish);copper.computeVertexNormals();
+  add(basket,hammered,copper,0,0,0);
+  horizontal(basket,bronze,0,-.505,0,.236,.0022,48);
+  for(const a of sides)for(const b of sides){
+    F(basket,bronze,a*.212,-.486,b*.119,.012,.011,.012,8);
+    F(basket,brass,a*.218,-.485,b*.123,.006,.006,.006,7)
+  }
+  C(basket,blackwood,0,-.528,0,.109,.129,.074,28);
+  for(let j=-1;j<=1;j++)
+    B(basket,leg,0,-.4885,j*.077,j?.217:.283,.005,.032);
   // Wet wicker carrier nests inside the pan. The fish are individual
   // bodies with scales, a dark lateral line, a lighter belly and forked fins.
   const fish=live(basket,0,-.486,0);fish.name='秤铺 · 藤篮';
@@ -1177,6 +1373,7 @@ export function props(k) {
     return c
   });
   const second=ticket.clone();dock.add(second);
+  ticket.name='渡口 · 受理票';second.name='渡口 · 阿野退票';k.returnedTicket=second;
   second.position.set(-.448,.915,-4.866);second.rotation.y=.21;
   // Rigid parts share a submission within their own pivot. A falling pan, a
   // gravity-aligned weight and both hands must keep independent transforms.
@@ -1308,18 +1505,28 @@ export function props(k) {
     if(paying)money.position.set(-28.804,.902,-4.807);
     else money.position.set(-.69,.948,-4.797);
     ticket.visible=!!s.tickets?.some((held,i)=>atBook(i)&&held)&&(!transferring||age>.91);
-    ticket.position.x=-.61;ticket.position.z=-4.75;ticket.position.y=transferring?.912:.901;
+    ticket.position.x=-.663;ticket.position.z=-4.75;ticket.position.y=transferring?.912:.901;
     if(transferring)ticket.position.z=-4.99+.24*progress('buy',.255,.91);
     second.visible=demo?s.prep>11.22:atBook(0)&&s.tickets[1]&&!!(s.tickets[0]||s.action==='joint');
-    second.position.set(-.449,.901,-4.866+(demo?.234*T.MathUtils.smoothstep(13-s.prep,1.03,1.78):0));
+    second.position.set(-.472,.901,-4.866+(demo?.234*T.MathUtils.smoothstep(13-s.prep,1.03,1.78):0));
     if(demo){ticket.visible=true;ticket.position.z=-4.75-.199*T.MathUtils.smoothstep(13-s.prep,.27,1.2)}
     if(s.action==='joint'&&atBook(0)){
       // The unregistered ticket stays in view until its actual owner
       // receives it. Only one ledger row is ever written here.
       ticket.visible=age<1.08;
       ticket.position.z=-4.75-.29*progress('joint',.83,.15);
-      second.visible=age<1.24;
       second.position.z=-4.823+.211*progress('joint',.55,.56)
+    }
+    // Leave that same sheet on the outer lip until its owner signs.
+    // No replacement ticket spawns as he enters the book's proximity.
+    const taking=atBook(1)&&s.action==='sign'&&s.names.length===2&&age<1.14;
+    if((s.names.length===1&&s.tickets[1])||taking){
+      if(!atBook(0)||s.action!=='joint')ticket.visible=false;
+      second.visible=true;
+      const f=taking?progress('sign',.79,.05):0;
+      if(s.action!=='joint'||age>1.17)second.position.z=-4.612+.063*f;
+      second.position.x=-.472+.087*f;
+      second.position.y=.901+.087*f+.038*Math.sin(f*PI)
     }
     memory.visible=!s.started||s.pawn||atPawn;
     const merge=s.redeemed?progress('redeem',.7,.88):0;

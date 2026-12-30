@@ -4,7 +4,7 @@ import {stage} from './stage.js';
 import {shots} from './shots.js';
 import {cast,tideSeconds,startState,start,next,act,advance,release,playingBeat} from './rules.js';
 import {tours,way,dist,legal,clear,route,placeVisitors,standAngles} from './route.js';
-import {diagram,readPlan} from './plan.js';
+import {diagram,readPlan,preview} from './plan.js';
 
 const $=id=>document.getElementById(id),canvas=$('view'),view=stage(canvas);
 const focus=()=>{window.focus();canvas.focus({preventScroll:true})};
@@ -94,6 +94,28 @@ function longTone(){
  const a=sound.createOscillator(),g=sound.createGain();a.frequency.value=654;g.gain.value=.065;
  a.connect(g).connect(sound.destination);a.start();g.gain.exponentialRampToValueAtTime(.0001,sound.currentTime+.96);a.stop(sound.currentTime+1)
 }
+let pendingMap;
+function drawPlan(){
+ let hint,upcoming;
+ if(mode==='play'){
+  const task=next(s);
+  if(!walking&&task&&!s.closing&&!s.watching&&!playingBeat(s)){
+   const [i,key]=task;
+   const paused=suspended?.state===s&&suspended.index===s.index?suspended.path:null;
+   if(pendingMap?.s!==s||pendingMap?.index!==s.index||pendingMap?.paused!==paused){
+    pendingMap={s,index:s.index,paused,plan:preview(s,paused)}
+   }
+   upcoming=pendingMap.plan;
+   const len=distance(upcoming.points);
+   hint=upcoming.exchange?'青色点线为纪衡与空凳的置换，跨水 '+len.toFixed(2)+' m。步行须走栈桥。':
+     len?cast[i]+' → '+place[key]+'　'+len.toFixed(1)+' m　虚线预览，实线为行进路线。':
+     dist(s.people[i],way[key])<=.001?cast[i]+'已到位　'+task[3]:'当前路线受阻。'
+  }else if(walking&&task)hint=cast[task[0]]+' → '+place[task[1]]+'　余 '+remaining.toFixed(1)+' m';
+  else hint=s.watching?'林序须双手留在秤位，松手或移步会重计。':s.closed?'已闭市，禁止再从北岸登船。':'彩色点代表六人。双印借诺须清账，私人押条另计。';
+  if($('planHint').textContent!==hint)$('planHint').textContent=hint
+ }
+ diagram(s,mode,feet,path,walking,upcoming)
+}
 function status(){
  const a=next(s),onTask=a&&dist(s.people[a[0]],way[a[1]])<=.001;
  let title='',tally='',line='',go='',alt='';
@@ -127,7 +149,7 @@ function status(){
  set('headline',title);set('score',tally);set('line',line);set('go',go);set('alt',alt);
  $('water').value=s.tide;$('water').hidden=mode!=='play';$('speed').hidden=mode==='walk'||s.prep>0||s.end||(s.closed&&!s.boarded);
  set('exit',confirmUntil>clock?'确认退出':'退出');
- if(!$('plan').hidden)diagram(s,mode,feet,path,walking);
+ if(!$('plan').hidden)drawPlan();
 }
 function change(m){
  mode=m;path=[];tourMarks=[];lookStop=null;walkNote='';
@@ -190,6 +212,7 @@ function begin(){
  view.aim([-.32,1.75,-3.91],[-.19,.93,-4.77],43);return true
 }
 function setPath(p){
+ pendingMap=null;
  path=p.map(v=>[...v]);remaining=distance(path);walking=true;stopped=false;status()
 }
 function taskView(key,id){
@@ -197,6 +220,11 @@ function taskView(key,id){
  if(['left','right','mid','promise'].includes(key))view.aim([10.07,1.76,-1.02],[6.97,1.05,-4],51);
  else if(key==='dream')view.aim([16.05,1.67,-2.44],[13.95,1.13,-4.75],47);
  else if(key==='greet')view.aim([1.53,1.53,-2.81],[0,1.34,-3.53],44);
+ else if(key==='wait'||key==='book'&&s.names.length===1&&s.tickets[1]||key==='book'&&id==='sign'&&s.names.length===2&&s.action==='sign'){
+  // Remain on the returned ticket as the two players trade places.
+  view.aim([-.91,1.605,-4.203],[-.16,.94,-4.754],43)
+ }
+ else if(['sign','return','mirror'].includes(key))view.aim([.34,2.224,-.87],[.23,1.17,-4.19],53);
  else if(key==='book')view.aim([.664,1.73,-4.04],[0,.93,-4.79],47);
  else if(['pane','pass','outer','exit'].includes(key)){
   if(s.touch||s.hand)view.aim([.73,1.50,4.24],[0,1.39,3.2],42);
@@ -431,7 +459,7 @@ function invoke(id){
  else if(id==='settings:sound')return ambient();
  else if(id==='space:plan'&&mode!=='orbit'){
   $('plan').hidden=!$('plan').hidden;
-  if(!$('plan').hidden)diagram(s,mode,feet,path,walking)
+  if(!$('plan').hidden){if(mode==='walk')$('planHint').textContent='点浅色通道选点，方向键可接手步行。橙线为路线，白点是你。';drawPlan()}
  }
  else if(id==='settings:gray')view.gray();
  else if(id==='settings:fast'){view.toggleFast();$('fast').textContent=view.fast?'实景':'流畅'}
@@ -443,7 +471,7 @@ function invoke(id){
 function snapshot(){
  const btn=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
  const live=mode==='play'&&!s.end&&(!s.closed||!!next(s));
- return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp?v=41'})),
+ return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp?v=5'})),
  readout:{canFreeWalk:mode!=='play',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?'北岸 · 渡口与河心':''},
  groups:[
  {id:'light',label:'沿河光线',items:[btn('light:night','夜景',!s.day),btn('light:day','日景',s.day)]},

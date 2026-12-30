@@ -117,6 +117,26 @@ export function finish(renderer,bounce){
       sum+=(1.-smoothstep(.39,1.,length(q.xz)/max(.09,radius)))*smoothstep(-.85,-.47,q.y)*(1.-smoothstep(.46,.56,q.y));
      }
      c+=sum*max(0.,end-start)*vec3(.0039,.0027,.0017);
+     // Integrate a short oblique shaft from the seven transom lights.
+     // Test against the first surface, even when walking right up to the jar.
+     vec3 pw=vec3(28.,3.051,-6.967);
+     float lo=max(0.,dot(pw+vec3(-.42,-.57,.92)-eye,n)-1.79);
+     float hi=min(z*length(dir),lo+3.58);
+     float dust=0.;
+     if(hi>lo)for(int k=0;k<10;k++){
+      vec3 q=eye+n*mix(lo,hi,(float(k)+cell)/10.)-pw;
+      vec2 slot=q.xy+vec2(.51,.64)*q.z;
+      float feather=.044+.14*max(q.z,0.);
+      float windowLight=(1.-smoothstep(.13,.19+feather,abs(slot.y)))*
+                        (1.-smoothstep(.64,2.15,abs(slot.x)));
+      float bars=smoothstep(.001,.088,abs(fract(slot.x/.64+.5)-.5));
+      dust+=windowLight*mix(.46,1.,bars)*smoothstep(0.,.22,q.z)*(1.-smoothstep(.42,2.31,q.z));
+     }
+     c+=vec3(.015,.081,.137)*dust*.1*max(0.,hi-lo);
+     vec3 hit=eye+z*dir-pw;
+     float cool=(1.-smoothstep(.46,2.6,abs(hit.x)))*smoothstep(-.13,.24,hit.z+.21)
+               *(1.-smoothstep(.16,1.92,hit.z))*smoothstep(-2.55,-.19,hit.y)*(1.-smoothstep(.19,.47,hit.y));
+     c=mix(c,c*vec3(.63,.94,1.12)+vec3(.006,.031,.047),.73*cool);
     }
     c=mix(vec3(Y(c)),c,mix(.938,.93,sun))*vignette;
     // Preserve paper and brass whites. Cooler bounce in the dark painted timber.

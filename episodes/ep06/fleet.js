@@ -155,6 +155,52 @@ export function fleet(k) {
     if(near)k.lamps?.push(pt.toArray())
   }
 
+  // Continuous bent cane and coiled cable. One skin per run avoids buried
+  // end caps at every bend, even on the close-up boat.
+  const hemp=mat(0x795f41,.55,0,'cloth'),soaked=mat(0x362b24,.265,0,'wood')
+  const bamboo=mat(0x946036,.4,0,'wood'),ash=mat(0x554b40,.72,0,'cloth')
+  function bend(p,m,f,n,r,edges=6){
+    const pts=Array.from({length:n+1},(_,i)=>new T.Vector3(...f(i/n)))
+    const path=new T.CatmullRomCurve3(pts)
+    const g=new T.TubeGeometry(path,n,r,edges,false)
+    const o=new T.Mesh(g,m)
+    o.castShadow=o.receiveShadow=true
+    p.add(o)
+    return o
+  }
+  // Sun-checked topsides and old tar seams. Diffuse wear and surface
+  // response are generated together, without disturbing the layout seed.
+  const strakes=(()=>{
+    const w=512,h=128,paint=new Uint8Array(w*h*4),grain=paint.slice()
+    let seed=17768
+    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+    const unit=x=>Math.min(255,Math.max(0,Math.round(x)))
+    const marks=Float32Array.from({length:h*16},()=>rand()-.5)
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const a=tau*i/w,b=tau*j/h,n=4*(i+w*j),v=sin(2*a+3*b)+.5*cos(4*b-6*a)
+      const hue=marks[((j+Math.round(2*v)+h)%h)*16+(i>>5)],abrasion=cos(b*22+.8*v)
+      const pale=Math.max(0,hue+.27-.64*(1-cos(b)))*103
+      const stain=cos(a*17+.63*sin(5*a))*6+sin(a*6+b)*8
+      const value=136+abrasion*12+rand()*14+stain+47*hue+pale
+      paint[n]=unit(value);paint[n+1]=unit(.712*value+.19*pale);paint[n+2]=unit(.51*value+.21*pale)
+      grain[n]=unit(113+abrasion*13+hue*42+pale*.4)
+      grain[n+1]=unit(141+stain+rand()*22+.38*pale)
+      grain[n+2]=255;grain[n+3]=paint[n+3]=255
+    }
+    const texture=(bytes,color)=>{
+      const t=new T.DataTexture(bytes,w,h)
+      if(color)t.colorSpace=T.SRGBColorSpace
+      t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
+      t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter
+      t.generateMipmaps=true;t.needsUpdate=true
+      return t
+    }
+    const map=texture(paint,true),roughnessMap=texture(grain)
+    return [0xc3b5aa,0x837872,0x746863].map((color,i)=>new T.MeshStandardMaterial({
+      color,map,roughnessMap,bumpMap:roughnessMap,bumpScale:.006,
+      normalMap:wet.normalMap,roughness:[.71,.58,.39][i]
+    }))
+  })()
   // A hull has three tapered strakes per side, plumb transoms, and a
   // rounded gunwale. The outer stem is drawn up beyond the flat deck.
   function hull(p,L,W,height,bows,hero) {
@@ -166,8 +212,23 @@ export function fleet(k) {
     }
     for(const s of [-1,1]) {
       for(let j=0;j<3;j++) {
-        skin(p,[keel,pitch,wet][j],n,2,(u,v)=>side(u,(j+v)/3,s),L*.32,.52)
+        skin(p,strakes[j],n,2,(u,v)=>side(u,(j+v)/3,s),L*.31+j*.21,1)
         if(hero)curve(p,j===0?cedar:keel,u=>side(u,j/3,s),n,j===0?.041:.023)
+      }
+      if(!hero){
+        // The stain rides with the hull. Its irregular lower edge runs
+        // below the nominal waterline even as the skiff heels.
+        skin(p,soaked,n,1,(u,v)=>{
+          const a=.344+.036*sin(19*u+s)+.017*cos(37*u)
+          const [x,y,z]=side(u,a+v*.167,s)
+          return [x,y,z+s*.009]
+        },2,.21)
+        for(const j of [.168,.694]){
+          const x=L*(j-.5)
+          rod(p,hemp,[x,.157,s*(B-.05)],[x+.039,-.11,s*(B+.096)],.021,5)
+          cyl(p,soaked,x+.039,-.189,s*(B+.096),.068,.085,.291,7)
+          for(const y of [-.093,-.271])cyl(p,hemp,x+.039,y,s*(B+.096),.083,.088,.03,7)
+        }
       }
       skin(p,keel,1,2,(u,v)=>[s*(stern-v*.85),-height*v-.038,(u*2-1)*(B-.004-v*.41)])
       const reach=bows.includes(s) ? (hero?1.13:.91) : 0
@@ -213,9 +274,19 @@ export function fleet(k) {
       return [x+t*len/2,y+rise*(1-q*q)+.043*t**4+.008*sin(20*u+v)+h,z+q*width/2]
     }
     skin(p,m,detail?24:4,detail?14:6,(u,v)=>space(u,v),2.3,1.1)
+    if(!detail){
+      const folds=m===cover?4:6
+      const skirt=(u,v,s)=>{
+        const [X,Y,Z]=space(u,s)
+        return [X+.059*v*sin(17*u),Y-v*(.083+.154*sin(u*pi*folds)**2),Z+(s?1:-1)*(.026+.061*v*sin(24*u))]
+      }
+      for(const s of [0,1])skin(p,m===cover?keel:ash,24,2,(u,v)=>skirt(u,v,s),2.19,.25)
+      for(const u of [.187,.683,.906])bend(p,hemp,v=>space(u,v,.022),10,.016,5)
+    }
     for(const side of [0,1]) {
-      curve(p,keel,u=>space(u,side,-.025),detail?10:3,.052)
-      curve(p,cedar,v=>space(side,v),detail?14:6,.061)
+      const rib=detail?curve:bend
+      rib(p,keel,u=>space(u,side,-.025),detail?10:3,.052)
+      rib(p,cedar,v=>space(side,v),detail?14:6,.061)
     }
     if(detail) {
       for(let j=1;j<=7;j++) {
@@ -333,7 +404,30 @@ export function fleet(k) {
       rope(p,[x,2.185,-.177],[x,2.252,1.22],.032,.012)
     }
     box(p,keel,0,2.133,1.203,2.63,.093,.104)
-    const sunshade=(u,v)=>[(u-.5)*2.89,2.204+.091*v-.077*sin(u*pi)+.018*sin(u*12*pi)*v,.056+v*1.38]
+    const sunshade=(u,v)=>[(u-.5)*2.89,
+      2.204+.091*v-.077*sin(u*pi)+.018*sin(u*12*pi)*v+.034*sin(v*pi)*cos(u*13+s),
+      .056+v*1.38]
+    const bindings=group(p)
+    for(const u of [.074,.518,.924]){
+      bend(bindings,hemp,v=>{
+        const [X,Y,Z]=sunshade(u,v)
+        return [X,Y+.011,Z]
+      },9,.014,5)
+      if(u!==.518)rod(bindings,bamboo,sunshade(u,0),sunshade(u,1),.027)
+    }
+    const hem=(u,v)=>{
+      const [X,Y,Z]=sunshade(u,1)
+      return [X,Y-v*(.123+.061*cos(27*u+s)+.053*sin(16*u)),Z+.035*sin(19*u)*v]
+    }
+    skin(bindings,s<0?cover:linen,31,3,hem,2.1,.278)
+    bend(bindings,hemp,u=>hem(u,1),31,.009,5)
+    for(const d of [-1,1]){
+      // The after lashings never cross the north-facing working edge.
+      bend(bindings,hemp,t=>[1.221*d+.059*cos(tau*3*t),1.898+.094*t,1.19+.059*sin(tau*3*t)],28,.014,5)
+      bend(bindings,hemp,t=>[d*(1.221+1.127*t),1.91-1.836*t-.331*sin(pi*t),1.23+.053*t],14,.012,5)
+      box(bindings,keel,d*2.351,.041,1.254,.102,.096,.138)
+    }
+    rigid(bindings)
     const cloth=s<0?cover:linen
     skin(p,cloth,24,5,sunshade,1.92,1)
     skin(p,cloth,32,2,(u,v)=>{
@@ -745,24 +839,41 @@ export function fleet(k) {
   function skiff(roof) {
     const p=new T.Group()
     hull(p,5.69,1.92,1.036,[-1,1],false)
-    canopy(p,.196,0,3.553,2.075,1.672,.477,roof,false)
+    const cargo=roof===keel
+    canopy(p,cargo?-.084:.196,0,cargo?4.05:3.553,2.075,1.672,cargo?.284:.477,roof,false)
+    if(cargo){
+      // The freight carrier has an open after bay and two covered loads.
+      // A windbreak rolls down over the other end in place of paper lights.
+      for(const x of [-.824,.414]){
+        const h=x<0?.83:.65
+        box(p,timber,x,h*.5,0,1.137,h,1.31)
+        for(const d of [-1,1]){
+          box(p,keel,x,.4*h,d*.654,1.161,.071,.036)
+          box(p,keel,x+d*.439,.5*h,0,.089,h+.079,1.364)
+        }
+      }
+      skin(p,ash,13,8,(u,v)=>[.89-1.421*u,1.681-v*(.683+.044*sin(13*u)),.837+.063*sin(17*u+1.39*v)*v])
+      box(p,bamboo,.178,1.003,.841,1.491,.064,.068)
+    }
     for(const s of [-1,1]) {
       box(p,pitch,.1,1.768,s*.815,3.227,.133,.107)
       box(p,keel,.324,.309,s*.815,2.491,.62,.077)
       box(p,timber,.324,1.671,s*.815,2.54,.096,.088)
       box(p,lacquer,.324,.625,s*.815,2.59,.082,.09)
-      box(p,cabinPaper,.324,1.148,s*.794,2.42,1.021,.036)
-      for(const y of [.775,1.094,1.476])box(p,pitch,.325,y,s*.824,2.43,.026,.026)
-      for(let i=0;i<10;i++)box(p,keel,-.812+.249*i,1.139,s*.826,.016,.993,.02)
+      if(!cargo){
+        box(p,cabinPaper,.324,1.148,s*.794,2.42,1.021,.036)
+        for(const y of [.775,1.094,1.476])box(p,pitch,.325,y,s*.824,2.43,.026,.026)
+        for(let i=0;i<10;i++)box(p,keel,-.812+.249*i,1.139,s*.826,.016,.993,.02)
+      }
       for(const x of [-1.434,1.646]){
-        for(let i=0;i<3;i++)hoop(p,cord,x,.373+i*.031,s*.862,.068,.019,10)
+        bend(p,cord,t=>[x+.068*cos(6*pi*t),.373+.095*t,s*.862+.068*sin(6*pi*t)],25,.019,5)
         rod(p,pitch,[x-.06,.12,s*.864],[x+.16,.34,s*.867],.039)
       }
-      rope(p,[-1.454,1.697,s*.873],[-2.78,.219,s*.862],.066,.013,9)
-      rope(p,[1.63,1.706,s*.874],[2.85,.207,s*.86],.098,.014,9)
+      bend(p,cord,t=>[-1.454-1.326*t,1.697-1.478*t-.264*t*(1-t),s*(.873-.011*t)],8,.013,5)
+      bend(p,cord,t=>[1.63+1.22*t,1.706-1.499*t-.392*t*(1-t),s*(.874-.014*t)],8,.014,5)
       rod(p,timber,[-2.88,.148,s*.957],[2.88,.148,s*.957],.056)
       for(let j=0;j<10;j++)box(p,keel,-2.66+.583*j,.094,s*.931,.075,.201,.054)
-      for(let j=0;j<=5;j++)box(p,j%5?lacquer:pole,-.924+j*.498,1.123,s*.849,.073,1.113,.081)
+      for(let j=0;j<=5;j+=cargo?5:1)box(p,j%5?lacquer:pole,-.924+j*.498,1.123,s*.849,.073,1.113,.081)
       rod(p,pole,[-1.457,.003,s*.866],[-1.457,1.821,s*.866],.043)
       rod(p,pole,[1.638,.003,s*.866],[1.638,1.821,s*.866],.043)
     }
@@ -771,7 +882,7 @@ export function fleet(k) {
       box(p,pole,1.637,1.177,d*.64,.097,1.148,.096)
       box(p,cedar,1.637,1.598,d*.382,.096,.083,.775)
       box(p,cedar,1.637,.76,d*.382,.096,.066,.775)
-      box(p,cabinPaper,1.619,1.124,d*.394,.045,.986,.77)
+      box(p,cargo?cover:cabinPaper,1.619,1.124,d*.394,.045,.986,.77)
       box(p,keel,1.696,1.175,d*.28,.067,.866,.034)
       box(p,lacquer,1.686,1.432,d*.392,.041,.036,.769)
       rod(p,keel,[-1.457,1.283,d*.866],[-1.074,1.721,d*.866],.038)
@@ -785,6 +896,14 @@ export function fleet(k) {
       ring(p,brass,2.017,.496,-.922,.091,.023,12).rotation.y=1.32
       paddle(p,[1.39,.826,-.604],[4.059,-.596,-1.956])
       coil(p,2.271,.032,.351,.262)
+      cyl(p,pole,3.476,.512,0,.051,.061,.412,7)
+      rod(p,pitch,[3.476,.629,-.157],[3.476,.629,.157],.031)
+      bend(p,hemp,t=>[3.476-.822*t,.634-.177*t-.149*sin(t*pi),.117+.367*t],7,.019)
+      for(const d of [-1,1]){
+        bend(p,hemp,t=>[3.455-1.827*t,.615+.337*t-.276*sin(pi*t),d*(.116+.727*t)],9,.013,5)
+        box(p,keel,.285,.831,d*.853,2.482,.047,.036)
+        box(p,cedar,.285,1.478,d*.853,2.482,.038,.03)
+      }
       rope(p,[1.13,.227,-.877],[2.019,.473,-.888],.093,.016,7)
       for(let d of [-1,1])rod(p,pole,[2.504,.041,d*.463],[2.651,.446,d*.51],.036)
       box(p,worn,2.655,.457,0,.178,.067,1.198)
@@ -792,17 +911,128 @@ export function fleet(k) {
     rigid(p,true)
     return p
   }
+  // A squat vented lamp stands on the thwart. Its flame is visible
+  // through the chimney and the bail folds away from the oars.
+  function hurricane(p){
+    const f=group(p,-1.62,.56,-.714)
+    const lens=glass.clone()
+    lens.color.set(0xffd598);lens.opacity=.24;lens.roughness=.17
+    lens.emissive.set(0xff892b);lens.emissiveIntensity=.35
+    const profile=[.064,.086,.091,.087,.079,.073,.069]
+    skin(f,lens,18,6,(u,v)=>{
+      const r=profile[Math.round(v*6)]
+      return [r*cos(tau*u),v*.233-.11,r*sin(tau*u)]
+    })
+    cyl(f,iron,0,-.226,0,.109,.121,.052,16)
+    cyl(f,brass,0,-.157,0,.077,.108,.092,16)
+    cyl(f,pitch,0,-.114,0,.095,.089,.018,16)
+    cyl(f,brass,0,-.092,0,.04,.052,.031,12)
+    cyl(f,iron,0,.137,0,.071,.098,.046,16)
+    cyl(f,brass,0,.166,0,.042,.067,.026)
+    cyl(f,iron,0,.19,0,.055,.045,.024)
+    for(const h of [-.209,-.118,.12])hoop(f,brass,0,h,0,h<-.2?.108:.096,.006,16)
+    for(const s of [-1,1]){
+      bend(f,iron,u=>[.015*sin(u*pi),-.177+.326*u,s*(.082+.032*sin(pi*u))],9,.009)
+      bend(f,brass,t=>[.053+.044*sin(pi*t),-.117+.244*t,s*.077*cos(pi*t)],9,.004,5)
+    }
+    bend(f,iron,u=>[-.071*sin(u*pi),.116+.201*sin(pi*u),.109*cos(pi*u)],17,.006)
+    ball(f,fire,0,-.016,0,.041,.076,.04,14)
+    ball(f,bead,.005,-.039,0,.038,.042,.034,10)
+    const haze=glow(f,.035,0,0,1.13,'#ff9c4a',.43)
+    haze.material.toneMapped=false
+    spills.push(haze.material)
+  }
+  // The woven hood is stretched over split bamboo, with the port panel
+  // rolled up around a pole and tied off. Its front lip is free of the ribs.
+  function hood(p){
+    const at=(u,v)=>{
+      const q=2*v-1,slack=sin(u*8*pi)**2
+      return [2.682-3.212*u+.02*sin(v*19)*u,
+        1.514+.457*(1-q*q)-.028*slack+.015*sin(33*v+5*u)-.032*v,1.078*q]
+    }
+    skin(p,ash,32,22,at,2.02,1.32)
+    for(let i=0;i<=8;i++){
+      const u=i/8
+      bend(p,i===8?bamboo:pitch,v=>{
+        const [x,y,z]=at(u,v)
+        return [x,y-.041,z]
+      },20,i===8?.047:.034)
+      if(i%2===0)bend(p,hemp,v=>at(u,v),18,.016)
+    }
+    for(const j of [0,.12,.84,1]) {
+      bend(p,keel,u=>{
+        const [x,y,z]=at(u,j)
+        return [x,y-.047,z]
+      },18,.039)
+    }
+    const lip=(u,v)=>{
+      const [x,y,z]=at(1,u),fold=.5+.5*sin(43*u+.79*sin(18*u))
+      return [x-v*(.088+.042*fold),y-v*(.057+.081*fold+.04*sin(13*u)),z+.029*sin(8*u)*v]
+    }
+    skin(p,cover,50,3,lip,1.8,.15)
+    bend(p,hemp,u=>lip(u,1),46,.011,5)
+    for(const u of [.087,.311,.726,.908]){
+      bend(p,hemp,t=>{
+        const [x,y,z]=at(1,u)
+        return [x-.087*cos(tau*t),y-.036+.082*sin(tau*t),z+.013*t]
+      },13,.009)
+    }
+    const roll=(u,a,r)=>[-.59+3.27*u,1.475-.076*sin(pi*u)+r*cos(a),.926+r*sin(a)]
+    skin(p,linen,32,18,(u,v)=>roll(u,tau*v,.122+.011*sin(19*u+v*4)+.009*cos(31*v)),2.1,.46)
+    rod(p,bamboo,[-.684,1.476,.926],[2.749,1.476,.926],.053)
+    for(let j=0;j<4;j++){
+      const u=.053+j*.289
+      bend(p,hemp,t=>roll(u+.013*t,tau*2*t,.133),30,.012)
+      rod(p,hemp,roll(u,.07,.128),[3.27*u-.59,1.69,.915],.012,6)
+    }
+    for(const u of [0,1])bend(p,cover,t=>roll(u,4*pi*t,.047+.071*t),38,.021)
+    bend(p,hemp,u=>[-.439+.088*sin(u*4),1.529-.343*u,.842+.063*u],9,.011)
+  }
+  function foredeck(p){
+    // The stem extends past the rising strakes. Its line leads through
+    // the bow eye to the bitt and lies in loose turns on the wet deck.
+    rod(p,keel,[-4.247,.458,0],[-4.412,.884,0],.071,9)
+    rod(p,worn,[-4.336,.72,-.154],[-4.336,.72,.154],.039)
+    for(const d of [-1,1]){
+      rod(p,soaked,[-4.377,.608,d*.042],[-3.58,.191,d*.423],.043,8)
+      rod(p,bamboo,[-3.218,.331,d*.904],[3.002,.331,d*.904],.022,8)
+      for(let j=0;j<10;j++){
+        const x=-3.057+j*.632+.088*sin(8*j+d)
+        rod(p,j%3?soaked:worn,[x,.341,d*.906],[x+.1+.222*(1+cos(j*7)),.341,d*.906],.011,5)
+      }
+      bend(p,hemp,u=>[-4.355+1.233*u,.723-.336*u-.163*sin(u*pi),d*(.122+.091*sin(5*u))],12,.017)
+    }
+    bend(p,hemp,t=>[-3.12+.092*cos(tau*5*t),.202+.171*t,.092*sin(tau*5*t)],76,.017)
+    bend(p,hemp,t=>{
+      const a=t*13*pi,r=.119+t*.207+.031*sin(a*3.1)
+      return [-2.421+r*cos(a)+.032*sin(a*2),.031+.024*(1+cos(a*2.37))+.094*t,.217+r*.87*sin(a)+.022*cos(a*.3)]
+    },142,.022)
+    bend(p,hemp,t=>[-2.75-.37*t,.144+.177*t-.051*sin(t*pi),.217-.127*t],9,.022)
+    bend(p,hemp,t=>[-2.31+.081*sin(9*t),.038-.013*sin(t*pi),.217-.554*t],14,.02)
+    for(let j=0;j<4;j++){
+      const x=-2.91+.351*j
+      box(p,soaked,x,.012,-.441,.312,.022,.47)
+      for(const d of [-1,1])cyl(p,iron,x,.028,-.441+d*.175,.018,.018,.012,7)
+    }
+    bend(p,hemp,t=>[-2.84+.67*t,.035+.17*sin(pi*t),.236+.077*sin(t*tau)],12,.016)
+    hurricane(p)
+  }
   // View from below a low bamboo awning. This tender floats with the tide,
   // apart from the walkable ferries. The forward thwart carries both oars.
   function tender(){
     const p=new T.Group()
     hull(p,6.58,2.01,1.04,[-1,1],true)
-    canopy(p,1.08,0,3.21,2.13,1.458,.402,cover,true)
+    hood(p)
     const edge=[-.53,.48,1.56,2.67]
     for(const d of [-1,1]){
       for(const x of edge){
-        rod(p,pole,[x-.024,.04,d*.938],[x,1.558,d*.981],.047,14)
-        for(let i=0;i<5;i++)hoop(p,cord,x,1.412+.022*i,d*.981,.05,.011,14)
+        const toe=d*.937,crown=d*.981
+        rod(p,bamboo,[x-.024,.04,toe],[x,1.558,crown],.044,10)
+        for(let i=0;i<4;i++){
+          const y=.286+i*.309+.047*sin(x+i)
+          rod(p,keel,[x-.024+.016*y,y,toe+.029*y*d],[x-.024+.016*y,y+.024,toe+.029*y*d],.048,7)
+        }
+        bend(p,hemp,t=>[x+.049*cos(tau*4*t),1.397+.093*t,crown+.049*sin(tau*4*t)],40,.012,5)
         rod(p,keel,[x,.161,d*.936],[x+.27,.011,d*.79],.028)
       }
       for(const y of [.114,.3])rod(p,wet,[-3.32,y,d*.937],[3.32,y,d*.937],.057,12)
@@ -812,21 +1042,18 @@ export function fleet(k) {
         box(p,keel,x,.135,d*.887,.083,.298,.06)
         ball(p,iron,x,.21,d*.848,.014,.012,.011,7)
       }
-      rope(p,[-.53,1.4,d*.97],[-2.82,.28,d*.934],.139,.012,23)
+      const tie=t=>[-.53-2.29*t,1.4-1.12*t-.468*t*(1-t),d*(.97-.036*t)]
+      bend(p,hemp,tie,16,.016)
+      for(const t of [.07,.91])rod(p,soaked,tie(t),tie(t+.038),.024)
       rod(p,wet,[-3.34,.052,d*.763],[-3.04,.291,d*.577],.052,12)
       for(const g of [-1,1])rod(p,pitch,[-3.77,.411,d*.542],[-2.91,.347,d*.83+g*.04],.035)
     }
     for(const x of [-1.62,1.55,2.47])box(p,keel,x,.277,0,.31,.061,1.862)
-    paddle(p,[-.29,.436,.625],[-3.774,.511,.308])
-    paddle(p,[.32,.394,-.69],[-3.703,.475,-.476])
-    for(let i=0;i<3;i++)coil(p,-2.36+.052*i,.056+.043*i,.397,.32-.021*i)
+    paddle(p,[-.48,.393,.682],[-3.626,.411,.548])
+    paddle(p,[.342,.375,-.466],[-3.635,.427,-.549])
     rod(p,iron,[-3.12,0,0],[-3.12,.536,0],.083)
     rod(p,iron,[-3.12,.433,-.192],[-3.12,.433,.192],.046)
-    for(let i=0;i<5;i++)hoop(p,cord,-3.12,.238+.03*i,0,.093,.015,15)
-    rope(p,[-3.12,.29,0],[-2.42,.098,.441],.038,.021,14)
-    rod(p,pole,[-.54,1.294,.986],[2.74,1.319,.986],.133,18)
-    for(let i=0;i<4;i++)rod(p,cord,[-.39+i*.991,1.288,.987],[-.355+i*.991,1.288,.987],.142,18)
-    lamp(p,-1.62,.56,-.714,.94,false)
+    foredeck(p)
     rigid(p)
     return p
   }

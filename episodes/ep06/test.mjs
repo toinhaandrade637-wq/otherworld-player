@@ -1,6 +1,7 @@
 import {startState,start,advance,act,next,cast,sign,buy,stamp,clearDebt,release,settle,playingBeat,script} from './rules.js';
 import {fishSale,marks,placeVisitors,way,dist,route,tours,clear,legal,scaleSeat,seat,basketHome,basketPosition,benchCenter,chairZ} from './route.js';
 import assert from 'node:assert/strict';
+import {preview} from './plan.js';
 let samples=0,len=0,restarts=0;
 function walk(a,b,s={},i=-1){
  let path=route(a,b,s,i);
@@ -31,6 +32,18 @@ let states=new Map();let s=startState();start(s);advance(s,12.999);assert(!next(
 while(next(s)){
  let [i,key,id]=next(s);
  const path=walk(s.people[i],way[key],s,i);
+ const before=structuredClone(s),plan=preview(s);
+ if(dist(s.people[i],way[key])>.001){
+  assert.deepEqual(plan.points,path,'preview '+id);
+  assert(!plan.exchange);
+  const paused=path.map(p=>p.slice());
+  assert.equal(preview(s,paused).points,paused)
+ }
+ if(id==='swap'){
+  const arrival=structuredClone(s);arrival.people[i]=way.swap;
+  assert.deepEqual(preview(arrival),{actor:5,exchange:true,points:[way.swap,way.stool]})
+ }
+ assert.deepEqual(s,before);
  // Replan from both ends and several interior points of every leg. Include
  // the turn onto the cartographer's boat, where a shifted lattice can fail.
  for(let j=1;j<path.length;j++){
@@ -171,6 +184,20 @@ const torn=take('compare');assert(!act(torn,5,'redeem'));
 const aligned=take('flip');advance(aligned,1);aligned.people[0]=way.pawn;assert(!act(aligned,0,'redeem'));
 advance(aligned,720);assert(!act(aligned,5,'redeem')&&aligned.lost);
 const full=take('redeem');advance(full,720);assert(full.redeemed&&!full.lost&&full.won);
+// Arriving before the line and waiting in real time must not skip 06-12.
+const natural=take('board');
+natural.people[0]=way.west.slice();
+advance(natural,720);assert.equal(natural.elapsed,720);assert(natural.closed&&natural.boarded);assert.equal(next(natural)[2],'pass');
+assert(!act(natural,0,'pass'));advance(natural,3.5);natural.people[0]=way.pass;assert(act(natural,0,'pass'));
+for(const x of [-2.5,0,2.5])for(const z of [.51,.89,1,1.34,1.495]){
+ const cutoff=take('board');cutoff.people[0]=[x,z];
+ advance(cutoff,720);assert(cutoff.closed&&!cutoff.boarded&&!next(cutoff));
+ assert.equal(cutoff.gate,0);advance(cutoff,.19);
+ assert.equal(cutoff.gate,0);assert(Math.abs(cutoff.people[0][1]-z)<=.256);
+ advance(cutoff,.19);assert.equal(cutoff.gate,0);
+ assert(legal(...cutoff.people[0],cutoff,0));assert.equal(cutoff.people[0][0],x);
+ advance(cutoff,4);assert.equal(cutoff.gate,3)
+}
 const waiting=take('atGate');
 assert(waiting.closing&&!waiting.closed&&waiting.boarded);
 waiting.people[0]=way.pass;assert(!act(waiting,0,'pass'));

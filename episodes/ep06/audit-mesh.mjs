@@ -131,6 +131,17 @@ for(const [t,n,on] of [[0,0,false],[.01,0,true],[.22,.22,true],[.58,.58,true],[.
 }
 Object.assign(state,{pawn:true,showSlip:true,hidePeople:true});sync(state,7);assert(!slip.visible);
 state.hidePeople=false;sync(state,8);assert(slip.visible);
+const first=world.getObjectByName('渡口 · 受理票'),returned=k.returnedTicket;
+Object.assign(state,{started:true,action:'joint',actionTime:1.3,names:['周之之']});
+state.people[0]=way.book;state.tickets[1]=true;
+for(const [a,b] of [[way.book,way.basket],[way.wait,way.basket],[way.wait,way.book]]){
+ state.people[0]=a;state.people[1]=b;sync(state,9);
+ assert(returned.visible&&!first.visible);assert(Math.abs(returned.position.z+4.612)<1e-5)
+}
+state.action='sign';state.names.push('阿野');state.tickets[1]=false;
+state.actionTime=.47;sync(state,10);assert(returned.visible&&returned.position.y>.925&&!first.visible);
+state.actionTime=1.21;sync(state,11);assert(!returned.visible&&!first.visible);
+console.log('One returned ticket remains until its owner signs');
 world.updateMatrixWorld();let tris=0;
 world.traverse(o=>{if(!o.geometry)return;const geo=o.geometry,p=geo.attributes.position;
  for(let i=0;i<p.array.length;i++)assert(Number.isFinite(p.array[i]));tris+=(geo.index?.count||p.count)/3});
