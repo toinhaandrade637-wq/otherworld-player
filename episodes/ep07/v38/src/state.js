@@ -4,6 +4,9 @@
   if(root)root.EP07Game=Game;
 })(typeof window!=="undefined"?window:globalThis,function(){
 "use strict";
+const CANONICAL=(typeof EP07CanonicalV742!=="undefined"&&EP07CanonicalV742)||
+  (typeof require==="function"?require("./canonical-v742.js"):null);
+if(!CANONICAL)throw Error("EP07 V7.4.2 canonical manifest is required");
 /*
  EP07 V7.4.2 screenplay + locked rules; internal v3 compatibility alias
  Current authoritative art/rule variant requested for this build:
@@ -17,20 +20,13 @@
  Unspecified individual confirmation times use 12/26 timings as demo staging
  only; manual gameplay is not forced to match the demo seconds.
 */
-const STATION_SECONDS=180,DOCK_SECONDS=30,END=1800,BOARD_CUTOFF=END;
-// First five cues are staged, not rule deadlines. Each is the first clock
-// microsecond on the white side of the measured deck plane. The last crossing
-// is the authored 29:42. Manual play remains free to use another order.
-const BOARD_CUES=Object.freeze({lin:1702.735133,cheng:1717.407491,ji:1734.803987,zhou:1749.728918,aye:1776.465654,chen:1782});
+const STATION_SECONDS=CANONICAL.stationSeconds,DOCK_SECONDS=CANONICAL.dockSeconds,END=CANONICAL.end,BOARD_CUTOFF=END;
+const BOARD_CUES=CANONICAL.boardCues;
 // Unexported switch: observed physical transit is never resolved merely by elapsed time.
 const OBSERVED_TRANSIT=Symbol("observed transit");
-const ROUTES=["down","up","down","down","down","down"];
-const TEXT_ROUTES=["down","down","up","down","down","down"];
-const PLAYERS=[
- {id:"aye",name:"阿野"},{id:"zhou",name:"周之之"},{id:"cheng",name:"程希"},
- {id:"ji",name:"纪衡"},{id:"chen",name:"陈默"},{id:"lin",name:"林序"}
-];
-const PAIRS=[["chen","aye"],["zhou","cheng"],["aye","zhou"],["lin","chen"],["cheng","ji"],["ji","lin"]];
+const ROUTES=CANONICAL.routes;
+const PLAYERS=CANONICAL.players;
+const PAIRS=CANONICAL.pairs;
 const byId=Object.fromEntries(PLAYERS.map(p=>[p.id,p]));
 const aliases={aYe:"aye",Aye:"aye",ZhouZhizhi:"zhou",zhouzhizhi:"zhou",ChengXi:"cheng",chengxi:"cheng",JiHeng:"ji",jiheng:"ji",ChenMo:"chen",chenmo:"chen",LinXu:"lin",linxu:"lin"};
 for(const p of PLAYERS){aliases[p.name]=p.id;aliases[p.id]=p.id;}
@@ -41,9 +37,9 @@ function validWindowIdentity(v){return v==null||["original","mirror","原","原�
 function copy(v){return JSON.parse(JSON.stringify(v));}
 function tRound(t){return Math.round(t*1000000)/1000000;}
 function fmt(t){const s=Math.floor(Math.max(0,t));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
-function stationAt(t){const n=Math.min(9,Math.floor(Math.max(0,t)/STATION_SECONDS));return {stopIndex:n,station:n%6+1,visit:Math.floor(n/6)+1,dockStart:n*STATION_SECONDS,dockEnd:n*STATION_SECONDS+DOCK_SECONDS,docked:t<END&&t<n*STATION_SECONDS+DOCK_SECONDS};}
+function stationAt(t){return CANONICAL.stationAt(t);}
 function variant(v){return ["text","legacy-text"].includes(String(v).toLowerCase())?"text":"v3";}
-function correctAt(st,visit,v){return st===4&&visit===2?"up":(variant(v)==="text"?TEXT_ROUTES:ROUTES)[st-1];}
+function correctAt(st,visit,v){return CANONICAL.expectedRoute(st,visit);}
 // Private authored blocking: senders are positioned before any selection.
  // Text station 2 uses the lower operator deck so the actual long mirror can
  // see the original Zhou's waist clip. This is a production layout decision
@@ -73,7 +69,7 @@ class EP07Game{
   this.locks=Array(6).fill(0);this.mirrorLocks=Array(6).fill(0);
   this.selected={original:null,mirror:null};this.pending=[];this._effectiveAttempts=new Set();this.boarded=[];this.crossed=[];this.gateOpensAt=null;this.successAt=null;
   this.events=[];this._scriptIndex=0;this._lastResults={original:null,mirror:null};this._seq=0;
-  this._log("dock",{station:1,visit:1,dockEnd:30});
+  this._log("dock",{station:1,visit:1,dockEnd:DOCK_SECONDS});
   return this.currentState();
  }
  static create(opts){return new EP07Game(opts);}
@@ -220,14 +216,14 @@ class EP07Game{
   this._effectiveAttempts.add(p.station+'|'+p.visit+'|'+w);
   if(w==="mirror"){
    if(!p.correct){
-    this.mirrorLocks[idx]=this.elapsed+90;removeVisitTail(this.recordings[idx],"mirror",p.visit,this.variant==="text");
+    this.mirrorLocks[idx]=this.elapsed+CANONICAL.lockSeconds;removeVisitTail(this.recordings[idx],"mirror",p.visit,this.variant==="text");
    }
    this._lastResults.mirror={time:this.elapsed,station:p.station,code:"closed"};
    this._log("mirror_submit",{station:p.station,side:w,publicResult:"none"});
    return this._result(true,"mirror_closed","镜窗提交已结束，外侧不显示个人结果，也不计入六把真钥匙。");
   }
   if(!p.correct){
-   this.locks[idx]=tRound(this.elapsed+90);this.keys[idx].holder=this.keys[idx].owner;
+   this.locks[idx]=tRound(this.elapsed+CANONICAL.lockSeconds);this.keys[idx].holder=this.keys[idx].owner;
    this.keys[idx].status="held";this.keys[idx].deliveredAt=null;this.keys[idx].confirmedAt=null;
    const deleted=removeVisitTail(this.recordings[idx],"original",p.visit,this.variant==="text");if(deleted)this.recordings[idx].clearedAt=this.elapsed;
    this._lastResults.original={time:this.elapsed,station:p.station,code:"wrong",lockedUntil:this.locks[idx]};
@@ -408,68 +404,10 @@ class EP07Game{
  }
 }
 const MILESTONES=[BOARD_CUTOFF,END];
-for(let i=0;i<10;i++){if(i>0)MILESTONES.push(i*180);MILESTONES.push(i*180+30);}
+for(let i=0;i<10;i++){if(i>0)MILESTONES.push(i*STATION_SECONDS);MILESTONES.push(i*STATION_SECONDS+DOCK_SECONDS);}
 MILESTONES.sort((a,b)=>a-b);
-const AUTO=[
- {time:29,action:"record",data:{tag:"一岛_尾音与轻刮",description:"首班不交；留最后录音。",waveform:[0.2,0.6,0.24,1,0.1]}},
- {time:184,action:"note",label:"二岛上扶手连续湿痕"},
- {time:188,action:"select",route:"up"},
- {time:194,action:"submit",route:"up",delay:6},
- {time:364,action:"note",label:"三岛碎冰残留线连向下桥"},
- {time:368,action:"select",route:"down"},
- {time:374,action:"submit",route:"down",delay:6},
- {time:548,action:"record",data:{tag:"四岛_两下敲击",waveform:[0,1,0,1,0]}},
- {time:551,action:"note",label:"看见熟悉让位，未低头验证断齿"},
- {time:553,action:"select",route:"up"},
- {time:561,action:"submit",route:"up"},
- {time:725,action:"note",label:"放低挡片，红漆轨迹 → 下扶手 → 掌心"},
- {time:728,action:"select",route:"down"},
- {time:734,action:"submit",route:"down",delay:6},
- {time:905,action:"note",label:"湿旗掀起，最后一梁接入下窗"},
- {time:908,action:"select",route:"down"},
- {time:914,action:"submit",route:"down",delay:6},
- {time:1085,action:"note",label:"重听首班：船底支架、干铁板接触差异；下窗"},
- {time:1091,action:"select",route:"down"},
- {time:1100,action:"submit",route:"down",delay:6},
- {time:1621,action:"note",label:"四岛重泊；新轨道接上窗，另放安全梯"},
- {time:1628,action:"select",route:"up"},
- {time:1638,action:"submit",route:"up",delay:6},
- {time:1771,action:"board",actor:"aye"},
- {time:1773,action:"board",actor:"zhou"},
- {time:1775,action:"board",actor:"cheng"},
- {time:1777,action:"board",actor:"ji"},
- {time:1779,action:"board",actor:"lin"},
- {time:1781,action:"board",actor:"chen"}
-];
-const AUTO_TEXT=AUTO.filter(e=>e.action!=="board").map(e=>{
- const q=copy(e);
- if(q.time===184)q.label="二岛双镜、倒向裂口、实心圆及夹子证据";
- if(q.time===188||q.time===194)q.route="down";
- if(q.time===364)q.label="三岛网结、黄铜线和从上往下的冰水";
- if(q.time===368||q.time===374)q.route="up";
- if(q.time===725)q.label="五岛油漆工翻牌后确认牌背楼梯和红掌";
- if(q.time===905)q.label="六岛翻观察窗桥牌、检修斗底红漆";
- if(q.time===1638){q.time=1636;q.delay=6;} // formal 27:16–27:22 signed phase, AGY 27:18–24 stays separate
- return q;
-}).concat([{time:1656,action:"cross",actor:"aye"},{time:1658,action:"cross",actor:"zhou"},{time:1660,action:"cross",actor:"cheng"},{time:1662,action:"cross",actor:"ji"},{time:1665,action:"cross",actor:"lin"},{time:1668,action:"cross",actor:"chen"}]);
-// Historical replay separate from the new authorial timeline.
-const AUTO_V742=AUTO.filter(e=>e.action!=="board").map(e=>{
- const q=copy(e);
- // V46 director order: physical wet rail and sleeve drip precede the
- // left-hand detent action. The historical text path is unchanged.
- if(q.time===188)q.time=191.65;
- if(q.time===364){q.time=372.7;q.label="本班碎冰抵达窗端窄沟";}
- if(q.time===368)q.time=373.4;
- if(q.time===905)q.time=909;
- if(q.time===908)q.time=912;
- if(q.time===29){q.data={...q.data,tag:"一岛_首班尾音",waveform:null,durationSeconds:null,description:"首班不交；本项仅是导演剧本记录位。可复听的接触拟声须在实际连续过桥中留存，不生成虚构波形。"};}
- if(q.time===725){q.time=735;q.label="挡片落下，实心轨新漆沿背面楼梯接下窗";}
- if(q.time===728)q.time=741;
- if(q.time===734){q.time=744;q.delay=2;}
- if(q.time===1085)q.label="重听首班：船底支架、干木、船身回震；下窗";
- if(q.time===1621)q.label="四岛重泊：实心圆缺齿咬合上桥豁口";
- return q;
-}).concat([{time:559,action:"record",data:{tag:"四岛_末段（导演拟音占位）",waveform:[0.12,0.08,0.05],durationSeconds:0.3}},...Object.entries(BOARD_CUES).map(([actor,time])=>({actor,time,action:"board"}))]).sort((a,b)=>a.time-b.time);
+const AUTO_V742=CANONICAL.authorReplay;
+const AUTO_TEXT=CANONICAL.legacyReplay;
 // Formal clock/motion scheduler: advance each bounded interval before any
 // movement/scoring callback; split at the inclusive text endpoint. A stalled
 // frame spends wall-clock time but does not grant hypothetical movement.
@@ -497,7 +435,8 @@ EP07Game.stepFormalFrame=function(game,seconds,opts={}){
 };
 EP07Game.PLAYERS=copy(PLAYERS);EP07Game.PAIRS=copy(PAIRS);
 EP07Game.BOARD_CUES=BOARD_CUES;
-EP07Game.RULES=Object.freeze({version:"V7.4.2 分场剧本与锁定规则（内部v3兼容名）",stationSeconds:STATION_SECONDS,dockSeconds:DOCK_SECONDS,roundSeconds:1080,end:END,boardingDeadline:BOARD_CUTOFF,initialRoutes:ROUTES.slice(),fourthReturnRoute:"up"});
+EP07Game.CANONICAL=CANONICAL;
+EP07Game.RULES=Object.freeze({version:"V7.4.2 分场剧本与锁定规则（内部v3兼容名）",stationSeconds:STATION_SECONDS,dockSeconds:DOCK_SECONDS,roundSeconds:CANONICAL.roundSeconds,end:END,boardingDeadline:BOARD_CUTOFF,lockSeconds:CANONICAL.lockSeconds,bridgeSwapEachDocking:CANONICAL.bridgeSwapEachDocking,positionProvesIdentity:CANONICAL.positionProvesIdentity,initialRoutes:ROUTES.slice(),fourthReturnRoute:"up",dockWindows:copy(CANONICAL.dockWindows),mobility:copy(CANONICAL.mobility),boarding:copy(CANONICAL.boarding)});
 EP07Game.AUTO=copy(AUTO_V742);EP07Game.AUTO_TEXT=copy(AUTO_TEXT);EP07Game.stationAt=stationAt;EP07Game.correctAt=correctAt;EP07Game.formatTime=fmt;
 return EP07Game;
 });
