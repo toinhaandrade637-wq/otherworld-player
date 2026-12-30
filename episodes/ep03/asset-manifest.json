@@ -1,0 +1,142 @@
+{
+  "episode": "EP03",
+  "title": "时间循环森林",
+  "version": "R1",
+  "status": "在制 · 四季勘景与指令联排",
+  "script": "V7.4.2 / 03-01..03-12",
+  "units": "m",
+  "entry": "index.html",
+  "geometry": "procedural",
+  "referenceImagesEmbedded": false,
+  "license": "Three.js r170 MIT · see vendor license",
+  "vendor": [
+    {
+      "path": "../../assets/props/vendor/three-r170/LICENSE.txt",
+      "size": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "../../assets/props/vendor/three-r170/three.module.min.js",
+      "size": 691648,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "size": 6584,
+      "sha256": "00aaedf45156ed1da23b5500c6e6dfad2577b4f18d707631b51ff8a50aef3697"
+    },
+    {
+      "path": "atmosphere.js",
+      "size": 13900,
+      "sha256": "a89de7c767b1840b7b948d2d019c7c1b5058b8f0a0278920080056eaffea8c5d"
+    },
+    {
+      "path": "chart.js",
+      "size": 5216,
+      "sha256": "d83f685ca6cc06159a6857918c636dd245640af99eb0ef7f50e0c35d2e5bcb4f"
+    },
+    {
+      "path": "check.mjs",
+      "size": 2838,
+      "sha256": "2396180e5f0e2f7b0bb30ac63db3e5b43ecaebbece21e9a4e44ebb53b63682c8"
+    },
+    {
+      "path": "continuity.test.mjs",
+      "size": 7701,
+      "sha256": "e7139a85bbe95ad335c58940685cc63eda060515a5c84ad515be4a36697e3079"
+    },
+    {
+      "path": "costume.js",
+      "size": 14492,
+      "sha256": "e807f550220b33c83f0c328a7ca30168a81f4cf4fad6fe2d639461f692599faa"
+    },
+    {
+      "path": "detail.js",
+      "size": 7481,
+      "sha256": "3dc608e1a9ed8cdfe23204d5ae874482ae7264a0e401d4b842e7325a59e59c9f"
+    },
+    {
+      "path": "drill.js",
+      "size": 17994,
+      "sha256": "11c844f96a6f213078bc949de85e959a0c4d6dfa9bcafd091b5b627a852b6fb8"
+    },
+    {
+      "path": "drill.test.mjs",
+      "size": 5893,
+      "sha256": "41f15bf3c1041fb0461f58dd90841f4497f8da5a2536753237794051ac5f7b38"
+    },
+    {
+      "path": "grove.js",
+      "size": 34246,
+      "sha256": "d59c550e927966dea2b255a7711ddec9ef1ebbfeab09a573196260cd162ee37f"
+    },
+    {
+      "path": "index.html",
+      "size": 3595,
+      "sha256": "acb60fcca5006abaa5918044b7268fcc1e46198395dc24aac64525b958d2a920"
+    },
+    {
+      "path": "layout.js",
+      "size": 4769,
+      "sha256": "16d7c4145e7e34b54204a09aaba3111866b66f8c11a15e20b89ab960673452f8"
+    },
+    {
+      "path": "lens.js",
+      "size": 4341,
+      "sha256": "54efead3b50f78000c38c269e97a6ab438ebea26ddb3efa9b645f4c0794523cf"
+    },
+    {
+      "path": "main.js",
+      "size": 22028,
+      "sha256": "8926b51eb5fa5e9c440f1b2446ff33b4bcd4cd69164c1b12c606bc276f5c68fe"
+    },
+    {
+      "path": "pack.py",
+      "size": 2156,
+      "sha256": "86f7ef3a00e3cce0b6a959530359999ee9c5cfc3d24ecba8b495aeafd9b3fc12"
+    },
+    {
+      "path": "package.json",
+      "size": 69,
+      "sha256": "be1a7f050f08763d8c96e64c8097a20b407a42b1e51951627809a4e1a3aa20f2"
+    },
+    {
+      "path": "score.js",
+      "size": 11018,
+      "sha256": "3f6a4bf76464692ef1db22ea02cebb6046e1a8f2f62527424815b15ff65f5a92"
+    },
+    {
+      "path": "scout.js",
+      "size": 10521,
+      "sha256": "983fdf3c3414bada2af31891d5a4d6cd7bb6fd3f830faa424ba94e70956ac8fc"
+    },
+    {
+      "path": "structures.js",
+      "size": 45544,
+      "sha256": "7ff82fd0e664be001307452ebe285382c028ba0507ee728bfff51d7f3390d3ad"
+    },
+    {
+      "path": "studio.css",
+      "size": 9537,
+      "sha256": "acb99676cfb45c0e5333aee8e500a071320ca1674255bce9f0b26474231948bd"
+    },
+    {
+      "path": "valley.js",
+      "size": 15077,
+      "sha256": "8548b736eeac30410cc8e28cf75bafef820f74084f49fb83e8262e2a2dde31d4"
+    },
+    {
+      "path": "verification.txt",
+      "size": 4258,
+      "sha256": "94fc6e890984c00f4b6c0d5a6c917fdf3e028c0d8870455e9afa058e46423b1d"
+    }
+  ],
+  "offlineBuild": {
+    "path": "EP03_时间循环森林_四季勘景.html",
+    "size": 929500,
+    "sha256": "7d414869887a917a3b8c5ad98e0fabcb9a60e087723fb893ef3388c240d040aa",
+    "publishedInTree": false
+  }
+}

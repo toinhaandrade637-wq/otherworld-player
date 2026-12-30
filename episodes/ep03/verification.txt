@@ -1,0 +1,56 @@
+EP03 R1 / Node 24 / node episodes/ep03/check.mjs
+Geometry, cameras, metre scale, access, DOM controls, offline assets and vendor checksum OK
+{
+  "hz": 20,
+  "contacts": {
+    "foot": 0.062000004053114566,
+    "tie": 0.028731268906911987
+  },
+  "frames": 28800,
+  "routeMetres": [
+    107.14998574189768,
+    157.72735955386347,
+    269.50802224748975,
+    308.07889696301885
+  ],
+  "soloMetres": 265.4885861951236,
+  "nearest": [
+    1.1762678476966633,
+    0.7202277098734784,
+    0.7858186690571777,
+    0.7581892565011008
+  ],
+  "peak": [
+    1.2200039408825105,
+    2.908152814818097,
+    1.7957912989012645,
+    3.5620488300901454
+  ],
+  "maxReach": 0.5656854249492418,
+  "raftCrossers": 5,
+  "fordCrossings": 13,
+  "entry": [
+    5,
+    6
+  ]
+}
+{"checks":18935,"clearance":{"actors":0.5955084144552911,"altar":1,"flood":0.13926666666666643},"finishTimes":[1269.4604827294856,1273.9004827296499,1375.2104827296437,1395.4875250362768],"missedSeasons":4,"successRuns":4,"tests":"preparation, route speed, wrong order, persistence, ice catch-up, rescue release and change, deadlines, door, all six, reset"}
+
+Local portal smoke test / Chromium SwiftShader / 875×520 and 390×844 CSS pixels
+Ready 7.5 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 'calls': 201, 'triangles': 990967, 'software': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 875, 'height': 520, 'post': True}
+Host navigation ok
+Clean mode ok
+Drill ok 六人前往水闸　·　还在营地。铜轮在花谷北面的水闸旁。
+Mobile ok []
+
+Earlier WebGL spot checks (same geometry; before ice timing and portal control revisions). Timings include waits and capture, not FPS.
+camp 20.07 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 'calls': 201, 'triangles': 990967, 'software': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 760, 'height': 459, 'post': True}
+502 26.46 {'mode': 'model', 'season': 1, 'time': 502, 'shot': '05', 'frames': 4, 'calls': 177, 'triangles': 680111, 'software': True, 'quality': True, 'eye': [-53.04, 9.01, -33.24], 'aim': [-51.74, 8.41, -33.49], 'width': 760, 'height': 395, 'post': True}
+525 2.14 {'mode': 'model', 'season': 1, 'time': 525, 'shot': '07', 'frames': 5, 'calls': 281, 'triangles': 644013, 'software': True, 'quality': True, 'eye': [12.14, 4.66, 53.53], 'aim': [11.67, 3.28, 51.08], 'width': 760, 'height': 395, 'post': True}
+547 4.66 {'mode': 'model', 'season': 1, 'time': 547, 'shot': '07', 'frames': 6, 'calls': 317, 'triangles': 700953, 'software': True, 'quality': True, 'eye': [22, 8, 60], 'aim': [23, 1.65, 51], 'width': 760, 'height': 395, 'post': True}
+940 16.52 {'mode': 'model', 'season': 2, 'time': 940, 'shot': '08', 'frames': 8, 'calls': 211, 'triangles': 490661, 'software': True, 'quality': True, 'eye': [52.93, 5.07, 18.41], 'aim': [51.21, 3.38, 19.66], 'width': 760, 'height': 395, 'post': True}
+1350 24.05 {'mode': 'model', 'season': 3, 'time': 1350, 'shot': '08', 'frames': 10, 'calls': 263, 'triangles': 523748, 'software': True, 'quality': True, 'eye': [52.695, 5.204000000000001, 19.12], 'aim': [50.975, 3.5140000000000002, 20.37], 'width': 760, 'height': 395, 'post': True}
+1410 4.0 {'mode': 'model', 'season': 3, 'time': 1410, 'shot': '08', 'frames': 11, 'calls': 235, 'triangles': 543428, 'software': True, 'quality': True, 'eye': [52.17, 5.1, 0.05999999999999983], 'aim': [50.45, 3.41, -0.72], 'width': 760, 'height': 395, 'post': True}
+1431 4.84 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 12, 'calls': 337, 'triangles': 552940, 'software': True, 'quality': True, 'eye': [44, 8.8, -48], 'aim': [44, 9.05, -60], 'width': 760, 'height': 395, 'post': True}
+gray 2.94 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 14, 'calls': 173, 'triangles': 333360, 'software': True, 'quality': True, 'eye': [44, 8.8, -48], 'aim': [44, 9.05, -60], 'width': 760, 'height': 459, 'post': True}
+fast 10.47 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 17, 'calls': 203, 'triangles': 397064, 'software': True, 'quality': False, 'eye': [44, 15.999999999999998, -22], 'aim': [44, 27, -66], 'width': 630, 'height': 380, 'post': False}

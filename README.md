@@ -11,6 +11,7 @@
 - [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
 - [EP01 巨人住宅 · 在制基线](episodes/ep01/index.html)：[当前专项说明](episodes/ep01/v6/说明-EP01-实体与材质在制.md) · [EP01 独立资产清单](episodes/ep01/v6/asset-manifest.json) · [校验值](episodes/ep01/v6/SHA256SUMS)，持续全面完善，不代表质量或玩法通过验收。
 - [EP02 重力倒置城市 · 山城水厂 V18](episodes/ep02/index.html)：当前存档，隔音双舱与实际通行专项。
+- [EP03 时间循环森林 · R1 在制](index.html#ep03)　[场地与操作说明](episodes/ep03/README.md) · [章节资产](episodes/ep03/asset-manifest.json)。源文件使用 HTTP 服务打开。
 - [EP05 天工 · 机械王国](episodes/ep05/index.html) · [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep05) · [R1 操作、版本与验收](episodes/ep05/README.md)。按《人间乐园》V7.4.2 制作。
 - [EP07 镜像群岛 V47 实体动线与物证修订（在制）](episodes/ep07/v38/index.html?v=47.0-wip)：[当前验收与限制](episodes/ep07/v38/README.md) · [V16 历史](episodes/ep07/v16/index.html) · [V15 历史](episodes/ep07/v15/index.html) · [V10 历史](episodes/ep07/v10/index.html) · [V9 历史](episodes/ep07/v9/index.html) · [V8 历史](episodes/ep07/v8/index.html) · [V7 历史](episodes/ep07/v7/index.html) · [V6 历史](episodes/ep07/v6/index.html) · [V5 历史](episodes/ep07/v5/index.html) · [V4 历史](episodes/ep07/v4/index.html) · [V3 历史](episodes/ep07/v3/index.html) · [V2 历史](episodes/ep07/index.html) · [12/26历史剧本（非现行V6.1）](episodes/ep07/spec/script-20261226.txt) · [现行全局审查与限制](episodes/ep07/v38/V45-WHOLE-FLOW-AUDIT.md) · [V43实物与局部玩法验收](episodes/ep07/v38/V43-PHYSICAL-OPERATION-AUDIT.md) · [V1 历史](episodes/ep07/history/v1.html)。
 - [公共道具](index.html#props)：仅展示用户指定原版红色八卦骰 Bagua_Red.glb；其它道具、旧造型与独立骰子入口已从制作台移除，历史原档保留可恢复。

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>时间循环森林 · 人间乐园 EP03</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css"></head>
+<body data-mode="model">
+<header>
+ <button id="menu" aria-controls="drawer" aria-expanded="false" title="打开场景菜单"><i></i>人间乐园<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button>
+ <aside id="drawer" hidden>
+  <div class="meta">EP 03　/　时间循环森林</div>
+  <nav id="modes"><button data-mode="model">三维勘景</button><button data-mode="map">动线总图</button><button data-mode="drill">机关联排</button></nav>
+  <div id="actions">
+   <button id="timeline">剧情排演</button><button id="cast">六人走位</button>
+   <button id="walk">步行</button><button id="track">跟随队伍</button>
+   <button id="closeup">细部机位</button><button id="reset">机位复位</button>
+   <button id="solo">跟随林序</button><button id="shade">灰模对照</button>
+   <button id="tier">切至流畅</button><button id="photo">保存 PNG</button>
+  </div>
+  <div class="tools"><button id="info">场记</button><button id="clean" title="隐藏界面 H">净画面</button></div>
+ </aside>
+</header>
+<main>
+ <section id="world"><canvas id="view" tabindex="0" aria-label="拖动环看，滚轮变焦"></canvas><div id="load">正在搭建时间循环森林…</div></section>
+ <section id="plan"><div id="terrain"></div><div id="brief"></div></section>
+ <div class="hud top"><div id="seasons"></div></div>
+ <div id="pads" hidden><button data-key="ArrowLeft">↶</button><button data-key="KeyW">前进</button><button data-key="KeyS">后退</button><button data-key="ArrowRight">↷</button></div>
+ <div class="hud" id="label"><div class="meta" id="kicker"></div>
+ <div id="count"><button id="prev" aria-label="上一景">‹</button><button id="title" aria-controls="shots" aria-expanded="false"></button><button id="next" aria-label="下一景">›</button></div>
+ <div id="note"></div></div>
+ <div id="readout" class="hud"></div>
+ <div id="shots" hidden></div>
+ <button class="hud" id="reel" aria-label="剧情排演" title="展开剧情与走位"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9"/><path d="M9 7l6 4-6 4z"/></svg>排演</button>
+</main>
+<section id="console" hidden>
+<div class="controls"><b id="stamp"></b><span id="phase"></span>
+<button id="switchView">三维视角</button><select id="rate" aria-label="联排倍速"><option>1×</option><option>4×</option><option selected>12×</option><option>24×</option></select><button id="hold">暂停</button></div>
+<div id="task"></div><div id="cmds"></div></section>
+<section id="transport"><div id="cues"></div><div class="playback"><button id="play">▶ 排演</button><select id="speed" aria-label="排演速度"><option>1×</option><option>4×</option><option selected>12×</option><option>30×</option></select><output id="time"></output><input type="range" min="0" max="1431" step=".1" value="0" aria-label="剧情时间" id="scrub"><span title="挑战限时 24:00">23:51</span><select id="jump" aria-label="十二场"></select><button id="hideReel" aria-label="收起剧情">×</button></div></section>
+
+<button id="restore" hidden>返回界面　H</button>
+<div id="toast" role="status" hidden></div>
+<dialog id="book"><button class="cross" aria-label="关闭" id="exit">×</button><div id="notes"></div></dialog>
+<script type="module" src="main.js"></script></body></html>
