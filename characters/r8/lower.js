@@ -225,7 +225,10 @@ function streetLeg(c,leg,m){
   return
  }
  if(alternate(c))return houseTrousers(c,leg,m)
- const material=m(pantColor(c),.86),denim=i===1||i===4,athletic=i===5
+ // Tailored trousers need a broad cloth rolloff. The earlier .86 finish
+ // let the key light form long white bands on the hero legs at portrait
+ // distance, which read as painted panels instead of woven fabric.
+ const material=m(pantColor(c),.90),denim=i===1||i===4,athletic=i===5
  const k=c.id===7?.09:[.096,.094,0,.088,.106,.082][i]
  const hem=c.world===2?(i===4?-.44:-.435):c.id===7?-.415:[-.431,-.438,0,-.323,-.416,-.42][i]
  const foot=c.world===2?(i===4?.091:.088):c.id===7?.081:[.09,.103,0,.07,.081,.069][i]
@@ -241,7 +244,7 @@ function streetLeg(c,leg,m){
    const stock=i===3?.16:Math.exp(-(((y+.781)/.071)**2))
    const knee=Math.exp(-(((y+.401)/.054)**2))
    const fold=(stock*.074+knee*.029)*sin(y*97+x*2+s*z*2)*cos(3*r-.58)
-   const crease=i===0?.053*Math.exp(-((x/.135)**2)):0
+   const crease=i===0?.024*Math.exp(-((x/.135)**2)):0
    v[0]*=1+fold;v[2]*=1+fold+crease
    v[3]*=1+2.6*fold+1.4*crease
    if(i===3)v[3]*=cos(r*22)>.94?.46:1
