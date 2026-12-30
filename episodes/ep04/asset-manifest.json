@@ -1,0 +1,106 @@
+{
+  "episode": "EP04",
+  "title": "归铃校园",
+  "version": "V1",
+  "status": "可行走场景 · 规则交互已接通",
+  "script": "V7.4.2 / 04-01..04-11",
+  "units": "m",
+  "entry": "index.html",
+  "geometry": "procedural Three.js r170",
+  "referenceImagesEmbedded": false,
+  "license": "Three.js r170 MIT · see vendor license",
+  "vendor": [
+    {
+      "path": "../../assets/props/vendor/three-r170/LICENSE.txt",
+      "size": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "../../assets/props/vendor/three-r170/three.module.min.js",
+      "size": 691648,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    }
+  ],
+  "nodes": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10"
+  ],
+  "route": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N02",
+    "N01",
+    "N10"
+  ],
+  "rules": {
+    "bells": [
+      "00:36",
+      "14:00",
+      "21:00"
+    ],
+    "broadcast_seconds": 60,
+    "broadcast_same_facility_refresh": false,
+    "rescue_hold_seconds": 45,
+    "girl_final_confirmation": [
+      "girl_touches_N01_door_frame",
+      "girl_says_我到了"
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2013,
+      "sha256": "986beea4a3f19f681da412bb50db9bb3abb1d4e402618c501b20eacef3af2d4c"
+    },
+    {
+      "path": "index.html",
+      "size": 1379,
+      "sha256": "acf3251fcdd4a69d9f86b1ceeef5602abbba48b44438e923b2bd90837173f46e"
+    },
+    {
+      "path": "main.js",
+      "size": 29980,
+      "sha256": "c34c7f59c80cdecd557f094bffc2c112111501807fe4ef11340680d4c9e3ea05"
+    },
+    {
+      "path": "manifest-test.cjs",
+      "size": 1758,
+      "sha256": "c772326b577e536641a2b4b7bb53bc4050b8a03c38cceb15ad323d39a3747e86"
+    },
+    {
+      "path": "scene.css",
+      "size": 3260,
+      "sha256": "a1fb764f51e15520e7f119f80acab5ce7a279117f638f3896f37794807741548"
+    },
+    {
+      "path": "归铃校园_scene_manifest_v2_reference.json",
+      "size": 4752,
+      "sha256": "4922f854ec01689dd49565a5be5055f53fc3305efcbe667dc47c61c61635424a"
+    },
+    {
+      "path": "归铃校园_一层动线_V2.svg",
+      "size": 5835,
+      "sha256": "5c3f63bcd189de3c0198356e61c90ce3265df8fd87bbe85e8cb9c3974cd74b50"
+    },
+    {
+      "path": "归铃校园_质感场景实施规格.md",
+      "size": 6605,
+      "sha256": "ce5fe946a6803bdf9d02b99287985b543170d1a0ac991b4e0ccfaf4aa0f754de"
+    }
+  ]
+}

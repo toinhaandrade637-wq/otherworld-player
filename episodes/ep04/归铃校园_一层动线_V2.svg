@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ded8c8" stroke-width="1"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2d3937" flood-opacity=".16"/></filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="5" orient="auto"><path d="M0 0L0 10L12 5Z" fill="#b43c30"/></marker>
+  </defs>
+  <rect width="1500" height="980" fill="#f5f1e7"/>
+  <rect x="28" y="28" width="1444" height="924" rx="12" fill="url(#grid)" stroke="#1f3430" stroke-width="3"/>
+  <text x="70" y="86" fill="#182b2a" font-family="sans-serif" font-size="38" font-weight="700">归铃校园 EP04 · 一层空间与行进路线</text>
+  <text x="72" y="122" fill="#6f766d" font-family="sans-serif" font-size="17">V2.0 白模基准　86m × 68m　动线先于装饰　所有节点按米制比例搭建</text>
+
+  <g filter="url(#shadow)" stroke="#304541" stroke-width="3">
+    <rect x="105" y="185" width="690" height="565" rx="8" fill="#ddd9cc"/>
+    <rect x="138" y="250" width="625" height="92" rx="4" fill="#cfd6d1"/>
+    <rect x="138" y="505" width="625" height="92" rx="4" fill="#cfd6d1"/>
+    <rect x="138" y="200" width="92" height="43" fill="#e8e4d8"/><rect x="245" y="200" width="92" height="43" fill="#e8e4d8"/><rect x="352" y="200" width="92" height="43" fill="#e8e4d8"/><rect x="459" y="200" width="92" height="43" fill="#e8e4d8"/><rect x="566" y="200" width="92" height="43" fill="#e8e4d8"/><rect x="673" y="200" width="92" height="43" fill="#e8e4d8"/>
+    <rect x="138" y="692" width="92" height="43" fill="#e8e4d8"/><rect x="245" y="692" width="92" height="43" fill="#e8e4d8"/><rect x="352" y="692" width="92" height="43" fill="#e8e4d8"/><rect x="459" y="692" width="92" height="43" fill="#e8e4d8"/><rect x="566" y="692" width="92" height="43" fill="#e8e4d8"/><rect x="673" y="692" width="92" height="43" fill="#e8e4d8"/>
+    <rect x="870" y="190" width="255" height="205" rx="8" fill="#d9d1bd"/>
+    <rect x="1170" y="190" width="220" height="205" rx="8" fill="#d9d1bd"/>
+    <rect x="860" y="470" width="530" height="250" rx="8" fill="#d9d1bd"/>
+    <rect x="870" y="785" width="420" height="98" rx="8" fill="#b9c9bb"/>
+    <rect x="1320" y="785" width="70" height="98" rx="4" fill="#8a8d83"/>
+  </g>
+
+  <g fill="#182b2a" font-family="sans-serif">
+    <text x="275" y="305" font-size="21" font-weight="700">北直廊 / 六间空教室 / 躲藏区</text>
+    <text x="286" y="332" font-size="14">净宽 2.4m　窗台 0.9m　六扇窗横移镜头</text>
+    <text x="270" y="560" font-size="21" font-weight="700">南侧返程廊 / 走廊声场</text>
+    <text x="270" y="587" font-size="14">水磨石地面　拖把水痕　门后与桌下可藏</text>
+    <text x="916" y="245" font-size="21" font-weight="700">N01 广播室</text>
+    <text x="916" y="275" font-size="14">铜话筒 · 三件失物 · 三格蓝带</text>
+    <text x="1200" y="245" font-size="21" font-weight="700">N04 招领室</text>
+    <text x="1200" y="275" font-size="14">漏水伞 · 湿鞋印 · 失物架</text>
+    <text x="905" y="535" font-size="21" font-weight="700">N03 食堂旧窗与长桌</text>
+    <text x="905" y="565" font-size="14">旧窗台 · 油印纸 · 单一签条口 · 长桌下躲藏</text>
+    <text x="905" y="828" font-size="21" font-weight="700">N10 操场 / 篮球场 / 铃架</text>
+    <text x="905" y="856" font-size="14">第三铃可见校门　跑道外径约 42m × 26m</text>
+    <text x="1317" y="818" font-size="13" transform="rotate(90 1317 818)">校门</text>
+  </g>
+
+  <g fill="none" stroke="#b43c30" stroke-width="7" marker-end="url(#arrow)">
+    <path d="M995 395L995 470"/><path d="M860 595L763 595L763 296L580 296"/><path d="M580 296L240 296L240 548L763 548"/><path d="M763 548L840 595"/><path d="M1065 720L1065 785"/><path d="M870 835L795 835L795 660L840 595"/><path d="M840 595L840 410L995 410"/>
+  </g>
+
+  <g font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+    <g><circle cx="995" cy="395" r="24" fill="#193c38"/><text x="995" y="401" fill="#fff">01</text></g>
+    <g><circle cx="763" cy="548" r="24" fill="#193c38"/><text x="763" y="554" fill="#fff">02</text></g>
+    <g><circle cx="580" cy="296" r="24" fill="#193c38"/><text x="580" y="302" fill="#fff">03</text></g>
+    <g><circle cx="1065" cy="720" r="24" fill="#193c38"/><text x="1065" y="726" fill="#fff">04</text></g>
+    <g><circle cx="1200" cy="395" r="24" fill="#193c38"/><text x="1200" y="401" fill="#fff">05</text></g>
+    <g><circle cx="520" cy="548" r="24" fill="#193c38"/><text x="520" y="554" fill="#fff">06</text></g>
+    <g><circle cx="400" cy="548" r="24" fill="#193c38"/><text x="400" y="554" fill="#fff">07</text></g>
+    <g><circle cx="300" cy="548" r="24" fill="#193c38"/><text x="300" y="554" fill="#fff">08</text></g>
+    <g><circle cx="240" cy="548" r="24" fill="#193c38"/><text x="240" y="554" fill="#fff">09</text></g>
+    <g><circle cx="1065" cy="835" r="24" fill="#193c38"/><text x="1065" y="841" fill="#fff">10</text></g>
+  </g>
+
+  <g font-family="sans-serif" font-size="15" fill="#5d675e">
+    <text x="105" y="910">红线为主行动线，深绿圆点为叙事节点。黄色虚线区域为广播 60 秒可改动范围。</text>
+    <text x="105" y="935">最终确认必须由女孩触碰 N01 门框并说出“我到了”。玩家不能代替她签字或强行改变方向。</text>
+  </g>
+  <rect x="1130" y="75" width="258" height="42" rx="21" fill="#b43c30"/><text x="1259" y="103" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="16" font-weight="700">真实尺度 · 可行走 · 可交互</text>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "scene_id": "ep04_zero_bell_campus_v2",
+  "title": "归铃校园 EP04",
+  "world_scale_m": {"width": 86, "depth": 68, "floor_height": 3.6},
+  "coordinate_system": {"origin": "broadcast_room_threshold", "north": "+Z", "east": "+X", "unit": "meter"},
+  "walkability": {"main_corridor_clear_width": 2.4, "door_clear_width": 0.9, "classroom_aisle_clear_width": 0.85, "rescue_bar_operating_clearance": 1.4},
+  "nodes": [
+    {"id": "N01", "name": "广播室·失物台", "type": "broadcast_room", "size_m": [5.4, 4.2], "anchors": ["desk_microphone", "three_lost_items", "three_blue_bands", "door_frame_final_confirm"]},
+    {"id": "N02", "name": "直廊与嵌柜", "type": "corridor", "size_m": [42, 2.4], "anchors": ["six_empty_classrooms", "fallen_broom", "old_locker_bank", "sound_cover_corners"]},
+    {"id": "N03", "name": "首弯岔口", "type": "junction", "size_m": [6, 6], "anchors": ["door_mark", "east_south_split", "west_return_sightline"]},
+    {"id": "N04", "name": "食堂旧窗", "type": "cafeteria", "size_m": [18, 12], "anchors": ["old_window", "ink_print_paper", "long_tables", "single_signature_slot"]},
+    {"id": "N05", "name": "体育馆双门", "type": "gym_entry", "size_m": [4.8, 3.6], "anchors": ["matching_double_doors", "two_lock_holes", "single_signature_slot"]},
+    {"id": "N06", "name": "北直廊旧柜", "type": "locker_corridor", "size_m": [9, 3.4], "anchors": ["dent_mark", "missing_book_spine", "original_locker"]},
+    {"id": "N07", "name": "西柜与回执纸槽", "type": "locker_return", "size_m": [7.2, 3.4], "anchors": ["two_empty_circles", "blank_receipt_line", "countertop_paper_slot"]},
+    {"id": "N08", "name": "转柜窄巷", "type": "narrow_alley", "size_m": [5.2, 1.35], "anchors": ["half_open_locker_door", "one_body_width_gap", "sixty_second_reset"]},
+    {"id": "N09", "name": "末端交付位", "type": "delivery_point", "size_m": [3, 2.2], "anchors": ["original_locker", "book_behind_back", "girl_self_signature"]},
+    {"id": "N10", "name": "操场与铃架", "type": "courtyard", "size_m": [42, 26], "anchors": ["red_track", "basketball_court", "bell_frame", "school_gate_sightline"]}
+  ],
+  "primary_route": ["N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N02", "N01", "N10"],
+  "route_rules": {
+    "girl_choice_is_authoritative": true,
+    "final_confirmation": {"requires": ["girl_touches_N01_door_frame", "girl_says_我到了"], "reject_if": ["player_forces_direction", "player_signs_for_girl"]},
+    "director_capture": {"requires": ["heard_noise", "recognized_wristband", "physical_touch"], "wall_occlusion_blocks_direct_sight": true},
+    "broadcast": {"duration_seconds": 60, "same_facility_refresh_allowed": false, "changes": ["target_lights", "target_doors", "broadcast_facility_state"]},
+    "rescue_bar": {"hold_seconds": 45, "reset_on": ["release", "handoff", "leave_operating_zone"]}
+  },
+  "bell_states": [
+    {"time": "00:36", "label": "第一铃", "campus_state": "entry_alarm", "lighting": "warm_daylight_with_one_flickering_tube"},
+    {"time": "14:00", "label": "第二铃", "campus_state": "mid_route_search", "lighting": "daylight_minus_15_percent"},
+    {"time": "21:00", "label": "第三铃", "campus_state": "final_confirmation", "lighting": "cool_courtyard_darkness_with_warm_broadcast_threshold"}
+  ],
+  "materials": {
+    "wall_tile": {"base_color": "#D9D5C8", "roughness": 0.74, "detail": ["rain_streak", "grout_variation", "corner_chips"]},
+    "wainscot_tile": {"base_color": "#E2E0D3", "roughness": 0.48, "tile_size_mm": [200, 200]},
+    "terrazzo_floor": {"base_color": "#777B72", "roughness": 0.53, "detail": ["shoe_marks", "mop_water", "edge_darkening"]},
+    "old_locker": {"base_color": "#26323A", "roughness": 0.67, "detail": ["oxidized_edges", "fingerprints", "dents"]},
+    "wood_desk": {"base_color": "#80664C", "roughness": 0.43, "detail": ["worn_edge", "tape_residue", "carved_marks"]},
+    "curtain": {"base_color": "#83AAA1", "roughness": 0.82, "subsurface": 0.12}
+  },
+  "lighting": {
+    "day": {"window_kelvin": 5200, "tube_kelvin": 4100, "volumetric_dust": 0.18, "shadow_contrast": 0.62},
+    "night": {"tube_kelvin": 5000, "broadcast_spill_kelvin": 3000, "courtyard_fill": 0.12, "threshold_rim": 0.8},
+    "transition_seconds": 0.8
+  },
+  "validation": [
+    "No door, desk, railing or prop may float or intersect walkable collision",
+    "Every route node must be identifiable from a 12 meter approach",
+    "At least three depth layers must remain visible in corridor shots",
+    "Player can hide behind a classroom door, under a desk and beside the cafeteria tables",
+    "All three bells originate from one spatially coherent bell system",
+    "The girl can choose a route without being forced by player collision"
+  ]
+}
