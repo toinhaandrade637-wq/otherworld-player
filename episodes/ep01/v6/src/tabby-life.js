@@ -93,8 +93,8 @@
     geometry.computeBoundingSphere();
   }
 
-  // Preserve the imported V37 head coordinates for the explicit natural-face
-  // diagnostic mode. The production face uses the balanced R22 remap below.
+  // Preserve the imported V37 head coordinates for the production silhouette.
+  // The balanced R22 remap remains an explicit sculpt comparison mode.
   function naturalRest(T,geometry) {
     const p=geometry.attributes.position;
     const source=new Float32Array(p.count*3);
@@ -106,11 +106,10 @@
     if (installed.has(rig)) return;
     const {bones: b, group} = rig;
     const query=new URLSearchParams(root.location?.search||'');
-    // The imported V37 scan has a strong bind-space cheek asymmetry. The
-    // balanced R22 remap is the default visible face. Keep the untouched
-    // source as an explicit diagnostic mode instead of exposing the skewed
-    // scan as the production silhouette.
-    const faceMode=query.get('catFace')||'sculpt';
+    // The imported V37 scan is the stable production silhouette. The earlier
+    // R22 remap remains available as an explicit sculpt comparison because
+    // its broad cheek and eye-orbit warp reads poorly in the giant close-up.
+    const faceMode=query.get('catFace')||'natural';
     const poseMode=query.get('catPose')||'natural';
     if(faceMode==='natural') naturalRest(T, skin.geometry);
     else cheeks(T, skin.geometry);
@@ -307,7 +306,7 @@
     apply,
     skull,
     gazeMidpoint,
-    facePoint: new URLSearchParams(root.location?.search||'').get('catFace')==='natural'
-      ? ((x,y,z)=>[x,y,z]) : skull
+    facePoint: new URLSearchParams(root.location?.search||'').get('catFace')==='sculpt'
+      ? skull : ((x,y,z)=>[x,y,z])
   };
 })(window);
