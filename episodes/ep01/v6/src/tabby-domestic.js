@@ -200,6 +200,18 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     return m;
   }
 
+  // Production face material. The imported V37 skin already contains the
+  // measured UV markings, eye openings and PBR maps. Cloning that material
+  // keeps the renderer's original face intact and avoids painting a second
+  // pair of eyes or a synthetic muzzle over the scan.
+  function nativeMaterial(original) {
+    const m=original.clone();
+    m.name='A29 | imported V37 skin · native PBR';
+    m.userData={...original.userData,faceSource:'imported-v37'};
+    m.customProgramCacheKey=()=> 'ep01-domestic-native-original';
+    return m;
+  }
+
   function closeSeams(T, skin, dark=false) {
     // The decimated UV islands of the source leave pinholes in the bib,
     // flank and neck. Stitch only short closed boundaries, never the feet,
@@ -370,6 +382,8 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     const attr=skin.geometry.attributes.position;
     const query=new URLSearchParams(globalThis.location?.search||'');
     const faceMode=query.get('catFace')||'natural',tailMode=query.get('catTail');
+    const materialMode=query.get('catMaterial')||'original';
+    const graded=materialMode==='grade' || materialMode==='shader';
     if(tailMode==='sculpt') {
       for(let i=0;i<attr.count;i++) {
         const y=attr.getY(i),z=attr.getZ(i);
@@ -380,21 +394,27 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
       }
       attr.needsUpdate=true;
     }
-    const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')!=='grey';
-    skin.material=material(T,original,dark);
+    const dark=query.get('catCoat')!=='grey';
+    // Keep the default production face on the imported material. The former
+    // procedural eye, blaze and bib shader remains available only for an
+    // explicit comparison URL, ?catMaterial=grade.
+    skin.material=graded?material(T,original,dark):nativeMaterial(original);
     coldOpen(T,rig);
     root.EP01TabbyLife.apply(T,rig,skin);
+    // Keep only the small non-face boundary stitch. It closes source UV
+    // pinholes on the bib, flank and neck without touching the imported head.
     const seams=closeSeams(T,skin,dark);
     const count=root.EP01TabbyWhiskers.create(T,skin,rig.bones.head);
-    attend(rig,skin);
+    if(graded)attend(rig,skin);
     // Diagnostic only: keep the exact closed skin, coat, eyes, whiskers, rig
     // and contact meshes; remove only the non-solid guard hair overlay.
-    const fibres=new URLSearchParams(root.location?.search||'').get('guardHairs')==='0'?0:(root.EP01TabbyGuard?.groom(T,skin,(lib,m)=>material(lib,m,dark))??0);
+    const guardEnabled=query.get('guardHairs')==='1' || (graded && query.get('guardHairs')!=='0');
+    const fibres=guardEnabled?(root.EP01TabbyGuard?.groom(T,skin,(lib,m)=>material(lib,m,dark))??0):0;
     return rig.group.userData.domesticCoat={
       mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, guardHairs:fibres, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,
       rootScale:rig.scale, coldOpen:true, faceProfile:faceMode==='sculpt'?'sculpt':'native',
-      tailProfile:tailMode==='sculpt'?'sculpt':'native'
+      tailProfile:tailMode==='sculpt'?'sculpt':'native', materialProfile:graded?'graded':'native-original'
     };
   }
   root.EP01TabbyDomestic={apply};
