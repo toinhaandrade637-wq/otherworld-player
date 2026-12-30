@@ -1,0 +1,46 @@
+{
+  "status": "NATIVE_ACTUAL_GEOMETRY_ONLY_PENDING_INTEGRATED_WEBGL",
+  "patchSHA256": "ba607d84cea36f74dd36b3afdfb6d01d3aca38595acf5120919c186ef2a1226a",
+  "baseline": "eb757cf2a1654753f7432f80c48879a8ca64d216",
+  "catVertices": 83336,
+  "catTriangles": 123141,
+  "fixedCamera": [
+    -3.57,
+    0.11,
+    2.82
+  ],
+  "windowLocalM": [
+    0.002,
+    0.005,
+    0.0035,
+    0.009
+  ],
+  "actualUnoccludedWindowSamplesOf66": [
+    0,
+    0,
+    0,
+    14,
+    66,
+    66
+  ],
+  "pawGapsMM": [
+    -0.113139,
+    11.856135,
+    23.922727
+  ],
+  "pawPenetrationArea": 0,
+  "rootShift": 0,
+  "actualFootNativeSampleCount": 33,
+  "actualOuterSandalMinGapMM": -0.01186,
+  "scope": "Actual native mesh replay, folded physical foil window with no alpha masking. No browser or final combined game pass yet. Actual camera does not imply all viewpoints; metal appearance pending real render.",
+  "proofs": [
+    {
+      "file": "paper-native.json.gz",
+      "rawSha256": "7be577d38045abcb448ba8471fa49ae7fc0f64b7cc5e64a8f5010bfe6b18ec78"
+    },
+    {
+      "file": "paper-actor-native.json.gz",
+      "rawSha256": "ec2e67beb333407bc68504272240cec9ddbf074cb8efe15bb6f11949c50ea3f1"
+    }
+  ]
+}

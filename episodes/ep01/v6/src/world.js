@@ -52,38 +52,6 @@
       return mesh;
     }
 
-    function photoPart(key,cx,cz,dim,y=0){
-      const m=window.EP01_ROOM_PARTS?.[key];
-      if(!m||!TX.roomColor)throw Error('missing selected furniture part '+key);
-      const mesh=buildModelMesh(m,TX.roomColor,.88);
-      mesh.material.normalMap=TX.roomNormal;mesh.material.normalScale.set(.67,.67);
-      mesh.material.roughnessMap=TX.roomRough;mesh.material.roughness=.95;
-      mesh.material.envMapIntensity=.38;mesh.material.side=T.DoubleSide;
-      mesh.scale.set(dim[0]/(m.max[0]-m.min[0]),dim[1]/(m.max[1]-m.min[1]),dim[2]/(m.max[2]-m.min[2]));
-      mesh.position.set(cx,y,cz);mesh.name='referencePart_'+key;
-      // Remove disconnected scan islands (usually rug/ground fragments). Weld
-      // positional UV-seam duplicates only for topology detection, preserving UVs.
-      const g=mesh.geometry,a=g.attributes.position,idx=g.index.array,n=a.count,parents=new Int32Array(n),seen=new Map();
-      for(let i=0;i<n;i++)parents[i]=i;
-      const root=i=>{while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i];}return i;};
-      const join=(a,b)=>{parents[root(a)]=root(b);};
-      for(let i=0;i<n;i++){let k=Math.round(a.getX(i)*1e5)+'/'+Math.round(a.getY(i)*1e5)+'/'+Math.round(a.getZ(i)*1e5);if(seen.has(k))join(i,seen.get(k));else seen.set(k,i);}
-      for(let i=0;i<idx.length;i+=3){join(idx[i],idx[i+1]);join(idx[i],idx[i+2]);}
-      const counts=new Map();for(let i=0;i<idx.length;i+=3){let r=root(idx[i]);counts.set(r,(counts.get(r)||0)+1);}
-      let biggest=-1,nt=-1;for(const [r,c] of counts)if(c>nt){nt=c;biggest=r;}
-      const keep=[];let floorTrim=0;const obs=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_'));
-      for(let i=0;i<idx.length;i+=3){if(root(idx[i])!==biggest)continue;
-        if(key==='sofa'){
-          const pts=[idx[i],idx[i+1],idx[i+2]].map(j=>[a.getX(j)*mesh.scale.x+cx,a.getY(j)*mesh.scale.y+y,a.getZ(j)*mesh.scale.z+cz]);
-          const wx=(pts[0][0]+pts[1][0]+pts[2][0])/3,wz=(pts[0][2]+pts[1][2]+pts[2][2])/3,hi=Math.max(...pts.map(q=>q[1]));
-          // Only trim a shallow (35mm) scan skirt beyond the furniture base.
-          if(hi<.035&&obs.every(o=>Math.hypot(wx-o.x,wz-o.z)>o.r*.91)){floorTrim++;continue;}
-        }
-        keep.push(idx[i],idx[i+1],idx[i+2]);
-      }
-      g.setIndex(keep);g.computeVertexNormals();mesh.userData.scanAudit={input:idx.length/3,discardedComponents:counts.size-1,discardedDisconnected:idx.length/3-nt,trimmedFloor:floorTrim,kept:keep.length/3};
-      add(mesh);return mesh;
-    }
     // Utility meshes use actual volumes and millimetre/millimetre-scaled maps.
     // Shape extrusion produces a rounded horizontal slab: no painted bevel or floating plane.
     function roundSlab(w,d,h,r,m,x,y,z,ry=0,parent) {
@@ -934,7 +902,24 @@
         for(const x of [-.205,.205])for(const z of [-.18,.18]){
           const r=Math.hypot(x/sx,z/sz),shellY=surfaceY(x,z)-(.030+.012*(1-r));
           const end=[Math.sign(x)*.276,.012,Math.sign(z)*.277],top=[x,shellY-.003,z],leg=rod(end,top,.0088,brassLeg,gr,16);leg.name='loungeChairSplayedLeg';
-          const mount=box(.042,.018,.039,loungeEdge,x,shellY-.008,z,0,gr);cyl(.012,.011,.012,loungeEdge,end[0],.006,end[2],16,gr);
+          const mount=box(.042,.018,.039,loungeEdge,x,shellY-.008,z,0,gr);
+          // The first lounge straddles the real 6mm rug. Preserve its original
+          // shell, leg axis, ferrule top and circular footprint. Sample the
+          // actual supporting triangles over that footprint; parquet seams
+          // must not be mistaken for the solid bearing plane.
+          gr.updateWorldMatrix(true,false);
+          for(const bearing of [realRug,parquet,floor]) bearing.updateWorldMatrix(true,false);
+          const bearingRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,.20);
+          let soleWorldY=-Infinity;
+          for(let i=0;i<17;i++){
+            const a=(i-1)*PI/8,rad=i===0?0:.0108;
+            bearingRay.ray.origin.copy(gr.localToWorld(new T.Vector3(end[0]+rad*Math.cos(a),.15,end[2]+rad*Math.sin(a))));
+            const h=bearingRay.intersectObjects([realRug,parquet,floor],false)[0];
+            if(h)soleWorldY=Math.max(soleWorldY,h.point.y);
+          }
+          if(!Number.isFinite(soleWorldY))throw new Error('Lounge ferrule has no real floor bearing');
+          const soleLocalY=gr.worldToLocal(new T.Vector3(gr.position.x,soleWorldY,gr.position.z)).y,ferruleTop=.012;
+          cyl(.012,.011,ferruleTop-soleLocalY,loungeEdge,end[0],(ferruleTop+soleLocalY)/2,end[2],16,gr).name='loungeChairLoadFerrule';
         }
         // Pleats physically sculpted into the cushion around the central
         // button, visible textile folds instead of a flat orange sphere.

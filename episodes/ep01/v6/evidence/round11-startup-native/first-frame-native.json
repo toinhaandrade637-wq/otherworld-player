@@ -1,0 +1,1 @@
+{"ok":true,"attempts":3,"callbacks":4,"first":{"ready":true,"at":1,"firstFrameRendered":true,"firstRenderedAt":5,"firstRenderMs":1},"scope":"actual frame source with controlled renderer; no real GPU or wall-clock performance measured"}

@@ -611,6 +611,41 @@
       "title": "V46共享人物实际短入口复验",
       "scope": "Actual normal portal, V46 source and four real captures only. V45 full sampled room route preflight separately preserved, final V46 full actual game and paths pending.",
       "evidence": "round10-room-v46-short/scope.json"
+    },
+    {
+      "id": "r11-wrapper-native",
+      "title": "包装纸真实折返与窗遮挡原生几何",
+      "status": "partial",
+      "scope": "Actual finite native mesh/paw/foot tests. New integrated WebGL not yet run.",
+      "evidence": "round11-wrapper-native/scope.json"
+    },
+    {
+      "id": "r11-lounge-support-native",
+      "title": "黑椅真实地面承重",
+      "status": "partial",
+      "scope": "Full world native actual ray supports, unchanged footprints; GPU still pending.",
+      "evidence": "round11-lounge-bearing/scope.json"
+    },
+    {
+      "id": "r11-startup-native",
+      "title": "删除未用启动下载及实际首帧标记",
+      "status": "partial",
+      "scope": "Source and real native full scene graph equivalent. Current WebGL run unavailable; no measured speed improvement claimed.",
+      "evidence": "round11-startup-native/scope.json"
+    },
+    {
+      "id": "r11-quality-native",
+      "title": "独立EP01手动画质",
+      "status": "partial",
+      "scope": "Native controller, renderer ratio and invoke isolation pass. Shared header and actual WebGL pending.",
+      "evidence": "../tests/GRAPHICS_QUALITY_PORTAL_CONTRACT.md"
+    },
+    {
+      "id": "r11-key-cavity-native",
+      "title": "真实钥匙腔体、滑盖与托针",
+      "status": "partial",
+      "scope": "17 finite native actual key/structure/cavity reveal samples and opaque cover ray evidence; existing hand/drop/handoff not yet resolved; no complete browser game.",
+      "evidence": "round11-key-cavity-native/scope.json"
     }
   ]
 }

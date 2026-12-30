@@ -251,7 +251,7 @@
  const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
  const wrapperAnchor=[-3.516,.012,2.780],paperCatPosition=[-3.500,2.790];
  function directorWrapperAt(t){const shoePress=smooth((t-2.82)/.03)*(1-smooth((t-3.30)/.08)),pawPress=smooth((t-478.5)/.15)*(1-smooth((t-480.2)/1.2));
-   return {p:wrapperAnchor.slice(),yaw:0,crease:smooth((t-2.85)/.45),press:Math.max(shoePress,pawPress),visible:true};
+   return {p:wrapperAnchor.slice(),yaw:0,foldback:[.002,.005,.0035,.009],crease:smooth((t-2.85)/.45),press:Math.max(shoePress,pawPress),visible:true};
  }
 
  // Director uses the same board and separated egress slope as the real
@@ -757,7 +757,7 @@
   const rescue=rule.rescue.active?45-rule.rescue.progress:t>=765&&t<790?0:45;
   const beat=BEATS.find(b=>t>=b.start&&t<b.end)||BEATS.at(-1);
   const directorCamera=carrierCameraAt(t,players,directorTow,shaftBase);
-  const cameraId=directorCamera?'carrier_watch':t>=476.55&&t<=480.3||t>=935.25&&t<=938.3||t>=1751&&t<=1755.3?'green_cargo':t>=1758.8&&t<=1767.4?'green_key':t>=674&&t<680?'desk_push':t>=698.8&&t<702.2||t>=778.6&&t<781.5?'desk_unwind':t>=948.4&&t<=950.8?'green_relationship':t>=1129.4&&t<1144.3?'route_sketch':t>=403&&t<409.2?'under_sofa':t>=409.2&&t<477?'overview':t>=477&&t<495?'green_slots':t>=495&&t<630?'overview':
+  const cameraId=t>=478.50&&t<=482.15?'wrapper_reveal':directorCamera?'carrier_watch':t>=476.55&&t<=480.3||t>=935.25&&t<=938.3||t>=1751&&t<=1755.3?'green_cargo':t>=1758.8&&t<=1767.4?'green_key':t>=674&&t<680?'desk_push':t>=698.8&&t<702.2||t>=778.6&&t<781.5?'desk_unwind':t>=948.4&&t<=950.8?'green_relationship':t>=1129.4&&t<1144.3?'route_sketch':t>=403&&t<409.2?'under_sofa':t>=409.2&&t<477?'overview':t>=477&&t<495?'green_slots':t>=495&&t<630?'overview':
   t>=765&&t<790?'pod':t>=790&&t<935?'overview':t>=935&&t<1005?'green_slots':t>=1005&&t<1105?'overview':t>=1105&&t<1120?'cup_floor':
   t>=1410&&t<1488?'overview':t>=1496&&t<1545?'pod_hook':t>=1488&&t<1565?'pod':t>=1565&&t<1608?'overview':t>=1608&&t<1631?'cat_hook':t>=1631&&t<1750?'overview':t>=1750?'green_slots':beat.camera;
   return {t,beat,cameraId,directorCamera,directorWrapper:directorWrapperAt(t),directorTow,directorPencil,directorAssist,directorCargo,directorLoading,directorLift,directorDesk:directorDeskAt(t),directorRing:ringAt(t),players,rule,cat:catAt(t),props,chips:bits,key,rescue,rescueActive:rule.rescue.active,podState:rule.outCount?'closed':t>=765&&t<766?'green-open':'open',palms:order.map(id=>rule.palms[id]!==null),phase:rule.phase,

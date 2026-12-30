@@ -1,0 +1,23 @@
+{
+  "status": "NATIVE_REAL_CAVITY_ONLY_PENDING_INTEGRATED_WEBGL",
+  "sourcePatchSHA256": "f219ceff52a43f45fba46fe76967403d7c755ac54f8a7a1a61c7c119cbf3b816",
+  "proofRawSHA256": "947b9eedafc35860489eeeb2d7a194e1f2c7de8410e021469b3f3b43e2f352fc",
+  "actualRevealSamples": 17,
+  "actualStructuralTriangleCrossings": 0,
+  "actualKeySameUUID": true,
+  "closedCoveredRays": [
+    920,
+    920
+  ],
+  "openCoveredRays": [
+    0,
+    916
+  ],
+  "actualBearingGapMM": [
+    0.1,
+    0.12
+  ],
+  "scope": "Isolated three-chip prerequisite fixture, actual opaque hatch and actual metal mesh support; no production gameplay claim or GPU render. Existing key hand/drop/handoff logic remains unresolved; experimental custody not included.",
+  "actualIntegratedRootNativeTest": true,
+  "actualIntegratedRootProofRawSHA256": "138d11dc98a9d7aa885598decb178a36daf568d3dbdccf5219ce31878e942a1c"
+}

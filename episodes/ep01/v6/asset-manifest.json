@@ -405,6 +405,41 @@
     "sha256": "d34dda18cc6a0b9e0be7f2d73d0f47da7625103aa17e06562c807133fee8bce6"
   },
   {
+    "path": "licenses/CAT-V33-DERIVED-FILELIST.json",
+    "bytes": 2777,
+    "sha256": "3c3bd355c69c1e4aa608e90defc43d6b070d9c587582d8d8b6775bb81dee8433"
+  },
+  {
+    "path": "licenses/CAT-V33-PROVENANCE.md",
+    "bytes": 5873,
+    "sha256": "86e967988742acf2cad843d1539ec29eb7b9819335914338f82f1da2f8922a76"
+  },
+  {
+    "path": "licenses/CAT-V35-PROVENANCE.md",
+    "bytes": 2226,
+    "sha256": "95dc9c05f29f36c039aa7f77e45d70052686a0b73d09c92e430b2a1780aeb477"
+  },
+  {
+    "path": "licenses/CAT-V37-DERIVED-FILELIST.json",
+    "bytes": 2938,
+    "sha256": "9ff662a5e0cd34223f4cc7299ad874473250a7e76ccfa2473e06582e283fa40f"
+  },
+  {
+    "path": "licenses/CAT-V37-PROVENANCE.md",
+    "bytes": 3328,
+    "sha256": "a062cc214193b1c0588d9d301e9d33454a2af0dc647cc9da9a09eeffc56d90b8"
+  },
+  {
+    "path": "licenses/Three-MIT.txt",
+    "bytes": 1081,
+    "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+  },
+  {
+    "path": "licenses/素材来源与许可.md",
+    "bytes": 2892,
+    "sha256": "fa48f9e7f0534208799878158042d02eaa4eaec8b802ad0b30f99a996f8f1fe1"
+  },
+  {
     "path": "src/actor-realism.js",
     "bytes": 16581,
     "sha256": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877"
@@ -431,8 +466,8 @@
   },
   {
     "path": "src/director-wrapper.js",
-    "bytes": 6817,
-    "sha256": "18deb2a8c62a7fb62bab8c29f9fa4d9a9f94753ad9379d87ab586f8e91ff06db"
+    "bytes": 10106,
+    "sha256": "b657a5660a7563c26acc0f7d022d7c2b2e0ed09361905d39e784630765adf02c"
   },
   {
     "path": "src/distant-city-scale.js",
@@ -476,8 +511,8 @@
   },
   {
     "path": "src/final-live.js",
-    "bytes": 10583,
-    "sha256": "caa2338cd3c64966a1eca20b02dfcd8cad7c9331a363438178653439442b976b"
+    "bytes": 10584,
+    "sha256": "4a9846665e0c67b379269a07fb95f4dbc7691dc6afd483bcf976c9e378eed9d7"
   },
   {
     "path": "src/first-live.js",
@@ -490,9 +525,14 @@
     "sha256": "b3465b0d293128ee549016dbb8a56c6af5bcdd0e7c75ea622a87c7b155bce358"
   },
   {
+    "path": "src/graphics-quality.js",
+    "bytes": 4980,
+    "sha256": "c48ac1ec5b56dc54a8c787af85883e63756fa33b7b5c1275205f96db40b47928"
+  },
+  {
     "path": "src/layout.js",
-    "bytes": 13867,
-    "sha256": "e91c7204492872bdd983994dfb43dd4c26a5a5094b6ae550fef169cad7d718ba"
+    "bytes": 14025,
+    "sha256": "09b289243544a30fc31b70796ea6ddf93801339d52c8bdd9652546923385f128"
   },
   {
     "path": "src/live-camera.js",
@@ -501,8 +541,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 72670,
-    "sha256": "7890ca65abc8755a496790e53c28e26900ab6527eb9ef6f44fd4884797e4f6c3"
+    "bytes": 73512,
+    "sha256": "ef24bd5f75050531cde7aef20e98932e4a03c26cd1241a603778474c0a82a603"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -606,8 +646,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 66210,
-    "sha256": "31a12a861daf8b476211f061edb8b04c0cc39cae861b6ce84a5f905608369768"
+    "bytes": 67280,
+    "sha256": "8ebb2d1eef83b877ad4a4b0b736acc346c13a191f185c86de6e00098fee77e5d"
   },
   {
     "path": "src/state.js",
@@ -616,8 +656,8 @@
   },
   {
     "path": "src/story.js",
-    "bytes": 70318,
-    "sha256": "6f41032b5dcfdacf99ea04645e2919cbb7794889747ab0f8f754bd0a7a6abe82"
+    "bytes": 70388,
+    "sha256": "054263289590db5ff965c2dbaaa808c38c0a6986af74e2a98ba36838a374eeb4"
   },
   {
     "path": "src/story_test.js",
@@ -746,42 +786,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 159897,
-    "sha256": "ec6d8448dc1db78506518f26f15bf1a33f35d4ea670b5a60dc086f7e760daba5"
-  },
-  {
-    "path": "licenses/CAT-V33-DERIVED-FILELIST.json",
-    "bytes": 2777,
-    "sha256": "3c3bd355c69c1e4aa608e90defc43d6b070d9c587582d8d8b6775bb81dee8433"
-  },
-  {
-    "path": "licenses/CAT-V33-PROVENANCE.md",
-    "bytes": 5873,
-    "sha256": "86e967988742acf2cad843d1539ec29eb7b9819335914338f82f1da2f8922a76"
-  },
-  {
-    "path": "licenses/CAT-V35-PROVENANCE.md",
-    "bytes": 2226,
-    "sha256": "95dc9c05f29f36c039aa7f77e45d70052686a0b73d09c92e430b2a1780aeb477"
-  },
-  {
-    "path": "licenses/CAT-V37-DERIVED-FILELIST.json",
-    "bytes": 2938,
-    "sha256": "9ff662a5e0cd34223f4cc7299ad874473250a7e76ccfa2473e06582e283fa40f"
-  },
-  {
-    "path": "licenses/CAT-V37-PROVENANCE.md",
-    "bytes": 3328,
-    "sha256": "a062cc214193b1c0588d9d301e9d33454a2af0dc647cc9da9a09eeffc56d90b8"
-  },
-  {
-    "path": "licenses/Three-MIT.txt",
-    "bytes": 1081,
-    "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
-  },
-  {
-    "path": "licenses/素材来源与许可.md",
-    "bytes": 2892,
-    "sha256": "fa48f9e7f0534208799878158042d02eaa4eaec8b802ad0b30f99a996f8f1fe1"
+    "bytes": 158633,
+    "sha256": "92fc6fbd22ded3a3e34fe1790e1f27d02910199c757e253cbd481e2e7fc78c84"
   }
 ]

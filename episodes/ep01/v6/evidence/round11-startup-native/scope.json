@@ -1,0 +1,25 @@
+{
+  "status": "NATIVE_GRAPH_EQUIVALENCE_AND_FIRST_FRAME_INSTRUMENTATION_NOT_WEBGL",
+  "patchSHA256": "47f21fe8fe3276ea52efb802c7b8c11b6ac16aff3a1648ef167fb73b86ec924f",
+  "removedUnusedInitialNetworkBytes": 10165832,
+  "unusedAssetsRetained": true,
+  "nativeEquivalentObjects": 1686,
+  "nativeEquivalentGeometries": 1643,
+  "nativeEquivalentMaterials": 638,
+  "nativeEquivalentTextures": 69,
+  "scope": "Unused room photo-part module and three associated maps no longer fetched at startup. Authentic room object/geometry/material/texture graph native hashes equal, removed map keys are never used. Actual page loading time not measured; first successful renderer.render call recorded without changing previous readiness semantics.",
+  "proofs": [
+    {
+      "file": "native-baseline.json",
+      "sha256": "a2b1419e2fb670341bb5226620960928be91ebfc3491ec308508749adb57e5d2"
+    },
+    {
+      "file": "native-dead-only.json",
+      "sha256": "9cebc452d58393ec69f49c3dfe4f6536b1192d22d689352656d443c1164369dc"
+    },
+    {
+      "file": "first-frame-native.json",
+      "sha256": "c625164fdbe7424f499d9081e83e6b203117403fe94d9755b401e1bfb1837603"
+    }
+  ]
+}

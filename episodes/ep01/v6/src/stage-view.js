@@ -165,7 +165,13 @@ function create(T,L,D,world,TX){
  // Low-profile recesses. The original large woven green mat is household decor;
  // the 360×240 mm game insert is a separate physical plate at the same floor.
  // Real cutouts: base, upper plate with bored holes and metal recess sleeves.
- const padBase=box(0,.0005,0,.36,.001,.24,rubber,pad);padBase.name='pressure_moulded_pad_base';
+ // Actual lower cavity: the old solid 1mm base left only 1.10mm
+ // clear below a >=1.40mm metal key. Keep the full plate footprint,
+ // but four bearing edges and a thin continuous bottom form the well.
+ const padBase=group('pressure_moulded_pad_base',0,0,0,pad);
+ box(0,.0005,-.064,.36,.001,.112,rubber,padBase);box(0,.0005,.064,.36,.001,.112,rubber,padBase);
+ box(-.0965,.0005,0,.167,.001,.016,rubber,padBase);box(.0965,.0005,0,.167,.001,.016,rubber,padBase);
+ box(0,.00006,0,.026,.00012,.016,rubber,padBase);
  // Moulded rubber has a shallow 2mm feathered lip, no shiny steel perimeter.
  // Retain exact 360x240 envelope and floor contact at the established y.
  const plateShape=new T.Shape();plateShape.moveTo(-.177,-.117);plateShape.lineTo(.177,-.117);plateShape.lineTo(.177,.117);plateShape.lineTo(-.177,.117);plateShape.closePath();
@@ -203,17 +209,21 @@ function create(T,L,D,world,TX){
  // Key hatch, slide and spring occupy different volumes (rather than a colour button).
  // Recessed stainless rails support the hatch even while it is fully
  // displaced. A shallow stamped groove forms a grip on the lid itself.
- box(0,.00076,0,.0258,.00040,.0157,iron,pad);
+ const keyTray=box(0,.00018,0,.0258,.00012,.0157,iron,pad);keyTray.name='actual_key_cavity_tray';
  for(let z of [-.0082,.0082])box(.014,.0015,z,.055,.00065,.0016,iron,pad);
  const hatch=group('keySlidingHatch',0,.0021,0,pad);box(0,.00038,0,.026,.00076,.016,iron,hatch);
  for(let z=-.004;z<=.004;z+=.002)box(.008,.00079,z,.004,.0001,.00045,dark,hatch);
  // Visible mechanical spring below the key/aperture, remains below pad top.
- const keySpringPoints=[];for(let i=0;i<=45;i++){let a=i/45*Math.PI*10;keySpringPoints.push(V(-.009+i/45*.008,.00145+.0006*Math.sin(a),.0007*Math.cos(a)));}
+ const keySpringPoints=[];for(let i=0;i<=45;i++){let a=i/45*Math.PI*10;keySpringPoints.push(V(-.009+i/45*.008,.00055+.0003*Math.sin(a),.0067+.00032*Math.cos(a)));}
  mesh(new T.TubeGeometry(new T.CatmullRomCurve3(keySpringPoints),45,.00012,5,false),steel,0,0,0,pad);
  const key=group('A16_SafetyKey');
  turnedRing(-.004,.001,0,.00415,.00130,.00130,brass,key);box(.003,.001,0,.013,.0014,.0018,brass,key);
  for(let i=0;i<3;i++)box(.004+i*.002,.001,-.0018,.001,.0014,.003,brass,key);
  key.visible=false;
+ // Two physical lift rods contact real bottom metal at the ring rim and
+ // the stem; rising from the actual tray only after the lid clears.
+ const liftPins=[[-.004,.0035,.00035],[-.004,-.0035,.00035],[.0091,.00065,.0003],[.0091,-.00065,.0003]].map(([x,z,bottom])=>{const m=cylinder(x,.0002,z,.00065,1,steel,pad);m.name='actual_key_lift_pin';return {m,bottom};});
+ function liftKey(reveal){let y=.00006+.00394*Math.max(0,Math.min(1,reveal));for(let {m,bottom} of liftPins){let top=y+bottom-.00012,base=.00024;let h=Math.max(.00002,top-base);m.scale.y=h;m.position.y=base+h/2;}}
  // Refuge: actual separate transparent leaf and rigid frame, not a solid glass box.
  const ref=group('A15.05_Refuge',pod.x,0,pod.z),hw=pod.w/2,hd=pod.d/2;
  // Plywood base, bolted aluminium uprights, clear acrylic panels with metal glazing channels.
@@ -603,7 +613,7 @@ function create(T,L,D,world,TX){
   // Live key hatch has a real travel; the ring remains at the measured
   // hand position and the blade rotates down into the lock.
   if(q.live?.final){
-   const f=q.live.final;hatch.position.x=.030*f.hatch;key.visible=q.key!=='hidden'&&f.reveal>0;key.rotation.set(0,0,0);
+   const f=q.live.final;hatch.position.x=.030*f.hatch;key.visible=true;liftKey(f.reveal);key.rotation.set(0,0,0);
    if(f.inserted){key.rotation.z=-Math.PI/2;key.position.set(...f.world);}
    else if(f.holder){const h=cast.handWorld(actors[f.holder],'R');if(h){if(f.active?.action==='insertPhysicalKey'){
       key.rotation.z=-Math.PI/2;const grip=V(...f.grip);
@@ -674,7 +684,7 @@ function create(T,L,D,world,TX){
   if(!q.live){thirdView?.renderDirectorOptics?.(q);if(q.t>=110&&q.t<380&&liveRamp.visible&&hooks.directorFirstReflection){const r=hooks.directorFirstReflection();if(r){foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...r.normal));glints[0].position.set(...r.hit).add(V(0,.00025,0));glints[0].visible=true;glints[0].scale.setScalar(.35);}}}
  }
  function auditContact(id,target,side='R'){return cast.contactError(actors[id],V(...target),side)}
- return{render,auditContact,actors,cast,stage,wrapper,thirdView,secondView,returnFit,directorEvidence,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,shoes,last:()=>last};
+ return{render,auditContact,actors,cast,stage,wrapper,thirdView,secondView,returnFit,directorEvidence,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,keyPad:pad,liftPins,shoes,last:()=>last};
 }
 root.EP01StageView={create};
 })(window);

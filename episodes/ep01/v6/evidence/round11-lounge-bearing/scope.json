@@ -1,0 +1,26 @@
+{
+  "status": "NATIVE_FULL_WORLD_REAL_GEOMETRY_PENDING_GPU",
+  "worldSourceSHA256": "c3c6f1215fb43c03b30b3fb55fdca23ef640d030367219a19442bfb9d28ac600",
+  "rootChildren": 1021,
+  "actualBlackFeet": 8,
+  "actualPinkFeet": 4,
+  "actualRaysPerFoot": 17,
+  "originalGapMM": 5.9999999,
+  "repairedGapM": 4e-10,
+  "maxUpperFerruleDifferenceM": 4.396e-10,
+  "scope": "Actual Three geometry whole world; one black chair pad adjusted to real wood floor, original footprint, leg axes and shell unchanged. No WebGL appearance claim.",
+  "proofs": [
+    {
+      "file": "lounge-baseline.json.gz",
+      "rawSha256": "969679a8e9d6cfe1e5bb152f0437ced7ce93ecd2fcb488bca026a9d8118f8565"
+    },
+    {
+      "file": "lounge-only-native.json.gz",
+      "rawSha256": "76d6456c4a2a7cf09769d52237d0c3175e1719588b4d3c7063547b89b9bd5a30"
+    },
+    {
+      "file": "summary-native.json.gz",
+      "rawSha256": "2ae9e46860534bc4c543d56c775cf15ec31896203b045d26d1f9e6d43ff895e8"
+    }
+  ]
+}

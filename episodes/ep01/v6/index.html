@@ -23,6 +23,9 @@
   #brand img { vertical-align:middle; width:clamp(64px,10vw,80px); height:auto; }
   #brand small { font-weight:400; color:var(--muted); margin-left:8px; font-size:11px; }
   #clockwrap { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  #graphicsQualityControl { display:flex; align-items:center; gap:4px; color:var(--muted); white-space:nowrap; font-size:12px; }
+  #graphicsQualitySelect { min-height:30px; max-width:88px; border:1px solid var(--line); background:#1a2b27; color:var(--ink); border-radius:6px; font:inherit; }
+  @media (max-width:480px){#clockwrap{gap:6px}#graphicsQualityControl span{display:none}#top{gap:6px;padding-inline:8px}}
   #phase { color:var(--muted); font-size:12px; }
   #clock { font:600 22px/1 "Courier New",monospace; color:var(--gold); letter-spacing:.04em; }
   #clock.success { color:var(--green); } #clock.failed { color:#e58b7a; }
@@ -82,6 +85,9 @@
 <header id="top">
   <div id="brand"><span id="game-name">人间乐园</span><span class="brand-scene"> · EP01 巨人住宅</span> <small>实体机关与真实材质 · 在制 · 16×9 m · 3 cm 人</small></div>
   <div id="clockwrap">
+    <label id="graphicsQualityControl"><span>画质</span><select id="graphicsQualitySelect" aria-label="画质（仅视图分辨率）" title="画质：自动走位适配／固定流畅、标准、高清">
+      <option value="auto">自动</option><option value="low">流畅</option><option value="standard">标准</option><option value="high">高清</option>
+    </select></label>
     <span id="phase">未开始</span>
     <span id="clock" class="clock">00:00</span>
     <button id="collapse" title="收起/展开面板">≡</button>
@@ -123,63 +129,63 @@
 <footer id="hud"><span id="summary">未开始</span> <span class="note"> · 拖动旋转 · 滚轮缩放 · 机位在左上面板切换</span></footer>
 
 <script src="src/three.min.js"></script>
-<script src="src/layout.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/space.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/state.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/director-wrapper.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/story.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/paw-contact.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/shoe-return-flow.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/third-mechanism.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/first-live.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/final-live.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/physical-space.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/walkthrough.js?v=20261229-physical9-r10-v37"></script>
+<script src="src/layout.js?v=20261230-physical11-native"></script>
+<script src="src/space.js?v=20261230-physical11-native"></script>
+<script src="src/state.js?v=20261230-physical11-native"></script>
+<script src="src/director-wrapper.js?v=20261230-physical11-native"></script>
+<script src="src/story.js?v=20261230-physical11-native"></script>
+<script src="src/paw-contact.js?v=20261230-physical11-native"></script>
+<script src="src/shoe-return-flow.js?v=20261230-physical11-native"></script>
+<script src="src/third-mechanism.js?v=20261230-physical11-native"></script>
+<script src="src/first-live.js?v=20261230-physical11-native"></script>
+<script src="src/final-live.js?v=20261230-physical11-native"></script>
+<script src="src/physical-space.js?v=20261230-physical11-native"></script>
+<script src="src/walkthrough.js?v=20261230-physical11-native"></script>
 <script src="assets/models/desk-details.js"></script>
-<script src="assets/room/parts.js"></script>
 <script src="../../ep07/v38/src/characters.js?v=20261229-v46-a9b62ab7"></script>
-<script src="src/cat.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/world.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/second-view.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/third-view.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/director-evidence.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/actor-realism.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/shoe-fit.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/shoe-return-pose-data.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/shoe-return-view.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/pencil-sketch.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/shoulder-contact.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/director-assist-belt.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/stage-view.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/prop-construction.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/physical-optics.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/micro-contact.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/native-contact-light.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/micro-look.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/rect-area-ltc-r159.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade3.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade4-details.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/door-emblem.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/door-emblem-v3.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/door-emblem-v4.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/door-recessed-pulls.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/door-concealed-pivot.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/door-meeting-seal.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade5-reference.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade6-textiles.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade7-envelope.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade7b-envelope.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade8-architecture.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/cat-tabby-grade.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/entry-door.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/live-camera.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/observed-step.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/mechanical-contact.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/distant-city-scale.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/visual-grade9-rug-artwork.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/sofa-cloth10.js?v=20261229-physical9-r10-v37"></script>
-<script src="src/main.js?v=20261229-physical9-r10-v37"></script>
+<script src="src/cat.js?v=20261230-physical11-native"></script>
+<script src="src/world.js?v=20261230-physical11-native"></script>
+<script src="src/second-view.js?v=20261230-physical11-native"></script>
+<script src="src/third-view.js?v=20261230-physical11-native"></script>
+<script src="src/director-evidence.js?v=20261230-physical11-native"></script>
+<script src="src/actor-realism.js?v=20261230-physical11-native"></script>
+<script src="src/shoe-fit.js?v=20261230-physical11-native"></script>
+<script src="src/shoe-return-pose-data.js?v=20261230-physical11-native"></script>
+<script src="src/shoe-return-view.js?v=20261230-physical11-native"></script>
+<script src="src/pencil-sketch.js?v=20261230-physical11-native"></script>
+<script src="src/shoulder-contact.js?v=20261230-physical11-native"></script>
+<script src="src/director-assist-belt.js?v=20261230-physical11-native"></script>
+<script src="src/stage-view.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade.js?v=20261230-physical11-native"></script>
+<script src="src/prop-construction.js?v=20261230-physical11-native"></script>
+<script src="src/physical-optics.js?v=20261230-physical11-native"></script>
+<script src="src/micro-contact.js?v=20261230-physical11-native"></script>
+<script src="src/native-contact-light.js?v=20261230-physical11-native"></script>
+<script src="src/micro-look.js?v=20261230-physical11-native"></script>
+<script src="src/rect-area-ltc-r159.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade3.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade4-details.js?v=20261230-physical11-native"></script>
+<script src="src/door-emblem.js?v=20261230-physical11-native"></script>
+<script src="src/door-emblem-v3.js?v=20261230-physical11-native"></script>
+<script src="src/door-emblem-v4.js?v=20261230-physical11-native"></script>
+<script src="src/door-recessed-pulls.js?v=20261230-physical11-native"></script>
+<script src="src/door-concealed-pivot.js?v=20261230-physical11-native"></script>
+<script src="src/door-meeting-seal.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade5-reference.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade6-textiles.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade7-envelope.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade7b-envelope.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade8-architecture.js?v=20261230-physical11-native"></script>
+<script src="src/cat-tabby-grade.js?v=20261230-physical11-native"></script>
+<script src="src/entry-door.js?v=20261230-physical11-native"></script>
+<script src="src/live-camera.js?v=20261230-physical11-native"></script>
+<script src="src/observed-step.js?v=20261230-physical11-native"></script>
+<script src="src/mechanical-contact.js?v=20261230-physical11-native"></script>
+<script src="src/distant-city-scale.js?v=20261230-physical11-native"></script>
+<script src="src/visual-grade9-rug-artwork.js?v=20261230-physical11-native"></script>
+<script src="src/sofa-cloth10.js?v=20261230-physical11-native"></script>
+<script src="src/graphics-quality.js?v=20261230-quality-v1"></script>
+<script src="src/main.js?v=20261230-quality-v1"></script>
 <div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
 <rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>

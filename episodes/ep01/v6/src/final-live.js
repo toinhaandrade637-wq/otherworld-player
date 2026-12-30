@@ -115,12 +115,12 @@ class FinalStage{
  decorate(q){
   const game=this.c.game,held=this.holder,inserted=game.keyInserted;
   if(game.keyReady&&this.readyAt===null)this.readyAt=game.elapsed;
-  const reveal=this.readyAt===null?0:clamp((game.elapsed-this.readyAt-.30)/.35),hatch=this.readyAt===null?0:clamp((game.elapsed-this.readyAt)/.40);
+  const reveal=this.readyAt===null?0:clamp((game.elapsed-this.readyAt-.4)/.25),hatch=this.readyAt===null?0:clamp((game.elapsed-this.readyAt)/.40);
   q.key=inserted?'inserted':held||game.keyReady?'ready':'hidden';
   if(held&&!inserted)q.key=held;
   q.palms=D.order.map(id=>game.palms[id]!=null);
   if(held&&!inserted&&!this.c.hands[held]&&q.players[held])q.players[held].kind=q.players[held].moving?'walk':'hold';
-  q.live.final={holder:held,inserted,seat:lockSeat.slice(),grip:lockPos.slice(),reveal:held||inserted||this.dropped?1:reveal,hatch,world:inserted?lockSeat.slice():held?this.keyWorld:this.dropped||[keyOrigin[0],keyOrigin[1]-.004*(1-reveal),keyOrigin[2]],active:this.op?{...this.op}:null};
+  q.live.final={holder:held,inserted,seat:lockSeat.slice(),grip:lockPos.slice(),reveal:held||inserted||this.dropped?1:reveal,hatch,world:inserted?lockSeat.slice():held?this.keyWorld:this.dropped||[keyOrigin[0],keyOrigin[1]-.00394*(1-reveal),keyOrigin[2]],active:this.op?{...this.op}:null};
   return q;
  }
  snapshot(){return {keyHolder:this.holder,keyWorld:this.keyWorld,dropped:this.dropped,operation:this.op&&{...this.op}}}

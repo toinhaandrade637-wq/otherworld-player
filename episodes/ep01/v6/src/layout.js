@@ -133,6 +133,7 @@
     { id:'desk_unwind',label:'摇柄与翻扣 · 真人接触',group:'贴地',pos:[3.43,.070,1.42],target:[3.50,.012,1.35],fov:52 },
     { id:'route_sketch',label:'地板路线 · 纸笔交接',group:'贴地',pos:[.915,.080,1.735],target:[.947,.018,1.637],fov:50 },
     { id:'carrier_watch',label:'运输 · 实际吊带与步态跟拍',group:'贴地',pos:[3.58,.094,1.60],target:[3.646,.025,1.53],fov:50 },
+    { id:'wrapper_reveal',label:'包装纸 · 猫爪遮挡与真实银膜显露',group:'贴地',pos:[-3.57,.11,2.82],target:[-3.5125,.0122,2.78625],fov:47 },
     { id:'green_cargo',label:'三芯 · 实体握持与入槽',group:'贴地',pos:[-3.738,.081,2.681],target:[-3.738,.029,2.795],fov:55 },
     { id:'green_key',label:'真实钥匙 · 双手交接与锁孔',group:'贴地',pos:[-3.642,.076,2.876],target:[-3.72,.027,2.873],fov:51 },
     { id:'green_relationship',label:'绿垫 · 肩碰肩',group:'贴地',pos:[-3.86,.070,2.97],target:[-3.79,.029,2.89],fov:50 },
