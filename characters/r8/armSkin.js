@@ -125,7 +125,7 @@ function limb(c,arm){
  g.setIndex(s===1?triangles:triangles.slice().reverse())
  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(rgb,3))
  g.computeVertexNormals()
- const skin=new T.MeshStandardMaterial({name:'手臂 · 肌肤',color:c.skin,roughness:.66,vertexColors:true})
+ const skin=new T.MeshStandardMaterial({name:'手臂 · 肌肤',color:c.skin,roughness:.58,vertexColors:true})
  const mesh=new T.Mesh(g,skin)
  const coordinates=new Float32Array(n*2),rest=new Float32Array(n*3)
  for(let j=0;j<n;j++){
@@ -143,7 +143,7 @@ function limb(c,arm){
   buf[j+2]=max(0,min(255,128+tone*.67-dot*.51+grain*.46))
  }
  g.setAttribute('uv',new T.BufferAttribute(coordinates,2))
- skin.bumpMap=skin.roughnessMap=relief;skin.bumpScale=.000061;skin.roughness=.82
+ skin.bumpMap=skin.roughnessMap=relief;skin.bumpScale=.000061;skin.roughness=.64
  // The fold field follows the skin in bind coordinates. Each phalanx
  // has its own flexion centre. Average very narrow ridges as focus recedes.
  g.setAttribute('handMM',new T.BufferAttribute(rest,3))

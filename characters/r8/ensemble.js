@@ -14,6 +14,7 @@ import {addFace} from './face.js'
 import {addHair} from './hair.js'
 import {buildBody} from './body.js'
 import {dress} from './wardrobe.js'
+import {enhanceCharacterMaterials} from './realism.js'
 
 export function performer(id=0,world=0){
  const c=design(id,world),rig=buildBody(c)
@@ -44,6 +45,10 @@ export function performer(id=0,world=0){
  fitDrape(c,rig)
  fitNeck(rig.torso,c)
  const deform=skinArms(c,rig)
+ // Final material pass is applied after the tailored garment and arm meshes
+ // exist, so exposed neck, torso and hand surfaces share one film-grade skin
+ // response without disturbing the authored facial tissue shader.
+ enhanceCharacterMaterials(rig.root,c)
  rig.root.name=c.name
  let disposed=false
  function pose(t,action='idle'){
