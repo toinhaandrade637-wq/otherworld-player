@@ -34,7 +34,7 @@ export function performer(id=0,world=0){
  // The previous compensation enlarged every skull against the torso and made
  // the neutral characters read as oversized heads. Keep the authored facial
  // landmarks intact while restoring an adult head-to-shoulder proportion.
- const headGain=[.86,.89,.88,.87,.88,.87,.90,.86][id]??.88
+ const headGain=[.86,.89,.88,.87,.88,.87,.82,.86][id]??.88
  rig.head.scale.x*=headGain
  rig.head.scale.y*=.94
  rig.head.scale.z*=.95

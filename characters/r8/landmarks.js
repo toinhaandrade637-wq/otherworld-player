@@ -65,7 +65,7 @@ const fieldRows=[
  {temple:.30,cheek:-.22,jaw:.25,nose:.55,lip:.18,chin:.48,brow:-.30},
  {temple:1.40,cheek:.95,jaw:1.10,nose:1.15,lip:.40,chin:1.05,brow:.52},
  {temple:.72,cheek:.12,jaw:.78,nose:.82,lip:.24,chin:.65,brow:.70},
- {temple:.18,cheek:.36,jaw:-.38,nose:-.18,lip:-.08,chin:-.28,brow:.12},
+ {temple:.18,cheek:.12,jaw:-1.02,nose:-.18,lip:-.08,chin:-.28,brow:.12},
  {temple:1.02,cheek:.72,jaw:1.55,nose:.76,lip:.26,chin:1.22,brow:.58}
 ]
 export const identityFeatures=[
@@ -75,7 +75,7 @@ export const identityFeatures=[
  {eyeSpacing:.18,eyeTilt:-.24,eyeOpen:.97,lipWidth:.98,noseWing:1.01,mandible:1.02},
  {eyeSpacing:.72,eyeTilt:.16,eyeOpen:.94,lipWidth:1.05,noseWing:1.11,mandible:1.08},
  {eyeSpacing:.42,eyeTilt:.32,eyeOpen:.91,lipWidth:1.01,noseWing:1.04,mandible:1.07},
- {eyeSpacing:-.18,eyeTilt:.08,eyeOpen:.98,lipWidth:.93,noseWing:.98,mandible:.97},
+ {eyeSpacing:-.18,eyeTilt:.08,eyeOpen:1.08,lipWidth:.93,noseWing:.90,mandible:.91},
  {eyeSpacing:.56,eyeTilt:-.06,eyeOpen:.95,lipWidth:1.04,noseWing:1.08,mandible:1.12}
 ]
 export function featuresFor(id){return identityFeatures[id]||identityFeatures[0]}
