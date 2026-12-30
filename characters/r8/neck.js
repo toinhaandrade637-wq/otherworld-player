@@ -33,7 +33,7 @@ function pores(m,id){
  }
  m.map=tex(a,true)
  m.bumpMap=m.roughnessMap=tex(h,false)
- m.roughness=.91;m.bumpScale=.000028
+ m.roughness=.68;m.bumpScale=.000028
 }
 // The exposed-neck costumes already include the open chest, with vertices
 // shared along the neckline. For closed collars refine only the body insert.
