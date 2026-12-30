@@ -115,10 +115,8 @@ const skinBRDF=T.ShaderChunk.lights_physical_pars_fragment.replace(
  // visible at cheeks, ears and the lower lip. It is deliberately additive and
  // low energy so it cannot turn the whole face into a waxy red mask.
  float viewWrap=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),1.72);
- vec4 dermalSample=texture2D(uDermis,vLocalSkin.xy/72.0);
- float thickness=.46+.34*dermalSample.b+.20*dermalSample.g;
- float tissueTone=.68+.32*dermalSample.g;
- reflectedLight.directDiffuse+=directLight.color*vec3(.010,.0031,.0021)*viewWrap*tissueTone*(.78+.44*thickness);`
+ float tissueTone=.72+.28*texture2D(uDermis,vLocalSkin.xy/72.0).g;
+ reflectedLight.directDiffuse+=directLight.color*vec3(.012,.0038,.0025)*viewWrap*tissueTone;`
 )
 // Lin's fitted bridge has a horizontal exposure change between the two
 // periorbital samples. Only de-band this narrow strip on its local copy.

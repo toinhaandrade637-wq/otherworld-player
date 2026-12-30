@@ -29,6 +29,45 @@ export const heroLandmarks = sideRows.map((side,id)=>({
  source:'authored fit targets pending measured scan/photogrammetry replacement',measured:false,referenceIds:[]
 }))
 export function landmarksFor(id){return heroLandmarks[id]||heroLandmarks[0]}
+// Identity deformation field. This is the geometry layer between landmarks
+// and the shared topology. Each cast gets a different cranial, cheek, jaw,
+// nasal and chin response while keeping the same animation-friendly mesh.
+// Values are millimetres in neutral head space and are intentionally smooth
+// so the front, 45 degree and side projections remain one continuous surface.
+const fieldRows=[
+ {temple:1.15,cheek:.35,jaw:-.55,nose:.35,lip:.12,chin:.25,brow:.30},
+ {temple:.45,cheek:1.28,jaw:-.85,nose:-.48,lip:-.12,chin:-.55,brow:-.16},
+ {temple:-.35,cheek:.58,jaw:-1.25,nose:.22,lip:.35,chin:-.20,brow:.42},
+ {temple:.30,cheek:-.22,jaw:.25,nose:.55,lip:.18,chin:.48,brow:-.30},
+ {temple:1.40,cheek:.95,jaw:1.10,nose:1.15,lip:.40,chin:1.05,brow:.52},
+ {temple:.72,cheek:.12,jaw:.78,nose:.82,lip:.24,chin:.65,brow:.70},
+ {temple:.18,cheek:.36,jaw:-.38,nose:-.18,lip:-.08,chin:-.28,brow:.12},
+ {temple:1.02,cheek:.72,jaw:1.55,nose:.76,lip:.26,chin:1.22,brow:.58}
+]
+export const identityFeatures=[
+ {eyeSpacing:0,eyeTilt:0,eyeOpen:1,lipWidth:1,noseWing:1,mandible:1},
+ {eyeSpacing:-.55,eyeTilt:-.16,eyeOpen:.96,lipWidth:.94,noseWing:.93,mandible:.96},
+ {eyeSpacing:.28,eyeTilt:.54,eyeOpen:1.04,lipWidth:.91,noseWing:1.06,mandible:.92},
+ {eyeSpacing:.18,eyeTilt:-.24,eyeOpen:.97,lipWidth:.98,noseWing:1.01,mandible:1.02},
+ {eyeSpacing:.72,eyeTilt:.16,eyeOpen:.94,lipWidth:1.05,noseWing:1.11,mandible:1.08},
+ {eyeSpacing:.42,eyeTilt:.32,eyeOpen:.91,lipWidth:1.01,noseWing:1.04,mandible:1.07},
+ {eyeSpacing:-.18,eyeTilt:.08,eyeOpen:.98,lipWidth:.93,noseWing:.98,mandible:.97},
+ {eyeSpacing:.56,eyeTilt:-.06,eyeOpen:.95,lipWidth:1.04,noseWing:1.08,mandible:1.12}
+]
+export function featuresFor(id){return identityFeatures[id]||identityFeatures[0]}
+export function identityDeformation(id,x,y){
+ const p=fieldRows[id]||fieldRows[0],a=Math.abs(x),sg=Math.sign(x)||1
+ const g=(v,w)=>Math.exp(-((v/w)**2))
+ const lower=g((y+79)/27),mid=g((y+42)/24),upper=g((y-11)/26)
+ const temple=p.temple*g((a-42)/18)*g((y-8)/44)
+ const cheek=p.cheek*g((a-24)/18)*mid
+ const jaw=p.jaw*g((a-34)/17)*lower
+ const nose=p.nose*g(x/12)*g((y+31)/24)
+ const lip=p.lip*g(x/19)*g((y+69)/12)
+ const chin=p.chin*g(x/19)*g((y+94)/16)
+ const brow=p.brow*g((a-18)/18)*upper
+ return {x:sg*(.28*temple+.42*cheek+.24*jaw),z:.28*temple+.58*cheek+.38*jaw+nose+lip+chin+brow}
+}
 export function landmarkCoverage(target){
  if(!target)return {views:0,points:0,complete:false}
  const views=['front','threeQuarter','side']
