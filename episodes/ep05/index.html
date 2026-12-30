@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>天工 · 机械王国 | 人间乐园 EP05</title>
+<style>
+*{box-sizing:border-box}html,body{overflow:hidden;height:100%;margin:0;background:#151e20;color:#fff9ec;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+:root{--gold:#ffdb9b;--edge:#fce7bc38;--glass:#111b1de8;--pad:clamp(16px,3.2vw,60px)}
+button,select{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--glass);border-radius:9px;padding:10px 14px;cursor:pointer;line-height:1.3;transition:background .15s}
+button:hover,select:hover,button.on{background:#304446}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+button:disabled{opacity:.6;cursor:default}.accent{background:var(--gold);color:#2b1d10;font-weight:700}.accent:hover{background:#ffedc9}
+[hidden],.clean .hud,.embedded .solo,.embedded #dock,.embedded #header{display:none!important}
+#view,#fallback,#boot{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover}#view{touch-action:none;outline:none}
+#boot{background:#102024;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:19px;pointer-events:none}
+#boot img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.64}
+#boot span{font-size:14px;letter-spacing:2px;position:relative;padding:12px 22px;border-radius:24px;background:var(--glass)}
+#header{position:fixed;left:0;right:0;top:0;height:135px;display:flex;justify-content:space-between;align-items:flex-start;padding:24px var(--pad);background:linear-gradient(#111b20b0,transparent);pointer-events:none}
+#header>*{pointer-events:auto}#header strong{font-family:Georgia,"Songti SC",serif;font-size:24px;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+#header small{display:block;font:11px Georgia;letter-spacing:.26em;margin-top:5px;color:var(--gold)}
+#actions,#mainRow,#commands,#walkRow{display:flex;align-items:center;gap:6px;font-size:13px}
+#dock{position:fixed;bottom:0;inset-inline:0;padding:62px var(--pad) 20px;background:linear-gradient(transparent,#101619c9 50%,#0c1316eb);pointer-events:none}
+#dock>*{pointer-events:auto}#mainRow{justify-content:space-between;margin-bottom:13px}
+#caption{font-size:23px;letter-spacing:.08em;font-weight:600}#counter{font:13px Georgia;color:var(--gold);letter-spacing:.19em;margin-right:16px}
+#strip{display:flex;gap:8px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#strip button{flex:0 0 clamp(110px,10.7vw,178px);aspect-ratio:1.9;position:relative;padding:0;overflow:hidden;border:1px solid #dce5ce42;border-radius:6px}
+#strip img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#strip span{position:absolute;text-align:left;inset:auto 0 0;padding:21px 8px 6px;background:linear-gradient(transparent,#0a1316db);font-size:12px}
+#strip button.on{border:2px solid var(--gold)}#strip button.on span{color:var(--gold)}
+#controls{position:fixed;top:103px;left:var(--pad);max-width:min(432px,calc(100vw - 100px));display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:13px}
+#controls:not(.busy){top:93px}.embedded #controls:not(.busy){top:112px}
+#meter,#walkRow{width:100%;background:linear-gradient(120deg,#132124ef,#152328d9);padding:14px 17px;border:1px solid var(--edge);border-radius:11px;box-shadow:0 8px 36px #090c0d35;backdrop-filter:blur(12px)}
+#meter h3{font-size:17px;letter-spacing:.06em;margin:0 0 7px}#clock{float:right;font:17px ui-monospace,monospace;letter-spacing:.06em;color:var(--gold)}
+#hint{font-size:13px;line-height:1.65;color:#e6e0d1;margin:4px 0 10px}#meter button{padding:8px 12px}#commands{flex-wrap:wrap}#meter input{width:100%;margin:0 0 10px;accent-color:var(--gold);height:6px}
+#walkRow{flex-wrap:wrap}#walkRow span{flex-basis:100%;line-height:1.6}
+#fallback{object-fit:contain}#fallbackNote{position:fixed;left:50%;top:15%;transform:translateX(-50%);font-size:13px;background:var(--glass);padding:10px 18px;border-radius:6px}
+#restore{position:fixed;bottom:3%;right:3%;opacity:.44}
+#black{position:fixed;inset:0;background:#050504;display:grid;place-items:center;text-align:center;z-index:2}#black h2{font-weight:400;letter-spacing:.25em}#black small{color:var(--gold);letter-spacing:.2em}
+#routeLegend{position:fixed;top:18%;right:11%;background:var(--glass);border:1px solid var(--edge);padding:18px 20px;border-radius:10px;font-size:13px;line-height:2}
+#routeLegend b{color:var(--gold)}#routeLegend i{width:18px;height:3px;display:inline-block;margin:0 8px 4px 0}
+@media(max-width:740px),(max-height:570px){
+ #header{padding:14px var(--pad)}#header strong{font-size:18px}#header small{font-size:9px}#header button,#header select,button,select{padding:8px 9px;font-size:12px}
+ #actions{gap:4px}#dock{padding:40px 15px 12px}#mainRow{margin-bottom:8px}#caption{font-size:17px}#counter{font-size:10px;letter-spacing:0;margin-right:9px}
+ #controls,#controls:not(.busy){top:66px;left:13px;max-width:calc(100% - 30px)}.embedded #controls,.embedded #controls:not(.busy){top:83px;max-width:calc(100% - 82px)}#meter{padding:10px 12px}#meter h3{font-size:14px}#hint{font-size:12px}#meter button{padding:6px 8px}#clock{font-size:13px}
+ #routeLegend{top:26%;right:15%;font-size:11px;padding:6px 10px}#actions #hide{display:none}#strip button{flex-basis:106px}
+}
+@media(max-height:540px){#strip,#header small{display:none}#dock{padding-top:24px}#mainRow{margin:0}#meter{max-width:345px}#hint{margin:0 0 5px}#routeLegend{display:none}}
+</style></head><body>
+<script>if(self!==top)document.body.classList.add('embedded')</script>
+<canvas id="view" tabindex="0" aria-label="天工机械王国。拖动旋转，滚轮缩放，右键平移。"></canvas>
+<img id="fallback" hidden alt="当前机位的离线渲染图"><div id="fallbackNote" hidden></div>
+<header id="header" class="hud solo"><div><strong>天工 · 机械王国</strong><small>EP05　 /　THE HUMAN GAME</small></div>
+<div id="actions"><select id="light" aria-label="光照"><option value="day">日光</option><option value="soft">柔光</option><option value="dusk">黄昏</option></select><button id="snap">截帧</button><button id="hide">净画面 H</button></div></header>
+<section id="controls" class="hud">
+<button class="accent" id="watch">▶　剧情排演</button><button id="trial">接力挑战</button><button id="walk">步行勘景</button>
+<div id="meter" hidden><span id="clock"></span><h3 id="act"></h3><p id="hint"></p><input id="seek" type="range" min="0" max="2399" step="1" aria-label="排演进度"><div id="commands"></div></div>
+<div id="walkRow" hidden><span id="walkText"></span><button id="fw">前进</button><button id="bw">后退</button><button id="exitWalk">返回机位</button></div>
+</section>
+<aside class="hud" id="routeLegend" hidden><b>天工 · 行进方向</b><br><i style="background:#ffcd54"></i>闸口 → 料架 → 试车<br><i style="background:#ff643d"></i>第一棒 · 断桥<br><i style="background:#4de2fc"></i>第二棒 · 齿门<br><i style="background:#bf9bff"></i>第三棒 · 终点<br><i style="background:#a2fa76"></i>合运 → 主轴厅</aside>
+<footer id="dock" class="hud solo"><div id="mainRow"><div><span id="counter"></span><span id="caption"></span></div><div><button id="prev" aria-label="上一个机位">〈</button> <button id="next" aria-label="下一个机位">〉</button></div></div><div id="strip"></div></footer>
+<button hidden id="restore">显示界面</button>
+<div id="black" hidden><div><small>EP05　/　30:00</small><h2>很遗憾，挑战失败</h2><button id="epilogue">查看尾声</button> <button id="back">返回勘景</button></div></div>
+<div id="boot"><img alt="" src="stills/cover.webp"><span id="loadMsg">正在准备机械王国…</span></div>
+<!-- bundle:start -->
+<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
+<script src="kit.js"></script><script src="vehicles.js"></script><script src="actors.js"></script>
+<script src="workshop.js"></script><script src="tower.js"></script><script src="route.js"></script><script src="city.js"></script>
+<script src="sequence.js"></script><script src="rules.js"></script><script src="light.js"></script><script src="main.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
+import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
+window.THREE=THREE;boot05(OrbitControls,RoomEnvironment);
+</script>
+<!-- bundle:end -->
+</body></html>
