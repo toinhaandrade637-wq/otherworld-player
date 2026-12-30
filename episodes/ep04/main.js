@@ -55,38 +55,71 @@ const palette = {
   warm: new THREE.MeshStandardMaterial({ color: '#d19057', emissive: '#6a331a', emissiveIntensity: .35, roughness: .42 }),
 };
 
-// Small-scale surface variation keeps the old campus from reading as clean, untextured blocks.
-// These are deterministic procedural textures so the browser scene stays self-contained.
-function surfaceTexture(base, fleck, repeatX = 3, repeatY = 3, grid = false) {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const ctx = c.getContext('2d'); ctx.fillStyle = base; ctx.fillRect(0, 0, 128, 128);
-  let seed = 17;
+// Self-contained PBR surfaces. Color, roughness and relief maps are generated once and applied
+// to real meshes, so the campus reads as worn plaster, glazed tile, terrazzo, wood and oxidized metal.
+function canvasMap(canvas, colorSpace = false) {
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 8;
+  texture.colorSpace = colorSpace ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  return texture;
+}
+function surfaceTexture(base, fleck, repeatX = 3, repeatY = 3, grid = false, seedStart = 17) {
+  const size = 256;
+  const colorCanvas = document.createElement('canvas'); colorCanvas.width = colorCanvas.height = size;
+  const roughCanvas = document.createElement('canvas'); roughCanvas.width = roughCanvas.height = size;
+  const bumpCanvas = document.createElement('canvas'); bumpCanvas.width = bumpCanvas.height = size;
+  const color = colorCanvas.getContext('2d'); const rough = roughCanvas.getContext('2d'); const bump = bumpCanvas.getContext('2d');
+  color.fillStyle = base; color.fillRect(0, 0, size, size);
+  rough.fillStyle = '#d2d2d2'; rough.fillRect(0, 0, size, size);
+  bump.fillStyle = '#808080'; bump.fillRect(0, 0, size, size);
+  let seed = seedStart >>> 0;
   const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-  for (let i = 0; i < 520; i++) {
-    const a = .025 + rand() * .12; const s = .35 + rand() * 1.8;
-    ctx.globalAlpha = a; ctx.fillStyle = fleck;
-    ctx.fillRect(rand() * 128, rand() * 128, s, s);
+  for (let i = 0; i < 34; i++) {
+    const x = rand() * size; const y = rand() * size; const rx = 8 + rand() * 36; const ry = 4 + rand() * 24;
+    color.globalAlpha = .035 + rand() * .10; color.fillStyle = fleck; color.beginPath(); color.ellipse(x, y, rx, ry, rand() * Math.PI, 0, Math.PI * 2); color.fill();
+    rough.globalAlpha = .06 + rand() * .12; rough.fillStyle = '#555'; rough.beginPath(); rough.ellipse(x, y, rx * 1.2, ry * 1.1, 0, 0, Math.PI * 2); rough.fill();
+    bump.globalAlpha = .06 + rand() * .10; bump.fillStyle = rand() > .5 ? '#b8b8b8' : '#555'; bump.beginPath(); bump.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); bump.fill();
+  }
+  for (let i = 0; i < 2600; i++) {
+    const x = rand() * size; const y = rand() * size; const r = .25 + rand() * 1.6;
+    color.globalAlpha = .025 + rand() * .12; color.fillStyle = fleck; color.fillRect(x, y, r, r);
+    rough.globalAlpha = .04 + rand() * .12; rough.fillStyle = rand() > .5 ? '#555' : '#ececec'; rough.fillRect(x, y, r * 1.6, r * 1.6);
+    bump.globalAlpha = .06 + rand() * .15; bump.fillStyle = rand() > .5 ? '#b7b7b7' : '#515151'; bump.fillRect(x, y, r, r);
+  }
+  for (let i = 0; i < 15; i++) {
+    const x = rand() * size; const y = rand() * size;
+    color.globalAlpha = .09; color.strokeStyle = '#514b42'; color.lineWidth = .45; color.beginPath(); color.moveTo(x, y); color.lineTo(x + (rand() - .5) * 24, y + 4 + rand() * 22); color.stroke();
+    bump.globalAlpha = .16; bump.strokeStyle = '#5b5b5b'; bump.lineWidth = .7; bump.beginPath(); bump.moveTo(x, y); bump.lineTo(x + (rand() - .5) * 24, y + 4 + rand() * 22); bump.stroke();
   }
   if (grid) {
-    ctx.globalAlpha = .18; ctx.strokeStyle = fleck; ctx.lineWidth = 1;
-    for (let i = 0; i <= 128; i += 16) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 128); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(128, i); ctx.stroke(); }
+    color.globalAlpha = .28; color.strokeStyle = '#7b8179'; color.lineWidth = 2;
+    rough.globalAlpha = .32; rough.strokeStyle = '#595959'; rough.lineWidth = 2;
+    bump.globalAlpha = .38; bump.strokeStyle = '#575757'; bump.lineWidth = 2;
+    for (let i = 0; i <= size; i += 64) {
+      for (const ctx of [color, rough, bump]) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, size); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(size, i); ctx.stroke(); }
+    }
   }
-  ctx.globalAlpha = 1;
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeatX, repeatY); t.anisotropy = 4;
-  return t;
+  const colorMap = canvasMap(colorCanvas, true); colorMap.repeat.set(repeatX, repeatY);
+  const roughnessMap = canvasMap(roughCanvas); roughnessMap.repeat.set(repeatX, repeatY);
+  const bumpMap = canvasMap(bumpCanvas); bumpMap.repeat.set(repeatX, repeatY);
+  return { colorMap, roughnessMap, bumpMap };
 }
-palette.plaster.map = surfaceTexture('#d0cbbb', '#6b6455', 2.2, 2.2);
-palette.plaster.bumpMap = surfaceTexture('#808080', '#b8b8b8', 3.5, 3.5); palette.plaster.bumpScale = .08; palette.plaster.roughness = .94;
-palette.plasterShade.map = surfaceTexture('#aaa69a', '#5a584e', 2.4, 2.4);
-palette.tile.map = surfaceTexture('#c8d4cc', '#6a756f', 5, 5, true);
-palette.tile.bumpMap = surfaceTexture('#808080', '#b9b9b9', 8, 8, true); palette.tile.bumpScale = .045; palette.tile.roughness = .76;
-palette.terrazzo.map = surfaceTexture('#666861', '#c5bda8', 7, 7);
-palette.wood.map = surfaceTexture('#5f4634', '#c39769', 3.4, 1.4);
-palette.woodLight.map = surfaceTexture('#967052', '#ddba8a', 3.4, 1.6);
-palette.locker.map = surfaceTexture('#66786f', '#bcc8bd', 6, 3, true);
-palette.metal.map = surfaceTexture('#62645f', '#d0c6ac', 4, 4);
-for (const mat of Object.values(palette)) { if (mat.isMaterial) { mat.needsUpdate = true; } }
+function applySurface(material, maps, bumpScale = .04) {
+  material.map = maps.colorMap; material.roughnessMap = maps.roughnessMap; material.bumpMap = maps.bumpMap; material.bumpScale = bumpScale; material.needsUpdate = true;
+}
+applySurface(palette.plaster, surfaceTexture('#d0cbbb', '#70695c', 1.8, 1.8, false, 17), .075); palette.plaster.roughness = .93;
+applySurface(palette.plasterShade, surfaceTexture('#aaa69a', '#635e52', 2.1, 2.1, false, 29), .06); palette.plasterShade.roughness = .97;
+applySurface(palette.tile, surfaceTexture('#c8d4cc', '#71786e', 4.5, 4.5, true, 41), .038); palette.tile.roughness = .68; palette.tile.clearcoat = .08;
+applySurface(palette.tileDark, surfaceTexture('#8b958b', '#4c554e', 4.2, 4.2, true, 53), .045); palette.tileDark.roughness = .82;
+applySurface(palette.terrazzo, surfaceTexture('#77766d', '#d4c8aa', 6.5, 6.5, false, 67), .025); palette.terrazzo.roughness = .86;
+applySurface(palette.wood, surfaceTexture('#5f4634', '#c39769', 3.2, 1.3, false, 79), .035); palette.wood.roughness = .78;
+applySurface(palette.woodLight, surfaceTexture('#967052', '#ddba8a', 3.1, 1.5, false, 83), .03); palette.woodLight.roughness = .72;
+applySurface(palette.metal, surfaceTexture('#62645f', '#d0c6ac', 3.5, 3.5, false, 97), .025); palette.metal.roughness = .52; palette.metal.metalness = .72;
+applySurface(palette.locker, surfaceTexture('#66786f', '#bcc8bd', 4.8, 2.8, true, 109), .035); palette.locker.roughness = .78; palette.locker.metalness = .12;
+applySurface(palette.curtain, surfaceTexture('#83aaa1', '#c7ddd3', 2.2, 4.5, false, 127), .03); palette.curtain.roughness = .9;
+palette.glass.roughness = .32; palette.glass.clearcoat = .3; palette.glass.clearcoatRoughness = .16;
+for (const mat of Object.values(palette)) if (mat.isMaterial) mat.needsUpdate = true;
 
 const obstacles = [];
 const props = [];
@@ -142,11 +175,23 @@ function cyl(name, x, y, z, r, h, mat, radial = 16) {
 function plane(name, x, y, z, sx, sz, mat) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), mat); mesh.name = name; mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, y, z); mesh.receiveShadow = true; world.add(mesh); return mesh;
 }
-function windowUnit(x, y, z, w = 2.4, h = 1.6, rot = 0) {
+function windowUnit(x, y, z, w = 2.4, h = 1.6, rot = 0, variant = 0) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; world.add(g);
   const glass = new THREE.Mesh(new THREE.BoxGeometry(w, h, .055), palette.glass); glass.castShadow = true; g.add(glass);
   for (const xx of [-w / 2, 0, w / 2]) { const f = new THREE.Mesh(new THREE.BoxGeometry(.055, h + .18, .12), palette.frame); f.position.x = xx; g.add(f); }
   for (const yy of [-h / 2, 0, h / 2]) { const f = new THREE.Mesh(new THREE.BoxGeometry(w + .18, .055, .12), palette.frame); f.position.y = yy; g.add(f); }
+  // A few windows retain curtains or a partly open sash, breaking the perfect repeated-grid read.
+  if (variant % 4 === 0) {
+    const curtainMat = palette.curtain.clone(); curtainMat.color.offsetHSL(0, 0, variant % 8 === 0 ? -.035 : .02);
+    for (const side of [-1, 1]) {
+      const curtain = new THREE.Mesh(new THREE.BoxGeometry(.16, h * .92, .07), curtainMat);
+      curtain.position.set(side * (w * .37), 0, -.045); curtain.scale.y = .82 + (variant % 3) * .06; g.add(curtain);
+    }
+  }
+  if (variant % 5 === 0) {
+    const sash = new THREE.Mesh(new THREE.BoxGeometry(w * .42, .035, .09), palette.frame);
+    sash.position.set((variant % 2 ? -.12 : .12) * w, h * .2, -.07); sash.rotation.z = variant % 2 ? -.07 : .05; g.add(sash);
+  }
   return g;
 }
 function door(x, y, z, w = 1.25, h = 2.35, rot = 0, color = palette.plasterShade) {
@@ -160,13 +205,26 @@ function table(x, z, w = 2.1, d = 1.05) {
   for (const sx of [-w * .38, w * .38]) for (const sz of [-d * .32, d * .32]) box('desk-leg', x + sx, .38, z + sz, .08, .75, .08, palette.metal);
 }
 function tree(x, z, s = 1) {
-  cyl('tree-trunk', x, 2.1 * s, z, .26 * s, 4.2 * s, palette.wood, 10);
-  const crowns = [[0, 0, 2.8, '#355b42'], [1.45, .35, 2.05, '#426b48'], [-1.25, -.25, 2.2, '#2e513d'], [.55, -1.15, 1.5, '#50784e']];
-  for (const [dx, dz, r, tone] of crowns) {
-    const mat = new THREE.MeshStandardMaterial({ color: tone, roughness: .97 });
-    const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * s, 18, 10), mat);
-    leaf.scale.set(1.12, .82, .96); leaf.position.set(x + dx * s, (4.8 + r * .45) * s, z + dz * s);
+  const seed = Math.abs(Math.round(x * 37 + z * 19));
+  const drift = (seed % 17) / 17;
+  const trunkMat = palette.wood.clone(); trunkMat.color.offsetHSL((drift - .5) * .025, 0, (drift - .5) * .08);
+  cyl('tree-trunk', x, 2.1 * s, z, (.22 + drift * .08) * s, 4.2 * s, trunkMat, 12);
+  const crowns = [[0, 0, 2.8], [1.45, .35, 2.05], [-1.25, -.25, 2.2], [.55, -1.15, 1.5]];
+  for (let i = 0; i < crowns.length; i++) {
+    const [dx, dz, r] = crowns[i];
+    const tones = ['#2d4f3b', '#3a6444', '#426c48', '#284736'];
+    const mat = new THREE.MeshStandardMaterial({ color: tones[(seed + i * 3) % tones.length], roughness: .98 });
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * s, 22, 14), mat);
+    const lean = 1 + (((seed + i * 5) % 9) - 4) * .018;
+    leaf.scale.set((1.05 + drift * .18) * lean, .72 + ((seed + i) % 5) * .035, .88 + ((seed + i * 2) % 4) * .035);
+    leaf.rotation.set(0, ((seed + i * 7) % 13) * .08, ((seed + i * 11) % 7 - 3) * .035);
+    leaf.position.set(x + dx * s + ((seed + i) % 5 - 2) * .08, (4.8 + r * .45) * s + ((seed + i) % 4) * .08, z + dz * s);
     leaf.castShadow = true; leaf.receiveShadow = true; world.add(leaf);
+  }
+  // Sparse branch arms create an actual canopy support instead of four floating green balls.
+  for (const [dx, dy, dz, rot] of [[-.55, 2.9, .05, -.42], [.58, 3.15, -.1, .45]]) {
+    const branch = cyl('tree-branch', x + dx * s, dy * s, z + dz * s, .075 * s, 1.5 * s, trunkMat, 8);
+    branch.rotation.z = rot; branch.rotation.x = .12; branch.castShadow = true;
   }
 }
 
@@ -176,6 +234,13 @@ function buildGround() {
   plane('playground', 0, .012, -31, 45, 20, new THREE.MeshStandardMaterial({ color: '#5d8c7e', roughness: .92 }));
   plane('running-track', 0, .02, -31, 52, 4.5, new THREE.MeshStandardMaterial({ color: '#8d5648', roughness: .9 }));
   for (let x = -20; x <= 20; x += 10) box('court-line', x, .035, -31, .08, .012, 20, palette.cream || palette.plaster, { cast: false });
+  const jointMat = new THREE.MeshBasicMaterial({ color: '#68685f', transparent: true, opacity: .24, depthWrite: false });
+  for (const x of [-28, -14, 0, 14, 28]) box('campus-expansion-joint', x, .012, 8, .026, .008, 56, jointMat, { cast: false });
+  for (const z of [-20, -4, 12, 28]) box('campus-expansion-joint-cross', 0, .013, z, 56, .008, .026, jointMat, { cast: false });
+  const wornMat = new THREE.MeshBasicMaterial({ color: '#5f5d54', transparent: true, opacity: .10, depthWrite: false, side: THREE.DoubleSide });
+  for (const [wx, wz, sx, sz, rot] of [[-11, -12, 2.8, .42, .12], [9, -3, 1.6, .3, -.2], [18, 14, 2.2, .38, .08], [-23, 21, 1.4, .24, -.12]]) {
+    const wear = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), wornMat); wear.rotation.x = -Math.PI / 2; wear.rotation.z = rot; wear.position.set(wx, .016, wz); wear.name = 'campus-worn-patch'; world.add(wear);
+  }
   box('front-steps', 0, .25, -8.2, 12, .5, 2.2, palette.plasterShade, { obstacle: true });
   // The front façade is split around the covered central entrance so the player never walks through a solid wall.
   box('building-front-west-outer', -22, 4, 10, 2, 8, .45, palette.plaster, { obstacle: true });
@@ -194,25 +259,25 @@ function buildGround() {
     for (let x = -20; x <= 20; x += 5) box('balcony-post', x, y + .66, 10.14, .08, 1.05, .12, palette.frame, { cast: false });
     box('floor-slab', 0, y - 1.88, 18.45, 44.5, .16, 16.25, palette.plasterShade, { cast: false });
     box('floor-back-light', 0, y + 1.9, 26.65, 44.5, 3.65, .16, palette.plaster, { cast: false });
-    for (let x = -18; x <= 18; x += 4.5) {
+    for (let windowIndex = 0, x = -18; x <= 18; x += 4.5, windowIndex++) {
       // A shallow plaster bay sits behind every window. Without this interior return the open floors read as a black cut-out.
       const bayWall = new THREE.MeshStandardMaterial({ color: '#c9c3ad', roughness: .94, map: palette.plaster.map, bumpMap: palette.plaster.bumpMap, bumpScale: .08 });
       box('front-bay-wall', x, y + 1.9, 9.88, 4.18, 3.64, .16, bayWall, { cast: false });
       box('front-window-sill', x, y + 1.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
       box('front-window-lintel', x, y + 3.18, 9.64, 2.92, .12, .26, palette.plasterShade, { cast: false });
       box('facade-column', x, y + 1.9, 9.65, .22, 3.85, .35, palette.plasterShade);
-      windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0);
+      windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0, floor * 11 + windowIndex);
       const warmGlass = new THREE.MeshBasicMaterial({ color: '#e6bb7c', transparent: true, opacity: .10, depthWrite: false });
       const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.2), warmGlass); glow.position.set(x, y + 2.2, 9.30); world.add(glow);
     }
   }
   box('front-roof', 0, 18.2, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
   for (const x of [-20, -10, 0, 10, 20]) box('front-pillar', x, 2.1, -7.5, .36, 4.2, .45, palette.plasterShade);
-  for (const x of [-20, -10, 0, 10, 20]) windowUnit(x, 2.65, -7.18, 3.6, 1.8, 0);
+  for (const [index, x] of [-20, -10, 0, 10, 20].entries()) windowUnit(x, 2.65, -7.18, 3.6, 1.8, 0, index + 2);
   for (let x = -18; x <= 18; x += 6) {
     const rearGlow = new THREE.MeshStandardMaterial({ color: '#c8b58d', emissive: '#6a3e1d', emissiveIntensity: .08, roughness: .9, map: palette.plaster.map });
     box('rear-room-return', x, 6.5, 26.54, 3.7, 1.9, .12, rearGlow, { cast: false });
-    windowUnit(x, 6.5, 27.28, 3.8, 2.0, Math.PI);
+    windowUnit(x, 6.5, 27.28, 3.8, 2.0, Math.PI, Math.round(x + 20));
   }
   for (const [x, z] of [[-27, -27], [28, -28], [-30, 2], [30, 31], [-28, 34]]) tree(x, z, 1.1);
 }
