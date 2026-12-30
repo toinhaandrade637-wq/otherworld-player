@@ -24,7 +24,7 @@ for(let k=0;k<=22;k++){
   let f=n/samples
   let s=stage.set(k,f,n*.1,k===22)
   if(n) t.tick(acts[k][4]/samples)
-  assert(t.inspect(stage),'event '+k+' / '+n)
+  assert(t.inspect(stage),'event '+k+' / '+n+' '+t.status().reason)
   if(k!==22)assert(!s.lamp)
   if(k===9&&s.routeD[0]>stage.road.air&&s.routeD[0]<stage.road.air+7)assert.equal(s.opening,1)
   if(k===21&&n===36)assert(s.socket&&!s.lamp)

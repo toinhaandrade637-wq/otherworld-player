@@ -3,6 +3,7 @@
 function raster05(surface){
  const T=THREE,ctx=surface.getContext('2d',{alpha:false}),texels=new WeakMap(),cache=new WeakMap();
  if(!ctx)throw Error('Canvas 2D unavailable');
+ let normals,basePixels,reflections,fine;
  let W,H,pixels,rgba,depth,shade,focal,near,shadow,dim,span,midX,midZ,sx,sz,sceneLight;
  const view=new T.Matrix4(),frustum=new T.Frustum(),clip=new T.Matrix4(),sun=V(),half=V(),origin=V();
  const tone=Uint8Array.from({length:4096},(_,i)=>{
@@ -124,7 +125,7 @@ function raster05(surface){
   const dot=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z),metal=mat.metalness??.2,rough=mat.roughness??.62,
    spec=Math.pow(Math.max(0,nx*half.x+ny*half.y+nz*half.z),9+56*(1-rough));
   const rim=Math.max(0,ny*(ny*2*view.elements[6]+nx*2*view.elements[2]+nz*2*view.elements[10])-view.elements[6]);
-  const factor=(.334+.098*ny+dot*sceneLight)*(1-metal*.54)+metal*(.095+rim*.39),
+  const factor=(.314+.149*ny+dot*sceneLight)*(1-metal*.57)+metal*(.095+rim*.32),
       bright=spec*(.078+metal*2.13)*dot;
   const route=mat.depthTest===false;
   const r=mat.color.r*(col?col[index]:1),g=mat.color.g*(col?col[index+1]:1),b=mat.color.b*(col?col[index+2]:1);
@@ -155,7 +156,15 @@ function raster05(surface){
      tr=tx.data[tIdx]/245;tg=tx.data[tIdx+1]/245;tb=tx.data[tIdx+2]/245
     }
     rgba[px]=R*tr;rgba[px+1]=G*tg;rgba[px+2]=Bb*tb;
-    depth[idx]=route?1e6:d;shade[idx]=dot
+    depth[idx]=route?1e6:d;shade[idx]=dot;
+    if(reflections){
+      const strength=metal>.36?metal*(1.12-rough*.79):rough<.36?.14:0;
+      normals[px+3]=strength;
+      if(strength>0){
+       const grain=(tr+tg+tb)*.333-.81;
+       normals[px]=nx+grain*.035;normals[px+1]=ny-grain*.042;normals[px+2]=nz
+      }
+    }
    }
   }
  }
@@ -168,6 +177,79 @@ function raster05(surface){
     if(p[i*3+2]>=near||p[j*3+2]>=near||p[k*3+2]>=near)clipped(a,p,i,j,k,mat,tx,mesh.col,i*3)
    }else triangle(a,p,i,j,k,mat,tx,mesh.col,i*3)
   }
+ }
+ // Trace reflected view rays through the current camera depth buffer. Save the
+ // unlit source before reading any hits so results never depend on scan order.
+ function reflect(camera,light){
+   const e=camera.matrixWorld.elements,day=light!=='dusk';
+   basePixels.set(rgba);
+   const levels=fine?14:9;
+   for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+     const k=i*4,z=depth[i],s=normals[k+3];
+     if(s<.05||z<.024||z>1e4)continue;
+     const nx=normals[k],ny=normals[k+1],nz=normals[k+2];
+     const a=e[0]*nx+e[1]*ny+e[2]*nz,b=e[4]*nx+e[5]*ny+e[6]*nz,c=e[8]*nx+e[9]*ny+e[10]*nz;
+     const u=(x-W*.5)/focal,v=(H*.5-y)/focal;
+     const weight=1/Math.sqrt(u*u+v*v+1);
+     const dot=Math.min(1,Math.max(0,(c-u*a-v*b)*weight)),d=1/z;
+     const rx=u*weight+2*a*dot,ry=v*weight+2*b*dot,rz=-weight+2*c*dot,
+       worldUp=rx*e[1]+ry*e[5]+rz*e[9],glance=Math.pow(1-dot,4);
+     let hit=-1,dist=.016*d,edge=0;
+     for(let q=0;q<levels;q++,dist*=1.54){
+       const Z=d-dist*rz;
+       if(Z<.08)break;
+       const X=W*.5+(u*d+rx*dist)*focal/Z,Y=H*.5-(v*d+ry*dist)*focal/Z;
+       if(X<2||Y<2||X>=W-2||Y>=H-2)break;
+       if(Math.abs(X-x)+Math.abs(Y-y)<3)continue;
+       const j=(Y|0)*W+(X|0),delta=Z-1/depth[j];
+       if(delta>=0&&delta<.013*d+dist*.24){
+         hit=j*4;edge=Math.min(1,Math.min(X,Y,W-X,H-Y)/36);break
+       }
+     }
+     const sky=sat((worldUp+.07)*4.2),horizon=Math.max(0,1-4*Math.abs(worldUp));
+     const blend=Math.min(.61,(s*.62+.18*glance)*sat((z-.024)*28));
+     for(let j=0;j<3;j++){
+       let env=(j===0?60:j===1?51:47)+(j===0?99:j===1?138:161)*sky+72*horizon;
+       if(!day)env*=j===0?1.19:j===1?.76:.63;
+       if(hit>=0){
+         let h=hit+j;
+         const scene=(basePixels[h]*4+basePixels[h-4]+basePixels[h+4]+basePixels[h-W*4]+basePixels[h+W*4])*.125;
+         env+=(scene-env)*edge*.88
+       }
+       const base=rgba[k+j];
+       rgba[k+j]=base*(1-blend*.71)+env*blend*(.39+.61*sat(base/153)+.38*glance)
+     }
+   }
+ }
+ // Integrate sun visibility through a low-resolution 3D grid reconstructed
+ // from the same slanted shadow map. Bilinear upsampling limits stepping.
+ function shafts(camera,light){
+   const e=camera.matrixWorld.elements,nx=Math.ceil(W/5)+1,ny=Math.ceil(H/5)+1,
+    grid=new Float32Array(nx*ny),steps=fine?23:13;
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=Math.min(W-1,i*5),y=Math.min(H-1,j*5),d=Math.min(87,1/depth[y*W+x]);
+    if(d<5||!depth[y*W+x])continue;
+    const u=(x-W*.5)/focal,v=(H*.5-y)/focal,
+      rx=e[0]*u+e[4]*v-e[8],ry=e[1]*u+e[5]*v-e[9],rz=e[2]*u+e[6]*v-e[10];
+    let lit=0,shadowed=0;
+    for(let q=0;q<steps;q++){
+      const t=d*(q+.5)/steps,h=e[13]+ry*t;
+      let X=((e[12]+rx*t-sx*h-midX)*span+dim*.5)|0,Y=((e[14]+rz*t-sz*h-midZ)*span+dim*.5)|0;
+      if(X<0||Y<0||X>=dim||Y>=dim)continue;
+      if(shadow[Y*dim+X]>h+.12)shadowed++;else lit++
+    }
+    const angle=sat((sun.x*rx+sun.y*ry+sun.z*rz)/Math.sqrt(1+u*u+v*v));
+    grid[j*nx+i]=d/steps*(lit-.24*shadowed)*(.108+.4*angle**3)*(light==='soft'?.3:1)
+   }
+   for(let y=0,k=0;y<H;y++){
+    const yy=(y/5)|0,b=y*.2-yy;
+    for(let x=0;x<W;x++,k++){
+     if(!depth[k])continue;
+     const xx=x/5|0,a=x*.2-xx,i=xx+yy*nx;
+     const g=((1-a)*grid[i]+a*grid[i+1])*(1-b)+((1-a)*grid[i+nx]+a*grid[i+nx+1])*b;
+     rgba[4*k]+=g;rgba[4*k+1]+=.85*g;rgba[4*k+2]+=.56*g
+    }
+   }
  }
  function compose(camera,light,map){
   const e=camera.matrixWorld.elements,ox=e[12],oy=e[13],oz=e[14],dusk=light==='dusk',soft=light==='soft';
@@ -224,12 +306,14 @@ function raster05(surface){
   }
  }
  function render(scene,camera,target,light,moving,fast,map){
-  const aspect=camera.aspect,area=moving?132000:fast?552000:1170000;
+  const aspect=camera.aspect,area=moving?157000:fast?695000:1340000;
   let width=Math.ceil(Math.sqrt(area*aspect)),height=Math.ceil(width/aspect);
   if(width!==W||height!==H){
    surface.width=W=width;surface.height=H=height;
    pixels=ctx.createImageData(W,H);rgba=pixels.data;depth=new Float32Array(W*H);shade=new Float32Array(W*H)
   }
+  fine=!fast;reflections=!moving&&!map;
+  if(reflections&&normals?.length!==rgba.length){normals=new Float32Array(rgba.length);basePixels=new Uint8ClampedArray(rgba.length)}
   depth.fill(0);camera.updateMatrixWorld();scene.updateMatrixWorld();
   view.copy(camera.matrixWorldInverse);frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,view));
   near=camera.near;focal=.5*H*camera.projectionMatrix.elements[5];
@@ -253,17 +337,31 @@ function raster05(surface){
   });
   for(const [m,t] of solid)paint(m,t);
   for(const [m,t] of lines)paint(m,t);
+  if(reflections)reflect(camera,light);
   compose(camera,light,map);
+  if(reflections)shafts(camera,light);
   if(!map)for(const s of smoke){
    const p=s.position.clone().applyMatrix4(view);if(p.z>=-near)continue;
    const z=-focal/p.z,x=W*.5+p.x*z,y=H*.5-p.y*z,r=s.scale.x*z*.5;
-   if(r<1||x<0||y<0||x>=W||y>=H||depth[(y|0)*W+(x|0)]>-1/p.z)continue;
+   if(r<.8||x+r<0||y+r<0||x-r>=W||y-r>=H)continue;
+   const meta=s.userData.vapour,ph=meta?.seed||0,count=moving?2:fast?4:7;
    for(let v=Math.max(0,y-r|0);v<=Math.min(H-1,y+r);v++)for(let u=Math.max(0,x-r|0);u<=Math.min(W-1,x+r);u++){
     const i=v*W+u,a=1-((u-x)**2+(v-y)**2)/(r*r);
-    if(a<=0||depth[i]>-1/p.z)continue;
-    const turbulence=field((u-x)/r*3+s.position.x,(v-y)/r*3+s.position.z);
-    const f=a*a*s.material.opacity*(.21+.63*turbulence);
-    for(let c=0;c<3;c++)rgba[4*i+c]+=(251-6*c-rgba[4*i+c])*f
+    if(a<=0)continue;
+    const dx=(u-x)/r,dy=(v-y)/r,half=Math.sqrt(a),
+      cut=depth[i]?Math.min(half,(1/depth[i]+p.z)*2/s.scale.x):half;
+    if(cut<=-half)continue;
+    const delta=(cut+half)/count;
+    let density=0;
+    for(let j=0;j<count;j++){
+     const dz=(j+.5)*delta-half;
+     const w=field(dx*1.8+dz*.9+ph,dy*1.8-dz*.85+ph);
+     const fine=field(dx*5.2+dz*3.2-ph,dy*5.2+dz*2.7+ph);
+     density+=Math.max(0,(w*.63+fine*.37-.25)*2)*(a-dz*dz)
+    }
+    const opacity=(1-Math.exp(-delta*density*s.material.opacity*(meta?.pipe?1.82:1.49)))*Math.min(1,-p.z/2);
+    const sunlit=light==='dusk'?217:244;
+    for(let c=0;c<3;c++)rgba[4*i+c]+=(sunlit+(1-c)*(light==='dusk'?34:7)-dy*22-rgba[4*i+c])*opacity
    }
   }
   ctx.putImageData(pixels,0,0)

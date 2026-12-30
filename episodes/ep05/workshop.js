@@ -583,12 +583,12 @@ function makeWorkshop(){
       }
     }
     for(const z of [14.14,39.07,49.7]){
-      for(let k=0;k<lane+2;k++)box(a,P,(k-(lane+1)*.5)*.391,.011,z,.155,.021,1.23);
-      for(const d of [-1,1])box(a,D,0,.011,z+d*.63,.61+lane*.39,.021,.075)
+      for(let k=0;k<lane+2;k++)box(a,P,(k-(lane+1)*.5)*.391,-.003,z,.155,.013,1.23);
+      for(const d of [-1,1])box(a,D,0,-.003,z+d*.63,.61+lane*.39,.013,.075)
     }
     for(const z of [44.62,67.73]){
-      box(a,D,0,.011,z,5.43,.022,.24);
-      box(a,'line',0,.018,z,5.46,.021,.11)
+      box(a,D,0,-.002,z,5.43,.009,.24);
+      box(a,'line',0,.0001,z,5.46,.008,.11)
     }
     for(const z of [54.2,57.8]){
       box(a,W,0,.009,z,4.47,.02,.4);

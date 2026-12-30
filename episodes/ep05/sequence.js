@@ -27,7 +27,10 @@ const acts05=[
  ['尾声','木偶师傅把低刹弯托装回另一辆车，矮小的居民也能自己刹车。','查看尾声','after',4,1800]
 ];
 const shots05=[
- ['hero','机械主城', [21.7,7.8,104],[16,3.67,16],48,8,.53],
+ ['hero','机械主城',[31.23,4.81,83.11],[25.66,4.75,88.50],56,8,.55],
+ ['forge','蒸汽之城',[44,53,78],[7,5,35],49,8,.89],
+ ['canal','横跨运河',[21.7,7.8,104],[16,3.67,16],48,8,.53],
+ ['valve','侧喷阀口',[22.85,2.23,36.15],[30.07,2.84,38.87],54,8,.9],
  ['gate','工场闸口',[-74.6,6.7,-49],[-75,9.22,-14],54,0,.3],
  ['team','六人集合',[-72.6,2.22,-24.75],[-75,1.13,-30.9],35,0,.33],
  ['stock','公共料架',[-74.8,1.8,-9.5],[-75,3.4,7],58,2,.04],
@@ -64,7 +67,7 @@ function stage05(scene){
  let workshop=put05(scene,finishStatic(makeWorkshop()),-75,0,0);
  let tower=makeTower(),th=put05(scene,new T.Group(),20,0,-120);
  th.add(finishStatic(tower.building),finishStatic(tower.shaft),tower.lamp);
- const road=makeRoad(scene),city=makeCity(scene,road),vehicles=makeVehicles(),{cars,combo,core}=vehicles,actors=makeActors();
+ const road=makeRoad(scene,[workshop,tower.building]),city=makeCity(scene,road),vehicles=makeVehicles(),{cars,combo,core}=vehicles,actors=makeActors();
  const {start,air,exchanges:X}=road,repairD=air+12;
  const baton=new T.Group();block(baton,'red',0,0,0,.295,.164,.049);block(baton,'gold',0,0,0,.254,.126,.055);
  for(let x of [-.091,.091])cyl05(baton,'iron',x,0,0,.017,.071,'z');
@@ -160,7 +163,7 @@ function stage05(scene){
   const f=clamp05(u),w=smooth(f),s=k+f,anim=Math.sin(f*Math.PI),opening=k<8?0:k===8?smooth((f-.84)*7):1;
   let now=k?lerp(acts05[k-1][5],acts05[k][5],f):0;
   road.update(t,opening);city(t);
-  tower.shaft.rotation.y=k<22?.52:win?-Math.max(0,f-.2)*Math.PI*2:.52-.43*smooth(f);
+  tower.shaft.rotation.y=k<22?.52:win?.52-Math.max(0,f-.2)*Math.PI*2:.52-.43*smooth(f);
   tower.lamp.material.emissive.setHex(win&&k===22&&f>=1?0x64ff86:0);tower.lamp.material.emissiveIntensity=2.5;
   for(let o of [baton,combo,...cars,...actors,...materials,guard,hitch,carry,shoulderBar,kneePad,press])o.visible=false;
   pose(6,k<17?V(-72.7,.026,-28.7):V(25.69,.045,-67.31),k<17?.89:1.31);
@@ -181,15 +184,28 @@ function stage05(scene){
     if(k===2||k===3){let q=k===2?w:1;base.z=lerp(-2.5,30.93,q);base.x=lerp(base.x,x,smooth((q-.39)/.29))}
     for(let j=0;j<2;j++){
       let p=base.clone();p.x+=(j-.5)*.72;p.z+=j*.71;
+      // Both partners turn in to lift the same part before leaving the racks.
+      const grip=k===2&&has?smooth(f/.105):k===3&&has?1-smooth(f/.13):0;
+      p.z+=.71*(1-j)*grip;
       if(k===3){p.x=lerp(p.x,x+(j-.5)*3.64,smooth(f*3));p.z=lerp(p.z,33.2-seats[i][j][2],smooth(f*3))}
       const angle=k===3?PI+(j?-1:1)*(PI-1.31)*smooth(f*3):PI;
       pose(i*2+j,p,angle,k===1||k===2?'walk':'stand',w*98+j*2);
       if(k===1||k===2)actors[2*i+j].userData.transition('stand',1-smooth(Math.min(f,1-f)/.08))
     }
-    if(k===1||k===2||k===3&&f<.55){let p=k===1||!has?V(-77.25+i*2.25,.41,-.63):base.clone().add(V(0,.95,1.09));place(part,p,0)}
+    if(k===1||k===2||k===3&&f<.55){
+     const raised=k===2&&has?smooth(f/.105):k===3&&has?1:0;
+     const p=V(-77.25+i*2.25,.41,-.63).lerp(base.clone().add(V(0,1.118,1.07)),raised);
+     place(part,p,0);
+     const reach=k===2&&has?smooth((f-.06)/.059):k===3&&has?1-smooth(f/.08):0;
+     for(let j=0;j<2;j++){
+      const side=j?1:-1,id=2*i+j;
+      const pt=p.clone().add(V(side*[.234,.258,.344][i],i===2?.015:0,0));
+      grasp(id,side,pt,reach)
+     }
+    }
     car.userData.spin(0);
     if(k===3&&f>.48){
-      place(car,V(x,.03,33.2),PI);
+      place(car,V(x,.03,33.2),PI);road.seat(car,k);
       for(let j=0;j<2;j++){
        let id=2*i+j,o=actors[id],start=o.position.clone(),q=smooth((f-.64)*2.78);
        sit(id,car,'sit',t);o.position.lerp(start,1-q);o.position.y+=.22*Math.sin(q*PI);
@@ -198,7 +214,7 @@ function stage05(scene){
     }
    } else if(k<=6){
     let skew=k===4&&i===2?.52*Math.sin(f*TAU):0;
-    place(car,V(x+skew,k===6?.03+.005*w:.03,testZ),PI+skew*.2);car.userData.spin(testZ-33.2);
+    place(car,V(x+skew,k===6?.03+.005*w:.03,testZ),PI+skew*.2);car.userData.spin(testZ-33.2);road.seat(car,k);
     for(let j=0;j<2;j++){
       const id=2*i+j,braking=id===2&&(k===5&&f>.33||k===6&&(f<.15||f>.53));
       sit(id,car,braking?'sitBrake':j===0&&i!==2&&car.userData.load.visible?'sitLoad':'sit',t)
@@ -243,6 +259,9 @@ function stage05(scene){
     routeD.push(d);let flying=k===9&&d>=air&&d<=air+7;
     if(i===0){
      if(k===9||k===10){let skew=k===9?smooth((d-air-7)/3):1-w;car.rotation.z=skew*.105;car.position.x-=skew*.72}
+    }
+    road.seat(car,k,d);
+    if(i===0){
      if(k>=10){place(guard,car.localToWorld(V(-.57,.28,-.62)),car.rotation.y);guard.rotation.x=k===10?1.2*(1-w):0}
     }
     for(let j=0;j<2;j++){
@@ -313,7 +332,7 @@ function stage05(scene){
   }else if(k>=21)z=-113.37;
   const hf=grade(z-1.206),hb=grade(z+1.081);
   if(k>=20)y=hb+(hf-hb)*1.081/2.287+.035;
-  const pitch=k===20?Math.atan2(hf-hb,2.287):0;
+  let pitch=k===20?Math.atan2(hf-hb,2.287):0;
   const brake=k===20?(f===1?1:Math.max(smooth((cycle-.67)/.19),stride>=1?1-smooth(cycle/.12):0)):k>=21?1:0;
   const p=V(20,.685,-68.55),mount=k===19?smooth((f-.23)/.36):0;
   const insert=k===21?smooth((f-.36)/.55):k>=22?1:0;
@@ -326,10 +345,12 @@ function stage05(scene){
   if(k>=19||k===18&&f>=.55){
    place(combo,V(20,y,z),0,pitch);combo.userData.spin(-z-66+Math.hypot(24,8)*grade(z)/8-grade(z)*3);combo.userData.brake(brake);
    combo.userData.wheels[0][0].rotation.z=k>=21?.39*smooth(f*3+3*(k-21)):0;
+   road.seat(combo,k);y=combo.position.y;pitch=combo.rotation.x;
+   if(k===19){p.y+=(y-.035)*smooth((f-.59)/.13);if(f<.79)place(carry,p)}
    if(k===20)p.copy(combo.localToWorld(V(0,.65,0)));
-   if(k>=21)p.set(20,8.685+.568*Math.sin(insert*PI)-.035*insert,lerp(-113.37,-116,insert));
+   if(k>=21){p.copy(combo.localToWorld(V(0,.65,0))).lerp(V(20,8.65,-116),insert);p.y+=.568*Math.sin(insert*PI)}
   }
-  place(core,p,0,k===20?pitch:0);
+  place(core,p,0,k>=20?pitch*(1-insert):0);
   if(k>=19||k===18&&f>=.55){
    // Pivot each yoke independently on the long grade changes. Release and
    // move outboard before the front pair reach the receiving machinery.
@@ -371,7 +392,7 @@ function stage05(scene){
      const to=carrying(i,-68.55);
      const a=V(20+side*x,.031,stagingZ[i]);
      a.z=lerp(a.z,to.z,q);a.x=lerp(a.x,to.x,smooth((q-.86)/.14));
-     pose(i,a,-side*PI*.5*q,'walk',q*19);actors[i].userData.transition('carry',smooth((q-.78)/.22));
+     pose(i,a,side*PI*.5*q,'walk',q*19);actors[i].userData.transition('carry',smooth((q-.78)/.22));
      continue
     }
     const back=combo.localToWorld(V(0,1.173,1.82));
@@ -383,10 +404,10 @@ function stage05(scene){
      const q=smooth((f-.754)/.246),start=carrying(i,p.z);
      if(i===0){start.z=lerp(start.z,zz,smooth(q/.56));start.x=lerp(start.x,xx,smooth((q-.48)/.52))}
      else {start.z=lerp(start.z,zz,q);start.x=lerp(start.x,xx,smooth((q-.4)/.6))}
-     pose(i,start,-side*PI*.5*(1-q),'carry',mount*11+q*12);
+     pose(i,start,side*PI*.5*(1-q),'carry',mount*11+q*12);
      actors[i].userData.transition(i===0?'push':i===2?'brace':'pull',q);
      const touch=smooth(f/.09)*(1-smooth((f-.73)/.055));
-     for(let s of [-1,1])grasp(i,s,carry.localToWorld(V(side*1.08,.295,row*.85+side*s*.17)),touch);
+     for(let s of [-1,1])grasp(i,s,carry.localToWorld(V(side*1.08,.295,row*.85-side*s*.17)),touch);
      if(q<1)continue
     }
     if(k<=20||i===2){
@@ -422,8 +443,10 @@ function stage05(scene){
      }
      actors[i].userData.transition('brace',q);
      for(let s of [-1,1]){
-      const r=sign*lerp(1,.272,insert)+s*.088;
-      const target=p.clone().add(V(r,.399,lerp(-.19,Math.sqrt(Math.max(0,.426**2-r**2)),insert)));
+      const onDrum=smooth((insert-.75)/.175);
+      const r=sign*lerp(lerp(1,.272,insert),.272,onDrum)+s*.088;
+      const offset=lerp(lerp(-.19,.328,insert),Math.sqrt(Math.max(0,.426**2-r**2)),onDrum);
+      const target=p.clone().add(V(r,.399,offset));
       grasp(i,s,target,q)
      }
     }else{
@@ -440,14 +463,27 @@ function stage05(scene){
   if(k===23){
    for(let i=0;i<6;i++)actors[i].visible=false;
    let car=cars[1];place(car,V(26,.038,-65.41-w*1.61));car.userData.load.visible=false;car.userData.brake(smooth((f-.6)*3));car.userData.spin(w*1.61);
+   road.seat(car,k);
    sit(7,car,'sitBrake');
    actors[7].position.add(V(.131,0,-.092));grasp(7,1,car.userData.brakePad(1));
    pose(6,V(26.96,.03,-67.85),.64,'hold')
   }
   
+  // Apply eye lines only after the body and any world-space contact solve.
+  if(k===0){
+   for(let i=0;i<6;i++)actors[i].userData.look(.22+.069*i,-.106+.034*(i%2),1-smooth((f-.79)/.21))
+   actors[6].userData.look(-.12,.025)
+  }
+  if(k===5)actors[2].userData.look(-.46,-.58,anim)
+  if(k===10)actors[1].userData.look(.06,-.65,anim)
+  if(k===19)for(let i=0;i<6;i++)actors[i].userData.look(0,-.24,anim)
+  if(k===22){
+   actors[1].userData.look(-.53,.29,w)
+   actors[3].userData.look(-.27,.23,w)
+  }
   let dist=core.position.distanceTo(V(20,8.65,-116));
   staged={k,f,now,routeD,handDistance,holder,opening,brake,brakeTest:k===6&&f>.93,lock,socket:dist<.025&&lock>.99,lamp:!!tower.lamp.material.emissive.getHex(),shaft:tower.shaft.rotation.y};
   return staged
  }
- return {set,road,tower,vehicles,actors,workshop,clip,city,baton,carry,guard,bars,shoulderBar,kneePad,hitch,get state(){return staged},get figures(){return figures},set figures(v){figures=v}}
+ return {set,road,tower,vehicles,actors,workshop,materials,stops,press,pressGrips,clip,city,baton,carry,guard,bars,shoulderBar,kneePad,hitch,get state(){return staged},get figures(){return figures},set figures(v){figures=v}}
 }

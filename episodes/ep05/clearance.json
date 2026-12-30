@@ -1,0 +1,584 @@
+{
+  "unit": "m",
+  "note": "Step and vehicle indices are zero based. Terrain triangle intersection includes treads, frame and moving components. Vertical clearance is measured from the lowest supported tyre. Other wheels may lift on obstacles and during derailment. The airborne passage is counted separately.",
+  "coverage": "Sampled contact with the workshop, fixed race deck, fully open and closed leaves, load apron, tower ramps, floor and socket housing. Excludes people, loose props, city, other cars, changing bridge angles and moving machinery. Not continuous collision detection.",
+  "frames": 6241,
+  "vehiclePoses": 16982,
+  "staticFaces": 266085,
+  "narrowPhaseTests": 12083752,
+  "intersections": 0,
+  "unsupported": 0,
+  "runs": {
+    "main": {
+      "frames": 6140,
+      "vehiclePoses": 16780,
+      "narrowPhaseTests": 11781323,
+      "intersections": 0,
+      "unsupported": 0
+    },
+    "epilogue": {
+      "frames": 101,
+      "vehiclePoses": 202,
+      "narrowPhaseTests": 302429,
+      "intersections": 0,
+      "unsupported": 0
+    }
+  },
+  "negativeControl": {
+    "drop": 0.015,
+    "gap": -0.0146,
+    "intersectedMeshes": 4
+  },
+  "detail": {
+    "3-0": {
+      "poses": 7,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.00049,
+      "flightSamples": 0,
+      "liftAt": 0.5
+    },
+    "3-1": {
+      "poses": 7,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000518,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "3-2": {
+      "poses": 7,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "4-0": {
+      "poses": 241,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000874,
+      "flightSamples": 0,
+      "liftAt": 0.445833
+    },
+    "4-1": {
+      "poses": 241,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.001433,
+      "flightSamples": 0,
+      "liftAt": 0.108333
+    },
+    "4-2": {
+      "poses": 241,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0194,
+      "flightSamples": 0,
+      "liftAt": 0.808333
+    },
+    "5-0": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.00057,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "5-1": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000864,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "5-2": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "6-0": {
+      "poses": 145,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000917,
+      "flightSamples": 0,
+      "liftAt": 0.486111
+    },
+    "6-1": {
+      "poses": 145,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000913,
+      "flightSamples": 0,
+      "liftAt": 0.708333
+    },
+    "6-2": {
+      "poses": 145,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000812,
+      "flightSamples": 0,
+      "liftAt": 0.486111
+    },
+    "7-0": {
+      "poses": 2201,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000462,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "7-1": {
+      "poses": 2201,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.008427,
+      "flightSamples": 0,
+      "liftAt": 0.847273
+    },
+    "7-2": {
+      "poses": 2201,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0189,
+      "flightSamples": 0,
+      "liftAt": 0.100909
+    },
+    "8-0": {
+      "poses": 1401,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.019177,
+      "flightSamples": 0,
+      "liftAt": 0.034286
+    },
+    "8-1": {
+      "poses": 1401,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000405,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "8-2": {
+      "poses": 1401,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "9-0": {
+      "poses": 321,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.120373,
+      "flightSamples": 161,
+      "liftAt": 0.896875
+    },
+    "9-1": {
+      "poses": 321,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000405,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "9-2": {
+      "poses": 321,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "10-0": {
+      "poses": 31,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.120373,
+      "flightSamples": 0,
+      "liftAt": 0
+    },
+    "10-1": {
+      "poses": 31,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000405,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "10-2": {
+      "poses": 31,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "11-0": {
+      "poses": 121,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.003662,
+      "flightSamples": 0,
+      "liftAt": 0.675
+    },
+    "11-1": {
+      "poses": 121,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000405,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "11-2": {
+      "poses": 121,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "12-0": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000582,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "12-1": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000405,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "12-2": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "13-0": {
+      "poses": 211,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000582,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "13-1": {
+      "poses": 211,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.005432,
+      "flightSamples": 0,
+      "liftAt": 0.947619
+    },
+    "13-2": {
+      "poses": 211,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "14-0": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000582,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "14-1": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.005401,
+      "flightSamples": 0,
+      "liftAt": 0
+    },
+    "14-2": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "15-0": {
+      "poses": 181,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000582,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "15-1": {
+      "poses": 181,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.005401,
+      "flightSamples": 0,
+      "liftAt": 0
+    },
+    "15-2": {
+      "poses": 181,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.012211,
+      "flightSamples": 0,
+      "liftAt": 0.294444
+    },
+    "16-0": {
+      "poses": 49,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000582,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "16-1": {
+      "poses": 49,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.005401,
+      "flightSamples": 0,
+      "liftAt": 0
+    },
+    "16-2": {
+      "poses": 49,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.001223,
+      "flightSamples": 0,
+      "liftAt": 0.854167
+    },
+    "17-0": {
+      "poses": 361,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.011617,
+      "flightSamples": 0,
+      "liftAt": 0.605556
+    },
+    "17-1": {
+      "poses": 361,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.012955,
+      "flightSamples": 0,
+      "liftAt": 0.327778
+    },
+    "17-2": {
+      "poses": 361,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0014,
+      "flightSamples": 0,
+      "liftAt": 0.608333
+    },
+    "18-0": {
+      "poses": 14,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000424,
+      "flightSamples": 0,
+      "liftAt": 0.541667
+    },
+    "18-1": {
+      "poses": 14,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000798,
+      "flightSamples": 0,
+      "liftAt": 0
+    },
+    "18-2": {
+      "poses": 14,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.0004,
+      "flightSamples": 0,
+      "liftAt": 0.541667
+    },
+    "18-3": {
+      "poses": 11,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000491,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "19-3": {
+      "poses": 25,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.000491,
+      "flightSamples": 0,
+      "liftAt": 1
+    },
+    "20-3": {
+      "poses": 641,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.003094,
+      "flightSamples": 0,
+      "liftAt": 0.734375
+    },
+    "21-3": {
+      "poses": 121,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.002793,
+      "flightSamples": 0,
+      "liftAt": 0.2
+    },
+    "22-3": {
+      "poses": 13,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.001738,
+      "flightSamples": 0,
+      "liftAt": 0
+    },
+    "23-1": {
+      "poses": 101,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.001384,
+      "flightSamples": 0,
+      "liftAt": 0.35
+    },
+    "23-3": {
+      "poses": 101,
+      "hits": 0,
+      "unsupported": 0,
+      "minGap": 0.0004,
+      "maxGroundGap": 0.0004,
+      "maxWheelLift": 0.001738,
+      "flightSamples": 0,
+      "liftAt": 0
+    }
+  }
+}

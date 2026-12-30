@@ -30,9 +30,24 @@ function makeVehicles(){
     m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.wrapS=m.wrapT=T.RepeatWrapping;m.needsUpdate=true;return m
   }
   const base={vertexColors:true,map:texture(patina,true),normalMap:texture(normal),roughnessMap:texture(rough),normalScale:new T.Vector2(.45,.45)}
+  // Glaze flakes where the original shell was rolled. Leather has shallow
+  // grain and oily highlights, with no orange oxide from the metalwork.
+  const glaze=patina.slice(),glazeRough=rough.slice(),hideMap=glaze.slice(),hideRough=rough.slice(),grainN=normal.slice()
+  for(let i=0;i<field.length;i++){
+    const h=field[i],u=i%N,v=i>>8,grain=noise[i]-.5
+    const crack=Math.min(1,Math.max(0,(h+grain*.7-1.21)*1.73))
+    const cold=248+grain*7-5*h
+    glaze.set([sat(cold-111*crack),sat(cold-159*crack),sat(cold-189*crack),255],4*i)
+    glazeRough[4*i+1]=sat(121+103*crack+15*h)
+    const pore=grain*47+10*h+6*Math.sin(1.3*u+.69*v+4*h)
+    hideMap.set([sat(234+pore),sat(222+pore),sat(209+pore),255],4*i)
+    hideRough[4*i+1]=sat(196+grain*69+12*h)
+    grainN[4*i]=sat(128+grain*108);grainN[4*i+1]=sat(128+(noise[(i+17)%field.length]-.5)*114)
+  }
   const metal=new T.MeshStandardMaterial({...base,roughness:.54,metalness:.74}),
     matte=new T.MeshStandardMaterial({...base,roughness:.86,metalness:.07}),
-    enamel=new T.MeshStandardMaterial({...base,roughness:.28,metalness:.13,normalScale:new T.Vector2(.14,.14)}),
+    hide=new T.MeshStandardMaterial({...base,map:texture(hideMap,true),normalMap:texture(grainN),roughnessMap:texture(hideRough),roughness:.74,metalness:0}),
+    enamel=new T.MeshStandardMaterial({...base,map:texture(glaze,true),roughnessMap:texture(glazeRough),roughness:.48,metalness:.025,normalScale:new T.Vector2(.14,.14)}),
     shine=new T.MeshStandardMaterial({...base,roughness:.39,metalness:.67,emissive:0xe04f0e,emissiveIntensity:.6}),
     glass=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.18,metalness:.19,roughness:.17,depthWrite:false})
   // Merge indexed parts within *one* articulated body only.
@@ -42,7 +57,7 @@ function makeVehicles(){
   }
   const axisY=V(0,1,0),axisX=V(1,0,0),q=new T.Quaternion(),rot=new T.Euler(),m4=new T.Matrix4(),norm=new T.Matrix3(),v=V(),k=V(),col=new T.Color()
   function add(g,geo,c,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,mat){
-    if(!mat)mat=c===white||c===ivory?enamel:[tan,tyre,wood,leather].includes(c)?matte:metal
+    if(!mat)mat=c===white||c===ivory?enamel:c===tan||c===leather?hide:c===tyre||c===wood?matte:metal
     let a=g.parts.get(mat)
     if(!a){a={p:[],n:[],c:[],u:[],i:[]};g.parts.set(mat,a)}
     if(rx.isQuaternion)q.copy(rx);else q.setFromEuler(rot.set(rx,ry,rz))
@@ -51,9 +66,10 @@ function makeVehicles(){
     for(let j=0;j<at.position.count;j++){
       v.fromBufferAttribute(at.position,j).applyMatrix4(m4);k.fromBufferAttribute(at.normal,j).applyNormalMatrix(norm)
       a.p.push(v.x,v.y,v.z);a.n.push(k.x,k.y,k.z)
-      const f=.91+.09*rand()+.075*k.y
+      const f=(mat===enamel?.97+.03*rand():.91+.09*rand())+.075*k.y
       a.c.push(f*col.r,f*col.g,f*col.b)
-      a.u.push(du+at.uv.getX(j),dv+at.uv.getY(j))
+      const tile=mat===hide?2.5:1
+      a.u.push(du+tile*at.uv.getX(j),dv+tile*at.uv.getY(j))
     }
     if(geo.index)for(const i of geo.index.array)a.i.push(start+i)
     else for(let j=0;j<at.position.count;j++)a.i.push(start+j)
@@ -88,7 +104,9 @@ function makeVehicles(){
       const [r,h,d=r,rise=0]=profile[i]
       for(let j=0;j<=segments;j++){
         const a=tau*j/segments,s=Math.sin(a),co=Math.cos(a)
-        p.push(r*s,h+rise*Math.pow((co+1)*.5,5),d*co);uv.push(j/segments*3,i/(profile.length-1))
+        p.push(r*s,h+rise*Math.pow((co+1)*.5,5),d*co)
+        if(c===ivory)uv.push(j/segments*6,(h-.36)*2.45+(i>8?.18:0))
+        else uv.push(j/segments*3,i/(profile.length-1))
         if(i&&j){let b=i*(segments+1)+j;ind.push(b-segments-2,b-segments-1,b,b-segments-2,b,b-1)}
       }
     }
@@ -115,7 +133,9 @@ function makeVehicles(){
   }
   function spring(g,x,y,z,h,r=.048){
     drum(g,black,x,y,z,r*.72,h)
-    for(let j=0;j<7;j++)drum(g,steel,x,y+h*(j-3)/7,z,r,h/16,'y',10)
+    const coil=Array.from({length:61},(_,j)=>[x+.89*r*Math.cos(tau*j/10),y+h*(j/68-.443),z+.89*r*Math.sin(tau*j/10)])
+    pipe(g,steel,.14*r,coil,60)
+    for(const s of sides)drum(g,bronze,x,y+s*h*.48,z,r*1.04,h*.077,'y',12)
   }
   function tank(g,x,y,z,r,len,vertical=false){
     let ax=vertical?'y':'z'
@@ -133,6 +153,7 @@ function makeVehicles(){
         part.rotation.x=-distance/r-(part.userData.hub?.rotation.x||0)
       }
       g.userData.drive?.(distance)
+      for(const {rotor,radius} of g.userData.pulleys||[])rotor.rotation.x=-distance/radius
     }
     g.userData.load=batch(g,'配重箱');g.userData.load.visible=false
     return g
@@ -149,24 +170,53 @@ function makeVehicles(){
     bake(l)
   }
   function wheel(g,s,x,z,r,wide=false,mark=false){
-    const w=batch(g,'轮缘',s*x,r,z);g.userData.wheels.push([w,r])
-    const t=wide?.033:r*.215,n=wide?36:28,hub=wide?.15:.37*r,dr=wide?.082:t*1.35
-    ring(w,tyre,0,0,0,r-t,t,'x',n);ring(w,steel,0,0,0,r-1.86*t,t*.45,'x',n)
-    ring(w,iron,s*t*.6,0,0,r-1.52*t,t*.16,'x',n)
-    if(!wide)for(let j=0;j<16;j++){
-      const a=tau*j/16;box(w,tyre,0,(r-.006)*Math.cos(a),(r-.006)*Math.sin(a),t*1.45,.012,t*.75,a,.17)
+    const w=batch(g,'轮缘',s*x,r,z);w.userData.seat=w.position.clone();g.userData.wheels.push([w,r])
+    const t=wide?.033:r*.215,n=wide?56:40,hub=wide?.15:.37*r,dr=wide?.082:t*1.35
+    // The tread blocks terminate at the nominal rolling radius.
+    const depth=wide?.001:.0035
+    add(w,new T.TorusGeometry(r-t,t-depth,12,n),tyre,0,0,0,0,pi/2)
+    ring(w,steel,0,0,0,r-1.86*t,t*.45,'x',n)
+    for(const face of (s?[s]:sides)){
+      ring(w,iron,face*t*.6,0,0,r-1.52*t,t*.16,'x',n)
+      ring(w,steel,face*t*.52,0,0,r-1.89*t,t*.068,'x',n)
+      ring(w,tyre,face*(t-depth)*.955,0,0,r-1.19*t,.0018,'x',n)
+      ring(w,tyre,face*(t-depth)*.932,0,0,r-.76*t,.0016,'x',n)
+    }
+    for(let j=0;j<n;j++){
+      const a=tau*j/n
+      for(const face of sides){
+        const b=a+face*.019
+        box(w,tyre,face*t*.308,(r-.0069)*Math.cos(b),(r-.0069)*Math.sin(b),t*.71,.012,t*(wide?.69:.39),b,face*.38)
+      }
     }
     const center=mark?batch(w,'轮芯粉线'):w
-    for(let i=0;i<(wide?10:6);i++){
-      const a=tau*i/(wide?10:6),u=Math.cos(a),v=Math.sin(a)
-      if(wide)rod(w,steel,.008,[s*dr*.5,hub*u*.8,hub*v*.8],[0,u*(r-.054),v*(r-.054)],6)
-      else box(w,iron,0,u*r*.46,v*r*.46,t*.78,r*.44,.029,a)
+    for(let i=0;i<(wide?20:6);i++){
+      const a=tau*i/(wide?20:6),u=Math.cos(a),v=Math.sin(a)
+      if(wide){
+        const face=i%2?1:-1,b=a+face*.44
+        rod(w,steel,.0055,[face*dr*.54,hub*Math.cos(b)*.86,hub*Math.sin(b)*.86],[0,u*(r-.054),v*(r-.054)],6)
+        drum(w,bronze,0,u*(r-.068),v*(r-.068),.009,.027,'x',6)
+      }else{
+        box(w,iron,0,u*r*.46,v*r*.46,t*.78,r*.44,.029,a)
+        box(w,steel,s*t*.375,u*r*.46,v*r*.46,.006,r*.266,.012,a)
+      }
+      if(wide&&i%2)continue
       drum(center,brass,s*dr*.74,hub*.72*u,hub*.72*v,.011,.02,'x',6)
     }
     drum(center,black,0,0,0,hub,dr*1.3,'x',n)
     drum(center,wide?copper:bronze,s*dr*.65,0,0,hub*.91,.017,'x',n)
     drum(center,steel,s*dr*.85,0,0,hub*.52,.029,'x')
     drum(center,brass,s*dr,0,0,hub*.28,.033,'x',6)
+    for(const face of (s?[s]:sides)){
+      ring(center,brass,face*(dr*.65+.01),0,0,hub*.896,.0028,'x',24)
+      ring(center,iron,face*dr*.84,0,0,hub*.507,.0032,'x',24)
+      for(let i=0;i<(wide?10:6);i++){
+        const a=tau*i/(wide?10:6),u=hub*.72*Math.cos(a),v=hub*.72*Math.sin(a)
+        drum(center,iron,face*(dr*.65+.009),u,v,.0145,.005,'x',10)
+        drum(center,brass,face*(dr*.65+.015),u,v,.0107,.011,'x',6)
+        box(center,black,face*(dr*.65+.021),u,v,.0015,.0028,.015,a+.62)
+      }
+    }
     if(mark){
       const chalk=w.userData.hub=center;
       box(chalk,white,s*(dr+.018),hub*.53,0,.009,hub*.76,.014)
@@ -197,6 +247,34 @@ function makeVehicles(){
     bevel(g,deluxe?leather:tan,x,y+.054,z,w,.09,.39,.036)
     const top=y+(deluxe?.38:.405)
     bevel(g,deluxe?leather:wood,x,top,z+.244,w,h,.086,.037,.18)
+    // A raised welt follows the stitched edge, swept around each corner.
+    function edge(width,depth,point){
+      const path=[],r=.038
+      for(let i=0;i<4;i++){
+        const a=i*pi/2,cx=(i===0||i===3?1:-1)*(width/2-r),cz=(i<2?1:-1)*(depth/2-r)
+        for(let j=0;j<=5;j++)path.push(point(cx+r*Math.cos(a+j*pi/10),cz+r*Math.sin(a+j*pi/10)))
+      }
+      const spline=new T.CatmullRomCurve3(path.map(p=>V(...p)),true)
+      add(g,new T.TubeGeometry(spline,48,.0043,5,true),deluxe?tan:leather,0,0,0)
+    }
+    edge(w-.012,.38,(u,v)=>[x+u,y+.084,z+v])
+    const panel=(u,v,d)=>[x+u,top+v*Math.cos(.18)-d*Math.sin(.18),z+.244+v*Math.sin(.18)+d*Math.cos(.18)]
+    if(deluxe){
+      edge(w-.049,h-.049,(u,v)=>panel(u,v,-.042))
+      edge(w-.05,h-.05,(u,v)=>panel(u,v,.042))
+      for(let count=-2;count<=2;count++){
+        const u=count*.089
+        rod(g,leather,.005,panel(u,-h*.37,-.043),panel(u,h*.37,-.043),6)
+      }
+    }
+    for(const side of sides){
+      for(let n=0;n<15;n++){
+        const v=(n-7)*.021
+        box(g,bronze,x+side*(w/2-.001),y+.063,z+v,.0025,.0025,.011)
+        if(deluxe)box(g,bronze,...panel(side*(w/2-.045),v*1.46,-.043),.0025,.016,.0025,.18)
+      }
+      for(let n=0;n<4;n++)drum(g,bronze,x+side*(w*.5-.004),y,z-.108+n*.072,.007,.011,'x',8)
+    }
     for(let s of sides){
       rod(g,wood,.027,[x+s*w*.406,y,z+.12],[x+s*w*.406,y+.47,z+.27])
       drum(g,bronze,x+s*w*.404,top+.04,z+.188,.013,.015,'z',8)
@@ -208,6 +286,39 @@ function makeVehicles(){
         rod(g,tyre,.023,[x+s*.24,y+.57,z+.375],[x+s*.24,y+.57,z+.52])
         for(let j of sides)ball(g,bronze,x+s*.154,top+j*.152,z+.192+j*.027,.013)
       }
+    }
+  }
+  // Open-belt transmission. Both straight spans are common tangents.
+  // The pulley rims follow the same pitch speed as the driving axle.
+  function belt(g,x,A,B,ratio=1){
+    const [ay,az,ar]=A,[by,bz,br]=B
+    const axis=Math.atan2(bz-az,by-ay),angle=Math.acos((ar-br)/Math.hypot(by-ay,bz-az))
+    const side=Math.sign(x)
+    function pulley([y,z,r],start,end){
+      const rotor=batch(g,'带轮',x,y,z)
+      drum(g,iron,x-side*.032,y,z,.025,.078,'x')
+      drum(rotor,iron,0,0,0,r-.003,.024,'x',32)
+      ring(rotor,bronze,side*.013,0,0,r-.007,.005,'x',32)
+      for(let i=0;i<6;i++){
+        const a=tau*i/6
+        box(rotor,bronze,side*.014,.51*r*Math.cos(a),.51*r*Math.sin(a),.008,.76*r,.013,a)
+        drum(rotor,brass,side*.022,.71*r*Math.cos(a),.71*r*Math.sin(a),.004,.009,'x',6)
+      }
+      drum(rotor,brass,side*.018,0,0,.34*r,.022,'x',16)
+      drum(rotor,steel,side*.031,0,0,.21*r,.012,'x',6)
+      bake(rotor)
+      ;(g.userData.pulleys??=[]).push({rotor,radius:r*ratio})
+      const point=t=>[x,y+r*Math.cos(t),z+r*Math.sin(t)]
+      for(let j=0;j<18;j++){
+        const sweep=(end-start)/18,t=start+sweep*(j+.5)
+        box(g,leather,x,y+r*Math.cos(t),z+r*Math.sin(t),.025,.008,2*r*Math.tan(sweep/2)+.001,t)
+      }
+      return [point(start),point(end)]
+    }
+    const a=pulley(A,axis+angle,axis+tau-angle),b=pulley(B,axis-angle,axis+angle)
+    for(const [p,q] of [[a[1],b[0]],[a[0],b[1]]]){
+      const dy=q[1]-p[1],dz=q[2]-p[2]
+      box(g,leather,x,p[1]+dy*.5,p[2]+dz*.5,.025,.008,Math.hypot(dy,dz),Math.atan2(-dy,dz))
     }
   }
   function engine(g,x,y,z){
@@ -224,7 +335,22 @@ function makeVehicles(){
       [.001,.375,.001],[.237,.375,.58*L],[.31,.404,.74*L],[.363,.442,.805*L],[.39,.521,.875*L],
       [.43,.792,.96*L,.178],[.449,.803,.985*L,.18],[.454,.838,L,.18],[.441,.86,.99*L,.18],
       [.416,.86,.978*L,.18],[.404,.837,.947*L,.18],[.401,.797,.937*L,.18],[.357,.56,.821*L],
-      [.319,.495,.762*L],[.254,.459,.672*L],[.002,.458,.003]],48)
+      [.319,.495,.762*L],[.254,.459,.672*L],[.002,.458,.003]],88)
+    // Chipping follows the rolled lip and the strap anchor zones. Keep the
+    // oxide under the pale coating rather than scattering decals in midair.
+    const lip=[]
+    for(let i=0;i<80;i++){
+      const t=i*tau/80,c=Math.cos(t)
+      lip.push(V(.451*Math.sin(t),.815+.18*Math.pow((c+1)*.5,5),oz+.989*L*c))
+    }
+    add(g,new T.TubeGeometry(new T.CatmullRomCurve3(lip,true),96,.0046,6,true),bronze,0,0,0)
+    for(let i=0;i<13;i++){
+      const a=.13+i*2.4,x=.451*Math.sin(a),v=Math.cos(a),h=.81+.18*Math.pow((v+1)*.5,5)
+      for(let j=0;j<5;j++){
+        const t=a+(rand()-.5)*.076
+        ball(g,j%2?bronze:iron,x+.451*(Math.sin(t)-Math.sin(a)),h+.017*rand(),oz+.991*L*Math.cos(t),.003+rand()*.006,.002+rand()*.007,.006+rand()*.008)
+      }
+    }
     const front=dz(-.93)
     pipe(g,bronze,.016,[[0,.835,front],[0,1.067,front],[0,1.136,front+.034],[0,1.14,front+.103],[0,1.092,front+.13]])
     drum(g,brass,0,1.084,front+.13,.026,.021);drum(g,brass,0,.868,front,.043,.056)
@@ -238,9 +364,11 @@ function makeVehicles(){
       pipe(g,leather,.026,[[s*.24,.322,pz],[s*.36,.47,pz],[s*.408,.72,pz],[s*.43,.844,pz],[s*.39,.875,pz],[s*.355,.824,pz],[s*.337,.67,pz]],12)
       box(g,bronze,s*.437,.798,pz,.021,.089,.069);drum(g,brass,s*.456,.793,pz,.018,.027,'x',6)
       ball(g,bronze,s*.367,.705,dz(-.532),.016,.043,.084)
-      cog(g,s*.43,.644,dz(.115),.104,brass)
-      cog(g,s*.43,.536,dz(.115)+.146,.054,bronze,12)
-      pipe(g,iron,.009,[[s*.457,.621,dz(.115)+.158],[s*.457,.747,dz(.115)],[s*.457,.684,pz],[s*.457,.641,pz],[s*.457,.525,dz(.115)],[s*.457,.477,dz(.115)+.155],[s*.457,.52,dz(.115)+.202]],16)
+      belt(g,s*.447,[.644,dz(.115),.096],[.624,pz,.048],2.45)
+      for(const [h,z] of [[.644,dz(.115)],[.624,pz]]){
+        drum(g,bronze,s*.407,h,z,.054,.044,'x',18)
+        rod(g,iron,.015,[s*.41,h,z],[s*.276,.331,z])
+      }
       box(g,iron,s*.275,.327,oz,.098,.113,L*1.61)
       spring(g,s*.262,.265,dz(-.68),.176)
     }
@@ -448,8 +576,14 @@ function makeVehicles(){
     g.userData.fit=t=>{fit=t;g.userData.drive(distance)}
     g.userData.drive(0)
     steering(g,-.34,.498,-.871,.646);engine(g,0,.676,.951)
-    const wheelChain=[[.431,.205,-.812],[.431,.157,-.629],[.431,.121,.251],[.431,.166,.812],[.431,.245,.812],[.431,.231,-.631],[.431,.205,-.812]]
-    pipe(g,iron,.014,wheelChain)
+    for(const s of sides){
+      belt(g,s*.429,[.184,-.809,.079],[.184,.81,.079],.184/.079)
+      for(const z of [-.809,.81]){
+        box(g,iron,s*.334,.279,z,.133,.195,.112)
+        drum(g,bronze,s*.339,.184,z,.071,.13,'x',18)
+        for(const j of sides)drum(g,steel,s*.336,.365,z+j*.036,.014,.049,'y',6)
+      }
+    }
     ballast(g,.34,.498,-.742,.45,.295,.44)
     return bake(g)
   }

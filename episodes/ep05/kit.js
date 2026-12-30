@@ -55,7 +55,13 @@ function initMat05(){
    verd=clamp05((.42*drip+.58*a-.575)*6.2);
    let rolled=base-17+28*(sample(u,v,4)-.5)+13*(sample(u,0,128)-.5);
    let rgb=[rolled-verd*137,rolled-verd*41,rolled-verd*24];
-   if(kind==='metal')ht=.46*a+.33*drip+.19*verd;
+   if(kind==='metal'){
+     const brush=sample(u*.04+.14,v,256),scuff=Math.pow(Math.abs(brush-.5)*2,4);
+     const oxide=clamp05((drip+.6*a-.936)*4.6);
+     rgb=[rolled*(1-.65*oxide)-verd*57,rolled*(1-.17*oxide)-verd*17,rolled*(1-.08*oxide)+verd*8];
+     for(let k=0;k<3;k++)rgb[k]+=10*scuff-9*oxide;
+     ht=.39*a+.24*drip+.19*verd+.14*brush+.04*scuff
+   }
    if(kind==='wood'){
      let t=v*12,board=Math.floor(t),line=t-board;
      let warped=sample(u,v,4)*.68+a*.34+.14*Math.sin(TAU*v*5);
@@ -72,7 +78,7 @@ function initMat05(){
       rgb=[b,b*(.986+.012*water),b*(.951+.029*water)];ht=.34*a+.39*seam+(t-.97)-chip*.2;
    }
    al.data[k]=rgb[0];al.data[k+1]=rgb[1];al.data[k+2]=rgb[2];al.data[k+3]=255;
-   rl.data[k]=255*ht;rl.data[k+1]=kind==='metal'?113+108*drip+verd*74:185+76*a;rl.data[k+3]=255
+   rl.data[k]=255*ht;rl.data[k+1]=kind==='metal'?101+114*drip+verd*105+28*sample(u,v,64):185+76*a;rl.data[k+3]=255
  }
  ctx.putImageData(al,0,0);rx.putImageData(rl,0,0);
  if(kind==='metal')for(let i=0;i<1500;i++){let x=rand05()*512,y=rand05()*512;ctx.strokeStyle=rand05()<.5?'#4c280f45':'#fcf9d966';ctx.lineWidth=.5+rand05();ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rand05()*23-6,y+rand05()*7-3.5);ctx.stroke()}
@@ -90,10 +96,10 @@ function initMat05(){
  material('tile',0xf2d9b7,.04,.94,[pave,pgr],3.4,.083);
  material('roof',0xb06142,.04,.93,roof,5,.09);
  material('wood',0xb5713c,.01,.87,wood,2.5,.048);
- material('iron',0x484447,.78,.63,metal,1.8,.019);
- material('brass',0xd5a66d,.81,.49,metal,1.35,.013);
+ material('iron',0x555259,.81,.56,metal,1.8,.019);
+ material('brass',0xe1ae6b,.86,.435,metal,1.35,.013);
  material('gold',0xffcc88,.78,.37,metal,.75,.009);
- material('copper',0xb56c47,.76,.53,metal,1.7,.022);
+ material('copper',0xc37c51,.83,.49,metal,1.7,.022);
  material('paint',0x305255,.33,.68,metal,1.2,.022);
  material('black',0x211d1b,.35,.84,null,0,0);
  material('glass',0x94c1c8,.34,.23,null,0,0,{transparent:true,opacity:.38,depthWrite:false,emissive:0xffcf81,emissiveIntensity:.23,side:T.DoubleSide});

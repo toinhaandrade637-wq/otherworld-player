@@ -35,18 +35,113 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
    let c=sun.shadow.camera;Object.assign(c,{near:10,far:520,left:-r,right:r,top:r,bottom:-r});c.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true
  }
  function set(id){
+   preset=id;
    let dusk=id==='dusk',soft=id==='soft';
    uniforms.dir.value.copy(dusk?V(-90,39,46):V(65,90,42)).normalize();
    uniforms.topC.value.set(dusk?0x486483:soft?0x7b97aa:0x337099);uniforms.edge.value.set(dusk?0xff9b53:soft?0xd8dce4:0xecdcc4);
    uniforms.sunC.value.set(dusk?0xff9d54:soft?0xb3b7c1:0xffecd3);
    sun.color.set(dusk?0xff9950:soft?0xf3f7ff:0xffdfaf);sun.intensity=dusk?3.1:soft?1.43:3.38;
-   hemi.intensity=dusk?.55:soft?1.2:.73;scene.environmentIntensity=dusk?.46:soft?.88:.71;
+   hemi.intensity=dusk?.55:soft?1.2:.73;scene.environmentIntensity=dusk?.57:soft?.87:.82;
+   if(fogMat)fogMat.uniforms.tint.value.set(dusk?0xffae6f:soft?0xd2e1ef:0xfff3d9);
    if(low){hemi.intensity*=2.55;sun.intensity*=.87}
    scene.fog.color.set(dusk?0xbd8f78:soft?0xadbaca:0xdcc9b2);scene.fog.density=dusk?.005:soft?.0058:.0041;
    aim(focus,size||100)
  }
+ // Capture the surroundings at the working height, then prefilter them by
+ // roughness. Never sample the render target that is currently being written.
+ let probe,target,pm,local,probeFailed=false,last=V(1e5,0,0),lastLight='',preset='day';
+ function capture(at,force=false){
+   if(probeFailed||low||typeof renderer.setRenderTarget!=='function'||!T.WebGLCubeRenderTarget)return;
+   if(!force&&at.distanceTo(last)<28&&lastLight===preset)return;
+   if(!target){
+    target=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+    pm=new T.PMREMGenerator(renderer);probe=new T.CubeCamera(2.4,900,target)
+   }
+   const old=sky.position.clone(),ref=scene.environment;
+   const rt=renderer.getRenderTarget(),face=renderer.getActiveCubeFace(),
+     level=renderer.getActiveMipmapLevel(),xr=renderer.xr.enabled;
+   const priorShadow=renderer.shadowMap.autoUpdate;
+   scene.environment=env.texture;
+   try{
+    probe.position.copy(at);sky.position.copy(at);
+    probe.update(renderer,scene);
+    const next=pm.fromCubemap(target.texture);
+    scene.environment=next.texture;local?.dispose();local=next;
+    last.copy(at);lastLight=preset
+   }catch(e){
+    probeFailed=true;scene.environment=ref;console.warn('EP05 · 环境反射保持上一档',e)
+   }finally{
+    sky.position.copy(old);renderer.xr.enabled=xr;
+    renderer.shadowMap.autoUpdate=priorShadow;
+    renderer.setRenderTarget(rt,face,level)
+   }
+ }
+ // Each visible exhaust packet is a volume with a closed boundary, animated
+ // world-space density and a short light transmittance estimate inside it.
+ let packets=[],fogMat,shell;
+ function install(){
+   if(low||!renderer.capabilities?.isWebGL2)return;
+   shell=new T.SphereGeometry(.5,12,8);
+   const sources=[];scene.traverse(o=>{if(o.isSprite&&o.userData.vapour)sources.push(o)});
+   fogMat=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.FrontSide,toneMapped:true,
+    uniforms:{atlas:{value:noise},sunDir:uniforms.dir,tint:{value:new T.Color(0xfff3d9)}},
+    vertexShader:`varying vec3 pointV;varying vec3 eyeV;varying vec3 shiftV;
+     void main(){
+       pointV=position*2.;
+       float radius=length(modelMatrix[0].xyz)*.5;
+       eyeV=(cameraPosition-modelMatrix[3].xyz)/max(.0001,radius);
+       shiftV=modelMatrix[3].xyz*.19;
+       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+     }`,
+    fragmentShader:`varying vec3 pointV;varying vec3 eyeV;varying vec3 shiftV;
+     uniform sampler2D atlas;uniform vec3 sunDir;uniform vec3 tint;
+     float grain(vec3 x){
+       vec3 cell=floor(x);vec3 f=fract(x);f=f*f*(3.-2.*f);
+       vec2 uv=(cell.xy+f.xy+vec2(37.,17.)*cell.z+.5)/256.;
+       return mix(texture2D(atlas,uv).r,texture2D(atlas,uv+vec2(37.,17.)/256.).r,f.z);
+     }
+     float mass(vec3 p){
+       vec3 q=p*1.72+shiftV;
+       float cloud=.61*grain(q)+.27*grain(q*2.13)+.12*grain(q*4.26);
+       return smoothstep(.265,.74,cloud)*max(0.,1.-dot(p,p));
+     }
+     void main(){
+       vec3 ray=normalize(pointV-eyeV);
+       float interval=max(.0,-dot(pointV,ray)*2.)/9.;
+       float trans=1.;vec3 sum=vec3(0.);
+       for(int i=0;i<9;i++){
+         vec3 p=pointV+(float(i)+.5)*interval*ray;
+         float m=mass(p);
+         float a=1.-exp(-interval*m*.94);
+         float lit=exp(-1.45*mass(p+sunDir*.37));
+         sum+=(vec3(.28,.33,.4)+tint*(.28+lit*1.1))*trans*a;
+         trans*=1.-a;
+       }
+       float alpha=1.-trans;
+       if(alpha<.004)discard;
+       gl_FragColor=vec4(sum/max(alpha,.004),alpha);
+       #include <tonemapping_fragment>
+       #include <colorspace_fragment>
+     }`
+   });
+   for(const source of sources){
+    const volume=new T.Mesh(shell,fogMat);
+    source.visible=false;volume.userData.volume=true;
+    scene.add(volume);packets.push([source,volume])
+   }
+ }
+ function vapour(camera,moving,map){
+   for(const [src,m] of packets){
+    const d=src.position.distanceTo(camera.position),r=src.scale.x;
+    const keep=!map&&r>.08&&d>r*.54;
+    m.visible=keep&&d<r*(moving?9:32);
+    src.visible=keep&&!m.visible;
+    if(m.visible){m.position.copy(src.position);m.scale.copy(src.scale)}
+   }
+ }
  set('day');
- return {set,aim,sky,focus,get size(){return size},dispose(){env?.dispose();noise.dispose()}}
+ return {capture,install,vapour,set,aim,sky,focus,get size(){return size},dispose(){local?.dispose();target?.dispose();pm?.dispose();fogMat?.dispose();shell?.dispose();env?.dispose();noise.dispose()}}
 }
 
 // Software rasterizers keep the complete meshes. Replace multi-pass environment

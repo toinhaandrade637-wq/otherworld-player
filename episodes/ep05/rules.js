@@ -25,8 +25,19 @@ function Trial05(){
   const {baton,guard,carry,actors}=stage;
   const hand=(i,side)=>actors[i].userData.hand(side);
   const held=(i,side,p,e=.1)=>hand(i,side).distanceTo(p)<e;
-  const braked=car=>car.userData.brakes.every(b=>b.arm.rotation.x<-.58&&near(b.shoe.position.z+.02,b.rimZ,.002));
-  const aligned=()=>near(doors.userData.links[0].arm.rotation.x,doors.userData.links[1].arm.rotation.x,.001);
+  const wheelsSeated=car=>car.userData.wheels.every(([w])=>w.visible&&w.parent===car&&w.position.distanceTo(w.userData.seat)<.003);
+  const braked=car=>car.userData.brakes.every(b=>{
+    const [w,r]=car.userData.wheels.find(([w])=>w.position.z>0&&Math.sign(w.position.x)===b.side)||[];
+    return w&&b.shoe.visible&&b.journal.visible&&b.arm.visible&&b.arm.rotation.x<-.58&&
+      b.shoe.localToWorld(V(0,0,.02)).distanceTo(car.localToWorld(w.position.clone().add(V(0,0,-r))))<.002
+  });
+  const aligned=()=>{
+    const [a,b]=doors.userData.links;
+    return near(a.arm.rotation.x,b.arm.rotation.x,.001)&&near(a.crank.rotation.x,b.crank.rotation.x,.001)&&
+      [a,b].every(l=>l.bar.visible&&l.arm.visible&&l.crank.visible&&
+        l.bar.localToWorld(V()).distanceTo(l.arm.localToWorld(V(l.s*.044,.142,0)))<.003&&
+        l.bar.localToWorld(V(0,0,l.length)).distanceTo(l.crank.localToWorld(V(l.s*.044,.038,0)))<.003)
+  };
   const mounted=()=>combo.visible&&core.visible&&core.position.distanceTo(combo.localToWorld(V(0,.65,0)))<.035;
   const onTrack=(i,d=s.routeD[i])=>{
     if(!Number.isFinite(d)||!cars[i].visible)return false;
@@ -36,11 +47,30 @@ function Trial05(){
   const parked=(i,line)=>onTrack(i)&&Math.abs(s.routeD[i]-X[line])<=2;
   const forming=()=>cars.every((c,i)=>c.visible&&near(c.position.x,20+(i-1)*2.91,.27)&&near(c.position.y,.035,.07)&&near(c.position.z,-66,.24));
   const coreHome=()=>core.visible&&core.position.distanceTo(V(20,.685,-68.55))<.04;
-  const locked=()=>s.socket&&s.lock>=.999&&core.visible&&core.position.distanceTo(V(20,8.65,-116))<.025&&stage.clip.visible&&near(stage.clip.scale.x,1,.002);
+  const locked=()=>s.socket&&s.lock>=.999&&core.visible&&core.position.distanceTo(V(20,8.65,-116))<.025&&
+    [stage.clip,stage.stops].every((group,j)=>group.visible&&[-1,1].every(side=>{
+      const x=side*(j?.67:.565);
+      return group.localToWorld(V(x,0,0)).distanceTo(V(20+x,j?9.87:9.26,j?-115.99:-115.95))<.008
+    }));
+  const bridge=open=>stage.road.gates.every((g,i)=>g.visible&&near(g.rotation.x,-Math.atan(.95/7)+(i?-1:1)*open*1.36,.004))&&
+    stage.road.trunnions.every(([pin,side])=>near(pin.rotation.z,-side*open*1.36,.004));
   function require(ok,message){if(!ok&&!reason)reason=message+'，请重试本步。'}
   if(k>=4)require(f>=previous&&f-previous<=.251,'动作记录不连续');
   previous=Math.max(previous,f);
-  if(k>=4&&k<=18)require(coreHome(),'核心必须留在装载台');
+  if(k<=18)require(coreHome(),'核心必须留在装载台');
+  if(k===0)require(actors.slice(0,6).every((a,i)=>near(a.position.z,-31.5+i%2*.71,.08)&&near(a.position.x,-75+(Math.floor(i/2)-1)*1.5+(i%2-.5)*.72,.08)),'准备时请留在原位');
+  if(k===1&&f===1)require(actors.slice(0,6).every(a=>near(a.position.z,-2,1)&&near(a.position.x,-75,3)),'六人须抵达公共仓');
+  if(k===2&&f>=.15){
+    require(stage.materials.every((o,i)=>o.visible&&[-1,1].every(side=>{
+      const grip=o.position.clone().add(V(side*[.234,.258,.344][i],i===2?.015:0,0));
+      return held(2*i+(side===1?1:0),side,grip,.05)
+    })),'请由两名组员共同搬运零件');
+    if(f===1)require(stage.materials.every((o,i)=>near(o.position.x,-84+9*i,1)&&near(o.position.z,32,1.35)),'请把各组零件带到相应工位')
+  }
+  if(k===3&&f===1)require(cars.every((c,i)=>c.visible&&near(c.position.x,-84+9*i,.2)&&near(c.position.z,33.2,.2)&&wheelsSeated(c)),'三车须在工位装好轮轴');
+  if(k>=4&&k<=17)require(cars.every(wheelsSeated),'车轮已脱离轴座');
+  if(k>=19&&k<=21)require(wheelsSeated(combo),'合体车车轮已脱离轴座');
+  if(k===4||k===6||k===15)require(held(4,-1,doors.userData.grip(-1),.055)&&held(5,1,doors.userData.grip(1),.055),'两侧驾驶员须握住划杆');
   if(k===4||k===6){
    // Both sleeper positions (54.2, 57.8) lie between the entry and exit
    // posts. Check the axle's unwrapped rotation against its lane travel.
@@ -69,7 +99,16 @@ function Trial05(){
    if(b.journal.position.y>.7&&chair.userData.load.visible)seen.high=true;
    if(f===1)require(seen.high&&near(b.journal.position.y,.419,.01)&&braked(chair)&&held(2,1,b.pad())&&aligned(),'低刹或两侧连杆尚未就位')
   }
-  if(k===7&&f===1)require(s.opening===0&&parked(1,0)&&parked(2,1),'请在合桥时抵达交接区');
+  if(k===7){
+   require(s.opening===0&&bridge(0),'候场车过桥前须完全合桥');
+   if(f===1)require(parked(1,0)&&parked(2,1),'请在合桥时抵达交接区')
+  }
+  // Prove that the baton stayed with the designated team, including the
+  // in-car pass and the final dismount. Hiding a figure only affects filming.
+  if(k>=8&&k<=16){
+   const eligible=k<12?[0]:k===12?[0,2]:k===13?[2,3]:k===14?[3,4]:[4];
+   require(baton.visible&&eligible.includes(s.holder)&&[-1,1].some(h=>held(s.holder,h,baton.position,.15)),'接力牌须由当棒队员握持')
+  }
   if(k>=8&&k<=14){
    if(k<=12)require(parked(1,0),'第二棒提前离开交接区');
    require(parked(2,1),'第三棒提前离开交接区')
@@ -80,7 +119,7 @@ function Trial05(){
   }
   if(k===9){
    const d=s.routeD[0];
-   require(s.opening>=.99&&onTrack(0),'断桥未开或车辆偏离轨道');
+   require(s.opening>=.99&&bridge(1)&&onTrack(0),'断桥未开或车辆偏离轨道');
    if(d<air-1)seen.approach=true;
    if(seen.approach&&d>air+1&&d<air+6&&tub.position.y>point(d,false).y+.72)seen.flight=true;
    if(f===1)require(seen.flight&&d>air+7&&tub.position.z<5,'请从桥口起跳并落上对岸')
@@ -102,7 +141,11 @@ function Trial05(){
   if(k===12||k===14){
    const i=k===12?0:1,from=i?3:0,to=i?4:2;
    const transfer=hand(from,-1).distanceTo(hand(to,1))<.295;
-   require(parked(i,i)&&s.routeD[i]>X[i]&&parked(i+1,i)&&baton.visible,'交接必须在标线区完成');
+   const line=point(X[i]),inside=p=>near(p.z,line.z,2)&&near(p.x,line.x,3.75)&&p.y>line.y&&p.y<line.y+2.2;
+   require(parked(i,i)&&s.routeD[i]>X[i]&&parked(i+1,i)&&[baton.position,hand(from,-1),hand(to,1)].every(inside),'交接必须在标线区完成');
+   require(Math.abs(cars[i].position.x-cars[i+1].position.x)>1.36,'两车须各占一侧，留出交接空间');
+   if(!seen.waitingCar)seen.waitingCar=cars[i+1].position.clone();
+   require(cars[i+1].position.distanceTo(seen.waitingCar)<.04,'接棒前请停稳待发车辆');
    if(s.holder===from&&held(from,-1,baton.position)&&f<.3)seen.offered=true;
    if(seen.offered&&transfer&&held(from,-1,baton.position,.16)&&held(to,1,baton.position,.16))seen.touch=true;
    if(f===1)require(seen.touch&&transfer&&s.handDistance!=null&&s.handDistance<.295&&s.holder===to&&held(to,1,baton.position),'接棒人尚未握住接力牌')
@@ -123,7 +166,7 @@ function Trial05(){
    if(core.position.y>1.05){
     const grips=actors.slice(0,6).every((_,i)=>{
      const side=[0,1,4].includes(i)?-1:1,row=[1,0,1,0,-1,-1][i];
-     return [-1,1].every(h=>held(i,h,carry.localToWorld(V(side*1.08,.295,row*.85+side*h*.17)),.14))
+     return [-1,1].every(h=>held(i,h,carry.localToWorld(V(side*1.08,.295,row*.85-side*h*.17)),.14))
     });
     require(carry.visible&&carry.position.distanceTo(core.position)<.04&&grips&&actors[6].position.x>25,'六人须握住抬杆，师傅留在黄线外');
     if(seen.waiting&&core.position.z<-68)seen.lifted=true;
@@ -133,6 +176,13 @@ function Trial05(){
   }
   if(k===20){
    require(mounted(),'核心脱离车托');
+   if(combo.position.z>-108.2){
+    const pulling=[1,3,4,5].every(i=>{
+      const bar=stage.bars[i>=4?1:0];
+      return bar.visible&&[-1,1].every(h=>held(i,h,bar.getWorldPosition(V()).add(V(([1,4].includes(i)?-.867:.867)+h*.171,0,0)),.055))
+    });
+    require(stage.hitch.visible&&pulling,'四人须共同握住两道牵引横梁')
+   }
    // Each of the ten advances needs its own release and subsequent stop.
    const segment=Math.min(9,Math.floor(f*10)),bit=1<<segment,cycle=f*10-segment;
    const shoulder=actors[0].userData.shoulder(-1).distanceTo(stage.shoulderBar.userData.contact());
@@ -147,12 +197,29 @@ function Trial05(){
   if(k===21){
    if(mounted()&&s.lock===0)seen.atGate=true;
    if(seen.atGate&&core.position.z<-113.6&&core.position.z>-115.8&&braked(combo))seen.insert=true;
-   if(f===1)require(seen.insert&&locked(),'核心或卡榫尚未就位')
+   if(f>.38&&f<.73){
+    require(stage.press.visible&&[0,1].every(i=>[-1,1].every(h=>held(i,h,stage.pressGrips[i].getWorldPosition(V()).add(V(h*.088,0,0)),.04))),'两人须握住伸缩推把');
+    seen.grips=true
+   }
+   if(f===1){
+    const pushing=[0,1].every(i=>[-1,1].every(h=>{
+      const p=hand(i,h).sub(core.position);
+      return near(Math.hypot(p.x,p.z),.426,.025)&&near(p.y,.399,.025)&&p.z>0
+    }));
+    require(seen.grips&&pushing&&braked(combo),'两人须肩并肩推入核心并压住低刹');
+    require(seen.insert&&locked(),'核心或卡榫尚未就位')
+   }
   }
   if(k===22){
    require(socket&&locked(),'请保持卡榫咬合');
-   if(f<.2)seen.angle=stage.tower.shaft.rotation.y;
-   if(f===1)require(s.lamp&&stage.tower.lamp.material.emissive.getHex()!==0&&Math.abs(stage.tower.shaft.rotation.y-seen.angle)>1&&Math.abs(s.shaft)>1&&elapsed<1800,'主轴未运转或运行灯未亮')
+   const {shaft,lamp}=stage.tower,angle=shaft.rotation.y,light=lamp.material.emissive;
+   if(seen.angle==null)seen.angle=angle;
+   const step=seen.angle-angle;
+   require(shaft.visible&&near(angle,s.shaft,.001)&&step>=-.001&&step<1.61,'主轴出现反转或跳转');
+   if(seen.angle>0&&angle<=0)seen.mark=true;
+   if(step>.0001&&f<1)seen.rotation=(seen.rotation||0)+step;
+   seen.angle=angle;
+   if(f===1)require(seen.mark&&seen.rotation>2.5&&s.lamp&&lamp.visible&&lamp.material.emissiveIntensity>0&&light.g>.5&&light.g>light.r&&light.g>light.b&&elapsed<1800,'主轴未连续越线或绿色运行灯未亮')
   }
   if(f<1)return !reason;
   running=false;

@@ -48,10 +48,48 @@ const errors={
  21:f=>stage.clip.scale.x=2,
  22:f=>stage.tower.lamp.material.emissive.setHex(0)
 }
+// R3. Mutate the object while retaining the sampled stage flags and times.
+// Restore persistent geometry as well as per-frame state before retrying.
+const adverse=[
+ [0,'准备时离位',()=>stage.actors[0].position.x+=1],
+ [1,'未过仓门',()=>stage.actors[5].position.z-=8],
+ [2,'料件错道',()=>stage.materials[2].position.x-=9],
+ [2,'物料搬运中途松手',f=>{if(f===.5)stage.actors[1].position.x+=.4}],
+ [3,'未装前轮',()=>cars[1].userData.wheels[2][0].visible=false],
+ [4,'驾驶员松开划杆',()=>stage.actors[4].position.y+=.35],
+ [5,'连杆脱销',()=>cars[2].userData.links[0].bar.position.x+=.2],
+ [6,'刹瓦错开轮胎',()=>cars[1].userData.brakes[0].shoe.position.x+=.15],
+ [7,'候场车遇开桥',()=>stage.road.update(0,1)],
+ [9,'飞跃时桥面合拢',()=>stage.road.update(0,0)],
+ [9,'桥轴未随动',()=>stage.road.trunnions[0][0].rotation.z=0],
+ [12,'牌和双方同时离区',()=>{for(const o of [stage.actors[0],stage.actors[2],stage.baton])o.position.z+=4}],
+ [12,'待发车在区内抢跑',f=>{if(f>=.25)cars[1].position.x-=.15}],
+ [13,'车内传牌脱手',f=>{if(f===.5)stage.baton.position.y+=1}],
+ [14,'交棒车辆重叠',()=>cars[2].position.x=cars[1].position.x],
+ [15,'第三棒丢牌',()=>stage.baton.visible=false],
+ [16,'推车时丢牌',()=>stage.baton.position.y+=.7],
+ [20,'牵引少一人',f=>{if(f===.34)stage.actors[3].position.z+=.27}],
+ [21,'伸缩推把脱手',()=>stage.press.visible=false],
+ [21,'伸缩推把偏离双手',f=>{if(f===.65)stage.pressGrips[1].position.y+=.12}],
+ [21,'入槽少一人',f=>{if(f===1)stage.actors[1].position.x+=.3}],
+ [21,'卡榫离槽',()=>stage.clip.position.z+=.23],
+ [21,'上限位块未就位',()=>stage.stops.scale.x=1.31],
+ [22,'灯为红色',()=>stage.tower.lamp.material.emissive.setHex(0xff1100)],
+ [22,'发光强度为零',()=>stage.tower.lamp.material.emissiveIntensity=0],
+ [22,'主轴末帧跳转',f=>{if(f<1)stage.state.shaft=stage.tower.shaft.rotation.y=.52}],
+ [22,'主轴倒转',()=>stage.state.shaft=stage.tower.shaft.rotation.y=-stage.state.shaft]
+]
+report.adverse=[]
 for(const variant of [0,1,2]){
  const t=trial()
  for(let k=0;k<=22;k++){
    if(k===2)for(let i=0;i<3;i++)assert(t.take(i))
+   if(!variant)for(const [stageId,name,mutate] of adverse)if(stageId===k){
+     run(t,k,k===20?gradeCuts:cuts,mutate,false)
+     report.adverse.push([k,name,t.status().reason])
+     cars[1].userData.wheels[2][0].visible=true
+     cars[1].userData.brakes[0].shoe.position.x=.579
+   }
    if(k>=4&&variant===0){
      run(t,k,[1],null,false)
      run(t,k,k===20?gradeCuts:cuts,errors[k],false)
@@ -75,6 +113,21 @@ for(const variant of [0,1,2]){
  report.accepted.push(t.status().proof.length)
 }
 const doors=cars[2].userData
+let driveError=0,driveSamples=0
+for(const car of [cars[0],cars[2],combo]){
+ const wheels=car.userData.pulleys
+ assert(wheels.length===4)
+ for(let j=0;j<121;j++){
+   car.userData.spin(j*.051)
+   for(let i=0;i<4;i+=2){
+    const speeds=wheels.slice(i,i+2).map(({rotor,radius})=>rotor.rotation.x*radius)
+    driveError=Math.max(driveError,Math.abs(speeds[0]-speeds[1]),Math.abs(speeds[0]+j*.051))
+    driveSamples++
+   }
+ }
+}
+assert(driveError<1e-8)
+report.transmission={driveSamples,maxPhaseErrorM:driveError}
 for(const fit of [0,.2,.4,.6,.8,1])for(let j=0;j<=250;j++){
  doors.fit(fit);doors.drive(j*.021)
  for(const {arm,crank,bar,length,s} of doors.links){
@@ -117,7 +170,7 @@ for(let k=0;k<=23;k++) {
     if(k===23)max("child",hand(7,1).distanceTo(C[1].userData.brakePad()),x)
     if(k===16&&f>=.28&&i>=4||k===17&&i>=4)max("door push",p.distanceTo(C[2].localToWorld(V((i===4?-1:1)*.39+side*.177,.902,1.14))),x)
     if(k===19&&f>.1&&f<.73){
-     const ss=[0,1,4].includes(i)?-1:1,zz=[1,0,1,0,-1,-1][i];max("lift",p.distanceTo(stage.carry.localToWorld(V(ss*1.08,.295,zz*.85+ss*side*.17))),x)
+     const ss=[0,1,4].includes(i)?-1:1,zz=[1,0,1,0,-1,-1][i];max("lift",p.distanceTo(stage.carry.localToWorld(V(ss*1.08,.295,zz*.85-ss*side*.17))),x)
     }
     if(k===20){
      if(i===0)max("push",p.distanceTo(B.localToWorld(V(side*.315,.819,1.753))),x)
@@ -157,12 +210,22 @@ for(let i=0;i<=800;i++){
 }
 report.slope={stops,shoulderDeviation:round(shoulder),kneeDeviation:round(knee)}
 assert(stops===10&&shoulder<.003&&knee<.011,JSON.stringify(report.slope))
-assert.equal(report.rejected.length,44)
+assert.equal(report.rejected.length,44+adverse.length)
 assert(rootGap<.001&&handGap<.015&&near>2.8)
 for(const [what,limit] of Object.entries({
  drive:.033,'door push':.001,'brake chair':.001,lift:.001,pull:.004,push:.001,
  'combo brake':.020,child:.021,batonGap:.10,'push final':.001
 }))assert(m[what].d<limit, what+' exceeds tolerance')
+// Include the out-of-phase empty test. The physical grip is a 43 mm radius
+// wooden ball. Measure both hands at 1,201 phases per run, independently
+// of the coarse snapshots and the wider challenge input threshold.
+let knobGap=0
+for(const k of [4,6,15])for(let n=0;n<=1200;n++){
+ stage.set(k,n/1200)
+ for(const side of [-1,1])knobGap=Math.max(knobGap,hand(side<0?4:5,side).distanceTo(C[2].userData.grip(side)))
+}
+report.grip={samples:3*1201*2,radius:.043,maxCentreDistance:round(knobGap)}
+assert(knobGap<.043,'palm lost wooden grip')
 // Check actual transformed leaves, excluding the overlapping bearing journals.
 // The abutment pocket is measured from the hinge to the end of the rigid beam.
 const road=stage.road

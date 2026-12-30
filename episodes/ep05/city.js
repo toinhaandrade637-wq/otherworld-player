@@ -313,18 +313,32 @@ function makeCity(scene,road){
  let tex=document.createElement('canvas');tex.width=tex.height=128;let c=tex.getContext('2d'),gr=c.createRadialGradient(64,64,0,64,64,64);
  for(let [s,a] of [[0,.82],[.33,.59],[.72,.13],[1,0]])gr.addColorStop(s,'rgba(255,255,255,'+a+')');
  c.fillStyle=gr;c.fillRect(0,0,128,128);let mist=new T.CanvasTexture(tex),steam=[];
- let materials=[.18,.32,.47,.64].map(opacity=>new T.SpriteMaterial({map:mist,color:0xfff6df,transparent:true,opacity,depthWrite:false,rotation:0}));
- for(let [i,[p,d]] of [...road.vents,...plumes].entries())for(let j=0;j<5;j++){
-   let o=new T.Sprite(materials[3-Math.floor(j*.7)]);scene.add(o);steam.push({o,p,d,off:j/5+random()*.12,ph:i*1.4,pipe:i<road.vents.length})
+ // Each kernel is also a bounded density volume on capable hardware. The
+ // sprite doubles as a fallback for software WebGL and a reference for Cycles.
+ let materials=[.26,.35,.49,.62].map(opacity=>new T.SpriteMaterial({map:mist,color:0xfff5e1,transparent:true,opacity,depthWrite:false}));
+ for(let [i,[p,d]] of [...road.vents,...plumes].entries()){
+  const pipe=i<road.vents.length,count=pipe?8:9;
+  for(let j=0;j<count;j++){
+   let o=new T.Sprite(materials[3-j%4]);scene.add(o);
+   o.userData.vapour={pipe,seed:random()*31+i,height:0};
+   steam.push({o,p,d,off:(j+random()*.5)/count,ph:i*1.4,pipe})
+  }
  }
  seed05=previousSeed;
  return t=>{
   for(let [r,s] of rolls)r.rotation.z=t*s;
   for(let {o,p,d,off,ph,pipe} of steam){
-   let f=(t*(pipe?.56:.11)+off)%1,burst=pipe?.35+.65*Math.max(0,Math.sin(t*2+ph)):1;
-   o.position.copy(p).addScaledVector(d,f*(pipe?3:13)*burst);
-   o.position.y+=f*f*(pipe?2:3);o.position.x+=Math.sin(ph+7*f)*f*(pipe?.5:1.7);
-   let scale=(pipe?3.3:12)*Math.sin(Math.PI*Math.pow(f,.77))*burst;o.scale.setScalar(scale)
+   const f=(t*(pipe?.63:.107)+off)%1,h=o.userData.vapour,
+    burst=pipe?.46+.54*Math.pow(.5+.5*Math.sin(t*2+ph),2):1;
+   h.height=f;
+   const curl=f*(pipe?.32:1.45);
+   o.position.copy(p).addScaledVector(d,f*(pipe?4.5:11.2)*burst);
+   o.position.y+=f*f*(pipe?1.85:1.07)+curl*.63*Math.sin(ph+f*9);
+   o.position.x+=curl*Math.cos(ph+f*6.7)+(pipe?0:6.43*f*f);
+   o.position.z+=curl*Math.sin(h.seed+f*5.3);
+   const rise=Math.min(1,Math.sqrt(f*9)),fade=Math.min(1,(1-f)*3.25);
+   o.scale.setScalar((pipe?(.69+3.96*f):(2.35+11*f))*rise*fade*burst)
+
   }
  }
 }

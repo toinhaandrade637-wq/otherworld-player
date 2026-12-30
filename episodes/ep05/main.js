@@ -1,7 +1,7 @@
 async function boot05(OrbitControls,RoomEnvironment){
  const T=THREE,$=id=>document.getElementById(id),canvas=$('view'),embedded=self!==top,shots=shots05,acts=acts05;
  const gradeCuts=Array.from({length:10},(_,i)=>[(10*i+4)/100,(10*i+9)/100]).flat();
- const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=20';
+ const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=30';
  const format=n=>{let t=Math.floor(n+.00001);return [Math.floor(t/60),t%60].map(x=>('0'+x).slice(-2)).join(':')};
  let renderer,lights,scene,world,cam,ctrl,map,mode='view',light='day',active='',phase=0,u=0,time=3.2,stamp=0,changed=true,play=false,trial=null,walking=0,lane=0,yaw=0,look=.06,walkKey=0,orbiting=false,figures=true,manual=false,rate=1,ready=false,disposed=false,fast=innerWidth<700,rateLimit=0,prevShadow=0;
  let cpu,looking=false,refine=false,low=false,boards=false,gl=null,fence=null,armed=false;
@@ -10,12 +10,36 @@ async function boot05(OrbitControls,RoomEnvironment){
  const select=(s)=>{for(let el of $('strip').children)el.classList.toggle('on',el.dataset.id===s[0]);const el=$('strip').querySelector('.on');if(el){let div=$('strip');div.scrollLeft=el.offsetLeft-div.clientWidth/2+el.offsetWidth/2} $('caption').textContent=s[1];$('counter').textContent=String(shots.indexOf(s)+1).padStart(2,'0')+' / '+shots.length};
  for(const s of shots){let b=document.createElement('button');b.dataset.id=s[0];b.title=s[1];let img=new Image();img.alt='';img.loading='lazy';img.src=frame(s[0]);let label=document.createElement('span');label.textContent=s[1];b.append(img,label);b.onclick=()=>choose(s[0]);$('strip').append(b)}
  $('strip').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))$('strip').scrollLeft+=e.deltaY};
+ let proof=false,proofId='hero';
+ const studyIds=['hero','forge','detail'];
+ function closeProof(){
+   if(!proof)return;
+   for(const id of ['header','controls','dock','view','restore'])$(id).inert=false;
+   proof=false;$('proof').hidden=true;film(false);changed=true;stamp=performance.now();
+   $('film').focus({preventScroll:true})
+ }
+ function openProof(i){
+   if(mode!=='view')return;
+   for(const id of ['header','controls','dock','view','restore'])$(id).inert=true;
+   proof=true;proofId=studyIds[i];film(true);
+   $('proof').hidden=false;$('mix').value=100;$('comparison').style.setProperty('--split','100%');
+   $('filmNote').textContent='正在载入同机位静帧…';
+   $('filmImage').onload=()=>{$('filmNote').textContent='拖动滑块，对照软件三维预览和 Blender 离线渲染。'};
+   $('filmImage').onerror=()=>{$('filmNote').textContent='该静帧未能加载，请返回三维查看。'};
+   $('liveImage').src=frame(proofId);$('filmImage').src=window.FILM05?.[proofId]||'film/'+proofId+'.webp?r=30';
+   for(let j=0;j<3;j++)$('film'+j).classList.toggle('on',i===j);
+   $('film'+i).focus({preventScroll:true})
+ }
+ $('film').onclick=()=>openProof(Math.max(0,studyIds.indexOf(active)));
+ for(let i=0;i<3;i++)$('film'+i).onclick=()=>openProof(i);
+ $('filmExit').onclick=closeProof;
+ $('mix').oninput=()=>{$('comparison').style.setProperty('--split',$('mix').value+'%')};
  const step=n=>choose(shots[(shots.findIndex(s=>s[0]===active)+n+shots.length)%shots.length][0]);
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
  const delay=()=>new Promise(r=>requestAnimationFrame(()=>r()));
  const button=(id,label,active=false,disabled=false)=>({id,label,type:'button',active,disabled});
  function snapshot(){
-  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=20'})),activeCamera:active,cameraModified:manual,
+  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=30'})),activeCamera:active,cameraModified:manual,
    groups:boards?[
     {id:'route',label:'分镜模式',items:[button('tour:start','剧情排演'),button('tour:trial','接力挑战'),button('tour:exit','返回机位'),{type:'info',label:'WebGL 2 不可用。当前以机位图显示，判断仍采用三维位置。'}]}
    ]:world?[
@@ -24,15 +48,16 @@ async function boot05(OrbitControls,RoomEnvironment){
    {id:'route',label:'分段排演',items:[4,5,6,8,9,10,12,13,14,16,17,18,19,20,21,22,23].map(i=>button('tour:'+i,acts[i][0],mode==='rehearse'&&phase===i))},
    {id:'space',label:'空间与道具',items:[button('space:people',figures?'隐藏排演人物':'显示排演人物',figures),...['tub','chair','doors','detail','load','socket','mark'].map(x=>button('shot:'+x,preset(x)[1],active===x)),{type:'info',label:'三条试车道相隔 9 米。桥口净跨 7 米。终点经装载台进入 8 米宽中央塔坡，升高 8 米。'}]},
    {id:'settings',label:'显示',items:[button('quality',fast?'切换精细画面':'切换流畅画面'),button('home','重置当前机位'),{type:'info',label:'拖动环视，右键平移，滚轮缩放。H 隐藏界面。独立排演与挑战使用同一组空间和道具。'}]}
-   ]:[],readout:{mode,clock:format(world?.state?.now||0),phase:acts[phase][0]},nativePanel:{available:false,open:false}}
+   ]:[],readout:{mode,clock:clock05(),phase:acts[phase][0]},nativePanel:{available:false,open:false}}
  }
  function invoke(id){
+  closeProof();
   let [cmd,arg]=id.split(':');
   if(!world||boards&&!['tour','shot','home'].includes(cmd)||boards&&arg==='walk')return false;
   if(cmd==='light'){light=arg;$('light').value=arg;lights.set(light);changed=true}
   else if(cmd==='shot')choose(arg);
   else if(cmd==='tour'){
-   if(arg==='trial')startTrial();else if(arg==='walk')walk();else if(arg==='exit')show(active);else if(arg==='plan')show('plan');else rehearse(Number(arg)||0)
+   if(arg==='trial')startTrial();else if(arg==='walk')walk();else if(arg==='exit')show(active);else if(arg==='plan')choose('plan');else rehearse(Number(arg)||0)
   }else if(id==='space:people'){figures=!figures;world.figures=figures;apply();changed=true}
   else if(id==='quality'){fast=!fast;resize()}
   else if(id==='home')choose(active);else return false;
@@ -63,6 +88,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    poseCamera(V(...a[2]),V(...a[3]),a[4],true)
  }
  function choose(id){
+   closeProof();
    if(!world||mode==='walk'||mode==='view')return show(id);
    direct(id,false);manual=true;panel(true);return true
  }
@@ -165,17 +191,27 @@ async function boot05(OrbitControls,RoomEnvironment){
    document.body.classList.toggle('ep05-action',v);
    if(embedded)try{parent.document.body.classList.toggle('ep05-action',v)}catch{}
  }
+ function clock05(s=trial?.status()){
+   if(!s)return format(world?.state?.now||0);
+   return phase===0&&s.running?'准备 '+Math.ceil((1-u)*10):format(s.elapsed)+' / 30:00'
+ }
+ function pause05(){
+   if(!play&&phase===23&&u>=1){rehearse(0);return}
+   play=!play;stamp=performance.now();
+   if(!play){darkUntil=0;$('black').hidden=true;changed=true}
+   panel(true)
+ }
  function panel(force=false){
    let s=trial?.status(),key=[mode,phase,play,rate,manual,s?.mask,s?.running,s?.result,s?.k,trialMsg].join('-');
    if(mode==='rehearse'||mode==='trial'){
-    let clock=mode==='trial'?(phase===0&&s.running?'准备 '+Math.ceil((1-u)*10):format(s.elapsed)+' / 30:00'):format(world.state.now);
+    let clock=clock05(s);
     if($('clock').textContent!==clock)$('clock').textContent=clock;
     if(mode==='rehearse')$('seek').value=(phase+u)*100
    }
    if(key===batch&&!force)return;batch=key;
    film(!manual&&(mode==='rehearse'&&play||mode==='trial'&&!!s?.running));
    const busy=mode!=='view';$('controls').classList.toggle('busy',busy);
-   for(let n of ['watch','trial','walk'])$(n).hidden=busy||boards&&n==='walk';
+   for(let n of ['watch','trial','walk','film'])$(n).hidden=busy||boards&&n==='walk';
    $('meter').hidden=!busy||mode==='walk';$('walkRow').hidden=mode!=='walk';
    if(!busy||mode==='walk')return;
    let k=s?.k??phase;
@@ -190,7 +226,7 @@ async function boot05(OrbitControls,RoomEnvironment){
      ['浴缸托架','轮椅低刹','柜门铰销'].forEach((n,i)=>add(s.mask&(1<<i)?n+' ✓':n,()=>{trial.take(i);phase=2;u=0;apply();actionCamera();panel(true)},'',!!(s.mask&(1<<i))))
     }else add(acts[k][2],act,'accent')
    }else{
-    add(play?'暂停':'继续',()=>{play=!play;if(!play)darkUntil=0;panel(true)},'accent');
+    add(play?'暂停':phase===23&&u>=1?'重新排演':'继续',pause05,'accent');
     add('前一段',()=>setTime(Math.max(0,phase-1)));
     add('下一段',()=>setTime(Math.min(23,phase+1)));
     add(rate+'×',()=>{rate=rate===1?2:rate===2?.5:1;panel(true)});
@@ -263,6 +299,10 @@ async function boot05(OrbitControls,RoomEnvironment){
     const surface=document.createElement('canvas');surface.id='raster';surface.setAttribute('aria-hidden','true');
     canvas.before(surface);cpu=raster05(surface);canvas.style.opacity='0';
     low=fast=true;fence=null;gl=null;
+    scene.traverse(o=>{
+     if(o.isSprite&&o.userData.vapour)o.visible=true;
+     if(o.userData.volume)o.visible=false
+    });
     lights??={set(){},dispose(){}};
     $('fallbackNote').hidden=false;$('fallbackNote').textContent='兼容三维 · 移动时降低分辨率';
     resize();changed=true
@@ -274,6 +314,8 @@ async function boot05(OrbitControls,RoomEnvironment){
     const at=mode==='walk'?cam.getWorldDirection(V()).multiplyScalar(9).add(cam.position):ctrl.target;
     cpu.render(scene,cam,at,light,moving,fast,onMap);refine=moving
    }else{
+    lights.vapour?.(cam,moving||fast,onMap);
+    if(!moving&&!onMap&&!fast)lights.capture?.(ctrl.target);
     lights.sky.position.copy(cam.position);renderer.render(scene,cam);
     if(low&&gl?.fenceSync&&!fence){fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
    }
@@ -284,6 +326,12 @@ async function boot05(OrbitControls,RoomEnvironment){
   changed=false
  }
  function capture(){
+  if(proof){
+   const src=$('filmImage'),base=$('liveImage');if(!src.naturalWidth||!base.naturalWidth)return null;
+   const c=document.createElement('canvas');c.width=src.naturalWidth;c.height=src.naturalHeight;
+   const cx=c.getContext('2d');cx.drawImage(base,0,0,c.width,c.height);cx.beginPath();
+   cx.rect(0,0,c.width*Number($('mix').value)/100,c.height);cx.clip();cx.drawImage(src,0,0);return c.toDataURL('image/png')
+  }
   if(!world||boards)return null;
   if(!cpu)renderer.shadowMap.needsUpdate=true;
   draw();return boards?null:(cpu?.surface||canvas).toDataURL('image/png')
@@ -291,7 +339,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  function tick(now){
   if(disposed)return;
   requestAnimationFrame(tick);
-  if(document.hidden){stamp=now;return}
+  if(document.hidden||proof){stamp=now;return}
   if(darkUntil){
    if(now>=darkUntil){darkUntil=0;rehearse(23)}
    else if(now>=darkUntil-2200)$('black').hidden=false
@@ -336,12 +384,12 @@ async function boot05(OrbitControls,RoomEnvironment){
    canvas.addEventListener('pointermove',e=>{if(!drag||mode!=='walk')return;yaw-=(e.clientX-drag[0])*.006;look=clamp05(look+(e.clientY-drag[1])*.006,-1.2,1.25);drag=[e.clientX,e.clientY]});
    canvas.addEventListener('lostpointercapture',()=>{drag=null;looking=false;changed=true});
    window.addEventListener('keydown',e=>{
-    const k=e.key.toLowerCase();if(e.target.matches('input,select')||e.ctrlKey||e.metaKey)return;
+    const k=e.key.toLowerCase();if(proof){if(k==='escape')closeProof();return}if(e.target.matches('input,select')||e.ctrlKey||e.metaKey)return;
     if(mode==='walk')keyDown.add(k);
     if(e.repeat)return;
     if(k==='escape')show(active);if(k==='h'&&!embedded)clean(!document.body.classList.contains('clean'));
     if(mode==='view'&&k.startsWith('arrow'))step(k==='arrowleft'||k==='arrowup'?-1:1);
-    if(k===' '&&!e.target.matches('button')){e.preventDefault();if(mode==='rehearse'){play=!play;panel(true)}else if(mode==='trial')act();else if(mode==='view')rehearse()}
+    if(k===' '&&!e.target.matches('button')){e.preventDefault();if(mode==='rehearse'){pause05()}else if(mode==='trial')act();else if(mode==='view')rehearse()}
    });window.addEventListener('keyup',e=>keyDown.delete(e.key.toLowerCase()));
    window.addEventListener('blur',()=>{keyDown.clear();walkKey=0});
    if(embedded)try{let sync=()=>clean(['clean','is-clean','studio-clean'].some(n=>parent.document.body.classList.contains(n)));new MutationObserver(sync).observe(parent.document.body,{attributes:true,attributeFilter:['class']});sync()}catch{}
@@ -366,7 +414,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  try{
   scene=new T.Scene();cam=new T.PerspectiveCamera(52,innerWidth/innerHeight,.04,1150);
   try{
-   renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+   renderer=new T.WebGLRenderer({canvas,antialias:!fast,alpha:false,powerPreference:'high-performance'});
    gl=renderer.getContext?.();
    const info=gl?.getExtension?.('WEBGL_debug_renderer_info');
    low=!!info&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render|softpipe/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
@@ -376,6 +424,7 @@ async function boot05(OrbitControls,RoomEnvironment){
   $('loadMsg').textContent='正在铺设高架赛道与动力塔…';await delay();
   initMat05();world=stage05(scene);map=overlay();
   if(low&&!cpu&&!boards)lightMaterials05(scene);
+  else if(!cpu&&!boards)lights.install?.();
   lights??={set(){},dispose(){}};
   ctrl=new OrbitControls(cam,canvas);ctrl.enableDamping=false;ctrl.minDistance=.23;ctrl.maxDistance=439;ctrl.maxPolarAngle=Math.PI*.59;ctrl.zoomSpeed=.85;
   ctrl.addEventListener('start',()=>{orbiting=true;manual=true;panel(true)});ctrl.addEventListener('change',()=>changed=true);ctrl.addEventListener('end',()=>orbiting=false);
