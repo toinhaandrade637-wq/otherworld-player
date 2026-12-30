@@ -27,7 +27,7 @@ function cameraAt(s){
  // Keep the floor-level perspective while avoiding the ultra-wide stretch
  // that made the giant cat's chest and forelegs read as a long deformed body.
  // This is still below a human eye line, with a restrained documentary lens.
- return {pos:[X-.004,.075,z],at:[X,.075+.46*(z-Z+.11),Z-.11],fov:64.5};
+ return {pos:[X-.004,.090,z+.082],at:[X,.090+.44*(z-Z+.11),Z-.11],fov:60};
 }
 function fitOut(T,world,view,TX){
  const room=world.root;
