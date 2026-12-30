@@ -69,7 +69,7 @@ export function addFace(c,head){
  const f=c.female,i=c.id,[jaw,ch,ex,tilt,ap,ns,ny,mw,sm,pitch,by]=prop[i]
  h.userData.chin=[.936,.913,.898,.914,.95,.951,.971,.994][i]
  const skin=C(c.skin),flush=C(0xb4584d)
- const tissue=mat('肤色 • 耳廓',.69),skinMat=mat('肤色 • '+c.name,.7)
+ const tissue=mat('肤色 • 耳廓',.60),skinMat=mat('肤色 • '+c.name,.58)
  tissue.map=detailSample(1)
  skinMat.map=tintMap(i)
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
