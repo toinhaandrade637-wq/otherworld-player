@@ -186,11 +186,19 @@
       "file": "stills/mBasin.webp"
     }
   ],
+  "water": {
+    "revision": "R6",
+    "method": "程序水面。静态口鼻坐标、瀑布局部落水线、展厅地面碰撞后的位移。",
+    "inspiration": "https://github.com/jackspiluttini/film-river/tree/3a746470bf3ce5f3f45e2d4328446d57115f8795",
+    "source": "项目自写着色器。无外部水体文件或影片素材。",
+    "poolDepthM": 0.235,
+    "fallback": "按灯位估算高光，跳过展厅镜面渲染。"
+  },
   "files": [
     {
       "path": "README.md",
-      "bytes": 10806,
-      "sha256": "104be427926f07142b57fda7c5ee2623fd788e847c3b174cb0c6c7bf59e1e49c",
+      "bytes": 13034,
+      "sha256": "79e45532345652cfc060ae5c475ef0239ff77f02d9523f69d59afc58866c65a1",
       "kind": "使用与空间说明"
     },
     {
@@ -219,8 +227,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 4515,
-      "sha256": "8e041593f6dfe02b98c9e34911f70c52aa476bf5cfd89d9760b0fd48db601123",
+      "bytes": 6595,
+      "sha256": "0558a21f82b08bd5e10fa43752d7d18d9d14bd63769eab08c82bd5464ea1f7c9",
       "kind": "路线复测"
     },
     {
@@ -255,14 +263,14 @@
     },
     {
       "path": "garden.js",
-      "bytes": 40523,
-      "sha256": "c1be47edab6874e88d5913be3c0fdc0353f1f1d0d9bdebd10e6c386a242cdcbb",
+      "bytes": 43414,
+      "sha256": "23c26ead0035716100414c0a074f381992cc203f826313eba519c9851b2a1cef",
       "kind": "场景源码"
     },
     {
       "path": "index.html",
       "bytes": 5669,
-      "sha256": "09df319185384cefb87dd2c4d1bd5da1edf9b3a032074a80a4733a527adb6bfb",
+      "sha256": "6eb699441bd14bf7e4bab9b5b14c9327e99b63814ded467bd14db5c5e7662df1",
       "kind": "运行入口"
     },
     {
@@ -279,14 +287,14 @@
     },
     {
       "path": "main.js",
-      "bytes": 27566,
-      "sha256": "e575264be201d7d0acf53de91cb04c19c32d19a4c652c4e0bdf5e4a9d28df942",
+      "bytes": 28075,
+      "sha256": "17310074d0dd42d56300b81358cd63de764d3c480b877704bf4beb2d94485d90",
       "kind": "场景源码"
     },
     {
       "path": "museum.js",
-      "bytes": 37723,
-      "sha256": "ccda3cbbf86331c5c0c5e2a2b5f86ac70064abf47534f2e9e9c57e43b53c92fb",
+      "bytes": 40585,
+      "sha256": "2b61fedd9c115a0369c3eb3f0e3269b9d8512d4376db8304d8dd377bf53d0268",
       "kind": "场景源码"
     },
     {
@@ -417,8 +425,8 @@
     },
     {
       "path": "stills/gDeer.webp",
-      "bytes": 9234,
-      "sha256": "8edcf834d870f8b7e36164c460f58fe5a96d72acd0e249453899d228fc6c9316",
+      "bytes": 10250,
+      "sha256": "9a8453950c6427ea7c3be21c13ac95cf927dda7909addbb9c727caa7012878cc",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -447,8 +455,8 @@
     },
     {
       "path": "stills/gMountain.webp",
-      "bytes": 11398,
-      "sha256": "81ec31ff06f8bbacdbd9eb818d6f4d60de9bddb9b880886dfe15227ebe3bf17b",
+      "bytes": 12756,
+      "sha256": "e423ccdcb63bd3f2102999d1459dd2ac6ad159603a5fab8d015c94a17da38fb0",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -489,8 +497,8 @@
     },
     {
       "path": "stills/mBasin.webp",
-      "bytes": 10590,
-      "sha256": "8c2bc2992935fcfd45b0ef390e366d9f75a321a218a32ed6e9c007c473f64a18",
+      "bytes": 11824,
+      "sha256": "d20a6547c9fd4e5a5b151348e977858d861739ec1446b41c146495650765f6a6",
       "kind": "WebGL 实景截帧"
     },
     {

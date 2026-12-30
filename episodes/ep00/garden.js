@@ -421,8 +421,14 @@ export function build(K) {
     tube(sky,brass,path,.062,90,5)
   }
   const ridge=(a)=>12.9+2*S(8*a)+1.9*S(17*a)+1.4*S(26*a)+4*Math.max(0,-C(2*a))
+  // Reserve the wet channel in the rock face outside the gallery. Local
+  // +Z follows the spill towards the island, tangent +X along the lip.
+  const channel=.522
+  const waterfall=group(sky,-22.68*S(channel),0,-22.68*C(channel),channel)
   const crag=(a,t,rough=0)=>{
-    const d=22.25+t*(2.8+S(13*a))+1.22*S(7*a)+.48*S(32*a+t)+.2*S(77*a)+rough
+    let d=22.25+t*(2.8+S(13*a))+1.22*S(7*a)+.48*S(32*a+t)+.2*S(77*a)+rough
+    const width=A(a-p-channel)
+    if(width<.155)d+=Math.max(0,23.69-d)*Math.min(1,(.155-width)*20)
     return [S(a)*d,t*(ridge(a)+.4*S(85*a))-.56,C(a)*d]
   }
   surface(sky,rocks[0],264,32,(u,t)=>crag(.92+(tau-1.84)*u,t,rnd()*.52),14,7)
@@ -460,6 +466,10 @@ export function build(K) {
     const a=range(1,tau-1),h=rnd()
     let [x,y,z]=crag(a,h,-.26)
     const r=range(.41,1.61),l=range(.88,3.32)
+    if(A(a-p-channel)<.127&&y<9.8){
+      const d=Math.max(22.95+1.02*r,H(x,z))
+      x=d*S(a);z=d*C(a)
+    }
     boulder(sky,x,y,z,r,l)
     if(i%2===0)stoneClusters.push([x,y+l*.8,z,r*1.3])
   }
@@ -545,13 +555,15 @@ export function build(K) {
   crown(.35,9.53,.16,2.75,292,.46)
   for(const [x,y,z,r] of stoneClusters)crown(x,y,z,r,15,.32)
   for(let i=0;i<184;i++){
-    const a=range(.95,tau-.95),r=range(21.25,23.5),x=S(a)*r,z=C(a)*r
-    const w=range(.54,1.93)
+    // Keep the shoreline scatter behind the lip too. Preserve the seed
+    // sequence so this small clearing does not rearrange the rest of the garden.
+    const a=range(.95,tau-.95),r0=range(21.25,23.5),w=range(.54,1.93)
+    const r=A(a-p-channel)<.165?Math.max(r0,22.95+1.18*w):r0,x=S(a)*r,z=C(a)*r
     boulder(sky,x,.02,z,w,w*range(.65,1.65))
     crown(x,w,z,w,21,.34)
   }
   for(let i=0;i<24;i++){
-    const a=range(.93,tau-.93),r=range(21.7,23.1),x=S(a)*r,z=C(a)*r
+    const a=range(.93,tau-.93),r=range(21.7,23.1)+(A(a-p-channel)<.135?2.2:0),x=S(a)*r,z=C(a)*r
     const h=range(5.5,10.4)
     branch(sky,[[x,0,z],[x-.27,h*.61,z+.04],[x*.97,h*.73,z*.97],[x*.91,h,z*.91]],.36,.06)
     crown(x*.91,h,z*.91,range(2.48,3.8),95,.29)
@@ -614,7 +626,7 @@ export function build(K) {
   branch(buck,[[-.28,.97,0],[-.497,.821,.022],[-.755,.523,.027],[-.963,.367,0]],.257,.122,coat,12,8)
   ball(buck,coat,-1.016,.285,.018,.176,.151,.143)
   rod(buck,coat,[-1.028,.27,0],[-1.212,.042,.051],.132,.063,16)
-  ball(buck,hoof,-1.226,.039,.052,.066,.042,.065)
+  const muzzle=ball(buck,hoof,-1.226,.034,.052,.066,.042,.065)
   for(const s of [-1,1]){
     ball(buck,eye,-1.11,.29,.016+.119*s,.023,.025,.012)
     const ear=ball(buck,coat,-.961,.404,.018+.137*s,.051,.134,.022)
@@ -685,36 +697,85 @@ export function build(K) {
     }
   })
   fallTex.wrapT=T.RepeatWrapping
-  const fall=new T.MeshBasicMaterial({map:fallTex,transparent:true,opacity:.71,depthWrite:false,side:T.DoubleSide})
+  const fall=new T.MeshBasicMaterial({map:fallTex,transparent:true,opacity:.63,depthWrite:false,side:T.DoubleSide})
   fall.forceSinglePass=true
-  const waterfall=group(sky,-10.36,0,-20.4,-.12)
+  waterfall.updateMatrix()
   for(let i=0;i<9;i++){
     const x=(i-4)*.42,l=range(9.6,12.3)
-    surface(waterfall,fall,3,20,(u,t)=>[x+(u-.5)*.61*(1-t*.28),t*l,(1-t**7)*2-.32*S(i+u)+.12*S(t*8+i)],1,3)
-    haze(x-10.77,1,-18.43,4.8,4,.51)
+    surface(waterfall,fall,3,20,(u,t)=>[x+(u-.5)*.61*(1-t*.28),level-.043+(l-level+.043)*t,(1-t**7)*2-.32*S(i+u)+.12*S(t*8+i)],1,3)
+    const mistAt=V(x,.48,2.14).applyMatrix4(waterfall.matrix)
+    haze(mistAt.x,mistAt.y,mistAt.z,2.89,1.43,.164)
   }
   cloudBank(clouds.slice(0,20),0)
   for(let i=20;i<78;i+=10)cloudBank(clouds.slice(i,Math.min(78,i+10)),i)
   cloudBank(clouds.slice(78),78)
   // Oblique clipping of the reflected camera keeps the bridge soffits but rejects submerged walls.
   const mirror=new T.PerspectiveCamera(), target=new T.WebGLRenderTarget(640,384)
-  const waterUniforms={clock,reflected:{value:target?.texture||null},mirrorVP:{value:new T.Matrix4()},valid:{value:0}}
+  buck.updateMatrix()
+  const contact=muzzle.position.clone().applyMatrix4(buck.matrix)
+  const waterUniforms={clock,nozzle:{value:new T.Vector2(contact.x,contact.z)},
+    toSpill:{value:waterfall.matrix.clone().invert()},reflected:{value:target?.texture||null},mirrorVP:{value:new T.Matrix4()},valid:{value:0}}
   const water=new T.ShaderMaterial({
     uniforms:waterUniforms,
-    vertexShader:`varying vec3 vWorld;
-      void main(){vec4 w=modelMatrix*vec4(position,1.);vWorld=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    vertexShader:`varying vec3 vWorld;varying vec2 drink,impact;
+      uniform vec2 nozzle;uniform mat4 toSpill;
+      void main(){
+        vec2 pond=vec2(position.x,-5.6-position.y);
+        drink=pond-nozzle;
+        impact=(toSpill*vec4(pond.x,0.,pond.y,1.)).xz-vec2(0.,2.);
+        vec4 w=modelMatrix*vec4(position,1.);vWorld=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
     fragmentShader:`varying vec3 vWorld;uniform float clock,valid;uniform mat4 mirrorVP;uniform sampler2D reflected;
       float wave(vec2 p){return .26*sin(dot(p,vec2(7.,12.))+clock*1.5)+.22*sin(dot(p,vec2(-4.,8.))-clock*1.8)+.13*cos(p.y*36.+p.x*5.+clock*3.)+.18*sin(p.x*22.+p.y*13.+clock*2.);}
+      varying vec2 drink,impact;
+      float hash21(vec2 p){
+        vec3 h=fract(p.xyx*vec3(.1031,.1030,.0973));
+        h+=dot(h,h.yzx+33.33);return fract((h.x+h.y)*h.z);
+      }
+      float foamNoise(vec2 p){
+        vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),f.x),
+                   mix(hash21(i+vec2(0.,1.)),hash21(i+1.),f.x),f.y);
+      }
       void main(){
         vec2 p=vWorld.xz;vec3 view=normalize(cameraPosition-vWorld);
         float w=wave(p),a=wave(p.yx*1.3+.5);
-        vec3 n=normalize(vec3(.18*w,1.,.18*a));
+        vec2 slope=vec2(w,a);
+        float r=length(drink),foam=0.,glaze=0.;
+        float px=length(fwidth(drink));
+        if(r<1.31){
+          // A train of capillary ripples generated at the muzzle. Local XZ
+          // rotates into world XZ with the left wing, including the slope.
+          float packet=cos((r-.46*clock)*8.4);
+          float band=(1.-smoothstep(.18,1.31,r))*smoothstep(.015,.086,r);
+          float phase=47.*(r-.48*clock)+.42*w+.25*a;
+          float ripple=(sin(phase)+.29*sin(phase*1.6+.94))*(.62+.38*packet);
+          ripple*=band*(1.-smoothstep(.026,.116,px));
+          slope=slope*(1.-.64*band)+1.46*ripple*vec2(drink.y,-drink.x)/max(r,.006);
+          glaze=max(0.,ripple)*(.51+.24*w);
+        }
+        // The impact line is local to the falling sheet. Strand breakup drifts
+        // away from it into the pool and fades before reaching the masonry.
+        if(abs(impact.x)<2.85 && abs(impact.y)<1.62){
+          vec2 q=impact;
+          q.y+=.22*sin(q.x*2.39+4.4)+.06*w;
+          float side=1.-smoothstep(1.52,2.84,abs(q.x));
+          float band=side*(1.-smoothstep(.09,1.37,abs(q.y)));
+          vec2 flow=vec2(q.x+.09*a,q.y-.39*clock+.075*sin(4.*q.x+clock));
+          float f=foamNoise(flow*5.3)*.59+foamNoise(flow*15.7)*.28+foamNoise(flow*41.)*.13;
+          float cell=1.-abs(2.*f-1.);
+          foam=.58*band*smoothstep(.83-.50*band,1.,cell);
+          slope+=band*vec2(sin(42.*f+clock),cos(19.*q.y-7.*clock+4.*a));
+        }
+        vec3 n=normalize(vec3(.18*slope.x,1.,.18*slope.y));
         vec4 clip=mirrorVP*vec4(vWorld,1.);
-        vec2 uv=clip.xy/clip.w*.5+.5+.016*vec2(w,a);
-        vec3 shallow=mix(vec3(.019,.111,.087),vec3(.04,.21,.163),.44+.38*sin(.6*p.x+.4*p.y)+.17*w);
-        vec3 mirrorColor=mix(vec3(.29,.37,.28)*(.69+.23*a+.17*w),texture2D(reflected,clamp(uv,0.,1.)).rgb,valid);
+        vec2 uv=clip.xy/max(.01,clip.w)*.5+.5+.016*slope;
+        vec3 shallow=mix(vec3(.014,.077,.058),vec3(.04,.21,.163),.44+.38*sin(.6*p.x+.4*p.y)+.17*w);
+        vec3 mirrorColor=mix(vec3(.23,.30,.21)*(.69+.23*slope.y+.17*slope.x),texture2D(reflected,clamp(uv,0.,1.)).rgb,valid);
         float coat=.19+.67*pow(1.-clamp(dot(view,n),0.,1.),2.);
         vec3 col=mix(shallow,mirrorColor*vec3(.84,.94,.82),coat);
+        col*=1.-.43*(1.-smoothstep(.02,.112,r));
+        col+=glaze*vec3(.282,.253,.158);
+        col=mix(col,vec3(.64,.77,.69),foam);
         float g=pow(max(0.,dot(reflect(-view,n),normalize(vec3(.44,.31,-.84)))),208.);
         gl_FragColor=vec4(col+g*vec3(3.7,2.75,1.8),1.);
         #include <tonemapping_fragment>
@@ -779,18 +840,12 @@ export function build(K) {
   }
   const halo=horizontal(ring(deck,bead,0,-1.1,0,6.92,.023,128))
   halo.material=new T.MeshBasicMaterial({color:0xffdfa0,transparent:true,opacity:.66,depthWrite:false,blending:T.AdditiveBlending})
-  const ripples=group(buck,-1.215,-.001,.055)
-  for(let i=0;i<3;i++){
-    const wake=horizontal(ring(ripples,new T.MeshBasicMaterial({color:0xbad0c3,transparent:true,opacity:.36,depthWrite:false}),0,.012,0,.11+i*.18,.004,42))
-    wake.userData.live=true
-  }
   const fireflies=[], spark=new T.PointsMaterial({size:.035,color:0xffecad,transparent:true,opacity:.69,depthWrite:false})
   for(let j=0;j<430;j++)fireflies.push(range(-16,16),range(.24,10),range(-17,10))
   const motes=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(fireflies,3)),spark)
   sky.add(motes)
   function tick(t){
     waterUniforms.clock.value=t;fallTex.offset.y=t*.76
-    ripples.children.forEach((o,i)=>o.scale.setScalar((.11+i*.18)*(.94+.19*S(t*1.67-i))))
     motes.rotation.y=t*.006
   }
   const [ox,oy,oz,os]=orbs.filter(v=>v[2]>1).sort((a,b)=>b[2]-a[2])[0]

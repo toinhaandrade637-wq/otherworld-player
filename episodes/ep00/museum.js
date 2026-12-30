@@ -5,6 +5,56 @@ const N=96, rise=.16, pitch=tau/N, D=(N-12)*rise, B=-D, C=-2*D, Z=-40
 function stepY(i){return -D*floor(i/N)-rise*min(N-12,max(0,(i%N)-5))}
 function pol(i,r,y){return [r*sin(i*pitch),y,Z+r*cos(i*pitch)]}
 
+// A pool of local disturbances in the same metre coordinates as the paving.
+// Camera cuts, dry floors and seeks are discontinuities, never footsteps.
+const basinZ=-18.85, halfDepth=13, waterY=.235, slots=8, lifetime=1.65
+export function basinWakes(ground){
+ const marks=new Float32Array(4*slots)
+ let index=0, stride=.09, sign=1, count=0
+ function clear(){marks.fill(0);index=count=0;stride=.09;sign=1}
+ function wet([x,y,z]){
+  return abs(y-C)<.001 && abs(z-basinZ)<=halfDepth && ground(x,z,y)===C
+ }
+ function advance(a,b,dt){
+  if(!wet(b)){clear();return}
+  if(!(dt>0))return
+  let [x,,z]=a
+  const dx=b[0]-x,dz=b[2]-z,dist=hypot(dx,dz)
+  if(dist>1.3){clear();return}
+  for(let i=0;i<marks.length;i+=4){
+   if(!marks[i+3])continue
+   marks[i+2]+=dt
+   if(marks[i+2]>=lifetime)marks[i+3]=0
+  }
+  if(dist<1e-6)return
+  // Clip the entry stride to the wet part of the segment at the sill.
+  let offset=0
+  if(!wet(a)){
+   clear()
+   if(abs(a[1]-C)>.001||z>=basinZ-halfDepth||dz<=0)return
+   offset=dist*(basinZ-halfDepth-z)/dz
+  }
+  const ux=dx/dist,uz=dz/dist
+  for(stride+=offset;stride<=dist+1e-8;stride+=.62){
+   const u=x+stride*ux, v=z+stride*uz
+   let sx=u+sign*.098*uz,sz=v-sign*.098*ux
+   if(!wet([sx,C,sz])){sx=u;sz=v}
+   if(!wet([sx,C,sz]))continue
+   marks[index]=sx;marks[index+1]=basinZ-sz
+   marks[index+2]=dt*Math.max(0,1-stride/dist)
+   marks[index+3]=Math.min(1.22,.64+.18*dist/dt)
+   sign=-sign;count++;index=(index+4)%marks.length
+  }
+  stride-=dist
+ }
+ function report(){
+  let live=0
+  for(let i=3;i<marks.length;i+=4)if(marks[i]>0)live++
+  return {live,count}
+ }
+ return {marks,advance,clear,report}
+}
+
 export function layout(){
 // One walk solver for both directions, including the overlap of the two
 // spiral turns. Reject candidates more than one riser away.
@@ -765,37 +815,64 @@ for(let j=0;j<7;j++)for(const s of sides)box(low,basalt,s*(4.412+.075*j),.073,-1
 
 // A fixed-height mirror camera reflects only geometry in the positive half
 // space of the real waterline. Ripple displacement lives in local metres.
-const sea=.235, mirror=new T.PerspectiveCamera(), matrix=new T.Matrix4()
+const wakes=basinWakes(ground)
+const sea=waterY, mirror=new T.PerspectiveCamera(), matrix=new T.Matrix4()
 let reflection=null
 const waterMat=new T.ShaderMaterial({
- uniforms:{t:{value:0},ref:{value:null},warp:{value:matrix},show:{value:0}},
+ uniforms:{steps:{value:wakes.marks},t:{value:0},ref:{value:null},warp:{value:matrix},show:{value:0}},
  vertexShader:`
  varying vec2 st;
- varying vec4 q;
+ varying vec3 eye;varying vec4 q;
  uniform mat4 warp;
  void main(){
  st=position.xy; vec4 w=modelMatrix*vec4(position,1.);
+ eye=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;
  q=warp*w;gl_Position=projectionMatrix*viewMatrix*w;
  }`,
  fragmentShader:`
- varying vec2 st;varying vec4 q;
+ varying vec2 st;varying vec3 eye;varying vec4 q;
  uniform sampler2D ref;uniform float t,show;
+ uniform vec4 steps[${slots}];
  void main(){
- vec2 d=st-vec2(-2.33,2.05);
- float l=length(d);
  vec2 k=st*vec2(6.,11.);
  float a=sin(k.x+k.y*.62+t)+cos(k.y*1.7+k.x*.18-1.33*t);
  float b=sin(k.y+.42*k.x+1.54*t+cos(k.y*2.+t))+.43*cos(k.x*1.52-k.y*3.+1.6*t);
- vec2 v=vec2(a,b)+sin(l*29.-4.*t)*exp(-.85*l)*5.*d;
+ vec2 v=vec2(a,b);
+ float wake=0.,pixel=length(fwidth(st));
+ for(int i=0;i<${slots};i++){
+   vec4 p=steps[i];
+   if(p.w<=0.)continue;
+   vec2 d=st-p.xy;
+   float r2=dot(d,d);
+   if(r2>6.25)continue;
+   float r=sqrt(max(.00001,r2)),age=p.z;
+   float front=r-(.058+1.46*age)+.011*a;
+   float band=front/(.123+.16*age);
+   float envelope=(1.-smoothstep(.03,${lifetime},age))*p.w*exp(-band*band*1.55);
+   float slope=envelope*sin(front*37.)*(1.-smoothstep(.045,.14,pixel));
+   v+=d/r*(3.6*slope);
+   wake+=max(0.,slope)*(.52+.24*b)+.13*envelope;
+ }
  vec2 uv=q.xy/max(.01,q.w)*.5+.5+vec2(.004,.009)*v;
  vec3 base=vec3(.003,.009,.012)+.0008*(a+b);
  vec3 refl=texture2D(ref,clamp(uv,.003,.997)).rgb;
- gl_FragColor=vec4(base+show*refl*vec3(.66,.73,.74)+pow(clamp(.32*b+.28*a-.13,0.,1.),8.)*.15,1.);
+ // No mirror pass in the light tier. Project the view ray to the virtual
+ // lamp height, then evaluate only the nearest pair of the five arch bays.
+ if(show<.5){
+   vec2 d=st+(st-eye.xy)*(2.485/max(.08,eye.z))+vec2(.52,.95)*v;
+   float row=clamp(floor((9.689-d.y)/5.482+.5),0.,4.);
+   vec2 delta=vec2(abs(d.x)-4.892,d.y-(9.689-row*5.482));
+   float strip=exp(-dot(delta,delta*vec2(3.9,.50)));
+   float fleck=smoothstep(-.35,1.68,v.y+.4*v.x);
+   base+=vec3(.01,.024,.036)*(.92+.22*a+.16*b)+vec3(1.36,.65,.245)*strip*(.11+.89*fleck);
+ }
+ vec3 sheen=vec3(.077,.117,.135)*min(1.,wake);
+ gl_FragColor=vec4(base+show*refl*vec3(.66,.73,.74)+sheen+pow(clamp(.32*v.y+.28*v.x-.13,0.,1.),8.)*.15,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`
 })
-const water=mesh(low,new T.PlaneGeometry(23.4,26),waterMat,0,sea,-18.85);water.rotation.x=-pi/2;water.userData.live=true
+const water=mesh(low,new T.PlaneGeometry(23.4,halfDepth*2),waterMat,0,sea,basinZ);water.rotation.x=-pi/2;water.userData.live=true
 water.onBeforeRender=(renderer,scene,camera)=>{
  const previousTarget=renderer.getRenderTarget()
  if(K.fast||K.eco||scene.overrideMaterial||(previousTarget&&!previousTarget.isBeauty)||!camera.isPerspectiveCamera){waterMat.uniforms.show.value=0;return}
@@ -865,5 +942,5 @@ function tick(t,dt,v){
  }
  cog.rotation.z=-t*.047;waterMat.uniforms.t.value=t;dust.position.set(.083*sin(.319*t),.209*sin(.143*t),0)
 }
-return {root,shots,paths,ground,zone,tick,lamps}
+return {root,shots,paths,ground,zone,tick,lamps,wakes}
 }

@@ -4,13 +4,42 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r5"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r6"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
+import {layout,basinWakes} from './museum.js?v=r6';
 const frame=document.getElementById('frame'),el=document.getElementById('status');
 const check=(v,message)=>{if(!v)throw Error(message)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function checkWater(){
+ const {ground}=layout(),pool=basinWakes(ground);
+ const p=(z,x=0,y=-26.88)=>[x,y,z];
+ pool.advance(p(-32.1),p(-31.9),.1);
+ pool.advance(p(-30,0,0),p(-29.8,0,0),.1);
+ pool.advance(p(-30),p(-30),.1);
+ check(!pool.report().count,'干地、楼上或原地触发水纹');
+ pool.advance(p(-31.9),p(-31.79),.1);
+ check(!pool.report().count,'干地步长计入了第一步');
+ pool.advance(p(-31.79),p(-31.65),.1);
+ check(pool.report().live===1&&Math.abs(pool.marks[1]-12.91)<.001,'入水点偏移');
+ pool.advance(p(-31.65),p(-20),.1);
+ check(!pool.report().count,'跳转时出现连续脚印');
+ function cross(n){
+  pool.clear();
+  for(let j=0;j<n;j++)pool.advance(p(-30+2.4*j/n),p(-30+2.4*(j+1)/n),1.2/n);
+  check(pool.report().count===4&&pool.marks[0]>0&&pool.marks[4]<0,'落脚数或左右交替错误');
+  return pool.marks.slice();
+ }
+ const a=cross(3),b=cross(72);
+ check(a.every((x,i)=>Math.abs(x-b[i])<.0001),'帧间隔改变落脚位置、时刻或力度');
+ for(let j=0;j<18;j++)pool.advance(p(-27.6),p(-27.6),.1);
+ check(pool.report().count===4&&!pool.report().live,'停步后继续生成水纹或未消退');
+ pool.clear();
+ for(let i=0;i<12;i++)pool.advance(p(-30+i*.8),p(-30+(i+1)*.8),.1);
+ check(pool.report().live===8&&pool.report().count>8,'高速导览未复用水纹槽');
+}
 try {
+ checkWater();
  const test=await (await fetch('./navigation.json?v=r3')).json();
  for(let i=0;i<800&&!frame.contentWindow.EP00?.ready;i++)await wait(150);
  const w=frame.contentWindow,api=w.EP00;
@@ -53,6 +82,7 @@ try {
   const seek=w.document.getElementById('seek');
   seek.value=id===1?366:1000;seek.dispatchEvent(new w.Event('input'));
   const now=api.inspect();
+  if(id===2)check(now.wading?.count===0,'拖进度时生成水纹');
   check(now.area===area&&Math.abs(now.feet[1]-y)<.01,'导览层位错误');
   w.document.getElementById('reverse').click();
   check(api.inspect().dir===-1,'折返失败');
@@ -60,8 +90,21 @@ try {
   check(api.inspect().mode==='walk'&&api.inspect().feet.every((f,i)=>f===before[i]),'接手时脚点改变');
   api.setCamera('court');
  }
+ api.setCamera('mBasin');api.invoke('space:walk');
+ const down=code=>w.dispatchEvent(new w.KeyboardEvent('keydown',{code}));
+ const up=code=>w.dispatchEvent(new w.KeyboardEvent('keyup',{code}));
+ down('KeyW');
+ try{
+  for(let i=0;i<180&&!api.inspect().wading?.live;i++)await wait(60);
+  check(api.inspect().wading?.live>0,'展厅实际步行未触水');
+ }finally{up('KeyW')}
+ const n=api.inspect().wading.count;
+ await wait(180);
+ check(api.inspect().wading.count===n,'松键后产生新脚印');
+ api.setCamera('court');
+ check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、画质切换、折返、接手与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、画质切换、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';
 } catch(e) {el.textContent='复测失败 · '+e.message;document.body.dataset.result='fail';console.error(e)}

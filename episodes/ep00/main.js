@@ -115,6 +115,7 @@ function sync(){
 }
 function show(id,instant=true){
  const shot=shots.find(s=>s.key===id);if(!shot)return false;
+ rooms.museum.wakes?.clear();
  endBlocking();ensureRoom(shot.id);active=id;area=shot.id;mode='orbit';keys.clear();drag=null;pause=false;path=null;
  for(const d of ['garden','museum','main']){
   want[d]=0;if(instant){open[d]=0;hall.doors[d](0)}
@@ -207,11 +208,19 @@ function manual(reset=false){
    if(best>3)notify('已移到这个机位附近的可行走地面')
   }
   yaw=Math.atan2(-aim.x,-aim.z);pitch=clamp(Math.asin(aim.y),-.65,.52);
+  if(active==='mBasin'&&!modified){
+   pitch=-1.03;notify('后退一两步，停下看水纹散开。拖动画面可抬头。');
+  }
  }else{
   const aim=camera.getWorldDirection(new T.Vector3());yaw=Math.atan2(-aim.x,-aim.z);pitch=Math.asin(aim.y);
  }
  const handoff=mode==='tour';
- mode='walk';area=sector(feet[0]);ensureRoom(area);path=null;want.main=0;eye=feet[1]+1.63;autoDoors(!handoff&&occupied(feet)&&Math.abs(feet[0])>10.35&&Math.abs(feet[0])<13.65);keys.clear();walk(0);layout();sync();focus();return true;
+ mode='walk';pause=false;area=sector(feet[0]);ensureRoom(area);path=null;want.main=0;eye=feet[1]+1.63;autoDoors(!handoff&&occupied(feet)&&Math.abs(feet[0])>10.35&&Math.abs(feet[0])<13.65);keys.clear();walk(0);layout();sync();focus();return true;
+}
+function disturb(from,to,dt){
+ const wakes=rooms.museum.wakes;
+ if(!wakes||dt<=0||area!=='museum')return;
+ wakes.advance(local('museum',from),local('museum',to),dt);
 }
 function walk(dt){
  const down=(a,b)=>+(keys.has(a)||keys.has(b));
@@ -220,12 +229,15 @@ function walk(dt){
  autoDoors();
  const dx=(Math.cos(yaw)*strafe-Math.sin(yaw)*forward)*speed,dz=(-Math.sin(yaw)*strafe-Math.cos(yaw)*forward)*speed;
  const next=travel(rooms,feet,dx,dz,open);
+ disturb(feet,next,dt);
  eye+=(next[1]+1.63-eye)*(1-Math.exp(-dt*13));
  if(forward||strafe||Math.abs(eye-next[1]-1.63)>.001)dirty=true;
  feet=next;area=sector(feet[0]);camera.position.set(feet[0],eye,feet[2]);camera.rotation.set(pitch,yaw,0,'YXZ');
 }
-function tourPose(snap=false){
+function tourPose(snap=false,dt=0){
+ const before=feet;
  feet=path.at(metres);area=sector(feet[0]);ensureRoom(area);autoDoors(snap);
+ if(snap)rooms.museum.wakes?.clear();else disturb(before,feet,dt);
  const a=path.at(metres-dir*.95),b=path.at(metres+dir*2.02),next=path.at(metres+dir*.25),last=path.at(metres-dir*.25);
  const y=1.63+.5*feet[1]+.25*(last[1]+next[1]);camera.position.set(feet[0],y,feet[2]);
  const x=b[0]-a[0],z=b[2]-a[2],d=Math.hypot(x,z)||1;
@@ -310,7 +322,7 @@ function tick(now){
   const ahead=path.at(target),distance=Math.abs(Math.abs(ahead[0])-11);
   const waiting=gateAt(ahead)&&distance<(Math.abs(ahead[0])>11?3.6:2.55)&&open[portal]<.997;
   if(!waiting)metres=target;
-  tourPose();
+  tourPose(false,dt);
   if((dir>0&&metres===path.length)||(dir<0&&!metres)){pause=true;sync();notify('已抵达 · 可折返或接手步行')}
  }else if(mode==='walk')walk(dt);
  updateRig(K.fast?Math.min(.32,elapsed):dt);
@@ -419,7 +431,7 @@ function snapshot(){
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
+ inspect:()=>({active,area,mode,wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
  __OWCapture:{kind:'ep00',ready:()=>isReady,capture}});
