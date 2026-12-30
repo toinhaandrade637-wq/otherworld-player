@@ -1,8 +1,10 @@
-# EP01 巨人住宅 · 三厘米视角 R25（在制）
+# EP01 巨人住宅 · 三厘米视角 R40（在制）
 
-## R36 猫脸、身体与肢体反扭修复
+## R40 质感猫脸与巨人镜头修复
 
-默认狸花猫入口现使用 R36 版本的四肢解算。此前静止机位也会重复运行前掌与四腿地面 CCD，短腕骨可能翻到相反肘面，造成脚掌、前肢和后肢局部折叠。当前改为带肘部极点的两段式极点 IK，静止机位保留原生 idle 姿态，接触与行走仍使用实际蒙皮表面测量。默认脸型使用平衡后的 R22 轮廓，胡须根点与凝视中心保持同一脸型坐标，默认身体使用原生 idle。V37 原始歪脸可用 `?catFace=natural` 对照，旧导演身体姿态可用 `?catPose=director`，尾端拉形可用 `?catTail=sculpt`。
+默认狸花猫入口现使用 R40 版本的四肢解算。此前静止机位也会重复运行前掌与四腿地面 CCD，短腕骨可能翻到相反肘面，造成脚掌、前肢和后肢局部折叠。当前改为带肘部极点的两段式极点 IK，静止机位保留原生 idle 姿态，接触与行走仍使用实际蒙皮表面测量。默认脸型使用平衡后的 R22 轮廓，胡须根点与凝视中心保持同一脸型坐标，默认身体使用原生 idle。V37 原始歪脸可用 `?catFace=natural` 对照，旧导演身体姿态可用 `?catPose=director`，尾端拉形可用 `?catTail=sculpt`。
+
+R40 还把雕刻脸的凝视中点重新映射到双角膜实际中点，收紧近景眼球光学孔径，并把冷开巨人镜头调整为低机位中长焦，减少胸腔和前腿的透视拉伸。加载封面已换成自然侧听全身镜头。
 
 已通过 `v6/tests/cat-anti-twist-native.mjs`、`cat-natural-silhouette-native.mjs`、`tabby-face.mjs`、`tabby-life-native.mjs`、`tabby_domestic_native.mjs`、`tabby-arc.mjs`、`cat_walk_support_native.mjs`、`src/story_test.js` 和 `src/space_test.js`。这组原生检查不能替代真实浏览器 GPU 画面验收，近景仍需观察耳、脸、毛发和脚掌在连续帧中的外观。
 
