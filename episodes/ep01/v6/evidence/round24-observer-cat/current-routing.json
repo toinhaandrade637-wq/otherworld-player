@@ -1,0 +1,257 @@
+{
+  "scope": "Exact scoped production story-play handler and route item disabled expression extracted; mocked UI only. No actual live game state or browser.",
+  "storyPlay": [
+    {
+      "mode": "micro",
+      "live": false,
+      "calls": [
+        "stop"
+      ],
+      "storyPlaying": true,
+      "storyMode": true,
+      "text": "⏸ 暂停"
+    },
+    {
+      "mode": "human",
+      "live": false,
+      "calls": [],
+      "storyPlaying": true,
+      "storyMode": true,
+      "text": "⏸ 暂停"
+    },
+    {
+      "mode": "micro",
+      "live": true,
+      "calls": [],
+      "storyPlaying": false,
+      "storyMode": false,
+      "text": "▶ 播放场次"
+    }
+  ],
+  "rows": [
+    {
+      "k": "start",
+      "liveMode": false,
+      "opt": false,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": false,
+      "opt": false,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "stop",
+      "liveMode": false,
+      "opt": false,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "forward",
+      "liveMode": false,
+      "opt": false,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "start",
+      "liveMode": false,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": false,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "stop",
+      "liveMode": false,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "forward",
+      "liveMode": false,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "start",
+      "liveMode": false,
+      "opt": true,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": false,
+      "opt": true,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "stop",
+      "liveMode": false,
+      "opt": true,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "forward",
+      "liveMode": false,
+      "opt": true,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "start",
+      "liveMode": false,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": false,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "stop",
+      "liveMode": false,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "forward",
+      "liveMode": false,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "start",
+      "liveMode": true,
+      "opt": false,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": true,
+      "opt": false,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "stop",
+      "liveMode": true,
+      "opt": false,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "forward",
+      "liveMode": true,
+      "opt": false,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "start",
+      "liveMode": true,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": true,
+      "opt": false,
+      "active": true,
+      "disabled": true
+    },
+    {
+      "k": "stop",
+      "liveMode": true,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "forward",
+      "liveMode": true,
+      "opt": false,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "start",
+      "liveMode": true,
+      "opt": true,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": true,
+      "opt": true,
+      "active": false,
+      "disabled": false
+    },
+    {
+      "k": "stop",
+      "liveMode": true,
+      "opt": true,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "forward",
+      "liveMode": true,
+      "opt": true,
+      "active": false,
+      "disabled": true
+    },
+    {
+      "k": "start",
+      "liveMode": true,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "micro",
+      "liveMode": true,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "stop",
+      "liveMode": true,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    },
+    {
+      "k": "forward",
+      "liveMode": true,
+      "opt": true,
+      "active": true,
+      "disabled": false
+    }
+  ]
+}

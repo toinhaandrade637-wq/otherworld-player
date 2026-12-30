@@ -10,7 +10,7 @@ function widget(){return {hidden:true,attrs:{'aria-pressed':'false'},textContent
 const els={walkReadout:widget(),walkQuick:widget(),walkQuickPad:widget()};
 const arrows=['forward','left','back','right'].map(dir=>Object.assign(widget(),{dataset:{walkQuick:dir}}));
 let calls=[],collapsed=false,active=false,mode='human',allow=true;
-const ctx={$:id=>els[id],walkView:{get active(){return active},state(){return {active,mode,p:[0,0],speed:1,locked:false,lastStop:''}}},document:{body:{classList:{add(v){assert.equal(v,'collapsed');collapsed=true}}},querySelectorAll(s){assert.equal(s,'[data-walk-quick]');return arrows}},walkCommand(id){calls.push(id);if(id==='start'){if(!allow)return false;active=true;mode='human'}else if(id==='stop')active=false;return true}};
+const ctx={liveMode:false,observerCatLiveOptIn:false,$:id=>els[id],walkView:{get active(){return active},state(){return {active,mode,p:[0,0],speed:1,locked:false,lastStop:''}}},document:{body:{classList:{add(v){assert.equal(v,'collapsed');collapsed=true}}},querySelectorAll(s){assert.equal(s,'[data-walk-quick]');return arrows}},walkCommand(id){calls.push(id);if(id==='start'){if(!allow)return false;active=true;mode='human'}else if(id==='stop')active=false;return true}};
 vm.createContext(ctx);vm.runInContext(refresh+'\n'+bindings.join('\n'),ctx);
 ctx.refreshWalk();assert.equal(els.walkQuickPad.hidden,true);
 allow=false;els.walkQuick.click();assert.equal(collapsed,false);assert.equal(active,false);

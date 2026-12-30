@@ -1,8 +1,12 @@
-# EP01 巨人住宅 · 三厘米视角 R23（在制）
+# EP01 巨人住宅 · 三厘米视角 R24（在制）
 
 [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R22 猫脸与棋垫检查](v6/evidence/r22/verification.json) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
 
-## R23 当前变化
+## R24 当前变化
+
+普通暂停预演的3cm步行现在检查猫当前真实蒙皮三角与闭合表面，不进入猫身体。同一姿态复用已经实际变换的几何；若当前观察点在猫体内，按真实家具扫掠寻找外侧合法位置并提示。移动实玩中的3cm观察默认暂不可用（实验参数 `observerCatLive=1`），原人高漫游、角色、道具和真实主钟不改变。实际R23原生静态80步复验，尚不是设备帧率或真实浏览器验收。
+
+## R23 已有变化
 
 保留R22实际渲染对照和自然深色狸花、平铺棋垫。两张藤编椅真实靠背改为沿实际倾斜承重框接合；粉椅参考布偶的足底/躯干贴合真正座面、消除严重陷入。原生实际网格/射线与测得路线占用复验，不替代新GPU图或完整游戏实机验收。
 

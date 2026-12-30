@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 80765,
-    "sha256": "e84a3a61fcaaede82b9138b601f79cc16e309c820f6364892c3b3d1acda8b8bc"
+    "bytes": 82408,
+    "sha256": "40b23b8dc19d01f4eb1f46e308cb556b0c99affbeae3ecb9c11a6cb6dcdd271a"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -573,6 +573,11 @@
     "path": "src/observed-step.js",
     "bytes": 939,
     "sha256": "614c49e17f7e84e365c9616a261072991936effaf9090363eda9be0f52a45934"
+  },
+  {
+    "path": "src/observer-cat-space.js",
+    "bytes": 17217,
+    "sha256": "ddb0148b50340a1933265a3567d1406040da22420e8d5b1d6e1f4ca6c37e25d1"
   },
   {
     "path": "src/paw-contact.js",
@@ -856,8 +861,8 @@
   },
   {
     "path": "src/walkthrough.js",
-    "bytes": 9923,
-    "sha256": "df9eff7777e815c14a38368c19c52d97b435a26d0ff087de8663c457dc9e9d51"
+    "bytes": 12335,
+    "sha256": "8c2f4c3bac3bb1db218884c906b68c1c9a23452866d518b5f6b8ddc259834e85"
   },
   {
     "path": "src/world.js",

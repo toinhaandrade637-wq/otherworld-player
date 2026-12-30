@@ -1,0 +1,54 @@
+{
+  "scope": "Exact current published R23 native world + scoped default ordinary micro observer candidate; actual static path including R23 rattan/pink prop changes, native same-pose timing; DOM/live flag fixture for policy, not actual browser/live game or GPU FPS. Independent exact current R22 native affine/full-grid/posed bounds equivalence applies same observer/cat modules, R23 world/residence physical changes rechecked in native scope smoke. Rare inside initial recovery one-off. Experimental live micro opt-in retains dynamic guard, default live micro refused with visible explanation, live human unchanged.",
+  "baseHEAD": "0ac887ee75bd9fe2c27d4af644660d154c0a2e10",
+  "sourceManifestSHA256": "f0d7861bb2d4d6a83f0acd33d79ce23f470d49ca9ac9fc1816342ea343fde940",
+  "nativeExit": 0,
+  "scopeUnitExit": 0,
+  "moves": 80,
+  "medianMs": 0.6296960000036051,
+  "p95Ms": 4.313520999996399,
+  "maxMs": 9.199821000001975,
+  "staticCache": {
+    "initialMs": 678.7064500000051,
+    "buildsBefore": 1,
+    "buildsAfter": 1,
+    "verticesBefore": 10960,
+    "verticesAfter": 13043,
+    "queriesBefore": 222,
+    "queriesAfter": 1030
+  },
+  "files": {
+    "scoped-routing-unit.json": {
+      "sha256": "c762b17faf95fac198ab6b8da13c9c787e3dfefc01192ffc82df215434fa8519",
+      "bytes": 4644
+    },
+    "scoped-routing-unit.cjs": {
+      "sha256": "5fbf9af3cdf44d4ff5d04e198d57dc5c17b56c5acb3d4b717e6f1e153635551a",
+      "bytes": 2698
+    },
+    "base-source.sha256": {
+      "sha256": "1417c79a7a3154b9ed5586fbb1fd79131a663bc0a2280f12c6ad55d1ec2e4d72",
+      "bytes": 9412
+    },
+    "observer-cat-r23-scoped-native.cjs": {
+      "sha256": "5d106a7c60b8e512dffbce190bbd7b4faa9af5153a50082756aafda049cabb02",
+      "bytes": 23386
+    },
+    "scoped-native.json.gz": {
+      "sha256": "bf0679315f922dc728e809f78ecaa5bee11b825e6dfef4b349828fc2a3a94806",
+      "bytes": 9835
+    },
+    "source.sha256": {
+      "sha256": "f0d7861bb2d4d6a83f0acd33d79ce23f470d49ca9ac9fc1816342ea343fde940",
+      "bytes": 9521
+    },
+    "scoped-observer-cat.patch": {
+      "sha256": "c2d7f17b1a50decc13ffbe3d387e016c3c4fa9d459517a2cf190afbc12f83072",
+      "bytes": 45205
+    },
+    "base-head.txt": {
+      "sha256": "1f3cc895dd2ca651ef95f530629ffa101710472851cb559608179b2006891f95",
+      "bytes": 41
+    }
+  }
+}

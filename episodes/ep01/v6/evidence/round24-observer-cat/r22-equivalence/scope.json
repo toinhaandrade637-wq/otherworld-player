@@ -1,0 +1,49 @@
+{
+  "scope": "Exact published R22 current source + observer-only accelerated conservative cat skin candidate; actual native geometry and same-current full-grid decision equivalence, not browser/live frame-rate proof. Standalone live-moving near timings not default-qualified; scoped paused-director micro policy tested separately.",
+  "baseHEAD": "7dd95101809752a5bd1a3b0bfffc21cad365f1b1",
+  "sourceManifestSHA256": "6f91c6e2dc1b296aa1f406296304753e39a0f72358fd2cbf94e8e4470f73befd",
+  "nativeExit": 0,
+  "standaloneExit": 0,
+  "movingSamples": 25,
+  "nativeVertexChecks": 2166736,
+  "maxAcceleratedError": 9.930136612989092e-16,
+  "conservativeGroupChecks": 1275932,
+  "groupMisses": 0,
+  "decisionComparisons": 557,
+  "nearNativeMedianMs": 23.787005000005593,
+  "nearNativeMaxMs": 286.2493639999884,
+  "files": {
+    "full-grid-baseline.js": {
+      "sha256": "38b530577e667329599ad48192959fa817f06b2050f1eb5adb021caafadbe9a8",
+      "bytes": 7362
+    },
+    "equivalence.json.gz": {
+      "sha256": "b7a6bd65c3e23fafe1db5ec7f1b4851a07756f09026609a680693bf543290a37",
+      "bytes": 14823
+    },
+    "base-source.sha256": {
+      "sha256": "c40a4d52dadf9c9c760f32c451d76b5871ec5679bc31b18b8378ddd0b10dd243",
+      "bytes": 9412
+    },
+    "standalone.json.gz": {
+      "sha256": "9c0cf3c1afca324780f4a9a3792e2e042dacba7f62a4c91e7b9a624a4bb17883",
+      "bytes": 8183
+    },
+    "observer-cat-r22-equivalence.cjs": {
+      "sha256": "cb828d773fa691e6ba4c1576b63189252abab3efbe43ef1b875be3e339ecead4",
+      "bytes": 26526
+    },
+    "source.sha256": {
+      "sha256": "6f91c6e2dc1b296aa1f406296304753e39a0f72358fd2cbf94e8e4470f73befd",
+      "bytes": 9620
+    },
+    "observer-cat-r22-standalone.cjs": {
+      "sha256": "34ec8a580dca94085800f1feab921ef16e389c34ec4d2c16018d0e642a3f8ebf",
+      "bytes": 23948
+    },
+    "base-head.txt": {
+      "sha256": "e7b0b8d2d42c43d2f57619ea374ecea7b5709c2b3087d03e07cd928c7eb5058f",
+      "bytes": 41
+    }
+  }
+}

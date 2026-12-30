@@ -1,0 +1,130 @@
+{
+  "scope": "Independent exact R22 full decoded-texture native room; combined two localized material placement patches, actual furniture support and swept public Walkthrough geometry. No browser/GPU or all-continuous-space claim.",
+  "baseCommit": "7dd95101809752a5bd1a3b0bfffc21cad365f1b1",
+  "residenceSourceBefore": "f8b635e46eb71ad7c5cdc869cf254e11624e86fa12ff18addbed1bbcfce7d17a",
+  "residenceSourceAfter": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70",
+  "worldSourceBefore": "fea431a0d1baf8920a7cb2b104de6d5e818cded78af3bb5e3b2c98c2d285c544",
+  "worldSourceAfter": "50ed42e7e493619bfdeb127ed0f9b7e828b1fe5e7a19a85c44bc6b01d4ac4f7d",
+  "routes": [
+    {
+      "mode": "human",
+      "open": false,
+      "gridSamples": 5451,
+      "legalSamples": 2368,
+      "connectedSamples": 1923,
+      "denseChairSamples": 6272,
+      "legalExact": true,
+      "connectedExact": true,
+      "denseChairExact": true,
+      "sweptRoutesExact": true,
+      "doorAttemptExact": true,
+      "occupancyTriangleCount": 238962
+    },
+    {
+      "mode": "human",
+      "open": true,
+      "gridSamples": 5451,
+      "legalSamples": 2383,
+      "connectedSamples": 2383,
+      "denseChairSamples": 6272,
+      "legalExact": true,
+      "connectedExact": true,
+      "denseChairExact": true,
+      "sweptRoutesExact": true,
+      "doorAttemptExact": true,
+      "occupancyTriangleCount": 238962
+    },
+    {
+      "mode": "micro",
+      "open": false,
+      "gridSamples": 11316,
+      "legalSamples": 10298,
+      "connectedSamples": 10296,
+      "denseChairSamples": 24642,
+      "legalExact": true,
+      "connectedExact": true,
+      "denseChairExact": true,
+      "sweptRoutesExact": true,
+      "doorAttemptExact": true,
+      "occupancyTriangleCount": 16332
+    }
+  ],
+  "toy": {
+    "before": {
+      "minGapM": -0.018396156646597217,
+      "verticesPenetratingOver3mm": 379
+    },
+    "after": {
+      "minGapM": -0.0020000000499559856,
+      "verticesPenetratingOver3mm": 0
+    }
+  },
+  "chairEdges": {
+    "before": [
+      {
+        "name": "realCane_desk_chair_1",
+        "samples": 68,
+        "minSignedDistanceM": -0.015135269762621889,
+        "maxSignedDistanceM": 0.04096211973744382,
+        "method": "coordinate transformed actual cylinder frame analytic capped-cylinder signed distance; mesh triangle occupancy separate"
+      },
+      {
+        "name": "realCane_desk_chair_2",
+        "samples": 68,
+        "minSignedDistanceM": -0.015135269762621889,
+        "maxSignedDistanceM": 0.04096211973744382,
+        "method": "coordinate transformed actual cylinder frame analytic capped-cylinder signed distance; mesh triangle occupancy separate"
+      }
+    ],
+    "after": [
+      {
+        "name": "realCane_desk_chair_1",
+        "samples": 68,
+        "minSignedDistanceM": -0.0033230110769392057,
+        "maxSignedDistanceM": -0.002500000000000009,
+        "method": "coordinate transformed actual cylinder frame analytic capped-cylinder signed distance; mesh triangle occupancy separate"
+      },
+      {
+        "name": "realCane_desk_chair_2",
+        "samples": 68,
+        "minSignedDistanceM": -0.003323011076938963,
+        "maxSignedDistanceM": -0.002500000000000148,
+        "method": "coordinate transformed actual cylinder frame analytic capped-cylinder signed distance; mesh triangle occupancy separate"
+      }
+    ]
+  },
+  "cat": {
+    "focused-room-v7.json": {
+      "crossWorldByteExact": true,
+      "sha256": "31bbbc3bfe37155636eb22ace03a856e00b64e1150e3f8298df6f317c513a812"
+    },
+    "focused-default-room.json": {
+      "crossWorldByteExact": true,
+      "sha256": "3f4f4badbf457b709a8148b6b5647c4dcb508316dedaa30a7556bb895cc7cf45"
+    },
+    "knot-surface-ray-v7.json": {
+      "crossWorldByteExact": true,
+      "sha256": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a"
+    },
+    "optionalFrames": 3,
+    "routeDisabledFrames": 3,
+    "knownOptionalResidual": {
+      "t": 503.56,
+      "properCrossings": 16,
+      "containedVertices": 0
+    }
+  },
+  "publishedCandidateCommit": "0ac887ee75bd9fe2c27d4af644660d154c0a2e10",
+  "proofSHA256": {
+    "r22-candidate/focused-default-room.json": "3f4f4badbf457b709a8148b6b5647c4dcb508316dedaa30a7556bb895cc7cf45",
+    "r22-candidate/source-hashes.json": "f4d8cc8ccbb7280bfb5e3d9cb4cef9d3384959e1692ab21ecc21d0cf7c27107f",
+    "r22-candidate/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "r22-candidate/focused-room-v7.json": "31bbbc3bfe37155636eb22ace03a856e00b64e1150e3f8298df6f317c513a812",
+    "r22-candidate/material-room-contact-route.json": "9efbe12c0d723e658144f2d9ee9a9d6a90830f3820564862b6bb81cae27d6ad7",
+    "r22-base/focused-default-room.json": "3f4f4badbf457b709a8148b6b5647c4dcb508316dedaa30a7556bb895cc7cf45",
+    "r22-base/source-hashes.json": "9979c32e8a50b7c2672862524f6f0d1fafdd2eb18cf6d84a775f560a69b7ddc4",
+    "r22-base/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "r22-base/focused-room-v7.json": "31bbbc3bfe37155636eb22ace03a856e00b64e1150e3f8298df6f317c513a812",
+    "r22-base/material-room-contact-route.json": "417ab7f3686c75a856f1008164ef32df3adeaa85e765fc4d01543c8406064b87"
+  }
+}

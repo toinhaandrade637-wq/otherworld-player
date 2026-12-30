@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),vm=require('vm');
+const root=process.env.FROZEN,src=fs.readFileSync(path.join(root,'episodes/ep01/v6/src/main.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'episodes/ep01/v6/index.html'),'utf8');
+const line=src.split('\n').find(x=>x.includes("$('storyPlay').addEventListener('click'"));
+assert(line);
+function check(mode,live){let handler=null,calls=[],el={textContent:'▶ 播放场次',addEventListener(n,f){handler=f}},ctx={$:()=>el,liveMode:live,walkView:{active:true,mode},walkCommand(k){calls.push(k);ctx.walkView.active=false;return true},storyMode:false,storyPlaying:false,storyT:1368,storyEnd:1410,coldOpen:false,seekStory(){calls.push('unexpected seek')},beat:{value:'15'},Story:{beats:[]}};
+vm.createContext(ctx);vm.runInContext(line,ctx);handler();
+return{mode,live,calls,storyPlaying:ctx.storyPlaying,storyMode:ctx.storyMode,text:el.textContent}}
+const micro=check('micro',false),human=check('human',false),live=check('micro',true);
+assert.deepEqual(micro.calls,['stop']);assert(micro.storyPlaying&&micro.storyMode);
+assert.deepEqual(human.calls,[]);assert(human.storyPlaying&&human.storyMode);
+assert.deepEqual(live.calls,[]);assert(!live.storyPlaying&&!live.storyMode);
+const disabled=src.match(/disabled:\(k==='micro'&&liveMode&&!observerCatLiveOptIn\)\|\|\(k!=='start'&&k!=='micro'&&!walkView\.active\)/)?.[0];assert(disabled);
+const expression=disabled.slice('disabled:'.length),isDisabled=new Function('k','liveMode','observerCatLiveOptIn','walkView','return '+expression);
+const rows=[];for(let liveMode of [false,true])for(let opt of [false,true])for(let active of [false,true])for(let k of ['start','micro','stop','forward'])rows.push({k,liveMode,opt,active,disabled:isDisabled(k,liveMode,opt,{active})});
+assert(rows.every(r=>r.disabled===((r.k==='micro'&&r.liveMode&&!r.opt)||(!['start','micro'].includes(r.k)&&!r.active))));
+assert.match(src,/if\(cmd==='micro'&&liveMode&&!observerCatLiveOptIn\)\{if\(\$\('walkReadout'\)\)\$\('walkReadout'\)\.textContent='实体游戏进行中，3cm移动探景暂未默认开放；人高探景可用，主钟不受影响。';return false;\}/);
+assert.match(src,/if\(cmd==='micro'&&!liveMode&&preview\)clearScout\(\);/);
+assert.match(src,/const observerCatLiveOptIn=new URLSearchParams\(location.search\)\.get\('observerCatLive'\)==='1'/);
+assert.match(html,/<script src="src\/observer-cat-space\.js(?:\?v=[^"]+)?"><\/script>/);
+console.log(JSON.stringify({scope:'Exact scoped production story-play handler and route item disabled expression extracted; mocked UI only. No actual live game state or browser.',storyPlay:[micro,human,live],rows},null,2));
