@@ -36,7 +36,10 @@ vec2 socket(vec3 p){
 }
 float globe(vec2 a,vec3 p){
   float edge=max(fwidth(a.y),.042);
-  float lid=length(a*vec2(.968,1.));
+  // The imported corneal caps are larger than the natural visible eye
+  // opening at giant-scene scale. Tighten the optical aperture while keeping
+  // the measured socket coordinates and pupil focus unchanged.
+  float lid=length(a*vec2(1.34,1.22));
   return (1.-smoothstep(.97-edge*.55,1.035+edge*.35,lid))
       *smoothstep(.462,.467,p.z)*(1.-smoothstep(.476,.479,p.z));
 }
