@@ -5,6 +5,7 @@ import * as T from './three.js'
 import {dermis} from './epidermis.js'
 
 const detailCache=new Map()
+const channelCache=new Map()
 const skinNames=new Set(['肤色','肌肤','颈肩','锁骨'])
 const isSkinName=name=>{
  const value=String(name||'')
@@ -26,6 +27,30 @@ function uvFor(mesh){
  geometry.setAttribute('uv',new T.BufferAttribute(uv,2))
 }
 
+function channelTexture(detail,id,channel){
+ const key=id+':'+channel
+ if(channelCache.has(key))return channelCache.get(key)
+ const source=detail.image?.data
+ if(!source)return detail
+ const data=new Uint8Array(source.length)
+ for(let i=0;i<source.length;i+=4){
+  const pore=source[i+1],oil=source[i+2]
+  let value
+  if(channel==='height')value=Math.max(0,Math.min(255,128+(pore-128)*.55+(oil-128)*.16))
+  else value=Math.max(64,Math.min(224,170+(oil-128)*.34-(pore-128)*.16))
+  data[i]=data[i+1]=data[i+2]=value;data[i+3]=255
+ }
+ const texture=new T.DataTexture(data,detail.image.width,detail.image.height,T.RGBAFormat)
+ texture.name='film-skin-'+channel+'-'+id
+ texture.userData.sharedCharacterTexture=true
+ texture.colorSpace=T.NoColorSpace
+ texture.wrapS=texture.wrapT=T.RepeatWrapping
+ texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter
+ texture.generateMipmaps=true;texture.anisotropy=4;texture.needsUpdate=true
+ channelCache.set(key,texture)
+ return texture
+}
+
 function skinShader(material,detail){
  const previous=material.onBeforeCompile
  const previousKey=material.customProgramCacheKey?.()
@@ -37,13 +62,20 @@ function skinShader(material,detail){
    'vRealSkinPosition=transformed;\n#include <project_vertex>'
   )
   shader.fragmentShader='varying vec3 vRealSkinPosition;\nuniform sampler2D uRealSkinDetail;\nvec3 realSkinDetail;\n'+shader.fragmentShader
+  if(!shader.fragmentShader.includes('#include <lights_fragment_begin>')||!shader.fragmentShader.includes('#include <roughnessmap_fragment>')){
+   material.userData.realSkinShaderSkipped=true
+   return
+  }
   // Keep the authored facial and hand shaders intact, then add a subtle
   // dermal response to the exposed body and neck surfaces.
   shader.fragmentShader=shader.fragmentShader.replace(
    '#include <lights_fragment_begin>',
    `float melaninShift=(realSkinDetail.r-.5)*.032+(realSkinDetail.g-.5)*.018;
     diffuseColor.rgb*=vec3(1.0+melaninShift,1.0+melaninShift*.28,1.0-melaninShift*.42);
-    #include <lights_fragment_begin>`
+    #include <lights_fragment_begin>
+    float filmScatter=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),2.35);
+    filmScatter*=.34+.66*realSkinDetail.g;
+    reflectedLight.directDiffuse+=vec3(.032,.010,.008)*filmScatter;`
   )
   shader.fragmentShader=shader.fragmentShader.replace(
    '#include <roughnessmap_fragment>',
@@ -54,7 +86,7 @@ function skinShader(material,detail){
     roughnessFactor=clamp(roughnessFactor+dermalOil,.38,.94);`
   )
  }
- material.customProgramCacheKey=()=>String(previousKey||material.name||'skin')+'-film-skin-r1'
+  material.customProgramCacheKey=()=>String(previousKey||material.name||'skin')+'-film-skin-r2'
 }
 
 export function enhanceCharacterMaterials(root,c){
@@ -64,12 +96,15 @@ export function enhanceCharacterMaterials(root,c){
  if(!detail){
   detail=dermis(id)
   detail.name='film-skin-detail-'+id
+  detail.userData.sharedCharacterTexture=true
   detail.colorSpace=T.NoColorSpace
   detail.wrapS=detail.wrapT=T.RepeatWrapping
   detail.repeat.set(.72,.72)
   detail.anisotropy=4
   detailCache.set(id,detail)
  }
+ const heightMap=channelTexture(detail,id,'height')
+ const roughnessMap=channelTexture(detail,id,'roughness')
  const bodyMaterialName='surface '+hex(c.skin)
  root.traverse(mesh=>{
   if(!mesh.isMesh||!mesh.material)return
@@ -92,10 +127,10 @@ export function enhanceCharacterMaterials(root,c){
     material.sheenColor.setRGB(.52,.17,.12)
    }
    if(!material.bumpMap){
-    material.bumpMap=detail
+    material.bumpMap=heightMap
     material.bumpScale=mesh.name.includes('颈')?.000022:.000035
    }
-   if(!material.roughnessMap)material.roughnessMap=detail
+   if(!material.roughnessMap)material.roughnessMap=roughnessMap
    material.needsUpdate=true
    skinShader(material,detail)
   })
