@@ -131,6 +131,7 @@ window.EP07ShipSteps48=function*(ctx){
   let uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<uv.count;i++){let xx=Math.abs(n.getX(i)),yy=Math.abs(n.getY(i)),zz=Math.abs(n.getZ(i)),a=w,b=h;if(xx>yy&&xx>zz){a=d;b=h;}else if(yy>zz)b=d;let u=uv.getX(i)*a,v=uv.getY(i)*b;if(m.userData?.ep07CabinSurface==='wall'||m.userData?.ep07CabinSurface==='deck'){const p=g.attributes.position;if(xx>yy&&xx>zz){u=p.getZ(i)+z;v=p.getY(i)+y;}else if(yy>zz){u=p.getX(i)+x;v=p.getZ(i)+z;}else{u=p.getX(i)+x;v=p.getY(i)+y;}}else if(m===M.frame||m===M.wood||m===M.hardwood){if(a>b)[u,v]=[v,u];}uv.setXY(i,u,v);}g.type='EP07MetricBox';
   return mesh(g,m,[x,y,z],par,name);}
  function cyl(r,h,x,y,z,m,par,r2=r,s=12){return mesh(new T.CylinderGeometry(r2,r,h,s),m,[x,y,z],par);}
+ function namedCyl(r,h,x,y,z,m,par,name,r2=r,s=12){const q=cyl(r,h,x,y,z,m,par,r2,s);q.name=name;return q;}
  function sphere(r,x,y,z,m,par,scale=[1,1,1]){let q=mesh(new T.SphereGeometry(r,14,10),m,[x,y,z],par);q.scale.set(...scale);return q;}
  function rod(a,b,r,m,par,r2=r,s=9){let va=new T.Vector3(...a),vb=new T.Vector3(...b),q=mesh(new T.CylinderGeometry(r2,r,va.distanceTo(vb),s),m,null,par);q.position.copy(va.clone().add(vb).multiplyScalar(.5));q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),vb.clone().sub(va).normalize());return q;}
  function ring(rad,tub,x,y,z,m,par,axis="z"){let q=mesh(new T.TorusGeometry(rad,tub,8,24),m,[x,y,z],par);if(axis==="y")q.rotation.x=Math.PI/2;else if(axis==="x")q.rotation.y=Math.PI/2;return q;}
@@ -504,8 +505,40 @@ window.EP07ShipSteps48=function*(ctx){
   const contour=[[-PZ,10.62],[-2.10,10.95],[-1.38,11.32],[0,pilot1],[1.38,11.32],[2.10,10.95],[PZ,10.62]];
   for(let j=0;j<contour.length-1;j++){let [z0,x0]=contour[j],[z1,x1]=contour[j+1],dx=x1-x0,dz=z1-z0,w=Math.hypot(dx,dz),p=named('pilot.curved.front_pane',pil);p.position.set((x0+x1)/2,0,(z0+z1)/2);p.rotation.y=Math.atan2(dx,dz);box(.13,1.03,w+.02,0,.515,0,M.paint,p);box(.13,PH-2.53,w+.02,0,(PH+2.53)/2,0,M.paint,p);box(.018,1.50,w-.065,0,1.78,0,M.glass,p).castShadow=false;for(let zz of [-w/2,w/2])box(.14,1.53,.06,0,1.78,zz,M.steel,p);}
   let sh=new T.Shape();sh.moveTo(pilot0-.12,-PZ-.13);for(let [z,x] of contour)sh.lineTo(x+.10,z*1.045);sh.lineTo(pilot0-.12,PZ+.13);sh.closePath();let cap=mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelSize:.06,bevelThickness:.045,bevelSegments:2,steps:1,curveSegments:5}),M.paint,[0,PH+.055,0],roof,'wheelhouse.cap');cap.rotation.x=-Math.PI/2;
-  box(.72,.72,3.35,10.30,.37,0,M.inner,pil);box(.80,.08,3.40,10.20,.76,0,M.dark,pil);let wh=ring(.29,.032,9.82,1.12,0,M.wood,pil,'x');for(let k=0;k<6;k++){let a=k*Math.PI/3;rod([9.82,1.12,0],[9.82,1.12+.27*Math.cos(a),.27*Math.sin(a)],.013,M.steel,pil);}
-  if(face==='A'){const sx=.50;pil.scale.x=sx;pil.position.x=pilot0*(1-sx);cap.scale.x=sx;cap.position.x=pilot0*(1-sx);}
+  // The wheelhouse is a real forward operating room.  The previous upper
+  // face pass compressed this entire room to 50% on X, leaving a toy-like
+  // black wedge with no usable driver position.  Both gravity faces keep the
+  // same 4.68 m operating length and the same access bulkhead.
+  box(.72,.72,3.35,10.30,.37,0,M.inner,pil,'wheelhouse.forward_console_body');
+  box(.80,.08,3.40,10.20,.76,0,M.dark,pil,'wheelhouse.console_worktop');
+  const helmFloor=box(3.72,.045,4.82,8.72,.048,0,M.deck,pil,'wheelhouse.non_skid_driver_floor');
+  helmFloor.userData.navExclude=true;
+  // Captain and relief seats sit behind the forward console.  Pedestals,
+  // seat backs, arm rests and foot rails make the room legible at human scale.
+  for(const z of [-1.02,1.02]){
+   namedCyl(.16,.46,8.88,.30,z,M.steel,pil,'wheelhouse.seat_pedestal');
+   box(.72,.14,.70,8.88,.62,z,M.seatVinyl,pil,'wheelhouse.driver_seat_cushion');
+   box(.16,.68,.70,8.55,.92,z,M.seatVinyl,pil,'wheelhouse.driver_seat_back');
+   const backBar=rod([8.52,.91,z-.30],[8.52,.91,z+.30],.018,M.steel,pil);backBar.name='wheelhouse.seat_back_crossbar';
+   const footRail=rod([8.32,.15,z-.31],[8.32,.15,z+.31],.022,M.dark,pil);footRail.name='wheelhouse.foot_rail';
+  }
+  // The helm is forward-facing.  The wheel plane is vertical in Y/Z and the
+  // shaft points into the console along +X, matching a real coxswain stance.
+  const wh=ring(.29,.032,9.82,1.12,-.96,M.black,pil,'x');wh.name='wheelhouse.steering_wheel';
+  for(let k=0;k<6;k++){let a=k*Math.PI/3;const spoke=rod([9.82,1.12,-.96],[9.82,1.12+.27*Math.cos(a),-.96+.27*Math.sin(a)],.013,M.steel,pil);spoke.name='wheelhouse.steering_spoke';}
+  const shaft=rod([9.82,1.12,-.96],[10.08,1.12,-.96],.029,M.dark,pil);shaft.name='wheelhouse.steering_shaft';
+  // Port and starboard throttle / clutch pedestals leave a 1.35 m clear aisle.
+  for(const z of [-1.78,1.78]){
+   box(.34,.12,.72,9.46,.86,z,M.dark,pil,'wheelhouse.throttle_console');
+   for(const zz of [z-.18,z+.18]){const lever=rod([9.43,.94,zz],[9.43,1.19,zz],.018,M.brass,pil);lever.name='wheelhouse.throttle_lever';}
+  }
+  // Front-window wipers are mounted to the actual forward glazing frame.
+  for(const z of [-1.02,1.02]){
+   const arm=rod([10.66,1.12,z],[10.66,1.72,z],.014,M.dark,pil);arm.name='wheelhouse.windshield_wiper_arm';
+   const blade=rod([10.66,1.72,z],[10.66,1.72,z+(z<0?.38:-.38)],.011,M.rubber,pil);blade.name='wheelhouse.windshield_wiper_blade';
+  }
+  // Keep the same room scale on both faces.  Y sign is the only mirror
+  // operation required by the two-gravity construction.
   transverse(x0,-Z,Z,walls,[-.82,.82,2.12]);roofCamber(roof);
   // Thin welded eave gutters collect actual cambered roof runoff; drainage
   // pipe follows aft bulkhead outside, entirely clear of the central door.
