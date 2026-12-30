@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r6"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r7"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r6';
@@ -55,6 +55,8 @@ try {
   check(t&&r.samples===t.samples&&Math.abs(r.metres-t.metres)<.02&&r.stairs===t.stairs&&r.maxStep<=.16,'路线变化，请核对 '+JSON.stringify(r));
  }
  const start=api.inspect();
+ check(start.relief===(start.fast?0:4),'门雕高度图未按首次画质建立');
+ check(Object.values(start.startup).length===5&&Object.values(start.startup).every(x=>Number.isFinite(x)&&x>=0),'缺少分段载入计时');
  check(start.built.join(',')==='court','初次进入不应构建两翼');
  check(api.invoke('tour:6'),'无法从主庭开始两门连走');
  const seekBoth=w.document.getElementById('seek');
@@ -71,6 +73,7 @@ try {
    check(api.capture().startsWith('data:image/png;base64,'),'切换画质后截帧失败');
    checkPosition();
    api.invoke('settings:fast');api.capture();checkPosition();
+   check(api.inspect().relief===4,'实景光照首次切换未补齐四张门雕高度图');
   }
   check(!gate||a.doors[gate]===1,'过门时门缝不够 '+n);
   check(n>=683||!a.built.includes('museum'),'右门尚未到达就建立了钟厅');
@@ -104,7 +107,7 @@ try {
  api.setCamera('court');
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、画质切换、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';
 } catch(e) {el.textContent='复测失败 · '+e.message;document.body.dataset.result='fail';console.error(e)}

@@ -71,7 +71,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v483-ep00-r6"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=ep07-v483"></script>
+<script src="scene-catalog.js?v=ep07-v483-ep00-r7"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=ep07-v483"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -149,6 +149,10 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
     const ep=row?.id==='ep00'?epFrame()?.contentWindow?.EP00?.inspect?.():null;
     const islands=row?.id==='ep07'?epFrame()?.contentWindow?.ep07?.studio48?.stats():null;
     summary.textContent='从选择场景起计 · '+label+' '+fmt(perf.previewFirstPaint??perf.previewDecodeReady)+'　可操作 '+fmt(perf.liveReady)+(ep?.built?'　已建区域 '+ep.built.length+' / 3　当前 '+ep.buffer.join(' × ')+(ep.fast?'　流畅走位':''):'')+(islands?((perf.warmResume?'　恢复勘景':'')+'　已建岛屿 '+islands.loaded.length+' / 6　复用计算结果 '+islands.cacheHits+' 项'):'');
+    if(ep?.startup){
+     const s=ep.startup;
+     summary.textContent+='　场景页内 · 模块就绪 '+fmt(s.modules)+' / 设备试绘 '+fmt(s.device)+' / 搭建 '+fmt(s.build)+' / 等待贴图 '+fmt(s.images)+' / 首帧 '+fmt(s.draw);
+    }
     summary.hidden=false;
    };p.append(b,summary)
   }

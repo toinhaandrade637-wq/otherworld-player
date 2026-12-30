@@ -5,17 +5,19 @@ import {survey} from './plan.js';
 import {K,batch} from './kit.js';
 import {stage} from './light.js';
 import {finish,polish} from './finish.js';
-import {readyArt} from './doors.js';
+import {readyArt,prepareRelief,reliefCount} from './doors.js';
 import {side,world,local,sector,support,travel,tours,audit} from './walk.js';
 import {approaches,originalDie} from './props.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
 import {build as court} from './court.js';
 import {build as garden,layout as gardenLayout} from './garden.js';
 import {build as museum,layout as museumLayout} from './museum.js';
+const startup={modules:Math.round(performance.now())};
 const T=K.T,$=id=>document.getElementById(id),canvas=$('view'),params=new URLSearchParams(location.search);
 K.eco=params.has('eco')||matchMedia('(max-width:700px)').matches;
 const {scene,camera,renderer,light,resize,exposure,lights}=stage(canvas);
 K.fast=K.compact=await preferLightPass(renderer);
+startup.device=Math.round(performance.now())-startup.modules;
 const simplify=lightweight(scene,renderer,lights),submit=visibleParts();
 K.motionScale=1;
 const paint=finish(renderer,scene,camera,K),controls=new OrbitControls(camera,canvas);
@@ -60,6 +62,7 @@ const reflection=polish(hall.root,K),landings=approaches(K,hall.root);
 const portals=['garden','museum'].map(id=>{const g=hall.root.getObjectByName('portal-'+id);scene.attach(g);return {id,g}});
 
 const guides=tours(rooms),open={garden:0,museum:0,main:0},want={...open},keys=new Set();
+startup.build=Math.round(performance.now())-startup.device-startup.modules;
 const waitForArt=readyArt().catch(e=>notify(e.message+'，请重载场景',9000));
 const smooth=x=>x*x*(3-2*x);
 let subject=0,chair=0,slots=0,grade=1,die=null,diePending=false,feet=[0,0,5],eye=1.63;
@@ -347,6 +350,7 @@ const apertures=Object.fromEntries(['garden','museum'].map(id=>{
  return [id,new T.Box3(new T.Vector3(u-.45,-5.6,-2.65),new T.Vector3(u+.45,5.6,2.65))]
 }));
 function render(full=false){
+ if(!K.fast)prepareRelief();
  const scale=K.motionScale; if(full)K.motionScale=1;
  const [x,y,z]=camera.position.toArray();
  camera.updateMatrixWorld();
@@ -431,7 +435,7 @@ function snapshot(){
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
+ inspect:()=>({active,area,mode,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
  __OWCapture:{kind:'ep00',ready:()=>isReady,capture}});
@@ -477,8 +481,12 @@ if(top===self){
  $('action').onchange=e=>{const k=e.target.value;if(k.startsWith('slots'))invoke('space:slots',+k.at(-1));else if(k)invoke(k);e.target.value=''};
  $('shot').onchange=e=>show(e.target.value);$('route').onchange=e=>{if(e.target.value!=='')start(+e.target.value)};
 }
-await waitForArt;layout();show(params.get('shot')||'court')||show('court');render();
+await waitForArt;
+const firstDraw=performance.now();
+startup.images=Math.round(firstDraw)-startup.build-startup.device-startup.modules;
+layout();show(params.get('shot')||'court')||show('court');render();
 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+startup.draw=Math.round(performance.now()-firstDraw);
 $('load').hidden=true;$('menu').hidden=top!==self;isReady=true;
 if(top!==self)parent.postMessage({type:'ep00-ready'},location.origin);
 requestAnimationFrame(tick);

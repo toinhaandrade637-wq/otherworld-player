@@ -2,13 +2,26 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16110f"><title>万界骰庭 · 异界玩家</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./draft.js":"./draft.js?v=r5","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r2","./court.js":"./court.js?v=r4","./finish.js":"./finish.js?v=r3","./garden.js":"./garden.js?v=r6","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r5","./museum.js":"./museum.js?v=r6","./main.js":"./main.js?v=r6","./walk.js":"./walk.js?v=r3","./doors.js":"./doors.js?v=r4","./passage.js":"./passage.js?v=r3","./plan.js":"./plan.js?v=r3"}}</script>
+<script type="importmap">{"imports":{"./draft.js":"./draft.js?v=r5","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r2","./court.js":"./court.js?v=r4","./finish.js":"./finish.js?v=r3","./garden.js":"./garden.js?v=r6","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r5","./museum.js":"./museum.js?v=r6","./main.js":"./main.js?v=r7","./walk.js":"./walk.js?v=r3","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r3","./plan.js":"./plan.js?v=r3"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r6">
+<link rel="modulepreload" href="./main.js?v=r7">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
 <link rel="preload" as="image" href="./art/main.webp" crossorigin>
+<!-- Start the static dependency graph in this document only. The map is
+     authoritative, including revisions. Keep optional prop loaders on demand. -->
+<script>
+{
+ const imports=JSON.parse(document.querySelector('script[type=importmap]').textContent).imports;
+ const lib=new URL('.',new URL(imports.three,document.baseURI));
+ const extra=['controls/OrbitControls.js','utils/BufferGeometryUtils.js','environments/RoomEnvironment.js'];
+ const urls=Object.keys(imports).filter(k=>k!=='three'&&k!=='./main.js').map(k=>imports[k]);
+ for(const href of [...extra.map(k=>new URL(k,lib)),...urls,'./props.js']){
+  const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)
+ }
+}
+</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:#f9edd6;background:#120c0b;overflow:hidden}
 #view{width:100%;height:100%;display:block;touch-action:none;outline:0}button,select,input{font:inherit;accent-color:#f4c88c;color:inherit;cursor:pointer}
@@ -42,5 +55,5 @@ body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:non
 if(self!==top)document.body.classList.add('embed');
 else document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r2)';
 const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top!==self)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
-import('./main.js?v=r6').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r7').catch(e=>{fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

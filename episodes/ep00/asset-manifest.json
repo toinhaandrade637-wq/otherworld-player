@@ -197,8 +197,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 13034,
-      "sha256": "79e45532345652cfc060ae5c475ef0239ff77f02d9523f69d59afc58866c65a1",
+      "bytes": 14790,
+      "sha256": "14092fc0cb07cd0828344fc5b3c67b271feb8582c6555f3289e0cd131011903a",
       "kind": "使用与空间说明"
     },
     {
@@ -227,8 +227,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 6595,
-      "sha256": "0558a21f82b08bd5e10fa43752d7d18d9d14bd63769eab08c82bd5464ea1f7c9",
+      "bytes": 6948,
+      "sha256": "145001b3afe18dd9dc3df91a9eeca38ed02b4244bca5db6cda1ab748413abbab",
       "kind": "路线复测"
     },
     {
@@ -245,8 +245,8 @@
     },
     {
       "path": "doors.js",
-      "bytes": 9060,
-      "sha256": "318ca7ddf50d150b5a701dc2501e7a864f85bebad8c590519f9a5e838296fb9d",
+      "bytes": 9731,
+      "sha256": "d9dc991cb6991e92b415aefdf9d6527a8ea48290350e73f8b8a3853795634631",
       "kind": "场景源码"
     },
     {
@@ -269,8 +269,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 5669,
-      "sha256": "6eb699441bd14bf7e4bab9b5b14c9327e99b63814ded467bd14db5c5e7662df1",
+      "bytes": 6402,
+      "sha256": "460f30ca9fc67a3a0b8403f1862fdba60dd941d7cc59ed76e9b397a6964aba0a",
       "kind": "运行入口"
     },
     {
@@ -287,8 +287,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 28075,
-      "sha256": "17310074d0dd42d56300b81358cd63de764d3c480b877704bf4beb2d94485d90",
+      "bytes": 28538,
+      "sha256": "90405249b5d42bbf6886c3a4ae9e0debb01cf7237651cb4c3ef5918d0605cdff",
       "kind": "场景源码"
     },
     {

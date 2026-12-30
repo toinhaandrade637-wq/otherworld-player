@@ -2,7 +2,17 @@
 // never the room image. Hinge, light, medallion and lintel states are separate.
 const PI=Math.PI;
 export const artworks=['main','museum','garden','seal'];
-const pending=[];
+const pending=[],reliefJobs=[];
+let prepared=0;
+export const reliefCount=()=>prepared;
+// The light pass samples the original colour maps only. Keep their full
+// resolution. Generate displacement once, just before the first lit draw.
+export function prepareRelief(){
+ while(reliefJobs.length){
+  const build=reliefJobs.pop();
+  try{build();prepared++}catch(e){console.warn('门雕细节生成失败，保留彩色图',e)}
+ }
+}
 export const readyArt=()=>Promise.all(pending);
 export function mountDoors(K,root){
  const {T,group,mat,mesh,cyl,box,rod,ring,ball,light,glow,tex}=K,
@@ -16,7 +26,7 @@ export function mountDoors(K,root){
   const map=new T.TextureLoader().load(new URL('./art/'+name+'.webp',import.meta.url).href,loaded,undefined,()=>failed(Error('贴图读取失败 '+name)));
   map.anisotropy=K.compact?2:8;map.colorSpace=T.SRGBColorSpace;
   const m=relief[name]=new T.MeshStandardMaterial({map,color:new T.Color(1.61,1.47,1.46),roughness:.47,metalness:.31,emissiveMap:map,emissive:0xeadfcd,emissiveIntensity:.24});
-  pending.push(wait.then(()=>{
+  pending.push(wait.then(()=>reliefJobs.push(()=>{
     const {width:w,height:h}=map.image;
     // Build a linear micro-relief map from the metal luminance. Clamp hot baked highlights.
     const detail=tex(w,h,c=>{
@@ -26,7 +36,7 @@ export function mountDoors(K,root){
     });detail.colorSpace=T.NoColorSpace;
     m.bumpMap=detail;m.bumpScale=name==='seal'?.012:.024;
     m.displacementMap=detail;m.displacementScale=name==='seal'?.018:.041;m.needsUpdate=true;
-  }));
+  })));
  }
  function extrusion(parent,material,pts,depth,z,bevel=.016){
   const s=new T.Shape(pts.map(p=>new T.Vector2(...p)));s.closePath();
@@ -70,7 +80,13 @@ export function mountDoors(K,root){
    extrusion(g,bronze,[[i*r,.01],...arc(i),...arc(i,.71).reverse(),[i*(r+.71),.01]],.21,-.08);
    for(const [d,w,m] of [[.02,.054,black],[.08,.024,edge],[.18,.048,black],[.24,.018,gold],[.58,.03,black],[.63,.021,edge],[.72,.063,black]]){
     const p=[[i*(r+d),0],...arc(i,d)].map(([x,y])=>new T.Vector3(x,y,.17));
-    const path=new T.CurvePath();for(let j=1;j<p.length;j++)path.add(new T.LineCurve3(p[j-1],p[j]));
+    const path=new T.CurvePath();
+    // Straight immutable arch segments have exact lengths. Avoid sampling
+    // every segment 200 times when building the trim's arc length table.
+    for(let j=1;j<p.length;j++){
+     const line=new T.LineCurve3(p[j-1],p[j]),len=p[j-1].distanceTo(p[j]);
+     line.getLength=()=>len;path.add(line);
+    }
     mesh(g,new T.TubeGeometry(path,K.compact?36:78,w,K.compact?4:8),m);
    }
    for(let k=0;k<23;k++){
