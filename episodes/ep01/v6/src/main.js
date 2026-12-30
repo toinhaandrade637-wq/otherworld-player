@@ -64,36 +64,7 @@
   }
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
   const catQuery=new URLSearchParams(location.search);
-  const catShape=catQuery.get("catShape");
-  // The production cat is the native articulated CC0 mesh. V37 is kept only
-  // as an explicit comparison asset so its retargeted head can never become
-  // the default again.
-  const nativeMaineCat=catQuery.get("catAsset")!=='v37'&&catShape!=='v37';
-  const useDomesticCat=!nativeMaineCat;
-  const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
-  const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
-  const useRearClearance=useRouteGait&&new URLSearchParams(location.search).getAll("catGait").length===1&&new URLSearchParams(location.search).getAll("catTerrain").length===1&&new URLSearchParams(location.search).get("catTerrain")==="rearClear";
-  const useContinuousGait=useDomesticCat&&new URLSearchParams(location.search).getAll("catGait").length===1&&new URLSearchParams(location.search).get("catGait")==="continuous"&&new URLSearchParams(location.search).getAll("catTerrain").length===0;
-  const useTerminalSettle=useDomesticCat&&new URLSearchParams(location.search).getAll("catGait").length===1&&new URLSearchParams(location.search).get("catGait")==="settle"&&new URLSearchParams(location.search).getAll("catTerrain").length===0;
-  const useTurnGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="turn";
-  // Transport callbacks are informational only. With optional boot overlap
-  // do not replace the visible room-texture label until cat-assets is active.
-  let catProgressActive=false,latestCatProgress=null;
-  async function catBootProgress(event){
-    latestCatProgress=event;if(!catProgressActive)return;
-    const count=Number.isFinite(event.done)&&Number.isFinite(event.total)?'（'+event.done+'/'+event.total+'）':'';
-    const labels={
-      manifest:event.state==='verified'?'已核对狸花猫资源清单，准备读取分包…':'正在读取狸花猫资源清单…',
-      parts:'正在读取并校验狸花猫模型分包'+count+'…',
-      'packed-checksum':'正在校验狸花猫压缩模型整体签名…',
-      decompress:event.state==='complete'?'狸花猫模型解压完成，准备恢复模型数据…':'正在解压狸花猫模型…',
-      'lane-restore':'正在恢复狸花猫原始网格与骨骼数据'+count+'…',
-      'decoded-checksum':'正在校验恢复后的狸花猫模型签名…',
-      'gltf-parse':event.state==='verified'?'狸花猫真实网格及骨骼校验完成…':'正在解析狸花猫 GLTF、贴图与骨骼…'
-    };
-    await bootStage('cat-'+event.phase,labels[event.phase]||'正在载入狸花猫与骨骼…');
-  }
-  async function loadRiggedCat(){return await (await import(nativeMaineCat?"./vendor/rigged-cat.js?v=R45-maine-native":useContinuousGait?"./vendor/rigged-cat-short-hair-v37-route-terminal-plan-candidate.js?v=R36-face-body-continuous":useTerminalSettle?"./vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js?v=R36-face-body-settle":useRearClearance?"./vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js?v=R36-face-body-rear":useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=R36-face-body-terrain":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=R36-face-body-route":useTurnGait?"./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=R36-face-body-turn":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=R36-face-body-paper":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&catQuery.get("catProgress")!=="0"?catBootProgress:null);}
+  const loadRiggedCat=async()=>await (await import("./vendor/shortcoat-cat.js?v=A30-fixed-tabby")).loadCat();
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -155,10 +126,9 @@
   }
   await bootStage('room-textures','正在载入客厅与道具材质…');
   const TX = await (earlyTextureLoad||loadTextures());
-  await bootStage('cat-assets','正在载入狸花猫与骨骼…');
-  catProgressActive=true;
-  if(earlyCatLoad&&latestCatProgress)await catBootProgress(latestCatProgress);
-  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){setBootLabel('cat-assets-failed','猫的模型未能载入，请刷新或打开实拍对照。');throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}finally{catProgressActive=false;}
+  await bootStage('cat-assets','正在载入固定短毛狸花猫模型…');
+  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}
+  catch(e){setBootLabel('cat-assets-failed','狸花猫模型未能载入，请刷新或打开实拍对照。');throw Error("fixed short-coat tabby asset failed: "+e.message);}
   await bootStage('room-geometry','正在搭建房间实体与家具…');
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
@@ -169,8 +139,7 @@
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
   await bootStage('cat-coat','正在配置狸花猫表面与毛发…');
-const catGrade=nativeMaineCat?(()=>{const skins=[];hooks.catRig?.group?.traverse(o=>{if(!o.isSkinnedMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));skins.push({name:o.name,visible,vertices:o.geometry.attributes.position.count,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,bones:o.skeleton?.bones?.length??0,materials});});const sourceMaterial=catQuery.get('catMaterial')!=='clay';return{ok:skins.length===1&&skins[0].visible,mode:sourceMaterial?"native CC0 Maine Coon tabby UV material":"native CC0 Maine Coon white clay",sourceAsset:"cat-rigged.glb",faceFrozen:true,eyeSocketsFrozen:true,faceMaterial:sourceMaterial?"rig_mackerel_uv":"EP01_cat_white_clay",skins};})():useDomesticCat?(()=>{const skins=[];hooks.catRig?.group?.traverse(o=>{if(!o.isSkinnedMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));skins.push({name:o.name,visible,vertices:o.geometry.attributes.position.count,triangles:o.geometry.index.count/3,bones:o.skeleton.bones.length,materials});});const ok=skins.length===1&&skins[0].visible&&skins[0].vertices===83336&&skins[0].triangles===123141&&skins[0].bones===55&&skins[0].materials.every(m=>m.map&&m.normalMap);if(!ok)throw Error("V37 actual visible source PBR skin guard failed");return{ok,mode:"genuine CC0 domestic short-hair V37 actual retarget",sourceUV:true,oldNativeUVGradeSkipped:true,exactSteadyPoseReuse:true,skins};})():window.EP01CatTabbyGrade?.apply(T,world);
-  if(useDomesticCat&&window.EP01TabbyDomestic)catGrade.coat=window.EP01TabbyDomestic.apply(T,world);
+const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));meshes.push({name:o.name,visible,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed short-hair tabby CC0 source mesh",sourceAsset:"tabby-house-cat.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes};})();
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
