@@ -42,7 +42,7 @@ if(typeof document==='undefined'){
  }
  function evaluate(key){
   if(key==='hull'){
-   if(!self.EP07HullPixels48)importScripts('ship.js?v=48.3');
+   if(!self.EP07HullPixels48)importScripts('ship.js?v=48.5');
    return self.EP07HullPixels48();
   }
   if(!self.THREE)importScripts('three.min.js');
@@ -77,6 +77,17 @@ if(typeof document==='undefined'){
  };
  return;
 }
+// The same studio URL can explicitly request CPU preview. After a graphics
+// loss, remember only a retry time. No camera or game state goes to storage.
+const recoveryKey='ep07.graphics.retryAfter.v48';
+let option=new URLSearchParams(location.search).get('quality');
+try{if(!option&&parent!==window&&parent.location.origin===location.origin)option=new URLSearchParams(parent.location.search).get('quality')}catch{}
+if(!['cpu','auto','high','fast'].includes(option))option=null;
+if(!option){
+ try{if(Number(localStorage.getItem(recoveryKey))>Date.now())option='cpu'}catch{}
+ if(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)option='cpu';
+}
+function graphicsLoss(){try{localStorage.setItem(recoveryKey,String(Date.now()+86400000))}catch{}}
 const script=document.currentScript?.src,slots=[],jobs=new Map(),queue=[],held=new Map(),consumed=new Set();
 const stats={cacheHits:0,workerBuilds:0,local:0,failed:0};
 let disabled=!script||!window.Worker||location.protocol==='file:',paused=false,idleTimer=0;
@@ -139,8 +150,8 @@ function discardTextures(){
   if(i>=0){queue.splice(i,1);jobs.get(key)?.resolve(false);jobs.delete(key)}
  }
 }
-window.EP07Stream48={stats,prepare,take,warm,pause,discardTextures};
+window.EP07Stream48={stats,prepare,take,warm,pause,discardTextures,option,graphicsLoss};
 // No procedural textures are submitted to the canvas-only fallback.
-if((window.WebGLRenderingContext||window.WebGL2RenderingContext)&&new URLSearchParams(location.search).get('quality')!=='cpu'){prepare('pbr');prepare('hull')}
+if((window.WebGLRenderingContext||window.WebGL2RenderingContext)&&option!=='cpu'){prepare('pbr');prepare('hull')}
 warm(1);
 })();

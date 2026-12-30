@@ -7,8 +7,9 @@ window.EP07CanvasView=function(T){
  const info={render:{calls:0,triangles:0}},pv=new T.Matrix4(),mvp=new T.Matrix4(),world=new T.Matrix4(),instance=new T.Matrix4();
  const sphere=new T.Sphere(),clip=new T.Frustum(),col=new T.Color();
  let target=null,ratio=1,xyz=new Float32Array(4096);
+ let moving=false;
  function resize(){
-  const r=Math.min(1,880/Math.max(1,size.x),560/Math.max(1,size.y));
+  const r=Math.min(1,(moving?570:880)/Math.max(1,size.x),(moving?360:560)/Math.max(1,size.y));
   canvas.width=Math.max(2,Math.round(size.x*r));canvas.height=Math.max(2,Math.round(size.y*r));
  }
  function surface(key,w,h){
@@ -21,7 +22,8 @@ window.EP07CanvasView=function(T){
   return b;
  }
  function pack(r,g,b){return 0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r)}
- function render(scene,camera,opaqueWater=false){
+ function render(scene,camera,opaqueWater=false,motion=false){
+  if(!target&&motion!==moving){moving=motion;resize()}
   const dst=target?surface(target.texture,192,96):surface(canvas,canvas.width,canvas.height);
   const {w,h,depth,pixels}=dst;
   info.render.calls=0;info.render.triangles=0;depth.fill(0);
@@ -50,7 +52,7 @@ window.EP07CanvasView=function(T){
    sphere.copy(g.boundingSphere).applyMatrix4(matrix);
    if(occludes&&side*sphere.center.y < -sphere.radius)return;
    const radius=sphere.radius,d=sphere.center.distanceTo(eye);
-   if(d-radius>550||!clip.intersectsSphere(sphere)||(d>3&&radius*fy*h<d*1.25))return;
+   if(d-radius>550||!clip.intersectsSphere(sphere)||(d>3&&radius*fy*h<d*(motion?1.62:1.25)))return;
    const n=p.count,a=p.array,idx=g.index?.array,count=idx?idx.length:n;
    if(xyz.length<n*3)xyz=new Float32Array(n*3);
    const v=xyz,q=mvp.multiplyMatrices(pv,matrix).elements;
@@ -63,7 +65,8 @@ window.EP07CanvasView=function(T){
    const bed=g.attributes.scanBedColor;
    const vc=bed||(mc.vertexColors&&g.attributes.color),uv=g.attributes.uv?.array,tex=uv&&mc.map&&buffers.get(mc.map);
    col.copy(mc.color||{r:.4,g:.45,b:.45});
-   if(bed)col.setRGB(.93,.95,.96);
+   if(Number.isInteger(mc.userData?.ep07PreviewColor))col.setHex(mc.userData.ep07PreviewColor);
+   else if(bed)col.setRGB(.93,.95,.96);
    else if(mc.userData?.ep07Scan||o.name.startsWith('Poly Haven CC0 '))col.setHex(0x77756a);
    // The standard hull map carries the paint. Preserve the blue boat in the flat pass.
    if(mc.name==='EP07 deep blue-gray hull plates')col.setHex(0x335a70);
@@ -80,13 +83,33 @@ window.EP07CanvasView=function(T){
     const A=idx?idx[j]:j,B=idx?idx[j+1]:j+1,C=idx?idx[j+2]:j+2;
     const i=3*A,k=3*B,l=3*C,iz=v[i+2],kz=v[k+2],lz=v[l+2];
     if(bed&&g.attributes.scanFade&&(g.attributes.scanFade.getX(A)+g.attributes.scanFade.getX(B)+g.attributes.scanFade.getX(C))<.18)continue;
-    if(!iz||!kz||!lz)continue;
-    const x=v[i],y=v[i+1],x1=v[k],y1=v[k+1],x2=v[l],y2=v[l+1];
+    if(iz&&kz&&lz){
+     raster(A,B,C,i,k,l,v[i],v[i+1],iz,v[k],v[k+1],kz,v[l],v[l+1],lz,false);
+    }else if(iz||kz||lz){
+     const pts=[],near=camera.near;
+     for(const j of [i,k,l]){
+      const X=a[j],Y=a[j+1],Z=a[j+2];
+      pts.push([q[0]*X+q[4]*Y+q[8]*Z+q[12],q[1]*X+q[5]*Y+q[9]*Z+q[13],q[3]*X+q[7]*Y+q[11]*Z+q[15]]);
+     }
+     const poly=[];let prev=pts[2];
+     for(const p of pts){
+      if((prev[2]>near)!==(p[2]>near)){
+       const t=(near-prev[2])/(p[2]-prev[2]);
+       poly.push([prev[0]+(p[0]-prev[0])*t,prev[1]+(p[1]-prev[1])*t,near]);
+      }
+      if(p[2]>near)poly.push(p);
+      prev=p;
+     }
+     for(const p of poly){p[2]=1/p[2];p[0]=w*.5*(1+p[0]*p[2]);p[1]=h*.5*(1-p[1]*p[2])}
+     for(let m=2;m<poly.length;m++)raster(A,B,C,i,k,l,...poly[0],...poly[m-1],...poly[m],true);
+    }
+   }
+   function raster(A,B,C,i,k,l,x,y,iz,x1,y1,kz,x2,y2,lz,cut){
     const ax=x1-x,ay=y1-y,bx=x2-x,by=y2-y,det=ax*by-ay*bx;
-    if(Math.abs(det)<.22)continue;
+    if(Math.abs(det)<.22)return;
     const left=Math.max(0,Math.floor(Math.min(x,x1,x2))),right=Math.min(w-1,Math.floor(Math.max(x,x1,x2)));
     const top=Math.max(0,Math.floor(Math.min(y,y1,y2))),bottom=Math.min(h-1,Math.floor(Math.max(y,y1,y2)));
-    if(left>right||top>bottom)continue;
+    if(left>right||top>bottom)return;
     const u=a[k]-a[i],s=a[k+1]-a[i+1],t=a[k+2]-a[i+2],u2=a[l]-a[i],s2=a[l+1]-a[i+1],t2=a[l+2]-a[i+2];
     const nx=s*t2-t*s2,ny=t*u2-u*t2,nz=u*s2-s*u2;
     const lit=.68+.48*Math.abs((nx*L+ny*U+nz*F)*norm)/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
@@ -101,7 +124,7 @@ window.EP07CanvasView=function(T){
       const depthAt=dk*iz+di*kz+dj*lz,offset=yy*w+xx;
       if(depthAt<=depth[offset])continue;
       depth[offset]=depthAt;
-      if(tex){
+      if(tex&&!cut){
        const tx=(uv[2*A]*dk*iz+uv[2*B]*di*kz+uv[2*C]*dj*lz)/depthAt;
        const ty=(uv[2*A+1]*dk*iz+uv[2*B+1]*di*kz+uv[2*C+1]*dj*lz)/depthAt;
        pixels[offset]=tex.pixels[Math.floor((1-ty)*(tex.h-1))*tex.w+Math.floor(tx*(tex.w-1))];

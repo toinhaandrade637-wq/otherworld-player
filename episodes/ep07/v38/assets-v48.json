@@ -1,8 +1,8 @@
 [
   {
     "path": "CHANGELOG.md",
-    "bytes": 1046,
-    "sha256": "45419780b63392f8865d7a90caa765b33b251b7ee7bd3dca3aee0506519636c5"
+    "bytes": 1908,
+    "sha256": "c28c970a31c85138ec112dfb536f65f38fa02ccf923e56b51f5107061dcf815e"
   },
   {
     "path": "README.md",
@@ -12,12 +12,12 @@
   {
     "path": "index.html",
     "bytes": 28152,
-    "sha256": "8d195ce99ad9c850f60d2c423ec9e61b587912254440e9e3368be226667a135a"
+    "sha256": "bacb7c4e8c4eb9a3839bb5c9a8644367b2ab0d61c8d478e55226c0aa5eccdf39"
   },
   {
     "path": "src/canvas-view.js",
-    "bytes": 8014,
-    "sha256": "ee76ac315dfa2d9e2b568b3dd29ebd1fc5e0d3d10cc05aa2b6a3902501bc1f27"
+    "bytes": 9027,
+    "sha256": "39063839f91ff64dff53e2b74938722d65b2e6caf6aca04f602f741148e8921f"
   },
   {
     "path": "src/coast48/coast_rocks_03-0.bin",
@@ -121,8 +121,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 294908,
-    "sha256": "57050044c777d4f3a222f63008ef52a7094bc86980e4c679573d1e663c5b15d2"
+    "bytes": 295139,
+    "sha256": "1f300d291c58f327e40919e70e979327ffba81aa4d0e2da6be549e3c1d6708ac"
   },
   {
     "path": "src/materials.js",
@@ -141,8 +141,13 @@
   },
   {
     "path": "src/qa/sea48.cjs",
-    "bytes": 1169,
-    "sha256": "e054bc186b59d920f0803c8409e57fc456e15e7fefb135c7220f7f00e47e3a53"
+    "bytes": 1565,
+    "sha256": "3428f012fc28928c01c6ab07f05990fc5f23c316178556b0af9c918087b80678"
+  },
+  {
+    "path": "src/qa/start48.cjs",
+    "bytes": 1132,
+    "sha256": "1ed3f2ffe2e65fb0289ba8314e767741f5068bdaddf64c0a2e3e19c3723ccd31"
   },
   {
     "path": "src/qa/worker48.cjs",
@@ -156,12 +161,12 @@
   },
   {
     "path": "src/ship.js",
-    "bytes": 93199,
-    "sha256": "49a1415cde24b37d4539046f29dddf436248f2a0cc6ee927f2ef6e117c3960be"
+    "bytes": 93220,
+    "sha256": "58db0bf8da34b0830525c3eb8f0716600420a31269ac5dad1684028c6721db10"
   },
   {
     "path": "src/stream48.js",
-    "bytes": 6613,
-    "sha256": "467d2decd9cded9c6fb68f7031ad0a0c631b4900721b33a8c14be4241c8c7b30"
+    "bytes": 7341,
+    "sha256": "5c6846d72a95d1301455caf5bae41f592f7778be74ae8288570e02eb4b70aa36"
   }
 ]

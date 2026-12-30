@@ -70,7 +70,7 @@ window.EP07ShipSteps48=function*(ctx){
   let cfg=kind==='wall'?{u:1.062,v:1.733,n:.85,metal:1}:kind==='wood'?{u:.6,v:.6,n:.32,metal:0}:{u:.384,v:.384,n:.52,metal:1};
   m.color.setHex(hex);m.roughness=kind==='deck'?.55:kind==='wood'?.69:.63;m.metalness=kind==='deck'?.44:.03;
   m.map=null;m.bumpMap=null;m.bumpScale=0;m.normalMap=null;m.roughnessMap=null;m.metalnessMap=null;
-  m.userData={...m.userData,ep07PBR:kind==='wall'?'paint':kind==='wood'?'wood':'deck',ep07Texture:kind==='wall'?'paint':kind,ep07Tile:cfg.u,ep07Photo:{name:kind==='wall'?'Derived Marine Plate':kind==='wood'?'Derived Fine Grained Wood':'Pressed Steel Relief',source:cabinMeta[kind==='wall'?'steel':kind],license:kind==='deck'?'original procedural relief':'CC0 1.0'},ep07CabinSurface:kind};
+  m.userData={...m.userData,ep07PBR:kind==='wall'?'paint':kind==='wood'?'wood':'deck',ep07Texture:kind==='wall'?'paint':kind,ep07Tile:cfg.u,ep07Photo:{name:kind==='wall'?'Derived Marine Plate':kind==='wood'?'Derived Fine Grained Wood':'Pressed Steel Relief',source:cabinMeta[kind==='wall'?'steel':kind],license:kind==='deck'?'original procedural relief':'CC0 1.0'},ep07CabinSurface:kind,ep07PreviewColor:hex};
   if(ctx.renderer?.isSoftware38||typeof document==='undefined'||typeof Image==='undefined')return m;
   const p=Promise.all([srcTex(kind+'C',cfg.u,cfg.v,true),srcTex(kind+'N',cfg.u,cfg.v,false),srcTex(kind+'A',cfg.u,cfg.v,false)]).then(([c,n,a])=>{
    if(!c||!n||!a)return false;

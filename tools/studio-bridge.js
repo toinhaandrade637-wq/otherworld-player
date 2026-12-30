@@ -95,7 +95,8 @@ function ep07Adapter(where,outerFrame){
  function cameraRows(){
   let a=Array.from(d.querySelectorAll('button[data-cam]'));if($('overview'))a.unshift($('overview'));
   const mode=d.querySelector('[data-mode].active')?.dataset.mode||'upper',station=Number(d.querySelector('#stations .current,#stations .active')?.dataset.station||1),meta=window.OW_THUMBNAILS?.ep07;
-  const preview=w.ep07?.stage2DirectorState?.(),directorKey=preview?.active&&preview.follow?({mirror:'detail',handoff:'handoff',clip:'darkbox'})[preview.shot]:null;const actualKey=freeWalk()?(freeState().cameraKey||camKey):(directorKey||camKey);const active=actualKey==='dock'&&mode==='lower'?'dock-lower':actualKey;
+  const preview=w.ep07?.stage2DirectorState?.(),directorKey=preview?.active&&preview.follow?({mirror:'detail',handoff:'handoff',clip:'darkbox'})[preview.shot]:null;const liveKey=w.ep07?.studio48?.stats?.().camera;
+  const actualKey=freeWalk()?(freeState().cameraKey||camKey):(directorKey||(a.some(e=>e.dataset.cam===liveKey)?liveKey:camKey));const active=actualKey==='dock'&&mode==='lower'?'dock-lower':actualKey;
   const thumbFor=(id,ok)=>ok?(meta?.cameras?.[id]||null):null; const sameThumb=id=>meta?.stationShots?.[station+':'+(id==='dock'?'upper':mode)]?.[id]||null;
   let rows=a.map(e=>{const id=e.dataset.cam||'overview',allow=!!sameThumb(id)||(station===1&&mode==='upper'&&!!thumbFor(id,true)),thumb=sameThumb(id)||thumbFor(id,allow);
     return {id,label:id==='dock'?'靠泊全景 · 上面':cleanText(e)||id,group:CAM_GROUP[id]||'勘景',mode:id==='dock'?'upper':mode,station,active:id===active,disabled:walkBlocked()||isDisabled(e),thumb,thumbDisabled:!allow, ...(thumb?{thumbTitle:'EP07 当前版本真实实景机位'}:{})};});

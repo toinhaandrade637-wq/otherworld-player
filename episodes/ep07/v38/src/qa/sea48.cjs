@@ -23,3 +23,10 @@ for(const side of [1,-1]){
  assert.ok(sample(false),'section or crossing');
 }
 console.log('PASS opaque and transparent sea from both sides');
+// A near-plane intersection must not erase the entire cabin panel.
+world.clear();C.position.set(0,0,0);C.lookAt(0,0,-1);
+const wall=new T.BufferGeometry();
+wall.setAttribute('position',new T.Float32BufferAttribute([-1,-1,-2,1,-1,-2,0,1,.5],3));
+world.add(new T.Mesh(wall,testObject.material));
+assert.ok(sample(false),'close camera still sees the clipped wall');
+console.log('PASS near plane');

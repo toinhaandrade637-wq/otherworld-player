@@ -71,7 +71,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v484"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=ep07-v483"></script>
+<script src="scene-catalog.js?v=ep07-v485"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=ep07-v483"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -154,7 +154,17 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
      summary.textContent+='　场景页内 · 模块就绪 '+fmt(s.modules)+' / 设备试绘 '+fmt(s.device)+' / 搭建 '+fmt(s.build)+' / 等待贴图 '+fmt(s.images)+' / 首帧 '+fmt(s.draw);
     }
     summary.hidden=false;
-   };p.append(b,summary)
+   };p.append(b,summary);
+   if(row?.id==='ep07'&&(!studio.ready||studio.scope==='director')&&!studio.readout?.walking&&!activePath){
+    const cpu=studio.boot?.device==='canvas-cpu',restart=el('button','panel-button',cpu?'重开场景 · 尝试标准材质':'重开场景 · 流畅预览');
+    restart.type='button';
+    restart.onclick=()=>{
+     if(row?.id!=='ep07'||activePath||studio.readout?.walking||studio.ready&&studio.scope!=='director')return;
+     const u=new URL(location.href);u.searchParams.set('quality',cpu?'auto':'cpu');
+     history.replaceState(history.state,'',u);window.OtherworldPortal.reload();
+    };
+    p.append(restart);
+   }
   }
   if(openPanel==='cameras'){let last=null;for(const c of studio.cameras||[]){if(c.group!==last){last=c.group;if(last)p.append(el('h3',null,String(last)))}const b=el('button','panel-button'+(c.active?' selected':''),c.label||c.id);b.type='button';b.disabled=!!c.disabled||(!studio.ready&&!canStatic(c));b.title=b.disabled?'载入完成后可切换':c.label;b.onclick=()=>chooseCamera(c.id);p.append(b)}}
   for(const g of (studio.groups||[]).filter(g=>groupKind(g)===openPanel&&!(row?.id==='ep07'&&g.id==='rule'))){if(g.label)p.append(el('h3',null,g.label));for(const i of g.items||[]){if(i.type==='info'){p.append(el('p','panel-empty',i.label));continue}if(i.type==='select'||i.type==='range'){const wrap=el('label','panel-field'),lab=el('span',null,i.label),input=el(i.type==='select'?'select':'input');if(i.type==='range'){input.type='range';for(const k of ['min','max','step','value'])if(i[k]!==undefined)input[k]=i[k]}else for(const o of i.options||[]){let op=el('option',null,o.label);op.value=o.value;if(String(o.value)===String(i.value))op.selected=true;input.append(op)}input.disabled=!!i.disabled;input.onchange=()=>command(i.id,i.type==='range'?Number(input.value):input.value);wrap.append(lab,input);p.append(wrap);continue}let b=el('button','panel-button'+(i.active?' selected':''),i.label||i.id);b.disabled=!!i.disabled;b.onclick=()=>command(i.id,i.value);p.append(b)}}
@@ -321,7 +331,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   $('pathFace').disabled=transit||pathScrub;
   const face=r.face==='lower'?'下':'上';const dest=r.face==='lower'?'上':'下';
   if(r.dual){const label=pathFlipPending?'检查…':r.cutPending?'换面中':r.transition?'穿水中':p.shot==='send'?'换'+dest+'舱':r.slowDevice?'快切'+dest+'层':'到'+dest+'层';textIf('pathFace',label);$('pathFace').title=p.shot==='send'?'保持同刻，剪辑到另一个真实暗箱（不是穿墙）':r.slowDevice?'当前软件渲染较慢：保持同刻快速切层，不重新载入；空间工具可查看连续穿水，非角色步行':'保持同刻，从真实船外摄影机穿水换面；不重新载入场景';$('pathFace').setAttribute('aria-label',$('pathFace').title)}
-  textIf('pathTitle',p.place+' · '+p.title);textIf('pathSpeed',r.speed+'×');
+  textIf('pathTitle',p.title.startsWith(p.place+' · ')?p.title:p.place+' · '+p.title);textIf('pathSpeed',r.speed+'×');
   const copy=pathCopy(p,r);textIf('pathRole',copy.who);textIf('pathPhase',copy.phase);textIf('pathNote',copy.note);
   // No parent animation loop competes with the child WebGL renderer.
   pathTimer=setTimeout(updatePath,r.playing||transit||pathScrub?120:300);
@@ -335,7 +345,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   const old=activePath,prior=old?.api.state(),preserve=old?.api===api&&old.p.shot==='opening'&&p.voyageKind==='complete'&&prior?.preflightStage==='long-cue'&&prior.t>=prior.duration-.001&&!prior.playing;
   endPath(preserve);
   const epoch=pathEpoch,sceneFrame=epFrame();showPanel(null);closeLight();
-  $('pathBar').hidden=false;document.body.classList.add('path-on');textIf('pathTitle',p.place+' · '+p.title);textIf('pathRole','导演预演');textIf('pathPhase','准备当前三维机位…');textIf('pathNote','稍候，保留当前场景；不另开页面。');textIf('pathClock','');$('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=true;$('pathFace').hidden=true;
+  $('pathBar').hidden=false;document.body.classList.add('path-on');textIf('pathTitle',p.title.startsWith(p.place+' · ')?p.title:p.place+' · '+p.title);textIf('pathRole','导演预演');textIf('pathPhase','准备当前三维机位…');textIf('pathNote','稍候，保留当前场景；不另开页面。');textIf('pathClock','');$('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=true;$('pathFace').hidden=true;
   requestAnimationFrame(()=>requestAnimationFrame(async()=>{
    const keep=()=>epoch===pathEpoch&&epFrame()===sceneFrame;
    if(!keep())return;
@@ -435,7 +445,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   if(scene.id==='ep07')addTool('tools/studio-mode.js?v=ep07-v16-20261228');
   if(scene.id==='ep02')addTool('tools/studio-legacy.js?v=light-v16-20261228');
   addTool('portal-capture.js?v=ep07-v44-wip-20261229');
-  addTool('tools/studio-bridge.js?v=ep07-v483');
+  addTool('tools/studio-bridge.js?v=ep07-v485');
  }
  window.addEventListener('otherworld:leaving',()=>endPath());
  window.addEventListener('message',e=>{

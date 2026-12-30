@@ -73,7 +73,8 @@ function draw38(camera,reflectedSide=0){
   const sea=window.ep07?.water?.sea;
   const opaque=mode!=='section'&&sea?.visible&&sea.parent?.visible!==false&&sea.material?.visible&&
    !sea.material.transparent&&sea.material.depthWrite&&!sea.userData.ep07OpticalDryOpening;
-  return renderer.render(scene,camera,opaque);
+  const motion=!!(drag||pinchPrev||playing||run38?.playing||run38?.transition||window.ep07?.walk?.active||window.ep07?.islandWalk?.active);
+  return renderer.render(scene,camera,opaque,motion&&!captureBufferTemporary38);
  }
  if(quality!=='fast')return renderer.render(scene,camera);
  const changed=[],skipped=[],W=renderer.getRenderTarget()?.width||renderer.domElement.width||800;
@@ -128,21 +129,21 @@ async function ship48(ctx){
 }
 
 let renderer;
-const requestedQuality48=new URLSearchParams(location.search).get('quality');
+const requestedQuality48=stream48?.option||new URLSearchParams(location.search).get('quality');
 const explicitGL48=['fast','high','auto'].includes(requestedQuality48);
 try{
  if(requestedQuality48==='cpu')throw Error('canvas');
  renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!explicitGL48});
  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),name=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';
  bootStatus.device=/SwiftShader|llvmpipe|softpipe|software rasterizer|Microsoft Basic Render/i.test(name)?'software-confirmed':ext?'nonsoftware-reported':'unreported';
- if(!explicitGL48&&bootStatus.device==='software-confirmed'){
+ if(!explicitGL48&&(bootStatus.device==='software-confirmed'||(!name&&navigator.hardwareConcurrency<=4))){
   renderer.dispose();renderer.forceContextLoss?.();throw Error('software rendering');
  }
 }catch(e){
  renderer=window.EP07CanvasView(T);bootStatus.device='canvas-cpu';stream48?.discardTextures();
 }
 markBoot('rendererCreated');
-const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||new URLSearchParams(location.search).get('quality')==='fast';
+const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||requestedQuality48==='fast';
 if(light38)$('quality').value='fast';
 let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false,captureBufferTemporary38=false;
 function bootFrameWait(gl,initial=true){if(renderer.isSoftware38)return Promise.resolve();
@@ -2121,6 +2122,7 @@ else setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRend
 // scene objects, the same camera and live game state. Never replay a run.
 function useCanvas48(){
  if(renderer.isSoftware38)return;
+ stream48?.graphicsLoss();
  const old=renderer,layer=window.EP07CanvasView(T);
  renderer=layer;ctx.renderer=layer;window.ep07.renderer=layer;quality='fast';
  const input=old.domElement;
