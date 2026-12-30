@@ -151,7 +151,12 @@ export function tissue(root,id){
  // to the moving subject instead of swimming over the surface.
  const granules=dermis(id)
  m.addEventListener('dispose',()=>granules.dispose())
+ const previous=m.onBeforeCompile
  m.onBeforeCompile=shader=>{
+  // Keep the shared film finish when the interactive facial response is
+  // installed after the character material pass. Both layers write into the
+  // same physical-light chunks and remain deterministic for the bind pose.
+  previous?.(shader)
   shader.uniforms.uDermis={value:granules}
   shader.uniforms.uFlush=tint
   shader.vertexShader='varying vec3 vLocalSkin;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLocalSkin=position;')
