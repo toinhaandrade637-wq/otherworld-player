@@ -1,9 +1,10 @@
+import {darkenContact} from './grounding.js?v=30'
 // Software path for browsers that cannot allocate a WebGL2 context.
 // Reads the same indexed geometry, planting, transforms and procedural textures.
 // The depth buffer is in positive view-space metres for both ortho and pinhole views.
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {smooth} from './layout.js?v=20'
-import {finish} from './cpu-finish.js?v=20'
+import {smooth} from './layout.js?v=30'
+import {finish} from './cpu-finish.js?v=30'
 
 const {min,max,abs,sqrt,floor,ceil,sin,cos}=Math
 const noise=new Float32Array(256*256)
@@ -34,7 +35,8 @@ export function raster(canvas){
  const shadowMap={enabled:true,needsUpdate:true}
  // Vertex stride 10. Screen xy, eye depth, UV, linear albedo RGB, normal-light, normal-up.
  let v=new Float32Array(0),ripple,Z,albedo,frame,illum,lit,shade,W,H,season,env
- let tex,threshold,water,seasonGray,ground
+ let tex,threshold,water,falling,seasonGray,ground
+ let normalTex,reliefX,reliefY,metal,rough,viewX,viewY,Lx,Ly,Lz
  function project(g,m,model,tone,cam){
   const attr=g.attributes,p=attr.position.array,n=attr.normal?.array,c=m.vertexColors?attr.color?.array:null,uv=attr.uv?.array
   const count=attr.position.count,stride=attr.color?.itemSize||3
@@ -48,7 +50,7 @@ export function raster(canvas){
   for(let i=0,k=0;i<count;i++,k+=10){
    const j=3*i,x=p[j],z=p[j+2]
    let y=p[j+1]
-   if(water){
+   if(water&&!attr.falling){
     const surge=1-smooth(2,7.2,sqrt((x-44)**2+(z-56)**2))
     y+=level*(.3+.7*smooth(-12,-9,z))+.54*surge*smooth(1.42,2.18,level)
     y-=.054*smooth(1.46,2.16,level)*(1-smooth(1.35,3.4,sqrt((x-33.25)**2+(z-51.43)**2)))
@@ -63,7 +65,7 @@ export function raster(canvas){
    if(water){
     v[k+3]=x;v[k+4]=z
     v[k+5]=m.uniforms.lo.value.r;v[k+6]=m.uniforms.lo.value.g;v[k+7]=m.uniforms.lo.value.b
-    v[k+8]=.56;v[k+9]=y-attr.bed.array[i]
+    v[k+8]=.56;v[k+9]=attr.falling?attr.falling.getX(i):y-attr.bed.array[i]
     continue
    }
    const ix=stride*i
@@ -88,6 +90,23 @@ export function raster(canvas){
   const da=v[a+2],db=v[b+2],dc=v[c+2]
   const bdx=fy/det,bdY=-fx/det,cdx=-ey/det,cdY=ex/det
   const qa=1/da,qb=1/db,qc=1/dc
+  // Reconstruct tangent axes in view metres from the clipped edges. Keep
+  // the sign of the UV determinant on mirrored planks and bark seams.
+  let ts=0,bs=0,detail=0
+  if(normalTex&&min(da,db,dc)<18&&abs(det)>3.5){
+   const u1=v[b+3]-v[a+3],u2=v[c+3]-v[a+3],v1=v[b+4]-v[a+4],v2=v[c+4]-v[a+4]
+   const sign=Math.sign(u1*v2-u2*v1)
+   if(sign){
+    const ax=(x-W*.5)*da*viewX,ay=(y-H*.5)*da*viewY
+    const px=(v[b]-W*.5)*db*viewX-ax,py=(v[b+1]-H*.5)*db*viewY-ay,pz=da-db
+    const qx=(v[c]-W*.5)*dc*viewX-ax,qy=(v[c+1]-H*.5)*dc*viewY-ay,qz=da-dc
+    const tx=px*v2-qx*v1,ty=py*v2-qy*v1,tz=pz*v2-qz*v1
+    const bx=qx*u1-px*u2,by=qy*u1-py*u2,bz=qz*u1-pz*u2
+    ts=sign*(tx*Lx+ty*Ly+tz*Lz)/sqrt(1e-12+tx*tx+ty*ty+tz*tz)
+    bs=sign*(bx*Lx+by*Ly+bz*Lz)/sqrt(1e-12+bx*bx+by*by+bz*bz)
+    detail=min(1,abs(det)*.025)
+   }
+  }
   for(let j=top;j<=bottom;j++){
    let u=bdx*(left-x)+bdY*(j-y),w=cdx*(left-x)+cdY*(j-y)
    for(let i=left,i0=j*W+left;i<=right;i++,i0++,u+=bdx,w+=cdx){
@@ -119,7 +138,7 @@ export function raster(canvas){
      const low=field(xx*.52,zz*.63-phase*.3)
      const mid=field(xx*2+low,zz*9+xx*.7-phase*3+low*2)
      const fine=field(xx*4+low,zz*22-phase*4+mid*1.7)
-     if(drop<.05&&season!==3)ripple[i0]=.04+fine*.92
+     if(!falling&&drop<.05&&season!==3)ripple[i0]=.04+fine*.92
      const spray=field(xx*19+mid,zz*2-phase*2.5)
      const froth=field(xx*6+mid,zz*31+low-phase*3.8)
      const lip=smooth(.46,.07,depth)*smooth(.46,.9,froth)
@@ -127,12 +146,40 @@ export function raster(canvas){
      const glitter=max(0,.43*fine+.35*froth+.22*mid-.673)
      const spume=Math.exp(-abs(zz+8.13+mid)*1.35)*(.31+1.33*froth*froth)
      const ripples=.053*low*low+.069*mid*mid+.59*lip+8.6*glitter*glitter+spume
-     const white=season===3?.13+.09*mid:ripples+drop*streak
+     const curtain=falling?field(xx*14+low,depth*6-phase*2.8)*.52+field(xx*41,depth*12-phase*5)*.28+field(xx*3,depth*2-phase)*.2:0
+     const white=falling?.12+1.63*curtain*curtain+.29*depth*depth:season===3?.13+.09*mid:ripples+drop*streak
      red+=white*.83;green+=white*.94;blue+=white
     }
     albedo[k]=red;albedo[k+1]=green;albedo[k+2]=blue
     illum[i0]=h*v[a+8]+f*v[b+8]+g*v[c+8]
+    if(detail>0){
+     const nx=(normalTex[ix]/127.5-1)*reliefX,ny=(normalTex[ix+1]/127.5-1)*reliefY
+     const perturb=ts*nx+bs*ny
+     const weight=detail*.77*(1-smooth(4,18,d))
+     const normalLit=max(0,(illum[i0]+perturb)/sqrt(1+nx*nx+ny*ny))
+     illum[i0]+=weight*(normalLit-illum[i0])
+     // Diffuse sky inside the grove still lights upward-facing ridges.
+     const skyRelief=1+weight*(perturb*.36-.12*(nx*nx+ny*ny))
+     const sheen=weight*metal*(.43+.91*(1-rough))*max(0,normalLit-.54)**2
+     albedo[k]=max(0,red*skyRelief+sheen);albedo[k+1]=max(0,green*skyRelief+sheen*.81);albedo[k+2]=max(0,blue*skyRelief+sheen*.58)
+    }
     lit[i0]=water?1:h*v[a+9]+f*v[b+9]+g*v[c+9]
+    if(ground&&!seasonGray&&season===1){
+     const x=(h*v[a+3]+f*v[b+3]+g*v[c+3])*6+88,z=(h*v[a+4]+f*v[b+4]+g*v[c+4])*6-101
+     if(abs(x)<5&&abs(z)<5){
+      const noise=field(x*1.24,z*1.42)
+      const film=1-smooth(3.45,4.81,sqrt(x*x+z*z)+.78*(noise-.43))
+      const row=x*2.26,col=z*2.26,u=row-floor(row)-.5,m=col-floor(col)-.5
+      const age=env*2.7+floor(row)*.6761+floor(col)*.3487,born=age-floor(age)
+      const dr=sqrt(u*u+m*m)-.456*born
+      const scatter=cos(dr*145)*Math.exp(-630*dr*dr)*(1-born)
+      const sheen=film*(.023+.067*field(x*.68,z*.41)+.035*noise+.041*scatter)
+      albedo[k]=red*(1-.75*film)+sheen*.69
+      albedo[k+1]=green*(1-.75*film)+sheen
+      albedo[k+2]=blue*(1-.75*film)+sheen*1.16
+      if(film>.51)ripple[i0]=.5+.11*scatter
+     }
+    }
     if(ground&&!seasonGray&&(season===0||season===2)){
      const x=(h*v[a+3]+f*v[b+3]+g*v[c+3])*6+88,z=(h*v[a+4]+f*v[b+4]+g*v[c+4])*6-101
      if(abs(x)<18&&abs(z)<18){
@@ -171,10 +218,19 @@ export function raster(canvas){
    if(!o.isMesh||o.name==="云顶"||shade&&!o.castShadow)return
    const g=o.geometry,m=o.material
    if(!m?.visible||!g?.attributes.position)return
-   water=!!g.attributes.bed
+   water=!!g.attributes.bed;falling=!!g.attributes.falling
    if(m.isShaderMaterial&&!water||m.transparent&&m.opacity<.6)return
    threshold=m.alphaTest*255
    tex=m.map&&(!shade||threshold>0)&&g.attributes.uv?readMap(m.map):null
+   normalTex=null
+   if(tex&&!shade&&!seasonGray&&m.normalMap&&shadowMap.enabled){
+    const n=readMap(m.normalMap)
+    if(n.w===tex.w&&n.h===tex.h){
+     normalTex=n.data;reliefX=m.normalScale.x;reliefY=m.normalScale.y
+    }
+   }
+   metal=m.metalness||0
+   rough=m.roughness||.75
    if(!g.boundingSphere)g.computeBoundingSphere()
    const arr=g.index?.array,count=g.attributes.position.count,N=arr?.length||count
    for(let i=0;i<(o.isInstancedMesh?o.count:1);i++){
@@ -244,6 +300,9 @@ export function raster(canvas){
    shadowMap.needsUpdate=false
   }
   W=canvas.width;H=canvas.height;Z=cameraZ;Z.fill(Infinity);ripple.fill(0)
+  const lightDir=sun.position.clone().sub(sun.target.position).transformDirection(cam.matrixWorldInverse)
+  Lx=lightDir.x;Ly=lightDir.y;Lz=lightDir.z
+  viewX=2/(W*cam.projectionMatrix.elements[0]);viewY=-2/(H*cam.projectionMatrix.elements[5])
   draw(scene,cam,false)
   const pix=frame.data,N=W*H
   const m=light.multiplyMatrices(shadow.matrixWorldInverse,cam.matrixWorld).elements
@@ -307,6 +366,7 @@ export function raster(canvas){
    }
   }
   if(shadowMap.enabled&&!seasonGray&&cam.position.y<18)scatter(pix,m,xx,yy,scale,s)
+  darkenContact(pix,Z,cam,W,H,scene.userData.contacts||[])
   finish(pix,Z,W,H,s,t,cam,seasonGray)
   // Subpixel detail in distant leaf clusters and wet stone can alias on a small canvas.
   // Blend immediate neighbours in a separate pass to avoid directional smear.

@@ -1,9 +1,9 @@
-import {traverse} from './traverse.js?v=20'
-import {createDrill} from './drill.js?v=20'
-import {ids,names,stations,clamp} from './layout.js?v=20'
-import {state,beats,acts,clock,seasonText,seasonName,actor,teams} from './score.js?v=20'
-import {plan,updatePlan} from './chart.js?v=20'
-import {makeScout} from './scout.js?v=20'
+import {traverse} from './traverse.js?v=30'
+import {createDrill} from './drill.js?v=30'
+import {ids,names,stations,clamp} from './layout.js?v=30'
+import {state,beats,acts,clock,seasonText,seasonName,actor,teams} from './score.js?v=30'
+import {plan,updatePlan} from './chart.js?v=30'
+import {makeScout} from './scout.js?v=30'
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],set=(e,s)=>{if(e.textContent!==s)e.textContent=s}
 const cameraNotes=[
  '钟塔在右，河谷从左后方折进画面。山脊、瀑布和树顶分作三层。',

@@ -1,3 +1,4 @@
+import {sheltered} from './layout.js?v=30'
 // CPU view pass. Distances are positive, in camera-space metres. All lighting
 // and aerial perspective are already in the input colour buffer.
 let lightness=new Uint8Array(0),glint=new Float32Array(0),blur=new Float32Array(0)
@@ -95,7 +96,7 @@ function localLight(pix,z,W,H,s,cam,gray){
 
 // A fixed, repeating volume of seeds in world metres. Particles are projected
 // through the current lens and depth-tested against the scene at each sample.
-const seeds=new Float32Array(3900*4)
+const seeds=new Float32Array(10800*4)
 let random=14027
 for(let i=0;i<seeds.length;i++)seeds[i]=((random=Math.imul(random,1664525)+1013904223)>>>0)/4294967296
 function wrap(x){return x-32*floor((x+16)/32)}
@@ -111,7 +112,7 @@ function weather(pix,z,W,H,s,t,cam){
  const heightFade=min(1,(41-origin.y)/16)
  if(heightFade<=0)return
  const rain=s===1,leaf=s===2
- const count=[580,3900,276,1770][s]
+ const count=[580,10800,276,1770][s]
  const vx=[.18,3.25,1.68,.62][s],vy=[-.09,-18,-1.36,-1.03][s],vz=rain?.65:.2
  const fx=W*.5*cam.projectionMatrix.elements[0],fy=H*.5*cam.projectionMatrix.elements[5]
  const wx=(m[0]*vx+m[4]*vy+m[8]*vz)*.026
@@ -130,6 +131,7 @@ function weather(pix,z,W,H,s,t,cam){
   if(x<-18||y<-18||x>W+18||y>H+18)continue
   const fade=heightFade*min(1,(d-1.55)*.64,(16-d)*.32,(16-abs(dx))*.56,(16-abs(dy))*.56,(16-abs(dz))*.56)
   if(rain){
+   if(sheltered(origin.x+dx,origin.y+dy,origin.z+dz))continue
    let sx=fx*(wx-a*wz)/d,sy=-fy*(wy-b*wz)/d
    const length=max(1,abs(sx),abs(sy)),steps=min(19,Math.ceil(length))
    sx/=length;sy/=length
@@ -137,7 +139,7 @@ function weather(pix,z,W,H,s,t,cam){
     const px=x+j*sx,py=y+j*sy
     if(px<0||py<0||px>=W-1||py>=H-1)continue
     const i=(py|0)*W+(px|0),weight=abs(sy)>abs(sx)?px-(px|0):py-(py|0)
-    const alpha=fade*(.08+.16*q)*(1-abs(2*j/steps-1)*.73)
+    const alpha=fade*(.105+.19*q)*(1-abs(2*j/steps-1)*.73)
     tint(pix,z,i,d,alpha*(1-weight),red,green,blue)
     tint(pix,z,i+(abs(sy)>abs(sx)?1:W),d,alpha*weight,red,green,blue)
    }

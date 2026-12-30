@@ -1,4 +1,4 @@
-import {trace, length, paths, routes, clamp, mix, sample, smooth, height} from './layout.js?v=20'
+import {trace, length, paths, routes, clamp, mix, sample, smooth, height} from './layout.js?v=30'
 // Scene order and hard boundaries are from V7.4.2. Interior cue times = previs.
 export const acts=[
  [0,1,'01','营地 · 四季钟','十秒准备另计。六人从石环出发，先找花谷北口。'],
@@ -10,7 +10,7 @@ export const acts=[
  [720,1,'07','秋 · 倒木峡谷','涉过浅滩，到南岸等风倒木。五人先过，林序绑绳后过桥，亲手按下枯叶石。'],
  [1026,7,'08','秋 · 回营前','三灯齐亮，塔门仍闭。18:00 钟响后回营，冬季开门。'],
  [1080,1,'09','冬 · 冻河床','沿着春季冲开的藤口，走夏季留下的低位河床。冰封从后方逼近。'],
- [1330,6,'10','冬 · 树桥','陈默复刻重塑，把普通木楔压进桥脚卡槽，桥面暂时稳定。'],
+ [1330,6,'10','冬 · 树桥','陈默复刻重塑，把普通木楔压进桥脚卡槽，林序压住南端绳结，示意队友先过。'],
  [1410,6,'11','冬 · 最后三十秒','北端绳结松动。林序压住，周之之回拉半步，六人冲向高地。'],
  [1431,8,'12','冬 · 中央钟塔','六名真人全部入塔，停表 23:51。林序留下最后一格预见。']
 ]
@@ -37,6 +37,9 @@ export function state(t){
  const lights=Number(t>=164)+Number(t>=653)+Number(t>=1025)
  return {time:t,season,gate:lift>.01,lift,roots:t>=147,low:t>=620,drop,floating:t>=529,fallT,fallen:t>=881,lashing:t>=934&&t<944,tied:t>=944,wedge:t>=1352,lights,open:t>=1080&&lights===3,won:t>=1431,
   skills:[2-Number(t>=129),2,2-Number(t>=528),2-Number(t>=1352),2,2],
+  // Keep fabrication and ownership independent of a hand withdrawing.
+  keyForm:season===1?smooth(521,526.8,t):season===3?smooth(1345,1351.6,t):0,
+  transfer:season===2?smooth(881,887,t):0,keySeat:season===3?smooth(1344,1344.8,t):0,
   impact:season===1?clamp((t-502)/8):0,sag:sagAt(t),
   handed:t>=887,preview:t>=129&&t<134,bypass:t>=500&&t<580,pedal:pedalAt(t),swept:t>=994,crack:t>=1330,registered:t>=528,
   cue:acts.findLastIndex(a=>t>=a[0])}
@@ -45,7 +48,7 @@ export const beats=[
  [[0,'从石环出发',1],[48,'北上花谷',2],[129,'预见 · 五秒',3],[139,'铜轮',3],[147,'冲开花根',3],[164,'嫩芽点亮',3],[359,'回营前',3]],
  [[360,'洪水入谷',1],[407,'一人向北，五人向东',2],[502,'踏杆卸压',3],[506,'浮木撞柱',3],[525,'木楔登记',5],[547,'浮桥过河',5],[576,'铜轮关闸',3],[616,'退水靠岸',5],[654,'雨滴点亮',5]],
  [[720,'低水回营',1],[823,'涉过浅滩',5],[878,'风倒巨木',6],[884,'桥前交楔',6],[925,'五人先过',6],[940,'绑绳加固',6],[990,'程希拨叶',7],[1026,'枯叶点亮',7],[1079,'三灯待冬',8]],
- [[1080,'开塔回营',1],[1186,'穿过藤口',2],[1263,'低位冻河',5],[1332,'桥面开裂',6],[1350,'陈默补楔',6],[1393,'纪衡伸手',6],[1410,'北锚压绳',6],[1410.8,'周之之回拉',6],[1421,'冲过高地',7],[1427,'奔向塔门',8],[1431,'六人入塔',8]]
+ [[1080,'开塔回营',1],[1186,'穿过藤口',2],[1263,'低位冻河',5],[1332,'桥面开裂',6],[1350,'陈默补楔',6],[1369,'南端稳绳',6],[1393,'纪衡伸手',6],[1410,'北锚压绳',6],[1410.8,'周之之回拉',6],[1421,'冲过高地',7],[1427,'奔向塔门',8],[1431,'六人入塔',8]]
 ]
 // The timeline is evaluated from absolute seconds, including when scrubbing backwards.
 // Centre-line distance never reverses. Small marks at work sites are local x/z moves.
@@ -97,6 +100,9 @@ function track(s,i){
   marks.push([43,crest],[58,crest],[95,fork],[106,fork],[174,toRaft-1.48*r],[240,queue])
   if(i===3)marks.push([247,queue],[249,toTree+.63],[274,toTree+.63])
   else marks.push([274+r,queue],[275+2.25*r,toTree])
+  // The autumn wraps are still present. Lin braces them from the
+  // southern side first and does not reach the north knot until 23:28.
+  if(i===0)marks.push([288,toTree+1.21],[290,toTree+1.21])
   marks.push([302.5+5.1*r,offTree])
   if(i===5)marks.push([308.6,offTree+.98],[313.1,offTree+1.07])
   const waiting=offTree+[0,1.41,3.3,7.56,4.72,6.14][i]
@@ -217,6 +223,7 @@ function position(t,s,i,withFeet=true){
   }
  }
  if(s===3){
+  if(i===0){shift(1366.25,1368,.79);shift(1370,1372,-.79)}
   if(i===3){shift(1326,1328,.64);shift(1354,1356,-.64)}
   if(i===1){shift(1410,1411,0,.65);shift(1411,1414,0,-.65)}
   // Unfold into two files before the threshold, without snapping to another lane.
@@ -237,10 +244,10 @@ const cues=[
  [0,628.1,634.8,'signal',[8.46,4.04,51]],
  [1,649,656,'touch',[44,2.19,56.428]]],
  [[0,881,887,'pass',[51.74,4.02,25.63]],[2,881,887,'pass',[51.74,4.02,25.63]],
- [0,934,945,'tie',[51.21,3.09,19.66]],[2,981,994,'crouch',[57,6.19,-29.572]],
+ [0,934,945,'tie',[51.08,3.055,19.581]],[2,981,994,'crouch',[57,6.19,-29.572]],
  [0,1022,1028,'touch',[57,6.19,-29.572]]],
- [[3,1344,1354,'crouch',[50.975,3.224,20.37]],[0,1409.5,1411.15,'tie',[50.45,3.12,-.72]],
- [4,1392.5,1393.8,'pull',[50,4.09,-1.49]],[5,1392.5,1393.8,'pull',[50,4.09,-1.49]],
+ [[3,1344,1354,'crouch',[50.975,3.224,20.37]],[0,1368,1370,'tie',[51.08,3.055,19.581]],[0,1409.5,1410.47,'tie',[50.45,3.29,-.72]],[0,1410.47,1411.12,'pull',[50,3.89,-1.28]],
+ [4,1392.68,1393.8,'pull',[50,4.09,-1.49]],[5,1392.5,1393.8,'pull',[50,4.09,-1.49]],
  [1,1410.48,1411.12,'pull',[50,3.89,-1.28]]]
 ]
 export function actor(t,i){
@@ -261,7 +268,7 @@ export function actor(t,i){
   reach=smooth(start,start+span,t)*(1-smooth(stop-span,stop,t))
   pose=act;target=act==='wheel'?wheelGrip(state(t).lift):p
   if(act==='pull'){
-   const b=position(t,s,i===1?0:(i===4?5:4),false)
+   const b=position(t,s,i<2?1-i:(i===4?5:4),false)
    target=[(a.x+b.x)*.5,p[1],(a.z+b.z)*.5]
   }
   const facing=act==='pedal'?Math.PI:Math.atan2(target[0]-a.x,target[2]-a.z)
@@ -270,7 +277,7 @@ export function actor(t,i){
  }
  const footTarget=pose==='pedal'?[target[0],target[1]+.078*(1-pedalAt(t)),target[2]]:null,footReach=footTarget?reach:0
  if(footTarget){reach=0;target=null}
- return {...a,theta,footReach,footTarget,moving:move>.005,inside:s===3&&a.z<=-60.37999999&&Math.abs(a.x-44)<=1.6,pose,reach,target}
+ return {...a,theta,footReach,footTarget,speed:move/.36,moving:move>.005,inside:s===3&&a.z<=-60.37999999&&Math.abs(a.x-44)<=1.6,pose,reach,target}
 }
 export function allowed(k,st){
  switch(k){

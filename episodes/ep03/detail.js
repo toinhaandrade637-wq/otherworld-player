@@ -1,5 +1,5 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {height,clear,rx,mix,smooth,clamp} from './layout.js?v=20'
+import {height,clear,rx,mix,smooth,clamp} from './layout.js?v=30'
 // Reused sedimentary blocks. Unequal rings create a broken leading edge,
 // and a separate linear height / roughness map holds the smaller fractures.
 export function rockBatch(s,count){
@@ -140,6 +140,7 @@ export function detail(scene,s,r,facies,rockRandom,ridgeRandom){
   rocks.setColorAt(i++,color(s===3?0xa6b1ad:k%5===0?0x777948:0x615f50).multiplyScalar(.68+r()*.71))
  }
  rocks.name='F06 rocks';rocks.count=i;rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks)
+ shoulders(scene,s,rocks,r)
  watershed(scene,s,ridgeRandom)
 }
 
@@ -204,4 +205,63 @@ function watershed(scene,s,r){
  dome.setAttribute('color',new T.Float32BufferAttribute(hues,3))
  const sky=new T.Mesh(dome,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,depthWrite:false,fog:false}))
  sky.name='云顶';sky.renderOrder=-1;scene.add(sky)
+}
+// Foundations grown into the shore, with a gravel fan at their feet.
+// All dimensions in metres. Caps, wall faces and talus use a shared rock mesh.
+function shoulders(scene,s,base,r){
+ const o=new T.Object3D(),C=new T.Color()
+ const batch=(count,name)=>{
+   const mesh=new T.InstancedMesh(base.geometry,base.material,count)
+   mesh.name=name;mesh.count=0;mesh.receiveShadow=mesh.castShadow=true;scene.add(mesh)
+   return (x,y,z,w,h,d,shade,angle=0,tilt=.07)=>{
+    o.position.set(x,y,z);o.rotation.set((r()-.5)*tilt,angle,(r()-.5)*tilt)
+    o.scale.set(w,h,d);o.updateMatrix()
+    mesh.setMatrixAt(mesh.count,o.matrix)
+    mesh.setColorAt(mesh.count++,C.set(shade).multiplyScalar(.78+.44*r()))
+   }
+ }
+ const green=[0x707240,0x435739,0x907046,0xd3dbdd][s],rock=[0x646052,0x4b4940,0x685948,0x838784][s]
+ const gate=batch(140,'F05 • folded sandstone')
+ for(const a of [-1,1]){
+  for(let j=0;j<6;j++){
+   const x=-43+a*(13.7+j*2.5),z=a>0?-39+j*1.28:-42-j*.65
+   const upper=18.3+1.4*Math.sin(j*1.2)+r()*2
+   for(let k=0;k<5;k++){
+    const f=k/4,top=k===4
+    gate(x,1.2+f*(upper-1.2),z-f,3.3+r(),2.94,2.65+r()*.68,top?green:rock,.2+.14*r(),.24)
+   }
+  }
+  for(let j=0;j<26;j++){
+   const x=a<0?-59.4-j*.42:-30.6+j*.43,z=a<0?-39.9-r()*1.4:-32.6+j*.64+r()*1.5
+   if(clear(x,z)<2.3)continue
+   const h=.64+r()**2*3.29
+   gate(x,height(x,z)+h*.19,z,1.08+.47*h,h,1.65,r()<.38?green:rock,r()*3,.36)
+  }
+ }
+ const flat=batch(169,'F07 • flood-scoured shelves')
+ // Follow the 0.78 m contour. The ford runs south and must remain free.
+ function shoreline(z){
+  let x=rx(z)+5
+  while(x<37&&height(x,z)<.78)x+=.052
+  return x
+ }
+ for(let j=0;j<22;j++){
+  const z=53.12+j*.31,x=shoreline(z)+.14*r()-.04
+  if(clear(x,z)<1.14)continue
+  const w=.43+.49*r()
+  flat(x,.345,z,w,.61,w*.81,rock,.43+r()*.48,.25)
+  if(j%2===0)flat(x+.12,.88,z,w*1.16,.105+.12*r(),w*.95,green,.18+r()*.37,.12)
+ }
+ for(let j=0;j<94;j++){
+  const z=53.25+r()*6.19,x=shoreline(z)-.23-r()*1.09
+  if(clear(x,z)<.72||height(x,z)<-.56)continue
+  const w=.072+r()**2*.36
+  flat(x,height(x,z)-.03,z,w,w*.66,.76*w,rock,r()*3,.41)
+ }
+ const fore=batch(47,'F02 • near-side moss shelf')
+ for(let j=0;j<42;j++){
+  const side=j%2?1:-1,x=-88+side*(1.75+r()*4.22),z=108.85+r()*3.3
+  const w=.36+r()**2*1.31
+  fore(x,height(x,z)-.2*w,z,w,w*.52,w*.87,j%3?green:rock,r()*3,.56)
+ }
 }

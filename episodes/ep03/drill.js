@@ -1,8 +1,8 @@
 // EP03 director rehearsal. Coordinates in layout order (x, z, walking height).
 // Score is a reference performance. In this module changes are committed by contact,
 // never inferred from the jump cuts or timestamp of that performance.
-import {paths,trace,length,sample,dist,clamp,smooth} from './layout.js?v=20'
-import {teams,seasonText,allowed,state as opening,clock,wheelGrip,footing} from './score.js?v=20'
+import {paths,trace,length,sample,dist,clamp,smooth} from './layout.js?v=30'
+import {teams,seasonText,allowed,state as opening,clock,wheelGrip,footing} from './score.js?v=30'
 
 // Staging value only. The script specifies the 45 s rescue, not the speed of ice.
 const frostWindow=20
@@ -13,7 +13,7 @@ const instructions={
  cross:'五人渡河',close:'林序关闸',drain:'退水 · 林序沿石脊返回',summer:'周之之按雨滴石',
  ford:'涉浅滩到南岸',fall:'风倒巨树 · 程希递楔',ahead:'五人先过桥',tie:'林序绑绳后过桥',
  clear:'程希拨开落叶',autumn:'林序按枯叶石',ice:'穿藤口走冻河床',crack:'检查桥脚裂缝',
- wedge:'陈默复刻 · 卡入木楔',bridge:'六人通过树桥',press:'林序压住北端绳结',
+ wedge:'陈默复刻 · 卡入木楔',bridge:'林序稳住南绳 · 六人过桥',press:'林序压住北端绳结',
  pull:'周之之回拉林序',enter:'六人冲入钟塔',risk:'演练冰封出局',rescue:'林序持续按杆',
  replace:'改由阿野按杆',release:'松开救援杆',reset:'重新排演'
 }
@@ -46,7 +46,7 @@ const wrong={
  enter:['turn','水闸已经关闭。所有人都要跨过塔门。']
 }
 const gateStand=[-51.47,-33.44,8],springStone=[-55,-34.57,9.19],rainStone=[44,56.43,2.19],leafStone=[57,-29.57,6.19]
-const wheel=[-51.46,-33.96,9.49],lever=[-51.74,-33.49,8.2],chip=[11.67,51.08,3.05],anchor=[50.45,-.72,3.12]
+const wheel=[-51.46,-33.96,9.49],lever=[-51.74,-33.49,8.2],chip=[11.67,51.08,3.05],anchor=[50.45,-.72,3.29]
 const work=[null,[13.84,51.14,2.95],chip,[11.67,51.08,2.98],[9.99,51.48,2.95],[8.87,51.48,2.95]]
 const southStands=[[52.61,24.54,3],[50.02,24.81,3],[51.71,26.16,3],[50.52,26,3],[52.14,27.34,3],[49.01,27.83,3]]
 const west=[null,...five.map(i=>[13.35-1.12*(i-1)-(i===1?.06:0),i>3?50.93:51,2.45])]
@@ -70,7 +70,7 @@ export function createDrill(){
  reset()
  const next=()=>!prepared?'start':st.out>=0?'rescue':script[st.season][stage]||'bell'
  const stop=()=>actors.forEach((a,i)=>{
-  a.moving=false;a.pose=i===st.out?'frozen':'idle';a.reach=0;a.target=null;a.footTarget=null;a.footReach=0;st.pedal=0
+  a.moving=false;a.speed=0;a.pose=i===st.out?'frozen':'idle';a.reach=0;a.target=null;a.footTarget=null;a.footReach=0;st.pedal=0
  })
  function fail(reason){
   done=true;busy=false;queue=[];message=reason;st.won=false;stop()
@@ -80,7 +80,7 @@ export function createDrill(){
   st.time=(s+1)*360
   if(s===3)return fail('24:00 终钟。只有 '+actors.filter(a=>a.inside).length+' 人入塔，挑战失败。')
   if(st.lights<=s)return fail(clock(st.time)+' 钟响。'+seasonText[s]+'祭坛未亮，挑战失败。')
-  st.season++;st.cue=[0,3,6,8][st.season];st.open=st.season===3&&st.lights===3
+  st.season++;st.transfer=st.keyForm=st.keySeat=0;st.cue=[0,3,6,8][st.season];st.open=st.season===3&&st.lights===3
   stage=0;actors=all.map(actorAt);st.pass=0;st.impact=0;shot=1;detail=false
   busy=false;queue=[];active=''
   message=seasonText[st.season]+'季开始，六人回营，签到清零。'+['','闸开，花根已冲开。','闸闭，低水位与靠岸浮桥保留。','三灯已亮，树桥加固，钟塔开放。'][st.season]
@@ -113,21 +113,36 @@ export function createDrill(){
      if(j===0&&dist(source,b)<1.85)continue
      if(dist(points.at(-1),b)>.03)points.push(b)
     }
+    // Fold the first brace into the crossing. The other five continue
+    // on their own clocks. Only Lin waits two seconds at the existing wraps.
+    const guard=active==='bridge'&&i===0
+    if(guard)points.push([50.79,19.79,3])
+    const holdAt=guard?length(points)/speed:Infinity
     const goal=goals?.[i]
     if(goal&&dist(points.at(-1),goal)>.001)points.push(goal)
     const rank=Math.max(0,order.indexOf(i))
-    return {i,points,d0:actors[i].d,total:Math.max(0,length(points)-(goal?0:order.slice(0,rank).filter(k=>k%2===i%2).length*1.16)),delay:rank*(approachFord?.80:.71)+(active==='bridge'&&i===0?1.33:active==='bridge'&&i===1?1.08:0)}
+    return {i,points,holdAt,rest:guard?2:0,d0:actors[i].d,total:Math.max(0,length(points)-(goal?0:order.slice(0,rank).filter(k=>k%2===i%2).length*1.16)),delay:rank*(approachFord?.80:.71)+(active==='bridge'&&i===0?1.33:active==='bridge'&&i===1?1.08:0)}
    })
-   return Math.max(.05,...tracks.map(a=>a.total/speed+a.delay))
+   return Math.max(.05,...tracks.map(a=>a.total/speed+a.delay+a.rest))
   }
   phase(prepare,view,(_,dt)=>{
-   for(const {points,total,i,delay,d0} of tracks){
-    const a=actors[i],d=Math.min(total,Math.max(0,dt-delay)*speed)
+   for(const {points,total,i,delay,d0,holdAt,rest} of tracks){
+    const a=actors[i],wait=dt-delay-holdAt
+    const d=Math.min(total,Math.max(0,dt-delay-Math.min(rest,Math.max(0,wait)))*speed)
     if(total&&dt>=delay){
      const [x,z,y,theta]=sample(points,d)
      Object.assign(a,{x,z,y:sole(x,z),theta,d:d0+d,inside:st.open&&entered({x,y,z})})
     }
-    a.moving=d>0&&d<total;a.pose=a.moving?'walk':'idle'
+    a.moving=d>0&&d<total;a.speed=a.moving?speed:0;a.pose=a.moving?'walk':'idle'
+    if(rest){
+     a.target=null;a.reach=0
+     if(wait>=0&&wait<rest){
+      a.moving=false;a.speed=0
+      const facing=a.theta
+      gesture(i,[51.08,19.581,3.055],'tie',smooth(0,.5,wait)*smooth(2,1.5,wait))
+      a.theta=facing+(a.theta-facing)*a.reach
+     }
+    }
    }
    if(active==='bridge'){
     st.sag=smooth(1.1,-.58,actors[4].z)
@@ -226,7 +241,8 @@ export function createDrill(){
    case 'vent':
     st.cue=4;contact(0,lever,'crouch',4,3,()=>{st.bypass=true;st.impact=1},u=>{if(u>.54)st.bypass=true;st.impact=clamp((u-.55)/.45)},true);break
    case 'copy':
-    contact(2,chip,'crouch',7,5,()=>{st.registered=true;st.skills[2]--},()=>{
+    contact(2,chip,'crouch',7,5,()=>{st.registered=true;st.skills[2]--},u=>{
+     st.keyForm=smooth(.22,.80,u)
      if(dist(position(actors[3]),position(actors[2]))>1.8)return fail('陈默未能在近旁看清完整动作。')
      gesture(1,work[1],'hold',.98)
      gesture(3,chip,'crouch',.5)
@@ -266,6 +282,7 @@ export function createDrill(){
     phase(6,6,u=>{st.fallT=smooth(0,1,u)},()=>{st.fallen=true;st.fallT=1})
     approach(2,[52.05,25.36,3],6)
     phase(3,6,u=>{
+     st.transfer=smooth(0,1,u)
      for(const i of [0,2]){
       const a=actors[i];face(a,[52.33,24.95,4.04]);a.pose='pass'
       a.reach=smooth(0,.2,u)*(1-smooth(.8,1,u))
@@ -278,7 +295,7 @@ export function createDrill(){
    case 'tie':
     approach(0,[50.6,23,3],6)
     approach(0,[50.79,19.79,3],6)
-    contact(0,[51.21,19.66,3.09],'tie',9,6,()=>{st.tied=true;st.lashing=false},()=>{st.lashing=true})
+    contact(0,[51.08,19.581,3.055],'tie',9,6,()=>{st.tied=true;st.lashing=false},()=>{st.lashing=true})
     walk([0],trace(['log','ledge']).slice(1),high,1.81,6)
     phase(.5,7,()=>{});break
    case 'clear':
@@ -303,7 +320,9 @@ export function createDrill(){
       approach(i,southStands[i],6)
      }
     }
-    contact(3,[50.975,20.37,3.224],'crouch',6,6,()=>{st.wedge=true;st.iceProgress=0;st.skills[3]--});break
+    contact(3,[50.975,20.37,3.224],'crouch',6,6,()=>{st.wedge=true;st.iceProgress=0;st.skills[3]--},u=>{
+     st.keySeat=smooth(0,.22,u);st.keyForm=smooth(.22,.81,u)
+    });break
    case 'bridge':
     if(!allowed('log',st))return fail('桥脚仍在开裂。')
     walk(all,i=>i===3?[]:paths.log.slice(0,1),justNorth,1.38,6,[3,5,2,4,1,0])
@@ -313,7 +332,7 @@ export function createDrill(){
      gesture(4,grip,'pull',smooth(.25,.54,u)*smooth(1,.82,u))
     },()=>{},true);break
    case 'press':
-    st.cue=10;contact(0,anchor,'hold',4,6,()=>{st.knot=true},()=>{},true);break
+    st.cue=10;contact(0,anchor,'tie',4,6,()=>{st.knot=true},()=>{},true);break
    case 'pull':
     approach(1,[49.83,-.78,3],6)
     contact(1,[50.135,-.495,4.09],'pull',2,6,()=>{st.pulled=true},u=>{

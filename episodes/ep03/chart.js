@@ -1,5 +1,5 @@
-import {names,ids,stations,paths,length,rx} from './layout.js?v=20'
-import {mainLines,solo,actor,teams,state,acts,seasonText,seasonName,clock} from './score.js?v=20'
+import {names,ids,stations,paths,length,rx} from './layout.js?v=30'
+import {mainLines,solo,actor,teams,state,acts,seasonText,seasonName,clock} from './score.js?v=30'
 const sx=x=>x*2.45+370,sz=z=>z*2.45+208
 const line=p=>p.map(([x,z])=>sx(x)+','+sz(z)).join(' ')
 const fix=['','营地','花谷','水闸','瀑布','河岸','树桥','高地','钟塔']

@@ -28,7 +28,7 @@ def build(out):
     license = (root / '../../assets/props/vendor/three-r170/LICENSE.txt').read_text('utf-8')
     css = (root / 'studio.css').read_text('utf-8')
     body = (root / 'index.html').read_text('utf-8')
-    body = body.replace('<link rel="stylesheet" href="studio.css?v=20">','<style>'+css+'</style>')
+    body = body.replace('<link rel="stylesheet" href="studio.css?v=30">','<style>'+css+'</style>')
     code = r'''<script>
 (async function(){
  const urls={}
@@ -48,9 +48,9 @@ def build(out):
  msg.hidden=false
 })
 </script>'''.replace('__SOURCES__',inline(modules))
-    body = body.replace('<script type="module" src="main.js?v=20"></script>','<!--\n'+license+'\n-->\n'+code)
+    body = body.replace('<script type="module" src="main.js?v=30"></script>','<!--\n'+license+'\n-->\n'+code)
     out.write_bytes(body.encode('utf-8'))
     print(out.name, out.stat().st_size, 'bytes',len(modules),'modules · no external assets')
 
 if __name__ == '__main__':
-    build(Path(sys.argv[1] if len(sys.argv)>1 else 'EP03_时间循环森林_R2_四季勘景.html'))
+    build(Path(sys.argv[1] if len(sys.argv)>1 else 'EP03_时间循环森林_R3_四季勘景.html'))

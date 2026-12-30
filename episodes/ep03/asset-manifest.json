@@ -1,7 +1,7 @@
 {
   "episode": "EP03",
   "title": "时间循环森林",
-  "version": "R2",
+  "version": "R3",
   "status": "在制 · 四季勘景与指令联排",
   "script": "V7.4.2 / 03-01..03-12",
   "units": "m",
@@ -24,83 +24,93 @@
   "files": [
     {
       "path": "README.md",
-      "size": 9741,
-      "sha256": "2428ac28efef28282b5fee6b149b9cdba3a8777ac58a67f9cd4c6bc44075bad8"
+      "size": 12497,
+      "sha256": "093256a0f6f263aaee1d26617a79aab4c42f254e073462fb86897a6a97e097ee"
     },
     {
       "path": "atmosphere.js",
-      "size": 13912,
-      "sha256": "cf417e34b99f554f8e836bd0b4e73e35144fad183a83a2490661fdb7542683eb"
+      "size": 15501,
+      "sha256": "2638748677e6c763f5185be12e5b1bd4d200aa9925396dbc823aae7bf9c1ab97"
     },
     {
       "path": "chart.js",
       "size": 5228,
-      "sha256": "4605ed94486d77b6fcde18b0c0102020d9971cb38432b921d8d2705c5c6e81f4"
+      "sha256": "d1461d8adbab39788fb1050e7450f047c728cdb5083f931fdb6864ef4fe437b2"
     },
     {
       "path": "check.mjs",
-      "size": 2908,
-      "sha256": "59c10c9d7dacc6bc13dd1988c1f754f57ef717bff0f6247f6525eb5021e21676"
+      "size": 3005,
+      "sha256": "096aa852acbd87bfdd6bd7f1fdf4824b9791ec627e809eac1511deac7eb97b02"
     },
     {
       "path": "continuity.test.mjs",
-      "size": 10163,
-      "sha256": "4a09215cf3fa80f127d152c0a5a47e6d56d1b77c08d8180b577b34352c2e9c60"
+      "size": 10656,
+      "sha256": "f1e17cb8f82b4ad3734fb98351dabefad2941d543019c1f3b83f0458086cdf32"
     },
     {
       "path": "costume.js",
-      "size": 15007,
-      "sha256": "942f28959294677612770e226f329260ac55d0115e40929be44aab6797051b8b"
+      "size": 29341,
+      "sha256": "c556bad7e9fa959d45a0eadfe6c0e8793a54e7b75a9b9abb3799a64e671d56eb"
     },
     {
       "path": "cpu-finish.js",
-      "size": 6250,
-      "sha256": "c7aab2071d2db7b208fa32e6a521d3a05146173b6158b69c0ca471525e9d8cb6"
+      "size": 6358,
+      "sha256": "da742c25e7e11b17892b231ff53f2179fdae1c8d05179b4916c4342a753b9d7c"
     },
     {
       "path": "detail.js",
-      "size": 10961,
-      "sha256": "3e741957ae4c1cc4c7de68f97bdd0bc1fa6f3268c7d6d92716560d4bfcf85856"
+      "size": 13320,
+      "sha256": "39ec0abfbdc05e9ca8e3b20d3ee552373defb148de5e09b48c83a1342ff2898d"
     },
     {
       "path": "drill.js",
-      "size": 19592,
-      "sha256": "dc7fbcea6030d023719bee991930997ca232676ffeed7a88080a5ad42974c3d6"
+      "size": 20475,
+      "sha256": "c03f392810d00f7e1884dbdff640c9a43b5c7b93c95e1abef715c42607bf3c9e"
     },
     {
       "path": "drill.test.mjs",
-      "size": 9298,
-      "sha256": "279fd80e14cb6821482075c8f16f0e5d02048c039965dc5121bdb09bd80efc7a"
+      "size": 9536,
+      "sha256": "2b5f3acb958bc2e24ea120d42dbec679f64344825b94d0d0561cdacb69bd401f"
+    },
+    {
+      "path": "grip.test.mjs",
+      "size": 7862,
+      "sha256": "8d0c9a7f50e19b5f8b86e2e4f869ed0f5d5d998342ce0b85272276cfae276d89"
+    },
+    {
+      "path": "grounding.js",
+      "size": 1797,
+      "sha256": "b63fbce901bf4578e1c4fa0dcca2a44cebf705d5f954c4f419b08fb84811bfa2"
     },
     {
       "path": "grove.js",
-      "size": 48300,
-      "sha256": "97ae4ac3c225cbe62e8781ea5cc4f4df05ff03b8206e5226396aa15f95c84da9"
+      "size": 54375,
+      "sha256": "31fe55d3d1671ce0e43442e73501afbc6097f45348dae8f8c9772e87793bfe0f"
     },
     {
       "path": "index.html",
       "size": 3985,
-      "sha256": "c6ca7205bfa82f2b212974c92953f3e02ff48edeca81b9d1e3cb0c7ddd336ff8"
+      "sha256": "d84824fafe05bdff8dd1d84a3e10c3eec286815ef1fe0e9ba811d166986cf007"
     },
     {
       "path": "layout.js",
-      "size": 5647,
-      "sha256": "16e1ea9888329ebcf2e023425891f474338f6b23a52572858743149a6bb076f6"
+      "size": 6222,
+      "sha256": "8b14d1371a60d76242f067dd73b19ae8f8cc280ea18f8e7401356495b6f7a502"
     },
     {
       "path": "lens.js",
-      "size": 6450,
-      "sha256": "493334fbe7c3e732548337b41a25acfc4edc40c395b7748f65fe4599173e4a3c"
+      "size": 6977,
+      "sha256": "4a32a56b09c3ddd44b07546e2a0eae6e54a48090c7eeb57d0903ef9260d190b9"
     },
     {
       "path": "main.js",
       "size": 24533,
-      "sha256": "a6bdade7464137de65da47c545decbc2d5eefe8acccddd73d8e2fdc504f47649"
+      "sha256": "9429aeb347a4a15459292a79e066c13b5d5678a5cd07f94f639c96f64293faa7"
     },
     {
       "path": "pack.py",
       "size": 2185,
-      "sha256": "f4fdaae6b63e29f54e6687fe360bc394cc8584a24ca568aa01075b012821712e"
+      "sha256": "13c797236b8da392116dc6d8f5e619d303cbcf6abd16b74ce17bcf3574c52c6c"
     },
     {
       "path": "package.json",
@@ -114,23 +124,28 @@
     },
     {
       "path": "raster.js",
-      "size": 15250,
-      "sha256": "12d4a5570433445f49ea82dd4bc716ad62ea6ade1991ef4012b03ca326899c6f"
+      "size": 18467,
+      "sha256": "dac6eed83e50987033d677b1cf6a2f94169c4353fa88909206f2c4b7f0a597b1"
+    },
+    {
+      "path": "scale.test.mjs",
+      "size": 4148,
+      "sha256": "fd9f1223433ebe6b27e8a49f21b3b7ce021d7e5f47218cad3826de96c2707ded"
     },
     {
       "path": "score.js",
-      "size": 14804,
-      "sha256": "925217289da2ac96a00c2a6ebe333db1a44afea3e48b43453dcceec50c2535a4"
+      "size": 15447,
+      "sha256": "1d3c946cd8e886b01a091312fddccbb53f3386d51e84f6aa6e58d1eb886c1ca2"
     },
     {
       "path": "scout.js",
-      "size": 12766,
-      "sha256": "2c010d94c0d4131416426b6a4ed357ee70798db0e45dff85e86f030c0c323084"
+      "size": 12495,
+      "sha256": "42340ccfcb45ae90e3f179f18d43210a251fe7b0a39ce7aaeea7e5a5cb3b409a"
     },
     {
       "path": "structures.js",
-      "size": 66036,
-      "sha256": "c07bd2be4993365d1736689bc2af2f4530c3861b3f803691e9b347ad07ab6dfc"
+      "size": 69374,
+      "sha256": "53957101daaad00063b85d480136a15f129be5a642b2146970db806dd44772ea"
     },
     {
       "path": "studio.css",
@@ -140,7 +155,7 @@
     {
       "path": "traverse.js",
       "size": 1578,
-      "sha256": "0887bbcf286110c92f5f3cc9c11eb34cde510601bbbf530c9e8b27051c6efeb1"
+      "sha256": "7cad88d0e454ff7112e3d1cb8ca5eb1971071eab8f7d96220d0d9a9b567d972a"
     },
     {
       "path": "traverse.test.mjs",
@@ -149,19 +164,29 @@
     },
     {
       "path": "valley.js",
-      "size": 15854,
-      "sha256": "79645e9fde09aee7ecc547ed85dadf5978eb103a41804fa164c552b7490499c1"
+      "size": 30664,
+      "sha256": "e863089d462493ae338b7ea843323a42e6680121fe3ba55fe66884a1e565ec37"
     },
     {
       "path": "verification.txt",
-      "size": 9188,
-      "sha256": "e0a1fdb9147c95f2f82b07ac5a39ebaec86b01e8c947ea453e1be8db220f906c"
+      "size": 18002,
+      "sha256": "ba6a78b504bfdedceaeb06aecbc4383747f40853d484c9cb0412915e4c414cf8"
+    },
+    {
+      "path": "walk.js",
+      "size": 1930,
+      "sha256": "3e70dc61f1ce015be82eacb68eb753e2fe54b143884ae4e2144cd05c59b430a6"
+    },
+    {
+      "path": "walk.test.mjs",
+      "size": 1518,
+      "sha256": "5c7e98727325abe382e2f806bc8beb384530e3e616a0d15dc67a929844c25b7d"
     }
   ],
   "offlineBuild": {
-    "path": "EP03_时间循环森林_R2_四季勘景.html",
-    "size": 1007735,
-    "sha256": "c6b95a698c5a986b32dc13d1d922e9331c8b5d2772b137bd2481ee1c196ac2c7",
+    "path": "EP03_时间循环森林_R3_四季勘景.html",
+    "size": 1060698,
+    "sha256": "502b58b225780b09b0203a2d4c5b94977c8041e2c59cbdf09c5a35c495c10bdc",
     "publishedInTree": false
   }
 }

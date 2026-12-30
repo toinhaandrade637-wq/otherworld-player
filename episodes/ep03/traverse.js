@@ -1,7 +1,7 @@
 // A distance ruler through the same centre-lines used for the cast. Stop the
 // dramatic clock where the whole selected path is physically traversable.
-import {length,clamp,sample,routes,trace} from './layout.js?v=20'
-import {state,allowed,footing,solo,mainLines} from './score.js?v=20'
+import {length,clamp,sample,routes,trace} from './layout.js?v=30'
+import {state,allowed,footing,solo,mainLines} from './score.js?v=30'
 export const eyeHeight=1.62
 export function traverse(season,upstream=false){
  const alone=season===1&&upstream

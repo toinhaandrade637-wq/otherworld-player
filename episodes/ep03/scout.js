@@ -1,21 +1,23 @@
-import {raster} from './raster.js?v=20'
-import {crew} from './costume.js?v=20'
-import {makeLens} from './lens.js?v=20'
-import {atmosphere} from './atmosphere.js?v=20'
+import {walkStart,walkFloor} from './walk.js?v=30'
+import {bootPositions} from './grounding.js?v=30'
+import {raster} from './raster.js?v=30'
+import {crew} from './costume.js?v=30'
+import {makeLens} from './lens.js?v=30'
+import {atmosphere} from './atmosphere.js?v=30'
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {clear,height,wet,paths,nearest,sample,clamp,length,mix,smooth} from './layout.js?v=20'
-import {state,allowed,actor,teams,footing} from './score.js?v=20'
-import {grove} from './grove.js?v=20'
-import {structures} from './structures.js?v=20'
-import {valley} from './valley.js?v=20'
+import {clear,height,wet,paths,nearest,sample,clamp,length,mix,smooth} from './layout.js?v=30'
+import {state,allowed,actor,teams,footing} from './score.js?v=30'
+import {grove} from './grove.js?v=30'
+import {structures} from './structures.js?v=30'
+import {valley} from './valley.js?v=30'
 const V=(...a)=>new T.Vector3(...a)
 export const cameras=[
  [[66,97,108],[16,35,-39],44],
- [[-88.5,5.72,115.1],[-88,6.75,96],43],
+ [[-88.5,5.62,115.1],[-88,6.48,96],42],
  [[-92,4.76,31],[-92,6.1,22],48],
- [[-47.25,10.45,-20.25],[-46,14,-36],56],
+ [[-44.46,10.32,-20.65],[-45.51,12.96,-36],62],
  [[-5.5,2.34,7.3],[-18,5.65,-10],44],
- [[31.4,3.09,67],[35,2.7,52],48],
+ [[29.4,2.67,64.3],[32.7,2.38,54],49],
  [[28,7.6,16],[52,2.1,9.2],48],
  [[55.5,5.68,-15],[56,6.7,-30],44],
  [[54,46,7],[44,38,-66],52]
@@ -65,12 +67,16 @@ export function makeScout(canvas,notify){
   climate=valley(scene,s);grove(scene,ctx);update=structures(scene,ctx);actors=crew(scene);haze=atmosphere(scene,s)
   if(software)scene.traverse(o=>{if(o.isDirectionalLight)o.shadow.mapSize.set(896,896)})
   fill=new T.PointLight([0xfff1d2,0xc1e4ff,0xffdbb5,0xe2f2ff][s],0,7,1.7);scene.add(fill)
+  // Warm sky bounce at the open door of the shelter. There is no lit
+  // hearth in the rain and no self-emitting roof boards.
+  const bounce=new T.PointLight([0xffdaa4,0x97c9db,0xffd291,0xd9e7fe][s],[4.7,2.1,3.52,2.7][s],6,1.9)
+  bounce.position.set(-81.1,6.06,99.18);scene.add(bounce)
   renderer.toneMappingExposure=[1.04,1.17,.99,1][s]
   season=s;sunDirty=true
  }
  function fieldOfView(fov=baseFov){
   baseFov=fov
-  const portrait=Math.min(1.65,Math.max(1,1.36/cam.aspect))
+  const portrait=Math.min(1.68,Math.max(1,(lastId===1&&!walking&&!rail&&fly===false&&!detail?1.91:1.36)/cam.aspect))
   cam.fov=360/Math.PI*Math.atan(Math.tan(fov*Math.PI/360)*portrait)
   cam.updateProjectionMatrix()
  }
@@ -122,31 +128,16 @@ export function makeScout(canvas,notify){
   aim.set(x,y+rise,z);offset.setFromVector3(V(dx,lift,dz));fieldOfView(43)
   walking=false;fly=false;held={};sunDirty=true;return true
  }
- const stops=[[-88,101],[-88,101],[-92,29],[-55,-27],[-88,101],[38,54],[50,26],[54,-26],[44,-52]]
  function walk(start=true){
   if(!start){preset(lastId);return}
   walking=true;fly=false
-  const startPoint=lastId===5&&!st?.low||lastId===6&&!st?.low||lastId>=7&&!st?.fallen?0:lastId
-  ;[x,z]=stops[startPoint];y=height(x,z);az=0;elev=-.04;fieldOfView(61)
-  if(startPoint===5)az=1.64
-  if(startPoint===3)az=.64
-  if(startPoint!==lastId||lastId===4)notify('此机位无落脚点，已回到营地')
+  const point=walkStart(lastId,st||state(0))
+  ;({x,z,y,az}=point);elev=-.04;fieldOfView(61)
+  if(point.index!==lastId)notify('已从可到达的'+({1:'营地',5:'浮桥东端',6:'峡谷南岸',7:'峡谷高地'})[point.index]+'开始步行')
   canvas.focus()
  }
  function move(dx,dz){
-  const nx=x+dx,nz=z+dz
-  let best=99,py
-  if((nx+55)**2+(nz+35)**2<.86**2||(nx+51)**2+(nz+34)**2<.84**2)return false
-  if(!st.fallen&&(nx-50)**2+(nz-22.16)**2<2.25**2)return false
-  if(nx>48&&nx<52&&nz>-.98&&nz<20.98&&!allowed('log',st))return false
-  if(nx>14.04&&nx<31.96&&Math.abs(nz-51)<3&&!allowed('pontoon',st))return false
-  if(nz< -59.65&&(!st.open||Math.abs(nx-44)>1.6))return false
-  for(const [key,line] of Object.entries(paths)){
-   if(!allowed(key,st))continue
-   const [d,h]=nearest(line,nx,nz)
-   const radius={log:.82,pontoon:.78,ridge:.96,bypass:1,gate:1.34,tower:1.49}[key]||1.74
-   if(d<radius&&d<best&&Math.abs(h-y)<.35){best=d;py=h}
-  }
+  const nx=x+dx,nz=z+dz,py=walkFloor(nx,nz,y,st)
   if(py===undefined)return false
   x=nx;z=nz;y=py;return true
  }
@@ -194,8 +185,9 @@ export function makeScout(canvas,notify){
   const vision=crewOn&&st.preview
   const imageState=vision?{...st,lift:1,gate:true,roots:true}:st
   haze(env,cam,imageState,snap?.actors);climate(env,imageState,cam,aim);update(env,imageState);actors(t,crewOn,snap?.actors,st)
+  scene.userData.contacts=bootPositions(scene,cam,crewOn)
   canvas.classList.toggle('premonition',!!vision)
-  const key=[vision,st.gate,st.roots,st.fallen,st.open,st.tied,st.low,st.floating,st.wedge,st.lift,st.fallT,st.drop,st.sag,st.impact,crewOn,crewOn&&(!software||snap?.busy)?Math.floor(t*3):0,st.swept].join()
+  const key=[vision,st.gate,st.roots,st.fallen,st.open,st.tied,st.low,st.floating,st.wedge,st.lift,st.fallT,st.drop,st.sag,st.impact,crewOn,crewOn?Math.floor(t*(software?3:15)):0,st.swept].join()
   if(sunDirty||shadowPos.distanceTo(aim)>3||moving!==key){
    renderer.shadowMap.needsUpdate=true;sunDirty=false;shadowPos.copy(aim);moving=key
   }

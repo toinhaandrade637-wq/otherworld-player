@@ -102,3 +102,14 @@ export function height(x,z,c=road(x,z)){
  return h
 }
 export const floorInfo=(x,z)=>{const r=road(x,z);return [height(x,z,r),r[0]]}
+
+// World transform of the cedar shelter. Both renderers test rainfall against
+// the pitched roof footprint before drawing streaks below the rafters.
+export const shelterFrame={x:-79.32,y:4,z:97.79,heading:-.85}
+const roofSin=Math.sin(shelterFrame.heading),roofCos=Math.cos(shelterFrame.heading)
+export function sheltered(x,y,z){
+ const a=x-shelterFrame.x,b=z-shelterFrame.z
+ if(Math.abs(a)>4.4||Math.abs(b)>4.4||y>shelterFrame.y+3.7)return false
+ const u=roofCos*a-roofSin*b,v=roofSin*a+roofCos*b
+ return Math.abs(u)<3.41&&v> -2.27&&v<2.37&&y<shelterFrame.y+2.991-.261*v
+}

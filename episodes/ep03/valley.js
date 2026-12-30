@@ -1,6 +1,6 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
-import {rx,cut,waterBase,floorInfo,clamp,mix,smooth} from './layout.js?v=20'
-import {detail,rockBatch,backlight} from './detail.js?v=20'
+import {paths,sheltered,rx,cut,waterBase,floorInfo,clamp,mix,smooth} from './layout.js?v=30'
+import {detail,rockBatch,backlight} from './detail.js?v=30'
 const C=v=>new T.Color(v)
 export function random(seed=74){return ()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296}
 function moss(s){
@@ -108,6 +108,59 @@ function ground(scene,s){
     outgoingLight+=diffuseColor.rgb*vec3(2.85,2.17,1.27)*patches*penumbra;
     #include <opaque_fragment>`)
  }
+ // Dampen a narrow mineral fringe when the channel spreads. Flood marks
+ // remain after drawdown, while specular response follows the current level.
+ if(s!==3){
+  const prior=mat.onBeforeCompile,waterline={value:.73},clock={value:0}
+  mat.userData.clock=clock
+  mat.userData.waterline=waterline
+  mat.onBeforeCompile=sh=>{
+   prior.call(mat,sh)
+   sh.uniforms.waterline=waterline
+   sh.vertexShader='varying vec3 catchment;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+     '#include <begin_vertex>\ncatchment=position;')
+   sh.fragmentShader='varying vec3 catchment; uniform float waterline;\n'+sh.fragmentShader.replace('#include <roughnessmap_fragment>',`
+     #include <roughnessmap_fragment>
+     float zBank=catchment.z;
+     float datum=6.45*(1.-smoothstep(-12.,-9.,zBank))+.5*(1.-smoothstep(-38.,-12.,zBank));
+     float reach=mix(.3,1.,smoothstep(-12.,-9.,zBank));
+     float dBank=catchment.y-datum-waterline*reach;
+     float grainBank=texture2D(map,catchment.xz*.071).g;
+     float channel=1.-smoothstep(10.,21.,abs(catchment.x-(zBank<0.?.97*zBank-5.:.47*zBank-1.)));
+     float bankFilm=channel*(1.-smoothstep(.17,.68,dBank+.31*(grainBank-.5)));
+     float tideLine=channel*(1.-smoothstep(.16,.58,catchment.y-datum-2.2*reach+grainBank*.17));
+     float rainFilm=${s===1?'1.':'0.'};
+     diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.59,.48),tideLine*rainFilm);
+     diffuseColor.rgb*=1.-.35*bankFilm;
+     roughnessFactor=mix(roughnessFactor,.235+.23*grainBank,max(bankFilm,.44*rainFilm));
+   `)
+   if(s===1){
+    sh.uniforms.stormSeconds=clock
+    sh.fragmentShader='uniform float stormSeconds;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+     vec2 area=catchment.xz-vec2(-88.,101.);
+     float radius=length(area);
+     float film=0.;
+     float rings=0.;
+     if(radius<12.){
+       float noiseFloor=texture2D(map,area*.186).g;
+       float pond=1.-smoothstep(3.45,4.81,radius+.78*(noiseFloor-.43));
+       float trickles=(1.-smoothstep(5.9,11.3,radius))*smoothstep(.45,.66,noiseFloor);
+       film=(pond*.92+.33*trickles)*(1.-smoothstep(.035,.117,abs(catchment.y-4.)));
+       vec2 cell=area*2.26;
+       float born=fract(stormSeconds*2.7+dot(floor(cell),vec2(.6761,.3487)));
+       float ringDist=length(fract(cell)-.5)-.456*born;
+       rings=cos(145.*ringDist)*exp(-630.*ringDist*ringDist)*(1.-born);
+       float skyPatch=texture2D(map,area*.078+vec2(.55,.643)).g;
+       float reflected=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.)*(.065+.33*skyPatch);
+       outgoingLight=mix(outgoingLight,vec3(.034,.073,.102)*(.22+noiseFloor)+vec3(.44,.72,1.)*(reflected+.065*rings),min(.96,film));
+       outgoingLight=max(vec3(0.),outgoingLight);
+     }
+     #include <opaque_fragment>
+     if(film>.51)gl_FragColor.a=clamp(.5+.13*rings,.15,.83);`)
+   }
+  }
+  mat.customProgramCacheKey=()=> 'ep03-shore-'+s
+ }
  // Tile the index buffers only. Adjacent patches share normals, texture coordinates and vertices.
  const ix=geo.index.array
  for(let z=0;z<400;z+=50)for(let x=0;x<400;x+=50){
@@ -125,7 +178,7 @@ function ground(scene,s){
   ground.receiveShadow=true;ground.name='Valley · 0.8 m grid';scene.add(ground)
  }
  // Recessed gorge, denser natural stone faces outside the two landing zones.
- const rocks=rockBatch(s,1550)
+ const rocks=rockBatch(s,1800)
  const o=new T.Object3D(),base=C(s===3?0x908f8d:0x736e64)
  let at=0
  for(let i=0;i<2;i++)for(let x=15;x<135;x+=2.6){
@@ -155,124 +208,380 @@ function ground(scene,s){
   rocks.setMatrixAt(at,o.matrix)
   rocks.setColorAt(at++,C(s===3?0xc0c8bf:k%3?0x77755a:0x858550).multiplyScalar(.8+.35*r()))
  }
- rocks.name='F08 rocks';rocks.count=at;rocks.receiveShadow=true;scene.add(rocks)
- return rocks
-}
-function river(scene,s){
- const geom=new T.PlaneGeometry(2,2,76,640),p=geom.attributes.position
- const bed=[],grid=baseline.g.attributes.position
- for(let i=0;i<p.count;i++){
-  const z=-p.getY(i)*144,[l,m,r]=banks(z),u=p.getX(i)
-  const fall=smooth(-13.5,-11.5,z)*smooth(-7,-9,z)
-  const x=m+u*(u>0?r-m:m-l)+fall*(-18-m)*.78*(1-u*u)
-  // Close the final strip beneath the bank, including the distant ends.
-  const rim=Math.max(smooth(.954,1,Math.abs(u)),smooth(143,144,Math.abs(z)))
-  const seam=.16*Math.sin(x*1.6)+.12*Math.cos(x*3.1+z)
-  p.setXYZ(i,x,waterBase(z)-2.55*rim,z+fall*(.5*(-10.5-z)+seam))
-  const u0=(x+160)/.8,v0=(z+160)/.8,a=Math.floor(u0),b=Math.floor(v0),q=b*401+a
-  bed.push(mix(mix(grid.getY(q),grid.getY(q+1),u0-a),mix(grid.getY(q+401),grid.getY(q+402),u0-a),v0-b))
-
+ // Broken ledges shelter the fall's edge and interrupt the regular lip.
+ const shelf=random(12643)
+ for(const [x,z,size] of [[-23.64,-11.8,1.19],[-21.77,-12.04,.47],[-19.74,-12.24,.37],[-16.33,-12.1,.64],[-15.37,-11.9,.96],[-11.52,-11.87,.72]]){
+  for(let j=0;j<6;j++){
+   const w=size*(.48+.58*shelf()),h=(.51+.87*shelf())*size
+   o.position.set(x+(shelf()-.5)*size,6.35-h*.83+(shelf()-.35)*size*.95,z-.4+.92*shelf())
+   o.rotation.set(.22*shelf(),shelf()*2.71,.37*(shelf()-.5))
+   o.scale.set(w,h,w*(.84+.61*shelf()));o.updateMatrix()
+   rocks.setMatrixAt(at,o.matrix)
+   rocks.setColorAt(at++,C(s===3?0x8595a4:j%3?0x696851:0x777b49).multiplyScalar(.65+.4*shelf()))
+  }
  }
- geom.setAttribute('bed',new T.Float32BufferAttribute(bed,1))
- geom.computeVertexNormals()
- const u={time:{value:0},level:{value:0},winter:{value:s===3?1:0},mud:{value:s===1?1:0},hi:{value:C([0xacc5b3,0xabc4cf,0xd8b77e,0xe1edf2][s])},lo:{value:C([0x244735,0x314c56,0x495036,0x7c919b][s])}}
- Object.assign(u,T.UniformsUtils.clone(T.UniformsLib.fog))
- const mat=new T.ShaderMaterial({uniforms:u,side:T.DoubleSide,fog:true,vertexShader:`
-  #include <fog_pars_vertex>
-  attribute float bed;varying float depthAtBank;
-  uniform float time,level,winter;varying vec3 wp;varying float falls;
-  void main(){wp=position;falls=smoothstep(-12.55,-11.65,wp.z)*(1.-smoothstep(-9.,-8.25,wp.z));
-  wp.y+=level*mix(.3,1.,smoothstep(-12.,-9.,wp.z))+(1.-winter)*(.025*sin(4.1*wp.x+3.2*wp.z-2.4*time)+.017*cos(2.*wp.x-7.*wp.z+3.*time));
-  float surge=1.-smoothstep(2.,7.2,distance(wp.xz,vec2(44.,56.)));
-  wp.y+=surge*smoothstep(1.42,2.18,level)*(.54+.035*sin(wp.x*1.63+time*4.));
-  // The eastern landing lies in the lee of the pontoon.
-  wp.y-=.054*smoothstep(1.46,2.16,level)*(1.-smoothstep(1.35,3.4,distance(wp.xz,vec2(33.25,51.43))));
+ // Accumulations of river stones on the inside bends. Follow the real
+ // triangle plane and leave clearance around the ford and the working raft.
+ for(let j=0;j<46;j++){
+  const z=j<24?-7+shelf()*25:j<36?-35+shelf()*12:54+shelf()*8
+  const x=rx(z)+(j%2?1:-1)*(5.14+shelf()*2.99)
+  for(let k=0;k<6;k++){
+   const a=x+1.23*(shelf()-.5),b=z+2.62*(shelf()-.5)
+   const w=.052+.49*shelf()**2
+   const [,d]=floorInfo(a,b)
+   if(d<1+w||cut(a,b)>-1||b< -29&&a< -45)continue
+   const terrain=bedAt(a,b)
+   o.position.set(a,terrain-.044*w,b)
+   o.rotation.set(.4*shelf(),3.14*shelf(),.36*shelf())
+   o.scale.set(w,.43*w+.038,w*(.59+.46*shelf()));o.updateMatrix()
+   rocks.setMatrixAt(at,o.matrix)
+   rocks.setColorAt(at++,C(s===3?0x80929d:k%2?0x83765b:0x767665).multiplyScalar(.63+.65*shelf()))
+  }
+ }
+ rocks.name='F08 rocks';rocks.count=at;rocks.receiveShadow=true;scene.add(rocks)
+ return {rocks,waterline:mat.userData.waterline,clock:mat.userData.clock}
+}
+// Height at the exact surface triangle used by the shared terrain. This matters
+// at the drawdown edge: bilinear interpolation cut across the diagonal of steep
+// bank cells and produced bright right-angled foam fragments.
+function bedAt(x,z){
+ const p=baseline.g.attributes.position
+ const u=(x+160)/.8,v=(z+160)/.8,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*401+i
+ return a+b<1?p.getY(k)*(1-a-b)+a*p.getY(k+1)+b*p.getY(k+401)
+   :p.getY(k+402)*(a+b-1)+(1-b)*p.getY(k+1)+(1-a)*p.getY(k+401)
+}
+const waterVertex=`
+ #include <fog_pars_vertex>
+ attribute float bed;
+ attribute vec2 stream;
+ #ifdef RACE
+ attribute float falling;
+ #endif
+ uniform float time,level,winter;
+ varying vec3 wp;
+ varying float falls,depthAtBank;
+ varying vec2 flow;
+ void main(){
+  wp=position;flow=stream;
+  #ifdef RACE
+   falls=falling;
+  #else
+   falls=smoothstep(-12.67,-11.7,wp.z)*(1.-smoothstep(-9.36,-8.48,wp.z));
+   wp.y+=level*mix(.3,1.,smoothstep(-12.,-9.,wp.z))+(1.-winter)*(.025*sin(4.1*wp.x+3.2*wp.z-2.4*time)+.017*cos(2.*wp.x-7.*wp.z+3.*time));
+   float surge=1.-smoothstep(2.,7.2,distance(wp.xz,vec2(44.,56.)));
+   wp.y+=surge*smoothstep(1.42,2.18,level)*(.54+.035*sin(wp.x*1.63+time*4.));
+   wp.y-=.054*smoothstep(1.46,2.16,level)*(1.-smoothstep(1.35,3.4,distance(wp.xz,vec2(33.25,51.43))));
+  #endif
   depthAtBank=wp.y-bed;
   vec4 mvPosition=viewMatrix*vec4(wp,1.);
   gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
- }`,
- fragmentShader:`
+ }`
+const waterFragment=`
  #include <fog_pars_fragment>
- varying float depthAtBank;
- uniform vec3 hi,lo;uniform float time,winter,mud,level;varying vec3 wp;varying float falls;
+ varying float depthAtBank,falls;
+ uniform vec3 hi,lo;
+ uniform float time,winter,mud,level,lift;
+ varying vec3 wp;
+ varying vec2 flow;
  float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
- float n(vec2 p){vec2 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(a),hash(a+vec2(1,0)),f.x),mix(hash(a+vec2(0,1)),hash(a+vec2(1,1)),f.x),f.y);}
- void main(){
- vec2 p=wp.xz;float t=time*(1.-winter);
- float meander=n(p*.29-vec2(.1,t*.19));
- p.y+=meander*.66;p.x+=meander*1.25;
- float a=n(p*vec2(1.14,4.8)-vec2(.16,t*1.55));float b=n(p*vec2(5.5,13.)+vec2(t*.6,-t*2.6));
- float d=n(p*vec2(.46,1.1)+vec2(a*.42,-t*.9));
- vec3 v=normalize(cameraPosition-wp);
- vec3 face=normalize(cross(dFdx(wp),dFdy(wp)));
- if(dot(face,v)<0.)face=-face;
- vec3 N=normalize(mix(vec3(0.,1.,0.),face,falls)+vec3(.2*(a-.5),0.,.32*(b-.5)+.31*(d-.5)));
- float f=pow(1.-clamp(dot(v,N),0.,1.),3.);
- vec3 base=mix(lo,vec3(.11,.079,.053),mud*level*.34);
- float shelf=1.-smoothstep(.02,1.16,depthAtBank);
- base=mix(base,vec3(.126,.109,.064),shelf*.66*(1.-winter));
- vec2 reflected=reflect(-v,N).xz;
- float canopy=n(wp.xz*.22+reflected*2.7+vec2(.55*a,1.8*b));
- float clearSky=smoothstep(.49,.89,canopy)*(.45+.48*d);
- vec3 reflection=mix(lo*.44,hi,clearSky);
- vec3 color=mix(base*(.55+.53*d+.19*meander),reflection,.075+f*.71);
- color+=vec3(.96,.93,.82)*pow(max(dot(reflect(-v,N),normalize(vec3(32.,62.,-31.))),0.),146.)*.44;
- float froth=smoothstep(.56,.89,a*.37+b*.28+d*.35);
- float edge=(1.-smoothstep(.03,.31,depthAtBank))*(.07+.55*froth);
- float foam=froth*mud*.37+edge;
- if(falls>.001){
-  float channel=n(vec2(wp.x*1.31,wp.y*.16));
-  float threads=n(vec2(wp.x*6.4,(wp.y-wp.z)*.92+t*4.5))*.61+.39*n(vec2(wp.x*18.,wp.y*1.2+t*6.));
-  float spray=smoothstep(.24,.82,.64*threads+.36*channel);
-  color=mix(color,mix(lo*.64,hi,.06+.11*channel+.74*spray*spray),falls);
+ // Cubic value field and its analytic horizontal slope. Gradients preserve
+ // small highlights without a derivative of a derivative or a texture fetch.
+ vec3 waves(vec2 p){
+  vec2 i=floor(p),d=fract(p),u=d*d*(3.-2.*d);
+  float a=hash(i),b=hash(i+vec2(1.,0.)),c=hash(i+vec2(0.,1.)),k=a-b-c+hash(i+vec2(1.));
+  return vec3(a+(b-a)*u.x+(c-a)*u.y+k*u.x*u.y,6.*d*(1.-d)*(vec2(b-a,c-a)+k*u.yx));
  }
- float churn=exp(-abs(wp.z+8.+meander*.9)*1.14)*(.14+.59*b+.25*froth);
- color=mix(color,hi,clamp(foam+churn,0.,.88)*(1.-winter));
- color+=winter*(.08+.08*b+.18*smoothstep(.465,.495,abs(fract(1.8*d+p.x*.9+p.y*.25)-.5)));
- gl_FragColor=vec4(color,(falls>.01||winter>.5)?1.:.13+.74*b);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
- #include <fog_fragment>
- }`})
+ float n(vec2 p){return waves(p).x;}
+ // Two offset rain fields. Each expanding circle has a different birth
+ // time. Amplitude and slope go to zero before reaching its cell boundary.
+ vec2 taps(vec2 p,float t){
+  vec2 cell=floor(p),d=fract(p)-.5;
+  float r=hash(cell),phase=fract(t*(1.74+r*.87)+13.53*r);
+  d-=vec2(.22*r-.11,.18*fract(7.47*r)-.09);
+  float radius=length(d);
+  float band=(radius-phase*.322)*97.;
+  return d/max(.015,radius)*cos(band)*exp(-band*band*.041)*(1.-phase);
+ }
+ void main(){
+  float t=time*(1.-winter);
+  float flood=smoothstep(.24,2.18,level)*mud;
+  vec3 v=normalize(cameraPosition-wp);
+  float distanceFade=1.-smoothstep(8.,42.,distance(cameraPosition,wp));
+  vec3 normalShape=cross(dFdx(wp),dFdy(wp));
+  vec3 face=normalShape*inversesqrt(max(dot(normalShape,normalShape),1.e-14));
+  if(dot(face,v)<0.)face=-face;
+  vec3 color=lo;
+  float ripple=.5,opaque=winter;
+  #ifndef RACE
+  vec2 p=wp.xz;
+  float speed=.48+.56*flood+.27*lift;
+  vec2 drift=vec2(flow.x,wp.z-t*speed);
+  float shoal=1.-smoothstep(.025,1.09,depthAtBank);
+  float nearEdge=1.-smoothstep(.018,.295,depthAtBank);
+  float cloud=n(drift*.26);
+  vec2 bend=drift+vec2(.57,-.36)*cloud;
+  vec3 current=waves(bend*vec2(.95,1.53));
+  vec3 crest=waves(bend*vec2(1.87,5.2)+vec2(current.x,.14*t));
+  vec3 fine=waves(bend*vec2(4.66,14.3)+vec2(crest.x,t*1.47));
+  vec2 slope=.082*current.yz+.083*crest.yz+(.024+.057*distanceFade)*fine.yz;
+  slope*=vec2(.46,1.)*(.74+.68*flood);
+  slope.x-=slope.y*flow.y*.53;
+  if(mud>.5&&distanceFade>0.)slope+=distanceFade*.126*(taps(p*2.83,t)+taps(p*2.32+vec2(4.71,-.62),t));
+  vec3 N=normalize(vec3(slope.x,1.,slope.y));
+  vec3 reflected=reflect(-v,N);
+  float grazing=1.-clamp(dot(v,N),0.,1.);
+  float fresnel=.026+.87*pow(grazing,4.3);
+  // Warm exposed minerals give way to deep shaded green water. The eye
+  // travels farther through a shallow layer when looking along the surface.
+  vec3 tint=mix(lo,vec3(.119,.079,.043),flood*.75);
+  float gravel=n(22.8*p+fine.xy*.29);
+  vec3 mineral=mix(vec3(.045,.037,.024),vec3(.243,.205,.131),gravel);
+  vec3 bottom=mineral*(.57+.63*n(p*3.34));
+  vec3 attenuation=exp(-max(0.,depthAtBank)*vec3(3.41,1.82,1.61)/max(.26,1.-grazing));
+  color=mix(tint,bottom,attenuation*(1.-flood*.72));
+  float bankShade=1.-.49*smoothstep(2.85,8.31,abs(flow.x));
+  float sky=n(vec2(p.x*.096,p.y*.057)+reflected.xz*3.1+vec2(.63*fine.x,.51*crest.x));
+  float shafts=smoothstep(.44,.77,sky)*(.45+.55*cloud);
+  vec3 surface=mix(tint*.55,hi,shafts*bankShade);
+  color=mix(color*(.56+.49*cloud+.16*current.x)*bankShade,surface,fresnel*.78+.06);
+  vec3 sun=normalize(vec3(32.,62.,-31.));
+  float flash=pow(max(0.,dot(reflected,sun)),217.)*(1.-mud*.92);
+  color+=vec3(2.4,2.13,1.74)*flash*bankShade;
+  // Turbulent wakes stay tied to the gate throat, the broken piers and the
+  // incoming jet. Slow, shallow reaches stay clear instead of foaming all over.
+  float gate=lift*(1.-smoothstep(1.3,4.22,abs(p.x+43.-.22*(p.y+35.))))*exp(-abs(p.y+34.)*.38);
+  float jet=exp(-.14*abs(p.x+18.)-.82*abs(p.y+8.+cloud*.82));
+  float threads=n(vec2(flow.x*6.11+current.x*.56,drift.y*1.73));
+  float eddy=smoothstep(.48,.83,.38*crest.x+.27*fine.x+.35*threads);
+  float wake=gate*(.11+.71*eddy)+jet*(.28+1.12*eddy);
+  float debris=flood*.13*smoothstep(.72,.93,threads)*smoothstep(.4,.78,current.x);
+  float swash=nearEdge*(.026+.38*eddy)*(.38+.72*flood);
+  float capillary=smoothstep(.15,.56,fine.x)*smoothstep(.79,.98,crest.x);
+  color+=hi*capillary*(.074+.11*flood)*distanceFade;
+  color=mix(color,hi,clamp(debris+swash+wake,0.,.89)*(1.-winter));
+  float fracture=abs(fract(1.8*current.x+flow.x*.64+p.y*.3)-.5);
+  color+=winter*(.062+.067*fine.x+.136*smoothstep(.464,.497,fracture));
+  ripple=clamp(.49+.94*slope.y+.31*slope.x,.15,.83);
+  #endif
+  if(falls>.001){
+   // Lateral eddies drift much more slowly than descending strands.
+   float lengthwise=sqrt(max(.001,6.47+.30*level-wp.y));
+   float curl=n(vec2(wp.x*1.18,wp.y*.44+t*.87));
+   float line=wp.x+.103*sin(wp.x*2.7+wp.y*.94+t*1.3)+.126*curl;
+   float channel=n(vec2(line*1.72,wp.y*.234));
+   float streamPhase=lengthwise*1.36-t*3.02;
+   float strand=n(vec2(8.47*line,streamPhase));
+   float filaments=n(vec2(21.3*line,2.3*streamPhase));
+   float turbulence=n(vec2(2.48*wp.x-.3*wp.y,.75*streamPhase));
+   float air=.23*channel+.33*strand+.27*filaments+.17*turbulence;
+   float recede=1.-smoothstep(.28,1.2,wp.y-level);
+   #ifdef RACE
+    float volume=.25+.65*flow.y+.09*abs(dot(face,v));
+    float opacity=smoothstep(.046,.39,flow.x)*volume;
+    float cotton=n(vec2(line*13.5+.5*turbulence,streamPhase*4.3));
+    float broken=.62*air+.22*cotton+opacity*.245+recede*.042;
+    if(winter<.5&&broken<.469)discard;
+    float foam=smoothstep(.43,.84,broken);
+    float sunlit=smoothstep(-22.7,-19.44,wp.x)*(1.-smoothstep(-18.87,-13.02,wp.x));
+    float density=.12+foam*(.82+.25*channel);
+    color=mix(lo*.58,hi*(.53+.36*sunlit+.31*strand),density);
+   #else
+    float stem=smoothstep(.21,.79,air);
+    float cover=.035+.25*stem*stem+.27*recede;
+    vec3 sheet=mix(lo*.54,hi,cover*(.37+.89*channel));
+    color=mix(color,sheet,falls);
+   #endif
+   opaque=1.;
+  }
+  gl_FragColor=vec4(color,mix(ripple,1.,opaque));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  #include <fog_fragment>
+ }`
+// A cut in the rock lip ejects a separate curved ribbon. Gravity controls
+// the vertical component and different launch speeds create overlapping
+// sheets, dark recesses and a broken silhouette all the way to the basin.
+function cataract(scene,s,uniforms){
+ const r=random(31456),runs=[],indices=[],stream=[],falling=[],bed=[]
+ const strips=[[-22.15,-16.37,26],[-14.14,-11.9,7],[-20.86,-20.45,4]]
+ const rows=20,cols=4
+ for(const [a,b,count] of strips)for(let i=0;i<count;i++){
+  const x=mix(a,b,(i+.2+.61*r())/count)
+  const width=(.13+.63*r()**2)*(i%4===1?.38:1)
+  const offset=falling.length
+  const speed=2.16+1.32*r()+.27*Math.sin(x*4)
+  const phase=r()*6.283,z=-12.19+.36*Math.sin(1.41*x)+.13*r()
+  const drift=(r()-.49)*.52
+  runs.push({x,z,width,speed,phase,drift})
+  for(let j=0;j<=rows;j++)for(let k=0;k<=cols;k++){
+   const v=j/rows,u=k/cols,l=offset+j*(cols+1)+k
+   stream.push(4*u*(1-u),.43+.21*Math.sin(u*3.14)+.35*r())
+   falling.push(.78+.22*Math.sin(v*3.14))
+   bed.push(-3)
+   if(j&&k)indices.push(l-cols-2,l-1,l,l-cols-2,l,l-cols-1)
+  }
+ }
+ const g=new T.BufferGeometry(),p=new T.BufferAttribute(new Float32Array(3*bed.length),3)
+ p.setUsage(T.DynamicDrawUsage)
+ g.setIndex(indices);g.setAttribute('position',p)
+ for(const [name,data,n] of [['stream',stream,2],['bed',bed,1],['falling',falling,1]])g.setAttribute(name,new T.Float32BufferAttribute(data,n))
+ const mat=new T.ShaderMaterial({defines:{RACE:1},uniforms,vertexShader:waterVertex,fragmentShader:waterFragment,fog:true,side:T.DoubleSide})
+ const mesh=new T.Mesh(g,mat)
+ g.boundingSphere=new T.Sphere(new T.Vector3(-18,4,-10),11)
+ mesh.name='F06 • falling streams';scene.add(mesh)
+ let lastH,lastTime
+ return (t,h)=>{
+  const time=s===3?0:t
+  if(lastH===h&&lastTime===time)return
+  lastH=h;lastTime=time
+  let i=0
+  const rise=6.45+.3*h
+  for(const {x,z,width,speed,phase,drift} of runs){
+   const start=rise+.025+.051*Math.sin(phase+1.7*time)
+   const flight=Math.sqrt(2*(start-h+.36)/9.81)
+   const spread=width*(.68+h*.48)
+   for(let j=0;j<=rows;j++){
+    const u=j/rows,dt=u*flight
+    const curl=Math.sin(phase+11.*u-3.52*time)*u
+    const centreX=x+drift*u+.165*curl+.074*u*Math.sin(phase+15*u-4.92*time),centreZ=z+dt*(speed+.29*h)
+    const radius=spread*(.95-.52*u+.77*u*u+.31*curl)
+    for(let k=0;k<=cols;k++){
+     const v=k/cols-.5,face=Math.cos(6.28*v+phase+4.2*u)
+     const riseAtEdge=.089*v*face+.04*curl
+     p.setXYZ(i++,centreX+v*radius,start-4.905*dt*dt+riseAtEdge,centreZ+.067*face+.089*curl)
+    }
+   }
+  }
+  p.needsUpdate=true
+ }
+}
+
+function river(scene,s){
+ const geom=new T.PlaneGeometry(2,2,76,640),p=geom.attributes.position
+ const bed=[],stream=[]
+ for(let i=0;i<p.count;i++){
+  // Spend additional longitudinal samples at the brink and toe.
+  const q=(1-p.getY(i))*.5
+  const z=q<.412?mix(-144,-13.7,q/.412):q<.49?mix(-13.7,-7.7,(q-.412)/.078):mix(-7.7,144,(q-.49)/.51)
+  const [l,m,r]=banks(z),u=p.getX(i)
+  const fall=smooth(-13.5,-11.5,z)*smooth(-7,-9,z)
+  const x=m+u*(u>0?r-m:m-l)+fall*(-18-m)*.78*(1-u*u)
+  const rim=Math.max(smooth(.954,1,Math.abs(u)),smooth(143,144,Math.abs(z)))
+  const seam=.24*Math.sin(x*1.41)+.109*Math.cos(x*3.14+z*.31)
+  const surfaceZ=z+fall*(seam-.414)
+  p.setXYZ(i,x,waterBase(z)-2.55*rim,surfaceZ)
+  bed.push(bedAt(x,surfaceZ))
+  stream.push(x-rx(surfaceZ),(rx(surfaceZ+1)-rx(surfaceZ-1))*.5)
+ }
+ geom.setAttribute('bed',new T.Float32BufferAttribute(bed,1))
+ geom.setAttribute('stream',new T.Float32BufferAttribute(stream,2))
+ geom.computeVertexNormals()
+ const u={time:{value:0},level:{value:0},lift:{value:0},winter:{value:s===3?1:0},mud:{value:s===1?1:0},
+  hi:{value:C([0xc3d2c4,0xabc4cf,0xe2d4b5,0xe1edf2][s])},lo:{value:C([0x294c37,0x2a464e,0x495036,0x7c919b][s])}}
+ Object.assign(u,T.UniformsUtils.clone(T.UniformsLib.fog))
+ const mat=new T.ShaderMaterial({uniforms:u,side:T.DoubleSide,fog:true,vertexShader:waterVertex,fragmentShader:waterFragment})
  const mesh=new T.Mesh(geom,mat);mesh.name='Upstream → falls → floodplain';scene.add(mesh)
- const r=random(7),drips=new Float32Array(1860*3),g=new T.BufferGeometry()
+ const spill=cataract(scene,s,u)
+ const r=random(7),drips=new Float32Array(1780*3),g=new T.BufferGeometry()
  g.setAttribute('position',new T.BufferAttribute(drips,3))
- const mist=new T.Points(g,new T.PointsMaterial({color:0xe2f3ed,size:.115,opacity:.19,transparent:true,depthWrite:false}));mist.frustumCulled=false;scene.add(mist)
+ const mist=new T.Points(g,new T.PointsMaterial({color:0xe2f3ed,size:.187,opacity:.27,transparent:true,depthWrite:false}));mist.frustumCulled=false;scene.add(mist)
  mist.material.onBeforeCompile=shader=>{
   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
    'diffuseColor.a *= 1.0-smoothstep(.04,.5,length(gl_PointCoord-.5));\n#include <opaque_fragment>')
  }
- const seeds=Array.from({length:1860},()=>[r(),r(),r()])
+ const seeds=Array.from({length:drips.length/3},()=>[r(),r(),r(),r()])
  return (t,state)=>{
   const h=s===1?mix(2.2,.15,state.drop):s===0?.73+state.lift*.25:s===3?.27:.15
-  u.time.value=t;u.level.value=h
+  u.time.value=t;u.level.value=h;u.lift.value=state.lift??Number(!!state.gate)
+  spill(t,h)
   mist.visible=s!==3
-  for(let i=0;i<1860;i++){
-   const [x,off,q]=seeds[i],l=(off+t*.69)%1
-   const z=-8.83+q*2.4+l*1.57
-   drips[i*3]=-18.1+(2*x-1)*(4.73+h*.77)+l*1.4
-   drips[i*3+1]=h+4*l*(1-l)*q**2*1.15;drips[i*3+2]=z
+  if(mist.visible)for(let i=0;i<seeds.length;i++){
+   const [x,off,q,k]=seeds[i],l=(off+t*(.84+.76*k))%1
+   const z=-9.14+q*1.17+l*1.43
+   drips[i*3]=(i%4===0?-14.47+3.04*x:-22.31+5.79*x)+(k-.38)*l
+   drips[i*3+1]=h+4*l*(1-l)*q**2*(1.18+.42*h)
+   drips[i*3+2]=z+.46*Math.sin(x*8.8)
   }
   g.attributes.position.needsUpdate=true
+  return h
+ }
+}
+// The storm drains from the crest of the old bypass into the west side of
+// the flower valley. Stop before the party's eastern turn. All heights come
+// from the same terrain triangles as the visible ground, including the rim.
+function wash(scene,s){
+ if(s!==1)return ()=>{}
+ const points=paths.bypass.slice(1,5).reverse().map(([x,z])=>new T.Vector3(x,0,z))
+ for(const [x,z] of [[-97,19.57],[-95.2,21.8],[-94.39,24.38],[-94.77,26.61],[-94.21,28.4]])points.push(new T.Vector3(x,0,z))
+ const axis=new T.CatmullRomCurve3(points),length=axis.getLength(),rows=398,cols=12
+ const geom=new T.PlaneGeometry(1,1,cols,rows),p=geom.attributes.position
+ const base=new Float32Array(p.count),strength=base.slice(),phase=base.slice(),rgb=new Float32Array(3*p.count)
+ for(let i=0;i<=rows;i++){
+  const u=i/rows,d=u*length,centre=axis.getPointAt(u),tangent=axis.getTangentAt(u)
+  const width=(.96+.21*Math.sin(d*.83)+.061*Math.sin(d*4.83))*smooth(0,3,d)*smooth(length,length-2.16,d)
+  for(let k=0;k<=cols;k++){
+   const index=i*(cols+1)+k,v=2*k/cols-1
+   const offset=v*width+.12*Math.sin(d*1.3)+.051*Math.cos(d*2.48)
+   const x=Math.min(-93.26,centre.x+tangent.z*offset),z=centre.z-tangent.x*offset
+   base[index]=bedAt(x,z)
+   strength[index]=smooth(1,.59,Math.abs(v))*smooth(0,.45,width)
+   phase[index]=d*3.8+.86*Math.cos(v*5.31+d*.52)
+   p.setXYZ(index,x,base[index]+.042*strength[index]-.008,z)
+  }
+ }
+ geom.computeVertexNormals()
+ p.setUsage(T.DynamicDrawUsage)
+ const colour=new T.BufferAttribute(rgb,3).setUsage(T.DynamicDrawUsage)
+ geom.setAttribute('color',colour)
+ const mat=new T.MeshStandardMaterial({roughness:.193,metalness:.12,vertexColors:true,side:T.DoubleSide})
+ const mesh=new T.Mesh(geom,mat)
+ mesh.receiveShadow=true;mesh.name='F04 • bypass runoff';scene.add(mesh)
+ return (t,state)=>{
+  const volume=1-.87*state.drop
+  for(let i=0;i<p.count;i++){
+   const wave=.64*Math.sin(phase[i]-t*5.4)+.36*Math.cos(phase[i]*3.67-t*15.31)
+   const foam=smooth(.56,.99,wave)*(.72+.24*Math.sin(13*i))
+   p.setY(i,base[i]-.012+volume*strength[i]*(.088+.028*wave))
+   const a=(.108+.049*wave+.58*foam)*(.54+.62*strength[i])
+   colour.setXYZ(i,a*.72,a,a*1.046)
+  }
+  colour.needsUpdate=p.needsUpdate=true
  }
 }
 function air(scene,s){
- const r=random(37),n=s===1?3400:1450,count=s===1?2:1
+ const r=random(37),n=s===1?13900:1450,count=s===1?2:1
  const pos=new Float32Array(n*3*count),p=new T.BufferAttribute(pos,3),g=new T.BufferGeometry()
  g.setAttribute('position',p)
- const starts=Array.from({length:n},()=>[r()*48,r()*29,r()*48])
- const cloud=s===1?new T.LineSegments(g,new T.LineBasicMaterial({color:0xc7e5eb,transparent:true,opacity:.26,depthWrite:false})):new T.Points(g,new T.PointsMaterial({size:[.03,.1,.095,.06][s],color:[0xffec96,0xbad2dc,0xffb641,0xffffff][s],transparent:true,opacity:s===0?.52:.79,depthWrite:false}))
+ const starts=Array.from({length:n},()=>[r()*48,r()*29,r()*48,.67+.54*r()])
+ const cloud=s===1?new T.LineSegments(g,new T.LineBasicMaterial({color:0xc7e5eb,transparent:true,opacity:.18,vertexColors:true,depthWrite:false})):new T.Points(g,new T.PointsMaterial({size:[.03,.1,.095,.06][s],color:[0xffec96,0xbad2dc,0xffb641,0xffffff][s],transparent:true,opacity:s===0?.52:.79,depthWrite:false}))
+ // A shutter streak has a brighter leading edge and a near-invisible tail.
+ if(s===1){
+  const tint=new Float32Array(n*8)
+  for(let i=0;i<n;i++){
+   const a=.29+.68*r()
+   tint.set([1,1,1,a, 1,1,1,.082*a],i*8)
+  }
+  g.setAttribute('color',new T.BufferAttribute(tint,4))
+ }
+ if(s!==1)cloud.material.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader.replace('#include <logdepthbuf_vertex>','gl_PointSize=min(gl_PointSize,5.);\n#include <logdepthbuf_vertex>')
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(.07,.5,length(gl_PointCoord-.5));\n#include <opaque_fragment>')
+ }
  cloud.frustumCulled=false;scene.add(cloud)
  const speed=[.12,18,1.38,1.1][s],wind=[.21,3.25,4.3,.65][s]
  return (t,cam)=>{
   const {x,y,z}=cam.position
   for(let i=0;i<n;i++){
-   const [a,b,c]=starts[i],j=i*3*count
+   const [a,b,c,spread]=starts[i],j=i*3*count
    pos[j]=((a-x+wind*t)%48+48)%48-24+x
-   pos[j+1]=((b-y-t*speed)%29+29)%29+y-10
+   pos[j+1]=((b-y-t*speed*spread)%29+29)%29+y-10
    pos[j+2]=((c-z+.21*Math.sin(t+i))%48+48)%48-24+z
-   if(count===2){pos[j+3]=pos[j]-.09;pos[j+4]=pos[j+1]+.62;pos[j+5]=pos[j+2]}
+   if(count===2){
+    const dx=pos[j]-x,dz=pos[j+2]-z
+    const exposure=sheltered(pos[j],pos[j+1],pos[j+2])?0:.48*spread*smooth(1.3,6.7,Math.sqrt(dx*dx+dz*dz))
+    pos[j+3]=pos[j]-.18*exposure;pos[j+4]=pos[j+1]+exposure;pos[j+5]=pos[j+2]-.012*exposure
+   }
   }p.needsUpdate=true
  }
 }
@@ -283,9 +592,9 @@ export function valley(scene,s){
  const sun=new T.DirectionalLight([0xfff2c3,0xc6e2fb,0xffd097,0xfff8e3][s],[2.75,1.04,3.02,1.56][s])
  sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-31,right:31,bottom:-31,top:31,near:2,far:165});sun.shadow.normalBias=.046;sun.shadow.bias=-.00022
  scene.add(sun,sky,sun.target)
- const rockFaces=ground(scene,s)
+ const {rocks:rockFaces,waterline,clock}=ground(scene,s)
  detail(scene,s,random(976),rockFaces,random(229),random(590))
- const water=river(scene,s),weather=air(scene,s)
+ const water=river(scene,s),weather=air(scene,s),runoff=wash(scene,s)
  let linked=false
  return (t,state,cam,aim)=>{
   if(!linked){
@@ -294,10 +603,13 @@ export function valley(scene,s){
    linked=true
   }
   const high=smooth(13,45,cam.position.y)
-  scene.fog.density=mix([.013,.021,.014,.016][s],.00245,high)
+  scene.fog.density=mix([.0106,.0198,.0127,.0146][s],.00222,high)
   if(sun.target.position.distanceTo(aim)>3||!sun.shadow.map||scene.userData.sunDirty){
    sun.target.position.copy(aim);sun.position.copy(aim).add(new T.Vector3(32,62,-31))
   }
-  water(t,state);weather(t,cam)
+  const h=water(t,state)
+  if(clock)clock.value=t
+  if(waterline)waterline.value=h
+  runoff(t,state);weather(t,cam)
  }
 }

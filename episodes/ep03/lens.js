@@ -13,7 +13,7 @@ export function makeLens(renderer,cam,software){
    samples:software?0:Math.min(4,renderer.capabilities.maxSamples)
  })
  const quad=new T.Scene(),orth=new T.OrthographicCamera(-1,1,1,-1,0,1)
- const u={atlas:{value:null},intoSun:{value:new T.Matrix4()},rayGain:{value:0},worldUp:{value:new T.Vector3()},frame:{value:dst.texture},zbuffer:{value:depth},pixel:{value:new T.Vector2()},
+ const u={feet:{value:Array.from({length:12},()=>new T.Vector3())},nFeet:{value:0},atlas:{value:null},intoSun:{value:new T.Matrix4()},rayGain:{value:0},worldUp:{value:new T.Vector3()},frame:{value:dst.texture},zbuffer:{value:depth},pixel:{value:new T.Vector2()},
           optics:{value:new T.Vector4()},grade:{value:new T.Vector3()},bare:{value:0}}
  const fx=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,
  vertexShader:`varying vec2 tc;
@@ -25,7 +25,8 @@ export function makeLens(renderer,cam,software){
  uniform vec3 grade;
  uniform float bare,rayGain;
  uniform mat4 intoSun;
- uniform vec3 worldUp;
+ uniform vec3 worldUp,feet[12];
+ uniform int nFeet;
  uniform sampler2D atlas;
  #include <packing>
  uniform sampler2D frame;
@@ -101,6 +102,15 @@ export function makeLens(renderer,cam,software){
   vec3 col=object.rgb;
   float z=linearZ(tc),dither=interleave(gl_FragCoord.xy);
   float visibilityTerm=visibility(z,dither);
+  vec3 here=reconstruct(tc,z);
+  for(int j=0;j<12;j++){
+    if(j>=nFeet)break;
+    vec3 delta=here-feet[j];
+    float h=dot(worldUp,delta),d=dot(delta,delta);
+    if(h>.049||h<-.27||d>.136)continue;
+    float q=exp(-40.*d-69.*h*h);
+    visibilityTerm*=1.-.35*q-.22*q*q*q;
+  }
   vec3 mid=vec3(0.),bright=vec3(0.);
   for(int j=0;j<4;j++){
     float a=float(j)*1.570796+.785398;
@@ -133,6 +143,8 @@ export function makeLens(renderer,cam,software){
    u.pixel.value.set(1/w,1/h)
    u.optics.value.set(cam.near,cam.far,1/cam.projectionMatrix.elements[0],1/cam.projectionMatrix.elements[5])
    u.grade.value.set(...[[.96,1.035,.94],[.86,1.13,.89],[.978,1.11,.8],[.94,1.09,.84]][season])
+   u.nFeet.value=Math.min(12,scene.userData.contacts?.length||0)
+   for(let i=0;i<u.nFeet.value;i++)u.feet.value[i].copy(scene.userData.contacts[i])
    u.bare.value=scene.userData.gray?1:0
    renderer.setRenderTarget(dst)
    try {renderer.render(scene,cam)} finally {renderer.setRenderTarget(null)}

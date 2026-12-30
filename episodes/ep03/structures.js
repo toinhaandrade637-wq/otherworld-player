@@ -1,7 +1,7 @@
 // EP03 / A18. Metric sets. Coordinates within each batch are relative to its pivot.
 // All geometry and surface maps are built locally. No network or seed-dependent topology.
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js';
-import {waterBase} from './layout.js?v=20';
+import {waterBase,shelterFrame} from './layout.js?v=30';
 
 const {PI, sin, cos, sqrt, abs, floor, min, max, pow} = Math;
 const TAU=2*PI, V=(...v)=>new T.Vector3(...v);
@@ -274,6 +274,7 @@ export function structures(scene,ctx){
   // Irregular ash pit and charred split billets. Leave the six-person north lane clear.
   const soot=0x382a23,iron=0x433d35;
   const pitX=3.45,pitZ=-6.29;
+  current.userData.hearth=V(pitX,.28,pitZ);
   ball(stone,soot,pitX,.008,pitZ,.82,.05,.72);
   for(let i=0;i<16;i++){
     const a=i*TAU/16;
@@ -319,7 +320,7 @@ export function structures(scene,ctx){
     for(let s of [-1,1])box(timber,log,x+width*.31*s,1.841,-1.35,.033,.142,.035,[.11,0,s*.087]);
   }
   // Lean-to faces the ring. Door-free opening, 2.28 m clear under the front beam.
-  const hut=group('F02 • cedar shelter',-79.32,4,97.79);hut.rotation.y=-.85;
+  const hut=group('F02 • cedar shelter',shelterFrame.x,shelterFrame.y,shelterFrame.z);hut.rotation.y=shelterFrame.heading;
   for(const x of [-2.87,.26,2.87])for(const z of [-1.59,1.59]){
     const h=z<0?3.37:2.54;
     cyl(stone,dark,x,.09,z,.24,.286,.45,8);
@@ -336,12 +337,20 @@ export function structures(scene,ctx){
   }
   // Riven boards overlap down slope. Ridge and drip edges vary independently.
   const pitch=.255;
+  hut.userData.eaves=[];
   for(let i=0;i<8;i++)rod(timber,log,[-3.11+i*.89,3.39,-2.06],[-3.11+i*.89,2.257,2.32],.093,.086);
   for(let j=0;j<4;j++)for(let i=0;i<25;i++){
     const x=-3.31+.275*i+.028*(j%2),z=-1.655+1.13*j+rand(-.068,.067),y=2.991-.261*z;
     const length=rand(1.36,1.51),rot=[pitch-.049,rand(-.014,.014),rand(-.028,.028)];
     box(timber,[0x715039,0x62432b,0x8f6746,0x715943][(i+3*j)%4],x,y,z,.282,.076,length,rot);
-    if(j===3)box(bronze,iron,x,y-.048,z+.39,.031,.06,.04);
+    if(j===3){
+      box(bronze,iron,x,y-.048,z+.39,.031,.06,.04);
+      // Drips originate from this particular board's low edge.
+      for(const dx of [-.103,.012,.095]){
+        const point=V(dx,-.032,length*.5).applyEuler(new T.Euler(...rot,'YXZ')).add(V(x,y,z));
+        hut.userData.eaves.push(point);
+      }
+    }
     if(snow)box(matte,moss,x,y+.069,z,.289,.093,length,rot);
     else if((i*39+j*83)%17<4)ball(matte,autumn?0x875838:0x51592b,x,y+.048,z,.105,.04,.331,rot);
   }
@@ -413,16 +422,22 @@ export function structures(scene,ctx){
   }
   group('F04 • ivory magnolias',-92,4,24);
   const flowers=random(812);
-  for(let j=0;j<42;j++){
-    const s=j%2?1:-1,z=flowers()*19-11,x=s*(2.1+flowers()*4.5)+max(0,-z)*.26;
+  for(let j=0;j<48;j++){
+    // Place a pair on either side of the opening. The eastern fork is
+    // kept open at z=2. The northern track between the stems stays clear.
+    const hero=[[-3.03,3.48,2.68],[3.32,5.04,2.03],[-2.87,4.94,1.04],[2.52,4.84,.91],[-3.22,4.43,.6],[2.38,5.48,1.63]][j-42];
+    const s=j%2?1:-1,z=hero?hero[1]:flowers()*19-11,site=hero?hero[0]:s*(2.1+flowers()*4.5)+max(0,-z)*.26;
+    // Keep the alternate west fork clear at knee, shoulder and eye height.
+    // Still sample each original site so every other seed and bloom stays fixed.
+    const x=({10:-5.61,14:-3.56,16:-6.38,18:-7.43,24:-3.03,32:-7.53,36:-3.58,40:-2.70})[j]??site;
     if(s>0&&abs(z-2-.4*(x-5))<1.95)continue;
     const y=ctx.height(x-92,z+24)-4-.06;
-    const f=.36+pow(flowers(),2)*3.42,g=f*(snow?.64:1);
+    const f=hero?hero[2]:.36+pow(flowers(),2)*3.42,g=f*(snow?.64:1);
     const lean=.16+.121*sin(j*13.61),cx=x-s*g*lean,cz=z+.327*sin(j);
-    const bud=j%6===1||j%7===0||rain&&j%3!==0;
-    const tip=.35*sin(j*7.74)+.16*cos(j*15.39);
+    const bud=hero?(rain||j===44||j===47):j%6===1||j%7===0||rain&&j%3!==0;
+    const tip=hero?(j%2?.43:-.46):.41*sin(j*7.74)+.24*cos(j*15.39);
     tube(plant,autumn||snow?0x614022:0x698433,[[x,y,z],[x+.1*s,y+g*.42,z+.12],[cx,y+g,cz]],.046+.012*g,.032,9,6);
-    const b=(.196+.259*g)*(.947+.147*sin(j*5.3));
+    const b=(hero&&j<44?1.32:1)*(.196+.259*g)*(.947+.147*sin(j*5.3));
     for(let i=0;i<5;i++)emit(bladeLeaf,plant,snow?0x68523e:leaf,x,y+.04+g*i*.072,z,[-.35+i*.04,i*2.39+j,.12],b,b,b*1.32);
     ball(plant,autumn||snow?0x5c3f29:bud?0x586932:0xc39851,cx,y+g,cz,.165*b,.157*b,.165*b);
     if(bud){
@@ -431,12 +446,12 @@ export function structures(scene,ctx){
       for(let k=0;k<4;k++)emit(petal,plant,rain?0x678674:autumn||snow?0x725a35:0xd5cb95,cx,y+g,cz,[-.91,k*PI/2,.12],.23*b,.47*b,.48*b);
     }else for(let i=0;i<9;i++){
       const u=b*(i<5?1:.77)*rand(.91,1.151);
-      const tilt=season===0?rand(-.09,.43)+tip*cos(i*2.4+.15*j)-(i<5?0:.422):rain?rand(-.78,-.48):rand(1.31,1.95);
+      const tilt=season===0?rand(-.17,.54)+tip*cos(i*2.4+.15*j)-(i<5?0:.48)+.19*sin(j*4.1):rain?rand(-.78,-.48):rand(1.31,1.95);
       emit(petal,tissue,[i%2?0xfbf6df:0xf1e6c8,0xd0ddcf,0x97613c,0x675a49][season],cx,y+g,cz,[tilt,i*2.4+.15*j,.11],u,u,u);
       if(season===0)rod(plant,0xd7ae52,[cx,y+g,cz],[cx+.112*b*sin(i*2.4),y+g+.28*b,cz+.112*b*cos(i*2.4)],.017*b,.035*b,5);
     }
     if(snow)ball(matte,moss,cx,y+g+.072,cz,b*.44,.129,b*.42);
-    if(j%3===0){
+    if(j%3===0||hero){
       const p=[[x+.33,y,z]];for(let i=0;i<=18;i++){
         const a=i*.44,radius=.18*(1-i/20);p.push([x+.45-radius*cos(a),y+.98+radius*sin(a),z]);
       }
@@ -578,6 +593,56 @@ export function structures(scene,ctx){
     const h=.38+3.24*abs(cos(j*4.93));
     ball(matte,algae,x,11.016,1.79,.247,.13,.24);
     creeper(x,11.01,1.91,h,.45*sin(j));
+  }
+  // The two returns follow the valley contour. The west face is set back
+  // behind both the spring touch stone and the playable bypass. The stepped
+  // eastern return meets the upstream bluff and drops toward the spillway.
+  group('F05 • stepped wing walls',-43,8,-36);
+  for(const side of [-1,1]){
+    const east=side>0,turn=east?-.49:.57;
+    for(let k=0;k<7;k++){
+      const h=13-k+(k===1?1:0),xx=side*(11.64+k*1.47),zz=(east?.22:-1.67)+side*.84*k;
+      for(let j=-5;j<h;j++){
+        const shift=(j%2)*.27;
+        const c=j<1?0x565744:(j+k)%3===1?0x717363:0x838373;
+        box(stone,c,xx+shift,.78*j+.07,zz+shift*.54,1.702,.77,2.39,[.004*sin(j*23),turn,.004*cos(k*19)]);
+      }
+      const crown=.78*h-.13;
+      box(stone,rock,xx,crown,zz,1.722,.4,2.68,[0,turn,0]);
+      if(snow)box(matte,moss,xx,crown+.244,zz,1.731,.09,2.7,[0,turn,0]);
+      const X=xx-.678,Z=zz+1.204;
+      for(let j=0;j<4;j++){
+        const u=rand(-.6,.6);
+        ball(matte,algae,X+u,crown+.14,Z+.54*u,.24,.125,.24,[0,turn,0]);
+        creeper(X+u,crown+.17,Z+.54*u,rand(.9,3.7),rand(-.41,.41));
+      }
+      if(k%3===1){
+        for(let j=-2;j<h;j++){
+          const taper=(h-j)*.045;
+          box(stone,dark,X-.19-.42*taper,.78*j,Z+.46+taper,1.4+.3*taper,.763,1.34+taper,[0,turn,0]);
+        }
+        box(stone,rock,X-.19,crown-.15,Z+.46,1.66,.27,1.67,[0,turn,0]);
+      }
+    }
+  }
+  // Square chain guides, inner axle caps, links and uneven leached
+  // mortar leave several independent size references on the tall façade.
+  for(const side of [-1,1]){
+    for(const y of [2.56,6.15,9.27]){
+      box(bronze,0x694832,side*5,y,2.29,1.35,.22,.149);
+      for(let j=-2;j<3;j++)cyl(bronze,brass,5*side+.273*j,y,2.37,.039,.041,.043,6,flat);
+    }
+    for(let j=0;j<45;j++){
+      const z=2.469+.024*sin(j*.31),y=1.84+j*.194;
+      const geo=cache('lift-link',()=>new T.TorusGeometry(1,.19,5,10));
+      emit(geo,bronze,j%6===1?0x9d6639:0x76553b,side*4.9,y,z,[0,j%2?1.11:.17,0],.069,.121,.079);
+    }
+    for(let j=0;j<16;j++){
+      const xx=side*(5.94+rand(.1,3.05)),yy=.81*(2+floor(13*r()))-3.275;
+      if(yy<.1)continue;
+      ball(matte,algae,xx,yy,1.463,rand(.076,.39),rand(.031,.093),.139);
+      if(j%3===0)creeper(xx,yy,1.543,.47+rand(.2,1.32));
+    }
   }
   const gate=group('F05 • sluice leaf',-43,8,-36);
   box(timber,bark,0,.42,-.053,7.82,6.41,.094);
@@ -1310,7 +1375,7 @@ export function structures(scene,ctx){
     wedge.visible=!!state.wedge;
     split.visible=snow&&!!state.crack;
     loop.visible=!!state.tied;
-    const loosen=state.knot===undefined?clamp((clock-1408)/2):Number(state.pass===0&&state.crack&&!state.knot)
+    const loosen=state.knot===undefined?clamp((clock-1408)/2)*(1-clamp((clock-1410)/.42)):Number(state.pass===0&&state.sag>.9&&!state.knot)
     loop.rotation.x=snow?-.42*loosen:0;
     loop.rotation.y=snow?.28*loosen:0;
     hand.rotation.z=-clock*TAU/1440;

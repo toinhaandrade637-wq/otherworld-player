@@ -1,6 +1,6 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js';
-import {clamp,mix,smooth,sample,nearest,length,height} from './layout.js?v=20';
-import {actor,mainLines} from './score.js?v=20';
+import {clamp,mix,smooth,sample,nearest,length,height} from './layout.js?v=30';
+import {actor,mainLines} from './score.js?v=30';
 
 // Local atmospheric effects for the four forest sets. All are visual only.
 // The clock used by the frost front is independent of the wind / water clock.
@@ -133,7 +133,8 @@ function smoke(root){
       }`
   });
   const mesh=add(root,new T.Mesh(g,shader),'火塘 · 余烟');
-  const p=V(-56.9,4.28,59.5);
+  const camp=root.parent.getObjectByName('F02 • camp');
+  const p=camp.localToWorld(camp.userData.hearth.clone());
   return (t,cam)=>{
     const d=cam.position.distanceTo(p);
     mesh.visible=d<40;
@@ -154,16 +155,16 @@ function smoke(root){
 // one brief expanding impact ring per drop. No impacts under the shelter.
 function drips(root){
   const R=random(103),g=new T.BufferGeometry(),drops=[];
-  for(const side of [-1,1])for(let i=0;i<36;i++){
-    const u=(i+R())/36*6.06-3.03,v=side*(2.045+.055*R());
-    const x=-52.5+cos(-.85)*u+sin(-.85)*v,z=62-sin(-.85)*u+cos(-.85)*v;
-    const y=height(x,z)+.018,dy=max(.12,6.22-y),duration=sqrt(dy/4.905);
-    drops.push({x,y,z,dy,duration,period:duration+.31+R()*.75,offset:3*R()});
+  const shelter=root.parent.getObjectByName('F02 • cedar shelter');
+  for(const eave of shelter.userData.eaves){
+    const point=shelter.localToWorld(eave.clone()),{x,z}=point;
+    const y=height(x,z)+.018,dy=max(.12,point.y-y),duration=sqrt(dy/4.905);
+    drops.push({x,y,z,dy,duration,period:duration+.13+R()*.57,offset:3*R()});
   }
   const count=drops.length*18,pos=dynamic(g,count,'position');
   const mat=new T.LineBasicMaterial({color:0xd1f2ff,transparent:true,opacity:.44,depthWrite:false});
   const mesh=add(root,new T.LineSegments(g,mat),'棚檐 · 滴雨');
-  const centre=V(-52.5,5.5,62);
+  const centre=shelter.localToWorld(V(0,1.5,1.8));
   return (t,cam)=>{
     const dist=centre.distanceTo(cam.position);
     mesh.visible=dist<32;
@@ -238,7 +239,7 @@ function gust(root){
 // rearmost performer limits the visible front. This never adjudicates a loss.
 function rime(root){
   const line=mainLines[3],limit=length(line),g=new T.BufferGeometry(),R=random(10567);
-  const rows=46,columns=13,n=rows*columns;
+  const rows=83,columns=28,n=rows*columns;
   const pos=dynamic(g,n,'position'),colour=dynamic(g,n,'color',4);
   const idx=[],frost=[];
   for(let r=0;r<rows;r++)for(let j=0;j<columns;j++){
@@ -246,15 +247,38 @@ function rime(root){
     frost.push({offset:R()-.5,peak:pow4(R()),f:.54+R()*.46});
     if(j&&r)idx.push(k-columns-1,k-columns,k,k-columns-1,k,k-1);
   }
-  g.setIndex(idx);
-  const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,
-    transparent:true,opacity:.74,depthWrite:false,forceSinglePass:true});
+  g.setIndex(idx);g.computeVertexNormals();
+  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,
+    transparent:true,opacity:.8,roughness:.32,depthWrite:false,forceSinglePass:true});
+  // Flecks of trapped air and thin mineral veins follow the advancing sheet.
+  mat.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 frostP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n frostP=position;');
+    shader.fragmentShader=`varying vec3 frostP;
+      float brine(vec2 p){
+        vec2 c=floor(p), f=fract(p);
+        vec4 a=dot(c,vec2(43.75,67.23))+vec4(0.,43.75,67.23,110.98);
+        vec4 h=fract(sin(a)*15731.2);
+        return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
+      }
+    `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec2 q=frostP.xz;
+      float flow=brine(q*5.5)+.18*brine(q*34.)+.09*brine(q*69.);
+      float vein=1.-smoothstep(.005,.023+min(.12,fwidth(flow)),abs(flow-.54));
+      float rim=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
+      outgoingLight=mix(outgoingLight,vec3(.78,.89,.93),.17*vein+.23*rim);
+      diffuseColor.a*=.66+.31*flow+.12*vein;
+      #include <opaque_fragment>`);
+  };
   const mesh=add(root,new T.Mesh(g,mat),'冬季 · 冰封前沿');
   const wisps=new T.BufferGeometry(),count=174,dust=dynamic(wisps,count,'position');
   const glitter=add(root,new T.Points(wisps,new T.PointsMaterial({
     color:0xd8f8ff,transparent:true,opacity:.72,size:.055,depthWrite:false,
     blending:T.AdditiveBlending
   })),'冬季 · 冰屑');
+  glitter.material.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <logdepthbuf_vertex>','gl_PointSize=min(4.,gl_PointSize);\n#include <logdepthbuf_vertex>');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(.03,.5,length(gl_PointCoord-.5));\n#include <opaque_fragment>');
+  };
   const fall=Array.from({length:count},()=>[R(),R()*TAU,.29+.72*R()]);
   function pow4(t){return t*t*t*t}
   let last=-100,lastTime=-1;
@@ -270,7 +294,7 @@ function rime(root){
     if(advance!==last||time!==lastTime){
       last=advance;lastTime=time;
       for(let r=0;r<rows;r++){
-        const lag=r*.42,d=advance-lag;
+        const lag=r*.227,d=advance-lag;
         const [x,z,y,theta]=d<0?[-88,101-d,4,Math.PI]:sample(line,d);
         const bridge=smooth(25,22,z)*smooth(-5,-2,z)*smooth(6,3,Math.abs(x-50));
         const w=mix(5.7,mix(1.93,.95,bridge),smooth(-4,4,d));
@@ -280,9 +304,9 @@ function rime(root){
           const k=r*columns+j,{offset,peak,f}=frost[k];
           const edge=2*j/(columns-1)-1;
           const a=edge*w+w*offset*.112;
-          const rise=(.04+.24*peak)*(1-.74*smooth(0,6,lag));
+          const rise=(.031+.113*peak)*(1-.74*smooth(0,6,lag));
           const py=y+rise-.17*smooth(13,18,lag)-.19*smooth(.84,1,Math.abs(edge));
-          const jag=offset*(.44+.97*smooth(2.3,0,lag));
+          const jag=offset*(.21+.68*smooth(2.3,0,lag));
           const px=x+u*a-v*jag,pz=z+v*a+u*jag;
           // At a sharp turn the swept outer edge can overtake the inside
           // line. Recess and fade that edge clear of the performers' feet.
@@ -292,10 +316,10 @@ function rime(root){
           pos.setXYZ(k,px,py-.54*(1-clearance),pz);
           const crystal=(.34+.66*f)*(.84+.16*peak);
           const opacity=clearance*smooth(1,.72,Math.abs(edge))*smooth(17,2,lag)*(.56+.44*f);
-          colour.setXYZW(k,(.14+.53*peak)*crystal,(.54+.38*peak)*crystal,crystal,opacity);
+          colour.setXYZW(k,(.39+.45*peak)*crystal,(.63+.32*peak)*crystal,(.76+.23*peak)*crystal,opacity);
         }
       }
-      pos.needsUpdate=colour.needsUpdate=true;
+      g.computeVertexNormals();pos.needsUpdate=colour.needsUpdate=true;
     }
     const [x,y,z]=track[0];
     const distance=Math.hypot(cam.position.x-x,cam.position.y-y,cam.position.z-z);
@@ -303,7 +327,7 @@ function rime(root){
     if(!glitter.visible)return;
     for(let i=0;i<count;i++){
       const [start,phase,speed]=fall[i],q=mod(t*speed+start,1);
-      const [x,y,z,w,u,v]=track[i%12];
+      const [x,y,z,w,u,v]=track[i%21];
       const spread=w*(.85*sin(phase)+.13*q*cos(phase*2));
       const along=.57*q;
       dust.setXYZ(i,x+u*spread-v*along,y+.03+q*(1-q)*speed*2.05,z+v*spread+u*along);

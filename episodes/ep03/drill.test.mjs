@@ -104,7 +104,7 @@ function act(d,id,rate=.2){
     seen.add('signal')
    }
    if(id==='tie'&&p[0].pose==='tie'){
-    assert.deepEqual(p[0].target,[51.21,3.09,19.66])
+    assert.deepEqual(p[0].target,[51.08,3.055,19.581])
     assert.ok(p.slice(1).every(q=>q.z< -1)&&v.handed&&v.lashing)
     seen.add('wrap')
    }
@@ -113,7 +113,13 @@ function act(d,id,rate=.2){
     assert.ok(v.registered&&v.tied&&!v.wedge)
     seen.add('key')
    }
+   if(id==='bridge'&&p[0].pose==='tie'&&p[0].reach>.98){
+    assert.ok(v.wedge&&v.tied&&!v.sag&&!p[0].moving)
+    assert.deepEqual(p[0].target,[51.08,3.055,19.581])
+    seen.add('south')
+   }
    if(id==='bridge'&&p[5].pose==='pull'){
+    assert.ok(seen.has('south')&&v.sag>.98)
     assert.ok(p[4].pose==='pull'&&v.wedge)
     assert.deepEqual(p[4].target,p[5].target)
     seen.add('catch')
