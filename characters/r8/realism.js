@@ -70,11 +70,12 @@ function skinShader(material,detail){
   // dermal response to the exposed body and neck surfaces.
   shader.fragmentShader=shader.fragmentShader.replace(
    '#include <lights_fragment_begin>',
-   `float melaninShift=(realSkinDetail.r-.5)*.032+(realSkinDetail.g-.5)*.018;
+   `vec3 filmSkinSample=texture2D(uRealSkinDetail,vRealSkinPosition.xy*vec2(.73,.91)+vRealSkinPosition.zz*vec2(.27,.13)).rgb;
+    float melaninShift=(filmSkinSample.r-.5)*.032+(filmSkinSample.g-.5)*.018;
     diffuseColor.rgb*=vec3(1.0+melaninShift,1.0+melaninShift*.28,1.0-melaninShift*.42);
     #include <lights_fragment_begin>
     float filmScatter=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),2.35);
-    filmScatter*=.34+.66*realSkinDetail.g;
+    filmScatter*=.34+.66*filmSkinSample.g;
     reflectedLight.directDiffuse+=vec3(.032,.010,.008)*filmScatter;`
   )
   shader.fragmentShader=shader.fragmentShader.replace(
