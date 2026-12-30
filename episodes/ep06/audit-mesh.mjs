@@ -96,6 +96,7 @@ function checkPath(path,tag,carry=false){
 inspect(s);
 for(let [name,stops] of tours)for(let a of [stops,stops.slice().reverse()])for(let i=1;i<a.length;i++)checkPath(route(way[a[i-1]],way[a[i]]),name);
 for(let x=-5.62;x<=33.6;x+=.05)for(let z=-4.09;z<=5.36;z+=.05)if(legal(x,z))sample(x,z,'manual')
+let across;
 while(next(s)){
  let [i,key,id]=next(s);
  let now=[s.chairs,s.promise===3,s.hoist===1,s.closed].join(':');
@@ -104,6 +105,7 @@ while(next(s)){
  checkPath(path,id,i===1&&s.loan===2)
  s.people[i]=[...way[key]];
  s.yaw[i]=['map','repair','pier','outer','pass','exit','bench','basket'].includes(key)?0:key==='swap'?2.52:Math.PI;
+ if(id==='swap')across=structuredClone(s);
  if(!act(s,i,id))throw Error('failed '+id);
  advance(s,4);if(s.closing){advance(s,720);advance(s,4)}if(s.watching)advance(s,177);
 }
@@ -112,3 +114,68 @@ console.log({samples:total,obstructed:hits,unsupported:offs,triangleVisits:nTris
 assert(s.end&&s.redeemed&&s.won)
 assert.equal(hits,0,'visible obstacle in 60 cm wide corridor')
 assert.equal(offs,0,'no supporting surface')
+
+// Close-up continuity, including interrupted stage cues.
+{
+const world=new T.Group(),k=kit(world),sync=props(k),state=startState();
+k.batch();const timer=world.getObjectByName('翻转沙漏'),slip=world.getObjectByName('纪衡 · 私人押条');
+for(const [t,n,on] of [[0,0,false],[.01,0,true],[.22,.22,true],[.58,.58,true],[.6,78,true],[.61,0,false],[.84,0,false],[.94,.01,true],[1.18,.25,true],[1.61,.68,true],[3,179,true],[4,180,false],[5,0,false],[6,0,false]]){
+ Object.assign(state,{watch:n,watching:on});sync(state,t);
+ assert(timer.rotation.x>=0&&timer.rotation.x<=Math.PI);
+ if(on&&n>=.52||n===180)assert.equal(timer.rotation.x,0);
+ if(t===6)assert.equal(timer.rotation.x,Math.PI);
+
+}
+Object.assign(state,{pawn:true,showSlip:true,hidePeople:true});sync(state,7);assert(!slip.visible);
+state.hidePeople=false;sync(state,8);assert(slip.visible);
+world.updateMatrixWorld();let tris=0;
+world.traverse(o=>{if(!o.geometry)return;const geo=o.geometry,p=geo.attributes.position;
+ for(let i=0;i<p.array.length;i++)assert(Number.isFinite(p.array[i]));tris+=(geo.index?.count||p.count)/3});
+console.log('timer interrupted, restart, glass, hidden slip and finite mesh OK',tris)
+}
+{
+const {company}=await import('./company.js'),{cast}=await import('./rules.js')
+const rootNode=new T.Group(),k=kit(rootNode),sync=company(k)
+let s=startState()
+s.figures=true;s.started=true;s.people[0]=[0,2.61];s.people[5]=[0,3.79];s.yaw[0]=0;s.hand=true;s.touch=true;s.palmTime=1;s.clasp=1
+function update(){
+ sync(s,1);rootNode.updateMatrixWorld(true)
+}
+function hands(i){
+ const hand=rootNode.getObjectByName(cast[i]+'·右掌');
+ const b=new T.Box3().setFromObject(hand,true)
+ return [b.min,b.max].map(p=>p.toArray().map(n=>+n.toFixed(4)))
+}
+update()
+const [left,right]=[hands(0)[1],hands(5)[0]];
+assert(Math.abs(left[2]-3.1935)<.001 && Math.abs(right[2]-3.2065)<.001,'palms must touch opposite sides of 13mm glass')
+s.people[0]=[0,-3.06];s.people[5]=[0,-3.97];s.yaw[0]=Math.PI;s.yaw[5]=0;s.greeting=1.24;s.touch=s.hand=false
+update();for(const d of [0,1,2])assert(Math.min(hands(0)[1][d],hands(5)[1][d])>Math.max(hands(0)[0][d],hands(5)[0][d]),'grip must overlap')
+s.watch=1;s.watching=true;s.people[4]=[21,-3.98];s.people[5]=[22.18,-3.37];s.people[0]=[22.73,-3.74]
+update();assert(hands(4)[0][1]>1)
+let n=0,j=0;rootNode.traverseVisible(o=>{if(!o.geometry)return;let g=o.geometry;
+ n+=(g.index?.array.length||g.attributes.position.count)/3;j++;
+ for(const a of Object.values(g.attributes))assert.equal(a.array.some(el=>!Number.isFinite(el)),false,o.name)
+})
+assert(n>0&&j>0)
+s.hidePeople=true;update();for(const a of cast)assert.equal(rootNode.getObjectByName(a).visible,false)
+console.log('Hand contacts and cast visibility OK')
+// A clear landing polygon alone cannot prove line of sight to the empty seat.
+for(const draw of [...builders,sync])draw(across,0);
+world.updateMatrixWorld(true);rootNode.updateMatrixWorld(true);
+const eye=new T.Vector3(way.swap[0],1.69,way.swap[1]);
+const delta=new T.Vector3(way.stool[0],.458,way.stool[1]+.055).sub(eye);
+const ray=new T.Raycaster(eye,delta.clone().normalize(),.26,delta.length()+.03);
+const solids=[];
+for(const group of [world,rootNode])group.traverseVisible(o=>{
+ if(!o.isMesh||!o.material.visible||o.material.transparent)return;
+ for(let g=o;g;g=g.parent)if(g.name===cast[5])return;
+ solids.push(o);
+});
+const first=ray.intersectObjects(solids,false)[0];
+assert(first,'missing seat');
+let owner=first.object;
+while(owner&&owner.name!=='置换凳')owner=owner.parent;
+assert(owner,'line of sight blocked at '+first.point.toArray());
+console.log('Visible swap seat',first.distance.toFixed(3),'m')
+}

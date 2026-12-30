@@ -27,6 +27,7 @@ with sync_playwright() as app:
  const T=await import('three'),root=new T.Group(), k=(await import('./kit.js')).kit(root)
  const {shots,focus}=await import('./shots.js')
  const s=(await import('./rules.js')).startState()
+ s.hidePeople=true
  const sync=[]
  for(const name of ['market','props','fleet','company'])sync.push((await import('./'+name+'.js'))[name](k))
  k.batch();sync.forEach(f=>f(s,.32));root.updateMatrixWorld(true)

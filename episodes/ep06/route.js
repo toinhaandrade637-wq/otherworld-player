@@ -161,3 +161,25 @@ export const tours=[
  ['秤铺到记忆当铺',['scale','pawn','scale']],
  ['码头运筐 · 沿岸至接货斗',['basket','pier','basket']]
 ];
+
+// Off the clock the six stand by their own stations, outside all ten
+// directed tour paths. Revealing the cast must never relocate a visitor.
+export const marks=[[-1.16,-3.54],[4.62,-.33],[12.1,-1.61],[15.37,4.53],[20.09,4.51],[26.77,-2.34]];
+export const standAngles=[2.31,-1.37,2.45,-.84,.86,2.5];
+export function placeVisitors(feet){
+ const people=marks.map(p=>p.slice());
+ if(!feet)return people;
+ for(let i=0;i<people.length;i++){
+  const [x,z]=people[i];
+  if(dist(people[i],feet)>=.65)continue;
+  let set=false;
+  for(let n=0;n<3&&!set;n++)for(let k=0;k<16;k++){
+   const a=Math.PI*k/8,step=.73+.24*n;
+   const candidate=[x+step*Math.cos(a),z+step*Math.sin(a)];
+   if(dist(candidate,feet)>.66&&legal(...candidate,{people},i)){
+    people[i]=candidate;set=true;break
+   }
+  }
+ }
+ return people
+}

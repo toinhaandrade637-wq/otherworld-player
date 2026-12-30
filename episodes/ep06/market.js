@@ -148,7 +148,7 @@ export function market(k){
     if(zone==='水门'&&m!==lampMat)light*=m===ink?.51:.71;
     for(const p of [p0,p1,p2,p3]){
       b.v.push(...point(...p));
-      b.colors.push(light,light,light);
+      if(Array.isArray(light))b.colors.push(...light);else b.colors.push(light,light,light);
     }
     b.uv.push(u,v,u+w,v,u+w,v+h,u,v+h);
     b.ix.push(n,n+1,n+2,n,n+2,n+3);
@@ -199,21 +199,49 @@ export function market(k){
     face(carved,[l,b,z],[r,b,z],[r,t,z],[l,t,z],1.35,1,.161,0,(5-i)/6+.002);
     for(const d of [-1,1])box(ash,x,y+d*h/2,z-.008,w+.02,.047,.072);
   }
-  function lantern(x,y,z,r=.2,long=1,full=true){
+  // The pier's hexagonal oil lanterns, low silk globes, and gathered paper
+  // lamps use the same ribbed paper. The cord height follows the fitting.
+  function lantern(x,y,z,r=.2,long=1,full=true,shape=0){
     const p=point(x,y,z);
     if(Math.abs(p[0])<52&&p[2]>=-4.7&&p[2]<21.8)k.lamps.push(p);
-    const intensity=(.76+.24*Math.sin(p[0]*2.58+p[2]+y))*(zone==='水门'?.44:1);
-    const n=full?12:7,levels=full?[.48,.85,1,.98,.86,.46]:[.48,1,1,.46];
+    const intensity=(.76+.24*Math.sin(p[0]*2.58+p[2]+y))*(zone==='水门'?.52:1);
+    const style=shape||(full&&Math.sin(p[2]*.71+p[0]*1.41)>.25?1:0);
+    const n=!full?7:style===1?6:12;
+    const levels=!full?[.48,1,1,.46]:style===1?[.62,.98,1,.98,.62]:
+                 style===2?[.35,.816,1,1,.827,.35]:style===3?[.43,.95,.9,.98,.86,.43]:[.48,.86,1,.98,.84,.46];
     const step=1/(levels.length-1),height=r*2.23*long;
-    const at=(i,j)=>[x+Math.sin(tau*i/n)*levels[j]*r,y+(step*j-.5)*height,z+Math.cos(tau*i/n)*levels[j]*r];
-    for(let i=0;i<n;i++)for(let j=0;j<levels.length-1;j++)
-      face(lampMat,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1),intensity*(.9+.12*Math.sin(i*1.2)),1/n,step,i/n,j*step);
+    const at=(i,j,off=0)=>[x+Math.sin(tau*i/n)*(levels[j]*r+off),y+(step*j-.5)*height,z+Math.cos(tau*i/n)*(levels[j]*r+off)];
+    const tint=style===1?[.96,1.28,1.61]:style===2?[1.02,1.074,1.06]:[1,.86,.852];
+    for(let i=0;i<n;i++)for(let j=0;j<levels.length-1;j++){
+      const warm=intensity*(.93+.13*Math.sin(i*1.2));
+      face(lampMat,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1),tint.map(q=>q*warm),1/n,step,i/n,j*step);
+      if(full&&style===1){
+        // Brass uprights sit just proud of the parchment.
+        face(ash,at(i-.042,j,.008),at(i+.042,j,.008),at(i+.042,j+1,.008),at(i-.042,j+1,.008),.85);
+        if(j===1||j===2){
+          const s=j===1?1:3,t=j===1?.046:-.046;
+          const a=at(i,s,.005),b=at(i+1,s,.005),c=b.slice(),d=a.slice();
+          c[1]+=t;d[1]+=t;
+          if(t>0)face(metal,a,b,c,d,.79);else face(metal,d,c,b,a,.79)
+        }
+      }
+    }
     if(full){
-      for(const d of [-1,1])box(ash,x,y+d*height/2,z,r,.065,r);
-      box(metal,x,y-.53*height-.06,z,.026,.13,.026);
-      box(post,x,y-.53*height-.175,z,.046,.15,.046);
-      for(const d of [-1,1])box(metal,x,y+d*(height/2+.037),z,r*.75,.023,r*.75);
-      const g=glow(town,...p,r*10.8,'#ff8931',.45);
+      for(const d of [-1,1]){
+        const rad=r*levels[0],rim=y+d*height*.5;
+        const cap=(j,t)=>[x+Math.sin(tau*j/n)*rad*(1.08-.21*t),rim+(t-.15)*.057*d,z+Math.cos(tau*j/n)*rad*(1.08-.21*t)];
+        for(let i=0;i<n;i++){
+          if(i%2===0)face(ash,cap(i,1),cap(i+d,1),cap(i+2*d,1),[x,rim+d*.048,z],.75);
+          face(ash,cap(i,0),cap(i+d,0),cap(i+d,1),cap(i,1),1.2);
+        }
+        box(metal,x,rim+d*.048,z,rad*1.09,.023,rad*1.09);
+      }
+      box(metal,x,y-.5*height-.089,z,.022,.073,.022);
+      if(style!==1)for(let i=-1;i<=1;i++){
+        const h=.129+.022*Math.cos(i*6.83+x);
+        box(post,x+.014*i,y-.5*height-.112-h*.5,z,.014,h,.017,1.19);
+      }
+      const g=glow(town,...p,r*(style===1?8.93:10.33),'#ff8931',.45);
       if(g)g.material.toneMapped=false;
       if(g)spill.push(g);
     }
@@ -422,6 +450,18 @@ export function market(k){
     }
   }
   gate();flush('北岸铺面');
+  // Reed shades are drawn to different heights. The blind and its cords
+  // share a single map, with the lit window visible between slats.
+  const reeds=paper(128,128,(c,w,h)=>{
+    for(let i=0;i<32;i++){
+      c.fillStyle=['#706043','#87694a','#947452','#5c4b34','#967246'][i%5];
+      c.fillRect(0,4*i,w,3);
+      c.fillStyle='#baa27c89';c.fillRect(0,4*i,w,1);
+    }
+    c.fillStyle='#39291f';
+    for(const x of [0,18,109,126])c.fillRect(x,0,2,h);
+  });
+  const blind=new T.MeshStandardMaterial({map:reeds,alphaTest:.59,vertexColors:true,roughness:.86});
   function shutter(x,y,z,w,h,state,near=false){
     const m=litWindows[state];
     box(ash,x,y,z,w+.103,h+.127,.085);
@@ -433,6 +473,14 @@ export function market(k){
         box(ash,x,y+d*h*.29,z+.068,w,.031,.055);
       }
       box(post,x,y,z+.063,.045,h,.06);
+    }
+    const draw=Math.sin(ox*.81+x*2.419+y*9.36);
+    if(y>3.4&&draw>.293){
+      const top=y+h*.49,drop=h*(.224+.698*draw),front=z+(near?.158:.086);
+      const l=x-w*.494,r=x+w*.494;
+      face(blind,[l,top-drop,front+.018],[r,top-drop+.022,front+.021],[r,top,front],[l,top,front],
+           .766+.15*draw,1,drop/h,0,.997-drop/h);
+      rail(oak,[l,top-drop-.039,front+.015],[r,top-drop-.017,front+.015],.072,.062,.844);
     }
   }
   function balcony(w,y,z,detail=false){
@@ -449,6 +497,20 @@ export function market(k){
       }
     }
     for(const s of [-1,1])box(oak,s*(w-.13)/2,y+.89,z-.45,.099,.081,.91);
+    if(Math.sin(ox*1.83)>.193||detail){
+      // Dyed lengths on the balcony rail turn a short way over its top.
+      const center=w*(Math.sin(.53*ox)>.3?.233:-.22);
+      const tint=ox>15?[.281,.495,.579]:[.651,.254,.192];
+      const fabric=(u,v)=>[center+(u-.5)*1.027+.029*v,
+        y+.933-v*(.663+.049*Math.sin(8*u+ox)),z+.066+.038*v*(1.3+Math.cos(21*u+v))];
+      for(let i=0;i<9;i++){
+        const u=i/9,t=(i+1)/9;
+        const a=fabric(u,0),b=fabric(t,0),c=[...a],d=[...b];
+        c[2]=d[2]=z-.106;
+        face(cloth,a,b,d,c,tint,.106,.171,u,0);
+        face(cloth,fabric(u,1),fabric(t,1),b,a,tint.map(v=>v*(.874+.236*Math.sin(i*2.16))),.106,.726,u,.171);
+      }
+    }
   }
   function sunshade(x,y,z,w,d,n,braceDrop=1.61){
     // Faded bolt cloth, tied high at its back and sagging between two horns.
@@ -465,6 +527,149 @@ export function market(k){
       const X=x+s*w*.498;
       rail(oak,[X,y-.04,z],[X,y-.695,z+d+.07],.048,.073);
       rail(ash,[X,y-braceDrop,z],[X,y-.723,z+d*.96],.064,.073);
+    }
+  }
+  // Small pieces of shop ephemera share one cellulose atlas. Grain is
+  // isolated from the layout seed; repainting a sign cannot move a stair.
+  const records=paper(768,512,(c,w,h)=>{
+    let state=4828;
+    const grit=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+    for(let i=0;i<6;i++){
+      c.save();c.translate(i%3*256,(i>2?256:0));
+      const bg=c.createLinearGradient(13,0,48,256);
+      bg.addColorStop(0,'#997e54');bg.addColorStop(.159,'#c5ac7e');
+      bg.addColorStop(.814,'#dec79d');bg.addColorStop(1,'#a98c69');
+      c.fillStyle=bg;c.fillRect(0,0,256,256);
+      c.strokeStyle='#9a4931';c.lineWidth=2;c.strokeRect(14,14,228,228);
+      c.lineWidth=1;c.strokeRect(19,19,218,218);
+      c.fillStyle='#452e23';c.font='bold 23px "Noto Serif CJK SC","STKaiti","KaiTi",serif';c.textAlign='center';
+      c.fillText(['渡口记','茶饭','炊烟','鱼市','存根簿','秤记'][i],128,47,163);
+      if(i===2||i===3){
+        c.save();c.lineWidth=3;c.strokeStyle='#3d3932';
+        // A woodcut of the same water gate, or a pair of market fish.
+        if(i===2){
+          c.stroke(new Path2D('M26 167 Q54 129 102 134 Q143 154 219 119 M93 166 V103 M109 166 V103 M151 166 V103 M165 166 V103 M79 94 Q126 124 181 94 L160 104 L149 77 Q134 97 108 78 L99 101 Z M44 149 L57 118 L83 139 M181 130 L197 94 L226 119 M45 179 L177 179 M118 192 L211 192 M38 199 L77 199 M62 209 L144 209'));
+          for(let j=0;j<12;j++)c.fillRect(36+grit()*176,166+grit()*47,grit()*31,2);
+        }else for(let f=0;f<2;f++){
+          c.save();c.translate(f?255:0,f?242:18);c.rotate(f?Math.PI:0);
+          c.stroke(new Path2D('M35 75 Q103 31 182 76 Q208 79 227 53 L219 81 L229 111 Q203 89 182 84 Q93 138 35 75 M88 56 Q58 75 84 101 M153 66 L108 35 L96 55 M88 95 L110 117 L139 101 M54 70 L61 73'));
+          for(let j=0;j<4;j++)for(let v=0;v<3;v++){c.beginPath();c.arc(96+j*16+v*3,68+v*10,6,-.9,.94);c.stroke()}
+          c.restore()
+        }
+        c.restore();
+      }else{
+        for(let j=0;j<9;j++){
+          const x=214-j*22;
+          c.fillStyle='#9845337a';c.fillRect(x+9,58,1.1,164);
+          for(let n=0;n<9;n++){
+            if(grit()<.184)continue;
+            const y=65+n*17;
+            c.fillStyle=grit()<.19?'#923a29':'#493a2e';
+            for(let k=0;k<4;k++)c.fillRect(x-7+grit()*7,y+grit()*13,2+grit()*10,1+grit());
+            c.fillRect(x-1,y,1.5,13);
+          }
+        }
+      }
+      c.save();c.translate(i%2?40:213,211);c.rotate(-.099+.18*grit());
+      c.strokeStyle='#9a2b15cb';c.lineWidth=3;c.strokeRect(-16,-16,32,32);
+      c.fillStyle='#9c2e1ccc';c.font='bold 26px "Noto Serif CJK SC","KaiTi",serif';c.fillText('渡茶梦行当秤'[i],0,9,29);
+      c.restore();
+      for(let j=0;j<1024;j++){
+        c.fillStyle=j%3?'#39271229':'#f5deb854';c.fillRect(grit()*253,grit()*254,grit()*4,.5+grit()*2);
+      }
+      for(let j=0;j<28;j++){
+        c.fillStyle='#5032202b';c.fillRect(grit()*254,grit()*2,grit()*7,4+grit()*26);
+        c.fillRect(grit()*252,255,grit()*5,-grit()*20);
+      }
+      c.restore();
+    }
+  });
+  const slipMat=new T.MeshStandardMaterial({map:records,roughness:.94,vertexColors:true,side:T.DoubleSide});
+  function notice(id,x,y,z,w,h,tilt,brite=1){
+    const c=Math.cos(tilt),s=Math.sin(tilt);
+    const at=(u,v)=>[x+(u-.5)*w*c-(v-.5)*h*s,y+(v-.5)*h*c+(u-.5)*w*s,z+.025*(1-v)**3*(.4+u)+.008*Math.sin(u*4+id*2)*v];
+    for(let j=0;j<3;j++)for(let i=0;i<3;i++){
+      const a=i/3,b=j/3;
+      face(slipMat,at(a,b),at(a+1/3,b),at(a+1/3,b+1/3),at(a,b+1/3),
+       brite*(i===0?.87:1),.108,.163,id%3/3+.005+.108*i,(id<3?.5:0)+.005+.163*j);
+    }
+    for(const d of [-1,1]){
+      const [u,v,t]=at(.5+d*.37,.936);
+      box(metal,u,v,t+.003,.014,.011,.009,.67);
+    }
+  }
+  // A shallow wicker container wound over a stave frame. Kept in the
+  // recessed jambs, beyond the surveyed walking strip.
+  function hamper(x,z,r,h,tiers){
+    const n=12;
+    function rim(i,t,dr){
+      const a=i*tau/n,rad=r*(.739+.407*t-.151*t*t)+dr;
+      return [x+Math.sin(a)*rad,.008+t*h,z+Math.cos(a)*rad];
+    }
+    for(let j=0;j<n;j++){
+      const a=j,b=j+1;
+      face(cloth,rim(a,0,0),rim(b,0,0),rim(b,1,0),rim(a,1,0),.55+.15*Math.cos(j*6.9),.152,h,j*.152,0);
+      if(j%2===0)face(ash,rim(a,1,0),rim(b,1,0),rim(b+1,1,0),[x,.03+h,z],.82);
+      for(let t=0;t<=tiers;t++){
+        const u=t/tiers,l=u-.015/h;
+        face(post,rim(a,l,.011),rim(b,l,.011),rim(b,u,.011),rim(a,u,.011),.76);
+      }
+      if(j%3===2)face(oak,rim(a-.091,0,.003),rim(a+.091,0,.003),rim(a+.091,1,.003),rim(a-.091,1,.003),.565);
+    }
+  }
+  // Sheets pinned to folded door leaves and to the old stall's suspension
+  // board face into the shop. The sharpest angles occur on the return walk.
+  function dressing(i){
+    const base=i*7;
+    for(const d of [-1,1]){
+      frame(base+2.39*d,-5.318,-d*Math.PI*.5);
+      box(ash,0,1.733,.007,.487,.755,.047,.84);
+      for(let y of [1.375,2.09])box(oak,0,y,.031,.534,.051,.061,1.03);
+      const page=d===-1?i:[0,4,2,5,4][i];
+      notice(page,.008,1.747,.048,.395,.581,.041*d,1.16);
+      if((i+d)%2!==0)notice(4,.174,1.394,.075,.142,.277,-.135*d,.874);
+      if(i===3||i===4)notice(i===3?5:4,-d*.58,1.454,-.139,.282,.621,.028*d,.97);
+      frame(base,0);
+      // Wrapped pier timbers and the bracket's oxidised hasp.
+      const px=d*2.642;
+      for(let j=0;j<5;j++){
+        const y=.617+j*.026;
+        box(j===3?ash:cloth,px,y,-4.835,.252+.009*Math.sin(i+j),.021,.292,.421+.12*Math.sin(4*i+j));
+      }
+      for(let t=0;t<2;t++){
+        const l=1.135+i*.064+.281*t+.191*d;
+          box(metal,px-.048*d,l,-4.694,.057,.095,.066,.78);
+        box(ash,px-.048*d,l-.008,-4.652,.026,.044,.042,.81);
+      }
+      if(i!==0||d>0)notice(i===3?5:i,px,1.86+.071*i+.156*d,-4.699,.161,.332,.078*d,.87);
+      if(i===4||i===0||d===-1&&i!==1){
+        const x=d*2.133;
+        hamper(x,-4.85,.213,.437+.057*i,3);
+      }
+    }
+    frame(base,0);
+    if(i===1||i===2||i===3){
+      // A hanging work label seen edge-on from the arcade, broadside
+      // through the doorway. The suspension is fixed to the cross beam.
+      const d=i===3?1:-1;
+      frame(base+d*1.947,-4.959,-d*1.015);
+      box(oak,0,1.839,0,.438,.277,.04,1.34);
+      for(const s of [-1,1]){
+        box(ash,0,1.839+s*.142,0,.462,.024,.055);
+        box(ash,s*.216,1.839,0,.024,.294,.056);
+        rail(cloth,[s*.162,1.966,0],[0,2.313,0],.011,.018,.81);
+      }
+      box(cloth,0,2.738,0,.011,.854,.012,.78);
+      box(metal,0,3.142,0,.047,.063,.051,.78);
+      notice(i===3?5:i,0,1.839,.025,.389,.228,.014,.939);
+      frame(base,0);
+      box(ash,d*1.947,3.184,-5.035,.072,.064,.241);
+      if(i===2)notice(2,0,1.678,-7.551,.679,1.112,-.023,1.37);
+      if(i===3){
+        box(post,.318,1.617,-7.514,.892,1.97,.162,.92);
+        notice(3,.295,1.75,-7.421,.678,.939,.026,1.35);
+        notice(5,.495,1.134,-7.403,.335,.362,-.076,1.06);
+      }
     }
   }
   function shop(i){
@@ -559,11 +764,11 @@ export function market(k){
       const x=d*(i===2?2.96:2.209),z=i===2?-3.832:-3.615;
       // Clear the canopy edge and the tallest actor even at the tassel tip.
       const y=[2.869,2.791,2.689,2.825,2.758][i]+d*.035;
-      const r=i===4?.188:.226,long=i===0||i===4?1.49:.898;
+      const r=[.19,.213,.193,.191,.169][i],long=[1.11,.784,1.264,.859,1.419][i];
       box(ash,x,3.469,-4.058,.092,.119,1.437);
       rail(oak,[x,3.457,-3.759],[x,3.858,-4.348],.076,.072);
       box(ash,x,(y+3.48)*.5,z,.025,3.48-y,.025);
-      lantern(x,y,z,r,long);
+      lantern(x,y,z,r,long,true,[1,2,3,2,1][i]);
     }
     if(i===1||i===3||i===4){
       const x=i===1?2.623:-2.632;
@@ -572,7 +777,7 @@ export function market(k){
       for(let j=0;j<2;j++)lantern(x,height-.83-.712*j,-3.233,.168,1.37,false);
     }
   }
-  for(let i=0;i<5;i++)shop(i);
+  for(let i=0;i<5;i++){shop(i);dressing(i)}
   // End stalls bracket the walkable strip, always behind the line of posts.
   function vendor(x){
     frame(x,0);
@@ -638,6 +843,9 @@ export function market(k){
         const xx=w*((j+.5)/n-.5);
         const state=pick([0,0,0,1,1,2,2,3]);
         if(loft&&level>0)continue;
+        // Keep the seeded layout, but omit windows covered by the double door.
+        if(detail&&level===0&&Math.cos(x*3.8)>.04&&
+            Math.abs(xx-(Math.sin(x*3.8)<0?-.784:.784))<1.84)continue;
         if(detail)shutter(xx,y,.035,1.192,1.491,state,false);
         else panel(litWindows[state],xx,y,.052,1.167,1.363);
       }
@@ -707,6 +915,41 @@ export function market(k){
     frame(x,mid,Math.PI*.5);
     roof(0,h,0,half*2+1.399,w+1.351,1.394,.257,1);
   }
+  // A float line and corks, with an open knotted mesh slung from the
+  // moorings. Both ends use the same local frame as the stair and piles.
+  const twine=paper(128,128,(c,w,h)=>{
+    for(const sign of [-1,1])for(let i=-w;i<=2*w;i+=32){
+      c.beginPath();c.moveTo(i,0);c.lineTo(i+sign*w,h);
+      c.strokeStyle='#5d4936';c.lineWidth=4.3;c.stroke();
+      c.strokeStyle='#b29972';c.lineWidth=2.6;c.stroke();
+    }
+    c.fillStyle='#ae865b';
+    for(let j=0;j<=128;j+=16)for(let i=(j%32);i<=128;i+=32)c.fillRect(i-3,j-3,6,6);
+  },true);
+  const net=new T.MeshStandardMaterial({map:twine,alphaTest:.36,side:T.DoubleSide,vertexColors:true,roughness:.92});
+  function fishingNet(a,b,height){
+    const n=10;
+    function at(u,v){
+      const bow=Math.sin(u*Math.PI);
+      const pull=v*(.115*bow+.056*Math.sin(u*18+v*.8));
+      return [a[0]+u*(b[0]-a[0])+(b[2]-a[2])*pull,
+        a[1]+u*(b[1]-a[1])-.15*bow-v*(height+.077*bow+.031*Math.sin(u*17)),
+        a[2]+u*(b[2]-a[2])-(b[0]-a[0])*pull];
+    }
+    for(let i=0;i<n;i++){
+      const u=i/n,t=(i+1)/n;
+      rail(cloth,at(u,0),at(t,0),.026,.028,.583);
+      if(i%2===1){
+        const [x,y,z]=at(u,0);
+        box(i===3?post:oak,x,y+.005,z,.059,.094,.063,1.18);
+      }
+      for(let j=0;j<4;j++){
+        const f=j*.25;
+        face(net,at(u,f+.25),at(t,f+.25),at(t,f),at(u,f),
+              .787-.122*j,.336,.448,u*3.36,(.75-f)*1.792);
+      }
+    }
+  }
   // Secondary embankment, descending washing steps, occasional mooring piles.
   function quay(a,b,z,side){
     frame((a+b)*.5,z,side);
@@ -733,6 +976,15 @@ export function market(k){
     for(let x=a+3.813;x<b-1;x+=range(7.1,13)){
       frame(x,z,side);
       for(let j=0;j<6;j++)box(foot,0,-.312-j*.209,.128+j*.352,2.893,.573,.41,range(.68,1.139));
+      if(side&&x>11&&x<14){
+        // The lower flights descend into the river. The handline is tied
+        // along the outer cheek, leaving the full tread open to the quay.
+        const end=pile(1.676,1.948,.195,.096,.042,.078);
+        end[1]-=.18;
+        fishingNet([1.676,.471,.23],end,.582);
+        fishingNet([1.71,.391,.23],[x-9.974,.448,.939],.744);
+        for(let j=0;j<3;j++)box(cloth,1.676,.402+j*.036,.183,.204,.031,.225,.571);
+      }
       for(let d of [-1,1]){
         box(ash,d*1.676,-.493,.183,.188,2.37,.209);
         box(oak,d*1.676,.351,.183,.239,.133,.24);
@@ -762,12 +1014,13 @@ export function market(k){
   }
   function catenary(a,b,dip,ties,lit=true){
     const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-4*dip*t*(1-t),a[2]+(b[2]-a[2])*t];
+    const across=Math.abs(a[2]-b[2])>15;
     for(let j=0;j<ties;j++){
       const l=at(j/ties),r=at((j+1)/ties);
       rail(ash,l,r,.026,.029);
-      if(!lit||!j||Math.sin(a[0]*17.23+j*2.67+a[2]*.9)<.34)continue;
+      if(!lit||!j||Math.sin(a[0]*17.23+j*2.67+a[2]*.9)<(across?-.239:.34))continue;
       const [x,y,z]=l,h=.208+.096*Math.sin(j*.879);
-      const radius=.121+.031*Math.sin(j*1.799+a[0]);
+      const radius=(across?.16:.121)+.031*Math.sin(j*1.799+a[0]);
       const size=shade(x,y-h-radius,z,radius,j);
       box(ash,x,y-h*.5,z,.021,h+.111,.021);
       if(j%2===0)box(post,x,y-h-radius-size*.5-.084,z,.036,.17,.039);
@@ -848,7 +1101,8 @@ export function market(k){
     else{
       box(ash,side*2.93,3.366,-4.36,.117,.116,2.471);
       box(ash,side*2.93,2.823,z,.021,1.085,.025);
-      for(let j=0;j<3;j++)shade(side*2.93,3.14-.406*j,z,.156,j+1);
+      const n=i===1?2:3;
+      for(let j=0;j<n;j++)shade(side*2.93,3.059-(i===1?.495:.43)*j,z,i===1?.142:.137,i===1?4:j+1);
     }
   }
   // Timber crates, loading racks, cloth banners and partially covered stalls.

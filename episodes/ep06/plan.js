@@ -3,6 +3,10 @@ import {seat,chairs,chairZ,basketPosition,scaleSeat,benchCenter,banks,gates} fro
 
 const colors=['#f6d9a6','#ee846a','#dfa3d7','#83acd8','#c1d9e0','#ff693f'];
 const X=x=>168+x*22,Y=z=>162+z*22;
+export function readPlan(e){
+ const r=e.currentTarget.getBoundingClientRect();
+ return [((e.clientX-r.left)*960/r.width-168)/22,((e.clientY-r.top)*350/r.height-162)/22]
+}
 export function diagram(s,mode,feet,path,walking){
  const c=document.getElementById('diagram').getContext('2d');
  c.save();c.fillStyle='#152c3b';c.fillRect(0,0,960,350);
@@ -55,10 +59,11 @@ export function diagram(s,mode,feet,path,walking){
   c.beginPath();c.arc(X(x),Y(z),8,0,2*Math.PI);
   c.fillStyle='#ffaf5f';c.fill();c.strokeStyle='#813f22';c.lineWidth=3;c.stroke()
  }
- const p=mode==='play'?s.people:[feet];
+ c.canvas.style.cursor=mode==='walk'?'crosshair':'default';
+ const p=mode==='play'?s.people:[...(s.figures?s.people:[]),feet];
  p.forEach(([x,z],i)=>{
   c.beginPath();c.arc(X(x),Y(z),7,0,2*Math.PI);
-  c.fillStyle=colors[i];c.fill();c.lineWidth=2;c.strokeStyle='#182733';c.stroke()
+  c.fillStyle=mode!=='play'&&i===p.length-1?'#fff':colors[i];c.fill();c.lineWidth=2;c.strokeStyle='#182733';c.stroke()
  });
  c.restore();
  const list=document.getElementById('cast');

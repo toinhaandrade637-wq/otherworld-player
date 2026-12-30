@@ -45,7 +45,8 @@ export function river(scene,k,renderer){
  const rt=new T.WebGLRenderTarget(720,420,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
  uniforms.reflection.value=rt.texture;
  // Each narrow glint comes from a real river-facing lantern, including boat lamps.
- const lights=k.lamps.filter(([x,y,z])=>x>-16&&x<18&&y<3.18&&z>3&&z<20);
+ const lights=k.lamps.filter(([x,y,z])=>x>-16&&x<29&&y<3.18&&z>3&&z<20);
+ const floats=k.floatLights||[];
  uniforms.sources={value:lights.slice(0,19).map(p=>new T.Vector3(...p))};
  const quayRT=new T.WebGLRenderTarget(640,384,{type:rt.texture.type});
  const onRoad=k.quay,wet=[],roadMatrix=new T.Matrix4(),shine={value:0};
@@ -78,7 +79,7 @@ export function river(scene,k,renderer){
    varying vec3 W;
    ${field}
    float height(vec2 p){
-    vec2 a=p*vec2(4.84,8.91);
+    vec2 a=p*vec2(3.82,6.12);
     float u=time*.57;
     return noise(a+vec2(u,0.))*.42+noise(a*2.04-vec2(u,u*.67))*.26+noise(a*4.8+u)*.12+.18*sin(p.x*4.1+p.y*10.8+u*3.2+noise(p*3.)*2.);
    }
@@ -91,14 +92,14 @@ export function river(scene,k,renderer){
     vec4 proj=M*vec4(W,1.);
     vec2 uv=proj.xy/proj.w*.5+.5;
     float q=dot(e.xz,delta);
-    uv+=vec2(dot(delta,vec2(-e.z,e.x))*.033,q*.153+delta.y*.047)*clamp(13./(d+2.),.42,1.4);
+    uv+=vec2(dot(delta,vec2(-e.z,e.x))*.041,q*.217+delta.y*.064)*clamp(13./(d+2.),.42,1.4);
     uv=clamp(uv,.003,.997);
     vec3 blur=texture2D(reflection,uv).rgb*.56+texture2D(reflection,uv+vec2(.0007,.0016)).rgb*.22+texture2D(reflection,uv-vec2(.0007,.0021)).rgb*.22;
     vec3 C=mix(vec3(.006,.022,.033),vec3(.038,.078,.051),day)*(h*.44+.69);
     vec3 refl=reflect(-e,n);
     float sun=pow(clamp(dot(refl,normalize(vec3(-1.,.385,.51))),0.,1.),310.);
     blur+=max(vec3(0.),blur-.38)*.38;
-    C=mix(C,blur,clamp(.36+f*.61,0.,.95))+sun*mix(vec3(.11,.13,.19),vec3(.54,.49,.36),day);
+    C=mix(C,blur,clamp(.39+f*.58,0.,.95))+sun*mix(vec3(.11,.13,.19),vec3(.54,.49,.36),day);
     float glint=0.;
     for(int i=0;i<${uniforms.sources.value.length};i++){
       vec3 toLight=sources[i]-cameraPosition;
@@ -106,14 +107,14 @@ export function river(scene,k,renderer){
       float len=length(toLight.xz);vec2 tangent=toLight.xz/max(.01,len);
       float along=dot(tangent,toward);
       float gap=abs(dot(tangent.yx*vec2(-1.,1.),toward)+delta.y*.32);
-      float stretch=abs(along/len-e.y*d/max(.02,e.y*d+sources[i].y-W.y));
-      float width=.063+along*.024;
+      float stretch=abs(along/max(.001,len)-e.y*d/max(.02,e.y*d+sources[i].y-W.y));
+      float width=.061+along*.025;
       if(along>0.&&along<len&&gap<width*2.7){
-       float spread=1./(1.+pow(gap/width,2.)+stretch*stretch*36.);
-       glint+=spread*spread*pow(clamp(.23+abs(q)*3.4,0.,1.),4.);
+       float spread=1./(1.+pow(gap/width,2.)+stretch*stretch*22.);
+       glint+=spread*spread*pow(clamp(.245+abs(q)*3.9,0.,1.),4.);
       }
     }
-    C+=glint*mix(vec3(1.66,.612,.176),vec3(.16,.132,.074),day);
+    C+=glint*mix(vec3(2.17,.818,.235),vec3(.16,.132,.074),day);
     C=mix(C,skyline,.41*smoothstep(18.,76.,d));
     gl_FragColor=vec4(C,1.);
     #include <tonemapping_fragment>
@@ -172,12 +173,22 @@ export function river(scene,k,renderer){
  // its throw from the camera's subject yields to a nearer source in that bay.
  const sources=[...points,pawn,sideLight,boatLight,...edgeLights];
  scene.remove(...sources);
- const pool=Array.from({length:6},()=>new T.PointLight());
+ const pool=Array.from({length:5},()=>new T.PointLight());
  scene.add(...pool);
  const gaze=new T.Vector3(),target=new T.Vector3();
  function illuminate(camera){
+  // Prefer lights illuminating the subject, including the far face of
+  // the water gate. A nearby lamp behind the photographer cannot displace it.
   camera.getWorldDirection(gaze);target.copy(camera.position).addScaledVector(gaze,3.4);
-  const ranked=sources.map(l=>[l,Math.sqrt(l.position.distanceToSquared(target))-.38*l.distance]);
+  const longView=camera.position.z>7&&gaze.x<-.61&&camera.position.x>0;
+  const order=lights.map(p=>{
+   const dx=p[0]-camera.position.x,dz=p[2]-camera.position.z;
+   return [p,Math.hypot(dx,dz)+Math.max(0,-dx*gaze.x-dz*gaze.z)*3]
+  }).sort((a,b)=>a[1]-b[1]);
+  uniforms.sources.value.forEach((v,i)=>v.fromArray(order[i][0]));
+  if(floats[3])boatLight.position.fromArray(floats[3]);
+  if(floats[2])edgeLights[0].position.fromArray(floats[2]);
+  const ranked=sources.map(l=>[l,longView&&l===points[5]?-2:Math.sqrt(l.position.distanceToSquared(target))-.38*l.distance]);
   ranked.sort((a,b)=>a[1]-b[1]);
   for(const [i,slot] of pool.entries()){
    const l=ranked[i][0];
@@ -195,13 +206,13 @@ export function river(scene,k,renderer){
   let next=[s.day,s.closed,fast].join();if(key===next)return;key=next;
   const d=s.day;uniforms.day.value=d?1:0;
   scene.environmentIntensity=d?.24:.044;
-  renderer.toneMappingExposure=d?.957:1.18;
-  fog.color.set(d?0xb3c2d0:s.closed?0x425973:0x39485d);fog.density=d?.013:s.closed?.036:.0215;
+  renderer.toneMappingExposure=d?.957:1.25;
+  fog.color.set(d?0xb3c2d0:s.closed?0x425973:0x30435a);fog.density=d?.013:s.closed?.033:.0189;
   skyLight.color.set(d?0xdbeaff:0x9fbfff);skyLight.groundColor.set(d?0xe4bf95:0x906760);skyLight.intensity=d?1.24:.49;
   sun.position.set(-13,29,15);sun.color.set(d?0xffe3b2:0x96beff);sun.intensity=d?5.68:.86;
   bounce.color.set(d?0xfff5e2:0x88b6ed);bounce.intensity=d?.37:.16;
   edgeLights.forEach((l,i)=>l.intensity=(d?.08:1)*[3.23,3.66,4.84,1.61,.86][i]);
-  points.forEach((l,i)=>l.intensity=[5.52,7.27,5.16,7.34,4.61,11.45][i]*(d?.19:s.closed?.54:1));
+  points.forEach((l,i)=>l.intensity=[5.52,7.27,5.16,7.34,4.61,18.7][i]*(d?.19:s.closed?.54:1));
   pawn.intensity=d?.72:13.8;boatLight.intensity=d?.18:.95;sideLight.intensity=d?.7:4.26;
   renderer.shadowMap.enabled=!fast;renderer.shadowMap.needsUpdate=true;
   quayRT.setSize(fast?336:680,fast?195:399);rt.setSize(fast?448:1024,fast?254:570);motes.visible=!d

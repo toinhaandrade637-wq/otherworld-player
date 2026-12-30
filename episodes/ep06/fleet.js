@@ -30,6 +30,7 @@ export function fleet(k) {
   lampTexture.needsUpdate=true
   const fire=new T.MeshBasicMaterial({map:lampTexture,toneMapped:false}),spills=[]
 
+  const paperLights=[]
   const deck=[worn,wet,timber,wet,worn,wet,pitch,timber]
   const base=group(root)
   base.name='渡灯、闸船与河心双舟'
@@ -44,7 +45,7 @@ export function fleet(k) {
       if(o.userData.live||o.isInstancedMesh||!o.visible)return
       if(o.isMesh&&!o.material.transparent) {
         const m=o.material
-        const key=far?[m.type,m.metalness>.4,m.map?.id].join('/'):m.id
+        const key=far?[m.type,m.metalness>.4,m.map?.id,m.emissiveMap?.id].join('/'):m.id
         if(!batches.has(key))batches.set(key,[])
         batches.get(key).push(o)
       }
@@ -66,7 +67,7 @@ export function fleet(k) {
       if(!combined)continue
       let m=row[0].material
       if(far&&m!==fire){
-        m=m.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.side=T.DoubleSide
+        m=m.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.side=T.DoubleSide;if(m.emissiveMap)paperLights.push(m)
       }
       parent.add(new T.Mesh(combined,m))
       for(const q of row)q.removeFromParent()
@@ -390,7 +391,12 @@ export function fleet(k) {
   rod(balance,iron,[0,.533,-.164],[0,.533,-.139],.044,18)
   box(balance,brass,0,.533,-.166,.051,.009,.008)
   // Contrasting faces on the removable shim, marked with a small red tab.
-  ring(shim,iron,0,0,.013,.053,.011,20)
+  ring(shim,iron,0,0,.013,.053,.011,24)
+  for(let i=0;i<8;i++){
+    const a=i*tau/8
+    ball(shim,brass,.053*cos(a),.053*sin(a),-.014,.0045,.0045,.0028,6)
+  }
+  const panAlloy=mat(0xad7541,.47,.67,'bronze')
   for(let i=-18;i<=18;i++){
     const h=i%3===0?.018:.01
     box(beam,brass,i*.024,-.004,-.03,.002,h,.004)
@@ -404,7 +410,15 @@ export function fleet(k) {
     const p=move(group(balance,s*.483,.533,0))
     ring(p,brass,0,0,0,.024,.006,12)
     for(let i=0;i<3;i++)rod(p,iron,[0,-.01,0],[.166*cos(i*tau/3),-.31,.166*sin(i*tau/3)],.005,6)
-    cyl(p,brass,0,-.336,0,.175,.109,.055,24)
+    skin(p,panAlloy,36,5,(u,v)=>{
+      const r=.005+.168*v
+      return [r*cos(tau*u),-.363+.052*v*v*v,r*sin(tau*u)]
+    },2,1)
+    cyl(p,panAlloy,0,-.365,0,.093,.071,.009,20)
+    for(let i=0;i<3;i++){
+      const a=i*tau/3
+      ball(p,iron,.166*cos(a),-.309,.166*sin(a),.009,.012,.009,8)
+    }
     hoop(p,brass,0,-.303,0,.177,.008)
     return p
   })
@@ -417,7 +431,10 @@ export function fleet(k) {
   // converge on the ferry. The path does not go through a solid wall.
   const mapDesk=group(east,0,.835,.659)
   const chart=move(group(mapDesk,0,.003,0))
-  box(chart,paper,0,0,0,.715,.006,.435)
+  function fold(x,z){
+    const ridge=1-Math.min(1,Math.abs(x)*49)
+    return .0024*ridge+.0021*Math.pow(Math.abs(x)/.356,6)+.0018*Math.cos(27*z+7*x)
+  }
   // Ink on both sides of the same folded sheet, with the old table,
   // dream stall and the two gangways in the exact order of the walk.
   function drawMap(back) {
@@ -469,12 +486,32 @@ export function fleet(k) {
     stroke([[151,379],[176,347],[201,379]],red,11)
     c.strokeStyle=red;c.lineWidth=8;c.strokeRect(1196,631,105,112)
     text('林序',1248,698,43,red)
+    // Edge handling, water rings and the lighter crushed fibres on the fold.
+    const a=c.createLinearGradient(0,0,1408,0)
+    for(const [v,t] of [[0,.36],[.048,0],[.48,.02],[.496,.08],[.5,.25],[.504,.03],[.534,0],[.97,.02],[1,.27]])a.addColorStop(v,'rgba(88,41,14,'+t+')')
+    c.fillStyle=a;c.fillRect(0,0,1408,848)
+    for(let j=0;j<13500;j++){
+      const x=1408*rand(),y=848*rand()
+      c.fillStyle=j%2?'rgba(116,69,31,.116)':'rgba(255,250,210,.211)'
+      c.fillRect(x,y,1+rand()*9,.5+rand()*2)
+    }
+    for(let j=0;j<3;j++){
+      c.strokeStyle='rgba(120,62,25,.081)';c.lineWidth=4-j;c.beginPath()
+      c.arc(1074+j,97,79+j,1.18,4.73);c.stroke()
+    }
+    stroke([[701,0],[701,848]],'rgba(255,243,225,.56)',3)
+    c.fillStyle='rgba(128,41,9,.09)';c.fillRect(0,417,1408,4)
     const map=new T.CanvasTexture(page)
     map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
     const m=paper.clone()
     m.map=map;m.color.setRGB(1,1,1)
-    const inks=new T.Mesh(new T.PlaneGeometry(.704,.424),m)
-    inks.position.y=back?-.0035:.0035
+    const sheet=new T.PlaneGeometry(.712,.431,38,16),pos=sheet.attributes.position
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),z=pos.getY(i)
+      pos.setZ(i,(back?-1:1)*fold(-x,back?-z:z)+.00048)
+    }
+    sheet.computeVertexNormals()
+    const inks=new T.Mesh(sheet,m)
     inks.rotation.set(back?half:-half,pi,0,'YXZ')
     chart.add(inks)
   }
@@ -703,6 +740,8 @@ export function fleet(k) {
 
   // Lower-detail skiffs along the opposite embankment form the
   // secondary silhouettes of the ferry shot. Keep the central span open.
+  const cabinPaper=mat(0xc48c58,.88,0,'paper').clone();
+  cabinPaper.emissive.set(0xf19952);cabinPaper.emissiveMap=cabinPaper.map;
   function skiff(roof) {
     const p=new T.Group()
     hull(p,5.69,1.92,1.036,[-1,1],false)
@@ -712,7 +751,17 @@ export function fleet(k) {
       box(p,keel,.324,.309,s*.815,2.491,.62,.077)
       box(p,timber,.324,1.671,s*.815,2.54,.096,.088)
       box(p,lacquer,.324,.625,s*.815,2.59,.082,.09)
-      box(p,linen,.324,1.148,s*.794,2.42,1.021,.036)
+      box(p,cabinPaper,.324,1.148,s*.794,2.42,1.021,.036)
+      for(const y of [.775,1.094,1.476])box(p,pitch,.325,y,s*.824,2.43,.026,.026)
+      for(let i=0;i<10;i++)box(p,keel,-.812+.249*i,1.139,s*.826,.016,.993,.02)
+      for(const x of [-1.434,1.646]){
+        for(let i=0;i<3;i++)hoop(p,cord,x,.373+i*.031,s*.862,.068,.019,10)
+        rod(p,pitch,[x-.06,.12,s*.864],[x+.16,.34,s*.867],.039)
+      }
+      rope(p,[-1.454,1.697,s*.873],[-2.78,.219,s*.862],.066,.013,9)
+      rope(p,[1.63,1.706,s*.874],[2.85,.207,s*.86],.098,.014,9)
+      rod(p,timber,[-2.88,.148,s*.957],[2.88,.148,s*.957],.056)
+      for(let j=0;j<10;j++)box(p,keel,-2.66+.583*j,.094,s*.931,.075,.201,.054)
       for(let j=0;j<=5;j++)box(p,j%5?lacquer:pole,-.924+j*.498,1.123,s*.849,.073,1.113,.081)
       rod(p,pole,[-1.457,.003,s*.866],[-1.457,1.821,s*.866],.043)
       rod(p,pole,[1.638,.003,s*.866],[1.638,1.821,s*.866],.043)
@@ -722,7 +771,7 @@ export function fleet(k) {
       box(p,pole,1.637,1.177,d*.64,.097,1.148,.096)
       box(p,cedar,1.637,1.598,d*.382,.096,.083,.775)
       box(p,cedar,1.637,.76,d*.382,.096,.066,.775)
-      box(p,linen,1.619,1.124,d*.394,.045,.986,.77)
+      box(p,cabinPaper,1.619,1.124,d*.394,.045,.986,.77)
       box(p,keel,1.696,1.175,d*.28,.067,.866,.034)
       box(p,lacquer,1.686,1.432,d*.392,.041,.036,.769)
       rod(p,keel,[-1.457,1.283,d*.866],[-1.074,1.721,d*.866],.038)
@@ -730,6 +779,16 @@ export function fleet(k) {
     paddle(p,[-1.764,1.165,-.511],[-3.584,-.45,-1.616])
     rod(p,cord,[-1.457,1.728,-.866],[-1.457,1.411,-.866],.011)
     lamp(p,-1.457,1.217,-.866,.828,false)
+    if(roof===cover){
+      // Sweep through the starboard rowlock. Blade reaches below the waterline.
+      rod(p,iron,[2.017,.102,-.922],[2.017,.496,-.922],.036)
+      ring(p,brass,2.017,.496,-.922,.091,.023,12).rotation.y=1.32
+      paddle(p,[1.39,.826,-.604],[4.059,-.596,-1.956])
+      coil(p,2.271,.032,.351,.262)
+      rope(p,[1.13,.227,-.877],[2.019,.473,-.888],.093,.016,7)
+      for(let d of [-1,1])rod(p,pole,[2.504,.041,d*.463],[2.651,.446,d*.51],.036)
+      box(p,worn,2.655,.457,0,.178,.067,1.198)
+    }
     rigid(p,true)
     return p
   }
@@ -774,7 +833,7 @@ export function fleet(k) {
   const boatTypes=[skiff(cover),skiff(keel)]
 
   const floaters=[
-    [-22,5.3,.12,1],[-6.3,13.682,-.189,.936],[4.21,14.445,.122,.832],
+    [-22,5.3,.12,1],[-6.3,13.682,-.189,.936],[3.64,13.97,.713,.855],
     [24.4,12.75,-.177,1],[34.61,6.547,pi-.087,.782],[46.611,11.158,-.12,.843]
   ].map(([x,z,a,r],i)=>{
     const b=i===3?tender():boatTypes[i%2].clone()
@@ -784,15 +843,20 @@ export function fleet(k) {
     b.scale.setScalar(r)
     b.userData.live=true
     const pt=b.localToWorld(i===3?new T.Vector3(-1.62,.56,-.714):new T.Vector3(-1.457,1.217,-.866))
-    k.lamps?.push(pt.toArray())
+    const source=pt.toArray()
+    b.userData.lantern=source
+    b.userData.socket=new T.Vector3(...(i===3?[-1.62,.56,-.714]:[-1.457,1.217,-.866]))
+    k.lamps?.push(source)
     return b
   })
+  k.floatLights=floaters.map(b=>b.userData.lantern)
   for(const part of [beam,...pans,chart,crank,cradle,pointer,bench])rigid(part)
   let lastGate=-1,lastMood=-1
   return function sync(s,t=0) {
     const mood=(s.day?1:0)+(s.closed?2:0)
     if(mood!==lastMood) {
       lastMood=mood
+      paperLights.forEach(m=>m.emissiveIntensity=s.day?.009:s.closed?.047:.188)
       fire.color.set(s.day?0xe4c197:s.closed?0xff943d:0xffb55e).multiplyScalar(s.day?.92:s.closed?1.15:2.27)
       spills.forEach(m=>m.opacity=s.day?.012:s.closed?.18:.51)
     }
@@ -836,11 +900,13 @@ export function fleet(k) {
       pan.position.set(dx*cos(tilt),.533+dx*sin(tilt),0)
     })
     const leaf=s.maps?ease('maps',1.08):0
-    chart.rotation.x=leaf*pi;chart.position.y=.003+.224*sin(pi*leaf)
+    chart.rotation.x=leaf*pi;chart.position.y=.006+.224*sin(pi*leaf)
     const here=(i,x)=>!s.people||Math.hypot(s.people[i][0]-x,s.people[i][1]-5.21)<.76
     wages.visible=trim===1&&here(3,14)
     sales.visible=s.maps?here(4,21):!s.started||s.index>=9
     sales.count=leaf===1?10:9
+    // After the map changes hands the buyer takes it away.
+    chart.visible=!s.maps||here(4,21)
     floaters.forEach((b,i)=>{
       b.position.y=water+.481*b.scale.x+.023*sin(.767*t+i)
       b.rotation.x=.021*sin(.574*t+i*2.5)

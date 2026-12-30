@@ -3,12 +3,12 @@ import * as T from 'three';
 // A single scene-linear camera pass. All distances, including focus, use camera metres.
 // The focus plane is flat across the frame. Near brasswork must not blur a document
 // behind it, and high contrast neighbours must remain separated across the glass.
-export function finish(renderer){
+export function finish(renderer,bounce){
  const hdr=renderer.extensions.has('EXT_color_buffer_float');
  const rt=new T.WebGLRenderTarget(8,8,{type:hdr?T.HalfFloatType:T.UnsignedByteType,
    depthTexture:new T.DepthTexture(8,8,T.UnsignedIntType),generateMipmaps:true,minFilter:T.LinearMipMapLinearFilter});
  const screen=new T.Scene(),quad=new T.OrthographicCamera(-1,1,1,-1,0,2);
- const u={shadowTex:{value:null},sunUV:{value:new T.Matrix4()},cameraPose:{value:new T.Matrix4()},
+ const u={...bounce.uniforms,shadowTex:{value:null},sunUV:{value:new T.Matrix4()},cameraPose:{value:new T.Matrix4()},
   shafts:{value:0},film:{value:rt.texture},bufferZ:{value:rt.depthTexture},inverse:{value:new T.Vector2()},
   lens:{value:new T.Vector4()},limits:{value:new T.Vector2()},up:{value:new T.Vector3()},
   altitude:{value:0},sun:{value:0},haze:{value:1},aspect:{value:1}};
@@ -16,7 +16,7 @@ export function finish(renderer){
  const mat=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:u,
   vertexShader:`varying vec2 v;
    void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-  fragmentShader:`varying vec2 v;
+  fragmentShader:bounce.glsl+`varying vec2 v;
    #include <packing>
    uniform sampler2D film,bufferZ,shadowTex;
    uniform mat4 sunUV,cameraPose;
@@ -67,8 +67,8 @@ export function finish(renderer){
     base*=1.-min(.47,ao*.144);
     vec3 bloom=soft(v,2.8)*.42+soft(v,4.3)*.33+soft(v,5.8)*.25;
     float fog=(1.-exp(-max(0.,min(46.,z)-2.)*.023))*exp(-abs(y-.33)*.296)*haze;
-    vec3 mist=mix(vec3(.076,.111,.145),vec3(.38,.442,.48),sun);
-    base=mix(base,vec3(Y(base)),.36*smoothstep(9.,41.,z));
+    vec3 mist=mix(vec3(.053,.085,.124),vec3(.38,.442,.48),sun);
+    base=mix(base,vec3(Y(base)),.29*smoothstep(9.,41.,z));
     vec3 c=mix(base,mist,.49*fog)+bloom*(.072+.133*fog)+max(vec3(0.),bloom-.24)*.19;
     float vignette=1.-smoothstep(.06,.51,dot(delta,delta))*mix(.386,.24,sun);
     // Integrate the light that reaches the mist along the camera ray. Stop
@@ -92,6 +92,19 @@ export function finish(renderer){
      float phase=.41+.58*mu*mu;
      c+=vec3(1.,.865,.646)*(extent/16.)*lit*phase*.0079;
     }
+    // Integrate local scatter to the first opaque surface, including
+    // reflected spill below the eaves. Uneven light only where a lamp exists.
+    if(sun<.5){
+     float extent=min(z,19.);
+     float air=0.;
+     for(int j=0;j<8;j++){
+      float u=(float(j)+cell)/8.;
+      vec3 p=eye+dir*extent*u;
+      float e=lanternField(p).w;
+      air+=e/(1.+.91*e);
+     }
+     c+=vec3(1.,.399,.105)*air*(extent/8.)*.0075;
+    }
     if(sun<.5&&eye.z<4.&&eye.x>23.){
      // Bounded dust cone in the pawnshop, with depth occlusion.
      vec3 n=normalize(dir);vec3 centre=vec3(28.,1.68,-5.124);
@@ -105,14 +118,14 @@ export function finish(renderer){
      }
      c+=sum*max(0.,end-start)*vec3(.0039,.0027,.0017);
     }
-    c=mix(vec3(Y(c)),c,mix(.866,.93,sun))*vignette;
+    c=mix(vec3(Y(c)),c,mix(.938,.93,sun))*vignette;
     // Preserve paper and brass whites. Cooler bounce in the dark painted timber.
-    c+=vec3(.0029,.0058,.0108)*(1.-sun)*(1.-smoothstep(.002,.11,Y(c)));
-    c*=mix(vec3(1.02,.975,1.04),vec3(1.),sun);
+    c+=vec3(.0018,.0036,.0066)*(1.-sun)*(1.-smoothstep(.002,.11,Y(c)));
+    c*=mix(vec3(1.043,1.004,1.008),vec3(1.),sun);
     gl_FragColor=vec4(c,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
-    gl_FragColor.rgb+=(cell-.5)*.009;
+    gl_FragColor.rgb+=(cell-.5)*.007;
    }`});
  screen.add(new T.Mesh(geo,mat));
  function render(scene,camera,s,detail,moving){

@@ -7,11 +7,12 @@ import {market} from './market.js';
 import {props} from './props.js';
 import {fleet} from './fleet.js';
 import {river} from './river.js';
+import {lanterns} from './lanterns.js';
 import {finish} from './finish.js';
 import {shots,focus} from './shots.js';
 import {company} from './company.js';
 export function stage(canvas){
- const opts={antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true};
+ const opts={antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true};
  let context=null;
  if(!new URLSearchParams(location.search).has('cpu')){
   try{context=canvas.getContext('webgl2',opts)}catch{}
@@ -29,8 +30,9 @@ export function stage(canvas){
  const webgl=context,ext=context&&webgl.getExtension('WEBGL_debug_renderer_info');
  const software=cpu||ext&&/swiftshader|llvmpipe/i.test(webgl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
  let shot=shots[0],fast=(innerWidth<690||software||location.search.includes('fast'))&&!location.search.includes('full'),mono=false,mode='orbit',dirty=true,last=-50,reflection=true,t=0,prior='',staticLens;
- const finishPass=cpu?null:finish(renderer);
- const choose=cpu?()=>{}:speed(scene),hidden=[];
+ const bounce=cpu?null:lanterns(scene,k.lamps.filter(p=>!k.floatLights.includes(p)));
+ const finishPass=cpu?null:finish(renderer,bounce);
+ const choose=cpu?()=>{}:speed(scene,bounce),hidden=[];
  scene.traverse(o=>{if(o.isSprite||o.isPoints||o.material?.alphaTest>0||o.material?.transparent)hidden.push(o)});
  function layout(moving=false){
   const q=Math.min(devicePixelRatio,Math.sqrt((cpu?(fast?660000:1480000):fast?830000:2300000)/(innerWidth*innerHeight)))*(moving?(fast?(software?.51:.68):.85):1);
@@ -55,7 +57,7 @@ export function stage(canvas){
   t=time;layout(moving&&!force);
   const flags=[s.hidePeople,s.figures,s.day,s.closed,s.chairs,s.pawn,s.redeemed,s.steam,s.index,s.watching,s.hoist,s.gate,mono,fast].join();
   if(flags!==prior){prior=flags;renderer.shadowMap.needsUpdate=true;reflection=true}
-  water.update(s,t,fast);water.illuminate?.(camera);for(let sync of builds)sync(s,t);
+  bounce?.update(s);water.update(s,t,fast);for(let sync of builds)sync(s,t);water.illuminate?.(camera);
   choose(fast,s.day);let edited;
   if(mono){
    edited=hidden.filter(v=>v.visible);edited.forEach(v=>v.visible=false);
@@ -81,6 +83,11 @@ export function stage(canvas){
     if(score<best){best=score;lens=[d,s.hand?1.8:2.62]}
    }
   }
+  if(!mono&&mode==='play'&&!moving&&s.moving===-1){
+   if(s.inspectTimer||s.watchShot==='timer')lens=focus.timeglass;
+   if(s.action==='redeem'&&!s.closed&&s.moving===-1&&s.pose===5)lens=[.95,2.27];
+   if(s.hand&&s.touch)lens=[1.255,1.86]
+  }
   if(cpu)renderer.render(scene,camera,s,time,moving&&!force,lens);
   else if(mono)renderer.render(scene,camera);
   else finishPass.render(scene,camera,s,lens,moving&&!force);
@@ -88,7 +95,7 @@ export function stage(canvas){
   last=time;dirty=false
  }
  function dispose(){
-  window.removeEventListener('resize',resize);orbit.dispose();water.dispose();finishPass?.dispose();
+  window.removeEventListener('resize',resize);orbit.dispose();bounce?.dispose();water.dispose();finishPass?.dispose();
   const freed=new Set();
   function drop(o){if(o&&!freed.has(o)){freed.add(o);o.dispose?.()}}
   scene.traverse(o=>{drop(o.geometry);for(let m of [].concat(o.material||[])){Object.values(m).filter(v=>v?.isTexture).forEach(drop);drop(m)}if(o.isInstancedMesh)drop(o)});

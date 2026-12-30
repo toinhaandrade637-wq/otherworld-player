@@ -12,7 +12,7 @@ width=int(args[2]) if len(args)>2 else 1920
 samples=int(args[3]) if len(args)>3 else 20
 hero=args[4] if len(args)>4 else 'river'
 bpy.ops.wm.read_factory_settings(use_empty=True)
-S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=samples
+S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.samples=samples or 64
 S.cycles.max_bounces=5;S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=3
 S.cycles.use_denoising=False;S.cycles.sample_clamp_indirect=.64;S.cycles.sample_clamp_direct=2.8
 S.cycles.blur_glossy=1.3;S.cycles.light_sampling_threshold=.002

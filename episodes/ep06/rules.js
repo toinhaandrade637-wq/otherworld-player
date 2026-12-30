@@ -79,7 +79,7 @@ export function clearDebt(s,id){
 }
 export function release(s){
  if(!s.watching)return false;
- s.watching=false;s.watch=0;s.seated=false;s.grips=false;s.beat='离开秤位，沙漏归零';return true
+ s.watching=false;s.watch=0;s.seated=false;s.grips=false;s.inspectTimer=false;s.watchShot=null;s.yaw[5]=Math.PI;s.beat='离开秤位，沙漏归零';return true
 }
 export function close(s){
  if(s.closed||!open(s))return false;
@@ -106,15 +106,21 @@ export function advance(s,dt){
   if(s.watch>=60&&s.watch<180){s.seated=true;s.yaw[5]=0}
   if(s.watch>=180){s.seated=false;s.watching=false;s.grips=false;s.index++;s.beat='掌柜接回秤，存根留在柜沿'}
   else if(s.watch>=172)s.beat='林序　哎！还八秒。';
-  else if(s.watch>=120)s.beat='周之之的鞋没挪开，水爬上一级台阶';
+  else if(s.watch>=169)s.beat='纪衡伸手要接，秤杆还在林序手里。';
+  else if(s.watch>=126)s.beat='最后一篮鱼提走了。水还在涨，秤还不能放。';
+  else if(s.watch>=119)s.beat='水爬上一级台阶，周之之的鞋始终没挪开。';
+  else if(s.watch>=69)s.beat='周之之用鞋尖稳住凳子的另一头。';
+  else if(s.watch>=65)s.beat='旧日历折了两折，凳脚还是响。';
   else if(s.watch>=60)s.beat='林序　四斤二两。';
+  else if(s.watch>=54)s.beat='林序脚后跟把凳子一点点蹭到纪衡身后。';
+  else if(s.watch<3)s.beat='掌柜松手，沙漏翻转。鱼篮的水溅到了林序鞋上。';
   else s.beat='林序双手看秤，移步或松手即归零'
  }
 }
 // Let the operation reach its physical endpoint before enabling another move.
 // The tide advances throughout. A failed or interrupted watch has no grace period.
 const duration={steam:2.15,chair:.85,winch:3.25,bench:1.15,swap:.6,repair:1.52,maps:1.13,pawn:1.16,
- joint:1.25,buy:1.18,sign:1.25,handshake:3,show:1,support:1.35,flip:.91,redeem:1.7,hand:.55,touch:.75};
+ joint:1.25,buy:1.18,sign:1.25,handshake:3,show:1,support:1.35,take:.65,flip:.91,redeem:2.29,hand:.55,touch:.75};
 export function playingBeat(s){return !s.end&&(s.boarded&&s.closed&&s.gate<3||(!s.closed||s.boarded)&&s.actionTime<(duration[s.action]||0))}
 export function act(s,i,id){
  const a=next(s);if(!a||playingBeat(s)||s.watching||s.closing||i!==a[0]||id!==a[2]||!present(s,i,a[1]))return false;

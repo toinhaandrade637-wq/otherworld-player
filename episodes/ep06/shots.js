@@ -1,6 +1,6 @@
 // Authoring lenses. Measures are independent of the six players' foot positions.
 const views=[
- ['river','渡口望水门',[16.8,.11,13.62],[-11,2.78,8.49],42],
+ ['river','渡口望水门',[16.91,.21,13.94],[-11,2.44,8.37],41],
  ['shore','北岸长街',[31,2.02,-.35],[14,1.37,-3.68],52],
  ['ledger','渡口票簿',[.24,1.66,-4.08],[0,.95,-4.79],39],
  ['table','旧饭桌摊',[11.75,1.24,-3.33],[6.91,1.2,-4.76],29],
@@ -18,10 +18,13 @@ const views=[
  ['glass','舱内回望',[-1.19,1.48,4.81],[.21,1.36,3.22],45],
  ['gate','离港客船',[-5.03,2.02,6.05],[.7,1.03,1.79],49],
  ['overview','从河心看北岸',[14,21.5,22.3],[14,0,.3],49],
+ ['timeglass','沙漏与柜沿',[21.872,1.225,-3.985],[22.086,1.11,-4.77],38],
+ ['tea','旧桌茶席',[8.07,1.285,-4.01],[7.09,1.062,-4.91],33],
+ ['threshold','篷下看街',[15.97,1.49,5.14],[13.54,1.88,-4.31],46],
  ['axis','四米水面置换',[30.91,3.55,5.64],[25.43,.88,1.91],48],
 ];
 export const shots=views.map(([id,label,eye,aim,fov])=>({id,label,eye,aim,fov}));
 
 // Focus distance in metres and maximum image-plane blur at infinity.
-export const focus={river:[19,1.07],table:[4.68,3.7],dream:[4.16,4.24],scale:[3.74,3.13],pawn:[5.83,1.75],
+export const focus={timeglass:[.81,3.65],tea:[1.35,3.23],threshold:[9.6,1.19],river:[19,.78],table:[4.68,3.7],dream:[4.16,4.24],scale:[3.74,3.13],pawn:[5.83,1.75],
  awning:[9.8,1.1],boats:[10.7,1.39],jar:[1.29,2.31],repair:[1.22,1.66],map:[1.22,1.52],shore:[9.24,1.17],glass:[1.86,1.8]};

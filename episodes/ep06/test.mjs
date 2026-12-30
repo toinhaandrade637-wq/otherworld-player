@@ -1,5 +1,5 @@
 import {startState,start,advance,act,next,cast,sign,buy,stamp,clearDebt,release,settle,playingBeat,script} from './rules.js';
-import {way,dist,route,tours,clear,legal,scaleSeat,seat,basketHome,basketPosition,benchCenter,chairZ} from './route.js';
+import {marks,placeVisitors,way,dist,route,tours,clear,legal,scaleSeat,seat,basketHome,basketPosition,benchCenter,chairZ} from './route.js';
 import assert from 'node:assert/strict';
 let samples=0,len=0,restarts=0;
 function walk(a,b,s={},i=-1){
@@ -14,6 +14,19 @@ function walk(a,b,s={},i=-1){
 }
 for(let [name,r] of tours)for(let seq of [r,r.slice().reverse()])for(let j=1;j<seq.length;j++)walk(way[seq[j-1]],way[seq[j]]);
 console.log('Tours',samples,len);samples=len=0;
+// A visitor looking at a stall must not be teleported when the cast is revealed.
+for(const p of marks){
+ const people=placeVisitors(p);
+ assert(legal(...p,{people}));
+ for(const [i,q] of people.entries())assert(legal(...q,{people},i));
+}
+for(const [,r] of tours)for(const seq of [r,r.slice().reverse()]){
+ const people=placeVisitors();
+ for(let j=1;j<seq.length;j++){
+  const a=route(way[seq[j-1]],way[seq[j]],{people});
+  assert(a);for(let k=1;k<a.length;k++)assert(clear(a[k-1],a[k],{people}));
+ }
+}
 let states=new Map();let s=startState();start(s);advance(s,12.999);assert(!next(s));advance(s,.01);
 while(next(s)){
  let [i,key,id]=next(s);

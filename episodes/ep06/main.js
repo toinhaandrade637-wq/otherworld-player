@@ -3,8 +3,8 @@ import * as T from 'three';
 import {stage} from './stage.js';
 import {shots} from './shots.js';
 import {cast,tideSeconds,startState,start,next,act,advance,release,playingBeat} from './rules.js';
-import {tours,way,dist,legal,clear,route} from './route.js';
-import {diagram} from './plan.js';
+import {tours,way,dist,legal,clear,route,placeVisitors,standAngles} from './route.js';
+import {diagram,readPlan} from './plan.js';
 
 const $=id=>document.getElementById(id),canvas=$('view'),view=stage(canvas);
 const focus=()=>{window.focus();canvas.focus({preventScroll:true})};
@@ -18,10 +18,44 @@ const place={
  west:'西闸内侧',pane:'客船舱内',outer:'窗外窄道',pass:'窗框以外',exit:'客船东侧',wait:'票亭旁',ladder:'水尺旁',mirror:'廊下',return:'票簿右侧',sign:'票簿左侧'
 };
 const atmosphere=acoustics();
-let actorChoice=null;
+let actorChoice=null,walkNote='',lookStop=null,tourMarks=[];
+const surface=()=>s.figures?s:{...s,people:undefined};
+function walkTo(spot){
+ if(!spot||!legal(...spot,surface()))return false;
+ const points=route(feet,spot,surface());
+ if(!points)return false;
+ setPath(points);walkNote='';return true
+}
+function navInput(e){
+ if(mode!=='walk')return;
+ let point=readPlan(e);
+ // A pixel on the small plan spans several centimetres. Only snap a valid
+ // click when the last step to the mark is clear on this side of the wall.
+ const area=surface();
+ if(legal(...point,area)){
+  let radius=.24,mark=null;
+  for(const key of ['dock','book','table','dream','repair','map','pier','basket','scale','pawn','pane','outer','gate']){
+   const d=dist(point,way[key]);
+   if(d<radius&&clear(point,way[key],area)){mark=way[key];radius=d}
+  }
+  if(mark)point=mark.slice()
+ }
+ if(!walkTo(point)){
+  $('planHint').textContent='这里是水面、陈设或有人站立。请在浅色通道上选点。';
+  return
+ }
+ $('plan').hidden=true;focus()
+}
 function applyCast(){
  const on=actorChoice??mode==='play';
  s.figures=on;s.hidePeople=!on;
+ if(mode!=='play'){
+  s.people=placeVisitors(mode==='walk'?feet:null);s.yaw=standAngles.slice();
+  if(mode==='walk'&&walking&&on){
+   const dest=path.at(-1);
+   if(!walkTo(dest)){stop();walkNote='目的地已有行人，请在动线图上重新选点。'}
+  }
+ }
  const b=$('actors');b.textContent=on?'隐藏人物':'显示人物';
  b.setAttribute('aria-pressed',String(on));
 }
@@ -84,9 +118,9 @@ function status(){
   }
  }else if(mode==='walk'){
   title='自由步行';tally='眼高 1.64 m　·　'+feet.map(x=>x.toFixed(1)).join(' / ')+' m';
-  line='WASD 或方向键移动，拖动转身。M 查看动线。';go='转身';alt='回渡口';
+  line=walking?'沿通行面前往选点　余 '+remaining.toFixed(1)+' m':walkNote||'拖动转身，WASD 移动。按 M 在图上选点步行。';go=walking?'停步':'转身';alt='回渡口';
  }else if(mode==='tour'){
-  title=tours[tourIndex][0];tally='余程 '+remaining.toFixed(1)+' m';line=walking?'导览跟随实际可通行面':'本段已到达，可原地接手步行';
+  title=tours[tourIndex][0];tally='余程 '+remaining.toFixed(1)+' m';line=walking?lookStop?lookStop.text:'导览沿桥面和街巷前进':'本段已到达，可原地接手步行';
   go=stopped?'继续':walking?'暂停':'再走一遍';alt='接手步行';
  }
  const set=(id,text)=>{let el=$(id);if(el.textContent!==text)el.textContent=text;el.hidden=!text};
@@ -96,7 +130,8 @@ function status(){
  if(!$('plan').hidden)diagram(s,mode,feet,path,walking);
 }
 function change(m){
- mode=m;path=[];walking=auto=stopped=false;drag=null;keys.clear();
+ mode=m;path=[];tourMarks=[];lookStop=null;walkNote='';
+ $('planHint').textContent=m==='walk'?'点浅色通道可自动走到该处，按方向键接手。橙线为路线，白点是你。':m==='tour'?'白点为当前站位。可暂停导览，或原地接手自由步行。':'彩色点代表六人，橙线为本段行程。双印借诺须清账，私人押条另计。';walking=auto=stopped=false;drag=null;keys.clear();
  remaining=0;delay=0;declineUntil=0;info='';confirmUntil=0;s.hideActor=-1;s.moving=-1;s.pose=-1;
  $('hud').hidden=m==='orbit';$('start').hidden=m!=='orbit';$('plan').hidden=true;$('pad').hidden=m!=='walk';
  document.body.classList.toggle('active',m!=='orbit');applyCast();view.drive(m);status();focus();refresh()
@@ -131,17 +166,21 @@ function walk(){
   feet=legal(x,z,surface())?[x,z]:[...possible.sort((a,b)=>dist([x,z],a)-dist([x,z],b))[0]];
   const vec=view.camera.getWorldDirection(new T.Vector3());yaw=Math.atan2(vec.x,vec.z);
  }
- s.figures=false;pitch=-.07;change('walk');first();return true
+ pitch=-.07;change('walk');first();return true
 }
-const surface=()=>({...s,people:undefined});
+
 function launchTour(i){
  if(mode==='play'||!tours[i])return false;
- const frames=tours[i][1].map(n=>way[n]),p=[frames[0]];
+ const stops=tours[i][1],frames=stops.map(n=>way[n]),p=[frames[0]],marks=[];
+ const town={...s,people:placeVisitors()};
  for(let j=1;j<frames.length;j++){
-  const segment=route(frames[j-1],frames[j],surface());if(!segment)return false;
-  p.push(...segment.slice(1))
+  const segment=route(frames[j-1],frames[j],town);if(!segment)return false;
+  p.push(...segment.slice(1));
+  const key=stops[j],target={book:[0,.97,-4.82],table:[7,1.01,-4.83],dream:[14,1.19,-4.89],repair:[14,1.29,6.02],map:[21,.86,5.96],scale:[21.19,1.47,-4.77],pawn:[28,1.23,-4.86],pane:[.15,1.45,3.2],outer:[-.14,1.42,3.2],pier:[18.7,.54,.45],basket:[3.62,.35,-.39]}[key];
+  if(target)marks.push({at:frames[j],target,text:place[key]||'旧饭桌摊'})
+
  }
- s.figures=false;tourIndex=i;feet=[...p[0]];change('tour');pitch=-.11;
+ tourIndex=i;feet=[...p[0]];change('tour');tourMarks=marks;pitch=-.11;
  yaw=Math.atan2(p[1][0]-feet[0],p[1][1]-feet[1]);first();setPath(p);return true
 }
 function begin(){
@@ -177,10 +216,23 @@ function taskView(key,id){
  else if(key==='repair'||key==='map')view.aim([way[key][0]-.84,1.66,4.81],[way[key][0],1.09,5.94],53);
  else shot(({pier:'lift',basket:'gauge',ladder:'gauge',swap:'axis',chair:'axis'})[key]||'gate')
 }
-let suspended=null,low=false;
+let suspended=null;
+function watchShot(n){
+ if(n>=54&&n<60||n>=68&&n<77)return 'shoe';
+ if(n>=13&&n<21||n>=100&&n<109||n>=177)return 'timer';
+ if(n>=119&&n<126)return 'water';
+ if(n>=166)return 'reach';
+ if(n>=32&&n<41||n>=87&&n<94)return 'fish';
+ return 'counter'
+}
 function watchView(){
- low=(s.watch>=54&&s.watch<60)||(s.watch>=69&&s.watch<75);
- if(low)view.aim([20.63,.62,-1.85],[21.99,.34,-3.56],43);
+ const key=s.watchShot=s.inspectTimer?'timer':watchShot(s.watch);
+ if(key==='shoe')view.aim([20.63,.62,-1.85],[21.99,.34,-3.56],43);
+ else if(key==='timer'||key==='water'){
+  const c=shots.find(v=>v.id===(key==='timer'?'timeglass':'gauge'));
+  view.aim(c.eye,c.aim,c.fov)
+ }else if(key==='fish')view.aim([19.47,1.63,-3.86],[20.74,1.286,-4.71],41);
+ else if(key==='reach')view.aim([19.63,1.626,-2.82],[21.64,1.301,-4.005],44);
  else view.aim([19.33,1.74,-2.11],[21.5,1.23,-4.37],47)
 }
 function approach(){
@@ -191,7 +243,7 @@ function approach(){
  let p=reuse?suspended.path:route(s.people[i],way[key],s,i);
  suspended=null;
  if(!p){info='当前路线受阻，请查动线图';auto=false;return false}
- info='';s.pose=-1;s.hideActor=-1;s.greeting=null;if(id==='end')s.peel=Math.min(1,s.people[0][0]/.32)
+ declineUntil=0;info='';s.pose=-1;s.hideActor=-1;s.greeting=null;if(id==='end')s.peel=Math.min(1,s.people[0][0]/.32)
  setPath(p);return true
 }
 function accept(){
@@ -199,11 +251,13 @@ function accept(){
  const [i,key,id]=a;
  if(dist(s.people[i],way[key])>.001)return approach();
  if(!act(s,i,id))return false;
+ declineUntil=0;
  info='';poseTime=clock+1.16;s.pose=i;delay=1.7;
  if(id==='swap')swapCue();
  if(id==='hand')s.palmTime=0;
  if(id==='touch')s.clasp=0;
- if(id==='redeem'||id==='pawn')view.aim([28.39,1.426,-4.012],[28,1.211,-4.812],47);
+ if(id==='redeem')taskView('pawn','redeem');
+ else if(id==='pawn')view.aim([28.39,1.426,-4.012],[28,1.211,-4.812],47);
  else if(id==='steam')view.aim([13.59,1.456,-4.033],[14,1.20,-4.89],49);
  else if(id==='atGate')taskView('book');
  else if(id==='pass')taskView('pass',id);
@@ -217,7 +271,7 @@ function stop(){
 }
 function primary(){
  if(mode==='tour'){if(!walking)launchTour(tourIndex);else stopped=!stopped}
- if(mode==='walk'){yaw+=pi;first()}
+ if(mode==='walk'){if(walking)stop();else yaw+=pi;walkNote='';first()}
  if(mode==='play'&&!s.prep){
   if(s.closing)return;
   if(s.watching){release(s);s.inspectTimer=false;taskView('scale');auto=false}
@@ -227,11 +281,11 @@ function primary(){
  status();focus()
 }
 function secondary(){
- if(mode==='walk'){feet=[...way.dock];yaw=pi;first()}
+ if(mode==='walk'){stop();walkNote='';feet=[...way.dock];applyCast();yaw=pi;pitch=-.08;first()}
  else if(mode==='tour')walk();
  else if(mode==='play'&&!s.prep){
   if(s.closing||s.boarded&&s.closed&&s.gate<3)return;
-  if(s.watching){s.inspectTimer=!s.inspectTimer;if(s.inspectTimer)view.aim([21.83,1.39,-4.16],[22.09,1.11,-4.77],44);else watchView()}
+  if(s.watching){s.inspectTimer=!s.inspectTimer;watchView()}
   else if(!next(s))taskView('book');
   else if(s.won&&!s.redeemed&&!auto){
    if(declineUntil>clock){stop();s.closing=true;declineUntil=0;info='';taskView('book')}
@@ -243,6 +297,16 @@ function secondary(){
 function move(dt){
  let task=next(s),i=mode==='play'?task?.[0]:-1;
  if(i==null){stop();return}
+ if(mode==='tour'&&lookStop){
+  lookStop.time+=dt;
+  const f=T.MathUtils.smoothstep(lookStop.time,0,.58),[x,y,z]=lookStop.target;
+  const angle=Math.atan2(x-feet[0],z-feet[1])-lookStop.yaw;
+  yaw=lookStop.yaw+Math.atan2(Math.sin(angle),Math.cos(angle))*f;
+  pitch=T.MathUtils.lerp(lookStop.pitch,Math.atan2(y-1.64,Math.hypot(x-feet[0],z-feet[1])),f);
+  first();
+  if(lookStop.time>=1.9){lookStop=null;if(path.length<=1){path=[];walking=false;remaining=0}}
+  return
+ }
  const leaving=i===0&&task[2]==='end';
  let p=i<0?feet:s.people[i],budget=dt*(leaving&&p[0]<.32?.23:i===1&&s.loan===2?1.48:1.86);
  while(budget>0&&path.length>1){
@@ -252,13 +316,19 @@ function move(dt){
    const at=[p[0]+(b[0]-p[0])*v/d,p[1]+(b[1]-p[1])*v/d];
    if(!clear(p,at,i<0?surface():s,i)){stop();info='脚下有障碍，已停步';return}
    p[0]=at[0];p[1]=at[1];remaining=Math.max(0,remaining-v);
-   if(i<0){const turn=angle-yaw;yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*4.5)}
+   if(i<0){const turn=angle-yaw;yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*4.5);if(mode==='tour')pitch=T.MathUtils.lerp(pitch,-.11,Math.min(1,dt*3.2))}
    else{
     if(leaving)s.peel=Math.min(1,p[0]/.32);
     s.yaw[i]=leaving?angle*T.MathUtils.smoothstep(p[0],.12,.51):angle;s.stride[i]+=v;s.moving=i
    }
   }
-  if(d<=v+.00001)path.shift();else path[0]=p.slice();budget-=v;
+  if(d<=v+.00001){
+   path.shift();
+   if(i<0&&mode==='tour'&&tourMarks.length&&dist(p,tourMarks[0].at)<.001){
+    lookStop={...tourMarks.shift(),time:0,yaw,pitch};first();return
+   }
+  }else path[0]=p.slice();
+  budget-=v;
  }
  if(i<0)first();else if(path.length>1){
   let [x,z]=p;
@@ -285,7 +355,8 @@ function move(dt){
 function manual(dt){
  const held=(...c)=>Number(c.some(a=>keys.has(a)));
  const a=held('KeyW','ArrowUp')-held('KeyS','ArrowDown'),b=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft');
- if(!a&&!b)return;
+ if(!a&&!b){if(walking)move(dt);return}
+ if(walking)stop();walkNote='';
  const total=2.1*Math.min(dt,.16),n=Math.ceil(total/.035),d=total/n/Math.hypot(a,b),scope=surface();
  for(let j=0;j<n;j++){
   const [x,z]=feet,u=x+(Math.sin(yaw)*a-Math.cos(yaw)*b)*d,v=z+(Math.cos(yaw)*a+Math.sin(yaw)*b)*d;
@@ -306,12 +377,16 @@ function frameLoop(now){
    else view.aim([-1.6,4.28,1.24],[.25,.88,-1.62],54)
   }
   if(prep&&!s.prep)longTone();
-  if(!closed&&s.closed){if(s.boarded)taskView('west');else{stop();taskView('book')}}
+  if(declineUntil&&clock>=declineUntil){declineUntil=0;info=''}
+  if(!closed&&s.closed){declineUntil=0;info='';if(s.boarded)taskView('west');else{stop();taskView('book')}}
   if(s.hand)s.palmTime=Math.min(1,(s.palmTime||0)+dt);
   if(s.touch)s.clasp=Math.min(1,(s.clasp||0)+dt);
-  if(s.watching&&!s.inspectTimer&&low!==((s.watch>=54&&s.watch<60)||(s.watch>=69&&s.watch<75)))watchView();
-  if(held&&!s.watching&&!s.closed){auto=false;taskView('counter')}
+  if(s.watching&&!s.inspectTimer&&s.watchShot!==watchShot(s.watch))watchView();
+  if(held&&!s.watching&&!s.closed){auto=s.inspectTimer=false;s.watchShot=null;taskView('counter')}
   if(!playingBeat(s)&&clock>poseTime)s.pose=-1;
+  if(s.action==='redeem'&&s.actionTime>=.67&&!s.sawHands&&!s.closed&&!walking){
+   s.sawHands=true;view.aim([28.364,1.397,-4.292],[28,1.199,-4.811],54)
+  }
   if(s.action==='winch'&&s.actionTime<3.25&&s.hoist===1&&!s.closed){
    view.aim([20.49,2.08,-1.09],[19.032,.72,.427],59)
   }
@@ -339,7 +414,10 @@ function invoke(id){
  else if(id==='space:play')return begin();
  else if(id==='space:cast'){actorChoice=!s.figures;applyCast();focus()}
  else if(id==='settings:sound')return ambient();
- else if(id==='space:plan'&&mode!=='orbit')$('plan').hidden=!$('plan').hidden;
+ else if(id==='space:plan'&&mode!=='orbit'){
+  $('plan').hidden=!$('plan').hidden;
+  if(!$('plan').hidden)diagram(s,mode,feet,path,walking)
+ }
  else if(id==='settings:gray')view.gray();
  else if(id==='settings:fast'){view.toggleFast();$('fast').textContent=view.fast?'实景':'流畅'}
  else if(id==='settings:reset')return show(view.shot.id);
@@ -350,7 +428,7 @@ function invoke(id){
 function snapshot(){
  const btn=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
  const live=mode==='play'&&!s.end&&(!s.closed||!!next(s));
- return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp?v=3'})),
+ return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp?v=4'})),
  readout:{canFreeWalk:mode!=='play',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?'北岸 · 渡口与河心':''},
  groups:[
  {id:'light',label:'沿河光线',items:[btn('light:night','夜景',!s.day),btn('light:day','日景',s.day)]},
@@ -368,6 +446,7 @@ $('light').onclick=()=>invoke(s.day?'light:night':'light:day');
 $('fast').onclick=()=>invoke('settings:fast');
 $('go').onclick=primary;$('alt').onclick=secondary;
 $('speed').onclick=()=>{rate=(rate+1)%rates.length;$('speed').textContent=rates[rate]+'×';focus()};
+$('diagram').onclick=navInput;
 $('chart').onclick=()=>invoke('space:plan');$('fold').onclick=()=>$('plan').hidden=true;$('exit').onclick=leave;
 $('still').onclick=()=>{const a=document.createElement('a');a.download='EP06-'+view.shot.id+'.png';a.href=capture();a.click()};
 for(const el of document.querySelectorAll('[data-move]')){
@@ -377,12 +456,13 @@ for(const el of document.querySelectorAll('[data-move]')){
 canvas.onpointerdown=e=>{focus();drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{
  if(!drag||mode!=='walk')return;
+ if(walking)stop();
  yaw-=(e.clientX-drag[0])*.005;pitch=Math.max(-1.09,Math.min(1.07,pitch-(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];first()
 };
 canvas.onlostpointercapture=()=>{drag=null;view.dirty()};
 window.addEventListener('blur',()=>{drag=null;keys.clear()});
 window.addEventListener('keydown',e=>{
- if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.target.tagName==='SELECT'&&!['KeyV','KeyH','KeyB'].includes(e.code)||e.metaKey||e.ctrlKey||e.altKey)return;
  if(!e.repeat){
   if(e.code==='KeyV')invoke('space:cast');
   if(e.code==='KeyB')ambient();
@@ -393,7 +473,7 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyG'&&mode==='orbit')invoke('settings:gray');
   if(mode==='play'&&s.watching&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){release(s);auto=s.inspectTimer=false;taskView('scale');status()}
  }
- if(mode==='walk'){keys.add(e.code);if(e.code.startsWith('Arrow'))e.preventDefault()}
+ if(mode==='walk'&&/^(Key[WASD]|Arrow)/.test(e.code)){keys.add(e.code);if(e.code.startsWith('Arrow'))e.preventDefault()}
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
 document.addEventListener('visibilitychange',()=>{
