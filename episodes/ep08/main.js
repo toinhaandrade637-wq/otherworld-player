@@ -1,12 +1,12 @@
 'use strict';
-const $=id=>document.getElementById(id),embed=parent!==window,liveActs=['key','city','gate','life','choice','invite','yieldPen','open','pass','teacher','campus','withdraw'];
+const $=id=>document.getElementById(id),embed=parent!==window,liveActs=['key','city','gate','life','choice','unseal','invite','yieldPen','offer','sensor','open','pass','teacher','campus','withdraw'];
 let story=opening08(),feet={x:0,z:0},preview=null,shot=-1,fly=null,path08Now=null,standby=null,heading=0,tilt=0;
 let crossing=null,takeTools=true,classCast=true;
 // Store blocking per person. A cut must never hand the previous person's feet to the next speaker.
 let marks08={class:[],station:[]};
 let keys=new Set(),stick=[0,0],token=0,ready=false,disposed=false,fast=innerWidth<600,blocking=false,roomID='',busyUntil=0;
 let prevTime=0,navTime=0,observe=0,hold=0,dialog='',noiseTimer,shadeGray;
-const previewList=[['云上站台','空列车'],['无人城','早食铺与六扇门'],...places08.map((n,i)=>[n,names08[i]]),['空教室','云上日景'],['空教室','选择之夜'],['毕业校园','校门与白乌鸦'],['云端建筑','外景 · 站房与塔翼']];
+const previewList=[['云上站台','空列车'],['无人城','早食铺与六扇门'],...places08.map((n,i)=>[n,names08[i]]),['空教室','云上日景'],['空教室','第一次返回 · 黑板'],['毕业校园','校门与白乌鸦'],['云端建筑','外景 · 站房与塔翼'],['归途门区','第二次返回 · 六门与第七位']];
 function location08(){
  if(preview!==null)return previewList[preview][0];
  const a=story.act;if(a==='arrival')return '第零号世界';
@@ -16,7 +16,7 @@ function location08(){
  if(a==='observation')return '云站街廊';
  if(a==='campus')return '毕业校园';
  if(a==='end')return '人间乐园';
- return '空教室'
+ return ['assemble','record','sensor','open','lookback','pass'].includes(a)?'空教室 · 归途门区':'空教室'
 }
 function note(text){clearTimeout(noiseTimer);$('notice').textContent=text;$('notice').hidden=false;noiseTimer=setTimeout(()=>$('notice').hidden=true,2800)}
 function resize(){
@@ -27,7 +27,7 @@ function orient(a){camera.position.fromArray(a);camera.lookAt(...a.slice(3,6));d
 function clearWalk(){path08Now=null;standby=null;keys.clear();stick=[0,0];fly=null}
 function setCamera(id){
  if(!layout.shots[+id]||crossing)return false;
- clearWalk();shot=+id;orient(layout.shots[shot].slice(1));camera.fov=layout.flyOnly?Math.min(108,360/PI*Math.atan(Math.tan(PI*layout.shots[shot][7]/360)*Math.max(1,1.77/camera.aspect))):(innerWidth<600?68:54);camera.updateProjectionMatrix();refresh();closeMenu();return true
+ clearWalk();shot=+id;orient(layout.shots[shot].slice(1));camera.fov=layout.flyOnly?Math.min(108,360/PI*Math.atan(Math.tan(PI*layout.shots[shot][7]/360)*Math.max(1,1.77/camera.aspect))):(innerWidth<600?68:layout.shots[shot][7]||54);camera.updateProjectionMatrix();refresh();closeMenu();return true
 }
 function viewpoint(){
  shot=-1;camera.position.set(feet.x,1.6,feet.z);camera.rotation.set(tilt,heading,0,'YXZ');dirty=true
@@ -61,18 +61,19 @@ function buildWorld(preserve=false){
   if(preserve||a==='city'||a==='gate'||p!==null)elapsed=1.16;
   if(a==='gate'&&!s.dayDone.length&&working&&!s.revealed)elapsed=0;
  }else if(roomID==='class'){
-  classroom(working?s:{act:'preview',day:p===8},!working,working?classCast:blocking);
+  classroom(working?s:{act:'preview',day:p===8,first:p===9,choices:p===12?Array(6).fill('leave'):[],returned:[0,1,2,3,4,5]},!working,working?classCast:blocking);
   if(a==='withdraw'&&working)target(0,.013,4.45,0,3.9);
-  if(a==='record'&&s.choices[s.who]==='stay'&&working){clearWorld();roomID='life'+s.who;([0,3,4].includes(s.who)?interior:venue)(s.who,1)}
+
  }else if(roomID==='campus')campus(!working||s.invited&&!s.refused&&!s.seventh);
  else{
   const i=+roomID.slice(4),f=working?(a==='cut'&&s.phase===2?1:s.phase):previewPhase;
-  ([0,3,4].includes(i)?interior:venue)(i,f,working&&a==='cut'&&s.phase===2);
+  const repeatEnd=working&&a==='cut'&&s.phase===4;
+  ([0,3,4].includes(i)?interior:venue)(i,repeatEnd?3:f,working&&a==='cut'&&s.phase===2,repeatEnd?'nightCut':false);
  }
  batch();
  const st=layout.start;
  feet={x:st[0],z:st[2]};if(preserve&&before===roomID&&stands(oldFeet.x,oldFeet.z))feet=oldFeet;
- if(working&&!preserve&&['gate','invite','open','pass','record'].includes(a)){
+ if(working&&!preserve&&['gate','pass'].includes(a)){
   const own=marks08[roomID]?.[s.who];
   if(own&&stands(own.x,own.z))feet={...own}
  }
@@ -85,17 +86,21 @@ function buildWorld(preserve=false){
  }
  orient(st);heading=camera.rotation.y;tilt=camera.rotation.x;
  camera.fov=innerWidth<600?72:56;camera.updateProjectionMatrix();
- if(!working||a==='arrival')setCamera(p===1?5:0);
+ if(!working||a==='arrival')setCamera(p===1||p===12?5:0);
  else if(a==='campus')setCamera(0);
  else if(a==='end'&&roomID==='campus'&&layout.campusExit){feet={...layout.campusExit};heading=0;tilt=0;viewpoint()}
  else if(a==='cut'&&s.phase===2)setCamera([1,3,3,2,4,2][s.who]);
  else if(a==='yieldPen')setCamera(3);
  else if(a==='closing')setCamera(4);
  else if(a==='observation'&&working)setCamera(0);
- else if(a==='cut'&&s.phase===4) {viewpoint();lookGround(...st.slice(3))}
- else if(a==='record')setCamera(1);
- else if(['open','pass'].includes(a)&&s.fresh>=0){orient([doorX[s.fresh]-.4,1.49,-3.55,doorX[s.fresh],1.35,-5.32]);shot=-2}
- else if(['invite','pass','open','choice'].includes(a)){faceTarget()}
+ else if(a==='cut'&&s.phase===4)setCamera(layout.nightShot);
+ else if(a==='record'||a==='assemble')setCamera(6);
+ else if(a==='lookback')setCamera(7);
+ else if(a==='choice')setCamera(0);
+ else if(a==='unseal')setCamera(3);
+ else if(a==='sensor'&&s.offered)setCamera(3);
+ else if(['open','pass'].includes(a)&&s.fresh>=0){orient([doorX[s.fresh]+.4,1.49,returnZ08-1.74,doorX[s.fresh],1.35,returnZ08]);shot=-2}
+ else if(['invite','pass','open','offer','sensor'].includes(a)){faceTarget()}
  else if(preserve&&before===roomID&&goalFoot()&&distance(feet,goalFoot())<1.05)faceTarget();
  else if(a==='city')lookGround(0,2.4,8.6);
  else if(preserve&&before===roomID&&a==='cut'){camera.rotation.set(saveAngles[1],saveAngles[0],0,'YXZ');heading=saveAngles[0];tilt=saveAngles[1];viewpoint()}
@@ -108,7 +113,7 @@ function buildWorld(preserve=false){
  if(a==='arrival'&&working){feet={x:0,z:-5.98};heading=PI;tilt=0}
  if(a==='invite'&&working&&nearby()){faceTarget();camera.fov=34;camera.updateProjectionMatrix()}
  document.title=location08()+' · 人间乐园 EP08';
- busyUntil=working?(s.fresh>=0?1.12:a==='key'?.99:a==='gate'?.97:0):0;
+ busyUntil=working?(s.fresh>=0?1.12:a==='sensor'&&s.offered?.68:a==='teacher'?1.72:a==='key'?.99:a==='gate'?.97:0):0;
  moves.forEach(fn=>fn(elapsed,0));dirty=true;refresh();
 }
 let saveAngles=[0,0],previewPhase=0,savedTake=null;
@@ -136,6 +141,23 @@ function resume(){
  if(preview===null||!savedTake)return;
  closeMenu();preview=null;blocking=savedTake.blocking;classCast=savedTake.classCast;
  buildWorld();restore08(savedTake);savedTake=null;refresh()
+}
+// A separate rehearsal take. Restore the original timeline, actor marks, clocks and camera on exit.
+let lesson08=null;
+function startLesson08(){
+ if(crossing||lesson08)return;
+ const take=preview===null?snapshot08():savedTake;
+ lesson08={take,story,marks:marks08,observe,takeTools};
+ savedTake=null;preview=null;closeMenu();marks08={class:[],station:[]};classCast=true;blocking=false;takeTools=true;observe=0;
+ const six=[0,1,2,3,4,5];
+ story={...opening08(),act:'choice',phase:4,dayDone:six.slice(),nightDone:six.slice(),line:'徐主任　你们会记得自己放弃过什么。'};
+ buildWorld()
+}
+function endLesson08(){
+ if(crossing||!lesson08)return;
+ const old=lesson08;lesson08=null;preview=null;savedTake=null;closeMenu();
+ story=old.story;marks08=old.marks;takeTools=old.takeTools;observe=old.observe;
+ classCast=old.take.classCast;blocking=old.take.blocking;buildWorld();restore08(old.take);refresh()
 }
 function nearby(){
  if(!focusPoint)return false;
@@ -173,7 +195,7 @@ function issue(cmd){
  const next=storyStep(story,cmd,role,{seconds:observe,takeTools});if(!next)return false;
  if(!Number.isInteger(cmd))foley08.event(story);
  if(cmd==='use'&&['gate','pass','withdraw','campus'].includes(a)){
-  const end=a==='campus'?layout.campusExit:a==='withdraw'?{x:0,z:5.06}:a==='pass'?{x:doorX[role],z:-6.18}:{x:gates08[role],z:27.48};
+  const end=a==='campus'?layout.campusExit:a==='withdraw'?{x:0,z:5.06}:a==='pass'?{x:doorX[role],z:returnZ08+.89}:{x:gates08[role],z:27.48};
   if(!end||!segment(feet,end,true)){note('门口受阻，请重新对准入口');return false}
   crossing={end,next,role};clearWalk();refresh();return true
  }
@@ -181,14 +203,14 @@ function issue(cmd){
 }
 function commitBeat(next,a){
  closeMenu();
- if(['choice','yieldPen','open'].includes(a))marks08.class[story.who]={x:feet.x,z:a==='open'?Math.max(feet.z,-4.49):feet.z};
+ if(['choice','yieldPen','open'].includes(a))marks08.class[story.who]={x:feet.x,z:a==='open'?Math.min(feet.z,returnZ08-.80):feet.z};
  if(a==='gate'&&next.act==='gate')marks08.station[story.who]={...feet};
  if(a==='campus'&&next.act==='end'){
   story=next;focusPoint=null;clearWalk();token++;viewpoint();refresh();return true
  }
  saveAngles=[heading,tilt];const prev=story;story=next;
  if(story.act==='observation'){observe=0;prevTime=0}
- const keep=(idOf(prev)===idOf(next))&&prev.who===next.who&&a!=='arrival'&&!(a==='cut'&&next.act==='life');
+ const keep=(idOf(prev)===idOf(next))&&prev.who===next.who&&a!=='arrival'&&a!=='lookback'&&a!=='assemble'&&!(a==='cut'&&next.act==='life');
  buildWorld(keep);return true
 }
 function actionButton(el,label,fn,cls='',disabled=false){
@@ -196,12 +218,17 @@ function actionButton(el,label,fn,cls='',disabled=false){
  const k=token;b.onclick=()=>{if(token===k)fn()};el.appendChild(b);return b
 }
 const primary=(t,f,d)=>actionButton($('actions'),t,f,'prime',d),secondary=(t,f,d)=>actionButton($('actions'),t,f,'',d);
-const commandLabel=()=>({key:'看长椅上的钥匙',city:'抬头看大屏',gate:'走进'+places08[story.who],life:voices[story.who]?.[story.phase]?.[0],yieldPen:'回到自己的课桌旁',open:'按下自己的门把',pass:'走过自己的门',campus:'走出校门',withdraw:'离开操作区'})[story.act];
+const commandLabel=()=>({key:'看长椅上的钥匙',city:'抬头看大屏',gate:'走进'+places08[story.who],life:voices[story.who]?.[story.phase]?.[0],unseal:'翻开点名册，递出红笔',yieldPen:'退到讲台侧边',offer:'将名册推向徐主任',sensor:'挡住感应光',open:'按下自己的门把',pass:'走过自己的门',campus:'走出校门',withdraw:'离开操作区'})[story.act];
 function refresh(){
+ if(layout?.currentStudent){
+  const visible=shot>=0;
+  if(layout.currentStudent.visible!==visible){layout.currentStudent.visible=visible;renderer.shadowMap.needsUpdate=true;dirty=true}
+ }
  const a=story.act,i=story.who,who=names08[i]||'徐主任',pa=preview!==null;
  $('joystick').hidden=roomID==='watch'||!!layout.flyOnly||!!crossing;
  $('choices').replaceChildren();$('actions').replaceChildren();$('title').textContent=location08();$('aim').hidden=true;
- $('place').textContent=pa?'勘 景　 /　'+previewList[preview][1]:a==='arrival'?'EP 08　 /　人 间':a==='key'||a==='city'?'序　 /　抵达':a==='end'||a==='campus'?'尾 声　 /　毕业季':(a==='observation'||story.seventh?'规则试演':who)+'　/　'+({gate:'入梦',life:story.phase<2?'日间':story.phase<4?'入夜':'告别',cut:'转场',choice:'个人选择',record:'本人决定',invite:'共同邀请',yieldPen:'让出讲台',open:'归途',pass:'归途',teacher:'第七席',closing:'黑板',withdraw:'离场',observation:'观察'}[a]||'');
+ $('place').textContent=pa?'勘 景　 /　'+previewList[preview][1]:a==='arrival'?'EP 08　 /　人 间':a==='key'||a==='city'?'序　 /　抵达':a==='end'||a==='campus'?'尾 声　 /　毕业季':(a==='observation'||story.seventh?'规则试演':who)+'　/　'+({gate:'入梦',life:story.phase<2?'日间':story.phase<4?'入夜':'告别',cut:'转场',choice:'个人选择',record:'带回物件',assemble:'再次相聚',unseal:'第七行',offer:'请老师看名册',sensor:'归途确认',lookback:'门前回望',invite:'共同邀请',yieldPen:'让出讲台',open:'归途',pass:'归途',teacher:'第七席',closing:'黑板',withdraw:'离场',observation:'观察'}[a]||'');
+ if(lesson08)$('place').textContent='教室试排　·　'+$('place').textContent;
  let line=story.line;
  if(crossing){$('line').textContent=who+(a==='withdraw'?'　走出操作区。':'　走过门槛。');return}
  if(pa){
@@ -212,22 +239,24 @@ function refresh(){
   line='空列车停在云海上，车门同时打开。';
   secondary('自由勘景',()=>menu('tour'));primary('从车厢出发　→',()=>issue('begin'))
  }else if(a==='end'){
-  primary('重新排演',()=>{story=opening08();takeTools=true;buildWorld()});secondary('查看场景',()=>menu('tour'))
+  if(lesson08)primary('结束试排，回到原进度',endLesson08);else primary('重新排演',()=>{story=opening08();takeTools=true;buildWorld()});secondary('查看场景',()=>menu('tour'))
  }else if(a==='observation'){
   line=observe<16?'七人已离场。街廊里还留着灯和工具。':story.takeTools?'居民接过了灯和工具。比赛成绩保持不变。':'灯和工具仍留在原处。比赛成绩保持不变。';primary('观察中　'+Math.ceil(180-observe)+' 秒',()=>{},true)
- }else if(['cut','record','closing'].includes(a)){
-  let l=a==='closing'?(story.passed.length===6?'回到毕业校园':'查看记录'):a==='record'?(story.choices.every(Boolean)?'回到讲台':'换下一位'):story.phase===2?(story.dayDone.length===5?'入夜':'回到城中，换下一位'):story.phase===4?(story.nightDone.length===5?'回到空教室':'切到下一段生活'):'带回'+keepsakes[i];
+ }else if(['cut','record','closing','assemble','lookback'].includes(a)){
+  let l=a==='closing'?(story.passed.length===6?'回到毕业校园':'查看记录'):a==='lookback'?'转身，走向自己的门':a==='assemble'?'林序走向讲台':a==='record'?(story.choices.some((c,k)=>c==='leave'&&!story.returned.includes(k))?'下一段告别':'看向第七个位置'):story.phase===2?(story.dayDone.length===5?'入夜':'回到城中，换下一位'):story.phase===4?(story.nightDone.length===5?'回到空教室':'切到下一段生活'):'带回'+keepsakes[i];
   primary(l+'　→',()=>issue('next'))
  }else{
   if(a==='gate')names08.forEach((n,k)=>{if(!story.dayDone.includes(k))actionButton($('choices'),n,()=>issue(k),i===k?'on':'',!!path08Now)});
   if(a==='withdraw')line='跨过地面上的铜线。设置中可切换居民接手与否。';
+  if(a==='sensor')line=(line?line+'　　 ':'')+'系统　请完成归途确认。';
   if(a==='invite')line=line||'点名册上已有 '+story.marks.length+' 个记号。';
+  if(a==='teacher'&&story.invited)line='第七位玩家，是否入场？';
   if(a==='teacher'&&!story.invited)line='邀请未成立，第七席仍空着。';
   if(a==='pass'&&!line)line='门已经打开。';
   if(a==='open'&&!line)line=keepsakes[i]+'　·　只有本人可以打开这扇门。';
-  const label=commandLabel()||({choice:'到自己的课桌前',invite:'到点名册前',teacher:'走到讲台前'}[a]);
+  const label=commandLabel()||({choice:'自己的课桌',invite:'点名册',teacher:'讲台后的红笔'}[a]);
   if(path08Now||standby){
-   primary('停下',navigate);line=standby?'等门完全打开':(i===1&&a==='life'&&story.phase<4&&story.phase%2?'正沿七道奔跑':'正在走向操作位置')+'　·　'+label
+   primary('停下',navigate);line=standby?(a==='teacher'?'等黑板上的字浮现':a==='sensor'?'等名册停稳':'等门完全打开'):(i===1&&a==='life'&&story.phase<4&&story.phase%2?'正沿七道奔跑':'正在走向操作位置')+'　·　'+label
   }else if(!nearby()||!facing()){
    primary((nearby()?'对准　':'走近　')+label,navigate);
    if(!line)line='拖动环视，WASD 步行。也可沿路线自动走近。';
@@ -258,6 +287,8 @@ function menu(kind){
  const text=t=>{let p=document.createElement('p');p.textContent=t;pane.append(p)};
  if(kind==='tour'){
   if(preview!==null)entry('回到排演','保留进度',resume,true);
+  if(lesson08)entry('结束教室试排','回到原进度',endLesson08,true);
+  else entry('单独试排教室','从第一次返回开始',startLesson08);
   previewList.forEach(([t,s],i)=>entry(t,s,()=>previewScene(i),preview===i));
  }else if(kind==='lens'){
   if(roomID!=='watch'&&!layout.flyOnly)entry('回到脚下','人物视角',()=>{closeMenu();survey(true)},shot===-1);
@@ -284,7 +315,8 @@ function menu(kind){
   }
   if(!embed)entry('保存实时画面','PNG',()=>{const a=document.createElement('a');a.href=capture();a.download='EP08-'+location08()+'.png';a.click();closeMenu()});
   entry('回到本场起点','保留剧情',()=>{closeMenu();buildWorld()});
-  entry('从头排演','重置本次选择',()=>{if(confirm('清除本次排演进度并回到站台？')){preview=null;story=opening08();takeTools=true;closeMenu();buildWorld()}});
+  if(lesson08)entry('结束教室试排','回到原进度',endLesson08);
+  else entry('从头排演','重置本次选择',()=>{if(confirm('清除本次排演进度并回到站台？')){preview=null;story=opening08();takeTools=true;closeMenu();buildWorld()}});
   if(roomID!=='watch'&&!layout.flyOnly)plan08(pane);
   text('V7.4.2 分场排演。人物为比例与站位模型，场景仍在制作中。')
  }
@@ -293,7 +325,7 @@ function frameWalk(dt){
  if(crossing){
   const {end,next}=crossing,d=distance(feet,end),k=Math.min(1,dt*1.36/Math.max(.00001,d));
   if(!sweep((end.x-feet.x)*k,(end.z-feet.z)*k,false)){crossing=null;note('门口受阻');refresh();return}
-  tilt*=.81;heading=['pass','campus'].includes(story.act)?0:PI;viewpoint();
+  tilt*=.81;heading=story.act==='campus'?0:PI;viewpoint();
   if(k===1){crossing=null;commitBeat(next,story.act)}
   return
  }
@@ -389,6 +421,7 @@ async function launch(){
   window.EP08={ready:true,getStudioState:studio,setCamera,invoke(id){if(id.startsWith('light:')){renderer.toneMappingExposure=Number(id.split(':')[1]);dirty=true;return true}return false},inspect:()=>({state:structuredClone(story),roomID,feet:{...feet},shot,goal:goalFoot(),ready:nearby(),path:path08Now?.length||0})};
   window.__OWCapture={kind:'ep08',ready:()=>ready,capture};
   addEventListener('pagehide',e=>{if(!e.persisted){disposed=true;ready=false;renderer.dispose();renderer.forceContextLoss()}});
+  if(!embed&&new URLSearchParams(location.search).get('take')==='class')startLesson08();
   requestAnimationFrame(tick)
  }catch(e){console.error(e);$('loading').textContent='场景未能启动。请通过 HTTP 打开，并检查三维资源。'+e.message}
 }

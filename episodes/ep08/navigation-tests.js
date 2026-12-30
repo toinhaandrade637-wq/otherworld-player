@@ -69,7 +69,7 @@ function testNavigation08(){
  }
  const all={choices:Array(6).fill('leave'),doors:Array(6).fill(true)};
  load('pass',0,6,all);
- threshold({x:doorX[0],z:-6.18});
+ threshold({x:doorX[0],z:returnZ08+.89});
  const returned={...all,passed:[0,1,2,3,4,5],exited:6,invited:true,marks:Array(6).fill(true)};
  load('withdraw',6,6,{...returned,seventh:true});
  threshold({x:0,z:5.06});

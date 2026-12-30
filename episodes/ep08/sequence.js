@@ -11,17 +11,23 @@ const voices=[
  [['翻看旅行照片','朋友　明年去冰岛？　　　 纪衡　都行。'],['写下「空着」','墨迹消失。'],['再写一次','纪衡　我想空一天。'],['撕下一页','纪衡　我想看看空白后面是什么。'],['翻到空白页','手机接连亮起。'],['调成静音，带上空白页','纪衡　我知道你们在。']]
 ];
 const signatureOrder=[3,1,4,5,2,0];
-function opening08(){return {act:'arrival',who:0,phase:0,dayDone:[],nightDone:[],choices:Array(6).fill(null),marks:[],doors:Array(6).fill(false),passed:[],fresh:-1,line:'',invited:false,seventh:false,exited:0}}
+function opening08(){return {act:'arrival',who:0,phase:0,dayDone:[],nightDone:[],choices:Array(6).fill(null),returned:[],bookOpen:false,offered:false,marks:[],doors:Array(6).fill(false),passed:[],fresh:-1,line:'',invited:false,seventh:false,exited:0}}
 function storyStep(old,command,actorID,trial={}){
  const s=JSON.parse(JSON.stringify(old)),i=s.who;
  if(actorID!==i)return null;
- s.fresh=-1;s.line='';
+ s.fresh=-1;s.line='';s.lastThrough=-1;
  const nextDoor=()=>{
   const j=s.choices.findIndex((c,k)=>c==='leave'&&!s.doors[k]);
-  if(j!==-1){s.act='open';s.who=j;return}
+  if(j!==-1){s.act=j===0&&!s.covered?'sensor':'open';s.who=j;return}
   const l=s.choices.findIndex((c,k)=>c==='leave'&&!s.passed.includes(k));
-  if(l!==-1){s.act='pass';s.who=l;return}
+  if(l!==-1){s.act=s.looked?'pass':'lookback';s.who=l;return}
   s.act='teacher';s.who=6;
+ };
+ // Keep the first classroom visit intact. No one brings a keepsake until the second visit.
+ const nextGoodbye=()=>{
+  const j=s.choices.findIndex((c,k)=>c==='leave'&&!s.returned.includes(k));
+  if(j>=0){s.who=j;s.phase=4;s.act='life';return}
+  s.act='assemble';s.who=0;s.line='周之之　您呢？　　 徐主任　我还没有决定。'
  };
  switch(s.act){
   case 'arrival':if(command!=='begin')return null;s.act='key';s.line='周之之　那它刚才是谁开的？';break;
@@ -46,40 +52,56 @@ function storyStep(old,command,actorID,trial={}){
     s.nightDone.push(i);
     if(s.nightDone.length<6){s.who=i+1;s.act='life';s.phase=2}
     else {s.act='choice';s.who=0;s.line='徐主任　你们会记得自己放弃过什么。'}
-   }else if(s.phase===6){s.act='record';s.line=names08[i]+'　带回了'+keepsakes[i]+'。'}
+   }else if(s.phase===6){if(s.choices[i]!=='leave'||s.returned.includes(i))return null;s.returned.push(i);s.act='record';s.line=names08[i]+'　带回了'+keepsakes[i]+'。'}
    else return null;
    break;
   case 'choice':
    if(s.choices[i]||s.nightDone.length!==6||!['leave','stay'].includes(command))return null;
    s.choices[i]=command;
-   if(command==='leave'){s.act='life';s.phase=4}
-   else {s.act='record';s.line=names08[i]+'　留在这里，生活继续。'}
+   if(!s.choices.every(Boolean)){s.who=s.choices.indexOf(null);s.line='徐主任　你们会记得自己放弃过什么。'}
+   else nextGoodbye();
    break;
   case 'record':
-   if(command!=='next')return null;
-   if(s.choices.every(Boolean)){s.act='invite';s.who=signatureOrder[0]}
-   else{s.act='choice';s.who=s.choices.indexOf(null)}
-   break;
+   if(command!=='next'||!s.returned.includes(i))return null;
+   nextGoodbye();break;
+  case 'assemble':
+   if(command!=='next'||i!==0||s.choices.some((c,k)=>!c||c==='leave'&&!s.returned.includes(k)))return null;
+   s.act='unseal';break;
+  case 'unseal':
+   if(command!=='use'||i!==0||s.bookOpen)return null;
+   s.bookOpen=true;s.act='invite';s.who=signatureOrder[0];s.line='林序把红笔递给周之之。';break;
   case 'invite':
-   if(!s.choices.every(Boolean)||signatureOrder[s.marks.length]!==i||!['sign','decline'].includes(command))return null;
+   if(!s.bookOpen||!s.choices.every(Boolean)||signatureOrder[s.marks.length]!==i||!['sign','decline'].includes(command))return null;
    s.act='yieldPen';s.declined=command==='decline';
    if(s.declined)s.line='邀请未成立。';
    else{
     s.marks.push(true);s.invited=s.marks.length===6;
-    s.line=s.invited?'陈默　老师，还差一个人。':names08[i]+'在空白行旁留下了第 '+s.marks.length+' 个记号。'
+    s.line=s.invited?'林序最后落笔。':names08[i]+'在空白行旁留下了第 '+s.marks.length+' 个记号。'
    }
    break;
   case 'yieldPen':
    if(command!=='use')return null;
-   if(s.declined||s.invited){nextDoor();if(s.invited&&s.act==='open')s.line='阿野　这次没人替你答。'}
+   if(s.declined)nextDoor();
+   else if(s.invited){s.act='offer';s.who=2}
    else{s.who=signatureOrder[s.marks.length];s.act='invite'}
    break;
+  case 'offer':
+   if(i!==2||command!=='use'||!s.invited||s.offered)return null;
+   s.offered=true;nextDoor();s.line='陈默　老师，还差一个人。　　 阿野　这次没人替你答。';break;
+  case 'sensor':
+   if(i!==0||command!=='use'||s.covered||s.choices[i]!=='leave')return null;
+   s.covered=true;s.act='open';s.line='林序　我们已经选过了。　　 系统　选择未登记。　　 林序　那就别登记。';break;
   case 'open':
    if(command!=='use'||s.choices[i]!=='leave'||s.doors[i]||!s.choices.every(Boolean))return null;
-   s.doors[i]=true;s.fresh=i;s.line=names08[i]+'　转动了门把。';nextDoor();break;
+   s.doors[i]=true;s.fresh=i;s.line=names08[i]+'　转动了门把。';nextDoor();
+   if(s.act==='lookback')s.line='周之之　我们还会见到您吗？　　 徐主任　如果有人再点名。';
+   break;
+  case 'lookback':
+   if(command!=='next'||s.choices.some((c,k)=>c==='leave'&&!s.doors[k]))return null;
+   s.looked=true;nextDoor();break;
   case 'pass':
    if(command!=='use'||!s.doors[i]||s.passed.includes(i)||s.choices[i]!=='leave')return null;
-   s.passed.push(i);s.exited=s.passed.length;nextDoor();if(s.act==='teacher'&&s.invited)s.line='徐主任　如果有人再点名。';break;
+   s.lastThrough=i;s.passed.push(i);s.exited=s.passed.length;nextDoor();break;
   case 'teacher':
    if(command==='wait'||(command==='decline'&&s.invited)){
     s.refused=command==='decline';s.act='closing';s.line=s.invited?(command==='wait'?'徐主任　我想再看一会儿。':'徐主任拒绝了邀请。'):'第七行仍然空着。'

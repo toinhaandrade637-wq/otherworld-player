@@ -1,5 +1,6 @@
 // Three private interiors, authored in metres. props and goals share coordinates.
-function interior(i,phase,resolvedDay=false) {
+function interior(i,phase,resolvedDay=false,transition='') {
+  const nightCut=transition==='nightCut'&&phase===3;
   const home=i===0, bed=i===3, night=phase>=2, studio=i===4;
   const X=home?3.25:bed?2.65:2.85,Z=home?3.65:bed?3.15:3.55,H=3.06;
   const PI=Math.PI,T=2*PI,p=PI/2,s=Math.sin,c=Math.cos;
@@ -263,7 +264,7 @@ function interior(i,phase,resolvedDay=false) {
       panel(0,1.62,.037,.394,.101,'周之之','#77422b','#fcebcf',slab);
     }
   }
-  if(phase===4)box(width/2+.062,1.08,.019,.023,2.16,.013,'glow',0,door);
+
   function plant(x,y,z,h,G){
     const g=group(x,y,z,G);shade(0,0,h*.6,h*.55,.002,g);cyl(0,h*.13,0,h*.118,h*.26,'#bb724e',h*.162,g);
     cyl(0,h*.244,0,h*.176,h*.065,'#cd8960',h*.176,g);cyl(0,h*.281,0,h*.147,.009,'#4f4133',h*.147,g);
@@ -589,6 +590,7 @@ function interior(i,phase,resolvedDay=false) {
     }
     if(phase<5)target(-.85,.838,phase===2?.82:1.142,-.85,1.706);
     else if(phase===5)target(2.91,.756,0,2.109,0);
+    if(nightCut)nightCut08(i);
     return;
   }
   function shelving(x,z,w,h,n,tiers=5){
@@ -734,23 +736,31 @@ function interior(i,phase,resolvedDay=false) {
       box(.35,3.12,4.062,3.74,.12,1.869,'ivory');
       for(let j of [-1,1]){
         box(.35+j*1.83,1.532,4.059,.11,3.065,1.852,wall);
-        const fig=actor(j<0?9:8,.35+j*(phase<4?.302:.692),phase<4?3.624:4.088,PI+j*.09,'soup');
+        // The door opens into the hall on the father's side. A symmetric
+        // sidestep would send his shoulder and bowl through the open leaf.
+        const steppedBack=nightCut||phase>=4;
+        const parentX=steppedBack?(j<0?-.22:.678):.35+j*.302;
+        const parentZ=steppedBack?4.088:3.624;
+        const fig=actor(j<0?9:8,parentX,parentZ,PI+j*.09,'soup');
         if(fig?.userData.bowl){
           const b=fig.userData.bowl;warmDish(b);
           cyl(0,.055,0,.067,.004,'#c79046',.067,b);
           for(let a=0;a<4;a++)oval(.02*c(a),.059,.033*s(a),.007,.003,.008,'#54723d',b);
         }
-        shade(.35+j*(phase<4?.302:.692),phase<4?3.624:4.088,.82,.72);
+        shade(parentX,parentZ,.82,.72);
       }
       picture(.36,1.618,4.818,.667,.711,PI,0);
     }
     if(phase>=4){
       for(let k=0;k<4;k++){
+        // The action marker is on the second case. Once carried out it
+        // no longer occupies the bedroom or blocks the gap on the floor.
+        if(phase===6&&k===1)continue;
         const zz=-.135+k*.586,flat=phase===4;
         const bag=rotate(flat?-1.441:-1.735,0,zz,p);
         prop(3,0,0,0,bag,flat?2:1);
         // Keep the lid sweep free even before opening.
-        block(-1.735,zz,1.195,.404);
+        block(-1.725,zz,1.234,.414);
       }
       if(phase>=5)box(-1.887,.708,-1.179,.329,.067,.278,'#9a6355',.025).rotation.y=.199;
     }
@@ -759,6 +769,7 @@ function interior(i,phase,resolvedDay=false) {
     if(phase===2)target(.048,1.121,3.33,.063,2.738);
     if(phase===3)target(.35,1.091,3.137,.35,2.783);
     if(phase===4)target(-1.39,.239,.451,-.803,.451);
+    if(nightCut)nightCut08(i);
     return;
   }
 
@@ -899,7 +910,7 @@ function interior(i,phase,resolvedDay=false) {
   note.rotation.set(-p,0,.151);
   if(phase<6){
     const jacket=rotate(-.061,.868,.784,-.092);
-    prop(4,0,0,0,jacket,!resolvedDay&&phase<4?1:0);
+    prop(4,0,0,0,jacket,!resolvedDay&&!nightCut&&phase<4?1:0);
     if(phase===2){
       // The cut is visible when the loop resumes. The same intact inscription reappears.
       const rip=group(0,.06,.04,jacket);
@@ -933,4 +944,5 @@ function interior(i,phase,resolvedDay=false) {
   if(phase===0||phase===1||phase===3)target(-.061,.957,.784,-.061,1.717);
   if(phase===2)target(.531,.875,.183,1.237,.183);
   if(phase===4||phase===5)target(.463,.881,1.017,.491,1.757);
+  if(nightCut)nightCut08(i);
 }

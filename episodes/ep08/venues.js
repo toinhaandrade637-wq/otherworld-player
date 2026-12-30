@@ -1,6 +1,7 @@
 // EP08 • the straight, the auditorium and the ocean loggia. Metres, Y up.
 // All story beats are staged on the same footprint, including reverse angles.
-function venue(i,phase,resolvedDay=false) {
+function venue(i,phase,resolvedDay=false,transition='') {
+  const nightCut=transition==='nightCut'&&phase===3;
   const pi=Math.PI,{sin,cos}=Math,night=phase>=2,parting=phase>=4;
   let seed=175+i;
   function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -309,6 +310,10 @@ function venue(i,phase,resolvedDay=false) {
       }
     }
     crowd.done();
+    // The fixed tunnel return lies beyond the timing bench, outside the lanes.
+    box(4.416,1.288,-33.505,.238,2.576,1.713,teal,.023);
+    box(4.405,2.596,-33.505,.281,.057,1.752,'steel',.012);
+    for(const s of [-1,1])box(4.288,1.288,-33.505+s*.795,.047,2.566,.038,'steel',.009);
     // Timing beam and a grounded, slatted front-row bench for the last handoff.
     for(let q=0;q<7;q++)box(3.05+.082*q,.426,-31.26,.061,.068,3.08,'walnut',.009);
     for(const z of [-32.56,-31.29,-30.05]){
@@ -346,10 +351,11 @@ function venue(i,phase,resolvedDay=false) {
       cyl(x-Math.sign(x)*.085,.94,-30,.035,.012,hot).rotation.z=pi/2;
       block(x,-30,.27,.38);
     }
+    if(nightCut)nightCut08(i);
     return;
   }
   if(i===2){
-    const blackout=phase>=4,mic=phase===1||phase===4;
+    const blackout=nightCut||phase>=4,mic=phase===1||phase===4;
     room({bounds:[-7.9,7.9,-3.6,2.51],
       start:[-5.28,1.6,2.21,-.59,2.58,-3.08],
       shots:[
@@ -541,6 +547,7 @@ function venue(i,phase,resolvedDay=false) {
       rim.position.y=.116+k*.0095;rim.rotation.x=pi/2;
     }
     block(.05,.18,.28,.28);
+    if(nightCut)nightCut08(i);
     return;
   }
   // Seaside dinner, low western light. The loggia is open on two sides.
@@ -777,7 +784,7 @@ function venue(i,phase,resolvedDay=false) {
   rod([.461,.777,2.462],[.23,.777,2.415],.006,'walnut');
   rod([.461,.777,2.462],[.486,.777,2.467],.004,'brass');
   // Centre the writing inside Jan 18, on the same grid as the printed diary.
-  if(resolvedDay||phase===3){
+  if(resolvedDay||phase===3&&!nightCut){
     const note=paperMap(192,96,c=>{
       c.fillStyle='#fff6df';c.fillRect(0,0,192,96);c.fillStyle='#932e23';
       c.textAlign='center';c.font='bold 75px serif';c.fillText('空着',96,75);
@@ -786,11 +793,12 @@ function venue(i,phase,resolvedDay=false) {
     written.position.set(0,.01115,.0163);written.rotation.x=-pi/2;
     motion(t=>{written.material.opacity=1-clamp((t-1.24)*1.42,0,1)},written);
   }
-  if(phase===4){
+  if(nightCut||phase===4){
     const leaf=box(-.065,-.0007,-.392,.237,.002,.195,'paper',0,diary);leaf.rotation.y=.25;
   }
   const phone=group(.415,.7757,1.55);shade(.415,1.55,.245,.16,.7708);phone.rotation.y=1.33;
   box(0,0,0,.081,.011,.162,'black',.005,phone);
   box(0,.0054,0,.073,.001,.151,phase===5?lit('#4573ac',1.7):'#19202a',0,phone);
   if(phase===5)for(let k=0;k<4;k++)box(0,.0067,-.044+k*.024,.059,.0005,.016,ice,0,phone);
+  if(nightCut)nightCut08(i);
 }

@@ -20,6 +20,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     [1.038,'#88614c','#232e39','#d8b281','#261d1a','#c98e68'],
     [.971,'#e8b573','#604640','#f2efcc','#483036','#e4ae8f']
   ][i];
+  const holds=pose==='return'&&i<6?keepsake08(i,root,scale,skin):[];
   const graduate=pose==='graduate', dine=pose==='dining', legs=[],arms=[];
   // Cloth response uses the shared linear roughness and normal channels.
   function cloth(tint){
@@ -232,12 +233,25 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     if(waving){
       elbow.set(-.382,1.276,.127);wrist.set(-.343,1.515,.18);palm.set(-.324,1.571,.186);
     }
+    const hold=holds.find(h=>h.s===s);
+    if(hold){
+      wrist.copy(hold.wrist);
+      const d=wrist.clone().sub(shoulder),length=d.length(),a=.302,b=.256;
+      if(length>a+b||length<Math.abs(a-b))throw Error('道具超出臂长 '+root.name);
+      d.normalize();
+      const along=(a*a-b*b+length*length)/(2*length);
+      const bend=new V(s*.412,-.81,-.73);
+      bend.addScaledVector(d,-d.dot(bend)).normalize();
+      elbow.copy(shoulder).addScaledVector(d,along).addScaledVector(bend,Math.sqrt(a*a-along*along));
+      hold.shoulder=shoulder;hold.elbow=elbow;
+    }
     const [upper,upperLength]=limb(torso,coat,shoulder,elbow,.078*thick,.058,1);
     if(sport||i===2||i===5) loft(upper,trim,[[.096,.079*thick],[.12,.078*thick]]);
     const [lower,l]=limb(torso,sport?skin:coat,elbow,wrist,sport?.051:.061,sport?.032:.041,1);
     if(!sport) loft(lower,suit?ivory:trim,[[l-.039,.049],[l-.003,.046],[l+.005,.043]]);
     if(i<6&&s===-1) loft(lower,'steel',[[l-.014,.043],[l,.043],[l+.008,.038]]);
     if(sport&&s===1)joint(lower,'#cf9073',[.031,.087,.032],[.039,.124,.015],.002);
+    if(hold){hold.upper=upper;hold.forearm=lower;continue}
     const hand=group(wrist.x,wrist.y,wrist.z,torso);
     hand.quaternion.setFromUnitVectors(new V(0,1,0),new V().subVectors(palm,wrist).normalize());
     if(taking){
@@ -363,6 +377,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     }
   }
   if(dine)head.rotation.x=.31;
+  if(holds.length)head.rotation.x=[.18,.057,.134,.041,.129,.071][i];
   if(graduate){
     packGraduation08([torso,head,...legs.flatMap(b=>[b.thigh,b.shin,b.shoe]),...arms.flatMap(a=>[a.upper,a.lower,a.hand])]);
     const axis=new V(0,1,0),yaw0=head.rotation.y;
@@ -406,9 +421,106 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
   return root;
 }
 
+// Contact geometry is in the prop's own metres. Scale the skeleton, never the item.
+// The measured fingertip and wrist locations rotate together with the printed face.
+function keepsake08(i,root,scale,skin) {
+  const [x,y,z,pitch]=[
+    [0,1.114*scale,.309,.064],[-.15,1.019*scale,.305,.067],
+    [0,1.194*scale,.24,1.32],[-.398,0,.076,0],
+    [0,1.155*scale,.295,.65],[0,1.068*scale,.269,.987]
+  ][i];
+  const item=prop(i,x,y,z,root,i===3?3:0),holds=[];
+  item.rotation.x=pitch;
+  if(i!==3)for(const part of item.children)if(part.material===materials.get('shadow'))part.visible=false;
+  root.userData.keepsake=item;root.userData.holds=holds;
+  for(const s of (i===1||i===3?[-1]:[-1,1])){
+    const hand=group(x,y,z,root);hand.rotation.x=pitch;
+    const segment=(a,b,r,width=r)=>{
+      const v=v3(...a),w=v3(...b),dir=w.clone().sub(v),p=v.lerp(w,.5);
+      const o=oval(p.x,p.y,p.z,r,dir.length()*.5+r*.57,width,skin,hand);
+      o.quaternion.setFromUnitVectors(v3(0,1,0),dir.normalize());
+    };
+    const finger=(a,b,c)=>{segment(a,b,.009);segment(b,c,.008)};
+    let wristLocal,contact,normal;
+    if(i===0){
+      // Rest the foot ring on the fingers with thumbs just outside the rim.
+      wristLocal=[s*.127,-.031,-.047];
+      segment(wristLocal,[s*.059,-.016,-.01],.021,.035);
+      for(let k=0;k<4;k++){
+        const d=(k-1)*.016;
+        finger([s*.073,-.013,d],[s*.046,-.0073,d],[s*.016,-.0073,d]);
+      }
+      segment([s*.085,-.012,-.026],[s*.083,.02,-.026],.015);
+      segment([s*.083,.017,-.026],[s*.081,.055,-.011],.011);
+      contact=[s*.029,0,.0005];normal=[0,-1,0]
+    }else if(i===1){
+      wristLocal=[-.041,.105,-.064];
+      segment(wristLocal,[-.049,.102,.015],.018,.036);
+      for(let k=0;k<4;k++){
+        const h=.077+.017*k;
+        finger([-.046,h,.013],[-.033,h,.034],[-.009,h,.043]);
+        segment([-.009,h,.043],[.013,h,.042],.008);
+      }
+      segment([-.039,.112,-.042],[.009,.134,-.048],.014);
+      segment([.009,.134,-.048],[.039,.123,-.014],.011);
+      contact=[-.0333,.107,0];normal=[-1,0,0]
+    }else if(i===3){
+      const g=item.userData.grip.position;
+      wristLocal=[0,g.y+.057,g.z-.021];
+      oval(0,g.y+.0392,g.z-.003,.042,.0285,.033,skin,hand);
+      for(let k=0;k<4;k++){
+        const d=(k-1.5)*.018;
+        finger([d,g.y+.026,g.z+.009],[d,g.y-.013,g.z+.025],[d,g.y-.023,g.z-.006]);
+      }
+      segment([.031,g.y+.034,g.z-.023],[.027,g.y-.009,g.z-.024],.013);
+      contact=[0,g.y+.012,g.z];normal=[0,1,0]
+    }else if(i===4&&s===1){
+      // One hand curls over the sleeve seam. The opposite palm carries the weight.
+      wristLocal=[.224,-.054,.044];
+      segment(wristLocal,[.241,.011,.039],.02,.034);
+      for(let k=0;k<4;k++){
+        const d=.037+.017*(k-1.5);
+        finger([.226,-.021,d],[.188,-.008,d],[.152,-.007,d]);
+      }
+      segment([.242,.005,.015],[.235,.059,.027],.015);
+      segment([.235,.059,.027],[.193,.083,.055],.013);
+      contact=[.17,0,.0455];normal=[0,-1,0]
+    }else if(i===4){
+      // Cradle the folded coat, leaving the cut lining facing outward.
+      wristLocal=[s*.159,-.048,.057];
+      segment(wristLocal,[s*.111,-.021,.015],.021,.035);
+      for(let k=0;k<4;k++){
+        const d=.024*(k-1.5);
+        finger([s*(.117+d),-.019,.019],[s*(.102+d),-.0076,-.021],[s*(.087+d),-.0066,-.05]);
+      }
+      segment([s*.153,-.029,.04],[s*.108,-.012,.074],.014);
+      contact=[s*.108,0,-.032];normal=[0,-1,0]
+    }else{
+      // Grip the outer edges. The author credit and the empty calendar stay unobstructed.
+      const r=i===2?.105:.135,d=i===2?.071:.018,h=i===2?.0022:.0105;
+      wristLocal=[s*(r+.057),-.043,d+.036];
+      segment(wristLocal,[s*(r+.015),-.017,d],.021,.036);
+      for(let k=0;k<4;k++){
+        const u=d+.017*(k-1.5);
+        finger([s*(r+.02),-.016,u],[s*(r-.011),-.009,u],[s*(r-.041),-.008,u-.004]);
+      }
+      segment([s*(r+.03),-.011,d],[s*(r+.015),h+.013,d-.015],.015);
+      segment([s*(r+.015),h+.013,d-.015],[s*(r-.023),h+.007,d-.032],.011);
+      contact=[s*(r-.016),h,d-.028];normal=[0,1,0]
+    }
+    // Fill the transition from the cuff to the proximal end of the palm.
+    oval(...wristLocal,.027,.025,.026,skin,hand);
+    const wrist=v3(...wristLocal).applyQuaternion(hand.quaternion).add(hand.position).divideScalar(scale);
+    holds.push({s,hand,wrist,contact:v3(...contact),normal:v3(...normal)})
+  }
+  return holds;
+}
+
+function closedRoster08(x,y,z,parent=world){return prop(6,x,y,z,parent,-1)}
+
 // Six personal keepsakes and two shared objects. The origin is at the base on the supporting surface.
 // marks: luggage 0 standing / 1 open / 2 laid flat, lining 0 cut / 1 intact,
-// calendar 0 blank / 1 scheduled / 2 written, register 0–6 distinct consent marks.
+// calendar 0 blank / 1 scheduled / 2 written, register -1 closed, 0–6 distinct consent marks.
 function prop(index,x,y,z,parent=world,marks=0) {
   const p=group(x,y,z,parent), pi=Math.PI;
   p.name=['瓷碗','水瓶','作品页','行李箱','黑红外套','日历','点名册','钥匙'][index];
@@ -597,16 +709,19 @@ function prop(index,x,y,z,parent=world,marks=0) {
   if(index===6){
     // A25. Narrow lacquered bamboo strips, two stitched cords and an unfilled seventh line.
     const lacquer=paint('#241e20',.31,.06);
-    for(let j=0;j<32;j++){
-      const a=(j-15.5)*.0156;
+    const closed=marks===-1,cols=closed?16:32,base=closed?.012:0,cx=closed?0:-.121;
+    p.userData.closed=closed;
+    for(let j=0;j<cols;j++){
+      const a=(j-(cols-1)*.5)*.0156;
+      if(closed)box(a,.018,0,.0151,.012,.32,j%3?lacquer:'#392e2c',.003,p);
       box(a,.006,0,.0151,.012,.32,j%3?lacquer:'#392e2c',.003,p);
       for(const s of [-1,1]){
-        rod([a-.0078,.012,s*.145],[a+.0078,.012,s*.145],.0018,'#72332d',p);
-        rod([a+.0071,.011,s*.151],[a+.0071,.011,s*.139],.00145,gold,p);
+        rod([a-.0078,base+.012,s*.145],[a+.0078,base+.012,s*.145],.0018,'#72332d',p);
+        rod([a+.0071,base+.011,s*.151],[a+.0071,base+.011,s*.139],.00145,gold,p);
       }
     }
-    box(-.121,.012,0,.197,.005,.27,paint('#3a2827',.42),.002,p);
-    print(-.121,.0148,0,.19,.266,'#372625',(g,h,type,line)=>{
+    box(cx,base+.012,0,.197,.005,.27,paint('#3a2827',.42),.002,p);
+    print(cx,base+.0148,0,.19,.266,'#372625',(g,h,type,line)=>{
       const frame=(inset,v)=>{g.lineWidth=v;g.strokeStyle=gold;g.strokeRect(inset,inset,1024-2*inset,h-2*inset);};
       frame(37,4);frame(51,1.5);
       for(let j=0;j<8;j++){
@@ -616,33 +731,36 @@ function prop(index,x,y,z,parent=world,marks=0) {
       type('点 名 册',512,743,127,'#dabb80','center');
       line(295,975,729,975,gold,4);
     });
-    box(.115,.015,0,.203,.007,.267,'paper',.001,p);
-    print(.115,.0187,0,.201,.264,paper,(g,h,type,line)=>{
-      type('名 册', 80,112,70,'#63342a');
-      line(63,188,962,188,red,4);
-      const names=['林序','阿野','陈默','周之之','程希','纪衡',''];
-      for(let j=0;j<7;j++){
-        const y=268+j*144;
-        type('0'+(j+1),84,y,40,'#a78664','left','sans-serif');
-        type(names[j],236,y,63);
-        line(64,y+70,959,y+70,'#b49a75',2);
+    if(!closed){
+      box(.115,.015,0,.203,.007,.267,'paper',.001,p);
+      print(.115,.0187,0,.201,.264,paper,(g,h,type,line)=>{
+        type('名 册', 80,112,70,'#63342a');
+        line(63,188,962,188,red,4);
+        const names=['林序','阿野','陈默','周之之','程希','纪衡',''];
+        for(let j=0;j<7;j++){
+          const y=268+j*144;
+          type('0'+(j+1),84,y,40,'#a78664','left','sans-serif');
+          type(names[j],236,y,63);
+          line(64,y+70,959,y+70,'#b49a75',2);
+        }
+        g.lineCap=g.lineJoin='round';
+        const y=1132;
+        for(let k=0;k<Math.min(6,marks);k++){
+          const x=413+k*94;
+          if(k===0){g.fillStyle=red;g.beginPath();g.arc(x,y,14,0,pi*2);g.fill();}
+          if(k===1){line(x-25,y+8,x+23,y-20,red,9);line(x-13,y+21,x+18,y+7,red,7);}
+          if(k===2){g.lineWidth=8;g.strokeStyle=red;g.strokeRect(x-16,y-16,32,32);}
+          if(k===3){line(x-17,y-19,x+17,y+16,red,8);line(x-17,y+14,x+17,y-18,red,8);}
+          if(k===4){line(x-23,y-7,x-4,y+12,red,9);line(x-4,y+12,x+21,y-16,red,8);}
+          if(k===5){line(x-22,y+6,x+24,y-4,red,9);}
+        }
+      });
+      for(let j=-3;j<=3;j++){
+        const h=hoop(.011,.0018,'brass',0,.013,.031*j);h.rotation.x=0;
       }
-      g.lineCap=g.lineJoin='round';
-      const y=1132;
-      for(let k=0;k<Math.min(6,marks);k++){
-        const x=413+k*94;
-        if(k===0){g.fillStyle=red;g.beginPath();g.arc(x,y,14,0,pi*2);g.fill();}
-        if(k===1){line(x-25,y+8,x+23,y-20,red,9);line(x-13,y+21,x+18,y+7,red,7);}
-        if(k===2){g.lineWidth=8;g.strokeStyle=red;g.strokeRect(x-16,y-16,32,32);}
-        if(k===3){line(x-17,y-19,x+17,y+16,red,8);line(x-17,y+14,x+17,y-18,red,8);}
-        if(k===4){line(x-23,y-7,x-4,y+12,red,9);line(x-4,y+12,x+21,y-16,red,8);}
-        if(k===5){line(x-22,y+6,x+24,y-4,red,9);}
-      }
-    });
-    for(let j=-3;j<=3;j++){
-      const h=hoop(.011,.0018,'brass',0,.013,.031*j);h.rotation.x=0;
-    }
-    const pen=group(-.138,.021,.074,p);
+    }else for(let j=-3;j<=3;j++)hoop(.0125,.0018,'brass',-.122,.0143,.031*j).rotation.x=0;
+    const px=closed?-.012:-.138;
+    const pen=group(px,base+.0215,.074,p);
     pen.rotation.y=-.3;pen.name='红笔';p.userData.pen=pen;
     const enamel=paint('#bd1426',.24,.06);
     rod([-.054,0,0],[.055,0,0],.0057,enamel,pen);
@@ -651,8 +769,8 @@ function prop(index,x,y,z,parent=world,marks=0) {
     rod([.019,0,0],[.067,0,0],.0064,enamel,pen);
     for(const a of [.019,.025,.065])rod([a,0,0],[a+.002,0,0],.0067,'brass',pen);
     rod([.024,.008,0],[.064,.006,0],.0012,'brass',pen);
-    shade(-.138,.075,.19,.06,.0152,p);
-    shade(0,0,.7,.43,.0005,p);
+    shade(px,.075,.19,.06,base+.0152,p);
+    shade(0,0,closed?.36:.7,.43,.0005,p);
   }
   if(index===7){
     hoop(.027,.0024,'chrome',0,.006,0);

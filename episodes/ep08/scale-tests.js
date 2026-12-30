@@ -88,10 +88,28 @@ function testScale08(){
  require(car.opening>.84&&car.headroom>1.95&&car.walkWidth<=car.opening+.004,'train doorway');
  require(car.cushions.length===6&&car.cushions.every(y=>y>.38&&y<.56),'seats');
  U=null;car.walkToKey=walk();previewCheck('key');
+ const original=JSON.stringify(story),oldFoot={...feet},oldEye=camera.position.clone();
+ previewScene(9);startLesson08();
+ require(lesson08&&story.act==='choice'&&!story.choices.some(Boolean)&&!layout.bays,'invalid first visit');
+ walk();require(issue('stay')&&story.act==='choice'&&story.who===1,'first visit interrupted');
+ previewScene(12);require(layout.bays&&layout.rosterStatus==='closed'&&!issue('sign'),'preview leak');
+ endLesson08();
+ require(!lesson08&&preview===null&&JSON.stringify(story)===original&&distance(oldFoot,feet)<.0001&&oldEye.distanceTo(camera.position)<.0001,'standalone rehearsal leak');
+ result.route.lessonRestored=true;
  feet={x:xc,z:zc};viewpoint();previewCheck('bridge');
  let classInfo=result.classroom;
  classCast=false;load('choice');
  let C=sample();const loc=layout.desks;
+ const board=layout.board.slice(),front=C(pt(0,2.39,-4),pt(0,0,-1))[0];
+ require(!layout.bays&&layout.rosterStatus==='absent'&&!layout.doorPivots.length,'premature doors or roster');
+ require(!stands(0,-4.73)&&stands(0,-4.49),'front tray clearance');
+ for(const side of [-1,1]){
+  require(!stands(side*6.7,5.3)&&stands(side*6.58,5.3),'skirting intrusion');
+  for(let j=0;j<=100;j++){
+   const z=-4.43+8.27*j/100;
+   require(!stands(side*4.73,z)&&stands(side*4.64,z),'glass intrusion')
+  }
+ }
  classInfo.deskTops=loc.map(([x,z])=>down(C,x-.35,.9,z+.131));
  classInfo.seats=loc.map(([x,z])=>down(C,x,.57,z+.686));
  classInfo.lectern=down(C,.165,1.30,-2.667);
@@ -104,11 +122,16 @@ function testScale08(){
  const all={choices:Array(6).fill('leave'),doors:Array(6).fill(true)};
  load('pass',0,6,all);
  let D=sample();
+ const back=D(pt(0,2.39,-4),pt(0,0,-1))[0];
+ require(layout.bays&&layout.doorPivots.length===6&&Math.abs(front-back)<.001&&distance({x:board[0],z:board[2]},{x:layout.board[0],z:layout.board[2]})===0,'moving chalkboard');
+ classInfo.boardDriftMM=round(1000*Math.abs(front-back));
+ classInfo.boardToDoors=round(returnZ08+4+back);
+ classInfo.windowChecks=202;
  for(let k=0;k<6;k++){
-  const x=doorX[k],z=-5.29;
+  const x=doorX[k],z=returnZ08;
   const w=gap(D,x,1.26,z),h=round(D(pt(x,.25,z),pt(0,1,0))[0]+.25);
   // With the leaf turned through ninety degrees its lever projects into the alcove.
-  const leverLeft=round(D(pt(x,1.02,-6.33),pt(-1,0,0),1)[0]);
+  const leverLeft=round(D(pt(x,1.02,returnZ08+1.04),pt(1,0,0),1)[0]);
   const open={width:w,height:h,openLeverToAxis:leverLeft};
   require(w>.80&&w<1.65&&h>2&&h<3.12,'physical opening '+k);
   result.doors.push(open)
@@ -116,10 +139,10 @@ function testScale08(){
  D=null;
  for(let k=0;k<6;k++){
   if(k)load('pass',k,6,all);
-  const width=corridor(doorX[k],-5.38,true);
+  const width=corridor(doorX[k],returnZ08+.09,true);
   const d=result.doors[k];d.walkWidth=width;
   require(width>.76&&width<=Math.min(d.width,2*d.openLeverToAxis)+.002,'walk width '+k);
-  require(!issue('use')&&!stands(doorX[k],-5.38),'remote or early crossing');
+  require(!issue('use')&&!stands(doorX[k],returnZ08+.09),'remote or early crossing');
   walk();require(issue('use')&&crossing,'crossing not armed');
   require(!issue('use')&&!setCamera(0),'crossing interrupted');
   for(let n=0;n<150&&crossing;n++)frameWalk(.04);
@@ -157,8 +180,45 @@ function testScale08(){
  const track=sample();
  const run=track(pt(.17,.0025,0),pt(0,0,1),33)[0]+track(pt(.17,.0025,0),pt(0,0,-1),33)[0];
  const lane=gap(track,0,.0025,4.1);
+ result.holds=testHolds08();
  result.track={insidePaintLength:round(run),insidePaintWidth:lane};
  require(run>59.88&&run<60.01&&lane>1.12&&lane<1.23,'lane markings');
  blocking=prevBlock;classCast=prevCast;load('arrival');
+ return result
+}
+
+// Check the actual contact surfaces prior to static batching. Rotate each actor
+// away from world axes so the test catches misuse of local coordinates.
+function testHolds08(){
+ const rig=group(),ray=new THREE.Raycaster(),result=[];
+ const check=(ok,id)=>{if(!ok)throw Error('EP08 持物接触 '+id)};
+ const mm=x=>Math.round(10000*x)/10;
+ for(let i=0;i<6;i++){
+  const a=actor(i,i-2,.71*i,.34*i-.8,'return',0,rig);
+  const {keepsake,holds}=a.userData;a.updateWorldMatrix(true,true);
+  check(holds.length===(i===1||i===3?1:2),a.name);
+  const gapMM=holds.map(h=>{
+   const p=keepsake.localToWorld(h.contact.clone()),n=h.normal.clone().transformDirection(keepsake.matrixWorld);
+   ray.set(p.clone().addScaledVector(n,.03),n.clone().negate());
+   const o=ray.intersectObject(keepsake,true).find(k=>k.object.visible&&!k.object.material.transparent);
+   ray.set(p.clone().addScaledVector(n,-.003),n);
+   const f=ray.intersectObject(h.hand,true)[0];
+   check(o&&f&&f.point.distanceTo(o.point)<.001,a.name);
+   const e=h.forearm.getWorldPosition(v3()),s=h.upper.getWorldPosition(v3());
+   const w=h.forearm.parent.localToWorld(h.wrist.clone());
+   check(Math.abs(s.distanceTo(e)/.302-w.distanceTo(e)/.256)<.0001,a.name);
+   return mm(n.dot(f.point.clone().sub(o.point)))
+  });
+  const b=new THREE.Box3();keepsake.traverseVisible(o=>{if(o.isMesh&&!o.material.transparent)b.expandByObject(o,true)});
+  const baseMM=mm(b.min.y);
+  check(i===3?baseMM===0:baseMM>900,a.name);
+  result.push({actor:a.name,prop:keepsake.name,gapMM,baseMM})
+ }
+ for(const book of [closedRoster08(0,1,0,rig),prop(6,0,1,0,rig,6)]){
+  const base=new THREE.Box3().setFromObject(book,true).min.y;
+  const pen=new THREE.Box3().setFromObject(book.userData.pen,true).min.y;
+  check(Math.abs(base-1)<.0001&&Math.abs(pen-1-(book.userData.closed?.0268:.0148))<.0002,'点名册与红笔')
+ }
+ rig.visible=false;
  return result
 }

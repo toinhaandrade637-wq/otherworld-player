@@ -27,67 +27,185 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;margin-top:18px}figure{margin:0}figcaption{margin-top:8px}figcaption strong{font-weight:550;color:#fff;margin-right:12px}
 @media(max-width:840px){section{grid-template-columns:1fr;gap:12px}aside{padding:10px 0;border:0}aside h3{display:inline;margin-left:10px;font-size:18px}button{padding:8px 10px}h1{margin-top:25px}}
 @media(max-width:620px){.grid{grid-template-columns:1fr;gap:14px}nav{display:grid;grid-template-columns:1fr 1fr}#frame span{top:6px;left:6px;font-size:11px}#frame #right{right:6px}p,figcaption{font-size:14px}}
+#plan{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #31434a;padding:18px;background:#14242a;margin:24px 0 40px}
+#layout{display:block;width:100%;max-height:670px;background:#101d23}.tabs{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));margin:9px 0 20px}
+#roles{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{padding:9px 6px;border-radius:5px}
+.chooser{padding:8px 12px}.fine{font-size:13px;color:#a0b3b9;margin-top:18px}.play{display:inline-block;color:#ffce9d;font-size:15px;margin:14px 18px 6px 0}
+@media(max-width:760px){h1{font-size:clamp(19px,6.35vw,28px);text-wrap:balance}#plan{grid-template-columns:minmax(0,1fr);padding:9px}.chooser{padding:5px}#layout{max-height:56vh}header{gap:6px}}
 </style>
 </head>
 <body>
-<header><b>EP08　/　人间　R3</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
+<header><b>EP08　/　人间　R4</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
 <main>
-<h1>第零号世界 · 镜头对照</h1>
-<p>拖动分隔线，对照同一机位下的两次渲染。也可点一下画面，再用方向键调整。</p>
-<nav aria-label="对照镜头"><button aria-pressed="true">客舱 · 前后版</button><button aria-pressed="false">云站 · 前后版</button><button aria-pressed="false">教室 · 前后版</button><button aria-pressed="false">云站 · 灰模</button><button aria-pressed="false">教室 · 灰模</button><button aria-pressed="false">无人城 · R2</button></nav>
+<h1>第零号世界 · 两次回到教室</h1>
+<p>黑板留在讲台后，归途门在教室另一头。拖动分隔线核对两次返回的布置。<br><a class="play" href="#routes">按人查看走位 ↓</a><a class="play" href="./index.html?v=4&amp;take=class">单独试排教室 ↗</a></p>
+<nav aria-label="对照镜头"><button aria-pressed="true">日夜 · 教室</button><button aria-pressed="false">入座 · 群像</button><button aria-pressed="false">后墙 · 六门</button><button aria-pressed="false">讲台 · 名册</button><button aria-pressed="false">前后版本</button><button aria-pressed="false">灰模 · 材质</button></nav>
 <section>
 <div id="frame">
-<img id="after" src="stills/carriage.webp?v=3" alt="R3 六座空列车">
-<img id="before" src="stills/carriage-before.webp?v=3" alt="R2 空列车">
-<span id="left">R2</span><span id="right">R3</span><i id="bar" aria-hidden="true"></i>
+<img id="after" src="stills/blackboard.webp?v=4" alt="第一次回到教室">
+<img id="before" src="stills/classroom.webp?v=4" alt="日间教室">
+<span id="left">日间勘景</span><span id="right">第一次返回</span><i id="bar" aria-hidden="true"></i>
 <input type="range" min="0" max="100" value="36" aria-label="左侧画面占比">
 </div>
-<aside aria-live="polite"><small id="num">01 / 06</small><h3 id="title">三张白座，三张橙座</h3>
-<p id="copy">沿中间过道看过去。车厢换成弧形端窗和分层软座，座面离地 46.3 厘米。中门的可通行宽度为 1.86 米，过渡板的防滑条凸起 9 毫米。</p>
-<a href="./index.html?v=3">打开三维场景 ↗</a></aside>
-</section>
+<aside aria-live="polite"><small id="num">01 / 06</small><h3 id="title">同一间教室，两个时刻</h3>
+<p id="copy">勘景时的书、杯子和笔在剧情开始时撤走。第一次返回是夜晚，黑板给出选择，讲台上还没有点名册。</p>
+<a href="./index.html?v=4&amp;take=class">从第一次返回开始 ↗</a></aside></section>
+<h2 id="routes">从哪一张椅子，到哪一扇门</h2>
+<p>选人，再选动作。图上方是黑板，朝下走到教室后方的门区。面朝六门时，林序的门在左手边。</p>
+<section id="plan">
+<svg id="layout" xmlns="http://www.w3.org/2000/svg" viewBox="-745 -628 1490 1650" role="img" aria-label="教室实测寻路图，方格边长一米">
+<defs>
+ <pattern id="meter" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#486169" stroke-width="2"/></pattern>
+ <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffbd78"/></marker>
+</defs>
+<path id="shell" d="M-495 -514H495V437H687V856H-687V437H-495Z" fill="#20343c" stroke="#a9bfc2" stroke-width="8" stroke-linejoin="round"/>
+
+<path d="M-495 -514H495V437H687V856H-687V437H-495Z" fill="url(#meter)"/>
+<path d="M-263 -505H263" stroke="#bed3d9" stroke-width="14"/>
+<rect x="-84" y="-303" width="168" height="74" rx="10" fill="#d7dcd9"/>
+<g text-anchor="middle" fill="#ced9d9" font-size="41" font-weight="500">
+ <text y="-555">黑板</text><text y="-254" fill="#15212a" font-size="35">讲台</text>
+ <text x="-610" y="-50" transform="rotate(-90 -610 -50)" fill="#adc2c9">云海侧窗</text>
+ <text x="610" y="-50" transform="rotate(90 610 -50)" fill="#adc2c9">玻璃外廊</text>
+ <text y="514" fill="#8ba3a8" font-size="38" letter-spacing="8">归途门区</text>
+ <text x="-532" y="600" font-size="32">1 m</text>
+ <path d="M-582 623V641H-482V623" fill="none" stroke="#b8c9cc" stroke-width="4"/>
+</g>
+<g id="seating"></g>
+<g id="course"></g>
+</svg>
+<div class="chooser">
+<b>01　/　人物</b><div id="roles" class="tabs"></div>
+<b>02　/　动作</b><div id="beats" class="tabs"></div>
+<div aria-live="polite"><h3 id="pathTitle"></h3><p id="pathText"></p></div>
+<p class="fine">选用六人离开、全员邀请的排演。白点为起步位置，金线为行走轨迹。选择、重聚和签名之间保留分场剪辑。尺寸单位为米。</p>
+<a class="play" href="./index.html?v=4&amp;take=class">进入教室试排　↗</a>
+</div></section>
+<script>
+(()=>{
+ const points={"choice0":[[-3.626,0.273],[-3.496,-1.027],[-2.58,-1.527]],"choice1":[[1.046,0.273],[0.916,-1.027],[0,-1.527]],"choice2":[[3.626,0.273],[3.496,-1.027],[2.58,-1.527]],"choice3":[[-3.626,2.693],[-3.496,1.393],[-2.58,0.893]],"choice4":[[1.046,2.693],[0.916,1.393],[0,0.893]],"choice5":[[3.626,2.693],[3.496,1.393],[2.58,0.893]],"unseal0":[[4.77,6.52],[1.65,3.14],[1.39,-0.37],[0,-1.917]],"invite3":[[-1.27,-1.32],[0,-1.917]],"yieldPen3":[[0,-1.917],[-1.27,-1.32]],"invite1":[[2.55,-1.39],[1.9,-1.91],[0,-1.917]],"yieldPen1":[[0,-1.917],[1.56,-1.917],[2.55,-1.39]],"invite4":[[-2.55,-1.39],[-1.9,-1.91],[0,-1.917]],"yieldPen4":[[0,-1.917],[-1.56,-1.917],[-2.55,-1.39]],"invite5":[[-3.82,-1.59],[-3.3,-1.72],[-2.65,-2.11],[-2.39,-2.11],[0,-1.917]],"yieldPen5":[[0,-1.917],[-1.82,-2.047],[-2.34,-2.177],[-3.82,-1.59]],"invite2":[[1.27,-1.32],[0,-1.917]],"yieldPen2":[[0,-1.917],[1.27,-1.32]],"invite0":[[3.82,-1.59],[3.3,-1.72],[2.65,-2.11],[0,-1.917]],"yieldPen0":[[0,-1.917],[2.08,-2.047],[2.6,-2.047],[3.82,-1.59]],"offer2":[[1.27,-1.32],[0,-1.917]],"sensor0":[[3.82,-1.59],[3.82,0.75],[5.43,7.76]],"open0":[[5.43,7.76]],"open1":[[2.55,-1.39],[3.2,-1.13],[3.46,-1],[3.46,3.03],[3.13,7.76]],"open2":[[1.27,-1.32],[0.83,7.76]],"open3":[[-1.27,-1.32],[-1.47,7.76]],"open4":[[-2.55,-1.39],[-2.03,-1.13],[-1.64,-1],[-1.64,3.03],[-3.77,7.76]],"open5":[[-3.82,-1.59],[-3.82,2.57],[-6.07,7.76]],"pass0":[[5.43,7.76],[5.75,7.76],[5.75,9.450000000000001]],"pass1":[[3.13,7.76],[3.45,7.76],[3.45,9.450000000000001]],"pass2":[[0.83,7.76],[1.15,7.76],[1.15,9.450000000000001]],"pass3":[[-1.47,7.76],[-1.15,7.76],[-1.15,9.450000000000001]],"pass4":[[-3.77,7.76],[-3.45,7.76],[-3.45,9.450000000000001]],"pass5":[[-6.07,7.76],[-5.75,7.76],[-5.75,9.450000000000001]],"teacher6":[[1.38,-3.253],[0.18,-3.408]]},roles=['林序','阿野','陈默','周之之','程希','纪衡'],items=['洗净的碗','父亲的水瓶','署名作品页','空行李箱','剪开内衬的外套','空白日历'];
+ const labels=['椅侧出发','到讲台签名','签完让位','走向门把','回望后过门','林序翻册','陈默递册','徐主任的选择'];
+ const $=k=>document.getElementById(k),svg=(tag,props,t='')=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in props)node.setAttribute(k,props[k]);node.textContent=t;return node};
+ let index=0,step=3;
+ function controls(container,list,choose){list.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{choose(i);display()};$(container).append(b)})}
+ controls('roles',roles,i=>{index=i;if(step>=5)step=3});
+ controls('beats',labels,i=>{step=i;if(i===5)index=0;if(i===6)index=2;if(i===7)index=6;if(i<5&&index===6)index=0});
+ function display(){
+  const i=index,k=step;
+  for(const [name,n] of [['roles',i],['beats',k]])[...$(name).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===n?'true':'false'));
+  const seats=$('seating'),line=$('course');seats.replaceChildren();line.replaceChildren();
+  for(let j=0;j<6;j++){
+   const x=258*(j%3-1),y=j<3?-40:202,u=575-230*j,c=i===j?'#ffce95':'#b2c6cc';
+   seats.append(svg('rect',{x:x-62,y:y-32,width:124,height:64,rx:8,fill:c}),svg('rect',{x:x-26,y:y+45,width:52,height:46,rx:13,fill:c}),svg('text',{x,y:y+11,'text-anchor':'middle',fill:'#182832','font-size':32},roles[j]));
+   seats.append(svg('rect',{x:u-58,y:842,width:116,height:25,fill:k===0?'#59747b':c}),svg('text',{x:u,y:809,'text-anchor':'middle',fill:c,'font-size':36},k===0?'':roles[j]))
+  }
+  let group=['choice','invite','yieldPen',i===0?'sensor':'open','pass','unseal','offer','teacher'][k];
+  const path=points[group+i],metres=path.reduce((d,a,t)=>d+(t?Math.hypot(a[0]-path[t-1][0],a[1]-path[t-1][1]):0),0);
+  for(const [stroke,w] of [['#14232a',20],['#ffbd78',10]])line.append(svg('polyline',{points:path.map(([x,z])=>[x*100,z*100].join(',')).join(' '),stroke,fill:'none','stroke-width':w,'stroke-linejoin':'round','marker-end':w===10?'url(#arrow)':''}));
+  line.append(svg('circle',{cx:path[0][0]*100,cy:path[0][1]*100,r:15,fill:'#fff',stroke:'#16333b','stroke-width':5}));
+  const who=roles[i]||'徐主任',order=[6,2,5,1,3,4][i];
+  $('pathTitle').textContent=who+'　·　'+metres.toFixed(2)+' m';
+  $('pathText').textContent=['从椅子旁起身，绕到课桌前，由本人选择去留。这时后墙只有门缝。','第 '+order+' 位落笔。先走到名册前，再选择是否留下记号。','退至讲台侧边，留出下一人的操作位置。','带回'+items[i]+'。穿过课桌间的通道，亲自操作门把。','所有离开者开门后停下，回望老师。转身走过自己的门槛，门随即关闭。','六人重聚。林序从门区走到讲台，翻开竹条点名册，把红笔交给周之之。','最后一个记号落下，陈默把名册推向徐主任。','第七位没有独立的门。老师从黑板前走到讲台背面，独自决定是否答到。'][k]
+ }
+ display()
+})();
+</script>
+
+<h2>第二次返回</h2>
+<p>从桌边望向六扇门，再从门口回望徐主任。打开和通过分成两次操作，回望发生在两者之间。</p>
+<div class="grid">
+<figure><a href="stills/return.webp?v=4"><img src="stills/return.webp?v=4" alt="六物与七人"></a><figcaption><strong>六物与七人</strong>六个人各自带回告别时的物品，中间留给没有门的徐主任。</figcaption></figure><figure><a href="stills/doors.webp?v=4"><img src="stills/doors.webp?v=4" alt="六门打开"></a><figcaption><strong>六门打开</strong>从门口能看见毕业当天的现实地点。此处收起群像，以便检查门洞。</figcaption></figure><figure><a href="stills/reverse.webp?v=4"><img src="stills/reverse.webp?v=4" alt="门前回望"></a><figcaption><strong>门前回望</strong>徐主任留在黑板前。学生依次走过自己的门槛。</figcaption></figure><figure><a href="stills/teacher.webp?v=4"><img src="stills/teacher.webp?v=4" alt="只剩徐主任"></a><figcaption><strong>只剩徐主任</strong>原来的字被擦去。六个记号仅表示邀请，由她亲自回答。</figcaption></figure>
+</div>
 <h2>云端建筑与归途门</h2>
 <p>从「场景」里选择「云端建筑」，可切换三个外景机位。塔翼外景独立供勘景使用。剧本仍经无人城进入六段生活，归途门在六人作出选择后出现。</p>
 <div class="grid">
 <figure><a href="stills/pavilion.webp"><img src="stills/pavilion.webp" alt="云海上方的站房和白色塔翼"></a><figcaption><strong>云端全景</strong>从挑出的站台沿玻璃立面看到塔翼。</figcaption></figure>
 <figure><a href="stills/keys.webp"><img src="stills/keys.webp" alt="站台长椅上的钥匙"></a><figcaption><strong>长椅</strong>钥匙的放置点高 45.1 厘米，与座面取样高度相差不到 1 毫米。</figcaption></figure>
-<figure><a href="stills/classroom.webp?v=3"><img src="stills/classroom.webp?v=3" alt="云上教室的六套桌椅和讲台"></a><figcaption><strong>白天 · 比例</strong>课桌高 76.9 厘米，椅面高 46.1 厘米。两条主过道各宽 1.34 米。</figcaption></figure>
+<figure><a href="stills/classroom.webp?v=4"><img src="stills/classroom.webp?v=4" alt="云上教室的六套桌椅和讲台"></a><figcaption><strong>白天 · 比例</strong>课桌高 76.9 厘米，椅面高 46.1 厘米。两条主过道各宽 1.34 米。</figcaption></figure>
 <figure><a href="stills/hall.webp"><img src="stills/hall.webp" alt="夜间教室内六扇银色的归途门"></a><figcaption><strong>夜间 · 净空</strong>六门内宽各约 1.15 米。按把手转开后的最窄位置，将通行宽度限制在 1.052 米。</figcaption></figure>
 </div>
 <h2>生活里的动作</h2>
-<p>下方保留 R2 的剧情动作与结局截帧，供对照调度。点图可查看原尺寸。</p>
+<p>下方保留 R2 的动作截帧，供对照调度。点图可查看原尺寸。</p>
 <div class="grid">
 <figure><a href="stills/water.webp"><img src="stills/water.webp" alt="父子在终点线旁传递水瓶"></a><figcaption><strong>阿野 · 跑道</strong>第一次越线，从父亲手里接过水瓶。</figcaption></figure>
 <figure><a href="stills/soup.webp"><img src="stills/soup.webp" alt="房门外父母各端着一碗汤"></a><figcaption><strong>周之之 · 门口</strong>门打开后，两碗热汤一起出现。</figcaption></figure>
 <figure><a href="stills/lining.webp"><img src="stills/lining.webp" alt="黑色外套中露出红色内衬"></a><figcaption><strong>程希 · 工台</strong>第一次剪开，沿缝线看露出的内衬。</figcaption></figure>
-<figure><a href="stills/register.webp"><img src="stills/register.webp" alt="有竹条包边的点名册，旁边放着红笔和钥匙"></a><figcaption><strong>六人 · 讲台</strong>轮到谁，谁就从自己的座位走到点名册前。</figcaption></figure>
 <figure><a href="stills/ink.webp"><img src="stills/ink.webp" alt="日历格内写了红色的空着"></a><figcaption><strong>纪衡 · 落笔</strong>写下「空着」后约 0.8 秒。</figcaption></figure>
 <figure><a href="stills/calendar.webp"><img src="stills/calendar.webp" alt="同一格内红字已经消失"></a><figcaption><strong>纪衡 · 褪字</strong>约 2.4 秒，同一格里已看不到墨迹。</figcaption></figure>
-</div>
-<h2>归途与毕业</h2>
-<div class="grid">
-<figure><a href="stills/doors.webp"><img src="stills/doors.webp" alt="夜间教室里的归途门与等候的同学"></a><figcaption><strong>归途门</strong>打开和跨过分两步进行。每人只能通过自己的门。</figcaption></figure>
-<figure><a href="stills/campus.webp"><img src="stills/campus.webp" alt="校园里落下的学士帽和六名毕业生"></a><figcaption><strong>毕业校园</strong>六人离开后，排演从合影延续到走出校门。</figcaption></figure>
 </div>
 </main>
 <footer><a href="https://github.com/toinhaandrade637-wq/otherworld-player/tree/main/episodes/ep08">分场说明与实测记录 ↗</a><a href="../../#ep08">进入在线制作台 ↗</a></footer>
 <script>
 const el=id=>document.getElementById(id),slider=document.querySelector('input');
 const shots=[
- ['carriage',el('title').textContent,el('copy').textContent,'客舱','R2','R3'],
- ['station','站台与接驳板','看弧形窗面、窗框密封条和座面的光。门扇先外移再滑开，人物通过接驳板下车。','车站','R2','R3'],
- ['classroom','走到讲台前','窗光从左侧进入。桌腿、椅背与讲台都能看到连续曲面。实际排演时按座位依次走到点名册前，再退回原位。','教室','R2','R3'],
- ['station','从结构看到材质','同一镜位下比较弧顶、候车椅和窗框。灰模隐藏透明窗、屏幕与地面反射。','云站','灰模','材质'],
- ['classroom','课桌与座位','对照桌面下的承托、落地支脚、座椅曲面以及两侧窗框。','教室','灰模','材质'],
- ['street','无人城入口 · 上轮记录','R1.1 的入口亮面遮挡了门后景象。R2 让六扇门能看到各自的生活片段。两张均为历史版本。','无人城','R1.1','R2']
+ [
+  "classroom",
+  "blackboard",
+  "同一间教室，两个时刻",
+  "勘景时的书、杯子和笔在剧情开始时撤走。第一次返回是夜晚，黑板给出选择，讲台上还没有点名册。",
+  "教室",
+  "日间勘景",
+  "第一次返回",
+  "日夜 · 教室"
+ ],
+ [
+  "blackboard",
+  "first",
+  "谁在自己的位置上",
+  "六人面向黑板。选中一位，视角会从全景切到本人椅侧，再沿桌边走到操作位置。",
+  "教室",
+  "空景",
+  "群像",
+  "入座 · 群像"
+ ],
+ [
+  "seams",
+  "hall",
+  "转身看向后墙",
+  "先是六道缝。六人都做完选择，归途区才有能开启的门扇和把手。徐主任没有第七扇门。",
+  "门区",
+  "第一次返回",
+  "第二次返回",
+  "后墙 · 六门"
+ ],
+ [
+  "closed",
+  "register",
+  "红笔压在封面上",
+  "林序翻开竹条点名册，周之之先落笔，林序最后。第七行只有六个确认记号，徐主任仍然可以拒绝。",
+  "点名册",
+  "重聚",
+  "六人确认后",
+  "讲台 · 名册"
+ ],
+ [
+  "classroom-before",
+  "comparison",
+  "同一机位核对比例",
+  "固定旧镜头的位置、朝向和视角。新教室收窄两侧，重做弧形桌脚、座面和玻璃外廊。新版全景另选机位，收进近排椅脚。",
+  "日间教室",
+  "R3",
+  "R4",
+  "前后版本"
+ ],
+ [
+  "classroom-gray",
+  "classroom",
+  "弧形支脚怎样落地",
+  "同一机位比较结构和材质。灰模关闭透明玻璃与倒影，前后两排沿两条纵向通道相连。",
+  "教室",
+  "灰模",
+  "材质",
+  "灰模 · 材质"
+ ]
 ];
 function split(){el('frame').style.setProperty('--cut',slider.value+'%');slider.setAttribute('aria-valuetext','左侧占 '+slider.value+'%')}
 slider.addEventListener('input',split);split();
 const buttons=document.querySelectorAll('nav button');
 buttons.forEach((button,i)=>button.addEventListener('click',()=>{
- const [name,title,copy,scene,left,right]=shots[i];
+ const [prior,name,title,copy,scene,left,right]=shots[i];
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- el('after').src='stills/'+name+'.webp?v=3';el('before').src='stills/'+name+(left==='灰模'?'-gray':'-before')+'.webp?v=3';
+ el('after').src='stills/'+name+'.webp?v=4';el('before').src='stills/'+prior+'.webp?v=4';
  el('left').textContent=left;el('right').textContent=right;
  el('before').alt=scene+' · '+el('left').textContent;el('after').alt=scene+' · '+el('right').textContent;
  el('num').textContent='0'+(i+1)+' / 06';el('title').textContent=title;el('copy').textContent=copy;

@@ -6,13 +6,25 @@ function rehearse(path='script'){
  preview=null;story=opening08();blocking=false;classCast=path==='script'||path==='rule';buildWorld();
  for(let k=0;k<149;k++){
   elapsed=3;moves.forEach(f=>f(elapsed,.016));
-  let {act,who,phase}=story,cmd=({arrival:'begin',cut:'next',record:'next',closing:'next',choice:path==='stay'||(path==='mixed'&&who%2)?'stay':'leave',invite:path==='mixed'&&who===4?'decline':'sign',teacher:path==='rule'?'answer':'wait',observation:'elapsed'})[act]||'use';
+  let {act,who,phase}=story,cmd=({arrival:'begin',cut:'next',record:'next',assemble:'next',lookback:'next',closing:'next',choice:path==='stay'||(path==='mixed'&&who%2)?'stay':'leave',invite:path==='mixed'&&who===4?'decline':'sign',teacher:path==='rule'?'answer':'wait',observation:'elapsed'})[act]||'use';
   if(act==='end')return trace;
   if(act==='observation'){
    check(roomID==='watch'&&story.exited===7,'observation eligibility');
    check(!issue('elapsed'),'premature observation');
    observe=179.999;check(!issue('elapsed'),'premature observation at boundary');observe=180
   }
+  if(act==='choice'){
+   const [x,z]=layout.desks[who];
+   check(Math.abs(feet.z-z-.673)<.002&&Math.abs(Math.abs(feet.x-x)-1.046)<.002,'wrong chair-side start')
+  }
+  if(act==='choice')check(!layout.bays&&layout.rosterStatus==='absent'&&story.returned.length===0,'premature prop or handle');
+  if(act==='cut'&&phase===4)check(shot===layout.nightShot&&!focusPoint,'missing night threshold');
+  if(act==='assemble'){
+   check(layout.bays&&layout.rosterStatus==='closed','register open on arrival');
+   if(classCast)check(layout.players.length===6&&layout.players.every(x=>!!x.object.userData.keepsake===story.returned.includes(x.j)),'wrong keepsake')
+  }
+  if(act==='lookback')check(!story.passed.length&&layout.doorPivots.every((o,j)=>Math.abs(o.rotation.y-(story.choices[j]==='leave'?PI/2:0))<.0001),'door sequence');
+  if(act==='teacher')check(!layout.players.length&&layout.doorPivots.every(o=>!o.rotation.y),'student stayed in empty classroom');
   const row={act,who,phase,cmd,m:0};trace.push(row);
   if(storyStep(story,cmd,(who+1)%7)!==null)fail('wrong actor');
   function trackSchool(dt){
@@ -30,7 +42,8 @@ function rehearse(path='script'){
   if(liveActs.includes(act)){
    let start={...feet};
    row.start=[+feet.x.toFixed(3),+feet.z.toFixed(3)];
-   if(act==='pass')check(Math.abs(feet.x-doorX[who])<.65&&feet.z< -4,'another actor inherited this door');
+   if(act==='pass')check(Math.abs(feet.x-doorX[who])<.65&&feet.z>returnZ08-1.2,'another actor inherited this door');
+   if(act==='unseal')check(Math.abs(feet.x-gatherX08[0])<.01&&Math.abs(feet.z-6.52)<.01,'Lin lost his return position');
    if(act==='invite')check(!nearby(),'signing from previous actor');
    if(act==='campus')check(who===0,'wrong role on campus');
    if(!nearby())test(!issue(cmd),'remote access');
@@ -72,8 +85,8 @@ function testGates08(){
   story={...opening08(),act:'pass',who:owner,choices:names08.map((_,i)=>i===owner?'leave':'stay'),doors:names08.map((_,i)=>i===owner),fresh:owner};
   buildWorld();
   for(let i=0;i<6;i++){
-   elapsed=1.10;check(!stands(doorX[i],-5.41,true),'early return');
-   elapsed=1.2;check(!stands(doorX[i],-5.41)&&stands(doorX[i],-5.41,true)===(i===owner),'wrong return door')
+   elapsed=1.10;check(!stands(doorX[i],returnZ08+.12,true),'early return');
+   elapsed=1.2;check(!stands(doorX[i],returnZ08+.12)&&stands(doorX[i],returnZ08+.12,true)===(i===owner),'wrong return door')
   }
  }
  story.act='teacher';story.who=6;buildWorld();check(layout.shots.every(a=>a.slice(1).every(Number.isFinite)),'invalid teacher shot');

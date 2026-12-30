@@ -1,19 +1,40 @@
-// Six places and six unlabelled door bays. All apertures use the same floor datum.
-const doorX=[-5.75,-3.45,-1.15,1.15,3.45,5.75];
+// One continuous room. The board and lectern face +Z. The opposite wall hosts the six homeward doors.
+const doorX=[5.75,3.45,1.15,-1.15,-3.45,-5.75],returnZ08=8.56;
+const gatherX08=[4.77,2.91,1.083,-1.083,-2.91,-4.77];
+const classSpots08=[[3.82,-1.59],[2.55,-1.39],[1.27,-1.32],[-1.27,-1.32],[-2.55,-1.39],[-3.82,-1.59]];
+function keepBlock08(j,x,z,yaw){
+ if(j===3)return;
+ const [cx,w,front,back]=[
+ [0,.164,.402,.196],[-.166,.149,.379,.184],[0,.254,.303,.181],null,[0,.49,.463,.137],[0,.31,.35,.192]
+ ][j];
+ const cz=(front+back)*.5,d=front-back,c=Math.cos(yaw),s=Math.sin(yaw);
+ block(x+c*cx+s*cz,z-s*cx+c*cz,Math.abs(c*w)+Math.abs(s*d),Math.abs(s*w)+Math.abs(c*d));
+}
 function classroom(state,preview=false,blocking=false){
- const {who=0,act='choice',marks=[],doors=[],choices=[],passed=[]}=state,
-  closing=['teacher','withdraw','closing','observation','end'].includes(act),
-  day=preview&&state.day,showDoors=preview?!day:choices.filter(Boolean).length===6;
- // At the first return the joints are visible. Door hardware only appears after all six choices.
+ const {who=0,act='choice',marks=[],doors=[],choices=[],passed=[],returned=[]}=state;
+ const day=preview&&state.day,first=act==='choice'||preview&&state.first;
+ const showDoors=!day&&!first&&choices.filter(Boolean).length===6;
+ const closing=['teacher','withdraw','closing','observation','end'].includes(act);
+ const gathering=['assemble','record','unseal'].includes(act)||preview&&showDoors;
+ const signing=['invite','yieldPen','offer'].includes(act);
  const seats=[[-2.58,-.40],[0,-.40],[2.58,-.40],[-2.58,2.02],[0,2.02],[2.58,2.02]];
- const lastShot=preview?(day?['弧背课椅',-3.64,1.06,3.12,-2.21,.69,2.16]:['六扇归途门',0,blocking?1.69:1.49,2.61,0,1.64,-5.23]):
-  who===6?['第七行',.1,1.47,-2.27,.1,1,-2.56]:['个人门位',doorX[who]-.34,1.48,-3.14,doorX[who],1.13,-5.2];
- room({bounds:[-7.05,7.05,-5.18,5.66],start:[-1.8,1.6,4.99,0,1.85,-4.9],shots:[
-  ['教室全景',-1.46,1.63,5.536,.32,1.492,-4.95],['六个座位',5.68,2.117,4.021,-.952,.984,.271],
-  ['讲台反打',.7,1.65,-4.32,.18,1.13,1.39],[showDoors?'红笔与点名册':'讲台',.04,1.481,-2.23,0,1,-2.67],
-  ['第七个位置',-2.07,1.44,.144,1.03,1.82,-3.335],lastShot
- ],sky:day?'day':'night',sun:day?[-14,4.75,-5]:[-10,5,-2],span:19,ambient:day?.82:1.02,intensity:day?4.05:1.32});
- layout.desks=seats;
+ const at=doorX[who]??0;
+ room({bounds:[-6.87,6.87,-5.13,returnZ08-.13],start:[-1.28,1.6,3.86,-.25,1.85,-4.9],shots:[
+  ['教室全景',-.41,1.52,6.23,.415,1.455,-5.12,60],
+  ['六张课桌',4.53,2.21,3.94,-.9,.95,.25,58],
+  ['从讲台看门区',.06,1.63,-3.8,.04,1.28,6.44,53],
+  [showDoors?'竹条点名册':'讲台',.072,1.576,-2.293,.04,1,-2.675,37],
+  ['黑板与讲台',-1.49,1.52,.442,.19,1.94,-4.06,58],
+  [showDoors?'归途门正面':'后墙与接缝',0,1.58,.842,0,1.46,returnZ08,56],
+  ['第七个位置',.017,1.66,.524,.01,1.14,6.36,61],
+  ['回望徐主任',.03,1.54,7.93,.036,1.64,-3.6,38],
+  ['从窗边看两区',-4.28,1.57,-1.04,.32,1.242,4.64,65],
+  [showDoors?'门把与感应光':'窗边座位',...(showDoors?[at+.41,1.38,7.622,at-.3,1.04,8.5,47]:[-3.61,1.059,3.32,-2.35,.69,2.15,53])],
+  ['课桌通道',1.29,1.60,3.65,.34,1.413,-4.99,65],
+  ['讲台侧面',3.85,1.48,-.56,0,1.09,-2.75,51]
+ ],sky:day?'day':'night',sun:day?[-14,5.7,-5]:[-10,5,-2],span:22,ambient:day?.82:1.02,intensity:day?4.05:1.32});
+ layout.desks=seats;layout.bays=showDoors;layout.floorMirrorEnd=returnZ08-.15;
+ layout.board=[0,2.39,-4.999];layout.rosterStatus='absent';layout.players=[];layout.doorPivots=[];
  scene.backgroundIntensity=day?1.27:.973;
  scene.environmentIntensity=day?.76:.46;
  if(day)scene.fog=new THREE.FogExp2('#fff4e8',.018);
@@ -33,146 +54,128 @@ function classroom(state,preview=false,blocking=false){
   if(top)plane.rotation.z=PI;
   return plane;
  }
- // Suspended diffusers and rounded recessed ceiling coffers.
- box(0,4.642,.24,15.2,.38,12.31,white,.165);
- box(0,4.348,.22,.832,.21,11.16,pearl,.096);
+ function rounded(slot,x,y,w,h,r){
+  const l=x-w/2,b=y-h/2,R=x+w/2,t=y+h/2;
+  slot.moveTo(l+r,b);slot.lineTo(R-r,b);slot.quadraticCurveTo(R,b,R,b+r);
+  slot.lineTo(R,t-r);slot.quadraticCurveTo(R,t,R-r,t);slot.lineTo(l+r,t);
+  slot.quadraticCurveTo(l,t,l,t-r);slot.lineTo(l,b+r);slot.quadraticCurveTo(l,b,l+r,b)
+ }
+
+ studio08(day,seats,white,alloy,pale,pearl,seal,edge,porous,wallFalloff,rounded);
+ // Glazed teaching bay opens directly into a wider, enclosed return gallery.
+ const slab=matOf('concrete').clone();slab.map=limestone08();slab.color.set(0xe0dcd4);slab.normalScale.setScalar(.17);slab.roughness=.48;
+ box(0,-.11,6.49,14.4,.17,4.27,pale,.023);
+ for(let i=-4;i<=4;i++)for(let j=0;j<3;j++)box(i*1.59,-.026,5.06+j*1.4,1.587,.052,1.397,slab,.003);
+ box(0,.002,4.369,10.47,.005,.029,edge);
+ box(0,4.535,6.48,14.6,.294,4.29,pearl,.066);
+ box(0,4.213,4.383,14.17,.36,.197,porous,.079);
+ box(0,4.012,4.43,9.273,.027,.031,'glow');
+ box(0,4.36,6.423,12.66,.11,3.792,white,.036);
+ box(0,4.28,6.423,12.41,.05,3.548,'glow',.023);
  for(const side of [-1,1]){
-  surface08(20,2,(u,v)=>{
-   const ang=u*PI/2;
-   return [side*(5.17+1.87*Math.sin(ang)),3.465+.96*Math.cos(ang),v*11.08-5.31]
-  },porous);
-  for(const [s,x] of [[-1,.693],[1,5.124]]){
-   box(side*x,4.406,.09,.205,.11,9.67,pearl,.054);
-   box(side*(x-s*.075),4.408,.09,.036,.025,9.153,'glow',.012)
-  }
-  for(const end of [-1,1]){
-   const z=.09+end*4.606;
-   box(2.904*side,4.399,z,4.567,.113,.251,pearl,.057);
-   box(2.904*side,4.366,z-end*.113,4.303,.029,.045,'glow',.014);
-   for(const [s,x] of [[-1,.693],[1,5.124]]){
-    const curve=r=>Array.from({length:12},(_,k)=>[side*(x+s*(Math.sin(k*PI/22)*r-.552)),4.365,z+end*(Math.cos(k*PI/22)*r-.552)]);
-    path08(curve(.527),.04,white);path08(curve(.478),.014,'glow')
-   }
-  }
-  for(let i=0;i<3;i++){
-   const a=group(2.61*side,3.692,(i-1)*3.03-.09);
-   for(const j of [-1,1]){
-    cyl(0,.41,j*.595,.006,.697,edge,.006,a);
-    cyl(0,.748,j*.595,.047,.023,pearl,.047,a)
-   }
-   box(0,.05,0,.569,.081,1.791,pearl,.04,a);
-   box(0,.027,0,.562,.019,1.772,edge,.009,a);
-   box(0,.009,0,.497,.025,1.706,'glow',.012,a);
-   if(!day)light(2.61*side,3.55,(i-1)*3.03-.09,'#ffeed6',7.2,8.7)
-  }
+  box(side*7.027,2.2,6.477,.21,4.411,4.45,porous,.033);
+  box(side*6.901,.05,6.48,.049,.1,4.31,edge,.013);
+  box(side*6.04,2.2,4.369,1.93,4.424,.211,porous,.086);
+  box(side*5.073,2.187,4.351,.218,4.37,.31,edge,.072);
+  block(side*6.042,4.37,2.17,.309);
+  // A narrow metallic expansion joint separates the two pours.
+  for(const z of [4.585,8.236])box(side*6.908,2.2,z,.046,4.383,.014,edge);
+  light(side*3.27,3.71,6.215,0xfff3dd,day?5.7:13.84,7.4)
+ }
+ // Fixed front wall. No portal ever occupies the space behind the board.
+ box(0,2.218,-5.344,10.621,4.445,.233,porous,.045);
+ wallFalloff(0,.363,-5.209,10.2,.726,false,.147);
+ wallFalloff(0,3.99,-5.21,10.28,.801,true,.17);
+ box(0,.057,-5.178,10.42,.114,.088,edge,.013);
+ const by=2.39,bh=1.76,bw=5.19;
+ box(0,by,-5.12,bw+.158,bh+.143,.16,alloy,.041);
+ box(0,by,-5.033,bw+.061,bh+.061,.078,seal,.021);
+ box(0,by,-4.999,bw,bh,.035,blue,.016);
+ for(let j of [-1,1]){
+  box(j*(bw/2+.048),by,-4.987,.02,bh+.097,.042,edge,.009);
+  box(0,by+j*(bh/2+.045),-4.986,bw+.114,.021,.043,edge,.009)
+ }
+ box(0,by-bh*.5,-4.932,bw*.90,.033,.101,alloy,.011);
+ for(let k=0;k<3;k++)rod([.85+k*.096,by-bh*.5+.027,-4.909],[.921+k*.096,by-bh*.5+.027,-4.909],.008,k===1?'#e1aa87':'paper');
+
+ block(0,-5.04,4.72,.321);
+ const choiceWords='留下，或者离开。',question='第七位玩家，是否入场？';
+ const words=closing?(state.seventh?'到':state.invited?question:''):choiceWords;
+ if(!day){
+  if(act==='teacher'){
+   const former=panel(0,by,-4.97,4.82,.541,choiceWords,'#f4eee0',null);
+   former.material.depthWrite=false;
+   const prompt=words?panel(0,by,-4.964,4.82,.541,words,'#f7f0d8',null):null;
+   motion(t=>{
+    former.material.opacity=1-clamp(t/.87,0,1);
+    if(prompt){const u=clamp((t-.77)/.94,0,1);prompt.position.y=by-.51*(1-u);prompt.material.opacity=u}
+   },former)
+  }else if(words)panel(0,by,-4.971,4.82,.532,words,'#f4eee0',null);
+  if(closing&&state.invited&&!state.refused&&!state.seventh)box(0,1.928,-4.957,1.68,.014,.012,'glow')
  }
  if(day){
-  // Sun bounce from the window and spill from the pale limestone under the lectern.
-  light(-4.74,2.12,-2.90,'#fff2da',12.3,9.9);
-  light(-1.39,.59,-2.17,'#fff3d6',8.31,7.22);
-  light(4.46,3.61,-3.37,'#ecf5ff',4.23,6.53)
- }else light(0,3.88,-3.32,'#ffedd7',10.1,8);
- // Separate glass, gasket, reveal and sill. Thin clear panes keep the left-hand sky legible.
- const floor=matOf('concrete').clone();floor.map=null;floor.normalScale.setScalar(.14);
- floor.roughness=.476;floor.metalness=.068;floor.color.set(0xe2ded6);
- box(0,-.172,.2,15,.31,11.93,pale,.14);
- for(let i=-4;i<=4;i++)for(let j=-3;j<=3;j++)box(i*1.61,-.021,.22+j*1.60,1.607,.042,1.597,floor,.003);
- glazedFloor08(0,.2,13.78,10.825,.27);
- for(const side of [-1,1]){
-  const sheet=matOf('glass').clone();sheet.opacity=side===-1?.07:.38;sheet.color.set(0x9bb8c6);
-  function curve(t){return side*(7.128-.498*Math.pow(Math.abs(t*2-1),5))}
-  for(let k=0;k<=6;k++){
-   const z=-5.23+1.82*k,rail=Array.from({length:27},(_,i)=>[curve(i/26),i/26*4.46,z]);
-   path08(rail,k===0||k===6?.095:.025,edge);
-   if(k<6){
-    surface08(2,26,(s,t)=>[curve(t),4.46*t,z+1.82*s],sheet);
-    path08(rail.map(([x,y,p])=>[x-.019*side,y,p]),.012,seal)
+  const clock=group(0,3.824,-5.169);
+  cyl(0,0,0,.263,.081,edge,.263,clock).rotation.x=PI/2;
+  cyl(0,0,.042,.245,.006,white,.245,clock).rotation.x=PI/2;
+  for(let i=0;i<12;i++){
+   const a=i*PI/6;
+   box(.211*Math.sin(a),.211*Math.cos(a),.046,.011,.036,.003,seal,0,clock).rotation.z=-a
+  }
+  rod([0,0,.051],[.138,.109,.051],.006,seal,clock);
+  rod([0,0,.056],[-.103,.065,.056],.009,seal,clock);
+  cyl(0,0,.064,.016,.021,'brass',.016,clock).rotation.x=PI/2
+ }
+
+ // First visit is a shared choice. Only the second visit carries objects.
+ const active=!preview&&!['record','assemble','lookback','closing','end'].includes(act);
+ const held=showDoors&&!closing;
+ for(let j=0;j<6;j++){
+  const [dx,dz]=seats[j],chosen=choices[j],taking=chosen==='leave'&&returned.includes(j);
+  if(closing||passed.includes(j))continue;
+  if(active&&j===who){
+   // The reverse shot includes all six. Drop only the viewpoint body when walking.
+   if(blocking&&first){
+    layout.currentStudent=actor(j,dx,dz+.68,PI,'sit');
+    layout.currentStudent.userData.live=true
    }
+   continue
   }
-  block(side*6.98,.22,.92,11.46);
-  box(side*6.777,.081,.22,.554,.162,10.99,pearl,.078);
-  box(side*6.512,.036,.22,.031,.035,10.95,edge,.012)
- }
- box(0,2.22,5.785,13.06,4.44,.1,'glass');
- for(let x=-6;x<=6;x+=2)box(x,2.21,5.73,.042,4.42,.067,alloy);
- // A flared monocoque with a broad foot at floor level and a soft return under the worktop.
- function pedestal(p,height,width,depth,splay,offset){
-  const perimeter=(s,t)=>{
-   const a=2*PI*s, shape=k=>Math.sign(k)*Math.abs(k)**.8;
-   const u=.19+.45*(1-t)**7+.81*t**4;
-   return [shape(Math.cos(a))*width*u,height*t,shape(Math.sin(a))*depth*u+offset*Math.sin(t*PI)+splay*(1-t)]
-  };
-  surface08(36,20,perimeter,pearl,p);
-  cyl(0,.012,splay,.635*width,.022,edge,.613*width,p).scale.z=depth/width;
-  cyl(0,.027,splay,.623*width,.017,pearl,.555*width,p).scale.z=depth/width
- }
- function worktop(g,width,depth,h){
-  const top=cached(geoCache,'honed'+width,()=>{
-   const planar=new THREE.Shape();
-   rounded(planar,0,0,width-.023,depth-.023,.071);
-   const geom=new THREE.ExtrudeGeometry(planar,{depth:.03,curveSegments:6,bevelThickness:.011,bevelSize:.011,bevelSegments:3});
-   return geom.rotateX(-PI/2)
-  });
-  mesh(top,pearl,0,h-.041,0,g);
-  box(0,h-.054,0,width-.061,.011,depth-.058,edge,.005,g);
-  box(0,h-.071,0,width-.071,.03,depth-.067,white,.014,g)
- }
- function notebook(a,x,h,z,rotation){
-  const b=group(x,h,z,a);b.rotation.y=rotation;
-  box(0,.002,0,.237,.004,.164,'walnut',.002,b);
-  box(.002,.015,0,.227,.023,.158,'paper',.004,b);
-  box(0,.028,0,.237,.004,.164,'linen',.002,b);
-  box(-.115,.014,0,.009,.029,.164,'walnut',.004,b);
-  box(-.069,.005,.087,.007,.002,.027,'brass',0,b);
-  const pen=group(.183,.005,.016,b);pen.rotation.y=.19;
-  cyl(0,0,0,.005,.138,seal,.005,pen).rotation.x=PI*.5;
-  cyl(0,0,.067,.004,.015,edge,.001,pen).rotation.x=PI*.5;
-  rod([0,.006,-.066],[0,.006,-.036],.0018,edge,pen);
-  shade(0,0,.388,.253,.001,b)
- }
- function classBottle(p,x,z){
-  const b=group(x,.769,z,p);
-  cyl(0,.096,0,.039,.191,'glass',.038,b);cyl(0,.068,0,.034,.132,paint('#d1d8d5',.22,.37),.033,b);
-  cyl(0,.005,0,.039,.009,alloy,.038,b);cyl(0,.192,0,.04,.031,edge,.04,b);
-  cyl(0,.174,0,.039,.006,seal,.039,b);
-  shade(0,0,.207,.147,.0008,b);return b
- }
- for(let [j,[x,z]] of seats.entries()){
-  const a=group(x,0,z);
-  block(x,z+.28,1.24,1.42);shade(0,.23,1.39,1.13,.005,a);shade(0,.045,.884,.541,.009,a);
-  worktop(a,1.224,.641,.769);
-  pedestal(a,.686,.485,.292,-.074,-.069);
-  // The chair is a continuous folded seat, rolled across each side. The centre sits 460 mm above the floor.
-  const chair=group(0,0,.68,a);
-  const skin=(s,t,off)=>{
-   const x=2*s-1,u=clamp((t-.363)/.637,0,1),v=clamp((t-.02)/.676,0,1);
-   const yy=.46+.395*u*u+.068*x**4*(1-.34*u)+.017*(1-v)**5-.031*x*x*u**3;
-   const zz=-.256+.483*(1-(1-v)**1.37)+.057*u**2-.103*x**4*(.58+.42*u);
-   return [x*(.25+.023*Math.sin(PI*t)-.009*u),yy-.027*off*(1-u),zz+.026*off*u]
-  };
-  for(const off of [0,1])surface08(16,18,(s,t)=>skin(s,t,off),off?pearl:white,chair);
-  for(const endpoint of [0,1]){
-   surface08(20,1,(s,o)=>skin(s,endpoint,o),pearl,chair);
-   surface08(20,1,(t,o)=>skin(endpoint,t,o),pearl,chair)
+  if(!held){
+   if(blocking)actor(j,dx,dz+.68,PI,'sit');
+   continue
   }
-  surface08(32,19,(s,t)=>{
-   const a=2*PI*s,k=.036+.181*t**3+.181*(1-t)**6;
-   return [Math.cos(a)*k,t*.448,Math.sin(a)*k+.05*Math.sin(t*PI)]
-  },edge,chair);
-  cyl(0,.027,0,.211,.048,pearl,.172,chair);cyl(0,.414,0,.117,.023,alloy,.18,chair);
-  shade(0,0,.616,.524,.009,chair);
-  if(day){notebook(a,-.116,.769,.015,.045*Math.cos(j*3));classBottle(a,.423,-.095)}
-  if(!closing&&choices[j]==='leave'&&!passed.includes(j)){
-   if(j===3){prop(j,x+.9,0,z+.39);block(x+.9,z+.39,.44,.27)}else prop(j,x,.769,z)
+  if(act==='record'&&!taking)continue;
+  if(chosen==='stay'&&!signing&&!gathering)continue;
+  let [x,z]=classSpots08[j],yaw=Math.atan2(-x,-2.66-z);
+  if(gathering){x=gatherX08[j];z=6.52;yaw=PI+Math.atan2(x,12)}
+  else if(doors[j]){
+   const p=marks08.class[j];x=p&&p.z>7?p.x:doorX[j]-.32;z=returnZ08-.80;
+   yaw=act==='lookback'?PI+Math.atan2(x,9):.09
   }
-  if(!closing&&blocking&&(preview||j!==who)&&!passed.includes(j)){
-   if(doors[j]&&choices[j]==='leave'){
-    const foot=marks08.class[j]||{x:doorX[j]+.32,z:-4.49};
-    actor(j,foot.x,foot.z,PI-.42);block(foot.x,foot.z,.43,.37)
-   }else if(!choices[j]||choices[j]!=='stay'||['invite','yieldPen'].includes(act))actor(j,x,z+.68,PI,'sit')
-  }
+  // The visible cast may be toggled for scouting. Their footprints stay reserved.
+  block(x,z,.677,.533);
+  if(taking)keepBlock08(j,x,z,yaw);
+  if(taking&&j===3)block(x-.401*Math.cos(yaw)+.076*Math.sin(yaw),z+.401*Math.sin(yaw)+.076*Math.cos(yaw),.452,.433);
+  if(blocking)layout.players.push({j,object:actor(j,x,z,yaw,taking?'return':'stand')})
  }
- // The rear gallery is outside the control area. The teacher has no return door.
+ const seventh=gathering?[0,6.599,PI]:[1.38,-3.253,-.36];
+ if(!closing){
+  if(!preview||blocking)block(seventh[0],seventh[1],.46,.39);
+  if(blocking)actor(6,...seventh)
+ }
+ if(showDoors){
+  const bookOpen=state.bookOpen||closing||signing;
+  const book=bookOpen?prop(6,0,.992,-2.66,world,marks.filter(Boolean).length):closedRoster08(0,.992,-2.66);
+  layout.rosterStatus=bookOpen?'open':'closed';
+  if(state.offered||closing){
+   const push=state.offered&&act==='sensor';
+   // The back edge stays within the .71 m worktop.
+   if(push)motion(t=>{book.position.z=-2.66-.157*clamp(t/.65,0,1)},book);
+   else book.position.z=-2.817
+  }
+  if(act==='teacher')prop(7,.586,.992,-2.729);
+  if(act==='teacher')layout.start=[1.38,1.6,-3.253,0,1.01,-2.68]
+ }
  if(act==='withdraw'){
   layout.departure=true;
   for(const z of [4.332,4.45])box(0,.004,z,13.06,.009,.048,'brass');
@@ -186,43 +189,7 @@ function classroom(state,preview=false,blocking=false){
   }
   layout.start=[0,1.6,-1.917,0,.56,4.46]
  }
- // The work surface and guest pen remain fixed between every signature.
- const lectern=group(0,0,-2.66);
- worktop(lectern,1.643,.71,.992);
- pedestal(lectern,.912,.749,.322,0,.018);
- block(0,-2.66,1.67,.74);
- shade(0,-2.66,2.69,1.456);shade(0,-2.66,1.45,.841,.009);
- if(showDoors){prop(6,0,.992,-2.66,world,marks.filter(x=>x===true).length);prop(7,.55,.992,-2.68)}
- else if(day){notebook(lectern,-.38,.992,-.05,-.042);classBottle(lectern,.61,.026).position.y=.992}
- if(act==='teacher')layout.start=[1.38,1.6,-3.253,0,1.01,-2.68];
- if((!preview||blocking)&&!['teacher','withdraw','observation'].includes(act)&&!state.seventh){
-  actor(6,1.38,-3.253,-.36);block(1.38,-3.253,.46,.39);shade(1.38,-3.253,.99,.72)
- }
- const words=closing?(state.seventh?'到':state.invited&&!state.refused?'第七位玩家，是否入场？':''):'留下，或者离开。';
- const by=showDoors?3.39:2.39,bh=showDoors?1.15:1.761,bw=showDoors?5.59:5.191;
- box(0,by,-5.12,bw+.158,bh+.143,.16,alloy,.041);
- box(0,by,-5.033,bw+.061,bh+.061,.078,seal,.021);
- box(0,by,-4.999,bw,bh,.035,blue,.016);
- for(let j of [-1,1]){
-  box(j*(bw/2+.048),by,-4.987,.02,bh+.097,.042,edge,.009);
-  box(0,by+j*(bh/2+.045),-4.986,bw+.114,.021,.043,edge,.009)
- }
- box(0,by-bh*.5,-4.932,bw*.90,.033,.101,alloy,.011);
- for(let k=0;k<3;k++)rod([.85+k*.096,by-bh*.5+.027,-4.909],[.921+k*.096,by-bh*.5+.027,-4.909],.008,k===1?'#e1aa87':'paper');
- if(!preview&&words)panel(0,by,-4.971,4.82,.532,words,'#f4eee0',null);
- // The clock is a mechanical, fixed point of reference in the daytime scout only.
- if(day){
-  const clock=group(0,3.824,-5.169);
-  cyl(0,0,0,.263,.081,edge,.263,clock).rotation.x=PI/2;
-  cyl(0,0,.042,.245,.006,white,.245,clock).rotation.x=PI/2;
-  for(let i=0;i<12;i++){
-   const a=i*PI/6;
-   box(.211*Math.sin(a),.211*Math.cos(a),.046,.011,.036,.003,seal,0,clock).rotation.z=-a
-  }
-  rod([0,0,.051],[.138,.109,.051],.006,seal,clock);
-  rod([0,0,.056],[-.103,.065,.056],.009,seal,clock);
-  cyl(0,0,.064,.016,.021,'brass',.016,clock).rotation.x=PI/2
- }
+
  // Fine longitudinal tooling and two broad reflected light sources. The viewing
  // vector turns across the brushed finish, unlike a highlight baked into albedo.
  const brushed=paint('#cdc7be',.324,.535);
@@ -240,12 +207,6 @@ function classroom(state,preview=false,blocking=false){
   };
  }
  // Counterbored sockets are cut through the outer skin, inside the leaf's actual thickness.
- function rounded(slot,x,y,w,h,r){
-  const l=x-w/2,b=y-h/2,R=x+w/2,t=y+h/2;
-  slot.moveTo(l+r,b);slot.lineTo(R-r,b);slot.quadraticCurveTo(R,b,R,b+r);
-  slot.lineTo(R,t-r);slot.quadraticCurveTo(R,t,R-r,t);slot.lineTo(l+r,t);
-  slot.quadraticCurveTo(l,t,l,t-r);slot.lineTo(l,b+r);slot.quadraticCurveTo(l,b,l+r,b)
- }
  const skinGeo=cached(geoCache,'leafInset',()=>{
   const face=new THREE.Shape(),h=new THREE.Path();
   rounded(face,0,1.298,1.165,2.564,.014);rounded(h,.45,1.02,.146,.381,.03);
@@ -254,19 +215,22 @@ function classroom(state,preview=false,blocking=false){
  });
  for(let i=0;i<6;i++){
   let x=doorX[i];
+
   if(!showDoors){
-   box(x,2.244,-5.306,2.302,4.488,.166,white);
-   box(x,2.22,-5.204,2.296,4.433,.036,porous,.011);
-   box(x,.041,-5.157,2.297,.079,.063,edge,.012);
-   if(!day){
-    for(const s of [-1,1])box(x+s*.633,1.31,-5.181,.01,2.62,.012,pale,.003);
-    box(x,2.62,-5.181,1.276,.009,.012,pale,.003)
+   const g=group(x,0,returnZ08);g.rotation.y=PI;
+   box(0,2.21,-.088,2.302,4.437,.182,white,0,g);
+   box(0,2.2,.023,2.297,4.4,.035,porous,.011,g);
+   box(0,.044,.062,2.297,.088,.049,edge,.01,g);
+   if(first){
+    for(const s of [-1,1])box(s*.593,1.305,.043,.014,2.61,.012,seal,.003,g);
+    box(0,2.611,.043,1.2,.012,.012,seal,.003,g);
+    box(0,.013,.091,1.172,.018,.035,'glow',.004,g)
    }
-   wallFalloff(x,.296,-5.181,2.3,.592,false,.154);
-   wallFalloff(x,4.062,-5.181,2.3,.778,true,.24);
+   wallFalloff(0,.296,.045,2.3,.592,false,.154,g);
+   wallFalloff(0,4.018,.045,2.3,.766,true,.24,g);
    continue
   }
-  const g=group(x,0,-5.29);
+  const g=group(x,0,returnZ08);g.rotation.y=PI;
   for(let sign of [-1,1]){
    box(sign*.906,1.344,0,.491,2.69,.26,porous,.027,g);
    box(sign*.639,1.328,-.01,.075,2.656,.216,edge,.011,g);
@@ -340,28 +304,49 @@ function classroom(state,preview=false,blocking=false){
   }
   box(.45,1.02,.006,.133,.36,.016,seal,.008,leaf);
   box(.45,1.018,.014,.120,.332,.008,paint('#c2b49e',.286,.322),.003,leaf);
-  box(.45,1.136,.024,.101,.015,.015,'glow',.006,leaf);
-  box(.45,.89,.024,.101,.013,.013,'glow',.006,leaf);
+  box(.45,1.136,.024,.101,.015,.015,i===0&&state.covered?seal:'glow',.006,leaf);
+  box(.45,.89,.024,.101,.013,.013,i===0&&state.covered?seal:'glow',.006,leaf);
   cyl(.45,1.02,.033,.037,.03,alloy,.037,leaf).rotation.x=PI/2;
   const lever=group(.45,1.02,.05,leaf);
   box(0,0,0,.107,.052,.024,paint('#eee7df',.274,.546),.011,lever);
   box(0,.008,.013,.081,.005,.003,white,0,lever);
+
+  layout.doorPivots.push(pivot);
   if(doors[i]&&!passed.includes(i)){
-   const moving=state.fresh===i;
-   motion(t=>{
-    const u=moving?clamp((t-.25)/.84,0,1):1;
-    pivot.rotation.y=u*u*(3-2*u)*PI*.5;
-    lever.rotation.z=moving?.53*Math.sin(PI*clamp(t/.56,0,1)):0
-   },pivot)
+   if(state.fresh===i){
+    motion(t=>{
+     const u=clamp((t-.25)/.84,0,1);
+     pivot.rotation.y=u*u*(3-2*u)*PI*.5;
+     lever.rotation.z=.53*Math.sin(PI*clamp(t/.56,0,1))
+    },pivot)
+   }else pivot.rotation.y=PI*.5
+  }else if(i===state.lastThrough){
+   motion(t=>{const u=clamp(t/.81,0,1);pivot.rotation.y=PI*.5*(1-u*u*(3-2*u))},pivot)
   }
  }
- if(['invite','teacher','closing'].includes(act))target(0,1.018,-2.596,0,-1.917);
- if(act==='pass'){
-  // Only the current owner's doorway becomes a walkable extension.
-  layout.bounds[2]=-6.67;layout.exitDelay=state.fresh===who?1.12:0;
-  // The open recessed handle is the narrowest point. Reserve a symmetric 1.052 m between collision rails.
-  for(let s of [-1,1])block(doorX[who]+s*8.526,-5.86,16,2);
+ if(['unseal','invite','offer','teacher','closing'].includes(act)){
+  if(act==='teacher')target(.16,1.018,-2.827,.18,-3.408);
+  else target(act==='invite'?.134:0,1.018,-2.596,0,-1.917)
  }
- if(act==='open'||act==='pass')target(doorX[who]+(act==='open'?.446:0),1.02,act==='open'?-5.228:-5.179,doorX[who]+(act==='open'?.32:0),-4.49);
- if(act==='choice'||act==='yieldPen')target(seats[who][0],.769,seats[who][1]-.19,seats[who][0],seats[who][1]-1.127)
+ if(act==='pass'){
+  layout.bounds[3]=returnZ08+1.38;layout.exitDelay=state.fresh===who?1.12:0;
+  for(let s of [-1,1])block(at+s*8.526,returnZ08+.57,16,2)
+ }
+ if(['sensor','open','pass'].includes(act)){
+  const sensor=act==='sensor',opening=act!=='pass';
+  target(at-(opening?.446:0),sensor?1.136:1.02,returnZ08-(opening?.062:.111),at-(opening?.32:0),returnZ08-.8)
+ }
+ if(act==='choice'){
+  // Cut from the seated group to this pupil's own chair-side standing mark.
+  const [x,z]=seats[who];
+  layout.start=[x+(x<0?-1:1)*1.046,1.6,z+.673,x,.769,z];
+  target(x,.769,z-.19,x,z-1.127)
+ }
+ if(act==='yieldPen'){
+  const [x,z]=classSpots08[who];target(x,1.038,z-.225,x,z)
+ }
+ if(act==='unseal')layout.start=[gatherX08[0],1.6,6.52,0,1.04,-2.66];
+ if(signing||act==='open'||act==='sensor'){
+  const [x,z]=classSpots08[who];layout.start=[x,1.6,z,0,1.013,-2.667]
+ }
 }

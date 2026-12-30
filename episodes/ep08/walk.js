@@ -8,7 +8,7 @@ function walkBounds08(x,z,exiting){
  const confirmed=exiting||crossing;
  if(layout.departure&&z>4.32-R&&(!confirmed||Math.abs(x)>.65))return false;
  if(layout.gateDelay&&z>26.38&&(!confirmed||elapsed<layout.gateDelay))return false;
- if(b< -6&&roomID==='class'&&story.act==='pass'&&z< -4.62&&(!confirmed||elapsed<layout.exitDelay))return false;
+ if(roomID==='class'&&preview===null&&story.act==='pass'&&z>returnZ08-.67&&(!confirmed||elapsed<layout.exitDelay))return false;
  if(layout.campusExit&&story.act==='campus'&&preview===null&&z< -13.40&&!confirmed)return false;
  if(layout.terminal&&elapsed<1.02&&Math.abs(z+3.23)<.34)return false;
  if(layout.terminal&&z<-3.05&&Math.abs(x)>4.98)return false;

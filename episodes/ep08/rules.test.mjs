@@ -26,9 +26,16 @@ for(let bits=0;bits<64;bits++){
   const leave=Boolean(bits&1<<i);
   assert.equal(s.act,'choice');assert.equal(s.who,i);
   act(leave?'leave':'stay');
-  if(leave){act('use');act('use');act('next')}
-  assert.equal(s.act,'record');act('next')
+  if(i<5)assert.equal(s.act,'choice')
  }
+ const leaving=s.choices.flatMap((c,i)=>c==='leave'?[i]:[]);
+ for(const i of leaving){
+  assert.equal(s.act,'life');assert.equal(s.who,i);assert.equal(s.phase,4);
+  act('use');act('use');act('next');assert.equal(s.act,'record');
+  assert.deepEqual(s.returned,leaving.slice(0,s.returned.length));act('next')
+ }
+ assert.deepEqual(s.returned,leaving);assert.equal(s.act,'assemble');assert(!s.bookOpen);act('next');
+ assert.equal(s.act,'unseal');assert.equal(s.who,0);assert.equal(step(s,'sign',s.who),null);act('use');assert(s.bookOpen);
  let ballot=s;
  for(let no=0;no<=6;no++){
   s=ballot;
@@ -36,7 +43,10 @@ for(let bits=0;bits<64;bits++){
    assert.equal(s.who,order[j]);assert.equal(s.act,'invite');assert.equal(step(s,'answer',s.who),null);act(j===no?'decline':'sign');assert.equal(s.act,'yieldPen');assert.equal(s.who,order[j]);act('use')
   }
   assert.equal(s.invited,no===6);
-  while(s.act==='open')act('use');
+  if(s.invited){assert.equal(s.act,'offer');assert.equal(s.who,2);act('use');assert(s.offered)}
+  if(bits&1){assert.equal(s.act,'sensor');assert(!s.doors.some(Boolean));act('use')}
+  for(const i of leaving){assert.equal(s.act,'open');assert.equal(s.who,i);act('use')}
+  if(bits){assert.equal(s.act,'lookback');assert(!s.passed.length);assert.equal(step(s,'use',s.who),null);act('next')}
   while(s.act==='pass')act('use');
   assert.equal(s.act,'teacher');assert.equal(s.who,6);
   assert.equal(s.passed.length,s.choices.filter(x=>x==='leave').length);
