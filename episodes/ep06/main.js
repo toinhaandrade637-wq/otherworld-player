@@ -13,7 +13,7 @@ let s=startState(),mode='orbit',feet=[...way.dock],yaw=pi,pitch=-.08,drag=null;
 let path=[],walking=false,auto=false,stopped=false,tourIndex=0,rate=0,remaining=0,ready=false;
 let clock=0,delay=0,dispose=false,frame,previous=0,info='',poseTime=0,confirmUntil=0;
 const place={
- greet:'第六行 · 举手',book:'渡口票簿',left:'饭桌西侧',mid:'旧饭桌',right:'饭桌东侧',promise:'饭桌摊主',basket:'渡口空筐',dream:'卖梦婆婆摊',chair:'绘图船东端',
+ drain:'秤铺前石阶',witness:'当铺柜侧',greet:'第六行 · 举手',book:'渡口票簿',left:'饭桌西侧',mid:'旧饭桌',right:'饭桌东侧',promise:'饭桌摊主',basket:'渡口空筐',dream:'卖梦婆婆摊',chair:'绘图船东端',
  swap:'四米水面',pawn:'记忆当铺',repair:'修秤船',map:'绘图船',bench:'离港客船',pier:'接货斗',scale:'秤铺',see:'秤铺柜外',support:'秤铺凳旁',counter:'秤铺柜沿',
  west:'西闸内侧',pane:'客船舱内',outer:'窗外窄道',pass:'窗框以外',exit:'客船东侧',wait:'票亭旁',ladder:'水尺旁',mirror:'廊下',return:'票簿右侧',sign:'票簿左侧'
 };
@@ -205,13 +205,15 @@ function taskView(key,id){
  else if(key==='bench')view.aim([-.33,1.32,4.11],[1.1,.85,4.86],63);
  else if(key==='pier')view.aim([20.26,2.23,-1.95],[18.77,.47,.43],54);
  else if(key==='basket')view.aim([5.04,1.55,-1.79],[3.62,.76,-.59],52);
+ else if(key==='drain')view.aim([21.63,1.44,-1.85],[20.12,1.14,-3.03],51);
+ else if(key==='witness')view.aim([26.96,1.58,-2.34],[28.5,1.25,-4.25],46);
  else if(key==='pawn'){
   if(['take','flip','compare','redeem'].includes(id))view.aim([28.7,1.54,-4.21],[28.62,.91,-4.82],40);
   else view.aim([26.63,1.58,-3.38],[28,1.19,-4.78],43)
  }else if((key==='see'||key==='support')&&s.showSlip){
   view.aim([22.458,1.629,-3.645],[22.463,1.18,-3.938],42)
  }else if(key==='counter'&&s.watch>=180){
-  view.aim([21.16,1.56,-4.04],[21.53,.953,-4.72],40)
+  view.aim([21.165,1.489,-4.297],[21.50,.983,-4.587],44)
  }else if(key==='scale'||['counter','see','support'].includes(key))view.aim([19.14,1.83,-2.25],[21.59,1.27,-4.28],46);
  else if(key==='repair'||key==='map')view.aim([way[key][0]-.84,1.66,4.81],[way[key][0],1.09,5.94],53);
  else shot(({pier:'lift',basket:'gauge',ladder:'gauge',swap:'axis',chair:'axis'})[key]||'gate')
@@ -220,9 +222,9 @@ let suspended=null;
 function watchShot(n){
  if(n>=54&&n<60||n>=68&&n<77)return 'shoe';
  if(n>=13&&n<21||n>=100&&n<109||n>=177)return 'timer';
- if(n>=119&&n<126)return 'water';
+ if(n>=119&&n<124)return 'water';
  if(n>=166)return 'reach';
- if(n>=32&&n<41||n>=87&&n<94)return 'fish';
+ if(n>=60.66&&n<62.23||n>=124&&n<126.5||n>=32&&n<41||n>=87&&n<94)return 'fish';
  return 'counter'
 }
 function watchView(){
@@ -231,7 +233,7 @@ function watchView(){
  else if(key==='timer'||key==='water'){
   const c=shots.find(v=>v.id===(key==='timer'?'timeglass':'gauge'));
   view.aim(c.eye,c.aim,c.fov)
- }else if(key==='fish')view.aim([19.47,1.63,-3.86],[20.74,1.286,-4.71],41);
+ }else if(key==='fish')view.aim([19.542,1.535,-4.326],[20.625,1.231,-4.547],45);
  else if(key==='reach')view.aim([19.63,1.626,-2.82],[21.64,1.301,-4.005],44);
  else view.aim([19.33,1.74,-2.11],[21.5,1.23,-4.37],47)
 }
@@ -256,7 +258,7 @@ function accept(){
  if(id==='swap')swapCue();
  if(id==='hand')s.palmTime=0;
  if(id==='touch')s.clasp=0;
- if(id==='redeem')taskView('pawn','redeem');
+ if(id==='redeem'){s.recoveryShot=0;taskView('pawn','redeem')}
  else if(id==='pawn')view.aim([28.39,1.426,-4.012],[28,1.211,-4.812],47);
  else if(id==='steam')view.aim([13.59,1.456,-4.033],[14,1.20,-4.89],49);
  else if(id==='atGate')taskView('book');
@@ -384,8 +386,21 @@ function frameLoop(now){
   if(s.watching&&!s.inspectTimer&&s.watchShot!==watchShot(s.watch))watchView();
   if(held&&!s.watching&&!s.closed){auto=s.inspectTimer=false;s.watchShot=null;taskView('counter')}
   if(!playingBeat(s)&&clock>poseTime)s.pose=-1;
-  if(s.action==='redeem'&&s.actionTime>=.67&&!s.sawHands&&!s.closed&&!walking){
-   s.sawHands=true;view.aim([28.364,1.397,-4.292],[28,1.199,-4.811],54)
+  if(s.action==='drain'&&!s.closed&&!walking){
+   if(!s.drainInsert&&s.actionTime>=.34&&s.actionTime<1.78){
+    s.drainInsert=true;view.aim([21.11,.416,-2.53],[20.32,.202,-3.011],38)
+   }else if(s.drainInsert&&s.actionTime>=1.78){
+    s.drainInsert=false;taskView('drain')
+   }
+  }
+  if(s.action==='redeem'&&!s.closed&&!walking){
+   const n=s.actionTime>=2.92?3:s.actionTime>=1.69?2:s.actionTime>=.67?1:0;
+   if(n!==s.recoveryShot){
+    s.recoveryShot=n;
+    if(n===1)view.aim([28.364,1.397,-4.292],[28,1.199,-4.811],54);
+    if(n===2)view.aim([28.649,1.308,-4.26],[28.321,.921,-4.575],35);
+    if(n===3)view.aim([27.05,1.61,-2.54],[28.47,1.28,-4.12],45)
+   }
   }
   if(s.action==='winch'&&s.actionTime<3.25&&s.hoist===1&&!s.closed){
    view.aim([20.49,2.08,-1.09],[19.032,.72,.427],59)
@@ -428,7 +443,7 @@ function invoke(id){
 function snapshot(){
  const btn=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
  const live=mode==='play'&&!s.end&&(!s.closed||!!next(s));
- return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp?v=4'})),
+ return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp?v=41'})),
  readout:{canFreeWalk:mode!=='play',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?'北岸 · 渡口与河心':''},
  groups:[
  {id:'light',label:'沿河光线',items:[btn('light:night','夜景',!s.day),btn('light:day','日景',s.day)]},

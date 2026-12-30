@@ -1,5 +1,5 @@
 import {startState,start,advance,act,next,cast,sign,buy,stamp,clearDebt,release,settle,playingBeat,script} from './rules.js';
-import {marks,placeVisitors,way,dist,route,tours,clear,legal,scaleSeat,seat,basketHome,basketPosition,benchCenter,chairZ} from './route.js';
+import {fishSale,marks,placeVisitors,way,dist,route,tours,clear,legal,scaleSeat,seat,basketHome,basketPosition,benchCenter,chairZ} from './route.js';
 import assert from 'node:assert/strict';
 let samples=0,len=0,restarts=0;
 function walk(a,b,s={},i=-1){
@@ -133,13 +133,39 @@ for(let t=0;t<=180;t+=.125){
 let loss=take('sign');advance(loss,720);assert(loss.won&&loss.lost&&!loss.redeemed);
 assert.deepEqual(loss.names,cast);
 const wait=take('watch');
-advance(wait,59);assert(!wait.seated);advance(wait,1);assert(wait.seated);
-advance(wait,112);assert.equal(wait.watch,172);assert(!act(wait,5,'take'));
+// The line at 60 s belongs to a standing customer. He sits only after
+// the fish has been handed over, and rises before offering to help.
+advance(wait,60);assert(!wait.seated);
+advance(wait,2.4);assert(!wait.seated);
+advance(wait,1.4);assert(wait.seated);
+advance(wait,56.2);assert(wait.seated);
+advance(wait,52);assert(!wait.seated);assert.equal(wait.watch,172);assert(!act(wait,5,'take'));
 advance(wait,7.999);assert(!wait.stub&&wait.watching);assert(release(wait));assert.equal(wait.watch,0);
 assert(act(wait,4,'watch'));advance(wait,45);wait.people[4]=way.fold;
 advance(wait,.01);assert(!wait.watching&&wait.watch===0);
 const time=take('watch');time.elapsed=540;advance(time,180);
 assert(time.closed&&time.won&&time.lost&&!time.stub);
+const atScale=take('watch');
+let buyerSamples=0;
+for(let i=0;i<=180*30;i++){
+ const t=i/30;atScale.watch=t;
+ const sale=fishSale(atScale);
+ if(!sale)continue;
+ assert(legal(...sale.position,atScale),'buyer path '+t);
+ assert(!fishSale({...atScale,hidePeople:true}));
+ buyerSamples++;
+}
+assert(buyerSamples>650);
+console.log('Buyer positions',buyerSamples);
+const drained=take('drain');
+assert.equal(drained.watch,180);assert.deepEqual(drained.people[4],way.drain);
+assert(dist(way.drain,way.scale)>1.1&&dist(way.drain,way.scale)<1.5);
+assert.deepEqual(take('take').people[4],way.drain);
+const jointScene=take('redeem');
+assert.deepEqual(jointScene.people[0],way.witness);
+assert(dist(jointScene.people[0],jointScene.people[5])<1);
+const turnBack=take('flip');advance(turnBack,2);turnBack.people[0]=way.support;
+assert(act(turnBack,5,'redeem'),'the bystander is a staging choice, not a condition of redemption');
 const short=take('take');short.people[5]=way.pawn;assert(!act(short,5,'redeem'));
 const torn=take('compare');assert(!act(torn,5,'redeem'));
 const aligned=take('flip');advance(aligned,1);aligned.people[0]=way.pawn;assert(!act(aligned,0,'redeem'));

@@ -96,7 +96,7 @@ function checkPath(path,tag,carry=false){
 inspect(s);
 for(let [name,stops] of tours)for(let a of [stops,stops.slice().reverse()])for(let i=1;i<a.length;i++)checkPath(route(way[a[i-1]],way[a[i]]),name);
 for(let x=-5.62;x<=33.6;x+=.05)for(let z=-4.09;z<=5.36;z+=.05)if(legal(x,z))sample(x,z,'manual')
-let across;
+let across,watching,returning,seating;
 while(next(s)){
  let [i,key,id]=next(s);
  let now=[s.chairs,s.promise===3,s.hoist===1,s.closed].join(':');
@@ -107,6 +107,9 @@ while(next(s)){
  s.yaw[i]=['map','repair','pier','outer','pass','exit','bench','basket'].includes(key)?0:key==='swap'?2.52:Math.PI;
  if(id==='swap')across=structuredClone(s);
  if(!act(s,i,id))throw Error('failed '+id);
+ if(id==='watch')watching=structuredClone(s);
+ if(id==='redeem')returning=structuredClone(s);
+ if(id==='bench')seating=structuredClone(s);
  advance(s,4);if(s.closing){advance(s,720);advance(s,4)}if(s.watching)advance(s,177);
 }
 for(let [k,v] of risks)console.log(k,JSON.stringify(v,(k,v)=>typeof v==='number'?+v.toFixed(3):v))
@@ -163,7 +166,7 @@ console.log('Hand contacts and cast visibility OK')
 // A clear landing polygon alone cannot prove line of sight to the empty seat.
 for(const draw of [...builders,sync])draw(across,0);
 world.updateMatrixWorld(true);rootNode.updateMatrixWorld(true);
-const eye=new T.Vector3(way.swap[0],1.69,way.swap[1]);
+const eye=k.eyes[5].eyes.getWorldPosition(new T.Vector3());
 const delta=new T.Vector3(way.stool[0],.458,way.stool[1]+.055).sub(eye);
 const ray=new T.Raycaster(eye,delta.clone().normalize(),.26,delta.length()+.03);
 const solids=[];
@@ -178,4 +181,71 @@ let owner=first.object;
 while(owner&&owner.name!=='置换凳')owner=owner.parent;
 assert(owner,'line of sight blocked at '+first.point.toArray());
 console.log('Visible swap seat',first.distance.toFixed(3),'m')
+
+// The body radius test cannot detect stretching to reach the bench.
+let maxReach=0,limit=0;
+k.measureArm=(i,right,d,l)=>{
+ if(i!==0)return;
+ maxReach=Math.max(maxReach,d);limit=l;
+ assert(d<=l,'bench movement overextends the sleeve '+d+' > '+l)
+};
+s=seating;s.pose=0;
+for(let n=0;n<=69;n++){s.actionTime=n/60;update()}
+console.log('Bench reach',maxReach.toFixed(3),'m of',limit.toFixed(3),'m');
+delete k.measureArm;
+const display=props(k);
+function review(time){
+ display(s,time);sync(s,time);rootNode.updateMatrixWorld(true)
+}
+s=watching;
+const buyer=rootNode.getObjectByName('买鱼客');
+for(const time of [60.75,61.44,62.18,91.74,124.65,125.31,125.95,126.53]){
+ s.watch=s.actionTime=time;review(time);
+ assert(buyer.visible&&k.purchase);
+ const item=new T.Box3().setFromObject(k.purchase,true);
+ for(const side of k.purchase.name==='秤铺 · 藤篮'?['左掌','右掌']:['右掌']){
+  const hand=new T.Box3().setFromObject(rootNode.getObjectByName('买鱼客·'+side),true);
+  assert(hand.intersectsBox(item),'no grip on '+k.purchase.name+' at '+time)
+ }
+ s.hidePeople=true;review(time);assert(!buyer.visible&&!k.purchase);
+ s.hidePeople=false;
+}
+for(const time of [60,61.5,64,120,172]){
+ s.watch=time;review(time);
+ const high=new T.Box3().setFromObject(k.eyes[5].who,true).max.y;
+ assert([64,120].includes(time)?high<1.60:high>1.76,'wrong seated pose at '+time)
+}
+// The wrist origin sits inside the cuff. Cast to the palm and to the
+// moving distal segment of the little finger, at three separate instants.
+s=returning;s.pose=5;
+const palm=rootNode.getObjectByName('纪衡·右掌');
+const pinky=rootNode.getObjectByName('纪衡·右小指');
+let initial;
+for(const t of [1.73,2.5,2.82]){
+ s.actionTime=t;review(t);
+ const minY=new T.Box3().setFromObject(palm,true).min.y;
+ assert(minY>=.896&&minY<=.908,'palm and 90 cm counter '+minY);
+ const target=palm.localToWorld(new T.Vector3(0,.024,0));
+ if(!initial)initial=target.clone();
+ else assert(Math.abs(target.x-initial.x-.047)<.001);
+ const tip=new T.Vector3(),point=new T.Vector3(),a=pinky.geometry.attributes.position;
+ for(let j=a.count-8;j<a.count;j++)tip.add(point.fromBufferAttribute(a,j));
+ pinky.localToWorld(tip.multiplyScalar(1/8));
+ const eye=k.eyes[0].eyes.getWorldPosition(new T.Vector3());
+ const solid=[];
+ rootNode.traverseVisible(o=>{
+  if(!o.isMesh||o.material.transparent||!o.material.visible)return;
+  for(let a=o;a;a=a.parent)if(a===k.eyes[0].who)return;
+  solid.push(o)
+ });
+ for(const [q,object] of [[target,palm],[tip,pinky]]){
+  const direction=q.clone().sub(eye);
+  const aim=new T.Raycaster(eye,direction.clone().normalize(),.14,direction.length()+.002);
+  const hit=aim.intersectObjects(solid,false)[0];
+  let part=hit?.object;
+  while(part&&part!==object)part=part.parent;
+  assert(part,object.name+' sightline blocked by '+hit?.object?.name+' at '+hit?.point?.toArray());
+ }
+}
+console.log('Buyer, seating and pawn-counter contacts OK')
 }

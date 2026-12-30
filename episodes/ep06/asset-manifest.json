@@ -2,7 +2,7 @@
   "id": "A21",
   "episode": "EP06",
   "title": "织梦 · 梦境集市",
-  "version": "R4",
+  "version": "R4.1",
   "status": "三维分场排演，人物为动作替身",
   "basis": "《人间乐园》V7.4.2 分场剧本、规则与项目文档",
   "entry": "index.html",
@@ -58,28 +58,28 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 1298,
-      "sha256": "1862af6d9b54c77024dc6f10d37d273e720d623d785dc4c25208328b83490710"
+      "bytes": 2007,
+      "sha256": "47fa18aefa5737ef9e7de794be3db846f471d253a7cf79d5a9da4e812ba3e31e"
     },
     {
       "path": "README.md",
-      "bytes": 12247,
-      "sha256": "86c94adb906fd15e386a0ca191f77743d06c5a24425c8e255da9a78be3af9d7e"
+      "bytes": 12780,
+      "sha256": "175e05ec41df1a08cbd58c1c7f9125d784ed2c2ae86e85819911dc9cc28d6f50"
     },
     {
       "path": "acoustics.js",
-      "bytes": 16730,
-      "sha256": "25fc92602387e2069a0cb0c3694c0ec2074b30bf828211fb832c8a526b0fac9a"
+      "bytes": 16846,
+      "sha256": "3d1cf4ed46dfb2d3569369b85c64c084ec963808f3dee5e83d47796889c68d5b"
     },
     {
       "path": "audit-mesh.mjs",
-      "bytes": 9331,
-      "sha256": "102b02d4e92e1782a6c4a46341b250dfd3969426022cd900be4e2edc485af941"
+      "bytes": 12431,
+      "sha256": "822382ad8ac0665f076d5de2059e67670919e4e4bb020a262e2c6b9dd7aeec23"
     },
     {
       "path": "company.js",
-      "bytes": 48685,
-      "sha256": "2b30ff6da822d8b4e8159af85331a64630fc92489a1a51138c1569102bcee9b0"
+      "bytes": 50930,
+      "sha256": "58feeabbdb6cf19862b1202c3f4328ff15fc4bb2816d02f232ccddc2714e8fa9"
     },
     {
       "path": "film/extract.py",
@@ -103,8 +103,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 3234,
-      "sha256": "2182a2749bee9fefc826dc37791c6f66d615874863fd2429eac45835456c1ab2"
+      "bytes": 3254,
+      "sha256": "2dfef44fd43473753bb8662500582ec577503f1aea6243f22526da25c329eda6"
     },
     {
       "path": "kit.js",
@@ -118,8 +118,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 27366,
-      "sha256": "f352456dd5556bd4d692a41158e911f0d54a6e9c55081582039dfe8cabc451ab"
+      "bytes": 28136,
+      "sha256": "9b005d3cdd3fd48db02474cf9a3f9ed6fee477e3786e1bee6905897a6a964ef9"
     },
     {
       "path": "market.js",
@@ -133,8 +133,8 @@
     },
     {
       "path": "props.js",
-      "bytes": 63380,
-      "sha256": "d2704b725d504107d0e39b9d85e7f743e232f15523a6aa96b89ffe881320cc61"
+      "bytes": 64661,
+      "sha256": "fb6c865a1ba2bb2e693b9607d991e4c389358d8a4d93b6536f91cd8287e22a7e"
     },
     {
       "path": "raster.js",
@@ -148,13 +148,13 @@
     },
     {
       "path": "route.js",
-      "bytes": 7928,
-      "sha256": "11accadea6811f68d3ab14d2eec3ea5c941d9f739acc585a08f47967b6a6f4d7"
+      "bytes": 8893,
+      "sha256": "b1f7ba55c02bc49f61b2a8145b237db918b39caa993d49e93253790f63c1ca42"
     },
     {
       "path": "rules.js",
-      "bytes": 10009,
-      "sha256": "2724b4685e72110d86aadb3ecd74f9bc022a4df3cfcfa0be1843ffb3ae70fb4f"
+      "bytes": 10697,
+      "sha256": "7c6ec655497614f0fc85dd1162eb3e0f14a8bb5bf6dae522279ae1e7dcb32ab1"
     },
     {
       "path": "scene.css",
@@ -223,13 +223,13 @@
     },
     {
       "path": "stills/clay.webp",
-      "bytes": 36100,
-      "sha256": "3fa45d898a5e91f408f06df05dca4e35e84e29d45a1f4b5b50c4c490090a5337"
+      "bytes": 38926,
+      "sha256": "3b63b876971af45cd389199a3b8e32d3dce1fcf49efcc737d420a322b9f241bf"
     },
     {
       "path": "stills/compare-scale.webp",
-      "bytes": 37926,
-      "sha256": "02c1021913e82e9d4149858b0f3829349ef094e54a1ffc9150387551f9725df3"
+      "bytes": 37844,
+      "sha256": "6a256620ed3022950f5d5f81d93dd583ce9244080d7f1a73aa6284f5501ef7c5"
     },
     {
       "path": "stills/compare.webp",
@@ -332,6 +332,11 @@
       "sha256": "a3acff57bf790b93b5a104213714e0ee4faa84f5a43b27670d4f8e5b75874483"
     },
     {
+      "path": "stills/pawn-return.webp",
+      "bytes": 44498,
+      "sha256": "1760806942b59454fb5306bae8e1640347497a93ecfffed78519b136c8086832"
+    },
+    {
       "path": "stills/pawn.webp",
       "bytes": 9096,
       "sha256": "bd0b8a63c6c5cd3abb86480ba5423eee871bc86a4ef80b2ba19f47d03adbf438"
@@ -358,13 +363,13 @@
     },
     {
       "path": "stills/scale-detail.webp",
-      "bytes": 48376,
-      "sha256": "55ed8be718835e99fc2e9946bf0026caa19a3f22a251211998cd4077f7bfa709"
+      "bytes": 46496,
+      "sha256": "245755aec052e48a911d462dfec6820f6c5a0010a21f896ad704640b49c8b6f9"
     },
     {
       "path": "stills/scale.webp",
-      "bytes": 12156,
-      "sha256": "188ba7d7d06c5e98689db04ffda522cd7763177a354099eb7f9b115d3ff15216"
+      "bytes": 11850,
+      "sha256": "9177855628cf21746178084fa51a4ea368e48b858e4811c72a7658c297dab146"
     },
     {
       "path": "stills/shore.webp",
@@ -398,13 +403,13 @@
     },
     {
       "path": "stills/timeglass.webp",
-      "bytes": 10774,
-      "sha256": "833c56f7c2a062cf5c72c6578b044d6ec7b6f80c64056e6fa151895e684d85a9"
+      "bytes": 10670,
+      "sha256": "f1751f3dee953bc086f9312052779879787cadabbcc0004de0882b6c2d7e6915"
     },
     {
       "path": "stills/watch-story.webp",
-      "bytes": 48610,
-      "sha256": "8110072ed8951c27afd79e7297ac6eef4cf3cdd5aec40bc7d9fa98ddb828b923"
+      "bytes": 50594,
+      "sha256": "d6e65a146a8c7e66af73ab63293d776f79b3521bd0939c7a1637082b8e2e2221"
     },
     {
       "path": "stills/watch.webp",
@@ -413,8 +418,8 @@
     },
     {
       "path": "test.mjs",
-      "bytes": 8715,
-      "sha256": "1c05b931e0d08d1074654b06489031d4e854a54fabc477e90b4a469d2a9bda64"
+      "bytes": 9879,
+      "sha256": "2d7dd960c5ebfbd3af051515c77d60cc03a4c8cad269e5165f40bf4be4275041"
     }
   ]
 }

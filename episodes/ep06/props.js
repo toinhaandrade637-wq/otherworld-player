@@ -1,3 +1,4 @@
+import {fishSale} from './route.js';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
 
 // EP06 / A21. Shop interiors. All horizontal document graphics face a visitor on +Z.
@@ -745,15 +746,19 @@ export function props(k) {
   }
   const basket=live(beam,-.562,-.021,0),weight=live(beam,.51,-.021,0);
   ring(basket,brass,0,0,0,.034,.007);
-  for(let i=0;i<3;i++){
-    const a=i*TAU/3;
-    R(basket,bronze,[0,-.022,0],[.247*Math.sin(a),-.486,.247*Math.cos(a)],.005);
+  // Side hangers leave a front opening wide enough for the 37 cm insert.
+  R(basket,bronze,[-.235,-.033,0],[.235,-.033,0],.009);
+  for(const a of [-1,1]){
+    R(basket,bronze,[a*.231,-.033,0],[a*.231,-.288,0],.006);
+    for(const b of [-1,1])R(basket,bronze,[a*.231,-.288,0],[a*.212,-.486,b*.119],.005);
+    F(basket,brass,a*.231,-.033,0,.016,.016,.016);
   }
+  basket.name='秤铺 · 铜盘';
   C(basket,bronze,0,-.529,0,.247,.156,.087,24);
   horizontal(basket,brass,0,-.485,0,.248,.009,24);
   // Wet wicker carrier nests inside the pan. The fish are individual
   // bodies with scales, a dark lateral line, a lighter belly and forked fins.
-  const fish=live(basket,0,-.486,0);
+  const fish=live(basket,0,-.486,0);fish.name='秤铺 · 藤篮';
   C(fish,chestnut,0,.009,0,.158,.151,.018,22);
   for(let i=0;i<7;i++)horizontal(fish,i%3===1?rush:umber,0,.012+.009*i,0,.153+i*.0044,.005,26);
   horizontal(fish,rush,0,.072,0,.183,.008,28);
@@ -1229,9 +1234,29 @@ export function props(k) {
     const pitch=active?.013*Math.sin(n*1.47)+.021*Math.cos(n*.684)+.018*Math.exp(-n*3):.058;
     beam.rotation.z=pitch;basket.rotation.z=weight.rotation.z=-pitch;
     weight.position.x=.49;
-    fish.visible=n<120;
-    catchOfDay[2].visible=n<60.5;
-    catchOfDay[0].visible=n<92;
+    // A single moving anchor drives both sides of each transfer. Lift
+    // vertically first so the insert clears the lip before moving forwards.
+    const buyer=fishSale(s);
+    k.purchase=null;
+    fish.position.set(0,-.486,0);fish.rotation.y=0;
+    fish.visible=n<125.76||!!buyer?.last;
+    catchOfDay[2].visible=n<61.91||buyer?.item===2;
+    catchOfDay[0].visible=n<92.16||buyer?.item===0;
+    for(const j of [0,2]){
+      const trout=catchOfDay[j];
+      trout.position.set((j-1)*.006,.064,(j-1)*.076);
+      trout.rotation.y=(j-1)*.158+(j===2?PI:0);
+    }
+    if(buyer){
+      const {item,last,position:[x,z],lift,carry,angle}=buyer;
+      const target=last?fish:catchOfDay[item],off=last?0:-.188;
+      const hand=new T.Vector3(x+Math.sin(angle)*.351+Math.cos(angle)*off,last?1.122:1.151,
+        z+Math.cos(angle)*.351-Math.sin(angle)*off);
+      target.position.y+=lift*(last?.113:.162);
+      target.position.lerp(target.parent.worldToLocal(hand),carry);
+      target.rotation.y+=carry*(angle-PI);
+      k.purchase=target;
+    }
     const splash=T.MathUtils.clamp(n/.49,0,1);
     slosh.visible=!!active&&n>0&&splash<1&&!s.hidePeople;
     slosh.position.set(.07+.15*splash,-.91*splash*splash,-.157+.552*splash);

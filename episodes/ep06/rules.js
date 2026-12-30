@@ -36,7 +36,9 @@ export const script=[
  [5,'see','show','展开两道折痕的押条'],
  [0,'support','support','看清背面的秤铺印记'],
  [4,'scale','watch','双手接稳秤杆和秤砣'],
+ [4,'drain','drain','离秤两步，回头倒掉鞋里的水'],
  [5,'counter','take','亲手取走存根'],
+ [0,'witness','witness','跟到当铺柜侧，等纪衡自己决定'],
  [5,'pawn','compare','试对两联撕口'],
  [5,'pawn','flip','翻面，合拢毛边'],
  [5,'pawn','redeem','亲口赎回，核销两联'],
@@ -103,7 +105,10 @@ export function advance(s,dt){
  if(s.watching){
   if(!present(s,4,'scale')||!s.grips){release(s);return}
   s.watch=Math.min(180,s.watch+dt);
-  if(s.watch>=60&&s.watch<180){s.seated=true;s.yaw[5]=0}
+  // At sixty seconds the customer has yet to take the fish. The seated
+  // flag follows actual contact with the seat, not the start of the turn.
+  s.seated=s.watch>=63.7&&s.watch<168.34;
+  s.yaw[5]=s.watch>=60&&s.watch<169.88?0:Math.PI;
   if(s.watch>=180){s.seated=false;s.watching=false;s.grips=false;s.index++;s.beat='掌柜接回秤，存根留在柜沿'}
   else if(s.watch>=172)s.beat='林序　哎！还八秒。';
   else if(s.watch>=169)s.beat='纪衡伸手要接，秤杆还在林序手里。';
@@ -111,7 +116,8 @@ export function advance(s,dt){
   else if(s.watch>=119)s.beat='水爬上一级台阶，周之之的鞋始终没挪开。';
   else if(s.watch>=69)s.beat='周之之用鞋尖稳住凳子的另一头。';
   else if(s.watch>=65)s.beat='旧日历折了两折，凳脚还是响。';
-  else if(s.watch>=60)s.beat='林序　四斤二两。';
+  else if(s.watch>=62.5)s.beat='顾客接过鱼，纪衡这才坐下。';
+  else if(s.watch>=60)s.beat='纪衡还站着。林序　四斤二两。';
   else if(s.watch>=54)s.beat='林序脚后跟把凳子一点点蹭到纪衡身后。';
   else if(s.watch<3)s.beat='掌柜松手，沙漏翻转。鱼篮的水溅到了林序鞋上。';
   else s.beat='林序双手看秤，移步或松手即归零'
@@ -120,7 +126,7 @@ export function advance(s,dt){
 // Let the operation reach its physical endpoint before enabling another move.
 // The tide advances throughout. A failed or interrupted watch has no grace period.
 const duration={steam:2.15,chair:.85,winch:3.25,bench:1.15,swap:.6,repair:1.52,maps:1.13,pawn:1.16,
- joint:1.25,buy:1.18,sign:1.25,handshake:3,show:1,support:1.35,take:.65,flip:.91,redeem:2.29,hand:.55,touch:.75};
+ joint:1.25,buy:1.18,sign:1.25,handshake:3,show:1,support:1.35,take:.65,flip:.91,drain:2.15,witness:.68,redeem:3.42,hand:.55,touch:.75};
 export function playingBeat(s){return !s.end&&(s.boarded&&s.closed&&s.gate<3||(!s.closed||s.boarded)&&s.actionTime<(duration[s.action]||0))}
 export function act(s,i,id){
  const a=next(s);if(!a||playingBeat(s)||s.watching||s.closing||i!==a[0]||id!==a[2]||!present(s,i,a[1]))return false;
@@ -152,7 +158,11 @@ export function act(s,i,id){
   case 'show':s.showSlip=true;msg='纪衡　刚才你一伸手，我就觉得我得干点儿什么。';break;
   case 'support':if(!s.showSlip||!present(s,5,'see'))return false;s.sealBack=true;msg='周之之把押条翻过来，背后印着秤铺的记号。';break;
   case 'watch':if(!s.won||!s.pawn)return false;s.showSlip=false;s.sealBack=false;s.action='watch';s.actionTime=0;s.grips=true;s.watching=true;s.beat='掌柜松手，沙漏从零起算';return true;
+  case 'drain':if(s.watch!==180)return false;
+   s.yaw[4]=2.12;msg='林序倒了倒鞋里的水。下回……挑个不卖鱼的。';break;
   case 'take':if(s.watch!==180||!s.pawn)return false;s.stub=true;break;
+  case 'witness':if(!s.stub)return false;
+   s.yaw[0]=-2.22;msg='周之之把柜前的位置让给纪衡。';break;
   case 'compare':if(!s.stub)return false;s.mismatch=true;msg='第一次没对上。翻过来，再看撕口。';break;
   case 'flip':if(!s.mismatch)return false;s.flipped=true;break;
   case 'redeem':if(!s.stub||!s.flipped||i!==5||!s.pawn||s.closed)return false;s.redeemed=true;msg='纪衡　师傅。赎。';break;

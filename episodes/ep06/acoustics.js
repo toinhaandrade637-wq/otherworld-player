@@ -319,16 +319,19 @@ function sceneAudio(ctx){
     cross(.18,'drop',[20.64,.24,-4.1],.084);
     cross(54,'scrape',[21.62,.05,-3.67],.111,.72);
     cross(55.2,'scrape',[21.74,.05,-3.61],.09,.76);
-    cross(61,'wood',[22.18,.38,-3.37],.097);
-    cross(61.24,'wood',[22.18,.11,-3.37],.084);
+    cross(63.62,'wood',[22.18,.38,-3.37],.097);
+    cross(63.86,'wood',[22.18,.11,-3.37],.084);
     cross(66.83,'rush',[22.03,.09,-3.23],.065);
     cross(70.88,'wood',[22.34,.196,-3.37],.076,.91);
-    cross(120,'drop',[20.57,1,-4.7],.069);
+    cross(125.2,'drop',[20.57,1,-4.7],.069);
     cross(172,'latch',[21.5,1.28,-4.5],.047,.73);
     cross(180,'scrape',[21.49,.748,-4.6],.119,.75);
     if(s.watching&&Math.floor(n/11)>Math.floor(prev.watch/11))effect('rush',[22.09,1.11,-4.77],.019,.58);
     break
    }
+   case 'drain':
+    for(let j=0;j<4;j++)hit(.91+j*.106,'drop',[20.41,.035,-3.09],.045,.86+j*.089);
+    break;
    case 'take':hit(.03,'rush',[21.51,.91,-4.6],.088);break;
    case 'compare':case 'flip':hit(.043,'rush',shelf,.092,.8);break;
    case 'redeem':

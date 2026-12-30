@@ -6,8 +6,8 @@ export const way={
   repair:[14,5.21],map:[21,5.21],pier:[18.7,-.55],basket:[3.62,-1.0],ladder:[4.7,-.61],
   bridge:[21,2.28],swap:[23.84,4.53],stool:[27.6,-.65],pawn:[28,-3.96],
   scale:[21,-3.98],see:[22.18,-3.37],support:[22.73,-3.74],
-  counter:[21.62,-3.96],pane:[0,3.79],outer:[0,2.61],approach:[-2.5,-.65],west:[-2.5,2.61],pass:[2.12,2.61],exit:[2.51,2.61],
-  cabin:[-2.5,4.13],gate:[-2.5,1.35],bench:[1.22,4.55],
+  drain:[20.12,-3.03],witness:[28.87,-3.81],counter:[21.62,-3.96],pane:[0,3.79],outer:[0,2.61],approach:[-2.5,-.65],west:[-2.5,2.61],pass:[2.12,2.61],exit:[2.51,2.61],
+  cabin:[-2.5,4.13],gate:[-2.5,1.35],bench:[.96,4.55],
   left:[5.22,-2.88],mid:[5.96,-2.88],right:[8.18,-2.88],ice:[14,-2.45],
   return:[1.2,-3.89],sign:[-.95,-3.94],promise:[6.87,-3.45],wait:[-1.8,-2.41],
   window:[-.45,2.59],mirror:[2.56,-2.42],chair:[23.15,4.6],fold:[21.35,-2.5]
@@ -25,6 +25,24 @@ export function basketPosition(s){
  if(dist([x,z],way.pier)<.01&&s.moving!==1)return [19.24,-.55];
  const yaw=s.yaw?.[1]||0;
  return [x+Math.sin(yaw)*.43,z+Math.cos(yaw)*.43]
+}
+// Locked watch sequence. No free movement until the handover is over.
+// Walk in from the west, then back away with the catch in hand. The last
+// customer carries the shallow wicker insert, leaving the brass pan behind.
+export function fishSale(s){
+ if(!s.watching||s.hidePeople)return null;
+ const ramp=x=>{const u=Math.min(1,Math.max(0,x));return u*u*(3-2*u)};
+ for(const [item,start] of [[2,60.75],[0,91],[1,124.6]]){
+  const t=s.watch-start;
+  if(t< -3.34||t>=4.45)continue;
+  const last=item===1,enter=1-ramp((t+3.34)/2.64),exit=ramp((t-1.3)/3.15);
+  const position=[(last?20.37:20.24)-2.72*(enter+exit),-4.02+.96*enter+1.27*exit];
+  const stride=2.88*(1-enter)+3.003*exit,turn=ramp((t-1.29)/1.26);
+  return {item,last,t,position,stride,angle:Math.PI-1.24*enter+1.93*turn,
+    reach:ramp((t+.57)/.57),lift:ramp(t/.45),carry:ramp((t-.29)/.87),
+    gait:Math.min(1,6*(enter*(1-enter)+exit*(1-exit)))}
+ }
+ return null
 }
 export function scaleSeat(s){
  const f=Math.max(0,Math.min(1,((s.watch||0)-54)/6));

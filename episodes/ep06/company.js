@@ -1,5 +1,5 @@
 import {height,cast} from './rules.js';
-import {seat,scaleSeat,basketPosition,benchCenter} from './route.js';
+import {seat,scaleSeat,basketPosition,benchCenter,fishSale} from './route.js';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
 
 // The stage plane, not the centre of a mesh, is the reference for every pose.
@@ -29,8 +29,8 @@ export function company(k){
  }
  const full=group(crate);
  for(let j=0;j<9;j++)ball(full,mat([0xc57729,0x988d46,0x9c4a23][j%3],.71),(j%3-1)*.147,.349,(Math.floor(j/3)-1)*.148,.066,.069,.066,10);
- const fabric=[0xf6d1c4,0xc74636,0x253f83,0x9a8870,0xf6efce,0x933536,0x545158,0x3b554f,0x53666a,0x6d4b30,0x343a4d];
- const lining=[0xf7e2d6,0x231f30,0xe5e7a6,0xbcaf91,0xe5d4b8,0xad5547,0x98745a,0xc6b098,0xe6d0a2,0x815735,0x554e42];
+ const fabric=[0xf6d1c4,0xc74636,0x253f83,0x9a8870,0xf6efce,0x933536,0x545158,0x3b554f,0x53666a,0x6d4b30,0x343a4d,0x3e6259];
+ const lining=[0xf7e2d6,0x231f30,0xe5e7a6,0xbcaf91,0xe5d4b8,0xad5547,0x98745a,0xc6b098,0xe6d0a2,0x815735,0x554e42,0x9b8251];
  const signatures=[0xe9a7ff,0xff7d49,0xc54668,0xf4f9ff,0x95dcff,0xffbf3f];
  const shadowMap=new T.MeshBasicMaterial({color:0x150a0c,map:k.halo,transparent:true,opacity:.94,depthWrite:false});
  const common=new T.MeshStandardMaterial({vertexColors:true,roughness:.72});
@@ -127,8 +127,8 @@ export function company(k){
   return v().lerpVectors(a,b,.5).addScaledVector(pole,sqrt(max(.00032,length*length-span*span*.25)))
  }
  function player(i,x=0,z=0){
-  const who=active(group(root,x,0,z));who.name=cast[i]||['船工','旧饭桌摊主','卖梦婆婆','秤铺掌柜','当铺掌柜'][i-6];
-  const size=(height[i]||[1.68,1.7,1.66,1.78,1.73][i-6])/1.76,body=group(who);
+  const who=active(group(root,x,0,z));who.name=cast[i]||['船工','旧饭桌摊主','卖梦婆婆','秤铺掌柜','当铺掌柜','买鱼客'][i-6];
+  const size=(height[i]||[1.68,1.7,1.66,1.78,1.73,1.71][i-6])/1.76,body=group(who);
   body.scale.setScalar(size);
   const skin=mat([0xc49889,0x926550,0xbc9181,0xab806f,0xc59988,0xb88978][i]||0xa77f70);
   const hair=mat(i===5?0x762c25:i===1?0x582120:i===8?0xaaa49e:i===0?0x24191b:0x1c161b);
@@ -539,7 +539,16 @@ export function company(k){
 
    const shoe=group(body),hand=group(body),fingers=group(hand,0,.035,0);
    hand.name=(cast[i]||who.name)+(right?'·右掌':'·左掌');
+   shoe.name=who.name+(right?'·右鞋':'·左鞋');
    const slider=i===1;
+   const drops=[];
+   if(right&&i===4){
+    const wet=k.lit(0xb9d9db,.44);
+    for(let n=0;n<7;n++){
+     const o=ball(body,wet,0,.04,0,.004,.015,.004,6);
+     o.visible=false;drops.push(o)
+    }
+   }
    // A rolled outsole and stitched vamp retain a planted heel at Y=0.
    const leather=mat([0xab3433,0xc7cb46,0x24242a,0x392924,0xd4e0bc,0xbe824a][i]||0x292531);
    sections(shoe,dark,[[0,.042,.1,.026],[.003,.053,.119,.032],[.013,.058,.123,.034],[.021,.057,.122,.034],[.026,.052,.114,.032]],0,16);
@@ -565,6 +574,7 @@ export function company(k){
     const last=parent===pinky,child=group(parent,x,0,0);
     q.removeFromParent();q.position.x=0;child.add(q);merge(child);
     const g=child.children[0].geometry,pt=g.attributes.position,nm=g.attributes.normal;
+    if(last)child.children[0].name=who.name+(right?"·右小指":"·左小指");
     const pos=pt.array.slice(),norm=nm.array.slice();
     g.boundingSphere=new T.Sphere(v(0,.028,0),.11);
     let prev=NaN;
@@ -612,7 +622,7 @@ export function company(k){
    merge(band);
    if(i<6&&!right)for(let j=0;j<2;j++)leds.push(box(band,k.lit(signatures[i],1.7),.056,-.017,j*.028-.014,.004,.007,.022));
    limbs.push((s,pose)=>{
-    const {gait,phase,hipY,bend,seatPhase,watching,lean,own,elapsed,signing,cranking,carrying,shake,t,slip,reachChair,stabilise}=pose;
+    const {buyer,gait,phase,hipY,bend,seatPhase,watching,lean,own,elapsed,signing,cranking,carrying,shake,t,slip,reachChair,stabilise}=pose;
     const b=d<0?phase:phase+pi,a=(b+pi*.5)%(2*pi);
     // Stance speed equals the root displacement for half a stride. The
     // trailing foot leaves the ground only during its return swing.
@@ -632,10 +642,17 @@ export function company(k){
      const push=smooth(s.watch,53,54)*(1-smooth(s.watch,55.25,57));
      foot.lerp(local(counterSeat.position.x-.222,.086*size,counterSeat.position.z-.13),push)
     }
+    const empty=i===4&&right&&own==='drain'?smooth(elapsed,.21,.86)*(1-smooth(elapsed,1.36,1.99)):0;
+    if(empty)foot.lerp(v(-.154,.283,.255),empty);
+    drops.forEach((o,j)=>{
+     const t=elapsed-.746-j*.08;
+     o.visible=!!empty&&t>=0&&t<.22;
+     if(o.visible)o.position.set(foot.x-.042+.013*sin(j*12),.238-4.9*t*t,foot.z+.094+.175*t)
+    });
     shoe.position.copy(foot);shoe.position.y-=.086;
     contact.position.set(foot.x,.008,foot.z+.026);
-    contact.visible=shoe.position.y<.044;
-    shoe.rotation.x=.19*gait*sin(pi*swing)*cos(pi*swing);
+    contact.visible=shoe.position.y<.044;shoe.rotation.z=empty*.83;
+    shoe.rotation.x=.485*empty+.19*gait*sin(pi*swing)*cos(pi*swing);
     const hip=v(d*.096,hipY,0),knee=hinge(hip,foot,v(.07*d,0,1),.428);
     trouser(hip,knee,foot);
     const shoulder=v(d*.19,hipY+.48*cos(bend),lean+.48*sin(bend)),wrist=v(.237*d,hipY-.135,.061-.184*gait*sin(b));
@@ -713,12 +730,15 @@ export function company(k){
      pitch=1.59-a*(1-letGo);curl=hook=-.62*(1-letGo)
     }else if(own==='bench'){
      const [bx,bz]=benchCenter(s),slide=smooth(elapsed,0,1.1);
-     const edge=bx+(right?.229:.46)-.098*slide;
+     const edge=bx+(right?.246:.46)-.116*slide;
      wrist.copy(local(edge,.488,bz-.116));pitch=1.65;curl=hook=-.4
     }else if(own==='take'&&right){
      const q=smooth(elapsed,0,.62);wrist.copy(local(21.556-.041*q,.935+.127*q,-4.578+.224*q));pitch=1.66;curl=hook=.87
     }else if(own==='redeem'&&right){
-     wrist.copy(local(28.29+smooth(elapsed,0,.6)*.047,.923,-4.555));pitch=1.57;curl=0;hook=smooth(elapsed,.4,.9)*.83
+     // The memory returns before the matching half-palm shift.
+     const shift=smooth(elapsed,1.77,2.39);
+     wrist.copy(local(28.29+shift*.047,.922,-4.555));pitch=1.57;curl=0;
+     hook=.37*smooth(elapsed,2.32,2.58)*(1-smooth(elapsed,2.79,3.19))
     }else if(i===5&&s.watching&&s.watch>169&&s.watch<172&&right){
      // The warning comes while he is reaching. He never takes the load.
      wrist.lerp(v(-.28,1.19,.476),smooth(s.watch,169,171));pitch=1.37
@@ -730,14 +750,14 @@ export function company(k){
      const salute=1-smooth(abs(who.position.x),.29,1.31);
      wrist.lerp(v(-.235,1.396,.296),salute);pitch*=1-salute;curl=hook=0
     }else if(i===0&&s.action==='swap'&&right&&elapsed<1.23){
-     wrist.lerp(v(-.32,1.24,.34),1-smooth(elapsed,.5,1.23));pitch=.71
+     wrist.lerp(v(-.314,1.24,.329),1-smooth(elapsed,.5,1.23));pitch=.71
     }else if(s.prep&&i===1){
      wrist.set(.23*d,1.26,.434);pitch=.13
     }else if(s.prep&&i===2){
      wrist.set(.032*d,1.056+(right?.055:0),.369);pitch=1.66;curl=1.29
     }else if(s.prep&&i===4&&right){
      wrist.set(-.169,1.22,.411);pitch=.93
-    }else if(own&&right&&!['leave','meet','handshake','board','atGate','pass','end','swap','show','support','hand','touch','winch'].includes(own)){
+    }else if(own&&right&&!['leave','meet','handshake','board','atGate','pass','end','swap','show','support','hand','touch','winch','drain','witness'].includes(own)){
      wrist.set(-.199,1.012,.456);pitch=1.67
     }else if(i===8&&right&&s.steam&&s.action==='steam'&&elapsed<2.13){
      const g=k.bite,lift=smooth(elapsed,.14,2.04),theta=lift*1.55;
@@ -745,6 +765,13 @@ export function company(k){
        v(13.969-.206*sin(theta),1.173+.377*lift,-4.828-.557*lift-.206*cos(theta));
      wrist.copy(local(contact.x,contact.y+.034,contact.z));
      pitch=pi/2;roll=pi/2;curl=hook=-1.37;yaw=theta
+    }else if(buyer&&k.purchase&&(right||buyer.last)){
+     const point=k.purchase.getWorldPosition(v());
+     const a=buyer.angle,dx=buyer.last ? .155*d : 0;
+     const grasp=local(point.x+dx*cos(a)-.057*sin(a),point.y+(buyer.last ? .074 : .026),
+       point.z-dx*sin(a)-.057*cos(a));
+     wrist.lerp(grasp,buyer.reach);pitch=mix(2.91,1.5,buyer.reach);
+     roll=-d*1.23*buyer.reach;curl=hook=-1.05*buyer.reach
     }else if(i>=6){
      wrist.set(d*.14,1.021,.313);pitch=1.9
     }
@@ -757,6 +784,8 @@ export function company(k){
      end.add(v(0,-.041,0).applyEuler(new T.Euler(pitch,yaw,roll,'YXZ')))
     }
     else{end.y-=.038*cos(pitch);end.z-=.038*sin(pitch)}
+    // Optional measurement in the mesh audit. No extra state in a live playthrough.
+    k.measureArm?.(i,right,shoulder.distanceTo(end)*size,.638*size);
     const elbow=hinge(shoulder,end,pole,.319);
     sleeve(shoulder,elbow,end);
     hand.position.copy(wrist);hand.rotation.set(pitch,yaw,roll,'YXZ');
@@ -770,12 +799,17 @@ export function company(k){
    if(s.hidePeople){who.visible=false;return}
    const elapsed=s.actionTime||0,moving=s.moving===i;
    let own=false;
+   const buyer=i===11?fishSale(s):null;
+   if(i===11){
+    if(!buyer){who.visible=false;return}
+    who.position.set(buyer.position[0],0,buyer.position[1]);who.rotation.y=buyer.angle
+   }
    if(i<6){
     who.visible=(s.started||s.figures)&&i!==s.hideActor;if(!who.visible)return;
     const [u,w]=s.people[i];who.position.set(u,0,w);who.rotation.y=s.yaw[i];
-    if(!moving&&s.action&&s.pose===i&&elapsed<1.73)own=s.action
+    if(!moving&&s.action&&s.pose===i&&elapsed<(s.action==='redeem'?3.42:s.action==='drain'?2.15:1.73))own=s.action
    }else{who.visible=s.started||s.figures;if(!who.visible)return}
-   const seatPhase=i===5&&s.watching?smooth(s.watch,60,61.2)*(1-smooth(s.watch,168.34,169.88)):0;
+   const seatPhase=i===5&&s.watching?smooth(s.watch,62.5,63.7)*(1-smooth(s.watch,168.34,169.88)):0;
    const stabilise=i===0&&s.watching?smooth(s.watch,69,71)*(1-smooth(s.watch,176.9,178)):0;
    const watching=i===4&&s.watching;
    const shake=(i===0||i===5)&&s.greeting!=null&&abs(who.position.x)<.16&&!moving;
@@ -784,14 +818,14 @@ export function company(k){
    const carrying=i===1&&crate.position.y>.1;
    const cranking=i===1&&s.action==='winch'&&elapsed<1.93&&!moving;
    const reachChair=own==='chair'&&elapsed<.89;
-   const bend=signing?.58:reachChair?.52+.43*smooth(elapsed,.1,.67):cranking?.93:own==='bench'?.88:own==='maps'?.58:own==='take'?.46:own==='redeem'?.39:slip?.1:carrying?.075:i>=6?.129:moving?.08:.016;
-   const phase=(s.stride[i]||0)*pi/.58;
-   const gait=moving?1:0;
+   const bend=buyer ? .135+.27*buyer.reach*(1-buyer.carry) : signing?.58:reachChair?.52+.43*smooth(elapsed,.1,.67):cranking?.93:own==='bench'?.88:own==='maps'?.58:own==='take'?.46:own==='redeem'?.39:slip?.1:carrying?.075:i>=6?.129:moving?.08:.016;
+   const phase=(buyer?buyer.stride:s.stride[i]||0)*pi/.58;
+   const gait=buyer?buyer.gait:moving?1:0;
    const bob=moving?-.033*(sin(phase)**2):.004*sin(t*2+i);
    const effort=cranking?.213:own==='bench'?.309:reachChair?.073:0;
    const hipY=mix(.91+bob-effort,.535,seatPhase),lean=cranking?.065:reachChair?.042:0;
    if(slip)who.rotation.y=i===0?-2.53:2.72;
-   if(own==='bench')who.rotation.y=-.94+.887*smooth(elapsed,0,1.1);
+   if(own==='bench')who.rotation.y=-.922+1.523*smooth(elapsed,0,1.1);
    if(i===0&&s.watching)who.rotation.y=-1.135+.322*stabilise;
    if(i===5&&s.watching&&s.watch>54){
     // The route marks the seat centre. Stand a half-step in front before
@@ -815,6 +849,15 @@ export function company(k){
    const eyeTarget=shake?.02:glance?.08:.065;
    head.rotation.y=eyeTarget*sin(t+i)+(i===5&&s.watching?-.33:i===0&&s.watching?-.39:s.prep&&i===0?-.55:0);
    head.rotation.x=-.68*bend+(glance?.27:s.touch?i===0?-.074:.021:seatPhase?.093:i>=6?.17:.043)+.265*looking+scaleGlance;
+   if(i===0&&s.action==='redeem'&&!moving&&s.moving!==5){
+    head.rotation.x=.632-.573*smooth(elapsed,2.9,3.38);
+    head.rotation.y=-.26+.74*smooth(elapsed,2.9,3.38)
+   }
+   if(own==='drain')head.rotation.x=.085+.41*smooth(elapsed,.16,.69)*(1-smooth(elapsed,1.36,2.04));
+   if(own==='redeem'){
+    const glance=smooth(elapsed,2.81,3.38);
+    head.rotation.x+=.17-.42*glance;head.rotation.y-=1.07*glance
+   }
    head.rotation.z=.013*cos(t*1.28+i)+(shake&&i===0?.078*looking:0);
    const quiet=.002*sin(t*1.47+i);
    for(const pupil of eyeMovers){
@@ -832,11 +875,12 @@ export function company(k){
    }
    const blink=(t+i*1.37)%(3.51+i*.19);
    eyes.scale.y=(1-.93*sin(pi*clamp(blink/.134)))*(1-.21*softSmile);
-   const pose={gait,phase,hipY,bend,seatPhase,watching,lean,own,elapsed,signing,cranking,carrying,shake,t,slip,reachChair,stabilise};
+   const pose={buyer,gait,phase,hipY,bend,seatPhase,watching,lean,own,elapsed,signing,cranking,carrying,shake,t,slip,reachChair,stabilise};
    for(const fn of limbs)fn(s,pose)
   })
  }
  for(let i=0;i<6;i++)player(i);
+ player(11);
  for(let j=0;j<5;j++)player(j+6,j===2?13.969:j*7+.55,j===2?-5.565:-5.94);
  return (s,t)=>{
   const [x,z]=seat(s),[cx,cz]=scaleSeat(s),[bx,bz]=basketPosition(s);
