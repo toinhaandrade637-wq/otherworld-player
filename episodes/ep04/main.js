@@ -19,11 +19,12 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = .92;
+renderer.physicallyCorrectLights = true;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#b8c5b6');
-scene.fog = new THREE.Fog('#b8c5b6', 48, 155);
+scene.background = new THREE.Color('#c4cdc7');
+scene.fog = new THREE.FogExp2('#b9c4bf', .0105);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .05, 220);
 camera.position.set(-18, 1.72, -28);
 let yaw = Math.PI, pitch = -0.04;
@@ -54,6 +55,39 @@ const palette = {
   warm: new THREE.MeshStandardMaterial({ color: '#d19057', emissive: '#6a331a', emissiveIntensity: .35, roughness: .42 }),
 };
 
+// Small-scale surface variation keeps the old campus from reading as clean, untextured blocks.
+// These are deterministic procedural textures so the browser scene stays self-contained.
+function surfaceTexture(base, fleck, repeatX = 3, repeatY = 3, grid = false) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const ctx = c.getContext('2d'); ctx.fillStyle = base; ctx.fillRect(0, 0, 128, 128);
+  let seed = 17;
+  const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 520; i++) {
+    const a = .025 + rand() * .12; const s = .35 + rand() * 1.8;
+    ctx.globalAlpha = a; ctx.fillStyle = fleck;
+    ctx.fillRect(rand() * 128, rand() * 128, s, s);
+  }
+  if (grid) {
+    ctx.globalAlpha = .18; ctx.strokeStyle = fleck; ctx.lineWidth = 1;
+    for (let i = 0; i <= 128; i += 16) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 128); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(128, i); ctx.stroke(); }
+  }
+  ctx.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeatX, repeatY); t.anisotropy = 4;
+  return t;
+}
+palette.plaster.map = surfaceTexture('#d0cbbb', '#6b6455', 2.2, 2.2);
+palette.plaster.bumpMap = surfaceTexture('#808080', '#b8b8b8', 3.5, 3.5); palette.plaster.bumpScale = .055;
+palette.plasterShade.map = surfaceTexture('#aaa69a', '#5a584e', 2.4, 2.4);
+palette.tile.map = surfaceTexture('#c8d4cc', '#6a756f', 5, 5, true);
+palette.tile.bumpMap = surfaceTexture('#808080', '#b9b9b9', 8, 8, true); palette.tile.bumpScale = .028;
+palette.terrazzo.map = surfaceTexture('#666861', '#c5bda8', 7, 7);
+palette.wood.map = surfaceTexture('#5f4634', '#c39769', 3.4, 1.4);
+palette.woodLight.map = surfaceTexture('#967052', '#ddba8a', 3.4, 1.6);
+palette.locker.map = surfaceTexture('#66786f', '#bcc8bd', 6, 3, true);
+palette.metal.map = surfaceTexture('#62645f', '#d0c6ac', 4, 4);
+for (const mat of Object.values(palette)) { if (mat.isMaterial) { mat.needsUpdate = true; } }
+
 const obstacles = [];
 const props = [];
 const nodes = [
@@ -73,6 +107,25 @@ let activeNode = nodes[0], visited = new Set();
 let storyElapsed = 0, bellIndex = 0, broadcastUsed = false, broadcastRemaining = 0, girlChoosing = false, finalConfirmed = false;
 let rescueHeld = false, rescueProgress = 0, captured = false, girlActor = null, girlTarget = null, statusMessage = '';
 let gameStatus = 'playing', heardNoise = false, lastNoiseAt = -Infinity, directorActor = null;
+let audioContext = null, ambienceGain = null;
+function initAudio() {
+  if (audioContext || !window.AudioContext) return;
+  audioContext = new AudioContext();
+  ambienceGain = audioContext.createGain(); ambienceGain.gain.value = .018; ambienceGain.connect(audioContext.destination);
+  const hum = audioContext.createOscillator(); hum.type = 'sine'; hum.frequency.value = 58;
+  const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 180;
+  hum.connect(filter).connect(ambienceGain); hum.start();
+}
+function playBellSound() {
+  if (!audioContext) return;
+  const now = audioContext.currentTime;
+  for (const [freq, gain] of [[392, .12], [523.25, .08], [784, .045]]) {
+    const osc = audioContext.createOscillator(); const amp = audioContext.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now); osc.detune.setValueAtTime(-6, now);
+    amp.gain.setValueAtTime(.0001, now); amp.gain.exponentialRampToValueAtTime(gain, now + .025); amp.gain.exponentialRampToValueAtTime(.0001, now + 2.4);
+    osc.connect(amp).connect(audioContext.destination); osc.start(now); osc.stop(now + 2.5);
+  }
+}
 function setStatus(message) { statusMessage = message; interactionEl.textContent = message; }
 const input = { forward: false, back: false, left: false, right: false };
 
@@ -129,6 +182,8 @@ function buildGround() {
   for (let floor = 0; floor < 4; floor++) {
     const y = 2 + floor * 4.05;
     box('floor-band', 0, y, 18.45, 45, .18, 16.8, palette.tileDark, { cast: false });
+    box('floor-slab', 0, y - 1.88, 18.45, 44.5, .16, 16.25, palette.plasterShade, { cast: false });
+    box('floor-back-light', 0, y + 1.9, 26.65, 44.5, 3.65, .16, palette.plaster, { cast: false });
     for (let x = -18; x <= 18; x += 4.5) { box('facade-column', x, y + 1.9, 9.65, .22, 3.85, .35, palette.plasterShade); windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0); }
   }
   box('front-roof', 0, 18.2, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
@@ -136,6 +191,19 @@ function buildGround() {
   for (const x of [-20, -10, 0, 10, 20]) windowUnit(x, 2.65, -7.18, 3.6, 1.8, 0);
   for (let x = -18; x <= 18; x += 6) windowUnit(x, 6.5, 27.28, 3.8, 2.0, Math.PI);
   for (const [x, z] of [[-27, -27], [28, -28], [-30, 2], [30, 31], [-28, 34]]) tree(x, z, 1.1);
+}
+
+function buildAtmosphere() {
+  const shaftMat = new THREE.MeshBasicMaterial({ color: '#f5d8a4', transparent: true, opacity: .055, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  for (const [x, z, rot] of [[-17, 7, -.08], [-8, 10, .1], [2, 10, -.06], [14, 10, .08]]) {
+    const shaft = new THREE.Mesh(new THREE.ConeGeometry(1.6, 9, 4, 1, true), shaftMat); shaft.position.set(x, 3.9, z); shaft.rotation.z = rot; shaft.rotation.x = Math.PI / 2; shaft.name = 'sun-shaft'; world.add(shaft);
+  }
+  const dust = new THREE.BufferGeometry(); const positions = new Float32Array(360 * 3); let seed = 29;
+  const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 360; i++) { positions[i * 3] = -21 + rand() * 42; positions[i * 3 + 1] = .5 + rand() * 4.8; positions[i * 3 + 2] = 6 + rand() * 19; }
+  dust.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const dustMat = new THREE.PointsMaterial({ color: '#f2dfb7', size: .028, transparent: true, opacity: .34, depthWrite: false, blending: THREE.AdditiveBlending });
+  const dustPoints = new THREE.Points(dust, dustMat); dustPoints.name = 'corridor-dust'; world.add(dustPoints); props.push(dustPoints);
 }
 
 function buildInterior() {
@@ -202,6 +270,27 @@ function buildInterior() {
   box('rescue-bar-post', -1.6, .82, 10.3, .08, 1.5, .08, palette.red); box('rescue-bar-grip', -1.25, 1.5, 10.3, .72, .1, .1, palette.red);
 }
 
+function buildLifeTraces() {
+  const paper = new THREE.MeshStandardMaterial({ color: '#d8cdb0', roughness: .95, side: THREE.DoubleSide });
+  const stain = new THREE.MeshBasicMaterial({ color: '#514b42', transparent: true, opacity: .12, depthWrite: false, side: THREE.DoubleSide });
+  for (const [x, z, rot] of [[-20.2, 8.5, .08], [-15.5, 9.3, -.06], [-5.5, 9.3, .04], [5.2, 9.3, -.05], [16.5, 9.2, .07]]) {
+    const notice = new THREE.Mesh(new THREE.PlaneGeometry(1.05, .72), paper); notice.position.set(x, 1.98, z); notice.rotation.set(0, rot, 0); notice.name = 'worn-notice'; world.add(notice);
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 6), palette.red); pin.position.set(x - .34, 2.26, z - .01); world.add(pin);
+  }
+  for (const [x, z, rx, rz] of [[-13.4, 13.5, 1.2, .45], [-7.1, 16.8, .9, .34], [2.6, 13.8, 1.4, .38], [12.2, 17.2, .8, .28]]) {
+    const mark = new THREE.Mesh(new THREE.CircleGeometry(1, 24), stain); mark.rotation.x = -Math.PI / 2; mark.scale.set(rx, rz, 1); mark.position.set(x, .061, z); mark.name = 'floor-wear'; world.add(mark);
+  }
+  // Small evidence of use: a tipped bin, scattered pages and a door left ajar.
+  cyl('corridor-bin', -11.2, .42, 13.4, .28, .72, palette.metal, 12);
+  box('fallen-paper', -11.05, .065, 13.9, .55, .015, .38, paper, { cast: false });
+  box('fallen-paper-2', -10.68, .067, 13.75, .36, .018, .24, paper, { cast: false });
+  const ajar = door(-4.15, 0, 9.38, 1.18, 2.35, -.22, palette.wood); ajar.name = 'ajar-classroom-door';
+  for (const [x, z] of [[-18.6, 19.7], [-17.8, 21.6], [-16.5, 23.8]]) {
+    cyl('plant-pot-detail', x, .27, z, .24, .42, palette.wood, 12);
+    for (let i = 0; i < 4; i++) { const leaf = new THREE.Mesh(new THREE.PlaneGeometry(.12, .62), palette.curtain); leaf.position.set(x + (i - 1.5) * .11, .75 + i * .06, z); leaf.rotation.y = (i - 1.5) * .28; leaf.rotation.z = (i - 1.5) * .14; world.add(leaf); }
+  }
+}
+
 function buildPlayground() {
   box('bell-frame-top', 0, 8.2, -31, 7.5, .32, .35, palette.metal);
   for (const x of [-3.5, 3.5]) box('bell-frame-leg', x, 4.1, -31, .32, 8, palette.metal);
@@ -224,10 +313,11 @@ function buildCharacters() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight('#fff4d6', '#334e52', 1.5));
-  const sun = new THREE.DirectionalLight('#ffe2b2', 3.2); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; scene.add(sun);
-  const fill = new THREE.DirectionalLight('#9fc8d5', .7); fill.position.set(42, 18, 30); scene.add(fill);
-  for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#e8b47f', 1.1, 8, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
+  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', 1.05));
+  scene.add(new THREE.AmbientLight('#87938d', .28));
+  const sun = new THREE.DirectionalLight('#ffdca6', 2.15); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
+  const fill = new THREE.DirectionalLight('#a8c7cb', .42); fill.position.set(42, 18, 30); scene.add(fill);
+  for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .58, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
 }
 
 function buildNodeMarkers() {
@@ -311,7 +401,7 @@ function advanceBell() {
   if (bellIndex === 3 && !finalConfirmed) { gameStatus = 'failed'; setStatus('第三铃响完，女孩还没有完成自主确认。本局失败。'); }
   updateHud();
 }
-function ringBell() { if (gameStatus === 'playing') advanceBell(); }
+function ringBell() { initAudio(); if (gameStatus === 'playing') { advanceBell(); playBellSound(); } }
 function broadcast() {
   const nearBroadcastRoom = Math.hypot(camera.position.x - nodes[0].x, camera.position.z - nodes[0].z) < nodes[0].radius + .8;
   if (!nearBroadcastRoom) { setStatus('需要回到广播室分机旁，才能改变东楼走廊灯。'); return; }
@@ -375,7 +465,7 @@ function animate() {
 }
 
 for (const [key, prop] of [['w','forward'],['arrowup','forward'],['s','back'],['arrowdown','back'],['a','left'],['arrowleft','left'],['d','right'],['arrowright','right']]) {
-  addEventListener('keydown', e => { if (e.key.toLowerCase() === key) input[prop] = true; if (e.key.toLowerCase() === 'e') interact(); if (e.key.toLowerCase() === 'r') toggleRescue(true); });
+  addEventListener('keydown', e => { initAudio(); if (e.key.toLowerCase() === key) input[prop] = true; if (e.key.toLowerCase() === 'e') interact(); if (e.key.toLowerCase() === 'r') toggleRescue(true); });
   addEventListener('keyup', e => { if (e.key.toLowerCase() === key) input[prop] = false; if (e.key.toLowerCase() === 'r') toggleRescue(false); });
 }
 canvas.addEventListener('click', () => { if (document.pointerLockElement !== canvas) canvas.requestPointerLock?.(); });
@@ -386,6 +476,6 @@ document.querySelector('#girlBtn').addEventListener('click', startGirlRoute);
 const rescueBtn = document.querySelector('#rescueBtn'); rescueBtn.addEventListener('pointerdown', () => toggleRescue(true)); rescueBtn.addEventListener('pointerup', () => toggleRescue(false)); rescueBtn.addEventListener('pointerleave', () => toggleRescue(false));
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-buildGround(); buildInterior(); buildPlayground(); buildCharacters(); buildLights(); buildNodeMarkers(); updateRoute(); updateHud();
+buildGround(); buildInterior(); buildLifeTraces(); buildPlayground(); buildCharacters(); buildLights(); buildAtmosphere(); buildNodeMarkers(); updateRoute(); updateHud();
 window.__ZERO_BELL__ = { scene, camera, nodes, ringBell, broadcast, startGirlRoute, interact, getState: () => ({ gameStatus, bellIndex, broadcastUsed, broadcastRemaining, girlChoosing, finalConfirmed, captured, rescueProgress }) };
 loading.remove(); hud.hidden = false; canvas.focus(); animate();
