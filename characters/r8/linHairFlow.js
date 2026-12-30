@@ -467,7 +467,7 @@ export function linHair(head){
  black.name='林序 · 发根'
  dense.attach(group,'枕骨与鬓角',black,0,true)
  const tex=cuticles()
- const fibre=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,map:tex,transparent:true,depthWrite:false})
+ const fibre=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,map:tex,transparent:true,depthWrite:false,roughness:.56,clearcoat:.08,clearcoatRoughness:.28,specularIntensity:.34})
  fibre.forceSinglePass=true;fibre.name='林序 · 发丝'
  body.attach(group,'底层发束',fibre,1)
  veil.attach(group,'表层发束',fibre,2)

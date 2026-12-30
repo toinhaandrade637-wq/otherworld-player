@@ -1042,7 +1042,7 @@ export function addHair(c,head,torso){
  const tex=studio?silkMap():fibreMap()
  const shellInk=studio?new T.MeshPhysicalMaterial({vertexColors:true,roughness:.94,specularIntensity:.14}):null
  const filament={vertexColors:true,map:tex,transparent:true,depthWrite:false,side:T.DoubleSide}
- const cuticle=studio?new T.MeshBasicMaterial(filament):new T.MeshStandardMaterial({vertexColors:true,roughness:.77,map:tex})
+ const cuticle=studio?new T.MeshPhysicalMaterial({...filament,roughness:.56,clearcoat:.08,clearcoatRoughness:.28,specularIntensity:.34}):new T.MeshStandardMaterial({vertexColors:true,roughness:.77,map:tex})
  const rootMat=shellInk||new T.MeshStandardMaterial({vertexColors:true,roughness:.8,map:tex})
  const strays=studio?new T.MeshPhysicalMaterial({...filament,roughness:.67,specularIntensity:.21}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,side:T.DoubleSide})
  strays.userData.filament=true

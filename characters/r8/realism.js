@@ -76,7 +76,9 @@ function skinShader(material,detail){
     #include <lights_fragment_begin>
     float filmScatter=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),2.35);
     filmScatter*=.34+.66*filmSkinSample.g;
-    reflectedLight.directDiffuse+=vec3(.032,.010,.008)*filmScatter;`
+    reflectedLight.directDiffuse+=vec3(.032,.010,.008)*filmScatter;
+    float viewScatter=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),1.82);
+    reflectedLight.directDiffuse+=vec3(.010,.0032,.0021)*viewScatter*(.72+.28*filmSkinSample.g);`
   )
   shader.fragmentShader=shader.fragmentShader.replace(
    '#include <roughnessmap_fragment>',
@@ -118,18 +120,18 @@ export function enhanceCharacterMaterials(root,c){
    // Give the CPU renderer the same semantic hint as the WebGL path.
    if(name===bodyMaterialName)material.name='肤色 · 身体'
    uvFor(mesh)
-   material.roughness=Math.min(Number.isFinite(material.roughness)?material.roughness:.72,.68)
+   material.roughness=Math.min(Number.isFinite(material.roughness)?material.roughness:.72,.66)
    material.metalness=0
-   if('specularIntensity' in material)material.specularIntensity=.31
+   if('specularIntensity' in material)material.specularIntensity=.24
    if('specularColor' in material)material.specularColor.setRGB(1,.73,.68)
    if('sheen' in material){
-    material.sheen=.075
-    material.sheenRoughness=.54
-    material.sheenColor.setRGB(.52,.17,.12)
+    material.sheen=.035
+    material.sheenRoughness=.62
+    material.sheenColor.setRGB(.40,.11,.08)
    }
    if(!material.bumpMap){
     material.bumpMap=heightMap
-    material.bumpScale=mesh.name.includes('颈')?.000022:.000035
+    material.bumpScale=mesh.name.includes('颈')?.000031:.000045
    }
    if(!material.roughnessMap)material.roughnessMap=roughnessMap
    material.needsUpdate=true

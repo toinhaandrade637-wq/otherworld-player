@@ -13,7 +13,7 @@ export function auditHero(root,c){
  const faceHeight=headSize.y
  const height=size.y
  const report={
-  version:'R11-hero-gate',actor:c.id,name:c.name,
+  version:'R13-hero-gate',actor:c.id,name:c.name,
   bounds:{width:+size.x.toFixed(4),height:+height.toFixed(4),depth:+size.z.toFixed(4)},
   head:{width:+headSize.x.toFixed(4),height:+faceHeight.toFixed(4),depth:+headSize.z.toFixed(4)},
   ratios:{headToBody:+(faceHeight/Math.max(height,.001)).toFixed(4),shoulderToHeight:+(size.x/Math.max(height,.001)).toFixed(4)},
