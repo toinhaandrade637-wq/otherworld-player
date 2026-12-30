@@ -1,0 +1,333 @@
+'use strict';
+const $=id=>document.getElementById(id),embed=parent!==window,liveActs=['key','city','gate','life','choice','invite','open','pass','teacher','campus','withdraw'];
+let story=opening08(),feet={x:0,z:0},preview=null,shot=-1,fly=null,path08Now=null,standby=null,heading=0,tilt=0;
+let crossing=null;
+let keys=new Set(),stick=[0,0],token=0,ready=false,disposed=false,fast=innerWidth<600,blocking=false,roomID='',busyUntil=0;
+let prevTime=0,navTime=0,observe=0,hold=0,dialog='',noiseTimer,shadeGray;
+const previewList=[['云上站台','空列车'],['无人城','早食铺与六扇门'],...places08.map((n,i)=>[n,names08[i]]),['空教室','云上日景'],['空教室','选择之夜'],['毕业校园','校门与白乌鸦']];
+function location08(){
+ if(preview!==null)return previewList[preview][0];
+ const a=story.act;if(a==='arrival')return '第零号世界';
+ if(a==='key')return '空列车 · 云上站台';
+ if(a==='city'||a==='gate')return '无人城';
+ if(a==='life'||a==='cut')return places08[story.who];
+ if(a==='campus')return '毕业校园';
+ if(a==='end')return '人间乐园';
+ return '空教室'
+}
+function note(text){clearTimeout(noiseTimer);$('notice').textContent=text;$('notice').hidden=false;noiseTimer=setTimeout(()=>$('notice').hidden=true,2800)}
+function resize(){
+ renderer.setPixelRatio(fast?Math.min(.95,790/innerWidth):Math.min(1.55,devicePixelRatio,2100/innerWidth));
+ renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true
+}
+function orient(a){camera.position.fromArray(a);camera.lookAt(...a.slice(3,6));dirty=true}
+function clearWalk(){path08Now=null;standby=null;keys.clear();stick=[0,0];fly=null}
+function setCamera(id){
+ if(!layout.shots[+id]||crossing)return false;
+ clearWalk();shot=+id;orient(layout.shots[shot].slice(1));camera.fov=innerWidth<600?68:54;camera.updateProjectionMatrix();refresh();closeMenu();return true
+}
+function viewpoint(){
+ shot=-1;camera.position.set(feet.x,1.6,feet.z);camera.rotation.set(tilt,heading,0,'YXZ');dirty=true
+}
+function lookGround(x,y,z){heading=Math.atan2(feet.x-x,feet.z-z);tilt=Math.atan2(y-1.6,Math.hypot(feet.x-x,feet.z-z));viewpoint()}
+function faceTarget(){if(focusPoint){let {x,y,z}=focusPoint;if(story.act==='city'&&!preview){y=4.1;z=26.83}lookGround(x,y,z)}}
+function survey(on){
+ if(on){clearWalk();viewpoint()}else setCamera(0);refresh()
+}
+function idOf(s){
+ if(['arrival','key','city','gate'].includes(s.act))return 'station';
+ if(['life','cut'].includes(s.act))return 'life'+s.who;
+ if(s.act==='campus'||(s.act==='end'&&s.passed.length===6))return 'campus';
+ return 'class'
+}
+function buildWorld(preserve=false){
+ const s=story,p=preview,a=s.act,oldFeet={...feet},before=roomID;
+ clearWalk();clearWorld();token++;
+ roomID=p===null?idOf(s):p<=1?'station':p<=7?'life'+(p-2):p===10?'campus':'class';
+ const working=p===null;
+ if(roomID==='station'){
+  station(working?(a==='gate'?2:a==='city'?1:0):p===1?2:0,working?s.who:0,blocking);
+  if(working&&a==='key')layout.start=[0,1.6,-5.98,0,1.36,1];
+  if(a==='city'&&working&&!preserve)layout.start=[3.4,1.6,.19,0,1.76,8.6];
+  if(a==='gate'&&working||p===1)layout.start=[0,1.6,18.85,0,2.68,27.6];
+  if(preserve||a==='city'||a==='gate'||p!==null)elapsed=1.16;
+  if(a==='gate'&&!s.dayDone.length&&working)elapsed=0;
+ }else if(roomID==='class'){
+  classroom(working?s:{act:'preview',day:p===8},!working,blocking);
+  if(a==='withdraw'&&working)target(0,1.36,5.45,0,4.88);
+  if(a==='record'&&s.choices[s.who]==='stay'&&working){clearWorld();roomID='life'+s.who;([0,3,4].includes(s.who)?interior:venue)(s.who,1)}
+ }else if(roomID==='campus')campus(!working||s.invited&&!s.refused&&!s.seventh);
+ else{
+  const i=+roomID.slice(4),f=working?(a==='cut'&&s.phase===2?1:s.phase):previewPhase;
+  ([0,3,4].includes(i)?interior:venue)(i,f);
+ }
+ batch();
+ const st=layout.start;
+ feet={x:st[0],z:st[2]};if(preserve&&before===roomID&&stands(oldFeet.x,oldFeet.z))feet=oldFeet;
+ if(!stands(feet.x,feet.z)){
+  let found=false;
+  for(let r=.05;r<2&&!found;r+=.05)for(let h=0;h<24;h++){
+   let x=st[0]+r*Math.cos(h*PI/12),z=st[2]+r*Math.sin(h*PI/12);
+   if(stands(x,z)){feet={x,z};found=true;break}
+  }
+ }
+ orient(st);heading=camera.rotation.y;tilt=camera.rotation.x;
+ camera.fov=innerWidth<600?72:56;camera.updateProjectionMatrix();
+ if(!working||a==='arrival')setCamera(p===1?5:0);
+ else if(a==='campus'||a==='end'&&roomID==='campus')setCamera(0);
+ else if(a==='closing')setCamera(4);
+ else if(a==='observation')setCamera(2);
+ else if(a==='cut'&&s.phase===4) {viewpoint();lookGround(...st.slice(3))}
+ else if(a==='record')setCamera(1);
+ else if(preserve&&before===roomID&&focusPoint&&['open','pass'].includes(a)&&s.fresh>=0){lookGround(doorX[s.fresh],1.4,-5.25)}
+ else if(preserve&&before===roomID&&focusPoint&&a==='invite'){faceTarget()}
+ else if(preserve&&before===roomID&&goalFoot()&&distance(feet,goalFoot())<1.05)faceTarget();
+ else if(a==='city')lookGround(0,2.4,8.6);
+ else if(preserve&&before===roomID&&a==='cut'){camera.rotation.set(saveAngles[1],saveAngles[0],0,'YXZ');heading=saveAngles[0];tilt=saveAngles[1];viewpoint()}
+ else {viewpoint();if(a==='gate')lookGround(0,2.54,27.38)}
+ if(working&&a==='life'&&s.who===1&&s.phase%2===1&&s.phase<4)lookGround(0,1,-30.8);
+ if(working&&a==='cut'&&s.phase===6&&s.who===0)setCamera(5);
+ if(a==='teacher'&&working)setCamera(4);
+ if(a==='arrival'&&working){feet={x:0,z:-5.98};heading=PI;tilt=0}
+ if(a==='invite'&&s.marks.length&&working&&nearby()){faceTarget();camera.fov=34;camera.updateProjectionMatrix()}
+ document.title=location08()+' · 人间乐园 EP08';
+ busyUntil=(s.fresh>=0&&!preview?1.12:a==='key'?.99:a==='gate'?.97:0);
+ moves.forEach(fn=>fn(elapsed,0));dirty=true;refresh();
+}
+let saveAngles=[0,0],previewPhase=0,savedFoot=null;
+function previewScene(n){
+ if(preview===null)savedFoot={...feet};
+ preview=n;previewPhase=0;closeMenu();buildWorld()
+}
+function resume(){
+ closeMenu();preview=null;buildWorld();
+ if(savedFoot&&stands(savedFoot.x,savedFoot.z)){feet=savedFoot;if(liveActs.includes(story.act))viewpoint()}
+ savedFoot=null;refresh()
+}
+function nearby(){
+ if(!focusPoint)return false;
+ const p=goalFoot();
+ return distance(feet,p)<.27&&distance(feet,focusPoint)<1.135&&segment(feet,p)
+}
+function facing(){
+ if(!focusPoint||shot!==-1)return false;
+ const v=v3(focusPoint.x,focusPoint.y,focusPoint.z).sub(camera.position).normalize();
+ return v.dot(camera.getWorldDirection(v3()))>.62
+}
+function navigate(){
+ if(path08Now||standby){clearWalk();refresh();return}
+ closeMenu();survey(true);
+ if(nearby()){faceTarget();refresh();return}
+ if(layout.terminal&&elapsed<1.03){standby=true;refresh();return}
+ const path=route(feet,goalFoot());
+ if(!path){note('当前站位没有可用路线，请退后半步。');return}
+ path08Now=path;navTime=0;refresh()
+}
+function issue(cmd){
+ if(crossing)return false;
+ if(preview!==null||path08Now||standby||elapsed<busyUntil)return false;
+ const a=story.act,role=story.who;
+ if(liveActs.includes(a)&&!Number.isInteger(cmd)){
+  if(!nearby()||!facing())return false
+ }
+ if(a==='observation'&&observe<180)return false;
+ const next=storyStep(story,cmd,role);if(!next)return false;
+ if(!Number.isInteger(cmd))foley08.event(story);
+ if(cmd==='use'&&(a==='gate'||a==='pass')){
+  const end=a==='pass'?{x:doorX[role],z:-6.18}:{x:gates08[role],z:27.48};
+  if(!segment(feet,end)){note('门口受阻，请重新对准入口');return false}
+  crossing={end,next,role};clearWalk();refresh();return true
+ }
+ return commitBeat(next,a)
+}
+function commitBeat(next,a){
+ saveAngles=[heading,tilt];const prev=story;story=next;
+ if(story.act==='observation')observe=0;
+ const keep=(idOf(prev)===idOf(next))&&(prev.who===next.who||['gate','open','pass','invite'].includes(next.act))&&a!=='arrival'&&!(a==='cut'&&next.act==='life');
+ buildWorld(keep);return true
+}
+function actionButton(el,label,fn,cls='',disabled=false){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.disabled=disabled;
+ const k=token;b.onclick=()=>{if(token===k)fn()};el.appendChild(b);return b
+}
+const primary=(t,f,d)=>actionButton($('actions'),t,f,'prime',d),secondary=(t,f,d)=>actionButton($('actions'),t,f,'',d);
+const commandLabel=()=>({key:'看长椅上的钥匙',city:'抬头看大屏',gate:'走进'+places08[story.who],life:voices[story.who]?.[story.phase]?.[0],open:'按下自己的门把',pass:'走过自己的门',campus:'走出校门',withdraw:'离开操作区'})[story.act];
+function refresh(){
+ const a=story.act,i=story.who,who=names08[i]||'徐主任',pa=preview!==null;
+ $('choices').replaceChildren();$('actions').replaceChildren();$('title').textContent=location08();$('aim').hidden=true;
+ $('place').textContent=pa?'勘 景　 /　'+previewList[preview][1]:a==='arrival'?'EP 08　 /　人 间':a==='key'||a==='city'?'序　 /　抵达':a==='end'||a==='campus'?'尾 声　 /　毕业季':(a==='observation'||story.seventh?'规则试演':who)+'　/　'+({gate:'入梦',life:story.phase<2?'日间':story.phase<4?'入夜':'告别',cut:'转场',choice:'个人选择',record:'本人决定',invite:'共同邀请',open:'归途',pass:'归途',teacher:'第七席',closing:'黑板',withdraw:'离场',observation:'观察'}[a]||'');
+ let line=story.line;
+ if(crossing){$('line').textContent=who+'　走过门槛。';return}
+ if(pa){
+  line=(layout.shots[shot]?.[0]||'步行视角')+'　·　勘景不改变剧情进度';
+  if(preview>=2&&preview<=7)secondary(previewPhase===0?'入夜':'日间',()=>{previewPhase=previewPhase?0:2;buildWorld()});
+  secondary(shot<0?'回到机位':'步行',()=>survey(shot>=0));primary('返回排演',resume)
+ }else if(a==='arrival'){
+  line='空列车停在云海上，车门同时打开。';
+  secondary('自由勘景',()=>menu('tour'));primary('从车厢出发　→',()=>issue('begin'))
+ }else if(a==='end'){
+  primary('重新排演',()=>{story=opening08();buildWorld()});secondary('查看场景',()=>menu('tour'))
+ }else if(a==='observation'){
+  line='七人已离开操作区。观察结果不改变比赛成绩。';primary('观察中　'+Math.ceil(180-observe)+' 秒',()=>{},true)
+ }else if(['cut','record','closing'].includes(a)){
+  let l=a==='closing'?(story.passed.length===6?'回到毕业校园':'查看记录'):a==='record'?(story.choices.every(Boolean)?'回到讲台':'换下一位'):story.phase===2?(story.dayDone.length===5?'入夜':'回到城中，换下一位'):story.phase===4?(story.nightDone.length===5?'回到空教室':'切到下一段生活'):'带回'+keepsakes[i];
+  primary(l+'　→',()=>issue('next'))
+ }else{
+  if(a==='gate')names08.forEach((n,k)=>{if(!story.dayDone.includes(k))actionButton($('choices'),n,()=>issue(k),i===k?'on':'',!!path08Now)});
+  if(a==='invite')line=line||'点名册上已有 '+story.marks.length+' 个记号。';
+  if(a==='teacher'&&!story.invited)line='邀请未成立，第七席仍空着。';
+  if(a==='pass'&&!line)line='门已经打开。';
+  if(a==='open'&&!line)line=keepsakes[i]+'　·　只有本人可以打开这扇门。';
+  const label=commandLabel()||({choice:'到自己的课桌前',invite:'到点名册前',teacher:'走到讲台前'}[a]);
+  if(path08Now||standby){
+   primary('停下',navigate);line=standby?'等车门完全打开':(i===1&&a==='life'&&story.phase<4&&story.phase%2?'正沿七道奔跑':'正在走向操作位置')+'　·　'+label
+  }else if(!nearby()||!facing()){
+   primary((nearby()?'对准　':'走近　')+label,navigate);
+   if(!line)line='拖动环视，WASD 步行。也可沿路线自动走近。';
+  }else if(a==='choice'){
+   secondary('留下',()=>issue('stay'));secondary('离开',()=>issue('leave'))
+  }else if(a==='invite'){
+   secondary('不邀请',()=>issue('decline'));primary(who+'　落笔确认',()=>issue('sign'))
+  }else if(a==='teacher'){
+   if(story.invited){
+    secondary('拒绝邀请',()=>issue('decline'));
+    secondary('规则试演 · 答“到”',()=>issue('answer'))
+   }
+   primary(story.invited?'按剧本 · 再看一会儿':'收起钥匙',()=>issue('wait'))
+  }else{
+   $('aim').hidden=true;primary(label,()=>issue('use'),elapsed<busyUntil)
+  }
+ }
+ $('line').textContent=line||'拖动环视，WASD 步行。';$('hud').hidden=clean;
+}
+let clean=false;
+function cleanMode(flag){clean=flag;$('hud').hidden=flag;$('restore').hidden=!flag||embed}
+function closeMenu(){dialog='';$('drawer').hidden=true}
+function menu(kind){
+ if(crossing)return;
+ if(dialog===kind)return closeMenu();dialog=kind;
+ const pane=$('contents');pane.replaceChildren();$('drawer').hidden=false;$('drawerTitle').textContent={tour:'场景勘景',lens:'镜头机位',options:'排演与画面'}[kind];
+ const entry=(label,sub,fn,on=false)=>{let b=actionButton(pane,label,fn,on?'on':'');let e=document.createElement('em');e.textContent=sub;b.append(e)};
+ const text=t=>{let p=document.createElement('p');p.textContent=t;pane.append(p)};
+ if(kind==='tour'){
+  if(preview!==null)entry('回到排演','保留进度',resume,true);
+  previewList.forEach(([t,s],i)=>entry(t,s,()=>previewScene(i),preview===i));
+ }else if(kind==='lens'){
+  entry('回到脚下','人物视角',()=>{closeMenu();survey(true)},shot===-1);
+  layout.shots.forEach(([t],i)=>entry(t,String(i+1).padStart(2,'0'),()=>setCamera(i),shot===i))
+ }else{
+  text('拖动画面环视，滚轮调焦。WASD 或方向键步行，E 走近或操作，H 净画面。移动端可拖动左侧摇杆。');
+  entry('净画面','H',()=>{closeMenu();if(embed)parent.document.getElementById('studio-clean').click();else cleanMode(true)});
+  entry('现场音效',foley08.on?'开启':'关闭',()=>{foley08.toggle();closeMenu()});
+  entry('现场画质',fast?'流畅':'精细',()=>{fast=!fast;resize();closeMenu()});
+  entry('同机位材质对照',mono?'恢复材质':'灰模',()=>{mono=!mono;dirty=true;closeMenu()});
+  if(['station','class'].includes(roomID))entry('群像站位',blocking?'收起人物':'显示人物',()=>{blocking=!blocking;closeMenu();buildWorld(true)});
+  if(!embed)entry('保存实时画面','PNG',()=>{const a=document.createElement('a');a.href=capture();a.download='EP08-'+location08()+'.png';a.click();closeMenu()});
+  entry('回到本场起点','保留剧情',()=>{closeMenu();buildWorld()});
+  entry('从头排演','重置本次选择',()=>{if(confirm('清除本次排演进度并回到站台？')){preview=null;story=opening08();closeMenu();buildWorld()}});
+  plan08(pane);
+  text('V7.4.2 分场排演。人物为比例与站位模型，场景仍在制作中。')
+ }
+}
+function frameWalk(dt){
+ if(crossing){
+  const {end,next}=crossing,d=distance(feet,end),k=Math.min(1,dt*1.36/Math.max(.00001,d));
+  if(!sweep((end.x-feet.x)*k,(end.z-feet.z)*k,false)){crossing=null;note('门口受阻');refresh();return}
+  tilt*=.81;heading=story.act==='pass'?0:PI;viewpoint();
+  if(k===1){crossing=null;commitBeat(next,story.act)}
+  return
+ }
+ if(standby&&elapsed>1.04){standby=null;navigate()}
+ const wasReady=focusPoint&&nearby()&&facing();
+ if(path08Now){
+  navTime+=dt;let p=path08Now[0],d=distance(feet,p),dx=p.x-feet.x,dz=p.z-feet.z;
+  let running=story.act==='life'&&story.who===1&&[1,3].includes(story.phase);
+  let spd=running?Math.min(9.3,2+navTime*4.1):2.08,step=Math.min(d,dt*spd);
+  if(d>.0001&&!sweep(dx*step/d,dz*step/d,false)){path08Now=null;note('前方无法通行');refresh();return}
+  const dest=Math.atan2(-dx,-dz);heading+=Math.atan2(Math.sin(dest-heading),Math.cos(dest-heading))*Math.min(1,dt*7.1);
+  tilt+=(-.056-tilt)*Math.min(1,dt*5);viewpoint();
+  if(d-step<.00001){path08Now.shift();if(!path08Now.length){path08Now=null;faceTarget();refresh()}}
+ }else if(keys.size||stick.some(Boolean)){
+  let h=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+stick[0],v=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+stick[1];
+  const k=dt*(keys.has('shift')?4.6:1.9)/Math.max(1,Math.hypot(h,v));
+  sweep((h*Math.cos(heading)+v*Math.sin(heading))*k,(-h*Math.sin(heading)+v*Math.cos(heading))*k);
+  viewpoint();if(wasReady!==(focusPoint&&nearby()&&facing()))refresh()
+ }
+}
+function draw(){
+ scene.overrideMaterial=mono?shadeGray:null;
+ const hidden=[],bg=scene.background;
+ if(mono){scene.background=new THREE.Color('#b8c1ce');world.traverseVisible(o=>{if(o.isMesh&&(o.material.transparent||o.material.isMeshBasicMaterial&&o.geometry.type==='PlaneGeometry')){hidden.push(o);o.visible=false}})}
+ renderer.render(scene,camera);dirty=false;
+ hidden.forEach(o=>o.visible=true);scene.background=bg
+}
+function tick(t){
+ if(disposed)return;requestAnimationFrame(tick);if(document.hidden)return;
+ const raw=prevTime?Math.max(0,(t-prevTime)/1000):0,dt=Math.min(.125,raw);prevTime=t;
+ let locked=elapsed<busyUntil;elapsed+=Math.min(.55,raw);if(locked&&elapsed>=busyUntil)refresh();
+ if(story.act==='observation'&&preview===null){
+  const last=observe;observe+=raw;
+  if(observe>=180)issue('elapsed');else if(Math.floor(last)!==Math.floor(observe))refresh()
+ }
+ const budget=path08Now||crossing?Math.min(raw,.55):dt;
+ let rest=budget;
+ while(rest>0){const step=Math.min(rest,.05);frameWalk(step);rest-=step}
+ // The bus is invisible from the train. Hold the arrival shot after the door opens.
+ const still=roomID==='station'&&camera.position.z<6&&camera.getWorldDirection(v3()).z<.02;
+ if(moves.length&&(elapsed<2.2||(!still&&t-hold>(fast?110:42)))){
+  moves.forEach(f=>f(elapsed,dt));hold=t;dirty=true
+ }
+ if(dirty)draw()
+}
+function attach(){
+ let drag=null;
+ for(const k of ['tour','options','lens'])$(k).onclick=()=>menu(k);
+ $('close').onclick=closeMenu;$('restore').onclick=()=>cleanMode(false);
+ canvas.onpointerdown=e=>{closeMenu();canvas.focus();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];if(path08Now||standby){clearWalk();refresh()}};
+ canvas.onpointermove=e=>{
+  if(!drag)return;
+  camera.rotation.y-=(e.clientX-drag[0])*.004;camera.rotation.x=clamp(camera.rotation.x-(e.clientY-drag[1])*.004,-1.54,1.54);
+  if(shot<0){heading=camera.rotation.y;tilt=camera.rotation.x}
+  drag=[e.clientX,e.clientY];dirty=true
+ };
+ canvas.onlostpointercapture=canvas.onpointerup=()=>{drag=null;refresh()};
+ canvas.onwheel=e=>{e.preventDefault();camera.fov=clamp(camera.fov+e.deltaY*.025,25,86);camera.updateProjectionMatrix();dirty=true};
+ const j=$('joystick');
+ function pad(e){
+  const b=j.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/30,y=(e.clientY-b.top-b.height/2)/30,k=Math.max(1,Math.hypot(x,y));
+  stick=[x/k,y/k];j.firstChild.style.transform='translate('+stick[0]*24+'px,'+stick[1]*24+'px)'
+ }
+ j.onpointerdown=e=>{j.setPointerCapture(e.pointerId);survey(true);pad(e)};
+ j.onpointermove=e=>{if(j.hasPointerCapture(e.pointerId))pad(e)};
+ j.onlostpointercapture=()=>{stick=[0,0];j.firstChild.style.transform=''};
+ window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='h'&&!e.repeat){if(embed)parent.document.getElementById(parent.document.body.classList.contains('studio-clean')?'studio-restore':'studio-clean').click();else cleanMode(!clean)}
+  if(k==='escape'){closeMenu();clearWalk();if(!embed)cleanMode(false);refresh()}
+  if(k==='e'&&!e.repeat&&!dialog&&!clean&&$('actions').children.length===1)$('actions').firstChild.click();
+  if(['w','a','s','d','shift','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){
+   e.preventDefault();if(path08Now||standby||shot>=0){survey(true)}keys.add(k)
+  }
+ });
+ window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+ window.addEventListener('resize',resize);window.addEventListener('blur',()=>{keys.clear();stick=[0,0]});
+ document.addEventListener('visibilitychange',()=>{prevTime=0;keys.clear();stick=[0,0]});
+ if(embed){
+  document.body.classList.add('embed');
+  try{let sync=()=>cleanMode(parent.document.body.classList.contains('studio-clean'));let ob=new MutationObserver(sync);ob.observe(parent.document.body,{attributes:true,attributeFilter:['class']});sync();addEventListener('pagehide',()=>ob.disconnect())}catch{}
+ }
+}
+function capture(){draw();return canvas.toDataURL('image/png')}
+function studio(){return {cameras:layout.shots.map(([label],i)=>({id:String(i),label,active:i===shot,group:location08()})),activeCamera:String(shot),groups:[{id:'light',label:'光照',items:[[1.13,'实景'],[.8,'低照'],[1.45,'提亮']].map(([k,label])=>({id:'light:'+k,label,type:'button',active:renderer.toneMappingExposure===k}))}],nativePanel:{available:false,open:false}}}
+async function launch(){
+ try{
+  await bootGraphics();shadeGray=new THREE.MeshStandardMaterial({color:'#babbb8',roughness:.84,side:THREE.DoubleSide});attach();resize();buildWorld();draw();
+  ready=true;$('loading').hidden=true;
+  window.EP08={ready:true,getStudioState:studio,setCamera,invoke(id){if(id.startsWith('light:')){renderer.toneMappingExposure=Number(id.split(':')[1]);dirty=true;return true}return false},inspect:()=>({state:structuredClone(story),roomID,feet:{...feet},shot,goal:goalFoot(),ready:nearby(),path:path08Now?.length||0})};
+  window.__OWCapture={kind:'ep08',ready:()=>ready,capture};
+  addEventListener('pagehide',e=>{if(!e.persisted){disposed=true;ready=false;renderer.dispose();renderer.forceContextLoss()}});
+  requestAnimationFrame(tick)
+ }catch(e){console.error(e);$('loading').textContent='场景未能启动。请用支持 WebGL 2 的浏览器通过 HTTP 打开。'+e.message}
+}
+launch()

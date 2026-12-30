@@ -1,0 +1,235 @@
+{
+  "id": "EP08",
+  "title": "人间 · 第零号世界",
+  "script": "V7.4.2",
+  "edition": "R1",
+  "type": "interactive-previs",
+  "units": "m",
+  "up": "+Y",
+  "layout": {
+    "eye": 1.6,
+    "bodyRadius": 0.26,
+    "finishLine": 60,
+    "trackLane": 1.22,
+    "doorHandle": 1.02
+  },
+  "shots": {
+    "station": 9,
+    "interiors": 18,
+    "venues": 12,
+    "classroom": 6,
+    "campus": 7
+  },
+  "cast": [
+    "林序",
+    "阿野",
+    "陈默",
+    "周之之",
+    "程希",
+    "纪衡",
+    "徐主任",
+    "哥哥",
+    "父亲",
+    "母亲",
+    "主持人"
+  ],
+  "props": [
+    "瓷碗",
+    "水瓶",
+    "作品页",
+    "行李箱",
+    "黑红外套",
+    "日历",
+    "竹条点名册与红笔",
+    "钥匙串"
+  ],
+  "shared": [
+    {
+      "path": "assets/props/vendor/three-r170/three.module.min.js",
+      "bytes": 691648,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/brushed_concrete_diff.jpg",
+      "bytes": 378083,
+      "sha256": "94d2a28cca7062700f300c6ea12e8a22e165808cdd5b25e672047a2e434ecf0b"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/brushed_concrete_nor_gl.jpg",
+      "bytes": 303229,
+      "sha256": "106bc53ee6b446166f2378c956d6585f9a9ee468632b7bfb9585076c9b09ab84"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/brushed_concrete_rough.jpg",
+      "bytes": 333362,
+      "sha256": "36ee77dc679b1d1fa53ef7a608f19f75e52a99d6b0c8f44f4446da8bdb0434d1"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/rough_linen_diff.jpg",
+      "bytes": 347259,
+      "sha256": "5482a766a2d9b3a6199b35244d5530f10072a28d0c00dbb0f251e005d1b8e4f5"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/rough_linen_nor_gl.jpg",
+      "bytes": 350829,
+      "sha256": "a999cc3ab0b356c864d3d23d6937703387e7142b65ee45e86a550a06c77dfca1"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/rough_linen_rough.jpg",
+      "bytes": 588032,
+      "sha256": "9b87d8b881ef74394ab7c0e8b11a9835c659b06a62cdddb9b5ad7e66ab565c27"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/oak_wood_planks_diff.jpg",
+      "bytes": 263148,
+      "sha256": "1249dde1249ab5b4b9a844cb98e99c46c3f16eaf7d74029b964697f8bb661229"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/oak_wood_planks_nor_gl.jpg",
+      "bytes": 67305,
+      "sha256": "f07ebcecf4cba09b235d67f42312a4d424328c83d6416d36c1035ece2cec4c1f"
+    },
+    {
+      "path": "episodes/ep01/v6/assets/pbr-v6/oak_wood_planks_rough.jpg",
+      "bytes": 446471,
+      "sha256": "0d4c0d8030e190e036b9522513e9a0a0e6c0404f47a6a3ab10b6399e7445d991"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6605,
+      "sha256": "d484af9859fc12d30f93608c3f9be889e97f1e2d5f4dedcb8a6c3a8db97cda51"
+    },
+    {
+      "path": "campus.js",
+      "bytes": 16513,
+      "sha256": "1b43c6446b1b2ec2c04378569628b0bc2204e7885d71c07409cdd6d7adfc4b46"
+    },
+    {
+      "path": "cast.js",
+      "bytes": 26409,
+      "sha256": "486f2a6ca79225154630ceaf24e314e662ffbbd7ad6787f42b37ed2a74d822a5"
+    },
+    {
+      "path": "classroom.js",
+      "bytes": 7373,
+      "sha256": "6267f9fac91e0d7d1b99272df617e26e8f7e14d3636b753b5429ec6d08791dce"
+    },
+    {
+      "path": "clouds.webp",
+      "bytes": 87038,
+      "sha256": "978b0503e6f2b36501d7f801dae3eef63c4d71004ad4906efd5536219c21598d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2136,
+      "sha256": "0feceaf6369ba5f47602d89bac58c0ce63033f6a7bd5c273495401b9d3b5686c"
+    },
+    {
+      "path": "interiors.js",
+      "bytes": 44493,
+      "sha256": "5b8ceded28f31f3e8d93f00f38b42c73277e265ca6b20b2449dc62d3f2a858fb"
+    },
+    {
+      "path": "main.js",
+      "bytes": 21309,
+      "sha256": "0b8daccf5532f3510525dd955c8bfed9f2dbbbf134aa6b68522e9a3842532281"
+    },
+    {
+      "path": "rehearsal.js",
+      "bytes": 3713,
+      "sha256": "53fdfb88de934712f69d3f2700651db0e509efa5828e3ede0fd0651375fbb074"
+    },
+    {
+      "path": "render.js",
+      "bytes": 11467,
+      "sha256": "691f96a81e298794452bdd3e06efcc94deb010faff2c42e37c77d341fe27475c"
+    },
+    {
+      "path": "routes.json",
+      "bytes": 36559,
+      "sha256": "e783b676bbb36e4b5c17b5832408b18b0c45c9ed16eeff493f538238d1cd6882"
+    },
+    {
+      "path": "rules.test.mjs",
+      "bytes": 2341,
+      "sha256": "2b03ddc6144463c1cca7106d4eba299450baa228e26d827420bb0ba528e14066"
+    },
+    {
+      "path": "sequence.js",
+      "bytes": 7096,
+      "sha256": "18d07869f5f3e7cd307b0ea82708b43a68119f2d7ea815df4ce8a0f86b36f2a2"
+    },
+    {
+      "path": "sky.cpp",
+      "bytes": 2344,
+      "sha256": "cb6b157d1c33a6bcf4da978a2e3a27d30f4f35483b8026cacc510afbd3c63a1b"
+    },
+    {
+      "path": "station.js",
+      "bytes": 14497,
+      "sha256": "39f200d1d6d3e5aff36ce3cdfcfcb0a21abf9dc5325462dda7a2dc2db4196bd4"
+    },
+    {
+      "path": "stills/life0.webp",
+      "bytes": 15684,
+      "sha256": "9418c705e9b9a20b29c031e01a5e4c588f8015417c1f638eb8c9dddc25093f9a"
+    },
+    {
+      "path": "stills/life1.webp",
+      "bytes": 28802,
+      "sha256": "e8a4a70f3c5200844553f9f19ccae8156f7cf9229352355597e034e9b7468456"
+    },
+    {
+      "path": "stills/life2.webp",
+      "bytes": 10878,
+      "sha256": "3b55e36ae375ad894a6c7db2a299bfb8f34fdb89478ac746c8961338a65a72b4"
+    },
+    {
+      "path": "stills/life3.webp",
+      "bytes": 17010,
+      "sha256": "a758ecf4624f08131ec4cc56c654d57c2590947ab43e2f6acc92c368a18cd1c4"
+    },
+    {
+      "path": "stills/life4.webp",
+      "bytes": 18512,
+      "sha256": "701cb8cc361fcb4981ff6dd8ea1588a726cf048331736f6be49d0c9463d84f6a"
+    },
+    {
+      "path": "stills/life5.webp",
+      "bytes": 13900,
+      "sha256": "0e4e23aadcc9169e8c7f4abd288a49f6c066674ca7a06a796f827c978afdaeb3"
+    },
+    {
+      "path": "stills/station.webp",
+      "bytes": 52564,
+      "sha256": "9dc56ed3182d3561f56b2b4c393d3fd8188ee81a26d34ab6194b0b6077784e8c"
+    },
+    {
+      "path": "test_browser.py",
+      "bytes": 2164,
+      "sha256": "ade57b85977cb82b7545af32a9812b982281a0827c4160fc4f77a8edc30d04e7"
+    },
+    {
+      "path": "venues.js",
+      "bytes": 36594,
+      "sha256": "eac60c89c1671a0dc3c6852858f961fe65b14db1f42bb8ff990dd5cc816d31b7"
+    },
+    {
+      "path": "verify.js",
+      "bytes": 3103,
+      "sha256": "0ece112cb9dd7aba0ef385d3d6f80a9201f65c7a9de11c72d454f2ceb6f3ce6b"
+    },
+    {
+      "path": "walk.js",
+      "bytes": 2569,
+      "sha256": "0507044a6be3b51ec39ee7c6be3a74b8fcaa1b37e0f2e37b3a18669ae5e3b7d8"
+    },
+    {
+      "path": "world.css",
+      "bytes": 5692,
+      "sha256": "4e1c00db3a9670bbf540285ea67a7ab1fa01afd3ade2f6b9fa790de6c6a68c39"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const {start,step,order}=Function(readFileSync(new URL('sequence.js',import.meta.url),'utf8')+'\nreturn {start:opening08,step:storyStep,order:signatureOrder}')();
+let s,steps=0,routes=0;
+function act(cmd){
+ assert.equal(step(s,cmd,(s.who+1)%7),null);
+ const next=step(s,cmd,s.who);assert(next,[s.act,s.who,cmd]);steps++;s=next;
+ assert(!s.seventh||s.marks.length===6&&s.marks.every(Boolean));
+ assert(!s.doors.some(Boolean)||s.choices.every(Boolean));
+ assert(s.doors.every((x,i)=>!x||s.choices[i]==='leave'))
+}
+s=start();act('begin');act('use');act('use');
+for(let i of [4,0,3,2,1,5]){
+ assert.equal(s.act,'gate');act(i);act('use');act('use');act('use');act('next');
+ if(i!==5)assert.equal(step(s,i,s.who),null)
+}
+for(let i=0;i<6;i++){
+ assert.equal(s.phase,2);assert.equal(s.who,i);
+ for(let c of ['stay','leave','answer','next'])assert.equal(step(s,c,i),null);
+ act('use');act('use');act('next')
+}
+const base=s;
+for(let bits=0;bits<64;bits++){
+ s=base;
+ for(let i=0;i<6;i++){
+  const leave=Boolean(bits&1<<i);
+  assert.equal(s.act,'choice');assert.equal(s.who,i);
+  act(leave?'leave':'stay');
+  if(leave){act('use');act('use');act('next')}
+  assert.equal(s.act,'record');act('next')
+ }
+ let ballot=s;
+ for(let no=0;no<=6;no++){
+  s=ballot;
+  for(let j=0;j<=Math.min(5,no);j++){
+   assert.equal(s.who,order[j]);assert.equal(s.act,'invite');assert.equal(step(s,'answer',s.who),null);act(j===no?'decline':'sign')
+  }
+  assert.equal(s.invited,no===6);
+  while(s.act==='open')act('use');
+  while(s.act==='pass')act('use');
+  assert.equal(s.act,'teacher');assert.equal(s.who,6);
+  assert.equal(s.passed.length,s.choices.filter(x=>x==='leave').length);
+  let teacher=s;
+  if(no!==6)assert.equal(step(s,'answer',6),null);
+  for(let decision of no===6?['wait','decline','answer']:['wait']){
+   s=teacher;act(decision);
+   if(s.seventh&&bits===63){
+    assert.equal(s.act,'withdraw');assert.equal(step(s,'elapsed',6),null);
+    act('use');assert.equal(s.act,'observation');assert.equal(s.exited,7);act('elapsed')
+   }
+   assert.equal(s.act,'closing');act('next');
+   if(bits===63){assert.equal(s.act,'campus');act('use')}
+   assert.equal(s.act,'end');assert.equal(s.seventh,decision==='answer');routes++
+  }
+ }
+}
+console.log(JSON.stringify({routes,steps,choices:64}));

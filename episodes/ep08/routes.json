@@ -1,0 +1,2670 @@
+{
+ "doors": {
+  "train": true,
+  "life": 6,
+  "return": 6,
+  "preview": 11
+ },
+ "script": {
+  "summary": {
+   "steps": 96,
+   "metres": 444.817,
+   "result": {
+    "seventh": false,
+    "exited": 0,
+    "passed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "trace": [
+   {
+    "act": "arrival",
+    "who": 0,
+    "phase": 0,
+    "cmd": "begin",
+    "m": 0
+   },
+   {
+    "act": "key",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 7.805,
+    "reach": 0.68
+   },
+   {
+    "act": "city",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 18.967,
+    "reach": 0.8
+   },
+   {
+    "act": "gate",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 1,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.55,
+    "reach": 0.84
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 4.553,
+    "reach": 0.626
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 1,
+    "cmd": "use",
+    "m": 4.634,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.69,
+    "reach": 0.933
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 0.87,
+    "reach": 0.76
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.441,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.886
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 3,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.609
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.115,
+    "reach": 0.592
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0.291,
+    "reach": 0.354
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.135,
+    "reach": 0.706
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 3,
+    "cmd": "use",
+    "m": 2.583,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 2,
+    "cmd": "use",
+    "m": 2.43,
+    "reach": 0.875
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 0,
+    "phase": 4,
+    "cmd": "leave",
+    "m": 6.917,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 4,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 5,
+    "cmd": "use",
+    "m": 3.539,
+    "reach": 0.801
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 0,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 1,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 6.93,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 4,
+    "cmd": "use",
+    "m": 2.107,
+    "reach": 0.76
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0.787,
+    "reach": 0.772
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 1,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 2,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 8.707,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 4,
+    "cmd": "use",
+    "m": 5.442,
+    "reach": 0.84
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 5,
+    "cmd": "use",
+    "m": 2.115,
+    "reach": 0.676
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 2,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 3,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 4.493,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 4,
+    "cmd": "use",
+    "m": 2.867,
+    "reach": 0.587
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 5,
+    "cmd": "use",
+    "m": 2.974,
+    "reach": 0.626
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 3,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 4,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 4.535,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 4,
+    "cmd": "use",
+    "m": 1.501,
+    "reach": 0.741
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.741
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 4,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 5,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 6.675,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 4,
+    "cmd": "use",
+    "m": 2.43,
+    "reach": 0.875
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0.64,
+    "reach": 0.825
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 5,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "invite",
+    "who": 3,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 1,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 4,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 5,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 2,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 0,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "open",
+    "who": 0,
+    "phase": 6,
+    "cmd": "use",
+    "m": 6.094,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 1,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 2,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 3,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 4,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 5,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "pass",
+    "who": 0,
+    "phase": 6,
+    "cmd": "use",
+    "m": 13.51,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 1,
+    "phase": 6,
+    "cmd": "use",
+    "m": 11.337,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 2,
+    "phase": 6,
+    "cmd": "use",
+    "m": 11.192,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 3,
+    "phase": 6,
+    "cmd": "use",
+    "m": 12.543,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 4,
+    "phase": 6,
+    "cmd": "use",
+    "m": 13.146,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 5,
+    "phase": 6,
+    "cmd": "use",
+    "m": 14.335,
+    "reach": 0.689
+   },
+   {
+    "act": "teacher",
+    "who": 6,
+    "phase": 6,
+    "cmd": "wait",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "closing",
+    "who": 6,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "campus",
+    "who": 6,
+    "phase": 6,
+    "cmd": "use",
+    "m": 18.788,
+    "reach": 0.796
+   }
+  ]
+ },
+ "mixed": {
+  "summary": {
+   "steps": 77,
+   "metres": 371.409,
+   "result": {
+    "seventh": false,
+    "exited": 0,
+    "passed": [
+     0,
+     2,
+     4
+    ]
+   }
+  },
+  "trace": [
+   {
+    "act": "arrival",
+    "who": 0,
+    "phase": 0,
+    "cmd": "begin",
+    "m": 0
+   },
+   {
+    "act": "key",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 7.805,
+    "reach": 0.68
+   },
+   {
+    "act": "city",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 18.967,
+    "reach": 0.8
+   },
+   {
+    "act": "gate",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 1,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.55,
+    "reach": 0.84
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 4.553,
+    "reach": 0.626
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 1,
+    "cmd": "use",
+    "m": 4.634,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.69,
+    "reach": 0.933
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 0.87,
+    "reach": 0.76
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.441,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.886
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 3,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.609
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.115,
+    "reach": 0.592
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0.291,
+    "reach": 0.354
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.135,
+    "reach": 0.706
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 3,
+    "cmd": "use",
+    "m": 2.583,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 2,
+    "cmd": "use",
+    "m": 2.43,
+    "reach": 0.875
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 0,
+    "phase": 4,
+    "cmd": "leave",
+    "m": 6.917,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 4,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 5,
+    "cmd": "use",
+    "m": 3.539,
+    "reach": 0.801
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 0,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 1,
+    "phase": 6,
+    "cmd": "stay",
+    "m": 6.93,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 1,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 2,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 8.707,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 4,
+    "cmd": "use",
+    "m": 5.442,
+    "reach": 0.84
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 5,
+    "cmd": "use",
+    "m": 2.115,
+    "reach": 0.676
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 2,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 3,
+    "phase": 6,
+    "cmd": "stay",
+    "m": 4.493,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 3,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 4,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 4.535,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 4,
+    "cmd": "use",
+    "m": 1.501,
+    "reach": 0.741
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.741
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 4,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 5,
+    "phase": 6,
+    "cmd": "stay",
+    "m": 6.675,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 5,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "invite",
+    "who": 3,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 1,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 4,
+    "phase": 6,
+    "cmd": "decline",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "open",
+    "who": 0,
+    "phase": 6,
+    "cmd": "use",
+    "m": 6.094,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 2,
+    "phase": 6,
+    "cmd": "use",
+    "m": 4.6,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 4,
+    "phase": 6,
+    "cmd": "use",
+    "m": 4.6,
+    "reach": 0.695
+   },
+   {
+    "act": "pass",
+    "who": 0,
+    "phase": 6,
+    "cmd": "use",
+    "m": 11.21,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 2,
+    "phase": 6,
+    "cmd": "use",
+    "m": 11.192,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 4,
+    "phase": 6,
+    "cmd": "use",
+    "m": 13.146,
+    "reach": 0.689
+   },
+   {
+    "act": "teacher",
+    "who": 6,
+    "phase": 6,
+    "cmd": "wait",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "closing",
+    "who": 6,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   }
+  ]
+ },
+ "stay": {
+  "summary": {
+   "steps": 65,
+   "metres": 306.169,
+   "result": {
+    "seventh": false,
+    "exited": 0,
+    "passed": []
+   }
+  },
+  "trace": [
+   {
+    "act": "arrival",
+    "who": 0,
+    "phase": 0,
+    "cmd": "begin",
+    "m": 0
+   },
+   {
+    "act": "key",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 7.805,
+    "reach": 0.68
+   },
+   {
+    "act": "city",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 18.967,
+    "reach": 0.8
+   },
+   {
+    "act": "gate",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 1,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.55,
+    "reach": 0.84
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 4.553,
+    "reach": 0.626
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 1,
+    "cmd": "use",
+    "m": 4.634,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.69,
+    "reach": 0.933
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 0.87,
+    "reach": 0.76
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.441,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.886
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 3,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.609
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.115,
+    "reach": 0.592
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0.291,
+    "reach": 0.354
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.135,
+    "reach": 0.706
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 3,
+    "cmd": "use",
+    "m": 2.583,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 2,
+    "cmd": "use",
+    "m": 2.43,
+    "reach": 0.875
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 0,
+    "phase": 4,
+    "cmd": "stay",
+    "m": 6.917,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 0,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 1,
+    "phase": 4,
+    "cmd": "stay",
+    "m": 6.93,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 1,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 2,
+    "phase": 4,
+    "cmd": "stay",
+    "m": 8.707,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 2,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 3,
+    "phase": 4,
+    "cmd": "stay",
+    "m": 4.493,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 3,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 4,
+    "phase": 4,
+    "cmd": "stay",
+    "m": 4.535,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 4,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 5,
+    "phase": 4,
+    "cmd": "stay",
+    "m": 6.675,
+    "reach": 0.937
+   },
+   {
+    "act": "record",
+    "who": 5,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "invite",
+    "who": 3,
+    "phase": 4,
+    "cmd": "sign",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 1,
+    "phase": 4,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 4,
+    "phase": 4,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 5,
+    "phase": 4,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 2,
+    "phase": 4,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 0,
+    "phase": 4,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "teacher",
+    "who": 6,
+    "phase": 4,
+    "cmd": "wait",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "closing",
+    "who": 6,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   }
+  ]
+ },
+ "rule": {
+  "summary": {
+   "steps": 98,
+   "metres": 452.167,
+   "result": {
+    "seventh": true,
+    "exited": 7,
+    "passed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "trace": [
+   {
+    "act": "arrival",
+    "who": 0,
+    "phase": 0,
+    "cmd": "begin",
+    "m": 0
+   },
+   {
+    "act": "key",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 7.805,
+    "reach": 0.68
+   },
+   {
+    "act": "city",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 18.967,
+    "reach": 0.8
+   },
+   {
+    "act": "gate",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 1,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 0,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.55,
+    "reach": 0.84
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 8.788,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 0,
+    "cmd": "use",
+    "m": 4.553,
+    "reach": 0.626
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 1,
+    "cmd": "use",
+    "m": 4.634,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 9.944,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 0,
+    "cmd": "use",
+    "m": 1.69,
+    "reach": 0.933
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 1,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "gate",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 11.873,
+    "reach": 0.8
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 0,
+    "cmd": "use",
+    "m": 0.87,
+    "reach": 0.76
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 1,
+    "cmd": "use",
+    "m": 2.441,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 2,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.886
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.564
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.66,
+    "reach": 0.87
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 3,
+    "cmd": "use",
+    "m": 62.07,
+    "reach": 0.671
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.823,
+    "reach": 0.928
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.609
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 2,
+    "cmd": "use",
+    "m": 1.115,
+    "reach": 0.592
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0.291,
+    "reach": 0.354
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 2,
+    "cmd": "use",
+    "m": 3.135,
+    "reach": 0.706
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 3,
+    "cmd": "use",
+    "m": 2.583,
+    "reach": 0.933
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 2,
+    "cmd": "use",
+    "m": 2.43,
+    "reach": 0.875
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 3,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.875
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 4,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 0,
+    "phase": 4,
+    "cmd": "leave",
+    "m": 6.917,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 4,
+    "cmd": "use",
+    "m": 1.801,
+    "reach": 0.564
+   },
+   {
+    "act": "life",
+    "who": 0,
+    "phase": 5,
+    "cmd": "use",
+    "m": 3.539,
+    "reach": 0.801
+   },
+   {
+    "act": "cut",
+    "who": 0,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 0,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 1,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 6.93,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 4,
+    "cmd": "use",
+    "m": 2.107,
+    "reach": 0.76
+   },
+   {
+    "act": "life",
+    "who": 1,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0.787,
+    "reach": 0.772
+   },
+   {
+    "act": "cut",
+    "who": 1,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 1,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 2,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 8.707,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 4,
+    "cmd": "use",
+    "m": 5.442,
+    "reach": 0.84
+   },
+   {
+    "act": "life",
+    "who": 2,
+    "phase": 5,
+    "cmd": "use",
+    "m": 2.115,
+    "reach": 0.676
+   },
+   {
+    "act": "cut",
+    "who": 2,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 2,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 3,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 4.493,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 4,
+    "cmd": "use",
+    "m": 2.867,
+    "reach": 0.587
+   },
+   {
+    "act": "life",
+    "who": 3,
+    "phase": 5,
+    "cmd": "use",
+    "m": 2.974,
+    "reach": 0.626
+   },
+   {
+    "act": "cut",
+    "who": 3,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 3,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 4,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 4.535,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 4,
+    "cmd": "use",
+    "m": 1.501,
+    "reach": 0.741
+   },
+   {
+    "act": "life",
+    "who": 4,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0,
+    "reach": 0.741
+   },
+   {
+    "act": "cut",
+    "who": 4,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 4,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "choice",
+    "who": 5,
+    "phase": 6,
+    "cmd": "leave",
+    "m": 6.675,
+    "reach": 0.937
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 4,
+    "cmd": "use",
+    "m": 2.43,
+    "reach": 0.875
+   },
+   {
+    "act": "life",
+    "who": 5,
+    "phase": 5,
+    "cmd": "use",
+    "m": 0.64,
+    "reach": 0.825
+   },
+   {
+    "act": "cut",
+    "who": 5,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "record",
+    "who": 5,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "invite",
+    "who": 3,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 1,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 4,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 5,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 2,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "invite",
+    "who": 0,
+    "phase": 6,
+    "cmd": "sign",
+    "m": 0,
+    "reach": 0.679
+   },
+   {
+    "act": "open",
+    "who": 0,
+    "phase": 6,
+    "cmd": "use",
+    "m": 6.094,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 1,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 2,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 3,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 4,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "open",
+    "who": 5,
+    "phase": 6,
+    "cmd": "use",
+    "m": 2.3,
+    "reach": 0.695
+   },
+   {
+    "act": "pass",
+    "who": 0,
+    "phase": 6,
+    "cmd": "use",
+    "m": 13.51,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 1,
+    "phase": 6,
+    "cmd": "use",
+    "m": 11.337,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 2,
+    "phase": 6,
+    "cmd": "use",
+    "m": 11.192,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 3,
+    "phase": 6,
+    "cmd": "use",
+    "m": 12.543,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 4,
+    "phase": 6,
+    "cmd": "use",
+    "m": 13.146,
+    "reach": 0.689
+   },
+   {
+    "act": "pass",
+    "who": 5,
+    "phase": 6,
+    "cmd": "use",
+    "m": 14.335,
+    "reach": 0.689
+   },
+   {
+    "act": "teacher",
+    "who": 6,
+    "phase": 6,
+    "cmd": "answer",
+    "m": 7.465,
+    "reach": 0.679
+   },
+   {
+    "act": "withdraw",
+    "who": 6,
+    "phase": 6,
+    "cmd": "use",
+    "m": 7.35,
+    "reach": 0.57
+   },
+   {
+    "act": "observation",
+    "who": 6,
+    "phase": 6,
+    "cmd": "elapsed",
+    "m": 0
+   },
+   {
+    "act": "closing",
+    "who": 6,
+    "phase": 6,
+    "cmd": "next",
+    "m": 0
+   },
+   {
+    "act": "campus",
+    "who": 6,
+    "phase": 6,
+    "cmd": "use",
+    "m": 18.788,
+    "reach": 0.796
+   }
+  ]
+ }
+}

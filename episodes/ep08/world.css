@@ -1,0 +1,63 @@
+:root{color-scheme:dark;--milk:#fffaf0;--ink:#1d2527;--amber:#ffcb96;--edge:clamp(18px,3.45vw,60px);--top:26px;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#18272d;color:var(--milk);margin:0;overflow:hidden;user-select:none}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0;cursor:grab}
+canvas:active{cursor:grabbing}
+#loading,#notice,#restore{position:fixed;z-index:4;bottom:7vh;left:50%;transform:translateX(-50%);max-width:90%;border-radius:21px;font-size:14px;background:#122029db;padding:13px 24px}
+#loading{top:0;left:0;bottom:0;transform:none;width:100%;max-width:none;border-radius:0;background:radial-gradient(ellipse at 44% 72%,#637977,#14242d);display:grid;place-items:center;letter-spacing:.15em}
+#notice{bottom:auto;top:calc(var(--top) + 53px);pointer-events:none;width:max-content}
+#hud,#atmosphere{position:absolute;inset:0;pointer-events:none}
+#atmosphere{background:linear-gradient(0deg,#081621d9,transparent 27%,transparent 86%,#0e192644)}
+header,section,nav,footer,#actions,#choices{display:flex;align-items:center;gap:8px}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between}
+header{top:var(--top)}
+.brand{font:600 20px "Noto Serif CJK SC",serif;letter-spacing:.14em;text-shadow:0 2px 8px #1125}
+.brand span,small{font:500 12px/1.5 system-ui;letter-spacing:.18em}
+button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;appearance:none;min-height:42px;padding:8px 18px;border:1px solid #ffffff38;border-radius:25px;background:#11232dc2;backdrop-filter:blur(14px);color:inherit;cursor:pointer;font:500 14px/1.5 inherit;font-family:inherit;transition:background .2s}
+button:hover,button.on{background:#97542b}
+button:focus-visible{outline:3px solid #ffba7c;outline-offset:3px}
+button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+button#options{padding:9px;width:42px}
+footer{bottom:max(env(safe-area-inset-bottom),5vh);align-items:flex-end;gap:16px}
+#story{min-width:0;text-shadow:0 2px 14px #101d27a1}
+small{color:#ffdbb7;font-weight:600}
+h1{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif;font-size:clamp(25px,3vw,52px);letter-spacing:.073em;margin:4px 0;font-weight:600}
+p{font-size:14px;line-height:1.75;letter-spacing:.045em;margin:4px 0 0;max-width:47em}
+#controls{max-width:54%}
+#actions,#choices{justify-content:flex-end;flex-wrap:wrap}
+#choices:not(:empty){margin-bottom:10px}
+#choices button{padding:6px 11px;min-height:34px;font-size:13px}
+#actions button{min-height:47px;font-size:15px;min-width:105px}
+#actions .prime{background:#ffedd0;color:#282119;padding-inline:23px;font-weight:650}
+#actions .prime:hover{background:#ffc186}
+button:disabled{opacity:.66;cursor:default}
+#drawer{pointer-events:auto;position:absolute;z-index:3;right:var(--edge);top:calc(var(--top) + 56px);width:min(357px,100vw - 36px);background:#12212af0;backdrop-filter:blur(20px);border:1px solid #ffffff2e;border-radius:21px;box-shadow:0 14px 65px #0c162649;padding:14px 16px;max-height:calc(100% - var(--top) - 70px);overflow:auto}
+section{justify-content:space-between;margin-bottom:8px}
+section b{font-size:17px;letter-spacing:.12em}
+#close{border:0;background:none;font-size:22px;padding:1px 9px;min-height:30px}
+#contents{display:grid;gap:5px}
+#contents button{border-radius:9px;justify-content:space-between;text-align:left;padding:9px 13px;background:#ffffff0e;border:1px solid #ffffff0b;min-height:40px;font-size:14px}
+#contents button:hover,#contents button.on{background:#ffffff20;border-color:#edc49295}
+#contents em{font-style:normal;font-size:12px;opacity:.78;margin-left:10px}
+#contents p{font-size:12px;color:#ccdae0;padding:4px}
+#aim{position:absolute;left:50%;top:50%;margin:-6px 0 0 -6px;width:12px;height:12px;border:1px solid white;border-radius:50%;box-shadow:0 0 0 3px #18263870;background:#ffcb9655}
+#joystick{display:none;touch-action:none;position:absolute;top:46%;left:23px;border-radius:50%;width:84px;height:84px;background:#1827384d}
+#joystick span{width:33px;height:33px;background:#ffffffb0;border-radius:50%}
+.embed{--top:86px}
+.embed .brand{display:none}.embed header{justify-content:flex-end}
+.embed #atmosphere{background:linear-gradient(0deg,#081621d9,transparent 26%)}
+@media(pointer:coarse){#joystick{display:flex}}
+@media(max-width:820px){.embed{--top:116px}footer{display:block;bottom:21px}#controls{max-width:none;margin-top:13px}#actions,#choices{justify-content:flex-start}#actions button{font-size:13px;min-height:42px;min-width:auto;padding:7px 15px}#actions .prime{padding-inline:17px}p{font-size:13px}#atmosphere,.embed #atmosphere{background:linear-gradient(0deg,#071720f7,transparent 38%)}nav button{padding:8px 13px}.brand{font-size:15px}.brand span{display:none}}
+@media(max-height:530px){:root{--top:10px}.embed{--top:65px}footer{display:flex;bottom:10px}#controls{max-width:53%}h1{font-size:21px}#line{font-size:12px}#joystick{top:38%}#choices button{padding:4px 8px}#actions{justify-content:end}.embed #drawer{top:65px;max-height:calc(100% - 76px)}}
+
+.floorplan{background:#0f1d23;border-radius:10px;overflow:hidden}
+.floorplan canvas{display:block;width:100%;height:auto}
+#contents .floorplan p{padding:10px 12px;margin:0}
+/* On short landscape tablets the studio puts its episode switcher on a second line. */
+@media(max-width:820px) and (max-height:530px){
+ .embed{--top:111px}
+ .embed #drawer{top:111px;max-height:calc(100% - 119px)}
+ .embed #controls{max-width:60%}
+ .embed #joystick{top:46%;width:62px;height:62px}
+}

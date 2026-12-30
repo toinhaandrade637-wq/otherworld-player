@@ -18,6 +18,7 @@ function locate(frame,kind){
    if(kind==='ep07'&&(w.ep07||d.querySelector('[data-cam]')))return {win:w,doc:d};
    if(kind==='ep02'&&(w.EP02||d.querySelector('#hud canvas,canvas#view')&&d.getElementById('lookMode')))return {win:w,doc:d};
    if(kind==='ep05'&&w.EP05)return {win:w,doc:d};
+   if(kind==='ep08'&&w.EP08)return {win:w,doc:d};
    if(kind==='ep00'&&w.EP00)return {win:w,doc:d};
    if(kind==='ep03'&&w.EP03)return {win:w,doc:d};
    if(kind==='ep01'&&w.EP01)return {win:w,doc:d};
@@ -210,7 +211,7 @@ function ep07Adapter(where,outerFrame){
  function dispose(){disposed=true;d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
  return {ready,boot,snapshot,setCamera,invoke,toggleNativePanel,returnDirector,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
 }
-function episodeAdapter(where,scene){const w=where.win,api=()=>scene==='ep03'?w.EP03:scene==='ep05'?w.EP05:scene==='ep00'?w.EP00:w.EP01;return {ready:()=>!!api()?.ready,snapshot:()=>api()?.getStudioState?.()||{},setCamera:id=>api()?.setCamera?.(id),invoke:(id,value)=>api()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
+function episodeAdapter(where,scene){const w=where.win,api=()=>scene==='ep08'?w.EP08:scene==='ep03'?w.EP03:scene==='ep05'?w.EP05:scene==='ep00'?w.EP00:w.EP01;return {ready:()=>!!api()?.ready,snapshot:()=>api()?.getStudioState?.()||{},setCamera:id=>api()?.setCamera?.(id),invoke:(id,value)=>api()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function baguaAdapter(where){const w=where.win,model=()=>w.OWBagua;return {ready:()=>!!model()?.ready,snapshot:()=>({...model()?.getState?.(),nativePanel:{available:false,open:false}}),setCamera:id=>model()?.setCamera?.(id),invoke:(id,value)=>model()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
 function ensure(){
@@ -220,7 +221,7 @@ function ensure(){
  if(!where||where.blocked){if(attached)disconnect();return {scene,adapter:null,error:where?.blocked?'当前本地浏览器隔离内层控制。可直接使用场景原生工具，截图功能独立可用。':null};}
  if(attached&&attached.frame===f&&attached.doc===where.doc&&attached.scene===scene)return attached;
  disconnect();let adapter=null;
- try{adapter=scene==='ep07'?ep07Adapter(where,f):['ep00','ep01','ep03','ep05'].includes(scene)?episodeAdapter(where,scene):scene==='props'?baguaAdapter(where):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter?.attach)adapter.attach();}
+ try{adapter=scene==='ep07'?ep07Adapter(where,f):['ep00','ep01','ep03','ep05','ep08'].includes(scene)?episodeAdapter(where,scene):scene==='props'?baguaAdapter(where):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter?.attach)adapter.attach();}
  catch(e){return {scene,adapter:null,error:String(e?.message||e)};}
  if(!adapter)return {scene,adapter:null};
  const keyHandler=ev=>{
