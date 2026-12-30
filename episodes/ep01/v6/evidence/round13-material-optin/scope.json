@@ -1,0 +1,117 @@
+{
+  "status": "NATIVE_PHYSICAL_CANDIDATES_ONLY",
+  "scope": "Sofa seat piping fit and metallised film material only, independent opt-in; no actual WebGL or visual acceptance, does not modify default.",
+  "sofaSeam": {
+    "query": "sofaSeam=1",
+    "patchSha256": "58251806526a2190f375f9de29515967fd03fd45931f02d0f5e26a20c9acd488",
+    "fullyOutsideSectionsBeforeAfter": [
+      685,
+      0
+    ],
+    "sectionsSampled": 784,
+    "fullyBuriedAfter": 0,
+    "outsideGapMMBeforeAfter": [
+      0.5795,
+      -0.1592
+    ],
+    "cordRadiusMM": 1.24,
+    "controlOffsetMMBeforeAfter": [
+      1.12,
+      0.38
+    ]
+  },
+  "foilFinish": {
+    "query": "foilFinish=1",
+    "patchSha256": "983e5a439593b43ebed6f579e43f3be5fd6007e626d87520ecc0f29888e04524",
+    "F0Before": [
+      0.581,
+      0.594,
+      0.614
+    ],
+    "F0After": [
+      0.769,
+      0.776,
+      0.791
+    ],
+    "effectiveRoughnessBeforeAfter": [
+      0.3242,
+      0.208
+    ],
+    "actualSupportRaySamplesUnchanged": 560,
+    "geometryAndBackPaperUnchanged": true
+  },
+  "files": [
+    {
+      "file": "seam-baseline.json.gz",
+      "rawSHA256": "cdd61f5c66fe6013fcd958e3a68b9f5648e8902f03b5704c883545ab2a28b43f"
+    },
+    {
+      "file": "seam-candidate.json.gz",
+      "rawSHA256": "1fa581ab776cb1ca06c22b87f4e87ec50f439285ea5144ae5021398b6bb6210d"
+    },
+    {
+      "file": "foil-native.json.gz",
+      "rawSHA256": "2994c80a9a10f76d79987e09cbba00edac8914dae0744c9384717a20246223f7"
+    },
+    {
+      "file": "desk-grade-baseline.json.gz",
+      "rawSHA256": "d50c8ce1378d2506b41f42e27b0e199a98c822d8a4f08074fad8f19369771dd0"
+    },
+    {
+      "file": "desk-grade-candidate.json.gz",
+      "rawSHA256": "ae50c4e291d8a7a4a7aada9005861be3839a7a504553578a52cc09d93f5b2568"
+    },
+    {
+      "file": "desk-roughness-map.json.gz",
+      "rawSHA256": "9cadf9d696690618c5c0a89a9e86d48eb0c6be678578e4cda6712f7d770fc11d"
+    },
+    {
+      "file": "material-native-summary.json.gz",
+      "rawSHA256": "105749ab8aa78e59f293e4f3f7467aef6322476f73d92f3f81935856f9aef8dd"
+    },
+    {
+      "file": "occupancy-seam-summary.json.gz",
+      "rawSHA256": "b5c123784f437b9313abf78911f4e850497bbcda599cd560024f6fb3d327aff4"
+    },
+    {
+      "file": "combined-baseline.json.gz",
+      "rawSHA256": "f9479de5e00004bdeb6afed7986e3d2ce6baadd40fbce3479d2f67f8174ec631"
+    },
+    {
+      "file": "combined-candidate.json.gz",
+      "rawSHA256": "1ceedf21bd5e15b5524a02693f5c067e893ee68f7afb1391a3976891b0650497"
+    },
+    {
+      "file": "combined-compare.json.gz",
+      "rawSHA256": "8144965864a20f8faa0ccc45c1ca85f07572d666055c028b8be309ab9b527e5f"
+    },
+    {
+      "file": "combined-default.json.gz",
+      "rawSHA256": "a1b5d60c9b398d54151abe3b1b2c75c7a78778d0a56a61993898b6f1bea0b1d1"
+    }
+  ],
+  "deskMatte": {
+    "query": "deskMatte=1",
+    "patchSha256": "6a178fe6580338007ff75c258ecdfb9201de96890c47e6bd8d5c66ef32c64908",
+    "effectiveRoughnessMedianBeforeAfter": [
+      0.375294,
+      0.718882
+    ],
+    "exactNativeSceneGraphExceptTargetMaterial": true,
+    "sameMapRefs": true,
+    "uniformsAdded": 0,
+    "scope": "Native full-grade fingerprint and actual texture source metadata; not GPU."
+  },
+  "combined": {
+    "scope": "Full native actual scene graph plus finite occupancy, fallback cat and controlled canvas, no actual renderer.",
+    "actualObjectRows": 2575,
+    "changedGeometryRows": 7,
+    "changedMaterialRows": 2,
+    "humanSamples": 12012,
+    "previouslyBlockedReleased": 3,
+    "newlyBlocked": 0,
+    "microSamples": 12012,
+    "microOccupancyExactlyEqual": true,
+    "defaultWithAllFlagsOffExact": true
+  }
+}

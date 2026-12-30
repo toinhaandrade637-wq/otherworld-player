@@ -461,13 +461,13 @@
   },
   {
     "path": "src/director-evidence.js",
-    "bytes": 27252,
-    "sha256": "944d4b16aacf86ace088ac5fdc7fea5bf39f7dbd0b644d6136857d15756b09f9"
+    "bytes": 27655,
+    "sha256": "a51a246e1609e67acebccaabb9760b19b4daece3348978c3663f86e31587e63d"
   },
   {
     "path": "src/director-wrapper.js",
-    "bytes": 10106,
-    "sha256": "b657a5660a7563c26acc0f7d022d7c2b2e0ed09361905d39e784630765adf02c"
+    "bytes": 10446,
+    "sha256": "abd2feddb0f7ad58c3e87998bc48d6deb8b5f20a934dec7596c6849aaf38c4df"
   },
   {
     "path": "src/distant-city-scale.js",
@@ -796,7 +796,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 158633,
-    "sha256": "92fc6fbd22ded3a3e34fe1790e1f27d02910199c757e253cbd481e2e7fc78c84"
+    "bytes": 159950,
+    "sha256": "99280380765abf33c7fe8d869ddf8dc891b2981290293a677a67ac73ff5ae382"
   }
 ]

@@ -545,7 +545,12 @@
       // ellipse that repeatedly disappears through the warped cloth.
       function seatPiping(cushion){
         const a=cushion.geometry.attributes.position,n=cushion.geometry.attributes.normal,seg=56,row=19,pts=[];
-        for(let j=0;j<seg;j++){const ix=row*(seg+1)+j,p=new T.Vector3().fromBufferAttribute(a,ix),normal=new T.Vector3().fromBufferAttribute(n,ix).normalize();pts.push(p.addScaledVector(normal,.00112));}
+        // CatmullRom bulges between the actual equator knots. The old 1.12mm
+        // offset left most sections floating above the cloth with a 1.24mm
+        // cord radius. Keep radius/path construction unchanged; embed the
+        // cord by a modest real sewing allowance instead of a hovering wire.
+        const seamOffset=new URLSearchParams(globalThis.location?.search||'').get('sofaSeam')==='1'?.00038:.00112;
+        for(let j=0;j<seg;j++){const ix=row*(seg+1)+j,p=new T.Vector3().fromBufferAttribute(a,ix),normal=new T.Vector3().fromBufferAttribute(n,ix).normalize();pts.push(p.addScaledVector(normal,seamOffset));}
         const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),112,.00124,7,true),piping);
         m.name='sofaSeatStitchedPerimeter';m.position.copy(cushion.position);m.quaternion.copy(cushion.quaternion);m.castShadow=m.receiveShadow=true;sofa.add(m);
       }
@@ -1092,6 +1097,18 @@
           else a[i]=a[i+1]=a[i+2]=212+9*layer[k]/7+18*pores[k];a[i+3]=255;}g.putImageData(im,0,0);});t.wrapS=t.wrapT=T.RepeatWrapping;if(kind!=='color')t.colorSpace=T.NoColorSpace;t.needsUpdate=true;return t;}
       const stoneMat=S({name:'deskHonedTravertine',map:stoneMap('color'),normalMap:stoneMap('normal'),roughnessMap:stoneMap('rough'),color:0xf7f5ef,roughness:.91,metalness:0,vertexColors:true,envMapIntensity:.34});stoneMat.normalScale.set(.28,.28);
       const slabMat=S({name:'deskWarmOakSlab',map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,color:0xe1c9ab,roughness:.87,envMapIntensity:.35});slabMat.normalScale.set(.25,.25);
+      // Explicit comparison only: measured source green-channel roughness
+      // at median ~.375 is gloss-like despite scalar .87. Recenter the
+      // existing field toward matte oak; preserve its grain and dielectric F0.
+      // Grade3's existing shader callbacks chain this hook unchanged.
+      if(new URLSearchParams(globalThis.location?.search||'').get('deskMatte')==='1'){
+        const previous=slabMat.onBeforeCompile.bind(slabMat),previousKey=slabMat.customProgramCacheKey();
+        slabMat.onBeforeCompile=(shader,renderer)=>{
+          previous(shader,renderer);
+          shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor = 0.55 + 0.45 * roughnessFactor;');
+        };
+        slabMat.customProgramCacheKey=()=>previousKey+'|desk-matte-standard-v13';slabMat.needsUpdate=true;
+      }
       const writingDeskStructure=new T.Group();writingDeskStructure.name='writingDeskStructure';add(writingDeskStructure);
       const slab=roundSlab(dw,dd,.058,.143,slabMat,cx,.751,cz,0,writingDeskStructure);slab.name='deskStoneSlab';
       {const g=slab.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,long=dd>=dw;

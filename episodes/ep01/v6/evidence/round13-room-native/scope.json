@@ -1,0 +1,43 @@
+{
+  "scope": "Current R12 bd37844 native real Three world geometry with actual static occupancy, decoded local textures, fallback cat excluded by occupancy, native renderer adapter. Historical V45 actual browser evidence not a current browser check.",
+  "sharedActorSHA256": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208",
+  "actualOccupancyMeshes": 308,
+  "humanClosedLegalConnected": [
+    10235,
+    10018
+  ],
+  "humanOpenLegalConnected": [
+    10235,
+    10235
+  ],
+  "microLegalConnected": [
+    77223,
+    77219
+  ],
+  "matchHistoricalV45StaticCountsAndComponentZones": true,
+  "qualityTiersPreserveStaticState": true,
+  "files": [
+    {
+      "file": "result.json.gz",
+      "rawSHA256": "f5d34f3637e345209b2d165245f3cec4d7b0289d6931a1b7669d2b0a015251dd"
+    },
+    {
+      "file": "comparison-v45.json.gz",
+      "rawSHA256": "90014ea5bf54f8b26f4403bac85c5d8eddf5b5847be5560ca2d6b295e6c601cf"
+    },
+    {
+      "file": "route-result.json.gz",
+      "rawSHA256": "2d63d5b7d563bdfc4761ad9d2621ce1925643af45b1cf364c2a8ee709c5f0c2c"
+    }
+  ],
+  "actualNativeSweptRoutes": [
+    21,
+    21,
+    19
+  ],
+  "actualSweptSegments": 529,
+  "maxEndpointErrorM": 9.93e-14,
+  "actualStageTimes": 7,
+  "actualStageAndActorMeshes": 662,
+  "allQualityTiersStageMatricesVisibleShadowFlagsExact": true
+}

@@ -60,16 +60,19 @@
   if(Math.abs(X)>W*.5+.0004||Math.abs(Z)>H*.5+.0004)return null;const p=loc(s),I=Math.floor((X/W+.5)*U),J=Math.floor((Z/H+.5)*V);
   for(let i=Math.max(0,I-1);i<=Math.min(U-1,I+1);i++)for(let j=Math.max(0,J-1);j<=Math.min(V-1,J+1);j++){let a=i*(V+1)+j,b=a+V+1,c=b+1,d=a+1;let y=triangleY(p,a,d,b,X,Z);if(y===null)y=triangleY(p,b,d,c,X,Z);if(y!==null)return s.p[1]+y+(validWindow(s)&&!inWindow(validWindow(s),X,Z)?TH:0);}return null;
  }
- function makeTexture(T,kind){const N=128,data=new Uint8Array(N*N*4);let seed=8171;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+ function makeTexture(T,kind,foilFinish=false){const N=128,data=new Uint8Array(N*N*4);let seed=8171;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){let i=(y*N+x)*4,n=(rand()-.5),v=Math.sin(x*.31+y*.018)*2+Math.sin(y*.44+x*.15)*1.4;
-   if(kind==='foil'){data.set([204+v+n*7,206+v+n*6,209+v+n*5,255],i);}
+   if(kind==='foil'){data.set([(foilFinish?231:204)+v+n*7,(foilFinish?232:206)+v+n*6,(foilFinish?234:209)+v+n*5,255],i);}
    else if(kind==='paper'){data.set([209+v+n*7,194+v+n*6,164+v+n*5,255],i);}
    else{let q=kind==='rough'?156+v*4+n*18:128+v*4+n*16;data.set([q,q,q,255],i);}}
   const t=new T.DataTexture(data,N,N,T.RGBAFormat,T.UnsignedByteType);t.colorSpace=['foil','paper'].includes(kind)?T.SRGBColorSpace:T.NoColorSpace;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t;
  }
  function create(T,stage){
   const group=new T.Group();group.name='A15_DirectorPhysicalPackagingWrapper';stage.add(group);
-  const foil=new T.MeshPhysicalMaterial({name:'one_sided_metallised_packaging_film',color:0xffffff,map:makeTexture(T,'foil'),roughnessMap:makeTexture(T,'rough'),bumpMap:makeTexture(T,'bump'),bumpScale:.000008,roughness:.53,metalness:.96,specularIntensity:1,anisotropy:.16,envMapIntensity:.52,side:T.FrontSide});
+  // Explicit comparison only: conductor albedo and roughness, not light,
+  // geometry, crease/support, paper back, or the optical/gameplay solver.
+  const foilFinish=new URLSearchParams(globalThis.location?.search||'').get('foilFinish')==='1';
+  const foil=new T.MeshPhysicalMaterial({name:'one_sided_metallised_packaging_film',color:0xffffff,map:makeTexture(T,'foil',foilFinish),roughnessMap:makeTexture(T,'rough'),bumpMap:makeTexture(T,'bump'),bumpScale:.000008,roughness:foilFinish?.34:.53,metalness:.96,specularIntensity:1,anisotropy:.16,envMapIntensity:.52,side:T.FrontSide});
   const paper=new T.MeshStandardMaterial({name:'packaging_uncoated_cellulose_back',color:0xffffff,map:makeTexture(T,'paper'),roughness:.99,metalness:0,envMapIntensity:.12,side:T.FrontSide});
   const paperEdge=new T.MeshStandardMaterial({name:'packaging_actual_cut_laminate_edge',color:0xb2a184,roughness:.98,metalness:0,side:T.DoubleSide});
   const n=(U+1)*(V+1),upper=new T.BufferGeometry(),lower=new T.BufferGeometry(),edgeG=new T.BufferGeometry(),uv=[];

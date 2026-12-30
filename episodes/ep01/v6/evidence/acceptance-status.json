@@ -603,7 +603,7 @@
       "id": "r10-final-combined",
       "title": "最终全场统一验收",
       "status": "pending",
-      "scope": "R12 WIP not ready: paper and cavity integrated in R11, bounded director shoe passes R12 native; earlier wind-up residual, full key custody and lock, optional cat gait residual, unified six actual orders, adversarial real blocking, artistic quality, latest browser and hardware performance pending."
+      "scope": "R13 WIP not ready: bounded director shoe and opt-in materials; key custody candidate not included due public route bug; residual prop/cloth, cat gait, unified six actual orders, actual UI/WebGL, artistic quality and hardware performance pending."
     },
     {
       "id": "r10-v46-short",
@@ -667,6 +667,41 @@
       "status": "partial",
       "scope": "1,669,787 bytes of unused textures omitted; default and optional native graph exact equivalence; runtime timing pending.",
       "evidence": "round12-startup-native/scope.json"
+    },
+    {
+      "id": "r13-shared-v49",
+      "title": "共享V49.1真实演员鞋交接兼容",
+      "status": "partial",
+      "scope": "Morph-aware native stage 70+17 zero; 76 same hand/route/pose no increased crossing. Historical V46 proof is separately retained.",
+      "evidence": "round13-shared-v49-native/comparison-summary.json"
+    },
+    {
+      "id": "r13-windup",
+      "title": "蓄力真实鞋与衣袖",
+      "status": "partial",
+      "scope": "66 actual native samples V46/V49 zero crossings; hands and routes exact, 70+17 regressions pass; remaining other chronology.",
+      "evidence": "round13-director-windup/scope.json"
+    },
+    {
+      "id": "r13-key",
+      "title": "钥匙实物抓取交接落地入锁与中断",
+      "status": "pending",
+      "scope": "Isolated new key flow not in R13 default. Terminal fixture checks succeeded but public finalMeet route may arrive out of true receiver rim reach; resolve before merge.",
+      "evidence": null
+    },
+    {
+      "id": "r13-material",
+      "title": "沙发缝、银膜、桌面物理材质候选",
+      "status": "partial",
+      "scope": "Independent opt-ins, exact default unchanged; native A/B real geometry and texture parameters, actual GPU visual gate remains.",
+      "evidence": "round13-material-optin/scope.json"
+    },
+    {
+      "id": "r13-native-room",
+      "title": "共享 V49.1 整屋静态动线原生复核",
+      "status": "partial",
+      "scope": "Same real static occupancy grid, components and zones as historical V45; no actual UI/continuous current WebGL or moving actors.",
+      "evidence": "round13-room-native/scope.json"
     }
   ]
 }

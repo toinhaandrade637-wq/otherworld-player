@@ -1,0 +1,38 @@
+{
+  "scope": "Actual finite native director shoe/arm mesh samples, frozen V46 and V49.1. No actual browser or full director sequence proof. Other removal/return/heel regrip residuals separate.",
+  "patchSHA256": "b63a605d21db49a289acad1e2641abdc4babcdf467f30c67ed529cb5cf5a6aa1",
+  "actorV46": "a9b62ab72dd324168785d15ac20157916557814431a419d4f91b18a4a5bc0542",
+  "actorV49": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208",
+  "actualDenseSamples": 66,
+  "properCrossingsBeforeAfter": [
+    4135,
+    0
+  ],
+  "actorMatricesRouteHandOwnershipIdentical": true,
+  "actualGripGapMaxMM": 0.007786,
+  "outsideScopePositionDeltaMM": 0,
+  "actualTransferSamplesNoCross": 70,
+  "actualParkedSamplesNoCross": 17,
+  "proofs": [
+    {
+      "file": "v46-after.json.gz",
+      "rawSHA256": "541bb6cb21823dc4b6440a789c30e2a6e8c3260ed1daebdf5956768ce818ea90"
+    },
+    {
+      "file": "v49-after.json.gz",
+      "rawSHA256": "541bb6cb21823dc4b6440a789c30e2a6e8c3260ed1daebdf5956768ce818ea90"
+    },
+    {
+      "file": "v49-before.json.gz",
+      "rawSHA256": "0abe982a21bd193658afb92b947b2c3c5c5f27bbea87962a41b1d4b50e676162"
+    },
+    {
+      "file": "v49-parked.json.gz",
+      "rawSHA256": "28188cb5b0f34301082d076f6c6aa5d8d9864c92f3dfed811aea99b34145a489"
+    },
+    {
+      "file": "v49-transfer.json.gz",
+      "rawSHA256": "0cbd3357a89cfff269407ef6ce129119b632c5775ef0cac213f31de28e9fd9e6"
+    }
+  ]
+}

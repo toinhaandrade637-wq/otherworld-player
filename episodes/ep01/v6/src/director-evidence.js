@@ -184,7 +184,13 @@
       catchEye=catchOrigin.clone().add(local(ch.prop,'eye').multiply(catchScale).applyQuaternion(catchRot));
     switch(S.ch){
      case 'remove':{const k=u(t,1288,1290),j=u(t,1289.1,1290),r=u(t,1289,1289.7),f=fingerCenter('cheng','R').add(V(0,-.00025,0));p=lerp(lerp(mark(ch.original,'eye'),Hc,k),f,j);rot=orientation(ch,'cheng',q,k).slerp(new T.Quaternion().setFromAxisAngle(up,-.8),r);break;}
-     case 'chengR':{const k=u(t,1369.15,1369.65);p=fingerCenter('cheng','R').add(V(0,-.00025+.00055*k,0));rot=new T.Quaternion().setFromAxisAngle(up,-.8*(1-k));break;}
+     case 'chengR':{
+      const k=u(t,1369.15,1369.65),w=u(t,1367.3,1367.8)*(1-u(t,1369.05,1369.55)),f=fingerCenter('cheng','R');
+      // Roll the sole away from the rising sleeve while keeping the
+      // same real index-side finger contact. Both ends restore the
+      // original carry/launch transform smoothly and absolutely.
+      p=f.clone().add(V(0,-.00025+.00055*k,0)).lerp(f.clone().add(V(-.0003,-.00055,-.00025)),w);
+      rot=new T.Quaternion().setFromAxisAngle(up,-.8*(1-k)).slerp(new T.Quaternion().setFromEuler(new T.Euler(0,-.8,-.65,'YXZ')),w);break;}
      case 'flight':{
       const launchEye=V(.92354952,.02371833,1.58170427),launchQ=new T.Quaternion();
       p=V(...flight(launchEye.toArray(),catchEye.toArray(),t-1369.88,.12));rot=launchQ.slerp(catchRot,u(t,1369.88,1370));break;}

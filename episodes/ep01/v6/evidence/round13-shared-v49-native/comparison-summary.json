@@ -1,0 +1,45 @@
+{
+  "scope": "actual native stage and actor, full room omitted, texture stubs; no browser",
+  "oldActorSHA256": "a9b62ab72dd324168785d15ac20157916557814431a419d4f91b18a4a5bc0542",
+  "newActorSHA256": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208",
+  "tests": {
+    "r11_shoe_transfer_native": {
+      "samples": 70,
+      "oldCrossings": 0,
+      "newRawCrossings": 0,
+      "newMorphCrossings": 0,
+      "newMorphCrossFrames": 0,
+      "increasedFramesAgainstOld": 0,
+      "morphChangedFrames": 0,
+      "newMorphSHA256": "efde9a2c1006d7e294845687e46972a6fda2a9c916cb231823aea023029036e1"
+    },
+    "r11_shoe_parked_native": {
+      "samples": 17,
+      "oldCrossings": 0,
+      "newRawCrossings": 0,
+      "newMorphCrossings": 0,
+      "newMorphCrossFrames": 0,
+      "increasedFramesAgainstOld": 0,
+      "morphChangedFrames": 0,
+      "newMorphSHA256": "28188cb5b0f34301082d076f6c6aa5d8d9864c92f3dfed811aea99b34145a489"
+    },
+    "r13_hold_verify": {
+      "samples": 76,
+      "oldCrossings": 6859,
+      "newRawCrossings": 6851,
+      "newMorphCrossings": 6851,
+      "newMorphCrossFrames": 30,
+      "increasedFramesAgainstOld": 0,
+      "morphChangedFrames": 0,
+      "newMorphSHA256": "4a04f82abac1c1799a818ba08dbf4786643f57483fdb7baf199fb5b1a9709b08",
+      "maxAnchorDelta": {
+        "hand": 0.0,
+        "route": 0.0,
+        "pos": 0.0,
+        "q": 0.0,
+        "eye": 0.0,
+        "fingerCenter": 0.0
+      }
+    }
+  }
+}
