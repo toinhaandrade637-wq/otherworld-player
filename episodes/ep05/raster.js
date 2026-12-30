@@ -45,17 +45,25 @@ function raster05(surface){
   let mesh=cache.get(o);
   if(!mesh){
    mesh={coords:new Float32Array(n*5),proj:new Float32Array(n*3),ids:g.index?.array||Uint32Array.from({length:n},(_,i)=>i),
-    col:o.material.vertexColors?a.color?.array:null,last:null};
+    // Only the fabricated parts and performers need articulated normals.
+    normal:a.normal&&(g.userData.coachwork||o.isSkinnedMesh)?new Float32Array(n*3):null,
+    actor:!!o.isSkinnedMesh,col:o.material.vertexColors?a.color?.array:null,last:null};
    if(a.uv)for(let i=0;i<n;i++){mesh.coords[i*5+3]=a.uv.getX(i);mesh.coords[i*5+4]=a.uv.getY(i)}
    cache.set(o,mesh)
   }
   if(!o.isSkinnedMesh&&mesh.last?.equals(o.matrixWorld))return mesh;
   const matrices=o.isSkinnedMesh?o.skeleton.bones.map((b,i)=>o.matrixWorld.clone().multiply(o.bindMatrixInverse).multiply(b.matrixWorld).multiply(o.skeleton.boneInverses[i]).multiply(o.bindMatrix).elements):null;
   // Each segment in actors.js has a single unit weight.
-  const joints=a.skinIndex?.array,arr=mesh.coords;
+  const joints=a.skinIndex?.array,arr=mesh.coords,ns=a.normal?.array,dst=mesh.normal;
   for(let i=0,j=0,k=0;i<n;i++,j+=3,k+=5){
    const m=matrices?matrices[joints[i*4]]:o.matrixWorld.elements,x=src[j],y=src[j+1],z=src[j+2];
    arr[k]=m[0]*x+m[4]*y+m[8]*z+m[12];arr[k+1]=m[1]*x+m[5]*y+m[9]*z+m[13];arr[k+2]=m[2]*x+m[6]*y+m[10]*z+m[14]
+   if(dst){
+     // The vehicle parts have baked shape scales. Their pivots and the
+     // one-weight joints carry rotation and uniform scale only.
+     const U=ns[j],F=ns[j+1],L=ns[j+2];
+     dst[j]=m[0]*U+m[4]*F+m[8]*L;dst[j+1]=m[1]*U+m[5]*F+m[9]*L;dst[j+2]=m[2]*U+m[6]*F+m[10]*L
+   }
   }
   mesh.last=o.matrixWorld.clone();return mesh
  }
@@ -112,7 +120,7 @@ function raster05(surface){
    p[l+1]=H*.5-(m[1]*x+m[5]*y+m[9]*z+m[13])*focal/d
   }
  }
- function triangle(a,p,i,j,k,mat,tx,col,index){
+ function triangle(a,p,i,j,k,mat,tx,col,index,mesh){
   const ia=i*3,ib=j*3,ic=k*3;
   const x=p[ia],y=p[ia+1],u=p[ib],v=p[ib+1],l=p[ic],m=p[ic+1],det=(u-x)*(m-y)-(l-x)*(v-y);
   if(det>=-.00001&&mat.side===0||Math.abs(det)<.00001)return;
@@ -139,6 +147,7 @@ function raster05(surface){
    Bb=lin(b*(factor*(1.02-.24*dot)+bright)+bright*.05+mat.emissive.b*mat.emissiveIntensity)
   }
   const db=(m-y)/det,dc=(y-v)/det,za=1/p[ia+2],zb=1/p[ib+2],zc=1/p[ic+2];
+  const vv=reflections&&mesh?.normal&&(za+zb+zc)>.155&&Math.abs(det)>1.25?mesh.normal:null;
   detailGrad=heights;
   if(tx){
    const scale=mat.userData?.metres||1.5;
@@ -167,14 +176,36 @@ function raster05(surface){
        tr*=val;tg*=val;tb*=val
      }
     }
+    let nnx=nx,nny=ny,nnz=nz,lit=dot;
+    if(vv){
+     // Perspective-correct shading keeps the rolled lip, seat and clothing
+     // continuous across triangles while retaining deliberate hard bevels.
+     let a0=wa*vv[ia]+wb*vv[ib]+wc*vv[ic],a1=wa*vv[ia+1]+wb*vv[ib+1]+wc*vv[ic+1],a2=wa*vv[ia+2]+wb*vv[ib+2]+wc*vv[ic+2];
+     const s0=(a0*nx+a1*ny+a2*nz<0?-1:1)/Math.sqrt(1e-20+a0*a0+a1*a1+a2*a2);
+     nnx=a0*s0;nny=a1*s0;nnz=a2*s0;
+     const mv=view.elements,eye=Math.max(0,nnx*mv[2]+nny*mv[6]+nnz*mv[10]);
+     const facing=sat(-.46*nnx+.67*nny+.58*nnz),sky=sat(nny*2*eye-mv[6]);
+     lit=sat(nnx*sun.x+nny*sun.y+nnz*sun.z);
+     const fill=inside?(.154+.38*facing):.048,flame=lit*Math.pow(sat(nnx*half.x+nny*half.y+nnz*half.z),9+56*(1-rough))*(.078+2.13*metal);
+     const wax=mesh.actor?.006:rough>.82?.004:.019;
+     const gloss=(inside?1:.58)*wax*(.36+2.3*sky+3.2*Math.pow(1-eye,3));
+     const strength=(.2+.125*nny+fill+lit*sceneLight)*(1-metal*.64)+metal*(.075+sky*.45)+flame;
+     const rr=wa/d,gg=wb/d,bb=wc/d;
+     const rc=col?(rr*col[ia]+gg*col[ib]+bb*col[ic])*mat.color.r:r;
+     const gc=col?(rr*col[ia+1]+gg*col[ib+1]+bb*col[ic+1])*mat.color.g:g;
+     const bc=col?(rr*col[ia+2]+gg*col[ib+2]+bb*col[ic+2])*mat.color.b:b;
+     R=lin(rc*strength+flame*.09+gloss+mat.emissive.r*mat.emissiveIntensity);
+     G=lin(gc*strength*(.98-.08*lit)+flame*.075+gloss*.96+mat.emissive.g*mat.emissiveIntensity);
+     Bb=lin(bc*strength*(1.02-.24*lit)+flame*.05+gloss*.91+mat.emissive.b*mat.emissiveIntensity)
+    }
     rgba[px]=R*tr;rgba[px+1]=G*tg;rgba[px+2]=Bb*tb;
-    depth[idx]=route?1e6:d;shade[idx]=dot;
+    depth[idx]=route?1e6:d;shade[idx]=lit;
     if(reflections){
       const strength=metal>.36?metal*(1.12-rough*.79):rough<.36?.14:0;
       normals[px+3]=strength;
       if(strength>0){
        const grain=(tr+tg+tb)*.333-.81;
-       normals[px]=nx+grain*.035;normals[px+1]=ny-grain*.042;normals[px+2]=nz
+       normals[px]=nnx+grain*.035;normals[px+1]=nny-grain*.042;normals[px+2]=nnz
       }
     }
    }
@@ -192,7 +223,7 @@ function raster05(surface){
     const x=p[i*3],y=p[i*3+1];
     if(x<0&&p[j*3]<0&&p[k*3]<0||x>=W&&p[j*3]>=W&&p[k*3]>=W||
        y<0&&p[j*3+1]<0&&p[k*3+1]<0||y>=H&&p[j*3+1]>=H&&p[k*3+1]>=H)continue;
-    triangle(a,p,i,j,k,mat,tx,mesh.col,i*3)
+    triangle(a,p,i,j,k,mat,tx,mesh.col,i*3,mesh)
    }
   }
  }
@@ -325,7 +356,7 @@ function raster05(surface){
     const hall=X>-92&&X< -58&&Z> -14&&Z<43&&worldY<18;
     const bounce=hall?sat((3.4-worldY)*.48)*sat((Z+14)*.4)*sat((43-Z)*.4):0;
     const AO=1-Math.min(.535,occ*1.18);
-    const w=(1-sh)*(1-f)*AO*(map?1:(1.07-.151*(u*u+v*v)))*(hall?.91+.176*bounce:1);
+    const w=(1-sh*(1-.231*bounce*sat((8-d)/4)))*(1-f)*AO*(map?1:(1.07-.151*(u*u+v*v)))*(hall?.91+.176*bounce:1);
     const lift=sh*6.8+2.7+bounce*1.76,luma=.25*rgba[i]+.63*rgba[i+1]+.12*rgba[i+2];
     rgba[i]=lift+(rgba[i]*.862+.138*luma)*w*(dusk?1.07:1.05)+f*(dusk?209:210);
     rgba[i+1]=lift*1.44+(rgba[i+1]*.856+.144*luma)*w*(dusk?.79:1.006)+f*(dusk?149:212);

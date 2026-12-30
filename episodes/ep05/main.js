@@ -1,7 +1,7 @@
 async function boot05(OrbitControls,RoomEnvironment){
  const T=THREE,$=id=>document.getElementById(id),canvas=$('view'),embedded=self!==top,shots=shots05,acts=acts05;
  const gradeCuts=Array.from({length:10},(_,i)=>[(10*i+4)/100,(10*i+9)/100]).flat();
- const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=40';
+ const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=41';
  const format=n=>{let t=Math.floor(n+.00001);return [Math.floor(t/60),t%60].map(x=>('0'+x).slice(-2)).join(':')};
  let renderer,lights,scene,world,cam,ctrl,map,mode='view',light='day',active='',phase=0,u=0,time=3.2,stamp=0,changed=true,play=false,trial=null,walking=0,lane=0,yaw=0,look=.06,walkKey=0,orbiting=false,figures=true,manual=false,rate=1,ready=false,disposed=false,fast=innerWidth<700,rateLimit=0,prevShadow=0;
  let cpu,looking=false,refine=false,low=false,boards=false,gl=null,fence=null,armed=false;
@@ -39,7 +39,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  const delay=()=>new Promise(r=>requestAnimationFrame(()=>r()));
  const button=(id,label,active=false,disabled=false)=>({id,label,type:'button',active,disabled});
  function snapshot(){
-  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=40'})),activeCamera:active,cameraModified:manual,
+  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=41'})),activeCamera:active,cameraModified:manual,
    groups:boards?[
     {id:'route',label:'分镜模式',items:[button('tour:start','剧情排演'),button('tour:trial','接力挑战'),button('tour:exit','返回机位'),{type:'info',label:'WebGL 2 不可用。当前以机位图显示，判断仍采用三维位置。'}]}
    ]:world?[
@@ -67,7 +67,7 @@ async function boot05(OrbitControls,RoomEnvironment){
   if(boards){$('fallback').src=frame(active);return}
   if(manual&&!force)return;
   let near=eye.distanceTo(at);
-  cam.near=Math.min(.4,Math.max(.025,near*.002));cam.fov=Math.min(102,fov+(1.3-Math.min(1.3,cam.aspect))*29);
+  cam.near=Math.min(.4,Math.max(.025,near*.002));cam.fov=Math.min(force&&['tub','chair','doors'].includes(active)?123:102,fov+(1.3-Math.min(1.3,cam.aspect))*29);
   if(onMap){
    // Reserve the bottom filmstrip and the upper toolbar for the route overview.
    const w=innerWidth,h=innerHeight,topInset=w>740?88:76,footer=w>740?159:h>540?125:63;
@@ -85,7 +85,13 @@ async function boot05(OrbitControls,RoomEnvironment){
    onMap=!boards&&active==='plan';map.visible=onMap;$('routeLegend').hidden=!onMap;
    lights.set(light);if(onMap&&scene.fog)scene.fog.density=.00077;
    if(cut){phase=a[5];u=a[6];world.figures=figures&&!['detail','tub','chair','doors'].includes(active);apply()}
-   poseCamera(V(...a[2]),V(...a[3]),a[4],true)
+   // The tyre patch must sit above the studio filmstrip, including a
+   // shallow landscape window. Keep the orbit pivot on the vehicle itself.
+   const vehicle=['tub','chair','doors'].includes(active);
+   const margin=vehicle?Math.max(0,Math.min(18,(830-innerHeight)*.041)):0;
+   const autoWide=(1.3-Math.min(1.3,cam.aspect))*29;
+   const fit=vehicle?360/Math.PI*Math.atan(.524/Math.max(.2,cam.aspect))-autoWide:0;
+   poseCamera(V(...a[2]),V(...a[3]),Math.max(a[4]+margin,fit),true)
  }
  function choose(id){
    closeProof();

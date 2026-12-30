@@ -5,7 +5,7 @@ function makeVehicles(){
   const T=THREE, pi=Math.PI,tau=2*pi, V=(...p)=>new T.Vector3(...p), sides=[-1,1]
   let seed=78511
   function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  const iron=0x514b44,steel=0x827b6d,black=0x282725,copper=0xa96642,bronze=0x956834,brass=0xc49b60,wood=0x6c462c,leather=0x3e2e25,tan=0x745137,ivory=0xffefcb,tyre=0x343333,white=0xfff7dc,red=0x973822,green=0x404538;
+  const iron=0x514b44,steel=0x827b6d,black=0x282725,copper=0xa96642,bronze=0x956834,brass=0xc49b60,wood=0x6c462c,leather=0x634332,tan=0x745137,ivory=0xffefcb,tyre=0x343333,white=0xfff7dc,red=0x973822,green=0x404538;
   // Tileable stains. Colour, normal and roughness carry different signals.
   const N=256,noise=Float32Array.from({length:N*N},rand),field=new Float32Array(N*N),patina=new Uint8Array(N*N*4),normal=patina.slice(),rough=patina.slice()
   for(let i=0;i<N*N;i++){
@@ -59,7 +59,7 @@ function makeVehicles(){
     return m
   }
   const cast=finish('gunmetal',metal),alloy=finish('antique',metal),
-    boot=finish('boot',hide),walnut=finish('oilwood',matte)
+    boot=hide,walnut=finish('oilwood',matte)
   // Merge indexed parts within *one* articulated body only.
   function batch(parent,name,x=0,y=0,z=0){
     const o=new T.Group();o.name=name;o.position.set(x,y,z);if(parent)parent.add(o)
@@ -89,7 +89,7 @@ function makeVehicles(){
     for(let [mat,d] of g.parts){
       const a=new T.BufferGeometry()
       for(const [key,k,n] of [['position','p',3],['normal','n',3],['color','c',3],['uv','u',2]])a.setAttribute(key,new T.Float32BufferAttribute(d[k],n))
-      a.setIndex(d.i);const m=new T.Mesh(a,mat);m.receiveShadow=true;m.castShadow=mat!==glass;g.add(m)
+      a.setIndex(d.i);a.userData.coachwork=true;const m=new T.Mesh(a,mat);m.receiveShadow=true;m.castShadow=mat!==glass;g.add(m)
     }
     delete g.parts;return g
   }

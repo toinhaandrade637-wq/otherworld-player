@@ -4,7 +4,10 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
  let env;
  if(!low){let pm=new T.PMREMGenerator(renderer),room=new RoomEnvironment();env=pm.fromScene(room,.035);scene.environment=env.texture;scene.environmentIntensity=.82;room.dispose();pm.dispose()}
  let sun=new T.DirectionalLight(0xffd4a5,4.37),hemi=new T.HemisphereLight(0xc3ddf0,0xab7756,.64);
- scene.add(sun,sun.target,hemi);sun.castShadow=true;sun.shadow.mapSize.setScalar(low?768:innerWidth<700?1536:2048);
+ // Diffuse light returned by the glazed bay doors. A single short-radius
+ // source follows the inspection point, away from the axis of the lens.
+ const windowFill=new T.PointLight(0xffe1ba,0,8.5,2);
+ scene.add(windowFill,sun,sun.target,hemi);sun.castShadow=true;sun.shadow.mapSize.setScalar(low?768:innerWidth<700?1536:2048);
  sun.shadow.bias=low?-.00032:-.000095;sun.shadow.normalBias=low?.077:.038;sun.shadow.radius=2.5;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=low?T.BasicShadowMap:T.PCFShadowMap;
  renderer.shadowMap.autoUpdate=false;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -31,7 +34,10 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
  }));sky.frustumCulled=false;sky.renderOrder=100;scene.add(sky);
  let focus=V(),size=0;scene.fog=new T.FogExp2(0xd5d1c4,.0064);
  function aim(p,r){
-   focus.copy(p);size=r;sun.position.copy(p).addScaledVector(uniforms.dir.value,240);sun.target.position.copy(p);
+   focus.copy(p);size=r;
+   const bay=clamp05((14.6-Math.abs(p.x+75))*.53)*clamp05((10-Math.abs(p.z-33))*.4);
+   windowFill.position.set(p.x-1.85,3.45,p.z+2.32);windowFill.intensity=bay*(preset==='dusk'?13:31);
+   sun.position.copy(p).addScaledVector(uniforms.dir.value,240);sun.target.position.copy(p);
    let c=sun.shadow.camera;Object.assign(c,{near:10,far:520,left:-r,right:r,top:r,bottom:-r});c.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true
  }
  function set(id){

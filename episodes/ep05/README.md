@@ -1,4 +1,4 @@
-# 天工 · 机械王国　EP05 / R4
+# 天工 · 机械王国　EP05 / R4.1
 
 [统一制作台](../../index.html#ep05)　·　[独立三维入口](index.html)　·　[独立审查与对照图](REVIEW.md)　·　[资产表](asset-manifest.json)　·　[校验](SHA256SUMS)
 
@@ -53,6 +53,8 @@ python3 episodes/ep05/pack.py EP05.html
 - 人物是风格化骨骼角色。手指按动作合拢，未逐指计算压力。装拆、传递和尾声接车包含压缩动作。车辆沿规定路线行进。尚未完成自由驾驶、全刚体碰撞、布料与皮肤仿真、成片混音和多设备实机验收。
 
 ## 在 Blender 中复现
+
+网页样片保留 [R4 出片时的工程](https://github.com/toinhaandrade637-wq/otherworld-player/tree/0eaddd650c2009c3f92cfd90eef48f59e78a94fb/episodes/ep05)。R4.1 修正了三车近景、皮革材料和预览着色。用当前工程重新导出时，皮革颜色和高光会有变化。
 
 导出器使用本集网格、当帧人物姿势、相机、颜色、法线、粗糙度和蒸汽数据。输出为固定姿势的场景快照，动作逻辑仍保存在网页工程。实测 Blender 4.3.2 和 @napi-rs/canvas 0.1.100。可在仓库外安装导出依赖。
 

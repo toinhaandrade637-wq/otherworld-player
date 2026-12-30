@@ -1,12 +1,12 @@
 {
   "id": "EP05",
   "title": "天工 · 机械王国",
-  "edition": "R4",
+  "edition": "R4.1",
   "script": "V7.4.2",
   "unit": "m",
   "up": "+Y",
   "type": "interactive-previs",
-  "renders": "CPU stills and 3 Blender 4.3.2 Cycles frames from the scene meshes. Review includes R1.2, R2, R3 and R4.",
+  "renders": "CPU stills and 3 Blender 4.3.2 Cycles frames from the scene meshes. Review includes R1.2, R2, R3, R4 and R4.1.",
   "shared": [
     "assets/props/vendor/three-r170",
     "episodes/ep07/v38/textures/v45"
@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 7485,
-      "sha256": "0705d7adf3d079896eec57657cbcbfa6600d7a0b3dfee5f7df2af552d04a11d9"
+      "bytes": 7780,
+      "sha256": "d17b9d0d4073d913b245554b42999454019d6b55b35aa13edf91a04b3f2af75b"
     },
     {
       "path": "REVIEW.md",
-      "bytes": 8118,
-      "sha256": "fb4d706f01162243b19f1502b8bad5e3330991d8a9c8e1ed331e05e7ba52aef2"
+      "bytes": 9028,
+      "sha256": "fd6132ef3538a2f811e249cd468323857066e4cf93d91e96833a047cc85970b5"
     },
     {
       "path": "actors.js",
@@ -85,7 +85,7 @@
     {
       "path": "index.html",
       "bytes": 11300,
-      "sha256": "442f43aa7d0167bc3b2f4bc5b2ade8222c7a3a030ed9c1d77b0de9fc9eb1d65b"
+      "sha256": "d740d72dd1ae2d3baad2f8cdf4a1f78247ead5139b4906181ded4866fb641fea"
     },
     {
       "path": "kit.js",
@@ -94,13 +94,13 @@
     },
     {
       "path": "light.js",
-      "bytes": 13567,
-      "sha256": "a7507eddfb838621c16de060f4c3ba74929d134de8e02129efe836a457757219"
+      "bytes": 13969,
+      "sha256": "79ecc777913605ac31a9500ac7244b16c34bc0ded362b4cb5b514e88e10f87f6"
     },
     {
       "path": "main.js",
-      "bytes": 27013,
-      "sha256": "da0adb8d68316b1deabd68a932a3db0f92cfa9500aa7560ffe74670154ec34b1"
+      "bytes": 27504,
+      "sha256": "b01af8782ec87b6870fd4d4e1ec616696e26b8701fcdf20f33658129ebf3ee72"
     },
     {
       "path": "pack.py",
@@ -109,8 +109,8 @@
     },
     {
       "path": "raster.js",
-      "bytes": 19906,
-      "sha256": "1dfbff069cf0b82cc12d5fe21ef7939d530739074a8803c052bf9f9aaf7b90d7"
+      "bytes": 22070,
+      "sha256": "de1085dc5990197fd452797ce2b3a51d4042882e37a47b93d8c668c00ae97760"
     },
     {
       "path": "resolve.mjs",
@@ -213,6 +213,11 @@
       "sha256": "3032187666ecdb22f41d21560d22f3ec69f6c7bf6dc72ad879ece18d3fc70f73"
     },
     {
+      "path": "review/vehicles-r41.webp",
+      "bytes": 263188,
+      "sha256": "bf6453d35c0e5647078575bd56772f1eb8e9dc3a35147a7c6496685a2ad8b9a1"
+    },
+    {
       "path": "route.js",
       "bytes": 21327,
       "sha256": "f8cb5a4546f43badb155548fe21f28476f238ca3d5da9935704219de72a3f413"
@@ -224,8 +229,8 @@
     },
     {
       "path": "sequence.js",
-      "bytes": 29074,
-      "sha256": "d89fb86718406ea3a86ef2e76e32262d0fae68969acef65b11cf01d206edab6d"
+      "bytes": 29078,
+      "sha256": "579438aa19a0883177867fce1b0f80d0aa666a7a0c97eaf36f73ed069ac63c93"
     },
     {
       "path": "stills/after.webp",
@@ -244,8 +249,8 @@
     },
     {
       "path": "stills/chair.webp",
-      "bytes": 91304,
-      "sha256": "7b42eee113bf96101d9bfb376c1f114cb8e99b43098eb8567f4c13d2c34aa69b"
+      "bytes": 111130,
+      "sha256": "72762d0a68ec59c17967c5c3a8b4c6f4430d72d6a1881418c6d7ca29df943212"
     },
     {
       "path": "stills/cover.webp",
@@ -254,13 +259,13 @@
     },
     {
       "path": "stills/detail.webp",
-      "bytes": 101538,
-      "sha256": "2fc2c4125482fb8147a0e8fb8228249be9705e7cf3a9b9964d6406d4f3ac6826"
+      "bytes": 113172,
+      "sha256": "ef504121ca17a60063bb92b145576aa756cf8af0f748cabe1bd15381c667ae92"
     },
     {
       "path": "stills/doors.webp",
-      "bytes": 88364,
-      "sha256": "f4c26c28d3846e01e693584ead55a8eb3abe939af141698f0c85095d7efb30b2"
+      "bytes": 108798,
+      "sha256": "cbddd83fa783dec1b5c47736ee18bc86f6253f46479a9d3bf6c06e9337e69295"
     },
     {
       "path": "stills/final.webp",
@@ -294,8 +299,8 @@
     },
     {
       "path": "stills/hero.webp",
-      "bytes": 65594,
-      "sha256": "abba8616b92d5b92b4464314ab7c7c253eb8459b28da6bcf155f6c4e7eb9ed0a"
+      "bytes": 70570,
+      "sha256": "d7479fa511a0b9433ef2ddf09ad7314ea09bf36010a42bb1b5c1b86d5d1f96a6"
     },
     {
       "path": "stills/jump.webp",
@@ -339,8 +344,8 @@
     },
     {
       "path": "stills/shop.webp",
-      "bytes": 79200,
-      "sha256": "1071969a2331940fc809b88f7bd5dafc6736113ddf8f9f5bb2842cb0b6d5a132"
+      "bytes": 92776,
+      "sha256": "213821785551df6c4145a13b9cb998efd8d207e296067663b037e6b839ab1057"
     },
     {
       "path": "stills/slope.webp",
@@ -359,8 +364,8 @@
     },
     {
       "path": "stills/stock.webp",
-      "bytes": 72884,
-      "sha256": "8624998b12fdee0b52f9b2f548e45e6666e33ff586b05a8cd4c985ff93bae67e"
+      "bytes": 85322,
+      "sha256": "e7979e58198525e0d948d390119a9565b7fc1415f1be66b1d64f54eae28637fe"
     },
     {
       "path": "stills/team.webp",
@@ -394,8 +399,8 @@
     },
     {
       "path": "stills/tub.webp",
-      "bytes": 75160,
-      "sha256": "504cab341840fdae48ed518cd3622b16f67965ab368776fca4abaa6b146f9efb"
+      "bytes": 99636,
+      "sha256": "802c61d85422433e91c5f8eda60ea592e2e8e787b67fbe501798a90903bf57ca"
     },
     {
       "path": "stills/valve.webp",
@@ -469,8 +474,8 @@
     },
     {
       "path": "vehicles.js",
-      "bytes": 47985,
-      "sha256": "5c2988c844df8cc8203590522e5a84ac41a269e3943c973dd3823e8093b2b7ac"
+      "bytes": 47996,
+      "sha256": "a40f73e1917e69731e9861283010d5d93867792ebc32f18b45921f811174fbdf"
     },
     {
       "path": "workshop.js",

@@ -1,12 +1,20 @@
-# EP05 天工 · 机械王国 R4　分段复查
+# EP05 天工 · 机械王国 R4.1　分段复查
 
-[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/?ep05=r4#ep05) · [尺寸、操作与 Blender 导出](README.md) · [R3 冻结版和上一轮记录](https://github.com/toinhaandrade637-wq/otherworld-player/tree/4f45a6b3adbc437b6babcde75a69d8ec2522462a/episodes/ep05)
+[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/?ep05=r41#ep05) · [尺寸、操作与 Blender 导出](README.md) · [R3 冻结版和上一轮记录](https://github.com/toinhaandrade637-wq/otherworld-player/tree/4f45a6b3adbc437b6babcde75a69d8ec2522462a/episodes/ep05)
 
 先在「Blender 样片」里检查高架的反光、锅炉上方的蒸汽和装载车上的图纸，拖动滑块比较同一机位的两种绘制结果。点「返回三维」后从「路线」选「全域动线图」。沿试车道切入高架，经过断桥、两次交接和终点，最后在装载台汇合，沿中央坡道上塔。
 
 ![高架飞驰，Cycles](film/hero.webp)
 
-## 先看空间和道具
+## R4.1 公开版复查
+
+在制作台的 1363 × 936 窗口里，原有浴缸车和轮椅车的近轮被底部机位条遮住，靠背暗部也缺少纹理。三车近景现在保留地面和轮胎的交界。软件渲染在近处对人物和车体插值法线及顶点色，保留真实硬边。车座使用独立皮纹和粗糙度，锈蚀用于金属件。
+
+![三车与核心，R4.1 软件三维预览](review/vehicles-r41.webp)
+
+按相机投影逐车检查了 11 组窗口宽高。1363 × 936 窗口下，三辆车底边分别离画面下沿 211、209、223 像素。390 × 844 窗口下，三车左右两侧至少留出 57 像素。投影计算覆盖可见车体网格，不代表所有设备的界面实测。下文对照、环拍和三张离线样片保留 [R4 发布时](https://github.com/toinhaandrade637-wq/otherworld-player/tree/0eaddd650c2009c3f92cfd90eef48f59e78a94fb/episodes/ep05)的状态。
+
+## R4 空间和道具
 
 下图左列是 R3，右列是 R4。两边使用相同的 R4 机位、场次进度、日光和软件渲染器。由上至下为弯道、主城、料架、车间、轮椅车和动力核心。比较时可以沿着路面板缝、货架与头顶吊轨的连接、车轮和地面的交线看。此处比较模型和材质，R3 的原始光照见上方冻结版。
 
