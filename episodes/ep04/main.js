@@ -19,7 +19,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = .92;
+renderer.toneMappingExposure = .86;
 renderer.physicallyCorrectLights = true;
 
 const scene = new THREE.Scene();
@@ -500,14 +500,14 @@ function buildCharacters() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', 1.15));
-  scene.add(new THREE.AmbientLight('#87938d', .24));
+  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', .72));
+  scene.add(new THREE.AmbientLight('#87938d', .10));
   const sun = new THREE.DirectionalLight('#ffdca6', 4.2); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
   const fill = new THREE.DirectionalLight('#a8c7cb', .48); fill.position.set(42, 18, 30); scene.add(fill);
-  for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .22, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
+  for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .14, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
   // Low-level room bounce keeps the window returns warm without flattening the daylight.
   for (const x of [-18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18]) {
-    const roomLight = new THREE.PointLight('#d99a63', .10, 5.5, 2.1); roomLight.position.set(x, 2.35, 9.72); world.add(roomLight);
+    const roomLight = new THREE.PointLight('#d99a63', .06, 5.5, 2.1); roomLight.position.set(x, 2.35, 9.72); world.add(roomLight);
   }
 }
 
