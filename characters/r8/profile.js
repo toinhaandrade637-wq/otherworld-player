@@ -4,7 +4,10 @@
 // labiomental fold and pogonion. Different shoots have different pitch.
 const profiles=[
  [88.1,36.3,107.65,93.4,94.0,90.1,80.25,81.7],
- [89.6,34.1,107.3,92.1,92.7,89.55,80.35,82.45],
+ // Zhou's profile had a receding chin and a compressed lower-face turn.
+ // Bring the pogonion slightly forward and soften the jaw hinge for a real
+ // photo-like nose-to-lip-to-chin relationship.
+ [89.6,34.1,107.0,92.1,92.7,89.55,81.2,84.1],
  [89.1,32.85,106.8,92.3,92.36,88.9,79.7,81.36],
  [89.0,36.0,107.4,93.0,94.0,89.6,80.55,82.2],
  [90.1,36.35,109.3,93.5,94.45,90.25,80.9,83.25],

@@ -298,6 +298,11 @@ export function addHair(c,head,torso){
   // specular flow continuous across the part and the crown.
   const guide=points.map(q=>q.isVector3?q:V(...q))
   if(studio){
+   // The long studio locks on Zhou's side view were stacking into opaque
+   // ribbon-like bands. Keep the guide flow and reduce only the cross-section
+   // of this cast's locks so the scalp and the separated lengths remain
+   // legible from profile.
+   if(id===1){width*=.80;depth*=.84}
    const spline=new T.CatmullRomCurve3(guide,false,'centripetal')
    spline.arcLengthDivisions=66
    silkGuide(spline,opt.bundle||fixed,n,width,depth,tone,power,fineSeed)

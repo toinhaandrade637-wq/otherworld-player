@@ -43,7 +43,7 @@ function pores(m,id){
 function refine(group,c){
  const old=group.children.find(o=>o.isMesh)
  if(!old)return
- const f=c.female?.9:c.id===4?1.07:1
+ const f=c.female?.96:c.id===4?1.07:1
  // The first neck pass left a long, nearly constant barrel between the
  // clavicles and jaw. Bring the upper insert down by about 8 mm and keep a
  // broader lower trapezius so the neck reads as tissue joining the shoulder.
@@ -59,6 +59,13 @@ function refine(group,c){
   const base=fade(.458,.535,y)
   p[0]*=1+.075*base
   p[2]*=1+.028*base
+  // A real throat is a shallow S curve in profile. Add a restrained central
+  // hollow through the mid-neck and a small submandibular return at the top
+  // instead of presenting a constant-depth cylinder beside the jaw.
+  const throat=bell(x,.052)*fade(.478,.56,y)*fade(.632,.56,y)
+  const returnLine=bell(x,.052)*fade(.602,.64,y)
+  p[2]-=.0062*throat
+  p[2]+=.0031*returnLine
   if(dz>0){
    const line=.026+(y-.548)*.36
    p[2]+=dz*(.0034*bell(abs(x)-line,.011)*bell(y-.55,.067)

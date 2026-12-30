@@ -126,7 +126,10 @@ function handModel(c,p,s,m){
 function limbSkin(c,arm,m){
  const {upper:a,lower:b,hand:h,side:s}=arm
  const sleeveless=c.id===1&&c.world===0
- const skin=m(c.skin,.58),size=c.female?.89:c.id===4?1.1:1
+ // The female arm mould was authored for a narrow thumbnail viewport. Its
+ // .89 scale collapsed the upper arm into a tube beside the torso. Restore a
+ // measured soft-tissue radius while keeping the hand taper intact.
+ const skin=m(c.skin,.58),size=c.female?.98:c.id===4?1.1:1
  const rows=lines=>lines.map(([y,w,d,z=0,x=0,k=1])=>[y,w*size,d*size,z,x*s,k])
  // Deltoid, biceps, elbow point and compressed flexor side.
  loft(a,skin,rows([[-.348,.017,.016,-.004,0,.73],[-.337,.029,.029,-.002],[-.315,.032,.034,-.002],[-.282,.033,.035],[-.239,.038,.042],[-.185,.046,.049],[-.133,.052,.054,.003],[-.08,.054,.056,.001,.004],[-.034,.054,.055,.003,.006],[.002,.048,.047,-.001,.003],[.028,sleeveless?.046:.033,sleeveless?.044:.034],[sleeveless?.049:.04,sleeveless?.03:.012,sleeveless?.03:.013],[sleeveless?.056:.042,.009,.012]]),42,{steps:3,warp:(v,x,z)=>{
@@ -462,7 +465,7 @@ export function buildBody(c){
  const waist=group(torso,'waist'),moveWaist=hips(c,waist,m)
  const station=c.id===6&&c.station,home=c.id===7&&c.homecoming
  const arms=[],legs=[],book=c.id===6&&!station?register(torso,m):null
- const shoulder=c.female?.171:c.id===4?.203:.192
+ const shoulder=c.female?.176:c.id===4?.203:.192
  const legA=.409,legB=.391,armA=.317,armB=.266
  for(const side of [-1,1]){
   const name=side<0?'right':'left'
