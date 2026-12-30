@@ -9,4 +9,8 @@ assert(main.includes("bindWalkButton('islandWalk',()=>window.ep07.openIslandWalk
 assert(ui.includes("void enter('island')"),'standalone island button must request island footprint');
 assert(ui.includes("void enter('ship')"),'standalone ship button must request ship footprint');
 assert(!ui.includes("shipButton.hidden=true"),'ship button must remain visible');
+assert(main.includes("query48.get('lite')==='1'"),'lite query switch must be available');
+assert(main.includes("lite:liteMode"),'lifecycle status must report lite mode');
+assert(main.includes('const actorCount=liteMode?6:12'),'lite must retain six original rigs');
+assert(main.includes("if(!liteMode)throw e"),'lite inspection helper failures must not abort startup');
 console.log(JSON.stringify({ok:true,ship:'openShipWalk',island:'openIslandWalk',hostBinding:true}));
