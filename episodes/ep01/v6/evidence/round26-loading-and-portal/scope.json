@@ -1,0 +1,97 @@
+{
+  "scope": "R25 actual native world and source startup budget/room partial, actual full world same-input envelope A/B, native portal DOM+actual quality controller contract. Real public browser reached R25 loading/static poster then tab renderer crashed; no WebGL or current raster proof. Native room process exit137 after human+micro initial view, full graph unverified. Corrected Canvas fixture emulates browser data predicate only; native memory/texture estimates not actual browser GPU allocations. Source metal-rough image 1024\u00b2 not represented by native fixture, add approx 5.33MiB GPU and 4MiB RGBA decoded.",
+  "head": "bab084d1f0d29bc6547835f32aba586c94e3bcae",
+  "browserLiveFrame": false,
+  "browserR25Observed": true,
+  "browserRendererCrashed": true,
+  "nativeWholeRoomExit": 137,
+  "nativeHumanRoutes": 8,
+  "nativeHumanMetres": 15.714466040048816,
+  "nativeViewCount": 5,
+  "nativeNearPlaneHits": 0,
+  "nativeMemoryExit": 0,
+  "nativeFixtureGeometryBytes": 80533884,
+  "textureInstanceCount": 469,
+  "textureImages": 160,
+  "estimatedSourceCacheGPUBytes": 472693675,
+  "estimatedUniqueImageRGBABytes": 249267328,
+  "estimatedDuplicateGPUBytes": 123032932,
+  "envelopeExit": 0,
+  "envelopeMeshCount": 24,
+  "envelopeSourceBefore": 24,
+  "envelopeSourceAfter": 2,
+  "envelopeAttributesAndPixelsEqual": true,
+  "envelopeEstimatedBytesSaved": 123032917.3333333,
+  "portalNativeExit": 0,
+  "portalContractCases": 11,
+  "files": {
+    "base-head.txt": {
+      "sha256": "793f0b55db4a6279563c9434c7dfe987c715c2c18513044f42e2b3e0ecbbe3ab",
+      "bytes": 41
+    },
+    "cat-texture-inventory.json": {
+      "sha256": "0ae5dd5e76592070d88caee75761c213ddedcbafdd03a8c5d987d4bbf8605dd9",
+      "bytes": 661
+    },
+    "envelope-native-ab.cjs": {
+      "sha256": "4a564ed17edf1ef284e79d324eafc1c74885102135dfccce410a2b9bdfcae5f8",
+      "bytes": 10343
+    },
+    "envelope-native-ab.json.gz": {
+      "sha256": "f01e78235d9446bf74783c0574eb4b4d7b31bd1e90666ea4ecbab8bdb9cef505",
+      "bytes": 2951
+    },
+    "envelope-static-source-dedup.patch": {
+      "sha256": "803ab394036ffce9471cda5e1d8fef5739411e05eb56b49e3b42489664175f62",
+      "bytes": 3949
+    },
+    "global-native.cjs": {
+      "sha256": "215969af1ead69bb357b0487794cd00ea430826652589068e2345b8af51f05cd",
+      "bytes": 24089
+    },
+    "global-native.json.gz": {
+      "sha256": "4b648e18844c0e1631d462f0e00066774d47863fce62d7cfd8be8333c7e7a079",
+      "bytes": 5310
+    },
+    "memory-browserlike.cjs": {
+      "sha256": "87898a04bf371622c6acababd03ed158220aab4fc67f3086b8540b13ecb4f9c7",
+      "bytes": 13771
+    },
+    "memory-browserlike.json.gz": {
+      "sha256": "f9a2fc08a552e749d80948794735f4dd4eaffc628a5811c635c57a33e0458c91",
+      "bytes": 53091
+    },
+    "memory-native.cjs": {
+      "sha256": "6c3879bff08fbd695a8f76860644574033fd22f0f233c989b63a7e64817e6ae0",
+      "bytes": 12492
+    },
+    "memory-native.json.gz": {
+      "sha256": "3ff9fba1b24e8172624b8bfa5adca75ae629b31dff46f692d434a34c13aefcd2",
+      "bytes": 49820
+    },
+    "portal-quality-header.patch": {
+      "sha256": "8c79e473460c0ea8b6e8b69d18278a03e42f3301854ffbee6234c835ef011638",
+      "bytes": 24017
+    },
+    "portal-quality-native.cjs": {
+      "sha256": "6054a7eb57b070a5e05002850b7a352c244911dbc5d91f03bbdd596cbb48b1d5",
+      "bytes": 7535
+    },
+    "portal-quality-native.json.gz": {
+      "sha256": "ddcdfed3c9eef19604b5d0de9483a5c2ef8d087d3883f9187a6bf40492e442cf",
+      "bytes": 1099
+    },
+    "portal-r26-merged-native.json.gz": {
+      "sha256": "ddcdfed3c9eef19604b5d0de9483a5c2ef8d087d3883f9187a6bf40492e442cf",
+      "bytes": 1099
+    },
+    "source.sha256": {
+      "sha256": "8b3a9e1dd4333c281f4ac8993621810d3c48157751e4186b16a843fb442e495c",
+      "bytes": 9521
+    },
+    "texture-inventory.json": {
+      "sha256": "874c4b2c99b0557934057157b028e110ad1b9371445acfca1fc29f91e6185311",
+      "bytes": 11508
+    }
+  }
+}

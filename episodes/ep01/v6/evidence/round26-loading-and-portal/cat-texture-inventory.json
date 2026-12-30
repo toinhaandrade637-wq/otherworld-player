@@ -1,0 +1,31 @@
+{
+  "manifestSha": "309202c0c3fe6c082ee52f3a9c1e23cf2349e8811e00819d242a66ddb072a2bb",
+  "packedBytes": 7776936,
+  "decodedBytes": 11127044,
+  "images": [
+    {
+      "name": "Image_2",
+      "width": 1792,
+      "height": 1792,
+      "encodedBytes": 1032935,
+      "rgbaBytes": 12845056,
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "Image_0",
+      "width": 3072,
+      "height": 3072,
+      "encodedBytes": 2989025,
+      "rgbaBytes": 37748736,
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "Image_1",
+      "width": 1024,
+      "height": 1024,
+      "encodedBytes": 32789,
+      "rgbaBytes": 4194304,
+      "mime": "image/jpeg"
+    }
+  ]
+}

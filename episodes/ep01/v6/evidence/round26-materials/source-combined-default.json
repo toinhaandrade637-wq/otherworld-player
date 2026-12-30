@@ -1,0 +1,27 @@
+{
+  "scope": "current checkout public relative source paths; full native GLTF material handles with headless image placeholders, room textures actually decoded",
+  "sourceHashes": {
+    "src/main.js": "0cc1e1e1dc185fff620d2107a5a8cc58244f6445b776057938c1356b77bf0f65",
+    "src/first-live.js": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b",
+    "src/physical-space.js": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b",
+    "src/walkthrough.js": "8eff283e5ae16218cc6cc36a50ff719468cf934be638782ffe699c99fdffd69b",
+    "src/residence.js": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70",
+    "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "src/layout.js": "6bfd41a6762d085cde5a1d65229e44c8502495a5a682dc67c4dace401a95ecef",
+    "src/world.js": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1",
+    "src/stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "src/director-wrapper.js": "abd2feddb0f7ad58c3e87998bc48d6deb8b5f20a934dec7596c6849aaf38c4df",
+    "src/director-evidence.js": "55fa0cf09e866489e5e981eb02365c458bd342a44b9090847edf68a71a694207",
+    "src/tabby-domestic.js": "910400bcf1b6d931043ae27cf7f627467c9a03f2fe7064328086155673fbe333",
+    "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js": "f419c3fbbf8bd3333e417a80aa9d21726ee763296dde1421ca91ac2610bfac92",
+    "src/three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+    "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js": "072a86d8e992eaf895cedc953eea8a9a421f446b99f1292cde7d3633826201ca",
+    "src/vendor/cat-retarget-support-route-gait.js": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840",
+    "src/vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js": "68d97ad19dead567758066ff073a658b984f299a3fb0ce9f93a9fd73f58d8eca",
+    "src/vendor/cat-retarget-support-route-terrain.js": "ee0ad6c3186afd2a58f84007b01a99bedafb3fb9449ff345e8458c6215ebbeca",
+    "src/vendor/cat-retarget-transport.js": "3c10fc57f3d13bd5cbbbfe60c5b26dca3f52595f09ec8179adf800ce6f57e935",
+    "tests/r9qa/r8_cat_human_actual_audit.js": "63047af08a38df59202353988fc68452ddcc9d647d7bc9ef84968a64b078be56",
+    "assets/models/cat-short-hair-v37-manifest.json": "309202c0c3fe6c082ee52f3a9c1e23cf2349e8811e00819d242a66ddb072a2bb",
+    "../../ep07/v38/src/characters.js": "9ae17a211d72df64b289bd0ebebd0883350fbefd43dc17d6cc0215f55faee208"
+  }
+}

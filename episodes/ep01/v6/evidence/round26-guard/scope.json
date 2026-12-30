@@ -1,0 +1,53 @@
+{
+  "scope": "Exact published R25 source, compact-only previously proposed explicit guard=instanced opt-in. Native actual V37 guard generation, exact byte expansion, shader onBeforeCompile text and draw LOD and physical skin/paw fixtures. No browser/WebGL compile/raster/performance claim; fixture cat image handles mocked and CPU timing contention significant.",
+  "head": "bab084d1f0d29bc6547835f32aba586c94e3bcae",
+  "defaultBytes": 25284000,
+  "compactBytes": 4116078,
+  "savedBytes": 21167922,
+  "fibreCount": 49000,
+  "attributesExact": true,
+  "indexExact": true,
+  "shaderExact": true,
+  "actualPhysicalExact": true,
+  "actualSkinExact": true,
+  "drawIndicesExact": [
+    0,
+    384093,
+    384093,
+    384093,
+    384093,
+    0
+  ],
+  "actualThreeSourceEvidence": {
+    "isInstancedBufferGeometry": "renderer uses renderInstances with min(instanceCount, maxInstanceCount)",
+    "isInstancedBufferAttribute": "attribute divisor set by meshPerAttribute, current all 1; WebGL2 uses vertexAttribDivisor. Regular position vertex attribute divisor 0.",
+    "drawElementsInstanced": "native WebGL2 drawElementsInstanced branch, WebGL1 requires extension; absent extension emits console error.",
+    "ordinaryMesh": "InstancedBufferGeometry on regular Mesh, no instanceMatrix/USE_INSTANCING transforms; explicit existing skinning remains in unchanged shader source. New program cache key isolates. Actual driver support for skin/custom shader attributes and shader compilation still unverified."
+  },
+  "files": {
+    "base-head.txt": {
+      "sha256": "793f0b55db4a6279563c9434c7dfe987c715c2c18513044f42e2b3e0ecbbe3ab",
+      "bytes": 41
+    },
+    "guard-compact.json.gz": {
+      "sha256": "52e7df544785c414bd512c6baeb01e3a17e95e82498b84a735b8d32b68c05229",
+      "bytes": 3320
+    },
+    "guard-instanced-native.mjs": {
+      "sha256": "343eab624985e7ee28050302ed2ee34b2accdc900ccc393a44019d726564e53d",
+      "bytes": 6074
+    },
+    "guard-instanced-optin.patch": {
+      "sha256": "7488b62830bdb41d0208463d04244d43fccea800e113d1d0fff20febc4eae9eb",
+      "bytes": 3227
+    },
+    "guard-old.json.gz": {
+      "sha256": "b25e35bf2ef84399532160148dd0f621a2c092784a059773ae3b57038384fc0e",
+      "bytes": 2941
+    },
+    "source.sha256": {
+      "sha256": "8b3a9e1dd4333c281f4ac8993621810d3c48157751e4186b16a843fb442e495c",
+      "bytes": 9521
+    }
+  }
+}

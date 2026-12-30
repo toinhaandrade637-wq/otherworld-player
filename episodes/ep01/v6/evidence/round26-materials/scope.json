@@ -1,0 +1,34 @@
+{
+  "baseline": "bab084d1f0d29bc6547835f32aba586c94e3bcae",
+  "actualSource": {
+    "world": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1",
+    "visual-grade6-textiles": "5dd30dda196764d4a8634781ddc82d25db9f24770291a20746eaa88128611fe5"
+  },
+  "selectors": [
+    "sofaPile=1",
+    "sofaPillows=1",
+    "throwKnit=1"
+  ],
+  "default": "Original materials remain selected absent these exact opt-ins; R25 genuine blanket geometry stays default.",
+  "scope": "Native actual Three room, decoded Canvas and final grade material maps and shader source. Native static two mode 12012 sample occupancy for each mode, no actual render or gameplay timeline, headless cat artwork placeholders. All three combined source tested; independent and combined materials match, 7 sofa seat+2 pillow UV only, physical geometry/lighting exact. No private reference pixels or models included.",
+  "upperSeatWeightedMetresPerRepeat5to95": {
+    "baselineU": [
+      0.033,
+      0.599
+    ],
+    "baselineV": [
+      0.07,
+      1.212
+    ],
+    "candidateU": [
+      0.172,
+      0.191
+    ],
+    "candidateV": [
+      0.169,
+      0.202
+    ]
+  },
+  "notes": "Final Grade6 actually overrides original world throw map; final knitted candidate changes that effective material rather than unused pre-grade maps. No new WebGL raster comparison. All options remain optional until actual appearance verified.",
+  "defaultProof": "Combined modified world and Grade6 no selectors native exact baseline output apart from source SHA; material-combined-default.json SHA53aae5c2 prefix. Integrated main lamp SHA recorded, fixture only manual stage sequence, not actual full main/guard."
+}

@@ -44,6 +44,20 @@ assert(q.set('standard'));close(q.state().pixelRatio,Math.sqrt(3300000/(3840*216
 assert(q.set('high'));close(q.state().pixelRatio,Math.sqrt(6000000/(3840*2160)));
 a.viewport(800,450);a.dpr(2);assert(q.resize());close(q.state().pixelRatio,2);
 assert(q.set('standard'));close(q.state().pixelRatio,1.25);
+// Auto and evidence capture cannot accidentally request an unbounded 4K/HiDPI drawing buffer.
+const budgets=[];
+for(const [w,h,dpr] of [[800,450,1],[1280,720,1],[1920,1080,1],[1920,1080,2],[3840,2160,2],[7680,2160,2],[320,1600,2],[20000,1000,2]]){
+  const x=setup({w,h,dpr}), before=x.q.state().targetPixelRatio;
+  const old=Math.min(2,dpr), expected=Math.min(old,Math.sqrt(6000000/(w*h)),4096/Math.max(w,h));
+  close(before,expected);close(x.q.captureRatio(),expected);
+  assert(x.q.state().drawingBuffer.width*x.q.state().drawingBuffer.height<=6000000);
+  assert(Math.max(x.q.state().drawingBuffer.width,x.q.state().drawingBuffer.height)<=4096);
+  x.q.recordFrame(100);x.q.recordFrame(100);assert(x.q.beforeFrame(true,100,100));
+  assert(x.q.state().pixelRatio<before);close(x.q.captureRatio(),expected);
+  assert(x.q.beforeFrame(false,20,20));close(x.q.state().pixelRatio,expected);
+  assert(x.q.set('high'));assert(x.q.captureRatio()<=Math.sqrt(6000000/(w*h))+1e-9);
+  budgets.push({css:[w,h],dpr,oldPixels:w*h*old*old,autoBuffer:Math.floor(w*expected)*Math.floor(h*expected),autoRatio:expected});
+}
 const store=new Map([['another-scene:quality','high']]);
 const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
 const b=setup({storage});b.q.set('high');
@@ -80,4 +94,4 @@ let ratio=.72;
 const cc={photo:{draw(){assert.equal(ratio,1)}},renderer:{getPixelRatio:()=>ratio,setPixelRatio:n=>ratio=n,render:()=>{},domElement:{toDataURL:()=>{throw Error('capture unavailable')}}},graphicsQuality:{captureRatio:()=>1},updateNativeContact:()=>{},scene:{},camera:{},dirty:false};
 vm.createContext(cc);vm.runInContext(captureSource,cc);
 assert.throws(()=>cc.captureFullQuality(),/capture unavailable/);close(ratio,.72);assert.equal(cc.dirty,true);
-console.log(JSON.stringify({status:'PASS_NATIVE_CONTROLLER_AND_INVOKE_GUARDS',viewport:'800x450 CSS @ DPR1',ratios:{auto:1,low:.72,standard:1,high:1.5},notes:'No WebGL browser or portal header asserted by this native controller test.'},null,2));
+console.log(JSON.stringify({status:'PASS_NATIVE_CONTROLLER_AND_INVOKE_GUARDS',viewport:'800x450 CSS @ DPR1',ratios:{auto:1,low:.72,standard:1,high:1.5},budgets,notes:'No WebGL browser, memory use, or portal header asserted by this native controller test.'},null,2));

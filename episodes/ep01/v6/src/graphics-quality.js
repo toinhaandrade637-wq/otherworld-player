@@ -17,13 +17,12 @@
     const dpr=()=>{const n=Number(devicePixelRatio?.());return Number.isFinite(n)&&n>0?Math.min(2,n):1;};
     // Manual presets stay fixed during walking. A pixel-budget cap prevents
     // accidental huge render targets from a 4K/high-DPI or ultrawide window.
-    // Auto retains the historical device-ratio baseline and motion adaptation.
+    // Auto preserves device-ratio quality up to the same safe maximum as High.
     function nominal(mode){
       const ratio=dpr();
-      if(mode==='auto')return ratio;
       const {w,h}=screen();
-      const limit={low:1500000,standard:3300000,high:6000000}[mode];
-      const desired=mode==='low'?Math.min(.8,ratio*.72):mode==='standard'?Math.min(1.25,Math.max(.75,ratio)):Math.max(1.5,ratio);
+      const limit={auto:6000000,low:1500000,standard:3300000,high:6000000}[mode];
+      const desired=mode==='auto'?ratio:mode==='low'?Math.min(.8,ratio*.72):mode==='standard'?Math.min(1.25,Math.max(.75,ratio)):Math.max(1.5,ratio);
       return Math.min(desired,Math.sqrt(limit/(w*h)),4096/Math.max(w,h));
     }
     let antialias=null;
@@ -89,10 +88,9 @@
       return {mode,label:MODES[mode],adaptive:mode==='auto'&&!deterministic,pixelRatio:actualRatio(),targetPixelRatio:target,drawingBuffer,antialias};
     }
     function group(){return {id:'quality',label:'画质',items:Object.entries(MODES).map(([value,label])=>({id:'ep01:quality:'+value,label,type:'button',active:mode===value}))};}
-    // Evidence capture preserves legacy full device-ratio screenshots even if
-    // the user's walk view is using a lower resolution; a manually selected
-    // higher ratio may produce a sharper capture. Restore the real view after.
-    function captureRatio(){return Math.max(dpr(),ratio);}
+    // Capture retains device ratio where safe, including after motion; it must
+    // never allocate a larger buffer than the High preset on oversized displays.
+    function captureRatio(){return Math.min(nominal('high'),Math.max(nominal('auto'),ratio));}
     return Object.freeze({set,resize,beforeFrame,recordFrame,state,group,captureRatio});
   }
   return Object.freeze({create,MODES,STORAGE_KEY});

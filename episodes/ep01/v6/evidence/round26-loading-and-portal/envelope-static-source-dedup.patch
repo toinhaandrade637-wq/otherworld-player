@@ -1,0 +1,43 @@
+--- a/episodes/ep01/v6/src/visual-grade7-envelope.js
++++ b/episodes/ep01/v6/src/visual-grade7-envelope.js
+@@ -53,7 +53,12 @@
+  return{color:ct(T,C,true),normal:ct(T,D,false),rough:ct(T,R,false),span};
+ }
+ function own(old){const m=old.clone();m.onBeforeCompile=old.onBeforeCompile;m.customProgramCacheKey=old.customProgramCacheKey;return m;}
+-function textureView(T,t,newImage,col){const q=newImage?ct(T,newImage,col):t.clone();q.repeat.copy(t.repeat);q.offset.copy(t.offset);q.center.copy(t.center);q.rotation=t.rotation;q.wrapS=t.wrapS;q.wrapT=t.wrapT;q.flipY=t.flipY;q.anisotropy=t.anisotropy;q.channel=t.channel;q.needsUpdate=true;return q;}
++// mapRead returns an immutable rendered Canvas shared by wall panels. Keep
++// an independent Texture view and UV transform for each panel, but one WebGL
++// TextureSource per same image and colour interpretation (Three caches uploads
++// by source + sampler/format key). Do not merge any dynamic texture or other
++// material maps; this cache lives only within this static envelope application.
++function textureView(T,t,newImage,col,sourceViews){let q;if(newImage){let views=sourceViews.get(newImage);if(!views){views=new Map();sourceViews.set(newImage,views);}let base=views.get(col);if(!base){base=ct(T,newImage,col);views.set(col,base);}q=base.clone();}else q=t.clone();q.repeat.copy(t.repeat);q.offset.copy(t.offset);q.center.copy(t.center);q.rotation=t.rotation;q.wrapS=t.wrapS;q.wrapT=t.wrapT;q.flipY=t.flipY;q.anisotropy=t.anisotropy;q.channel=t.channel;q.needsUpdate=true;return q;}
+ function mapRead(t,kind,cache){
+  if(!t?.image)return null;const key=kind+'|'+t.image.src;
+  // Canvas sources carry no src; use source image identity as separate map.
+@@ -80,7 +85,7 @@
+  const cfg={woven:true,concrete:true,floor:true,...options};
+  const report={ok:true,version:'reference-architecture-envelope-7-candidate',woven:[],concrete:[],floor:[],changedLighting:false,changedGeometry:false};
+  if(world.root.userData.ep01Envelope7)return world.root.userData.ep01Envelope7;
+- const cache=new WeakMap(),fibers=[];
++ const cache=new WeakMap(),sourceViews=new WeakMap(),fibers=[];
+  world.root.updateMatrixWorld(true);
+  world.root.traverse(o=>{
+   if(!o.isMesh||Array.isArray(o.material))return;
+@@ -97,7 +102,7 @@
+    report.woven.push({name,span,repeat:m.map.repeat.toArray(),pitchMm:[10.67,8],actualReliefMm:[0,1.1],independentNormalRough:true,shaderHook:m.onBeforeCompile===old.onBeforeCompile});
+   }else if(cfg.concrete&&(/^(rearConcretePanel|deskConcreteBackingNorth|deskConcreteBackingSouth|eastDoorConcreteLintel|windowPillarNorth|windowPillarSouth|windowLintel|windowThresholdStone)$/.test(name))){
+    const c=mapRead(old.map,'concrete',cache);if(!c)return;
+-   const m=own(old);m.map=textureView(T,old.map,c,true);
++   const m=own(old);m.map=textureView(T,old.map,c,true,sourceViews);
+    // Native mold seams, tie patches, concrete micro-normal, roughness,
+    // AO and architecture visibility attributes remain exactly as-is.
+    m.envMapIntensity=Math.max(old.envMapIntensity||0,.30);m.needsUpdate=true;m.name='EP01_pale_warm_cast_concrete';
+@@ -105,7 +110,7 @@
+    report.concrete.push({name,repeat:m.map.repeat.toArray(),normalPreserved:m.normalMap===old.normalMap,roughPreserved:m.roughnessMap===old.roughnessMap,aoPreserved:m.aoMap===old.aoMap,shaderHook:m.onBeforeCompile===old.onBeforeCompile});
+   }else if(cfg.floor&&name==='floor12cmBoards'){
+    const c=mapRead(old.map,'floor',cache);if(!c)return;
+-   const m=own(old);m.map=textureView(T,old.map,c,true);m.roughness=.91;
++   const m=own(old);m.map=textureView(T,old.map,c,true,sourceViews);m.roughness=.91;
+    m.envMapIntensity=.34;m.name='EP01_aged_matte_oiled_parquet';m.needsUpdate=true;o.material=m;
+    report.floor.push({name,existingVertexColor:m.vertexColors,existingNormal:m.normalMap===old.normalMap,existingRoughness:m.roughnessMap===old.roughnessMap,shaderHook:m.onBeforeCompile===old.onBeforeCompile});
+   }

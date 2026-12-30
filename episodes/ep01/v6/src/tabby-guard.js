@@ -6,7 +6,7 @@
   function groom(T,skin,makeMaterial) {
     const {attributes:attrib,index}=skin.geometry;
     const {position:p,normal:n,uv,skinIndex:j,skinWeight:w}=attrib;
-    const lite=new URLSearchParams(root.location?.search||'').get('quality')==='lite';
+    const query=new URLSearchParams(root.location?.search||''),lite=query.get('quality')==='lite',compact=query.get('guard')==='instanced';
     const count=lite?12500:49000;
     // V37 interleaves JOINTS_0, WEIGHTS_0, position, normal and UV.
     // Accessors keep the component offset and vertex stride intact.
@@ -92,10 +92,14 @@
       }
       for(const id of js)bone[id]=0;
     }
-    // Batch all locks into a single indexed mesh. This avoids tens of thousands of
-    // tiny instanced draws on software and integrated graphics drivers.
-    // Expand the batch once and draw only the visible prefix as LOD changes.
-    const ribbon=new T.BufferGeometry(),corners=geo.attributes.position.array;
+    // Opt-in: retain the already-authored per-fibre InstancedBufferAttributes.
+    // Three r160 draws this one geometry via drawElementsInstanced; position
+    // and its nine indices repeat for each fibre with no instanceMatrix and
+    // the same native weighted joints, UV, comb and shader.
+    const ribbon=compact?geo:new T.BufferGeometry();
+    if(compact){ribbon.instanceCount=used;ribbon.setDrawRange(0,9);}
+    else{
+    const corners=geo.attributes.position.array;
     for(const [name,source] of Object.entries(geo.attributes)){
       const size=source.itemSize,src=source.array,buf=new src.constructor(used*5*size);
       for(let i=0;i<used;i++){
@@ -107,6 +111,7 @@
     const ix=new Uint32Array(used*9);
     for(let i=0;i<used;i++)for(let k=0;k<9;k++)ix[i*9+k]=i*5+geo.index.array[k];
     ribbon.setIndex(new T.BufferAttribute(ix,1));
+    }
     ribbon.userData.fibreCount=used;
     // The CPU "position" buffer holds ribbon corners in screen space.
     // Only the underlying skin's bind-space bounds describe this object.
@@ -152,7 +157,7 @@
            outgoingLight*=fibre.z*(1.+h*.34);
            #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey=()=>coatKey+'|tabby-groom-r18';
+    m.customProgramCacheKey=()=>coatKey+'|tabby-groom-r18'+(compact?'|compact-instanced-r21':'');
     const mesh=new T.Mesh(ribbon,m);
     mesh.name='A29 | skinned guard coat';mesh.userData.nonSolidDecal=true;
     mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.raycast=()=>{};
@@ -160,7 +165,8 @@
     mesh.onBeforeRender=(renderer,scene,camera)=>{
       center.set(0,.32,.18).applyMatrix4(skin.matrixWorld);
       const d=eye.setFromMatrixPosition(camera.matrixWorld).distanceTo(center);
-      ribbon.setDrawRange(0,9*Math.round(used*sat((2.35-d)/1.55)));
+      const count=Math.round(used*sat((2.35-d)/1.55));
+      if(compact)ribbon.instanceCount=count;else ribbon.setDrawRange(0,9*count);
       renderer.getCurrentViewport(vp);
       // Morph and contact solvers use the native mesh only.
     };

@@ -465,6 +465,22 @@
         uv.setXY(i,uv.getX(i)*(opts.uTiles??Math.max(2,(w+d)*2/.31)),uv.getY(i)*(opts.vTiles??Math.max(1,(h+d)/.35)));
         const v=.965+.026*Math.sin(px*7+pz*13+phase)*Math.cos(py*9-pz*5);cols.push(v,v,v);
       }
+      if(opts.metricSofaNap){
+        // Flatten the actual cushion's upper cloth panel radially. Every
+        // meridian follows its original 3D arc length: no azimuth singular
+        // stripe at the crown, no artificial stretch from sphere UVs. The
+        // original equator piping and positions/indices are unchanged.
+        const columns=57,lower=38,equator=19,prev=new T.Vector3(),cur=new T.Vector3();
+        for(let j=0;j<columns;j++){
+          const k=equator*columns+j,axis=new T.Vector2(a.getX(k),a.getZ(k)).normalize();let travel=0;
+          for(let row=0;row<=lower;row++){const i=row*columns+j;cur.fromBufferAttribute(a,i);if(row)travel+=cur.distanceTo(prev);uv.setXY(i,.5+axis.x*travel/.18,.5+axis.y*travel/.18);prev.copy(cur);}
+        }
+      }
+      if(opts.planarPillowPrint){
+        // The broad front/back of a sewn printed cushion is one fabric
+        // panel. Preserve every physical vertex and the existing seam.
+        for(let i=0;i<a.count;i++)uv.setXY(i,.5+a.getX(i)/w,.5+a.getY(i)/h);
+      }
       g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeVertexNormals();
       const m=new T.Mesh(g,mat);m.position.set(x,y,z);m.rotation.y=yaw;m.rotation.z=lean;m.castShadow=true;m.receiveShadow=true;m.name=opts.name||'paddedCloth';parent.add(m);return m;
     }
@@ -478,7 +494,8 @@
       const supports=L.OBSTACLES.filter(o=>o.id.startsWith('sofa_')),sofa=new T.Group();sofa.name='referencePart_sofa';add(sofa);
       // Independent original bouclé pile: height from irregular clusters
       // of yarn, not the diffuse photograph. One texture tile is .18m.
-      const W=384, H=384, yarn=new Float32Array(W*H), yarnTone=new Float32Array(W*H);
+      const W=384,H=384;let yarn=new Float32Array(W*H),yarnTone=new Float32Array(W*H);
+      const physicalPile=new URLSearchParams(globalThis.location?.search||'').get('sofaPile')==='1';
       let seed=617, r=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
       function deposit(cx,cy,rad,h,t){
         for(let y=Math.floor(cy-rad);y<=cy+rad;y++)for(let x=Math.floor(cx-rad);x<=cx+rad;x++){
@@ -487,12 +504,37 @@
           if(v>yarn[i]){yarn[i]=v;yarnTone[i]=t;}
         }
       }
-      for(let i=0;i<3650;i++){
+      if(!physicalPile)for(let i=0;i<3650;i++){
         const cx=r()*W,cy=r()*H,rad=1.2+r()*3.8,tilt=r()*PI*2,t=(r()-.5)*18,h=.38+r()*.60;
         for(let a=0;a<PI*2;a+=.58){
           const x=rad*Math.cos(a),y=rad*.64*Math.sin(a);
           deposit(cx+x*Math.cos(tilt)-y*Math.sin(tilt),cy+x*Math.sin(tilt)+y*Math.cos(tilt),.8+r()*.95,h,t);
         }
+      }
+      let dyeHeightOffset=0;
+      if(physicalPile){
+        // Continuous original raised-loop yarn, not a printed diffuse
+        // patch or disconnected dots. Nominal .18m tile, ~1mm yarn and
+        // 2.2mm high pile. Approximate as height field (not strand silhouette).
+        const mean=a=>a.reduce((n,v)=>n+v,0)/a.length;
+        // Exact R25 baseline field mean (seed617, 3650 original loops).
+        // No need to generate and discard the old texture on the candidate.
+        const oldMean=.2114085209560016;seed=617;
+        function strand(x0,y0,x1,y1,r,h,t){
+          const dx=x1-x0,dy=y1-y0,d=dx*dx+dy*dy;
+          for(let y=Math.floor(Math.min(y0,y1)-r);y<=Math.ceil(Math.max(y0,y1)+r);y++)for(let x=Math.floor(Math.min(x0,x1)-r);x<=Math.ceil(Math.max(x0,x1)+r);x++){
+            const u=Math.max(0,Math.min(1,((x-x0)*dx+(y-y0)*dy)/d)),cx=x0+u*dx,cy=y0+u*dy,q=((x-cx)**2+(y-cy)**2)/(r*r);if(q>=1)continue;
+            const i=((y%H+H)%H)*W+(x%W+W)%W,v=h*Math.sqrt(1-q);if(v>yarn[i]){yarn[i]=v;yarnTone[i]=t;}
+          }
+        }
+        for(let i=0;i<3650;i++){
+          const cx=r()*W,cy=r()*H,rad=1.2+r()*3.8,tilt=r()*PI*2,t=(r()-.5)*18,h=.38+r()*.60,rr=.96+r()*.28,phase=r()*PI*2;
+          const point=a=>{const f=1+.12*Math.sin(3*a+phase),x=rad*f*Math.cos(a),y=rad*.64*f*Math.sin(a);return[cx+x*Math.cos(tilt)-y*Math.sin(tilt),cy+x*Math.sin(tilt)+y*Math.cos(tilt)];};
+          let prior=point(0);for(let k=1;k<=16;k++){const a=k*PI/8,p=point(a),z=h*(.83+.17*Math.sin(a+phase));strand(...prior,...p,rr,z,t);prior=p;}
+        }
+        // Keep the original mean dye rather than globally brightening a
+        // material to fake relief. Variation follows the real yarn field.
+        dyeHeightOffset=mean(yarn)-oldMean;
       }
       function pileMap(kind){const tex=canvasTex(W,H,(g,w,h)=>{
         const im=g.createImageData(w,h),a=im.data;
@@ -500,9 +542,11 @@
         for(let y=0;y<h;y++)for(let x=0;x<w;x++){
           const i=y*w+x,j=i*4,v=yarn[i],t=yarnTone[i],grain=2.5*Math.sin(x*1.71+y*1.97);
           if(kind==='color'){
-            a[j]=100+v*39+t+grain;a[j+1]=30+v*20+t*.58+grain*.6;a[j+2]=46+v*25+t*.65+grain*.7;
+            const dye=physicalPile?Math.max(0,Math.min(1,v-dyeHeightOffset)):v;
+            a[j]=100+dye*39+t+grain;a[j+1]=30+dye*20+t*.58+grain*.6;a[j+2]=46+dye*25+t*.65+grain*.7;
           }else if(kind==='normal'){
-            const dx=(Y(x+1,y)-Y(x-1,y))*.85,dy=(Y(x,y+1)-Y(x,y-1))*.85,n=Math.hypot(dx,dy,1);
+            const slope=physicalPile?.0022/(2*.18/W):.85;
+            const dx=(Y(x+1,y)-Y(x-1,y))*slope,dy=(Y(x,y+1)-Y(x,y-1))*slope,n=Math.hypot(dx,dy,1);
             a[j]=128-127*dx/n;a[j+1]=128-127*dy/n;a[j+2]=128+127/n;
           }else a[j]=a[j+1]=a[j+2]=236+v*18;
           a[j+3]=255;
@@ -510,7 +554,8 @@
       });tex.wrapS=tex.wrapT=T.RepeatWrapping; if(kind!=='color')tex.colorSpace=T.NoColorSpace;tex.needsUpdate=true;return tex;}
       const pileTex=pileMap('color'),pileNormal=pileMap('normal'),pileRough=pileMap('rough');
       const redFabric=new T.MeshPhysicalMaterial({name:'sofaFabricRound2',color:0xffffff,map:pileTex,normalMap:pileNormal,roughnessMap:pileRough,roughness:1,metalness:0,specularIntensity:.08,sheen:.32,sheenColor:0xaa6476,sheenRoughness:1,envMapIntensity:.10,vertexColors:true});
-      redFabric.normalScale.set(.64,.64);
+      redFabric.normalScale.set(physicalPile?1:.64,physicalPile?1:.64);
+      if(physicalPile)redFabric.userData.boucle={nominalTileM:.18,peakHeightM:.0022,nominalYarnDiameterM:2*1.10*.18/W,method:'continuous circular yarn-loop height field; no silhouette displacement'};
       const baseFabric=redFabric.clone();baseFabric.name='sofaFabricRound2_base';baseFabric.color.setHex(0xd7c2c8);baseFabric.vertexColors=false;
       const backFabric=redFabric.clone();backFabric.name='sofaFabricRound2_back';backFabric.color.setHex(0xe9dde0);
       const piping=M(0x491c2a,.995);piping.name='sofaSewingCord';
@@ -572,7 +617,7 @@
       for(let i=0;i<supports.length;i++){
         const o=supports[i],dir=direction(i),yaw=Math.atan2(dir.x,dir.z),dp=i?centers[i].distanceTo(centers[i-1]):.62,dn=i<supports.length-1?centers[i].distanceTo(centers[i+1]):.61;
         const len=Math.min(1.02,(dp+dn)*.517+.055+(i===0?.09:0)),w=o.r*(i===0?1.91:1.89),h=i===0?.446:.411,y=.295+(i%3)*.003;
-        const cushion=paddedCushion(w,h,len,redFabric,o.x,y,o.z,yaw,0,sofa,{name:'sofaUpholsterySeat',phase:i*1.8,ex:.36,ey:.49,ez:.39,seatOnPlinth:true,uTiles:(w+len)*2/.18,vTiles:(h+len)/.18});
+        const cushion=paddedCushion(w,h,len,redFabric,o.x,y,o.z,yaw,0,sofa,{name:'sofaUpholsterySeat',phase:i*1.8,ex:.36,ey:.49,ez:.39,seatOnPlinth:true,metricSofaNap:physicalPile,uTiles:(w+len)*2/.18,vTiles:(h+len)/.18});
         seatPiping(cushion);if(i===0||i===supports.length-1)endSeatLoadWing(cushion);
       }
       // The reference shows an upholstered continuous, curved backrest,
@@ -604,7 +649,24 @@
       backPanel(0,.333,1);backPanel(.333,.666,2);backPanel(.666,1,3);
       // Original botanical-print cotton cushions are soft, compressed and
       // resting on the seats. Deliberately no deformed scanned throw/model.
+      const floralPrint=new URLSearchParams(globalThis.location?.search||'').get('sofaPillows')==='1';
       const pillowMap=canvasTex(512,512,(g,w,h)=>{
+        if(floralPrint){
+          // Original warm block-print botanical design. It is not a crop
+          // or sampled pixels from the user's reference artwork. Large
+          // flowers and leaves are authored in the actual pillow panel UV.
+          let seed=3187,rnd=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+          g.fillStyle='#ead6b6';g.fillRect(0,0,w,h);
+          for(let k=0;k<16000;k++){g.fillStyle=k%2?'rgba(87,57,37,.025)':'rgba(255,244,213,.12)';g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2);}
+          function leaf(x,y,L,a,col){g.save();g.translate(x,y);g.rotate(a);g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-.31*L,-.29*L,-.21*L,-.69*L,0,-L);g.bezierCurveTo(.28*L,-.57*L,.30*L,-.23*L,0,0);g.fill();g.strokeStyle='rgba(107,91,63,.60)';g.lineWidth=1.4;g.beginPath();g.moveTo(0,-3);g.quadraticCurveTo(4,-.5*L,0,-.93*L);g.stroke();g.restore();}
+          function flower(x,y,R,a,col,inside){g.save();g.translate(x,y);g.rotate(a);for(let j=0;j<6;j++){g.rotate(PI/3);g.fillStyle=col[j%col.length];g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-R*.65,-R*.23,-R*.64,-R*.78,-R*.16,-R*.89);g.bezierCurveTo(R*.15,-R*1.12,R*.57,-R*.80,R*.42,-R*.42);g.quadraticCurveTo(R*.18,-R*.16,0,0);g.fill();g.strokeStyle='rgba(115,55,37,.25)';g.lineWidth=1.3;g.beginPath();g.moveTo(0,-R*.08);g.quadraticCurveTo(-R*.10,-R*.50,-R*.13,-R*.78);g.stroke();}g.fillStyle=inside;g.beginPath();g.arc(0,0,R*.24,0,2*PI);g.fill();for(let k=0;k<11;k++){let a=k*PI*2/11;g.fillStyle='#9d6a36';g.beginPath();g.arc(Math.cos(a)*R*.15,Math.sin(a)*R*.15,R*.035,0,2*PI);g.fill();}g.restore();}
+          const stems=[[47,475,105,195],[191,532,252,272],[339,438,401,130],[502,268,458,42],[24,160,67,-8],[270,172,286,25]];
+          for(let [x,y,tx,ty] of stems){g.strokeStyle='#9c7b55';g.lineWidth=3.2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-45,(y+ty)/2,tx,ty);g.stroke();for(let k=1;k<=5;k++){let t=k/6,X=x+(tx-x)*t-42*Math.sin(PI*t),Y=y+(ty-y)*t;leaf(X,Y,42+14*rnd(),(k%2?1:-1)*(.78+.25*rnd()),['#a59969','#827d53','#c1a973'][k%3]);}}
+          const flowers=[[84,381,49,-.2,0],[175,198,63,.4,1],[298,340,54,-.6,2],[409,169,65,.3,0],[479,451,47,-.4,1],[44,56,57,.8,2],[292,57,44,-.5,0]];
+          for(let [x,y,r,a,k] of flowers)flower(x,y,r,a,[['#bb6741','#cc8550','#a84d33'],['#b9865c','#d2a67e','#ad7655'],['#c87652','#b95e42','#d7a06a']][k],['#d1a56a','#ae7445','#d6b47b'][k]);
+          return;
+        }
+
         let seed=1403,rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
         g.fillStyle='#d7c4a5';g.fillRect(0,0,w,h);
         for(let k=0;k<28;k++){const x=rnd()*w,y=rnd()*h,L=38+rnd()*67,a=rnd()*PI*2;g.save();g.translate(x,y);g.rotate(a);g.strokeStyle='#796d4c';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-13,L*.3,5,L);g.stroke();
@@ -616,7 +678,7 @@
       const accent=pillowMat.clone();accent.color.setHex(0xe6d4b5);pillowMat.normalScale.set(.49,.49);accent.normalScale.set(.49,.49);
       for(const [i,m,off] of [[3,pillowMat,-.02],[4,accent,.03]]){
         let o=supports[i],dir=direction(i),n=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,dir.z)+PI/2;
-        const pillow=paddedCushion(.37,.345,.16,m,o.x+n.x*.112+dir.x*off,.592,o.z+n.z*.112+dir.z*off,yaw,i===3?.115:-.13,sofa,{name:'sofaUpholsteryLoosePillow',phase:i,ex:.60,ey:.62,ez:.72,loose:true,uTiles:1,vTiles:1});pillow.rotation.x=-.10;
+        const pillow=paddedCushion(.37,.345,.16,m,o.x+n.x*.112+dir.x*off,.592,o.z+n.z*.112+dir.z*off,yaw,i===3?.115:-.13,sofa,{name:'sofaUpholsteryLoosePillow',phase:i,ex:.60,ey:.62,ez:.72,loose:true,planarPillowPrint:floralPrint,uTiles:1,vTiles:1});pillow.rotation.x=-.10;
       }
       // Original gray-blue coarsely woven throw. It is a single true
       // connected surface. Its arc crosses the near-end seat far from

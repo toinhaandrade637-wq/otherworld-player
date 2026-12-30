@@ -1,0 +1,437 @@
+{
+  "scope": "Extracted actual shared portal candidate quality/render/command/header bindings and real EP01 graphics quality controller, DOM and scene path state fixtures only; not browser or live game proof. Generic select fixture demonstrates adapter filtering, not an additional scene claim.",
+  "portalSHA256": "a88dcb0e48c478989e768451ede348c1930b81eab8a0bfbaaa463eb891490e83",
+  "rows": [
+    {
+      "label": "ep01-ready-four-real-adapter-modes",
+      "visible": true,
+      "disabled": false,
+      "display": "· 自动",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 1,
+      "drawingBuffer": {
+        "width": 800,
+        "height": 450
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "actual-top-menu-opens",
+      "visible": true,
+      "disabled": false,
+      "expanded": "true",
+      "display": "· 自动",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 1,
+      "drawingBuffer": {
+        "width": 800,
+        "height": 450
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "actual-ep01-high-in-place",
+      "visible": true,
+      "disabled": false,
+      "expanded": "false",
+      "display": "· 高清",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 1.5,
+      "drawingBuffer": {
+        "width": 1200,
+        "height": 675
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "existing-settings-low-in-place",
+      "visible": true,
+      "disabled": false,
+      "expanded": "false",
+      "display": "· 流畅",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "escape-close",
+      "visible": true,
+      "disabled": false,
+      "expanded": "false",
+      "display": "· 流畅",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "outside-pointer-close",
+      "visible": true,
+      "disabled": false,
+      "expanded": "false",
+      "display": "· 流畅",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "switch-unsupported-stale-choice-refused",
+      "visible": false,
+      "disabled": true,
+      "expanded": "false",
+      "display": "",
+      "items": [],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "generic-existing-select-fixture-actual-options-only",
+      "visible": true,
+      "disabled": false,
+      "expanded": "false",
+      "display": "· 乙",
+      "items": [
+        {
+          "label": "甲",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "乙",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "丙",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": true
+        }
+      ],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "props-no-support-hidden",
+      "visible": false,
+      "disabled": true,
+      "expanded": "false",
+      "display": "",
+      "items": [],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "return-ep01-current-real-mode",
+      "visible": true,
+      "disabled": false,
+      "expanded": "false",
+      "display": "· 流畅",
+      "items": [
+        {
+          "label": "自动",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "流畅",
+          "role": "menuitemradio",
+          "checked": "true",
+          "disabled": false
+        },
+        {
+          "label": "标准",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        },
+        {
+          "label": "高清",
+          "role": "menuitemradio",
+          "checked": "false",
+          "disabled": false
+        }
+      ],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    },
+    {
+      "label": "async-scene-switch-no-stale-refresh",
+      "visible": false,
+      "disabled": true,
+      "expanded": "false",
+      "display": "",
+      "items": [],
+      "controlRatio": 0.72,
+      "drawingBuffer": {
+        "width": 576,
+        "height": 324
+      },
+      "path": true,
+      "walk": true,
+      "camera": "door_clearance",
+      "pathT": 27,
+      "gameT": 112,
+      "endPathCalls": 0
+    }
+  ],
+  "calls": [
+    {
+      "id": "ep01:quality:high",
+      "scene": "ep01"
+    },
+    {
+      "id": "ep01:quality:low",
+      "scene": "ep01"
+    },
+    {
+      "id": "settings:quality",
+      "value": "a",
+      "scene": "fixture-select"
+    }
+  ],
+  "ui": {
+    "pathPlaying": true,
+    "walk": true,
+    "camera": "door_clearance",
+    "pathT": 27,
+    "gameT": 112,
+    "scene": "ep02",
+    "endPathCalls": 0,
+    "refresh": 2,
+    "closedLight": 4,
+    "panels": 3,
+    "navChanges": 3,
+    "toasts": []
+  }
+}

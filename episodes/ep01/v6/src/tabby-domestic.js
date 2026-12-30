@@ -371,7 +371,9 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     const seams=closeSeams(T,skin,dark);
     const count=root.EP01TabbyWhiskers.create(T,skin,rig.bones.head);
     attend(rig,skin);
-    const fibres=root.EP01TabbyGuard?.groom(T,skin,(lib,m)=>material(lib,m,dark))??0;
+    // Diagnostic only: keep the exact closed skin, coat, eyes, whiskers, rig
+    // and contact meshes; remove only the non-solid guard hair overlay.
+    const fibres=new URLSearchParams(root.location?.search||'').get('guardHairs')==='0'?0:(root.EP01TabbyGuard?.groom(T,skin,(lib,m)=>material(lib,m,dark))??0);
     return rig.group.userData.domesticCoat={
       mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, guardHairs:fibres, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,

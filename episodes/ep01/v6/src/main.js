@@ -181,6 +181,10 @@
   const firstGlass=window.EP01SofaGlass.mount(T,world,stageView.foil);
   const interior=Residence.fitOut(T,world,stageView,TX);
   const photo=window.EP01Photography.create(T,scene,renderer,camera,world);
+  // Photography calibrates the actual existing point intensity/range. Sync
+  // its numeric shade transmission uniforms to the final source, not the
+  // old pre-Photography values; no extra lamp or illumination.
+  hooks.deskLamp?.bindLight(pDesk);
   /* ---------- 机位 / 轨道控制 ---------- */
   const target = new T.Vector3();
   let orbitR = 8, orbitTheta = 0, orbitPhi = 1.2;

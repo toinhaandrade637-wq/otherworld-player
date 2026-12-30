@@ -526,8 +526,8 @@
   },
   {
     "path": "src/graphics-quality.js",
-    "bytes": 4980,
-    "sha256": "c48ac1ec5b56dc54a8c787af85883e63756fa33b7b5c1275205f96db40b47928"
+    "bytes": 4938,
+    "sha256": "d6424d93af2f7be0b703dd4d90eec3aeb74ec3726a0f76836ee7a03beaf12b75"
   },
   {
     "path": "src/key-drop-physics.js",
@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 83755,
-    "sha256": "fb648694290d355261bbfe8f4e8544a6b83cd34ae114ba659e86294120f626bc"
+    "bytes": 84005,
+    "sha256": "0cc1e1e1dc185fff620d2107a5a8cc58244f6445b776057938c1356b77bf0f65"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -591,8 +591,8 @@
   },
   {
     "path": "src/photography.js",
-    "bytes": 12318,
-    "sha256": "b709ad8657c7ce5df97abf02360e55f6f461b46655dbff6ff769c0dabd9982af"
+    "bytes": 12428,
+    "sha256": "f0adf9f0d481c3f3eb62e97144bd842d1e2052d88d542adeb66494ec4acf093a"
   },
   {
     "path": "src/physical-optics.js",
@@ -696,13 +696,13 @@
   },
   {
     "path": "src/tabby-domestic.js",
-    "bytes": 18272,
-    "sha256": "4e1a0af5d503694acbf316b1e1532a7775d493dc020d2e06d3f1e8cbdcc38d80"
+    "bytes": 18498,
+    "sha256": "910400bcf1b6d931043ae27cf7f627467c9a03f2fe7064328086155673fbe333"
   },
   {
     "path": "src/tabby-guard.js",
-    "bytes": 8586,
-    "sha256": "2fe6a540d6c370b57acb0417c082b612e599493df1c02b72b4b5c0f482161735"
+    "bytes": 8914,
+    "sha256": "ee43e947ce47f86d4ed83143884d74be9f22b6b5bc1d56c89e07880cd20212c2"
   },
   {
     "path": "src/tabby-life.js",
@@ -836,13 +836,13 @@
   },
   {
     "path": "src/visual-grade6-textiles.js",
-    "bytes": 12683,
-    "sha256": "e98a1931cdb850f6f2d1b77bb32aac0e1a0264cf5a0c25dfcb1ebe70e65bc0bf"
+    "bytes": 14823,
+    "sha256": "5dd30dda196764d4a8634781ddc82d25db9f24770291a20746eaa88128611fe5"
   },
   {
     "path": "src/visual-grade7-envelope.js",
-    "bytes": 8150,
-    "sha256": "076f1d35bf372467311261eb3dceb6403e91040b82989e6311f2db5ea89bcccc"
+    "bytes": 8786,
+    "sha256": "06055d416f65338746382d4201eba572873bc4ab5074ade283c2f982cafedb69"
   },
   {
     "path": "src/visual-grade7b-envelope.js",
@@ -866,7 +866,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 163721,
-    "sha256": "78e582d709bac4533abf29adca073aa66c9a8f36328615d6c0d8dedecfa782a4"
+    "bytes": 169609,
+    "sha256": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1"
   }
 ]

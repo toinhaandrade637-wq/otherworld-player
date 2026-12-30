@@ -1,0 +1,93 @@
+{
+  "status": "PASS_NATIVE_CONTROLLER_AND_INVOKE_GUARDS",
+  "viewport": "800x450 CSS @ DPR1",
+  "ratios": {
+    "auto": 1,
+    "low": 0.72,
+    "standard": 1,
+    "high": 1.5
+  },
+  "budgets": [
+    {
+      "css": [
+        800,
+        450
+      ],
+      "dpr": 1,
+      "oldPixels": 360000,
+      "autoBuffer": 360000,
+      "autoRatio": 1
+    },
+    {
+      "css": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "oldPixels": 921600,
+      "autoBuffer": 921600,
+      "autoRatio": 1
+    },
+    {
+      "css": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "oldPixels": 2073600,
+      "autoBuffer": 2073600,
+      "autoRatio": 1
+    },
+    {
+      "css": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "oldPixels": 8294400,
+      "autoBuffer": 5997805,
+      "autoRatio": 1.7010345435994292
+    },
+    {
+      "css": [
+        3840,
+        2160
+      ],
+      "dpr": 2,
+      "oldPixels": 33177600,
+      "autoBuffer": 5997805,
+      "autoRatio": 0.8505172717997146
+    },
+    {
+      "css": [
+        7680,
+        2160
+      ],
+      "dpr": 2,
+      "oldPixels": 66355200,
+      "autoBuffer": 4718592,
+      "autoRatio": 0.5333333333333333
+    },
+    {
+      "css": [
+        320,
+        1600
+      ],
+      "dpr": 2,
+      "oldPixels": 2048000,
+      "autoBuffer": 2048000,
+      "autoRatio": 2
+    },
+    {
+      "css": [
+        20000,
+        1000
+      ],
+      "dpr": 2,
+      "oldPixels": 80000000,
+      "autoBuffer": 835584,
+      "autoRatio": 0.2048
+    }
+  ],
+  "notes": "No WebGL browser, memory use, or portal header asserted by this native controller test."
+}

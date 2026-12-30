@@ -1,0 +1,2827 @@
+{
+  "scope": "actual R25 native world with decoded room texture assets, real Canvas generated maps and full Grade3/Grade5/sofaCloth10/Photography material callbacks; controlled cat fallback, no GPU raster",
+  "sourceSHA": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1",
+  "query": "?sofaPile=1&sofaPillows=1&throwKnit=1",
+  "grade3": true,
+  "clothReport": {
+    "ok": true,
+    "version": "burgundy-cloth-brdf-local-bounce-10-candidate",
+    "materials": [
+      {
+        "name": "sofaFabricRound2_base",
+        "sourceMeanRGB": [
+          109.61142985026042,
+          34.92765977647569,
+          52.160970052083336
+        ],
+        "candidateMeanRGB": [
+          112.35721842447917,
+          43.450473361545136,
+          51.162753634982636
+        ],
+        "specularIntensity": [
+          0.08,
+          0.22
+        ],
+        "sheen": [
+          0.32,
+          0.46
+        ],
+        "sheenRoughness": 0.86,
+        "ior": 1.48,
+        "localEnvIntensity": [
+          0.1,
+          0.1
+        ],
+        "normalUnchanged": true,
+        "roughUnchanged": true,
+        "aoUnchanged": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "sofaFabricRound2",
+        "sourceMeanRGB": [
+          109.61142985026042,
+          34.92765977647569,
+          52.160970052083336
+        ],
+        "candidateMeanRGB": [
+          112.35721842447917,
+          43.450473361545136,
+          51.162753634982636
+        ],
+        "specularIntensity": [
+          0.08,
+          0.22
+        ],
+        "sheen": [
+          0.32,
+          0.46
+        ],
+        "sheenRoughness": 0.86,
+        "ior": 1.48,
+        "localEnvIntensity": [
+          0.1,
+          0.1
+        ],
+        "normalUnchanged": true,
+        "roughUnchanged": true,
+        "aoUnchanged": true,
+        "shaderPreserved": true
+      },
+      {
+        "name": "sofaFabricRound2_back",
+        "sourceMeanRGB": [
+          109.61142985026042,
+          34.92765977647569,
+          52.160970052083336
+        ],
+        "candidateMeanRGB": [
+          112.35721842447917,
+          43.450473361545136,
+          51.162753634982636
+        ],
+        "specularIntensity": [
+          0.08,
+          0.22
+        ],
+        "sheen": [
+          0.32,
+          0.46
+        ],
+        "sheenRoughness": 0.86,
+        "ior": 1.48,
+        "localEnvIntensity": [
+          0.1,
+          0.1
+        ],
+        "normalUnchanged": true,
+        "roughUnchanged": true,
+        "aoUnchanged": true,
+        "shaderPreserved": true
+      }
+    ],
+    "geometryChanged": false,
+    "lightsChanged": false,
+    "probeEnabled": false,
+    "rectAreaSheen": "r159 area LTC does not include Charlie; no unshadowed custom area sheen added"
+  },
+  "exposure": 0.96,
+  "matRows": [
+    {
+      "name": "sofaFabricRound2_base_physicalNap10",
+      "meshes": [
+        "sofaUpholsteryBase",
+        "sofaSeatLoadEndBridge",
+        "sofaSeatLoadEndBridge"
+      ],
+      "type": "MeshPhysicalMaterial",
+      "color": [
+        0.7529422167708612,
+        0.6444796819634361,
+        0.6444796819634361
+      ],
+      "roughness": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "metalness": 0,
+      "specular": 0.22,
+      "sheen": 0.46,
+      "sheenColor": [
+        0.43415363616478553,
+        0.1878207722902346,
+        0.19806931954941637
+      ],
+      "sheenRoughness": 0.86,
+      "envMapIntensity": 0.1,
+      "map": {
+        "w": 384,
+        "h": 384,
+        "sha": "0976bf33aab74a2932ecc38b9f60f48d8f6566f284afbdd25ef20fbaa363a897",
+        "min": [
+          91,
+          31,
+          39
+        ],
+        "max": [
+          150,
+          64,
+          73
+        ],
+        "mean": [
+          112.35721842447917,
+          43.450473361545136,
+          51.162753634982636
+        ],
+        "colorSpace": "srgb",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          43,
+          45,
+          49,
+          57,
+          64
+        ]
+      },
+      "normalMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "79eb38616a37febb1b2dd90b9bc4c0afe3bd074b7f4d8930d88abaef11631d42",
+        "min": [
+          12,
+          12,
+          166
+        ],
+        "max": [
+          244,
+          244,
+          255
+        ],
+        "mean": [
+          127.95524766710069,
+          127.94157579210069,
+          225.52183702256946
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          184,
+          204,
+          228,
+          252,
+          255
+        ]
+      },
+      "roughnessMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "8353a0d5e481987b23027e6d41680fdfacfbd410b289a57070acf830cfa2ec18",
+        "min": [
+          236,
+          236,
+          236
+        ],
+        "max": [
+          254,
+          254,
+          254
+        ],
+        "mean": [
+          241.3447469075521,
+          241.3447469075521,
+          241.3447469075521
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          236,
+          236,
+          241,
+          246,
+          250
+        ]
+      },
+      "sheenColorMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "615a5ff85965501cd79a2de75a373090bf1fd560474577b7ad5b9b695f774242",
+        "min": [
+          173,
+          173,
+          173
+        ],
+        "max": [
+          245,
+          245,
+          245
+        ],
+        "mean": [
+          194.37898763020834,
+          194.37898763020834,
+          194.37898763020834
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          173,
+          173,
+          193,
+          213,
+          229
+        ]
+      },
+      "sheenRoughnessMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "9582e463e6177adad5f5ecf1b218a7f109def7e98786c04c4c53a5db373e81bb",
+        "min": [
+          255,
+          255,
+          255
+        ],
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "mean": [
+          255,
+          255,
+          255
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          255,
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "shaderHash": "35cfb2c97a93ba5ddddb4c9e40fd3b1ffc3ff04db89836c7bf4d74b887557f96",
+      "uniformKeys": [],
+      "cacheKey": "onBeforeCompile(){}",
+      "boucle": {
+        "nominalTileM": 0.18,
+        "peakHeightM": 0.0022,
+        "nominalYarnDiameterM": 0.00103125,
+        "method": "continuous circular yarn-loop height field; no silhouette displacement"
+      },
+      "knit": null
+    },
+    {
+      "name": "sofaFabricRound2_physicalNap10",
+      "meshes": [
+        "sofaUpholsterySeat",
+        "sofaUpholsterySeat",
+        "sofaUpholsterySeat",
+        "sofaUpholsterySeat",
+        "sofaUpholsterySeat",
+        "sofaUpholsterySeat",
+        "sofaUpholsterySeat"
+      ],
+      "type": "MeshPhysicalMaterial",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "metalness": 0,
+      "specular": 0.22,
+      "sheen": 0.46,
+      "sheenColor": [
+        0.43415363616478553,
+        0.1878207722902346,
+        0.19806931954941637
+      ],
+      "sheenRoughness": 0.86,
+      "envMapIntensity": 0.1,
+      "map": {
+        "w": 384,
+        "h": 384,
+        "sha": "0976bf33aab74a2932ecc38b9f60f48d8f6566f284afbdd25ef20fbaa363a897",
+        "min": [
+          91,
+          31,
+          39
+        ],
+        "max": [
+          150,
+          64,
+          73
+        ],
+        "mean": [
+          112.35721842447917,
+          43.450473361545136,
+          51.162753634982636
+        ],
+        "colorSpace": "srgb",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          43,
+          45,
+          49,
+          57,
+          64
+        ]
+      },
+      "normalMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "79eb38616a37febb1b2dd90b9bc4c0afe3bd074b7f4d8930d88abaef11631d42",
+        "min": [
+          12,
+          12,
+          166
+        ],
+        "max": [
+          244,
+          244,
+          255
+        ],
+        "mean": [
+          127.95524766710069,
+          127.94157579210069,
+          225.52183702256946
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          184,
+          204,
+          228,
+          252,
+          255
+        ]
+      },
+      "roughnessMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "8353a0d5e481987b23027e6d41680fdfacfbd410b289a57070acf830cfa2ec18",
+        "min": [
+          236,
+          236,
+          236
+        ],
+        "max": [
+          254,
+          254,
+          254
+        ],
+        "mean": [
+          241.3447469075521,
+          241.3447469075521,
+          241.3447469075521
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          236,
+          236,
+          241,
+          246,
+          250
+        ]
+      },
+      "sheenColorMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "615a5ff85965501cd79a2de75a373090bf1fd560474577b7ad5b9b695f774242",
+        "min": [
+          173,
+          173,
+          173
+        ],
+        "max": [
+          245,
+          245,
+          245
+        ],
+        "mean": [
+          194.37898763020834,
+          194.37898763020834,
+          194.37898763020834
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          173,
+          173,
+          193,
+          213,
+          229
+        ]
+      },
+      "sheenRoughnessMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "9582e463e6177adad5f5ecf1b218a7f109def7e98786c04c4c53a5db373e81bb",
+        "min": [
+          255,
+          255,
+          255
+        ],
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "mean": [
+          255,
+          255,
+          255
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          255,
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "shaderHash": "35cfb2c97a93ba5ddddb4c9e40fd3b1ffc3ff04db89836c7bf4d74b887557f96",
+      "uniformKeys": [],
+      "cacheKey": "onBeforeCompile(){}",
+      "boucle": {
+        "nominalTileM": 0.18,
+        "peakHeightM": 0.0022,
+        "nominalYarnDiameterM": 0.00103125,
+        "method": "continuous circular yarn-loop height field; no silhouette displacement"
+      },
+      "knit": null
+    },
+    {
+      "name": "sofaFabricRound2_back_physicalNap10",
+      "meshes": [
+        "sofaTailoredBackPanel1",
+        "sofaTailoredBackPanel2",
+        "sofaTailoredBackPanel3"
+      ],
+      "type": "MeshPhysicalMaterial",
+      "color": [
+        0.8148465722120952,
+        0.7230551289161951,
+        0.7454042095350284
+      ],
+      "roughness": 1,
+      "normalScale": [
+        1,
+        1
+      ],
+      "metalness": 0,
+      "specular": 0.22,
+      "sheen": 0.46,
+      "sheenColor": [
+        0.43415363616478553,
+        0.1878207722902346,
+        0.19806931954941637
+      ],
+      "sheenRoughness": 0.86,
+      "envMapIntensity": 0.1,
+      "map": {
+        "w": 384,
+        "h": 384,
+        "sha": "0976bf33aab74a2932ecc38b9f60f48d8f6566f284afbdd25ef20fbaa363a897",
+        "min": [
+          91,
+          31,
+          39
+        ],
+        "max": [
+          150,
+          64,
+          73
+        ],
+        "mean": [
+          112.35721842447917,
+          43.450473361545136,
+          51.162753634982636
+        ],
+        "colorSpace": "srgb",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          43,
+          45,
+          49,
+          57,
+          64
+        ]
+      },
+      "normalMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "79eb38616a37febb1b2dd90b9bc4c0afe3bd074b7f4d8930d88abaef11631d42",
+        "min": [
+          12,
+          12,
+          166
+        ],
+        "max": [
+          244,
+          244,
+          255
+        ],
+        "mean": [
+          127.95524766710069,
+          127.94157579210069,
+          225.52183702256946
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          184,
+          204,
+          228,
+          252,
+          255
+        ]
+      },
+      "roughnessMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "8353a0d5e481987b23027e6d41680fdfacfbd410b289a57070acf830cfa2ec18",
+        "min": [
+          236,
+          236,
+          236
+        ],
+        "max": [
+          254,
+          254,
+          254
+        ],
+        "mean": [
+          241.3447469075521,
+          241.3447469075521,
+          241.3447469075521
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          236,
+          236,
+          241,
+          246,
+          250
+        ]
+      },
+      "sheenColorMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "615a5ff85965501cd79a2de75a373090bf1fd560474577b7ad5b9b695f774242",
+        "min": [
+          173,
+          173,
+          173
+        ],
+        "max": [
+          245,
+          245,
+          245
+        ],
+        "mean": [
+          194.37898763020834,
+          194.37898763020834,
+          194.37898763020834
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          173,
+          173,
+          193,
+          213,
+          229
+        ]
+      },
+      "sheenRoughnessMap": {
+        "w": 384,
+        "h": 384,
+        "sha": "9582e463e6177adad5f5ecf1b218a7f109def7e98786c04c4c53a5db373e81bb",
+        "min": [
+          255,
+          255,
+          255
+        ],
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "mean": [
+          255,
+          255,
+          255
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          255,
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "shaderHash": "35cfb2c97a93ba5ddddb4c9e40fd3b1ffc3ff04db89836c7bf4d74b887557f96",
+      "uniformKeys": [],
+      "cacheKey": "onBeforeCompile(){}",
+      "boucle": {
+        "nominalTileM": 0.18,
+        "peakHeightM": 0.0022,
+        "nominalYarnDiameterM": 0.00103125,
+        "method": "continuous circular yarn-loop height field; no silhouette displacement"
+      },
+      "knit": null
+    },
+    {
+      "name": "sofaLoosePillowFabricRound2",
+      "meshes": [
+        "sofaUpholsteryLoosePillow"
+      ],
+      "type": "MeshPhysicalMaterial",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "normalScale": [
+        0.49,
+        0.49
+      ],
+      "metalness": 0,
+      "specular": 0.18,
+      "sheen": 0.24,
+      "sheenColor": [
+        0.5457244613615395,
+        0.3967552307153359,
+        0.2788942634659966
+      ],
+      "sheenRoughness": 1,
+      "envMapIntensity": 0.17,
+      "map": {
+        "w": 512,
+        "h": 512,
+        "sha": "ac23beb7d2dc6eff66e7e67ccd6428d606b08a51ba776a18781c66fb57ffb293",
+        "min": [
+          116,
+          72,
+          47
+        ],
+        "max": [
+          242,
+          227,
+          193
+        ],
+        "mean": [
+          219.54648208618164,
+          189.7246437072754,
+          155.41204071044922
+        ],
+        "colorSpace": "srgb",
+        "wrapS": 1001,
+        "wrapT": 1001,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          65,
+          119,
+          182,
+          182,
+          185
+        ]
+      },
+      "normalMap": {
+        "w": 1022,
+        "h": 1024,
+        "sha": "104e45f542f20bef610c91aa197778ca966fec28a7e4d83775c84e65e3cf07ec",
+        "min": [
+          86,
+          91,
+          215
+        ],
+        "max": [
+          166,
+          164,
+          255
+        ],
+        "mean": [
+          127.48851631298923,
+          127.56132468505382,
+          248.94598424504647
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          236,
+          245,
+          251,
+          255,
+          255
+        ]
+      },
+      "roughnessMap": {
+        "w": 1022,
+        "h": 1024,
+        "sha": "9dbd859bd39dceb6ff5280acac62324029565dba2130667deb1af49b860a5f01",
+        "min": [
+          51,
+          51,
+          51
+        ],
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "mean": [
+          183.17296813845402,
+          183.17296813845402,
+          183.17296813845402
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          143,
+          166,
+          182,
+          200,
+          226
+        ]
+      },
+      "sheenColorMap": null,
+      "sheenRoughnessMap": null,
+      "shaderHash": "35cfb2c97a93ba5ddddb4c9e40fd3b1ffc3ff04db89836c7bf4d74b887557f96",
+      "uniformKeys": [],
+      "cacheKey": "onBeforeCompile(){}",
+      "boucle": null,
+      "knit": null
+    },
+    {
+      "name": "sofaLoosePillowFabricRound2",
+      "meshes": [
+        "sofaUpholsteryLoosePillow"
+      ],
+      "type": "MeshPhysicalMaterial",
+      "color": [
+        0.7912979403281551,
+        0.6583748172725346,
+        0.46207699964472876
+      ],
+      "roughness": 1,
+      "normalScale": [
+        0.49,
+        0.49
+      ],
+      "metalness": 0,
+      "specular": 0.18,
+      "sheen": 0.24,
+      "sheenColor": [
+        0.5457244613615395,
+        0.3967552307153359,
+        0.2788942634659966
+      ],
+      "sheenRoughness": 1,
+      "envMapIntensity": 0.17,
+      "map": {
+        "w": 512,
+        "h": 512,
+        "sha": "ac23beb7d2dc6eff66e7e67ccd6428d606b08a51ba776a18781c66fb57ffb293",
+        "min": [
+          116,
+          72,
+          47
+        ],
+        "max": [
+          242,
+          227,
+          193
+        ],
+        "mean": [
+          219.54648208618164,
+          189.7246437072754,
+          155.41204071044922
+        ],
+        "colorSpace": "srgb",
+        "wrapS": 1001,
+        "wrapT": 1001,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          65,
+          119,
+          182,
+          182,
+          185
+        ]
+      },
+      "normalMap": {
+        "w": 1022,
+        "h": 1024,
+        "sha": "104e45f542f20bef610c91aa197778ca966fec28a7e4d83775c84e65e3cf07ec",
+        "min": [
+          86,
+          91,
+          215
+        ],
+        "max": [
+          166,
+          164,
+          255
+        ],
+        "mean": [
+          127.48851631298923,
+          127.56132468505382,
+          248.94598424504647
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          236,
+          245,
+          251,
+          255,
+          255
+        ]
+      },
+      "roughnessMap": {
+        "w": 1022,
+        "h": 1024,
+        "sha": "9dbd859bd39dceb6ff5280acac62324029565dba2130667deb1af49b860a5f01",
+        "min": [
+          51,
+          51,
+          51
+        ],
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "mean": [
+          183.17296813845402,
+          183.17296813845402,
+          183.17296813845402
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          143,
+          166,
+          182,
+          200,
+          226
+        ]
+      },
+      "sheenColorMap": null,
+      "sheenRoughnessMap": null,
+      "shaderHash": "35cfb2c97a93ba5ddddb4c9e40fd3b1ffc3ff04db89836c7bf4d74b887557f96",
+      "uniformKeys": [],
+      "cacheKey": "onBeforeCompile(){}",
+      "boucle": null,
+      "knit": null
+    },
+    {
+      "name": "EP01 original navy-ivory chunky loop knit",
+      "meshes": [
+        "sofaBlueGrayDrapedWovenThrow"
+      ],
+      "type": "MeshPhysicalMaterial",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "normalScale": [
+        0.7,
+        0.7
+      ],
+      "metalness": 0,
+      "specular": 0.14,
+      "sheen": 0.37,
+      "sheenColor": [
+        0.3813260114221238,
+        0.3967552307153359,
+        0.36130677977297226
+      ],
+      "sheenRoughness": 0.98,
+      "envMapIntensity": 0.16,
+      "map": {
+        "w": 1024,
+        "h": 1024,
+        "sha": "f3dceb554249cefde2346dda2cb5e241c9743e8aa4b390401f1c039dcaf2e3db",
+        "min": [
+          31,
+          45,
+          62
+        ],
+        "max": [
+          160,
+          173,
+          187
+        ],
+        "mean": [
+          96.22245025634766,
+          109.70911979675293,
+          125.16823196411133
+        ],
+        "colorSpace": "srgb",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          62,
+          106,
+          124,
+          183,
+          187
+        ]
+      },
+      "normalMap": {
+        "w": 1024,
+        "h": 1024,
+        "sha": "16bd7f4fdb82b90686d931b1016fe8c58cf2104127a6f2796f5d994eaeb49e3a",
+        "min": [
+          5,
+          5,
+          154
+        ],
+        "max": [
+          251,
+          251,
+          255
+        ],
+        "mean": [
+          128.00602054595947,
+          127.9761381149292,
+          217.56027793884277
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          163,
+          195,
+          222,
+          244,
+          255
+        ]
+      },
+      "roughnessMap": {
+        "w": 1024,
+        "h": 1024,
+        "sha": "2e40464160de9c753fdff63458b94044bde51510a1bb07ab2e62df671a85a146",
+        "min": [
+          231,
+          231,
+          231
+        ],
+        "max": [
+          245,
+          245,
+          245
+        ],
+        "mean": [
+          237.04001140594482,
+          237.04001140594482,
+          237.04001140594482
+        ],
+        "colorSpace": "",
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "repeat": [
+          1,
+          1
+        ],
+        "normalZQuantiles": [
+          231,
+          233,
+          236,
+          238,
+          245
+        ]
+      },
+      "sheenColorMap": null,
+      "sheenRoughnessMap": null,
+      "shaderHash": "35cfb2c97a93ba5ddddb4c9e40fd3b1ffc3ff04db89836c7bf4d74b887557f96",
+      "uniformKeys": [],
+      "cacheKey": "onBeforeCompile(){}",
+      "boucle": null,
+      "knit": null
+    }
+  ],
+  "geometryHash": "e78baf29a72d2605f90f58770f2503c7bc95b34837981502eb747612f2cf7d91",
+  "physicalGeometryHash": "e95384cd6e11b65a7bcb5b6043feec3a77e13dfbc878ab1dc6b581eafe8d52db",
+  "geometrySelected": [
+    [
+      "sofaUpholsteryBase",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "f538ce3003cbabdea3569daea8d9c4e6e91bb794185b82c054dd2feae2fd3e32",
+      {
+        "normal": "2716d788cb694477ed9d99b6f5d6730d627e65ad03c027980f07983781c277d1",
+        "position": "a6f1b17221385247ac66793bf749c6798404621fc92f60f080f4988312559d14",
+        "uv": "d96f25f6196bc2a87d84206eb943d7c19f7ebf9dc510bac5f686b51705b98be1"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        -0.9023620172804065,
+        0,
+        0.4309788739249706,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.4309788739249706,
+        0,
+        -0.9023620172804065,
+        0,
+        -4.18,
+        0.295,
+        1.42,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "06892296976e7406ba3358959cb2e561cfd01898301373440c5dc472fba61353",
+        "normal": "977124e6f0b596e7db1ee891f8758a27a4454da02673927047faf06eeae9ee81",
+        "position": "cbf533ebad086c99d9f84e27f1af56ed0b35b2aad4b2d429ad261be7dd5c3847",
+        "uv": "36d2ec2cdf2e0ce2ab0b5a3438b02335ad14e6cc4f24b0b94462a05030d2e6c9"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        -0.9023620172804065,
+        0,
+        0.4309788739249706,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.4309788739249706,
+        0,
+        -0.9023620172804065,
+        0,
+        -4.18,
+        0.295,
+        1.42,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "49f72fa0e72b1336c1c18ae83bc41cb5ffcc02c2ac504684a7029a38ff69637d",
+        "position": "b0665eec09dbab83d4c1125223c0d665b470ec4b18207670149fc3851ffa76f5",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaSeatLoadEndBridge",
+      [
+        -0.9023620172804065,
+        0,
+        0.4309788739249706,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.4309788739249706,
+        0,
+        -0.9023620172804065,
+        0,
+        -4.18,
+        0.248,
+        1.42,
+        1
+      ],
+      null,
+      {
+        "normal": "37495b89239c1b61a1ffb7025daed66bda730548bc96ea87129604337d3e967d",
+        "position": "addc4d231449ace32565070b55a330700944ef54e328799cb80adc54a1a6466b",
+        "uv": "9643c9a0c6cb57cf596ec4eb18cd84044193cdd8f511da233fb46f052803c9c6"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        -0.9849999311198059,
+        0,
+        0.17255473245894423,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.17255473245894423,
+        0,
+        -0.9849999311198059,
+        0,
+        -4.5,
+        0.298,
+        0.75,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "d1cc0a9592b049094475a2690768a765cb2d492a8c7122332c68cc810e3ea69c",
+        "normal": "ea13ce593c80a79d70292a6f5264fb7f48995b14f6a3ae164b0013ab13eb179e",
+        "position": "357cb4b411d54a81d56a9d63b9560fc725dba570e4f4ea6fd05821763870ebb8",
+        "uv": "ee4ee7cdf967b5e8b3b9c60eb55803901203581d9c9c01b22846d7c001cef203"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        -0.9849999311198059,
+        0,
+        0.17255473245894423,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.17255473245894423,
+        0,
+        -0.9849999311198059,
+        0,
+        -4.5,
+        0.298,
+        0.75,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "9599cc3b113a2e924b9d4991ce9bf30c35ffdcb94dbfc2068c8f9b2f3823c42f",
+        "position": "7ca6a84fa46b9ee648e33fa0da715e1c600d734c4337e5c2e24a8f87886088db",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        -0.9437509103873862,
+        0,
+        -0.33065725327441314,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.33065725327441314,
+        0,
+        -0.9437509103873862,
+        0,
+        -4.42,
+        0.301,
+        0.05,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "db2499250fda2187d6298b58f2cd0fbb372933957b6cf77cfadb6082b9979881",
+        "normal": "0b2887d9b9c861399e5de13d01a6c08946fc73e89f4e8c69af95dc8b1de1e2a4",
+        "position": "780dc9d058998909b0fb5e656cfbbe8e6fbe63951d26d2ce9bc17e1539c66d02",
+        "uv": "19b06b9cf069f33f8d4df380586fb5ece63fc951b9c82e15c4a6ddac976177f0"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        -0.9437509103873862,
+        0,
+        -0.33065725327441314,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.33065725327441314,
+        0,
+        -0.9437509103873862,
+        0,
+        -4.42,
+        0.301,
+        0.05,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "2a63679448ccd768ed9b003bc499e4203a4d0008e2de9712b0eb1e960bc1f681",
+        "position": "d46a286f4c6bb173de5fe1c3be8faaa62249dec2451f922cfc62237fe98c55f2",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        -0.7647550215247214,
+        0,
+        -0.6443211598672849,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.6443211598672849,
+        0,
+        -0.7647550215247214,
+        0,
+        -4.02,
+        0.295,
+        -0.62,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "8b3eeffb644e23ef4c04b718a860f147876dbe30782df920f88c13f198665c01",
+        "normal": "5c6496e6442acd9dd25f3ba286d807d9fe1d79553704b157f76ed58aa297f49e",
+        "position": "058437d29d7821dad5de018c945640448f45b332f4d430355b451a6c665e0cdd",
+        "uv": "693b0cf83f1243c9ee94850c94ad6c38e6bd010a755455d8bcbf4166a4cee169"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        -0.7647550215247214,
+        0,
+        -0.6443211598672849,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.6443211598672849,
+        0,
+        -0.7647550215247214,
+        0,
+        -4.02,
+        0.295,
+        -0.62,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "2013d017141db4bb83cd60b9cffc5fefd2d698d534dfed8f413714a7b539d313",
+        "position": "69deec1805119945f7330e1b46d95147c8ba183d72345d8405b3fe574276b096",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        -0.5458804773648629,
+        0,
+        -0.8378630582809516,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.8378630582809516,
+        0,
+        -0.5458804773648629,
+        0,
+        -3.35,
+        0.298,
+        -1.22,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "fb90a298702951b0a99c997478392dff480f1081d8ac8e16b22b601af3e5bd17",
+        "normal": "611a1a54f2dfff46f93c2410e69a9e145add52fc610dcdfd35bf2364d4b8338e",
+        "position": "df8fd29a584ffca90ecef68e48911133ecdab6fc7815a8700df53e5129a0d189",
+        "uv": "8ef6827c4a33905db9b099d8b6415db88eaa9bbafcc2e885305ab0c97843c136"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        -0.5458804773648629,
+        0,
+        -0.8378630582809516,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.8378630582809516,
+        0,
+        -0.5458804773648629,
+        0,
+        -3.35,
+        0.298,
+        -1.22,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "ff6f4ec7fad9821fca4ddb7d9538032d5fa05a8228ea71e0e36169efd3e91fc8",
+        "position": "81cf3a4215c1a69db58f3eca2b7c489438fbe912f8b43b15507d3f99735f8d3d",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        -0.10183010593584285,
+        0,
+        -0.9948018041424608,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.9948018041424608,
+        0,
+        -0.10183010593584285,
+        0,
+        -2.7,
+        0.301,
+        -1.48,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "a364c3c8d5bdfd2027307db3477b7d78d807550da12e6513ff7612bedeb66777",
+        "normal": "18c7445d2bc82737677b600608d6d6f6a28690d172aa7c7b3cfa2b7b405fde4c",
+        "position": "d91759352dcc6aa6229786057d50e4246c55a6133d6f7e66583af1714b39d26e",
+        "uv": "874d39b466faf2edb2328e2541a1da3cf7474aeaab3c049a8689f7ad3ff83fdb"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        -0.10183010593584285,
+        0,
+        -0.9948018041424608,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.9948018041424608,
+        0,
+        -0.10183010593584285,
+        0,
+        -2.7,
+        0.301,
+        -1.48,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "54a1c6c5bee4aa9c48e7d7e28cd48a9819ef484dc1b4200f8ba8078c3865dad1",
+        "position": "07f5d5ec8f7b8483e31589336f701331eadb11c4488ce255c7d1c014f4187802",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaUpholsterySeat",
+      [
+        0.20521484429728765,
+        0,
+        -0.978716949725527,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.978716949725527,
+        0,
+        0.20521484429728765,
+        0,
+        -2.08,
+        0.295,
+        -1.35,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "fb3e180cf9fa8dca265b4b46b7ef6c8e93ddd36aab2a0877f4f2e2e914d4a5c7",
+        "normal": "ce49c51ee355ee147d0fe558591c6dc3fba1588bc371f7577914e2f3228c4613",
+        "position": "9e81c86d45abc974b4afb7f2573ff44513b6b00fbf19f9e9d0416941b5db6b3e",
+        "uv": "3556fc7caff360a2e05c6ed166b3edf6c0970c496f7b61cb498a61e65ee9a290"
+      }
+    ],
+    [
+      "sofaSeatStitchedPerimeter",
+      [
+        0.20521484429728765,
+        0,
+        -0.978716949725527,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.978716949725527,
+        0,
+        0.20521484429728765,
+        0,
+        -2.08,
+        0.295,
+        -1.35,
+        1
+      ],
+      "602752e6c7b87e49a1a8e97b369d5a63409f0a66b816dc90f584f3657f6f0844",
+      {
+        "normal": "0e81b242d94547f56a15f37991fd430e708e7c796202f78455b545a5b9e87d94",
+        "position": "f83daab42b06be9a3336529c6987953ea643d00b3ff50d57f33684b5f0a103c9",
+        "uv": "e3952897afd0c12dcc5f0f3cb07a591599e148b11d0a8348c4160411569b70a9"
+      }
+    ],
+    [
+      "sofaSeatLoadEndBridge",
+      [
+        0.20521484429728765,
+        0,
+        -0.978716949725527,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.978716949725527,
+        0,
+        0.20521484429728765,
+        0,
+        -2.08,
+        0.248,
+        -1.35,
+        1
+      ],
+      null,
+      {
+        "normal": "5bd44b86b8cfcd11af07d72c4f38c138d4097cddbad3aa80ee1a108bfe2fd2e1",
+        "position": "d8c912217225b05fed59bb816fbed3e2c5cdb3462249c22ecaae6017e319361b",
+        "uv": "524f2d1c266f417761d0d16c19f2067847b7bab9c00276f50071c5fb319ac9cb"
+      }
+    ],
+    [
+      "sofaTailoredBackPanel1",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "4f686e9ba11373be1aa87c49d26c154a048484328a67d1b86544384da8ae49db",
+      {
+        "color": "50d307742c49fe6dec7a1aa1f5a75ef4bea2e91a5f67fe5284b0ba3a67c8179d",
+        "normal": "60e93176441684f0e0192fc75cd9286224bbe1ea23b2bfd719d1838b2682c7c0",
+        "position": "bcfbae440bc107374a6bb5a5fe4cfd3b1506fc1b2b34a781421cedf335fa62b0",
+        "uv": "d05a73b2e04f38db48cbcf402c3a503a254447b704a4eeee5518142f8781d709"
+      }
+    ],
+    [
+      "sofaTailoredBackPanel2",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "4f686e9ba11373be1aa87c49d26c154a048484328a67d1b86544384da8ae49db",
+      {
+        "color": "50d307742c49fe6dec7a1aa1f5a75ef4bea2e91a5f67fe5284b0ba3a67c8179d",
+        "normal": "003defc84ae89ac80a748d31bade1cfdc63c335aa0e280bd52bca255d7033540",
+        "position": "e455482a2abd39392f69106d294f38bbd7805a864e2d378b89667d5e4ed735ec",
+        "uv": "d068f99cc3d31884243e944c7e6dbadfd7819d0411f45975ac70dc34d1071d5e"
+      }
+    ],
+    [
+      "sofaTailoredBackPanel3",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "4f686e9ba11373be1aa87c49d26c154a048484328a67d1b86544384da8ae49db",
+      {
+        "color": "50d307742c49fe6dec7a1aa1f5a75ef4bea2e91a5f67fe5284b0ba3a67c8179d",
+        "normal": "235fab593af58f144ab95cfe23388bb16503be6a3dfafa13a6e39da3bb9d4f7d",
+        "position": "9ba95a0083a09169f5470f2c8c596875622986007e6ca354d57bef48a88ee056",
+        "uv": "9e0a7717457fa0fa5061ad5f400c096bf1943e5955756c81502e64c85b2b5fe9"
+      }
+    ],
+    [
+      "sofaUpholsteryLoosePillow",
+      [
+        -0.6400652796354473,
+        0.19001724388825422,
+        0.7444527418381298,
+        0,
+        0.0739337193567354,
+        0.9796712557495462,
+        -0.1864887015349368,
+        0,
+        -0.7647550215247213,
+        -0.06432478280739824,
+        -0.6411022378447175,
+        0,
+        -4.118538985608114,
+        0.592,
+        -0.6768688694746414,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "4683db25652351b55c68f22cd7433688445fe30161d25220de25c0803190f4d8",
+        "normal": "cf432b50ec1ab5545d16d9ce9f3bd1d1e9b535d731b0b34ed8e6a8743697ea51",
+        "position": "d593e463c57b34731e9cdeb1b679bcc73dbec6154fbc24182b203f4ea74195ac",
+        "uv": "254806d90920a474fde1728c22637512dd88d0c24f00094b8e424acbe9f0255a"
+      }
+    ],
+    [
+      "sofaUpholsteryLoosePillow",
+      [
+        -0.8307930807427246,
+        -0.07494925116558618,
+        0.5515119824081169,
+        0,
+        -0.10861565919296662,
+        0.9936729009138326,
+        -0.028579792993754353,
+        0,
+        -0.5458804773648629,
+        -0.08364673179034793,
+        -0.8336772329221325,
+        0,
+        -3.3860027217164363,
+        0.592,
+        -1.3302170768484125,
+        1
+      ],
+      "5f941f6ecf31e1e09affdb65813454b137605741a0cdd070ee63be4a29c153bd",
+      {
+        "color": "d88c90815abd86ecdf57e23fd93507ad875738cb96066a17408ac47ebf6cad41",
+        "normal": "abef1f73b47fec23a3b0b2a936101003bb31b36c40076fc22347c1189993f12c",
+        "position": "04c8e8f908e72dbb028fdd336b5ebb1f089420bb707235932845d44694fc342b",
+        "uv": "631028d1db704db2eec10fc9a55b61fea6e13605a1a5bcead769a192c76aba29"
+      }
+    ],
+    [
+      "sofaBlueGrayDrapedWovenThrow",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "32af6a2d551f74b60347c2ba5edb1724f6c07ff6eecb9ca22b775a947ad10dca",
+      {
+        "normal": "e56df616717ac0af7d10c621b4fb144027ef4e6408c0a6dad6aaff4901cd51d5",
+        "position": "71a7906fdd0e2221734bb0d8c169ea6d90b4c696829695393b739d064958c37e",
+        "uv": "a0d9d4dcf695ef356e71ea0e4eeec0669d1478e88ff9ca4df0c81e6283713b9b"
+      }
+    ],
+    [
+      "sofaWovenThrowBoundHem",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "086e7fe5e547b70d00be0c4dc02aa0e3b40327562d8c5e590e0fb955d45c016c",
+      {
+        "normal": "4bfcf6af2ff37e8b7db9b7eaa924fe09c84dda7181e2260ba619d76ec1509f18",
+        "position": "cdb2d4f3047a32f16857ea3737f1955e27120af56d729571267313830ace1df4",
+        "uv": "84b6367a1c2b1a02371ecd63aa42911ff1e47279874f17e9d33c60c0a2bd6184"
+      }
+    ],
+    [
+      "sofaWovenThrowBoundHem",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "086e7fe5e547b70d00be0c4dc02aa0e3b40327562d8c5e590e0fb955d45c016c",
+      {
+        "normal": "353b5d8d5ffbc3d76f70a86d11d22999fd06a25b1733b1d6095d71a9aea28903",
+        "position": "938c4f2ce394ad512456029f698f0965a68d035bbb5bb3b579fad76dd9702b87",
+        "uv": "84b6367a1c2b1a02371ecd63aa42911ff1e47279874f17e9d33c60c0a2bd6184"
+      }
+    ],
+    [
+      "sofaWovenThrowBoundHem",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "95ddc749be823eb871acff33f977e83705eb66f2c137db8acbb7328be72a4353",
+      {
+        "normal": "087a046c8f78f74318248f7f1f21c7137b684cebb305942e37d2c646f2bd332c",
+        "position": "a0c50f047ff9ccc1cd86781eafe5282c5cf0cb7d3e54f09a7defe6f8aff6dbd6",
+        "uv": "85f5fcccfd7a4a80a6637f8dd7581653ea63331d10b1f8041de5816220b60e49"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.18,
+        0.032,
+        1.42,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "ae97647311dd5c2605039289897f326f5fe1ce9559f5320ccfdbd7ecfacad6da",
+        "position": "b984c48fd3454c7f4e6a2fddbec11a3642ae701f2221181a1c0f0f3c44ed0744",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.18,
+        0.009,
+        1.42,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.5,
+        0.032,
+        0.75,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "aab61a04ce61aa51a55273f73b9d3777466dc7285be24e0cf10c0c4d71770874",
+        "position": "b1f9e6c93a9be23a623ce331e6038e5924ba098feee1772e8edbe6bd759ba07d",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.5,
+        0.009,
+        0.75,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.42,
+        0.032,
+        0.05,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "b1acc22e4407f23862fbbcaba0b920c4bd7e9b7445fbb327e8378398a10baaf3",
+        "position": "6061035aa1c6414c642a389d4d4f3f7ea64d831c7a935db0ef76436993e2c310",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.42,
+        0.009,
+        0.05,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.02,
+        0.032,
+        -0.62,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "2a130afcdacf6acf6a817fde890d84b1af692b4923b4cd3ef1d07d6bfdc8d9b8",
+        "position": "36ac32a4fbd04a6e1891c7d4ed49630f89b697ed09e9968c7cc414e2987c8efc",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.02,
+        0.009,
+        -0.62,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -3.35,
+        0.032,
+        -1.22,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "aab61a04ce61aa51a55273f73b9d3777466dc7285be24e0cf10c0c4d71770874",
+        "position": "b1f9e6c93a9be23a623ce331e6038e5924ba098feee1772e8edbe6bd759ba07d",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -3.35,
+        0.009,
+        -1.22,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.7,
+        0.032,
+        -1.48,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "6b27473abd1485614310c14506673d152bda6593cf08c4badbde5d345c583cff",
+        "position": "1ee66af95dd536542f4994530e7b8a92f94a7c6599403231ad53e78a07878e22",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.7,
+        0.009,
+        -1.48,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFoot",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.08,
+        0.032,
+        -1.35,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "13397c29b78c4c3b66352feaf441f50a93266bd4f9056f55458ddd63684da166",
+        "position": "78c11c9fc4e2f67758bd967b033432b0938c1dd6c148285d2380b5c6a4da5453",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLoadFootPad",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.08,
+        0.009,
+        -1.35,
+        1
+      ],
+      "5ca4873b58f9f6ef18cd875f5c9b8ed9c8e81aada68307debd4c456771aaa7f7",
+      {
+        "normal": "4c4dff138f18470bc2743a2e7f6df8d9db38d29a269a99a9be4afb38eb1b6b73",
+        "position": "6c7de79752e3b6117e2c8b38d83ff65391f5e4e42830d6f751986f55fb9db465",
+        "uv": "c103792bde1bfb128077a0bed2a3264e235b9fa13e918aff3f123b934a37c77f"
+      }
+    ],
+    [
+      "sofaLowerBacking",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.18,
+        0.055,
+        1.42,
+        1
+      ],
+      "7d2c65fffb490f18b89d5d949a36ac6fe37f052789bdc3ad49759abb3ecd0898",
+      {
+        "normal": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "position": "b75f8cb1b60455788251e4bdbb116f09b5547821be121b899f86086ff833c003",
+        "uv": "9acbda3fe508de1f96b8f061ef5888cfba15a3e6ae752467e73665e4dfe3182a"
+      }
+    ],
+    [
+      "sofaLowerBacking",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.5,
+        0.055,
+        0.75,
+        1
+      ],
+      "7d2c65fffb490f18b89d5d949a36ac6fe37f052789bdc3ad49759abb3ecd0898",
+      {
+        "normal": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "position": "14cae14f18681cdb959025e462395a0bd8e38272fab1cf014ef3012028222bf8",
+        "uv": "9acbda3fe508de1f96b8f061ef5888cfba15a3e6ae752467e73665e4dfe3182a"
+      }
+    ],
+    [
+      "sofaLowerBacking",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -3.35,
+        0.055,
+        -1.22,
+        1
+      ],
+      "7d2c65fffb490f18b89d5d949a36ac6fe37f052789bdc3ad49759abb3ecd0898",
+      {
+        "normal": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "position": "e8c0e1f95f940907aedcd03d3b67e8635d7abee74bfcbbb606d20c206485e135",
+        "uv": "9acbda3fe508de1f96b8f061ef5888cfba15a3e6ae752467e73665e4dfe3182a"
+      }
+    ],
+    [
+      "sofaLowerBacking",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.7,
+        0.055,
+        -1.48,
+        1
+      ],
+      "7d2c65fffb490f18b89d5d949a36ac6fe37f052789bdc3ad49759abb3ecd0898",
+      {
+        "normal": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "position": "5a7204bbf0edad90b93d77249708b52be9bb9205c4a748af9ceac3332f5a132e",
+        "uv": "9acbda3fe508de1f96b8f061ef5888cfba15a3e6ae752467e73665e4dfe3182a"
+      }
+    ],
+    [
+      "sofaLowerBacking",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.08,
+        0.055,
+        -1.35,
+        1
+      ],
+      "7d2c65fffb490f18b89d5d949a36ac6fe37f052789bdc3ad49759abb3ecd0898",
+      {
+        "normal": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "position": "15ece4f8276df30c3b1b303bcfce58a2ac076980ee7c669eaebe4b3685057a94",
+        "uv": "9acbda3fe508de1f96b8f061ef5888cfba15a3e6ae752467e73665e4dfe3182a"
+      }
+    ],
+    [
+      "sofa_continuous_underbody_dust_cover",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.05,
+        0.079,
+        0.35,
+        1
+      ],
+      null,
+      {
+        "normal": "2a94de9f8aedcdbd5b01ebb5217fbf369ffd42936886dba54367f53c4cfbd25c",
+        "position": "faa32894761b0c964e68da9f066d2127b289d67cbff91b2ac10a590da623d610",
+        "uv": "eeee75ec1296a5ef03a921488cdc84b005f2b03b33b7903cebe725265ffd3619"
+      }
+    ],
+    [
+      "sofa_continuous_longitudinal_frame",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.1080000000000005,
+        0.063,
+        0.245,
+        1
+      ],
+      null,
+      {
+        "normal": "475b2156355130d385354ff097d4af1db81ba04fc2b9031b400c729ec8c62ab5",
+        "position": "49706180b645fc46daeaf7daa74690c2ca37f63d27611002e5b72e193578f20f",
+        "uv": "59b1b6db8bfcc90c27c055aa7c86a827dcd016d58e324451d1e8674dc0ded667"
+      }
+    ],
+    [
+      "sofa_continuous_longitudinal_frame",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -4.1080000000000005,
+        0.063,
+        0.45499999999999996,
+        1
+      ],
+      null,
+      {
+        "normal": "475b2156355130d385354ff097d4af1db81ba04fc2b9031b400c729ec8c62ab5",
+        "position": "49706180b645fc46daeaf7daa74690c2ca37f63d27611002e5b72e193578f20f",
+        "uv": "b73bffa49892dca7ac95dce4cad30b18293e1848c3bb2efc37fb67191bb5490f"
+      }
+    ],
+    [
+      "sofaGlassWall",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -3.56,
+        0.006,
+        0.152,
+        1
+      ],
+      "d047a7455b0101ffc75ae81bc99fce99baef3ff05485fdb16d12ad9e02b6461e",
+      {
+        "normal": "5d172cdb2ec845ebca2967793a67ec7e32f35970b5141db997d6f5bcb8021fe1",
+        "position": "ce865c155b281aa90063e0be878cc5d4be64bf28ab958ce0f9da4bd356f244cb",
+        "uv": "b13dd1c3d7cffbb60879aa9269030d2c6b59ea180556592e34ad0a2653c68841"
+      }
+    ],
+    [
+      "sofaGlassEdge",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2.220446049250313e-16,
+        1,
+        0,
+        0,
+        -1,
+        2.220446049250313e-16,
+        0,
+        -3.56,
+        0.009000000000000001,
+        0.152,
+        1
+      ],
+      "dd2fa517a45fb5659f427f29974db469a5986afc233b85101d628d12485dd037",
+      {
+        "normal": "38415d70251eead79aa71b6d92682f37920c3dbc77e67cfef88ce0f8ff419961",
+        "position": "e5d4df956b75c1e519266b7fc52ad80cdfb96c3013fcdc2bc9d8d88f4c08fce1",
+        "uv": "278caa4dd34829e234416480f5aa70823a4081c30448806e15e91ca1b5b4c10d"
+      }
+    ],
+    [
+      "sofaGlassEdge",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2.220446049250313e-16,
+        1,
+        0,
+        0,
+        -1,
+        2.220446049250313e-16,
+        0,
+        -3.56,
+        0.015,
+        0.152,
+        1
+      ],
+      "dd2fa517a45fb5659f427f29974db469a5986afc233b85101d628d12485dd037",
+      {
+        "normal": "38415d70251eead79aa71b6d92682f37920c3dbc77e67cfef88ce0f8ff419961",
+        "position": "7c08070fd6e15948c05bc52b617c0ac29b9ba180bc4ace52dfc5e82a92392b6d",
+        "uv": "278caa4dd34829e234416480f5aa70823a4081c30448806e15e91ca1b5b4c10d"
+      }
+    ],
+    [
+      "sofaGlassEdge",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2.220446049250313e-16,
+        1,
+        0,
+        0,
+        -1,
+        2.220446049250313e-16,
+        0,
+        -3.56,
+        0.109,
+        0.152,
+        1
+      ],
+      "dd2fa517a45fb5659f427f29974db469a5986afc233b85101d628d12485dd037",
+      {
+        "normal": "38415d70251eead79aa71b6d92682f37920c3dbc77e67cfef88ce0f8ff419961",
+        "position": "0dfe3ed346489809a873ba14b4f56e74f945521eed0434e66538b4092d9302d0",
+        "uv": "278caa4dd34829e234416480f5aa70823a4081c30448806e15e91ca1b5b4c10d"
+      }
+    ],
+    [
+      "sofaGlassFacet",
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.8871852455188809,
+        -0.4614134156411179,
+        0,
+        0,
+        0.4614134156411179,
+        0.8871852455188809,
+        0,
+        -3.56,
+        0.0805,
+        0.1887,
+        1
+      ],
+      "e6681333c21d3bedc5c5d4ea4503e8acc5b95e8d8e2aabffd97d12425a145443",
+      {
+        "normal": "796f0b940d4268e7d9ccbd67f52dca773c768e372dae64d3c1b1caf59e6c8247",
+        "position": "97d3b8246688e68524520dc6e0ae913f065acff7da62420c9e1515042c3e1e30",
+        "uv": "f3a0a46301c6859e5b64beadee234c4eeec1dec8c4735dc7bf40ea09e762e189"
+      }
+    ]
+  ],
+  "otherMaterialHash": "741e62ce0e74a68eba04ee4673b31f6a54dd3471ded9656a63f06d6f3f53a7c7",
+  "occupancy": [
+    {
+      "mode": "human",
+      "n": 12012,
+      "sha": "73f0cee80597501478587b3b261a88a264206b93200b41f18033a4c40d2757c9"
+    },
+    {
+      "mode": "micro",
+      "n": 12012,
+      "sha": "878f68e5fa8264215139ed7b72e63749636310bec5f8fbd19b3f641824273b55"
+    }
+  ],
+  "lights": [
+    {
+      "name": "",
+      "type": "HemisphereLight",
+      "intensity": 0.27,
+      "color": [
+        0.8069522576650873,
+        0.8468732315065057,
+        0.8796223968851662
+      ],
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "area": null
+    },
+    {
+      "name": "",
+      "type": "DirectionalLight",
+      "intensity": 0,
+      "color": [
+        0.7454042095350284,
+        0.8148465722120952,
+        0.8713671191959567
+      ],
+      "position": [
+        -7.9,
+        2.3,
+        -0.7
+      ],
+      "area": null
+    },
+    {
+      "name": "",
+      "type": "DirectionalLight",
+      "intensity": 0,
+      "color": [
+        1,
+        0.8796223968851662,
+        0.7083757798856457
+      ],
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "area": null
+    },
+    {
+      "name": "",
+      "type": "DirectionalLight",
+      "intensity": 0,
+      "color": [
+        0.508881320845802,
+        0.6307571363387763,
+        0.7454042095350284
+      ],
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "area": null
+    },
+    {
+      "name": "",
+      "type": "PointLight",
+      "intensity": 1.35,
+      "color": [
+        1,
+        0.6938717612856897,
+        0.4452011945063733
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "area": null
+    },
+    {
+      "name": "",
+      "type": "PointLight",
+      "intensity": 1.35,
+      "color": [
+        1,
+        0.6938717612856897,
+        0.4452011945063733
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "area": null
+    },
+    {
+      "name": "EP01DeskLanternBulbLight",
+      "type": "PointLight",
+      "intensity": 0.34,
+      "color": [
+        1,
+        0.6938717612856897,
+        0.4452011945063733
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "area": null
+    },
+    {
+      "name": "EP01Grade_ceilingDiffuse",
+      "type": "DirectionalLight",
+      "intensity": 0,
+      "color": [
+        0.9386857284565036,
+        0.8227857543924378,
+        0.6653872982754769
+      ],
+      "position": [
+        -1,
+        2.68,
+        1.8
+      ],
+      "area": null
+    },
+    {
+      "name": "EP01Grade_ceilingRearBounce",
+      "type": "DirectionalLight",
+      "intensity": 0.72,
+      "color": [
+        1,
+        0.8307698767709715,
+        0.6583748172725346
+      ],
+      "position": [
+        -1.3,
+        1.53,
+        3.9
+      ],
+      "area": null
+    },
+    {
+      "name": "EP01Grade_courtyardSky",
+      "type": "PointLight",
+      "intensity": 57,
+      "color": [
+        0.76052450467022,
+        0.8468732315065057,
+        0.8962693533719567
+      ],
+      "position": [
+        -11,
+        3.5,
+        -0.85
+      ],
+      "area": null
+    },
+    {
+      "name": "EP01Grade3_westSkyAperture",
+      "type": "RectAreaLight",
+      "intensity": 5.7,
+      "color": [
+        0.775822218312646,
+        0.8468732315065057,
+        0.9046611743890203
+      ],
+      "position": [
+        -7.992999999810009,
+        1.2974999999999999,
+        -0.8199999999999998
+      ],
+      "area": [
+        6.186999912261963,
+        2.4649999141693115
+      ]
+    },
+    {
+      "name": "EP01Grade3_ceilingArea",
+      "type": "RectAreaLight",
+      "intensity": 0.29,
+      "color": [
+        0.9301108583738498,
+        0.8796223968851662,
+        0.7912979403281551
+      ],
+      "position": [
+        -4.440892098500626e-16,
+        2.7039999999999997,
+        0
+      ],
+      "area": [
+        13.316999974250791,
+        8.516999883651733
+      ]
+    },
+    {
+      "name": "EP01Grade3_hallCeilingFixture",
+      "type": "SpotLight",
+      "intensity": 11.5,
+      "color": [
+        1,
+        0.7991027380100881,
+        0.5711248294565854
+      ],
+      "position": [
+        8.82,
+        2.398000000059605,
+        3.6
+      ],
+      "area": null
+    }
+  ]
+}

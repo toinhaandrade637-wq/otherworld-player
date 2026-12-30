@@ -5,7 +5,8 @@
 'use strict';
 function create(T,scene,renderer,camera,world) {
   const options=new URLSearchParams(location.search);
-  const useDepth=renderer.capabilities.isWebGL2 && options.get('quality')!=='lite'
+  // Isolate only the extra HDR/depth pass during startup diagnostics.
+  const useDepth=renderer.capabilities.isWebGL2 && options.get('quality')!=='lite' && options.get('photoPass')!=='direct'
     && renderer.extensions.has('EXT_color_buffer_float');
   // A raking sun passes under the west lintel. The old elevation put the
   // centre of the rug in the shadow of the roof for the entire day.

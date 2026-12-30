@@ -1,0 +1,246 @@
+{
+  "status": "PASS_NODE_SELECTOR_SCOPE",
+  "cases": [
+    {
+      "search": "",
+      "webgl2": true,
+      "ext": true,
+      "actual": {
+        "depth": true,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "",
+      "webgl2": true,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "",
+      "webgl2": false,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "",
+      "webgl2": false,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?photoPass=direct",
+      "webgl2": true,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?photoPass=direct",
+      "webgl2": true,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?photoPass=direct",
+      "webgl2": false,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?photoPass=direct",
+      "webgl2": false,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?guardHairs=0",
+      "webgl2": true,
+      "ext": true,
+      "actual": {
+        "depth": true,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?guardHairs=0",
+      "webgl2": true,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?guardHairs=0",
+      "webgl2": false,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?guardHairs=0",
+      "webgl2": false,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?photoPass=direct&guardHairs=0",
+      "webgl2": true,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?photoPass=direct&guardHairs=0",
+      "webgl2": true,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?photoPass=direct&guardHairs=0",
+      "webgl2": false,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?photoPass=direct&guardHairs=0",
+      "webgl2": false,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 0
+      },
+      "groomCalls": 0
+    },
+    {
+      "search": "?quality=lite",
+      "webgl2": true,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?quality=lite",
+      "webgl2": true,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?quality=lite",
+      "webgl2": false,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?quality=lite",
+      "webgl2": false,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?other=1",
+      "webgl2": true,
+      "ext": true,
+      "actual": {
+        "depth": true,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?other=1",
+      "webgl2": true,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?other=1",
+      "webgl2": false,
+      "ext": true,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    },
+    {
+      "search": "?other=1",
+      "webgl2": false,
+      "ext": false,
+      "actual": {
+        "depth": false,
+        "hairs": 49000
+      },
+      "groomCalls": 1
+    }
+  ],
+  "scope": "Actual production selector expressions with renderer and groom call fixtures; not a WebGL rendering or memory proof."
+}

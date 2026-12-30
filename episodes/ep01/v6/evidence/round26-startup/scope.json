@@ -1,0 +1,8 @@
+{
+ "baseline": "bab084d1f0d29bc6547835f32aba586c94e3bcae",
+ "scope": "Node native graphics controller, production invoke isolation and actual selector expressions under fixtures. No actual GPU or browser performance assertion. R25 cloud browser default showed cat loading then renderer crash. Lite path remained at loading on AX and Page.getLayoutMetrics timed out; no rendered frame proven. Candidate budget cap is independent and not proven to fix observed crash.",
+ "defaults": "Auto and capture capped to existing High pixel and long side limits; no light/geometry/collision/state changes. Diagnostic queries only, default HDR/guard unchanged.",
+ "auto4K2": {"oldPixels":33177600,"newPixels":5997805,"maxPixels":6000000,"maxSide":4096},
+ "explicitDiagnostics": ["photoPass=direct","guardHairs=0","guard=instanced"],
+ "quality": "ordinary 800x450,1280x720,1920x1080 at DPR1 exact; manual limits unchanged"
+}

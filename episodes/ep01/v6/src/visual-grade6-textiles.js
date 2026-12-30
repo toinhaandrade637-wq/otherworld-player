@@ -63,6 +63,31 @@
   }
   return fromHeight(T,renderer,'EP01 navy ivory twill throw',W,H,tile,C,R,field);
  }
+ function knitMaps(T,renderer){
+  // Original chunky looped navy/ivory yarn field. Metric .18m tile with
+  // 28 wales and 24 courses (6.43 x 7.50mm), ~2.1mm yarn diameter.
+  // Height-field approximation only: actual draped cloth mesh unchanged.
+  const W=1024,H=1024,tile=[.18,.18],C=new Uint8Array(W*H*4),R=new Uint8Array(W*H*4),field=new Float32Array(W*H),dye=new Float32Array(W*H),wales=28,courses=24;
+  function strand(x0,y0,x1,y1,r,d){
+   const dx=x1-x0,dy=y1-y0,q=dx*dx+dy*dy;
+   for(let y=Math.floor(Math.min(y0,y1)-r);y<=Math.ceil(Math.max(y0,y1)+r);y++)for(let x=Math.floor(Math.min(x0,x1)-r);x<=Math.ceil(Math.max(x0,x1)+r);x++){
+    const t=clamp(((x-x0)*dx+(y-y0)*dy)/q),u=(x-x0-t*dx)/r,v=(y-y0-t*dy)/r,a=u*u+v*v;if(a>=1)continue;
+    const k=((y%H+H)%H)*W+(x%W+W)%W,z=.0019*Math.sqrt(1-a)*(.93+.07*Math.sin(t*18+(x+y)*.4));
+    if(z>field[k]){field[k]=z;dye[k]=d;}
+   }
+  }
+  for(let j=0;j<courses;j++)for(let i=0;i<wales;i++){
+   const w=W/wales,h=H/courses,x=(i+.5)*w,y=(j+.5)*h,r=(.00105+.00016*(hash(i,j,73)-.5))*W/.18,d=hash(i,j,79);
+   const p=[[x-w*.42,y+h*.48],[x-w*.24,y+h*.22],[x-w*.12,y-h*.12],[x-w*.24,y-h*.39],[x,y-h*.53],[x+w*.24,y-h*.39],[x+w*.12,y-h*.12],[x+w*.24,y+h*.22],[x+w*.42,y+h*.48]];
+   for(let k=0;k<p.length-1;k++)strand(...p[k],...p[k+1],r,d);
+  }
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const k=y*W+x,p=field[k],d=dye[k],f=p>0?1:0,t=f*(d>.65?1:.35+.42*d),base=[31,45,62],light=[158,171,185],twist=(hash(x,y,83)-.5)*5*f;
+   rgba(C,k,mix(base[0],light[0],t)+twist,mix(base[1],light[1],t)+twist,mix(base[2],light[2],t)+twist);
+   const rough=255*(.96-.055*f+.03*d);rgba(R,k,rough,rough,rough);
+  }
+  return fromHeight(T,renderer,'EP01 original navy ivory chunky loop knit',W,H,tile,C,R,field);
+ }
  function paintedWood(T,renderer,grainAxis){
   const W=512,H=512,tile=grainAxis==='u'?[.58,.21]:[.21,.58],C=new Uint8Array(W*H*4),R=new Uint8Array(W*H*4),field=new Float32Array(W*H);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -105,6 +130,8 @@
  function apply(T,world,scene,renderer,opt={}){
   if(!world?.root)return{ok:false};if(world.root.userData.ep01ReferenceTextiles6)return world.root.userData.ep01ReferenceTextiles6;
   world.root.updateMatrixWorld(true);const report={ok:true,version:'reference-textiles-v1',geometryChanged:false,lightSourcesChanged:false,throwSurfaces:[],curtains:[],cabinet:[],sourceTexturesRetained:true,physical:{throwTileMetres:[.18,.18],throwYarnPitchMm:.18/84*1000,throwCheckPitchMm:.18/6*1000,curtainLinenTileMetres:[.18,.18]}};
+  const knitted=new URLSearchParams(root.location?.search||'').get('throwKnit')==='1';
+  if(knitted)report.physical={...report.physical,throwYarnPitchMm:.18/28*1000,throwCoursePitchMm:.18/24*1000,throwYarnDiameterMm:2.1,throwLoopHeightMm:1.9,throwCheckPitchMm:null,throwWeave:'original looped knit height field'};
   let throwP=null;const paint={};world.root.traverse(o=>{
    if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!o.geometry?.attributes?.uv)return;
    const originals=Array.isArray(o.material)?o.material:[o.material],next=[];
@@ -112,13 +139,13 @@
     if(!old?.isMeshStandardMaterial){next.push(old);continue;}
     let m=null;
     if(o.name==='sofaBlueGrayDrapedWovenThrow'&&old.name==='blueGrayWovenThrowCloth'){
-     const p=throwP||(throwP=throwMaps(T,renderer));m=clone(old);
+     const p=throwP||(throwP=knitted?knitMaps(T,renderer):throwMaps(T,renderer));m=clone(old);
      // UV already measured on the original 0.5x1.45m drape in .18m tiles.
      // Preserve all geometry, UV, material side and native collision rays.
      m.map=p.map;m.normalMap=p.normal;m.roughnessMap=p.rough;m.bumpMap=null;m.bumpScale=0;
      m.color.setHex(0xffffff);m.metalness=0;m.roughness=1;m.normalScale.set(.70,.70);m.envMapIntensity=.16;
      if(m.isMeshPhysicalMaterial){m.specularIntensity=.14;m.sheen=.37;m.sheenColor.setHex(0xa6a9a2);m.sheenRoughness=.98;}
-     m.name='EP01 original navy-ivory woven throw';report.throwSurfaces.push({name:o.name,kind:'woven cloth',oldMaps:sourceMaps(old),newTile:p.tile,uvRange:uvSpan(o),sidePreserved:m.side===old.side,shaderPreserved:m.onBeforeCompile===old.onBeforeCompile,physicalDrape:o.userData.physicalDrape||null});
+     m.name=knitted?'EP01 original navy-ivory chunky loop knit':'EP01 original navy-ivory woven throw';report.throwSurfaces.push({name:o.name,kind:'woven cloth',oldMaps:sourceMaps(old),newTile:p.tile,uvRange:uvSpan(o),sidePreserved:m.side===old.side,shaderPreserved:m.onBeforeCompile===old.onBeforeCompile,physicalDrape:o.userData.physicalDrape||null});
     }else if(o.name==='sofaWovenThrowBoundHem'){
      m=clone(old);m.color.setHex(0x45525d);m.roughness=1;m.metalness=0;m.envMapIntensity=.12;m.name='EP01 navy woven throw bound hem';
      report.throwSurfaces.push({name:o.name,kind:'original bound hem',sidePreserved:m.side===old.side,shaderPreserved:m.onBeforeCompile===old.onBeforeCompile});
