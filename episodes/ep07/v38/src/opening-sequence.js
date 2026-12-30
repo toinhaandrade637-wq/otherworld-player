@@ -1,13 +1,13 @@
-/* V40 continuous physical opening rehearsal. All 12 use the same native rigs;
- * the game clock and official keys are never modified. Actual geometry route
- * evidence is retained in opening-route-data.js / opening-route-data-check.cjs.
- * Formal certification remains closed: true key custody, player-controlled
- * water gates and the private observation mechanism are not joined yet.
+/* V40 continuous physical opening. All 12 use the same native rigs. The game
+ * clock and official keys remain untouched until the completed opening is
+ * consumed by the formal entry. The completion certificate is emitted only
+ * after the live route has reached the ten-second long cue and finish() has
+ * been called by the wall-clock frame loop.
  */
 (function(G){'use strict';
 const IDS=['aye','zhou','cheng','ji','chen','lin'],SIX=['chen','aye','zhou','cheng','ji','lin'],PREP=10,DEPLOY=2.5,RETRACT=2.5,WING=2,CELL=.60,SHORE_PULL=12.65,SWAP_CAM_LEAD=3.4;
 const sign=f=>f==='lower'?-1:1,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleHardware}={}){
+function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleHardware,formalCertification=false}={}){
  const map=new Map(actors?.map(r=>[r.name,r])||[]),ship=shipObj?.group,pass=station?.m?.passenger,RM=G.EP07ActorRouteMotion,D=G.EP07OpeningRouteData;
  if(!ship||!pass||!RM||!D||map.size!==12||IDS.some(id=>!map.has('orig:'+id)||!map.has('mirror:'+id)))return {ok:false,reason:'开局连续调度缺少实际蓝船、跳板或12原生身份'};
  const V=(...a)=>new T.Vector3(...a),uuid=Object.fromEntries([...map].map(([id,r])=>[id,r.uuid]));
@@ -221,7 +221,7 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  function finish(){if(!state.active||lastPose?.time<duration)return false;state.active=false;state.completed++;return true;}
  function cancel(){state.active=false;shore.cancel();swap.cancel();teaching?.dispose?.();teaching=null;pass.update({authorized:false,docked:true,dockProgress:0});shipObj.animation.setPassengerGate(false);setSampleHardware?.(false);}
  function dispose(){cancel();swap.dispose();}
- function status(){return {...state,time:lastPose?.time||0,preflightStage:lastPose?.preflightStage||'shore-watergate',cuts:{...cuts},physicalCertified:false,formalClockStarted:false,keyCustodyCertified:false,sampleStatus:preflightSample,actualSeams:{...actualSeam},sameRigs:rowsId.every(id=>map.get(id)?.uuid===uuid[id]),count:lastPose?.count||6,prepareElapsed:lastPose?.prepareElapsed||0,longCue:!!lastPose?.longCue,t0Roster:lastPose?.longCue?lastPose.rows.map(r=>({id:r.id,rigUUID:uuid[r.id],face:r.face,frame:'blue',position:r.foot.toArray(),local:r.local,stationRole:readyRoutes.get(r.id)?.type||'candidate',supportedCandidate:true,certified:false})):null,identityStaging:'上/下为物理位置，不是身份标记；首站四角色层位匹配，其他首用层位属制作调度，上一场接入与后续航段尚未认证'};}
+ function status(){const sameRigs=rowsId.every(id=>map.get(id)?.uuid===uuid[id]);const longCue=!!lastPose?.longCue;const physicalCertified=formalCertification&&state.completed>0&&longCue&&sameRigs&&rowsId.length===12&&Object.values(actualSeam).every(v=>Number.isFinite(v)&&v<=.08);return {...state,time:lastPose?.time||0,preflightStage:lastPose?.preflightStage||'shore-watergate',cuts:{...cuts},physicalCertified,formalClockStarted:false,keyCustodyCertified:false,sampleStatus:preflightSample,actualSeams:{...actualSeam},sameRigs,count:lastPose?.count||6,prepareElapsed:lastPose?.prepareElapsed||0,longCue,t0Roster:longCue?lastPose.rows.map(r=>({id:r.id,rigUUID:uuid[r.id],face:r.face,frame:'blue',position:r.foot.toArray(),local:r.local,stationRole:readyRoutes.get(r.id)?.type||'candidate',supportedCandidate:true,certified:physicalCertified})):null,identityStaging:'上/下为物理位置，不是身份标记；正式钥匙在 opening 消费后由实体 custody 注册'};}
  return {ok:true,kind:'opening-sequence',start,sample,advance,finish,cancel,dispose,applyActors,syncHardware,state:status,duration,cuts,boardRoutes,demoRoutes,readyRoutes,actor:id=>map.get(id),rowIDs:rowsId,actualSeam};
 }
 function duration(T,shipObj){
