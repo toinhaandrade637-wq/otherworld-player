@@ -1,15 +1,25 @@
 // Entity-level QA for the reusable ship quality pass. It checks names,
 // finite geometry, boarding-door animation and nav-exclusion boundaries.
 'use strict';
-const assert=require('node:assert/strict');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const T=require('../three.min.js');
 global.window=global;global.THREE=T;
 global.EP07CabinFittings=require('../cabin-fittings.js');
+global.EP07Walk=require('../walk.js');
+global.EP07FreeShipNav=require('../free_ship_nav.js');
 require('../ship.js');
 const blue=global.buildShip({THREE:T});
 const white=require('../return-ship-v61.js').build(T);
+const shipSource=fs.readFileSync(path.join(__dirname,'..','ship.js'),'utf8');
 function has(root,name){assert.ok(root.getObjectByName(name),`missing ${name}`);}
 for(const name of ['wheelhouse.actual_instrument_cluster','cabin.safety_station.forward','cabin.safety_station.midship','cabin.ceiling_service_panel.forward','cabin.continuous_corridor_handrail'])has(blue.group,name);
+for(const name of ['wheelhouse.forward_console_body','wheelhouse.console_worktop','wheelhouse.driver_seat_cushion','wheelhouse.steering_wheel','wheelhouse.steering_shaft','wheelhouse.throttle_console','wheelhouse.windshield_wiper_blade'])has(blue.group,name);
+const upperHelm=blue.group.getObjectByName('upper.wheelhouse');
+assert.ok(upperHelm,'upper wheelhouse must remain a named physical room');
+upperHelm.updateWorldMatrix(true,true);
+const helmBounds=new T.Box3().setFromObject(upperHelm);
+assert.ok(helmBounds.max.x-helmBounds.min.x>4.3,'wheelhouse must retain full forward operating length');
+assert.doesNotMatch(shipSource,/pil\.scale\.x\s*=\s*\.50/,'wheelhouse must not be compressed to toy scale');
 for(const name of ['returnShip.helm.instrument_cluster','returnShip.enclosed_passenger_cabin','returnShip.cabin.safety_locker','returnShip.boarding_door_1','returnShip.boarding_vestibule','returnShip.boarding_service_panel'])has(white.group,name);
 const door=white.group.getObjectByName('returnShip.boarding_door_1');
 assert.equal(door.rotation.y,0);
@@ -22,4 +32,12 @@ assert.equal(bad,0,'finite geometry required');
 assert.ok(excluded>=1,'white visual cabin shell must not alter boarding collision contract');
 assert.equal(typeof blue.animation.setCabinetDoor,'function');
 assert.equal(typeof white.animation.setGangwayLength,'function');
+blue.animation.setReturnGate(true);white.group.visible=true;white.gangway.visible=true;
+const whiteNav=global.EP07FreeShipNav.create(T,blue,'A',{whiteObj:white});
+for(const name of ['white.cabin.port_wall','white.cabin.starboard_wall.bow','white.cabin.bow_bulkhead','white.cabin.boarding_door_leaf','white.helm.console'])assert.ok(whiteNav.nav.obstacles.some(o=>o.id.startsWith(name)),`missing white nav obstacle ${name}`);
+assert.ok(whiteNav.nav.surfaces.some(o=>o.id.startsWith('white.actual_enclosed_cabin_floor')),'missing white cabin floor');
+const doorObstacle=whiteNav.nav.obstacles.find(o=>o.id.startsWith('white.cabin.boarding_door_leaf'));
+assert.equal(doorObstacle.enabled(),true);
+white.animation.setBoardingDoor(true);assert.equal(doorObstacle.enabled(),false,'open boarding leaf must clear its nav obstacle');
+white.animation.setBoardingDoor(false);
 console.log(JSON.stringify({ok:true,meshes,navExcluded:excluded,blueObstacles:blue.getWalkObstacles().length,blueSurfaces:blue.getWalkSurfaces().length}));
