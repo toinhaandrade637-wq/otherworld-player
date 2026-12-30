@@ -4,8 +4,36 @@ import {gaze} from './gaze.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
 // relief and calibrated local skin sampling (private project material).
 import {atlas,W,H,EW,EH} from './linSkin.js'
+function neutralizeFeatures(source,w,h){
+ const data=source.slice(),radius=5
+ const ga=x=>Math.exp(-x*x)
+ const sample=(x,y)=>{
+  let r=0,g=0,b=0,n=0
+  for(let oy=-radius;oy<=radius;oy++)for(let ox=-radius;ox<=radius;ox++){
+   const xx=Math.max(0,Math.min(w-1,x+ox)),yy=Math.max(0,Math.min(h-1,y+oy)),k=4*(xx+w*yy)
+   r+=source[k];g+=source[k+1];b+=source[k+2];n++
+  }
+  return [r/n,g/n,b/n]
+ }
+ // Geometry owns eyes, brows, nose and lips. Keep broad complexion but remove
+ // the second, flat face that was baked into the lead albedo chart.
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const lx=(x+.5)/w*224-112,ly=(y+.5)/h*218-122
+  const eye=ga((Math.abs(lx)-31.8)/17)*ga((ly+38.8)/10)
+  const brow=ga((Math.abs(lx)-25)/20)*ga((ly-5)/8)
+  const nose=ga(lx/16)*ga((ly+36)/16)
+  const mouth=ga(lx/27)*ga((ly+68)/11)
+  const m=Math.min(1,.96*Math.max(eye,.72*brow,.82*nose,.96*mouth))
+  if(m<.012)continue
+  const k=4*(x+w*y),q=sample(x,y)
+  data[k]=Math.round(source[k]*(1-m)+q[0]*m)
+  data[k+1]=Math.round(source[k+1]*(1-m)+q[1]*m)
+  data[k+2]=Math.round(source[k+2]*(1-m)+q[2]*m)
+ }
+ return data
+}
 export function tintMap(id){
- const w=id?EW:W,h=id?EH:H,data=atlas[id].slice()
+ const w=id?EW:W,h=id?EH:H,data=neutralizeFeatures(atlas[id],w,h)
  const a=new T.DataTexture(data,w,h,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
  a.generateMipmaps=true;a.anisotropy=1;a.colorSpace=T.SRGBColorSpace;a.needsUpdate=true

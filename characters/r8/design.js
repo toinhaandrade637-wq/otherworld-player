@@ -1,3 +1,4 @@
+import {landmarksFor,landmarkCoverage} from './landmarks.js'
 // 身高为服装打版参考。角色特征依照第一季主控文档，颜色采用 sRGB。
 export const cast=[
  ['林序','LIN XU',181,0xdeb094,0x211f20,0xb2c2ca,'侧分黑发，收紧的下颌。等人时，他习惯把手边的东西理齐。'],
@@ -24,6 +25,7 @@ export function design(id=0,world=0){
  if(id>5)world=0
  const [name,latin,cm,skin,hair,personal,note]=cast[id]
  const [base,trim,pants]=looks[world][2].split('|')[id].split(' ').map(v=>parseInt(v,16))
- return {name,latin,id,world:world===1?7:world,alternate:world===1,episode:world,note,height:cm/100,female:[1,2,6].includes(id),skin,hair,base,trim,pants,accent:world===8?0xd9dbdf:personal}
+ const landmarks=landmarksFor(id)
+ return {name,latin,id,world:world===1?7:world,alternate:world===1,episode:world,note,height:cm/100,female:[1,2,6].includes(id),skin,hair,base,trim,pants,accent:world===8?0xd9dbdf:personal,landmarks,landmarkCoverage:landmarkCoverage(landmarks)}
 }
 

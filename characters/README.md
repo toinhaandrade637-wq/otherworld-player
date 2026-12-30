@@ -1,5 +1,7 @@
 # 人间乐园 · 共用人物 R13 · Hero 人物完成层（在制）
 
+当前浏览器版本是 procedural preview finish，不能等同于演员扫描资产。人物身份拟合已接入[三视图身份目标](r8/IDENTITY_PIPELINE.md)，真实演员相似度仍需要授权的正面、45°、侧面参考或扫描贴图完成校准。
+
 [定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [林序三维试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0) · [纪衡 · 巨人住宅](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=5&ep=1) · [文件清单和校验值](assets.json)
 
 [建模复盘和打回条件](LESSONS.md) · [八人侧脸与全身复测](PROFILE.md) · [连续臂腕与资产来源](ARM.md) · [林序正侧试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0&yaw=90)

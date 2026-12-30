@@ -1,20 +1,11 @@
-// In head millimetres, +z is anterior. Landmarks are fitted in local
-// coordinates, never moved with the camera. Each row records radix,
-// pronasale (height below eye, depth), subnasale, upper lip, lower lip,
-// labiomental fold and pogonion. Different shoots have different pitch.
-const profiles=[
- [88.1,36.3,105.5,95.0,94.0,92.0,83.0,85.0],
- // Zhou's profile had a receding chin and a compressed lower-face turn.
- // Bring the pogonion slightly forward and soften the jaw hinge for a real
- // photo-like nose-to-lip-to-chin relationship.
- [89.6,34.1,101.8,94.8,92.7,91.0,83.8,86.0],
- [89.1,32.85,104.8,94.0,93.2,91.2,82.0,83.8],
- [89.0,36.0,105.8,94.7,94.1,92.0,83.4,85.0],
- [90.1,36.35,108.0,96.0,95.0,93.0,84.0,86.0],
- [90.5,36.65,106.3,95.0,94.8,92.4,83.6,85.5],
- [89.7,35.0,105.3,94.3,93.4,91.2,82.8,84.4],
- [90.8,38.7,108.6,96.0,95.2,93.0,84.6,86.2]
-]
+import {heroLandmarks} from './landmarks.js'
+// In head millimetres, +z is anterior. The side contour is sourced from the
+// same identity landmark record used by the front and 45 degree fit. Keeping
+// one source prevents the face mesh and side profile from drifting apart.
+const profiles=heroLandmarks.map(({side})=>[
+ side.radix[0],side.radix[1],side.pronasale[0],side.subnasale[0],
+ side.upperLip[0],side.lowerLip[0],side.labiomental[0],side.pogonion[0]
+])
 const {abs,min,max,exp}=Math
 const bell=q=>exp(-q*q)
 const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t)

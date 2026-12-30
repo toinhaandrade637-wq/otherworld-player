@@ -22,12 +22,12 @@ function tintMap(id){
  }
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   let r=0,g=0,b=0,n=0
-  for(let oy=-2;oy<=2;oy++)for(let ox=-2;ox<=2;ox++){
+  for(let oy=-5;oy<=5;oy++)for(let ox=-5;ox<=5;ox++){
    const xx=max(0,min(w-1,x+ox)),yy=max(0,min(h-1,y+oy)),k=4*(xx+w*yy)
    r+=source[k];g+=source[k+1];b+=source[k+2];n++
   }
   const k=4*(x+w*y),u=(x+.5)/w,v=(y+.5)/h
-  const localX=u*160-80,localY=v*190-120,m=smoothFeature(localX,localY)*.78
+  const localX=u*160-80,localY=v*190-120,m=smoothFeature(localX,localY)*.96
   data[k]=Math.round(data[k]*(1-m)+r/n*m)
   data[k+1]=Math.round(data[k+1]*(1-m)+g/n*m)
   data[k+2]=Math.round(data[k+2]*(1-m)+b/n*m)
