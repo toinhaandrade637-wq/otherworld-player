@@ -65,8 +65,11 @@ function bodice(c,s){
   const [rx,front,back]=shapeCache.get(y),sn=sin(a),cs=cos(a)
   const fit=easeOut*(1-ease((y-.42)*10))+(is('rugby','linen','stars','stripe','hoodie','studs','vest')?.02*weight(y-.16,.133):0)
   const drape=(.0029*sin(a*14+i*.3+1.9*sin(y*21+a*3))+.002*sin(a*23-24*y+1.3*sin(a*7+23*y)))*(.36+.76*weight(y-.058,.14))
-  const shoulder=.0033*weight(y-.417+.052*abs(sn),.017)
-  const pleat=sin(y*128+4*sn+2*sin(3*a))*.004*weight(y-.094,.082)+sin(y*86+8*sn)*.002*weight(y-.244,.078)
+  const shoulder=((s.alternate||w===2)?.00075:.0033)*weight(y-.417+.052*abs(sn),.017)
+  // Long gravity folds break at the armhole and gather near the waistband.
+  // Cloth at the pressed front and in a lined jacket stays quieter.
+  const seasons=s.alternate||w===2
+  const pleat=seasons?0:sin(y*128+4*sn+2*sin(3*a))*.004*weight(y-.094,.082)+sin(y*86+8*sn)*.002*weight(y-.244,.078)
   const flare=is('plaid')?.023*ease(-y*11):is('lemon')?.028*ease(-y*11)*max(0,cs):0
   const neckline=cs>0&&(w===0||s.alternate)?.022*ease((y-.467)/.088)*cs:0
   const gathers=is('linen','traveller')?.0036*sin(19*a+3*sin(4*a)+2.7*y)*weight(y-.125,.144):0
@@ -111,6 +114,17 @@ function bodice(c,s){
   const long=.0035*cos(14*a+bias)-.002*sin(23*a+1.3*bias)
   const stress=y-.338-.083*(abs(sn)-.51)-.013*sin(2*a+i)
   const cross=(.0049*weight(stress,.015)-.0035*weight(stress+.021,.013))*weight(seam-.04,.164)
+  if(seasons){
+   const panel=abs(sn),volume=is('stripe','studs','hoodie','vest')?1:.74
+   const aim=panel-.565+.385*(y-.31)+.026*sin(19*y+sn*3.4+i)
+   const dart=(.007*weight(aim+.088,.081)-.006*weight(aim,.053)+.005*weight(aim-.138,.087))*weight(y-.247,.139)
+   const drag=y-.105+.114*(panel-.37)+.048*sn+.02*sin(3*sn+i)
+   const press=(.008*weight(drag,.022)-.007*weight(drag-.026,.016)+.0035*weight(drag-.061,.022))*weight(panel-.55,.281)
+   const valley=y-.145-.107*(panel-.63)-.024*sn
+   const crest=(.008*weight(valley,.024)-.005*weight(valley+.024,.016))*weight(panel-.793,.192)
+   const slack=(.007*weight(y-.198,.126)+dart+press+crest)*volume*ease((y-hem)/.068)*ease((.481-y)/.089)
+   pt.x+=sn*slack*.71;pt.z+=cs*slack
+  }
   const relief=((loose?.96:.51)*long+tuck+cross)*fall
   pt.z+=cs*relief
   pt.x+=sn*relief*.37
@@ -137,7 +151,7 @@ function sleeves(c,rig,s,mats){
   }
  }
  for(const {side:d,upper,lower} of rig.arms){
-  const upperEnd=is('rose')?-.251:is('vest')?-.25:is('linen')?-.313:is('plaid')?-.114:bare?-.091:short?-.206:-.357
+  const upperEnd=is('stripe')?-.341:is('rose')?-.251:is('vest')?-.25:is('linen')?-.313:is('plaid')?-.114:bare?-.091:short?-.206:-.357
   // The shoulder joint rotates inside the sleeve crown. Cull the hidden
   // portion of the original sleeveless deltoid, preserving the bicep.
   if((s.w===0||s.alternate)&&!is('daisy')){
@@ -159,7 +173,9 @@ function sleeves(c,rig,s,mats){
     const [f]=spline(up?shapeU:shapeL,y)
     const fullness=is('linen')?.011*ease(-y*7):is('rugby')?(up?.003+.006*ease(-y*10):.006):is('check')?(up?.003+.017*ease(-y*9):.012+.003*cos(y*28)):is('lemon')?(up?.008:.013):robe?(up?.011+.028*ease(-y*4):.024+.028*ease(-y*5)):is('blossom','chinese')?.007:0
     const tuck=weight(y+(up?.286:.109),up?.056:.08)
-    const crease=.0021*sin(a*7+5*y)+tuck*(.0039*sin(156*y+2.4*sin(a))+.003*sin(3.1*a-65*y))
+    const bend=y+(up?.268:.074)+.024*sin(a+.77*d)+.013*sin(3*a+.54)
+    const fold=.0058*weight(bend,.014)-.0039*weight(bend-.018,.009)+.0046*weight(bend+.043,.017)
+    const crease=.0021*sin(a*7+5*y)+tuck*(fold+.0019*sin(3*a-65*y))
     const taper=up?1:1-ease((cuff+.108-y)/.059)
     const loose=is('hoodie','studs','stripe','vest')?(up?.019*ease(-y*8):.019*weight(y+.072,.099)):is('stars')?.006:0
     const puff=is('rose')?(.031+.009*sin(a*11+y*24)+.005*sin(85*y+5*sin(a)))*ease((y+.207)/.099)*ease((.074-y)/.089)
@@ -169,7 +185,8 @@ function sleeves(c,rig,s,mats){
     const drape=(.0038*weight(twist-.283,.176)-.0045*weight(twist,.16)+.0024*sin(11*a+sin(y*11+3*a)))*weight(y+.124,.099)
     const radius=f*fit+fullness+crease+loose+puff+slack+(up?drape:0)
     const shoulder=up?1-.092*ease((y+.176)/.115)-.054*ease((y+.05)/.062)+.105*ease((y-.012)/.038):1
-    const rad=lerp((is('lemon')||rolled?.057:.041)*fit,radius*shoulder,taper)+r
+    const roll=is('stripe')&&up?.013*ease((-y-.309)/.032):0
+    const rad=lerp((is('lemon')||rolled?.057:.041)*fit,radius*shoulder,taper)+r-roll
     // Slope down from the clavicle. The sleeve head turns into the armhole,
     // and falls five centimetres to the outside of the shoulder.
     const h=up&&y>0?y*.511-d*sin(a)*rad*.221*ease(y/.044):y
@@ -193,7 +210,7 @@ function sleeves(c,rig,s,mats){
    // Each rugby band is a section of the same sleeve, with no overlapping
    // stripe shells. Leave a yellow fold over both sides of the elbow hinge.
    if(is('stripe','stars')){
-    const striped=is('stripe'),interval=striped?.098:.0173,phase=striped?.029:.0017
+    const striped=is('stripe'),interval=striped?.098:.0173,phase=striped?(mould===up?.032:.074):.0017
     const offset=mould===up?.475:.158
     for(let j=Math.floor((lo+offset-phase)/interval);j*interval+phase-offset<hi;j++){
      const edge=j*interval+phase-offset
@@ -201,7 +218,7 @@ function sleeves(c,rig,s,mats){
       const mid=edge+interval*(striped?.317:.51)
       const low=max(lo,k?mid:edge),high=min(hi,k?edge+interval:mid)
       if(high-low<1e-7)continue
-      piece.shell(mould,low,high,striped?(k?B:C):(k?C:0xf6f5d9),{n:32,m:Math.ceil((high-low)/.009),shade:ridge})
+      piece.shell(mould,low,high,striped?(k||(mould===up&&(low>.01||low<-.287))?B:C):(k?C:0xf6f5d9),{n:32,m:Math.ceil((high-low)/.009),shade:ridge})
      }
     }
     return
@@ -276,8 +293,8 @@ function sleeves(c,rig,s,mats){
     const tip=(u,v)=>{
      const a=d*(.63+u*1.68)
      const pt=down(a,cuff,.004)
-     const spread=v*(.014+.025*sin(u*PI))
-     return pt.add(V(d*spread,-v*(.023+.037*sin(u*PI)),.002*sin(u*5)))
+     const spread=v*(.009+.016*sin(u*PI))
+     return pt.add(V(d*spread,-v*(.019+.031*sin(u*PI)),.019*v*cos(PI*u)+.007*v*sin(2*PI*u)))
     }
     b.grid(25,11,(u,v)=>tip(d>0?1-u:u,v),0xfcfbfa)
     b.cord(0xf4eeed,.0013,span(27,u=>tip(u,1)),'cloth')
@@ -352,7 +369,7 @@ function tailorTop(c,rig,s,mats){
   pt.x+=sin(a)*.007*sin(f*PI)
   return pt
  }:p
- if(!is('daisy','traveller','director'))shell(topPattern,hem,s.alternate?.545:exposed?neckCut:is('check')?a=>.545-.036*max(0,cos(a))**4:.534,is('stripe')?0xf6f5f4:is('vest','stars')?C:is('daisy')?c.skin:is('check','lemon','director')?C:is('plaid')?0xffffff:B,{
+ if(!is('daisy','traveller','director'))shell(topPattern,hem,s.alternate?.545:exposed?neckCut:is('check')?a=>.504+.005*max(0,cos(a))**4:.534,is('stripe')?0xf6f5f4:is('vest','stars')?C:is('daisy')?c.skin:is('check','lemon','director')?C:is('plaid')?0xffffff:B,{
    n:112,m:70,shade:is('daisy')?undefined:home,kind:is('plaid')?'print':is('daisy')?'skin':leather?'trim':'cloth'})
  function seam(color,r,coords,off=.004,kind='trim',samples=5){
   const points=[]
@@ -803,6 +820,22 @@ export function dress(c,rig){
  if(s.w===0||s.alternate)mats.skin=new T.MeshStandardMaterial({name:'锁骨',vertexColors:true,side:T.DoubleSide,roughness:.64})
  tailorTop(c,rig,s,mats)
  sleeves(c,rig,s,mats)
+ if(s.is('check')){
+  // Seat the ear cups in front of both lapels. Move the hinge and its
+  // housing as one, then let the leads hang back on the tee.
+  const phones=rig.torso.getObjectByName('陈默 · 银边有线耳机')
+  phones?.traverse(o=>{
+   if(!o.isMesh)return
+   const g=o.geometry,p=g.attributes.position
+   for(let j=0;j<p.count;j++){
+    const y=p.getY(j),z=p.getZ(j)
+    const seat=ease((z-.024)/.054)*ease((y-.39)/.085)
+    p.setZ(j,z+.022*seat)
+    p.setY(j,y+.007*seat)
+   }
+   g.computeBoundingSphere()
+  })
+ }
  if((s.w===0||s.alternate)&&!s.is('daisy')){
   const torso=rig.torso
   torso.updateWorldMatrix(true,true)
@@ -880,8 +913,8 @@ function daywear(c,s,b,p,helpers){
    const check=is('check'),polo=is('rugby'),plaid=is('plaid')
    const low=polo?.423:check?.437:plaid?.425:.452
    const tip=polo?.104:check?.128:plaid?.108:.089
-   const inner=polo?.022:check?.051:plaid?.042:.051
-   const offset=check?.027:polo?.012:plaid?.015:.032
+   const inner=polo?.022:check?.067:plaid?.042:.051
+   const offset=check?.015:polo?.012:plaid?.015:.032
    const levels=[
     [0,0,.521,-.089,0,.565,-.082,0,.507,-.121],
     [.28,.055,.526,-.031,.064,.562,-.037,.095,.511,-.057],
@@ -1030,6 +1063,7 @@ function daywear(c,s,b,p,helpers){
    const surface=p(a,y,lerp(-.027,z,opening))
    return [surface.lerp(pt,ease((y-.46)/.049)),shade]
   },skin,true,'skin')
+  return shape
  }
  function pendant(heart){
   const y=heart?.477:.385,d=heart?.018:.096
@@ -1237,7 +1271,7 @@ function daywear(c,s,b,p,helpers){
   band(B,hem,.014,.001,'cloth')
  }
  if(is('daisy')){
-  Vneck([])
+  const body=Vneck([])
   const gather=(a,y,off=0)=>{
    const v=clamp((.236-y)/.414),r=(.007+.007*(1-v))*sin(20*a+sin(a*3+v))+.003*sin(39*a+2*v)
    return V(sin(a)*(.157+.091*v+r+off),y+.005*cos(5*a)*v,cos(a)*(.136+.107*v+r+off))
@@ -1249,9 +1283,25 @@ function daywear(c,s,b,p,helpers){
   shell(p,.393,a=>.414+.004*sin(a*31),B,{n:150,m:5,off:(a,y)=>.015+.005*sin(a*36)})
   for(const d of sides){
    const strap=(u,v)=>{
-    const q=v*PI,ruffle=sin(q*28)*Math.pow(abs(u-.5)*2,2)
-    const x=d*(.119+.049*(u-.5)+.022*sin(q)+.004*ruffle)
-    return V(x,.391+.139*sin(q)+.0045*ruffle,.124*cos(q)+.005*ruffle*cos(q))
+    // Each point is fitted to the shoulder section directly beneath the
+    // seam. The ruffled selvage can lift while the centre stays supported.
+    const q=v*PI,dy=sin(q),dz=cos(q),k=abs(u-.5)*2
+    const ruffle=(.5+.5*cos(29*q+.7*d))*k*k
+    const x=.105+.046*(u-.5)+.006*dy+.0016*ruffle
+    let l=0,h=.177
+    for(let j=0;j<12;j++){
+     const r=(l+h)*.5,y=.399+r*dy,z=-.009+r*dz
+     const [w,front,back,mid]=spline(body,y)
+     if(sq(x/w)+sq((z-mid)/(z>mid?front:back))<1)l=r
+     else h=r
+    }
+    const r=h+.0019+.0026*k*k+.0047*ruffle+.0029*weight(.399+h*dy-.497,.013)+.0027*weight(dy-.57,.18)
+    const pt=V(d*x,.399+r*dy,-.009+r*dz)
+    const topY=.399+.097*dy
+    const seam=p(Math.asin(x/.19)+(v>.5?PI-2*Math.asin(x/.19):0),topY,.016)
+    seam.x=d*x
+    if(v>.5)seam.z=min(seam.z,-.096)
+    return pt.lerp(seam,1-ease(dy/.64))
    }
    grid(18,156,(u,v)=>[strap(u,v),.90+.084*cos(v*PI*28)],B,false,'print')
    for(const u of [.26,.56])cord(dye(B,.81),.00137,span(83,t=>strap(u,t)))
@@ -1288,10 +1338,10 @@ function daywear(c,s,b,p,helpers){
   }
  }
  if(is('check')){
-  const rib=(a,v)=>p(a,lerp(.525,.546,v)-.036*max(0,cos(a))**4,.003+.0013*sin(PI*v))
+  const rib=(a,v)=>p(a,lerp(.484,.505,v)+.004*max(0,cos(a))**4,.0009+.0013*sin(PI*v))
   grid(128,9,(u,v)=>[rib(u*TAU,v),.94+.046*sin(u*TAU*57)],C,true)
   for(const v of [.04,.97])cord(dye(C,.81),.00119,span(108,t=>rib(t*TAU,v)),'cloth')
-  const edge=y=>.211+.064*ease((.118-y)/.239)+.347*ease((y-.435)/.115)
+  const edge=y=>.211+.064*ease((.118-y)/.239)+.459*ease((y-.415)/.115)
   const drape=y=>.012+.019*weight(y-.203,.172)+.013*ease(-y*9)
   grid(136,74,(u,v)=>{
    const y=lerp(-.097-.026*sin(u*PI),.541,v)
@@ -1490,7 +1540,13 @@ function secondLook(c,s,b,p,helpers){
   }
   const swatches=lined?[[low,.129,B],[.129,.161,C],[.161,.227,B],[.227,.259,C],[.259,.325,B],[.325,.357,C],[.357,.423,B],[.423,.455,C],[.455,.539,B]]:[[low,.532,B]]
   for(const [lo,hi,col] of swatches){
-   grid(100,Math.ceil((hi-lo)/.008),(u,v)=>[outer(u,lerp(lo,hi,v)),.958+.052*sin(u*TAU*13)],col)
+   grid(118,Math.ceil((hi-lo)/.0065),(u,v)=>{
+    const y=lerp(lo,hi,v),q=outer(u,y)
+    const edge=min(u,1-u)
+    const lapel=.198*weight(edge,.016)+.126*weight(y-low-.064,.009)
+    const patch=lined?.17*weight(q.x,.074)*weight(y-.316-q.x*.21,.023):0
+    return [q,.978-lapel-patch+.028*sin(u*TAU*13)]
+   },col)
   }
   rib(low,.064,dye(B,.94),.025)
   for(const d of sides){
@@ -1502,12 +1558,16 @@ function secondLook(c,s,b,p,helpers){
     q.z+=.002
     cord(lined?0xbb9c6d:0xb2a19a,.00092,[q,q.clone().add(V(-.0047*d,.0009,.0019))],'metal',4)
    }
-   const start=p((lined?.703:.518)*d,.494,.039)
+   // Attach eyelets to the rolled hood itself. A body-space offset
+   // alone can leave a disconnected drawstring on a side view.
+   const start=hood(d>0?.009:.991,lined?.592:.763)
+   start.z+=.002
    bead(lined?brass:0x87452f,start,.0071,.0071,.004)
    const end=lined?.421:d>0?.252:.298
    const lace=span(31,t=>{
-    const y=lerp(.493,end,t)
-    return p(d*((lined?.671:.518)-(lined?.249:.304)*ease(t*2)+.014*sin(8*t)),y,.043+.006*ease(t*2))
+    const y=lerp(start.y,end,t)
+    const loose=p(d*((lined?.671:.518)-(lined?.249:.304)*ease(t*2)+.014*sin(8*t)),y,.03+.004*ease(t*2))
+    return V(start.x,y,start.z+.003).lerp(loose,ease(t*3.2))
    })
    cord(dye(B,.94),.0036,[start,...lace],'cloth',6)
    bead(dye(B,.73),lace.at(-1),.0052,.0081,.006,'trim')

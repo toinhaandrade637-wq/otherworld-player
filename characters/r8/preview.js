@@ -50,7 +50,7 @@ function skin(o,head,id){
   const t=abs((i+1)*2/w-1)
   return t<.50?2:t<.83?1:t<.9?2:5
  }
- const row=j=>abs(j-h*.54)<11?1:j<h*.59?2:6
+ const row=j=>j<17||abs(j-h*.54)<11||abs(j-h*.235)<h*.079||abs(j-h*.36)<h*.036?1:j<h*.59?2:6
  const ids=grid(o,w,h,faceStep,row)
  if(!ids)return 0
  const {uv:target,position:p}=o.geometry.attributes

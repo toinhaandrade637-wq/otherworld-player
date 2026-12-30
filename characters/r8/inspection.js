@@ -46,7 +46,7 @@ export function inspection(scene,request,selection,webgl){
   <button id="closeTrace" aria-label="关闭轮廓对照" autofocus>×</button>
   <div id="fitLook"></div><h2 id="fitTitle"></h2>
   <div class="seg" id="fitDirection"><button>正面</button><button>侧面</button></div>
-  <div class="seg" id="fitStage"><button>调整前</button><button>第一轮</button><button>第二轮</button></div>
+  <div class="seg" id="fitStage"><button>调整前</button><button>第一轮</button><button>本轮</button></div>
   <div class="fitMetric" aria-live="polite"><div>轮廓重合度<strong id="fitValue"></strong></div><div>平均轮廓宽差<strong id="fitDistance"></strong></div></div>
   <label>定妆图透明度<input id="fitOpacity" type="range" min="0" max="100" value="87"></label>
   <p id="fitCaption"></p><p id="fitNote"></p>

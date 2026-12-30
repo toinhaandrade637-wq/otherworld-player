@@ -1,5 +1,5 @@
 {
-  "version": "R8",
+  "version": "R9",
   "actors": 8,
   "looks": 20,
   "angles": 99,
@@ -13,28 +13,28 @@
       "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
     },
     "index.html": {
-      "bytes": 665715,
-      "sha256": "22b4d9e04550a2806e7f5d6b2870da518e70b8cf18bc4a191b82e6f84f947fad"
+      "bytes": 663900,
+      "sha256": "48cb572a6d08f2bf989af26701135f0eb6ae0c00b139dfb5209e6fac064d01a6"
     },
     "photos-295c4d34f4c9.js": {
-      "bytes": 656600,
-      "sha256": "295c4d34f4c9cd2da3ac0866be692f30e27fb10182c11feb3e620e167134e185"
+      "bytes": 654052,
+      "sha256": "6f3f7c77966f9ae566f5d6550d7298690335b6319d9b3bee0f4f06f682fcda9f"
     },
     "photos-404b5758c84b.js": {
-      "bytes": 639590,
-      "sha256": "404b5758c84b1d2762e8d4436a51f972315657720272c1dd656565067e6544f9"
+      "bytes": 638670,
+      "sha256": "fe98e556a7b5867630ae955950b721abcc25c1d0e1e75286d886fb9418e9de98"
     },
     "photos-4ae8e5417e9e.js": {
-      "bytes": 690832,
-      "sha256": "4ae8e5417e9e04610e5f1dc0059ff224e29d4470ad673036149c0d0ab18ce0a7"
+      "bytes": 688492,
+      "sha256": "adfa0cbd9b37afeb4ef2740e0ad085abe64ac71699e8102b8cff4fa3fac3baff"
     },
     "photos-592e72cb0448.js": {
-      "bytes": 690378,
-      "sha256": "592e72cb04482de35175df0f5f089e86c7be88960196394b8be6556c4dbdd55f"
+      "bytes": 688714,
+      "sha256": "23c4cce4b389190b0b0705703aa847be60f2acf001e706bd579f4e5c8aab997a"
     },
     "photos-733576c45db0.js": {
-      "bytes": 708440,
-      "sha256": "733576c45db072a789e85d0ede9f1bd16bbf590b8d4a028806078ab8751a9cc9"
+      "bytes": 705964,
+      "sha256": "0cdeb92fadd432e4313554b04a78bcc4503362cd6c454282514b02e0638485d0"
     },
     "photos-99d7b500e28c.js": {
       "bytes": 646046,
@@ -57,8 +57,8 @@
       "sha256": "bdd0815d7310b5eddacb4006d99eeca4671cdf706922168387a1eabcb3b371bc"
     },
     "r8/body.js": {
-      "bytes": 33813,
-      "sha256": "0cb3748b491d2c0b62c5953ef0fbe44ba8b98db6d8fb02b419df8518b7d7b547"
+      "bytes": 33180,
+      "sha256": "82734d3cbd78727aa86a3782927bd2e56cbe4bf21df83e4e4770e62f8836e4cb"
     },
     "r8/castGaze.js": {
       "bytes": 6875,
@@ -85,24 +85,24 @@
       "sha256": "4b5c66c1e89315a6bd883900198e8d65875c849e58817b6d7fc6b942aea76995"
     },
     "r8/ensemble.js": {
-      "bytes": 3049,
-      "sha256": "35f235a30a9e7ac8ea9a4b228356380f333232b5012f6177af2d74d194cbb910"
+      "bytes": 3240,
+      "sha256": "a88d77004b017ab6de6517c3e7ce894dcd38b423116213aac757be3c685edbd0"
     },
     "r8/epidermis.js": {
       "bytes": 1443,
       "sha256": "b96559848855c0744035c0e19d200798753d8bb441b29c8355346388076f4d1c"
     },
     "r8/export.js": {
-      "bytes": 9486,
-      "sha256": "ec507f09802b497d02df8c9244583e5d61c904432554930c0bdc10adee387692"
+      "bytes": 10954,
+      "sha256": "01bb11caa729dcf42bdd77677250f8dae0c7a18cef93f470c6780f10c204c29f"
     },
     "r8/eyeOptics.js": {
       "bytes": 4474,
       "sha256": "b0ab8aa1a4ca75cc15796ce766ccb5e1d0b869484d524327b1db3160b4e4de40"
     },
     "r8/face.js": {
-      "bytes": 9534,
-      "sha256": "916db51bbdd06aded389d4cc5523813795a0c6f78ddc7f687858a86906d18ef2"
+      "bytes": 12463,
+      "sha256": "5f636a15151f21e41fe0044d0a6acf6172106b1763c97c735aaf995446834ecc"
     },
     "r8/faceSamples.js": {
       "bytes": 4983,
@@ -137,12 +137,12 @@
       "sha256": "56d057eeca8a247b5779613c317946f91656925f95c6489aa8831d8f15cd6463"
     },
     "r8/inspection.js": {
-      "bytes": 5117,
-      "sha256": "ca02243831345c7c933688b3996a6d200f96d97c0a1f6954eea7ae6c4ebc817d"
+      "bytes": 5114,
+      "sha256": "d701d8e5bcad9c74eaa4f70b39b3a8f44bc5b5db0faad8625ed10105cdce5b19"
     },
     "r8/interaction.js": {
-      "bytes": 7368,
-      "sha256": "467e5fee23d10a5de39c2d994da2ecdf847f8a61edf42cfb1a75d477e100178b"
+      "bytes": 7369,
+      "sha256": "df1f286151096779996d4de93ab13f1657076a948d0b4784b5cdfd1f42353fd7"
     },
     "r8/layout.js": {
       "bytes": 6586,
@@ -153,8 +153,8 @@
       "sha256": "d348c2387abe70b2f67b730e9587493a339a4fa442c20fd2e85f32ce6f91d91a"
     },
     "r8/linFace.js": {
-      "bytes": 8585,
-      "sha256": "11fe4ed47baa54b02c60155f9d6948c9171698bea5b05a645648d3df4b063be4"
+      "bytes": 8872,
+      "sha256": "5dae59936c57da2ddc179de831a04e647a8908e75ca90b1209ad27b2f5e1a8c5"
     },
     "r8/linHairFlow.js": {
       "bytes": 27768,
@@ -177,40 +177,40 @@
       "sha256": "2059c11b17ab02a6d820d3bdc15b4122f364c284c7309923d68b2107633ae085"
     },
     "r8/main.js": {
-      "bytes": 26160,
-      "sha256": "5a6540443d9ccb63d2c57dd3796d27ad25ca79299a615046b28c5e02f2bda2b0"
+      "bytes": 27972,
+      "sha256": "9e6891c40dae59de1c7ce98e87d95901de9a2f2307fb6909eb0cb34a209c1c29"
     },
     "r8/mirror.js": {
       "bytes": 8596,
       "sha256": "0db1e4f16d58b61796b9e89150edbdf767ee838fe61c049ee7e755d464f6feb5"
     },
     "r8/neck.js": {
-      "bytes": 5965,
-      "sha256": "e55f72fcf9efb69242e9ede5e4a7993dc5aa5abb7223713d17d50a5d038a4c58"
+      "bytes": 10520,
+      "sha256": "0bf756e4d8fcfd1f85c428a806c747671da15f1e0506ba28b7c033a8326650a5"
     },
     "r8/portraitFit.js": {
       "bytes": 799,
       "sha256": "b196ca75124d426c1bc3562d897eb94aca9dbcba8db92ce20a1768dea1e0bb3a"
     },
     "r8/preview.js": {
-      "bytes": 4436,
-      "sha256": "927c4f140068ec22bf2a31d07c5cb979a0408c1f83eed92dcd06cbb5420ab5fe"
+      "bytes": 4485,
+      "sha256": "423d605c4287d00d92887c6358f66af42680e0cc4aaa5e9ca2f54bf856432b80"
     },
     "r8/raster.js": {
       "bytes": 18729,
       "sha256": "192354ff0bd67ccd3890efcf737f1f0fbb9287478bd3922b881c570def8c30a5"
     },
     "r8/retro.js": {
-      "bytes": 18349,
-      "sha256": "87069ec2d171047a193954d165adf8a01f1634ffaeff657ceb4111de5ca35137"
+      "bytes": 18868,
+      "sha256": "3d1ca232afccbdef55d6db8b4a8ce9c00d5baa834a5724e7b59db6224355eab5"
     },
     "r8/score.js": {
       "bytes": 15848,
       "sha256": "2c42065efaab3db565394483710731d59649cfb8609ff5033afeb7b8fbdd10fe"
     },
     "r8/shared.js": {
-      "bytes": 3676,
-      "sha256": "c48508850eb36a7b11ebb38966148746001f5231434a2f5831ad8b25a3d5717a"
+      "bytes": 3694,
+      "sha256": "90b83a536a89d8f0d81b121d2dbd023eba1e1ed058fa35816a1eaf2ff50b6d03"
     },
     "r8/shirtYarn.js": {
       "bytes": 11439,
@@ -221,8 +221,8 @@
       "sha256": "c10072c72f28bd3f1aaeb5ea710a92eeb586ddcb2dfdcf05973401d7e4943710"
     },
     "r8/skinContours.js": {
-      "bytes": 6700,
-      "sha256": "d6b246665aa43ab58de3ecd27d5cee0e2992d5d09e5c7affbb9cacbf988ab77f"
+      "bytes": 7510,
+      "sha256": "4535b1a519638d36a91120d4914c14c39581078827a58b50766dd7c5861045de"
     },
     "r8/softHands.js": {
       "bytes": 1981,
@@ -233,8 +233,8 @@
       "sha256": "8d9a9cd924fce3f903d7ba64c5faafbdfc5e3d1e60f623ddc75531485817066d"
     },
     "r8/software.js": {
-      "bytes": 11413,
-      "sha256": "f71d5830f2cb0395b177e3126f2f964650045d6f3e493c2a29623c2d1aea8e49"
+      "bytes": 11604,
+      "sha256": "6fac70d5f6537e22b814010483fa6a5e189a845a8c6a08f4d96f323c99c0ee4e"
     },
     "r8/structures.js": {
       "bytes": 82076,
@@ -245,8 +245,8 @@
       "sha256": "9dc62f0b4507d188fa7ecc99b87208f5246fd66a78fa7a7f1dafb05407ffe570"
     },
     "r8/tailor.js": {
-      "bytes": 10296,
-      "sha256": "aa8d0caea6cc9b430113337b2bc71396ebe89dca9a11315c635b1ed4f791088f"
+      "bytes": 11270,
+      "sha256": "88d7b665a9dfab78767d95bdfbb044592ca90a4128a9e7e1ecd0363a6a67f778"
     },
     "r8/textures/a-ye-face-albedo.js": {
       "bytes": 262957,
@@ -289,12 +289,12 @@
       "sha256": "05ddc5c1d693b69daacc542f2926e3bae953c8cc8087627dba6d40fe3bf52970"
     },
     "r8/tissue.js": {
-      "bytes": 14681,
-      "sha256": "ac9055c207373aede4ae828aa6e8aba14842b422688833982fb376190067eb0e"
+      "bytes": 14724,
+      "sha256": "5066ce33209454e7e64cbc75897f33d13d0952ba984e9dc971ec92245a6047cf"
     },
     "r8/traces.js": {
-      "bytes": 187716,
-      "sha256": "65e8003135c5dc72fe4e3851a6491736a3a7959853c13333d50fb8863ae22aa9"
+      "bytes": 227034,
+      "sha256": "e4905ffbb5316238b17800ad7672211f5f84dcd58b0f61bf1a3b12becf3baf98"
     },
     "r8/valley.js": {
       "bytes": 37140,
@@ -305,12 +305,36 @@
       "sha256": "5f3491029d2549af8d1e20e81f71beb5005d977f0e497379df6e8cfd4d4a5976"
     },
     "r8/wardrobe.js": {
-      "bytes": 76665,
-      "sha256": "1bf7bdeae0ab1a8ac3b2185d22480489ccb5c7216f6a1896ea79e59d469b1046"
+      "bytes": 79566,
+      "sha256": "f473291fd342fdea0e85ba11f9045c5cfdf05a7e23e376f0ea2c142dcd593b02"
     },
     "r8/yarn.js": {
       "bytes": 28640,
       "sha256": "7ca8a9c6fdb6e3aaee09b87f5d8f537cea1098d0437ba04a75d0032cb8a7cb11"
+    },
+    "r8/armCage.js": {
+      "bytes": 107805,
+      "sha256": "cabe70a9fd7214c6a050ad2ad1bb0ea2c9a64780e745f643b427e0c794cbf1f9"
+    },
+    "r8/armSkin.js": {
+      "bytes": 11137,
+      "sha256": "e8cea61d8a0d5fd600c647f65965be16d21a6b8fff4d853848fbc3c4caec9e94"
+    },
+    "r8/checkSkin.js": {
+      "bytes": 5019,
+      "sha256": "3c4239e7b0f2a074d1f247756dfeba6a56dc6519857bc64217c9e10d5c143b2a"
+    },
+    "r8/drape.js": {
+      "bytes": 5963,
+      "sha256": "bc3de32fcf3ba2d411ad60d29599fe22ff815c4a6f68adf8f71ff95501c73afe"
+    },
+    "r8/nape.js": {
+      "bytes": 14198,
+      "sha256": "d9d350afb80c6edd24e248049dd1d48b0d1c73c7d2377b9729fec7caf909b059"
+    },
+    "r8/profile.js": {
+      "bytes": 6693,
+      "sha256": "6e60d6c197d9ee405807e5e17722934aaad47024634b9a0838816cdb06baac15"
     }
   }
 }

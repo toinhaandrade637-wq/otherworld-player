@@ -1,3 +1,6 @@
+import {fitDrape} from './drape.js'
+import {skinArms} from './armSkin.js'
+import {fitNape} from './nape.js'
 import {softHands} from './softHands.js'
 import {cut,fitLegs} from './silhouette.js'
 import {fitNeck} from './neck.js'
@@ -36,15 +39,18 @@ export function performer(id=0,world=0){
   const [width,height]=[[1.022,.984],[1.009,.978],[1,1.008],[1,.976],[.988,1],[1.029,.983],[1.016,.994],[.994,.996]][id]
   hair.scale.x*=width;hair.scale.y*=height
  }
+ fitNape(hair,c)
  const cloth=id===0&&world===0?linShirt(c,rig):dress(c,rig)
+ fitDrape(c,rig)
  fitNeck(rig.torso,c)
+ const deform=skinArms(c,rig)
  rig.root.name=c.name
  let disposed=false
  function pose(t,action='idle'){
   if(disposed)return
   rig.root.parent?.updateWorldMatrix(true,false)
   rig.pose(t,action);secondary(t,action);eyes(t,action);hair?.userData?.follow?.();if(cloth)cloth(t,action)
-  rig.root.updateMatrixWorld(true)
+  rig.root.updateMatrixWorld(true);deform()
  }
  function dispose(){
   if(disposed)return
@@ -61,20 +67,20 @@ export function performer(id=0,world=0){
   rig.root.removeFromParent()
  }
  pose(0)
- return {...rig,pose,dispose,c}
+ return {...rig,pose,deform,dispose,c}
 }
 export function lights(scene){
- scene.add(new T.HemisphereLight(0xf1f6ff,0xeed4c5,1.24))
+ scene.add(new T.HemisphereLight(0xf1f6ff,0xeed4c5,.913))
  function lamp(color,p,power){
   const o=new T.DirectionalLight(color,power)
   o.position.set(...p);o.target.position.y=1.33
   scene.add(o,o.target);return o
  }
- const key=lamp(0xfff5ec,[-2.71,3.65,4.1],1.37)
+ const key=lamp(0xfff5ec,[-3.24,3.95,3.85],1.71)
  key.castShadow=true;key.shadow.mapSize.set(1536,1536)
  Object.assign(key.shadow.camera,{left:-1.15,right:1.15,top:1.2,bottom:-1.7,near:.5,far:9})
  key.shadow.normalBias=.00144;key.shadow.bias=-.00043;key.shadow.radius=3
- lamp(0xcedfff,[3,2,1.5],.455)
- lamp(0xfff6eb,[2.3,3.7,-3.6],2.42)
+ lamp(0xcedfff,[3,2.2,1.3],.359)
+ lamp(0xfff6eb,[2.3,3.7,-3.6],1.91)
  return key
 }

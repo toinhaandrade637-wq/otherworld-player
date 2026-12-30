@@ -93,7 +93,7 @@ export function software(canvas){
   const glowR=e?em*e.r:0,glowG=e?em*e.g:0,glowB=e?em*e.b:0
   const metal=material.metalness||0,rough=material.roughness??1,shine=.027+.35*metal+.044*(1-rough)
   const mat=texture?.m,fill=vectors[1],rim=vectors[2]
-  const fixed=material.isMeshBasicMaterial,dermis=material.name?.includes('肤色')&&!material.name?.includes('锁骨')
+  const fixed=material.isMeshBasicMaterial,cervical=material.name?.includes('颈肩')&&material.name?.includes('肤色'),dermis=cervical||material.name?.includes('肤色')&&!material.name?.includes('锁骨')
   for(let i=0,k=0,j=0;i<count;i++,k+=stride,j+=3){
    const x=p[j],y=p[j+1],z=p[j+2]
    const d=-(m[2]*x+m[6]*y+m[10]*z+m[14])
@@ -119,12 +119,13 @@ export function software(canvas){
     const h2=h*h,h4=h2*h2,h8=h4*h4
     const glint=dermis?h8*h8*h8*.021:h8*(rough>.52?1:h8*h8)*shine
     const base=(dermis?.358:.335)+.033*ny*q
+    const pigmentR=cervical?R:1,pigmentG=cervical?G:1,pigmentB=cervical?B:1
     R=R*(base+key+.69*soft+edge)+glint
     G=G*(base*.935+key*.91+.79*soft+edge*.92)+glint*.96
     B=B*(base*.89+key*.859+soft+edge*.83)+glint*.92
     if(dermis){
      const spill=(.738+.08*ny*q+.112*nz*q)
-     R=R*.69+.31*spill;G=G*.76+.216*spill;B=B*.79+.182*spill
+     R=R*.69+.31*spill*pigmentR;G=G*.76+.216*spill*pigmentG;B=B*.79+.182*spill*pigmentB
     }
    }
    v[k+5]=R+glowR;v[k+6]=G+glowG;v[k+7]=B+glowB

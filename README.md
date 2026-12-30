@@ -8,7 +8,7 @@
 
 ## 场景与资产入口
 
-- [人物 · 八人定妆与三维试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [场景调用与测试](characters/README.md) · [角色资产清单](characters/assets.json)。R8 在制，入口与场景并列，紧接最后一个场景。
+- [人物 · 八人定妆与三维试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [场景调用与测试](characters/README.md) · [角色资产清单](characters/assets.json) · [建模复盘](characters/LESSONS.md)。R9 在制，入口与场景并列，紧接最后一个场景。
 
 - [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
 - [EP01 巨人住宅 · 三厘米视角](episodes/ep01/index.html) · [19 个实景镜头与新旧对比](episodes/ep01/v6/review.html) · [路线、交互和验收范围](episodes/ep01/README.md) · [资产清单](episodes/ep01/v6/asset-manifest.json) · [校验值](episodes/ep01/v6/SHA256SUMS)

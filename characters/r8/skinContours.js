@@ -63,7 +63,14 @@ export function mandible(x,y,z,female,id,pigment){
  const returnCurve=submental*smooth((18-dist)/31)
  const shade=1-(id===0?.197:.115)*returnCurve
  pigment.multiplyScalar(shade)
- return y-ramus-(5.15+2.03*side)*returnCurve
+ // Roll the underside up toward the throat. Pull the lateral underside
+ // off the chin plane so there is no flat platform in a profile view.
+ const tuck=smooth((-y-63)/43)
+ const slope=8.38*smooth((72-z)/64)+2.3*smooth((abs(x)-4)/29)
+ // A continuous submental curve. The widest part at the transition
+ // between the mental pad and throat used to collapse onto one pole.
+ const underside=smooth((-y-92)/20)*(1.54-1.54*g((z-60)/16))
+ return y-ramus-(2.73+1.42*side)*returnCurve+tuck*slope+underside
 }
 // Distribute the last 20 mm of the chart over the temporal surface.
 // A clamped one-pixel column would extrude horizontal streaks at yaw.
@@ -95,7 +102,12 @@ export function pinna(u,r,sign,id,female,envelope,Color){
  const concha=g((dx+.058)/.265)*g((dy+.14)/.362)
  const tragus=g((dx+.45)/.155)*g((dy+.18)/.217)
  const lobe=g((dx+.22)/.43)*g((dy+.68)/.224)
- const ridge=2.51*helix+1.57*anti-1.81*concha+1.67*tragus+1.77*lobe
+ // The superior and inferior crura separate around the triangular fossa.
+ const fork=g((dx-.12+dy*.89)/.094)*g((dy-.45)/.29)
+ const floor=g((dy-.16+.06*dx)/.094)*g((dx+.225)/.36)
+ const canal=g((dx+.289)/.169)*g((dy+.168)/.14)
+ const notch=g((dx+.24)/.18)*g((dy+.425)/.119)
+ const ridge=3*helix+2.07*anti-2.01*concha+2.18*tragus+1.35*lobe+1.25*fork+.99*floor-1.07*canal-1.04*notch
  const flare=(female?4.86:5.16)*(1+.82*dx)*(1-.48*dy*dy)+ridge
  // The earlobe feathers into the cheek on the front edge. The rolled
  // return belongs to the free helix only, not the attached preauricle.
@@ -104,7 +116,7 @@ export function pinna(u,r,sign,id,female,envelope,Color){
  const roll=smooth((r-.71-.174*rolled)/(.29-.174*rolled))
  const x=sign*(base+lift*(1-roll)-roll*(.31+2.29*rolled))
  const tone=[1.05,1.26,1.14,1.04,.97,1,1.17,1.075][id]
- const shade=tone*(1+.067*helix+.032*dy-.14*concha+.063*lobe-.061*roll)
+ const shade=tone*(1+.089*helix+.032*dy-.21*concha+.06*lobe-.043*roll-.31*canal+.062*floor+.075*fork-.14*notch)
  return [x,y,z,new Color(1.09,1.033,1.025).multiplyScalar(shade),.5+.433*dx,.5+.439*dy]
 }
 

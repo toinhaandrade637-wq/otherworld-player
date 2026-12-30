@@ -1,3 +1,4 @@
+import {bite} from './profile.js'
 import {dermis} from './epidermis.js'
 // Face coordinates in millimetres. All strains are evaluated from the bind
 // pose so that releasing a grab or seeking on the time line is reversible.
@@ -145,7 +146,7 @@ export function tissue(root,id){
  // Apply only the normal DELTA of the coarse mesh to retain those details.
  const normal=g.attributes.normal, restNormal=normal.array.slice()
  let bindNormal=null
- const weights=[],yLip=lipY[id],width=span[id],tint={value:new T.Vector3(0,0,yLip)}
+ const weights=[],yLip=lipY[id]-bite(id),width=span[id],tint={value:new T.Vector3(0,0,yLip)}
  // A stable local coordinate field keeps the sweat and blush attached
  // to the moving subject instead of swimming over the surface.
  const granules=dermis(id)

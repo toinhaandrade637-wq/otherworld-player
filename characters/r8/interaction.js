@@ -12,7 +12,7 @@ export function interaction(stage,scene,key,redraw,software=false){
  const clamp=T.MathUtils.clamp
  const lamps=scene.children.filter(o=>o.isDirectionalLight||o.isHemisphereLight)
  const presets=[
-  ['柔光',0xfff5ec,[-2.71,3.65,4.1],[1.24,1.37,.455,2.42]],
+  ['柔光',0xfff5ec,[-3.24,3.95,3.85],[.913,1.71,.359,1.91]],
   ['斜阳',0xffd3a4,[4.1,3.2,1.7],[.78,2.17,.27,1.95]],
   ['冷光',0xc2deff,[-3.5,2.8,2.7],[.92,1.83,.4,2.22]]
  ]

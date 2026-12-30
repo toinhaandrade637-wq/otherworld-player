@@ -20,17 +20,18 @@ function neck(c,base,m){
  seal(g)
 }
 // Solve in the handle frame: the cylinder axis is local Y. Test the actual
-// rigid phalanx surfaces against the barrel, allowing 0.46 mm pad compression.
+// registered pad samples against the barrel, allowing 0.23 mm pad compression.
 // Reading local matrices keeps this independent of camera and frame history.
 function closeGrip(gauge,fingers,thumb,distal){
+ if(!distal.contactSamples)return
  const mount=gauge.parent
  mount.updateMatrix();gauge.updateMatrix()
  const carry=mount===thumb.parent
  const palm=carry?new T.Matrix4().makeRotationX(PI/2).multiply(gauge.matrix.clone().invert()):
   new T.Matrix4().multiplyMatrices(mount.matrix,gauge.matrix).invert()
- const limit=((gauge.userData.handleRadius||.0175)-.00046)**2
+ const limit=((gauge.userData.handleRadius||.0175)-.00023)**2
  function contact(parent,joint,lo,hi,child){
-  const model=new T.Matrix4(),samples=(child||joint).children
+  const model=new T.Matrix4(),xyz=(child||joint).contactSamples
   if(child)child.updateMatrix()
   for(let pass=0;pass<11;pass++){
    const angle=(lo+hi)*.5
@@ -39,15 +40,11 @@ function closeGrip(gauge,fingers,thumb,distal){
    if(child)model.multiply(child.matrix)
    const a=model.elements
    let minimum=Infinity
-   for(const mesh of samples){
-    if(!mesh.isMesh)continue
-    const xyz=mesh.geometry.attributes.position.array
     for(let j=0;j<xyz.length;j+=3){
      const x=xyz[j]*a[0]+xyz[j+1]*a[4]+xyz[j+2]*a[8]+a[12]
      const z=xyz[j]*a[2]+xyz[j+1]*a[6]+xyz[j+2]*a[10]+a[14]
      minimum=min(minimum,x*x+z*z)
     }
-   }
    // The opposed thumb rotates in the opposite direction.
    if(child?minimum<limit:minimum>=limit)lo=angle
    else hi=angle
@@ -62,96 +59,22 @@ function closeGrip(gauge,fingers,thumb,distal){
  contact(palm,thumb,.64,.97,distal)
 }
 function handModel(c,p,s,m){
- const derm=m(c.skin,.64),nails=m(new T.Color(c.skin).lerp(new T.Color(0xf4c1b5),.36).getHex(),.38)
  const inward=-s
- const hill=(x,w)=>Math.exp(-((x/w)**2))
- // Warm the high-contact pads and knuckles without painting seams over
- // the joints. Values are baked into the same surface as the skin.
- function warm(mesh,mask){
-  const {position:v,color:a}=mesh.geometry.attributes
-  for(let j=0;j<v.count;j++){
-   const q=mask(v.getX(j),v.getY(j),v.getZ(j))
-   a.setXYZ(j,a.getX(j)*(1+.046*q),a.getY(j)*(1-.087*q),a.getZ(j)*(1-.069*q))
-  }
- }
  const starts=[.086,.0895,.085,.078],axes=[.031,.0101,-.0111,-.0309]
- // Continuous metacarpal surface. The dorsal tendons rise from the skin
- // as the hand narrows towards the wrist. Scallop each web at its own depth.
- const palm=loft(p,derm,[
-  [-.102,.003,.035,.002],[-.097,.0076,.04,.002],[-.089,.0117,.041,.002],
-  [-.082,.014,.042,.001],[-.072,.0156,.043],[-.062,.0164,.043],
-  [-.045,.0175,.041,.001],[-.033,.0188,.038,.001],[-.022,.0194,.035],
-  [-.012,.02,.0328],[-.002,.021,.031],[.008,.021,.03],[.016,.0195,.027],[.022,.014,.022]
- ],52,{power:.78,steps:3,warp:(v,x,z)=>{
-  const y=v[1],d=-x*inward,reach=clamp((-y-.003)/.077)
-  if(d>0){
-   let ridge=0
-   for(let k=0;k<4;k++){
-    const u=v[2]-axes[k]*(.49+.51*reach)
-    ridge+=.00147*hill(u,.0039)*hill(y+.049,.026)+.0035*hill(u,.0087)*hill(y+starts[k]-.004,.012)
-   }
-   v[0]+=s*d*(ridge+.0015*hill(y+.049,.05))
-  }else{
-   // Thenar and hypothenar pads flank the central crease. Keep the distal
-   // palm recessed for the barrel of the grip.
-   const hollow=.0046*hill(z,.36)*hill(y+.044,.023)
-   const pad=.009*hill(z-.55,.34)*hill(y+.03,.022)+.003*hill(z+.54,.35)*hill(y+.045,.028)
-   const crease=hill(y+.066+.01*z,.0016)+hill(y+.045-.014*z,.0018)
-   v[0]+=inward*(-d)*(pad-hollow-.00076*crease+.00351*hill(y+.079,.011))
-   v[3]*=1-.067*crease-.046*hill(z,.37)
-  }
-  v[1]+=(.01*hill(z+.94,.43)+.003*hill(z-.9,.6))*clamp((-y-.069)/.029)
-  v[3]*=1-.095*clamp((-y-.085)/.017)-.047*hill(y+.008,.003)
- }})
- warm(palm,(x,y,z)=>.86*hill(y+.078,.019)+.44*hill(y+.032,.022)*hill(z-.021,.015))
- // Short curved nail plates, bevelled towards the free edge and cuticle.
- function nail(g,r,L,thumb=false){
-  const plate=loft(g,nails,[[-.871*L,.058*r,.32*r,0,0,1.15],[-.798*L,.097*r,.551*r,0,0,1.09],[-.551*L,.106*r,.603*r],[-.36*L,.077*r,.54*r],[-.29*L,.045*r,.314*r,0,0,.94]],14,{power:.85,warp:(v,x,z)=>{
-   v[0]+=r*(.899-.135*z*z-.19*hill(v[1]+.938*L,.192*L))
-  }})
-  if(thumb)plate.rotation.y=-PI*.5
-  else if(s<0)plate.rotation.y=PI
- }
  const finger=[]
  for(let k=0;k<4;k++){
-  const radius=[.01065,.0107,.01,.0089][k]
   const start=starts[k],z=axes[k]
   const lengths=[[.038,.026,.02],[.041,.028,.021],[.039,.026,.019],[.031,.02,.017]][k]
   let parent=p
   const row=[]
   for(let j=0;j<3;j++){
    const g=group(parent,'finger '+k+' / '+j,0,j?-lengths[j-1]:-start,j?0:z)
-   const r=radius*(1-j*.069),L=lengths[j]
-   const rows=j===2?[[-L,.181],[-L+.0012,.557],[-L+.0035,.836],[-L*.576,.955],[-.006,.936],[-.002,.949],[.001,.923],[.004,.82],[.007,.462]]:[[-L-.007,.481],[-L-.004,.822],[-L-.001,.966],[-L+.002,1],[-L+.006,.953],[-L*.54,.92],[-.006,.986],[-.003,1],[.001,.989],[.004,.88],[.007,.575]]
-   const digit=loft(g,derm,rows.map(([y,f])=>[y,r*f,r*f*.955]),16,{warp:(v,x,z)=>{
-    const y=v[1],front=x*inward
-    const cut=hill(y+L-.003,.0011)+.75*hill(y+.002,.0012)
-    if(j===0){
-     const web=hill(y+.004,.012)
-     if(front<0)v[0]+=s*.0038*web*(-front)
-     v[2]*=1+.084*web
-    }
-    if(j===2){
-     v[0]+=inward*.0011*hill(y+L*.65,L*.33)
-     if(front<0)v[0]+=inward*.0004*hill(y+L*.6,.005)
-    }
-    if(front>0)v[0]-=inward*.00053*cut*front
-    v[3]*=1-.082*cut*max(0,front)-.081*z*z
-   }})
-   warm(digit,(x,y)=>.73*hill(y+.001,.004)+.64*hill(y+L,j===2?.011:.005))
-   if(j===2)nail(g,r,L)
-   seal(g)
    row.push(g);parent=g
   }
   finger.push(row)
  }
  const thumb=group(p,'thumb',inward*.013,-.018,.026)
- loft(thumb,derm,[[-.052,.003,.004],[-.048,.01,.011],[-.044,.0125,.0126],[-.037,.0126,.0128],[-.03,.014,.014],[-.019,.016,.016],[-.011,.0165,.016],[.002,.014,.012],[.01,.009,.009],[.015,.005,.004]],24)
  const last=group(thumb,'thumb distal',0,-.043,0)
- const tip=loft(last,derm,[[-.03,.003,.004],[-.028,.007,.008],[-.024,.01,.011],[-.019,.0115,.0114],[-.012,.0117,.0115],[-.006,.011,.011],[0,.012,.012],[.005,.01,.01],[.009,.006,.006]],20,{warp:(v,x,z)=>{v[2]-=.0012*hill(v[1]+.02,.009)}})
- warm(tip,(x,y)=>.67*hill(y+.024,.012))
- nail(last,.0118,.03,true)
- seal(last);seal(thumb);seal(p)
  const size=c.female?.921:c.id===4?1.062:1
  p.scale.setScalar(size)
  // Flexion in radians for a 35 mm cylinder. Each digit has a different
@@ -225,7 +148,7 @@ function limbSkin(c,arm,m){
 function wristwear(c,arm,m){
  const band=group(arm.lower,c.id===7?'old silver watch':'wrist instrument',0,-.229,0)
  const size=c.female?.91:c.id===4?1.1:1
- band.scale.set(size,1,size)
+ band.scale.set(.869*size,.91,.9*size)
  const nickel=m(c.id===7?0xaa9e87:0xb6c2c6,.39,.59),banding=m(0x242428,.53,.14),screen=m(0x1a1d23,.28,.30)
  if(c.id===7){
   loft(band,m(0x77716c,.43,.61),[[-.013,.03,.037],[.013,.03,.037]],28)
@@ -255,7 +178,7 @@ function wristwear(c,arm,m){
  const ink=m(hue,.36,.17)
  ink.emissive.set(hue);ink.emissiveIntensity=.37
  const shell=c.world===0?m(0x928566,.42,.56):nickel
- loft(band,banding,[[-.023,.027,.035],[-.02,.031,.038],[.02,.031,.038],[.023,.027,.035]],32)
+ loft(band,banding,[[-.023,.025,.033],[-.023,.0285,.0368],[-.02,.031,.038],[.02,.031,.038],[.023,.029,.037],[.023,.026,.034]],32)
  for(const sign of [-1,1]){
   const y=sign*.019
   loft(band,shell,[[y-.002,.032,.039],[y+.002,.032,.039]],32)
@@ -527,7 +450,7 @@ export function buildBody(c){
  root.scale.setScalar(c.height/1.76)
  const torso=group(root,'torso',0,.94,0),head=group(torso,'head',0,.68,.018)
  neck(c,torso,m)
- const moveWaist=hips(c,group(torso,'waist'),m)
+ const waist=group(torso,'waist'),moveWaist=hips(c,waist,m)
  const station=c.id===6&&c.station,home=c.id===7&&c.homecoming
  const arms=[],legs=[],book=c.id===6&&!station?register(torso,m):null
  const shoulder=c.female?.171:c.id===4?.203:.192
@@ -545,7 +468,11 @@ export function buildBody(c){
   const calf=group(thigh,name+' knee',0,-legA,0)
   const foot=group(calf,name+' ankle',0,-legB,0)
   const leg={upper:thigh,lower:calf,foot,side}
-  lower(c,leg,m);legs.push(leg)
+  lower(c,leg,m)
+  // Use the constructed outsole, including the rounded foam lugs.
+  const centre=foot.getWorldPosition(V())
+  leg.sole=(centre.y-new T.Box3().setFromObject(foot,true).min.y)/root.scale.y
+  legs.push(leg)
  }
  const hand=arms[0].hand,bag=book?satchel(hand,m):null
  const keys=station?stationKeys(hand,m):null,sticks=home?chopsticks(hand,m):null
@@ -564,19 +491,42 @@ export function buildBody(c){
   const breath=sin((1.56+.065*i)*t+i*.81)*.0025*relaxed
   const ease=sin(.97*t+i*2.1)*relaxed
   const lean=[.015,.007,.036,.07,.083,.031,0,.042][i]
+  // Signed support side, shoulder droop, wrist lead, head inclination.
+  // These are performance choices, independent of which costume is visible.
+  const idle=action==='idle'
+  // Match the planted leg of each costume reference. Carrying the case
+  // needs more right-hip counterweight than a hands-in-pockets fitting.
+  const support=house?[.28,.21,-.77,.68,.56,-.44][i]:[.24,.93,-.87,.42,.87,-.89,.87,-.46][i]
+  const load=idle?support+.095*ease:walk?-sin(phase-.11):0
+  const tension=[.74,.93,.86,.65,1,.88,.52,.66][i]
+  const inhale=breath*400
   const wind=walk?.032:0
-  const weight=walk?.022*cos(phase-.86):(house?[.003,.002,-.014,.012,.008,-.008][i]:[.003,.017,-.015,.007,.015,-.017,0,-.008][i])+.0045*ease
+  const weight=walk?.031*load:idle?load*(i===6?.032:pocket?.014:.016):(house?[.003,.002,-.014,.012,.008,-.008][i]:[.003,.017,-.015,.007,.015,-.017,0,-.008][i])+.0045*ease
   const narrow=retro&&(i===0||i===3||i===5)||w===0&&(i===1||i===3)||skirt(c)||w===6||house&&(i===3||i===5)
   const pace=narrow?.146:.238
-  const bob=walk?.022-.016*cos(2*phase+PI):0
+  const bob=walk?(narrow?.015+.009*cos(2*phase-.14):.029+.022*cos(2*phase-.14)):0
   const orientation=[.005,.031,-.042,-.024,.048,-.048,0,.028][i]
-  torso.position.set(weight,.94+breath-bob,0)
-  const yaw=orientation+(walk?.079*sin(phase):.012*ease)+(watch?-.089:point?.174:grip?.094:0)
-  torso.rotation.set(lean+wind+breath*2,yaw,-weight*.29,'YXZ')
-  head.rotation.set(-.76*lean-wind+(watch?.422:grip?.175:.012*ease),-yaw*.78+.018*ease+(point?.155:watch?-.079:0),weight*.16,'YXZ')
+  torso.position.set(weight,.94+(idle?0:breath)-bob,0)
+  const yaw=orientation+(walk?-.069*cos(phase-.12):.012*ease)+(watch?-.089:point?.174:grip?.094:0)
+  const roll=idle?-.009*load+.0025*inhale:walk?-.027*load:-weight*.29
+  const twist=walk?.125*cos(phase-.12):idle?-.42*orientation:0
+  // The loaded hip lifts as the shoulder lowers. Counterbalance the trunk
+  // instead of moving the entire figure as one rigid pendulum.
+  waist.rotation.set(0,twist,(idle?.018:walk?.026:0)*load-roll*(idle||walk?1:0),'YXZ')
+  torso.rotation.set(lean+wind+breath*(idle?1.52:2),yaw,roll,'YXZ')
+  const headTilt=idle?[.011,-.012,-.018,.006,.014,-.01,.003,-.008][i]:0
+  head.rotation.set(-.76*lean-wind+(watch?.422:grip?.175:.012*ease)+(idle?.0024*inhale:0),-yaw*.78+.018*ease+(point?.155:watch?-.079:0),idle||walk?-.72*roll+headTilt:weight*.16,'YXZ')
   const basis=torso.quaternion
   const local=v=>v.clone().applyQuaternion(basis).add(torso.position)
   const eyes=local(head.position)
+  // In a transversely fitted costume the parent transform is not a pure
+  // rotation. Pull the ground normal back with the transpose of the parent
+  // transform, so the whole supporting sole stays flat, not only its centre.
+  const inverse=basis.clone().invert()
+  const up=V(0,1,0)
+  const floorNormal=up.clone().applyQuaternion(inverse).multiply(torso.scale).applyQuaternion(basis)
+  const normalLength=floorNormal.length()
+  const alignSole=new T.Quaternion().setFromUnitVectors(up,floorNormal.normalize())
   for(const leg of legs){
    const side=leg.side
    const cycle=phase+(side<0?0:PI)
@@ -590,7 +540,15 @@ export function buildBody(c){
    const footTilt=.276*lift*cos(PI*flight)
    const footYaw=house&&!walk?[.056,.043,.052,.12,.126,.27][i]:walk?.055:.122
    const soleOrientation=new T.Quaternion().setFromEuler(new T.Euler(footTilt,side*footYaw,0,'YXZ'))
+   leg.upper.position.set(side*.093,-.051,0).applyQuaternion(waist.quaternion)
    const origin=local(leg.upper.position)
+   // Transverse and depth tailoring change the torso scale. Undo that affine part
+   // before solving the two rigid bones so the ankle stays on its footprint.
+   if(idle||walk){
+    soleOrientation.premultiply(alignSole)
+    ankle.y+=leg.sole*normalLength-.095
+    ankle.sub(torso.position).applyQuaternion(inverse).divide(torso.scale).applyQuaternion(basis).add(torso.position)
+   }
    hinge(leg,legA,legB,origin,ankle,V(side*.144,0,1),basis,leg.foot,soleOrientation)
   }
   prop.visible=grip||!!keys
@@ -604,22 +562,38 @@ export function buildBody(c){
   const onPaper=(x,y,z)=>V(x,y,z).applyQuaternion(book.quaternion).add(book.position)
   for(const arm of arms){
    const s=arm.side,lead=s===-1
+   const swing=walk?s*cos(phase-.16):0
+   const drive=walk?swing*(.86+.13*tension):0
+   const offset=idle&&!pocket?s*load:0
+   arm.upper.position.y=.475+((idle||walk)?.0021*inhale-.0017*offset:0)
+   arm.upper.position.z=idle?.003*offset:walk?.002*drive:0
    const origin=local(arm.upper.position)
-   const drive=walk?s*cos(phase-.16):0
    const open=retro?[0,.073,.060,.04,.018,.027][i]:house?[.02,.04,.082,.038,.031,.047][i]:i===6?.055:w===6?.073:w===1?.036:w===0&&(i===1||i===2)?.071:0
    const elbowWidth=[.045,.04,.055,.028,.057,.042,.036,.047][i]+open+((action==='idle'||walk)?cut(c)[3]:0)
    const restZ=house?[.049,.062,.106,.087,.081,.078][i]:[.065,.099,.114,.073,.11,.096,.041,.085][i]
    const wrist=V(origin.x+s*elbowWidth,origin.y-.562+.044*abs(drive),origin.z+restZ+.177*drive+.009*ease)
    let palm=null,orient=null,pole=V(s*.34,-.06,-1)
+   if(idle||walk){
+    // The forward wrist unweights first, followed by the elbow. Keep a
+    // little flexion at the extremes so the elbow never snaps to full reach.
+    const bias=offset*tension
+    const forward=idle?.047*bias+.003*inhale:walk?.01*sin(phase+.44)*s:0
+    const lateral=elbowWidth+.004*abs(bias)+.003*bias+(idle&&skirt(c)?.005:0)
+    const reach=wrist.z-origin.z+forward
+    const extension=.577-(idle?.015*max(0,bias+.15):0)
+    const drop=min(.568-.007*abs(bias)-.011*bias-.045*abs(drive),sqrt(max(0,extension**2-lateral**2-reach**2)))
+    wrist.set(origin.x+s*lateral,origin.y-drop,origin.z+reach)
+    pole.set(s*(.34+.16*bias+.069*drive),-.06,-1)
+   }
    const reading=openBook&&(!lead||watch),writing=lead&&openBook&&grip
    const carrying=lead&&(bag?.visible||keys),pinch=lead&&grip&&sticks
    const indicating=point&&(keys?!lead:lead)
    if(pocket){
     // The thumb and fingertips enter the same sloping pocket mouth. Carry
     // both wrists with the pelvis, leaving elbow flex to absorb breathing.
-    wrist.copy(local(V(s*(i===4?.206:.197),-.06+.004*s,.034)))
+    wrist.copy(local(V(s*(i===4?.206:.197),-.06+.004*s,.034).applyQuaternion(waist.quaternion)))
     pole=V(s*(.41+.02*ease),-.08,-1).applyQuaternion(basis)
-    orient=aim(V(-s*.67,-.91,-.17),V(.92,-s*.35,.076*s)).premultiply(basis)
+    orient=aim(V(-s*.67,-.91,-.17),V(.92,-s*.35,.076*s)).premultiply(waist.quaternion).premultiply(basis)
    }else if(lead&&keys&&(watch||grip)){
     wrist.set(-.072,1.382+breath,.366)
     pole=V(-.62,-1,-.16)
@@ -679,7 +653,8 @@ export function buildBody(c){
      // Relaxed hands deviate a little towards the little finger. Pronation
      // follows the direction of travel, with modest asymmetry at rest.
      const roll=[.307,.251,.34,.368,.245,.368,.271,.305][i]
-     arm.hand.rotation.set(.183+.048*drive+.021*ease,-s*(roll+.046*drive)+.038*ease,s*(.044+.026*drive)+.011*ease,'YXZ')
+     const yielding=idle?.083*offset*tension+.012*inhale:walk?.026*s*sin(phase-.41):0
+     arm.hand.rotation.set(.183+.048*drive+.021*ease+yielding,-s*(roll+.046*drive+1.16*yielding)+.038*ease,s*(.044+.026*drive+.31*yielding)+.011*ease,'YXZ')
     }
    }
    const gauge=lead&&grip&&!book&&!keys&&!sticks?prop:null

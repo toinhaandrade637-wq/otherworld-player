@@ -1,6 +1,10 @@
-# 人间乐园 · 共用人物 R8
+# 人间乐园 · 共用人物 R9 · 在制
 
 [定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [林序三维试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0) · [纪衡 · 巨人住宅](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=5&ep=1) · [文件清单和校验值](assets.json)
+
+[建模复盘和打回条件](LESSONS.md) · [八人侧脸与全身复测](PROFILE.md) · [连续臂腕与资产来源](ARM.md) · [林序正侧试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0&yaw=90)
+
+`actors.js` 是给其他场景使用的稳定入口。为避免已有场景断链，沿用 `r8/` 目录名，版本以 [清单](assets.json) 为准。三维页在材质切换下方显示实际渲染尺寸，支持性能、精细、原生、4K 四档。WebGL 2 模式下，原生跟随设备像素比，4K 按视口比例适配横向或纵向 UHD。浏览器的无 WebGL 兼容路径不支持全部材质。
 
 ## 从场景调用
 
@@ -49,15 +53,19 @@ function unload() { actor.dispose() }
 
 ## 轮廓对照
 
-在「三维模型」里可切换材质、白模、线框。打开「轮廓对照」可选正、侧面，依次查看调整前和两轮拟合，拖动滑杆调整定妆图透明度。绿色轮廓记录固定站姿，独立于当前动作与视角。详见[逐人拟合结果和测量口径](FITTING.md)。
+在「三维模型」里可切换材质、白模、线框。打开「轮廓对照」可选正、侧面，依次查看调整前、第一轮和本轮的拟合，拖动滑杆调整定妆图透明度。绿色轮廓记录固定站姿，独立于当前动作与视角。详见[逐人拟合结果和测量口径](PROFILE.md)。
 
 ## 复测
 
-安装 Python Playwright 和 Chromium 后执行下列命令。可用环境变量 `CHROMIUM` 指定现有可执行文件。后三项需要支持 SwiftShader 的 Chromium。
+安装 Python Playwright 和 Chromium 后执行下列命令。可用环境变量 `CHROMIUM` 指定现有可执行文件。三维复测需要支持 WebGL 2 或 SwiftShader 的 Chromium。
 
 ```sh
 python characters/tests/navigation.py
 python characters/tests/reuse.py
+python characters/tests/armature.py
+python characters/tests/handview.py /tmp/cast-hand
+python characters/tests/profiles.py /tmp/cast-profiles
+python characters/tests/resolution.py
 python characters/tests/visual.py /tmp/cast-review
 python characters/tests/outfits.py /tmp/cast-looks
 python characters/tests/inspection.py /tmp/cast-inspection
@@ -65,4 +73,4 @@ python characters/tests/inspection.py /tmp/cast-inspection
 
 导航检查首页和四种视口下的入口顺序、快速切换、刷新与返回。独立导入检查八人父级位移、手腕矩阵、开关、动作过渡、倒拖与重复销毁。可视化脚本保留 1920 × 1080 转头、灯光、透明边缘、照片对照、三视图及手机布局，记录浏览器异常。出现加载或控制台错误、人物错位、开关残留时须重新检查。
 
-八人预览侧颊采样范围为局部 x ≥ 35 mm、−80 ≤ y ≤ −18 mm、z ≥ −15 mm，取端点高差不超过 1.1 mm 的边。最长边从 26.30 降到 5.79 mm，最大相邻端点法线夹角从 17.72° 降到 4.71°。这些数值用于检查折角。人物基于定妆视图拟合，耳根、鬓角、颈肩与衣物动态仍有近景差距。软件渲染器旋转高清单人模型较慢，未在独立显卡或真机手机上验收。
+R8 历史记录用于参照。八人预览侧颊采样范围为局部 x ≥ 35 mm、−80 ≤ y ≤ −18 mm、z ≥ −15 mm，取端点高差不超过 1.1 mm 的边。最长边从 26.30 降到 5.79 mm，最大相邻端点法线夹角从 17.72° 降到 4.71°。这些数值用于检查折角。人物基于定妆视图拟合，耳根、鬓角、颈肩与衣物动态仍有近景差距。软件渲染器旋转高清单人模型较慢，未在独立显卡或真机手机上验收。

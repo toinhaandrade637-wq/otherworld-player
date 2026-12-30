@@ -13,7 +13,7 @@ function silk(m,name,repeat,base,paint){
   const k=(x+y*N)*4,a=x/N,b=y/N
   const col=paint(a,b)||base
   seed=(seed*16807)%2147483647
-  const value=.97+.067*seed/2147483647+.056*cos((x+y)*tau/6)
+  const value=.956+.088*seed/2147483647+.039*cos((x+y)*tau/4)+.032*sin(tau*(x/4-y/8))
   for(let j=0;j<3;j++)data[k+j]=min(255,((col>>(16-j*8))&255)*value)
   data[k+3]=255
  }
@@ -68,7 +68,11 @@ function arms(c,rig,m){
    const size=spline(up?head:elbow,y)[0]
    const offset=up?y+.317:y
    const bunched=G(offset,i===0?.089:.094)
-   const fold=bunched*((i===0?.0072:.0048)*sin(y*154+1.47*sin(a*3+y*16)+sin(a-1.4))+.0039*sin(a*3+62*y))
+   // Fold under tension on the inner elbow and release at the outer bend.
+   const crease=offset-.033-.026*sin(a+.55*d)+.008*sin(a*3-.4)
+   const bias=offset-.085+.031*cos(a-.31*d)
+   const fold=bunched*(i===0?1:.74)*(.009*G(crease,.016)-.0057*G(crease+.018,.013)
+     +.0067*G(bias,.018)-.0046*G(bias-.018,.014)+.0031*sin(a*3+62*y))
    const linen=G(y+.168,.19)*(.0031*sin(a*7+sin(a*3+y*17))+.0019*cos(14*a+y*11))
    const wide=short?.035*ease(-y/.27):i>=4?(up?.013*ease(-y/.142):.009*G(y+.081,.101)):0
    const R=fit*size+fold+linen+wide+r-(i===0?.005*G(y+.099,.116):0)
@@ -165,7 +169,12 @@ export function retro(c,rig,bodice){
  }
  const base=i===0||i===4?0xffffff:i===5?0x97abc8:C
  const stripe=i===0||i===4?'条纹府绸':'cloth'
- const shade=(a,y)=>.964-.21*G(y-.525,.021)+.047*sin(a*11+sin(y*17))-.129*G(y-hem,.01)
+ const shade=(a,y)=>{
+  const cut=i===0||i===4
+  const silk=cut?.214*G(a-.019*sin((y-.063)*13),.213)*ease((.515-y)/.059):0
+  const collar=cut?.194*G(y-.49+.088*abs(a),.021)*G(a,.54):0
+  return .974-silk-collar-.202*G(y-.525,.021)+.03*sin(a*11+sin(y*17))-.129*G(y-hem,.01)
+ }
  if(i===0){
   // The collar stand and shirt have one common seam. Pinstripes stop at
   // the seam and cannot poke through a separate white insert.
@@ -224,8 +233,8 @@ export function retro(c,rig,bodice){
     const buckle=(i===0?.14:.147)-.0037*x*x
     pt.z=max(pt.z,buckle-.025*ease((yCut-.081)/.043))
    }
-   pt.z+=.0017*cos(3*x)+.0009*sin(12*v)
-   return [pt,.942+.07*cos(5*x),undefined,[x*w/stripeSize,(y-low)/stripeSize]]
+   pt.z+=.0037*cos(2*x)+.0012*sin(12*v)-.0033*G(x,.27)*G(v-.941,.099)
+   return [pt,.968+.078*cos(4*x)-.239*G(v-1,.075)-.186*G(x,.27)*G(v-.94,.092),undefined,[x*w/stripeSize,(y-low)/stripeSize]]
   }
   grid(18,81,necktie,0xffffff,false,'斜纹丝领带')
   for(const edge of [0,1])cord(ink,.00112,seq(81,t=>necktie(edge,t)[0]))

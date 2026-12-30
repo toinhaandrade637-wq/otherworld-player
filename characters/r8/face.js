@@ -1,3 +1,4 @@
+import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {tintMap as detailSample} from './linFace.js'
 import {eyesForCast} from './castGaze.js'
@@ -115,14 +116,15 @@ export function addFace(c,head){
    -1.15*ga((a-10.9)/3.8)*ga((ay+7.5-.19*(a-11))/2.03)
    +.46*ga((a-6)/3.6)*ga((y-py-5)/2.68)-.41*ga(x/2.85)*ga((y-py-6)/3.4)
  }
+ const profile=sculptProfile(i,h.userData.chin,my,sm,ex,mw,relief)
  function surface(x,y,r=envelope(y),cs=sqrt(max(0,1-sq(x/r[0])))){
   const [w,front,back]=r,rad=(front-back)/2
-  return front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+(cs>0?(relief(x,y)+cheekPad(i,x,y))*sat(cs*1.8)**2*(3-2*sat(cs*1.8)):0)
+  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+(cs>0?(relief(x,y)+cheekPad(i,x,y))*sat(cs*1.8)**2*(3-2*sat(cs*1.8)):0)
  }
 
  const eyeStrip=[],chalk=C(0xffffff)
  const skull=patch(h,'面部 • 骨相',skinMat,304,272,(u,v,ix,iy)=>{
-  const t=u*2-1,a=PI*t*(.364+.636*t*t*t*t),y=-115+247*(v*.72+.28*v*v)
+  const t=u*2-1,a=PI*t*(.364+.636*t*t*t*t),y=facialRow(v)
   const r=envelope(y),x=r[0]*sin(a),z=surface(x,y,r,cos(a))
   // The ears, temples and rear skull use unmarked edge samples. Keep
   // the projected front strictly within the anterior hemisphere.
@@ -132,7 +134,7 @@ export function addFace(c,head){
   const ambient=1.07-.215*ga((y-61)/34)-.262*ga((y+114)/16)-.119*ga((abs(x)-66)/11)-.103*ga((y-20)/22)*ga((abs(x)-39)/32)-.19*ga((abs(x)-71)/14)*ga((z-2)/21)
   // Blend out towards the ipsilateral edge. Interpolating across the atlas
   // here would pull the eyes and mouth over the back of the jaw.
-  const mapX=templeUV(a,r[0],i)
+  const mapX=templeUV(a,r[0],i)*(1-.049*ga((y-my)/10)*ga((abs(x)-mw)/10)*sat((z-42)/21))
   const warm=chalk.clone().multiplyScalar(ambient*(1-.15*ga((z-11)/32)*ga((y+80)/22)))
   warm.g*=1-.042*ga((y+30)/21)*ga((abs(x)-47)/21)
   warm.b*=1-.027*ga((y+30)/21)*ga((abs(x)-47)/21)
@@ -142,13 +144,58 @@ export function addFace(c,head){
   const delta=y-my
   const lipFit=(i===2?.43:i===1?.135:0)*lipZone*delta*ga(delta/17)
   const eyeFit=[0,.39,.72,.3,.74,.76,.37,.4][i]*q*ga((q/1.12)**4)*ga(y/9)*sat((z-35)/20)
-  return [x,mandible(x,y,z,f,i,warm),z,warm,(mapX+80)/160,min(.994,(y+lipFit+eyeFit+120)/190)]
+  return [x,mandible(x,palate(i,x,y,z,h.userData.chin),z,f,i,warm),z,warm,(mapX+80)/160,min(.994,(y+lipFit+eyeFit+120)/190)]
  })
+ fairSkin(skull.geometry,i,304,272,h.userData.chin,my)
  const {position,uv}=skull.geometry.attributes
  for(const sign of [-1,1]){
   rootBlend(patch(h,'耳廓',tissue,78,49,(u,r)=>pinna(u,r,sign,i,f,envelope,T.Color),sign>0),T.BufferAttribute,envelope,h.userData.chin)
  }
- if(i===0||i===6){
+ if(i===6){
+  // All values in head millimetres. Construct the pads against the same
+  // nasal surface as the face, before its common vertical calibration.
+  const metal=mat('钛银 · 镜架',.28,.57),steel=C(0xb7bfc4),joint=C(0x787773)
+  const pad=mat('柔性硅胶 · 鼻托',.49),clear=C(0xd5bba6)
+  pad.transparent=true;pad.opacity=.54;pad.depthWrite=false;pad.forceSinglePass=true
+  const glass=mat('防反射镜片',.18),coating=C(0xb1c6cf)
+  glass.transparent=true;glass.depthWrite=false;glass.opacity=.033;glass.forceSinglePass=true
+  const rim=(s,a,r=1)=>{
+   const p=r*Math.sign(cos(a))*pow(abs(cos(a)),.66),q=r*Math.sign(sin(a))*pow(abs(sin(a)),.79)
+   return [s*(34+25.7*p),-2.4+15.3*q+p,97.3-5.1*p+.42*q+1.35*(1-r*r)]
+  }
+  for(const s of [-1,1]){
+   const ring=sample(72,u=>rim(s,2*PI*u*71/72))
+   curve(h,'银边镜框',metal,ring,.62,steel,true)
+   const lens=patch(h,'透明镜片',glass,56,5,(u,v)=>[...rim(s,u*2*PI,v),coating],s>0)
+   lens.castShadow=lens.receiveShadow=false
+   lens.renderOrder=1
+   // The soft contact face conforms to the inclined bridge. The head
+   // pivot is captured by the convex outer face, 2.16 mm above the skin.
+   const padAt=(u,v)=>{
+    const a=2*PI*u,b=PI*(v-.5),t=sin(a)*cos(b)
+    const x=s*(8.65-1.12*t+2.54*cos(a)*cos(b)),y=-10.4+5.32*t
+    return [x,y,surface(x,y)+1.08*(1+sin(b)),clear]
+   }
+   const cushion=patch(h,'硅胶鼻垫',pad,22,10,padAt,s<0)
+   cushion.castShadow=false
+   const [x,y,z]=padAt(0,1)
+   curve(h,'鼻托',metal,[rim(s,PI),[s*9.9,-3.5,99.2],[s*11.15,-6.4,z+2.74],[x,y,z-.28]],.73,joint)
+   // Build a flared endpiece, a working-height pivot and a separate
+   // curved temple. The earpiece clears the top of the helix and then
+   // returns into the groove between the pinna and the skull.
+   const end=rim(s,.31),hinge=[s*67.8,end[1]+.4,86.75]
+   curve(h,'镜腿',metal,[end,[s*63.2,end[1]+.13,91.85],[s*66.5,hinge[1],89.52],hinge],1.08,steel)
+   const pin=patch(h,'镜铰',metal,14,6,(u,v)=>{
+    const a=u*2*PI,k=Math.round(6*v),r=[.01,1.12,1.23,1.24,1.23,1.12,.01][k]
+    return [hinge[0]+r*cos(a),hinge[1]+[-2.24,-2.23,-1.98,0,1.98,2.23,2.24][k],hinge[2]+r*sin(a),k===1||k===5?joint:steel]
+   },true)
+   pin.castShadow=false
+   const top=[s*78.49,19.8,-7.5]
+   curve(h,'镜腿',metal,[hinge,[s*70,hinge[1]+.4,81.5],[s*74.8,8.4,58],[s*78.6,13.8,22],[s*78.55,17.8,4.5],top],.97,steel)
+   curve(h,'镜腿',metal,[top,[s*78.33,20.93,-13.3],[s*77.95,18.6,-20.8],[s*77.37,12,-26],[s*76.35,2,-29.6],[s*74.69,-5.1,-31.2]],1.33,C(0x584d48))
+  }
+  curve(h,'双镜鼻梁',metal,[rim(-1,PI-.35),[-5,4.9,103.2],[0,5.94,103.9],[5,4.9,103.2],rim(1,PI-.35)],.91,steel)
+ }else if(i===0){
   const chrome=mat('拉丝银 • 镜框',.26,.56),silver=C(0xb6bdc2)
   for(const s of [-1,1]){
    const ring=sample(69,u=>{

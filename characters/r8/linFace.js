@@ -1,3 +1,4 @@
+import {sculptProfile,facialRow,palate,fairSkin} from './profile.js'
 import {cheekRadius,cheekPad,anterior,jawWidth,mandible,templeUV,pinna,rootBlend} from './skinContours.js'
 import {gaze} from './gaze.js'
 // Topology in millimetres, front +Z. C1 head envelope, local anatomical
@@ -111,24 +112,26 @@ export function addFace(c,head){
    -1.15*ga((a-10.9)/3.8)*ga((ay+7.5-.19*(a-11))/2.03)
    +.46*ga((a-6)/3.6)*ga((y-py-5)/2.68)-.41*ga(x/2.85)*ga((y-py-6)/3.4)
  }
+ const profile=sculptProfile(i,h.userData.chin,my,sm,ex,mw,relief)
  function surface(x,y,r=envelope(y),cs=sqrt(max(0,1-sq(x/r[0])))){
   const [w,front,back]=r,rad=(front-back)/2
-  return front-rad*(1-cs)+rad*sq(x/w)*(.311-.157*ga((y+80)/28))*anterior(cs)+(cs>0?(relief(x,y)+cheekPad(i,x,y))*(sat(cs*1.72)**2*(3-2*sat(cs*1.72))):0)
+  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.311-.157*ga((y+80)/28))*anterior(cs)+(cs>0?(relief(x,y)+cheekPad(i,x,y))*(sat(cs*1.72)**2*(3-2*sat(cs*1.72))):0)
  }
 
 
  const chalk=C(0xffffff)
  const skull=patch(h,'面部 • 骨相',skinMat,344,292,(u,v,ix,iy)=>{
-  const t=u*2-1,a=PI*t*(.377+.623*t*t*t*t),y=-115+247*(v*.72+.28*v*v)
+  const t=u*2-1,a=PI*t*(.377+.623*t*t*t*t),y=facialRow(v)
   const r=envelope(y),x=r[0]*sin(a),z=surface(x,y,r,cos(a))
   const X=abs(x),q=X-ex,cs=cos(a)
   const ambient=(1.09-.21*ga((y+69)/25)*ga((z+24)/34))-.199*ga((y-53)/34)-.055*ga((y+115)/8)+.009*ga((X-69)/11)-.12*ga((z+4)/15)*ga((y+12)/24)*ga((X-70)/10)
-  const sx=templeUV(a,r[0],i)
+  const sx=templeUV(a,r[0],i)*(1-.05*ga((y-my)/10)*ga((abs(x)-mw)/10)*sat((z-42)/21))
   const under=ga(q/23)*ga((y+2)/9)
   const pigment=chalk.clone().multiplyScalar(ambient*(1+.049*under-.23*ga((X-66)/10)*ga((y+7)/19)*ga((z-41)/26)-.19*ga((x+20)/30)*ga((y-17)/14)-.072*ga((y+76)/8)*ga(x/18)-.061*ga((X-33)/18)*ga((y-12)/8)))
   const eyeFit=.57*(q/14.15)*ga((q/16)**4)*ga(y/9)*sat((z-35)/20)
-  return [x,mandible(x,y,z,f,i,pigment),z,pigment,(sx+112)/224,min(.995,(y+eyeFit+122)/218)]
+  return [x,mandible(x,palate(i,x,y,z,h.userData.chin),z,f,i,pigment),z,pigment,(sx+112)/224,min(.995,(y+eyeFit+122)/218)]
  })
+ fairSkin(skull.geometry,i,344,292,h.userData.chin,my)
  for(const sign of [-1,1]){
   rootBlend(patch(h,'耳廓',tissue,78,49,(u,r)=>pinna(u,r,sign,i,f,envelope,T.Color),sign>0),T.BufferAttribute,envelope,h.userData.chin)
  }

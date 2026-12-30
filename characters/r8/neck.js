@@ -130,9 +130,101 @@ export function fitNeck(torso,c){
  const insert=torso.getObjectByName('neck base')
  if(insert?.visible){
   refine(insert,c)
-  insert.traverse(o=>{if(o.isMesh)finish(o,c,true)})
+  insert.traverse(o=>{if(o.isMesh){finish(o,c,true);throat(o,c,false,torso)}})
  }else{
   // Lin's open shirt already has an anatomically modelled, textured yoke.
-  torso.traverse(o=>{if(o.isMesh&&o.material.name==='锁骨')finish(o,c,false)})
+  torso.traverse(o=>{if(!o.isMesh)return; if(o.material.name==='锁骨'){finish(o,c,false);throat(o,c,false,torso)}else if(o.material.name==='肤色 · 锁骨颈肩')throat(o,c,true,torso)})
  }
+}
+
+// Position the submandibular edge in neutral torsal metres. Keep the
+// collar perimeter, chain and all samples below the larynx in place.
+function throat(mesh,c,lin,torso){
+ const g=mesh.geometry,{position:p,color:b,normal:n}=g.attributes
+ const cached=n.array.slice()
+ g.computeVertexNormals()
+ for(let j=0;j<cached.length;j++)cached[j]-=n.array[j]
+ const v=new T.Vector3(),q=new T.Vector3()
+ for(let j=0;j<p.count;j++){
+  const x=p.getX(j),u=abs(x),y=p.getY(j),z=p.getZ(j)
+  if(y<.519||y>.67)continue
+  const cowl=fade(.531,.566,y),mastoid=fade(.001,.036,u),front=fade(.017,.051,z)
+  const returnZ=bell(z-.023+.87*(y-.562),.013)*bell(y-.582,.045)*mastoid
+  const fossa=bell(z-.003+.84*(y-.562),.018)*bell(y-.592,.042)*mastoid
+  const crease=bell(y-.561-.36*u,.012)*front
+  const swallow=bell(y-.555+.31*u,.013)*front*(c.female?.33:1)
+  const bridge=bell(y-.581,.009)*front*bell(x,.028)
+  const under=bell(y-.589+.61*(z-.027),.015)*fade(-.025,.016,z)
+  const occiput=bell(y-.599,.042)*fade(.002,-.046,z)
+  const loose=lin?1:.65
+  const s=fade(.519,.548,y)*loose
+  const inset=bell(y-.586,.042)*(.054+.071*fade(.006,.038,z))
+  const gland=.0037*bell(z+.005,.022)*bell(y-.61,.028)*mastoid
+  const shoulder=.0025*returnZ-.0011*fossa+.0007*under+gland
+  p.setX(j,x*(1-s*inset)+s*Math.sign(x)*shoulder)
+  p.setZ(j,z+s*(.0018*swallow-.0016*crease+.0026*bridge-.0032*occiput+.0010*under))
+  const shade=1+s*(.047*returnZ-.077*fossa-.055*under-.051*bridge-.055*crease+.015*swallow+.182*cowl)
+  b.setXYZ(j,b.getX(j)*shade,b.getY(j)*shade*(1+s*.048),b.getZ(j)*shade*(1+s*.038))
+ }
+ g.computeVertexNormals()
+ for(let j=0;j<cached.length;j++)n.array[j]+=cached[j]
+ g.normalizeNormals()
+ // The face has its own expression normals. Sample its true resting contour
+ // into the collar frame once, rather than changing or re-welding the face.
+ const skull=torso.getObjectByName('面部 • 骨相')
+ if(!skull)return
+ torso.updateWorldMatrix(true,true)
+ const relative=new T.Matrix4().copy(mesh.matrixWorld).invert().multiply(skull.matrixWorld)
+ const normalMatrix=new T.Matrix3().getNormalMatrix(relative)
+ const pa=skull.geometry.attributes.position,na=skull.geometry.attributes.normal
+ const texture=skull.material.map?.image,uv=skull.geometry.attributes.uv
+ const faceTint=skull.geometry.attributes.color,paint=new T.Color()
+ const samples=new Map()
+ const key=(x,y,z)=>Math.floor(x*100)+32*Math.floor(y*100)+4096*Math.floor(z*100)
+ for(let j=0;j<pa.count;j++){
+  v.fromBufferAttribute(pa,j).applyMatrix4(relative)
+  if(v.y<.55||v.y>.652||v.z>.066||v.z<-.063)continue
+  const k=key(v.x,v.y,v.z)
+  if(!samples.has(k))samples.set(k,[])
+  samples.get(k).push(v.x,v.y,v.z,j)
+ }
+ for(let j=0;j<p.count;j++){
+  const x=p.getX(j),y=p.getY(j),z=p.getZ(j)
+  if(y<.556||y>.646||z<-.059)continue
+  const k=key(x,y,z)
+  let d2=.0001,idx=-1
+  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let m=-1;m<2;m++){
+   const bin=samples.get(k+a+32*b+4096*m)
+   if(!bin)continue
+   for(let t=0;t<bin.length;t+=4){
+    const ds=(x-bin[t])**2+(y-bin[t+1])**2+(z-bin[t+2])**2
+    if(ds<d2){d2=ds;idx=bin[t+3]}
+   }
+  }
+  if(idx<0)continue
+  const toward=fade(.0001,0,d2)*fade(.646,.622,y)
+  q.fromBufferAttribute(na,idx).applyMatrix3(normalMatrix).normalize()
+  v.fromBufferAttribute(n,j)
+  // The downward-facing submental patch can be almost orthogonal
+  // to the upright throat. Flipping that normal creates a bright wedge.
+  const alignment=v.dot(q)
+  const contact=fade(.054,.024,z)
+  v.lerp(q,(lin?.86:.67)*toward*fade(.02,.56,alignment)*(.19+.81*contact)).normalize()
+  // Match the neighbouring local pigment in linear space. Use the fitted
+  // performer's existing diffuse texture only; no external samples.
+  if(texture?.data&&uv&&faceTint){
+   const {width:w,height:h,data}=texture
+   const ox=min(w-1,max(0,Math.floor(uv.getX(idx)*w)))
+   const oy=min(h-1,max(0,Math.floor(uv.getY(idx)*h)))
+   const pixel=4*(ox+w*oy)
+   paint.setRGB(data[pixel]/255,data[pixel+1]/255,data[pixel+2]/255,T.SRGBColorSpace)
+   const alpha=toward*(lin?.865:.573)*contact
+   const gain=lin?1.066:1.095
+   b.setXYZ(j,b.getX(j)*(1-alpha)+alpha*paint.r/max(.002,mesh.material.color.r)*faceTint.getX(idx)*gain,
+    b.getY(j)*(1-alpha)+alpha*paint.g/max(.002,mesh.material.color.g)*faceTint.getY(idx)*gain,
+    b.getZ(j)*(1-alpha)+alpha*paint.b/max(.002,mesh.material.color.b)*faceTint.getZ(idx)*gain)
+  }
+  n.setXYZ(j,v.x,v.y,v.z)
+ }
+ g.computeBoundingSphere()
 }

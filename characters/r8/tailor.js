@@ -103,6 +103,27 @@ export function tailor(group,materials,name){
     if(k&&j)index.push(t-n-2,t-n-1,t-1,t-1,t-n-1,t)
    }
   }
+  if(n>=26&&m>=7&&['cloth','print','stripe','条纹府绸'].includes(kind)){
+   // A narrow crease sees less diffuse light than its two facing banks.
+   // Evaluate the opening angle once on the actual panel, never on the
+   // colour map. The result bends with the sleeve and needs no extra pass.
+   for(let j=1;j<m;j++)for(let k=1;k<n;k++){
+    const t=3*(start+j*(n+1)+k),x=pos[t],y=pos[t+1],z=pos[t+2]
+    const radius=sqrt(x*x+z*z)
+    if(radius<.022)continue
+    let curvature=0
+    for(let axis=0;axis<2;axis++){
+     const h=axis?3*(n+1):3
+     const ax=pos[t+h]-x,az=pos[t+h+2]-z,ay=pos[t+h+1]-y
+     const bx=pos[t-h]-x,bz=pos[t-h+2]-z,by=pos[t-h+1]-y
+     const ab=sqrt(ax*ax+ay*ay+az*az),ba=sqrt(bx*bx+by*by+bz*bz)
+     if(min(ab,ba)<.0008||max(ab,ba)>.032)continue
+     curvature+=max(0,((ax*x+az*z)/ab+(bx*x+bz*z)/ba)/radius)
+    }
+    const cavity=1-.36*clamp(curvature*1.15)
+    rgb[t]*=cavity;rgb[t+1]*=cavity;rgb[t+2]*=cavity
+   }
+  }
  }
  // Parallel-transported frame for piping, cords and chain strands.
  function cord(col,r,points,kind='trim',sides=5){
@@ -232,7 +253,7 @@ export function knitYarn(mats,id){
   const loop=sin(b+2.3*cos(a))
   const weave=plush?.47*loop-.68*cos(a)+.22*sin(a*2+b):.29*cos(a+b)+.245*sin(a-b)
   const cloud=cos(a/8+.6*sin(b/4))*sin(b/8)
-  const L=min(255,241+19*weave+31*fleck+4*cloud)
+  const L=min(255,239+23*weave+22*fleck+5*cloud+24*nap(id,i%64,j%64))
   const k=4*(j*n+i)
   data[k]=data[k+1]=data[k+2]=L;data[k+3]=255
  }

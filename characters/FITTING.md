@@ -1,4 +1,6 @@
-# 共用人物的两轮轮廓复核
+# R8 历史记录 · 两轮轮廓复核
+
+当前版本的侧脸误差和 20 套轮廓变化请看 [R9 复核](PROFILE.md)。
 
 [进入人物试镜](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d) · [共用调用说明](README.md)
 

@@ -274,12 +274,19 @@ function layout(){
  portR=portrait.getBoundingClientRect()
  const p=$('plate')
  Object.assign(p.style,{display:quiet||!portR.width?'none':'block',left:portR.left+'px',top:portR.top+'px',width:portR.width+'px',height:portR.height+'px'})
- const pixel=gl?window.devicePixelRatio:Math.min(1,1270/innerWidth)
+ // Share the studio and forest tier. Always report the actual drawing buffer.
+ const dpr=window.devicePixelRatio||1,tier=lightSettings.quality
+ const fit=Math.min(3840/Math.max(innerWidth,innerHeight),2160/Math.min(innerWidth,innerHeight))
+ const pixel=!gl?Math.min(1,1270/innerWidth):tier==='performance'?Math.min(dpr,fit/4):tier==='4k'?fit:tier==='native'?dpr:Math.min(dpr,Math.max(1,fit/2))
  const k=[innerWidth,innerHeight,pixel].join('/')
  if(k!==viewportKey||canvas.width!==Math.floor(innerWidth*pixel)||canvas.height!==Math.floor(innerHeight*pixel)){
   viewportKey=k
   if(gl)renderer.setDrawingBufferSize(innerWidth,innerHeight,pixel)
   else {renderer.setPixelRatio(pixel);renderer.setSize(innerWidth,innerHeight,false)}
+ }
+ if($('studioPixels')){
+  $('studioTier').value=tier
+  $('studioPixels').textContent=(gl?.drawingBufferWidth||canvas.width)+' × '+(gl?.drawingBufferHeight||canvas.height)
  }
  dirty=true
 }
@@ -524,11 +531,23 @@ $('toAlbum')?.addEventListener('click',window.exitToFolio)
 window.rigView=angle
 window.rigLayout=()=>{if(stage.getBoundingClientRect().width!==stageR?.width)layout()}
 window.syncRig=(who,ep,pure=false)=>{
- id=who;world=ep;time=0;action='idle';play=false;veiled=false;measuring=false
- $('ruler').setAttribute('aria-pressed','false')
+ // Compare a complete fitted look in the same lens and pose. An orbit
+ // chosen by the viewer must survive switching fabrics and accessories.
+ const lens=window.fittingRequest?.focus??0
+ const fitting=!!actor&&!pure&&!testing&&!document.body.classList.contains('mounting')&&actor.c.id===who&&actor.c.episode!==ep
+ const prev=fitting&&lens===view?{ang,pitch,zoom,spin}:null
+ id=who;world=ep;down=pinch=null
+ if(!fitting){time=0;action='idle';play=false;veiled=false;measuring=false}
+ $('ruler').setAttribute('aria-pressed',measuring)
  updatePlay()
  if(pure){enterField('folio');return}
- install();angle(window.fittingRequest?.focus??0);syncScene();draw()
+ install();angle(lens)
+ if(prev){
+  ;({ang,pitch,zoom,spin}=prev)
+  $('spin').setAttribute('aria-pressed',spin)
+ }
+ last=performance.now()
+ syncScene();draw()
 }
 const bridge=window.__WORLD__??={}
 Object.defineProperty(bridge,'pureScene',{configurable:true,get:()=>testing&&field.pureScene})
@@ -542,6 +561,7 @@ bridge.setGI=(value=!lightSettings.gi)=>{
 bridge.setQuality=value=>{
  if(!['performance','quality','native','4k'].includes(value))return false
  lightSettings.quality=value
+ if(!testing){layout();lastShadow=null;dirty=true}
  field?.syncLighting()
  return value
 }
@@ -550,9 +570,16 @@ bridge.diagnostics=()=>{
  const photos=document.body.classList.contains('photos')
  return {gi:lightSettings.gi,tier:lightSettings.quality,quality:lightSettings.quality!=='performance',
   id:photos?window.folioSelection?.id??id:id,ep:photos?window.folioSelection?.ep??world:world,voice:window.playingVoice?.()||false,mode:photos?'folio':'studio',ready:bridge.ready,pureScene:false,cameraMode:photos?'photo':view===3?'firstPerson':'orbit',
-  reaction:actor&&!photos?acting.report():null,screen:view,surface:review.mode?.(),software:sw,draws:renderer.info?.render.calls,triangles:renderer.info?.render.triangles,pixels:[canvas.width,canvas.height],frames:shotCount,elapsed:+canvas.dataset.ms,actorVisible:!photos&&!!actor,visibleActors:photos?0:Number(!!actor),camera:photos?null:camera.position.toArray()}
+  reaction:actor&&!photos?acting.report():null,screen:view,yawDeg:Math.round(ang*180/Math.PI),clip:action,moment:time,surface:review.mode?.(),software:sw,draws:renderer.info?.render.calls,triangles:renderer.info?.render.triangles,pixels:[canvas.width,canvas.height],frames:shotCount,elapsed:+canvas.dataset.ms,actorVisible:!photos&&!!actor,visibleActors:photos?0:Number(!!actor),camera:photos?null:camera.position.toArray()}
 }
 if(!gl)document.body.classList.add('cpu')
+else if($('inspection')){
+ const quality=document.createElement('div')
+ quality.id='studioQuality'
+ quality.innerHTML='<label>画质 <select aria-label="试镜画质" id="studioTier"><option value="performance">性能</option><option value="quality">精细</option><option value="native">原生</option><option value="4k">4K</option></select></label><output id="studioPixels" aria-label="实际渲染尺寸"></output>'
+ $('inspection').appendChild(quality)
+ $('studioTier').onchange=e=>bridge.setQuality(e.currentTarget.value)
+}
 updatePlay()
 if(window.fittingRequest?.pureScene)enterField('folio')
 else if(!window.fittingRequest&&query.get('pureScene')==='1')enterField('studio')
@@ -560,6 +587,8 @@ else{
  install()
  if(window.fittingRequest)angle(window.fittingRequest.focus??0)
  else if(query.has('camera'))angle(T.MathUtils.clamp(Math.floor(Number(query.get('camera'))||0),0,4))
+ // A review link may specify a camera yaw. It never alters the rig.
+ if(query.has('yaw')&&Number.isFinite(Number(query.get('yaw'))))window.aimRig(Number(query.get('yaw')))
  syncScene();if(!stageR)layout();draw()
 }
 requestAnimationFrame(frame)

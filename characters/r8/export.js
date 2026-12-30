@@ -1,4 +1,4 @@
-// Self-contained glTF 2.0 writer. Preserve rigid joints and authored vertex
+// Self-contained glTF 2.0 writer. Preserve joint hierarchies, skinning, vertex
 // colour, metre scale and repeating textile pigments in the same binary.
 import * as T from './three.js'
 const join=(...arr)=>{
@@ -55,7 +55,7 @@ export function glb(actor,action='idle',animate=true,miniature=false){
   return id
  }
  function acc(buf,n=1,range=false){
-  const item={bufferView:view(buf),componentType:buf instanceof Float32Array?5126:buf instanceof Uint32Array?5125:5123,type:['','SCALAR','VEC2','VEC3','VEC4'][n],count:buf.length/n}
+  const item={bufferView:view(buf),componentType:buf instanceof Float32Array?5126:buf instanceof Uint32Array?5125:5123,type:n===16?'MAT4':['','SCALAR','VEC2','VEC3','VEC4'][n],count:buf.length/n}
   if(range){
    item.min=Array(n).fill(Infinity);item.max=Array(n).fill(-Infinity)
    for(let i=0;i<buf.length;i++){const j=i%n;item.min[j]=Math.min(item.min[j],buf[i]);item.max[j]=Math.max(item.max[j],buf[i])}
@@ -127,16 +127,32 @@ export function glb(actor,action='idle',animate=true,miniature=false){
   }
   const index=push(doc.materials,data);materials.set(m,index);return index
  }
+ // Skinned vertices are authored in shoulder space. Keep the default mesh
+ // transform at identity on the scene, and let the joint hierarchy supply
+ // every enclosing transform (including the optional miniature scale) once.
+ const armNodes=[],nodeFor=new Map()
  function traverse(o){
   const record={name:o.name||'part '+nodes.length,translation:o.position.toArray(),rotation:o.quaternion.toArray(),scale:o.scale.toArray()}
-  const index=push(doc.nodes,record);nodes.push(o)
+  const index=push(doc.nodes,record);nodes.push(o);nodeFor.set(o,index)
   if(o.isMesh){
    const g=o.geometry,a=g.attributes,n=a.position.count
-   const attr={POSITION:acc(a.position.array,3,true)}
+   const skin=animate&&o.armBinding
+   const attr={POSITION:acc(skin?skin.bind:a.position.array,3,true)}
+   if(skin){
+    const {indices,weights,chains,inv}=skin
+    if(skin.bind.length!==3*n||skin.restNormal.length!==3*n||indices.length!==4*n||weights.length!==4*n||inv.length!==chains.length)
+     throw Error('Arm skin and mesh sizes disagree')
+    const joints=new Uint16Array(indices.length)
+    for(let k=0;k<joints.length;k++)if(weights[k]>0)joints[k]=indices[k]
+    attr.JOINTS_0=acc(joints,4)
+    attr.WEIGHTS_0=acc(weights,4)
+    delete record.translation;delete record.rotation;delete record.scale
+    armNodes.push({record,skin})
+   }
    if(a.normal){
-    const norm=new Float32Array(n*3)
+    const norm=new Float32Array(n*3),src=skin?skin.restNormal:a.normal.array
     for(let j=0;j<n;j++){
-     const x=a.normal.getX(j),y=a.normal.getY(j),z=a.normal.getZ(j),h=Math.hypot(x,y,z)
+     const x=src[3*j],y=src[3*j+1],z=src[3*j+2],h=Math.hypot(x,y,z)
      if(h>1e-7){norm[3*j]=x/h;norm[3*j+1]=y/h;norm[3*j+2]=z/h}
      else norm[3*j+2]=1
     }
@@ -158,16 +174,28 @@ export function glb(actor,action='idle',animate=true,miniature=false){
    })
    record.mesh=push(doc.meshes,{name:record.name,primitives})
   }
-  const children=o.children.filter(o=>o.visible).map(traverse)
+  const children=[]
+  for(const child of o.children)if(child.visible){
+   const list=animate&&child.armBinding?doc.scenes[0].nodes:children
+   list.push(traverse(child))
+  }
   if(children.length)record.children=children
   return index
  }
  // Hidden head in first person remains part of the exported cast.
  const prior=actor.head.visible
  actor.head.visible=true
- if(animate)actor.pose(0,action)
- traverse(root)
- actor.head.visible=prior
+ try{
+  if(animate)actor.pose(0,action)
+  traverse(root)
+ }finally{actor.head.visible=prior}
+ for(const {record,skin} of armNodes){
+  const joints=skin.chains.map(j=>nodeFor.get(j))
+  if(joints.includes(undefined))throw Error('Missing arm joint in exported hierarchy')
+  const matrices=new Float32Array(joints.length*16)
+  skin.inv.forEach((matrix,j)=>matrix.toArray(matrices,16*j))
+  record.skin=push(doc.skins??=[],{name:record.name,skeleton:joints[0],joints,inverseBindMatrices:acc(matrices,16)})
+ }
  if(mini)doc.nodes[0].scale=doc.nodes[0].scale.map(x=>x*.03/c.height)
  doc.nodes[0].extras={role:c.name,costume:c.id>5?'solo':'EP0'+(c.episode??c.world),height:mini?.03:c.height,referenceHeight:c.height,units:'m'}
  if(animate){
@@ -175,7 +203,7 @@ export function glb(actor,action='idle',animate=true,miniature=false){
   const fps=24,samples=c.id===6&&action==='grip'?216:97,times=Float32Array.from({length:samples},(_,i)=>i/fps)
   const tracks=[]
   nodes.forEach((o,node)=>{
-   if(!o.children.length&&o.isMesh)return
+   if(o.armBinding||!o.children.length&&o.isMesh)return
    for(const [path,field] of [['translation','position'],['rotation','quaternion'],['scale','scale']]){
     if(mini&&node===0&&path==='scale')continue
     const n=path==='rotation'?4:3

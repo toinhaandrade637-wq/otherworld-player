@@ -53,7 +53,7 @@ export function createCharacter({id=0,episode=0,detail='full',height,accessory=f
     const t=T.MathUtils.smoothstep(time,transition.start,transition.start+transition.seconds)
     if(t<1){
      for(const {node,p,q} of joints){node.position.lerp(p,1-t);node.quaternion.slerp(q,1-t)}
-     root.updateWorldMatrix(true,true)
+     root.updateWorldMatrix(true,true);instance.deform()
     }else transition=null
    }
    return actor
