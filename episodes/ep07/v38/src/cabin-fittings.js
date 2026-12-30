@@ -84,7 +84,14 @@
     box(g,'cabin.port.window_sill',[cx,deckY+.98,-halfZ-.035],[len,.055,.06],steel);
    }
    box(g,'cabin.bow_bulkhead',[x0,deckY+1.23,0],[.12,2.34,3.40],inner);
-   box(g,'cabin.aft_bulkhead',[x1,deckY+1.23,0],[.12,2.34,3.40],inner);
+   // The aft bulkhead has a real central passage into the forward helm deck.
+   // Side cheeks and a head beam retain the load-bearing partition while the
+   // 1.36m clear opening keeps the cabin-to-helm route usable at human scale.
+   const aftBulkhead=new T.Group();aftBulkhead.name='cabin.aft_bulkhead';g.add(aftBulkhead);
+   const aftDoorHalf=.68,aftSideDepth=halfZ-aftDoorHalf,aftSideCenter=(halfZ+aftDoorHalf)/2;
+   box(aftBulkhead,'cabin.aft_bulkhead.port',[x1,deckY+1.23,-aftSideCenter],[.12,2.34,aftSideDepth]);
+   box(aftBulkhead,'cabin.aft_bulkhead.starboard',[x1,deckY+1.23,aftSideCenter],[.12,2.34,aftSideDepth]);
+   box(aftBulkhead,'cabin.aft_bulkhead.header',[x1,deckY+2.16,0],[.12,.48,aftDoorHalf*2]);
    for(const z of [-halfZ-.04,halfZ+.04]){rod(g,'cabin.window_upper_frame',[x0+.08,deckY+2.11,z],[x1-.08,deckY+2.11,z],.018,steel);rod(g,'cabin.window_lower_frame',[x0+.08,deckY+.98,z],[x1-.08,deckY+.98,z],.018,steel);}
    const vestibule=new T.Group();vestibule.name='returnShip.boarding_vestibule';root.add(vestibule);
    const vestibuleMid=(halfZ+gateZ)/2,vestibuleLen=gateZ-halfZ;
