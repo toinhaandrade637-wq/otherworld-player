@@ -1,9 +1,11 @@
-/* New V6.1 white return vessel candidate from abstract silhouette/material
- * study. No original private reference image embedded. Meters. */
+/* EP07 white return vessel with an enclosed passenger cabin, boarding vestibule
+ * and an auxiliary open aft deck. No original private reference image embedded. Meters. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.EP07ReturnShipV61=api;})(globalThis,function(){'use strict';
 function build(T){
  const root=new T.Group();root.name='returnShip.one_hull';const V=(...a)=>new T.Vector3(...a);
  const M={upper:new T.MeshPhysicalMaterial({color:0xd8ddde,metalness:.42,roughness:.26,clearcoat:.48,clearcoatRoughness:.20}),lower:new T.MeshPhysicalMaterial({color:0xa1a9ae,metalness:.55,roughness:.31,clearcoat:.32,clearcoatRoughness:.22}),boot:new T.MeshStandardMaterial({color:0x34393a,roughness:.62,metalness:.23}),steel:new T.MeshStandardMaterial({color:0xced1cf,metalness:.78,roughness:.27}),rubber:new T.MeshStandardMaterial({color:0x222628,metalness:.04,roughness:.92}),wood:new T.MeshStandardMaterial({color:0xd6c8b1,roughness:.76,metalness:.02}),seam:new T.MeshStandardMaterial({color:0x7c7060,roughness:.95}),glass:new T.MeshPhysicalMaterial({color:0x263844,roughness:.11,metalness:.19,clearcoat:1,clearcoatRoughness:.07,transparent:true,opacity:.78,side:T.DoubleSide}),black:new T.MeshStandardMaterial({color:0x202426,metalness:.15,roughness:.38}),seat:new T.MeshStandardMaterial({color:0xe4ddcf,roughness:.93,metalness:0}),warm:new T.MeshStandardMaterial({color:0xf7d5a1,emissive:0xffd49b,emissiveIntensity:1.5,roughness:.33}),rope:new T.MeshStandardMaterial({color:0xece8df,roughness:.88,metalness:0})};
+ const fittingApi=globalThis.EP07CabinFittings||(typeof module==='object'&&module.exports?require('./cabin-fittings.js'):null);
+ const cabinFittings=fittingApi?.create?.(T,M)||null;let cabinDoorLeaf=null;
  // Deterministic, small material texture sets; independent of geometry and
  // renderer. They describe actual surface properties, never baked shadows.
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u);},
@@ -150,8 +152,12 @@ function build(T){
  rod(wheelGroup,'steering shaft',[.02,0,0],[.25,0,0],.029,M.dark||M.black);
  box(helm,'recessed helm instrument bezel',[4.05,deckY+.89,.26],[.065,.12,.53],M.steel);box(helm,'black marine instrument glass',[4.008,deckY+.89,.26],[.015,.095,.46],M.black);
  for(let z of [-.39,-.28,-.17]){const b=mesh(helm,new T.CylinderGeometry(.025,.025,.015,12),M.dark||M.black,[4.008,deckY+.83,z],'helm toggle');b.rotation.z=Math.PI/2;}
- // Open U lounge. Boarding side interrupted by actual entrance; all six
- // stand on continuous open wood deck, not a closed ferry salon.
+ if(cabinFittings)cabinFittings.instrumentCluster(helm,3.91,deckY+1.18,0,'returnShip.helm.instrument_cluster');
+ // The aft lounge is now backed by a closed passenger cabin and a short, safe boarding vestibule.
+ if(cabinFittings){const cabin=cabinFittings.createWhiteCabin(root,{deckY,gateX,gateZ});cabinDoorLeaf=cabin.door;}
+ // The aft U lounge remains an auxiliary open deck. Passenger circulation
+ // enters through the vestibule into the enclosed cabin, with the deck
+ // retained as an observable exterior area.
  const lounge=group('yacht.open_aft_U_lounge');
  function cushion(parent,name,center,dims,rad,mat){const geo=new T.BoxGeometry(...dims,6,6,6),at=geo.attributes.position,half=V(...dims).multiplyScalar(.5),inter=half.clone().addScalar(-rad);
   for(let j=0;j<at.count;j++){let q=V().fromBufferAttribute(at,j),clamped=q.clone().clamp(inter.clone().negate(),inter),n=q.clone().sub(clamped);if(n.lengthSq()>0)q.copy(clamped).addScaledVector(n.normalize(),rad);at.setXYZ(j,q.x,q.y,q.z)}at.needsUpdate=true;geo.computeVertexNormals();return mesh(parent,geo,mat,center,name);}
@@ -192,7 +198,7 @@ function build(T){
  }
  const gang=group('returnShip.gangway');gang.position.set(gateX,deckY,gateZ);
  const anchors={origin:[0,0,0],bow:[14,deckY+.18,0],stern:[-14,deckY-.48,0],deck:[0,deckY,0],upperDeck:[0,deckY,0],board:[gateX,deckY,gateZ],boardingDoor:[gateX,deckY,gateZ],gangwayBase:[gateX,deckY,gateZ],gangwayTip:[gateX,deckY,gateZ+2.25],waterline:[0,0,0],shipLength:28,shipBeam:6.5};
- const animation={setGangwayLength(l){anchors.gangwayTip=[gateX,deckY,gateZ+l];},setGangwayVisible(v){gang.visible=!!v;},setBoardingDoor(){},setCutaway(mode){shade.visible=mode!=='upper'&&mode!=='both';}};
+ const animation={setGangwayLength(l){anchors.gangwayTip=[gateX,deckY,gateZ+l];},setGangwayVisible(v){gang.visible=!!v;},setBoardingDoor(open){const isOpen=!!open;if(cabinDoorLeaf)cabinDoorLeaf.rotation.y=isOpen?-Math.PI*.48:0;const leaf=root.getObjectByName('boarding_leaf');if(leaf&&leaf.parent?.name==='returnShip.boarding_door_1')leaf.rotation.y=isOpen?-Math.PI*.48:0;return isOpen;},setCutaway(mode){shade.visible=mode!=='upper'&&mode!=='both';}};
  root.traverse(o=>{if(!o.isMesh)return;if(o.material===M.wood&&o!==deck)teakUV(o);if(o.material===M.seat)metreUV(o,.064);});
  return{group:root,anchors,animation,gangway:gang,bridgeFinish,upper:{layer:root,roof:shade},source:'V61 original procedural white vessel design'};
 }
