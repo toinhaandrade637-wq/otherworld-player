@@ -203,9 +203,10 @@ export function crew(scene){
  const clothMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.89}),metal=new T.MeshStandardMaterial({vertexColors:true,metalness:.4,roughness:.34}),dark=new T.MeshStandardMaterial({color:0x1e2929})
  const cyl=new T.CylinderGeometry(.88,1,1,9)
  const pole=new T.Group(),brass=new T.MeshStandardMaterial({color:0xb7844e,metalness:.4,roughness:.43})
- pole.position.set(49.05,3,24);scene.add(pole)
+ pole.name='F08 • rescue pole';pole.position.set(49.05,3,24);scene.add(pole)
  const lever=new T.Mesh(cyl,brass);lever.scale.set(.092,1.13,.092);lever.position.y=.56;pole.add(lever)
  const grip=new T.Mesh(cyl,new T.MeshStandardMaterial({color:0xc14226}));grip.rotation.z=Math.PI/2;grip.scale.set(.055,.48,.055);grip.position.y=1.12;pole.add(grip)
+ grip.name='F08 • rescue grip'
  const base=new T.Mesh(cyl,dark);base.scale.set(.27,.17,.27);base.position.y=.08;pole.add(base)
  const timber=new T.MeshStandardMaterial({color:0xc68745,roughness:.75})
  const key=new T.Group();scene.add(key)
@@ -267,7 +268,8 @@ export function crew(scene){
   }
  })
  return (t,yes,poses,st)=>{
-   pole.visible=st.out>=0;grip.position.y=st.holder>=0?.89:1.12;lever.scale.y=grip.position.y;lever.position.y=grip.position.y/2
+   const holding=st.holder>=0&&(poses?.[st.holder]?.pose==='hold'||st.rescue>0)
+   pole.visible=st.out>=0;grip.position.y=holding?.89:1.12;lever.scale.y=grip.position.y;lever.position.y=grip.position.y/2
    const workerId=st.season===3?3:2
    const worker=poses?.[workerId]||actor(t,workerId)
    const handoff=st.season===2&&worker.pose==='pass'

@@ -1,6 +1,6 @@
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
 import {rx,cut,waterBase,floorInfo,clamp,mix,smooth} from './layout.js'
-import {detail,rockBatch,backlight} from './detail.js'
+import {detail,rockBatch,backlight} from './detail.js?v=11'
 const C=v=>new T.Color(v)
 export function random(seed=74){return ()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296}
 function moss(s){

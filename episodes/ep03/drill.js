@@ -52,7 +52,7 @@ const west=[[0,0,0],[13.53,50.5,2.45],[13.4,51.58,2.45],[12.49,51.34,2.45],[11.6
 const high=[[55.2,-30.31,5.32],[52.99,-31.12,5],[55.93,-28.15,5.32],[52.93,-29.78,5],[55.08,-27.04,5],[52.88,-28.6,5]]
 const east=[[38.8,53.95,1.23],[42.4,57.5,1.2],[41.5,53.01,1],[40.4,57.45,1],[40.45,54.56,1.1],[38.2,56.42,1.2]]
 const justNorth=[[50.44,-.21,3],[49.64,-1.43,3],[50.35,-3.24,3],[49.68,-5.44,3],[50.4,-2.04,3],[49.71,-4.27,3]]
-const holderPoint=[49.05,24,4.06]
+const holderPoint=[49.05,24,3.91]
 const position=a=>[a.x,a.z,a.y]
 const actorAt=(i)=>({name:teams[i],x:-60+(i%2?-.58:.58),z:65+(Math.floor(i/2)-1)*1.05,y:4,d:0,
  theta:Math.PI,moving:false,inside:false,pose:'idle',target:null,reach:0})
@@ -250,7 +250,7 @@ export function createDrill(){
     phase(.5,7,()=>{});break
    case 'tie':
     approach(0,[48.87,22.58,3],6)
-    contact(0,[48.31,22.83,3.42],'tie',9,6,()=>{st.tied=true;st.lashing=false},()=>{st.lashing=true})
+    contact(0,[48.495,22.75,3.42],'tie',9,6,()=>{st.tied=true;st.lashing=false},()=>{st.lashing=true})
     walk([0],trace(['log','ledge']),high,1.81,6)
     phase(.5,7,()=>{});break
    case 'clear':

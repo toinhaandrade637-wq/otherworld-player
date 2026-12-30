@@ -641,16 +641,20 @@ export function structures(scene,ctx){
     g.setAttribute('tint',new T.Float32BufferAttribute(shade,1));
     g.computeVertexNormals();emit(g,matte,rope,0,0,e,null,1,1,1,R*2,1);
   }
-  // Two working turns at the south lip are present in the hands before the knot is secure.
+  function mooring(d,anchor){
+    cyl(timber,log,d*1.69,1.23,anchor,.132,.174,1.27,10);
+    for(let j=0;j<4;j++)ring(matte,rope,d*1.69,1.36+j*.096,anchor,.161,.053,flat,12);
+  }
+  // The rehearsal starts on the southwest post, the story shot at the log lip.
   const working=group('F08 • first wraps',50,1.85,22.16);
+  mooring(-1,.67);
   wrap(-2.65,0);wrap(-2.65,1);
   const tie=group('F08 • lashings',50,1.85,22.16);
   for(const z of [-2.65,-21.65]){
     for(let j=z< -10?0:2;j<8;j++)wrap(z,j);
     for(let d of [-1,1]){
       const anchor=z<-10?-24.76:.67;
-      cyl(timber,log,d*1.69,1.23,anchor,.132,.174,1.27,10);
-      for(let j=0;j<4;j++)ring(matte,rope,d*1.69,1.36+j*.096,anchor,.161,.053,flat,12);
+      if(z< -10||d>0)mooring(d,anchor);
       // The two taut leads run outside the deck. A crossing turn and frapping
       // bind the broad wraps down into the flank, with a short unravelled tail.
       for(let j=0;j<2;j++){

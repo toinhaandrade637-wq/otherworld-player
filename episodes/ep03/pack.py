@@ -13,7 +13,7 @@ def module(file):
         return file.name
     text = file.read_text('utf-8')
     def sub(m):
-        child = module((file.parent / m[1]).resolve())
+        child = module((file.parent / m[1].split('?',1)[0]).resolve())
         return m[0].replace(m[1], '@@'+child+'@@')
     modules[file.name] = source.sub(sub, text)
     return file.name
@@ -48,7 +48,7 @@ def build(out):
  msg.hidden=false
 })
 </script>'''.replace('__SOURCES__',inline(modules))
-    body = body.replace('<script type="module" src="main.js"></script>','<!--\n'+license+'\n-->\n'+code)
+    body = body.replace('<script type="module" src="main.js?v=11"></script>','<!--\n'+license+'\n-->\n'+code)
     out.write_bytes(body.encode('utf-8'))
     print(out.name, out.stat().st_size, 'bytes',len(modules),'modules · no external assets')
 

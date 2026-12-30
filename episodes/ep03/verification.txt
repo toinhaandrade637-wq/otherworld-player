@@ -1,4 +1,4 @@
-EP03 R1 / Node 24 / node episodes/ep03/check.mjs
+EP03 R1.1 / Node 24 / node episodes/ep03/check.mjs
 Geometry, cameras, metre scale, access, DOM controls, offline assets and vendor checksum OK
 {
   "hz": 20,
@@ -37,13 +37,13 @@ Geometry, cameras, metre scale, access, DOM controls, offline assets and vendor 
 {"checks":18935,"clearance":{"actors":0.5955084144552911,"altar":1,"flood":0.13926666666666643},"finishTimes":[1269.4604827294856,1273.9004827296499,1375.2104827296437,1395.4875250362768],"missedSeasons":4,"successRuns":4,"tests":"preparation, route speed, wrong order, persistence, ice catch-up, rescue release and change, deadlines, door, all six, reset"}
 
 Local portal smoke test / Chromium SwiftShader / 875×520 and 390×844 CSS pixels
-Ready 7.5 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 'calls': 201, 'triangles': 990967, 'software': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 875, 'height': 520, 'post': True}
+Ready 9.1 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 'calls': 201, 'triangles': 991095, 'software': True, 'cpu': False, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 875, 'height': 520, 'post': True}
 Host navigation ok
 Clean mode ok
 Drill ok 六人前往水闸　·　还在营地。铜轮在花谷北面的水闸旁。
 Mobile ok []
 
-Earlier WebGL spot checks (same geometry; before ice timing and portal control revisions). Timings include waits and capture, not FPS.
+Earlier R1 WebGL spot checks (before scene refinement, contact and portal control revisions). Timings include waits and capture, not FPS.
 camp 20.07 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 'calls': 201, 'triangles': 990967, 'software': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 760, 'height': 459, 'post': True}
 502 26.46 {'mode': 'model', 'season': 1, 'time': 502, 'shot': '05', 'frames': 4, 'calls': 177, 'triangles': 680111, 'software': True, 'quality': True, 'eye': [-53.04, 9.01, -33.24], 'aim': [-51.74, 8.41, -33.49], 'width': 760, 'height': 395, 'post': True}
 525 2.14 {'mode': 'model', 'season': 1, 'time': 525, 'shot': '07', 'frames': 5, 'calls': 281, 'triangles': 644013, 'software': True, 'quality': True, 'eye': [12.14, 4.66, 53.53], 'aim': [11.67, 3.28, 51.08], 'width': 760, 'height': 395, 'post': True}
@@ -54,3 +54,25 @@ camp 20.07 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 
 1431 4.84 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 12, 'calls': 337, 'triangles': 552940, 'software': True, 'quality': True, 'eye': [44, 8.8, -48], 'aim': [44, 9.05, -60], 'width': 760, 'height': 395, 'post': True}
 gray 2.94 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 14, 'calls': 173, 'triangles': 333360, 'software': True, 'quality': True, 'eye': [44, 8.8, -48], 'aim': [44, 9.05, -60], 'width': 760, 'height': 459, 'post': True}
 fast 10.47 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 17, 'calls': 203, 'triangles': 397064, 'software': True, 'quality': False, 'eye': [44, 15.999999999999998, -22], 'aim': [44, 27, -66], 'width': 630, 'height': 380, 'post': False}
+
+CPU renderer, WebGL explicitly disabled, spring presets + other seasons.
+camp 0.15 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 1, 'calls': 725, 'triangles': 896403, 'software': True, 'cpu': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 760, 'height': 459, 'post': False}
+spring0 0.91 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '01', 'frames': 2, 'calls': 1266, 'triangles': 943719, 'software': True, 'cpu': True, 'quality': True, 'eye': [-28, 76, 106], 'aim': [19, 23, -39], 'width': 760, 'height': 459, 'post': False}
+spring2 1.01 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '04', 'frames': 3, 'calls': 255, 'triangles': 673315, 'software': True, 'cpu': True, 'quality': True, 'eye': [-65, 4.869999999999999, 31], 'aim': [-65, 6.3, 22], 'width': 760, 'height': 459, 'post': False}
+spring3 0.75 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '05', 'frames': 4, 'calls': 242, 'triangles': 578549, 'software': True, 'cpu': True, 'quality': True, 'eye': [-56, 10.25, -20.55], 'aim': [-48.9, 10.9, -34.5], 'width': 760, 'height': 459, 'post': False}
+spring4 0.83 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '06', 'frames': 5, 'calls': 757, 'triangles': 551657, 'software': True, 'cpu': True, 'quality': True, 'eye': [-7.000000000000002, 3.4499999999999984, 8.999999999999996], 'aim': [-17, 4.25, -11], 'width': 760, 'height': 459, 'post': False}
+spring5 0.67 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '07', 'frames': 6, 'calls': 689, 'triangles': 552673, 'software': True, 'cpu': True, 'quality': True, 'eye': [28.5, 4.550000000000001, 64], 'aim': [35.4, 1.87, 52], 'width': 760, 'height': 459, 'post': False}
+spring6 0.62 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '08', 'frames': 7, 'calls': 418, 'triangles': 493247, 'software': True, 'cpu': True, 'quality': True, 'eye': [40, 10.5, 26], 'aim': [50, 3, 11], 'width': 760, 'height': 459, 'post': False}
+spring7 0.83 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '09', 'frames': 8, 'calls': 123, 'triangles': 465515, 'software': True, 'cpu': True, 'quality': True, 'eye': [53, 6.749999999999999, -19], 'aim': [56, 6, -30], 'width': 760, 'height': 459, 'post': False}
+spring8 0.85 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '10', 'frames': 9, 'calls': 157, 'triangles': 492017, 'software': True, 'cpu': True, 'quality': True, 'eye': [44, 15.999999999999998, -22], 'aim': [44, 27, -66], 'width': 760, 'height': 459, 'post': False}
+spring1 1.03 {'mode': 'model', 'season': 0, 'time': 0, 'shot': '02', 'frames': 10, 'calls': 725, 'triangles': 896403, 'software': True, 'cpu': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 760, 'height': 459, 'post': False}
+rain 4.15 {'mode': 'model', 'season': 1, 'time': 550, 'shot': '02', 'frames': 11, 'calls': 505, 'triangles': 669449, 'software': True, 'cpu': True, 'quality': True, 'eye': [-61, 6.120000000000001, 77], 'aim': [-60, 5.37, 62], 'width': 760, 'height': 459, 'post': False}
+502 8.85 {'mode': 'model', 'season': 1, 'time': 502, 'shot': '05', 'frames': 14, 'calls': 418, 'triangles': 538499, 'software': True, 'cpu': True, 'quality': True, 'eye': [-53.04, 9.01, -33.24], 'aim': [-51.74, 8.41, -33.49], 'width': 760, 'height': 395, 'post': False}
+525 0.56 {'mode': 'model', 'season': 1, 'time': 525, 'shot': '07', 'frames': 15, 'calls': 453, 'triangles': 557381, 'software': True, 'cpu': True, 'quality': True, 'eye': [12.14, 4.66, 53.53], 'aim': [11.67, 3.28, 51.08], 'width': 760, 'height': 395, 'post': False}
+547 0.58 {'mode': 'model', 'season': 1, 'time': 547, 'shot': '07', 'frames': 16, 'calls': 1100, 'triangles': 660175, 'software': True, 'cpu': True, 'quality': True, 'eye': [22, 8, 60], 'aim': [23, 1.65, 51], 'width': 760, 'height': 395, 'post': False}
+940 5.67 {'mode': 'model', 'season': 2, 'time': 940, 'shot': '08', 'frames': 18, 'calls': 284, 'triangles': 384021, 'software': True, 'cpu': True, 'quality': True, 'eye': [52.93, 5.07, 18.41], 'aim': [51.21, 3.38, 19.66], 'width': 760, 'height': 395, 'post': False}
+1350 4.58 {'mode': 'model', 'season': 3, 'time': 1350, 'shot': '08', 'frames': 20, 'calls': 316, 'triangles': 421730, 'software': True, 'cpu': True, 'quality': True, 'eye': [52.695, 5.204000000000001, 19.12], 'aim': [50.975, 3.5140000000000002, 20.37], 'width': 760, 'height': 395, 'post': False}
+1410 0.96 {'mode': 'model', 'season': 3, 'time': 1410, 'shot': '08', 'frames': 21, 'calls': 303, 'triangles': 370760, 'software': True, 'cpu': True, 'quality': True, 'eye': [52.17, 5.1, 0.05999999999999983], 'aim': [50.45, 3.41, -0.72], 'width': 760, 'height': 395, 'post': False}
+1431 1.21 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 22, 'calls': 317, 'triangles': 465946, 'software': True, 'cpu': True, 'quality': True, 'eye': [44, 8.8, -48], 'aim': [44, 9.05, -60], 'width': 760, 'height': 395, 'post': False}
+gray 0.78 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 24, 'calls': 163, 'triangles': 276158, 'software': True, 'cpu': True, 'quality': True, 'eye': [44, 8.8, -48], 'aim': [44, 9.05, -60], 'width': 760, 'height': 459, 'post': False}
+fast 0.9 {'mode': 'model', 'season': 3, 'time': 1431, 'shot': '10', 'frames': 26, 'calls': 192, 'triangles': 338784, 'software': True, 'cpu': True, 'quality': False, 'eye': [44, 15.999999999999998, -22], 'aim': [44, 27, -66], 'width': 630, 'height': 380, 'post': False}

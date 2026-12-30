@@ -1,4 +1,4 @@
-# EP03　时间循环森林 · 四季勘景 R1
+# EP03　时间循环森林 · 四季勘景 R1.1
 
 [制作台](../../index.html#ep03) · [直接进入](index.html) · [资产台账](asset-manifest.json) · [文件校验](SHA256SUMS)
 
@@ -44,9 +44,16 @@
 
 - `layout.js` 为三维、平面与规则的米制基础。`score.js` 负责成功排演，`drill.js` 按实际到位和指令推进。`costume.js` 用分节肢体、服装、编号和腕环区分替身。
 - `valley.js`、`grove.js`、`detail.js`、`structures.js` 和 `atmosphere.js` 构建地形、水面、树根、树冠、贴地植被、机关、风雨和冰雪。基于程序材质、光照、遮蔽和雾构图。`lens.js` 在支持的设备上保留线性高光，结合深度遮蔽与色调映射。流畅档关闭该后期和动态阴影。
-- 在同一季同一秒，先暂停排演，再切换灰模与材质，复核门洞、桥头和手脚接触。程序材质和透明粒子保留。控制台 `EP03.diagnostics()` 提供机位、分辨率、绘制次数与三角形统计。软件渲染静止时按需绘制，动画和切季会慢。三维需要 WebGL 2，平面动线和指令可独立运行。
+- 在同一季同一秒，先暂停排演，再切换灰模与材质，复核门洞、桥头和手脚接触。程序材质和透明粒子保留。控制台 `EP03.diagnostics()` 提供机位、分辨率、绘制次数与三角形统计。软件渲染静止时按需绘制，动画和切季会慢。优先采用 WebGL 2。如果浏览器无法创建 WebGL 2 上下文，自动改用同一套网格的 CPU 绘制，平面动线和指令可独立运行。
 - 从仓库根目录运行 `python -m http.server 8080`，访问 [本地章节](http://localhost:8080/episodes/ep03/)。用 `python episodes/ep03/pack.py EP03.html` 构建可直接双击的离线单文件。只复用仓库中的 [Three.js r170](../../assets/props/vendor/three-r170/LICENSE.txt)（MIT），打包保留许可。
 - Node 22 及以上运行 `node episodes/ep03/check.mjs`。覆盖 20 Hz 全段 28,800 个时间点、跨季回营、路径支持面、道具锚点、开塔边界、六人过线、错误次序、救援和超时。另见 [回归记录](verification.txt)。这组采样不等同于逐帧渲染或全身碰撞测试。
 - Chromium 软件 WebGL 已抽查各季关键帧、同机位灰模、精细及流畅档。尚未验收 Windows 独显、手机真机和全部视角。人物表情、手指贴合、步态、绳索动力学、流体与近摄材质仍需细化。此版供走位和场地审查，不是六端联机或最终影视成片。
 
 方法参考 [项目标准](../../docs/production-standard.md)、[OpenAI 游戏场景开发案例](https://developers.openai.com/blog/how-to-build-games-with-astra)、[Three.js 材质](https://threejs.org/docs/pages/MeshStandardMaterial.html) 与 [色彩管理](https://threejs.org/manual/pages/color-management.html)。
+
+
+## R1.1 图形兼容与接触修订
+
+在 WebGL 2 无法初始化的设备上，`raster.js` 读取同一场景的矩阵、三角面、实例、相机和程序纹理。透视插值、近面裁剪、深度测试、太阳阴影和季节水位均在本地计算。`cpu-finish.js` 处理接触阴影、逆光和天气。CPU 路径对透明雾束、水面和材质高光采用简化表现，按需绘制，帧率较低。适合逐机位审查，连续排演建议打开浏览器硬件加速。两条路径都没有静态背景图。
+
+河岸主机位已移到浅滩上方，使左侧河面和右侧祭坛同框。修正了瀑布缺口的岩石支撑、秋季绑绳时南锚的显示顺序和冬季救援把手的下压时刻。回归分别覆盖可用 WebGL 2 的桌面模拟与关闭 WebGL 的 Chromium。

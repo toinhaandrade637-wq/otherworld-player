@@ -1,8 +1,8 @@
-import {createDrill} from './drill.js'
+import {createDrill} from './drill.js?v=11'
 import {ids,names,stations,clamp} from './layout.js'
 import {state,beats,acts,clock,seasonText,seasonName,actor,teams} from './score.js'
 import {plan,updatePlan} from './chart.js'
-import {makeScout} from './scout.js'
+import {makeScout} from './scout.js?v=11'
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],set=(e,s)=>{if(e.textContent!==s)e.textContent=s}
 const cameraNotes=[
  '钟塔在右，河谷从左后方折进画面。山脊、瀑布和树顶分作三层。',
@@ -134,9 +134,9 @@ async function switchTo(next){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
   if(token!==own)return
   try{
-   if(!studio)studio=makeScout($('view'),notify)
+   if(!studio){studio=makeScout($('view'),notify);if(studio.cpu)notify('当前使用 CPU 三维绘制，切换机位和季节会稍慢。')}
    studio.resize();studio.preset(id);$('load').hidden=true;invalidate()
-  }catch(e){console.error(e);set($('load'),'三维需要 WebGL 2，左上角仍可查看动线总图及平面联排。');return}
+  }catch(e){console.error(e);notify('图形环境不可用，已打开动线总图。');return switchTo('map')}
  }
  choose(id);seek(t)
 }
@@ -208,7 +208,7 @@ async function enterDrill(){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
   if(own!==token)return
   try{
-   if(!studio)studio=makeScout($('view'),notify)
+   if(!studio){studio=makeScout($('view'),notify);if(studio.cpu)notify('当前使用 CPU 三维绘制，切换机位和季节会稍慢。')}
    studio.resize();studio.setGray(false);$('load').hidden=true
   }catch(e){console.error(e);three=false;notify('当前浏览器无法启用三维，已返回平面联排');return enterDrill()}
  }
@@ -217,7 +217,7 @@ async function enterDrill(){
 $('switchView').onclick=()=>{three=!three;enterDrill()}
 $('hold').onclick=()=>{paused=!paused;refreshDrill()}
 function frame(ts){
- const delta=Math.min((ts-lastLoad)/1000,1.25)
+ const delta=Math.min((ts-lastLoad)/1000,studio?.cpu?.55:1.25)
  lastLoad=ts
  if(document.hidden){requestAnimationFrame(frame);return}
  if(play)seek(t+delta*parseInt($('speed').value))
@@ -310,7 +310,7 @@ $('info').onclick=()=>{
    $('book').showModal();return
  }
  const dimensions=['北向上，格距 10 m。F01 是观察机位，F06 用于交代上下游关系。','回营石环直径 10 m。六名替身各高 1.72 m，步行眼高 1.62 m。','分岔点 X −65、Z 24。北上闸边近路，到水闸西平台，西坡绕行比近路多约 21.63 m。','闸墙跨河，轮轴与踏杆在西岸。闸岸标高 8 m，机位从西南看向闸口。','河床自北向南降低，落水段在 Z −12 至 −9，落差约 6.45 m。','浮桥跨度 18 m，高水 2.20 m，浮桥面 2.45 m，低水 0.15 m。','树桥长 22 m，桥面约宽 2.3 m。南锚 Z 21，北锚 Z −1，桥面高 3 m。','高地标高 5 m。北锚到进塔判定线约 65 m，最后 21 秒平均速度约 3.3 m/s。','钟塔约高 45 m，塔门朝南，入口净宽 4 m。以六人中心各深入门内至少 0.38 m 为过线标准。']
- $('notes').innerHTML='<div class="meta">A18　 /　 EP 03　 ·　 V7.4.2</div><h2>F'+ids[id]+'　'+names[id]+'</h2><p>'+cameraNotes[id]+'</p><h3>尺度与视线</h3><p>'+dimensions[id]+'</p><h3>跨季连续性</h3>'+variations.map((a,s)=>'<p>'+seasonText[s]+'　'+a[id]+'</p>').join('')+'<h3>排演说明</h3><p>前三次钟响，六人回营，签到清零，场地改动和已点亮的灯保留。当季漏坛即失败。冬季冰封追上玩家后暂时出局，需一名队友连续压杆 45 秒。六人须在 24 分钟内全部进塔。</p><p>当前为实时三维勘景模型。尺度、分段时点及人物站位为排演提案。时间轴沿成功路线播放，另进机关联排可试失败及救援。人物为走位替身。切季直达代表时刻，时间条可回到季初。</p><p>点击景名选景　← → 换景　1–4 换季　H 净画面　Esc 返回</p>'
+ $('notes').innerHTML='<div class="meta">A18　 /　 EP 03　 ·　 V7.4.2</div><h2>F'+ids[id]+'　'+names[id]+'</h2><p>'+cameraNotes[id]+'</p><h3>尺度与视线</h3><p>'+dimensions[id]+'</p><h3>跨季连续性</h3>'+variations.map((a,s)=>'<p>'+seasonText[s]+'　'+a[id]+'</p>').join('')+'<h3>排演说明</h3><p>前三次钟响，六人回营，签到清零，场地改动和已点亮的灯保留。当季漏坛即失败。冬季冰封追上玩家后暂时出局，需一名队友连续压杆 45 秒。六人须在 24 分钟内全部进塔。</p><p>当前为实时三维勘景模型。'+(studio?.cpu?'此设备使用 CPU 光栅化，保留同一套网格与机位，水光和天气采用近似表现。':'')+'尺度、分段时点及人物站位为排演提案。时间轴沿成功路线播放，另进机关联排可试失败及救援。人物为走位替身。切季直达代表时刻，时间条可回到季初。</p><p>点击景名选景　← → 换景　1–4 换季　H 净画面　Esc 返回</p>'
  $('book').showModal()
 }
 $('exit').onclick=()=>$('book').close()

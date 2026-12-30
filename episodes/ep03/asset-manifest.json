@@ -1,7 +1,7 @@
 {
   "episode": "EP03",
   "title": "时间循环森林",
-  "version": "R1",
+  "version": "R1.1",
   "status": "在制 · 四季勘景与指令联排",
   "script": "V7.4.2 / 03-01..03-12",
   "units": "m",
@@ -24,8 +24,8 @@
   "files": [
     {
       "path": "README.md",
-      "size": 6584,
-      "sha256": "00aaedf45156ed1da23b5500c6e6dfad2577b4f18d707631b51ff8a50aef3697"
+      "size": 7479,
+      "sha256": "c81d9469c1a8bbefb80af37d5066f1af39dbe59e9d886e7a24962eae79051f24"
     },
     {
       "path": "atmosphere.js",
@@ -49,18 +49,23 @@
     },
     {
       "path": "costume.js",
-      "size": 14492,
-      "sha256": "e807f550220b33c83f0c328a7ca30168a81f4cf4fad6fe2d639461f692599faa"
+      "size": 14632,
+      "sha256": "1fa537a0f770a048014af909239e034c287a2e04800071ba128113e0dbc3ab92"
+    },
+    {
+      "path": "cpu-finish.js",
+      "size": 6250,
+      "sha256": "c7aab2071d2db7b208fa32e6a521d3a05146173b6158b69c0ca471525e9d8cb6"
     },
     {
       "path": "detail.js",
-      "size": 7481,
-      "sha256": "3dc608e1a9ed8cdfe23204d5ae874482ae7264a0e401d4b842e7325a59e59c9f"
+      "size": 7516,
+      "sha256": "f0c0f79081d1b211787413c71a254419b181b919302028b46badc2cd314c7c48"
     },
     {
       "path": "drill.js",
-      "size": 17994,
-      "sha256": "11c844f96a6f213078bc949de85e959a0c4d6dfa9bcafd091b5b627a852b6fb8"
+      "size": 17995,
+      "sha256": "e8e34a1f7a5a2c308265e579184236da701f243ca75f8cb4073016b626d33756"
     },
     {
       "path": "drill.test.mjs",
@@ -74,8 +79,8 @@
     },
     {
       "path": "index.html",
-      "size": 3595,
-      "sha256": "acb60fcca5006abaa5918044b7268fcc1e46198395dc24aac64525b958d2a920"
+      "size": 3600,
+      "sha256": "7bdc32fedcc6069e5f0f42e5cdaf0df53880aa0f3b084ec14339639751c56635"
     },
     {
       "path": "layout.js",
@@ -89,18 +94,23 @@
     },
     {
       "path": "main.js",
-      "size": 22028,
-      "sha256": "8926b51eb5fa5e9c440f1b2446ff33b4bcd4cd69164c1b12c606bc276f5c68fe"
+      "size": 22345,
+      "sha256": "3cc92a46b70155b77f4427c713b2fd695a7a87a2096d1054a3f7531676e95e5b"
     },
     {
       "path": "pack.py",
-      "size": 2156,
-      "sha256": "86f7ef3a00e3cce0b6a959530359999ee9c5cfc3d24ecba8b495aeafd9b3fc12"
+      "size": 2177,
+      "sha256": "8b8be864bbee9c1cb6bcaebd803d6ae3aaaf164c17497bfc801f108cacbfbb77"
     },
     {
       "path": "package.json",
       "size": 69,
       "sha256": "be1a7f050f08763d8c96e64c8097a20b407a42b1e51951627809a4e1a3aa20f2"
+    },
+    {
+      "path": "raster.js",
+      "size": 12408,
+      "sha256": "45fda9dc8d243a67c97fb1c0fa4877e2c2c2686ea3511fc991f061737efeab7a"
     },
     {
       "path": "score.js",
@@ -109,13 +119,13 @@
     },
     {
       "path": "scout.js",
-      "size": 10521,
-      "sha256": "983fdf3c3414bada2af31891d5a4d6cd7bb6fd3f830faa424ba94e70956ac8fc"
+      "size": 10938,
+      "sha256": "028de9741297eea659bb30c6df06c1643f3e939869e1fa20c6b05dcde1f7d8c9"
     },
     {
       "path": "structures.js",
-      "size": 45544,
-      "sha256": "7ff82fd0e664be001307452ebe285382c028ba0507ee728bfff51d7f3390d3ad"
+      "size": 45621,
+      "sha256": "dda4298a33db319511a9201efc5ec31b316213e8105398480cc440425da4185e"
     },
     {
       "path": "studio.css",
@@ -124,19 +134,19 @@
     },
     {
       "path": "valley.js",
-      "size": 15077,
-      "sha256": "8548b736eeac30410cc8e28cf75bafef820f74084f49fb83e8262e2a2dde31d4"
+      "size": 15082,
+      "sha256": "6fd57e6f93d79520988d68b063219a5e9977cdcf4dc7216507918f3f33d03b3d"
     },
     {
       "path": "verification.txt",
-      "size": 4258,
-      "sha256": "94fc6e890984c00f4b6c0d5a6c917fdf3e028c0d8870455e9afa058e46423b1d"
+      "size": 9728,
+      "sha256": "88248a9acc97606f1acb42d900182357f1a2acdaf6e2f8fcb74f8b9d9d58d9d1"
     }
   ],
   "offlineBuild": {
     "path": "EP03_时间循环森林_四季勘景.html",
-    "size": 929500,
-    "sha256": "7d414869887a917a3b8c5ad98e0fabcb9a60e087723fb893ef3388c240d040aa",
+    "size": 949572,
+    "sha256": "18b92c5a0fd32a0d961e49ae55639ac2907dcaebcbe8ce98aa6ddef838d28b4d",
     "publishedInTree": false
   }
 }

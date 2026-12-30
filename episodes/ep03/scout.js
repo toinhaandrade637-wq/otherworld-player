@@ -1,20 +1,21 @@
-import {crew} from './costume.js'
+import {raster} from './raster.js'
+import {crew} from './costume.js?v=11'
 import {makeLens} from './lens.js'
 import {atmosphere} from './atmosphere.js'
 import * as T from '../../assets/props/vendor/three-r170/three.module.min.js'
 import {clear,height,wet,paths,nearest,sample,clamp,length,mix,smooth} from './layout.js'
 import {state,allowed,actor,teams,mainLines} from './score.js'
 import {grove} from './grove.js'
-import {structures} from './structures.js'
-import {valley} from './valley.js'
+import {structures} from './structures.js?v=11'
+import {valley} from './valley.js?v=11'
 const V=(...a)=>new T.Vector3(...a)
 export const cameras=[
- [[-20,63,90],[31,20,-43],38],
+ [[-28,76,106],[19,23,-39],38],
  [[-61,6.12,77],[-60,5.37,62],54],
  [[-65,4.87,31],[-65,6.3,22],49],
  [[-56,10.25,-20.55],[-48.9,10.9,-34.5],53],
  [[-7,3.45,9],[-17,4.25,-11],45],
- [[36.6,3.46,62],[39.25,1.89,53],57],
+ [[28.5,4.55,64],[35.4,1.87,52],62],
  [[40,10.5,26],[50,3,11],55],
  [[53,6.75,-19],[56,6,-30],48],
  [[44,16,-22],[44,27,-66],60]
@@ -41,14 +42,18 @@ function dispose(scene){
  })
 }
 export function makeScout(canvas,notify){
- const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true})
+ const options={antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true,alpha:false,depth:true}
+ // Probe before creating any Three renderer so that a denied GPU allocation
+ // still leaves the canvas available for the CPU rasterizer.
+ const context=canvas.getContext('webgl2',options)
+ const renderer=context?new T.WebGLRenderer({canvas,context,...options}):raster(canvas)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
  renderer.toneMapping=T.ACESFilmicToneMapping
- const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info')
- const software=/SwiftShader|llvmpipe|software/i.test(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'')
+ const gl=context,info=gl?.getExtension('WEBGL_debug_renderer_info')
+ const software=!context||/SwiftShader|llvmpipe|software/i.test(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'')
  const cam=new T.PerspectiveCamera(50,1,.075,610),aim=V(),offset=new T.Spherical()
- const stats={frames:0,calls:0,triangles:0,software,quality:true};renderer.info.autoReset=false
- const lens=makeLens(renderer,cam,software)
+ const stats={frames:0,calls:0,triangles:0,software,cpu:!context,quality:true};renderer.info.autoReset=false
+ const lens=context?makeLens(renderer,cam,software):null
  const gray=new T.MeshStandardMaterial({color:0xa5a8a0,side:T.DoubleSide,roughness:.92})
  let scene,update,climate,haze,actors,fill,season=-1,sunDirty=true,moving=null,walking=false,fly=false,quality=true
  let last=0,st,lastId=1,detail=false,az=0,elev=0,x=-60,z=65,y=4,held={},drag,shadowPos=V(0,-100,0)
@@ -157,7 +162,7 @@ export function makeScout(canvas,notify){
    renderer.shadowMap.needsUpdate=true;sunDirty=false;shadowPos.copy(aim);moving=key
   }
   renderer.info.reset()
-  if(quality&&lens)lens.draw(scene,season);else renderer.render(scene,cam)
+  if(quality&&lens)lens.draw(scene,season);else if(renderer.cpu)renderer.render(scene,cam,season,env);else renderer.render(scene,cam)
   Object.assign(stats,{frames:stats.frames+1,season,quality,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
    eye:cam.position.toArray(),aim:aim.toArray(),width:canvas.width,height:canvas.height,post:!!(quality&&lens)})
  }
@@ -174,7 +179,7 @@ export function makeScout(canvas,notify){
  canvas.onkeydown=e=>{if(walking&&/^(Arrow|Key[WASD]|Shift)/.test(e.code)){e.preventDefault();e.stopPropagation();held[e.code]=1}}
  canvas.onkeyup=e=>held[e.code]=0;canvas.onblur=()=>held={}
  resize();preset(1)
- return {stats,software,resize,preset,insert,walk,follow,render,get walking(){return walking},get flying(){return fly!==false},
+ return {stats,software,cpu:!context,resize,preset,insert,walk,follow,render,get walking(){return walking},get flying(){return fly!==false},
   setGray(b){
     if(!scene)return
     scene.userData.gray=b
