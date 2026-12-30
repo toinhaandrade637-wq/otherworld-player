@@ -42,7 +42,7 @@ const palette = {
   woodLight: new THREE.MeshStandardMaterial({ color: '#a77b4c', roughness: .72 }),
   green: new THREE.MeshStandardMaterial({ color: '#315d50', roughness: .76 }),
   chalk: new THREE.MeshStandardMaterial({ color: '#254a42', roughness: .8 }),
-  glass: new THREE.MeshPhysicalMaterial({ color: '#87b6b3', roughness: .25, metalness: .05, transmission: .15, transparent: true, opacity: .58 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: '#a9c4bd', roughness: .38, metalness: .05, transmission: .08, transparent: true, opacity: .9, envMapIntensity: .55 }),
   frame: new THREE.MeshStandardMaterial({ color: '#6d796e', roughness: .58, metalness: .15 }),
   metal: new THREE.MeshStandardMaterial({ color: '#74736b', roughness: .42, metalness: .72 }),
   locker: new THREE.MeshStandardMaterial({ color: '#6e8178', roughness: .72, metalness: .18 }),
@@ -161,13 +161,18 @@ function table(x, z, w = 2.1, d = 1.05) {
 }
 function tree(x, z, s = 1) {
   cyl('tree-trunk', x, 2.1 * s, z, .26 * s, 4.2 * s, palette.wood, 10);
-  for (const [dx, dz, r] of [[0, 0, 2.8], [1.4, .3, 2.0], [-1.2, -.2, 2.1]]) {
-    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 2), palette.foliage); leaf.position.set(x + dx * s, (4.8 + r * .45) * s, z + dz * s); leaf.castShadow = true; leaf.receiveShadow = true; world.add(leaf);
+  const crowns = [[0, 0, 2.8, '#355b42'], [1.45, .35, 2.05, '#426b48'], [-1.25, -.25, 2.2, '#2e513d'], [.55, -1.15, 1.5, '#50784e']];
+  for (const [dx, dz, r, tone] of crowns) {
+    const mat = new THREE.MeshStandardMaterial({ color: tone, roughness: .97 });
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * s, 18, 10), mat);
+    leaf.scale.set(1.12, .82, .96); leaf.position.set(x + dx * s, (4.8 + r * .45) * s, z + dz * s);
+    leaf.castShadow = true; leaf.receiveShadow = true; world.add(leaf);
   }
 }
 
 function buildGround() {
-  plane('campus-ground', 0, 0, 0, 120, 120, palette.terrazzo);
+  const campusConcrete = new THREE.MeshStandardMaterial({ color: '#9a9a8d', roughness: .93, metalness: 0 });
+  plane('campus-ground', 0, 0, 0, 120, 120, campusConcrete);
   plane('playground', 0, .012, -31, 45, 20, new THREE.MeshStandardMaterial({ color: '#5d8c7e', roughness: .92 }));
   plane('running-track', 0, .02, -31, 52, 4.5, new THREE.MeshStandardMaterial({ color: '#8d5648', roughness: .9 }));
   for (let x = -20; x <= 20; x += 10) box('court-line', x, .035, -31, .08, .012, 20, palette.cream || palette.plaster, { cast: false });
@@ -183,7 +188,10 @@ function buildGround() {
   box('building-right', 23, 4, 18.5, .45, 8, 34, palette.plaster, { obstacle: true });
   for (let floor = 0; floor < 4; floor++) {
     const y = 2 + floor * 4.05;
-    box('floor-band', 0, y, 18.45, 45, .18, 16.8, palette.tileDark, { cast: false });
+    // Each level has a pale concrete balcony slab. The former dark full-width strip read as a floating game band.
+    box('floor-band', 0, y, 18.45, 45, .18, 16.8, palette.plasterShade, { cast: false });
+    box('balcony-edge', 0, y + .48, 10.25, 44.4, .72, .12, palette.plaster, { cast: false });
+    for (let x = -20; x <= 20; x += 5) box('balcony-post', x, y + .66, 10.14, .08, 1.05, .12, palette.frame, { cast: false });
     box('floor-slab', 0, y - 1.88, 18.45, 44.5, .16, 16.25, palette.plasterShade, { cast: false });
     box('floor-back-light', 0, y + 1.9, 26.65, 44.5, 3.65, .16, palette.plaster, { cast: false });
     for (let x = -18; x <= 18; x += 4.5) { box('facade-column', x, y + 1.9, 9.65, .22, 3.85, .35, palette.plasterShade); windowUnit(x, y + 2.2, 9.36, 2.7, 1.55, 0); }
@@ -197,8 +205,12 @@ function buildGround() {
 
 function buildAtmosphere() {
   const shaftMat = new THREE.MeshBasicMaterial({ color: '#f5d8a4', transparent: true, opacity: .055, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  // A shallow translucent plane is deliberately used for each shaft. ConeGeometry's
+  // open-ended bounding sphere can produce NaN in older WebGL builds while the
+  // corridor is loading, which breaks frustum culling and makes the whole frame flicker.
   for (const [x, z, rot] of [[-17, 7, -.08], [-8, 10, .1], [2, 10, -.06], [14, 10, .08]]) {
-    const shaft = new THREE.Mesh(new THREE.ConeGeometry(1.6, 9, 4, 1, true), shaftMat); shaft.position.set(x, 3.9, z); shaft.rotation.z = rot; shaft.rotation.x = Math.PI / 2; shaft.name = 'sun-shaft'; world.add(shaft);
+    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 9), shaftMat);
+    shaft.position.set(x, 3.9, z); shaft.rotation.set(Math.PI / 2, 0, rot); shaft.name = 'sun-shaft'; world.add(shaft);
   }
   const dust = new THREE.BufferGeometry(); const positions = new Float32Array(360 * 3); let seed = 29;
   const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -315,10 +327,10 @@ function buildCharacters() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', 1.05));
-  scene.add(new THREE.AmbientLight('#87938d', .28));
-  const sun = new THREE.DirectionalLight('#ffdca6', 2.15); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
-  const fill = new THREE.DirectionalLight('#a8c7cb', .42); fill.position.set(42, 18, 30); scene.add(fill);
+  scene.add(new THREE.HemisphereLight('#fff1d2', '#31474a', 2.25));
+  scene.add(new THREE.AmbientLight('#87938d', .62));
+  const sun = new THREE.DirectionalLight('#ffdca6', 4.8); sun.position.set(-34, 46, -38); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -55; sun.shadow.camera.right = 55; sun.shadow.camera.top = 65; sun.shadow.camera.bottom = -55; sun.shadow.bias = -.0007; scene.add(sun);
+  const fill = new THREE.DirectionalLight('#a8c7cb', 1.15); fill.position.set(42, 18, 30); scene.add(fill);
   for (const n of nodes.slice(0, 9)) { const light = new THREE.PointLight('#d89b68', .58, 9, 2); light.position.set(n.x, 2.8, n.z); world.add(light); }
 }
 
