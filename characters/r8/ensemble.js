@@ -31,10 +31,13 @@ export function performer(id=0,world=0){
  // The first pass was built for a narrow game-preview frame. Bring the
  // skull up to a believable adult head-to-shoulder ratio and let the lower
  // cheek overlap the neck transition instead of leaving a long cylinder.
- const headGain=c.female?1.055:1.075
+ // The previous compensation enlarged every skull against the torso and made
+ // the neutral characters read as oversized heads. Keep the authored facial
+ // landmarks intact while restoring an adult head-to-shoulder proportion.
+ const headGain=[.92,.95,.94,.93,.94,.93,.95,.92][id]??.94
  rig.head.scale.x*=headGain
- rig.head.scale.y*=1.035
- rig.head.scale.z*=1.045
+ rig.head.scale.y*=.97
+ rig.head.scale.z*=.975
  rig.head.position.y-=.004
  const eyes=id===0?linFace(c,rig.head):addFace(c,rig.head)
  fitSamples(rig.head.getObjectByName('面部 • 骨相').material.map,id)
