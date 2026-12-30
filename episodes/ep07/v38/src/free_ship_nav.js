@@ -17,7 +17,34 @@
  // White terminal passage only if the independently modeled return ship is actually present.
  // The validated bridge and cabin boarding axis are real supports from the V6 terminal fixture.
  const white=face!=='B'?extras.whiteObj?.group:null,whiteObj=extras.whiteObj;let whiteEnabled=!!(white?.visible&&whiteObj?.anchors&&whiteObj.gangway?.visible&&shipObj.anchors.returnGateOpen);
- if(whiteEnabled){white.updateMatrixWorld(true);nav.frame('white',()=>({x:white.position.x,y:white.position.y,z:white.position.z,yaw:white.rotation.y}));const end=whiteObj.anchors.gangwayTip[2];nav.surface('white.actual_boarding_gangway','white','upper',{x0:-.80,x1:.80,z0:3.25,z1:end,y:1.25});nav.surface('white.actual_boarding_vestibule','white','upper',{x0:-.82,x1:.82,z0:1.68,z1:3.25,y:1.25});nav.surface('white.actual_enclosed_cabin_floor','white','upper',{x0:-5.72,x1:-1.72,z0:-1.53,z1:1.53,y:1.25});}
+ if(whiteEnabled){
+  white.updateMatrixWorld(true);nav.frame('white',()=>({x:white.position.x,y:white.position.y,z:white.position.z,yaw:white.rotation.y}));
+  const end=whiteObj.anchors.gangwayTip[2],deckY=whiteObj.anchors.deck?.[1]??1.25;
+  nav.surface('white.actual_boarding_gangway','white','upper',{x0:-.80,x1:.80,z0:3.25,z1:end,y:deckY});
+  nav.surface('white.actual_boarding_vestibule','white','upper',{x0:-.82,x1:.82,z0:1.68,z1:3.25,y:deckY});
+  nav.surface('white.actual_enclosed_cabin_floor','white','upper',{x0:-5.72,x1:-1.72,z0:-1.53,z1:1.53,y:deckY});
+  // The previous white-ship adapter supplied floors only. That let a walk
+  // actor pass through the cabin shell and helm console because the visual
+  // meshes are intentionally excluded from the blue-ship nav provider. Keep
+  // the exact visual cabin as the source of dimensions, then register the
+  // load-bearing walls and operator hardware as explicit metre obstacles.
+  const wallY={y0:deckY,y1:deckY+2.52};
+  const whiteObstacle=(id,rect,opts={})=>nav.obstacle(id,'white','upper',{...rect,...wallY},opts);
+  whiteObstacle('white.cabin.port_wall',{x0:-5.85,x1:-1.62,z0:-1.76,z1:-1.64});
+  // The starboard side has the actual boarding door cut out around gateX.
+  const doorX=whiteObj.anchors.board?.[0]??-5.35;
+  whiteObstacle('white.cabin.starboard_wall.bow',{x0:-5.85,x1:doorX-.52,z0:1.64,z1:1.76});
+  whiteObstacle('white.cabin.starboard_wall.aft',{x0:doorX+.52,x1:-1.62,z0:1.64,z1:1.76});
+  whiteObstacle('white.cabin.bow_bulkhead',{x0:-5.91,x1:-5.79,z0:-1.76,z1:1.76});
+  whiteObstacle('white.cabin.aft_bulkhead',{x0:-1.68,x1:-1.56,z0:-1.76,z1:1.76});
+  const doorOpen=()=>whiteObj.anchors.boardingDoorOpen===true;
+  whiteObstacle('white.cabin.boarding_door_leaf',{x0:doorX-.08,x1:doorX+.08,z0:1.64,z1:1.86},{enabled:()=>!doorOpen()});
+  whiteObstacle('white.vestibule.rail.port',{x0:-.51,x1:-.41,z0:1.76,z1:3.15});
+  whiteObstacle('white.vestibule.rail.starboard',{x0:.41,x1:.51,z0:1.76,z1:3.15});
+  nav.surface('white.actual_helm_cockpit_floor','white','upper',{x0:.85,x1:5.58,z0:-1.48,z1:1.48,y:deckY});
+  whiteObstacle('white.helm.console',{x0:4.10,x1:4.55,z0:-1.14,z1:1.14},{y0:deckY,y1:deckY+1.65});
+  for(const [z,id] of [[-.66,'port'],[.66,'starboard']])whiteObstacle('white.helm.driver_seat.'+id,{x0:2.42,x1:3.18,z0:z-.38,z1:z+.38},{y0:deckY,y1:deckY+1.35});
+ }
  const local=shipObj.anchors[layer+'Corridor'];if(!local)throw Error('缺少真实船内起点');let a=nav.actor('inspection-only','ship',layer,W.vec(...local),{height:1.79,eye:1.66});let last=null;
  function legalLocal(x,z,frame='ship'){
  const y=frame==='white'?1.25:frame==='passenger'?passengerLocalY:shipObj.deckHeightAt?.(x,face)??base;if(!nav.frames.has(frame))return{ok:false,code:'unsupported_footprint'};
