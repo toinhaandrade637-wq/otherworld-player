@@ -559,6 +559,17 @@ document.querySelector('#girlBtn').addEventListener('click', startGirlRoute);
 const rescueBtn = document.querySelector('#rescueBtn'); rescueBtn.addEventListener('pointerdown', () => toggleRescue(true)); rescueBtn.addEventListener('pointerup', () => toggleRescue(false)); rescueBtn.addEventListener('pointerleave', () => toggleRescue(false));
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-buildGround(); buildInterior(); buildLifeTraces(); buildPlayground(); buildCharacters(); buildLights(); buildAtmosphere(); buildNodeMarkers(); updateRoute(); updateHud();
+buildGround(); buildInterior(); buildLifeTraces(); buildPlayground(); buildCharacters(); buildLights(); buildAtmosphere(); buildNodeMarkers();
+function validateGeometry() {
+  world.traverse((object) => {
+    const position = object.geometry?.attributes?.position;
+    if (!position) return;
+    const values = position.array;
+    for (let i = 0; i < values.length; i++) {
+      if (!Number.isFinite(values[i])) { console.warn('EP04_BAD_GEOMETRY', object.name, i, values[i]); break; }
+    }
+  });
+}
+validateGeometry(); updateRoute(); updateHud();
 window.__ZERO_BELL__ = { scene, camera, nodes, ringBell, broadcast, startGirlRoute, interact, getState: () => ({ gameStatus, bellIndex, broadcastUsed, broadcastRemaining, girlChoosing, finalConfirmed, captured, rescueProgress }) };
 loading.remove(); hud.hidden = false; canvas.focus(); animate();
