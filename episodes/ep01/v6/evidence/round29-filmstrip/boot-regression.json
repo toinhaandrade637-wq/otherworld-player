@@ -1,0 +1,57 @@
+{
+  "scope": "Exact candidate EP01 child and shared portal progress/first-draw helpers, actual shared ready bridge/capture functions, native DOM+renderer fixtures only. Tests same-origin/active iframe/row/studio/error/ready gating, scene-switch and replacement, safe text length, standalone no relay, initial context lost/missing/throw one draw only and healthy ready, post-ready throw unchanged.",
+  "mainSHA": "60512df195e0be167a1ff0b08ed9ee7b8294bd562b1233d3dd7dfcd6931e93b0",
+  "portalSHA": "82c32f7154102d96f8937c9fedfecc2d97024e3ad42e2531b1bc86d658bdd675",
+  "spoofRejectionCount": 5,
+  "sceneSwitchRejected": true,
+  "readyOverrideRejected": true,
+  "childRelay": [
+    {
+      "data": {
+        "type": "ep01:boot-progress",
+        "stage": "cat-parts",
+        "text": "正在读取 3/11"
+      },
+      "target": "https://example.test"
+    }
+  ],
+  "contextLost": {
+    "ready": true,
+    "firstFrameRendered": false,
+    "firstRenderedAt": null,
+    "firstRenderMs": null,
+    "firstDrawFailed": true,
+    "firstDrawFailure": "context-lost"
+  },
+  "missing": {
+    "ready": true,
+    "firstFrameRendered": false,
+    "firstRenderedAt": null,
+    "firstRenderMs": null,
+    "firstDrawFailed": true,
+    "firstDrawFailure": "context-unavailable"
+  },
+  "initialException": {
+    "ready": true,
+    "firstFrameRendered": false,
+    "firstRenderedAt": null,
+    "firstRenderMs": null,
+    "firstDrawFailed": true,
+    "firstDrawFailure": "draw-exception"
+  },
+  "healthy": {
+    "ready": true,
+    "firstFrameRendered": true,
+    "firstRenderedAt": 100,
+    "firstRenderMs": 0,
+    "firstDrawFailed": false,
+    "firstDrawFailure": null
+  },
+  "drawCounts": {
+    "lost": 1,
+    "missing": 1,
+    "thrown": 1,
+    "postReady": 2
+  },
+  "manualStillsRetained": true
+}

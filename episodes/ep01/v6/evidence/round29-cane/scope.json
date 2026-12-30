@@ -1,0 +1,18 @@
+{
+  "scope": "Actual isolated R28 authored chair meshes and wood frame, physical strand and open-hole rays and actual native static occupancy. Actual unchanged other source blocks. Not actual final whole-world GPU appearance, human seat load rating, full route or FPS. Also actual isolated four woven targets run through final Grade1, production Grade3 architectural selector, Grades4/5/6/7/10 material chain; actual mesh/material/geometry/attributes unchanged, no full-world Grade3 bake or real GPU.",
+  "baseline": "7bff0f7edb141c1ca726f73a3a0b3fd034bd3611",
+  "option": "chairCane=weave",
+  "optimizedWorld": "f4ee2290c547362a90211cb272444d7c66110d80bbf29926b6482f6d7d89c7df",
+  "combinedWorld": "f5b11663eeadbeabf3e7921b5427331a8272a0c0f45f9b9c9f6d7bfde7216c28",
+  "actualWoodEndContacts": [
+    316,
+    316
+  ],
+  "unchangedOriginalFrameLegMeshes": 44,
+  "actualStaticOccupancySamples": 25600,
+  "seatOpenAreaPercent": 55.01,
+  "backOpenAreaPercent": 50.57,
+  "actualCandidateTriangles": 71536,
+  "reductionFromFirstCandidate": 12512,
+  "combinedNative": "On/off combined world native reports identical to independent on/off candidate except source SHA. Default remains original cane. Final production material chain inspected by source only."
+}

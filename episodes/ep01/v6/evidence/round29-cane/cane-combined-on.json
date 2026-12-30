@@ -1,0 +1,313 @@
+{
+  "sourceSHA": "f5b11663eeadbeabf3e7921b5427331a8272a0c0f45f9b9c9f6d7bfde7216c28",
+  "sectionSHA": "7666c20d3ced098f921b89ed213049f609fd9749d5b13dc04ab6a8a31b18aef7",
+  "scope": "isolated exact current real chair block/helpers, actual geometry and materials, texture image placeholders; real front/back/rail point geometry and physical static body slices. No WebGL or structural load rating",
+  "frameCount": 44,
+  "frameHash": "5bbbf7fdd9dc52952fff99f3e56c39813cd25006d89ba83dd54c87ba3fadc08e",
+  "reports": [
+    {
+      "chair": "realCane_desk_chair_1",
+      "panel": "seat",
+      "bounds": [
+        [
+          6.378500002622604,
+          0.46035200001345944,
+          -0.36200000047683717
+        ],
+        [
+          6.7214999973773955,
+          0.4616479999865406,
+          -0.03799999952316285
+        ]
+      ],
+      "localBounds": [
+        [
+          -0.17149999737739563,
+          -0.16200000047683716,
+          -0.0006479999865405262
+        ],
+        [
+          0.17149999737739563,
+          0.16200000047683716,
+          0.0006479999865405262
+        ]
+      ],
+      "triangles": 21064,
+      "vertices": 10626,
+      "physical": {
+        "pitch": [
+          0.014913043478260871,
+          0.014727272727272728
+        ],
+        "stripWidth": 0.0046,
+        "stripThickness": 0.00066,
+        "bindingWidth": 0.002,
+        "bindingThickness": 0.00055
+      },
+      "anchors": 86,
+      "attached": 86,
+      "unattached": [],
+      "rays": {
+        "n": 1147,
+        "front": 516,
+        "back": 516,
+        "both": 516,
+        "none": 631,
+        "openFraction": 0.5501307759372276,
+        "minThickness": 7.835348606599624e-7,
+        "maxThickness": 0.001180022606212472
+      },
+      "boundaryEdges": 0,
+      "orientationErrors": 0,
+      "material": {
+        "name": "chairActualNaturalCane",
+        "color": "d8ba8a",
+        "roughness": 0.88,
+        "metalness": 0,
+        "side": 0,
+        "map": false,
+        "normalMap": false,
+        "vertexColors": true
+      },
+      "geometryHash": "df57dee43f34e54b253f0bf2bc8f4ae6df81ea781aea3b3d0e54b32c6965558e"
+    },
+    {
+      "chair": "realCane_desk_chair_1",
+      "panel": "back",
+      "bounds": [
+        [
+          6.741936934743427,
+          0.5853717406318857,
+          -0.35449999272823335
+        ],
+        [
+          6.793486142179651,
+          0.8346282593681142,
+          -0.045500007271766674
+        ]
+      ],
+      "localBounds": [
+        [
+          -0.15449999272823334,
+          -0.12701275944709778,
+          -0.0006479999865405262
+        ],
+        [
+          0.15449999272823334,
+          0.12701275944709778,
+          0.0006479999865405262
+        ]
+      ],
+      "triangles": 14704,
+      "vertices": 7432,
+      "physical": {
+        "pitch": [
+          0.014714285714285714,
+          0.014942677364466988
+        ],
+        "stripWidth": 0.0046,
+        "stripThickness": 0.00066,
+        "bindingWidth": 0.002,
+        "bindingThickness": 0.00055
+      },
+      "anchors": 72,
+      "attached": 72,
+      "unattached": [],
+      "rays": {
+        "n": 1147,
+        "front": 567,
+        "back": 567,
+        "both": 567,
+        "none": 580,
+        "openFraction": 0.5056669572798606,
+        "minThickness": 0.000014916476365383062,
+        "maxThickness": 0.0011901439701958428
+      },
+      "boundaryEdges": 0,
+      "orientationErrors": 0,
+      "material": {
+        "name": "chairActualNaturalCane",
+        "color": "d8ba8a",
+        "roughness": 0.88,
+        "metalness": 0,
+        "side": 0,
+        "map": false,
+        "normalMap": false,
+        "vertexColors": true
+      },
+      "geometryHash": "9a985931284337485c0e4e19d833438f026c57b2a5c285b3df2a286ee80fda0f"
+    },
+    {
+      "chair": "realCane_desk_chair_2",
+      "panel": "seat",
+      "bounds": [
+        [
+          6.608500002622605,
+          0.46035200001345944,
+          1.2579999995231628
+        ],
+        [
+          6.951499997377396,
+          0.4616479999865406,
+          1.582000000476837
+        ]
+      ],
+      "localBounds": [
+        [
+          -0.17149999737739563,
+          -0.16200000047683716,
+          -0.0006479999865405262
+        ],
+        [
+          0.17149999737739563,
+          0.16200000047683716,
+          0.0006479999865405262
+        ]
+      ],
+      "triangles": 21064,
+      "vertices": 10626,
+      "physical": {
+        "pitch": [
+          0.014913043478260871,
+          0.014727272727272728
+        ],
+        "stripWidth": 0.0046,
+        "stripThickness": 0.00066,
+        "bindingWidth": 0.002,
+        "bindingThickness": 0.00055
+      },
+      "anchors": 86,
+      "attached": 86,
+      "unattached": [],
+      "rays": {
+        "n": 1147,
+        "front": 516,
+        "back": 516,
+        "both": 516,
+        "none": 631,
+        "openFraction": 0.5501307759372276,
+        "minThickness": 7.835348606599624e-7,
+        "maxThickness": 0.001180022606212472
+      },
+      "boundaryEdges": 0,
+      "orientationErrors": 0,
+      "material": {
+        "name": "chairActualNaturalCane",
+        "color": "d8ba8a",
+        "roughness": 0.88,
+        "metalness": 0,
+        "side": 0,
+        "map": false,
+        "normalMap": false,
+        "vertexColors": true
+      },
+      "geometryHash": "df57dee43f34e54b253f0bf2bc8f4ae6df81ea781aea3b3d0e54b32c6965558e"
+    },
+    {
+      "chair": "realCane_desk_chair_2",
+      "panel": "back",
+      "bounds": [
+        [
+          6.971936934743427,
+          0.5853717406318857,
+          1.2655000072717666
+        ],
+        [
+          7.023486142179651,
+          0.8346282593681142,
+          1.5744999927282333
+        ]
+      ],
+      "localBounds": [
+        [
+          -0.15449999272823334,
+          -0.12701275944709778,
+          -0.0006479999865405262
+        ],
+        [
+          0.15449999272823334,
+          0.12701275944709778,
+          0.0006479999865405262
+        ]
+      ],
+      "triangles": 14704,
+      "vertices": 7432,
+      "physical": {
+        "pitch": [
+          0.014714285714285714,
+          0.014942677364466988
+        ],
+        "stripWidth": 0.0046,
+        "stripThickness": 0.00066,
+        "bindingWidth": 0.002,
+        "bindingThickness": 0.00055
+      },
+      "anchors": 72,
+      "attached": 72,
+      "unattached": [],
+      "rays": {
+        "n": 1147,
+        "front": 567,
+        "back": 567,
+        "both": 567,
+        "none": 580,
+        "openFraction": 0.5056669572798606,
+        "minThickness": 0.000014916476365383062,
+        "maxThickness": 0.0011901439701959087
+      },
+      "boundaryEdges": 0,
+      "orientationErrors": 0,
+      "material": {
+        "name": "chairActualNaturalCane",
+        "color": "d8ba8a",
+        "roughness": 0.88,
+        "metalness": 0,
+        "side": 0,
+        "map": false,
+        "normalMap": false,
+        "vertexColors": true
+      },
+      "geometryHash": "9a985931284337485c0e4e19d833438f026c57b2a5c285b3df2a286ee80fda0f"
+    }
+  ],
+  "occupancy": [
+    {
+      "mode": "human",
+      "samples": 12800,
+      "legal": 4824,
+      "hash": "707cb5ebae43157531a24f6fc3a28fdcccf7ba361d34f26e0916ec61513e84ec"
+    },
+    {
+      "mode": "micro",
+      "samples": 12800,
+      "legal": 12600,
+      "hash": "ac159687fb2c21abc16fdb2768851c272070747b4c8e1803abbc1edf8714dbc6"
+    }
+  ],
+  "info": {
+    "meshCount": 48,
+    "types": {
+      "human": {
+        "triangles": 72768,
+        "bins": 24,
+        "activeMeshes": 40,
+        "body": [
+          0.045,
+          1.74
+        ],
+        "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+      },
+      "micro": {
+        "triangles": 1088,
+        "bins": 20,
+        "activeMeshes": 16,
+        "body": [
+          0.002,
+          0.039
+        ],
+        "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+      }
+    },
+    "lastHit": null
+  }
+}

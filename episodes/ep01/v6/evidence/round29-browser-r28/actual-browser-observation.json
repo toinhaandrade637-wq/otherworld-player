@@ -1,0 +1,61 @@
+{
+  "scope": "Actual deployed R28 cloud browser UI observations from one portal session. No simulated images, no native fixture substitution. This is a sanitized textual observation, not screenshot bytes, a GPU performance benchmark, or a full gameplay acceptance.",
+  "commit": "7bff0f7edb141c1ca726f73a3a0b3fd034bd3611",
+  "tree": "d8d11902c9d221f212fbfae1c3ef1c313aefcfee",
+  "httpExact7": true,
+  "entry": "https://toinhaandrade637-wq.github.io/otherworld-player/?renderProbe=1#ep01",
+  "child": "episodes/ep01/v6/index.html?v=ep01-r28-20261230&renderProbe=1",
+  "observedBoot": {
+    "loadingPosterAndProgress": true,
+    "observedStages": ["恢复狸花猫原始网格与骨骼数据（0/22）", "actual actor and material stages", "ready; loading poster dismissed; actual responsive camera controls"],
+    "coldLoadTimed": false,
+    "intermittentObservationTimeouts": true
+  },
+  "sameSessionSameCamera": {
+    "camera": "入口·电视墙 (hero)",
+    "quality": "流畅 throughout",
+    "actualControlGroup": "渲染排查 · 单因素测试（非正式画质）",
+    "modes": [
+      {"selection":"原画面对照", "actualSelected":true, "actualRoomVisible":true, "observation":"Bright concrete/walls, wood floor and cabinets, wine red sofa, yellow patterned rug, ceiling and ceramics; no pervasive dark material symptom before any mode switch."},
+      {"selection":"只关闭 HDR 后处理", "actualSelected":true, "actualRoomVisible":true, "observation":"Bright room remained; glass tabletop appeared more transparent, minor shading differences."},
+      {"selection":"只关闭环境反射", "actualSelected":true, "actualRoomVisible":true, "observation":"Metal pedestal/table and sofa noticeably darker, concrete remained lit."},
+      {"selection":"只关闭矩形面积光", "actualSelected":true, "actualRoomVisible":true, "observation":"Room and sofa darker; direct sunlight and pigment remained visible."},
+      {"selection":"原画面对照", "actualSelected":true, "actualRoomVisible":true, "observation":"Room looked like initial bright baseline after restore."}
+    ],
+    "sameTabNoRestart": true,
+    "widespreadBlackReproduced": false,
+    "r27BlackFailureRootCauseEstablished": false,
+    "comparisonLimit":"Actual qualitative screenshots observed in browser; no local screenshot bytes or numeric image difference. Diagnostic group partially covered right edge, same visible central/left region retained. No FPS measured."
+  },
+  "postRestoreActualViews": {
+    "door":"Closed brown wood double leaves, black recessed handles, pale snake/infinity-like central emblem. Emblem faint and central white seam appears dotted at oblique angle; visual quality remains below reference.",
+    "orangeChair":"Broad horizontal brown seat and back with textile; adjacent doorway not obstructed in sampled frame. Outer shell glossy and sharp highlights still somewhat plastic-looking.",
+    "sofa":"Red textured upholstery, draped blue-gray plaid blanket to rug, visible lower seam; broad dark stripe under seam looks harsh.",
+    "miniatureWalk": {
+      "actualEntry":"路线 → 3cm 视高步行浏览",
+      "eyeHeightMetres":0.03,
+      "displayedSpeed":0.10,
+      "initialXZMetres":[-3.14,0.09],
+      "afterActualForwardPadXZMetres":[-3.16,0.10],
+      "displayDeltaApproxMetres":0.02236,
+      "actualViewChanged":true,
+      "actualExitVerified":true,
+      "fullRoomWalkOrCatCollisionAcceptance":false
+    },
+    "cat": {
+      "actualFilmstripButton":"猫 · 胡须与眼神",
+      "filmstripResultAtCurrentStoryPose":"Cat absent; pink chair shown. Camera did select without resolving current story pose.",
+      "actualRouteButton":"狸花猫 · 眼神",
+      "routeResult":"Cat genuinely visible in close-up after selecting route, confirmed with menu dismissed. Short-haired brown-black tabby, striped face and tail, whiskers and dark glossy eyes; eye roundness somewhat stylized and face shading softened.",
+      "suggestedScope":"In director mode, align the semantic filmstrip event with its appropriate review time; avoid seeking or changing live game state."
+    }
+  },
+  "pageConsoleObservedWarnings": [
+    "Scripts build/three.js and build/three.min.js deprecated",
+    "sigmaRadians, 0.065, is too large and will clip, as it requested 32 samples when the maximum is set to 20 (twice)",
+    "WARNING: Multiple instances of Three.js being imported."
+  ],
+  "pageShaderCompileLinkTextureContextErrorsObserved":0,
+  "otherConsoleErrors":"Unrelated extension metadata errors; not counted as scene failures.",
+  "conclusion":"R28 actual baseline and all three isolated modes plus restoration were visibly rendered in one session without reproducing earlier R27 pervasive black-material issue. This does not establish its cause or general resolution. Current quality remains WIP, the full current source walk/game acceptance is not verified, and operation latency in this cloud observation was intermittent."
+}

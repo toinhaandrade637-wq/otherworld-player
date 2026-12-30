@@ -1,0 +1,1920 @@
+{
+  "scope": "isolated exact production egg chair block/helpers and real final Grade4 material module; actual generated DataTexture bytes, native geometry and physical body slice. No WebGL/image/performance claim",
+  "worldSHA": "18accfc7602493eb7ad19f997e9af5a4ca6b4cf3f0e52b9d4329c384e993d59c",
+  "gradeSHA": "70da3dbda56c36dbb7b7ea4f390a67c30bcdd3b2efb905de0ba2a100878c8e9c",
+  "geometryHash": "6b59312dee1920fde73b06a6c8897a57e94ec44f6589ff64c9c996ef5413776b",
+  "geometryCount": 25,
+  "materials": [
+    {
+      "object": "eggChairOuterShell",
+      "material": "EP01_finish_gelcoat_eggChairOuterShell",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 0.47,
+      "roughQ": [
+        0.3520392156862745,
+        0.3630980392156863,
+        0.376,
+        0.38890196078431366,
+        0.40180392156862743
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.5,
+      "specularIntensity": 0.83,
+      "clearcoat": 0.38,
+      "clearcoatRoughness": 0.29,
+      "envMapIntensity": 0.67,
+      "metalness": 0,
+      "normalScale": [
+        0.95,
+        0.95
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4e01ccd78f210ec8fcd02ae3d142b60c26d87b2730deaf4bda365a9cc176ab0b",
+        "colorSpace": "srgb",
+        "repeat": [
+          12.674188585689029,
+          4.143629810391037
+        ],
+        "offset": [
+          0.3751961606031275,
+          0.29056394549332654
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "5c923826282b3d91b7b1083f40fd3d082771f59b215a1f7bcca47acceadb3f22",
+        "colorSpace": "",
+        "repeat": [
+          12.674188585689029,
+          4.143629810391037
+        ],
+        "offset": [
+          0.3751961606031275,
+          0.29056394549332654
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "8c9a0fa6801050386f268fa6ed3a25e786e9be965613ad58fcc2471d47312383",
+        "colorSpace": "",
+        "repeat": [
+          12.674188585689029,
+          4.143629810391037
+        ],
+        "offset": [
+          0.3751961606031275,
+          0.29056394549332654
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairInnerShell",
+      "material": "EP01_finish_upholstery_eggChairInnerShell",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          24.255325999716987,
+          7.929903456436235
+        ],
+        "offset": [
+          0.3751961606031275,
+          0.29056394549332654
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          24.255325999716987,
+          7.929903456436235
+        ],
+        "offset": [
+          0.3751961606031275,
+          0.29056394549332654
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          24.255325999716987,
+          7.929903456436235
+        ],
+        "offset": [
+          0.3751961606031275,
+          0.29056394549332654
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggCutEdgeRim",
+      "material": "EP01_finish_gelcoat_eggCutEdgeRim",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 0.47,
+      "roughQ": [
+        0.3520392156862745,
+        0.3630980392156863,
+        0.376,
+        0.38890196078431366,
+        0.40180392156862743
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.5,
+      "specularIntensity": 0.83,
+      "clearcoat": 0.38,
+      "clearcoatRoughness": 0.29,
+      "envMapIntensity": 0.67,
+      "metalness": 0,
+      "normalScale": [
+        0.95,
+        0.95
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4e01ccd78f210ec8fcd02ae3d142b60c26d87b2730deaf4bda365a9cc176ab0b",
+        "colorSpace": "srgb",
+        "repeat": [
+          11.11507546586786,
+          0.35342917352885167
+        ],
+        "offset": [
+          0.7307065377781882,
+          0.5843887600545745
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "5c923826282b3d91b7b1083f40fd3d082771f59b215a1f7bcca47acceadb3f22",
+        "colorSpace": "",
+        "repeat": [
+          11.11507546586786,
+          0.35342917352885167
+        ],
+        "offset": [
+          0.7307065377781882,
+          0.5843887600545745
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "8c9a0fa6801050386f268fa6ed3a25e786e9be965613ad58fcc2471d47312383",
+        "colorSpace": "",
+        "repeat": [
+          11.11507546586786,
+          0.35342917352885167
+        ],
+        "offset": [
+          0.7307065377781882,
+          0.5843887600545745
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairLoadBearingSeatPan",
+      "material": "EP01_finish_upholstery_eggChairLoadBearingSeatPan",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          8.333333333333334,
+          8.333333333333334
+        ],
+        "offset": [
+          0.8399831554479857,
+          0.7926795607881341
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          8.333333333333334,
+          8.333333333333334
+        ],
+        "offset": [
+          0.8399831554479857,
+          0.7926795607881341
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          8.333333333333334,
+          8.333333333333334
+        ],
+        "offset": [
+          0.8399831554479857,
+          0.7926795607881341
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatLoadBrace",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.64,
+      "roughQ": null,
+      "color": [
+        0.09989872823822872,
+        0.07036009568874305,
+        0.05126945836711539
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0.23,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatShellMount",
+      "material": "EP01_finish_upholstery_eggChairSeatShellMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatPanMount",
+      "material": "EP01_finish_upholstery_eggChairSeatPanMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.35216861040149083,
+          0.6265140808249158
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.35216861040149083,
+          0.6265140808249158
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.35216861040149083,
+          0.6265140808249158
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatLoadBrace",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.64,
+      "roughQ": null,
+      "color": [
+        0.09989872823822872,
+        0.07036009568874305,
+        0.05126945836711539
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0.23,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatShellMount",
+      "material": "EP01_finish_upholstery_eggChairSeatShellMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatPanMount",
+      "material": "EP01_finish_upholstery_eggChairSeatPanMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.12077871154080581,
+          0.6755277981691825
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.12077871154080581,
+          0.6755277981691825
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.12077871154080581,
+          0.6755277981691825
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatLoadBrace",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.64,
+      "roughQ": null,
+      "color": [
+        0.09989872823822872,
+        0.07036009568874305,
+        0.05126945836711539
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0.23,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatShellMount",
+      "material": "EP01_finish_upholstery_eggChairSeatShellMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatPanMount",
+      "material": "EP01_finish_upholstery_eggChairSeatPanMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.09055844556786084,
+          0.8468657380079072
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.09055844556786084,
+          0.8468657380079072
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.09055844556786084,
+          0.8468657380079072
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatLoadBrace",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.64,
+      "roughQ": null,
+      "color": [
+        0.09989872823822872,
+        0.07036009568874305,
+        0.05126945836711539
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0.23,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatShellMount",
+      "material": "EP01_finish_upholstery_eggChairSeatShellMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatPanMount",
+      "material": "EP01_finish_upholstery_eggChairSeatPanMount",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.4807400080563361,
+          0.12065081953086211
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.4807400080563361,
+          0.12065081953086211
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "offset": [
+          0.4807400080563361,
+          0.12065081953086211
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSeatCushion",
+      "material": "EP01_finish_upholstery_eggChairSeatCushion",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          2.9788889580589384,
+          1.707077307005723
+        ],
+        "offset": [
+          0.7549484341300439,
+          0.3932010089962746
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          2.9788889580589384,
+          1.707077307005723
+        ],
+        "offset": [
+          0.7549484341300439,
+          0.3932010089962746
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          2.9788889580589384,
+          1.707077307005723
+        ],
+        "offset": [
+          0.7549484341300439,
+          0.3932010089962746
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairBackCushion",
+      "material": "EP01_finish_upholstery_eggChairBackCushion",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 1,
+      "roughQ": [
+        0.8941176470588236,
+        0.9058823529411765,
+        0.9254901960784314,
+        0.9490196078431372,
+        0.9725490196078431
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.46,
+      "specularIntensity": 0.22,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "envMapIntensity": 0.29,
+      "metalness": 0,
+      "normalScale": [
+        0.76,
+        0.76
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+        "colorSpace": "srgb",
+        "repeat": [
+          0.9499999880790709,
+          0.9541667298142213
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+        "colorSpace": "",
+        "repeat": [
+          0.9499999880790709,
+          0.9541667298142213
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+        "colorSpace": "",
+        "repeat": [
+          0.9499999880790709,
+          0.9541667298142213
+        ],
+        "offset": [
+          0.37751547232678057,
+          0.2083154065088172
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairBackMount",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.86,
+      "roughQ": null,
+      "color": [
+        0.14412847084818123,
+        0.09989872823822872,
+        0.06662593863608139
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairBackMount",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.86,
+      "roughQ": null,
+      "color": [
+        0.14412847084818123,
+        0.09989872823822872,
+        0.06662593863608139
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairBackMount",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.86,
+      "roughQ": null,
+      "color": [
+        0.14412847084818123,
+        0.09989872823822872,
+        0.06662593863608139
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairBackMount",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.86,
+      "roughQ": null,
+      "color": [
+        0.14412847084818123,
+        0.09989872823822872,
+        0.06662593863608139
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairSwivelPedestal",
+      "material": "EP01_finish_gelcoat_eggChairSwivelPedestal",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 0.47,
+      "roughQ": [
+        0.3520392156862745,
+        0.3630980392156863,
+        0.376,
+        0.38890196078431366,
+        0.40180392156862743
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.5,
+      "specularIntensity": 0.83,
+      "clearcoat": 0.38,
+      "clearcoatRoughness": 0.29,
+      "envMapIntensity": 0.67,
+      "metalness": 0,
+      "normalScale": [
+        0.95,
+        0.95
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4e01ccd78f210ec8fcd02ae3d142b60c26d87b2730deaf4bda365a9cc176ab0b",
+        "colorSpace": "srgb",
+        "repeat": [
+          7.304203287861513,
+          0.41666667287548387
+        ],
+        "offset": [
+          0.8698260418301974,
+          0.19311442160818595
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "5c923826282b3d91b7b1083f40fd3d082771f59b215a1f7bcca47acceadb3f22",
+        "colorSpace": "",
+        "repeat": [
+          7.304203287861513,
+          0.41666667287548387
+        ],
+        "offset": [
+          0.8698260418301974,
+          0.19311442160818595
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "8c9a0fa6801050386f268fa6ed3a25e786e9be965613ad58fcc2471d47312383",
+        "colorSpace": "",
+        "repeat": [
+          7.304203287861513,
+          0.41666667287548387
+        ],
+        "offset": [
+          0.8698260418301974,
+          0.19311442160818595
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairBearing",
+      "material": "",
+      "type": "MeshStandardMaterial",
+      "roughness": 0.45,
+      "roughQ": null,
+      "color": [
+        0.14412847084818123,
+        0.10461648408208657,
+        0.0722718506743852
+      ],
+      "ior": null,
+      "specularIntensity": null,
+      "clearcoat": null,
+      "clearcoatRoughness": null,
+      "envMapIntensity": 0.45,
+      "metalness": 0.55,
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    },
+    {
+      "object": "eggChairIntegratedLoadCup",
+      "material": "EP01_finish_gelcoat_eggChairIntegratedLoadCup",
+      "type": "MeshPhysicalMaterial",
+      "roughness": 0.47,
+      "roughQ": [
+        0.3520392156862745,
+        0.3630980392156863,
+        0.376,
+        0.38890196078431366,
+        0.40180392156862743
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "ior": 1.5,
+      "specularIntensity": 0.83,
+      "clearcoat": 0.38,
+      "clearcoatRoughness": 0.29,
+      "envMapIntensity": 0.67,
+      "metalness": 0,
+      "normalScale": [
+        0.95,
+        0.95
+      ],
+      "map": {
+        "width": 512,
+        "height": 512,
+        "sha": "4e01ccd78f210ec8fcd02ae3d142b60c26d87b2730deaf4bda365a9cc176ab0b",
+        "colorSpace": "srgb",
+        "repeat": [
+          2.356194583819102,
+          0.20833333643774193
+        ],
+        "offset": [
+          0.002030462725560754,
+          0.26714758674314887
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "normal": {
+        "width": 512,
+        "height": 512,
+        "sha": "5c923826282b3d91b7b1083f40fd3d082771f59b215a1f7bcca47acceadb3f22",
+        "colorSpace": "",
+        "repeat": [
+          2.356194583819102,
+          0.20833333643774193
+        ],
+        "offset": [
+          0.002030462725560754,
+          0.26714758674314887
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "rough": {
+        "width": 512,
+        "height": 512,
+        "sha": "8c9a0fa6801050386f268fa6ed3a25e786e9be965613ad58fcc2471d47312383",
+        "colorSpace": "",
+        "repeat": [
+          2.356194583819102,
+          0.20833333643774193
+        ],
+        "offset": [
+          0.002030462725560754,
+          0.26714758674314887
+        ],
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}"
+    }
+  ],
+  "report": {
+    "ok": true,
+    "version": "residential-finish-detail-v1",
+    "geometryChanged": false,
+    "lightSourcesChanged": false,
+    "shaderHooksPreserved": true,
+    "surfaces": [
+      {
+        "name": "eggChairOuterShell",
+        "type": "gelcoat",
+        "originalName": "eggChairFibreglassLacquer",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "SphereGeometry",
+        "physicalSpan": [
+          3.0599112445964582,
+          0.9944711544938488
+        ],
+        "uvSpan": [
+          1.0059523810632527,
+          1
+        ],
+        "repeat": [
+          12.674188585689029,
+          4.143629810391037
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairInnerShell",
+        "type": "upholstery",
+        "originalName": "eggChairTailoredInnerLining",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "SphereGeometry",
+        "physicalSpan": [
+          2.9279643531456867,
+          0.9515884147723481
+        ],
+        "uvSpan": [
+          1.0059523810632527,
+          1
+        ],
+        "repeat": [
+          24.255325999716987,
+          7.929903456436235
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggCutEdgeRim",
+        "type": "gelcoat",
+        "originalName": "",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "TorusGeometry",
+        "physicalSpan": [
+          2.6676181118082867,
+          0.0848230016469244
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          11.11507546586786,
+          0.35342917352885167
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairLoadBearingSeatPan",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "ExtrudeGeometry",
+        "physicalSpan": [
+          0.6140000224113463,
+          0.5189999938011168
+        ],
+        "uvSpan": [
+          0.6100000143051147,
+          1.259499967098236
+        ],
+        "repeat": [
+          8.333333333333334,
+          8.333333333333334
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06912030279636382,
+          0.054776869714260094
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06943394243717192,
+          0.05536479875445365
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06912030279636382,
+          0.054776869714260094
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5760025233030318,
+          0.4564739142855008
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatShellMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryShellMount",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.06943394243717192,
+          0.05536479875445365
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.5786161869764327,
+          0.4613733229537805
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatPanMount",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsterySeatPanTrim",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BoxGeometry",
+        "physicalSpan": [
+          0.0780000016093254,
+          0.05499999970197677
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          0.650000013411045,
+          0.45833333084980643
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSeatCushion",
+        "type": "upholstery",
+        "originalName": "eggChairUpholstery",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "SphereGeometry",
+        "physicalSpan": [
+          2.1830999791622157,
+          0.6145478305220603
+        ],
+        "uvSpan": [
+          6.10714265704155,
+          3
+        ],
+        "repeat": [
+          2.9788889580589384,
+          1.707077307005723
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairBackCushion",
+        "type": "upholstery",
+        "originalName": "eggChairUpholsteryBack",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "BufferGeometry",
+        "physicalSpan": [
+          0.5699999928474425,
+          0.4580000042915344
+        ],
+        "uvSpan": [
+          5,
+          3.999999772757292
+        ],
+        "repeat": [
+          0.9499999880790709,
+          0.9541667298142213
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairSwivelPedestal",
+        "type": "gelcoat",
+        "originalName": "eggChairFibreglassLacquer",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "LatheGeometry",
+        "physicalSpan": [
+          1.753008789086763,
+          0.10000000149011612
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          7.304203287861513,
+          0.41666667287548387
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      },
+      {
+        "name": "eggChairIntegratedLoadCup",
+        "type": "gelcoat",
+        "originalName": "eggChairFibreglassLacquer",
+        "originalMap": "procedural",
+        "originalBump": null,
+        "geometry": "LatheGeometry",
+        "physicalSpan": [
+          0.5654867001165844,
+          0.05000000074505806
+        ],
+        "uvSpan": [
+          1,
+          1
+        ],
+        "repeat": [
+          2.356194583819102,
+          0.20833333643774193
+        ],
+        "sidePreserved": true,
+        "shadowSidePreserved": true,
+        "shaderHookPreserved": true
+      }
+    ],
+    "families": {
+      "gelcoat": 4,
+      "upholstery": 12
+    },
+    "removedColorHeightProxies": 0,
+    "textures": {
+      "gelcoat": {
+        "pixels": [
+          512,
+          512
+        ],
+        "tileMetres": [
+          0.24,
+          0.24
+        ],
+        "separateColorNormalRoughness": true
+      },
+      "upholstery": {
+        "pixels": [
+          512,
+          512
+        ],
+        "tileMetres": [
+          0.12,
+          0.12
+        ],
+        "separateColorNormalRoughness": true
+      }
+    }
+  },
+  "occupancy": [
+    {
+      "mode": "human",
+      "samples": 3364,
+      "legal": 1273,
+      "hash": "5b32cf3e6f79f8e98ad69fcec2e0314e2fee935ca68e00f085bb4fe5fc8361dd"
+    },
+    {
+      "mode": "micro",
+      "samples": 3364,
+      "legal": 3142,
+      "hash": "4904be9ae965ddc640389e1eb4e9496b63dc5cd20133024644eeeda589a4c2ef"
+    }
+  ]
+}

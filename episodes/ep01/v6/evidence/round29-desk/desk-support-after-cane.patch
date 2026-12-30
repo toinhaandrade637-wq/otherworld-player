@@ -1,0 +1,65 @@
+--- a/episodes/ep01/v6/src/world.js
++++ b/episodes/ep01/v6/src/world.js
+@@ -1313,7 +1313,7 @@
+       });
+       const paperPrint=S({map:printed,roughness:.98,color:0xfff9ec,side:T.DoubleSide});
+       function book(x,z,y,w,d,h,col,ry){
+-        const gr=new T.Group();gr.position.set(x,y,z);gr.rotation.y=ry;gr.name='desktopBoundBook';add(gr);
++        const gr=new T.Group();gr.position.set(x,y+.001,z);gr.rotation.y=ry;gr.name='desktopBoundBook';add(gr);
+         roundSlab(w,d,.003,.009,M(col,.83),0,.0015,0,0,gr);
+         box(w-.009,h-.006,d-.008,edge,0,h/2,0,0,gr);
+         roundSlab(w,d,.003,.009,M(col,.83),0,h-.0015,0,0,gr);
+@@ -1321,7 +1321,7 @@
+         for(let i=1;i<Math.min(8,Math.floor(h/.002));i++)box(w-.012,.0008,.0012,M(0xc6b69d,.97),0,i*h/8,d/2-.004,0,gr);
+       }
+       function openBook(x,z,ry){
+-        const gr=new T.Group();gr.position.set(x,Y,z);gr.rotation.y=ry;gr.name='desktopOpenBook';add(gr);
++        const gr=new T.Group();gr.position.set(x,Y+.001,z);gr.rotation.y=ry;gr.name='desktopOpenBook';add(gr);
+         roundSlab(.32,.234,.004,.012,M(0x876b51,.88),0,.002,0,0,gr);
+         for(let side of [-1,1]){
+           box(.148,.009,.217,edge,side*.081,.007,0,0,gr);
+@@ -1334,7 +1334,7 @@
+         rod([0,.013,-.113],[0,.013,.113],.0016,M(0xb5a287,.91),gr,10);
+       }
+       openBook(cx-.34,cz-1.04,.13);openBook(cx-.19,cz+.97,-.16);
+-      for(let k=0;k<5;k++)book(cx+.17+k*.006,cz-.58,Y+k*.023,.19+(k%2)*.026,.27,.022,coverColors[k],(k-2)*.033);
++      for(let k=0;k<5;k++)book(cx+.17+k*.006,cz-.58,Y+k*.022,.19+(k%2)*.026,.27,.022,coverColors[k],(k-2)*.033);
+       book(cx+.27,cz-1.13,Y,.18,.26,.016,0xb69f72,-.2);
+       for(let i=0;i<4;i++){
+         const g=new T.PlaneGeometry(.23,.29,10,8);g.rotateX(-PI/2);const a=g.attributes.position;for(let j=0;j<a.count;j++)a.setY(j,.002*Math.pow((a.getX(j)+.115)/.23,4));g.computeVertexNormals();
+@@ -1342,11 +1342,16 @@
+       }
+       // Real pencils with graphite cones and removable crayons.
+       for(let i=0;i<3;i++){const x=cx-.34+i*.033,z=cz-.75+i*.04,ry=.17+i*.13,A=[x,Y+.005,z-.06],B=[x+.12*Math.sin(ry),Y+.005,z+.06];
+-       rod(A,B,.004,M([0xa34129,0xcb8c3c,0x4d534b][i],.83));rod(B,[B[0]+.012*Math.sin(ry),B[1],B[2]+.012],.0022,M(0x6a4f35,.95));
++       const shaft=rod(A,B,.004,M([0xa34129,0xcb8c3c,0x4d534b][i],.83)),tip=rod(B,[B[0]+.012*Math.sin(ry),B[1],B[2]+.012],.0022,M(0x6a4f35,.95));
++       // Actual vertex-precise rotated cylinder support (not its loose AABB).
++       // Move shaft and its original attached tip together, never the desk.
++       const settle=Y-new T.Box3().setFromObject(shaft,true).min.y;shaft.position.y+=settle;tip.position.y+=settle;
+       }
+       // Two small jade porcelain tea bowls, glazed inside and placed on the slab.
+       const ceramic=new T.MeshPhysicalMaterial({color:0x8dafa3,roughness:.20,clearcoat:.72,clearcoatRoughness:.18,envMapIntensity:.83});
+-      for(let k=0;k<2;k++)lathe([[.002,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[.001,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
++      // Both real cup bottoms close at the rotation axis; retain 7mm solid
++      // ceramic base and every original rim/side dimension.
++      for(let k=0;k<2;k++)lathe([[0,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[0,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
+       if(new URLSearchParams(globalThis.location?.search||'').get('lamp')!=='0'){
+       // Native table lantern: real load-bearing socket and bulb, thin
+       // stretched woven shade with an open brass crown, actual inner wire
+@@ -1428,7 +1433,15 @@
+       for(let j=0;j<=11;j++){let z=-.22+j*.04;rod([-.224,.224,z],[0,.343,z],.0042,miniLath,house,8);rod([0,.343,z],[.224,.224,z],.0042,miniLath,house,8);}
+       for(let i=0;i<9;i++){let z=-.176+i*.043;box(.006,.101,.006,miniWood,.17,.163,z,0,house);}
+       // Leaning book propped against the model frame.
+-      const lean=box(.027,.195,.127,M(0x413d37,.82),hx-.235,Y+.093,hz-.116);lean.rotation.z=-.15;
++      // Real leaned book: the lower outside edge bears on the tabletop,
++      // the upper inside edge bears on the actual west model post (x=-.179).
++      // Position in the model's coordinates so the slight house yaw is not
++      // ignored; no base penetration or unsupported tilted cuboid.
++      const bookTilt=.25,bookHalfH=.0975,bookHalfT=.0135;
++      const lean=box(.027,.195,.127,M(0x413d37,.82),0,0,0);lean.name='deskLeanBook';
++      house.updateWorldMatrix(true,false);
++      lean.position.copy(house.localToWorld(new T.Vector3(-.1787-bookHalfT*Math.cos(bookTilt)-bookHalfH*Math.sin(bookTilt),bookHalfH*Math.cos(bookTilt)+bookHalfT*Math.sin(bookTilt),-.14)));
++      lean.quaternion.copy(house.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-bookTilt));
+       // Cane chairs with real splayed timber joints, perimeter seat and arm frames.
+       const chairWood=S({map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,color:0xa27045,roughness:.76});chairWood.normalScale.set(.31,.31);
+       const cane=S({map:TX.v6hessianColor,normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,color:0xc49c66,roughness:.91,side:T.DoubleSide});cane.normalScale.set(.52,.52);

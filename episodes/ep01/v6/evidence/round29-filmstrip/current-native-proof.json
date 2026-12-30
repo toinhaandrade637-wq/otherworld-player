@@ -1,0 +1,36 @@
+{
+  "scope": "Source-extracted native controller + studio adapter fixture; actual production reviewStation and selectStudioCamera; camera/seek side effects instrumented, not live browser or GPU acceptance.",
+  "passed": true,
+  "counts": {
+    "directorMarked": 26,
+    "directorOrdinary": 24,
+    "guarded": 200,
+    "unknown": 5,
+    "otherScenes": 5,
+    "fallbackOldEP01": 1
+  },
+  "results": [
+    {
+      "camera": "cat_portrait",
+      "station": "cat_portrait",
+      "time": 0,
+      "calls": [
+        [
+          "seek",
+          0
+        ],
+        [
+          "camera",
+          "cat_portrait"
+        ]
+      ]
+    }
+  ],
+  "noTimelineOrCameraCoordinatesChanged": true,
+  "rawSetCameraPreserved": true,
+  "hashes": {
+    "episodes/ep01/v6/src/main.js": "60512df195e0be167a1ff0b08ed9ee7b8294bd562b1233d3dd7dfcd6931e93b0",
+    "episodes/ep01/v6/src/layout.js": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e",
+    "tools/studio-bridge.js": "d338d218c118f8a28f8768e5072e460e67e5751c80f595502ff91270e9e8b5f0"
+  }
+}

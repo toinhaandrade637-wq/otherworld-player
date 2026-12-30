@@ -1,0 +1,16 @@
+--- a/episodes/ep01/v6/src/visual-grade4-details.js
++++ b/episodes/ep01/v6/src/visual-grade4-details.js
+@@ -185,6 +185,13 @@
+      // conserving broad highlight from the existing real window/ceiling.
+      m.roughness=.47;m.envMapIntensity=.67;m.normalScale.set(.95,.95);
+      m.ior=1.50;m.specularIntensity=.83;m.clearcoat=.38;m.clearcoatRoughness=.29;
++     // Optional vintage satin finish. Preserve the existing real pigment,
++     // orange-peel slopes, roughness microfield, dielectric Fresnel and
++     // environment gain. A less polished pigmented polyester gelcoat
++     // has a broad lobe and only a small residual second clearcoat lobe.
++     if(new URLSearchParams(root.location?.search||'').get('eggFinish')==='satin'){
++      m.roughness=.76;m.clearcoat=.09;m.clearcoatRoughness=.58;
++     }
+     }else if(kind==='ivory'){
+      // Set a physically diffuse bone-toned inlay with fine satin finish.
+      // Original split motif shape is exactly unchanged.

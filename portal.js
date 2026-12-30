@@ -47,9 +47,23 @@
     try {
       const base = new URL('.', window.location.href), url = new URL(raw, base);
       if (url.protocol !== base.protocol || url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !/\.html?$/i.test(url.pathname)) return null;
-      // One explicit EP01 visual diagnostic only. Never forward arbitrary
-      // root URL parameters or alter the other scene entries.
-      if (row.id === 'ep01' && new URLSearchParams(window.location.search).get('renderProbe') === '1') url.searchParams.set('renderProbe', '1');
+      // Only explicitly supported EP01 diagnostics and comparison candidates.
+      // No arbitrary query propagation; paired gait/terrain must be exact.
+      if (row.id === 'ep01') {
+        const query = new URLSearchParams(window.location.search);
+        const exact = (name, value) => {
+          const values = query.getAll(name);
+          return values.length === 1 && values[0] === value;
+        };
+        // Preserve the existing renderProbe contract and its default behavior.
+        if (query.get('renderProbe') === '1') url.searchParams.set('renderProbe', '1');
+        if (exact('chairCane', 'weave')) url.searchParams.set('chairCane', 'weave');
+        if (exact('eggFinish', 'satin')) url.searchParams.set('eggFinish', 'satin');
+        if (exact('catGait', 'route') && exact('catTerrain', 'rearClear')) {
+          url.searchParams.set('catGait', 'route');
+          url.searchParams.set('catTerrain', 'rearClear');
+        }
+      }
       return url;
     } catch (_) { return null; }
   }

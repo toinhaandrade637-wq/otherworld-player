@@ -1,0 +1,134 @@
+{
+  "scope": "Actual source localURL/entryURL constructors, real current catalog; 24 query cases x all catalog rows each; existing renderProbe behavior preserved exactly and all unrelated flag forwarding refused. No browser or child renderer claim.",
+  "passed": true,
+  "baseline": "d7ca152a57002fec33dee36fabf2511d61cbbad210913f30a00e0685ac906bc7",
+  "candidate": "1fb060a0a7f812c6c50b8ca81d646fa3b514ab3bc1b8074c7cfc86b61c7b0214",
+  "catalogRows": 10,
+  "urlCases": 240,
+  "ep01CasesChanged": 7,
+  "forwardedNewValues": 13,
+  "invalidSourceRejected": 6,
+  "plannedRejected": true,
+  "examples": [
+    {
+      "query": "",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?renderProbe=1",
+      "expected": "?v=ep01-r29-20261230&renderProbe=1",
+      "actual": "?v=ep01-r29-20261230&renderProbe=1"
+    },
+    {
+      "query": "?renderProbe=0",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?renderProbe=1&renderProbe=0",
+      "expected": "?v=ep01-r29-20261230&renderProbe=1",
+      "actual": "?v=ep01-r29-20261230&renderProbe=1"
+    },
+    {
+      "query": "?chairCane=weave",
+      "expected": "?v=ep01-r29-20261230&chairCane=weave",
+      "actual": "?v=ep01-r29-20261230&chairCane=weave"
+    },
+    {
+      "query": "?eggFinish=satin",
+      "expected": "?v=ep01-r29-20261230&eggFinish=satin",
+      "actual": "?v=ep01-r29-20261230&eggFinish=satin"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear",
+      "expected": "?v=ep01-r29-20261230&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r29-20261230&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?catTerrain=rearClear&catGait=route",
+      "expected": "?v=ep01-r29-20261230&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r29-20261230&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear&renderProbe=1&grade=2&photoPass=direct&guard=instanced&v=evil&evil=1",
+      "expected": "?v=ep01-r29-20261230&renderProbe=1&chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r29-20261230&renderProbe=1&chairCane=weave&eggFinish=satin&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?chairCane=weave&chairCane=weave",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?chairCane=weave&chairCane=other",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?eggFinish=satin&eggFinish=other",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?chairCane=Weave&eggFinish=Satin",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?chairCane=weave%26other=1&eggFinish=satin%20",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=route",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catTerrain=rearClear",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=route&catTerrain=other",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=other&catTerrain=rearClear",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=route&catGait=route&catTerrain=rearClear",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear&catTerrain=other",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=route%20&catTerrain=rearClear",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?catGait=route&catTerrain=rearClear&chairCane=bad&foo=https://example.com/path",
+      "expected": "?v=ep01-r29-20261230&catGait=route&catTerrain=rearClear",
+      "actual": "?v=ep01-r29-20261230&catGait=route&catTerrain=rearClear"
+    },
+    {
+      "query": "?grade=2&photoPass=direct&catShape=legacy&guardHairs=0&renderProbe=false",
+      "expected": "?v=ep01-r29-20261230",
+      "actual": "?v=ep01-r29-20261230"
+    },
+    {
+      "query": "?chairCane=weave&eggFinish=&catGait=route&catTerrain=rearclear",
+      "expected": "?v=ep01-r29-20261230&chairCane=weave",
+      "actual": "?v=ep01-r29-20261230&chairCane=weave"
+    }
+  ]
+}

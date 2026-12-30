@@ -1,0 +1,59 @@
+{
+  "scope": "Exact published R28 diagnostic-only source rebase of R27 optional rearClear v6. No current full room rerun; prior actual R27 dense133/25 body evidence remains explicitly R27, physical and model source unchanged in R28. No final visual/GPU claim.",
+  "baseCommit": "7bff0f7edb141c1ca726f73a3a0b3fd034bd3611",
+  "priorActualRoomCommit": "5f4a7c8cf30b804a1ebf4f131dfdcbe77f2eeaf0",
+  "patchSHA256": "b9d44a19755c3c79f7fa647c99e8f7b7abbf6c3a25710f7eede21b755aa66486",
+  "candidateMainSHA256": "ad3660cecad6a4289a64f5d482691930beddc20211fcbe4a25e163935ac0b97a",
+  "candidateSupportSHA256": "1b5390ec68c255a23dae8f27106498c035319c9408526416ea6b42b8039aa862",
+  "candidateLoaderSHA256": "ad8ec826a5f83feb4de61acdd793a0b69c28365ee94a9875429e48ce40358117",
+  "sourceReverseExact": true,
+  "actualSelectorCases": 3240,
+  "rearClearSelected": 108,
+  "progressObserverSelected": 1440,
+  "renderProbeEnabled": 1080,
+  "actualESMLoaderImports": 6,
+  "legacyCacheHistoricalUnchanged": true,
+  "R27ToR28PhysicalAndCatSourceExact": true,
+  "R27ToR28AssetTreeExact": "b9ba9ec109c3547a6976a5ebbfd26cc308f693ae",
+  "warnings": "Only explicit domestic catGait=route&catTerrain=rearClear. Existing default, route, footprint, turn, legacy and renderProbe debug/progress/cache/lifetime unchanged. Prior exact R27 full room geometry evidence not current R28 GPU visual.",
+  "proofSHA256": {
+    "rear-selector-progress-debug-contract.json": "93ea6445d28bb384966914e5d2445e234287260ffca8170b0ae2150ae9dd7ccf",
+    "rear-esm-contract.json": "a5731a54dcf6f2bb32e223b3b65e04bcb0ceeeee12943b85d2fc6cb1ea197185",
+    "source-equivalence.json": "d864e56f6f1d31c1410d976f5aed89fe6085aa865f5d2cf3fc165b1663bdf370",
+    "terminal-approach-native.json": "60c3be7bb73d272f0ab2807c069f55b03419be527bade3346b8c1da0f649e4cb"
+  },
+  "remainingPriority": {
+    "P1": "Exact current R28 terminal approach t535\u2013535.99 immediately before stationary third paw action. Actual default and rearClear closed native skin, authored flat floor only (no actual third disc/world). Root speed18.868mm/s while paw lift ~45mm and nominal-contact toe drift8\u20139mm/20ms. Local terminal settling refinement preserving root, narrative timing, native body pose/third prop contact; future actual stage/full room proof needed.",
+    "currentTerminalWitness": {
+      "default": {
+        "samples": 51,
+        "contactCounts": {
+          "1": 35,
+          "2": 14,
+          "3": 2
+        },
+        "maxFootGapM": 0.04581447286320385,
+        "rootSpeedMedianMps": 0.0188679622641126,
+        "rootSpeedMaxMps": 0.018867962264124526,
+        "contactToeDriftMedianM": 0.009209775850851889,
+        "contactToeDriftMaxM": 0.03394451022413068
+      },
+      "rearClear": {
+        "samples": 51,
+        "contactCounts": {
+          "1": 36,
+          "2": 13,
+          "3": 2
+        },
+        "maxFootGapM": 0.0449986624701085,
+        "rootSpeedMedianMps": 0.0188679622641126,
+        "rootSpeedMaxMps": 0.018867962264124526,
+        "contactToeDriftMedianM": 0.00832696254815157,
+        "contactToeDriftMaxM": 0.03371876460704945
+      }
+    },
+    "P2": "Default nonturn elapsed-time trot still broad physically poor support; R27 optional rearClear knot regions corrected but no default whole-route promotion until current full actor/prop body and real visual/performance checks.",
+    "P3": "Previously existing turn sawdust stage mesh proper crossings up to199, unchanged turn candidate, 0 contained; investigate actual prop semantics separately rather than hide geometry.",
+    "P4": "Actual torso joint support polygon geometric proxy is not physical COM; future dynamic body weight-shift refinement, preserve chosen dark short-haired coat. Rendering diagnostic handled separately."
+  }
+}

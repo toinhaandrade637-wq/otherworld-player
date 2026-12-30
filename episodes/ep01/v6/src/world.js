@@ -1313,7 +1313,7 @@
       });
       const paperPrint=S({map:printed,roughness:.98,color:0xfff9ec,side:T.DoubleSide});
       function book(x,z,y,w,d,h,col,ry){
-        const gr=new T.Group();gr.position.set(x,y,z);gr.rotation.y=ry;gr.name='desktopBoundBook';add(gr);
+        const gr=new T.Group();gr.position.set(x,y+.001,z);gr.rotation.y=ry;gr.name='desktopBoundBook';add(gr);
         roundSlab(w,d,.003,.009,M(col,.83),0,.0015,0,0,gr);
         box(w-.009,h-.006,d-.008,edge,0,h/2,0,0,gr);
         roundSlab(w,d,.003,.009,M(col,.83),0,h-.0015,0,0,gr);
@@ -1321,7 +1321,7 @@
         for(let i=1;i<Math.min(8,Math.floor(h/.002));i++)box(w-.012,.0008,.0012,M(0xc6b69d,.97),0,i*h/8,d/2-.004,0,gr);
       }
       function openBook(x,z,ry){
-        const gr=new T.Group();gr.position.set(x,Y,z);gr.rotation.y=ry;gr.name='desktopOpenBook';add(gr);
+        const gr=new T.Group();gr.position.set(x,Y+.001,z);gr.rotation.y=ry;gr.name='desktopOpenBook';add(gr);
         roundSlab(.32,.234,.004,.012,M(0x876b51,.88),0,.002,0,0,gr);
         for(let side of [-1,1]){
           box(.148,.009,.217,edge,side*.081,.007,0,0,gr);
@@ -1334,7 +1334,7 @@
         rod([0,.013,-.113],[0,.013,.113],.0016,M(0xb5a287,.91),gr,10);
       }
       openBook(cx-.34,cz-1.04,.13);openBook(cx-.19,cz+.97,-.16);
-      for(let k=0;k<5;k++)book(cx+.17+k*.006,cz-.58,Y+k*.023,.19+(k%2)*.026,.27,.022,coverColors[k],(k-2)*.033);
+      for(let k=0;k<5;k++)book(cx+.17+k*.006,cz-.58,Y+k*.022,.19+(k%2)*.026,.27,.022,coverColors[k],(k-2)*.033);
       book(cx+.27,cz-1.13,Y,.18,.26,.016,0xb69f72,-.2);
       for(let i=0;i<4;i++){
         const g=new T.PlaneGeometry(.23,.29,10,8);g.rotateX(-PI/2);const a=g.attributes.position;for(let j=0;j<a.count;j++)a.setY(j,.002*Math.pow((a.getX(j)+.115)/.23,4));g.computeVertexNormals();
@@ -1342,11 +1342,16 @@
       }
       // Real pencils with graphite cones and removable crayons.
       for(let i=0;i<3;i++){const x=cx-.34+i*.033,z=cz-.75+i*.04,ry=.17+i*.13,A=[x,Y+.005,z-.06],B=[x+.12*Math.sin(ry),Y+.005,z+.06];
-       rod(A,B,.004,M([0xa34129,0xcb8c3c,0x4d534b][i],.83));rod(B,[B[0]+.012*Math.sin(ry),B[1],B[2]+.012],.0022,M(0x6a4f35,.95));
+       const shaft=rod(A,B,.004,M([0xa34129,0xcb8c3c,0x4d534b][i],.83)),tip=rod(B,[B[0]+.012*Math.sin(ry),B[1],B[2]+.012],.0022,M(0x6a4f35,.95));
+       // Actual vertex-precise rotated cylinder support (not its loose AABB).
+       // Move shaft and its original attached tip together, never the desk.
+       const settle=Y-new T.Box3().setFromObject(shaft,true).min.y;shaft.position.y+=settle;tip.position.y+=settle;
       }
       // Two small jade porcelain tea bowls, glazed inside and placed on the slab.
       const ceramic=new T.MeshPhysicalMaterial({color:0x8dafa3,roughness:.20,clearcoat:.72,clearcoatRoughness:.18,envMapIntensity:.83});
-      for(let k=0;k<2;k++)lathe([[.002,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[.001,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
+      // Both real cup bottoms close at the rotation axis; retain 7mm solid
+      // ceramic base and every original rim/side dimension.
+      for(let k=0;k<2;k++)lathe([[0,0],[.031,0],[.042,.013],[.054,.038],[.052,.039],[.043,.021],[.027,.007],[0,.007]],ceramic,cx+.35, Y,cz+.08+k*.15,48).name='deskJadeTeaBowl';
       if(new URLSearchParams(globalThis.location?.search||'').get('lamp')!=='0'){
       // Native table lantern: real load-bearing socket and bulb, thin
       // stretched woven shade with an open brass crown, actual inner wire
@@ -1428,10 +1433,69 @@
       for(let j=0;j<=11;j++){let z=-.22+j*.04;rod([-.224,.224,z],[0,.343,z],.0042,miniLath,house,8);rod([0,.343,z],[.224,.224,z],.0042,miniLath,house,8);}
       for(let i=0;i<9;i++){let z=-.176+i*.043;box(.006,.101,.006,miniWood,.17,.163,z,0,house);}
       // Leaning book propped against the model frame.
-      const lean=box(.027,.195,.127,M(0x413d37,.82),hx-.235,Y+.093,hz-.116);lean.rotation.z=-.15;
+      // Real leaned book: the lower outside edge bears on the tabletop,
+      // the upper inside edge bears on the actual west model post (x=-.179).
+      // Position in the model's coordinates so the slight house yaw is not
+      // ignored; no base penetration or unsupported tilted cuboid.
+      const bookTilt=.25,bookHalfH=.0975,bookHalfT=.0135;
+      const lean=box(.027,.195,.127,M(0x413d37,.82),0,0,0);lean.name='deskLeanBook';
+      house.updateWorldMatrix(true,false);
+      lean.position.copy(house.localToWorld(new T.Vector3(-.1787-bookHalfT*Math.cos(bookTilt)-bookHalfH*Math.sin(bookTilt),bookHalfH*Math.cos(bookTilt)+bookHalfT*Math.sin(bookTilt),-.14)));
+      lean.quaternion.copy(house.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-bookTilt));
       // Cane chairs with real splayed timber joints, perimeter seat and arm frames.
       const chairWood=S({map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,color:0xa27045,roughness:.76});chairWood.normalScale.set(.31,.31);
       const cane=S({map:TX.v6hessianColor,normalMap:TX.v6hessianNormal,roughnessMap:TX.v6hessianRough,color:0xc49c66,roughness:.91,side:T.DoubleSide});cane.normalScale.set(.52,.52);
+      // Optional original open octagonal cane lattice, matching the user's
+      // real rattan chair rather than an opaque hessian plane. Actual thin
+      // strips alternate over/under; corner bindings create true openings.
+      // All load rails, legs, frames and chair placement remain unchanged.
+      const actualCane=new URLSearchParams(globalThis.location?.search||'').get('chairCane')==='weave',caneGeoCache=new Map();
+      const wovenCane=actualCane?S({name:'chairActualNaturalCane',color:0xd8ba8a,roughness:.88,metalness:0,vertexColors:true,envMapIntensity:.22}):null;
+      function makeWovenCane(w,h,parent){
+        const key=w.toFixed(6)+':'+h.toFixed(6);let geo=caneGeoCache.get(key);
+        if(!geo){
+          const nu=Math.round(w/.0148),nv=Math.round(h/.0148),du=w/nu,dv=h/nv,stripW=.0046,thick=.00066,zLift=thick*.5-.000012,d=.00445,ringW=.00200,ringThick=.00055,P=[],C=[],I=[],ends=[];
+          const tone=(i,j)=>.91+.075*Math.sin(i*3.17+j*.71)+.035*Math.sin(i*7.19+j*2.47);
+          function vertex(x,y,z,c){const i=P.length/3;P.push(x,y,z);C.push(c,c*.985,c*.965);return i;}
+          function quad(a,b,c,d){I.push(a,b,c,a,c,d);}
+          // Long continuous strips with actual over-under compression at
+          // each crossing. Closed rectangular cross-section, two caps.
+          function strand(horizontal,j){const n=horizontal?nu:nv,along=horizontal?w:h,across=horizontal?h:w,step=across/(horizontal?nv:nu),offset=-across/2+j*step,sections=[];
+            for(let i=0;i<=n;i++){const a=-along/2+i*along/n,z=((i+j)&1?1:-1)*(horizontal?zLift:-zLift),c=tone(j+(horizontal?17:53),i),p=[];
+              // Broad paired natural reeds have an actual shallow central
+              // pressed seam, not a painted stripe; their bottom stays flat.
+              for(const [t,dz,shade] of [[-stripW/2,-thick/2,1],[stripW/2,-thick/2,1],[stripW/2,thick/2,1],[0,thick/2-.00014,.93],[-stripW/2,thick/2,1]])p.push(horizontal?vertex(a,offset+t,z+dz,c*shade):vertex(offset+t,a,z+dz,c*shade));sections.push(p);
+              if(i===0||i===n)ends.push(horizontal?[a,offset,z]:[offset,a,z]);
+            }
+            for(let i=1;i<sections.length;i++){const a=sections[i-1],b=sections[i];for(let j=0;j<a.length;j++){const k=(j+1)%a.length;if(horizontal)quad(a[j],a[k],b[k],b[j]);else quad(a[j],b[j],b[k],a[k]);}}
+            const a=sections[0],b=sections.at(-1);for(let k=1;k<a.length-1;k++){if(horizontal)I.push(a[0],a[k+1],a[k],b[0],b[k],b[k+1]);else I.push(a[0],a[k],a[k+1],b[0],b[k+1],b[k]);}
+          }
+          // Omit redundant strands on the exact outer boundary: the real
+          // existing timber frame receives the ends of every interior one.
+          for(let j=1;j<nv;j++)strand(true,j);for(let j=1;j<nu;j++)strand(false,j);
+          // Actual four bound perimeter reeds overlap the long strand ends;
+          // they sit just inside the original timber pocket, not a decal.
+          function border(horizontal,side){const along=horizontal?w:h,across=horizontal?h:w,cross=side*(across/2-.0018),bW=.0034,bT=.00072,c=.98,R=[];
+            for(const a of [-along/2+.0005,along/2-.0005]){const r=[];for(const [t,z] of [[-bW/2,-bT/2],[bW/2,-bT/2],[bW/2,bT/2],[-bW/2,bT/2]])r.push(horizontal?vertex(a,cross+t,z,c):vertex(cross+t,a,z,c));R.push(r);}
+            const [a,b]=R;for(let j=0;j<4;j++){const k=(j+1)%4;if(horizontal)quad(a[j],a[k],b[k],b[j]);else quad(a[j],b[j],b[k],a[k]);}if(horizontal){quad(a[0],a[3],a[2],a[1]);quad(b[0],b[1],b[2],b[3]);}else{quad(a[0],a[1],a[2],a[3]);quad(b[0],b[3],b[2],b[1]);}}
+          for(const side of [-1,1]){border(true,side);border(false,side);}
+
+          // Each crossing has a continuous small diamond binding, physically
+          // overlapping the long strips at its four cardinal junctions.
+          // Combined with the orthogonal strips this forms octagonal holes.
+          for(let iy=1;iy<nv;iy++)for(let ix=1;ix<nu;ix++){const x=-w/2+ix*du,y=-h/2+iy*dv,c=tone(ix+109,iy),outer=d+ringW/Math.SQRT2,inner=d-ringW/Math.SQRT2,R=[];
+            // Closed rounded-ridge triangular reed profile: its XY footprint
+            // and true open holes are exactly the rectangular binding's, but
+            // three physical surfaces rather than four reduce triangle cost.
+            // A tapered edge is natural flattened reed, not a painted hole.
+            for(const [r,z] of [[outer,-ringThick/2],[inner,-ringThick/2],[d,ringThick/2]]){const q=[];for(const [a,b] of [[1,0],[0,1],[-1,0],[0,-1]])q.push(vertex(x+a*r,y+b*r,z,c));R.push(q);}
+            const [bo,bi,top]=R;for(let j=0;j<4;j++){const k=(j+1)%4;quad(bo[j],bi[j],bi[k],bo[k]);quad(bo[j],bo[k],top[k],top[j]);quad(bi[j],top[j],top[k],bi[k]);}
+          }
+          geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('color',new T.Float32BufferAttribute(C,3));geo.setIndex(I);geo.computeVertexNormals();geo.userData.canePhysical={pitch:[du,dv],stripWidth:stripW,stripThickness:thick,pairedProfile:true,bindingWidth:ringW,bindingThickness:ringThick,bindingProfile:"closed ridge",anchors:ends};caneGeoCache.set(key,geo);
+        }
+        const mesh=new T.Mesh(geo,wovenCane);mesh.castShadow=mesh.receiveShadow=true;return add(mesh,parent);
+      }
+
       for(const id of ['desk_chair_1','desk_chair_2']){
         const c=ob(id),g=new T.Group();g.position.set(c.x,0,c.z);g.name='realCane_'+id;add(g);
         // Seat height .445m, footprint within original circle at floor.
@@ -1443,7 +1507,8 @@
         }
         for(let z of [-.174,.174])box(.392,.042,.032,chairWood,0,.444,z,0,g);
         for(let x of [-.184,.184])box(.031,.042,.36,chairWood,x,.444,0,0,g);
-        plane(.332,.324,cane,0,.461,0,-PI/2,0,0,g);
+        if(actualCane){const seatCane=makeWovenCane(.343,.324,g);seatCane.position.set(0,.461,0);seatCane.rotation.x=-PI/2;seatCane.name='caneChairWovenSeat';} // actual 3mm west/east rail engagement, 4mm front/rear
+        else plane(.332,.324,cane,0,.461,0,-PI/2,0,0,g);
         // Slightly reclined open back attached to rear legs.
         for(let z of [-.174,.174])rod([.164,.444,z],[.248,.86,z],.022,chairWood,g);
         for(let y of [.57,.85])rod([.164+(y-.444)*.20,y,-.174],[.164+(y-.444)*.20,y,.174],.019,chairWood,g);
@@ -1453,7 +1518,8 @@
         // insert, without changing a chair's load frame or envelope.
         const backSlope=new T.Vector3(.084,.416,0).normalize(),backAcross=new T.Vector3(0,0,1);
         const backY=(.5855+.8345)/2,backX=.164+(backY-.444)*.084/.416;
-        const backCane=plane(.309,(.8345-.5855)/backSlope.y,cane,backX,backY,0,0,0,0,g);
+        const backCane=actualCane?makeWovenCane(.309,(.8345-.5855)/backSlope.y,g):plane(.309,(.8345-.5855)/backSlope.y,cane,backX,backY,0,0,0,0,g);
+        if(actualCane)backCane.position.set(backX,backY,0);
         backCane.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(backAcross,backSlope,new T.Vector3().crossVectors(backAcross,backSlope)));
         backCane.name='caneChairFittedBackInsert';
         for(let z of [-.177,.177]){rod([-.143,.448,z],[-.13,.63,z],.012,chairWood,g);

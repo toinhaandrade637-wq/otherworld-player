@@ -1,0 +1,176 @@
+{
+  "scope": "Exact current published R27 actual full decoded-texture room and closed V37 native skin, existing optional terrain gait vs isolated both-rear v6 exact knot triangle clearance; no default, no GPU visual/FPS/force proof. One actual room process dense133 entire skin against actual knots and25 full body/actor/prop/room checks.",
+  "baselineCommit": "5f4a7c8cf30b804a1ebf4f131dfdcbe77f2eeaf0",
+  "candidateSupportSHA256": "1b5390ec68c255a23dae8f27106498c035319c9408526416ea6b42b8039aa862",
+  "candidateLoaderSHA256": "ad8ec826a5f83feb4de61acdd793a0b69c28365ee94a9875429e48ce40358117",
+  "patchSHA256": "b9d44a19755c3c79f7fa647c99e8f7b7abbf6c3a25710f7eede21b755aa66486",
+  "mode": "explicit catGait=route&catTerrain=rearClear; current existing default, route, footprint, turn, legacy and progress unchanged",
+  "actualRoomMeshes": {
+    "tagged": 347,
+    "extra": 466
+  },
+  "actualDenseKnot": {
+    "frames": 133,
+    "baselineCrossings": 417,
+    "candidateCrossings": 0,
+    "regressionFrames": 0,
+    "baselineContained": 0,
+    "candidateContained": 0,
+    "rootQuatExact": true,
+    "modifiedFullSkinPoses": 24
+  },
+  "actualFullBody": {
+    "frames": 25,
+    "baselineRoomExtraCrossings": 228,
+    "candidateRoomExtraCrossings": 0,
+    "regressionFrames": 0,
+    "categories": [
+      "aye",
+      "zhou",
+      "cheng",
+      "ji",
+      "chen",
+      "lin",
+      "roomTagged",
+      "roomExtra",
+      "stageProps"
+    ],
+    "categoriesAllZeroExceptOldKnots": true
+  },
+  "actualCorrectedPaws": {
+    "rearL": {
+      "frames": 10,
+      "maxAnkleXZErrorM": 5.464297760511904e-05,
+      "maxDirectLocalPadSettleM": 0.00014555457455141658,
+      "maxStanceVertexGapM": 0.00042357251594154,
+      "worstBeforeExactGapM": -0.00042093314621580516,
+      "minAfterExactGapM": 4.108929780603093e-05
+    },
+    "rearR": {
+      "frames": 14,
+      "maxAnkleXZErrorM": 5.791252322829554e-05,
+      "maxDirectLocalPadSettleM": 0.00031550579967537436,
+      "maxStanceVertexGapM": 0.0004954825103631877,
+      "worstBeforeExactGapM": -0.000304884478109297,
+      "minAfterExactGapM": 3.54780176294936e-05
+    }
+  },
+  "v4LightActualSourceOnlyNegativeResult": {
+    "frames": 133,
+    "baselineCrossings": 417,
+    "candidateCrossings": 14,
+    "remaining": "67.675 and67.75 actual negative ~12um below old15um threshold; v6 exact threshold fixed"
+  },
+  "exactQueryOptimizationContract": {
+    "scope": "Actual R27 greenMat/cornerKnots source geometry only, 4000 deterministic triangle queries exact v4 vs v5; transformed actual mesh800 and attribute mutation800 exact. Point normalized XYZ only (old redundant fourth scratch value not physical). No actual cat pose/room/GPU performance claim.",
+    "samples": 4000,
+    "nonNull": 560,
+    "overlaps": 11562,
+    "differences": 0,
+    "actualTransformSamples": 800,
+    "actualAttributeSamples": 800,
+    "timing": {
+      "v4": {
+        "totalMs": 669.6998700000531,
+        "medianMs": 0.00232999999934691,
+        "p95Ms": 0.2303460000002815
+      },
+      "v5": {
+        "totalMs": 210.30456499997308,
+        "medianMs": 0.0006290000001172302,
+        "p95Ms": 0.07808300000033341
+      }
+    }
+  },
+  "selectorCases": 1080,
+  "rearClearSelected": 36,
+  "progressObserverSelected": 480,
+  "nativeStageUpdateCPU": {
+    "all": {
+      "old": {
+        "samples": 133,
+        "medianMs": 79.13658700001542,
+        "p95Ms": 327.23720999999205
+      },
+      "candidate": {
+        "samples": 133,
+        "medianMs": 93.60478399999556,
+        "p95Ms": 312.54435899999226
+      },
+      "pairedMedianDeltaMs": 8.975098999973852
+    },
+    "uncorrected": {
+      "old": {
+        "samples": 109,
+        "medianMs": 77.52039399999194,
+        "p95Ms": 194.00212099999771
+      },
+      "candidate": {
+        "samples": 109,
+        "medianMs": 81.74399099999573,
+        "p95Ms": 241.6634769999946
+      },
+      "pairedMedianDeltaMs": 7.468351999967126
+    },
+    "corrected": {
+      "old": {
+        "samples": 24,
+        "medianMs": 96.7465090000187,
+        "p95Ms": 699.1733130000066
+      },
+      "candidate": {
+        "samples": 24,
+        "medianMs": 183.41228200000478,
+        "p95Ms": 503.1973949999956
+      },
+      "pairedMedianDeltaMs": 62.73077899997588
+    }
+  },
+  "warnings": [
+    "Candidate source unchanged root/story/world/throw/cat model; exact rear skin triangle intersection clearance tiny bounded IK/pad settle.",
+    "Finite actual sampled geometry, not all continuous route or GPU visual/FPS guarantee.",
+    "Current existing default walking broadly poor support from prior actual R25; keep rearClear opt-in.",
+    "Native stage update shared CPU corrected frames cost extra; query optimization mathematically exact but no smoothness claim."
+  ],
+  "proofSHA256": {
+    "knot-witness-bones.json": "d7edc2ec022d67fc840b4df4e403727f1cad52d223021201076d3f743ec5a8db",
+    "exact-triangle-contract.json": "3adee8fa0d5316b038eb719e59f9946ae1c3631a0055c0319368ad0460403d7c",
+    "exact-query-cache-contract.json": "d67c6ca815ae07069d3fe56c8f4af71140dd3d408d39bed26e3cb5ffad546562",
+    "rear-both-light/light-exact-source-knot.json": "d10fd656d98991bcdba8ea467eab5470ac622d7592052af74f8fd047be30bd70",
+    "rear-both-v6-combined/rear-knot-dense.json": "9fe3b889f27372118303c3c0fb972145276baaf973358a94fc8f42b27ac1a7f4",
+    "rear-both-v6-combined/rear-both-body.json": "7ee2138a4166b37de8c99e15564bdab4e55c84f371d2cc506f580bee5917c09e",
+    "rear-both-v6-combined/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "rear-both-v6-combined/source-hashes.json": "4d0a32d5b7d1012ffcb7b09b98b2aef28feb7b55f7ebc6e38c69effc45a10e6c",
+    "rear-selector-progress-contract.json": "fd3fb04b8f77950150371ccdc261ee6fc0eb281e23d321427be20bc134df1791",
+    "current-r27-source-manifest.json": "a88197b2d6e4753f7a83af18400a5987a13b5520f041aea400b911dca803d3f0",
+    "rear-v6-flat-native.json": "77e4c0eb3201c94ddfc9c778bfc8e063869b1ed2525250b2c22b5482850e02c3",
+    "rear-v6-live-native.json": "656b2347e7849f3976248b9ea24b858cce1c8ecbaf6644f61ece8c45d7d4b6b8",
+    "rear-v6-contact-native.json": "0ff9ed66cdc1cd3f5a86eead28fdfcfd5c28297dadd51ca072a10946edf10f95"
+  },
+  "currentSourceManifestSHA256": "a88197b2d6e4753f7a83af18400a5987a13b5520f041aea400b911dca803d3f0",
+  "flatNative": {
+    "samples": 150,
+    "differences": 0,
+    "proofExact": true,
+    "actualDarkCoat": "natural dark mackerel, original UV markings"
+  },
+  "liveNative": {
+    "samples": 18,
+    "differences": 0
+  },
+  "actualStageContacts": {
+    "default exact": {
+      "samples": 29,
+      "differences": 0
+    },
+    "enter actual contact after candidate walk": {
+      "samples": 9,
+      "differences": 0
+    },
+    "seek deterministic": {
+      "samples": 9,
+      "differences": 0
+    }
+  },
+  "actualProgressRegression": "Both exact R27 baseline and candidate loaders invoked actual observer and verified 45 events ending actual topology for flat/live/contact harnesses."
+}

@@ -1,0 +1,253 @@
+{
+  "scope": "actual isolated optimized chair geometry + real Grade1/4/5/6/7/10 material apply modules; exact production Grade3 architectural selector/bake executed with no target/probe; no full-room other materials/BVH/light render/GPU",
+  "worldSHA": "f4ee2290c547362a90211cb272444d7c66110d80bbf29926b6482f6d7d89c7df",
+  "source": {
+    "grade1": "fc0484ad55ba3a392d084921f3553b88e538c0f4d5004e8bbe2f2d7bf04c7add",
+    "grade3": "65291b29d6efef2ff74187fbc5bb4d70f540286f053aadd619009ca2d3b52f5d",
+    "grade4": "77e154489c4f54171e7a4318359e6666db5dcf364949691a4d0769fd5ca226fd",
+    "grade5": "35f736f63356e0ce45b26f83c1910584c3a56762794925f3ece7c0d4b085876b",
+    "grade6": "5dd30dda196764d4a8634781ddc82d25db9f24770291a20746eaa88128611fe5",
+    "grade7": "06055d416f65338746382d4201eba572873bc4ab5074ade283c2f982cafedb69",
+    "grade10": "b1d896738e91145ea111797bdd0241e7ff4d7064549b1ef6425163631923f059"
+  },
+  "stages": [
+    {
+      "name": "actual Grade1 full material pass",
+      "exact": true,
+      "reportedOk": null,
+      "reason": null
+    },
+    {
+      "name": "actual Grade3 architectural material mask function, chair excluded",
+      "exact": true,
+      "reportedOk": true,
+      "reason": null
+    },
+    {
+      "name": "actual Grade4 detail apply",
+      "exact": true,
+      "reportedOk": true,
+      "reason": null
+    },
+    {
+      "name": "actual Grade5 finish apply",
+      "exact": true,
+      "reportedOk": true,
+      "reason": null
+    },
+    {
+      "name": "actual Grade6 textiles apply",
+      "exact": true,
+      "reportedOk": true,
+      "reason": null
+    },
+    {
+      "name": "actual Grade7 envelope apply",
+      "exact": true,
+      "reportedOk": true,
+      "reason": null
+    },
+    {
+      "name": "actual Grade10 sofa-only selector/apply",
+      "exact": true,
+      "reportedOk": false,
+      "reason": "actual sofaFabricRound2 meshes required"
+    }
+  ],
+  "before": [
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "d65e8dd9-06b0-4e0a-a7b6-b0874429222f",
+      "geometry": "df57dee43f34e54b253f0bf2bc8f4ae6df81ea781aea3b3d0e54b32c6965558e",
+      "geometryType": "BufferGeometry",
+      "triangles": 21064,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "f2a7448c-472a-4da5-a6ae-0b1a374bae24",
+      "geometry": "9a985931284337485c0e4e19d833438f026c57b2a5c285b3df2a286ee80fda0f",
+      "geometryType": "BufferGeometry",
+      "triangles": 14704,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "d65e8dd9-06b0-4e0a-a7b6-b0874429222f",
+      "geometry": "df57dee43f34e54b253f0bf2bc8f4ae6df81ea781aea3b3d0e54b32c6965558e",
+      "geometryType": "BufferGeometry",
+      "triangles": 21064,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "f2a7448c-472a-4da5-a6ae-0b1a374bae24",
+      "geometry": "9a985931284337485c0e4e19d833438f026c57b2a5c285b3df2a286ee80fda0f",
+      "geometryType": "BufferGeometry",
+      "triangles": 14704,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    }
+  ],
+  "after": [
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "d65e8dd9-06b0-4e0a-a7b6-b0874429222f",
+      "geometry": "df57dee43f34e54b253f0bf2bc8f4ae6df81ea781aea3b3d0e54b32c6965558e",
+      "geometryType": "BufferGeometry",
+      "triangles": 21064,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "f2a7448c-472a-4da5-a6ae-0b1a374bae24",
+      "geometry": "9a985931284337485c0e4e19d833438f026c57b2a5c285b3df2a286ee80fda0f",
+      "geometryType": "BufferGeometry",
+      "triangles": 14704,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "d65e8dd9-06b0-4e0a-a7b6-b0874429222f",
+      "geometry": "df57dee43f34e54b253f0bf2bc8f4ae6df81ea781aea3b3d0e54b32c6965558e",
+      "geometryType": "BufferGeometry",
+      "triangles": 21064,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    },
+    {
+      "uuid": "2d14e38c-f1f8-437d-bfcb-732e81b2f613",
+      "geometryUUID": "f2a7448c-472a-4da5-a6ae-0b1a374bae24",
+      "geometry": "9a985931284337485c0e4e19d833438f026c57b2a5c285b3df2a286ee80fda0f",
+      "geometryType": "BufferGeometry",
+      "triangles": 14704,
+      "name": "chairActualNaturalCane",
+      "color": [
+        0.6866853124288864,
+        0.4910208498384856,
+        0.2541520943200296
+      ],
+      "roughness": 0.88,
+      "metalness": 0,
+      "vertexColors": true,
+      "map": null,
+      "normal": null,
+      "rough": null,
+      "shader": "onBeforeCompile(){}",
+      "cache": "onBeforeCompile(){}",
+      "visible": true,
+      "castShadow": true,
+      "receiveShadow": true
+    }
+  ]
+}

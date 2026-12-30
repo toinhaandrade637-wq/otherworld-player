@@ -1,0 +1,7 @@
+{
+ "scope":"Actual isolated world+Residence desk/drafting model geometry and native support rays/static occupancy. No real full game/actor/optical or current GPU.",
+ "baseline":"7bff0f7edb141c1ca726f73a3a0b3fd034bd3611",
+ "combinedWorld":"f5b11663eeadbeabf3e7921b5427331a8272a0c0f45f9b9c9f6d7bfde7216c28",
+ "defaultPhysicalFixes":{"bowlsClosedBottomActualRays":[162,162],"bookSupportRays":200,"bookSupportGapMMax":1e-9,"pencilsSupported":3,"pencilGroundGapMMax":1e-9,"leanedBookRealSupport":{"deskGapM":2.5e-9,"modelWestPostInsetM":0.0003,"actualOverlapM":0.018}},
+ "unchanged":"Desk slab58mm, two actual stone legs upper insertion7mm, original bottom contact, desk architectural/model geometry fingerprints and local occupancy. Actual gameplay optical cup is a distinct stage object named cup_single_thick_inner_outer_wall and is untouched; no gameplay script references desk bowls. Existing book print eligibility retained. Combined report identical to standalone desk support apart from source SHA."
+}
