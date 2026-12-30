@@ -11,6 +11,8 @@ if(!out||!names.length)throw Error('node export.mjs output-directory hero [gear 
 const images={},document={createElement:()=>createCanvas(1,1)},scene=new THREE.Scene()
 const folder=path.join(base,'../ep07/v38/textures/v45')
 for(const f of fs.readdirSync(folder).filter(t=>t.endsWith('.webp')))images[f]=await loadImage(path.join(folder,f))
+const own=path.join(base,'surfaces')
+for(const f of fs.readdirSync(own).filter(t=>t.endsWith('.webp')))images[f]=await loadImage(path.join(own,f))
 const src=['kit','workshop','tower','route','city','vehicles','actors','sequence'].map(f=>fs.readFileSync(path.join(base,f+'.js'),'utf8')).join('\n')
 const {world,shots}=Function('THREE','document','window','scene','images',src.replace('ld=new T.TextureLoader()', "ld={load:src=>new T.Texture(images[src.split('/').at(-1)])}")+';initMat05();return {world:stage05(scene),shots:shots05}')(THREE,document,{},scene,images)
 fs.mkdirSync(out,{recursive:true})
@@ -34,7 +36,7 @@ for(const name of names){
    if(o.isSprite){if(o.scale.x>.1)steam.push([o.position.toArray(),o.scale.x,o.material.opacity]);return}
    if(!o.isMesh||o.material.isShaderMaterial||!o.material.visible||o.userData.volume)return
    let m=o.material
-   const info={label:m.name,base:m.color.toArray(),rough:m.roughness,metal:m.metalness,alpha:m.opacity,glow:m.emissive?.toArray(),gain:m.emissiveIntensity,map:tex(m.map),relief:tex(m.bumpMap),normal:tex(m.normalMap),roughMap:tex(m.roughnessMap)}
+   const info={label:m.name,base:m.color.toArray(),rough:m.roughness,metal:m.metalness,alpha:m.opacity,glow:m.emissive?.toArray(),gain:m.emissiveIntensity,map:tex(m.map),relief:tex(m.bumpMap),normal:tex(m.normalMap),roughMap:tex(m.roughnessMap),metalMap:tex(m.metalnessMap)}
    let key=JSON.stringify(info)
    if(!list.has(key))list.set(key,{info,meshes:[]})
    list.get(key).meshes.push(o)

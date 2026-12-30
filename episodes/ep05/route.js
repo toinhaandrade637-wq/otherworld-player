@@ -43,7 +43,9 @@ function makeRoad(scene,surfaces=[]){
    block(g,'brass',20,s===1?1.95:1,s===1?12:5,7.95,.008,.044)
  }
  for(let [a,b] of [[0,air-pocket],[air+7+pocket,end-3]]){
-  deck(a,b,0,8.4,-.26,1.2,'iron');deck(a,b,0,7.95,.006,.32,'tile');
+  deck(a,b,0,8.4,-.26,1.2,'iron');deck(a,b,0,7.95,.006,.32,'causeway');
+  // Separate stone cartway, abrasion strips, cast gutters and outer rocker.
+  // The neutral carriageway keeps the old wheel-contact triangles intact.
   for(let s of [-1,1]){
    for(let [x,w,y,k,m] of [[3.94,.31,.21,.63,'dark'],[4.1,.22,-.52,.18,'brass'],[3.01,.095,.012,.025,'line'],[1.2,.12,.008,.025,'iron'],[1.22,.036,.009,.024,'brass']])deck(Math.max(a,31),b,s*x,w,y,k,m);
    let c=Math.ceil((b-a)/3);
@@ -54,6 +56,46 @@ function makeRoad(scene,surfaces=[]){
     cyl05(g,'iron',...p.toArray(),.094,1.22,'',8);
     line(d,e,'brass',3.92*s,1.17,.066);line(d,e,'iron',3.92*s,.58,.046);
     line(d,e,'copper',4.26*s,.62,.265);
+    // Bronze socket cast around each rail foot; double bead at the cap.
+    const upright=put05(g,new T.Group(),...at(d,3.92*s).toArray());
+    upright.rotation.y=along(d);
+    block(upright,'gunmetal',0,.285,0,.296,.21,.31);
+    cyl05(upright,'flange',0,.43,0,.139,.181,'',8,.72);
+    for(let y of [.59,1.17])cyl05(upright,'antique',0,y,0,.118,.119,'',8);
+    if(j%4!==0)cyl05(upright,'flange',0,1.347,0,.116,.12,'',8,.43);
+    const edge=(run,x,y,width,height,span,m,angle=0)=>{
+      const obj=block(g,m,...at(run,x*s,y).toArray(),width,height,span,along(run));
+      obj.rotation.order='YXZ';
+      obj.rotation.x=Math.atan2(at(run+.12).y-at(run-.12).y,.24);
+      obj.rotation.z=angle;
+      return obj
+    };
+    // Sump at the edge of each third bay. Keep the central running lane clear.
+    if(j%3===1){
+      const mid=(d+e)*.5;
+      edge(mid,3.46,.012,.43,.014,1.32,'black');
+      for(let a of [-1,1])edge(mid,3.46+a*.211,.024,.04,.04,1.35,'flange');
+      for(let q=-6;q<=6;q++)edge(mid+q*.105,3.46,.029,.393,.033,.042,'gunmetal');
+    }
+    if(j%2===0){
+      edge(d,3.93,.19,.361,.193,.42,'flange');
+      edge(d,3.44,.016,.54,.025,.084,'flange');
+      for(const l of [3.23,3.66])cyl05(g,'antique',...at(d,l*s,.033).toArray(),.03,.016,'',6);
+    }
+    // Riveted utility feed and a second insulated return.
+    line(d,e,'gunmetal',4.20*s,1.012,.054);
+    if(j%3!==0)line(d,e,'iron',4.28*s,-.26,.082);
+    if(j%4===0){
+      for(let i of [-1,1]){
+       block(upright,'gunmetal',.122*i,3.01,0,.031,.56,.041);
+       block(upright,'gunmetal',0,3.01,.122*i,.041,.56,.031)
+      }
+      cyl05(upright,'gunmetal',0,2.58,0,.084,.33,'',8,1.83);
+      cyl05(upright,'antique',0,3.76,0,.049,.184,'',8,.1);
+    }
+    beam05(g,'gunmetal',at(d,4.26*s,.62),at(d+.047,4.26*s,.62),.367);
+    beam05(g,'gunmetal',at(d+.148,4.26*s,.62),at(d+.201,4.26*s,.62),.367);
+    for(let t of [-1,1])beam05(g,'antique',at(d-.036,3.93*s,.62+.11*t),at(d+.244,3.93*s,.62+.11*t),.036);
     beam05(g,'brass',at(d,4.26*s,.62),at(d+.16,4.26*s,.62),.326);
     beam05(g,'iron',at(d,4.26*s,-.97),at(e,4.26*s,-2.5),.117);
     line(d,e,'iron',4.26*s,-2.51,.15);
@@ -126,6 +168,28 @@ function makeRoad(scene,surfaces=[]){
     for(let s of [-1,1])cyl05(a,'gold',Math.cos(angle)*rad,Math.sin(angle)*rad+4,s*1.1,.116,.26,'z',6)
    }
    for(let s of [-1,1])m05(a,new T.TorusGeometry(rad-.4,.152,6,32,Math.PI),'copper',0,4,s*1.12);
+   // The arch is a pair of riveted steel webs joined across a ventilated
+   // barrel. Anchor both spring points to the masonry bearing below.
+   for(const face of [-1,1]){
+    for(const [dr,thick,m] of [[.43,.11,'gunmetal'],[.26,.065,'antique'],[-.23,.045,'flange']])
+     m05(a,geo05('rib'+rad+dr,()=>new T.TorusGeometry(rad+dr,thick,5,48,Math.PI)),m,0,4,face*1.109);
+    for(let n=0;n<20;n++){
+     const theta=(n+.5)*Math.PI/20;
+     const web=put05(a,new T.Group(),Math.cos(theta)*rad,4+Math.sin(theta)*rad,face*1.117);
+     web.rotation.z=theta;
+     block(web,'gunmetal',0,.071*rad,0,1.026,.126,.128);
+     for(let q of [-1,1])cyl05(web,'flange',q*.326,.071*rad,.08*face,.057,.073,'z',6)
+    }
+    for(let s of [-1,1]){
+     let x=s*(rad+.42);
+     block(a,'gunmetal',x,3.85,face*.95,.87,2.56,.446);
+     for(let j=0;j<3;j++){
+      block(a,'antique',x,3.04+j*.86,face*.95,1.19,.113,.69);
+      cyl05(a,'flange',x,3.47+j*.86,face*1.174,.233,.113,'z',12)
+     }
+     for(let j of [-1,1])beam05(a,'gunmetal',V(x+j*.48,2.81,face*1.07),V(x-s*rad*.165,4+rad*.45,face*.71),.124,.144);
+    }
+   }
    const lower=d>start,ax=lower?6:rad*.49,h=lower?4.78:rad+2,r=lower?3.56:ax*1.038;
    // Overhead gears run on the approach face of the arch. Side gears have
    // backplates, bearing blocks and a clear central throat of 4.88 m.
@@ -157,6 +221,15 @@ function makeRoad(scene,surfaces=[]){
    beam05(g,'iron',V(p.x,p.y-4.72,p.z),at(d,s*3,-1.66),.21,.24);
    beam05(g,'copper',V(p.x,p.y-7.74,p.z),at(d,s*3.16,-1.48),.31);
    for(let t of [-1,1])beam05(g,'brass',V(p.x,p.y-2.43,p.z),at(d+1.28*t,4.03*s,-.89),.078);
+   // Bolted flanges and a radial grease ring at the live steam ports.
+   const mouth=put05(g,new T.Group(),...u.toArray());mouth.rotation.y=along(d);
+   cyl05(mouth,'gunmetal',-s*.137,0,0,.364,.027,'x',20);
+   cyl05(mouth,'black',-s*.158,0,0,.288,.017,'x',24);
+   tor05(mouth,'copper',-s*.18,0,0,.256,.019,24,5).rotation.y=Math.PI/2;
+   for(let j=0;j<10;j++){
+    const theta=TAU*j/10;
+    cyl05(mouth,'flange',-s*.178,.323*Math.sin(theta),.323*Math.cos(theta),.031,.063,'x',6)
+   }
    vents.push([u,at(d,s*1.2,2.4).sub(u).normalize()])
  }
  function stripe(z,col){block(g,col,20,.008,z,7.5,.003,.18)}

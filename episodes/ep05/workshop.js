@@ -8,6 +8,7 @@ function makeWorkshop(){
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const unit=new T.BoxGeometry();
   const S='stone', L='light', D='dark', I='iron', B='brass', C='copper', W='wood', G='gold', P='paint', K='black', R='roof';
+  const M='gunmetal',A='antique',O='oilwood',H='boot';
   function geo(k,f){if(!cache.has(k))cache.set(k,f());return cache.get(k)}
   function add(p,o,x,y,z){o.position.set(x,y,z);p.add(o);return o}
   function group(p,x,y,z,rot=0){const g=add(p,new T.Group(),x,y,z);g.rotation.y=rot;return g}
@@ -123,12 +124,82 @@ function makeWorkshop(){
     const count=Math.ceil(width/.42);
     for(let i=0;i<=count;i++)box(p,I,x+width*(i/count-.5),y+.5,z,.059,1,.059);
   }
+  // End grain, butt joints, nail pairs and oil left by the line shaft.
+  // A different, large-format paving is used where wheels carry loads.
+  function wornFloor(timber){
+    const n=512,count=n*n,al=new Uint8ClampedArray(4*count),rb=new Uint8ClampedArray(count*4);
+    let u=timber?3765:767;const r=()=>((u=Math.imul(u,1664525)+1013904223>>>0)/4294967296);
+    const lattice=Float32Array.from({length:65536},r);
+    const noise=(x,y,w,h=w)=>{
+      x*=w;y*=h;let i=x|0,j=y|0,a=x-i,b=y-j;
+      const f=k=>lattice[(k%h)*256+i%w]*(1-a)+lattice[(k%h)*256+(i+1)%w]*a;
+      return f(j)*(1-b)+f(j+1)*b
+    };
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      let x=i/n,y=j/n;
+      if(!timber){let q=x;x=y;y=q}
+      const row=timber?24:9,col=timber?2:6;
+      const band=Math.floor(x*row),ax=x*row-band,yy=y*col+(timber?lattice[band]:.5*(band%2)),ay=yy%1;
+      const v=band*col+Math.floor(yy)%col,offset=lattice[80+v],pix=4*(j*n+i);
+      const f=r(),a=noise(x,y,7),b=noise(x,y,23),c=noise(x,y,128),h=noise(x,y,31,4);
+      const dist=Math.min(Math.min(ax,1-ax)*n/row,Math.min(ay,1-ay)*n/col);
+      const solid=Math.min(1,Math.max(0,(dist-.14)*1.57+.83*(c-.61)));
+      const wash=Math.min(1,Math.max(0,(.53*a+.27*b+.2*c-.27)*2));
+      const metalOxide=Math.max(0,.5-wash)*90;
+      const edge=Math.min(1,dist*.38);
+      let value;
+      if(timber){
+        const grain=Math.cos(tau*(x*174+1.23*h+offset+.21*b))*6+Math.cos(tau*(x*54+1.66*h))*5;
+        const nail=Math.abs(Math.min(ax,1-ax)-.213)<.045&&Math.min(ay,1-ay)<.033&&Math.min(ay,1-ay)>.022;
+        value=173+grain+(a-.5)*37+(f-.5)*32+38*(h-.5)+32*(offset-.5)+c*9-metalOxide-(nail?85:0);
+      }else value=186+24*(a-.5)+21*(b-.5)+43*(c-.5)+32*(f-.5)+33*(offset-.5)-metalOxide;
+      value*=.37+.47*solid+.16*edge;
+      al[pix]=value;al[pix+1]=value*(timber?.944:.976);al[pix+2]=value*(timber?.865:.938);al[pix+3]=255;
+      rb[pix]=98*solid+48*edge+33*c+24*f+31*(timber?h:b);
+      rb[pix+1]=136+48*b+35*f+37*wash;rb[pix+3]=255
+    }
+    // Thin drag scars with a brighter raised lip on only one side.
+    for(let k=0;k<(timber?380:690);k++){
+      let x=r()*n,y=r()*n,dx=r()-.5,len=3+r()*r()*48;
+      for(let j=0;j<len;j++){
+        const p=4*((x+j*dx&511)+n*(y+j&511)),shade=.93-r()*.22;
+        for(let h=0;h<3;h++){al[p+h]*=shade;al[(p+4+h)%al.length]*=1.05}
+        rb[p]*=.62
+      }
+    }
+    function tex(data,color){
+      const im=new T.DataTexture(new Uint8Array(data.buffer),n,n);
+      im.wrapS=im.wrapT=T.RepeatWrapping;
+      im.generateMipmaps=true;im.minFilter=T.LinearMipmapLinearFilter;im.magFilter=T.LinearFilter;
+      if(color)im.colorSpace=T.SRGBColorSpace;im.anisotropy=4;im.needsUpdate=true;return im
+    }
+    const relief=tex(rb,false),m=new T.MeshStandardMaterial({color:timber?0xc69263:0xe1c9a7,metalness:.042,roughness:.87,map:tex(al,true),bumpMap:relief,bumpScale:timber?.042:.056,roughnessMap:relief});
+    m.userData.metres=timber?5.8:6.3;m.name=timber?'TG/stock-floor':'TG/shop-paving';return m
+  }
+  function floor(center,width,len){
+    const timber=center<0,m=wornFloor(timber);
+    // Joint-level value changes and broad contact falloff under the fixtures.
+    const g=new T.PlaneGeometry(width,len,timber?52:66,timber?32:52);
+    g.rotateX(-pi/2);
+    const attr=g.attributes.position,col=[];
+    for(let j=0;j<attr.count;j++){
+      const x=Math.abs(attr.getX(j)),z=attr.getZ(j)+center;
+      const foot=timber?Math.abs(5.24-x):Math.min(Math.abs(x-14.48),Math.abs(x-4.5)+Math.max(0,Math.abs(z-25)-9));
+      const line=timber?Math.abs(x-.94):Math.abs(Math.abs(x-9*Math.round(x/9))-.72);
+      const base=(.99-.5*Math.exp(-foot*foot*.35))*(1-.16*Math.exp(-7.6*line*line))*(.97+.06*Math.sin(z*1.14+x*3.2));
+      col.push(base,base*.99,base*.96);
+    }
+    g.setAttribute('color',new T.Float32BufferAttribute(col,3));
+    mesh(hall,m,g,0,0,center);
+    box(hall,D,0,-.257,center,width,.486,len)
+  }
   // West and east retaining arcades above the city. A continuous stone
   // foundation under the working surface avoids suspended interiors.
   for(const [center,len,width] of [[-30,37,39.2],[-.75,21.5,32],[27,34,36],[58,28,33]]){
     box(hall,D,0,-17.45,center,width-.5,33.1,len);
     box(hall,S,0,-.75,center,width+.18,.5,len);
-    box(hall,center===-.75?W:'tile',0,-.25,center,width,.5,len);
+    if(center===-.75||center===27)floor(center,width,len);
+    else box(hall,'tile',0,-.25,center,width,.5,len);
     for(let i=0;i<2;i++){
       const sign=i*2-1,x=sign*(width/2-.21);
       for(let j=0;j<len/8;j++){
@@ -341,16 +412,23 @@ function makeWorkshop(){
   }
   // Fittings are close-up scale. Plane of each cabinet face is local +Z.
   function cabinet(a,x,y,z,w,h,cols,rows){
+    rows=Math.round(h/.245);cols=5;
     const s=group(a,x,y,z),cw=(w-.18)/cols,ch=(h-.25)/rows;
+    box(s,O,0,h+.024,0,w+.17,.08,.84);
+    box(s,A,0,h-.144,.35,w+.032,.033,.04);
+    for(const t of [-1,1])box(s,H,t*(w/2-.04),h*.5,.34,.08,h,.06);
     box(s,K,0,h/2,0,w-.09,h-.15,.56);
     for(const sign of [-1,1])box(s,W,sign*(w*.5-.036),h/2,0,.082,h,.67);
-    box(s,W,0,h-.05,0,w+.1,.15,.73);
+    box(s,O,0,h-.05,0,w+.1,.15,.73);
     box(s,I,0,.073,0,w+.07,.13,.65);
     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-      const u=(i-(cols-1)*.5)*cw,v=.14+(j+.5)*ch,d=rnd()<.95?.32:.52;
-      box(s,rnd()<.83?W:P,u,v,d,cw-.024,ch-.024,.097);
-      box(s,B,u,v,d+.067,cw*.35,ch*.33,.044);
-      box(s,K,u,v,d+.095,cw*.19,ch*.1,.032)
+      const u=(i-(cols-1)*.5)*cw,v=.14+(j+.5)*ch,d=rnd()<.928?.32:.45+rnd()*.13;
+      const shade=rnd(),skin=shade<.45?O:shade<.71?H:shade<.845?W:shade<.934?P:M;
+      if(d>.34)box(s,O,u,v,(d+.19)*.5,cw-.025,ch-.017,d-.19);
+      box(s,skin,u,v,d,cw-.012,ch-.014,.081);
+      box(s,A,u,v+.022,d+.053,cw*.49,ch*.37,.029);
+      box(s,shade>.8?K:L,u,v+.029,d+.07,cw*.33,ch*.147,.008);
+      box(s,M,u,v-.044,d+.077,cw*.28,.028,.06)
     }
   }
   function keg(a,x,y,z,r,h,m){
@@ -375,7 +453,13 @@ function makeWorkshop(){
   }
   function table(a,x,z,withPlan=false){
     const p=group(a,x,0,z);
-    box(p,W,0,.864,0,3.2,.12,1.17);
+    box(p,O,0,.864,0,3.2,.12,1.17);
+    box(p,A,0,.879,.588,3.22,.064,.017);
+    for(const k of [-1,1]){
+      box(p,M,k*1.54,.78,0,.085,.24,1.2);
+      box(p,O,k*.779,.592,.414,1.48,.21,.118);
+      box(p,A,k*.779,.607,.49,.24,.071,.063)
+    }
     box(p,I,0,.758,0,2.96,.127,1.01);
     for(const s of [-1,1]){
       for(const t of [-1,1])box(p,W,s*1.31,.366,t*.402,.134,.734,.135);
@@ -420,7 +504,7 @@ function makeWorkshop(){
       bar(p,W,[0,0,s*.35],[r*side*1.62,0,s*.35],.18,.19);
       cyl(p,K,r*s*.94,-drop/2,0,.028,drop,6)
     }
-    axial(p,C,0,-drop,0,.116,r*2.03,8).rotation.y=pi/2;
+    axial(p,C,0,-drop,0,.089,r*2.03,8).rotation.set(0,0,pi/2);
     const hook=mesh(p,B,geo('hook',()=>new T.TorusGeometry(.17,.041,4,10,pi*1.62)),0,-drop-.236,0);
     hook.rotation.z=pi*.46;
   }
@@ -428,9 +512,9 @@ function makeWorkshop(){
     const aisle=group(hall,s*5.67,0,-.83,-s*pi/2);
     for(let j=0;j<3;j++){
       const u=(j-1)*6.74;
-      cabinet(aisle,u-1.77,0,0,1.96,3.97,4,8);
+      cabinet(aisle,u-1.77,0,0,1.96,3.44+.52*rnd(),4,8);
       table(aisle,u+1.01,.23,j===2);
-      box(aisle,W,u+1.12,1.98,-.22,3.21,2.1,.21);
+      box(aisle,O,u+1.12,1.98,-.22,3.21,2.1,.21);
       for(const h of [1.77,2.97,3.22])box(aisle,W,u+1.12,h,.07,3.37,.095,.59);
       box(aisle,C,u+1.1,3.01,.37,3.38,.052,.04);
       for(let k=0;k<6;k++){
@@ -474,7 +558,7 @@ function makeWorkshop(){
     // reverse angles past the rows of suspended wheels.
     for(let j=0;j<3;j++){
       const a=group(hall,s*13.66,0,-8+j*7,-s*pi/2);
-      box(a,W,0,2.29,0,4.7,4.58,.33);
+      box(a,O,0,2.29,0,4.7,4.58,.33);
       for(let k=0;k<3;k++){
         box(a,I,0,.47+k*1.51,.3,4.72,.13,.85);
         for(let b=0;b<3;b++)crate(a,-1.51+b*1.52,.535+k*1.51,.34,1.37,.52+rnd()*.71,.7)
@@ -539,7 +623,7 @@ function makeWorkshop(){
     table(group(hall,s*4.5,0,23.38,-s*pi/2),0,0,true);
     table(group(hall,s*4.5,0,18.43,-s*pi/2),0,0);
     keg(hall,s*4.5,0,20.85,.37,.93,P);
-    crate(hall,s*4.5,0,25.7,1.14,.88,.88);
+    crate(hall,s*4.49,0,25.7,1.14,.513,.88);
     const outer=group(hall,s*15.94,0,58,-s*pi/2);
     rail(outer,0,0,27.95);
     box(outer,S,0,.205,0,28,.41,.71);
@@ -685,5 +769,398 @@ function makeWorkshop(){
   // Above-grade test deck carries a retaining sill below each lane,
   // leaving the final span free for the common start apron.
   for(const x of [-9,0,9])box(hall,S,x,11.125,43.36,1.13,.48,2.026);
+  // Cast steel service decks sit behind the cranes. Goods can be brought
+  // up through the two open hoists, with a fixed ladder at each end.
+  function ladder(p,x,y,z,h){
+    for(const d of [-1,1])box(p,M,x+d*.326,y+h*.5,z,.066,h,.075);
+    for(let j=0;j<h-.1;j+=.298)box(p,A,x,y+j+.18,z,.649,.046,.065)
+  }
+  function gallery(p,width,depth,x,y,z,turn){
+    const a=group(p,x,y,z,turn);
+    box(a,O,0,0,0,width,.2,depth);
+    box(a,M,0,-.24,depth*.5,width,.36,.21);
+    box(a,A,0,-.1,depth*.5,width,.042,.26);
+    for(let i=-1;i<2;i++)box(a,i===1?A:M,0,.66+i*.509,depth*.5,width,i===1?.094:.054,.079);
+    for(let i=0,n=Math.ceil(width/1.51);i<=n;i++){
+      const u=-width*.5+i*width/n;
+      box(a,M,u,.5,depth*.5,.078,1.26,.1);
+      box(a,A,u,-.258,depth*.5+.108,.147,.22,.04);
+      if(i%2===0){
+        box(a,M,u,-.25,0,.26,.27,depth+.27);
+        bar(a,M,[u,-1.33,-depth*.4],[u,-.32,depth*.45],.167,.138)
+      }
+      if(i<n)bar(a,M,[u,.15,depth*.5],[u+width/n,1.1,depth*.5],.04,.057)
+    }
+    return a
+  }
+  // Indirect clerestory panes retain the silhouette of the close leadwork.
+  const milk=new T.MeshStandardMaterial({color:0xe7d8b6,emissive:0xffdeac,emissiveIntensity:.85,metalness:.05,roughness:.73,side:T.DoubleSide});
+  milk.name='TG/frosted-wired-glass';
+  for(const x of [-9,0,9]){
+    const p=group(hall,x,0,43.53);
+    for(let j=-5;j<=5;j++){
+      const top=16.17-Math.abs(j)*.518;
+      box(p,milk,j*.74,(11.59+top)*.5,0,.744,top-11.59,.03);
+      box(p,M,j*.74,(11.59+top)*.5,-.29,.068,top-11.59,.083)
+    }
+    for(let j=0;j<6;j++)box(p,M,0,11.81+j*.641,-.28,Math.min(8.59,(4.4-j*.641)*2.77),.045,.066);
+    for(const s of [-1,1]){
+      bar(p,O,[s*4.41,13.26,-.37],[0,16.24,-.37],.21,.27);
+      bar(p,A,[s*4.41,13.1,-.37],[0,16.1,-.37],.078,.32);
+    }
+  }
+  // Warehouse: a transom loft above the exit, with a shadowed receiving
+  // opening and a bank of glazed upper lights, then a real overhead line shaft.
+  const bridge=gallery(hall,13.45,1.87,0,7.98,7.57,pi);
+  box(hall,O,0,7.1,8.53,7.52,.43,.32);
+  for(let j=-1;j<=1;j++){
+    const p=group(hall,j*1.96,0,9.29);
+    const top=j===0?12.92:12.06;
+    box(p,milk,0,(8.4+top)*.5,.01,1.81,top-8.4,.048);
+    if(j!==0)box(p,D,0,12.5,0,1.97,.99,1.42);
+    for(const a of [-1,1]){
+      box(p,O,a*.901,(8.37+top)*.5,-.227,.105,top-8.35,.22);
+      box(p,I,a*.31,(8.4+top)*.5,-.181,.044,top-8.4,.17);
+    }
+    for(let y=8.45;y<top;y+=.66)box(p,M,0,y,-.237,1.97,.066,.133);
+    box(p,D,0,top-.05,0,1.94,.14,.47);
+  }
+  for(const s of [-1,1]){
+    for(let j=0;j<3;j++)crate(bridge,s*(4.06+j*.76),.11,0,.72,.48+.42*rnd(),.7);
+    ladder(hall,s*6.36,.03,6.32,9.04);
+    box(hall,O,s*3.14,2.45,8.59,.25,4.9,.26);
+    for(const y of [.48,1.69,3.28,4.34])box(hall,M,s*3.14,y,8.49,.29,.23,.17);
+    const a=group(hall,s*5.77,0,-.82,-s*pi/2);
+    const deck=gallery(a,19.84,1.56,0,6.35,-.19,0);
+    for(let i=-4;i<=4;i++){
+      const x=2.145*i;
+      if(i%2===0)crate(deck,x,.104,-.03,1.48,.43+.55*rnd(),.78);
+      else{
+        keg(deck,x,.104,-.03,.37,1.03,rnd()<.5?C:M);
+        keg(deck,x-.67,.104,-.06,.244,.81,P)
+      }
+    }
+    // Cast columns split the upper light from the cataloguing bench.
+    for(const x of [-9.77,-6.33,-3.69,.25,3.27,6.69,9.7]){
+      box(a,M,x,3.04,-.59,.18,6.08,.21);
+      box(a,H,x,4.56,-.57,.197,2.47,.25);
+      bar(a,M,[x,4.97,-.52],[x,6.11,.66],.11,.11);
+      for(const y of [.27,3.88,5.81])box(a,A,x,y,-.56,.29,.138,.35)
+    }
+    pipe(hall,s*4.4,6.14,-.61,20.44,.146,7);
+    pipe(hall,s*4.66,5.71,-.37,20.38,.091,8);
+    for(const j of [-1,0,1]){
+      const x=j*6.74;
+      box(a,O,x,4.37,-.34,6.69,.27,.83);
+      box(a,A,x,4.24,.135,6.7,.066,.18);
+      for(const b of [-1,1])box(a,M,x+b*3.1,3.28,-.318,.184,1.93,.74);
+      // Trestle and angled brackets carry real stock rather than a floating
+      // screen of wheels.
+      for(let k=0;k<5;k++){
+        const u=x-2.51+k*1.24;
+        const scale=.57+.34*rnd();
+        crate(a,u,4.51,-.49,1.01,.78*scale,.49)
+      }
+      for(let k=0;k<6;k++){
+        const u=x-.32+.5*k;
+        const h=.105+rnd()*.295;
+        cyl(a,k%2===0?A:M,u,3.31+h*.5,.34,.069,h,8);
+        box(a,k%2===0?O:M,u,1.52,.17,.048,.39,.077).rotation.z=(rnd()-.5)*.3;
+        axial(a,A,u,1.71,.2,.069,.078,7);
+      }
+    }
+    // Separate work and idle pulleys above the bench. Leather bands have
+    // both a tension and a return run.
+    const q=group(hall,s*3.98,0,-.22);
+    axial(q,M,0,5.07,0,.13,19.42,10);
+    for(let i=0;i<3;i++){
+      const z=(i-1)*6.5+.35*s,r=.52+.33*rnd();
+      wheel(q,0,5.07,z,r,7,A,.33,rnd());
+      axial(q,M,0,5.07,z-.18,r*.93,.23,12);
+      for(const side of [-1,1]){
+        bar(q,H,[r*side*.9,5.08,z-.18],[s*.44+side*.19,3.4,z-.18],.059,.16);
+      }
+      axial(q,A,s*.44,3.4,z-.18,.21,.31,10);
+      box(q,M,s*.44,3.84,z-.18,.16,.85,.18);
+      box(q,M,s*.79,4.26,z-.18,.85,.17,.25)
+    }
+  }
+  // One crane carries a bare chassis and the other side stores detached
+  // rims and an axle. Asymmetry keeps the shelves and overhead distinguishable.
+  const trolley=group(hall,2.6,4.94,-1.65,-.39);trolley.rotation.z=.087;
+  for(const s of [-1,1]){
+    box(trolley,M,0,0,s*.52,2.66,.134,.112);
+    box(trolley,A,0,.026,s*.58,2.68,.048,.022);
+    axial(trolley,I,s*.98,-.16,0,.071,1.79);
+    for(const t of [-1,1]){
+      wheel(trolley,s*.98,-.16,t*.72,s===1?.54:.374,7,s===1?C:A,.28);
+      bar(trolley,M,[s*.98,-.16,t*.53],[s*.56,.04,t*.52],.073);
+      const top=new V(s*.7,.11,t*.51).applyQuaternion(trolley.quaternion).add(trolley.position);
+      bar(hall,M,top.toArray(),[s*.32+2.6,8.54,-1.65+t*.19],.037)
+    }
+    box(trolley,O,s*.41,.078,0,.18,.163,1.31)
+  }
+  box(hall,M,2.6,8.54,-1.65,1.34,.18,.74);
+  bar(hall,M,[2.6,8.54,-1.65],[2.6,10.78,-1.65],.115);
+  box(hall,M,2.6,10.78,-.24,.44,.32,21.28);
+  for(let i=0;i<3;i++){
+    const r=.62-.092*i,x=-3.57+.278*i,y=4.75+.15*i,z=-3.43+i*1.17;
+    wheel(hall,x,y,z,r,7,[M,B,H][i],.24,i*.16).rotation.y=i*.39;
+    bar(hall,I,[x,y+r,z],[-4.42,6.16,z],.032)
+  }
+
+  // Workshop galleries at human scale behind the three coach bays.
+  // Columns, tool storage and hoists stay outside the test envelopes.
+  for(const s of [-1,1]){
+    const a=group(hall,s*14.79,0,26.95,-s*pi/2);
+    const deck=gallery(a,32.93,3.24,0,4.72,.035,0);
+    for(let i=-4;i<=4;i++){
+      const x=i*3.69,y=.112;
+      if(i%3!==0){
+        crate(deck,x,y,.4,1.85,.958,.97);
+        crate(deck,x-.52,y+.97,.19,.69,.596,.71)
+      }else{for(let j=0;j<3;j++)keg(deck,x+j*.69-.69,y,.4,.327,.91,j%2?M:C)}
+      box(a,M,x,1.99,-1.05,.21,4.11,.21);
+      bar(a,M,[x,3.13,-1.05],[x,4.39,1.79],.17,.2)
+    }
+    ladder(a,s*8.88,0,1.93,5.92);
+    pipe(group(a,0,3.66,.53,pi/2),0,0,0,33.33,.142,11);
+    pipe(group(a,0,3.22,.32,pi/2),0,0,0,33.21,.083,11);
+    for(let j=-2;j<=2;j++){
+      const u=6.73*j;
+      lamp(a,u,4.58,1.85,1.49+.18*rnd());
+      box(a,M,u,4.47,1.36,.13,.23,1.54);
+    }
+    // A riveted jib, two reeved hooks and an inclined brace cast shadows on
+    // the testing cars. Lands on the equipment strip between adjacent lanes.
+    const gantry=group(hall,s*4.5,0,35.32);
+    for(const sign of [-1,1]){
+      box(gantry,M,sign*.34,4.57,0,.165,9.1,.51);
+      box(gantry,A,sign*.34,4.57,-.247,.22,9.1,.07);
+      box(gantry,M,sign*.34,.39,0,.398,.76,.79);
+      box(gantry,A,sign*.34,.78,0,.459,.086,.805)
+    }
+    for(let j=0;j<8;j++){
+      const y=.8+j*.959;
+      bar(gantry,M,[-.294,y,0],[.294,y+.935,0],.125,.146);
+      bar(gantry,M,[.294,y,0],[-.294,y+.935,0],.125,.146);
+      for(const sign of [-1,1])axial(gantry,B,sign*.34,y,-.295,.071,.084,6);
+    }
+    for(const j of [-1,1]){
+      const v=group(gantry,j*.12,0,-.29);
+      bar(v,A,[0,6.27,0],[2.95*j,8.29,0],.174,.255);
+      box(v,M,1.67*j,8.32,0,3.68,.34,.31);
+      box(v,A,1.67*j,8.12,0,3.69,.07,.37);
+      for(let k=0;k<4;k++)axial(v,C,j*(k*.69+.44),8.32,-.167,.075,.08,6);
+      wheel(v,j*3.02,7.83,-.13,.62,8,M,.4);
+      axial(v,A,j*3.02,7.83,0,.167,1.06,10);
+      for(const b of [-1,1])bar(v,M,[j*3.02,7.8,b*.36],[j*3.02,8.36,b*.36],.19,.13);
+      if(j===s){
+        const h=s>0?3.13:2.31;
+        for(const b of [-1,1])box(v,K,j*3.02+b*.558,7.84-h*.5,.08,.051,h,.092);
+        axial(v,A,j*3.02,7.84-h,.08,.057,1.18,8).rotation.set(0,0,pi/2);
+        box(v,M,j*3.02,7.789-h,.08,.124,.128,.136);
+        const hook=mesh(v,A,geo('hook',()=>new T.TorusGeometry(.17,.041,4,10,pi*1.62)),j*3.02,7.6-h,.08);hook.rotation.z=1.35;
+      }
+    }
+    wheel(gantry,0,6.51,-.65,1.012,9,C);
+    axial(gantry,A,0,6.51,-.41,.208,1.41);
+    box(gantry,M,0,1.68,0,.94,1.77,.654);
+    for(let i=0;i<7;i++)box(gantry,A,0,1.27+i*.128,-.34,.62,.05,.09);
+    for(const z of [17.41,25.83,35.42]){
+      const support=group(hall,s*13.55,0,z);
+      box(support,M,-s*1.86,8.8,0,4.79,.47,.57);
+      bar(support,A,[0,6.3,0],[-s*3.25,8.68,0],.25,.24);
+      axial(support,I,-s*2.93,8.12,0,.13,1.2);
+      wheel(support,-s*2.93,8.12,-.46,.73,6,C,.24);
+      for(const b of [-1,1])box(support,M,-s*2.93,8.42,b*.22,.21,.91,.15)
+    }
+  }
+  // Hand tools hang from a slotted timber back. The brass wear plates
+  // and the shanks line up with the holes rather than with the camera.
+  function tools(p,x,y,z,count){
+    const a=group(p,x,y,z),w=.185*count+.32;
+    box(a,O,0,.51,-.1,w,1.21,.153);
+    for(const t of [-1,1]){
+      box(a,H,t*(w*.5-.048),.51,.01,.088,1.23,.096);
+      box(a,M,0,.56+.432*t,.04,w,.071,.069)
+    }
+    box(a,W,0,.35,.017,w,.129,.064);
+    box(a,O,0,1.149,.04,w+.132,.114,.45);
+    for(let i=0;i<count;i++){
+      const u=(i-(count-1)*.5)*.185,lower=.11+rnd()*.293;
+      if(rnd()<.13)continue;
+      const b=group(a,u,.876,.105);b.rotation.z=.24*(rnd()-.5);
+      box(b,i%2?A:M,0,-.38+lower*.4,0,.039,.76-lower*.8,.043);
+      if(i%3===0){
+        box(b,I,0,.014,0,.149,.078,.071);
+        box(b,H,0,-.72+lower*.9,0,.078,.23,.063)
+      }else{
+        axial(b,I,0,.016,0,.076,.069,6);
+        axial(b,O,0,.016,.043,.037,.021,6);
+        box(b,i%2?H:C,0,-.635+lower*.7,0,.066,.172,.074);
+        axial(b,A,0,-.72+lower*.7,0,.052,.075,8)
+      }
+    }
+    for(let i=0;i<count*.45;i++){
+      const u=(i-count*.22)*.377,h=.101+.23*rnd();
+      if(i%2===0)box(a,W,u,1.213+h*.5,-.02,.294,h,.245);
+      else cyl(a,A,u,1.213+h*.5,.02,.107,h,8)
+    }
+  }
+  function taskLight(p,x,y,z,d){
+    const a=group(p,x,y,z,d);
+    cyl(a,A,0,.06,0,.175,.112,10,.79);
+    bar(a,M,[0,.096,0],[-.24,.81,0],.06);
+    bar(a,C,[-.24,.81,0],[.385,1.14,0],.051);
+    for(const [u,v] of [[0,.138],[-.24,.81],[.385,1.14]])axial(a,B,u,v,0,.077,.098,8);
+    const b=group(a,.385,1.14,0);b.rotation.z=.45;
+    cyl(b,P,0,-.169,0,.24,.202,12,.24);
+    cyl(b,A,0,-.261,0,.26,.044,12);
+    cyl(b,'hot',0,-.296,0,.186,.059,10,.74)
+  }
+  function pump(p,x,y,z,r,h,col){
+    const a=group(p,x,y,z);
+    cyl(a,M,0,.109,0,r*1.17,.218,10);
+    cyl(a,col,0,h*.505,0,r,h*.93,12);
+    cyl(a,col,0,h,0,r,.247,12,.72);
+    cyl(a,M,0,h+.156,0,r*.472,.143,10);
+    for(const k of [.19,.293,h-.26,h-.088])cyl(a,A,0,k,0,r*1.096,.077,12);
+    for(const v of [-1,1]){
+      cyl(a,I,r*.83*v,h*.5,r*.71,.042,h*.84,7);
+      box(a,A,v*r*.5,h*.46,r*.974,.052,h*.5,.081)
+    }
+    axial(a,M,0,h*.678,r,.176,.152,14);
+    axial(a,B,0,h*.678,r+.089,.154,.068,14);
+    axial(a,L,0,h*.678,r+.137,.122,.031,14);
+    box(a,K,.023,h*.688,r+.159,.017,.122,.02).rotation.z=-.71;
+    for(let i=0;i<5;i++)box(a,M,0,h*.314+i*.062,r,.27,.028,.054);
+    const neck=group(a,0,h+.24,0,pi/2);
+    axial(neck,C,0,0,.32,.091,.65,8);
+    cyl(neck,C,0,-.272,.62,.091,.64,8)
+  }
+  function driveBench(p,x,y,z,size){
+    const a=group(p,x,y,z);
+    a.scale.setScalar(size);
+    box(a,M,0,.059,0,1.46,.12,.51);
+    for(const u of [-.58,.53]){
+      box(a,P,u,.25,0,.228,.35,.431);
+      box(a,A,u,.184,0,.292,.048,.47)
+    }
+    const shaft=group(a,0,.403,0,pi*.5);
+    axial(shaft,I,0,0,0,.067,1.83);
+    for(const k of [-.57,.55]){
+      axial(shaft,M,0,0,k,.218,.267,12);
+      axial(shaft,A,0,0,k,.225,.042,12)
+    }
+    axial(shaft,C,0,0,-.12,.13,.326,12);
+    for(let i=0;i<4;i++)axial(shaft,A,0,0,.13+i*.06,.103+i*.017,.057,9);
+    wheel(shaft,0,0,.879,.33,7,A);
+    box(a,M,-.21,.202,.274,.32,.179,.16);
+    wheel(a,-.21,.229,.404,.15,5,C)
+  }
+  function rimcart(p,x,z,d){
+    const a=group(p,x,0,z,d);
+    box(a,H,0,.521,0,1.19,.157,.817);
+    box(a,A,0,.618,0,1.232,.049,.84);
+    for(const s of [-1,1]){
+      axial(a,M,s*.42,.252,0,.071,1.13,8);
+      for(const j of [-1,1])wheel(a,s*.42,.253,j*.46,.248,7,M,.25);
+    }
+    for(const i of [-1,0,1]){
+      const b=group(a,i*.359,.781,0);
+      axial(b,M,0,0,0,.142,.677,9);
+      for(const s of [-1,1]){
+        axial(b,C,0,0,s*.202,.153,.059,9);
+        axial(b,A,0,0,s*.336,.086,.091,10)
+      }
+    }
+    bar(a,M,[.48,.5,0],[.77,1.23,0],.054);
+    axial(a,H,.77,1.23,0,.061,.84,10)
+  }
+  // The two long walls serve different trades. The west contains a
+  // winding lathe. The east carries the valve and leather-belt stock.
+  for(const s of [-1,1]){
+    for(let j=0;j<4;j++){
+      const z=13.69+j*8.38;
+      const p=group(hall,s*14.96,0,z,-s*pi/2);
+      tools(p,-1.23,1.205,-.791,15);
+      for(const x of [-2.54,.04])box(p,M,x,1.28,-.86,.102,2.56,.103);
+      if((s===1)===(j%2===0)){
+        driveBench(p,-1.44,.933,-.04,.95);
+        taskLight(p,-2.56,.93,.3,-.2)
+      }else{
+        keg(p,-2.361,.927,-.057,.212,.414,j===0?M:C);
+        for(let i=0;i<4;i++)box(p,i%2===0?H:B,-1.725,.954+i*.061,.14,.48,.059,.271).rotation.y=.23-rnd()*.44;
+      }
+      const topY=j%2===0?2.754:2.53;
+      if(j%2===0){
+        for(let i=0;i<3;i++){
+          const u=.94+i*.69;
+          const d=group(p,u,topY,.015,.028);
+          axial(d,i===1?H:M,0,.232,0,.217,.439,9);
+          axial(d,A,0,.232,.225,.147,.041,10)
+        }
+      }else{
+        pump(p,2.89,0,.62,.382,2.01,s===1?C:P);
+      }
+      box(p,O,0,1.707,-1.42,7.88,3.44,.147);
+      for(const y of [.42,2.816,3.446])box(p,M,0,y,-1.219,7.87,.131,.277);
+      for(let k=0;k<4;k++){
+        const x=1.78+k*.31;
+        cyl(p,k%2?A:M,x,1.554,-1.209,.065,2.951,8);
+        box(p,A,x,1.61,-1.089,.136,.137,.078)
+      }
+      if(j!==0&&s===-1){
+        crate(p,-1.712,.01,1.21,.7,.548,.528);
+        keg(p,-.912,0,1.29,.348,.661,C)
+      }
+    }
+    const work=group(hall,s*4.5,0,23.38,-s*pi/2);
+    taskLight(work,-1.183,.929,-.27,s*.18);
+    for(let i=0;i<3;i++)cyl(work,i===1?A:M,.6,.98+i*.116,.33,.111,.105,9);
+    for(let k=0;k<5;k++)box(work,k===4?W:H,.696,.956+k*.057,-.296,.65,.052,.302).rotation.y=.16*(rnd()-.5);
+    const q=group(hall,s*4.5,0,35.35,pi);
+    keg(q,-.618,0,.499,.34,.741,s===1?C:P);
+    crate(q,.39,.01,.839,.898,.651,.682);
+    driveBench(q,.389,.662,.922,.613);
+    pump(q,.955,0,-.583,.332,1.87,s===1?P:C);
+    for(const j of [-1,1]){
+      const side=group(hall,s*4.5,0,28.25+j*1.24,-s*pi*.5);
+      if(j===1||s===-1)keg(side,0,0,-.438,.31,.68,s===1?P:M);
+      else crate(side,0,.005,-.19,1.49,.63,1.14);
+    }
+  }
+  rimcart(hall,-3.663,-4.15,.956);
+  rimcart(hall,3.46,3.34,1.803);
+  pump(group(hall,3.713,0,-4.21,-2.543),0,.006,0,.395,1.686,P);
+  keg(hall,3.207,0,-4.94,.26,.54,C);
+  keg(hall,3.964,0,-5.53,.251,.694,M);
+  crate(hall,-3.849,.015,-5.653,.91,.72,.718);
+  keg(hall,-3.324,0,-5.874,.258,.54,A);
+  crate(hall,-3.748,.752,-5.661,.543,.438,.46);
+  for(let i=0;i<5;i++){
+    const x=3.65+.21*Math.sin(i*.91);
+    const p=group(hall,x,0,-1.26+i*.533,.16*i);
+    const r=.525+.142*rnd();
+    const wheelGroup=wheel(p,0,r,0,r,9,i%2?M:A,.13,i*.156);
+    wheelGroup.rotation.x=.113;
+  }
+  for(const s of [-1,1]){
+    // Low pressure risers and louvered balancing vents beside the outer doors.
+    const a=group(hall,14.12*s,0,-14.71,pi);
+    pump(a,s*.76,0,0,.61,2.42,C);
+    pump(a,-s*.49,0,.22,.436,1.554,P);
+    for(const j of [-1,1]){
+      cyl(a,C,j*.971,4.33,-1.27,.173,8.66,10);
+      for(let i=0;i<5;i++)cyl(a,M,j*.971,.87+i*1.86,-1.27,.225,.16,10)
+    }
+    const b=group(gate,s*2.84,0,-1.62,pi);
+    box(b,M,0,2.1,0,.58,4.2,.43);
+    for(let i=0;i<12;i++)box(b,i%3===0?A:M,0,.73+i*.216,.235,.67,.116,.169).rotation.x=.35;
+    wheel(b,0,3.728,.277,.435,7,C);
+    axial(b,M,0,3.72,.14,.104,.665,8);
+    for(const k of [0,1,2])cyl(b,A,0,4.23+.13*k,0,.48-k*.078,.132,8)
+  }
   return hall
 }

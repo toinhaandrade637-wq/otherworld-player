@@ -1,7 +1,7 @@
 async function boot05(OrbitControls,RoomEnvironment){
  const T=THREE,$=id=>document.getElementById(id),canvas=$('view'),embedded=self!==top,shots=shots05,acts=acts05;
  const gradeCuts=Array.from({length:10},(_,i)=>[(10*i+4)/100,(10*i+9)/100]).flat();
- const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=30';
+ const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=40';
  const format=n=>{let t=Math.floor(n+.00001);return [Math.floor(t/60),t%60].map(x=>('0'+x).slice(-2)).join(':')};
  let renderer,lights,scene,world,cam,ctrl,map,mode='view',light='day',active='',phase=0,u=0,time=3.2,stamp=0,changed=true,play=false,trial=null,walking=0,lane=0,yaw=0,look=.06,walkKey=0,orbiting=false,figures=true,manual=false,rate=1,ready=false,disposed=false,fast=innerWidth<700,rateLimit=0,prevShadow=0;
  let cpu,looking=false,refine=false,low=false,boards=false,gl=null,fence=null,armed=false;
@@ -26,7 +26,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    $('filmNote').textContent='正在载入同机位静帧…';
    $('filmImage').onload=()=>{$('filmNote').textContent='拖动滑块，对照软件三维预览和 Blender 离线渲染。'};
    $('filmImage').onerror=()=>{$('filmNote').textContent='该静帧未能加载，请返回三维查看。'};
-   $('liveImage').src=frame(proofId);$('filmImage').src=window.FILM05?.[proofId]||'film/'+proofId+'.webp?r=30';
+   $('liveImage').src=frame(proofId);$('filmImage').src=window.FILM05?.[proofId]||'film/'+proofId+'.webp?r=40';
    for(let j=0;j<3;j++)$('film'+j).classList.toggle('on',i===j);
    $('film'+i).focus({preventScroll:true})
  }
@@ -39,7 +39,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  const delay=()=>new Promise(r=>requestAnimationFrame(()=>r()));
  const button=(id,label,active=false,disabled=false)=>({id,label,type:'button',active,disabled});
  function snapshot(){
-  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=30'})),activeCamera:active,cameraModified:manual,
+  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=40'})),activeCamera:active,cameraModified:manual,
    groups:boards?[
     {id:'route',label:'分镜模式',items:[button('tour:start','剧情排演'),button('tour:trial','接力挑战'),button('tour:exit','返回机位'),{type:'info',label:'WebGL 2 不可用。当前以机位图显示，判断仍采用三维位置。'}]}
    ]:world?[
@@ -316,7 +316,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    }else{
     lights.vapour?.(cam,moving||fast,onMap);
     if(!moving&&!onMap&&!fast)lights.capture?.(ctrl.target);
-    lights.sky.position.copy(cam.position);renderer.render(scene,cam);
+    lights.sky.position.copy(cam.position);if(!lights.renderFilm?.(cam,fast,onMap))renderer.render(scene,cam);
     if(low&&gl?.fenceSync&&!fence){fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
    }
   }catch(err){

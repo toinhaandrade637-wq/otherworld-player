@@ -1,4 +1,4 @@
-# 天工 · 机械王国　EP05 / R3
+# 天工 · 机械王国　EP05 / R4
 
 [统一制作台](../../index.html#ep05)　·　[独立三维入口](index.html)　·　[独立审查与对照图](REVIEW.md)　·　[资产表](asset-manifest.json)　·　[校验](SHA256SUMS)
 
@@ -6,7 +6,7 @@
 
 ![高架飞驰，Blender Cycles 离线渲染](film/hero.webp)
 
-点「Blender 样片」查看高架飞驰、蒸汽之城和弯托图纸。滑块比较同一时刻、同一机位的 Cycles 静帧与软件三维预览。点「返回三维」回到原来的操作界面。样片用于检查光影与材质，互动部分继续由浏览器绘制。
+点「Blender 样片」查看高架飞驰、蒸汽之城和核心与图纸。滑块比较同一时刻、同一机位的 Cycles 静帧与软件三维预览。点「返回三维」回到原来的操作界面。样片用于检查光影与材质，互动部分继续由浏览器绘制。
 
 ## 四种使用方式
 
@@ -30,11 +30,11 @@ Y 向上，1 单位为 1 米。表内尺寸为本轮建模和通行选择，参�
 
 |道具|宽 × 高 × 长，米|
 |---|---|
-|浴缸车|1.355 × 1.200 × 2.408|
-|轮椅车|1.355 × 1.392 × 2.281|
-|柜门车|1.575 × 1.230 × 2.369|
-|合体车|2.239 × 1.527 × 3.607|
-|动力核心含外部构件|0.925 × 1.150 × 0.960|
+|浴缸车|1.355 × 1.200 × 2.482|
+|轮椅车|1.355 × 1.458 × 2.354|
+|柜门车|1.575 × 1.244 × 2.369|
+|合体车|2.239 × 1.593 × 3.607|
+|动力核心含外部构件|0.932 × 1.044 × 0.964|
 
 ## 制作与复查
 
@@ -60,13 +60,16 @@ python3 episodes/ep05/pack.py EP05.html
 d=$(mktemp -d)
 npm install --prefix "$d" @napi-rs/canvas@0.1.100
 NODE_PATH="$d/node_modules" node episodes/ep05/export.mjs frames hero forge detail
-SAVE_EP05_BLEND=1 blender -b -t 6 -noaudio --python-exit-code 1 -P episodes/ep05/cycles.py -- frames hero 1600 32
-blender -b -t 6 -noaudio --python-exit-code 1 -P episodes/ep05/cycles.py -- frames forge 1440 22
-blender -b -t 6 -noaudio --python-exit-code 1 -P episodes/ep05/cycles.py -- frames detail 1280 20
+SAVE_EP05_BLEND=1 blender -b -t 6 -noaudio --python-exit-code 1 -P episodes/ep05/cycles.py -- frames hero 1440 20
+blender -b -t 6 -noaudio --python-exit-code 1 -P episodes/ep05/cycles.py -- frames forge 1344 20
+blender -b -t 6 -noaudio --python-exit-code 1 -P episodes/ep05/cycles.py -- frames detail 1280 24
+NODE_PATH="$d/node_modules" node episodes/ep05/resolve.mjs frames hero forge detail
 ```
 
-结果写入 frames 目录。设置 SAVE_EP05_BLEND=1 时会同时打包贴图并保存该镜头的 .blend。网页在 film 目录使用同名 WebP，样片由渲染输出按质量 90 转码。默认经双边滤波合成，支持 OpenImageDenoise 的安装可选用 DENOISE_EP05=1。重渲染的噪声与细节会受平台、采样和滤波影响。
+结果写入 frames 目录。设置 SAVE_EP05_BLEND=1 时会同时打包贴图并保存该镜头的 .blend。网页在 film 目录使用同名 WebP，本轮使用 frames/resolved 子目录里经亮度引导降噪、按质量 90 转码的文件。默认经双边滤波合成，支持 OpenImageDenoise 的安装可选用 DENOISE_EP05=1。重渲染的噪声与细节会受平台、采样和滤波影响。
 
 ## 材质与许可
+
+在仓库根目录运行 `NODE_PATH="$d/node_modules" node episodes/ep05/surfaces.mjs` 可重建墙石、轧制金属、木板、板岩和弯道铺石的五组图像。每组含一张颜色图和一张线性三通道图，红、绿、蓝分别记录高度、粗糙度和裸露金属覆盖度。
 
 场景使用独立的石材、瓦、青铜、氧化铁、黄铜、木材、搪瓷和皮革表面。金属划痕与氧化色、粗糙度及高度来自程序纹理。复用本仓 Three.js r170（MIT）及其 OrbitControls、RoomEnvironment。使用已存于仓库的 Poly Haven CC0 图像 [white_plaster_rough_01](https://polyhaven.com/a/white_plaster_rough_01)（Rob Tuytel）与 [cobblestone_pavement](https://polyhaven.com/a/cobblestone_pavement)（Charlotte Baglioni），[通道及来源](../ep07/v38/textures/v45/manifest.json)。原项目美术与故事权利仍按仓库声明保留。

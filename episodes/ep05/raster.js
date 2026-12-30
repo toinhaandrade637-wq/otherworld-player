@@ -3,7 +3,7 @@
 function raster05(surface){
  const T=THREE,ctx=surface.getContext('2d',{alpha:false}),texels=new WeakMap(),cache=new WeakMap();
  if(!ctx)throw Error('Canvas 2D unavailable');
- let normals,basePixels,reflections,fine;
+ let normals,basePixels,reflections,fine,inside,detailGrad,heights;
  let W,H,pixels,rgba,depth,shade,focal,near,shadow,dim,span,midX,midZ,sx,sz,sceneLight;
  const view=new T.Matrix4(),frustum=new T.Frustum(),clip=new T.Matrix4(),sun=V(),half=V(),origin=V();
  const tone=Uint8Array.from({length:4096},(_,i)=>{
@@ -68,7 +68,9 @@ function raster05(surface){
   }
   for(let j=0;j<order.length;j+=3){
    const a=3*order[j],b=3*order[j+1],c=3*order[j+2];
-   const x=p[a],y=p[a+1],u=p[b],v=p[b+1],l=p[c],m=p[c+1],det=(u-x)*(m-y)-(l-x)*(v-y);
+   const x=p[a],y=p[a+1],u=p[b],v=p[b+1],l=p[c],m=p[c+1];
+   if((x<0&&u<0&&l<0)||(x>=dim&&u>=dim&&l>=dim)||(y<0&&v<0&&m<0)||(y>=dim&&v>=dim&&m>=dim))continue;
+   const det=(u-x)*(m-y)-(l-x)*(v-y);
    if(det>=-.0001)continue;
    const x0=Math.max(0,Math.ceil(Math.min(x,u,l))),x1=Math.min(dim-1,Math.floor(Math.max(x,u,l)));
    const y0=Math.max(0,Math.ceil(Math.min(y,v,m))),y1=Math.min(dim-1,Math.floor(Math.max(y,v,m)));
@@ -125,7 +127,7 @@ function raster05(surface){
   const dot=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z),metal=mat.metalness??.2,rough=mat.roughness??.62,
    spec=Math.pow(Math.max(0,nx*half.x+ny*half.y+nz*half.z),9+56*(1-rough));
   const rim=Math.max(0,ny*(ny*2*view.elements[6]+nx*2*view.elements[2]+nz*2*view.elements[10])-view.elements[6]);
-  const factor=(.314+.149*ny+dot*sceneLight)*(1-metal*.57)+metal*(.095+rim*.32),
+  const factor=((inside?.173:.218)+.106*ny+dot*sceneLight)*(1-metal*.64)+metal*(.052+rim*.37),
       bright=spec*(.078+metal*2.13)*dot;
   const route=mat.depthTest===false;
   const r=mat.color.r*(col?col[index]:1),g=mat.color.g*(col?col[index+1]:1),b=mat.color.b*(col?col[index+2]:1);
@@ -137,10 +139,11 @@ function raster05(surface){
    Bb=lin(b*(factor*(1.02-.24*dot)+bright)+bright*.05+mat.emissive.b*mat.emissiveIntensity)
   }
   const db=(m-y)/det,dc=(y-v)/det,za=1/p[ia+2],zb=1/p[ib+2],zc=1/p[ic+2];
+  detailGrad=heights;
   if(tx){
    const scale=mat.userData?.metres||1.5;
    const footprint=Math.max(.08,focal*scale*(za+zb+zc)*.333);
-   while(tx.next&&tx.w>footprint*2.1)tx=tx.next
+   while(tx.next&&tx.w>footprint*1.63){tx=tx.next;if(detailGrad)detailGrad=detailGrad.next}
   }
   for(let t=y0;t<=y1;t++){
    let s=(x0-x)*db-(t-y)*(l-x)/det,q=(x0-x)*dc+(t-y)*(u-x)/det;
@@ -153,7 +156,16 @@ function raster05(surface){
      let U=(wa*a[A+3]+wb*a[B+3]+wc*a[C+3])/d,Vv=(wa*a[A+4]+wb*a[B+4]+wc*a[C+4])/d;
      if(tx.flip)Vv=1-Vv;
      let tIdx=4*(((Vv-Math.floor(Vv))*tx.h|0)*tx.w+((U-Math.floor(U))*tx.w|0));
-     tr=tx.data[tIdx]/245;tg=tx.data[tIdx+1]/245;tb=tx.data[tIdx+2]/245
+     const data=tx.data;
+     tr=data[tIdx]/243;tg=data[tIdx+1]/243;tb=data[tIdx+2]/243;
+     // Filter the local relief at the same footprint as the albedo.
+     if(detailGrad&&tx.w===detailGrad.w&&d>.035){
+       const a=detailGrad.data,h=a[tIdx],right=tIdx+4,down=tIdx+4*tx.w;
+       const slope=(h-(a[right]??h))*.68+(h-(a[down]??h))*.78;
+       const glint=metal>.43?(.75-a[tIdx+1]/255)*.36*dot:0;
+       const val=1+Math.max(-.255,Math.min(.24,slope*(metal>.42?.0016:.0028)))+glint;
+       tr*=val;tg*=val;tb*=val
+     }
     }
     rgba[px]=R*tr;rgba[px+1]=G*tg;rgba[px+2]=Bb*tb;
     depth[idx]=route?1e6:d;shade[idx]=dot;
@@ -170,12 +182,18 @@ function raster05(surface){
  }
  function paint(mesh,mat){
   const a=mesh.coords,p=mesh.proj,order=mesh.ids,tx=texture(mat.map);
+  heights=reflections?texture(mat.bumpMap):null;
   project(a,p,a.length/5,near);
   for(let h=0;h<order.length;h+=3){
    const i=order[h],j=order[h+1],k=order[h+2];
    if(p[i*3+2]<near||p[j*3+2]<near||p[k*3+2]<near){
     if(p[i*3+2]>=near||p[j*3+2]>=near||p[k*3+2]>=near)clipped(a,p,i,j,k,mat,tx,mesh.col,i*3)
-   }else triangle(a,p,i,j,k,mat,tx,mesh.col,i*3)
+   }else{
+    const x=p[i*3],y=p[i*3+1];
+    if(x<0&&p[j*3]<0&&p[k*3]<0||x>=W&&p[j*3]>=W&&p[k*3]>=W||
+       y<0&&p[j*3+1]<0&&p[k*3+1]<0||y>=H&&p[j*3+1]>=H&&p[k*3+1]>=H)continue;
+    triangle(a,p,i,j,k,mat,tx,mesh.col,i*3)
+   }
   }
  }
  // Trace reflected view rays through the current camera depth buffer. Save the
@@ -239,21 +257,21 @@ function raster05(surface){
       if(shadow[Y*dim+X]>h+.12)shadowed++;else lit++
     }
     const angle=sat((sun.x*rx+sun.y*ry+sun.z*rz)/Math.sqrt(1+u*u+v*v));
-    grid[j*nx+i]=d/steps*(lit-.24*shadowed)*(.108+.4*angle**3)*(light==='soft'?.3:1)
+    grid[j*nx+i]=d/steps*(lit-.055*shadowed)*(inside?(.49+1.4*angle**2):(.156+.68*angle**3))*(light==='soft'?.3:1)
    }
    for(let y=0,k=0;y<H;y++){
     const yy=(y/5)|0,b=y*.2-yy;
     for(let x=0;x<W;x++,k++){
      if(!depth[k])continue;
      const xx=x/5|0,a=x*.2-xx,i=xx+yy*nx;
-     const g=((1-a)*grid[i]+a*grid[i+1])*(1-b)+((1-a)*grid[i+nx]+a*grid[i+nx+1])*b;
+     const g=(1-.86*sat((1/depth[k]-45)*.009))*((1-a)*grid[i]+a*grid[i+1])*(1-b)+((1-a)*grid[i+nx]+a*grid[i+nx+1])*b;
      rgba[4*k]+=g;rgba[4*k+1]+=.85*g;rgba[4*k+2]+=.56*g
     }
    }
  }
  function compose(camera,light,map){
   const e=camera.matrixWorld.elements,ox=e[12],oy=e[13],oz=e[14],dusk=light==='dusk',soft=light==='soft';
-  const fog=map?.0007:dusk?.0051:soft?.0048:.0042;
+  const fog=map?.0007:dusk?.0066:soft?.0064:inside?.007:.00534;
   const spacing=Math.max(3,W>>7),steps=[-spacing,spacing,-W*spacing,W*spacing,-spacing*2-W*spacing,spacing*2-W*spacing,-spacing*2+W*spacing,spacing*2+W*spacing];
   for(let y=0,idx=0;y<H;y++){
    let v=(H*.5-y)/focal;
@@ -269,8 +287,11 @@ function raster05(surface){
      if(h>0){
       const t=2.24/(.11+ry),X=rx*t+1.7,Y=rz*t+8.32;
       const base=.49*field(X,Y)+.265*field(1.62*X+1.2*Y,1.62*Y-1.2*X)+.138*field(4.1*X,4.1*Y)+.075*field(8*X,8*Y)+.032*field(17*X,17*Y);
-      let clouds=sat((base-.472)*4.55)*sat(h*2.54);
-      const dim=sat((base-.626)*4.4),lit=246-46*dim;
+      const turbulence=.068*(field(X*12.7,Y*12.7)-.5)+.038*(field(X*27.4,Y*27.4)-.5);
+      let clouds=sat((base+turbulence-.463)*5.55)*sat(h*2.3);
+      const dim=sat((base-.601)*4.7),lit=251-76*dim;
+      const edge=29*sat(1-Math.abs(base-.527)*18)*clouds;
+      rgba[i]*=.90;rgba[i+1]*=.944;rgba[i+2]*=.889;rgba[i]+=edge;rgba[i+1]+=edge*.94;rgba[i+2]+=edge*.8;
       rgba[i]+=((dusk?252:lit+6)-rgba[i])*clouds;
       rgba[i+1]+=((dusk?181:lit+2)-rgba[i+1])*clouds;
       rgba[i+2]+=((dusk?128:lit+5*dim)-rgba[i+2])*clouds;
@@ -286,7 +307,7 @@ function raster05(surface){
        let lit=shadow[id]>cut?4:0;
        if(shadow[id-1]>cut)lit++;if(shadow[id+1]>cut)lit++;
        if(shadow[id-dim]>cut)lit++;if(shadow[id+dim]>cut)lit++;
-       sh=(soft?.19:.505)*Math.min(1,shade[idx]*2.45)*lit*.125
+       sh=(soft?.23:inside?.687:.598)*Math.min(1,shade[idx]*2.45)*lit*.125
      }
     }
     let occ=0;
@@ -297,11 +318,18 @@ function raster05(surface){
      }
     }
     // Cool skylight in occluded areas, pale warm scatter at long range.
-    const f=1-Math.exp(-d*d*fog*fog-d*(map?.0001:.00088)),w=(1-sh)*(1-f)*(1-occ*.97)*(map?1:1.054-.061*(u*u+v*v));
-    const lift=sh*11+2.8,luma=.25*rgba[i]+.63*rgba[i+1]+.12*rgba[i+2];
-    rgba[i]=lift+(rgba[i]*.862+.138*luma)*w*(dusk?1.04:1.01)+f*(dusk?209:221);
-    rgba[i+1]=lift*1.29+(rgba[i+1]*.856+.144*luma)*w*(dusk?.79:1)+f*(dusk?149:208);
-    rgba[i+2]=lift*1.84+(rgba[i+2]*.81+.19*luma)*w*(dusk?.65:.97)+f*(dusk?118:195)
+    const f=1-Math.exp(-d*d*fog*fog-d*(map?.0001:inside?.003:.00154));
+    const X=ox+rx*d,Z=oz+rz*d;
+    // Warmer raking light outside, blue-black in shadow. Vegetation-free
+    // courtyards need stronger value separation than the high streets.
+    const hall=X>-92&&X< -58&&Z> -14&&Z<43&&worldY<18;
+    const bounce=hall?sat((3.4-worldY)*.48)*sat((Z+14)*.4)*sat((43-Z)*.4):0;
+    const AO=1-Math.min(.535,occ*1.18);
+    const w=(1-sh)*(1-f)*AO*(map?1:(1.07-.151*(u*u+v*v)))*(hall?.91+.176*bounce:1);
+    const lift=sh*6.8+2.7+bounce*1.76,luma=.25*rgba[i]+.63*rgba[i+1]+.12*rgba[i+2];
+    rgba[i]=lift+(rgba[i]*.862+.138*luma)*w*(dusk?1.07:1.05)+f*(dusk?209:210);
+    rgba[i+1]=lift*1.44+(rgba[i+1]*.856+.144*luma)*w*(dusk?.79:1.006)+f*(dusk?149:212);
+    rgba[i+2]=lift*2.28+(rgba[i+2]*.81+.19*luma)*w*(dusk?.65:.944)+f*(dusk?118:210)
    }
   }
  }
@@ -317,9 +345,10 @@ function raster05(surface){
   depth.fill(0);camera.updateMatrixWorld();scene.updateMatrixWorld();
   view.copy(camera.matrixWorldInverse);frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,view));
   near=camera.near;focal=.5*H*camera.projectionMatrix.elements[5];
-  sun.set(...(light==='dusk'?[-90,39,46]:[65,90,42])).normalize();
-  sceneLight=light==='soft'?.64:1.39;camera.getWorldDirection(half).negate().add(sun).normalize();
-  let size=moving?448:fast?1152:1664;
+  inside=camera.position.x>-94&&camera.position.x< -56&&camera.position.z> -17&&camera.position.z<44&&camera.position.y<17;
+  sun.set(...(light==='dusk'?[-90,39,46]:[68,64,-74])).normalize();
+  sceneLight=light==='soft'?.81:1.97;camera.getWorldDirection(half).negate().add(sun).normalize();
+  let size=moving?448:fast?1280:1900;
   if(dim!==size){dim=size;shadow=new Float32Array(dim*dim)}
   shadow.fill(-1e5);sx=sun.x/sun.y;sz=sun.z/sun.y;
   origin.copy(target);
@@ -331,8 +360,15 @@ function raster05(surface){
    if(!o.isMesh||!o.material.visible||o.material.isShaderMaterial||o.material.opacity<.5)return;
    const shown=frustum.intersectsObject(o);
    if(!shown&&(!o.castShadow||moving))return;
+   const b=o.geometry.boundingSphere;
+   let lit=o.castShadow;
+   if(lit&&b&&!o.isSkinnedMesh){
+    const c=b.center.clone().applyMatrix4(o.matrixWorld),r=b.radius*o.matrixWorld.getMaxScaleOnAxis()*Math.sqrt(1+Math.max(sx*sx,sz*sz))+dim*.5/span;
+    lit=Math.abs(c.x-sx*c.y-midX)<r&&Math.abs(c.z-sz*c.y-midZ)<r
+   }
+   if(!lit&&!shown)return;
    const mesh=setup(o);
-   if(o.castShadow)shadowPass(mesh);
+   if(lit)shadowPass(mesh);
    if(shown)(o.material.depthTest===false?lines:solid).push([mesh,o.material])
   });
   for(const [m,t] of solid)paint(m,t);
@@ -359,8 +395,8 @@ function raster05(surface){
      const fine=field(dx*5.2+dz*3.2-ph,dy*5.2+dz*2.7+ph);
      density+=Math.max(0,(w*.63+fine*.37-.25)*2)*(a-dz*dz)
     }
-    const opacity=(1-Math.exp(-delta*density*s.material.opacity*(meta?.pipe?1.82:1.49)))*Math.min(1,-p.z/2);
-    const sunlit=light==='dusk'?217:244;
+    const opacity=(1-Math.exp(-delta*density*s.material.opacity*(meta?.pipe?1.26:1.25)))*Math.min(1,-p.z/2);
+    const sunlit=light==='dusk'?217:229+25*field(dx*3+ph,dy*3-ph);
     for(let c=0;c<3;c++)rgba[4*i+c]+=(sunlit+(1-c)*(light==='dusk'?34:7)-dy*22-rgba[4*i+c])*opacity
    }
   }

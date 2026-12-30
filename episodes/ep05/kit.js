@@ -34,77 +34,58 @@ function gear(r,count=28){
  for(let i=0;i<8;i++){let u=i*TAU/8,dx=Math.cos(u),dy=Math.sin(u);block(g,'iron',dx*.47*r,dy*.47*r,0,r*.65,r*.097,d*.76).rotation.z=u;
  block(g,'brass',dx*.47*r,dy*.47*r,0,r*.65,r*.022,d*.86).rotation.z=u;
  cyl05(g,'gold',dx*.805*r,dy*.805*r,0,r*.019,d*1.2,'z',6)}
+ if(r>2.35)for(const side of [-1,1]){
+   const disk=put05(g,new THREE.Group(),0,0,side*d*.49);
+   for(const f of [.227,.737,.879])tor05(disk,'flange',0,0,0,r*f,r*.009,48,5);
+   for(let k=0;k<8;k++){
+    let spoke=put05(disk,new THREE.Group());spoke.rotation.z=k*TAU/8;
+    for(let e of [-1,1]){
+     block(spoke,'gunmetal',r*.489,r*.042*e,-side*d*.093,r*.546,r*.014,.24*d);
+     block(spoke,'antique',r*.687,r*.078*e,-side*d*.11,r*.204,r*.016,.19*d).rotation.z=e*.408;
+     cyl05(spoke,'flange',r*.802,e*r*.042,side*d*.02,r*.011,d*.174,'z',6);
+    }
+    block(spoke,'iron',r*.73,0,-side*d*.1,.079*r,.115*r,.27*d);
+    for(let k of [.327,.58,.73])cyl05(spoke,'gold',k*r,0,side*d*.01,.012*r,.18*d,'z',8);
+    cyl05(spoke,'antique',.198*r,0,side*d*.29,.013*r,.147*d,'z',6);
+   }
+ }
  cyl05(g,'copper',0,0,0,r*.218,d*1.55,'z',24);cyl05(g,'brass',0,0,0,r*.169,d*1.67,'z',24);cyl05(g,'iron',0,0,0,r*.114,d*2,'z');return g
 }
 function initMat05(){
  const T=THREE,src=window.SURFACE05||{},ld=new T.TextureLoader();
- function photo(n,clr){let t=ld.load(src[n]||'../ep07/v38/textures/v45/'+n+'.webp',()=>window.invalidate05?.());
+ function photo(n,clr){let t=ld.load(src[n]||(n.startsWith('white_')||n.startsWith('cobble')?'../ep07/v38/textures/v45/':'surfaces/')+n+'.webp',()=>window.invalidate05?.());
  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(clr)t.colorSpace=T.SRGBColorSpace;return t}
  let white=photo('white_plaster_rough_01_color',1),grain=photo('white_plaster_rough_01_relief'),pave=photo('cobblestone_pavement_color',1),pgr=photo('cobblestone_pavement_relief');
- const canvas=(w,h)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c};
- function field(kind){
- let c=canvas(512,512),ctx=c.getContext('2d'),rc=canvas(512,512),rx=rc.getContext('2d');
- let noise=Float32Array.from({length:65536},()=>rand05());
- function sample(x,y,n){x*=n;y*=n;let i=x|0,j=y|0,u=x-i,v=y-j;let k=a=>noise[(a%n)*256+i%n]*(1-u)+noise[(a%n)*256+(i+1)%n]*u;return k(j)*(1-v)+k(j+1)*v}
- let al=ctx.createImageData(512,512),rl=rx.createImageData(512,512);
- for(let j=0;j<512;j++)for(let i=0;i<512;i++){
-   let u=i/512,v=j/512,k=4*(j*512+i),a=sample(u,v,8)*.42+sample(u,v,16)*.2+sample(u,v,64)*.21+sample(u,v,128)*.1+rand05()*.07;
-   let verd=clamp05((a-.617)*8),base=160+95*a+rand05()*27,ht=a;
-   // Patina accumulates in long streaks. Leave clean bronze between them.
-   const drip=sample(u,.25*Math.sin(TAU*v)+.5,64)*.29+sample(u,v,8)*.39+sample(u,v,32)*.32;
-   verd=clamp05((.42*drip+.58*a-.575)*6.2);
-   let rolled=base-17+28*(sample(u,v,4)-.5)+13*(sample(u,0,128)-.5);
-   let rgb=[rolled-verd*137,rolled-verd*41,rolled-verd*24];
-   if(kind==='metal'){
-     const brush=sample(u*.04+.14,v,256),scuff=Math.pow(Math.abs(brush-.5)*2,4);
-     const oxide=clamp05((drip+.6*a-.936)*4.6);
-     rgb=[rolled*(1-.65*oxide)-verd*57,rolled*(1-.17*oxide)-verd*17,rolled*(1-.08*oxide)+verd*8];
-     for(let k=0;k<3;k++)rgb[k]+=10*scuff-9*oxide;
-     ht=.39*a+.24*drip+.19*verd+.14*brush+.04*scuff
-   }
-   if(kind==='wood'){
-     let t=v*12,board=Math.floor(t),line=t-board;
-     let warped=sample(u,v,4)*.68+a*.34+.14*Math.sin(TAU*v*5);
-     let grain=Math.sin((v*67+warped)*TAU)*7+Math.sin((v*145+warped*2)*TAU)*4;
-     let seam=clamp05(Math.min(line,1-line)*39),value=(base-20+grain+26*(noise[board]-.5))*(.44+.56*seam);
-     rgb=[value,value*.954,value*.888];ht=.42*a+grain*.005+.32*seam
-   }
-   if(kind==='block'||kind==='roof'){
-      let rows=kind==='roof'?15:8,cols=kind==='roof'?16:4,iy=Math.floor(v*rows),ux=u*cols+.5*(iy%2),ix=Math.floor(ux),dx=ux-ix,dy=v*rows-iy;
-      let seam=clamp05(Math.min(Math.min(1-dx,dx)*rows/cols,Math.min(dy,1-dy))*34+(a-.5)*2);
-      let t=kind==='roof'?(.78+.2*Math.sin(dx*TAU)+.14*dy):(.93+.12*noise[iy*16+ix%cols]);
-      let water=clamp05((drip-.51)*3)*Math.pow(1-dy,2),chip=clamp05((a-.53)*7)*(1-seam);
-      let b=t*(base-8)*(.61+.39*seam)*(1-.21*water-.2*chip);
-      rgb=[b,b*(.986+.012*water),b*(.951+.029*water)];ht=.34*a+.39*seam+(t-.97)-chip*.2;
-   }
-   al.data[k]=rgb[0];al.data[k+1]=rgb[1];al.data[k+2]=rgb[2];al.data[k+3]=255;
-   rl.data[k]=255*ht;rl.data[k+1]=kind==='metal'?101+114*drip+verd*105+28*sample(u,v,64):185+76*a;rl.data[k+3]=255
- }
- ctx.putImageData(al,0,0);rx.putImageData(rl,0,0);
- if(kind==='metal')for(let i=0;i<1500;i++){let x=rand05()*512,y=rand05()*512;ctx.strokeStyle=rand05()<.5?'#4c280f45':'#fcf9d966';ctx.lineWidth=.5+rand05();ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rand05()*23-6,y+rand05()*7-3.5);ctx.stroke()}
- let pair=[new T.CanvasTexture(c),new T.CanvasTexture(rc)];pair[0].colorSpace=T.SRGBColorSpace;
- pair.forEach(t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4});return pair
- }
- const metal=field('metal'),masonry=field('block'),roof=field('roof'),wood=field('wood');
+ // Prefabricated tile sets keep boot independent of procedural sampling.
+ const pair=n=>[photo(n,1),photo(n+'H')];
+ const metal=pair('roller'),masonry=pair('mason'),roof=pair('slate'),wood=pair('sawn'),road=pair('causeway');
+ seed05=1025459029;
  function material(id,color,me,ro,tex,scale,bump,extra={}){
   const m=new T.MeshStandardMaterial({color,metalness:me,roughness:ro,...(tex?{map:tex[0],bumpMap:tex[1],bumpScale:bump,roughnessMap:tex[1]}:{}),...extra});
+  if(me>.4&&tex===metal)m.metalnessMap=metal[1];
   m.name='TG/'+id;m.userData.metres=scale;palette05[id]=m;
  }
- material('stone',0xedd5b1,.02,1,masonry,5,.11);
- material('light',0xffefd8,.01,1,[white,grain],2.7,.045);
- material('dark',0x74604f,.05,1,masonry,4.5,.13);
- material('tile',0xf2d9b7,.04,.94,[pave,pgr],3.4,.083);
- material('roof',0xb06142,.04,.93,roof,5,.09);
- material('wood',0xb5713c,.01,.87,wood,2.5,.048);
- material('iron',0x555259,.81,.56,metal,1.8,.019);
- material('brass',0xe1ae6b,.86,.435,metal,1.35,.013);
+ material('stone',0xe7c9a0,.02,.96,masonry,4.25,.062);
+ material('light',0xefdcbc,.01,.97,[white,grain],2.2,.041);
+ material('dark',0x8a7660,.04,.94,masonry,4.25,.069);
+ material('tile',0xe7ceae,.04,.88,[pave,pgr],2.7,.061);
+ material('causeway',0xbdae96,.06,.80,road,3.72,.053);
+ material('gunmetal',0x514940,.89,.55,metal,.81,.012);
+ material('antique',0xc89857,.92,.50,metal,.67,.008);
+ material('oilwood',0x834928,.02,.74,wood,2.12,.032);
+ material('boot',0x754834,.02,.77,[white,grain],.34,.008);
+ material('flange',0x8a775c,.86,.45,metal,1.12,.009);
+ material('roof',0x9b4e31,.04,.96,roof,3.15,.07);
+ material('wood',0xb67543,.01,.89,wood,2.21,.031);
+ material('iron',0x595452,.86,.6,metal,1.31,.013);
+ material('brass',0xe5b067,.9,.52,metal,1.05,.009);
  material('gold',0xffcc88,.78,.37,metal,.75,.009);
- material('copper',0xc37c51,.83,.49,metal,1.7,.022);
+ material('copper',0xbb7349,.87,.54,metal,1.32,.013);
  material('paint',0x305255,.33,.68,metal,1.2,.022);
  material('black',0x211d1b,.35,.84,null,0,0);
  material('glass',0x94c1c8,.34,.23,null,0,0,{transparent:true,opacity:.38,depthWrite:false,emissive:0xffcf81,emissiveIntensity:.23,side:T.DoubleSide});
  material('hot',0xffc66f,0,.4,null,0,0,{emissive:0xff901d,emissiveIntensity:3.1});
- material('line',0xf6bf55,.3,.51);
+ material('line',0xe7ad41,.18,.77,[white,grain],1.55,.012);
  material('chalk',0xfffcdd,.12,.82);
  material('red',0xab3420,.25,.7);
 }
@@ -152,7 +133,13 @@ function finishStatic(root) {
     }else if(a.uv){u=a.uv.getX(j);w=a.uv.getY(j)}
     uv[(vi+j)*2]=u;uv[(vi+j)*2+1]=w;
     let shade=mul*(size&&no.y<-.15?.76:1);
-    if(stone)shade*=1-.3*clamp05((1.6-pt.y)*.56);
+    if(stone)shade*=1-.36*clamp05((2.25-pt.y)*.4);
+    if(id==='TG/causeway'&&a.uv){
+      // UV is across and along the carriageway, including the bend.
+      const cross=a.uv.getX(j),run=a.uv.getY(j);
+      uv[(vi+j)*2]=cross*3.975/size;uv[(vi+j)*2+1]=run/size;
+      shade*=1-.3*Math.pow(Math.abs(cross),5)
+    }
     if(material.metalness>.4)shade*=.88+.17*clamp05(no.y+.45);
     for(let l=0;l<3;l++)rgb[k+l]=shade*(a.color?a.color.array[j*a.color.itemSize+l]:1)
    }

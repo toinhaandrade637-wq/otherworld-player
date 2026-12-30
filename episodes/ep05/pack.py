@@ -18,11 +18,12 @@ src=(here/'index.html').read_text()
 a,rest=src.split('<!-- bundle:start -->')
 modules,b=rest.split('<!-- bundle:end -->')
 fns=re.findall(r'<script src="([^"]+)"',modules)
-a=a.replace('src="stills/cover.webp?r=30"','src="'+data(here/'stills/cover.webp')+'"')
+a=a.replace('src="stills/cover.webp?r=40"','src="'+data(here/'stills/cover.webp')+'"')
 tables={'SURFACE05':{x.stem:data(x) for x in (root/'episodes/ep07/v38/textures/v45').glob('*.webp')},
         'FILM05':{x.stem:data(x) for x in (here/'film').glob('*.webp')},
         'STILLS05':{x.stem:data(x) for x in (here/'stills').glob('*.webp') if x.stem!='cover'}}
-assert len(tables['SURFACE05'])==4 and len(tables['STILLS05'])==34 and set(tables['FILM05'])=={'hero','forge','detail'}
+tables['SURFACE05'].update({x.stem:data(x) for x in (here/'surfaces').glob('*.webp')})
+assert len(tables['SURFACE05'])==14 and len(tables['STILLS05'])==34 and set(tables['FILM05'])=={'hero','forge','detail'}
 license=(lib/'LICENSE.txt').read_text()
 thirdparty='/*\n'+license+'\nPoly Haven, CC0 1.0. Rob Tuytel, white_plaster_rough_01. Charlotte Baglioni, cobblestone_pavement.\n*/\n'
 vendor=thirdparty+wrap((lib/'three.module.min.js').read_text(),'THREE')+wrap((lib/'controls/OrbitControls.js').read_text(),'OC05')+wrap((lib/'environments/RoomEnvironment.js').read_text(),'RE05')
