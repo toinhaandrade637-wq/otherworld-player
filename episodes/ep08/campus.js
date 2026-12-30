@@ -2,13 +2,15 @@
 // The return is a staging cue. A fallen mortarboard stays down for the rest of the shot.
 function campus(showQuestion=true){
   const {PI:pi,sin,cos}=Math;
-  room({bounds:[-8.3,8.3,-14.65,10.1],start:[1.14,1.60,5.64,0,1.48,-.35],
+  const finalShot=()=>typeof story!=='undefined'&&preview===null&&story.act==='end';
+  const outside={x:0,z:-16.6};
+  room({bounds:[-8.3,8.3,-17.16,10.1],campusExit:outside,start:finalShot()?[0,1.60,outside.z,0,1.15,-20.1]:[0,1.60,5.64,0,1.48,-.35],
     shots:[
-      ['毕业合影',-.37,1.25,4.19,0,1.05,-.06],
+      ['毕业合影',-.07,1.35,4.94,0,1.30,-.06],
       ['林序的视线',-2.8,1.46,1.6,6.5,3.02,.06],
       ['檐上白乌鸦',6.86,4.17,-.22,7.56,4.077,.15],
       ['窗内最后一行',6.49,1.59,.03,10.13,1.71,.03],
-      ['箱子与帽穗',3.65,.78,1.8,2.07,.51,-.05],
+      ['箱子与帽穗',2.14,.99,1.62,1.412,.58,-.05],
       ['校门回望',1.66,1.66,-12.71,0,1.44,1],
       ['草坪全景',.92,8.53,8.8,0,.31,-2.1]
     ],sky:'day',sun:[-7.8,17,9.6],intensity:2.39,ambient:1.03,span:30});
@@ -130,7 +132,7 @@ function campus(showQuestion=true){
     rod([s*2.025,.945,-13.406],[s*2.025,1.148,-13.406],.022,'brass');
     for(const h of [.95,1.147])rod([s*2.025,h,-13.406],[s*2.025,h,-13.487],.018,'brass');
   }
-  target(2.025,1.04,-13.406,2.025,-12.61);
+  target(0,1.10,-13.42,0,-12.65);
   box(0,4.919,-14,6.79,.684,1.051,cream,.034);
   box(0,5.303,-14,7.285,.153,1.294,pale,.026);
   for(const d of [-1,1])box(0,5.515,-14+d*.433,7.44,.134,1.061,tile,.015).rotation.x=d*.34;
@@ -282,19 +284,81 @@ function campus(showQuestion=true){
     for(let a=0;a<3;a++)for(const t of [-1,1])box(px+.86*t,1.14+2.16*a,-33.97,1.29,1.4,.14,'#5c7274');
     box(px,6.92,-34.12,3.89,.16,.56,'#797969');
   }
+  // Beyond the school gate the pavement meets a cross street.
+  // Return the shopfront glazing into masonry reveals, visible between the actors.
+  box(0,-.014,-28.84,55,.046,5.58,'#656669');
+  for(const h of [-1,1])box(0,.021,-28.84+h*2.76,55,.038,.12,cream);
+  for(let j=-7;j<=7;j++)box(j*.53,.012,-28.84,.304,.005,3.16,'#d4d0be');
+  for(let j=-4;j<=4;j++){
+    const px=3.85*j;
+    box(px,0,-32.78,3.85,.085,2.19,'#b7aea1');
+    box(px,3.32,-33.865,3.59,6.54,.111,brick);
+    for(const t of [-1,1]){
+      for(const y of [3.3,5.46]){
+        const cx=px+.86*t;
+        box(cx,y,-33.753,1.29,1.4,.14,'#5c7274');
+        box(cx,y-.703,-33.65,1.43,.09,.26,cream);
+        box(cx,y,-33.657,.045,1.4,.052,cream);
+        box(cx,y+.317,-33.657,1.29,.045,.052,cream);
+      }
+      box(px+.746*t,1.092,-33.69,1.47,2.18,.098,'#3e5555');
+      box(px+.746*t,1.092,-33.605,.049,2.18,.079,iron);
+      box(px+1.64*t,1.092,-33.576,.18,2.18,.35,cream);
+    }
+    box(px,2.26,-33.116,3.57,.088,1.49,j%2?'#74453b':'#315152').rotation.x=.146;
+    box(px,2.14,-32.383,3.56,.175,.05,j%2?'#884739':'#42685a');
+    box(px,6.74,-33.67,3.88,.132,.49,cream);
+  }
+  for(const s of [-1,1]){
+    box(5.71*s,.22,-20.4,4.18,.44,.77,cream);
+    for(let j=0;j<8;j++)oval(s*(3.93+j*.493),.61,-20.4,.442,.37+.14*sin(j),.441,j%2?'#53713c':'#456435');
+    for(const z of [-18.61,-23.8]){
+      const x=3.36*s;
+      cyl(x,1.68,z,.058,3.36,iron,.043);cyl(x,.21,z,.128,.42,iron,.084);
+      cyl(x,3.36,z,.182,.097,iron,.18);oval(x,3.61,z,.186,.234,.186,'porcelain');
+    }
+  }
   // White crow. Black eyes, folded primaries, feet gripping the classroom eave.
   const bird=group(7.556,3.884,.15);bird.rotation.y=-.752;
-  const pearl='#f0ede1', wing='#dfdfd9',feet='#655950';
+  const pearl='#f0ede1', wing='#dfdfd9',talon='#655950';
   oval(0,.161,-.021,.09,.109,.166,pearl,bird).rotation.x=-.43;
   oval(0,.239,.075,.069,.093,.079,pearl,bird).rotation.x=-.35;
-  oval(0,.314,.103,.07,.068,.069,pearl,bird);
-  const beak=cyl(0,.301,.203,.024,.094,'#393736',.0018,bird);
-  beak.rotation.x=pi/2+.148;
-  const mandible=cyl(0,.294,.2,.016,.077,'#272527',.002,bird);
-  mandible.rotation.x=pi/2+.069;
+  // The corvid's head turns around its neck. Bill and eyes share that pivot.
+  const neck=group(0,.268,.087,bird);
+  const skull=group(0,-.268,-.087,neck);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),matOf(pearl));
+  dome.scale.set(.069,.069,.078);dome.position.set(0,.311,.109);skull.add(dome);
+  motion(t=>{
+    const glance=clamp((t-1.78)/.59,0,1);
+    neck.rotation.y=-.54*glance+.068*sin(t*1.65);
+    neck.rotation.x=.07+.09*glance+.04*sin(2.71*t);
+    neck.rotation.z=-.075*glance;
+  },neck);
+  // A curved upper ridge and short lower mandible, with a small overhang.
+  const billMat=paint('#36333a',.4,.09);
+  const billPts=[],billFaces=[];
+  const sections=[[.158,.304,.028,.024],[.19,.305,.021,.019],[.221,.302,.014,.013],[.245,.298,.006,.007],[.252,.292,.001,.002]];
+  sections.forEach(([z,y,w,h],j)=>{
+    for(let k=0;k<16;k++){
+      const u=pi*k/8;
+      billPts.push(cos(u)*w,y+sin(u)*h,z);
+      if(j){const a=j*16+k,b=j*16+(k+1)%16;billFaces.push(a-16,b-16,a,a,b-16,b)}
+    }
+  });
+  const bill=new THREE.BufferGeometry();
+  bill.setAttribute('position',new THREE.Float32BufferAttribute(billPts,3));bill.setIndex(billFaces);bill.computeVertexNormals();
+  skull.add(new THREE.Mesh(bill,billMat));
+  const mandible=cyl(0,.29,.20,.016,.081,'#1f1c26',.0015,skull);
+  mandible.rotation.x=pi/2-.035;
   for(const s of [-1,1]){
-    oval(.052*s,.323,.144,.012,.012,.012,'black',bird);
-    oval(.056*s,.328,.152,.003,.003,.003,'ivory',bird);
+    oval(.057*s,.321,.144,.014,.014,.015,'#cec4b8',skull);
+    oval(.059*s,.321,.145,.0125,.0125,.0132,paint('#241a19',.15),skull);
+    oval(.066*s,.326,.151,.003,.003,.003,'ivory',skull);
+    oval(.02*s,.313,.188,.003,.0025,.006,'black',skull);
+    for(let k=0;k<6;k++){
+      const feather=oval(.047*s,.273-k*.009,.111-k*.008,.016,.034,.014,k%2?pearl:'#e9e4d9',skull);
+      feather.rotation.x=.71;
+    }
     oval(.065*s,.164,-.04,.042,.068,.149,wing,bird).rotation.x=-.362;
     for(let k=0;k<7;k++){
       const f=oval((.063+k*.005)*s,.115+k*.014,-.09+k*.007,.017,.016,.121,k%2?pearl:wing,bird);
@@ -304,42 +368,94 @@ function campus(showQuestion=true){
       const f=oval(.097*s,.146+k*.014,-.021+k*.014,.012,.017,.062,k%2?'#f1ede5':'#e8e7e3',bird);
       f.rotation.x=-.49;
     }
-    rod([s*.042,.126,-.023],[s*.039,.068,.007],.01,feet,bird);
-    rod([s*.039,.068,.007],[s*.041,.011,0],.008,feet,bird);
-    for(let n=-1;n<=1;n++)rod([s*.041,.011,0],[s*.041+.024*n,.003,.053],.004,feet,bird);
+    rod([s*.042,.126,-.023],[s*.039,.068,.007],.01,talon,bird);
+    rod([s*.039,.068,.007],[s*.041,.011,0],.008,talon,bird);
+    for(let n=-1;n<=1;n++){
+      const toe=[s*.041+.024*n,.004,.046-.008*Math.abs(n)];
+      rod([s*.041,.011,0],toe,.004,talon,bird);
+      rod(toe,[toe[0]+n*.002,.001,toe[2]+.011],.002,'black',bird);
+    }
+    rod([s*.041,.011,0],[s*.041,.003,-.025],.003,talon,bird);
   }
   for(let k=-2;k<=2;k++){
     const f=oval(k*.019,.082,-.22,.02,.014,.132,k%2?wing:pearl,bird);
     f.rotation.set(-.181,-.071*k,0);
   }
   shade(7.607,.075,.34,.45,3.884);
-  // Faces retain their individual silhouettes. A staggered line keeps a walkable outside lane.
-  const cast=[[-.31,-.49,.78],[-1.173,.213,.88],[-2.112,-.177,.703],[1.446,-.094,-.55],[.582,.273,-.192],[2.718,.333,-.95]];
+  // The camera has its own unobstructed lane. Walking forward cues the six
+  // graduates once, then they file through both sides of the same gate.
+  const cast=[[-.735,-.53,1.01],[-1.64,.022,1.06],[-2.54,.29,.66],[1.72,-.06,-.28],[.724,-.531,-.49],[2.67,.333,-1.05]];
+  const ramp=(v,a,b)=>{let f=clamp((v-a)/(b-a),0,1);return f*f*(3-2*f)};
+  let progress=0,lastAdvance=-2;
+  layout.graduates=[];
+  const cueAt=t=>finalShot()?Math.max(3,t):t;
+  motion(t=>{
+    // Do not run a reverse procession when the operator looks back.
+    const next=finalShot()?1:clamp((4.45-feet.z)/(4.45-outside.z),0,1);
+    if(next>progress){progress=next;lastAdvance=t;renderer.shadowMap.needsUpdate=true}
+  });
   cast.forEach(([x,z,a],i)=>{
-    actor(i,x,z,a);block(x,z,.61,.43);
-    const H=2.78+.157*i+.48*sin(i),dx=.31*sin(2.15*i),Z=z+.78+.21*cos(1.85*i);
-    const hat=group(x,H,Z),cloth='#242337';
+    const student=actor(i,x,z,a,'graduate'),side=Math.sign(x);
+    const lane=[0,1,2,1,0,2][i];
+    block(x,z,.55,.42);
+    const body=obstacles.at(-1);
+    const suitcase=i===3?prop(3,0,0,0,world,3):null;
+    let caseBlock;
+    if(suitcase){
+      suitcase.userData.live=true;packGraduation08([suitcase]);
+      block(0,0,.445,.331);caseBlock=obstacles.at(-1);
+    }
+    layout.graduates.push({student,suitcase});
+    motion(t=>{
+      const time=cueAt(t),turn=ramp(progress,.004+.005*lane,.07+.005*lane);
+      const d=clamp((progress-.049)/.951,0,1);
+      const merge=ramp(d,.12,.535);
+      const zTravel=19.77*d+(2-lane)*1.29*ramp(d,0,.23);
+      const posX=x*(1-merge)+side*(.86+.129*lane)*merge;
+      const posZ=z-zTravel;
+      const walk=ramp(d,0,.023)*(1-ramp(d,.97,1))*(1-ramp(t-lastAdvance,.12,.43));
+      const rot=a*(1-turn)-side*pi*turn+side*.138*sin(pi*clamp((d-.12)/.415,0,1))*lane;
+      const glance=ramp(time,.8,1.76)*(1-turn);
+      const gaze=i===0?.49*glance:i===1?.41*glance:i===3?-.39*glance:-side*.26*glance;
+      const pitch=i===0?-.29*glance:i===1?.49*(1-glance)*(1-turn):i===3?.13*glance:.02;
+      student.position.set(posX,0,posZ);student.rotation.y=rot;
+      student.userData.walk(zTravel,walk,gaze+side*turn*(.12+.12*sin(1.81*t+i)),pitch);
+      body.x=posX;body.z=posZ;
+      if(suitcase){
+        const hand=student.userData.grip.getWorldPosition(v3());
+        suitcase.rotation.y=rot;
+        suitcase.position.set(hand.x+.064*sin(rot),0,hand.z+.064*cos(rot));
+        caseBlock.x=suitcase.position.x;caseBlock.z=suitcase.position.z;
+      }
+    },student);
+    const H=2.47+.104*i+.39*sin(i),dx=.19*sin(2.15*i),Z=z+.885+.165*cos(1.85*i);
+    const hat=group(x,H,Z),cloth=paint('#25233a',.94);
+    hat.name='学士帽';
     cyl(0,.052,0,.096,.103,cloth,.098,hat);
-    box(0,.117,0,.267,.022,.267,cloth,.005,hat);
+    box(0,.117,0,.277,.022,.277,cloth,.005,hat);
     cyl(0,.135,0,.015,.014,'brass',.014,hat);
-    rod([0,.14,0],[.123,.128,.088],.003,'#dcb04b',hat);
-    rod([.123,.128,.088],[.15,.059,.098],.003,'#dcb04b',hat);
-    cyl(.15,.045,.098,.012,.049,'#d6a442',.006,hat);
+    const cord=group(.141,.13,.088,hat);
+    rod([0,.14,0],[.141,.13,.088],.0026,'#dcb04b',hat);
+    rod([0,0,0],[.014,-.067,.003],.0025,'#dcb04b',cord);
+    cyl(.014,-.075,.003,.008,.015,'brass',.007,cord);
+    for(let j=0;j<7;j++){
+      const angle=j*2*pi/7;
+      rod([.014+.005*cos(angle),-.081,.003+.005*sin(angle)],[.017+.011*cos(angle),-.122,.003+.011*sin(angle)],.0025,j%2?'#d6a442':'#f2c170',cord);
+    }
     const fallTime=Math.sqrt(2*H/9.81),rest=-.38+i*.71;
-    // A separate contact patch follows each cap to its resting place.
-    const contact=shade(x,Z,.48,.44,.003);
+    const contact=shade(x,Z,.48,.44,.004);
     contact.material=contact.material.clone();contact.visible=false;
+    packGraduation08([hat,cord]);
     hat.traverse(o=>{if(o.isMesh)o.castShadow=false;});
     motion(t=>{
-      const elapsed=Math.max(0,t-.49-i*.055),f=Math.min(elapsed/fallTime,1);
+      const elapsed=Math.max(0,cueAt(t)-.26-i*.067),f=Math.min(elapsed/fallTime,1);
       const bounce=Math.max(0,elapsed-fallTime);
       hat.position.set(x+dx*f,H*(1-f*f)+Math.max(0,.83*bounce-4.905*bounce*bounce)+.002,Z+.131*f);
       hat.rotation.set((1-f)*(.55+i*.087),rest+2.6*f,(1-f)*(.31*i-.88));
+      cord.rotation.z=(.69*sin(f*7+i)+.2)*Math.exp(-bounce*6);
       contact.visible=hat.position.y<.67;
-      contact.position.set(hat.position.x,.0028,hat.position.z);
+      contact.position.set(hat.position.x,.0039,hat.position.z);
       contact.material.opacity=.96*Math.max(0,1-hat.position.y/.67);
     },hat);
   });
-  const luggage=prop(3,1.998,0,-.008);
-  luggage.rotation.y=-.25;block(1.998,-.008,.456,.331);
 }

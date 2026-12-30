@@ -1,24 +1,56 @@
 'use strict';
 // Character navigation uses the same swept disc for manual control, path visibility and execution.
-const radius08=.26;
-function stands(x,z,exiting=false){
+const radius08=.26,clearanceSq08=radius08*radius08-1e-7;
+function walkBounds08(x,z,exiting){
  const [l,r,b,t]=layout.bounds,R=radius08;
  if(!Number.isFinite(x+z)||x<l+R||x>r-R||z<b+R||z>t-R)return false;
- if(layout.departure&&z>4.32-radius08&&(!(exiting||crossing)||Math.abs(x)>.65))return false;
- if(layout.gateDelay&&elapsed<layout.gateDelay&&z>26.38)return false;
- if(layout.exitDelay&&elapsed<layout.exitDelay&&z< -4.62)return false;
+ // Only a confirmed crossing may enter the strip beyond a story threshold.
+ const confirmed=exiting||crossing;
+ if(layout.departure&&z>4.32-R&&(!confirmed||Math.abs(x)>.65))return false;
+ if(layout.gateDelay&&z>26.38&&(!confirmed||elapsed<layout.gateDelay))return false;
+ if(b< -6&&roomID==='class'&&story.act==='pass'&&z< -4.62&&(!confirmed||elapsed<layout.exitDelay))return false;
+ if(layout.campusExit&&story.act==='campus'&&preview===null&&z< -13.40&&!confirmed)return false;
  if(layout.terminal&&elapsed<1.02&&Math.abs(z+3.23)<.34)return false;
  if(layout.terminal&&z<-3.05&&Math.abs(x)>4.98)return false;
- for(const a of obstacles){
-  const u=Math.max(Math.abs(x-a.x)-a.w*.5,0),v=Math.max(Math.abs(z-a.z)-a.d*.5,0);
-  if(u*u+v*v<R*R-.0000001)return false
- }
+ return true
+}
+function discHits08(x,z,o){
+ const u=Math.max(Math.abs(x-o.x)-o.w*.5,0),v=Math.max(Math.abs(z-o.z)-o.d*.5,0);
+ return u*u+v*v<clearanceSq08
+}
+function stands(x,z,exiting=false){
+ if(!walkBounds08(x,z,exiting))return false;
+ for(const o of obstacles)if(discHits08(x,z,o))return false;
  return true
 }
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z),goalFoot=()=>focusPoint&&({x:focusPoint.a,z:focusPoint.b});
+function cornerHits08(x,z,dx,dz,lenSq){
+ const along=x*dx+z*dz;
+ if(along<=0||along>=lenSq)return false;
+ const cross=x*dz-z*dx;
+ return cross*cross<clearanceSq08*lenSq
+}
 function segment(a,b,exiting=false){
- const n=Math.max(1,Math.ceil(distance(a,b)/.034));
- for(let j=1;j<=n;j++)if(!stands(a.x+(b.x-a.x)*j/n,a.z+(b.z-a.z)*j/n,exiting))return false;
+ if(!walkBounds08(a.x,a.z,exiting)||!walkBounds08(b.x,b.z,exiting))return false;
+ const dx=b.x-a.x,dz=b.z-a.z,lenSq=dx*dx+dz*dz;
+ const x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),z0=Math.min(a.z,b.z),z1=Math.max(a.z,b.z);
+ // Check the waist of a narrowed corridor as well as both endpoints.
+ if(layout.departure&&z0<=4.32-radius08&&z1>4.32-radius08&&Math.abs(a.x+dx*((4.32-radius08-a.z)/dz))>.65)return false;
+ if(layout.terminal){
+  if(elapsed<1.02&&z0< -3.23&&z1> -3.23)return false;
+  if(z0< -3.05&&z1>= -3.05&&Math.abs(a.x+dx*((-3.05-a.z)/dz))>4.98)return false
+ }
+ // Exact segment-to-box distance. First reject separated bounds. For a
+ // disjoint segment the nearest pair includes an endpoint or a box corner.
+ for(const o of obstacles){
+  const hw=o.w*.5,hd=o.d*.5,l=o.x-hw,r=o.x+hw,near=o.z-hd,far=o.z+hd;
+  if(x0>=r+radius08||x1<=l-radius08||z0>=far+radius08||z1<=near-radius08)continue;
+  if(discHits08(a.x,a.z,o)||discHits08(b.x,b.z,o))return false;
+  if(x0<=r&&x1>=l&&z0<=far&&z1>=near&&
+     Math.abs((o.x-a.x)*dz-(o.z-a.z)*dx)<=hw*Math.abs(dz)+hd*Math.abs(dx))return false;
+  if(cornerHits08(l-a.x,near-a.z,dx,dz,lenSq)||cornerHits08(l-a.x,far-a.z,dx,dz,lenSq)||
+     cornerHits08(r-a.x,near-a.z,dx,dz,lenSq)||cornerHits08(r-a.x,far-a.z,dx,dz,lenSq))return false
+ }
  return true
 }
 function route(a,b){
@@ -40,7 +72,7 @@ function route(a,b){
   }
   q[j]=last;return m
  }
- push({...a,u:0,v:0,cost:0,score:0});
+ scores.set(0,0);push({...a,u:0,v:0,cost:0,score:0});
  let seen=0;
  while(q.length&&++seen<65000){
   const p=pop();if(p.cost>scores.get(p.u*4096+p.v))continue;
@@ -60,13 +92,16 @@ function route(a,b){
  return null
 }
 function sweep(dx,dz,slide=true){
+ const end={x:feet.x+dx,z:feet.z+dz};
+ if(segment(feet,end)){feet.x=end.x;feet.z=end.z;return true}
+ if(!slide||!Number.isFinite(dx+dz))return false;
+ // Short steps control the feel of manual sliding. Every step is swept.
  const n=Math.ceil(Math.hypot(dx,dz)/.029);
  for(let k=0;k<n;k++){
   const x=feet.x+dx/n,z=feet.z+dz/n;
-  if(stands(x,z)){feet.x=x;feet.z=z}
-  else if(!slide)return false;
-  else if(stands(x,feet.z))feet.x=x;
-  else if(stands(feet.x,z))feet.z=z;
+  if(segment(feet,{x,z})){feet.x=x;feet.z=z}
+  else if(segment(feet,{x,z:feet.z}))feet.x=x;
+  else if(segment(feet,{x:feet.x,z}))feet.z=z;
  }
  return true
 }

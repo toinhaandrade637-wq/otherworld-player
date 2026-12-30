@@ -12,7 +12,7 @@
 | EP05 | 天工 · 机械王国 | [R2 米制三维排演](../episodes/ep05/README.md) · [动线与机构复查](../episodes/ep05/REVIEW.md) · 31 机位、三车接力、核心合运及主轴灯判定。V7.4.2，未完成最终影视验收 |
 | EP06 | 梦境集市 | [织梦 R1.1](../episodes/ep06/README.md) · 北岸五铺、双舟、三闸客船、六人分场排演与赎回分支。支持 WebGL 和 CPU。走位替身与试排尺寸 |
 | EP07 | 镜像群岛 | V47 在制（真实暗箱门控、接件路线、实际物证、船与双面水幕；正式全关未认证），V44/V39/V38.2 与 V16 历史、完整源代码、V10/V9/V8/V7/V6/V5/V4/V3/V2/V1 历史、正文与图册规则验收 |
-| EP08 | 人间 · 第零号世界 | [V7.4.2 三维排演 R1.1](../episodes/ep08/README.md) · 云站、无人城、六段生活、空教室和毕业校园。[资产台账](../episodes/ep08/asset-manifest.json) · 人物表演与电影材质待验 |
+| EP08 | 人间 · 第零号世界 | [V7.4.2 三维排演 R2](../episodes/ep08/README.md) · [同机位对照](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html) · 云站、无人城、六段生活、空教室和毕业校园。[资产台账](../episodes/ep08/asset-manifest.json) · 人物表演与电影材质待验 |
 
 ## 公共道具
 

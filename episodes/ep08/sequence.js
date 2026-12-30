@@ -29,7 +29,7 @@ function storyStep(old,command,actorID,trial={}){
   case 'city':if(command!=='use')return null;s.act='gate';s.line='徐主任　过你们想要的生活。';break;
   case 'gate':
    if(command==='use'){s.act='life';s.phase=0}
-   else if(Number.isInteger(command)&&command>=0&&command<6&&!s.dayDone.includes(command))s.who=command;
+   else if(Number.isInteger(command)&&command>=0&&command<6&&!s.dayDone.includes(command)){s.who=command;s.revealed=true}
    else return null;
    break;
   case 'life':
@@ -62,10 +62,17 @@ function storyStep(old,command,actorID,trial={}){
    break;
   case 'invite':
    if(!s.choices.every(Boolean)||signatureOrder[s.marks.length]!==i||!['sign','decline'].includes(command))return null;
-   if(command==='decline'){s.line='邀请未成立。';nextDoor();break}
-   s.marks.push(true);
-   if(s.marks.length===6){s.invited=true;s.line='陈默　老师，还差一个人。';nextDoor()}
-   else s.who=signatureOrder[s.marks.length];
+   s.act='yieldPen';s.declined=command==='decline';
+   if(s.declined)s.line='邀请未成立。';
+   else{
+    s.marks.push(true);s.invited=s.marks.length===6;
+    s.line=s.invited?'陈默　老师，还差一个人。':names08[i]+'在空白行旁留下了第 '+s.marks.length+' 个记号。'
+   }
+   break;
+  case 'yieldPen':
+   if(command!=='use')return null;
+   if(s.declined||s.invited){nextDoor();if(s.invited&&s.act==='open')s.line='阿野　这次没人替你答。'}
+   else{s.who=signatureOrder[s.marks.length];s.act='invite'}
    break;
   case 'open':
    if(command!=='use'||s.choices[i]!=='leave'||s.doors[i]||!s.choices.every(Boolean))return null;
@@ -89,8 +96,8 @@ function storyStep(old,command,actorID,trial={}){
    s.line=(s.takeTools?'居民接过了灯和工具。':'灯和工具仍留在原处。')+'观察结束，比赛成绩保持不变。';break;
   case 'closing':
    if(command!=='next')return null;
-   s.act=s.passed.length===6?'campus':'end';s.line=s.act==='campus'?'阿野　晚上吃什么？':'每个人都作出了自己的选择。';break;
-  case 'campus':if(command!=='use')return null;s.act='end';s.line='《人间乐园》　第一季终';break;
+   s.act=s.passed.length===6?'campus':'end';if(s.act==='campus')s.who=0;s.line=s.act==='campus'?'阿野　晚上吃什么？':'每个人都作出了自己的选择。';break;
+  case 'campus':if(command!=='use'||i!==0||s.passed.length!==6)return null;s.act='end';s.line='《人间乐园》　第一季终';break;
   default:return null
  }
  return s

@@ -33,7 +33,7 @@ for(let bits=0;bits<64;bits++){
  for(let no=0;no<=6;no++){
   s=ballot;
   for(let j=0;j<=Math.min(5,no);j++){
-   assert.equal(s.who,order[j]);assert.equal(s.act,'invite');assert.equal(step(s,'answer',s.who),null);act(j===no?'decline':'sign')
+   assert.equal(s.who,order[j]);assert.equal(s.act,'invite');assert.equal(step(s,'answer',s.who),null);act(j===no?'decline':'sign');assert.equal(s.act,'yieldPen');assert.equal(s.who,order[j]);act('use')
   }
   assert.equal(s.invited,no===6);
   while(s.act==='open')act('use');
@@ -55,7 +55,7 @@ for(let bits=0;bits<64;bits++){
     assert.equal(watch.observed,'untouched');assert.deepEqual(watch.passed,s.passed);assert.deepEqual(watch.choices,s.choices)
    }
    assert.equal(s.act,'closing');act('next');
-   if(bits===63){assert.equal(s.act,'campus');act('use')}
+   if(bits===63){assert.equal(s.act,'campus');assert.equal(s.who,0);act('use')}
    assert.equal(s.act,'end');assert.equal(s.seventh,decision==='answer');routes++
   }
  }

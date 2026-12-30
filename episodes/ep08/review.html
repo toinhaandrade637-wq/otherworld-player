@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间 · 第零号世界 | EP08 镜头对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#101820;color:#e7e9ec;padding:0 clamp(16px,4vw,56px);font:16px/1.7 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:#8d7964}a:hover{color:#ffc98e}
+header,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:21px 0;border-bottom:1px solid #36404a;font-size:14px}
+footer{border-top:1px solid #36404a;border-bottom:0;margin-top:38px;padding:26px 0 48px}
+b,small{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#f2c18f}h1,h2{font:500 clamp(29px,4vw,48px)/1.25 "Songti SC","Noto Serif SC",serif;letter-spacing:.06em;margin:38px 0 15px}
+h2{font-size:26px;margin-top:48px}p,figcaption{color:#b2bec9;margin:6px 0;font-size:15px}
+nav{margin:23px 0 14px;display:flex;flex-wrap:wrap;gap:6px}button{cursor:pointer;font:inherit;font-size:14px;color:#c7d3df;background:transparent;border:1px solid #47525e;padding:8px 16px;border-radius:3px}
+button:hover{border-color:#ffc98e}button[aria-pressed=true]{background:#efceaa;border-color:#efceaa;color:#171d23}
+section{display:grid;gap:24px;grid-template-columns:minmax(0,800px) minmax(200px,1fr);align-items:center}
+#frame{aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;background:#222e3a;--cut:36%}
+img{width:100%;height:auto;display:block;aspect-ratio:16/9}
+#frame img,#frame input{position:absolute;inset:0}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#frame input{cursor:ew-resize;opacity:0;width:100%;height:100%;margin:0;z-index:2;touch-action:pan-y}
+#frame:focus-within{outline:3px solid #edb77a;outline-offset:3px}
+#frame span{position:absolute;top:14px;left:14px;background:#111c29cf;padding:.23em .8em;border-radius:2px;font:13px/1.7 system-ui;color:white}
+#frame #right{right:14px;left:auto}#bar{position:absolute;left:var(--cut);top:0;height:100%;width:2px;background:white;box-shadow:0 0 5px #182d4b80}
+#bar:before{content:"‹  ›";position:absolute;top:50%;width:40px;line-height:40px;white-space:pre;text-align:center;transform:translate(-50%,-50%);background:#152437e6;font:24px/40px system-ui;border:1px solid #fff;border-radius:50%}
+aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 0 8px;font-weight:500}aside p{line-height:1.9}aside a{display:inline-block;margin-top:12px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;margin-top:18px}figure{margin:0}figcaption{margin-top:8px}figcaption strong{font-weight:550;color:#fff;margin-right:12px}
+@media(max-width:840px){section{grid-template-columns:1fr;gap:12px}aside{padding:10px 0;border:0}aside h3{display:inline;margin-left:10px;font-size:18px}button{padding:8px 10px}h1{margin-top:25px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:14px}nav{display:grid;grid-template-columns:1fr 1fr}#frame span{top:6px;left:6px;font-size:11px}#frame #right{right:6px}p,figcaption{font-size:14px}}
+</style>
+</head>
+<body>
+<header><b>EP08　/　人间　R2</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
+<main>
+<h1>第零号世界 · 镜头对照</h1>
+<p>拖动分隔线，对照同一机位下的两次渲染。也可点一下画面，再用方向键调整。</p>
+<nav aria-label="对照镜头"><button aria-pressed="true">无人城 · 前后版</button><button aria-pressed="false">无人城 · 灰模</button><button aria-pressed="false">云站 · 灰模</button><button aria-pressed="false">教室 · 灰模</button></nav>
+<section>
+<div id="frame">
+<img id="after" src="stills/street.webp" alt="R2 无人城的六扇入口">
+<img id="before" src="stills/street-before.webp" alt="R1.1 无人城的六扇入口">
+<span id="left">R1.1</span><span id="right">R2</span><i id="bar" aria-hidden="true"></i>
+<input type="range" min="0" max="100" value="36" aria-label="左侧画面占比">
+</div>
+<aside aria-live="polite"><small id="num">01 / 04</small><h3 id="title">先看见，才能选</h3>
+<p id="copy">沿地面导向带看向街尽头。旧版入口内的亮面遮住了后景。现在六扇门内各能看到一段生活，抬头还能对照横屏。门口仍按角色核验。</p>
+<a href="./index.html">打开三维场景 ↗</a></aside>
+</section>
+<h2>生活里的动作</h2>
+<p>以下均为实时场景截帧。点图查看原尺寸。后半段含结局画面。</p>
+<div class="grid">
+<figure><a href="stills/water.webp"><img src="stills/water.webp" alt="父子在终点线旁传递水瓶"></a><figcaption><strong>阿野 · 跑道</strong>第一次越线，从父亲手里接过水瓶。</figcaption></figure>
+<figure><a href="stills/soup.webp"><img src="stills/soup.webp" alt="房门外父母各端着一碗汤"></a><figcaption><strong>周之之 · 门口</strong>门打开后，两碗热汤一起出现。</figcaption></figure>
+<figure><a href="stills/lining.webp"><img src="stills/lining.webp" alt="黑色外套中露出红色内衬"></a><figcaption><strong>程希 · 工台</strong>第一次剪开，沿缝线看露出的内衬。</figcaption></figure>
+<figure><a href="stills/register.webp"><img src="stills/register.webp" alt="有竹条包边的点名册，旁边放着红笔和钥匙"></a><figcaption><strong>六人 · 讲台</strong>轮到谁，谁就从自己的座位走到点名册前。</figcaption></figure>
+<figure><a href="stills/ink.webp"><img src="stills/ink.webp" alt="日历格内写了红色的空着"></a><figcaption><strong>纪衡 · 落笔</strong>写下「空着」后约 0.8 秒。</figcaption></figure>
+<figure><a href="stills/calendar.webp"><img src="stills/calendar.webp" alt="同一格内红字已经消失"></a><figcaption><strong>纪衡 · 褪字</strong>约 2.4 秒，同一格里已看不到墨迹。</figcaption></figure>
+</div>
+<h2>归途与毕业</h2>
+<div class="grid">
+<figure><a href="stills/doors.webp"><img src="stills/doors.webp" alt="夜间教室里的归途门与等候的同学"></a><figcaption><strong>归途门</strong>打开和跨过分两步进行。每人只能通过自己的门。</figcaption></figure>
+<figure><a href="stills/campus.webp"><img src="stills/campus.webp" alt="校园里落下的学士帽和六名毕业生"></a><figcaption><strong>毕业校园</strong>六人离开后，排演从合影延续到走出校门。</figcaption></figure>
+</div>
+</main>
+<footer><a href="https://github.com/toinhaandrade637-wq/otherworld-player/tree/main/episodes/ep08">分场说明与实测记录 ↗</a><a href="../../#ep08">进入在线制作台 ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),slider=document.querySelector('input');
+const shots=[
+ ['street',el('title').textContent,el('copy').textContent,'无人城'],
+ ['street','门与街道的尺度','先看门洞、立面和导向带之间的距离，再看门框的分色和地面的反射。门内是对应生活的预览，跨门后切换到可走动的房间。','无人城'],
+ ['station','车门与站台','用橙色座椅衡量车厢尺度。顺着弧形顶棚看车身的接缝、玻璃的透光和站台的倒影。','云站'],
+ ['classroom','从座位看向讲台','沿桌椅间的过道看向讲台。环窗的光落在桌面和地面上。以讲台旁的人物作为高度参照。','云上教室']
+];
+function split(){el('frame').style.setProperty('--cut',slider.value+'%');slider.setAttribute('aria-valuetext','左侧占 '+slider.value+'%')}
+slider.addEventListener('input',split);split();
+const buttons=document.querySelectorAll('nav button');
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ const [name,title,copy,scene]=shots[i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ el('after').src='stills/'+name+'.webp';el('before').src='stills/'+name+(i?'-gray':'-before')+'.webp';
+ el('left').textContent=i?'灰模':'R1.1';el('right').textContent=i?'材质':'R2';
+ el('before').alt=scene+' · '+el('left').textContent;el('after').alt=scene+' · '+el('right').textContent;
+ el('num').textContent='0'+(i+1)+' / 04';el('title').textContent=title;el('copy').textContent=copy;
+ slider.value=i?50:36;split();
+}));
+</script>
+</body>
+</html>

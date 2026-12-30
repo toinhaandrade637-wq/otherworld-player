@@ -1,10 +1,20 @@
 # 人间 · 第零号世界　EP08
 
-[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep08)　[独立场景](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/)　[资产与依赖](asset-manifest.json)　[走位记录](routes.json)
+[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep08)　[独立场景](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/)　[镜头对照和动作近景](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html)　[资产与依赖](asset-manifest.json)　[走位记录](routes.json)
 
-**V7.4.2 三维排演 R1.1**　选「从车厢出发」，从列车里走到站台长椅边。随时可进「场景」切换空间，选「返回排演」回到原进度。制作台的 EP00 仍是万界骰庭。
+**V7.4.2 三维排演 R2**　选「从车厢出发」，从列车里走到站台长椅边。随时可进「场景」切换空间，选「返回排演」回到原进度。制作台的 EP00 仍是万界骰庭。
 
 ![站台实景](stills/station.webp)
+
+## R2 复审与修改
+
+- **从车厢到六扇门。** 在座椅、门边与接驳处检查人体比例，补上座面缝线、扶手、车身密封条、早食铺食物和蒸汽。城中窗格按楼层变化。原先入口的亮色遮挡面盖住了生活预览，现让六扇门内的画面与横屏一一对应。
+- **云层和反射。** 重新计算云层遮光，调整建筑立面、玻璃和地面受光。精细模式在支持浮点颜色附件的 WebGL 2 设备上增加随相机更新的地面反射。流畅档和灰模不执行该反射，不同档次的倒影会有差异。
+- **操作后的镜头。** 首轮行动完成后能看到阿野接到的水瓶、陈默手里的话筒、周之之门外的两碗汤和程希剪过的内衬。纪衡写下的「空着」随时间褪去。人物和近景依剧情状态切换，部分动作使用剪辑。
+- **群像调度。** 教室连续排演默认显示群像。发起邀请时各人从自己的站位到讲台，签名或拒绝后让出讲台，回到自己的位置。决定离开的人分别操作门把，再逐人过门。毕业场的六人从两侧穿过校门，跟拍相机沿中间通道走到门外。
+- **路口和障碍。** 修复部分斜向走近长椅、工台等障碍时被边角卡住的问题。沿整段路线检查人物圆盘。生活入口、归途门、观察前退出线、校门都要走近并确认，跨过门槛才结束该段。
+
+[同机位审片页](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep08/review.html)的前后版本对照固定了无人城的相机位置和朝向，两个版本的光照、背景和材质均有调整。其余三组为 R2 相同机位的灰模与材质。截图来自 WebGL 精细档，800 × 450。上版代码可从 [R1.1](https://github.com/toinhaandrade637-wq/otherworld-player/tree/15acf3360398a03f949db632635b39c0840402fd/episodes/ep08) 查看。
 
 ## 操作
 
@@ -54,14 +64,18 @@
 
 在本目录运行 `node rules.test.mjs`。64 种个人选择组合，覆盖拒绝、全员签名、暂不回答、答到与观察资格，共 576 条规则路径。另运行 `python3 test_browser.py --out routes.json`，依赖 Python Playwright 和 Chromium，可通过 `--chromium` 指定路径。
 
-浏览器检查在 Linux Chromium 158、SwiftShader 上进行。先实际载入 WebGL 场景，再冻结实时循环，分步驱动同一套寻路、实体阻挡与动作控制器。检查车门开启与返程，以及六个人逐一对六个入口和六扇归途门的提前穿越与错位。居民举灯、取工具和不接手共 362 个状态采样，检查臂长、接触、勘景暂停及恢复。自动测试跨过计时边界。另在本地从徐主任答到开始，用鼠标实走到线外，前台连续观察，软件渲染在第 182.226 秒的帧进入收尾。低帧率时显示会滞后。累计距离汇总不同角色和重复路线，不包含剪辑切场。
+浏览器检查在 Linux Chromium 158、SwiftShader 上进行。先实际载入 WebGL 场景，再冻结实时循环，分步驱动同一套寻路、实体阻挡与动作控制器。检查车门开启与返程，以及六个人逐一对六个入口和六扇归途门的提前穿越与错位。居民举灯、取工具和不接手共 362 个状态采样，检查臂长、接触、勘景暂停及恢复。自动测试跨过计时边界。R1.1 曾在本地从徐主任答到开始，用鼠标实走到线外，前台连续观察，软件渲染在第 182.226 秒的帧进入收尾。低帧率时显示会滞后。累计距离汇总不同角色和重复路线，不包含剪辑切场。
 
 | 场景路径 | 状态推进次数 | 累计行走 |
 |---|---:|---:|
-| 分场稿路线 | 96 | 444.817 m |
-| 三人留下且未共同邀请 | 77 | 371.409 m |
-| 全员留下 | 65 | 306.169 m |
-| 条件试演，答到并退出 | 98 | 452.593 m |
+| 分场稿路线 | 102 | 429.512 m |
+| 三人留下且未共同邀请 | 80 | 345.908 m |
+| 全员留下 | 71 | 333.128 m |
+| 条件试演，答到并退出 | 104 | 437.288 m |
+
+R2 增加 [navigation-tests.js](navigation-tests.js) 回归。取 14 个曾触发卡位的起点，各按 20、30、60 Hz 更新控制器，共 42 次走近。四处门槛分别检查直接穿越、连续小步穿越和确认后的实际通过。生活入口和归途门分别交叉测试 6 人 × 6 门。检查记录见 [routes.json](routes.json)。更新频率属于控制器测试条件，不代表设备上的实际帧率。
+
+制作台另测净画面、恢复界面、跨场勘景、返回排演、PNG 导出及回到总览。审片页用 1366 和 390 像素宽视口检查四组图片加载、左右端点和横向溢出。
 
 失效标准包括走到障碍内、门未开穿越、错人推进、未到达操作位即完成动作、勘景破坏进度、邀请不足成立第七席、七人未退出启动观察、机位数值失效或脚本报错。路线样本采用固定初始位，尚未穷举任意起点和障碍边角。
 
@@ -69,7 +83,8 @@
 
 ## 工程与来源
 
-- 场景代码在 station.js、interiors.js、venues.js、classroom.js、campus.js，人物和物件在 cast.js。sequence.js 管分场状态，walk.js 管路由与碰撞，main.js 负责相机和交互，rehearsal.js 提供拟音和俯视图，render.js 负责灯光、材质、网格合批和资源释放。
+- 按本仓库[制作基线](../../docs/production-standard.md)和[通用三维经验库](https://github.com/toinhaandrade637-wq/3d-scene-knowledge-base)检查米制布局、灰模对照、手持接触及实际走位。参考 [Cinematic City](https://github.com/Prithvi-Web/cinematic-city-blender) 的城市远近层次、建筑变化和光照处理方法。未使用该工程的模型、代码或渲染素材。此处为浏览器实时排演，离线电影渲染质量待后续制作。
+- 场景代码在 architecture.js、station.js、interiors.js、venues.js、classroom.js、campus.js，人物和物件在 cast.js。sequence.js 管分场状态，walk.js 管路由与碰撞，main.js 负责相机和交互，rehearsal.js 提供拟音和俯视图，render.js 负责灯光、材质、网格合批和资源释放。
 - observation.js 管街廊条件分支和手持道具。software.mjs 的 CPU 光栅化改编自同仓库的 [EP05 实现](../ep05/raster.js)，使用本集的机位、三维网格、贴图和灯光。
 - 引擎沿用仓库 [Three.js r170 / MIT](../../assets/props/vendor/three-r170/LICENSE.txt)。三组摄影贴图取自 EP01 的 Poly Haven CC0 材质，见[许可与来源](../ep01/v6/licenses/素材来源与许可.md)。颜色按 sRGB，法线与粗糙度按线性读取。
 - 云层由 sky.cpp 离线体积采样生成。运行时使用烘焙环境图。海面使用着色器，镜面使用第二视点。stills 中的画面是本轮场景渲染样本，用于入口海报与城中屏幕，场景本身采用实时三维网格。

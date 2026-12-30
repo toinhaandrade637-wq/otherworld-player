@@ -39,7 +39,7 @@ function streetTool08(x,y,z,live){
 function observation08(accept){
  station(0,0,false);
  scene.environment=scene.background=skyTexture('night');
- scene.environmentIntensity=.43;sun.color.set('#9dc3ff');sun.intensity=.67;
+ scene.fog.color.set('#0c182b');scene.environmentIntensity=.43;sun.color.set('#9dc3ff');sun.intensity=.67;
  world.children.find(o=>o.isHemisphereLight).intensity=.54;
  layout.terminal=false;
  layout.start=[.04,1.51,18.15,0,1.12,15.4];

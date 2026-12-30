@@ -1,5 +1,5 @@
 // Three private interiors, authored in metres. props and goals share coordinates.
-function interior(i,phase) {
+function interior(i,phase,resolvedDay=false) {
   const home=i===0, bed=i===3, night=phase>=2, studio=i===4;
   const X=home?3.25:bed?2.65:2.85,Z=home?3.65:bed?3.15:3.55,H=3.06;
   const PI=Math.PI,T=2*PI,p=PI/2,s=Math.sin,c=Math.cos;
@@ -112,9 +112,13 @@ function interior(i,phase) {
     ['衣领和内衬',-.054,1.19,.907,-.064,.918,.797],['设计图',.463,1.152,1.179,.463,.867,1.052]
   ];
   room({bounds:[-X,X,-Z,Z],start:[views[0][1],1.6,...views[0].slice(3)],shots:views,
-    sky:night?'night':'day',sun:bed?[-8,4.1,-2.4]:home?[-2.27,2.39,-10]:[-3,4.4,-10],span:10.5,
-    intensity:night?.34:6.4,ambient:night?.48:.63});
-  scene.environmentIntensity=night?.214:.218;
+    sky:night?'night':'day',sun:bed?[-8,4.9,-5.6]:home?[-1.79,2.68,-10]:[-2.7,3.8,-10],span:10.5,
+    intensity:night?.34:bed?6.7:7.5,ambient:night?.43:bed?.61:home?.41:.38});
+  scene.environmentIntensity=night?.155:bed?.19:.123;
+  if(!night){
+    sun.color.set(home?'#ffda98':studio?'#ffdda9':'#ffe7c1');
+    scene.backgroundIntensity=bed?1.64:1.37;
+  }
   // Splayed daylight enters the real openings. Darker skirtings and coves
   // represent near-field ambient occlusion which is absent in direct shadow maps.
   const corner=canvas(16,128,q=>{
@@ -196,7 +200,15 @@ function interior(i,phase) {
     for(let yy of [low,2.17,2.61])box(0,yy,-.027,w,.056,.097,frame,.003,a);
     for(let k of [-.25,.25])box(w*k,mid,-.06,.019,h,.037,frame,.001,a);
     box(0,mid,-.119,w,h,.007,'glass',0,a);
-    plane(0,mid,-3.8,w*3,4.5,foliage,a);
+    const branches=plane(0,mid,-2.41,w*2.44,4.1,foliage,a);
+    branches.castShadow=!night;
+    // Soft reflected light on both plaster reveals, with a strip of shade under the sill.
+    for(const side of [-1,1]){
+      box(side*(w/2-.009),mid,-.052,.025,h,.144,trim,.004,a);
+      box(side*(w/2-.052),1.495,.043,.019,.132,.031,'brass',.004,a);
+    }
+    plane(0,low-.097,.004,w+.12,.143,corner,a);
+    for(let k=-1;k<=1;k++)box(k*(w*.5-.11),low-.076,.042,.044,.096,.124,trim,.004,a);
     rod([-w/2-.26,2.78,.172],[w/2+.26,2.78,.172],.015,'brass',a);
     for(let side of [-1,1]){
       oval(side*(w/2+.26),2.78,.172,.039,.032,.032,'brass',a);
@@ -232,19 +244,25 @@ function interior(i,phase) {
   box(0,H-.033,.019,2*X,.066,.038,trim,.005,door);
   box(0,H-.018,.043,2*X,.036,.022,trim,.005,door);
   plane(0,H-.222,.004,2*X,.444,corner,door);
-  const opened=bed&&phase>=2;
-  if(!opened){
-    const width0=width-.085;
-    box(0,1.106,-.04,width0,2.21,.058,frame,.009,door);
+  const opened=bed&&(resolvedDay||phase>=2);
+  {
+    // Swing outward, away from the playable room. The name stays on the leaf.
+    const leaf=rotate(-width/2+.043,0,-.04,opened?1.67:0,door);
+    const width0=width-.085,slab=group(width0/2,0,.04,leaf);
+    box(0,1.106,-.04,width0,2.21,.058,frame,.009,slab);
     for(let j of [.53,1.61]){
-      box(0,j,-.008,width0-.13,.88,.018,trim,.009,door);
-      box(0,j,.005,width0-.18,.83,.017,frame,.007,door);
+      box(0,j,-.008,width0-.13,.88,.018,trim,.009,slab);
+      box(0,j,.005,width0-.18,.83,.017,frame,.007,slab);
     }
-    box(width0/2-.077,1,.018,.058,.201,.032,'brass',.012,door);
-    rod([width0/2-.077,1,.03],[width0/2-.077,1,.106],.016,'brass',door);
-    rod([width0/2-.077,1,.106],[width0/2-.211,1,.106],.017,'brass',door);
+    box(width0/2-.077,1,.018,.058,.201,.032,'brass',.012,slab);
+    rod([width0/2-.077,1,.03],[width0/2-.077,1,.106],.016,'brass',slab);
+    rod([width0/2-.077,1,.106],[width0/2-.211,1,.106],.017,'brass',slab);
+    for(const y of [.22,1.04,2.01])cyl(0,y,0,.009,.105,'brass',.009,leaf);
+    if(bed){
+      box(0,1.62,.025,.42,.132,.023,'oak',.009,slab);
+      panel(0,1.62,.037,.394,.101,'周之之','#77422b','#fcebcf',slab);
+    }
   }
-  if(bed)panel(0,opened?2.43:1.62,.026,.4,.118,'周之之','#77422b','#fcebcf',door);
   if(phase===4)box(width/2+.062,1.08,.019,.023,2.16,.013,'glow',0,door);
   function plant(x,y,z,h,G){
     const g=group(x,y,z,G);shade(0,0,h*.6,h*.55,.002,g);cyl(0,h*.13,0,h*.118,h*.26,'#bb724e',h*.162,g);
@@ -393,47 +411,70 @@ function interior(i,phase) {
     light(2,2.28,-.58,night?'#ffce8d':'#fff4da',night?4.6:2.1,5.3);
     // Family place settings, two side dishes, shared fish and three rice bowls.
     const tx=-.85,tz=.82,top=.76;table(tx,tz,1.48,.98,top,0,'walnut');
-    chair(tx,.075);actor(7,tx,.075,0,'sit');chair(-1.82,.82,p);
+    chair(tx,.075);actor(7,tx,.075,0,'dining');chair(-1.82,.82,p);
     box(tx,.763,tz,1.44,.005,.33,'#b38758',.002);
     for(let j of [-1,1])box(tx,.766,tz+j*.137,1.44,.002,.008,'linen');
     function rice(x,z,hasFish,angle){
       const g=rotate(x,top,z,angle);shade(0,0,.255,.231,.004,g);
       prop(0,0,0,0,g);
       oval(0,.061,0,.063,.018,.062,'#edddbd',g);
-      for(let n=0;n<8;n++){
-        oval(s(n)*.038,.076,c(n)*.033,.007,.003,.012,'#fff7dd',g).rotation.y=n;
+      // Short translucent grains follow the dome, never floating as a ring.
+      for(let n=0;n<94;n++){
+        const t=n*2.39996+.19*s(n*4.461),r=.059*Math.sqrt(n/94)*(.96+.06*c(n*13.41)),y=.061+.017*Math.sqrt(1-(r/.063)**2);
+        oval(c(t)*r,y+.0016*s(t),s(t)*r,.0024,.0022,.0047,n%4?'#fff6dc':'#ecd4ac',g).rotation.y=t*3.12+3.5*s(n*4.17);
       }
       if(hasFish){
         oval(-.01,.086,0,.032,.012,.024,'#dfb77b',g);rod([-.031,.097,.004],[.013,.098,-.009],.0025,'#5b6833',g);
       }
       box(.136,.01,-.04,.047,.018,.029,'porcelain',.004,g);
-      for(let j of [-1,1])rod([.136+j*.009,.027,-.113],[.15+j*.007,.006,.132],.0042,'#231711',g);
+      if(angle!==PI)for(let j of [-1,1]){
+        const r=rotate(.143+j*.008,.018,.01,.056,g);
+        cyl(0,0,0,.0022,.246,'#42291c',.0043,r).rotation.x=-p+.081;
+        shade(0,0,.031,.31,-.017,r);
+      }
     }
     rice(-.85,.482,false,PI);rice(-1.4,.827,false,-p);
-    if(phase<5)rice(-.85,1.142,[1,3,4].includes(phase),0);
+    if(phase<5)rice(-.85,1.142,!resolvedDay&&[1,3,4].includes(phase),0);
     const fish=group(tx,.767,tz);
     shade(0,0,.61,.31,.003,fish);
     for(const j of [-1,1])shade(.321,j*.152,.355,.322,.003,fish);
-    oval(0,.017,0,.241,.019,.115,'porcelain',fish);oval(0,.029,0,.204,.01,.089,'#966137',fish);
+    const platter=new THREE.Mesh(new THREE.LatheGeometry([[0,.002],[.076,.002],[.107,.018],[.115,.028],[.115,.031],[.109,.031],[.087,.017],[0,.009]].map(a=>new THREE.Vector2(...a)),48),matOf('porcelain'));
+    platter.scale.x=2.096;platter.receiveShadow=true;fish.add(platter);
+    oval(0,.023,0,.197,.005,.094,paint('#985028',.22),fish);
+    for(let k=0;k<19;k++){
+      const a=k*2.4;
+      oval(.166*c(a),.028,.078*s(a),.009,.001,.005,paint('#c07b33',.16),fish);
+    }
     oval(-.002,.051,0,.146,.031,.058,'#bd8550',fish);
     oval(.118,.055,0,.047,.031,.043,'#8e6039',fish);oval(.129,.083,.009,.009,.006,.009,'black',fish);
     for(const sign of [-1,1])oval(-.152,.051,sign*.017,.05,.009,.018,'#aa713c',fish).rotation.y=.45*sign;
     for(let k=0;k<12;k++){
       const a=k*.632;
-      oval(-.001+.138*s(a),.051,.067*c(a),.021,.003,.011,k%2?'#354833':'#9c4424',fish).rotation.y=a;
+      const b=s(a);
+      oval(.129*b,.032,.063*c(a),.021,.006,.011,k%2?'#354833':'#9c4424',fish).rotation.y=a;
     }
     for(let n=0;n<5;n++){
       const u=-.091+n*.037;
       rod([u,.076,-.032],[u+.015,.077,.032],.004,'#f2c58a',fish);
-      rod([u+.019,.083,-.024],[u,.083,.013],.003,'#415231',fish);
+      rod([u+.019,.081,-.024],[u,.081,.013],.002,'#415231',fish);
+      for(let m=0;m<6;m++){
+        const a=m*3.47+n*1.9,v=c(a)*.034;
+        rod([u+.012*s(a),.079,v],[u+.027*c(a),.087,v+.022*s(a)],.0016,m%3?'#486334':'#dfb46c',fish);
+      }
     }
     if(phase<4)warmDish(fish,.051,.014);
     if(phase===0||phase===2)oval(.021,.091,.022,.032,.012,.024,'#e9c492',fish);
     for(const j of [-1,1]){
       const g=group(tx+.32,.766,tz+j*.152);
       cyl(0,.021,0,.078,.04,'porcelain',.117,g);cyl(0,.042,0,.104,.004,'#9c6a3c',.104,g);
-      for(let b=0;b<12;b++)oval(s(b*3.7)*.068,.051+b*.002,c(b*3.1)*.045,.028,.014,.018,
-        j<0?(b%2?'#537033':'#789145'):(b%3?'#b44121':'#e6b446'),g).rotation.y=b;
+      shade(0,0,.34,.32,.001,g);
+      for(let b=0;b<29;b++){
+        const a=b*2.4,r=.082*Math.sqrt(b/29),u=r*c(a),v=r*s(a);
+        const leaf=oval(u,.049+.028*(1-b/29),v,.032,.009,.015,
+          j<0?['#6f862e','#425629','#95a049'][b%3]:['#bd4221','#edb149','#e45923'][b%3],g);
+        leaf.rotation.set(.4*s(a),a,.61*c(a));
+        if(j<0)rod([u,.054,v],[u*.7,.077,v*.7],.003,'#b1b269',g);
+      }
     }
     mug(-.349,.761,.487);mug(-1.376,.761,1.145,world,'#527070');
     // Living room, sofa backing toward the window and period sideboard.
@@ -500,6 +541,11 @@ function interior(i,phase) {
       rod(u(j),u(j+1),.023,'chrome');
     }
     cyl(2.909,1.147,0,.03,.037,'chrome');
+    if(phase>=5){
+      // The bone stays in the strainer after the stream stops.
+      rod([2.866,.698,.126],[2.925,.698,.176],.002,'paper');
+      for(let j=0;j<5;j++)rod([2.872+.009*j,.698,.131+.008*j],[2.872+.009*j,.698,.151+.008*j],.0015,'paper');
+    }
     if(phase===5){
       prop(0,2.91,.689,0);cyl(2.909,.944,0,.008,.375,'#bbd8db',.011);
       const bubbles=group(2.91,.753,0);
@@ -512,8 +558,7 @@ function interior(i,phase) {
         o.scale.setScalar(.1+.94*y);o.position.y=.001+s(y*PI)*.004;
       }),bubbles);
       for(let j=0;j<5;j++)oval(2.91+.031*s(j),.753,.03*c(j),.014,.008,.011,'#deeef2');
-      rod([2.866,.705,.126],[2.925,.705,.176],.002,'paper');
-      for(let j=0;j<5;j++)rod([2.872+.009*j,.705,.131+.008*j],[2.872+.009*j,.705,.151+.008*j],.0015,'paper');
+
     }
     // A cupboard rail and a small drip tray at the sink.
     rod([3.121,1.483,-1.068],[3.121,1.483,.314],.012,'steel');
@@ -613,7 +658,7 @@ function interior(i,phase) {
     block(x,z,.59,w);shade(0,0,w*1.25,.94,.007,g);
   }
   function scrawl(x,y,z,k,a=0,G){
-    const g=rotate(x,y,z,a,G);box(0,.001,0,.214,.002,.297,'paper',0,g);flat(0,.0024,0,.205,.286,papers[k],g);return g;
+    const g=rotate(x,y,z,a,G);shade(0,0,.33,.442,.0003,g);box(0,.001,0,.214,.002,.297,'paper',0,g);flat(0,.0024,0,.205,.286,papers[k],g);return g;
   }
   if(bed){
     light(-.29,1.16,-2.53,night?'#ffb270':'#ffe9bd',night?4.6:1.28,4.3);
@@ -635,6 +680,14 @@ function interior(i,phase) {
     cloth(x,.689,-1.206,1.811,.622,.249,'#d8a881');
     for(const [dx,dy,ww,hh,k,frame] of [[-.41,1.75,.565,.778,1,true],[.148,1.638,.356,.464,3,false],[.585,1.608,.261,.332,0,true],[.424,2.112,.324,.464,2,true],[-.788,1.29,.158,.213,2,false],[.084,1.29,.171,.176,1,false]])picture(x+dx,dy,-Z,ww,hh,0,k,world,frame);
     matRug(-.872,-.611,1.638,1.082);
+    // A pin rail of small studies beside the bed, supplies stored under the window.
+    const rail=rotate(-X,1.57,-2.359,p);
+    box(0,-.301,.082,1.26,.032,.172,frame,.005,rail);
+    for(let k=0;k<3;k++)picture(-.413+.394*k,-.055+.013*k,.035,.327,.46+k*.026,0,[3,0,2][k],rail);
+    const sill=rotate(-X,.6875,.61,p);
+    plant(-.49,0,.071,.339,sill);plant(-.19,0,.078,.228,sill);
+    for(let k=0;k<3;k++)box(.415,.016+k*.032,.06,.207,.032,.14,['#867460','linen','#b48267'][k],.004,sill).rotation.y=.116*k;
+    for(const u of [-1,1])for(const v of [-1,1])shade(x+.69*u,z+.98*v,.34,.34,.004);
     const side=table(-.397,-2.63,.511,.617,.604);
     standingLamp(0,.604,-.067,side);
     // Writing desk and phone. The second choice alters both the screen and the door.
@@ -644,6 +697,7 @@ function interior(i,phase) {
     books(desk,-.857,.749,-.172,.276,.235);
     mug(.681,.749,.163,desk,'#b88d6c');chair(.003,-1.903,PI-.23);
     const phone=rotate(.894,.749,-2.623,-.149);
+    shade(0,0,.148,.241,.0007,phone);
     box(0,.008,0,.082,.016,.161,'#362728',.007,phone);
     box(0,.016,0,.074,.003,.152,'black',.001,phone);
     if(phase<6){
@@ -794,8 +848,25 @@ function interior(i,phase) {
   cyl(.075,.426,0,.025,.07,red,.025,machine);
   rod([.073,.455,0],[-.223,.373,.044],.001,red,machine);
   // Rolls, grainline, chalk, cutting shears and pattern sheet.
+  // Fitting swatches and a curved cloth tape mark the working side.
+  const swatches=rotate(.558,.868,.46,.16);
+  for(let n=0;n<4;n++){
+    const sample=matOf('linen').clone();sample.color.set(['#aca085','#9e3f35','#3d4c4b','#29222c'][n]);
+    box(-n*.039,.002+n*.004,n*.016,.134,.004,.143,sample,.001,swatches).rotation.y=.06*n;
+  }
+  const ribbon=canvas(768,32,(q,w,h)=>{
+    q.fillStyle='#d6a958';q.fillRect(0,0,w,h);q.fillStyle='#2a2123';
+    for(let k=0;k<78;k++)q.fillRect(k*10,0,1,k%5?10:21);
+  });
+  const strip=new THREE.PlaneGeometry(.47,.022,54,1),verts=strip.attributes.position;
+  for(let n=0;n<verts.count;n++){
+    const u=verts.getX(n),v=verts.getY(n);
+    verts.setXYZ(n,.256+u,.8697+.005*(1+c(36*u)),.297+v+.035*s(14*u));
+  }
+  strip.computeVertexNormals();const tape=new THREE.Mesh(strip,ribbon);tape.receiveShadow=true;world.add(tape);
   for(let j=0;j<4;j++){
-    const roll=rotate(.29+j*.091,.916,-.624,j*.035);
+    const roll=rotate(.29+j*.098,.913,-.624,.032);
+    shade(0,0,.142,.987,-.044,roll);
     cyl(0,0,0,.045,.713,j%2?'#d5b58a':'paper',.045,roll).rotation.x=p;
     cyl(0,0,.357,.028,.003,'#7c6449',.028,roll).rotation.x=p;
   }
@@ -805,7 +876,8 @@ function interior(i,phase) {
     for(const y of [.876,.968])cyl(x,y,-.92,.041,.014,m);
   }
   for(let k=0;k<4;k++)scrawl(-.489,.868+.003*k,-.012,4+k%2,rand()-.5);
-  const shears=rotate(-.521,.887,.871,-.325);
+  const shears=rotate(-.521,.876,.871,-.325);
+  shade(0,0,.177,.45,-.007,shears);
   for(let sign of [-1,1]){
     const loop=new THREE.Mesh(new THREE.TorusGeometry(.033,.006,7,24),matOf('brass'));
     loop.rotation.x=p;loop.scale.set(.776,1.233,1);loop.position.set(sign*.033,0,.109);shears.add(loop);
@@ -822,11 +894,12 @@ function interior(i,phase) {
     rod([.271,.875,.481],[.26+.062*c(u),.88,.497+.056*s(u)],.0013,'steel');
     oval(.26+.062*c(u),.881,.497+.056*s(u),.006,.006,.006,red);
   }
-  const note=panel(.531,.872,.183,.302,.088,phase<2?'你可以自由决定。':'完全符合你的期待。','#462b23','#f8e7bc');
+  box(.531,.869,.183,.309,.002,.094,'paper',.0008).rotation.y=.151;
+  const note=panel(.531,.871,.183,.302,.088,phase<2?'你可以自由决定。':'完全符合你的期待。','#462b23','#f8e7bc');
   note.rotation.set(-p,0,.151);
   if(phase<6){
     const jacket=rotate(-.061,.868,.784,-.092);
-    prop(4,0,0,0,jacket,phase<4?1:0);
+    prop(4,0,0,0,jacket,!resolvedDay&&phase<4?1:0);
     if(phase===2){
       // The cut is visible when the loop resumes. The same intact inscription reappears.
       const rip=group(0,.06,.04,jacket);

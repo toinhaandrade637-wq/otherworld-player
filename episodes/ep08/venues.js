@@ -1,6 +1,6 @@
 // EP08 • the straight, the auditorium and the ocean loggia. Metres, Y up.
 // All story beats are staged on the same footprint, including reverse angles.
-function venue(i,phase) {
+function venue(i,phase,resolvedDay=false) {
   const pi=Math.PI,{sin,cos}=Math,night=phase>=2,parting=phase>=4;
   let seed=175+i;
   function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -48,10 +48,10 @@ function venue(i,phase) {
         }
       }
     }
-    const wear=i===1?['#1d4567','#ffc145','#dde4ef','#c73930','#28608f','#e2ddcf','#324539','#e9b7a2']:['#23232b','#896e65','#31394e','#301e1f','#867669','#29394b'];
+    const wear=i===1?['#2f4761','#ba803a','#8e9daa','#8f3335','#365e72','#adaba4','#324539','#a47567']:['#23232b','#896e65','#31394e','#301e1f','#867669','#29394b'];
     const skin=['#bb8262','#edc09b','#d48c6d','#d6a680','#ab7058'];
     function person(x,y,z,yaw,far=false) {
-      const h=.48+rand()*.13, a=sin(yaw), b=cos(yaw), tint=wear[Math.floor(rand()*wear.length)], face=skin[Math.floor(rand()*skin.length)];
+      const h=.475+rand()*.13, a=sin(yaw), b=cos(yaw), tint=wear[Math.floor(rand()*wear.length)], face=skin[Math.floor(rand()*skin.length)];
       const dx=x+.05*a,dz=z+.05*b;
       if(!far){
         for(const side of [-1,1]){
@@ -60,7 +60,7 @@ function venue(i,phase) {
           form(px+.341*a,y+.046,pz+.341*b,.078,.43,.091,yaw,'#282938',[[0,.76],[1,1]]);
           form(px+.381*a,y,pz+.381*b,.082,.094,.161,yaw,'#d8cec0',[[0,1],[.74,.91],[1,0]]);
           const ax=x+.193*b*side, az=z-.193*a*side;
-          if(i===1)form(dx+.094*a+.037*b*side,y+.489+h,dz+.094*b-.037*a*side,.009,.019,.009,yaw,'#2f211a',[[0,.85],[1,.85]]);
+
           form(ax+.044*a,y+.55,az+.044*b,.068,h-.07,.112,yaw,tint,[[0,.74],[.73,1],[1,0]]);
           form(ax+.159*a,y+.536,az+.159*b,.054,.081,.16,yaw,face,[[0,.87],[.58,1],[1,.1]]);
         }
@@ -68,7 +68,11 @@ function venue(i,phase) {
       form(x,y+.41,z,.23,h,.15,yaw,tint,[[0,.86],[.8,1],[1,.44]]);
       if(!far){
         form(dx,y+.41+h,dz,.112,.20,.108,yaw,face,[[0,.59],[.63,1],[1,.62]]);
-        form(dx-.019*a,y+.469+h,dz-.019*b,.125,.181,.132,yaw,'#251915',[[.14,.35],[.52,1],[.8,.83],[1.02,0]]);
+        form(dx-.019*a,y+.469+h,dz-.019*b,.125,.181,.132,yaw,['#372022','#251915','#594338','#30262a'][Math.floor(Math.abs(11*z+8*x))%4],[[.14,.35],[.52,1],[.8,.83],[1.02,0]]);
+        if(i===1){
+          for(const t of [-1,1])form(dx+.099*a+.045*t*b,y+.52+h,dz+.099*b-.045*t*a,.009,.012,.009,yaw,'#382e2a',[[0,1],[1,1]]);
+          form(dx+.095*a,y+.465+h,dz+.095*b,.018,.009,.007,yaw,'#834139',[[0,1],[1,1]]);
+        }
       }else{
         form(dx,y+.41+h,dz,.118,.22,.112,yaw,'#564034',[[0,.75],[.72,1],[1,0]]);
         if(i===1 && x>0)form(x+.15*a,y+.01,z+.15*b,.195,.422,.26,yaw,'#283345',[[0,.69],[1.,1]]);
@@ -313,13 +317,27 @@ function venue(i,phase) {
     }
     shade(3.29,-31.27,1.01,3.9);
     if(throwing){
-      actor(8,.236,-31.94,0,'give');
+      const father=actor(8,.236,-31.94,0,'give');
+      if(resolvedDay){
+        // Transfer the very same bottle to the runner. One owner and one mesh.
+        const runner=actor(1,-.18,-30.74,pi,'receive');
+        const bottle=father.userData.bottle;
+        runner.userData.grip.add(bottle);
+        bottle.position.set(0,-.092,0);bottle.scale.setScalar(.98/1.025);
+        runner.userData.bottle=bottle;delete father.userData.bottle;
+        shade(-.18,-30.74,.82,.71);
+      }
       shade(.236,-31.94,1.11,.68);block(.236,-31.94,.52,.39);
     }else{
       if(bench)block(2.73,-31.37,.44,.5);
       actor(8,bench?2.73:3.26,-31.37,-pi/2,phase===4?'cheer':bench?'stand':'cheerSit');
     }
     if(phase===5)prop(1,3.082,.46,-30.66);
+    for(const z of [-32.56,-31.29,-30.05])for(const x of [3.08,3.5]){
+      box(x,.009,z,.122,.018,.122,'rubber',.004);shade(x,z,.32,.26);
+      for(const d of [-1,1])cyl(x+.043*d,.021,z,.008,.007,'steel');
+      cyl(x,.46,z,.008,.002,'steel');
+    }
     for(const x of [-8.42,2.57]){
       box(x,.032,-30,.27,.064,.38,'black',.017);
       box(x,.49,-30,.087,.93,.11,'#e1bf43',.012);
@@ -348,8 +366,14 @@ function venue(i,phase) {
     light(-2.4,4.43,.11,'#ffc591',blackout?31:74,9);
     light(1.41,4.72,2.61,'#daeeff',blackout?55:85,11);
     light(.1,3.03,-3.1,'#97baf2',blackout?1:61,10);
-    const carbon=paint('#191a1d',.8),black=paint('#121317',.57),balcony=paint('#503636',.84),red=paint('#673a30',.8);
-    const dove=paint('#454350',.57),shell=paint('#271e25',.87);
+    const carbon=paint('#27272c',.8),black=paint('#171822',.57),balcony=paint('#7a4f3a',.68),red=paint('#8f5640',.8);
+    const uplight=blackout?.037:.093;
+    for(const m of [balcony,red]){m.emissive.set('#985435');m.emissiveIntensity=uplight}
+    const rimLight=paint('#c18353',.38,.4);
+    rimLight.emissive.set('#c0956b');rimLight.emissiveIntensity=uplight*2;
+    const dove=paint('#454350',.57),shell=paint('#3e3638',.87);
+    shell.emissive.set('#3f3944');shell.emissiveIntensity=uplight;
+    scene.environmentIntensity=blackout?.12:.23;
     box(0,4.75,-5.25,27,12,.29,black);
     box(0,4.75,22.7,27,12,.3,carbon);
     box(0,10.51,8.76,26,.36,28.3,black);box(0,-.91,8.76,26,.44,28.3,carbon);
@@ -413,6 +437,8 @@ function venue(i,phase) {
         box(0,.403,-.027,.48,.106,.44,red,0,chair);
         box(0,.657,.203,.494,.674,.11,balcony,.046,chair).rotation.x=.09;
         box(-.258,.566,-.027,.062,.128,.474,carbon,0,chair);
+        box(0,.984,.232,.464,.014,.082,rimLight,0,chair);
+        box(-.258,.634,-.027,.066,.021,.45,balcony,0,chair);
         if(rand()<.88)crowd.person(x,a,z,yaw+pi,row>5);
       }
     }
@@ -493,9 +519,26 @@ function venue(i,phase) {
     cyl(0,.54,0,.012,1.06,black,.012,pole);cyl(0,1.17,0,.009,.38,'steel',.009,pole);
     cyl(0,.981,0,.019,.088,black,.019,pole);
     rod([0,1.35,0],[0,1.39,.01],.026,black,pole);
-    if(phase!==5){
-      rod([0,1.337,-.087],[0,1.45,.112],.018,black,pole);
-      oval(0,1.452,.115,.032,.036,.032,'steel',pole);
+    // The grille and capsule stay together on the clip or in Chen Mo's hand.
+    for(const s of [-1,1])rod([0,1.371,.002],[.023*s,1.416,.038],.006,black,pole);
+    // The live player carries it off the stand in first-person phase 5.
+    if(phase===5){block(.05,.18,.28,.28);return}
+    let handset;
+    if(resolvedDay){
+      const speaker=actor(2,-.101,.965,pi,'receive');
+      shade(-.101,.965,.82,.72);
+      handset=group(0,0,0,speaker.userData.grip);
+      handset.rotation.x=.67;
+    }else{
+      handset=group(0,1.396,.011,pole);handset.rotation.x=1.056;
+    }
+    cyl(0,-.003,0,.017,.205,black,.021,handset);
+    cyl(0,.074,0,.021,.009,'brass',.021,handset);
+    oval(0,.116,0,.032,.038,.032,paint('#898d91',.42,.79),handset);
+    for(let k=-3;k<=3;k++){
+      const r=.0324*Math.sqrt(1-(k*.25)**2);
+      const rim=mesh(new THREE.TorusGeometry(r,k?.0008:.002,4,20),carbon,handset);
+      rim.position.y=.116+k*.0095;rim.rotation.x=pi/2;
     }
     block(.05,.18,.28,.28);
     return;
@@ -506,7 +549,7 @@ function venue(i,phase) {
     shots:[
       ['海风与长桌',.52,1.26,3.74,-1.1,1.23,-5.47],
       ['桌边的人',-3.81,1.49,1.58,.09,1.01,-1.01],
-      ['日历特写',.934,1.192,2.312,.31,.748,2.204],
+      ['日历特写',.466,1.001,2.196,.367,.781,2.19],
       ['回头望',-3.19,1.7,-5,.87,1.12,1.77]
     ],sky:night?'night':'dusk',sun:[-3.04,1.6,-16],
     intensity:night?.86:3.46,ambient:night?.495:1.47,span:11});
@@ -638,7 +681,7 @@ function venue(i,phase) {
   }
   // Chair, charging plate, linen folds, water stem and cutlery.
   const china=paint('#efe9dd',.27),cloth=coat('linen'),clear=coat('glass');
-  for(const [z,side,guest] of [[-2.45,-1,9],[-2.45,1,-1],[-1.32,1,7],[-1.32,-1,-1],[-.16,-1,10],[-.16,1,-1],[1.13,-1,-1],[2.35,-1,-1]]){
+  for(const [z,side,guest] of [[-2.45,-1,13],[-2.45,1,-1],[-1.32,1,14],[-1.32,-1,-1],[-.16,-1,15],[-.16,1,-1],[1.13,-1,-1],[2.35,-1,-1]]){
     const x=bend(z)+side*1.089,yaw=-side*pi/2,chair=group(x,0,z);chair.rotation.y=yaw;
     if(guest>=0)actor(guest,x,z,yaw,'sit');
     block(x,z,.59,.61);
@@ -653,7 +696,9 @@ function venue(i,phase) {
     box(0,.44,.008,.487,.04,.442,'linen',.017,chair);
     skin(14,1,(u,v)=>[(2*u-1)*.249,.628+.211*v,-.274+(2*u-1)**2*.039-.017*v],endgrain,chair);
     box(0,.831,-.268,.51,.036,.049,'walnut',.015,chair);
-    const setting=group(bend(z)+side*.456,.771,z);setting.rotation.y=yaw;
+    const setting=group(bend(z)+side*.456,.7704,z);setting.rotation.y=yaw;
+    shade(0,0,.47,.45,.0005,setting);shade(-.141,.194,.116,.123,.0007,setting);
+    for(const s of [-1,1])shade(.193*s,0,.052,.289,.0004,setting);
     cyl(0,.006,0,.108,.012,china,.166,setting);
     cyl(0,.016,0,.124,.009,gold,.124,setting);
     cyl(0,.022,0,.125,.006,china,.135,setting);
@@ -671,7 +716,7 @@ function venue(i,phase) {
     rim.position.set(-.141,.201,.194);rim.rotation.x=pi/2;
   }
   for(const z of [-1.9,-.64,.45]){
-    const vase=group(bend(z),.771,z);
+    const vase=group(bend(z),.7702,z);shade(0,0,.285,.273,.0006,vase);
     cyl(0,.067,0,.084,.134,'porcelain',.065,vase);
     for(let j=0;j<14;j++){
       const x=.169*cos(j*2.4),y=.18+.173*rand(),q=.148*sin(j*2.4);
@@ -682,9 +727,11 @@ function venue(i,phase) {
   }
   // Small original travel prints. No reference art is projected on the set.
   for(const [k,x,z] of [[0,-.02,2.97],[1,-.37,2.71],[2,.291,2.85],[3,.282,1.79],[4,-.181,1.45],[5,-.107,2.29],[6,.026,1.02]]){
-    const print=group(x,.773,z);print.rotation.y=k*.313-.67;
+    const print=group(x,.7722,z);print.rotation.y=k*.313-.67;
+    shade(0,0,.414,.314,-.0018,print);
     box(0,0,0,.258,.004,.183,'paper',0,print);
-    const map=paperMap(288,192,(c,w,h)=>{
+    const map=paperMap(432,288,(c,w,h)=>{
+      c.scale(1.5,1.5);w=288;h=192;
       c.fillStyle=['#e2ad87','#7fb5d6','#83615a'][k%3];c.fillRect(0,0,w,h);
       c.fillStyle='#ffedba';c.beginPath();c.arc(65+k*19,59,21,0,2*pi);c.fill();
       for(let j=0;j<3;j++){
@@ -697,28 +744,52 @@ function venue(i,phase) {
       const m=37*(k+1);
       c.fillStyle='#fff9d3';c.beginPath();c.moveTo(m,151);c.lineTo(m,109);c.lineTo(m+20,149);c.fill();
       c.fillStyle='#3d3228';c.fillRect(m-4,154,32,5);
+      // Cliffs, pines, small port lights and different horizons on the prints.
+      if(k%2){
+        for(let j=0;j<30;j++){
+          const x=rand()*w,y=128+12*sin(j),a=5+rand()*16;
+          c.fillStyle=j%3?'#b68b65':'#cebda4';c.fillRect(x,y-a,12,a+6);
+          c.fillStyle='#74372b';c.beginPath();c.moveTo(x-2,y-a);c.lineTo(x+6,y-a-7);c.lineTo(x+14,y-a);c.fill();
+          c.fillStyle='#f2c277';c.fillRect(x+2,y-a+2,3,4);
+        }
+      }else{
+        for(let j=0;j<32;j++){
+          const x=(k%3?1:-1)*(rand()*109)+(k%3?0:w),a=rand()*67+16;
+          c.fillStyle='#233736';c.fillRect(x,171-a,2,a);
+          for(let h=0;h<4;h++){
+            c.beginPath();c.moveTo(x,164-a+h*8);c.lineTo(x-5-h,180-a+h*8);c.lineTo(x+5+h,180-a+h*8);c.fill();
+          }
+        }
+      }
+      const haze=c.createLinearGradient(0,0,0,192);haze.addColorStop(0,'#192e5c8e');haze.addColorStop(.45,'#ffd99216');haze.addColorStop(1,'#1a24365e');c.fillStyle=haze;c.fillRect(0,0,w,h);
+      for(let j=0;j<700;j++){c.fillStyle=j%2?'#ffe5c33d':'#16243322';c.fillRect(rand()*w,rand()*h,rand()*3,.7)}
     });
     const printFace=mesh(new THREE.PlaneGeometry(.235,.151),new THREE.MeshStandardMaterial({map,roughness:.35}),print);
     printFace.rotation.x=-pi/2;printFace.position.y=.0023;
+    printFace.receiveShadow=true;
   }
   for(const [x,z] of [[.467,3.19],[-.181,1.88]]){
     skin(26,12,(u,v)=>[x+(u-.5)*.409,.786+.027*sin(u*pi)*(.94+cos(20*u+3*v))-.032*Math.max(0,v-.7),z+.28*(v-.5)+.055*sin(5*u)],cloth);
     shade(x,z,.47,.365,.771);
   }
-  const diary=group(.367,.772,2.19);diary.rotation.y=pi/2;
+  const diary=group(.367,.7703,2.19);diary.rotation.y=pi/2;
   if(phase<6)prop(5,0,0,0,diary,phase===5?0:1);
   rod([.461,.777,2.462],[.23,.777,2.415],.006,'walnut');
   rod([.461,.777,2.462],[.486,.777,2.467],.004,'brass');
-  if(phase===2||phase===3){
-    const note=paperMap(128,64,c=>{c.fillStyle='#8b230f';c.textAlign='center';c.font='bold 51px serif';c.fillText('空着',64,52)});
-    const written=mesh(new THREE.PlaneGeometry(.069,.034),new THREE.MeshBasicMaterial({map:note,transparent:true,depthWrite:false}),diary);
-    written.position.set(.036,.011,.017);written.rotation.x=-pi/2;
-    let age=0;motion((_,dt)=>{age+=dt; written.material.opacity=1-Math.min(1,Math.max(0,(age-1.32)*1.4));},written);
+  // Centre the writing inside Jan 18, on the same grid as the printed diary.
+  if(resolvedDay||phase===3){
+    const note=paperMap(192,96,c=>{
+      c.fillStyle='#fff6df';c.fillRect(0,0,192,96);c.fillStyle='#932e23';
+      c.textAlign='center';c.font='bold 75px serif';c.fillText('空着',96,75);
+    });
+    const written=mesh(new THREE.PlaneGeometry(.032,.015),new THREE.MeshBasicMaterial({map:note,transparent:true,depthWrite:false}),diary);
+    written.position.set(0,.01115,.0163);written.rotation.x=-pi/2;
+    motion(t=>{written.material.opacity=1-clamp((t-1.24)*1.42,0,1)},written);
   }
   if(phase===4){
-    const leaf=box(-.065,.009,-.392,.237,.002,.195,'paper',0,diary);leaf.rotation.y=.25;
+    const leaf=box(-.065,-.0007,-.392,.237,.002,.195,'paper',0,diary);leaf.rotation.y=.25;
   }
-  const phone=group(.415,.777,1.55);phone.rotation.y=1.33;
+  const phone=group(.415,.7757,1.55);shade(.415,1.55,.245,.16,.7708);phone.rotation.y=1.33;
   box(0,0,0,.081,.011,.162,'black',.005,phone);
   box(0,.0054,0,.073,.001,.151,phase===5?lit('#4573ac',1.7):'#19202a',0,phone);
   if(phase===5)for(let k=0;k<4;k++)box(0,.0067,-.044+k*.024,.059,.0005,.016,ice,0,phone);

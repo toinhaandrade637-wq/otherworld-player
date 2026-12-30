@@ -33,6 +33,8 @@ with sync_playwright() as pw:
     # Freeze the real-time loop. Advance the shared player controller in bounded steps.
     page.evaluate('disposed=true')
     page.add_script_tag(path=str(here/'verify.js'))
+    page.add_script_tag(path=str(here/'navigation-tests.js'))
+    results['navigation']=page.evaluate('testNavigation08()')
     results['doors']=page.evaluate('testGates08()')
     results['contact']=page.evaluate('testContact08()')
     for mode in ('script','mixed','stay','rule'):
