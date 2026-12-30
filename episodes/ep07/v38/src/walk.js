@@ -72,10 +72,10 @@ function install(api){let nav=api.nav||new NavWorld(),physical=new PhysicalAdapt
 // Direct scene adapters. Geometry providers remain authoritative; no inferred walkable floor
 // over the ocean and no broad AABB of a whole building. IDs are stable across redraws.
 function threePose(o){return ()=>({x:o.position.x,y:o.position.y,z:o.position.z,yaw:o.rotation.y});}
-function surfaceRect(d){return {x0:d.xMin,x1:d.xMax,z0:d.zMin,z1:d.zMax,y0:d.yMin,y1:d.yMax,y:d.y};}
+function surfaceRect(d){const r=d?.rect||d||{};return {x0:r.x0??r.xMin,x1:r.x1??r.xMax,z0:r.z0??r.zMin,z1:r.z1??r.zMax,y0:r.y0??r.yMin,y1:r.y1??r.yMax,y:r.y??d?.y};}
 function bindGeometry(nav,{id,object,provider}){nav.frame(id,threePose(object));let prefix=id+':';nav.clearPrefix(prefix);
  let getterS=provider.getWalkSurfaces?.bind(provider),getterO=provider.getWalkObstacles?.bind(provider),data={Surface:getterS?.()||[],Obstacle:getterO?.()||[]};
- for(let kind of ['Surface','Obstacle'])for(let i=0;i<data[kind].length;i++){let d=data[kind][i],key=d.id+'-'+d.face+'-'+i,face=d.face==='B'||d.face==='lower'?'lower':'upper',get=()=>data[kind][i];let opts={enabled:()=>!!get()&&get().active!==false};if(kind==='Surface')opts.y=()=>get()?.y;nav[kind.toLowerCase()](prefix+key,id,face,()=>{let q=get();return q?surfaceRect(q):null;},opts);}
+ for(let kind of ['Surface','Obstacle'])for(let i=0;i<data[kind].length;i++){let d=data[kind][i],key=d.id+'-'+(d.face||d.layer||'upper')+'-'+i,face=(d.layer||d.face)==='B'||(d.layer||d.face)==='lower'?'lower':'upper',get=()=>data[kind][i];let opts={enabled:()=>!!get()&&get().active!==false};if(kind==='Surface')opts.y=()=>{const q=get();return q?.y??q?.rect?.y;};nav[kind.toLowerCase()](prefix+key,id,face,()=>{let q=get();return q?surfaceRect(q):null;},opts);}
  // Provider must preserve array order/count. Static registrations' identity does not depend on duplicate visual names.
  let lastGate=provider.anchors?.returnGateOpen,lastGeom=provider.anchors?.geometryRevision;nav.providerRefresh.push({id:prefix,refresh(){if(getterS)data.Surface=getterS();if(getterO&&(!provider.anchors||provider.anchors.returnGateOpen!==lastGate||provider.anchors.geometryRevision!==lastGeom)){data.Obstacle=getterO();lastGate=provider.anchors?.returnGateOpen;lastGeom=provider.anchors?.geometryRevision;return true;}return false;}});
  return nav;
@@ -107,6 +107,7 @@ function bindDarkboxCell(T,nav,ship,darkbox,layer){
  return {actual,recalc};
 }
 function bindStation(nav,station,recipientGrips=null,ship=null){if(!station?.m||!station.mg)return nav;let p='station'+station.id;bindGeometry(nav,{id:p,object:station.mg,provider:station.m});let a=station.m.anchors;for(let layer of ['upper','lower'])for(let side of ['Original','Mirror'])for(let type of ['Grip','Sender']){let k=layer+side+type,actual=type==='Grip'?recipientGrips?.get(layer,side.toLowerCase())?.anchor:null;if(actual&&ship)bindObjectAnchor(nav,p+':'+k,'ship',layer,actual,ship,{radius:.78});else bindObjectAnchor(nav,p+':'+k,p,layer,a[k],station.mg,{radius:.78});}return nav;}
+function bindIslandProvider(nav,entry){const provider=entry?.provider||entry?.walkProvider,object=entry?.object||entry?.group;if(!provider||!object)return nav;const id=entry.id||('island'+provider.station+provider.face);bindGeometry(nav,{id,object,provider});return nav;}
 // EP07 V2 project adapter. This is a local station playable interaction, not a full
 // six-character navigated campaign. Mount once, then explicitly enter each new visit.
 function mountProject(api){
@@ -237,4 +238,4 @@ function mountProject(api){
  controller.enterSingleStation=controller.enter;controller.exit=()=>{origExit();if(!whiteTerminal)terminal=false;};
  return controller;
 }
-return {NavWorld,PhysicalAdapter,install,localToWorld,worldToLocal,vec,bindGeometry,bindObjectAnchor,bindDarkboxCell,bindStation,mountProject};});
+return {NavWorld,PhysicalAdapter,install,localToWorld,worldToLocal,vec,bindGeometry,bindIslandProvider,bindObjectAnchor,bindDarkboxCell,bindStation,mountProject};});
