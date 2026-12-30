@@ -7,6 +7,16 @@ function create(T,group,opt={}){
  if(!T||!group)throw Error('island-nav requires actual island mesh');
  const radius=opt.radius??.25,height=opt.height??1.79,step=opt.step??.205,maxSlope=opt.maxSlope??38,cosSlope=Math.cos(maxSlope*Math.PI/180),cellSize=opt.cellSize??1.8;
  const grid=new Map(),raw=[],norm=[],range=[],stats={triangles:0,meshes:0,instances:0},bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
+ // buildIsland attaches a stable provider to every generated face. Keep its
+ // authored walk surfaces and obstacles alongside the compiled triangle mesh.
+ // The mesh remains authoritative for support and slope, while this metadata
+ // gives route-aware callers stable IDs and lets physical obstacles participate
+ // in body collision without introducing a synthetic floor.
+ const walkProvider=opt.provider||group.userData?.ep07WalkProvider||null;
+ const copyWalkRows=kind=>{const rows=walkProvider?.[kind]?.();return Array.isArray(rows)?rows.map(x=>{const r=typeof x?.rect==='function'?x.rect():x?.rect;return {...x,rect:r&&{...r}};}).filter(x=>x?.rect):[];};
+ const walkSurfaces=copyWalkRows('getWalkSurfaces'),walkObstacles=copyWalkRows('getWalkObstacles');
+ const rectOf=x=>{const r=typeof x?.rect==='function'?x.rect():x?.rect;if(!r)return null;const q={...r,x0:r.x0??r.xMin,x1:r.x1??r.xMax,z0:r.z0??r.zMin,z1:r.z1??r.zMax,y0:r.y0??r.yMin,y1:r.y1??r.yMax};return Number.isFinite(q.x0)&&Number.isFinite(q.x1)&&Number.isFinite(q.z0)&&Number.isFinite(q.z1)?q:null;};
+ const routeAt=(x,z,y)=>{let best=null,score=Infinity;for(const s of walkSurfaces){const r=rectOf(s);if(!r||x<r.x0||x>r.x1||z<r.z0||z>r.z1)continue;const sy=Number.isFinite(s.y)?s.y:(Number.isFinite(r.y)?r.y:null);if(sy!=null&&Math.abs(y-sy)>.42)continue;const d=sy==null?0:Math.abs(y-sy);if(d<score){score=d;best=s;}}return best;};
  const key=(i,j)=>i+','+j,ci=x=>Math.floor(x/cellSize);
  group.updateWorldMatrix(true,true);const inv=new T.Matrix4().copy(group.matrixWorld).invert(),m4=new T.Matrix4(),im=new T.Matrix4(),v=new T.Vector3();
  function triangle(ax,ay,az,bx,by,bz,cx,cy,cz){
@@ -51,7 +61,7 @@ function create(T,group,opt={}){
   each(Math.min(p[0],xe)-EPS,Math.max(p[0],xe)+EPS,Math.min(p[2],ze)-EPS,Math.max(p[2],ze)+EPS,i=>{let t=intersect(i,...p,...d,near);if(t<near){near=t;id=i;}});
   return id<0?null:{id,t:near,y:p[1]+d[1]*near,normalY:ny[id]};
  }
- function floor(x,z,y,extra=0){const h=trace([x,y+step+.025+extra,z],[0,-1,0],2*step+.06+extra);if(!h||h.normalY<cosSlope)return null;return h;}
+ function floor(x,z,y,extra=0){const h=trace([x,y+step+.025+extra,z],[0,-1,0],2*step+.06+extra);if(!h||h.normalY<cosSlope)return null;const route=routeAt(x,z,h.y);if(route)h.walkSurface=route.id;return h;}
  // Minimum segment-to-segment squared distance (capsule axis vs triangle edges).
  function edgeD2(p,q,a,b){let ux=q.x-p.x,uy=q.y-p.y,uz=q.z-p.z,vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z,wx=p.x-a.x,wy=p.y-a.y,wz=p.z-a.z;
   let A=ux*ux+uy*uy+uz*uz,B=ux*vx+uy*vy+uz*vz,C=vx*vx+vy*vy+vz*vz,D=ux*wx+uy*wy+uz*wz,E=vx*wx+vy*wy+vz*wz,den=A*C-B*B,s=0,t=0;
@@ -63,6 +73,9 @@ function create(T,group,opt={}){
   // Foot contact zone below standard riser height is deliberately permitted.
   // All remaining body/head space is a real swept-width capsule test.
   P.set(x,y+step+radius,z);Q.set(x,y+height-radius,z);let rr=sq(radius-.006),hit=-1;
+  // Provider obstacles are measured local rectangles. They supplement, and do
+  // not replace, the mesh capsule test above.
+  for(const o of walkObstacles){const r=rectOf(o);if(!r||x<r.x0-radius||x>r.x1+radius||z<r.z0-radius||z>r.z1+radius)continue;const lo=r.y0??-Infinity,hi=r.y1??Infinity;if(y+height>lo&&y+step<hi)return -2;}
   each(x-radius,x+radius,z-radius,z+radius,id=>{
    if(yr[id*2+1]<=y+step-.004||yr[id*2]>=y+height+.005)return;
    let k=id*9;A.fromArray(triangles,k);B.fromArray(triangles,k+3);C.fromArray(triangles,k+6);
@@ -79,8 +92,8 @@ function create(T,group,opt={}){
   for(const [dx,dz] of [[radius*.71,0],[-radius*.71,0],[0,radius*.71],[0,-radius*.71]]){
    let q=floor(x+dx,z+dz,Y);if(!q||(Number.isFinite(opt.minHeight)&&q.y<opt.minHeight)||Math.abs(q.y-Y)>step+.012)return{ok:false,code:'unsupported_footprint',at:[x+dx,Y,z+dz]};
   }
-  let id=bodyCollision(x,Y,z);if(id>=0)return{ok:false,code:'mesh_capsule_collision',at:[x,Y,z],triangle:id,triangleY:[yr[id*2],yr[id*2+1]]};
-  return{ok:true,position:[x,Y,z],normalY:h.normalY};
+  let id=bodyCollision(x,Y,z);if(id===-2)return{ok:false,code:'walk_provider_obstacle',at:[x,Y,z]};if(id>=0)return{ok:false,code:'mesh_capsule_collision',at:[x,Y,z],triangle:id,triangleY:[yr[id*2],yr[id*2+1]]};
+  return{ok:true,position:[x,Y,z],normalY:h.normalY,walkSurface:h.walkSurface||null};
  }
  let foot=null,last=null;
  // Find a real legal foot point near a camera or a verified location. Search
@@ -88,7 +101,8 @@ function create(T,group,opt={}){
  // because a downward ray found one, never create a synthetic floor.
  function findSpawn(preferred,candidates=[]){
    const P0=Array.isArray(preferred)?preferred:[0,0,20.6], pool=[];
-   for(const q of candidates){if(!Array.isArray(q)||q.length<3||q.some(x=>!Number.isFinite(x)))continue;
+   const routeCandidates=[];for(const s of walkSurfaces){const r=rectOf(s);if(!r)continue;const y=Number.isFinite(s.y)?s.y:(Number.isFinite(r.y)?r.y:0);routeCandidates.push([(r.x0+r.x1)/2,y,(r.z0+r.z1)/2]);}
+   for(const q of [...candidates,...routeCandidates]){if(!Array.isArray(q)||q.length<3||q.some(x=>!Number.isFinite(x)))continue;
      for(const [dx,dz] of [[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3],[.42,.42],[-.42,.42],[.42,-.42],[-.42,-.42],[.75,0],[-.75,0],[0,.75],[0,-.75]]){
        const r=legal(q[0]+dx,q[1],q[2]+dz,true);if(r.ok){const p=r.position;pool.push({p,score:Math.hypot(p[0]-P0[0],p[2]-P0[2],(p[1]-P0[1])*.85)+Math.hypot(dx,dz)*.2});}
      }
@@ -105,6 +119,6 @@ function create(T,group,opt={}){
   for(let i=0;i<n;i++){let r=legal(foot[0]+sx,foot[1],foot[2]+sz);last=r;if(!r.ok)break;foot=r.position.slice();moved+=Math.hypot(sx,sz);}return{ok:moved>=length-EPS,moved,position:foot.slice(),blocked:last?.ok?null:last};
  }
  function worldPose(){if(!foot)return null;/* Only the active rigid frame is needed; the compiled triangles/children are static. */group.updateWorldMatrix(true,false);let f=new T.Vector3(...foot),up=new T.Vector3(0,1,0).transformDirection(group.matrixWorld),w=group.localToWorld(f.clone());return{position:w,up,eye:w.clone().addScaledVector(up,height-.13)};}
- return {spawn,resumeAtWorld,findSpawn,move,worldPose,legal,trace,bodyCollision,get position(){return foot?.slice()||null},get last(){return last},stats,bounds,profile:{radius,height,step,maxSlope}};
+ return {spawn,resumeAtWorld,findSpawn,move,worldPose,legal,trace,bodyCollision,get position(){return foot?.slice()||null},get last(){return last},walkProvider,walkSurfaces,walkObstacles,routeAt,stats:{...stats,walkSurfaces:walkSurfaces.length,walkObstacles:walkObstacles.length},bounds,profile:{radius,height,step,maxSlope}};
 }
 return{create};});
