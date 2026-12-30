@@ -50,15 +50,16 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
    hemi.intensity=dusk?.55:soft?1.2:.57;scene.environmentIntensity=dusk?.57:soft?.87:.68;
    if(fogMat)fogMat.uniforms.tint.value.set(dusk?0xffae6f:soft?0xd2e1ef:0xfff3d9);
    if(low){hemi.intensity*=2.55;sun.intensity*=.87}
-   scene.fog.color.set(dusk?0xbd8f78:soft?0xadbaca:0xd5d1c4);scene.fog.density=dusk?.005:soft?.007:.0064;
+   scene.fog.color.set(dusk?0xc2957b:soft?0xb3c5d1:0xb6ccd9);scene.fog.density=dusk?.0049:soft?.0059:.0049;
    aim(focus,size||100)
  }
  // Capture the surroundings at the working height, then prefilter them by
  // roughness. Never sample the render target that is currently being written.
- let probe,target,pm,local,probeFailed=false,last=V(1e5,0,0),lastLight='',preset='day';
+ let lastCast=-1,probe,target,pm,local,probeFailed=false,last=V(1e5,0,0),lastLight='',preset='day';
  function capture(at,force=false){
    if(probeFailed||low||typeof renderer.setRenderTarget!=='function'||!T.WebGLCubeRenderTarget)return;
-   if(!force&&at.distanceTo(last)<28&&lastLight===preset)return;
+   const cast=castMask();
+   if(!force&&at.distanceTo(last)<28&&lastLight===preset&&lastCast===cast)return;
    if(!target){
     target=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
     pm=new T.PMREMGenerator(renderer);probe=new T.CubeCamera(2.4,900,target)
@@ -73,7 +74,7 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
     probe.update(renderer,scene);
     const next=pm.fromCubemap(target.texture);
     scene.environment=next.texture;local?.dispose();local=next;
-    last.copy(at);lastLight=preset
+    last.copy(at);lastLight=preset;lastCast=cast
    }catch(e){
     probeFailed=true;scene.environment=ref;console.warn('EP05 · 环境反射保持上一档',e)
    }finally{
@@ -88,7 +89,11 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
  function install(){
    if(low||!renderer.capabilities?.isWebGL2)return;
    shell=new T.SphereGeometry(.5,12,8);
-   const sources=[];scene.traverse(o=>{if(o.isSprite&&o.userData.vapour)sources.push(o)});
+   const sources=[];scene.traverse(o=>{
+    if(o.isSprite&&o.userData.vapour)sources.push(o);
+    if(o.isMesh&&o.userData.canal)canal=o;
+    if(o.isSkinnedMesh)performers.push(o)
+   });
    fogMat=new T.ShaderMaterial({
     transparent:true,depthWrite:false,side:T.FrontSide,toneMapped:true,
     uniforms:{atlas:{value:noise},sunDir:uniforms.dir,tint:{value:new T.Color(0xfff3d9)}},
@@ -146,6 +151,119 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
     if(m.visible){m.position.copy(src.position);m.scale.copy(src.scale)}
    }
  }
+ // The neighbouring quays, bridge undersides and towers are reflected from
+ // a second physical viewpoint, including buildings outside the main frustum.
+ // Only the water sheet changes material, and only during the full HDR pass.
+ let canal,mirror,mirrorMap,ripple,mirrorFailed=false,stamp=-1e6,mirrorCast=-1,mirrorLight='';
+ let oldEye=V(1e5,0,0),oldLook=new T.Quaternion(),oldFov=-1;
+ const performers=[];
+ function castMask(){
+   let mask=0;
+   for(const part of performers){
+     let o=part;while(o&&o.visible)o=o.parent;
+     mask=mask*2+(o?0:1)
+   }
+   return mask
+ }
+ function prepareWater(camera,viewport){
+   if(!canal?.visible||mirrorFailed)return false;
+   const p=camera.position,level=canal.matrixWorld.elements[13];
+   if(p.y<level+.04||camera.matrixWorld.elements[9]<-Math.sin(camera.fov*Math.PI/360)-.03)return false;
+   // Entirely enclosed spaces have no line of sight to the canal.
+   if(p.y>=-.05&&p.y<14&&Math.abs(p.x+75)<12&&Math.abs(p.z-14)<26||
+      p.y>=7.75&&p.y<29&&Math.hypot(p.x-20,p.z+120)<13)return false;
+   const width=Math.max(128,Math.min(768,Math.round(viewport.x*.45)));
+   const height=Math.max(96,Math.min(768,Math.round(viewport.y*.45)));
+   if(!mirrorMap){
+    mirrorMap=new T.WebGLRenderTarget(width,height,{type:T.HalfFloatType,generateMipmaps:false});
+    mirror=new T.PerspectiveCamera();
+    ripple=new T.ShaderMaterial({
+     uniforms:{reflected:{value:mirrorMap.texture},projector:{value:new T.Matrix4()},
+      atlas:{value:noise},lightDir:uniforms.dir,clock:{value:0},tint:{value:sun.color},mist:{value:scene.fog.color}},
+     vertexShader:`
+       varying vec3 surface;
+       varying vec4 projection;
+       uniform mat4 projector;
+       void main(){
+         vec4 p=modelMatrix*vec4(position,1.);
+         projection=projector*p;
+         surface=p.xyz;
+         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+       }`,
+     fragmentShader:`
+       varying vec3 surface;
+       varying vec4 projection;
+       uniform sampler2D reflected,atlas;
+       uniform vec3 lightDir,tint,mist;
+       uniform float clock;
+       void main(){
+         vec3 eye=cameraPosition-surface;
+         float travel=length(eye);
+         vec3 V=eye/max(.001,travel);
+         vec2 p=surface.xz;
+         // World-locked wavelets ride on two intersecting, slower swells.
+         vec2 small=texture2D(atlas,(p*vec2(2.04,6.1)+vec2(.9,.37)*clock)/256.).rr;
+         small.y=texture2D(atlas,(p.yx*vec2(1.35,4.89)-vec2(.27,.54)*clock)/256.).r;
+         vec2 swell=sin(vec2(dot(p,vec2(1.76,.35))+clock*.98,dot(p,vec2(.62,3.5))-clock*1.44));
+         vec2 tilt=((small-.5)*.096+.016*swell)*clamp(48./max(4.,travel),.2,1.);
+         vec3 N=normalize(vec3(tilt.x,1.,tilt.y));
+         float grazing=1.-clamp(dot(N,V),0.,1.);
+         float fresnel=.106+.85*pow(grazing,4.);
+         vec2 uv=projection.xy/max(.0001,projection.w)*.5+.5;
+         float border=smoothstep(0.,.036,min(min(uv.x,uv.y),1.-max(uv.x,uv.y)));
+         uv+=tilt*vec2(.102,.196)*border;
+         vec2 tap=vec2(.00042,.00117);
+         vec3 image=.58*texture2D(reflected,uv).rgb+
+          .21*(texture2D(reflected,uv+tap).rgb+texture2D(reflected,uv-tap).rgb);
+         vec3 deep=vec3(.014,.066,.079)*(1.+.18*swell.x+.09*swell.y);
+         vec3 wet=mix(deep,min(image,vec3(6.)),fresnel*border);
+         float sunspot=pow(max(0.,dot(reflect(-V,N),lightDir)),340.);
+         wet+=tint*sunspot*(1.8+small.y);
+         gl_FragColor=vec4(mix(wet,mist,(1.-exp(-.000019*travel*travel))*.87),1.);
+       }`
+    })
+   }
+   const u=ripple.uniforms,now=performance.now(),mask=castMask();
+   u.clock.value=camera.userData.clock05??now*.001;
+   const moving=camera.userData.motion05;
+   // Animated ripples continue at the display cadence. Reuse the reflection
+   // briefly while the observer is still; cuts never reuse a former view.
+   if(now-stamp<(moving?67:115)&&oldEye.distanceToSquared(p)<.09&&
+      oldLook.angleTo(camera.quaternion)<.031&&oldFov===camera.fov&&
+      mirrorMap.width===width&&mirrorMap.height===height&&mirrorCast===mask&&mirrorLight===preset)return true;
+   mirrorMap.setSize(width,height);
+   const eye=mirror.position.copy(p);eye.y=2*level-p.y;
+   const aim=camera.getWorldDirection(V());aim.y*=-1;
+   mirror.up.set(0,1,0).transformDirection(camera.matrixWorld);mirror.up.y*=-1;
+   mirror.lookAt(aim.add(eye));mirror.updateMatrixWorld(true);
+   mirror.near=camera.near;mirror.far=camera.far;mirror.fov=camera.fov;mirror.aspect=camera.aspect;
+   mirror.projectionMatrix.copy(camera.projectionMatrix);
+   // Replace the reflected camera's near clip plane in view space. Geometry
+   // underwater and all sections crossing the waterline are cut by the GPU.
+   const plane=new T.Plane(V(0,1,0),-level-.012).applyMatrix4(mirror.matrixWorldInverse);
+   const n=plane.normal,P=mirror.projectionMatrix.elements;
+   const invW=n.x*(Math.sign(n.x)+P[8])/P[0]+n.y*(Math.sign(n.y)+P[9])/P[5]-n.z+plane.constant*(1+P[10])/P[14];
+   if(invW<.0005)return false;
+   const k=2/invW;
+   P[2]=n.x*k;P[6]=n.y*k;P[10]=n.z*k+1;P[14]=plane.constant*k;
+   mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert();
+   u.projector.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
+   const rt=renderer.getRenderTarget(),prior=renderer.shadowMap.needsUpdate,center=sky.position.clone();
+   try{
+    canal.visible=false;sky.position.copy(eye);
+    renderer.shadowMap.needsUpdate=false;renderer.setRenderTarget(mirrorMap);
+    const gl=renderer.getContext();
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('canal framebuffer');
+    renderer.render(scene,mirror);
+    oldEye.copy(p);oldLook.copy(camera.quaternion);stamp=now;oldFov=camera.fov;mirrorCast=mask;mirrorLight=preset;
+    return true
+   }catch(e){
+    mirrorFailed=true;mirrorMap.dispose();console.warn('EP05 · 运河使用环境反射',e);return false
+   }finally{
+    canal.visible=true;sky.position.copy(center);renderer.shadowMap.needsUpdate=prior;
+    renderer.setRenderTarget(rt)
+   }
+ }
  // Linear HDR pass for capable WebGL2 devices. Both the depth comparison and
  // the sunlight samples use the current camera, including during a free orbit.
  let hdr,screen,post,flat,fault=false;
@@ -156,21 +274,24 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
   const old=renderer.getRenderTarget();
   try{
    renderer.getDrawingBufferSize(physical);
+   camera.updateMatrixWorld();
+   if(canal)canal.updateWorldMatrix(true,false);
+   const useWater=prepareWater(camera,physical);
    if(!hdr){
     const dep=new T.DepthTexture(physical.x,physical.y,T.UnsignedIntType);
     hdr=new T.WebGLRenderTarget(physical.x,physical.y,{type:T.HalfFloatType,depthTexture:dep,depthBuffer:true,
-     samples:Math.min(2,renderer.capabilities.maxSamples||0),generateMipmaps:false});
+     samples:physical.x*physical.y>1750000?0:Math.min(2,renderer.capabilities.maxSamples||0),generateMipmaps:false});
     flat=new T.OrthographicCamera(-1,1,1,-1,0,1);screen=new T.Scene();
     post=new T.ShaderMaterial({
      depthWrite:false,depthTest:false,toneMapped:true,
      uniforms:{beauty:{value:hdr.texture},depthTex:{value:dep},sunDepth:{value:null},
       ppm:{value:new T.Vector2()},eyeClip:{value:new T.Vector2()},invP:{value:camera.projectionMatrixInverse},
-      camToSun:{value:new T.Matrix4()},ink:{value:new T.Color()},dust:{value:0},power:{value:0}},
+      lens:{value:new T.Vector2()},camToSun:{value:new T.Matrix4()},ink:{value:new T.Color()},dust:{value:0},power:{value:0}},
      vertexShader:`varying vec2 coord; void main(){coord=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`,
      fragmentShader:`
       varying vec2 coord;
       uniform sampler2D beauty, depthTex, sunDepth;
-      uniform vec2 ppm, eyeClip;
+      uniform vec2 ppm, eyeClip, lens;
       uniform vec3 ink;
       uniform mat4 camToSun,invP;
       uniform float dust,power;
@@ -185,6 +306,27 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
        float distZ=linearZ(z);
        vec4 pos=invP*vec4(coord*2.-1.,z*2.-1.,1.);
        vec3 centre=pos.xyz/pos.w;
+       // Thin-lens CoC in pixels, evaluated in linear colour. A depth gate
+       // keeps in-focus faces and spokes sharp against defocused scenery.
+       if(lens.y>.0){
+        float inv=1./distZ;
+        float zone=.108*lens.x;
+        float coc=clamp((abs(inv-lens.x)-zone)*lens.y,0.,6.);
+        if(coc>.7){
+         vec3 sum=lit*1.5;float total=1.5;
+         vec2 disk=vec2(1.,0.);
+         for(int t=0;t<14;t++){
+          vec2 hit=coord+ppm*disk*(coc*sqrt((float(t)+.5)/14.));
+          float iz=1./linearZ(texture2D(depthTex,hit).x);
+          float weight=(1.-smoothstep(.05*lens.x,.102*lens.x,iz-inv))*
+             smoothstep(zone*.7,zone,abs(iz-lens.x));
+          weight*=1.-.77*smoothstep(0.,lens.x*.12,inv-iz);
+          sum+=weight*texture2D(beauty,hit).rgb;total+=weight;
+          disk=mat2(-.737369,.67549,-.67549,-.737369)*disk;
+         }
+         lit=mix(lit,sum/total,smoothstep(.7,1.8,coc));
+        }
+       }
        float radius=clamp(.164/(distZ*ppm.y),2.,16.);
        float contact=0.;
        vec3 shine=vec3(0.);
@@ -195,7 +337,12 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
         contact+=shadeAt(coord+off*radius,distZ,reach)+.64*shadeAt(coord+off*(radius*.39),distZ,reach*.42);
         shine+=max(vec3(0.),texture2D(beauty,coord+off*3.2).rgb-vec3(1.48));
        }
-       lit*=1.-min(.47,contact*.081)*(1.-smoothstep(18.,55.,distZ));
+       float edgeWeight=lens.y>0.?1.-smoothstep(.7,3.,abs(1./distZ-lens.x)*lens.y):1.;
+       lit*=1.-min(.40,contact*.071)*(1.-smoothstep(18.,55.,distZ))*edgeWeight;
+       if(z<.999999){
+         float air=smoothstep(30.,162.,distZ);
+         lit=mix(lit,vec3(dot(lit,vec3(.23,.66,.11)))*vec3(.90,1.,1.085),air*.28);
+       }
        lit+=min(shine*.01,vec3(.14));
        // Project camera rays into the existing light frustum. The sample
        // volume stops on the first opaque surface, never behind the walls.
@@ -226,14 +373,23 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
    renderer.setRenderTarget(hdr);
    const gl=renderer.getContext();
    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('HDR framebuffer');
-   renderer.render(scene,camera);
+   const surface=canal?.material;
+   try{
+    if(useWater)canal.material=ripple;
+    renderer.render(scene,camera)
+   }finally{if(useWater)canal.material=surface}
    const p=camera.position,u=post.uniforms,shade=sun.shadow;
    const shop=clamp05((16.7-Math.abs(p.x+75))*.35)*clamp05((29.2-Math.abs(p.z-15))*.33)*clamp05((17-p.y)*.4);
    const tower=clamp05((23-Math.hypot(p.x-20,p.z+120))*.25)*clamp05((42-p.y)*.2);
+   const point=camera.userData.focus05||focus,back=camera.matrixWorld.elements;
+   const dist=(p.x-point.x)*back[8]+(p.y-point.y)*back[9]+(p.z-point.z)*back[10];
+   if(camera.userData.dof05!==false&&dist>.14&&dist<14){
+    u.lens.value.set(1/dist,.0105*physical.y*camera.projectionMatrix.elements[5]*clamp05((14-dist)/5))
+   }else u.lens.value.set(0,0);
    u.ppm.value.set(1/physical.x,1/physical.y);u.eyeClip.value.set(camera.near,camera.far);
    u.camToSun.value.multiplyMatrices(shade.matrix,camera.matrixWorld);
    u.sunDepth.value=shade.map?.texture||null;u.ink.value.copy(sun.color);
-   u.dust.value=shade.map?(.00052+.0054*shop+.0038*tower)*(preset==='soft'?.29:1):0;
+   u.dust.value=shade.map?(.00069+.0087*shop+.0053*tower)*(preset==='soft'?.29:1):0;
    u.power.value=.46;
    renderer.setRenderTarget(old);renderer.render(screen,flat);
    return true
@@ -243,7 +399,7 @@ function sky05(scene,renderer,RoomEnvironment,low=false){
   }
  }
  set('day');
- return {renderFilm,capture,install,vapour,set,aim,sky,focus,get size(){return size},dispose(){hdr?.dispose();screen?.children[0]?.geometry.dispose();post?.dispose();local?.dispose();target?.dispose();pm?.dispose();fogMat?.dispose();shell?.dispose();env?.dispose();noise.dispose()}}
+ return {renderFilm,capture,install,vapour,set,aim,sky,focus,get size(){return size},dispose(){mirrorMap?.dispose();ripple?.dispose();hdr?.dispose();screen?.children[0]?.geometry.dispose();post?.dispose();local?.dispose();target?.dispose();pm?.dispose();fogMat?.dispose();shell?.dispose();env?.dispose();noise.dispose()}}
 }
 
 // Software rasterizers keep the complete meshes. Replace multi-pass environment

@@ -4,6 +4,14 @@ function raster05(surface){
  const T=THREE,ctx=surface.getContext('2d',{alpha:false}),texels=new WeakMap(),cache=new WeakMap();
  if(!ctx)throw Error('Canvas 2D unavailable');
  let normals,basePixels,reflections,fine,inside,detailGrad,heights;
+ // Projection coordinates are transient. Only the largest visible mesh needs
+ // a work buffer, even when orbiting across the whole city.
+ let projectedVertices=new Float32Array(0),clock=0,canal=false;
+ 
+ function work(count){
+   if(projectedVertices.length<count)projectedVertices=new Float32Array(Math.ceil(count/16384)*16384);
+   return projectedVertices
+ }
  let W,H,pixels,rgba,depth,shade,focal,near,shadow,dim,span,midX,midZ,sx,sz,sceneLight;
  const view=new T.Matrix4(),frustum=new T.Frustum(),clip=new T.Matrix4(),sun=V(),half=V(),origin=V();
  const tone=Uint8Array.from({length:4096},(_,i)=>{
@@ -44,7 +52,7 @@ function raster05(surface){
   const g=o.geometry,a=g.attributes,src=a.position.array,n=a.position.count;
   let mesh=cache.get(o);
   if(!mesh){
-   mesh={coords:new Float32Array(n*5),proj:new Float32Array(n*3),ids:g.index?.array||Uint32Array.from({length:n},(_,i)=>i),
+   mesh={coords:new Float32Array(n*5),canal:!!o.userData.canal,ids:g.index?.array||Uint32Array.from({length:n},(_,i)=>i),
     // Only the fabricated parts and performers need articulated normals.
     normal:a.normal&&(g.userData.coachwork||o.isSkinnedMesh)?new Float32Array(n*3):null,
     actor:!!o.isSkinnedMesh,col:o.material.vertexColors?a.color?.array:null,last:null};
@@ -69,7 +77,7 @@ function raster05(surface){
  }
  // Shear onto a horizontal plane along the sun. The depth is world height.
  function shadowPass(mesh){
-  const a=mesh.coords,p=mesh.proj,order=mesh.ids;
+  const a=mesh.coords,p=work(a.length/5*3),order=mesh.ids;
   for(let i=0,j=0;i<a.length;i+=5,j+=3){
    p[j]=(a[i]-sx*a[i+1]-midX)*span+dim*.5;
    p[j+1]=(a[i+2]-sz*a[i+1]-midZ)*span+dim*.5;p[j+2]=a[i+1]
@@ -160,7 +168,7 @@ function raster05(surface){
     if(s<-.000001||q<-.000001||s+q>1.000001)continue;
     const idx=t*W+h,px=idx*4,wa=(1-s-q)*za,wb=s*zb,wc=q*zc,d=wa+wb+wc;
     if(d<=depth[idx]&&!route)continue;
-    let tr=1,tg=1,tb=1;
+    let tr=1,tg=1,tb=1,polish=rough,intact=metal;
     if(tx){
      let U=(wa*a[A+3]+wb*a[B+3]+wc*a[C+3])/d,Vv=(wa*a[A+4]+wb*a[B+4]+wc*a[C+4])/d;
      if(tx.flip)Vv=1-Vv;
@@ -171,7 +179,13 @@ function raster05(surface){
      if(detailGrad&&tx.w===detailGrad.w&&d>.035){
        const a=detailGrad.data,h=a[tIdx],right=tIdx+4,down=tIdx+4*tx.w;
        const slope=(h-(a[right]??h))*.68+(h-(a[down]??h))*.78;
-       const glint=metal>.43?(.75-a[tIdx+1]/255)*.36*dot:0;
+       // Preserve the bare-metal pattern and roughness of the matched
+       // relief map. Patinated areas get a broad, weaker reflection.
+       if(metal>.36&&mat.metalnessMap){
+        intact*=.075+.925*a[tIdx+2]/255;
+        polish=rough*(.30+.70*a[tIdx+1]/255);
+       }
+       const glint=metal>.43?(.75-a[tIdx+1]/255)*.36*dot*intact:0;
        const val=1+Math.max(-.255,Math.min(.24,slope*(metal>.42?.0016:.0028)))+glint;
        tr*=val;tg*=val;tb*=val
      }
@@ -186,10 +200,10 @@ function raster05(surface){
      const mv=view.elements,eye=Math.max(0,nnx*mv[2]+nny*mv[6]+nnz*mv[10]);
      const facing=sat(-.46*nnx+.67*nny+.58*nnz),sky=sat(nny*2*eye-mv[6]);
      lit=sat(nnx*sun.x+nny*sun.y+nnz*sun.z);
-     const fill=inside?(.154+.38*facing):.048,flame=lit*Math.pow(sat(nnx*half.x+nny*half.y+nnz*half.z),9+56*(1-rough))*(.078+2.13*metal);
-     const wax=mesh.actor?.006:rough>.82?.004:.019;
+     const fill=inside?(.154+.38*facing):.048,flame=lit*Math.pow(sat(nnx*half.x+nny*half.y+nnz*half.z),9+56*(1-polish))*(.068+2.13*intact);
+     const wax=mesh.actor?.0033:rough>.82?.004:.016;
      const gloss=(inside?1:.58)*wax*(.36+2.3*sky+3.2*Math.pow(1-eye,3));
-     const strength=(.2+.125*nny+fill+lit*sceneLight)*(1-metal*.64)+metal*(.075+sky*.45)+flame;
+     const strength=(.2+.125*nny+fill+lit*sceneLight*(mesh.actor?.77:1))*(1-intact*.64)+intact*(.075+sky*.45)+flame;
      const rr=wa/d,gg=wb/d,bb=wc/d;
      const rc=col?(rr*col[ia]+gg*col[ib]+bb*col[ic])*mat.color.r:r;
      const gc=col?(rr*col[ia+1]+gg*col[ib+1]+bb*col[ic+1])*mat.color.g:g;
@@ -200,20 +214,26 @@ function raster05(surface){
     }
     rgba[px]=R*tr;rgba[px+1]=G*tg;rgba[px+2]=Bb*tb;
     depth[idx]=route?1e6:d;shade[idx]=lit;
+    if(canal){
+      // Mark this pixel only after passing the depth test. Boats and quays
+      // in front of the canal must not be refracted along with the water.
+      shade[idx]=-1;
+      if(reflections){normals[px+3]=100;continue}
+    }
     if(reflections){
-      const strength=metal>.36?metal*(1.12-rough*.79):rough<.36?.14:0;
-      normals[px+3]=strength;
+      const strength=metal>.36?intact*(1.085-polish*.79):rough<.36?.14:0;
+      normals[px+3]=strength*110;
       if(strength>0){
        const grain=(tr+tg+tb)*.333-.81;
-       normals[px]=nnx+grain*.035;normals[px+1]=nny-grain*.042;normals[px+2]=nnz
+       normals[px]=(nnx+grain*.035)*110;normals[px+1]=(nny-grain*.042)*110;normals[px+2]=nnz*110
       }
     }
    }
   }
  }
  function paint(mesh,mat){
-  const a=mesh.coords,p=mesh.proj,order=mesh.ids,tx=texture(mat.map);
-  heights=reflections?texture(mat.bumpMap):null;
+  const a=mesh.coords,p=work(a.length/5*3),order=mesh.ids,tx=texture(mat.map);
+  canal=mesh.canal;heights=reflections?texture(mat.bumpMap):null;
   project(a,p,a.length/5,near);
   for(let h=0;h<order.length;h+=3){
    const i=order[h],j=order[h+1],k=order[h+2];
@@ -234,29 +254,49 @@ function raster05(surface){
    basePixels.set(rgba);
    const levels=fine?14:9;
    for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
-     const k=i*4,z=depth[i],s=normals[k+3];
-     if(s<.05||z<.024||z>1e4)continue;
-     const nx=normals[k],ny=normals[k+1],nz=normals[k+2];
-     const a=e[0]*nx+e[1]*ny+e[2]*nz,b=e[4]*nx+e[5]*ny+e[6]*nz,c=e[8]*nx+e[9]*ny+e[10]*nz;
+     const k=i*4,z=depth[i],s=normals[k+3]/110,water=shade[i]===-1;
+     if(!z||s<.05||z<(water?.006:.019)||z>1e4)continue;
      const u=(x-W*.5)/focal,v=(H*.5-y)/focal;
+     let nx=normals[k]/110,ny=normals[k+1]/110,nz=normals[k+2]/110;
+     if(water){
+       const X=e[12]+(e[0]*u+e[4]*v-e[8])/z,Z=e[14]+(e[2]*u+e[6]*v-e[10])/z;
+       nx=.026*(field(X*.73+clock*.27,Z*1.93)-.5);
+       nz=.038*(field(X*1.4,Z*2.33-clock*.48)-.5);
+       ny=1
+     }
+     const a=e[0]*nx+e[1]*ny+e[2]*nz,b=e[4]*nx+e[5]*ny+e[6]*nz,c=e[8]*nx+e[9]*ny+e[10]*nz;
      const weight=1/Math.sqrt(u*u+v*v+1);
      const dot=Math.min(1,Math.max(0,(c-u*a-v*b)*weight)),d=1/z;
      const rx=u*weight+2*a*dot,ry=v*weight+2*b*dot,rz=-weight+2*c*dot,
        worldUp=rx*e[1]+ry*e[5]+rz*e[9],glance=Math.pow(1-dot,4);
      let hit=-1,dist=.016*d,edge=0;
-     for(let q=0;q<levels;q++,dist*=1.54){
+     for(let q=0;q<(water?15:levels);q++,dist*=1.54){
        const Z=d-dist*rz;
        if(Z<.08)break;
        const X=W*.5+(u*d+rx*dist)*focal/Z,Y=H*.5-(v*d+ry*dist)*focal/Z;
        if(X<2||Y<2||X>=W-2||Y>=H-2)break;
        if(Math.abs(X-x)+Math.abs(Y-y)<3)continue;
        const j=(Y|0)*W+(X|0),delta=Z-1/depth[j];
-       if(delta>=0&&delta<.013*d+dist*.24){
+       if(water&&delta>=0&&shade[j]!==-1){
+         // Logarithmic steps give a broad bracket. Resolve the exact depth
+         // crossing so the stair steps never make stripes across the canal.
+         let left=q===0?0:dist/1.54,right=dist,best=j,error=delta;
+         for(let s=0;s<6;s++){
+           const m=(left+right)*.5,Q=d-m*rz;
+           const xx=Math.floor(W*.5+(u*d+rx*m)*focal/Q),yy=Math.floor(H*.5-(v*d+ry*m)*focal/Q);
+           const n=yy*W+xx;
+           if(depth[n]*Q>=1&&shade[n]!==-1){right=m;best=n;error=Q-1/depth[n]}
+           else left=m
+         }
+         if(error<.039*d+right*.05){
+           hit=best*4;edge=Math.min(1,Math.min(X,Y,W-X,H-Y)/19);break
+         }
+       }else if(!water&&delta>=0&&delta<.013*d+dist*.24){
          hit=j*4;edge=Math.min(1,Math.min(X,Y,W-X,H-Y)/36);break
        }
      }
      const sky=sat((worldUp+.07)*4.2),horizon=Math.max(0,1-4*Math.abs(worldUp));
-     const blend=Math.min(.61,(s*.62+.18*glance)*sat((z-.024)*28));
+     const blend=water?.36+.51*glance:Math.min(.64,(s*.59+.21*glance)*sat((z-.019)*26));
      for(let j=0;j<3;j++){
        let env=(j===0?60:j===1?51:47)+(j===0?99:j===1?138:161)*sky+72*horizon;
        if(!day)env*=j===0?1.19:j===1?.76:.63;
@@ -266,7 +306,16 @@ function raster05(surface){
          env+=(scene-env)*edge*.88
        }
        const base=rgba[k+j];
-       rgba[k+j]=base*(1-blend*.71)+env*blend*(.39+.61*sat(base/153)+.38*glance)
+       if(water){
+         const deep=j===0?14:j===1?57:62;
+         const spark=day?Math.max(0,(nx*sun.x+ny*sun.y+nz*sun.z))*sat((worldUp-.61)*3):0;
+         rgba[k+j]=deep*(1-blend)+env*blend+spark*(j===2?6:11)
+       }else{
+         // Rough ferrous alloys see broad cool skylight, while exposed brass
+         // retains its own albedo in the reflected colour.
+         const glint=env*blend*(.37+.5*sat(base/137)+.35*glance);
+         rgba[k+j]=base*(1-blend*.62)+glint
+       }
      }
    }
  }
@@ -288,21 +337,28 @@ function raster05(surface){
       if(shadow[Y*dim+X]>h+.12)shadowed++;else lit++
     }
     const angle=sat((sun.x*rx+sun.y*ry+sun.z*rz)/Math.sqrt(1+u*u+v*v));
-    grid[j*nx+i]=d/steps*(lit-.055*shadowed)*(inside?(.49+1.4*angle**2):(.156+.68*angle**3))*(light==='soft'?.3:1)
+    grid[j*nx+i]=d/steps*(lit-.09*shadowed)*(inside?(.98+2.13*angle**2):(.165+.74*angle**3))*(light==='soft'?.3:1)
    }
    for(let y=0,k=0;y<H;y++){
     const yy=(y/5)|0,b=y*.2-yy;
     for(let x=0;x<W;x++,k++){
      if(!depth[k])continue;
      const xx=x/5|0,a=x*.2-xx,i=xx+yy*nx;
-     const g=(1-.86*sat((1/depth[k]-45)*.009))*((1-a)*grid[i]+a*grid[i+1])*(1-b)+((1-a)*grid[i+nx]+a*grid[i+nx+1])*b;
+     const g=(1-.86*sat((1/depth[k]-45)*.009))*(((1-a)*grid[i]+a*grid[i+1])*(1-b)+((1-a)*grid[i+nx]+a*grid[i+nx+1])*b);
      rgba[4*k]+=g;rgba[4*k+1]+=.85*g;rgba[4*k+2]+=.56*g
     }
    }
  }
+ // Roll the top end into the display instead of clipping channels at
+ // different rates on a lit face, white glaze or a nearby brass rim.
+ function shoulder(x){
+   if(x<=188)return x;
+   const a=x-188;
+   return 188+a/Math.sqrt(1+a*a/4489)
+ }
  function compose(camera,light,map){
   const e=camera.matrixWorld.elements,ox=e[12],oy=e[13],oz=e[14],dusk=light==='dusk',soft=light==='soft';
-  const fog=map?.0007:dusk?.0066:soft?.0064:inside?.007:.00534;
+  const fog=map?.0007:dusk?.00555:soft?.00595:inside?.0061:.00464;
   const spacing=Math.max(3,W>>7),steps=[-spacing,spacing,-W*spacing,W*spacing,-spacing*2-W*spacing,spacing*2-W*spacing,-spacing*2+W*spacing,spacing*2+W*spacing];
   for(let y=0,idx=0;y<H;y++){
    let v=(H*.5-y)/focal;
@@ -349,7 +405,7 @@ function raster05(surface){
      }
     }
     // Cool skylight in occluded areas, pale warm scatter at long range.
-    const f=1-Math.exp(-d*d*fog*fog-d*(map?.0001:inside?.003:.00154));
+    const f=1-Math.exp(-d*d*fog*fog-d*(map?.0001:inside?.0023:.00181));
     const X=ox+rx*d,Z=oz+rz*d;
     // Warmer raking light outside, blue-black in shadow. Vegetation-free
     // courtyards need stronger value separation than the high streets.
@@ -357,14 +413,50 @@ function raster05(surface){
     const bounce=hall?sat((3.4-worldY)*.48)*sat((Z+14)*.4)*sat((43-Z)*.4):0;
     const AO=1-Math.min(.535,occ*1.18);
     const w=(1-sh*(1-.231*bounce*sat((8-d)/4)))*(1-f)*AO*(map?1:(1.07-.151*(u*u+v*v)))*(hall?.91+.176*bounce:1);
-    const lift=sh*6.8+2.7+bounce*1.76,luma=.25*rgba[i]+.63*rgba[i+1]+.12*rgba[i+2];
-    rgba[i]=lift+(rgba[i]*.862+.138*luma)*w*(dusk?1.07:1.05)+f*(dusk?209:210);
-    rgba[i+1]=lift*1.44+(rgba[i+1]*.856+.144*luma)*w*(dusk?.79:1.006)+f*(dusk?149:212);
-    rgba[i+2]=lift*2.28+(rgba[i+2]*.81+.19*luma)*w*(dusk?.65:.944)+f*(dusk?118:210)
+    const lift=sh*8.3+2.45+bounce*1.76,luma=.25*rgba[i]+.63*rgba[i+1]+.12*rgba[i+2];
+    const haze=map?0:sat((d-28)/133),desat=.10+.39*haze;
+    const sea=shade[idx]===-1;
+    const mist=sea?f*.84:f;
+    rgba[i]=shoulder(lift+(rgba[i]*(1-desat)+desat*luma)*w*(dusk?1.07:1.05)+mist*(dusk?212:221-45*haze));
+    rgba[i+1]=shoulder(lift*1.41+(rgba[i+1]*(1-desat)+desat*luma)*w*(dusk?.79:1.006)+mist*(dusk?149:216-13*haze));
+    rgba[i+2]=shoulder(lift*2.12+(rgba[i+2]*(1-desat)+desat*luma)*w*(dusk?.65:.95)+mist*(dusk?123:202+22*haze));
    }
   }
  }
+ // A thin-lens approximation in image space. CoC follows the reciprocal
+ // of depth. Reject taps that cross into a focused foreground silhouette.
+ // Reuse the reflection source so this pass adds no full-frame allocation.
+ function lens(camera,target){
+   const point=camera.userData.focus05||target;
+   const e=camera.matrixWorld.elements;
+   const distance=(e[12]-point.x)*e[8]+(e[13]-point.y)*e[9]+(e[14]-point.z)*e[10];
+   if(!(distance>.14&&distance<14))return;
+   const inv=1/distance,stop=sat((14-distance)/5),zone=.108*inv;
+   const limit=(fine?5.4:4.3)*stop;
+   if(limit<.95)return;
+   const gain=focal*.021*stop;
+   basePixels.set(rgba);
+   for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
+     const k=j*W+i,z=depth[k];
+     const blur=Math.min(limit,(Math.abs(z-inv)-zone)*gain);
+     if(blur<.71)continue;
+     const r=Math.min(6,Math.round(blur)),sz=r*W;
+     if(i<r||i>=W-r||j<r||j>=H-r)continue;
+     const idx=k*4,half=Math.max(1,Math.round(r*.53)),hr=half*W;
+     let R=basePixels[idx]*2,G=basePixels[idx+1]*2,B=basePixels[idx+2]*2,S=2;
+     for(let q=0;q<12;q++){
+       const shift=q===0?r:q===1?-r:q===2?sz:q===3?-sz:q===4?half+hr:q===5?half-hr:q===6?hr-half:q===7?-half-hr:q===8?half:q===9?-half:q===10?hr:-hr;
+       const ii=k+shift,nz=depth[ii];
+       if(nz>z+inv*.083||Math.abs(nz-inv)<zone*.9)continue;
+       const w=nz+.09*inv<z?.3:1;
+       S+=w;R+=w*basePixels[4*ii];G+=w*basePixels[4*ii+1];B+=w*basePixels[4*ii+2]
+     }
+     const a=sat((blur-.71)*1.28);
+     rgba[idx]+=(R/S-rgba[idx])*a;rgba[idx+1]+=(G/S-rgba[idx+1])*a;rgba[idx+2]+=(B/S-rgba[idx+2])*a
+   }
+ }
  function render(scene,camera,target,light,moving,fast,map){
+  clock=camera.userData.clock05||0;
   const aspect=camera.aspect,area=moving?157000:fast?695000:1340000;
   let width=Math.ceil(Math.sqrt(area*aspect)),height=Math.ceil(width/aspect);
   if(width!==W||height!==H){
@@ -372,7 +464,7 @@ function raster05(surface){
    pixels=ctx.createImageData(W,H);rgba=pixels.data;depth=new Float32Array(W*H);shade=new Float32Array(W*H)
   }
   fine=!fast;reflections=!moving&&!map;
-  if(reflections&&normals?.length!==rgba.length){normals=new Float32Array(rgba.length);basePixels=new Uint8ClampedArray(rgba.length)}
+  if(reflections&&normals?.length!==rgba.length){normals=new Int8Array(rgba.length);basePixels=new Uint8ClampedArray(rgba.length)}
   depth.fill(0);camera.updateMatrixWorld();scene.updateMatrixWorld();
   view.copy(camera.matrixWorldInverse);frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,view));
   near=camera.near;focal=.5*H*camera.projectionMatrix.elements[5];
@@ -385,7 +477,7 @@ function raster05(surface){
   origin.copy(target);
   const dist=camera.position.distanceTo(origin);span=dim/Math.max(14,dist*2.83);
   midX=origin.x-sx*origin.y;midZ=origin.z-sz*origin.y;
-  const solid=[],lines=[],smoke=[];
+  const solid=[],lines=[],smoke=[];let waterSheet;
   scene.traverseVisible(o=>{
    if(o.isSprite){if(frustum.intersectsSprite(o))smoke.push(o);return}
    if(!o.isMesh||!o.material.visible||o.material.isShaderMaterial||o.material.opacity<.5)return;
@@ -400,9 +492,11 @@ function raster05(surface){
    if(!lit&&!shown)return;
    const mesh=setup(o);
    if(lit)shadowPass(mesh);
-   if(shown)(o.material.depthTest===false?lines:solid).push([mesh,o.material])
+   if(mesh.canal&&shown)waterSheet=[mesh,o.material];
+   else if(shown)(o.material.depthTest===false?lines:solid).push([mesh,o.material])
   });
   for(const [m,t] of solid)paint(m,t);
+  if(waterSheet)paint(...waterSheet);
   for(const [m,t] of lines)paint(m,t);
   if(reflections)reflect(camera,light);
   compose(camera,light,map);
@@ -431,6 +525,7 @@ function raster05(surface){
     for(let c=0;c<3;c++)rgba[4*i+c]+=(sunlit+(1-c)*(light==='dusk'?34:7)-dy*22-rgba[4*i+c])*opacity
    }
   }
+  if(reflections&&camera.userData.dof05!==false)lens(camera,target);
   ctx.putImageData(pixels,0,0)
  }
  return {render,surface}

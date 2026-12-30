@@ -1,14 +1,73 @@
 async function boot05(OrbitControls,RoomEnvironment){
  const T=THREE,$=id=>document.getElementById(id),canvas=$('view'),embedded=self!==top,shots=shots05,acts=acts05;
  const gradeCuts=Array.from({length:10},(_,i)=>[(10*i+4)/100,(10*i+9)/100]).flat();
- const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp?r=41';
+ const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=(id,blank=castMode==='off')=>blank?(window.EMPTY05?.[id]||'empty/'+id+'.webp?r=50'):(window.STILLS05?.[id]||'stills/'+id+'.webp?r=50');
  const format=n=>{let t=Math.floor(n+.00001);return [Math.floor(t/60),t%60].map(x=>('0'+x).slice(-2)).join(':')};
- let renderer,lights,scene,world,cam,ctrl,map,mode='view',light='day',active='',phase=0,u=0,time=3.2,stamp=0,changed=true,play=false,trial=null,walking=0,lane=0,yaw=0,look=.06,walkKey=0,orbiting=false,figures=true,manual=false,rate=1,ready=false,disposed=false,fast=innerWidth<700,rateLimit=0,prevShadow=0;
+ let renderer,lights,scene,world,cam,ctrl,map,mode='view',light='day',active='',phase=0,u=0,time=3.2,stamp=0,changed=true,play=false,trial=null,walking=0,lane=0,yaw=0,look=.06,walkKey=0,orbiting=false,manual=false,rate=1,ready=false,disposed=false,fast=innerWidth<700,rateLimit=0,prevShadow=0;
  let cpu,looking=false,refine=false,low=false,boards=false,gl=null,fence=null,armed=false;
  let darkUntil=0,trialClock=0,trialMsg='',batch='',onMap=false,walkDistance=0;
- const keyDown=new Set();
+ const keyDown=new Set(),audio=acoustics05(),headPoints=[],stripImages=[];
+ let castMode='auto',cinematic=true,refreshProbe=false,drawnCast=0;
+ try{const pref=sessionStorage.getItem('ep05.cast5');if(pref==='on'||pref==='off')castMode=pref}catch{}
+ const defaultSolo=id=>['detail','tub','chair','doors'].includes(id);
+ function showCast(){
+  return castMode==='auto'?(mode!=='walk'&&(mode!=='view'||!defaultSolo(active))):castMode==='on'
+ }
+ function clearExtras(){
+   const hidden=[];
+   if(!showCast()){
+    for(const item of [...world.actors,world.baton,...world.materials,world.carry]){
+      if(item.visible){hidden.push(item);item.visible=false}
+    }
+    if(phase===19&&mode!=='view'&&u>.10&&u<.72&&world.vehicles.core.visible){
+      hidden.push(world.vehicles.core);world.vehicles.core.visible=false
+    }
+   }
+   return hidden
+ }
+ function syncCast(){
+  const enabled=showCast(),b=$('cast');
+  b.textContent=enabled?'隐藏人物':'显示人物';b.setAttribute('aria-pressed',String(!enabled));
+  b.title=enabled?'切换到纯场景 · P':'纯场景已开启，点击恢复人物 · P';
+  $('film').hidden=mode!=='view'||castMode==='off';
+  if(world){if(world.figures!==enabled&&renderer?.shadowMap)renderer.shadowMap.needsUpdate=true;world.figures=enabled}
+ }
+ function flipCast(){
+  castMode=showCast()?'off':'on';
+  try{sessionStorage.setItem('ep05.cast5',castMode)}catch{}
+  for(const [id,im] of stripImages)im.src=frame(id);
+  syncCast();refreshProbe=true;
+  if(renderer?.shadowMap)renderer.shadowMap.needsUpdate=true;
+  if(boards)$('fallback').src=frame(active);
+  apply();panel(true)
+ }
+ async function toggleSound(){
+  const b=$('sound');if(b.disabled)return;
+  b.disabled=true;
+  try{await audio.toggle(world);b.textContent=audio.on?'关闭声音':'开启声音';b.setAttribute('aria-pressed',String(audio.on))}
+  catch{b.textContent='声音不可用';b.title='此浏览器未能启动 Web Audio'}
+  finally{b.disabled=false;changed=true}
+ }
+ // Evaluate the live eye plane, not the head's bind pose. The nearest
+ // centred face gets priority only in close-up and exchange compositions.
+ function focusPoint(){
+  let focus=ctrl.target,best=Infinity;
+  if(!showCast()||manual||!['team','repair','handoff','pass','push','after','load','brake'].includes(active))return focus;
+  cam.updateMatrixWorld();
+  for(const [actor,head] of headPoints){
+    if(!actor.visible)continue;
+    const eye=head.localToWorld(V(0,.006,-.092)),d=eye.distanceTo(cam.position);
+    if(d>=12)continue;
+    const screen=eye.clone().project(cam);
+    if(screen.z>1||screen.z< -1||Math.abs(screen.x)>.89||Math.abs(screen.y)>.78)continue;
+    const score=screen.x**2+screen.y**2*.41+d*.045;
+    if(score<best){best=score;focus=eye}
+  }
+  return focus
+ }
+
  const select=(s)=>{for(let el of $('strip').children)el.classList.toggle('on',el.dataset.id===s[0]);const el=$('strip').querySelector('.on');if(el){let div=$('strip');div.scrollLeft=el.offsetLeft-div.clientWidth/2+el.offsetWidth/2} $('caption').textContent=s[1];$('counter').textContent=String(shots.indexOf(s)+1).padStart(2,'0')+' / '+shots.length};
- for(const s of shots){let b=document.createElement('button');b.dataset.id=s[0];b.title=s[1];let img=new Image();img.alt='';img.loading='lazy';img.src=frame(s[0]);let label=document.createElement('span');label.textContent=s[1];b.append(img,label);b.onclick=()=>choose(s[0]);$('strip').append(b)}
+ for(const s of shots){let b=document.createElement('button');b.dataset.id=s[0];b.title=s[1];let img=new Image();img.alt='';img.loading='lazy';img.src=frame(s[0]);stripImages.push([s[0],img]);let label=document.createElement('span');label.textContent=s[1];b.append(img,label);b.onclick=()=>choose(s[0]);$('strip').append(b)}
  $('strip').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))$('strip').scrollLeft+=e.deltaY};
  let proof=false,proofId='hero';
  const studyIds=['hero','forge','detail'];
@@ -21,12 +80,12 @@ async function boot05(OrbitControls,RoomEnvironment){
  function openProof(i){
    if(mode!=='view')return;
    for(const id of ['header','controls','dock','view','restore'])$(id).inert=true;
-   proof=true;proofId=studyIds[i];film(true);
+   audio.hush();proof=true;proofId=studyIds[i];film(true);
    $('proof').hidden=false;$('mix').value=100;$('comparison').style.setProperty('--split','100%');
    $('filmNote').textContent='正在载入同机位静帧…';
-   $('filmImage').onload=()=>{$('filmNote').textContent='拖动滑块，对照软件三维预览和 Blender 离线渲染。'};
+   $('filmImage').onload=()=>{$('filmNote').textContent='R4 留档 · 拖动滑块，对照同机位三维预览与 Blender 静帧。'};
    $('filmImage').onerror=()=>{$('filmNote').textContent='该静帧未能加载，请返回三维查看。'};
-   $('liveImage').src=frame(proofId);$('filmImage').src=window.FILM05?.[proofId]||'film/'+proofId+'.webp?r=40';
+   $('liveImage').src=window.MATCH05?.[proofId]||'film/'+proofId+'-preview.webp?r=50';$('filmImage').src=window.FILM05?.[proofId]||'film/'+proofId+'.webp?r=40';
    for(let j=0;j<3;j++)$('film'+j).classList.toggle('on',i===j);
    $('film'+i).focus({preventScroll:true})
  }
@@ -39,26 +98,28 @@ async function boot05(OrbitControls,RoomEnvironment){
  const delay=()=>new Promise(r=>requestAnimationFrame(()=>r()));
  const button=(id,label,active=false,disabled=false)=>({id,label,type:'button',active,disabled});
  function snapshot(){
-  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp?r=41'})),activeCamera:active,cameraModified:manual,
+  return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/'+(castMode==='off'?'empty/':'stills/')+id+'.webp?r=50'})),activeCamera:active,cameraModified:manual,
    groups:boards?[
     {id:'route',label:'分镜模式',items:[button('tour:start','剧情排演'),button('tour:trial','接力挑战'),button('tour:exit','返回机位'),{type:'info',label:'WebGL 2 不可用。当前以机位图显示，判断仍采用三维位置。'}]}
    ]:world?[
    {id:'light',label:'光照',items:['day','soft','dusk'].map((x,i)=>button('light:'+x,['日光','柔光','黄昏'][i],light===x))},
    {id:'route',label:'游戏动线',items:[button('tour:start','从工场开始排演',mode==='rehearse'),button('tour:trial','30 分钟接力挑战',mode==='trial'),button('tour:walk','沿实景步行',mode==='walk'),button('tour:plan','全域动线图',onMap),button('tour:exit','返回勘景')]},
    {id:'route',label:'分段排演',items:[4,5,6,8,9,10,12,13,14,16,17,18,19,20,21,22,23].map(i=>button('tour:'+i,acts[i][0],mode==='rehearse'&&phase===i))},
-   {id:'space',label:'空间与道具',items:[button('space:people',figures?'隐藏排演人物':'显示排演人物',figures),...['tub','chair','doors','detail','load','socket','mark'].map(x=>button('shot:'+x,preset(x)[1],active===x)),{type:'info',label:'三条试车道相隔 9 米。桥口净跨 7 米。终点经装载台进入 8 米宽中央塔坡，升高 8 米。'}]},
-   {id:'settings',label:'显示',items:[button('quality',fast?'切换精细画面':'切换流畅画面'),button('home','重置当前机位'),{type:'info',label:'拖动环视，右键平移，滚轮缩放。H 隐藏界面。独立排演与挑战使用同一组空间和道具。'}]}
+   {id:'space',label:'空间与道具',items:[button('space:people',showCast()?'隐藏人物 · 纯场景':'显示人物',!showCast()),...['tub','chair','doors','detail','load','socket','mark'].map(x=>button('shot:'+x,preset(x)[1],active===x)),{type:'info',label:'三条试车道相隔 9 米。桥口净跨 7 米。终点经装载台进入 8 米宽中央塔坡，升高 8 米。'}]},
+   {id:'settings',label:'显示',items:[button('focus',cinematic?'关闭景深':'开启景深',cinematic),button('sound',audio.on?'关闭环境声':'开启环境声',audio.on),button('quality',fast?'切换精细画面':'切换流畅画面'),button('home','重置当前机位'),{type:'info',label:'拖动环视，右键平移，滚轮缩放。H 隐藏界面。独立排演与挑战使用同一组空间和道具。'}]}
    ]:[],readout:{mode,clock:clock05(),phase:acts[phase][0]},nativePanel:{available:false,open:false}}
  }
  function invoke(id){
   closeProof();
   let [cmd,arg]=id.split(':');
-  if(!world||boards&&!['tour','shot','home'].includes(cmd)||boards&&arg==='walk')return false;
+  if(!world||boards&&!['tour','shot','home','space','sound'].includes(cmd)||boards&&arg==='walk')return false;
   if(cmd==='light'){light=arg;$('light').value=arg;lights.set(light);changed=true}
   else if(cmd==='shot')choose(arg);
   else if(cmd==='tour'){
    if(arg==='trial')startTrial();else if(arg==='walk')walk();else if(arg==='exit')show(active);else if(arg==='plan')choose('plan');else rehearse(Number(arg)||0)
-  }else if(id==='space:people'){figures=!figures;world.figures=figures;apply();changed=true}
+  }else if(id==='space:people')flipCast();
+  else if(id==='focus'){cinematic=!cinematic;$('focus').setAttribute('aria-pressed',String(cinematic));$('focus').textContent=cinematic?'景深开':'景深关';changed=true}
+  else if(id==='sound')toggleSound();
   else if(id==='quality'){fast=!fast;resize()}
   else if(id==='home')choose(active);else return false;
   return true
@@ -84,7 +145,9 @@ async function boot05(OrbitControls,RoomEnvironment){
    if(!world){$('fallback').src=frame(active);return}
    onMap=!boards&&active==='plan';map.visible=onMap;$('routeLegend').hidden=!onMap;
    lights.set(light);if(onMap&&scene.fog)scene.fog.density=.00077;
-   if(cut){phase=a[5];u=a[6];world.figures=figures&&!['detail','tub','chair','doors'].includes(active);apply()}
+   const was=world.figures;syncCast();
+   if(was!==world.figures)refreshProbe=true;
+   if(cut){phase=a[5];u=a[6];apply()}
    // The tyre patch must sit above the studio filmstrip, including a
    // shallow landscape window. Keep the orbit pivot on the vehicle itself.
    const vehicle=['tub','chair','doors'].includes(active);
@@ -125,7 +188,8 @@ async function boot05(OrbitControls,RoomEnvironment){
    time=u*(phase?acts[phase][4]:10);
    for(let j=0;j<phase;j++)time+=j?acts[j][4]:10
   }
-  world.set(phase,u,time,ok,trial?.status().mask??7);changed=true
+  const drawU=mode==='view'&&!showCast()&&active==='load'?1:u;
+  world.set(phase,drawU,time,ok,trial?.status().mask??7);changed=true
  }
  function actionCamera(){
    if(manual||mode==='view'||mode==='walk')return;
@@ -178,7 +242,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  }
  function start(kind,k){
   stamp=performance.now();looking=false;mode=kind;play=kind==='rehearse';phase=k;u=0;manual=false;trial=null;trialMsg='';rate=1;
-  ctrl.enabled=true;onMap=false;map.visible=false;$('routeLegend').hidden=true;$('black').hidden=true;darkUntil=0;lights.set(light);world.figures=true;
+  ctrl.enabled=true;onMap=false;map.visible=false;$('routeLegend').hidden=true;$('black').hidden=true;darkUntil=0;lights.set(light);syncCast();
   if(kind==='trial'){trial=Trial05();trialClock=performance.now();trial.start()}
   apply();actionCamera();panel(true);canvas.focus({preventScroll:true})
  }
@@ -218,6 +282,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    film(!manual&&(mode==='rehearse'&&play||mode==='trial'&&!!s?.running));
    const busy=mode!=='view';$('controls').classList.toggle('busy',busy);
    for(let n of ['watch','trial','walk','film'])$(n).hidden=busy||boards&&n==='walk';
+   syncCast();
    $('meter').hidden=!busy||mode==='walk';$('walkRow').hidden=mode!=='walk';
    if(!busy||mode==='walk')return;
    let k=s?.k??phase;
@@ -265,7 +330,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    panel()
  }
  function walk(){
-   start('walk',0);ctrl.enabled=false;world.figures=false;world.set(0,0,time);
+   start('walk',0);ctrl.enabled=false;syncCast();world.set(0,0,time);
    walking=-94;lane=0;yaw=0;look=.018;walkKey=0;keyDown.clear();walkFrame(0)
  }
  function walkPoint(d,x=0){
@@ -315,13 +380,21 @@ async function boot05(OrbitControls,RoomEnvironment){
    }catch(err){storyboard(err)}
  }
  function draw(moving=false){
+  if(boards)return;
+  const hidden=clearExtras();
+  drawnCast=world.actors.filter(a=>a.visible).length;
+  cam.userData.focus05=focusPoint();cam.userData.dof05=cinematic&&!onMap&&mode!=='walk';
+  cam.userData.clock05=time;cam.userData.motion05=moving;
+  try{paint05(moving)}finally{for(const o of hidden)o.visible=true}
+ }
+ function paint05(moving=false){
   if(!boards)try{
    if(cpu){
     const at=mode==='walk'?cam.getWorldDirection(V()).multiplyScalar(9).add(cam.position):ctrl.target;
     cpu.render(scene,cam,at,light,moving,fast,onMap);refine=moving
    }else{
     lights.vapour?.(cam,moving||fast,onMap);
-    if(!moving&&!onMap&&!fast)lights.capture?.(ctrl.target);
+    if(!moving&&!onMap&&!fast){lights.capture?.(ctrl.target,refreshProbe);refreshProbe=false}
     lights.sky.position.copy(cam.position);if(!lights.renderFilm?.(cam,fast,onMap))renderer.render(scene,cam);
     if(low&&gl?.fenceSync&&!fence){fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
    }
@@ -345,7 +418,11 @@ async function boot05(OrbitControls,RoomEnvironment){
  function tick(now){
   if(disposed)return;
   requestAnimationFrame(tick);
-  if(document.hidden||proof){stamp=now;return}
+  if(document.hidden||proof){audio.hush();stamp=now;return}
+  if(audio.on){
+   try{audio.tick(cam,world,mode,play||!!trial?.status().running,onMap||!$('black').hidden)}
+   catch(e){audio.dispose();$('sound').textContent='声音不可用';$('sound').setAttribute('aria-pressed','false');console.warn('EP05 · 环境声',e)}
+  }
   if(darkUntil){
    if(now>=darkUntil){darkUntil=0;rehearse(23)}
    else if(now>=darkUntil-2200)$('black').hidden=false
@@ -378,6 +455,8 @@ async function boot05(OrbitControls,RoomEnvironment){
  function clean(v){document.body.classList.toggle('clean',v);$('restore').hidden=!v||embedded}
  function standalone(){
    if(armed)return;armed=true;
+   $('focus').onclick=()=>invoke('focus');$('cast').onclick=flipCast;$('sound').onclick=toggleSound;
+   document.addEventListener?.('visibilitychange',()=>{if(document.hidden)audio.hush()});
    $('watch').onclick=()=>rehearse();$('trial').onclick=startTrial;$('walk').onclick=walk;$('exitWalk').onclick=()=>show('gate');
    $('seek').oninput=e=>{play=false;setTime(+e.target.value/100)};$('epilogue').onclick=()=>rehearse(23);$('back').onclick=()=>show('mark');
    $('light').onchange=e=>invoke('light:'+e.target.value);
@@ -393,7 +472,7 @@ async function boot05(OrbitControls,RoomEnvironment){
     const k=e.key.toLowerCase();if(proof){if(k==='escape')closeProof();return}if(e.target.matches('input,select')||e.ctrlKey||e.metaKey)return;
     if(mode==='walk')keyDown.add(k);
     if(e.repeat)return;
-    if(k==='escape')show(active);if(k==='h'&&!embedded)clean(!document.body.classList.contains('clean'));
+    if(k==='f'&&!boards){invoke('focus');return}if(k==='p'){e.preventDefault();flipCast();return}if(k==='escape')show(active);if(k==='h'&&!embedded)clean(!document.body.classList.contains('clean'));
     if(mode==='view'&&k.startsWith('arrow'))step(k==='arrowleft'||k==='arrowup'?-1:1);
     if(k===' '&&!e.target.matches('button')){e.preventDefault();if(mode==='rehearse'){pause05()}else if(mode==='trial')act();else if(mode==='view')rehearse()}
    });window.addEventListener('keyup',e=>keyDown.delete(e.key.toLowerCase()));
@@ -414,7 +493,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    console.error(e);world=null;ready=true;$('controls').hidden=true;$('actions').hidden=true;canvas.hidden=true;
    $('fallback').hidden=false;$('fallbackNote').hidden=false;$('boot').hidden=true;$('fallbackNote').textContent='三维未能启动，当前为离线机位图。请启用 WebGL 2 后刷新。';direct('hero')
  }
- window.EP05={get ready(){return ready},getStudioState:snapshot,setCamera:choose,invoke,capture,dispose,inspect:()=>({mode,phase,active,live:!!world&&!boards,renderer:boards?'boards':cpu?'canvas':'webgl',progress:u,state:world?.state,trial:trial?.status(),frames:renderer?.info.render.frame})};
+ window.EP05={get ready(){return ready},getStudioState:snapshot,setCamera:choose,invoke,capture,dispose,inspect:()=>({people:showCast(),castMode,drawnCast,cinematic,sound:audio.on,mode,phase,active,live:!!world&&!boards,renderer:boards?'boards':cpu?'canvas':'webgl',progress:u,state:world?.state,trial:trial?.status(),frames:renderer?.info.render.frame})};
  window.__OWCapture={kind:'ep05',ready:()=>!!world&&!boards&&ready,capture};
  window.addEventListener('pagehide',e=>{if(!e.persisted)dispose()});window.addEventListener('ep05:dispose',dispose);
  try{
@@ -429,6 +508,7 @@ async function boot05(OrbitControls,RoomEnvironment){
   }catch(err){useCPU(err)}
   $('loadMsg').textContent='正在铺设高架赛道与动力塔…';await delay();
   initMat05();world=stage05(scene);map=overlay();
+  for(const a of world.actors){const head=a.getObjectByName('头');if(head)headPoints.push([a,head])}
   if(low&&!cpu&&!boards)lightMaterials05(scene);
   else if(!cpu&&!boards)lights.install?.();
   lights??={set(){},dispose(){}};

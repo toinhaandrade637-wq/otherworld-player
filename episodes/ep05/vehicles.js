@@ -5,7 +5,7 @@ function makeVehicles(){
   const T=THREE, pi=Math.PI,tau=2*pi, V=(...p)=>new T.Vector3(...p), sides=[-1,1]
   let seed=78511
   function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  const iron=0x514b44,steel=0x827b6d,black=0x282725,copper=0xa96642,bronze=0x956834,brass=0xc49b60,wood=0x6c462c,leather=0x634332,tan=0x745137,ivory=0xffefcb,tyre=0x343333,white=0xfff7dc,red=0x973822,green=0x404538;
+  const iron=0x514b44,steel=0x827b6d,black=0x282725,copper=0xa96642,bronze=0x956834,brass=0xc49b60,wood=0x6c462c,leather=0x513627,tan=0x745137,ivory=0xffefcb,tyre=0x343333,white=0xfff7dc,red=0x973822,green=0x404538;
   // Tileable stains. Colour, normal and roughness carry different signals.
   const N=256,noise=Float32Array.from({length:N*N},rand),field=new Float32Array(N*N),patina=new Uint8Array(N*N*4),normal=patina.slice(),rough=patina.slice()
   for(let i=0;i<N*N;i++){
@@ -36,13 +36,19 @@ function makeVehicles(){
   for(let i=0;i<field.length;i++){
     const h=field[i],u=i%N,v=i>>8,grain=noise[i]-.5
     const drip=field[(v>>2)*N+u],dust=Math.max(0,h*.57+drip*.34+.16)
-    const crack=Math.min(1,Math.max(0,(h+grain*.48+drip*.18-1.62)*2.9))
-    const cold=247+grain*9-4*h
+    // Sparse enamel pits coalesce along the gravity streaks. Use a
+    // different field from the stamped metal to avoid identical rust islands.
+    const crack=Math.min(1,Math.max(0,(h+grain*.44+drip*.28-1.803)*3.8))
+    const cold=239+grain*9-5*h
     glaze.set([sat(cold-111*crack-dust*12),sat(cold-159*crack-dust*23),sat(cold-183*crack-dust*27),255],4*i)
     glazeRough[4*i+1]=sat(121+103*crack+15*h)
-    const pore=grain*47+10*h+6*Math.sin(1.3*u+.69*v+4*h)
+    // Leather polish breaks along the short creases. Raised grain catches
+    // the light, while crease valleys retain their darker original finish.
+    const ridge=Math.abs(field[(i+521)%field.length]+.34*field[i]-Math.sin((u+v)*.14)*.118)
+    const crease=Math.max(0,1-ridge*6)
+    const pore=grain*44+16*h+4*Math.sin(1.3*u+.69*v+4*h)-41*crease
     hideMap.set([sat(234+pore),sat(222+pore),sat(209+pore),255],4*i)
-    hideRough[4*i+1]=sat(196+grain*69+12*h)
+    hideRough[4*i+1]=sat(186+grain*59+20*h+41*crease)
     grainN[4*i]=sat(128+grain*108);grainN[4*i+1]=sat(128+(noise[(i+17)%field.length]-.5)*114)
   }
   const metal=new T.MeshStandardMaterial({...base,roughness:.54,metalness:.74}),
@@ -80,7 +86,8 @@ function makeVehicles(){
       const wear=at.soil?at.soil.getX(j):0
       a.c.push(f*col.r*(1-.52*wear),f*col.g*(1-.69*wear),f*col.b*(1-.8*wear))
       const tile=mat===boot?1.25:1
-      a.u.push(du+tile*at.uv.getX(j),dv+tile*at.uv.getY(j))
+      if(mat===dial||plates.includes(mat))a.u.push(at.uv.getX(j),at.uv.getY(j))
+      else a.u.push(du+tile*at.uv.getX(j),dv+tile*at.uv.getY(j))
     }
     if(geo.index)for(const i of geo.index.array)a.i.push(start+i)
     else for(let j=0;j<at.position.count;j++)a.i.push(start+j)
@@ -155,10 +162,47 @@ function makeVehicles(){
     drum(g,iron,x,y,z,.8*r,.04,'x',n);drum(g,c,x,y,z,.45*r,.048,'x',12);drum(g,black,x,y,z,.22*r,.061,'x',6)
     for(let i=0;i<n;i++){const a=tau*i/n;box(g,c,x,y+r*Math.cos(a),z+r*Math.sin(a),.027,.18*r,pi*r/n,a)}
   }
+  // Vitreous dial with a red over-pressure band. Type and graduations
+  // live on a ceramic face below the metal pointer and turned bezel.
+  function dialFace(sign){
+    const c=document.createElement('canvas');c.width=256;c.height=sign?112:256
+    const o=c.getContext('2d')
+    o.fillStyle=sign?'#302621':'#e9d69e';o.fillRect(0,0,256,c.height)
+    const ink=sign?'#d1ad72':'#312c28'
+    o.fillStyle=ink;o.strokeStyle=ink;o.textAlign='center'
+    if(sign){
+      o.lineWidth=5;o.strokeRect(6,6,244,100)
+      o.lineWidth=1.5;o.strokeRect(14,14,228,84)
+      o.font='bold 53px serif';o.fillText('V · 0'+sign,128,68)
+      o.fillRect(41,80,174,3)
+    }else{
+      o.lineWidth=4;o.beginPath();o.arc(128,128,121,0,tau);o.stroke()
+      for(let j=0;j<=40;j++){
+        const a=j*.12-2.4,k=j%5===0?86:97,dx=Math.sin(a),dy=-Math.cos(a)
+        o.lineWidth=j%5===0?4:2;o.strokeStyle=j>33?'#9b2612':ink
+        o.beginPath();o.moveTo(128+k*dx,128+k*dy);o.lineTo(128+111*dx,128+111*dy);o.stroke()
+        if(j%5===0){o.font='bold 20px serif';o.fillText(String(j/5),128+70*dx,135+70*dy)}
+      }
+      o.font='bold 19px serif';o.fillText('bar',128,195)
+    }
+    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
+    return new T.MeshStandardMaterial({map,vertexColors:true,roughness:sign?.51:.66,metalness:sign?.47:0})
+  }
+  const dial=dialFace(false),plates=[1,2,3].map(dialFace)
+  function badge(g,x,y,z,s,scale=1){
+    const w=.179*scale,h=.078*scale,plate=plates[scale===1?0:scale>.9?1:2]
+    box(g,bronze,x,y,z,.011,h+.012,w+.012)
+    add(g,new T.PlaneGeometry(w,h),0xffffff,x+s*.006,y,z,0,s*pi*.5,0,1,1,1,plate)
+    for(let j of sides)drum(g,brass,x+s*.007,y,z+j*w*.416,.006,.008,'x',6)
+  }
   function gauge(g,x,y,z,r=.043){
     drum(g,brass,x,y,z,r,.043,'z',20);drum(g,ivory,x,y,z-.023,.83*r,.005,'z',20)
-    box(g,red,x-.18*r,y+.25*r,z-.028,.07*r,.82*r,.004,0,0,.62)
-    for(let i=-3;i<=3;i++)box(g,iron,x+.63*r*Math.sin(i*.57),y+.63*r*Math.cos(i*.57),z-.028,.057*r,.18*r,.004,0,0,-i*.57)
+    add(g,new T.CircleGeometry(.82*r,28),0xffffff,x,y,z-.026,0,pi,0,1,1,1,dial)
+    ring(g,bronze,x,y,z-.024,.854*r,.077*r,'z',24)
+    const a=x==0?-.33:x<0?.47:1.04
+    const u=Math.sin(a)*r,v=Math.cos(a)*r
+    rod(g,red,.00165,[x+.21*u,y-.21*v,z-.0278],[x-.697*u,y+.697*v,z-.0278],5)
+    drum(g,black,x,y,z-.028,.097*r,.005,'z',10)
   }
   function spring(g,x,y,z,h,r=.048){
     drum(g,black,x,y,z,r*.72,h)
@@ -184,6 +228,14 @@ function makeVehicles(){
         // The axle follows the pedals. A slipping tyre trails its painted hub.
         part.rotation.x=-distance/r-(part.userData.hub?.rotation.x||0)
       }
+      for(const w of g.userData.loose||[]){
+        const slip=Math.min(1,Math.abs(w.userData.hub.rotation.x)/.85)
+        // As the witness marks separate, the sprung cotter backs out into
+        // its retainer, on the same angular datum as the painted axle.
+        const bolt=w.userData.pin
+        bolt.position.x=bolt.userData.seated+bolt.userData.sign*.021*slip
+        bolt.rotation.x=.74*slip
+      }
       g.userData.drive?.(distance)
       for(const {rotor,radius} of g.userData.pulleys||[])rotor.rotation.x=-distance/radius
     }
@@ -192,6 +244,7 @@ function makeVehicles(){
   }
   function ballast(g,x,y,z,w=.46,h=.31,d=.41){
     const l=g.userData.load;l.position.set(x,y,z);l.userData.anchor=l.position.clone()
+    l.userData.handle=side=>l.localToWorld(V(side*(w*.5+.048),.14,0))
     bevel(l,green,0,h/2,0,w,h,d,.018)
     for(let s of sides){
       box(l,bronze,s*w*.34,h*.5,0,.03,h+.009,d+.008)
@@ -199,6 +252,12 @@ function makeVehicles(){
       pipe(l,brass,.012,[[s*w*.5,.16,-.08],[s*(w*.5+.048),.14,-.07],[s*(w*.5+.048),.14,.07],[s*w*.5,.16,.08]],8)
     }
     for(let j=-1;j<=1;j++)box(l,brass,j*w*.15,h+.004,0,.036,.008,d*.48,0,.35)
+    // Recessed corner straps are riveted directly to the load. Shallow
+    // channels under the box carry the load instead of a floating centre.
+    for(const s of sides)for(const end of sides){
+      drum(l,brass,s*w*.34,h*.5,end*(d*.5+.009),.011,.012,'z',6)
+      drum(l,steel,s*(w*.5+.004),.16,end*.08,.022,.017,'x',8)
+    }
     bake(l)
   }
   function wheel(g,s,x,z,r,wide=false,mark=false){
@@ -251,6 +310,22 @@ function makeVehicles(){
     }
     if(mark){
       const chalk=w.userData.hub=center;
+      const pin=w.userData.pin=batch(center,'松退的开口销',s*(dr+.001),-hub*.643,0)
+      pin.userData.seated=pin.position.x;pin.userData.sign=s
+      ;(g.userData.loose??=[]).push(w)
+      drum(center,iron,s*(dr*.75+.015),-hub*.643,0,.019,.022,'x',10)
+      drum(pin,steel,-s*.023,0,0,.008,.066,'x',9)
+      drum(pin,brass,s*.008,0,0,.013,.012,'x',6)
+      ring(pin,bronze,s*.019,0,0,.009,.002,'z',10)
+      bake(pin)
+      // One spoke has a wear burr just inside the index paint. Opposite it
+      // a thin white guide crosses the rolled edge but never bridges the hub.
+      const rr=r-1.86*t
+      for(let j=-1;j<2;j++)box(w,0xc7bca3,s*(t*.519+.003),rr+j*.006,j*.001,.004,.007,.013)
+      if(!wide)for(let i=0;i<6;i++){
+        const a=.05*i-.125
+        box(center,i===2||i===3?black:0xa99574,s*(dr*.65+.011),hub*.885*Math.cos(a),hub*.885*Math.sin(a),.005,.009,.006,a)
+      }
       box(chalk,white,s*(dr+.018),hub*.53,0,.009,hub*.76,.014)
       box(chalk,white,s*(dr+.024),hub*.08,0,.009,hub*.38,.012);bake(chalk);
       g.userData.chalk??=[];g.userData.chalk.push(chalk)
@@ -462,6 +537,14 @@ function makeVehicles(){
       drum(g,iron,0,.532,z,.072,.152);seat(g,0,.571,z)
     }
     steering(g,0,.47,dz(-.705),.559)
+    // The steering shaft ends on the rack and two links join the kingpins.
+    const axZ=short?-1.206:-.737,axY=short?.254:.231
+    rod(g,iron,.019,[0,.447,dz(-.705)],[0,axY+.046,axZ])
+    drum(g,bronze,0,axY+.024,axZ,.063,.173,'x',14)
+    for(const s of sides){
+      rod(g,bronze,.012,[s*.054,axY+.068,axZ],[s*(short?.627:.423),axY+.031,axZ+.032])
+      drum(g,iron,s*(short?.627:.423),axY,axZ,.049,.069,'x',14)
+    }
   }
   function makeTub(){
     let g=chassis('01 · 浴缸车')
@@ -469,6 +552,27 @@ function makeVehicles(){
     bathtub(g);engine(g,0,.544,1.102)
     for(let s of sides){
       tank(g,s*.51,.454,.301,.093,.281)
+      // Strap the pressure bottle onto two saddles and return the front
+      // service tap to the manifold underneath the gunwale.
+      for(const z of [.202,.4]){
+        box(g,iron,s*.513,.346,z,.14,.039,.044)
+        drum(g,bronze,s*.533,.338,z,.017,.038,'y',6)
+      }
+      drum(g,brass,s*.512,.454,.101,.024,.028,'z',8)
+      badge(g,s*.326,.323,-.067,s)
+
+      // Hand-cut clips plumb the exhaust into the rear pressure jacket.
+      rod(g,bronze,.014,[s*.39,.784,.644],[s*.422,.795,.936])
+      rod(g,iron,.028,[s*.371,.778,.65],[s*.401,.784,.65])
+      // Screw-down inspection cover on the original bath chassis.
+      rod(g,iron,.016,[s*.371,.778,.715],[s*.313,.742,.671])
+      rod(g,iron,.016,[s*.371,.778,.548],[s*.324,.735,.499])
+      rod(g,bronze,.018,[s*.371,.778,.715],[s*.371,.778,.548])
+      for(const j of [-1,1]){
+        const z=.63+j*.079
+        drum(g,brass,s*.37,.778,z,.024,.051,'x',10)
+        drum(g,steel,s*.4,.778,z,.013,.02,'x',6)
+      }
       pipe(g,copper,.033,[[s*.348,.45,.85],[s*.378,.56,.835],[s*.469,1.118,1.145],[s*.491,1.16,1.232]])
       rod(g,steel,.044,[s*.482,1.149,1.197],[s*.491,1.16,1.232])
       rod(g,black,.033,[s*.491,1.16,1.232],[s*.492,1.161,1.235])
@@ -517,13 +621,51 @@ function makeVehicles(){
     bake(shoe)
     drum(g,iron,axleX,axleY,rimZ-.102,.023,.061,'z')
     drum(g,brass,axleX,axleY,rimZ-.074,.027,.013,'z',8)
+    // Hydraulic brake with a real clevis. The slave piston ends on the
+    // tread; the moving pedal drives a telescoping actuator on its carriage.
+    // Guide rods, not a free-floating hose, carry the 361 mm relocation.
+    const foot=V(s*.049,-.091,.121),boss=V(s*.049,-.041,.235)
+    const piston=batch(journal,'刹杆推芯'),cylinder=batch(journal,'制动泵')
+    drum(piston,steel,0,.038,0,.008,.076)
+    drum(piston,bronze,0,0,0,.016,.041,'x',10)
+    drum(cylinder,iron,0,.043,0,.018,.086)
+    for(const t of [.011,.079])drum(cylinder,brass,0,t,0,.021,.012,'y',10)
+    bake(piston);bake(cylinder)
+    const fork=batch(b,'回力叉')
+    rod(fork,steel,.013,[-s*.025,-.091,.121],foot.toArray(),8)
+    drum(fork,bronze,s*.033,-.091,.121,.019,.013,'x',8)
+    bake(fork)
+    const anchor=batch(journal,'制动泵铰座')
+    rod(anchor,iron,.015,[s*.02,0,0],[s*.032,.013,.232])
+    rod(anchor,bronze,.014,[s*.032,.013,.232],boss.toArray())
+    drum(anchor,iron,...boss.toArray(),.022,.046,'x',10)
+    pipe(anchor,copper,.007,[[s*.04,0,.032],[s*.043,.04,.082],[s*.036,.045,.192],boss.toArray()],8)
+    bake(anchor)
+    cylinder.position.copy(boss)
+    const run=V()
+    function plunger(){
+      piston.position.copy(foot).applyQuaternion(b.quaternion)
+      run.subVectors(boss,piston.position).normalize()
+      piston.quaternion.setFromUnitVectors(axisY,run)
+      cylinder.quaternion.setFromUnitVectors(axisY,run.negate())
+    }
+    plunger()
     rod(g,iron,.018,[s*x,y,z],[axleX,axleY,rimZ-.12])
     pipe(g,copper,.009,[[s*x,y-.044,z+.046],[s*(x+.029),y-.035,z+.097],[axleX,axleY-.038,rimZ-.152],[axleX,axleY,rimZ-.121]],9)
-    const link={journal,arm:b,shoe,rimZ,side:s,
+    for(const dz of [-.124,-.091])drum(g,bronze,axleX,axleY,rimZ+dz,.025,.01,'z',8)
+    if(chair){
+      const collar=batch(journal,'滑阀')
+      drum(collar,bronze,0,0,0,.034,.093,'y',12)
+      bake(collar)
+      rod(g,bronze,.01,[x,.36,z],[x,.807,z])
+      rod(g,copper,.01,[x,.363,z],[x,y-.044,z+.046])
+    }
+    const link={journal,arm:b,shoe,rimZ,side:s,piston,cylinder,
       pad:()=>b.localToWorld(V(s*.129,.252,-.182)),
       stroke(t){
         b.rotation.x=-(chair?.62:.61)*t
         shoe.position.z=rimZ-.05+.03*t
+        plunger()
       }}
     const links=g.userData.brakes??=[]
     links.push(link)
@@ -535,7 +677,13 @@ function makeVehicles(){
     const g=chassis('02 · 低刹轮椅车')
     axle(g,.579,.539,.512,true)
     wheel(g,0,0,-.927,.282)
-    box(g,green,0,.341,-.04,.579,.101,1.253)
+    // A metal saddle joins the floor to the rails. The light stripe
+    // follows the returned flange, not a painted rectangle over the frame.
+    bevel(g,green,0,.341,-.04,.579,.101,1.253,.019)
+    for(const s of sides){
+      rod(g,bronze,.007,[s*.315,.361,-.56],[s*.315,.361,.339],6)
+      rod(g,iron,.022,[s*.241,.438,.214],[s*.241,.552,.373])
+    }
     box(g,green,0,.635,.412,.583,.183,.547)
     engine(g,0,.61,.921)
     // Fabricated yoke and enclosed rack spanning the two suspended fork legs.
@@ -553,6 +701,20 @@ function makeVehicles(){
       pipe(g,black,.008,[[s*.238,.776,-.882],[s*.187,.638,-.833],[s*.236,.402,-.609],[s*.28,.326,-.281],[s*.308,.374,.285]],12)
       drum(g,bronze,s*.12,.701,-.927,.041,.067,'y',6)
       drum(g,iron,s*.12,.282,-.927,.066,.056,'x',12)
+      for(const h of [.384,.652]){
+        drum(g,bronze,s*.12,h,-.926,.036,.028,'y',12)
+        drum(g,steel,s*.12,h+.013,-.926,.038,.007,'y',12)
+      }
+      // Front fork return stays and the reservoir shut-off on each side.
+      rod(g,iron,.016,[s*.117,.679,-.927],[s*.254,.411,-.581])
+      badge(g,s*.316,.389,-.203,s,.93)
+      drum(g,brass,s*.471,.651,.119,.027,.068,'x',10)
+      ring(g,bronze,s*.51,.651,.119,.048,.006,'x',18)
+      for(let n=0;n<3;n++){
+        const a=tau*n/3
+        rod(g,bronze,.005,[s*.51,.651,.119],[s*.51,.651+.048*Math.cos(a),.119+.048*Math.sin(a)],6)
+      }
+      drum(g,steel,s*.508,.651,.119,.013,.021,'x',6)
       drum(g,steel,s*.156,.282,-.927,.032,.034,'x',6)
       rod(g,steel,.013,[s*.118,.282,-.929],[s*.131,.355,-1.019])
       drum(g,bronze,s*.127,.355,-1.019,.022,.023,'x',6)
@@ -570,8 +732,16 @@ function makeVehicles(){
       cog(g,s*.357,.512,.539,.133,iron,22)
       drum(g,bronze,s*.437,.512,.539,.086,.071,'x',16)
       drum(g,steel,s*.476,.512,.539,.053,.041,'x',8)
+      // Box the exposed final drive. A double plate holds the intermediate
+      // shaft; the slanted case spans both centres, not just the lower edge.
+      rod(g,iron,.046,[s*.321,.346,.286],[s*.321,.512,.539],10)
+      drum(g,bronze,s*.322,.346,.286,.043,.094,'x',14)
       rod(g,bronze,.011,[s*.381,.31,.286],[s*.378,.403,.538],8)
       rod(g,steel,.027,[s*.39,.517,.543],[s*.241,.606,.928])
+      // The hydraulic lines terminate in threaded ferrules instead of
+      // disappearing into thin air beside the reservoir and hand grip.
+      for(let p of [[s*.303,1.03,.19],[s*.342,.356,.286],[s*.252,.763,-.894],[s*.381,.813,.12]])drum(g,bronze,...p,.021,.039,'y',6)
+      rod(g,bronze,.012,[s*.342,.356,.286],[s*.302,.344,.227])
       drum(g,brass,s*.252,.742,-.894,.027,.063)
       rod(g,bronze,.014,[s*.252,.762,-.894],[s*.252,.823,-.720])
       rod(g,tyre,.022,[s*.252,.811,-.742],[s*.252,.845,-.617])
@@ -601,6 +771,18 @@ function makeVehicles(){
       for(let i=-3;i<=3;i++)box(g,steel,s*.147,.38,-.717+i*.032,.13,.008,.008)
     }
     ballast(g,0,.932,-.573,.49,.249,.196)
+    // Detachable testing saddle clips onto the two fork struts. The lap
+    // still has room to move. It leaves with the box after the brake test.
+    const saddle=batch(g.userData.load,'配重快扣托架')
+    for(const s of sides){
+      const u=s*.225
+      rod(saddle,iron,.011,[u,-.011,-.085],[s*.151,-.251,-.262])
+      rod(saddle,bronze,.011,[u,-.011,.084],[s*.279,-.516,.023])
+      rod(saddle,iron,.014,[u,-.011,-.103],[u,-.011,.103])
+      drum(saddle,steel,s*.151,-.251,-.262,.027,.055,'x',8)
+      drum(saddle,bronze,s*.279,-.516,.023,.026,.056,'x',8)
+    }
+    bake(saddle)
     return bake(g)
   }
   function doorBed(g,w,d,y,z){
@@ -657,7 +839,19 @@ function makeVehicles(){
       drum(g,iron,x,.61,z,.046,.229);drum(g,bronze,x,.507,z,.095,.027)
       seat(g,x,.711,z)
       tank(g,s*.427,.691,.896,.09,.331,true)
+      drum(g,iron,s*.427,.518,.896,.106,.042,'y',18)
+      rod(g,iron,.016,[s*.429,.716,.892],[s*.414,.518,.759])
+      rod(g,copper,.012,[s*.427,.846,.895],[s*.421,.861,.952])
+      drum(g,bronze,s*.427,.87,.894,.037,.049,'y',12)
+      badge(g,s*.753,.431,.188,s,.84)
+      // Handholds are leather-wrapped over a steel tube. The knurled
+      // end collars keep fingers out of the pivot on the rear upright.
+      for(let x of [.172,.558])drum(g,bronze,s*x,.902,1.14,.035,.014,'x',14)
+      rod(g,bronze,.012,[s*.544,.492,1.084],[s*.62,.776,1.074])
+      rod(g,green,.029,[s*.592,.507,.959],[s*.62,.518,.986])
       rod(g,bronze,.018,[s*.427,.886,.895],[s*.216,.729,.955])
+      pipe(g,copper,.011,[[s*.419,.86,.952],[s*.399,.908,1.008],[s*.332,.925,.991],[s*.191,.837,.956]],8)
+      drum(g,brass,s*.412,.87,.946,.018,.031,'z',8)
       rod(g,iron,.027,[s*.62,.485,.94],[s*.62,.902,1.14])
       drum(g,brass,s*.62,.902,1.14,.039,.063,'x')
       rod(g,leather,.032,[s*.161,.902,1.14],[s*.572,.902,1.14])
@@ -667,14 +861,42 @@ function makeVehicles(){
       const arm=batch(g,'划杆',s*.617,.54,pivot)
       rod(arm,steel,.024,[0,0,0],[-s*.029,.468,-.128])
       ball(arm,wood,-s*.029,.468,-.128,.043)
-      for(let h of [.102,.142])drum(arm,bronze,0,h,0,.018,.068,'x',10)
+      // The diagonal lever used to miss the upper hole by 39 mm. A forked
+      // heel ties both sockets into the rocker. Only the selected pin moves.
+      for(const h of [.102,.142]){
+        const z=-.128*h/.468
+        rod(arm,iron,.018,[-s*.029*h/.468,h,z],[0,h,0],8)
+        drum(arm,bronze,0,h,0,.018,.049,'x',12)
+        drum(arm,black,s*.025,h,0,.009,.003,'x',8)
+      }
+      rod(arm,iron,.011,[0,.102,0],[0,.142,0],8)
+      const pin=batch(arm,'调孔轴销',0,.142,0)
+      drum(pin,steel,s*.016,0,0,.008,.096,'x',8)
+      drum(pin,brass,-s*.031,0,0,.015,.011,'x',6)
+      drum(pin,iron,s*.066,0,0,.012,.01,'x',6)
+      bake(pin)
       drum(arm,brass,0,0,0,.037,.087,'x',12);bake(arm)
       drum(g,iron,s*.617,.54,pivot,.047,.059,'x',12)
       box(g,iron,s*.617,.519,pivot,.052,.09,.061)
       const crank=batch(g,'偏心曲柄',s*.617,shaftY,shaftZ)
       cog(crank,0,0,0,.065,bronze,14)
       drum(crank,brass,0,.038,0,.015,.095,'x',8);bake(crank)
-      box(g,iron,s*.617,.539,shaftZ,.064,.114,.049)
+      // Bearing on the inboard side leaves the crank free to rotate.
+      // The screened reduction chain runs in a diagonal sleeve below deck
+      // and terminates on the rear axle, ahead of the line of the tyre.
+      box(g,iron,s*.558,.532,shaftZ,.054,.109,.084)
+      drum(g,bronze,s*.559,.575,shaftZ,.038,.052,'x',16)
+      drum(g,steel,s*.553,.575,shaftZ,.016,.144,'x',14)
+      const tunnel=(x,a,b)=>rod(g,green,.039,[s*x,...a],[s*x,...b],10)
+      tunnel(.49,[.575,shaftZ],[.184,.81])
+      for(const [y,d,r] of [[.575,shaftZ,.065],[.184,.81,.043]]){
+        drum(g,iron,s*.489,y,d,r,.053,'x',18)
+        drum(g,bronze,s*.513,y,d,r*.81,.013,'x',14)
+        drum(g,steel,s*.523,y,d,.014,.015,'x',6)
+      }
+      const exit=shaftZ+(.81-shaftZ)*.22
+      box(g,iron,s*.49,.498,exit,.102,.027,.149)
+      for(const j of sides)drum(g,bronze,s*.452,.513,exit+j*.061,.009,.012,'y',6)
       const length=Math.hypot(shaftZ-pivot,.54+.142-shaftY)
       const bar=batch(g,'连杆')
       rod(bar,copper,.013,[0,0,0],[0,0,length])
@@ -683,10 +905,11 @@ function makeVehicles(){
         drum(bar,steel,s*.013,0,d,.014,.027,'x',6)
       }
       bake(bar)
-      links.push({s,arm,crank,bar,length,handle:()=>arm.localToWorld(V(-s*.029,.468,-.128)),
+      links.push({s,arm,crank,bar,pin,length,handle:()=>arm.localToWorld(V(-s*.029,.468,-.128)),
         move(distance,fit){
           const phase=-distance/(.184*3)*(s===1?1:1+.19*(1-fit))
           const r=.142-(s===1?0:.04*(1-fit))
+          pin.position.y=r
           crank.rotation.x=phase
           const y=shaftY+.038*Math.cos(phase)-.54,d=shaftZ+.038*Math.sin(phase)-pivot
           const radius=Math.hypot(y,d)
@@ -768,6 +991,15 @@ function makeVehicles(){
       spring(g,s*.388,.608,1.087,.244)
       cog(g,s*.569,.418,.711,.145,bronze)
       rod(g,steel,.029,[s*.311,.86,1.391],[s*.602,1.24,1.706])
+      // Relief run between the recovered cylinder and the engine.
+      pipe(g,copper,.014,[[s*.514,.981,1.19],[s*.491,1.041,1.273],[s*.394,1.037,1.349],[s*.289,.792,1.372],[s*.18,.768,1.328]],12)
+      for(const k of [-1,1]){
+        drum(g,bronze,s*.514,.762+k*.199,1.19,.034,.031,'y',8)
+        rod(g,iron,.017,[s*.521,.843,1.192+k*.088],[s*.324,.799,1.108+k*.165])
+      }
+      // Lower fork of the wheel-chair joins the upper bed with a diagonal.
+      rod(g,bronze,.029,[s*.456,.437,.821],[s*.302,.829,1.039])
+      for(const h of [.463,.796])drum(g,brass,s*(h>.6?.329:.44),h,h>.6?1.027:.831,.042,.066,'x',8)
       rod(g,tyre,.037,[s*.566,1.197,1.666],[s*.655,1.29,1.763])
       // Hand rails and trailing bar.
       rod(g,iron,.034,[s*.471,.411,1.265],[s*.668,.75,1.611])
@@ -775,6 +1007,20 @@ function makeVehicles(){
     }
     rod(g,wood,.041,[-.912,.819,1.753],[.912,.819,1.753])
     bathtub(g,-1.173,true)
+    // The salvaged doors were 38.5 mm above the side rails. Tie the
+    // cross-members into the frame, including the rear brake bearings.
+    for(const s of sides){
+      for(const t of [-.493,.031,.453]){
+        box(g,iron,s*.452,.497,t,.14,.05,.103)
+        drum(g,bronze,s*.525,.488,t,.024,.047,'x',6)
+      }
+      rod(g,green,.034,[s*.444,.422,.299],[s*.939,.538,.336])
+      rod(g,bronze,.023,[s*.44,.402,.621],[s*.903,.538,.336])
+      rod(g,iron,.032,[s*.42,.433,1.185],[s*.514,.608,1.19])
+      rod(g,iron,.022,[s*.298,.784,1.192],[s*.514,.845,1.19])
+      rod(g,iron,.029,[s*.45,.416,.711],[s*.567,.418,.711])
+      drum(g,brass,s*.454,.416,.711,.042,.06,'x',10)
+    }
     doorBed(g,1.953,1.34,.568,.037)
     seat(g,0,.866,1.056,true)
     bevel(g,green,0,.795,1.068,.722,.129,.731,.021)
@@ -820,6 +1066,14 @@ function makeVehicles(){
     turn(bronze,[[.318,.943],[.32,.93],[.431,.93],[.447,.939],[.449,.985],[.441,1.001],[.318,1.001],[.313,.994],[.318,.943]])
     turn(iron,[[.003,.898],[.184,.898],[.2,.946],[.204,.976],[.199,.998],[.18,1.004],[.003,1.004]])
     for(let r of [.136,.188,.33,.403])ring(g,r<.2?bronze:edge,0,1.003,0,r,.004,'y',40)
+    // The actual flyweight cage is visible through the six recessed bays.
+    for(let j=0;j<18;j++){
+      const a=tau*j/18,s=Math.sin(a),c=Math.cos(a)
+      box(g,j%3?bronze:iron,s*.311,.469,c*.311,.014,.131,.046,0,a)
+      drum(g,brass,s*.3,.549,c*.3,.012,.022,'y',6)
+      drum(g,dark,s*.233,.883,c*.233,.016,.08,'y',8)
+    }
+    for(const r of [.268,.303,.342])ring(g,r===.303?brass:oxide,0,.856,0,r,.007,'y',40)
     for(let j=0;j<48;j++){
       const a=j*tau/48,s=Math.sin(a),c=Math.cos(a)
       const at=(r,h,u=0)=>[s*r+c*u,h,c*r-s*u]
@@ -883,10 +1137,11 @@ function makeVehicles(){
       for(const [y,r,front,c] of [[.233,.062,.413,dark],[.233,.057,.419,bronze],[.233,.037,.42,dark],[.233,.025,.421,0x11100e],[.734,.041,.417,dark],[.734,.036,.428,bronze],[.734,.03,.429,0xc8b389]]){
         rod(g,c,r,p(.399,y),p(front,y),20)
       }
+      add(g,new T.CircleGeometry(.029,24),0xffffff,...p(.4295,.734),0,t,0,1,1,1,dial)
       for(let j=0;j<8;j++){
         const angle=j*pi/4,up=Math.cos(angle),side=Math.sin(angle)
         rod(g,black,.0043,p(.417,.233+.047*up,.047*side),p(.421,.233+.047*up,.047*side),6)
-        if(j!==4)rod(g,iron,.0014,p(.43,.734+.022*up,.022*side),p(.43,.734+.027*up,.027*side),5)
+
       }
       rod(g,black,.0025,p(.431,.729,-.004),p(.431,.751,.012),6)
       rod(g,bronze,.009,p(.414,.681),p(.414,.707))

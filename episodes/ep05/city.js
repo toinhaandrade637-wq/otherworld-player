@@ -615,7 +615,41 @@ function makeCity(scene,road){
  }
  ridge(213,58,.2);ridge(293,93,1.77);
  const ridgeSeed=seed05;ridge(389,131,3.62);seed05=ridgeSeed;
- block(g,'paint',0,-32,0,1400,.8,1400);
+ // The old painted base sat below every arch. An open lock now reaches the
+ // lower pipe galleries while all seven quay decks remain above it.
+ const waterLevel=-18.65;
+ const canal=new T.Mesh(new T.PlaneGeometry(1400,1400),new T.MeshStandardMaterial({
+   color:0x17515b,roughness:.24,metalness:.22,side:T.FrontSide}));
+ canal.position.y=waterLevel;canal.rotation.x=-Math.PI/2;canal.receiveShadow=true;
+ canal.userData.canal=true;canal.name='下层水闸 · 运河';scene.add(canal);
+ const lock=sector();
+ // Scale cues at the wet line. Keep the dark apron low so no window is capped.
+ for(const [x,z,w,d] of [[-14,65,47,18],[-18,38,24,21],[7,35,14,16],[43,22,25,20],[64,39,15,13],[-5,-24,16,13],[46,-24,17,13]]){
+  block(lock,'paint',x,waterLevel+.023,z,w+.23,.83,d+.23);
+  block(lock,'gunmetal',x,waterLevel+.458,z,w+.38,.13,d+.38);
+  const edge=z+d/2;
+  for(let side of [-1,1]){
+   const a=x+side*(w*.5-1.2);
+   for(let dx of [-.43,0,.43]){
+    cyl05(lock,'oilwood',a+dx,waterLevel-1.1,edge+1.38,.218,5.8,'',10);
+    for(let h of [.49,1.54,1.72])cyl05(lock,'iron',a+dx,waterLevel+h,edge+1.38,.24,.115,'',12)
+   }
+   block(lock,'gunmetal',a,waterLevel+1.89,edge+1.38,1.37,.15,.54);
+   for(let h of [.5,1.47])beam05(lock,'iron',V(a,waterLevel+h,edge),V(a,waterLevel+h,edge+1.48),.16,.23);
+   tor05(lock,'black',a,waterLevel+.79,edge+1.73,.46,.134,24,8);
+   for(let s of [-1,1])beam05(lock,'antique',V(a+s*.25,waterLevel+1.2,edge+1.7),V(a+s*.42,waterLevel+1.9,edge+1.49),.046);
+   if(side===1){
+    cyl05(lock,'iron',a,waterLevel+2.22,edge+1.4,.123,.57);
+    cyl05(lock,'hot',a,waterLevel+2.6,edge+1.4,.136,.3);
+    for(let h of [2.45,2.77])cyl05(lock,'antique',a,waterLevel+h,edge+1.4,.199,.075);
+   }else{
+    block(lock,'line',a,waterLevel+1.11,edge+1.98,.19,2.38,.042);
+    for(let j=0;j<=23;j++)block(lock,'black',a-.025,waterLevel+j*.1,edge+2.005,j%5?.058:.135,.031,.019);
+    for(let h of [.67,1.87])block(lock,'iron',a,waterLevel+h,edge+1.68,.099,.08,.61)
+   }
+  }
+ }
+
  for(let p of all)if(p.children.length)scene.add(finishStatic(p));
  let tex=document.createElement('canvas');tex.width=tex.height=128;let c=tex.getContext('2d'),gr=c.createRadialGradient(64,64,0,64,64,64);
  for(let [s,a] of [[0,.82],[.33,.59],[.72,.13],[1,0]])gr.addColorStop(s,'rgba(255,255,255,'+a+')');

@@ -4,22 +4,22 @@
   "coverage": "Sampled contact with the workshop, fixed race deck, fully open and closed leaves, load apron, tower ramps, floor and socket housing. Excludes people, loose props, city, other cars, changing bridge angles and moving machinery. Not continuous collision detection.",
   "frames": 6241,
   "vehiclePoses": 16982,
-  "staticFaces": 497685,
-  "narrowPhaseTests": 12225661,
+  "staticFaces": 522917,
+  "narrowPhaseTests": 12208097,
   "intersections": 0,
   "unsupported": 0,
   "runs": {
     "main": {
       "frames": 6140,
       "vehiclePoses": 16780,
-      "narrowPhaseTests": 11922473,
+      "narrowPhaseTests": 11903394,
       "intersections": 0,
       "unsupported": 0
     },
     "epilogue": {
       "frames": 101,
       "vehiclePoses": 202,
-      "narrowPhaseTests": 303188,
+      "narrowPhaseTests": 304703,
       "intersections": 0,
       "unsupported": 0
     }

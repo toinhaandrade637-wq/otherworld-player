@@ -428,7 +428,13 @@ function makeWorkshop(){
       box(s,skin,u,v,d,cw-.012,ch-.014,.081);
       box(s,A,u,v+.022,d+.053,cw*.49,ch*.37,.029);
       box(s,shade>.8?K:L,u,v+.029,d+.07,cw*.33,ch*.147,.008);
-      box(s,M,u,v-.044,d+.077,cw*.28,.028,.06)
+      // Cast pull with two through-fasteners. Open drawers reveal the
+      // recessed floor and the guides below it, not a floating wooden face.
+      box(s,M,u,v-.044,d+.106,cw*.28,.028,.042);
+      for(const sign of [-1,1])box(s,A,u+sign*cw*.117,v-.044,d+.069,.025,.035,.064);
+      if(d>.34){
+        for(const sign of [-1,1])box(s,I,u+sign*cw*.358,v-ch*.434,(d+.27)*.5,.037,.033,d-.25);
+      }
     }
   }
   function keg(a,x,y,z,r,h,m){
@@ -507,6 +513,18 @@ function makeWorkshop(){
     axial(p,C,0,-drop,0,.089,r*2.03,8).rotation.set(0,0,pi/2);
     const hook=mesh(p,B,geo('hook',()=>new T.TorusGeometry(.17,.041,4,10,pi*1.62)),0,-drop-.236,0);
     hook.rotation.z=pi*.46;
+    // The crosshead, swivel and safety latch connect the lower hook back to
+    // both falls. The former ring was separated from the winding drum.
+    cyl(p,M,0,-drop-.077,0,.062,.153,10);
+    cyl(p,A,0,-drop-.099,0,.078,.036,10);
+    bar(p,C,[.016,-drop-.071,0],[.169,-drop-.206,0],.023,.026);
+    axial(p,M,.028,-drop-.112,0,.025,.126,8);
+    for(const s of [-1,1]){
+      const u=s*r*.94;
+      cyl(p,M,u,-drop+.073,0,.052,.136,8);
+      axial(p,A,u,-drop,0,.073,.22,10);
+      axial(p,M,u,-drop,.114,.041,.044,6);
+    }
   }
   for(const s of [-1,1]){
     const aisle=group(hall,s*5.67,0,-.83,-s*pi/2);
@@ -525,7 +543,21 @@ function makeWorkshop(){
       }
       for(let k=0;k<3;k++){
         const dx=u+.08+k*1.06;
-        wheel(aisle,dx,2.52,.34,.29+rnd()*.15,6,k===1?C:I,.23,rnd());
+        const r=.29+rnd()*.15;
+        // A pegged backboard keeps the axle on the shelf centreline.
+        // Stagger adjacent stock and alternate the type of fitting.
+        const h=2.52+(k===1?.029:-.025);
+        wheel(aisle,dx,h,.34,r,6,k===1?C:I,.23,rnd());
+        axial(aisle,M,dx,h,.106,.041,.682,9);
+        axial(aisle,A,dx,h,.452,.059,.042,8);
+        axial(aisle,M,dx,h,.478,.034,.036,6);
+        box(aisle,O,dx,h,-.086,.225,.284,.103);
+        if((j+k+(s===1?1:0))%3===0){
+          // A short wrapped belt hangs from the stock wheel, both ends
+          // draping toward the lip of the shelf.
+          for(const side of [-1,1])bar(aisle,H,[dx+r*side*.923,h,.352],[dx+r*side*.86,1.807,.328],.027,.066);
+          box(aisle,M,dx,1.797,.332,1.831*r,.05,.076);
+        }
         bar(aisle,B,[dx-.25,1.37,.04],[dx+.29,1.37,.04],.12);
         crate(aisle,dx,3.29,.01,.61+rnd()*.39,.31+rnd()*.44,.55)
       }
@@ -535,7 +567,12 @@ function makeWorkshop(){
       box(aisle,I,u+1.1,6.48,.21,.16,.15,1.27);
       wheel(aisle,u-1.63,5.08,.33,.81+rnd()*.29,8,j%2===0?B:I,.176,rnd());
       axial(aisle,C,u-1.63,5.08,-.42,.16,1.59);
-      if(j!==1)wheel(aisle,u-.09,5.99,.17,.55,6,C);
+      if(j!==1){
+        wheel(aisle,u-.09,5.99,.17,.55,6,C);
+        axial(aisle,I,u-.09,5.99,-.163,.088,1.12,10);
+        axial(aisle,B,u-.09,5.99,.344,.099,.051,8);
+        bar(aisle,M,[u-.09,5.99,-.36],[u-.09,6.31,-.36],.131,.114);
+      }
     }
     const rr=s===-1?2.89:1.84,zz=s===-1?2.16:-5.6;
     gearSet(hall,s*5.85,rr+.12,zz,rr,32);
@@ -906,7 +943,29 @@ function makeWorkshop(){
   for(let i=0;i<3;i++){
     const r=.62-.092*i,x=-3.57+.278*i,y=4.75+.15*i,z=-3.43+i*1.17;
     wheel(hall,x,y,z,r,7,[M,B,H][i],.24,i*.16).rotation.y=i*.39;
-    bar(hall,I,[x,y+r,z],[-4.42,6.16,z],.032)
+    bar(hall,I,[x,y+r,z],[-4.42,6.16,z],.032);
+    // The y-centre is suspended from the overhanging pipe bracket, not a
+    // loose length of wire ending in front of the gallery fascia.
+    bar(hall,M,[-4.41,6.16,z],[-5.45,6.32,z],.133,.098);
+    bar(hall,A,[-4.41,6.16,z],[-4.41,6.4,z],.071,.073);
+    axial(hall,A,x,y+r,z,.047,.157,8);
+  }
+
+  // Winding block riding the long rail above the suspended chassis.
+  // The slings meet the load at four forged eyes through the chassis rails.
+  for(const s of [-1,1]){
+    axial(hall,M,2.6,10.53,-1.65+s*.331,.179,.469,12).rotation.set(0,0,pi/2);
+    bar(hall,A,[2.6,10.57,-1.65+s*.322],[2.6,10.27,-1.65],.108,.122);
+    for(const t of [-1,1]){
+      axial(trolley,A,s*.7,.081,t*.51,.076,.144,10);
+      axial(trolley,M,s*.7,.081,t*.59,.041,.049,6);
+      bar(hall,A,[2.6+s*.318,8.54,-1.65+t*.19],[2.6,8.95,-1.65],.064);
+    }
+  }
+  axial(hall,A,2.6,9.982,-1.65,.277,.421,16);
+  for(const s of [-1,1]){
+    axial(hall,M,2.6,9.982,-1.65+s*.231,.303,.044,16);
+    bar(hall,M,[2.6+s*.252,9.96,-1.65],[2.6+s*.296,8.54,-1.65],.04,.093)
   }
 
   // Workshop galleries at human scale behind the three coach bays.
@@ -1065,6 +1124,10 @@ function makeWorkshop(){
     box(a,A,0,.618,0,1.232,.049,.84);
     for(const s of [-1,1]){
       axial(a,M,s*.42,.252,0,.071,1.13,8);
+      for(const sign of [-1,1]){
+        box(a,I,s*.42,.369,sign*.341,.117,.206,.083);
+        axial(a,A,s*.42,.252,sign*.338,.09,.115,8);
+      }
       for(const j of [-1,1])wheel(a,s*.42,.253,j*.46,.248,7,M,.25);
     }
     for(const i of [-1,0,1]){
@@ -1099,10 +1162,19 @@ function makeWorkshop(){
           const u=.94+i*.69;
           const d=group(p,u,topY,.015,.028);
           axial(d,i===1?H:M,0,.232,0,.217,.439,9);
-          axial(d,A,0,.232,.225,.147,.041,10)
+          axial(d,A,0,.232,.225,.147,.041,10);
+          // Turned bobbins on a continuous shelf with twin support knees.
+          box(d,M,0,-.008,-.36,.704,.069,1.322);
+          bar(d,A,[0,-.013,.108],[0,-.473,-.68],.067);
+          box(d,I,0,-.24,-.68,.093,.54,.098);
+          axial(d,O,0,.232,-.324,.053,.67,8);
+          axial(d,M,0,.232,.251,.052,.063,8)
         }
       }else{
         pump(p,2.89,0,.62,.382,2.01,s===1?C:P);
+      }
+      if(j%2===0){
+        for(const u of [.94,2.32])bar(p,M,[u,2.755,-.668],[u,2.755,-1.398],.081,.141);
       }
       box(p,O,0,1.707,-1.42,7.88,3.44,.147);
       for(const y of [.42,2.816,3.446])box(p,M,0,y,-1.219,7.87,.131,.277);
@@ -1143,7 +1215,14 @@ function makeWorkshop(){
     const x=3.65+.21*Math.sin(i*.91);
     const p=group(hall,x,0,-1.26+i*.533,.16*i);
     const r=.525+.142*rnd();
-    const wheelGroup=wheel(p,0,r,0,r,9,i%2?M:A,.13,i*.156);
+    // Retainer pegs hold the leaning wheel stock. Break up the identical
+    // row with a different count and contrasting locking ferrules.
+    const wheelGroup=wheel(p,0,r,0,r,7+i%3,i%2?M:A,.13,i*.156);
+    for(const k of [-1,1]){
+      box(p,M,k*.288,.053,0,.104,.098,.412);
+      box(p,O,k*.288,.158,-.167,.087,.267,.068);
+      box(p,A,k*.288,.23,-.167,.098,.053,.091);
+    }
     wheelGroup.rotation.x=.113;
   }
   for(const s of [-1,1]){

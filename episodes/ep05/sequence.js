@@ -60,6 +60,7 @@ const shots05=[
  ['final','运行灯与白漆线',[20.85,9.32,-112.14],[20.82,9.15,-115.8],74,22,1],
  ['mark','主轴刻度',[20.7,11.21,-113.65],[20.6,11.17,-118],36,22,1],
  ['after','留下的低刹',[28.24,1.56,-67.07],[26.17,.61,-66.77],44,23,.84],
+ ['quay','水闸回廊',[37,-14.8,68],[0,-10.7,34],48,8,.58],
  ['plan','全域俯瞰',[-15,312,-18],[-15,0,-24],52,17,1]
 ];
 function stage05(scene){
@@ -166,7 +167,7 @@ function stage05(scene){
   tower.shaft.rotation.y=k<22?.52:win?.52-Math.max(0,f-.2)*Math.PI*2:.52-.43*smooth(f);
   tower.lamp.material.emissive.setHex(win&&k===22&&f>=1?0x64ff86:0);tower.lamp.material.emissiveIntensity=2.5;
   for(let o of [baton,combo,...cars,...actors,...materials,guard,hitch,carry,shoulderBar,kneePad,press])o.visible=false;
-  pose(6,k<17?V(-72.7,.026,-28.7):V(25.69,.045,-67.31),k<17?.89:1.31);
+  pose(6,k<17?V(-72.31,.026,-28.7):V(25.69,.045,-67.31),k<17?.89:1.31);
   let routeD=[],handDistance=null,holder=null;
   cars[1].userData.fit(k<5?0:k===5?smooth(f*2.4):1);
   cars[2].userData.fit?.(k<5?0:k===5?smooth((f-.36)*2.1):1);
@@ -180,23 +181,49 @@ function stage05(scene){
    if(k<=3){
     let part=materials[i],has=(parts&(1<<i))!==0;
     let base=V(-75+(i-1)*1.5,.026,-31.5);
-    if(k===1)base.z+=29*w;
-    if(k===2||k===3){let q=k===2?w:1;base.z=lerp(-2.5,30.93,q);base.x=lerp(base.x,x,smooth((q-.39)/.29))}
+    // Different teams cross the arch a fraction apart. The first part
+    // of the shop beat belongs to lifting, before the walk to the benches.
+    const queue=[.21,-.34,.51][i]
+    const travel=k===1?smooth((f-.025*i)/.945):k===2?smooth((f-.15)/.85):0;
+    if(k===1)base.z+=(29+queue)*travel;
+    if(k===2||k===3){let q=k===2?travel:1;base.z=lerp(-2.5+queue,30.93,q);base.x=lerp(base.x,x,smooth((q-.39)/.29))}
     for(let j=0;j<2;j++){
       let p=base.clone();p.x+=(j-.5)*.72;p.z+=j*.71;
       // Both partners turn in to lift the same part before leaving the racks.
-      const grip=k===2&&has?smooth(f/.105):k===3&&has?1-smooth(f/.13):0;
+      const grip=k===2&&has?smooth(f/.053):k===3&&has?1-smooth((f-.16)/.17):0;
+      const open=smooth((f-.164)/.305)
       p.z+=.71*(1-j)*grip;
-      if(k===3){p.x=lerp(p.x,x+(j-.5)*3.64,smooth(f*3));p.z=lerp(p.z,33.2-seats[i][j][2],smooth(f*3))}
-      const angle=k===3?PI+(j?-1:1)*(PI-1.31)*smooth(f*3):PI;
-      pose(i*2+j,p,angle,k===1||k===2?'walk':'stand',w*98+j*2);
-      if(k===1||k===2)actors[2*i+j].userData.transition('stand',1-smooth(Math.min(f,1-f)/.08))
+      if(k===3){p.x=lerp(p.x,x+(j-.5)*3.64,open);p.z=lerp(p.z,33.2-seats[i][j][2],open)}
+      const id=2*i+j;
+      // Split the pairs in the circular gate, without stepping off their
+      // preparation marks. Blend to the aisle axes before the arch.
+      const stagger=k===0?1:k===1?1-smooth(f/.29):0
+      p.x+=(j?.069:-.069)*stagger;
+      p.z+=[.043,-.063,-.052,.063,-.051,.042][id]*stagger;
+      const opening=[.51,.65,.38,.27,.31,-.044][id];
+      const looking=[-.58,-.36,.19,-.13,.53,.36][id];
+      const rack=k===1?smooth((f-.81)/.19):k===2?1-grip:0;
+      let angle=k===3?PI+(j?-1:1)*(PI-1.31)*open:PI+(k===0?opening:k===1?opening*(1-smooth(f/.13)):0)+looking*rack;
+      const phase=(k===1?29+queue:33.43)*travel*PI/.602+id*1.63;
+      if(k===2){
+        // Turn into the lane fan with the object instead of side-skating.
+        const a=clamp05((travel-.39)/.29);
+        angle+=Math.atan2((x-(-75+(i-1)*1.5))*6*a*(1-a),33.43*.29)
+      }
+      pose(id,p,angle,k===1||k===2?'walk':'stand',phase);
+      if(k===1||k===2)actors[id].userData.transition('stand',1-smooth(Math.min(k===1?f-.025*i:f-.138,1-f)/.082))
+      // Reach the part at rest. Lift it with the knees before the trip to
+      // the benches, then set it down on the work lane before stepping out.
+      if((k===2||k===3)&&has){
+        const low=k===2?smooth(f/.052)*(1-smooth((f-.058)/.084)):smooth(f/.12)*(1-smooth((f-.143)/.10))
+        actors[id].userData.transition('collect',low)
+      }
     }
-    if(k===1||k===2||k===3&&f<.55){
-     const raised=k===2&&has?smooth(f/.105):k===3&&has?1:0;
-     const p=V(-77.25+i*2.25,.41,-.63).lerp(base.clone().add(V(0,1.118,1.07)),raised);
+    if(k===1||k===2||k===3&&f<=.48){
+     const raised=k===2&&has?smooth((f-.058)/.084):k===3&&has?1-smooth(f/.12):0;
+     const p=V(base.x,[.293,.132,.418][i],base.z+1.07).lerp(base.clone().add(V(0,1.118,1.07)),raised);
      place(part,p,0);
-     const reach=k===2&&has?smooth((f-.06)/.059):k===3&&has?1-smooth(f/.08):0;
+     const reach=k===2&&has?smooth((f-.026)/.026):k===3&&has?1-smooth((f-.12)/.025):0;
      for(let j=0;j<2;j++){
       const side=j?1:-1,id=2*i+j;
       const pt=p.clone().add(V(side*[.234,.258,.344][i],i===2?.015:0,0));
@@ -223,6 +250,13 @@ function stage05(scene){
        if(braking)actors[id].userData.transition('sitLoad',1-smooth((f-.33)/.16))
       }
       if(id===2&&k===6&&braking)actors[id].userData.transition('sitLoad',f<.15?smooth(f/.15):1-smooth((f-.53)/.12))
+      if(id===2&&car.userData.load.visible){
+        const handle=side=>car.userData.load.userData.handle?.(side)??car.localToWorld(V(side*.293,1.072,-.573));
+        const support=k===5?smooth(f/.18):1-smooth((f-.89)/.11)
+        const free=k===5?1-smooth((f-.256)/.074):smooth(f/.16)*(1-smooth((f-.49)/.055))
+        grasp(id,-1,handle(-1),support)
+        grasp(id,1,handle(1),support*free)
+      }
     }
    } else if(k<=17||k===18&&f<.55){
     let d=0,off=0;
@@ -471,11 +505,28 @@ function stage05(scene){
   
   // Apply eye lines only after the body and any world-space contact solve.
   if(k===0){
-   for(let i=0;i<6;i++)actors[i].userData.look(.22+.069*i,-.106+.034*(i%2),1-smooth((f-.79)/.21))
+   for(let i=0;i<6;i++){
+     const gaze=[.29,.42,.16,.32,-.19,.21][i],check=Math.sin(f*PI+i*.78);
+     actors[i].userData.look(gaze+.079*check,-.121+.062*check,1-smooth((f-.79)/.21))
+   }
    actors[6].userData.look(-.12,.025)
+   // The instructor gestures to his wooden knee; he never touches the cart.
+   const cue=smooth((f-.035)/.29)*(1-smooth((f-.47)/.33))
+   const near=actors[6].userData.knee(1).add(V(.01,.076,0))
+   grasp(6,1,near,cue)
   }
-  if(k===5)actors[2].userData.look(-.46,-.58,anim)
-  if(k===10)actors[1].userData.look(.06,-.65,anim)
+  if(k===1||k===2){
+   const attention=k===1?smooth((f-.76)/.24):1-smooth((f-.11)/.19)
+   for(let i=0;i<6;i++)actors[i].userData.look(i%2?.22:-.24,-.52,attention)
+  }
+  if(k===5){
+   actors[2].userData.look(-.46,-.58,anim)
+   actors[3].userData.look(-.48,-.64,anim)
+  }
+  if(k===10){
+   actors[0].userData.look(.46,-.55,anim)
+   actors[1].userData.look(.06,-.65,anim)
+  }
   if(k===19)for(let i=0;i<6;i++)actors[i].userData.look(0,-.24,anim)
   if(k===22){
    actors[1].userData.look(-.53,.29,w)

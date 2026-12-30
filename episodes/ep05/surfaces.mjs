@@ -16,7 +16,7 @@ function n(x,y,w,h=w){
  return (a[u+p]*(1-x)+a[u+q]*x)*(1-y)+(a[v+p]*(1-x)+a[v+q]*x)*y
 }
 const wave=x=>Math.sin(2*Math.PI*x)
-for(const kind of ['mason','roller','sawn','slate','causeway']){
+for(const kind of ['mason','roller','sawn','slate','causeway','ferrous']){
  const N=kind==='slate'?512:1024
  const make=()=>createCanvas(N,N).getContext('2d')
  const col=make(),rel=make(),color=col.createImageData(N,N),relief=rel.createImageData(N,N)
@@ -44,6 +44,17 @@ for(const kind of ['mason','roller','sawn','slate','causeway']){
      R=l+4*slab;G=l*(.951+.046*salt)-slab*7;B=l*(.89+.094*salt+.08*mud)-slab*15+bleed*15
      h=.19*seam+.255*edge+.28+slab*.07+grit*.12+fine*.082-pit*.067-chip*.12+flood*.13
      rough=.85+grit*.19+.1*pit+.1*(1-seam)-mud*.39
+   }else if(kind==='ferrous'){
+     // Machined, oil-darkened steel. Ferric oxide collects in pitted areas;
+     // polished streaks keep the metallic response and lower the roughness.
+     const grain=n(u,v,8,512),rain=n(u,v,128,8)
+     const oxide=sat((flood+grit*.53+rain*.17-.142)*7)
+     const scuff=sat((-grit-flood*.64+.37*fine-.08)*4.5)*(1-oxide)
+     const oil=sat((runoff*.72-grit+.02)*3)
+     const level=201+grain*55+fine*40+flood*64+scuff*32-oil*33
+     R=level*(.968-.13*oxide);G=level*(.992-.51*oxide);B=level*(1.02-.69*oxide)
+     h=.48+grain*.05+grit*.23-fine*.063-oxide*.108+rain*.046
+     rough=.77-.265*scuff+.23*oxide+.12*rain-.18*oil;metal=1-.94*oxide
    }else if(kind==='roller'){
      const patina=sat((flood+.46*runoff+.32*grit-.137)*6.3)
      const worn=sat((grit+.39*flood+.39*fine-.09)*4.6)
@@ -73,14 +84,26 @@ for(const kind of ['mason','roller','sawn','slate','causeway']){
    let d=color.data,b=relief.data;d[k]=R;d[k+1]=G;d[k+2]=B;d[k+3]=255;b[k]=255*h;b[k+1]=255*rough;b[k+2]=255*metal;b[k+3]=255
  }
  col.putImageData(color,0,0);rel.putImageData(relief,0,0)
- if(kind==='roller')for(let i=0;i<1700;i++){
+ if(kind==='roller'||kind==='ferrous')for(let i=0;i<1700;i++){
   const x=random()*N,y=random()*N,l=3+random()**4*64,v=(random()-.5)*.63
   for(const ctx of [col,rel]){
    ctx.strokeStyle=ctx===rel?'#40388087':i%3?'#f8deb259':'#1d0e094a'
    ctx.lineWidth=i%4?.54:1.3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l,y+v*l);ctx.stroke()
   }
  }
- for(const [ctx,name,quality] of [[col,kind,84],[rel,kind+'H',88]]){
+ // Derive independent tangent normals from the finished tile, including
+ // the fine scratches, with periodic edge samples. v increases upwards.
+ const bytes=rel.getImageData(0,0,N,N).data
+ const normal=make(),pix=normal.createImageData(N,N),buf=pix.data
+ const H=(x,y)=>bytes[4*((x+N)%N+((y+N)%N)*N)]/255
+ const gain=kind==='mason'?2.9:kind==='causeway'?2.25:kind==='sawn'?1.8:1.03
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const k=4*(y*N+x)
+  const u=gain*(H(x-1,y)-H(x+1,y)),v=gain*(H(x,y+1)-H(x,y-1)),m=127/Math.sqrt(1+u*u+v*v)
+  buf[k]=128+u*m;buf[k+1]=128+v*m;buf[k+2]=128+m;buf[k+3]=255
+ }
+ normal.putImageData(pix,0,0)
+ for(const [ctx,name,quality] of [[col,kind,84],[rel,kind+'H',88],[normal,kind+'N',80]]){
    const bytes=ctx.canvas.toBuffer('image/webp',quality)
    writeFileSync(new URL(name+'.webp',dir),bytes)
    console.log(name,bytes.length)

@@ -14,20 +14,37 @@ function makeActors(){
     ['机械居民',1.074,.193,0xcf9253,0x533421,0x347372,0xe4b761,0x694733]
   ]
   const deep=0x201d1d,red=0xbd3526,gold=0xd99545,bone=0xf3e5cc,coal=0x322e2a,silver=0xb9c6cc,umber=0x713c21
-  const fabric=new T.MeshStandardMaterial({vertexColors:true,roughness:.72,metalness:.045})
+  // Cotton twill sampled in garment space. A neutral swatch keeps faces,
+  // hair and hard trims free of the cloth's weave. No extra draws per actor.
+  const texel=new Uint8Array(256*256*4),raise=new Uint8Array(texel.length)
+  for(let y=0,j=0;y<256;y++)for(let x=0;x<256;x++,j+=4){
+    const thread=Math.sin((2*x-y)*pi/4)*.68+.32*Math.cos(y*pi)
+    const dye=((Math.imul(x+257*y,33737)>>>3)%127)/127-.5
+    const smooth=x<10&&y<10,f=smooth?255:Math.round(238+10*thread+13*dye)
+    texel.set([f,f,f,255],j)
+    raise.set(smooth?[125,247,0,255]:[125+thread*42,219-thread*15+dye*30,0,255],j)
+  }
+  function weave(arr,srgb){
+    const t=new T.DataTexture(arr,256,256);if(srgb)t.colorSpace=T.SRGBColorSpace
+    t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true
+    t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t
+  }
+  const grain=weave(raise,false)
+  const fabric=new T.MeshStandardMaterial({vertexColors:true,roughness:.93,metalness:0,map:weave(texel,true),bumpMap:grain,bumpScale:.00038,roughnessMap:grain})
+  fabric.userData.metres=.17
   const brass=new T.MeshStandardMaterial({vertexColors:true,roughness:.54,metalness:.36})
   const sphere=new T.SphereGeometry(1,10,7),fine=new T.SphereGeometry(1,18,12),cube=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,10)
   function actor([name,height,shoulder,skin,hair,coat,trim,pants],id){
     const puppet=id>5,female=id===1||id===2,scl=height/1.769,root=new T.Group(),bones=[]
     let part,seed=3491+id
     function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
-    const p=[],n=[],rgb=[],idx=[],si=[],sw=[]
+    const p=[],n=[],rgb=[],uv=[],idx=[],si=[],sw=[]
     const position=v(),normal=v(),color=new T.Color(),matrix=new T.Matrix4(),normalMatrix=new T.Matrix3(),q=new T.Quaternion(),rot=new T.Euler()
     function joint(label){
       const b=new T.Bone();b.name=label;bones.push(b);root.add(b);part=bones.length-1;return b
     }
     function mesh(g,c,x,y,z,w=1,h=1,d=1,a=0,b=0,f=0){
-      const first=p.length/3,at=g.attributes
+      const first=p.length/3,at=g.attributes,cloth=!puppet&&(c===coat||c===pants||c===trim)
       if(a.isQuaternion)q.copy(a);else q.setFromEuler(rot.set(a,b,f))
       matrix.compose(position.set(x,y,z),q,normal.set(w,h,d));normalMatrix.getNormalMatrix(matrix)
       color.setHex(c)
@@ -36,7 +53,23 @@ function makeActors(){
         normal.fromBufferAttribute(at.normal,j).applyNormalMatrix(normalMatrix)
         const occl=(.975+.07*normal.y+.025*(rand()-.5))*(at.color?at.color.getX(j):1)
         p.push(position.x,position.y,position.z);n.push(normal.x,normal.y,normal.z)
-        rgb.push(color.r*occl,color.g*occl,color.b*occl)
+        let dye=cloth?1.08:1,rose=0
+        if(cloth){
+          const {x,y,z}=position
+          uv.push((x+.67*z)*5.88,(y-.31*z)*5.88)
+          // Large directional stress folds are in the surface. Vary the
+          // dye along the ridge rather than drawing black stripes over it.
+          dye*=1+.047*Math.cos(x*43+z*25+y*17+id)+.029*Math.sin(y*138+z*59+x*27)
+        }else{
+          uv.push(.018,.018)
+          if(c===skin&&!puppet&&bones[part].name==='头'){
+           const {x,y,z}=position
+           const cheek=(Math.abs(x)-.041)/.025,depth=(y+.028)/.016
+           rose=Math.exp(-cheek*cheek-depth*depth)*Math.min(1,Math.max(0,-z*15))
+           dye=1-.095*Math.max(0,-.04-y)*12
+          }
+        }
+        rgb.push(color.r*occl*dye*(1+.08*rose),color.g*occl*dye*(1-.14*rose),color.b*occl*dye*(1-.10*rose))
         si.push(part,0,0,0);sw.push(1,0,0,0)
       }
       if(g.index)for(let i of g.index.array)idx.push(first+i)
@@ -107,7 +140,51 @@ function makeActors(){
     profile(pants,[[-.099,.07,.051],[-.089,.137,.084],[-.036,.166,.115],[.05,.154,.105],[.09,.14,.093]])
     const chest=joint('躯干')
     const w=shoulder,waist=female?.125:.148
-    profile(coat,[[.02,.152,.112],[.08,.154,.12],[.102,waist+.005,.105],[.165,waist,.1],[.215,waist+.012,.119],[.259,w-.021,.118,-.01],[.315,w-.011,.12,-.014],[.36,w-.005,.125,-.011],[.393,w,.11],[.454,w+.004,.088],[.477,w-.018,.073],[.509,.074,.074]],18)
+    if(puppet)profile(coat,[[.02,.152,.112],[.08,.154,.12],[.102,waist+.005,.105],[.165,waist,.1],[.215,waist+.012,.119],[.259,w-.021,.118,-.01],[.315,w-.011,.12,-.014],[.36,w-.005,.125,-.011],[.393,w,.11],[.454,w+.004,.088],[.477,w-.018,.073],[.509,.074,.074]],18)
+    else{
+      const broad=id===0||id===3||id===5
+      const folds=[.024,.054,.083,.095,.114,.122,.133,.15,.176,.206,.254,.308,.355,.39,.433,.457,.474,.492,.512]
+      const widths=[.153,.158,.155,.15,waist+.008,waist+.02,waist+.015,waist+.018,waist+.014,waist+.022,w-.014,w-.008,w+.001,w+.004,w+.02,w+.012,w-.009,w-.053,.074]
+      const deepth=[.111,.119,.114,.107,.111,.127,.123,.118,.116,.124,.125,.131,.134,.128,.118,.101,.084,.073,.063]
+      const shoulderTaper=[.01,.008,.01,.015,.011,.018][id]
+      sheet(coat,40,folds.length-1,(u,t)=>{
+        const j=Math.round(t*(folds.length-1)),a=tau*u,sy=Math.sin(a),cz=Math.cos(a),y=folds[j]
+        const grain=Math.sin(9*a+y*25+id)+.62*Math.cos(14*a-y*37)-.26*Math.sin(a*19+y*16)
+        const drape=.0023+.0033*Math.exp(-((y-.18)**2)*96)
+        const stress=y<.12?.12:y<.4?1:.49
+        const ripple=stress*drape*grain*(cz>0?1:.63)
+        const hem=.014*Math.sin(a*2.8+id)*Math.exp(-((y-.153)**2)*170)
+        const dart=.85+.087*Math.cos(4*a+id*.64)+.085*grain*stress
+        const slope=Math.max(0,(y-.355)*7)*Math.abs(sy)*shoulderTaper
+        return [(widths[j]+ripple)*sy,y+hem-slope,(deepth[j]+ripple)*cz-.005,(broad?1.06:1.09)*dart]
+      },true)
+      // Air between jacket tail and trouser seat, with a split centre seam.
+      // Lower the rear only, so the front edge clears bent thighs on a seat.
+      if(id!==1){
+        const hem=[.061,0,.093,.107,.066,.116][id]
+        const cut=(u,t)=>{
+          const a=u*tau,sn=Math.sin(a),cs=Math.cos(a),rear=Math.max(0,cs)
+          const y=.06-t*(.053+hem*(.27+.73*rear))+.013*t*Math.sin(5*a+id)+.023*t*rear**19
+          const fold=t*(.005*Math.sin(9*a-id)+.003*Math.cos(13*a+t*2))
+          return [sn*(.16+t*.054+fold),y,cs*(.12+t*(.032+.018*rear)+fold),.8+.15*t+.051*sn]
+        }
+        sheet(coat,36,5,cut,true,true)
+        sheet(id===2?trim:coal,36,2,(u,t)=>{
+          const [x,y,z,k]=cut(u,.914+.086*t);return [1.007*x,y,1.007*z,k]
+        },true,true)
+      }
+      for(let s of sides){
+        const shoulderEdge=[[s*.003,.386,.121],[s*.073,.389,.115],[s*(w-.044),.409,.094],[s*w,.439,.038]]
+        sweep(id===1||id===5?trim:deep,shoulderEdge,[.002,.006,.007,.002],.45,11,6)
+        const sideSeam=[[s*.12,.094,.074],[s*(waist-.02),.161,.084],[s*(w-.044),.257,.089],[s*(w-.043),.293,.094],[s*(w-.025),.369,.074]]
+        sweep(coat,sideSeam,[.002,.009,.008,.002],.67,11,6)
+        sweep(deep,sideSeam.map(([x,y,z])=>[x+.006*s,y,z+.002]),.0019,.4,10,4)
+        // Trouser belts, belt keepers and patch pockets below the jacket.
+        box(deep,.096*s,.082,.098,.019,.065,.014,0,s*.58)
+        box(coal,.105*s,.081,-.097,.018,.066,.016,0,-s*.59)
+        for(let dy of [.064,.102])disk(silver,.096*s,dy,.106,.0036,.007,'z')
+      }
+    }
     profile(deep,[[.055,.161,.124],[.109,.16,.12]])
     box(silver,0,.082,-.129,.063,.038,.011);box(deep,0,.082,-.136,.044,.023,.006)
     profile(skin,[[.473,.068,.062],[.519,.052,.052],[.568,.048,.05],[.618,.05,.049]],20)
@@ -294,6 +371,13 @@ function makeActors(){
         sweep(hair,pts,[.002,.009,.014,.013,.0005],.40,10,6,guide)
         if(j%3!==0)sweep(shine,pts.map(([x,y,z],i)=>[x+guide[0]*.005,y+.003,z+guide[2]*.005]),[.0001,.0007,.0014,.0003],.45,8,4,guide)
       }
+      // A tapered nape joins the hairline to the neck. Keep the ears free.
+      if(id!==2&&id!==3)for(let j=-6;j<=6;j++){
+        const x=.0113*j,z=.111-.00095*j*j,fall=.087+.011*Math.cos(j*2+id)-.00062*j*j
+        const path=[[x*.78,.065,z-.004],[x,.009,z+.007],[x*1.045,-.046,z],[x*.97,-fall,z-.019]]
+        sweep(hair,path,[.008,.012,.011,.001],.73,9,6)
+        if(j%2===0)sweep(shine,path.map(([a,b,c])=>[a,b,c+.006]),[.0002,.00094,.00053,.0001],.5,6,4)
+      }
       for(let s of sides){
         if(id===1||id===2||id===3){
           const length=id===1?.139:id===2?.24:.118
@@ -381,6 +465,15 @@ function makeActors(){
         sweep(coat,[[s*.048,y+.017,-.019],[s*.025,y-.007,-.053],[0,y,-.06],[-s*.041,y+.01,-.032]],[.002,.007,.005,.001],.6,8,5)
        }
       }
+      if(!puppet){
+       // Compression gathers at the elbow, over the single-weight seam.
+       for(let j=0;j<3;j++){
+        let h=-.247-j*.021
+        sweep(coat,[[s*.042,h-.013,.04],[s*.018,h+.008,.060],[-s*.011,h+.019,.061],[-s*.044,h,.038]],[.001,.009,.007,.002],.63,8,6)
+       }
+       // A tapered set-in sleeve cap overlaps the rear armhole.
+       profile(coat,[[-.093,.074,.077,.002],[-.073,.081,.085,.001],[-.038,.081,.082],[.002,.078,.08],[.025,.067,.071],[.039,.052,.059],[.049,.037,.038]],20)
+      }
       const fore=joint(side+'前臂')
       oval(puppet?gold:coat,0,0,0,.059,.058,.062)
       if(puppet){
@@ -449,6 +542,11 @@ function makeActors(){
       if(!puppet){
         profile(id===0?skin:pants,[[-.444,.042,.046],[-.383,.044,.054],[-.354,.05,.056],[-.336,.044,.053],[-.228,.058,.069,.012],[-.171,.068,.077,.012],[-.092,.064,.066],[0,.063,.069]])
         if(id===1||id===3)disk(deep,0,-.344,0,.056,.14)
+        if(id!==0){
+          for(const [h,r] of [[-.024,.073],[-.072,.07],[-.25,.06]]){
+            sweep(pants,[[s*r*.91,h+.016,r*.4],[s*r*.5,h-.01,r*.92],[0,h-.015,r*1.09],[-s*r*.65,h+.006,r*.85]], [.002,.008,.007,.002],.59,8,5)
+          }
+        }
         if(id===0)rod(0xa15e3a,.003,[s*.021,-.22,-.055],[s*.046,-.165,-.047])
       }else{
         disk(umber,0,-.232,0,.055,.371)
@@ -470,7 +568,7 @@ function makeActors(){
       limbs.push({s,upper,fore,hand,thigh,shin,shoe,close})
     }
     const g=new T.BufferGeometry()
-    for(let [k,a,size] of [['position',p,3],['normal',n,3],['color',rgb,3],['skinWeight',sw,4]])g.setAttribute(k,new T.Float32BufferAttribute(a,size))
+    for(let [k,a,size] of [['position',p,3],['normal',n,3],['color',rgb,3],['uv',uv,2],['skinWeight',sw,4]])g.setAttribute(k,new T.Float32BufferAttribute(a,size))
     g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setIndex(idx)
     const body=new T.SkinnedMesh(g,puppet?brass:fabric)
     root.add(body)
@@ -491,18 +589,29 @@ function makeActors(){
     function pose(mode='stand',phase=0,grade=0,crouch=0){
       const seated=mode.indexOf('sit')===0,push=mode==='push',pull=mode==='pull',load=mode==='sitLoad',brake=mode==='brake'||mode==='sitBrake'
       const walk=mode==='walk'||push||pull||mode==='carry'||mode==='brace',stride=Math.sin(phase),rise=walk?Math.cos(phase):0
-      const y=mode==='repair'?.512:seated?.099:push?.8-crouch:pull?.90:mode==='brace'?.865:brake?.818:walk?.918+.015*rise*rise:.958
-      const lean=mode==='repair'?-.89:push?-.58:pull?-.19:mode==='brace'?-.31:brake?(seated?-.068:-.45):seated?-.086:walk?-.113:-.019
-      hip.position.set(0,y,0);chest.position.copy(hip.position)
-      chest.rotation.set(lean,walk?.088*stride:0,brake?(seated?-.232:.235):0)
+      const idle=mode==='stand'&&!puppet,freeStep=mode==='walk'&&!puppet,weight=[-.8,.94,-.68,.71,-.8,.65,0,0][id]
+      const scoop=mode==='collect'
+      const y=scoop?.419:idle?.941+.003*id:mode==='repair'?.512:seated?.099:push?.8-crouch:pull?.90:mode==='brace'?.865:brake?.818:walk?.918+.015*rise*rise:.958
+      const lean=scoop?-1.045:mode==='repair'?-.89:push?-.58:pull?-.19:mode==='brace'?-.31:brake?(seated?-.068:-.45):seated?-.086:walk?-.113:-.019
+      hip.position.set(idle?.043*weight:freeStep?.018*rise:0,y,0);chest.position.copy(hip.position)
+      hip.rotation.set(0,freeStep?-.08*stride:0,idle?.076*weight:freeStep?.041*rise:0)
+      chest.rotation.set(idle?-.035-.018*Math.sin(id*2):lean,idle?-.14*weight:walk?.088*stride:0,idle?-.066*weight:brake?(seated?-.232:.235):freeStep?-.033*rise:0)
       function relative(x,y,z){return v(x,y,z).applyQuaternion(chest.quaternion).add(hip.position)}
       skull.position.copy(relative(0,.666,-.01));skull.rotation.set(brake?-.47:load?-.21:push?-.19:walk?-.079:-.044,mode.toLowerCase().endsWith('receive')?-.69:mode.toLowerCase().endsWith('give')?.69:.041*Math.sin(phase),0)
+      if(idle)skull.rotation.set(-.093+.042*Math.sin(id*2),weight*.183,weight*.046)
       for(let {s,upper,fore,hand,thigh,shin,shoe,close} of limbs){
         close(seated||push||pull||mode==='hold'?.86:mode==='brace'?.38:.06+.03*Math.sin(phase+s))
         const isRear=id===1||id===3
-        const z=walk?s*stride*(push||pull?.217:.281):s*.041,up=walk?.13*Math.max(0,-s*rise):0
-        let foot=v(s*(push?.153:.105),.089+up-z*grade,z)
+        // On an unconstrained walk, plant through the entire stance half
+        // of the gait. During recovery the toe clears the ground and passes.
+        const u=phase+(s===-1?pi:0),cycle=((u/pi+.5)%2+2)%2
+        const grounded=cycle<=1,pace=freeStep?.301:.281
+        const step=grounded?2*cycle-1:Math.cos(pi*(cycle-1))
+        const z=freeStep?step*pace:idle?s*weight*.117:walk?s*stride*(push||pull?.217:.281):s*.041
+        const up=freeStep?.121*Math.max(0,-s*rise)**2:walk?.13*Math.max(0,-s*rise):0
+        let foot=v(s*(push?.153:idle?.12+.015*Math.sin(id):.105),.089+up-z*grade,z)
         let knee=v(s*.087,0,-1)
+        if(scoop){foot.set(s*.171,.089,s*.094);knee.set(.49*s,0,-1)}
         if(mode==='repair')foot.set(s*.186,.089,s<0?.32:-.31)
         if(seated){
           let offset=[.212,.212,.184,.324,.308,.308,.18,.17][id]
@@ -511,15 +620,24 @@ function makeActors(){
           knee.set(s*(isRear?.226:.087),.25,-1)
         }
         solve(thigh,shin,shoe,hip.position.clone().add(v(s*.091,0,0)),foot,knee,.442,.436)
-        shoe.rotation.set(walk?Math.atan(grade)-up*.82:seated?-.053:0,-s*.07,0)
+        shoe.rotation.set(walk?Math.atan(grade)-up*1.37:seated?-.053:0,-s*(idle?.156+.09*s*weight:.07),0)
         const anchor=relative(s*shoulder,.435,0)
         let handPos=v(s*(shoulder+.071),y-.169,-.113-(walk?s*stride*.278:0))
         let elbow=v(.47*s,-.45,1)
+        if(idle){
+          const rest=[.183,.179,.165,.167,.185,.172][id]
+          handPos.set(s*(shoulder+.046)+.031*weight,y-rest+.027*s*weight,-.063+.085*s*weight)
+          if(id===1&&s===-1||id===5&&s===1)handPos.set(s*.195,y+.065,-.132)
+          if(id===4&&s===-1)handPos.set(-.116,y+.108,-.149)
+          if(id===2&&s===1)handPos.set(.128,y+.184,-.167)
+          elbow.set(.89*s,-.36,.73)
+        }
         if(seated){
           const contacts=[[.17,.359,-.285],[.235,.27,-.303],[.252,.268,-.352],[.32,.291,-.341],[.17,.334,-.481],[.256,.216,-.289],[.256,.232,-.314],[.222,.316,-.267]][id]
           handPos.set(s*contacts[0],contacts[1],contacts[2]).divideScalar(scl)
         }
         if((load||brake&&seated)&&id===2){handPos.set(s*.265,.445,-.292).divideScalar(scl);elbow.set(s,.15,.5)}
+        if(scoop)handPos.set(s*.19,.199,-.491)
         if(push)handPos.set(s*.227,.928,-.786)
         if(pull)handPos.set(s*.161,.966,.341)
         if(mode==='hold')handPos.set(s*.189,1.087,-.489)

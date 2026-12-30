@@ -59,6 +59,7 @@ function Trial05(){
   previous=Math.max(previous,f);
   if(k<=18)require(coreHome(),'核心必须留在装载台');
   if(k===0)require(actors.slice(0,6).every((a,i)=>near(a.position.z,-31.5+i%2*.71,.08)&&near(a.position.x,-75+(Math.floor(i/2)-1)*1.5+(i%2-.5)*.72,.08)),'准备时请留在原位');
+  if(k===1)require(actors.slice(0,6).every(a=>a.position.distanceTo(actors[6].position)>.58),'请从师傅身旁通行')
   if(k===1&&f===1)require(actors.slice(0,6).every(a=>near(a.position.z,-2,1)&&near(a.position.x,-75,3)),'六人须抵达公共仓');
   if(k===2&&f>=.15){
     require(stage.materials.every((o,i)=>o.visible&&[-1,1].every(side=>{
@@ -68,6 +69,17 @@ function Trial05(){
     if(f===1)require(stage.materials.every((o,i)=>near(o.position.x,-84+9*i,1)&&near(o.position.z,32,1.35)),'请把各组零件带到相应工位')
   }
   if(k===3&&f===1)require(cars.every((c,i)=>c.visible&&near(c.position.x,-84+9*i,.2)&&near(c.position.z,33.2,.2)&&wheelsSeated(c)),'三车须在工位装好轮轴');
+  // Hiding a person for a clean plate does not remove a driver, but the
+  // live seat and pelvis transforms still have to coincide. Disable only
+  // the dismounts, wheel repair and the separate assembly choreography.
+  if(k>=4&&k<=15&&k!==10){
+    const seats=[[[0,.67,-.27],[0,.67,.38]],[[0,.56,-.32],[0,.83,.42]],[[-.34,.81,-.24],[.34,.81,.34]]]
+    require(cars.every((c,i)=>c.visible&&seats[i].every((pt,j)=>actors[2*i+j].position.distanceTo(c.localToWorld(V(...pt)))<.045)),'驾驶员或同伴未坐在本组车内')
+  }
+  if(k===5&&f>.2||k===6&&f<.88){
+    const l=chair.userData.load,p=l.userData.handle?.(-1)??chair.localToWorld(V(-.293,1.072,-.573))
+    require(l.visible&&l.parent===chair&&l.position.distanceTo(l.userData.anchor)<.018&&held(2,-1,p,.035),'周之之须扶住配重箱侧把')
+  }
   if(k>=4&&k<=17)require(cars.every(wheelsSeated),'车轮已脱离轴座');
   if(k>=19&&k<=21)require(wheelsSeated(combo),'合体车车轮已脱离轴座');
   if(k===4||k===6||k===15)require(held(4,-1,doors.userData.grip(-1),.055)&&held(5,1,doors.userData.grip(1),.055),'两侧驾驶员须握住划杆');
@@ -112,6 +124,22 @@ function Trial05(){
   if(k>=8&&k<=14){
    if(k<=12)require(parked(1,0),'第二棒提前离开交接区');
    require(parked(2,1),'第三棒提前离开交接区')
+  }
+  // Validate the middle of the run, not only the arrival photograph.
+  // Before d=24 the three lanes fan in. After it d measures the curved
+  // centreline, so compare horizontal distance instead of a world Z range.
+  if(k>=7&&k<=16){
+    const active=k===7?[1,2]:[k<=12?0:k<=14?1:2]
+    for(let i of active){
+      const d=s.routeD[i],car=cars[i],key='progress'+i;
+      require(Number.isFinite(d)&&car.visible&&d>=(seen[key]??0)-.001,'本棒车辆须沿赛道前进')
+      if(!Number.isFinite(d))continue;
+      seen[key]=d;
+      if(d>=24){
+        const p=point(d,k!==7),c=car.position
+        require(Math.hypot(c.x-p.x,c.z-p.z)<1.56&&Math.abs(p.y-c.y)<.39,'车辆已偏离本棒赛道')
+      }
+    }
   }
   if(k===8){
    if(s.routeD[0]>40&&s.routeD[0]<air-25&&tub.position.distanceTo(point(s.routeD[0]))<.5)seen.race=true;
@@ -159,6 +187,7 @@ function Trial05(){
   if(k===17&&f===1)require(forming(),'三车须分别停入合体区');
   if(k===18){
    if(forming()&&!combo.visible)seen.parts=true;
+   if(f===1)require(actors[6].position.x>25,'师傅不得代替队员装车')
    if(f===1)require(seen.parts&&combo.visible&&cars.every(c=>!c.visible)&&mask===7,'合体车尚未完成装配')
   }
   if(k===19){
@@ -176,6 +205,9 @@ function Trial05(){
   }
   if(k===20){
    require(mounted(),'核心脱离车托');
+   const z=combo.position.z,grade=Math.max(0,Math.min(8,(-z-76)/3))
+   require(Math.abs(combo.position.x-20)<.28&&Math.abs(combo.position.y-grade)<.26&&z<=(seen.gradeZ??-66)+.012,'合体车须沿中央坡道逐格上行')
+   seen.gradeZ=z;
    if(combo.position.z>-108.2){
     const pulling=[1,3,4,5].every(i=>{
       const bar=stage.bars[i>=4?1:0];

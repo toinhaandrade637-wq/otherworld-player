@@ -57,12 +57,17 @@ function initMat05(){
  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(clr)t.colorSpace=T.SRGBColorSpace;return t}
  let white=photo('white_plaster_rough_01_color',1),grain=photo('white_plaster_rough_01_relief'),pave=photo('cobblestone_pavement_color',1),pgr=photo('cobblestone_pavement_relief');
  // Prefabricated tile sets keep boot independent of procedural sampling.
- const pair=n=>[photo(n,1),photo(n+'H')];
- const metal=pair('roller'),masonry=pair('mason'),roof=pair('slate'),wood=pair('sawn'),road=pair('causeway');
+ const pair=n=>[photo(n,1),photo(n+'H'),photo(n+'N')];
+ const steel=pair('ferrous'),metal=pair('roller'),masonry=pair('mason'),roof=pair('slate'),wood=pair('sawn'),road=pair('causeway');
  seed05=1025459029;
  function material(id,color,me,ro,tex,scale,bump,extra={}){
+  if(tex===metal&&['iron','gunmetal','paint','flange'].includes(id))tex=steel;
   const m=new T.MeshStandardMaterial({color,metalness:me,roughness:ro,...(tex?{map:tex[0],bumpMap:tex[1],bumpScale:bump,roughnessMap:tex[1]}:{}),...extra});
-  if(me>.4&&tex===metal)m.metalnessMap=metal[1];
+  if(me>.4&&(tex===metal||tex===steel))m.metalnessMap=tex[1];
+  if(tex?.[2]){
+   m.normalMap=tex[2];const n=me>.4?.52:id==='wood'||id==='oilwood'?.64:.87;
+   m.normalScale.set(n,n);
+  }
   m.name='TG/'+id;m.userData.metres=scale;palette05[id]=m;
  }
  material('stone',0xe7c9a0,.02,.96,masonry,4.25,.062);
@@ -77,11 +82,11 @@ function initMat05(){
  material('flange',0x8a775c,.86,.45,metal,1.12,.009);
  material('roof',0x9b4e31,.04,.96,roof,3.15,.07);
  material('wood',0xb67543,.01,.89,wood,2.21,.031);
- material('iron',0x595452,.86,.6,metal,1.31,.013);
- material('brass',0xe5b067,.9,.52,metal,1.05,.009);
- material('gold',0xffcc88,.78,.37,metal,.75,.009);
- material('copper',0xbb7349,.87,.54,metal,1.32,.013);
- material('paint',0x305255,.33,.68,metal,1.2,.022);
+ material('iron',0x575553,.88,.69,metal,1.31,.013);
+ material('brass',0xd8ad67,.94,.55,metal,1.05,.009);
+ material('gold',0xeec47e,.93,.43,metal,.75,.009);
+ material('copper',0xbf7855,.92,.61,metal,1.32,.013);
+ material('paint',0x32575a,.11,.82,metal,1.2,.022);
  material('black',0x211d1b,.35,.84,null,0,0);
  material('glass',0x94c1c8,.34,.23,null,0,0,{transparent:true,opacity:.38,depthWrite:false,emissive:0xffcf81,emissiveIntensity:.23,side:T.DoubleSide});
  material('hot',0xffc66f,0,.4,null,0,0,{emissive:0xff901d,emissiveIntensity:3.1});

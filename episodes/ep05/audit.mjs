@@ -51,6 +51,13 @@ const errors={
 // R3. Mutate the object while retaining the sampled stage flags and times.
 // Restore persistent geometry as well as per-frame state before retrying.
 const adverse=[
+ [1,'离开闸口撞向师傅',f=>{if(f===.25)stage.actors[5].position.copy(stage.actors[6].position)}],
+ [5,'配重试装时左手松开侧把',f=>{if(f===.5)stage.actors[2].userData.grasp(-1,cars[1].localToWorld(new THREE.Vector3(-.2,.8,-.61)))}],
+ [8,'同组队员中途离车',f=>{if(f===.5)stage.actors[1].position.x+=.34}],
+ [8,'接力中途后退',f=>{if(f===.5)stage.state.routeD[0]=stage.state.routeD[0]*.24}],
+ [15,'第三棒越出车道又回线',f=>{if(f===.5){cars[2].position.x+=3;stage.actors[4].position.x+=3;stage.actors[5].position.x+=3;stage.baton.position.x+=3}}],
+ [18,'师傅越过黄线参与合体',f=>{if(f===1)stage.actors[6].position.x=20}],
+ [20,'合体车偏离中央塔坡',f=>{if(f===.44){combo.position.x+=.51;core.position.x+=.51}}],
  [0,'准备时离位',()=>stage.actors[0].position.x+=1],
  [1,'未过仓门',()=>stage.actors[5].position.z-=8],
  [2,'料件错道',()=>stage.materials[2].position.x-=9],
@@ -276,4 +283,24 @@ for(let k=0;k<6;k+=2){
  assert(gap>.014)
  report.gearGaps.push(round(gap))
 }
+// R5. Check the lifting and set-down strokes, not just the walk. Sampling
+// at a hand anchor does not establish clearance for the whole palm.
+let nearestGate=Infinity,materialGrip=0,bagGrip=0,materialCount=0,bagCount=0
+for(const k of [1,2,3,5,6])for(let n=0;n<=120;n++){
+ const f=n/120
+ if(k===3&&f>.12||k===2&&f<.052||k===5&&f<.2||k===6&&f>.88)continue
+ stage.set(k,f)
+ if(k===1)for(const a of A.slice(0,6))nearestGate=Math.min(nearestGate,a.position.distanceTo(A[6].position))
+ if(k===2||k===3)for(let i=0;i<6;i++){
+   const side=i%2?1:-1,j=i>>1
+   const target=stage.materials[j].localToWorld(V(side*[.234,.258,.344][j],j===2?.015:0,0))
+   materialGrip=Math.max(materialGrip,hand(i,side).distanceTo(target));materialCount++
+ }
+ if(k===5||k===6){
+   const target=C[1].userData.load.userData.handle(-1)
+   bagGrip=Math.max(bagGrip,hand(2,-1).distanceTo(target));bagCount++
+ }
+}
+report.pickup={nearestTeacherOnEntry:round(nearestGate),materialCount,materialGrip:round(materialGrip),bagCount,bagGrip:round(bagGrip)}
+assert(nearestGate>.58&&materialGrip<.02&&bagGrip<.021,JSON.stringify(report.pickup))
 console.log(JSON.stringify(report,null,2))

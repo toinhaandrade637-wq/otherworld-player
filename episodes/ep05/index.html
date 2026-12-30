@@ -60,14 +60,31 @@ button:disabled{opacity:.6;cursor:default}.accent{background:var(--gold);color:#
 #proof b{display:none}#proof nav button{font-size:12px;padding:5px 8px}#mix{width:40vw}
 #proof nav,#proof div{font-size:11px;gap:4px}.embedded #proof figure{width:min(100%,max(132px,(100vh - 190px)*1.77778))}
 #proof figure{width:min(100%,max(132px,(100vh - 95px)*1.77778))}#proof small{display:none}}
+#controls:not(.busy){max-width:min(742px,calc(100vw - 330px))}
+#cast[aria-pressed=true],#sound[aria-pressed=true]{border-color:#e3bf85;color:#ffe0a3;background:#163336ed}
+#cast,#sound{white-space:nowrap}
+#controls.busy #cast,#controls.busy #sound{padding:6px 12px;font-size:12px}
+#controls.busy #meter,#controls.busy #walkRow{order:-1}
+#controls.busy{gap:5px}
+#controls button[aria-pressed]{display:inline-flex;align-items:center;gap:7px}
+#controls button[aria-pressed]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#92a09b}
+#controls button[aria-pressed=true]::before{background:var(--gold);box-shadow:0 0 6px #ffcd805e}
+@media(max-width:1020px){#controls:not(.busy){max-width:calc(100vw - 132px)}#fallbackNote{display:none!important}}
+@media(max-width:740px),(max-height:570px){
+ #controls:not(.busy){max-width:calc(100vw - 87px);gap:4px}
+ #controls button[aria-pressed]{gap:4px}
+ #controls.busy #cast,#controls.busy #sound{padding:5px 9px}
+}
+@media(max-width:555px){#header small,#header #hide{display:none}#header strong{font-size:14px}#header button,#header select{padding:6px 5px;font-size:11px}}
+@media(max-width:355px){#header strong{font-size:12px}}
 </style></head><body>
 <script>if(self!==top)document.body.classList.add('embedded')</script>
 <canvas id="view" tabindex="0" aria-label="天工机械王国。拖动旋转，滚轮缩放，右键平移。"></canvas>
 <img id="fallback" hidden alt="当前机位的离线渲染图"><div id="fallbackNote" class="hud" hidden></div>
 <header id="header" class="hud solo"><div><strong>天工 · 机械王国</strong><small>EP05　 /　THE HUMAN GAME</small></div>
-<div id="actions"><select id="light" aria-label="光照"><option value="day">日光</option><option value="soft">柔光</option><option value="dusk">黄昏</option></select><button id="snap">截帧</button><button id="hide">净画面 H</button></div></header>
+<div id="actions"><select id="light" aria-label="光照"><option value="day">日光</option><option value="soft">柔光</option><option value="dusk">黄昏</option></select><button id="focus" title="景深 · F" aria-pressed="true">景深开</button><button id="snap">截帧</button><button id="hide">净画面 H</button></div></header>
 <section id="controls" class="hud">
-<button class="accent" id="watch">▶　剧情排演</button><button id="trial">接力挑战</button><button id="walk">步行勘景</button><button id="film">Blender 样片</button>
+<button class="accent" id="watch">▶　剧情排演</button><button id="trial">接力挑战</button><button id="walk">步行勘景</button><button id="cast" type="button" aria-pressed="false" title="切换人物 · P">隐藏人物</button><button id="sound" type="button" aria-pressed="false">开启声音</button><button id="film">Blender 样片</button>
 <div id="meter" hidden><span id="clock"></span><h3 id="act"></h3><p id="hint"></p><input id="seek" type="range" min="0" max="2399" step="1" aria-label="排演进度"><div id="commands"></div></div>
 <div id="walkRow" hidden><span id="walkText"></span><button id="fw">前进</button><button id="bw">后退</button><button id="exitWalk">返回机位</button></div>
 </section>
@@ -76,17 +93,17 @@ button:disabled{opacity:.6;cursor:default}.accent{background:var(--gold);color:#
 <button hidden id="restore">显示界面</button>
 <div id="black" hidden><div><small>EP05　/　30:00</small><h2>很遗憾，挑战失败</h2><button id="epilogue">查看尾声</button> <button id="back">返回勘景</button></div></div>
 <section id="proof" hidden aria-label="同机位灯光对照" role="dialog" aria-modal="true">
-<nav><b>EP05　/　CYCLES</b><button id="film0">高架飞驰</button><button id="film1">蒸汽之城</button><button id="film2">核心与图纸</button><button id="filmExit" class="accent">返回三维</button></nav>
+<nav><b>EP05　/　R4 · CYCLES</b><button id="film0">高架飞驰</button><button id="film1">蒸汽之城</button><button id="film2">核心与图纸</button><button id="filmExit" class="accent">返回三维</button></nav>
 <figure id="comparison"><img id="liveImage" alt="软件光栅器同机位静帧"><img id="filmImage" alt="Blender Cycles 同机位静帧"></figure>
 <div><strong>三维预览</strong><input id="mix" type="range" min="0" max="100" value="100" aria-label="Blender 渲染画面占比"><strong>Cycles</strong></div>
 <small id="filmNote">向左拖动分隔线，对照同一场景的两种静帧渲染。</small>
 </section>
-<div id="boot"><img alt="" src="stills/cover.webp?r=40"><span id="loadMsg">正在准备机械王国…</span></div>
+<div id="boot"><img alt="" src="stills/cover.webp?r=50"><span id="loadMsg">正在准备机械王国…</span></div>
 <!-- bundle:start -->
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
-<script src="kit.js?r=40"></script><script src="vehicles.js?r=41"></script><script src="actors.js?r=40"></script>
-<script src="workshop.js?r=40"></script><script src="tower.js?r=40"></script><script src="route.js?r=40"></script><script src="city.js?r=40"></script>
-<script src="sequence.js?r=41"></script><script src="rules.js?r=40"></script><script src="light.js?r=41"></script><script src="raster.js?r=41"></script><script src="main.js?r=41"></script>
+<script src="kit.js?r=50"></script><script src="vehicles.js?r=50"></script><script src="actors.js?r=50"></script>
+<script src="workshop.js?r=50"></script><script src="tower.js?r=50"></script><script src="route.js?r=50"></script><script src="city.js?r=50"></script>
+<script src="sequence.js?r=50"></script><script src="rules.js?r=50"></script><script src="light.js?r=50"></script><script src="raster.js?r=50"></script><script src="ambience.js?r=50"></script><script src="main.js?r=50"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
