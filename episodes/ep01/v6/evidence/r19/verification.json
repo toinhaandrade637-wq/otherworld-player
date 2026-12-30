@@ -1,0 +1,197 @@
+{
+  "version": "EP01 R19",
+  "date": "2026-12-30",
+  "stage": "实时三维预演",
+  "capture": {
+    "source": "EP01.capture() · Chromium / WebGL2 SwiftShader",
+    "stations": [
+      "cold",
+      "cat_reach",
+      "cat_coat",
+      "cat_portrait",
+      "cat_glint",
+      "cat_listen",
+      "cat"
+    ],
+    "clay": "cat_coat 同机位，切换中性材质，隐藏透明毛发和胡须",
+    "archive": "其余 12 个画面来自 R15，仅作历史参考",
+    "galleryWidthsCSSpx": [
+      390,
+      1366
+    ]
+  },
+  "tests": {
+    "tests/blocking_shared_tow.cjs": 0,
+    "tests/blocking_v742.js": 0,
+    "src/story_test.js": 0,
+    "src/space_test.js": 0,
+    "tests/first_live_rules_test.js": 0,
+    "tests/second_live_rules_test.js": 0,
+    "tests/third_live_rules_test.js": 0,
+    "tests/third_rules_edge_audit.js": 0,
+    "tests/final_rules_edge_audit.js": 0,
+    "tests/free_order_rules_test.js": 0,
+    "tests/rescue_deadline_edge.js": 0,
+    "tests/graphics_quality_native.js": 0,
+    "tests/green_park_route_test.js": 0,
+    "tests/key-cavity-native.cjs": 0,
+    "tests/prop-finishes-native.js": 0,
+    "tests/actor_realism_math.js": 0,
+    "tests/live-optical-pull-edge-native.js": 0,
+    "tests/tabby-life-native.mjs": 0,
+    "tests/tabby_domestic_native.mjs": 0,
+    "tests/tabby-arc.mjs": 0,
+    "tests/third_optics_geometry.js": 0,
+    "tests/shoe_return_flow_test.js": 0
+  },
+  "shoeReflection": [
+    {
+      "time": 1613.6,
+      "proof": true,
+      "cosine": 1.0000000000000002,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        -7.9,
+        1.9,
+        1.5
+      ],
+      "reason": null
+    },
+    {
+      "time": 1613,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        2.1,
+        2.62,
+        1
+      ],
+      "reason": null
+    },
+    {
+      "time": 1610,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        2.1,
+        2.62,
+        1
+      ],
+      "reason": null
+    },
+    {
+      "time": 1612,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        -7.9,
+        1.9,
+        1.5
+      ],
+      "reason": null
+    },
+    {
+      "time": 1615,
+      "proof": true,
+      "cosine": 1,
+      "receiver": "ThirdChairBearingFoot",
+      "source": [
+        -7.9,
+        1.9,
+        1.5
+      ],
+      "reason": null
+    }
+  ],
+  "cat": {
+    "materialOptions": {
+      "dark": "natural dark mackerel, original UV markings",
+      "default": "smoky grey tabby, asymmetric ivory bib and paws"
+    },
+    "rotations": "腕掌相对起始姿态的最大角度和相邻采样的最大关节角差，单位为度。前脚趾移动距离使用猫组的局部坐标，单位为米。重播误差仅指前趾相对身体的复位。",
+    "foreleg": [
+      {
+        "label": "opening",
+        "samples": 65,
+        "wrist": 39.455351899026766,
+        "step": 9.215369035997782,
+        "travel": 0.008652113253768084,
+        "drift": 0
+      },
+      {
+        "label": "release",
+        "samples": 65,
+        "wrist": 37.68966423399653,
+        "step": 15.062300079421197,
+        "travel": 0.010010822014347536,
+        "drift": 0
+      }
+    ],
+    "stationarySkin": {
+      "soleVertices": 11421,
+      "maxSoleError": 4.957513498464775e-08,
+      "coldLoad": 0.02347011255370866,
+      "ringEar": 0.006987543077967083,
+      "paperNeck": 0.04285447270547615,
+      "firstGlint": 0.021706647554826958,
+      "secondGlint": 0.03985154840133796
+    },
+    "contactsMetres": {
+      "firstRamp118": -0.00014771894900912803,
+      "thirdChip1400": -0.00011020967690663491,
+      "release1613": 0.04942404914568313
+    }
+  },
+  "fabricTow": {
+    "samples": 70,
+    "maxEndpointGapMm": 5.6274341950791986e-05,
+    "strokes": 3,
+    "handoffs": [
+      1626,
+      1631
+    ],
+    "axleClearanceMm": 1.2638133032085441,
+    "actorSpacingMm": 31.959381133897278
+  },
+  "director": {
+    "times": [
+      -21.0,
+      -17.0,
+      -11.4,
+      -11.0,
+      -8.0,
+      0.0,
+      12.0,
+      28.0,
+      57.0,
+      118.0,
+      480.0,
+      560.0,
+      690.0,
+      711.0,
+      713.0,
+      742.0,
+      765.0,
+      938.0,
+      1112.0,
+      1400.0,
+      1613.0,
+      1755.0,
+      1757.0,
+      1764.0,
+      1767.0,
+      1797.0,
+      1798.0,
+      1800.0
+    ],
+    "checks": "镜头矩阵、芯数、按掌数、钥匙顶针，118 秒反光和压布，1400 秒压扣，1613 秒抬爪和六人投影。投影只检查画幅范围。",
+    "releaseCentresInFrustum": 6
+  },
+  "limitations": [
+    "虹膜、毛发、眨眼与呼吸使用实时近似。没有独立的口鼻表情绑定。",
+    "抽查关键姿势，未逐帧验证全部动作、连续游戏通关或手机实机性能。"
+  ]
+}

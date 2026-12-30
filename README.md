@@ -9,7 +9,7 @@
 ## 场景与资产入口
 
 - [项目导航（HTML）](index.html)：下载或克隆仓库后本地打开。
-- [EP01 巨人住宅 · 三厘米视角](episodes/ep01/index.html) · [15 个实景镜头与新旧对比](episodes/ep01/v6/review.html) · [路线、交互和验收范围](episodes/ep01/README.md) · [资产清单](episodes/ep01/v6/asset-manifest.json) · [校验值](episodes/ep01/v6/SHA256SUMS)
+- [EP01 巨人住宅 · 三厘米视角](episodes/ep01/index.html) · [19 个实景镜头与新旧对比](episodes/ep01/v6/review.html) · [路线、交互和验收范围](episodes/ep01/README.md) · [资产清单](episodes/ep01/v6/asset-manifest.json) · [校验值](episodes/ep01/v6/SHA256SUMS)
 - [EP02 重力倒置城市 · 倒悬 V19](index.html#ep02) · [排演与闯关说明](episodes/ep02/README.md) · [V18 存档](episodes/ep02/v18.html)
 - [EP03 时间循环森林 · R3 在制](index.html#ep03)　[场地与操作说明](episodes/ep03/README.md) · [章节资产](episodes/ep03/asset-manifest.json)。源文件使用 HTTP 服务打开。
 - [EP05 天工 · 机械王国](episodes/ep05/index.html) · [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep05) · [R4.1 操作与验收](episodes/ep05/README.md) · [同机位对照与独立复查](episodes/ep05/REVIEW.md)。按《人间乐园》V7.4.2 制作。

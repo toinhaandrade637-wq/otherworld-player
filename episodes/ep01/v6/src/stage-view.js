@@ -483,6 +483,56 @@ function create(T,L,D,world,TX){
    for(let i=0;i<rows;i++)for(let j of [0,cols-1]){let k=i*cols+j;idx.push(k,k+N,k+cols,k+cols,k+N,k+N+cols)}
    streamed(geometry,P,uv,idx);if(loop)loop.position.copy(b);
  }
+ // 01-17. The 25 mm strip ahead of the axle stays on the chair barb.
+ // Draw on the two folded ends of the existing sling behind the axle.
+ const beat=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x);};
+ const returnPoses=new Map();
+ function handoffAt(t,id){
+   if(!returnPoses.has(t))returnPoses.set(t,D.sample(t).players);
+   return returnPoses.get(t)[id];
+ }
+ function pullingPose(t,id,pose){
+   const h=pose.handTargetWorld;
+   if(id==='chen'&&t<1608.6){
+     const u=beat(t,1608,1608.6),p=handoffAt(1607.9999,id);
+     pose.yaw=p.yaw+(pose.yaw-p.yaw)*u;pose.amount*=u;
+     h.lerp(pose.position.clone().add(V(-.003,.015,.003)),1-u);
+   }
+   // Take up slack three times. Aye's other hand still aims the eyelet.
+   for(const start of [1611.7,1613.8,1615.9]){
+     const pull=beat(t,start,start+.8)*(1-beat(t,start+1.1,start+1.9));
+     h.x-=.0032*pull;h.y+=.0015*pull;
+   }
+   // Come up with the same end before each existing return grip takes
+   // over. Use the director's actual handoff, even after a backward seek.
+   const end=id==='chen'?1626:1631;
+   if(t>end-.8 && t<end){
+     const u=beat(t,end-.8,end),next=handoffAt(end,id);
+     h.lerp(V(...next.target),u);
+     pose.yaw+=u*(Math.atan2(next.target[0]-next.p[0],next.target[2]-next.p[1])-pose.yaw);
+     pose.kind=u<.8?'prone':'hold';pose.amount=u<.8?.95*(1-u/.8):(u-.8)*5;
+   }
+   if(id==='chen'&&t>1630.5){
+     const u=beat(t,1630.5,1631),rest=handoffAt(1631,id);
+     h.lerp(V(...rest.bridge.target),u);
+     pose.yaw+=u*(rest.yaw-pose.yaw);
+     pose.kind=u<.2?'hold':'prone';pose.amount=u<.2?1-5*u:.95*(u-.2)/.8;
+   }
+ }
+ function drawSharedTow(q){
+   // Unwind the far fold only after it clears Lin's shoes. Chen steers
+   // the return alone past Ji before Aye takes up his end in the aisle.
+   const t=q.t,span=beat(t,1608,1608.40)-beat(t,1626.1,1626.75)+beat(t,1628.5,1629.15);
+   const other=beat(t,1611.25,1611.70)*(1-beat(t,1630.50,1631));
+   const grip=id=>cast.handWorld(actors[id],'R');
+   const end=z=>spool.localToWorld(V(0,.0045,z));
+   const front=end(-.0205),back=q.directorTow?V(...q.directorTow.shaftAnchor):end(.0205);
+   const aye=front.clone().lerp(grip('aye'),span),chen=back.clone().lerp(grip('chen'),other);
+   tow.visible=gripLoop.visible=span>0;
+   sling.visible=other>0;
+   if(tow.visible)drawTow(front.toArray(),aye.toArray());
+   if(sling.visible)drawTow(back.toArray(),chen.toArray(),slingGeo,null);
+ }
  const selvage=linen.clone();selvage.name='double_fold_woven_selvage';selvage.color.setHex(0xbaa78d);beltMesh.material=[linen,selvage];
  function beltLine(path){let P=[],uv=[],indices=[],dist=0,F=[1,.95,.86,.52,0,-.52,-.86,-.95,-1],cols=F.length,rows=path.length,layer=cols*rows,mi=[];
   // Real 25mm body, 1.75mm folded selvage, thickness .32mm.
@@ -570,6 +620,7 @@ function create(T,L,D,world,TX){
  let last=null;
  function render(q){
   last=q;renderClock(q);updateCupOptics();
+  const sharedTow=!q.live&&q.t>=1608&&q.t<1631;
   for(let id of D.ids){const a=actors[id],p=q.players[id],target=p.target?V(...p.target):null;
    let yaw=p.yaw;if(target&&!p.faceLocked){let d=target.clone().sub(V(p.p[0],p.y,p.p[1]));yaw=Math.atan2(d.x,d.z);}
    const rig=cast.native(a);if(rig.ep01KeyHandOverride){rig.handPoseOverride=null;rig.ep01KeyHandOverride=false;}if(p.keyReceiver||p.keyCarry&&(p.moving||p.amount<.949)){rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5)}};rig.ep01KeyHandOverride=true;}
@@ -584,6 +635,7 @@ function create(T,L,D,world,TX){
 
    const pose0={position:V(p.p[0],p.y,p.p[1]),yaw,time:q.live?q.t:(p.poseTime??q.t),kind:p.kind==='floorPress'?(p.target&&p.target[1]-p.y>.012?'kneelPress':'prone'):p.kind,amount:p.keyCarry?(p.amount??1):p.kind==='floorPress'&&!(p.target&&p.target[1]-p.y>.012)?.95:(!q.live?(p.amount??1):1),charges:p.charges,out:p.out,force:true,hand:p.hand,handTargetWorld:target||undefined};
    if(!q.live&&p.deskBrace&&target){const dx=target.x-p.p[0],dz=target.z-p.p[1],l=Math.hypot(dx,dz)||1,left=p.pushBack||p.buckleFlip?(()=>{const sp=q.props.spool,ux=p.p[0]-sp[0],uz=p.p[1]-sp[1],h=Math.hypot(ux,uz)||1;return[p.p[0]+ux/h*.010,p.p[1]+uz/h*.010]})():p.faceLocked?[p.p[0]+Math.cos(yaw)*.009,p.p[1]-Math.sin(yaw)*.009]:[p.p[0]+dz/l*.009-dx/l*.002,p.p[1]-dx/l*.009-dz/l*.002];pose0.handTargetsWorld={L:V(left[0],p.buckleFlip?p.y+.016:D.actorHeight(id,q.t,left)+.0018,left[1]),R:target};}
+   if(sharedTow&&(id==='aye'||id==='chen'))pullingPose(q.t,id,pose0);
    const gaitPose=window.EP01ActorRealism?.prepare(T,D,q,id,cast,a,pose0)||pose0;
    const pose=window.EP01DirectorEvidence?.prepare(T,D,q,id,cast,a,gaitPose)||gaitPose;
    cast.update(a,pose);
@@ -610,7 +662,15 @@ function create(T,L,D,world,TX){
   else if(q.t>=630&&q.t<790){beltPath=[ps,[4.08,1.58],[4.08,1.34],A.chip2];
    if(loading?.chip===2&&loading.initial>.001)beltPath=extend([ps,[4.08,1.58],[4.08,1.34]],loading.p,loading.y);}
   else if(q.t>=1128&&q.t<1631){const r=q.directorRing.p,dx=1.29-r[0],dz=1.69-r[2],l=Math.hypot(dx,dz)||1;beltPath=[ps,[1.11,1.643],[1.29,1.69],[r[0]+dx/l*.0065,r[2]+dz/l*.0065,r[1]-.00084]];}}
-  cloth.visible=!!beltPath;if(beltPath)beltLine(beltPath);const towState=q.live||q.directorTow;tow.visible=gripLoop.visible=!!towState?.gripTarget;if(tow.visible){if(!q.live&&q.directorLift){drawTow(q.directorLift.ends[0],towState.gripTarget);sling.visible=true;drawTow(q.directorLift.ends[1],towState.gripTarget,slingGeo,null);}else{drawTow(towState.shaftAnchor,towState.gripTarget);sling.visible=false;}}else sling.visible=false;
+  cloth.visible=!!beltPath;if(beltPath)beltLine(beltPath);
+  if(sharedTow)drawSharedTow(q);
+  else {
+   const towState=q.live||q.directorTow;
+   tow.visible=gripLoop.visible=!!towState?.gripTarget;
+   sling.visible=!!(tow.visible&&!q.live&&q.directorLift);
+   if(sling.visible){drawTow(q.directorLift.ends[0],towState.gripTarget);drawTow(q.directorLift.ends[1],towState.gripTarget,slingGeo,null);}
+   else if(tow.visible)drawTow(towState.shaftAnchor,towState.gripTarget);
+  }
   carrierTether.visible=!q.live&&!!q.directorCargo?.tether&&q.directorCargo.scale>.05;if(carrierTether.visible)drawTow(q.directorCargo.tether[0],q.directorCargo.tether[1],carrierTetherGeo,null);
   for(let i=0;i<3;i++){let p=q.props.chips[i];// A seated disc rests on the real recessed cup, not on top of the plate.
   chipGroups[i].position.set(p[0],q.chips[i]?gm.h+.0012:!q.live&&q.directorCargo?.chip===i+1&&q.directorCargo.loaded?q.directorCargo.chipY:!q.live&&q.directorLoading?.chip===i+1?q.directorLoading.y:floor(p),p[1]);

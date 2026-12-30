@@ -120,41 +120,6 @@
     "sha256": "19ce6adb5ff2ca89ee8414e488421d5e5c8b9cf04ecec7dc1f77a7acc2c42f6b"
   },
   {
-    "path": "assets/pbr/floor-color.jpg",
-    "bytes": 250972,
-    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
-  },
-  {
-    "path": "assets/pbr/oak-map.jpg",
-    "bytes": 336305,
-    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
-  },
-  {
-    "path": "assets/pbr/oak-normalMap.webp",
-    "bytes": 715638,
-    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
-  },
-  {
-    "path": "assets/pbr/oak-roughnessMap.webp",
-    "bytes": 376114,
-    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
-  },
-  {
-    "path": "assets/pbr/planks-map.jpg",
-    "bytes": 334200,
-    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
-  },
-  {
-    "path": "assets/pbr/planks-normalMap.webp",
-    "bytes": 1600112,
-    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
-  },
-  {
-    "path": "assets/pbr/planks-roughnessMap.webp",
-    "bytes": 373614,
-    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
-  },
-  {
     "path": "assets/pbr-v6/board_diff.jpg",
     "bytes": 92537,
     "sha256": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448"
@@ -273,6 +238,41 @@
     "path": "assets/pbr-v6/wood_floor_rough.jpg",
     "bytes": 217151,
     "sha256": "2c819e71ec8a3342ecd123cac3ebf0014166389b0aac7e6f4468b902e2601599"
+  },
+  {
+    "path": "assets/pbr/floor-color.jpg",
+    "bytes": 250972,
+    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
+  },
+  {
+    "path": "assets/pbr/oak-map.jpg",
+    "bytes": 336305,
+    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
+  },
+  {
+    "path": "assets/pbr/oak-normalMap.webp",
+    "bytes": 715638,
+    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
+  },
+  {
+    "path": "assets/pbr/oak-roughnessMap.webp",
+    "bytes": 376114,
+    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
+  },
+  {
+    "path": "assets/pbr/planks-map.jpg",
+    "bytes": 334200,
+    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
+  },
+  {
+    "path": "assets/pbr/planks-normalMap.webp",
+    "bytes": 1600112,
+    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
+  },
+  {
+    "path": "assets/pbr/planks-roughnessMap.webp",
+    "bytes": 373614,
+    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
   },
   {
     "path": "assets/room/color.jpg",
@@ -536,8 +536,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 16120,
-    "sha256": "83616e7daa84cb15f320410cd4c175a6af3984032ad2fae656e76c09496fcc04"
+    "bytes": 16963,
+    "sha256": "4c20056fddd581183aab4ffed36a872a445498af2c44bbe4c9c8a241189b96ca"
   },
   {
     "path": "src/live-camera.js",
@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 79863,
-    "sha256": "91b120afadcaadc83b23416c9b680842ed21a0d34a0da2d6883cfab4b5927c4e"
+    "bytes": 79948,
+    "sha256": "b3c98739554a7ce6dc3175f5c8234b3e3345c1c89a2cbf270e94a90317bab772"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -671,8 +671,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 69815,
-    "sha256": "169f03f0ed7db180171b8def7a52f633c82a2f97dc41619612975d00f54388f3"
+    "bytes": 72410,
+    "sha256": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171"
   },
   {
     "path": "src/state.js",
@@ -681,8 +681,8 @@
   },
   {
     "path": "src/story.js",
-    "bytes": 73761,
-    "sha256": "c84d3548a479bc7133330d9266dd826702d650dc7512c539f74a2a5773c1ad46"
+    "bytes": 74143,
+    "sha256": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129"
   },
   {
     "path": "src/story_test.js",
@@ -691,8 +691,23 @@
   },
   {
     "path": "src/tabby-domestic.js",
-    "bytes": 15846,
-    "sha256": "a0f1159d8147f4910d8e70bb592fc00e67d23fc127a4e81da1459f739a837758"
+    "bytes": 18245,
+    "sha256": "cbe7237b91814c64bc3e0badcf800c3c1a08a3880758223aeb29dcd1e8d7d602"
+  },
+  {
+    "path": "src/tabby-guard.js",
+    "bytes": 8379,
+    "sha256": "4b2fa1b378195fb9631edd9ab74a0d3f4e8379fb00efae022de9a10a63b6c5d5"
+  },
+  {
+    "path": "src/tabby-life.js",
+    "bytes": 11786,
+    "sha256": "032a51aaabffff1e4bd250de34e71b0d25ff08599da8276ab9db5d92bee638ff"
+  },
+  {
+    "path": "src/tabby-whiskers.js",
+    "bytes": 6143,
+    "sha256": "4fbb8bb76e3d82b6e45d1f0534f1023a06220a6b0c0c3140da6be4a15cf08ae3"
   },
   {
     "path": "src/third-mechanism.js",
@@ -701,8 +716,8 @@
   },
   {
     "path": "src/third-view.js",
-    "bytes": 42139,
-    "sha256": "19db619b300f88157d0c58f175e5aa64b2f22d3a696a6cb903f182a4b19cb046"
+    "bytes": 43249,
+    "sha256": "9769f282c71672790fe6f0b045e97efaa21e27d17fe49f23c9b88f0102bdcea8"
   },
   {
     "path": "src/three.min.js",
@@ -751,23 +766,28 @@
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js",
-    "bytes": 27044,
-    "sha256": "b97af2fc6c3b108793fb19d5fbdbf314db7f6f9eec3184f2e546dc4debb63967"
+    "bytes": 27892,
+    "sha256": "f419c3fbbf8bd3333e417a80aa9d21726ee763296dde1421ca91ac2610bfac92"
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js",
-    "bytes": 27774,
-    "sha256": "c78505cb14ded20a0866317a06ed1009b38cd3455e0a9b3ef90dc5270475b740"
+    "bytes": 28622,
+    "sha256": "072a86d8e992eaf895cedc953eea8a9a421f446b99f1292cde7d3633826201ca"
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js",
-    "bytes": 29123,
-    "sha256": "ae02a45f1bd87b350d3dc3160c4d1554d372c61f1ed0b933f7352045728eabd1"
+    "bytes": 29971,
+    "sha256": "e62a34559305161a4b98bc10069400572f4b293642e8b41f011efe34d9b9816e"
   },
   {
     "path": "src/vendor/rigged-cat.js",
     "bytes": 15155,
     "sha256": "d467c50bd85fa6f5c965fb7a0adb1d4a8ec4d284ad511f76390fd9ab9b5345bf"
+  },
+  {
+    "path": "src/vendor/tabby-joints.mjs",
+    "bytes": 2340,
+    "sha256": "2e73865092705eab553d98787e76bda75269b1c11679bfd1bdb33d5d5d4af191"
   },
   {
     "path": "src/vendor/three.module.min.js",

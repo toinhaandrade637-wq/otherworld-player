@@ -39,12 +39,46 @@ function probe(){
  prove(report[1613].open.discGap>.01&&report[1613].n===6,'release participants');
  return report;
 }
+// Render the seven new cat views on demand. Use the same preset and capture path
+// as the studio. PNGs go to the caller's temporary directory, outside evidence.
+async function views(page,dir){
+ const fs=require('node:fs'),path=require('node:path');
+ fs.mkdirSync(dir,{recursive:true});
+ for(const id of ['cold','cat_reach','cat_coat','cat','cat_glint','cat_listen','cat_portrait','clay']){
+   const data=await page.evaluate(id=>{
+     const a=EP01, neutral=id==='clay', c=a.camera, rig=a.world.hooks.catRig;
+     const w=id==='cold'?1216:1152,h=w*9/16;
+     if(!a.reviewStation(neutral?'cat_coat':id))throw Error('unknown station '+id);
+     const saved=[];
+     if(neutral)rig.group.traverse(o=>{
+       if(!o.isMesh)return;
+       saved.push([o,o.material,o.visible]);
+       if(o.material.transparent)o.visible=false;
+       else o.material=new THREE.MeshStandardMaterial({color:0xbdb8ae,roughness:.85,side:THREE.DoubleSide});
+     });
+     try{
+       a.renderer.setSize(w,h,false);
+       c.aspect=w/h;c.updateProjectionMatrix();
+       const url=a.capture();
+       if(!url.startsWith('data:image/png;base64,')||a.renderer.getContext().isContextLost())
+         throw Error('invalid capture '+id);
+       return url.split(',')[1];
+     }finally{
+       for(const [o,m,visible] of saved){
+         if(o.material!==m)o.material.dispose();
+         o.material=m;o.visible=visible;
+       }
+     }
+   },id);
+   fs.writeFileSync(path.join(dir,id+'.png'),Buffer.from(data,'base64'));
+ }
+}
 async function gallery(p){
  for(const width of [390,1366]){
    await p.setViewportSize({width,height:830});
    await p.goto(base+'review.html#cold');
    const count=await p.locator('#rail button').count();
-   assert(count>=14);
+   assert.equal(count,19);
    for(let i=0;i<count;i++){
      const data=await p.evaluate(async()=>{
        const el=id=>document.getElementById(id),pic=el('pic');
@@ -53,9 +87,17 @@ async function gallery(p){
        const selected=document.querySelector('#rail button[aria-current="true"]');
        if(!selected||!el('enter').href.includes('shot='+id)||!pic.src.endsWith('/'+id+'.webp'))throw Error('selection '+id);
        if(!el('before').hidden){
+         const current=pic.src;
          el('before').click();await pic.decode();
-         if(pic.src.endsWith('/'+id+'.webp'))throw Error('comparison '+id);
+         if(pic.src===current)throw Error('comparison '+id);
          el('before').click();await pic.decode();
+         if(pic.src!==current)throw Error('return '+id);
+         if(id==='cat_coat'){
+           el('clay').click();await pic.decode();
+           if(!pic.src.endsWith('/clay.webp'))throw Error('clay');
+           el('clay').click();await pic.decode();
+           if(pic.src!==current)throw Error('restore materials');
+         }
        }
        return {id,w:document.documentElement.scrollWidth};
      });
@@ -74,6 +116,7 @@ async function gallery(p){
  try{
    const p=await b.newPage({viewport:{width:800,height:450}}),errors=[];
    p.on('pageerror',e=>errors.push(e.message));
+   p.on('console',m=>{if(m.type()==='error'&&/THREE.WebGLProgram|Shader Error/.test(m.text()))errors.push(m.text())});
    p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])});
    await gallery(p);
    if(!process.env.GALLERY_ONLY){
@@ -81,7 +124,14 @@ async function gallery(p){
      await p.goto(base+'index.html?qa=1&stills=1&shot=cold');
      await p.waitForFunction(()=>window.EP01?.ready,null,{timeout:240000});
      assert.equal(await p.evaluate(()=>EP01.getStudioState().activeCamera),'dust');
+     const light=await p.evaluate(()=>[1613.6,1613,1610,1612,1615].map(t=>{
+       EP01.story.seek(t,true);
+       const {proof}=EP01.story.view.thirdView.directorOpticsAudit();
+       return {t,receiver:proof?.receiver,cosine:proof?.cosine,rotated:proof?.actualAfterRotation};
+     }));
+     for(const hit of light)assert(hit.rotated&&hit.cosine>.998&&hit.receiver==='ThirdChairBearingFoot','shoe ray '+hit.t);
      console.log(JSON.stringify(await p.evaluate(probe)));
+     if(process.env.EP01_STILLS)await views(p,process.env.EP01_STILLS);
    }
    assert.deepEqual(errors,[]);
  }finally{await b.close()}

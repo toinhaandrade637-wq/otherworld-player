@@ -229,6 +229,13 @@
  const shoeReturnArc=[[.892,1.576],[.892,1.554],[.899,1.529],[.925,1.5275]];
  go('cheng',1620.35,1627.7,shoeReturnArc);
  go('cheng',1630.1,1633.5,shoeReturnArc.slice(0,-1).reverse().concat([dest('cheng','cat')]));
+ // Leave room for both ferrules as the 42 mm axle rolls diagonally.
+ // Lin steps back in to count before the far end is drawn. Ji stays
+ // outside the near fold until Chen steers the return alone.
+ goLocal('lin',1608,1608.87,[.958,1.648]);
+ goLocal('lin',1610.65,1611.20,dest('lin','cat'));
+ goLocal('ji',1608,1608.76,[.985,1.576]);
+ goLocal('ji',1626.78,1628,dest('ji','cat'));
  group(1634,1747,routeToCat.slice().reverse());
  // One short route from formation to distinct palm marks, separated in X.
  // Sequence is staggered to avoid crossing; all five positions remain distinct.

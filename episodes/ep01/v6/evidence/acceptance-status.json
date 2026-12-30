@@ -764,6 +764,13 @@
       "status": "partial",
       "scope": "Actual finite current R16 room/props/humans and unchanged R17 terrain-active source, 515 room and237 dense body samples; count regressions zero, residual yarn surface contacts, no raster/force/performance proof. Both query flags only.",
       "evidence": "round18-cat-terrain-optin/scope.json"
+    },
+    {
+      "id": "r19-tabby",
+      "title": "灰白虎斑的颈肩、抬爪与接触",
+      "status": "partial",
+      "scope": "开场与第三芯松爪的前肢转角、骨长及回放测试。灰模、角色近景和全屋取景可供人工审看。",
+      "evidence": "r19/verification.json"
     }
   ]
 }

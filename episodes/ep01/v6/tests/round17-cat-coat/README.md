@@ -1,6 +1,16 @@
 # Native dark tabby comparison
 
-Place this folder in EP01 tests/round17-cat-coat. From repository root:
+For R18, run both modes from the repository root. Each run checks the
+selected shader, repeatable reach and contact. The R18 eye, coat and
+arm changes intentionally differ from earlier revisions.
+
+    t=episodes/ep01/v6/tests/round17-cat-coat/tabby-dark-native.mjs
+    node "$t"
+    EP01_NATIVE_QUERY='?catCoat=dark' node "$t"
+
+## Historical comparison at ab85bd3
+
+Use the R17 checkout for the original byte comparison.
     tmp="$(mktemp -d)"
     git show a35d4ac:episodes/ep01/v6/src/tabby-domestic.js > "$tmp/tabby-before.js"
     t=episodes/ep01/v6/tests/round17-cat-coat/tabby-dark-native.mjs

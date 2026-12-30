@@ -213,7 +213,11 @@
   for(let name of (selection?.receiver?[selection.receiver]:['ThirdChairBarb','ThirdChairMainCleat','ThirdChairBearingFoot','ThirdChairExposedTenon'])){
    let peg=world.root.getObjectByName(name);if(!peg)continue;let b=new T.Box3().setFromObject(peg,true),center=b.getCenter(new T.Vector3());
    for(let y of (selection?.height!==undefined?[[center.y,b.max.y-.0003,center.y+(b.max.y-b.min.y)*.27][selection.height]]:[center.y,b.max.y-.0003,center.y+(b.max.y-b.min.y)*.27])){
-    let desired=new T.Vector3(center.x,y,center.z),axis=desired.clone().sub(mirror);
+    // At the second cue the hind paw masks the centre of this foot.
+    // Aim at the exposed edge of its actual rounded timber surface.
+    if(selection?.edge)y+=selection.edge[0]*(b.max.y-b.min.y);
+    const z=center.z+(selection?.edge?.[1]||0)*(b.max.z-b.min.z);
+    let desired=new T.Vector3(center.x,y,z),axis=desired.clone().sub(mirror);
     let hit=new T.Raycaster(mirror,axis.clone().normalize(),.0005,axis.length()+.006).intersectObject(peg,true)[0];if(!hit){lastShoeAudit.targetTests.push({name,y,hit:false});continue;}
     let blocked=obstruction(mirror,hit.point,[...skip,peg],.0007);lastShoeAudit.targetTests.push({name,y,point:hit.point.toArray(),blocked});if(blocked)continue;
     const incoming=mirror.clone().sub(source).normalize(),out=hit.point.clone().sub(mirror).normalize(),normal=incoming.clone().sub(out).normalize();if(normal.y<0)normal.multiplyScalar(-1);
@@ -260,11 +264,57 @@
    return result;
  }
  function shoeLightActual(id,s,proof){if(id!=='aye'||s?.shoe?.holder!==id||!proof||!eye.visible)return null;const m=metalPoint(eye,proof.theta);const a=verifyDirectorShoe(proof,eye,m);return a&&a.cosine>=.998?{...a,normal:proof.normal.slice(),actualSurfaceNormal:a.normal.slice(),orientationNormal:proof.normal.slice(),theta:proof.theta}:null;}
- function directorShoeReflection(e,t,weight=1){if(weight<.999){const candidate=shoeLightCandidate('aye',null,e);if(candidate)view.directorEvidence.reflectHeldShoe(candidate.normal,weight);return{proof:null,unrotatedCandidate:candidate||null,failure:'actual-orientation-transition'};}if(directorShoeCache&&Math.abs(t-directorShoeTime)<1){let c=directorShoeCache;if(view.directorEvidence.reflectHeldShoe(c.candidate.normal)){const m=metalPoint(e,c.theta),v=verifyDirectorShoe(c.candidate,e,m);if(v)return{proof:v,unrotatedCandidate:c.candidate,failure:null,cached:true};}}if(Math.abs(t-directorShoeTime)<.12)return{proof:null,unrotatedCandidate:null,failure:shoeVerifyFailure||'await-recheck'};directorShoeTime=t;let first=shoeLightCandidate('aye',null,e);if(!first)return{proof:null,unrotatedCandidate:null,failure:lastShoeAudit?.reason||'no-candidate'};
-   let failures=[];for(const theta of [0,Math.PI*.5,Math.PI,Math.PI*1.5]){let candidate=first,actual=null;
-    for(let i=0;i<4;i++){if(!view.directorEvidence.reflectHeldShoe(candidate.normal))break;const m=metalPoint(e,theta);if(!m)break;actual=verifyDirectorShoe(candidate,e,m);if(actual){directorShoeCache={theta,candidate};return{proof:actual,unrotatedCandidate:first,failure:null};}if(i<3){candidate=shoeLightCandidate('aye',null,e,m.point.toArray());if(!candidate)break;}}
-    failures.push({theta,failure:shoeVerifyFailure||lastShoeAudit?.reason});
-   }return{proof:null,unrotatedCandidate:first,failure:failures};
+ function directorShoeReflection(e,t,weight=1){
+   // Second glint: the toe of the raised shoe occludes the west window.
+   // Prefer the existing eastern ceiling panel throughout the wrist turn.
+   // Verify the incoming and reflected paths against the held shoe as usual.
+   const panel={source:[2.1,2.62,1.0]};
+   const timber={receiver:'ThirdChairBearingFoot',height:0,edge:[-.22,.44]};
+   const options=t>=1606.8?[{...panel,...timber},timber,panel,null]:[null];
+   if(weight<.999){
+     let candidate=null;
+     for(const source of options){
+       candidate=shoeLightCandidate('aye',null,e,null,source);
+       if(candidate)break;
+     }
+     if(candidate)view.directorEvidence.reflectHeldShoe(candidate.normal,weight);
+     return{proof:null,unrotatedCandidate:candidate||null,failure:'actual-orientation-transition'};
+   }
+   if(directorShoeCache&&Math.abs(t-directorShoeTime)<1){
+     const c=directorShoeCache;
+     if(view.directorEvidence.reflectHeldShoe(c.candidate.normal)){
+       const m=metalPoint(e,c.theta),v=verifyDirectorShoe(c.candidate,e,m);
+       if(v)return{proof:v,unrotatedCandidate:c.candidate,failure:null,cached:true};
+     }
+   }
+   if(Math.abs(t-directorShoeTime)<.12)return{proof:null,unrotatedCandidate:null,failure:shoeVerifyFailure||'await-recheck'};
+   directorShoeTime=t;
+   const failures=[];
+   let initial=null;
+   for(const selection of options){
+     const first=shoeLightCandidate('aye',null,e,null,selection);
+     if(!first)continue;
+     initial??=first;
+     for(const theta of [0,Math.PI*.5,Math.PI,Math.PI*1.5]){
+       let candidate=first;
+       for(let i=0;i<4;i++){
+         if(!view.directorEvidence.reflectHeldShoe(candidate.normal))break;
+         const m=metalPoint(e,theta);
+         if(!m)break;
+         const actual=verifyDirectorShoe(candidate,e,m);
+         if(actual){
+           directorShoeCache={theta,candidate};
+           return{proof:actual,unrotatedCandidate:first,failure:null};
+         }
+         if(i<3){
+           candidate=shoeLightCandidate('aye',null,e,m.point.toArray(),selection);
+           if(!candidate)break;
+         }
+       }
+       failures.push({theta,failure:shoeVerifyFailure||lastShoeAudit?.reason});
+     }
+   }
+   return{proof:null,unrotatedCandidate:initial,failure:initial?failures:(lastShoeAudit?.reason||'no-candidate')};
  }
  function renderDirectorOptics(q){directorOpticsAudit=null;if(q.live||!view||!world)return;
   cupGlint.visible=glow.visible=false;

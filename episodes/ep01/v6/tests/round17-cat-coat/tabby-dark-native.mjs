@@ -23,6 +23,8 @@ const fallback=globalThis.fetch;
 globalThis.fetch=async path=>String(path).startsWith('assets/models/')
   ? new Response(fs.readFileSync(ep+'/'+path)) : fallback(path);
 const rig=(await loadCat()).build(T);
+for(const module of ['tabby-life','tabby-whiskers','tabby-guard'])
+  await import(pathToFileURL(path.join(ep,'src',module+'.js')));
 await import(pathToFileURL(pathResolve(process.argv[2])));
 function pathResolve(x){return path.resolve(x||path.join(ep,'src/tabby-domestic.js'));}
 let skin;

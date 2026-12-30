@@ -19,6 +19,8 @@ const fallback=globalThis.fetch;
 globalThis.fetch=async path=>String(path).startsWith('assets/models/')
   ? new Response(fs.readFileSync(new URL('../'+path,import.meta.url))) : fallback(path);
 const rig=(await loadCat()).build(T);
+await import('../src/tabby-life.js');
+await import('../src/tabby-whiskers.js');
 await import('../src/tabby-domestic.js');
 let skin;
 rig.group.traverse(o=>{if(o.isSkinnedMesh)skin=o;});

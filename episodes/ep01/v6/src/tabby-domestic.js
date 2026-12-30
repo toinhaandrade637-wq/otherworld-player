@@ -23,9 +23,67 @@ float strands(vec3 p) {
 float oval(vec3 p,vec3 center,vec3 radii) {
   return 1.-smoothstep(.75,1.04,length((p-center)/radii));
 }
-float cornea(vec3 p) {
-  return max(oval(p,vec3(-.046,.510,.473),vec3(.016,.015,.008)),
-             oval(p,vec3(.011,.509,.474),vec3(.016,.015,.008)));
+// Optical coordinates are fitted to the two separate corneal caps in V37.
+// The right cap is foreshortened in bind space. Keep the canthi in place.
+uniform vec4 attention; // x, y, pupil aperture, lid closure
+varying vec3 eyeDirection;
+vec2 socket(vec3 p){
+  float right=step(-.019,p.x);
+  vec2 q=(p.xy-mix(vec2(-.0492,.5095),vec2(.0106,.50925),right))
+               /mix(vec2(.01364,.01206),vec2(.01045,.01196),right);
+  q.x+=q.y*mix(-.015,-.115,right);
+  return q;
+}
+float globe(vec2 a,vec3 p){
+  float edge=max(fwidth(a.y),.042);
+  float lid=length(a*vec2(.968,1.));
+  return (1.-smoothstep(.97-edge*.55,1.035+edge*.35,lid))
+      *smoothstep(.462,.467,p.z)*(1.-smoothstep(.476,.479,p.z));
+}
+vec3 wetEye(vec3 base,vec2 a,float wet,vec3 dir,float nap,vec3 face){
+  float s=sign(face.x+.019);
+  vec2 focus=attention.xy+vec2(-.052*s,.02);
+  vec2 iris=a-focus;
+  float r=length(iris);
+  float theta=atan(iris.y,iris.x);
+  float pupil=length(iris/vec2(attention.z,.762));
+  float blur=clamp(fwidth(pupil),.04,.25);
+  float ray=strands(vec3(cos(theta),sin(theta),r*.22)*35.);
+  float gild=smoothstep(.0,.94,r);
+  vec3 amber=mix(vec3(.071,.094,.048),vec3(.255,.192,.068),gild);
+  amber*=.96+.56*ray+.12*cos(67.*theta+1.9*sin(theta*22.)+r*3.);
+  amber*=1.-.73*smoothstep(-.15,.83,a.y);
+  amber*=1.-.87*smoothstep(.77,1.02,r);
+  amber+=vec3(.09,.063,.02)*exp(-abs(pupil-1.)*15.);
+  vec3 cornea=mix(vec3(.0021,.0017,.0013),amber,smoothstep(1.-blur*.51,1.+blur*.40,pupil));
+  // Window and pendant reflections travel across the convex surface.
+  vec2 sky=a-vec2(-.308,.369)-clamp(dir.xy,vec2(-.75),vec2(.75))*.41;
+  float radius=length(sky*vec2(.74,1.12));
+  float aa=clamp(fwidth(radius),.034,.176);
+  float key=1.-smoothstep(.08-aa*.48,.118+aa*.56,radius);
+  float fill=exp(-7.*dot(sky,sky));
+  float pin=length(sky-vec2(.29,.06));
+  cornea+=vec3(.044,.056,.079)*fill + vec3(.87,.94,1.06)*key
+      +vec3(.28,.22,.15)*(1.-smoothstep(.019,.063+aa*.34,pin));
+  float rim=smoothstep(.83,1.,length(a));
+  cornea=mix(cornea,vec3(.011,.005,.004),rim);
+  // The canthi stay fixed as the upper lid sweeps down. Cover a
+  // little of the round scleral cap even when the cat is alert.
+  float lidY=-.147+.117*a.x*a.x+.152*s*a.x;
+  float profile=pow(max(0.,1.-a.x*a.x*.976),.68);
+  float open=1.-attention.w;
+  float upper=lidY+1.072*open*profile;
+  float lower=lidY-.765*open*profile;
+  float margin=min(upper-a.y,a.y-lower);
+  float up=smoothstep(-.04,.24,a.y-lidY);
+  vec3 lidFur=mix(vec3(.166,.135,.115),vec3(.055,.047,.042),up);
+  vec3 lid=mix(vec3(.011,.008,.006),lidFur,smoothstep(.028,.34,-margin));
+  lid*=1.+.4*nap+.65*strands(face*vec3(1110.,310.,240.));
+  lid=mix(lid,base,.49*smoothstep(.58,1.,length(a)));
+
+  vec3 surface=mix(lid*.82,cornea,smoothstep(-.014,.09,margin));
+  surface*=.42+.58*smoothstep(0.,.22,abs(margin));
+  return mix(base,surface,wet);
 }
 float rhinarium(vec3 p) {
   return oval(p,vec3(-.008,.466,.513),vec3(.0155,.012,.0085));
@@ -41,10 +99,10 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
   float pigment=pow(luma+.001,.74);
   // Preserve the UV markings and the short guard hairs. Reduce red/yellow
   // pheomelanin, particularly the orange of the original front legs.
-  vec3 silver=vec3(1.02,.965,.94)*(.041+.59*pigment);
-  vec3 c=mix(silver,texel,.115);
+  vec3 silver=vec3(.992,.975,.969)*(.023+.39*pigment);
+  vec3 c=mix(silver,texel,.073);
   float ear=smoothstep(.542,.606,p.y)*smoothstep(.36,.41,p.z);
-  c=mix(c,texel*vec3(.79,.83,.92),ear*.47);
+  c=mix(c,texel*vec3(.79,.83,.92),ear*.30);
   float fuzz=.0050*strands(p*vec3(173.,86.,115.))+.003*hair;
   // Front mittens stop at the wrist. Rear stockings rise to the hock.
   float rear=1.-smoothstep(.03,.22,p.z);
@@ -54,20 +112,20 @@ vec3 tabby(vec3 texel,vec3 p,float hair,float eyes,float nose) {
   // A narrow white line between the eyes opens into whisker pads,
   // the underside of the jaw, and an asymmetric bib along the sternum.
   float bridge=abs(p.x+.009+.29*(p.y-.482));
-  float blaze=(1.-smoothstep(.004,.012,bridge+fuzz))*smoothstep(.477,.493,p.z)
-            *(1.-smoothstep(.489,.509,p.y));
-  float muzzle=(1.-smoothstep(.036,.059,abs(p.x+.009)+fuzz))
-            *(1.-smoothstep(.459,.479,p.y+fuzz))*smoothstep(.474,.505,p.z);
+  float blaze=(1.-smoothstep(.001,.008,bridge+fuzz))*smoothstep(.477,.493,p.z)
+            *(1.-smoothstep(.483,.502,p.y));
+  float muzzle=(1.-smoothstep(.043,.063,abs(p.x+.009)+fuzz))
+            *(1.-smoothstep(.459,.479,p.y+fuzz))*smoothstep(.461,.494,p.z);
   float collar=abs(p.x+.002+.009*sin(23.*p.y))+fuzz;
-  float width=.052+.014*sin((p.y-.287)*18.);
+  float width=.064+.016*sin((p.y-.287)*18.);
   float bib=(1.-smoothstep(width-.009,width+.006,collar))
-           *smoothstep(.331,.398,p.z+fuzz)*(1.-smoothstep(.410,.455,p.y));
+           *smoothstep(.326,.369,p.z+fuzz)*(1.-smoothstep(.410,.455,p.y));
   float belly=(1.-smoothstep(.185,.223,p.y+fuzz))*smoothstep(.009,.081,p.z)
             *(1.-smoothstep(.247,.315,p.z))*(1.-smoothstep(.031,.071,abs(p.x)));
   white=max(white,max(max(bib,belly),max(blaze,muzzle)));
-  vec3 ivory=vec3(.96,.921,.865)*(.52+.28*pigment+.08*hair);
+  vec3 ivory=vec3(.96,.921,.865)*(.41+.26*pigment+.11*hair);
   // Preserve the dark lip seam, nostrils, and individual whisker follicles.
-  white*=mix(1.,smoothstep(.003,.13,luma),smoothstep(.414,.440,p.y));
+  white*=mix(1.,smoothstep(.004,.095,luma),smoothstep(.414,.440,p.y));
   c=mix(c,ivory,white);
   c*=1.+hair*.36;
   vec3 rose=vec3(1.1,.47,.46)*(.008+.86*luma);
@@ -94,18 +152,26 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     const m = new T.MeshPhysicalMaterial();
     T.MeshStandardMaterial.prototype.copy.call(m, original);
     m.name=dark?'A29 | natural dark mackerel · native UV markings':'A29 | smoky grey mackerel · ivory bib and mittens';
-    m.sheen=.28;
+    const focus={value:new T.Vector4(0,-.055,.53,.06)};
+    m.userData.gaze=focus;
+    m.sheen=.19;
+    m.normalScale.multiplyScalar(.44);
+    m.map.anisotropy=4;
     m.sheenRoughness=.84;
     m.sheenColor.set(0x867e78);
     m.envMapIntensity=.68;
     m.roughness=.91;
     m.specularIntensity=.36;
     m.onBeforeCompile = shader => {
-      shader.vertexShader='varying vec3 coatRest;\n'+shader.vertexShader.replace(
-        '#include <begin_vertex>','#include <begin_vertex>\ncoatRest=position;');
+      shader.uniforms.attention=focus;
+      shader.vertexShader='varying vec3 eyeDirection; varying vec3 coatRest;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\ncoatRest=position;')
+        .replace('#include <project_vertex>',`#include <project_vertex>
+          vec3 direction=normalize(-mvPosition.xyz);
+          eyeDirection=normalize(direction * mat3(modelViewMatrix) * mat3(skinMatrix));`);
       shader.fragmentShader=coat+(dark?darkCoat:'')+shader.fragmentShader
         .replace('#include <map_fragment>',`#include <map_fragment>
-          float eyeMask=cornea(coatRest), noseMask=rhinarium(coatRest);
+          vec2 eyeCoord=socket(coatRest); float eyeMask=globe(eyeCoord,coatRest), noseMask=rhinarium(coatRest);
           float coatNap=nap(coatRest)*(1.-max(eyeMask,noseMask));
           diffuseColor.rgb=${dark?'tabbyDark':'tabby'}(diffuseColor.rgb,coatRest,coatNap,eyeMask,noseMask);`)
         .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
@@ -115,77 +181,13 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
           #ifdef USE_SHEEN
             material.sheenColor *= (1.-max(eyeMask,noseMask))*(.82+coatNap*.18);
           #endif
-          material.specularColor=mix(material.specularColor,vec3(.072),eyeMask);`);
+          material.specularColor=mix(material.specularColor,vec3(.072),eyeMask);`)
+        .replace('#include <opaque_fragment>',`
+          if(eyeMask>.0001)outgoingLight=wetEye(outgoingLight,eyeCoord,eyeMask,eyeDirection,coatNap,coatRest);
+          #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-r17':'ep01-domestic-bind-ivory-r2';
+    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-r18':'ep01-guarded-tabby-r18';
     return m;
-  }
-
-  function whiskers(T, skin, head) {
-    // The whisker pads of this rig are weighted entirely to head. Convert
-    // the roots, control points and widths with the same inverse bind.
-    const j=skin.skeleton.bones.indexOf(head);
-    const local=skin.skeleton.boneInverses[j].clone().multiply(skin.bindMatrix);
-    const P=[], N=[], C=[], I=[], V=(...p)=>new T.Vector3(...p);
-    const count=16, sides=5;
-    function filament(a,b,c,d,r,brightness) {
-      const path=new T.CubicBezierCurve3(a,b,c,d);
-      const frame=path.computeFrenetFrames(count,false);
-      const offset=P.length/3;
-      for(let k=0;k<=count;k++) {
-        const t=k/count, center=path.getPointAt(t), radius=r*(1.-.90*Math.pow(t,1.45));
-        for(let i=0;i<sides;i++) {
-          const angle=i*2*Math.PI/sides;
-          const n=frame.normals[k].clone().multiplyScalar(Math.cos(angle))
-            .addScaledVector(frame.binormals[k],Math.sin(angle));
-          const point=center.clone().addScaledVector(n,radius).applyMatrix4(local);
-          P.push(point.x,point.y,point.z);
-          n.transformDirection(local);
-          N.push(n.x,n.y,n.z);
-          const tint=brightness*(.56+.34*Math.min(1,t*3.5));
-          C.push(tint,tint*.94,tint*.84);
-          if(k) {
-            const i0=offset+(k-1)*sides+i, i1=offset+(k-1)*sides+(i+1)%sides;
-            I.push(i0,i1,i0+sides,i1,i1+sides,i0+sides);
-          }
-        }
-      }
-    }
-    let number=0;
-    for(const side of [-1,1]) {
-      for(let i=0;i<12;i++) {
-        const variation=Math.sin(i*5.37+side*2.93);
-        const t=(i+.42*variation)/11;
-        const x=-.008+side*(.018+.0034*(i%4)), y=.444+.017*t+.0016*variation;
-        const end=.122+.042*Math.sin(t*Math.PI)+variation*.013;
-        filament(
-          V(x,y,.503), V(x+side*.033,y+.007*t,.538+variation*.004),
-          V(side*end*.67,y-.013+.053*t,.559+.009*variation),
-          V(side*end-.009,y-.068+.107*t+.011*variation,.522+variation*.024),
-          .000405+.000071*variation, .90+.11*variation);
-        number++;
-      }
-      for(let i=0;i<4;i++) {
-        const x=-.018+side*(.043+.005*i);
-        filament(V(x,.533,.45),V(x,.546,.495),V(x+side*.012,.589,.502),
-          V(x+side*(.023+.008*i),.626-i*.017,.51+.013*Math.sin(i*3.7)),.000205,.81);
-        number++;
-      }
-    }
-    const g=new T.BufferGeometry();
-    g.setAttribute('position',new T.Float32BufferAttribute(P,3));
-    g.setAttribute('normal',new T.Float32BufferAttribute(N,3));
-    g.setAttribute('color',new T.Float32BufferAttribute(C,3));
-    g.setIndex(I);
-    const o=new T.Mesh(g,new T.MeshStandardMaterial({
-      vertexColors:true,roughness:.57,envMapIntensity:.28,side:T.DoubleSide
-    }));
-    o.name='A29 | tapered vibrissae'; o.receiveShadow=true;
-    // Cosmetic fibres cannot obstruct a sightline or certify a press.
-    o.userData.nonSolidDecal=true;
-    o.raycast=()=>{};
-    head.add(o);
-    return number;
   }
 
   function closeSeams(T, skin, dark=false) {
@@ -245,7 +247,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
       shader.uniforms.bindMatrixInverse={value:skin.bindMatrixInverse};
       shader.uniforms.boneTexture={value:skin.skeleton.boneTexture};
     };
-    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-seams-r17':'ep01-domestic-bib-seams';
+    m.customProgramCacheKey=()=>dark?'ep01-domestic-native-dark-seams-r18':'ep01-domestic-bib-seams';
     const o=new T.Mesh(patch,m);
     o.frustumCulled=false;
     o.morphTargetInfluences=skin.morphTargetInfluences;
@@ -259,7 +261,7 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
 
   function coldOpen(T,rig) {
     const {head,neck2,earL_01,frontUprL,frontLwrL,frontHorselinkL,frontFootL}=rig.bones;
-    const chain=[frontFootL,frontHorselinkL,frontLwrL,frontUprL];
+    const chain=[rig.bones.clavicleL,frontFootL,frontHorselinkL,frontLwrL,frontUprL];
     const update=rig.update, saved=[];
     const limit=x=>Math.max(0,Math.min(1,x));
     const smooth=x=>{x=limit(x);return x*x*(3-2*x);};
@@ -296,22 +298,54 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
       const reach=limit(q.paw||0);
       if(reach) {
         const goal=rig.group.localToWorld(V(-.17*smooth(reach/.88),
-          .015+.092*smooth(reach/.57)-.092*smooth((reach-.71)/.29),-.014*smooth(reach)));
-        for(let i=0;i<14;i++) {
-          for(const b of chain) {
-            const origin=b.getWorldPosition(V());
-            const from=rig.toe.getWorldPosition(V()).sub(origin).normalize();
-            const to=goal.clone().sub(origin).normalize();
-            if(from.dot(to)>.999999)continue;
-            const parent=b.parent.getWorldQuaternion(new T.Quaternion());
-            const delta=new T.Quaternion().setFromUnitVectors(from,to);
-            b.quaternion.premultiply(parent.clone().invert().multiply(delta).multiply(parent)).normalize();
-          }
-        }
+          .016+.092*smooth(reach/.57)-.092*smooth((reach-.71)/.29),-.014*smooth(reach)));
+        rig.reachLeft(goal,smooth(reach/.88));
       }
       rig.group.updateMatrixWorld(true);
     };
   }
+  function attend(rig,skin) {
+    const state=skin.material.userData.gaze.value;
+    const update=rig.update;
+    const tail=['tail1','tail2','tail3','tail4','tail_05'].map(name=>rig.bones[name]);
+    const neutral=skin.quaternion.clone().identity(), last=tail.map(b=>b.quaternion.clone());
+    let styled=false;
+    // Evaluate from absolute time. No random increments accumulate on replay.
+    const ramp=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
+    rig.update=function(q,...args){
+      if(styled)tail.forEach((bone,i)=>bone.quaternion.copy(last[i]));
+      const result=update(q,...args);
+      styled=!q.cat?.moving&&!q.live;
+      if(styled) {
+        // Keep a long arc from the sacrum. The original idle key compresses
+        // three caudal joints into a tight vertical curl.
+        tail.forEach((bone,i)=>{
+          last[i].copy(bone.quaternion);
+          const wave=Math.sin((q.t||0)*1.34-i*.52);
+          bone.quaternion.slerp(neutral,.87+.026*wave);
+          bone.rotateY((.045+.011*i)*wave);
+        });
+        rig.group.updateMatrixWorld(true);
+      }
+      const t=q.t??0, cold=t< -11, sound=t>=480 && t<486;
+      const w=cold?t+21:t;
+      const cycle=w-Math.floor(w/12.4)*12.4;
+      const blink=(phase,duration)=>{
+        const x=(cycle-phase)/duration;
+        return ramp(x/.32)*(1-ramp((x-.41)/.59));
+      };
+      const listen=sound?ramp((t-480)/.113)*(1-ramp((t-481)/3)):0;
+      const move=ramp((cycle-1.1)/.102)-ramp((cycle-2.48)/.126);
+      const blinkAmount=Math.max(blink(3.26,.314),blink(10.01,.246),.55*blink(7.06,.254));
+      const soft=.064+.035*Math.sin(t*1.49)+.04*(q.cat?.thirdReaction||0);
+      state.set(.031*Math.sin(t*.76)+.083*move-.12*listen,
+        (cold?-.16:-.065)+.025*Math.cos(t*1.019)-.092*listen,
+        (cold?.59:.512)+.031*Math.cos(t*.92)+.101*listen,
+        Math.min(1,soft+(1-soft)*blinkAmount));
+      return result;
+    };
+  }
+
   function apply(T, world) {
     const rig=world.hooks.catRig;
     if(rig.group.userData.domesticCoat)return rig.group.userData.domesticCoat;
@@ -319,14 +353,27 @@ vec3 tabbyDark(vec3 texel,vec3 p,float hair,float eyes,float nose) {
     rig.group.traverse(o=>{if(o.isSkinnedMesh)skin=o;});
     if(!skin || skin.geometry.attributes.position.count!==83336 || !rig.bones?.head)
       throw Error('A29 domestic coat requires the V37 short-haired skin');
-    const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')==='dark';
     const original=skin.material;
+    // Ease the taper of the last caudal segment, originally a hard spike.
+    const attr=skin.geometry.attributes.position;
+    for(let i=0;i<attr.count;i++) {
+      const y=attr.getY(i),z=attr.getZ(i);
+      if(z>-.28||y<.555)continue;
+      const u=(y-.555)/.09;
+      attr.setY(i,y-.032*u*u);
+      attr.setZ(i,z-.039*u*u);
+    }
+    attr.needsUpdate=true;
+    const dark=new URLSearchParams(globalThis.location?.search||'').get('catCoat')==='dark';
     skin.material=material(T,original,dark);
     const seams=closeSeams(T,skin,dark);
-    const count=whiskers(T,skin,rig.bones.head);
+    const count=root.EP01TabbyWhiskers.create(T,skin,rig.bones.head);
     coldOpen(T,rig);
+    root.EP01TabbyLife.apply(T,rig,skin);
+    attend(rig,skin);
+    const fibres=root.EP01TabbyGuard?.groom(T,skin,(lib,m)=>material(lib,m,dark))??0;
     return rig.group.userData.domesticCoat={
-      mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, seamTriangles:seams,
+      mode:dark?'natural dark mackerel, original UV markings':'smoky grey tabby, asymmetric ivory bib and paws', whiskers:count, guardHairs:fibres, seamTriangles:seams,
       originalUV:skin.material.map===original.map, originalNormals:skin.material.normalMap===original.normalMap,
       rootScale:rig.scale, coldOpen:true
     };

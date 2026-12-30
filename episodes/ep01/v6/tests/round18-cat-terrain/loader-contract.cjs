@@ -5,7 +5,7 @@ const src=fs.readFileSync(path.join(ep,'src/main.js'),'utf8');
 const m=src.match(/const catShape=(.+?);\n\s*const useRouteGait=(.+?);\n\s*const useRouteTerrain=(.+?);\n\s*async function loadRiggedCat\(\)\{return await \(await import\((.+?)\)\)\.loadCat\(\);\}/);
 assert(m,'actual main selector not found');
 const run=q=>vm.runInNewContext('const catShape='+m[1]+';const useRouteGait='+m[2]+';const useRouteTerrain='+m[3]+';'+m[4],{URLSearchParams,location:{search:q}});
-const standard='V37-derived-2b0ac310',route='route-c78505cb14de',terrain='terrain-v7-ae02a45f1bd8',legacy='physical8-r8-cat';
+const standard='V37-f419c3fbbf8b',route='route-072a86d8e992',terrain='terrain-v7-e62a34559305',legacy='physical8-r8-cat';
 const cases=[
  ['','standard'],['?catTerrain=footprint','standard'],['?catCoat=dark','standard'],['?catGait=route','route'],
  ['?catGait=route&catTerrain=','route'],['?catGait=route&catTerrain=Footprint','route'],

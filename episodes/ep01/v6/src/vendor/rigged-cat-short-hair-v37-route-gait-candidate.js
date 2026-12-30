@@ -1,3 +1,4 @@
+import {felineReach} from './tabby-joints.mjs';
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
 import {createCatWalkSupport,directorGait} from './cat-retarget-support-route-gait.js';
@@ -28,7 +29,16 @@ export async function loadCat(){
   const thirdPressCalibration=new Map(),directorPressCalibration=new Map();let pressMesh=null,pressVertices=null,lastPressProof=null,idleChainBase=null,thirdWasActive=false;
   const idleBones=Object.values(bones);
   const toe=bones.frontToeL,chain=['frontFootL','frontHorselinkL','frontLwrL','frontUprL'].map(n=>bones[n]).filter(Boolean);
-  function aimFoot(target){
+  const reachLeft=felineReach(T,group,bones);
+  function aimFoot(target,limitLift=false){
+    // Preserve the low contact solve. Start any high lift from the same
+    // pad-down configuration, before the short toe links can invert.
+    if(limitLift && target.y-group.getWorldPosition(v()).y>.019) {
+      const low=target.clone();low.y=group.getWorldPosition(v()).y+.019;
+      aimFoot(low);
+      reachLeft(target);
+      return;
+    }
     if(!toe)return;
     for(let i=0;i<12;i++){for(const b of chain){
       root.updateMatrixWorld(true);const at=b.getWorldPosition(v()),cur=toe.getWorldPosition(v()).sub(at).normalize(),des=target.clone().sub(at).normalize();
@@ -74,7 +84,7 @@ export async function loadCat(){
       key0=(present?'disc:':'floor:')+restKey,key=key0+':'+Math.round(paw*1000),store=q.live?thirdPressCalibration:directorPressCalibration,
       footBone=bones.frontFootL,floor=group.getWorldPosition(v()).y,goal=lift-.00010,scope=q.live?'live-exact-disc':'director-exact-disc';
     const restore=()=>{if(idleChainBase)idleBones.forEach((b,i)=>{b.quaternion.copy(idleChainBase[i].q);b.position.copy(idleChainBase[i].p);});group.updateMatrixWorld(true);};
-    const apply=(h,offset=0,shift=[0,0])=>{restore();aimFoot(group.localToWorld(v(shift[0],h,shift[1])));group.updateMatrixWorld(true);
+    const apply=(h,offset=0,shift=[0,0])=>{restore();aimFoot(group.localToWorld(v(shift[0],h,shift[1])),true);group.updateMatrixWorld(true);
       if(footBone){const localAxis=new T.Vector3(.09,0,-.09),worldAxis=localAxis.clone().applyQuaternion(group.getWorldQuaternion(new T.Quaternion())),angle=worldAxis.length(),rot=new T.Quaternion().setFromAxisAngle(worldAxis.normalize(),angle),pq=footBone.parent.getWorldQuaternion(new T.Quaternion());footBone.quaternion.premultiply(pq.clone().invert().multiply(rot).multiply(pq)).normalize();group.updateMatrixWorld(true);}
       // Residual compression is limited to 1.5mm at the real pad/wrist.
       if(footBone&&offset){const p=footBone.getWorldPosition(v());p.y+=offset;footBone.position.copy(footBone.parent.worldToLocal(p));group.updateMatrixWorld(true);}};
@@ -126,7 +136,7 @@ export async function loadCat(){
       restKey=[orientation,...at.map(x=>Math.round(x*10000)),...chip.map(x=>Math.round(x*10000)),Math.round(group.getWorldPosition(v()).y*10000)].join(':'),key0='paper:'+restKey,key=key0+':'+Math.round(paw*1000),store=paperPressCalibration,
       footBone=bones.frontFootL,floor=group.getWorldPosition(v()).y,goal=lift-.00010,scope='director-actual-paper-paw';
     const restore=()=>{if(idleChainBase)idleBones.forEach((b,i)=>{b.quaternion.copy(idleChainBase[i].q);b.position.copy(idleChainBase[i].p);});group.updateMatrixWorld(true);};
-    const apply=(h,offset=0,shift=[0,0])=>{restore();aimFoot(group.localToWorld(v(shift[0],h,shift[1])));group.updateMatrixWorld(true);
+    const apply=(h,offset=0,shift=[0,0])=>{restore();aimFoot(group.localToWorld(v(shift[0],h,shift[1])),true);group.updateMatrixWorld(true);
       if(footBone){const localAxis=new T.Vector3(.09,0,-.09),worldAxis=localAxis.clone().applyQuaternion(group.getWorldQuaternion(new T.Quaternion())),angle=worldAxis.length(),rot=new T.Quaternion().setFromAxisAngle(worldAxis.normalize(),angle),pq=footBone.parent.getWorldQuaternion(new T.Quaternion());footBone.quaternion.premultiply(pq.clone().invert().multiply(rot).multiply(pq)).normalize();group.updateMatrixWorld(true);}
       // Residual compression is limited to 1.5mm at the real pad/wrist.
       if(footBone&&offset){const p=footBone.getWorldPosition(v());p.y+=offset;footBone.position.copy(footBone.parent.worldToLocal(p));group.updateMatrixWorld(true);}};
@@ -245,7 +255,17 @@ export async function loadCat(){
       if(q.cat?.thirdPressY!=null)thirdContactAim(q,chipGroup);
       else if(first)firstPose=firstPressAim(q,firstRampGroup);
       else if(paper)paperContactAim(q,paperGroup);
-      else {const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0206 : .0148)+(q.paw||0)*.041,0));aimFoot(target);}
+      else {
+        // Three skips unchanged keys at idle time zero. Reset before IK,
+        // otherwise rewinding can reuse the preceding frame's wrist pose.
+        idleBones.forEach((bone,i)=>{
+          bone.quaternion.copy(idleChainBase[i].q);
+          bone.position.copy(idleChainBase[i].p);
+        });
+        group.updateMatrixWorld(true);
+        const target=group.localToWorld(v(0,(q.cat?.pressRise ? .0206 : .0148)+(q.paw||0)*.041,0));
+        aimFoot(target,true);
+      }
       walkSupport.solve(q,floorAt,{idleSupport:true,exclude:third||first||paper?['frontL']:[]});
       const attention=!!q.cat?.attention||!q.live&&(q.t>=58&&q.t<403||q.t>=1390&&q.t<1618);
       if(attention){bones.head.rotateY(.055*Math.sin(q.t*.48));bones.earL_01?.rotateZ(.09*Math.sin(q.t*1.6));}
@@ -259,6 +279,6 @@ export async function loadCat(){
   // Local isolated GPU audition only: sample the actual packaged clip and
   // corrective shape, never used by gameplay/contact proof.
   function previewNativeClip(name,t){if(!['idle','walk','run','sleep','act-cute'].includes(name)||!actions[name])throw Error('invalid isolated native clip');walkSupport.beforeFrame();firstSteady=null;firstPressProof=null;firstWasActive=false;thirdWasActive=false;mix.stopAllAction();actions[name].play();mix.setTime(t);mode='diagnostic';group.updateMatrixWorld(true);native.skeleton.update();return{clip:name,time:t,duration:actions[name].getClip().duration,morph:native.morphTargetInfluences?.slice(),oneActualSkin:true};}
-  update({t:0,paw:0});return {group,update,bones,toe,previewNativeClip,pressToeY:.0206,pressProof:()=>lastPressProof,firstPressProof:()=>firstPressProof,paperPressProof:()=>paperPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v),setRouteGaitEnabled:v=>{routeGaitEnabled=!!v;}};
+  update({t:0,paw:0});return {group,update,bones,toe,reachLeft,previewNativeClip,pressToeY:.0206,pressProof:()=>lastPressProof,firstPressProof:()=>firstPressProof,paperPressProof:()=>paperPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v),setRouteGaitEnabled:v=>{routeGaitEnabled=!!v;}};
  }};
 }

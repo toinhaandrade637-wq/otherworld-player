@@ -1,8 +1,16 @@
-# EP01 巨人住宅 · 三厘米视角 R15
+# EP01 巨人住宅 · 三厘米视角 R19
 
-[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [15 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [实测记录](v6/evidence/r15/verification.json)
+[在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
 
-从长绒里抬头，先让猫爪和六人同框。再看客厅剖视，定位沙发、书桌和粉椅。回到人物视线后，家具仍在相同的位置。实拍页可用左右键逐镜查看。长绒、准备、沙发口、救援和猫有旧帧对照，猫另有同机位灰模。
+从长绒里抬头，先让猫爪和六人同框。再看客厅剖视，定位沙发、书桌和粉椅。回到人物视线后，家具仍在相同的位置。实拍页可用左右键逐镜查看。长绒、准备、沙发口、救援、猫和松爪有旧帧对照，猫另有同机位灰模。
+
+## 灰白虎斑的动作
+
+[伸爪侧面](v6/review.html#cat_reach) · [外形对照](v6/review.html#cat_coat) · [眼神](v6/review.html#cat_portrait) · [听声](v6/review.html#cat_listen) · [抬爪前](v6/review.html#cat_glint) · [离开银扣](v6/review.html#cat)
+
+冷开从肩胛前移开始伸爪。前腕保持掌面方向，肘关节按上臂和前臂的原长求解。播放和倒回时从同一个站姿开始计算。08:00 随落槽声先转耳再低头。第二段鞋眼反光改瞄准承重木脚露出的侧面，避开猫的后爪和椅面。26:50 从侧上方看人和猫，26:53 镜头切到抬爪一侧，可以看清白袜与银扣之间的间隙。交互模式下切换机位只改相机。
+
+保留[地垫绳结步态选项](v6/index.html?catGait=route&catTerrain=footprint)，本轮画面使用默认步态。沿用 V37 蒙皮和 55 根骨骼。[深色原纹对照](v6/index.html?shot=cat_coat&catCoat=dark)与灰白版共用姿势。右颊过宽的部分在绑定时收紧，尾端的尖角做了圆滑处理。瞳孔、虹膜、窗光和眨眼由眼部曲面着色。外层短毛沿三角面取样，继承各自的皮肤骨骼和纹理。胡须和短毛只参与显示，接触由原猫掌网格检测。灯光反射、毛发和眼睑仍有实时近似，口鼻没有独立表情绑定。
 
 ## 尺度和机位
 
@@ -43,12 +51,15 @@ node tests/blocking_v742.js
 node tests/green_park_route_test.js
 node tests/prop-finishes-native.js
 node tests/tabby_domestic_native.mjs
+node tests/tabby-life-native.mjs
+node tests/tabby-arc.mjs
+node tests/blocking_shared_tow.cjs
 node tests/key-cavity-native.cjs
 node tests/free_order_rules_test.js
-node tests/r15-browser.cjs
+EP01_STILLS=/tmp/ep01-r19 node tests/r15-browser.cjs
 DIRECT=1 python3 tests/first_live_browser.py
 ```
 
 导演轨迹采样、原生网格抽查、实际交互和控制器模拟分别记录。六种顺序使用模拟接触验证资源与机关，完整六序的逐网格联排、全部技能组合、鞋带各角度的穿插以及 Windows 和手机实机帧率仍待复验。重型场景首次加载需要解码分块资产，低内存设备可以先看实拍。此版是可交互预演，尚未完成影视成片验收。
 
-[原阶段说明](v6/说明-EP01-实体与材质在制.md) · [上一轮提交](https://github.com/toinhaandrade637-wq/otherworld-player/commit/8b477d497947821c9768e224d403663b5dfd7b6a) · [资产台账](v6/asset-manifest.json) · [校验清单](v6/SHA256SUMS)
+[原阶段说明](v6/说明-EP01-实体与材质在制.md) · [上一轮提交](https://github.com/toinhaandrade637-wq/otherworld-player/commit/38cc0846c483f6e7dbdc43be61c2b5c167fac5e6) · [资产台账](v6/asset-manifest.json) · [校验清单](v6/SHA256SUMS)
