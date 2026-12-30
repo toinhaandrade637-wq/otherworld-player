@@ -20,35 +20,54 @@
  if(whiteEnabled){
   white.updateMatrixWorld(true);nav.frame('white',()=>({x:white.position.x,y:white.position.y,z:white.position.z,yaw:white.rotation.y}));
   const end=whiteObj.anchors.gangwayTip[2],deckY=whiteObj.anchors.deck?.[1]??1.25;
+  const doorX=whiteObj.anchors.board?.[0]??-5.35;
   nav.surface('white.actual_boarding_gangway','white','upper',{x0:-.80,x1:.80,z0:3.25,z1:end,y:deckY});
   nav.surface('white.actual_boarding_vestibule','white','upper',{x0:-.82,x1:.82,z0:1.68,z1:3.25,y:deckY});
   nav.surface('white.actual_enclosed_cabin_floor','white','upper',{x0:-5.72,x1:-1.72,z0:-1.53,z1:1.53,y:deckY});
+  // A load-bearing threshold overlaps both the cabin sole and vestibule deck.
+  // The overlap is sized for the 0.25m actor radius, so entry does not require
+  // a teleport or a one-frame unsupported gap at the side door.
+  nav.surface('white.actual_boarding_threshold','white','upper',{x0:doorX-.48,x1:doorX+.48,z0:1.00,z1:2.20,y:deckY});
+  // The cabin ends before the forward helm. This short deck passage is the
+  // real circulation spine between the enclosed passenger space and cockpit.
+  const helm=white.getObjectByName('yacht.short_black_driver_cockpit'),helmX=helm?.position.x??-1.40;
+  nav.surface('white.actual_aft_helm_passage','white','upper',{x0:-2.25,x1:helmX+1.35,z0:-1.48,z1:1.48,y:deckY});
   // The previous white-ship adapter supplied floors only. That let a walk
   // actor pass through the cabin shell and helm console because the visual
   // meshes are intentionally excluded from the blue-ship nav provider. Keep
   // the exact visual cabin as the source of dimensions, then register the
   // load-bearing walls and operator hardware as explicit metre obstacles.
   const wallY={y0:deckY,y1:deckY+2.52};
-  const whiteObstacle=(id,rect,opts={})=>nav.obstacle(id,'white','upper',{...rect,...wallY},opts);
+  const whiteObstacle=(id,rect,opts={})=>nav.obstacle(id,'white','upper',{...wallY,...rect},opts);
   whiteObstacle('white.cabin.port_wall',{x0:-5.85,x1:-1.62,z0:-1.76,z1:-1.64});
   // The starboard side has the actual boarding door cut out around gateX.
-  const doorX=whiteObj.anchors.board?.[0]??-5.35;
   whiteObstacle('white.cabin.starboard_wall.bow',{x0:-5.85,x1:doorX-.52,z0:1.64,z1:1.76});
   whiteObstacle('white.cabin.starboard_wall.aft',{x0:doorX+.52,x1:-1.62,z0:1.64,z1:1.76});
   whiteObstacle('white.cabin.bow_bulkhead',{x0:-5.91,x1:-5.79,z0:-1.76,z1:1.76});
-  whiteObstacle('white.cabin.aft_bulkhead',{x0:-1.68,x1:-1.56,z0:-1.76,z1:1.76});
+  // The aft partition has a central helm passage. Keep the two side cheeks
+  // solid and add only the upper head beam above the 1.36m door opening.
+  whiteObstacle('white.cabin.aft_bulkhead.port',{x0:-1.68,x1:-1.56,z0:-1.76,z1:-.68});
+  whiteObstacle('white.cabin.aft_bulkhead.starboard',{x0:-1.68,x1:-1.56,z0:.68,z1:1.76});
+  whiteObstacle('white.cabin.aft_bulkhead.header',{x0:-1.68,x1:-1.56,z0:-.68,z1:.68,y0:deckY+1.92,y1:deckY+2.52});
   const doorOpen=()=>whiteObj.anchors.boardingDoorOpen===true;
   whiteObstacle('white.cabin.boarding_door_leaf',{x0:doorX-.08,x1:doorX+.08,z0:1.64,z1:1.86},{enabled:()=>!doorOpen()});
+  // NavWorld caches its spatial grid. Invalidate it when the animated leaf
+  // changes state, otherwise an opened door would remain blocked until a
+  // later unrelated geometry refresh.
+  let previousDoorOpen=doorOpen();
+  nav.providerRefresh.push({id:'white-boarding-door-nav',refresh(){const next=doorOpen();if(next===previousDoorOpen)return false;previousDoorOpen=next;return true;}});
   whiteObstacle('white.vestibule.rail.port',{x0:-.51,x1:-.41,z0:1.76,z1:3.15});
   whiteObstacle('white.vestibule.rail.starboard',{x0:.41,x1:.51,z0:1.76,z1:3.15});
-  nav.surface('white.actual_helm_cockpit_floor','white','upper',{x0:.85,x1:5.58,z0:-1.48,z1:1.48,y:deckY});
-  whiteObstacle('white.helm.console',{x0:4.10,x1:4.55,z0:-1.14,z1:1.14},{y0:deckY,y1:deckY+1.65});
-  for(const [z,id] of [[-.66,'port'],[.66,'starboard']])whiteObstacle('white.helm.driver_seat.'+id,{x0:2.42,x1:3.18,z0:z-.38,z1:z+.38},{y0:deckY,y1:deckY+1.35});
+  // Helm children are authored under a -1.40m cockpit group offset. Keep the
+  // nav rectangles in the same white-frame coordinates as the real meshes.
+  nav.surface('white.actual_helm_cockpit_floor','white','upper',{x0:helmX+.55,x1:helmX+5.58,z0:-1.48,z1:1.48,y:deckY});
+  whiteObstacle('white.helm.console',{x0:helmX+4.10,x1:helmX+4.55,z0:-1.14,z1:1.14,y0:deckY,y1:deckY+1.65});
+  for(const [z,id] of [[-.66,'port'],[.66,'starboard']])whiteObstacle('white.helm.driver_seat.'+id,{x0:helmX+2.42,x1:helmX+3.18,z0:z-.38,z1:z+.38,y0:deckY,y1:deckY+1.35});
  }
  const local=shipObj.anchors[layer+'Corridor'];if(!local)throw Error('缺少真实船内起点');let a=nav.actor('inspection-only','ship',layer,W.vec(...local),{height:1.79,eye:1.66});let last=null;
  function legalLocal(x,z,frame='ship'){
  const y=frame==='white'?1.25:frame==='passenger'?passengerLocalY:shipObj.deckHeightAt?.(x,face)??base;if(!nav.frames.has(frame))return{ok:false,code:'unsupported_footprint'};
- const w=W.localToWorld(nav.frames.get(frame),W.vec(x,y,z));nav.refreshGeometry();const h=nav.support(w,layer,frame,.25),blocked=nav.obstructed(w,layer,a.radius,a.height);if(!h||blocked)return{ok:false,code:blocked?'mesh_capsule_collision':'unsupported_footprint'};
+ const w=W.localToWorld(nav.frames.get(frame),W.vec(x,y,z));nav.refreshGeometry();const h=nav.support(w,layer,frame,.25),blocked=nav.obstructed(w,layer,a.radius,a.height,null,frame==='white'?'white':null);if(!h||blocked)return{ok:false,code:blocked?'mesh_capsule_collision':'unsupported_footprint'};
  return{ok:true,foot:h.p,frame:h.s.frame,point:w};}
  function spawn(x=local[0],z=local[2],unused=0,frame='ship'){let r=legalLocal(x,z,frame);if(!r.ok)return r;a.frame=r.frame;a.foot=r.foot;return{ok:true,position:position(),frame:a.frame};}
  function position(){const q=nav.world(a),p=ship.worldToLocal(new T.Vector3(q.x,q.y,q.z));return p.toArray();}
@@ -64,10 +83,10 @@
  if(whiteEnabled&&(spec.preferWhite||k==='terminal')){let w0=spec.eye?white.worldToLocal(new T.Vector3(...spec.eye)):null,w1=spec.target?white.worldToLocal(new T.Vector3(...spec.target)):null;const bias=spec.preferWhite?-100:0;rings(w0,'white',1.44,bias);rings(w1,'white',1.44,bias+1);for(let z of [.3,1.5,2.8,3.8,4.8])add(0,z,'white',bias+2);}
  candidates.sort((a,b)=>a.score-b.score);let best=candidates[0];if(!best)return{ok:false,code:'no_climbable_support'};a.frame=best.frame;a.foot=best.foot;return{ok:true,position:position(),frame:a.frame,relocated:true};}
 
- function move(dx,dz){if(!Number.isFinite(dx)||!Number.isFinite(dz))return{ok:false};nav.refreshGeometry();let yaw=ship.rotation.y,c=Math.cos(yaw),s=Math.sin(yaw),before={...a.foot},previousFrame=a.frame,len=Math.hypot(dx,dz),ok=false;if(len>1e-7){ok=nav.move(a.id,(c*dx+s*dz)/len,(-s*dx+c*dz)/len,Math.min(.12,len/nav.speed));}if(ok&&a.frame==='white'){
+ function move(dx,dz){if(!Number.isFinite(dx)||!Number.isFinite(dz))return{ok:false};nav.refreshGeometry();let yaw=ship.rotation.y,c=Math.cos(yaw),s=Math.sin(yaw),before={...a.foot},previousFrame=a.frame,len=Math.hypot(dx,dz),ok=false;if(len>1e-7){ok=nav.move(a.id,(c*dx+s*dz)/len,(-s*dx+c*dz)/len,Math.min(.12,len/nav.speed),a.frame==='white'?'white':null);}if(ok&&a.frame==='white'){
  // Real swept white boat geometry; no inferred body corridor through a closed leaf.
  let w=nav.world(a),ray=new T.Raycaster(),bad=false;for(let y of [.18,.50,.90,1.25,1.65])for(let k=0;k<8;k++){let ang=k*Math.PI/4+yaw;ray.set(new T.Vector3(w.x,w.y+y,w.z),new T.Vector3(Math.cos(ang),0,Math.sin(ang)));ray.near=.006;ray.far=.245;let hit=ray.intersectObject(white,true).find(h=>{for(let p=h.object;p;p=p.parent)if(!p.visible)return false;return true;});if(hit){bad=true;break;}}if(bad){a.frame=previousFrame;a.foot=before;ok=false;}}
- if(ok){last={ok:true};return last;}let q=W.localToWorld(nav.frames.get(previousFrame),W.vec(before.x+dx,before.y,before.z+dz));last={ok:false,blocked:{code:nav.obstructed(q,layer,a.radius,a.height)?'mesh_capsule_collision':'unsupported_footprint'}};return last;}
+ if(ok){last={ok:true};return last;}let q=W.localToWorld(nav.frames.get(previousFrame),W.vec(before.x+dx,before.y,before.z+dz));last={ok:false,blocked:{code:nav.obstructed(q,layer,a.radius,a.height,null,previousFrame==='white'?'white':null)?'mesh_capsule_collision':'unsupported_footprint'}};return last;}
  function worldPose(){const p=nav.world(a),up=new T.Vector3(0,sign,0),pos=new T.Vector3(p.x,p.y,p.z);return{position:pos,eye:pos.clone().addScaledVector(up,a.eye),up};}
  return{spawn,spawnAtWorld,findSpawn,legalLocal,move,worldPose,nav,actor:a,get position(){return position()},get last(){return last},stats:{triangles:0,obstacles:nav.obstacles.length,surfaces:nav.surfaces.length},profile:{radius:.25,height:1.79,step:.085}};}
 G.EP07FreeShipNav={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07FreeShipNav;})(typeof window!=='undefined'?window:globalThis);
