@@ -45,6 +45,11 @@ const sw=!gl||/SwiftShader|llvmpipe|Software Renderer/i.test(device?gl.getParame
 const renderer=gl?new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true}):software(canvas)
 if(gl){
  if(gl.getExtension("EXT_color_buffer_float"))softbox(scene,renderer)
+ // Render in a filmic display space. The old linear output compressed skin
+ // highlights into a plastic grey band, especially on the face and forearms.
+ renderer.outputColorSpace=T.SRGBColorSpace
+ renderer.toneMapping=T.ACESFilmicToneMapping
+ renderer.toneMappingExposure=1.08
  renderer.autoClear=false
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
  key.shadow.intensity=.62
