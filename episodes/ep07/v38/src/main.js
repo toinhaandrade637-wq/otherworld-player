@@ -440,6 +440,8 @@ function chooseCast49(show){
  lastInput=performance.now();return true;
 }
 let held=false,game=new EP07Game({auto:true,variant:'v3'});game.seek(8,{replay:true});let state=game.currentState(),lastTick=performance.now(),version='v3';window.ep07={scene,renderer,cam,st,...(new URLSearchParams(location.search).get("qa")==="1"?{game}:{}),water,ship,whiteBoat,getState:()=>sessionKind==="director"?game.directorState():game.publicState(),loadStation,setCamera,refresh,shipObj,whiteObj,grounding,tests:()=>typeof EP07Game.tests==='function'?EP07Game.tests():null};
+window.ep07.getIslandWalkProvider=(station,face='A')=>{const q=st[Number(station)-1];return q?.[face==='B'?'B':'A']?.walkProvider||null;};
+window.ep07.getIslandWalkManifest=(station,face='A')=>window.ep07.getIslandWalkProvider(station,face)?.manifest||null;
 // Three independent local sessions; same engine instance preserves mounted nav
 // references, but histories are deep-cloned and never merged across scopes.
 let sessionKind='director';const sessionStore=new Map();
@@ -451,11 +453,12 @@ function enterScope(kind,opts={}){
  if(shuttlePreview){toast('请先完成实体暗箱校样并将真钥归位。');return readState();}
  if(sessionKind==='formal'&&kind!=='formal'&&walker?.formalRosterSnapshot?.()&&!readState().complete&&!readState().failed&&opts.abandonFormal!==true){toast('当前实体正式轮次不能仅保存规则后换场；请选择放弃后返回导演。');return readState();}
  stopPrivateReplay();window.ep07?.s1EvidenceReset?.();$('toast').classList.add('hide');
+ if(kind!=='formal'){formalCustody?.disconnect?.();formalOpeningCertificate=null;formalOpeningActive=false;}
  if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active||window.ep07?.islandWalk?.pending)window.ep07.islandWalk.exit();
  stopEquipment(true);stopCabinPhonePreview();stopStage3Preview();stopStage5Preview();inspectionPlayback=null;inspectionDirector?.reset();inspectionCarrier?.reset();paperDirector?.stop();stopStage2Preview();cancelMirrorTour();playing=false;
  if(sessionKind==='formal'&&opts.abandonFormal===true)sessionStore.delete(sessionKey());else sessionStore.set(sessionKey(),game.checkpoint());sessionKind=kind;automatic=kind==='director';
  const saved=!opts.fresh&&sessionStore.get(sessionKey());
- if(saved)game.restoreCheckpoint(saved);else{game.reset({auto:automatic,variant:version});if(opts.at!=null)game.seek(opts.at,{replay:opts.replay===true});}
+ if(saved)game.restoreCheckpoint(saved);else{game.reset({auto:automatic,variant:version});if(opts.at!=null&&kind!=='formal')game.seek(opts.at,{replay:opts.replay===true});}
  game.setAuto(automatic);navEpoch++;walker?.resetWorldScope?.();whiteVisualEpoch=null;whiteDirectorDeparture=false;state=readState();selected=getStation(state);
  if(kind==='formal'){showCast49=true;walker?.resetSeatSide?.('original');$('actorSide').value='original';routeOn=false;routeLayer.visible=false;$('route').classList.remove('active');peopleOn=true;figureGroup.visible=true;displayCast49();drag=null;if(mode!=='upper')changeMode('upper',true);setCamera('dock',true);}
  $('manual').textContent=kind==='director'?'进入正式试炼':'返回导演勘景';
@@ -1450,6 +1453,7 @@ const localEye=ship.worldToLocal(cam.position.clone()),faceSign=mode==='lower'?-
 }
 $('tabLook').onclick=()=>{$('lookPanel').classList.remove('hide');$('gamePanel').classList.add('hide');$('tabLook').classList.add('active');$('tabRule').classList.remove('active')};$('tabRule').onclick=()=>{$('lookPanel').classList.add('hide');$('gamePanel').classList.remove('hide');$('tabRule').classList.add('active');$('tabLook').classList.remove('active')};$('overview').onclick=()=>{if(window.ep07?.walk?.active||window.ep07?.islandWalk?.active){toast('退出实走后查看总览');return}gradualOverview()};$('reset').onclick=()=>setCamera(camKey);$('interior').onclick=()=>setCamera('corridor');for(let b of document.querySelectorAll('[data-cam]'))b.onclick=()=>{if(window.ep07?.islandWalk?.active){window.ep07.walkToCamera(b.dataset.cam);return}if(window.ep07?.walk?.active){toast('退出规则实走后切换摄影机');return}if(b.dataset.cam==='cabin'&&camKey==='cabin'&&!cabinPhonePreview&&cabinPhoneAllowed()){window.ep07.previewCabinPhone();return;}if(b.dataset.cam==='terminal'&&version==='text'&&camKey==='terminal'&&!viewFree){window.ep07.setTerminalFraming(terminalFraming==='wide'?'slots':'wide');return;}if(b.dataset.cam==='terminal'&&automatic){game.seek(1668,{replay:true});selected=4;loadStation(4);state=readState();if(mode!=='upper')changeMode('upper');refresh()}if(b.dataset.cam==='passenger'&&camKey!=='passenger')passengerView='towardShore';if(b.dataset.cam==='overview')gradualOverview();else {setCamera(b.dataset.cam);if(b.dataset.cam==='cabin'&&cabinPhoneAllowed())toast('再次点击独立候验室，可检查原电话握取与归位。')}};for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>window.ep07?.islandWalk?.active?window.ep07.walkToFace(b.dataset.mode):changeMode(b.dataset.mode);
 let openingGate=null,openingGatePose=null,openingGateShadowAt=0;
+let formalOpeningActive=false,formalOpeningCertificate=null,formalCustody=null;
 // The scripted three-second teaching film is an explicitly technical cut of
 // the same built mechanism, not the player's window and not a remote screen.
 // Keep all solids/colliders present, mask only the director camera for legibility.
@@ -1484,16 +1488,56 @@ function startOpeningGate(kind=null){
  if(!openingGate?.ok){toast(openingGate?.reason||'水幕候选不可用');openingGate=null;return false;}
  if(!openingGate.start())return false;openingGatePose=openingGate.sample(0);viewFree=true;lastInput=performance.now();$('openingWaterGate').textContent='停止水门演示';return true;
 }
+function startFormalOpening(){
+ if(sessionKind!=='formal'||walker?.active||!EP07OpeningSequence?.create){return false;}
+ const s=readState();if(selected!==1||getStation(s)!==1||s.elapsed!==0||!s.docked){toast('正式水门必须从一岛00:00开始。');return false;}
+ if(openingGateRunning())return false;
+ openingGate?.cancel?.();openingGate?.dispose?.();formalOpeningCertificate=null;formalOpeningActive=true;
+ openingGate=EP07OpeningSequence.create(T,{station:st[0],shipObj,actors:ppl,castFactory,centralTransfer,formalCertification:true,setSampleHardware(on,u=-7,cell=1){crewWindow61({elapsed:u,variant:'v3',solved:[]},on);for(const d of darkboxes)d.parts.cell.setCellEntry(on?cell:1);}});
+ if(!openingGate?.ok){formalOpeningActive=false;openingGate=null;toast(openingGate?.reason||'正式水门实体未构建');return false;}
+ if(!openingGate.start()){formalOpeningActive=false;openingGate=null;return false;}
+ openingGatePose=openingGate.sample(0);viewFree=true;lastInput=performance.now();$('openingWaterGate').textContent='正式水门进行中';return true;
+}
+function commitFormalOpening(){
+ if(!formalOpeningActive||formalOpeningCertificate||!openingGate?.state)return false;
+ const q=openingGate.state();if(q.physicalCertified!==true||q.prepared!==true||!Array.isArray(q.t0Roster)||q.t0Roster.length!==12||q.sameRigs!==true)return false;
+ const actors=new Map(),rigs=new Map();
+ try{
+  for(const row of q.t0Roster){const id=row.id,rig=walkActors.getObjectByName(id)||ppl.find(o=>o.name===id),layer=row.face==='lower'?'lower':'upper';if(!rig||!Array.isArray(row.local)||row.local.length!==3)throw Error('formal opening actor missing '+id);if(rig.parent!==walkActors)walkActors.add(rig);
+   const baseId=id.replace(/^(orig:|mirror:)/,'');const keyIndex=EP07Game.PAIRS.findIndex(pair=>pair[0]===baseId)+1;
+   const a=walker.nav.actor(id,'ship',layer,{x:row.local[0],y:row.local[1],z:row.local[2]},{original:id.startsWith('orig:'),keyId:(id.startsWith('mirror:')?'MK':'K')+keyIndex,eye:castFactory.profile(id)?.eye});
+   actors.set(id,a);rigs.set(id,rig);
+  }
+  walker.nav.actors=actors;walker.nav.refreshGeometry();
+  for(const [id,a] of actors){const rig=rigs.get(id),p=walker.nav.world(a),r=rig.getWorldPosition(new T.Vector3());if(Math.hypot(p.x-r.x,p.y-r.y,p.z-r.z)>.02||!walker.nav.support(p,a.layer,a.frame)||walker.nav.obstructed(p,a.layer,a.radius,a.height))throw Error('formal opening pose is not supported '+id);}
+  for(const id of ['aye','zhou','cheng','ji','chen','lin'])if(actors.get('orig:'+id)?.layer===actors.get('mirror:'+id)?.layer)throw Error('formal opening counterparts share layer '+id);
+ }catch(e){console.warn('formal opening certificate rejected',e.message);formalOpeningActive=false;return false;}
+ formalOpeningCertificate={token:`ep07-v742-opening:${navEpoch}`,physicallyCertified:true,prepared:true,actors,rigs,count:12,source:'opening-sequence',status:q};
+ // Keep the certificate as the opening authorization while the six real
+ // meshes are still seated. The native preparation stage consumes it one key
+ // at a time and installs the formal custody registry only after all six rows
+ // are actually held by their original rigs.
+ if(!walker.startFormalRoster?.()){formalOpeningCertificate=null;formalCustody.disconnect();formalOpeningActive=false;return false;}
+ formalOpeningActive=false;setOpeningTeachingLayer38(false);openingGatePose=null;last=performance.now();walker.enter('sender');$('openingWaterGate').textContent='再次查看片头';
+ formalNativePreparation=null;
+ const prepStarted=startFormalNativePreparation();
+ const nativeReady=formalCustody?.connected?.()===true;
+ playing=!prepStarted&&nativeReady;
+ if(prepStarted){$('play').textContent='▶ 等待实体钥匙出架';toast('实体水门完成，正在沿真实甲板走到钥匙架，逐把出架并挂接原始手部。');}
+ else if(nativeReady){$('play').textContent='⏸ 暂停规则时钟';toast('实体水门完成，12人 roster 与原始钥匙 custody 已锁定，正式时钟开始。');}
+ else{$('play').textContent='▶ 推进时间';toast('实体水门完成，钥匙实体预备未启动，正式时钟等待真实接触。');}
+ return true;
+}
 function applyOpeningGateFrame(now){
  if(!openingGateRunning())return;
- if(sessionKind!=='director'||selected!==1||getStation(readState())!==1||readState().elapsed!==0){cancelOpeningGate();return;}
+ if((sessionKind!=='director'&&!formalOpeningActive)||selected!==1||getStation(readState())!==1||readState().elapsed!==0){cancelOpeningGate();formalOpeningActive=false;return;}
  const priorTime=openingGatePose?.time;const q=openingGatePose=run38?.special?openingGate.sample(Math.min(openingGate.duration,(run38.gateOffset||0)+run38.t),{focus:run38.focus===true}):openingGate.advance(now);
  cam.position.copy(q.eye);cam.quaternion.copy(q.quaternion);cam.up.copy(q.up);target.copy(q.aim);if(cam.fov!==q.fov){cam.fov=q.fov;cam.updateProjectionMatrix();}
  setOpeningTeachingLayer38(q.preflightStage==='three-second-instruction');
  const side=q.cameraMode==='section'?'section':cam.position.y<0?'lower':'upper';if(mode!==side)syncMirrorSide(side);
  // A shadow update for every RAF was redundant and expensive during the water crossing.
  if(priorTime!==q.time){if(now-openingGateShadowAt>=125&&quality!=='fast'){renderer.shadowMap.needsUpdate=true;openingGateShadowAt=now}lastInput=now;}
- if(q.phase==='complete'){openingGate.finish();$('openingWaterGate').textContent=openingGate.kind==='shore-entry'?'蓝船验窗后的第二水幕':'再次查看片头';}
+ if(q.phase==='complete'){openingGate.finish();if(formalOpeningActive)commitFormalOpening();else $('openingWaterGate').textContent=openingGate.kind==='shore-entry'?'蓝船验窗后的第二水幕':'再次查看片头';}
 }
 function applyOpeningGateActors(){
  if(!openingGatePose)return;if(openingGate?.kind==='opening-sequence'){openingGate.applyActors(openingGatePose,peopleOn);if(openingTeachingLayer38)setOpeningTeachingLayer38(true);return;}const rows=new Map(openingGatePose.rows.map(r=>[r.id,r])),worldYaw=st[0].yaw;
@@ -1501,7 +1545,7 @@ function applyOpeningGateActors(){
  for(const rig of ppl){const q=rows.get(rig.name);if(!q){rig.visible=false;continue;}EP07OpeningWaterGate.applyActor(T,castFactory,rig,q,openingGatePose.time,worldYaw,peopleOn);}
 }
 if($('openingWaterGate'))$('openingWaterGate').onclick=()=>{if(!openingGateRunning()&&readState().elapsed!==0){part61(0,0);return}startOpeningGate()};
-window.ep07.startOpeningWaterGate=startOpeningGate;window.ep07.openingWaterGateState=()=>openingGate?{...openingGate.state(),pose:openingGatePose?{phase:openingGatePose.phase,time:openingGatePose.time,count:openingGatePose.count,space:openingGatePose.space||'shore',preflightStage:openingGatePose.preflightStage,caption:openingGatePose.sampleStatus?.caption,prepareElapsed:openingGatePose.prepareElapsed,physicalCertified:false,eye:openingGatePose.eye.toArray(),rows:openingGatePose.rows.map(r=>({id:r.id,foot:r.foot.toArray(),roll:r.roll}))}:null}:null;
+window.ep07.startOpeningWaterGate=startOpeningGate;window.ep07.startFormalOpening=startFormalOpening;window.ep07.openingWaterGateState=()=>openingGate?{...openingGate.state(),pose:openingGatePose?{phase:openingGatePose.phase,time:openingGatePose.time,count:openingGatePose.count,space:openingGatePose.space||'shore',preflightStage:openingGatePose.preflightStage,caption:openingGatePose.sampleStatus?.caption,prepareElapsed:openingGatePose.prepareElapsed,physicalCertified:openingGate.state().physicalCertified===true,eye:openingGatePose.eye.toArray(),rows:openingGatePose.rows.map(r=>({id:r.id,foot:r.foot.toArray(),roll:r.roll}))}:null}:null;
 function syncMirrorSide(side){mode=side;for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('active',b.dataset.mode===mode);shipObj.animation?.setCutaway?.('none');water.setMode?.(mode);}
 function resetMirrorButton(){const b=$('dive');if(b){b.textContent='连续穿水';b.classList.remove('active');b.removeAttribute('aria-pressed');}}
 function cancelMirrorTour(){const opened=cancelOpeningGate();if(!dive)return opened;dive=null;syncMirrorSide(cam.position.y<0?'lower':'upper');resetMirrorButton();lastInput=performance.now();return true;}
@@ -1544,7 +1588,7 @@ $('listen').onclick=()=>{if(!formalSenderSeat()||sessionKind==='formal'&&!playin
  if(sessionKind==='director'&&entry.station===4&&sample.tag.includes('两下敲击')){hear61('tap');toast('四岛录音拟音 · 两响之后，末段已删除。');return}
  if(sessionKind==='director'&&entry.station===1){hear61('old');return}const segments=(sample.segments||[sample]).filter(q=>Array.isArray(q.waveform)&&q.waveform.length&&Number.isFinite(q.durationSeconds)&&q.durationSeconds>0);if(!segments.length){toast('保留片段记录；该样本没有可复听原声。');return;}try{const ac=new (window.AudioContext||window.webkitAudioContext)(),rate=ac.sampleRate,lengths=segments.map(x=>Math.max(1,Math.round(x.durationSeconds*rate))),buf=ac.createBuffer(1,lengths.reduce((a,b)=>a+b,0),rate),out=buf.getChannelData(0);let offset=0;for(let i=0;i<segments.length;i++){const w=segments[i].waveform,n=lengths[i];for(let j=0;j<n;j++){const k=j/Math.max(1,n-1)*(w.length-1),a=Math.floor(k),f=k-a;out[offset+j]=Math.max(-1,Math.min(1,w[a]*(1-f)+w[Math.min(w.length-1,a+1)]*f));}offset+=n;}const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);activePrivateReplay={src,ac};src.onended=()=>{if(activePrivateReplay?.src===src)activePrivateReplay=null;ac.close();};src.start();toast('播放本窗保留的机关拟音；录音不能验人。');}catch(e){toast('录音暂不可播：'+e.message)}};
 
-$('retry').onclick=()=>{if(window.ep07?.islandWalk?.watergateActive){toast('先完成水幕换面。');return;}window.ep07?.s1EvidenceReset?.();if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active)window.ep07.islandWalk.exit();stopEquipment(true);clearEvidencePlayback();game.reset({auto:automatic,variant:version});navEpoch++;walker?.resetWorldScope?.();whiteVisualEpoch=null;whiteDirectorDeparture=false;state=readState();selected=1;loadStation(1);setCamera('dock');refresh()};$('route').onclick=()=>{if(sessionKind==='formal'){toast('正式试炼不显示内部路径标记');return;}routeOn=!routeOn;routeLayer.visible=routeOn;$('route').classList.toggle('active',routeOn)};$('figures').onclick=$('castQuick').onclick=()=>chooseCast49(!showCast49);
+$('retry').onclick=()=>{if(window.ep07?.islandWalk?.watergateActive){toast('先完成水幕换面。');return;}window.ep07?.s1EvidenceReset?.();if(walker?.active)walker.exit();if(window.ep07?.islandWalk?.active)window.ep07.islandWalk.exit();stopEquipment(true);clearEvidencePlayback();formalCustody?.disconnect?.();formalOpeningCertificate=null;formalOpeningActive=false;game.reset({auto:automatic,variant:version});navEpoch++;walker?.resetWorldScope?.();whiteVisualEpoch=null;whiteDirectorDeparture=false;state=readState();selected=1;loadStation(1);setCamera('dock');refresh()};$('route').onclick=()=>{if(sessionKind==='formal'){toast('正式试炼不显示内部路径标记');return;}routeOn=!routeOn;routeLayer.visible=routeOn;$('route').classList.toggle('active',routeOn)};$('figures').onclick=$('castQuick').onclick=()=>chooseCast49(!showCast49);
 window.ep07.setCharactersVisible=chooseCast49;
 window.ep07.cinema49={stats:()=>({...cinema49?.stats(),...castReport49,showCast:showCast49,air:airOn49,focusEnabled:focusOn49,audio:sound49?.stats()})};
 document.addEventListener('keydown',e=>{
@@ -1571,20 +1615,87 @@ function restorePOVArms(model){let prev=povArms.get(model);if(prev){for(const [o
 function showActualPOVArm(model,side='R'){let prev=new Map();model.traverse(o=>{if(!o.isMesh)return;prev.set(o,o.visible);let own=o.userData?.jointShell===true&&o.name.endsWith('/'+side+' articulated sleeve');for(let p=o;p;p=p.parent)if(['upper arm.'+side,'forearm.'+side,'hand.'+side].includes(p.name)){own=true;break;}if(!own)o.visible=false;});povArms.set(model,prev);}
 function poses(){
  if(!walker?.active&&!walker?.hasWhiteRoster?.()){walkActors.visible=false;return}walkActors.visible=peopleOn;let ids=new Set();
- for(let [id,a] of walker.nav.actors){ids.add(id);let model=walkActors.getObjectByName(id);if(!model){model=person(0,id);model.name=id;walkActors.add(model)}
+ for(let [id,a] of walker.nav.actors){ids.add(id);if(formalNativePreparation?.stage==='swap'&&['orig:aye','mirror:aye','orig:ji','mirror:ji'].includes(id))continue;let model=walkActors.getObjectByName(id);if(!model){model=person(0,id);model.name=id;walkActors.add(model)}
   restorePOVArms(model);const own=walker.active&&walker.actor?.id===id,held=!!(own&&a.hold&&walker.nav.inReach(id,a.hold)),visible=peopleOn&&!a.exited;
   castFactory.updateFromNav(model,walker.nav,a,{time:performance.now()/1000,visible:visible&&(!own||held)});
+  if(formalNativePreparation?.stage==='walk'&&formalNativePreparation.queue[formalNativePreparation.index]?.holder===id&&formalOpeningCertificate?.rigs?.get(id))poseFormalRackHand(id,formalOpeningCertificate.rigs.get(id),tableKeys.find(k=>k.name==='ship.key_'+formalNativePreparation.queue[formalNativePreparation.index].id.slice(1)));
   const match=typeof a.hold==='string'?a.hold.match(/station\d+:(upper|lower)(Original|Mirror)Grip/):null,hardware=match?recipientGrips41?.get(match[1],match[2].toLowerCase()):null;
   if(hardware&&window.EP07NativeGraspV41){const L=EP07NativeGraspV41.cylinder(T,hardware.knob,{angle:0});if(L)EP07NativeGraspV41.solve(T,castFactory,model,{position:model.position.clone(),yaw:model.rotation.y,layer:a.layer,kind:'hold',hand:'L',handTargetWorld:L.point,faceTarget:true,time:performance.now()/1000,force:true,visible:visible&&(!own||held)},{L});}
   if(held&&visible){const grip=castFactory.navAnchorWorld(walker.nav,a.hold),side=hardware?'L':'R';if(grip&&castFactory.contactError(model,grip,side)<.035)showActualPOVArm(model,side);else model.visible=false;}
  }
  for(let o of walkActors.children)if(!ids.has(o.name))o.visible=false;
 }
-if(window.EP07Walk?.mountProject){walker=EP07Walk.mountProject({T,shipObj,ship,st,darkboxes,recipientGrips:recipientGrips41,game,actorProfile:id=>castFactory.profile(id),getState:readState,getScope:()=>sessionKind,getEpoch:()=>navEpoch,isFormal:()=>sessionKind==='formal',formalRigFor(id){let r=walkActors.getObjectByName(id);if(!r){r=person(0,id);r.name=id;walkActors.add(r);}return r;},formalKeyHeld(a,cfg){return window.ep07.formalKeyRegistry?.held?.(a,cfg)===true;},camera:cam,renderer,toast,loadStation,allowPrivateFeedback:()=>formalSenderSeat(),allowMirrorSeat:()=>sessionKind!=='formal',allowAction:()=>sessionKind!=='formal'&&!(sessionKind==='lab'&&walker?.isWhiteTerminal?.())||formalActionAllowed(),onRoles(list){$('walkRole').replaceChildren(...list.map(r=>{let o=document.createElement('option');o.value=r.key;o.textContent=r.label;return o}));},onEnter(a){window.ep07.wetRailV46?.clear();cancelMirrorTour();playing=sessionKind==='formal';if(playing){last=performance.now();$('play').textContent='⏸ 暂停规则时钟';}lastInput=performance.now();$('walkControls').classList.remove('hide');$('walk').textContent='退出实走';$('walkNote').textContent=sessionKind==='formal'?'正式实走：1×时钟随行动，暂停时不能移动或操作。':'独立核验：可暂停定位，握持状态独立。';if(!walker?.isTerminal?.())document.querySelector('#walkRole').value='sender';},onExit(){stopPrivateReplay();playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';$('walkControls').classList.add('hide');$('walk').textContent='进入实走';$('walkNote').textContent='自由勘景可穿实体；实走按门、地面、机关碰撞约束。';walkActors.visible=false;if(sessionKind==='formal')setCamera('dock',true);},onActorPose(a){const next=a.layer==='lower'?'lower':'upper';if(next!==mode)syncMirrorSide(next);else water.setMode?.(mode);poses();lastInput=performance.now();},onInput(){lastInput=performance.now()},onCapture(p,event,side='original'){(window.ep07.captureVisualBySide??={})[side]=p;if(side==='original')window.ep07.captureVisual=p;lastInput=performance.now();},onBlur(){playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';},recordSample(cfg){let stn=st[cfg.station-1],a=walker.nav.actors.get(cfg.sender),src=stn?.m?.anchors?.[cfg.station===1?'looseRivet':'centralSlot'];if(!a||!src)return null;let q=src.getWorldPosition(V(0,0,0)),p=walker.nav.world(a),d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z),gain=Math.min(1,3/Math.max(3,d)),waveform=[];for(let k=0;k<384;k++){let t=k/384*1.2,signal=0;for(let tap of [.16,.47]){let z=t-tap-d/343;if(z>=0)signal+=Math.sin(z*2*Math.PI*21)*Math.exp(-z*31)*gain}let u=t-.78-d/343;if(u>=0&&u<.19)signal+=Math.sin(u*2*Math.PI*73+Math.sin(u*39))*Math.sin(u/.19*Math.PI)*gain*.48;waveform.push(Math.round(signal*10000)/10000)}return {tag:'机关拟音样本 · 非人物录音',waveform,description:'基于本站物理声源距离的可回放拟音，仅用于记录状态和声音证据机制验证，不代替剧本演员录音。'};}});window.ep07.walk=walker;
+if(window.EP07Walk?.mountProject){walker=EP07Walk.mountProject({T,shipObj,ship,st,darkboxes,recipientGrips:recipientGrips41,game,actorProfile:id=>castFactory.profile(id),getState:readState,getScope:()=>sessionKind,getEpoch:()=>navEpoch,isFormal:()=>sessionKind==='formal',formalRigFor(id){let r=walkActors.getObjectByName(id);if(!r){r=person(0,id);r.name=id;walkActors.add(r);}return r;},formalKeyHeld(a,cfg){return formalCustody?.held?.(a,cfg)===true;},consumeFormalOpening:()=>formalOpeningCertificate,formalBodyCertificate(a,rig){if(!a||!rig)return {collisionFree:false};const p=walker.nav.world(a),q=rig.getWorldPosition(new T.Vector3());return {collisionFree:Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z)<=.02&&!walker.nav.obstructed(p,a.layer,a.radius,a.height)};},camera:cam,renderer,toast,loadStation,allowPrivateFeedback:()=>formalSenderSeat(),allowMirrorSeat:()=>sessionKind!=='formal',allowAction:()=>sessionKind!=='formal'&&!(sessionKind==='lab'&&walker?.isWhiteTerminal?.())||formalActionAllowed(),onRoles(list){$('walkRole').replaceChildren(...list.map(r=>{let o=document.createElement('option');o.value=r.key;o.textContent=r.label;return o}));},onEnter(a){window.ep07.wetRailV46?.clear();cancelMirrorTour();playing=sessionKind==='formal';if(playing){last=performance.now();$('play').textContent='⏸ 暂停规则时钟';}lastInput=performance.now();$('walkControls').classList.remove('hide');$('walk').textContent='退出实走';$('walkNote').textContent=sessionKind==='formal'?'正式实走：1×时钟随行动，暂停时不能移动或操作。':'独立核验：可暂停定位，握持状态独立。';if(!walker?.isTerminal?.())document.querySelector('#walkRole').value='sender';},onExit(){stopPrivateReplay();playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';$('walkControls').classList.add('hide');$('walk').textContent='进入实走';$('walkNote').textContent='自由勘景可穿实体；实走按门、地面、机关碰撞约束。';walkActors.visible=false;if(sessionKind==='formal')setCamera('dock',true);},onActorPose(a){const next=a.layer==='lower'?'lower':'upper';if(next!==mode)syncMirrorSide(next);else water.setMode?.(mode);poses();lastInput=performance.now();},onInput(){lastInput=performance.now()},onCapture(p,event,side='original'){(window.ep07.captureVisualBySide??={})[side]=p;if(side==='original')window.ep07.captureVisual=p;lastInput=performance.now();},onBlur(){playing=false;if(sessionKind==='formal')$('play').textContent='▶ 推进时间';},recordSample(cfg){let stn=st[cfg.station-1],a=walker.nav.actors.get(cfg.sender),src=stn?.m?.anchors?.[cfg.station===1?'looseRivet':'centralSlot'];if(!a||!src)return null;let q=src.getWorldPosition(V(0,0,0)),p=walker.nav.world(a),d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z),gain=Math.min(1,3/Math.max(3,d)),waveform=[];for(let k=0;k<384;k++){let t=k/384*1.2,signal=0;for(let tap of [.16,.47]){let z=t-tap-d/343;if(z>=0)signal+=Math.sin(z*2*Math.PI*21)*Math.exp(-z*31)*gain}let u=t-.78-d/343;if(u>=0&&u<.19)signal+=Math.sin(u*2*Math.PI*73+Math.sin(u*39))*Math.sin(u/.19*Math.PI)*gain*.48;waveform.push(Math.round(signal*10000)/10000)}return {tag:'机关拟音样本 · 非人物录音',waveform,description:'基于本站物理声源距离的可回放拟音，仅用于记录状态和声音证据机制验证，不代替剧本演员录音。'};}});window.ep07.walk=walker;
+let formalNativeLedger=null,formalNativeRack=null,formalNativeTransfer=null,formalNativeShuttle=null,formalPhysicalCustody=null;
+try{
+ formalNativeLedger=window.EP07NativeKeyLedgerV42?.create(T,{keys:tableKeys,actors:ppl,cast:castFactory,Game:EP07Game,scene});
+ formalNativeShuttle=window.EP07V61PhysicalShuttle?.create(T,{ship:shipObj,transfer:centralTransfer});
+ const verifyNativeBody=(rig,hand,key)=>{
+  const n=castFactory.native(rig),side=hand==='L'?'handL':'handR',mark=n?.[side],blade=key?.getObjectByName?.('Key.unique_cut_alloy');
+  if(!mark||!blade)return false;
+  const grip=key.getObjectByName?.('key.grip');if(!grip)return false;
+  const c=window.EP07KeyContactV40?.create?.(T,blade)?.hand?.(n,hand);
+  return !!(c?.ok&&mark.getWorldPosition(V()).distanceTo(grip.getWorldPosition(V()))<=.012);
+ };
+ formalNativeRack=window.EP07NativeRackV45?.create(T,{shipObj,actors:ppl,keys:tableKeys,cast:castFactory,ledger:formalNativeLedger,allowed:()=>sessionKind==='formal'&&!!formalOpeningCertificate?.physicallyCertified&&!!formalOpeningCertificate?.prepared,verifyBody:verifyNativeBody});
+ formalNativeTransfer=window.EP07NativeKeyTransferV742?.create(T,{ledger:formalNativeLedger,rack:formalNativeRack,shuttle:formalNativeShuttle,actors:ppl,keys:tableKeys,cast:castFactory,scene,recipientFor:id=>{const n=Number(String(id).replace(/^K/i,''));return Number.isInteger(n)&&n>=1&&n<=6?'orig:'+EP07Game.PAIRS[n-1][1]:null},onEvent:e=>window.ep07.nativeKeyEvents=(window.ep07.nativeKeyEvents||[]).concat(e).slice(-120)});
+ formalPhysicalCustody=window.EP07KeyCustodyV40?.create(T,{ship:shipObj,transfer:centralTransfer,rooms:darkboxes,cast:castFactory,actors:ppl,station:st[0],existingShuttle:formalNativeShuttle});
+}catch(e){console.warn('formal native key mesh unavailable',e.message);}
+window.ep07.formalNativeKeyTransfer=formalNativeTransfer;
+window.ep07.nativeKeyRackStatus=()=>formalNativeRack?.snapshot?.()||[];
+window.ep07.nativeKeyLedgerStatus=()=>formalNativeLedger?.rows?.()||[];
+window.ep07.nativeKeyMeshStatus=()=>formalNativeTransfer?.inspect?.()||{unavailable:true};
+window.ep07.formalNativePhysicalStatus=()=>formalPhysicalCustody?.status?.()||{unavailable:true};
+window.ep07.issueNativeKey=(id,holder,hand='R')=>formalCustody?.nativeIssue?.(id,holder,hand)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.stepNativeKey=(id,dt=.016)=>formalCustody?.nativeStep?.(id,dt)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.startNativeKey=(id,cfg={})=>formalCustody?.nativeStart?.(id,cfg)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.seatNativeKey=(id)=>formalCustody?.nativeSeat?.(id)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.advanceNativeKey=(id,p)=>formalCustody?.nativeAdvance?.(id,p)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.presentNativeKey=(id)=>formalCustody?.nativePresent?.(id)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.receiveNativeKey=(id,actor,hand='R')=>formalCustody?.nativeReceive?.(id,actor,hand)||{ok:false,code:'formal_custody_unavailable'};
+window.ep07.rollbackNativeKey=(id)=>formalCustody?.nativeRollback?.(id)||{ok:false,code:'formal_custody_unavailable'};
+formalCustody=window.EP07FormalCustodyV742?.create({walker,game,canonical:EP07CanonicalV742,keyObjects:Array.from({length:6},(_,i)=>ship.getObjectByName?.('ship.key_'+(i+1))||null),nativeLedger:formalNativeLedger,nativeTransfer:formalNativeTransfer,nativeRack:formalNativeRack,physicalCustody:formalPhysicalCustody,rigFor:id=>ppl.find(o=>o.name===id)||null,nativeSelector:cfg=>({route:cfg.route,atDetent:true}),onNativeOutput:(value)=>centralTransfer?.setOutletPrivacyOpen?.(value),getState:readState,recordSample(cfg){let stn=st[cfg.station-1],a=walker.nav.actors.get(cfg.sender),src=stn?.m?.anchors?.[cfg.station===1?'looseRivet':'centralSlot'];if(!a||!src)return null;let q=src.getWorldPosition(V(0,0,0)),p=walker.nav.world(a),d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z);return {tag:'正式实体录音片段',waveform:null,durationSeconds:1.2,description:`本站录音器触点距 ${d.toFixed(3)}m，记录由当前实体走位触发。`};}});window.ep07.formalKeyRegistry=formalCustody;
+walker.physical.choose=(cfg)=>formalCustody?.choose(cfg)||{ok:false,code:'formal_custody_unavailable'};walker.physical.record=(cfg)=>formalCustody?.record(cfg)||{ok:false,code:'formal_custody_unavailable'};walker.physical.begin=(cfg)=>formalCustody?.begin(cfg)||{ok:false,code:'formal_custody_unavailable'};walker.physical.update=(dt)=>formalCustody?.update(dt)||null;
+// Formal opening consumes the same twelve rigs that crossed the water gate.
+// Before the clock can start, the two originals that arrived on the lower face
+// cross the existing ship water-swap, then each original walks the actual upper
+// deck to its named key cradle. No actor or key is repositioned by assignment.
+let formalNativePreparation=null;
+function startFormalNativePreparation(){
+ if(!formalCustody||!formalNativeTransfer||!formalNativeRack||!formalOpeningCertificate)return false;
+ const swap=window.EP07ShipWaterSwap?.createSubset?.(T,shipObj,ppl,{selected:['aye','ji'],fromFaces:{aye:'lower',ji:'lower'},height:id=>castFactory.profile(id)?.height||1.72});
+ if(!swap?.ok)return false;
+ if(!swap.start())return false;
+ formalNativePreparation={stage:'swap',swap,elapsed:0,queue:EP07Game.PAIRS.map((p,i)=>({id:'K'+(i+1),holder:'orig:'+p[0],hand:'R',home:null,returning:false,issued:false})),index:0,frames:0,error:null,complete:false};
+ return true;
+}
+function navWorldToLocal(v){const f=walker?.nav?.frames?.get('ship');if(!f)return null;const q=typeof f.pose==='function'?f.pose():f.pose||{},c=Math.cos(q.yaw||0),ss=Math.sin(q.yaw||0),x=v.x-(q.x||0),z=v.z-(q.z||0);return{x:c*x-ss*z,y:v.y-(q.y||0),z:ss*x+c*z};}
+function poseFormalRackHand(actor,rig,key,offset=[0,0,0]){const a=walker.nav.actors.get(actor);if(!a||!rig||!key)return false;const grip=key.getObjectByName?.('key.grip');if(!grip)return false;castFactory.updateFromNav(rig,walker.nav,a,{time:performance.now()/1000,visible:true});const holder=ship.getObjectByName?.(key.userData?.holderName);if(!key.userData.nativeRackGripHomeWorld)key.userData.nativeRackGripHomeWorld=grip.getWorldPosition(V()).clone();let target=key.userData.nativeRackGripHomeWorld.clone();if(holder){const q=holder.getWorldQuaternion(new T.Quaternion());target.add(V(...offset).applyQuaternion(q));}else target.add(V(...offset));if(window.EP07NativeGraspV41){const L=window.EP07NativeGraspV41.solve(T,castFactory,rig,{position:rig.position.clone(),yaw:rig.rotation.y,layer:a.layer,kind:'hold',hand:'R',handTargetWorld:target,faceTarget:true,time:performance.now()/1000,force:true,visible:true});if(L)return castFactory.contactError(rig,target,'R')<=.035;}return castFactory.contactError(rig,target,'R')<=.035;}
+function tickFormalNativePreparation(dt){
+ const p=formalNativePreparation;if(!p||p.complete||p.error)return;
+ if(p.stage==='swap'){
+  p.elapsed=Math.min(p.swap.duration,p.elapsed+Math.max(0,Math.min(.25,dt||0)));
+  const q=p.swap.sample(p.elapsed);for(const id of ['orig:aye','mirror:aye','orig:ji','mirror:ji']){const r=q.rows?.find(x=>x.id===id),rig=formalOpeningCertificate.rigs.get(id);if(r&&rig)p.swap.applyActor(castFactory,rig,r,p.elapsed,true);}
+  if(p.elapsed>=p.swap.duration-1e-6){p.swap.finish();for(const id of ['orig:aye','orig:ji','mirror:aye','mirror:ji']){const r=q.rows?.find(x=>x.id===id),a=walker.nav.actors.get(id);if(r&&a){a.layer=r.face;a.foot={x:r.local[0],y:r.local[1],z:r.local[2]};a.yaw=r.yaw;}}walker.nav.refreshGeometry();for(const item of p.queue){const a=walker.nav.actors.get(item.holder);if(a)item.home={frame:a.frame,layer:a.layer,foot:{x:a.foot.x,y:a.foot.y,z:a.foot.z},yaw:a.yaw};}p.stage='walk';}
+  return;
+ }
+ const item=p.queue[p.index];if(!item){
+  if(!formalCustody?.installOpening?.(formalOpeningCertificate)){p.error='native ledger rows failed after rack release';return;}
+  p.complete=true;playing=true;$('play').textContent='Ⅱ 暂停';toast('六把原始钥匙已完成实体出架与手部挂接，正式时钟开始。');return;}
+ const a=walker.nav.actors.get(item.holder),rig=formalOpeningCertificate.rigs.get(item.holder),key=tableKeys.find(k=>k.name==='ship.key_'+item.id.slice(1));if(!a||!rig||!key){p.error='native rack actor/key missing';return;}
+ const holder=ship.getObjectByName?.(key.userData?.holderName);if(!holder){p.error='native rack holder missing';return;}
+ const target=key.getObjectByName('key.grip').getWorldPosition(V()),pos=walker.nav.world(a),dx=target.x-pos.x,dz=target.z-pos.z,dist=Math.hypot(dx,dz);
+ if(item.returning){const hp=item.home,cur=walker.nav.world(a),hx=hp.foot.x-cur.x,hz=hp.foot.z-cur.z,hd=Math.hypot(hx,hz);if(hd>.08){walker.nav.move(a.id,hx,hz,Math.min(.25,Math.max(.016,dt||0)));castFactory.updateFromNav(rig,walker.nav,a,{time:performance.now()/1000,visible:true});return;}item.returning=false;p.issued=false;p.frames=0;p.index++;return;}
+ if(dist>.76){walker.nav.move(a.id,dx,dz,Math.min(.25,Math.max(.016,dt||0)));return;}
+ const lift=p.issued?Math.min(.075,p.frames*.006):0,pull=p.issued&&lift>.045?Math.min(.085,(lift-.045)*2.8):0;poseFormalRackHand(a.id,rig,key,[0,lift,-pull]);const held=formalNativeTransfer.held(item.id);if(!held){if(!p.issued){const r=formalCustody.nativeIssue(item.id,item.holder,item.hand);if(!r?.ok){if(r?.code==='actual_rack_home_or_body_missing'||r?.code==='actual_named_original_hand_contact_missing'){p.frames++;if(p.frames>240){p.error=r.code;return;}return;}p.error=r?.code||'native rack issue failed';return;}p.issued=true;p.frames=0;}const r=formalCustody.nativeStep(item.id,Math.min(.025,Math.max(.001,dt||.016)));p.frames=Math.max(p.frames+1,Number(r?.frames)||0);if(!r?.ok){p.error=r?.code||'native rack step failed';return;}if(r.phase!=='held'){p.frames++;return;}}
+ item.returning=true;
+}
+window.ep07.formalNativePreparation=()=>formalNativePreparation?{stage:formalNativePreparation.stage,index:formalNativePreparation.index,total:formalNativePreparation.queue.length,complete:formalNativePreparation.complete,error:formalNativePreparation.error,mesh:formalNativeTransfer?.inspect?.()||null}:null;
+window.ep07.retryFormalNativePreparation=()=>{if(formalNativePreparation?.complete)return true;try{formalNativeTransfer?.reset?.();formalNativeRack?.reset?.();formalNativeLedger?.reset?.();}catch(_){}formalNativePreparation=null;const ok=startFormalNativePreparation();if(ok){playing=false;toast('重新开始真实钥匙架出架动线。');}return ok;};
 whiteBoarding=EP07WhiteBoarding.create(T,{blue:shipObj,white:whiteObj,nav:walker.nav,IslandNav:EP07IslandNav,game,onBoard(a,result){lastInput=performance.now();renderer.shadowMap.needsUpdate=true;}});
 walker.attachWhiteBoarding(whiteBoarding);window.ep07.whiteBoardingStatus=()=>({physical:whiteBoarding.inspect(),roster:walker.whiteStatus(),currentWhite:walker.whiteAboardCount?.()??0});
 $('walk').onclick=()=>{cancelMirrorTour();if(walker.active){walker.exit();setCamera('human');refresh();return}if(walker.hasWhiteRoster?.()){toast('终局原身位置仍保留，请用终局实走继续。');refresh();return}playing=false;if(automatic){const at=(selected-1)*180+8+(selected<=4&&readState().visit===2?1080:0);enterScope('lab',{fresh:true,at,replay:false});toast('独立分站核验样板，不写入正式试炼')}else{stopEquipment(true);selected=getStation(readState());loadStation(selected)}state=readState();if(!state.docked){toast('请推进到下一靠泊班次再进入实走');return}syncWorld(state,performance.now()/1000);walker.enter('sender');$('walkRole').value='sender';$('walkNote').textContent=sessionKind==='formal'?'正式实走：发件人/候验人各自到实际握柄，可交替角色但1×时钟继续。':'独立分站实走验证：可暂停时间定位。';refresh();};
-$('campaign').onclick=()=>{cancelMirrorTour();if(walker.active)walker.exit();playing=false;enterScope('formal',{fresh:true,at:0,replay:false});state=readState();selected=1;loadStation(1);syncWorld(state,performance.now()/1000);if(!walker.startFormalRoster?.()){toast('十二原/镜真实候验脚点未验，正式未开启。');refresh();return;}walker.enter('sender');toast('已建立12人候验原型；正式水门、真实领钥与换层前置未接通，计时尚未开放。独立实走不计分。');refresh()};
+$('campaign').onclick=()=>{cancelMirrorTour();if(walker.active)walker.exit();formalCustody?.disconnect?.();formalOpeningCertificate=null;playing=false;enterScope('formal',{fresh:true,at:0,replay:false});state=readState();selected=1;loadStation(1);syncWorld(state,performance.now()/1000);if(!startFormalOpening()){toast('正式水门实体未就绪，12人 roster 保持锁定。');refresh();return;}toast('正式水门已启动，12人必须完成实体过门与准备段后才开放赛钟。');refresh()};
 $('walkTerminal').onclick=()=>{cancelMirrorTour();
  if(version!=='text'){
   if(sessionKind==='director'){enterScope('lab',{fresh:true,at:1684,replay:true});state=readState();selected=4;loadStation(4);syncWorld(state,performance.now()/1000);
@@ -2285,7 +2396,10 @@ if($('equipmentDemo'))$('equipmentDemo').onclick=toggleEquipment;if($('inspectCa
 if($('capture'))$('capture').onclick=()=>{try{const a=document.createElement('a');a.href=window.ep07.capture();const stage=window.ep07?.photoState;const tag=stage==='complete'?'':stage==='fallback'?'_材质回退预览':'_摄影材质未完成快速预览';a.download='EP07_镜像群岛'+tag+'_'+Date.now()+'.png';a.click();if(tag)toast('已保存'+tag.slice(1)+' · 非完整摄影材质验收图')}catch(e){toast('截图失败：'+e.message)}};
 // No background geometry builds during interaction; stations generated on demand.
 let formalStepping=false;
-function formalPreflightCertified(){return false; /* engineering gate: real watergate/physical key custody unconnected */}
+function formalPreflightCertified(){
+ const roster=walker?.formalRosterSnapshot?.();
+ return sessionKind==='formal'&&!formalOpeningActive&&formalOpeningCertificate?.physicallyCertified===true&&formalOpeningCertificate?.prepared===true&&roster?.count===12&&roster?.allSame===true&&formalCustody?.connected?.()===true;
+}
 function formalActionAllowed(){
  if(!playing||sessionKind==='formal'&&(!formalPreflightCertified()||!walker?.formalRosterSnapshot?.()?.allSame))return false;
  // Discrete UI/keyboard actions between frames get their actual wall time.
@@ -2396,7 +2510,7 @@ window.ep07.studio48={
 
 function frame(now){requestAnimationFrame(frame);if(parked48||captureBufferTemporary38)return;// RAF timestamp may lag an input handler's performance.now(); use one monotonic wall-clock sample for both.
 let clockNow=Math.max(last,performance.now()),rawDt=(clockNow-last)/1000,dt=Math.min(.25,rawDt);last=clockNow;
-if(cabinPhonePreview||stage3Preview&&stage3Preview.clock<4)lastInput=now;updateEquipment(dt);stepInspection(dt);updatePaperDirector(dt);if(window.ep07?.islandWalk?.active){playing=false;window.ep07.islandWalk.update(dt)}if(sessionKind==='formal'||sessionKind==='lab'&&walker?.isWhiteTerminal?.()){
+if(cabinPhonePreview||stage3Preview&&stage3Preview.clock<4)lastInput=now;updateEquipment(dt);stepInspection(dt);updatePaperDirector(dt);if(formalNativePreparation&&!formalNativePreparation.complete&&!formalNativePreparation.error)tickFormalNativePreparation(dt);if(window.ep07?.islandWalk?.active){playing=false;window.ep07.islandWalk.update(dt)}if(sessionKind==='formal'||sessionKind==='lab'&&walker?.isWhiteTerminal?.()){
  if(playing&&(sessionKind!=='formal'||formalPreflightCertified()&&walker?.formalRosterSnapshot?.()?.allSame)){try{
   formalStepping=true;
   const active=!!walker?.active;
