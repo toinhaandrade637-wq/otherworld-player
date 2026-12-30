@@ -1,0 +1,290 @@
+{
+  "id": "A21",
+  "episode": "EP06",
+  "title": "织梦 · 梦境集市",
+  "version": "R1",
+  "status": "三维分场排演，人物为动作替身",
+  "basis": "《人间乐园》V7.4.2 分场剧本、规则与项目文档",
+  "entry": "index.html",
+  "units": "m",
+  "source": "原创程序化场景、材质、道具、人物与实时渲染截图。构图参考项目平面图和六景日夜图。未打包参考原图与剧本。",
+  "modules": {
+    "market.js": "北岸街市、两岸、水门和屋面",
+    "fleet.js": "河心双舟、桥面、离港船、三闸与绞索",
+    "props.js": "票簿、双联押条、秤、玻璃罐、旧饭桌和蒸汽",
+    "company.js": "人物、坐凳、借筐和手部接触",
+    "river.js": "昼夜光照与水面反射",
+    "rules.js": "六人登记、借诺、置换、赎回与闭市",
+    "route.js": "可行区、五条导览与走位"
+  },
+  "vendor": {
+    "name": "Three.js r170",
+    "url": "https://github.com/mrdoob/three.js/tree/r170",
+    "license": "MIT",
+    "notice": "../../assets/props/vendor/three-r170/LICENSE.txt",
+    "files": [
+      {
+        "path": "../../assets/props/vendor/three-r170/three.module.min.js",
+        "bytes": 691648,
+        "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+      },
+      {
+        "path": "../../assets/props/vendor/three-r170/controls/OrbitControls.js",
+        "bytes": 32134,
+        "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+      },
+      {
+        "path": "../../assets/props/vendor/three-r170/environments/RoomEnvironment.js",
+        "bytes": 3606,
+        "sha256": "85869bdd22f7cf0b22e68dcefe6cb710480af0f5c901a76f7a7764fd07fc8014"
+      },
+      {
+        "path": "../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js",
+        "bytes": 31768,
+        "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6062,
+      "sha256": "cba135e9f36a65e4d8bc1f2c9302116d6f83f961f5452862f3ded244fc64b7c1"
+    },
+    {
+      "path": "company.js",
+      "bytes": 8733,
+      "sha256": "55db49a59ccdf81384fa9282658abdc0c237d46c835618a9663af91b361408a2"
+    },
+    {
+      "path": "fleet.js",
+      "bytes": 32048,
+      "sha256": "a04e340d1a354a66291faedd4c50eea4f5cdd35b0dac8fbfada7e77129fdfe62"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2396,
+      "sha256": "b7ce16d2c1f89f377d6d18c0f73de5b6d32a46411a80be87744e1d632e277751"
+    },
+    {
+      "path": "kit.js",
+      "bytes": 6220,
+      "sha256": "c6a8559bf67280dd80db9fdcbbfde679170f1c618db6234ee13ed019c47b9d6e"
+    },
+    {
+      "path": "main.js",
+      "bytes": 19799,
+      "sha256": "083d70035d6038a9264bcfe389ea8bcd5c0a20928ec06f7566b0ef97e469d99b"
+    },
+    {
+      "path": "market.js",
+      "bytes": 33713,
+      "sha256": "d0dd1faf4acc91a09887871a607a581ceee9d6ca4a9c6bdcc1b04cf0a5b739fa"
+    },
+    {
+      "path": "plan.js",
+      "bytes": 1837,
+      "sha256": "88cbb77781c905e97aadf0c12a6ef3e57a81dc6fac24e2028dfdffc30f1ad55c"
+    },
+    {
+      "path": "props.js",
+      "bytes": 31198,
+      "sha256": "f12f877c406bbb074840c43792700cfb9f6c5854505a1ffcce494664705903cb"
+    },
+    {
+      "path": "river.js",
+      "bytes": 7084,
+      "sha256": "78c20aba1f990d8a59d245fb401c3523f796ef0bb40250ae7d8316499bdac422"
+    },
+    {
+      "path": "route.js",
+      "bytes": 4209,
+      "sha256": "b265e3a14c2ea794c47f1d91cdc86b1daa35f7f431bfbff683fd79051ae30e47"
+    },
+    {
+      "path": "rules.js",
+      "bytes": 7791,
+      "sha256": "628785c39f1ac1ee5a13366756d07be2f20f6b4802234a4cb4950372e12b02fd"
+    },
+    {
+      "path": "scene.css",
+      "bytes": 3074,
+      "sha256": "b93e42d21f2d4a104c3c614b924714db6bf776ea925bb74aedd75db61d347f3b"
+    },
+    {
+      "path": "shots.js",
+      "bytes": 1344,
+      "sha256": "7ffa60ea3566578e245672cc4b2a67be57e8de567a0da6f29e91f6caf4bbb49d"
+    },
+    {
+      "path": "speed.js",
+      "bytes": 2760,
+      "sha256": "8cc1559e25970ee6e59376c2298be5a13d8245c2a494139f2fcd1f32e71f94a7"
+    },
+    {
+      "path": "stage.js",
+      "bytes": 4419,
+      "sha256": "94da36814de0ac09d00a955ff16da23cf384296efc75cf15783356c777182257"
+    },
+    {
+      "path": "stills/action28.webp",
+      "bytes": 57372,
+      "sha256": "56249e1b8155a4d8025e4ff493d0cadae526f30bd09eea2ddde996117b8c600b"
+    },
+    {
+      "path": "stills/action34.webp",
+      "bytes": 50168,
+      "sha256": "0ef26ed7c8c5f25940e459fd90b5c8a5511a20da20a033cfffaeda4c47e38715"
+    },
+    {
+      "path": "stills/action39.webp",
+      "bytes": 25960,
+      "sha256": "4c9421fb977aa6f51882f916fcd163f0702485c1fa7ffac9777d73fee7c1ad28"
+    },
+    {
+      "path": "stills/axis.webp",
+      "bytes": 9866,
+      "sha256": "89c73a44437df35ef9417d5cec3183a805ff8f6d94d7eedc6e9d0efc7afd35c6"
+    },
+    {
+      "path": "stills/begin.webp",
+      "bytes": 66882,
+      "sha256": "46c490b598bcfcf9cd28712570f2b71facb34d01dafc6b66afe05deb7b480383"
+    },
+    {
+      "path": "stills/boats-detail.webp",
+      "bytes": 41950,
+      "sha256": "afd6c9fbb82d208618b5ae24e8f52ed8da55e404bea0af7d822ea0efa0a0414b"
+    },
+    {
+      "path": "stills/boats.webp",
+      "bytes": 9940,
+      "sha256": "0674a9b42f8234750cd85bc3522b2064129fd854ec5ce5209ac6b0b267f7b3b1"
+    },
+    {
+      "path": "stills/clay.webp",
+      "bytes": 27782,
+      "sha256": "99fd2747571545c6685b21720902ad6eb9fdf6e7998d66ff4b2d678b7e4f2f17"
+    },
+    {
+      "path": "stills/day.webp",
+      "bytes": 58450,
+      "sha256": "f740ebf97b27a07bb1dac92630c131d83b98eb14bb61f89804387a67ffd44272"
+    },
+    {
+      "path": "stills/deck.webp",
+      "bytes": 8450,
+      "sha256": "8905bfe5ab98052e207eec0936e53ab4c908a8723ed912f5657f5048fb374251"
+    },
+    {
+      "path": "stills/dream.webp",
+      "bytes": 9412,
+      "sha256": "da56285af9c03e1aca7e6ab59c95cd1aeed9a8cc25bdfc0ef021ca20aa2a6876"
+    },
+    {
+      "path": "stills/gate.webp",
+      "bytes": 9646,
+      "sha256": "a5dc262c7d2dd54009e32d5448bb6d6a55383bf9e8f49052209ec57a6c2e201b"
+    },
+    {
+      "path": "stills/gauge.webp",
+      "bytes": 8058,
+      "sha256": "81da942b3859f8c31294992409db8a6d59279811a8ae99c79892c33b4399fbed"
+    },
+    {
+      "path": "stills/glass.webp",
+      "bytes": 8516,
+      "sha256": "a722f1482963098ff6922a1846c26e8181078c001c6541b12276ec45d98d193b"
+    },
+    {
+      "path": "stills/hero.webp",
+      "bytes": 118238,
+      "sha256": "348e0d99fa61cb1a11ed9be847f12335f80015623404fa279c3121539f6c5485"
+    },
+    {
+      "path": "stills/jar-detail.webp",
+      "bytes": 38278,
+      "sha256": "898da15b248a10308fdb571570e9bfc1f5e545a820f33d22aea39ed4369e08fa"
+    },
+    {
+      "path": "stills/jar.webp",
+      "bytes": 9674,
+      "sha256": "941c5dcbd60d55f015c21d9a09da8f183f7ce5940414a44eacc9ee1ef722a94d"
+    },
+    {
+      "path": "stills/ledger.webp",
+      "bytes": 10214,
+      "sha256": "588a045412f9bd6bebd1d31a08fb422b8d88e67d1546d7b02796a7dd0dc1a726"
+    },
+    {
+      "path": "stills/lift.webp",
+      "bytes": 9742,
+      "sha256": "4fe3b8ff6a85da5e368848961da8074d95293438956e5718a48a3182f3b7473e"
+    },
+    {
+      "path": "stills/map.webp",
+      "bytes": 12328,
+      "sha256": "446c07c28f1284184bc926265193afd3b01dc31a1faf09eb7c4a827edd42b5b2"
+    },
+    {
+      "path": "stills/overview.webp",
+      "bytes": 7080,
+      "sha256": "68dae262736249b5aaa7587312ac76fed42f69a9f984e860ed0fc51d265753c7"
+    },
+    {
+      "path": "stills/pawn.webp",
+      "bytes": 7860,
+      "sha256": "e058ff8df799eedf062ba0071be2f59e1076deebd3ad1d2aa45d4a86b8a32c18"
+    },
+    {
+      "path": "stills/peel.webp",
+      "bytes": 25024,
+      "sha256": "02790414b1dd03018e323cddf7f7f90830c55970cfdc11fa13d8ff8de7d9124e"
+    },
+    {
+      "path": "stills/repair.webp",
+      "bytes": 10278,
+      "sha256": "24d14df6f9ea4e2f8e492e011b5653494a30ffaa1fa4f90ec7a443e7a47b5b83"
+    },
+    {
+      "path": "stills/river.webp",
+      "bytes": 10352,
+      "sha256": "7c5b7c4f858ce0dac66bbe0c6d1860642433f07c3ab72bfbe26bb50ef05e2799"
+    },
+    {
+      "path": "stills/scale-detail.webp",
+      "bytes": 49606,
+      "sha256": "50e97e0d82b1973e8ebbd793a72499abe0c86933ce0c07142b050ac6234fe7b6"
+    },
+    {
+      "path": "stills/scale.webp",
+      "bytes": 10472,
+      "sha256": "2609939eaf59517d3e1735865a40e248df3b919f1e9a9c0a0e4aa0c2daa37303"
+    },
+    {
+      "path": "stills/shore.webp",
+      "bytes": 10864,
+      "sha256": "ea1a10eb1c6a2c5dc6353e8c73d7ffa36fd3b97170c0bc137bbe0fc977cbddd2"
+    },
+    {
+      "path": "stills/table-detail.webp",
+      "bytes": 47098,
+      "sha256": "84962ceda5967be20297deb0cfd13d3a0c2aea7c0c8d3c4b71532335d1eda039"
+    },
+    {
+      "path": "stills/table.webp",
+      "bytes": 10566,
+      "sha256": "a2dde0d30f04224221a8938170d0b51b7d3c42452b93cf248a264d59dd2537ff"
+    },
+    {
+      "path": "stills/watch.webp",
+      "bytes": 63660,
+      "sha256": "364110abdba807dec99d917912eaf2d45a5c49ed7788e20c98003f2d6e2c7157"
+    },
+    {
+      "path": "test.mjs",
+      "bytes": 4420,
+      "sha256": "4590e22e4a7a3da9f1dfffdc45190c27282a939d50b3ba81d0becc898f26292a"
+    }
+  ]
+}

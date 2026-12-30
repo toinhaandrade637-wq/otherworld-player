@@ -103,6 +103,7 @@
     if(old&&!(allowRest&&tryRest(old))){
       // Close EP00's GPU context before the next viewer creates one.
       if(old.dataset.worldId==='ep05'){try{old.contentWindow?.EP05?.dispose()}catch{}}
+      if(old.dataset.worldId==='ep06'){try{old.contentWindow?.dispatchEvent(new Event('ep06:dispose'))}catch{}}
       if(old.dataset.worldId==='ep00'){
         try{old.contentWindow?.dispatchEvent(new Event('ep00:dispose'))}catch{}
       }
@@ -138,7 +139,7 @@
   function openFrame(row, url, force) {
     const light=row.id==='props'||row.id==='ep07';
     // Never retain a second WebGL world alongside the three connected EP00 spaces.
-    discardFrame(!force&&row.id!=='ep00'&&row.id!=='ep05'&&(light||navigator.deviceMemory>=8));
+    discardFrame(!force&&row.id!=='ep06'&&row.id!=='ep00'&&row.id!=='ep05'&&(light||navigator.deviceMemory>=8));
     if(row.id==='ep07'&&resumeIsland(url))return null;
     const token = generation;
     const frame = document.createElement('iframe');

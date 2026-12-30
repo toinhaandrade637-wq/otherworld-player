@@ -1,0 +1,365 @@
+import * as T from 'three';
+import {stage} from './stage.js';
+import {shots} from './shots.js';
+import {cast,tideSeconds,startState,start,next,act,advance,release,close} from './rules.js';
+import {tours,way,dist,legal,clear,route} from './route.js';
+import {diagram} from './plan.js';
+
+const $=id=>document.getElementById(id),canvas=$('view'),view=stage(canvas);
+const focus=()=>{window.focus();canvas.focus({preventScroll:true})};
+const embedded=self!==top,pi=Math.PI,keys=new Set(),rates=[1,2,4,8],steps=['未立','单印','双印未清','已清'];
+let s=startState(),mode='orbit',feet=[...way.dock],yaw=pi,pitch=-.08,drag=null;
+let path=[],walking=false,auto=false,stopped=false,tourIndex=0,rate=0,remaining=0,ready=false;
+let clock=0,delay=0,dispose=false,frame,previous=0,info='',poseTime=0,confirmUntil=0;
+const place={
+ book:'渡口票簿',left:'饭桌西侧',mid:'旧饭桌',right:'饭桌东侧',promise:'饭桌摊主',basket:'渡口空筐',dream:'卖梦婆婆摊',chair:'绘图船东端',
+ swap:'四米水面',pawn:'记忆当铺',repair:'修秤船',map:'绘图船',bench:'离港客船',pier:'接货斗',scale:'秤铺',see:'秤铺柜外',support:'秤铺凳旁',counter:'秤铺柜沿',
+ pane:'客船舱内',outer:'窗外窄道',pass:'窗框以外',exit:'客船东侧',wait:'票亭旁',ladder:'水尺旁',mirror:'廊下',return:'票簿右侧',sign:'票簿左侧'
+};
+const distance=p=>p.reduce((a,b,i)=>i?a+dist(b,p[i-1]):a,0);
+const cue=()=>{
+ if(!window.AudioContext)return;
+ try{
+  const ctx=new AudioContext();ctx.resume();
+  function bell(at,len,f){
+   const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=f;
+   const t=ctx.currentTime+at;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.075,t+.007);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+len);osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+len+.01)
+  }
+  bell(0,.19,940);bell(.32,.19,940);return ctx
+ }catch{return null}
+};
+let sound,declineUntil=0;
+function longTone(){
+ if(!sound)return;
+ const a=sound.createOscillator(),g=sound.createGain();a.frequency.value=654;g.gain.value=.065;
+ a.connect(g).connect(sound.destination);a.start();g.gain.exponentialRampToValueAtTime(.0001,sound.currentTime+.96);a.stop(sound.currentTime+1)
+}
+function status(){
+ const a=next(s),onTask=a&&dist(s.people[a[0]],way[a[1]])<=.14;
+ let title='',tally='',line='',go='',alt='';
+ if(mode==='play'){
+  const p=s.prep;
+  title=p>10?'入市示范':p>0?'原位准备　'+Math.ceil(p):s.closed?s.won?'闭市 · 已锁胜':'闭市 · 挑战失败':s.watching?'林序看秤　'+Math.floor(s.watch)+' / 180 秒':s.won?'挑战成功 · 已锁胜':a?cast[a[0]]+'　·　'+place[a[1]]:'渡口';
+  tally='亲登 '+s.names.length+'/6　借物'+steps[s.loan]+'　承诺'+steps[s.promise]+'　水位 '+Math.floor(s.tide*100)+'%';
+  if(p>0){
+   line=p>10?'一人递两票，只登记本人。空栏在水到线时封住。':'每人零币开局，十币或指定委托换票。六人亲登、借诺清账即胜。\n水到线就闭市，未赎的记忆会永久留下。';
+  }else if(s.watching){
+   line=s.beat;go='松手归零';alt=s.inspectTimer?'返回秤铺':'查看沙漏';
+  }else if(s.closing){line='等到水线 · 排演时间推进中'}
+  else if(a){
+   const [i,key,id,text]=a;
+   line=(info||s.beat||'先向摊主问清委托')+'\n'+cast[i]+'　'+s.coins[i]+' 币 · '+(s.names.includes(cast[i])?'已亲登':s.tickets[i]?'有船票':'无船票')+'　'+(walking?'前往'+place[key]+'，余 '+remaining.toFixed(1)+' m':text);
+   go=walking?'停步':onTask?text:'走到'+place[key];
+   alt=auto?'停止连演':s.won&&!s.redeemed?'不赎，等到闭市':'连续排演';
+  }else{
+   line=s.beat+(s.lost?'\n只有周之之还记得那次击掌。':'');go='回到勘景';alt='查看票簿'
+  }
+ }else if(mode==='walk'){
+  title='自由步行';tally='眼高 1.64 m　·　'+feet.map(x=>x.toFixed(1)).join(' / ')+' m';
+  line='WASD 或方向键移动，拖动转身。M 查看动线。';go='转身';alt='回渡口';
+ }else if(mode==='tour'){
+  title=tours[tourIndex][0];tally='余程 '+remaining.toFixed(1)+' m';line=walking?'导览跟随实际可通行面':'本段已到达，可原地接手步行';
+  go=stopped?'继续':walking?'暂停':'再走一遍';alt='接手步行';
+ }
+ const set=(id,text)=>{let el=$(id);if(el.textContent!==text)el.textContent=text;el.hidden=!text};
+ set('headline',title);set('score',tally);set('line',line);set('go',go);set('alt',alt);
+ $('water').value=s.tide;$('water').hidden=mode!=='play';$('speed').hidden=mode==='walk'||s.prep>0||s.end||(s.closed&&!s.boarded);
+ set('exit',confirmUntil>clock?'确认退出':'退出');
+ if(!$('plan').hidden)diagram(s,mode,feet,path,walking);
+}
+function change(m){
+ mode=m;path=[];walking=auto=stopped=false;drag=null;keys.clear();
+ remaining=0;delay=0;declineUntil=0;info='';confirmUntil=0;s.hideActor=-1;s.moving=-1;s.pose=-1;
+ $('hud').hidden=m==='orbit';$('start').hidden=m!=='orbit';$('plan').hidden=true;$('pad').hidden=m!=='walk';
+ document.body.classList.toggle('active',m!=='orbit');view.drive(m);status();focus();refresh()
+}
+function reset(){
+ let d=s.day;s=startState();s.day=d;
+ sound?.close().catch(()=>{});sound=null;rate=0;$('speed').textContent='1×';
+}
+function show(id){
+ if(mode==='play'&&!s.end&&(!s.closed||next(s)))return false;
+ if(mode!=='orbit'){reset();change('orbit')}
+ if(!shots.some(a=>a.id===id))return false;
+ $('lens').value=id;view.show(id);refresh();return true
+}
+function leave(){
+ if(mode==='play'&&!s.end&&(!s.closed||next(s))&&confirmUntil<=clock){confirmUntil=clock+4;auto=false;status();return}
+ reset();change('orbit');show(view.shot.id)
+}
+function refresh(){
+ if(embedded)try{parent.OWStudio?.refresh?.()}catch{}
+}
+function first(){
+ const [x,z]=feet,at=1.64;
+ view.aim([x,at,z],[x+Math.sin(yaw),at+Math.tan(pitch),z+Math.cos(yaw)],64)
+}
+function walk(){
+ if(mode==='play')return false;
+ if(mode==='walk'){leave();return true}
+ if(mode!=='tour'){
+  const {x,z}=view.camera.position;
+  const possible=Object.values(way).filter(p=>legal(...p,surface()));
+  feet=legal(x,z,surface())?[x,z]:[...possible.sort((a,b)=>dist([x,z],a)-dist([x,z],b))[0]];
+  const vec=view.camera.getWorldDirection(new T.Vector3());yaw=Math.atan2(vec.x,vec.z);
+ }
+ s.figures=false;pitch=-.07;change('walk');first();return true
+}
+const surface=()=>({...s,people:undefined});
+function launchTour(i){
+ if(mode==='play'||!tours[i])return false;
+ const frames=tours[i][1].map(n=>way[n]),p=[frames[0]];
+ for(let j=1;j<frames.length;j++){
+  const segment=route(frames[j-1],frames[j],surface());if(!segment)return false;
+  p.push(...segment.slice(1))
+ }
+ s.figures=false;tourIndex=i;feet=[...p[0]];change('tour');pitch=-.11;
+ yaw=Math.atan2(p[1][0]-feet[0],p[1][1]-feet[1]);first();setPath(p);return true
+}
+function begin(){
+ if(mode==='play')return false;
+ reset();start(s);sound=cue();change('play');
+ previous=0;
+ view.aim([-.32,1.75,-3.91],[-.19,.93,-4.77],43);return true
+}
+function setPath(p){
+ path=p.map(v=>[...v]);remaining=distance(path);walking=true;stopped=false;status()
+}
+function taskView(key,id){
+ const shot=name=>{const {eye,aim,fov}=shots.find(c=>c.id===name);view.aim(eye,aim,fov)};
+ if(['left','right','mid','promise'].includes(key))view.aim([10.07,1.76,-1.02],[6.97,1.05,-4],51);
+ else if(key==='dream')view.aim([16.05,1.67,-2.44],[13.95,1.13,-4.75],47);
+ else if(key==='book')view.aim([.664,1.73,-4.04],[0,.93,-4.79],47);
+ else if(['pane','pass','outer','exit'].includes(key)){
+  if(s.touch||s.hand)view.aim([.73,1.50,4.24],[0,1.39,3.2],42);
+  else view.aim([1.39,1.49,4.59],[.1,1.32,3.18],60)
+ }else if(key==='bench')view.aim([-.33,1.32,4.11],[1.1,.85,4.86],63);
+ else if(key==='pawn'){
+  if(['take','flip','compare','redeem'].includes(id))view.aim([28.7,1.54,-4.21],[28.62,.91,-4.82],40);
+  else view.aim([26.63,1.58,-3.38],[28,1.19,-4.78],43)
+ }else if(key==='scale'||['counter','see','support'].includes(key))view.aim([19.14,1.83,-2.25],[21.59,1.27,-4.28],46);
+ else if(key==='repair'||key==='map')view.aim([way[key][0]-.84,1.66,4.81],[way[key][0],1.09,5.94],53);
+ else shot(({pier:'lift',basket:'gauge',ladder:'gauge',swap:'axis',chair:'axis'})[key]||'gate')
+}
+function approach(){
+ let a=next(s);
+ if(!a||s.watching||walking||s.closing)return false;
+ const [i,key,id]=a;
+ let p=route(s.people[i],way[key],s,i);
+ if(!p){info='当前路线受阻，请查动线图';auto=false;return false}
+ info='';s.pose=-1;s.hideActor=-1;if(id==='end')s.peel=Math.min(1,s.people[0][0]/.32)
+ setPath(p);return true
+}
+function accept(){
+ const a=next(s);if(!a||s.watching||walking||s.closing)return false;
+ const [i,key,id]=a;
+ if(dist(s.people[i],way[key])>.14)return approach();
+ if(!act(s,i,id))return false;
+ info='';poseTime=clock+1.16;s.pose=i;delay=1.7;
+ if(id==='swap')s.yaw[i]=pi;
+ if(id==='hand')s.palmTime=0;
+ if(id==='touch')s.clasp=0;
+ if(id==='redeem')taskView('pawn','jar');
+ else if(id==='pass')taskView('pass',id);
+ else taskView(key,id);
+ if(id==='sign'&&s.won||id==='compare'||id==='hand'||id==='watch')auto=false;
+ if(id==='watch')view.aim([19.33,1.74,-2.11],[21.5,1.23,-4.37],47);
+ status();return true
+}
+function stop(){
+ path=[];s.moving=-1;s.hideActor=-1;auto=false;walking=false;remaining=0;status()
+}
+function primary(){
+ if(mode==='tour'){if(!walking)launchTour(tourIndex);else stopped=!stopped}
+ if(mode==='walk'){yaw+=pi;first()}
+ if(mode==='play'&&!s.prep){
+  if(s.closing)return;
+  if(s.watching){release(s);s.inspectTimer=false;taskView('scale');auto=false}
+  else if(!next(s))leave();
+  else if(walking)stop();else accept()
+ }
+ status();focus()
+}
+function secondary(){
+ if(mode==='walk'){feet=[...way.dock];yaw=pi;first()}
+ else if(mode==='tour')walk();
+ else if(mode==='play'&&!s.prep){
+  if(s.closing)return;
+  if(s.watching){s.inspectTimer=!s.inspectTimer;if(s.inspectTimer)view.aim([21.83,1.39,-4.16],[22.09,1.11,-4.77],44);else taskView('scale')}
+  else if(!next(s))taskView('book');
+  else if(s.won&&!s.redeemed&&!auto){
+   if(declineUntil>clock){stop();s.closing=true;declineUntil=0;info='';taskView('book')}
+   else{info='再点一次「不赎」将结束交易，纪衡会永远忘记击掌。';declineUntil=clock+4}
+  }else {auto=!auto;delay=0}
+ }
+ status();focus()
+}
+function move(dt){
+ let task=next(s),i=mode==='play'?task?.[0]:-1;
+ if(i==null){stop();return}
+ const leaving=i===0&&task[2]==='end';
+ let p=i<0?feet:s.people[i],budget=dt*(leaving&&p[0]<.32?.23:i===1&&s.loan===2?1.48:1.86);
+ while(budget>0&&path.length>1){
+  let b=path[1],d=dist(p,b),v=Math.min(budget,d);
+  if(d>1e-7){
+   const angle=Math.atan2(b[0]-p[0],b[1]-p[1]);
+   const at=[p[0]+(b[0]-p[0])*v/d,p[1]+(b[1]-p[1])*v/d];
+   if(!clear(p,at,i<0?surface():s,i)){stop();info='脚下有障碍，已停步';return}
+   p[0]=at[0];p[1]=at[1];remaining=Math.max(0,remaining-v);
+   if(i<0){const turn=angle-yaw;yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*4.5)}
+   else{
+    if(leaving)s.peel=Math.min(1,p[0]/.32);
+    s.yaw[i]=leaving?angle*T.MathUtils.smoothstep(p[0],.12,.51):angle;s.stride[i]+=v;s.moving=i
+   }
+  }
+  if(d<=v+.00001)path.shift();else path[0]=p.slice();budget-=v;
+ }
+ if(i<0)first();else if(path.length>1){
+  let [x,z]=p;
+  if(leaving){
+   s.hideActor=-1;
+   const shift=T.MathUtils.smoothstep(x,.24,2.51);
+   view.aim([.73+shift*.53,1.50,4.24+.47*shift],[x*.63,1.39,3.2],42+shift*20)
+  }else if(z>1.94&&x<3.3){s.hideActor=i;view.aim([x,1.51,z],[x+Math.sin(s.yaw[i]),1.39,z+Math.cos(s.yaw[i])],66)}
+  else if(z>-.12&&x>10){s.hideActor=-1;view.aim([x+1.46,2.03,z-1.23],[x,1,z+.18],56)}
+  else if(z>-.32&&x<3.4){s.hideActor=i;view.aim([x,1.56,z],[x+Math.sin(s.yaw[i]),1.47,z+Math.cos(s.yaw[i])],64)}
+  else{s.hideActor=-1;view.aim([x-1.64,2.03,Math.min(.29,z+2.62)],[x+.29,1.04,z],56)}
+ }
+ if(path.length<=1){
+  remaining=0;path=[];walking=false;s.moving=-1;s.hideActor=-1;
+  if(i>=0){
+   let key=task[1];
+   s.yaw[i]=['map','repair','pier','outer','pass','exit','bench','basket'].includes(key)?0:key==='swap'?2.52:pi;
+   taskView(key,task[2]);delay=.64
+  }
+ }
+}
+function manual(dt){
+ const held=(...c)=>Number(c.some(a=>keys.has(a)));
+ const a=held('KeyW','ArrowUp')-held('KeyS','ArrowDown'),b=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft');
+ if(!a&&!b)return;
+ const total=2.1*Math.min(dt,.16),n=Math.ceil(total/.035),d=total/n/Math.hypot(a,b),scope=surface();
+ for(let j=0;j<n;j++){
+  const [x,z]=feet,u=x+(Math.sin(yaw)*a-Math.cos(yaw)*b)*d,v=z+(Math.cos(yaw)*a+Math.sin(yaw)*b)*d;
+  if(clear(feet,[u,z],scope))feet[0]=u;
+  if(clear(feet,[feet[0],v],scope))feet[1]=v
+ }
+ first()
+}
+function frameLoop(now){
+ if(dispose||document.hidden)return;
+ const real=previous?Math.max(0,(now-previous)/1000):0;previous=now;
+ const dt=real*rates[rate];clock+=real;
+ if(mode==='play'){
+  const prep=s.prep,closed=s.closed,held=s.watching;
+  advance(s,prep?real:s.closing?Math.min(tideSeconds-s.elapsed,real*tideSeconds/5):dt);
+  if(prep>10&&s.prep<=10){
+   if(innerWidth<innerHeight)view.aim([-.52,6.82,1.23],[.36,.93,-1.39],58);
+   else view.aim([-1.6,4.28,1.24],[.25,.88,-1.62],54)
+  }
+  if(prep&&!s.prep)longTone();
+  if(!closed&&s.closed&&!s.boarded){stop();taskView('book')}
+  if(s.hand)s.palmTime=Math.min(1,(s.palmTime||0)+dt);
+  if(s.touch)s.clasp=Math.min(1,(s.clasp||0)+dt);
+  if(held&&!s.watching&&!s.closed){auto=false;taskView('counter')}
+  if(clock>poseTime)s.pose=-1;
+  if(!s.prep&&!s.watching&&!s.closing&&next(s)){
+   delay-=Math.min(dt,.5);
+   if(walking)move(dt);
+   else if(auto&&delay<=0){
+    if(['pawn','watch','redeem','touch','pass'].includes(next(s)[2])&&dist(s.people[next(s)[0]],way[next(s)[1]])<=.14)auto=false;
+    else if(!accept())auto=false
+   }
+  }
+ }else if(mode==='walk')manual(real);
+ else if(mode==='tour'&&walking&&!stopped)move(dt);
+ if(mode!=='orbit')status();
+ view.render(s,clock,false,walking&&!stopped||mode==='walk'&&!!keys.size||!!drag);
+ frame=requestAnimationFrame(frameLoop)
+}
+
+function invoke(id){
+ const [kind,val]=id.split(':');
+ if(kind==='light'){s.day=val==='day';$('light').textContent=s.day?'夜景':'日景'}
+ else if(kind==='tour')return launchTour(Number(val));
+ else if(id==='space:walk')return walk();
+ else if(id==='space:play')return begin();
+ else if(id==='space:cast'&&mode==='orbit')s.figures=!s.figures;
+ else if(id==='space:plan'&&mode!=='orbit')$('plan').hidden=!$('plan').hidden;
+ else if(id==='settings:gray')view.gray();
+ else if(id==='settings:fast'){view.toggleFast();$('fast').textContent=view.fast?'实景':'流畅'}
+ else if(id==='settings:reset')return show(view.shot.id);
+ else if(id==='space:leave'&&mode!=='orbit')leave();
+ else return false;
+ view.dirty();refresh();return true
+}
+function snapshot(){
+ const btn=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
+ const live=mode==='play'&&!s.end&&(!s.closed||!!next(s));
+ return {activeCamera:view.shot.id,cameras:shots.map(o=>({id:o.id,label:o.label,active:o.id===view.shot.id,disabled:live,group:'织梦 · 梦境集市',thumb:'episodes/ep06/stills/'+o.id+'.webp'})),
+ readout:{canFreeWalk:mode!=='play',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?'北岸 · 渡口与河心':''},
+ groups:[
+ {id:'light',label:'沿河光线',items:[btn('light:night','夜景',!s.day),btn('light:day','日景',s.day)]},
+ {id:'route',label:'人物与街道',items:[btn('space:play','六人入市 · 分场排演',mode==='play',mode==='play'),...tours.map(([n],i)=>btn('tour:'+i,n,mode==='tour'&&tourIndex===i,mode==='play'))]},
+ {id:'space',label:'实地走位',items:[btn('space:walk',mode==='walk'?'结束步行':'自由步行',mode==='walk',mode==='play'),btn('space:cast','六人和摊主站位',s.figures,mode!=='orbit'),btn('space:plan','动线图',!$('plan').hidden,mode==='orbit'),{type:'info',label:'点「六人入市」排演零币取票、本人登记、清账、看秤和离港。巡市与勘景不修改比赛状态。'}]},
+ {id:'settings',label:'画面',items:[btn('settings:reset','机位复位',false,live),btn('settings:gray','灰模对照',view.mono),btn('settings:fast','流畅画质',view.fast),{type:'info',label:'实景采用水面倒影、月光投影与独立材质贴图。流畅档采用顶点光照，低分辨率反射。'}]}
+ ]};
+}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>({play:begin,tour:()=>launchTour(0),walk})[b.dataset.act]());
+for(const shot of shots)$('lens').add(new Option(shot.label,shot.id));
+$('lens').onchange=e=>show(e.target.value);
+$('fast').textContent=view.fast?'实景':'流畅';
+$('light').onclick=()=>invoke(s.day?'light:night':'light:day');
+$('fast').onclick=()=>invoke('settings:fast');
+$('go').onclick=primary;$('alt').onclick=secondary;
+$('speed').onclick=()=>{rate=(rate+1)%rates.length;$('speed').textContent=rates[rate]+'×';focus()};
+$('chart').onclick=()=>invoke('space:plan');$('fold').onclick=()=>$('plan').hidden=true;$('exit').onclick=leave;
+$('still').onclick=()=>{const a=document.createElement('a');a.download='EP06-'+view.shot.id+'.png';a.href=capture();a.click()};
+for(const el of document.querySelectorAll('[data-move]')){
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.move)};
+ el.onlostpointercapture=()=>keys.delete(el.dataset.move);
+}
+canvas.onpointerdown=e=>{focus();drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{
+ if(!drag||mode!=='walk')return;
+ yaw-=(e.clientX-drag[0])*.005;pitch=Math.max(-1.09,Math.min(1.07,pitch-(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];first()
+};
+canvas.onlostpointercapture=()=>{drag=null;view.dirty()};
+window.addEventListener('blur',()=>{drag=null;keys.clear()});
+window.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!e.repeat){
+  if(e.code==='KeyH'&&!embedded)document.documentElement.classList.toggle('clean');
+  if(e.code==='KeyM'&&mode!=='orbit')invoke('space:plan');
+  if(e.code==='Escape'){if(!$('plan').hidden)$('plan').hidden=true;else if(mode!=='orbit')leave()}
+  if(e.code==='KeyE'&&mode!=='orbit')primary();
+  if(e.code==='KeyG'&&mode==='orbit')invoke('settings:gray');
+  if(mode==='play'&&s.watching&&['KeyW','KeyS','KeyA','KeyD'].includes(e.code)){release(s);status()}
+ }
+ if(mode==='walk'){keys.add(e.code);if(e.code.startsWith('Arrow'))e.preventDefault()}
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+document.addEventListener('visibilitychange',()=>{
+ cancelAnimationFrame(frame);keys.clear();previous=0;
+ if(!document.hidden&&!dispose)frame=requestAnimationFrame(frameLoop)
+});
+if(embedded)try{
+ const clean=()=>document.documentElement.classList.toggle('clean',parent.document.body.classList.contains('studio-clean'));
+ const watcher=new MutationObserver(clean);watcher.observe(parent.document.body,{attributes:true,attributeFilter:['class']});clean();
+ window.addEventListener('pagehide',()=>watcher.disconnect(),{once:true})
+}catch{}
+function capture(type='image/png'){
+ view.render(s,clock,true);return canvas.toDataURL(type==='image/jpeg'?type:'image/png',.94)
+}
+function shutdown(){
+ if(dispose)return;dispose=true;ready=false;cancelAnimationFrame(frame);sound?.close().catch(()=>{});view.dispose()
+}
+window.addEventListener('ep06:dispose',shutdown,{once:true});
+window.addEventListener('pagehide',ev=>{if(!ev.persisted)shutdown()});
+window.EP06={get ready(){return ready},getStudioState:snapshot,setCamera:show,invoke,capture,
+ inspect:()=>({mode,shot:view.shot.id,active:next(s),state:structuredClone(s),path,feet,auto,walking,rate:rates[rate],remaining,render:{...view.renderer.info.render},camera:view.camera.position.toArray()})};
+window.__OWCapture={kind:'ep06',ready:()=>ready,capture};
+view.render(s,0,true);ready=true;$('loading').hidden=true;refresh();
+if(embedded)parent.postMessage({type:'ep06-ready'},location.origin);
+frame=requestAnimationFrame(frameLoop);
