@@ -76,8 +76,9 @@
     } catch (_) { return null; }
   }
   function entryURL(row) {
-    // A planned or in-progress entry never silently opens a placeholder.
-    if (!row || !['ready','available','complete','released'].includes(String(row.status).toLowerCase())) return null;
+    // A planned entry never silently opens a placeholder. Preview entries are
+    // allowed only when they point to an explicit, testable scene page.
+    if (!row || !['ready','available','complete','released','preview'].includes(String(row.status).toLowerCase())) return null;
     return localURL(row);
   }
   function getID() {
@@ -253,7 +254,8 @@
       } else {
         const name = row.title || row.name || row.id;
         title(name);
-        const stateText = row.statusLabel || (String(row.status).toLowerCase() === 'building' ? '制作中' : String(row.status).toLowerCase() === 'planned' ? '尚未制作' : '未发布');
+        const state = String(row.status).toLowerCase();
+        const stateText = row.statusLabel || (state === 'building' ? '制作中' : state === 'preview' ? '预演重构中' : state === 'planned' ? '尚未制作' : '未发布');
         const description = row.description || row.summary || row.note || '';
         emptyCopy(name + ' · ' + stateText, [description, '当前没有可运行的三维场景，不会以替代画面或占位模型冒充成品。'].filter(Boolean).join(' '));
         status('此条目尚无可用模型页面。', 'unavailable');
