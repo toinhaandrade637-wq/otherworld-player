@@ -14,8 +14,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 5535,
-      "sha256": "3ef730cf143eb742fd5a3a3d1c0b3cf8de8e3319b7b0793d02744f03a48064b1"
+      "bytes": 5759,
+      "sha256": "312c8a3e542cee5058a1ee36a5faa25209e048c660a20de096daa9def358ff26"
     },
     {
       "path": "actors.js",
@@ -34,8 +34,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8702,
-      "sha256": "991e67e3b5eb83bdef2c877e3cda83cec456eb9d442b37c1b0da1f12376b1be4"
+      "bytes": 8832,
+      "sha256": "7bd4c6be761c8050fea6200fe594e3b588bcfec223f1bf42ae65d6bc90fb2274"
     },
     {
       "path": "kit.js",
@@ -44,18 +44,18 @@
     },
     {
       "path": "light.js",
-      "bytes": 3332,
-      "sha256": "14e6cb00aa7925c7c0145a5aa2b523c3dbd96a86d420ebedfd8c42666a56185c"
+      "bytes": 4301,
+      "sha256": "62bf0f6fc969020a72a7c3d353adeee70c7e22316c6e50826c2d7a6213ffaf6d"
     },
     {
       "path": "main.js",
-      "bytes": 19013,
-      "sha256": "94a4555eeb0ef065a92b4780c924d60b6aee77b21d30ff5f32edf4d67f6ee795"
+      "bytes": 21073,
+      "sha256": "ec741ec9fbec317a16aea45d1bb7ecf5e2982f973703405533c90c495a6daebb"
     },
     {
       "path": "pack.py",
-      "bytes": 2021,
-      "sha256": "246df1878e2464784ab731a292bf508697ec90f70438951fc95468f45c8f6330"
+      "bytes": 2035,
+      "sha256": "2cd6aafcc68fa48f94befd5523ac73ac5f456201dfcd4013c5425289a32dc2ea"
     },
     {
       "path": "route.js",

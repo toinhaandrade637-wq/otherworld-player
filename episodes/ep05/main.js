@@ -3,6 +3,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  const preset=id=>shots.find(s=>s[0]===id)||shots[0],frame=id=>window.STILLS05?.[id]||'stills/'+id+'.webp';
  const format=n=>{let t=Math.floor(n+.00001);return [Math.floor(t/60),t%60].map(x=>('0'+x).slice(-2)).join(':')};
  let renderer,lights,scene,world,cam,ctrl,map,mode='view',light='day',active='',phase=0,u=0,time=3.2,stamp=0,changed=true,play=false,trial=null,walking=0,lane=0,yaw=0,look=.06,walkKey=0,spin=0,orbiting=false,figures=true,manual=false,rate=1,ready=false,disposed=false,fast=innerWidth<700,rateLimit=0,prevShadow=0;
+ let low=false,boards=false,gl=null,fence=null,armed=false;
  let darkUntil=0,shadowClock=0,trialClock=0,trialMsg='',note='',batch='',onMap=false;
  const keyDown=new Set();
  const select=(s)=>{for(let el of $('strip').children)el.classList.toggle('on',el.dataset.id===s[0]);const el=$('strip').querySelector('.on');if(el){let div=$('strip');div.scrollLeft=el.offsetLeft-div.clientWidth/2+el.offsetWidth/2} $('caption').textContent=s[1];$('counter').textContent=String(shots.indexOf(s)+1).padStart(2,'0')+' / '+shots.length};
@@ -14,7 +15,9 @@ async function boot05(OrbitControls,RoomEnvironment){
  const button=(id,label,active=false,disabled=false)=>({id,label,type:'button',active,disabled});
  function snapshot(){
   return {cameras:shots.map(([id,label])=>({id,label,active:active===id,thumb:'episodes/ep05/stills/'+id+'.webp'})),activeCamera:active,cameraModified:manual,
-   groups:world?[
+   groups:boards?[
+    {id:'route',label:'分镜模式',items:[button('tour:start','剧情排演'),button('tour:trial','接力挑战'),button('tour:exit','返回机位'),{type:'info',label:'WebGL 2 不可用。当前以机位图显示，判断仍采用三维位置。'}]}
+   ]:world?[
    {id:'light',label:'光照',items:['day','soft','dusk'].map((x,i)=>button('light:'+x,['日光','柔光','黄昏'][i],light===x))},
    {id:'route',label:'游戏动线',items:[button('tour:start','从工场开始排演',mode==='rehearse'),button('tour:trial','30 分钟接力挑战',mode==='trial'),button('tour:walk','沿实景步行',mode==='walk'),button('tour:plan','全域动线图'),button('tour:exit','返回勘景')]},
    {id:'route',label:'分段排演',items:[4,6,8,9,12,13,14,16,17,19,20,21,22,23].map(i=>button('tour:'+i,acts[i][0],mode==='rehearse'&&phase===i))},
@@ -24,7 +27,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  }
  function invoke(id){
   let [cmd,arg]=id.split(':');
-  if(!world)return false;
+  if(!world||boards&&!['tour','shot','home'].includes(cmd)||boards&&arg==='walk')return false;
   if(cmd==='light'){light=arg;$('light').value=arg;lights.set(light);changed=true}
   else if(cmd==='shot')choose(arg);
   else if(cmd==='tour'){
@@ -35,6 +38,7 @@ async function boot05(OrbitControls,RoomEnvironment){
   return true
  }
  function poseCamera(eye,at,fov,force=false){
+  if(boards){$('fallback').src=frame(active);return}
   if(manual&&!force)return;
   let near=eye.distanceTo(at);
   cam.near=Math.min(.4,Math.max(.025,near*.002));cam.fov=Math.min(102,fov+(1.3-Math.min(1.3,cam.aspect))*29);
@@ -47,8 +51,8 @@ async function boot05(OrbitControls,RoomEnvironment){
  function direct(id,cut=true){
    const a=preset(id);active=a[0];select(a);manual=false;
    if(!world){$('fallback').src=frame(active);return}
-   onMap=active==='plan';map.visible=onMap;$('routeLegend').hidden=!onMap;
-   lights.set(light);if(onMap)scene.fog.density=.00077;
+   onMap=!boards&&active==='plan';map.visible=onMap;$('routeLegend').hidden=!onMap;
+   lights.set(light);if(onMap&&scene.fog)scene.fog.density=.00077;
    if(cut){phase=a[5];u=a[6];world.figures=figures&&!['detail','tub','chair','doors'].includes(active);apply()}
    poseCamera(V(...a[2]),V(...a[3]),a[4],true)
  }
@@ -95,7 +99,8 @@ async function boot05(OrbitControls,RoomEnvironment){
    if(k===18&&f>.63)id='load';
    if(k===20&&f>.82)id='hall';
    if(k===22&&mode==='trial')id='mark';
-   if(active!==id){active=id;select(preset(id))}
+   if(active!==id){active=id;select(preset(id));if(boards)$('fallback').src=frame(active)}
+   if(boards)return;
    let a=preset(id),eye=V(...a[2]),target=V(...a[3]),fov=a[4];
    if((k===7&&f>.12||k===8||k===11||k===13||k===15)&&world.state.routeD.length===3){
      let j=k===7||k===15?2:k===13?1:0;
@@ -111,7 +116,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    poseCamera(eye,target,fov)
  }
  function start(kind,k){
-  mode=kind;play=kind==='rehearse';phase=k;u=0;manual=false;trial=null;trialMsg='';rate=1;
+  stamp=performance.now();mode=kind;play=kind==='rehearse';phase=k;u=0;manual=false;trial=null;trialMsg='';rate=1;
   ctrl.enabled=true;onMap=false;map.visible=false;$('routeLegend').hidden=true;$('black').hidden=true;darkUntil=0;lights.set(light);world.figures=true;
   if(kind==='trial'){trial=Trial05();trialClock=performance.now();trial.start()}
   apply();actionCamera();panel(true);canvas.focus({preventScroll:true})
@@ -121,7 +126,7 @@ async function boot05(OrbitControls,RoomEnvironment){
  function act(){
    if(!trial||trial.status().running||trial.status().result)return;
    let s=trial.status();if(!trial.start())return;
-   trialMsg='';u=0;phase=s.k;manual=false;apply();actionCamera();panel(true)
+   stamp=performance.now();trialMsg='';u=0;phase=s.k;manual=false;apply();actionCamera();panel(true)
  }
  function setTime(v){
   phase=clamp05(Math.floor(v),0,23);u=clamp05(v-phase);manual=false;
@@ -136,7 +141,7 @@ async function boot05(OrbitControls,RoomEnvironment){
    }
    if(key===batch&&!force)return;batch=key;
    const busy=mode!=='view';$('controls').classList.toggle('busy',busy);
-   for(let n of ['watch','trial','walk'])$(n).hidden=busy;
+   for(let n of ['watch','trial','walk'])$(n).hidden=busy||boards&&n==='walk';
    $('meter').hidden=!busy||mode==='walk';$('walkRow').hidden=mode!=='walk';
    if(!busy||mode==='walk')return;
    let k=s?.k??phase;
@@ -208,32 +213,47 @@ async function boot05(OrbitControls,RoomEnvironment){
    changed=true
  }
  function resize(){
-  let res=Math.min(fast?1:1.65,devicePixelRatio||1,Math.sqrt((fast?800000:2621440)/(innerWidth*innerHeight)));
+  if(boards)return;
+  const cap=low?(fast?390000:910000):fast?800000:2621440;
+  let res=Math.min(fast?1:1.65,fast?devicePixelRatio||1:Math.max(1.45,devicePixelRatio||1),Math.sqrt(cap/(innerWidth*innerHeight)));
   renderer.setPixelRatio(res);renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
   if(ready&&mode==='view'&&!manual)direct(active,false);changed=true
  }
- function draw(){lights.sky.position.copy(cam.position);renderer.render(scene,cam);changed=false}
- function capture(){if(!world)return null;renderer.shadowMap.needsUpdate=true;draw();return canvas.toDataURL('image/png')}
+ function draw(){
+  if(!boards)try{
+   lights.sky.position.copy(cam.position);renderer.render(scene,cam);
+   if(low&&gl?.fenceSync&&!fence){fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
+  }catch(err){storyboard(err)}
+  changed=false
+ }
+ function capture(){if(!world||boards)return null;renderer.shadowMap.needsUpdate=true;draw();return boards?null:canvas.toDataURL('image/png')}
  function tick(now){
   if(disposed)return;
   requestAnimationFrame(tick);
-  let raw=stamp?(now-stamp)/1000:0,dt=Math.min(raw,.25);stamp=now;
-  if(document.hidden)return;
+  if(document.hidden){stamp=now;return}
   if(darkUntil&&now>=darkUntil){darkUntil=0;rehearse(23)}
   const animate=!!(play||trial?.status().running||mode==='walk'||orbiting);
-  if(!changed&&now-rateLimit<(animate?(fast?30:15):fast?165:82))return;
-  rateLimit=now;time+=raw;
+  if(!changed&&now-rateLimit<(animate?(low?54:fast?30:15):low?680:fast?165:82))return;
+  if(!boards&&fence){
+   const status=gl.clientWaitSync(fence,0,0);
+   if(status===gl.TIMEOUT_EXPIRED)return;
+   gl.deleteSync(fence);fence=null
+  }
+  const raw=stamp?Math.max(0,(now-stamp)/1000):0,dt=Math.min(raw,.25);
+  stamp=rateLimit=now;time+=raw;
   if(mode==='walk')walkFrame(dt);
-  else if(mode==='rehearse'||mode==='trial')advance(Math.min(.42,raw),now);
+  else if(mode==='rehearse'||mode==='trial')advance(Math.min(low?1.5:.42,raw),now);
   if(mode!=='walk'&&ctrl.enabled&&ctrl.update())changed=true;
+  if(boards){changed=false;return}
   if(!darkUntil){
    world.road.update(time,mode==='walk'?0:world.state.opening);world.city(time);
-   if(now-prevShadow>(animate?(fast?360:95):900)){renderer.shadowMap.needsUpdate=true;prevShadow=now}
+   if((!low||animate)&&now-prevShadow>(animate?(low?530:fast?360:95):900)){renderer.shadowMap.needsUpdate=true;prevShadow=now}
    draw()
   }
  }
  function clean(v){document.body.classList.toggle('clean',v);$('restore').hidden=!v||embedded}
  function standalone(){
+   if(armed)return;armed=true;
    $('watch').onclick=()=>rehearse();$('trial').onclick=startTrial;$('walk').onclick=walk;$('exitWalk').onclick=()=>show('gate');
    $('seek').oninput=e=>{play=false;setTime(+e.target.value/100)};$('epilogue').onclick=()=>rehearse(23);$('back').onclick=()=>show('mark');
    $('light').onchange=e=>invoke('light:'+e.target.value);
@@ -257,21 +277,39 @@ async function boot05(OrbitControls,RoomEnvironment){
    if(embedded)try{let sync=()=>clean(['clean','is-clean','studio-clean'].some(n=>parent.document.body.classList.contains(n)));new MutationObserver(sync).observe(parent.document.body,{attributes:true,attributeFilter:['class']});sync()}catch{}
  }
  function dispose(){if(disposed)return;disposed=true;ctrl?.dispose();lights?.dispose();renderer?.dispose();renderer?.forceContextLoss()}
+ function storyboard(err){
+   if(disposed||boards)return;
+   boards=true;console.warn('EP05 · 分镜',err);
+   $('actions').hidden=true;canvas.hidden=true;$('fallback').hidden=false;$('fallbackNote').hidden=false;
+   $('fallbackNote').textContent='WebGL 2 不可用 · 当前为分镜预览，可排演和挑战。';
+   $('fallback').src=frame(active||'hero');$('walk').hidden=true;
+   if(mode==='walk')show('gate')
+ }
  function fallback(e){
    console.error(e);world=null;ready=true;$('controls').hidden=true;$('actions').hidden=true;canvas.hidden=true;
    $('fallback').hidden=false;$('fallbackNote').hidden=false;$('boot').hidden=true;$('fallbackNote').textContent='三维未能启动，当前为离线机位图。请启用 WebGL 2 后刷新。';direct('hero')
  }
- window.EP05={get ready(){return ready},getStudioState:snapshot,setCamera:choose,invoke,capture,dispose,inspect:()=>({mode,phase,active,live:!!world,progress:u,state:world?.state,trial:trial?.status(),frames:renderer?.info.render.frame})};
+ window.EP05={get ready(){return ready},getStudioState:snapshot,setCamera:choose,invoke,capture,dispose,inspect:()=>({mode,phase,active,live:!!world&&!boards,progress:u,state:world?.state,trial:trial?.status(),frames:renderer?.info.render.frame})};
  window.__OWCapture={kind:'ep05',ready:()=>!!world&&ready,capture};
  window.addEventListener('pagehide',e=>{if(!e.persisted)dispose()});window.addEventListener('ep05:dispose',dispose);
  try{
   scene=new T.Scene();cam=new T.PerspectiveCamera(52,innerWidth/innerHeight,.04,1150);
-  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-  resize();lights=sky05(scene,renderer,RoomEnvironment);$('loadMsg').textContent='正在铺设高架赛道与动力塔…';await delay();
+  try{
+   renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+   gl=renderer.getContext?.();
+   const info=gl?.getExtension?.('WEBGL_debug_renderer_info');
+   low=!!info&&/swiftshader|llvmpipe|software rasterizer|microsoft basic render|softpipe/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+   if(low)fast=true;
+   resize();lights=sky05(scene,renderer,RoomEnvironment,low);
+  }catch(err){storyboard(err)}
+  $('loadMsg').textContent='正在铺设高架赛道与动力塔…';await delay();
   initMat05();world=stage05(scene);map=overlay();
+  if(low&&!boards)lightMaterials05(scene);
+  lights??={set(){},dispose(){}};
   ctrl=new OrbitControls(cam,canvas);ctrl.enableDamping=false;ctrl.minDistance=.23;ctrl.maxDistance=439;ctrl.maxPolarAngle=Math.PI*.59;ctrl.zoomSpeed=.85;
   ctrl.addEventListener('start',()=>{orbiting=true;manual=true;panel(true)});ctrl.addEventListener('change',()=>changed=true);ctrl.addEventListener('end',()=>orbiting=false);
   $('loadMsg').textContent='正在绘制光影与机位…';await delay();
+  canvas.addEventListener('webglcontextlost',()=>storyboard('图形上下文丢失'));
   show('hero');standalone();draw();ready=true;$('boot').hidden=true;window.invalidate05=()=>{changed=true};window.addEventListener('resize',resize);requestAnimationFrame(tick)
  }catch(e){fallback(e)}
 }

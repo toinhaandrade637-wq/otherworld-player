@@ -1,11 +1,12 @@
 // Procedural skydome with layered cloud density, sunrise haze and sun-glint.
-function sky05(scene,renderer,RoomEnvironment){
+function sky05(scene,renderer,RoomEnvironment,low=false){
  const T=THREE;
- let pm=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pm.fromScene(room,.035);scene.environment=env.texture;scene.environmentIntensity=.82;room.dispose();pm.dispose();
+ let env;
+ if(!low){let pm=new T.PMREMGenerator(renderer),room=new RoomEnvironment();env=pm.fromScene(room,.035);scene.environment=env.texture;scene.environmentIntensity=.82;room.dispose();pm.dispose()}
  let sun=new T.DirectionalLight(0xffe1b3,3.4),hemi=new T.HemisphereLight(0xd9efff,0xd09b6e,.82);
- scene.add(sun,sun.target,hemi);sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<700?1536:2048);
- sun.shadow.bias=-.000095;sun.shadow.normalBias=.038;sun.shadow.radius=2.5;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+ scene.add(sun,sun.target,hemi);sun.castShadow=true;sun.shadow.mapSize.setScalar(low?768:innerWidth<700?1536:2048);
+ sun.shadow.bias=low?-.00032:-.000095;sun.shadow.normalBias=low?.077:.038;sun.shadow.radius=2.5;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=low?T.BasicShadowMap:T.PCFShadowMap;
  renderer.shadowMap.autoUpdate=false;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  const texdata=Uint8Array.from({length:256*256},()=>rand05()*256),noise=new T.DataTexture(texdata,256,256,T.RedFormat);
  noise.wrapS=noise.wrapT=T.RepeatWrapping;noise.magFilter=noise.minFilter=T.LinearFilter;noise.needsUpdate=true;
@@ -40,9 +41,27 @@ function sky05(scene,renderer,RoomEnvironment){
    uniforms.sunC.value.set(dusk?0xff9d54:soft?0xb3b7c1:0xffecd3);
    sun.color.set(dusk?0xff9950:soft?0xf3f7ff:0xffdfaf);sun.intensity=dusk?3.1:soft?1.43:3.38;
    hemi.intensity=dusk?.55:soft?1.2:.73;scene.environmentIntensity=dusk?.46:soft?.88:.71;
+   if(low){hemi.intensity*=2.55;sun.intensity*=.87}
    scene.fog.color.set(dusk?0xbd8f78:soft?0xadbaca:0xdcc9b2);scene.fog.density=dusk?.005:soft?.0058:.0041;
    aim(focus,size||100)
  }
  set('day');
- return {set,aim,sky,focus,get size(){return size},dispose(){env.dispose();noise.dispose()}}
+ return {set,aim,sky,focus,get size(){return size},dispose(){env?.dispose();noise.dispose()}}
+}
+
+// Software rasterizers keep the complete meshes. Replace multi-pass environment
+// reflections and extra texture samples with one coloured highlight per surface.
+function lightMaterials05(scene){
+ const T=THREE,bank=new Map();
+ function swap(m){
+   if(!m.isMeshStandardMaterial)return m;
+   if(bank.has(m))return bank.get(m);
+   let a=new T.MeshPhongMaterial({color:m.color,vertexColors:m.vertexColors,map:m.map,
+     side:m.side,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,
+     emissive:m.emissive,emissiveIntensity:m.emissiveIntensity,
+     specular:new T.Color(0x333333).lerp(m.color,m.metalness*.65),shininess:8+(1-m.roughness)*72});
+   if(a.map)a.map.anisotropy=1;
+   bank.set(m,a);return a
+ }
+ scene.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(swap):swap(o.material)})
 }

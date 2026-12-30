@@ -25,7 +25,7 @@ assert len(tables['SURFACE05'])==4 and len(tables['STILLS05'])==31
 license=(lib/'LICENSE.txt').read_text()
 thirdparty='/*\n'+license+'\nPoly Haven, CC0 1.0. Rob Tuytel, white_plaster_rough_01. Charlotte Baglioni, cobblestone_pavement.\n*/\n'
 vendor=thirdparty+wrap((lib/'three.module.min.js').read_text(),'THREE')+wrap((lib/'controls/OrbitControls.js').read_text(),'OC05')+wrap((lib/'environments/RoomEnvironment.js').read_text(),'RE05')
-out=a+script(vendor)+script('Object.assign(window,'+json.dumps(tables)+');')+''.join(script((here/f).read_text()) for f in fns)
+out=a+script(vendor)+script('Object.assign(window,'+json.dumps(tables)+');')+''.join(script((here/f.split('?')[0]).read_text()) for f in fns)
 out+=script('boot05(OC05.OrbitControls,RE05.RoomEnvironment);')+b
 assert not re.search(r'<(?:script|img)[^>]+src="(?!data:)',out)
 Path(sys.argv[1] if len(sys.argv)>1 else 'EP05.html').write_text(out)
