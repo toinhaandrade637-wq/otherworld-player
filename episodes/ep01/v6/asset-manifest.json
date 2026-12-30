@@ -536,8 +536,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 17206,
-    "sha256": "b8ef24beff785e589a4aae8c4392a20f8225d8d81223b7fd96511128a2d4fa39"
+    "bytes": 17652,
+    "sha256": "cc105349d713de98549eb306ba4b5ed0d9b53acd74ab901a4a4982c941b46b47"
   },
   {
     "path": "src/live-camera.js",
@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 80753,
-    "sha256": "4c1e01c5938cebe6abd659a3962977dbd86c96a4c75cf89a6b0785d28bb6f83f"
+    "bytes": 80759,
+    "sha256": "4db9f1149ceebfc2c6464371789cca4e57b933bfa8bff1469bcf804f056f3aea"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -730,6 +730,11 @@
     "sha256": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840"
   },
   {
+    "path": "src/vendor/cat-retarget-support-route-terrain-cache.js",
+    "bytes": 31300,
+    "sha256": "ed1746d01c3eaf714be531cd563aa9dfeba2ba5712cdc5fcf7974cd6f56d9c09"
+  },
+  {
     "path": "src/vendor/cat-retarget-support-route-terrain.js",
     "bytes": 28288,
     "sha256": "ee0ad6c3186afd2a58f84007b01a99bedafb3fb9449ff345e8458c6215ebbeca"
@@ -776,8 +781,8 @@
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js",
-    "bytes": 29971,
-    "sha256": "e62a34559305161a4b98bc10069400572f4b293642e8b41f011efe34d9b9816e"
+    "bytes": 30031,
+    "sha256": "68d97ad19dead567758066ff073a658b984f299a3fb0ce9f93a9fd73f58d8eca"
   },
   {
     "path": "src/vendor/rigged-cat.js",
@@ -856,7 +861,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 161644,
-    "sha256": "db281b5d2a5b318c3fba8d4a1dae4b6fea0db5c43379f49ab6aabcfccd5fa873"
+    "bytes": 161656,
+    "sha256": "fea431a0d1baf8920a7cb2b104de6d5e818cded78af3bb5e3b2c98c2d285c544"
   }
 ]

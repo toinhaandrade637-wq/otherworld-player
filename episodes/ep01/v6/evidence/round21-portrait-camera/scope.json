@@ -1,0 +1,45 @@
+{
+  "scope": "frozen exact current R20 working source plus isolated director cut and optional lock/seal named camera presets; actual native full world, source images, dark default structural cat, 14mm pile; finite actual external rays not browser/WebGL; 18 camera/frames, native exit0. At final t1800 five explicitly sampled non-Chen ring targets and actor Chen, original harness target-name collision replaced Chen ring with actor; no 6/6 claim until corrected separate frame. Physical ring points may be on-screen but opaque body/plate occlusion physically correct; never infer scoring from camera rays.",
+  "baseHEAD": "adc5a3a1b27042ec6b8bac3cf895263d57156360",
+  "frames": 18,
+  "files": {
+    "optional-lock-and-seal.patch": {
+      "sha256": "b898eca1a9d5118380e2f2711e9ad4ef93c9928c38b19323429f782b2a29ee40",
+      "bytes": 3165
+    },
+    "full-result.json.gz": {
+      "sha256": "5298bc314eccc9d56d57809c2c7ce3e40cc8d46a0aa2cbf3ec41302f2e88ccff",
+      "bytes": 2100
+    },
+    "base-source.sha256": {
+      "sha256": "c1667fab58bd3945ae615d1dfcdfa4b48ed1a01cb57912c2f30d387f83a2a305",
+      "bytes": 9274
+    },
+    "camera-r20-ring-corrected.cjs": {
+      "sha256": "d799181cf5131db47eacf7cdf5b2e2b80420f80f58a27ce66b7f3da7ee7d41c2",
+      "bytes": 13043
+    },
+    "cut-routing.json": {
+      "sha256": "e4678f1d8115cd9202a778c55991a0c17601d43765503bf82f4e3b2e044316e3",
+      "bytes": 5385
+    },
+    "candidate-source.sha256": {
+      "sha256": "bc5b2441af9e6575181c8a52fb685462321caa6aec7e8d8a877b29a7d1985511",
+      "bytes": 9274
+    },
+    "camera-r20.cjs": {
+      "sha256": "7fb44ded979fb961a259c55f9093b03f7fda0da372b2e8f792e9d5f104952531",
+      "bytes": 14105
+    },
+    "base-head.txt": {
+      "sha256": "715172c97b5cb0cbbed84e8a6fc1434978919ad13497e86ab3ec5e3c436e977b",
+      "bytes": 41
+    },
+    "ring-corrected.json.gz": {
+      "sha256": "7c98ae738a4161a30d0e04d49d9c21c71ff0e3a174eb78a97520c5836f271c93",
+      "bytes": 822
+    }
+  },
+  "correctedRingNativeExit": 0,
+  "correctedRingScope": "Distinct ring_zhou, ring_lin, ring_cheng, ring_ji, ring_aye, ring_chen and actorChen target names at exact t1800. Original portrait ring sample in-frame 8/24; seal_group 24/24. Both external clear zero due actual rubber pad/actor occlusion; no claim visible/given scoring. Chen actor portrait93/100 clear in seal_group; original0. No camera-center parity/near clips. Original raw retained; corrected test separate."
+}

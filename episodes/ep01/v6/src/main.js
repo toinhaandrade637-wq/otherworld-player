@@ -66,7 +66,7 @@
   const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
   const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
   const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
-  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v7-e62a34559305":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
+  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;

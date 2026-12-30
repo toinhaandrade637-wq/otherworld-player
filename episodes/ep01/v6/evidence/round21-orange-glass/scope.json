@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "22412a8180760080d9a468015a931818306f1cb6",
+  "patchSHA256": "c90bf3589e5f5ffa2a73207379744a5d7a4f968a3832f55c2b3ba7906cadeee0",
+  "scope": "Actual orange table decorative drinking glass only; real current native room ray and support, exterior/material/placement unchanged; no gameplay cup or new GPU claim. Source LatheGeometry weld topology old96 boundary edges, new0, nonmanifold0 both. Central downward rays now56/56 hit interior floor at .495m; outer base .484m unchanged and static occupancy exact.",
+  "proofSHA256": {
+    "glass-before": "04975a45e43a0d8b485f7cdbb9349623c6ed7ec2fbb1b17ae15f7847ea6643d2",
+    "glass-after": "af28d6662ba3d04d14a8c23ce61f4d6417e47341206b38af6431fa629a8e1e69",
+    "glass-topology": "aff0e87b7070d20d4efd85e8baee2412e162ecb149b5a9e2f179ae4afc5ad4ca",
+    "glass-native-before": "a9995bc9636e329888f96904d467c8d0991b40ccde1c77a00f65048d03ec950c",
+    "glass-native-after": "2ba0f0c5b3ec38a641a397b29333227583983e00876f2f63db1d248670766636"
+  }
+}

@@ -21,5 +21,9 @@ els.walkQuick.click();ctx.refreshWalk();assert.equal(calls.at(-1),'stop');assert
 active=true;mode='micro';ctx.refreshWalk();assert.equal(els.walkQuickPad.hidden,false);els.walkQuick.click();assert.equal(calls.at(-1),'stop');
 assert.match(html,/id="walkQuick"[^>]*aria-pressed="false"/);assert.match(html,/id="walkQuickPad"[^>]*hidden/);
 for(const key of ['forward','left','back','right'])assert.equal((html.match(new RegExp('<button[^>]*data-walk-quick="'+key+'"','g'))||[]).length,1);
-assert.match(html,/body\.embedded #walkQuickPad/);assert.match(html,/body\.evidence #walkQuickPad/);
-console.log('PASS actual quick-walk handler: rejected start leaves panel, successful walk, all four geometry-backed step commands, exit, micro exit and hidden evidence/embedded markup. DOM fixture only.');
+assert.match(html,/#walkQuickPad\[hidden\],body\.evidence #walkQuickPad\s*\{\s*display:none !important/);
+const embed=html.match(/body\.embedded #walkQuickPad\s*\{([^}]+)\}/)?.[1]||'';
+assert(!/display\s*:\s*none/.test(embed));assert.match(embed,/left:max\(12px,env\(safe-area-inset-left\)\)/);assert.match(embed,/right:auto/);assert.match(embed,/top:43%/);assert.match(embed,/bottom:auto/);
+assert.match(html,/body\.embedded #walkQuickPad button\s*\{[^}]*min-width:44px; min-height:44px; touch-action:manipulation/);
+assert.match(html,/@media\(max-height:360px\)\{body\.embedded #walkQuickPad\{grid-template-columns:repeat\(4,44px\)/);
+console.log('PASS actual quick-walk handler: rejected start leaves panel, successful walk, all four geometry-backed step commands, exit, micro exit and active embedded and hidden evidence/inactive markup. DOM fixture only.');

@@ -38,7 +38,13 @@
   #walkQuick { min-height:30px; padding:2px 9px; border:1px solid var(--line); background:#1a2b27; color:var(--ink); border-radius:6px; font:inherit; white-space:nowrap; cursor:pointer; }
   #walkQuick[aria-pressed="true"] { border-color:var(--green); color:var(--green); }
   #walkQuickPad { position:fixed; z-index:10; right:12px; bottom:78px; display:grid; grid-template-columns:repeat(3,42px); gap:4px; }
-  #walkQuickPad[hidden],body.embedded #walkQuickPad,body.evidence #walkQuickPad { display:none !important; }
+  #walkQuickPad[hidden],body.evidence #walkQuickPad { display:none !important; }
+  /* Embedded portal has its own lower film strip and right tool rail.
+     Active-only touch steps stay on the left of the real iframe viewport. */
+  body.embedded #walkQuickPad { left:max(12px,env(safe-area-inset-left)); right:auto; top:43%; bottom:auto; transform:translateY(-50%); grid-template-columns:repeat(3,44px); pointer-events:auto; }
+  body.embedded #walkQuickPad button { min-width:44px; min-height:44px; touch-action:manipulation; }
+  @media(max-height:360px){body.embedded #walkQuickPad{grid-template-columns:repeat(4,44px)}body.embedded #walkQuickPad button[data-walk-quick]{grid-column:auto}}
+
   #walkQuickPad button { min-width:42px; min-height:42px; border:1px solid #72877a; background:#172824df; color:var(--ink); border-radius:8px; font:600 18px/1 system-ui,sans-serif; cursor:pointer; }
   #walkQuickPad button[data-walk-quick="forward"] { grid-column:2; }
   #walkQuickPad button[data-walk-quick="left"] { grid-column:1; }
@@ -163,7 +169,7 @@
 <footer id="hud"><span id="summary">未开始</span> <span class="note"> · 拖动旋转 · 滚轮缩放 · 机位在左上面板切换</span></footer>
 
 <script src="src/three.min.js"></script>
-<script src="src/layout.js?v=ep01-r20-explore"></script>
+<script src="src/layout.js?v=ep01-r21-props"></script>
 <script src="src/space.js?v=ep01-r16-physical"></script>
 <script src="src/state.js?v=ep01-r16-physical"></script>
 <script src="src/director-wrapper.js?v=ep01-r16-physical"></script>
@@ -178,7 +184,7 @@
 <script src="src/walkthrough.js?v=ep01-r16-physical"></script>
 <script src="../../ep07/v38/src/characters.js?v=20261230-v49-9ae17a21"></script>
 <script src="src/cat.js?v=ep01-r16-physical"></script>
-<script src="src/world.js?v=ep01-r16-physical"></script>
+<script src="src/world.js?v=ep01-r21-props"></script>
 <script src="src/second-view.js?v=ep01-r16-physical"></script>
 <script src="src/third-view.js?v=ep01-r19"></script>
 <script src="src/director-evidence.js?v=ep01-r17-physical"></script>
@@ -227,7 +233,7 @@
 <script src="src/residence.js?v=ep01-r20-explore"></script>
 <script src="src/photography.js?v=ep01-r20-explore"></script>
 <script src="src/graphics-quality.js?v=ep01-r16-physical"></script>
-<script src="src/main.js?v=ep01-r20-explore"></script>
+<script src="src/main.js?v=ep01-r21-props"></script>
 <div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
 <rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>

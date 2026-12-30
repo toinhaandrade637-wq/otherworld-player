@@ -1,0 +1,44 @@
+{
+  "scope": "Published R20 exact native walking room/world & observer geometry. Full 11 targeted routes, 37.548m, actual door swept refusal/open/reclose; native actual input/header listener fixture, not real browser or CSS layout. Mobile CSS candidate only removes embedded unconditional hiding, active-only pad left at 43% of iframe away from portal footer/right rail; static CSS and native four click step evidence, actual browser responsiveness pending. Dynamic cat bug deliberately preserved, not accepted.",
+  "baseHEAD": "22412a8180760080d9a468015a931818306f1cb6",
+  "routeCount": 11,
+  "routeMetres": 37.54778972486598,
+  "viewCount": 8,
+  "nativeRoomExit": 0,
+  "nativePadExit": 0,
+  "padDomExit": 0,
+  "files": {
+    "pad-native.json.gz": {
+      "sha256": "0eca5bd79a1e3eb39605cddf89812503290285b1a5a6aee4a6b951f46df97d3f",
+      "bytes": 2031
+    },
+    "embedded-active-touch-pad.patch": {
+      "sha256": "be5d9b3bbb7983487ccd0a280feb94068f23dd2e9164bec64e0c3ba47909bf12",
+      "bytes": 3377
+    },
+    "pad-source.sha256": {
+      "sha256": "33fee30e716e06ef09a29d37277f9677e0ee860ea88827d611cf8888df593ac0",
+      "bytes": 9274
+    },
+    "result.json.gz": {
+      "sha256": "29a6a7d11d4ef7ff77706d8f177279000ff00e76f1ce98d85b1c1757f70602b8",
+      "bytes": 7350
+    },
+    "walk-pad-native.cjs": {
+      "sha256": "7489a95b6ce37b7552420687c0e71685d4a8a500dac1a5d8e65e60cf63815d05",
+      "bytes": 21240
+    },
+    "walk-camera-native.cjs": {
+      "sha256": "10bc26a4ac870e797081f3e950b88cf7db1cc0780a4780817df3f2bb6f14c291",
+      "bytes": 22361
+    },
+    "source.sha256": {
+      "sha256": "c1667fab58bd3945ae615d1dfcdfa4b48ed1a01cb57912c2f30d387f83a2a305",
+      "bytes": 9274
+    },
+    "pad-ui-test.log": {
+      "sha256": "58064c7fc111ba195b915c8cec09988c6d0f10374052a9a3e1c6d29d5d1fa471",
+      "bytes": 210
+    }
+  }
+}

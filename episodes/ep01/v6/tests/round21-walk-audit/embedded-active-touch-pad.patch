@@ -1,0 +1,31 @@
+--- a/episodes/ep01/v6/index.html
++++ b/episodes/ep01/v6/index.html
+@@ -38,7 +38,13 @@
+   #walkQuick { min-height:30px; padding:2px 9px; border:1px solid var(--line); background:#1a2b27; color:var(--ink); border-radius:6px; font:inherit; white-space:nowrap; cursor:pointer; }
+   #walkQuick[aria-pressed="true"] { border-color:var(--green); color:var(--green); }
+   #walkQuickPad { position:fixed; z-index:10; right:12px; bottom:78px; display:grid; grid-template-columns:repeat(3,42px); gap:4px; }
+-  #walkQuickPad[hidden],body.embedded #walkQuickPad,body.evidence #walkQuickPad { display:none !important; }
++  #walkQuickPad[hidden],body.evidence #walkQuickPad { display:none !important; }
++  /* Embedded portal has its own lower film strip and right tool rail.
++     Active-only touch steps stay on the left of the real iframe viewport. */
++  body.embedded #walkQuickPad { left:max(12px,env(safe-area-inset-left)); right:auto; top:43%; bottom:auto; transform:translateY(-50%); grid-template-columns:repeat(3,44px); pointer-events:auto; }
++  body.embedded #walkQuickPad button { min-width:44px; min-height:44px; touch-action:manipulation; }
++  @media(max-height:360px){body.embedded #walkQuickPad{grid-template-columns:repeat(4,44px)}body.embedded #walkQuickPad button[data-walk-quick]{grid-column:auto}}
++
+   #walkQuickPad button { min-width:42px; min-height:42px; border:1px solid #72877a; background:#172824df; color:var(--ink); border-radius:8px; font:600 18px/1 system-ui,sans-serif; cursor:pointer; }
+   #walkQuickPad button[data-walk-quick="forward"] { grid-column:2; }
+   #walkQuickPad button[data-walk-quick="left"] { grid-column:1; }
+--- a/episodes/ep01/v6/tests/round20-quick-walk/quick-walk-ui.js
++++ b/episodes/ep01/v6/tests/round20-quick-walk/quick-walk-ui.js
+@@ -21,5 +21,9 @@
+ active=true;mode='micro';ctx.refreshWalk();assert.equal(els.walkQuickPad.hidden,false);els.walkQuick.click();assert.equal(calls.at(-1),'stop');
+ assert.match(html,/id="walkQuick"[^>]*aria-pressed="false"/);assert.match(html,/id="walkQuickPad"[^>]*hidden/);
+ for(const key of ['forward','left','back','right'])assert.equal((html.match(new RegExp('<button[^>]*data-walk-quick="'+key+'"','g'))||[]).length,1);
+-assert.match(html,/body\.embedded #walkQuickPad/);assert.match(html,/body\.evidence #walkQuickPad/);
+-console.log('PASS actual quick-walk handler: rejected start leaves panel, successful walk, all four geometry-backed step commands, exit, micro exit and hidden evidence/embedded markup. DOM fixture only.');
++assert.match(html,/#walkQuickPad\[hidden\],body\.evidence #walkQuickPad\s*\{\s*display:none !important/);
++const embed=html.match(/body\.embedded #walkQuickPad\s*\{([^}]+)\}/)?.[1]||'';
++assert(!/display\s*:\s*none/.test(embed));assert.match(embed,/left:max\(12px,env\(safe-area-inset-left\)\)/);assert.match(embed,/right:auto/);assert.match(embed,/top:43%/);assert.match(embed,/bottom:auto/);
++assert.match(html,/body\.embedded #walkQuickPad button\s*\{[^}]*min-width:44px; min-height:44px; touch-action:manipulation/);
++assert.match(html,/@media\(max-height:360px\)\{body\.embedded #walkQuickPad\{grid-template-columns:repeat\(4,44px\)/);
++console.log('PASS actual quick-walk handler: rejected start leaves panel, successful walk, all four geometry-backed step commands, exit, micro exit and active embedded and hidden evidence/inactive markup. DOM fixture only.');

@@ -1,10 +1,14 @@
-# EP01 巨人住宅 · 三厘米视角 R20（在制）
+# EP01 巨人住宅 · 三厘米视角 R21（在制）
 
 [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
 
 从长绒里抬头，先让猫爪和六人同框。再看客厅剖视，定位沙发、书桌和粉椅。回到人物视线后，家具仍在相同的位置。实拍页可用左右键逐镜查看。长绒、准备、沙发口、救援、猫和松爪有旧帧对照，猫另有同机位灰模。
 
-## R20 当前变化
+## R21 当前变化
+
+装饰橙桌玻璃杯修正真实杯底，保持外形和真实承重。新增 [钥匙插入近景](v6/index.html?shot=lock_focus) 与 [六掌终局全组](v6/index.html?shot=seal_group)，在竖屏中留出实际人物和道具位置，表面被真实物体遮挡时不会视为可见或成功。既有可选地形步态计算复用，原默认及实时玩法不改。第三芯拉带、真实动态观察避让和全部实体玩法仍在制。
+
+## R20 已有变化
 
 按原要求，默认采用自然深色短毛狸花，保留原UV虎斑、骨骼及实际接触，灰白旧版仍可 [显式选择](v6/index.html?shot=cat_coat&catCoat=grey)。新材质候选原生对照，不将下方 R19 灰白七镜历史实拍冒充新版颜色。独立页顶部可直接「步行」，四方向单步与原键鼠控制共用同一实际观察机制。地垫装饰绒穗修正至14mm尺度（实际最高13.467mm，旧版为42.496mm），原垫面与实体绳结不变；[旧长绒](v6/index.html?rugPile=legacy) 可对照。新增 [鞋交接审查机位](v6/index.html?shot=shoe_handoff)，导演仅在两个实体动作区间切入、之后回原猫/芯片镜头，实玩与自由审查不受影响。可选 [相对光度对照](v6/index.html?ceilingRadiance=match)，不改变实际光源；当前真实画面和全部物理游戏验收仍待。
 
@@ -66,4 +70,4 @@ DIRECT=1 python3 tests/first_live_browser.py
 
 导演轨迹采样、原生网格抽查、实际交互和控制器模拟分别记录。六种顺序使用模拟接触验证资源与机关，完整六序的逐网格联排、全部技能组合、鞋带各角度的穿插以及 Windows 和手机实机帧率仍待复验。重型场景首次加载需要解码分块资产，低内存设备可以先看实拍。此版是可交互预演，尚未完成影视成片验收。
 
-[原阶段说明](v6/说明-EP01-实体与材质在制.md) · [上一轮 R19 提交](https://github.com/toinhaandrade637-wq/otherworld-player/commit/5a79b893d33c94c0f9482e38174128b4da63de8c) · [资产台账](v6/asset-manifest.json) · [校验清单](v6/SHA256SUMS)
+[原阶段说明](v6/说明-EP01-实体与材质在制.md) · [上一轮 R20 提交](https://github.com/toinhaandrade637-wq/otherworld-player/commit/22412a8180760080d9a468015a931818306f1cb6) · [资产台账](v6/asset-manifest.json) · [校验清单](v6/SHA256SUMS)

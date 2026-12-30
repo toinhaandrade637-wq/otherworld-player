@@ -1,7 +1,7 @@
 import {felineReach} from './tabby-joints.mjs';
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
-import {createCatWalkSupport,directorGait,directorTerrainHeight,renderedTerrainFloor} from './cat-retarget-support-route-terrain.js';
+import {createCatWalkSupport,directorGait,directorTerrainHeight,renderedTerrainFloor} from './cat-retarget-support-route-terrain-cache.js';
 import {loadCatRetargetTransport} from './cat-retarget-transport.js';
 // CC0 model source: grab3d.com/models/animals/maine-coon-cat/.
 // Actual articulated CC0 native mesh, optional reversible bind-space short coat.
@@ -287,6 +287,6 @@ export async function loadCat(){
   // Local isolated GPU audition only: sample the actual packaged clip and
   // corrective shape, never used by gameplay/contact proof.
   function previewNativeClip(name,t){if(!['idle','walk','run','sleep','act-cute'].includes(name)||!actions[name])throw Error('invalid isolated native clip');walkSupport.beforeFrame();firstSteady=null;firstPressProof=null;firstWasActive=false;thirdWasActive=false;mix.stopAllAction();actions[name].play();mix.setTime(t);mode='diagnostic';group.updateMatrixWorld(true);native.skeleton.update();return{clip:name,time:t,duration:actions[name].getClip().duration,morph:native.morphTargetInfluences?.slice(),oneActualSkin:true};}
-  update({t:0,paw:0});return {group,update,bones,toe,reachLeft,previewNativeClip,pressToeY:.0206,pressProof:()=>lastPressProof,firstPressProof:()=>firstPressProof,paperPressProof:()=>paperPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v),setRouteGaitEnabled:v=>{routeGaitEnabled=!!v;},setRouteTerrainEnabled:v=>{routeTerrainEnabled=!!v;}};
+  update({t:0,paw:0});return {group,update,bones,toe,reachLeft,previewNativeClip,pressToeY:.0206,pressProof:()=>lastPressProof,firstPressProof:()=>firstPressProof,paperPressProof:()=>paperPressProof,scale:.50,contactDisc,walkProof:()=>walkSupport.proof(),terrainComputeCacheStats:()=>walkSupport.cacheStats(),setWalkSupportEnabled:v=>walkSupport.setEnabled(v),setRouteGaitEnabled:v=>{routeGaitEnabled=!!v;},setRouteTerrainEnabled:v=>{routeTerrainEnabled=!!v;}};
  }};
 }

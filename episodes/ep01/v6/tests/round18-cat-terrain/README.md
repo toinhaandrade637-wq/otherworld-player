@@ -19,3 +19,5 @@ From checkout root use a separate output folder:
 Omit `SMOKE=1` for the full terrain-active interval sweep. This constructs native room
 geometry with decoded texture/canvas assets, actual skinned V37 model and stage/actor
 meshes (the GLB image bitmap data is stripped for native model loading), not WebGL.
+
+The current R21 selector contracts were updated for the optional exact compute-cache module; for original R18 loader/hashes use that historical checkout. The old support module is retained unchanged for live/idle. Current exact proofs are in tests/round21-cat-terrain-cache and corresponding evidence.

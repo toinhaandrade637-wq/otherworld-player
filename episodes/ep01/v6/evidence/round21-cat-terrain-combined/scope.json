@@ -1,0 +1,89 @@
+{
+  "scope": "Current combined R21 frozen dirty source snapshot after named lock/seal layout and orange decorative drinking glass closed-base geometry. Native current room and actual skin collision A/B; no GPU/visual acceptance.",
+  "baselineCommit": "22412a8180760080d9a468015a931818306f1cb6",
+  "loaderCases": 162,
+  "loaderCasesExactPriorIntegratedR20": true,
+  "approvedSourceHashExceptions": {
+    "src/layout.js": {
+      "R20": "b8ef24beff785e589a4aae8c4392a20f8225d8d81223b7fd96511128a2d4fa39",
+      "R21": "cc105349d713de98549eb306ba4b5ed0d9b53acd74ab901a4a4982c941b46b47"
+    },
+    "src/world.js": {
+      "R20": "db281b5d2a5b318c3fba8d4a1dae4b6fea0db5c43379f49ab6aabcfccd5fa873",
+      "R21": "fea431a0d1baf8920a7cb2b104de6d5e818cded78af3bb5e3b2c98c2d285c544"
+    }
+  },
+  "darkQuery": "?catGait=route&catTerrain=footprint",
+  "greyLegacyQuery": "?catGait=route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+  "actualRoomModes": {
+    "room-dark": {
+      "samples": 3,
+      "differenceFrames": 0,
+      "fullSkinAndBoneHashExact": true,
+      "actualTagged": 347,
+      "actualExtra": 463,
+      "knotRays": 4624,
+      "maxRayErrorM": 1.3877787807814457e-17,
+      "residuals": [
+        {
+          "t": 66.24,
+          "properCrossings": 0,
+          "containedVertices": 0,
+          "minActualGapM": 7.816601868078105e-05
+        },
+        {
+          "t": 67.57,
+          "properCrossings": 0,
+          "containedVertices": 0,
+          "minActualGapM": 4.9490393891590476e-05
+        },
+        {
+          "t": 503.56,
+          "properCrossings": 16,
+          "containedVertices": 0,
+          "minActualGapM": 3.3694461929356656e-05
+        }
+      ]
+    },
+    "room-grey-legacy": {
+      "samples": 3,
+      "differenceFrames": 0,
+      "fullSkinAndBoneHashExact": true,
+      "actualTagged": 347,
+      "actualExtra": 463,
+      "knotRays": 4624,
+      "maxRayErrorM": 1.3877787807814457e-17,
+      "residuals": [
+        {
+          "t": 66.24,
+          "properCrossings": 0,
+          "containedVertices": 0,
+          "minActualGapM": 7.816601868078105e-05
+        },
+        {
+          "t": 67.57,
+          "properCrossings": 0,
+          "containedVertices": 0,
+          "minActualGapM": 4.9490393891590476e-05
+        },
+        {
+          "t": 503.56,
+          "properCrossings": 16,
+          "containedVertices": 0,
+          "minActualGapM": 3.3694461929356656e-05
+        }
+      ]
+    }
+  },
+  "warning": "Focused-only native scene smoke; baseline residual 16 proper triangle crossings/0 contained vertices at503.56 unchanged; not full route or GPU proof.",
+  "proofSHA256": {
+    "loader-current.json": "02da5d27ed3dd99229901e135bda0a328d20c5f002d90b5cbf0c37b1e111c252",
+    "frozen-current-source-hashes.json": "dd84be50ab56b20256e71de13d0ef5f1a203fe9eb1de4350de7b759bb1d471ba",
+    "room-dark/source-hashes.json": "c661bd550afb3893d9bae4d4472f395614758a843fe1ffd63a3e4c1dd08cfdde",
+    "room-dark/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "room-dark/focused-room-v7.json": "ef8fe41b82c36f90de1146bfedb326b8ab8353c57070fc99d56377579c584bec",
+    "room-grey-legacy/source-hashes.json": "c661bd550afb3893d9bae4d4472f395614758a843fe1ffd63a3e4c1dd08cfdde",
+    "room-grey-legacy/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "room-grey-legacy/focused-room-v7.json": "ef8fe41b82c36f90de1146bfedb326b8ab8353c57070fc99d56377579c584bec"
+  }
+}

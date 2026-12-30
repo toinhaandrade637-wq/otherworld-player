@@ -1,0 +1,134 @@
+{
+  "scope": "Native actual R20 source-only candidate comparison, no visual or GPU FPS claim. Exact current commit/asset snapshot; same original dark and explicit grey coat.",
+  "baselineCommit": "22412a8180760080d9a468015a931818306f1cb6",
+  "baselineTree": "9138867916c245d89a31ebea7890eb0a740d724c",
+  "patchSHA256": "4710753a3f8a17676b84fd6b3ef5d0b41c350b04827164bc16fdbafc06eed7f2",
+  "supportSHA256": "ed1746d01c3eaf714be531cd563aa9dfeba2ba5712cdc5fcf7974cd6f56d9c09",
+  "newLoaderSHA256": "68d97ad19dead567758066ff073a658b984f299a3fb0ce9f93a9fd73f58d8eca",
+  "mainTerrainCacheKey": "terrain-v8-cache-68d97ad19dea",
+  "selectorCases": 162,
+  "terrainKeyOnlyChanges": 12,
+  "preservedFiles": 16,
+  "defaultDarkFocus": 34,
+  "defaultDarkFlat": 150,
+  "defaultDarkLive": 18,
+  "explicitGreyLegacyLive": 18,
+  "actualStageStationary": 29,
+  "actualStageContactTransitions": 9,
+  "actualStageSeek": 9,
+  "actualCoatHandlesExact": {
+    "dark": true,
+    "grey": true
+  },
+  "greyLegacyRugRoom": {
+    "samples": 3,
+    "differences": 0,
+    "collisionResidualAt503_56": {
+      "properCrossings": 16,
+      "containedVertices": 0
+    }
+  },
+  "defaultDarkRoom": {
+    "samples": 37,
+    "differences": 0,
+    "skinAndBoneSHAExact": true,
+    "actualTaggedMeshes": 347,
+    "actualExtraMeshes": 463,
+    "categories": [
+      "aye",
+      "zhou",
+      "cheng",
+      "ji",
+      "chen",
+      "lin",
+      "roomTagged",
+      "roomExtra",
+      "stageProps"
+    ],
+    "knotRays": 4624,
+    "knotRayMaxDifferenceM": 1.3877787807814457e-17,
+    "knotMeshes": 4,
+    "knotTriangles": 12760,
+    "collisionResidualAt503_56": {
+      "properCrossings": 16,
+      "containedVertices": 0
+    }
+  },
+  "benchmarkNativeCPU": {
+    "old": {
+      "active": {
+        "samples": 130,
+        "median_ms": 37.34880400000111,
+        "p95_ms": 83.03151100000105,
+        "max_ms": 118.13001599999916,
+        "mean_ms": 42.59623140769246
+      },
+      "flat": {
+        "samples": 150,
+        "median_ms": 27.96133099999861,
+        "p95_ms": 57.30518600000141,
+        "max_ms": 123.60926699999982,
+        "mean_ms": 31.791306866666492
+      },
+      "live": {
+        "samples": 56,
+        "median_ms": 16.358143999997992,
+        "p95_ms": 31.19590099999914,
+        "max_ms": 36.230704000001424,
+        "mean_ms": 18.53379733928536
+      }
+    },
+    "cache": {
+      "active": {
+        "samples": 130,
+        "median_ms": 29.230539000000135,
+        "p95_ms": 58.33824699999968,
+        "max_ms": 129.8153020000027,
+        "mean_ms": 34.14038871538446
+      },
+      "flat": {
+        "samples": 150,
+        "median_ms": 23.941287000001466,
+        "p95_ms": 47.79323999999906,
+        "max_ms": 99.23675700000604,
+        "mean_ms": 27.861229999999825
+      },
+      "live": {
+        "samples": 56,
+        "median_ms": 17.360171000000264,
+        "p95_ms": 40.32071300000098,
+        "max_ms": 99.93969600000128,
+        "mean_ms": 21.431273160714163
+      }
+    }
+  },
+  "cacheCounters": {
+    "fullSync": 296,
+    "subtreeSync": 75652,
+    "skinSync": 4169,
+    "vertexEvaluations": 13492288,
+    "vertexReuse": 3817566,
+    "legacyFrames": 69,
+    "cachedFrames": 296
+  },
+  "warning": "Room geometry and CPU native only; no final visual or FPS acceptance, no default activation of terrain. Existing 16 triangle crossings at 503.56 unchanged.",
+  "exactProofSHA256": {
+    "benchmark-dark.json": "2dc12227700cf6e500bc736f8ca0c4931035c052c8b6a3a034d034de9a7cbc8e",
+    "baseline-hashes.json": "d50dbd5afba759417777d333ccc24270ce90a5e6678813c082595e0b1d064503",
+    "flat-dark.json": "3a5c9927fa8bb8c799d88b6cd7c1b385813f1301f6d2864f366232be6b73b840",
+    "coat-grey-legacy.json": "442aaa6a5a4052e0bae585792cefcd218e905466a7b845bf7b5148bd48f5e401",
+    "focus-dark.json": "ce82bc21a7ff4a7851ae28a8d97e11046f3d6699d13df386dacda5e11c54854f",
+    "integrated-loader-contract.json": "f046c570d7f6b9700869a9fbf7bb260b7ca59a0ef4b4d81b238776a7d6f3bb74",
+    "live-dark.json": "656b2347e7849f3976248b9ea24b858cce1c8ecbaf6644f61ece8c45d7d4b6b8",
+    "coat-dark.json": "4abf2667eb5ac62a545e28766a22659f155a3762a6c36fad885389c1f19a9e96",
+    "contact-dark.json": "0ff9ed66cdc1cd3f5a86eead28fdfcfd5c28297dadd51ca072a10946edf10f95",
+    "live-grey-legacy.json": "656b2347e7849f3976248b9ea24b858cce1c8ecbaf6644f61ece8c45d7d4b6b8",
+    "loader-contract.json": "a971b1865620b3c7b294d6addcc77c7ac08a5bea4654a1703a166b0e6ce7723d",
+    "room-dark/source-hashes.json": "1fbc3ad800a2bb20ff1e300dc6942677b7adb1472c9a913ca4966550556ff4c8",
+    "room-dark/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "room-dark/focused-room-v7.json": "f42c4b431820a65ed697a93beeec6d8872a5cc482056202515ea2af08d9347a0",
+    "room-grey-legacy/source-hashes.json": "1fbc3ad800a2bb20ff1e300dc6942677b7adb1472c9a913ca4966550556ff4c8",
+    "room-grey-legacy/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a",
+    "room-grey-legacy/focused-room-v7.json": "ef8fe41b82c36f90de1146bfedb326b8ab8353c57070fc99d56377579c584bec"
+  }
+}

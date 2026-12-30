@@ -748,7 +748,7 @@
       // the original small skill target in stage-view entirely separate.
       const clearDrink=new T.MeshPhysicalMaterial({color:0xd5e7e2,roughness:.06,transparent:true,opacity:.27,depthWrite:false,side:T.DoubleSide});
       cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.4825,ot.z+.11,40,orangeTable).name='orangeTablePaperCoaster';
-      lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.484,ot.z+.11,48,orangeTable).name='orangeTableDrinkGlass';
+      lathe([[0,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011],[0,.011]],clearDrink,ot.x-.16,.484,ot.z+.11,48,orangeTable).name='orangeTableDrinkGlass';
 
       }else{
       // Reference low orange lacquer table: uninterrupted round top and
@@ -769,7 +769,7 @@
       // Same actual support stack as the verified optional table finish.
       // Top is .481m; 3mm coaster and glass must actually bear on it.
       cyl(.054,.054,.003,M(0x795e49,.94),ot.x-.16,.4825,ot.z+.11,40,orangeTable).name='orangeTablePaperCoaster';
-      lathe([[.001,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011]],clearDrink,ot.x-.16,.484,ot.z+.11,48,orangeTable).name='orangeTableDrinkGlass';
+      lathe([[0,0],[.027,0],[.032,.012],[.036,.098],[.034,.099],[.030,.011],[0,.011]],clearDrink,ot.x-.16,.484,ot.z+.11,48,orangeTable).name='orangeTableDrinkGlass';
 
       }
 
