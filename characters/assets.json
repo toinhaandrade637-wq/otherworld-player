@@ -1,5 +1,5 @@
 {
-  "version": "R10",
+  "version": "R11",
   "actors": 8,
   "looks": 20,
   "angles": 99,
@@ -61,8 +61,8 @@
       "sha256": "4203e24045040b7c57d15f725d26ed891f57dcef3775ba4529ba15f7a86cf0f1"
     },
     "r8/castGaze.js": {
-      "bytes": 6875,
-      "sha256": "208e907b383e6138a712e90299c9ab828a7e7930517c7718da348c7f18be69dd"
+      "bytes": 6973,
+      "sha256": "5bad9dc6fb7855d7a9ad01224567f9534ed76503016a7f5ba183f80b14fc98b5"
     },
     "r8/collision.js": {
       "bytes": 9142,
@@ -85,8 +85,8 @@
       "sha256": "4b5c66c1e89315a6bd883900198e8d65875c849e58817b6d7fc6b942aea76995"
     },
     "r8/ensemble.js": {
-      "bytes": 3556,
-      "sha256": "114b3ff6c8789065235a22129d66b51c9880e65dff3412035f970bbe0aa705b3"
+      "bytes": 3657,
+      "sha256": "5bdfb916fd20181c9d551a5d60aa5a9f46fcfdf7b11f907cab142afe00442840"
     },
     "r8/epidermis.js": {
       "bytes": 1443,
@@ -117,8 +117,8 @@
       "sha256": "bf7fcc4af48374adf5c24169b573119261862326c7ca070dd075b52fbc3ab5e3"
     },
     "r8/gaze.js": {
-      "bytes": 8853,
-      "sha256": "bbde54972d2accc7131e1a1b995daca86a680a6559d7796b7a0bf8c2718d2980"
+      "bytes": 8951,
+      "sha256": "5f5a2694fcb175d02b7e2a4ba33ac2c2a0e7eb1d6754d541a48835785a5f9606"
     },
     "r8/grounding.js": {
       "bytes": 1751,
@@ -174,11 +174,11 @@
     },
     "r8/lower.js": {
       "bytes": 49261,
-      "sha256": "5125261d94c91826f05e6fb78c7ef59968d30925f00723681d50ee21aa0a725a"
+      "sha256": "cf0b45a892de42e3d75e80aee1e2877e69be8feee4491a35c0c1ffaded8211b5"
     },
     "r8/main.js": {
-      "bytes": 28251,
-      "sha256": "192a4e6b97cf79d272367db8f1bb368ff62f600571626365704ceb2aebefbe63"
+      "bytes": 28293,
+      "sha256": "96bcf64f4d531e8f72191a8ecbb3296a01e894f3c277c87eb474f55890976a16"
     },
     "r8/mirror.js": {
       "bytes": 8596,
@@ -337,8 +337,12 @@
       "sha256": "6e60d6c197d9ee405807e5e17722934aaad47024634b9a0838816cdb06baac15"
     },
     "r8/realism.js": {
-      "bytes": 4219,
-      "sha256": "fc0ab7eb3dc9f17ca98b854043130a7f4f2cded692fa4a2aafc933ec084e2634"
+      "bytes": 5814,
+      "sha256": "171e99fd698838b09d54fc9889e0d3e39113310ad1481c7ac221702e702966d9"
+    },
+    "r8/heroAudit.js": {
+      "bytes": 1444,
+      "sha256": "262fbb53f39af822e4e27dacdd60a6910bfc4d48b3f0614d2d47157fff1ca31c"
     }
   }
 }
