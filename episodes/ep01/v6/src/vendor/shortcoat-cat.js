@@ -18,7 +18,8 @@ export async function loadCat(){
     // The source mesh is centred around the feet. This offset leaves the paws
     // exactly on the authored floor when the world places the cat at y=0.
     holder.position.y=.9223386049*.34;
-    holder.rotation.y=0;
+    // Mint GLB is authored Z-up. Convert once to this scene's Y-up basis.
+    holder.rotation.x=-Math.PI/2;
     holder.add(gltf.scene);
     group.add(holder);
     const bones={};
