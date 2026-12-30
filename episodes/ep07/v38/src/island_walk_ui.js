@@ -56,11 +56,12 @@ function mount(api){
   const p=nav.worldPose(),h=Math.cos(pitch),dir=new T.Vector3(Math.sin(yaw)*h,Math.sin(pitch),Math.cos(yaw)*h).transformDirection(group.matrixWorld);
   camera.position.copy(p.eye);camera.up.copy(p.up);camera.lookAt(p.eye.clone().add(dir));api.setTarget?.(p.eye.clone().add(dir));api.invalidate?.();gateControl();
  }
- // One visible inspection walk control, independent of game roles.
- if(shipButton){shipButton.hidden=true;shipButton.style.display='none';}
- button.textContent='步行';button.title='在当前真实场景进入自由步行（不计分）';
- function activateUI(){canvas.tabIndex=0;canvas.focus({preventScroll:true});panel.classList.remove('hide');button.disabled=false;button.textContent='退出步行';button.setAttribute('aria-pressed','true');button.classList.add('active');exitButton.textContent='退出步行';notice(label()+' · WASD／方向键；拖动观察；可切换地点');}
- function resetUI(){panel.classList.add('hide');button.textContent='步行';button.removeAttribute('aria-pressed');button.classList.remove('active');button.disabled=false;exitButton.textContent='退出步行';}
+ // Two visible inspection walk controls share one controller but keep their
+ // launch intent explicit. The host decides which real footprint to enter.
+ if(shipButton){shipButton.hidden=false;shipButton.style.display='';shipButton.textContent='船内／甲板实走';shipButton.title='船内和甲板自由勘景，不参与计分';}
+ button.hidden=false;button.style.display='';button.textContent='岛岸实走';button.title='真实岛岸独立实走，不参与计分';
+ function activateUI(){canvas.tabIndex=0;canvas.focus({preventScroll:true});panel.classList.remove('hide');button.disabled=false;button.textContent=selection?.kind==='island'?'退出岛岸实走':'岛岸实走';button.setAttribute('aria-pressed',selection?.kind==='island'?'true':'false');button.classList.toggle('active',selection?.kind==='island');if(shipButton){shipButton.disabled=false;shipButton.textContent=selection?.kind==='ship'?'退出船内／甲板实走':'船内／甲板实走';shipButton.setAttribute('aria-pressed',selection?.kind==='ship'?'true':'false');shipButton.classList.toggle('active',selection?.kind==='ship');}exitButton.textContent='退出实走';notice(label()+' · WASD／方向键；拖动观察；可切换地点');}
+ function resetUI(){panel.classList.add('hide');button.textContent='岛岸实走';button.removeAttribute('aria-pressed');button.classList.remove('active');button.disabled=false;if(shipButton){shipButton.textContent='船内／甲板实走';shipButton.removeAttribute('aria-pressed');shipButton.classList.remove('active');shipButton.disabled=false;}exitButton.textContent='退出实走';}
  function exit(){if(watergate){watergate.aborting=true;watergate.exitAfter=true;api.toast?.('正在沿实际水幕原路返回，回到脚点后退出。');return false;}if(!active&&!pending)return false;++ticket;const was=active,prev=selection,s=saved;pending=false;active=false;keys.clear();drag=null;nav=null;group=null;selection=null;saved=null;crossCache=null;resetUI();
   if(was){if(api.leaveWalkView)api.leaveWalkView(prev,s);else api.invalidate?.();}else if(s)api.restoreView(s);api.invalidate?.();return true;
  }
@@ -188,8 +189,12 @@ function mount(api){
    updatePose();
   }
  }
- on(button,'click',e=>{if(active){exit();return;}if(!pending)void enterAtCamera();},false);
- on(shipButton,'click',e=>{if(active){exit();return;}if(!pending)void enter('ship');},false);
+ // The host binds the two visible launch buttons after the controller is
+ // mounted. Keeping this optional avoids two competing handlers in production.
+ if(api.bindButtons!==false){
+  on(button,'click',e=>{if(active){exit();return;}if(!pending)void enter('island');},false);
+  on(shipButton,'click',e=>{if(active){exit();return;}if(!pending)void enter('ship');},false);
+ }
  on(exitButton,'click',()=>exit(),false);if(gateButton)on(gateButton,'click',e=>{consume(e);beginWatergate();},false);
  // One input owner. Block all existing scene and rule commands while island
  // inspection is active; the clock and old role-selection state remain frozen.
