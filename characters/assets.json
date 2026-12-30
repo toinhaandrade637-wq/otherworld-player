@@ -1,0 +1,316 @@
+{
+  "version": "R8",
+  "actors": 8,
+  "looks": 20,
+  "angles": 99,
+  "files": {
+    "actors.js": {
+      "bytes": 71,
+      "sha256": "427cf9c71e6a85b208046bd3cb4dcc78c3bc10a015446a9aa8f92fd6597fd032"
+    },
+    "cover.webp": {
+      "bytes": 48204,
+      "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
+    },
+    "index.html": {
+      "bytes": 665715,
+      "sha256": "22b4d9e04550a2806e7f5d6b2870da518e70b8cf18bc4a191b82e6f84f947fad"
+    },
+    "photos-295c4d34f4c9.js": {
+      "bytes": 656600,
+      "sha256": "295c4d34f4c9cd2da3ac0866be692f30e27fb10182c11feb3e620e167134e185"
+    },
+    "photos-404b5758c84b.js": {
+      "bytes": 639590,
+      "sha256": "404b5758c84b1d2762e8d4436a51f972315657720272c1dd656565067e6544f9"
+    },
+    "photos-4ae8e5417e9e.js": {
+      "bytes": 690832,
+      "sha256": "4ae8e5417e9e04610e5f1dc0059ff224e29d4470ad673036149c0d0ab18ce0a7"
+    },
+    "photos-592e72cb0448.js": {
+      "bytes": 690378,
+      "sha256": "592e72cb04482de35175df0f5f089e86c7be88960196394b8be6556c4dbdd55f"
+    },
+    "photos-733576c45db0.js": {
+      "bytes": 708440,
+      "sha256": "733576c45db072a789e85d0ede9f1bd16bbf590b8d4a028806078ab8751a9cc9"
+    },
+    "photos-99d7b500e28c.js": {
+      "bytes": 646046,
+      "sha256": "99d7b500e28ca7e4b9994508645f56bf62f2b89a27151576c1ff924e52ad6c07"
+    },
+    "photos-a6fdfac93200.js": {
+      "bytes": 650150,
+      "sha256": "a6fdfac93200b48d6d78feeb9ee84f1d563ec309659a7741ced5fb93369896fe"
+    },
+    "photos-b1b91939df46.js": {
+      "bytes": 694554,
+      "sha256": "b1b91939df4689629b65950c82403bc9dd7d4eeb81fa9f93b48d63ec92b04b8e"
+    },
+    "photos-ebf05104df32.js": {
+      "bytes": 677608,
+      "sha256": "ebf05104df325ac59196b9dd3b6cc7239693c71fbb79588e30f31694a083d436"
+    },
+    "r8/atmosphere.js": {
+      "bytes": 18316,
+      "sha256": "bdd0815d7310b5eddacb4006d99eeca4671cdf706922168387a1eabcb3b371bc"
+    },
+    "r8/body.js": {
+      "bytes": 33813,
+      "sha256": "0cb3748b491d2c0b62c5953ef0fbe44ba8b98db6d8fb02b419df8518b7d7b547"
+    },
+    "r8/castGaze.js": {
+      "bytes": 6875,
+      "sha256": "208e907b383e6138a712e90299c9ab828a7e7930517c7718da348c7f18be69dd"
+    },
+    "r8/collision.js": {
+      "bytes": 9142,
+      "sha256": "faacd4cd1d81c9da63fed71d5e9c5e0fdc07722c3022950bc52df93a22699f29"
+    },
+    "r8/complexion.js": {
+      "bytes": 308,
+      "sha256": "51dd105722197e8b810c151a0377f4b79a70f337dd8aea372268af5a2d45e109"
+    },
+    "r8/cpu-finish.js": {
+      "bytes": 6353,
+      "sha256": "afe21225ddc93f61c140aeb3e5e750618d6d04003e8fc9e85e72354abfb17788"
+    },
+    "r8/design.js": {
+      "bytes": 3132,
+      "sha256": "e131490160b549399afca8f9ff8f83927204b9c4ab07f7104231d5d1dfada803"
+    },
+    "r8/detail.js": {
+      "bytes": 16734,
+      "sha256": "4b5c66c1e89315a6bd883900198e8d65875c849e58817b6d7fc6b942aea76995"
+    },
+    "r8/ensemble.js": {
+      "bytes": 3049,
+      "sha256": "35f235a30a9e7ac8ea9a4b228356380f333232b5012f6177af2d74d194cbb910"
+    },
+    "r8/epidermis.js": {
+      "bytes": 1443,
+      "sha256": "b96559848855c0744035c0e19d200798753d8bb441b29c8355346388076f4d1c"
+    },
+    "r8/export.js": {
+      "bytes": 9486,
+      "sha256": "ec507f09802b497d02df8c9244583e5d61c904432554930c0bdc10adee387692"
+    },
+    "r8/eyeOptics.js": {
+      "bytes": 4474,
+      "sha256": "b0ab8aa1a4ca75cc15796ce766ccb5e1d0b869484d524327b1db3160b4e4de40"
+    },
+    "r8/face.js": {
+      "bytes": 9534,
+      "sha256": "916db51bbdd06aded389d4cc5523813795a0c6f78ddc7f687858a86906d18ef2"
+    },
+    "r8/faceSamples.js": {
+      "bytes": 4983,
+      "sha256": "60056f86bf4e89f1b1026741892814ac444258ddff11b1f01d021c15b0e58cb5"
+    },
+    "r8/field.js": {
+      "bytes": 17574,
+      "sha256": "9baa22e2ea2e1b95edca868ea4a657a215908a600d8524445e6174e5d1ac6cba"
+    },
+    "r8/forestSound.js": {
+      "bytes": 24158,
+      "sha256": "bf7fcc4af48374adf5c24169b573119261862326c7ca070dd075b52fbc3ab5e3"
+    },
+    "r8/gaze.js": {
+      "bytes": 8853,
+      "sha256": "bbde54972d2accc7131e1a1b995daca86a680a6559d7796b7a0bf8c2718d2980"
+    },
+    "r8/grounding.js": {
+      "bytes": 1751,
+      "sha256": "f859ed60a75dd8e8e85404ff140b47349681cd33abbb06eeb8b857d2ab4517e3"
+    },
+    "r8/grove.js": {
+      "bytes": 64458,
+      "sha256": "82fcd3ef0ebed640f3bd6f413fae8280f1d6e63e9ae2e722c70c8124c3b71f2e"
+    },
+    "r8/hair.js": {
+      "bytes": 75108,
+      "sha256": "dbb365235ba6d76132dec2633812c72edc2208d98150541b8874c9ccf4ac9918"
+    },
+    "r8/hairLight.js": {
+      "bytes": 4929,
+      "sha256": "56d057eeca8a247b5779613c317946f91656925f95c6489aa8831d8f15cd6463"
+    },
+    "r8/inspection.js": {
+      "bytes": 5117,
+      "sha256": "ca02243831345c7c933688b3996a6d200f96d97c0a1f6954eea7ae6c4ebc817d"
+    },
+    "r8/interaction.js": {
+      "bytes": 7368,
+      "sha256": "467e5fee23d10a5de39c2d994da2ecdf847f8a61edf42cfb1a75d477e100178b"
+    },
+    "r8/layout.js": {
+      "bytes": 6586,
+      "sha256": "0d3305f1739bcc64e62852b7ead4adcc8bb803860751bc471bc450c37e97d5ff"
+    },
+    "r8/lens.js": {
+      "bytes": 10142,
+      "sha256": "d348c2387abe70b2f67b730e9587493a339a4fa442c20fd2e85f32ce6f91d91a"
+    },
+    "r8/linFace.js": {
+      "bytes": 8585,
+      "sha256": "11fe4ed47baa54b02c60155f9d6948c9171698bea5b05a645648d3df4b063be4"
+    },
+    "r8/linHairFlow.js": {
+      "bytes": 27768,
+      "sha256": "ec06841d9c51e73650575928449f4f9bfddb3f77848ff4fd4ea09372be26abad"
+    },
+    "r8/linHairPigment.js": {
+      "bytes": 255206,
+      "sha256": "664ac102882f55e2650e3fadd4a2417f088a56c3dfdbb3196b0616823e1244f4"
+    },
+    "r8/linShirt.js": {
+      "bytes": 21735,
+      "sha256": "b5571c121c8d68fa7903081b23bc6fd66a495f8695459b45708460f02ecce63c"
+    },
+    "r8/linSkin.js": {
+      "bytes": 174,
+      "sha256": "19c195c2bc5afb30d5f2e66f4eb49540aedddd5bda0ce7bec23b816e64d6246f"
+    },
+    "r8/lower.js": {
+      "bytes": 49261,
+      "sha256": "2059c11b17ab02a6d820d3bdc15b4122f364c284c7309923d68b2107633ae085"
+    },
+    "r8/main.js": {
+      "bytes": 26160,
+      "sha256": "5a6540443d9ccb63d2c57dd3796d27ad25ca79299a615046b28c5e02f2bda2b0"
+    },
+    "r8/mirror.js": {
+      "bytes": 8596,
+      "sha256": "0db1e4f16d58b61796b9e89150edbdf767ee838fe61c049ee7e755d464f6feb5"
+    },
+    "r8/neck.js": {
+      "bytes": 5965,
+      "sha256": "e55f72fcf9efb69242e9ede5e4a7993dc5aa5abb7223713d17d50a5d038a4c58"
+    },
+    "r8/portraitFit.js": {
+      "bytes": 799,
+      "sha256": "b196ca75124d426c1bc3562d897eb94aca9dbcba8db92ce20a1768dea1e0bb3a"
+    },
+    "r8/preview.js": {
+      "bytes": 4436,
+      "sha256": "927c4f140068ec22bf2a31d07c5cb979a0408c1f83eed92dcd06cbb5420ab5fe"
+    },
+    "r8/raster.js": {
+      "bytes": 18729,
+      "sha256": "192354ff0bd67ccd3890efcf737f1f0fbb9287478bd3922b881c570def8c30a5"
+    },
+    "r8/retro.js": {
+      "bytes": 18349,
+      "sha256": "87069ec2d171047a193954d165adf8a01f1634ffaeff657ceb4111de5ca35137"
+    },
+    "r8/score.js": {
+      "bytes": 15848,
+      "sha256": "2c42065efaab3db565394483710731d59649cfb8609ff5033afeb7b8fbdd10fe"
+    },
+    "r8/shared.js": {
+      "bytes": 3676,
+      "sha256": "c48508850eb36a7b11ebb38966148746001f5231434a2f5831ad8b25a3d5717a"
+    },
+    "r8/shirtYarn.js": {
+      "bytes": 11439,
+      "sha256": "721ffb5e58bf2129a11d98ec12055a300de5ec0d9df31a31969742f593e1df03"
+    },
+    "r8/silhouette.js": {
+      "bytes": 1852,
+      "sha256": "c10072c72f28bd3f1aaeb5ea710a92eeb586ddcb2dfdcf05973401d7e4943710"
+    },
+    "r8/skinContours.js": {
+      "bytes": 6700,
+      "sha256": "d6b246665aa43ab58de3ecd27d5cee0e2992d5d09e5c7affbb9cacbf988ab77f"
+    },
+    "r8/softHands.js": {
+      "bytes": 1981,
+      "sha256": "498650e8222226562016aa431b7c8fba2b4592ac32a0e02c61bbd1980e3a64d3"
+    },
+    "r8/softbox.js": {
+      "bytes": 1642,
+      "sha256": "8d9a9cd924fce3f903d7ba64c5faafbdfc5e3d1e60f623ddc75531485817066d"
+    },
+    "r8/software.js": {
+      "bytes": 11413,
+      "sha256": "f71d5830f2cb0395b177e3126f2f964650045d6f3e493c2a29623c2d1aea8e49"
+    },
+    "r8/structures.js": {
+      "bytes": 82076,
+      "sha256": "76823c50c6ae9fc46153dc577fb09e5c5afff58b7e3bf50331874f68a25af7bb"
+    },
+    "r8/table.js": {
+      "bytes": 415,
+      "sha256": "9dc62f0b4507d188fa7ecc99b87208f5246fd66a78fa7a7f1dafb05407ffe570"
+    },
+    "r8/tailor.js": {
+      "bytes": 10296,
+      "sha256": "aa8d0caea6cc9b430113337b2bc71396ebe89dca9a11315c635b1ed4f791088f"
+    },
+    "r8/textures/a-ye-face-albedo.js": {
+      "bytes": 262957,
+      "sha256": "3b11c1a84dfb7a256d1578be77423a19d5064fb6ae8f3f903c5148ed28ea9a65"
+    },
+    "r8/textures/chen-mo-face-albedo.js": {
+      "bytes": 261260,
+      "sha256": "8b64942339e9b475e64f4e9b477dbbff6e3df5090a7c8fb91aafba6592ec6ac8"
+    },
+    "r8/textures/cheng-xi-face-albedo.js": {
+      "bytes": 262081,
+      "sha256": "ca91af8fac6d23f3466c745f21128cae11eb248fcdc983aca08324abd96993d1"
+    },
+    "r8/textures/director-xu-face-albedo.js": {
+      "bytes": 255844,
+      "sha256": "619dc9ca177242b4119a697a3f0eb3d9f4f36bf66d138ca46a584247a808e58c"
+    },
+    "r8/textures/ji-heng-face-albedo.js": {
+      "bytes": 266648,
+      "sha256": "aba58bfdb674498ac05f82afb47ac5c2aa46ca6351c8b4739db09309a69954f0"
+    },
+    "r8/textures/lin-brother-face-albedo.js": {
+      "bytes": 270368,
+      "sha256": "2e958e7439418dab92a8a4beb7d5734573f24933c1b548946a3c2b1f471b512a"
+    },
+    "r8/textures/lin-xu-ear-albedo.js": {
+      "bytes": 65298,
+      "sha256": "2cbeb3d9663efa0d06b6eae91aaae60f4951d6749ca46888f022bc72925be1aa"
+    },
+    "r8/textures/lin-xu-face-albedo.js": {
+      "bytes": 857655,
+      "sha256": "e65363c1f60b7997685e2c8107945fbac2742d5ea98de7edce8ab8d00719c957"
+    },
+    "r8/textures/zhou-zhizhi-face-albedo.js": {
+      "bytes": 270256,
+      "sha256": "c69becec9181025530f6c8e89e2094f3f629928c45b82ac608cc31f83e5e8443"
+    },
+    "r8/three.js": {
+      "bytes": 73,
+      "sha256": "05ddc5c1d693b69daacc542f2926e3bae953c8cc8087627dba6d40fe3bf52970"
+    },
+    "r8/tissue.js": {
+      "bytes": 14681,
+      "sha256": "ac9055c207373aede4ae828aa6e8aba14842b422688833982fb376190067eb0e"
+    },
+    "r8/traces.js": {
+      "bytes": 187716,
+      "sha256": "65e8003135c5dc72fe4e3851a6491736a3a7959853c13333d50fb8863ae22aa9"
+    },
+    "r8/valley.js": {
+      "bytes": 37140,
+      "sha256": "28a1129900c2496b188bcb4cff4d94a2b2e8e475faca585ec84d57fb5d12aba1"
+    },
+    "r8/walk.js": {
+      "bytes": 2858,
+      "sha256": "5f3491029d2549af8d1e20e81f71beb5005d977f0e497379df6e8cfd4d4a5976"
+    },
+    "r8/wardrobe.js": {
+      "bytes": 76665,
+      "sha256": "1bf7bdeae0ab1a8ac3b2185d22480489ccb5c7216f6a1896ea79e59d469b1046"
+    },
+    "r8/yarn.js": {
+      "bytes": 28640,
+      "sha256": "7ca8a9c6fdb6e3aaee09b87f5d8f537cea1098d0437ba04a75d0032cb8a7cb11"
+    }
+  }
+}

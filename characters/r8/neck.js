@@ -1,0 +1,138 @@
+// One continuous surface up to the skull. All distances are measured in
+// torso metres. The lower neckline stays on the original garment pattern.
+import * as T from './three.js'
+import {loft} from './lower.js'
+const {abs,min,max,exp,sin,cos,round}=Math
+const bell=(x,width)=>exp(-((x/width)**2))
+const fade=(a,b,x)=>{const q=max(0,min(1,(x-a)/(b-a)));return q*q*(3-2*q)}
+const tones=[0xc49480,0xe2b19e,0xc89684,0xc5917c,0xad755e,0xca947b,0xd9ab9b,0xc29078]
+
+// Use separate linear height/roughness channels. Colour carries only the
+// fine variation of dermal pigment. No illumination or crease shadows.
+function pores(m,id){
+ const n=192,a=new Uint8Array(n*n*4),h=new Uint8Array(n*n*4)
+ let state=771+id*1441
+ const rand=()=>((state=Math.imul(state,1664525)+1013904223|0)>>>0)/4294967296
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const j=4*(y*n+x),r=rand()-.5,k=rand()<.072?rand():0
+  const vein=sin((x+2*y)*.13089969)*cos((2*x-y)*.09817477)
+  const tone=244+9*r+2*vein-12*k
+  a[j]=round(tone+2*vein);a[j+1]=round(tone);a[j+2]=round(tone+.8*vein);a[j+3]=255
+  h[j]=round(121+51*r-89*k)
+  h[j+1]=round(178+9*vein+58*r+12*k)
+  h[j+2]=h[j+3]=255
+ }
+ function tex(data,srgb){
+  const t=new T.DataTexture(data,n,n,T.RGBAFormat)
+  t.name=srgb?'颈部肤色微差':'颈部毛孔与粗糙度'
+  if(srgb)t.colorSpace=T.SRGBColorSpace
+  t.wrapS=t.wrapT=T.RepeatWrapping
+  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter
+  t.generateMipmaps=true;t.needsUpdate=true
+  return t
+ }
+ m.map=tex(a,true)
+ m.bumpMap=m.roughnessMap=tex(h,false)
+ m.roughness=.91;m.bumpScale=.000028
+}
+// The exposed-neck costumes already include the open chest, with vertices
+// shared along the neckline. For closed collars refine only the body insert.
+function refine(group,c){
+ const old=group.children.find(o=>o.isMesh)
+ if(!old)return
+ const f=c.female?.9:c.id===4?1.07:1
+ const rows=[[.413,.143,.071,-.014,0,.64],[.466,.123,.074,-.014,0,.91],
+  [.499,.081,.067,-.022],[.527,.062,.060,-.020],[.552,.054,.057,-.016],
+  [.566,.052,.056,-.013],[.584,.051,.056,-.010],[.596,.051,.056,-.009],
+  [.632,.056,.063,-.005],[.653,.060,.062,-.007]]
+ const replacement=loft(group,old.material,rows,76,{steps:6,warp:(p,dx,dz)=>{
+  p[0]*=f
+  const x=p[0],y=p[1]
+  if(dz>0){
+   const line=.026+(y-.548)*.36
+   p[2]+=dz*(.0034*bell(abs(x)-line,.011)*bell(y-.55,.067)
+    +(c.female?.00065:.0026)*bell(x-.0006,.011)*bell(y-.548,.011))
+  }
+ }})
+ old.geometry.dispose()
+ old.geometry=replacement.geometry
+ group.remove(replacement)
+}
+function finish(mesh,c,insert){
+ const g=mesh.geometry,{position:p,color:b}=g.attributes
+ // Garment-bound skin has a paired, normal-welded UV seam along the
+ // nape. Preserve that weld while recomputing the changed surface.
+ const norm=g.attributes.normal
+ let weld
+ if(!insert){
+  weld=norm.array.slice()
+  g.computeVertexNormals()
+  for(let i=0;i<weld.length;i++)weld[i]-=norm.array[i]
+ }
+ const m=mesh.material.clone()
+ m.name='肤色 · 颈肩'
+ mesh.material=m
+ const tone=new T.Color(tones[c.id]),src=insert?m.color:new T.Color(c.skin)
+ const r=tone.r/src.r,gain=tone.g/src.g,blue=tone.b/src.b
+ const uv=new Float32Array(p.count*2)
+ for(let j=0;j<p.count;j++){
+  const x=p.getX(j),y=p.getY(j),z=p.getZ(j),u=abs(x)
+  const front=fade(-.013,.034,z)
+  const base=fade(.458,.529,y)
+  // Follow the trapezius in front of the clavicle. In open necklines
+  // the yoke and the shoulder must not present as two flat planes.
+  const split=bell(y-.506-.084*u,.02)*bell(u-.052,.023)
+  const path=.481+.182*u+.0025*sin(39*x+c.id)
+  const ridge=bell(y-path,.0065)*fade(.008,.03,u)*fade(.142,.113,u)
+  const trench=bell(y-path-.009,.013)*fade(.012,.026,u)*fade(.141,.114,u)
+  // Paired heads converge at the suprasternal notch. The flatter clavicular
+  // fibres lie laterally and blend into the shoulder before reaching cloth.
+  const line=.013+.036*fade(.47,.612,y)+.0013*sin(62*y+2*c.id)
+  const band=bell(y-.546,.066)
+  const muscle=bell(u-line,.009)*band
+  const outer=bell(u-line-.014,.009)*band
+  const groove=bell(u-line+.010,.007)*band
+  const pit=bell(y-.497,.016)*bell(x,.012)
+  const bone=bell(y-.486-.202*u,.007)*fade(.008,.025,u)
+  const arch=bell(y-.543+.35*u,.011)*bell(x-.001,.013)*(c.female?.31:1)
+  const throat=bell(x,.013)*bell(y-.520,.018)
+  const crease=bell(y-.527-.028*x-.002*sin(42*x),.0028)*bell(x,.035)
+  const relief=.00181*muscle+.00093*outer-.00167*groove-.00197*split+.00147*ridge-.0013*trench+
+    .0022*arch+.00084*throat-.00172*pit+.00088*bone-.00026*crease
+  p.setZ(j,z+front*relief*fade(.458,.482,y)*(insert?.863:.413))
+  const jaw=fade(.505+.25*u,.605+.126*u,y)*(.67+.33*front)
+  const ear=bell(z+.004,.043)*bell(y-.608,.040)
+  const collar=bell(y-.528,.026)*bell(u-.045,.013)
+  const ambient=1-(insert?.39:.23)*jaw-.12*ear-.091*collar
+  const shaping=front*(.093*muscle+.024*outer-.114*groove-.189*pit-.132*split+.113*ridge-.119*trench+
+    .055*bone+.048*arch-.042*throat-.023*crease)
+  const variation=.014*sin(101*y+18*x)*cos(71*z+75*x)+.011*sin(257*x+401*y+45*z)
+  const value=(ambient+.714*shaping+variation)*(insert?1.07:1.05)
+  const warmth=.013*sin(86*x+35*y)+.017*jaw+.008*throat+.019*ridge+.009*split
+  const tint=insert?1:.69+.31*base
+  b.setXYZ(j,
+   b.getX(j)*value*(1+tint*(r-1))*(1+warmth),
+   b.getY(j)*value*(1+tint*(gain-1))*(1-.62*warmth),
+   b.getZ(j)*value*(1+tint*(blue-1))*(1-.42*warmth))
+  uv[j*2]=(x+.63*z)*14.2
+  uv[j*2+1]=(y+.18*z)*14.2
+ }
+ g.setAttribute('uv',new T.BufferAttribute(uv,2))
+ g.computeVertexNormals()
+ if(weld){
+  for(let i=0;i<weld.length;i++)norm.array[i]+=weld[i]
+  g.normalizeNormals()
+ }
+ g.computeBoundingSphere()
+ pores(m,c.id)
+}
+export function fitNeck(torso,c){
+ const insert=torso.getObjectByName('neck base')
+ if(insert?.visible){
+  refine(insert,c)
+  insert.traverse(o=>{if(o.isMesh)finish(o,c,true)})
+ }else{
+  // Lin's open shirt already has an anatomically modelled, textured yoke.
+  torso.traverse(o=>{if(o.isMesh&&o.material.name==='锁骨')finish(o,c,false)})
+ }
+}

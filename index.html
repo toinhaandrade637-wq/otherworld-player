@@ -58,6 +58,21 @@ html[data-portal-scene="ep03"] #sidebar{left:var(--pad);right:auto;top:18px;max-
 @media(min-width:1280px){.welcome .quicklinks:has(>a:nth-child(8)){grid-template-columns:repeat(8,minmax(0,1fr))}}
 body.ep08-stage .studio-footer,body.ep08-stage #studio-tools,body.ep08-stage #portal-status{display:none!important}
 body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 17%)}
+</style><style>
+@media(min-width:1280px){
+ .welcome .quicklinks:has(>a:nth-child(9)){grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(8px,1vw,23px)}
+ #quicklinks .quick{gap:7%;padding-right:4%}
+ #quicklinks .quick img{width:36%;height:100%;min-height:4.5vw;object-fit:cover}
+ #quicklinks .quick span{padding-block:7px}
+ #quicklinks .quick strong{font-size:clamp(12px,1vw,19px);line-height:1.32;text-wrap:balance}
+ #quicklinks .quick small{font-size:clamp(9px,.64vw,12px);letter-spacing:.05em}
+}
+@media(min-width:650px) and (max-width:1279px) {
+ .welcome .quicklinks:has(>a:nth-child(9)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #quicklinks .quick img{width:30%;height:clamp(46px,7vh,74px)}
+ #quicklinks .quick strong{font-size:clamp(12px,1.28vw,16px)}
+}
+@media(max-width:649px){#quicklinks .quick:last-child:nth-child(odd){grid-column:span 2}#quicklinks .quick:last-child:nth-child(odd) img{width:17%}}
 </style></head>
 <body class="no-scene">
 <main id="portal-stage" aria-label="人间乐园三维制作台">
@@ -71,11 +86,11 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  <div class="studio-shade studio-ui" aria-hidden="true"></div>
  <header class="studio-header studio-ui">
   <a class="brand" href="#overview" aria-label="人间乐园 · 制作总览" title="返回制作总览"><img class="game-mark" src="assets/brand/the-human-game.svg" width="136" height="61" alt="人间乐园 · THE HUMAN GAME"></a>
-  <div class="scene-switch"><nav id="world-tabs" aria-label="已制作世界"></nav><button class="icon-button more" id="nav-toggle" aria-label="所有场景" aria-expanded="false" aria-controls="sidebar" title="所有场景"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+  <div class="scene-switch"><nav id="world-tabs" aria-label="场景、人物与道具"></nav><button class="icon-button more" id="nav-toggle" aria-label="所有场景" aria-expanded="false" aria-controls="sidebar" title="所有场景"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
   <div class="top-actions"><div id="light-control" class="light-control"><button class="pill light" id="studio-light" title="光照" aria-label="光照" aria-haspopup="menu" aria-expanded="false" aria-controls="light-menu" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2m9.6 9.6L19 19M19 5l-2.2 2.2m-9.6 9.6L5 19"/></svg><span id="light-text">光照</span><i>⌄</i></button><div id="light-menu" class="light-menu" role="menu" aria-label="光照模式" hidden></div></div><div id="quality-control" class="light-control" hidden><button class="pill quality" id="studio-quality" type="button" title="画质" aria-label="画质" aria-haspopup="menu" aria-expanded="false" aria-controls="quality-menu" disabled><svg viewBox="0 0 24 24"><path d="M4 19V12m5 7V8m5 11V5m5 14V2"/></svg><span>画质</span><span id="quality-current" class="quality-current"></span><i>⌄</i></button><div id="quality-menu" class="light-menu" role="menu" aria-label="画质模式" hidden></div></div><button class="icon-button" data-portal-action="capture" aria-label="导出当前三维画面 PNG" title="导出当前三维画面 PNG" disabled><svg viewBox="0 0 24 24"><path d="M4 7h4l1.6-2h4.8L16 7h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><button class="icon-button" data-portal-action="fullscreen" aria-label="全屏查看" title="全屏查看" disabled><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
  </header>
  <div id="portal-status" role="status" aria-live="polite"></div><div id="stream-state" class="stream-state" role="status" aria-live="polite" hidden></div>
- <aside id="sidebar" class="scene-menu studio-ui" aria-label="全部场景与道具" hidden><div class="panel-heading"><b>场景与道具</b><button class="icon-button sm" id="drawer-close" aria-label="收起目录">×</button></div><nav id="catalog"></nav><div class="side-note"><a href="docs/production-standard.md">制作标准 ↗</a><a href="docs/asset-manifest.json">资产台账 ↗</a></div></aside>
+ <aside id="sidebar" class="scene-menu studio-ui" aria-label="场景、人物与道具" hidden><div class="panel-heading"><b>场景、人物与道具</b><button class="icon-button sm" id="drawer-close" aria-label="收起目录">×</button></div><nav id="catalog"></nav><div class="side-note"><a href="docs/production-standard.md">制作标准 ↗</a><a href="docs/asset-manifest.json">资产台账 ↗</a></div></aside>
  <nav id="studio-tools" class="tool-rail studio-ui" aria-label="场景工具">
   <button id="bagua-unfold" aria-label="展开八卦骰" title="展开八卦骰" hidden disabled><svg viewBox="0 0 24 24"><path d="M12 2l5 8H7L12 2Zm-5 8-5 9h10L7 10Zm10 0-5 9h10L17 10ZM7 10h10l-5 9Z"/></svg><span id="bagua-unfold-label">展开</span></button>
   <button data-tool="cameras" aria-label="机位" title="机位"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M9 12h6m-3-3v6"/><circle cx="12" cy="12" r="6"/></svg><span>机位</span></button>
@@ -149,11 +164,26 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  const api=()=>window.OWStudio||window.OtherworldStudio;
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x}
  function entry(s,cls){const short={props:'公共道具'};const a=el('a',cls,cls==='world-tab'?(short[s.id]||s.title):s.title);a.title=s.title;a.setAttribute('aria-label',s.title);a.href='#'+s.id;a.dataset.scene=s.id;return a}
+ function castEntry(cls){
+ const link=el('a',cls,'人物');link.setAttribute('aria-label','人物');link.href='characters/';link.title='人物';
+ if(cls==='quick'){
+  const image=el('img'),cap=el('span')
+  image.alt='';image.decoding='async';image.src='characters/cover.webp';image.style.cssText='object-position:50% 29%;background:linear-gradient(118deg,#4b5059,#25282d)'
+  cap.append(el('small',null,'CAST'),el('strong',null,'人物'));link.replaceChildren(image,cap)
+ }
+ return link
+}
  function nav(){const wt=$('world-tabs'),q=$('quicklinks'),c=$('catalog');cat.filter(s=>s.status==='ready').forEach(s=>{wt.append(entry(s,'world-tab'));if(s.id!=='ep00'){
  const a=entry(s,'quick'),name=el('strong',null,s.assetTitle||s.title),pic=el('img'),caption=el('span');
  pic.alt='';pic.decoding='async';pic.dataset.preview=s.thumbnail||thumbs()[s.id]?.entries?.[0]?.url||'';
  caption.append(el('small',null,s.id==='ep07'?'EP07　·　V45 预览':s.code),name);a.replaceChildren(pic,caption);q.append(a)
-}});for(const [type,name] of [['episode','已制作世界'],['asset','公共道具']]){let g=el('section'),h=el('h3',null,name);g.append(h);cat.filter(s=>s.group===type&&s.status==='ready').forEach(s=>g.append(entry(s,'menu-entry')));c.append(g)}let d=el('details'),sum=el('summary',null,'待制作 · '+cat.filter(s=>s.status!=='ready').length);d.id='planned-folder';d.append(sum);cat.filter(s=>s.status!=='ready').forEach(s=>d.append(entry(s,'menu-entry')));c.append(d)}
+}});
+ const characters=castEntry('world-tab'),tile=castEntry('quick')
+ for(const [list,node] of [[wt,characters],[q,tile]]){
+  const last=Array.from(list.querySelectorAll('[data-scene]')).filter(a=>cat.some(s=>s.group==='episode'&&s.id===a.dataset.scene)).pop()
+  if(last)last.after(node);else list.append(node)
+ }
+ for(const [type,name] of [['episode','已制作世界'],['asset','公共道具']]){let g=el('section'),h=el('h3',null,name);g.append(h);cat.filter(s=>s.group===type&&s.status==='ready').forEach(s=>g.append(entry(s,'menu-entry')));if(type==='episode')g.append(castEntry('menu-entry'));c.append(g)}let d=el('details'),sum=el('summary',null,'待制作 · '+cat.filter(s=>s.status!=='ready').length);d.id='planned-folder';d.append(sum);cat.filter(s=>s.status!=='ready').forEach(s=>d.append(entry(s,'menu-entry')));c.append(d)}
  function toggleNav(force=!navOpen){navOpen=force;$('sidebar').hidden=!force;$('nav-toggle').setAttribute('aria-expanded',String(force));if(force)showPanel(null)}
  function showPanel(name){if(name==='route'&&openPanel!==name)$('pathList')?.remove();openPanel=name;$('studio-panel').hidden=!name;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.tool)));if(name){toggleNav(false);$('panel-title').textContent=name==='route'&&row?.id==='ep07'?'人物动线':toolNames[name];renderPanel()}}
  function toast(text){const n=$('portal-status');n.dataset.studioNotice='true';n.textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{delete n.dataset.studioNotice},3200)}
