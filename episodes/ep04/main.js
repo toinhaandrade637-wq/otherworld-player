@@ -121,6 +121,7 @@ applySurface(palette.woodLight, surfaceTexture('#967052', '#ddba8a', 3.1, 1.5, f
 applySurface(palette.metal, surfaceTexture('#62645f', '#d0c6ac', 3.5, 3.5, false, 97), .025); palette.metal.roughness = .52; palette.metal.metalness = .72;
 applySurface(palette.locker, surfaceTexture('#66786f', '#bcc8bd', 4.8, 2.8, true, 109), .035); palette.locker.roughness = .78; palette.locker.metalness = .12;
 applySurface(palette.curtain, surfaceTexture('#83aaa1', '#c7ddd3', 2.2, 4.5, false, 127), .03); palette.curtain.roughness = .9;
+applySurface(palette.foliage, surfaceTexture('#2d4f3b', '#122d20', 3.6, 2.8, false, 173), .045); palette.foliage.roughness = .98;
 // The facade in the reference is tiled, with warm white glaze and grey grout. Keep a separate material so the interior plaster remains chalky.
 const facadeTile = palette.tile.clone();
 const facadeMaps = surfaceTexture('#d8d3c4', '#777168', 6.5, 6.5, false, 151);
@@ -204,7 +205,7 @@ function windowUnit(x, y, z, w = 2.4, h = 1.6, rot = 0, variant = 0) {
   }
   return g;
 }
-function door(x, y, z, w = 1.25, h = 2.35, rot = 0, color = palette.plasterShade) {
+function door(x, y, z, w = .9, h = 2.35, rot = 0, color = palette.plasterShade) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; world.add(g);
   const slab = new THREE.Mesh(new THREE.BoxGeometry(w, h, .13), color); slab.position.y = h / 2; slab.castShadow = true; g.add(slab);
   const knob = new THREE.Mesh(new THREE.SphereGeometry(.055, 10, 8), palette.metal); knob.position.set(w * .33, h * .47, -.1); g.add(knob);
@@ -223,8 +224,8 @@ function tree(x, z, s = 1) {
   for (let i = 0; i < crowns.length; i++) {
     const [dx, dz, r] = crowns[i];
     const tones = ['#2d4f3b', '#3a6444', '#426c48', '#284736'];
-    const mat = new THREE.MeshStandardMaterial({ color: tones[(seed + i * 3) % tones.length], roughness: .98 });
-    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 2), mat);
+    const mat = palette.foliage.clone(); mat.color.set(tones[(seed + i * 3) % tones.length]); mat.color.offsetHSL((drift - .5) * .02, 0, (drift - .5) * .05);
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(r * s, 20, 14), mat);
     const lean = 1 + (((seed + i * 5) % 9) - 4) * .018;
     leaf.scale.set((1.05 + drift * .18) * lean, .64 + ((seed + i) % 5) * .05, .82 + ((seed + i * 2) % 4) * .05);
     leaf.rotation.set(0, ((seed + i * 7) % 13) * .08, ((seed + i * 11) % 7 - 3) * .035);
@@ -283,7 +284,7 @@ function buildGround() {
   box('building-left', -23, 4, 18.5, .45, 8, 34, facadeTile, { obstacle: true });
   box('building-right', 23, 4, 18.5, .45, 8, 34, facadeTile, { obstacle: true });
   for (let floor = 0; floor < 4; floor++) {
-    const y = 2 + floor * 4.05;
+    const y = 2 + floor * 3.6;
     // Each level has a pale concrete balcony slab. The former dark full-width strip read as a floating game band.
     box('floor-band', 0, y, 18.45, 45, .18, 16.8, palette.plasterShade, { cast: false });
     box('balcony-edge', 0, y + .48, 10.25, 44.4, .72, .12, palette.plaster, { cast: false });
@@ -309,7 +310,7 @@ function buildGround() {
     box('front-corridor-return', 0, y + 1.92, 14.9, 43.5, 3.62, .16, palette.plasterShade, { cast: false });
     box('front-corridor-shadow-band', 0, y + .44, 14.72, 43.5, .18, .22, palette.dark, { cast: false });
   }
-  box('front-roof', 0, 18.2, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
+  box('front-roof', 0, 16.4, 10, 47, .4, 18, palette.plasterShade, { obstacle: false });
   for (const x of [-20, -10, 0, 10, 20]) box('front-pillar', x, 2.1, -7.5, .36, 4.2, .45, palette.plasterShade);
   for (const [index, x] of [-20, -10, 0, 10, 20].entries()) windowUnit(x, 2.65, -7.18, 3.6, 1.8, 0, index + 2);
   for (let x = -18; x <= 18; x += 6) {
@@ -390,7 +391,7 @@ function buildInterior() {
   box('gym-back', 16, 1.6, -12.4, 11.5, 3.2, .25, palette.plaster, { obstacle: true });
   box('gym-right', 21.7, 1.6, -8, .25, 3.2, 9, palette.plaster, { obstacle: true });
   plane('gym-floor', 16, .05, -8, 11, 8, new THREE.MeshStandardMaterial({ color: '#b58d62', roughness: .72 }));
-  door(13.9, 0, -12.22, 1.2, 2.5, 0, palette.dark); door(16.1, 0, -12.22, 1.2, 2.5, 0, palette.dark); box('gym-threshold', 15, .08, -12, 4.6, .06, .6, palette.metal);
+  door(13.9, 0, -12.22, .9, 2.5, 0, palette.dark); door(16.1, 0, -12.22, .9, 2.5, 0, palette.dark); box('gym-threshold', 15, .08, -12, 4.6, .06, .6, palette.metal);
   for (const x of [12, 15, 18, 21]) windowUnit(x, 2.5, -12.1, 1.6, 1.2, 0);
   // Locker bank / narrow plant alley.
   for (let i = 0; i < 8; i++) { const lx = -10.6 + i * 1.35; box('locker-bank', lx, 1.25, 20.8, 1.15, 2.5, .38, palette.locker, { obstacle: true }); box('locker-slot', lx, 1.55, 20.57, .5, .05, .03, palette.metal, { cast: false }); box('locker-handle', lx, 1.15, 20.56, .06, .24, .05, palette.metal, { cast: false }); }
@@ -418,7 +419,7 @@ function buildLifeTraces() {
   cyl('corridor-bin', -11.2, .42, 13.4, .28, .72, palette.metal, 12);
   box('fallen-paper', -11.05, .065, 13.9, .55, .015, .38, paper, { cast: false });
   box('fallen-paper-2', -10.68, .067, 13.75, .36, .018, .24, paper, { cast: false });
-  const ajar = door(-4.15, 0, 9.38, 1.18, 2.35, -.22, palette.wood); ajar.name = 'ajar-classroom-door';
+  const ajar = door(-4.15, 0, 9.38, .9, 2.35, -.22, palette.wood); ajar.name = 'ajar-classroom-door';
   for (const [x, z] of [[-18.6, 19.7], [-17.8, 21.6], [-16.5, 23.8]]) {
     cyl('plant-pot-detail', x, .27, z, .24, .42, palette.wood, 12);
     for (let i = 0; i < 4; i++) { const leaf = new THREE.Mesh(new THREE.PlaneGeometry(.12, .62), palette.curtain); leaf.position.set(x + (i - 1.5) * .11, .75 + i * .06, z); leaf.rotation.y = (i - 1.5) * .28; leaf.rotation.z = (i - 1.5) * .14; world.add(leaf); }
