@@ -47,9 +47,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
   const eye=patch(h,'虹膜与眼白',sclera,n,m,(u,v,i,j)=>{
    const q=2*u-1,k=1-q*q,[a,b]=yEye(q,d)
    const x=local(u,d),y=a+(b-a)*v
-   // The eye patch is a curved corneal shell, not a flat card. A 2.1 mm
-   // anterior rise keeps the limbus and catchlights volumetric at 0° and 90°.
-   const z=surface(x,y)+.12+2.10*k*sin(PI*v)
+   const z=surface(x,y)+.139+.485*k*sin(PI*v)
    const c=C(0xffffff).multiplyScalar(.799-.32*pow(v,3)-.18*q*q-.086*pow(1-v,5))
    const corner=(1-ease((q+1)*4))
    c.g*=1-.24*corner;c.b*=1-.29*corner
@@ -82,7 +80,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
   function light(w,len,offX,offY,color){
    const fn=(u,v)=>{
     const a=u*PI*2,x=ex*d+offX+sx*.672+cos(a)*v*w,y=offY+sy*.54+sin(a)*v*len
-    return [x,y,surface(x,y)+2.24+.045*(1-v),C(color).multiplyScalar(.78-.46*v*v)]
+    return [x,y,surface(x,y)+.65+.045*(1-v),C(color).multiplyScalar(.78-.46*v*v)]
    }
    const mesh=patch(h,'眼内反光',glint,12,3,fn)
    mesh.castShadow=mesh.receiveShadow=false
