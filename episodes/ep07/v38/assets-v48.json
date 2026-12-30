@@ -1,0 +1,162 @@
+[
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 528,
+    "sha256": "1774e84cae20e896d194505f2478e125c24ff1cf22bfd5d167f799bfb7559bb1"
+  },
+  {
+    "path": "README.md",
+    "bytes": 7486,
+    "sha256": "1588dc8309ffbf8ac2ec64efd2a6488e00fcab09c5115ec0c9b5226147c39326"
+  },
+  {
+    "path": "index.html",
+    "bytes": 28152,
+    "sha256": "40d61c14250bdc3cd6ac415bd28d13d323beca272e86cfbf00603c26dc9074e8"
+  },
+  {
+    "path": "src/canvas-view.js",
+    "bytes": 7316,
+    "sha256": "57f4343d84c07c5612a072b67f95d5237faf7a0e81d707f06f05bf84cd0f639d"
+  },
+  {
+    "path": "src/coast48/coast_rocks_03-0.bin",
+    "bytes": 671946,
+    "sha256": "8302faea255cf6fe7be90eed983fe37f4f253f40505289c05f10e737197e13b0"
+  },
+  {
+    "path": "src/coast48/coast_rocks_03-1.bin",
+    "bytes": 551570,
+    "sha256": "9bd66739bef3046dd39ddf50110b3acf891a72e3f5f9a142326d3738d4906848"
+  },
+  {
+    "path": "src/coast48/coast_rocks_03-arm.webp",
+    "bytes": 162682,
+    "sha256": "ec65d2939023fccd6bdff1b11eb14dcaf3fa3de88df92036c4fd65f824f44a31"
+  },
+  {
+    "path": "src/coast48/coast_rocks_03-map.webp",
+    "bytes": 97524,
+    "sha256": "20032886af4119d678e0311625901ab4555e4203bc49788923ff83398f082f63"
+  },
+  {
+    "path": "src/coast48/coast_rocks_03-normalMap.webp",
+    "bytes": 415622,
+    "sha256": "5b59d699aa48bde36ce56c8af9da783150925bbcc373ee80278ef7f9f5dc7482"
+  },
+  {
+    "path": "src/coast48/coastal_cliff_01-1.bin",
+    "bytes": 574900,
+    "sha256": "c2f342d6cc8ad9036d800db731755b9c55022d404f66a63727256b54b121c8f3"
+  },
+  {
+    "path": "src/coast48/coastal_cliff_01-2.bin",
+    "bytes": 502662,
+    "sha256": "b4ce06ca35cfc78a39be3aa1c2cc32d68007be94fd0166ef3864367bdc822833"
+  },
+  {
+    "path": "src/coast48/coastal_cliff_01-arm.webp",
+    "bytes": 118848,
+    "sha256": "3b38c0d6ba094ee347967194ee53960267aacc26eb4d2db1ef06954eb7323dd9"
+  },
+  {
+    "path": "src/coast48/coastal_cliff_01-map.webp",
+    "bytes": 130936,
+    "sha256": "402a764d4d812fbebdf9f89fdd49a1461be4cfb81488095cfbd54a811e203912"
+  },
+  {
+    "path": "src/coast48/coastal_cliff_01-normalMap.webp",
+    "bytes": 223082,
+    "sha256": "ff7451be4e4f885bea9543c54d3ea9de0433bbef13b97eb521c89d8f18c56143"
+  },
+  {
+    "path": "src/coast48/deckA.webp",
+    "bytes": 94546,
+    "sha256": "0841e84203468e34f367aa2471c93d923afb26cbcd9e7c499dff5712316779fa"
+  },
+  {
+    "path": "src/coast48/deckC.webp",
+    "bytes": 9830,
+    "sha256": "2b9fc0d03b52a6fe7d3c754737478ce12ae78d917748a8ded00d1588962f4ec5"
+  },
+  {
+    "path": "src/coast48/deckN.webp",
+    "bytes": 163090,
+    "sha256": "2a60ef81ec036e2f3027b66e3fd6129cca687024e166e1090dbcd6189083b1cc"
+  },
+  {
+    "path": "src/coast48/wallA.webp",
+    "bytes": 140192,
+    "sha256": "7b330f5663f93b34d964386a8cd5d396d6ed28dee3f2109825382f4bd0a8514b"
+  },
+  {
+    "path": "src/coast48/wallC.webp",
+    "bytes": 16748,
+    "sha256": "d23c0d6f4cfbf1b53b8c87cc43c361de691f7c9b5c8a256d3736250ad3eb60d2"
+  },
+  {
+    "path": "src/coast48/wallN.webp",
+    "bytes": 104002,
+    "sha256": "da63efe693e2f31027eaa6a4beb5bc0b34bbbbcf86f5c427bc2e3336f8810717"
+  },
+  {
+    "path": "src/coast48/woodA.webp",
+    "bytes": 179374,
+    "sha256": "98c7e6a9507e7f515a2663ddb4427a0e86a49cb7d51ee94da9293b8a75f656a8"
+  },
+  {
+    "path": "src/coast48/woodC.webp",
+    "bytes": 98176,
+    "sha256": "80f7512db173145b4e4f6982ec7771e3a793533dfb27c39a158f12f062bb8d2e"
+  },
+  {
+    "path": "src/coast48/woodN.webp",
+    "bytes": 419494,
+    "sha256": "40cb9d0a9d27b6b5db1d290bfa58073493fcccec3d54844614c44d3d87abf4d2"
+  },
+  {
+    "path": "src/islands.js",
+    "bytes": 519710,
+    "sha256": "11373cec673457a137442965f7622fc8c3cad10e0b8e7f9134a0b25414c78c6b"
+  },
+  {
+    "path": "src/main.js",
+    "bytes": 293113,
+    "sha256": "42b607b05ae4d6b74b4f8a06d20998a0af53d82706b5584085e41df18dfa5030"
+  },
+  {
+    "path": "src/materials.js",
+    "bytes": 15924,
+    "sha256": "0bb82aa71f42b5c493544eda53f2383352dfbcf99a872187b01be8cbc922cb11"
+  },
+  {
+    "path": "src/qa/portal48.cjs",
+    "bytes": 2235,
+    "sha256": "18c195df41c2b6cf2193963637ded83c27f9c8e53c17add412807895a8818fd0"
+  },
+  {
+    "path": "src/qa/progressive48.cjs",
+    "bytes": 5239,
+    "sha256": "a08cb4e6f2727a6492541a24d9cbfb08147ecfebcb78d574466a881236448649"
+  },
+  {
+    "path": "src/qa/worker48.cjs",
+    "bytes": 2295,
+    "sha256": "f99edf89c9e7870c8331eed508b1c2a2afd821c6d9b01494606c801dac08a588"
+  },
+  {
+    "path": "src/scan48.js",
+    "bytes": 6773,
+    "sha256": "68540021086484f7870374966e9919be2ae03f67d1cf54a73aad453b477f9ce1"
+  },
+  {
+    "path": "src/ship.js",
+    "bytes": 93199,
+    "sha256": "49a1415cde24b37d4539046f29dddf436248f2a0cc6ee927f2ef6e117c3960be"
+  },
+  {
+    "path": "src/stream48.js",
+    "bytes": 6613,
+    "sha256": "467d2decd9cded9c6fb68f7031ad0a0c631b4900721b33a8c14be4241c8c7b30"
+  }
+]

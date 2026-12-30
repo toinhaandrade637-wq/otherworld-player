@@ -69,7 +69,7 @@ let skipRedundantMatrixUpdate38=true,inOpticDraw41=false,inS6BeamDraw47=false;
 function draw38(camera,reflectedSide=0){
  if(!inS6BeamDraw47&&camera===cam&&camKey==='beam-eye47'&&sessionKind==='director'){const q=s6BeamEye47();if(q&&q.eye.distanceTo(camera.position)<.025){inS6BeamDraw47=true;try{window.ep07.beamObservation47=q.bank.renderViews(renderer,q.eye,scene,q.actor,c=>draw38(c,-1),state.elapsed);}finally{inS6BeamDraw47=false;}}}
  if(!inOpticDraw41){if(lensAction41&&lensPose41)applyLensPose41();if(lensPreview41&&!lensPreview41.lastRender&&(!lensPose41||lensPose41.shot==='eye')){inOpticDraw41=true;try{lensPreview41.renderOptical(renderer,camera.position,sky,c=>draw38(c));}finally{inOpticDraw41=false;}}}
- if(quality!=='fast')return renderer.render(scene,camera);
+ if(renderer.isSoftware38||quality!=='fast')return renderer.render(scene,camera);
  const changed=[],skipped=[],W=renderer.getRenderTarget()?.width||renderer.domElement.width||800;
  camera.updateMatrixWorld(true);
  const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
@@ -107,21 +107,37 @@ function draw38(camera,reflectedSide=0){
  }finally{for(let [o,m] of changed)o.material=m;for(let o of skipped)o.visible=true;}
 }
 function markBoot(name){bootStatus.marks[name]=performance.now()-appStart;}
-let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),name=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';bootStatus.device=/SwiftShader|llvmpipe|softpipe|software rasterizer/i.test(name)?'software-confirmed':ext?'nonsoftware-reported':'unreported';markBoot('rendererCreated');}
-catch(e){bootStatus.phase='error';bootStatus.error='设备未能建立 WebGL 图形环境。请检查浏览器硬件加速，或使用支持 WebGL 的浏览器。';$('loading').textContent=bootStatus.error;throw e;}
-const light38=bootStatus.device==='software-confirmed'||new URLSearchParams(location.search).get('quality')==='fast';
+const stream48=window.EP07Stream48;
+let parked48=false,building48=0;
+const yield48=()=>globalThis.scheduler?.yield?globalThis.scheduler.yield():new Promise(done=>setTimeout(done,0));
+function progress48(text){
+ bootStatus.stage=text;
+ if(!bootStatus.firstPresented)$('loading').textContent='镜像群岛　／　'+text;
+ if(parent!==window&&location.origin&&location.origin!=='null')parent.postMessage({type:'ep07:load',text},location.origin);
+}
+async function stage48(text){progress48(text);await yield48()}
+async function ship48(ctx){
+ const it=window.EP07ShipSteps48(ctx);
+ for(;;){const step=it.next();if(step.done)return step.value;await stage48(step.value)}
+}
+
+let renderer;try{if(new URLSearchParams(location.search).get('quality')==='cpu')throw Error('canvas');renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),name=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';bootStatus.device=/SwiftShader|llvmpipe|softpipe|software rasterizer/i.test(name)?'software-confirmed':ext?'nonsoftware-reported':'unreported';markBoot('rendererCreated');}
+catch(e){
+ renderer=window.EP07CanvasView(T);bootStatus.device='canvas-cpu';markBoot('rendererCreated');
+}
+const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||new URLSearchParams(location.search).get('quality')==='fast';
 if(light38)$('quality').value='fast';
 let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false,captureBufferTemporary38=false;
-function bootFrameWait(gl,initial=true){
+function bootFrameWait(gl,initial=true){if(renderer.isSoftware38)return Promise.resolve();
  if(!gl.fenceSync||!gl.clientWaitSync){gl.finish();return Promise.resolve();}
  const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);if(!f)return Promise.reject(Error('无法建立实际首帧 GPU 完成标记'));gl.flush();
- return new Promise((resolve,reject)=>{const started=performance.now();function poll(){if(gl.isContextLost()){gl.deleteSync(f);reject(Error('WebGL 上下文已丢失'));return;}let st=gl.clientWaitSync(f,0,0);if(st===gl.WAIT_FAILED){gl.deleteSync(f);reject(Error('GPU 首帧执行失败'));return;}if(st===gl.ALREADY_SIGNALED||st===gl.CONDITION_SATISFIED){gl.deleteSync(f);resolve();return;}if(performance.now()-started>120000){gl.deleteSync(f);reject(Error('GPU 首帧执行超过120秒，未报告已就绪'));return;}if(initial&&performance.now()-started>20000)bootStatus.phase='gpu-wait';setTimeout(poll,16);}poll()});
+ return new Promise((resolve,reject)=>{const started=performance.now();function poll(){if(gl.isContextLost?.()){gl.deleteSync(f);reject(Error('WebGL 上下文已丢失'));return;}let st=gl.clientWaitSync(f,0,0);if(st===gl.WAIT_FAILED){gl.deleteSync(f);reject(Error('GPU 首帧执行失败'));return;}if(st===gl.ALREADY_SIGNALED||st===gl.CONDITION_SATISFIED){gl.deleteSync(f);resolve();return;}if(performance.now()-started>120000){gl.deleteSync(f);reject(Error('GPU 首帧执行超过120秒，未报告已就绪'));return;}if(initial&&performance.now()-started>20000)bootStatus.phase='gpu-wait';setTimeout(poll,16);}poll()});
 }
 async function presentInitialFrame(){
  initialFrameWaiting=true;
- try{for(;;){let revision=viewportRevision;bootStatus.phase='rendering';const gl=renderer.getContext();if(gl.isContextLost())throw Error('WebGL 上下文已丢失');
+ try{for(;;){let revision=viewportRevision;bootStatus.phase='rendering';const gl=renderer.getContext();if(gl.isContextLost?.())throw Error('WebGL 上下文已丢失');
  const t=performance.now();draw38(cam);bootStatus.marks.firstRenderCPU=performance.now()-t;
- const stats={draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,width:gl.drawingBufferWidth,height:gl.drawingBufferHeight};if(!stats.draws||!stats.triangles||stats.width<2||stats.height<2)throw Error('当前视口尚无有效三维首帧');bootStatus.frame=stats;await bootFrameWait(gl);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(revision!==viewportRevision)continue;
+ const stats={draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,width:(gl.drawingBufferWidth??gl.canvas.width),height:(gl.drawingBufferHeight??gl.canvas.height)};if(!stats.draws||!stats.triangles||stats.width<2||stats.height<2)throw Error('当前视口尚无有效三维首帧');bootStatus.frame=stats;await bootFrameWait(gl);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(revision!==viewportRevision)continue;
  bootStatus.firstPresented=true;bootStatus.phase='interactive';bootStatus.viewportRevision=revision;bootStatus.presentedViewportRevision=revision;bootStatus.resizeFrame={revision,width:stats.width,height:stats.height};markBoot('firstPresented');break;}}
  catch(e){bootStatus.phase='error';bootStatus.error=e.message;$('loading').textContent='三维首帧未能显示：'+e.message;throw e;}
  finally{initialFrameWaiting=false;}
@@ -132,17 +148,17 @@ function markPhotoFrame(){const e=window.ep07;if(!e||e.photoState!=='prepared'||
 // work completes and the browser has had two rendering opportunities.
 // One in-flight fence owns its revision; newer sizes coalesce and retry.
 let resizePresentFlight=null,resizeFailedRevision=-1;
-function resizeGLCheck(gl){if(gl.isContextLost())throw Error('WebGL 上下文已丢失');const err=gl.getError();if(err!==gl.NO_ERROR)throw Error('WebGL resize render error: 0x'+err.toString(16));}
+function resizeGLCheck(gl){if(renderer.isSoftware38)return;if(gl.isContextLost?.())throw Error('WebGL 上下文已丢失');const err=gl.getError();if(err!==gl.NO_ERROR)throw Error('WebGL resize render error: 0x'+err.toString(16));}
 function resizePresentationFrames(){return new Promise((resolve,reject)=>{let a=0,b=0;const timeout=setTimeout(()=>{cancelAnimationFrame(a);cancelAnimationFrame(b);reject(Error('Resize compositor 未在120秒内完成呈现机会'));},120000);a=requestAnimationFrame(()=>{b=requestAnimationFrame(()=>{clearTimeout(timeout);resolve();});});});}
 function resizeFailure(revision,err){if(revision!==viewportRevision)return;resizeFailedRevision=revision;bootStatus.resizeError=err.message;bootStatus.resizePending=true;}
 function markResizeFrame(){
  if(!bootStatus.resizePending||resizePresentFlight||resizeFailedRevision===viewportRevision||initialFrameWaiting)return;
- const gl=renderer.getContext(),revision=viewportRevision,width=gl.drawingBufferWidth,height=gl.drawingBufferHeight;
+ const gl=renderer.getContext(),revision=viewportRevision,width=(gl.drawingBufferWidth??gl.canvas.width),height=(gl.drawingBufferHeight??gl.canvas.height);
  const flight={revision,width,height};resizePresentFlight=flight;
  (async()=>{try{
   resizeGLCheck(gl);if(width<2||height<2||!renderer.info.render.calls||!renderer.info.render.triangles)throw Error('Resize 缓冲区无有效三维帧');
   await bootFrameWait(gl,false);if(revision!==viewportRevision)return;resizeGLCheck(gl);
-  await resizePresentationFrames();if(revision!==viewportRevision||width!==gl.drawingBufferWidth||height!==gl.drawingBufferHeight)return;resizeGLCheck(gl);
+  await resizePresentationFrames();if(revision!==viewportRevision||width!==(gl.drawingBufferWidth??gl.canvas.width)||height!==(gl.drawingBufferHeight??gl.canvas.height))return;resizeGLCheck(gl);
   bootStatus.resizePending=false;bootStatus.presentedViewportRevision=revision;bootStatus.resizeFrame={revision,width,height};delete bootStatus.resizeError;markBoot('lastResizeRendered');markBoot('lastResizePresented');
  }catch(e){resizeFailure(revision,e);}finally{
   if(resizePresentFlight===flight)resizePresentFlight=null;
@@ -155,12 +171,19 @@ function redrawAfterResize(){
   const gl=renderer.getContext();try{resizeGLCheck(gl);draw38(cam);markResizeFrame();markPhotoFrame();}catch(e){resizeFailure(viewportRevision,e);}
  });
 }
-renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0xa8b8c1,.00130);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=true,dive=null,viewFree=false;let mats=createMats(),helpers=sceneHelpers,ctx={THREE:T,renderer,scene,mats,helpers};
+renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0xa8b8c1,.00130);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=true,dive=null,viewFree=false;await stage48('准备船体与海面材质');
+if(!renderer.isSoftware38&&stream48){
+ await stream48.prepare('pbr');window.EP07Prefill48=stream48.take('pbr')?.maps;
+ stream48.prepare('coast');
+}
+let mats=createMats(),helpers=sceneHelpers,ctx={THREE:T,renderer,scene,mats,helpers};
+delete window.EP07Prefill48;
 const hemi=new T.HemisphereLight(0xdce9f6,0x8d918a,light38?.70:.50);scene.add(hemi);const hemiB=new T.HemisphereLight(0xdce9f6,0x8d918a,light38?.70:.50);hemiB.position.set(0,-1,0);scene.add(hemiB);const sun=new T.DirectionalLight(0xfff1dc,2.72);sun.position.set(90,170,-50);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:2,far:350});sun.shadow.normalBias=.035;scene.add(sun,sun.target);const underside=new T.DirectionalLight(0xfff1dc,2.72);underside.position.set(-65,-125,-55);scene.add(underside);
 const cloudMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{},vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v; float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=.5,t=0.;for(int i=0;i<5;i++){t+=a*n(p);p=p*2.08+3.17;a*=.52;}return t;}void main(){vec3 d=normalize(v);float yy=abs(d.y);vec2 p=d.xz/(.2+yy)*3.;float c=fb(p);vec3 hi=mix(vec3(.115,.225,.335),vec3(.62,.69,.72),smoothstep(.28,.72,c));vec3 lo=vec3(.39,.48,.54);vec3 rgb=mix(lo,hi,pow(yy,.48));gl_FragColor=vec4(rgb,1.); #include <tonemapping_fragment> #include <colorspace_fragment>}`.replaceAll(' #include','\n#include')});const sky=new T.Mesh(new T.SphereGeometry(1800,48,24),cloudMat);scene.add(sky);ctx.sky=sky;
 // Procedural overcast lighting probe for painted steel, glass and worn metal.
 const envCanvas=document.createElement('canvas');envCanvas.width=256;envCanvas.height=128;let ex=envCanvas.getContext('2d'),grad=ex.createLinearGradient(0,0,0,128);grad.addColorStop(0,'#a3b6c2');grad.addColorStop(.42,'#c9d2d3');grad.addColorStop(.50,'#9caeb0');grad.addColorStop(.58,'#5a7579');grad.addColorStop(1,'#8ea9b3');ex.fillStyle=grad;ex.fillRect(0,0,256,128);for(let i=0;i<40;i++){ex.fillStyle='rgba(235,240,238,.09)';ex.beginPath();ex.ellipse((i*73)%256,(i*29)%60,15+(i%6)*3,4+(i%5),0,0,Math.PI*2);ex.fill()}let envTex=new T.CanvasTexture(envCanvas);envTex.colorSpace=T.SRGBColorSpace;envTex.mapping=T.EquirectangularReflectionMapping;if(!light38)try{let pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(envTex).texture;pm.dispose()}catch(e){console.warn('IBL fallback',e.message)}
 // Distant three-part coast; separate positive/negative gravity geometry.
+await stage48('铺设海岸');
 const backdrop=window.buildEP07OuterCoast(T);scene.add(backdrop);
 const upperGroup=new T.Group(),lowerGroup=new T.Group(),worksGroup=new T.Group();scene.add(upperGroup,lowerGroup,worksGroup);Object.assign(ctx,{upperGroup,lowerGroup,worksGroup});
 const R=410,st=[];for(let i=0;i<6;i++){let a=Math.PI/2-i*Math.PI/3,px=Math.cos(a)*R,pz=Math.sin(a)*R,yaw=Math.atan2(Math.cos(a),Math.sin(a)),up=new T.Group(),dn=new T.Group(),mg=new T.Group();for(let g of [up,dn,mg]){g.position.set(px,0,pz);g.rotation.y=yaw}upperGroup.add(up);lowerGroup.add(dn);worksGroup.add(mg);st.push({id:i+1,a,yaw,up,dn,mg,loaded:false})}
@@ -201,9 +224,9 @@ function drainPhotoFaces(){
 }
 let overviewToken=0;
 function invalidateOverview(){overviewToken++;}
-async function gradualOverview(){if(sessionKind==='formal'){toast('正式试炼不开放全环勘景。');return false;}playing=false;if(mode!=='upper')changeMode('upper');const token=++overviewToken;try{for(let i=1;i<=6;i++){if(token!==overviewToken)return false;if(st[i-1].loaded)continue;toast('正在准备总览实体场景 '+i+'/6');await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));if(token!==overviewToken)return false;loadStation(i);}if(token!==overviewToken)return false;setCamera('overview',true);refresh();return true;}catch(e){toast('总览加载未完成：'+e.message);return false;}}
+async function gradualOverview(){if(sessionKind==='formal'){toast('正式试炼不开放全环勘景。');return false;}playing=false;if(mode!=='upper')changeMode('upper');const token=++overviewToken;try{for(let i=1;i<=6;i++){if(token!==overviewToken)return false;if(st[i-1].loaded)continue;toast('正在准备总览实体场景 '+i+'/6');await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));if(token!==overviewToken)return false;await prepare48(i,()=>token===overviewToken);}if(token!==overviewToken)return false;setCamera('overview',true);refresh();return true;}catch(e){toast('总览加载未完成：'+e.message);return false;}}
 function freezeShadows(g){g.traverse(o=>{if(o.isMesh&&!o.material?.transparent){o.castShadow=true;o.receiveShadow=true}})}
-function makeFace(parent,id,face){let obj=buildIsland(ctx,id,face),g=obj.group||obj; if(face==='A')g.position.y+=1.25;else{g.rotation.z+=Math.PI;g.position.y-=2.45}parent.add(g);window.applyMaterialPass?.(g);enqueuePhotoFace(g);freezeShadows(g);return obj}
+function makeFace(parent,id,face,obj){let g=obj.group||obj; if(face==='A')g.position.y+=1.25;else{g.rotation.z+=Math.PI;g.position.y-=2.45}parent.add(g);window.applyMaterialPass?.(g);enqueuePhotoFace(g);freezeShadows(g);return obj}
 function mergeStaticDirect(group){if(!group)return;let buckets=new Map();for(let o of group.children.slice()){if(!o.isMesh||o.isInstancedMesh||o.material?.transparent||o.name||!o.visible||Array.isArray(o.material)||!o.geometry.attributes.position||!o.geometry.attributes.normal)continue;let k=o.material.uuid,a=buckets.get(k)||[];a.push(o);buckets.set(k,a)}for(let bucket of buckets.values()){if(bucket.length<3)continue;let verts=[],norm=[],uv=[],inds=[],off=0;for(let o of bucket){o.updateMatrix();let g=o.geometry,pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv,m=o.matrix,nm=new T.Matrix3().getNormalMatrix(m);for(let j=0;j<pa.count;j++){let v=V(pa.getX(j),pa.getY(j),pa.getZ(j)).applyMatrix4(m),n=V(na.getX(j),na.getY(j),na.getZ(j)).applyMatrix3(nm).normalize();verts.push(v.x,v.y,v.z);norm.push(n.x,n.y,n.z);uv.push(ua?ua.getX(j):0,ua?ua.getY(j):0)}if(g.index)for(let i=0;i<g.index.count;i++)inds.push(g.index.getX(i)+off);else for(let i=0;i<pa.count;i++)inds.push(i+off);off+=pa.count;group.remove(o)}let ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(verts,3));ge.setAttribute('normal',new T.Float32BufferAttribute(norm,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(inds);ge.computeBoundingSphere();let mm=new T.Mesh(ge,bucket[0].material);mm.castShadow=mm.receiveShadow=true;group.add(mm)}}
 function batchRecursive(g){g.children.slice().forEach(o=>{if(o.isGroup)batchRecursive(o)});mergeStaticDirect(g)}
 const inspectionCarrier=window.EP07InspectionCarrier?.create(T);let inspectionPlayback=null,inspectionDirector=null,paperDirector=null,paperFollow=false,paperShot='',paperCameraInternal=false,stage2Preview=false,stage2Face='A',stage2Follow=false,stage2Shot='mirror',stage2CameraInternal=false;
@@ -229,8 +252,64 @@ function pierEyes38(T,st){
 }
 // Retired virtual observation feeds; sightline markers above are audit cameras only.
 
-function loadStation(id){let s=st[id-1];if(s.loaded)return; s.A=makeFace(s.up,id,'A');s.B=makeFace(s.dn,id,'B');if(id===1&&window.EP07OpeningWaterGate){s.mg.updateWorldMatrix(true,false);const g=EP07OpeningWaterGate.build(T,s.mg,{wood:mats.wood,steel:mats.steel});s.A.group.attach(g.getObjectByName('upper real water-entry flight'));s.B.group.attach(g.getObjectByName('lower real water-entry flight'));g.removeFromParent();}s.m=buildMechanisms(ctx,id);s.eyes38=pierEyes38(T,s);if(id===5||id===6)inspectionCarrier?.register(id,s.m);if(id===6&&s.m.paperReturn){const c=s.m.paperReturn.mountControl(ship,[-.915,2.28,6.52],null,.147);if(c)c.root.visible=false;}s.mooring=window.EP07Mooring?.build(T,shipObj,s.mg,id,R);let spine=new T.Group();spine.name='双重力共用岸台承重';for(let x of [-1.15,1.15])for(let z of [20.8,22.4])helpers.box(spine,.22,3.7,.24,x,-.60,z,mats.iron);for(let z of [20.8,22.4]){helpers.bar(spine,[-1.15,-2.20,z],[1.15,1.02,z],.065,mats.steel);helpers.bar(spine,[1.15,-2.20,z],[-1.15,1.02,z],.065,mats.steel)}s.mg.add(spine);for(let lane of [s.m.upper,s.m.lower]){mergeStaticDirect(lane?.bank);for(let p of lane?.pieces||[])mergeStaticDirect(p)}s.mg.add(s.m.group||s.m);window.applyMaterialPass?.(s.mg);s.passengerLocalBatch=window.EP07ExactLocalBatch?.passenger(T,s.m);let guides=new T.Group();guides.name='双方独立动线';for(let [y,sg] of [[1.25,1],[-2.45,-1]]){let pts=[[3.75,2.25],[3.75,5.48],[3.85,6.53],[3.85,8.05],[1.96,8.05],[0,8.05]].map(([x,z])=>V(x,y+sg*.09,z));guides.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xe0c78e})));let senderpts=[[-10,2.25],[-3.09,2.25],[-3.09,3.24],[-2.86,3.84],[-2.70,4.57],[-2.4,5.23]].map(([x,z])=>V(x,y+sg*.08,z));guides.add(new T.Line(new T.BufferGeometry().setFromPoints(senderpts),new T.LineBasicMaterial({color:0x91cfbe})));}guides.visible=false;s.mg.add(guides);s.guides=guides;freezeShadows(s.mg);if(id===4&&window.installEP07MechanismStatic)s.farMechanism=installEP07MechanismStatic(T,s.m);s.loaded=true;return s}
-markBoot('shipBuildStart');const shipObj=buildShip(ctx);markBoot('shipBuildDone');window.EP07Stage2Inscription?.attachShip(T,shipObj.group||shipObj);const keyHost=shipObj.group||shipObj;if(!keyHost.getObjectByName('ship.upper.aft_key_station')){let k=new T.Group();k.name='ship.upper.aft_key_station';k.position.set(-11.05,1.25,2.23);keyHost.add(k)}const heroObj=upgradeShipProps(ctx,shipObj);for(let name of ['hero.storage_cabinet','ship.cabinet_bird']){let o=heroObj?.group?.getObjectByName(name);if(o)o.position.x-=.5}heroObj?.fitDeckSupports?.();const ship=shipObj.group||shipObj;scene.add(ship);window.applyMaterialPass?.(ship);freezeShadows(ship);const hullFrame=ship.getObjectByName("ship.v6.physical_hull_center")||ship,shipOffset=shipObj.anchors.physicalCenterLocal?.[2]||0,shipLength=shipObj.anchors.shipLength,shipBeam=shipObj.anchors.shipBeam;
+// In-progress objects stay detached. Sync callers may take over an iterator,
+// for example when the physical voyage reaches a station before a preview.
+const jobs48=new Map();
+function* build48(s){
+ const id=s.id;
+ const a=yield* window.EP07IslandSteps48(ctx,id,'A');
+ yield '下层岛岸';
+ const b=yield* window.EP07IslandSteps48(ctx,id,'B');
+ yield '桥梁与作业设备';
+ return assemble48(s,a,b);
+}
+function job48(s){
+ if(!jobs48.has(s.id))jobs48.set(s.id,{it:build48(s)});
+ return jobs48.get(s.id);
+}
+function advance48(j,s){
+ try{const result=j.it.next();if(result.done)jobs48.delete(s.id);return result}
+ catch(e){jobs48.delete(s.id);throw e}
+}
+function loadStation(id){
+ const s=st[id-1];if(!s||s.loaded)return s;
+ const j=job48(s);while(!s.loaded)if(advance48(j,s).done)break;
+ return s;
+}
+async function prepare48(id,keep=()=>true){
+ const s=st[id-1];if(!s)return false;
+ if(s.loaded)return true;
+ const j=job48(s);building48++;
+ try{
+  await stage48('准备'+names[id-1]+' · 上层岛岸');
+  if(!keep())return false;
+  const upper=stream48?.prepare(id+'A'),lower=stream48?.prepare(id+'B');
+  await upper;
+  let then=performance.now();
+  while(!s.loaded){
+   if(!keep()||parked48)return false;
+   const step=advance48(j,s);if(step.done)break;
+   if(step.value){
+    progress48('准备'+names[id-1]+' · '+step.value);
+    if(step.value==='下层岛岸')await lower;
+   }
+   if(step.value||performance.now()-then>=12){await yield48();then=performance.now()}
+  }
+  return s.loaded;
+ }finally{if(--building48===0&&window.ep07?.ready)progress48('')}
+}
+
+function assemble48(s,a,b){const id=s.id;s.A=makeFace(s.up,id,'A',a);s.B=makeFace(s.dn,id,'B',b);if(id===1&&window.EP07OpeningWaterGate){s.mg.updateWorldMatrix(true,false);const g=EP07OpeningWaterGate.build(T,s.mg,{wood:mats.wood,steel:mats.steel});s.A.group.attach(g.getObjectByName('upper real water-entry flight'));s.B.group.attach(g.getObjectByName('lower real water-entry flight'));g.removeFromParent();}s.m=buildMechanisms(ctx,id);s.eyes38=pierEyes38(T,s);if(id===5||id===6)inspectionCarrier?.register(id,s.m);if(id===6&&s.m.paperReturn){const c=s.m.paperReturn.mountControl(ship,[-.915,2.28,6.52],null,.147);if(c)c.root.visible=false;}s.mooring=window.EP07Mooring?.build(T,shipObj,s.mg,id,R);let spine=new T.Group();spine.name='双重力共用岸台承重';for(let x of [-1.15,1.15])for(let z of [20.8,22.4])helpers.box(spine,.22,3.7,.24,x,-.60,z,mats.iron);for(let z of [20.8,22.4]){helpers.bar(spine,[-1.15,-2.20,z],[1.15,1.02,z],.065,mats.steel);helpers.bar(spine,[1.15,-2.20,z],[-1.15,1.02,z],.065,mats.steel)}s.mg.add(spine);for(let lane of [s.m.upper,s.m.lower]){mergeStaticDirect(lane?.bank);for(let p of lane?.pieces||[])mergeStaticDirect(p)}s.mg.add(s.m.group||s.m);window.applyMaterialPass?.(s.mg);s.passengerLocalBatch=window.EP07ExactLocalBatch?.passenger(T,s.m);let guides=new T.Group();guides.name='双方独立动线';for(let [y,sg] of [[1.25,1],[-2.45,-1]]){let pts=[[3.75,2.25],[3.75,5.48],[3.85,6.53],[3.85,8.05],[1.96,8.05],[0,8.05]].map(([x,z])=>V(x,y+sg*.09,z));guides.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xe0c78e})));let senderpts=[[-10,2.25],[-3.09,2.25],[-3.09,3.24],[-2.86,3.84],[-2.70,4.57],[-2.4,5.23]].map(([x,z])=>V(x,y+sg*.08,z));guides.add(new T.Line(new T.BufferGeometry().setFromPoints(senderpts),new T.LineBasicMaterial({color:0x91cfbe})));}guides.visible=false;s.mg.add(guides);s.guides=guides;freezeShadows(s.mg);if(id===4&&window.installEP07MechanismStatic)s.farMechanism=installEP07MechanismStatic(T,s.m);s.loaded=true;return s}
+if(stream48){
+ ctx.takeTerrain48=(id,face)=>{let g=stream48.take(id+face);if(g)g.idx=Array.from(g.idx);return g};
+ if(renderer.isSoftware38){
+  ctx.hullPixels48={w:1,h:1,c:new Uint8Array([50,87,109,255]),arm:new Uint8Array([255,150,0,255])};
+  stream48.discardTextures();
+ }else{await stream48.prepare('hull');ctx.hullPixels48=stream48.take('hull')}
+}
+await stage48('构建蓝船');
+markBoot('shipBuildStart');const shipObj=await ship48(ctx);markBoot('shipBuildDone');window.EP07Stage2Inscription?.attachShip(T,shipObj.group||shipObj);const keyHost=shipObj.group||shipObj;if(!keyHost.getObjectByName('ship.upper.aft_key_station')){let k=new T.Group();k.name='ship.upper.aft_key_station';k.position.set(-11.05,1.25,2.23);keyHost.add(k)}await stage48("安装船舱道具");
+const heroObj=upgradeShipProps(ctx,shipObj);for(let name of ['hero.storage_cabinet','ship.cabinet_bird']){let o=heroObj?.group?.getObjectByName(name);if(o)o.position.x-=.5}heroObj?.fitDeckSupports?.();const ship=shipObj.group||shipObj;scene.add(ship);window.applyMaterialPass?.(ship);freezeShadows(ship);const hullFrame=ship.getObjectByName("ship.v6.physical_hull_center")||ship,shipOffset=shipObj.anchors.physicalCenterLocal?.[2]||0,shipLength=shipObj.anchors.shipLength,shipBeam=shipObj.anchors.shipBeam;
 const tableKeys=[];ship.traverse(o=>{if(/^ship\.key_[1-6]$/.test(o.name))tableKeys.push(o)});const keyHomes=new Map(tableKeys.map(k=>[k,{parent:k.parent,position:k.position.clone(),quaternion:k.quaternion.clone(),scale:k.scale.clone()}]));let directorHeldK4=null,directorK2=null;
 function restoreDirectorK2(){if(!directorK2)return;const {key,children}=directorK2,h=keyHomes.get(key);for(const [o,v] of children)o.visible=v;h.parent.add(key);key.position.copy(h.position);key.quaternion.copy(h.quaternion);key.scale.copy(h.scale);key.visible=false;directorK2=null;}
 function stage2K2AtActualSlot(s,actor,pose){
@@ -250,6 +329,7 @@ function directorHoldK4(k,rig){const grip=k.getObjectByName('key.grip');if(!grip
 }
 const cabinLights=[];for(let sign of [1,-1])for(let [x,z,power] of [[-10.95,-.28,7.6],[-7.85,.28,6.5],[-4.75,-.28,7.4],[-1.65,.28,6.7],[1.05,-.28,7.3],[4.55,.28,6.8]]){let l=new T.PointLight(0xeee7d8,power,4.0,2);l.position.set(x,(sign===1?1.25:-2.45)+sign*2.13,shipOffset+z);l.visible=false;ship.add(l);cabinLights.push({light:l,sign})}
 for(let sign of [1,-1])for(let [x,z,power] of [[-10.75,1.85,8],[-8.10,1.85,8],[-5.45,1.85,8],[-10.75,-1.85,8],[-8.10,-1.85,8],[-5.45,-1.85,8],[-1.35,2.35,12],[1.50,2.35,12],[-2.4,3.55,12]]){let l=new T.PointLight(0xece9d9,power*.86,3.8,2);l.position.set(x,(sign===1?1.25:-2.45)+sign*2.15,z+shipOffset);l.visible=false;ship.add(l);cabinLights.push({light:l,sign})}
+await stage48("安装暗箱与镜面机构");
 const darkboxes=[];for(let sign of [1,-1]){let o=buildDarkBox({...ctx,darkboxBackWall:true});let g=o.group;g.position.set(-2.4,sign===1?1.25:-2.45,5.9);g.rotation.y=Math.PI;if(sign===-1)g.scale.y=-1;ship.add(g);window.applyMaterialPass?.(g);for(let child of g.children){if(child.isGroup&&child.name!=='continuous_steel_counter')batchRecursive(child)}freezeShadows(g);darkboxes.push(o)};const centralTransfer=window.EP07CentralTransfer?.build(ctx,shipObj,darkboxes);const recipientGrips41=window.EP07RecipientGripsV41?.install(T,{ship:shipObj,transfer:centralTransfer});const opticPorts40=window.EP07OpticalPortsV40?.install(T,{ship:shipObj,rooms:darkboxes});
 // Identical fixed task lights, screwed to the actual 2.06m receiving-room
 // header on both gravity faces. They carry no game information and cannot
@@ -270,11 +350,13 @@ const receiverTaskLights41=(()=>{
  return groups;
 })();
 let opticPreview40=null,lensPreview41=null,lensAction41=null,lensPose41=null;let phoneBatches=null,farStatic=null,fixedLocalBatch=null,lastLocalBatchCheck=0;const grounding=window.applyContacts?.(shipObj,{extraGroups:[...darkboxes.map((d,i)=>({group:d.group,face:i===0?'A':'B'})),{group:heroObj.group,face:'A'}],strength:.95});const shipFrame=new T.Group();scene.add(shipFrame);
+await stage48('准备海面与白船');
 ctx.waterOptions={maxReflection:960,reflectionScale:.65};ctx.renderReflectionCamera=(vc,side)=>quality==='fast'?draw38(vc,side):renderer.render(scene,vc);const water=buildWater(ctx);water.sea?.material?.uniforms?.uHorizon?.value?.setRGB(.39,.48,.54);if(water.group)scene.add(water.group);
 const whiteObj=EP07ReturnShipV61.build(T),whiteBoat=whiteObj.group;scene.add(whiteBoat);freezeShadows(whiteBoat);whiteBoat.visible=false;let whiteBoarding=null,whiteVisualEpoch=null,whiteVisualAt=0,navEpoch=0,whiteVisualMoving=false,whiteDirectorDeparture=false;
 const routeLayer=new T.Group();scene.add(routeLayer);const whiteDockZ=shipObj.anchors.returnGate[2]-(whiteObj.anchors.gangwayBase[2]+2.10);const boardRoute=new T.Line(new T.BufferGeometry().setFromPoints([V(0,1.37,shipOffset),V(0,1.37,shipObj.anchors.returnGateCabin[2]),V(0,1.37,shipObj.anchors.returnGate[2]),V(0,1.37,whiteDockZ)]),new T.LineBasicMaterial({color:0xe8b66b}));boardRoute.visible=false;ship.add(boardRoute);for(let i=0;i<6;i++){let pts=[];for(let j=0;j<=30;j++){let a=st[i].a-j*Math.PI/90;pts.push(V(R*Math.cos(a),.35,R*Math.sin(a)))}let line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x9ed6cb}));routeLayer.add(line)}routeLayer.visible=false;
 // Reuse the exact EP02 V18 character rig and costumes. One factory caches
 // geometry; each original and mirror has independent physical transform/pose.
+await stage48('装配人物动作');
 const castFactory=window.EP07Characters?.create(T);ctx.castFactory=castFactory;
 if(!castFactory)throw new Error('未加载EP02原人物资产 characters.js');
 const figureGroup=new T.Group();scene.add(figureGroup);
@@ -489,7 +571,7 @@ function fastPreviewDPR38(w,h,device,sharp=false){
  const small=device==='software-confirmed'&&!sharp;
  return Math.min(.65,(small?640:810)/Math.max(1,w),(small?416:560)/Math.max(1,h));
 }
-function resize(){if(captureBufferTemporary38)return;let w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);cam.aspect=w/h;if(camKey==='terminal'&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitTerminalFov();if(camKey==='corridor'&&!viewFree&&!window.ep07?.walk?.active){const hf=shipObj.anchors.previewCameras?.corridor?.horizontalFov||98;cam.fov=Math.min(68,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(hf/2))/cam.aspect)));}if((camKey==='vessel'||camKey==='passenger')&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitShipFov((camKey==='passenger'?currentPassengerPose()?.fov:null)??shipInspectionPose(camKey==='vessel'?shipExteriorKind:'passenger').fov,camKey==='passenger'?'passenger':shipExteriorKind);cam.updateProjectionMatrix();let dpr=quality==='high'?Math.min(devicePixelRatio,1.7):quality==='fast'?fastPreviewDPR38(w,h,bootStatus.device):Math.min(devicePixelRatio,1.05)*adaptiveScale;const size=renderer.getSize(new T.Vector2()),ratioChanged=Math.abs(renderer.getPixelRatio()-dpr)>1e-6;if(!ratioChanged&&size.x===w&&size.y===h)return;if(ratioChanged)renderer.setPixelRatio(dpr);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false);viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;delete bootStatus.resizeError;lastInput=performance.now();if(window.ep07?.ready&&window.ep07.pauseRender)redrawAfterResize()}window.addEventListener('resize',resize);resize();
+function resize(){if(parked48||captureBufferTemporary38)return;let w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight);cam.aspect=w/h;if(camKey==='terminal'&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitTerminalFov();if(camKey==='corridor'&&!viewFree&&!window.ep07?.walk?.active){const hf=shipObj.anchors.previewCameras?.corridor?.horizontalFov||98;cam.fov=Math.min(68,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(hf/2))/cam.aspect)));}if((camKey==='vessel'||camKey==='passenger')&&!viewFree&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active)fitShipFov((camKey==='passenger'?currentPassengerPose()?.fov:null)??shipInspectionPose(camKey==='vessel'?shipExteriorKind:'passenger').fov,camKey==='passenger'?'passenger':shipExteriorKind);cam.updateProjectionMatrix();let dpr=quality==='high'?Math.min(devicePixelRatio,1.7):quality==='fast'?fastPreviewDPR38(w,h,bootStatus.device):Math.min(devicePixelRatio,1.05)*adaptiveScale;const size=renderer.getSize(new T.Vector2()),ratioChanged=Math.abs(renderer.getPixelRatio()-dpr)>1e-6;if(!ratioChanged&&size.x===w&&size.y===h)return;if(ratioChanged)renderer.setPixelRatio(dpr);if(size.x!==w||size.y!==h)renderer.setSize(w,h,false);viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;delete bootStatus.resizeError;lastInput=performance.now();if(window.ep07?.ready&&window.ep07.pauseRender)redrawAfterResize()}window.addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());renderer.domElement.addEventListener('pointerdown',e=>{if(run38){if(run38.special||run38.transition||run38.cutPending)return;run38.playing=false;run38.orbit=true}stopStage5Memory();renderer.domElement.setPointerCapture(e.pointerId);if(sessionKind==='formal'||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||fingers?.size>=2)return;cancelMirrorTour();if(paperDirector?.active)paperFollow=false;if(stage2Preview)stage2Follow=false;drag={x:e.clientX,y:e.clientY,b:e.button};lastInput=performance.now()});renderer.domElement.addEventListener('pointerup',()=>{drag=null});renderer.domElement.addEventListener('pointercancel',()=>{drag=null});renderer.domElement.addEventListener('pointermove',e=>{if(sessionKind==='formal'||window.ep07?.walk?.active||window.ep07?.islandWalk?.active||!drag)return;releaseEquipmentCamera();let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;let delta=cam.position.clone().sub(target),len=delta.length(),up=cam.up.clone().normalize(),right=new T.Vector3().crossVectors(delta,up).normalize();if(drag.b===0){delta.applyAxisAngle(up,-dx*.005);let d2=delta.clone().applyAxisAngle(right,dy*.005);if(Math.abs(d2.clone().normalize().dot(up))<.985)delta=d2;cam.position.copy(target).add(delta)}else{let d=right.multiplyScalar(dx*len*.0015).add(up.multiplyScalar(dy*len*.0015));cam.position.add(d);target.add(d)}cam.lookAt(target);viewFree=true;lastInput=performance.now()});
 // Two-finger scale and pan without forcing a collision or changing game state.
 const fingers=new Map();let pinchPrev=null;
@@ -1724,7 +1806,12 @@ function voyageCamera42(q){
  if(beforeMode!==mode){backdrop.userData.setViewerSide?.(cam.position.y,mode==='section');water.update?.(q.elapsed??performance.now()/1000,cam,mode);}
 }
 function voyagePose42(r=run38){if(!r||r.shot!=='voyage42'||r.loading||!voyageRun42)return false;try{
- const q=voyageRun42.sample(r.at+r.t);if(q?.nextStation&&q.t>=90&&!st[q.nextStation-1]?.loaded)loadStation(q.nextStation);if(!q?.ok){r.playing=false;r.error=q?.blocked||'真实航段未通过';toast(r.error);return false;}
+ const q=voyageRun42.sample(r.at+r.t);
+ if(q?.nextStation&&q.t>=35&&q.t<90&&!st[q.nextStation-1]?.loaded&&r.prefetch48!==q.nextStation){
+  const next=q.nextStation;r.prefetch48=next;
+  prepare48(next,()=>run38===r&&r.prefetch48===next).catch(()=>{r.prefetch48=null});
+ }
+ if(q?.nextStation&&q.t>=90&&!st[q.nextStation-1]?.loaded)loadStation(q.nextStation);if(!q?.ok){r.playing=false;r.error=q?.blocked||'真实航段未通过';toast(r.error);return false;}
  if(!voyageRun42.apply(q))throw Error('实际航段／人物实体状态无法应用，停止本段');voyageFrame42=q;selected=q.station;figureGroup.visible=peopleOn=true;voyageCamera42(q);return true;
  }catch(e){r.playing=false;r.error=e.message;toast('真实航段已停止：'+e.message);return false;}}
 function startVoyage42(p,actualOpeningRows=null){
@@ -1953,11 +2040,13 @@ window.ep07.track38={
  flip(continuous=false,waitForFrame=false){if(!run38?.station||run38.transition||run38.cutPending||['keycustody','scanoptic41','voyage42','beam-eye47'].includes(run38.shot))return false;if(continuous)return startTrackFlip38();run38.orbit=false;run38.cutError=null;syncMirrorSide(run38.face=run38.face==='lower'?'upper':'lower');pose38();if(waitForFrame)run38.cutPending='awaiting-frame';lastInput=performance.now();return true;}
 };
 
-fixedLocalBatch=window.EP07ExactLocalBatch?.fixed(T,centralTransfer);window.ep07.fixedLocalBatchStats=()=>fixedLocalBatch?.stats()||null;const boot=performance.now();bootStatus.phase='geometry';markBoot('stationBuildStart');loadStation(1);markBoot('stationBuildDone');setCamera('dock');water.setReflection?.(false);syncWorld(state,0);refresh();window.ep07.photoReady=false;window.ep07.photoState='loading';await presentInitialFrame();bootStatus.resizePending=false;setTimeout(()=>{water.setReflection?.(quality!=='fast');if(quality!=='fast')lastInput=performance.now()},500);$('loading').classList.add('hide');window.ep07.ready=true;window.ep07.firstReady=performance.now()-appStart;window.ep07.photoReady=false;window.ep07.getBootStatus=()=>({...bootStatus,marks:{...bootStatus.marks},photo:window.ep07.photoState});
+fixedLocalBatch=window.EP07ExactLocalBatch?.fixed(T,centralTransfer);window.ep07.fixedLocalBatchStats=()=>fixedLocalBatch?.stats()||null;const boot=performance.now();bootStatus.phase='geometry';if(window.EP07ScanReady48&&!(await window.EP07ScanReady48))throw Error('岸岩资源未能载入，请重试');
+if(!renderer.isSoftware38&&stream48){await stream48.prepare('coast');ctx.coast48=stream48.take('coast')?.tiles}
+markBoot('stationBuildStart');await prepare48(1);delete ctx.coast48;markBoot('stationBuildDone');setCamera('dock');water.setReflection?.(false);syncWorld(state,0);refresh();window.ep07.photoReady=false;window.ep07.photoState='loading';await stage48('绘制实时首帧');await presentInitialFrame();bootStatus.resizePending=false;setTimeout(()=>{water.setReflection?.(quality!=='fast');if(quality!=='fast')lastInput=performance.now()},500);$('loading').classList.add('hide');window.ep07.ready=true;progress48('');window.ep07.firstReady=performance.now()-appStart;window.ep07.photoReady=false;window.ep07.getBootStatus=()=>({...bootStatus,marks:{...bootStatus.marks},photo:window.ep07.photoState});
 // Do not parse 10MB of photo scripts immediately after the "ready" signal
 // while the operator is starting a route or crossing layers. While waiting,
 // the same actual model remains usable with honest procedural materials.
-function photoLoadBusy(){
+function photoLoadBusy(){if(parked48||building48||document.hidden)return true;
  // A paused shot is a stable opportunity to finish materials. Treat actual
  // motion/pending presentation or live editing as busy, not the existence
  // of a route object or a merely open tools panel (which can persist forever).
@@ -2001,7 +2090,8 @@ async function loadPhotographyWhenIdle(){
   // Failed modules cannot drain a queue; leave geometry intact and label it.
  }
 }
-setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setSingleMatrixUpdateForQA=(enabled)=>{skipRedundantMatrixUpdate38=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy});
+if(renderer.isSoftware38){window.ep07.photoState='canvas';$('quality').disabled=true;photoFaceQueue.clear()}
+else setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setSingleMatrixUpdateForQA=(enabled)=>{skipRedundantMatrixUpdate38=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();bootStatus.phase='context-lost';bootStatus.error='WebGL 图形上下文丢失，等待恢复';playing=false;window.ep07.pauseRender=true;toast('图形上下文丢失，场景资料保留，等待恢复');});
 renderer.domElement.addEventListener('webglcontextrestored',()=>{bootStatus.phase='interactive';bootStatus.error=null;resizeFailedRevision=-1;viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;window.ep07.pauseRender=false;renderer.shadowMap.needsUpdate=true;ctx.fastReflectionFailed=false;water.setReflection?.(quality!=='fast');lastInput=performance.now();toast('图形上下文恢复，继续当前机位');});
 window.ep07.draw=()=>{state=readState();if(openingGateRunning()&&run38?.special)applyOpeningGateFrame(performance.now());sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:performance.now()/1000);pose38();renderer.shadowMap.needsUpdate=true;draw38(cam);if(!captureBufferTemporary38){markResizeFrame();markPhotoFrame();refresh();}return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}};
@@ -2069,8 +2159,8 @@ function submittedTrackCut38(){const r=run38;if(r?.cutPending==='awaiting-frame'
 function shownGuide44(){const g=run38?.guideHold;if(!g)return;g.phase='shown';g.until=performance.now()+750;}
 function submittedGuide44(){const g=run38?.guideHold;if(!g||g.phase!=='awaiting-frame')return;if(quality==='fast'&&fastFrameFence)g.phase='gpu';else shownGuide44();}
 function failGuide44(msg){const r=run38;if(!r?.guideHold)return;r.guideHold=null;r.playing=false;r.error=msg;}
-function fastRenderBusy(){if(!fastFrameFence)return false;const gl=renderer.getContext();let success=false;try{if(gl.isContextLost()){fastFrameFence=null;if(run38?.cutPending==='gpu')clearTrackCut38('图形上下文暂时失效');if(run38?.guideHold?.phase==='gpu')failGuide44('实际关键画面图形上下文失效');return false;}const result=gl.clientWaitSync(fastFrameFence,0,0);if(result===gl.TIMEOUT_EXPIRED)return true;success=result===gl.ALREADY_SIGNALED||result===gl.CONDITION_SATISFIED;if(success)lastFastCompleted=performance.now();gl.deleteSync(fastFrameFence);}catch(_){}fastFrameFence=null;if(run38?.cutPending==='gpu')clearTrackCut38(success?null:'本次换面未确认GPU完成，可重试');if(run38?.guideHold?.phase==='gpu'){if(success)shownGuide44();else failGuide44('实际关键画面未确认GPU完成');}return false;}
-function queueFastFence(){if(quality!=='fast'||fastFrameFence)return;const gl=renderer.getContext();if(!gl.fenceSync||!gl.clientWaitSync)return;try{fastFrameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}catch(_) {fastFrameFence=null;}}
+function fastRenderBusy(){if(!fastFrameFence)return false;const gl=renderer.getContext();let success=false;try{if(gl.isContextLost?.()){fastFrameFence=null;if(run38?.cutPending==='gpu')clearTrackCut38('图形上下文暂时失效');if(run38?.guideHold?.phase==='gpu')failGuide44('实际关键画面图形上下文失效');return false;}const result=gl.clientWaitSync(fastFrameFence,0,0);if(result===gl.TIMEOUT_EXPIRED)return true;success=result===gl.ALREADY_SIGNALED||result===gl.CONDITION_SATISFIED;if(success)lastFastCompleted=performance.now();gl.deleteSync(fastFrameFence);}catch(_){}fastFrameFence=null;if(run38?.cutPending==='gpu')clearTrackCut38(success?null:'本次换面未确认GPU完成，可重试');if(run38?.guideHold?.phase==='gpu'){if(success)shownGuide44();else failGuide44('实际关键画面未确认GPU完成');}return false;}
+function queueFastFence(){if(renderer.isSoftware38||quality!=='fast'||fastFrameFence)return;const gl=renderer.getContext();if(!gl.fenceSync||!gl.clientWaitSync)return;try{fastFrameFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}catch(_) {fastFrameFence=null;}}
 let slowSamples=0,fastSamples=0;let fps=0,frames=0,lastFPS=performance.now(),nextHUD=0,last=performance.now(),renderEvery=0,lastRender=performance.now();
 window.ep07.framePacingState=()=>({quality,lastRenderAge:Math.max(0,performance.now()-lastRender),lastGpuCompletionAge:Math.max(0,performance.now()-lastFastCompleted),fastFencePending:!!fastFrameFence});
 let adaptivePose=null,adaptiveMoving=false,adaptiveLastMotion=performance.now(),adaptiveWindowStart=adaptiveLastMotion,adaptiveWindowFrames=0,adaptiveMovingFPS=null,adaptiveRestoreCount=0,adaptiveQuality=quality;
@@ -2120,7 +2210,43 @@ function sampleAdaptiveMovingFrame(now,moving){
  adaptiveWindowFrames=0;adaptiveWindowStart=now;
 }
 window.ep07.getAdaptiveResolutionState=()=>({quality,scale:adaptiveScale,moving:adaptiveMoving,quietMs:Math.max(0,performance.now()-adaptiveLastMotion),restoreCount:adaptiveRestoreCount,movingFPS:adaptiveMovingFPS,dpr:renderer.getPixelRatio(),resizePending:bootStatus.resizePending});
-function frame(now){requestAnimationFrame(frame);if(captureBufferTemporary38)return;// RAF timestamp may lag an input handler's performance.now(); use one monotonic wall-clock sample for both.
+// The portal may keep a single stationary director scene for a short return.
+// Pausing here freezes simulation before the regular frame code consumes dt.
+if(renderer.isSoftware38){
+ for(const name of ['input','change','click','keydown','wheel','pointerup']){
+  document.addEventListener(name,()=>{if(!parked48)lastInput=performance.now()},{capture:true,passive:true});
+ }
+}
+function routeStation48(id){
+ const p=paths38[id];if(!p)return 0;
+ return p.station||(p.shot==='dispatch'?4:EP07Game.stationAt(p.at).station);
+}
+window.ep07.studio48={
+ stats:()=>({...stream48?.stats,loaded:st.filter(s=>s.loaded).map(s=>s.id),parked:parked48,camera:camKey,figures:peopleOn,building:!!building48}),
+ canResume(){return window.ep07.ready&&bootStatus.firstPresented&&!bootStatus.error&&!window.ep07.pauseRender&&
+  (renderer.isSoftware38||!renderer.getContext().isContextLost())},
+ sleep(){
+  if(!this.canResume()||sessionKind!=='director'||playing||run38||building48||drag||pinchPrev||walker?.active||
+  window.ep07.islandWalk?.active||window.ep07.islandWalk?.pending||dive||openingGateMoving()||shuttlePreview||
+  stage5MemoryRun||stage5RealPalmRun||equipmentRun||whiteDirectorDeparture||whiteVisualMoving||
+  captureBufferTemporary38||ctx.photoCaptureBusy||bootStatus.resizePending||photoFrameWaiting)return false;
+  parked48=true;stream48?.pause(true);return true;
+ },
+ wake(){
+  if(!parked48||!this.canResume())return false;
+  parked48=false;stream48?.pause(false);last=lastInput=performance.now();lastRender=-Infinity;
+  resize();refresh();return true;
+ },
+ prepare:prepare48,
+ hint(value,route){
+  if(parked48||document.hidden||building48||navigator.connection?.saveData||navigator.deviceMemory<=2)return;
+  const id=route?routeStation48(value):value;
+  if(st[id-1]&&!st[id-1].loaded)stream48?.warm(id);
+ },
+ prepareRoute:(id,keep)=>prepare48(routeStation48(id),keep)
+};
+
+function frame(now){requestAnimationFrame(frame);if(parked48||captureBufferTemporary38)return;// RAF timestamp may lag an input handler's performance.now(); use one monotonic wall-clock sample for both.
 let clockNow=Math.max(last,performance.now()),rawDt=(clockNow-last)/1000,dt=Math.min(.25,rawDt);last=clockNow;
 if(cabinPhonePreview||stage3Preview&&stage3Preview.clock<4)lastInput=now;updateEquipment(dt);stepInspection(dt);updatePaperDirector(dt);if(window.ep07?.islandWalk?.active){playing=false;window.ep07.islandWalk.update(dt)}if(sessionKind==='formal'||sessionKind==='lab'&&walker?.isWhiteTerminal?.()){
  if(playing&&(sessionKind!=='formal'||formalPreflightCertified()&&walker?.formalRosterSnapshot?.()?.allSame)){try{
@@ -2142,8 +2268,12 @@ if(cabinPhonePreview||stage3Preview&&stage3Preview.clock<4)lastInput=now;updateE
  }catch(e){console.error(e);playing=false}state=readState();if(stage2Preview&&stage2Allowed()){stage2DirectorBeat(state);if((state.elapsed??0)>=200.8-.001){playing=false;$('play').textContent='▶ 剧情演示';}}let cur=getStation(state);if(cur!==selected&&camKey!=='dispatch'){selected=cur;loadStation(cur);setCamera('dock')}if(state.complete||state.failed){playing=false;$('play').textContent='▶ 剧情演示'} }}
 
 const adaptiveNow=performance.now(),moving=adaptiveMotion(adaptiveNow),restoredResolution=recoverStoppedResolution(adaptiveNow,moving);
-if(window.ep07.pauseRender){resetAdaptiveWindow(adaptiveNow);return;}if(fastRenderBusy())return;if(!restoredResolution&&!drag&&!pinchPrev&&run38?.guideHold?.phase==='shown'&&performance.now()<run38.guideHold.until)return;if(!restoredResolution&&now-lastRender<(quality==='fast'?Math.max(65,renderEvery):renderEvery))return;if(!playing&&!equipmentRun?.paused&&equipmentRun){lastInput=now;}if(!restoredResolution&&!playing&&!whiteVisualMoving&&!whiteDirectorDeparture&&!dive&&!run38?.playing&&!run38?.transition&&!openingGateMoving()&&!shuttlePreview&&!stage5MemoryRun&&!stage5RealPalmRun&&!drag&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&now-lastInput>1500&&now-Math.max(lastRender,quality==='fast'?lastFastCompleted:0)<1800)return;lastRender=now;if(run38){const n=performance.now(),step=Math.min(.12,Math.max(0,(n-run38.lastPresented)/1000));run38.lastPresented=n;tick38(step);}applyMirrorFrame(now);sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:now/1000);pose38();tickShuttleDirector(now/1000);if(walker?.active||walker?.hasWhiteRoster?.()){poses();if(walker.active&&(sessionKind==='formal'&&!state.docked&&!walker.isTerminal?.()||whiteVisualMoving&&walker.isWhiteTerminal?.()&&walker.actor?.frame==='white'))walker.followActorCamera?.();}try{if(playing&&now-lastInput>200&&Math.floor(now/500)!==Math.floor((now-dt*1000)/500))renderer.shadowMap.needsUpdate=true;draw38(cam);queueFastFence();submittedTrackCut38();submittedGuide44();markResizeFrame();markPhotoFrame();}catch(e){if(run38?.cutPending)clearTrackCut38(e.message||'换面渲染失败，可重试');if(run38?.guideHold)failGuide44(e.message||'关键画面渲染失败');if(bootStatus.resizePending)resizeFailure(viewportRevision,e);console.error(e);return}frames++;sampleAdaptiveMovingFrame(performance.now(),moving);if(now-lastFPS>1500){fps=Math.round(frames*1000/(now-lastFPS));frames=0;lastFPS=now;$('perf').textContent='当前 '+fps+' FPS（设备实测） · '+st.filter(v=>v.loaded).length+'/6 站 · '+ renderer.info.render.calls+' draws';}
+if(window.ep07.pauseRender){resetAdaptiveWindow(adaptiveNow);return;}if(fastRenderBusy())return;if(!restoredResolution&&!drag&&!pinchPrev&&run38?.guideHold?.phase==='shown'&&performance.now()<run38.guideHold.until)return;if(!restoredResolution&&now-lastRender<(quality==='fast'?Math.max(65,renderEvery):renderEvery))return;if(!playing&&!equipmentRun?.paused&&equipmentRun){lastInput=now;}if(!restoredResolution&&!playing&&!whiteVisualMoving&&!whiteDirectorDeparture&&!dive&&!run38?.playing&&!run38?.transition&&!openingGateMoving()&&!shuttlePreview&&!stage5MemoryRun&&!stage5RealPalmRun&&!drag&&!window.ep07?.walk?.active&&!window.ep07?.islandWalk?.active&&now-lastInput>(renderer.isSoftware38?180:1500)&&(renderer.isSoftware38?lastRender>=lastInput:now-Math.max(lastRender,quality==='fast'?lastFastCompleted:0)<1800))return;lastRender=now;if(run38){const n=performance.now(),step=Math.min(.12,Math.max(0,(n-run38.lastPresented)/1000));run38.lastPresented=n;tick38(step);}applyMirrorFrame(now);sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:now/1000);pose38();tickShuttleDirector(now/1000);if(walker?.active||walker?.hasWhiteRoster?.()){poses();if(walker.active&&(sessionKind==='formal'&&!state.docked&&!walker.isTerminal?.()||whiteVisualMoving&&walker.isWhiteTerminal?.()&&walker.actor?.frame==='white'))walker.followActorCamera?.();}try{if(playing&&now-lastInput>200&&Math.floor(now/500)!==Math.floor((now-dt*1000)/500))renderer.shadowMap.needsUpdate=true;draw38(cam);queueFastFence();submittedTrackCut38();submittedGuide44();markResizeFrame();markPhotoFrame();}catch(e){if(run38?.cutPending)clearTrackCut38(e.message||'换面渲染失败，可重试');if(run38?.guideHold)failGuide44(e.message||'关键画面渲染失败');if(bootStatus.resizePending)resizeFailure(viewportRevision,e);console.error(e);return}frames++;sampleAdaptiveMovingFrame(performance.now(),moving);if(now-lastFPS>1500){fps=Math.round(frames*1000/(now-lastFPS));frames=0;lastFPS=now;$('perf').textContent='当前 '+fps+' FPS（设备实测） · '+st.filter(v=>v.loaded).length+'/6 站 · '+ renderer.info.render.calls+' draws';}
 if(now>nextHUD){refresh();nextHUD=now+250}}
+if(stream48&&!(navigator.connection?.saveData||navigator.deviceMemory<=2)){
+ const lookAhead=()=>{if(!parked48&&!document.hidden&&!building48&&!run38&&!playing&&selected===1)stream48.warm(2)};
+ if(window.requestIdleCallback)requestIdleCallback(lookAhead,{timeout:2800});else setTimeout(lookAhead,1800);
+}
 try{if(window.ep07?.ready&&window.parent!==window)window.parent.OWStudio?.refresh?.();}catch(_){}
 requestAnimationFrame(frame);
-})().catch(e=>{console.error(e);let el=document.getElementById('loading');if(el)el.textContent='场景启动失败：'+e.message});
+})().catch(e=>{console.error(e);if(window.EP07BootStatus){window.EP07BootStatus.error=e.message;window.EP07BootStatus.phase='error'}let el=document.getElementById('loading');if(el)el.textContent='场景启动失败：'+e.message});

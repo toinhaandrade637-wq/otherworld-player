@@ -1,366 +1,9 @@
 /* EP07 — six harbours / twelve exterior faces. Local Y up, metres; landing 0,0,20. */
 (function(){'use strict';
-window.buildIsland=function(ctx,stationId,face){
-const T=ctx.THREE||window.THREE,s=Number(stationId),B=face==='B',f=B?'B':'A',g=new T.Group();g.name='island'+s+f;if(!T||s<1||s>6)throw Error('Invalid island');
-let seed=(s*13371+(B?72183:24859))>>>0;const R=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},rr=(a,b)=>a+(b-a)*R(),cl=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
-const cache=ctx.__islandMats||(ctx.__islandMats={});
-// V45: local captured diffuse and linear displacement/roughness. Only two
-// CC0 surfaces requested when station 2 is built; no global prefetch or
-// runtime external service. Texture identities remain stable after loading,
-// so a cached low-power material cannot continue drawing the empty map.
-function capturedV45(kind){
- if(!globalThis.document||typeof Image==='undefined')return null;
- const key='v45Captured:'+kind;if(cache[key])return cache[key];
- let state={kind,ready:{value:0},reliefReady:{value:0},loaded:[],errors:[]};
- const source=kind==='lime'?'white_plaster_rough_01':'cobblestone_pavement';
- for(const [channel,pixel,colorSpace,ready] of [
- ['color',[255,255,255,255],T.SRGBColorSpace,state.ready],
- ['relief',[128,230,128,255],T.NoColorSpace,state.reliefReady]]){
-  // Immutable WebGL2 storage must be allocated at the final photo size.
-  // The 512px canvas remains the source both before and after decoding.
-  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
-  const cx=canvas.getContext('2d');cx.fillStyle='rgb('+pixel.slice(0,3).join(',')+')';cx.fillRect(0,0,512,512);
-  const t=new T.CanvasTexture(canvas);t.name='EP07 V45 captured '+kind+' '+channel;t.colorSpace=colorSpace;
-  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;state[channel]=t;
-  const img=new Image();img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==512){state.errors.push(channel);console.warn('EP07 captured texture unexpected size '+kind+' '+channel);return;}cx.drawImage(img,0,0,512,512);t.needsUpdate=true;ready.value=1;state.loaded.push(channel);};
-  img.onerror=()=>{state.errors.push(channel);console.warn('EP07 local captured '+kind+' '+channel+' fallback');};
-  img.src='textures/v45/'+source+'_'+channel+'.webp';
- }
- cache[key]=state;const stats=window.EP07V45CoastPhotos||(window.EP07V45CoastPhotos={});stats[kind]=state;return state;
-}
-// V46 captured S1 coastal material: fixed-size source textures, no external
-// fetch or redistribution of Megascans source assets. The two CC0 captures
-// are physically sampled at 20 m and 2 m; their own AO/roughness/displacement
-// channels control crevice response rather than decoratively painted shadows.
-function capturedV46(){
- if(!globalThis.document||typeof Image==='undefined')return null;
- const key='v46S1Captured';if(cache[key])return cache[key];
- const state={loaded:[],errors:[],ready:{value:0},reliefReady:{value:0}};const reliefJobs=[];
- state.loadRelief=()=>{while(reliefJobs.length)reliefJobs.shift()()};
- for(const kind of ['aerial_shore','wave_cut_slate'])for(const channel of ['color','relief']){
-  const id=kind+'_'+channel,linear=channel==='relief';
-  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
-  const cx=canvas.getContext('2d');cx.fillStyle=linear?'rgb(128,230,255)':'rgb(144,135,117)';cx.fillRect(0,0,512,512);
-  const t=new T.CanvasTexture(canvas);t.name='EP07 S1 photo '+id;t.colorSpace=linear?T.NoColorSpace:T.SRGBColorSpace;
-  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;state[id]=t;
-  const img=new Image();
-  img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==512){state.errors.push(id);return;}cx.globalCompositeOperation='copy';cx.drawImage(img,0,0);t.needsUpdate=true;state.loaded.push(id);
-   state.ready.value=Number(state.loaded.includes('aerial_shore_color')&&state.loaded.includes('wave_cut_slate_color'));
-   state.reliefReady.value=Number(state.loaded.includes('aerial_shore_relief')&&state.loaded.includes('wave_cut_slate_relief'));
-  };
-  img.onerror=()=>{state.errors.push(id);console.warn('EP07 S1 photo fallback: '+id);};
-  const decode=()=>{img.src='textures/v46/'+id+'.webp';};if(linear)reliefJobs.push(decode);else decode();
- }
- // Same photo cache used by both physical faces. Shape alone supplies their
- // difference; the material does not switch identity when the camera flips.
- state.apply=(sh,p,n,native)=>{
-  // In Lambert, map_fragment precedes color_fragment. Inserting the
-  // captured albedo before color_fragment would multiply the lithology
-  // vertex colour a SECOND time, making the lightweight cliff mud-dark.
-  // Native already runs after color_fragment, and remains byte-identical.
-  const src=native?'roughnessFactor=mix(roughnessFactor,clamp(.69+.26*mix(v41Far.a,v41Near.a,v41Detail),.70,.96),v41Rock*.82);':'#include <color_fragment>';
-  if(!sh.fragmentShader.includes(src))throw Error('EP07 V46 S1 shader hook changed');
-  sh.uniforms.s1Aerial46={value:state.aerial_shore_color};sh.uniforms.s1Slate46={value:state.wave_cut_slate_color};sh.uniforms.s1Ready46=state.ready;
-  if(native){state.loadRelief();sh.uniforms.s1AerialDetail46={value:state.aerial_shore_relief};sh.uniforms.s1SlateDetail46={value:state.wave_cut_slate_relief};sh.uniforms.s1ReliefReady46=state.reliefReady;}
-  const hdr=`
-  uniform sampler2D s1Aerial46,s1Slate46;uniform float s1Ready46;
-  ${native?'uniform sampler2D s1AerialDetail46,s1SlateDetail46;uniform float s1ReliefReady46;':''}
-  vec4 s1Tri46(sampler2D samp,vec3 p,vec3 w,float scale){
-    return texture2D(samp,p.zy*scale+vec2(.137,.291))*w.x+texture2D(samp,p.xz*scale+vec2(.331,.177))*w.y+texture2D(samp,p.xy*scale+vec2(.719,.092))*w.z;
-  }
-  `;
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+hdr).replace(src,src+`
-  vec3 s1P46=${p},s1N46=normalize(${n});
-  vec3 s1W46=pow(abs(s1N46),vec3(4.));s1W46/=max(dot(s1W46,vec3(1.)),.0001);
-  float s1Steep46=1.-smoothstep(.47,.83,abs(s1N46.y));
-  float s1Domain46=max(smoothstep(36.,78.,s1P46.z),smoothstep(27.,42.,abs(s1P46.x))*smoothstep(22.,40.,s1P46.z));
-  float s1Low46=smoothstep(-.55,.35,s1P46.y);
-  float s1Weight46=max(.41*s1Low46,s1Domain46)*s1Ready46;
-  vec4 s1A46=s1Tri46(s1Aerial46,s1P46,s1W46,.05),s1S46=s1Tri46(s1Slate46,s1P46,s1W46,.5);
-  float s1L46=dot(s1A46.rgb,vec3(.2126,.7152,.0722));
-  float s1SL46=dot(s1S46.rgb,vec3(.2126,.7152,.0722));
-  // Captures are dark wet rocks under their original source conditions.
-  // Author local lithologies and transfer captured reflectance variation;
-  // do not make the entire headland brown-black because its source differs.
-  float s1Coarse46=clamp(pow(max(.012,s1L46)/.0554,${native?'.75':'.60'}),${native?'.53,1.75':'.67,1.55'});
-  float s1Fine46=clamp(pow(max(.012,s1SL46)/.052,.65),.68,1.47);
-  float s1Oxide46=smoothstep(1.20,1.86,s1A46.r/max(.014,s1A46.g));
-  vec3 s1Stone46=mix(${native?'vec3(.20,.226,.218),vec3(.29,.253,.204),s1Oxide46':'vec3(.245,.270,.260),vec3(.310,.275,.225),s1Oxide46*.61'});
-  s1Stone46*=s1Coarse46*mix(1.,s1Fine46,.76);
-  float s1Base46=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
-  float s1Soil46=smoothstep(.53,.92,abs(s1N46.y))*smoothstep(.52,1.27,s1Coarse46);
-  float s1Green46=clamp((diffuseColor.g-diffuseColor.r)*8.+.38,0.,1.);
-  float s1Cover46=${native?'clamp(s1Soil46*(.42+.52*s1Green46),0.,.84)*(1.-s1Steep46*.65)':'clamp(s1Soil46*(.37+.49*s1Green46),0.,.77)*(1.-s1Steep46*.70)*mix(1.,.72,smoothstep(89.,99.,s1P46.z)*smoothstep(12.,19.,s1P46.y))'};
-  vec3 s1Grass46=mix(${native?'vec3(.205,.199,.15),vec3(.119,.173,.089)':'vec3(.238,.231,.178),vec3(.149,.199,.103)'},s1Green46)*s1Coarse46*mix(1.,s1Fine46,.48);
-  vec3 s1Photo46=mix(s1Stone46,s1Grass46,s1Cover46);
-  s1Photo46*=mix(.79,1.,mix(s1A46.a,s1S46.a,s1Steep46));
-  s1Photo46*=clamp(${native?'.81+.52*s1Base46/.2,.83,1.28':'.94+.31*s1Base46/.2,.94,1.22'});
-  s1Photo46*=mix(.82,1.,smoothstep(.0,2.0,s1P46.y));
-  vec3 s1LowPhoto46=diffuseColor.rgb*mix(.68,1.37,clamp(${native?'(s1Coarse46-.53)/1.22':'(s1Coarse46-.67)/.88'},0.,1.))*mix(1.,s1Fine46,.69);
-  s1Photo46=mix(s1LowPhoto46,s1Photo46,s1Domain46);
-  diffuseColor.rgb=mix(diffuseColor.rgb,s1Photo46,.92*s1Weight46);
-  ${native?`vec3 s1AD46=s1Tri46(s1AerialDetail46,s1P46,s1W46,.05).rgb,s1SD46=s1Tri46(s1SlateDetail46,s1P46,s1W46,.5).rgb;
-  vec3 s1D46=mix(s1AD46,s1SD46,s1Steep46);
-  float s1H46=s1Weight46*s1ReliefReady46*mix(.11,.035,s1Steep46)*(s1D46.r-.5);
-  roughnessFactor=mix(roughnessFactor,clamp(s1D46.g,.63,.96),s1Weight46*s1ReliefReady46*.88);`:''}
-  `);
-  if(native)sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-    vec3 s1Q046=dFdx(-vViewPosition),s1Q146=dFdy(-vViewPosition),s1R146=cross(s1Q146,normal),s1R246=cross(normal,s1Q046);
-    float s1Den46=dot(s1Q046,s1R146);
-    normal=normalize(max(abs(s1Den46),1.e-8)*normal-sign(s1Den46)*(dFdx(s1H46)*s1R146+dFdy(s1H46)*s1R246));`);
- };
- cache[key]=state;window.EP07S1SurfaceV46=state;return state;
-}
-// Shader field from the actual surveyed cottage outlines. A modest static
-// near-contact occlusion term only attenuates the area immediately next to
-// fixed walls. It is not a fake cast shadow nor attached to a moving object.
-function cottageContactGL45(){
- return 'float nearWall=999.;'+village2.map(([x,z,w,d])=>'nearWall=min(nearWall,length(max(abs(gp-vec2('+x.toFixed(4)+','+z.toFixed(4)+'))-vec2('+(w*.5).toFixed(4)+','+(d*.5).toFixed(4)+'),vec2(0.))));').join('')+'float contact45=(1.-smoothstep(.07,1.10,nearWall));';
-}
-
-function tex(kind){if(!globalThis.document)return null;const c=document.createElement('canvas'),N=kind==='rock'?256:128;c.width=c.height=N;const x=c.getContext('2d');if(!x)return null;let im=x.createImageData(N,N),a=im.data,n=2194;const r=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(i+j*N)*4,v=205+r()*27+17*Math.sin(i*.12+j*.21)*Math.sin(j*.063);if(kind==='rock'){let p=noise2(i*.057,j*.057),q=noise2(i*.155,j*.195),s=noise2(i*.45,j*.49);v=178+p*55+(q-.5)*48+(s-.5)*33+r()*13;let fault=Math.abs(noise2(i*.078+j*.023,j*.135)-.48);if(fault<.038)v-=20*(1-fault/.038);}if(kind==='wood'){v+=11*Math.sin(i*2.1)+8*Math.sin(i*.71);if(i%21<2)v-=38;}if(kind==='stone'){let row=Math.floor(j/22);if(j%22<2||((i+(row%2)*15)%31)<2)v-=32;else v+=Math.sin(row*11.9+Math.floor(i/31)*4.7)*10;}if(kind==='metal'){if((Math.floor(i/7)*31+Math.floor(j/9)*17)%29===1)v-=24;v+=5*Math.sin(i*.8);}if(kind==='roof'&&j%17<2)v-=35;a[k]=a[k+1]=a[k+2]=cl(v,0,255);a[k+3]=255;}x.putImageData(im,0,0);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;}
+// Pure deterministic terrain evaluation. No DOM, scene, actor or shared game state.
+window.EP07Terrain48=function(T,s,B){
+ const cl=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
 function noise2(x,z){let i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const hash=(a,b)=>{let n=(Math.imul(a,374761393)+Math.imul(b,668265263))|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v);}
-function M(n,col,type,rough=.9,metal=0){if(cache[n])return cache[n];let map=type?(cache['tex:'+type]||(cache['tex:'+type]=tex(type))):null;let p={color:col,roughness:rough,metalness:metal};if(map)p.map=map;return cache[n]=new T.MeshStandardMaterial(p);}
-const m={stone:M('stone',0x778785,'stone'),rock:M('rock',0x4b5351),basalt:M('basalt',0x384544),lighter:M('lighter',0x747d73),wet:M('wet',0x687b7c,'stone',.55,.04),concrete:M('concrete',0x8e9691,'stone'),wood:M('wood',0x9a8d76,'wood'),darkwood:M('darkwood',0x6b6a59,'wood'),lightwood:M('lightwood',0xb3a286,'wood'),plaster:M('plaster',0xc6cec2,'stone'),roof:M('roof',0x536366,'roof'),rustRoof:M('rustRoof',0x875f50,'roof'),iron:M('iron',0x819a9b,'metal',.67,.20),steel:M('steel',0xa7b4b6,'metal',.62,.25),rust:M('rust',0x825e4b,'metal',.87,.12),black:M('black',0x1d2c2b),glass:M('glass',0x6d8284,null,.22,.15),frame:M('frame',0x87948b,'wood'),lit:M('lit',0xbca473,null,.57),red:M('red',0xa24f42,'metal',.66,.24),rope:M('rope',0xaba184,'wood'),warm:M('warm',0xe2d2a4),rubber:M('rubber',0x263131)};
-let suppressInstances=false,factoryFlow=null,cargoDemo=null,netWashDemo=null,netWashParams=null;
-// V11 marine surface pass, restricted to the existing station 4/6 civil
-// and steel assets. Per island one small generated *world-metre* wet/salt/
-// rust mask, derived from ACTUAL installed column points and shore edges.
-// No new geometric decorations, textures of scenery, collider or path.
-const portFinishes=new Map(),portFootings=[],portRunoff=[],portMaskUniform={value:null};
-function portFinish(kind,hex,name=''){
- const key=kind+':'+hex+':'+name;if(portFinishes.has(key))return portFinishes.get(key);
- const metal=['head','cast'].includes(kind),isWarehouse=kind==='warehouse',isSlab=kind==='slab'||isWarehouse,isStone=kind==='masonry'||kind==='footing'||kind==='saltBlock',isConcrete=isSlab||isStone||kind==='joint',isCoat=kind==='coat'||kind==='wall';
- const mat=new T.MeshStandardMaterial({name:name||'EP07.V11 port '+kind,color:hex,roughness:isConcrete?.82:kind==='head'?.34:isCoat?.64:.78,metalness:metal?.70:isCoat?.035:.015});
- mat.userData={ep07PBR:'portWeatherFinish',ep07Texture:'portWeatherFinish',physicalTile:true,portFinishKind:kind};
- if(s===4&&kind==='slab')window.EP07FastDetailV42?.register(mat,'s4Slab',{mask:portMaskUniform});
- mat.onBeforeCompile=sh=>{
-  sh.uniforms.epPFMask=portMaskUniform;
-  const v42Aggregate=s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?.map(T);if(v42Aggregate)sh.uniforms.v42Aggregate={value:v42Aggregate};
-  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
-   varying vec3 vPFL;varying vec3 vPFN;varying vec3 vPFPiece;varying vec3 vPFScale;varying float vPFInst;`)
-   .replace('#include <begin_vertex>',`#include <begin_vertex>
-   vec4 pfP=vec4(position,1.);vec3 pfN=normal;vPFScale=vec3(1.);vPFInst=0.;
-   #ifdef USE_INSTANCING
-     pfP=instanceMatrix*pfP;pfN=mat3(instanceMatrix)*pfN;
-     vPFScale=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vPFInst=1.;
-   #endif
-   vPFL=pfP.xyz;vPFN=normalize(pfN);vPFPiece=position;`);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-   varying vec3 vPFL;varying vec3 vPFN;varying vec3 vPFPiece;varying vec3 vPFScale;varying float vPFInst;uniform sampler2D epPFMask;
-   ${s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?'uniform sampler2D v42Aggregate;':''}
-   float pfHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-   float pfNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pfHash(i),pfHash(i+vec2(1.,0.)),f.x),mix(pfHash(i+vec2(0.,1.)),pfHash(i+vec2(1.,1.)),f.x),f.y);}
-  `);
-  const colorCode=`
-   vec3 pfN=abs(normalize(vPFN));
-   vec2 pfUV=pfN.y>pfN.x&&pfN.y>pfN.z?vPFL.xz:pfN.z>pfN.x?vPFL.xy:vPFL.zy;
-   vec2 pfMaskUV=clamp(vec2((vPFL.x+72.)/144.,(vPFL.z+2.)/94.),vec2(0.),vec2(1.));
-   vec4 pfSample=texture2D(epPFMask,pfMaskUV);
-   vec3 pfMask=pfSample.rgb*vPFInst;
-   float pfPixel=max(length(dFdx(pfUV)),length(dFdy(pfUV)));
-   float pfMicroVis=1.-smoothstep(.015,.075,pfPixel),pfMesoVis=1.-smoothstep(.12,.65,pfPixel);
-   float pfBroad=pfNoise(pfUV*.095+vec2(14.2,7.1)),pfMid=pfNoise(pfUV*1.73+11.),pfGrain=mix(.5,pfNoise(pfUV*22.7+2.),pfMicroVis),pfPore=mix(.5,pfNoise(pfUV*54.1+27.),pfMicroVis);
-   float pfFlow=mix(.5,pfNoise(vec2(pfUV.x*10.5,pfUV.y*.30)+6.7),pfMesoVis);
-   float pfWet=0.,pfOx=0.,pfBare=0.,pfSalt=0.,pfHeight=0.,pfShade=1.,pfR=roughness,pfM=metalness;
-   ${isConcrete?`
-     ${isWarehouse?`
-     // Interior power-floated concrete: no shore splash/rock photo, no
-     // artificial thickness or collider. Millimetre saw-cuts with derivative
-     // antialiasing, fine aggregate and trowel modulation in physical metres.
-     float pfCutX=abs(fract((vPFL.x+.37)/4.65+.5)-.5)*4.65;
-     float pfCutZ=abs(fract((vPFL.z-59.14)/3.89+.5)-.5)*3.89;
-     float pfCutD=min(pfCutX,pfCutZ),pfAA=max(.002,pfPixel*.65);
-     float pfCut=(1.-smoothstep(.002-pfAA,.006+pfAA,pfCutD))*pfMesoVis;
-     float pfTrowel=pfNoise(vec2(pfUV.x*1.15,pfUV.y*.28)+9.2);
-     float pfPoreMark=smoothstep(.77,.96,pfPore)*pfMicroVis;
-     float pfEdgeDust=pow(smoothstep(.53,.93,pfBroad),2.)*.12;
-     pfShade=.96+.10*(pfBroad-.5)+.065*(pfMid-.5)+.045*(pfTrowel-.5)+.045*(pfGrain-.5)-.05*pfPoreMark-pfEdgeDust-.18*pfCut;
-     pfHeight=.00032*(pfGrain-.5)+.00045*(pfMid-.5)-.00065*pfPoreMark-.0008*pfCut;
-     pfR=clamp(.72+.09*(pfMid-.5)+.08*pfEdgeDust+.055*pfPoreMark+.08*pfCut,.64,.85);pfM=0.;
-     diffuseColor.rgb*=pfShade;
-     `:`
-     // Pour variation and aggregate distribution are continuous, not a
-     // repeated square paving texture. Actual geometric joint lines remain.
-     float pfClose=1.-smoothstep(.10,.75,abs(vPFL.y));
-     pfWet=clamp(.16+.71*pfMask.r+.16*pfBroad+.08*pfMid,0.,.90);
-     ${isStone?`float line=${(B?-2.45:-1.25).toFixed(2)}+.09*(pfFlow-.5);float toe=1.-smoothstep(line-.12,line+.42,vPFL.y);pfWet=clamp(.14+.62*toe+.22*pfMask.r+.09*pfMid,0.,.92);pfSalt=(1.-smoothstep(.06,.42,abs(vPFL.y-line-.16)))*smoothstep(.27,.72,pfFlow);pfSalt=max(pfSalt,.42*pfMask.b);`:`pfSalt=pfMask.b*(1.-pfWet*.66)*(.37+.63*pfMid);`}
-     pfOx=pfMask.g*(.34+.66*pfFlow)*pfClose;
-     float pore=smoothstep(.69,.91,pfPore);
-     pfShade=(.89+.17*(pfBroad-.5)+.15*(pfMid-.5)+.11*(pfGrain-.5)-.09*pore)*(1.-.38*pfWet);
-     pfHeight=.0014*(pfGrain-.5)+.0025*(pfMid-.5)-.0020*pore;
-     pfR=clamp(.86-.37*pfWet+.10*pore+.08*pfSalt,.41,.97);pfM=.0;
-     vec3 pfb=diffuseColor.rgb*pfShade;
-     ${kind==='slab'?`
-     // Dry aggregate has a slightly warmer intrinsic mineral tint than
-     // adjacent blue-gray structural paint. Wetness suppresses that lift.
-     pfb*=mix(vec3(1.),vec3(1.055,1.015,.94),(1.-pfWet)*.65);
-     `:''}
-     pfb=mix(pfb,vec3(.28,.29,.255),min(.43,pfSalt*.55));pfb=mix(pfb,vec3(.105,.063,.039),pfOx*.52);
-     ${s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?`
-       // Captured rock aggregate, subordinate to the actual port wet/oxide mask.
-       vec4 pf42Rock=texture2D(v42Aggregate,pfUV*2.3+vec2(.23,.63));
-       float pf42L=dot(pf42Rock.rgb,vec3(.2126,.7152,.0722));
-       float pf42Grain=clamp(.63+.53*pow(max(.015,pf42L)/.085,.70),.55,1.55);
-       float pf42Patch=smoothstep(.24,.78,pfBroad),pf42Dry=1.-pfWet;
-       vec3 pf42C=mix(vec3(.245,.27,.27),vec3(.34,.30,.23),pf42Patch*.55);
-       pf42C*=pf42Grain*(.67+.33*pf42Dry);
-       pfb=mix(pfb,pf42C,.40+.23*pfMesoVis);
-       pfHeight+=.008*(pf42L-.10)*pfMesoVis;
-       pfR=mix(pfR,clamp(.69+.26*pf42Rock.a-.25*pfWet,.46,.96),.40);
-     `:''}
-     diffuseColor.rgb=pfb;
-     `}
-   `:`
-     // True member edge distance in *physical metres*. Only a box's
-     // second closest face-distance can mark an exposed corner edge.
-     vec3 pfDist=(vec3(.5)-abs(vPFPiece))*vPFScale;
-     float pfEdgeD=max(min(pfDist.x,pfDist.y),min(max(pfDist.x,pfDist.y),pfDist.z));
-     float pfIsBox=step(max(max(abs(vPFPiece.x),abs(vPFPiece.y)),abs(vPFPiece.z)),.503);
-     float pfEdge=(1.-smoothstep(.002,.015,pfEdgeD))*pfIsBox*pfMicroVis;
-     float pfBase=ePFFake;
-     `}
-  `.replace('float pfBase=ePFFake;',`
-     float pfBase=(1.-smoothstep(.28,1.50,vPFL.y))*vPFInst;
-     float pfRun=smoothstep(.42,.84,pfFlow)*smoothstep(.24,.77,pfMid);
-     float pfChip=smoothstep(.59,.86,pfGrain)*pfMicroVis;
-     ${kind==='head'?`
-       // Running rail top is bare bright steel, sides carry adherent oxide.
-       float top=step(.635,vPFN.y);
-       pfOx=clamp((1.-top)*(.48*pfRun+.19*pfBroad)+.12*pfBase,0.,.82);
-       pfBare=top*.85+(1.-top)*pfEdge*.28;pfWet=.15+.14*pfBase;
-       pfShade=.89+.11*(pfBroad-.5)+.056*(pfGrain-.5);
-       pfR=clamp(mix(.67,.30,top)+.14*pfOx-.10*pfWet,.26,.87);pfM=mix(.60,.87,top)*(1.-pfOx*.93);
-     `:isCoat?`
-       pfOx=clamp(.36*pfBase*(.45+.55*pfFlow)+.39*pfRun+.30*pfEdge*(.32+.68*pfBroad)+.18*pfMask.g,0.,.91);
-       pfBare=clamp(pfEdge*(.22+.62*pfChip)*(1.-pfOx)+.11*pfChip*smoothstep(.55,.80,pfMid),0.,.75);
-       pfWet=clamp(.24*pfRun+.31*pfBase+.14*pfMask.r,0.,.73);
-       pfShade=(.91+.12*(pfBroad-.5)+.10*(pfMid-.5)+.08*(pfGrain-.5))*(1.-.18*pfWet);
-       pfR=clamp(.68+.15*pfOx-.27*pfBare-.13*pfWet,.30,.94);pfM=mix(.025,.76,pfBare)*(1.-pfOx*.85);
-     `:`
-       pfOx=clamp(${kind==='oxide'?'.55':'.22'}+.28*pfBase+.37*pfRun,0.,.92);
-       pfBare=pfEdge*.24*(1.-pfOx);pfWet=.18+.23*pfBase;
-       pfShade=.92+.17*(pfBroad-.5)+.09*(pfGrain-.5)-.13*pfWet;
-       pfR=clamp(.68+.22*pfOx-.21*pfBare-.09*pfWet,.37,.98);pfM=mix(metalness,.68,pfBare)*(1.-pfOx*.88);
-     `}
-     pfSalt=pfBase*(1.-pfWet*.45)*pfRun*.30;
-     pfHeight=.0011*(pfGrain-.5)+.0022*pfOx*(pfMid-.5)-.0010*pfEdge;
-     vec3 pfb=diffuseColor.rgb*pfShade;
-     ${kind==='coat'?`
-     // Gray-blue intact paint has its own intrinsic color. Do not tint
-     // rust/salt/chips, which are applied separately below.
-     pfb*=mix(vec3(1.),vec3(.92,1.025,1.12),(1.-pfOx)*.67);
-     `:''}
-     pfb=mix(pfb,vec3(.175,.088,.044)*(.78+.36*pfMid),pfOx*.68);
-     // Exposed conductor at existing actual edges reflects more than
-     // oxide/paint. pfBare and the corresponding metalness remain bounded.
-     pfb=mix(pfb,vec3(.38,.41,.42),pfBare*.72);
-     pfb=mix(pfb,vec3(.28,.29,.265),pfSalt*.49);
-     diffuseColor.rgb=pfb;
-  `);
-  const s6Civil=s===6&&isSlab?`
-   // Exact inherited surfaces, not new painted paths. The alpha mask is
-   // accumulated from actual mobile cart hub contacts and is deliberately
-   // suppressed on vertical faces. Slight load-polish, not black skid marks.
-   float s6Top=smoothstep(.78,.98,vPFN.y);
-   float s6Tyre=pfSample.a*s6Top;
-   float s6Bay=pfNoise(pfUV*vec2(.30,.19)+vec2(7.2,12.6));
-   // Fine exposed aggregate / windblown stone dust partly erased by traffic.
-   // Low-frequency concrete tone and existing fine grain are differentiated.
-   float s6Mineral=(.94+.20*(s6Bay-.5)+.06*(pfMid-.5));
-   float s6Grain=smoothstep(.55,.86,pfGrain)*pfMicroVis;
-   float s6Dry=1.-pfWet;
-   diffuseColor.rgb*=mix(vec3(1.),vec3(1.10,1.055,.94),s6Top*s6Dry*.62);
-   diffuseColor.rgb*=1.+s6Top*(s6Mineral-1.+.12*s6Grain-.10*s6Tyre);
-   pfR=clamp(pfR+s6Top*(.07*s6Grain-.10*s6Tyre+.025*(s6Bay-.5)),.44,.98);
-   pfHeight+=s6Top*(.00045*s6Grain-.0003*s6Tyre);
-  `:''; 
-  sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',colorCode+s6Civil)
-   .replace('#include <roughnessmap_fragment>','float roughnessFactor=pfR;')
-   .replace('#include <metalnessmap_fragment>','float metalnessFactor=pfM;')
-   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-     vec3 pfPos=-vViewPosition,pfA=cross(dFdy(pfPos),normal),pfB=cross(normal,dFdx(pfPos));float pfDet=dot(dFdx(pfPos),pfA);
-     vec3 pfGrad=sign(pfDet)*(dFdx(pfHeight)*pfA+dFdy(pfHeight)*pfB);
-     normal=normalize(max(abs(pfDet),.000001)*normal-pfGrad);`);
- };
- mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind+(s===6&&isSlab?'_S6RealCivilV17':s===4&&isSlab&&window.EP07V41CoastalMaterial?'_S4CaptureV42':''));
- portFinishes.set(key,mat);return mat;
-}
-function portPaving(){return portFinish('slab',s===6?0x82837a:s===4?0x94928b:0x7c7e78,'EP07 V11 wet worn working concrete');}
-function portMasonry(){return portFinish('masonry',0x65736d,'EP07 V11 marine masonry and slab edge');}
-function finishPortMask(){
- if(!portFinishes.size)return;
- const dedup=new Set(),foot=[],tmpP=new T.Vector3(),tmpQ=new T.Quaternion(),tmpS=new T.Vector3(),tmpUp=new T.Vector3();
- const accept=(x,z,r)=>{let k=Math.round(x*4)+':'+Math.round(z*4);if(dedup.has(k))return;dedup.add(k);foot.push([x,z,r]);};
- for(let [x,z,r] of portFootings)accept(x,z,r);
- // Existing instanced steel columns: infer actual low bearing points from
- // their transforms, not by drawing imaginary footprints across the floor.
- for(const b of batches.values())if(['coat','cast'].includes(b.mat.userData?.portFinishKind))for(const m4 of b.matrices){
-   m4.decompose(tmpP,tmpQ,tmpS);tmpUp.set(0,1,0).applyQuaternion(tmpQ);
-   if(Math.abs(tmpUp.y)<.985||tmpS.y<1.8||Math.max(tmpS.x,tmpS.z)>1.55||tmpP.y-tmpS.y*.5>.95||tmpP.z<18)continue;
-   accept(tmpP.x,tmpP.z,Math.max(.42,.35+.55*Math.max(tmpS.x,tmpS.z)));
- }
- const NX=512,NZ=320,data=new Uint8Array(NX*NZ*4),wet=new Float32Array(NX*NZ),ox=new Float32Array(NX*NZ),salt=new Float32Array(NX*NZ),traffic=new Float32Array(NX*NZ);
- const sx=B?-1:1;
- for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
-   const X=-72+144*(i+.5)/NX,Z=-2+94*(j+.5)/NZ,idx=j*NX+i;
-   const n=noise2(X*.099+15,Z*.12+7),n1=noise2(X*.37+31,Z*.26+6),front=(1-smooth(20.15,24.4,Z))*smooth(18.8,20.0,Z)*(1-smooth(53,60,Math.abs(X)));
-   let pier=0;if(s===6){const xx=Math.abs(X-sx*50),run=smooth(6,7,Z)*(1-smooth(32,34,Z));pier=(1-smooth(.15,1.70,Math.abs(xx-5.15)))*run;const nose=(1-smooth(6.5,9.2,Z))*(1-smooth(4.6,5.25,xx))*smooth(5.9,6.4,Z);pier=Math.max(pier,nose);}
-   const edge=Math.max(front,pier),puddle=smooth(.49,.78,n)*smooth(.23,.79,n1);
-   wet[idx]=cl(.065+.53*edge*(.52+.48*n1)+.36*puddle,0,.90);
-   salt[idx]=cl(edge*(1-wet[idx]*.75)*(.38+.62*n1),0,.88);
- }
- for(const [X,Z,R] of foot){
-   let rad=Math.max(1.1,R*2.8),i0=cl(Math.floor((X-rad+72)/144*NX),0,NX-1),i1=cl(Math.ceil((X+rad+72)/144*NX),0,NX-1),j0=cl(Math.floor((Z-rad-1+2)/94*NZ),0,NZ-1),j1=cl(Math.ceil((Z+rad+2)/94*NZ),0,NZ-1);
-   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
-     let x=-72+144*(i+.5)/NX,z=-2+94*(j+.5)/NZ,k=j*NX+i,noise=noise2(x*1.5+2,z*1.5+5);
-     let d=Math.hypot(x-X,(z-Z+.18)*.78),rim=(1-smooth(R*.40,rad,d))*(.56+.44*noise);
-     wet[k]=cl(Math.max(wet[k],.065+.86*rim),0,.94);ox[k]=Math.max(ox[k],rim*.82);salt[k]=Math.max(salt[k],.18*rim*(1-wet[k]));
-   }
- }
- // Receiving canopy downpipes already discharge onto real small splash pads.
- // Short diffuse wet fans follow their actual outfall along local -Z; no
- // new grooves/raised puddles or mystery pipe outlet. The roof covers hall apron.
- if(s===6){
-  for(let [X,Z] of portRunoff)for(let j=Math.max(0,Math.floor((Z-1.7+2)/94*NZ));j<Math.min(NZ,Math.ceil((Z+.5+2)/94*NZ));j++)for(let i=Math.max(0,Math.floor((X-.9+72)/144*NX));i<Math.min(NX,Math.ceil((X+.9+72)/144*NX));i++){
-   let x=-72+144*(i+.5)/NX,z=-2+94*(j+.5)/NZ,k=j*NX+i,spread=.24+.24*cl(Z-z,0,1.5);
-   let q=(1-smooth(.04,spread,Math.abs(x-X)))*smooth(Z-1.60,Z-.65,z)*(1-smooth(Z+.10,Z+.35,z));
-   wet[k]=Math.max(wet[k],.08+.67*q*(.70+.30*noise2(x*1.2,z*1.7)));
-  }
-  // Derive actual tracks from the cart mechanical pose, including turn arcs.
-  // The 95mm physical wheel is narrower than a world-mask texel: integrate
-  // a soft footprint at .29m texel resolution (not a fictitious bold line).
-  const cart=cargoDemo?.mechanical,phase=cargoDemo?.timeline.find(q=>q.name==='cart_to_warehouse');
-  if(cart&&phase){const N=Math.ceil(phase.len/.08);for(let j=0;j<=N;j++){
-   let {pos,yaw}=cart.poseCart(phase.len*j/N);
-   for(let dx of [-.68,.68])for(let dz of [-.58,.58]){
-    let X=pos[0]+Math.cos(yaw)*dx+Math.sin(yaw)*dz,Z=pos[1]-Math.sin(yaw)*dx+Math.cos(yaw)*dz;
-    for(let iz=Math.max(0,Math.floor((Z-.35+2)/94*NZ));iz<Math.min(NZ,Math.ceil((Z+.35+2)/94*NZ));iz++)for(let ix=Math.max(0,Math.floor((X-.35+72)/144*NX));ix<Math.min(NX,Math.ceil((X+.35+72)/144*NX));ix++){
-     const x=-72+144*(ix+.5)/NX,z=-2+94*(iz+.5)/NZ,k=iz*NX+ix,d=Math.hypot(x-X,z-Z);
-     let v=(1-smooth(.045,.29,d))*(.60+.25*noise2(x*1.6+4,z*2.4));
-     traffic[k]=Math.max(traffic[k],v);
-    }
-   }
-  }}
- }
- for(let k=0;k<NX*NZ;k++){data[4*k]=Math.round(255*wet[k]);data[4*k+1]=Math.round(255*ox[k]);data[4*k+2]=Math.round(255*salt[k]);data[4*k+3]=s===6?Math.round(255*traffic[k]):255;}
- const tex=new T.DataTexture(data,NX,NZ,T.RGBAFormat);tex.colorSpace=T.NoColorSpace;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping;tex.needsUpdate=true;portMaskUniform.value=tex;
- g.userData.portWeather={actualFootings:foot.length,maskSize:[NX,NZ],bytes:data.byteLength,station:s,face:f};
-}
-
-const batches=new Map(),bx=cache.__box||(cache.__box=new T.BoxGeometry(1,1,1)),cyGeo=cache.__cylinder||(cache.__cylinder=new T.CylinderGeometry(1,1,1,10)),rocks=cache.__rocks||(cache.__rocks=[new T.IcosahedronGeometry(1,0),new T.IcosahedronGeometry(1,1),new T.DodecahedronGeometry(1,0)]);
-const v0=new T.Vector3(),v1=new T.Vector3(),quat=new T.Quaternion(),mat4=new T.Matrix4(),scale=new T.Vector3(),up=new T.Vector3(0,1,0);
-function inst(geo,mat,x,y,z,a,b,c,rotation,color){
- if(suppressInstances)return;
- // Every terrain prop is positioned once against the final surface by its own placement helper.
- v0.set(x,y,z);scale.set(a,b,c);quat.copy(rotation||new T.Quaternion());mat4.compose(v0,quat,scale);let k=geo.uuid+mat.uuid,t=batches.get(k);if(!t){t={geo,mat,matrices:[],colors:[]};batches.set(k,t);}t.matrices.push(mat4.clone());t.colors.push(color||null);}
-function box(x,y,z,a,b,c,mat,ry=0,rx=0,rz=0){inst(bx,mat,x,y,z,a,b,c,new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)));}
-function cyl(x,y,z,r,h,mat){inst(cyGeo,mat,x,y,z,r,h,r);}
-function rod(a,b,w,mat,d=w,isPipe=false){let va=new T.Vector3(...a),vb=new T.Vector3(...b),dv=vb.clone().sub(va);if(dv.length()<.00001)return;let p=va.add(vb).multiplyScalar(.5),q=new T.Quaternion().setFromUnitVectors(up,dv.clone().normalize());inst(isPipe?cyGeo:bx,mat,p.x,p.y,p.z,w,dv.length(),d,q);}
-function beam(a,b,w,mat,d=w){rod(a,b,w,mat,d,false);}function pipe(a,b,r,mat){rod(a,b,r,mat,r,true);}
-function mesh(geo,mat,name){const o=new T.Mesh(geo,mat);o.name=name;o.receiveShadow=true;o.castShadow=true;g.add(o);return o;}
-function rock(x,y,z,a,b,c,mat=m.rock){inst(rocks[Math.floor(R()*rocks.length)],mat,x,y,z,a,b,c,new T.Quaternion().setFromEuler(new T.Euler(rr(-.4,.4),rr(0,6.28),rr(-.35,.35))));}
-// V2 terrain: independent broad terrain masses and working waterfronts; not a row of miniature conical mountains.
 const cfg=[
  {w:71,d:58,z:80,h:B?39:44,k:'fishing'},
  {w:76,d:52,z:73,h:B?24:18,k:'chalk'},
@@ -885,6 +528,7 @@ function height(x,z){terrainReliefTouched=false;let a=Math.atan2((z-cy)/d,x/w),r
  return Math.max(-.20,y);
 }
 // Cartesian UVs plus terrain-dependent colors, fixed deterministic triangulation and exact height support queries.
+function compute(){
 const seg=s===1?216:180,rings=s===1?76:48,pos=[],basePos=[],colors=[],uv=[],idx=[],Cveg=new T.Color(s===3?0x68745c:s===4?0x73796a:0x7e8d67),Crock=new T.Color(s===3?0x747971:s===4?0x696d6b:0x747670),Cshore=new T.Color(s===3?0x868779:s===4?0x7f8177:0x9b998a),Ccliff=new T.Color(s===3?0x4c5653:s===4?0x4e5251:0x52564e),Chigh1=new T.Color(0x69726d),Chalk2=new T.Color(0x8e8e7e),Moor2=new T.Color(0x79816b),Chigh3=new T.Color(0x585e5c),Chigh4=new T.Color(0x5a6060),Chigh5=new T.Color(0x77766b),Chigh6=new T.Color(0x777a70),Cvein=new T.Color(0x4e514b),co=new T.Color();
 for(let j=0;j<=rings;j++)for(let i=0;i<=seg;i++){let a=i/seg*Math.PI*2,r=j/rings,rad=shore(a),x=Math.cos(a)*w*r*rad,z=cy+Math.sin(a)*d*r*rad,y=height(x,z);pos.push(x,y,z);if(terrainReliefTouched){terrainReliefEnabled=false;basePos.push(x,height(x,z),z);terrainReliefEnabled=true;}else basePos.push(x,y,z);uv.push(x*.19,z*.19);let sx=(height(x+.70,z)-height(x-.70,z))/1.40,sz=(height(x,z+.70)-height(x,z-.70))/1.40,slope=Math.hypot(sx,sz),n=noise2(x*.14+8,z*.15),nn=noise2(x*.46,z*.59);let exposed=cl(.07+slope*.33+y/h*.12+(n-.5)*.47,0,1);if(kind==='terrace'||kind==='factory')exposed=cl(exposed+.12,0,1);if(s>1&&z>75){let pointed=(s===2&&B)||(s===3&&!B)||(s===4&&!B)||(s===5&&!B);if(pointed)exposed=cl(exposed+smooth(8,21,y)*.31*smooth(75,89,z),0,1);else exposed=cl(exposed+smooth(.42,1.12,slope)*.16*smooth(75,89,z),0,1);}if(s===1)exposed=cl(.18+smooth(.35,1.1,slope)*.54+smooth(8,23,y)*.35+(n-.5)*.35,0,1);if(r>.87)exposed=mix(exposed,1,smooth(.87,1,r));co.copy(Cveg).lerp(Crock,exposed).lerp(Ccliff,cl(slope*.11,0,.18)).lerp(Cshore,cl((1-smooth(.83,.97,r))*.07+nn*.10,0,.17));let plane=(y+.095*x-.048*z)/4.8,band=plane-Math.floor(plane);let weathering=(1-smooth(.045,.20,Math.abs(band-.18)))*smooth(.38,.82,exposed)*smooth(3,9,y);if(s===1&&y>16)weathering*=1-smooth(16,24,y)*(.40+.28*noise2(x*.18+9,z*.051+12));let fissure=smooth(.34,.60,exposed)*smooth(4,12,y),plate=noise2(x*.041+17,z*.059+9);co.lerp(Crock,fissure*smooth(.36,.67,plate)*.49);co.lerp(Ccliff,weathering*.47);if((s===3||s===5)&&z>75&&y>6){const high=smooth(6,17,y)*smooth(75,91,z),mineral=cl(.34+smooth(.45,1.25,slope)*.44+high*.26,0,.91),vein=smooth(.57,.86,noise2(x*.17+z*.055+29,z*.052+7));co.lerp(s===3?Chigh3:Chigh5,high*mineral);co.lerp(Cvein,high*vein*.29);co.lerp(Crock,high*weathering*.16);}
 if(s===5&&z>38.4&&z<67){const yard=smooth(38.4,41.5,z)*(1-smooth(64,67,z))*(1-smooth(43,49,Math.abs(x)));const gravel=noise2(x*.32+19,z*.29+11),damp=noise2(x*.11+8,z*.13+24);co.lerp(new T.Color(0x717f78),yard*(.58+.30*gravel));co.lerp(new T.Color(0x536560),yard*.37*smooth(.42,.76,damp));}
@@ -1197,6 +841,398 @@ if(s===1&&window.EP07V41CoastalMaterial){
  idx.length=0;for(let k=0;k<newIdx.length;k+=8192)idx.push(...newIdx.slice(k,k+8192));
  v41RefinementReport={baseTriangles:oldIndices.length/3,refinedTriangles:newIdx.length/3,refinedParents:v41Refined.size,sharedEdgeVertices:edges.size,minimumLocalZ:80};
 }
+
+ return {seg,rings,pos,basePos,colors,uv,idx,v41Refined,v41RefinementReport};
+}
+// Several wood finishes share a grain field. Pigment and physical UV scale remain separate.
+function paint(role,data){
+  const roof=role==='roof',flat=role==='flat'||roof,horizontal=role==='horizontal',vertical=role==='vertical';
+  for(let j=0;j<512;j++)for(let i=0;i<512;i++){
+   let u=i/512,v=j/512,U=horizontal||flat?v:u,V=horizontal||flat?u:v,n=noise2(u*12+11,v*8+27),small=noise2(u*80,v*241);
+   let boardN=roof?5:flat?8:horizontal?9:8,b=U*boardN,bn=Math.floor(b),q=b-bn,boardColor=noise2(bn*3.1+7,21),grain=noise2(q*13+.15*noise2(q*4,V*3),V*3.3+bn*7);
+   let edge=Math.min(q,1-q),seam=1-smooth(.008,.036,edge),lip=(1-smooth(.025,.07,edge))*(1-seam);
+   let endJoint=0;if(flat||horizontal){let L=V*(roof?4:1.35)+((bn%2)*.5);endJoint=(1-smooth(.003,.014,Math.abs(L-Math.round(L))))*(.75+.25*n);}
+   let weather=smooth(.52,.85,noise2(u*7+40,v*6+19)),rust=smooth(.67,.91,noise2(u*18+8,v*15+2));
+   let a0=.84+.13*boardColor+.08*grain+.07*(n-.5)+.035*(small-.5)-.29*seam-.24*endJoint+.055*lip;
+   if(roof)a0=.78+.18*boardColor+.09*noise2(u*21,v*31)-.25*seam-.26*endJoint+.08*lip;
+   if(!flat&&!horizontal&&!vertical)a0=.87+.10*grain+.035*small-.13*seam;
+   // Salt-eroded latewood and dark grain are elongated along the board.
+   const fibres=noise2(q*55+noise2(V*3,bn)*.7,V*5.5+bn*9),split=smooth(.72,.93,noise2(q*21+bn*3,V*1.8)),stain=smooth(.50,.84,noise2(q*3+bn*6,V*3.2));
+   a0=cl(a0+.12*(fibres-.5)-.13*split-.10*stain+.035*weather,.37,1.04);
+   let k=(j*512+i)*4;
+   data[k]=cl(255*(a0+.022*rust),0,255);data[k+1]=cl(255*a0,0,255);data[k+2]=cl(255*(a0-.018*rust),0,255);data[k+3]=255;
+  }
+  return data;
+}
+return {paint,cfg,w,d,cy,h,kind,village1,village2,whiteFloor,s2RearLaneZ,s2RearLaneY,s2RearLaneW,s2Gaps,wave,peak,ridge,smooth,macroBed,foldedMassField,foldedDomain,foldedErosion,faultRidge,shore,height,noise2,compute};
+};
+window.buildIsland=function(ctx,stationId,face){
+ const it=window.EP07IslandSteps48(ctx,stationId,face);let n;do{n=it.next()}while(!n.done);return n.value;
+};
+window.EP07IslandSteps48=function*(ctx,stationId,face){
+const T=ctx.THREE||window.THREE,s=Number(stationId),B=face==='B',f=B?'B':'A',g=new T.Group();g.name='island'+s+f;if(!T||s<1||s>6)throw Error('Invalid island');
+let seed=(s*13371+(B?72183:24859))>>>0;const R=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;},rr=(a,b)=>a+(b-a)*R(),cl=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
+const field48=window.EP07Terrain48(T,s,B);
+const {cfg,w,d,cy,h,kind,village1,village2,whiteFloor,s2RearLaneZ,s2RearLaneY,s2RearLaneW,s2Gaps,wave,peak,ridge,smooth,macroBed,foldedMassField,foldedDomain,foldedErosion,faultRidge,shore,height,noise2}=field48;
+const cache=ctx.__islandMats||(ctx.__islandMats={});
+// V45: local captured diffuse and linear displacement/roughness. Only two
+// CC0 surfaces requested when station 2 is built; no global prefetch or
+// runtime external service. Texture identities remain stable after loading,
+// so a cached low-power material cannot continue drawing the empty map.
+function capturedV45(kind){
+ if(!globalThis.document||typeof Image==='undefined')return null;
+ const key='v45Captured:'+kind;if(cache[key])return cache[key];
+ let state={kind,ready:{value:0},reliefReady:{value:0},loaded:[],errors:[]};
+ const source=kind==='lime'?'white_plaster_rough_01':'cobblestone_pavement';
+ for(const [channel,pixel,colorSpace,ready] of [
+ ['color',[255,255,255,255],T.SRGBColorSpace,state.ready],
+ ['relief',[128,230,128,255],T.NoColorSpace,state.reliefReady]]){
+  // Immutable WebGL2 storage must be allocated at the final photo size.
+  // The 512px canvas remains the source both before and after decoding.
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+  const cx=canvas.getContext('2d');cx.fillStyle='rgb('+pixel.slice(0,3).join(',')+')';cx.fillRect(0,0,512,512);
+  const t=new T.CanvasTexture(canvas);t.name='EP07 V45 captured '+kind+' '+channel;t.colorSpace=colorSpace;
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;state[channel]=t;
+  const img=new Image();img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==512){state.errors.push(channel);console.warn('EP07 captured texture unexpected size '+kind+' '+channel);return;}cx.drawImage(img,0,0,512,512);t.needsUpdate=true;ready.value=1;state.loaded.push(channel);};
+  img.onerror=()=>{state.errors.push(channel);console.warn('EP07 local captured '+kind+' '+channel+' fallback');};
+  img.src='textures/v45/'+source+'_'+channel+'.webp';
+ }
+ cache[key]=state;const stats=window.EP07V45CoastPhotos||(window.EP07V45CoastPhotos={});stats[kind]=state;return state;
+}
+// V46 captured S1 coastal material: fixed-size source textures, no external
+// fetch or redistribution of Megascans source assets. The two CC0 captures
+// are physically sampled at 20 m and 2 m; their own AO/roughness/displacement
+// channels control crevice response rather than decoratively painted shadows.
+function capturedV46(){
+ if(!globalThis.document||typeof Image==='undefined')return null;
+ const key='v46S1Captured';if(cache[key])return cache[key];
+ const state={loaded:[],errors:[],ready:{value:0},reliefReady:{value:0}};const reliefJobs=[];
+ state.loadRelief=()=>{while(reliefJobs.length)reliefJobs.shift()()};
+ for(const kind of ['aerial_shore','wave_cut_slate'])for(const channel of ['color','relief']){
+  const id=kind+'_'+channel,linear=channel==='relief';
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+  const cx=canvas.getContext('2d');cx.fillStyle=linear?'rgb(128,230,255)':'rgb(144,135,117)';cx.fillRect(0,0,512,512);
+  const t=new T.CanvasTexture(canvas);t.name='EP07 S1 photo '+id;t.colorSpace=linear?T.NoColorSpace:T.SRGBColorSpace;
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;state[id]=t;
+  const img=new Image();
+  img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==512){state.errors.push(id);return;}cx.globalCompositeOperation='copy';cx.drawImage(img,0,0);t.needsUpdate=true;state.loaded.push(id);
+   state.ready.value=Number(state.loaded.includes('aerial_shore_color')&&state.loaded.includes('wave_cut_slate_color'));
+   state.reliefReady.value=Number(state.loaded.includes('aerial_shore_relief')&&state.loaded.includes('wave_cut_slate_relief'));
+  };
+  img.onerror=()=>{state.errors.push(id);console.warn('EP07 S1 photo fallback: '+id);};
+  const decode=()=>{img.src='textures/v46/'+id+'.webp';};if(linear)reliefJobs.push(decode);else decode();
+ }
+ // Same photo cache used by both physical faces. Shape alone supplies their
+ // difference; the material does not switch identity when the camera flips.
+ state.apply=(sh,p,n,native)=>{
+  // In Lambert, map_fragment precedes color_fragment. Inserting the
+  // captured albedo before color_fragment would multiply the lithology
+  // vertex colour a SECOND time, making the lightweight cliff mud-dark.
+  // Native already runs after color_fragment, and remains byte-identical.
+  const src=native?'roughnessFactor=mix(roughnessFactor,clamp(.69+.26*mix(v41Far.a,v41Near.a,v41Detail),.70,.96),v41Rock*.82);':'#include <color_fragment>';
+  if(!sh.fragmentShader.includes(src))throw Error('EP07 V46 S1 shader hook changed');
+  sh.uniforms.s1Aerial46={value:state.aerial_shore_color};sh.uniforms.s1Slate46={value:state.wave_cut_slate_color};sh.uniforms.s1Ready46=state.ready;
+  if(native){state.loadRelief();sh.uniforms.s1AerialDetail46={value:state.aerial_shore_relief};sh.uniforms.s1SlateDetail46={value:state.wave_cut_slate_relief};sh.uniforms.s1ReliefReady46=state.reliefReady;}
+  const hdr=`
+  uniform sampler2D s1Aerial46,s1Slate46;uniform float s1Ready46;
+  ${native?'uniform sampler2D s1AerialDetail46,s1SlateDetail46;uniform float s1ReliefReady46;':''}
+  vec4 s1Tri46(sampler2D samp,vec3 p,vec3 w,float scale){
+    return texture2D(samp,p.zy*scale+vec2(.137,.291))*w.x+texture2D(samp,p.xz*scale+vec2(.331,.177))*w.y+texture2D(samp,p.xy*scale+vec2(.719,.092))*w.z;
+  }
+  `;
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+hdr).replace(src,src+`
+  vec3 s1P46=${p},s1N46=normalize(${n});
+  vec3 s1W46=pow(abs(s1N46),vec3(4.));s1W46/=max(dot(s1W46,vec3(1.)),.0001);
+  float s1Steep46=1.-smoothstep(.47,.83,abs(s1N46.y));
+  float s1Domain46=max(smoothstep(36.,78.,s1P46.z),smoothstep(27.,42.,abs(s1P46.x))*smoothstep(22.,40.,s1P46.z));
+  float s1Low46=smoothstep(-.55,.35,s1P46.y);
+  float s1Weight46=max(.41*s1Low46,s1Domain46)*s1Ready46;
+  vec4 s1A46=s1Tri46(s1Aerial46,s1P46,s1W46,.05),s1S46=s1Tri46(s1Slate46,s1P46,s1W46,.5);
+  float s1L46=dot(s1A46.rgb,vec3(.2126,.7152,.0722));
+  float s1SL46=dot(s1S46.rgb,vec3(.2126,.7152,.0722));
+  // Captures are dark wet rocks under their original source conditions.
+  // Author local lithologies and transfer captured reflectance variation;
+  // do not make the entire headland brown-black because its source differs.
+  float s1Coarse46=clamp(pow(max(.012,s1L46)/.0554,${native?'.75':'.60'}),${native?'.53,1.75':'.67,1.55'});
+  float s1Fine46=clamp(pow(max(.012,s1SL46)/.052,.65),.68,1.47);
+  float s1Oxide46=smoothstep(1.20,1.86,s1A46.r/max(.014,s1A46.g));
+  vec3 s1Stone46=mix(${native?'vec3(.20,.226,.218),vec3(.29,.253,.204),s1Oxide46':'vec3(.245,.270,.260),vec3(.310,.275,.225),s1Oxide46*.61'});
+  s1Stone46*=s1Coarse46*mix(1.,s1Fine46,.76);
+  float s1Base46=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+  float s1Soil46=smoothstep(.53,.92,abs(s1N46.y))*smoothstep(.52,1.27,s1Coarse46);
+  float s1Green46=clamp((diffuseColor.g-diffuseColor.r)*8.+.38,0.,1.);
+  float s1Cover46=${native?'clamp(s1Soil46*(.42+.52*s1Green46),0.,.84)*(1.-s1Steep46*.65)':'clamp(s1Soil46*(.37+.49*s1Green46),0.,.77)*(1.-s1Steep46*.70)*mix(1.,.72,smoothstep(89.,99.,s1P46.z)*smoothstep(12.,19.,s1P46.y))'};
+  vec3 s1Grass46=mix(${native?'vec3(.205,.199,.15),vec3(.119,.173,.089)':'vec3(.238,.231,.178),vec3(.149,.199,.103)'},s1Green46)*s1Coarse46*mix(1.,s1Fine46,.48);
+  vec3 s1Photo46=mix(s1Stone46,s1Grass46,s1Cover46);
+  s1Photo46*=mix(.79,1.,mix(s1A46.a,s1S46.a,s1Steep46));
+  s1Photo46*=clamp(${native?'.81+.52*s1Base46/.2,.83,1.28':'.94+.31*s1Base46/.2,.94,1.22'});
+  s1Photo46*=mix(.82,1.,smoothstep(.0,2.0,s1P46.y));
+  vec3 s1LowPhoto46=diffuseColor.rgb*mix(.68,1.37,clamp(${native?'(s1Coarse46-.53)/1.22':'(s1Coarse46-.67)/.88'},0.,1.))*mix(1.,s1Fine46,.69);
+  s1Photo46=mix(s1LowPhoto46,s1Photo46,s1Domain46);
+  diffuseColor.rgb=mix(diffuseColor.rgb,s1Photo46,.92*s1Weight46);
+  ${native?`vec3 s1AD46=s1Tri46(s1AerialDetail46,s1P46,s1W46,.05).rgb,s1SD46=s1Tri46(s1SlateDetail46,s1P46,s1W46,.5).rgb;
+  vec3 s1D46=mix(s1AD46,s1SD46,s1Steep46);
+  float s1H46=s1Weight46*s1ReliefReady46*mix(.11,.035,s1Steep46)*(s1D46.r-.5);
+  roughnessFactor=mix(roughnessFactor,clamp(s1D46.g,.63,.96),s1Weight46*s1ReliefReady46*.88);`:''}
+  `);
+  if(native)sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+    vec3 s1Q046=dFdx(-vViewPosition),s1Q146=dFdy(-vViewPosition),s1R146=cross(s1Q146,normal),s1R246=cross(normal,s1Q046);
+    float s1Den46=dot(s1Q046,s1R146);
+    normal=normalize(max(abs(s1Den46),1.e-8)*normal-sign(s1Den46)*(dFdx(s1H46)*s1R146+dFdy(s1H46)*s1R246));`);
+ };
+ cache[key]=state;window.EP07S1SurfaceV46=state;return state;
+}
+// Shader field from the actual surveyed cottage outlines. A modest static
+// near-contact occlusion term only attenuates the area immediately next to
+// fixed walls. It is not a fake cast shadow nor attached to a moving object.
+function cottageContactGL45(){
+ return 'float nearWall=999.;'+village2.map(([x,z,w,d])=>'nearWall=min(nearWall,length(max(abs(gp-vec2('+x.toFixed(4)+','+z.toFixed(4)+'))-vec2('+(w*.5).toFixed(4)+','+(d*.5).toFixed(4)+'),vec2(0.))));').join('')+'float contact45=(1.-smoothstep(.07,1.10,nearWall));';
+}
+
+function tex(kind){if(!globalThis.document)return null;const c=document.createElement('canvas'),N=kind==='rock'?256:128;c.width=c.height=N;const x=c.getContext('2d');if(!x)return null;let im=x.createImageData(N,N),a=im.data,n=2194;const r=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(i+j*N)*4,v=205+r()*27+17*Math.sin(i*.12+j*.21)*Math.sin(j*.063);if(kind==='rock'){let p=noise2(i*.057,j*.057),q=noise2(i*.155,j*.195),s=noise2(i*.45,j*.49);v=178+p*55+(q-.5)*48+(s-.5)*33+r()*13;let fault=Math.abs(noise2(i*.078+j*.023,j*.135)-.48);if(fault<.038)v-=20*(1-fault/.038);}if(kind==='wood'){v+=11*Math.sin(i*2.1)+8*Math.sin(i*.71);if(i%21<2)v-=38;}if(kind==='stone'){let row=Math.floor(j/22);if(j%22<2||((i+(row%2)*15)%31)<2)v-=32;else v+=Math.sin(row*11.9+Math.floor(i/31)*4.7)*10;}if(kind==='metal'){if((Math.floor(i/7)*31+Math.floor(j/9)*17)%29===1)v-=24;v+=5*Math.sin(i*.8);}if(kind==='roof'&&j%17<2)v-=35;a[k]=a[k+1]=a[k+2]=cl(v,0,255);a[k+3]=255;}x.putImageData(im,0,0);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;}
+function M(n,col,type,rough=.9,metal=0){if(cache[n])return cache[n];let map=type?(cache['tex:'+type]||(cache['tex:'+type]=tex(type))):null;let p={color:col,roughness:rough,metalness:metal};if(map)p.map=map;return cache[n]=new T.MeshStandardMaterial(p);}
+const m={stone:M('stone',0x778785,'stone'),rock:M('rock',0x4b5351),basalt:M('basalt',0x384544),lighter:M('lighter',0x747d73),wet:M('wet',0x687b7c,'stone',.55,.04),concrete:M('concrete',0x8e9691,'stone'),wood:M('wood',0x9a8d76,'wood'),darkwood:M('darkwood',0x6b6a59,'wood'),lightwood:M('lightwood',0xb3a286,'wood'),plaster:M('plaster',0xc6cec2,'stone'),roof:M('roof',0x536366,'roof'),rustRoof:M('rustRoof',0x875f50,'roof'),iron:M('iron',0x819a9b,'metal',.67,.20),steel:M('steel',0xa7b4b6,'metal',.62,.25),rust:M('rust',0x825e4b,'metal',.87,.12),black:M('black',0x1d2c2b),glass:M('glass',0x6d8284,null,.22,.15),frame:M('frame',0x87948b,'wood'),lit:M('lit',0xbca473,null,.57),red:M('red',0xa24f42,'metal',.66,.24),rope:M('rope',0xaba184,'wood'),warm:M('warm',0xe2d2a4),rubber:M('rubber',0x263131)};
+let suppressInstances=false,factoryFlow=null,cargoDemo=null,netWashDemo=null,netWashParams=null;
+// V11 marine surface pass, restricted to the existing station 4/6 civil
+// and steel assets. Per island one small generated *world-metre* wet/salt/
+// rust mask, derived from ACTUAL installed column points and shore edges.
+// No new geometric decorations, textures of scenery, collider or path.
+const portFinishes=new Map(),portFootings=[],portRunoff=[],portMaskUniform={value:null};
+function portFinish(kind,hex,name=''){
+ const key=kind+':'+hex+':'+name;if(portFinishes.has(key))return portFinishes.get(key);
+ const metal=['head','cast'].includes(kind),isWarehouse=kind==='warehouse',isSlab=kind==='slab'||isWarehouse,isStone=kind==='masonry'||kind==='footing'||kind==='saltBlock',isConcrete=isSlab||isStone||kind==='joint',isCoat=kind==='coat'||kind==='wall';
+ const mat=new T.MeshStandardMaterial({name:name||'EP07.V11 port '+kind,color:hex,roughness:isConcrete?.82:kind==='head'?.34:isCoat?.64:.78,metalness:metal?.70:isCoat?.035:.015});
+ mat.userData={ep07PBR:'portWeatherFinish',ep07Texture:'portWeatherFinish',physicalTile:true,portFinishKind:kind};
+ if(s===4&&kind==='slab')window.EP07FastDetailV42?.register(mat,'s4Slab',{mask:portMaskUniform});
+ mat.onBeforeCompile=sh=>{
+  sh.uniforms.epPFMask=portMaskUniform;
+  const v42Aggregate=s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?.map(T);if(v42Aggregate)sh.uniforms.v42Aggregate={value:v42Aggregate};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+   varying vec3 vPFL;varying vec3 vPFN;varying vec3 vPFPiece;varying vec3 vPFScale;varying float vPFInst;`)
+   .replace('#include <begin_vertex>',`#include <begin_vertex>
+   vec4 pfP=vec4(position,1.);vec3 pfN=normal;vPFScale=vec3(1.);vPFInst=0.;
+   #ifdef USE_INSTANCING
+     pfP=instanceMatrix*pfP;pfN=mat3(instanceMatrix)*pfN;
+     vPFScale=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vPFInst=1.;
+   #endif
+   vPFL=pfP.xyz;vPFN=normalize(pfN);vPFPiece=position;`);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+   varying vec3 vPFL;varying vec3 vPFN;varying vec3 vPFPiece;varying vec3 vPFScale;varying float vPFInst;uniform sampler2D epPFMask;
+   ${s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?'uniform sampler2D v42Aggregate;':''}
+   float pfHash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+   float pfNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pfHash(i),pfHash(i+vec2(1.,0.)),f.x),mix(pfHash(i+vec2(0.,1.)),pfHash(i+vec2(1.,1.)),f.x),f.y);}
+  `);
+  const colorCode=`
+   vec3 pfN=abs(normalize(vPFN));
+   vec2 pfUV=pfN.y>pfN.x&&pfN.y>pfN.z?vPFL.xz:pfN.z>pfN.x?vPFL.xy:vPFL.zy;
+   vec2 pfMaskUV=clamp(vec2((vPFL.x+72.)/144.,(vPFL.z+2.)/94.),vec2(0.),vec2(1.));
+   vec4 pfSample=texture2D(epPFMask,pfMaskUV);
+   vec3 pfMask=pfSample.rgb*vPFInst;
+   float pfPixel=max(length(dFdx(pfUV)),length(dFdy(pfUV)));
+   float pfMicroVis=1.-smoothstep(.015,.075,pfPixel),pfMesoVis=1.-smoothstep(.12,.65,pfPixel);
+   float pfBroad=pfNoise(pfUV*.095+vec2(14.2,7.1)),pfMid=pfNoise(pfUV*1.73+11.),pfGrain=mix(.5,pfNoise(pfUV*22.7+2.),pfMicroVis),pfPore=mix(.5,pfNoise(pfUV*54.1+27.),pfMicroVis);
+   float pfFlow=mix(.5,pfNoise(vec2(pfUV.x*10.5,pfUV.y*.30)+6.7),pfMesoVis);
+   float pfWet=0.,pfOx=0.,pfBare=0.,pfSalt=0.,pfHeight=0.,pfShade=1.,pfR=roughness,pfM=metalness;
+   ${isConcrete?`
+     ${isWarehouse?`
+     // Interior power-floated concrete: no shore splash/rock photo, no
+     // artificial thickness or collider. Millimetre saw-cuts with derivative
+     // antialiasing, fine aggregate and trowel modulation in physical metres.
+     float pfCutX=abs(fract((vPFL.x+.37)/4.65+.5)-.5)*4.65;
+     float pfCutZ=abs(fract((vPFL.z-59.14)/3.89+.5)-.5)*3.89;
+     float pfCutD=min(pfCutX,pfCutZ),pfAA=max(.002,pfPixel*.65);
+     float pfCut=(1.-smoothstep(.002-pfAA,.006+pfAA,pfCutD))*pfMesoVis;
+     float pfTrowel=pfNoise(vec2(pfUV.x*1.15,pfUV.y*.28)+9.2);
+     float pfPoreMark=smoothstep(.77,.96,pfPore)*pfMicroVis;
+     float pfEdgeDust=pow(smoothstep(.53,.93,pfBroad),2.)*.12;
+     pfShade=.96+.10*(pfBroad-.5)+.065*(pfMid-.5)+.045*(pfTrowel-.5)+.045*(pfGrain-.5)-.05*pfPoreMark-pfEdgeDust-.18*pfCut;
+     pfHeight=.00032*(pfGrain-.5)+.00045*(pfMid-.5)-.00065*pfPoreMark-.0008*pfCut;
+     pfR=clamp(.72+.09*(pfMid-.5)+.08*pfEdgeDust+.055*pfPoreMark+.08*pfCut,.64,.85);pfM=0.;
+     diffuseColor.rgb*=pfShade;
+     `:`
+     // Pour variation and aggregate distribution are continuous, not a
+     // repeated square paving texture. Actual geometric joint lines remain.
+     float pfClose=1.-smoothstep(.10,.75,abs(vPFL.y));
+     pfWet=clamp(.16+.71*pfMask.r+.16*pfBroad+.08*pfMid,0.,.90);
+     ${isStone?`float line=${(B?-2.45:-1.25).toFixed(2)}+.09*(pfFlow-.5);float toe=1.-smoothstep(line-.12,line+.42,vPFL.y);pfWet=clamp(.14+.62*toe+.22*pfMask.r+.09*pfMid,0.,.92);pfSalt=(1.-smoothstep(.06,.42,abs(vPFL.y-line-.16)))*smoothstep(.27,.72,pfFlow);pfSalt=max(pfSalt,.42*pfMask.b);`:`pfSalt=pfMask.b*(1.-pfWet*.66)*(.37+.63*pfMid);`}
+     pfOx=pfMask.g*(.34+.66*pfFlow)*pfClose;
+     float pore=smoothstep(.69,.91,pfPore);
+     pfShade=(.89+.17*(pfBroad-.5)+.15*(pfMid-.5)+.11*(pfGrain-.5)-.09*pore)*(1.-.38*pfWet);
+     pfHeight=.0014*(pfGrain-.5)+.0025*(pfMid-.5)-.0020*pore;
+     pfR=clamp(.86-.37*pfWet+.10*pore+.08*pfSalt,.41,.97);pfM=.0;
+     vec3 pfb=diffuseColor.rgb*pfShade;
+     ${kind==='slab'?`
+     // Dry aggregate has a slightly warmer intrinsic mineral tint than
+     // adjacent blue-gray structural paint. Wetness suppresses that lift.
+     pfb*=mix(vec3(1.),vec3(1.055,1.015,.94),(1.-pfWet)*.65);
+     `:''}
+     pfb=mix(pfb,vec3(.28,.29,.255),min(.43,pfSalt*.55));pfb=mix(pfb,vec3(.105,.063,.039),pfOx*.52);
+     ${s===4&&kind==='slab'&&window.EP07V41CoastalMaterial?`
+       // Captured rock aggregate, subordinate to the actual port wet/oxide mask.
+       vec4 pf42Rock=texture2D(v42Aggregate,pfUV*2.3+vec2(.23,.63));
+       float pf42L=dot(pf42Rock.rgb,vec3(.2126,.7152,.0722));
+       float pf42Grain=clamp(.63+.53*pow(max(.015,pf42L)/.085,.70),.55,1.55);
+       float pf42Patch=smoothstep(.24,.78,pfBroad),pf42Dry=1.-pfWet;
+       vec3 pf42C=mix(vec3(.245,.27,.27),vec3(.34,.30,.23),pf42Patch*.55);
+       pf42C*=pf42Grain*(.67+.33*pf42Dry);
+       pfb=mix(pfb,pf42C,.40+.23*pfMesoVis);
+       pfHeight+=.008*(pf42L-.10)*pfMesoVis;
+       pfR=mix(pfR,clamp(.69+.26*pf42Rock.a-.25*pfWet,.46,.96),.40);
+     `:''}
+     diffuseColor.rgb=pfb;
+     `}
+   `:`
+     // True member edge distance in *physical metres*. Only a box's
+     // second closest face-distance can mark an exposed corner edge.
+     vec3 pfDist=(vec3(.5)-abs(vPFPiece))*vPFScale;
+     float pfEdgeD=max(min(pfDist.x,pfDist.y),min(max(pfDist.x,pfDist.y),pfDist.z));
+     float pfIsBox=step(max(max(abs(vPFPiece.x),abs(vPFPiece.y)),abs(vPFPiece.z)),.503);
+     float pfEdge=(1.-smoothstep(.002,.015,pfEdgeD))*pfIsBox*pfMicroVis;
+     float pfBase=ePFFake;
+     `}
+  `.replace('float pfBase=ePFFake;',`
+     float pfBase=(1.-smoothstep(.28,1.50,vPFL.y))*vPFInst;
+     float pfRun=smoothstep(.42,.84,pfFlow)*smoothstep(.24,.77,pfMid);
+     float pfChip=smoothstep(.59,.86,pfGrain)*pfMicroVis;
+     ${kind==='head'?`
+       // Running rail top is bare bright steel, sides carry adherent oxide.
+       float top=step(.635,vPFN.y);
+       pfOx=clamp((1.-top)*(.48*pfRun+.19*pfBroad)+.12*pfBase,0.,.82);
+       pfBare=top*.85+(1.-top)*pfEdge*.28;pfWet=.15+.14*pfBase;
+       pfShade=.89+.11*(pfBroad-.5)+.056*(pfGrain-.5);
+       pfR=clamp(mix(.67,.30,top)+.14*pfOx-.10*pfWet,.26,.87);pfM=mix(.60,.87,top)*(1.-pfOx*.93);
+     `:isCoat?`
+       pfOx=clamp(.36*pfBase*(.45+.55*pfFlow)+.39*pfRun+.30*pfEdge*(.32+.68*pfBroad)+.18*pfMask.g,0.,.91);
+       pfBare=clamp(pfEdge*(.22+.62*pfChip)*(1.-pfOx)+.11*pfChip*smoothstep(.55,.80,pfMid),0.,.75);
+       pfWet=clamp(.24*pfRun+.31*pfBase+.14*pfMask.r,0.,.73);
+       pfShade=(.91+.12*(pfBroad-.5)+.10*(pfMid-.5)+.08*(pfGrain-.5))*(1.-.18*pfWet);
+       pfR=clamp(.68+.15*pfOx-.27*pfBare-.13*pfWet,.30,.94);pfM=mix(.025,.76,pfBare)*(1.-pfOx*.85);
+     `:`
+       pfOx=clamp(${kind==='oxide'?'.55':'.22'}+.28*pfBase+.37*pfRun,0.,.92);
+       pfBare=pfEdge*.24*(1.-pfOx);pfWet=.18+.23*pfBase;
+       pfShade=.92+.17*(pfBroad-.5)+.09*(pfGrain-.5)-.13*pfWet;
+       pfR=clamp(.68+.22*pfOx-.21*pfBare-.09*pfWet,.37,.98);pfM=mix(metalness,.68,pfBare)*(1.-pfOx*.88);
+     `}
+     pfSalt=pfBase*(1.-pfWet*.45)*pfRun*.30;
+     pfHeight=.0011*(pfGrain-.5)+.0022*pfOx*(pfMid-.5)-.0010*pfEdge;
+     vec3 pfb=diffuseColor.rgb*pfShade;
+     ${kind==='coat'?`
+     // Gray-blue intact paint has its own intrinsic color. Do not tint
+     // rust/salt/chips, which are applied separately below.
+     pfb*=mix(vec3(1.),vec3(.92,1.025,1.12),(1.-pfOx)*.67);
+     `:''}
+     pfb=mix(pfb,vec3(.175,.088,.044)*(.78+.36*pfMid),pfOx*.68);
+     // Exposed conductor at existing actual edges reflects more than
+     // oxide/paint. pfBare and the corresponding metalness remain bounded.
+     pfb=mix(pfb,vec3(.38,.41,.42),pfBare*.72);
+     pfb=mix(pfb,vec3(.28,.29,.265),pfSalt*.49);
+     diffuseColor.rgb=pfb;
+  `);
+  const s6Civil=s===6&&isSlab?`
+   // Exact inherited surfaces, not new painted paths. The alpha mask is
+   // accumulated from actual mobile cart hub contacts and is deliberately
+   // suppressed on vertical faces. Slight load-polish, not black skid marks.
+   float s6Top=smoothstep(.78,.98,vPFN.y);
+   float s6Tyre=pfSample.a*s6Top;
+   float s6Bay=pfNoise(pfUV*vec2(.30,.19)+vec2(7.2,12.6));
+   // Fine exposed aggregate / windblown stone dust partly erased by traffic.
+   // Low-frequency concrete tone and existing fine grain are differentiated.
+   float s6Mineral=(.94+.20*(s6Bay-.5)+.06*(pfMid-.5));
+   float s6Grain=smoothstep(.55,.86,pfGrain)*pfMicroVis;
+   float s6Dry=1.-pfWet;
+   diffuseColor.rgb*=mix(vec3(1.),vec3(1.10,1.055,.94),s6Top*s6Dry*.62);
+   diffuseColor.rgb*=1.+s6Top*(s6Mineral-1.+.12*s6Grain-.10*s6Tyre);
+   pfR=clamp(pfR+s6Top*(.07*s6Grain-.10*s6Tyre+.025*(s6Bay-.5)),.44,.98);
+   pfHeight+=s6Top*(.00045*s6Grain-.0003*s6Tyre);
+  `:''; 
+  sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',colorCode+s6Civil)
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=pfR;')
+   .replace('#include <metalnessmap_fragment>','float metalnessFactor=pfM;')
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+     vec3 pfPos=-vViewPosition,pfA=cross(dFdy(pfPos),normal),pfB=cross(normal,dFdx(pfPos));float pfDet=dot(dFdx(pfPos),pfA);
+     vec3 pfGrad=sign(pfDet)*(dFdx(pfHeight)*pfA+dFdy(pfHeight)*pfB);
+     normal=normalize(max(abs(pfDet),.000001)*normal-pfGrad);`);
+ };
+ mat.customProgramCacheKey=()=> isStone?('EP07_portWeatherV17_'+kind+':'+String(B?-2.45:-1.25)):('EP07_portWeatherV16_'+kind+(s===6&&isSlab?'_S6RealCivilV17':s===4&&isSlab&&window.EP07V41CoastalMaterial?'_S4CaptureV42':''));
+ portFinishes.set(key,mat);return mat;
+}
+function portPaving(){return portFinish('slab',s===6?0x82837a:s===4?0x94928b:0x7c7e78,'EP07 V11 wet worn working concrete');}
+function portMasonry(){return portFinish('masonry',0x65736d,'EP07 V11 marine masonry and slab edge');}
+function finishPortMask(){
+ if(!portFinishes.size)return;
+ const dedup=new Set(),foot=[],tmpP=new T.Vector3(),tmpQ=new T.Quaternion(),tmpS=new T.Vector3(),tmpUp=new T.Vector3();
+ const accept=(x,z,r)=>{let k=Math.round(x*4)+':'+Math.round(z*4);if(dedup.has(k))return;dedup.add(k);foot.push([x,z,r]);};
+ for(let [x,z,r] of portFootings)accept(x,z,r);
+ // Existing instanced steel columns: infer actual low bearing points from
+ // their transforms, not by drawing imaginary footprints across the floor.
+ for(const b of batches.values())if(['coat','cast'].includes(b.mat.userData?.portFinishKind))for(const m4 of b.matrices){
+   m4.decompose(tmpP,tmpQ,tmpS);tmpUp.set(0,1,0).applyQuaternion(tmpQ);
+   if(Math.abs(tmpUp.y)<.985||tmpS.y<1.8||Math.max(tmpS.x,tmpS.z)>1.55||tmpP.y-tmpS.y*.5>.95||tmpP.z<18)continue;
+   accept(tmpP.x,tmpP.z,Math.max(.42,.35+.55*Math.max(tmpS.x,tmpS.z)));
+ }
+ const NX=512,NZ=320,data=new Uint8Array(NX*NZ*4),wet=new Float32Array(NX*NZ),ox=new Float32Array(NX*NZ),salt=new Float32Array(NX*NZ),traffic=new Float32Array(NX*NZ);
+ const sx=B?-1:1;
+ for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
+   const X=-72+144*(i+.5)/NX,Z=-2+94*(j+.5)/NZ,idx=j*NX+i;
+   const n=noise2(X*.099+15,Z*.12+7),n1=noise2(X*.37+31,Z*.26+6),front=(1-smooth(20.15,24.4,Z))*smooth(18.8,20.0,Z)*(1-smooth(53,60,Math.abs(X)));
+   let pier=0;if(s===6){const xx=Math.abs(X-sx*50),run=smooth(6,7,Z)*(1-smooth(32,34,Z));pier=(1-smooth(.15,1.70,Math.abs(xx-5.15)))*run;const nose=(1-smooth(6.5,9.2,Z))*(1-smooth(4.6,5.25,xx))*smooth(5.9,6.4,Z);pier=Math.max(pier,nose);}
+   const edge=Math.max(front,pier),puddle=smooth(.49,.78,n)*smooth(.23,.79,n1);
+   wet[idx]=cl(.065+.53*edge*(.52+.48*n1)+.36*puddle,0,.90);
+   salt[idx]=cl(edge*(1-wet[idx]*.75)*(.38+.62*n1),0,.88);
+ }
+ for(const [X,Z,R] of foot){
+   let rad=Math.max(1.1,R*2.8),i0=cl(Math.floor((X-rad+72)/144*NX),0,NX-1),i1=cl(Math.ceil((X+rad+72)/144*NX),0,NX-1),j0=cl(Math.floor((Z-rad-1+2)/94*NZ),0,NZ-1),j1=cl(Math.ceil((Z+rad+2)/94*NZ),0,NZ-1);
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+     let x=-72+144*(i+.5)/NX,z=-2+94*(j+.5)/NZ,k=j*NX+i,noise=noise2(x*1.5+2,z*1.5+5);
+     let d=Math.hypot(x-X,(z-Z+.18)*.78),rim=(1-smooth(R*.40,rad,d))*(.56+.44*noise);
+     wet[k]=cl(Math.max(wet[k],.065+.86*rim),0,.94);ox[k]=Math.max(ox[k],rim*.82);salt[k]=Math.max(salt[k],.18*rim*(1-wet[k]));
+   }
+ }
+ // Receiving canopy downpipes already discharge onto real small splash pads.
+ // Short diffuse wet fans follow their actual outfall along local -Z; no
+ // new grooves/raised puddles or mystery pipe outlet. The roof covers hall apron.
+ if(s===6){
+  for(let [X,Z] of portRunoff)for(let j=Math.max(0,Math.floor((Z-1.7+2)/94*NZ));j<Math.min(NZ,Math.ceil((Z+.5+2)/94*NZ));j++)for(let i=Math.max(0,Math.floor((X-.9+72)/144*NX));i<Math.min(NX,Math.ceil((X+.9+72)/144*NX));i++){
+   let x=-72+144*(i+.5)/NX,z=-2+94*(j+.5)/NZ,k=j*NX+i,spread=.24+.24*cl(Z-z,0,1.5);
+   let q=(1-smooth(.04,spread,Math.abs(x-X)))*smooth(Z-1.60,Z-.65,z)*(1-smooth(Z+.10,Z+.35,z));
+   wet[k]=Math.max(wet[k],.08+.67*q*(.70+.30*noise2(x*1.2,z*1.7)));
+  }
+  // Derive actual tracks from the cart mechanical pose, including turn arcs.
+  // The 95mm physical wheel is narrower than a world-mask texel: integrate
+  // a soft footprint at .29m texel resolution (not a fictitious bold line).
+  const cart=cargoDemo?.mechanical,phase=cargoDemo?.timeline.find(q=>q.name==='cart_to_warehouse');
+  if(cart&&phase){const N=Math.ceil(phase.len/.08);for(let j=0;j<=N;j++){
+   let {pos,yaw}=cart.poseCart(phase.len*j/N);
+   for(let dx of [-.68,.68])for(let dz of [-.58,.58]){
+    let X=pos[0]+Math.cos(yaw)*dx+Math.sin(yaw)*dz,Z=pos[1]-Math.sin(yaw)*dx+Math.cos(yaw)*dz;
+    for(let iz=Math.max(0,Math.floor((Z-.35+2)/94*NZ));iz<Math.min(NZ,Math.ceil((Z+.35+2)/94*NZ));iz++)for(let ix=Math.max(0,Math.floor((X-.35+72)/144*NX));ix<Math.min(NX,Math.ceil((X+.35+72)/144*NX));ix++){
+     const x=-72+144*(ix+.5)/NX,z=-2+94*(iz+.5)/NZ,k=iz*NX+ix,d=Math.hypot(x-X,z-Z);
+     let v=(1-smooth(.045,.29,d))*(.60+.25*noise2(x*1.6+4,z*2.4));
+     traffic[k]=Math.max(traffic[k],v);
+    }
+   }
+  }}
+ }
+ for(let k=0;k<NX*NZ;k++){data[4*k]=Math.round(255*wet[k]);data[4*k+1]=Math.round(255*ox[k]);data[4*k+2]=Math.round(255*salt[k]);data[4*k+3]=s===6?Math.round(255*traffic[k]):255;}
+ const tex=new T.DataTexture(data,NX,NZ,T.RGBAFormat);tex.colorSpace=T.NoColorSpace;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping;tex.needsUpdate=true;portMaskUniform.value=tex;
+ g.userData.portWeather={actualFootings:foot.length,maskSize:[NX,NZ],bytes:data.byteLength,station:s,face:f};
+}
+
+const batches=new Map(),bx=cache.__box||(cache.__box=new T.BoxGeometry(1,1,1)),cyGeo=cache.__cylinder||(cache.__cylinder=new T.CylinderGeometry(1,1,1,10)),rocks=cache.__rocks||(cache.__rocks=[new T.IcosahedronGeometry(1,0),new T.IcosahedronGeometry(1,1),new T.DodecahedronGeometry(1,0)]);
+const v0=new T.Vector3(),v1=new T.Vector3(),quat=new T.Quaternion(),mat4=new T.Matrix4(),scale=new T.Vector3(),up=new T.Vector3(0,1,0);
+function inst(geo,mat,x,y,z,a,b,c,rotation,color){
+ if(suppressInstances)return;
+ // Every terrain prop is positioned once against the final surface by its own placement helper.
+ v0.set(x,y,z);scale.set(a,b,c);quat.copy(rotation||new T.Quaternion());mat4.compose(v0,quat,scale);let k=geo.uuid+mat.uuid,t=batches.get(k);if(!t){t={geo,mat,matrices:[],colors:[]};batches.set(k,t);}t.matrices.push(mat4.clone());t.colors.push(color||null);}
+function box(x,y,z,a,b,c,mat,ry=0,rx=0,rz=0){inst(bx,mat,x,y,z,a,b,c,new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)));}
+function cyl(x,y,z,r,h,mat){inst(cyGeo,mat,x,y,z,r,h,r);}
+function rod(a,b,w,mat,d=w,isPipe=false){let va=new T.Vector3(...a),vb=new T.Vector3(...b),dv=vb.clone().sub(va);if(dv.length()<.00001)return;let p=va.add(vb).multiplyScalar(.5),q=new T.Quaternion().setFromUnitVectors(up,dv.clone().normalize());inst(isPipe?cyGeo:bx,mat,p.x,p.y,p.z,w,dv.length(),d,q);}
+function beam(a,b,w,mat,d=w){rod(a,b,w,mat,d,false);}function pipe(a,b,r,mat){rod(a,b,r,mat,r,true);}
+function mesh(geo,mat,name){const o=new T.Mesh(geo,mat);o.name=name;o.receiveShadow=true;o.castShadow=true;g.add(o);return o;}
+function rock(x,y,z,a,b,c,mat=m.rock){inst(rocks[Math.floor(R()*rocks.length)],mat,x,y,z,a,b,c,new T.Quaternion().setFromEuler(new T.Euler(rr(-.4,.4),rr(0,6.28),rr(-.35,.35))));}
+// V2 terrain: independent broad terrain masses and working waterfronts; not a row of miniature conical mountains.
+const {seg,rings,pos,basePos,colors,uv,idx,v41Refined,v41RefinementReport}=ctx.takeTerrain48?.(s,face)||field48.compute();
+yield;
 let tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(pos,3));tg.setAttribute('color',new T.Float32BufferAttribute(colors,3));tg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();let gt=cache.__groundTex||(cache.__groundTex=tex('rock'));let gKey=s===1?'__heroGroundV3':s===3?'__netCoastV9':s===4?'__factoryCoastV9':'__ground';if(!cache[gKey]){let p={vertexColors:true,roughness:.93,side:T.DoubleSide};if(gt){p.map=gt;p.bumpMap=gt;p.bumpScale=.035;}cache[gKey]=new T.MeshStandardMaterial(p);
  if(gt)cache[gKey].onBeforeCompile=(sh)=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vIslandP;varying vec3 vIslandN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvIslandP=position;vIslandN=normal;');sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vIslandP;varying vec3 vIslandN;').replace('#include <map_fragment>','\n#ifdef USE_MAP\nvec3 W=pow(abs(normalize(vIslandN)),vec3(4.0));W/=max(.0001,W.x+W.y+W.z);vec4 a=texture2D(map,vIslandP.zy*.23);vec4 b=texture2D(map,vIslandP.xz*.23);vec4 c=texture2D(map,vIslandP.xy*.23);diffuseColor*=a*W.x+b*W.y+c*W.z;'+(s===1?'\n diffuseColor.rgb*=vec3(.68,.92,1.11);':'')+'\n#endif\n');};
 }
@@ -1357,6 +1393,7 @@ if(s<=2&&window.EP07V41CoastalMaterial&&!cache[gKey].userData.ep07V41CapturedRoc
  };
  mat.customProgramCacheKey=()=>previousKey()+'.v41-captured-rock-2m';
 }
+yield;
 if(!window.EP07BedrockCut)throw Error('EP07BedrockCut unavailable');tg=window.EP07BedrockCut.trim(T,tg,B?-2.45:-1.25);let terrain=mesh(tg,cache[gKey],'V2 continuous coastal bedrock');terrain.updateMatrixWorld(true);
 if(s<=2){
  // Real metre-scale mineral grain on the existing shore boulders. Their exact
@@ -1558,12 +1595,13 @@ if(s===1){
    let q=surface(x,z,false,true);if(!q)return;let yy=q.y+offset-sy*.56;let mat=rockMats[variant%3],v=geo[variant%geo.length],qt=new T.Quaternion().setFromEuler(new T.Euler(rr(-.14,.14),rot,rr(-.20,.20)));inst(v,mat,x,yy,z,sx,sy,sz,qt);
  };
  // Prefer verified real-world assembled geometry. The procedural exposures remain as a reversible fallback.
+yield;
  if(window.EP07GeoScan){
    // Deform a complete scanned surface into the existing cliff envelope rather than stack raw rectangular
    // scan crops in midair. The source mesh keeps its UV/triangle topology, and original depth becomes relief.
-   function drape(key,idx,xc,zc,wx,wz,ry,amp,ground=false){
+   function* drape(key,idx,xc,zc,wx,wz,ry,amp,ground=false){
      let o=window.EP07GeoScan.make(T,key,idx);o.geometry=o.geometry.clone();let geo=o.geometry,b=geo.boundingBox,c=b.getCenter(new T.Vector3()),size=b.getSize(new T.Vector3()),p=geo.attributes.position,cx=Math.cos(ry),sz=Math.sin(ry),fade=new Float32Array(p.count),bedColor=new Float32Array(p.count*3);
-     for(let i=0;i<p.count;i++){
+     for(let i=0;i<p.count;i++){if((i&2047)===0)yield;
        let x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=(x-b.min.x)/size.x,v=ground?(z-b.min.z)/size.z:(y-b.min.y)/size.y;
        let lx=(u-.5)*wx,lz=(v-.5)*wz;let X=xc+lx*cx-lz*sz,Z=zc+lx*sz+lz*cx;
        let q=surface(X,Z,true,true,false);if(!q){p.setXYZ(i,X,-2.5,Z);continue;}
@@ -1624,7 +1662,7 @@ varying float vScanDepthFade;`).replace('#include <alphatest_fragment>',`diffuse
    let shift=B?12:-10;
    // Large overlapping source crops cover the connected middle and upper strata, no hard rectangular rim.
    for(const [i,x,z,wx,wz,ry] of [[B?1:2,shift+(B?-12:17),90,20,17,B?.40:-.28]]){
-     drape('coastal_cliff_01',i,x,z,wx,wz,ry,.26);
+     yield* drape('coastal_cliff_01',i,x,z,wx,wz,ry,.26);
    }
    // Different geological source and scale across shoulder; avoid aligned repeated model silhouettes.
    for(const [x,z,wx,wz,ry] of [[shift-8,100,10,12,-.22],[shift+7,101,9,12,.68],[shift-17,88,12,14,.42],[shift+18,89,13,12,-.30]]){
@@ -1633,7 +1671,7 @@ varying float vScanDepthFade;`).replace('#include <alphatest_fragment>',`diffuse
    }
    // Actual shoreline rock beds follow shoreline grade, embedded behind physical tide-line rubble.
    for(const [i,x,z,ry,wx,wz] of [[0,-54,50,-.41,13,20],[1,54,59,.57,13,18]]){
-     drape('coast_rocks_03',i,x,z,wx,wz,ry,1.25,true);
+     yield* drape('coast_rocks_03',i,x,z,wx,wz,ry,1.25,true);
    }
  }else{
  // Three continuous fracture exposures cut into the slope at different elevations, anchored
@@ -1908,32 +1946,22 @@ function stairUp(x,z,width,from,to,nOverride){let rise=to-from,n=nOverride||Math
  return z+n*t;}
 // Station 1 only: salt-aged coastal clapboard/batten/roof/deck materials at physical scale.
 // Art-directed paint and grain are local procedural material assets, not photographic plates.
+yield;
 function coastalFinish(kind,variant=0){
  let key=(s===3?'netVillageV9:':s===1?'coastalS1V41:':'coastalV5:')+kind+':'+variant;if(cache[key])return cache[key];
  const palette={vertical:[0x918f83,0x968978,0x849187,0x96938a],horizontal:[0xa49a84,0x889892,0x8e8a7d,0xa39886],red:[0x99584a],slate:[0x545d59,0x626963,0x535d62],roofwood:[0x606961,0x525b57],deck:[0x9b8b74],pile:[0x62584a],trim:[0x626155,0x7b8579,0xa39b88],wet:[0x52594e]};
  const netPalette={vertical:[0x666a64,0x777266,0x5d6259,0x6a6e67],horizontal:[0x6a6256,0x686d67,0x727267,0x7a7468],red:[0x8c584b],slate:[0x454b48,0x525b59,0x4b5150],roofwood:[0x5c5851,0x515650]},chosen=s===3&&netPalette[kind]?netPalette[kind]:s===1?palette[kind]:({vertical:[0x6b6d66,0x716b60,0x5d655f,0x77736b],horizontal:[0x746d5c,0x656c68,0x66645c,0x80776a],red:[0x735047],slate:[0x464d4a,0x555b57,0x455051],roofwood:[0x515650,0x454d4a],deck:[0x8b8070],pile:[0x544e43],trim:[0x54544d,0x6d746a,0x8b8575],wet:[0x484e45]})[kind];const base=chosen[variant%chosen.length],m0=new T.MeshStandardMaterial({name:'EP07.CostalWorkshop.'+kind,color:base,roughness:kind==='wet'?.67:.90,metalness:0});
  m0.userData={ep07PBR:'coastalFinish',ep07Texture:'coastalFinish',physicalTile:true};
- if(!globalThis.document){return cache[key]=m0;}
+ if(!globalThis.document||ctx.renderer?.isSoftware38){return cache[key]=m0;}
  let texKey='coastalMap:'+kind;
  let texture=cache[texKey];
  const roof=kind==='slate'||kind==='roofwood',horizontal=kind==='horizontal',flat=kind==='deck'||roof,vertical=kind==='vertical'||kind==='red';
  const dim=roof?[1.8,1.65]:flat?[3.2,1.65]:horizontal?[3.2,1.6]:vertical?[1.45,3.2]:[1.0,2.4];
  if(!texture){let c=document.createElement('canvas');c.width=c.height=512;let a=c.getContext('2d'),im=a.createImageData(512,512),data=im.data;
-  for(let j=0;j<512;j++)for(let i=0;i<512;i++){
-   let u=i/512,v=j/512,U=horizontal||flat?v:u,V=horizontal||flat?u:v,n=noise2(u*12+11,v*8+27),small=noise2(u*80,v*241);
-   let boardN=roof?5:flat?8:horizontal?9:8,b=U*boardN,bn=Math.floor(b),q=b-bn,boardColor=noise2(bn*3.1+7,21),grain=noise2(q*13+.15*noise2(q*4,V*3),V*3.3+bn*7);
-   let edge=Math.min(q,1-q),seam=1-smooth(.008,.036,edge),lip=(1-smooth(.025,.07,edge))*(1-seam);
-   let endJoint=0;if(flat||horizontal){let L=V*(roof?4:1.35)+((bn%2)*.5);endJoint=(1-smooth(.003,.014,Math.abs(L-Math.round(L))))*(.75+.25*n);}
-   let weather=smooth(.52,.85,noise2(u*7+40,v*6+19)),rust=smooth(.67,.91,noise2(u*18+8,v*15+2));
-   let a0=.84+.13*boardColor+.08*grain+.07*(n-.5)+.035*(small-.5)-.29*seam-.24*endJoint+.055*lip;
-   if(roof)a0=.78+.18*boardColor+.09*noise2(u*21,v*31)-.25*seam-.26*endJoint+.08*lip;
-   if(!flat&&!horizontal&&!vertical)a0=.87+.10*grain+.035*small-.13*seam;
-   // Salt-eroded latewood and dark grain are elongated along the board.
-   const fibres=noise2(q*55+noise2(V*3,bn)*.7,V*5.5+bn*9),split=smooth(.72,.93,noise2(q*21+bn*3,V*1.8)),stain=smooth(.50,.84,noise2(q*3+bn*6,V*3.2));
-   a0=cl(a0+.12*(fibres-.5)-.13*split-.10*stain+.035*weather,.37,1.04);
-   let k=(j*512+i)*4;
-   data[k]=cl(255*(a0+.022*rust),0,255);data[k+1]=cl(255*a0,0,255);data[k+2]=cl(255*(a0-.018*rust),0,255);data[k+3]=255;
-  }a.putImageData(im,0,0);texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.anisotropy=4;cache[texKey]=texture;
+  const role=roof?'roof':flat?'flat':horizontal?'horizontal':vertical?'vertical':'post';
+  const pixels=ctx.coast48?.[role];
+  if(pixels)im.data.set(pixels);else field48.paint(role,data);
+a.putImageData(im,0,0);texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.anisotropy=4;cache[texKey]=texture;
  }
  m0.map=texture;
  m0.onBeforeCompile=shader=>{
@@ -6164,6 +6192,7 @@ if(s===4){
 // sequence and original terrain datum cannot change. The existing indexed
 // cliff surface owns the deformation; no pillar, overlay or duplicate mesh.
 let s1Cliff42=null;
+yield;
 if(s===1&&window.EP07V41CoastalMaterial){
  const a=terrain.geometry.attributes.position,c=terrain.geometry.attributes.color,n=terrain.geometry.attributes.normal;
  const oldNorm=n.array.slice(),oldY=Float32Array.from({length:a.count},(_,i)=>a.getY(i)),beds=B?[10.8,21.9,32.1]:[11.4,23.6,35.4];
@@ -6186,7 +6215,8 @@ if(s===1&&window.EP07V41CoastalMaterial){
   const apron=2.3*peak(x,z,B?2:-6,96,43,29);
   return Math.max(0,apron+H*rel);
  }
- function structural(x,y,z){
+ function structural(x,y,z,full=false){
+  if(!full&&(z<=81||z>=133||y<=4||Math.abs(x)>=49))return {mask:0};
   // Unequal tilted beds share a single strike; faults offset local bedding,
   // rather than repeating a sine texture over every face.
   const u=x*Math.cos(strike)+z*Math.sin(strike),v=-x*Math.sin(strike)+z*Math.cos(strike);
@@ -6249,8 +6279,8 @@ if(s===1&&window.EP07V41CoastalMaterial){
  // Mutate original polar vertices (and its adaptive children), never add
  // high-poly strips. The post-clipped native geometry shares exact coordinates.
  let max=0,min=0,changed=0;
- for(let i=0;i<pos.length;i+=3){const q=structural(pos[i],pos[i+1],pos[i+2]);if(q.mask<1e-8)continue;pos[i+1]+=q.delta;}
- for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8)continue;
+ for(let i=0;i<pos.length;i+=3){if((i&2047)===0)yield;const q=structural(pos[i],pos[i+1],pos[i+2]);if(q.mask<1e-8)continue;pos[i+1]+=q.delta;}
+ for(let i=0;i<a.count;i++){if((i&2047)===0)yield;const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8)continue;
   a.setY(i,y+q.delta);max=Math.max(max,q.delta);min=Math.min(min,q.delta);changed++;
  }
  // Smooth the existing V41 dense near-vertical grain without flattening
@@ -6261,7 +6291,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
  const ind=terrain.geometry.index.array,seenEdges=new Set();
  for(let i=0;i<ind.length;i+=3)for(let j=0;j<3;j++){let x=ind[i+j],y=ind[i+(j+1)%3],key=Math.min(x,y)*a.count+Math.max(x,y);if(!seenEdges.has(key)){seenEdges.add(key);edgeAdj[x].push(y);edgeAdj[y].push(x);}}
  for(let pass=0;pass<2;pass++){
-  const ny=new Float32Array(a.count);for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z),near=edgeAdj[i];if(q.mask<1e-8||near.length<3){ny[i]=y;continue;}
+  const ny=new Float32Array(a.count);for(let i=0;i<a.count;i++){if((i&2047)===0)yield;const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z),near=edgeAdj[i];if(q.mask<1e-8||near.length<3){ny[i]=y;continue;}
    let num=0,den=0;for(const j of near){const L=Math.hypot(a.getX(j)-x,a.getZ(j)-z);if(L<1e-5)continue;const w=1/Math.max(.08,L);num+=a.getY(j)*w;den+=w;}
    // Broad deform instead of knife-cut ledges. Actual high vertices remain
    // distinct; low path and entire shoreline remain bit-exact.
@@ -6275,7 +6305,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
  a.needsUpdate=true;terrain.geometry.computeVertexNormals();
  // Retain surveyed lowland shading at the transition; use new physical
  // slope normals for shale, sandstone, damp joints and rooted turf.
- for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8){n.setXYZ(i,oldNorm[i*3],oldNorm[i*3+1],oldNorm[i*3+2]);continue;}
+ for(let i=0;i<a.count;i++){if((i&2047)===0)yield;const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z);if(q.mask<1e-8){n.setXYZ(i,oldNorm[i*3],oldNorm[i*3+1],oldNorm[i*3+2]);continue;}
   const ny=Math.abs(n.getY(i)),steep=1-smooth(.46,.86,ny);
   const mineral=new T.Color(0x7b796e),fresh=new T.Color(0x5b625b),sand=new T.Color(0x8b8070),shale=new T.Color(0x4b5350);
   mineral.lerp(sand,.16*q.domain+.24*q.band).lerp(fresh,steep*.37).lerp(shale,q.seam*(.28+.20*steep)).lerp(shale,q.gulch*.13);
@@ -6304,7 +6334,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
  for(let i=0;i<pos.length;i+=3)if(pos[i+2]>81&&Math.abs(pos[i])<49){const rgb=nativeColor.get(Number(Math.fround(pos[i])).toFixed(5)+'|'+Number(Math.fround(pos[i+2])).toFixed(5));if(rgb){colors[i]=rgb[0];colors[i+1]=rgb[1];colors[i+2]=rgb[2];}}
  let drapeVertices=0,drapeMaxMove=0,drapeOffsetError=0,drapeColorDifference=0,drapeMissing=0;
  for(const d of drapes){const {o,P,bc,offset,valid}=d;
-  for(let i=0;i<P.count;i++){if(!valid[i])continue;const x=P.getX(i),y=P.getY(i),z=P.getZ(i),q=surface(x,z,true,true,false);if(!q){drapeMissing++;continue;}
+  for(let i=0;i<P.count;i++){if((i&2047)===0)yield;if(!valid[i])continue;const x=P.getX(i),y=P.getY(i),z=P.getZ(i),q=surface(x,z,true,true,false);if(!q){drapeMissing++;continue;}
    const yn=q.y+offset[i],rgb=q.color;drapeMaxMove=Math.max(drapeMaxMove,Math.abs(yn-y));P.setY(i,yn);drapeOffsetError=Math.max(drapeOffsetError,Math.abs(P.getY(i)-q.y-offset[i]));
    drapeColorDifference=Math.max(drapeColorDifference,Math.abs(rgb[0]-bc.getX(i)),Math.abs(rgb[1]-bc.getY(i)),Math.abs(rgb[2]-bc.getZ(i)));bc.setXYZ(i,...rgb);drapeVertices++;
   }
@@ -6330,7 +6360,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
  for(const [cx,cz,rx,rz] of (B?[[-31,86,6.4,5.2],[3,84,7.2,4.7],[28,91,6.2,4.8]]:[[-32,88,6.2,5.2],[-6,83.8,7.1,3.0],[31,88,6.2,4.9]])){
   let hit=0;for(let i=0;i<18;i++){const t=i*2.399+rr(-.14,.14),rad=Math.sqrt((i+.5)/18),x=cx+Math.cos(t)*rx*rad,z=cz+Math.sin(t)*rz*rad;
    const q=surface(x,z,false,true);if(!q||z<81||q.n.y<.76||q.y<2.1||q.y>14.5)continue;
-   const k=structural(x,q.y,z);if(k.gulch>.20||k.soil<.40)continue;
+   const k=structural(x,q.y,z,true);if(k.gulch>.20||k.soil<.40)continue;
    if(i%4===1&&q.n.y>.87&&q.y<10.6){tree(x,z,rr(2.15,3.7));trees++;}
    else{shrub(x,z,rr(.68,1.45));scrub++;}hit++;
   }if(hit>0)groves++;
@@ -6402,6 +6432,7 @@ if(s===1){
  }
  anchors.v40UplandHeather={clusters,blades,minZ:82,maxZ:112,walkRoutesUnmodified:true};
 }
+yield;
 for(const b of batches.values()){let im=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);im.name='Island '+s+f+' V2 static '+b.mat.uuid.slice(0,8);for(let i=0;i<b.matrices.length;i++){im.setMatrixAt(i,b.matrices[i]);if(b.colors[i])im.setColorAt(i,b.colors[i]);}im.instanceMatrix.needsUpdate=true;im.castShadow=b.mat.name!=='V6 cargo hall translucent clerestory';im.receiveShadow=true;im.computeBoundingBox();im.computeBoundingSphere();g.add(im);}
 if(s===3&&netWashParams&&ctx.castFactory&&window.EP07NetWashV44){
  netWashDemo=EP07NetWashV44.attach(T,{island:g,cast:ctx.castFactory,...netWashParams});

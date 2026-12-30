@@ -15,7 +15,8 @@ const presets={
 const texCache=new Map(), matCache=new Map();let generatedBytes=0;
 function hash(i,j,s){let n=Math.imul(i|0,374761393)^Math.imul(j|0,668265263)^Math.imul(s|0,1274126177);n=Math.imul(n^(n>>>13),2246822519);return ((n^(n>>>16))>>>0)/4294967295}
 function periodic(x,y,p,q,s){x*=p;y*=q;let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);let h=(a,b)=>hash((a%p+p)%p,(b%q+q)%q,s);return mix(mix(h(i,j),h(i+1,j),u),mix(h(i,j+1),h(i+1,j+1),u),v)}
-function maps(kind,N=256){let key=kind+':'+N;if(texCache.has(key))return texCache.get(key);const q=N*N,col=new Uint8Array(q*4),rough=new Uint8Array(q*4),norm=new Uint8Array(q*4),metal=(kind==='paint'?new Uint8Array(q*4):null),ht=new Float32Array(q),sr=1741+kind.split('').reduce((a,b)=>a+b.charCodeAt(0),0);
+function rawMaps(kind,N){
+ const q=N*N,col=new Uint8Array(q*4),rough=new Uint8Array(q*4),norm=new Uint8Array(q*4),metal=(kind==='paint'?new Uint8Array(q*4):null),ht=new Float32Array(q),sr=1741+kind.split('').reduce((a,b)=>a+b.charCodeAt(0),0);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let u=x/N,v=y/N,i=y*N+x,k=i*4;let n0=periodic(u,v,5,5,sr),n1=periodic(u,v,18,18,sr+8),n2=periodic(u,v,63,63,sr+111),grain=hash(x,y,sr+1),d=0,h=0,r=.75,mt=0,red=0,green=0,blue=0;
  if(kind==='steel'||kind==='iron'){let str=periodic(u+periodic(u,v,5,7,sr+36)*.011,v,17,91,sr+7),scr=sm(.84,.96,periodic(u,v,13,131,sr+67))*sm(.48,.76,n1);d=.93+.036*n0+.024*str-.028*scr;h=.035*str+.047*n1-.012*scr;r=(kind==='iron'?.49:.34)+.16*n0+.11*n1;}
  else if(kind==='paint'){let p=periodic(u,v,19,21,sr+13),strip=periodic(u+periodic(u,v,5,5,sr+76)*.014,v,43,7,sr+4);let fleck=sm(.82,.94,p*.58+n1*.42)*sm(.50,.82,n0),oxide=sm(.76,.91,n0*.34+p*.35+strip*.31)*(1-fleck),run=sm(.66,.86,strip)*sm(.44,.78,n0);d=.91+.055*n0+.025*n1-.06*oxide-.04*run;red=oxide*.045;green=-oxide*.015;blue=-oxide*.045;h=.055*n2+.035*n1-.08*fleck+.045*oxide;r=.55+.16*n0+.08*p+.12*oxide-.18*fleck;mt=fleck;d=mix(d,.96,fleck);}
@@ -37,6 +38,14 @@ function maps(kind,N=256){let key=kind+':'+N;if(texCache.has(key))return texCach
  rough[k]=rough[k+1]=rough[k+2]=cl(r)*255;rough[k+3]=255;if(metal){metal[k]=metal[k+1]=metal[k+2]=cl(mt)*255;metal[k+3]=255}
  }
  const at=(x,y)=>ht[((y+N)%N)*N+(x+N)%N];for(let y=0;y<N;y++)for(let x=0;x<N;x++){let k=(y*N+x)*4,dx=(at(x+1,y)-at(x-1,y))*1.8,dy=(at(x,y+1)-at(x,y-1))*1.8,l=Math.hypot(dx,dy,1);norm[k]=127.5*(-dx/l+1);norm[k+1]=127.5*(-dy/l+1);norm[k+2]=127.5*(1/l+1);norm[k+3]=255;}
+
+ return {col,rough,norm,metal};
+}
+window.EP07RawMaps48=()=>Object.fromEntries([...new Set(Object.entries(presets).map(([key,p])=>p.texture||key))].map(k=>[k,rawMaps(k,256)]));
+function maps(kind,N=256){
+ if(window.EP07BootStatus?.device==='canvas-cpu')N=1;
+ let key=kind+':'+N;if(texCache.has(key))return texCache.get(key);
+ const {col,rough,norm,metal}=(N===256&&window.EP07Prefill48?.[kind])||rawMaps(kind,N);
  function tex(data,srgb){let t=new T.DataTexture(data,N,N,T.RGBAFormat);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;generatedBytes+=data.byteLength*4/3;return t;}
  const out={map:tex(col,true),normalMap:tex(norm,false),roughnessMap:tex(rough,false),metalnessMap:metal?tex(metal,false):null};texCache.set(key,out);return out;
 }

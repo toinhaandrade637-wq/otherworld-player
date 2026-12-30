@@ -1,0 +1,146 @@
+// Deterministic island fields and hull pixels, never gameplay, timing or camera state.
+// The worker reads the same evaluator as the synchronous offline fallback.
+(function(){
+'use strict';
+const version='ep07-schema-48-3';
+const columns=['pos','basePos','colors','uv','idx'];
+function valid(key,g){
+ if(!g||g.version!==version||g.key!==key)return false;
+ if(key==='pbr')return ['steel','iron','paint','rust','wood','concrete','rock','grass','deck','rubber','fabric','paper'].every(k=>
+  ['col','norm','rough'].every(c=>g.maps?.[k]?.[c]?.length===262144))&&g.maps.paint.metal?.length===262144;
+ if(key==='coast')return ['roof','flat','horizontal','vertical','post'].every(k=>g.tiles?.[k]?.length===1048576);
+ if(key==='hull')return g.w===2048&&g.h===512&&g.c?.length===4194304&&g.arm?.length===4194304;
+ const n=g.pos?.length||0;
+ return g.seg===(key[0]==='1'?216:180)&&g.rings===(key[0]==='1'?76:48)&&g.v41Refined instanceof Map
+  &&n>=3*g.seg*g.rings&&n<2000000&&n%3===0&&g.idx?.length>0&&g.idx.length%3===0&&g.idx.length<6000000
+  &&g.basePos?.length===n&&g.colors?.length===n&&g.uv?.length===n/3*2;
+}
+if(typeof document==='undefined'){
+ self.window=self;
+ let database=null;
+ function openDB(){
+  if(!self.indexedDB)return Promise.resolve(null);
+  return database||=(new Promise(resolve=>{
+   const timer=setTimeout(()=>resolve(null),400);
+   try{
+    const q=indexedDB.open('otherworld-ep07-fields',1);
+    q.onupgradeneeded=()=>q.result.createObjectStore('fields');
+    q.onblocked=q.onerror=()=>{clearTimeout(timer);resolve(null)};
+    q.onsuccess=()=>{clearTimeout(timer);q.result.onversionchange=()=>q.result.close();resolve(q.result)};
+   }catch{clearTimeout(timer);resolve(null)}
+  }));
+ }
+ function get(db,key){
+  return new Promise(resolve=>{
+   if(!db)return resolve(null);
+   try{const r=db.transaction('fields').objectStore('fields').get(key);
+    const timer=setTimeout(()=>resolve(null),500);
+    r.onsuccess=()=>{clearTimeout(timer);resolve(r.result)};
+    r.onerror=()=>{clearTimeout(timer);resolve(null)};
+   }catch{resolve(null)}
+  });
+ }
+ function evaluate(key){
+  if(key==='hull'){
+   if(!self.EP07HullPixels48)importScripts('ship.js?v=48.3');
+   return self.EP07HullPixels48();
+  }
+  if(!self.THREE)importScripts('three.min.js');
+  if(key==='pbr'){
+   if(!self.EP07RawMaps48)importScripts('materials.js?v=48.3');
+   return {maps:self.EP07RawMaps48()};
+  }
+  if(!self.EP07Terrain48)importScripts('coast-material-data.js?v=47.0-wip','islands.js?v=48.3');
+  if(key==='coast'){
+   const {paint}=self.EP07Terrain48(self.THREE,1,false);
+   return {tiles:Object.fromEntries(['roof','flat','horizontal','vertical','post'].map(k=>[k,paint(k,new Uint8ClampedArray(1048576))]))};
+  }
+  const g=self.EP07Terrain48(self.THREE,+key[0],key[1]==='B').compute();
+  // Height queries use doubles even though the final GPU attributes are floats.
+  for(const c of columns)g[c]=c==='idx'?new Uint32Array(g[c]):new Float64Array(g[c]);
+  return g;
+ }
+ self.onmessage=async({data:{key}})=>{
+  try{
+   const db=await openDB();
+   let data=await get(db,key),cached=valid(key,data);
+   if(!cached){
+    data=Object.assign(evaluate(key),{version,key});
+    if(!valid(key,data))throw Error('geometry dimensions');
+    // IndexedDB clones on put. The live arrays can be transferred straight away.
+    if(db)try{db.transaction('fields','readwrite').objectStore('fields').put(data,key)}catch{}
+   }
+   const transfer=key==='pbr'?Object.values(data.maps).flatMap(m=>Object.values(m).filter(Boolean).map(a=>a.buffer)):
+    key==='coast'?Object.values(data.tiles).map(a=>a.buffer):(key==='hull'?['c','arm']:columns).map(c=>data[c].buffer);
+   self.postMessage({key,data,cached},transfer);
+  }catch(error){self.postMessage({key,error:String(error.message)})}
+ };
+ return;
+}
+const script=document.currentScript?.src,slots=[],jobs=new Map(),queue=[],held=new Map(),consumed=new Set();
+const stats={cacheHits:0,workerBuilds:0,local:0,failed:0};
+let disabled=!script||!window.Worker||location.protocol==='file:',paused=false,idleTimer=0;
+const limit=(navigator.hardwareConcurrency||2)>=4&&(navigator.deviceMemory||8)>2?2:1;
+function drain(){
+ if(paused)return;
+ clearTimeout(idleTimer);
+ if(disabled){while(queue.length)finish(queue.shift(),null);return}
+ for(let slot of slots)if(!slot.key&&queue.length)launch(slot,queue.shift());
+ while(queue.length&&slots.length<limit){
+  let w;
+  try{w=new Worker(script,{name:'EP07 terrain'})}catch{disabled=true;drain();return}
+  const slot={w,key:null};slots.push(slot);
+  w.onmessage=({data})=>{
+   if(data.key!==slot.key)return;
+   const key=slot.key;slot.key=null;clearTimeout(slot.timeout);
+   finish(key,data);drain();
+  };
+  w.onerror=()=>fail(slot);w.onmessageerror=()=>fail(slot);
+  launch(slot,queue.shift());
+ }
+ if(!queue.length&&slots.every(s=>!s.key))idleTimer=setTimeout(release,18000);
+}
+function release(){for(let i=slots.length-1;i>=0;i--)if(!slots[i].key)slots.splice(i,1)[0].w.terminate()}
+function launch(slot,key){
+ slot.key=key;slot.timeout=setTimeout(()=>fail(slot),25000);
+ slot.w.postMessage({key});
+}
+function fail(slot){
+ if(!slots.includes(slot))return;
+ clearTimeout(slot.timeout);slot.w.terminate();slots.splice(slots.indexOf(slot),1);
+ disabled=true;if(slot.key)finish(slot.key,null);drain();
+}
+function finish(key,msg){
+ const ok=valid(key,msg?.data);
+ if(!ok)stats.failed++;else{
+  stats[msg.cached?'cacheHits':'workerBuilds']++;
+  if(!consumed.has(key))held.set(key,msg.data);
+ }
+ const job=jobs.get(key);jobs.delete(key);job?.resolve(ok);
+}
+function prepare(key){
+ if(consumed.has(key)||held.has(key))return Promise.resolve(true);
+ if(disabled)return Promise.resolve(false);
+ if(jobs.has(key))return jobs.get(key).promise;
+ let resolve;const promise=new Promise(r=>resolve=r);jobs.set(key,{promise,resolve});
+ queue.push(key);drain();return promise;
+}
+function take(key){
+ const data=held.get(key);held.delete(key);consumed.add(key);
+ if(!data)stats.local++;
+ return data;
+}
+function warm(id){return Promise.all([prepare(id+'A'),prepare(id+'B')])}
+function pause(value){paused=value;if(paused)release();else drain()}
+function discardTextures(){
+ for(const key of ['hull','pbr','coast']){
+  consumed.add(key);held.delete(key);
+  const i=queue.indexOf(key);
+  if(i>=0){queue.splice(i,1);jobs.get(key)?.resolve(false);jobs.delete(key)}
+ }
+}
+window.EP07Stream48={stats,prepare,take,warm,pause,discardTextures};
+// No procedural textures are submitted to the canvas-only fallback.
+if((window.WebGLRenderingContext||window.WebGL2RenderingContext)&&new URLSearchParams(location.search).get('quality')!=='cpu'){prepare('pbr');prepare('hull')}
+warm(1);
+})();

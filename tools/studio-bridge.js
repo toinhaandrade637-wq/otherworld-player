@@ -38,7 +38,8 @@ const CAM_GROUP={
 };
 function ep07Adapter(where,outerFrame){
  const w=where.win,d=where.doc,$=id=>d.getElementById(id);
- let camKey='dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=false;let lightingInit=false,lightingScheduled=false,islandError=null;
+ const resumed=w.ep07?.studio48?.stats?.();
+ let camKey=resumed?.camera||'dock',modified=false,disposed=false,prevWalk=false,modeAttached=false,figureTouched=!!resumed;let lightingInit=!!resumed,lightingScheduled=false,islandError=null;
  const modeModule=()=>window.OWStudioMode;
  function attachMode(){if(modeAttached)return;const m=modeModule();if(m?.attach){m.attach(outerFrame,'ep07');modeAttached=true;}}
  attachMode();
@@ -178,7 +179,7 @@ function ep07Adapter(where,outerFrame){
   if(director&&$('inspectCarrier')&&!$('inspectCarrier').hidden){
    const id='space:inspection',disabled=walkActive()||walkPending()||isDisabled($('inspectCarrier'))||/暂停/.test(cleanText($('play')));space.items.push({id,label:'检修斗证据',type:'button',active:false,disabled,description:'完成红牌盖印后查看实物检修斗轨迹'});actions.set(id,()=>!disabled&&w.ep07?.sessionKind?.()==='director'&&w.ep07.previewInspection?.()===true);
   }
-  add(space,'space:figures',$('figures'),{type:'toggle',active:figureTouched?isActive($('figures')):true});
+  add(space,'space:figures',$('figures'),{type:'toggle',active:w.ep07?.studio48?.stats?.().figures??(figureTouched?isActive($('figures')):true)});
   if(camKey==='vessel'&&w.ep07?.setShipExteriorView){const current=w.ep07.getShipExteriorView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['side','正侧'],['angle','斜侧'],['pad','压舷近景']]){const key='space:vessel:'+id,disabled=walkActive()||walkPending()||(id==='pad'&&!st.docked);space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setShipExteriorView(id)===true);}}
   if(director&&camKey==='passenger'&&w.ep07?.setPassengerView){const current=w.ep07.getPassengerView?.(),st=w.ep07.getState?.()||{};for(const [id,label] of [['towardShore','船上看岸'],['towardShip','岸上看船']]){const key='space:passenger:'+id,disabled=walkActive()||walkPending()||!st.docked;space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setPassengerView(id)===true);}}
   if(director&&camKey==='terminal'&&w.ep07?.setTerminalFraming){const current=w.ep07.getTerminalFraming?.()||'wide';for(const [id,label] of [['wide','归途全景'],['slots','六槽近景']]){const key='space:terminal:'+id,disabled=walkActive()||walkPending();space.items.push({id:key,label,type:'button',active:current===id,disabled});actions.set(key,()=>!disabled&&w.ep07.setTerminalFraming(id)===true);}}

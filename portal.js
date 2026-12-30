@@ -1,5 +1,5 @@
 /* Unified scene/asset portal. Existing scenes remain independent HTML pages.
-   Loading one scene at a time prevents several heavy WebGL contexts competing.
+   One active scene. An idle EP07 director view can sleep briefly on a short detour.
    No network dependency, external embed, asset rewriting or hidden preloads. */
 (function () {
   'use strict';
@@ -65,17 +65,42 @@
     return validID.test(hash) ? hash : '!invalid';
   }
   function clearTimer() { if (timeout !== null) clearTimeout(timeout); timeout = null; }
-  function discardFrame() {
+  let resting=null,expiry=null;
+  function releaseResting(){
+    clearTimeout(expiry);expiry=null;
+    if(resting){resting.remove();resting=null;}
+  }
+  function tryRest(old){
+    if(old.dataset.worldId!=='ep07'||(navigator.deviceMemory||4)<4)return false;
+    try{
+      if(!old.contentWindow.ep07?.studio48?.sleep())return false;
+      releaseResting();resting=old;delete old.dataset.portalFrame;
+      old.inert=true;old.setAttribute('aria-hidden','true');
+      Object.assign(old.style,{position:'absolute',visibility:'hidden',pointerEvents:'none'});
+      expiry=setTimeout(releaseResting,90000);
+      return true;
+    }catch{return false}
+  }
+  function resumeIsland(url){
+    const f=resting;if(!f)return false;
+    if(f.dataset.targetSrc===url.href&&f.isConnected)try{
+      if(f.contentWindow.ep07.studio48.wake()){
+        clearTimeout(expiry);expiry=null;resting=null;activeFrame=f;
+        f.inert=false;f.removeAttribute('aria-hidden');f.dataset.portalFrame='true';
+        Object.assign(f.style,{position:'',visibility:'',pointerEvents:''});
+        display(empty,false);status('已恢复勘景','page-open');return true;
+      }
+    }catch{}
+    releaseResting();return false;
+  }
+  function discardFrame(allowRest=false) {
     generation++;
     clearTimer();
     if(launchTimer!==null)clearTimeout(launchTimer);launchTimer=null;
     const old = activeFrame;
     activeFrame = null;
-    if (old) {
-      // Remove first: this destroys its nested document, timers and WebGL rendering.
-      // Do not keep hidden scenes or ask the cross-origin document to change state.
-      old.remove();
-    }
+    if(!allowRest)releaseResting();
+    if(old&&!(allowRest&&tryRest(old)))old.remove();
     // Guard against a previously injected or leftover portal-owned frame only.
     host?.querySelectorAll('iframe[data-portal-frame]').forEach(f => f.remove());
   }
@@ -103,11 +128,13 @@
       if (el.tagName === 'A' && el.dataset.scene && !el.hasAttribute('href')) el.href = '#' + encodeURIComponent(el.dataset.scene);
     });
   }
-  function openFrame(row, url) {
-    discardFrame();
+  function openFrame(row, url, force) {
+    const light=row.id==='props'||row.id==='ep07';
+    discardFrame(!force&&(light||navigator.deviceMemory>=8));
+    if(row.id==='ep07'&&resumeIsland(url))return null;
     const token = generation;
     const frame = document.createElement('iframe');
-    frame.dataset.portalFrame = 'true';
+    frame.dataset.worldId=row.id;frame.dataset.portalFrame = 'true';
     frame.dataset.targetSrc = url.href;let started=false;
     frame.title = row.title || row.name || row.id;
     frame.loading = 'eager';
@@ -170,6 +197,7 @@
     if (!mounted) return;
     const id = getID();
     if (!force && id === current) return;
+    if(current==='ep07')window.dispatchEvent(new CustomEvent('otherworld:leaving'));
     current = id;
     const row = id && catalog.get(id);
     updateNav();
@@ -178,7 +206,7 @@
     let afterPreview=null;
     if (!url) {
       if (fakeFullscreen || isNativeFullscreen()) void exitFullscreen();
-      discardFrame();
+      discardFrame(!force);
       display(empty, true);
       if (!id) {
         title('制作总览');
@@ -198,10 +226,10 @@
       }
     } else {
       title(row.title || row.name || row.id);
-      afterPreview=openFrame(row, url);
+      afterPreview=openFrame(row, url, force);
     }
     updateActions();
-    const detail={id:current,row:row||null,available:!!url,previewGate:null};
+    const detail={id:current,row:row||null,available:!!url,warmResume:!!url&&!afterPreview,previewGate:null};
     window.dispatchEvent(new CustomEvent('otherworld:scenechange',{detail}));
     afterPreview?.(detail.previewGate);
   }
