@@ -69,7 +69,13 @@ let skipRedundantMatrixUpdate38=true,inOpticDraw41=false,inS6BeamDraw47=false;
 function draw38(camera,reflectedSide=0){
  if(!inS6BeamDraw47&&camera===cam&&camKey==='beam-eye47'&&sessionKind==='director'){const q=s6BeamEye47();if(q&&q.eye.distanceTo(camera.position)<.025){inS6BeamDraw47=true;try{window.ep07.beamObservation47=q.bank.renderViews(renderer,q.eye,scene,q.actor,c=>draw38(c,-1),state.elapsed);}finally{inS6BeamDraw47=false;}}}
  if(!inOpticDraw41){if(lensAction41&&lensPose41)applyLensPose41();if(lensPreview41&&!lensPreview41.lastRender&&(!lensPose41||lensPose41.shot==='eye')){inOpticDraw41=true;try{lensPreview41.renderOptical(renderer,camera.position,sky,c=>draw38(c));}finally{inOpticDraw41=false;}}}
- if(renderer.isSoftware38||quality!=='fast')return renderer.render(scene,camera);
+ if(renderer.isSoftware38){
+  const sea=window.ep07?.water?.sea;
+  const opaque=mode!=='section'&&sea?.visible&&sea.parent?.visible!==false&&sea.material?.visible&&
+   !sea.material.transparent&&sea.material.depthWrite&&!sea.userData.ep07OpticalDryOpening;
+  return renderer.render(scene,camera,opaque);
+ }
+ if(quality!=='fast')return renderer.render(scene,camera);
  const changed=[],skipped=[],W=renderer.getRenderTarget()?.width||renderer.domElement.width||800;
  camera.updateMatrixWorld(true);
  const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
@@ -121,10 +127,21 @@ async function ship48(ctx){
  for(;;){const step=it.next();if(step.done)return step.value;await stage48(step.value)}
 }
 
-let renderer;try{if(new URLSearchParams(location.search).get('quality')==='cpu')throw Error('canvas');renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),name=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';bootStatus.device=/SwiftShader|llvmpipe|softpipe|software rasterizer/i.test(name)?'software-confirmed':ext?'nonsoftware-reported':'unreported';markBoot('rendererCreated');}
-catch(e){
- renderer=window.EP07CanvasView(T);bootStatus.device='canvas-cpu';markBoot('rendererCreated');
+let renderer;
+const requestedQuality48=new URLSearchParams(location.search).get('quality');
+const explicitGL48=['fast','high','auto'].includes(requestedQuality48);
+try{
+ if(requestedQuality48==='cpu')throw Error('canvas');
+ renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!explicitGL48});
+ const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),name=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';
+ bootStatus.device=/SwiftShader|llvmpipe|softpipe|software rasterizer|Microsoft Basic Render/i.test(name)?'software-confirmed':ext?'nonsoftware-reported':'unreported';
+ if(!explicitGL48&&bootStatus.device==='software-confirmed'){
+  renderer.dispose();renderer.forceContextLoss?.();throw Error('software rendering');
+ }
+}catch(e){
+ renderer=window.EP07CanvasView(T);bootStatus.device='canvas-cpu';stream48?.discardTextures();
 }
+markBoot('rendererCreated');
 const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||new URLSearchParams(location.search).get('quality')==='fast';
 if(light38)$('quality').value='fast';
 let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false,captureBufferTemporary38=false;
@@ -191,9 +208,9 @@ const R=410,st=[];for(let i=0;i<6;i++){let a=Math.PI/2-i*Math.PI/3,px=Math.cos(a
 // application and catch faces created while the asynchronous boot pass awaits
 // decoded textures; never dispose shared island cache or active anchors.
 const photoFaceQueue=new Set(),photoFaceReports=new Map();let photoDrainBusy=false,photoDrainPromise=null,photoModulesReady=false,photoInitialComplete=false,photoHadFailure=false;
-function enqueuePhotoFace(g){photoFaceQueue.add(g);if(photoModulesReady){if(window.ep07?.photoState!=='fallback')window.ep07.photoState='loading';void drainPhotoFaces();}}
+function enqueuePhotoFace(g){if(renderer.isSoftware38)return;photoFaceQueue.add(g);if(photoModulesReady){if(window.ep07?.photoState!=='fallback')window.ep07.photoState='loading';void drainPhotoFaces();}}
 function finishPhotoFaces(){
- if(!photoInitialComplete||photoFaceQueue.size)return;
+ if(renderer.isSoftware38||!photoInitialComplete||photoFaceQueue.size)return;
  window.ep07.photoState=photoHadFailure?'fallback':'prepared';
  if(photoHadFailure)$('materialStatus').textContent='部分摄影材质未能加载，保留原程序材质';
  lastInput=performance.now();
@@ -1860,7 +1877,7 @@ function start38(id){
  run38={...p,face:p.shot==='send'?game.senderWindowLayer('original',p.station,p.visit):p.face,duration:p.shot==='opening'||p.shot==='swap'&&!p.focus?(openingGate?.duration||p.duration):p.duration,gateOffset:p.shot==='opening-sample'?(openingGate?.cuts?.sampleStart||0):p.focus?Math.max(0,(openingGate?.phases?.[0]?.entry||0)-2):0,t:0,speed:1,playing:p.duration>0,lastPresented:performance.now(),special:['gate','swap','palm','memory','opening','opening-sample'].includes(p.shot)};
  if(p.shot==='receive'){
   run38.trail=new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({color:0xffda83,dashSize:.14,gapSize:.09,depthWrite:false}));
-  run38.trail.name='脚点轨迹';ship.add(run38.trail);startS1Sound46(run38);
+  run38.trail.userData.path38=true;run38.trail.name='脚点轨迹';ship.add(run38.trail);startS1Sound46(run38);
  }
  sample38(0);if(p.shot==='keycustody')syncWorld(state,p.at);refresh();return true;
 }
@@ -2042,7 +2059,12 @@ window.ep07.track38={
 
 fixedLocalBatch=window.EP07ExactLocalBatch?.fixed(T,centralTransfer);window.ep07.fixedLocalBatchStats=()=>fixedLocalBatch?.stats()||null;const boot=performance.now();bootStatus.phase='geometry';if(window.EP07ScanReady48&&!(await window.EP07ScanReady48))throw Error('岸岩资源未能载入，请重试');
 if(!renderer.isSoftware38&&stream48){await stream48.prepare('coast');ctx.coast48=stream48.take('coast')?.tiles}
-markBoot('stationBuildStart');await prepare48(1);delete ctx.coast48;markBoot('stationBuildDone');setCamera('dock');water.setReflection?.(false);syncWorld(state,0);refresh();window.ep07.photoReady=false;window.ep07.photoState='loading';await stage48('绘制实时首帧');await presentInitialFrame();bootStatus.resizePending=false;setTimeout(()=>{water.setReflection?.(quality!=='fast');if(quality!=='fast')lastInput=performance.now()},500);$('loading').classList.add('hide');window.ep07.ready=true;progress48('');window.ep07.firstReady=performance.now()-appStart;window.ep07.photoReady=false;window.ep07.getBootStatus=()=>({...bootStatus,marks:{...bootStatus.marks},photo:window.ep07.photoState});
+markBoot('stationBuildStart');await prepare48(1);delete ctx.coast48;markBoot('stationBuildDone');setCamera('dock');water.setReflection?.(false);syncWorld(state,0);refresh();window.ep07.photoReady=false;window.ep07.photoState='loading';await stage48('绘制实时首帧');
+try{await presentInitialFrame()}catch(e){
+ if(renderer.isSoftware38)throw e;
+ useCanvas48();await stage48('转入兼容预览');await presentInitialFrame();
+}
+bootStatus.resizePending=false;setTimeout(()=>{water.setReflection?.(quality!=='fast');if(quality!=='fast')lastInput=performance.now()},500);$('loading').classList.add('hide');window.ep07.ready=true;progress48('');window.ep07.firstReady=performance.now()-appStart;window.ep07.photoReady=false;window.ep07.getBootStatus=()=>({...bootStatus,marks:{...bootStatus.marks},photo:window.ep07.photoState});
 // Do not parse 10MB of photo scripts immediately after the "ready" signal
 // while the operator is starting a route or crossing layers. While waiting,
 // the same actual model remains usable with honest procedural materials.
@@ -2058,7 +2080,8 @@ function photoLoadBusy(){if(parked48||building48||document.hidden)return true;
 // perform the next mutation if walking/route selection started during decode.
 async function waitForPhotoIdle(){
  await new Promise(r=>setTimeout(r,0));
- while(photoLoadBusy())await new Promise(r=>setTimeout(r,350));
+ while(!renderer.isSoftware38&&photoLoadBusy())await new Promise(r=>setTimeout(r,350));
+ if(renderer.isSoftware38)throw Error('已切换兼容预览');
 }
 async function installPhotoBatches(){
  await waitForPhotoIdle();
@@ -2067,6 +2090,7 @@ async function installPhotoBatches(){
  if(window.installEP07FarStatic&&!farStatic){try{farStatic=installEP07FarStatic(T,shipObj);}catch(e){console.warn('EP07 optional far batching fallback',e.message);}}
 }
 async function loadPhotographyWhenIdle(){
+ if(renderer.isSoftware38)return;
  if(photoLoadBusy()){setTimeout(loadPhotographyWhenIdle,800);return;}
  try{
   await window.EP07DeferredPhoto?.load?.(waitForPhotoIdle);
@@ -2084,6 +2108,7 @@ async function loadPhotographyWhenIdle(){
   markBoot('photoSetupComplete');$('materialStatus').textContent='实拍PBR · '+r.materials+' 个船体材质 / 一岛扫描岩壁 / 栈道木纹；二岛灰泥与石铺照片按需加载；其余程序材质';
   finishPhotoFaces();
  }catch(e){
+  if(renderer.isSoftware38)return;
   window.ep07.cabinMaterialResult=await shipObj.cabinReady;
   await installPhotoBatches();
   photoHadFailure=true;photoInitialComplete=true;window.ep07.photoReady=true;window.ep07.photoState='fallback';markBoot('photoFallback');window.ep07.photoResult={ok:false,error:e.message};$('materialStatus').textContent='摄影材质未能加载，已保留程序材质';console.warn('EP07 photo material fallback',e.message);
@@ -2092,8 +2117,34 @@ async function loadPhotographyWhenIdle(){
 }
 if(renderer.isSoftware38){window.ep07.photoState='canvas';$('quality').disabled=true;photoFaceQueue.clear()}
 else setTimeout(loadPhotographyWhenIdle,light38?9000:3000);window.ep07.pauseRender=false;window.ep07.opaqueSeaCullStats=()=>({...waterOcclusion38});if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setOpaqueSeaCullForQA=(enabled)=>{waterOcclusion38.enabled=!!enabled;};if(new URLSearchParams(location.search).get('qa')==='1')window.ep07.setSingleMatrixUpdateForQA=(enabled)=>{skipRedundantMatrixUpdate38=!!enabled;};window.ep07.lifecycleStats=()=>({loaded:st.filter(s=>s.loaded).map(s=>s.id),geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,heap:performance.memory?.usedJSHeapSize??null,reflection:water.stats?.(),queuedPhoto:photoFaceQueue.size,photoDrainBusy});
-renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();bootStatus.phase='context-lost';bootStatus.error='WebGL 图形上下文丢失，等待恢复';playing=false;window.ep07.pauseRender=true;toast('图形上下文丢失，场景资料保留，等待恢复');});
-renderer.domElement.addEventListener('webglcontextrestored',()=>{bootStatus.phase='interactive';bootStatus.error=null;resizeFailedRevision=-1;viewportRevision++;bootStatus.viewportRevision=viewportRevision;bootStatus.resizePending=true;window.ep07.pauseRender=false;renderer.shadowMap.needsUpdate=true;ctx.fastReflectionFailed=false;water.setReflection?.(quality!=='fast');lastInput=performance.now();toast('图形上下文恢复，继续当前机位');});
+// Keep the original canvas as the input surface. The fallback shares all
+// scene objects, the same camera and live game state. Never replay a run.
+function useCanvas48(){
+ if(renderer.isSoftware38)return;
+ const old=renderer,layer=window.EP07CanvasView(T);
+ renderer=layer;ctx.renderer=layer;window.ep07.renderer=layer;quality='fast';
+ const input=old.domElement;
+ Object.assign(input.style,{position:'absolute',inset:'0',opacity:'0'});
+ Object.assign(layer.domElement.style,{position:'absolute',inset:'0',pointerEvents:'none'});
+ view.prepend(layer.domElement);
+ bootStatus.device='canvas-cpu';bootStatus.error=null;bootStatus.phase='rendering';
+ ctx.fastReflectionPermitted=false;ctx.sharpReflectionRequest=false;
+ window.ep07.photoState='canvas';window.ep07.photoReady=false;
+ photoModulesReady=false;photoFaceQueue.clear();water.setReflection?.(false);
+ $('quality').value='fast';$('quality').disabled=true;
+ resizeFailedRevision=-1;resize();lastInput=performance.now();
+ try{old.dispose()}catch{}
+}
+if(!renderer.isSoftware38)renderer.domElement.addEventListener('webglcontextlost',e=>{
+ e.preventDefault();if(renderer.isSoftware38)return;
+ try{
+  fastFrameFence=null;useCanvas48();draw38(cam);markResizeFrame();
+  bootStatus.phase='interactive';bootStatus.firstPresented=true;
+  window.ep07.pauseRender=false;progress48('');
+  toast('图形设备失去响应，已保留当前机位并切换兼容预览');
+ }catch(err){bootStatus.phase='context-lost';bootStatus.error=err.message;window.ep07.pauseRender=true;}
+},{once:true});
+
 window.ep07.draw=()=>{state=readState();if(openingGateRunning()&&run38?.special)applyOpeningGateFrame(performance.now());sky.position.copy(cam.position);syncWorld(state,run38?state.elapsed:performance.now()/1000);pose38();renderer.shadowMap.needsUpdate=true;draw38(cam);if(!captureBufferTemporary38){markResizeFrame();markPhotoFrame();refresh();}return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}};
 // A sharp software still is rendered at the former actual fast buffer
 // limit, not an enlarged copy of the preview. Keep this temporary buffer
@@ -2212,9 +2263,9 @@ function sampleAdaptiveMovingFrame(now,moving){
 window.ep07.getAdaptiveResolutionState=()=>({quality,scale:adaptiveScale,moving:adaptiveMoving,quietMs:Math.max(0,performance.now()-adaptiveLastMotion),restoreCount:adaptiveRestoreCount,movingFPS:adaptiveMovingFPS,dpr:renderer.getPixelRatio(),resizePending:bootStatus.resizePending});
 // The portal may keep a single stationary director scene for a short return.
 // Pausing here freezes simulation before the regular frame code consumes dt.
-if(renderer.isSoftware38){
+{
  for(const name of ['input','change','click','keydown','wheel','pointerup']){
-  document.addEventListener(name,()=>{if(!parked48)lastInput=performance.now()},{capture:true,passive:true});
+  document.addEventListener(name,()=>{if(renderer.isSoftware38&&!parked48)lastInput=performance.now()},{capture:true,passive:true});
  }
 }
 function routeStation48(id){

@@ -8,7 +8,7 @@ window.EP07CanvasView=function(T){
  const sphere=new T.Sphere(),clip=new T.Frustum(),col=new T.Color();
  let target=null,ratio=1,xyz=new Float32Array(4096);
  function resize(){
-  const r=Math.min(1,640/Math.max(1,size.x),420/Math.max(1,size.y));
+  const r=Math.min(1,880/Math.max(1,size.x),560/Math.max(1,size.y));
   canvas.width=Math.max(2,Math.round(size.x*r));canvas.height=Math.max(2,Math.round(size.y*r));
  }
  function surface(key,w,h){
@@ -21,18 +21,23 @@ window.EP07CanvasView=function(T){
   return b;
  }
  function pack(r,g,b){return 0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r)}
- function render(scene,camera){
+ function render(scene,camera,opaqueWater=false){
   const dst=target?surface(target.texture,192,96):surface(canvas,canvas.width,canvas.height);
   const {w,h,depth,pixels}=dst;
   info.render.calls=0;info.render.triangles=0;depth.fill(0);
   scene.updateMatrixWorld();camera.updateMatrixWorld(true);
   pv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);clip.setFromProjectionMatrix(pv);
   const eye=camera.position,rot=camera.matrixWorld.elements,fy=camera.projectionMatrix.elements[5],fx=camera.projectionMatrix.elements[0];
-  const side=eye.y<-.6?-1:1;
+  const side=eye.y<0?-1:1;
+  const occludes=!target&&opaqueWater&&Math.abs(eye.y)>camera.near;
+  // Ray parameter is view-space Z distance. Intersect the actual Y=0 sea,
+  // disabling its depth mask when the crossing membrane is transparent.
+  const invHeight=occludes?-1/eye.y:0;
   for(let y=0;y<h;y++){
    const base=rot[5]*(1-2*y/h)/fy-rot[9];
    for(let x=0;x<w;x++){
     const ray=base+rot[1]*(2*x/w-1)/fx,sea=ray*side<0;
+    if(occludes&&sea)depth[y*w+x]=ray*invHeight;
     const k=Math.min(1,Math.abs(ray)*2.8);
     const ripple=sea?Math.sin(23*y/(k+.06)+2*Math.sin(x*.03+y*.1))*3:0;
     pixels[y*w+x]=sea?pack(145-96*k+ripple,179-73*k+ripple,188-68*k+ripple):pack(221-70*k,230-39*k,229-16*k);
@@ -43,6 +48,7 @@ window.EP07CanvasView=function(T){
    if(!mc||!mc.visible||mc.opacity<.48||mc.isShaderMaterial||!p||p.itemSize!==3||p.isInterleavedBufferAttribute)return;
    if(!g.boundingSphere)g.computeBoundingSphere();
    sphere.copy(g.boundingSphere).applyMatrix4(matrix);
+   if(occludes&&side*sphere.center.y < -sphere.radius)return;
    const radius=sphere.radius,d=sphere.center.distanceTo(eye);
    if(d-radius>550||!clip.intersectsSphere(sphere)||(d>3&&radius*fy*h<d*1.25))return;
    const n=p.count,a=p.array,idx=g.index?.array,count=idx?idx.length:n;
@@ -54,8 +60,11 @@ window.EP07CanvasView=function(T){
     v[j]=w*.5*(1+(q[0]*X+q[4]*Y+q[8]*Z+q[12])*inv);
     v[j+1]=h*.5*(1-(q[1]*X+q[5]*Y+q[9]*Z+q[13])*inv);v[j+2]=inv;
    }
-   const vc=mc.vertexColors&&g.attributes.color,uv=g.attributes.uv?.array,tex=uv&&mc.map&&buffers.get(mc.map);
+   const bed=g.attributes.scanBedColor;
+   const vc=bed||(mc.vertexColors&&g.attributes.color),uv=g.attributes.uv?.array,tex=uv&&mc.map&&buffers.get(mc.map);
    col.copy(mc.color||{r:.4,g:.45,b:.45});
+   if(bed)col.setRGB(.93,.95,.96);
+   else if(mc.userData?.ep07Scan||o.name.startsWith('Poly Haven CC0 '))col.setHex(0x77756a);
    // The standard hull map carries the paint. Preserve the blue boat in the flat pass.
    if(mc.name==='EP07 deep blue-gray hull plates')col.setHex(0x335a70);
    else if(mc.name==='EP07 dark saline waterline')col.setHex(0x283d4b);
@@ -70,6 +79,7 @@ window.EP07CanvasView=function(T){
    for(let j=g.drawRange.start;j+2<end;j+=3){
     const A=idx?idx[j]:j,B=idx?idx[j+1]:j+1,C=idx?idx[j+2]:j+2;
     const i=3*A,k=3*B,l=3*C,iz=v[i+2],kz=v[k+2],lz=v[l+2];
+    if(bed&&g.attributes.scanFade&&(g.attributes.scanFade.getX(A)+g.attributes.scanFade.getX(B)+g.attributes.scanFade.getX(C))<.18)continue;
     if(!iz||!kz||!lz)continue;
     const x=v[i],y=v[i+1],x1=v[k],y1=v[k+1],x2=v[l],y2=v[l+1];
     const ax=x1-x,ay=y1-y,bx=x2-x,by=y2-y,det=ax*by-ay*bx;

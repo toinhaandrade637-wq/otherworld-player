@@ -1,8 +1,8 @@
 [
   {
     "path": "CHANGELOG.md",
-    "bytes": 528,
-    "sha256": "1774e84cae20e896d194505f2478e125c24ff1cf22bfd5d167f799bfb7559bb1"
+    "bytes": 1046,
+    "sha256": "45419780b63392f8865d7a90caa765b33b251b7ee7bd3dca3aee0506519636c5"
   },
   {
     "path": "README.md",
@@ -12,12 +12,12 @@
   {
     "path": "index.html",
     "bytes": 28152,
-    "sha256": "40d61c14250bdc3cd6ac415bd28d13d323beca272e86cfbf00603c26dc9074e8"
+    "sha256": "8d195ce99ad9c850f60d2c423ec9e61b587912254440e9e3368be226667a135a"
   },
   {
     "path": "src/canvas-view.js",
-    "bytes": 7316,
-    "sha256": "57f4343d84c07c5612a072b67f95d5237faf7a0e81d707f06f05bf84cd0f639d"
+    "bytes": 8014,
+    "sha256": "ee76ac315dfa2d9e2b568b3dd29ebd1fc5e0d3d10cc05aa2b6a3902501bc1f27"
   },
   {
     "path": "src/coast48/coast_rocks_03-0.bin",
@@ -121,8 +121,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 293113,
-    "sha256": "42b607b05ae4d6b74b4f8a06d20998a0af53d82706b5584085e41df18dfa5030"
+    "bytes": 294908,
+    "sha256": "57050044c777d4f3a222f63008ef52a7094bc86980e4c679573d1e663c5b15d2"
   },
   {
     "path": "src/materials.js",
@@ -138,6 +138,11 @@
     "path": "src/qa/progressive48.cjs",
     "bytes": 5239,
     "sha256": "a08cb4e6f2727a6492541a24d9cbfb08147ecfebcb78d574466a881236448649"
+  },
+  {
+    "path": "src/qa/sea48.cjs",
+    "bytes": 1169,
+    "sha256": "e054bc186b59d920f0803c8409e57fc456e15e7fefb135c7220f7f00e47e3a53"
   },
   {
     "path": "src/qa/worker48.cjs",
