@@ -47,6 +47,8 @@ window.EP07ShipSteps48=function*(ctx){
  M.paint=mat(0x869397,.67,.065,pNoise?{map:pNoise,bumpMap:bump(pNoise),bumpScale:.0025}:{}); // weathered light-grey steel superstructure in reference
  M.blue=mat(0x344957,.68,.10);M.boot=mat(0x203240,.73,.07);M.deck=mat(0x596366,.57,.12,dNoise?{map:dNoise,bumpMap:bump(dNoise),bumpScale:.007}:{});M.under=mat(0x566c77,.81,.10);M.steel=mat(0x879393,.51,.60);M.dark=mat(0x38464a,.79,.15);M.frame=mat(0x5c4837,.84,.04,wNoise?{map:wNoise,bumpMap:bump(wNoise),bumpScale:.012}:{});M.rust=mat(0x704b35,.89,.15);M.wood=mat(0x3e352d,.87,.02);M.paper=mat(0xb7b6ad,.96,.0);M.binding=mat(0x61565a,.95,.0);M.rubber=mat(0x181e20,.96,.04);M.rope=mat(0x81796a,.95,.0);M.white=mat(0xc9cfc9,.7,.1);M.brass=mat(0x786b4b,.56,.72);M.bronze=mat(0x63583d,.54,.74);M.red=mat(0x763d31,.88,.0);M.black=mat(0x10191b,.82,.25);M.fabric=mat(0x252d30,.98,.0);M.glass=new T.MeshPhysicalMaterial({color:0xc5d2cc,metalness:0,roughness:.105,ior:1.46,clearcoat:.58,clearcoatRoughness:.14,transparent:true,opacity:.15,envMapIntensity:.88,side:T.DoubleSide,depthWrite:false});
  M.inner=mat(0x788789,.74,.035,pNoise?{map:pNoise,bumpMap:bump(pNoise),bumpScale:.0025}:{});M.lowerTrim=mat(0x637478,.77,.075,pNoise?{map:pNoise,bumpMap:bump(pNoise),bumpScale:.004}:{});M.innerDark=mat(0x83908e,.75,.03,pNoise?{map:pNoise,bumpMap:bump(pNoise),bumpScale:.0025}:{});M.hardwood=mat(0x6f5140,.62,.04,wNoise?{map:wNoise,bumpMap:bump(wNoise),bumpScale:.004}:{});M.seatVinyl=mat(0x354141,.76,.01);M.edgeRubber=mat(0x282b28,.86,.0);M.mattSteel=mat(0x727f7b,.57,.42);M.cream=mat(0xc0c1ac,.77,.07);M.signDark=mat(0x354441,.68,.15);
+ M.safetyRed=M.red;M.safetyYellow=M.brass;M.label=M.paper;M.instrument=M.dark;
+ const cabinFittings=window.EP07CabinFittings?.create?.(T,M)||null;
  // Semantic names connect production PBRs by physical material, not approximate color.
  Object.assign(M.paint,{name:'EP07 marine cabin paint'});Object.assign(M.under,{name:'EP07 exterior deck paint'});for(let k of ['blue','boot','dark','inner','lowerTrim','innerDark','cream'])M[k].name='EP07 interior or dark paint '+k;
  for(let k of ['wood','frame','hardwood'])M[k].name='EP07 solid wood '+k;for(let k of ['steel','mattSteel'])M[k].name='EP07 steel '+k;M.deck.name='EP07 deck';M.rust.name='EP07 rust';M.rubber.name='EP07 rubber';M.glass.name='EP07 glass';
@@ -448,7 +450,7 @@ window.EP07ShipSteps48=function*(ctx){
   }
  }
  function roofCamber(par){let v=[],uv=[],ix0=[],ix1=[],nx=40,nz=12,hw=Z+.15;for(let k=0;k<2;k++)for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){let x=x0-.12+(pilot0-x0+.24)*i/nx,z=(j/nz*2-1)*hw,y=H+.02+(k?.12+.13*(1-(z/hw)**2):0);v.push(x,y,z);uv.push(x,z);}let N=(nx+1)*(nz+1),t=(i,j)=>i*(nz+1)+j;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let a=t(i,j),b=t(i+1,j),c=t(i+1,j+1),d=t(i,j+1);ix0.push(a,b,d,b,c,d);ix1.push(a+N,d+N,b+N,b+N,d+N,c+N);}function rim(a,b){ix1.push(a,a+N,b,b,a+N,b+N)}for(let i=0;i<nx;i++){rim(t(i,0),t(i+1,0));rim(t(i+1,nz),t(i,nz));}for(let j=0;j<nz;j++){rim(t(0,j+1),t(0,j));rim(t(nx,j),t(nx,j+1));}let g=geo(v,uv,ix0.concat(ix1));g.addGroup(0,ix0.length,0);g.addGroup(ix0.length,ix1.length,1);mesh(g,[M.cabinCeiling,M.paint],null,par,'passenger.roof');}
- function layer(id,face,base,sign){const l=named('ship.'+id,hull);l.position.y=base;l.scale.y=sign;const walls=named(id+'.walls',l),rooms=named(id+'.rooms',l),roof=named(id+'.roof',l),details=named(id+'.fittings',l),candidate=[],roomDoors=[],path=[],walkGroups=[];
+ function layer(id,face,base,sign){const l=named('ship.'+id,hull);l.position.y=base;l.scale.y=sign;const walls=named(id+'.walls',l),rooms=named(id+'.rooms',l),roof=named(id+'.roof',l),details=named(id+'.fittings',l),visualFittings=named(id+'.quality_fittings',l),candidate=[],roomDoors=[],path=[],walkGroups=[];
   for(let side of [-1,1])for(let i=0;i<3;i++){const x=roomX[i],a=x-rh,b=x+rh,z=side*C,oz=side*Z,g=named(id+'_candidate_'+(candidate.length+1),rooms),dc=x+.74,dw=.96,da=dc-dw/2,db=dc+dw/2,spawn=[x+.50,base,side*1.40+OFFSET];
    candidate.push(spawn);roomDoors.push([dc,base,z+OFFSET]);path.push([spawn,[dc,base,side*1.36+OFFSET],[dc,base,z+OFFSET],[dc,base,OFFSET],[0,base,OFFSET]]);
    for(let xx of [a,b])transverse(xx,Math.min(z,oz),Math.max(z,oz),g);
@@ -498,6 +500,7 @@ window.EP07ShipSteps48=function*(ctx){
   for(let side of [-1,1])wallX(ex1,pilot0,side*Z,walls,[[3.20,4.35,.02,2.10,true,M.steel],[4.65,6.48,1.02,2.08,false,M.steel]],false);
   transverse(ex1,-C,C,walls,[-.79,.79,2.14]);transverse(pilot0,-Z,Z,walls,[-.74,.74,2.14]);
   const pil=named(id+'.wheelhouse',l),PZ=2.62,PH=H+.56;for(let side of [-1,1])openWallX(pilot0,10.62,0,PH,side*PZ,.12,[[7.03,8.15,1.03,2.47,false,M.steel],[8.32,9.36,1.03,2.47,false,M.steel],[9.51,10.43,1.03,2.47,false,M.steel]],pil);
+  if(cabinFittings){cabinFittings.instrumentCluster(pil,9.92,1.18,0,'wheelhouse.actual_instrument_cluster');}
   const contour=[[-PZ,10.62],[-2.10,10.95],[-1.38,11.32],[0,pilot1],[1.38,11.32],[2.10,10.95],[PZ,10.62]];
   for(let j=0;j<contour.length-1;j++){let [z0,x0]=contour[j],[z1,x1]=contour[j+1],dx=x1-x0,dz=z1-z0,w=Math.hypot(dx,dz),p=named('pilot.curved.front_pane',pil);p.position.set((x0+x1)/2,0,(z0+z1)/2);p.rotation.y=Math.atan2(dx,dz);box(.13,1.03,w+.02,0,.515,0,M.paint,p);box(.13,PH-2.53,w+.02,0,(PH+2.53)/2,0,M.paint,p);box(.018,1.50,w-.065,0,1.78,0,M.glass,p).castShadow=false;for(let zz of [-w/2,w/2])box(.14,1.53,.06,0,1.78,zz,M.steel,p);}
   let sh=new T.Shape();sh.moveTo(pilot0-.12,-PZ-.13);for(let [z,x] of contour)sh.lineTo(x+.10,z*1.045);sh.lineTo(pilot0-.12,PZ+.13);sh.closePath();let cap=mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelSize:.06,bevelThickness:.045,bevelSegments:2,steps:1,curveSegments:5}),M.paint,[0,PH+.055,0],roof,'wheelhouse.cap');cap.rotation.x=-Math.PI/2;
@@ -518,6 +521,13 @@ window.EP07ShipSteps48=function*(ctx){
    for(let y of [.55,1.5,2.20])rod([x0-.08,y,side*(Z-.04)],[x0-.14,y,side*(Z-.04)],.012,M.steel,drainage);
   }
 
+  if(cabinFittings){
+   cabinFittings.safetyStation(visualFittings,-11.72,.16,sign*1.03,'cabin.safety_station.forward');
+   cabinFittings.safetyStation(visualFittings,-8.35,.16,sign*1.03,'cabin.safety_station.midship');
+   cabinFittings.servicePanel(visualFittings,-10.48,H-.08,sign*.18,'cabin.ceiling_service_panel.forward');
+   cabinFittings.servicePanel(visualFittings,-7.36,H-.08,sign*.18,'cabin.ceiling_service_panel.aft');
+   cabinFittings.corridorHandrail(visualFittings,-11.86,-4.30,1.36,sign*.82,'cabin.continuous_corridor_handrail');
+  }
   // Structural transverse beams and lamps aligned with these actual coordinates, compact humane headroom.
   for(let x=x0+.30;x<pilot0;x+=1.15)box(.09,.105,2*Z-.06,x,H-.0525,0,M.dark,roof);
   for(let z of [-.74,.74])rod([x0,H-.10,z],[pilot0,H-.10,z],.024,M.dark,roof);
@@ -693,7 +703,7 @@ window.EP07ShipSteps48=function*(ctx){
  function phoneBounds(o,face,out){let m=new T.Matrix4().multiplyMatrices(root.matrixWorld.clone().invert(),o.matrixWorld),base=face==='A'?U:L,sign=face==='A'?1:-1;
  for(let i=0;i<o.userData.telephoneCollision.length;i++){let p=o.userData.telephoneCollision[i],b=new T.Box3(new T.Vector3(...p.min),new T.Vector3(...p.max)).applyMatrix4(m),lo=Math.min(sign*(b.min.y-base),sign*(b.max.y-base)),hi=Math.max(sign*(b.min.y-base),sign*(b.max.y-base));if(hi<.11||lo>2.35||b.max.x-b.min.x<.018||b.max.z-b.min.z<.018)continue;out.push({face,id:'phone:'+o.id+':'+i,dynamic:false,active:true,xMin:b.min.x,xMax:b.max.x,yMin:b.min.y,yMax:b.max.y,zMin:b.min.z,zMax:b.max.z});}
  }
- root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}
+ root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.userData?.navExclude||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}
  function getWalkObstacles(){root.updateMatrixWorld(true);const a=stat.slice();for(let {g} of gateCabin.concat(gateRail).concat(sternLeaves))boundsFor(g,'A',a,true,true);boundsFor(apron,'A',a,true,true);a[a.length-1].active=!sternOpen;for(let {g,face} of passengerGates)boundsFor(g,face,a,true,true);for(let {leaf} of gateLeaves.concat(departLeaves))boundsFor(leaf,'A',a,true,true);if(terminalIsText)boundsFor(bank,'A',a,true,true);for(let d of lightDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of storageDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of splitSlides)boundsFor(d.slide,'A',a,true,true);if(separationProgress>.42)boundsFor(splitPanel,'A',a,true,true);return a;}
  function getWalkSurfaces(){let out=[];for(let face of ['A','B']){const b=face==='A'?U:L;
   function strip(a,c){let mid=(a+c)*.5,ww=Math.min(deckWidthAt(a,face),deckWidthAt(c,face),deckWidthAt(mid,face))-.09,yy=deckHeightAt(mid,face),y0=deckHeightAt(a,face),y1=deckHeightAt(c,face);if(ww<.16)return;out.push({face,id:'deck_strip',xMin:a,xMax:c,zMin:RZ(-ww),zMax:RZ(ww),y:yy,yMin:Math.min(y0,y1)-.01,yMax:Math.max(y0,y1)+.01});}
