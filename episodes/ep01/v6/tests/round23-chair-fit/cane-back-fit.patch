@@ -1,0 +1,19 @@
+--- a/episodes/ep01/v6/src/world.js
++++ b/episodes/ep01/v6/src/world.js
+@@ -1289,7 +1289,15 @@
+         // Slightly reclined open back attached to rear legs.
+         for(let z of [-.174,.174])rod([.164,.444,z],[.248,.86,z],.022,chairWood,g);
+         for(let y of [.57,.85])rod([.164+(y-.444)*.20,y,-.174],[.164+(y-.444)*.20,y,.174],.019,chairWood,g);
+-        plane(.305,.245,cane,.210,.716,0,0,-PI/2,0,g).rotation.x=.20;
++        // Panel follows the actual splayed back posts, not a twist about
++        // the panel normal (which left the old corner out in space).
++        // Engage the inside rail/leg surfaces by 2–4mm, as a bound cane
++        // insert, without changing a chair's load frame or envelope.
++        const backSlope=new T.Vector3(.084,.416,0).normalize(),backAcross=new T.Vector3(0,0,1);
++        const backY=(.5855+.8345)/2,backX=.164+(backY-.444)*.084/.416;
++        const backCane=plane(.309,(.8345-.5855)/backSlope.y,cane,backX,backY,0,0,0,0,g);
++        backCane.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(backAcross,backSlope,new T.Vector3().crossVectors(backAcross,backSlope)));
++        backCane.name='caneChairFittedBackInsert';
+         for(let z of [-.177,.177]){rod([-.143,.448,z],[-.13,.63,z],.012,chairWood,g);
+           box(.31,.026,.046,chairWood,.023,.648,z,0,g);}
+         for(let z of [-.14,.14])rod([-.12,.19,z],[.12,.19,z],.013,chairWood,g);

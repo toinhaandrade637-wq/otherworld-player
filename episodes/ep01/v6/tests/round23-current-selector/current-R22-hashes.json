@@ -1,0 +1,18 @@
+{
+  "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js": "f419c3fbbf8bd3333e417a80aa9d21726ee763296dde1421ca91ac2610bfac92",
+  "src/vendor/cat-retarget-support.js": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15",
+  "src/vendor/cat-retarget-transport.js": "3c10fc57f3d13bd5cbbbfe60c5b26dca3f52595f09ec8179adf800ce6f57e935",
+  "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js": "072a86d8e992eaf895cedc953eea8a9a421f446b99f1292cde7d3633826201ca",
+  "src/vendor/cat-retarget-support-route-gait.js": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840",
+  "src/vendor/cat-retarget-support-route-terrain.js": "ee0ad6c3186afd2a58f84007b01a99bedafb3fb9449ff345e8458c6215ebbeca",
+  "src/vendor/tabby-joints.mjs": "2e73865092705eab553d98787e76bda75269b1c11679bfd1bdb33d5d5d4af191",
+  "src/tabby-domestic.js": "4e1a0af5d503694acbf316b1e1532a7775d493dc020d2e06d3f1e8cbdcc38d80",
+  "src/tabby-guard.js": "2fe6a540d6c370b57acb0417c082b612e599493df1c02b72b4b5c0f482161735",
+  "src/tabby-life.js": "7f5de90c53d623394776bf628dfca44a84e0dc5830201adab1eaf72fcb53c4a3",
+  "src/tabby-whiskers.js": "c4f0502e3ee112019406b6f7dfd9497c36c3129bc63cccc1155366eabb92d118",
+  "src/residence.js": "f8b635e46eb71ad7c5cdc869cf254e11624e86fa12ff18addbed1bbcfce7d17a",
+  "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+  "src/stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+  "src/layout.js": "6bfd41a6762d085cde5a1d65229e44c8502495a5a682dc67c4dace401a95ecef",
+  "src/world.js": "fea431a0d1baf8920a7cb2b104de6d5e818cded78af3bb5e3b2c98c2d285c544"
+}

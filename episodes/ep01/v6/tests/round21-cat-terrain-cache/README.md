@@ -8,7 +8,7 @@ The candidate uses exact cached world matrices and actual skin vertices only dur
 
 Node 22+ with the public repository checked out. Actual native GLTF bytes are loaded with image handle placeholders (no WebGL). The full-room audit requires installed `@napi-rs/canvas`, decodes real room textures, uses native geometry and actual current room/stage/actors, and has no GPU render.
 
-From repository root; use this directory as TESTS and public checkout as REPO. After applying the candidate patch, the baseline loader text is recovered exactly by reversing the two intentional import/getter edits; its public baseline SHA is asserted. The candidate source SHA is asserted as well. Before patch application set `CANDIDATE_SUPPORT` to the candidate support module file (provided in the patch). The harness does not edit the checkout.
+Use the exact historical R21 integrated checkout (commit 9853b331440fd1987ac98f1f6518f1d9009972f3) for these historical proofs. R22 intentionally retired the decorative rug selector; see tests/round23-current-selector for current coat and selector validation. From repository root; use this directory as TESTS and public checkout as REPO. After applying the candidate patch, the baseline loader text is recovered exactly by reversing the two intentional import/getter edits; its public baseline SHA is asserted. The candidate source SHA is asserted as well. Before patch application set `CANDIDATE_SUPPORT` to the candidate support module file (provided in the patch). The harness does not edit the checkout.
 
 ```sh
 INTEGRATED=1 BASELINE_HASHES="$TESTS/baseline-hashes.json" node "$TESTS/loader-contract.mjs" "$REPO"

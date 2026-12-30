@@ -1,0 +1,38 @@
+{
+  "scope": "Actual published R22 selector; exactly preserves 162 loader/coat routes relative to frozen R21. Historical rug query intentionally ignored after actual borderChenille grass-like mesh builder removed; do not claim old rug behavior parity.",
+  "baselineR21": "9853b33",
+  "currentR22": "7dd95101809752a5bd1a3b0bfffc21cad365f1b1",
+  "cases": 162,
+  "retiredRug": {
+    "queryRemoved": true,
+    "pileScaleRemoved": true,
+    "pileBuilderRemoved": true,
+    "grassMeshRemoved": true
+  },
+  "approvedCurrentSourceChanges": {
+    "src/tabby-domestic.js": {
+      "R21": "43f2e3fc53174505367f2f3eb50fe02d6a234bec1bfaad2421ab8a4ac76cb551",
+      "R22": "4e1a0af5d503694acbf316b1e1532a7775d493dc020d2e06d3f1e8cbdcc38d80"
+    },
+    "src/tabby-guard.js": {
+      "R21": "5b64464967d5d2de24af3a1bee56adcf1b9fae70ee4b93304bee8f9c6cec1e90",
+      "R22": "2fe6a540d6c370b57acb0417c082b612e599493df1c02b72b4b5c0f482161735"
+    },
+    "src/tabby-life.js": {
+      "R21": "032a51aaabffff1e4bd250de34e71b0d25ff08599da8276ab9db5d92bee638ff",
+      "R22": "7f5de90c53d623394776bf628dfca44a84e0dc5830201adab1eaf72fcb53c4a3"
+    },
+    "src/tabby-whiskers.js": {
+      "R21": "4fbb8bb76e3d82b6e45d1f0534f1023a06220a6b0c0c3140da6be4a15cf08ae3",
+      "R22": "c4f0502e3ee112019406b6f7dfd9497c36c3129bc63cccc1155366eabb92d118"
+    },
+    "src/residence.js": {
+      "R21": "89225a93f9e47cdb7dd06fd1348ec3e505f6ab23445e09046d3b87830f523983",
+      "R22": "f8b635e46eb71ad7c5cdc869cf254e11624e86fa12ff18addbed1bbcfce7d17a"
+    },
+    "src/layout.js": {
+      "R21": "cc105349d713de98549eb306ba4b5ed0d9b53acd74ab901a4a4982c941b46b47",
+      "R22": "6bfd41a6762d085cde5a1d65229e44c8502495a5a682dc67c4dace401a95ecef"
+    }
+  }
+}

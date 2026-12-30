@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "7dd95101809752a5bd1a3b0bfffc21cad365f1b1",
+  "scope": "Actual R22 current native full world and Residence, fixed fitted cane back panels in existing frame and real cloth mascot seat contact. Real geometry/ray/static occupancy proof; no new raster or measured fabric mass/friction claim. R21 support proxy historical, current R22 rebase true seat ray minima and unrelated object/occupancy exact.",
+  "proofSHA256": {
+    "chair-before.json": "c00aba362391e614729db890b89ac2cbf7d8c19b2abfcbf89e03aad62a55a47d",
+    "chair-after.json": "d2fda0f334a7d0fe13c69b5fd524cb965fcf1c519501543f716a3c4f9204e6ed",
+    "tiger-fit-support.json": "ef58abda88bd5c5494e9c006b0c1430e4274bfe0e65b7feef2feafd14270915b",
+    "rebase/chair-before.json": "6c635becbf5421c5f247d09972669e57590f6d1695ccadd4fae3fecb4a5b8ed8",
+    "rebase/chair-after.json": "c6ad9035caea84e3be4cc75767bf4570ac6074cb1e28bc84535abf2642c0c6dc",
+    "tiger-seat-fit.patch": "e075419031a6bb6f6f8bc9427cc3c09eddd6cbd2c3a9fce002efb0deefe97a3a",
+    "cane-back-fit.patch": "a524b3879ee9bc937a3ea45472788ad4cfa3acbff11123eb6c55c926cef03824"
+  }
+}

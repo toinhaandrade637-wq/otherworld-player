@@ -114,8 +114,11 @@ function fitOut(T,world,view,TX){
    const top=new T.Raycaster(chair.localToWorld(V(-.092,1,.086)),V(0,-1,0)).intersectObject(seat,false)[0];
    if(!top)return;
    const y=chair.worldToLocal(top.point).y;
-   const toy=group(chair,-.092,y-.006,.086,'clothTiger');
-   toy.rotation.y=.92;
+   // Fit the original 309mm cloth mascot to its actual ribbed seat.
+   // The centre ray alone sank one foot 18.4mm; this tiny fitted lean
+   // gives the torso and both feet ~2mm textile compression.
+   const toy=group(chair,-.092,y-.00041354416,.086,'clothTiger');
+   toy.rotation.y=.92;toy.rotateX(-.08763001);toy.rotateZ(-.09774570);
    const fabric=c=>material(c,.93,0,{normalMap:TX.v6jerseyNormal,roughnessMap:TX.v6jerseyRough});
    const fur=fabric(0xd99332),dark=fabric(0x482a1d),belly=fabric(0xf4d8a5),red=fabric(0x9e2c1e),ink=material(0x1c1817,.28);
    ball(toy,red,0,.099,-.012,.091,.100,.079);

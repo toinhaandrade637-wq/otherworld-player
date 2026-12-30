@@ -1,0 +1,1002 @@
+{
+  "scope": "Actual R22 selector expressions, exact default/route/legacy, dark/grey, retired rug query ignored, no browser. Only terrain cache-buster changes after integration.",
+  "preserved": {
+    "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js": "f419c3fbbf8bd3333e417a80aa9d21726ee763296dde1421ca91ac2610bfac92",
+    "src/vendor/cat-retarget-support.js": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15",
+    "src/vendor/cat-retarget-transport.js": "3c10fc57f3d13bd5cbbbfe60c5b26dca3f52595f09ec8179adf800ce6f57e935",
+    "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js": "072a86d8e992eaf895cedc953eea8a9a421f446b99f1292cde7d3633826201ca",
+    "src/vendor/cat-retarget-support-route-gait.js": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840",
+    "src/vendor/cat-retarget-support-route-terrain.js": "ee0ad6c3186afd2a58f84007b01a99bedafb3fb9449ff345e8458c6215ebbeca",
+    "src/vendor/tabby-joints.mjs": "2e73865092705eab553d98787e76bda75269b1c11679bfd1bdb33d5d5d4af191",
+    "src/tabby-domestic.js": "4e1a0af5d503694acbf316b1e1532a7775d493dc020d2e06d3f1e8cbdcc38d80",
+    "src/tabby-guard.js": "2fe6a540d6c370b57acb0417c082b612e599493df1c02b72b4b5c0f482161735",
+    "src/tabby-life.js": "7f5de90c53d623394776bf628dfca44a84e0dc5830201adab1eaf72fcb53c4a3",
+    "src/tabby-whiskers.js": "c4f0502e3ee112019406b6f7dfd9497c36c3129bc63cccc1155366eabb92d118",
+    "src/residence.js": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70",
+    "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "src/stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "src/layout.js": "6bfd41a6762d085cde5a1d65229e44c8502495a5a682dc67c4dace401a95ecef",
+    "src/world.js": "50ed42e7e493619bfdeb127ed0f9b7e828b1fe5e7a19a85c44bc6b01d4ac4f7d"
+  },
+  "retiredRug": {
+    "queryRemoved": true,
+    "pileScaleRemoved": true,
+    "pileBuilderRemoved": true,
+    "grassMeshRemoved": true
+  },
+  "rigSHA": "68d97ad19dead567758066ff073a658b984f299a3fb0ce9f93a9fd73f58d8eca",
+  "cases": [
+    {
+      "search": "?",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=route&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catGait=Route&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=route&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=legacy&catGait=Route&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat.js?v=20261229-physical8-r8-cat",
+      "coat": "not applied by main",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=route&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=Footprint",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=Footprint&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=Footprint&catCoat=dark",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=Footprint&catCoat=dark&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "dark",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=Footprint&catCoat=grey",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    },
+    {
+      "search": "?catShape=short&catGait=Route&catTerrain=Footprint&catCoat=grey&rugPile=legacy",
+      "selected": "./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b",
+      "coat": "grey",
+      "rugPileScale": "removed in R22; query has no effect"
+    }
+  ]
+}

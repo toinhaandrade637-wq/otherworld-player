@@ -1,6 +1,11 @@
-# EP01 巨人住宅 · 三厘米视角 R22
+# EP01 巨人住宅 · 三厘米视角 R23（在制）
 
 [在线制作台](https://toinhaandrade637-wq.github.io/otherworld-player/#ep01) · [19 镜实拍](https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/review.html#cold) · [单独进入场景](v6/index.html?shot=cold) · [R22 猫脸与棋垫检查](v6/evidence/r22/verification.json) · [R19 猫动作检查](v6/evidence/r19/verification.json) · [R15 历史记录](v6/evidence/r15/verification.json)
+
+## R23 当前变化
+
+保留R22实际渲染对照和自然深色狸花、平铺棋垫。两张藤编椅真实靠背改为沿实际倾斜承重框接合；粉椅参考布偶的足底/躯干贴合真正座面、消除严重陷入。原生实际网格/射线与测得路线占用复验，不替代新GPU图或完整游戏实机验收。
+
 
 从棋垫上抬头，先让猫爪和六人同框。再看客厅剖视，定位沙发、书桌和粉椅。回到人物视线后，家具仍在相同的位置。实拍页可用左右键逐镜查看。开场、准备、沙发口、救援以及猫的动作均能切换旧帧。脸部和全身可查看同机位灰模。
 
