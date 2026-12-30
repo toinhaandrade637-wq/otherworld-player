@@ -173,7 +173,9 @@ function bodyPanels(b,p){
    const pull=x-.108-.094*(y-.357)-.01*sin(y*25+d*.32)
    const contact=(.269*ga(pull,.0075)-.146*ga(pull-.012,.012))*ga(y-.355,.089)
    const roll=.312*ga(x-.039,.021)*ga(y-.383,.063)*ga(t,.127)
-   return [pt,1.072-contact-roll-.23*arm-.262*seam+.163*facing+.182*stretch-.157*gathering-.804*shadow-.11*ga(y-.035,.012)]
+   // Keep the tailored fold map, but prevent the narrow armhole and seam
+   // cavities from combining into broad painted-looking vertical bands.
+   return [pt,1.072-contact-roll-.18*arm-.21*seam+.163*facing+.182*stretch-.105*gathering-.42*shadow-.11*ga(y-.035,.012)]
   },grey)
   // Topstitched shoulder follows the seam, even at grazing angles.
   const seamPath=(t,dy)=>{

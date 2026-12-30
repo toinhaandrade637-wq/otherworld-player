@@ -19,14 +19,20 @@ const lerp=(a,b,t)=>a+t*(b-a)
 const tone=(a,b,t)=>a.clone().lerp(b,t)
 const prop=[
  // jaw, cheeks, eye spacing, eye rise, opening, nose, nose tip y, mouth half, smile, brow pitch, brow elevation
- [ 0, 0,31,1.1,8.6,1.02,-35,23,-.3,2,16],
- [-3, 2,30.7,.55,9.05,.88,-32,26,4.8,.9,19],
- [-5, 1,31.8,1.25,10.4,.93,-31,21.6,1.5,1.6,18],
- [-3,-1,31,-.2,8.5,1,-34,22,-1.2,.3,16],
- [ 3, 1,32,1.5,9.3,.96,-34,24,.7,3,15],
- [ 3,-1,32,1.9,8.3,1.04,-36,23,.2,1.6,16],
- [-6, 0,31,.65,9.85,.96,-34,21.5,.05,1.25,19],
- [ 3,-1,31.45,.72,9.1,1.08,-37,23,.15,.94,16]]
+ // Slightly tighter eye spacing/aperture with a touch more nasal projection
+ // keeps the facial ratios human at the close portrait distance.
+ [ 0, 0,30.6,1.1,8.15,1.07,-35,22.6,-.3,2,16],
+ // Zhou's first fitted mouth was too wide and too elevated at the corners,
+ // which made the neutral bind pose read as a doll smile. Keep the nasal
+ // bridge and eye line intact while returning the vermilion to a quieter,
+ // adult proportion.
+ [-1, 1.2,30.8,.35,8.35,.97,-32.5,23.8,1.8,.9,18.5],
+ [-5, 1,31.3,1.25,9.86,.97,-31,21.2,1.5,1.6,18],
+ [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
+ [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
+ [ 3,-1,31.5,1.9,7.88,1.08,-36,22.5,.2,1.6,16],
+ [-6, 0,30.6,.65,9.35,1.00,-34,21.0,.05,1.25,19],
+ [ 3,-1,30.95,.72,8.65,1.12,-37,22.5,.15,.94,16]]
 // Physical pores and pigment variation are generated in head coordinates.
 function patch(parent,name,mat,n,m,fn,flip=false){
  const g=new T.BufferGeometry(),pos=new T.BufferAttribute(new Float32Array(3*(n+1)*(m+1)),3)
@@ -74,11 +80,11 @@ export function addFace(c,head){
  // red sheen on the epidermis so a broad key produces a soft, moist rolloff
  // instead of the dry Lambert highlight used by the utility meshes.
  const skinMat=new T.MeshPhysicalMaterial({
-  name:'肤色 • '+c.name,vertexColors:true,roughness:.56,metalness:0,
-  side:T.DoubleSide,clearcoat:.075,clearcoatRoughness:.24,ior:1.39,
-  specularIntensity:.31,sheen:.075,sheenRoughness:.54
+  name:'肤色 • '+c.name,vertexColors:true,roughness:.68,metalness:0,
+  side:T.DoubleSide,clearcoat:.028,clearcoatRoughness:.34,ior:1.39,
+  specularIntensity:.20,sheen:.035,sheenRoughness:.62
  })
- skinMat.sheenColor?.setRGB(.52,.17,.12)
+ skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
  skinMat.map=tintMap(i)
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
@@ -87,13 +93,17 @@ export function addFace(c,head){
   state=(Math.imul(state,1664525)+1013904223)>>>0
   const x=(k%size+.5)/size*160-80,y=(Math.floor(k/size)+.5)*190/size-120
   pores[k]=116+(state>>>27)-((state&127)<8?44:0)
-  finish[k*4+1]=229-31*ga(x/16)*ga((y-ny)/23)-53*ga(x/20)*ga((y-ny+33)/8)-17*ga(x/28)*ga((y-12)/27)-11*ga((abs(x)-41)/21)*ga((y+22)/17)+(state>>>28)
+  const roughness=229-31*ga(x/16)*ga((y-ny)/23)-53*ga(x/20)*ga((y-ny+33)/8)-17*ga(x/28)*ga((y-12)/27)-11*ga((abs(x)-41)/21)*ga((y+22)/17)+(state>>>28)
+  // MeshStandard/Physical roughness maps read the red channel. The old
+  // generator wrote only green, collapsing the face into a near-zero-
+  // roughness plastic highlight at close range.
+  finish[k*4]=finish[k*4+1]=finish[k*4+2]=roughness
  }
  const reliefMap=new T.DataTexture(pores,size,size,T.RedFormat)
  reliefMap.wrapS=reliefMap.wrapT=T.RepeatWrapping;reliefMap.repeat.set(3.1,3.4)
  const variation=new T.DataTexture(finish,size,size,T.RGBAFormat)
  for(const m of [variation,reliefMap]){m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true}
- skinMat.bumpMap=reliefMap;skinMat.bumpScale=.000022;skinMat.roughnessMap=variation
+ skinMat.bumpMap=reliefMap;skinMat.bumpScale=.000034;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
  function envelope(y){
@@ -162,7 +172,12 @@ export function addFace(c,head){
  // readable from the front, yet collapsed into a painted stripe at close
  // range. These two thin vermilion shells follow the same facial surface as
  // the head, so they remain registered when the jaw and cheeks are fitted.
- const lipMat=mat('唇部 · 真实体积',.43)
+ const lipMat=new T.MeshPhysicalMaterial({
+  name:'唇部 · 真实体积',vertexColors:true,side:T.DoubleSide,
+  roughness:.36,metalness:0,clearcoat:.18,clearcoatRoughness:.16,
+  ior:1.42,specularIntensity:.42,sheen:.12,sheenRoughness:.42
+ })
+ lipMat.sheenColor?.setRGB(.56,.12,.13)
  const lipTone=C(f?0xa85b61:0x9d5557),lipShadow=C(f?0x713841:0x6c3439)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
@@ -185,11 +200,13 @@ export function addFace(c,head){
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
- const nostril=mat('鼻孔 · 湿润阴影',.34)
+ const nostril=mat('鼻孔 · 湿润阴影',.40)
+ const nostrilTone=f?C(0x694447):C(0x43272a)
  for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
-  const q=u*2-1,x=side*(9.5+q*3.15),y=ny-2.4+(v-.5)*2.45
+  const q=u*2-1,span=f?2.25:3.15,x=side*(9.5+q*span),y=ny-2.4+(v-.5)*(f?2.05:2.45)
   const z=surface(x,y)+.43+.18*sin(PI*v)*(1-q*q)
-  return [x,y,z,C(0x43272a).multiplyScalar(.72+.23*v)]
+  const edge=.62+.38*(1-q*q)*sin(PI*v)
+  return [x,y,z,nostrilTone.clone().multiplyScalar((.56+.22*v)*edge)]
  },side<0)
 
  for(const sign of [-1,1]){

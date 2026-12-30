@@ -596,8 +596,8 @@ function shoes(c,leg,m){
  const boot=retro?i===1||i===3:alt?i===4:privateLook?platform:[2,3].includes(c.id)||[3,5].includes(c.world)
  const sneaker=!formal&&!boot
  const colors=retro?retroShoes[i]:alt?casualShoes[i]:null
- const leather=m(colors?colors[0]:i===7?0x4b2b22:privateLook?[0x161519,0x62412d,0x211c23,0x1a3b30,0x961c26,0xa3c4db][i]:c.world===8?0xe8e7e1:c.world===5?0x583c2d:c.id===1?0xa08871:0x222023,formal?.34:privateLook&&i<3?.32:.48,alt&&i===2?.48:0)
- const rubber=m(colors?colors[1]:privateLook&&i===5?0xb2855c:c.world===8?0xcacabf:0x1d1c1e,.87),welt=m(colors?colors[2]:privateLook?[0x262427,0x4b3327,0x151418,0xe0d8c4,0xe8e2db,0xb68a5d][i]:formal||boot?0x473c33:0xb5ac99),stitch=m(colors?colors[3]:privateLook?[0x29252a,0xa08056,0x211b21,0xefe9dc,0xf0e9e1,0xf4eee7][i]:c.world===8?0xfffcf6:c.id===2||c.id===4?0x893a39:0xab9d83)
+ const leather=m(colors?colors[0]:i===7?0x4b2b22:privateLook?[0x2b2930,0x62412d,0x211c23,0x1a3b30,0x961c26,0xa3c4db][i]:c.world===8?0xe8e7e1:c.world===5?0x583c2d:c.id===1?0xa08871:0x222023,formal?.34:privateLook&&i<3?.32:.48,alt&&i===2?.48:0)
+ const rubber=m(colors?colors[1]:privateLook&&i===5?0xb2855c:c.world===8?0xcacabf:0x1d1c1e,.87),welt=m(colors?colors[2]:privateLook?[0x444149,0x4b3327,0x151418,0xe0d8c4,0xe8e2db,0xb68a5d][i]:formal||boot?0x473c33:0xb5ac99),stitch=m(colors?colors[3]:privateLook?[0x68626a,0xa08056,0x211b21,0xefe9dc,0xf0e9e1,0xf4eee7][i]:c.world===8?0xfffcf6:c.id===2||c.id===4?0x893a39:0xab9d83)
  const skin=m(c.skin,.65),canvas=m(colors?colors[4]:privateLook?[0x252222,0x6d4834,0x211c23,0x27463d,0xa72331,0x89b6d6][i]:c.world===8?0xf5f2ed:c.id===1?0xe3d2bb:c.id===5?0x8b4735:c.id===3?0x323947:0x36373b)
  // The foot and sole have an instep, narrow heel and broader medial toe.
  const shell=(mat,rows,uppers=false)=>loft(p,mat,rows,40,{power:.70,warp:(v,x,z)=>{

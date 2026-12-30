@@ -18,7 +18,10 @@ function pores(m,id){
   const vein=sin((x+2*y)*.13089969)*cos((2*x-y)*.09817477)
   const tone=244+9*r+2*vein-12*k
   a[j]=round(tone+2*vein);a[j+1]=round(tone);a[j+2]=round(tone+.8*vein);a[j+3]=255
-  h[j]=round(121+51*r-89*k)
+  // Roughness is read from the red channel by Three.js. Keep it in the
+  // high-linear range so the neck retains a soft tissue rolloff instead of
+  // a narrow varnish-like highlight.
+  h[j]=round(218+10*r-22*k)
   h[j+1]=round(178+9*vein+58*r+12*k)
   h[j+2]=h[j+3]=255
  }

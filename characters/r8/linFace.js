@@ -54,10 +54,19 @@ function curve(parent,name,m,points,r,color,closed=false){
 const sample=(n,fn)=>Array.from({length:n},(_,i)=>fn(i/(n-1)))
 export function addFace(c,head){
  const h=new T.Group();h.scale.setScalar(.001);head.add(h);h.name='头面 · '+c.name
- const f=false,i=0,ex=32.35,tilt=.83,ap=8.4,ns=1,ny=-38.8,mw=23,sm=-.28
+ // Keep the lead male's eye line slightly tighter than the source chart and
+ // return a little projection to the nose. This is a restrained ratio pass,
+ // enough to remove the wide-eyed mannequin read without changing identity.
+ const f=false,i=0,ex=31.8,tilt=.83,ap=8.0,ns=1.05,ny=-38.8,mw=22.6,sm=-.28
  h.userData.chin=.92
  const skin=C(c.skin),flush=C(0xb4584d)
- const tissue=mat('肤色 • 耳廓',.56),skinMat=mat('肤色 • '+c.name,.57)
+ const tissue=mat('肤色 • 耳廓',.56)
+ const skinMat=new T.MeshPhysicalMaterial({
+  name:'肤色 • '+c.name,vertexColors:true,roughness:.68,metalness:0,
+  side:T.DoubleSide,clearcoat:.028,clearcoatRoughness:.34,ior:1.39,
+  specularIntensity:.23,sheen:.035,sheenRoughness:.62
+ })
+ skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=tintMap(1)
  skinMat.map=tintMap(0)
  // Stochastic pore relief and regional sheen. No lights in the normal map.
@@ -71,13 +80,16 @@ export function addFace(c,head){
  const pores=new T.DataTexture(noise,dim,dim,T.RedFormat)
  pores.wrapS=pores.wrapT=T.RepeatWrapping;pores.repeat.set(3.7,3.6)
  pores.magFilter=T.LinearFilter;pores.minFilter=T.LinearMipMapLinearFilter;pores.generateMipmaps=true
- pores.needsUpdate=true;skinMat.bumpMap=pores;skinMat.bumpScale=.000024
+ pores.needsUpdate=true;skinMat.bumpMap=pores;skinMat.bumpScale=.000034
  const rough=new Uint8Array(dim*dim*4)
  for(let i=0;i<dim*dim;i++){
    const x=(i%dim+.5)*224/dim-112, y=(Math.floor(i/dim)+.5)*218/dim-122
    const nose=ga(x/13)*ga((y+32)/27),lip=ga(x/16)*ga((y+70)/7)
    const Tzone=ga(x/29)*ga((y-12)/19)
-   rough[4*i+1]=Math.round(210-45*nose-71*lip-24*Tzone-11*ga((abs(x)-41)/21)*ga((y+22)/17)+(.32*noise[i]-41))
+   const roughness=Math.round(210-45*nose-71*lip-24*Tzone-11*ga((abs(x)-41)/21)*ga((y+22)/17)+(.32*noise[i]-41))
+   // RoughnessTexture is sampled from red in Three.js. Keep all channels
+   // coherent so the face does not fall back to a zero-roughness plastic coat.
+   rough[4*i]=rough[4*i+1]=rough[4*i+2]=roughness
  }
  const gloss=new T.DataTexture(rough,dim,dim,T.RGBAFormat)
  gloss.magFilter=T.LinearFilter;gloss.minFilter=T.LinearMipMapLinearFilter;gloss.generateMipmaps=true;gloss.needsUpdate=true

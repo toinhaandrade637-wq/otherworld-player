@@ -110,7 +110,13 @@ const skinBRDF=T.ShaderChunk.lights_physical_pars_fragment.replace(
  `float skinNL=dot(geometryNormal,directLight.direction);
  vec3 wrap=vec3(.37,.187,.113)*skinScatter;
  vec3 diffuseFalloff=max(vec3(0.),skinNL+wrap)/((1.+wrap)*(1.+wrap));
- reflectedLight.directDiffuse += mix(vec3(dotNL),diffuseFalloff,.52)*directLight.color*BRDF_Lambert(material.diffuseColor);`
+ reflectedLight.directDiffuse += mix(vec3(dotNL),diffuseFalloff,.52)*directLight.color*BRDF_Lambert(material.diffuseColor);
+ // A restrained view-dependent red lift supplies the thin subsurface layer
+ // visible at cheeks, ears and the lower lip. It is deliberately additive and
+ // low energy so it cannot turn the whole face into a waxy red mask.
+ float viewWrap=pow(clamp(1.0-dot(geometryNormal,geometryViewDir),0.0,1.0),1.72);
+ float tissueTone=.72+.28*texture2D(uDermis,vLocalSkin.xy/72.0).g;
+ reflectedLight.directDiffuse+=directLight.color*vec3(.012,.0038,.0025)*viewWrap*tissueTone;`
 )
 // Lin's fitted bridge has a horizontal exposure change between the two
 // periorbital samples. Only de-band this narrow strip on its local copy.
@@ -146,7 +152,13 @@ export function tissue(root,id){
  // Apply only the normal DELTA of the coarse mesh to retain those details.
  const normal=g.attributes.normal, restNormal=normal.array.slice()
  let bindNormal=null
- const weights=[],yLip=lipY[id]-bite(id),width=span[id],tint={value:new T.Vector3(0,0,yLip)}
+ const weights=[],yLip=lipY[id]-bite(id),width=span[id]
+ // The previous pass left the diffuse flush almost at zero because the
+ // control vector carried only the lip Y coordinate. A restrained per-cast
+ // red response restores cheek, nose and ear blood volume while retaining a
+ // matte epidermal surface.
+ const flush=[.17,.20,.18,.16,.22,.17,.19,.17][id]
+ const tint={value:new T.Vector3(flush,flush*.42,yLip)}
  // A stable local coordinate field keeps the sweat and blush attached
  // to the moving subject instead of swimming over the surface.
  const granules=dermis(id)

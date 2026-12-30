@@ -8,12 +8,19 @@ const C=x=>new T.Color(x)
 export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,ap){
  const baseUV=skull.geometry.attributes.uv,base=baseUV.array.slice(),p=skull.geometry.attributes.position
  const moving=[],layers=[]
- const sclera=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.13,metalness:0,clearcoat:.32,clearcoatRoughness:.055,ior:1.38,specularIntensity:.92})
+ const sclera=new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.09,metalness:0,clearcoat:.56,clearcoatRoughness:.03,ior:1.376,specularIntensity:.96})
  sclera.name='眼表 · 角膜'
  sclera.map=irisTex(who,skinMat.map,ex)
  const edges=mat('眼睑 · 水线',.47),root=mat('上睑缘',.61)
  root.transparent=true;root.opacity=.69;root.depthWrite=false;root.forceSinglePass=true
- const glint=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+ // The reflection cards sit on the corneal surface. A physical, translucent
+ // film keeps the catchlight rounded and prevents the old unlit white discs
+ // from reading as floating decals in a close portrait.
+ const glint=new T.MeshPhysicalMaterial({
+  vertexColors:true,side:T.DoubleSide,roughness:.06,metalness:0,
+  clearcoat:.9,clearcoatRoughness:.025,ior:1.38,specularIntensity:.9,
+  transparent:true,opacity:.22,depthWrite:false,forceSinglePass:true
+ })
  glint.name='角膜 · 柔光箱反射'
  const axis=h.userData.chin
  function yEye(q,d){
@@ -71,7 +78,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
   function light(w,len,offX,offY,color){
    const fn=(u,v)=>{
     const a=u*PI*2,x=ex*d+offX+sx*.672+cos(a)*v*w,y=offY+sy*.54+sin(a)*v*len
-    return [x,y,surface(x,y)+.81,C(color).multiplyScalar(1-.74*v*v)]
+    return [x,y,surface(x,y)+.65+.045*(1-v),C(color).multiplyScalar(.78-.46*v*v)]
    }
    const mesh=patch(h,'眼内反光',glint,12,3,fn)
    mesh.castShadow=mesh.receiveShadow=false

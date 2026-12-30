@@ -120,7 +120,9 @@ export function enhanceCharacterMaterials(root,c){
    // Give the CPU renderer the same semantic hint as the WebGL path.
    if(name===bodyMaterialName)material.name='肤色 · 身体'
    uvFor(mesh)
-   material.roughness=Math.min(Number.isFinite(material.roughness)?material.roughness:.72,.66)
+   // Keep a film-matte floor. The previous upper clamp pushed already
+   // moderate skin roughness down and made the neck read as wet plastic.
+   material.roughness=Math.max(Number.isFinite(material.roughness)?material.roughness:.72,.66)
    material.metalness=0
    if('specularIntensity' in material)material.specularIntensity=.24
    if('specularColor' in material)material.specularColor.setRGB(1,.73,.68)

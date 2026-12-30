@@ -29,4 +29,3 @@ export function auditHero(root,c){
  root.userData.heroReady=report.pass
  return report
 }
-

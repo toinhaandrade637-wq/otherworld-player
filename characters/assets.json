@@ -101,8 +101,8 @@
       "sha256": "b0ab8aa1a4ca75cc15796ce766ccb5e1d0b869484d524327b1db3160b4e4de40"
     },
     "r8/face.js": {
-      "bytes": 15362,
-      "sha256": "8c48913b061160769676d7b0e08d4e8db559e53fc0bc669b29e5b0b38b8a7e03"
+      "bytes": 15740,
+      "sha256": "3d07f342581893e2754cb16be2e93ec84b5cd842101015dd13612694f8651446"
     },
     "r8/faceSamples.js": {
       "bytes": 4983,
@@ -129,8 +129,8 @@
       "sha256": "82fcd3ef0ebed640f3bd6f413fae8280f1d6e63e9ae2e722c70c8124c3b71f2e"
     },
     "r8/hair.js": {
-      "bytes": 75189,
-      "sha256": "14ba42d765bac0bb2f62009f1997ac0898d2d9e8104f785e194662e8ae86e464"
+      "bytes": 75847,
+      "sha256": "4b3213459c2b3f643a40f85117e0570026bbf6c0abb43de0f25a81f54ef150fc"
     },
     "r8/hairLight.js": {
       "bytes": 5244,
@@ -165,8 +165,8 @@
       "sha256": "664ac102882f55e2650e3fadd4a2417f088a56c3dfdbb3196b0616823e1244f4"
     },
     "r8/linShirt.js": {
-      "bytes": 21735,
-      "sha256": "db7afc0b8dbbfae069b6f573e47ea909ef6c444ece1843f6630fce1d2effa6ab"
+      "bytes": 21880,
+      "sha256": "c6116ebc9c6f021f52cb67a671a785bdb3b60d6a040b0254af784850530eb959"
     },
     "r8/linSkin.js": {
       "bytes": 174,
@@ -174,7 +174,7 @@
     },
     "r8/lower.js": {
       "bytes": 49261,
-      "sha256": "cf0b45a892de42e3d75e80aee1e2877e69be8feee4491a35c0c1ffaded8211b5"
+      "sha256": "109f0727855afa35f1e690797cdb88357716dba89278db0626ea7acf8a2cdd7a"
     },
     "r8/main.js": {
       "bytes": 28293,
@@ -185,8 +185,8 @@
       "sha256": "0db1e4f16d58b61796b9e89150edbdf767ee838fe61c049ee7e755d464f6feb5"
     },
     "r8/neck.js": {
-      "bytes": 10943,
-      "sha256": "e5d10b3ec59b5464f411a65071acf9a84c0d5b65dd85ff643a33df409e740c0f"
+      "bytes": 11129,
+      "sha256": "abba10ab08abd51bb154b515bc89c35aea78aa8990d5fc9c43f432ac71fe43f5"
     },
     "r8/portraitFit.js": {
       "bytes": 799,
@@ -289,8 +289,8 @@
       "sha256": "05ddc5c1d693b69daacc542f2926e3bae953c8cc8087627dba6d40fe3bf52970"
     },
     "r8/tissue.js": {
-      "bytes": 15472,
-      "sha256": "430bf9cd3d9fb286261bf58990bce4964339e261152f8b5511b3a1851eec271e"
+      "bytes": 15796,
+      "sha256": "f69dec3bbc17c60c2ccea8d0dcee2408f19e9c43a6b2d6173c086480bcf2b27d"
     },
     "r8/traces.js": {
       "bytes": 227034,
@@ -337,12 +337,12 @@
       "sha256": "6e60d6c197d9ee405807e5e17722934aaad47024634b9a0838816cdb06baac15"
     },
     "r8/realism.js": {
-      "bytes": 6125,
-      "sha256": "4410a014a3dfc5044540225dbb0d4dca375d3ae86b1a3e5b13aaaf01e10a3947"
+      "bytes": 6270,
+      "sha256": "05d5f19fb6f62e72d734a07b0e1d6bb64cf468d5f64b95a81bb8d04af311b031"
     },
     "r8/heroAudit.js": {
-      "bytes": 1444,
-      "sha256": "481dc0147f4e2f8a32164367284096f1f847e3c747b7ca156f8a1e9aabd9f988"
+      "bytes": 1443,
+      "sha256": "8ecea039743c91fe60a7581ca1b86e72db044523c4cc678233328f01837545bc"
     }
   }
 }
