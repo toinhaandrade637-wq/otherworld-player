@@ -2,7 +2,7 @@
   "id": "EP08",
   "title": "人间 · 第零号世界",
   "script": "V7.4.2",
-  "edition": "R1",
+  "edition": "R1.1",
   "type": "interactive-previs",
   "units": "m",
   "up": "+Y",
@@ -18,7 +18,8 @@
     "interiors": 18,
     "venues": 12,
     "classroom": 6,
-    "campus": 7
+    "campus": 7,
+    "observationOnly": 4
   },
   "cast": [
     "林序",
@@ -31,7 +32,9 @@
     "哥哥",
     "父亲",
     "母亲",
-    "主持人"
+    "主持人",
+    "街廊居民甲",
+    "街廊居民乙"
   ],
   "props": [
     "瓷碗",
@@ -41,7 +44,9 @@
     "黑红外套",
     "日历",
     "竹条点名册与红笔",
-    "钥匙串"
+    "钥匙串",
+    "提灯",
+    "扳手"
   ],
   "shared": [
     {
@@ -98,8 +103,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 6605,
-      "sha256": "d484af9859fc12d30f93608c3f9be889e97f1e2d5f4dedcb8a6c3a8db97cda51"
+      "bytes": 8175,
+      "sha256": "9dbf7cf93add63a923143d9398e72dddd8e708859beef705fa4ac29675f41d2f"
     },
     {
       "path": "campus.js",
@@ -108,13 +113,13 @@
     },
     {
       "path": "cast.js",
-      "bytes": 26409,
-      "sha256": "486f2a6ca79225154630ceaf24e314e662ffbbd7ad6787f42b37ed2a74d822a5"
+      "bytes": 27889,
+      "sha256": "97acf25634f2825f4508f42ab8970a3d17a865e8c84a0d532fe2d666e40651dc"
     },
     {
       "path": "classroom.js",
-      "bytes": 7373,
-      "sha256": "6267f9fac91e0d7d1b99272df617e26e8f7e14d3636b753b5429ec6d08791dce"
+      "bytes": 7951,
+      "sha256": "563ac8ea085603fd116cb4fcfecc46257522e391fa7e14bdb9ad021fca63b2c5"
     },
     {
       "path": "clouds.webp",
@@ -123,8 +128,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 2136,
-      "sha256": "0feceaf6369ba5f47602d89bac58c0ce63033f6a7bd5c273495401b9d3b5686c"
+      "bytes": 2204,
+      "sha256": "aab45698a8541d52bed0b174f356f5d257e7444e763790108bb08987c2eec62b"
     },
     {
       "path": "interiors.js",
@@ -133,8 +138,13 @@
     },
     {
       "path": "main.js",
-      "bytes": 21309,
-      "sha256": "0b8daccf5532f3510525dd955c8bfed9f2dbbbf134aa6b68522e9a3842532281"
+      "bytes": 22391,
+      "sha256": "9df1d6305af3c0981431cf49342bf13e0b2149af31735cb09b2baa3b6baebe13"
+    },
+    {
+      "path": "observation.js",
+      "bytes": 3988,
+      "sha256": "d1359b1bd4afad7e5d107c084e881b0ab0b5d53b1f6a1e54b2ef4c7a2332a2f1"
     },
     {
       "path": "rehearsal.js",
@@ -143,28 +153,33 @@
     },
     {
       "path": "render.js",
-      "bytes": 11467,
-      "sha256": "691f96a81e298794452bdd3e06efcc94deb010faff2c42e37c77d341fe27475c"
+      "bytes": 11685,
+      "sha256": "45feb9b0941ec7b93e04c3119095f75b138b4aa30e056854606f3a0ee4186847"
     },
     {
       "path": "routes.json",
-      "bytes": 36559,
-      "sha256": "e783b676bbb36e4b5c17b5832408b18b0c45c9ed16eeff493f538238d1cd6882"
+      "bytes": 36611,
+      "sha256": "fdfe80d45aa912ca4d50aa058ce3912156960f47902bc4406ebf87a9213702db"
     },
     {
       "path": "rules.test.mjs",
-      "bytes": 2341,
-      "sha256": "2b03ddc6144463c1cca7106d4eba299450baa228e26d827420bb0ba528e14066"
+      "bytes": 2782,
+      "sha256": "4a979afca19993c6b39e4cc2edcad10c9994f55251d8d0512fc2aba70281eb6b"
     },
     {
       "path": "sequence.js",
-      "bytes": 7096,
-      "sha256": "18d07869f5f3e7cd307b0ea82708b43a68119f2d7ea815df4ce8a0f86b36f2a2"
+      "bytes": 7352,
+      "sha256": "012b4dc4a0eae7cad77e4f29fd827c894c9c4cd928460e8298d42bf825c02c8c"
     },
     {
       "path": "sky.cpp",
       "bytes": 2344,
       "sha256": "cb6b157d1c33a6bcf4da978a2e3a27d30f4f35483b8026cacc510afbd3c63a1b"
+    },
+    {
+      "path": "software.mjs",
+      "bytes": 12107,
+      "sha256": "554a3c3166df34ba7107ab646daae4bdbab4d49dd2cfcbe8c536d6ceeaa37bc4"
     },
     {
       "path": "station.js",
@@ -208,8 +223,8 @@
     },
     {
       "path": "test_browser.py",
-      "bytes": 2164,
-      "sha256": "ade57b85977cb82b7545af32a9812b982281a0827c4160fc4f77a8edc30d04e7"
+      "bytes": 2220,
+      "sha256": "c934d22120803b7de21fa76f276aa5a1f443d38823f1378c73c8868657ea6db8"
     },
     {
       "path": "venues.js",
@@ -218,13 +233,13 @@
     },
     {
       "path": "verify.js",
-      "bytes": 3103,
-      "sha256": "0ece112cb9dd7aba0ef385d3d6f80a9201f65c7a9de11c72d454f2ceb6f3ce6b"
+      "bytes": 4885,
+      "sha256": "b47d8a4ab077aa965aa9cc27985dcd482daaf6ada2390717732ccc56867002c2"
     },
     {
       "path": "walk.js",
-      "bytes": 2569,
-      "sha256": "0507044a6be3b51ec39ee7c6be3a74b8fcaa1b37e0f2e37b3a18669ae5e3b7d8"
+      "bytes": 2698,
+      "sha256": "5b63bd729475aa28e4090f8a59cc8e95763456cb6b942dfdbd4a53d7c042e648"
     },
     {
       "path": "world.css",

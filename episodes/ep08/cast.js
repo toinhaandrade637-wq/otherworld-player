@@ -13,12 +13,14 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     [1.015,'#a99e87','#484954','#e2ddcd','#282126','#dea580'],
     [.98,'#486a63','#514037','#dae1c7','#52423b','#c48961'],
     [.945,'#ac6761','#544654','#f9dba9','#49302b','#d99d7a'],
-    [1.005,'#303846','#283140','#b89569','#2b2626','#d69b76']
+    [1.005,'#303846','#283140','#b89569','#2b2626','#d69b76'],
+    [1,'#335460','#243944','#d6a664','#52423b','#d49b77'],
+    [.973,'#ab6745','#342f39','#ffe4b4','#231e24','#e2ad8b']
   ][i];
   const sit=pose==='sit'||pose==='cheerSit', walk=pose==='walk', soup=pose==='soup';
-  const slim=[3,4,6,9].includes(i), suit=i===6||i===10, sport=i===1,
+  const slim=[3,4,6,9,12].includes(i), suit=i===6||i===10, sport=i===1,
     broad=sport||i===5||i===8, boot=i===4||suit, ivory='#eee9de', ink='#251d22';
-  root.name=['林序','阿野','陈默','周之之','程希','纪衡','徐主任','哥哥','父亲','母亲','主持人'][i];
+  root.name=['林序','阿野','陈默','周之之','程希','纪衡','徐主任','哥哥','父亲','母亲','主持人','街廊居民甲','街廊居民乙'][i];
   root.rotation.y=yaw;
   const body=group(0,0,0,root);
   body.scale.setScalar(scale);
@@ -184,13 +186,17 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     if(soup){
       elbow.set(.226*s,1.104,.028);wrist.set(.112*s,1.095,.252);palm.set(.06*s,1.096,.292);
     }
+    const taking=s===-1&&pose==='collect';
+    if(taking){
+      elbow.set(-.23,1.102,.051);wrist.set(-.23,1.024,.305);palm.set(-.23,1.024,.375)
+    }
     if(presenting){
       elbow.set(-.238,1.217,.234);wrist.set(-.216,1.238,.46);palm.set(-.212,1.25,.509);
     }
     if(waving){
       elbow.set(-.382,1.276,.127);wrist.set(-.343,1.515,.18);palm.set(-.324,1.571,.186);
     }
-    const [upper]=limb(torso,coat,shoulder,elbow,.078*thick,.058,1);
+    const [upper,upperLength]=limb(torso,coat,shoulder,elbow,.078*thick,.058,1);
     if(sport||i===2||i===5) loft(upper,trim,[[.096,.079*thick],[.12,.078*thick]]);
     const [lower,l]=limb(torso,sport?skin:coat,elbow,wrist,sport?.051:.061,sport?.032:.041,1);
     if(!sport) loft(lower,suit?ivory:trim,[[l-.039,.049],[l-.003,.046],[l+.005,.043]]);
@@ -198,7 +204,26 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     if(sport&&s===1)joint(lower,'#cf9073',[.031,.087,.032],[.039,.124,.015],.002);
     const hand=group(wrist.x,wrist.y,wrist.z,torso);
     hand.quaternion.setFromUnitVectors(new V(0,1,0),new V().subVectors(palm,wrist).normalize());
-    const grip=presenting||waving;
+    if(taking){
+      // Two-link arm: use the same contact point in local and world space.
+      for(const part of [upper,lower,hand])part.userData.live=true;
+      const axis=new V(0,1,0);
+      root.userData.reach=(y,z)=>{
+        wrist.set(-.23,y/scale,z/scale-.07);
+        let d=wrist.clone().sub(shoulder),L=d.length();d.normalize();
+        const along=(upperLength**2-l**2+L**2)/(2*L);
+        const offset=Math.sqrt(Math.max(0,upperLength**2-along**2));
+        const bend=new V(-.21,-d.z,d.y);bend.addScaledVector(d,-d.dot(bend)).normalize();
+        elbow.copy(shoulder).addScaledVector(d,along).addScaledVector(bend,offset);
+        upper.quaternion.setFromUnitVectors(axis,elbow.clone().sub(shoulder).normalize());
+        lower.position.copy(elbow);
+        lower.quaternion.setFromUnitVectors(axis,wrist.clone().sub(elbow).normalize());
+        hand.position.copy(wrist);
+        return Math.max(Math.abs(shoulder.distanceTo(elbow)-upperLength),Math.abs(wrist.distanceTo(elbow)-l))
+      };
+      root.userData.grip=group(0,.07,0,hand);
+    }
+    const grip=presenting||waving||taking;
     peb(hand,skin,0,.046,0,.027,.059,.039);
     for(let j=0;j<4;j++){
       const len=[.047,.054,.052,.044][j];
@@ -214,7 +239,8 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
   if(soup)root.userData.bowl=prop(0,0,1.114,.303,torso);
   const head=group(0,1.522,i===2?.038:.019,torso);
   head.rotation.x=sit?.13:i===2?.115:0;
-  head.rotation.y=[0,-.12,.055,-.084,.14,-.064,.01,.084,-.063,.021,.12][i];
+  if(pose==='collect'){root.userData.head=head;head.userData.live=true}
+  head.rotation.y=[0,-.12,.055,-.084,.14,-.064,.01,.084,-.063,.021,.12,-.25,-.23][i];
   loft(head,skin,[
     [0,.024,.032,.051],[.015,.046,.057,.03],[.039,.065,.074,.017],
     [.078,.078,.087,.009],[.103,.083,.092,.003],[.128,.085,.093,.001],
@@ -241,7 +267,7 @@ function actor(index,x,z,yaw=0,pose='stand',y=0,parent=world,stride=0) {
     }
   }
   loft(head,hair,[[.048,.062,.047,-.048],[.091,.084,.067,-.04],[.144,.094,.087,-.021],[.181,.09,.095,-.012],[.207,.077,.091,-.011],[.232,.059,.062,-.016],[.242,.031,.038,-.017],[.244,.005,.012]],15);
-  if(i===3||i===9||i===2||i===4){
+  if(i===3||i===9||i===2||i===4||i===12){
     const long=i===3, blunt=i===4;
     const len=long?.191:i===2?.088:blunt?.037:.062;
     for(let j=-3;j<=3;j++) {

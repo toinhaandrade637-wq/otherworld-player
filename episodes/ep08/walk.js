@@ -1,9 +1,10 @@
 'use strict';
 // Character navigation uses the same swept disc for manual control, path visibility and execution.
 const radius08=.26;
-function stands(x,z){
+function stands(x,z,exiting=false){
  const [l,r,b,t]=layout.bounds,R=radius08;
  if(!Number.isFinite(x+z)||x<l+R||x>r-R||z<b+R||z>t-R)return false;
+ if(layout.departure&&z>4.32-radius08&&(!(exiting||crossing)||Math.abs(x)>.65))return false;
  if(layout.gateDelay&&elapsed<layout.gateDelay&&z>26.38)return false;
  if(layout.exitDelay&&elapsed<layout.exitDelay&&z< -4.62)return false;
  if(layout.terminal&&elapsed<1.02&&Math.abs(z+3.23)<.34)return false;
@@ -15,9 +16,9 @@ function stands(x,z){
  return true
 }
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z),goalFoot=()=>focusPoint&&({x:focusPoint.a,z:focusPoint.b});
-function segment(a,b){
+function segment(a,b,exiting=false){
  const n=Math.max(1,Math.ceil(distance(a,b)/.034));
- for(let j=1;j<=n;j++)if(!stands(a.x+(b.x-a.x)*j/n,a.z+(b.z-a.z)*j/n))return false;
+ for(let j=1;j<=n;j++)if(!stands(a.x+(b.x-a.x)*j/n,a.z+(b.z-a.z)*j/n,exiting))return false;
  return true
 }
 function route(a,b){

@@ -34,6 +34,7 @@ with sync_playwright() as pw:
     page.evaluate('disposed=true')
     page.add_script_tag(path=str(here/'verify.js'))
     results['doors']=page.evaluate('testGates08()')
+    results['contact']=page.evaluate('testContact08()')
     for mode in ('script','mixed','stay','rule'):
         trace=page.evaluate('(mode)=>rehearse(mode)',mode)
         stats={'steps':len(trace),'metres':round(sum(row['m'] for row in trace),3),

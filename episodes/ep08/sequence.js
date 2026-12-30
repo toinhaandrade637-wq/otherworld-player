@@ -12,7 +12,7 @@ const voices=[
 ];
 const signatureOrder=[3,1,4,5,2,0];
 function opening08(){return {act:'arrival',who:0,phase:0,dayDone:[],nightDone:[],choices:Array(6).fill(null),marks:[],doors:Array(6).fill(false),passed:[],fresh:-1,line:'',invited:false,seventh:false,exited:0}}
-function storyStep(old,command,actorID){
+function storyStep(old,command,actorID,trial={}){
  const s=JSON.parse(JSON.stringify(old)),i=s.who;
  if(actorID!==i)return null;
  s.fresh=-1;s.line='';
@@ -72,7 +72,7 @@ function storyStep(old,command,actorID){
    s.doors[i]=true;s.fresh=i;s.line=names08[i]+'　转动了门把。';nextDoor();break;
   case 'pass':
    if(command!=='use'||!s.doors[i]||s.passed.includes(i)||s.choices[i]!=='leave')return null;
-   s.passed.push(i);nextDoor();if(s.act==='teacher'&&s.invited)s.line='徐主任　如果有人再点名。';break;
+   s.passed.push(i);s.exited=s.passed.length;nextDoor();if(s.act==='teacher'&&s.invited)s.line='徐主任　如果有人再点名。';break;
   case 'teacher':
    if(command==='wait'||(command==='decline'&&s.invited)){
     s.refused=command==='decline';s.act='closing';s.line=s.invited?(command==='wait'?'徐主任　我想再看一会儿。':'徐主任拒绝了邀请。'):'第七行仍然空着。'
@@ -82,9 +82,11 @@ function storyStep(old,command,actorID){
    break;
   case 'withdraw':
    if(command!=='use'||s.exited!==6||!s.seventh)return null;
-   s.exited=7;s.act='observation';break;
+   s.exited=7;s.act='observation';s.takeTools=trial.takeTools!==false;break;
   case 'observation':
-   if(command!=='elapsed'||s.exited!==7||!s.seventh)return null;s.act='closing';s.line='观察结束。比赛记录保持不变。';break;
+   if(command!=='elapsed'||s.exited!==7||!s.seventh||!Number.isFinite(trial.seconds)||trial.seconds<180)return null;
+   s.act='closing';s.observed=s.takeTools?'received':'untouched';
+   s.line=(s.takeTools?'居民接过了灯和工具。':'灯和工具仍留在原处。')+'观察结束，比赛成绩保持不变。';break;
   case 'closing':
    if(command!=='next')return null;
    s.act=s.passed.length===6?'campus':'end';s.line=s.act==='campus'?'阿野　晚上吃什么？':'每个人都作出了自己的选择。';break;

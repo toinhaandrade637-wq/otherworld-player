@@ -1,9 +1,13 @@
 {
  "doors": {
   "train": true,
-  "life": 6,
-  "return": 6,
+  "life": 36,
+  "return": 36,
   "preview": 11
+ },
+ "contact": {
+  "frames": 362,
+  "held": 212
  },
  "script": {
   "summary": {
@@ -11,7 +15,7 @@
    "metres": 444.817,
    "result": {
     "seventh": false,
-    "exited": 0,
+    "exited": 6,
     "passed": [
      0,
      1,
@@ -773,7 +777,7 @@
    "metres": 371.409,
    "result": {
     "seventh": false,
-    "exited": 0,
+    "exited": 3,
     "passed": [
      0,
      2,
@@ -1893,7 +1897,7 @@
  "rule": {
   "summary": {
    "steps": 98,
-   "metres": 452.167,
+   "metres": 452.593,
    "result": {
     "seventh": true,
     "exited": 7,
@@ -2640,8 +2644,8 @@
     "who": 6,
     "phase": 6,
     "cmd": "use",
-    "m": 7.35,
-    "reach": 0.57
+    "m": 7.776,
+    "reach": 0.55
    },
    {
     "act": "observation",

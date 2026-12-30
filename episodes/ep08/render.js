@@ -153,10 +153,17 @@ function clearWorld(){
 }
 async function bootGraphics(){
  THREE=await import('../../assets/props/vendor/three-r170/three.module.min.js');
- canvas=document.getElementById('view');renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
- const gc=renderer.getContext(),info=gc.getExtension('WEBGL_debug_renderer_info');
- if(typeof fast!=='undefined'&&info&&/swiftshader|llvmpipe/i.test(gc.getParameter(info.UNMASKED_RENDERER_WEBGL)))fast=true;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
+ canvas=document.getElementById('view');
+ const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
+ if(!gl){
+  renderer=(await import('./software.mjs?v=1.1')).software08(THREE,canvas);
+  fast=true;shadows=false
+ }else{
+  renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  const info=gl.getExtension('WEBGL_debug_renderer_info');
+  if(info&&/swiftshader|llvmpipe/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)))fast=true;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
+ }
  camera=new THREE.PerspectiveCamera(57,1,.035,520);camera.rotation.order='YXZ';
  const load=async(url,srgb=true)=>{let t=await new THREE.TextureLoader().loadAsync(url);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t};
  textures.sky=await load('clouds.webp');

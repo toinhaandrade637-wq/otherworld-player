@@ -4,7 +4,7 @@ const {start,step,order}=Function(readFileSync(new URL('sequence.js',import.meta
 let s,steps=0,routes=0;
 function act(cmd){
  assert.equal(step(s,cmd,(s.who+1)%7),null);
- const next=step(s,cmd,s.who);assert(next,[s.act,s.who,cmd]);steps++;s=next;
+ const next=step(s,cmd,s.who,{seconds:180});assert(next,[s.act,s.who,cmd]);steps++;s=next;
  assert(!s.seventh||s.marks.length===6&&s.marks.every(Boolean));
  assert(!s.doors.some(Boolean)||s.choices.every(Boolean));
  assert(s.doors.every((x,i)=>!x||s.choices[i]==='leave'))
@@ -40,13 +40,19 @@ for(let bits=0;bits<64;bits++){
   while(s.act==='pass')act('use');
   assert.equal(s.act,'teacher');assert.equal(s.who,6);
   assert.equal(s.passed.length,s.choices.filter(x=>x==='leave').length);
+  assert.equal(s.exited,s.passed.length);
   let teacher=s;
   if(no!==6)assert.equal(step(s,'answer',6),null);
   for(let decision of no===6?['wait','decline','answer']:['wait']){
    s=teacher;act(decision);
    if(s.seventh&&bits===63){
     assert.equal(s.act,'withdraw');assert.equal(step(s,'elapsed',6),null);
-    act('use');assert.equal(s.act,'observation');assert.equal(s.exited,7);act('elapsed')
+    const other=step(s,'use',6,{takeTools:false});
+    act('use');assert.equal(s.act,'observation');assert.equal(s.exited,7);
+    for(const seconds of [undefined,NaN,Infinity,0,179.999])assert.equal(step(s,'elapsed',6,{seconds}),null);
+    act('elapsed');assert.equal(s.observed,'received');
+    const watch=step(other,'elapsed',6,{seconds:180});
+    assert.equal(watch.observed,'untouched');assert.deepEqual(watch.passed,s.passed);assert.deepEqual(watch.choices,s.choices)
    }
    assert.equal(s.act,'closing');act('next');
    if(bits===63){assert.equal(s.act,'campus');act('use')}

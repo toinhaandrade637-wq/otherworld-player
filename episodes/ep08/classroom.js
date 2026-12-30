@@ -51,6 +51,20 @@ function classroom(state,preview=false,blocking=false){
   }
   if(!closing&&blocking&&j!==who&&!passed.includes(j))actor(j,x,z+.68,PI,'sit');
  }
+ // The rear gallery is outside the control area. The teacher has no return door.
+ if(act==='withdraw'){
+  layout.departure=true;
+  for(const z of [4.332,4.45])box(0,.004,z,13.06,.009,.048,'brass');
+  for(const side of [-1,1]){
+   box(3.79*side,.008,4.39,5.52,.013,.038,'glow');
+   for(let i=0;i<3;i++)rod([.18*side,.012,4.09+.27*i],[0,.012,4.21+.27*i],.013,'brass');
+  }
+  for(const x of [-1.09,1.09]){
+   cyl(x,.4,4.39,.036,.8,alloy);cyl(x,.035,4.39,.135,.07,'brass');
+   cyl(x,.813,4.39,.039,.077,'glow');block(x,4.39,.26,.26)
+  }
+  layout.start=[0,1.6,-1.917,0,.56,4.46]
+ }
  // Centre lectern, pen and keyring.
  box(0,.944,-2.66,1.643,.095,.71,'oak',.04);block(0,-2.66,1.67,.74);
  for(let s of [-1,1]){
