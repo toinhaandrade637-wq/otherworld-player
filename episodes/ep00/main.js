@@ -1,3 +1,4 @@
+import {lightweight} from './draft.js';
 import {wings,gateAt,caption,occupied,clearOfGate,glance} from './passage.js';
 import {checkBlocking,createFigures,phase,duration} from './blocking.js';
 import {survey} from './plan.js';
@@ -13,7 +14,8 @@ import {build as garden,layout as gardenLayout} from './garden.js';
 import {build as museum,layout as museumLayout} from './museum.js';
 const T=K.T,$=id=>document.getElementById(id),canvas=$('view'),params=new URLSearchParams(location.search);
 K.eco=params.has('eco')||matchMedia('(max-width:700px)').matches;
-const {scene,camera,renderer,light,resize,exposure}=stage(canvas);
+const {scene,camera,renderer,light,resize,exposure,lights}=stage(canvas);
+const simplify=lightweight(scene,renderer,lights);
 K.motionScale=1;
 const paint=finish(renderer,scene,camera,K),controls=new OrbitControls(camera,canvas);
 controls.minDistance=.19;controls.maxDistance=55;controls.zoomSpeed=.7;controls.rotateSpeed=.47;
@@ -267,13 +269,23 @@ function paceMotion(now){
   if(quick>45){budget=Math.min(1,budget+.10);quick=0}
  }else {streak=quick=0;if(lastArea!==area)budget=1}
  lastArea=area;lastMotion=now;moving=active;
- const scale=active&&adaptive&&!K.eco?budget:1;
+ const scale=K.fast?(active&&adaptive?(budget<.7?.43:.60):1):active&&adaptive&&!K.eco?budget:1;
  if(K.motionScale!==scale){K.motionScale=scale;dirty=true}
 }
 document.addEventListener('visibilitychange',()=>{keys.clear();drag=null;moving=false;prev=0;dirty=true});
+// Keep a single in-flight motion frame on software renderers. Never make
+// the UI wait synchronously for a GPU fence, including at the two portals.
+const gl=renderer.getContext();
+let pendingFrame=null;
 function tick(now){
  if(document.hidden){requestAnimationFrame(tick);return}
- const dt=Math.min(.1,(now-prev)*.001)||.001;prev=now;time+=dt;
+ if(pendingFrame){
+  if(K.fast&&gl.clientWaitSync(pendingFrame,0,0)===gl.TIMEOUT_EXPIRED){
+   requestAnimationFrame(tick);return
+  }
+  gl.deleteSync(pendingFrame);pendingFrame=null;
+ }
+ const dt=Math.min(K.fast&&mode==='tour'?.16:.1,(now-prev)*.001)||.001;prev=now;time+=dt;
  if(mode==='blocking'){
   if(!pause){
    playhead=clamp(playhead+dt*dir*pace,0,duration);blockPose();
@@ -297,7 +309,10 @@ function tick(now){
   if(lastWhere!==zone||$('where').textContent!==zone){lastWhere=zone;$('where').textContent=zone}
  }
  paceMotion(now);
- if(dirty||((area!=='court'||die?.visible)&&now-lastDraw>(K.eco?65:35))){render();lastDraw=now}
+ if(dirty||((area!=='court'||die?.visible)&&now-lastDraw>(K.fast?125:K.eco?65:35))){
+  render();lastDraw=now;
+  if(K.fast){pendingFrame=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
+ }
  requestAnimationFrame(tick);
 }
 // Clip the far side only when the complete portal and its reflected sill
@@ -321,14 +336,19 @@ function render(full=false){
  // From inside either wing the far door still closes the sight line across the table.
  for(const {id,g} of portals)g.visible=hall.root.visible||id===area;
  if(die?.visible)die.rotation.y=time*.35;
- reflection.visible=area==='court'&&K.motionScale!==.62&&!K.eco&&!scene.overrideMaterial&&z<24.1&&y>.03;
+ reflection.visible=!K.fast&&area==='court'&&K.motionScale!==.62&&!K.eco&&!scene.overrideMaterial&&z<24.1&&y>.03;
  if(!$('plan').hidden)drawPlan(feet,camera.getWorldDirection(new T.Vector3()),path,metres,chair,open);
  const key=x<0?'garden':'museum';
  // The two thresholds are transition zones, not a cut to another camera.
  const weight=smooth(clamp((Math.abs(x)-6.5)/9.5,0,1));
  const blend=(area==='court'?0:1)*(1-open[key])+weight*open[key];
  light(rooms[area],area,false,blend,key,rooms,open[key]);
- paint(key,mode==='orbit'&&active==='court'&&camera.aspect>1.26,blend);
+ simplify(K.fast);
+ if(K.fast){
+  const dpr=K.pixelRatio*K.motionScale;
+  if(renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
+  renderer.render(scene,camera)
+ }else paint(key,mode==='orbit'&&active==='court'&&camera.aspect>1.26,blend);
  K.motionScale=scale;dirty=false
 }
 async function toggleDie(){
@@ -355,6 +375,8 @@ function invoke(id,value){
   case 'space:slots':slots=clamp(Math.round(Number(value)||0),0,7);if(active!=='cMain'||mode!=='orbit')show('cMain');hall.doors.slots(slots);break;
   case 'settings:gray':scene.overrideMaterial=scene.overrideMaterial?null:gray;for(const o of helpers)o.visible=!scene.overrideMaterial;renderer.shadowMap.needsUpdate=true;break;
   case 'settings:adaptive':adaptive=!adaptive;break;
+  case 'settings:fast':
+   K.fast=!K.fast;layout();notify(K.fast?'流畅走位 · 简化细节和反射':'实景光照 · 首次切换可能稍慢');break;
   case 'settings:eco':K.eco=!K.eco;layout();break;
   case 'settings:reset':return show(active);
   case 'settings:entry':return show('court');
@@ -378,12 +400,13 @@ function snapshot(){
     {id:'space:slots',type:'range',min:0,max:7,step:1,value:slots,label:'门楣试灯 · '+slots+' / 7'},
     {type:'info',label:'开门与试灯供勘景。七槽初始全暗，试灯不改变比赛进度。'}]},
    {id:'light',label:'光照',items:[[1,'实景'],[.73,'低照'],[1.43,'提亮']].map(([n,s])=>button('light:'+n,s,n===grade))},
-   {id:'settings',label:'构图与材质',items:[button('settings:reset','复位当前机位'),button('settings:entry','回三门庭'),button('settings:gray','灰模对照',!!scene.overrideMaterial),button('settings:adaptive','移动时自动调节画质',adaptive,K.eco),button('settings:eco','兼容画质',K.eco)]}
+   {id:'settings',label:'构图与材质',items:[button('settings:reset','复位当前机位'),button('settings:entry','回三门庭'),button('settings:gray','灰模对照',!!scene.overrideMaterial),button('settings:fast','流畅走位',K.fast),button('settings:adaptive','移动时自动调节画质',adaptive,K.eco&&!K.fast),button('settings:eco','兼容画质',K.eco,K.fast),
+    {type:'info',label:K.fast?'流畅走位已开 · 共用同一套模型与碰撞，简化曲面、光照和反射。再点一次恢复实景光照。':'移动时若卡顿，可开启流畅走位。'}]}
   ]};
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
+ inspect:()=>({active,area,mode,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray()}),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
  __OWCapture:{kind:'ep00',ready:()=>isReady,capture}});

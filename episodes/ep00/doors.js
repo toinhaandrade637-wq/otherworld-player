@@ -14,7 +14,7 @@ export function mountDoors(K,root){
   let loaded,failed;
   const wait=new Promise((resolve,reject)=>{loaded=resolve;failed=reject});
   const map=new T.TextureLoader().load(new URL('./art/'+name+'.webp',import.meta.url).href,loaded,undefined,()=>failed(Error('贴图读取失败 '+name)));
-  map.anisotropy=8;map.colorSpace=T.SRGBColorSpace;
+  map.anisotropy=K.compact?2:8;map.colorSpace=T.SRGBColorSpace;
   const m=relief[name]=new T.MeshStandardMaterial({map,color:new T.Color(1.61,1.47,1.46),roughness:.47,metalness:.31,emissiveMap:map,emissive:0xeadfcd,emissiveIntensity:.24});
   pending.push(wait.then(()=>{
     const {width:w,height:h}=map.image;
@@ -71,7 +71,7 @@ export function mountDoors(K,root){
    for(const [d,w,m] of [[.02,.054,black],[.08,.024,edge],[.18,.048,black],[.24,.018,gold],[.58,.03,black],[.63,.021,edge],[.72,.063,black]]){
     const p=[[i*(r+d),0],...arc(i,d)].map(([x,y])=>new T.Vector3(x,y,.17));
     const path=new T.CurvePath();for(let j=1;j<p.length;j++)path.add(new T.LineCurve3(p[j-1],p[j]));
-    mesh(g,new T.TubeGeometry(path,78,w,8),m);
+    mesh(g,new T.TubeGeometry(path,K.compact?36:78,w,K.compact?4:8),m);
    }
    for(let k=0;k<23;k++){
     const t=k/23,d=.41+.044*Math.sin(t*PI*8);
@@ -83,7 +83,7 @@ export function mountDoors(K,root){
    const leaf=group(hinge,-i*r,0,0);
    extrusion(leaf,red,[[i*.009,.024],[i*(r-.027),.024],...arc(i,-.027).map(([x,y])=>[x+i*.006,y-.016])],.316,-.158,.009);
    // Tessellated relief supports shallow displacement under raking light.
-   const rows=86,cols=52,geo=new T.PlaneGeometry(1,1,cols,rows),p=geo.attributes.position,uv=geo.attributes.uv;
+   const rows=K.compact?8:86,cols=K.compact?26:52,geo=new T.PlaneGeometry(1,1,cols,rows),p=geo.attributes.position,uv=geo.attributes.uv;
    for(let b=0;b<=rows;b++)for(let a=0;a<=cols;a++){
     const x=i*((i===1?a:cols-a)/cols*(r-.04)+.009),v=1-b/rows;
     const y=.022+(point(Math.acos(Math.abs(x)/r)*2/PI,i)[1]-.046)*v,j=b*(cols+1)+a;
@@ -119,7 +119,7 @@ export function mountDoors(K,root){
   if(main){
    seal=group(g,0,2.37,.151);seal.userData.live=true;
     seal.scale.setScalar(1.21);const cap=cyl(seal,bronze,0,0,.07,1.278,1.278,.145,96);cap.rotation.x=PI/2;
-   const disc=new T.RingGeometry(.001,1.254,160,48);const a=disc.attributes.uv,b=disc.attributes.position;
+   const disc=new T.RingGeometry(.001,1.254,K.compact?64:160,K.compact?3:48);const a=disc.attributes.uv,b=disc.attributes.position;
    for(let j=0;j<b.count;j++)a.setXY(j,.5+b.getX(j)/2.508,.5+b.getY(j)/2.508);
    mesh(seal,disc,relief.seal,0,0,.147);
    for(let radius of [1.27,1.235,.723,.364])ring(seal,edge,0,0,.156,radius,.015,96);

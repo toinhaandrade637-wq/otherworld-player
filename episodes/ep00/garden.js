@@ -431,7 +431,7 @@ export function build(K) {
     const top=range(10,16)
     cyl(sky,rocks[j%4],29*S(a),top*.5,29*C(a),1.4,3,top,9)
   }
-  const rockShell=new T.IcosahedronGeometry(1,2)
+  const rockShell=new T.IcosahedronGeometry(1,K.compact?1:2)
   // Round the shoulders of the karst with a coherent striation on each side.
   const rp=rockShell.attributes.position
   for(let j=0;j<rp.count;j++){
@@ -739,7 +739,7 @@ export function build(K) {
   }
   lake.onBeforeRender=(renderer,scene,camera)=>{
     const previous=renderer.getRenderTarget()
-    if(K.eco||scene.overrideMaterial){waterUniforms.valid.value=0;return}
+    if(K.fast||K.eco||scene.overrideMaterial){waterUniforms.valid.value=0;return}
     if((previous&&!previous.isBeauty)||camera===mirror||camera.position.y<level+.02||!camera.isPerspectiveCamera)return
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     const now=performance.now()/1000

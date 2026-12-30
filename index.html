@@ -71,7 +71,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep00-20261230-r3"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=20261230-r2"></script>
+<script src="scene-catalog.js?v=ep00-20261230-r4"></script><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229"></script><script src="tools/ep01-visual-review.js?v=ep01-r9-r10-20261229"></script><script src="portal.js?v=20261230-r2"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -147,7 +147,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
     const fmt=v=>Number.isFinite(v)?(v/1000).toFixed(2)+' 秒':'尚未记录';
     const label=perf.previewFirstPaint?'预览显示':'预览解码';
     const ep=row?.id==='ep00'?epFrame()?.contentWindow?.EP00?.inspect?.():null;
-    summary.textContent='从选择场景起计 · '+label+' '+fmt(perf.previewFirstPaint??perf.previewDecodeReady)+'　可操作 '+fmt(perf.liveReady)+(ep?.built?'　已建区域 '+ep.built.length+' / 3　当前 '+ep.buffer.join(' × '):'');
+    summary.textContent='从选择场景起计 · '+label+' '+fmt(perf.previewFirstPaint??perf.previewDecodeReady)+'　可操作 '+fmt(perf.liveReady)+(ep?.built?'　已建区域 '+ep.built.length+' / 3　当前 '+ep.buffer.join(' × ')+(ep.fast?'　流畅走位':''):'');
     summary.hidden=false;
    };p.append(b,summary)
   }

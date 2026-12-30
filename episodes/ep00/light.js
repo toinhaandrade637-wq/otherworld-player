@@ -2,7 +2,14 @@ import {K} from './kit.js';
 import { RoomEnvironment } from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
 const {T}=K;
 export function stage(canvas){
- const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
+ // Only the rendering tier is kept. Never persist or transmit GPU information.
+ const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
+ if(!context)throw Error('无法创建 WebGL 2 画布');
+ const ext=context.getExtension('WEBGL_debug_renderer_info');
+ const opt=new URLSearchParams(location.search);
+ K.fast=opt.has('fast')||(!opt.has('full')&&ext&&/swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL)))||false;
+ K.compact=K.fast;
+ const renderer=new T.WebGLRenderer({canvas,context,antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
  renderer.toneMapping=T.ACESFilmicToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,1,.083,204);
@@ -14,6 +21,9 @@ export function stage(canvas){
   }
   return env.texture;
  }
+ let warm;
+ function roomLight(){
+ if(warm)return warm;
  const room=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer);
  // Warm bounce for the velvet rooms, avoiding the white studio softbox on the polished floor.
  for(const m of room.children)if(m.material?.isMeshBasicMaterial){
@@ -21,7 +31,8 @@ export function stage(canvas){
   if(m.position.z>13)m.material.color.multiplyScalar(.038);
  }
  const amber=pm.fromScene(room,.036);
- room.dispose();pm.dispose();scene.environment=amber.texture;
+ room.dispose();pm.dispose();return warm=amber.texture;
+ }
  const hemi=new T.HemisphereLight(0xffffff,0x836852,.36),sun=new T.DirectionalLight(0xffefce,2),rim=new T.DirectionalLight(0xffdfbf,.54);
  scene.add(hemi,sun,sun.target,rim);
  const crown=new T.PointLight(0xffe8cc,0,19);
@@ -35,11 +46,11 @@ export function stage(canvas){
  function light(area,zone,reset=false,blend=0,gate,rooms,aperture=0){
   const {root,lamps}=area,g=zone==='garden',m=zone==='museum',p=root.worldToLocal(camera.position.clone()),hall=!m&&!g;
   const cross=aperture>0&&blend>0&&blend<1;
-  const key=(cross?gate+'Transit':'')+zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco;
+  const key=(cross?gate+'Transit':'')+zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco+'-'+K.fast;
   if(last!==key||reset){
    crown.intensity=hall&&p.z<20?69:0;crown.position.set(0,6.8,0);
    for(const r of rakes)r.intensity=hall&&p.z<20?18:0;
-   scene.environment=hall?amber.texture:environment();
+   scene.environment=K.fast?null:hall?roomLight():environment();
    scene.background=new T.Color(g?0xd3dbc9:m?0x152329:0x220f12);
    scene.fog=new T.FogExp2(g?0xb9c6b0:m?0x3f575c:0x542225,g?.017:m?.021:.012);
    scene.environmentIntensity=g?.33:m?.228:.365;
@@ -53,7 +64,7 @@ export function stage(canvas){
    rim.position.copy(V(g?7:-4,4,-9).applyQuaternion(root.quaternion));rim.color.set(g?0xfff1d6:m?0xe2f1ff:0xffab6b);rim.intensity=g?.44:m?.46:.19;
    const r=g?25:m?25:16;
    Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.05,far:90});sun.shadow.camera.updateProjectionMatrix();
-   sun.castShadow=!K.eco;renderer.shadowMap.needsUpdate=true;
+   renderer.shadowMap.enabled=sun.castShadow=!K.fast&&!K.eco;renderer.shadowMap.needsUpdate=true;
    last=key;
   }
   // The cased clock and flooded arcade need local pools of light even from their far end.
@@ -99,9 +110,9 @@ export function stage(canvas){
   bulbs.forEach((b,i)=>{const s=sources[i];if(s){b.position.copy(s.w);b.color.set(s.data.color);b.distance=s.data.distance;b.intensity=s.data.intensity*(m&&s.data.intensity>74&&p.y>3?.18:1)}else b.intensity=0});
  }
  function resize(w=innerWidth,h=innerHeight){
-  const dpr=Math.min(devicePixelRatio,K.eco?1:1.75,Math.sqrt((K.eco?910000:3400000)/(w*h)));
-  renderer.setDrawingBufferSize(w,h,dpr);camera.aspect=w/h;camera.updateProjectionMatrix()
+  const dpr=K.fast?Math.min(devicePixelRatio,Math.sqrt(720000/(w*h))):Math.min(devicePixelRatio,K.eco?1:1.75,Math.sqrt((K.eco?910000:3400000)/(w*h)));
+  renderer.setDrawingBufferSize(w,h,dpr);K.pixelRatio=dpr;camera.aspect=w/h;camera.updateProjectionMatrix()
  }
  function exposure(n){mode=n;last=''}
- return {scene,camera,renderer,light,resize,exposure};
+ return {scene,camera,renderer,light,resize,exposure,lights:{hemi,sun,crown,rakes,bulbs}};
 }

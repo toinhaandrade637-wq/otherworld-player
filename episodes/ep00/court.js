@@ -37,7 +37,7 @@ export function build(K) {
     g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
     g.setIndex(ix);g.computeVertexNormals();return g;
   }
-  const profile=(pairs,n=K.eco?14:22)=>new T.LatheGeometry(pairs.map(([x,y])=>new T.Vector2(x,y)),n);
+  const profile=(pairs,n=K.compact?9:K.eco?14:22)=>new T.LatheGeometry(pairs.map(([x,y])=>new T.Vector2(x,y)),n);
   function flat(p,m,x,y,z,r,w,n=96){let obj=ring(p,m,x,y,z,r,w,n);obj.rotation.x=-pi/2;return obj}
   function copy(p,o,x=0,y=0,z=0,ry=0){const q=o.clone();q.position.set(x,y,z);q.rotation.y=ry;p.add(q);return q}
   function polar(p,a,r,y=0,z=0){return group(p,r*sin(a),y,z+r*cos(a),a+pi)}
@@ -65,7 +65,7 @@ export function build(K) {
     const o=mesh(p,wallPoolG,wallPoolM,x,y,z);
     o.scale.set(w,h,1);o.rotation.y=angle;o.userData.contact=true;return o;
   }
-  const edgeBand=new T.CylinderGeometry(1,1,1,K.eco?16:24,1,true);
+  const edgeBand=new T.CylinderGeometry(1,1,1,K.compact?12:K.eco?16:24,1,true);
   // A cast base, neck, capital and lip are turned from individual profiles, all heights in m.
   const base=profile([[.48,0],[.48,.045],[.46,.065],[.45,.145],[.43,.15],[.43,.18],[.397,.2],[.395,.62],[.42,.63],[.41,.68],[.36,.7],[.34,.76]]);
   const cap=profile([[.34,0],[.375,.04],[.36,.09],[.38,.14],[.39,.28],[.46,.39],[.47,.44],[.5,.47],[.5,.52]]);
@@ -95,11 +95,11 @@ export function build(K) {
     const q=copy(p,chandelier,x,y,z,ry);q.scale.setScalar(s);
     glow(q,0,1.57,0,0xff8734,1.29,.48);light(q,0,1.69,.21,0xff9a4b,5.6*s*s,4.8*s);shade(p,x,y,z,.8*s,.75*s);
   }
-  const drape=patch(K.eco?36:52,K.eco?7:9,(u,v)=>{
+  const drape=patch(K.compact?24:K.eco?36:52,K.compact?5:K.eco?7:9,(u,v)=>{
     const t=2*u-1,w=.66+4*(v-.36)**2;
     return [t*w*.52,v*7.39,.12+(1.1-v*.05)*(.12*sin(u*16*pi)+.024*sin(u*32*pi))+.17*sin(pi*v)+.09*abs(t)];
   });
-  const loop=patch(K.eco?12:18,K.eco?15:20,(u,v)=>[u-.5,7.52-(.28+1.02*v)*sin(u*pi)**.68,.14+.11*sin(9*pi*v)+.08*sin(pi*u)]);
+  const loop=patch(K.compact?9:K.eco?12:18,K.compact?11:K.eco?15:20,(u,v)=>[u-.5,7.52-(.28+1.02*v)*sin(u*pi)**.68,.14+.11*sin(9*pi*v)+.08*sin(pi*u)]);
   function curtain(p,x,z,s=1){
     let a=group(p,x,0,z);a.scale.x=s;
     mesh(a,drape,velvet);
@@ -573,7 +573,7 @@ export function build(K) {
   const sofaFabric=M('sofa',0x7d2921,.78,.015,'velvet',2);
   sofaFabric.side=sand.side=T.DoubleSide;
   sofaFabric.onBeforeCompile=sand.onBeforeCompile=velvet.onBeforeCompile;
-  const cushion=patch(K.eco?18:28,K.eco?12:18,(u,v)=>{
+  const cushion=patch(K.compact?12:K.eco?18:28,K.compact?9:K.eco?12:18,(u,v)=>{
     const a=tau*u,b=pi*(v-.5),round=t=>Math.sign(t)*Math.pow(abs(t),.46);
     const x=round(cos(a))*round(cos(b)),y=round(sin(a))*round(cos(b)),z=round(sin(b));
     const seam=.021*Math.exp(-abs(z)*8);

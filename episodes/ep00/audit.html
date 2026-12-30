@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r3"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r4"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 const frame=document.getElementById('frame'),el=document.getElementById('status');
@@ -33,6 +33,16 @@ try {
   seekBoth.value=n;seekBoth.dispatchEvent(new w.Event('input'));
   const a=api.inspect();
   check(a.area===zone&&a.slots===start.slots&&a.doors.main===0,'穿门后区域或正门状态异常 '+n);
+  if(n===126){
+   const checkPosition=()=>{
+    const b=api.inspect();
+    check(b.area===a.area&&b.feet.every((v,j)=>v===a.feet[j])&&b.doors.garden===1&&b.slots===a.slots,'画质切换时改变了门或脚点')
+   };
+   api.invoke('settings:fast');check(api.inspect().fast!==a.fast,'切换流畅走位失败');
+   check(api.capture().startsWith('data:image/png;base64,'),'切换画质后截帧失败');
+   checkPosition();
+   api.invoke('settings:fast');api.capture();checkPosition();
+  }
   check(!gate||a.doors[gate]===1,'过门时门缝不够 '+n);
   check(n>=683||!a.built.includes('museum'),'右门尚未到达就建立了钟厅');
  }
@@ -51,7 +61,7 @@ try {
   api.setCamera('court');
  }
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、折返、接手与 PNG 输出。','',
+ el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（最近中心距 '+block.spacing+' 米）、两门连走四次过门、画质切换、折返、接手与 PNG 输出。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';
 } catch(e) {el.textContent='复测失败 · '+e.message;document.body.dataset.result='fail';console.error(e)}

@@ -189,8 +189,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 9847,
-      "sha256": "97b5f981301425bc15883111393cce698e5bb3f45c1a31ddd3e5dfd164e712c8",
+      "bytes": 10554,
+      "sha256": "50f5d7dabb05e188957f99e69c30dbf6ca2deeb76eac234eaa14332fe4c8e4de",
       "kind": "使用与空间说明"
     },
     {
@@ -219,8 +219,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 4010,
-      "sha256": "f7aad1d326be148e524a4a1cd6cd42f849684cb231ca14f2bd626d27e53eae66",
+      "bytes": 4515,
+      "sha256": "e685902b5543892bd859a2e3de35e07179b6bd8114d1a0df9ee89041e6d6af80",
       "kind": "路线复测"
     },
     {
@@ -231,14 +231,20 @@
     },
     {
       "path": "court.js",
-      "bytes": 43783,
-      "sha256": "b35b3d4b8164cce0790681de2e11515e59198cd1e73bd4d4893cfe221d82e5be",
+      "bytes": 43883,
+      "sha256": "c028026e4cf783d926971534cf8adbdeca0eb1c1f2b376c8741e9635cb3ebfc2",
       "kind": "场景源码"
     },
     {
       "path": "doors.js",
-      "bytes": 8973,
-      "sha256": "d89e7dd4fea835fa5a476d8810faa1f5f5f046988a6bc937b2a86644e89b8c96",
+      "bytes": 9060,
+      "sha256": "318ca7ddf50d150b5a701dc2501e7a864f85bebad8c590519f9a5e838296fb9d",
+      "kind": "场景源码"
+    },
+    {
+      "path": "draft.js",
+      "bytes": 5862,
+      "sha256": "969d3576af2707832fc8db123482f80adc0397a6cdec3b5e29feaa72c4d511e0",
       "kind": "场景源码"
     },
     {
@@ -249,38 +255,38 @@
     },
     {
       "path": "garden.js",
-      "bytes": 40503,
-      "sha256": "744399405311b79c78d5cc1064d9a6c01437ffc48b10a5d123733abcd8fdbd83",
+      "bytes": 40523,
+      "sha256": "c1be47edab6874e88d5913be3c0fdc0353f1f1d0d9bdebd10e6c386a242cdcbb",
       "kind": "场景源码"
     },
     {
       "path": "index.html",
       "bytes": 5638,
-      "sha256": "90e8a23b050dcba99e81a1f1cdad4a8115af628d1427990a1ed4cc2a48b647d2",
+      "sha256": "34f26106ef048c1fc3ce272da33dc81bcc343b7ce9c38c13f88be72d09c36c19",
       "kind": "运行入口"
     },
     {
       "path": "kit.js",
-      "bytes": 10832,
-      "sha256": "ae4462e7ea9e8a830109c5bdb6def593ccf8751fb5cfc84cb41b58d1f94d5496",
+      "bytes": 11358,
+      "sha256": "f0c72b613081eca97a6c093c2bbeb34a819bb856f3639e481fb37d5154da40a4",
       "kind": "场景源码"
     },
     {
       "path": "light.js",
-      "bytes": 6230,
-      "sha256": "e63799db19d125e8dbbaeb7583a7444f0122a3c6fcd469b2d3d1c6975f54f461",
+      "bytes": 7053,
+      "sha256": "6738f03429aa4071d0fba7dcf825a8a5242ab5cfa63260d4e97723148e32e596",
       "kind": "场景源码"
     },
     {
       "path": "main.js",
-      "bytes": 25536,
-      "sha256": "efe9995f3165371c6a791929f5fecb7c1c96e334e2cba384e6af482b6eda55b2",
+      "bytes": 26847,
+      "sha256": "8bb65440fa4f152a89d63412502326f0dafe0542ecefa3410e5a496adc43dae5",
       "kind": "场景源码"
     },
     {
       "path": "museum.js",
-      "bytes": 37715,
-      "sha256": "003109c6c464c188cadb24dac0989bf4d2d9d6baaa56263ed6158f52e32710c6",
+      "bytes": 37723,
+      "sha256": "ccda3cbbf86331c5c0c5e2a2b5f86ac70064abf47534f2e9e9c57e43b53c92fb",
       "kind": "场景源码"
     },
     {

@@ -7,21 +7,30 @@ function cached(key,gen){if(!cache.has(key))cache.set(key,gen());return cache.ge
 function tex(w,h,draw){
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  draw(canvas.getContext('2d'),w,h);
- const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
+ const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=K.compact?1:4;return t
 }
 // Seeded seamless surface noise. Separate micro-normal, roughness and albedo responses.
+let common;
 function surface(kind){
  if(maps.has(kind))return maps.get(kind);
  let seed=47;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const n=256,raw=Float32Array.from({length:n*n},rnd),height=new Float32Array(n*n);
+ const n=K.compact?128:256,raw=common?.raw??Float32Array.from({length:n*n},rnd),height=new Float32Array(n*n);
  function noise(x,y,s){
   x*=s;y*=s;const i=Math.floor(x),j=Math.floor(y),a=(x-i)**2*(3-2*(x-i)),b=(y-j)**2*(3-2*(y-j));
   const row=k=>raw[(k&s-1)*n+(i&s-1)]*(1-a)+raw[(k&s-1)*n+(i+1&s-1)]*a;
   return row(j)*(1-b)+row(j+1)*b;
  }
+ if(!common){
+  const field=new Float64Array(n*n);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+   const u=i/n,v=j/n;
+   field[j*n+i]=noise(u,v,8)*.51+noise(u,v,16)*.28+noise(u,v,32)*.14+noise(u,v,64)*.07
+  }
+  common={raw,field}
+ }
  const pixels=()=>new Uint8ClampedArray(n*n*4),col=pixels(),normal=pixels(),rough=pixels();
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-  const u=i/n,v=j/n,p=j*n+i,f=raw[p],m=noise(u,v,8)*.51+noise(u,v,16)*.28+noise(u,v,32)*.14+noise(u,v,64)*.07;
+  const u=i/n,v=j/n,p=j*n+i,f=raw[p],m=common.field[p];
   let c=190+65*m+30*(f-.5),h=m+.14*f,r=m;
   if(kind==='stone'||kind==='tile'||kind==='brick'){
    const row=kind==='brick'?8:4,d=kind==='brick'?4:row,shift=kind==='brick'?Math.floor(v*row)%2*.5:0;
@@ -46,11 +55,11 @@ function surface(kind){
   rough[k+1]=98+157*r;
  }
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-  const H=(a,b)=>height[(b&255)*n+(a&255)], x=(H(i-1,j)-H(i+1,j))*1.38,y=(H(i,j-1)-H(i,j+1))*1.38;
+  const H=(a,b)=>height[(b&(n-1))*n+(a&(n-1))], x=(H(i-1,j)-H(i+1,j))*1.38,y=(H(i,j-1)-H(i,j+1))*1.38;
   const d=127/Math.sqrt(x*x+y*y+1),k=4*(j*n+i);
   normal[k]=128+d*x;normal[k+1]=128+d*y;normal[k+2]=128+d;normal[k+3]=255
  }
- const set=[col,normal,rough].map((a,i)=>{const t=new T.DataTexture(new Uint8Array(a.buffer),n,n);t.colorSpace=i?T.NoColorSpace:T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t});
+ const set=[col,normal,rough].map((a,i)=>{const t=new T.DataTexture(new Uint8Array(a.buffer),n,n);t.colorSpace=i?T.NoColorSpace:T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=K.compact?1:4;t.needsUpdate=true;return t});
  maps.set(kind,set);return set;
 }
 function mat(name,color,roughness=.55,metalness=0,pattern='',scale=1){
@@ -71,11 +80,12 @@ function mesh(p,g,m,x=0,y=0,z=0){
 }
 const unit=new T.BoxGeometry(),plane=new T.PlaneGeometry(),up=new T.Vector3(0,1,0);
 function box(p,m,x,y,z,w,h,d,ry=0){const o=mesh(p,unit,m,x,y,z);o.scale.set(w,h,d);o.rotation.y=ry;return o}
-function cyl(p,m,x,y,z,a,b,h,n=24){const r=Math.max(a,b),k=[a/r,b/r,n];let o=mesh(p,cached('cy'+k,()=>new T.CylinderGeometry(k[0],k[1],1,n)),m,x,y,z);o.scale.set(r,h,r);return o}
-function ring(p,m,x,y,z,r,t,n=48){let o=mesh(p,cached('ring'+[t/r,n],()=>new T.TorusGeometry(1,t/r,8,n)),m,x,y,z);o.scale.setScalar(r);return o}
-function ball(p,m,x,y,z,a,b=a,c=a,n=16){const o=mesh(p,cached('sp'+n,()=>new T.SphereGeometry(1,n,Math.max(6,n>>1))),m,x,y,z);o.scale.set(a,b,c);return o}
+function cyl(p,m,x,y,z,a,b,h,n=24){const r=Math.max(a,b);if(K.compact&&n>=8)n=Math.min(n,r<.1?6:r<.3?10:r<.7?14:36);const k=[a/r,b/r,n];let o=mesh(p,cached('cy'+k,()=>new T.CylinderGeometry(k[0],k[1],1,n)),m,x,y,z);o.scale.set(r,h,r);return o}
+function ring(p,m,x,y,z,r,t,n=48){const s=K.compact?4:8;if(K.compact)n=Math.min(n,r<.14?10:r<.45?16:r<1.6?28:56);let o=mesh(p,cached('ring'+[t/r,s,n],()=>new T.TorusGeometry(1,t/r,s,n)),m,x,y,z);o.scale.setScalar(r);return o}
+function ball(p,m,x,y,z,a,b=a,c=a,n=16){if(K.compact)n=Math.min(n,Math.max(a,b,c)<.135?6:12);const o=mesh(p,cached('sp'+n,()=>new T.SphereGeometry(1,n,Math.max(K.compact?4:6,n>>1))),m,x,y,z);o.scale.set(a,b,c);return o}
 function rod(p,m,a,b,r,r2=r,n=10){a=new T.Vector3(...a);b=new T.Vector3(...b);const c=a.clone().lerp(b,.5),d=b.sub(a);const o=cyl(p,m,...c,r2,r,d.length(),n);o.quaternion.setFromUnitVectors(up,d.normalize());return o}
 function tube(p,m,pts,r,n=24,s=8,loop=false){
+ if(K.compact&&r<.09){n=Math.max(5,Math.round(n*.55));s=Math.min(s,5)}
  return mesh(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)),loop),n,r,s,loop),m)
 }
 const vignette=(dark)=>tex(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);const k=dark?'0,0,0':'255,255,255';for(const [i,a] of (dark?[[0,1],[.45,.65],[.82,.13],[1,0]]:[[0,1],[.09,.68],[.34,.25],[.7,.06],[1,0]]))g.addColorStop(i,'rgba('+k+','+a+')');c.fillStyle=g;c.fillRect(0,0,128,128)});

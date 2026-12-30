@@ -798,7 +798,7 @@ const waterMat=new T.ShaderMaterial({
 const water=mesh(low,new T.PlaneGeometry(23.4,26),waterMat,0,sea,-18.85);water.rotation.x=-pi/2;water.userData.live=true
 water.onBeforeRender=(renderer,scene,camera)=>{
  const previousTarget=renderer.getRenderTarget()
- if(K.eco||scene.overrideMaterial||(previousTarget&&!previousTarget.isBeauty)||!camera.isPerspectiveCamera){waterMat.uniforms.show.value=0;return}
+ if(K.fast||K.eco||scene.overrideMaterial||(previousTarget&&!previousTarget.isBeauty)||!camera.isPerspectiveCamera){waterMat.uniforms.show.value=0;return}
  const p=water.getWorldPosition(new T.Vector3()),eye=camera.getWorldPosition(new T.Vector3())
  if(eye.y>p.y+9||eye.y<=p.y+.02||eye.distanceTo(p)>32){waterMat.uniforms.show.value=0;return}
  if(!reflection)reflection=new T.WebGLRenderTarget(576,320,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
