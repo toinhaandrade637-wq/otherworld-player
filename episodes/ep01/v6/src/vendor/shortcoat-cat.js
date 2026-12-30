@@ -8,7 +8,29 @@ import {GLTFLoader} from './loaders/GLTFLoader.js';
 export async function loadCat(){
   const response=await fetch('assets/models/tabby-house-cat.glb');
   if(!response.ok)throw Error('short-coat tabby asset '+response.status);
-  const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'assets/models/');
+  const sourceBuffer=await response.arrayBuffer();
+  // Some mirrors repack this GLB with external image URIs. Strip those URI
+  // references before GLTF parsing, then bind the same authored JPG maps below.
+  // This keeps parseAsync deterministic when a mirror blocks cross-origin URI
+  // loads, while leaving the embedded-image GLB path byte-for-byte untouched.
+  const bytes=new Uint8Array(sourceBuffer),view=new DataView(sourceBuffer);
+  if(view.getUint32(0,true)===0x46546c67&&view.getUint32(8,true)===2){
+    const jsonLength=view.getUint32(12,true),jsonStart=20;
+    try{
+      const json=JSON.parse(new TextDecoder().decode(bytes.subarray(jsonStart,jsonStart+jsonLength)).replace(/\s+$/,''));
+      const external=json.images?.some(i=>i?.uri);
+      if(external){
+        json.images=[];json.textures=[];
+        for(const material of json.materials||[]){
+          delete material.normalTexture;
+          if(material.pbrMetallicRoughness){delete material.pbrMetallicRoughness.baseColorTexture;delete material.pbrMetallicRoughness.metallicRoughnessTexture;}
+        }
+        const encoded=new TextEncoder().encode(JSON.stringify(json));
+        if(encoded.length<=jsonLength){bytes.fill(0x20,jsonStart,jsonStart+jsonLength);bytes.set(encoded,jsonStart);}
+      }
+    }catch(error){console.warn('tabby GLB URI sanitization skipped',error);}
+  }
+  const gltf=await new GLTFLoader().parseAsync(bytes.buffer,'assets/models/');
   // Keep geometry self-contained, then bind the authored source maps through
   // ordinary image URLs. No generated face materials are introduced.
   const textureLoader=new T.TextureLoader();
