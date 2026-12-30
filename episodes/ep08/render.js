@@ -6,7 +6,7 @@ function group(x=0,y=0,z=0,parent=world){let o=new THREE.Group();o.position.set(
 function cached(cache,k,create){if(!cache.has(k)) cache.set(k,create());return cache.get(k)}
 function paint(c,r=.58,m=0){return cached(materials,[c,r,m].join('|'),()=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m}))}
 const finishes={
- steel:['#b7bdbe',.29,.81], chrome:['#e0e6e7',.13,.95], brass:['#c99b5e',.32,.74], ivory:['#f7f1e7',.31,.06],orange:['#d35a23',.45,.03],
+ steel:['#bdbdbb',.337,.88], chrome:['#ecebe6',.152,.974], brass:['#c99b5e',.32,.74], ivory:['#f4f0e9',.425,.042],orange:['#d35a23',.45,.03],
  oak:['#ffd29b',.82,0,'wood'],walnut:['#976041',.74,0,'wood'], linen:['#fff2da',.95,0,'cloth'],paper:['#fff7e7',.84],
  black:['#242930',.42,.15],porcelain:['#fffdf2',.15,0],concrete:['#e8e6df',.63,0,'stone'],rubber:['#29272b',.89], water:['#67a4ad',.18,.26]
 };
@@ -15,7 +15,7 @@ function matOf(k){
  if(!finishes[k]&&!['glow','glass'].includes(k))return paint(k);
  return cached(materials,k,()=>{
   if(k==='glow')return new THREE.MeshBasicMaterial({color:0xfff7df,toneMapped:false});
-  if(k==='glass')return new THREE.MeshStandardMaterial({color:0x6591a6,roughness:.104,metalness:.46,envMapIntensity:1.61,transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true});
+  if(k==='glass')return lowIron08();
   const [color,roughness,metalness=0,f]=finishes[k];
   const m=new THREE.MeshStandardMaterial({color,roughness,metalness,...(textures[f]||{})});
   if(f)m.normalScale.setScalar(f==='cloth'?.36:f==='wood'?.46:.28);
@@ -96,7 +96,7 @@ function skyTexture(mode){
 }
 function room(opts){
  layout=opts;const {sky='day',sun:dir=[-12,8,6],ambient=1.3,intensity=2.4,span=15}=opts;
- scene.background=skyTexture(sky);scene.environment=scene.background;
+ scene.background=skyTexture(sky);scene.environment=radiance08(sky);
  scene.environmentIntensity=sky==='night'?.4:.49;
  scene.backgroundIntensity=sky==='day'?1.13:1.0;
  world.add(new THREE.HemisphereLight(sky==='night'?0xb4cefe:0xfffaff,sky==='night'?0xcb9e89:0xe2c09c,ambient));
@@ -111,7 +111,7 @@ function batch(){
  const sets=new Map(),drop=new Set();world.updateMatrixWorld(true);
  function visit(o){
   if(o.userData.live||!o.visible)return;
-  if(o.isMesh&&!o.material.transparent&&!o.material.isShaderMaterial&&!o.isInstancedMesh&&!Array.isArray(o.material)&&o.geometry.attributes.normal&&!o.geometry.attributes.color&&(!o.material.map?.isCanvasTexture||o.material.userData.batch)){
+  if(o.isMesh&&!o.material.transparent&&!o.material.isShaderMaterial&&!o.isInstancedMesh&&!Array.isArray(o.material)&&o.geometry.attributes.normal&&!o.geometry.attributes.color&&(!o.material.map?.isCanvasTexture||o.material.userData.batch||o.material.map.userData.persistent)){
    const zone=layout.terminal?(o.matrixWorld.elements[14]>8.6?'street':o.matrixWorld.elements[14]<-2.99?'vehicle':'platform'):'';
    const k=o.material.uuid+'-'+o.castShadow+'-'+o.receiveShadow+zone;cached(sets,k,()=>[]).push(o)
   }
@@ -147,7 +147,12 @@ function clearWorld(){
  if(world){
   const gm=new Set(),mm=new Set(materials.values()),maps=new Set();
   world.traverse(o=>{if(o.geometry)gm.add(o.geometry);if(o.material)[].concat(o.material).forEach(m=>mm.add(m));if(o.shadow)o.shadow.dispose()});
-  gm.forEach(g=>g.dispose());mm.forEach(m=>{if(m.map?.isCanvasTexture)maps.add(m.map);if(m.isCanvasTexture)maps.add(m);m.dispose()});maps.forEach(t=>t.dispose());
+  gm.forEach(g=>g.dispose());mm.forEach(m=>{if(m.map?.isCanvasTexture&&!m.map.userData.persistent)maps.add(m.map);if(m.isCanvasTexture)maps.add(m);m.dispose()});// Free the backing store of scene-local label and facade canvases now.
+  // Do not release shared scans, the sky, or the stone finish across cuts.
+  maps.forEach(t=>{
+   t.dispose();
+   if(!t.userData.persistent&&t.isCanvasTexture&&t.image){t.image.width=0;t.image.height=0}
+  });
  }
  geoCache.clear();materials.clear();moves=[];obstacles=[];focusPoint=null;elapsed=0;
  scene=new THREE.Scene();world=new THREE.Group();scene.add(world);dirty=true
@@ -157,7 +162,7 @@ async function bootGraphics(){
  canvas=document.getElementById('view');
  const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
  if(!gl){
-  renderer=(await import('./software.mjs?v=2')).software08(THREE,canvas);
+  renderer=(await import('./software.mjs?v=3')).software08(THREE,canvas);
   fast=true;shadows=false
  }else{
   renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -167,8 +172,8 @@ async function bootGraphics(){
  }
  camera=new THREE.PerspectiveCamera(57,1,.035,520);camera.rotation.order='YXZ';
  const load=async(url,srgb=true)=>{let t=await new THREE.TextureLoader().loadAsync(url);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t};
- textures.sky=await load('clouds.webp?v=2');
- textures.lives=await Promise.all(Array.from({length:6},(_,k)=>load('stills/life'+k+'.webp?v=2')));
+ textures.sky=await load('clouds.webp?v=3');
+ textures.lives=await Promise.all(Array.from({length:6},(_,k)=>load('stills/life'+k+'.webp?v=3')));
  await Promise.all([['stone','brushed_concrete'],['cloth','rough_linen'],['wood','oak_wood_planks']].map(async ([id,k])=>{
   const prefix='../ep01/v6/assets/pbr-v6/'+k+'_';
   try{const [map,normalMap,roughnessMap]=await Promise.all(['diff','nor_gl','rough'].map((name,i)=>load(prefix+name+'.jpg',i===0)));textures[id]={map,normalMap,roughnessMap}}

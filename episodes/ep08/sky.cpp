@@ -21,34 +21,37 @@ float field(float x,float y,float z,int oct=6){
 }
 float density(float x,float y,float z,int oct=6){
  if(y>1.82)return 0;
- return sat((field(x*1.3,y*1.39,z*1.3,oct)-y*.56f+.25f)*3.5f);
+ return sat((field(x*1.84f,y*2.02f,z*1.84f,oct)-y*.62f+.25f)*3.5f);
 }
 int main(){mt19937 g(313);for(auto &v:grid)v=g()/4294967296.;
 #pragma omp parallel for schedule(dynamic)
  for(int j=0;j<H;j++)for(int i=0;i<W;i++){
  float u=(i+.5f)/W*6.2831853f-3.14159265f,v=(.5f-(j+.5f)/H)*3.14159265f;
  float dx=cos(u)*cos(v),dy=sin(v),dz=sin(u)*cos(v);
- float dot=dx*(-.78)+dy*.48+dz*(-.397);
+ float dot=dx*(-.743)+dy*.358+dz*(-.565);
  float a=pow(sat(dy),.52),b=pow(sat(dot),7),haze=pow(sat(dot),72),sun=pow(sat(dot*1.001),790);
- float R=206-113*a+40*b+45*haze+98*sun,G=220-78*a+29*b+41*haze+103*sun,B=238-50*a+15*b+31*haze+112*sun;
+ float R=237-139*a+33*b+50*haze+78*sun,G=240-102*a+23*b+40*haze+85*sun,B=249-65*a+12*b+32*haze+88*sun;
  float sum=0,red=0,green=0,blue=0;
  if(dy<.168){
  float t=.03,step=.035;
- for(int k=0;k<300 && t<34 && sum<.998;k++,t+=step){
- step=.019+t*.009;
- float x=dx*t,y=1.111+dy*t,z=dz*t;
+ for(int k=0;k<372 && t<34 && sum<.998;k++,t+=step){
+ step=.015+t*.008;
+ float x=dx*t,y=1.33+dy*t,z=dz*t;
  if(y>1.7)break;
  float d=density(x,y,z);if(d<.001)continue;
  float shadow=0;
- for(float q=.052;q<2;q=q*1.92)shadow+=density(x-.78*q,y+.48*q,z-.397*q,4)*q;
+ for(float q=.052;q<2;q=q*1.92)shadow+=density(x-.743*q,y+.358*q,z-.565*q,4)*q;
  float light=exp(-shadow*5.8f),mul=(1-sum)*(1-exp(-d*step*12.f));
- float fog=1-exp(-.034f*t);
- red+=mul*lerp(78+light*155+max(0.f,y)*15,204+15*b,fog);
- green+=mul*lerp(100+light*127+max(0.f,y)*19,214+10*b,fog);
- blue+=mul*lerp(146+light*77+max(0.f,y)*17,230,fog);
+ float fog=1-exp(-.043f*t);
+ red+=mul*lerp(105+light*137+max(0.f,y)*18,232+14*b,fog);
+ green+=mul*lerp(122+light*113+max(0.f,y)*20,234+11*b,fog);
+ blue+=mul*lerp(156+light*81+max(0.f,y)*16,243,fog);
  sum+=mul;
  }}
  float fade=S(sat((.162f-dy)*9));sum*=fade;red*=fade;green*=fade;blue*=fade;
+ // Forward scattering near the sun softens the cloud tops.
+ float aureole=.27f*pow(sat(dot),15);
+ R=lerp(R,255,aureole);G=lerp(G,248,aureole);B=lerp(B,239,aureole);
  int p=(j*W+i)*3;result[p]=min(255.f,red+(1-sum)*R);result[p+1]=min(255.f,green+(1-sum)*G);result[p+2]=min(255.f,blue+(1-sum)*B);
  }
  printf("P6\n%d %d\n255\n",W,H);fwrite(result,1,sizeof(result),stdout);

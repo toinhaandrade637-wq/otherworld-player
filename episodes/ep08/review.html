@@ -30,24 +30,32 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 </style>
 </head>
 <body>
-<header><b>EP08　/　人间　R2</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
+<header><b>EP08　/　人间　R3</b><a href="../../#ep08">进入在线制作台 ↗</a></header>
 <main>
 <h1>第零号世界 · 镜头对照</h1>
 <p>拖动分隔线，对照同一机位下的两次渲染。也可点一下画面，再用方向键调整。</p>
-<nav aria-label="对照镜头"><button aria-pressed="true">无人城 · 前后版</button><button aria-pressed="false">无人城 · 灰模</button><button aria-pressed="false">云站 · 灰模</button><button aria-pressed="false">教室 · 灰模</button></nav>
+<nav aria-label="对照镜头"><button aria-pressed="true">客舱 · 前后版</button><button aria-pressed="false">云站 · 前后版</button><button aria-pressed="false">教室 · 前后版</button><button aria-pressed="false">云站 · 灰模</button><button aria-pressed="false">教室 · 灰模</button><button aria-pressed="false">无人城 · R2</button></nav>
 <section>
 <div id="frame">
-<img id="after" src="stills/street.webp" alt="R2 无人城的六扇入口">
-<img id="before" src="stills/street-before.webp" alt="R1.1 无人城的六扇入口">
-<span id="left">R1.1</span><span id="right">R2</span><i id="bar" aria-hidden="true"></i>
+<img id="after" src="stills/carriage.webp?v=3" alt="R3 六座空列车">
+<img id="before" src="stills/carriage-before.webp?v=3" alt="R2 空列车">
+<span id="left">R2</span><span id="right">R3</span><i id="bar" aria-hidden="true"></i>
 <input type="range" min="0" max="100" value="36" aria-label="左侧画面占比">
 </div>
-<aside aria-live="polite"><small id="num">01 / 04</small><h3 id="title">先看见，才能选</h3>
-<p id="copy">沿地面导向带看向街尽头。旧版入口内的亮面遮住了后景。现在六扇门内各能看到一段生活，抬头还能对照横屏。门口仍按角色核验。</p>
-<a href="./index.html">打开三维场景 ↗</a></aside>
+<aside aria-live="polite"><small id="num">01 / 06</small><h3 id="title">三张白座，三张橙座</h3>
+<p id="copy">沿中间过道看过去。车厢换成弧形端窗和分层软座，座面离地 46.3 厘米。中门的可通行宽度为 1.86 米，过渡板的防滑条凸起 9 毫米。</p>
+<a href="./index.html?v=3">打开三维场景 ↗</a></aside>
 </section>
+<h2>云端建筑与归途门</h2>
+<p>从「场景」里选择「云端建筑」，可切换三个外景机位。塔翼外景独立供勘景使用。剧本仍经无人城进入六段生活，归途门在六人作出选择后出现。</p>
+<div class="grid">
+<figure><a href="stills/pavilion.webp"><img src="stills/pavilion.webp" alt="云海上方的站房和白色塔翼"></a><figcaption><strong>云端全景</strong>从挑出的站台沿玻璃立面看到塔翼。</figcaption></figure>
+<figure><a href="stills/keys.webp"><img src="stills/keys.webp" alt="站台长椅上的钥匙"></a><figcaption><strong>长椅</strong>钥匙的放置点高 45.1 厘米，与座面取样高度相差不到 1 毫米。</figcaption></figure>
+<figure><a href="stills/classroom.webp?v=3"><img src="stills/classroom.webp?v=3" alt="云上教室的六套桌椅和讲台"></a><figcaption><strong>白天 · 比例</strong>课桌高 76.9 厘米，椅面高 46.1 厘米。两条主过道各宽 1.34 米。</figcaption></figure>
+<figure><a href="stills/hall.webp"><img src="stills/hall.webp" alt="夜间教室内六扇银色的归途门"></a><figcaption><strong>夜间 · 净空</strong>六门内宽各约 1.15 米。按把手转开后的最窄位置，将通行宽度限制在 1.052 米。</figcaption></figure>
+</div>
 <h2>生活里的动作</h2>
-<p>以下均为实时场景截帧。点图查看原尺寸。后半段含结局画面。</p>
+<p>下方保留 R2 的剧情动作与结局截帧，供对照调度。点图可查看原尺寸。</p>
 <div class="grid">
 <figure><a href="stills/water.webp"><img src="stills/water.webp" alt="父子在终点线旁传递水瓶"></a><figcaption><strong>阿野 · 跑道</strong>第一次越线，从父亲手里接过水瓶。</figcaption></figure>
 <figure><a href="stills/soup.webp"><img src="stills/soup.webp" alt="房门外父母各端着一碗汤"></a><figcaption><strong>周之之 · 门口</strong>门打开后，两碗热汤一起出现。</figcaption></figure>
@@ -66,21 +74,23 @@ aside{border-top:1px solid #596675;padding:16px 0}h3{font-size:21px;margin:12px 
 <script>
 const el=id=>document.getElementById(id),slider=document.querySelector('input');
 const shots=[
- ['street',el('title').textContent,el('copy').textContent,'无人城'],
- ['street','门与街道的尺度','先看门洞、立面和导向带之间的距离，再看门框的分色和地面的反射。门内是对应生活的预览，跨门后切换到可走动的房间。','无人城'],
- ['station','车门与站台','用橙色座椅衡量车厢尺度。顺着弧形顶棚看车身的接缝、玻璃的透光和站台的倒影。','云站'],
- ['classroom','从座位看向讲台','沿桌椅间的过道看向讲台。环窗的光落在桌面和地面上。以讲台旁的人物作为高度参照。','云上教室']
+ ['carriage',el('title').textContent,el('copy').textContent,'客舱','R2','R3'],
+ ['station','站台与接驳板','看弧形窗面、窗框密封条和座面的光。门扇先外移再滑开，人物通过接驳板下车。','车站','R2','R3'],
+ ['classroom','走到讲台前','窗光从左侧进入。桌腿、椅背与讲台都能看到连续曲面。实际排演时按座位依次走到点名册前，再退回原位。','教室','R2','R3'],
+ ['station','从结构看到材质','同一镜位下比较弧顶、候车椅和窗框。灰模隐藏透明窗、屏幕与地面反射。','云站','灰模','材质'],
+ ['classroom','课桌与座位','对照桌面下的承托、落地支脚、座椅曲面以及两侧窗框。','教室','灰模','材质'],
+ ['street','无人城入口 · 上轮记录','R1.1 的入口亮面遮挡了门后景象。R2 让六扇门能看到各自的生活片段。两张均为历史版本。','无人城','R1.1','R2']
 ];
 function split(){el('frame').style.setProperty('--cut',slider.value+'%');slider.setAttribute('aria-valuetext','左侧占 '+slider.value+'%')}
 slider.addEventListener('input',split);split();
 const buttons=document.querySelectorAll('nav button');
 buttons.forEach((button,i)=>button.addEventListener('click',()=>{
- const [name,title,copy,scene]=shots[i];
+ const [name,title,copy,scene,left,right]=shots[i];
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- el('after').src='stills/'+name+'.webp';el('before').src='stills/'+name+(i?'-gray':'-before')+'.webp';
- el('left').textContent=i?'灰模':'R1.1';el('right').textContent=i?'材质':'R2';
+ el('after').src='stills/'+name+'.webp?v=3';el('before').src='stills/'+name+(left==='灰模'?'-gray':'-before')+'.webp?v=3';
+ el('left').textContent=left;el('right').textContent=right;
  el('before').alt=scene+' · '+el('left').textContent;el('after').alt=scene+' · '+el('right').textContent;
- el('num').textContent='0'+(i+1)+' / 04';el('title').textContent=title;el('copy').textContent=copy;
+ el('num').textContent='0'+(i+1)+' / 06';el('title').textContent=title;el('copy').textContent=copy;
  slider.value=i?50:36;split();
 }));
 </script>

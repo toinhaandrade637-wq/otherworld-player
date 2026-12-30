@@ -60,4 +60,29 @@ for(let bits=0;bits<64;bits++){
   }
  }
 }
-console.log(JSON.stringify({routes,steps,choices:64}));
+// Exhaust first-day permutations independently. Midnight starts only once
+// everyone has seen their own room, then visits all six before any choice.
+let dayOrders=0;
+function visit(state,ids){
+ if(ids.length===6){
+  assert.deepEqual(state.dayDone,ids);
+  for(let i=0;i<6;i++){
+   assert.equal(state.act,'life');assert.equal(state.who,i);assert.equal(state.phase,2);
+   for(const cmd of ['use','use','next'])state=step(state,cmd,i)
+  }
+  assert.equal(state.act,'choice');assert.deepEqual(state.nightDone,[0,1,2,3,4,5]);
+  dayOrders++;return
+ }
+ assert.equal(state.act,'gate');
+ for(let i=0;i<6;i++){
+  const picked=step(state,i,state.who);
+  if(ids.includes(i)){assert.equal(picked,null);continue}
+  assert.equal(picked.who,i);assert.equal(picked.phase,0);
+  let p=picked;for(const cmd of ['use','use','use','next'])p=step(p,cmd,i);
+  visit(p,[...ids,i])
+ }
+}
+let first=start();
+for(const cmd of ['begin','use','use'])first=step(first,cmd,first.who);
+visit(first,[]);assert.equal(dayOrders,720);
+console.log(JSON.stringify({routes,steps,choices:64,dayOrders}));

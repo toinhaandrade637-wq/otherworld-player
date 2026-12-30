@@ -387,6 +387,10 @@ function campus(showQuestion=true){
   const cast=[[-.735,-.53,1.01],[-1.64,.022,1.06],[-2.54,.29,.66],[1.72,-.06,-.28],[.724,-.531,-.49],[2.67,.333,-1.05]];
   const ramp=(v,a,b)=>{let f=clamp((v-a)/(b-a),0,1);return f*f*(3-2*f)};
   let progress=0,lastAdvance=-2;
+  layout.procession=(saved)=>{
+    if(saved){progress=saved.progress;lastAdvance=saved.lastAdvance}
+    return {progress,lastAdvance}
+  };
   layout.graduates=[];
   const cueAt=t=>finalShot()?Math.max(3,t):t;
   motion(t=>{

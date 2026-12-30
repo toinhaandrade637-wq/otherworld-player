@@ -34,17 +34,20 @@ function flare08(x,z,r,h,R,p=world){
 }
 function station(stage=0,selected=0,people=false){
  room({bounds:[-10.9,10.9,-7.17,28.05],start:[-6.12,1.54,6.55,-1.25,1.53,-3.3],
- shots:[['云海站台',5.74,1.56,7.06,3.91,1.58,-5.18],['空列车',-4.97,1.319,-5.34,3.5,1.16,-5.32],['车门内侧',0,1.57,-5.98,0,1.32,5.5],['钥匙与长椅',3.583,.715,-.13,3.4,.463,-.51],['车站外观',-30.7,3.1,-14.6,0,4.59,6.83],['无人街',-3.08,1.76,10.31,1.4,2.4,23.54],['蒸笼',-4.185,1.64,14.48,-5.21,1.295,15.471],['六段生活',.1,1.64,18.6,0,2.37,27.8],['入口全貌',-12,14,14,.2,1,22]],sky:'day',ambient:.863,intensity:3.18,sun:[-18,10.8,-8.3],span:48});
- scene.fog=new THREE.FogExp2('#c7d9e5',.0103);
- scene.backgroundIntensity=.822;
- scene.environmentIntensity=.68;
- light(0,2.36,-5.29,'#ffdfae',5.3,6.88);
+ shots:[['云海站台',-6.04,1.316,2.8,1.4,1.194,-5.2],['空列车',-4.51,1.11,-5.35,3.8,1.112,-5.35],['车门内侧',0,1.57,-5.98,0,1.32,5.5],['钥匙与长椅',3.53,.666,-.267,3.4,.457,-.485],['车站外观',-30.7,3.1,-14.6,0,4.59,6.83],['无人街',-3.08,1.76,10.31,1.4,2.4,23.54],['蒸笼',-4.185,1.64,14.48,-5.21,1.295,15.471],['六段生活',.1,1.64,18.6,0,2.37,27.8],['入口全貌',-12,14,14,.2,1,22]],sky:'day',ambient:.785,intensity:3.68,sun:[-18,9.3,-10.8],span:48});
+ scene.fog=new THREE.FogExp2('#d1deeb',.0126);
+ scene.backgroundIntensity=1.15;
+ scene.environmentIntensity=.57;
+ light(0,1.843,-5.29,'#ffedcf',1.92,5.1);
+ // Open side of the concourse illuminates the upholstery across the shadow line.
+ const fill=new THREE.DirectionalLight(0xfff2df,.79);
+ fill.position.set(-12,3.12,4.8);world.add(fill);
  layout.terminal=true;layout.gateDelay=stage===2?.95:0;
  sun.target.position.z=9;sun.position.z+=9;
  const metal='steel',white='ivory',dark='#27363c',tile=matOf('concrete').clone(),warm=paint('#f5eee1',.24,.18);
- tile.roughness=.39;tile.metalness=.095;tile.color.set(0xefe5d4);
- tile.normalScale.setScalar(.118);tile.map=null;tile.roughness=.386;
- const boards=['#ddd8ce','#d4cfc5','#d4d2ce','#dbd7d2'].map(c=>{
+ tile.map=limestone08();
+ tile.normalScale.setScalar(.126);tile.roughness=.49;tile.metalness=.036;
+ const boards=['#fffcf7','#f9f5ee','#f7f4f2','#fff9f2'].map(c=>{
   const m=tile.clone();m.color.set(c);return m
  });
  // Tapered terminal and support mast. The platform is independent of the open vestibule.
@@ -67,73 +70,7 @@ function station(stage=0,selected=0,people=false){
  surface08(96,56,(u,v)=>{let a=2*PI*u,r=.24+7.8*Math.pow(1-v,6)+1.1*Math.pow(1-v,1.6);
  return [Math.cos(a)*r,4.65+15*v,8+Math.sin(a)*r*.46]},white);
  surface08(88,26,(u,v)=>{let a=2*PI*u,r=1.3+7*Math.pow(1-v,6);return [Math.cos(a)*r+v*v*18,-.83-39*v,9+Math.sin(a)*r]},white);
- // Sealed glazed car, passenger sill at y = 0. Only the central pair opens onto the bridge.
- const Z=-5.35,X=5.1;
- box(0,-.014,Z,10.27,.026,3.94,paint('#e9dfcf',.28,.22));
- box(0,-.161,Z,11.09,.314,3.93,white,.154);
- const profile=[[.02,-.61],[.95,-.59],[1.55,-.45],[1.88,-.2],[1.965,.12],[1.999,.3],[2.025,.44],[2.055,1],[2.04,1.65],[1.965,2.14],[1.85,2.37],[1.64,2.56],[1.32,2.7],[.98,2.785],[.52,2.85],[0,2.87]];
- trainTrim08(Z,X,profile);
- const point=(k,a,s)=>[s*(X+Math.sin(a)*profile[k][0]),profile[k][1],Z+Math.cos(a)*profile[k][0]];
- for(let k=0;k<profile.length-1;k++){
-  const glass=k>=6&&k<10,m=glass?'glass':[4,5,10,11].includes(k)?'steel':white;
-  for(let side of [-1,1]){
-   surface08(36,1,(u,v)=>point(k+v,u*PI,side),m);
-   let line=(a,b)=>surface08(1,1,(u,v)=>[a+(b-a)*u,profile[k+v][1],Z+side*profile[k+v][0]],m);
-   if(side===1&&k>2&&k<10){line(-X,-.97);line(.97,X)}else line(-X,X);
-   if([4,6,10,12].includes(k))path08(Array.from({length:28},(_,j)=>point(k,PI*j/27,side)),.014,k===4?'glow':'chrome');
-  }
- }
- for(const side of [-1,1]){
-  for(let x of [-5.1,-3.1,-.985,.985,3.1,5.1]){
-   path08(profile.slice(5,13).map(([r,y])=>[x,y,Z+side*r]),.047,metal);
-   path08(profile.slice(5,13).map(([r,y])=>[x,y,Z+side*(r-.07)]),.036,white)
-  }
-  box(0,2.61,Z+side*.96,9.94,.04,.073,'glow',.018);
-  box(0,2.74,Z+side*.93,10.2,.226,.18,white,.07);
-  for(let i=0;i<3;i++){
-   let x=side*(2+i*1.25);
-   for(let sign of [-1,1]){terminalChair(x,Z+1.35*sign,sign===1?PI:0,true);block(x,Z+1.35*sign,.89,.82)}
-  }
-  // Doors ride to the exterior, preventing a leaf from sweeping through a seat.
-  let leaf=group(side*.49,0,-3.23);
-  box(0,1.16,0,.959,2.28,.052,'glass',.02,leaf);
-  for(let u of [-.45,.45])box(u,1.16,0,.058,2.31,.088,metal,.018,leaf);
-  for(let y of [.18,2.196])box(0,y,0,.96,y>1?.16:.32,.075,white,.025,leaf);
-  box(0,1.075,0,.93,.048,.076,metal,0,leaf);
-  motion(t=>{leaf.position.x=side*(.48+.99*(stage>0?1:clamp(t/.98,0,1)))},leaf);
-  block(side*5.98,-3.2,10.04,.17);
-  block(side*8.43,-5.41,5,4.25);
-  for(let i=0;i<3;i++)terminalChair(side*(2.64+.76*i),-.59,0);
-  box(side*3.4,.32,-.59,2.15,.106,.118,metal,.026);block(side*3.4,-.59,2.32,.81);
-  box(side*5.97,.008,-2.79,10,.012,.14,'steel');box(side*5.97,.021,-2.76,10,.01,.029,'glow')
- }
- block(0,-7.25,13,.23);
- box(0,-.066,-3.2,1.95,.132,.73,'steel',.015);
- for(let side of [-1,1])for(let i=0;i<35;i++){
-  const x=side*(1.141+i*.277);box(x,.004,-2.573,.202,.009,.042,satin08());
-  for(let d of [-1,1])cyl(x+.07*d,.006,-2.687,.019,.013,'steel')
- }
- for(let i=-7;i<=7;i++)box(i*.127,.005,-3.17,.016,.008,.56,'rubber');
- for(let j of [-1,1]){box(j*5.18,1.18,Z,.04,2.36,3.79,'glass');block(j*5.18,Z,.08,3.79);for(let q of [-.49,.49])box(j*5.18,1.2,Z+q,.046,2.43,.058,'steel');box(j*5.8,.56,Z,.6,1.07,1.88,metal,.18);box(j*5.76,1.12,Z,.43,.09,1.57,dark,.035)}
- for(let side of [-1,1]){
-  for(let k of [5,10])for(let d of [-1,1])box(d*3.035,profile[k][1],Z+side*profile[k][0],4.13,.039,.042,'chrome');
-  for(let j=0;j<6;j++){
-   let x=side*(1.52+j*.635);
-   box(x,2.42,Z,.55,.024,.037,metal);
-   rod([x,2.44,Z+.61],[x,2.23,Z+.61],.015,metal);
-   const ring=mesh(new THREE.TorusGeometry(.094,.012,8,24),j%3?'ivory':'orange',x,2.14,Z+.61);
-  }
-  rod([side*.96,.34,-3.55],[side*.96,2.27,-3.55],.023,metal);
-  box(0,2.445,Z+side*.61,10.12,.08,.074,metal,.018);
-  for(let x of [-4.55,-2.51,2.51,4.55])rod([x,2.46,Z+side*.61],[x,2.76,Z+side*.61],.019,metal);
- }
- for(let s of [-1,1]){
-  for(let i=0;i<7;i++)box(s*5.7,1.171,Z+(i-3)*.15,.14,.025,.074,i===2?'orange':'glow',.008);
-  box(s*5.76,.74,Z,.579,.545,1.91,white,.076);
-  for(let i=0;i<3;i++)box(s*5.8,1.122,Z+.31*i,.07,.076,.1,metal,.022);
- }
- box(-.01,2.49,-3.477,1.87,.257,.12,dark,.055);
- panel(0,2.49,-3.405,1.48,.163,'第 零 号 世 界','#ffe7b8',dark);
+ coach08(stage,selected,people);
  const key=prop(7,3.4,.451,-.49);shade(3.4,-.49,.24,.154,.446);
  if(people&&stage===0)for(let [j,x,z] of [[1,-3,1],[2,-2.5,-2.31],[3,1.3,-2],[4,-4.33,1.2],[5,2.14,1.03],[6,4.13,.93]]){actor(j,x,z,Math.atan2(-x,1-z));block(x,z,.47,.37)}
  if(stage===0)target(3.4,.456,-.49,3.4,.19);

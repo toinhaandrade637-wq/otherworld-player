@@ -2,112 +2,71 @@
 function rng08(seed){
  return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
 }
+// Limestone wash over the original scanned stone. Preserve pores at real floor scale.
+function limestone08(){
+ if(!textures.stone.map)return null;
+ if(!textures.limestone){
+  const t=paintCanvas(768,768,(g,w,h)=>{
+   g.fillStyle='#f7f6f2';g.fillRect(0,0,w,h);
+   g.globalAlpha=.196;g.drawImage(textures.stone.map.image,0,0,w,h)
+  });
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.userData.persistent=true;textures.limestone=t;
+ }
+ return textures.limestone
+}
+// Grain cells in a hide are irregular, with more tightly packed fibres in the
+// seams. One repeatable height field also drives dye variations and gloss.
+function hideGrain08(){
+ if(textures.hideGrain)return textures.hideGrain;
+ const rand=rng08(4517),W=384,N=72;
+ const sites=Array.from({length:N*N},()=>[rand()*.93,rand()*.93,rand()]);
+ const data=new Uint8Array(W*W*4),colour=new Uint8Array(data.length);
+ for(let y=0;y<W;y++)for(let x=0;x<W;x++){
+  const a=x*N/W+.22*Math.sin(PI*2*y*5/W),b=y*N/W+.28*Math.cos(PI*2*x*3/W);
+  let d1=3,d2=3,level=.5;
+  for(let v=Math.floor(b)-1;v<=Math.floor(b)+1;v++)for(let u=Math.floor(a)-1;u<=Math.floor(a)+1;u++){
+   const q=sites[((v+N)%N)*N+(u+N)%N],r=(q[0]+u-a)**2+.72*(q[1]+v-b)**2;
+   if(r<d1){d2=d1;d1=r;level=q[2]}else d2=Math.min(d2,r)
+  }
+  const crest=Math.min(1,4.2*(d2-d1)),pore=rand()-.5;
+  const h=clamp(115+crest*73+26*level+pore*77,0,255);
+  const albedo=clamp(223+crest*19+8*level+pore*15,0,255);
+  const p=(x+y*W)*4;
+  data[p]=data[p+1]=data[p+2]=h;colour[p]=colour[p+1]=colour[p+2]=albedo;
+  data[p+3]=colour[p+3]=255
+ }
+ const tune=(data,srgb)=>{
+  const t=new THREE.DataTexture(data,W,W,THREE.RGBAFormat);
+  if(srgb)t.colorSpace=THREE.SRGBColorSpace;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3.12,4.46);t.anisotropy=4;
+  t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
+  return t
+ };
+ return textures.hideGrain={relief:tune(data,false),albedo:tune(colour,true)}
+}
 function upholstery08(color){
  return cached(materials,'leather'+color,()=>{
-  const rand=rng08(302),bump=paintCanvas(256,256,(g,w,h)=>{
-   const data=g.createImageData(w,h);
-   for(let j=0;j<w*h;j++){
-    const a=110+rand()*84;data.data.set([a,a,a,255],4*j)
-   }
-   g.putImageData(data,0,0)
-  });
-  bump.colorSpace=THREE.NoColorSpace;bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(2,3);
-  const m=new THREE.MeshStandardMaterial({color,roughness:.475,bumpMap:bump,bumpScale:.0008,side:THREE.DoubleSide});
-  m.addEventListener('dispose',()=>bump.dispose());return m
+  const {relief,albedo}=hideGrain08();
+  return new THREE.MeshStandardMaterial({color,roughness:.611,roughnessMap:relief,map:albedo,
+   bumpMap:relief,bumpScale:.0028,side:THREE.DoubleSide})
  })
 }
 function satin08(){
- return cached(materials,'champagne',()=>new THREE.MeshStandardMaterial({color:'#cfc7b5',metalness:.83,roughness:.28,envMapIntensity:1.22}))
-}
-function terminalChair(x,z,angle,inside=false){
- const g=group(x,0,z);g.rotation.y=angle;
- const wide=inside?.438:.319,cream=inside&&Math.abs(x)<2.5;
- const leather=upholstery08(cream?'#f9ecda':inside?'#b3421c':'#b34115'),piping=cream?'#bc9c7c':'#ec9355';
- const edge=satin08();
- // Moulded bucket, shaped seat pan, padded wings, fitted back, piping and real swivel foot.
- function skin(u,v,off=0){
-  const a=2*u-1,c=Math.abs(a),s=clamp((v-.37)/.63,0,1),w=s*s*(3-2*s);
-  const y=.442+.464*w+.044*Math.exp(-((v-.03)**2)*100)+.105*c**3+.054*c**4*Math.sin(PI*v);
-  const depth=.331-.68*v+.088*w+.121*c**4*w;
-  return [a*wide*(.974-.092*v+.034*Math.sin(v*PI)),y-off*(1-w*.8),depth-off*(.22+.78*w)]
- }
- surface08(18,23,skin,leather,g);
- surface08(16,22,(u,v)=>skin(u,v,.064),inside?'ivory':edge,g);
- for(const a of [0,1]){
-  for(const vertical of [true,false]){
-   const line=(t,d)=>vertical?skin(a,t,d):skin(t,a,d);
-   surface08(20,3,(t,s)=>line(t,.064*s),inside?'ivory':edge,g);
-   path08(Array.from({length:14},(_,i)=>line(i/13,.005)),.006,piping,g)
-  }
-  const hingeX=(a?1:-1)*(wide-.024);
-  if(inside){
-   const side=group(hingeX,.635,-.159,g);
-   cyl(0,0,0,.042,.05,'steel',.042,side).rotation.z=PI/2;
-   box(0,0,.162,.065,.066,.39,'ivory',.029,side);
-   box(0,.032,.157,.056,.013,.32,edge,.006,side);
-   motion(t=>{side.rotation.x=-1.36*clamp((t-.12)/.64,0,1)**2*(3-2*clamp((t-.12)/.64,0,1))},side)
-  }
- }
- const base=inside?'ivory':edge;
- cyl(0,.013,0,.237,.028,'rubber',.237,g);
- cyl(0,.055,0,.245,.066,base,.192,g);
- cyl(0,.102,0,.161,.036,'chrome',.135,g);
- cyl(0,.22,0,.132,.24,base,.094,g);
- cyl(0,.355,0,.108,.044,'steel',.176,g);
- box(0,.378,0,.388,.063,.365,base,.03,g);
- shade(0,0,1.15,1,.005,g)
-}
-function trainTrim08(Z,X,profile){
- const silver=satin08(),charcoal=paint('#39424a',.42,.54),enamel=paint('#ecede8',.225,.19);
- // Flexible seals follow the curvature on both faces instead of floating on the glass.
- for(let s of [-1,1]){
-  for(let d of [-1,1]){
-   for(let [y,r,h,m] of [[.292,2.007,.253,enamel],[.401,2.044,.046,silver],[.445,2.049,.026,charcoal],[2.348,1.886,.058,silver],[2.317,1.9,.02,charcoal]]){
-    const from=s===1?1.001:0;
-    box(d*(X+from)/2,y,Z+s*r,X-from,h,.066,m,.009)
-   }
-   for(let n=0;n<3;n++){
-    const x=d*(1.025+n*2.024);
-    for(let off of [-.043,.043]){
-     const points=profile.slice(6,11).map(([r,y])=>[x+off,y,Z+(r-.002)*s]);
-     path08(points,.011,charcoal)
+ return cached(materials,'champagne',()=>{
+  const rand=rng08(2301);
+  const brush=paintCanvas(128,256,(g,w,h)=>{
+   const strip=g.createImageData(w,h);
+   for(let j=0;j<h;j++){
+    let k=162+rand()*63;
+    for(let i=0;i<w;i++){
+     const v=k+rand()*24;strip.data.set([v,v,v,255],(j*w+i)*4)
     }
-   }
-  }
-  for(let i=0;i<=12;i++){
-   const a=PI*i/12,baseX=s*X;
-   if(i%3===0)path08(profile.slice(5,12).map(([r,y])=>[baseX+s*(r+.016)*Math.sin(a),y,Z+(r+.016)*Math.cos(a)]),.024,silver);
-  }
-  for(const [r,y,m] of [[2.038,.443,charcoal],[2.027,.33,silver],[1.892,2.325,silver]]){
-   path08(Array.from({length:40},(_,i)=>[s*(X+r*Math.sin(PI*i/39)),y,Z+r*Math.cos(PI*i/39)]),.019,m)
-  }
-  // End saloon and empty driver's console.
-  const cab=group(s*5.74,0,Z);cab.rotation.y=-s*PI/2;
-  box(0,1.174,.077,1.35,.125,.279,charcoal,.042,cab).rotation.x=.31;
-  for(let x of [-.37,0,.37]){
-   box(x,1.245,.09,.312,.034,.184,'steel',.012,cab).rotation.x=.31;
-   box(x,1.263,.092,.29,.015,.165,'black',.005,cab).rotation.x=.31
-  }
-  box(0,.003,Z+s*.456,10.28,.006,.027,silver);
-  box(0,2.486,Z+s*.706,9.8,.093,.103,silver,.029);
-  for(let k=-4;k<=4;k++){
-   box(k*1.056,2.418,Z+s*.708,.95,.052,.084,'glow',.024);
-   box(k*1.056,2.797,Z+s*.297,.012,.032,.62,silver)
-  }
- }
- // End caps, not just a floating window ribbon. Keep the central boarding gap clear.
- for(let side of [-1,1]){
-  for(const [y,depth,r,h,m] of [[-.061,1.986,.115,.134,charcoal],[.127,1.986,.096,.083,silver],[.215,2.006,.05,.044,enamel]]){
-   for(let s of [-1,1]){
-    const from=s===1?.985:0;
-    box(side*(X+from)/2,y,Z+s*depth,X-from,h,r,m,.009)
-   }
-   path08(Array.from({length:42},(_,k)=>[side*(X+depth*Math.sin(PI*k/41)),y,Z+depth*Math.cos(PI*k/41)]),.5*h,m)
-  }
- }
- box(0,2.808,Z,10.02,.045,.47,'ivory',.022);
- for(const s of [-1,1])box(0,2.786,Z+s*.245,10.08,.025,.038,'glow');
- box(0,-.009,Z,10.25,.022,1.109,paint('#d5cbba',.6,.14));
+   }g.putImageData(strip,0,0)
+  });
+  brush.colorSpace=THREE.NoColorSpace;brush.wrapS=brush.wrapT=THREE.RepeatWrapping;brush.repeat.set(1,3);
+  const m=new THREE.MeshStandardMaterial({color:'#d9cfc1',metalness:.905,roughness:.331,roughnessMap:brush,envMapIntensity:1.42});
+  m.addEventListener('dispose',()=>brush.dispose());return m
+ })
 }
 // Each facade is laid out from storeys, mullions, spandrels, recesses and blind panels.
 function district08(){
@@ -203,10 +162,14 @@ function glazedFloor08(x,z,w,d,strength){
    uniform sampler2D image;uniform float intensity;varying vec4 projection;varying vec3 ray;
    void main(){
     vec2 uv=projection.xy/projection.w*vec2(.5,-.5)+.5;
-    vec2 r=vec2(.0026,.0068)*(1.+length(ray)*.1);
-    vec3 reflection=texture2D(image,uv).rgb*.24;
-    reflection+=.19*(texture2D(image,uv+r).rgb+texture2D(image,uv-r).rgb+
-      texture2D(image,uv+vec2(r.x,-r.y)).rgb+texture2D(image,uv+vec2(-r.x,r.y)).rgb);
+    vec2 r=vec2(.0035,.0085)*(1.+length(ray)*.11);
+    vec3 reflection=vec3(0.);
+    vec2 v=vec2(.948,.318);
+    for(int k=0;k<16;k++){
+     v=mat2(-.73737,.67549,-.67549,-.73737)*v;
+     vec2 p=clamp(uv+r*v*sqrt((float(k)+.5)/16.),vec2(.001),vec2(.999));
+     reflection+=min(texture2D(image,p).rgb,vec3(2.4))/16.;
+    }
     float f=pow(1.-abs(normalize(ray).y),2.);
     gl_FragColor=vec4(reflection,intensity*(.12+f*.88));
     #include <tonemapping_fragment>

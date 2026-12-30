@@ -6,7 +6,7 @@ let crossing=null,takeTools=true,classCast=true;
 let marks08={class:[],station:[]};
 let keys=new Set(),stick=[0,0],token=0,ready=false,disposed=false,fast=innerWidth<600,blocking=false,roomID='',busyUntil=0;
 let prevTime=0,navTime=0,observe=0,hold=0,dialog='',noiseTimer,shadeGray;
-const previewList=[['云上站台','空列车'],['无人城','早食铺与六扇门'],...places08.map((n,i)=>[n,names08[i]]),['空教室','云上日景'],['空教室','选择之夜'],['毕业校园','校门与白乌鸦']];
+const previewList=[['云上站台','空列车'],['无人城','早食铺与六扇门'],...places08.map((n,i)=>[n,names08[i]]),['空教室','云上日景'],['空教室','选择之夜'],['毕业校园','校门与白乌鸦'],['云端建筑','外景 · 站房与塔翼']];
 function location08(){
  if(preview!==null)return previewList[preview][0];
  const a=story.act;if(a==='arrival')return '第零号世界';
@@ -21,13 +21,13 @@ function location08(){
 function note(text){clearTimeout(noiseTimer);$('notice').textContent=text;$('notice').hidden=false;noiseTimer=setTimeout(()=>$('notice').hidden=true,2800)}
 function resize(){
  renderer.setPixelRatio(fast?Math.min(.95,790/innerWidth):Math.min(1.55,devicePixelRatio,2100/innerWidth));
- renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true
+ renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true;if(ready)refresh()
 }
 function orient(a){camera.position.fromArray(a);camera.lookAt(...a.slice(3,6));dirty=true}
 function clearWalk(){path08Now=null;standby=null;keys.clear();stick=[0,0];fly=null}
 function setCamera(id){
  if(!layout.shots[+id]||crossing)return false;
- clearWalk();shot=+id;orient(layout.shots[shot].slice(1));camera.fov=innerWidth<600?68:54;camera.updateProjectionMatrix();refresh();closeMenu();return true
+ clearWalk();shot=+id;orient(layout.shots[shot].slice(1));camera.fov=layout.flyOnly?Math.min(108,360/PI*Math.atan(Math.tan(PI*layout.shots[shot][7]/360)*Math.max(1,1.77/camera.aspect))):(innerWidth<600?68:54);camera.updateProjectionMatrix();refresh();closeMenu();return true
 }
 function viewpoint(){
  shot=-1;camera.position.set(feet.x,1.6,feet.z);camera.rotation.set(tilt,heading,0,'YXZ');dirty=true
@@ -35,7 +35,7 @@ function viewpoint(){
 function lookGround(x,y,z){heading=Math.atan2(feet.x-x,feet.z-z);tilt=Math.atan2(y-1.6,Math.hypot(feet.x-x,feet.z-z));viewpoint()}
 function faceTarget(){if(focusPoint){let {x,y,z}=focusPoint;if(story.act==='city'&&!preview){y=4.1;z=26.83}lookGround(x,y,z)}}
 function survey(on){
- if(roomID==='watch'||crossing)return;
+ if(roomID==='watch'||layout.flyOnly||crossing)return;
  if(on){clearWalk();viewpoint()}else setCamera(0);refresh()
 }
 function idOf(s){
@@ -48,10 +48,10 @@ function idOf(s){
 function buildWorld(preserve=false){
  const s=story,p=preview,a=s.act,oldFeet={...feet},before=roomID;
  clearWalk();clearWorld();token++;
- roomID=p===null?idOf(s):p<=1?'station':p<=7?'life'+(p-2):p===10?'campus':'class';
+ roomID=p===null?idOf(s):p<=1?'station':p<=7?'life'+(p-2):p===10?'campus':p===11?'pavilion':'class';
  const working=p===null;
  if(working&&a==='arrival')marks08={class:[],station:[]};
- if(roomID==='watch'){
+ if(roomID==='pavilion'){pavilion08()}else if(roomID==='watch'){
   observation08(s.takeTools);
  }else if(roomID==='station'){
   station(working?(a==='gate'?2:a==='city'?1:0):p===1?3:0,working?s.who:0,blocking);
@@ -111,15 +111,31 @@ function buildWorld(preserve=false){
  busyUntil=working?(s.fresh>=0?1.12:a==='key'?.99:a==='gate'?.97:0):0;
  moves.forEach(fn=>fn(elapsed,0));dirty=true;refresh();
 }
-let saveAngles=[0,0],previewPhase=0,savedFoot=null;
+let saveAngles=[0,0],previewPhase=0,savedTake=null;
+// A tour must never advance a clock or replay the blocking from the beginning.
+function snapshot08(){
+ return {feet:{...feet},heading,tilt,shot,elapsed,busyUntil,position:camera.position.clone(),
+  rotation:camera.quaternion.clone(),fov:camera.fov,blocking,classCast,progress:layout.procession?.()};
+}
+function restore08(take){
+ if(!take)return;
+ elapsed=take.elapsed;busyUntil=take.busyUntil;
+ feet={...take.feet};heading=take.heading;tilt=take.tilt;shot=take.shot;
+ layout.procession?.(take.progress);
+ moves.forEach(fn=>fn(elapsed,0));
+ camera.position.copy(take.position);camera.quaternion.copy(take.rotation);
+ camera.fov=take.fov;camera.updateProjectionMatrix();prevTime=0;dirty=true;
+ renderer.shadowMap.needsUpdate=true
+}
 function previewScene(n){
- if(preview===null)savedFoot={...feet};
+ if(crossing)return;
+ if(preview===null)savedTake=snapshot08();
  preview=n;previewPhase=0;closeMenu();buildWorld()
 }
 function resume(){
- closeMenu();preview=null;buildWorld();
- if(savedFoot&&stands(savedFoot.x,savedFoot.z)){feet=savedFoot;if(liveActs.includes(story.act))viewpoint()}
- savedFoot=null;refresh()
+ if(preview===null||!savedTake)return;
+ closeMenu();preview=null;blocking=savedTake.blocking;classCast=savedTake.classCast;
+ buildWorld();restore08(savedTake);savedTake=null;refresh()
 }
 function nearby(){
  if(!focusPoint)return false;
@@ -128,7 +144,13 @@ function nearby(){
 }
 function facing(){
  if(!focusPoint||shot!==-1)return false;
- const v=v3(focusPoint.x,focusPoint.y,focusPoint.z).sub(camera.position).normalize();
+ const aim=story.act==='city'&&preview===null?v3(0,4.1,26.83):v3(focusPoint.x,focusPoint.y,focusPoint.z);
+ // On a portrait display or with a zoom lens, a 50° cone can include an
+ // off-screen handle. Project the real hit point through the current lens too.
+ camera.updateMatrixWorld(true);
+ const ndc=aim.clone().project(camera);
+ if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||Math.abs(ndc.z)>1)return false;
+ const v=aim.sub(camera.position).normalize();
  return v.dot(camera.getWorldDirection(v3()))>.62
 }
 function navigate(){
@@ -177,7 +199,7 @@ const primary=(t,f,d)=>actionButton($('actions'),t,f,'prime',d),secondary=(t,f,d
 const commandLabel=()=>({key:'看长椅上的钥匙',city:'抬头看大屏',gate:'走进'+places08[story.who],life:voices[story.who]?.[story.phase]?.[0],yieldPen:'回到自己的课桌旁',open:'按下自己的门把',pass:'走过自己的门',campus:'走出校门',withdraw:'离开操作区'})[story.act];
 function refresh(){
  const a=story.act,i=story.who,who=names08[i]||'徐主任',pa=preview!==null;
- $('joystick').hidden=roomID==='watch'||!!crossing;
+ $('joystick').hidden=roomID==='watch'||!!layout.flyOnly||!!crossing;
  $('choices').replaceChildren();$('actions').replaceChildren();$('title').textContent=location08();$('aim').hidden=true;
  $('place').textContent=pa?'勘 景　 /　'+previewList[preview][1]:a==='arrival'?'EP 08　 /　人 间':a==='key'||a==='city'?'序　 /　抵达':a==='end'||a==='campus'?'尾 声　 /　毕业季':(a==='observation'||story.seventh?'规则试演':who)+'　/　'+({gate:'入梦',life:story.phase<2?'日间':story.phase<4?'入夜':'告别',cut:'转场',choice:'个人选择',record:'本人决定',invite:'共同邀请',yieldPen:'让出讲台',open:'归途',pass:'归途',teacher:'第七席',closing:'黑板',withdraw:'离场',observation:'观察'}[a]||'');
  let line=story.line;
@@ -185,7 +207,7 @@ function refresh(){
  if(pa){
   line=(layout.shots[shot]?.[0]||'步行视角')+'　·　勘景不改变剧情进度';
   if(preview>=2&&preview<=7)secondary(previewPhase===0?'入夜':'日间',()=>{previewPhase=previewPhase?0:2;buildWorld()});
-  secondary(shot<0?'回到机位':'步行',()=>survey(shot>=0));primary('返回排演',resume)
+  if(layout.flyOnly)secondary('下个机位',()=>setCamera((shot+1)%layout.shots.length));else secondary(shot<0?'回到机位':'步行',()=>survey(shot>=0));primary('返回排演',resume)
  }else if(a==='arrival'){
   line='空列车停在云海上，车门同时打开。';
   secondary('自由勘景',()=>menu('tour'));primary('从车厢出发　→',()=>issue('begin'))
@@ -238,7 +260,7 @@ function menu(kind){
   if(preview!==null)entry('回到排演','保留进度',resume,true);
   previewList.forEach(([t,s],i)=>entry(t,s,()=>previewScene(i),preview===i));
  }else if(kind==='lens'){
-  if(roomID!=='watch')entry('回到脚下','人物视角',()=>{closeMenu();survey(true)},shot===-1);
+  if(roomID!=='watch'&&!layout.flyOnly)entry('回到脚下','人物视角',()=>{closeMenu();survey(true)},shot===-1);
   layout.shots.forEach(([t],i)=>entry(t,String(i+1).padStart(2,'0'),()=>setCamera(i),shot===i))
  }else{
   text('拖动画面环视，滚轮调焦。WASD 或方向键步行，E 走近或操作，H 净画面。移动端可拖动左侧摇杆。');
@@ -247,17 +269,23 @@ function menu(kind){
   entry('现场画质',fast?'流畅':'精细',()=>{fast=!fast;resize();closeMenu()});
   entry('同机位材质对照',mono?'恢复材质':'灰模',()=>{mono=!mono;dirty=true;closeMenu()});
   if(story.act==='withdraw'&&preview===null)entry('观察排演',takeTools?'居民接手':'留在原处',()=>{takeTools=!takeTools;closeMenu();note('本次观察 · '+(takeTools?'居民接手':'留在原处'))});
-  if(['station','class'].includes(roomID)){
+  if(roomID==='class'||roomID==='station'&&(preview===0||preview===null&&['key','arrival'].includes(story.act))){
    const seated=roomID==='class'&&preview===null;
    entry('群像站位',(seated?classCast:blocking)?'收起人物':'显示人物',()=>{
+    const take=snapshot08();
     if(seated)classCast=!classCast;else blocking=!blocking;
-    closeMenu();buildWorld(true)
+    closeMenu();buildWorld(true);restore08(take);
+    if(!stands(feet.x,feet.z)){
+     classCast=take.classCast;blocking=take.blocking;buildWorld(true);restore08(take);
+     note('当前位置已有人站立，请移开一步再显示群像。')
+    }
+    refresh()
    })
   }
   if(!embed)entry('保存实时画面','PNG',()=>{const a=document.createElement('a');a.href=capture();a.download='EP08-'+location08()+'.png';a.click();closeMenu()});
   entry('回到本场起点','保留剧情',()=>{closeMenu();buildWorld()});
   entry('从头排演','重置本次选择',()=>{if(confirm('清除本次排演进度并回到站台？')){preview=null;story=opening08();takeTools=true;closeMenu();buildWorld()}});
-  if(roomID!=='watch')plan08(pane);
+  if(roomID!=='watch'&&!layout.flyOnly)plan08(pane);
   text('V7.4.2 分场排演。人物为比例与站位模型，场景仍在制作中。')
  }
 }
@@ -269,7 +297,7 @@ function frameWalk(dt){
   if(k===1){crossing=null;commitBeat(next,story.act)}
   return
  }
- if(roomID==='watch')return;
+ if(roomID==='watch'||layout.flyOnly)return;
  if(standby&&elapsed>Math.max(1.04,busyUntil)){standby=null;navigate()}
  const wasReady=focusPoint&&nearby()&&facing();
  if(path08Now){
@@ -290,8 +318,8 @@ function frameWalk(dt){
 function draw(){
  scene.overrideMaterial=mono?shadeGray:null;
  const hidden=[],bg=scene.background;
- if(mono){scene.background=new THREE.Color('#b8c1ce');world.traverseVisible(o=>{if(o.isMesh&&(o.material.transparent||o.material.isMeshBasicMaterial&&o.geometry.type==='PlaneGeometry')){hidden.push(o);o.visible=false}})}
- layout.reflect?.();renderer.render(scene,camera);dirty=false;
+ if(mono){scene.background=new THREE.Color('#b8c1ce');world.traverseVisible(o=>{if(o.isMesh&&(o.material.isShaderMaterial&&o.renderOrder===-40||o.material.transparent||o.material.isMeshBasicMaterial&&o.geometry.type==='PlaneGeometry')){hidden.push(o);o.visible=false}})}
+ layout.reflect?.();finish08();dirty=false;
  hidden.forEach(o=>o.visible=true);scene.background=bg
 }
 function tick(t){
@@ -324,7 +352,7 @@ function attach(){
   drag=[e.clientX,e.clientY];dirty=true
  };
  canvas.onlostpointercapture=canvas.onpointerup=()=>{drag=null;refresh()};
- canvas.onwheel=e=>{e.preventDefault();camera.fov=clamp(camera.fov+e.deltaY*.025,25,86);camera.updateProjectionMatrix();dirty=true};
+ canvas.onwheel=e=>{e.preventDefault();camera.fov=clamp(camera.fov+e.deltaY*.025,25,86);camera.updateProjectionMatrix();dirty=true;refresh()};
  const j=$('joystick');
  function pad(e){
   const b=j.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/30,y=(e.clientY-b.top-b.height/2)/30,k=Math.max(1,Math.hypot(x,y));
