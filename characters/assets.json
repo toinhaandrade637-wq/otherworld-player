@@ -1,5 +1,5 @@
 {
-  "version": "R11",
+  "version": "R12",
   "actors": 8,
   "looks": 20,
   "angles": 99,
@@ -13,8 +13,8 @@
       "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
     },
     "index.html": {
-      "bytes": 663900,
-      "sha256": "48cb572a6d08f2bf989af26701135f0eb6ae0c00b139dfb5209e6fac064d01a6"
+      "bytes": 667270,
+      "sha256": "c57dee5836ebbe7baf76b875140e05506f07981b3000902e38d2373ac2d84db5"
     },
     "photos-295c4d34f4c9.js": {
       "bytes": 654052,
@@ -101,8 +101,8 @@
       "sha256": "b0ab8aa1a4ca75cc15796ce766ccb5e1d0b869484d524327b1db3160b4e4de40"
     },
     "r8/face.js": {
-      "bytes": 12464,
-      "sha256": "af28965d382b32af74645fdc67fe783b7b86deca1cc943e649af093c46346975"
+      "bytes": 14705,
+      "sha256": "e83c646fb5864a89ec27a7292af41a99d19b5eda4f973943da4c46b5e3e6d73c"
     },
     "r8/faceSamples.js": {
       "bytes": 4983,
@@ -289,8 +289,8 @@
       "sha256": "05ddc5c1d693b69daacc542f2926e3bae953c8cc8087627dba6d40fe3bf52970"
     },
     "r8/tissue.js": {
-      "bytes": 14724,
-      "sha256": "5066ce33209454e7e64cbc75897f33d13d0952ba984e9dc971ec92245a6047cf"
+      "bytes": 15005,
+      "sha256": "2c5566909a23da3c95364e87302ff2844fa6d7d7e17db064c9245f7355d88af6"
     },
     "r8/traces.js": {
       "bytes": 227034,
@@ -337,8 +337,8 @@
       "sha256": "6e60d6c197d9ee405807e5e17722934aaad47024634b9a0838816cdb06baac15"
     },
     "r8/realism.js": {
-      "bytes": 5814,
-      "sha256": "171e99fd698838b09d54fc9889e0d3e39113310ad1481c7ac221702e702966d9"
+      "bytes": 5940,
+      "sha256": "55447875215b53c3f2acd64f35c41575d6d999cff73a284cfc2f4081f964a373"
     },
     "r8/heroAudit.js": {
       "bytes": 1444,
