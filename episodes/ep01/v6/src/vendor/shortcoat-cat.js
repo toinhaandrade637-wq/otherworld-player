@@ -15,11 +15,10 @@ export async function loadCat(){
     const holder=new Three.Group();
     holder.name='A30_fixed_skull_body_mesh';
     holder.scale.setScalar(.34);
-    // The source mesh is centred around the feet. This offset leaves the paws
-    // exactly on the authored floor when the world places the cat at y=0.
+    // The source mesh is already Y-up and centered around the feet. This
+    // offset leaves the paws exactly on the authored floor at world y=0.
     holder.position.y=.9223386049*.34;
-    // Mint GLB is authored Z-up. Convert once to this scene's Y-up basis.
-    holder.rotation.x=-Math.PI/2;
+    holder.rotation.y=0;
     holder.add(gltf.scene);
     group.add(holder);
     const bones={};
