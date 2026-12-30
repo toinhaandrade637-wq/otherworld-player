@@ -112,7 +112,7 @@ export function addFace(c,head){
  const pores=new T.DataTexture(noise,dim,dim,T.RedFormat)
  pores.wrapS=pores.wrapT=T.RepeatWrapping;pores.repeat.set(3.7,3.6)
  pores.magFilter=T.LinearFilter;pores.minFilter=T.LinearMipMapLinearFilter;pores.generateMipmaps=true
- pores.needsUpdate=true;skinMat.bumpMap=pores;skinMat.bumpScale=.000034
+ pores.needsUpdate=true;skinMat.bumpMap=pores;skinMat.bumpScale=.000058
  const rough=new Uint8Array(dim*dim*4)
  for(let i=0;i<dim*dim;i++){
    const x=(i%dim+.5)*224/dim-112, y=(Math.floor(i/dim)+.5)*218/dim-122

@@ -53,7 +53,7 @@ const prop=[
  // which made the neutral bind pose read as a doll smile. Keep the nasal
  // bridge and eye line intact while returning the vermilion to a quieter,
  // adult proportion.
- [-1, 1.2,30.8,.35,8.35,.97,-32.5,23.8,1.8,.9,18.5],
+ [-1, 1.2,30.2,.35,8.9,1.02,-34.0,21.2,.45,.9,18.5],
  [-5, 1,31.3,1.25,9.86,.97,-31,21.2,1.5,1.6,18],
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
@@ -144,7 +144,7 @@ export function addFace(c,head){
  reliefMap.wrapS=reliefMap.wrapT=T.RepeatWrapping;reliefMap.repeat.set(3.1,3.4)
  const variation=new T.DataTexture(finish,size,size,T.RGBAFormat)
  for(const m of [variation,reliefMap]){m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true}
- skinMat.bumpMap=reliefMap;skinMat.bumpScale=.000034;skinMat.roughnessMap=variation
+ skinMat.bumpMap=reliefMap;skinMat.bumpScale=.000058;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
  function envelope(y){
