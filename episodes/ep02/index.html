@@ -17,4 +17,26 @@ OWUnpack.viewBlob=(bytes,i)=>{
  const source=EP02V19(new TextDecoder().decode(bytes));
  return adapt(new TextEncoder().encode(source).buffer,i);
 };
-OWUnpack.mount(info).catch(()=>{});</script></html>
+// Avoid decoding the whole city if the browser cannot display it.
+function graphicsAvailable(){
+ const c=document.createElement('canvas');
+ c.width=c.height=1;
+ try{
+  const gl=c.getContext('webgl2',{powerPreference:'high-performance'})||c.getContext('webgl');
+  if(!gl)return false;
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return true;
+ }catch{return false}
+}
+if(graphicsAvailable()){
+ OWUnpack.mount(info).catch(()=>{});
+}else{
+ const status=document.getElementById('status');
+ status.textContent='当前浏览器无法启动 WebGL。请开启硬件加速后重试，或在制作台查看静态机位。';
+ if(self!==top)parent.postMessage({type:'ep02:no-webgl'},location.origin);
+ else{
+  const a=document.createElement('a');
+  a.href='../../index.html#ep02';a.textContent='查看双塔和分场实景';a.style.cssText='color:#ffd381;margin-top:12px';
+  status.append(a);
+ }
+}</script></html>
