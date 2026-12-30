@@ -400,7 +400,7 @@ const castFactory=window.EP07Characters?.create(T);ctx.castFactory=castFactory;
 if(!castFactory)throw new Error('未加载EP02原人物资产 characters.js');
 const figureGroup=new T.Group();scene.add(figureGroup);
 function person(k=0,identity=null){const who=identity||EP07Game.PLAYERS[k]?.id;if(!who)throw Error('未知角色');return castFactory.make(who);}
-let ppl=[];if(!liteMode)for(let i=0;i<12;i++){let id=EP07Game.PLAYERS[i%6].id,p=person(i%6,(i<6?'orig:':'mirror:')+id);figureGroup.add(p);ppl.push(p)};figureGroup.visible=peopleOn;const inspectionLin=window.EP07InspectionLin?.create({THREE:T,carrier:inspectionCarrier,cast:castFactory,actor:ppl.find(g=>g.name==='orig:lin')});let lastLinFrame=0,inspectionLinState=null;const waistClips=ppl.filter(p=>p.userData?.characterId==='zhou').map(p=>window.EP07Stage2WaistClip?.attach(T,p)).filter(q=>q?.ok);for(const q of waistClips)q.group.visible=false;
+let ppl=[];const actorCount=liteMode?6:12;for(let i=0;i<actorCount;i++){let id=EP07Game.PLAYERS[i%6].id,p=person(i%6,(liteMode?'orig:':i<6?'orig:':'mirror:')+id);figureGroup.add(p);ppl.push(p)};figureGroup.visible=peopleOn;const inspectionLin=window.EP07InspectionLin?.create({THREE:T,carrier:inspectionCarrier,cast:castFactory,actor:ppl.find(g=>g.name==='orig:lin')});let lastLinFrame=0,inspectionLinState=null;const waistClips=ppl.filter(p=>p.userData?.characterId==='zhou').map(p=>window.EP07Stage2WaistClip?.attach(T,p)).filter(q=>q?.ok);for(const q of waistClips)q.group.visible=false;
 const preflight=window.EP07PreflightStory?.install({THREE:T,shipObj,heroObj,castFactory,actors:ppl});let scanIndex=null,predictionPreview=false;
 let showCast49=!liteMode&&query48.get('people')!=='0',maskBusy49=false;
 let airOn49=true,focusOn49=false,castReport49={};
