@@ -563,6 +563,16 @@ else if(key==='waterline'){
  viewFree=true;
 }
 else if(key==='vessel'){applyShipInspection(shipExteriorKind);}
+else if(key==='helm'){
+ // Independent human-eye wheelhouse inspection. The camera sits behind the
+ // forward-facing helm and aims through the real curved windshield, so this
+ // shot can expose the steering wheel, twin throttles, seats and clear aisle
+ // without relying on the distant dock composition.
+ const sp=shipPos(readState());ship.position.set(sp.x,0,sp.z);ship.rotation.y=sp.yaw;ship.updateWorldMatrix(true,false);
+ const helmBase=lower?-2.45:1.25,helmSign=lower?-1:1;
+ const eye=V(8.05,helmBase+helmSign*1.62,-.96),aim=V(10.58,helmBase+helmSign*1.66,-.96);
+ cam.position.copy(ship.localToWorld(eye));target.copy(ship.localToWorld(aim));cam.up.set(0,helmSign,0);cam.fov=62;cam.updateProjectionMatrix();
+}
 else if(key==='routechart'||key==='wristscan'){
  syncMirrorSide(key==='wristscan'&&scanIndex>=6?'lower':'upper');const pos=shipPos(readState());ship.position.set(pos.x,0,pos.z);ship.rotation.y=pos.yaw;ship.updateWorldMatrix(true,false);let v=key==='wristscan'&&scanIndex!==null?preflight?.scanTarget(scanIndex):{eye:[5.50,2.77,3.98],target:[6.69,2.75,4.12]};
  if(!v)v={eye:[5.50,2.77,3.98],target:[6.69,2.75,4.12]};
@@ -1453,7 +1463,7 @@ const localEye=ship.worldToLocal(cam.position.clone()),faceSign=mode==='lower'?-
 }
 $('tabLook').onclick=()=>{$('lookPanel').classList.remove('hide');$('gamePanel').classList.add('hide');$('tabLook').classList.add('active');$('tabRule').classList.remove('active')};$('tabRule').onclick=()=>{$('lookPanel').classList.add('hide');$('gamePanel').classList.remove('hide');$('tabRule').classList.add('active');$('tabLook').classList.remove('active')};$('overview').onclick=()=>{if(window.ep07?.walk?.active||window.ep07?.islandWalk?.active){toast('退出实走后查看总览');return}gradualOverview()};$('reset').onclick=()=>setCamera(camKey);$('interior').onclick=()=>setCamera('corridor');for(let b of document.querySelectorAll('[data-cam]'))b.onclick=()=>{if(window.ep07?.islandWalk?.active){window.ep07.walkToCamera(b.dataset.cam);return}if(window.ep07?.walk?.active){toast('退出规则实走后切换摄影机');return}if(b.dataset.cam==='cabin'&&camKey==='cabin'&&!cabinPhonePreview&&cabinPhoneAllowed()){window.ep07.previewCabinPhone();return;}if(b.dataset.cam==='terminal'&&version==='text'&&camKey==='terminal'&&!viewFree){window.ep07.setTerminalFraming(terminalFraming==='wide'?'slots':'wide');return;}if(b.dataset.cam==='terminal'&&automatic){game.seek(1668,{replay:true});selected=4;loadStation(4);state=readState();if(mode!=='upper')changeMode('upper');refresh()}if(b.dataset.cam==='passenger'&&camKey!=='passenger')passengerView='towardShore';if(b.dataset.cam==='overview')gradualOverview();else {setCamera(b.dataset.cam);if(b.dataset.cam==='cabin'&&cabinPhoneAllowed())toast('再次点击独立候验室，可检查原电话握取与归位。')}};for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>window.ep07?.islandWalk?.active?window.ep07.walkToFace(b.dataset.mode):changeMode(b.dataset.mode);
 let openingGate=null,openingGatePose=null,openingGateShadowAt=0;
-let formalOpeningActive=false,formalOpeningCertificate=null,formalCustody=null;
+let formalOpeningActive=false,formalOpeningCertificate=null,formalCustody=null,formalNativePreparation=null;
 // The scripted three-second teaching film is an explicitly technical cut of
 // the same built mechanism, not the player's window and not a remote screen.
 // Keep all solids/colliders present, mask only the director camera for legibility.
@@ -1660,7 +1670,6 @@ walker.physical.choose=(cfg)=>formalCustody?.choose(cfg)||{ok:false,code:'formal
 // Before the clock can start, the two originals that arrived on the lower face
 // cross the existing ship water-swap, then each original walks the actual upper
 // deck to its named key cradle. No actor or key is repositioned by assignment.
-let formalNativePreparation=null;
 function startFormalNativePreparation(){
  if(!formalCustody||!formalNativeTransfer||!formalNativeRack||!formalOpeningCertificate)return false;
  const swap=window.EP07ShipWaterSwap?.createSubset?.(T,shipObj,ppl,{selected:['aye','ji'],fromFaces:{aye:'lower',ji:'lower'},height:id=>castFactory.profile(id)?.height||1.72});
