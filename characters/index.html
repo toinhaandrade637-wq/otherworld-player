@@ -632,12 +632,7 @@ body.photos #folio #negative,#continuity{display:none}
 #folio #lightbox.face,
 #folio #lightbox.face.cut,
 #folio #lightbox.half{mask-image:none!important}
-#folio #lightbox #platePhoto,
-#folio #lightbox.face #platePhoto,
-#folio #lightbox.face.cut #platePhoto,
-#folio #lightbox.half #platePhoto{
-  mask-image:none!important;
-  -webkit-mask-image:none!important;
+#folio #lightbox #platePhoto{
   align-self:center!important;
   position:relative!important;
   top:auto!important;
@@ -645,14 +640,18 @@ body.photos #folio #negative,#continuity{display:none}
   background:transparent!important;
   border-radius:0!important;
 }
+#folio #lightbox:not(.face):not(.half) #platePhoto{
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+}
 #folio #lightbox.half #platePhoto{
   width:min(96cqw,calc(92cqh * var(--ratio)))!important;
 }
-#folio#folio #lightbox.face #platePhoto{
+#folio #lightbox.face #platePhoto{
   mask-image:linear-gradient(to bottom,black 84%,transparent 100%)!important;
   -webkit-mask-image:linear-gradient(to bottom,black 84%,transparent 100%)!important;
 }
-#folio#folio #lightbox.half #platePhoto{
+#folio #lightbox.half #platePhoto{
   mask-image:linear-gradient(to bottom,black 91%,transparent 100%)!important;
   -webkit-mask-image:linear-gradient(to bottom,black 91%,transparent 100%)!important;
 }
