@@ -101,7 +101,7 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v485-ep00-r9-ep05-r50-ep03-r30-ep08r5-ep06-r11-ep01r26-ep02v19-still19"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v19-still19"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1"></script>
+<script src="scene-catalog.js?v=ep07-v485-ep00-r9-ep05-r50-ep03-r30-ep08r5-ep06-r11-ep01r27-ep02v19-still19"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v19-still19"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -545,6 +545,17 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   if(loadLabel48){const m=$('stream-state');m.hidden=false;m.textContent=loadLabel48;}
   else updateStudio();
  });
+ // EP01's loading status is sent only by the currently mounted same-origin
+ // child, and applies only while the portal is still showing a static preview.
+ // Never turn an informational message into readiness or change other scenes.
+ function ep01BootProgress(e){
+  if(e.data?.type!=='ep01:boot-progress'||row?.id!=='ep01'||studio.scene!=='ep01'||studio.ready||studio.error||e.origin!==location.origin)return false;
+  const f=epFrame();if(!f||f.dataset.worldId!=='ep01'||e.source!==f.contentWindow||typeof e.data.text!=='string')return false;
+  const text=e.data.text.trim().slice(0,100);if(!text)return false;
+  loadLabel48=text;if(!$('stage-poster').hidden)$('poster-text').textContent=posterLabel()+text;
+  return true;
+ }
+ window.addEventListener('message',ep01BootProgress);
  function sceneChange(ev){$('stage-poster').classList.remove('ep02-stills');endPath();loadLabel48='';perf.warmResume=!!ev?.detail?.warmResume;pathScroll=0;pathFilter='';endPreviewAttempt();settlePreviewGate('scene-cancelled');previewGate=null;previewHistory.clear();
   row=ev?.detail?.row||cat.find(s=>s.id===location.hash.slice(1))||null;document.body.classList.toggle('ep08-stage',row?.id==='ep08');sceneTools(row);previewSelection=null;previewEpoch++;sceneStarted=performance.now();perf.previewFirstPaint=perf.previewFirstPaintSource=perf.previewDecodeReady=perf.previewPaintOpportunity=perf.iframeLaunch=perf.previewGateOutcome=perf.liveReady=perf.materialReady=null;perf.sceneStartedAt=sceneStarted;perf.scene=row?.id||null;
   const label=row?.id==='ep07'?'人物动线':'路线';pathButton.querySelector('span').textContent=label;pathButton.setAttribute('aria-label',label);pathButton.title=label;

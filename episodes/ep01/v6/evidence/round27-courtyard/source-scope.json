@@ -1,0 +1,10 @@
+{
+  "baselineCommit": "5c1157a31c54e9c23e754ab2b61969e82a3fa447",
+  "baselineWorldSha": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1",
+  "candidateWorldSha": "3192e8d94c1e95133fa37efea23476a20c7da21eac6ee8c6a385a19aacb72053",
+  "unchangedPrefixBytes": 25455,
+  "unchangedPrefixSHA": "2ad4080dc1ea9c9a381dfe3ce7e8a7dac498bff7643b98e2285784cd3a9dc24a",
+  "unchangedSuffixBytes": 135910,
+  "unchangedSuffixSHA": "4aee9cd5199aed5f441efa2f3f02950f6aec12b4b90a45017392d5dc1cc33f50",
+  "scope": "exact source outside courtyard block identical; isolated exterior native geometry only, full-room regression separate"
+}

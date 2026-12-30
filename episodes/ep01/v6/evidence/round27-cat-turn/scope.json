@@ -1,0 +1,29 @@
+{
+  "scope": "Exact published R26 rebase of isolated R25 turn candidate. Native current actual closed skin and current coat applied, no GPU visual. R25 historical full-room proof separate, not relabelled.",
+  "commit": "5c1157a",
+  "patchSHA256": "abb52691a8fa3095d532d79a07b8df30e23816a6d3fb48c4b26fe3e6d2bd3c05",
+  "loaderSHA256": "d5d466706f2e2ba39f8ad397ef56f2a89880d243d951688ba0aba4c6d3993661",
+  "selectorCases": 270,
+  "turnNativeSamples": 97,
+  "turnNativeRowsAndSummaryExactR25": true,
+  "contactAndSeekSamples": 56,
+  "contactAndSeekByteExactR25": true,
+  "actualR26Room": {
+    "frames": 13,
+    "regressionFrames": 0,
+    "byteExactHistoricalR25": true,
+    "actualTaggedMeshes": 347,
+    "actualExtraMeshes": 462,
+    "baselineResidual": "sawdust stage mesh up to199 proper triangle crossings, unchanged candidate, no contained vertices",
+    "currentActualSourceManifestSHA256": "8ac71f2d7a162ba7a99d0eceda31eea336b96e5a2afd8353e98482dfc3b35419"
+  },
+  "warnings": "R26 guard instancing/guardHairs diagnostics overlay only; underlying closed skin unchanged. Opt-in only; no GPU/FPS claim.",
+  "proofSHA256": {
+    "turn-selector-contract.json": "238c1e7c74efc4c06d8debafb8bfaa17061a94529911082cce3dbaec033139f7",
+    "turn-candidate-native.json": "de61f2e985c8baed790017886888c244942416140f71b07c9c21253a9513db35",
+    "turn-contact-restore.json": "9baaeca0b415914af371f28e11fd2dcdaa8dcdfac0ebf342941905a8d313ef83",
+    "turn-room-current/actual-r25-gait-room.json": "63bacb69be247880a497ce73c99ef366687820a105ce8de457b37fe866e7c54c",
+    "turn-room-current/source-hashes.json": "8ac71f2d7a162ba7a99d0eceda31eea336b96e5a2afd8353e98482dfc3b35419",
+    "turn-room-current/knot-surface-ray-v7.json": "2f638684bfb4b0ceed86bb9f3ab19d82da9ad311c976776fae6157e4f7d79e4a"
+  }
+}

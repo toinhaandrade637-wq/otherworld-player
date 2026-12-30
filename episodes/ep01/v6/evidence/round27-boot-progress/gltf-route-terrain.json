@@ -1,0 +1,402 @@
+{
+  "scope": "Actual native GLTF parser, actual official image bytes decoded via native Napi image fixture; real rig build and callback order, no WebGL or browser decoder timing claim.",
+  "variant": "route-terrain",
+  "images": [
+    {
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "width": 1792,
+      "height": 1792
+    },
+    {
+      "width": 3072,
+      "height": 3072
+    }
+  ],
+  "events": [
+    {
+      "phase": "manifest",
+      "state": "start",
+      "at": 1.1224079999999503
+    },
+    {
+      "phase": "manifest",
+      "state": "verified",
+      "total": 11,
+      "packedBytes": 7776936,
+      "decodedBytes": 11127044,
+      "at": 43.47051099999999
+    },
+    {
+      "phase": "parts",
+      "state": "start",
+      "done": 0,
+      "total": 11,
+      "loadedBytes": 0,
+      "packedBytes": 7776936,
+      "at": 43.93234800000005
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 1,
+      "total": 11,
+      "loadedBytes": 740000,
+      "packedBytes": 7776936,
+      "at": 327.165747
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 2,
+      "total": 11,
+      "loadedBytes": 1480000,
+      "packedBytes": 7776936,
+      "at": 328.101265
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 3,
+      "total": 11,
+      "loadedBytes": 2220000,
+      "packedBytes": 7776936,
+      "at": 329.61096399999997
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 4,
+      "total": 11,
+      "loadedBytes": 2960000,
+      "packedBytes": 7776936,
+      "at": 354.0776699999999
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 5,
+      "total": 11,
+      "loadedBytes": 3700000,
+      "packedBytes": 7776936,
+      "at": 354.961229
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 6,
+      "total": 11,
+      "loadedBytes": 4440000,
+      "packedBytes": 7776936,
+      "at": 355.700601
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 7,
+      "total": 11,
+      "loadedBytes": 5180000,
+      "packedBytes": 7776936,
+      "at": 373.97219500000006
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 8,
+      "total": 11,
+      "loadedBytes": 5920000,
+      "packedBytes": 7776936,
+      "at": 374.83985600000005
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 9,
+      "total": 11,
+      "loadedBytes": 6660000,
+      "packedBytes": 7776936,
+      "at": 375.63147000000004
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 10,
+      "total": 11,
+      "loadedBytes": 7400000,
+      "packedBytes": 7776936,
+      "at": 380.3496970000001
+    },
+    {
+      "phase": "parts",
+      "state": "verified",
+      "done": 11,
+      "total": 11,
+      "loadedBytes": 7776936,
+      "packedBytes": 7776936,
+      "at": 383.06752299999994
+    },
+    {
+      "phase": "packed-checksum",
+      "state": "start",
+      "packedBytes": 7776936,
+      "at": 384.35025999999993
+    },
+    {
+      "phase": "packed-checksum",
+      "state": "verified",
+      "packedBytes": 7776936,
+      "at": 413.1698939999999
+    },
+    {
+      "phase": "decompress",
+      "state": "start",
+      "packedBytes": 7776936,
+      "decodedBytes": 11127044,
+      "at": 415.85913400000004
+    },
+    {
+      "phase": "decompress",
+      "state": "complete",
+      "decodedBytes": 11127044,
+      "at": 625.369549
+    },
+    {
+      "phase": "lane-restore",
+      "state": "start",
+      "done": 0,
+      "total": 22,
+      "at": 629.804046
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 1,
+      "total": 22,
+      "bytes": 4333472,
+      "at": 666.6400339999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 2,
+      "total": 22,
+      "bytes": 1477692,
+      "at": 713.825392
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 3,
+      "total": 22,
+      "bytes": 32364,
+      "at": 718.1418609999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 4,
+      "total": 22,
+      "bytes": 97092,
+      "at": 723.3801769999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 5,
+      "total": 22,
+      "bytes": 37548,
+      "at": 727.4959000000001
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 6,
+      "total": 22,
+      "bytes": 112644,
+      "at": 738.6035730000001
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 7,
+      "total": 22,
+      "bytes": 6196,
+      "at": 740.4790949999999
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 8,
+      "total": 22,
+      "bytes": 18588,
+      "at": 742.7163859999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 9,
+      "total": 22,
+      "bytes": 8092,
+      "at": 744.532125
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 10,
+      "total": 22,
+      "bytes": 24276,
+      "at": 746.3145080000002
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 11,
+      "total": 22,
+      "bytes": 22312,
+      "at": 747.7780909999999
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 12,
+      "total": 22,
+      "bytes": 66936,
+      "at": 749.7816759999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 13,
+      "total": 22,
+      "bytes": 27304,
+      "at": 751.282974
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 14,
+      "total": 22,
+      "bytes": 81912,
+      "at": 753.0476729999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 15,
+      "total": 22,
+      "bytes": 18568,
+      "at": 754.5115979999998
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 16,
+      "total": 22,
+      "bytes": 55704,
+      "at": 756.2240960000001
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 17,
+      "total": 22,
+      "bytes": 23216,
+      "at": 757.6688609999999
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 18,
+      "total": 22,
+      "bytes": 69648,
+      "at": 759.2455000000002
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 19,
+      "total": 22,
+      "bytes": 11288,
+      "at": 760.5419800000002
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 20,
+      "total": 22,
+      "bytes": 33864,
+      "at": 761.8680750000001
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 21,
+      "total": 22,
+      "bytes": 11288,
+      "at": 763.1434449999999
+    },
+    {
+      "phase": "lane-restore",
+      "state": "complete",
+      "done": 22,
+      "total": 22,
+      "bytes": 33864,
+      "at": 764.471871
+    },
+    {
+      "phase": "decoded-checksum",
+      "state": "start",
+      "decodedBytes": 11127044,
+      "at": 765.730405
+    },
+    {
+      "phase": "decoded-checksum",
+      "state": "verified",
+      "decodedBytes": 11127044,
+      "at": 786.0979089999998
+    },
+    {
+      "phase": "gltf-parse",
+      "state": "start",
+      "decodedBytes": 11127044,
+      "at": 789.6793789999999
+    },
+    {
+      "phase": "gltf-parse",
+      "state": "verified",
+      "vertices": 83336,
+      "triangles": 123141,
+      "bones": 55,
+      "at": 1221.720627
+    }
+  ],
+  "attrs": {
+    "position": "f68ba061c8c327851d28bcd3ea76512361fcff9950036d076408b4303535a2a7",
+    "normal": "f68ba061c8c327851d28bcd3ea76512361fcff9950036d076408b4303535a2a7",
+    "uv": "f68ba061c8c327851d28bcd3ea76512361fcff9950036d076408b4303535a2a7",
+    "skinIndex": "f68ba061c8c327851d28bcd3ea76512361fcff9950036d076408b4303535a2a7",
+    "skinWeight": "f68ba061c8c327851d28bcd3ea76512361fcff9950036d076408b4303535a2a7"
+  },
+  "indexSHA": "a3eb5928cec5a176ad39e18e4a6baf378fa53bcf2bc25c356a00cf98f970916e",
+  "bounds": [
+    83336,
+    123141,
+    55
+  ],
+  "textures": {
+    "color": [
+      3072,
+      3072
+    ],
+    "normal": [
+      1792,
+      1792
+    ],
+    "rough": [
+      1024,
+      1024
+    ]
+  }
+}

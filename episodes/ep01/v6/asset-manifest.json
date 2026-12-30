@@ -546,8 +546,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 84005,
-    "sha256": "0cc1e1e1dc185fff620d2107a5a8cc58244f6445b776057938c1356b77bf0f65"
+    "bytes": 89312,
+    "sha256": "4627577f08981ecf8d7a568097ba5dfe51ec180b5eaca9c7a9f6eb2debf2c4a3"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -751,8 +751,8 @@
   },
   {
     "path": "src/vendor/cat-retarget-transport.js",
-    "bytes": 3024,
-    "sha256": "3c10fc57f3d13bd5cbbbfe60c5b26dca3f52595f09ec8179adf800ce6f57e935"
+    "bytes": 4964,
+    "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090"
   },
   {
     "path": "src/vendor/cat-shortcoat.js",
@@ -776,18 +776,23 @@
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js",
-    "bytes": 27892,
-    "sha256": "f419c3fbbf8bd3333e417a80aa9d21726ee763296dde1421ca91ac2610bfac92"
+    "bytes": 28458,
+    "sha256": "23c71e4eaaae2ba04d9ad56b19a3f3a96b2d5528c4045426022404ac0758d994"
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js",
-    "bytes": 28622,
-    "sha256": "072a86d8e992eaf895cedc953eea8a9a421f446b99f1292cde7d3633826201ca"
+    "bytes": 29188,
+    "sha256": "8fd76cc438636d1bb81270198936effb74a0018e841917b8126951ae06b7206d"
   },
   {
     "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js",
-    "bytes": 30031,
-    "sha256": "68d97ad19dead567758066ff073a658b984f299a3fb0ce9f93a9fd73f58d8eca"
+    "bytes": 30597,
+    "sha256": "076d147f69f5bd19500677e6676d3f1ba1480b869b37aefee0dd4888ea2885f5"
+  },
+  {
+    "path": "src/vendor/rigged-cat-short-hair-v37-turn-support-candidate.js",
+    "bytes": 29679,
+    "sha256": "52cba33f419664e4ff973a2717bd771aaed69af55ec49726bd8589d5a7295d52"
   },
   {
     "path": "src/vendor/rigged-cat.js",
@@ -866,7 +871,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 169609,
-    "sha256": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1"
+    "bytes": 180220,
+    "sha256": "18accfc7602493eb7ad19f997e9af5a4ca6b4cf3f0e52b9d4329c384e993d59c"
   }
 ]

@@ -1,0 +1,228 @@
+{
+  "scope": "Exact R26 source native compares old original/default/route/terrain and isolated old turn loader against proposed R27 combined progress+lifetime versions; actual GLTF bytes, headless image handles, forced Node GC observations only. Root main prepared existing progress glue plus new turn selector/cache keys. No browser GC/VRAM/FPS guarantee.",
+  "baseR26": "5c1157a",
+  "loaderPatchAfterProgressSHA256": "467730af9a71ce50998e2e2ddb0df9bc81c2ac7b6e142cfe5c68eea4f9fe3476",
+  "mainPatchAfterProgressSHA256": "9105bdc7086ce7b657768aea58f3bc2d3626db8814b10a75c829c59c9f1559d7",
+  "candidateMainSHA256": "45aae623b27057c8dade0e16dd3e6effcd259d5a2a67d3aea8c23302e1e6725a",
+  "variants": 4,
+  "nativePoseAndClipComparisons": 144,
+  "turnNativeCore97Included": true,
+  "progressEventsPerVariant": [
+    45,
+    45,
+    45,
+    45
+  ],
+  "allVerifiedTopology": true,
+  "forcedGCReachability": [
+    {
+      "rigged-cat-short-hair-v37-paper-candidate.js": [
+        {
+          "label": "rigged-cat-short-hair-v37-paper-candidate.js:baseline",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": true,
+          "parser": true,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": true
+        },
+        {
+          "label": "rigged-cat-short-hair-v37-paper-candidate.js:candidate",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": false,
+          "parser": false,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": false
+        }
+      ]
+    },
+    {
+      "rigged-cat-short-hair-v37-route-gait-candidate.js": [
+        {
+          "label": "rigged-cat-short-hair-v37-route-gait-candidate.js:baseline",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": true,
+          "parser": true,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": true
+        },
+        {
+          "label": "rigged-cat-short-hair-v37-route-gait-candidate.js:candidate",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": false,
+          "parser": false,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": false
+        }
+      ]
+    },
+    {
+      "rigged-cat-short-hair-v37-route-terrain-candidate.js": [
+        {
+          "label": "rigged-cat-short-hair-v37-route-terrain-candidate.js:baseline",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": true,
+          "parser": true,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": true
+        },
+        {
+          "label": "rigged-cat-short-hair-v37-route-terrain-candidate.js:candidate",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": false,
+          "parser": false,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": false
+        }
+      ]
+    },
+    {
+      "rigged-cat-short-hair-v37-turn-support-candidate.js": [
+        {
+          "label": "rigged-cat-short-hair-v37-turn-support-candidate.js:baseline",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": true,
+          "parser": true,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": true
+        },
+        {
+          "label": "rigged-cat-short-hair-v37-turn-support-candidate.js:candidate",
+          "rawBytes": 11127044,
+          "parserFields": [
+            "json",
+            "cache",
+            "associations",
+            "primitiveCache",
+            "sourceCache",
+            "textureCache"
+          ],
+          "result": false,
+          "parser": false,
+          "raw": false,
+          "scene": true,
+          "animations": true,
+          "sourceCachePromise": false
+        }
+      ]
+    }
+  ],
+  "actualMainSelectorCases": 810,
+  "turnSelected": 108,
+  "progressObserverSelected": 360,
+  "loaderHashes": {
+    "rigged-cat-short-hair-v37-paper-candidate.js": "561c88ddd0591d2a870e1344b02eb763b112aa03bee8628f433811bcb82ad50e",
+    "rigged-cat-short-hair-v37-route-gait-candidate.js": "60fd61cac73f04349c9603b5b34017dabd0de79bb20fd17d2cc8a8d2e5da4c81",
+    "rigged-cat-short-hair-v37-route-terrain-candidate.js": "12140b943ffcd1a67f3dd29167e72ab408215d2bd2f2b0e6714d9e1ffb343eed",
+    "rigged-cat-short-hair-v37-turn-support-candidate.js": "90ac84322f8651d851e77a68af281aa566fc28e4a600e0a45926c47bc8011a01"
+  },
+  "rawInputCollectedBoth": true,
+  "warning": "No claim raw11MB saved. Parser/result/sourceCache promise observed collectible in all4 merged variants while scene/animations and actual rig remain live. Historical R25 actual turn room proof and R26 native exact rebase separate; no GPU visual claim.",
+  "proofSHA256": {
+    "r27-merged-lifetime-progress-native.json": "34b865a90dfbc2ae129999fc4a71ccca80d699f68deae722be533b9aa24723f6",
+    "r27-main-selector-progress-contract.json": "e8106840c7d5bd1dae3b5d3b27d79abc6f6ad3187eb74e377949b170f1fd2be9",
+    "startup-lifetime-native.json": "bc8ab1ed2e4e1e6d7dfe400ae05b38fb9585bd0f0aafef1c2653bce31adfe1fe",
+    "r27-current-loader-source-equivalence.json": "2d0319f29a6968296674abf8a1d69f014fe2b2fe4ecbd734ab004eecba8ef9bb"
+  },
+  "currentStagedImportQueryOnlyEquivalence": {
+    "cat-retarget-transport.js": {
+      "mergedTestSHA": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+      "currentSHA": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090",
+      "exactAfterImportQueryNormalization": true,
+      "rawExact": true
+    },
+    "rigged-cat-short-hair-v37-paper-candidate.js": {
+      "mergedTestSHA": "561c88ddd0591d2a870e1344b02eb763b112aa03bee8628f433811bcb82ad50e",
+      "currentSHA": "23c71e4eaaae2ba04d9ad56b19a3f3a96b2d5528c4045426022404ac0758d994",
+      "exactAfterImportQueryNormalization": true,
+      "rawExact": false
+    },
+    "rigged-cat-short-hair-v37-route-gait-candidate.js": {
+      "mergedTestSHA": "60fd61cac73f04349c9603b5b34017dabd0de79bb20fd17d2cc8a8d2e5da4c81",
+      "currentSHA": "8fd76cc438636d1bb81270198936effb74a0018e841917b8126951ae06b7206d",
+      "exactAfterImportQueryNormalization": true,
+      "rawExact": false
+    },
+    "rigged-cat-short-hair-v37-route-terrain-candidate.js": {
+      "mergedTestSHA": "12140b943ffcd1a67f3dd29167e72ab408215d2bd2f2b0e6714d9e1ffb343eed",
+      "currentSHA": "076d147f69f5bd19500677e6676d3f1ba1480b869b37aefee0dd4888ea2885f5",
+      "exactAfterImportQueryNormalization": true,
+      "rawExact": false
+    },
+    "rigged-cat-short-hair-v37-turn-support-candidate.js": {
+      "mergedTestSHA": "90ac84322f8651d851e77a68af281aa566fc28e4a600e0a45926c47bc8011a01",
+      "currentSHA": "52cba33f419664e4ff973a2717bd771aaed69af55ec49726bd8589d5a7295d52",
+      "exactAfterImportQueryNormalization": true,
+      "rawExact": false
+    }
+  }
+}

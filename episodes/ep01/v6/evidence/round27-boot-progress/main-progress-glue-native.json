@@ -1,0 +1,35 @@
+{
+  "scope": "Actual isolated R27 bootStage glue, overlap and active labels only; DOM callback fixture; removing helper, activation and callback exactly restores root R27 existing staged code. No browser.",
+  "log": [
+    {
+      "id": "cat-parts",
+      "label": "正在读取并校验狸花猫模型分包（4/11）…"
+    },
+    {
+      "id": "cat-packed-checksum",
+      "label": "正在校验狸花猫压缩模型整体签名…"
+    },
+    {
+      "id": "cat-decompress",
+      "label": "正在解压狸花猫模型…"
+    },
+    {
+      "id": "cat-lane-restore",
+      "label": "正在恢复狸花猫原始网格与骨骼数据（3/6）…"
+    },
+    {
+      "id": "cat-decoded-checksum",
+      "label": "正在校验恢复后的狸花猫模型签名…"
+    },
+    {
+      "id": "cat-gltf-parse",
+      "label": "正在解析狸花猫 GLTF、贴图与骨骼…"
+    },
+    {
+      "id": "cat-gltf-parse",
+      "label": "狸花猫真实网格及骨骼校验完成…"
+    }
+  ],
+  "baseSHA": "d1103f6c999dd2c8039e983794cc3e239f7bfa56f2ced14511a3f5179ce003be",
+  "candidateSHA": "73753a8bc64dd7c6b178847d66f1880e43355918cca856685c49197a2c57521d"
+}

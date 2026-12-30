@@ -1,0 +1,52 @@
+{
+  "baseline": "5c1157a31c54e9c23e754ab2b61969e82a3fa447",
+  "worldBaselineSHA": "f3bb1cb70d7421340780d9330387707551b4ae02b6bb2e76282c69cc26df5ca1",
+  "worldSafeSHA": "3192e8d94c1e95133fa37efea23476a20c7da21eac6ee8c6a385a19aacb72053",
+  "worldCombinedSHA": "18accfc7602493eb7ad19f997e9af5a4ca6b4cf3f0e52b9d4329c384e993d59c",
+  "scope": "Actual Three geometry, original outdoor world construction, actual room/Residence/sofaGlass and static main survey/collider/camera ray; textures and animated cat/actors use visual host placeholders in the whole-room fixture, not dynamic stage or real GPU. No user reference pixels included.",
+  "default": {
+    "waterDepthMm": [
+      8,
+      18
+    ],
+    "exposedWaterRaySamples": 783,
+    "edgeAndCornerContainment": [
+      512,
+      512
+    ],
+    "allFiveDeckContactMm": -0.5,
+    "treeRootEmbeddedMm": 25.1,
+    "unrelatedOutdoorMeshFingerprintsExact": 138
+  },
+  "optional": {
+    "courtyardLayout": "reference",
+    "pondWater": "dielectric",
+    "layoutOffMatchesSafeDefault": true,
+    "footSupportRaysPerStone": 45,
+    "stoneFootPatchMm": [
+      250,
+      110
+    ],
+    "stepDistanceM": 0.5,
+    "backPavingRaysUnobstructed": 1890,
+    "humanCorridorWidthM": 0.56,
+    "heightM": 1.8,
+    "corridorTriangleIntersections": 0,
+    "solidRockVertices": 6430,
+    "solidRockTriangles": 12864,
+    "eulerCharacteristic": -2,
+    "rockCOMSupportMarginMm": 110.7
+  },
+  "staticInterior": {
+    "meshCount": 1726,
+    "triangles": 681548,
+    "humanOccupancySamples": 9975,
+    "microOccupancySamples": 9975,
+    "storyStaticRouteSamples": 804,
+    "occlusionFrames": 164,
+    "closedAndOpenDoorSamplesEach": 450,
+    "exactExceptSourceHash": true
+  },
+  "limits": "No outdoor gameplay extension, no claim current actual render or full dynamic gameplay, real static exterior shape and route scope only, optional aesthetic/refractive quality is unverified in current WebGL.",
+  "proofPackaging": "Portable layout-native.js differs from agent original only removal of trailing whitespace on one line; scope and raw observed geometry remain exact."
+}

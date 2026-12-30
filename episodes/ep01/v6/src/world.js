@@ -349,6 +349,7 @@
        photograph inside the navigable area; distant model still look-dev. */
     {
       const garden=new T.Group();garden.name='courtyardRebuilt';add(garden);
+      const referenceLandscape=new URLSearchParams(globalThis.location?.search||'').get('courtyardLayout')==='reference';
       // A soft exterior daylight background beyond actual masonry and
       // foliage. Distinct distant architectural volumes match the reference
       // courtyard's urban context rather than the previous black void.
@@ -368,20 +369,67 @@
       const paving=S({map:TX.oldPlank,normalMap:TX.oldNormal,roughnessMap:TX.oldRough,roughness:.94,color:0xc1bdb3});paving.normalScale.set(.12,.12);
       const concrete=TM('concrete_panel',1,1,{roughness:.94,color:0xe8e7e1});
       const soil=M(0x555341,.97),rock=M(0xb1a99b,.91);
-      box(6,.15,9,soil,-11,-.095,-.3,0,garden);
+      // Real liner recess: preserve the original courtyard soil footprint,
+      // but do not lay solid soil through the existing reflecting basin.
+      // Original soil extents x[-14,-8], z[-4.8,4.2]; liner x[-10.315,-8.065], z[-3.70,2.10].
+      box(3.685,.15,9,soil,-12.1575,-.095,-.3,0,garden).name='courtyardSoilWest';
+      box(.065,.15,9,soil,-8.0325,-.095,-.3,0,garden).name='courtyardSoilEast';
+      box(2.25,.15,1.10,soil,-9.19,-.095,-4.25,0,garden).name='courtyardSoilNorth';
+      box(2.25,.15,2.10,soil,-9.19,-.095,3.15,0,garden).name='courtyardSoilSouth';
       box(.15,2.70,9,concrete,-13.96,1.35,-.3,0,garden);
       box(5.9,2.5,.15,concrete,-11,1.25,-4.77,0,garden);
       plane(3.1,2.1,TMb('slats',5,1,{roughness:.85},.001),-13.872,1.15,-2.6,0,PI/2,0,garden);
       // Shallow reflecting pond directly outside glass; actual stepping stones.
-      box(2.25,.12,5.8,M(0x77776d,.76),-9.19,-.09,-.8,0,garden);
-      plane(2.13,5.65,new T.MeshPhysicalMaterial({color:0x737f6f,roughness:.16,metalness:.1,transparent:true,opacity:.82,envMapIntensity:1.4}),-9.19,-.012,-.8,-PI/2,0,0,garden);
-      for(let i=0;i<7;i++){const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position;for(let k=0;k<p.count;k++){let a=p.getX(k),b=p.getY(k),c=p.getZ(k),j=1+.055*Math.sin(a*19+b*23+c*11+i);p.setXYZ(k,a*j,b*j,c*j)}g.computeVertexNormals();const m=new T.Mesh(g,rock);m.position.set(-9.25+Math.sin(i*1.8)*.23,.055,-3.3+i*.78);m.scale.set(.36,.105,.30);m.castShadow=true;m.receiveShadow=true;garden.add(m);}
-      for(let i=0;i<5;i++)box(.86,.035,.61,paving,-11.34,.007,-3.5+i*.76,i*.03,garden);
+      const pondBed=M(0x77776d,.76);
+      // Liner floor reaches the unchanged soil foundation plane. Its top
+      // remains -30mm; the unchanged water is -12mm (18mm deep). Continuous
+      // sides run beneath the discrete stone coping, closing all open joints.
+      box(2.25,.14,5.8,pondBed,-9.19,-.10,-.8,0,garden).name='courtyardPondLinerBed';
+      for(const side of [-1,1]){
+        box(.062,.048,5.8,pondBed,-9.19+side*1.094,-.010,-.8,0,garden).name='courtyardPondLinerWallSide';
+        box(2.128,.048,.077,pondBed,-9.19,-.010,-.8+side*2.8615,0,garden).name='courtyardPondLinerWallEnd';
+      }
+      let pondWater=new T.MeshPhysicalMaterial({color:0x737f6f,roughness:.16,metalness:.1,transparent:true,opacity:.82,envMapIntensity:1.4});
+      if(new URLSearchParams(globalThis.location?.search||'').get('pondWater')==='dielectric'){
+        // Optional real dielectric screen-space refraction candidate (Three
+        // transmission pass, not tinted alpha). A shallow water sheet keeps
+        // its actual geometry and height. Original smooth periodic slopes
+        // represent sub-mm ripples in 0.42m physical tiles (no fake caustics).
+        const tile=.42,nWave=256,waves=[[2,1,.00065,.30],[1,-3,.00035,1.70],[4,2,.00014,.80],[-3,5,.00009,2.10]];
+        const normals=canvasTex(nWave,nWave,(g,w,h)=>{const data=g.createImageData(w,h),a=data.data;
+          for(let y=0;y<h;y++)for(let x=0;x<w;x++){let dx=0,dv=0;for(const [kx,kv,A,p] of waves){const c=A*2*PI/tile*Math.cos(2*PI*(kx*x/w+kv*y/h)+p);dx+=c*kx;dv+=c*kv;}
+            const d=1/Math.hypot(dx,dv,1),i=4*(y*w+x);a[i]=128-127*dx*d;a[i+1]=128+127*dv*d;a[i+2]=128+127*d;a[i+3]=255;}
+          g.putImageData(data,0,0);},[2.13/tile,5.65/tile]);normals.colorSpace=T.NoColorSpace;normals.needsUpdate=true;
+        pondWater=new T.MeshPhysicalMaterial({name:'courtyardWaterDielectric',color:0xffffff,roughness:.075,metalness:0,ior:1.333,transmission:1,thickness:.018,attenuationColor:0xb5d8cc,attenuationDistance:2,opacity:1,transparent:false,depthWrite:true,normalMap:normals,envMapIntensity:1.0});pondWater.normalScale.set(1,1);
+      }
+      plane(2.13,5.65,pondWater,-9.19,-.012,-.8,-PI/2,0,0,garden);
+      for(let i=0;i<7;i++){const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position;for(let k=0;k<p.count;k++){let a=p.getX(k),b=p.getY(k),c=p.getZ(k),j=1+.055*Math.sin(a*19+b*23+c*11+i);p.setXYZ(k,a*j,b*j,c*j)}g.computeVertexNormals();const m=new T.Mesh(g,rock);
+        if(referenceLandscape){
+          // Mother-plan direction: four broad stepping surfaces cross the
+          // pool toward the rear terrace, not a row along the glass. The
+          // existing three extra original rocks become planted bank stones.
+          if(i<4){for(let k=0;k<p.count;k++){const y=p.getY(k);if(y>.62)p.setY(k,.62+.13*(y-.62));}g.computeVertexNormals();m.position.set(-8.45-i*.50,.055,-.46+.025*Math.sin(i*2.4));m.scale.set(.225,.105,.30);m.name='courtyardTransverseSteppingStone';}
+          else{m.position.set(-12.12+.19*Math.sin(i*2.1),.045,2.32+(i-4)*.46);m.scale.set(.24,.105,.25);m.name='courtyardPlantedBankStone';}
+        }else{m.position.set(-9.25+Math.sin(i*1.8)*.23,.055,-3.3+i*.78);m.scale.set(.36,.105,.30);}
+        m.castShadow=true;m.receiveShadow=true;garden.add(m);}
+      // Five original pavers: keep footprint/rotation, bed their bottom
+      // 0.5mm into the actual soil top (-20mm) instead of floating 9.5mm.
+      if(referenceLandscape){
+        // 1.02m human-scale rear paving retains its original centers and
+        // avoids the established pine root. The last terrace connects to
+        // the actual outer coping edge; 5mm joints and no exterior player route.
+        const terrace=S({map:TX.v6concreteColor,normalMap:TX.v6concreteNormal,roughnessMap:TX.v6concreteRough,roughness:.94,color:0xd4d0c5});terrace.normalScale.set(.28,.28);
+        for(let i=0;i<5;i++)box(1.02,.035,.755,terrace,-11.34,-.003,-3.5+i*.76,0,garden).name='courtyardRearPaving';
+        box(.4425,.035,.55,terrace,-10.60875,-.003,-.46,0,garden).name='courtyardRearLanding';
+      }else for(let i=0;i<5;i++)box(.86,.035,.61,paving,-11.34,-.003,-3.5+i*.76,i*.03,garden);
       // Pine trunk/branches with coherent tapered growth and actual foliage volumes.
       let rng=165;const rnd=()=>((rng=(rng*1664525+1013904223)>>>0)/4294967296);
       const bark=S({map:TX.woodColor,normalMap:TX.oakNormal,color:0x827261,roughness:.94});
       function branch(a,b,r1,r2){const d=new T.Vector3(...b).sub(new T.Vector3(...a));const m=new T.Mesh(new T.CylinderGeometry(r2,r1,d.length(),10),bark);m.position.copy(new T.Vector3(...a).add(new T.Vector3(...b)).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());m.castShadow=true;m.receiveShadow=true;garden.add(m);}
-      const trunk=[[-10.63,.03,-2.55],[-10.57,.62,-2.55],[-10.78,1.17,-2.66],[-10.66,1.73,-2.73],[-10.92,2.3,-2.70]];
+      // Extend only the original first trunk axis into the soil. Original
+      // upper trunk and branches are unchanged; root cap is fully buried.
+      const treeDX=referenceLandscape?-1.93:0;
+      const trunk=[[-10.63661016949+treeDX,-.035,-2.55],[-10.57+treeDX,.62,-2.55],[-10.78+treeDX,1.17,-2.66],[-10.66+treeDX,1.73,-2.73],[-10.92+treeDX,2.3,-2.70]];
       for(let i=1;i<trunk.length;i++)branch(trunk[i-1],trunk[i],.12-i*.015,.10-i*.014);
       // Pine foliage consists of irregular layered, lanceolate needle tufts
       // on coherent branches. Each tuft is a true crossed leaf cluster and
@@ -394,13 +442,17 @@
       }
       const foliageGeo=new T.BufferGeometry();foliageGeo.setAttribute('position',new T.Float32BufferAttribute(FP,3));foliageGeo.setAttribute('color',new T.Float32BufferAttribute(FC,3));foliageGeo.setIndex(FI);foliageGeo.computeVertexNormals();
       const foliageMat=M(0x829261,1,0,{side:T.DoubleSide,vertexColors:true,envMapIntensity:.23}),fol=new T.InstancedMesh(foliageGeo,foliageMat,1850),dummy=new T.Object3D();let n=0;
+      // Keep the tree and all original needle clusters. Only the lower
+      // east-facing clusters that would intrude into the human-width path
+      // are pruned inward toward the branches (physical bounding extent).
+      if(referenceLandscape)foliageGeo.computeBoundingBox();const fitNeedle=()=>{if(!referenceLandscape)return;const b=foliageGeo.boundingBox.clone().applyMatrix4(dummy.matrix);if(b.max.x>-11.66&&b.min.x<-10.83&&b.max.y>.0155&&b.min.y<1.815&&b.min.z<-.0825&&b.max.z>-3.8775){dummy.position.x-=b.max.x+11.66;dummy.updateMatrix();}};
       for(let i=1;i<5;i++)for(let side of [-1,1]){
         const a=trunk[i],b=[a[0]+(i%2?.45:-.32),a[1]+.10,a[2]+side*(.79-.09*i)];branch(a,b,.035,.011);
         for(let k=0;k<4;k++){let q=k/3,t=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q];branch(t,[t[0]+.11*Math.sin(k*2.4+i),t[1]+.08,t[2]+side*.18],.009,.003);}
         for(let k=0;k<190;k++){let th=rnd()*PI*2,rr=Math.sqrt(rnd()),s=.079+rnd()*.11;dummy.position.set(b[0]+Math.cos(th)*rr*.48,b[1]+(rnd()-.5)*(.16+.065*(1-rr)),b[2]+Math.sin(th)*rr*.59);
-          dummy.scale.set(s,.065+rnd()*.055,s*.81);dummy.rotation.set((rnd()-.5)*.64,rnd()*PI*2,(rnd()-.5)*.53);dummy.updateMatrix();fol.setMatrixAt(n,dummy.matrix);fol.setColorAt(n,new T.Color().setHSL(.20+rnd()*.062,.27+rnd()*.14,.39+rnd()*.14));n++;}
+          dummy.scale.set(s,.065+rnd()*.055,s*.81);dummy.rotation.set((rnd()-.5)*.64,rnd()*PI*2,(rnd()-.5)*.53);dummy.updateMatrix();fitNeedle();fol.setMatrixAt(n,dummy.matrix);fol.setColorAt(n,new T.Color().setHSL(.20+rnd()*.062,.27+rnd()*.14,.39+rnd()*.14));n++;}
       }
-      for(let i=0;i<280;i++){let a=rnd()*PI*2,r=.53*Math.sqrt(rnd());dummy.position.set(-11.2+r*Math.cos(a),.12+rnd()*.26,-1.2+r*Math.sin(a));dummy.scale.set(.065+rnd()*.10,.052+rnd()*.056,.06+rnd()*.079);dummy.rotation.set(rnd(),rnd()*PI,0);dummy.updateMatrix();fol.setMatrixAt(n,dummy.matrix);fol.setColorAt(n,new T.Color().setHSL(.22+rnd()*.05,.27+rnd()*.16,.38+rnd()*.16));n++;}
+      for(let i=0;i<280;i++){let a=rnd()*PI*2,r=.53*Math.sqrt(rnd());dummy.position.set((referenceLandscape?-12.48:-11.2)+r*Math.cos(a),.12+rnd()*.26,-1.2+r*Math.sin(a));dummy.scale.set(.065+rnd()*.10,.052+rnd()*.056,.06+rnd()*.079);dummy.rotation.set(rnd(),rnd()*PI,0);dummy.updateMatrix();fitNeedle();fol.setMatrixAt(n,dummy.matrix);fol.setColorAt(n,new T.Color().setHSL(.22+rnd()*.05,.27+rnd()*.16,.38+rnd()*.16));n++;}
       fol.count=n;fol.castShadow=true;fol.receiveShadow=true;fol.name='courtyardPineNeedleTufts';garden.add(fol);
       // Layered pale garden stones and moss close to the pond; irregular
       // eroded surfaces with local mineral variation, not repeated toy rocks.
@@ -410,9 +462,41 @@
         for(let k=0;k<pp.count;k++){let a=pp.getX(k),b=pp.getY(k),c=pp.getZ(k),q=1+.08*Math.sin(a*8+b*7+c*4+seed)+.045*Math.sin(a*19-c*17+b*22+seed)+.021*Math.sin(c*44+b*31+a*39);pp.setXYZ(k,a*q,b*q,c*q);}
         g.computeVertexNormals();const m=new T.Mesh(g,seed%2?stoneShade:stoneTop);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(.18*Math.sin(seed),seed*1.11,.12*Math.sin(seed+.5));m.castShadow=true;m.receiveShadow=true;garden.add(m);return m;
       }
-      for(let i=0;i<19;i++){const x=-12.9+rnd()*2.25,z=-.9+rnd()*4.85;naturalRock(x,.10,z,.15+rnd()*.17,.11+rnd()*.10,.18+rnd()*.15,i);}
-      for(let i=0;i<7;i++){const x=-11.3+.22*Math.sin(i*1.7),z=-3.20+.28*Math.cos(i*.91);naturalRock(x,.14+i*.12,z,.25-i*.012,.21-i*.008,.20+i*.009,i+31);}
-      const moss=M(0x757d4e,1,0,{side:T.DoubleSide});for(let i=0;i<24;i++){const a=rnd()*PI*2,r=.60*Math.sqrt(rnd());const p=plane(.09+rnd()*.10,.075+rnd()*.09,moss,-11.3+Math.cos(a)*r,.018,-3.18+Math.sin(a)*r,-PI/2,0,a,garden);p.castShadow=false;}
+      for(let i=0;i<19;i++){const x=-12.9+rnd()*2.25,z=-.9+rnd()*4.85;const m=naturalRock(x,.10,z,.15+rnd()*.17,.11+rnd()*.10,.18+rnd()*.15,i);
+        if(referenceLandscape){m.updateWorldMatrix(true,false);const b=new T.Box3().setFromObject(m); // clear only rocks whose true footprint crosses the human rear terrace
+          if((b.min.z<-.0825&&b.max.z>-3.8775&&b.max.x>-11.85&&b.min.x<-10.83)||(b.min.z<-.185&&b.max.z>-.735&&b.max.x>-10.83&&b.min.x<-10.3875))m.position.x-=b.max.x-(-11.93);
+          m.name='courtyardGroundRock';
+        }
+      }
+      if(!referenceLandscape){for(let i=0;i<7;i++){const x=-11.3+.22*Math.sin(i*1.7),z=-3.20+.28*Math.cos(i*.91);naturalRock(x,.14+i*.12,z,.25-i*.012,.21-i*.008,.20+i*.009,i+31);}}
+      else {
+        // Original reference shows one rooted porous limestone sculpture to
+        // the right of the paved garden, not disconnected floating spheres.
+        // Real closed implicit geometry: overlapping mineral lobes form a
+        // single body; two through-openings remove actual material. No
+        // image card or painted hole. Coordinates are metres.
+        const lobes=[[0,.125,0,.25,.165,.235],[-.04,.29,.035,.225,.185,.21],[.025,.475,-.055,.20,.205,.23],[-.015,.66,.035,.18,.205,.19],[.035,.845,.015,.23,.17,.195]],holes=[[.45,.015,.060,.065],[.72,-.035,.055,.055]];
+        const field=(x,y,z)=>{let d=10;for(const [cx,cy,cz,rx,ry,rz] of lobes)d=Math.min(d,(Math.hypot((x-cx)/rx,(y-cy)/ry,(z-cz)/rz)-1)*Math.min(rx,ry,rz));
+          d+=.010*Math.sin(x*43+y*37+z*24)*Math.sin(z*49-y*31)+.004*Math.sin(x*107+y*83-z*73);
+          for(const [cy,cz,ry,rz] of holes){let h=(Math.hypot((y-cy)/ry,(z-cz)/rz)-1)*Math.min(ry,rz)+.004*Math.sin(x*62+y*29+z*43);d=Math.max(d,-h);}return d;};
+        const nx=18,ny=32,nz=18,min=[-.33,-.08,-.32],max=[.33,1.08,.32],sx=(max[0]-min[0])/nx,sy=(max[1]-min[1])/ny,sz=(max[2]-min[2])/nz,ids=(x,y,z)=>(x*(ny+1)+y)*(nz+1)+z,values=new Float32Array((nx+1)*(ny+1)*(nz+1));
+        for(let x=0;x<=nx;x++)for(let y=0;y<=ny;y++)for(let z=0;z<=nz;z++)values[ids(x,y,z)]=field(min[0]+x*sx,min[1]+y*sy,min[2]+z*sz);
+        const offsets=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],tet=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]],edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],P=[],C=[],I=[],points=[],edgeVertices=new Map();
+        // Canonical shared grid-edge vertices avoid cracks between tetrahedra.
+        const vertex=(ia,ib,a,b,d,e)=>{if(ia>ib){let q=ia;ia=ib;ib=q;q=a;a=b;b=q;q=d;d=e;e=q;}const key=d===0?'v'+ia:e===0?'v'+ib:ia+':'+ib;if(edgeVertices.has(key))return edgeVertices.get(key);const v=a.clone().lerp(b,d/(d-e)),tone=.79+.12*Math.sin(v.y*14+v.z*17)+.075*Math.sin(v.x*91+v.y*63+v.z*37),col=new T.Color(0xbeb7a9).multiplyScalar(Math.max(.60,Math.min(1.03,tone))),idx=points.length;edgeVertices.set(key,idx);points.push(v);P.push(v.x,v.y,v.z);C.push(col.r,col.g,col.b);return idx;};
+        const emit=(a,b,c)=>{if(a!==b&&b!==c&&c!==a)I.push(a,b,c);};
+        for(let x=0;x<nx;x++)for(let y=0;y<ny;y++)for(let z=0;z<nz;z++){const keys=offsets.map(([a,b,c])=>ids(x+a,y+b,z+c)),ds=keys.map(k=>values[k]);if(ds.every(d=>d<0)||ds.every(d=>d>=0))continue;const ps=offsets.map(([a,b,c])=>new T.Vector3(min[0]+(x+a)*sx,min[1]+(y+b)*sy,min[2]+(z+c)*sz));for(const tt of tet){const hit=[];for(const [a,b] of edges){const ia=tt[a],ib=tt[b],d=ds[ia],e=ds[ib];if((d<0)===(e<0))continue;const hi=vertex(keys[ia],keys[ib],ps[ia],ps[ib],d,e);if(!hit.includes(hi))hit.push(hi);}if(hit.length<3)continue;if(hit.length===3){emit(hit[0],hit[1],hit[2]);continue;}const A=points[hit[0]],B=points[hit[1]],D=points[hit[2]],ctr=hit.reduce((p,q)=>p.add(points[q]),new T.Vector3()).multiplyScalar(1/hit.length),normal=B.clone().sub(A).cross(D.clone().sub(A)).normalize(),u=A.clone().sub(ctr).normalize(),v=new T.Vector3().crossVectors(normal,u).normalize();hit.sort((a,b)=>Math.atan2(points[a].clone().sub(ctr).dot(v),points[a].clone().sub(ctr).dot(u))-Math.atan2(points[b].clone().sub(ctr).dot(v),points[b].clone().sub(ctr).dot(u)));emit(hit[0],hit[1],hit[2]);emit(hit[0],hit[2],hit[3]);}}
+        // Orient the entire closed surface consistently over its shared
+        // edge graph, then choose outward sign by the enclosed signed volume.
+        const adj=Array.from({length:I.length/3},()=>[]),edgeFaces=new Map();for(let f=0;f<adj.length;f++){const a=I[3*f],b=I[3*f+1],c=I[3*f+2];for(const [u,v] of [[a,b],[b,c],[c,a]]){const key=Math.min(u,v)+':'+Math.max(u,v),dir=u<v?1:-1;if(!edgeFaces.has(key))edgeFaces.set(key,[f,dir]);else{const [k,d]=edgeFaces.get(key),same=d===dir;adj[f].push([k,same]);adj[k].push([f,same]);}}}
+        const mark=new Int8Array(adj.length);mark.fill(-1);for(let f=0;f<adj.length;f++)if(mark[f]===-1){mark[f]=0;const queue=[f];for(let qi=0;qi<queue.length;qi++){const u=queue[qi];for(const [v,same] of adj[u]){const vMark=mark[u]^(same?1:0);if(mark[v]===-1){mark[v]=vMark;queue.push(v);}}}}
+        let vol=0;for(let f=0;f<adj.length;f++){const j=3*f;if(mark[f]){const b=I[j+1];I[j+1]=I[j+2];I[j+2]=b;}const A=points[I[j]],B=points[I[j+1]],D=points[I[j+2]];vol+=A.dot(B.clone().cross(D))/6;}if(vol<0)for(let j=0;j<I.length;j+=3){const b=I[j+1];I[j+1]=I[j+2];I[j+2]=b;}
+        const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('color',new T.Float32BufferAttribute(C,3));geo.setIndex(I);geo.computeVertexNormals();
+        const sculpt=new T.Mesh(geo,M(0xffffff,.94,0,{vertexColors:true,envMapIntensity:.25}));sculpt.name='courtyardRootedPorousLimestone';sculpt.position.set(-12.22,-.004,-3.75);sculpt.castShadow=sculpt.receiveShadow=true;garden.add(sculpt);
+      }
+      const moss=M(0x757d4e,1,0,{side:T.DoubleSide});for(let i=0;i<24;i++){const a=rnd()*PI*2,r=.60*Math.sqrt(rnd()),w=.09+rnd()*.10,h=.075+rnd()*.09;
+        if(referenceLandscape){const patch=new T.Mesh(new T.IcosahedronGeometry(1,1),moss);patch.position.set(-12.22+Math.cos(a)*r,-.018,-3.75+Math.sin(a)*r);patch.scale.set(w*.5,.004,h*.5);patch.rotation.y=a;patch.name='courtyardGroundMoss';patch.receiveShadow=true;garden.add(patch);}
+        else{const p=plane(w,h,moss,-11.3+Math.cos(a)*r,.018,-3.18+Math.sin(a)*r,-PI/2,0,a,garden);p.castShadow=false;}}
       // Thick pond coping stones define a plausible water edge/wall junction.
       const coping=M(0xbbb4a2,.94);for(let s of [-1,1])for(let i=0;i<10;i++)box(.135,.075,.54,coping,-9.19+s*1.13,.020,-3.46+i*.55,0,garden);
       for(let s of [-1,1])box(2.40,.075,.135,coping,-9.19,.020,-.8+s*2.89,0,garden);

@@ -1,0 +1,138 @@
+{
+  "scope": "actual full authored world and actual residence/sofa glass; visual texture/cat/actor hosts mocked; actual static tagged furniture triangle occupancy, actual main static survey, actual cloth, actual door, static-only actor camera rays; NO full live stage/actor/cat or WebGL acceptance",
+  "sourceHashes": {
+    "src/physical-space.js": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b",
+    "src/walkthrough.js": "8eff283e5ae16218cc6cc36a50ff719468cf934be638782ffe699c99fdffd69b",
+    "src/live-camera.js": "c73b8e36d8cee42a5c83e1d932b2d9f7e2ad496a572e55eb2136106f7b4aff11",
+    "src/entry-door.js": "72dbf073a5b6631d69cb42af7637a543037368af671b869edef0a8865a9fd01b",
+    "src/layout.js": "6bfd41a6762d085cde5a1d65229e44c8502495a5a682dc67c4dace401a95ecef",
+    "src/space.js": "1454c23e75707179149f2bd05270c2837f66f451ab98bcddce689303b09ad8a2",
+    "src/residence.js": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70",
+    "src/sofa-glass.js": "e33396ea926f44d3cc0edec690aa44f80b67d21cca8bb73f6a6b34318cfc9b49",
+    "src/main.js": "0cc1e1e1dc185fff620d2107a5a8cc58244f6445b776057938c1356b77bf0f65",
+    "src/world.js": "18accfc7602493eb7ad19f997e9af5a4ca6b4cf3f0e52b9d4329c384e993d59c"
+  },
+  "interiorGeometryHash": "002d1ddc987ea38b4883816243abbd2047f0f8e5c8f3493e10f476379a5f9ee7",
+  "meshCount": 1726,
+  "triangleCount": 681548,
+  "occupancy": [
+    {
+      "mode": "human",
+      "samples": 9975,
+      "legal": 6832,
+      "hash": "b9843dffe83c6d021a8341f32ac68406193511047e176dbe10bbad1a090cf8a7"
+    },
+    {
+      "mode": "micro",
+      "samples": 9975,
+      "legal": 8673,
+      "hash": "c0a4aabfb6a0d0b83cf5b9d66a2e87f6b63f289ebc9c96eb1bfc43952de788a7"
+    }
+  ],
+  "closedInfo": {
+    "human": {
+      "meshCount": 345,
+      "types": {
+        "human": {
+          "triangles": 238486,
+          "bins": 591,
+          "activeMeshes": 283,
+          "body": [
+            0.045,
+            1.74
+          ],
+          "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+        }
+      },
+      "lastHit": {
+        "name": "eastDoubleLeafDoor",
+        "p": [
+          7.900000000000011,
+          4.0800000000000045
+        ],
+        "mode": "human",
+        "distance": 0.008500194549549533
+      }
+    },
+    "micro": {
+      "meshCount": 345,
+      "types": {
+        "micro": {
+          "triangles": 17456,
+          "bins": 1338,
+          "activeMeshes": 110,
+          "body": [
+            0.002,
+            0.039
+          ],
+          "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+        }
+      },
+      "lastHit": null
+    }
+  },
+  "routes": [
+    {
+      "key": "first",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "d6c3971ed1bfac81fb2a4e0fbf8f2e4f76dd8fe81bbc75464ca5203dd24c0c05"
+    },
+    {
+      "key": "second",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "14b6891a62beef45fd6e9c94a5fcbf7edc7c6ee55c447ac9a986e7d1b1085080"
+    },
+    {
+      "key": "third",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "199f8d264b69501b349afd4c2ad9805c8ac9545d44746f6dd2dfa862b3e1cd67"
+    },
+    {
+      "key": "rescue",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "87dbf84ee6e0e11c0f0192415a0f22263e9812162ce94be03bf18931b91e94ca"
+    }
+  ],
+  "closedEntry": {
+    "samples": 450,
+    "legal": 357,
+    "hash": "3373061e5bb263ebb51966eee2b6d8878727622ebba026c6f30ee8387be2d119"
+  },
+  "openEntry": {
+    "samples": 450,
+    "legal": 444,
+    "hash": "5ee926ea00d71c093e34be1cde73c8f4c40aadab3a6757fc3e8f5b91d9b0c62b"
+  },
+  "openInfo": {
+    "meshCount": 345,
+    "types": {
+      "human": {
+        "triangles": 238486,
+        "bins": 590,
+        "activeMeshes": 283,
+        "body": [
+          0.045,
+          1.74
+        ],
+        "scope": "actual static tagged mesh triangle slices; furniture only, conservative plan still supplies other boundaries"
+      }
+    },
+    "lastHit": null
+  }
+}

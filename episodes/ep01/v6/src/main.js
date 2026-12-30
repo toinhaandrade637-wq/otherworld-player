@@ -66,7 +66,25 @@
   const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
   const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
   const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
-  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
+  const useTurnGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="turn";
+  // Transport callbacks are informational only. With optional boot overlap
+  // do not replace the visible room-texture label until cat-assets is active.
+  let catProgressActive=false,latestCatProgress=null;
+  async function catBootProgress(event){
+    latestCatProgress=event;if(!catProgressActive)return;
+    const count=Number.isFinite(event.done)&&Number.isFinite(event.total)?'（'+event.done+'/'+event.total+'）':'';
+    const labels={
+      manifest:event.state==='verified'?'已核对狸花猫资源清单，准备读取分包…':'正在读取狸花猫资源清单…',
+      parts:'正在读取并校验狸花猫模型分包'+count+'…',
+      'packed-checksum':'正在校验狸花猫压缩模型整体签名…',
+      decompress:event.state==='complete'?'狸花猫模型解压完成，准备恢复模型数据…':'正在解压狸花猫模型…',
+      'lane-restore':'正在恢复狸花猫原始网格与骨骼数据'+count+'…',
+      'decoded-checksum':'正在校验恢复后的狸花猫模型签名…',
+      'gltf-parse':event.state==='verified'?'狸花猫真实网格及骨骼校验完成…':'正在解析狸花猫 GLTF、贴图与骨骼…'
+    };
+    await bootStage('cat-'+event.phase,labels[event.phase]||'正在载入狸花猫与骨骼…');
+  }
+  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-076d147f69f5":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-8fd76cc43863":useTurnGait?"./vendor/rigged-cat-short-hair-v37-turn-support-candidate.js?v=turn-52cba33f4196":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-23c71e4eaaae":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&new URLSearchParams(location.search).get("catProgress")!=="0"?catBootProgress:null);}
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -108,23 +126,46 @@
   const pDesk = new T.PointLight(0xffd39a, 2.4, 4, 1.8); pDesk.name='EP01DeskLanternBulbLight';pDesk.position.set(5.35, 1.08, 0.45); scene.add(pDesk);
 
   /* ---------- 世界（先载入观感贴图，载完再 ready） ---------- */
-  $('loadText').textContent='正在载入客厅与道具材质…';
+  // Keep loader milestones visible between the expensive synchronous stages.
+  // This yields the browser task queue without reordering asset construction,
+  // changing any geometry/material, or starting the actual game or its clock.
+  function setBootLabel(id,label){
+    const loading=$('loading'),status=$('loadText');
+    if(loading)loading.dataset.bootStage=id;
+    if(status)status.textContent=label;
+    // The shared portal's real static poster obscures this child label.
+    // Same-project, same-origin text-only status; never signals readiness.
+    if(window.parent&&window.parent!==window&&location.origin!=='null'){
+      try{window.parent.postMessage({type:'ep01:boot-progress',stage:id,text:label},location.origin);}catch(_){}
+    }
+  }
+  async function bootStage(id,label){
+    setBootLabel(id,label);
+    if(new URLSearchParams(location.search).get('bootStageYield')!=='0')
+      await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  await bootStage('room-textures','正在载入客厅与道具材质…');
   const TX = await (earlyTextureLoad||loadTextures());
-  $('loadText').textContent='正在载入狸花猫与骨骼…';
-  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){$('loadText').textContent='猫的模型未能载入，请刷新或打开实拍对照。';throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}
-  $('loadText').textContent='正在布置灯光和人物…';
+  await bootStage('cat-assets','正在载入狸花猫与骨骼…');
+  catProgressActive=true;
+  if(earlyCatLoad&&latestCatProgress)await catBootProgress(latestCatProgress);
+  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){setBootLabel('cat-assets-failed','猫的模型未能载入，请刷新或打开实拍对照。');throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}finally{catProgressActive=false;}
+  await bootStage('room-geometry','正在搭建房间实体与家具…');
   const world = window.buildEP01World(T, L, TX);
   scene.add(world.root);
   const hooks = world.hooks;
   if(hooks.deskLamp?.source)pDesk.position.copy(hooks.deskLamp.source);
+  await bootStage('actor-models','正在配置六位人物及实体机关…');
   const stageView=window.EP01StageView.create(T,L,Story,world,TX);
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
+  await bootStage('cat-coat','正在配置狸花猫表面与毛发…');
   const catGrade=useDomesticCat?(()=>{const skins=[];hooks.catRig?.group?.traverse(o=>{if(!o.isSkinnedMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));skins.push({name:o.name,visible,vertices:o.geometry.attributes.position.count,triangles:o.geometry.index.count/3,bones:o.skeleton.bones.length,materials});});const ok=skins.length===1&&skins[0].visible&&skins[0].vertices===83336&&skins[0].triangles===123141&&skins[0].bones===55&&skins[0].materials.every(m=>m.map&&m.normalMap);if(!ok)throw Error("V37 actual visible source PBR skin guard failed");return{ok,mode:"genuine CC0 domestic short-hair V37 actual retarget",sourceUV:true,oldNativeUVGradeSkipped:true,exactSteadyPoseReuse:true,skins};})():window.EP01CatTabbyGrade?.apply(T,world);
   if(useDomesticCat&&window.EP01TabbyDomestic)catGrade.coat=window.EP01TabbyDomestic.apply(T,world);
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
+  await bootStage('lights','正在校准实际灯光与房间细节…');
   const areaGrade=useAreaLighting?window.EP01VisualGrade3?.apply(T,world,scene,renderer,{stage:stageView.stage}):null;
   // Bind to the final calibrated point source after both lighting grades.
   hooks.deskLamp?.bindLight(pDesk);
@@ -140,9 +181,11 @@
   const concealedPivot=doorRevision==='4'&&recessedPull&&doorQuery.get('hinge')==='1'?window.EP01ConcealedPivotDoor?.apply(T,world,{finishes:doorQuery.get('doorFinish')==='1'}):null;
   const doorSeal=doorRevision==='4'&&doorQuery.get('seal')==='1'?window.EP01DoorMeetingSeal?.apply(T,world):null;
   const finishQuery=new URLSearchParams(location.search);
+  await bootStage('materials','正在生成木纹、织物与墙面材质…');
   const referenceFinish=finishQuery.get("finish")!=="0"?window.EP01ReferenceFinish5?.apply(T,world,scene,renderer):null;
   const referenceTextiles=finishQuery.get("finish")!=="0"?window.EP01ReferenceTextiles6?.apply(T,world,scene,renderer,{cabinet:finishQuery.get("cabinet")==="1"}):null;
   const envelopeProvider=finishQuery.get('woven')==='1'?window.EP01Envelope7b:window.EP01Envelope7;
+  await bootStage('envelope','正在整理墙面、庭院与装饰…');
   const referenceEnvelope=finishQuery.get('envelope')!=='0'?envelopeProvider?.apply(T,world,scene,renderer,{woven:finishQuery.get('woven')==='1',concrete:finishQuery.get('concrete')!=='0',floor:finishQuery.get('floor')!=='0'}):null;
   const architectureLight=finishQuery.get('architecture')==='1'?window.EP01ArchitectureLight8?.apply(T,world,scene,renderer,{ceiling:finishQuery.get('ceiling')!=='0',glazing:finishQuery.get('glazing')!=='0',water:finishQuery.get('water')!=='0',coupledCeilingTint:finishQuery.get('ceilingTint')==='1',windowProbe:false,waterProbe:false}):null;
   // Physically scaled distant city; original near-room meshes, light and interaction unchanged.
@@ -151,6 +194,7 @@
   const rugArtwork=finishQuery.get('rugArtwork')!=='0'?window.EP01RugArtwork9?.apply(T,world,scene,renderer,{source:TX.rug2}):null;
   // Real wine-red cloth and physical yarn sheen; no extra light or reflection probe.
   const sofaCloth=finishQuery.get('sofaCloth')!=='0'?window.EP01SofaCloth10?.apply(T,world,scene,renderer,{probe:false,stage:stageView.stage,localSun}):null;
+  await bootStage('contact','正在配置人物与道具接触…');
   const microAO=window.EP01MicroContact?.create(T,scene,world,stageView,Story,L).attach();
   const nativeContact=new URLSearchParams(location.search).get('nativeContact')==='1'?window.EP01NativeContactLight?.create(T,scene,world,stageView,Story,{renderer}):null;
   function updateNativeContact(){const p=nativeContact?.update(renderer,camera,stageView.last());microAO?.setSuppressedActors?.(p?.active?p.actorIds:[]);}
@@ -160,6 +204,7 @@
 
   // A 4K albedo upload may be 85 MiB with mipmaps. Share each resized
   // source across its UV variants. Keep original artwork for the closeups.
+  await bootStage('texture-budget','正在整理最终纹理内存预算…');
   const lite=finishQuery.get('quality')==='lite';
   const resized=new Map();
   scene.traverse(o=>{
@@ -177,6 +222,7 @@
     }
   });
   resized.clear();
+  await bootStage('render-setup','正在配置步行场景与相机…');
   const Residence=window.EP01Residence;
   const firstGlass=window.EP01SofaGlass.mount(T,world,stageView.foil);
   const interior=Residence.fitOut(T,world,stageView,TX);
@@ -848,7 +894,31 @@
     lastNow=now;
   });
 
+  // Keep the static loading cover until the first actual renderer draw
+  // returns with a live context. API initialization alone is not a frame.
+  function failInitialDraw(boot,reason,label,err=null){
+    if(!boot||boot.firstFrameRendered||boot.firstDrawFailed)return false;
+    boot.firstDrawFailed=true;boot.firstDrawFailure=reason;
+    if(window.EP01)window.EP01.ready=false;
+    setBootLabel('first-draw-failed',label);
+    if(err)console.error('EP01 initial draw failed',err);
+    return false;
+  }
+  function finishInitialDraw(boot,elapsed){
+    if(!boot||boot.firstFrameRendered||boot.firstDrawFailed)return false;
+    const gl=renderer.getContext?.();
+    if(!gl||typeof gl.isContextLost!=='function')return failInitialDraw(boot,'context-unavailable','图形上下文不可用，可刷新后重试。');
+    if(gl.isContextLost())return failInitialDraw(boot,'context-lost','图形上下文已丢失，可刷新后重试。');
+    boot.firstRenderedAt=performance.now();boot.firstRenderMs=elapsed;boot.firstFrameRendered=true;
+    if(window.EP01)window.EP01.ready=true;
+    const loading=$('loading');if(loading){loading.dataset.bootStage='draw-returned';loading.style.display='none';}
+    return true;
+  }
   function frame(now) {
+    // One failed startup draw remains covered; the already queued frame
+    // exits without drawing or starting any game clock. Post-ready behavior
+    // stays on the original continuous render/update route.
+    if(window.EP01Boot?.firstDrawFailed&&!window.EP01Boot?.firstFrameRendered)return;
     requestAnimationFrame(frame);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
     if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
@@ -860,7 +930,13 @@
     if(walkView?.active){camera.userData.cutaway=false;walkView.update(dt);}
     const movingWalk=walkView?.interacting(now);
     if(graphicsQuality.beforeFrame(movingWalk,rawDt*1000,renderMs))dirty=true;
-    if (dirty) {const t=performance.now();updateNativeContact();photo.draw();renderMs=performance.now()-t;const boot=window.EP01Boot;if(boot&&!boot.firstFrameRendered){boot.firstRenderedAt=performance.now();boot.firstRenderMs=renderMs;boot.firstFrameRendered=true;}graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false; }
+    if (dirty) {
+      const t=performance.now(),boot=window.EP01Boot;
+      try{updateNativeContact();photo.draw();renderMs=performance.now()-t;finishInitialDraw(boot,renderMs);}
+      catch(err){if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
+      if(boot?.firstDrawFailed&&!boot.firstFrameRendered){dirty=false;return;}
+      graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false;
+    }
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
@@ -932,8 +1008,9 @@
       if(r!==full){renderer.setPixelRatio(r);dirty=true;}
     }
   }
+  await bootStage('controls','正在初始化机位与游戏控制…');
   window.EP01 = {
-    interior,photo,firstGlass,ready: true, version: 'V6', scene: 'ep01',catPaperProof:()=>hooks.catRig?.paperPressProof?.(),catWalkProof:()=>hooks.catRig?.walkProof?.(),catGrade,
+    interior,photo,firstGlass,ready: false, version: 'V6', scene: 'ep01',catPaperProof:()=>hooks.catRig?.paperPressProof?.(),catWalkProof:()=>hooks.catRig?.walkProof?.(),catGrade,
     game,
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
@@ -951,7 +1028,7 @@
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
     liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,distantCity,rugArtwork,sofaCloth,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
-  window.__OWCapture = { kind: 'ep01', ready: true, capture: captureFullQuality };
+  window.__OWCapture = { kind: 'ep01', ready:()=>!!window.EP01?.ready, capture: captureFullQuality };
 
   /* ---------- 启动 ---------- */
   buildCams(); buildActions(); initGraphicsQuality(); resize(); refreshUI(); initStory(); initLive();
@@ -960,7 +1037,13 @@
   if((requested||innerWidth<1060) && window.self===window.top)document.body.classList.add('collapsed');
   document.querySelectorAll('[data-take]').forEach(b=>b.addEventListener('click',()=>reviewStation(b.dataset.take)));
   $('collapse').addEventListener('click', () => document.body.classList.toggle('collapsed'));
-  if ($('loading')) $('loading').style.display = 'none';
-  if(!(qaManual&&finishQuery.get("stills")==="1"))requestAnimationFrame(frame);
-  window.EP01Boot = { ready: true, at: performance.now(), firstFrameRendered:false, firstRenderedAt:null, firstRenderMs:null };
+  window.EP01Boot = { ready: true, at: performance.now(), firstFrameRendered:false, firstRenderedAt:null, firstRenderMs:null, firstDrawFailed:false, firstDrawFailure:null };
+  if(qaManual&&finishQuery.get("stills")==="1"){
+    // Explicit manual stills mode does not request animation frames.
+    window.EP01.ready=true;
+    if($('loading'))$('loading').style.display='none';
+  }else{
+    await bootStage('first-draw','正在准备首个真实三维画面…');
+    requestAnimationFrame(frame);
+  }
 })();

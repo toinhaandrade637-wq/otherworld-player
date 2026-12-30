@@ -2,28 +2,32 @@ import {felineReach} from './tabby-joints.mjs';
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
 import {createCatWalkSupport} from './cat-retarget-support.js';
-import {loadCatRetargetTransport} from './cat-retarget-transport.js';
+import {loadCatRetargetTransport,reportCatRetargetProgress} from './cat-retarget-transport.js?v=3c4320a9cd24';
 // CC0 model source: grab3d.com/models/animals/maine-coon-cat/.
 // Actual articulated CC0 native mesh, optional reversible bind-space short coat.
 // Final coat shading is supplied by cat-tabby-grade, not a replacement collider.
-export async function loadCat(){
+export async function loadCat(observer=null){
  // Independent optional preview: the authorized CC0 domestic
  // short-haired geometry is the only rendered/queried skin. Native semantic rig with source-adapted rest anatomy,
  // rest-relative translations and gently constrained clip rotations retain original motion timing.
  const base='assets/models/';
- const gltf=await new GLTFLoader().parseAsync(await loadCatRetargetTransport(base),base);
- let native=null;gltf.scene.traverse(o=>{if(o.isSkinnedMesh){if(native)throw Error('preview duplicate skin');native=o}});
+ const payload=observer?await loadCatRetargetTransport(base,fetch,observer):await loadCatRetargetTransport(base);
+ if(observer)await reportCatRetargetProgress(observer,'gltf-parse',{state:'start',decodedBytes:payload.byteLength});
+ // Retain only the scene and clips required by the rig factory.
+ const {scene:catScene,animations:catAnimations}=await new GLTFLoader().parseAsync(payload,base);
+ let native=null;catScene.traverse(o=>{if(o.isSkinnedMesh){if(native)throw Error('preview duplicate skin');native=o}});
  if(!native||native.skeleton.bones.length!==55||native.geometry.attributes.position.count!==83336||native.geometry.index.count!==369423)throw Error('short hair preview native topology mismatch');
+ if(observer)await reportCatRetargetProgress(observer,'gltf-parse',{state:'verified',vertices:native.geometry.attributes.position.count,triangles:native.geometry.index.count/3,bones:native.skeleton.bones.length});
  const morphProof={source:'Grab3D CC0 domestic short-haired cat + native Maine Coon 55-bone animation rig',nativeVertices:83336,triangles:123141,bones:55,experimental:true,exactPawMesh:true,allMotionRetargetVerified:false,all65NativePoseAudit:true,compactProtectedDecimation:true,correctiveMorphs:5,physicalEyelids:true,exactLosslessAssetTransport:true,sourceAnatomyRetarget:true,animatedNativeSemanticBones:55};
  return {build(Three){
   const group=new Three.Group();group.name='A29_riggedCat';group.userData.shortHairRetargetPreview=true;group.userData.shortcoatMorph=morphProof;
-  const holder=new T.Group(),root=gltf.scene;holder.rotation.y=-Math.PI/2;holder.scale.setScalar(.50);
+  const holder=new T.Group(),root=catScene;holder.rotation.y=-Math.PI/2;holder.scale.setScalar(.50);
   holder.position.set(.168889,-.004733,0);holder.add(root);group.add(holder);
   const bones={};
   // Keep the actual source PBR textures, eye details and normal map.
   // The old Maine Coon UV grade must not be applied to this new atlas.
   root.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;for(const mat of Array.isArray(o.material)?o.material:[o.material]){mat.envMapIntensity=.38;mat.metalness=0;mat.roughness=Math.max(.82,mat.roughness??.95);}}});
-  const mix=new T.AnimationMixer(root),actions=Object.fromEntries(gltf.animations.map(a=>[a.name,mix.clipAction(a)]));
+  const mix=new T.AnimationMixer(root),actions=Object.fromEntries(catAnimations.map(a=>[a.name,mix.clipAction(a)]));
   let mode='';
   const v=(x,y,z)=>new T.Vector3(x,y,z);
   const thirdPressCalibration=new Map(),directorPressCalibration=new Map();let pressMesh=null,pressVertices=null,lastPressProof=null,idleChainBase=null,thirdWasActive=false;

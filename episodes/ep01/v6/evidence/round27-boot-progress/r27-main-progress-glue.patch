@@ -1,0 +1,39 @@
+--- a/episodes/ep01/v6/src/main.js
++++ b/episodes/ep01/v6/src/main.js
+@@ -66,7 +66,24 @@
+   const catShape=new URLSearchParams(location.search).get("catShape"),useDomesticCat=catShape!=="legacy";
+   const useRouteGait=useDomesticCat&&new URLSearchParams(location.search).get("catGait")==="route";
+   const useRouteTerrain=useRouteGait&&new URLSearchParams(location.search).get("catTerrain")==="footprint";
+-  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat();}
++  // Transport callbacks are informational only. With optional boot overlap
++  // do not replace the visible room-texture label until cat-assets is active.
++  let catProgressActive=false,latestCatProgress=null;
++  async function catBootProgress(event){
++    latestCatProgress=event;if(!catProgressActive)return;
++    const count=Number.isFinite(event.done)&&Number.isFinite(event.total)?'（'+event.done+'/'+event.total+'）':'';
++    const labels={
++      manifest:event.state==='verified'?'已核对狸花猫资源清单，准备读取分包…':'正在读取狸花猫资源清单…',
++      parts:'正在读取并校验狸花猫模型分包'+count+'…',
++      'packed-checksum':'正在校验狸花猫压缩模型整体签名…',
++      decompress:event.state==='complete'?'狸花猫模型解压完成，准备恢复模型数据…':'正在解压狸花猫模型…',
++      'lane-restore':'正在恢复狸花猫原始网格与骨骼数据'+count+'…',
++      'decoded-checksum':'正在校验恢复后的狸花猫模型签名…',
++      'gltf-parse':event.state==='verified'?'狸花猫真实网格及骨骼校验完成…':'正在解析狸花猫 GLTF、贴图与骨骼…'
++    };
++    await bootStage('cat-'+event.phase,labels[event.phase]||'正在载入狸花猫与骨骼…');
++  }
++  async function loadRiggedCat(){return await (await import(useRouteTerrain?"./vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js?v=terrain-v8-cache-68d97ad19dea":useRouteGait?"./vendor/rigged-cat-short-hair-v37-route-gait-candidate.js?v=route-072a86d8e992":useDomesticCat?"./vendor/rigged-cat-short-hair-v37-paper-candidate.js?v=V37-f419c3fbbf8b":"./vendor/rigged-cat.js?v=20261229-physical8-r8-cat")).loadCat(useDomesticCat&&new URLSearchParams(location.search).get("catProgress")!=="0"?catBootProgress:null);}
+   // Opt-in network scheduling test only: both exact payloads are still
+   // required before world construction. Observe early rejections immediately.
+   const earlyTextureLoad=bootOverlap?loadTextures():null;
+@@ -121,7 +138,9 @@
+   await bootStage('room-textures','正在载入客厅与道具材质…');
+   const TX = await (earlyTextureLoad||loadTextures());
+   await bootStage('cat-assets','正在载入狸花猫与骨骼…');
+-  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){$('loadText').textContent='猫的模型未能载入，请刷新或打开实拍对照。';throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}
++  catProgressActive=true;
++  if(earlyCatLoad&&latestCatProgress)await catBootProgress(latestCatProgress);
++  try{window.EP01RiggedCat=await (earlyCatLoad||loadRiggedCat());}catch(e){if(useDomesticCat){$('loadText').textContent='猫的模型未能载入，请刷新或打开实拍对照。';throw Error("V37 genuine domestic cat asset failed: "+e.message);}console.warn("CC0 rig loading failed",e);}finally{catProgressActive=false;}
+   await bootStage('room-geometry','正在搭建房间实体与家具…');
+   const world = window.buildEP01World(T, L, TX);
+   scene.add(world.root);

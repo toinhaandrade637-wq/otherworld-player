@@ -89,7 +89,10 @@ assert.equal(context.invoke('ep07:quality:high'),false);
 assert.equal(context.storyMode,true);assert.equal(context.storyPlaying,true);assert.equal(context.liveMode,true);
 assert.deepEqual(setCalls,['auto','low','standard','high','standard','invalid']);
 // Capture restores the actual screen ratio even when encoding throws.
-const captureSource=main.slice(to,main.indexOf('  window.EP01 =',to));
+// The R27 bootstrap yields before publishing the API; isolate the capture
+// helper itself, not the immediately following asynchronous bootstrap step.
+const captureEnd=main.indexOf("  await bootStage('controls'",to);
+const captureSource=main.slice(to,captureEnd>to?captureEnd:main.indexOf('  window.EP01 =',to));
 let ratio=.72;
 const cc={photo:{draw(){assert.equal(ratio,1)}},renderer:{getPixelRatio:()=>ratio,setPixelRatio:n=>ratio=n,render:()=>{},domElement:{toDataURL:()=>{throw Error('capture unavailable')}}},graphicsQuality:{captureRatio:()=>1},updateNativeContact:()=>{},scene:{},camera:{},dirty:false};
 vm.createContext(cc);vm.runInContext(captureSource,cc);
