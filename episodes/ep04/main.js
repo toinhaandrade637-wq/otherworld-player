@@ -512,6 +512,38 @@ function buildNodeMarkers() {
   }
 }
 
+// Keep one malformed procedural primitive from taking down the whole WebGL frame.
+// This runs once after construction, reports the offending object, and removes
+// only the invalid draw call. Valid meshes retain their PBR maps and shadows.
+function sanitizeSceneGeometry() {
+  const invalid = [];
+  world.traverse(object => {
+    const geometry = object.geometry;
+    const position = geometry?.attributes?.position;
+    if (!position) return;
+    const values = position.array;
+    for (let i = 0; i < values.length; i++) {
+      if (!Number.isFinite(values[i])) {
+        object.visible = false;
+        invalid.push(object.name || object.type);
+        return;
+      }
+    }
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    if (!geometry.attributes.uv) {
+      for (const material of materials) {
+        if (!material) continue;
+        material.map = null;
+        material.roughnessMap = null;
+        material.normalMap = null;
+        material.bumpMap = null;
+        material.needsUpdate = true;
+      }
+    }
+  });
+  if (invalid.length) console.warn('EP04 hidden invalid geometry', invalid);
+}
+
 function nearestNode() {
   let best = nodes[0], dist = Infinity;
   for (const n of nodes) { const d = Math.hypot(camera.position.x - n.x, camera.position.z - n.z); if (d < dist) { dist = d; best = n; } }
@@ -661,6 +693,7 @@ const rescueBtn = document.querySelector('#rescueBtn'); rescueBtn.addEventListen
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 buildGround(); buildInterior(); buildLifeTraces(); buildPlayground(); buildCharacters(); buildLights(); buildAtmosphere(); buildNodeMarkers();
+sanitizeSceneGeometry();
 updateRoute(); updateHud();
 window.__ZERO_BELL__ = { scene, camera, nodes, ringBell, broadcast, startGirlRoute, interact, getState: () => ({ gameStatus, bellIndex, broadcastUsed, broadcastRemaining, girlChoosing, finalConfirmed, captured, rescueProgress }) };
 loading.remove(); hud.hidden = false; canvas.focus(); animate();
