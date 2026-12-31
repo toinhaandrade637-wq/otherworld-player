@@ -1,0 +1,37 @@
+{
+  "scope": "actual native static authored cat mesh and DoubleSide opaque classification, actual world/stage and historical fixed material grade stack, controlled canvas/texture metadata, explicit live prerequisite fixture; no present-day GPU or physical cat paw/score acceptance",
+  "sourceHashes": {
+    "src/world.js": "163ad8a48dec08e8e5c3c478ef691e11f378b2cbd3c0246a465fcafc58a790ca",
+    "src/stage-view.js": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6",
+    "src/third-mechanism.js": "e3665d6dfc28a44561ccfe1f36aa8d14ddc8fa72755c93b4f297bdc7750d4dbf",
+    "tests/full-room-live-optics-native.js": "c7eca79960434c10ab12949a797c17bcd9a251e0ef15367b83ceda7a92541667"
+  },
+  "staticCatSource": {
+    "sha256": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+    "vertices": 212806,
+    "triangles": 382505,
+    "doubleSided": true
+  },
+  "actualReflectedRay": {
+    "source": [
+      -7.9,
+      1.9,
+      1.5
+    ],
+    "mirror": [
+      0.9809427355568274,
+      0.025926082457662734,
+      1.494196762920611
+    ],
+    "hit": [
+      1.6349104499261413,
+      0.14761174205294206,
+      1.6973343213973608
+    ]
+  },
+  "negativeWrongAngleRejected": true,
+  "negativeActualOpaqueBlockerRejectedAndLightCleared": true,
+  "controllerOnlyPawProgress": 0.02625,
+  "catStaticMeshUnchanged": true,
+  "scoreUnchanged": true
+}

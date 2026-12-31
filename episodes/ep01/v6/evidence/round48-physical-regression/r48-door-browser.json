@@ -1,0 +1,37 @@
+{
+  "status": "PASS_ACTUAL_R48_HUMAN_DOOR_PARTIAL",
+  "scope": "Ordinary publicly deployed portal, actual real 3D first frame, real user-facing pointer clicks and human-step quick pad only. All XZ coordinates read from HUD rounded to centimetres. No console state writes, injected motion, or formal all-angle door-sweep certification.",
+  "gitCommit": "a14368b0115cb59408cfcbf80479728be599023a",
+  "gitTree": "a2baf5b76f217b2f8d3ba6936d74d4326d75723e",
+  "pagesWorkflow": {"id": 52929524706, "status": "completed", "conclusion": "success"},
+  "portalUrl": "https://toinhaandrade637-wq.github.io/otherworld-player/index.html?v=ep01-r48-20261231#ep01",
+  "childUrl": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r48-20261231",
+  "observedLabel": "R48 · 门扇、人物脚点与道具归还复核",
+  "httpSha256": {
+    "index.html": "ea95c19e885fd2f618e47852a46c930d90b5adac1c3971480c2e5dbf7b646024",
+    "scene-catalog.js": "1c6bd8d8dcd8a990f6f457d66435a7552517e8f1b33495da7dc7a43fcf4da5db",
+    "episodes/ep01/v6/index.html": "40cc7c1814de2c783affb27bc14d4276dc7d02209b7d7da102c0518e7f1744e1",
+    "episodes/ep01/v6/src/entry-door.js": "010dceb93c58da06119c9ed549b2be6f880e1691bf3cadd1327dbb053a89dde4",
+    "episodes/ep01/v6/src/stage-view.js": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6",
+    "episodes/ep01/v6/src/third-mechanism.js": "e3665d6dfc28a44561ccfe1f36aa8d14ddc8fa72755c93b4f297bdc7750d4dbf"
+  },
+  "observations": [
+    {"name":"first-frame","real3d":true,"quality":"标准","dualWalkEntries":true},
+    {"name":"door-camera","label":"东南门 · 门框与入口净空","defaultOpenEnabled":true,"defaultCloseDisabled":true},
+    {"name":"enter-human","eyeHud":"1.55m","xz":[5.15,3.14],"speedHud":"1.35m/s"},
+    {"name":"safe-open","xz":[5.15,3.14],"openButtonDisabled":true,"closeButtonEnabled":true,"actualScreenshot":"Two separate wood leaves open, foyer wall and floor visible through the doorway; no static preview."},
+    {"name":"forward-five","xz":[6.43,3.35]},
+    {"name":"forward-five-more","xz":[7.71,3.57]},
+    {"name":"reject-close-near-observer","xz":[7.71,3.57],"message":"门扇会碰到观察者，请先退开再开合","portalMessage":"当前场景不可执行该操作。","doorRemainsOpen":true,"openButtonDisabled":true,"closeButtonEnabled":true},
+    {"name":"cross-open-threshold-four-forward","xz":[8.74,3.74]},
+    {"name":"return-nine-back","xz":[6.43,3.35]},
+    {"name":"safe-final-close","xz":[6.43,3.35],"openButtonEnabled":true,"closeButtonDisabled":true,"actualScreenshot":"Both wooden door panels visibly closed; meeting central motif and inlay, two recessed dark pull openings; no static preview."}
+  ],
+  "limitations": [
+    "Only actual human exploration path; no actual 3cm door-sweep test.",
+    "No closed-leaf body blocking attempt or complete deep L-foyer route in this browser run.",
+    "No precise continuous leaf-angle/mesh geometry, collision clearance or exact foot/camera/clock assertions.",
+    "No claim of complete material/reference match, gameplay, actor contact, cat collision, or prop-return acceptance.",
+    "Temporary QA browser tab closed at end; no preview or persistent tab."
+  ]
+}

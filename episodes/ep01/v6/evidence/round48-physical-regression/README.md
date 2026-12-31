@@ -20,3 +20,5 @@ Third-chip restoration-only controller restriction: after third chip is loaded, 
 - \`node episodes/ep01/v6/tests/third_live_rules_test.js\`
 - \`node episodes/ep01/v6/tests/third_rules_edge_audit.js\`
 - \`node episodes/ep01/v6/tests/free_order_rules_test.js\`
+
+R48 online follow-up: exact Pages build and six HTTP source SHA-256 values matched the published commit. Actual human explorer opened the door from a safe position, attempted closing in the moving leaf range and was refused, walked through the actual open doorway, returned to a clear position and closed the door with both wood leaves visibly reunited. Rounded HUD observations: see `r48-door-browser.json`. This supplements native both-scale sweep tests; real micro moving-leaf sweep and complete physical game were not verified by the browser sample.

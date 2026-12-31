@@ -883,11 +883,41 @@
           else a[i]=a[i+1]=a[i+2]=rough[k];a[i+3]=255;}g.putImageData(im,0,0);},[mode==='normal'?2:1,mode==='normal'?2:1]);if(mode!=='color')t.colorSpace=T.NoColorSpace;t.needsUpdate=true;return t;}
         return{map:mk('color'),normalMap:mk('normal'),roughnessMap:mk('rough')};
       }
-      // Use metric Cartesian grain for round horizontal faces (no polar
-      // fan), cylindrical wrapping for the tall pedestal/banded wall.
-      function tableFinishUV(o,flat=false){let g=o.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,maxR=0;for(let i=0;i<P.count;i++)maxR=Math.max(maxR,Math.hypot(P.getX(i),P.getZ(i)));
+      // Metric UV charts for turned parts. A continuous vertex shared
+      // between the top and a bevel cannot carry both planar and cylindrical
+      // coordinates: interpolation across those incompatible charts used
+      // to stretch/collapse the lacquer normal map around the rim.
+      function tableFinishUV(o,flat=false){
+        const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,maxR=Array.from({length:P.count},(_,i)=>Math.hypot(P.getX(i),P.getZ(i))).reduce((a,b)=>Math.max(a,b),0);
         const turns=Math.max(1,Math.round(2*PI*maxR/.24));
-        for(let i=0;i<U.count;i++){if(flat||Math.abs(N.getY(i))>.86)U.setXY(i,P.getX(i)/.24+.43,P.getZ(i)/.24+.31);else U.setXY(i,U.getX(i)*turns+.13,P.getY(i)/.24+.23);}U.needsUpdate=true;return o;}
+        if(g.type==='LatheGeometry'&&g.index&&new URLSearchParams(globalThis.location?.search||'').get('tableUV')==='metric'){
+          const profile=g.parameters.points,len=profile.length,arc=[0];
+          for(let j=1;j<len;j++)arc.push(arc[j-1]+Math.hypot(profile[j].x-profile[j-1].x,profile[j].y-profile[j-1].y));
+          // Duplicate only chart boundary vertices; the original triangle
+          // positions, smooth normals, winding and draw count stay intact.
+          const original=g.index.array,positions=[],normals=[],uvs=[],indices=[],lookup=new Map(),
+            a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),cross=new T.Vector3();
+          for(let i=0;i<original.length;i+=3){
+            a.fromBufferAttribute(P,original[i]);b.fromBufferAttribute(P,original[i+1]);c.fromBufferAttribute(P,original[i+2]);
+            cross.subVectors(b,a).cross(c.sub(a));
+            const planar=cross.lengthSq()<1e-20||Math.abs(cross.y)/Math.sqrt(cross.lengthSq())>.70710678;
+            for(let k=0;k<3;k++){const j=original[i+k],key=2*j+Number(planar);let index=lookup.get(key);
+              if(index===undefined){
+                index=positions.length/3;lookup.set(key,index);
+                positions.push(P.getX(j),P.getY(j),P.getZ(j));normals.push(N.getX(j),N.getY(j),N.getZ(j));
+                if(planar)uvs.push(P.getX(j)/.24+.43,P.getZ(j)/.24+.31);
+                else uvs.push(U.getX(j)*turns+.13,arc[j%len]/.24+.23);
+              }
+              indices.push(index);
+            }
+          }
+          g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+          g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeBoundingBox();g.computeBoundingSphere();
+          return o;
+        }
+        // CylinderGeometry already separates cap and wall vertices.
+        for(let i=0;i<U.count;i++){if(flat||Math.abs(N.getY(i))>.86)U.setXY(i,P.getX(i)/.24+.43,P.getZ(i)/.24+.31);else U.setXY(i,U.getX(i)*turns+.13,P.getY(i)/.24+.23);}U.needsUpdate=true;return o;
+      }
       if(tablesCandidate){
       // Reference low orange lacquer table: uninterrupted round top and
       // load-bearing cylindrical pedestal. No jagged AI-generated top.
