@@ -38,7 +38,7 @@ function tintMap(id){
  // triangular UV patch in profile. Keep its fine complexion variation while
  // bringing the low-frequency albedo back toward the cast's measured tone.
  const base=[[222,176,148],[238,188,163],[237,185,164],[219,169,141],[193,142,110],[225,169,130],[224,175,156],[199,148,125]][id]||[224,175,156]
- const atlasMix=id===6?.08:id===0?.40:.58
+ const atlasMix=id===6?.10:id===0?.40:.58
  for(let k=0;k<data.length;k+=4){
   data[k]=Math.round(data[k]*atlasMix+base[0]*(1-atlasMix))
   data[k+1]=Math.round(data[k+1]*atlasMix+base[1]*(1-atlasMix))
@@ -182,7 +182,9 @@ export function addFace(c,head){
  for(const m of [complexionMap,variation,reliefMap]){m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true}
  // Pores and neutral albedo variation preserve skin grain without a planar
  // cheek color boundary.
- skinMat.map=complexionMap
+ // Reintroduce only Xu's softened atlas at low mix for a reversible detail
+ // experiment. Every other cast stays on procedural neutral albedo.
+ skinMat.map=i===6?tintMap(i):complexionMap
  skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00013;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
