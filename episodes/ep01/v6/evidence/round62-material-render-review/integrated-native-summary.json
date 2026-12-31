@@ -1,0 +1,139 @@
+{
+  "scope": "Integrated optional material/render candidate native verification; actual native room geometry, source texture bytes and CPU tables with explicitly stubbed image decode or GL timing where noted. No actual WebGL appearance, frame rate or blackout reproduction. All options default off.",
+  "cat": {
+    "sourceNormalSHA": "955bbed46c9268ed675d495b5ea53cac7bb6bf81e29cfb8ec8825572348e5880",
+    "defaultLoaderSHA": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310",
+    "reconstructedPreCatMainSHA": "8c8dc6287ab68251dd379ee0bd39cb8ce0c36f625c6537c9c4ee293e2b6f20ff",
+    "actualMeshVertices": 212806,
+    "actualPoses": 13,
+    "maximumActualWorldVertexDelta": 0,
+    "onlyChangedMaterialFields": [
+      "normalMap"
+    ],
+    "selectorCases": 15,
+    "negativeCases": [
+      "missing",
+      "truncated",
+      "corrupt",
+      "wrongDimensions",
+      "repeat build",
+      "wrong renderer namespace"
+    ],
+    "actualWorldCounts": {
+      "objects": {
+        "default": 2735,
+        "candidate": 2735
+      },
+      "geometries": {
+        "default": 2471,
+        "candidate": 2471
+      },
+      "materials": {
+        "default": 748,
+        "candidate": 748
+      },
+      "textures": {
+        "default": 126,
+        "candidate": 127
+      },
+      "sources": {
+        "default": 125,
+        "candidate": 126
+      },
+      "skeletons": {
+        "default": 0,
+        "candidate": 0
+      }
+    },
+    "otherCatMaterialScalarsEqual": true,
+    "actualAliases": 0
+  },
+  "door": {
+    "effectiveFrontBackAnisotropyBefore": [
+      2.692703209345363,
+      2.692703209345363
+    ],
+    "effectiveFrontBackAnisotropyAfter": [
+      1.0000010180884744,
+      1.0000021320968262
+    ],
+    "maxFaceBefore": 41.307206386235556,
+    "maxFaceAfter": 1.000003724746584,
+    "physicalGapMetres": 0.003999984264373757,
+    "tileMetres": 2.521348267458798,
+    "geometryChanged": false,
+    "materialChanged": false,
+    "doorRoute": [
+      {
+        "mode": "human",
+        "leaf": 0,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "human",
+        "leaf": 1,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "human",
+        "safeOpenClose": true
+      },
+      {
+        "mode": "micro",
+        "leaf": 0,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "micro",
+        "leaf": 1,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "micro",
+        "safeOpenClose": true
+      }
+    ]
+  },
+  "renderWatch": {
+    "stateGLContextCalls": 0,
+    "actualCPUFiniteLTC": {
+      "LTC_FLOAT_1": {
+        "length": 16384,
+        "finite": 16384
+      },
+      "LTC_FLOAT_2": {
+        "length": 16384,
+        "finite": 16384
+      },
+      "LTC_HALF_1": {
+        "length": 16384,
+        "finite": 16384
+      },
+      "LTC_HALF_2": {
+        "length": 16384,
+        "finite": 16384
+      }
+    },
+    "mockAsyncBoundedPending": 8,
+    "mockRestoredPackBinding": true,
+    "mockNormalCleanup": true,
+    "mockLossCleanup": true,
+    "immutable": true
+  },
+  "existingGameNativeParity": {
+    "keyReceiverDenseFramesSame": 70,
+    "keySourceClock": {
+      "manualSeconds": 28.1309999999998,
+      "actualGameSeconds": 18.08100000000003,
+      "manualGameSeconds": 18.08100000000003,
+      "maxError": 1.0685896612017132e-15
+    },
+    "ruleDemoSourceFrames": 133,
+    "ruleDemoNativePoseHoldGreenExactPrior": true,
+    "ruleDemoGreenFrames": 10
+  }
+}

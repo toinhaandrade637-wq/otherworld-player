@@ -62,7 +62,9 @@
     const el = $('loadText'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
     throw e;
   }
-  const renderTrace=window.EP01RenderDiagnostic.telemetry({renderer,enabled:new URLSearchParams(location.search).get('renderProbe')==='1'});
+  const renderProbeTrace=window.EP01RenderDiagnostic.telemetry({renderer,enabled:new URLSearchParams(location.search).get('renderProbe')==='1'});
+  const rendererWatch=window.EP01RenderWatch.create({renderer,T,mode:window.EP01RenderWatch.select(location.search,renderProbeTrace.enabled)});
+  const renderTrace=window.EP01RenderWatch.combine(renderProbeTrace,rendererWatch);
   renderTrace.mark?.('renderer-created');
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
   const catQuery=new URLSearchParams(location.search);
@@ -73,7 +75,9 @@
   const catGlobalNamespace=catNamespaceParams.length===0||(catNamespaceParams.length===1&&catNamespaceParams[0]==='global160');
   const catMaterialParams=new URLSearchParams(location.search).getAll('catMaterial');
   const catDielectric0=catGlobalNamespace&&catMaterialParams.length===1&&catMaterialParams[0]==='dielectric0';
-  const loadRiggedCat=async()=>await (await import(catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r56-dielectric-review":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat(...(catDielectric0?[{dielectric0:true}]:[]));
+  const catNormalParams=new URLSearchParams(location.search).getAll('catNormal');
+  const catSourceNormal1k=catGlobalNamespace&&catNormalParams.length===1&&catNormalParams[0]==='source1k';
+  const loadRiggedCat=async()=>await (await import(catSourceNormal1k?"./vendor/shortcoat-cat-source-normal-review.js?v=source-normal-vector1k-review-r60":catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r56-dielectric-review":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat(...(catDielectric0?[{dielectric0:true}]:[]));
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -155,7 +159,7 @@
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
   await bootStage('cat-coat','正在配置狸花猫表面与毛发…');
-const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness,globalMaterial:m instanceof T.Material,textureOwnership:Object.fromEntries(Object.entries(m).filter(([,v])=>v?.isTexture).map(([k,v])=>[k,{texture:v instanceof T.Texture,source:v.source instanceof T.Source}]))}));meshes.push({name:o.name,visible,globalObject:o instanceof T.Object3D,globalGeometry:o.geometry instanceof T.BufferGeometry,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed Grab3D domestic short-haired tabby CC0 source mesh",namespaceMode:catGlobalNamespace?"global160":"legacy159",sourceAsset:"grab3d-cat-light.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes};})();
+const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness,globalMaterial:m instanceof T.Material,textureOwnership:Object.fromEntries(Object.entries(m).filter(([,v])=>v?.isTexture).map(([k,v])=>[k,{texture:v instanceof T.Texture,source:v.source instanceof T.Source}]))}));meshes.push({name:o.name,visible,globalObject:o instanceof T.Object3D,globalGeometry:o.geometry instanceof T.BufferGeometry,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed Grab3D domestic short-haired tabby CC0 source mesh",namespaceMode:catGlobalNamespace?"global160":"legacy159",sourceAsset:"grab3d-cat-light.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes,...(catSourceNormal1k?{sourceNormalReview:hooks.catRig?.group?.userData?.sourceNormalReview??null}:{})};})();
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
@@ -174,6 +178,9 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const doorPull=recessedPull?window.EP01DoorRecessedPull?.apply(T,world):null;
   const concealedPivot=doorRevision==='4'&&recessedPull&&doorQuery.get('hinge')==='1'?window.EP01ConcealedPivotDoor?.apply(T,world,{finishes:doorQuery.get('doorFinish')==='1'}):null;
   const doorSeal=doorRevision==='4'&&doorQuery.get('seal')==='1'?window.EP01DoorMeetingSeal?.apply(T,world):null;
+  const doorUVFlags=doorQuery.getAll('doorWoodUV');
+  const doorWoodUV=doorUVFlags.length===1&&doorUVFlags[0]==='metric'?window.EP01DoorRecessedPull?.fitWoodUV(T,world):null;
+
   const finishQuery=new URLSearchParams(location.search);
   await bootStage('materials','正在生成木纹、织物与墙面材质…');
   const finishEnabled=finishQuery.get('finish')!=='0';
@@ -234,7 +241,8 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const firstGlass=window.EP01SofaGlass.mount(T,world,stageView.foil);
   const interior=Residence.fitOut(T,world,stageView,TX);
   const photo=window.EP01Photography.create(T,scene,renderer,camera,world,renderTrace);
-  const renderDiagnostic=window.EP01RenderDiagnostic.create({scene,photo,enabled:finishQuery.get('renderProbe')==='1',onChange:()=>{renderTrace.request?.('mode:'+renderDiagnostic.state().mode);dirty=true;}});
+  if(rendererWatch.enabled)rendererWatch.setContext(()=>{const q=stageView.last();return {sourceTime:q?.t??null,live:!!q?.live,isolatedDemo:q?.ruleDemo?.phase??null};});
+  const renderDiagnostic=window.EP01RenderDiagnostic.create({scene,photo,enabled:finishQuery.get('renderProbe')==='1'||rendererWatch.enabled,onChange:()=>{renderTrace.request?.('mode:'+renderDiagnostic.state().mode);dirty=true;}});
   // Photography calibrates the actual existing point intensity/range. Sync
   // its numeric shade transmission uniforms to the final source, not the
   // old pre-Photography values; no extra lamp or illumination.
@@ -1109,19 +1117,21 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     getSummary: () => game.getSummaryText(),
     getStudioState: studioState,
     graphicsQuality:{set:setGraphicsQuality,state:()=>graphicsQuality.state()},
+    ...(rendererWatch.enabled?{renderWatch:{state:renderDiagnostic.state,report:rendererWatch.report}}:{}),
     ...(renderTrace.enabled?{renderDiagnostic:{state:renderDiagnostic.state,report:renderTrace.report,request:()=>{renderTrace.request('requested');dirty=true;}}}:{}),
     selectStudioCamera,
     setCamera: id => { if (!CAMERAS.some(c => c.id === id)) return false; applyCameraPreset(id); return true; },
     invoke,
     capture: captureFullQuality,
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
-    liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,distantCity,rugArtwork,sofaCloth,renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
+    liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,distantCity,rugArtwork,sofaCloth,...(doorWoodUV?{doorWoodUV}:{}),renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
   window.__OWCapture = { kind: 'ep01', ready:()=>!!window.EP01?.ready, capture: captureFullQuality };
 
   /* ---------- 启动 ---------- */
   buildCams(); buildActions(); initGraphicsQuality(); resize(); refreshUI(); initStory(); initLive();
   if(renderTrace.enabled)window.EP01RenderDiagnostic.mount({document,controls:renderDiagnostic,trace:renderTrace,requestDraw:()=>{renderTrace.request('requested');dirty=true;}});
+  if(rendererWatch.enabled)window.EP01RenderWatch.mount({document,watch:rendererWatch,controls:renderDiagnostic,requestDraw:()=>{dirty=true;}});
   const requested=finishQuery.get('shot');
   if(requested)reviewStation(requested);
   if((requested||innerWidth<1060) && window.self===window.top)document.body.classList.add('collapsed');

@@ -177,3 +177,134 @@
   }
   return Object.freeze({create,telemetry,mount});
 });
+
+/* EP01 explicit first-frame / ongoing renderer watcher. State mode never
+ * queries GL or reads pixels. Async mode queues bounded WebGL2 pixel-pack
+ * copies after the actual HDR/display draw, never gl.finish or waits.
+ * No render, target, texture, shader, camera, light or gameplay change. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=Object.freeze({...module.exports,watch:api});else root.EP01RenderWatch=api;})(globalThis,function(){
+'use strict';
+function select(query,probeEnabled=false){const q=new URLSearchParams(query),v=q.getAll('renderWatch');return !probeEnabled&&v.length===1&&['state','async'].includes(v[0])?v[0]:null;}
+const half=x=>{const sign=x&32768?-1:1,exp=(x>>10)&31,m=x&1023;return exp===31?(m?NaN:sign*Infinity):sign*(exp===0?2**-14*m/1024:2**(exp-15)*(1+m/1024));};
+const grid=Object.freeze([.1,.3,.5,.7,.9].flatMap(y=>[.1,.3,.5,.7,.9].map(x=>[x,y]))),names=['floor12cmBoards','rearConcretePanel','consoleTop','sofaUpholsteryBase','orangeTablePaintedSolidTop','eastDoorLeafWood','glazedCeilingPanel','linenCurtainVolume'];
+function create({renderer,T,mode=null,now=()=>performance.now(),host=globalThis}={}){
+ if(!['state','async'].includes(mode))return Object.freeze({enabled:false});
+ const asyncMode=mode==='async';let gl=null;try{if(asyncMode&&renderer.capabilities?.isWebGL2)gl=renderer.getContext?.();}catch(_){}
+ const canAsync=!!gl&&['createBuffer','bindBuffer','bufferData','readPixels','fenceSync','clientWaitSync','getBufferSubData','deleteBuffer','deleteSync','getParameter','checkFramebufferStatus','isContextLost'].every(k=>typeof gl[k]==='function')&&typeof gl.PIXEL_PACK_BUFFER==='number'&&typeof gl.SYNC_GPU_COMMANDS_COMPLETE==='number';
+ const first=[],recent=[],events=[],pending=[],textureCache=new WeakMap(),maskCache=new WeakMap();
+ let selected=null,active=null,serial=0,generation=0,lost=false,disposed=false,context=()=>null,dropped=0;
+ const event=(type,extra={})=>{events.push({type,at:now(),generation,...extra});if(events.length>32)events.shift();};
+ function release(p,contextLost=false){if(!contextLost&&canAsync){try{if(p.sync)gl.deleteSync(p.sync);}catch(_){}try{if(p.buffer)gl.deleteBuffer(p.buffer);}catch(_){}}}
+ function lostContext(){if(lost)return;lost=true;generation++;event('contextlost');for(const p of pending){p.pass.status='context-lost';release(p,true);}pending.length=0;}
+ function restoredContext(){lost=false;selected=null;event('contextrestored');}
+ function dispose(){if(disposed)return;disposed=true;for(const p of pending){p.pass.status='disposed';release(p,lost||!!(gl&&gl.isContextLost()));}pending.length=0;renderer.domElement?.removeEventListener?.('webglcontextlost',lostContext);renderer.domElement?.removeEventListener?.('webglcontextrestored',restoredContext);host.removeEventListener?.('pagehide',dispose);}
+ renderer.domElement?.addEventListener?.('webglcontextlost',lostContext);renderer.domElement?.addEventListener?.('webglcontextrestored',restoredContext);host.addEventListener?.('pagehide',dispose);
+ function numeric(x){return Number.isFinite(x)?x:null;}
+ function info(){const r=renderer.info||{},p=r.programs||[];return{memory:{...(r.memory||{})},render:{...(r.render||{})},programs:p.map(x=>({id:x.id,name:x.name,usedTimes:x.usedTimes,runnable:x.diagnostics?.runnable??null})),badPrograms:p.filter(x=>x.diagnostics?.runnable===false).map(x=>({id:x.id,name:x.name,programLog:String(x.diagnostics?.programLog||'').slice(0,400)}))};}
+ function texture(t,scan=false){
+  if(!t)return null;const im=t.image,s=t.source,row={uuid:t.uuid,id:t.id,name:t.name,type:t.type,mapping:t.mapping,colorSpace:t.colorSpace,version:t.version,sourceVersion:s?.version,renderTarget:!!t.isRenderTargetTexture,dataTexture:!!t.isDataTexture,width:im?.width??null,height:im?.height??null};
+  if(scan&&im?.data){const a=im.data,old=textureCache.get(t),key=[a,s?.version,t.version];if(old&&old.key.every((v,i)=>v===key[i]))row.cpu=old.data;else{
+   let finite=0,min=Infinity,max=-Infinity,hash=2166136261;const isHalf=t.type===T?.HalfFloatType;
+   for(let i=0;i<a.length;i++){const x=isHalf?half(a[i]):a[i];if(Number.isFinite(x)){finite++;min=Math.min(min,x);max=Math.max(max,x);}}
+   const bytes=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);for(let i=0;i<bytes.length;i++)hash=Math.imul(hash^bytes[i],16777619);
+   row.cpu={length:a.length,finite,min:numeric(min),max:numeric(max),byteFNV:(hash>>>0).toString(16)};textureCache.set(t,{key,data:row.cpu});
+  }}return row;
+ }
+ function mask(o){const a=o.geometry?.attributes?.ep01LightVis,pos=o.geometry?.attributes?.position;if(!a)return{present:false};const old=maskCache.get(a);if(old&&old.version===a.version)return old.row;
+  let nonfinite=0,ranges=[[Infinity,-Infinity],[Infinity,-Infinity],[Infinity,-Infinity]];for(let i=0;i<a.array.length;i++){const x=a.array[i];if(!Number.isFinite(x)){nonfinite++;continue;}let r=ranges[i%3];r[0]=Math.min(r[0],x);r[1]=Math.max(r[1],x);}
+  const row={present:true,version:a.version,count:a.count,positionCount:pos?.count,nonfinite,ranges:ranges.map(r=>r.map(numeric))};maskCache.set(a,{version:a.version,row});return row;
+ }
+ function sceneState(scene){if(!selected){selected={};for(const n of names){const o=scene.getObjectByName(n);if(o?.isMesh)selected[n]=o;}}
+  const materials={};for(const [n,o] of Object.entries(selected)){const m=Array.isArray(o.material)?o.material:[o.material];materials[n]={mesh:o.name,uuid:o.uuid,geometry:o.geometry?.uuid,visible:o.visible,mask:mask(o),values:m.filter(Boolean).map(x=>({name:x.name,uuid:x.uuid,version:x.version,type:x.type,grade3Mask:!!x.userData?.ep01Grade3Mask,color:x.color?.toArray(),roughness:numeric(x.roughness),metalness:numeric(x.metalness),envMapIntensity:numeric(x.envMapIntensity),normalScale:x.normalScale?.toArray(),maps:Object.fromEntries(['map','normalMap','roughnessMap','metalnessMap','aoMap','envMap'].map(k=>[k,texture(x[k])]))}))};}
+  const ltc={};for(const k of ['LTC_FLOAT_1','LTC_FLOAT_2','LTC_HALF_1','LTC_HALF_2'])ltc[k]=texture(T?.UniformsLib?.[k],true);
+  return {environment:texture(scene.environment),background:scene.background?.isColor?scene.background.toArray():texture(scene.background),ltc,
+   lights:scene.children.filter(o=>o.isLight).map(o=>({name:o.name,uuid:o.uuid,type:o.type,visible:o.visible,intensity:numeric(o.intensity),color:o.color?.toArray(),position:o.position?.toArray(),quaternion:o.quaternion?.toArray(),width:numeric(o.width),height:numeric(o.height),shadow:o.castShadow?{autoUpdate:o.shadow?.autoUpdate,needsUpdate:o.shadow?.needsUpdate,size:o.shadow?.mapSize?.toArray(),allocated:!!o.shadow?.map}:null})),
+   exposure:numeric(renderer.toneMappingExposure),toneMapping:renderer.toneMapping,outputColorSpace:renderer.outputColorSpace,shadow:{enabled:renderer.shadowMap?.enabled,autoUpdate:renderer.shadowMap?.autoUpdate,needsUpdate:renderer.shadowMap?.needsUpdate},materials};
+ }
+ function begin(scene,camera,photo,probeMode){
+  if(disposed)return false;
+  // No GL call, heavy scene scan, render or framebuffer read before the
+  // first actual renderer draw. Context/source snapshot is only metadata.
+  active={id:++serial,at:now(),generation,mode:probeMode,source:context(),camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),fov:camera.fov,near:camera.near,far:camera.far,aspect:camera.aspect,cutaway:!!camera.userData.cutaway},photoDepth:!!photo?.depth,passes:[],sceneRef:scene};
+  return true;
+ }
+ function poll(){
+  if(!canAsync||disposed||lost)return;
+  if(gl.isContextLost()){lostContext();return;}
+  for(let i=pending.length-1;i>=0;i--){const p=pending[i];let prior=null,bound=false;
+   try{const status=gl.clientWaitSync(p.sync,0,0);if(status===gl.TIMEOUT_EXPIRED)continue;if(status!==gl.ALREADY_SIGNALED&&status!==gl.CONDITION_SATISFIED)throw Error('fence wait failed '+status);
+    prior=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,p.buffer);bound=true;
+    const data=new p.Array(p.points.length*p.channels);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,data);
+    const values=p.points.map((xy,i)=>{const k=i*p.channels,raw=[0,1,2].map(j=>data[k+j]),rgb=raw.map(v=>p.kind==='float16'?half(v):p.kind==='uint8'?v/255:v),untouched=Array.from(data.slice(k,k+p.channels)).every(v=>p.kind==='float32'?Number.isNaN(v):v===p.sentinel);return{xy,rgb:rgb.map(numeric),untouched};});
+    const valid=values.filter(v=>!v.untouched&&v.rgb.every(Number.isFinite)),lum=valid.map(v=>v.rgb[0]*.2126+v.rgb[1]*.7152+v.rgb[2]*.0722).sort((a,b)=>a-b);
+    p.pass.status=valid.length===values.length?'ok':'nonfinite-or-unwritten';p.pass.samples=values;p.pass.finitePixels=valid.length;p.pass.luminance=lum.length?{min:lum[0],median:lum[Math.floor(lum.length/2)],max:lum.at(-1)}:null;p.pass.receivedAt=now();
+   }catch(e){p.pass.status='readback-failed';p.pass.error=String(e?.message||e);}
+   finally{if(bound)try{gl.bindBuffer(gl.PIXEL_PACK_BUFFER,prior);}catch(_){}if(p.pass.status!=='pending'){pending.splice(i,1);release(p);}}
+  }
+ }
+ function queue(pass,width,height){
+  if(!canAsync){pass.status='async-unsupported';return;}
+  if(lost||gl.isContextLost()){pass.status='context-lost';return;}
+  // Never stall or evict an in-flight first observed frame. Bounded
+  // pending copies; later busy-frame samples may be explicitly dropped.
+  if(pending.length>=8){pass.status='queue-full';dropped++;return;}
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1){pass.status='invalid-size';return;}
+  let buffer=null,sync=null,prior=null,bound=false;
+  try{
+   const format=gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_FORMAT),type=gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_TYPE),channels=format===gl.RGBA?4:format===gl.RGB?3:0;
+   const kind=type===gl.UNSIGNED_BYTE?'uint8':type===gl.FLOAT?'float32':type===gl.HALF_FLOAT||type===0x8d61?'float16':null;
+   pass.readFormat=format;pass.readType=type;pass.defaultFramebuffer=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING)===null;pass.framebufferStatus=gl.checkFramebufferStatus(gl.READ_FRAMEBUFFER);if(pass.framebufferStatus!==gl.FRAMEBUFFER_COMPLETE){pass.status='incomplete-framebuffer';return;}
+   if(!channels||!kind){pass.status='read-format-unsupported';return;}
+   // Avoid any pack-state changes. Reject an unexpected non-default
+   // caller pack layout rather than resetting renderer state.
+   const align=gl.getParameter(gl.PACK_ALIGNMENT);
+   if(![1,2,4,8].includes(align)||gl.getParameter(gl.PACK_ROW_LENGTH)!==0||gl.getParameter(gl.PACK_SKIP_ROWS)!==0||gl.getParameter(gl.PACK_SKIP_PIXELS)!==0){pass.status='nondefault-pack-layout';return;}
+   const ArrayType=kind==='uint8'?Uint8Array:kind==='float32'?Float32Array:Uint16Array,bytes=ArrayType.BYTES_PER_ELEMENT,stride=channels*bytes;if(stride%align!==0){pass.status='unsupported-pack-alignment';return;}
+   // 1x1 individual reads need no row padding, but each byte offset
+   // must be a multiple of the selected component size.
+   const points=grid.map(([x,y])=>[Math.min(width-1,Math.floor(x*width)),Math.min(height-1,Math.floor(y*height))]);
+   const sentinel=kind==='uint8'?0xa5:kind==='float16'?0x7e00:NaN,initial=new ArrayType(points.length*channels).fill(sentinel);
+   prior=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);buffer=gl.createBuffer();if(!buffer)throw Error('pixel pack buffer unavailable');
+   gl.bindBuffer(gl.PIXEL_PACK_BUFFER,buffer);bound=true;gl.bufferData(gl.PIXEL_PACK_BUFFER,initial,gl.STREAM_READ);
+   for(let i=0;i<points.length;i++)gl.readPixels(points[i][0],points[i][1],1,1,format,type,i*stride);
+   sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);if(!sync)throw Error('pixel fence unavailable');
+   pass.status='pending';pass.kind=kind;pass.points=points.length;pending.push({pass,buffer,sync,points,channels,kind,Array:ArrayType,sentinel});buffer=sync=null;
+  }catch(e){pass.status='queue-failed';pass.error=String(e?.message||e);}
+  finally{if(bound)try{gl.bindBuffer(gl.PIXEL_PACK_BUFFER,prior);}catch(_){}if(buffer||sync)release({buffer,sync});}
+ }
+ function pixels(stage,width,height){if(!active||disposed)return;const scene=active.sceneRef,pass={stage,width,height,at:now(),info:info(),status:asyncMode?'not-queued':'state-only'};
+  // HDR callback runs before Photography restores temporary local light
+  // visibility; report the actual pass state separate from final scene.
+  if(stage==='linear-hdr'||stage==='direct-display'){pass.actualLights=scene.children.filter(o=>o.isLight).map(o=>({name:o.name,uuid:o.uuid,visible:o.visible,intensity:numeric(o.intensity),shadowAllocated:!!o.shadow?.map}));pass.environment=texture(scene.environment);}
+active.passes.push(pass);if(asyncMode)queue(pass,width,height);}
+ function finish(error=null){
+  if(!active)return;const f=active;active=null;
+  // Capture actual current CPU scene/texture/lighting state only after
+  // the draw. This includes first bad render or draw exception.
+  f.error=error?String(error?.message||error):null;f.finishedAt=now();try{f.scene=sceneState(f.sceneRef);}catch(e){f.scene={error:String(e?.message||e)};}delete f.sceneRef;
+  if(first.length<8)first.push(f);else{recent.push(f);if(recent.length>24)recent.shift();}
+  // Fence polling is nonblocking and only performed after a real draw,
+  // or when the operator explicitly reads the existing receipt.
+  if(asyncMode)poll();
+ }
+ function report(){if(asyncMode)poll();return{scope:'opt-in post-draw state and sparse actual pass receipt; no auto failure, realtime/FPS or full-image assertion',mode,asyncSupported:canAsync,contextGeneration:generation,contextLost:lost,contextEvents:events.slice(),pending:pending.length,dropped,first:first.slice(),recent:recent.slice()};}
+ return Object.freeze({enabled:true,mode,begin,pixels,finish,report,setContext:fn=>{context=fn;},dispose,noteError:(where,e)=>event('watch-error',{where,message:String(e?.message||e)})});
+}
+function combine(probe,watch){
+ if(!watch.enabled)return probe;
+ const call=(where,args)=>{try{watch[where](...args);}catch(e){watch.noteError(where,e);}};return Object.freeze({...probe,begin(...args){probe.begin?.(...args);call('begin',args);},pixels(...args){probe.pixels?.(...args);call('pixels',args);},finish(...args){probe.finish?.(...args);call('finish',args);}});
+}
+function mount({document,watch,controls,requestDraw}){
+ if(!watch.enabled)return null;const panel=document.getElementById('panel');if(!panel)return null;
+ const section=document.createElement('details'),title=document.createElement('summary'),result=document.createElement('pre'),read=document.createElement('button');
+ section.id='renderWatchControls';title.textContent='渲染监视（只读观察／单因素排查）';section.append(title);read.className='act-btn';read.type='button';read.textContent='读取已发生帧（不重绘）';
+ const refresh=()=>{result.textContent=JSON.stringify(watch.report(),null,2);};read.addEventListener('click',refresh);section.append(read);
+ // Explicit single-factor changes use the already reversible diagnostic
+ // mode controller. Initial state is baseline; no hidden extra draw.
+ const buttons=new Map(),update=()=>{for(const item of controls.group().items){const b=buttons.get(item.id);b.disabled=item.disabled;b.setAttribute('aria-pressed',String(item.active));}};
+ for(const item of controls.group().items){const b=document.createElement('button');b.className='act-btn';b.type='button';b.textContent=item.label;b.addEventListener('click',()=>{if(controls.set(item.id.slice('ep01:renderProbe:'.length)))update();});section.append(b);buttons.set(item.id,b);}
+ const redraw=document.createElement('button');redraw.className='act-btn';redraw.type='button';redraw.textContent='明确重绘同机位';redraw.addEventListener('click',requestDraw);section.append(redraw);
+ result.style.whiteSpace='pre-wrap';result.style.fontSize='10px';result.style.maxHeight='28vh';result.style.overflow='auto';result.setAttribute('aria-label','已发生真实渲染帧观察');section.append(result);panel.prepend(section);update();return section;
+}
+return Object.freeze({select,create,combine,mount});
+});

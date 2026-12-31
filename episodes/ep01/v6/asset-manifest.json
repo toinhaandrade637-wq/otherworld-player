@@ -25,6 +25,11 @@
     "sha256": "72a10710520e08f23075c798f6b3764bac3526d69a3f885636fcab3eed23b3dc"
   },
   {
+    "path": "assets/models/cat-source-normal-1k.png",
+    "bytes": 1421358,
+    "sha256": "955bbed46c9268ed675d495b5ea53cac7bb6bf81e29cfb8ec8825572348e5880"
+  },
+  {
     "path": "assets/models/desk-details.js",
     "bytes": 266785,
     "sha256": "26955cd6a57a9e0a838b5ce9dc8eceeaa6e0e21765439f9531d8d4e978b9c845"
@@ -655,6 +660,11 @@
     "sha256": "d34dda18cc6a0b9e0be7f2d73d0f47da7625103aa17e06562c807133fee8bce6"
   },
   {
+    "path": "licenses/CAT-SOURCE-NORMAL-1K-PROVENANCE.md",
+    "bytes": 3747,
+    "sha256": "e4a6143aaab8600a21c82f977f4498fc03d1e83b3632b5621fe31011faa872a6"
+  },
+  {
     "path": "licenses/CAT-V33-DERIVED-FILELIST.json",
     "bytes": 2777,
     "sha256": "3c3bd355c69c1e4aa608e90defc43d6b070d9c587582d8d8b6775bb81dee8433"
@@ -668,6 +678,16 @@
     "path": "licenses/CAT-V35-PROVENANCE.md",
     "bytes": 2226,
     "sha256": "95dc9c05f29f36c039aa7f77e45d70052686a0b73d09c92e430b2a1780aeb477"
+  },
+  {
+    "path": "licenses/GRAB3D-TABBY-CAT-CC0-LICENSE.txt",
+    "bytes": 665,
+    "sha256": "a15412842aa03ed7746551767e80808a9303edbbca02a06cfbcf354dfbd0ad27"
+  },
+  {
+    "path": "licenses/GRAB3D-TABBY-CAT-SOURCE-MANIFEST.json",
+    "bytes": 1056,
+    "sha256": "c4c6fd5d101ee86d4b5165162f0c9686dc12fb66086867b7f54fca0eb99ee4c9"
   },
   {
     "path": "licenses/Three-MIT.txt",
@@ -731,8 +751,8 @@
   },
   {
     "path": "src/door-recessed-pulls.js",
-    "bytes": 4531,
-    "sha256": "8f2fc939cf4dc538209327dac19cb0c78018a9b02bcca04c414a382684495929"
+    "bytes": 8268,
+    "sha256": "fae33fb12b1de0df26a4dbb994e0e83f6cff8db6526854f3e2e746b01ff521c8"
   },
   {
     "path": "src/entry-door.js",
@@ -776,8 +796,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 96940,
-    "sha256": "8ca53cfc51ced6fbdbe25119e8ed32dac5f91f890d0152197c50eb3be8eed67a"
+    "bytes": 98222,
+    "sha256": "eb16bb6167e0e9cce3990b0ebd9faecb40cd9776be2e21687f42757872668131"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -876,8 +896,8 @@
   },
   {
     "path": "src/render-diagnostic.js",
-    "bytes": 13715,
-    "sha256": "499f22de11a60f48a18d4fcd15b8f568a95d413b262c0c080977abe1bb9ba3e3"
+    "bytes": 29778,
+    "sha256": "cb68d596420b80bba89dc75c718119a716db7547fd9aad60ec7a9ee91f6c13ed"
   },
   {
     "path": "src/residence.js",
@@ -1018,6 +1038,11 @@
     "path": "src/vendor/shortcoat-cat-global-static.js",
     "bytes": 5053,
     "sha256": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310"
+  },
+  {
+    "path": "src/vendor/shortcoat-cat-source-normal-review.js",
+    "bytes": 4062,
+    "sha256": "f227584d65e66b5ee29e186d5cfdd4de3d80efdca63b7dcb47a0f8c22a15226e"
   },
   {
     "path": "src/vendor/shortcoat-cat.js",
