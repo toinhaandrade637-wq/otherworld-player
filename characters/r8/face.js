@@ -198,7 +198,7 @@ export function addFace(c,head){
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
   const cheek=cheekRadius(i,y,herm(1)+jawWidth(i,y))
-  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):i===1?.955-.045*sat((-y-8)/84):i===2?.96-.04*sat((-y-8)/84):i===3?.97-.03*sat((-y-8)/84):1
+  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):i===1?.92-.04*sat((-y-8)/84):i===2?.94-.035*sat((-y-8)/84):i===3?.95-.03*sat((-y-8)/84):1
   return [cheek*narrow,herm(2),herm(3)]
  }
  const my=ny-33-(i===3?2:0)
@@ -237,8 +237,8 @@ export function addFace(c,head){
   // nose bridge on a neutral expression. Add a restrained, front-only tissue
   // volume so the bridge and alar wings remain readable at 0/45 degrees
   // while the 90-degree silhouette stays governed by the fitted profile.
-  const noseVolume=((i===1||i===2)?4.15:i===6?2.20:3.0)*ga(x/10.5)*ga((y-ny)/16)
-    +((i===1||i===2)?1.62:i===6?1.0:1.35)*ga((abs(x)-10.2)/5.2)*ga((y-ny+1)/8)
+  const noseVolume=((i===1||i===2)?5.0:i===6?2.65:3.8)*ga(x/10.5)*ga((y-ny)/16)
+    +((i===1||i===2)?1.82:i===6?1.12:1.52)*ga((abs(x)-10.2)/5.2)*ga((y-ny+1)/8)
   return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+identity.z+(relief(x,y)+cheekPad(i,x,y)+noseVolume)*faceWeight
  }
 
@@ -286,7 +286,7 @@ export function addFace(c,head){
   ior:1.42,specularIntensity:.30,sheen:.08,sheenRoughness:.48
  })
  lipMat.sheenColor?.setRGB(.56,.12,.13)
- const lipTone=C(f?0x9a5960:0x955257),lipShadow=C(f?0x714047:0x683239)
+ const lipTone=C(f?0xa15f67:0x9f595f),lipShadow=C(f?0x743d45:0x6d353d)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
@@ -294,7 +294,7 @@ export function addFace(c,head){
   const centre=lipCentre(t),thickness=upper?2.75:3.15
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+(i===1||i===2||i===6?1.02:.72)+.48*sin(PI*v)*edge
+  const z=surface(x,y)+(i===1||i===2||i===6?1.35:.92)+.52*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -305,17 +305,17 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityAt(x0,y).x
-  return [x,y,surface(x,y)+((i===1||i===2||i===6)?1.14:.70)]
+  return [x,y,surface(x,y)+((i===1||i===2||i===6)?1.45:.88)]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
  const nostril=mat('鼻孔 · 湿润阴影',.40)
- const nostrilTone=C(f?0x71434b:0x43272a)
+ const nostrilTone=C(f?0x86565c:0x43272a)
  // The fitted female albedo already carries a soft alar occlusion. A second
  // dark insert made the nostrils read as two painted bars in the frontal view,
  // so retain the geometric opening only on the casts that need the extra
  // depth cue.
- if(!f||i===1||i===2||i===3||i===4||i===7)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
+ for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
   const q=u*2-1,nx=f?8.9:9.5,nw=f?1.85:3.15,x=side*(nx+q*nw),y=ny-2.4+(v-.5)*(f?1.75:2.45)
   const z=surface(x,y)+(f?1.12:.43)+.24*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
