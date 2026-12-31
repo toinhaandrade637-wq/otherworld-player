@@ -63,8 +63,8 @@ const prop=[
  // which made the neutral bind pose read as a doll smile. Keep the nasal
  // bridge and eye line intact while returning the vermilion to a quieter,
  // adult proportion.
- [-1, 1.2,30.2,.35,8.9,1.02,-34.0,21.2,.45,.9,18.5],
- [-5, 1,31.3,1.25,10.4,.97,-31,21.2,1.5,1.6,18],
+ [-1, 1.2,30.2,.35,10.1,1.02,-34.0,21.2,.45,.9,18.5],
+ [-5, 1,31.3,1.25,10.9,.97,-31,21.2,1.5,1.6,18],
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
  // Ji Heng has a tighter lower face and a clear brow line in his identity
@@ -221,7 +221,7 @@ export function addFace(c,head){
   const p=max(0,1-t*t),lip=2.35*p*(ga((y-py-2.4)/4.3)+1.21*ga((y-py+3.5)/4.8)-.46*ga((y-py)/1.05))
   const q=b/14.3,k=max(0,1-q*q),lid=y-q*tilt
   const eye=3.54*ga(b/10.3)*ga(lid/8.7)+k*(.58*ga((lid-ap*.52*k)/1.8)+.32*ga((lid+ap*.42*k)/1.94)-.37*ga((lid-ap*.62*k-1.8)/1.28))
-  const featureVolume=(i===1||i===2||i===6)?1.16:1
+  const featureVolume=(i===1||i===2)?1.38:i===6?1.22:(i===3||i===4||i===5||i===7)?1.12:1
   return brow*.88+socket*.91+cheek+lip+eye+ns*(featureVolume*bridge+tip+featureVolume*wing+(i===4?1.1:0)*ga((a-12)/6)*ga(ay/10))+muzzle+chin
    +.61*ga((a-4.2)/2.9)*ga((y-my-12)/7)-(i===6?1.28:.81)*ga((a-18+ay*.41)/7)*ga((ay+15)/14)
    -.6*sin(x/28)*ga((y+18)/33)
@@ -237,8 +237,8 @@ export function addFace(c,head){
   // nose bridge on a neutral expression. Add a restrained, front-only tissue
   // volume so the bridge and alar wings remain readable at 0/45 degrees
   // while the 90-degree silhouette stays governed by the fitted profile.
-  const noseVolume=(i===6?1.65:2.25)*ga(x/10.5)*ga((y-ny)/16)
-    +(i===6?.72:1.05)*ga((abs(x)-10.2)/5.2)*ga((y-ny+1)/8)
+  const noseVolume=((i===1||i===2)?4.15:i===6?2.20:3.0)*ga(x/10.5)*ga((y-ny)/16)
+    +((i===1||i===2)?1.62:i===6?1.0:1.35)*ga((abs(x)-10.2)/5.2)*ga((y-ny+1)/8)
   return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+identity.z+(relief(x,y)+cheekPad(i,x,y)+noseVolume)*faceWeight
  }
 
@@ -286,7 +286,7 @@ export function addFace(c,head){
   ior:1.42,specularIntensity:.30,sheen:.08,sheenRoughness:.48
  })
  lipMat.sheenColor?.setRGB(.56,.12,.13)
- const lipTone=C(f?0x8f5359:0x955257),lipShadow=C(f?0x6b3b40:0x683239)
+ const lipTone=C(f?0x9a5960:0x955257),lipShadow=C(f?0x714047:0x683239)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
@@ -294,7 +294,7 @@ export function addFace(c,head){
   const centre=lipCentre(t),thickness=upper?2.75:3.15
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+.42+.34*sin(PI*v)*edge
+  const z=surface(x,y)+(i===1||i===2||i===6?1.02:.72)+.48*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -305,19 +305,19 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityAt(x0,y).x
-  return [x,y,surface(x,y)+((i===1||i===2||i===6)?.66:.45)]
+  return [x,y,surface(x,y)+((i===1||i===2||i===6)?1.14:.70)]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
  const nostril=mat('鼻孔 · 湿润阴影',.40)
- const nostrilTone=C(0x43272a)
+ const nostrilTone=C(f?0x71434b:0x43272a)
  // The fitted female albedo already carries a soft alar occlusion. A second
  // dark insert made the nostrils read as two painted bars in the frontal view,
  // so retain the geometric opening only on the casts that need the extra
  // depth cue.
- if(!f)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
-  const q=u*2-1,x=side*(9.5+q*3.15),y=ny-2.4+(v-.5)*2.45
-  const z=surface(x,y)+.43+.18*sin(PI*v)*(1-q*q)
+ if(!f||i===1||i===2||i===3||i===4||i===7)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
+  const q=u*2-1,nx=f?8.9:9.5,nw=f?1.85:3.15,x=side*(nx+q*nw),y=ny-2.4+(v-.5)*(f?1.75:2.45)
+  const z=surface(x,y)+(f?1.12:.43)+.24*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
   return [x,y,z,nostrilTone.clone().multiplyScalar((.56+.22*v)*edge)]
  },side<0)
