@@ -44,7 +44,6 @@ def main():
         "errors": {},
     }
     gl_error = 0
-    browser = None
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(
@@ -90,8 +89,7 @@ def main():
     except Exception as error:
         report["errors"]["harness"] = str(error)
     finally:
-        if browser is not None:
-            browser.close()
+        # sync_playwright owns browser shutdown when its context exits.
         server.shutdown()
 
     report["errors"]["page"] = page_errors
