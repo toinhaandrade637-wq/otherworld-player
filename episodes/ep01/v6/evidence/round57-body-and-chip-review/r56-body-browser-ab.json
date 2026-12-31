@@ -1,0 +1,76 @@
+{
+  "release": {
+    "commit": "bc906d4fd074abb7dff7904a23bc4c7b0452735d",
+    "tree": "f084d385e878ff6621da8248fc32cf53cedb712e",
+    "pages_workflow": 52941338483,
+    "status": "completed/success"
+  },
+  "http_sha256_equal_local": {
+    "index.html": "8a56f753a4ae81fa0d4c146ae3656ba56c18dbb20c10134eb641ea9daf082f28",
+    "scene-catalog.js": "97f6dc40f3c3fc81d8a612022bf7e82383e5e15d7f4c395bc70b646baa205342",
+    "episodes/ep01/v6/index.html": "da17fc843f86c2d79e49fc4e0dccf506438dd017817bfd58046de0791d4d3003",
+    "episodes/ep01/v6/src/layout.js": "ce563b2b46c71596a065a48461df049133c9b00d6f6708ae48f89b29ebc73546",
+    "episodes/ep01/v6/src/main.js": "7cfd3adb4db42293bcedfc42519a6db7e924ca45f699c9179f3a3c634e12da31",
+    "episodes/ep01/v6/src/vendor/shortcoat-cat-global-static.js": "422fb2abb9184ab19174da664338e2b880349892993aab9d43c361c76ad0e78f"
+  },
+  "method": "Real cloud browser one tab B-first A-second, ordinary native direct child. After both first frames (dust t=-21, standard) click 猫的近景 to seek t0, then 全部机位与步行漫游 and 狸花猫 · 身体与毛纹检查. Both actual cat_body t0, standard, 1363×936 CSS, default lights, no probe, no live action or clock animation. Candidate intentionally changes camera; not same-camera material A/B.",
+  "candidate": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r56-20261231&catBody=front48",
+    "source_camera": {
+      "pos": [
+        1.52,
+        0.461,
+        2.873
+      ],
+      "target": [
+        1.175,
+        0.305,
+        1.68
+      ],
+      "fov": 48,
+      "near": 0.045
+    },
+    "actual": {
+      "active": "cat_body",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Entire dark tabby short coat body, complete head/ears, both eyes, four paws distinguishable, complete raised tail, stripes coherent. Floor, cup and nearby chair create useful relative scale. No optical crop or furniture obscuring cat. Remaining model/texture looks synthetic and paws pale, does not certify support or motion."
+    },
+    "overview": {
+      "active": "overview",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Normal entire room, static cat and furniture. No global black."
+    }
+  },
+  "control": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r56-20261231",
+    "source_camera": {
+      "pos": [
+        0.6,
+        0.35,
+        1.84
+      ],
+      "target": [
+        1.22,
+        0.18,
+        1.69
+      ],
+      "fov": 54
+    },
+    "actual": {
+      "active": "cat_body",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Most head and upright tail tip cropped at top; near torso and forelegs dominate. Rear far paw partly occluded by other leg/torso. Useful coat detail but not whole-body review."
+    },
+    "overview": {
+      "active": "overview",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Normal room and same static cat pose. Cabinet wood visibly darker than B overview (frame/light history not controlled); do not claim pixel equality."
+    }
+  },
+  "recommendation": "Promote front48 as scoped whole-body inspection camera default, preserve old detail view if useful. Candidate visibly resolves cropping and gives relative scale. Both candidate and default startup load with R56 loader. No runtime CPU/GPU/memory or FPS measurement; native equivalence not a measured browser speed claim.",
+  "limitations": "No dynamic gait, contact/physics, narrow viewport, live game, full QA, or final photoreal. Both loads briefly timed out during progressing initialization and recovered same tab; no repeat navigation after results. Browser closed."
+}

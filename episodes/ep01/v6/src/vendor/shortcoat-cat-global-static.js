@@ -38,12 +38,21 @@ async function fetchAuthoredCat(){
   return {bytes,source:'grab3d-cat-light.glb',sha256:manifest.sha256};
 }
 
-export async function loadCat(){
+export async function loadCat({dielectric0=false}={}){
   const authored=await fetchAuthoredCat();
   if(authored.sha256!=='8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09')throw Error('Static global namespace candidate requires exact R46 authored source');
   const glbBuffer=asArrayBuffer(authored.bytes,true);
   const gltf=await new GLTFLoader().parseAsync(glbBuffer,'assets/models/');
   const ownedScene=rewrapStaticR46(globalThis.THREE,gltf);
+  if(dielectric0===true){
+    // Actual authored skin/fur/eye is a dielectric. Preserve both original
+    // decoded image sources, shared metallic-roughness texture and all
+    // roughness/color values. Only zero the metallic scalar on the owned
+    // global material; no texture editing, no procedural normal or gloss.
+    const Three=globalThis.THREE,m=ownedScene.children[0]?.material;
+    if(!(m instanceof Three.MeshStandardMaterial)||m.metalness!==1||m.roughness!==1||m.normalMap||m.bumpMap||!(m.map instanceof Three.Texture)||!(m.map.source instanceof Three.Source)||!(m.roughnessMap instanceof Three.Texture)||!(m.roughnessMap.source instanceof Three.Source)||m.metalnessMap!==m.roughnessMap)throw Error('Unrecognized exact static dielectric review material');
+    m.metalness=0;
+  }
   return {build(Three){
     if(Three!==globalThis.THREE)throw Error("Authored cat must use exact renderer global Three namespace");
     const group=new Three.Group();

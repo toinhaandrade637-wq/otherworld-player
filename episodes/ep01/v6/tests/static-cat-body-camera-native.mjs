@@ -1,7 +1,7 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';import path from 'node:path';import vm from 'node:vm';import crypto from 'node:crypto';import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';
 const require=createRequire(import.meta.url),base=path.resolve(process.env.SCENE_ROOT||'episodes/ep01/v6');
 const T=require(path.join(base,'src/three.min.js')),Vendor=await import(pathToFileURL(path.join(base,'src/vendor/three.module.min.js')).href);
-globalThis.window=globalThis;globalThis.self=globalThis;globalThis.THREE=T;globalThis.location={search:'?catBody=front48',hostname:'127.0.0.1'};
+globalThis.window=globalThis;globalThis.self=globalThis;globalThis.THREE=T;globalThis.location={search:'',hostname:'127.0.0.1'};
 const fetch0=globalThis.fetch,images=[];
 globalThis.fetch=async function(input,opts){const s=typeof input==='string'?input:input?.url;if(s?.startsWith('assets/models/')){let p=path.join(base,s),b=fs.readFileSync(p);return new Response(b,{status:200,headers:{'Content-Length':String(b.length)}});}return fetch0(input,opts);};
 globalThis.ProgressEvent=class ProgressEvent{constructor(type,params={}){this.type=type;Object.assign(this,params);}};
@@ -52,7 +52,7 @@ function cameraAudit(t,spec,aspect=16/9){const q=render(t),near=spec.near??(spec
 const round=a=>a.map(x=>Math.round(x*1000)/1000);
 const candidate=L.CAMERAS.find(c=>c.id==='cat_body');assert.deepEqual(candidate,{id:'cat_body',label:'狸花猫 · 身体与毛纹检查',group:'分区',pos:[1.520,.461,2.873],target:[1.175,.305,1.680],fov:48,near:.045});
 const variants=[candidate];
-const ret={scope:'Actual static body front48 exact opt-in layout source and current stage/room native source triangle proof; no GPU',sourceSha:assets.sha256,sourceHashes:Object.fromEntries(['src/layout.js','src/main.js','src/story.js','src/stage-view.js'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f==='src/layout.js'&&process.env.LAYOUT?path.resolve(process.env.LAYOUT):path.join(base,f))).digest('hex')])),candidate,headLandmarks:face,rows:[]};
+const ret={scope:'Actual static body front48 verified default layout source and current stage/room native source triangle proof; no GPU',sourceSha:assets.sha256,sourceHashes:Object.fromEntries(['src/layout.js','src/main.js','src/story.js','src/stage-view.js'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f==='src/layout.js'&&process.env.LAYOUT?path.resolve(process.env.LAYOUT):path.join(base,f))).digest('hex')])),candidate,headLandmarks:face,rows:[]};
 for(const spec of variants)for(let aspect of [16/9,4/3,1,.75,9/16])ret.rows.push({case:spec.id,...cameraAudit(0,spec,aspect)});
 for(const r of ret.rows){assert.equal(r.catVisibleFraction,1);assert.equal(r.headVisibleFraction,1);assert.equal(r.lens.length,0);assert.equal(r.groundConnectedLens.length,0);assert.equal(r.nearPrismCat.length,0);assert.equal(r.roomLens.length,0);assert.equal(r.roomNearPrism.length,0);assert.equal(r.rayGrid.roomBlocked,0);assert(Object.values(r.face).every(v=>!v.roomOccluder));}
 fs.writeFileSync(process.env.OUT||'static-cat-body-camera-native.json',JSON.stringify(ret,null,2));console.log(JSON.stringify(ret.rows.map(x=>({case:x.case,aspect:x.aspect,head:x.headVisibleFraction,cat:x.catVisibleFraction,rayGrid:x.rayGrid,near:x.roomNearPrism,face:Object.fromEntries(Object.entries(x.face).map(([k,v])=>[k,[v.surfaceVisible,v.roomOccluder,Math.abs(v.ndc[0])<=1&&Math.abs(v.ndc[1])<=1]]))})),null,2));

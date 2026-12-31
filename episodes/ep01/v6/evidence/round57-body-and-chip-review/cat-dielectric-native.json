@@ -1,0 +1,785 @@
+{
+  "scope": "R56 exact optional static dielectric scalar0 candidate. Default global static remains identical to legacy source; candidate exact only metalness=0, all 74 other material and54 texture properties, geometry hierarchy lifecycle and every source vertex at13 actual story poses exact; native image decode stub, no GPU or photoreal claim.",
+  "sourceHashes": {
+    "main": "7fcde95c994161ef52c29a6c2b683b09a6b494c88d038faa67697e4291a5d71b",
+    "loader": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310"
+  },
+  "changedMaterialFields": [
+    "metalness"
+  ],
+  "dielectricMaterial": {
+    "_alphaTest": 0,
+    "alphaHash": false,
+    "alphaMap": null,
+    "alphaToCoverage": false,
+    "aoMap": null,
+    "aoMapIntensity": 1,
+    "blendAlpha": 0,
+    "blendColor": [
+      0,
+      0,
+      0
+    ],
+    "blendDst": 205,
+    "blendDstAlpha": null,
+    "blendEquation": 100,
+    "blendEquationAlpha": null,
+    "blendSrc": 204,
+    "blendSrcAlpha": null,
+    "blending": 1,
+    "bumpMap": null,
+    "bumpScale": 1,
+    "clipIntersection": false,
+    "clipShadows": false,
+    "clippingPlanes": null,
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "colorWrite": true,
+    "defines": {
+      "STANDARD": ""
+    },
+    "depthFunc": 3,
+    "depthTest": true,
+    "depthWrite": true,
+    "displacementBias": 0,
+    "displacementMap": null,
+    "displacementScale": 1,
+    "dithering": false,
+    "emissive": [
+      0,
+      0,
+      0
+    ],
+    "emissiveIntensity": 1,
+    "emissiveMap": null,
+    "envMap": null,
+    "envMapIntensity": 1,
+    "flatShading": false,
+    "fog": true,
+    "forceSinglePass": false,
+    "lightMap": null,
+    "lightMapIntensity": 1,
+    "map": {
+      "texture": {
+        "anisotropy": 1,
+        "center": [
+          0,
+          0
+        ],
+        "channel": 0,
+        "colorSpace": "srgb",
+        "flipY": false,
+        "format": 1023,
+        "generateMipmaps": true,
+        "internalFormat": null,
+        "isRenderTargetTexture": false,
+        "magFilter": 1006,
+        "mapping": 300,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrixAutoUpdate": true,
+        "minFilter": 1008,
+        "mipmaps": [],
+        "name": "Image_0",
+        "needsPMREMUpdate": false,
+        "offset": [
+          0,
+          0
+        ],
+        "onUpdate": null,
+        "premultiplyAlpha": false,
+        "repeat": [
+          1,
+          1
+        ],
+        "rotation": 0,
+        "type": 1009,
+        "unpackAlignment": 4,
+        "userData": {
+          "mimeType": "image/jpeg"
+        },
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "source": {
+        "imageSha": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "metalness": 0,
+    "metalnessMap": {
+      "texture": {
+        "anisotropy": 1,
+        "center": [
+          0,
+          0
+        ],
+        "channel": 0,
+        "colorSpace": "",
+        "flipY": false,
+        "format": 1023,
+        "generateMipmaps": true,
+        "internalFormat": null,
+        "isRenderTargetTexture": false,
+        "magFilter": 1006,
+        "mapping": 300,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrixAutoUpdate": true,
+        "minFilter": 1008,
+        "mipmaps": [],
+        "name": "Image_1",
+        "needsPMREMUpdate": false,
+        "offset": [
+          0,
+          0
+        ],
+        "onUpdate": null,
+        "premultiplyAlpha": false,
+        "repeat": [
+          1,
+          1
+        ],
+        "rotation": 0,
+        "type": 1009,
+        "unpackAlignment": 4,
+        "userData": {
+          "mimeType": "image/jpeg"
+        },
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "source": {
+        "imageSha": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "name": "Material_0",
+    "normalMap": null,
+    "normalMapType": 0,
+    "normalScale": [
+      1,
+      -1
+    ],
+    "opacity": 1,
+    "polygonOffset": false,
+    "polygonOffsetFactor": 0,
+    "polygonOffsetUnits": 0,
+    "precision": null,
+    "premultipliedAlpha": false,
+    "roughness": 1,
+    "roughnessMap": {
+      "texture": {
+        "anisotropy": 1,
+        "center": [
+          0,
+          0
+        ],
+        "channel": 0,
+        "colorSpace": "",
+        "flipY": false,
+        "format": 1023,
+        "generateMipmaps": true,
+        "internalFormat": null,
+        "isRenderTargetTexture": false,
+        "magFilter": 1006,
+        "mapping": 300,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrixAutoUpdate": true,
+        "minFilter": 1008,
+        "mipmaps": [],
+        "name": "Image_1",
+        "needsPMREMUpdate": false,
+        "offset": [
+          0,
+          0
+        ],
+        "onUpdate": null,
+        "premultiplyAlpha": false,
+        "repeat": [
+          1,
+          1
+        ],
+        "rotation": 0,
+        "type": 1009,
+        "unpackAlignment": 4,
+        "userData": {
+          "mimeType": "image/jpeg"
+        },
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "source": {
+        "imageSha": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "shadowSide": null,
+    "side": 2,
+    "stencilFail": 7680,
+    "stencilFunc": 519,
+    "stencilFuncMask": 255,
+    "stencilRef": 0,
+    "stencilWrite": false,
+    "stencilWriteMask": 255,
+    "stencilZFail": 7680,
+    "stencilZPass": 7680,
+    "toneMapped": true,
+    "transparent": false,
+    "type": "MeshStandardMaterial",
+    "userData": {},
+    "vertexColors": false,
+    "visible": true,
+    "wireframe": false,
+    "wireframeLinecap": "round",
+    "wireframeLinejoin": "round",
+    "wireframeLinewidth": 1
+  },
+  "sourceSha": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+  "runtime": "160",
+  "vendor": "159",
+  "materialPropertyCount": 75,
+  "texturePropertyCounts": [
+    27,
+    27
+  ],
+  "images": [
+    {
+      "sha256": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+      "bytes": 283962,
+      "width": 1024,
+      "height": 1024,
+      "options": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    },
+    {
+      "sha256": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+      "bytes": 21197,
+      "width": 1024,
+      "height": 1024,
+      "options": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    }
+  ],
+  "foreignResourceStateUnchanged": true,
+  "foreignDisposeEvents": 0,
+  "imageCloseCalls": 0,
+  "foreignSceneDetached": true,
+  "allGlobal": true,
+  "allComparisonsEqual": true,
+  "geometry": {
+    "attrs": {
+      "position": {
+        "arrayType": "Float32Array",
+        "bytes": "7964058d06dba6fdf756b45c58c7a037924d5713ad89bedde032a915994db931",
+        "count": 212806,
+        "itemSize": 3,
+        "normalized": false,
+        "name": "",
+        "usage": 35044,
+        "gpuType": 1015
+      },
+      "normal": {
+        "arrayType": "Float32Array",
+        "bytes": "9494eaef0dfe2eb407b8008edc8b5c74ccf9e1b1fc89f71f6436cba395f99916",
+        "count": 212806,
+        "itemSize": 3,
+        "normalized": false,
+        "name": "",
+        "usage": 35044,
+        "gpuType": 1015
+      },
+      "uv": {
+        "arrayType": "Float32Array",
+        "bytes": "1c916aadff5c98122b1bd405fa76af6fda118a064cccb2bebe1f3cb07d83d30f",
+        "count": 212806,
+        "itemSize": 2,
+        "normalized": false,
+        "name": "",
+        "usage": 35044,
+        "gpuType": 1015
+      }
+    },
+    "index": {
+      "arrayType": "Uint32Array",
+      "bytes": "8a175df13e811f657c4453b1c88920892568174a99763a9e9bf8fd7bffe681f1",
+      "count": 1147515,
+      "itemSize": 1,
+      "normalized": false,
+      "name": "",
+      "usage": 35044,
+      "gpuType": 1015
+    },
+    "drawRange": {
+      "start": 0,
+      "count": null
+    },
+    "groups": [],
+    "name": "",
+    "boundingBox": {
+      "min": [
+        -0.186749666929245,
+        0,
+        -0.2072836309671402
+      ],
+      "max": [
+        0.18673256039619446,
+        0.5000162720680237,
+        0.207302063703537
+      ]
+    },
+    "boundingSphere": {
+      "center": [
+        -0.000008553266525268555,
+        0.25000813603401184,
+        0.000009216368198394775
+      ],
+      "radius": 0.3746286643752528
+    }
+  },
+  "material": {
+    "_alphaTest": 0,
+    "alphaHash": false,
+    "alphaMap": null,
+    "alphaToCoverage": false,
+    "aoMap": null,
+    "aoMapIntensity": 1,
+    "blendAlpha": 0,
+    "blendColor": [
+      0,
+      0,
+      0
+    ],
+    "blendDst": 205,
+    "blendDstAlpha": null,
+    "blendEquation": 100,
+    "blendEquationAlpha": null,
+    "blendSrc": 204,
+    "blendSrcAlpha": null,
+    "blending": 1,
+    "bumpMap": null,
+    "bumpScale": 1,
+    "clipIntersection": false,
+    "clipShadows": false,
+    "clippingPlanes": null,
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "colorWrite": true,
+    "defines": {
+      "STANDARD": ""
+    },
+    "depthFunc": 3,
+    "depthTest": true,
+    "depthWrite": true,
+    "displacementBias": 0,
+    "displacementMap": null,
+    "displacementScale": 1,
+    "dithering": false,
+    "emissive": [
+      0,
+      0,
+      0
+    ],
+    "emissiveIntensity": 1,
+    "emissiveMap": null,
+    "envMap": null,
+    "envMapIntensity": 1,
+    "flatShading": false,
+    "fog": true,
+    "forceSinglePass": false,
+    "lightMap": null,
+    "lightMapIntensity": 1,
+    "map": {
+      "texture": {
+        "anisotropy": 1,
+        "center": [
+          0,
+          0
+        ],
+        "channel": 0,
+        "colorSpace": "srgb",
+        "flipY": false,
+        "format": 1023,
+        "generateMipmaps": true,
+        "internalFormat": null,
+        "isRenderTargetTexture": false,
+        "magFilter": 1006,
+        "mapping": 300,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrixAutoUpdate": true,
+        "minFilter": 1008,
+        "mipmaps": [],
+        "name": "Image_0",
+        "needsPMREMUpdate": false,
+        "offset": [
+          0,
+          0
+        ],
+        "onUpdate": null,
+        "premultiplyAlpha": false,
+        "repeat": [
+          1,
+          1
+        ],
+        "rotation": 0,
+        "type": 1009,
+        "unpackAlignment": 4,
+        "userData": {
+          "mimeType": "image/jpeg"
+        },
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "source": {
+        "imageSha": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "metalness": 1,
+    "metalnessMap": {
+      "texture": {
+        "anisotropy": 1,
+        "center": [
+          0,
+          0
+        ],
+        "channel": 0,
+        "colorSpace": "",
+        "flipY": false,
+        "format": 1023,
+        "generateMipmaps": true,
+        "internalFormat": null,
+        "isRenderTargetTexture": false,
+        "magFilter": 1006,
+        "mapping": 300,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrixAutoUpdate": true,
+        "minFilter": 1008,
+        "mipmaps": [],
+        "name": "Image_1",
+        "needsPMREMUpdate": false,
+        "offset": [
+          0,
+          0
+        ],
+        "onUpdate": null,
+        "premultiplyAlpha": false,
+        "repeat": [
+          1,
+          1
+        ],
+        "rotation": 0,
+        "type": 1009,
+        "unpackAlignment": 4,
+        "userData": {
+          "mimeType": "image/jpeg"
+        },
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "source": {
+        "imageSha": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "name": "Material_0",
+    "normalMap": null,
+    "normalMapType": 0,
+    "normalScale": [
+      1,
+      -1
+    ],
+    "opacity": 1,
+    "polygonOffset": false,
+    "polygonOffsetFactor": 0,
+    "polygonOffsetUnits": 0,
+    "precision": null,
+    "premultipliedAlpha": false,
+    "roughness": 1,
+    "roughnessMap": {
+      "texture": {
+        "anisotropy": 1,
+        "center": [
+          0,
+          0
+        ],
+        "channel": 0,
+        "colorSpace": "",
+        "flipY": false,
+        "format": 1023,
+        "generateMipmaps": true,
+        "internalFormat": null,
+        "isRenderTargetTexture": false,
+        "magFilter": 1006,
+        "mapping": 300,
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "matrixAutoUpdate": true,
+        "minFilter": 1008,
+        "mipmaps": [],
+        "name": "Image_1",
+        "needsPMREMUpdate": false,
+        "offset": [
+          0,
+          0
+        ],
+        "onUpdate": null,
+        "premultiplyAlpha": false,
+        "repeat": [
+          1,
+          1
+        ],
+        "rotation": 0,
+        "type": 1009,
+        "unpackAlignment": 4,
+        "userData": {
+          "mimeType": "image/jpeg"
+        },
+        "wrapS": 1000,
+        "wrapT": 1000
+      },
+      "source": {
+        "imageSha": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    "shadowSide": null,
+    "side": 2,
+    "stencilFail": 7680,
+    "stencilFunc": 519,
+    "stencilFuncMask": 255,
+    "stencilRef": 0,
+    "stencilWrite": false,
+    "stencilWriteMask": 255,
+    "stencilZFail": 7680,
+    "stencilZPass": 7680,
+    "toneMapped": true,
+    "transparent": false,
+    "type": "MeshStandardMaterial",
+    "userData": {},
+    "vertexColors": false,
+    "visible": true,
+    "wireframe": false,
+    "wireframeLinecap": "round",
+    "wireframeLinejoin": "round",
+    "wireframeLinewidth": 1
+  },
+  "gateCases": [
+    {
+      "q": "",
+      "namespace": true,
+      "dielectric": false
+    },
+    {
+      "q": "?catMaterial=dielectric0",
+      "namespace": true,
+      "dielectric": true
+    },
+    {
+      "q": "?catNamespace=global160&catMaterial=dielectric0",
+      "namespace": true,
+      "dielectric": true
+    },
+    {
+      "q": "?catNamespace=legacy159&catMaterial=dielectric0",
+      "namespace": false,
+      "dielectric": false
+    },
+    {
+      "q": "?catNamespace=GLOBAL160&catMaterial=dielectric0",
+      "namespace": false,
+      "dielectric": false
+    },
+    {
+      "q": "?catNamespace=global160&catNamespace=global160&catMaterial=dielectric0",
+      "namespace": false,
+      "dielectric": false
+    },
+    {
+      "q": "?catMaterial=dielectric0&catMaterial=dielectric0",
+      "namespace": true,
+      "dielectric": false
+    },
+    {
+      "q": "?catMaterial=dielectric0&catMaterial=source",
+      "namespace": true,
+      "dielectric": false
+    },
+    {
+      "q": "?catMaterial=Dielectric0",
+      "namespace": true,
+      "dielectric": false
+    },
+    {
+      "q": "?catMaterial=",
+      "namespace": true,
+      "dielectric": false
+    },
+    {
+      "q": "?CatMaterial=dielectric0",
+      "namespace": true,
+      "dielectric": false
+    },
+    {
+      "q": "?catPortrait=front35&catBody=front48&catMaterial=dielectric0",
+      "namespace": true,
+      "dielectric": true
+    },
+    {
+      "q": "?catMaterial=source",
+      "namespace": true,
+      "dielectric": false
+    }
+  ],
+  "negative": [
+    "foreign renderer namespace",
+    "unexpected scene hierarchy",
+    "unexpected attribute/count",
+    "unexpected material type",
+    "corrupt source manifest rejected, no fallback"
+  ],
+  "poses": [
+    {
+      "t": 0,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 35,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 50,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 87,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 88,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 120,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 403,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 480.8,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 495,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 536,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 1390,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 1613,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 1700,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    }
+  ],
+  "maxWorldDelta": 0,
+  "staticDefaultAdapterIdentical": true,
+  "onlyMetalnessChanged": true,
+  "sharedOriginalMRTexture": true
+}

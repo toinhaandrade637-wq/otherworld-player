@@ -106,7 +106,7 @@
 
   const catPortraitFront35=(()=>{try{const values=new URLSearchParams(globalThis.location?.search||'').getAll('catPortrait');return values.length===0||(values.length===1&&values[0]==='front35');}catch{return false;}})();
 
-  const catBodyFront48=(()=>{try{const values=new URLSearchParams(globalThis.location?.search||'').getAll('catBody');return values.length===1&&values[0]==='front48';}catch{return false;}})();
+  const catBodyFront48=(()=>{try{const values=new URLSearchParams(globalThis.location?.search||'').getAll('catBody');return values.length===0||(values.length===1&&values[0]==='front48');}catch{return false;}})();
 
   // 相机预设：pos/target 为米；fov 度；hideCeiling 用于俯视校核。
   const CAMERAS = [
@@ -123,7 +123,7 @@
     // Static authored portrait review default with explicit legacy fallback; preserve
     // legacy camera, all other presets and timeline/scene transforms.
     { id:'cat_portrait',label:'猫 · 胡须与眼神',group:'分区',...(catPortraitFront35?{pos:[1.167,.549,2.454],target:[1.075,.465,1.865],fov:35,near:.045}:{pos:[.854,.32,1.814],target:[1.166,.257,1.662],fov:30}) },
-    // Static authored whole-body framing: exact opt-in for native review.
+    // Static authored whole-body framing: verified default; explicit legacy fallback.
     { id:'cat_body',label:'狸花猫 · 身体与毛纹检查',group:'分区',...(catBodyFront48?{pos:[1.520,.461,2.873],target:[1.175,.305,1.680],fov:48,near:.045}:{pos:[.60,.35,1.84],target:[1.22,.18,1.69],fov:54}) },
     { id: 'window',   label: '窗墙 · 庭院',       group: '总览', pos: [2.8, 1.55, 0.9],  target: [-8.0, 0.9, -1.0], fov: 62 },
     { id: 'console',  label: '装饰柜墙',           group: '分区', pos: [0.3, 1.45, 0.4], target: [-0.2, 1.3, -4.5], fov: 50 },

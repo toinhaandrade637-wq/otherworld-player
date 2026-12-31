@@ -126,7 +126,7 @@
    if(action==='wristPull')return c.probes.hand?.('chen','R')||[c.actors.chen.p[0],F(c.actors.chen.p)+.016,c.actors.chen.p[1]];
    if(action==='laceUnlock')return HOOK.slice();
    if(action==='thirdHold'||action==='thirdPull')return PULL[id];
-   if(action==='takeThird'){let p=this.pos();return[p[0],F(p)+(s.state==='onAxle'?c.support(p):0)+.0025,p[1]]}
+   if(action==='takeThird'){let p=this.pos();return[p[0],(s.state==='dropped'&&s.safety?.plan?s.safety.plan.to[1]:F(p))+(s.state==='onAxle'?c.support(p):0)+.0025,p[1]]}
    if(action==='depositThird')return[A.slot[2][0],F(A.slot[2])+.0018,A.slot[2][1]];
    if(action==='wearShoe')return c.probes.shoeEye?.('cheng','R',false)||[c.actors.cheng.p[0],F(c.actors.cheng.p)+.005,c.actors.cheng.p[1]];
    return null;
@@ -142,7 +142,7 @@
    // Keep actual dropped-shoe recovery available, but never reopen a finished
    // loan, toss or reflection cycle or let a carried chip block shoe recovery.
    if(s.state==='slotted')return c.reject('第三芯已归槽，实体机关及借用道具流程已完成',id,action);
-   const haulingFinished=['onAxle','held','dropped'].includes(s.state);
+   const haulingFinished=['onAxle','held','dropped','returning'].includes(s.state);
    if(haulingFinished&&['loanShoe','loanPad','tossShoe','shineShoe'].includes(action))return c.reject('第三芯已装轴，只能归还或拾回借用鞋，不可重新借鞋、抛鞋或照光',id,action);
    if(action==='takeThird'&&(s.shoe.detached||s.shoe.jiPad))return c.reject('先恢复程希右鞋与纪衡左鞋，再领取第三芯',id,action);
 
@@ -257,7 +257,7 @@
     return c.ok('两人真实接触，进行第'+(s.pulses+1)+'次牵引','third-pull-start',{id,pulse:s.pulses+1})}
    if(action==='returnShoe'){s.drive={id,action,to,target:target.slice(),time:.35};return c.ok('两掌实际同位接触，归还鞋','return-shoe-contact',{id,to})}
    if(action==='wearShoe'){shoe.detached=false;shoe.holder=null;shoe.world=null;shoe.returned=true;delete c.hands[id];return c.ok('程希自己穿回右鞋系好，原鞋模型复位','wear-shoe',{id})}
-   if(action==='takeThird'){if(s.state==='onAxle'&&!c.leaveCargo(3))return c.reject('wrong-axle',id,action);s.state='held';s.owner=id;s.world=target.slice();delete c.hands[id];return c.ok('第三芯实际拾取，尚未计分','chip-pick',{chip:3,id})}
+   if(action==='takeThird'){if(s.state==='onAxle'&&!c.leaveCargo(3))return c.reject('wrong-axle',id,action);s.state='held';s.owner=id;if(s.safety)s.safety=null;s.world=target.slice();delete c.hands[id];return c.ok('第三芯实际拾取，尚未计分','chip-pick',{chip:3,id})}
    if(action==='passThird'){c.transfer={from:id,to,target:target.slice(),remaining:.35,chip:3};return c.ok('第三芯双方实际接触交接','handoff-contact',{chip:3,id,to})}
    if(action==='depositThird'){let slot=this.target(id,action);if(s.owner!==id||!s.world||d(s.world,slot)>.002||!c.probe(id,slot))return c.reject('slot-contact',id,action);c.depositing={id,target:slot,remaining:.30,chip:3};return c.ok('第三芯对准实体槽，保持实触才计分','socket-contact',{chip:3,id})}
   }
@@ -391,7 +391,7 @@
   }
   data(){const s=this.s,c=this.c,p=this.pos();return{...s,p,chipY:F(p)+(s.state==='onAxle'?c.support(p)+.0008:s.state==='hauling'?.0009:0),barb:LOOP_SEAT.slice(),shoe:{...s.shoe},loop:{...s.loop,p:s.loop.p.slice()},hook:{...s.hook},paw:s.paw}}
   belt(){
-   const s=this.s,c=this.c;if(!s.active||s.state==='onAxle'||s.state==='held'||s.state==='slotted'||!s.loop.seated)return null;
+   const s=this.s,c=this.c;if(!s.active||(['onAxle','held','slotted','returning'].includes(s.state)||s.state==='dropped'&&c.probes.chipSafetyPlan)||!s.loop.seated)return null;
    let pts=[c.spool.p.slice(),[1.02,1.612],[1.11,1.643],s.p.slice()];
    if(d(c.spool.p,A.cat)>.16)return null;
    return pts.map((p,i)=>[p[0],p[1],F(p)+(i===0?c.support(p)+.0058:.0011)])

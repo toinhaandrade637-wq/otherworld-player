@@ -771,10 +771,143 @@ function create(T,L,D,world,TX){
   if(lace.visible){const foot=cast.native(actors.chen).footL,shoe=foot.children.find(o=>o.isMesh&&/ shoe$| sandal$/.test(o.name));let f=foot.getWorldPosition(V(0,0,0));if(shoe){shoe.updateWorldMatrix(true,false);shoe.geometry.computeBoundingBox();const b=shoe.geometry.boundingBox;f=V((b.min.x+b.max.x)/2,b.max.y,(b.min.z+b.max.z)*.5).applyMatrix4(shoe.matrixWorld);}hookFinger.updateWorldMatrix(true,false);setLace(f,hookFinger.localToWorld(V(0,-.0048,0))); }
   thirdView?.render(q);returnFit?.render(q);
   directorEvidence?.render(q);pencilSketch?.render(q);assistBelt?.render(q);
+  if(q.live?.chipSafety){const reservations=[];for(let i=0;i<3;i++){
+   const p=q.live.chipSafety[i];if(!p)continue;
+   const motion=q.live.chipSafetyMotion?.[i];
+   const accepted=!motion||chipSafetySwept(i+1,motion.holder,motion.from,p,motion.shape,reservations);
+   chipGroups[i].position.set(...(accepted?p:motion.from));
+   if(accepted&&motion)reservations.push(chipSafetySweptBox(motion.from,p,motion.shape));
+  }}
   if(!q.live){thirdView?.renderDirectorOptics?.(q);if(q.t>=110&&q.t<380&&liveRamp.visible&&hooks.directorFirstReflection){const r=hooks.directorFirstReflection();if(r){foilTab.quaternion.setFromUnitVectors(V(0,1,0),V(...r.normal));glints[0].position.set(...r.hit).add(V(0,.00025,0));glints[0].visible=true;glints[0].scale.setScalar(.35);}}}
  }
+ // Safety return is a rule-authorized relocation, not a gravity drop into the belt.
+ // Sample the native disc's actual dimensions and flat bearing on native floor meshes.
+ function chipSafetyBoxes(i,id,from,to){
+  const disc=chipGroups[i-1],r=.13,near=actor=>{const p=actor.getWorldPosition(V(0,0,0));return p.x>=Math.min(from[0],to[0])-r&&p.x<=Math.max(from[0],to[0])+r&&p.z>=Math.min(from[2],to[2])-r&&p.z<=Math.max(from[2],to[2])+r;};
+  const other=Object.entries(actors).filter(([who,actor])=>who!==id&&actor.visible&&near(actor)).map(([,actor])=>new T.Box3().setFromObject(actor,true));
+  for(const object of [spool,pad,lever,cloth,liveRamp,clothRamp,pocket,cup,thirdView?.ring,...Object.values(shoes).map(s=>s.prop),...chipGroups.filter(c=>c!==disc),...(hooks.robot&&near(hooks.robot)?[hooks.robot]:[])]){
+   if(object?.visible){const box=new T.Box3().setFromObject(object,[cloth,liveRamp,clothRamp].includes(object));if(box.max.x>=Math.min(from[0],to[0])-r&&box.min.x<=Math.max(from[0],to[0])+r&&box.max.z>=Math.min(from[2],to[2])-r&&box.min.z<=Math.max(from[2],to[2])+r)other.push(box);}
+  }
+  return other;
+ }
+ function chipSafetySignature(i,id,from){
+  const nearest=chipSafetyBoxes(i,id,from,from);
+  // Only local actual solids participate. Quantize 2mm so animation noise or
+  // distant actor movement cannot restart an exhausted search each frame.
+  return nearest.map(b=>[...b.min.toArray(),...b.max.toArray()].map(x=>Math.round(x/.002)).join(',')).join(';');
+ }
+ function chipSafetySweptBox(from,to,shape){
+  const r=shape.radius,b=shape.bottom,t=shape.top;
+  return new T.Box3(V(Math.min(from[0],to[0])-r,Math.min(from[1],to[1])+b,Math.min(from[2],to[2])-r),V(Math.max(from[0],to[0])+r,Math.max(from[1],to[1])+t,Math.max(from[2],to[2])+r));
+ }
+ function chipSafetyStaticClear(from,to,r){
+  const S=root.EP01Space,len=Math.hypot(to[0]-from[0],to[2]-from[2]),n=Math.max(1,Math.ceil(len/.001)),margin=len/(2*n);
+  // Clearance is 1-Lipschitz: midpoint clearance + margin proves the whole
+  // planar subsegment outside the conservative existing static obstacles.
+  for(let j=0;j<n;j++){const u=(j+.5)/n;if(S.obstacleClearance([from[0]+(to[0]-from[0])*u,from[2]+(to[2]-from[2])*u])<r+.0001+margin)return false;}
+  return true;
+ }
+ function chipSafetySwept(i,id,from,to,shape,reservations=[]){
+  if(!shape||!from?.every(Number.isFinite)||!to?.every(Number.isFinite)||!chipSafetyStaticClear(from,to,shape.radius))return false;
+  const box=chipSafetySweptBox(from,to,shape);
+  return ![...chipSafetyBoxes(i,id,from,to),...reservations].some(o=>o.intersectsBox(box));
+ }
+ // Native vertical triangle query: regular rug grid visits only adjacent
+ // real index cells; parquet visits only its actual world-X triangle bin.
+ // No height-map approximation or shader displacement is substituted.
+ const chipSupportIndex=new WeakMap();
+ function chipSupportRay(x,z){
+  const supports=['floor12cmBoards','floorSupport','rug','greenMat'].map(n=>scene.getObjectByName(n)).filter(Boolean);
+  if(!supports.length)return null;
+  const f=D.floorHeight([x,z]),ray=new T.Raycaster(V(x,f+.025,z),V(0,-1,0),0,.05),o=ray.ray.origin;
+  let best=null;
+  const entries=supports.map(mesh=>{mesh.updateWorldMatrix(true,false);const g=mesh.geometry;if(!g.boundingBox)g.computeBoundingBox();return{mesh,maxY:g.boundingBox.clone().applyMatrix4(mesh.matrixWorld).max.y};}).sort((a,b)=>b.maxY-a.maxY);
+  for(const {mesh,maxY} of entries){
+   if(best&&best.y>=maxY-1e-9)break;
+   const g=mesh.geometry,index=g.index,pos=g.attributes.position;
+   let ids=null;
+   if(mesh.name==='rug'&&index&&g.parameters?.widthSegments&&g.parameters?.heightSegments){
+    const {width,height,widthSegments:gx,heightSegments:gy}=g.parameters;
+    const local=o.clone().applyMatrix4(mesh.matrixWorld.clone().invert());
+    const ix=Math.floor((local.x+width/2)/width*gx),iy=Math.floor((height/2-local.y)/height*gy);
+    ids=[];for(let j=Math.max(0,iy-1);j<=Math.min(gy-1,iy+1);j++)for(let k=Math.max(0,ix-1);k<=Math.min(gx-1,ix+1);k++){let n=(j*gx+k)*6;ids.push(n,n+3);}
+   }else if(mesh.name==='floor12cmBoards'&&index){
+    let cache=chipSupportIndex.get(mesh),key=mesh.matrixWorld.elements.join(',');
+    if(!cache||cache.key!==key){
+     const bins=new Map(),v=V(0,0,0),step=.12;
+     for(let j=0;j<index.count;j+=3){let lo=Infinity,hi=-Infinity;for(let k=0;k<3;k++){v.fromBufferAttribute(pos,index.getX(j+k)).applyMatrix4(mesh.matrixWorld);lo=Math.min(lo,v.x);hi=Math.max(hi,v.x);}for(let b=Math.floor(lo/step);b<=Math.floor(hi/step);b++){if(!bins.has(b))bins.set(b,[]);bins.get(b).push(j);}}
+     cache={key,bins,step};chipSupportIndex.set(mesh,cache);
+    }
+    ids=cache.bins.get(Math.floor(x/cache.step))||[];
+   }
+   if(ids){
+    const a=V(0,0,0),b=V(0,0,0),c=V(0,0,0),p=V(0,0,0);
+    for(const j of ids){a.fromBufferAttribute(pos,index.getX(j)).applyMatrix4(mesh.matrixWorld);b.fromBufferAttribute(pos,index.getX(j+1)).applyMatrix4(mesh.matrixWorld);c.fromBufferAttribute(pos,index.getX(j+2)).applyMatrix4(mesh.matrixWorld);
+     const hit=ray.ray.intersectTriangle(a,b,c,mesh.material.side!==T.DoubleSide,p);if(hit&&hit.y<=o.y&&o.y-hit.y<=ray.far&&(!best||hit.y>best.y))best={y:hit.y,name:mesh.name};
+    }
+   }else{const h=ray.intersectObject(mesh,false)[0];if(h&&(!best||h.point.y>best.y))best={y:h.point.y,name:mesh.name};}
+  }
+  return best;
+ }
+ function chipSafetyPlan(i,id,from,occupied=[],verifyOnly=false,cursor=null){
+  const disc=chipGroups[i-1],S=root.EP01Space;if(!disc||!S||!from?.every(Number.isFinite))return null;
+  disc.updateWorldMatrix(true,true);
+  const origin=disc.getWorldPosition(V(0,0,0)),bounds=new T.Box3().setFromObject(disc,true);
+  if(origin.distanceTo(V(...from))>.0005)return null;
+  const radius=Math.max(bounds.max.x-origin.x,origin.x-bounds.min.x,bounds.max.z-origin.z,origin.z-bounds.min.z),
+   bottom=bounds.min.y-origin.y,top=bounds.max.y-origin.y;
+  // Distance-to-belt/obstacle is 1-Lipschitz. If no radius within the
+  // bounded local search can reach legal clearance, reject without rings.
+  if(S.beltClearance([from[0],from[2]])+(verifyOnly?0:.080)<radius+.0001||S.obstacleClearance([from[0],from[2]])+(verifyOnly?0:.080)<radius+.0001)return null;
+  const other=chipSafetyBoxes(i,id,from,from);
+  // If every possible first 1/16 path centre is already enclosed by one
+  // actual solid envelope, no sampled return path can clear it.
+  let minY=Infinity,maxY=-Infinity;
+  for(const n of ['floor12cmBoards','floorSupport','rug','greenMat']){const m=scene.getObjectByName(n);if(!m)continue;m.updateWorldMatrix(true,false);if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const bb=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);minY=Math.min(minY,bb.min.y);maxY=Math.max(maxY,bb.max.y);}
+  const vh=Math.max(Math.abs(from[1]-(minY-bottom+.00005)),Math.abs(from[1]-(maxY-bottom+.00005)))/16,h=verifyOnly?0:.080/16;
+  if(Number.isFinite(vh)&&other.some(b=>b.min.x<=from[0]-h&&b.max.x>=from[0]+h&&b.min.z<=from[2]-h&&b.max.z>=from[2]+h&&b.min.y<=from[1]-vh&&b.max.y>=from[1]+vh))return null;
+  let candidates=0,bearingTests=0;
+  const gap=.00005;
+  function support(x,z){
+   if(S.beltClearance([x,z])<radius+.0001||S.obstacleClearance([x,z])<radius+.0001)return null;
+   if(occupied.some(p=>Math.hypot(x-p[0],z-p[1])<radius+.006))return null;
+   // Broad phase before expensive native rays. Ignore solids wholly above a miniature disc.
+   if(other.some(b=>x+radius>=b.min.x&&x-radius<=b.max.x&&z+radius>=b.min.z&&z-radius<=b.max.z&&b.min.y<=D.floorHeight([x,z])+top+.0003&&b.max.y>=D.floorHeight([x,z])-.0003))return null;
+   bearingTests++;const heights=[],names=[];
+   for(const r of [0,radius*.48,radius*.93])for(let k=0;k<(r?8:1);k++){
+    const a=k*Math.PI/4,px=x+r*Math.cos(a),pz=z+r*Math.sin(a),h=chipSupportRay(px,pz);if(!h)return null;
+    heights.push(h.y);names.push(h.name);
+   }
+   const low=Math.min(...heights),high=Math.max(...heights);
+   if(high-low>.00010)return null;
+   const y=high-bottom+gap,box=new T.Box3(V(x-radius,y+bottom,z-radius),V(x+radius,y+top,z+radius));
+   if(other.some(b=>b.intersectsBox(box)))return null;
+   // Return straight to the proven floor position. Reject any nearby obstacle
+   // envelope along this short rule transition (the eliminated holder is gone).
+   const dest=[x,y,z],sweep=chipSafetySweptBox(from,dest,{radius,bottom,top});
+   if(!chipSafetyStaticClear(from,dest,radius)||other.some(ob=>ob.intersectsBox(sweep)))return null;
+   return{from:from.slice(),to:[x,y,z],uuid:disc.uuid,radius,bottom,top,gap,supportSpread:high-low,mesh:names[0],samples:heights.length};
+  }
+  // Deterministic outward rings, <=1mm radial and arc sampling. The first
+  // acceptable ring is within ~1mm of the nearest sampled valid bearing.
+  for(let mm=cursor?.mm||0;mm<=(verifyOnly?0:80);mm++){let r=mm*.001,n=mm?Math.ceil(2*Math.PI*mm):1;
+   for(let k=mm===(cursor?.mm||0)?cursor?.k||0:0;k<n;k++){
+    if(!verifyOnly&&(candidates>=128||bearingTests>=2))return{pending:true,cursor:{mm,k},candidates,bearingTests};
+    candidates++;let th=k*2*Math.PI/n,p=support(from[0]+r*Math.cos(th),from[2]+r*Math.sin(th));if(p)return {...p,searchRadius:r,candidates,bearingTests};
+   }
+  }
+  return null;
+ }
+ function chipSafetyContact(i,plan,id,occupied=[]){
+  const disc=chipGroups[i-1];if(!disc||disc.uuid!==plan?.uuid)return false;
+  disc.updateWorldMatrix(true,true);
+  const actual=disc.getWorldPosition(V(0,0,0));
+  if(actual.distanceTo(V(...plan.to))>=.000001)return false;
+  const proof=chipSafetyPlan(i,id,actual.toArray(),occupied,true);
+  return !!proof&&V(...proof.to).distanceTo(actual)<.000001;
+ }
  function auditContact(id,target,side='R'){return cast.contactError(actors[id],V(...target),side)}
- return{render,auditContact,actors,cast,stage,wrapper,thirdView,secondView,returnFit,directorEvidence,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,keyPad:pad,liftPins,shoes,last:()=>last};
+ return{render,auditContact,chipSafetyPlan,chipSafetyContact,chipSafetySignature,chipSupportRay,actors,cast,stage,wrapper,thirdView,secondView,returnFit,directorEvidence,cavity,flap,clothRamp,liveRamp,foil,foilTab,pocket,spool,roll,lever,handle,counter,door,leverRing,palmRings,slots,chipGroups,key,keyPad:pad,liftPins,shoes,last:()=>last};
 }
 root.EP01StageView={create};
 })(window);

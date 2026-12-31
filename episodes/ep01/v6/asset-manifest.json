@@ -746,8 +746,8 @@
   },
   {
     "path": "src/first-live.js",
-    "bytes": 89504,
-    "sha256": "c9868b072f30a84f15dc989749820ff99635fcaa8bb2cb651a6e35291b5cfe5b"
+    "bytes": 93652,
+    "sha256": "7c1bdc2f96f49c0e8ab65ebd32e1813bce9d88ddfb1d0e2e39d6890754ab620b"
   },
   {
     "path": "src/generate_rug.py",
@@ -766,8 +766,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 18952,
-    "sha256": "ce563b2b46c71596a065a48461df049133c9b00d6f6708ae48f89b29ebc73546"
+    "bytes": 18985,
+    "sha256": "286f1d0478bed0d135b68633c749b92ae3dca87ae3d6508429e80b0271110da1"
   },
   {
     "path": "src/live-camera.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 90855,
-    "sha256": "7cfd3adb4db42293bcedfc42519a6db7e924ca45f699c9179f3a3c634e12da31"
+    "bytes": 91670,
+    "sha256": "7fcde95c994161ef52c29a6c2b683b09a6b494c88d038faa67697e4291a5d71b"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -843,6 +843,11 @@
     "path": "src/prop-finishes.js",
     "bytes": 24062,
     "sha256": "6bf0e5c4b244faf46b3c385de9b1f2c3cff46e00058b379ba20dedb150fc22ea"
+  },
+  {
+    "path": "src/qa-chip-safety.js",
+    "bytes": 11344,
+    "sha256": "7adec7f13d5e9129ef38b228cc094203991a13babd3b1fb7fe24aba6b8e8c00f"
   },
   {
     "path": "src/rect-area-ltc-r159.js",
@@ -911,8 +916,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 72783,
-    "sha256": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6"
+    "bytes": 82844,
+    "sha256": "8a5ddb5af69b87c42a6d808918a3a6f5dd3d8d7108f29a21fdd6e112268bbbd8"
   },
   {
     "path": "src/state.js",
@@ -951,8 +956,8 @@
   },
   {
     "path": "src/third-mechanism.js",
-    "bytes": 46311,
-    "sha256": "e3665d6dfc28a44561ccfe1f36aa8d14ddc8fa72755c93b4f297bdc7750d4dbf"
+    "bytes": 46455,
+    "sha256": "771934b39a14c2d0646c0516cb9202665777f3e893dc65839263f37c3f2cd9ba"
   },
   {
     "path": "src/third-view.js",
@@ -986,8 +991,8 @@
   },
   {
     "path": "src/vendor/shortcoat-cat-global-static.js",
-    "bytes": 4236,
-    "sha256": "422fb2abb9184ab19174da664338e2b880349892993aab9d43c361c76ad0e78f"
+    "bytes": 5053,
+    "sha256": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310"
   },
   {
     "path": "src/vendor/shortcoat-cat.js",

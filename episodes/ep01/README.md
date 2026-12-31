@@ -1,6 +1,9 @@
-# EP01 巨人住宅 · 三厘米视角 R56（在制）
+# EP01 巨人住宅 · 三厘米视角 R57（在制）
 
-## 当前 R56（在制）
+## 当前 R57（在制）
+全身机位经 R56 实际浏览器对照通过，默认完整显示猫的头、四爪、尾巴及环境尺度；[旧机位诊断](v6/index.html?shot=cat_body&catBody=legacy)。源材质非金属候选 `catMaterial=dielectric0` 仅实景对照，保留原始色纹和粗糙度，非默认。实体芯片安全退回候选 `chipSafety=nearest` 经过原生实际运动、碰撞、支撑、归属、接触和规则检查，提供[独立 QA 人工检查点](v6/qa-chip-safety.html)，正常游戏默认保持旧逻辑、没有快速授予功能，真实浏览器动态验收尚待完成。详见[证据](v6/evidence/round57-body-and-chip-review/README.md)。
+
+## R56 已有变化
 原生对照确认加载同一猫模型可以省去两次完整缓冲复制，源字节、实际几何、材质、纹理和13个静态姿态完全一致。避免 23,413,464 字节的复制操作，不宣称帧率或峰值内存。另有[全身机位候选](v6/index.html?shot=cat_body&catBody=front48)，五种画幅下完整原始猫网格入画，待实景复查，非默认；没有改动物理、材质或剧情。详见[验证记录](v6/evidence/round56-cat-startup-and-body/README.md)。
 
 ## R55 已有变化

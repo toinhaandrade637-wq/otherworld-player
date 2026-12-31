@@ -1,0 +1,51 @@
+{
+  "scope": "Separate owned-buffer regression only. Exact R56 source and prior global reconstruction SHA checks retained; count exact full source ArrayBuffer.slice and hash actual parser input before/after, not GPU, timing, allocations or peak memory. Dye material equivalence measured by separate native test.",
+  "baselineR56SHA256": "422fb2abb9184ab19174da664338e2b880349892993aab9d43c361c76ad0e78f",
+  "priorGlobalReconstructionSHA256": "7855be5a993eba1e0a371e5b90289dd2aaa918cc5efdca26dfc903791bcccb98",
+  "candidateSHA256": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310",
+  "candidateWithoutOnlyDielectricBlockSHA256": "422fb2abb9184ab19174da664338e2b880349892993aab9d43c361c76ad0e78f",
+  "sourceSHA256": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+  "sourceBytes": 11706732,
+  "fullCopies": {
+    "legacy159": 2,
+    "globalPrior": 2,
+    "globalR56Owned": 0,
+    "globalR56DyeDefault": 0,
+    "globalR56DyeEnabled": 0
+  },
+  "avoidedBytes": 23413464,
+  "parseChecks": [
+    {
+      "label": "legacy159",
+      "before": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "after": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "size": 11706732
+    },
+    {
+      "label": "globalPrior",
+      "before": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "after": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "size": 11706732
+    },
+    {
+      "label": "globalR56Owned",
+      "before": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "after": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "size": 11706732
+    },
+    {
+      "label": "globalR56DyeDefault",
+      "before": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "after": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "size": 11706732
+    },
+    {
+      "label": "globalR56DyeEnabled",
+      "before": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "after": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+      "size": 11706732
+    }
+  ],
+  "corruptManifestRejectedBeforeParse": true,
+  "fullPrivateAndSubviewHelpersPassed": true
+}

@@ -71,7 +71,9 @@
   // Unknown or duplicate explicit values use that legacy path.
   const catNamespaceParams=new URLSearchParams(location.search).getAll('catNamespace');
   const catGlobalNamespace=catNamespaceParams.length===0||(catNamespaceParams.length===1&&catNamespaceParams[0]==='global160');
-  const loadRiggedCat=async()=>await (await import(catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r55":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
+  const catMaterialParams=new URLSearchParams(location.search).getAll('catMaterial');
+  const catDielectric0=catGlobalNamespace&&catMaterialParams.length===1&&catMaterialParams[0]==='dielectric0';
+  const loadRiggedCat=async()=>await (await import(catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r56-dielectric-review":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat(...(catDielectric0?[{dielectric0:true}]:[]));
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -470,12 +472,16 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
       if(t.x>=b.min.x-.0018&&t.x<=b.max.x+.0018&&t.z>=b.min.z-.0018&&t.z<=b.max.z+.0018&&b.min.y<=t.y+.003)return {by:who,side};
     }}return null;
   }
+  const chipSafetyValues=new URLSearchParams(location.search).getAll('chipSafety');
+  const chipSafetyNearest=chipSafetyValues.length===1&&chipSafetyValues[0]==='nearest';
   const live=new window.EP01FirstLive.FirstLive({
     ...(clothCollider?{clothClear:(p,r,from)=>clothCollider.clear(p,r,from)}:{}),
     contact:(id,target,hand)=>stageView.auditContact(id,target,hand),
     visible:actualVisible,reflection:actualReflection,
     handoffSolid:(from,to,target,tag)=>{const M=window.EP01MechanicalContact;if(!M)return false;for(let id of [from,to]){let r=M.check(T,stageView.stage,stageView.cast,stageView.actors[id],target,'R');if(!r.ok){live.lastBlock={tag,id,...r};return false;}}return true;},
     pawContact:actualPawContact,footCrossing:actualFootCrossing,
+    ...(chipSafetyNearest?{chipSafetyPlan:(...args)=>stageView.chipSafetyPlan(...args),chipSafetyContact:(...args)=>stageView.chipSafetyContact(...args),chipSafetySignature:(...args)=>stageView.chipSafetySignature(...args),
+    chipNativePosition:i=>stageView.chipGroups[i-1].getWorldPosition(new T.Vector3()).toArray()}:{}),
     returnFitEnabled:()=>!!stageView.returnFit,
     returnFitPlan:()=>stageView.returnFit?.plan(),
     returnFitApproach:(ori)=>stageView.returnFit?.approach(ori),
@@ -520,7 +526,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     hooks.robot.rotation.y=motion?.yaw||0;
     if(hooks.robotBrush)hooks.robotBrush.rotation.y=t*9;
   }
-  function liveRender(visual=true){let q=liveSample();stageView.render(q);syncVacuum(q.t);scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
+  function liveRender(visual=true){let q=liveSample();if(chipSafetyNearest)syncVacuum(q.t);stageView.render(q);if(!chipSafetyNearest)syncVacuum(q.t);scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
   function clearLivePaths(){
    if(livePathGroup){scene.remove(livePathGroup);livePathGroup.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});livePathGroup=null;}
   }
