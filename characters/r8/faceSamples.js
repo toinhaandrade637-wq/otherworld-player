@@ -115,6 +115,8 @@ function clearLowerShadow(tex){
  tex.needsUpdate=true
 }
 export function fitSamples(tex,id){
+ // Atlas fitting is optional for hero surfaces that intentionally use vertex pigment and procedural pore maps.
+ if(!tex?.image)return
  if(id===0)blendBrowEdges(tex)
  if(id>=1&&id<=3)clearFringe(tex,id)
  if(id===2)clearLowerShadow(tex)
