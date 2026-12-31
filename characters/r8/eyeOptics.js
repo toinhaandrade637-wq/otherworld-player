@@ -17,8 +17,8 @@ export function irisTex(id,skin,ex){
  })()
  const {data,width,height}=image
  const w=768,h=192,a=new Uint8Array(w*h*4)
- const R=[5.85,7.05,7.25,6.15,5.93,5.7,6.10,5.76][id]
- const pupil=[2.62,2.55,2.72,2.58,2.46,2.37,2.58,2.34][id]
+ const R=[5.85,7.05,7.70,6.15,5.93,5.7,6.10,5.76][id]
+ const pupil=[2.62,2.55,2.95,2.58,2.46,2.37,2.58,2.34][id]
  const depth=[.87,1.1,1.03,.85,.94,.86,.98,1][id]
  for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++,i+=4){
   const d=k<w/2?-1:1
@@ -35,7 +35,7 @@ export function irisTex(id,skin,ex){
   const ring=exp(-((r-pupil-.85-.12*wave)**2)/.097)
   const radial=(.8+.2*sin(PI*v))*(1-.22*y/R)
   const body=depth*smooth((r-pupil+.18)/.39)*(.27+.73*smooth((R-r)/.85))
-  const iris=(radial*(.91+.165*streaks+.073*wave)+.14*ring)*body
+  const iris=(radial*(.91+.165*streaks+.073*wave)+.14*ring)*body*(id===1||id===2?1.18:1)
   const sclera=1-.16*smooth((r-R)/7)-.15*exp(-(((r-R)/1.08)**2))
   a[i]=Math.round((20+53*iris)*(1-edge)+edge*193*sclera)
   a[i+1]=Math.round((16+30*iris)*(1-edge)+edge*181*sclera)
