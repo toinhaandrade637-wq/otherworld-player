@@ -39,9 +39,9 @@ function tintMap(id){
  // bringing the low-frequency albedo back toward the cast's measured tone.
  const base=[[222,176,148],[238,188,163],[237,185,164],[219,169,141],[193,142,110],[225,169,130],[224,175,156],[199,148,125]][id]||[224,175,156]
  for(let k=0;k<data.length;k+=4){
-  data[k]=Math.round(data[k]*.42+base[0]*.58)
-  data[k+1]=Math.round(data[k+1]*.42+base[1]*.58)
-  data[k+2]=Math.round(data[k+2]*.42+base[2]*.58)
+  data[k]=Math.round(data[k]*.88+base[0]*.12)
+  data[k+1]=Math.round(data[k+1]*.88+base[1]*.12)
+  data[k+2]=Math.round(data[k+2]*.88+base[2]*.12)
  }
  const a=new T.DataTexture(data,W,H,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
