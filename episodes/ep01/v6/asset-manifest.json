@@ -796,8 +796,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 19846,
-    "sha256": "f94852bf96c6a340c26381e1fd0167b8b0bf199588840b39ea5928265fe14329"
+    "bytes": 19881,
+    "sha256": "3b24b7104639416d49a4146923436bec5d944f496febef3571cf9a8bac943e5b"
   },
   {
     "path": "src/live-camera.js",
@@ -881,8 +881,8 @@
   },
   {
     "path": "src/qa-chen-snag.js",
-    "bytes": 8040,
-    "sha256": "0d2077a6e1af7bee7f9ce1d28786551a5de845a9f60bc8d37a95c8341bac4dd4"
+    "bytes": 8490,
+    "sha256": "45369e199f280a973a09f17dfb168dc032ca03cbf48a55ff2da5396b8498ce8c"
   },
   {
     "path": "src/qa-chip-safety.js",
@@ -901,8 +901,8 @@
   },
   {
     "path": "src/qa-snag-observed-continuity.js",
-    "bytes": 3042,
-    "sha256": "69a9214c6bb4a6ca109df63007ae47d7a7ea17b41b2cc478ef1c0dacf2f4f63a"
+    "bytes": 4093,
+    "sha256": "97ef9bc0ff827c3bb925dcb02e1aa5df57502751be8045bf589b2de77ccce306"
   },
   {
     "path": "src/qa-terminal-key.js",
@@ -1156,7 +1156,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 207723,
-    "sha256": "c65c84ce43a69883a039a9421022c9a7712b2a29d5d64dcb507d64c8fa001de3"
+    "bytes": 207746,
+    "sha256": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5"
   }
 ]

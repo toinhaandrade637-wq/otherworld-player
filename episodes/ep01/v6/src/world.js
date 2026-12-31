@@ -2051,7 +2051,7 @@
         // Internal rigid seat pan carries load through four shaped braces
         // into the lower sphere. A plush cushion alone cannot float here.
         const panMat=M(0x6a5949,.86),braceMat=M(0x594b40,.64,.23),seatDeckY=.333,seatDeckZ=.040,seatTilt=-.075;
-        const joinValues=new URLSearchParams(globalThis.location?.search||'').getAll('eggSeat'),seatJoined=joinValues.length===1&&joinValues[0]==='joined';
+        const joinValues=new URLSearchParams(globalThis.location?.search||'').getAll('eggSeat'),seatJoined=joinValues.length===0||joinValues.length===1&&joinValues[0]==='joined';
         // Manufacturer-style upholstery-wrapped seat pan trim. The real
         // rigid pan and all support geometry are unchanged; its visible
         // narrow fascia is covered by the same woven cabin fabric.

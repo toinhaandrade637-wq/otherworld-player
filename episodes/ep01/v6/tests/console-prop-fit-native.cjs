@@ -4,14 +4,15 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const ep=path.resolve(process.env.EP01_NATIVE_ROOT||path.join(__dirname,'..')),file=process.env.EP01_WORLD_JS||path.join(ep,'src/world.js'),src=fs.readFileSync(file,'utf8');
-const T=require(path.join(ep,'src/three.min.js')),L=require(path.join(ep,'src/layout.js')),C=require('@napi-rs/canvas');
+global.location={search:'?consoleSpeakerStands=legacy'};
+const T=require(path.join(ep,'src/three.min.js')),L=require(path.resolve(process.env.EP01_LAYOUT_JS||path.join(ep,'src/layout.js'))),C=require('@napi-rs/canvas');
 global.window=global;global.document={createElement:()=>C.createCanvas(1,1)};
 const cut=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert(i>=0&&j>i,a);return src.slice(i,j);};
 const helpers=cut('    function tclone(','    /* ---------- AI 三维模型')+cut('    function roundSlab(','    /* ================= 程序化贴图');
 const section=cut('    /* ================= 装饰柜墙（-Z） ================= */','    /* ================= 入口墙（+Z） ================= */');
 const vec=(...a)=>new T.Vector3(...a),hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 function run(query){
- global.location={search:query};
+ global.location={search:query+(query?'&':'?')+'consoleSpeakerStands=legacy'};
  const root=new T.Group(),TX=new Proxy({}, {get:(o,k)=>o[k]||(o[k]=new T.DataTexture(new Uint8Array([127,127,127,255]),1,1))});
  new Function('T','L','root','TX',`const PI=Math.PI,ob=id=>L.OBSTACLES.find(o=>o.id===id);\n${helpers}\nconst archWood=S({map:TX.v6oakColor,normalMap:TX.v6oakNormal,roughnessMap:TX.v6oakRough,color:0xa67a56,roughness:.75,envMapIntensity:.33});archWood.normalScale.set(.25,.25);\n${section}`)(T,L,root,TX);
  root.updateMatrixWorld(true);
@@ -100,4 +101,4 @@ assert(Math.abs(candidate.vessels[11].p[0]-3.33)<1e-8&&Math.abs(candidate.vessel
 assert(candidate.speakers.every(o=>Math.abs(o.support.gap)<1e-7&&o.driverGaps.every(x=>Math.abs(x+.0002)<1e-7)));
 assert(candidate.knobs.every(o=>Math.abs(o.gap+.0003)<1e-7));
 assert([...candidate.books.flat(),...candidate.uprightContacts,...candidate.lowerContacts].every(o=>o.gap!==null&&Math.abs(o.gap)<1e-7&&o.footprint.hit===25&&o.footprint.gap.every(v=>Math.abs(v)<1e-7)));
-console.log(JSON.stringify({scope:'actual production cabinet-wall section, true source helpers, actual ray hits and triangle-vs-speaker collision, native only; no WebGL',sourceSHA:hash(src),baseline,candidate},null,2));
+console.log(JSON.stringify({scope:'actual production cabinet-wall section, true source helpers, actual ray hits and triangle-vs-speaker collision, native only; explicitly old speaker placement for ceramic/support regression, no WebGL',sourceSHA:hash(src),baseline,candidate},null,2));

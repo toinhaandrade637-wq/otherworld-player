@@ -1,0 +1,49 @@
+{
+  "scope": "Root exact combined archive actual native default and explicit legacy, room geometry, observed support, shared plan and static route; no live browser claim",
+  "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+  "otherCount": 1870,
+  "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+  "exactRouteDoorGridsPlanParity": true,
+  "defaultSeatBack": {
+    "max": -0.007594476080003965,
+    "contact": [
+      4.690696399524712,
+      0.4171966764787129,
+      4.127540315167917
+    ],
+    "pillowTriangles": 4144,
+    "supportTriangles": 8272,
+    "pairs": 15661,
+    "overlap": 11191,
+    "points": 42471,
+    "positive": 0,
+    "near": 0,
+    "localContact": [
+      -0.01710740765572938,
+      0.4231966764787129,
+      -0.31965957875431084
+    ]
+  },
+  "oldSeatBack": {
+    "max": -0.11515740688798193,
+    "contact": [
+      4.649051652720606,
+      0.4201340633199103,
+      4.024314047736709
+    ],
+    "pillowTriangles": 4144,
+    "supportTriangles": 8272,
+    "pairs": 15661,
+    "overlap": 11191,
+    "points": 42471,
+    "positive": 0,
+    "near": 0,
+    "localContact": [
+      -0.019125509554169806,
+      0.42613406331991033,
+      -0.20836773498808991
+    ]
+  },
+  "defaultNativeEvidenceSHA": "ebbda81e1b4516b1cbd9b97f14a3f72827c12d799166e9593a7bb73dc1217070",
+  "legacyNativeEvidenceSHA": "a26467b8f6e2ff92d7b0d1104d869939380bc892e02954a58c4aef901f62363e"
+}

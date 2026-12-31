@@ -1,0 +1,57 @@
+{
+  "release": "EP01 R65",
+  "commit": "579b5c05ce8012575fa689496a3a2c7ef8cd3e62",
+  "tree": "a7a3771a29520f214e663176a5997989255bf91d",
+  "officialPages": "52962017642 completed/success",
+  "actualHttpSha256": {
+    "root": "10d9fe39ea223d427623f0fec1e5cf61b1dea0f79902abab55d506185e01924b",
+    "catalog": "05e7276755014bdf23eb0aee60e6d04da073956c6543d7f5698b83c7eccbbad1",
+    "child": "ef6963ad71be0e7c83b038edac721165e9632b4fb8d194d4cbad961f076e5916",
+    "manifest": "575529413467442408819351cc91f6f59a1c7eb16c42370480a528feaa7ab059",
+    "main": "f17d10ab5600d372db82ea717560537161e1d845bbac1466166a243661b0eb68",
+    "world": "64f98836f123435e2d4b787ca55fa73896b285c5e13aba315fd0b2c29458126a",
+    "layout": "f94852bf96c6a340c26381e1fd0167b8b0bf199588840b39ea5928265fe14329",
+    "grade": "3375a90c88c81112df61a58f371891b97df98f0a0abbec7f33f3dea386418314"
+  },
+  "defaultURL": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r65-20261231",
+  "controlled": {
+    "sourceTime": -21,
+    "quality": "standard",
+    "viewportCSS": [
+      1363,
+      936
+    ],
+    "ordinaryNoProbe": true,
+    "allThreeLoadsHealthy": true,
+    "sameLightPose": true
+  },
+  "chair": {
+    "candidateQuery": "eggSeat=joined",
+    "nativeCamera": "egg_seat",
+    "A": "observed actual browser screenshot",
+    "B": "observed actual browser screenshot",
+    "visual": "Seat rear visibly extends up to lower backrest; broad gap removed, shell/pedestal/front sit surface and closed door unchanged.",
+    "recommendation": "Modest clear structural improvement; enable only with independent native seat-back gap115mm→7.6mm and route/door clearance proof. No actual loading, seating interaction, ergonomic or final material claim. Exterior still somewhat synthetic."
+  },
+  "speakers": {
+    "candidateQuery": "consoleSpeakerStands=separate",
+    "console": {
+      "camera": "console",
+      "A": "observed actual browser screenshot",
+      "B": "observed actual browser screenshot",
+      "scope": "Close crop excludes both speaker ends; otherwise unchanged."
+    },
+    "wide": {
+      "camera": "reference_wide",
+      "A": "observed actual browser screenshot",
+      "B": "observed actual browser screenshot"
+    },
+    "overview": {
+      "camera": "overview",
+      "A": "observed actual browser screenshot",
+      "B": "observed actual browser screenshot"
+    },
+    "visual": "Both boxes moved from cabinet surface to separate floor pedestals with visible gaps in overview, air around pots and more legible intended freestanding composition. No visible overlap with cabinet/wall/chairs; left pedestal partially occluded by sofa in wide but visible overview.",
+    "recommendation": "Enable only alongside independent native floor load/bearing geometry and obstacle route tests. No acoustic or actual load simulation, dynamic route, performance or final appearance claim."
+  }
+}

@@ -52,7 +52,9 @@ for(const g of speakerGroups){
  assert.deepEqual(bad,[]);
  stands.push({position:g.position.toArray(),bounds:bbox(g),contacts,caseToGrilleGap:bbox(grille).min[2]-bbox(body).max[2],driverGaps:drivers.map(o=>bbox(o).min[2]-bbox(grille).max[2]),consoleClearance:g.position.x<0?bbox(consoleTop).min[0]-b.max.x:b.min.x-bbox(consoleTop).max[0],otherIntersection:other.map(o=>o.name),positiveCombinedBlocks:50,surfaceOnlyLegal:surfaceOnlyLegal.length,beltMinimum});parts.push(...g.children);
 }
-if(EP01Layout.CONSOLE_SPEAKERS?.enabled)assert.equal(stands.length,2);else assert.equal(oldSpeakers.length,2);
+const selector=new URLSearchParams(location.search),values=selector.getAll('consoleSpeakerStands'),expected=process.env.EP01_EXPECT_SEPARATE!==undefined?process.env.EP01_EXPECT_SEPARATE==='1':(values.length===0||values.length===1&&values[0]==='separate')&&selector.get('consoleProps')!=='legacy';
+assert.equal(EP01Layout.CONSOLE_SPEAKERS?.enabled??false,expected);
+if(expected)assert.equal(stands.length,2);else assert.equal(oldSpeakers.length,2);
 for(const o of oldSpeakers){let p=center(o);parts.push(o,...root.children.filter(m=>m.isMesh&&Math.abs(m.position.x-p.x)<1e-6&&(m.geometry?.parameters?.height===.46&&m.geometry?.parameters?.width===.27||m.geometry?.parameters?.radiusTop===.066))); }
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex'),digest=crypto.createHash('sha256');
 for(const o of all.filter(o=>!parts.includes(o))){digest.update(JSON.stringify([o.name,o.matrixWorld.elements,o.material.name,o.material.color?.toArray(),o.material.roughness,o.material.metalness]));for(const [k,a]of Object.entries(o.geometry.attributes)){digest.update(k);digest.update(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength));}if(o.geometry.index)digest.update(Buffer.from(o.geometry.index.array.buffer));}

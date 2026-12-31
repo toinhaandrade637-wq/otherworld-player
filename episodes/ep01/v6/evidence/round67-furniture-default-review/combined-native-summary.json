@@ -1,0 +1,479 @@
+{
+  "scope": "isolated exact R66 archive native combined chair+speaker promotions; actual support geometry, current route plan/mesh occupancy, actual native cat world/stage construction, no WebGL/live gameplay claim",
+  "baseline": "4589a296ff97439a8d3b8252d92ccd4b8e0d71cd",
+  "sourceHashesSHA": "baee33ab48c414bc0f4f8263a8ae9bdf2612c8382681b9fb8652209fc4201f11",
+  "patchSHA": "4f603cde3bdab58b318f842f3fff16512e93cbcc7d508c96215622dc9ae3297c",
+  "nativeCases": {
+    "default": {
+      "query": "",
+      "joined": true,
+      "separate": true,
+      "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "ebbda81e1b4516b1cbd9b97f14a3f72827c12d799166e9593a7bb73dc1217070"
+    },
+    "explicit": {
+      "query": "?eggSeat=joined&consoleSpeakerStands=separate",
+      "joined": true,
+      "separate": true,
+      "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "ba8907ce164256906335e22e49a53b3a4088c6777a6cb97a209e931ca69adb21"
+    },
+    "legacy": {
+      "query": "?eggSeat=legacy&consoleSpeakerStands=legacy",
+      "joined": false,
+      "separate": false,
+      "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "a26467b8f6e2ff92d7b0d1104d869939380bc892e02954a58c4aef901f62363e"
+    },
+    "invalid": {
+      "query": "?eggSeat=bad&consoleSpeakerStands=bad",
+      "joined": false,
+      "separate": false,
+      "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "b8577225ffd794b8ca0efa52b6774fc2f684ab8e3055a872573cc33d2b069b7e"
+    },
+    "duplicate": {
+      "query": "?eggSeat=joined&eggSeat=joined&consoleSpeakerStands=separate&consoleSpeakerStands=separate",
+      "joined": false,
+      "separate": false,
+      "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "e30f1051760ddd12f9c78fb07d71a485038e5a662cbf4247445fadbddf673fe4"
+    },
+    "r66-legacy": {
+      "query": "",
+      "joined": false,
+      "separate": false,
+      "sourceSHA": "c65c84ce43a69883a039a9421022c9a7712b2a29d5d64dcb507d64c8fa001de3",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "5261a4026d138514e1d04655688a4378abc89c0db0c1b9d5294b340ce109b906"
+    },
+    "r66-explicit": {
+      "query": "?eggSeat=joined&consoleSpeakerStands=separate",
+      "joined": true,
+      "separate": true,
+      "sourceSHA": "c65c84ce43a69883a039a9421022c9a7712b2a29d5d64dcb507d64c8fa001de3",
+      "otherCount": 1870,
+      "otherSHA": "e1d8114d240447db5e5f48caa79da5dbc0ecdb1f535a157e810b8e76fcb5b857",
+      "evidenceSHA": "5447c308bbf4d7612d58da2638e5dba1a8bd970437a26900b5e6a1e25723a8d5"
+    },
+    "plinth-default": {
+      "query": "?consolePlinth=seated",
+      "joined": true,
+      "separate": true,
+      "sourceSHA": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5",
+      "otherCount": 1871,
+      "otherSHA": "76bed988c2b49a3e0fd679c9c3fab4ba8f09b337bae7c7fa6a304264ba0720fa",
+      "evidenceSHA": "fa28d6ebcc794986bae4c97c59f473ce1cd535ee7bec675ecc1d354bf709387d"
+    },
+    "plinth-r66-explicit": {
+      "query": "?eggSeat=joined&consoleSpeakerStands=separate&consolePlinth=seated",
+      "joined": true,
+      "separate": true,
+      "sourceSHA": "c65c84ce43a69883a039a9421022c9a7712b2a29d5d64dcb507d64c8fa001de3",
+      "otherCount": 1871,
+      "otherSHA": "76bed988c2b49a3e0fd679c9c3fab4ba8f09b337bae7c7fa6a304264ba0720fa",
+      "evidenceSHA": "319e20ede7a25237a9818dda1b755fa8074873c4798f6ae9b81e5d74ac37a8c7"
+    }
+  },
+  "defaultExactPreviousExplicit": true,
+  "legacyInvalidDuplicateExactPreviousDefault": true,
+  "plinthIndependentExact": true,
+  "chairContact": {
+    "longitudinalGapMm": 7.594476080003965,
+    "trianglePositiveIntersection": 0,
+    "hipGapsMm": {
+      "samples": 114,
+      "min": -6.837848181140139,
+      "max": -1.9250054191868315
+    },
+    "floor": {
+      "samples": 25,
+      "min": 0,
+      "max": 0
+    },
+    "outsideShell": 0
+  },
+  "speakerContact": [
+    {
+      "position": [
+        -6.35,
+        0,
+        -4.245
+      ],
+      "bounds": {
+        "min": [
+          -6.580000004172325,
+          4.470348362317633e-10,
+          -4.430000002384186
+        ],
+        "max": [
+          -6.1199999958276745,
+          0.7649999856948853,
+          -4.059999997615814
+        ],
+        "span": [
+          0.46000000834465027,
+          0.7649999852478504,
+          0.3700000047683716
+        ]
+      },
+      "caseToGrilleGap": 2.466141957313539e-09,
+      "driverGaps": [
+        -0.00020000024214361645,
+        -0.00020000024214361645
+      ],
+      "consoleClearance": 0.4200000911951065,
+      "otherIntersection": [],
+      "positiveCombinedBlocks": 50,
+      "surfaceOnlyLegal": 25,
+      "beltMinimum": 1.1198048222437942,
+      "contacts": {
+        "floor": {
+          "valid": 25,
+          "minGapMm": 4.470348362317633e-07,
+          "maxGapMm": 4.470348362317633e-07
+        },
+        "post": {
+          "valid": 25,
+          "minGapMm": -1.4603138004387617e-06,
+          "maxGapMm": -1.4603138004387617e-06
+        },
+        "top": {
+          "valid": 25,
+          "minGapMm": -2.0000021755697817,
+          "maxGapMm": -2.0000021755697817
+        },
+        "case": {
+          "valid": 25,
+          "minGapMm": 1.4036893647428883e-05,
+          "maxGapMm": 1.4036893647428883e-05
+        }
+      }
+    },
+    {
+      "position": [
+        4.7,
+        0,
+        -4.245
+      ],
+      "bounds": {
+        "min": [
+          4.469999995827675,
+          4.470348362317633e-10,
+          -4.430000002384186
+        ],
+        "max": [
+          4.930000004172325,
+          0.7649999856948853,
+          -4.059999997615814
+        ],
+        "span": [
+          0.46000000834465027,
+          0.7649999852478504,
+          0.3700000047683716
+        ]
+      },
+      "caseToGrilleGap": 2.466141957313539e-09,
+      "driverGaps": [
+        -0.00020000024214361645,
+        -0.00020000024214361645
+      ],
+      "consoleClearance": 0.4700000911951068,
+      "otherIntersection": [],
+      "positiveCombinedBlocks": 50,
+      "surfaceOnlyLegal": 25,
+      "beltMinimum": 1.3651257805324264,
+      "contacts": {
+        "floor": {
+          "valid": 25,
+          "minGapMm": 4.470348362317633e-07,
+          "maxGapMm": 4.470348362317633e-07
+        },
+        "post": {
+          "valid": 25,
+          "minGapMm": -1.4603138004387617e-06,
+          "maxGapMm": -1.4603138004387617e-06
+        },
+        "top": {
+          "valid": 25,
+          "minGapMm": -2.0000021755697817,
+          "maxGapMm": -2.0000021755697817
+        },
+        "case": {
+          "valid": 25,
+          "minGapMm": 1.4036893647428883e-05,
+          "maxGapMm": 1.4036893647428883e-05
+        }
+      }
+    }
+  ],
+  "route": {
+    "samples": 478,
+    "blocked": 0,
+    "sha": "2fe5557a1a051075d9c7ebd0344ee35bdb1b0492a7d600c8160754cc892f1095",
+    "start": [
+      7.55,
+      3.6
+    ],
+    "goal": [
+      4.229474481303269,
+      3.085239513577856
+    ]
+  },
+  "door": {
+    "angles": 47,
+    "minSeparation": 1.9864702373534984,
+    "sha": "0ef5cff9911cb553b9bfd380d748103d9dbcbdee74815d8dfa1a6d333596b2b2",
+    "closed": true
+  },
+  "grids": [
+    {
+      "mode": "human",
+      "count": 1739,
+      "sha": "d35f711b1332a0103f025ff209f8f15bcb7ec08472d22691b3cf24ff97fab615",
+      "legal": 1069,
+      "allRoutes": {
+        "first": {
+          "n": 201,
+          "sha": "b148c767f5a55ef38a5cd6332d2ef4c1d3b64f55080599c0c23f096d9cac1798"
+        },
+        "second": {
+          "n": 201,
+          "sha": "77bfc37e430fd7313f4c6137558129bc3b09882b1ddc116e5a58e1527c4b51fa"
+        },
+        "third": {
+          "n": 201,
+          "sha": "9d8d20d5a847a979b17fbce7ff10f9f29ab5e89e6f1d1526a03b13b893196ec1"
+        },
+        "rescue": {
+          "n": 201,
+          "sha": "c39e3ec6db1df381b23f5e830441a7b45bb53922eecef4657c59100fa59cb845"
+        }
+      },
+      "corridor": {
+        "count": 1501,
+        "legal": 1432,
+        "sha": "9efaa6d531273523618fa41529ca507f2853167ec93fdfc948f31e43cbc3e7b7"
+      }
+    },
+    {
+      "mode": "micro",
+      "count": 1739,
+      "sha": "731baab9b8473ca2dc59af5a8b9909ad637c98335e454fbf5df78c4b68ca94cf",
+      "legal": 1402,
+      "allRoutes": {
+        "first": {
+          "n": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        },
+        "second": {
+          "n": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        },
+        "third": {
+          "n": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        },
+        "rescue": {
+          "n": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        }
+      },
+      "corridor": {
+        "count": 1501,
+        "legal": 1476,
+        "sha": "80c82ea4b8ab347505dc219065e17ad7a8e44535d6c6814b93cf76a2c364245c"
+      }
+    }
+  ],
+  "planAudit": {
+    "routes": {
+      "first": {
+        "length": 7.514850909799588,
+        "furniture": 0.15899999999999997,
+        "belt": 1.0472421153223939,
+        "pass": true
+      },
+      "second": {
+        "length": 23.44741880546523,
+        "furniture": 0.04085411762986413,
+        "belt": 0.2719354643728211,
+        "pass": true
+      },
+      "third": {
+        "length": 15.657862283713753,
+        "furniture": 0.04085411762986413,
+        "belt": 1.0472421153223939,
+        "pass": true
+      },
+      "rescue": {
+        "length": 0.8856635930193819,
+        "furniture": 0.039999999999999425,
+        "belt": 0.3835056812949291,
+        "pass": true
+      }
+    },
+    "patrol": {
+      "length": 20.530077168970724,
+      "minClearance": 0.4500016490062868,
+      "pass": true
+    },
+    "personRadius": 0.012,
+    "beltRadius": 0.225,
+    "robotRadius": 0.17
+  },
+  "catPairs": {
+    "cat-default": {
+      "pairedR66": "cat-r66-explicit",
+      "nonCatWorld": {
+        "meshCount": 2540,
+        "digest": "d4bc6c439dd5ecf6fe1b9a1b8184489368fb4ba78073e0e108c31cb89b9a1067"
+      },
+      "shaderKey": "onBeforeCompile(){}",
+      "catMaterial": {
+        "name": "Material_0",
+        "metalness": 1,
+        "roughness": 1,
+        "side": 2,
+        "baseAnisotropy": 1,
+        "mrAnisotropy": 1,
+        "sharedMR": true,
+        "map": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+        "metalMap": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "roughMap": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "normalMap": null,
+        "normalScale": [
+          1,
+          -1
+        ],
+        "normalMapType": 0
+      },
+      "catGeometryCounts": {
+        "position": 212806,
+        "normal": 212806,
+        "uv": 212806
+      },
+      "aliasCounts": {
+        "objects": 0,
+        "geometries": 0,
+        "materials": 0,
+        "textures": 0,
+        "sources": 0,
+        "skeletons": 0
+      },
+      "pairExact": true
+    },
+    "cat-eye-default": {
+      "pairedR66": "cat-eye-r66-explicit",
+      "nonCatWorld": {
+        "meshCount": 2540,
+        "digest": "d4bc6c439dd5ecf6fe1b9a1b8184489368fb4ba78073e0e108c31cb89b9a1067"
+      },
+      "shaderKey": "ep01-source-eye-effective-interface-ior140-r1",
+      "catMaterial": {
+        "name": "Material_0",
+        "metalness": 1,
+        "roughness": 1,
+        "side": 2,
+        "baseAnisotropy": 1,
+        "mrAnisotropy": 1,
+        "sharedMR": true,
+        "map": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+        "metalMap": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "roughMap": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "normalMap": null,
+        "normalScale": [
+          1,
+          -1
+        ],
+        "normalMapType": 0
+      },
+      "catGeometryCounts": {
+        "position": 212806,
+        "normal": 212806,
+        "uv": 212806
+      },
+      "aliasCounts": {
+        "objects": 0,
+        "geometries": 0,
+        "materials": 0,
+        "textures": 0,
+        "sources": 0,
+        "skeletons": 0
+      },
+      "pairExact": true
+    },
+    "cat-legacy": {
+      "pairedR66": "cat-r66-legacy",
+      "nonCatWorld": {
+        "meshCount": 2534,
+        "digest": "038bc48c598c6b249838b19676e4c58242ef2817e0542e20d09239ed06a454d5"
+      },
+      "shaderKey": "onBeforeCompile(){}",
+      "catMaterial": {
+        "name": "Material_0",
+        "metalness": 1,
+        "roughness": 1,
+        "side": 2,
+        "baseAnisotropy": 1,
+        "mrAnisotropy": 1,
+        "sharedMR": true,
+        "map": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+        "metalMap": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "roughMap": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+        "normalMap": null,
+        "normalScale": [
+          1,
+          -1
+        ],
+        "normalMapType": 0
+      },
+      "catGeometryCounts": {
+        "position": 212806,
+        "normal": 212806,
+        "uv": 212806
+      },
+      "aliasCounts": {
+        "objects": 0,
+        "geometries": 0,
+        "materials": 0,
+        "textures": 0,
+        "sources": 0,
+        "skeletons": 0
+      },
+      "pairExact": true
+    }
+  },
+  "normalCatWorldTestPassed": true,
+  "ceramicsRegressionPassed": true,
+  "plinthNativeSupport": {
+    "contactArea": 2.63278252479235,
+    "ratio": 0.9825282122479525,
+    "levelerSkirtingGap": 0.019999999850988104
+  },
+  "additionalEvidenceSHA": {
+    "cat-default": "177aa6b94a3ef018089085f911186d98cbfa70f655b7a35b779cfc27acff9691",
+    "cat-eye-default": "9c28dd1628fa1aef6f1711e252277aa1c3f2a1be9654b393648e9f84892f23a1",
+    "cat-legacy": "1a59808664d9ec0acd432566c39d35f97604bdb305cc0b1fae090e1113472866",
+    "cat-r66-explicit": "177aa6b94a3ef018089085f911186d98cbfa70f655b7a35b779cfc27acff9691",
+    "cat-eye-r66-explicit": "9c28dd1628fa1aef6f1711e252277aa1c3f2a1be9654b393648e9f84892f23a1",
+    "cat-r66-legacy": "1a59808664d9ec0acd432566c39d35f97604bdb305cc0b1fae090e1113472866",
+    "cat-normal-default": "0291bce72d06e5def16ac4fb53815db90afd0bf36c44079339b543dad868175c",
+    "ceramics": "b9163ddcbf86d28697b189cfd13e764aaeed399bd869d024d33093f5589f8710",
+    "plinth-native": "85aa820fa3bb6f595178db02a55a9e3a8f410b5a9c330bdef116cfe1854c8283",
+    "egg-standalone": "f4097be4a85941247eeb78de857395e37845d9426a5fd123905f204bdc8dbde2",
+    "speaker-standalone": "acdee8e9b58ba28cdd6004709d002f7ecd544e97e6bfb46f349018db35001ed1"
+  },
+  "standaloneChairSpeakerTestsPassed": true
+}

@@ -3,6 +3,8 @@
  'use strict';
  const $=id=>document.getElementById(id),iframe=$('stage'),run=$('run'),stop=$('stop'),save=$('save'),status=$('status'),details=$('details');
  const one=(p,k,v)=>p.getAll(k).length===1&&p.get(k)===v,p=new URLSearchParams(location.search);
+ const observationBudgetMs=window.EP01SnagObservedContinuity?.observationBudgetMs?.(p)??5000;
+ const budgetLabel=$('observation-budget');if(budgetLabel)budgetLabel.textContent='父页面可见绘制回执墙钟等待上限：'+observationBudgetMs/1000+'秒。仅等待真实的两个可见 RAF；源时间、实体、可见性及不计分审核条件不变，不重试。';
  let cancelled=false,evidence=null,running=false,parentEpoch=0,parentIncident=null,activeAPI=null,lastObserved=null,lastSimulationReceipt=null,previousRAF=null,initialParentEpoch=0,baseline=null;
  document.addEventListener('visibilitychange',()=>{parentEpoch++;if(running&&(document.hidden||document.visibilityState!=='visible')&&!parentIncident)parentIncident={reason:'parent-hidden',at:performance.now()};});
  function report(text,data){status.textContent=text;if(data!==undefined)details.textContent=JSON.stringify(data,null,2);}
@@ -19,7 +21,7 @@
   assert(d?.contextOK&&d.visibleCanvas&&d.serial===(lastObserved?.draw.serial||0)+1,'实际绘制确认不连续');
   assert(sameState(semantic(d),baseline),'不应改变钥匙、挂钩或芯片状态');
   const expected={parentEpoch:initialParentEpoch,childVisibilityEpoch:d.childVisibilityEpoch,contextEpoch:d.contextEpoch,sourceId:d.sourceId,sourceStamp:d.sourceStamp,drawSerial:d.serial};
-  const ack=await window.EP01SnagObservedContinuity.twoVisibleFrames({requestFrame:requestAnimationFrame.bind(window),cancelFrame:cancelAnimationFrame.bind(window),readState:gateState,expected,previousTimestamp:previousRAF,timeoutMs:5000});
+  const ack=await window.EP01SnagObservedContinuity.twoVisibleFrames({requestFrame:requestAnimationFrame.bind(window),cancelFrame:cancelAnimationFrame.bind(window),readState:gateState,expected,previousTimestamp:previousRAF,timeoutMs:observationBudgetMs});
   previousRAF=ack.second;lastObserved={kind,draw:d,observedParentRAF:ack,expected};return lastObserved;
  }
  function failureReceipt(e){
@@ -36,9 +38,9 @@
  save.onclick=()=>{if(!evidence)return;const blob=new Blob([JSON.stringify(evidence,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ep01-chen-snag-diagnostic-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  run.onclick=async()=>{
   if(running)return;running=true;run.disabled=true;stop.disabled=false;save.disabled=true;cancelled=false;parentIncident=null;activeAPI=api();initialParentEpoch=parentEpoch;lastObserved=null;lastSimulationReceipt=null;previousRAF=null;baseline=null;
-  evidence={scope:'Independent source checkpoint assumes already observed reflection; actual short controller route and supported Chen lace diagnostic with visible WebGL draws and two strictly increasing visible parent RAF opportunities per receipt. No normal completion, key/hook/score, pre-station lace acquisition or post-release gravity claim.',checkpoint:null,setupDraws:[],approach:[],frames:[],result:'incomplete'};
+  evidence={scope:'Independent source checkpoint assumes already observed reflection; actual short controller route and supported Chen lace diagnostic with visible WebGL draws and two strictly increasing visible parent RAF opportunities per receipt. No normal completion, key/hook/score, pre-station lace acquisition or post-release gravity claim.',observationBudgetMs,checkpoint:null,setupDraws:[],approach:[],frames:[],result:'incomplete'};
   try{
-   assert(!document.hidden&&document.visibilityState==='visible','父页面不可见');const q=activeAPI?.snagDiagnosticQA;assert(q&&window.EP01SnagObservedContinuity,'缺少独立实际绘制与连续性接口');evidence.checkpoint=q.checkpoint();baseline=semantic(evidence.checkpoint);
+   assert(!document.hidden&&document.visibilityState==='visible','父页面不可见');const q=activeAPI?.snagDiagnosticQA;assert(q&&typeof window.EP01SnagObservedContinuity?.observationBudgetMs==='function','缺少独立实际绘制与连续性接口');evidence.checkpoint=q.checkpoint();baseline=semantic(evidence.checkpoint);
    evidence.setupDraws.push(await observeDraw(q.draw(),'checkpoint'));
    requireCurrentBeforeStep();q.approach();evidence.setupDraws.push(await observeDraw(q.draw(),'approach-command'));
    for(let i=0;i<200;i++){requireCurrentBeforeStep();const r=q.stepAndDraw(),a=r.state.players.chen,receipt=await observeDraw(r.draw,'approach');evidence.approach.push({position:a.p,queued:a.queued,moving:a.moving,routeOutcome:a.routeOutcome,receipt});report('实际近距步行 · '+(i+1)+' 次连续观察确认',{position:a.p,queued:a.queued});if(a.queued===0&&!a.moving)break;}

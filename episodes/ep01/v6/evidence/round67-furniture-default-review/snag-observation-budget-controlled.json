@@ -1,0 +1,141 @@
+{
+  "scope": "Deterministic native observer scheduling only; no actual browser timing or GL claim. Only explicit QA wall budget changes.",
+  "defaultQueries": [
+    "",
+    "?physicalSnagDiagnostic=1",
+    "?snagObservationBudget",
+    "?snagObservationBudget=5s",
+    "?snagObservationBudget=30",
+    "?snagObservationBudget=30000",
+    "?snagObservationBudget=30S",
+    "?snagObservationBudget=30s%20",
+    "?snagObservationBudget=30s&snagObservationBudget=30s",
+    "?snagObservationBudget=30s&snagObservationBudget=5s"
+  ],
+  "explicit": "?physicalSnagDiagnostic=1&snagObservationBudget=30s",
+  "checks": [
+    {
+      "name": "default before 5s exactly accepted",
+      "scheduled": [
+        5000
+      ]
+    },
+    {
+      "name": "default 5s timer no second RAF",
+      "code": "parent-raf-observation-timeout",
+      "requests": 2,
+      "scheduled": [
+        5000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "default deadline wins delayed timer",
+      "code": "parent-raf-observation-timeout",
+      "requests": 2,
+      "scheduled": [
+        5000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "exact 30s gate accepts both real callbacks after old 5s",
+      "scheduled": [
+        30000
+      ]
+    },
+    {
+      "name": "extended 30s no second RAF",
+      "code": "parent-raf-observation-timeout",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended deadline wins delayed timer",
+      "code": "parent-raf-observation-timeout",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended parent hidden restored",
+      "code": "parent-hidden",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended child hidden restored",
+      "code": "child-hidden",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended context lost restored",
+      "code": "child-context-lost",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended child frame changed",
+      "code": "child-source-frame-changed",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended draw serial changed",
+      "code": "child-draw-receipt-changed",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended source replaced",
+      "code": "child-source-replaced",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended equal timestamp prohibited",
+      "code": "parent-raf-not-strictly-increasing",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "extended nonfinite timestamp prohibited",
+      "code": "parent-raf-nonfinite-timestamp",
+      "requests": 2,
+      "scheduled": [
+        30000
+      ],
+      "sourceRetained": true
+    },
+    {
+      "name": "invalid direct budget rejected before any request"
+    }
+  ]
+}

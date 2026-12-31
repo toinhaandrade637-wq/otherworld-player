@@ -67,10 +67,10 @@
   ];
 
   // Stand-alone speaker pair visible beside, not on top of, the console
-  // in the room reference. Diagnostic only: exact measured relative
+  // in the room reference. Default native support: exact measured relative
   // spacing is a conservative interpretation of the perspective image.
   const speakerQuery=new URLSearchParams(globalThis.location?.search||''),speakerValues=speakerQuery.getAll('consoleSpeakerStands');
-  const CONSOLE_SPEAKERS={enabled:speakerValues.length===1&&speakerValues[0]==='separate'&&speakerQuery.get('consoleProps')!=='legacy',centers:[-6.35,4.70],z:-4.245,baseW:.46,baseD:.37,topY:.235};
+  const CONSOLE_SPEAKERS={enabled:(speakerValues.length===0||speakerValues.length===1&&speakerValues[0]==='separate')&&speakerQuery.get('consoleProps')!=='legacy',centers:[-6.35,4.70],z:-4.245,baseW:.46,baseD:.37,topY:.235};
   if(CONSOLE_SPEAKERS.enabled)for(const x of CONSOLE_SPEAKERS.centers)OBSTACLES.push({id:'console_speaker_'+(x<0?'left':'right'),type:'rect',x0:x-CONSOLE_SPEAKERS.baseW/2,x1:x+CONSOLE_SPEAKERS.baseW/2,z0:CONSOLE_SPEAKERS.z-CONSOLE_SPEAKERS.baseD/2,z1:CONSOLE_SPEAKERS.z+CONSOLE_SPEAKERS.baseD/2});
 
   // 关键点（路线/机关端点）。全部是 0.03 m 小人可站立的脚点。

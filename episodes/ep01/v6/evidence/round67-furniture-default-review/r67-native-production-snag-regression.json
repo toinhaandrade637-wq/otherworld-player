@@ -1,0 +1,3196 @@
+{
+  "scope": "Current full production stage/world/finish wrapper; actual native cast and keeper geometry; DOM/texture stubs; isolated assumed reflection, no optical or GPU proof",
+  "sourceTicks": 18,
+  "station": [
+    4.24698,
+    1.6170000000000002
+  ],
+  "positive": {
+    "status": "diagnostic-complete",
+    "proofs": [
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.001760535042794369,
+          1.6171639838202538
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 0,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726097,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.2497938240257165,
+          0.001760535042794371,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 1,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246967971435464,
+          1.617004376142355
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261565,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.001760535042794369,
+          1.6171639838202538
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 2,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2469335448542065,
+          1.6170169009635769
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726097,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.2497938240257165,
+          0.0017605350427943674,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 3,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246879208924752,
+          1.617036669054903
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726156,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.001760535042794371,
+          1.6171639838202545
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 4,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2468074523156245,
+          1.6170627750075703
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.4946988172615,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943695,
+          1.6171639838202545
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 5,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2467207636953495,
+          1.617094313412816
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.4946988172615,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943697,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 6,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246621631732451,
+          1.6171303788618767
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261366,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943693,
+          1.6171639838202538
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 7,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246512545095454,
+          1.6171700659459896
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726097,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943693,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 8,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246395992452884,
+          1.6172124692563914
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261366,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.2497938240257165,
+          0.00176053504279437,
+          1.6171639838202536
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 9,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246274462473264,
+          1.6172566833843196
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726153,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943697,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 10,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246150443825119,
+          1.6173018029210104
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261366,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943702,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 11,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.246026425176974,
+          1.6173469224577015
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261366,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.00176053504279437,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 12,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245904895197354,
+          1.6173911365856297
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261366,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025715,
+          0.0017605350427943665,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 13,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245788342554784,
+          1.6174335398960316
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726084,
+        "progress": 5.759122377168547e-14,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025715,
+          0.0017605350427943689,
+          1.6171639838202543
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 14,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2456792559177865,
+          1.6174732269801444
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260975,
+        "progress": 1.7794434023845617e-14,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943687,
+          1.6171639838202538
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 15,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2455801239548885,
+          1.6175092924292052
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726097,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025715,
+          0.0017605350427943702,
+          1.6171639838202538
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 16,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245493435334613,
+          1.6175408308344508
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726156,
+        "progress": 9.738801351952531e-14,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025715,
+          0.0017605350427943676,
+          1.6171639838202547
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 17,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245421678725486,
+          1.6175669367871182
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726147,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943687,
+          1.6171639838202536
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 18,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2453673427960315,
+          1.6175867048784442
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726115,
+        "progress": 3.979678974783985e-14,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.249793824025716,
+          0.0017605350427943693,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 19,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245332916214774,
+          1.6175992296996662
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261366,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494668597784425,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.2497938240257165,
+          0.0017605350427943693,
+          1.617163983820254
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 20,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.5235987755982987,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726155,
+        "progress": 0,
+        "contactGapMm": 0.00237967135518949,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.35084483442212006,
+          0.9364336079826028,
+          0
+        ],
+        "groundSupportVertices": 110,
+        "contact": {
+          "normal": [
+            0.35084483442212006,
+            0.9364336079826028,
+            0
+          ],
+          "point": [
+            4.278011917637556,
+            0.0009326565374380907,
+            1.6209936141967773
+          ],
+          "keeperLocal": [
+            0.0008094033536112899,
+            -0.0050989354510233825,
+            0.0009936141967772372
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494717975183484,
+        "materialStepMm": 0.10934366603659294,
+        "sourceExit": [
+          4.249776671444232,
+          0.0018622174450705195,
+          1.6171349521600342
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 21,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.5267621848675385,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726098,
+        "progress": 0.007084075911981571,
+        "contactGapMm": 0.0026386681744168723,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.3508448345436521,
+          0.9364336079370695,
+          0
+        ],
+        "groundSupportVertices": 105,
+        "contact": {
+          "normal": [
+            0.3508448345436521,
+            0.9364336079370695,
+            0
+          ],
+          "point": [
+            4.2779827397032095,
+            0.0009435883616085277,
+            1.6210731267929077
+          ],
+          "keeperLocal": [
+            0.0007782458997290575,
+            -0.005098671443409649,
+            0.0010731267929076083
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494860360384415,
+        "materialStepMm": 0.1461192257857336,
+        "sourceExit": [
+          4.2497275154927365,
+          0.001961396089138085,
+          1.6170518194212675
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 22,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.535816080362259,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726066,
+        "progress": 0.0273737661055066,
+        "contactGapMm": 0.003349966390648401,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.3544067471396011,
+          0.9350913632271057,
+          0
+        ],
+        "groundSupportVertices": 64,
+        "contact": {
+          "normal": [
+            0.3544067471396011,
+            0.9350913632271057,
+            0
+          ],
+          "point": [
+            4.27789950855009,
+            0.0009748429081220171,
+            1.6213115453720093
+          ],
+          "keeperLocal": [
+            0.0006893437101569948,
+            -0.005097851555179231,
+            0.0013115453720091708
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494714531883616,
+        "materialStepMm": 0.19584161562163888,
+        "sourceExit": [
+          4.249649737642231,
+          0.0020556288676250737,
+          1.6169204845946414
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 23,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.5501059636129627,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726075,
+        "progress": 0.05944102607499825,
+        "contactGapMm": 0.002911314087373801,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.3582225136573647,
+          0.9336362411073167,
+          0
+        ],
+        "groundSupportVertices": 60,
+        "contact": {
+          "normal": [
+            0.3582225136573647,
+            0.9336362411073167,
+            0
+          ],
+          "point": [
+            4.277748018686222,
+            0.0010325081678031669,
+            1.6204371452331543
+          ],
+          "keeperLocal": [
+            0.0005272649746559022,
+            -0.005095627925927384,
+            0.0004371452331541903
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49465693385402,
+        "materialStepMm": 0.2420455362166275,
+        "sourceExit": [
+          4.249546655491371,
+          0.0021425954567844737,
+          1.6167468124682183
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 24,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.5689773361501513,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726103,
+        "progress": 0.10187094495948892,
+        "contactGapMm": 0.0021571376725105207,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.3623181069905622,
+          0.9320544991290882,
+          0
+        ],
+        "groundSupportVertices": 42,
+        "contact": {
+          "normal": [
+            0.3623181069905622,
+            0.9320544991290882,
+            0
+          ],
+          "point": [
+            4.27758758589212,
+            0.0010945856729870553,
+            1.6190859079360962
+          ],
+          "keeperLocal": [
+            0.0003552725452107149,
+            -0.005092326064817543,
+            -0.0009140920639039152
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.4948355676987,
+        "materialStepMm": 0.28294379181668267,
+        "sourceExit": [
+          4.249421557832248,
+          0.0022201544505656276,
+          1.6165366618794565
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 25,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.5917756995043274,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881725967,
+        "progress": 0.1532528370332644,
+        "contactGapMm": 0.0019737842943231576,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.3714760512204849,
+          0.9284425363853359,
+          0
+        ],
+        "groundSupportVertices": 60,
+        "contact": {
+          "normal": [
+            0.3714760512204849,
+            0.9284425363853359,
+            0
+          ],
+          "point": [
+            4.277405959291287,
+            0.0011666208221304925,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            0.000159956777759975,
+            -0.005086937574547524,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49446659348014,
+        "materialStepMm": 0.3185335563635569,
+        "sourceExit": [
+          4.2492777359428615,
+          0.0022863960891380836,
+          1.6162959092619693
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 26,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.6178465552059924,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260854,
+        "progress": 0.2121725902548696,
+        "contactGapMm": 0.0026344493109276617,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.38221775900776345,
+          0.9240722832652666,
+          8.428501698779823e-11
+        ],
+        "groundSupportVertices": 54,
+        "contact": {
+          "normal": [
+            0.38221775900776345,
+            0.9240722832652666,
+            8.428501698779823e-11
+          ],
+          "point": [
+            4.27721495070829,
+            0.001244684620501176,
+            1.6201192140579221
+          ],
+          "keeperLocal": [
+            -0.000046239378330449884,
+            -0.005079102996811892,
+            0.00011921405792203466
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49461814475619,
+        "materialStepMm": 0.34852747459196504,
+        "sourceExit": [
+          4.24911851156095,
+          0.0023396892835168062,
+          1.6160304666144714
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 27,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.6465354047856495,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817261295,
+        "progress": 0.2772063784075478,
+        "contactGapMm": 0.003118753354877429,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.4022916337895975,
+          0.9155115735930903,
+          0
+        ],
+        "groundSupportVertices": 25,
+        "contact": {
+          "normal": [
+            0.4022916337895975,
+            0.9155115735930903,
+            0
+          ],
+          "point": [
+            4.2770020336206604,
+            0.0013356054606960268,
+            1.6201987266540527
+          ],
+          "keeperLocal": [
+            -0.00027742443730314375,
+            -0.005066703243021569,
+            0.0001987266540526278
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49464023154775,
+        "materialStepMm": 0.3729270888693751,
+        "sourceExit": [
+          4.248947261546733,
+          0.002378721778386218,
+          1.6157462935161313
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 28,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.6771877497737999,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260556,
+        "progress": 0.3469158033530879,
+        "contactGapMm": 0.0022722295974654566,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.41928867861966634,
+          0.9078529638555873,
+          0
+        ],
+        "groundSupportVertices": 20,
+        "contact": {
+          "normal": [
+            0.41928867861966634,
+            0.9078529638555873,
+            0
+          ],
+          "point": [
+            4.276824475288888,
+            0.0014157811238208013,
+            1.620596170425415
+          ],
+          "keeperLocal": [
+            -0.0004717099482058797,
+            -0.005052272775508014,
+            0.0005961704254149325
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.4947088642468,
+        "materialStepMm": 0.39105791247637856,
+        "sourceExit": [
+          4.248767438898295,
+          0.0024025324641812084,
+          1.6154494032552782
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 29,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.7091490917009458,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726091,
+        "progress": 0.4198444922718263,
+        "contactGapMm": 0.0019626420277093944,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.45298154681991926,
+          0.8915198922293509,
+          0
+        ],
+        "groundSupportVertices": 14,
+        "contact": {
+          "normal": [
+            0.45298154681991926,
+            0.8915198922293509,
+            0
+          ],
+          "point": [
+            4.276666705869046,
+            0.00149246513562662,
+            1.6206756830215454
+          ],
+          "keeperLocal": [
+            -0.0006462090156417168,
+            -0.005034336695453081,
+            0.0006756830215453036
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.4948604767929,
+        "materialStepMm": 0.40262006947004014,
+        "sourceExit": [
+          4.248582589558537,
+          0.0024105350427943676,
+          1.6151458635310112
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 30,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.7417649320975901,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726091,
+        "progress": 0.4945161290459607,
+        "contactGapMm": 0.002309880850273742,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.5024262213820814,
+          0.8646200853945761,
+          0
+        ],
+        "groundSupportVertices": 10,
+        "contact": {
+          "normal": [
+            0.5024262213820814,
+            0.8646200853945761,
+            0
+          ],
+          "point": [
+            4.2765348273092965,
+            0.0015628726041961585,
+            1.6213910579681396
+          ],
+          "keeperLocal": [
+            -0.0007942347026814088,
+            -0.005013418709686836,
+            0.0013910579681395419
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49463254864035,
+        "materialStepMm": 0.4065902229247617,
+        "sourceExit": [
+          4.248396364348695,
+          0.002402532464181206,
+          1.6148417925217984
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 31,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.774380772494234,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726076,
+        "progress": 0.5694338503800039,
+        "contactGapMm": 0.0032041679901181537,
+        "pocketSections": 0,
+        "contactNormal": [
+          0.5501629747258966,
+          0.8350573041658593,
+          -6.929867772533469e-11
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.5501629747258966,
+            0.8350573041658593,
+            -6.929867772533469e-11
+          ],
+          "point": [
+            4.27643361239903,
+            0.0016247423158780355,
+            1.6206756830215456
+          ],
+          "keeperLocal": [
+            -0.0009105282160025574,
+            -0.0049900063615932865,
+            0.0006756830215455256
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49469443049366,
+        "materialStepMm": 0.40251521521752515,
+        "sourceExit": [
+          4.248212525369819,
+          0.002378721778386221,
+          1.6145433513762217
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 32,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.8063421144213802,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260705,
+        "progress": 0.6430808897583119,
+        "contactGapMm": 0.0019506061735634428,
+        "pocketSections": 14,
+        "contactNormal": [
+          0.662282307147522,
+          0.7492543931398439,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.662282307147522,
+            0.7492543931398439,
+            0
+          ],
+          "point": [
+            4.27634539165024,
+            0.0016918533724372665,
+            1.6211525201797485
+          ],
+          "keeperLocal": [
+            -0.0010164126142728196,
+            -0.004957214767663282,
+            0.0011525201797484286
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49463565937816,
+        "materialStepMm": 0.3907080284291174,
+        "sourceExit": [
+          4.248034946309403,
+          0.002339689283516807,
+          1.6142567343502146
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 33,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.8369944594095305,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260634,
+        "progress": 0.7139223115150968,
+        "contactGapMm": 0.002170596561131841,
+        "pocketSections": 22,
+        "contactNormal": [
+          0.7824201327133499,
+          0.62275094213082,
+          3.068897402231871e-10
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.7824201327133499,
+            0.62275094213082,
+            3.068897402231871e-10
+          ],
+          "point": [
+            4.276311129745515,
+            0.0017288417593536093,
+            1.6199603080749505
+          ],
+          "keeperLocal": [
+            -0.0010612805494364817,
+            -0.004934217218311239,
+            -0.00003969192504960084
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49463194369275,
+        "materialStepMm": 0.3704205064134235,
+        "sourceExit": [
+          4.2478676062470475,
+          0.0022863960891380854,
+          1.6139881578756996
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 34,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.8656833089891874,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260385,
+        "progress": 0.7804076492526588,
+        "contactGapMm": 0.0014662468012774758,
+        "pocketSections": 24,
+        "contactNormal": [
+          0.9815128607106021,
+          -0.19139619708784772,
+          -3.4830602248040337e-9
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.9815128607106021,
+            -0.19139619708784772,
+            -3.4830602248040337e-9
+          ],
+          "point": [
+            4.276293269111861,
+            0.0017926407312316328,
+            1.6196422576904348
+          ],
+          "keeperLocal": [
+            -0.0010999348689007759,
+            -0.004880410577141277,
+            -0.00035774230956531206
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49473602393133,
+        "materialStepMm": 0.339171924724401,
+        "sourceExit": [
+          4.247714576737706,
+          0.0022201544505656245,
+          1.6137438497845369
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 35,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.8917541646908527,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.4946988172607,
+        "progress": 0.8409742535320259,
+        "contactGapMm": 0.002164187901342737,
+        "pocketSections": 28,
+        "contactNormal": [
+          0.9393724533681942,
+          -0.34289851830099777,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.9393724533681942,
+            -0.34289851830099777,
+            0
+          ],
+          "point": [
+            4.27629648997072,
+            0.0018016544127819436,
+            1.6185294389724731
+          ],
+          "keeperLocal": [
+            -0.0011000000536168192,
+            -0.00487083894520953,
+            -0.001470561027526962
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494701141344436,
+        "materialStepMm": 0.2982228757689467,
+        "sourceExit": [
+          4.247580002131215,
+          0.002142595456784476,
+          1.6135300397227452
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 36,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.9145525280450286,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726147,
+        "progress": 0.8940511678670724,
+        "contactGapMm": 0.0022981278884772628,
+        "pocketSections": 40,
+        "contactNormal": [
+          0.9393724533804201,
+          -0.3428985182675046,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.9393724533804201,
+            -0.3428985182675046,
+            0
+          ],
+          "point": [
+            4.276306377731508,
+            0.0018287419900508877,
+            1.6213115453720093
+          ],
+          "keeperLocal": [
+            -0.0011000000317962868,
+            -0.004842003122771118,
+            0.0013115453720091708
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49480956478391,
+        "materialStepMm": 0.2477592346904077,
+        "sourceExit": [
+          4.247468073234779,
+          0.002055628867625072,
+          1.6133529514723755
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 37,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.9334239005822174,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726049,
+        "progress": 0.9380633927528208,
+        "contactGapMm": 0.0022145088142139207,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.9393724533802835,
+          -0.34289851826787876,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.9393724533802835,
+            -0.34289851826787876,
+            0
+          ],
+          "point": [
+            4.276314562512653,
+            0.0018511642448391927,
+            1.6213115453720093
+          ],
+          "keeperLocal": [
+            -0.001100000013733733,
+            -0.004818133724953558,
+            0.0013115453720091708
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49470566695677,
+        "materialStepMm": 0.1936469248561971,
+        "sourceExit": [
+          4.247382994522337,
+          0.0019613960891380878,
+          1.6132187974565835
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 38,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.9477137838329209,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726052,
+        "progress": 0.9714364659791168,
+        "contactGapMm": 0.0021896475136943382,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.9393724533455601,
+          -0.3428985183630044,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.9393724533455601,
+            -0.3428985183630044,
+            0
+          ],
+          "point": [
+            4.27632078474973,
+            0.0018682100989226493,
+            1.6208345890045166
+          ],
+          "keeperLocal": [
+            -0.0011000000000016099,
+            -0.004799987723309011,
+            0.000834589004516495
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.494737466239066,
+        "materialStepMm": 0.14700706078371306,
+        "sourceExit": [
+          4.247328945137864,
+          0.0018622174450705195,
+          1.613133775144591
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 39,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.9567676793276414,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726024,
+        "progress": 0.9926013829212136,
+        "contactGapMm": 0.002049657770500118,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.9393724533794657,
+          -0.3428985182701199,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.9393724533794657,
+            -0.3428985182701199,
+            0
+          ],
+          "point": [
+            4.276324730949504,
+            0.001879020735790339,
+            1.6206756830215454
+          ],
+          "keeperLocal": [
+            -0.0010999999912935385,
+            -0.004788479362776694,
+            0.0006756830215453036
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0.11004052761737391,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943697,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 40,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245320887650238,
+          1.617603605842021
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726037,
+        "progress": 0.9999999999998497,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943702,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 41,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245323128714774,
+          1.6175865421996662
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726054,
+        "progress": 0.999999999999947,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.001760535042794369,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 42,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245329542796031,
+          1.6175377048784443
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.4946988172604,
+        "progress": 0.9999999999998674,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943684,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 43,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245339666225486,
+          1.6174606242871181
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260385,
+        "progress": 0.9999999999997701,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943697,
+          1.6131040644048447
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 44,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245353035334613,
+          1.6173588308344506
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260314,
+        "progress": 0.9999999999997303,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943684,
+          1.6131040644048438
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 45,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245369186454888,
+          1.6172358549292052
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.4946988172606,
+        "progress": 0.9999999999999868,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943693,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 46,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245387655917787,
+          1.6170952269801444
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726047,
+        "progress": 0.9999999999998674,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.001760535042794372,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 47,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245407980054783,
+          1.6169404773960316
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726055,
+        "progress": 0.999999999999947,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943665,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 48,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2454296951973545,
+          1.6167751365856295
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726055,
+        "progress": 0.999999999999947,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943684,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 49,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245452337676975,
+          1.6166027349577015
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726047,
+        "progress": 0.9999999999998674,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943695,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 50,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.24547544382512,
+          1.6164268029210105
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726055,
+        "progress": 0.999999999999947,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.00176053504279437,
+          1.6131040644048438
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 51,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245498549973264,
+          1.6162508708843195
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.4946988172606,
+        "progress": 0.9999999999999868,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.001760535042794367,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 52,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245521192452884,
+          1.6160784692563914
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726055,
+        "progress": 0.999999999999947,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943697,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 53,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245542907595455,
+          1.6159131284459893
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260385,
+        "progress": 0.9999999999997701,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943689,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 54,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245563231732452,
+          1.6157583788618766
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726047,
+        "progress": 0.9999999999998674,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943684,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 55,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.24558170119535,
+          1.6156177509128158
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260385,
+        "progress": 0.9999999999997701,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943697,
+          1.6131040644048442
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 56,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245597852315625,
+          1.6154947750075703
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726059,
+        "progress": 0.9999999999999073,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943689,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 57,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245611221424753,
+          1.6153929815549029
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260385,
+        "progress": 0.9999999999997701,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942262,
+          0.0017605350427943693,
+          1.6131040644048447
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 58,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.245621344854207,
+          1.6153159009635767
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726033,
+        "progress": 0.9999999999997303,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.0017605350427943689,
+          1.6131040644048444
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 59,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.2456277589354645,
+          1.6152670636423547
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.49469881726047,
+        "progress": 0.9999999999998674,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      },
+      {
+        "actualMeshLengthMm": 43.49471353668118,
+        "materialStepMm": 0,
+        "sourceExit": [
+          4.247310033942261,
+          0.00176053504279437,
+          1.613104064404844
+        ],
+        "token": "chen-diagnostic-1",
+        "index": 60,
+        "identity": "chen-left-lace",
+        "frameCurrent": true,
+        "nativePosition": [
+          4.24563,
+          1.61525
+        ],
+        "nativeYaw": 0.959931088596881,
+        "actualHardPairs": 0,
+        "selfPairs": 0,
+        "groundPenetration": 0,
+        "bodySupport": true,
+        "fullLengthMm": 43.494698817260534,
+        "progress": 0.999999999999947,
+        "contactGapMm": 0.0020662657747770575,
+        "pocketSections": 48,
+        "contactNormal": [
+          0.939372453389361,
+          -0.3428985182430114,
+          0
+        ],
+        "groundSupportVertices": 0,
+        "contact": {
+          "normal": [
+            0.939372453389361,
+            -0.3428985182430114,
+            0
+          ],
+          "point": [
+            4.276326145859877,
+            0.001882896890855121,
+            1.6207550764083862
+          ],
+          "keeperLocal": [
+            -0.001099999988171215,
+            -0.0047843530388134705,
+            0.0007550764083861239
+          ]
+        },
+        "actorPairs": {},
+        "fixturePairs": {},
+        "actualMeshUuid": "0a12580e-60ec-476b-aebc-ee52484d959d"
+      }
+    ],
+    "unchanged": true
+  },
+  "negative": {
+    "omittedRuntime": true,
+    "staleNativeFoot": true,
+    "interruption": true,
+    "reset": true
+  },
+  "ordinary": {
+    "normal": "{\"actor\":[-3.847,0.006,0.389],\"key\":{\"uuid\":\"0372e993-6d0d-4a8f-93a9-f8f68b78403c\",\"visible\":false,\"p\":[-3.72,0.012060000000000001,2.86],\"q\":[0,0,0,1]},\"shutter\":[-0.07750000000000012,0,0.0820000000000003],\"last\":100}",
+    "repeatExact": true
+  }
+}
