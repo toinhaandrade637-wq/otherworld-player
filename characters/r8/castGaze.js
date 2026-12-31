@@ -27,7 +27,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
  const axis=h.userData.chin
  function yEye(q,d){
   const w=max(0,1-q*q),k=q*(tilt+identity.eyeTilt-[0,.32,.72,.28,.74,.8,.37,.44][who])+.1*d-.03
-  const open=ap*identity.eyeOpen*[1,.93,1.03,1.04,.99,1.01,1,1.03][who]
+  const open=ap*1.16*identity.eyeOpen*[1,.93,1.03,1.04,.99,1.01,1,1.03][who]
   return [k-open*.455*pow(w,.78)-.21,k+open*.494*pow(w,.77)+.29-.42*q*w]
  }
  function chart(x,y){
@@ -101,8 +101,8 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
   })
   // Fine eyebrow hairs follow the superciliary ridge.
   const fibre=mat('眉毛 · 细毫',.79)
-  fibre.transparent=true;fibre.opacity=.53;fibre.depthWrite=false;fibre.forceSinglePass=true
-  const count=who===5?81:who===1?24:46
+  fibre.transparent=true;fibre.opacity=.68;fibre.depthWrite=false;fibre.forceSinglePass=true
+  const count=who===5?96:who===1?42:who===2?54:46
   let vec=[]
   for(let k=0;k<count;k++){
    const u=ran(),x=14+31.8*u,y=(who===1?15.2:who===3?11.2:14.2)+3.01*sin(u*2.48)-1.44*u*u+(ran()-.5)*(3.69-u*1.05)+.23*d
