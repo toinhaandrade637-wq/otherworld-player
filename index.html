@@ -10,11 +10,6 @@ if(!location.hash||/^#(ep00|overview|home)$/i.test(location.hash)){
 @media(max-width:440px){#quality-control .quality{padding:0 7px;gap:3px;min-height:44px;font-size:12px}#quality-control .quality svg,#quality-control .quality-current,#quality-control .quality i{display:none}}
 @media(max-width:360px){#quality-control .quality{padding:0 5px}}
 html[data-portal-scene="ep03"] #quality-control{display:none!important}
-#stage-poster.ep02-stills .spinner{display:none}
-#stage-poster.ep02-stills .preview-hint{top:clamp(80px,12vh,114px);max-width:90vw;white-space:normal;text-align:center;line-height:1.4;pointer-events:none}
-#stage-poster.ep02-stills img{object-fit:contain}
-#stage-poster.ep02-stills{background:#0e191c}
-body.studio-clean #stage-poster.ep02-stills .preview-hint{display:none}
 /* EP01 only: enter either actual survey scale from the shot, without
    adding choices to other scenes or hiding the route tools. */
 html[data-portal-scene="ep01"] #ep01-walk-micro{pointer-events:auto;flex:none;font-size:14px;min-height:40px;padding:0 12px;margin-top:7px;white-space:nowrap}
@@ -124,7 +119,7 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v49.3-helm-eye-ep00-r9-ep05-r50-ep03-r30-ep08r7-ep06-r11-ep01r59-ep02v19-still19"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v19-still19"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1-ep01r34-look"></script>
+<script src="scene-catalog.js?v=ep07-v49.3-helm-eye-ep00-r9-ep05-r50-ep03-r30-ep08r7-ep06-r11-ep01r59-ep02v18-restore"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v18-restore"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1-ep01r34-look"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -316,7 +311,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
    if(openPanel==='cameras')renderPanel();
    return;
   }
-  const meta=c&&cameraMeta(c),image=c&&canStatic(c)&&meta.preview;if(!image){toast('此机位等待实时三维载入后切换。');return;}previewSelection=String(c.id);studio.activeCamera=c.id;studio.cameras=studio.cameras.map(x=>({...x,active:String(x.id)===previewSelection}));showPoster(image,!!meta.preview&&!isHistorical(meta)&&!meta.thumbnailOnly);const m=cameraMeta(c);$('poster-text').textContent=(isHistorical(m)?'历史'+(m.version||'')+'静态参考 · ':'静态预览 · ')+(row?.id==='ep02'&&loadLabel48||'正在载入三维模型');renderFilm();if(openPanel==='cameras')renderPanel()}
+  const meta=c&&cameraMeta(c),image=c&&canStatic(c)&&meta.preview;if(!image){toast('此机位等待实时三维载入后切换。');return;}previewSelection=String(c.id);studio.activeCamera=c.id;studio.cameras=studio.cameras.map(x=>({...x,active:String(x.id)===previewSelection}));showPoster(image,!!meta.preview&&!isHistorical(meta)&&!meta.thumbnailOnly);const m=cameraMeta(c);$('poster-text').textContent=(isHistorical(m)?'历史'+(m.version||'')+'静态参考 · ':'静态预览 · ')+'正在载入三维模型';renderFilm();if(openPanel==='cameras')renderPanel()}
  function stepCamera(delta){const c=filmCameras().filter(x=>!x.disabled&&(studio.ready||canStatic(x)));if(!c.length)return;let i=c.findIndex(x=>String(x.id)===String(studio.activeCamera)||x.active);chooseCamera(c[i<0?(delta>0?0:c.length-1):(i+delta+c.length)%c.length].id)}
  function filmCameras(){const all=studio.cameras||[];if(row?.id!=='ep07')return all;const order=['dock','dock-lower','hero','waterline','horizon','overview','work','passenger','vessel','shore','corridor','cabin','keys','darkbox','terminal'];return order.map(id=>all.find(c=>String(c.id)===id)).filter(c=>c&&cameraThumb(c));}
  function renderFilm(){const c=filmCameras(),all=studio.cameras||[],s=$('film-strip'),active=String(studio.activeCamera?.id??studio.activeCamera??c.find(x=>x.active)?.id??''),key=row?.id+'|'+c.map(x=>x.id+':'+x.label+':'+cameraThumb(x)).join(';');let idx=c.findIndex(x=>String(x.id)===active||x.active);
@@ -325,15 +320,6 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   const actual=all.find(x=>String(x.id)===active||x.active),shot=actual?.label||(idx>=0?c[idx]?.label:null);$('shot-title').textContent=row?.assetTitle?(shot?row.assetTitle+' · '+shot:row.assetTitle):(shot||row?.title||'制作总览');$('film-count').textContent=c.length?(idx>=0?String(idx+1).padStart(2,'0'):'—')+' / '+String(c.length).padStart(2,'0'):'— / —';$('film-prev').disabled=$('film-next').disabled=c.filter(x=>!x.disabled&&(studio.ready||canStatic(x))).length<2;
  }
  let loadLabel48='';
- window.addEventListener('message',e=>{
-  if(row?.id!=='ep02'||studio.ready||e.data?.type!=='ep02:no-webgl'||e.origin!==location.origin)return;
-  const f=document.querySelector('iframe[data-portal-frame]');
-  if(!f||e.source!==f.contentWindow)return;
-  loadLabel48='WebGL 未启用，可切换下方机位。开启硬件加速后刷新可进入三维。';
-  if($('stage-poster').hidden)showPoster(thumbs().ep02?.poster||row.poster,true);
-  $('stage-poster').classList.add('ep02-stills');
-  $('poster-text').textContent=posterLabel()+loadLabel48;
- });
  function updateStudio(ev){const next=ev?.detail||api()?.getState?.();if(!next||!row||next.scene!==row.id)return;
   const previousError=studio.error;const becameReady=!!next.ready&&!studio.ready;
   if(becameReady)loadLabel48='';
@@ -618,7 +604,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   return true;
  }
  window.addEventListener('message',ep01BootProgress);
- function sceneChange(ev){$('stage-poster').classList.remove('ep02-stills');endPath();loadLabel48='';perf.warmResume=!!ev?.detail?.warmResume;pathScroll=0;pathFilter='';endPreviewAttempt();settlePreviewGate('scene-cancelled');previewGate=null;previewHistory.clear();
+ function sceneChange(ev){endPath();loadLabel48='';perf.warmResume=!!ev?.detail?.warmResume;pathScroll=0;pathFilter='';endPreviewAttempt();settlePreviewGate('scene-cancelled');previewGate=null;previewHistory.clear();
   row=ev?.detail?.row||cat.find(s=>s.id===location.hash.slice(1))||null;document.body.classList.toggle('ep08-stage',row?.id==='ep08');$('studio-clean').title='隐藏界面 '+(row?.id==='ep08'?'U':'H');$('studio-restore').querySelector('small').textContent=row?.id==='ep08'?'U':'H';sceneTools(row);previewSelection=null;previewEpoch++;sceneStarted=performance.now();perf.previewFirstPaint=perf.previewFirstPaintSource=perf.previewDecodeReady=perf.previewPaintOpportunity=perf.iframeLaunch=perf.previewGateOutcome=perf.liveReady=perf.materialReady=null;perf.sceneStartedAt=sceneStarted;perf.scene=row?.id||null;
   const label=row?.id==='ep07'?'人物动线':'路线';pathButton.querySelector('span').textContent=label;pathButton.setAttribute('aria-label',label);pathButton.title=label;
   const meta=thumbs()[row?.id]||{},staticShots=row?.id==='ep07'?startCameras48:staticCameras(),active=meta.posterCamera??null;studio={scene:row?.id,ready:false,cameras:staticShots.map(c=>({...c,active:String(c.id)===String(active)})),activeCamera:active,groups:[]};
