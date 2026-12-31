@@ -2073,7 +2073,7 @@
 
 
     /* A29 adult-cat articulated assembly with matched metre dimensions. */
-    {const C=(window.EP01RiggedCat||window.EP01Cat).build(T);C.group.position.set(L.POINTS.w_cat.x,0,L.POINTS.w_cat.z);add(C.group);hooks.cat=C.group;hooks.catRig=C;}
+    {const source=window.EP01RiggedCat;if(!source?.build)throw Error('fixed shortcoat cat loader missing');const C=source.build(T);C.group.position.set(L.POINTS.w_cat.x,0,L.POINTS.w_cat.z);add(C.group);hooks.cat=C.group;hooks.catRig=C;}
 
     /* Single metric danger decal derived from actual patrol paths. */
     {
