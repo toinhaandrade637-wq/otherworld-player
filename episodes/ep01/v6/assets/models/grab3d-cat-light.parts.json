@@ -7,74 +7,338 @@
   "parts": [
     {
       "file": "grab3d-cat-light.glb.chunk00",
-      "bytes": 900000,
-      "sha256": "ba7e7c33da0123775fe2abd73c06c75e47a045657adb8717d6cdcbc30efe2121"
+      "bytes": 180000,
+      "sha256": "ae8d8f0f75866069d722ce48491c90a5c424dd7d67006d9828b599e492a0d816"
     },
     {
       "file": "grab3d-cat-light.glb.chunk01",
-      "bytes": 900000,
-      "sha256": "71081be69cf112b554f700b5f94d74e2a1e610669336d3c84c7625abf73aae5c"
+      "bytes": 180000,
+      "sha256": "65db977a7877842d0bb77067d01d5e31403e2f60cecd5a3968f84658b15eb6e6"
     },
     {
       "file": "grab3d-cat-light.glb.chunk02",
-      "bytes": 900000,
-      "sha256": "7fe7880f6a7b47b2388eb2094612fea3d8dbbae789cebe0fb6bac1e0f2b27215"
+      "bytes": 180000,
+      "sha256": "f6bf998d1c9773d629f504d2ea8756f52bdeaccb581fdbff9ce5f310a503ab1b"
     },
     {
       "file": "grab3d-cat-light.glb.chunk03",
-      "bytes": 900000,
-      "sha256": "212e4b3582183a7c7b1c3a43bc170c198a2e426cf74475e12badb7ed68ded19f"
+      "bytes": 180000,
+      "sha256": "1db4bb30385c89fcd7071e342b9513687b0af15a12bc48c69a9f5caebe7d4093"
     },
     {
       "file": "grab3d-cat-light.glb.chunk04",
-      "bytes": 900000,
-      "sha256": "440dba7e712003418618e0e72acfa652a8e99e8bad0fece5cdca17085ef7f1e8"
+      "bytes": 180000,
+      "sha256": "466e285d1828fddf761befa5530490d55f6a9d666e00f52597fe5430e4406ca2"
     },
     {
       "file": "grab3d-cat-light.glb.chunk05",
-      "bytes": 900000,
-      "sha256": "31b71a7a3b8b1d1b5dd7541e860bad27bf5ee12b335055c4a8f414f5a25b1f13"
+      "bytes": 180000,
+      "sha256": "6e3c40d1aeb693e7a6e0769caeeb5f44ac0c747ab50707b221976bd310c68bce"
     },
     {
       "file": "grab3d-cat-light.glb.chunk06",
-      "bytes": 900000,
-      "sha256": "333abf2ef9e20f2275406b29ebb5578b7f3cbbcf56b3b4439350a29636fd5607"
+      "bytes": 180000,
+      "sha256": "00344ded6486a8d9bf93bd2a8456e9862d8a4adfe88e89c93e6016fa43297b68"
     },
     {
       "file": "grab3d-cat-light.glb.chunk07",
-      "bytes": 900000,
-      "sha256": "0d625fb3e735478f5b73a20a504a87812f11da98d8eb368412875200b65fa309"
+      "bytes": 180000,
+      "sha256": "00cd274370db073eea65f493eac0f81cea15d9ea36db402f627c9ec0775c0ff8"
     },
     {
       "file": "grab3d-cat-light.glb.chunk08",
-      "bytes": 900000,
-      "sha256": "661db3fb59f540a81be3bc8f6ad1f471680e0a88a50e0dbb80396d1ae294a8a1"
+      "bytes": 180000,
+      "sha256": "eaaee7cc26ba324b476da42c55af42a2e7b8377a009de1dcd58b67450912dbdc"
     },
     {
       "file": "grab3d-cat-light.glb.chunk09",
-      "bytes": 900000,
-      "sha256": "fdc87c1bc8f7f6b579d6f5c7298c6d538ed383e1f51610d145590a16336d500f"
+      "bytes": 180000,
+      "sha256": "f11dfc866c6d3c176f8da1786506965a7fbdd1801569d72994b5704c57d6c1b0"
     },
     {
       "file": "grab3d-cat-light.glb.chunk10",
-      "bytes": 900000,
-      "sha256": "1b17ae8caba15eaf17d9707c9d7227e3f9b90145de1b3e88b727e39bf9b3a9d2"
+      "bytes": 180000,
+      "sha256": "482a1bc2b7ae467afec7890f8c1cd4c3c51c323621b016e965be90bc734c0330"
     },
     {
       "file": "grab3d-cat-light.glb.chunk11",
-      "bytes": 900000,
-      "sha256": "c824a60b4a34bc8f41aba48d6cc63d55fdb31226a5c4dc8ff62093741e969a68"
+      "bytes": 180000,
+      "sha256": "2d5d2c50e26f8401841748a641e0c9b620ac15bb118a6fc661fb5e634cf520f4"
     },
     {
       "file": "grab3d-cat-light.glb.chunk12",
-      "bytes": 900000,
-      "sha256": "80b4d946d87634894a6e460f58e3cfe8daf0fc72fce77494c00f3afb462dc7bc"
+      "bytes": 180000,
+      "sha256": "05b19ddbf4c80fb23f916ccd0404c6b2ce9e6848295c948b2906479f3b867dd4"
     },
     {
       "file": "grab3d-cat-light.glb.chunk13",
+      "bytes": 180000,
+      "sha256": "1716afa62a979de5460f1dab21bfd3cec470a5ae81f8dd874bdbbe42752bfc00"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk14",
+      "bytes": 180000,
+      "sha256": "3d73baa41c355e042ce63bceaf06d1ed1c95a04ddf1d6a23602ef6988b62b019"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk15",
+      "bytes": 180000,
+      "sha256": "f34b0e479bb215930b996d889efda06a7e9610f3848fd28b03db888b57964344"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk16",
+      "bytes": 180000,
+      "sha256": "501ce5d8a88fd34fdd5c4f9c5f24c26dae01d6e900d2e118bd6ecfe956ecfa2e"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk17",
+      "bytes": 180000,
+      "sha256": "129f53cf8c186d6de8a9b99d3daeeafef4979094ce4b389d1b1bd16120f7ca43"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk18",
+      "bytes": 180000,
+      "sha256": "dc2eae386c242ee2d927f1e7245e87c20bd41bfe78b68cc35d10fb35d5507908"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk19",
+      "bytes": 180000,
+      "sha256": "6c32c3211d3e65e4d6d44fa2098edc46d7bcc6fb05240a168108e4d439de4df0"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk20",
+      "bytes": 180000,
+      "sha256": "8bf66ffa9b32191b3c046c5bf499e12156708a11f738834d18fe829a034817fe"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk21",
+      "bytes": 180000,
+      "sha256": "07891d1a30f26e2e352374247341938810da4c68b9d7c937f57cf80f88a4f364"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk22",
+      "bytes": 180000,
+      "sha256": "540d453f928efb171b14aca5b404707eccbf28aff5581a65d11f9af8182c4d42"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk23",
+      "bytes": 180000,
+      "sha256": "cb4f37069643e4931b146b6a4f82795d8c6f39cbb6faf37877a1b5388c69dad0"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk24",
+      "bytes": 180000,
+      "sha256": "2dce515b2211706d4a3c35fde25ae11fef54b00fdc74f39f02ff22c99cdca8e1"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk25",
+      "bytes": 180000,
+      "sha256": "a903abccbbbf70880fbf09927d87bdd3988b5787c55e689a1cb4c717d05cfc1c"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk26",
+      "bytes": 180000,
+      "sha256": "be4527801545d24976358f1ea6fc3aa4bad2869a5de4c8eeda41b8b043534fd8"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk27",
+      "bytes": 180000,
+      "sha256": "364c274fee4847f290e5806fe9338b6fa793e5ca782cea385c564d4f12491b5e"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk28",
+      "bytes": 180000,
+      "sha256": "f52e0c346106d5764b452fa577d5ca5492e914a15f68cd567c53ad0f00145a59"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk29",
+      "bytes": 180000,
+      "sha256": "081591b9385943bc96acbdd85cd4f0eb6933f657f4de5467571bb82d988156e8"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk30",
+      "bytes": 180000,
+      "sha256": "3be229fd2c4284e09ab8badac4c93462d6eab44e32f179d8356b364754c14613"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk31",
+      "bytes": 180000,
+      "sha256": "b37790c146d907ee1eed8fa1f99c4d286be211b63ecd8a302ce68985259d1ce0"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk32",
+      "bytes": 180000,
+      "sha256": "999717191ad08811bb165701b8aaa1cffe6d01222cd1c757d219961870211372"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk33",
+      "bytes": 180000,
+      "sha256": "fc3a52cf588ca4ba93688bf109f347b37210f04b8829debe3228ff0e89a022ba"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk34",
+      "bytes": 180000,
+      "sha256": "6edf3736dddc8211bd765127795f8acd063b0b43408026622d9d5cf68568b766"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk35",
+      "bytes": 180000,
+      "sha256": "9b458a28ce490e649abe2a681a298cb3fe35fdf90c15274fdec013c7db8ac481"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk36",
+      "bytes": 180000,
+      "sha256": "df6b5a62ef9bf4d0b1f590f3d6ffef2e26f746749bbe56d352cadbddfe7ff32e"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk37",
+      "bytes": 180000,
+      "sha256": "0d31c162259ab8a673df23bce2e18ec0e2d6c0fd797d8d86e27f68ef9bd77e15"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk38",
+      "bytes": 180000,
+      "sha256": "374aeb95b447ac81aff4819f289b8a947431817231333df1554c9eb203e28cce"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk39",
+      "bytes": 180000,
+      "sha256": "86b6c02bf0112e15e3ddf12b79858b09e09dcdd51749299e1d26ee44e3a569a7"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk40",
+      "bytes": 180000,
+      "sha256": "db96c8f7ecf7d29ba7c5ff5ee85e8c33c0a8c9f11b5a3de1063bc7d685c603b1"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk41",
+      "bytes": 180000,
+      "sha256": "93243b85e70299e4a931ff1304ed05021452af3bc0c9dfa426dfa5720c5a1c9e"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk42",
+      "bytes": 180000,
+      "sha256": "bdc6bbdbd0b30e09f9be7b8c0dda842f9539981eb921eba3ff96e6ff9440d316"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk43",
+      "bytes": 180000,
+      "sha256": "c77b42f7031557cbc51c08f5d18b49f333419891ff96d2bc4a56aa69662a4c83"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk44",
+      "bytes": 180000,
+      "sha256": "6c110a0effaa09ec869dc0641cecb9f86e031228a8f5a257040ef6c7cba1f313"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk45",
+      "bytes": 180000,
+      "sha256": "4d243063e919f3905d51d877c232cce49dec7685d51e75bfde245f88f85670e6"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk46",
+      "bytes": 180000,
+      "sha256": "e4d9abb977e5ef5c16c0a8d634f6e9749b84d3cfedada2157fcf4b05968051ad"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk47",
+      "bytes": 180000,
+      "sha256": "a953817e5e2e66bf9dae3da0d4ccdf8c90e92df95e5074218ab3c353da0c34d3"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk48",
+      "bytes": 180000,
+      "sha256": "6b2d26aa2a5a1cd487b29c4100d2f5f7cdf4e2e6075e16a623b407cb12072ed4"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk49",
+      "bytes": 180000,
+      "sha256": "b7dda3cc33f95f48dafb411d4c628ebc742567e53184e7d0653123a4c9213355"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk50",
+      "bytes": 180000,
+      "sha256": "02e9ea25bd557ad3df332f97e00d5935d2972d015b224b6b66731eed19361de9"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk51",
+      "bytes": 180000,
+      "sha256": "6645441e9cab46d2e100558296d577eea58c829aa03bd0223aafa4275cfa9a39"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk52",
+      "bytes": 180000,
+      "sha256": "ae1d39af968efe3fc3986bc18bc55fe09aea424af68f6612070ecf13f3f284ae"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk53",
+      "bytes": 180000,
+      "sha256": "5649e87f305bcd3a510583168dac1b4e0287bf9c474ec82ecb664abf403e9248"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk54",
+      "bytes": 180000,
+      "sha256": "d5fef43faae9f72cc223815052e59b3cbd427a74a0a607750dead456a5cf97b9"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk55",
+      "bytes": 180000,
+      "sha256": "5fb836daf21cc57c775137a7c2139b8b704784f5f0489a41e011f14b8e185372"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk56",
+      "bytes": 180000,
+      "sha256": "63ea84d678566304ca889163fc6b9afd4b626a8977becaebd09aa8be616c4c1c"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk57",
+      "bytes": 180000,
+      "sha256": "cf9e3303b07d58a2b6102f331d99a6e42bf8beea14efcc3060b30c9edd14edc6"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk58",
+      "bytes": 180000,
+      "sha256": "c75de78f570584d5b440d5daec594a8c35f15d4a09612d6d672ba69555496001"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk59",
+      "bytes": 180000,
+      "sha256": "37cf07b8317f9bcaa66fc3cc74e00fce7ccff0e3de3adf2543994d3378590cfe"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk60",
+      "bytes": 180000,
+      "sha256": "9fabf0da596643c924ba62482e99059e35fb2d0236d62bcfda3e1e34a1ab311e"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk61",
+      "bytes": 180000,
+      "sha256": "2ab85cd49b303ef73b590b85b05096e3d501b7539f7434b385bc63400522f0b3"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk62",
+      "bytes": 180000,
+      "sha256": "2b421380e5feebf86877ba391f3b0aa9935bfca860427e684db11968e0329d0b"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk63",
+      "bytes": 180000,
+      "sha256": "271c45c258d3cfa8010fc947cdcfb4477390785aa29c6410b6b5b055bd7927b9"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk64",
+      "bytes": 180000,
+      "sha256": "1d4d8276220c40eb79eb5efb9402aff0544844defc6d9a5b872451645af90d62"
+    },
+    {
+      "file": "grab3d-cat-light.glb.chunk65",
       "bytes": 6732,
       "sha256": "25274fd1632494f807d01ef1f6c37731acc38eb550c1cc2ee3e15e70c34a6d55"
     }
   ],
-  "triangles": 382505
+  "triangles": 382505,
+  "coordinateSystem": "Y-up",
+  "front": "raw +Z",
+  "scale": 1.25,
+  "floorOffsetY": 0
 }
