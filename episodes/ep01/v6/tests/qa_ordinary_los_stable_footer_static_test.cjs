@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'qa-ordinary-los.html'),'utf8'),script=fs.readFileSync(path.join(root,'src/qa-ordinary-los.js'),'utf8');
+const css=html.match(/<style>([\s\S]*?)<\/style>/)[1];
+assert.match(css,/body\{[^}]*grid-template-rows:auto minmax\(0,1fr\) min\(168px,32vh\);overflow:hidden/);
+assert.match(css,/footer\{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column\}/);
+assert.match(css,/#details\{[^}]*min-height:0;min-width:0;overflow:auto;[^}]*overflow-wrap:anywhere/);
+assert.match(css,/iframe\{[^}]*width:100%;height:100%;[^}]*min-width:0;min-height:0;pointer-events:none/);
+assert.match(script,/function sourceState\(s\)\{const \{renderFrame,renderCalls,dirty,\.\.\.rest\}=s;return rest;\}/);
+assert.match(script,/assert\(equal\(sourceState\(now\),sourceState\(s\)\),'同一取样姿态改变'\)/);
+assert.match(script,/assert\(equal\(sourceState\(after\),sourceState\(s\)\)&&equal\(rule\(after\),initialRule\)/);
+assert.match(script,/assert\(equal\(proof\(a\),proof\(b\)\)/);
+console.log(JSON.stringify({scope:'Static QA presentation-layout contract only; requires actual browser validation for drawing-buffer invariance. Source-state guard still compares canvas and all semantic pose fields.',reservedFooter:'min(168px,32vh)',iframeRow:'minmax(0,1fr)',scrollContained:true,strictPoseAndOrderedHitGuardsUnchanged:true},null,2));

@@ -266,7 +266,7 @@
     box(.039,2.70,.029,archWood,7.951,1.37,panelZ1).name='eastPanelStile';
     for(let y of [.027,2.715])box(.043,.04,panelZ1-panelZ0,archWood,7.952,y,(panelZ0+panelZ1)/2);
     // Small plinths and skirting at level, against room bounds not navigable area.
-    box(16,.055,.04,archWood,0,.027,-4.47);box(16,.055,.04,archWood,0,.027,4.47);
+    const rearSkirting=box(16,.055,.04,archWood,0,.027,-4.47);box(16,.055,.04,archWood,0,.027,4.47);
     box(.04,.055,entryRough0+4.45,archWood,7.97,.027,(entryRough0-4.45)/2).name='eastSkirtingNorth';
     // Floor-to-near-ceiling window, with actual masonry wall thickness, reveals and recessed glass.
     const wz0=-3.94,wz1=2.30,wy0=.025,wy1=2.57,wzc=(wz0+wz1)/2,wzh=wy1-wy0;
@@ -605,6 +605,26 @@
         const above=face.every(i=>Math.floor(i/stride)<=equator),r=Math.floor(j/stride),k=j%stride,d=(above?upper:lower)[k][r]/.18,n=axis[k];
         return[above?0:1,.5+n.x*d,.5+n.y*d];
       });
+    }
+    // The egg seat fabric is a separate pair of sewn cloth panels:
+    // map their actual meridians after the joined-seat deformation.
+    // Copy every existing face position, normal and color exactly; the
+    // equator UV seam is the only duplicated indexed vertex chart.
+    function eggSeatClothMetricUV(g){
+      const p=g.attributes.position,stride=57,equator=19,last=38,axis=[],upper=[],lower=[],A=new T.Vector3(),B=new T.Vector3(),tile=.12;
+      if(!g.index||p.count!==stride*(last+1))return false;
+      const distance=(i,j)=>A.fromBufferAttribute(p,i).distanceTo(B.fromBufferAttribute(p,j));
+      for(let k=0;k<stride;k++){
+        const i=equator*stride+k,n=new T.Vector2(p.getX(i),p.getZ(i)).normalize();axis.push(n);let a=[],b=[];
+        for(let r=0;r<=equator;r++){const j=r*stride+k;a[r]=r?a[r-1]+distance(j,j-stride):0;}
+        for(let r=last;r>=equator;r--){const j=r*stride+k;b[r]=r<last?b[r+1]+distance(j,j+stride):0;}
+        upper.push(a);lower.push(b);
+      }
+      sofaChartUV(g,(f,face,j)=>{
+        const above=face.every(i=>Math.floor(i/stride)<=equator),r=Math.floor(j/stride),k=j%stride,d=(above?upper:lower)[k][r]/tile,n=axis[k];
+        return[above?0:1,.5+n.x*d,.5+n.y*d];
+      });
+      g.userData.ep01EggSeatClothMetric={tileMetres:tile,physicalGeometryChanged:false,vertexChartSplit:true,chart:'two measured cloth panels'};return true;
     }
     function paddedCushion(w,h,d,mat,x,y,z,yaw=0,lean=0,parent=root,opts={}){
       const g=new T.SphereGeometry(1,56,38),a=g.attributes.position,uv=g.attributes.uv,cols=[];
@@ -1793,8 +1813,37 @@
       // skirting rather than enlarging that old joint's intersection.
       const plinthValues=new URLSearchParams(globalThis.location?.search||'').getAll('consolePlinth');
       const seatedPlinth=physicalConsole&&plinthValues.length===1&&plinthValues[0]==='seated';
-      box(cw-.09,.07,.345,darkWood,ccx,.04,z-.029).name='consoleInsetPlinth';
-      if(seatedPlinth)box(cw-.13,.005,.28,darkWood,ccx,.0025,z-.015).name='consoleInsetPlinthLeveler';
+      const plinth=box(cw-.09,.07,.345,darkWood,ccx,.04,z-.029);plinth.name='consoleInsetPlinth';
+      const leveler=seatedPlinth?box(cw-.13,.005,.28,darkWood,ccx,.0025,z-.015):null;
+      if(leveler)leveler.name='consoleInsetPlinthLeveler';
+      // Optional fitted rear joinery. Only notch with the existing true
+      // leveler: an unsupported 5mm floating plinth must never be created.
+      const skirtValues=new URLSearchParams(globalThis.location?.search||'').getAll('consoleSkirting');
+      if(leveler&&skirtValues.length===1&&skirtValues[0]==='notched'){
+        const boundsInPlinth=o=>{
+          o.updateWorldMatrix(true,false);plinth.updateWorldMatrix(true,false);
+          const b=new T.Box3(),a=o.geometry.attributes.position,points=[];
+          for(let i=0;i<a.count;i++){const q=plinth.worldToLocal(o.localToWorld(new T.Vector3().fromBufferAttribute(a,i)));points.push(q);b.expandByPoint(q);}
+          // An exact rectangular source is required; do not infer a
+          // cut from a rotated or non-rectangular mesh's loose AABB.
+          const rectangular=points.every(q=>[0,1,2].every(i=>Math.min(Math.abs(q.getComponent(i)-b.min.getComponent(i)),Math.abs(q.getComponent(i)-b.max.getComponent(i)))<1e-6));
+          return rectangular?b:null;
+        };
+        plinth.geometry.computeBoundingBox();
+        const B=plinth.geometry.boundingBox,S=boundsInPlinth(rearSkirting),L0=boundsInPlinth(leveler),fit=.0005;
+        if(S&&L0&&S.min.x<=B.min.x&&S.max.x>=B.max.x&&S.min.z<B.min.z&&S.max.z>B.min.z&&S.max.z+fit<B.max.z&&S.min.y<B.min.y&&S.max.y>B.min.y&&S.max.y+fit<B.max.y&&
+          L0.min.z>S.max.z+fit&&L0.max.z<B.max.z&&L0.min.x>B.min.x&&L0.max.x<B.max.x&&Math.abs(L0.max.y-B.min.y)<1e-6){
+          const rear=B.min.z,front=B.max.z,bottom=B.min.y,top=B.max.y,zCut=S.max.z+fit,yCut=S.max.y+fit;
+          const yz=[[zCut,bottom],[front,bottom],[front,top],[rear,top],[rear,yCut],[zCut,yCut]];
+          const section=new T.Shape();yz.forEach(([z,y],i)=>{if(i===0)section.moveTo(-z,y);else section.lineTo(-z,y);});section.closePath();
+          const geo=new T.ExtrudeGeometry(section,{depth:B.max.x-B.min.x,bevelEnabled:false,curveSegments:1,steps:1});
+          geo.rotateY(PI/2);geo.translate(B.min.x,0,0);geo.computeBoundingBox();
+          if(geo.boundingBox.min.distanceTo(B.min)<1e-6&&geo.boundingBox.max.distanceTo(B.max)<1e-6){
+            const prior=plinth.geometry;plinth.geometry=geo;prior.dispose();
+            plinth.userData.skirtingNotch={clearance:fit,depth:zCut-rear,height:yCut-bottom,sourceSkirtingLocal:[S.min.toArray(),S.max.toArray()],levelerName:leveler.name,visibleEnvelopeUnchanged:true};
+          }else geo.dispose();
+        }
+      }
       box(cw,.035,dep,archWood,ccx,yFloor,z).name='consoleLowerPanel';
       box(cw,.035,dep,archWood,ccx,cTop,z).name='consoleTop';
       box(cw,.47,.022,darkWood,ccx,.33,-4.475).name='consoleBacking';
@@ -2159,6 +2208,8 @@
           p.needsUpdate=true;seat.geometry.computeVertexNormals();seat.geometry.computeBoundingBox();seat.geometry.computeBoundingSphere();
           grp.userData.joinedSeatCandidate={rearPayOut:.108,deckMinZ,originalFrontPositionAndUVUnchanged:true};
         }
+        const clothQuery=new URLSearchParams(globalThis.location?.search||''),clothUVValues=clothQuery.getAll('eggSeatClothUV');
+        if(clothUVValues.length===1&&clothUVValues[0]==='metric'&&clothQuery.get('details')!=='0')eggSeatClothMetricUV(seat.geometry);
         // Real shell-contoured quilted back: posterior surface lies against
         // the interior sphere; variable foam thickness gives lumbar support
         // and a reclined back, rather than a detached vertical cushion.

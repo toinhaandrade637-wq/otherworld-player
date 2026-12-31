@@ -1,0 +1,152 @@
+{
+  "scope": "Exact R67 native source room/controller geometry; explicit test prerequisites. Controlled mock DOM/renderer/context events and wall, not actual WebGL/browser, no complete ordinary progression. Candidate option absent terminal parity in two actual room variants; no default or static change.",
+  "baseCommit": "8d685d986e16c1dd46c0ed0e2e95c0885ffed44f",
+  "mainSha": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585",
+  "moduleSha": "0eb9fbcbb379dc605586f92464db97f0c578209e6bbf11d4ccded8fa6af495f4",
+  "patchSha": "2d8de6a25bb22817d7174fdd2213d7264fe81665c7ff9222126c359913d3a86b",
+  "sourceParitySha": "99f39cf228d8a79e08f49f72dc9ceb8a3e9b88077f67d1c3f3db8c065cbbd7f5",
+  "variants": {
+    "default": {
+      "geometry": {
+        "legacyRoom": false,
+        "joinedChair": true,
+        "speakerStandCount": 2,
+        "layoutSpeakerEnabled": true
+      },
+      "mainNativeRows": [
+        {
+          "case": "actual native lever + mocked forced loss event and restore; current main gates, actual scene frozen",
+          "rawRulePhase": "running",
+          "acceptedRulePhase": "running",
+          "acceptedPalms": 0,
+          "acceptedElapsed": 2.3750000000000004
+        },
+        {
+          "case": "actual last central skin, loss during-draw before matching source acknowledgement",
+          "rawRulePhase": "success",
+          "acceptedRulePhase": "failed",
+          "acceptedPalms": 5,
+          "acceptedElapsed": 1801.8999999999999
+        },
+        {
+          "case": "actual last central skin, loss stale-returned before matching source acknowledgement",
+          "rawRulePhase": "success",
+          "acceptedRulePhase": "failed",
+          "acceptedPalms": 5,
+          "acceptedElapsed": 1801.8999999999999
+        },
+        {
+          "case": "prep loss + exact absolute 30:00 and 30:00.001 timeout",
+          "rawRulePhase": "prep",
+          "acceptedRulePhase": "failed",
+          "acceptedPalms": 0,
+          "acceptedElapsed": 1800.001
+        }
+      ],
+      "keyPartial": {
+        "positionDeltaMm": 0.1257596176205074,
+        "orientationDeltaDeg": 0.3523427233482356,
+        "sameSourceFrozen": true,
+        "acceptedHolder": "lin",
+        "inserted": false,
+        "draws": [
+          405,
+          405
+        ],
+        "raf": [
+          406,
+          406
+        ],
+        "actualCommands": 19
+      },
+      "inactiveTerminalExact": {
+        "result": true,
+        "events": true,
+        "clockAudit": true
+      },
+      "clock": {
+        "manualSeconds": 28.1309999999998,
+        "actualGameSeconds": 18.08100000000003,
+        "manualGameSeconds": 18.08100000000003,
+        "maxError": 1.0685896612017132e-15
+      },
+      "evidenceSha": {
+        "native-main-default.json": "71781d4b7e7982e6f3a2ce7beeccbedfa7f1751c2c541579f1228b8a517e46df",
+        "native-key-default.json": "6964c5db8874d28806dffe9dfd857b70eab8a4901cf760eaa6a341da14629faa",
+        "terminal-baseline-default.json": "7869c83444f9275fdce15693321be6152374f8e7bab6392c6a31c080dcab4c18",
+        "terminal-candidate-default.json": "ed9f9099e7db129b9c02440f1f707cb8242fb872948bd4b9ad3131c48d181504"
+      }
+    },
+    "legacy": {
+      "geometry": {
+        "legacyRoom": true,
+        "joinedChair": false,
+        "speakerStandCount": 0,
+        "layoutSpeakerEnabled": false
+      },
+      "mainNativeRows": [
+        {
+          "case": "actual native lever + mocked forced loss event and restore; current main gates, actual scene frozen",
+          "rawRulePhase": "running",
+          "acceptedRulePhase": "running",
+          "acceptedPalms": 0,
+          "acceptedElapsed": 2.3750000000000004
+        },
+        {
+          "case": "actual last central skin, loss during-draw before matching source acknowledgement",
+          "rawRulePhase": "success",
+          "acceptedRulePhase": "failed",
+          "acceptedPalms": 5,
+          "acceptedElapsed": 1801.8999999999999
+        },
+        {
+          "case": "actual last central skin, loss stale-returned before matching source acknowledgement",
+          "rawRulePhase": "success",
+          "acceptedRulePhase": "failed",
+          "acceptedPalms": 5,
+          "acceptedElapsed": 1801.8999999999999
+        },
+        {
+          "case": "prep loss + exact absolute 30:00 and 30:00.001 timeout",
+          "rawRulePhase": "prep",
+          "acceptedRulePhase": "failed",
+          "acceptedPalms": 0,
+          "acceptedElapsed": 1800.001
+        }
+      ],
+      "keyPartial": {
+        "positionDeltaMm": 0.1257596176205074,
+        "orientationDeltaDeg": 0.3523427233482356,
+        "sameSourceFrozen": true,
+        "acceptedHolder": "lin",
+        "inserted": false,
+        "draws": [
+          405,
+          405
+        ],
+        "raf": [
+          406,
+          406
+        ],
+        "actualCommands": 19
+      },
+      "inactiveTerminalExact": {
+        "result": true,
+        "events": true,
+        "clockAudit": true
+      },
+      "clock": {
+        "manualSeconds": 28.1309999999998,
+        "actualGameSeconds": 18.08100000000003,
+        "manualGameSeconds": 18.08100000000003,
+        "maxError": 1.0685896612017132e-15
+      },
+      "evidenceSha": {
+        "native-main-legacy.json": "fb2f64a77814c307bfd5eefa93834a273dd0b1e87a6d2a4b1dafc9fa544caa6f",
+        "native-key-legacy.json": "c2abac7042c9943e725af15767a799e1aa6fc6293d092468f86d6d88175ddb28",
+        "terminal-baseline-legacy.json": "7056614d75620666f35b80e32c4ec680b3fcef98f50118398b6aa01ccdbe44c4",
+        "terminal-candidate-legacy.json": "fd67ab6bb86687b9f7070d3f27f6a8a7c7e9a65dd16bc5959cea8a776f6ead60"
+      }
+    }
+  }
+}

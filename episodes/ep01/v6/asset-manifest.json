@@ -805,9 +805,14 @@
     "sha256": "c73b8e36d8cee42a5c83e1d932b2d9f7e2ad496a572e55eb2136106f7b4aff11"
   },
   {
+    "path": "src/live-loss-hold.js",
+    "bytes": 6196,
+    "sha256": "0eb9fbcbb379dc605586f92464db97f0c578209e6bbf11d4ccded8fa6af495f4"
+  },
+  {
     "path": "src/main.js",
-    "bytes": 122961,
-    "sha256": "a07abff06342c3e494cd0f5f04e64422cfbf1b4d9d090ed1673e55a6374d8e2b"
+    "bytes": 136933,
+    "sha256": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -1116,8 +1121,8 @@
   },
   {
     "path": "src/visual-grade4-details.js",
-    "bytes": 14803,
-    "sha256": "cc75cd34e60b97488d8609e3ddb9df99c28507c5e5512deb4bb3d229d5509e2c"
+    "bytes": 14966,
+    "sha256": "c0584acd1525b91366c3249e2a3bcca7f5acded3996aaedddfbf07b276f54deb"
   },
   {
     "path": "src/visual-grade5-reference.js",
@@ -1156,7 +1161,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 207746,
-    "sha256": "e6181a332be967daf374143d4eaac80d50f51a29b909fdc8d93ff09ca4fa4ac5"
+    "bytes": 211933,
+    "sha256": "7cd46ca1820defb99d1d4f1fc659ea65728e39b266e71a2f64aaa5b6f788a2d5"
   }
 ]

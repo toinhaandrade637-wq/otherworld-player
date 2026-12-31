@@ -1,0 +1,145 @@
+{
+  "scope": "R67 combined source exact, optional native structural notch with genuine seated leveler only. No GPU, visual or structural load-rating claim. Existing untouched room meshes and combined physical route exact.",
+  "geometry": {
+    "clearance": 0.0005,
+    "depth": 0.026999998956919236,
+    "height": 0.049999999999999996,
+    "sourceSkirtingLocal": [
+      [
+        -7.15,
+        -0.040499999850988386,
+        -0.18599999955296465
+      ],
+      [
+        8.85,
+        0.014499999850988383,
+        -0.14600000044703432
+      ]
+    ],
+    "levelerName": "consoleInsetPlinthLeveler",
+    "visibleEnvelopeUnchanged": true
+  },
+  "oldOverlapVolumeM3": 0.01260591655345809,
+  "oldIntersectionTriangles": 7,
+  "newIntersectionTriangles": 0,
+  "overlapInteriorSamples": {
+    "count": 225,
+    "oldOccupied": 225,
+    "newOccupied": 0
+  },
+  "retained": {
+    "samples": 81,
+    "occupied": 81
+  },
+  "closedMesh": {
+    "unpaired": 0,
+    "misoriented": 0,
+    "degenerate": 0,
+    "triangles": 20,
+    "volume": 0.21910799475521392,
+    "expectedRemoved": 0.012973499035313992
+  },
+  "visibleSurfaces": {
+    "front": {
+      "samples": 147,
+      "maxErrorM": 0
+    },
+    "top": {
+      "samples": 147,
+      "maxErrorM": 0
+    }
+  },
+  "levelerProof": {
+    "top": {
+      "valid": 105,
+      "min": -9.313225711460316e-08,
+      "max": -9.313225711460316e-08
+    },
+    "floor": {
+      "valid": 105,
+      "min": 5.5879354528970415e-08,
+      "max": 5.5879354528970415e-08
+    },
+    "skirtingGap": 0.019999999850988104
+  },
+  "levelerFloorAreaM2": 2.63278252479235,
+  "levelerFloorCoverage": 0.9825282122479525,
+  "unrelatedCount": 1886,
+  "unrelatedSHA": "94af10555226f2c658cf052e23c5be10cb777539a5d1718da4776d70261198d0",
+  "allPlanRoutesIdentical": true,
+  "gridParity": [
+    {
+      "mode": "human",
+      "combinedSHA": "bfc5a4cf8e50580d35216e58770cbe8f9dad7bf47f16c5c3b1449cbdf7d18f7b",
+      "outsidePlanSHA": "b80bafd3e1170c3480f7095dd7f9ac39f3fce3869dae6a917573deab8a70a4ff",
+      "rawBefore": 2869,
+      "rawAfter": 2869,
+      "samples": 6622
+    },
+    {
+      "mode": "micro",
+      "combinedSHA": "5961d58c1ef0a6fa2ce4e19c77bb230db481848cef6360ded931feab1a3b8b51",
+      "outsidePlanSHA": "492be1d484071edc5cf1bdefce4424fe14011e594384bcf51bbede20d878fd4b",
+      "rawBefore": 4665,
+      "rawAfter": 4858,
+      "samples": 6622
+    }
+  ],
+  "gateCases": {
+    "default": {
+      "query": "",
+      "seated": false,
+      "notched": false,
+      "evidenceSHA": "5ec9f0a007511053072ad538f798bad833d773ea35298a1eff6189ca76010232"
+    },
+    "bare-notch": {
+      "query": "?consoleSkirting=notched",
+      "seated": false,
+      "notched": false,
+      "evidenceSHA": "d3c1b62f87ab420a3c53e6b0f41002068e43e18b2eadb952762b6a54b086f6fc"
+    },
+    "duplicate-leveler": {
+      "query": "?consolePlinth=seated&consolePlinth=seated&consoleSkirting=notched",
+      "seated": false,
+      "notched": false,
+      "evidenceSHA": "1f8c2fdadaf1505b4c461759bd34abbc6acae952965d718e7ba2506e64b74cc6"
+    },
+    "plinth": {
+      "query": "?consolePlinth=seated",
+      "seated": true,
+      "notched": false,
+      "evidenceSHA": "bc8ceb24d889c4adb5145521827a4417e92c1dd1a415913288724a34596232f4"
+    },
+    "duplicate": {
+      "query": "?consolePlinth=seated&consoleSkirting=notched&consoleSkirting=notched",
+      "seated": true,
+      "notched": false,
+      "evidenceSHA": "836d7dd52fd663776de757b1ec1583e01890ada1eb2243e267de9b1ab40d3183"
+    },
+    "r67-default": {
+      "query": "",
+      "seated": false,
+      "notched": false,
+      "evidenceSHA": "24b187ed38a52cd2b1c7a313c39da3eb3b0ec7f1fbdc787e50cff70d93f09e34"
+    },
+    "r67-plinth": {
+      "query": "?consolePlinth=seated",
+      "seated": true,
+      "notched": false,
+      "evidenceSHA": "d6b996fccc262fb4d13b998af997f13509e789ff6bd0f1de44feb6c8d53e4151"
+    },
+    "notched": {
+      "query": "?consolePlinth=seated&consoleSkirting=notched",
+      "seated": true,
+      "notched": true,
+      "evidenceSHA": "2225bb45f926d9e74cd31d6ccc97127596d9f3cdd46419444ed58b6b56380ee5"
+    }
+  },
+  "exactGateMatrixCases": 9,
+  "speakerSupportParity": true,
+  "plinthNativeRegression": true,
+  "additionalEvidenceSHA": {
+    "plinth-notch": "ae547b17bd871f0475275b603bb5c338e68d3ff900a1597d3af46a36fcef9976",
+    "speaker-notch": "aab301487f45562c38891bee4cbe9dfa15de2aed595c3eb2b1602be98f4b47b8"
+  }
+}

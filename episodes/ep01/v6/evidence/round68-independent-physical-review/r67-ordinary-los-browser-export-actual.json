@@ -1,0 +1,880 @@
+{
+  "scope": "Actual same-instance native ordinary LOS CPU A/B, fixed director poses only; no game tick, scores, artificial mesh, FPS or GPU performance claim. Optical tags are original path controls, not optical success proof.",
+  "result": "incomplete",
+  "groups": [
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 35396.89999999851,
+        "buffer": [
+          1363,
+          725
+        ],
+        "canvas": [
+          1363,
+          725
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 40,
+        "storyT": 70,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "5ba4c095-6f13-43ab-9014-eb037c7a1591",
+          "visible": false,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "directorT": 70,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "97c1a001-1484-45f0-80c0-f5496514cb42",
+            "position": [
+              -3.8226153846153843,
+              0.006,
+              0.3193846153846154
+            ],
+            "quaternion": [
+              0,
+              -0.14381273975814393,
+              0,
+              0.9896049190880452
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "3b5eae23-30b6-4f6b-abd9-4864f83ce720",
+            "position": [
+              -3.782,
+              0.006,
+              0.314
+            ],
+            "quaternion": [
+              0,
+              -0.38900195384891434,
+              0,
+              0.9212369292976303
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "33296858-d240-4115-94c0-3f536d3a4ae7",
+            "position": [
+              -3.849,
+              0.006,
+              0.35
+            ],
+            "quaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc635a32-be07-4b0f-96d7-47f7237f5d07",
+            "position": [
+              -3.782,
+              0.006,
+              0.35
+            ],
+            "quaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "54363978-c102-4449-85bc-e9a335d87bb1",
+            "position": [
+              -3.847,
+              0.006,
+              0.389
+            ],
+            "quaternion": [
+              0,
+              0.9519253472808651,
+              0,
+              0.30633010495902036
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "4e883d1b-4bc0-4e01-95d0-0cbfcdc91b22",
+            "position": [
+              -3.782,
+              0.006,
+              0.38599999999999995
+            ],
+            "quaternion": [
+              0,
+              -0.8397513552620196,
+              0,
+              0.5429711422678016
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 38,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "cac75a46-4c2f-49d0-9cfd-8ba36d0625eb",
+        "people": "05890116-4b97-4298-9ec2-54fffdf82cc1",
+        "root": "0991466e-e589-4eb8-9fc5-15c52bdaecff"
+      },
+      "rows": [
+        {
+          "id": "aye",
+          "tag": "takeChip",
+          "anchor": "chip1",
+          "target": [
+            -3.94,
+            0.009000000000000001,
+            0.35
+          ],
+          "original": {
+            "samples": [
+              15.199999999254942,
+              16.600000001490116,
+              14.399999998509884,
+              15.100000001490116,
+              15.199999999254942,
+              15.900000002235174,
+              14.600000001490116,
+              17.099999997764826,
+              14.100000001490116,
+              14,
+              13.800000000745058,
+              13.800000000745058
+            ],
+            "min": 13.800000000745058,
+            "median": 14.850000001490116,
+            "max": 17.099999997764826
+          },
+          "bounded": {
+            "samples": [
+              3.899999998509884,
+              3.7999999970197678,
+              3.400000002235174,
+              4.300000000745058,
+              3.399999998509884,
+              3.699999999254942,
+              3.199999999254942,
+              3.199999999254942,
+              2.699999999254942,
+              3,
+              2.699999999254942,
+              2.7000000029802322
+            ],
+            "min": 2.699999999254942,
+            "median": 3.299999998882413,
+            "max": 4.300000000745058
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.94,
+              0.009000000000000001,
+              0.35
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.94,
+              0.009000000000000001,
+              0.35
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "contextOK": true,
+    "contextEpoch": 0,
+    "visibilityEpoch": 0,
+    "visible": true,
+    "bootReady": true,
+    "bootAt": 35396.89999999851,
+    "buffer": [
+      1363,
+      725
+    ],
+    "canvas": [
+      1363,
+      725
+    ],
+    "quality": "standard",
+    "pixelRatio": 1,
+    "renderCalls": 1,
+    "renderFrame": 38,
+    "storyT": -21,
+    "storyMode": true,
+    "storyPlaying": false,
+    "liveMode": false,
+    "clockOn": false,
+    "walking": false,
+    "preview": false,
+    "dirty": false,
+    "game": {
+      "phase": "idle",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 10,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 1
+    },
+    "liveRule": {
+      "phase": "running",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 3
+    },
+    "key": {
+      "uuid": "5ba4c095-6f13-43ab-9014-eb037c7a1591",
+      "visible": false,
+      "position": [
+        -3.72,
+        0.012060000000000001,
+        2.86
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "directorT": -21,
+    "actors": [
+      {
+        "id": "aye",
+        "uuid": "97c1a001-1484-45f0-80c0-f5496514cb42",
+        "position": [
+          -4.028,
+          0.012,
+          3.4410000000000003
+        ],
+        "quaternion": [
+          0,
+          0.9980844438231702,
+          0,
+          0.061866331701442914
+        ]
+      },
+      {
+        "id": "zhou",
+        "uuid": "3b5eae23-30b6-4f6b-abd9-4864f83ce720",
+        "position": [
+          -4.0889999999999995,
+          0.012,
+          3.46
+        ],
+        "quaternion": [
+          0,
+          0.9826352014203803,
+          0,
+          0.18554800168562474
+        ]
+      },
+      {
+        "id": "cheng",
+        "uuid": "33296858-d240-4115-94c0-3f536d3a4ae7",
+        "position": [
+          -3.928,
+          0.012,
+          3.466
+        ],
+        "quaternion": [
+          0,
+          -0.982105396544781,
+          0,
+          0.18833212704586125
+        ]
+      },
+      {
+        "id": "ji",
+        "uuid": "cc635a32-be07-4b0f-96d7-47f7237f5d07",
+        "position": [
+          -4.066,
+          0.012,
+          3.431
+        ],
+        "quaternion": [
+          0,
+          0.9876243211947414,
+          0,
+          0.15683813370678165
+        ]
+      },
+      {
+        "id": "chen",
+        "uuid": "54363978-c102-4449-85bc-e9a335d87bb1",
+        "position": [
+          -4.0009999999999994,
+          0.012,
+          3.456
+        ],
+        "quaternion": [
+          0,
+          -0.9995023798790797,
+          0,
+          0.03154350354757458
+        ]
+      },
+      {
+        "id": "lin",
+        "uuid": "4e883d1b-4bc0-4e01-95d0-0cbfcdc91b22",
+        "position": [
+          -3.969,
+          0.012,
+          3.434
+        ],
+        "quaternion": [
+          0,
+          -0.9919004849169402,
+          0,
+          0.12701743195931378
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        -4.013999999999999,
+        0.09,
+        3.678
+      ],
+      "quaternion": [
+        0.16013402911186642,
+        -0.005840491059190624,
+        0.0009475054601594759,
+        0.9870775469120906
+      ],
+      "fov": 60,
+      "near": 0.0004,
+      "far": 300
+    },
+    "lastBlock": null
+  },
+  "final": null,
+  "source": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/src/main.js?v=ep01-r66-merged-review",
+    "sha256": "a07abff06342c3e494cd0f5f04e64422cfbf1b4d9d090ed1673e55a6374d8e2b",
+    "bytes": 122961,
+    "loadedScriptElement": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/src/main.js?v=ep01-r66-merged-review",
+    "resourceTiming": [
+      {
+        "name": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/src/main.js?v=ep01-r66-merged-review",
+        "initiatorType": "script",
+        "transferSize": 0,
+        "decodedBodySize": 122961
+      }
+    ],
+    "scope": "Published source URL response digest, not a claim that browser exposes executed original bytes."
+  },
+  "failure": {
+    "reason": "Error: 同一取样姿态改变",
+    "current": {
+      "contextOK": true,
+      "contextEpoch": 0,
+      "visibilityEpoch": 0,
+      "visible": true,
+      "bootReady": true,
+      "bootAt": 35396.89999999851,
+      "buffer": [
+        1363,
+        725
+      ],
+      "canvas": [
+        1363,
+        627
+      ],
+      "quality": "standard",
+      "pixelRatio": 1,
+      "renderCalls": 1,
+      "renderFrame": 40,
+      "storyT": 70,
+      "storyMode": true,
+      "storyPlaying": false,
+      "liveMode": false,
+      "clockOn": false,
+      "walking": false,
+      "preview": false,
+      "dirty": false,
+      "game": {
+        "phase": "idle",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 10,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 1
+      },
+      "liveRule": {
+        "phase": "running",
+        "elapsed": 0,
+        "remaining": 1800,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "00:00",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 3
+      },
+      "key": {
+        "uuid": "5ba4c095-6f13-43ab-9014-eb037c7a1591",
+        "visible": false,
+        "position": [
+          -3.72,
+          0.012060000000000001,
+          2.86
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "directorT": 70,
+      "actors": [
+        {
+          "id": "aye",
+          "uuid": "97c1a001-1484-45f0-80c0-f5496514cb42",
+          "position": [
+            -3.8226153846153843,
+            0.006,
+            0.3193846153846154
+          ],
+          "quaternion": [
+            0,
+            -0.14381273975814393,
+            0,
+            0.9896049190880452
+          ]
+        },
+        {
+          "id": "zhou",
+          "uuid": "3b5eae23-30b6-4f6b-abd9-4864f83ce720",
+          "position": [
+            -3.782,
+            0.006,
+            0.314
+          ],
+          "quaternion": [
+            0,
+            -0.38900195384891434,
+            0,
+            0.9212369292976303
+          ]
+        },
+        {
+          "id": "cheng",
+          "uuid": "33296858-d240-4115-94c0-3f536d3a4ae7",
+          "position": [
+            -3.849,
+            0.006,
+            0.35
+          ],
+          "quaternion": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "id": "ji",
+          "uuid": "cc635a32-be07-4b0f-96d7-47f7237f5d07",
+          "position": [
+            -3.782,
+            0.006,
+            0.35
+          ],
+          "quaternion": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "id": "chen",
+          "uuid": "54363978-c102-4449-85bc-e9a335d87bb1",
+          "position": [
+            -3.847,
+            0.006,
+            0.389
+          ],
+          "quaternion": [
+            0,
+            0.9519253472808651,
+            0,
+            0.30633010495902036
+          ]
+        },
+        {
+          "id": "lin",
+          "uuid": "4e883d1b-4bc0-4e01-95d0-0cbfcdc91b22",
+          "position": [
+            -3.782,
+            0.006,
+            0.38599999999999995
+          ],
+          "quaternion": [
+            0,
+            -0.8397513552620196,
+            0,
+            0.5429711422678016
+          ]
+        }
+      ],
+      "camera": {
+        "position": [
+          -4.013999999999999,
+          0.09,
+          3.678
+        ],
+        "quaternion": [
+          0.16013402911186642,
+          -0.005840491059190624,
+          0.0009475054601594759,
+          0.9870775469120906
+        ],
+        "fov": 60,
+        "near": 0.0004,
+        "far": 300
+      },
+      "lastBlock": null
+    }
+  }
+}

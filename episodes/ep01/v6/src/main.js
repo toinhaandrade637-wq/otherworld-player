@@ -101,6 +101,12 @@
   const restoreOptIn=restoreValues.length===1&&restoreValues[0]==='regen'&&!restoreQuery.has('qa');
   const forceValues=restoreQuery.getAll('contextRestoreTest'),forceRestoreTest=restoreOptIn&&forceValues.length===1&&forceValues[0]==='1';
   let originalEnvironmentTarget=null,rendererRecovery=null;
+  // Explicit direct-page experiment only. No default/static/QA renderer path.
+  const liveLossQueryValues=restoreQuery.getAll('liveLoss'),liveLossMaybe=window.self===window.top&&liveLossQueryValues.length===1&&liveLossQueryValues[0]==='hold'&&!restoreQuery.has('qa')&&!restoreQuery.has('contextRestore');
+  if(liveLossMaybe)await import('./live-loss-hold.js?v=ep01-r68-live-loss-hold');
+  const liveLossOptIn=liveLossMaybe&&window.EP01LiveLossHold.selected(location.search,window.self===window.top);
+  const liveLossForceOptIn=liveLossOptIn&&window.EP01LiveLossHold.forceSelected(location.search,true);
+  let liveLossLatch=null,liveLossClockWall=null,liveLossDrawSerial=0,liveLossPreStartLost=false,liveLossOverlay=null,liveLossText=null,liveLossForceButton=null,liveLossRestoreButton=null,liveLossForceExtension=null,liveLossForceRequested=false,liveLossRestoreRequested=false,liveLossEmergency=null;
   if(restoreOptIn)await import('./context-recovery.js?v=ep01-r63-context-restore');
   if(forceRestoreTest)await import('./context-force-test.js?v=ep01-r64-context-force');
   const scene = new T.Scene();
@@ -261,6 +267,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   let dirty = true;
 
   function applyCameraPreset(id, keepOrbit) {
+    if(liveLossGuard())return false;
     liveFocus=false;
     if(walkView?.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
     const c = CAMERAS.find(x => x.id === id) || CAMERAS[0];
@@ -283,6 +290,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     dirty = true;if(walkView)refreshWalk();
   }
   function updateOrbit() {
+    if(liveLossGuard())return false;
     if(activeCamId==='salon'){
       camera.near=Math.max(.045,orbitR-2.73);camera.updateProjectionMatrix();
     }
@@ -342,6 +350,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     if(pad)pad.hidden=!w.active;
   }
   function doorCommand(cmd){
+    if(liveLossGuard())return false;
     if(liveMode)return false;
     const isOpen=cmd==='open';if(!isOpen&&cmd!=='close')return false;
     const ok=entryDoorView.change(isOpen,walkView.state());
@@ -350,6 +359,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     return ok;
   }
   function walkCommand(cmd){
+    if(liveLossGuard())return false;
     // Ordinary miniature exploration pauses the director, so native
     // cat geometry is cached at one actual pose. Moving live micro
     // observation remains an explicit performance experiment; no
@@ -636,17 +646,90 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const keyMeetValues=new URLSearchParams(location.search).getAll('keyMeetClear');
   const keyMeetClear=keyMeetValues.length===1&&keyMeetValues[0]==='1';
   const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated,keyPhysics,keyBodyClear:ids=>keyPhysics.bodyCrossings(stageView.actors,ids).count===0,...(keyMeetClear?{keyMeetBounds:()=>{const hatch=stageView.keyPad.getObjectByName('keySlidingHatch');if(!hatch)return null;const b=new T.Box3().setFromObject(stageView.key,true),h=new T.Box3().setFromObject(hatch,true);return{min:b.min.toArray(),max:b.max.toArray(),hatch:{min:h.min.toArray(),max:h.max.toArray()}};}}:{}),...(livePalmSurfaceFit?{palmSurface:(id,target)=>palmSurfaceVerifier?.check(id,target)||{ok:false,reason:'actual-palm-verifier-missing'}}:{})});
+  // Live-loss candidate freezes the raw source permanently; accepted rule
+  // ledger is a separate actual Game clone. Never call physical release,
+  // cancel, pose application, native feedback, render or new game on loss.
+  function liveLossReadout(){
+    if(!liveLossOptIn)return null;
+    if(liveLossEmergency){if(liveLossOverlay){liveLossOverlay.hidden=false;liveLossText.textContent='图形观察永久中断；可信规则时钟回执不可用。不可继续本局，请重新加载。';}return {phase:'failed-held',blocked:true,canResume:false,error:liveLossEmergency,acceptedRule:null};}
+    if(!liveLossLatch?.blocked())return null;
+    liveLossLatch.advance(performance.now());const receipt=liveLossLatch.state(),r=receipt.acceptedRule;
+    const text='图形上下文丢失：本局实体观察已永久中断，不再接受操作。最后经真实渲染返回确认的规则记录：芯 '+r.chipsIn+'/3 · 钥 '+(r.keyInserted?'已插':r.keyTakenBy?Story.names[r.keyTakenBy]+'持有':'未插')+' · 掌 '+r.palmCount+'/6。连续救援及进行中的全部接触失效，主钟照常走。'+(r.phase==='failed'?' 规则时限已到。':r.phase==='success'?' 中断前规则记录已完成；本次图形观察仍中断。':'');
+    if(liveLossOverlay){liveLossOverlay.hidden=false;const msg=text+' 规则主钟 '+r.clock+(r.phase==='prep'?' · 准备剩 '+r.prepLeft.toFixed(1)+'s':'');if(liveLossText.textContent!==msg)liveLossText.textContent=msg;if(liveLossRestoreButton)liveLossRestoreButton.disabled=liveLossRestoreRequested||!liveLossForceExtension||receipt.phase!=='lost-held';}
+    if($('phase'))$('phase').textContent='实体观察中断';if($('clock'))$('clock').textContent=r.clock;if($('summary'))$('summary').textContent=text;if($('liveReadout'))$('liveReadout').textContent=text;
+    return receipt;
+  }
+  function liveLossTrip(reason='context-lost'){
+    if(!liveLossOptIn||!liveLossLatch||!liveMode)return false;
+    if(!liveLossLatch.blocked()){
+      try{if(!liveLossLatch.lose(performance.now(),reason))throw Error('accepted ledger interruption rejected');}catch(e){liveLossEmergency=String(e?.message||e);}
+      // Stop camera-only input without altering any native mesh/controller.
+      // Incoming pointerlockchange can update observer UI, not camera pose.
+      if(walkView?.active)walkView.stop();if(window.EP01)window.EP01.ready=false;
+      if(liveLossForceButton)liveLossForceButton.disabled=true;
+    }
+    liveLossReadout();return true;
+  }
+  function liveLossGuard(){
+    if(!liveLossOptIn)return false;if(liveLossEmergency)return true;if(!liveLossLatch)return false;
+    if(liveLossLatch.blocked())return true;
+    if(liveMode){const gl=renderer.getContext();if(!gl||gl.isContextLost())return liveLossTrip(gl?'actual-context-lost-poll':'actual-context-unavailable');}
+    return false;
+  }
+  function liveLossAcceptDraw(beforeFrame){
+    if(!liveLossOptIn||!liveLossLatch||!liveMode||liveLossGuard())return false;
+    const gl=renderer.getContext(),size=renderer.getDrawingBufferSize(new T.Vector2()),rect=renderer.domElement.getBoundingClientRect();
+    if(!gl||gl.isContextLost()||document.hidden||document.visibilityState!=='visible'||renderer.info.render.frame<=beforeFrame||!(renderer.info.render.calls>0)||!(gl.drawingBufferWidth>0&&gl.drawingBufferHeight>0&&size.x>0&&size.y>0&&rect.width>0&&rect.height>0))return false;
+    return liveLossLatch.noteDraw(liveLossClockWall,{visible:true,contextOK:true,rendererReturned:true,serial:++liveLossDrawSerial,sourceRule:stageView.last()?.rule});
+  }
+  function liveLossForceReady(){
+    return liveLossForceOptIn&&!!liveLossLatch&&liveMode&&!liveLossGuard()&&!liveLossForceRequested&&!!window.EP01Boot?.firstFrameRendered&&liveLossDrawSerial>0&&liveLossLatch.state().checkpoint?.serial===liveLossDrawSerial&&!dirty&&!document.hidden&&document.visibilityState==='visible'&&!renderer.getContext()?.isContextLost()&&JSON.stringify(stageView.last()?.rule)===JSON.stringify(live.game.getState());
+  }
+  function liveLossForce(){
+    if(!liveLossForceReady())return false;
+    const ext=renderer.getContext()?.getExtension('WEBGL_lose_context');
+    if(!ext){if(liveLossForceButton)liveLossForceButton.textContent='设备无真实上下文丢失扩展';return false;}
+    liveLossForceExtension=ext;liveLossForceRequested=true;if(liveLossForceButton){liveLossForceButton.disabled=true;liveLossForceButton.textContent='真实丢失请求已发出，等待事件／GL确认';}
+    ext.loseContext();return true;
+  }
+  function liveLossForceRestore(){
+    if(!liveLossForceOptIn||liveLossRestoreRequested||!liveLossForceExtension||!liveLossLatch?.blocked()||liveLossLatch.state().phase!=='lost-held')return false;
+    liveLossRestoreRequested=true;liveLossRestoreButton.disabled=true;liveLossForceExtension.restoreContext();return true;
+  }
+  function mountLiveLoss(){
+    if(!liveLossOptIn)return;
+    const overlay=document.createElement('section');overlay.id='live-loss-interruption';overlay.hidden=true;overlay.style.cssText='position:fixed;inset:0;z-index:1000;background:#13201d;color:#f1eee5;padding:clamp(22px,6vw,80px);font:16px/1.65 system-ui;overflow:auto';
+    const heading=document.createElement('h1');heading.textContent='实体游戏 · 图形观察永久中断';const text=document.createElement('p');text.setAttribute('role','status');text.setAttribute('aria-live','polite');const help=document.createElement('p');help.textContent='没有可信的新图形帧。人物、道具和真实接触记录冻结，不展示为当前有效画面；不会自动恢复或继续本局。重新加载仅开始独立新会话。';
+    const reload=document.createElement('button');reload.type='button';reload.textContent='重新加载（新会话，非续局）';reload.addEventListener('click',()=>location.reload());
+    const save=document.createElement('button');save.type='button';save.textContent='导出中断回执';save.addEventListener('click',()=>{const receipt=liveLossReadout();if(!receipt)return;const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='ep01-live-loss-interruption.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    overlay.append(heading,text,help,reload,save);document.body.appendChild(overlay);liveLossOverlay=overlay;liveLossText=text;
+    if(liveLossForceOptIn){
+      const force=document.createElement('button');force.type='button';force.disabled=true;force.textContent='独立诊断：实际图形上下文丢失（不可续局）';force.style.cssText='position:fixed;z-index:29;left:12px;bottom:56px;max-width:80vw;padding:8px;background:#382d23;color:#fff5df;border:1px solid #c7a26a';force.addEventListener('click',liveLossForce);document.body.appendChild(force);liveLossForceButton=force;
+      const restore=document.createElement('button');restore.type='button';restore.disabled=true;restore.textContent='仅测试真实图形恢复事件（仍不续局）';restore.addEventListener('click',liveLossForceRestore);overlay.appendChild(restore);liveLossRestoreButton=restore;
+    }
+    renderer.domElement.addEventListener('webglcontextlost',()=>{if(liveMode&&liveLossLatch)liveLossTrip('actual-webglcontextlost-event');else liveLossPreStartLost=true;});
+    renderer.domElement.addEventListener('webglcontextrestored',()=>{if(liveLossLatch?.blocked()){liveLossLatch.restored(performance.now());liveLossReadout();}});
+    // Window capture runs before canvas, native keyboard/pointerlock input,
+    // direct story/route buttons, select handlers and other bubble listeners.
+    for(const type of ['click','dblclick','pointerdown','pointermove','pointerup','pointercancel','mousedown','mousemove','mouseup','wheel','keydown','keyup','input','change','touchstart','touchmove','touchend']){
+      window.addEventListener(type,e=>{if(!liveLossGuard()||liveLossOverlay?.contains(e.target))return;e.preventDefault();e.stopImmediatePropagation();},{capture:true,passive:false});
+    }
+    // RAF may be throttled when hidden; readout recalculates from absolute
+    // accepted wall timestamp on any wake, not an intermediate simulation.
+    window.setInterval(()=>{if(liveLossEmergency||liveLossLatch?.blocked())liveLossReadout();},250);
+  }
   function liveSample(){return finalLive.decorate(live.sample())}
   function liveState(){return {...live.snapshot(),final:finalLive.snapshot()}}
-  function liveStep(dt,observed=true){
+  function liveStep(dt,observed=true,accountedTo=null){
+    if(liveLossGuard())return liveLossReadout();
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return liveState();
     // Every observed ≤75ms interval actually updates the actor/prop mesh,
     // then measures hands/soles/optical contacts before the next substep.
     window.EP01ObservedStep.advance(dt,observed,
-      h=>{finalLive.beforeTick(h);live.tick(h);liveRender(false)},
+      h=>{if(liveLossGuard())return;finalLive.beforeTick(h);if(liveLossGuard())return;live.tick(h);if(liveLossOptIn&&liveLossLatch)liveLossClockWall+=h*1000;if(liveLossGuard())return;liveRender(false)},
       ()=>{const o=finalLive.op;return o?.verified?Math.max(0,o.duration-o.elapsed):Infinity},
-      ()=>['prep','gap','running'].includes(live.game.phase));
-    if(liveFocus)followLiveActor(liveSample());refreshLive();return liveState();
+      ()=>!liveLossGuard()&&['prep','gap','running'].includes(live.game.phase));
+    if(liveLossGuard())return liveLossReadout();if(liveLossOptIn&&liveLossLatch&&Number.isFinite(accountedTo))liveLossClockWall=accountedTo;if(liveFocus)followLiveActor(liveSample());refreshLive();return liveState();
   }
   function followLiveActor(q){
     if(!liveMode||!liveFocus||walkView?.active)return false;
@@ -664,11 +747,12 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     hooks.robot.rotation.y=motion?.yaw||0;
     if(hooks.robotBrush)hooks.robotBrush.rotation.y=t*9;
   }
-  function liveRender(visual=true){let q=liveSample();if(chipSafetyNearest)syncVacuum(q.t);if(live.mode==='third'&&stageView.thirdView?.physicalSnagEnabled?.())stageView.render(q,{physicalSnagAvailable:p=>live.available('chen',p)});else stageView.render(q);if(!chipSafetyNearest)syncVacuum(q.t);scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
+  function liveRender(visual=true){if(liveLossGuard())return null;let q=liveSample();if(liveLossGuard())return null;if(chipSafetyNearest)syncVacuum(q.t);if(liveLossGuard())return null;if(live.mode==='third'&&stageView.thirdView?.physicalSnagEnabled?.())stageView.render(q,{physicalSnagAvailable:p=>live.available('chen',p)});else stageView.render(q);if(liveLossGuard())return null;if(!chipSafetyNearest)syncVacuum(q.t);scene.updateMatrixWorld(true);if(liveLossGuard())return null;let r=live.afterRender();if(liveLossGuard())return null;let f=finalLive.afterRender();if(liveLossGuard())return null;if(visual)followLiveActor(q);dirty=true;return r||f}
   function clearLivePaths(){
    if(livePathGroup){scene.remove(livePathGroup);livePathGroup.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});livePathGroup=null;}
   }
   function drawLivePaths(force=false){
+    if(liveLossGuard())return false;
    if(!liveMode||!livePaths){clearLivePaths();return;}
    const now=performance.now();if(!force&&now-lastPathDraw<180)return;lastPathDraw=now;clearLivePaths();
    livePathGroup=new T.Group();livePathGroup.name='EP01ActualQueuedRoutes';
@@ -678,6 +762,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
    scene.add(livePathGroup);dirty=true;
   }
   function refreshLive(){
+    if(liveLossGuard())return false;
    const q=live.snapshot(),s=q.rule;
    $('liveBody').hidden=!liveMode;
    if(!liveMode)return;
@@ -689,14 +774,16 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
    $('clock').textContent=s.clock;$('summary').textContent=q.message+' · 芯片 '+s.chipsIn+'/3';
   }
   function startLive(mode){
+    if(liveLossGuard()||liveLossOptIn&&(!window.EP01Boot?.firstFrameRendered||document.hidden||document.visibilityState!=='visible'||liveLossPreStartLost||!renderer.getContext()||renderer.getContext().isContextLost()))return false;
     if((typeof restoreOptIn!=='undefined'&&restoreOptIn)||(typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     liveInputTrace=[];liveInputNotice='';
     liveMode=true;storyMode=false;storyPlaying=false;clockOn=false;clearScout();coldOpen=false;storyActor='';
-    livePaths=false;clearLivePaths();entryDoorView.change(false);live.reset(mode);finalLive.reset();applyCameraPreset(mode==='third'?'cup_floor':mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
+    livePaths=false;clearLivePaths();entryDoorView.change(false);live.reset(mode);finalLive.reset();if(liveLossOptIn){liveLossLatch=window.EP01LiveLossHold.create(Game,live,finalLive,Story.ids);liveLossClockWall=lastNow=performance.now();hiddenAt=null;liveLossDrawSerial=0;if(!liveLossLatch.start(liveLossClockWall))throw Error('live loss empty session checkpoint rejected');}applyCameraPreset(mode==='third'?'cup_floor':mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
     return true;
   }
-  function leaveLive(){liveFocus=false;liveMode=false;livePaths=false;clearLivePaths();$('liveBody').hidden=true;return true}
+  function leaveLive(){if(liveLossGuard())return false;if(liveLossOptIn)liveLossLatch=null;liveFocus=false;liveMode=false;livePaths=false;clearLivePaths();$('liveBody').hidden=true;return true}
   function liveCommand(cmd,val){
+    if(typeof liveLossGuard==='function'&&liveLossGuard())return false;
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
    if(cmd==='startThird'&&window.EP01ThirdLive)return startLive('third');if(cmd==='startDesk')return startLive('desk');if(cmd==='startLocal')return startLive('local');if(cmd==='startFull')return startLive('full');
    if(cmd==='exit'){leaveLive();selectBeat('07');return true}
@@ -717,7 +804,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
    else if(finalActions.includes(cmd))r=finalLive.request(liveActor,cmd,liveReceiver);
    else if(firstMoves.includes(cmd)||thirdMoves.includes(cmd)||['sofa','green','slot','chip','reflector','desk','lever','safeToe','dangerToe','axle','deskTail','deskDrive','deskBuckle','secondChip','secondSlot','catSafe'].includes(cmd))r=live.moveTo(liveActor,cmd);
    else r=live.request(liveActor,cmd,{to:liveReceiver,target:val});
-   if(r.ok){const done=liveRender();if(done)r=done;if(r.ok)liveRender();}refreshLive();return !!r.ok;
+   if(typeof liveLossGuard==='function'&&liveLossGuard())return false;if(r.ok){const done=liveRender();if(typeof liveLossGuard==='function'&&liveLossGuard())return false;if(done)r=done;if(r.ok)liveRender();}if(typeof liveLossGuard==='function'&&liveLossGuard())return false;refreshLive();return !!r.ok;
   }
   function liveActionRows(){return [...new Map([...window.EP01FirstLive.actions,...(window.EP01FirstLive.moves||[]),...window.EP01FinalLive.moves,...window.EP01FinalLive.actions].map(x=>[x[0],x])).values()] }
   // Read-only input trace for actual UI verification. It never changes a rule,
@@ -739,7 +826,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
    c.addEventListener('pointercancel',e=>{if(down?.id===e.pointerId){noteLiveInput(e,{result:'cancelled'});down=null;}});
    c.addEventListener('pointerup',e=>{
      const start=down;down=null;
-     if(!liveMode||walkView?.active)return;
+     if(liveLossGuard()||!liveMode||walkView?.active)return;
      if(!start||start.id!==e.pointerId||Math.hypot(e.clientX-start.x,e.clientY-start.y)>4){noteLiveInput(e,{result:'not-a-click'});return;}
      const box=c.getBoundingClientRect();if(box.width<=0||box.height<=0||e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom){noteLiveInput(e,{result:'outside-canvas'});return;}
      const v=new T.Vector2((e.clientX-box.left)/box.width*2-1,-(e.clientY-box.top)/box.height*2+1);
@@ -748,7 +835,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
      camera.updateMatrixWorld(true);world.root.updateWorldMatrix(true,true);floorRay.near=0;floorRay.far=Infinity;floorRay.setFromCamera(v,camera);
      const floorObjects=['floorSupport','floor12cmBoards','rug','greenMat'].map(n=>world.root.getObjectByName(n)).filter(Boolean),hit=floorRay.intersectObjects(floorObjects,true)[0];
      if(!hit){liveInputNotice='未命中可步行地面；请从正面或俯视机位重新点选。';noteLiveInput(e,{result:'no-floor'});refreshLive();return;}
-     const goal=[hit.point.x,hit.point.z],r=live.clickWalk(liveActor,goal);liveInputNotice=r.ok?'':'未能开始步行：'+(r.reason||'当前动作不可移动');noteLiveInput(e,{result:r.ok?'route-requested':'route-refused',floor:hit.object.name,goal,reason:r.reason||null});refreshLive();
+     if(liveLossGuard())return;const goal=[hit.point.x,hit.point.z],r=live.clickWalk(liveActor,goal);liveInputNotice=r.ok?'':'未能开始步行：'+(r.reason||'当前动作不可移动');noteLiveInput(e,{result:r.ok?'route-requested':'route-refused',floor:hit.object.name,goal,reason:r.reason||null});refreshLive();
    });
   }
 
@@ -822,6 +909,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const trips={first:[0,480,'aye','第一趟 · 沙发底'],second:[495,938,'cheng','第二趟 · 书桌下'],
     third:[1005,1755,'ji','第三趟 · 猫爪'],rescue:[675,765,'chen','陈默 · 安全侧救援']};
   function previewRoute(key){
+    if(liveLossGuard())return false;
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     if(liveMode||!Object.hasOwn(trips,key))return false;
     clockOn=false;storyMode=storyPlaying=playWhole=false;clearScout();
@@ -950,6 +1038,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     camera.near=.0005;camera.fov=66;localSun.visible=true;localSun.target.position.set(p.p[0],p.y,p.p[1]);localSun.position.set(p.p[0]-.75,p.y+1.2,p.p[1]+.75);camera.position.set(p.p[0],y,p.p[1]);camera.lookAt(p.p[0]+Math.sin(lookYaw)*.20,y-.006,p.p[1]+Math.cos(lookYaw)*.20);camera.updateProjectionMatrix();world.ceiling.visible=true;
   }
   function seekStory(t,keepCamera=true){
+    if(liveLossGuard())return false;
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     if(liveMode)leaveLive();
     if(!Number.isFinite(t))return false;storyMode=true;clearScout();clockOn=false;
@@ -970,6 +1059,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     return true;
   }
   function drawActorPaths(){
+    if(liveLossGuard())return false;
     if(stagePaths){scene.remove(stagePaths);stagePaths.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});stagePaths=null;}
     if(!$('storyPaths').checked)return;
     if(coldOpen)return;const q=Story.sample(storyT),b=q.beat;stagePaths=new T.Group();stagePaths.name='sixActorPaths';
@@ -977,6 +1067,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     Story.ids.forEach((id,i)=>{const pts=[];let prev=Story.at(id,b.start).p;for(let k of Story.tracks[id]){if(k.t<=b.start||k.t>=b.end)continue;if(k.cut){prev=k.p;continue;}pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(k.p[0],Story.floorHeight(k.p)+.014,k.p[1]));prev=k.p;}const end=Story.at(id,b.end).p;pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(end[0],Story.floorHeight(end)+.014,end[1]));if(pts.length)stagePaths.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:colors[i],transparent:true,opacity:storyActor&&storyActor!==id?.25:1})));});scene.add(stagePaths);dirty=true;
   }
   function reviewStation(id){
+    if(liveLossGuard())return false;
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     const r=L.REVIEW_STATIONS.find(x=>x.id===id);if(!r)return false;
     activeReviewId=id;storyActor='';$('storyActor').value='';
@@ -992,6 +1083,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   // A studio thumbnail can describe a specific physical story beat, not only
   // a camera. Direct camera callers still retain the current scene time.
   function selectStudioCamera(id){
+    if(liveLossGuard())return false;
     if(!CAMERAS.some(c=>c.id===id))return false;
     const review=L.REVIEW_STATIONS.find(r=>r.studioReview===true&&r.camera===id);
     // Never seek, reset or mutate the stage while switching a live or walking
@@ -1001,11 +1093,12 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     return true;
   }
   function startWholePlayback(){
+    if(liveLossGuard())return false;
     if(liveMode)return false;if(walkView.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
     entryDoorView.change(false);playWhole=true;activeReviewId=null;coldOpen=false;storyActor='';$('storyActor').value='';storyEnd=1800;
     seekStory(-11,false);storyPlaying=true;$('storyPlay').textContent='⏸ 暂停整场';return true;
   }
-  function selectBeat(id){if(liveMode)return false;playWhole=false;activeReviewId=null;$('storyPlay').textContent='▶ 播放场次';if(id==='01'){coldOpen=true;storyPlaying=false;storyEnd=-11.001;seekStory(-21,false);drawActorPaths();return true;}coldOpen=false;const b=Story.beats.find(b=>b.id===id);if(!b)return false;storyPlaying=false;storyEnd=b.end;seekStory(b.start,false);drawActorPaths();return true;}
+  function selectBeat(id){if(liveLossGuard()||liveMode)return false;playWhole=false;activeReviewId=null;$('storyPlay').textContent='▶ 播放场次';if(id==='01'){coldOpen=true;storyPlaying=false;storyEnd=-11.001;seekStory(-21,false);drawActorPaths();return true;}coldOpen=false;const b=Story.beats.find(b=>b.id===id);if(!b)return false;storyPlaying=false;storyEnd=b.end;seekStory(b.start,false);drawActorPaths();return true;}
   function initStory(){
     const beat=$('storyBeat'),actor=$('storyActor');const cold=document.createElement('option');cold.value='01';cold.textContent='01-01 地板冷开 · 尚未计时';beat.appendChild(cold);
     for(const b of Story.beats){const x=document.createElement('option');x.value=b.id;x.textContent='01-'+b.id+' '+b.label;beat.appendChild(x)}
@@ -1025,6 +1118,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     selectBeat('01');
   }
   function setGraphicsQuality(mode){
+    if(liveLossGuard())return false;
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     if(!graphicsQuality.set(mode))return false;
     const select=$('graphicsQualitySelect');if(select)select.value=graphicsQuality.state().mode;
@@ -1039,6 +1133,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     select.addEventListener('change',()=>setGraphicsQuality(select.value));
   }
   function resize() {
+    if(liveLossGuard())return false;
     const w = window.innerWidth, h = window.innerHeight;
     graphicsQuality.resize();
     renderer.setSize(w, h, false);
@@ -1048,6 +1143,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange',()=>{
     const now=performance.now();
+    if(liveLossGuard()){liveLossReadout();return;}
     if(rendererRecovery?.blocking()){lastNow=now;return;}
     if(document.hidden){
       hiddenAt=now;storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';
@@ -1055,15 +1151,15 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
         // Finish the last observed interval, then interrupt sustained
         // physical contact. The 30-minute master clock never pauses merely
         // because the tab is hidden.
-        liveStep(Math.max(0,(now-lastNow)/1000),true);
-        const rescue=!!live.rescueContact;
-        for(const id of Story.ids)if(live.hands[id]||live.spool.holder===id||live.rescueContact?.id===id)live.release(id);
-        if(finalLive.op)finalLive.cancel('页面离开可见状态，实体动作中断');
-        live.message=rescue?'页面离开可见状态，连续按压中断，救援归零':'页面离开可见状态，持续接触中断；主钟照常走';
+        liveStep(Math.max(0,(now-lastNow)/1000),true,liveLossOptIn?now:null);
+        if(liveLossGuard())return;const rescue=!!live.rescueContact;
+        for(const id of Story.ids){if(liveLossGuard())return;if(live.hands[id]||live.spool.holder===id||live.rescueContact?.id===id)live.release(id);}
+        if(liveLossGuard())return;if(finalLive.op)finalLive.cancel('页面离开可见状态，实体动作中断');
+        if(liveLossGuard())return;live.message=rescue?'页面离开可见状态，连续按压中断，救援归零':'页面离开可见状态，持续接触中断；主钟照常走';
         liveRender();refreshLive();
       }
     }else if(hiddenAt!==null){
-      if(liveMode&&!qaManual)liveStep(Math.max(0,(now-hiddenAt)/1000),false);
+      if(liveMode&&!qaManual)liveStep(Math.max(0,(now-hiddenAt)/1000),false,liveLossOptIn?now:null);
       hiddenAt=null;
     }
     lastNow=now;
@@ -1094,6 +1190,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     // exits without drawing or starting any game clock. Post-ready behavior
     // stays on the original continuous render/update route.
     if(window.EP01Boot?.firstDrawFailed&&!window.EP01Boot?.firstFrameRendered)return;
+    if(liveLossGuard()){liveLossReadout();return;}
     if(!qaRuleDraw&&!qaKeyDraw&&!qaSnagDraw)requestAnimationFrame(frame);
     let restoreFrame=false;
     if(rendererRecovery?.blocking()){
@@ -1101,9 +1198,11 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
       if(decision!=='draw')return;
       restoreFrame=true;dirty=true;
     }
+    if(liveLossOptIn&&liveMode&&liveLossLatch)now=Math.max(now,lastNow);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
     if(!restoreFrame){
-    if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
+    if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt,true,liveLossOptIn?now:null);
+    if(liveLossGuard()){liveLossReadout();return;}
     if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=!$('storyPaths').checked && storyLens(stageView.last())!==storyLens(sampleStory(next));seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
     if(!liveMode&&!storyMode&&preview)updateRoute(dt);
     if (!liveMode && !storyMode && !preview && clockOn && (game.phase === 'prep' || game.phase === 'gap' || game.phase === 'running')) {
@@ -1113,13 +1212,15 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     const movingWalk=walkView?.interacting(now);
     if(graphicsQuality.beforeFrame(movingWalk,rawDt*1000,renderMs))dirty=true;
     }
+    if(liveLossGuard()){liveLossReadout();return;}
     if (dirty) {
-      const t=performance.now(),boot=window.EP01Boot;
-      try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();renderTrace.finish?.();renderMs=performance.now()-t;if(restoreFrame){rendererRecovery.finishDraw();lastNow=performance.now();}else finishInitialDraw(boot,renderMs);}
-      catch(err){renderTrace.finish?.(err);if(restoreFrame){rendererRecovery.finishDraw(err);dirty=false;return;}if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
+      const t=performance.now(),boot=window.EP01Boot,beforeLossDraw=liveLossOptIn?renderer.info.render.frame:0;
+      try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();if(liveLossGuard())return;photo.draw();if(liveLossGuard())return;renderTrace.finish?.();renderMs=performance.now()-t;if(restoreFrame){rendererRecovery.finishDraw();lastNow=performance.now();}else finishInitialDraw(boot,renderMs);if(liveLossOptIn)liveLossAcceptDraw(beforeLossDraw);}
+      catch(err){if(liveLossGuard())return;renderTrace.finish?.(err);if(restoreFrame){rendererRecovery.finishDraw(err);dirty=false;return;}if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
       if(boot?.firstDrawFailed&&!boot.firstFrameRendered){dirty=false;return;}
       graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false;
     }
+    if(liveLossForceButton&&!liveLossForceRequested)liveLossForceButton.disabled=!liveLossForceReady();
   }
 
   // Exact production photo/contact renderer; a dedicated QA observer
@@ -1242,6 +1343,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
   function studioState() {
+    if(liveLossGuard()){const r=liveLossReadout().acceptedRule;return {cameras:[],activeCamera:null,groups:[{id:'interrupt',label:'实体图形观察永久中断',items:[{type:'info',label:'本局不再接受任何操作；主钟照常走，重新加载仅新会话。'}]}],nativePanel:{available:false,open:false},readout:{canFreeWalk:false,freeWalking:false,walking:false,phase:'interrupted',clock:r?.clock??'不可确认',summary:'实体观察永久中断，未自动恢复。',running:false}};}
     const s = liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState();
     const items = [
       { id: 'ep01:prep', label: '开始准备 10s', type: 'button', disabled: !(s.phase === 'idle' || s.phase === 'prep') },
@@ -1268,6 +1370,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     };
   }
   function invoke(id, value) {
+    if(liveLossGuard())return false;
     if(typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking())return false;
     if (typeof id !== 'string' || !id.startsWith('ep01:')) return false;
     const cmd = id.slice(5);
@@ -1303,6 +1406,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   }
 
   function captureFullQuality(){
+    if(liveLossOptIn)throw Error('live loss candidate has no out-of-band capture');
     if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))throw Error('graphics context recovery is not an observed frame');
     const r=renderer.getPixelRatio(),full=graphicsQuality.captureRatio();
     try{
@@ -1314,7 +1418,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     }
   }
   await bootStage('controls','正在初始化机位与游戏控制…');
-  window.EP01 = {
+  if(!liveLossOptIn)window.EP01 = {
     interior,photo,firstGlass,ready: false, version: 'V6', scene: 'ep01',catPaperProof:()=>hooks.catRig?.paperPressProof?.(),catWalkProof:()=>hooks.catRig?.walkProof?.(),catGrade,
     game,
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
@@ -1341,7 +1445,21 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
     liveInputTrace:()=>liveInputTrace.map(x=>({...x,goal:x.goal?.slice()})),propConstruction,physicalOptics,nativeContact,catMaterial:catGrade,catMorph:hooks.catRig?.group?.userData.shortcoatMorph??null,lightingQuality:{grade:useAreaLighting?3:2,report:areaGrade},residentialDetails:detailGrade,doorEmblem,doorPull,concealedPivot,doorSeal,referenceFinish,referenceTextiles,referenceEnvelope,architectureLight,distantCity,rugArtwork,sofaCloth,...(doorWoodUV?{doorWoodUV}:{}),renderer, camera, scene, world, localSun, actorCamera:{active:()=>liveFocus,state:()=>actorCamera.last,paths:()=>livePaths}
   };
-  window.__OWCapture = { kind: 'ep01', ready:()=>!!window.EP01?.ready, capture: captureFullQuality };
+  else window.EP01 = {
+    ready:false,version:'V6',scene:'ep01',invoke,getStudioState:studioState,
+    getState:()=>liveLossGuard()?{phase:'interrupted',observationInterrupted:true,acceptedRule:liveLossReadout().acceptedRule}:liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
+    firstLive:{start:startLive,invoke:liveCommand,state:()=>liveLossGuard()?liveLossReadout():structuredClone(liveState())},
+    liveLoss:{state:()=>liveLossGuard()?liveLossReadout():{phase:liveLossLatch?'armed':'idle',eligible:liveLossForceReady(),sourceDrawSerial:liveLossDrawSerial,actualLive:liveMode,preStartLost:liveLossPreStartLost}},
+    // No raw controller, Game, scene, renderer, stage/view, manual step,
+    // photo, geometry tools, arbitrary capture or physical mutation exposed.
+    ...(liveLossForceOptIn?{liveLossForce:liveLossForce,liveLossForceRestore:liveLossForceRestore}:{}),
+    selectStudioCamera,setCamera:id=>!liveLossGuard()&&CAMERAS.some(c=>c.id===id)?(applyCameraPreset(id),true):false,
+    graphicsQuality:{set:setGraphicsQuality,state:()=>graphicsQuality.state()},
+    walkView:{invoke:walkCommand,state:()=>liveLossGuard()?{active:false,interrupted:true}:walkView.state()},
+    getSummary:()=>liveLossGuard()?'实体图形观察永久中断':liveMode?live.message:game.getSummaryText()
+  };
+  if(liveLossOptIn)mountLiveLoss();
+  window.__OWCapture = { kind: 'ep01', ready:()=>!liveLossOptIn&&!!window.EP01?.ready, capture: captureFullQuality };
 
   /* ---------- 启动 ---------- */
   buildCams(); buildActions(); initGraphicsQuality(); resize(); refreshUI(); initStory(); initLive();

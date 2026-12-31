@@ -4,7 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EP01 · 独立普通视线 CPU 对照</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0;background:#171d22;color:#eef2f6;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:auto 1fr auto}header,footer{padding:10px 14px;background:#232c34}h1{margin:0;font-size:18px;color:#ffd69b}p{margin:5px 0;line-height:1.4}button{padding:7px 10px;margin:4px;border-radius:5px;color:#eef2f6;background:#344757;border:1px solid #587288}button:disabled{opacity:.5}iframe{width:100%;height:100%;border:0;min-height:0;pointer-events:none}pre{max-height:120px;overflow:auto;white-space:pre-wrap;margin:4px 0;font-size:12px}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0;background:#171d22;color:#eef2f6;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:auto minmax(0,1fr) min(168px,32vh);overflow:hidden}header,footer{padding:10px 14px;background:#232c34}h1{margin:0;font-size:18px;color:#ffd69b}p{margin:5px 0;line-height:1.4}button{padding:7px 10px;margin:4px;border-radius:5px;color:#eef2f6;background:#344757;border:1px solid #587288}button:disabled{opacity:.5}iframe{display:block;width:100%;height:100%;border:0;min-width:0;min-height:0;pointer-events:none}footer{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}#status{flex:0 0 auto;overflow-wrap:anywhere}#details{flex:1 1 0;min-height:0;min-width:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0;font-size:12px}
+/* Reserve the footer even before the first receipt; progress/error JSON
+   scrolls inside it, rather than resizing the actual iframe drawing buffer. */
 </style>
 <header><h1>普通实体视线 · 同场景 A/B CPU 复核（非游戏流程）</h1>
 <p>同一实际住宅、猫、人物、同一冻结导演姿态；交替调用原始与有界射线算法，不启动实体游戏、不计分、不添加诊断网格、不修改规则。记录真实原生射线 CPU 时间、完整有序命中、首个阻挡、特殊光路保留状态及实际绘制上下文；不是 FPS、完整玩法或光学物理验收。</p>

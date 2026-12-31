@@ -1,0 +1,7 @@
+{
+  "scope": "Static QA presentation-layout contract only; requires actual browser validation for drawing-buffer invariance. Source-state guard still compares canvas and all semantic pose fields.",
+  "reservedFooter": "min(168px,32vh)",
+  "iframeRow": "minmax(0,1fr)",
+  "scrollContained": true,
+  "strictPoseAndOrderedHitGuardsUnchanged": true
+}

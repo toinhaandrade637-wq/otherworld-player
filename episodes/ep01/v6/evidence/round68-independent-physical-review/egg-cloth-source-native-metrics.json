@@ -1,0 +1,46 @@
+{
+  "scope": "Independent actual native source chair UV metric test on current exact merged public-scene mesh; no visual or browser claim; only source-generated measurement",
+  "worldSHA": "7cd46ca1820defb99d1d4f1fc659ea65728e39b266e71a2f64aaa5b6f788a2d5",
+  "gradeSHA": "c0584acd1525b91366c3249e2a3bcca7f5acded3996aaedddfbf07b276f54deb",
+  "expandedPositionNormalColorSHA": "1ae7132564307409fc5c1fc6fda6dbfd1e2ee6e349053ade1505430284a998b9",
+  "triangles": 4144,
+  "vertexCounts": [
+    2223,
+    2278
+  ],
+  "otherChairGeometryUnchanged": true,
+  "defaultUpper": {
+    "n": 2091,
+    "area": 0.44954102515127237,
+    "anisotropyAw": [
+      1.2195817376162728,
+      2.677081148090769,
+      18.81304961241676
+    ],
+    "areaRatioAw": [
+      0.303799662797812,
+      1.261801905897317,
+      4.161058596404901
+    ],
+    "low": 47,
+    "high": 1222,
+    "collapsed": 0
+  },
+  "metricUpper": {
+    "n": 2091,
+    "area": 0.44954102515127237,
+    "anisotropyAw": [
+      1.0153097270170506,
+      1.0839798489634624,
+      1.3886489474118855
+    ],
+    "areaRatioAw": [
+      0.8472179327068888,
+      0.99848033063704,
+      1.1834221852981386
+    ],
+    "low": 0,
+    "high": 0,
+    "collapsed": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Exact merged candidate root optional native render/controller and physical scene geometry; live loss renderer/context/clock controlled mocks, no actual browser claim",
+  "mainSHA": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585",
+  "worldSHA": "7cd46ca1820defb99d1d4f1fc659ea65728e39b266e71a2f64aaa5b6f788a2d5",
+  "gradeSHA": "c0584acd1525b91366c3249e2a3bcca7f5acded3996aaedddfbf07b276f54deb",
+  "nativeKeySourceFrozen": true,
+  "nativeKeyClockAudit": {
+    "manualSeconds": 23.735999999999812,
+    "actualGameSeconds": 13.756000000000041,
+    "manualGameSeconds": 13.736000000000042,
+    "maxError": 7.216449660063518e-16
+  },
+  "liveLossRoomGeometry": {
+    "legacyRoom": false,
+    "joinedChair": true,
+    "speakerStandCount": 2,
+    "layoutSpeakerEnabled": true
+  },
+  "liveLossQueryNegatives": 9,
+  "notchExpected": true,
+  "notchClosedMesh": {
+    "unpaired": 0,
+    "misoriented": 0,
+    "degenerate": 0,
+    "triangles": 20,
+    "volume": 0.21910799475521392,
+    "expectedRemoved": 0.012973499035313992
+  },
+  "notchOccupiedOverlap": 0,
+  "notchOtherSHA": "94af10555226f2c658cf052e23c5be10cb777539a5d1718da4776d70261198d0",
+  "seatUnrelatedNativeParity": true,
+  "evidenceSHA": {
+    "egg-uv-default": "68e7f2c8068617dcf0227bc3911e243d8f6087cc358ca6b94d9b3cd253e46172",
+    "egg-uv": "fa38833ac386433892af5e4478a6c8a48d247acb61c396911af9f642c8223c3a",
+    "notch": "d3a02c17475a9ab477877ae8b73175580ecfa0dc8f9cf3139a62b7f5b745c241",
+    "live-loss-native": "71781d4b7e7982e6f3a2ce7beeccbedfa7f1751c2c541579f1228b8a517e46df",
+    "live-loss-key": "4788dc32bda1a3e83c3bdb98c3710d35ebb5584942945095fc9481997932d81c"
+  }
+}

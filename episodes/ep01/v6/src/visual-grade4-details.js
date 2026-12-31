@@ -158,7 +158,8 @@
     // units. Its side UVs can have unrelated extrema; don't use global
     // UV-span to infer front motif/seat pan grain size.
     const metricExtrude=o.geometry.type==='ExtrudeGeometry'&&(kind==='ivory'||kind==='upholstery');
-    const repeat=metricExtrude?[1/p.width,1/p.height]:[Math.max(.08,span[0]/(p.width*uv[0])),Math.max(.08,span[1]/(p.height*uv[1]))];
+    const metricEggSeat=kind==='upholstery'&&o.name==='eggChairSeatCushion'&&o.geometry.userData.ep01EggSeatClothMetric?.tileMetres===p.width;
+    const repeat=metricEggSeat?[1,1]:metricExtrude?[1/p.width,1/p.height]:[Math.max(.08,span[0]/(p.width*uv[0])),Math.max(.08,span[1]/(p.height*uv[1]))];
     // Stable offset per material object, independent of camera.
     const pos=o.getWorldPosition(new T.Vector3()),seed=Math.round(pos.x*1201+pos.z*1709+pos.y*333);
     const offset=[hash(seed,17,9),hash(seed,41,3)];if(kind==='ivory')offset[0]=offset[1]=0;
