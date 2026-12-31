@@ -150,7 +150,10 @@ export function fairSkin(geometry,id,cols,rows,scale,my){
    if(z<51||a>41||d<24||d>-my*scale+drop+10)continue
    const mask=smooth((a-4)/11)*smooth((42-a)/14)
    const arc=bell((d-h-9.9-.014*(a-16)**2)/6.2)
-   const ml=mask*arc*(id===0?.55:1)
+   // Lin's side fairing meets the ear-tail on a short diagonal. Fade its
+   // influence in and out instead of ending one lateral row as a triangle.
+   const fairingTail=id===0?smooth((d-68)/10)*smooth((108-d)/12):1
+   const ml=mask*arc*(id===0?.38:1)*fairingTail
    if(ml<.004)continue
    let zsum=0,weight=0
    const width=3.1+2.94*smooth((a-10)/9)
