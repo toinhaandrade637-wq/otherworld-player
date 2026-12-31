@@ -746,8 +746,8 @@
   },
   {
     "path": "src/first-live.js",
-    "bytes": 93652,
-    "sha256": "7c1bdc2f96f49c0e8ab65ebd32e1813bce9d88ddfb1d0e2e39d6890754ab620b"
+    "bytes": 93902,
+    "sha256": "8b41452121eee5fbb1fe7816adb366a63dae0ab699fefd67da3e6b7b714d2d77"
   },
   {
     "path": "src/generate_rug.py",
@@ -831,8 +831,8 @@
   },
   {
     "path": "src/physical-space.js",
-    "bytes": 7390,
-    "sha256": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b"
+    "bytes": 7691,
+    "sha256": "2b718f7058f11d4965f0a005e0996c6333009fb14318a70558877c1fa04ab658"
   },
   {
     "path": "src/prop-construction.js",
@@ -847,7 +847,7 @@
   {
     "path": "src/qa-chip-safety.js",
     "bytes": 11344,
-    "sha256": "7adec7f13d5e9129ef38b228cc094203991a13babd3b1fb7fe24aba6b8e8c00f"
+    "sha256": "d64f2eafedbebd1b3f73aec634c62374e168d43a7fb6f20641a8768fad179c12"
   },
   {
     "path": "src/rect-area-ltc-r159.js",
@@ -861,8 +861,8 @@
   },
   {
     "path": "src/residence.js",
-    "bytes": 15243,
-    "sha256": "6afa4108026c10c854c04cec344c52f8fb72282e838c37306db7adc0e2e3a670"
+    "bytes": 15611,
+    "sha256": "6e5ae28a209cd975154cddd5efb82b6b6707a7f296715bac7923b065d5556850"
   },
   {
     "path": "src/second-view.js",
@@ -916,8 +916,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 82844,
-    "sha256": "8a5ddb5af69b87c42a6d808918a3a6f5dd3d8d7108f29a21fdd6e112268bbbd8"
+    "bytes": 83782,
+    "sha256": "03671d351685a8253032b3986fcecfc1e879124ba7e2a4ef0f3ce0d0a54d4e58"
   },
   {
     "path": "src/state.js",
@@ -1071,7 +1071,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 203250,
-    "sha256": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
+    "bytes": 205238,
+    "sha256": "083bbbf1f5bb81e9f7549cfde8c9708c87f96dfa96fa7febd34c2949c376485b"
   }
 ]

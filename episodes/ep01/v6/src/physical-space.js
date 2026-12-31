@@ -6,6 +6,9 @@
 (function(root){
 'use strict';
 const TAG=/^(sofaGlass|referencePart_(sofa|black1|black2|chair_black_1|chair_black_2|pink)|writingDeskStructure|deskStone|orangeTableStructure|sideTableStructure|glassTable|fruitTrayPedestal|realCane_|console(Inset|Lower|Top|Backing|Divider|WoodDoor)|entryBlueCabinet|coloredRackShelf|leatherChair|floorLampWeightedBase|openRedTinWall|redTinEngravedLid|sofaLoadFoot|sofaLowerBacking|pinkChairSupport|pinkChairFoot|ThirdChairFootSupport|ThirdChairBarb|eggChairStructure|eastDoubleLeafDoor|eastDoorConcreteLintel|deskConcreteBacking|eastEntryHall)/;
+// Diagnostic: keep the native folded sheet, including genuine hem gaps.
+const curtainWalkValues=new URLSearchParams(root.location?.search||'').getAll('curtainWalk');
+const curtainWalkSolid=curtainWalkValues.length===1&&curtainWalkValues[0]==='solid';
 const sq=x=>x*x,pointDist=(x,z,p)=>{let a=p[0],b=p[1],c=p[2],d=p[3],dx=c-a,dz=d-b,u=(sq(dx)+sq(dz))?Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(sq(dx)+sq(dz)))):0;return sq(x-a-u*dx)+sq(z-b-u*dz)};
 function triDist(x,z,t){
  let [a,b,c,d,e,f]=t,cr=(p,q,r,s)=>(r-p)*(z-q)-(s-q)*(x-p),u=cr(a,b,c,d),v=cr(c,d,e,f),w=cr(e,f,a,b),area=(c-a)*(f-b)-(d-b)*(e-a);
@@ -19,7 +22,7 @@ function clip(poly,y,above){
   if(aa!==bb){let u=(y-a[1])/(b[1]-a[1]);out.push([a[0]+(b[0]-a[0])*u,y,a[2]+(b[2]-a[2])*u]);}
  }return out;
 }
-function named(o){for(let a=o;a;a=a.parent)if(TAG.test(a.name||''))return a.name;return null}
+function named(o){for(let a=o;a;a=a.parent)if(TAG.test(a.name||'')||curtainWalkSolid&&a.name==='linenCurtainVolume')return a.name;return null}
 class SceneOccupancy{
  constructor(T,world){
   this.T=T;this.world=world;this.bins={};this.lastHit=null;

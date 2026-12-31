@@ -1,0 +1,437 @@
+{
+  "scope": "Native actual R57 room + paused t70 director stage, authored cat geometry, actual shader/material descriptors and geometry, controlled texture metadata and canvas/PMREM stubs. No browser/GPU/raster claim.",
+  "priorSourceDigest": "6afa4108026c10c854c04cec344c52f8fb72282e838c37306db7adc0e2e3a670",
+  "candidateSourceDigest": "6e5ae28a209cd975154cddd5efb82b6b6707a7f296715bac7923b065d5556850",
+  "sourceHashes": {
+    "world.js": "083bbbf1f5bb81e9f7549cfde8c9708c87f96dfa96fa7febd34c2949c376485b",
+    "main.js": "7fcde95c994161ef52c29a6c2b683b09a6b494c88d038faa67697e4291a5d71b",
+    "layout.js": "286f1d0478bed0d135b68633c749b92ae3dca87ae3d6508429e80b0271110da1",
+    "stage-view.js": "8a5ddb5af69b87c42a6d808918a3a6f5dd3d8d7108f29a21fdd6e112268bbbd8",
+    "photography.js": "85db493d0413b84401fdae98984ba5082200e03de7b4af5a81dea8e1b396c07a",
+    "visual-grade.js": "fc0484ad55ba3a392d084921f3553b88e538c0f4d5004e8bbe2f2d7bf04c7add",
+    "visual-grade3.js": "65291b29d6efef2ff74187fbc5bb4d70f540286f053aadd619009ca2d3b52f5d",
+    "visual-grade5-reference.js": "1bbe8f734761214d58fd70b1f1087b0cfa26707c23f0333efa673a1366a37fe4",
+    "visual-grade6-textiles.js": "07e5e1216cebc66dbd4d52cdb66376b8d3c0688774c6ff71d1f5cbfb23ff2c55",
+    "visual-grade7-envelope.js": "06055d416f65338746382d4201eba572873bc4ab5074ade283c2f982cafedb69",
+    "sofa-cloth10.js": "b1d896738e91145ea111797bdd0241e7ff4d7064549b1ef6425163631923f059"
+  },
+  "selectorCases": [
+    {
+      "query": "",
+      "metalness": 0.26
+    },
+    {
+      "query": "?marbleDielectric=1",
+      "metalness": 0
+    },
+    {
+      "query": "?marbleDielectric=0",
+      "metalness": 0.26
+    },
+    {
+      "query": "?marbleDielectric=",
+      "metalness": 0.26
+    },
+    {
+      "query": "?marbleDielectric=1&marbleDielectric=1",
+      "metalness": 0.26
+    },
+    {
+      "query": "?marbleDielectric=1&marbleDielectric=0",
+      "metalness": 0.26
+    },
+    {
+      "query": "?marbleDielectric=01",
+      "metalness": 0.26
+    },
+    {
+      "query": "?some=1&marbleDielectric=1",
+      "metalness": 0
+    }
+  ],
+  "sceneCounts": {
+    "meshes": 2560,
+    "materials": 831,
+    "textureObjects": 453,
+    "missingUv": 0
+  },
+  "exactHashes": {
+    "geometry": "0ae9062b1c3d5f7845e35c2951e073001dd67ec049072f00d4e41c4f7fdf77f5",
+    "materialExceptMarbleMetalness": "55f56d8618966c90c652102b02031e101aeb93b7c7e6e86d0ee2a4f6a40c0737",
+    "textures": "c3cd84cd5177fd55429404bd8c5b685977bef7617aecdf0c648a02822bc9587e",
+    "stageState": "944be4be0ca803207900bdb071f8ed4f28b964a282dfef4bdf69bdeee54716b2"
+  },
+  "oldDefaultIdentical": true,
+  "allSceneDescriptorsEqualExceptOneMetalness": true,
+  "target": {
+    "prior": {
+      "mesh": "swirlMarble",
+      "parent": "A15.03_underside",
+      "index": 777,
+      "baseColorLinear": [
+        0.4232676699760063,
+        0.7529422167708612,
+        0.6938717612856897
+      ],
+      "metalness": 0.26,
+      "ior": 1.5,
+      "baseF0": [
+        0.13964959419376163,
+        0.2253649763604239,
+        0.21000665793427936
+      ],
+      "opacity": 0.34,
+      "clearcoat": 0.93,
+      "transmission": 0,
+      "roughness": 0.09,
+      "specularIntensity": 1,
+      "dimensions": [
+        0.017999999999999794,
+        0.018000000000000002,
+        0.018000000000000016
+      ],
+      "position": [
+        -3.972,
+        0.015,
+        0.39499999999999996
+      ],
+      "vertices": 425,
+      "triangles": 720
+    },
+    "default": {
+      "mesh": "swirlMarble",
+      "parent": "A15.03_underside",
+      "index": 777,
+      "baseColorLinear": [
+        0.4232676699760063,
+        0.7529422167708612,
+        0.6938717612856897
+      ],
+      "metalness": 0.26,
+      "ior": 1.5,
+      "baseF0": [
+        0.13964959419376163,
+        0.2253649763604239,
+        0.21000665793427936
+      ],
+      "opacity": 0.34,
+      "clearcoat": 0.93,
+      "transmission": 0,
+      "roughness": 0.09,
+      "specularIntensity": 1,
+      "dimensions": [
+        0.017999999999999794,
+        0.018000000000000002,
+        0.018000000000000016
+      ],
+      "position": [
+        -3.972,
+        0.015,
+        0.39499999999999996
+      ],
+      "vertices": 425,
+      "triangles": 720
+    },
+    "candidate": {
+      "mesh": "swirlMarble",
+      "parent": "A15.03_underside",
+      "index": 777,
+      "baseColorLinear": [
+        0.4232676699760063,
+        0.7529422167708612,
+        0.6938717612856897
+      ],
+      "metalness": 0,
+      "ior": 1.5,
+      "baseF0": [
+        0.04000000000000001,
+        0.04000000000000001,
+        0.04000000000000001
+      ],
+      "opacity": 0.34,
+      "clearcoat": 0.93,
+      "transmission": 0,
+      "roughness": 0.09,
+      "specularIntensity": 1,
+      "dimensions": [
+        0.017999999999999794,
+        0.018000000000000002,
+        0.018000000000000016
+      ],
+      "position": [
+        -3.972,
+        0.015,
+        0.39499999999999996
+      ],
+      "vertices": 425,
+      "triangles": 720
+    }
+  },
+  "knownMapSemanticsAandB": [
+    {
+      "mesh": "",
+      "parent": "courtyardRebuilt",
+      "slot": "bumpMap",
+      "tex": "slats",
+      "colorSpace": "srgb",
+      "want": ""
+    },
+    {
+      "mesh": "sofaUpholsteryBase",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaSeatLoadEndBridge",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaUpholsterySeat",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaSeatLoadEndBridge",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaTailoredBackPanel1",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaTailoredBackPanel2",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "sofaTailoredBackPanel3",
+      "parent": "referencePart_sofa",
+      "slot": "sheenColorMap",
+      "tex": "EP01 yarn physical sheen strength",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    },
+    {
+      "mesh": "",
+      "parent": "Soft floor contacts",
+      "slot": "map",
+      "tex": "",
+      "colorSpace": "",
+      "want": "srgb"
+    }
+  ],
+  "noBrowserOrGpuClaim": true
+}

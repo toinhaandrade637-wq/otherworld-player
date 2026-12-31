@@ -1,0 +1,148 @@
+{
+  "release": {
+    "commit": "5edb85df9a0409ab8e91a276596e47bd5b0dbbf6",
+    "tree": "0ef0a4106000bccb16148e819789e82ca44edc0c",
+    "pages_workflow": 52942662993,
+    "status": "completed/success"
+  },
+  "http_sha256_equal_expected": {
+    "index.html": "2da3530ebcccd923d434bfdbf3dfb374a74dcfb1a5ff6bd7037127b5f51f1ef2",
+    "scene-catalog.js": "d023f792569b8ddeede40f4f4285ce194b21f30bbe173d88f28c61a76ea148c8",
+    "episodes/ep01/v6/index.html": "630df3031a13dc6f6386b6eebb89b8e9385e2eb1fb9c4bf9b1e5ec1498ae219d",
+    "episodes/ep01/v6/src/layout.js": "286f1d0478bed0d135b68633c749b92ae3dca87ae3d6508429e80b0271110da1",
+    "episodes/ep01/v6/src/main.js": "7fcde95c994161ef52c29a6c2b683b09a6b494c88d038faa67697e4291a5d71b",
+    "episodes/ep01/v6/src/first-live.js": "7c1bdc2f96f49c0e8ab65ebd32e1813bce9d88ddfb1d0e2e39d6890754ab620b",
+    "episodes/ep01/v6/src/stage-view.js": "8a5ddb5af69b87c42a6d808918a3a6f5dd3d8d7108f29a21fdd6e112268bbbd8",
+    "episodes/ep01/v6/src/third-mechanism.js": "771934b39a14c2d0646c0516cb9202665777f3e893dc65839263f37c3f2cd9ba",
+    "episodes/ep01/v6/qa-chip-safety.html": "f3defc58fadb2453c8dd2d5b124b328bd6fd064fddd6683fdb0b30f516f1eaf5",
+    "episodes/ep01/v6/src/qa-chip-safety.js": "7adec7f13d5e9129ef38b228cc094203991a13babd3b1fb7fe24aba6b8e8c00f",
+    "episodes/ep01/v6/src/vendor/shortcoat-cat-global-static.js": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310"
+  },
+  "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/qa-chip-safety.html?v=ep01-r57-20261231&run=all",
+  "actual_iframe": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r57-20261231&qa=1&chipSafety=nearest",
+  "method": "One actual cloud browser, automatic visible standalone QA run=all. Observer read visible page text and screenshots only, no evaluation mutation, no fixture reset or hidden command. Actual production 3D iframe live; initial poster gave way to moving actors.",
+  "observed_statuses": [
+    "第 1 芯：真实人物步行，等待实际足底越线",
+    "第一芯：注入移动实体轴阻挡，验证保留上一安全位置",
+    "第 1 芯：连续实体退回与实际支撑复核",
+    "第 1 芯：林序实际步行拾取，不授予计分",
+    "第 1 芯：真实双掌、遮挡及实体接触交接",
+    "第 1 芯通过独立 QA",
+    "第 2 芯：真实人物步行，等待实际足底越线",
+    "第 2 芯：连续实体退回与实际支撑复核",
+    "第 2 芯：林序实际步行拾取，不授予计分",
+    "第 2 芯：真实双掌、遮挡及实体接触交接",
+    "第 2 芯通过独立 QA",
+    "第 3 芯：真实人物步行，等待实际足底越线",
+    "第 3 芯：连续实体退回与实际支撑复核",
+    "第 3 芯：林序实际步行拾取，不授予计分",
+    "第 3 芯：真实双掌、遮挡及实体接触交接",
+    "独立 QA 完成（不是全游戏验收）"
+  ],
+  "actual_final_dom": {
+    "status": "独立 QA 完成（不是全游戏验收）",
+    "saveDisabled": false,
+    "details": [
+      {
+        "chip": 1,
+        "owner": "zhou",
+        "score": 0,
+        "uuid": "5476c160-0bd8-41f2-b01c-b6574ebb0c5f",
+        "contacts": {
+          "pickupTarget": [
+            3.5046003135647266,
+            0.00850000000126291,
+            1.285463691593335
+          ],
+          "handTarget": [
+            3.5186003135647264,
+            0.023,
+            1.301463691593335
+          ],
+          "palmErrors": [
+            4.965189522502828e-16,
+            3.469446951953614e-18
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "solid": true,
+          "handoffDuration": 0.40000000000000036
+        },
+        "blocked": {
+          "lastClear": [
+            3.5046003135647266,
+            0.015235823358815882,
+            1.285463691593335
+          ],
+          "retained": [
+            3.5046003135647266,
+            0.015235823358815882,
+            1.285463691593335
+          ]
+        }
+      },
+      {
+        "chip": 2,
+        "owner": "zhou",
+        "score": 0,
+        "uuid": "2061871c-dc63-4377-88c1-f0ea4f178580",
+        "contacts": {
+          "pickupTarget": [
+            3.5046003135647266,
+            0.00850000000126291,
+            1.285463691593335
+          ],
+          "handTarget": [
+            3.5186003135647264,
+            0.023,
+            1.301463691593335
+          ],
+          "palmErrors": [
+            4.965189522502828e-16,
+            3.469446951953614e-18
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "solid": true,
+          "handoffDuration": 0.40000000000000036
+        },
+        "blocked": null
+      },
+      {
+        "chip": 3,
+        "owner": "zhou",
+        "score": 0,
+        "uuid": "8ebaf074-0c0f-4c55-8335-bc38a160e66b",
+        "contacts": {
+          "pickupTarget": [
+            3.5046003135647266,
+            0.00850000000126291,
+            1.285463691593335
+          ],
+          "handTarget": [
+            3.5186003135647264,
+            0.023,
+            1.301463691593335
+          ],
+          "palmErrors": [
+            4.965189522502828e-16,
+            3.469446951953614e-18
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "solid": true,
+          "handoffDuration": 0.40000000000000036
+        },
+        "blocked": null
+      }
+    ]
+  },
+  "scope": "PASS 3/3 synthetic held-chip checkpoint fixture only. Actual foot crossing, safety retreat with real support, LOS/solid/palm contact, no scoring, same chip identity within each fixture asserted by built-in test. First chip moving spindle injection verifies exact retained last-clear location; distinct UUIDs across all chips. Each checkpoint had same geometry targets by design. Numbers are fixture readout, not independent measurement of the render image.",
+  "limitations": "Not ordinary game, not full acquisition/slot/keys/victory/route/story/cat dynamics. Final visible summary copied verbatim as JSON fields; detailed export enabled but binary not independently downloaded. No performance/FPS guarantee; deliberate manual QA progression and actual GPU wait; one startup evaluation timeout recovered same tab. No cat material A/B or ordinary body check in R57 yet. Tab closed."
+}

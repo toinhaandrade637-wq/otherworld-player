@@ -88,7 +88,11 @@ function fitOut(T,world,view,TX){
    }
    cord(frog,silver,[[0,.015,.014],[0,.015,.023]],.00125);
    for(let k of [-1,1])add(frog,new T.TorusGeometry(.0029,.0011,7,18),silver,k*.0032,.015,.023,'butterflyKey');
-   const glass=new T.MeshPhysicalMaterial({transparent:true,opacity:.34,color:0xaee1d9,envMapIntensity:1.65,roughness:.09,clearcoat:.93,metalness:.26,depthWrite:false});
+   // Opt-in test: an uncoated glass marble is a dielectric, not a
+   // conductor. Keep legacy alpha, clearcoat and all geometry pending
+   // actual close-up validation (this does not claim true refraction).
+   const marbleDielectric=new URLSearchParams(root.location?.search||'').getAll('marbleDielectric');
+   const glass=new T.MeshPhysicalMaterial({transparent:true,opacity:.34,color:0xaee1d9,envMapIntensity:1.65,roughness:.09,clearcoat:.93,metalness:marbleDielectric.length===1&&marbleDielectric[0]==='1'?0:.26,depthWrite:false});
    const mx=-.042,mz=.045;
    ball(box,glass,mx,.009,mz,.009,.009,.009,'swirlMarble');
    for(let k of [-1,1])cord(box,material(k===1?0x218998:0x78c8c0,.21),[[mx,.002,mz],[mx+k*.0035,.006,mz-.002],[mx-k*.003,.012,mz+.002],[mx,.016,mz]],.0013,'marbleRibbon');

@@ -1,0 +1,725 @@
+{
+  "scope": "actual native R57 geometry with explicit fixture held stations, actual current sole and finished chip meshes, canvas and cat host stubs, actual production controller/LOS/solid contacts; performance native CPU, not GPU/FPS. Geometry result unchanged versus R57 source.",
+  "baseCommit": "5edb85df9a0409ab8e91a276596e47bd5b0dbbf6",
+  "seams": [
+    {
+      "id": "aye",
+      "case": 0,
+      "oldScans": 54,
+      "newScans": 19,
+      "exactSameTarget": true,
+      "target": [
+        -5.8457461377161275,
+        1.2631062442183295e-12,
+        2.312560343126191
+      ],
+      "searchRadius": 0.007,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "ji",
+      "case": 0,
+      "oldScans": 53,
+      "newScans": 18,
+      "exactSameTarget": true,
+      "target": [
+        -5.845622968230672,
+        1.2631062442183295e-12,
+        2.3127223794655256
+      ],
+      "searchRadius": 0.007,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "aye",
+      "case": 1,
+      "oldScans": 35,
+      "newScans": 14,
+      "exactSameTarget": true,
+      "target": [
+        3.885979772770648,
+        1.2631062442183295e-12,
+        -0.22249765522203932
+      ],
+      "searchRadius": 0.006,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "ji",
+      "case": 1,
+      "oldScans": 35,
+      "newScans": 14,
+      "exactSameTarget": true,
+      "target": [
+        3.885856603285192,
+        1.2631062442183295e-12,
+        -0.22265969156137405
+      ],
+      "searchRadius": 0.006,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "aye",
+      "case": 2,
+      "oldScans": 9,
+      "newScans": 7,
+      "exactSameTarget": true,
+      "target": [
+        3.886477980035065,
+        1.2631062442183295e-12,
+        1.0340522358002924
+      ],
+      "searchRadius": 0.003,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "ji",
+      "case": 2,
+      "oldScans": 9,
+      "newScans": 7,
+      "exactSameTarget": true,
+      "target": [
+        3.886505463051006,
+        1.2631062442183295e-12,
+        1.0338505648275491
+      ],
+      "searchRadius": 0.003,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "aye",
+      "case": 3,
+      "oldScans": 49,
+      "newScans": 24,
+      "exactSameTarget": true,
+      "target": [
+        2.332478533146161,
+        1.2631062442183295e-12,
+        -2.5618233101701926
+      ],
+      "searchRadius": 0.007,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    },
+    {
+      "id": "ji",
+      "case": 3,
+      "oldScans": 49,
+      "newScans": 23,
+      "exactSameTarget": true,
+      "target": [
+        2.332675370125052,
+        1.2631062442183295e-12,
+        -2.5618750953143303
+      ],
+      "searchRadius": 0.007,
+      "maxSearchRaysPerObservedFrame": 34,
+      "score": 0,
+      "sameUuid": true
+    }
+  ],
+  "submillimetre": {
+    "scope": "actual native R57 finished chip and actual spool geometry; explicit blocked-return checkpoint, 0.5mm obstacle move and actual controller retry/tick, not whole game",
+    "beforeSig": "35091,67,12645,35151,127,13065",
+    "afterSig": "35096,67,12645,35156,127,13065",
+    "move": 0.000500000000000167,
+    "obs": [
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": false,
+        "scanCount": 1,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.009,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": true,
+        "scanCount": 2,
+        "rays": 17
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.007500000000631455,
+          1.2854560548272
+        ],
+        "state": "returning",
+        "plan": true,
+        "scanCount": 2,
+        "rays": 0
+      },
+      {
+        "pos": [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ],
+        "state": "dropped",
+        "plan": true,
+        "scanCount": 2,
+        "rays": 0
+      }
+    ],
+    "final": "dropped",
+    "plan": {
+      "from": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "to": [
+        3.5045991767941946,
+        0.00600000000126291,
+        1.2854560548272
+      ],
+      "uuid": "8fe4a9c8-0a6b-47b0-9db7-389629fe9b32",
+      "radius": 0.004900000058114529,
+      "bottom": 4.999999873689376e-05,
+      "top": 0.0028288192115724087,
+      "gap": 5e-05,
+      "supportSpread": 3.469446951953614e-18,
+      "mesh": "rug",
+      "samples": 17,
+      "searchRadius": 0,
+      "candidates": 1,
+      "bearingTests": 1,
+      "rayTests": 17
+    },
+    "uuidSame": true,
+    "score": 0
+  },
+  "all3": [
+    {
+      "i": 1,
+      "uuid": "a8aee150-6e3b-4147-8c7a-3e11508ae87e",
+      "plan": {
+        "from": [
+          3.5045991767941946,
+          0.018470139559662636,
+          1.2854560548272
+        ],
+        "to": [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ],
+        "uuid": "a8aee150-6e3b-4147-8c7a-3e11508ae87e",
+        "radius": 0.004900000058114529,
+        "bottom": 4.999999873689376e-05,
+        "top": 0.0028288192115724087,
+        "gap": 5e-05,
+        "supportSpread": 3.469446951953614e-18,
+        "mesh": "rug",
+        "samples": 17,
+        "searchRadius": 0,
+        "candidates": 1,
+        "bearingTests": 1,
+        "rayTests": 17
+      },
+      "frames": [
+        [
+          3.5045991767941946,
+          0.014552907791660526,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.012842326233581003,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.010618570208077622,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.008394814182574241,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.00668423262449472,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ]
+      ],
+      "blockedMotion": {
+        "lastClear": [
+          3.5045991767941946,
+          0.015237140414892335,
+          1.2854560548272
+        ],
+        "retained": [
+          3.5045991767941946,
+          0.015237140414892335,
+          1.2854560548272
+        ]
+      },
+      "custody": {
+        "firstError": 0.0009673356722373831,
+        "handErrors": [
+          4.441027621704298e-16,
+          4.441027621704298e-16
+        ],
+        "productionVisible": [
+          true,
+          true
+        ],
+        "productionSolid": true,
+        "owner": "zhou",
+        "score": 0
+      },
+      "from": [
+        3.5045991767941946,
+        0.018470139559662636,
+        1.2854560548272
+      ],
+      "drop": [
+        3.5045991767941946,
+        0.00600000000126291,
+        1.2854560548272
+      ],
+      "last": [
+        3.5,
+        1.287399999999999
+      ],
+      "attempt": [
+        3.5,
+        1.2820799999999983
+      ],
+      "foot": {
+        "side": "R",
+        "point": [
+          3.501816738329932,
+          1.274762514198493
+        ],
+        "clearance": -0.00023014364246431995,
+        "soleY": 0.006042556659395852
+      },
+      "clearance": 0.010500968537230593,
+      "floor": {
+        "min": 0.005999999999999802,
+        "max": 0.005999999999999805,
+        "mesh": "rug"
+      },
+      "bottom": 0.006049999999999804,
+      "gap": 4.999999999999883e-05,
+      "displacement": 0,
+      "chips": 0,
+      "eligible": false
+    },
+    {
+      "i": 2,
+      "uuid": "876b7d6e-7388-4b52-823a-355de8e6b57b",
+      "plan": {
+        "from": [
+          3.5045991767941946,
+          0.018470139559662636,
+          1.2854560548272
+        ],
+        "to": [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ],
+        "uuid": "876b7d6e-7388-4b52-823a-355de8e6b57b",
+        "radius": 0.004900000058114529,
+        "bottom": 4.999999873689376e-05,
+        "top": 0.0028288192115724087,
+        "gap": 5e-05,
+        "supportSpread": 3.469446951953614e-18,
+        "mesh": "rug",
+        "samples": 17,
+        "searchRadius": 0,
+        "candidates": 1,
+        "bearingTests": 1,
+        "rayTests": 17
+      },
+      "frames": [
+        [
+          3.5045991767941946,
+          0.017546425518299692,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.015237140414892335,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.012235069780462772,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.009232999146033209,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.0069237140426258535,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ]
+      ],
+      "blockedMotion": null,
+      "custody": {
+        "firstError": 0.0009679795501720156,
+        "handErrors": [
+          4.441027621704298e-16,
+          4.441027621704298e-16
+        ],
+        "productionVisible": [
+          true,
+          true
+        ],
+        "productionSolid": true,
+        "owner": "zhou",
+        "score": 0
+      },
+      "from": [
+        3.5045991767941946,
+        0.018470139559662636,
+        1.2854560548272
+      ],
+      "drop": [
+        3.5045991767941946,
+        0.00600000000126291,
+        1.2854560548272
+      ],
+      "last": [
+        3.5,
+        1.287399999999999
+      ],
+      "attempt": [
+        3.5,
+        1.2820799999999983
+      ],
+      "foot": {
+        "side": "R",
+        "point": [
+          3.501816738329932,
+          1.274762514198493
+        ],
+        "clearance": -0.00023014364246431995,
+        "soleY": 0.006042556659395852
+      },
+      "clearance": 0.010500968537230593,
+      "floor": {
+        "min": 0.005999999999999802,
+        "max": 0.005999999999999805,
+        "mesh": "rug"
+      },
+      "bottom": 0.006049999999999804,
+      "gap": 4.999999999999883e-05,
+      "displacement": 0,
+      "chips": 0,
+      "eligible": false
+    },
+    {
+      "i": 3,
+      "uuid": "67ac0e02-3267-4f26-b271-72bddd195474",
+      "plan": {
+        "from": [
+          3.5045991767941946,
+          0.018470139559662636,
+          1.2854560548272
+        ],
+        "to": [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ],
+        "uuid": "67ac0e02-3267-4f26-b271-72bddd195474",
+        "radius": 0.004900000058114529,
+        "bottom": 4.999999873689376e-05,
+        "top": 0.0028288192115724087,
+        "gap": 5e-05,
+        "supportSpread": 3.469446951953614e-18,
+        "mesh": "rug",
+        "samples": 17,
+        "searchRadius": 0,
+        "candidates": 1,
+        "bearingTests": 1,
+        "rayTests": 17
+      },
+      "frames": [
+        [
+          3.5045991767941946,
+          0.017546425518299692,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.015237140414892335,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.012235069780462772,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.009232999146033209,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.0069237140426258535,
+          1.2854560548272
+        ],
+        [
+          3.5045991767941946,
+          0.00600000000126291,
+          1.2854560548272
+        ]
+      ],
+      "blockedMotion": null,
+      "custody": {
+        "firstError": 0.0009679795501720156,
+        "handErrors": [
+          4.441027621704298e-16,
+          4.441027621704298e-16
+        ],
+        "productionVisible": [
+          true,
+          true
+        ],
+        "productionSolid": true,
+        "owner": "zhou",
+        "score": 0
+      },
+      "from": [
+        3.5045991767941946,
+        0.018470139559662636,
+        1.2854560548272
+      ],
+      "drop": [
+        3.5045991767941946,
+        0.00600000000126291,
+        1.2854560548272
+      ],
+      "last": [
+        3.5,
+        1.287399999999999
+      ],
+      "attempt": [
+        3.5,
+        1.2820799999999983
+      ],
+      "foot": {
+        "side": "R",
+        "point": [
+          3.501816738329932,
+          1.274762514198493
+        ],
+        "clearance": -0.00023014364246431995,
+        "soleY": 0.006042556659395852
+      },
+      "clearance": 0.010500968537230593,
+      "floor": {
+        "min": 0.005999999999999802,
+        "max": 0.005999999999999805,
+        "mesh": "rug"
+      },
+      "bottom": 0.006049999999999804,
+      "gap": 4.999999999999883e-05,
+      "displacement": 0,
+      "chips": 0,
+      "eligible": false
+    }
+  ],
+  "worstRobot": {
+    "scans": 160,
+    "median": 0.40320300000166753,
+    "max": 2.0310040000003937,
+    "maxRays": 0
+  }
+}

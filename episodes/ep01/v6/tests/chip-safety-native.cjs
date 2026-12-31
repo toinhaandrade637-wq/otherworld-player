@@ -14,7 +14,7 @@ const W=buildEP01World(T,L,TX),V=EP01StageView.create(T,L,D,W,TX);V.thirdView.bi
 const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
 function pose(t){let q=D.sample(t);V.render(q);W.root.updateMatrixWorld(true);return q;}
 function feetSnapshot(t){let q=pose(t),out=[];for(let id of D.ids){let f=actualFeet(id,t),p=q.players[id],r=R.inspect(V.actors[id]);for(let side of ['L','R'])out.push({t,id,side,kind:p.kind,moving:p.moving,plant:r?.feet?.[side]?.plant??false,marked:r?.feet?.[side]?.sole??null,contact:r?.feet?.[side]?.floor??null,fit:r?.feet?.[side]?.solve??null,...f[side]});}return out;}
-const main=fs.readFileSync(process.env.CANDIDATE?path.join(__dirname,'main.js'):path.join(base,'src/main.js'),'utf8'),source=main.slice(main.indexOf('function actualFootCrossing'),main.indexOf('function actualPalmBlock')),S=EP01Space,footCrossing=new Function('T','stageView','Story','Space',source+';return actualFootCrossing')(T,V,D,S);
+const main=fs.readFileSync(process.env.CANDIDATE&&fs.existsSync(path.join(__dirname,'main.js'))?path.join(__dirname,'main.js'):path.join(base,'src/main.js'),'utf8'),source=main.slice(main.indexOf('function actualFootCrossing'),main.indexOf('function actualPalmBlock')),S=EP01Space,footCrossing=new Function('T','stageView','Story','Space',source+';return actualFootCrossing')(T,V,D,S);
 const visSource=main.slice(main.indexOf('function opaqueHit'),main.indexOf('// First mechanism geometric local optics'));
 function productionContact(C){
  C.probes.visible=new Function('T','stageView','scene','world','hooks','live','liveRay','worldV',visSource+';return actualVisible')(T,V,W.root,W,W.hooks,C,new T.Raycaster(),p=>new T.Vector3(...p));
@@ -98,4 +98,12 @@ if(process.env.CANDIDATE||process.env.VERIFY_SAFETY){
  const scanCount=blocked.first.safety.scanCount;for(let j=0;j<20;j++){blocked.tick(.075);sample(blocked);blocked.afterRender();}
  assert.equal(blocked.first.safety.scanCount,scanCount,'stationary exhausted local search must not repeat');
  console.error('alternate',JSON.stringify(alternate),'no unsafe fallback',impossible===null,'blocked controller',blocked.first.state);
+}
+
+if(process.env.CANDIDATE||process.env.VERIFY_SAFETY){
+ const d=V.chipGroups[0],robot=W.hooks.robot,id='aye';d.position.set(3.5,.10,1.310);const oldRobot=robot.position.clone();robot.position.set(3.5,.006,1.310);W.root.updateMatrixWorld(true,true);
+ const origin=d.getWorldPosition(new T.Vector3()).toArray();let cursor=null,seq=[],answer;
+ for(let j=0;j<180;j++){const t=performance.now();answer=V.chipSafetyPlan(1,id,origin,[],false,cursor);seq.push({ms:performance.now()-t,candidates:answer?.candidates??null,rays:answer?.rayTests??null});if(!answer?.pending)break;cursor=answer.cursor;}
+ assert.equal(answer,null);assert(seq.length>1&&seq.length<=180);assert(seq.every(x=>x.candidates===null||x.candidates<=128));assert(seq.every(x=>x.rays===null||x.rays<=34));robot.position.copy(oldRobot);W.root.updateMatrixWorld(true,true);
+ console.error('worst robot performance',JSON.stringify({scans:seq.length,median:seq.map(x=>x.ms).sort((a,b)=>a-b)[Math.floor(seq.length/2)],max:Math.max(...seq.map(x=>x.ms)),maxRays:Math.max(...seq.map(x=>x.rays||0))}));
 }

@@ -792,9 +792,10 @@ function create(T,L,D,world,TX){
  }
  function chipSafetySignature(i,id,from){
   const nearest=chipSafetyBoxes(i,id,from,from);
-  // Only local actual solids participate. Quantize 2mm so animation noise or
-  // distant actor movement cannot restart an exhausted search each frame.
-  return nearest.map(b=>[...b.min.toArray(),...b.max.toArray()].map(x=>Math.round(x/.002)).join(',')).join(';');
+  // Only local actual solids participate. Resolve the actual clearance scale
+  // (0.1mm), with the controller's observed 0.25s debounce; a real 0.5mm
+  // obstruction move must not be lost to the former 2mm signature.
+  return nearest.map(b=>[...b.min.toArray(),...b.max.toArray()].map(x=>Math.round(x/.0001)).join(',')).join(';');
  }
  function chipSafetySweptBox(from,to,shape){
   const r=shape.radius,b=shape.bottom,t=shape.top;
@@ -849,7 +850,7 @@ function create(T,L,D,world,TX){
   }
   return best;
  }
- function chipSafetyPlan(i,id,from,occupied=[],verifyOnly=false,cursor=null){
+ function chipSafetyPlan(i,id,from,occupied=[],verifyOnly=false,cursor=null,budget=null){
   const disc=chipGroups[i-1],S=root.EP01Space;if(!disc||!S||!from?.every(Number.isFinite))return null;
   disc.updateWorldMatrix(true,true);
   const origin=disc.getWorldPosition(V(0,0,0)),bounds=new T.Box3().setFromObject(disc,true);
@@ -860,26 +861,32 @@ function create(T,L,D,world,TX){
   // bounded local search can reach legal clearance, reject without rings.
   if(S.beltClearance([from[0],from[2]])+(verifyOnly?0:.080)<radius+.0001||S.obstacleClearance([from[0],from[2]])+(verifyOnly?0:.080)<radius+.0001)return null;
   const other=chipSafetyBoxes(i,id,from,from);
+  // Every conservative complete sweep necessarily contains the initial
+  // disc envelope. Existing intersection means every candidate is blocked.
+  if(other.some(b=>b.intersectsBox(chipSafetySweptBox(from,from,{radius,bottom,top}))))return null;
   // If every possible first 1/16 path centre is already enclosed by one
   // actual solid envelope, no sampled return path can clear it.
   let minY=Infinity,maxY=-Infinity;
   for(const n of ['floor12cmBoards','floorSupport','rug','greenMat']){const m=scene.getObjectByName(n);if(!m)continue;m.updateWorldMatrix(true,false);if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const bb=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);minY=Math.min(minY,bb.min.y);maxY=Math.max(maxY,bb.max.y);}
   const vh=Math.max(Math.abs(from[1]-(minY-bottom+.00005)),Math.abs(from[1]-(maxY-bottom+.00005)))/16,h=verifyOnly?0:.080/16;
   if(Number.isFinite(vh)&&other.some(b=>b.min.x<=from[0]-h&&b.max.x>=from[0]+h&&b.min.z<=from[2]-h&&b.max.z>=from[2]+h&&b.min.y<=from[1]-vh&&b.max.y>=from[1]+vh))return null;
-  let candidates=0,bearingTests=0;
+  let candidates=0,bearingTests=0,rayTests=0;const rays=budget||{remaining:34};
   const gap=.00005;
   function support(x,z){
    if(S.beltClearance([x,z])<radius+.0001||S.obstacleClearance([x,z])<radius+.0001)return null;
    if(occupied.some(p=>Math.hypot(x-p[0],z-p[1])<radius+.006))return null;
    // Broad phase before expensive native rays. Ignore solids wholly above a miniature disc.
    if(other.some(b=>x+radius>=b.min.x&&x-radius<=b.max.x&&z+radius>=b.min.z&&z-radius<=b.max.z&&b.min.y<=D.floorHeight([x,z])+top+.0003&&b.max.y>=D.floorHeight([x,z])-.0003))return null;
-   bearingTests++;const heights=[],names=[];
+   bearingTests++;const heights=[],names=[];let low=Infinity,high=-Infinity;
    for(const r of [0,radius*.48,radius*.93])for(let k=0;k<(r?8:1);k++){
+    // Budget actual rays, not full candidate bearings. Reject an already
+    // proven height mismatch immediately; no other sample can make it flat.
+    if(!verifyOnly&&(rayTests>=34||rays.remaining<=0))return{rayBudget:true};
+    rayTests++;if(!verifyOnly)rays.remaining--;
     const a=k*Math.PI/4,px=x+r*Math.cos(a),pz=z+r*Math.sin(a),h=chipSupportRay(px,pz);if(!h)return null;
-    heights.push(h.y);names.push(h.name);
+    heights.push(h.y);names.push(h.name);low=Math.min(low,h.y);high=Math.max(high,h.y);
+    if(high-low>.00010)return null;
    }
-   const low=Math.min(...heights),high=Math.max(...heights);
-   if(high-low>.00010)return null;
    const y=high-bottom+gap,box=new T.Box3(V(x-radius,y+bottom,z-radius),V(x+radius,y+top,z+radius));
    if(other.some(b=>b.intersectsBox(box)))return null;
    // Return straight to the proven floor position. Reject any nearby obstacle
@@ -892,8 +899,12 @@ function create(T,L,D,world,TX){
   // acceptable ring is within ~1mm of the nearest sampled valid bearing.
   for(let mm=cursor?.mm||0;mm<=(verifyOnly?0:80);mm++){let r=mm*.001,n=mm?Math.ceil(2*Math.PI*mm):1;
    for(let k=mm===(cursor?.mm||0)?cursor?.k||0:0;k<n;k++){
-    if(!verifyOnly&&(candidates>=128||bearingTests>=2))return{pending:true,cursor:{mm,k},candidates,bearingTests};
-    candidates++;let th=k*2*Math.PI/n,p=support(from[0]+r*Math.cos(th),from[2]+r*Math.sin(th));if(p)return {...p,searchRadius:r,candidates,bearingTests};
+    if(!verifyOnly&&(candidates>=128||rayTests>=34||rays.remaining<=0))return{pending:true,cursor:{mm,k},candidates,bearingTests,rayTests};
+    candidates++;let th=k*2*Math.PI/n,p=support(from[0]+r*Math.cos(th),from[2]+r*Math.sin(th));
+    // Resume the same candidate next observed frame if its bearing was
+    // unfinished. Never skip or accept a partially measured support.
+    if(p?.rayBudget)return{pending:true,cursor:{mm,k},candidates,bearingTests,rayTests};
+    if(p)return {...p,searchRadius:r,candidates,bearingTests,rayTests};
    }
   }
   return null;

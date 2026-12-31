@@ -1,6 +1,10 @@
-# EP01 巨人住宅 · 三厘米视角 R57（在制）
+# EP01 巨人住宅 · 三厘米视角 R58（在制）
 
-## 当前 R57（在制）
+## 当前 R58（在制）
+R57 [独立三芯实机 QA](v6/qa-chip-safety.html?run=all) 已全部通过，每枚实体身份、实际支撑、行走拾取和接触交接无提前计分，人工持芯检查点不代表完整游戏。R58 针对地板接缝延迟及0.5mm障碍移动漏复核作了原生精确优化，保持八条实际测试落点不变，待实际浏览器再验，默认规则未改。
+R58 提供三项独立实景审查候选：[实体窗帘步行碰撞及真实吊轨](v6/index.html?curtainWalk=solid&curtainRail=mounted)；[装饰玻璃弹珠非金属材质](v6/index.html?shot=understory&marbleDielectric=1)。均保持默认房间布局不变，原生实体结构检查已通过，待实际多视角与步行验证。[证据](v6/evidence/round58-room-detail-review/README.md)
+
+## R57 已有变化
 全身机位经 R56 实际浏览器对照通过，默认完整显示猫的头、四爪、尾巴及环境尺度；[旧机位诊断](v6/index.html?shot=cat_body&catBody=legacy)。源材质非金属候选 `catMaterial=dielectric0` 仅实景对照，保留原始色纹和粗糙度，非默认。实体芯片安全退回候选 `chipSafety=nearest` 经过原生实际运动、碰撞、支撑、归属、接触和规则检查，提供[独立 QA 人工检查点](v6/qa-chip-safety.html)，正常游戏默认保持旧逻辑、没有快速授予功能，真实浏览器动态验收尚待完成。详见[证据](v6/evidence/round57-body-and-chip-review/README.md)。
 
 ## R56 已有变化

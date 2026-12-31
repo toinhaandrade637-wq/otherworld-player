@@ -289,15 +289,47 @@
     (function curtains() {
       const drapeMat=S({map:TX.v6linenColor,normalMap:TX.v6linenNormal,roughnessMap:TX.v6linenRough,color:0xf0e0c9,roughness:.96,side:T.DoubleSide,envMapIntensity:.20});
       drapeMat.normalScale.set(.28,.28);
-      const track=box(.038,.027,wz1-wz0+1.16,M(0xd4c3ad,.81),-7.76,2.646,wzc);track.name='curtainTrack';
-      function fold(x,u,v,phase){return Math.sin(u*PI*2*8+phase)*(.044+.025*(1-v))+.013*Math.sin(u*PI*2*19+v*2.1+phase);}
+      const railValues=new URLSearchParams(window.location?.search||'').getAll('curtainRail');
+      const mountedRail=railValues.length===1&&railValues[0]==='mounted';
+      // The master plan's window remains fixed. Gather the north panel
+      // inside the room, keep the south panel, mount a single continuous
+      // rail within the wall plane and below the actual ceiling.
+      const railMat=M(0xd4c3ad,.81),railMin=mountedRail?-4.48:wz0-.58,railMax=mountedRail?3.20:wz1+.58;
+      const track=box(.038,.027,mountedRail?railMax-railMin:wz1-wz0+1.16,railMat,-7.76,2.646,mountedRail?(railMin+railMax)/2:wzc);track.name='curtainTrack';
+      if(mountedRail){
+        // Wall-backed brackets reach the real lintel/pillars, not mid-air.
+        // Eight supports, 1.15m maximum spacing, metal join overlaps rail.
+        for(const z of [-4.39,-3.30,-2.15,-1.00,.15,1.30,2.45,3.11]){
+          const plate=box(.013,.050,.045,railMat,-7.998,2.650,z);plate.name='curtainRailWallPlate';
+          const arm=box(.248,.012,.026,railMat,-7.882,2.650,z);arm.name='curtainRailSupportArm';
+          for(const y of [2.636,2.664]){
+            const screw=cyl(.003,.003,.004,bronze,-7.990,y,z,12);screw.rotation.z=PI/2;screw.name='curtainRailMountScrew';
+          }
+        }
+      }
+      function fold(x,u,v,phase){
+        const raw=Math.sin(u*PI*2*8+phase)*(.044+.025*(1-v))+.013*Math.sin(u*PI*2*19+v*2.1+phase);
+        if(!mountedRail)return raw;
+        // Pleats gather into the real header/track at the top, then open
+        // over 90mm of cloth. Preserve body and hem geometry below it.
+        const a=Math.min(1,Math.max(0,(1-v)*2.59/.090)),header=a*a*(3-2*a);
+        return raw*header;
+      }
       function mk(zc,width,phase){
         const g=new T.PlaneGeometry(width,2.59,112,39),p=g.attributes.position;
         for(let i=0;i<p.count;i++){let u=p.getX(i)/width+.5,v=(p.getY(i)/2.59+.5);p.setXYZ(i,p.getX(i)*(0.97+.085*(1-v))+.016*Math.sin(v*PI+u*6),p.getY(i)+.013*(1-v)*Math.cos(u*PI*15+phase),fold(0,u,v,phase));}
         g.computeVertexNormals();const mesh=new T.Mesh(g,drapeMat);mesh.rotation.y=PI/2;mesh.position.set(-7.76,1.335,zc);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='linenCurtainVolume';add(mesh);
-        for(let i=0;i<11;i++)cyl(.005,.005,.019,bronze,-7.76,2.642,zc+(i/10-.5)*width*.96,9);
+        if(mountedRail){
+          mesh.updateWorldMatrix(true,false);
+          // Slider/hook attaches to the actual authored header vertex, not
+          // an idealized independently spaced row. Both parts overlap.
+          for(let i=0;i<11;i++){
+            const j=Math.round(i*112/10),edge=mesh.localToWorld(new T.Vector3().fromBufferAttribute(p,j));
+            const hanger=cyl(.005,.005,.023,bronze,edge.x,edge.y+.011,edge.z,12);hanger.name='curtainRailGlider';
+          }
+        }else for(let i=0;i<11;i++)cyl(.005,.005,.019,bronze,-7.76,2.642,zc+(i/10-.5)*width*.96,9);
       }
-      mk(wz0-.34,1.03,.4);mk(wz1+.34,1.04,1.8);
+      mk(mountedRail?wz0+.01:wz0-.34,1.03,.4);mk(wz1+.34,1.04,1.8);
     })();
     /* ================= 天花板光格 ================= */
     {

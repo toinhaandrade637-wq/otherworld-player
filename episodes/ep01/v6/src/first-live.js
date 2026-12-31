@@ -541,7 +541,7 @@
    return [1,2,3].filter(j=>j!==i&&this.chip(j).state==='returning'&&this.chip(j).safety?.plan).map(j=>{let p=this.chip(j).safety.plan.to;return[p[0],p[2]]});
   }
   searchChipSafety(i,s){
-   const answer=this.probes.chipSafetyPlan?.(i,s.holder,s.from,this.chipSafetyOccupied(i),false,s.cursor)||null;
+   const answer=this.probes.chipSafetyPlan?.(i,s.holder,s.from,this.chipSafetyOccupied(i),false,s.cursor,this.chipSafetyRayBudget)||null;
    s.cursor=answer?.pending?answer.cursor:null;s.searching=!!answer?.pending;
    s.plan=answer&&!answer.pending?answer:null;s.u=0;s.nextU=0;
    if(!s.searching)s.signature=this.probes.chipSafetySignature?.(i,s.holder,s.from)??null;
@@ -596,6 +596,9 @@
    }
   }
   afterRender(){
+   // Shared bounded search budget across simultaneously returning chips in
+   // this observed render step. Final actual contact rechecks stay exact.
+   if(this.probes.chipSafetyPlan)this.chipSafetyRayBudget={remaining:34};
    // A real rendered planted sole is tested before ordinary interactions.
    // No proxy radius is used to score a deliberate browser crossing.
    if(this.probes.footCrossing)for(let id of ids){const a=this.actors[id];if(this.can(id)&&a.allowDanger&&S.beltClearance(a.p)<.035){let foot=this.probes.footCrossing(id,a.p);if(foot)this.enterHazard(id,a.p,foot);}}

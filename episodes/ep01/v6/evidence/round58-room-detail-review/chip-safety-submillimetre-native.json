@@ -1,0 +1,233 @@
+{
+  "scope": "actual native R57 finished chip and actual spool geometry; explicit blocked-return checkpoint, 0.5mm obstacle move and actual controller retry/tick, not whole game",
+  "beforeSig": "35091,67,12645,35151,127,13065",
+  "afterSig": "35096,67,12645,35156,127,13065",
+  "move": 0.000500000000000167,
+  "obs": [
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": false,
+      "scanCount": 1,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.009,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": true,
+      "scanCount": 2,
+      "rays": 17
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.007500000000631455,
+        1.2854560548272
+      ],
+      "state": "returning",
+      "plan": true,
+      "scanCount": 2,
+      "rays": 0
+    },
+    {
+      "pos": [
+        3.5045991767941946,
+        0.00600000000126291,
+        1.2854560548272
+      ],
+      "state": "dropped",
+      "plan": true,
+      "scanCount": 2,
+      "rays": 0
+    }
+  ],
+  "final": "dropped",
+  "plan": {
+    "from": [
+      3.5045991767941946,
+      0.009,
+      1.2854560548272
+    ],
+    "to": [
+      3.5045991767941946,
+      0.00600000000126291,
+      1.2854560548272
+    ],
+    "uuid": "363944c5-7401-46bb-9de6-fd502a706dfe",
+    "radius": 0.004900000058114529,
+    "bottom": 0.00004999999873689376,
+    "top": 0.0028288192115724087,
+    "gap": 0.00005,
+    "supportSpread": 3.469446951953614e-18,
+    "mesh": "rug",
+    "samples": 17,
+    "searchRadius": 0,
+    "candidates": 1,
+    "bearingTests": 1,
+    "rayTests": 17
+  },
+  "uuidSame": true,
+  "score": 0
+}

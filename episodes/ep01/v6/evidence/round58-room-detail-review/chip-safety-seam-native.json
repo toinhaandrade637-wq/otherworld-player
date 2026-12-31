@@ -1,0 +1,317 @@
+{
+  "scope": "actual R57 normal clickWalk from isolated held-carrier station at worst sampled static supports, max observed .075s step; actual production safety probes and native geometry, no GPU",
+  "tests": [
+    {
+      "k": 0,
+      "id": "aye",
+      "position": [
+        -5.834275549893539,
+        2.304735636315323
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          -5.830314948841555,
+          2.3050627760037203
+        ],
+        "clearance": -0.0035264663853247225,
+        "soleY": 4.165551996219985e-11
+      },
+      "plan": {
+        "from": [
+          -5.838817387622961,
+          0.012514792715607154,
+          2.311564139258278
+        ],
+        "to": [
+          -5.8457461377161275,
+          1.2631062442183295e-12,
+          2.312560343126191
+        ],
+        "searchRadius": 0.007,
+        "distance": 0.006999999999999984,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 19
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 0,
+      "id": "ji",
+      "position": [
+        -5.834275549893539,
+        2.304735636315323
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          -5.830624281331903,
+          2.3051619621137602
+        ],
+        "clearance": -0.0032029519957031682,
+        "soleY": 0.00011662960067926895
+      },
+      "plan": {
+        "from": [
+          -5.838694218137506,
+          0.01252684956214314,
+          2.3117261755976126
+        ],
+        "to": [
+          -5.845622968230672,
+          1.2631062442183295e-12,
+          2.3127223794655256
+        ],
+        "searchRadius": 0.007,
+        "distance": 0.006999999999999984,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 18
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 1,
+      "id": "aye",
+      "position": [
+        3.875437935041227,
+        -0.2156691522790849
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          3.871477333989241,
+          -0.21599629196748185
+        ],
+        "clearance": -0.0037114930591275186,
+        "soleY": 4.165551996219985e-11
+      },
+      "plan": {
+        "from": [
+          3.8799797727706484,
+          0.012514792715607154,
+          -0.22249765522203932
+        ],
+        "to": [
+          3.885979772770648,
+          1.2631062442183295e-12,
+          -0.22249765522203932
+        ],
+        "searchRadius": 0.006,
+        "distance": 0.005999999999999783,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 14
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 1,
+      "id": "ji",
+      "position": [
+        3.875437935041227,
+        -0.2156691522790849
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          3.871971781906858,
+          -0.21567696842951803
+        ],
+        "clearance": -0.003401045840703193,
+        "soleY": 0.00011662960067926895
+      },
+      "plan": {
+        "from": [
+          3.879856603285192,
+          0.01252684956214314,
+          -0.22265969156137405
+        ],
+        "to": [
+          3.885856603285192,
+          1.2631062442183295e-12,
+          -0.22265969156137405
+        ],
+        "searchRadius": 0.006,
+        "distance": 0.005999999999999783,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 14
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 2,
+      "id": "aye",
+      "position": [
+        3.875437935041227,
+        1.0356691522790848
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          3.872868689871854,
+          1.0326372617255908
+        ],
+        "clearance": -0.0038898927272282835,
+        "soleY": 4.165551996219985e-11
+      },
+      "plan": {
+        "from": [
+          3.8834779800350647,
+          0.012514792715607154,
+          1.0340522358002924
+        ],
+        "to": [
+          3.886477980035065,
+          1.2631062442183295e-12,
+          1.0340522358002924
+        ],
+        "searchRadius": 0.003,
+        "distance": 0.0030000000000001137,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 7
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 2,
+      "id": "ji",
+      "position": [
+        3.875437935041227,
+        1.0356691522790848
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          3.873157556144429,
+          1.0327858576561488
+        ],
+        "clearance": -0.0035652277627026274,
+        "soleY": 0.00011662960067926895
+      },
+      "plan": {
+        "from": [
+          3.883505463051006,
+          0.01252684956214314,
+          1.0338505648275491
+        ],
+        "to": [
+          3.886505463051006,
+          1.2631062442183295e-12,
+          1.0338505648275491
+        ],
+        "searchRadius": 0.003,
+        "distance": 0.0030000000000001137,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 7
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 3,
+      "id": "aye",
+      "position": [
+        2.3249999999999993,
+        -2.5749999999999997
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          2.326817894067184,
+          -2.5785339273095524
+        ],
+        "clearance": -0.003533927309552626,
+        "soleY": 4.165551996219985e-11
+      },
+      "plan": {
+        "from": [
+          2.329570628055148,
+          0.012514792715607154,
+          -2.568190734137674
+        ],
+        "to": [
+          2.332478533146161,
+          1.2631062442183295e-12,
+          -2.5618233101701926
+        ],
+        "searchRadius": 0.007,
+        "distance": 0.006999999999999969,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 24
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    },
+    {
+      "k": 3,
+      "id": "ji",
+      "position": [
+        2.3249999999999993,
+        -2.5749999999999997
+      ],
+      "actualHazard": {
+        "side": "R",
+        "point": [
+          2.3267911536650105,
+          -2.5782101844719465
+        ],
+        "clearance": -0.003210184471946681,
+        "soleY": 0.00011662960067926895
+      },
+      "plan": {
+        "from": [
+          2.3297674650340388,
+          0.01252684956214314,
+          -2.568242519281812
+        ],
+        "to": [
+          2.332675370125052,
+          1.2631062442183295e-12,
+          -2.5618750953143303
+        ],
+        "searchRadius": 0.007,
+        "distance": 0.006999999999999969,
+        "mesh": "floor12cmBoards",
+        "spread": 0,
+        "scanCount": 23
+      },
+      "maxRayBudget": 34,
+      "final": "dropped",
+      "uuidSame": true,
+      "score": 0,
+      "blocked": null
+    }
+  ]
+}

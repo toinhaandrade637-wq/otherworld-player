@@ -1,0 +1,49 @@
+{
+  "release": {
+    "commit": "5edb85df9a0409ab8e91a276596e47bd5b0dbbf6",
+    "tree": "0ef0a4106000bccb16148e819789e82ca44edc0c",
+    "pages_workflow": 52942662993,
+    "status": "completed/success",
+    "exact_http": "11 exact hashes verified immediately before isolated fixture, companion r57-chip-safety-browser-actual.json; release held for current A/B."
+  },
+  "method": "Real browser fresh B first then ordinary A in same tab, no probe. Native 猫的近景 then fixed 狸花猫 · 身体与毛纹检查; default additional whole-room. No other URL factor varied.",
+  "controls": {
+    "time": 0,
+    "quality": "standard",
+    "canvas_css": [
+      1363,
+      936
+    ],
+    "state": "EP01-06 起步与扫地机 · 芯0/3 掌0/6",
+    "light": "same default settings, no lighting control action",
+    "pose": "same static authored cat"
+  },
+  "candidate": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r57-20261231&catMaterial=dielectric0",
+    "portrait": {
+      "active": "cat_portrait",
+      "visible": "Normal full head and eyes with green colored highlights, short striped coat, white chest. No clipping."
+    },
+    "body": {
+      "active": "cat_body",
+      "visible": "Normal all four paws/head/tail, stripes and room context."
+    }
+  },
+  "control": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r57-20261231",
+    "portrait": {
+      "active": "cat_portrait",
+      "visible": "Normal complete head and all features. Visually near-identical green eyes, ear highlights and white fur as candidate."
+    },
+    "body": {
+      "active": "cat_body",
+      "visible": "Normal full silhouette including all four paws, full head and raised tail; same pattern and appearance. Real default body camera confirmed."
+    },
+    "overview": {
+      "active": "overview",
+      "visible": "Normal room static cat, furniture, floor and cabinet; no global black."
+    }
+  },
+  "result": "No meaningful visual difference attributable to dielectric0 in these actual shots; both render normally. Eyes still look somewhat flat/synthetic, shape and fur highlight pattern similar. Do not claim improvement on screenshot evidence; retain opt-in pending more useful physically based material/eye work. Native dielectric correction may be valid separately, not measured here.",
+  "limitations": "Qualitative screenshot observation, not measured pixel equality or light history, no FPS, dynamic motion, game test or full material acceptance. Initial candidate create timeout recovered existing tab by URL, no duplicate open; progress continued. Default startup evaluation transient timeouts recovered same tab. Browser closed."
+}
