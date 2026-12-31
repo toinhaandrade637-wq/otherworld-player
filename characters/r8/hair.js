@@ -282,7 +282,11 @@ export function addHair(c,head,torso){
  const circumference=148,steps=23
  for(let j=0;j<=steps;j++)for(let k=0;k<=circumference;k++){
   const a=(k/circumference-.5)*TAU,t=j/steps
-  const at=point(a,t,(fade?-.6:1.7)*sin(t*PI)-(studio?8:2.6)*ease(studio?.77:.9,1,t))
+  // A small outward crown lift keeps the root cap seated over the skull.
+  // Without it the top layer can sink into the head and read as exposed scalp
+  // from profile, especially on the darker studio looks.
+  const crownLift=2.1*(1-ease(.66,.94,t))
+  const at=point(a,t,crownLift+(fade?-.6:1.7)*sin(t*PI)-(studio?8:2.6)*ease(studio?.77:.9,1,t))
   const edge=ease(.8,1,t)
   const tint=hair.clone().lerp(color(c.skin),.085*ease(.91,1,t))
   if(fade)tint.lerp(color(c.skin),.115*ease(.4,1,t)*ease(.65,1.2,abs(a)))

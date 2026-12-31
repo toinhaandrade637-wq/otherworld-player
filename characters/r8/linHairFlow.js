@@ -160,7 +160,11 @@ export function linHair(head){
   for(let k=0;k<=steps;k++){
    const a=(k/steps-.5)*TAU
    const edge=smooth(.66,1.21,abs(a))
-   const p=scalp(a,t,-(9+6*edge)*smooth(.76,1,t))
+   // Keep the crown cap slightly proud of the skull so the dense root layer
+   // cannot collapse into a bald-looking dark shell between the visible locks.
+   // The lift fades before the hairline, preserving a believable forehead gap.
+   const crownLift=2.35*(1-smooth(.68,.94,t))
+   const p=scalp(a,t,crownLift-(5+3*edge)*smooth(.76,1,t))
    p.y+=edge*9.5*smooth(.76,1,t)
    const shade=.67+.22*cos(a*5+t*3)+r(-.09,.11)
    dense.put(p,outward(p),base,shade,0,0)
