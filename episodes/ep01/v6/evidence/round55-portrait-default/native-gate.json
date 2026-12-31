@@ -1,0 +1,93 @@
+{
+  "sourceSha256": "c94d9d2a9fa3dc028d91e791bcee62ff9e8b5eb3b9e157edfcbcfe66d0287a23",
+  "baselineSha256": "af5c0e2ec914ba08150d3ca8ab4590d8bbff610159912586ed2fc2a483e753b6",
+  "legacyLayoutIdenticalToBaseline": true,
+  "otherLayoutFieldsAndCamerasIdentical": true,
+  "default": {
+    "id": "cat_portrait",
+    "label": "猫 · 胡须与眼神",
+    "group": "分区",
+    "pos": [
+      1.167,
+      0.549,
+      2.454
+    ],
+    "target": [
+      1.075,
+      0.465,
+      1.865
+    ],
+    "fov": 35,
+    "near": 0.045
+  },
+  "legacy": {
+    "id": "cat_portrait",
+    "label": "猫 · 胡须与眼神",
+    "group": "分区",
+    "pos": [
+      0.854,
+      0.32,
+      1.814
+    ],
+    "target": [
+      1.166,
+      0.257,
+      1.662
+    ],
+    "fov": 30
+  },
+  "cases": [
+    {
+      "query": "",
+      "active": true
+    },
+    {
+      "query": "?catPortrait=legacy",
+      "active": false
+    },
+    {
+      "query": "?catPortrait=front35",
+      "active": true
+    },
+    {
+      "query": "?catNamespace=global160&catPortrait=front35",
+      "active": true
+    },
+    {
+      "query": "?catPortrait=front35&catNamespace=global160",
+      "active": true
+    },
+    {
+      "query": "?catPortrait=front35&catPortrait=front35",
+      "active": false
+    },
+    {
+      "query": "?catPortrait=front35&catPortrait=legacy",
+      "active": false
+    },
+    {
+      "query": "?catPortrait=Front35",
+      "active": false
+    },
+    {
+      "query": "?catPortrait=front33",
+      "active": false
+    },
+    {
+      "query": "?catPortrait=",
+      "active": false
+    },
+    {
+      "query": "?CatPortrait=front35",
+      "active": true
+    },
+    {
+      "query": "?catNamespace=global160",
+      "active": true
+    },
+    {
+      "query": "?other=catPortrait%3Dfront35",
+      "active": true
+    }
+  ]
+}

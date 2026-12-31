@@ -766,8 +766,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 18560,
-    "sha256": "af5c0e2ec914ba08150d3ca8ab4590d8bbff610159912586ed2fc2a483e753b6"
+    "bytes": 18594,
+    "sha256": "c94d9d2a9fa3dc028d91e791bcee62ff9e8b5eb3b9e157edfcbcfe66d0287a23"
   },
   {
     "path": "src/live-camera.js",

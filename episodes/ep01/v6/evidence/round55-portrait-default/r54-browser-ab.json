@@ -1,0 +1,91 @@
+{
+  "release": {
+    "commit": "7c25df488d1a7c02d18569c4749da3c2b71940da",
+    "tree": "8d18e2bf922d22f06f7d2d202bd6601103459875",
+    "pages_workflow": 52939353087,
+    "status": "completed/success"
+  },
+  "http_sha256_equal_local": {
+    "index.html": "0d0f79519e6ab2c15827c4bb9ccb42f792dae5292df1901eb7139911a401021d",
+    "scene-catalog.js": "3295d9fd9d10bd723de6023337fe777686538646235114cbc4a8e463887bafaa",
+    "episodes/ep01/v6/index.html": "471eb9d66b7420e199f061e67083819360e8a649d55fb18328b8bea72ec70e30",
+    "episodes/ep01/v6/src/layout.js": "af5c0e2ec914ba08150d3ca8ab4590d8bbff610159912586ed2fc2a483e753b6",
+    "episodes/ep01/v6/src/main.js": "80decf9508affb11dd360e7a8fb7cdcd5a31df04d92084d89453ae8dff3fb450",
+    "episodes/ep01/v6/src/photography.js": "85db493d0413b84401fdae98984ba5082200e03de7b4af5a81dea8e1b396c07a"
+  },
+  "method": "Real cloud browser sequential fresh B then A in one tab; ordinary direct child. Native visible 猫的近景 selects cat_portrait (label 猫 · 胡须与眼神); then native 全屋 · 入口高机位 selects overview. A/B intentionally changes camera only, not same-camera material comparison.",
+  "controls": {
+    "canvas_css": [
+      1363,
+      936
+    ],
+    "quality": "standard",
+    "story_time": 0,
+    "state": "分场预演 / EP01-06 起步与扫地机 / 芯0/3 掌0/6",
+    "renderProbe": false,
+    "cat": "same default static source and pose",
+    "light": "same default settings, no lighting control action; exact rendered illumination not independently locked"
+  },
+  "candidate": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r54-20261231&catPortrait=front35",
+    "loaded": true,
+    "source_camera": {
+      "pos": [
+        1.167,
+        0.549,
+        2.454
+      ],
+      "target": [
+        1.075,
+        0.465,
+        1.865
+      ],
+      "fov": 35,
+      "near": 0.045
+    },
+    "actual_portrait": {
+      "active": "cat_portrait",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Both complete ears and both eyes, nose, muzzle, fine whiskers, dark tabby markings and white short chest. Head fully in frame with comfortable margins and part of body and raised tail. No visible clipping through head; no triangular interior foreground. Eyes and modeled fur remain visibly synthetic, not final photoreal."
+    },
+    "actual_overview": {
+      "active": "overview",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Whole room normal, supported static cat and furniture visible; no global black frame."
+    }
+  },
+  "control": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r54-20261231",
+    "loaded": true,
+    "source_camera": {
+      "pos": [
+        0.854,
+        0.32,
+        1.814
+      ],
+      "target": [
+        1.166,
+        0.257,
+        1.662
+      ],
+      "fov": 30
+    },
+    "actual_portrait": {
+      "active": "cat_portrait",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Screen filled with blurred triangular fur/interior geometry and no readable face. Original portrait bug reproduced."
+    },
+    "actual_overview": {
+      "active": "overview",
+      "time": "0",
+      "quality": "standard",
+      "visible": "Same layout, same static pose, normal scene. Some cabinet/wood shading differs from B screenshot; no claim pixel equality or independent frame-history match."
+    }
+  },
+  "actual_coverage_text": "当前住宅预演范围：01-01、01-04 至 01-19。跨场 01-02、01-03、01-20 与混合尾声 01-21 待衔接；预演不等于完整实体游戏验收。",
+  "recommendation": "Promote front35 default as scoped camera-only repair; preserve native gate and legacy fallback if needed. Clear actual visual correction, not evidence of changed model, dynamic cat behavior, rolling shutter, load time, FPS, full route/game acceptance or final material quality.",
+  "limitations": "Narrow viewport and live game not exercised. No probe, no timing claim. Both loads transient evaluation timeout during progressing boot, recovered on same tab. Browser closed."
+}
