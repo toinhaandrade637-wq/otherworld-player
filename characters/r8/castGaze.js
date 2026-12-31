@@ -58,10 +58,10 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
   // chart remains the fine radial detail, while these nested discs provide a
   // stable limbus, pupil depth and catchlight at portrait distance.
   const [eyeA,eyeB]=yEye(0,d),eyeY=(eyeA+eyeB)*.5,eyeX=local(.5,d),eyeZ=surface(eyeX,eyeY)+1.08
-  const irisMat=new T.MeshPhysicalMaterial({color:who===1||who===2?0x63493b:0x4c382f,roughness:.28,metalness:0,clearcoat:.34,clearcoatRoughness:.08,side:T.DoubleSide})
-  const iris=new T.Mesh(new T.CircleGeometry(3.55,32),irisMat);iris.name='虹膜 · 实体';iris.scale.y=.86;iris.position.set(eyeX,eyeY,eyeZ);iris.renderOrder=2;h.add(iris)
+  const irisMat=new T.MeshPhysicalMaterial({color:who===1||who===2?0x795444:0x624738,roughness:.28,metalness:0,clearcoat:.34,clearcoatRoughness:.08,side:T.DoubleSide})
+  const iris=new T.Mesh(new T.CircleGeometry(3.25,32),irisMat);iris.name='虹膜 · 实体';iris.scale.y=.82;iris.position.set(eyeX,eyeY,eyeZ);iris.renderOrder=2;h.add(iris)
   const pupilMat=new T.MeshPhysicalMaterial({color:0x121014,roughness:.24,metalness:0,clearcoat:.22,side:T.DoubleSide})
-  const pupil=new T.Mesh(new T.CircleGeometry(1.52,28),pupilMat);pupil.name='瞳孔 · 实体';pupil.scale.y=.86;pupil.position.set(eyeX,eyeY,eyeZ+.035);pupil.renderOrder=3;h.add(pupil)
+  const pupil=new T.Mesh(new T.CircleGeometry(1.32,28),pupilMat);pupil.name='瞳孔 · 实体';pupil.scale.y=.82;pupil.position.set(eyeX,eyeY,eyeZ+.035);pupil.renderOrder=3;h.add(pupil)
   const catchMat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82,side:T.DoubleSide,depthWrite:false})
   const catchlight=new T.Mesh(new T.CircleGeometry(.46,16),catchMat);catchlight.name='角膜 · 高光';catchlight.position.set(eyeX-1.0*d,eyeY+1.25,eyeZ+.08);catchlight.renderOrder=4;h.add(catchlight)
   const uv=eye.geometry.attributes.uv,rest=uv.array.slice()
