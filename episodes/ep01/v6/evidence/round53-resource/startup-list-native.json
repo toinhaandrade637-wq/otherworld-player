@@ -1,0 +1,12 @@
+{
+  "scope": "exact startup source list evaluated and HTML preload declarations, retained source files exist; no GPU/network timing or whole-scene render claim",
+  "sourceSHA": "9bdbe2a0bcb072a4622d01a0aeedb3358969ce1819e75fec491401b2ff5d3929",
+  "startupNames": 43,
+  "retainedPreloads": 16,
+  "retiredStartupRequests": [
+    "concrete_wide",
+    "door",
+    "courtyard"
+  ],
+  "retainedCompressedAssetBytes": 458130
+}

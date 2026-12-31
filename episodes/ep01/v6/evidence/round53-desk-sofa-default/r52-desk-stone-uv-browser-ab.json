@@ -1,0 +1,60 @@
+{
+  "gitCommit": "b6c66ca80030cb108ca77230c5b50a03abed82de",
+  "gitTree": "f1d7684771de41e6569b7540140a0923b18976d6",
+  "pagesWorkflow": {
+    "id": 52935461645,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "httpSha256": {
+    "index.html": "0b008d431ec482a42a7dfe1224c7520a2be184c44db2ffaf011fc9eb8cf63dfa",
+    "scene-catalog.js": "543f530279f02640cb20e2522fc0bd81a3c300ecd950c6f07c7184f5088e895f",
+    "episodes/ep01/v6/index.html": "fd7d8c050167c621f233a7edfdf172c856fa46a2495ff4fbccec527875a96449",
+    "episodes/ep01/v6/src/world.js": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b"
+  },
+  "controlled": {
+    "actualFirstFrameBoth": true,
+    "canvasCSSPixels": [
+      1363,
+      936
+    ],
+    "quality": "standard",
+    "storyTime": -21,
+    "clock": "未计时",
+    "probeOffBoth": true,
+    "protocol": "Same existing fixed native camera controls, panel collapsed, no orbit/zoom/light/game/time changes. Both actual screenshot framings correspond to the same source camera per pair; no independent untraced numerical pose/light readback. Single browser tab sequential loads; candidate URLs do not combine factor parameters."
+  },
+  "notMeasured": [
+    "GPU FPS/frame time/memory",
+    "quantitative color, texture or roughness improvement",
+    "exact physical camera, geometry and contact readback in this untraced run",
+    "full scene/game/route/material acceptance"
+  ],
+  "delivery": "Temporary QA browser tab closed, no public preview; sanitized derived visual observations.",
+  "status": "PASS_LOCAL_UV_NO_VISIBLE_REGRESSION_SUBTLE_IMPROVEMENT",
+  "urls": {
+    "A": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r52-20261231",
+    "B": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r52-20261231&deskStoneUV=metric"
+  },
+  "camera": {
+    "id": "desk",
+    "label": "东墙 · 竹藤书桌",
+    "sourcePosition": [
+      2.4,
+      1.4,
+      0.6
+    ],
+    "sourceTarget": [
+      5.35,
+      0.9,
+      0.5
+    ],
+    "sourceFov": 48,
+    "sourceNear": 0.045
+  },
+  "visual": {
+    "A": "Both pale stone legs fully visible. Slanted gray-beige veining and somewhat repeated diagonal/crescent-like streaks at similar height across both forms; some lower flare texture stretch. Desk books, papers, lamp, model and door visible.",
+    "B": "Both stone pedestals intact; diagonal veining remains but wraps a little more naturally at the curved lower flare, with retained soft stone shading. Base and tabletop joins visibly unchanged; no new discontinuous white/black rim, tear, seam or shape change. Surrounding tabletop, objects, wall and lighting remain intact. Difference subtle; repeat-like stone grain and synthetic appearance not wholly resolved."
+  },
+  "recommendation": "Conditional narrow chart-correctness adoption if native geometry, color and true metric UV invariance/quality checks pass. Not a strong independent improvement in photorealism or a final stone material approval."
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "actual Three r160 light setup with mocked renderer shadow predicate, direct and HDR, no actual GPU draw/time claim",
+  "photoSHA": "f3d3d1ee86b0a1d30fa8382ae7ab64eef6c50a0f685b68776c690b53a6c55e5b",
+  "samples": [
+    {
+      "depth": false,
+      "baselineUpdates": 8,
+      "candidateUpdates": 4,
+      "guardedRequests": 4,
+      "actualR160LightStateEqual": true,
+      "scope": "native actual Three light state + mocked renderer shadow predicate, no GPU/perf claim"
+    },
+    {
+      "depth": true,
+      "baselineUpdates": 8,
+      "candidateUpdates": 4,
+      "guardedRequests": 4,
+      "actualR160LightStateEqual": true,
+      "scope": "native actual Three light state + mocked renderer shadow predicate, no GPU/perf claim"
+    }
+  ]
+}

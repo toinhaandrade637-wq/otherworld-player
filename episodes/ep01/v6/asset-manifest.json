@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 89580,
-    "sha256": "9b8137382fc45c41f6a26d37d2d4bc0b8f01a75665da93687bc6843ef38b2f4f"
+    "bytes": 90316,
+    "sha256": "9bdbe2a0bcb072a4622d01a0aeedb3358969ce1819e75fec491401b2ff5d3929"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -821,8 +821,8 @@
   },
   {
     "path": "src/photography.js",
-    "bytes": 12895,
-    "sha256": "b7cf55df7b30051f333db4cbb40ea10594b427752b2a59f66471b3b1c0dd45c3"
+    "bytes": 14561,
+    "sha256": "f3d3d1ee86b0a1d30fa8382ae7ab64eef6c50a0f685b68776c690b53a6c55e5b"
   },
   {
     "path": "src/physical-optics.js",
@@ -980,6 +980,16 @@
     "sha256": "58941662b1a7925a06c7889625f919aab30491e4353854ab9cd15f468a96977b"
   },
   {
+    "path": "src/vendor/rewrap-static-r46.js",
+    "bytes": 3505,
+    "sha256": "955a5bd6e109995d8dd28b623003eae013a6f97d0aedbc307acc63686a65afe2"
+  },
+  {
+    "path": "src/vendor/shortcoat-cat-global-static.js",
+    "bytes": 4081,
+    "sha256": "7855be5a993eba1e0a371e5b90289dd2aaa918cc5efdca26dfc903791bcccb98"
+  },
+  {
     "path": "src/vendor/shortcoat-cat.js",
     "bytes": 3660,
     "sha256": "bfd964dcf8628311c21a2960d35f27178297ef89d9e70bf5e98ac7067f1e2f81"
@@ -1057,6 +1067,6 @@
   {
     "path": "src/world.js",
     "bytes": 203250,
-    "sha256": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b"
+    "sha256": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
   }
 ]

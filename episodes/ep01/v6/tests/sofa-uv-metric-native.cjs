@@ -53,7 +53,7 @@ async function run(query){
  }
  return {rows,unchangedHash:unchanged.digest('hex'),unchangedCount,occupancy,physicalDrape:root.getObjectByName('sofaBlueGrayDrapedWovenThrow').userData.physicalDrape};
 }
-(async()=>{const baseline=await run('');if(process.env.BASELINE_ONLY==='1'){console.log(JSON.stringify({baseline}));return;}const candidate=await run('?sofaUV=metric');
+(async()=>{const baseline=await run('?sofaUV=legacy');if(process.env.BASELINE_ONLY==='1'){console.log(JSON.stringify({baseline}));return;}const candidate=await run(''),explicit=await run('?sofaUV=metric');assert.deepEqual(candidate,explicit,'default exactly equals verified metric chart');
  assert.equal(baseline.unchangedHash,candidate.unchangedHash);assert.equal(baseline.unchangedCount,candidate.unchangedCount);assert.deepEqual(baseline.occupancy,candidate.occupancy);assert.deepEqual(baseline.physicalDrape,candidate.physicalDrape);
  assert.equal(baseline.rows.length,candidate.rows.length);
  for(let i=0;i<baseline.rows.length;i++){

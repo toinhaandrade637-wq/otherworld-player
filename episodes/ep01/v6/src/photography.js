@@ -5,6 +5,7 @@
 'use strict';
 function create(T,scene,renderer,camera,world,renderTrace) {
   const options=new URLSearchParams(location.search);
+  const skipIdleLocalShadow=options.get('idleLocalShadow')==='skip';
   // Isolate only the extra HDR/depth pass during startup diagnostics.
   const useDepth=renderer.capabilities.isWebGL2 && options.get('quality')!=='lite' && options.get('photoPass')!=='direct'
     && renderer.extensions.has('EXT_color_buffer_float');
@@ -92,6 +93,17 @@ function create(T,scene,renderer,camera,world,renderTrace) {
   world.root.traverse(o=>{if(o.userData.southReturn&&o.visible)south.push(o);});
   const small=lights.find(l=>l.isDirectionalLight&&l.castShadow&&l.shadow.mapSize.width===512);
   const hip=new T.Vector3(),chest=new T.Vector3();
+  // Optional, warmed existing zero-energy local shadow only. Never
+  // change the active micro light, light list, shadow type or global flags.
+  let warmLocalMap=null,guardedDrawRequests=0;
+  if(skipIdleLocalShadow&&small){
+    const forget=()=>{warmLocalMap=null;};
+    renderer.domElement?.addEventListener?.('webglcontextlost',forget);
+    renderer.domElement?.addEventListener?.('webglcontextrestored',forget);
+  }
+  const contextOK=()=>renderer.getContext?.()?.isContextLost?.()===false;
+  const shadowUpdateAllowed=()=>renderer.shadowMap.enabled&&(renderer.shadowMap.autoUpdate||renderer.shadowMap.needsUpdate);
+  function idleLocalShadowStats(){return {enabled:skipIdleLocalShadow,guardedDrawRequests};}
   function prepare(){
     const floor=root.EP01Story.floorHeight;
     for(const [bone,f] of toes)seat(floor,bone,f,.78);
@@ -104,17 +116,24 @@ function create(T,scene,renderer,camera,world,renderTrace) {
     // plane. Never remove the room or its physical scene colliders.
     if(camera.userData.cutaway)for(const o of south)o.visible=false;
     if(!small)return null;
-    const was=small.visible;
+    const was=small.visible,sh=small.shadow;
     small.visible=true;small.intensity=was?1.34:0;
-    return was;
+    if(!skipIdleLocalShadow)return {visible:was};
+    const canUpdate=shadowUpdateAllowed()&&(sh.autoUpdate||sh.needsUpdate);
+    const canSkip=!was&&canUpdate&&renderer.shadowMap.type===T.PCFSoftShadowMap&&contextOK()&&sh.autoUpdate===true&&sh.needsUpdate===false&&sh.map!==null&&warmLocalMap===sh.map&&sh.map.width===sh.mapSize.x&&sh.map.height===sh.mapSize.y;
+    if(canSkip){sh.autoUpdate=false;guardedDrawRequests++;}
+    return {visible:was,skipped:canSkip,couldWarm:canUpdate&&!canSkip};
   }
-  function restore(was){
+  function restore(state,worldDrawReturned){
     if(camera.userData.cutaway)for(const o of south)o.visible=true;
-    if(small)small.visible=was;
+    if(!small)return;
+    small.visible=state.visible;
+    if(state.skipped)small.shadow.autoUpdate=true;
+    else if(state.couldWarm&&worldDrawReturned&&contextOK()&&small.shadow.map&&renderer.shadowMap.type===T.PCFSoftShadowMap)warmLocalMap=small.shadow.map;
   }
   scene.background=new T.Color(0xdce5e8);
-  function drawDirect(){const was=prepare();try{renderer.render(scene,camera);renderTrace?.pixels?.('direct-display',renderer.domElement.width,renderer.domElement.height);}finally{restore(was)}}
-  if(!useDepth)return {draw:drawDirect,depth:false};
+  function drawDirect(){const was=prepare();let returned=false;try{renderer.render(scene,camera);returned=true;renderTrace?.pixels?.('direct-display',renderer.domElement.width,renderer.domElement.height);}finally{restore(was,returned)}}
+  if(!useDepth)return {draw:drawDirect,depth:false,idleLocalShadowStats};
 
   // Three does not apply an output transform to an offscreen linear target.
   // Keep the HDR highlights for the final lens transfer. Colour and depth are
@@ -221,12 +240,12 @@ function create(T,scene,renderer,camera,world,renderTrace) {
     target.setSize(size.x,size.y);uniforms.pixel.value.set(1/size.x,1/size.y);
     const h=Math.tan(camera.fov*Math.PI/360);
     uniforms.lens.value.set(camera.near,camera.far,h*camera.aspect,h);
-    const old=renderer.getRenderTarget(),was=prepare();
-    try{renderer.setRenderTarget(target);renderer.render(scene,camera);renderTrace?.pixels?.('linear-hdr',target.width,target.height);}
-    finally{renderer.setRenderTarget(old);restore(was);}
+    const old=renderer.getRenderTarget(),was=prepare();let returned=false;
+    try{renderer.setRenderTarget(target);renderer.render(scene,camera);returned=true;renderTrace?.pixels?.('linear-hdr',target.width,target.height);}
+    finally{try{renderer.setRenderTarget(old);}finally{restore(was,returned);}}
     renderer.render(out,cam);renderTrace?.pixels?.('lens-display',renderer.domElement.width,renderer.domElement.height);
   }
-  return {draw,depth:true,setDiagnosticDirect};
+  return {draw,depth:true,setDiagnosticDirect,idleLocalShadowStats};
 }
 root.EP01Photography={create};
 })(window);

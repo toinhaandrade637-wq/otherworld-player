@@ -1,0 +1,29 @@
+{
+  "scope": "independent CPU native full current R52 world+actual raw GLB geometry/cast/grade-chain, controlled image/renderer stubs and TX reads; no measured network latency, VRAM, GPU/frame-rate or final render claim",
+  "baselineCommit": "b6c66ca80030cb108ca77230c5b50a03abed82de",
+  "baselineAndDenyIdentical": true,
+  "sceneMaterialGeometryHash": "5cd9361f4ea13c1ffdbeb47cb689a5721dc60e552e22438a03642225339752ba",
+  "baselineAndDeny": {
+    "meshes": 2559,
+    "textureWrappers": 451,
+    "sources": 175,
+    "textureReads": 43,
+    "retiredNamesRead": 0
+  },
+  "optionalCombinedDenyActual": {
+    "meshes": 2530,
+    "materials": 827,
+    "textureWrappers": 435,
+    "sources": 126,
+    "textureReads": 43,
+    "retiredNamesRead": 0
+  },
+  "retiredStartupNames": [
+    "concrete_wide",
+    "door",
+    "courtyard"
+  ],
+  "compressedSourceBytes": 458130,
+  "nominalDecodedRGBA8Bytes": 6370920,
+  "retainedOriginalAssetFiles": true
+}

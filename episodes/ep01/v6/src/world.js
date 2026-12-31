@@ -526,7 +526,7 @@
        Shape the actual stuffed volume and its sewing seams.  All layouts
        retain the original metric furniture centres and walking clearances. */
     const spow=(x,p)=>Math.sign(x)*Math.pow(Math.abs(x),p);
-    const metricSofaUV=new URLSearchParams(globalThis.location?.search||'').get('sofaUV')==='metric';
+    const metricSofaUV=new URLSearchParams(globalThis.location?.search||'').get('sofaUV')!=='legacy';
     // UV charts may split vertices only where cloth panels actually meet.
     // Copy every original mesh attribute exactly and keep its indexed face
     // sequence; this is a textile sampling candidate, not a shape change.
@@ -1412,7 +1412,7 @@
           // edge, not a floating bright or black ring. Geometry unchanged.
           const tone=.93+.07*Math.min(1,Math.max(0,y/.012));col.push(tone,tone,tone);}
         g.setAttribute('color',new T.Float32BufferAttribute(col,3));u.needsUpdate=true;
-        if(new URLSearchParams(globalThis.location?.search||'').get('deskStoneUV')==='metric'){
+        if(new URLSearchParams(globalThis.location?.search||'').get('deskStoneUV')!=='legacy'){
           // Grade5 honed-stone maps are calibrated to .42 x .31m.
           // Keep a continuous cylindrical column chart and planar cap
           // charts separate, instead of mixing incompatible UVs at a

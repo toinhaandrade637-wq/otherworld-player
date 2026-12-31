@@ -18,7 +18,7 @@ assert(p.set('baseline'));assert.deepEqual(capture(),original);assert.equal(even
 const noDepth=G.create({scene,photo:{depth:false},enabled:true});assert.equal(noDepth.set('direct'),false);
 const photoText=fs.readFileSync(path.join(candidate,'photography.js'),'utf8'),mainText=fs.readFileSync(path.join(candidate,'main.js'),'utf8');
 const directSource=photoText.slice(photoText.indexOf('  function drawDirect()'),photoText.indexOf('  // Three does not apply an output transform'));
-let prep=0,restore=0,render=0;const renderer={render(s,c){assert.equal(s,scene);assert.equal(c,'camera');render++;}},ctx={scene,renderTrace:undefined,camera:'camera',renderer,useDepth:false,prepare:()=>++prep,restore:w=>{assert.equal(w,prep);restore++;}};vm.createContext(ctx);
+let prep=0,restore=0,render=0;const renderer={render(s,c){assert.equal(s,scene);assert.equal(c,'camera');render++;}},ctx={scene,renderTrace:undefined,camera:'camera',renderer,useDepth:false,idleLocalShadowStats:()=>({enabled:false,guardedDrawRequests:0}),prepare:()=>++prep,restore:(w,returned)=>{assert.equal(w,prep);assert.equal(returned,true);restore++;}};vm.createContext(ctx);
 vm.runInContext('function make(){'+directSource+'}; make().draw()',ctx);assert.equal(render,1);assert.equal(prep,1);assert.equal(restore,1);
 assert(photoText.includes('if(diagnosticDirect)return drawDirect();'));
 assert(photoText.includes('const useDepth=renderer.capabilities.isWebGL2'));

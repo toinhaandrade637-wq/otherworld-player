@@ -1,0 +1,82 @@
+{
+  "gitCommit": "b6c66ca80030cb108ca77230c5b50a03abed82de",
+  "gitTree": "f1d7684771de41e6569b7540140a0923b18976d6",
+  "pagesWorkflow": {
+    "id": 52935461645,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "httpSha256": {
+    "index.html": "0b008d431ec482a42a7dfe1224c7520a2be184c44db2ffaf011fc9eb8cf63dfa",
+    "scene-catalog.js": "543f530279f02640cb20e2522fc0bd81a3c300ecd950c6f07c7184f5088e895f",
+    "episodes/ep01/v6/index.html": "fd7d8c050167c621f233a7edfdf172c856fa46a2495ff4fbccec527875a96449",
+    "episodes/ep01/v6/src/world.js": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b"
+  },
+  "controlled": {
+    "actualFirstFrameBoth": true,
+    "canvasCSSPixels": [
+      1363,
+      936
+    ],
+    "quality": "standard",
+    "storyTime": -21,
+    "clock": "未计时",
+    "probeOffBoth": true,
+    "protocol": "Same existing fixed native camera controls, panel collapsed, no orbit/zoom/light/game/time changes. Both actual screenshot framings correspond to the same source camera per pair; no independent untraced numerical pose/light readback. Single browser tab sequential loads; candidate URLs do not combine factor parameters."
+  },
+  "notMeasured": [
+    "GPU FPS/frame time/memory",
+    "quantitative color, texture or roughness improvement",
+    "exact physical camera, geometry and contact readback in this untraced run",
+    "full scene/game/route/material acceptance"
+  ],
+  "delivery": "Temporary QA browser tab closed, no public preview; sanitized derived visual observations.",
+  "status": "PASS_LOCAL_UV_NO_VISIBLE_REGRESSION_WEAK_VISUAL_DIFFERENCE",
+  "urls": {
+    "A": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r52-20261231",
+    "B": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r52-20261231&sofaUV=metric"
+  },
+  "order": [
+    "A default sofa and sofa_frame on first healthy page",
+    "B independent sofaUV candidate after prior separate deskStoneUV load (query removed), no deskStoneUV in either actual sofa pair."
+  ],
+  "pairs": [
+    {
+      "camera": "sofa",
+      "label": "沙发底机位",
+      "sourcePosition": [
+        -1.7,
+        0.78,
+        1.05
+      ],
+      "sourceTarget": [
+        -4.2,
+        0.45,
+        0.95
+      ],
+      "sourceFov": 52,
+      "sourceNear": 0.045,
+      "A": "Deep burgundy seat and back with broad subdued dark fabric variation, compressed seat bands and black piping; plaid throw in front and red padded lower rail.",
+      "B": "Same deep burgundy color and overall forms, large plaid throw, small props and floor unchanged to eye; seat texture appears slightly more coherent, no obvious new seam discontinuity, glare, tear or shape distortion. Weak visible difference in this front view."
+    },
+    {
+      "camera": "sofa_frame",
+      "label": "沙发 · 下框与软包连接",
+      "sourcePosition": [
+        -3.14,
+        0.28,
+        0.09
+      ],
+      "sourceTarget": [
+        -3.91,
+        0.24,
+        0.46
+      ],
+      "sourceFov": 53,
+      "sourceNear": 0.045,
+      "A": "Near view of front seat upholstery shows directionally mottled fine pile patches and dark piping line; lower padded rail, under-sofa props and throw edge visible.",
+      "B": "Near view same piping join and silhouette with seemingly more evenly scaled nap/mottling across front curve and lower rail; no opening/bright seam, geometry shift or throw interference. Appearance change is fine/subtle and dark cloth makes individual thread direction difficult to judge."
+    }
+  ],
+  "recommendation": "If native per-chart geometry/attributes and sampling correctness pass, local UV correction has no observed appearance regression in two relevant close/wide views; cautiously adopt as local sampling improvement, not new upholstery material or completed photorealism. No independent proof of every textile direction, seams elsewhere, collision or wrapped contact."
+}

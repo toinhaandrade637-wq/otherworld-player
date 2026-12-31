@@ -10,7 +10,7 @@
   let activeCamId = CAMERAS[0].id, activeReviewId=null, playWhole=false, walkView=null, liveFocus=false, livePaths=false, livePathGroup=null, lastPathDraw=-Infinity;
 
   /* ---------- 观感贴图（概念图裁切 /assets/tex，look-dev 临时材质） ---------- */
-  const TEX_FILES = ['concrete_wide', 'concrete_panel', 'rattan_clean', 'slats', 'door', 'courtyard', 'rug2', 'tapestry', 'greenmat',
+  const TEX_FILES = ['concrete_panel', 'rattan_clean', 'slats', 'rug2', 'tapestry', 'greenmat',
     'painting_tiger', 'painting_chair', 'painting_kite', 'painting_rabbit', 'painting_kids', 'painting_red', 'painting_redround',
     'under_sofa_tiger', 'painting_photo', 'painting_kid', 'art_checker', 'art_cat'];
   const MORE_TEX={oakNormal:'assets/pbr/oak-normalMap.webp',woodColor:'assets/pbr/oak-map.jpg',oldPlank:'assets/pbr/planks-map.jpg',oldNormal:'assets/pbr/planks-normalMap.webp',oldRough:'assets/pbr/planks-roughnessMap.webp'};
@@ -66,7 +66,11 @@
   renderTrace.mark?.('renderer-created');
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
   const catQuery=new URLSearchParams(location.search);
-  const loadRiggedCat=async()=>await (await import("./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
+  // Reversible static-source renderer namespace comparison only. Exact
+  // child opt-in; original authored loader is the unchanged default.
+  const catNamespaceParams=new URLSearchParams(location.search).getAll('catNamespace');
+  const catGlobalNamespace=catNamespaceParams.length===1&&catNamespaceParams[0]==='global160';
+  const loadRiggedCat=async()=>await (await import(catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-rewrap-r52":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -148,7 +152,7 @@
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
   await bootStage('cat-coat','正在配置狸花猫表面与毛发…');
-const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness}));meshes.push({name:o.name,visible,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed Grab3D domestic short-haired tabby CC0 source mesh",sourceAsset:"grab3d-cat-light.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes};})();
+const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness,globalMaterial:m instanceof T.Material,textureOwnership:Object.fromEntries(Object.entries(m).filter(([,v])=>v?.isTexture).map(([k,v])=>[k,{texture:v instanceof T.Texture,source:v.source instanceof T.Source}]))}));meshes.push({name:o.name,visible,globalObject:o instanceof T.Object3D,globalGeometry:o.geometry instanceof T.BufferGeometry,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed Grab3D domestic short-haired tabby CC0 source mesh",namespaceMode:catGlobalNamespace?"global160":"legacy159",sourceAsset:"grab3d-cat-light.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes};})();
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';

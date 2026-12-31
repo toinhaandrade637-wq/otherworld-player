@@ -1,0 +1,36 @@
+{
+  "scope": "integrated R53 actual native source defaults against legacy and explicit verified options; no actual GPU or game acceptance",
+  "sourceSHA": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c",
+  "tests": [
+    {
+      "test": "deskStoneUV",
+      "scope": "current exact desk block and native Grade5 generated stone maps; actual original oak images decoded; UV metric area/principal stretch, no GPU image/perf",
+      "nativeAssertionsPassed": true,
+      "sourceSHA": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
+    },
+    {
+      "test": "sofaUV",
+      "scope": "exact authored sofa/floor/rug and actual Grade6/Cloth10 generated material maps, UV metric native area/principal stretch; no GPU",
+      "nativeAssertionsPassed": true,
+      "sourceSHA": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
+    },
+    {
+      "test": "consoleProps",
+      "scope": "actual production cabinet-wall section, true source helpers, actual ray hits and triangle-vs-speaker collision, native only; no WebGL",
+      "nativeAssertionsPassed": true,
+      "sourceSHA": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
+    },
+    {
+      "test": "tableNoise",
+      "scope": "exact production table section/helpers and actual Grade2 material pass, true Canvas texture pixel histograms, exact mixed-radix periodic FFT with Parseval check; no rendered WebGL/performance claim",
+      "nativeAssertionsPassed": true,
+      "sourceSHA": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
+    },
+    {
+      "test": "tableUV",
+      "scope": "exact current production table section and source helpers; original generated Canvas texture bytes, actual triangles/normal float arrays and native UV-area Jacobian; no GPU image/perf claim",
+      "nativeAssertionsPassed": true,
+      "sourceSHA": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c"
+    }
+  ]
+}
