@@ -7,10 +7,10 @@
 *{box-sizing:border-box}body{margin:0;height:100vh;background:#14191d;color:#e9eef3;font:14px system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto}header,footer{background:#242b33;padding:12px 16px}h1{margin:0 0 6px;font-size:18px;color:#d4b980}p{margin:4px 0;color:#cdd7e0;line-height:1.45}button{padding:8px 12px;border:1px solid #657483;background:#344757;color:#fff;border-radius:5px;margin:4px;cursor:pointer}button:disabled{opacity:.45;cursor:default}iframe{border:0;width:100%;height:100%;min-height:0;pointer-events:none}#status{font-weight:600}#details{white-space:pre-wrap;max-height:115px;overflow:auto;font-size:12px;margin:6px 0;color:#cbd3db}
 </style>
 <header><h1>独立前置规则演示 · 实体 QA（不计分）</h1>
-<p>本页只检验三秒近景、完整十秒准备和起始信号。近景之间的剪辑不是实际通关耗时；不会授予芯片、钥匙、掌印或胜利。未取得真实本人掌面证明时，末尾感应位保持白色。</p>
-<button id="play" disabled>播放演示＋准备</button><button id="step" disabled>单步 1/60 秒</button><button id="reset" disabled>回到起点</button><label><input id="sound" type="checkbox"> 独立提示音</label>
+<p>本页逐帧检验三秒源时间近景、完整十秒源时间准备和起始信号。图形较慢时源钟暂停，实际观看可能远超过13秒，不宣称实时播放。近景之间的剪辑不是实际通关耗时；不会授予芯片、钥匙、掌印或胜利。未取得真实本人掌面证明时，末尾感应位保持白色。</p>
+<button id="play" disabled>逐帧播放演示＋准备</button><button id="step" disabled>下一实体帧</button><button id="palmRun" disabled>连贯掌面段审核</button><button id="stop" disabled>停止审核</button><button id="reset" disabled>回到起点</button><label>检查点 <select id="checkpoint" disabled><option value="0">第1芯片释放</option><option value=".22">第2芯片释放</option><option value=".44">第3芯片释放</option><option value=".7">钥匙开启</option><option value="1.1">钥匙升起</option><option value="1.35">钥匙插入</option><option value="1.67">鞋底白灯</option><option value="2.28">本人掌面起点</option><option value="2.58">掌面直接跳转（白灯）</option><option value="3">准备起点</option><option value="13">起始信号边界</option></select></label><button id="seek" disabled>直接查看（不累积接触）</button><label>审查分辨率 <select id="quality" disabled><option value="auto">原画质自动</option><option value="low">低分辨率实体审核</option></select></label><label><input id="sound" type="checkbox"> 独立提示音</label>
 </header>
-<iframe id="stage" title="EP01 真实三维入口 · 独立演示" src="index.html?v=ep01-r59-20261231&amp;qa=1&amp;directorPalmSurfaceFit=1"></iframe>
+<iframe id="stage" title="EP01 真实三维入口 · 独立演示" src="index.html?v=ep01-r60-observed-demo&amp;qa=1&amp;directorPalmSurfaceFit=1&amp;ruleDemoDraw=observed"></iframe>
 <footer><div id="status" role="status">等待实际三维场景首帧…</div><pre id="details"></pre></footer>
-<script src="src/rule-demo.js?v=ep01-r59-palm-demo-review"></script><script src="src/qa-rule-demo.js?v=ep01-r59-palm-demo-review"></script>
+<script src="src/rule-demo.js?v=ep01-r60-observed-demo"></script><script src="src/qa-rule-demo.js?v=ep01-r60-observed-demo"></script>
 </html>

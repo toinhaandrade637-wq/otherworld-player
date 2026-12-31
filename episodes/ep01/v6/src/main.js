@@ -372,6 +372,11 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   let preview=null, scoutLine=null;
   let stagePaths=null;
   const qaManual=new URLSearchParams(location.search).get('qa')==='1';
+  // Standalone observed demo only. Never selected by normal scene entry,
+  // standalone ordinary QA, or an untrusted cross-origin parent.
+  let qaRuleDraw=false;
+  try{qaRuleDraw=qaManual&&finishQuery.getAll('qa').length===1&&finishQuery.getAll('ruleDemoDraw').length===1&&finishQuery.get('ruleDemoDraw')==='observed'&&window.self!==window.top&&window.parent.location.pathname.endsWith('/qa-rule-demo.html');}catch(_){}
+
   let liveMode=false,liveActor='aye',liveReceiver='zhou',liveEnabled=true;
   let storyMode=true,storyT=-11,storyEnd=1800,storyPlaying=false,storyActor="",coldOpen=false;
   function clearScout(){preview=null;if(scoutLine){scene.remove(scoutLine);scoutLine.geometry.dispose();scoutLine.material.dispose();scoutLine=null;}}
@@ -953,7 +958,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     // exits without drawing or starting any game clock. Post-ready behavior
     // stays on the original continuous render/update route.
     if(window.EP01Boot?.firstDrawFailed&&!window.EP01Boot?.firstFrameRendered)return;
-    requestAnimationFrame(frame);
+    if(!qaRuleDraw)requestAnimationFrame(frame);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
     if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
     if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=!$('storyPaths').checked && storyLens(stageView.last())!==storyLens(sampleStory(next));seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
@@ -971,6 +976,22 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
       if(boot?.firstDrawFailed&&!boot.firstFrameRendered){dirty=false;return;}
       graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false;
     }
+  }
+
+  // Exact production photo/contact renderer; a dedicated QA observer
+  // acknowledges completed WebGL work, not a merely queued dirty flag.
+  // It does not step any game, director or walk clock.
+  let qaRuleFrameSerial=0;
+  function drawObservedRuleFrame(){
+    const boot=window.EP01Boot,gl=renderer.getContext?.();
+    if(!qaRuleDraw||!boot?.firstFrameRendered||document.hidden||liveMode||storyPlaying||clockOn||preview||walkView?.active||!gl||gl.isContextLost())throw Error('isolated observed draw unavailable');
+    const started=performance.now(),size=renderer.getDrawingBufferSize(new T.Vector2());
+    if(size.x<=0||size.y<=0)throw Error('isolated draw has empty drawing buffer');
+    try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();gl.finish();renderTrace.finish?.();}
+    catch(err){renderTrace.finish?.(err);throw err;}
+    if(gl.isContextLost())throw Error('isolated draw context lost');
+    dirty=false;renderMs=performance.now()-started;graphicsQuality.recordFrame(renderMs);
+    return {serial:++qaRuleFrameSerial,drawMs:renderMs,width:size.x,height:size.y,pixelRatio:renderer.getPixelRatio(),contextOK:true};
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
@@ -1049,6 +1070,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     game,
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
+    ...(qaRuleDraw?{ruleDemoDraw:drawObservedRuleFrame}:{}),
     story: {seek:seekStory,select:selectBeat,sample:sampleStory,actors:stageView.actors,view:stageView,beats:Story.beats},
     walkView:{invoke:walkCommand,state:()=>walkView.state(),look:(yaw,pitch)=>walkView.look(yaw,pitch),step:(f,s,m)=>walkView.translate(f,s,m),canStand:p=>walkView.legal(p),actualOccupancy:()=>roomOccupancy.info(),catObserver:()=>observerCat?.info()??null,entryAllowed:p=>entrySurvey(p,walkView.radius)},
     entryDoor:{invoke:doorCommand,state:()=>entryDoorView.state()},

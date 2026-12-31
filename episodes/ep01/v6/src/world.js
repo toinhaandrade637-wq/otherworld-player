@@ -842,9 +842,19 @@
       });
       const pillowMat=new T.MeshPhysicalMaterial({name:'sofaLoosePillowFabricRound2',color:0xffffff,map:pillowMap,normalMap:TX.v6linenNormal,roughnessMap:TX.v6linenRough,roughness:1,specularIntensity:.18,sheen:.24,sheenColor:0xc3a990,envMapIntensity:.17,vertexColors:true});
       const accent=pillowMat.clone();accent.color.setHex(0xe6d4b5);pillowMat.normalScale.set(.49,.49);accent.normalScale.set(.49,.49);
+      // Optional native-surveyed loose cushions: actual closed pillow mesh
+      // was embedded 78–81mm through the seat and 43–73mm into the back.
+      // Keep both original printed fabric meshes, with a rearward lean and
+      // distinct support against the real seat and upholstered back.
+      const pillowFit=new URLSearchParams(globalThis.location?.search||'').getAll('sofaPillowFit');
+      const fittedPillows=pillowFit.length===1&&pillowFit[0]==='seated';
       for(const [i,m,off] of [[3,pillowMat,-.02],[4,accent,.03]]){
         let o=supports[i],dir=direction(i),n=new T.Vector3(dir.z,0,-dir.x),yaw=Math.atan2(dir.x,dir.z)+PI/2;
         const pillow=paddedCushion(.37,.345,.16,m,o.x+n.x*.112+dir.x*off,.592,o.z+n.z*.112+dir.z*off,yaw,i===3?.115:-.13,sofa,{name:'sofaUpholsteryLoosePillow',phase:i,ex:.60,ey:.62,ez:.72,loose:true,planarPillowPrint:floralPrint,uTiles:1,vTiles:1});pillow.rotation.x=-.10;
+        if(fittedPillows){
+          const fit=i===3?[.04457205,.08748340]:[.01956814,.07472608];
+          pillow.position.addScaledVector(n,-fit[0]);pillow.position.y+=fit[1];pillow.rotation.x=-.30;
+        }
       }
       // Original gray-blue coarsely woven throw. It is a single true
       // connected surface. Its arc crosses the near-end seat far from

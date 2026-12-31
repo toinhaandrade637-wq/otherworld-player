@@ -1,0 +1,82 @@
+{
+  "scope": "Exact integrated native source candidate; display, canvas textures and external cat fixtures are stubbed. No WebGL, public keyboard, full game, or appearance acceptance. Options remain off by default.",
+  "pillow": {
+    "baselineSourceSHA": "083bbbf1f5bb81e9f7549cfde8c9708c87f96dfa96fa7febd34c2949c376485b",
+    "candidateSourceSHA": "5566d8d4d840dda83c8071cd69739ecc163da0a56100ddfe8350b1cee6fd7546",
+    "otherMeshesHash": "9b288173cd77bc26d2dcd5d16d8685f037a61270c117d519d951899bfb4ca2af",
+    "meshCount": 1880,
+    "sameGeometryHashes": [
+      "baad45a52fb085a2178f133577a920a3a45d15ff4bbc1a5fbce1ee780209a366",
+      "7b4219ca94e2142597dc16d59d1d7feb44222fbf6bb59494d242d6cde64ae092"
+    ],
+    "oldSurfaceEmbedM": [
+      {
+        "seat": 0.0814409889643799,
+        "back": 0.07251521012373541
+      },
+      {
+        "seat": 0.077654578827838,
+        "back": 0.04344541209290753
+      }
+    ],
+    "candidateSurfaceGapM": [
+      {
+        "seat": 5.001473113253052e-05,
+        "back": 5.000908377938984e-05
+      },
+      {
+        "seat": 5.001431861567651e-05,
+        "back": 5.0017983693084744e-05
+      }
+    ],
+    "candidatePositiveTrianglePairs": [
+      {
+        "seat": 0,
+        "back": 0
+      },
+      {
+        "seat": 0,
+        "back": 0
+      }
+    ],
+    "candidateOtherTouches": [
+      [],
+      []
+    ]
+  },
+  "terminal": {
+    "explicitSyntheticCheckpoint": true,
+    "sourceHashes": {
+      "main.js": "d4e14991b10b04d7b3ed3e243c8ba6884cb0fc607c33a44189274e1fd98e8960",
+      "stage-view.js": "c650ab97dccde119beca92b8ff608bba667703c364bcf86aa522300ce227cf6a",
+      "first-live.js": "8b41452121eee5fbb1fe7816adb366a63dae0ab699fefd67da3e6b7b714d2d77",
+      "final-live.js": "4572bd4a0a87c0da8107822f2b2980b134e2943de07a8fb1381d6bbeae6f68d1",
+      "palm-surface-contact.js": "129c97509632e61e8b805969bb3c92f1a46cdbcbfe0f2d791ee45696dd53ce83"
+    },
+    "allSixOwnPalmHoldSeconds": [
+      0.30000000000000027,
+      0.30000000000000027,
+      0.30000000000000027,
+      0.2999999999999998,
+      0.29999999999999893,
+      0.29999999999999893
+    ],
+    "actualSameKey": true,
+    "phase": "success",
+    "keyRouteClaim": false,
+    "clockAudit": {
+      "manualSeconds": 12.70100000000002,
+      "actualGameSeconds": 2.6509999999999985,
+      "manualGameSeconds": 2.6509999999999985,
+      "maxError": 1.8041124150158794e-16
+    },
+    "negatives": {
+      "hover": true,
+      "shoe": true,
+      "release": true,
+      "ownShoe": true
+    },
+    "ownShoeRingColor": "e9e5d8",
+    "ordinaryGameAcceptance": false
+  }
+}

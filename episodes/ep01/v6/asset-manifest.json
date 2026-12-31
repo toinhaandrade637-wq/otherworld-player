@@ -370,41 +370,6 @@
     "sha256": "19ce6adb5ff2ca89ee8414e488421d5e5c8b9cf04ecec7dc1f77a7acc2c42f6b"
   },
   {
-    "path": "assets/pbr/floor-color.jpg",
-    "bytes": 250972,
-    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
-  },
-  {
-    "path": "assets/pbr/oak-map.jpg",
-    "bytes": 336305,
-    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
-  },
-  {
-    "path": "assets/pbr/oak-normalMap.webp",
-    "bytes": 715638,
-    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
-  },
-  {
-    "path": "assets/pbr/oak-roughnessMap.webp",
-    "bytes": 376114,
-    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
-  },
-  {
-    "path": "assets/pbr/planks-map.jpg",
-    "bytes": 334200,
-    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
-  },
-  {
-    "path": "assets/pbr/planks-normalMap.webp",
-    "bytes": 1600112,
-    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
-  },
-  {
-    "path": "assets/pbr/planks-roughnessMap.webp",
-    "bytes": 373614,
-    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
-  },
-  {
     "path": "assets/pbr-v6/board_diff.jpg",
     "bytes": 92537,
     "sha256": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448"
@@ -523,6 +488,41 @@
     "path": "assets/pbr-v6/wood_floor_rough.jpg",
     "bytes": 217151,
     "sha256": "2c819e71ec8a3342ecd123cac3ebf0014166389b0aac7e6f4468b902e2601599"
+  },
+  {
+    "path": "assets/pbr/floor-color.jpg",
+    "bytes": 250972,
+    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
+  },
+  {
+    "path": "assets/pbr/oak-map.jpg",
+    "bytes": 336305,
+    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
+  },
+  {
+    "path": "assets/pbr/oak-normalMap.webp",
+    "bytes": 715638,
+    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
+  },
+  {
+    "path": "assets/pbr/oak-roughnessMap.webp",
+    "bytes": 376114,
+    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
+  },
+  {
+    "path": "assets/pbr/planks-map.jpg",
+    "bytes": 334200,
+    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
+  },
+  {
+    "path": "assets/pbr/planks-normalMap.webp",
+    "bytes": 1600112,
+    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
+  },
+  {
+    "path": "assets/pbr/planks-roughnessMap.webp",
+    "bytes": 373614,
+    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
   },
   {
     "path": "assets/room/color.jpg",
@@ -761,8 +761,8 @@
   },
   {
     "path": "src/key-drop-physics.js",
-    "bytes": 17198,
-    "sha256": "7290da12ab92620c75fd9b3f565a838e3f90ae3d4d88380724200614dd2ab0b3"
+    "bytes": 19238,
+    "sha256": "9913d195ae0895f7bcac4391cbdd42d9a9afdcc0ef0dfe871b2436831ceeb04b"
   },
   {
     "path": "src/layout.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 92239,
-    "sha256": "fd3d0b69d6f322b71daeab696ae81d27dd0a5e3a194b53daaed47546c6c780be"
+    "bytes": 93931,
+    "sha256": "d4e14991b10b04d7b3ed3e243c8ba6884cb0fc607c33a44189274e1fd98e8960"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -856,8 +856,13 @@
   },
   {
     "path": "src/qa-rule-demo.js",
-    "bytes": 4747,
-    "sha256": "799dbf39faf360942392b4120b4fc9050ed415084bd7b21d7ecb5b0530a2e415"
+    "bytes": 11545,
+    "sha256": "4555324745a845483b7a284ccc2e8664c999e642de897077d3cfb1db7bcacd7f"
+  },
+  {
+    "path": "src/qa-terminal-palm.js",
+    "bytes": 16893,
+    "sha256": "b8e0bda8ece21f9c2aa84d05137d734f7c13e8023c225cfa28a9bacba8d600dd"
   },
   {
     "path": "src/rect-area-ltc-r159.js",
@@ -876,8 +881,8 @@
   },
   {
     "path": "src/rule-demo.js",
-    "bytes": 8253,
-    "sha256": "9d84e20110e19edde7b67e151d9b23b17c5d7d1571cb97daee429bf49ecb38c0"
+    "bytes": 11072,
+    "sha256": "7b6ba57ad167df3f37b95ce8930923e9e71c00a57e3920e8514edcce0a9b8c51"
   },
   {
     "path": "src/second-view.js",
@@ -1086,7 +1091,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 205238,
-    "sha256": "083bbbf1f5bb81e9f7549cfde8c9708c87f96dfa96fa7febd34c2949c376485b"
+    "bytes": 205922,
+    "sha256": "5566d8d4d840dda83c8071cd69739ecc163da0a56100ddfe8350b1cee6fd7546"
   }
 ]

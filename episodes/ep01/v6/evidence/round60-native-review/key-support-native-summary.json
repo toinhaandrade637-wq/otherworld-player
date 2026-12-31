@@ -1,0 +1,147 @@
+{
+  "scope": "Actual room/key production module default versus single exact bounded opt-in; separate synthetic support surfaces; native CPU timings only. Actual native source checks, not a universal performance or GPU claim. All native old/new support outputs compared exactly. Default unchanged.",
+  "vertexCount": 1712,
+  "actualRoomParity": [
+    {
+      "name": "revealed-slot-key",
+      "oldMs": 29290.41038,
+      "boundedMs": 395.2986259999998,
+      "stable": true,
+      "gap": 8.999999489634966e-05,
+      "contactCount": 32
+    },
+    {
+      "name": "rug-edge",
+      "oldMs": 13582.667162999998,
+      "boundedMs": 18.153415000000678,
+      "stable": true,
+      "gap": 0.002299999972805382,
+      "contactCount": 382
+    },
+    {
+      "name": "bare-floor",
+      "oldMs": 1033.2975229999938,
+      "boundedMs": 1197.2062839999999,
+      "stable": true,
+      "gap": 0.014300000024959446,
+      "contactCount": 382
+    },
+    {
+      "name": "seated-vertical",
+      "oldMs": 2743.0298459999976,
+      "boundedMs": 395.0701790000021,
+      "stable": true,
+      "gap": 0.0006999997684730593,
+      "contactCount": 12
+    },
+    {
+      "name": "slot-edge",
+      "oldMs": 25922.428394999995,
+      "boundedMs": 527.6832480000012,
+      "stable": false,
+      "gap": 0.0011200000249594472,
+      "contactCount": 10
+    },
+    {
+      "name": "actual-moving-hatch",
+      "oldMs": 19005.072512,
+      "boundedMs": 311.39925299999595,
+      "stable": true,
+      "gap": 8.999999489634966e-05,
+      "contactCount": 32
+    }
+  ],
+  "syntheticExactCases": [
+    {
+      "name": "tie-first-original-order",
+      "stable": true,
+      "gap": 0.0013000000012107198,
+      "surfaces": [
+        "first-tied-support"
+      ],
+      "contactCount": 382
+    },
+    {
+      "name": "tie-reversed-original-order",
+      "stable": true,
+      "gap": 0.0013000000012107198,
+      "surfaces": [
+        "second-tied-support"
+      ],
+      "contactCount": 382
+    },
+    {
+      "name": "higher-hole-misses-actual-rays",
+      "stable": true,
+      "gap": 0.0013000000012107198,
+      "surfaces": [
+        "first-tied-support"
+      ],
+      "contactCount": 382
+    },
+    {
+      "name": "ceiling-clips-upper",
+      "stable": true,
+      "gap": 0.006300000001210721,
+      "surfaces": [
+        "lower-support"
+      ],
+      "contactCount": 382
+    },
+    {
+      "name": "moving-transformed-higher-support",
+      "stable": false,
+      "gap": -0.0024632297896704618,
+      "surfaces": [
+        "second-tied-support"
+      ],
+      "contactCount": 14
+    },
+    {
+      "name": "unknown-custom-raycast-exact-fallback",
+      "callsOld": 1712,
+      "callsBounded": 1712
+    },
+    {
+      "name": "edge-unstable",
+      "stable": false,
+      "gap": 0.0013199999711476281,
+      "surfaces": [
+        "edge-support"
+      ],
+      "contactCount": 124
+    },
+    {
+      "name": "actual-same-key-release-and-land",
+      "frames": 7,
+      "gap": 0.00012000000000000031,
+      "state": "settled",
+      "identityPreserved": true
+    },
+    {
+      "name": "exact-query-gate",
+      "queries": [
+        {
+          "search": "",
+          "lowerCalls": 1712
+        },
+        {
+          "search": "?keySupportRay=bad",
+          "lowerCalls": 1712
+        },
+        {
+          "search": "?keySupportRay=bounded&keySupportRay=bounded",
+          "lowerCalls": 1712
+        },
+        {
+          "search": "?keySupportRay=bounded&keySupportRay=bad",
+          "lowerCalls": 1712
+        },
+        {
+          "search": "?keySupportRay=bounded",
+          "lowerCalls": 0
+        }
+      ]
+    }
+  ]
+}

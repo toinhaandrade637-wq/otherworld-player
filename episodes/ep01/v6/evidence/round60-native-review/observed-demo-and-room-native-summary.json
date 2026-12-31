@@ -1,0 +1,93 @@
+{
+  "scope": "Integrated true native scene geometry and timing. Native test visual host/cat fixtures are stubbed; scheduler wall/DOM/renderer stress uses explicit mock. No actual browser/audio/FPS acceptance.",
+  "observedDemo": {
+    "sourceFrames": 133,
+    "phaseCounts": {
+      "chipDrop": 29,
+      "keyRelease": 21,
+      "keySeat": 11,
+      "invalidShoe": 14,
+      "ownPalm": 17,
+      "preparation": 40,
+      "startCue": 1
+    },
+    "sourceEnd": 13,
+    "prepSeconds": 10,
+    "mainClock": 0,
+    "greenFrames": 10,
+    "firstGreenSource": 2.58,
+    "firstGreenHeld": 0.30000000000000027,
+    "nativeNegativeCases": [
+      "unobserved",
+      "duplicate",
+      "stale",
+      "sparse source gap",
+      "direct seek",
+      "actual moved key after observed green"
+    ]
+  },
+  "schedulerMock": {
+    "scope": "mock wall/DOM/renderer timing for actual isolated page JS; no GPU/contact/audio claim",
+    "frames": 133,
+    "draws": 143,
+    "wallSeconds": 705,
+    "sourceEnd": 13,
+    "sourceCueEvents": [
+      {
+        "source": 0,
+        "wallSeconds": 5,
+        "duration": 0.08
+      },
+      {
+        "source": 0.16,
+        "wallSeconds": 40,
+        "duration": 0.08
+      },
+      {
+        "source": 13,
+        "wallSeconds": 705,
+        "duration": 0.65
+      }
+    ],
+    "palmFrames": 8,
+    "firstGreen": 2.58,
+    "hiddenAbort": 2,
+    "duplicateAckAbort": 2
+  },
+  "combinedRoomQuery": "?sofaPillowFit=seated&curtainRail=mounted&marbleDielectric=1",
+  "actualNativeRouteSamples": [
+    {
+      "key": "first",
+      "old": 201,
+      "fix": 201
+    },
+    {
+      "key": "second",
+      "old": 201,
+      "fix": 201
+    },
+    {
+      "key": "third",
+      "old": 201,
+      "fix": 201
+    },
+    {
+      "key": "rescue",
+      "old": 201,
+      "fix": 201
+    }
+  ],
+  "doorSamples": {
+    "closedDoor": {
+      "samples": 450,
+      "legal": 357,
+      "equal": true
+    },
+    "openDoor": {
+      "samples": 450,
+      "legal": 444,
+      "equal": true
+    }
+  },
+  "note": "Earlier R59 actual browser real-time playback rendered only three frames, no green; R60 observed review is slower source-time diagnostic candidate. Do not treat native result as real-time playback or ordinary game success."
+}

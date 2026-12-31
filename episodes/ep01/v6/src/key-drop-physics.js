@@ -14,6 +14,34 @@ function create(T,key,surfaces){
  const ix=o.geometry.index;const count=ix?ix.count:p.count;let vtot=0,center=new T.Vector3();for(let i=0;i+2<count;i+=3){const get=j=>ix?ix.getX(j):j;a.fromBufferAttribute(p,get(i)).applyMatrix4(m);b.fromBufferAttribute(p,get(i+1)).applyMatrix4(m);c.fromBufferAttribute(p,get(i+2)).applyMatrix4(m);const vol=a.dot(cr.crossVectors(b,c))/6;vtot+=vol;center.addScaledVector(a.clone().add(b).add(c),vol/4);}if(Math.abs(vtot)>1e-14){massCenter.addScaledVector(center.multiplyScalar(1/vtot),Math.abs(vtot));volume+=Math.abs(vtot);}});
  if(volume>0)massCenter.divideScalar(volume);else{for(let p of points)massCenter.add(p);massCenter.divideScalar(points.length||1);}
  const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,1),world=new T.Vector3();
+ const supportRayParams=new URLSearchParams(root.location?.search||'').getAll('keySupportRay');
+ const boundedSupportRay=supportRayParams.length===1&&supportRayParams[0]==='bounded';
+ // Exact ordinary Mesh geometry only. Construct a fresh independent local
+ // bound from actual current vertices, then transform with current matrix.
+ // Unknown/posed/custom geometry keeps the original all-object ray.
+ function verifiedUpperBound(m){
+  const p=m.geometry?.attributes?.position;
+  if(!p||p.count<1||m.isSkinnedMesh||m.isInstancedMesh||m.morphTargetInfluences?.length||m.raycast!==T.Mesh.prototype.raycast||!m.matrixWorld.elements.every(Number.isFinite))return null;
+  const b=new T.Box3().setFromBufferAttribute(p).applyMatrix4(m.matrixWorld);
+  if(![...b.min.toArray(),...b.max.toArray()].every(Number.isFinite))return null;
+  // Conservative guard belongs only to the broad bound, not hit/contact
+  // thresholds; a nearly equal/tied ray is always tested.
+  return b.max.y+1e-9;
+ }
+ function boundedHit(local,ceilingY){
+  // A single local mesh needs neither a new bound nor a sort; preserve
+  // the exact direct object ray. Bounds are lazy, once per queried mesh.
+  if(local.length<2)return local.length?ray.intersectObject(local[0].m,false).find(h=>h.point.y<=ceilingY+1e-9):undefined;
+  for(const row of local)if(row.upper===undefined)row.upper=verifiedUpperBound(row.m);
+  if(local.some(row=>row.upper===null))return ray.intersectObjects(local.map(row=>row.m),false).find(h=>h.point.y<=ceilingY+1e-9);
+  let hit=null,ordinal=Infinity;
+  for(const row of local.slice().sort((a,b)=>b.upper-a.upper||a.ordinal-b.ordinal)){
+   if(hit&&row.upper<hit.point.y)break;
+   const candidate=ray.intersectObject(row.m,false).find(h=>h.point.y<=ceilingY+1e-9);
+   if(candidate&&(!hit||candidate.distance<hit.distance||candidate.distance===hit.distance&&row.ordinal<ordinal)){hit=candidate;ordinal=row.ordinal;}
+  }
+  return hit;
+ }
  function capture(){key.updateWorldMatrix(true,false);return{position:key.getWorldPosition(new T.Vector3()).toArray(),quaternion:key.getWorldQuaternion(new T.Quaternion()).toArray(),uuid:key.uuid};}
  function grip(pose,side=0){return vec(side?rimB:rimA).applyQuaternion(quat(pose.quaternion)).add(vec(pose.position)).toArray();}
  function approach(pose,side=0){let d=new T.Vector3(0,0,side?-1:1).applyQuaternion(quat(pose.quaternion));d.y=0;if(d.length()<1e-6)d.set(0,0,1);return d.normalize().toArray();}
@@ -21,8 +49,8 @@ function create(T,key,surfaces){
  function turnQuaternion(q,ang){return new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),ang).multiply(quat(q)).toArray();}
  function pivotPose(start,foot,angle){const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle),v=vec(start.position),center=new T.Vector3(foot[0],v.y,foot[1]);return{position:v.sub(center).applyQuaternion(q).add(center).toArray(),quaternion:q.multiply(quat(start.quaternion)).toArray(),uuid:start.uuid};}
  function seatPath(start,seat,u){const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mid=seat.slice();mid[1]+=.003;const first=u<.68,w=smooth(first?u/.68:(u-.68)/.32),from=first?start.position:mid,to=first?mid:seat,finalQ=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-Math.PI/2);return {position:from.map((v,i)=>v+(to[i]-v)*w),quaternion:first?quat(start.quaternion).slerp(finalQ,w).toArray():finalQ.toArray(),uuid:start.uuid};}
- function audit(pose,ceilingY=pose.position[1]+.03){const q=quat(pose.quaternion),origin=vec(pose.position),center=massCenter.clone().applyQuaternion(q).add(origin);let records=[],minGap=Infinity,contact=[],supportY=-Infinity;const obstacles=[];const visible=o=>{for(let a=o;a;a=a.parent)if(!a.visible)return false;return true;};for(let o of surfaces().filter(Boolean)){o.updateWorldMatrix(true,true);o.traverse(m=>{if(!m.isMesh||!m.geometry||m.userData.nonSolidDecal||!visible(m))return;const box=new T.Box3().setFromObject(m);if(box.max.y>-.1&&box.min.y<ceilingY+.003)obstacles.push({m,box});});}
-  for(let p of points){world.copy(p).applyQuaternion(q).add(origin);ray.ray.origin.set(world.x,Math.max(ceilingY,world.y+.0004),world.z);ray.far=Math.max(.1,ray.ray.origin.y+.02);const local=obstacles.filter(({box})=>world.x>=box.min.x-1e-9&&world.x<=box.max.x+1e-9&&world.z>=box.min.z-1e-9&&world.z<=box.max.z+1e-9).map(a=>a.m);const hit=ray.intersectObjects(local,false).find(h=>h.point.y<=ceilingY+1e-9);if(!hit)continue;const gap=world.y-hit.point.y;records.push({x:world.x,z:world.z,y:hit.point.y,gap,object:hit.object.name||hit.object.parent?.name||'surface'});if(gap<minGap){minGap=gap;supportY=hit.point.y;}}
+ function audit(pose,ceilingY=pose.position[1]+.03){const q=quat(pose.quaternion),origin=vec(pose.position),center=massCenter.clone().applyQuaternion(q).add(origin);let records=[],minGap=Infinity,contact=[],supportY=-Infinity;const obstacles=[];const visible=o=>{for(let a=o;a;a=a.parent)if(!a.visible)return false;return true;};for(let o of surfaces().filter(Boolean)){o.updateWorldMatrix(true,true);o.traverse(m=>{if(!m.isMesh||!m.geometry||m.userData.nonSolidDecal||!visible(m))return;const box=new T.Box3().setFromObject(m);if(box.max.y>-.1&&box.min.y<ceilingY+.003)obstacles.push({m,box,...(boundedSupportRay?{upper:undefined,ordinal:obstacles.length}:{})});});}
+  for(let p of points){world.copy(p).applyQuaternion(q).add(origin);ray.ray.origin.set(world.x,Math.max(ceilingY,world.y+.0004),world.z);ray.far=Math.max(.1,ray.ray.origin.y+.02);const local=obstacles.filter(({box})=>world.x>=box.min.x-1e-9&&world.x<=box.max.x+1e-9&&world.z>=box.min.z-1e-9&&world.z<=box.max.z+1e-9);const hit=boundedSupportRay?boundedHit(local,ceilingY):ray.intersectObjects(local.map(a=>a.m),false).find(h=>h.point.y<=ceilingY+1e-9);if(!hit)continue;const gap=world.y-hit.point.y;records.push({x:world.x,z:world.z,y:hit.point.y,gap,object:hit.object.name||hit.object.parent?.name||'surface'});if(gap<minGap){minGap=gap;supportY=hit.point.y;}}
   if(!Number.isFinite(minGap))return{stable:false,gap:null,contactCount:0,hull:[],center:center.toArray(),supportY:null};contact=records.filter(v=>v.gap<=minGap+.00018);let h=hull(contact.map(v=>[v.x,v.z]));return{stable:inHull(h,[center.x,center.z]),gap:minGap,contactCount:contact.length,hull:h,center:center.toArray(),supportY,surfaces:[...new Set(contact.map(v=>v.object))]};}
  function begin(pose,reason){return{state:'airborne',pose:{position:pose.position.slice(),quaternion:pose.quaternion.slice(),uuid:pose.uuid},releasePose:{position:pose.position.slice(),quaternion:pose.quaternion.slice(),uuid:pose.uuid},velocity:0,elapsed:0,reason,support:null};}
  function bearing(d,h){const p=d.pose,old=p.position.slice(),prevBottomY=old[1]+.012;let y=old[1]-d.velocity*h-.5*g*h*h;d.velocity+=g*h;d.elapsed+=h;let pose={...p,position:[old[0],y,old[2]]};let s=audit(pose,prevBottomY);if(s.gap!==null&&s.gap<=clear){pose.position[1]+=clear-s.gap;let a=audit(pose,prevBottomY);d.pose=pose;d.velocity=0;d.support=a;d.state=a.stable?'settled':'unstable';return;}d.pose=pose;d.support=s;}
