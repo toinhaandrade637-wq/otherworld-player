@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SAME_SHOT_VISUAL_UV_CANDIDATE",
+  "scope": "Actual browser screenshots of two fixed camera presets, same directly deployed child, same single browser tab navigated sequentially, only tableUV metric query changed; visual comparisons not pixel statistics, performance, physical materials or whole-room acceptance.",
+  "gitCommit": "ab4abc078d22d3f00739993bd6a3366fa52d478b",
+  "gitTree": "1e067105bf3e6518b03f759b54ff53b99ccd5176",
+  "pagesWorkflow": {"id":52930538024,"status":"completed","conclusion":"success"},
+  "httpSha256": {
+    "index.html":"2857db2119f5f99ed216384bdece76be6b85a0e0203355e1477d8329cd10fa3b",
+    "scene-catalog.js":"850d8ca7f440a03c57dbf2f8af28ff737071ff0b03da49f9bca5d56203261ce0",
+    "episodes/ep01/v6/index.html":"cbf0386cafda882c0025b56fc850f9c77c5bd5a86d073ecaf826db98bee5888f",
+    "episodes/ep01/v6/src/world.js":"163ad8a48dec08e8e5c3c478ef691e11f378b2cbd3c0246a465fcafc58a790ca"
+  },
+  "urls": {
+    "A":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r49-20261231",
+    "B":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r49-20261231&tableUV=metric"
+  },
+  "controlled": {
+    "actualFirstFrameBoth":true,
+    "canvasCSSPixelsBoth":[1363,936],
+    "qualityBoth":"standard",
+    "storyTimeSliderBoth":-21,
+    "clockBoth":"未计时",
+    "HUDsBoth":"地板冷开 · 尚未计时 · EP01-01 · 准备 21s · 芯 0/3 · 掌 0/6",
+    "cameraMethod":"Existing native data-cam controls, exact same preset for each pair; panel closed for screenshots; no camera orbit, lighting, gameplay or timeline manipulation.",
+    "lighting":"Same scene defaults and fixed camera group per pair; localSun not enabled for either preset by source. No independent live light-field numerical test.",
+    "lensAndPose":"Default source layout and applyCameraPreset path determine positions, targets, fov and near. Browser selected same preset and identical framing, but no independent numerical GPU pose/light readback."
+  },
+  "pairs": [
+    {
+      "camera":"table",
+      "label":"茶几杯机位",
+      "sourcePosition":[-1.45,0.72,1.05],
+      "sourceTarget":[-0.44,0.42,0.29],
+      "sourceFovDegrees":42,
+      "sourceNearMetres":0.045,
+      "A":"Orange tabletop is intact; front rounded rim presents many vertical streaks/banding, with finely striped or stretched sheen especially on the left-front and center-front curved face. Pedestal exhibits horizontal broad paint bands; black side drum partial at left.",
+      "B":"Same shape and silhouette, front rounded rim sheen much more continuous around curvature and vertical streaks appreciably reduced. A clean horizontal rim highlight and red shading at underside remain; pedestal still has broad horizontal lacquer variation. No observed new crack, hard geometry seam, displaced glass/coaster or broken join. Black drum on extreme left remains intact.",
+      "assessment":"Visible improvement of curved-rim texture; still reads somewhat like smooth synthetic lacquer and does not reach final photoreal material."
+    },
+    {
+      "camera":"window",
+      "label":"窗墙 · 庭院",
+      "sourcePosition":[2.8,1.55,0.9],
+      "sourceTarget":[-8,0.9,-1],
+      "sourceFovDegrees":62,
+      "sourceNearMetres":0.045,
+      "A":"Black side drum beside the orange table has visible unnatural concentric circular bands on its top surface, with a separate thin bright rim and near-black side wall. Orange tabletop has striped directional daylight sheen.",
+      "B":"Concentric rings on black tabletop are replaced by a coherent directional light sheen. Thin rolled rim and dark side wall remain intact; no new visible seam, silhouette break or obvious hue/exposure changes in the surrounding room. Top still appears medium-grey at this reflective angle with diagonal bands, so black enamel realism and bright striping still require review. Orange tabletop still has directional reflection bands.",
+      "assessment":"Visible correction of artificial UV rings; no new obvious visual regression at available resolution. Black side drum is only roughly 94 pixels wide in this fixed wider view, so microscopic side surface and seam evaluation remain limited."
+    }
+  ],
+  "recommendation":"Promote metric UV only as a narrow chart-correctness improvement if paired native geometry invariance passes. Keep work in progress for final material appearance, black coating response, finer side-wall/normal checks, and independently measured GPU frame cost.",
+  "notMeasured":["GPU FPS/frame-time, memory, shader performance or numeric image metrics","exact geometry/normal/UV values from browser","physical roughness validation or exact reference-photo matching","other camera angles and changing light beyond these two presets","full story, route, cat or prop acceptance"],
+  "delivery":"Temporary QA browser tab closed; screenshots were visually inspected within the browser; no public preview or persistent window."
+}

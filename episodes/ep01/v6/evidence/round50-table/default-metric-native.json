@@ -1,0 +1,880 @@
+{
+  "scope": "exact current production table section and source helpers; original generated Canvas texture bytes, actual triangles/normal float arrays and native UV-area Jacobian; no GPU image/perf claim",
+  "sourceSHA": "2ca8dc5b40afc277dd502798d9b5734c0d5d88afe626d665629148f509a374ab",
+  "baseline": [
+    {
+      "name": "orangeTablePaintedSolidTop",
+      "positionNormalHash": "fffbc8b472be00c4dea8439ef4dc256066c55f746be7c0fe4efd88a749b113ad",
+      "triangles": 1344,
+      "vertices": 776,
+      "all": {
+        "n": 1152,
+        "min": 0.1643098934267582,
+        "max": 1.0000007425013522,
+        "low": 384,
+        "over": 0
+      },
+      "vertical": {
+        "n": 192,
+        "min": 0.1643098934267582,
+        "max": 0.16431837226083665,
+        "low": 192,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.44,
+        0.432,
+        0.29,
+        1
+      ],
+      "material": {
+        "name": "ochreTableLacquer",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.53,
+          0.53
+        ],
+        "map": {
+          "sha": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "orangeTablePaintedPedestal",
+      "positionNormalHash": "75b10323883a5439d2b20a2f6ae8377acd2897e475672b708797701a09cb8bf7",
+      "triangles": 1280,
+      "vertices": 729,
+      "all": {
+        "n": 1120,
+        "min": 0.000032705256282120335,
+        "max": 58.892196774832605,
+        "low": 17,
+        "over": 333
+      },
+      "vertical": {
+        "n": 640,
+        "min": 0.9969491966491972,
+        "max": 1.1604361252539641,
+        "low": 0,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.44,
+        0.0149,
+        0.29,
+        1
+      ],
+      "material": {
+        "name": "ochreTableLacquer",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.53,
+          0.53
+        ],
+        "map": {
+          "sha": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "blackSideTableFormedDrum",
+      "positionNormalHash": "0361dfb3cde4a7a9eb45c7e5a4d07a3fee0ae46ddbb7c6f054a03819ae555c14",
+      "triangles": 1152,
+      "vertices": 657,
+      "all": {
+        "n": 1080,
+        "min": 0.007260240637211819,
+        "max": 637.7814317649407,
+        "low": 14,
+        "over": 379
+      },
+      "vertical": {
+        "n": 432,
+        "min": 0.3923999463143344,
+        "max": 153.4406769428427,
+        "low": 1,
+        "over": 142
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.82,
+        0.006,
+        -0.6,
+        1
+      ],
+      "material": {
+        "name": "blackTableSatinEnamel",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.94,
+        "metalness": 0,
+        "normalScale": [
+          0.46,
+          0.46
+        ],
+        "map": {
+          "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "fruitTrayFormedBasin",
+      "positionNormalHash": "308d005a9729533ea2a98d69de8e952ece573e8775c00cf69197b656543181d9",
+      "triangles": 768,
+      "vertices": 455,
+      "all": {
+        "n": 768,
+        "min": 0.5542357478883561,
+        "max": 1.0000793022611882,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.1,
+        0.17,
+        1.55,
+        1
+      ],
+      "material": {
+        "name": "fruitTrayDarkHonedEnamel",
+        "color": [
+          0.6866853124288864,
+          0.6653872982754769,
+          0.6307571363387763
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.46,
+          0.46
+        ],
+        "map": {
+          "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "fruitTrayPedestal",
+      "positionNormalHash": "d220bf3500164eaf0fa34f1e9152c168dff28a67bf8101ab886331593a2d4676",
+      "triangles": 176,
+      "vertices": 268,
+      "all": {
+        "n": 176,
+        "min": 0.9999993870694698,
+        "max": 1.1242174560260663,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 88,
+        "min": 1.0920929119579121,
+        "max": 1.1242174560260663,
+        "low": 0,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.1,
+        0.09,
+        1.55,
+        1
+      ],
+      "material": {
+        "name": "fruitPedestalBlackSatinEnamel",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.46,
+          0.46
+        ],
+        "map": {
+          "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "name": "orangeTablePaintedSolidTop",
+      "positionNormalHash": "fffbc8b472be00c4dea8439ef4dc256066c55f746be7c0fe4efd88a749b113ad",
+      "triangles": 1344,
+      "vertices": 970,
+      "all": {
+        "n": 1152,
+        "min": 0.7924635642100243,
+        "max": 1.0136612235696816,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 192,
+        "min": 1.0013244305032154,
+        "max": 1.0053862856229494,
+        "low": 0,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.44,
+        0.432,
+        0.29,
+        1
+      ],
+      "material": {
+        "name": "ochreTableLacquer",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.53,
+          0.53
+        ],
+        "map": {
+          "sha": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "orangeTablePaintedPedestal",
+      "positionNormalHash": "75b10323883a5439d2b20a2f6ae8377acd2897e475672b708797701a09cb8bf7",
+      "triangles": 1280,
+      "vertices": 891,
+      "all": {
+        "n": 1120,
+        "min": 0.8318514002948311,
+        "max": 1.16367555386911,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 640,
+        "min": 1.0010607143013817,
+        "max": 1.16367555386911,
+        "low": 0,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.44,
+        0.0149,
+        0.29,
+        1
+      ],
+      "material": {
+        "name": "ochreTableLacquer",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.53,
+          0.53
+        ],
+        "map": {
+          "sha": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "blackSideTableFormedDrum",
+      "positionNormalHash": "0361dfb3cde4a7a9eb45c7e5a4d07a3fee0ae46ddbb7c6f054a03819ae555c14",
+      "triangles": 1152,
+      "vertices": 949,
+      "all": {
+        "n": 1080,
+        "min": 0.786030790181792,
+        "max": 1.0564811226780177,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 432,
+        "min": 0.9756088444006609,
+        "max": 1.0564811226780177,
+        "low": 0,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.82,
+        0.006,
+        -0.6,
+        1
+      ],
+      "material": {
+        "name": "blackTableSatinEnamel",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.94,
+        "metalness": 0,
+        "normalScale": [
+          0.46,
+          0.46
+        ],
+        "map": {
+          "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "fruitTrayFormedBasin",
+      "positionNormalHash": "308d005a9729533ea2a98d69de8e952ece573e8775c00cf69197b656543181d9",
+      "triangles": 768,
+      "vertices": 585,
+      "all": {
+        "n": 768,
+        "min": 0.9415452262605053,
+        "max": 1.0000793022611882,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.1,
+        0.17,
+        1.55,
+        1
+      ],
+      "material": {
+        "name": "fruitTrayDarkHonedEnamel",
+        "color": [
+          0.6866853124288864,
+          0.6653872982754769,
+          0.6307571363387763
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.46,
+          0.46
+        ],
+        "map": {
+          "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    },
+    {
+      "name": "fruitTrayPedestal",
+      "positionNormalHash": "d220bf3500164eaf0fa34f1e9152c168dff28a67bf8101ab886331593a2d4676",
+      "triangles": 176,
+      "vertices": 268,
+      "all": {
+        "n": 176,
+        "min": 0.9999993870694698,
+        "max": 1.1242174560260663,
+        "low": 0,
+        "over": 0
+      },
+      "vertical": {
+        "n": 88,
+        "min": 1.0920929119579121,
+        "max": 1.1242174560260663,
+        "low": 0,
+        "over": 0
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.1,
+        0.09,
+        1.55,
+        1
+      ],
+      "material": {
+        "name": "fruitPedestalBlackSatinEnamel",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": [
+          0.46,
+          0.46
+        ],
+        "map": {
+          "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": "srgb"
+        },
+        "normal": {
+          "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            2,
+            2
+          ],
+          "colorSpace": ""
+        },
+        "rough": {
+          "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+          "size": [
+            384,
+            384
+          ],
+          "repeat": [
+            1,
+            1
+          ],
+          "colorSpace": ""
+        }
+      }
+    }
+  ]
+}

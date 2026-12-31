@@ -32,7 +32,8 @@ function run(query){
  }
  return rows;
 }
-const old=run(''),candidate=run('?tableUV=metric');
+const old=run('?tableUV=legacy'),candidate=run(''),explicit=run('?tableUV=metric');
+assert.deepEqual(candidate,explicit,'default is exactly the verified metric geometry, texture and UV chart');
 for(let i=0;i<old.length;i++){
  const x=old[i],y=candidate[i];
  assert.equal(x.positionNormalHash,y.positionNormalHash);assert.equal(x.triangles,y.triangles);assert.deepEqual(x.matrix,y.matrix);assert.deepEqual(x.material,y.material);

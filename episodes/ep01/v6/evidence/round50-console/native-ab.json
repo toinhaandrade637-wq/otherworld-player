@@ -1,0 +1,1365 @@
+{
+  "scope": "actual production cabinet-wall section, true source helpers, actual ray hits and triangle-vs-speaker collision, native only; no WebGL",
+  "sourceSHA": "5961701a47082fa3776990780da04f8ebf6228f4d6a2ea972493d1079ae464db",
+  "baselineSourceSHA": "163ad8a48dec08e8e5c3c478ef691e11f378b2cbd3c0246a465fcafc58a790ca",
+  "actualOriginalDefaultEqualsCandidateDefault": true,
+  "baseline": {
+    "query": "",
+    "unaffectedHash": "c3fa049267ffd0896139c51f02e1019245391291785e1d52df6862f72425048c",
+    "unaffectedCount": 84,
+    "top": [
+      [
+        -5.699999904632568,
+        0.5574999999254941,
+        -4.492500001192093
+      ],
+      [
+        3.9999999046325683,
+        0.5925000000745058,
+        -4.0574999988079075
+      ]
+    ],
+    "speakers": [
+      {
+        "support": {
+          "gap": -0.005499985769391036,
+          "boundsGap": -0.005499985769391036
+        },
+        "grilleGap": 2.4661428454919587e-09,
+        "driverGaps": [
+          0.0009999997578553632,
+          0.0009999997578553632
+        ]
+      },
+      {
+        "support": {
+          "gap": -0.005499985769391036,
+          "boundsGap": -0.005499985769391036
+        },
+        "grilleGap": 2.4661428454919587e-09,
+        "driverGaps": [
+          0.0009999997578553632,
+          0.0009999997578553632
+        ]
+      }
+    ],
+    "knobs": [
+      {
+        "gap": 0.002499999787658247
+      },
+      {
+        "gap": 0.002499999787658247
+      },
+      {
+        "gap": 0.002499999787658247
+      },
+      {
+        "gap": 0.002499999787658247
+      }
+    ],
+    "neighbors": [
+      {
+        "i": 1,
+        "gap": 0.1599999964237213
+      },
+      {
+        "i": 2,
+        "gap": 0.20999999970197658
+      },
+      {
+        "i": 3,
+        "gap": 0.3699999967217442
+      },
+      {
+        "i": 4,
+        "gap": 0.07999999254941947
+      },
+      {
+        "i": 5,
+        "gap": 1.4199999913573267
+      },
+      {
+        "i": 6,
+        "gap": 0.12999999552965158
+      },
+      {
+        "i": 7,
+        "gap": 1.0600000062584876
+      },
+      {
+        "i": 8,
+        "gap": 0.38000000625848773
+      },
+      {
+        "i": 9,
+        "gap": 1.0200000062584877
+      },
+      {
+        "i": 10,
+        "gap": 0.19000000625848745
+      },
+      {
+        "i": 11,
+        "gap": 0.2499999955296519
+      }
+    ],
+    "vessels": [
+      {
+        "i": 0,
+        "p": [
+          -4.85,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505797,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          0.2100000029802329,
+          8.230000002980232
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 13218442,
+        "outerRadius": 0.14,
+        "outerProfileSHA": "3b7eb044701129070785146bcb9b5dfaf843fec89c276aadb1531113267cd218",
+        "heightM": 0.23999999463558197,
+        "baseY": 0.585
+      },
+      {
+        "i": 1,
+        "p": [
+          -4.35,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505797,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          0.6500000005960471,
+          7.670000000596046
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 14202800,
+        "outerRadius": 0.2,
+        "outerProfileSHA": "58b6a5c66120d5a7a2cb3fd7644bcc513b1dbc7d81702bce67413eb48e23d612",
+        "heightM": 0.3400000035762787,
+        "baseY": 0.585
+      },
+      {
+        "i": 2,
+        "p": [
+          -3.82,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505908,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          1.2600000062584882,
+          7.220000006258488
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 9062970,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "0244cd952f8d80d9d444bfa2aa880a192da5b2c93d25ac910bddb310a5d05ad4",
+        "heightM": 0.1599999964237213,
+        "baseY": 0.585
+      },
+      {
+        "i": 3,
+        "p": [
+          -3.18,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505797,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          1.8699999976158144,
+          6.5499999976158145
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 14865072,
+        "outerRadius": 0.15,
+        "outerProfileSHA": "d363daf04718461b15f70a828590ba8f6a0c4cde506fb2e100d84360645aa514",
+        "heightM": 0.2800000011920929,
+        "baseY": 0.585
+      },
+      {
+        "i": 4,
+        "p": [
+          -2.85,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505797,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          2.250000002086163,
+          6.270000002086163
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 11553338,
+        "outerRadius": 0.1,
+        "outerProfileSHA": "6eb90079641707e00749ebe83dfa4b9e596ffde438d6ff0182247b11b7455c04",
+        "heightM": 0.14000000059604645,
+        "baseY": 0.585
+      },
+      {
+        "i": 5,
+        "p": [
+          -1.15,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505797,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          3.8699999964237217,
+          4.489999996423721
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 10115650,
+        "outerRadius": 0.18,
+        "outerProfileSHA": "3067da3b547b9327f8d9311f17f43867648796489335ae83fc11dfeb3baee74b",
+        "heightM": 0.30000001192092896,
+        "baseY": 0.585
+      },
+      {
+        "i": 6,
+        "p": [
+          -0.72,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505908,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          4.360000006258488,
+          4.120000006258488
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 14932418,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "0244cd952f8d80d9d444bfa2aa880a192da5b2c93d25ac910bddb310a5d05ad4",
+        "heightM": 0.1599999964237213,
+        "baseY": 0.585
+      },
+      {
+        "i": 7,
+        "p": [
+          0.62,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505908,
+            -0.007500000074505686
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          5.660000007152558,
+          2.7400000071525574
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 14271388,
+        "outerRadius": 0.16,
+        "outerProfileSHA": "4435dc321b18dfbc0ffe472160ae758a4e20d9a8808de5616ecb71cd0e043605",
+        "heightM": 0.25999999046325684,
+        "baseY": 0.585
+      },
+      {
+        "i": 8,
+        "p": [
+          1.28,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505908,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          6.360000006258488,
+          2.120000006258488
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 11881014,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "e62411dc6a4f7d9a9963a2201e23a76217956e6241dafc7b9e3997829cac4195",
+        "heightM": 0.18000000715255737,
+        "baseY": 0.585
+      },
+      {
+        "i": 9,
+        "p": [
+          2.58,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505908,
+            -0.007500000074505686
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          7.620000007152558,
+          0.7800000071525575
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 13284492,
+        "outerRadius": 0.16,
+        "outerProfileSHA": "05cd99a53e524e9185d6ebb26bfe0d1efd197dcd80ae567e63bd08e0e9503cce",
+        "heightM": 0.30000001192092896,
+        "baseY": 0.585
+      },
+      {
+        "i": 10,
+        "p": [
+          3.05,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505908,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          8.130000006258488,
+          0.35000000625848804
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 20,
+        "material": 14734522,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "f68636c0cae7a29c32a6519b18977aa4a3c38e6c13b808c7497a7243416abc83",
+        "heightM": 0.20000000298023224,
+        "baseY": 0.585
+      },
+      {
+        "i": 11,
+        "p": [
+          3.6,
+          0.585,
+          -4.24
+        ],
+        "topology": {
+          "welded": 120,
+          "faces": 200,
+          "boundary": 40,
+          "nonManifold": 40,
+          "orientationErrors": 40,
+          "rawTriangles": 200
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 24,
+          "gap": [
+            -0.007500000074505797,
+            -0.007500000074505797
+          ]
+        },
+        "closedCenterBoth": false,
+        "baseThickness": null,
+        "innerWallSamples": 36,
+        "innerWallHits": 0,
+        "wallThickness": null,
+        "clear": [
+          8.619999996423722,
+          0
+        ],
+        "collisions": [
+          0,
+          74
+        ],
+        "segments": 20,
+        "material": 9394748,
+        "outerRadius": 0.18,
+        "outerProfileSHA": "c3dd297b2f604a471a4c4046da7d051983e6a477698a0cd66cb64a7b51e75bb2",
+        "heightM": 0.3400000035762787,
+        "baseY": 0.585
+      }
+    ],
+    "vesselDraws": 12,
+    "vesselTriangles": 2400,
+    "tabletopBooks": {
+      "n": 7,
+      "centerGapRange": [
+        -0.01000000014901159,
+        0.00099999985098842
+      ],
+      "footprintRequested": 175,
+      "footprintHits": 175,
+      "footprintGapRange": [
+        -0.01000000014901159,
+        0.00099999985098842
+      ]
+    },
+    "uprightShelfBooks": {
+      "n": 30,
+      "centerGapRange": [
+        0.0009999977946281713,
+        0.0010000032782555013
+      ],
+      "footprintRequested": 750,
+      "footprintHits": 750,
+      "footprintGapRange": [
+        0.0009999977946281713,
+        0.0010000032782555013
+      ]
+    },
+    "lowerShelfBooks": {
+      "n": 18,
+      "centerGapRange": [
+        7.748601482671091e-10,
+        0.0075000003129243875
+      ],
+      "footprintRequested": 450,
+      "footprintHits": 450,
+      "footprintGapRange": [
+        7.748601482671091e-10,
+        0.0075000003129243875
+      ]
+    }
+  },
+  "candidate": {
+    "query": "?consoleProps=physical",
+    "unaffectedHash": "c3fa049267ffd0896139c51f02e1019245391291785e1d52df6862f72425048c",
+    "unaffectedCount": 84,
+    "top": [
+      [
+        -5.699999904632568,
+        0.5574999999254941,
+        -4.492500001192093
+      ],
+      [
+        3.9999999046325683,
+        0.5925000000745058,
+        -4.0574999988079075
+      ]
+    ],
+    "speakers": [
+      {
+        "support": {
+          "gap": 1.4230608913479159e-08,
+          "boundsGap": 1.4230608913479159e-08
+        },
+        "grilleGap": 2.4661428454919587e-09,
+        "driverGaps": [
+          -0.00020000024214450463,
+          -0.00020000024214450463
+        ]
+      },
+      {
+        "support": {
+          "gap": 1.4230608913479159e-08,
+          "boundsGap": 1.4230608913479159e-08
+        },
+        "grilleGap": 2.4661428454919587e-09,
+        "driverGaps": [
+          -0.00020000024214450463,
+          -0.00020000024214450463
+        ]
+      }
+    ],
+    "knobs": [
+      {
+        "gap": -0.00030000021234233287
+      },
+      {
+        "gap": -0.00030000021234233287
+      },
+      {
+        "gap": -0.00030000021234233287
+      },
+      {
+        "gap": -0.00030000021234233287
+      }
+    ],
+    "neighbors": [
+      {
+        "i": 1,
+        "gap": 0.1599999964237213
+      },
+      {
+        "i": 2,
+        "gap": 0.20999999970197658
+      },
+      {
+        "i": 3,
+        "gap": 0.3699999967217442
+      },
+      {
+        "i": 4,
+        "gap": 0.07999999254941947
+      },
+      {
+        "i": 5,
+        "gap": 1.4199999913573267
+      },
+      {
+        "i": 6,
+        "gap": 0.12999999552965158
+      },
+      {
+        "i": 7,
+        "gap": 1.0600000062584876
+      },
+      {
+        "i": 8,
+        "gap": 0.38000000625848773
+      },
+      {
+        "i": 9,
+        "gap": 1.0200000062584877
+      },
+      {
+        "i": 10,
+        "gap": 0.16000000625848765
+      },
+      {
+        "i": 11,
+        "gap": 0.009999995529651695
+      }
+    ],
+    "vessels": [
+      {
+        "i": 0,
+        "p": [
+          -4.85,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450584593726717e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486396712146919,
+          0.009163309345515881
+        ],
+        "clear": [
+          0.2100000029802329,
+          8.230000002980232
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 13218442,
+        "outerRadius": 0.14,
+        "outerProfileSHA": "3b7eb044701129070785146bcb9b5dfaf843fec89c276aadb1531113267cd218",
+        "heightM": 0.23999999463558197,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 1,
+        "p": [
+          -4.35,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450584593726717e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486398631312977,
+          0.009305870438821823
+        ],
+        "clear": [
+          0.6500000005960471,
+          7.670000000596046
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 14202800,
+        "outerRadius": 0.2,
+        "outerProfileSHA": "58b6a5c66120d5a7a2cb3fd7644bcc513b1dbc7d81702bce67413eb48e23d612",
+        "heightM": 0.3400000035762787,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 2,
+        "p": [
+          -3.82,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154175,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004306943692462275,
+          0.01007495385448241
+        ],
+        "clear": [
+          1.2600000062584882,
+          7.220000006258488
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 9062970,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "0244cd952f8d80d9d444bfa2aa880a192da5b2c93d25ac910bddb310a5d05ad4",
+        "heightM": 0.1599999964237213,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 3,
+        "p": [
+          -3.18,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450584593726717e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486396678283789,
+          0.00882861181394939
+        ],
+        "clear": [
+          1.8699999976158144,
+          6.5499999976158145
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 14865072,
+        "outerRadius": 0.15,
+        "outerProfileSHA": "d363daf04718461b15f70a828590ba8f6a0c4cde506fb2e100d84360645aa514",
+        "heightM": 0.2800000011920929,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 4,
+        "p": [
+          -2.85,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450584593726717e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.0037685743649578246,
+          0.009154917001992011
+        ],
+        "clear": [
+          2.250000002086163,
+          6.270000002086163
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 11553338,
+        "outerRadius": 0.1,
+        "outerProfileSHA": "6eb90079641707e00749ebe83dfa4b9e596ffde438d6ff0182247b11b7455c04",
+        "heightM": 0.14000000059604645,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 5,
+        "p": [
+          -1.15,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486398405284066,
+          0.009369005534489546
+        ],
+        "clear": [
+          3.8699999964237217,
+          4.489999996423721
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 10115650,
+        "outerRadius": 0.18,
+        "outerProfileSHA": "3067da3b547b9327f8d9311f17f43867648796489335ae83fc11dfeb3baee74b",
+        "heightM": 0.30000001192092896,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 6,
+        "p": [
+          -0.72,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154175,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004306943692462494,
+          0.010074953854482266
+        ],
+        "clear": [
+          4.360000006258488,
+          4.120000006258488
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 14932418,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "0244cd952f8d80d9d444bfa2aa880a192da5b2c93d25ac910bddb310a5d05ad4",
+        "heightM": 0.1599999964237213,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 7,
+        "p": [
+          0.62,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154175,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486396519055476,
+          0.009448672719081019
+        ],
+        "clear": [
+          5.660000007152558,
+          2.7400000071525574
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 14271388,
+        "outerRadius": 0.16,
+        "outerProfileSHA": "4435dc321b18dfbc0ffe472160ae758a4e20d9a8808de5616ecb71cd0e043605",
+        "heightM": 0.25999999046325684,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 8,
+        "p": [
+          1.28,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486398586762103,
+          0.009689018557784881
+        ],
+        "clear": [
+          6.360000006258488,
+          2.120000006258488
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 11881014,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "e62411dc6a4f7d9a9963a2201e23a76217956e6241dafc7b9e3997829cac4195",
+        "heightM": 0.18000000715255737,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 9,
+        "p": [
+          2.58,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154175,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486396779539132,
+          0.008827466472449533
+        ],
+        "clear": [
+          7.620000007152558,
+          0.7800000071525575
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 13284492,
+        "outerRadius": 0.16,
+        "outerProfileSHA": "05cd99a53e524e9185d6ebb26bfe0d1efd197dcd80ae567e63bd08e0e9503cce",
+        "heightM": 0.30000001192092896,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 10,
+        "p": [
+          3.02,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.004486398579277356,
+          0.009221466543362755
+        ],
+        "clear": [
+          8.100000006258488,
+          0.38000000625848784
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 14734522,
+        "outerRadius": 0.12,
+        "outerProfileSHA": "f68636c0cae7a29c32a6519b18977aa4a3c38e6c13b808c7497a7243416abc83",
+        "heightM": 0.20000000298023224,
+        "baseY": 0.5924999999999999
+      },
+      {
+        "i": 11,
+        "p": [
+          3.33,
+          0.5924999999999999,
+          -4.24
+        ],
+        "topology": {
+          "welded": 402,
+          "faces": 800,
+          "boundary": 0,
+          "nonManifold": 0,
+          "orientationErrors": 0,
+          "rawTriangles": 880
+        },
+        "baseSupport": {
+          "requested": 25,
+          "hit": 25,
+          "gap": [
+            -7.450595695956963e-11,
+            -7.450584593726717e-11
+          ]
+        },
+        "closedCenterBoth": true,
+        "baseThickness": 0.006000000052154064,
+        "innerWallSamples": 36,
+        "innerWallHits": 36,
+        "wallThickness": [
+          0.00448639840528392,
+          0.008824797766195153
+        ],
+        "clear": [
+          8.349999996423723,
+          0.009999996423721402
+        ],
+        "collisions": [
+          0,
+          0
+        ],
+        "segments": 40,
+        "material": 9394748,
+        "outerRadius": 0.18,
+        "outerProfileSHA": "c3dd297b2f604a471a4c4046da7d051983e6a477698a0cd66cb64a7b51e75bb2",
+        "heightM": 0.3400000035762787,
+        "baseY": 0.5924999999999999
+      }
+    ],
+    "vesselDraws": 12,
+    "vesselTriangles": 10560,
+    "tabletopBooks": {
+      "n": 7,
+      "centerGapRange": [
+        -1.490118028968368e-10,
+        -1.490114698299294e-10
+      ],
+      "footprintRequested": 175,
+      "footprintHits": 175,
+      "footprintGapRange": [
+        -1.490118028968368e-10,
+        -1.490114698299294e-10
+      ]
+    },
+    "uprightShelfBooks": {
+      "n": 30,
+      "centerGapRange": [
+        -2.2053718296000113e-09,
+        3.2782555003940672e-09
+      ],
+      "footprintRequested": 750,
+      "footprintHits": 750,
+      "footprintGapRange": [
+        -2.2053718296000113e-09,
+        3.2782555003940672e-09
+      ]
+    },
+    "lowerShelfBooks": {
+      "n": 18,
+      "centerGapRange": [
+        3.129243808519533e-10,
+        7.74860592356319e-10
+      ],
+      "footprintRequested": 450,
+      "footprintHits": 450,
+      "footprintGapRange": [
+        3.129243808519533e-10,
+        7.74860592356319e-10
+      ]
+    }
+  },
+  "integratedSourceSHA": "2ca8dc5b40afc277dd502798d9b5734c0d5d88afe626d665629148f509a374ab",
+  "integratedNativeExit0": true,
+  "integratedConsoleCommonFieldsAndVesselValuesEqual": true
+}

@@ -890,7 +890,7 @@
       function tableFinishUV(o,flat=false){
         const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,maxR=Array.from({length:P.count},(_,i)=>Math.hypot(P.getX(i),P.getZ(i))).reduce((a,b)=>Math.max(a,b),0);
         const turns=Math.max(1,Math.round(2*PI*maxR/.24));
-        if(g.type==='LatheGeometry'&&g.index&&new URLSearchParams(globalThis.location?.search||'').get('tableUV')==='metric'){
+        if(g.type==='LatheGeometry'&&g.index&&new URLSearchParams(globalThis.location?.search||'').get('tableUV')!=='legacy'){
           const profile=g.parameters.points,len=profile.length,arc=[0];
           for(let j=1;j<len;j++)arc.push(arc[j-1]+Math.hypot(profile[j].x-profile[j-1].x,profile[j].y-profile[j-1].y));
           // Duplicate only chart boundary vertices; the original triangle
@@ -1643,10 +1643,11 @@
     {
       const con = ob('console');
       const ccx = (con.x0 + con.x1) / 2, cw = con.x1 - con.x0;
+      const physicalConsole=new URLSearchParams(globalThis.location?.search||'').get('consoleProps')==='physical';
       const cabinetry=archWood.clone();cabinetry.color.setHex(0xa27b59);
       const darkWood=M(0x3a281c,.83);
       // Open shelves at sides, centre flush sliding doors, continuous framed top.
-      const z=-4.275,dep=.435,yFloor=.09,carcH=.47,cTop=.575;
+      const z=-4.275,dep=.435,yFloor=.09,carcH=.47,cTop=.575,topSurface=cTop+.035/2,lowerSurface=yFloor+.035/2;
       box(cw-.09,.07,.345,darkWood,ccx,.04,z-.029).name='consoleInsetPlinth';
       box(cw,.035,dep,archWood,ccx,yFloor,z).name='consoleLowerPanel';
       box(cw,.035,dep,archWood,ccx,cTop,z).name='consoleTop';
@@ -1657,16 +1658,18 @@
         if(i>=3&&i<=6){
           const m=cabinetry.clone();m.color.multiplyScalar(.92+(i%3)*.04);
           box(bw-.041,.435,.024,m,x,.328,-4.063).name='consoleWoodDoor';
-          cyl(.011,.011,.007,darkWood,x+bw*.40,.35,-4.045,14).rotation.x=PI/2;
+          // A real door pull bears on the leaf face; 0.3mm seat allowance.
+          cyl(.011,.011,.007,darkWood,x+bw*.40,.35,physicalConsole?-4.063+.024/2+.007/2-.0003:-4.045,14).rotation.x=PI/2;
         }else{
           box(bw-.032,.022,dep-.035,archWood,x,.311,z-.004);
-          for(let k=0;k<5;k++){let h=.14+(k*7%5)*.012;box(.027,h,.13,M([0xbcafa0,0x745f4c,0x555046][k%3],.86),x-.32+k*.034,.323+h/2,z+.035,(k%3-1)*.025);}
-          for(let k=0;k<3;k++)box(.27,.018,.16,M([0xa69e8e,0x606453,0xb8a27d][k],.9),x+.22,.124+k*.018,z+.052,.025*k);
+          for(let k=0;k<5;k++){let h=.14+(k*7%5)*.012;box(.027,h,.13,M([0xbcafa0,0x745f4c,0x555046][k%3],.86),x-.32+k*.034,(physicalConsole ? .311+.022/2 : .323)+h/2,z+.035,(k%3-1)*.025);}
+          for(let k=0;k<3;k++)box(.27,.018,.16,M([0xa69e8e,0x606453,0xb8a27d][k],.9),x+.22,(physicalConsole ? lowerSurface+.018/2 : .124)+k*.018,z+.052,.025*k);
         }
       }
       // Two actual speaker cases sit within the cabinet footprint, not on the walking path.
-      for(let x of [con.x0+.34,con.x1-.32]){box(.32,.53,.24,archWood,x,.852,-4.32);box(.27,.46,.014,M(0x292827,.96),x,.852,-4.193);
-        for(let yy of [.77,.95]){cyl(.066,.066,.006,M(0x282525,.88),x,yy,-4.182,30).rotation.x=PI/2;}
+      const speakerSeat=physicalConsole?topSurface-(.852-.53/2):0;
+      for(let x of [con.x0+.34,con.x1-.32]){box(.32,.53,.24,archWood,x,.852+speakerSeat,-4.32);box(.27,.46,.014,M(0x292827,.96),x,.852+speakerSeat,-4.193);
+        for(let yy of [.77,.95]){cyl(.066,.066,.006,M(0x282525,.88),x,yy+speakerSeat,physicalConsole?-4.193+.014/2+.006/2-.0002:-4.182,30).rotation.x=PI/2;}
       }
 
 
@@ -1703,12 +1706,33 @@
         [-0.72, 0.12, 0.16, 0xe3d9c2], [0.62, 0.16, 0.26, 0xd9c39c], [1.28, 0.12, 0.18, 0xb54a36],
         [2.58, 0.16, 0.30, 0xcab48c], [3.05, 0.12, 0.20, 0xe0d4ba], [3.60, 0.18, 0.34, 0x8f5a3c]
       ];
+      if(physicalConsole){
+        // Preserve the original decorated order and resolve only the two
+        // end vessels which would otherwise intersect the actual right case.
+        // Their full widest radii keep a 10mm dry clearance from each other
+        // and from the 320mm-wide speaker, without moving the speaker.
+        const last=deco[deco.length-1],prev=deco[deco.length-2],speakerLeft=con.x1-.32-.32/2;
+        last[0]=Math.min(last[0],speakerLeft-last[1]-.010);
+        prev[0]=Math.min(prev[0],last[0]-last[1]-prev[1]-.010);
+      }
       for (const [x, r, h, col] of deco) {
-        lathe([[0.001, 0], [r * 0.6, 0], [r, h * 0.28], [r * 0.9, h * 0.72], [r * 0.55, h * 0.94], [r * 0.6, h]], M(col, 0.6, 0, { envMapIntensity: 0.4 }), x, 0.585, -4.24, 20);
+        const exterior=[[0.001,0],[r*.6,0],[r,h*.28],[r*.9,h*.72],[r*.55,h*.94],[r*.6,h]];
+        let profile=exterior,seat=.585,segments=20;
+        if(physicalConsole){
+          // Real ceramic wall and closed floor. The entire exterior
+          // diameter/height profile remains; turn the same profile back from
+          // its open rim to the inner floor instead of an invisible backside.
+          // 40 segments include every original angular landmark.
+          const wall=Math.min(.0045,h*.027),floor=Math.min(.006,h*.045);
+          profile=[[0,0],...exterior.slice(1),[r*.6-wall,h],[r*.55-wall,h*.94],[r*.9-wall,h*.72],[r-wall,h*.28],[r*.6-wall,floor],[0,floor]];
+          seat=topSurface;segments=40;
+        }
+        lathe(profile, M(col, 0.6, 0, { envMapIntensity: 0.4 }), x, seat, -4.24, segments);
       }
       // 一摞书
-      for (let i = 0; i < 4; i++) box(0.26, 0.035, 0.19, M([0x7a3b2c, 0xd9c9a8, 0x3f5a6a, 0xb08a4a][i], 0.85), -2.02 + (i % 2) * 0.02, 0.60 + i * 0.036, -4.25, (i - 1.5) * 0.12);
-      for (let i = 0; i < 3; i++) box(0.24, 0.035, 0.18, M([0xd9c9a8, 0x7a3b2c, 0x3f5a6a][i], 0.85), 2.18, 0.60 + i * 0.036, -4.25, (i - 1) * 0.1);
+      const bookStackY=physicalConsole?topSurface+.035/2:.60,bookStackStep=physicalConsole ? .035 : .036;
+      for (let i = 0; i < 4; i++) box(0.26, 0.035, 0.19, M([0x7a3b2c, 0xd9c9a8, 0x3f5a6a, 0xb08a4a][i], 0.85), -2.02 + (i % 2) * 0.02, bookStackY + i * bookStackStep, -4.25, (i - 1.5) * 0.12);
+      for (let i = 0; i < 3; i++) box(0.24, 0.035, 0.18, M([0xd9c9a8, 0x7a3b2c, 0x3f5a6a][i], 0.85), 2.18, bookStackY + i * bookStackStep, -4.25, (i - 1) * 0.1);
 
       // Floor lamp from the east-wall reference: weighted base, aged brass
       // stem, and actual lampshade with rolled linen hem.
