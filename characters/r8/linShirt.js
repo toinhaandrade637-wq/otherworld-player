@@ -44,10 +44,13 @@ const rise=(x,y,z)=>{
 }
 function anatomy(c,b){
  const rows=[
-  [.31,.146,.116,.101,-.006],[.395,.158,.116,.105,-.005],[.449,.152,.11,.101,-.009],
-  [.475,.137,.099,.095,-.012],[.501,.094,.084,.085,-.014],[.518,.067,.071,.074,-.014],
-  [.542,.057,.061,.069,-.011],[.573,.054,.056,.065,-.005],[.595,.055,.057,.065,.001],
-  [.619,.056,.06,.07,.004],[.652,.061,.072,.068,.006]
+  // Bring the upper anterior neck a few millimetres toward the submandibular
+  // plane. A small, graded shift closes the visible jaw-to-neck gap while
+  // preserving the original collar perimeter and lower shoulder pattern.
+  [.31,.146,.122,.107,-.006],[.395,.158,.122,.111,-.005],[.449,.152,.116,.107,-.009],
+  [.475,.137,.105,.101,-.012],[.501,.094,.090,.091,-.014],[.518,.067,.077,.080,-.014],
+  [.542,.057,.067,.075,-.011],[.573,.054,.062,.071,-.005],[.595,.055,.063,.071,.001],
+  [.619,.056,.066,.076,.004],[.652,.061,.078,.074,.006]
  ]
  // Keep the neck in the same calibrated skin family as the face. The former
  // dark mix made the jaw-to-neck join read as a hard triangular seam in side
