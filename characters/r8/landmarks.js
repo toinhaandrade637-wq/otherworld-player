@@ -11,7 +11,7 @@ const sideRows = [
   // forced an abrupt chin-to-neck return. Keep the nose tip rounded while
   // bringing the vermilion and pogonion back onto the measured facial arc.
   {radix:[88.1,36.3],pronasale:[102.0,39],subnasale:[94.2,31.8],upperLip:[93.0,28.7],lowerLip:[92.0,25.4],labiomental:[85.5,20.2],pogonion:[88.5,18]},
-  {radix:[89.6,34.1],pronasale:[101.8,37],subnasale:[94.8,30.9],upperLip:[92.7,28.3],lowerLip:[91,25.5],labiomental:[83.8,20.5],pogonion:[86,18.4]},
+  {radix:[89.6,34.1],pronasale:[98.9,37],subnasale:[94.1,30.9],upperLip:[92.4,28.3],lowerLip:[91.2,25.5],labiomental:[84.8,20.5],pogonion:[87.2,18.4]},
   {radix:[89.1,32.85],pronasale:[104.8,37],subnasale:[94,30.2],upperLip:[93.2,27.4],lowerLip:[91.2,24.7],labiomental:[82,19.5],pogonion:[83.8,17.8]},
   {radix:[89,36],pronasale:[105.8,39],subnasale:[94.7,32],upperLip:[94.1,29],lowerLip:[92,26],labiomental:[83.4,20.7],pogonion:[85,18.5]},
   {radix:[90.1,36.35],pronasale:[108,40],subnasale:[96,33],upperLip:[95,29.8],lowerLip:[93,26.2],labiomental:[84,20.8],pogonion:[86,18.5]},
