@@ -884,7 +884,7 @@ const shoreEntities=[];
 // CC0 surfaces requested when station 2 is built; no global prefetch or
 // runtime external service. Texture identities remain stable after loading,
 // so a cached low-power material cannot continue drawing the empty map.
-function capturedV45(kind){
+function capturedV45(kind){if(ctx.renderer?.isSoftware38)return null;
  if(!globalThis.document||typeof Image==='undefined')return null;
  const key='v45Captured:'+kind;if(cache[key])return cache[key];
  let state={kind,ready:{value:0},reliefReady:{value:0},loaded:[],errors:[]};
@@ -908,7 +908,7 @@ function capturedV45(kind){
 // fetch or redistribution of Megascans source assets. The two CC0 captures
 // are physically sampled at 20 m and 2 m; their own AO/roughness/displacement
 // channels control crevice response rather than decoratively painted shadows.
-function capturedV46(){
+function capturedV46(){if(ctx.renderer?.isSoftware38)return null;
  if(!globalThis.document||typeof Image==='undefined')return null;
  const key='v46S1Captured';if(cache[key])return cache[key];
  const state={loaded:[],errors:[],ready:{value:0},reliefReady:{value:0}};const reliefJobs=[];
@@ -994,7 +994,7 @@ function cottageContactGL45(){
  return 'float nearWall=999.;'+village2.map(([x,z,w,d])=>'nearWall=min(nearWall,length(max(abs(gp-vec2('+x.toFixed(4)+','+z.toFixed(4)+'))-vec2('+(w*.5).toFixed(4)+','+(d*.5).toFixed(4)+'),vec2(0.))));').join('')+'float contact45=(1.-smoothstep(.07,1.10,nearWall));';
 }
 
-function tex(kind){if(!globalThis.document)return null;const c=document.createElement('canvas'),N=kind==='rock'?256:128;c.width=c.height=N;const x=c.getContext('2d');if(!x)return null;let im=x.createImageData(N,N),a=im.data,n=2194;const r=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(i+j*N)*4,v=205+r()*27+17*Math.sin(i*.12+j*.21)*Math.sin(j*.063);if(kind==='rock'){let p=noise2(i*.057,j*.057),q=noise2(i*.155,j*.195),s=noise2(i*.45,j*.49);v=178+p*55+(q-.5)*48+(s-.5)*33+r()*13;let fault=Math.abs(noise2(i*.078+j*.023,j*.135)-.48);if(fault<.038)v-=20*(1-fault/.038);}if(kind==='wood'){v+=11*Math.sin(i*2.1)+8*Math.sin(i*.71);if(i%21<2)v-=38;}if(kind==='stone'){let row=Math.floor(j/22);if(j%22<2||((i+(row%2)*15)%31)<2)v-=32;else v+=Math.sin(row*11.9+Math.floor(i/31)*4.7)*10;}if(kind==='metal'){if((Math.floor(i/7)*31+Math.floor(j/9)*17)%29===1)v-=24;v+=5*Math.sin(i*.8);}if(kind==='roof'&&j%17<2)v-=35;a[k]=a[k+1]=a[k+2]=cl(v,0,255);a[k+3]=255;}x.putImageData(im,0,0);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;}
+function tex(kind){if(ctx.renderer?.isSoftware38)return null;if(!globalThis.document)return null;const c=document.createElement('canvas'),N=kind==='rock'?256:128;c.width=c.height=N;const x=c.getContext('2d');if(!x)return null;let im=x.createImageData(N,N),a=im.data,n=2194;const r=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(i+j*N)*4,v=205+r()*27+17*Math.sin(i*.12+j*.21)*Math.sin(j*.063);if(kind==='rock'){let p=noise2(i*.057,j*.057),q=noise2(i*.155,j*.195),s=noise2(i*.45,j*.49);v=178+p*55+(q-.5)*48+(s-.5)*33+r()*13;let fault=Math.abs(noise2(i*.078+j*.023,j*.135)-.48);if(fault<.038)v-=20*(1-fault/.038);}if(kind==='wood'){v+=11*Math.sin(i*2.1)+8*Math.sin(i*.71);if(i%21<2)v-=38;}if(kind==='stone'){let row=Math.floor(j/22);if(j%22<2||((i+(row%2)*15)%31)<2)v-=32;else v+=Math.sin(row*11.9+Math.floor(i/31)*4.7)*10;}if(kind==='metal'){if((Math.floor(i/7)*31+Math.floor(j/9)*17)%29===1)v-=24;v+=5*Math.sin(i*.8);}if(kind==='roof'&&j%17<2)v-=35;a[k]=a[k+1]=a[k+2]=cl(v,0,255);a[k+3]=255;}x.putImageData(im,0,0);let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;}
 function M(n,col,type,rough=.9,metal=0){if(cache[n])return cache[n];let map=type?(cache['tex:'+type]||(cache['tex:'+type]=tex(type))):null;let p={color:col,roughness:rough,metalness:metal};if(map)p.map=map;return cache[n]=new T.MeshStandardMaterial(p);}
 const m={stone:M('stone',0x778785,'stone'),rock:M('rock',0x4b5351),basalt:M('basalt',0x384544),lighter:M('lighter',0x747d73),wet:M('wet',0x687b7c,'stone',.55,.04),concrete:M('concrete',0x8e9691,'stone'),wood:M('wood',0x9a8d76,'wood'),darkwood:M('darkwood',0x6b6a59,'wood'),lightwood:M('lightwood',0xb3a286,'wood'),plaster:M('plaster',0xc6cec2,'stone'),roof:M('roof',0x536366,'roof'),rustRoof:M('rustRoof',0x875f50,'roof'),iron:M('iron',0x819a9b,'metal',.67,.20),steel:M('steel',0xa7b4b6,'metal',.62,.25),rust:M('rust',0x825e4b,'metal',.87,.12),black:M('black',0x1d2c2b),glass:M('glass',0x6d8284,null,.22,.15),frame:M('frame',0x87948b,'wood'),lit:M('lit',0xbca473,null,.57),red:M('red',0xa24f42,'metal',.66,.24),rope:M('rope',0xaba184,'wood'),warm:M('warm',0xe2d2a4),rubber:M('rubber',0x263131)};
 let suppressInstances=false,factoryFlow=null,cargoDemo=null,netWashDemo=null,netWashParams=null;
@@ -1255,7 +1255,7 @@ function rock(x,y,z,a,b,c,mat=m.rock){inst(rocks[Math.floor(R()*rocks.length)],m
 // V2 terrain: independent broad terrain masses and working waterfronts; not a row of miniature conical mountains.
 const {seg,rings,pos,basePos,colors,uv,idx,v41Refined,v41RefinementReport}=ctx.takeTerrain48?.(s,face)||field48.compute();
 yield;
-let tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(pos,3));tg.setAttribute('color',new T.Float32BufferAttribute(colors,3));tg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));tg.setIndex(idx);tg.computeVertexNormals();let gt=cache.__groundTex||(cache.__groundTex=tex('rock'));let gKey=s===1?'__heroGroundV3':s===3?'__netCoastV9':s===4?'__factoryCoastV9':'__ground';if(!cache[gKey]){let p={vertexColors:true,roughness:.93,side:T.DoubleSide};if(gt){p.map=gt;p.bumpMap=gt;p.bumpScale=.035;}cache[gKey]=new T.MeshStandardMaterial(p);
+let tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(pos,3));tg.setAttribute('color',new T.Float32BufferAttribute(colors,3));tg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));tg.setIndex(ArrayBuffer.isView(idx)?new T.BufferAttribute(idx,1):idx);tg.computeVertexNormals();let gt=cache.__groundTex||(cache.__groundTex=tex('rock'));let gKey=s===1?'__heroGroundV3':s===3?'__netCoastV9':s===4?'__factoryCoastV9':'__ground';if(!cache[gKey]){let p={vertexColors:true,roughness:.93,side:T.DoubleSide};if(gt){p.map=gt;p.bumpMap=gt;p.bumpScale=.035;}cache[gKey]=new T.MeshStandardMaterial(p);
  if(gt)cache[gKey].onBeforeCompile=(sh)=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vIslandP;varying vec3 vIslandN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvIslandP=position;vIslandN=normal;');sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vIslandP;varying vec3 vIslandN;').replace('#include <map_fragment>','\n#ifdef USE_MAP\nvec3 W=pow(abs(normalize(vIslandN)),vec3(4.0));W/=max(.0001,W.x+W.y+W.z);vec4 a=texture2D(map,vIslandP.zy*.23);vec4 b=texture2D(map,vIslandP.xz*.23);vec4 c=texture2D(map,vIslandP.xy*.23);diffuseColor*=a*W.x+b*W.y+c*W.z;'+(s===1?'\n diffuseColor.rgb*=vec3(.68,.92,1.11);':'')+'\n#endif\n');};
 }
 if(s<=2){
@@ -2280,7 +2280,7 @@ function chalkFinish(kind,variant=0){
  const key='chalkV6:'+kind+':'+variant;if(cache[key])return cache[key];
  let mat=new T.MeshStandardMaterial({name:'EP07.ChalkHouse.'+kind,color:palettes[kind][variant%palettes[kind].length],roughness:kind==='slate'?.82:kind==='lead'?.59:.93,metalness:kind==='lead'?.25:0,side:kind==='lime'?T.DoubleSide:T.FrontSide});
  mat.userData={ep07PBR:'chalkFinish',ep07Texture:'chalkFinish',physicalTile:true};
- if(!globalThis.document)return cache[key]=mat;
+ if(!globalThis.document||ctx.renderer?.isSoftware38)return cache[key]=mat;
  let tKey='chalkMap:'+kind,tex=cache[tKey],dim=kind==='slate'?[1.28,1.44]:kind==='stone'||kind==='paving'?[2.4,1.4]:kind==='lime'?[3,3]:[1.2,1.8];
  if(!tex){let c=document.createElement('canvas');c.width=c.height=384;let ctx2=c.getContext('2d'),im=ctx2.createImageData(384,384),d=im.data;
   for(let j=0;j<384;j++)for(let i=0;i<384;i++){let u=i/384,v=j/384,n=noise2(u*12+13,v*8+3),f=noise2(u*69,v*77),r=.5+.5*Math.sin((u*71+v*13)*6.283),a=.92+.045*(n-.5)+.036*(f-.5);

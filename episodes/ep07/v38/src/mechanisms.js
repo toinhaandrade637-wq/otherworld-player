@@ -20,14 +20,15 @@ window.EP07Stage2Inscription={name:VESSEL_NAME,productionPlaceholder:true,
   const shell=root?.getObjectByName?.('ship.continuous_shell');if(!shell)return {ok:false,reason:'actual hull shell missing'};
   if(shell.getObjectByName('stage2.shared_ship_name'))return{ok:true,already:true,name:VESSEL_NAME};
   shell.updateWorldMatrix(true,true);const holder=new T.Group();holder.name='stage2.shared_ship_name';holder.userData={productionPlaceholder:true,navExclude:true};shell.add(holder);
-  let results=[],R=new T.Raycaster(),tx=textTexture(T);
+  let results=[],R=new T.Raycaster(),tx=textTexture(T),probes=new Map();
   for(const face of ['A','B'])for(const side of [-1,1]){
    const hull=shell.getObjectByName('hull.curved_plates_'+side);if(!hull){holder.removeFromParent();return{ok:false,reason:'actual hull plate absent'};}
    const p=[],u=[],idx=[],nx=18,ny=4,cx=-7.05,cy=face==='A'?.71:-1.86;
    for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
     const U=i/nx,V=j/ny,x=cx+(U-.5)*2.05,y=cy+(V-.5)*.46;
     const origin=shell.localToWorld(new T.Vector3(x,y,side*9)),direction=new T.Vector3(0,0,-side).transformDirection(shell.matrixWorld);R.set(origin,direction);
-    const h=R.intersectObject(hull,false)[0];if(!h){holder.removeFromParent();return{ok:false,reason:'name not on physical hull'};}
+    if(!probes.has(hull))probes.set(hull,globalThis.EP07HullProbe48?.(T,hull,false)??(ray=>ray.intersectObject(hull,false)[0]));
+    const h=probes.get(hull)(R);if(!h){holder.removeFromParent();return{ok:false,reason:'name not on physical hull'};}
     const q=shell.worldToLocal(h.point.clone());p.push(q.x,q.y,q.z+side*.0025);let flip=face==='B';u.push((side>0)!==flip?U:1-U,flip?1-V:V);
    }
    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let a=j*(nx+1)+i,b=a+nx+1;idx.push(a,a+1,b,a+1,b+1,b);}

@@ -193,6 +193,26 @@ async function inspectCast(Q){
   assert.deepEqual(Q.actors.map(a=>a.uuid),ids,'director has replaced the cast at '+i);
   assert.ok(Q.actors.every(a=>a.position.toArray().every(Number.isFinite)));
  }
+ // Compare ordinary timeline poses with the narrative voyage at the
+ // actual seams, including the calls at two already sealed stations.
+ const local=()=>Q.actors.map(actor=>Q.shipObj.group.worldToLocal(actor.getWorldPosition(new THREE.Vector3())));
+ const faces={...EP07VoyageSeriesV42.START};
+ let jump=0,checks=0;
+ for(let i=0;i<9;i++){
+  const swaps=EP07VoyageSeriesV42.PLAN[i][3];
+  const at=dt=>{Q.navigate(i*180+dt);return local()};
+  const a=at(64.999),b=at(65),c=at(106),d=at(145.999),e=at(146);
+  for(let j=0;j<12;j++){
+   const id=Q.actors[j].name,[side,role]=id.split(':');
+   const negative=(faces[role]==='lower')!==(side==='mirror');
+   assert.equal(a[j].y<0,negative,'early '+id+' '+i);
+   assert.equal(e[j].y<0,negative!==swaps.includes(role),'late '+id+' '+i);
+   assert.ok(c[j].toArray().every(Number.isFinite));
+   jump=Math.max(jump,a[j].distanceTo(b[j]),d[j].distanceTo(e[j]));checks+=2;
+  }
+  for(const role of swaps)faces[role]=faces[role]==='upper'?'lower':'upper';
+ }
+ console.log('Voyage joins',checks,jump);assert.ok(jump<.015);
  let cached=true;
  Q.testLens({get lastRender(){return cached},invalidateDynamicFrame(){cached=false}});
  Q.chooseCast49(false);assert.equal(cached,false);

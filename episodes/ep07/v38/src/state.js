@@ -246,7 +246,7 @@ class EP07Game{
   if(!this._replay){if(typeof id!=="string"||!id.startsWith("orig:"))return this._result(false,"mirror_cannot_board","只有原玩家实体能完成终局。");if(!crossedPlane(opts))return this._result(false,"not_crossed_plane","必须实际越过终局通行平面。");id=id.slice(5);}
   const a=ident(id);
   if(!byId[a])return this._result(false,"unknown_player","未识别的玩家。");
-  if(opts.mirror===true||side(opts.side||opts.windowSide)==="mirror")return this._result(false,"mirror_cannot_board","镜像走留岛路线，不计入白船六名真玩家。");
+  if(opts.mirror===true||side(opts.side||opts.windowSide)==="mirror")return this._result(false,"mirror_cannot_board","镜像留在蓝船，不计入白船六名原身。");
   if(this.elapsed>=BOARD_CUTOFF||this.failed)return this._result(false,"boarding_closed","白船已到离港时刻，不能再登船。");
   if(this.complete)return this._result(false,"finished","本局已结束。");
   if(!this._replay&&(opts.whiteConnected!==true||opts.boardingSupported!==true||opts.destinationFrame!=="white"))return this._result(false,"no_physical_boarding","必须沿已实际连接的跳板踏上白船甲板。");
@@ -263,7 +263,7 @@ class EP07Game{
   if(!this._replay){if(typeof id!=="string"||!id.startsWith("orig:"))return this._result(false,"mirror_cannot_board","只有原玩家实体能完成终局。");if(!crossedPlane(opts))return this._result(false,"not_crossed_plane","必须实际越过终局通行平面。");id=id.slice(5);}
   const a=ident(id);
   if(!byId[a])return this._result(false,"unknown_player","未识别的玩家。");
-  if(opts.mirror===true||side(opts.side||opts.windowSide)==="mirror")return this._result(false,"mirror_cannot_cross","镜像走留岛路线。");
+  if(opts.mirror===true||side(opts.side||opts.windowSide)==="mirror")return this._result(false,"mirror_cannot_cross","镜像留在蓝船。");
   if(this.elapsed>END||this.failed||(this.elapsed===END&&!this._deadlineBoundary))return this._result(false,"finished","本局已结束。");
   if(!this.solved.every(Boolean))return this._result(false,"keys_incomplete","尚未收齐六把真钥匙。");
   if(this.gateOpensAt==null||this.elapsed<this.gateOpensAt)return this._result(false,"gate_closed","归途舷门待离港后开启。");

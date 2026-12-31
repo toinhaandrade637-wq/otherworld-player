@@ -3,6 +3,10 @@
 // Hero counters: genuinely localized finish in the actual top plane, one independent set of PBR channels.
 // The case/pads are where the specific prop contacts the metal, not random repeated grime.
 window.EP07LocalMetalFinish=function(T,opt={}){
+ if(window.EP07BootStatus?.device==='canvas-cpu'){
+  const m=new T.MeshStandardMaterial({name:'Hero.counter_alloy_local',color:opt.width<.3?0x4c5853:0x818681,metalness:.55,roughness:.63});
+  m.userData.localFinish=true;return m;
+ }
  const N=256,w=opt.width||1.7,d=opt.depth||.9,pads=opt.pads||[],n=N*N,C=new Uint8Array(n*4),R=new Uint8Array(n*4),M=new Uint8Array(n*4),Q=new Uint8Array(n*4),H=new Float32Array(n);
  let seed=opt.seed||7211;const h=(i,j)=>{let a=Math.imul(i,374761393)^Math.imul(j,668265263)^seed;a=Math.imul(a^(a>>>13),1274126177);return ((a^(a>>>16))>>>0)/4294967295;},cl=(a,b=0,c=1)=>Math.max(b,Math.min(c,a)),sm=(a,b,x)=>{let t=cl((x-a)/(b-a));return t*t*(3-2*t)};
  const vnoise=(x,y,f)=>{x*=f;y*=f;let ix=Math.floor(x),iy=Math.floor(y),u=x-ix,v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);return (1-v)*((1-u)*h(ix,iy)+u*h(ix+1,iy))+v*((1-u)*h(ix,iy+1)+u*h(ix+1,iy+1))};
@@ -24,6 +28,10 @@ window.EP07LocalMetalFinish=function(T,opt={}){
 // pass. Bronze oxide is dielectric, clean rubs are conductive, and marks follow
 // water exposure, seams, edges and handling. All channels independently authored.
 window.EP07SleeveFinish=function(T,kind='sleeve',seed=19){
+ if(window.EP07BootStatus?.device==='canvas-cpu'){
+  const copper=kind==='sleeve',m=new T.MeshStandardMaterial({name:copper?'Hero.sleeveLocal':'Hero.silverLocal',color:copper?0x937554:0xc4c0b5,metalness:.85,roughness:.50});
+  m.userData.localFinish=true;return m;
+ }
  const W=256,H=128,n=W*H,C=new Uint8Array(n*4),R=new Uint8Array(n*4),M=new Uint8Array(n*4),N=new Uint8Array(n*4);
  const cl=x=>Math.max(0,Math.min(1,x)),sm=(a,b,x)=>{let t=cl((x-a)/(b-a));return t*t*(3-2*t)},hash=(x,y)=>{let h=Math.imul(x+seed,73856093)^Math.imul(y+23,19349663);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295};
  function noise(u,v,a,b){let x=u*a,y=v*b,ix=Math.floor(x),iy=Math.floor(y),f=x-ix,g=y-iy;f=f*f*(3-2*f);g=g*g*(3-2*g);let a0=hash(ix%a,iy),a1=hash((ix+1)%a,iy),b0=hash(ix%a,iy+1),b1=hash((ix+1)%a,iy+1);return (a0+(a1-a0)*f)*(1-g)+(b0+(b1-b0)*f)*g}
@@ -58,6 +66,12 @@ window.upgradeShipProps=function(ctx,shipObj){
  let state=884421;function rand(){state=(1664525*state+1013904223)>>>0;return state/4294967296;}
  function material(color,roughness,metalness,extra={}){return new T.MeshStandardMaterial({color,roughness,metalness,...extra});}
  function paintedTexture(kind){
+  if(ctx.renderer?.isSoftware38){
+   // Preserve the shared sequence for all 18 physical cabinet marks.
+   const extra={bronze:180*5,edge:180*5,steel:720*4,wood:180*2,blue:350*4};
+   for(let i=0,n=18000*6+(extra[kind]||0);i<n;i++)rand();
+   return null;
+  }
   if(typeof document==="undefined")return null;
   let cvs=document.createElement("canvas");cvs.width=cvs.height=512;let c=cvs.getContext("2d");
   const bases={bronze:"#7f7052",steel:"#a7aaab",blue:"#80969d",wood:"#504235",paper:"#d5d0c3",edge:"#c0ab7d"};c.fillStyle=bases[kind]||"#838383";c.fillRect(0,0,512,512);

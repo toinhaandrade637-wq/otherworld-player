@@ -7,7 +7,7 @@
 (function(G){'use strict';
 const IDS=['aye','zhou','cheng','ji','chen','lin'],SIX=['chen','aye','zhou','cheng','ji','lin'],PREP=10,DEPLOY=2.5,RETRACT=2.5,WING=2,CELL=.60,SHORE_PULL=12.65,SWAP_CAM_LEAD=3.4;
 const sign=f=>f==='lower'?-1:1,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleHardware,formalCertification=false}={}){
+function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleHardware,carriages,formalCertification=false}={}){
  const map=new Map(actors?.map(r=>[r.name,r])||[]),ship=shipObj?.group,pass=station?.m?.passenger,RM=G.EP07ActorRouteMotion,D=G.EP07OpeningRouteData;
  if(!ship||!pass||!RM||!D||map.size!==12||IDS.some(id=>!map.has('orig:'+id)||!map.has('mirror:'+id)))return {ok:false,reason:'开局连续调度缺少实际蓝船、跳板或12原生身份'};
  const V=(...a)=>new T.Vector3(...a),uuid=Object.fromEntries([...map].map(([id,r])=>[id,r.uuid]));
@@ -121,8 +121,11 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  function initTeaching(){
   if(teaching)return true;
   if(!G.EP07PreflightSample?.create)return false;
-  teaching=G.EP07PreflightSample.create(T,{shipObj,centralTransfer});
-  return teaching?.ok!==false&&typeof teaching?.sample==='function';
+  const fixture=G.EP07PreflightSample.create(T,{shipObj,centralTransfer,carriages:carriages?.()});
+  if(!fixture?.ok||typeof fixture.sample!=='function'){
+   preflightSample={active:false,error:fixture?.reason||'teaching rig unavailable'};return false;
+  }
+  teaching=fixture;return true;
  }
  function syncHardware(q=lastPose){
   if(!q)return;
@@ -167,7 +170,7 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   if(t>=SHORE_PULL&&!shoreCameraStart){shoreCameraStart=shore.sample(SHORE_PULL);}
   if(t<cuts.shoreEnd){q=shore.sample(t);state.count=q.count;state.copied=q.copied;
    const cam=t>=SHORE_PULL?shoreDepartureCam(t):q;
-   return lastPose={...q,...cam,rows:q.rows,space:'shore',preflightStage:stage,time:t,phase:q.phase,cameraMode:'follow',cameraTransit:t>=SHORE_PULL||q.phase==='cross',clock:0,physicalCertified:false,duration};}
+   return lastPose={...q,...cam,rows:q.rows,space:'shore',preflightStage:stage,time:t,phase:q.phase,cameraMode:q.cameraMode||'follow',cameraTransit:t>=SHORE_PULL||q.phase==='cross',clock:0,physicalCertified:false,duration};}
   if(!shoreFinished){
    const end=shore.sample(shore.duration);shore.finish();shoreFinished=true;state.count=end.count;state.copied=end.copied;
    for(const r of end.rows){const expected=ship.localToWorld(V(...D[r.id].points[0]));actualSeam[r.id]=r.foot.distanceTo(expected);}

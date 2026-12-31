@@ -11,6 +11,7 @@ function build(T){
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=(a,b,x)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u);},
  hash=(i,j=0)=>{let a=Math.imul(i+991,374761393)^Math.imul(j+271,668265263);a=Math.imul(a^(a>>>13),1274126177);return ((a^(a>>>16))>>>0)/4294967295;};
  function materialMaps(W,H,surface,scaleX,scaleY,repeat=false){
+  if(globalThis.EP07BootStatus?.device==='canvas-cpu')return null;
   const C=new Uint8Array(W*H*4),R=new Uint8Array(W*H*4),N=new Uint8Array(W*H*4),height=new Float32Array(W*H);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i,q=surface((i+.5)/W,(j+.5)/H,i,j);height[k]=q.h;for(let n=0;n<3;n++){C[4*k+n]=Math.round(clamp(q.c[n],0,255));R[4*k+n]=Math.round(clamp(q.r)*255);}C[4*k+3]=R[4*k+3]=255;}
   const at=(i,j)=>height[(repeat?(j+H)%H:clamp(j,0,H-1))*W+(repeat?(i+W)%W:clamp(i,0,W-1))];
@@ -18,7 +19,11 @@ function build(T){
   function tx(data,srgb){const t=new T.DataTexture(data,W,H,T.RGBAFormat);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=repeat?T.RepeatWrapping:T.ClampToEdgeWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t;}
   return {map:tx(C,true),roughnessMap:tx(R,false),normalMap:tx(N,false)};
  }
- const apply=(m,kind,maps,normal=1)=>{Object.assign(m,maps);m.color.setHex(0xffffff);m.roughness=1;m.normalScale.set(normal,normal);m.userData.marineFinish=kind;m.needsUpdate=true;return m;};
+ const apply=(m,kind,maps,normal=1)=>{if(!maps){
+  m.userData.marineFinish=kind;
+  if(kind==='embossed anti-slip aluminium tread')m.color.setHex(0x969c9d);
+  return m;
+ }Object.assign(m,maps);m.color.setHex(0xffffff);m.roughness=1;m.normalScale.set(normal,normal);m.userData.marineFinish=kind;m.needsUpdate=true;return m;};
  // 44 courses of real nominal 148mm teak, dark flexible caulk at staggered
  // butt joints, weathered fibres. No painted seams across arbitrary props.
  const teak=materialMaps(1024,512,(u,v,i,j)=>{

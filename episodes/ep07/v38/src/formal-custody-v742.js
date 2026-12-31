@@ -37,7 +37,7 @@
     const state=()=>getState();
     function refreshNative(){
       const rows=nativeLedger?.rows?.()||[];
-      const transferRows=nativeTransfer?.inspect?.().keys||[];nativeConnected=rows.length===6&&rows.every(row=>{if(row.phase!=='held'||row.actualHandContact!==true||row.attached!==true)return false;const i=Number(String(row.id).replace(/^K/i,''))-1,owner=canonical?.pairs?.[i]?.[0],source=owner?`orig:${owner}`:null,done=transferRows.find(q=>q.id===row.id)?.phase==='complete';return !nativeTransfer||done||(row.holderId===source&&nativeTransfer.held?.(row.id)===true);});
+      const transferRows=nativeTransfer?.inspect?.().keys||[];nativeConnected=rows.length===6&&rows.every(row=>{if(row.phase!=='held'||row.actualHandContact!==true||row.attached!==true)return false;const i=Number(String(row.id).replace(/^K/i,''))-1,owner=canonical?.pairs?.[i]?.[0],source=owner?`orig:${owner}`:null,done=transferRows.find(q=>q.id===row.id)?.phase==='complete';const delivered=keys.get(row.id);return !nativeTransfer||done||(delivered?.status==='delivered'&&row.holderId===delivered.recipient&&row.ok&&row.keyUUID===delivered.uuid)||(row.holderId===source&&nativeTransfer.held?.(row.id)===true);});
       return nativeConnected;
     }
     const stationState=()=>{const s=state();return canonical?.stationAt?s&&canonical.stationAt(s.elapsed):null;};
@@ -126,11 +126,12 @@
         pushedFully:true,bothPresent:true,senderPresent:true,receiverPresent:true
       });
       if(!result?.ok){if(nativeStarted)nativeTransfer.rollback?.(key.id);if(physicalStarted)physicalCustody.reset?.();return result;}
-      key.status='processing';key.transferToken=token;transfer={...cfg,side:w,route:route(cfg.route),station:Number(cfg.station),visit:s.visit,keyId:key.id,token,progress:0,duration:Math.max(.48,Number(cfg.mechanicalTravel)||.48),nativeStarted,physicalStarted,physicalElapsed:0,physicalReceived:false};
+      key.status='processing';key.transferToken=token;transfer={...cfg,side:w,route:route(cfg.route),station:Number(cfg.station),visit:s.visit,keyId:key.id,token,progress:0,duration:Math.max(.48,Number(cfg.mechanicalTravel)||.48),nativeStarted,physicalStarted,sourceHand:snap.a.layer==='lower'?'L':'R',physicalElapsed:0,committed:false,returning:false};
       return{ok:true,code:'physical_capture_started',token};
     }
     function cancel(reason='contact_lost'){
       const t=transfer;if(!t)return{ok:false,code:'no_transfer'};
+      if(t.returning)return {ok:false,code:'physical_return_in_progress'};
       if(t.nativeStarted){const phase=nativeTransfer?.inspect?.().keys?.find(q=>q.id===t.keyId)?.phase;if(phase&&phase!=='complete'){const back=nativeTransfer.rollback?.(t.keyId);if(!back?.ok)return back;}}
       try{if(physicalCustody?.status?.().active){physicalCustody.returnNative?.(t.physicalElapsed||0);physicalCustody.reset?.();}}catch(_){}
       transfer=null;physicalElapsed=0;physicalReceived=false;const key=keyRecord(t.keyId);if(key){key.status='held';key.holder=key.owner;delete key.transferToken;}
@@ -139,21 +140,51 @@
     function update(dt){
       const t=transfer;if(!t)return null;
       const a=nav.actors.get(t.sender),b=nav.actors.get(t.receiver);
-      if(!a||!b||!nav.hasHold(t.sender,t.senderGrip)||!nav.hasHold(t.receiver,t.receiverGrip)||!nav.inReach(t.sender,t.slot))return cancel('contact_lost');
+      if(!t.returning&&(!a||!b||!nav.hasHold(t.sender,t.senderGrip)||!nav.hasHold(t.receiver,t.receiverGrip)||!nav.inReach(t.sender,t.slot)))return cancel('contact_lost');
       const key=keyRecord(t.keyId);if(!key||key.transferToken!==t.token)return cancel('custody_lost');
       const nativePhase=t.nativeStarted?nativeTransfer?.inspect?.().keys?.find(q=>q.id===t.keyId)?.phase:null;
       if(t.physicalStarted){
-        const step=Math.max(0,Math.min(.025,Number(dt)||0));t.progress+=step;t.physicalElapsed+=step;
-        let q;try{q=physicalCustody.sample(t.physicalElapsed,{acceptReceipt:true,contactAudit:true,transportAllowed:true});}catch(_){return cancel('native_physical_custody_failed');}
-        if(q?.phase==='blocked')return cancel('native_physical_custody_failed');
-        if(!t.physicalReceived&&physicalCustody.shuttle?.active?.released){
-          const receiver=physicalCustody.receiver?.()?.name||t.receiver;
-          if(!nativeLedger?.receive?.(t.keyId,receiver,'L'))return cancel('native_physical_receive_failed');
-          if(!physicalCustody.shuttle.finishNative?.({ledger:nativeLedger,keyId:t.station,holder:receiver}))return cancel('native_physical_finish_failed');
-          t.physicalReceived=true;
+        // Mechanical time advances in bounded steps. Sample the exact detent
+        // even on a slow frame. The live game clock is never advanced here.
+        const end=t.physicalElapsed+clamp(Number(dt)||0,0,.25),heldAt=physicalCustody.stages.held;
+        const settle=()=>game.confirmObservedSubmit({station:t.station,visit:t.visit,side:t.side,custodyToken:t.token});
+        const finish=holder=>physicalCustody.shuttle.finishNative({ledger:nativeLedger,keyId:t.station,holder})&&physicalCustody.closeNative();
+        let accepted=false;
+        while(t.physicalElapsed<end-1e-10){
+          const at=Math.min(end,t.physicalElapsed+.025,!t.committed?heldAt:Infinity);
+          let q;
+          try{q=t.returning?physicalCustody.returnNative(at):physicalCustody.sample(at,{acceptReceipt:true,contactAudit:true,transportAllowed:true});}
+          catch(_){return cancel('native_physical_custody_failed');}
+          t.physicalElapsed=t.progress=at;
+          if(!q||q.phase==='blocked')return cancel('native_physical_custody_failed');
+          if(!t.committed&&at===heldAt){
+            if(q.phase!=='push-held'||!physicalCustody.releaseNative())return cancel('native_detent_missing');
+            t.committed=true;
+          }
+          if(!t.returning&&q.phase==='wrong-recipient-return-required'){
+            // Lock and delete the one recording tail at witnessed contact.
+            // Never assign the key to the mirror, even briefly.
+            if(t.receiver!==key.recipient.replace(/^orig:/,'mirror:'))return cancel('native_identity_mismatch');
+            t.verdict=settle();t.returning=true;physicalCustody.returnNative(at);
+          }
+          if(t.returning){
+            if(q.phase!=='returned-native')continue;
+            if(!nativeLedger.returned(t.keyId,t.sender,t.sourceHand)||!finish(t.sender))return {ok:false,code:'source_return_unverified'};
+            key.status='held';key.holder=key.owner;delete key.transferToken;transfer=null;
+            opts.onCapture?.(0,t.verdict?.code||'rejected',t.side);return t.verdict;
+          }
+          // The recipient's left hand stays on the independent knob. The
+          // right palm draws the alloy clear before the carriage is retired.
+          if(q.phase==='received'){
+            if(t.receiver!==key.recipient||!physicalCustody.shuttle.active?.released||
+               !nativeLedger.receive(t.keyId,t.receiver,'R')||!finish(t.receiver))return cancel('native_physical_receive_failed');
+            accepted=true;break;
+          }
         }
-        opts.onCapture?.(clamp(t.progress/t.duration),'travelling',t.side);
-        if(!t.physicalReceived&&q?.phase!=='received')return null;
+        if(!accepted){
+          opts.onCapture?.(clamp(t.progress/(physicalCustody.duration?.()||t.duration)),t.returning?'returning':'travelling',t.side);
+          return null;
+        }
       }else if(t.nativeStarted&&nativePhase==='presented'){
         const received=nativeTransfer.receive?.(t.keyId,t.receiver,'L');
         if(!received?.ok){opts.onCapture?.(1,'awaiting_recipient_contact',t.side);return null;}

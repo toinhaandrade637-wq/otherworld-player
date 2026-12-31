@@ -4,13 +4,23 @@
  * The cross-section is a director's technical view, NOT a player slit proof.
  */
 (function(G){'use strict';
-function create(T,{shipObj,centralTransfer}={}){
+function create(T,{shipObj,centralTransfer,carriages=[]}={}){
  const root=shipObj?.group||shipObj,host=G.EP07V61CanonicalHost,rail=host?.rail;
  if(!root||!rail||!centralTransfer||!G.EP07V61PhysicalShuttle)return{ok:false,reason:'teaching rail not assembled'};
  if(rail.state.moving||root.getObjectByName('ship.key_demo'))return{ok:false,reason:'teaching mechanism already moving'};
- // A second shuttle shares the same physical area. Never duplicate an already
- // mounted manual inspection rig, even when its carriage is idle.
- if(centralTransfer.group.getObjectByName('real same-key gimballed shuttle'))return{ok:false,reason:'restore prior inspection shuttle first'};
+ // The formal and rehearsal carriers are mounted at startup. Park only
+ // verified idle assemblies. Their locks, material ownership and key state
+ // must stay independent of the three-second instructional example.
+ const known=new Set(carriages.filter(Boolean)),parked=[];
+ const mounted=centralTransfer.group.getObjectsByProperty('name','real same-key gimballed shuttle');
+ if([...known].some(o=>o.active)||mounted.some(o=>![...known].some(c=>c.group===o)))
+  return {ok:false,reason:'restore prior inspection shuttle first'};
+ function restoreParked(){
+  for(const [parent,o,index] of parked.reverse()){
+   parent.add(o);parent.children.splice(parent.children.indexOf(o),1);parent.children.splice(index,0,o);
+  }
+  parked.length=0;
+ }
  const source=root.getObjectByName('ship.key_1');if(!source)return{ok:false,reason:'native key geometry absent'};
  const V=(...p)=>new T.Vector3(...p), originalKeys=Array.from({length:6},(_,i)=>root.getObjectByName('ship.key_'+(i+1)));
  if(originalKeys.some(k=>!k))return{ok:false,reason:'six native keys must exist'};
@@ -23,7 +33,12 @@ function create(T,{shipObj,centralTransfer}={}){
   o.material=Array.isArray(o.material)?o.material.map(colorMat):colorMat(o.material);o.userData={...o.userData,teachingOnly:true};
  });demo.visible=false;root.add(demo);
  const shutterBefore=rail.housing.visible,oldInput=rail.state.source.original,oldOutput=rail.state.route[oldInput];
- const shuttle=EP07V61PhysicalShuttle.create(T,{ship:shipObj,transfer:centralTransfer});
+ for(const c of known)for(const o of [c.group,...Object.values(c.forkGates).flatMap(f=>[f.straight,f.cross])]){
+  if(o?.parent){parked.push([o.parent,o,o.parent.children.indexOf(o)]);o.removeFromParent();}
+ }
+ let shuttle;
+ try{shuttle=EP07V61PhysicalShuttle.create(T,{ship:shipObj,transfer:centralTransfer});}
+ catch(e){restoreParked();demo.removeFromParent();throw e}
  const rootGroups=[shuttle.group,...Object.values(shuttle.forkGates).flatMap(f=>[f.straight,f.cross])];
  let configured='up',wrong='down',serial=0,last=0,disposed=false,wrongReturn=false;
  let st={active:false,elapsedSeconds:0,instructionOnly:true,usesDemoKey:true,visibleTrack:false,showsWrongReturn:false,noFormalMutation:true,physicalCertified:false};
@@ -45,7 +60,7 @@ function create(T,{shipObj,centralTransfer}={}){
   rail.housing.visible=false;centralTransfer.setInspection(true);
   shuttle.group.visible=false;return true;
  }
- if(!reset()){demo.removeFromParent();for(let o of rootGroups)o.removeFromParent();return{ok:false,reason:'physical wrong-route stop not found'};}
+ if(!reset()){dispose();return{ok:false,reason:'physical wrong-route stop not found'};}
  const camera=new T.PerspectiveCamera(48,1,.015,30);
  function cameraAt(t){
   const branch=rail.branch[rail.state.source.original+'|'+rail.state.route[rail.state.source.original]],points=branch.points;
@@ -87,7 +102,7 @@ function create(T,{shipObj,centralTransfer}={}){
   demo.removeFromParent();demo.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(let m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});
   rail.housing.visible=shutterBefore;
   if(rail.state.source.original===oldInput&&!rail.state.moving)rail.setDockPermutation(oldInput,oldOutput);
-  centralTransfer.setInspection(false);st.active=false;
+  centralTransfer.setInspection(false);restoreParked();st.active=false;
  }
  return{ok:true,duration:3,group:shuttle.group,sample,dispose,status:()=>({...st}),demo};
 }

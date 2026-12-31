@@ -11,10 +11,26 @@ global.requestAnimationFrame=(fn)=>fn.name==='frame'?1:setTimeout(()=>fn(perform
 global.requestIdleCallback=()=>0;
 let ticks=0,maxgap=0,prev=performance.now();setInterval(()=>{const now=performance.now();maxgap=Math.max(maxgap,now-prev);prev=now;ticks++},16);
 global.fail=(msg)=>{console.error(msg);process.exit(1)};
+let probeCount=0;
 let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
 name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
 
 vm.runInThisContext(code,{filename:name})
+if(name==='ship.js'){
+ const make=EP07HullProbe48;
+ global.EP07HullProbe48=(T,root,recursive)=>{
+  const fast=make(T,root,recursive);
+  return ray=>{
+   const hit=fast(ray),reference=ray.intersectObject(root,recursive)[0];
+   assert.ok(reference&&hit);
+   assert.equal(hit.object,reference.object);
+   assert.equal(hit.faceIndex,reference.faceIndex);
+   assert.ok(hit.point.distanceTo(reference.point)<1e-9);
+   probeCount++;
+   return hit;
+  };
+ };
+}
 }
 const assert=require('node:assert/strict');
 let poll=setInterval(async()=>{
@@ -28,10 +44,73 @@ let poll=setInterval(async()=>{
  assert.deepEqual(A.stats().loaded,[1]);assert.equal(A.stats().failed,0);
  assert.equal(A.sleep(),true);assert.equal(A.wake(),true);console.log('wake',A.stats());
  assert.ok(P.list().length>=95);
+ assert.equal(probeCount,4*19*5+4*7*7);console.log('PASS hull probes',probeCount);
+ require('./cabin51.cjs')(ep07,THREE);
  const start=new Uint8ClampedArray(pixels);
+ const render=R.render;
+ let hiddenDraws=0;
+ R.render=function(scene,...args){
+  if(scene===ep07.scene&&!A.stats().figures){
+   hiddenDraws++;
+   scene.traverseVisible(o=>{
+    assert.ok(!o.userData?.characterId&&!/^(orig|mirror):/.test(o.name)&&
+     !o.userData?.castSource&&o.name!=='finite transparent film-free memory on physical pane',
+     'visible performer '+o.name);
+   });
+  }
+  return render.call(this,scene,...args)
+ };
+
  assert.ok(start.some(x=>x>0));
  assert.equal(await A.prepare(2,()=>false),false);
  assert.deepEqual(A.stats().loaded,[1]);
+ const page=fs.readFileSync('../../../index.html','utf8');
+ const all=P.list();
+ const core=page.slice(page.indexOf('const core=pathFilter?[]:'),page.indexOf('if(core.length)'));
+ const menu=vm.runInNewContext('const pathFilter="",selected=paths;'+core+';core',{paths:all},{timeout:500});
+ assert.deepEqual(Array.from(menu,([p])=>p.voyageKind||p.shot),['opening','keycustody','complete','white']);
+ assert.equal(new Set(menu.map(([p])=>p.id)).size,4);
+ for(const [p] of menu)console.log('STUDIO',p.id,p.title);
+ if(process.env.SWEEP){
+  // Match the deferred script path in browsers. No additional files are loaded
+  // until a voyage is requested. A missing file must fail the sample.
+  global.document.head={appendChild(sc){
+   const file=sc.src.split('?')[0];
+   assert.match(file,/^src\/voyage-[a-z0-9-]+\.js$/);
+   setImmediate(()=>{
+    try{vm.runInThisContext(fs.readFileSync(file,'utf8'),{filename:file});sc.onload()}
+    catch(e){console.error(e);sc.onerror()}
+   });
+  }};
+  const errors=[];ep07.setCharactersVisible(false);
+  for(const p of all){
+   try{
+    assert.ok(await A.prepareRoute(p.id,()=>true));
+    assert.ok(P.start(p.id),'start');
+    const until=performance.now()+12000;
+    while(P.state()?.voyageLoading&&performance.now()<until)await new Promise(r=>setTimeout(r,10));
+    assert.ok(!P.state()?.voyageLoading,'loading timeout');
+    assert.ok(!P.state()?.trackError,P.state()?.trackError);
+    const t=P.state().duration*.48;
+    assert.ok(Number.isFinite(t));
+    P.seek(t);ep07.draw();
+    if(p.id===80){
+     const demo=ep07.ship.getObjectByName('ship.key_demo');
+     assert.ok(demo?.userData.instructionOnly,'teaching key did not enter active rail');
+     const keys=Array.from({length:6},(_,i)=>ep07.ship.getObjectByName('ship.key_'+(i+1)));
+     assert.ok(keys.every(k=>k&&k!==demo));
+    }
+    const state=P.state();assert.equal(A.stats().figures,false);
+    assert.equal(state.id,p.id);assert.ok(!state.trackError,state.trackError||'error');
+    assert.ok(Math.abs(state.t-t)<.01,'time '+state.t+' / '+t);
+    assert.ok(ep07.cam.position.toArray().every(Number.isFinite));
+    assert.ok(R.info.render.calls&&R.info.render.triangles);
+    console.log('DRAW',p.id,p.shot,p.title,state.t.toFixed(1),R.info.render.triangles);
+   }catch(error){console.error('FAIL',p.id,p.title,error.stack);errors.push(p.id)}
+   finally{P.stop()}
+  }
+  console.log('SAMPLED',all.length,'MISSED',errors);assert.deepEqual(errors,[]);
+ }
  for(const id of [1,2,3,4,5,6]){
   const p=P.list().find(row=>row.station===id&&row.shot==='receive');
   if(!p)throw Error('missing route '+id);
@@ -42,6 +121,14 @@ let poll=setInterval(async()=>{
   assert.ok(P.start(p.id));assert.equal(A.sleep(),false);
   P.seek(2);ep07.draw();
   assert.notDeepEqual(pixels,start);
+  const at=P.state().t,before=JSON.stringify(ep07.getState());
+  ep07.setCharactersVisible(false);ep07.draw();const empty=new Uint8ClampedArray(pixels);
+  ep07.setCharactersVisible(true);ep07.draw();assert.notDeepEqual(pixels,empty);
+  ep07.setCharactersVisible(false);ep07.draw();assert.ok(Buffer.from(pixels).equals(Buffer.from(empty)),'lost pure frame '+id);
+  assert.equal(JSON.stringify(ep07.getState()),before);assert.equal(P.state().t,at);
+  assert.ok(hiddenDraws>=2*id);
+  console.log('CAST',id,'restored',hiddenDraws);
+
 
   assert.ok(R.info.render.calls>0&&R.info.render.triangles>0);
   console.log('route',id,p.id,p.title,'build',Math.round(first),'revisit',again.toFixed(2),'calls',R.info.render.calls,'stats',JSON.stringify(A.stats()));

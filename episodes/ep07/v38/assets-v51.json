@@ -1,0 +1,157 @@
+{
+  "version": "51",
+  "scope": "Changed EP07 runtime, source tests and chapter notes. Relative to this folder, excluding the manifest itself and shared entry points.",
+  "provenance": "Local procedural geometry and existing licensed resources. No new external media.",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 30689,
+      "sha256": "342477f0022d2c58e2aab64464dd936f115e6f997e651932f8ab58d46f6d6e82"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15222,
+      "sha256": "ee470fa207cdc17bdcf8793462340c109f81c1e4d2cb3905efc830f4b7fef351"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3758,
+      "sha256": "0e723208f52e7e2e2e98c44f4e50404464fb871080b4c8bbb54668b5a2918cba"
+    },
+    {
+      "path": "src/cabin49.js",
+      "bytes": 13798,
+      "sha256": "05303eca5430518b42fdc98a146eb828e2cb845ace3ca70c4ae55474efece494"
+    },
+    {
+      "path": "src/canonical-v742.js",
+      "bytes": 8593,
+      "sha256": "83c2c9fc0e67f422703822fff0644bfaf3caa87b54d0c759f140d52df3f3b215"
+    },
+    {
+      "path": "src/canvas-view.js",
+      "bytes": 11809,
+      "sha256": "418e9eb38c40aea36cd18e33ef548d48c5d336db1c3691c048b1f4681788ef31"
+    },
+    {
+      "path": "src/characters.js",
+      "bytes": 138446,
+      "sha256": "470a3354e4151d35dac69cab0b8867bd2c7a268dcbd0af7db04f7283c9dc55dd"
+    },
+    {
+      "path": "src/formal-custody-v742.js",
+      "bytes": 17317,
+      "sha256": "eb86883c789eeacc021bb8b6487fc3b14ce2f1745a01b81db9629b78812ae77e"
+    },
+    {
+      "path": "src/harbor49.js",
+      "bytes": 4149,
+      "sha256": "5596ff50022765b497bc3ab25dd3b20d997bdf78ef6429e24fa4a4fffc67bb74"
+    },
+    {
+      "path": "src/hero.js",
+      "bytes": 44760,
+      "sha256": "8a7d0e415004e099748807cd05563fa8d5164ef926dcc671ed07c89c8fd50fc9"
+    },
+    {
+      "path": "src/islands.js",
+      "bytes": 523345,
+      "sha256": "85b0bdd400a91a0d6bf9b33b4d3026aa07f9386903dce31ac275521fa39a40b9"
+    },
+    {
+      "path": "src/key-custody-v40.js",
+      "bytes": 28765,
+      "sha256": "48bb4e74dbdd969a6fa4a0f8d0ff4381030b17bcf1302221db764497f3adfcba"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 324646,
+      "sha256": "bf1cc16003fd7c7c3201bff9a7833c89189d7d87bc54adc3ba51afe2bfaef24b"
+    },
+    {
+      "path": "src/mechanisms.js",
+      "bytes": 236191,
+      "sha256": "40e3bdbaba718f23d0f9e7b2afb2ad60d86b207a3cd53cdd0bf298e5f9a8cda1"
+    },
+    {
+      "path": "src/mooring.js",
+      "bytes": 7951,
+      "sha256": "3576d02b718dd8d4042f22a90d0fb710f933dde72dbeaf6b19a6e1a1745a4fa1"
+    },
+    {
+      "path": "src/opening-sequence.js",
+      "bytes": 19905,
+      "sha256": "9b6bada46d854764ab41d4fcf2a654fee614d22fb40f7bfbffc2973166b8b700"
+    },
+    {
+      "path": "src/preflight-sample-v40.js",
+      "bytes": 8415,
+      "sha256": "dc109d5c9f1a1e41c1bcb7279d3d986286423b31e4ad515f1e2dafeaa141d0de"
+    },
+    {
+      "path": "src/return-ship-v61.js",
+      "bytes": 25989,
+      "sha256": "fa6d62bc9f00378d3d76dd2f4f90442b1ab54192b49759842daf1cd37995f494"
+    },
+    {
+      "path": "src/ship.js",
+      "bytes": 98560,
+      "sha256": "cb9ec22c5197b11f6db5bf668848499e30b92de01d4311ee51f4780f7c3b3edd"
+    },
+    {
+      "path": "src/state.js",
+      "bytes": 37264,
+      "sha256": "9fd07320037d042c43b9874901390d22a84116aebc0d928dca6a231140197b85"
+    },
+    {
+      "path": "src/stream48.js",
+      "bytes": 7393,
+      "sha256": "0e1737eebe718b32d15a9cd7f99877f7ffab79dec2d8457a9a49ffab59eca281"
+    },
+    {
+      "path": "src/terrain_clip.js",
+      "bytes": 2144,
+      "sha256": "3f5b2c8ab6f1a8d848f39adb5848babcda1bfc01a5a28ed13f0a47f96d384279"
+    },
+    {
+      "path": "src/water-gate.js",
+      "bytes": 16990,
+      "sha256": "64e0271c86b0ce3a1e2c1088bd7e5d623c53c4479dfe52dd8023dc6624a1a698"
+    },
+    {
+      "path": "src/qa/audio51.cjs",
+      "bytes": 2043,
+      "sha256": "dd99f71c3fceb9a420d5c5e1b78b92d61d78b58376aaea5dfff0ce7377f651ad"
+    },
+    {
+      "path": "src/qa/blocking49.cjs",
+      "bytes": 14431,
+      "sha256": "b039d77e222e3781379297e61036c3dc9ccb0b0db6efb22444add822136ca721"
+    },
+    {
+      "path": "src/qa/cabin51.cjs",
+      "bytes": 2199,
+      "sha256": "33fc527a6e5640aee012f5aa846ad48ade4d9d28d2f75e8b7ceb6fbcd28dbfd0"
+    },
+    {
+      "path": "src/qa/custody51.cjs",
+      "bytes": 3480,
+      "sha256": "7052a0d1659eccdf5bf77e621c455b5ff988f8269a620b0204f82ad3cb84ecc5"
+    },
+    {
+      "path": "src/qa/progressive48.cjs",
+      "bytes": 9245,
+      "sha256": "ddce41f4bdb931cab2f328f9be401361d2cfbbd2afcc77b0998d97307de89ce2"
+    },
+    {
+      "path": "src/qa/rules49.cjs",
+      "bytes": 7589,
+      "sha256": "b932ab3831d19aa7265e386ff4fbe81ec3767d3abd1031004d5b9d7873b81bdf"
+    },
+    {
+      "path": "src/qa/shore51.cjs",
+      "bytes": 2435,
+      "sha256": "d78ef97200acccfdfc5dc6210a26015efac3a9e555c52fb5d908515223cd9733"
+    }
+  ]
+}

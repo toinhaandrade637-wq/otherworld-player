@@ -188,11 +188,19 @@ function create(T,{ship,transfer,rooms,cast,actors,action,station,existingShuttl
   if(p>=1){proof.returnContact=contact.hand(cast.native(sender),sourceHand);if(proof.returnContact.ok&&cast.contactError(sender,grip(),sourceHand)<.012){nativeOwner=sender.name;holder=sender;phase='returned-native';returned=true;if(!lockUntil)lockUntil=seconds+90;proof.events.push('same-native-key-returned-to-original-actor');}}
   return status();
  }
+ // Clear only the mechanical session, never move or clone a settled key.
+ function closeNative(){
+  if(!nativeMode||shuttle.active||!['received','returned-native'].includes(phase))return false;
+  const w=nativeLedger?.verify('K'+keyIndex);
+  if(!w?.ok||w.keyUUID!==key?.uuid||w.holderId!==holder?.name)return false;
+  phase='idle';nativeMode=false;nativeLedger=null;nativeFrame=null;nativeReceiverGrip=null;
+  key=null;holder=null;nativeOwner=null;permitRelease=false;return true;
+ }
  function returnNative(seconds){return returnWrong(seconds,{transportAllowed:true,permit:nativePermit});}
  function reset(){if(nativeMode&&phase!=='idle')return false;if(shuttle.active)shuttle.cancel();if(ticket&&key){const h=ticket.home;h.parent.add(key);key.position.copy(h.position);key.quaternion.copy(h.quaternion);key.scale.copy(h.scale);for(const [o,v] of h.visibleChildren)o.visible=v;key.visible=h.visible;key.updateWorldMatrix(true,true);}
   phase='idle';ticket=null;key=null;holder=null;nativeOwner=null;lead=0;prepared=false;return true}
  function status(){return{active:phase!=='idle',phase,elapsed,route,keyUUID:key?.uuid||null,nativeOwner,receiverId:receiver?.name||null,holder:holder?.name||null,cradleUUID:shuttle.swivel.uuid,progress:shuttle.active?.progress??0,lockUntil,certified:false,proof,blocked};}
  function formalWitness(){const s=status(),nativePhase=s.nativeOwner?.startsWith('carrier:')?'carrier':s.nativeOwner===expectedRecipient?'receiver':'sender';return {physicallyCertified:false,reason:'director rehearsal; synchronized physical handle contact/observation/custody adapter still unconnected',station:keyIndex,visit:stationVisit,physicalFace:sourceFace,side:'original',keyId:'K'+keyIndex,keyUUID:s.keyUUID,cradleUUID:s.cradleUUID,senderId:sender.name,receiverId:s.receiverId,route,holderId:s.nativeOwner,phase:nativePhase,progress:s.progress,actualPalmAndFinger:proof?.receiverContact||null,sourceReleased:nativePhase!=='sender',carrierEngaged:nativePhase==='carrier',receiverCustody:nativePhase==='receiver',senderHeld:false,receiverHeld:false,pushedFully:false,continuousMotion:false};}
- return{begin,beginNative,releaseNative,currentGrips,sample,returnWrong,returnNative,reset,status,formalWitness,shuttle,stages,duration:()=>lead+stages.receive,diagnosticLead:()=>lead,contact:()=>contact,receiver:()=>receiver};
+ return{begin,beginNative,releaseNative,closeNative,currentGrips,sample,returnWrong,returnNative,reset,status,formalWitness,shuttle,stages,duration:()=>lead+stages.receive,diagnosticLead:()=>lead,contact:()=>contact,receiver:()=>receiver};
 }
 G.EP07KeyCustodyV40={create};if(typeof module==='object'&&module.exports)module.exports=G.EP07KeyCustodyV40})(typeof window!=='undefined'?window:globalThis);

@@ -3,6 +3,7 @@
 (function(G){
 'use strict';
 G.EP07Harbor49=function({T,cam,ship}){
+ let taps=[],room,wet=0,cutoff=6200;
  let ac,out,filter,send,enabled=false,parked=false,inside=false,nodes=[],revision=0;
  const V=(...a)=>new T.Vector3(...a),eye=V(),point=V();
  const fade=(v,to,t=.14)=>v.setTargetAtTime(to,ac.currentTime,t);
@@ -16,7 +17,7 @@ G.EP07Harbor49=function({T,cam,ship}){
   // and remain inaudible outdoors. Distances are a sound design estimate.
   send=ac.createGain();send.gain.value=0;filter.connect(send);
   for(const [s,g] of [[.011,.16],[.021,.11],[.039,.065],[.061,.032]]){
-   const tap=ac.createDelay(.15),gain=ac.createGain();tap.delayTime.value=s;gain.gain.value=g;send.connect(tap);tap.connect(gain);gain.connect(out)
+   const tap=ac.createDelay(.15),gain=ac.createGain();tap.delayTime.value=s;taps.push([tap,s]);gain.gain.value=g;send.connect(tap);tap.connect(gain);gain.connect(out)
   }
   const rate=ac.sampleRate;
   for(const [x,z,freq,volume,duration] of [[-10,-3.9,670,.47,8.3],[11,4.15,1230,.39,9.7],[-14,0,87,.52,7.13],[0,-1,310,.17,11.37]]){
@@ -37,20 +38,25 @@ G.EP07Harbor49=function({T,cam,ship}){
   G.addEventListener('pagehide',()=>park(true));G.addEventListener('pageshow',()=>park(false));
  }
  let last;
- function update(s,mode,showCast,key,moving){
-  last=[s,mode,showCast,key,moving];if(!enabled||parked||!ac)return;
+ function update(s,mode,showCast,key,moving,submersion=0){
+  last=[s,mode,showCast,key,moving,submersion];if(!enabled||parked||!ac)return;
   cam.updateMatrixWorld();ship.updateWorldMatrix(true,false);
   const hull=ship.getObjectByName('ship.v6.physical_hull_center')||ship;
   hull.worldToLocal(eye.copy(cam.position));
-  inside=['darkbox','cabin','corridor','handoff','relay38'].includes(key)&&Math.abs(eye.x)<20&&Math.abs(eye.z)<5.1&&Math.abs(eye.y)<5.8;
-  fade(filter.frequency,inside?865:6200);fade(send.gain,inside?.95:.018);
+  // The same room sounds the same on a preset shot and in free walk.
+  // Early paths scale with the clear beam. The mirror view alone is dry.
+  room=G.EP07Cabin49.roomAt(eye);inside=room.closed>.5;
+  wet=Math.max(0,Math.min(1,submersion));
+  cutoff=6200*Math.pow(.19,room.closed)*Math.pow(.073,wet);
+  fade(filter.frequency,cutoff);fade(send.gain,.81*room.closed*(1-wet));
+  for(const [tap,delay] of taps)fade(tap.delayTime,delay*(.52+room.width*.132),.21);
   for(let i=0;i<nodes.length;i++){
    const n=nodes[i];point.set(n.x,0,n.z).applyMatrix4(hull.matrixWorld).applyMatrix4(cam.matrixWorldInverse);
    const dist=point.length(),hullGain=1/(1+dist*.086);
    // Camera-space azimuth automatically reverses below the membrane.
    fade(n.pan.pan,.92*point.x/Math.max(1,dist));
    const sea=i===3?.47+.45*hullGain:hullGain;
-   fade(n.gain.gain,n.volume*sea*(inside?.53:1)*(i===2?s.docked?.12:.97:1));
+   fade(n.gain.gain,n.volume*sea*(1-.47*room.closed)*(1-.27*wet)*(i===2?s.docked?.12:.97:1));
    if(i===2)fade(n.src.playbackRate,s.docked?.66:1.02,.42);
   }
  }
@@ -63,6 +69,6 @@ G.EP07Harbor49=function({T,cam,ship}){
    enabled=!enabled;level();update(...(last||[{},'upper',true,'dock',false]));return enabled;
   }catch{enabled=false;level();}
  }
- return {update,toggle,park,stats:()=>({enabled,inside,parked,sources:nodes.length})};
+ return {update,toggle,park,stats:()=>({enabled,inside,room:room?.label,wet,cutoff,parked,sources:nodes.length})};
 };
 })(window);

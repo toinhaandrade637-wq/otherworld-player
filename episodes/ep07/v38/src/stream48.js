@@ -42,15 +42,15 @@ if(typeof document==='undefined'){
  }
  function evaluate(key){
   if(key==='hull'){
-   if(!self.EP07HullPixels48)importScripts('ship.js?v=48.5');
+   if(!self.EP07HullPixels48)importScripts('ship.js?v=51');
    return self.EP07HullPixels48();
   }
   if(!self.THREE)importScripts('three.min.js');
   if(key==='pbr'){
-   if(!self.EP07RawMaps48)importScripts('materials.js?v=49.1');
+   if(!self.EP07RawMaps48)importScripts('materials.js?v=49.2-616e7e6');
    return {maps:self.EP07RawMaps48()};
   }
-  if(!self.EP07Terrain48)importScripts('coast-material-data.js?v=47.0-wip','islands.js?v=49.1');
+  if(!self.EP07Terrain48)importScripts('coast-material-data.js?v=47.0-wip','islands.js?v=51');
   if(key==='coast'){
    const {paint}=self.EP07Terrain48(self.THREE,1,false);
    return {tiles:Object.fromEntries(['roof','flat','horizontal','vertical','post'].map(k=>[k,paint(k,new Uint8ClampedArray(1048576))]))};

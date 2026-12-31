@@ -31,11 +31,15 @@ window.EP07CanvasView=function(T){
   pv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);clip.setFromProjectionMatrix(pv);
   const eye=camera.position,rot=camera.matrixWorld.elements,fy=camera.projectionMatrix.elements[5],fx=camera.projectionMatrix.elements[0];
   const side=eye.y<0?-1:1;
-  const occludes=!target&&opaqueWater&&Math.abs(eye.y)>camera.near;
+  // The isolated mechanical section has no sea or horizon. Respect its
+  // dedicated camera layer and the director's actual background colour.
+  const section=!target&&camera.layers.mask===(1<<17)&&scene.background?.isColor;
+  const occludes=!section&&!target&&opaqueWater&&Math.abs(eye.y)>camera.near;
   // Ray parameter is view-space Z distance. Intersect the actual Y=0 sea,
   // disabling its depth mask when the crossing membrane is transparent.
   const invHeight=occludes?-1/eye.y:0;
-  for(let y=0;y<h;y++){
+  if(section)pixels.fill(0xff000000|((scene.background.getHex()&255)<<16)|(scene.background.getHex()&0xff00)|(scene.background.getHex()>>>16));
+  else for(let y=0;y<h;y++){
    const base=rot[5]*(1-2*y/h)/fy-rot[9];
    for(let x=0;x<w;x++){
     const ray=base+rot[1]*(2*x/w-1)/fx,sea=ray*side<0;
@@ -110,6 +114,8 @@ window.EP07CanvasView=function(T){
     const left=Math.max(0,Math.floor(Math.min(x,x1,x2))),right=Math.min(w-1,Math.floor(Math.max(x,x1,x2)));
     const top=Math.max(0,Math.floor(Math.min(y,y1,y2))),bottom=Math.min(h-1,Math.floor(Math.max(y,y1,y2)));
     if(left>right||top>bottom)return;
+    if(left===right&&(.5+left<Math.min(x,x1,x2)||.5+left>Math.max(x,x1,x2)))return;
+    if(top===bottom&&(.5+top<Math.min(y,y1,y2)||.5+top>Math.max(y,y1,y2)))return;
     const u=a[k]-a[i],s=a[k+1]-a[i+1],t=a[k+2]-a[i+2],u2=a[l]-a[i],s2=a[l+1]-a[i+1],t2=a[l+2]-a[i+2];
     const nx=s*t2-t*s2,ny=t*u2-u*t2,nz=u*s2-s*u2;
     const lit=.68+.48*Math.abs((nx*L+ny*U+nz*F)*norm)/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
@@ -117,9 +123,24 @@ window.EP07CanvasView=function(T){
     const tint=pack(z*Math.sqrt(red*(vc?vc.getX(A):1)),z*Math.sqrt(green*(vc?vc.getY(A):1)),z*Math.sqrt(blue*(vc?vc.getZ(A):1)));
     const inv=1/det;
     info.render.triangles++;
+    // Clipped hull and cabin triangles can have a screen-sized rectangle
+    // but cover only a few columns. Intersect each scanline with its edges
+    // before depth testing. Keep a conservative margin for shared edges.
+    const narrow=right-left>10,dx1=by*inv,dx2=-ay*inv,dx3=-dx1-dx2;
     for(let yy=top;yy<=bottom;yy++){
      let di=((left+.5-x)*by-(yy+.5-y)*bx)*inv,dj=((yy+.5-y)*ax-(left+.5-x)*ay)*inv;
-     for(let xx=left;xx<=right;xx++,di+=by*inv,dj-=ay*inv){
+     let lo=left,hi=right;
+     if(narrow){
+      let start=0,stop=right-left;
+      if(dx1>0)start=Math.max(start,-di/dx1);else if(dx1<0)stop=Math.min(stop,-di/dx1);else if(di<0)continue;
+      if(dx2>0)start=Math.max(start,-dj/dx2);else if(dx2<0)stop=Math.min(stop,-dj/dx2);else if(dj<0)continue;
+      const dk=1-di-dj;
+      if(dx3>0)start=Math.max(start,-dk/dx3);else if(dx3<0)stop=Math.min(stop,-dk/dx3);else if(dk<0)continue;
+      if(start>stop+1e-6)continue;
+      const offset=Math.max(0,Math.floor(start)-1);
+      lo+=offset;hi=Math.min(right,left+Math.ceil(stop)+1);di+=dx1*offset;dj+=dx2*offset;
+     }
+     for(let xx=lo;xx<=hi;xx++,di+=dx1,dj+=dx2){
       const dk=1-di-dj;if(di<0||dj<0||dk<0)continue;
       const depthAt=dk*iz+di*kz+dj*lz,offset=yy*w+xx;
       if(depthAt<=depth[offset])continue;
@@ -161,6 +182,39 @@ window.EP07CanvasView=function(T){
      }
     }
     a=b;
+   }
+  }
+  // Shallow-water extinction is evaluated along the actual eye ray.
+  // Compact depth contacts are limited to near, indoor geometry on stills.
+  const wet=camera.userData.entryDepth51||0,room=camera.userData.room51;
+  const indoor=!motion&&(room?.closed||0);
+  if(!target&&!section&&(wet||indoor)){
+   for(let i=0;i<w*h;i++){
+    const z=depth[i],c=pixels[i];
+    if(!wet&&z<.135)continue;
+    const y=Math.floor(i/w),x=i-y*w;
+    let r=c&255,g=(c>>8)&255,b=(c>>16)&255;
+    if(indoor&&z>.135){
+     // Small depth steps ground the fittings. Ignore silhouettes against
+     // glass or open water, as they have no nearby receiving surface.
+     let a=0;
+     if(x>5&&x<w-6&&y>5&&y<h-6){
+      for(let j=0;j<8;j++){
+       const offset=j===0?3:j===1?-3:j===2?3*w:j===3?-3*w:j===4?5*w+5:j===5?-5*w-5:j===6?5*w-5:5-5*w;
+       const d=(depth[i+offset]-z)/(z*z);
+       if(d>.008&&d<.41)a+=Math.min(1,d*28)*(1-d/.41);
+      }
+     }
+     const near=Math.min(1,(z-.135)*6)*indoor;
+     const light=near*(.13+.13*(1-y/h)-.086*a);
+     r*=1+light+.045*near;g*=1+light+.018*near;b*=1+light;
+    }
+    if(wet){
+     const d=z>0?1/z:48, trans=1/(1+.039*d*d*wet*wet);
+     const sky=(1-y/h)*wet;
+     r=r*trans+(53+23*sky)*(1-trans);g=g*trans+(97+57*sky)*(1-trans);b=b*trans+(112+60*sky)*(1-trans);
+    }
+    pixels[i]=pack(r,g,b);
    }
   }
   if(!target)ctx.putImageData(dst.image,0,0);

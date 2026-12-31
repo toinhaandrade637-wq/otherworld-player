@@ -2,6 +2,50 @@
 "use strict";
 // Local offline derived steel and wood PBR. Poly Haven CC0 1.0; Rob Tuytel Blue Metal Plate, Fine Grained Wood.
 const EP07V5CabinAssets={"wallC": "src/coast48/wallC.webp", "wallN": "src/coast48/wallN.webp", "wallA": "src/coast48/wallA.webp", "woodC": "src/coast48/woodC.webp", "woodN": "src/coast48/woodN.webp", "woodA": "src/coast48/woodA.webp", "deckC": "src/coast48/deckC.webp", "deckN": "src/coast48/deckN.webp", "deckA": "src/coast48/deckA.webp"};
+// During construction the nameplate and four fender pads have a fixed shell.
+// Broad phase only. Keep the actual Three material groups, front/back tests,
+// object space hit points and original triangle order. No live drawRange edits.
+window.EP07HullProbe48=function(T,root,recursive){
+ const entries=[],local=new T.Ray(),p=new T.Vector3(),inverse=new T.Matrix4();
+ function add(o){
+  if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.raycast!==T.Mesh.prototype.raycast){
+   if(o.raycast!==T.Object3D.prototype.raycast)entries.push({o});
+   return;
+  }
+  const g=o.geometry,a=g.attributes.position,ix=g.index,first=g.drawRange.start;
+  const end=Math.min(ix?.count??a.count,first+g.drawRange.count);
+  if(end-first<192||g.morphAttributes.position||first%3!==0){
+   if(!g.boundingBox)g.computeBoundingBox();
+   entries.push({o});return;
+  }
+  const spans=[],probe=Object.create(o),geo=Object.create(g);
+  geo.drawRange={start:0,count:0};probe.geometry=geo;
+  if(!g.boundingSphere)g.computeBoundingSphere();
+  for(let start=first;start<end;start+=192){
+   const limit=Math.min(start+192,end),box=new T.Box3();
+   for(let i=start;i<limit;i++)box.expandByPoint(p.fromBufferAttribute(a,ix?ix.getX(i):i));
+   spans.push({start,count:limit-start,box:box.expandByScalar(1e-6)});
+  }
+  entries.push({o,probe,spans});
+ }
+ if(recursive)root.traverse(add);else add(root);
+ return ray=>{
+  const hits=[];
+  for(const {o,probe,spans} of entries){
+   if(!ray.layers.test(o.layers))continue;
+   if(!spans){o.raycast(ray,hits);continue}
+   local.copy(ray.ray).applyMatrix4(inverse.copy(o.matrixWorld).invert());
+   const offset=hits.length;
+   for(const span of spans){
+    if(!local.intersectsBox(span.box))continue;
+    probe.geometry.drawRange.start=span.start;probe.geometry.drawRange.count=span.count;
+    probe.raycast(ray,hits);
+   }
+   for(let j=offset;j<hits.length;j++)hits[j].object=o;
+  }
+  return hits.sort((a,b)=>a.distance-b.distance)[0];
+ };
+};
 window.EP07HullPixels48=function(U=1.25,L=-2.45,XL=-18.75,XR=18.75){
   const w=2048,h=512,c=new Uint8Array(w*h*4),arm=new Uint8Array(c.length),seams=[-15.8,-12.9,-9.7,-6.5,-3.3,0,3.2,6.4,9.6,12.8,15.2],fittings=[-15.4,-10.4,5.7,12.4,16.5];
   const clamp=(a,l=0,b=1)=>Math.max(l,Math.min(b,a));
@@ -33,6 +77,7 @@ window.EP07ShipSteps48=function*(ctx){
  function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
  function mat(color,roughness=.64,metalness=.25,extra={}){return new T.MeshStandardMaterial({color,roughness,metalness,...extra});}
  function noiseTexture(kind){
+  if(ctx.renderer?.isSoftware38)return null;
   if(typeof document==="undefined")return null;
   const c=document.createElement("canvas"); c.width=c.height=256;const q=c.getContext("2d");
   q.fillStyle=kind==="deck"?"#aab5b6":kind==="wood"?"#a19787":"#bec8c9";q.fillRect(0,0,256,256);
@@ -745,8 +790,23 @@ window.EP07ShipSteps48=function*(ctx){
  }{const y=deckHeightAt(-18.31,'A')+.06;out.push({face:'A',id:'actual_stern_boarding_apron',active:sternOpen,xMin:-18.97,xMax:-18.29,zMin:RZ(-1.17),zMax:RZ(1.17),y,yMin:y-.015,yMax:y+.015});}return out;}
  // Static batching is local to actual functional groups; doors/gate/interaction identities remain independent.
  function batch(g){for(let ch of g.children.slice())if(ch.isGroup)batch(ch);let groups=new Map();for(let ch of g.children.slice()){if(!ch.isMesh||ch.name||ch.isInstancedMesh||Array.isArray(ch.material)||!ch.geometry?.attributes?.normal)continue;let k=ch.material.uuid+'|'+ch.castShadow+'|'+ch.receiveShadow;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(ch);}
-  for(let a of groups.values()){if(a.length<3)continue;let v=[],n=[],uv=[],idx=[],off=0;for(let o of a){o.updateMatrix();let at=o.geometry.attributes,nm=new T.Matrix3().getNormalMatrix(o.matrix);for(let i=0;i<at.position.count;i++){v.push(...new T.Vector3().fromBufferAttribute(at.position,i).applyMatrix4(o.matrix).toArray());n.push(...new T.Vector3().fromBufferAttribute(at.normal,i).applyMatrix3(nm).normalize().toArray());uv.push(at.uv?at.uv.getX(i):0,at.uv?at.uv.getY(i):0);}if(o.geometry.index)for(let j=0;j<o.geometry.index.count;j++)idx.push(off+o.geometry.index.getX(j));else for(let j=0;j<at.position.count;j++)idx.push(off+j);off+=at.position.count;}
-   let ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(v,3));ge.setAttribute('normal',new T.Float32BufferAttribute(n,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.setIndex(idx);ge.computeBoundingSphere();let q=new T.Mesh(ge,a[0].material);q.castShadow=a[0].castShadow;q.receiveShadow=a[0].receiveShadow;q.name='static_batch';for(let o of a){g.remove(o);o.geometry.dispose();}g.add(q);
+  for(let a of groups.values()){if(a.length<3)continue;const count=a.reduce((sum,o)=>sum+o.geometry.attributes.position.count,0);
+   const v=new Float32Array(count*3),n=new Float32Array(count*3),uv=new Float32Array(count*2),idx=[],vec=new T.Vector3();
+   let off=0;
+   for(const o of a){
+    o.updateMatrix();const at=o.geometry.attributes,nm=new T.Matrix3().getNormalMatrix(o.matrix);
+    for(let i=0;i<at.position.count;i++){
+     vec.fromBufferAttribute(at.position,i).applyMatrix4(o.matrix).toArray(v,3*(off+i));
+     vec.fromBufferAttribute(at.normal,i).applyMatrix3(nm).normalize().toArray(n,3*(off+i));
+     if(at.uv){uv[2*(off+i)]=at.uv.getX(i);uv[2*(off+i)+1]=at.uv.getY(i)}
+    }
+    const I=o.geometry.index;
+    for(let j=0;j<(I?I.count:at.position.count);j++)idx.push(off+(I?I.getX(j):j));
+    off+=at.position.count;
+   }
+   const ge=new T.BufferGeometry();
+   ge.setAttribute('position',new T.BufferAttribute(v,3));ge.setAttribute('normal',new T.BufferAttribute(n,3));
+   ge.setAttribute('uv',new T.BufferAttribute(uv,2));ge.setIndex(idx);ge.computeBoundingSphere();let q=new T.Mesh(ge,a[0].material);q.castShadow=a[0].castShadow;q.receiveShadow=a[0].receiveShadow;q.name='static_batch';for(let o of a){g.remove(o);o.geometry.dispose();}g.add(q);
   }
  }yield '整理船体构件';batch(root);const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,passengerGates};
 };})();

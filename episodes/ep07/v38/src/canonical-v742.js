@@ -34,9 +34,9 @@
   const MOBILITY=Object.freeze({
     cabinCount:12,
     cabinPolicy:'fixed-independent-cabin-per-original-and-mirror',
-    senderAfterHandoff:'remain-at-current-island-outer-ring',
-    receiverAfterHandoff:'walk-current-island-outer-ring-to-next-station',
-    completedAfterHandoff:'return-to-white-ship-assembly-by-docking-order',
+    senderAfterHandoff:'return-to-assigned-blue-ship-cabin',
+    receiverAfterHandoff:'return-to-assigned-blue-ship-cabin',
+    completedAfterHandoff:'travel-in-assigned-cabin-until-six-keys-then-originals-board-white-ship',
     wrongHandoff:'return-key-lock-window-delete-current-tail',
     missedDeparture:'wait-next-cycle-unless-station-five-or-six'
   });

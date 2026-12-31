@@ -9,10 +9,11 @@
    ship.updateWorldMatrix(true,true);const inv=ship.matrixWorld.clone().invert(),p=new T.Vector3(),m=new T.Matrix4();let radial=0;
    ship.traverse(o=>{if(!o.isMesh||!o.geometry?.attributes.position)return;m.multiplyMatrices(inv,o.matrixWorld);const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){p.fromBufferAttribute(a,i).applyMatrix4(m);radial=Math.max(radial,Math.hypot(p.x,R+p.z));}});
    const front=Math.max(7.38,radial-R+.31),pads=[];
+   const nearest=G.EP07HullProbe48?.(T,shell,true)??(ray=>ray.intersectObject(shell,true)[0]);
    for(const x of [-8.8,9.6])for(const y of [.67,-1.78]){
     const contacts=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
      const q=new T.Vector3(x+(i-3)*.075,y+(j-3)*.070,20),v=new T.Vector3(0,0,-1).transformDirection(ship.matrixWorld),ray=new T.Raycaster(q.applyMatrix4(ship.matrixWorld),v,0,25);
-     const hit=ray.intersectObject(shell,true)[0];if(!hit)throw Error('Mooring pad not on actual hull '+x+'/'+y);contacts.push(hit.point.clone().applyMatrix4(inv).z);
+     const hit=nearest(ray);if(!hit)throw Error('Mooring pad not on actual hull '+x+'/'+y);contacts.push(hit.point.clone().applyMatrix4(inv).z);
     }
     pads.push({x,y,contact:Math.max(...contacts),min:Math.min(...contacts),samples:contacts.length});
    }

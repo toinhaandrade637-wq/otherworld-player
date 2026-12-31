@@ -1536,7 +1536,20 @@
       model.add(mesh);mesh.userData={jointShell:true,rings:rings.length,radial:n};
       const J=new V(),A=new V(),B=new V(),C=new V(),d1=new V(),d2=new V(),tangent=new V(),xaxis=new V(),zaxis=new V(),center=new V(),point=new V(),normal=new V(),corner=new V();
       const ringCenters=rings.map(()=>new V()),radialPoint=new V(),otherDelta=new V();
+      // These rest profiles are immutable. All joint bending and contact tests
+      // below still use the current pose, including the inner elbow compression.
+      const profiles=rings.map(o=>{
+        const power=mix(U.p,L.p,o.type===1?o.t:o.type===2?1:0);
+        return Array.from({length:n},(_,k)=>{
+          const a=TAU*k/n;
+          return [o.r[1]*shape(sin(a),power),o.r[2]*shape(cos(a),power),Math.abs(cos(a))];
+        });
+      });
+      const lastUp=new V(),lastLo=new V(),qUp=upper.quaternion.clone(),qLo=lower.quaternion.clone();
+      let lastVersion=-1;
       function update(){
+        if(lastVersion===geo.attributes.position.version&&lastUp.equals(upper.position)&&lastLo.equals(lower.position)&&
+           qUp.equals(upper.quaternion)&&qLo.equals(lower.quaternion))return;
         J.copy(lower.position);
         A.set(0,-length+blend,0).applyQuaternion(upper.quaternion).add(upper.position);
         B.copy(J);C.set(0,-blend,0).applyQuaternion(lower.quaternion).add(lower.position);
@@ -1559,9 +1572,9 @@
             xaxis.set(1,0,0).applyQuaternion(g.quaternion);zaxis.set(0,0,1).applyQuaternion(g.quaternion);
           }
           for(let k=0;k<n;k++){
-            const angle=TAU*k/n,x=r[1]*shape(sin(angle),mix(U.p,L.p,o.type===1?o.t:o.type===2?1:0));
-            let z=r[2]*shape(cos(angle),mix(U.p,L.p,o.type===1?o.t:o.type===2?1:0));
-            if(o.type===1&&z*inside>0)z=inside*Math.min(Math.abs(z),bendLimit*Math.abs(cos(angle))+.002);
+            const pr=profiles[j][k],x=pr[0];
+            let z=pr[1];
+            if(o.type===1&&z*inside>0)z=inside*Math.min(Math.abs(z),bendLimit*pr[2]+.002);
             point.copy(center).addScaledVector(xaxis,x).addScaledVector(zaxis,z);
             const i=(j*n+k)*3;pos[i]=point.x;pos[i+1]=point.y;pos[i+2]=point.z;
           }
@@ -1584,6 +1597,8 @@
           if(f<1){radialPoint.multiplyScalar(Math.max(.12,f)).add(center);pos[i]=radialPoint.x;pos[i+1]=radialPoint.y;pos[i+2]=radialPoint.z;}
         }
         geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
+        lastUp.copy(upper.position);lastLo.copy(lower.position);qUp.copy(upper.quaternion);qLo.copy(lower.quaternion);
+        lastVersion=geo.attributes.position.version;
       }
       return update;
     }
