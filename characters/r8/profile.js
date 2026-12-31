@@ -116,7 +116,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   const corner=bell((a-mw*.93)/6.85)*bell((arc+.47)/5.15)
   const groove=bell((a-mw*.98)/7.7)*bell((arc+.09)/1.25)
   const sideContour=contour*sideWeight*delta*weight
-  const jawRetreat=([6.8,4.4,4.8,4.6,5.0,4.9,7.2,5.2][id]||0)*smooth((d-mouth-12)/18)*smooth((end-d)/8)
+  const jawRetreat=([6.8,4.4,4.8,4.6,5.0,4.9,11.0,5.2][id]||0)*smooth((d-mouth-12)/18)*smooth((end-d)/8)
   return sideContour+frontal*(-1.68*corner-.52*groove+labial+.66*philtrum+alae+naris-.76*wing+muscle+upperCheek+eye+brow-jawRetreat)
  }
 }
