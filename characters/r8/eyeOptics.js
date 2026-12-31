@@ -17,8 +17,8 @@ export function irisTex(id,skin,ex){
  })()
  const {data,width,height}=image
  const w=768,h=192,a=new Uint8Array(w*h*4)
- const R=[5.85,5.72,6.05,5.83,5.93,5.7,5.84,5.76][id]
- const pupil=[2.62,2.38,2.74,2.58,2.46,2.37,2.52,2.34][id]
+ const R=[5.85,7.05,7.25,6.15,5.93,5.7,6.10,5.76][id]
+ const pupil=[2.62,2.55,2.72,2.58,2.46,2.37,2.58,2.34][id]
  const depth=[.87,1.1,1.03,.85,.94,.86,.98,1][id]
  for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++,i+=4){
   const d=k<w/2?-1:1
@@ -44,13 +44,13 @@ export function irisTex(id,skin,ex){
   // highlights on the pupil, keeping the real asymmetric corners.
   const limbus=1-smooth((v-.82)/.34)
   const zone=(1-smooth((abs(y-.23)-2.45)/2.15))*(1-smooth((abs(x)-7.3)/4.1))
-  const texture=zone*(.075+.245*limbus)
+  const texture=zone*(.035+.12*limbus)
   for(let c=0;c<3;c++){
    const n=point+c
    const L=data[n]*(1-u)+data[n+4]*u
    const H=data[n+width*4]*(1-u)+data[n+width*4+4]*u
    const ref=L+(H-L)*q
-   const clean=texture+.49*limbus*zone*smooth((ref-90)/90)
+   const clean=texture+.90*limbus*zone*smooth((ref-90)/90)
    a[i+c]=Math.round(ref+(a[i+c]-ref)*clean)
   }
   a[i+3]=255
