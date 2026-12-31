@@ -40,7 +40,7 @@ export function performer(id=0,world=0){
  const headGain=[.82,.84,.84,.82,.84,.82,.80,.82][id]??.83
  rig.head.scale.x*=headGain
  rig.head.scale.y*=.94
- const depthGain=[.88,.95,.95,.93,.95,.93,.88,.92][id]??.93
+ const depthGain=.95
  rig.head.scale.z*=depthGain
  rig.head.position.y-=.004
  const eyes=id===0?linFace(c,rig.head):addFace(c,rig.head)
