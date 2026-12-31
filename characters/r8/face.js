@@ -165,7 +165,7 @@ export function addFace(c,head){
   const noise=((state>>>24)&255)-127
   // Neutral low-frequency albedo keeps the c.skin vertex pigment intact and
   // breaks the plastic sheen without reintroducing atlas cheek blocks.
-  const drift=noise*.038+2.8*ga(x/23)*ga((y+34)/28)-1.1*ga((abs(x)-44)/19)*ga((y+20)/20)
+  const drift=noise*.12+3.8*ga(x/23)*ga((y+34)/28)-1.55*ga((abs(x)-44)/19)*ga((y+20)/20)
   albedo[k*4]=byte(255+drift)
   albedo[k*4+1]=byte(255+drift*.8)
   albedo[k*4+2]=byte(255+drift*.6)
@@ -188,7 +188,7 @@ export function addFace(c,head){
  // Reintroduce only Xu's softened atlas at low mix for a reversible detail
  // experiment. Every other cast stays on procedural neutral albedo.
  skinMat.map=complexionMap
- skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00020;skinMat.roughnessMap=variation
+ skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00058;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
  function envelope(y){
@@ -309,7 +309,7 @@ export function addFace(c,head){
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
- const nostril=mat('鼻孔 · 湿润阴影',.40)
+ const nostril=mat('鼻孔 · 湿润阴影',.40);nostril.transparent=true;nostril.opacity=f?.42:.82;nostril.depthWrite=false;nostril.forceSinglePass=true
  const nostrilTone=C(f?0x86565c:0x43272a)
  // The fitted female albedo already carries a soft alar occlusion. A second
  // dark insert made the nostrils read as two painted bars in the frontal view,
