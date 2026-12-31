@@ -103,3 +103,28 @@ html[data-portal-scene=ep04] :is(.studio-footer,#studio-tools,.studio-shade){dis
 .quick[data-scene=ep04] img:not([src]){display:none}
 .quick[data-scene=ep04]::before{content:"";width:32%;height:2em;flex-shrink:0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23e6cd9d' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M5 23c5-4 0-16 11-16s6 12 11 16zM13 25q3 6 6 0M16 7V3M10 19h12'/%3E%3C/svg%3E")}
 @media(min-width:1280px){.welcome .quicklinks:has(>a:nth-child(10)){grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* EP00 recovery uses the existing navigation and keeps live actions unavailable. */
+body.court-stills :is(#stage-poster,#studio-tools,#studio-panel,.studio-footer,#pathBar,#light-control,#quality-control,[data-portal-action="capture"],#stream-state,#portal-status){display:none!important}
+#court-preview{position:absolute;inset:0;z-index:2;background:#120e0d;display:flex;align-items:flex-end;justify-content:center;padding:0 var(--pad) clamp(14px,4vh,44px)}
+#court-preview>img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%}
+#court-preview>div{position:relative;background:#131d22ef;color:var(--ink);border:1px solid var(--edge);border-radius:17px;box-shadow:0 8px 30px #0005;padding:12px 15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-height:calc(100% - 126px);overflow:auto}
+#court-preview p{width:100%;text-align:center;margin:0;color:var(--muted);font-size:13px}
+#court-preview>div>div{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#court-preview button{padding:7px 13px;border-radius:24px;border:1px solid var(--edge);background:transparent;min-height:40px}
+#court-preview button:hover,#court-preview button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#f4cf8b10}
+#court-preview #court-retry{background:var(--gold);color:#25160e}
+@media(max-width:620px){
+ #court-preview>div{padding:10px;gap:6px}
+ #court-preview>div>div{width:100%;flex-wrap:nowrap}
+ #court-preview button{padding:5px 8px;font-size:12px;line-height:1.35;min-height:44px}
+ #court-preview button[data-area=court]{white-space:nowrap}
+ #court-preview p{font-size:12px}
+ #court-preview>img{top:90px;height:calc(100% - 220px)}
+}
+@media(max-height:440px){
+ #court-preview{padding-bottom:7px}
+ #court-preview>div{padding:7px;gap:5px;max-height:calc(100% - 105px)}
+ #court-preview button{font-size:12px;padding:5px 9px;min-height:35px}
+ #court-preview>img{top:0;height:100%}
+}

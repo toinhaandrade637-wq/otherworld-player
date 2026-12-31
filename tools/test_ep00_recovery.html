@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间乐园 · 万界图形恢复复测</title>
+<style>body{background:#15262d;color:#fff;font:14px/1.6 system-ui;margin:0}iframe{width:100%;height:75vh;border:0}pre{margin:10px;white-space:pre-wrap}</style>
+<iframe title="万界恢复测试" src="../index.html#ep00"></iframe>
+<pre role="status">仅在此测试页的内嵌万界中模拟图形中断，不影响已打开的制作台。</pre>
+<script type="module">
+const host=document.querySelector('iframe'),out=document.querySelector('pre'),w=host.contentWindow;
+const find=s=>w.document.querySelector(s),active=()=>find('[data-portal-frame]');
+const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+async function until(test,msg){
+ const end=performance.now()+80000;
+ while(!test()){check(performance.now()<end,msg);await new Promise(r=>setTimeout(r,80))}
+}
+async function run(){
+ await until(()=>w.OWStudio?.getState().ready||find('#court-preview'),'首帧超时');
+ const first=active(),api=first.contentWindow.EP00;
+ const initial=!!api?.ready;
+ if(initial){
+  const gl=first.contentDocument.getElementById('view').getContext('webgl2');
+  const ext=gl.getExtension('WEBGL_lose_context');
+  check(ext,'浏览器不支持模拟图形中断');
+  ext.loseContext();
+  await until(()=>find('#court-preview'),'中断后没有静态预览');
+  check(!api.ready&&gl.isContextLost(),'旧画布仍在运行');
+ }
+ check(!w.OWStudio.getState().ready&&first.inert,'静态预览仍有实时操作');
+ const buttons=w.document.querySelectorAll('#court-preview [data-area]');
+ check(buttons.length===3,'缺少预览机位');
+ for(const b of buttons){
+  b.click();
+  const img=find('#court-preview img');
+  await img.decode();check(img.naturalWidth>0&&img.alt.includes(b.textContent)&&b.getAttribute('aria-pressed')==='true','机位图不符');
+ }
+ check(active()===first,'预览重新创建了场景');
+ find('#court-retry').click();
+ await until(()=>active()&&active()!==first,'没有重开本场');
+ check(!first.isConnected&&w.document.querySelectorAll('[data-portal-frame]').length===1,'仍有旧场景');
+ await until(()=>w.OWStudio.getState().ready||find('#court-preview'),'重开后超时');
+ const ready=w.OWStudio.getState().ready;
+ if(initial)check(ready&&!find('#court-preview'),'图形恢复未成功');
+ if(ready)check(!find('#studio-quality').disabled,'画质菜单未恢复');
+ find('.brand').click();
+ await until(()=>!active()&&!find('#court-preview'),'退出未清理');
+ out.textContent=initial?'通过 · 图形中断、三处静态预览、单场重开、画质恢复、返回总览':'仅验证三维启动失败时的静态预览与重试，未模拟运行中断。';
+ document.body.dataset.result=initial?'pass':'partial';
+}
+run().catch(e=>{document.body.dataset.result='fail';out.textContent='失败 · '+e.message});
+</script></html>

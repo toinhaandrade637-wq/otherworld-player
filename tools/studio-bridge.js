@@ -278,6 +278,71 @@ function campusDisplay({win:w,doc:d}){
   dispose(){observer.disconnect();css.remove();if(scene.onBeforeRender===connect)scene.onBeforeRender=before}
  };
 }
+// A failed context is local to this frame. Keep the portal and navigation alive
+// and only request stills for the wing the visitor chooses.
+let failedCourt=null;
+function clearCourtPreview(){
+ if(!failedCourt)return;
+ failedCourt.panel.remove();
+ document.body.classList.remove('court-stills');
+ failedCourt=null;
+}
+function showCourtPreview(frame,lost,reason=''){
+ if(!frame||frame!==activeFrame()||frame.dataset.worldId!=='ep00'||failedCourt)return;
+ const child=frame.contentWindow;
+ let area='court';
+ try{if(child.EP00?.ready)area=child.EP00.inspect().area}catch{}
+ const panel=document.createElement('section');
+ panel.id='court-preview';panel.setAttribute('aria-label','万界骰庭静态预览');
+ const photo=document.createElement('img'),controls=document.createElement('div');
+ const status=document.createElement('p'),views=document.createElement('div');
+ status.setAttribute('role','status');
+ status.textContent=lost?'图形连接已中断，当前为静态预览。重试将回到三门庭。':
+  /无法创建 WebGL 2 画布/.test(reason)?'WebGL 2 暂不可用，当前为静态预览。可关闭多余的三维页面后重试。':
+  '三维场景未能载入，当前为静态预览。请检查网络后重试。';
+ const options=[['garden','左门 · 万象花园','gGate-full'],['court','三门庭','hero'],['museum','右门 · 地狱遗失博物馆','mClock-full']];
+ function select(id){
+  const [,label,shot]=options.find(v=>v[0]===id);
+  photo.alt='静态预览 · '+label;photo.src='episodes/ep00/stills/'+shot+'.webp?v=r2';
+  for(const b of views.children)b.setAttribute('aria-pressed',String(b.dataset.area===id));
+ }
+ for(const [id,label] of options){
+  const b=document.createElement('button');b.type='button';b.dataset.area=id;
+  b.textContent=label;b.onclick=()=>select(id);views.append(b);
+ }
+ select(options.some(v=>v[0]===area)?area:'court');
+ const retry=document.createElement('button');
+ retry.id='court-retry';retry.type='button';retry.textContent='重试三维';
+ retry.onclick=()=>{if(frame===activeFrame())window.OtherworldPortal.reload()};
+ controls.append(status,views,retry);panel.append(photo,controls);
+ failedCourt={frame,panel};
+ frame.inert=true;
+ if(document.body.classList.contains('studio-clean'))document.getElementById('studio-restore')?.click();
+ document.getElementById('portal-stage').append(panel);
+ document.body.classList.add('court-stills');
+ // Stop movement and rendering even if the driver's restore event never comes.
+ child.dispatchEvent(new child.Event('ep00:dispose'));
+ publish(true);
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.data?.type!=='ep00-fail')return;
+ const f=activeFrame();
+ if(f&&e.source===f.contentWindow)showCourtPreview(f,false,e.data.reason);
+});
+function watchCourt(frame){
+ if(!frame||frame.dataset.worldId!=='ep00'||frame!==activeFrame())return;
+ const d=frame.contentDocument,canvas=d?.getElementById('view');
+ if(!canvas)return;
+ canvas.addEventListener('webglcontextlost',()=>{
+  if(frame.contentDocument===d)showCourtPreview(frame,true);
+ },{once:true});
+ const error=d.getElementById('load');
+ if(error&&!error.hidden&&error.textContent.startsWith('场景未能载入'))showCourtPreview(frame,false,error.textContent);
+}
+document.addEventListener('load',e=>{
+ if(e.target.tagName==='IFRAME')watchCourt(e.target);
+},true);
+watchCourt(activeFrame());
 function courtDisplay(w,base){
  const {snapshot,invoke}=base;
  let startup=null;
@@ -484,6 +549,7 @@ function baguaAdapter(where){const w=where.win,model=()=>w.OWBagua;return {ready
 function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
 function ensure(){
  const p=portalState(),f=activeFrame(),scene=p.id||null;
+ if(failedCourt&&failedCourt.frame===f){if(attached)disconnect();return {scene,adapter:null};}
  if(!f||!scene){if(attached)disconnect();return {scene,adapter:null};}
  const where=locate(f,scene);
  if(!where||where.blocked){if(attached)disconnect();return {scene,adapter:null,error:where?.blocked?'当前本地浏览器隔离内层控制。可直接使用场景原生工具，截图功能独立可用。':null};}
@@ -525,7 +591,7 @@ function subscribe(fn){if(typeof fn!=='function')return()=>{};subs.add(fn);fn(ge
 const bridge={getState,setCamera,prevCamera:()=>stepCamera(-1),nextCamera:()=>stepCamera(1),invoke:(id,value)=>run('invoke',id,value),toggleNativePanel:(force,category)=>run('toggleNativePanel',force,category),returnDirector:()=>run('returnDirector'),subscribe,refresh:()=>publish(true)};
 window.OWStudio=window.OtherworldStudio=bridge;
 function start(){clearInterval(timer);publish(true);timer=setInterval(()=>{if(activeFrame())publish();},700);}
-window.addEventListener('otherworld:scenechange',()=>{disconnect();publish(true);});
+window.addEventListener('otherworld:scenechange',()=>{clearCourtPreview();disconnect();publish(true);});
 window.addEventListener('otherworld:studiomodechange',()=>queueMicrotask(()=>publish()));
 window.addEventListener('pagehide',()=>{clearInterval(timer);disconnect();subs.clear();},{once:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
