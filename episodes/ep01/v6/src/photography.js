@@ -134,14 +134,15 @@ function create(T,scene,renderer,camera,world,renderTrace) {
   }
   scene.background=new T.Color(0xdce5e8);
   function drawDirect(){const was=prepare();let returned=false;try{renderer.render(scene,camera);returned=true;renderTrace?.pixels?.('direct-display',renderer.domElement.width,renderer.domElement.height);}finally{restore(was,returned)}}
-  if(!useDepth)return {draw:drawDirect,depth:false,idleLocalShadowStats};
+  if(!useDepth)return {draw:drawDirect,depth:false,idleLocalShadowStats,recreateGpuTargets:()=>{warmLocalMap=null;return{depth:false};}};
 
   // Three does not apply an output transform to an offscreen linear target.
   // Keep the HDR highlights for the final lens transfer. Colour and depth are
   // resolved together, followed by an edge-aware subpixel filter.
-  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,
+  const makeTarget=()=>new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,
     samples:0,
     depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)});
+  let target=makeTarget();
   const out=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const uniforms={beauty:{value:target.texture},depthMap:{value:target.depthTexture},
     pixel:{value:new T.Vector2()},lens:{value:new T.Vector4()},eye:{value:camera.matrixWorld}};
@@ -246,7 +247,14 @@ function create(T,scene,renderer,camera,world,renderTrace) {
     finally{try{renderer.setRenderTarget(old);}finally{restore(was,returned);}}
     renderer.render(out,cam);renderTrace?.pixels?.('lens-display',renderer.domElement.width,renderer.domElement.height);
   }
-  return {draw,depth:true,setDiagnosticDirect,idleLocalShadowStats};
+  function recreateGpuTargets(){
+    const prior={color:target.texture.uuid,depth:target.depthTexture.uuid};
+    // Called only after a real WebGL context generation change. Old GL
+    // handles are invalid; drop them without dispatching stale disposers.
+    target=makeTarget();uniforms.beauty.value=target.texture;uniforms.depthMap.value=target.depthTexture;warmLocalMap=null;
+    return {depth:true,prior,color:target.texture.uuid,depthTexture:target.depthTexture.uuid};
+  }
+  return {draw,depth:true,setDiagnosticDirect,idleLocalShadowStats,recreateGpuTargets};
 }
 root.EP01Photography={create};
 })(window);

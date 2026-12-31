@@ -23,7 +23,7 @@ THE SOFTWARE.
 
 Adapted only module binding (r159 same build). Original Three.js addon: examples/jsm/lights/RectAreaLightUniformsLib.js
 */
-(function(root){'use strict';root.EP01RectAreaLTC={init:function(T){if(T.UniformsLib.LTC_FLOAT_1&&T.UniformsLib.LTC_HALF_1)return true;
+(function(root){'use strict';root.EP01RectAreaLTC={init:function(T,{force=false}={}){if(!force&&T.UniformsLib.LTC_FLOAT_1&&T.UniformsLib.LTC_HALF_1)return true;
 const {
 	ClampToEdgeWrapping,
 	DataTexture,

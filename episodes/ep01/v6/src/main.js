@@ -95,6 +95,12 @@
   $('view').appendChild(renderer.domElement);
   renderer.domElement.tabIndex = 0;
 
+  const restoreQuery=new URLSearchParams(location.search),restoreValues=restoreQuery.getAll('contextRestore');
+  const restoreOptIn=restoreValues.length===1&&restoreValues[0]==='regen'&&!restoreQuery.has('qa');
+  const forceValues=restoreQuery.getAll('contextRestoreTest'),forceRestoreTest=restoreOptIn&&forceValues.length===1&&forceValues[0]==='1';
+  let originalEnvironmentTarget=null,rendererRecovery=null;
+  if(restoreOptIn)await import('./context-recovery.js?v=ep01-r63-context-restore');
+  if(forceRestoreTest)await import('./context-force-test.js?v=ep01-r64-context-force');
   const scene = new T.Scene();
   scene.background = new T.Color(0x1c1612);
   const lightEnv=new T.Scene();lightEnv.background=new T.Color(0x6a6258);
@@ -104,7 +110,7 @@
   envBox(0xc7bba7,.8,0,1.5,-5,12,3,0);
   {
     const pmrem=new T.PMREMGenerator(renderer),envTarget=pmrem.fromScene(lightEnv,.065);
-    scene.environment=envTarget.texture;pmrem.dispose();
+    scene.environment=envTarget.texture;pmrem.dispose();if(restoreOptIn)originalEnvironmentTarget=envTarget;
     // Six face centres of the real PMREM LOD0 cubeUV atlas. Other atlas
     // regions can be unused; do not mistake their black texels for failure.
     if(renderTrace.enabled)renderTrace.sampleTarget('pmrem-initial',envTarget,[.125,.375].flatMap(y=>[1/6,.5,5/6].map(x=>[x,y])));
@@ -541,6 +547,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   function liveSample(){return finalLive.decorate(live.sample())}
   function liveState(){return {...live.snapshot(),final:finalLive.snapshot()}}
   function liveStep(dt,observed=true){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return liveState();
     // Every observed ≤75ms interval actually updates the actor/prop mesh,
     // then measures hands/soles/optical contacts before the next substep.
     window.EP01ObservedStep.advance(dt,observed,
@@ -590,6 +597,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
    $('clock').textContent=s.clock;$('summary').textContent=q.message+' · 芯片 '+s.chipsIn+'/3';
   }
   function startLive(mode){
+    if((typeof restoreOptIn!=='undefined'&&restoreOptIn)||(typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     liveInputTrace=[];liveInputNotice='';
     liveMode=true;storyMode=false;storyPlaying=false;clockOn=false;clearScout();coldOpen=false;storyActor='';
     livePaths=false;clearLivePaths();entryDoorView.change(false);live.reset(mode);finalLive.reset();applyCameraPreset(mode==='third'?'cup_floor':mode==='desk'?'pod':mode==='local'?'under_sofa':'green');liveRender();refreshLive();
@@ -597,6 +605,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   }
   function leaveLive(){liveFocus=false;liveMode=false;livePaths=false;clearLivePaths();$('liveBody').hidden=true;return true}
   function liveCommand(cmd,val){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
    if(cmd==='startThird'&&window.EP01ThirdLive)return startLive('third');if(cmd==='startDesk')return startLive('desk');if(cmd==='startLocal')return startLive('local');if(cmd==='startFull')return startLive('full');
    if(cmd==='exit'){leaveLive();selectBeat('07');return true}
    if(!liveMode)return false;
@@ -689,13 +698,13 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     actList.innerHTML = '';
     for (const a of ACTIONS) {
       const b = document.createElement('button'); b.className = 'act-btn'; b.dataset.act = a.id; b.textContent = a.label;
-      b.addEventListener('click', () => { if(liveMode)return;storyMode=false;storyPlaying=false;if(!a.id.startsWith('route_'))clearScout(); a.run(); if(!preview)refreshUI(); });
+      b.addEventListener('click', () => { if(liveMode||rendererRecovery?.blocking()||restoreOptIn&&!a.id.startsWith('route_'))return;storyMode=false;storyPlaying=false;if(!a.id.startsWith('route_'))clearScout(); a.run(); if(!preview)refreshUI(); });
       actList.appendChild(b); actButtons[a.id] = b;
     }
     const h = document.createElement('h4'); h.textContent = '掌印（本人，插钥后）'; actList.appendChild(h);
     for (const [id, name] of PALM_ORDER) {
       const b = document.createElement('button'); b.className = 'act-btn palm-btn'; b.dataset.palm = id; b.textContent = name;
-      b.addEventListener('click', () => { if(liveMode)return;storyMode=false;storyPlaying=false;game.pressPalm(id); refreshUI(); });
+      b.addEventListener('click', () => { if(liveMode||restoreOptIn||rendererRecovery?.blocking())return;storyMode=false;storyPlaying=false;game.pressPalm(id); refreshUI(); });
       actList.appendChild(b); actButtons['palm_' + id] = b;
     }
   }
@@ -721,6 +730,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const trips={first:[0,480,'aye','第一趟 · 沙发底'],second:[495,938,'cheng','第二趟 · 书桌下'],
     third:[1005,1755,'ji','第三趟 · 猫爪'],rescue:[675,765,'chen','陈默 · 安全侧救援']};
   function previewRoute(key){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     if(liveMode||!Object.hasOwn(trips,key))return false;
     clockOn=false;storyMode=storyPlaying=playWhole=false;clearScout();
     const [start,end,actor,label]=trips[key];
@@ -848,6 +858,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     camera.near=.0005;camera.fov=66;localSun.visible=true;localSun.target.position.set(p.p[0],p.y,p.p[1]);localSun.position.set(p.p[0]-.75,p.y+1.2,p.p[1]+.75);camera.position.set(p.p[0],y,p.p[1]);camera.lookAt(p.p[0]+Math.sin(lookYaw)*.20,y-.006,p.p[1]+Math.cos(lookYaw)*.20);camera.updateProjectionMatrix();world.ceiling.visible=true;
   }
   function seekStory(t,keepCamera=true){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     if(liveMode)leaveLive();
     if(!Number.isFinite(t))return false;storyMode=true;clearScout();clockOn=false;
     storyT=Math.max(-21,Math.min(1800,t));coldOpen=storyT< -11;
@@ -874,6 +885,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     Story.ids.forEach((id,i)=>{const pts=[];let prev=Story.at(id,b.start).p;for(let k of Story.tracks[id]){if(k.t<=b.start||k.t>=b.end)continue;if(k.cut){prev=k.p;continue;}pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(k.p[0],Story.floorHeight(k.p)+.014,k.p[1]));prev=k.p;}const end=Story.at(id,b.end).p;pts.push(new T.Vector3(prev[0],Story.floorHeight(prev)+.014,prev[1]),new T.Vector3(end[0],Story.floorHeight(end)+.014,end[1]));if(pts.length)stagePaths.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:colors[i],transparent:true,opacity:storyActor&&storyActor!==id?.25:1})));});scene.add(stagePaths);dirty=true;
   }
   function reviewStation(id){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     const r=L.REVIEW_STATIONS.find(x=>x.id===id);if(!r)return false;
     activeReviewId=id;storyActor='';$('storyActor').value='';
     // While playing the real game this is only a camera switch: no resets or
@@ -921,6 +933,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     selectBeat('01');
   }
   function setGraphicsQuality(mode){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))return false;
     if(!graphicsQuality.set(mode))return false;
     const select=$('graphicsQualitySelect');if(select)select.value=graphicsQuality.state().mode;
     dirty=true;
@@ -943,6 +956,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange',()=>{
     const now=performance.now();
+    if(rendererRecovery?.blocking()){lastNow=now;return;}
     if(document.hidden){
       hiddenAt=now;storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';
       if(liveMode&&!qaManual){
@@ -989,7 +1003,14 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     // stays on the original continuous render/update route.
     if(window.EP01Boot?.firstDrawFailed&&!window.EP01Boot?.firstFrameRendered)return;
     if(!qaRuleDraw&&!qaKeyDraw&&!qaSnagDraw)requestAnimationFrame(frame);
+    let restoreFrame=false;
+    if(rendererRecovery?.blocking()){
+      const decision=rendererRecovery.beforeFrame();lastNow=now;
+      if(decision!=='draw')return;
+      restoreFrame=true;dirty=true;
+    }
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
+    if(!restoreFrame){
     if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
     if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=!$('storyPaths').checked && storyLens(stageView.last())!==storyLens(sampleStory(next));seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
     if(!liveMode&&!storyMode&&preview)updateRoute(dt);
@@ -999,10 +1020,11 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     if(walkView?.active){camera.userData.cutaway=false;walkView.update(dt);}
     const movingWalk=walkView?.interacting(now);
     if(graphicsQuality.beforeFrame(movingWalk,rawDt*1000,renderMs))dirty=true;
+    }
     if (dirty) {
       const t=performance.now(),boot=window.EP01Boot;
-      try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();renderTrace.finish?.();renderMs=performance.now()-t;finishInitialDraw(boot,renderMs);}
-      catch(err){renderTrace.finish?.(err);if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
+      try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();renderTrace.finish?.();renderMs=performance.now()-t;if(restoreFrame){rendererRecovery.finishDraw();lastNow=performance.now();}else finishInitialDraw(boot,renderMs);}
+      catch(err){renderTrace.finish?.(err);if(restoreFrame){rendererRecovery.finishDraw(err);dirty=false;return;}if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
       if(boot?.firstDrawFailed&&!boot.firstFrameRendered){dirty=false;return;}
       graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false;
     }
@@ -1154,6 +1176,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     };
   }
   function invoke(id, value) {
+    if(typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking())return false;
     if (typeof id !== 'string' || !id.startsWith('ep01:')) return false;
     const cmd = id.slice(5);
     // Presentation-only actions must precede all route/story/live mutations.
@@ -1167,6 +1190,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     if(cmd.startsWith('story:')){if(liveMode)return false;const id=cmd.slice(6);if(walkView.active){walkView.stop();renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}if(id==='whole')return startWholePlayback();if(id==='speed'){if(liveMode||!['1','4','16','64'].includes(String(value)))return false;$('storySpeed').value=String(value);return true;}if(liveMode)leaveLive();if(id==='play'){$('storyPlay').click();return true;}if(id==='seek'){storyEnd=1800;seekStory(Number(value),false);return true;}return selectBeat(id);}
     if(liveMode)return false;
     if(cmd.startsWith('route:')){storyMode=false;storyPlaying=false;return previewRoute(cmd.slice(6));}
+    if(typeof restoreOptIn!=='undefined'&&restoreOptIn)return false;
     storyMode=false;storyPlaying=false;
     clearScout();
     if (cmd === 'reset') { game.reset(); clockOn = false; }
@@ -1187,6 +1211,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   }
 
   function captureFullQuality(){
+    if((typeof rendererRecovery!=='undefined'&&rendererRecovery?.blocking()))throw Error('graphics context recovery is not an observed frame');
     const r=renderer.getPixelRatio(),full=graphicsQuality.captureRatio();
     try{
       if(r!==full)renderer.setPixelRatio(full);
@@ -1217,7 +1242,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     ...(rendererWatch.enabled?{renderWatch:{state:renderDiagnostic.state,report:rendererWatch.report}}:{}),
     ...(renderTrace.enabled?{renderDiagnostic:{state:renderDiagnostic.state,report:renderTrace.report,request:()=>{renderTrace.request('requested');dirty=true;}}}:{}),
     selectStudioCamera,
-    setCamera: id => { if (!CAMERAS.some(c => c.id === id)) return false; applyCameraPreset(id); return true; },
+    setCamera: id => { if(rendererRecovery?.blocking())return false; if (!CAMERAS.some(c => c.id === id)) return false; applyCameraPreset(id); return true; },
     invoke,
     capture: captureFullQuality,
     micro:{ao:microAO,look:()=>microLook,setLook:enabled=>{if(enabled){microLook=window.EP01MicroLook?.apply(T,stageView);}else{microLook?.rollback();microLook=null;}return !!microLook;},probe:(station,res)=>window.EP01MicroLook?.captureProbe(T,renderer,scene,world,stageView,station,res)},
@@ -1235,6 +1260,30 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   document.querySelectorAll('[data-take]').forEach(b=>b.addEventListener('click',()=>reviewStation(b.dataset.take)));
   $('collapse').addEventListener('click', () => document.body.classList.toggle('collapsed'));
   window.EP01Boot = { ready: true, at: performance.now(), firstFrameRendered:false, firstRenderedAt:null, firstRenderMs:null, firstDrawFailed:false, firstDrawFailure:null };
+  if(restoreOptIn){
+    rendererRecovery=window.EP01ContextRecovery.create({T,renderer,scene,lightEnv,initialTarget:originalEnvironmentTarget,photo,cat:hooks.catRig?.group,
+      ltcInit:(...args)=>window.EP01RectAreaLTC?.init(...args),
+      eligible:()=>!window.EP01Boot.firstFrameRendered?'first actual draw not complete':liveMode||clockOn||['prep','gap','running'].includes(game.phase)?'active game/master clock is outside recovery scope':nativeContact?'optional native-contact GPU target is outside recovery scope':null,
+      interrupt:()=>{storyPlaying=false;$('storyPlay').textContent='▶ 播放场次';if(walkView?.active){walkView.stop();refreshWalk();}lastNow=performance.now();},
+      status:(state,reason)=>{
+        const cover=$('loading'),text=$('loadText');if(!cover||!text)return;
+        if(state==='redrawn'){cover.style.display='none';return;}
+        cover.style.display='grid';cover.dataset.bootStage='context-restore-'+state;
+        text.textContent=state==='failed'?'图形观察已中断，未自动重试。'+(reason||''):'真实图形上下文正在恢复；已暂停当前观察，画面尚未确认。';
+      }
+    });
+    originalEnvironmentTarget=null;
+    window.EP01.contextRecovery={report:rendererRecovery.report};
+    if(forceRestoreTest&&window.EP01ContextForceTest.selected(location.search)){
+      window.EP01ContextForceTest.mount({document,renderer,recovery:rendererRecovery,
+        eligible:()=>!window.EP01Boot.firstFrameRendered||dirty?'请先等待当前真实静止画面完成':document.hidden?'需保持页面可见':liveMode||storyPlaying||clockOn||preview||walkView?.active||['prep','gap','running'].includes(game.phase)||nativeContact?'仅支持静止住宅观察；游戏、活动路线、原生接触实验均不适用':renderDiagnostic.state().mode!=='baseline'?'先使用原始照明模式':null,
+        visible:()=>!document.hidden,
+        snapshot:()=>{const q=stageView.last();return {storyMode,storyT,storyPlaying,clockOn,liveMode,coldOpen,activeCamId,game:game.getState(),director:{t:q?.t??null,players:Object.fromEntries(Object.entries(q?.players||{}).map(([id,p])=>[id,{p:p.p?.slice(),kind:p.kind,target:p.target?.slice()??null}])),props:q?.props??null,cat:q?.cat??null},camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),target:target.toArray(),fov:camera.fov,near:camera.near,far:camera.far}};}
+      });
+    } 
+
+  }
+
   if(qaManual&&finishQuery.get("stills")==="1"){
     // Explicit manual stills mode does not request animation frames.
     window.EP01.ready=true;

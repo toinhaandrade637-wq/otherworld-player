@@ -1,0 +1,132 @@
+{
+  "scope": "actual authored native static cat buffers/source-image dimensions and encoded digests; CPU recovery inspection only, no GPU upload/pixels",
+  "audit": {
+    "meshes": 1,
+    "attrs": 3,
+    "textures": 3,
+    "missing": [],
+    "native": [
+      {
+        "name": "fixed_authored_grab3d_shortcoat_mesh",
+        "geometry": "ac95b1b1-8a2c-497d-8e54-3ccbee294d41",
+        "attributes": {
+          "position": {
+            "count": 212806,
+            "bytes": 2553672
+          },
+          "normal": {
+            "count": 212806,
+            "bytes": 2553672
+          },
+          "uv": {
+            "count": 212806,
+            "bytes": 1702448
+          }
+        },
+        "index": {
+          "count": 1147515,
+          "bytes": 4590060
+        },
+        "materials": [
+          {
+            "uuid": "7faf4685-2e2b-4331-86d8-99f728b2b1d2",
+            "textures": {
+              "map": {
+                "uuid": "e61c351a-5bf8-4d71-9c33-24e5d918d3f9",
+                "width": 1024,
+                "height": 1024,
+                "type": 1009,
+                "format": 1023,
+                "mapping": 300,
+                "colorSpace": "srgb",
+                "version": 1,
+                "sourceVersion": 1,
+                "source": "9b294ceb-016d-43b8-b9e0-102fa2fd6346"
+              },
+              "roughnessMap": {
+                "uuid": "5c6c3831-1c3c-472e-bca9-508154ce1285",
+                "width": 1024,
+                "height": 1024,
+                "type": 1009,
+                "format": 1023,
+                "mapping": 300,
+                "colorSpace": "",
+                "version": 1,
+                "sourceVersion": 1,
+                "source": "64d5f230-6e26-46cd-a61f-100ea55d7211"
+              },
+              "metalnessMap": {
+                "uuid": "5c6c3831-1c3c-472e-bca9-508154ce1285",
+                "width": 1024,
+                "height": 1024,
+                "type": 1009,
+                "format": 1023,
+                "mapping": 300,
+                "colorSpace": "",
+                "version": 1,
+                "sourceVersion": 1,
+                "source": "64d5f230-6e26-46cd-a61f-100ea55d7211"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "unchanged": {
+    "geometry": "ac95b1b1-8a2c-497d-8e54-3ccbee294d41",
+    "attributes": {
+      "position": {
+        "count": 212806,
+        "sha": "7964058d06dba6fdf756b45c58c7a037924d5713ad89bedde032a915994db931"
+      },
+      "normal": {
+        "count": 212806,
+        "sha": "9494eaef0dfe2eb407b8008edc8b5c74ccf9e1b1fc89f71f6436cba395f99916"
+      },
+      "uv": {
+        "count": 212806,
+        "sha": "1c916aadff5c98122b1bd405fa76af6fda118a064cccb2bebe1f3cb07d83d30f"
+      }
+    },
+    "index": "8a175df13e811f657c4453b1c88920892568174a99763a9e9bf8fd7bffe681f1",
+    "material": "7faf4685-2e2b-4331-86d8-99f728b2b1d2",
+    "textures": {
+      "map": {
+        "uuid": "e61c351a-5bf8-4d71-9c33-24e5d918d3f9",
+        "source": "9b294ceb-016d-43b8-b9e0-102fa2fd6346",
+        "sourceVersion": 1,
+        "version": 1,
+        "image": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2"
+      },
+      "roughnessMap": {
+        "uuid": "5c6c3831-1c3c-472e-bca9-508154ce1285",
+        "source": "64d5f230-6e26-46cd-a61f-100ea55d7211",
+        "sourceVersion": 1,
+        "version": 1,
+        "image": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4"
+      },
+      "metalnessMap": {
+        "uuid": "5c6c3831-1c3c-472e-bca9-508154ce1285",
+        "source": "64d5f230-6e26-46cd-a61f-100ea55d7211",
+        "sourceVersion": 1,
+        "version": 1,
+        "image": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4"
+      }
+    }
+  },
+  "images": [
+    {
+      "sha256": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+      "bytes": 283962,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "sha256": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+      "bytes": 21197,
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

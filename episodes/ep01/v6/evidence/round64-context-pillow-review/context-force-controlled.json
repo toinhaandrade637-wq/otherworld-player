@@ -1,0 +1,2719 @@
+{
+  "scope": "controlled extension/event fixtures only, no real context loss or actual GPU recovery claim",
+  "queryPass": true,
+  "rows": [
+    {
+      "case": "single genuine ordered event simulation",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "redrawn",
+        "failure": null,
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "redrawn",
+            "at": 50,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "redrawn",
+            "generation": 1,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "rendererReturned": true,
+            "drawReturnedAt": 50,
+            "drawCalls": 123
+          }
+        ],
+        "recovery": {
+          "state": "redrawn",
+          "generation": 1,
+          "attempts": 1,
+          "receipt": {
+            "rendererReturned": true,
+            "drawReturnedAt": 50,
+            "drawInfo": {
+              "calls": 123
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "second loss after valid returned frame",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextlost 事件、恢复资格或当前观察状态不符",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "redrawn",
+            "at": 50,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "redrawn",
+            "generation": 1,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "rendererReturned": true,
+            "drawReturnedAt": 50,
+            "drawCalls": 123
+          },
+          {
+            "type": "contextlost",
+            "at": 50,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "failed",
+            "generation": 2,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "failed",
+            "at": 50,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "failed",
+            "generation": 2,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "真实 contextlost 事件、恢复资格或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "failed",
+          "generation": 2,
+          "attempts": 1,
+          "receipt": {
+            "rendererReturned": true,
+            "drawReturnedAt": 50,
+            "drawInfo": {
+              "calls": 123
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "unsupported extension",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "WEBGL_lose_context 不受支持；未触发任何模拟状态",
+        "before": null,
+        "events": [
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "reason": "WEBGL_lose_context 不受支持；未触发任何模拟状态"
+          }
+        ],
+        "recovery": {
+          "state": "idle",
+          "generation": 0,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "ineligible original frame",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "not idle",
+        "before": null,
+        "events": [
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "reason": "not idle"
+          }
+        ],
+        "recovery": {
+          "state": "idle",
+          "generation": 0,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "unsolicited context lost",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextlost 事件、恢复资格或当前观察状态不符",
+        "before": null,
+        "events": [
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "reason": "真实 contextlost 事件、恢复资格或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "lost",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "synthetic nontrusted lost",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextlost 事件、恢复资格或当前观察状态不符",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": false,
+            "defaultPrevented": true
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "真实 contextlost 事件、恢复资格或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "lost",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "loss not preventable",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextlost 事件、恢复资格或当前观察状态不符",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": false
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "真实 contextlost 事件、恢复资格或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "lost",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "inspection changed during loss",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextlost 事件、恢复资格或当前观察状态不符",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                2,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                2,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "reason": "真实 contextlost 事件、恢复资格或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "lost",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "no actual lost event",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "等待真实事件或真实绘制超过限时；未自动重试",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "failed",
+            "at": 101,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "等待真实事件或真实绘制超过限时；未自动重试"
+          }
+        ],
+        "recovery": {
+          "state": "idle",
+          "generation": 0,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "unsolicited restored",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextrestored 事件或当前观察状态不符",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "真实 contextrestored 事件或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "pending",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "hidden during outage",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "页面不再可见；独立观察停止",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": true,
+            "visible": false,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "页面不再可见；独立观察停止"
+          }
+        ],
+        "recovery": {
+          "state": "lost",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "nontrusted restored",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "真实 contextrestored 事件或当前观察状态不符",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": false
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "真实 contextrestored 事件或当前观察状态不符"
+          }
+        ],
+        "recovery": {
+          "state": "pending",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "no actual restored event",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "等待真实事件或真实绘制超过限时；未自动重试",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "failed",
+            "at": 101,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "等待真实事件或真实绘制超过限时；未自动重试"
+          }
+        ],
+        "recovery": {
+          "state": "lost",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "no actual draw returns",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "等待真实事件或真实绘制超过限时；未自动重试",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "failed",
+            "at": 101,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "等待真实事件或真实绘制超过限时；未自动重试"
+          }
+        ],
+        "recovery": {
+          "state": "pending",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": null
+        }
+      }
+    },
+    {
+      "case": "recovery module fails",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "实际恢复模块停止：real candidate fixture failed",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "failed",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "实际恢复模块停止：real candidate fixture failed"
+          }
+        ],
+        "recovery": {
+          "state": "failed",
+          "generation": 1,
+          "attempts": 0,
+          "receipt": {
+            "error": "real candidate fixture failed"
+          }
+        }
+      }
+    },
+    {
+      "case": "unacknowledged draw",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "恢复后返回的真实帧或观察状态不合格",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "redrawn",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "redrawn",
+            "generation": 1,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "rendererReturned": false,
+            "drawReturnedAt": 0,
+            "drawCalls": 123
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "redrawn",
+            "generation": 1,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "reason": "恢复后返回的真实帧或观察状态不合格"
+          }
+        ],
+        "recovery": {
+          "state": "redrawn",
+          "generation": 1,
+          "attempts": 1,
+          "receipt": {
+            "rendererReturned": false,
+            "drawReturnedAt": 0,
+            "drawInfo": {
+              "calls": 123
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "inspection changes during draw",
+      "report": {
+        "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+        "state": "failed",
+        "failure": "恢复后返回的真实帧或观察状态不合格",
+        "before": {
+          "source": -21,
+          "actor": [
+            1,
+            2,
+            3
+          ],
+          "camera": [
+            4,
+            5,
+            6
+          ],
+          "game": {
+            "elapsed": 0,
+            "chips": 0,
+            "key": false
+          }
+        },
+        "events": [
+          {
+            "type": "before",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "idle",
+            "generation": 0,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "extension": "WEBGL_lose_context"
+          },
+          {
+            "type": "contextlost",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true,
+            "defaultPrevented": true
+          },
+          {
+            "type": "restore-request",
+            "at": 0,
+            "contextLost": true,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "lost",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true
+          },
+          {
+            "type": "contextrestored",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "pending",
+            "generation": 1,
+            "attempts": 0,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                1,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": true,
+            "trusted": true
+          },
+          {
+            "type": "redrawn",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "redrawn",
+            "generation": 1,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                2,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "rendererReturned": true,
+            "drawReturnedAt": 0,
+            "drawCalls": 123
+          },
+          {
+            "type": "failed",
+            "at": 0,
+            "contextLost": false,
+            "visible": true,
+            "drawingBuffer": [
+              640,
+              480
+            ],
+            "recoveryState": "redrawn",
+            "generation": 1,
+            "attempts": 1,
+            "snapshot": {
+              "source": -21,
+              "actor": [
+                2,
+                2,
+                3
+              ],
+              "camera": [
+                4,
+                5,
+                6
+              ],
+              "game": {
+                "elapsed": 0,
+                "chips": 0,
+                "key": false
+              }
+            },
+            "sameInspection": false,
+            "reason": "恢复后返回的真实帧或观察状态不合格"
+          }
+        ],
+        "recovery": {
+          "state": "redrawn",
+          "generation": 1,
+          "attempts": 1,
+          "receipt": {
+            "rendererReturned": true,
+            "drawReturnedAt": 0,
+            "drawInfo": {
+              "calls": 123
+            }
+          }
+        }
+      }
+    }
+  ]
+}

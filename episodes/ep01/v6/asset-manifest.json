@@ -705,6 +705,16 @@
     "sha256": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877"
   },
   {
+    "path": "src/context-force-test.js",
+    "bytes": 7911,
+    "sha256": "02cb592c981d5a4eb628d857d8c5b9dbfa2011ac59f6dbb278fb4975534af6fd"
+  },
+  {
+    "path": "src/context-recovery.js",
+    "bytes": 11606,
+    "sha256": "5d50ae918b8e1ff6646c463ba1d6db18725ff5390187d500dde05f12d170e538"
+  },
+  {
     "path": "src/director-assist-belt.js",
     "bytes": 2651,
     "sha256": "3bbe4c2786df23bbe79ed36b404aea05f4b828c198d9054dfc1e11baa7e790da"
@@ -796,8 +806,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 109294,
-    "sha256": "1564b8306c48ddee73cc255ca752d4b567f7696d60f6f0b9e918fd25f89ce4a6"
+    "bytes": 113951,
+    "sha256": "3696a2c1b669bc59a240632ebd391bb2656aeb0230d503dd56e2cd8488879e6c"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -846,8 +856,8 @@
   },
   {
     "path": "src/photography.js",
-    "bytes": 14674,
-    "sha256": "85db493d0413b84401fdae98984ba5082200e03de7b4af5a81dea8e1b396c07a"
+    "bytes": 15271,
+    "sha256": "75b41223c8896bf474ddbf2fc17432cd1ce3ac6f7fdd68620105b05b7e4343a2"
   },
   {
     "path": "src/physical-optics.js",
@@ -901,8 +911,8 @@
   },
   {
     "path": "src/rect-area-ltc-r159.js",
-    "bytes": 315213,
-    "sha256": "8f604a84e0fbb169d61fa57d20ba8643efc9c9093f22cc5fc6aded98ce404a63"
+    "bytes": 315238,
+    "sha256": "7f98edde777859c02d6a63eaed748be763b5f235c3ad5ccf7d6740e3d1762ff5"
   },
   {
     "path": "src/render-diagnostic.js",
@@ -1136,7 +1146,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 205922,
-    "sha256": "5566d8d4d840dda83c8071cd69739ecc163da0a56100ddfe8350b1cee6fd7546"
+    "bytes": 205945,
+    "sha256": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98"
   }
 ]

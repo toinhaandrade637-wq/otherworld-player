@@ -1,0 +1,172 @@
+{
+  "scope": "R63 exact current native indexed mesh, seat/back surface clipping and static occupancy; canvas/stage/cat fixture, not WebGL or walk-input claims",
+  "baselineCommit": "d0fed70e9e18ba136798c2e2120add369ca591f7",
+  "cases": {
+    "default": {
+      "query": "",
+      "sourceSHA": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98",
+      "dataSHA": "6f4becd623e81292364feb313b29b4101606efd1e407254436f1379e280b1450",
+      "fitted": true,
+      "seatGapMm": [
+        0.05001473113253052,
+        0.05001431861567651
+      ],
+      "backGapMm": [
+        0.05000908377938984,
+        0.050017983693084744
+      ]
+    },
+    "explicit": {
+      "query": "?sofaPillowFit=seated",
+      "sourceSHA": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98",
+      "dataSHA": "954bd989a4363434a59daa20ba3b5f53faaaed112f11e0ce6d2c0ebb1422e990",
+      "fitted": true,
+      "seatGapMm": [
+        0.05001473113253052,
+        0.05001431861567651
+      ],
+      "backGapMm": [
+        0.05000908377938984,
+        0.050017983693084744
+      ]
+    },
+    "legacy": {
+      "query": "?sofaPillowFit=legacy",
+      "sourceSHA": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98",
+      "dataSHA": "117a14c76f1a0cd1dc2a77313b65036ccff9a4e272e7600c2aec613b0c16dda0",
+      "fitted": false,
+      "seatGapMm": [
+        -81.4409889643799,
+        -77.654578827838
+      ],
+      "backGapMm": [
+        -72.51521012373541,
+        -43.44541209290753
+      ]
+    },
+    "invalid": {
+      "query": "?sofaPillowFit=bad",
+      "sourceSHA": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98",
+      "dataSHA": "864d38b3cbc6c9eaadaf83775cbde0145dd170feb782bf8d1e057639d3c3d618",
+      "fitted": false,
+      "seatGapMm": [
+        -81.4409889643799,
+        -77.654578827838
+      ],
+      "backGapMm": [
+        -72.51521012373541,
+        -43.44541209290753
+      ]
+    },
+    "duplicate": {
+      "query": "?sofaPillowFit=seated&sofaPillowFit=seated",
+      "sourceSHA": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98",
+      "dataSHA": "a6d9cb2a45c6049abb3311e6c8165f20c0e82cfd6e397faba55b576e0877f1ed",
+      "fitted": false,
+      "seatGapMm": [
+        -81.4409889643799,
+        -77.654578827838
+      ],
+      "backGapMm": [
+        -72.51521012373541,
+        -43.44541209290753
+      ]
+    },
+    "r63-legacy": {
+      "query": "",
+      "sourceSHA": "5566d8d4d840dda83c8071cd69739ecc163da0a56100ddfe8350b1cee6fd7546",
+      "dataSHA": "379b758061387670da825689b6a74b009c1b40014fcec2bec0c3fd1f06dc2265",
+      "fitted": false,
+      "seatGapMm": [
+        -81.4409889643799,
+        -77.654578827838
+      ],
+      "backGapMm": [
+        -72.51521012373541,
+        -43.44541209290753
+      ]
+    },
+    "r63-seated": {
+      "query": "?sofaPillowFit=seated",
+      "sourceSHA": "5566d8d4d840dda83c8071cd69739ecc163da0a56100ddfe8350b1cee6fd7546",
+      "dataSHA": "74471a9caa0a35257cf8a01aabb3d8f36355066a7fd9cad3ea2b6bac31e2121f",
+      "fitted": true,
+      "seatGapMm": [
+        0.05001473113253052,
+        0.05001431861567651
+      ],
+      "backGapMm": [
+        0.05000908377938984,
+        0.050017983693084744
+      ]
+    }
+  },
+  "sameMeshCount": 1880,
+  "sameNonPillowMeshes": 1878,
+  "othersSHA": "9b288173cd77bc26d2dcd5d16d8685f037a61270c117d519d951899bfb4ca2af",
+  "samePillowGeometrySHA": [
+    "baad45a52fb085a2178f133577a920a3a45d15ff4bbc1a5fbce1ee780209a366",
+    "7b4219ca94e2142597dc16d59d1d7feb44222fbf6bb59494d242d6cde64ae092"
+  ],
+  "sameRoutesAllCases": true,
+  "routeGrid": [
+    {
+      "mode": "human",
+      "samples": 3240,
+      "legal": 1021,
+      "sha": "c2a67273bb0ccfc941458641aac935bd614f0fd525e097d1c27292d779e8451e",
+      "route": {
+        "first": {
+          "count": 170,
+          "samples": 201,
+          "sha": "edf8f3986e1a296b3217549155c63b1da351d9c02c08c9ef1a18d1255c275483"
+        },
+        "second": {
+          "count": 174,
+          "samples": 201,
+          "sha": "57b4fc1b2c3e68a0c238520c30d089e4f74f4829871463240fbc7958cfc6a97f"
+        },
+        "third": {
+          "count": 163,
+          "samples": 201,
+          "sha": "2fd61d9aa00ca275693999c85e978c178240abbe0998b800748509920a92620f"
+        },
+        "rescue": {
+          "count": 201,
+          "samples": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        }
+      }
+    },
+    {
+      "mode": "micro",
+      "samples": 3240,
+      "legal": 3221,
+      "sha": "999359a0d51f6a24f2a551e53a82312793993308581b430225ff2bad88a2a2eb",
+      "route": {
+        "first": {
+          "count": 201,
+          "samples": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        },
+        "second": {
+          "count": 201,
+          "samples": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        },
+        "third": {
+          "count": 201,
+          "samples": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        },
+        "rescue": {
+          "count": 201,
+          "samples": 201,
+          "sha": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc"
+        }
+      }
+    }
+  ],
+  "defaultSeatedExactPriorOptIn": true,
+  "legacyInvalidDuplicateExactPriorDefault": true
+}

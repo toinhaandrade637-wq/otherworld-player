@@ -60,7 +60,8 @@ for(let j=0;j<3;j++){let a=keys[j],b=keys[(j+1)%3],k=a<b?a+'|'+b:b+'|'+a;edges.s
 const out=[],Y=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0),Z=new T.Vector3(0,0,1);
 for(const p of pillows){const orig=center(p),n=new T.Vector3(0,0,1).transformDirection(new T.Matrix4().makeRotationY(p.rotation.y)),support=EP01Layout.OBSTACLES.filter(o=>o.id.startsWith('sofa_')).find(o=>Math.hypot(orig.x-o.x,orig.z-o.z)<.2);if(n.dot(orig.clone().sub(new T.Vector3(support.x,orig.y,support.z)))<0)n.negate();const side=new T.Vector3(n.z,0,-n.x),localSeat=seats.filter(o=>center(o).distanceTo(orig)<1.6),localBack=backs.filter(o=>new T.Box3().setFromObject(o).distanceToPoint(orig)<1),
  measure=()=>({seat:exact(p,localSeat,[X,Z],Y,false),back:exact(p,localBack,[side,Y],n,true)});
- const fitted=new URLSearchParams(location.search).getAll('sofaPillowFit').length===1&&new URLSearchParams(location.search).get('sofaPillowFit')==='seated';
+ const values=new URLSearchParams(location.search).getAll('sofaPillowFit');
+ const fitted=process.env.EP01_EXPECT_PILLOW_FIT!==undefined?process.env.EP01_EXPECT_PILLOW_FIT==='1':values.length===0||values.length===1&&values[0]==='seated';
  const final=measure(),pos=center(p),seatC=new T.Vector3(...final.seat.contact),backC=new T.Vector3(...final.back.contact),h=backC.y-seatC.y,solid=solidInfo(p),lever=n.dot(seatC.clone().sub(new T.Vector3(...solid.com)));
  if(fitted){assert(final.seat.max<0&&final.seat.max>-.00010);assert(final.back.max<0&&final.back.max>-.00010);assert.equal(final.seat.positive,0);assert.equal(final.back.positive,0);assert(h>.09&&lever<-.01&&-lever/h<.20);}
  else{assert(final.seat.max>.075);assert(final.back.max>.04);}
@@ -70,4 +71,11 @@ for(const p of pillows){const orig=center(p),n=new T.Vector3(0,0,1).transformDir
  out.push({index:pillows.indexOf(p),position:pos.toArray(),angle:p.rotation.x,solid,stability:{heightOfBackContact:h,seatLever:lever,frictionRatio:-lever/h},final,otherTouch,dimensions:b.getSize(new T.Vector3()).toArray()});
 }
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex'),meshBytes=(o,pose=true)=>{const g=o.geometry,d=crypto.createHash('sha256');d.update(JSON.stringify([o.name,o.material.name,pose?o.matrixWorld.elements:[],o.material.color?.toArray(),o.material.roughness,o.material.metalness]));for(const k of Object.keys(g.attributes).sort()){d.update(k);d.update(Buffer.from(g.attributes[k].array.buffer,g.attributes[k].array.byteOffset,g.attributes[k].array.byteLength));}if(g.index)d.update(Buffer.from(g.index.array.buffer,g.index.array.byteOffset,g.index.array.byteLength));return d.digest('hex');};
-console.log(JSON.stringify({scope:'actual authored room and actual native indexed disjoint surface projection/triangle clipping; canvas pixels, cat/actor and stage hosts mocked; not WebGL or public walk acceptance',sourceSHA:hash(fs.readFileSync(candidate)),query:location.search,othersSHA:hash(all.filter(o=>!pillows.includes(o)).map(o=>meshBytes(o)).join()),pillowGeometrySHA:pillows.map(o=>meshBytes(o,false)),meshCount:all.length,out},null,2));
+require(path.join(ep,'src/physical-space.js'));
+const occ=new EP01PhysicalSpace.SceneOccupancy(T,{root}),routeGrid=[];
+for(const mode of ['human','micro']){const r=mode==='human'?.20:.014,bits=[],route={};
+ for(let x=-5.1;x<=-2.7;x+=.04)for(let z=-1.9;z<=.25;z+=.04)bits.push(occ.test([x,z],r,mode)?1:0);
+ for(const key of Object.keys(EP01Space.routes)){const b=[];for(let i=0;i<=200;i++)b.push(occ.test(EP01Space.routePosition(key,i/200),r,mode)?1:0);route[key]={count:b.reduce((a,b)=>a+b,0),samples:b.length,sha:hash(Buffer.from(b))};}
+ routeGrid.push({mode,samples:bits.length,legal:bits.reduce((a,b)=>a+b,0),sha:hash(Buffer.from(bits)),route});
+}
+console.log(JSON.stringify({scope:'actual authored room and actual native indexed disjoint surface projection/triangle clipping; canvas pixels, cat/actor and stage hosts mocked; not WebGL or public walk acceptance',sourceSHA:hash(fs.readFileSync(candidate)),query:location.search,othersSHA:hash(all.filter(o=>!pillows.includes(o)).map(o=>meshBytes(o)).join()),pillowGeometrySHA:pillows.map(o=>meshBytes(o,false)),meshCount:all.length,routeGrid,out},null,2));
