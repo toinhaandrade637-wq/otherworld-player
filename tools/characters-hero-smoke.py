@@ -32,7 +32,7 @@ def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
-    page_errors, console_errors = [], []
+    page_errors, console_errors, http_errors = [], [], []
     url = f"http://127.0.0.1:{server.server_address[1]}/characters/index.html?mode=3d&cast=0&ep=1"
     report = {
         "status": "running",
@@ -54,6 +54,7 @@ def main():
             page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
             page.on("pageerror", lambda error: page_errors.append(str(error)))
             page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
+            page.on("response", lambda response: http_errors.append({"status": response.status, "url": response.url}) if response.status >= 400 else None)
             page.goto(url, wait_until="domcontentloaded", timeout=120000)
             report["runtime"]["page_url"] = page.url
             page.wait_for_function("() => window.__WORLD__?.ready === true", timeout=120000)
@@ -94,7 +95,15 @@ def main():
 
     report["errors"]["page"] = page_errors
     report["errors"]["console"] = console_errors
-    report["status"] = "pass" if not report["failed_views"] and not report["errors"] else "fail"
+    report["errors"]["http"] = http_errors
+    has_errors = bool(
+        report["errors"].get("harness")
+        or report["errors"].get("webgl")
+        or page_errors
+        or console_errors
+        or http_errors
+    )
+    report["status"] = "pass" if not report["failed_views"] and not has_errors else "fail"
     (EVIDENCE / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if report["status"] != "pass":
         raise AssertionError(json.dumps({
