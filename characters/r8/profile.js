@@ -45,6 +45,12 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
  const [root,h,tip,base,upper,lower,crease,chin]=profiles[id]
  const fold=crease+[1.6,1.22,1.35,1.43,1.05,1.25,1.45,.96][id]
  const mouth=-my*scale,end=115*scale
+ // Lin Xu and Director Xu both carry a fine lower-face reference. The
+ // generic chin knots left a short, flat shelf before the neck return. Keep
+ // the endpoint shared with the skull, then inset only the mental arc and
+ // widen its final fade so the chin rounds into the throat continuously.
+ const jawInset=[1.20,0,0,0,0,0,1.80,0][id]||0
+ const jawFade=(id===0||id===6)?4.6:2.6
  const profile=interpolator([
   [-36,86.8],[-23,90],[-13,root+2.55],[-4,root+.34],[.5,root],
   [6.5,root+1.5],[.70*h,tip-5.25],[h-4.8,tip-.86],[h-1.4,tip],[h+1.55,tip-.18],[h+3.9,tip-1.56],
@@ -52,8 +58,8 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   [mouth-9,base+.05],[mouth-5.7,upper-.54],[mouth-3.44,upper],
   [mouth-.9,upper-2.23],[mouth+1.22,lower-.33],[mouth+6.96,lower],
   [mouth+9.22,lower-.93],[mouth+13.7,fold+2.25],[mouth+17.65,fold],
-  [mouth+22.7,chin+.15],[end-16,chin+.75],[end-10,chin-.35],[end-6,chin-2.45],
-  [end-3,chin-4.75],[end-1.25,chin-7.55],[end,58]
+  [mouth+22.7,chin+.15-jawInset],[end-16,chin+.75-jawInset],[end-10,chin-.35-.72*jawInset],[end-6,chin-2.45-.55*jawInset],
+  [end-3,chin-4.75-.38*jawInset],[end-1.25,chin-7.55-.20*jawInset],[end,58]
  ])
  const seam=id===1?1.32:1
  let lastY,delta=0
@@ -63,7 +69,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   const d=y<0?-y*scale:-y
   const t=d-mouth
   // Preserve a smooth connection at the pole of the chin and the forehead.
-  const contour=smooth((d+32)/14)*smooth((end-d)/2.6)
+  const contour=smooth((d+32)/14)*smooth((end-d)/jawFade)
   const frontal=contour*smooth(cs/.76)
   const sideWeight=.68+.32*smooth(cs/.76)
   if(contour===0)return 0
