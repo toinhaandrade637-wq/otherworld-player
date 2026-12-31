@@ -145,7 +145,10 @@ export function addFace(c,head){
  })
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
- skinMat.map=i===6?null:tintMap(i)
+ // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
+ // become a visible planar patch at yaw 90. Vertex pigment plus physical
+ // roughness/bump maps gives every cast a continuous complexion.
+ skinMat.map=null
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
  let state=98731+i
  for(let k=0;k<size*size;k++){
