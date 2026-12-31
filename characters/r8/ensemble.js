@@ -37,10 +37,10 @@ export function performer(id=0,world=0){
  // The facial plate was still reading as an oversized doll head in the
  // close profile view. Keep the shoulder and neck measurements fixed while
  // bringing the skull back to an adult head-to-shoulder ratio.
- const headGain=[.76,.80,.79,.77,.79,.77,.72,.76][id]??.78
+ const headGain=[.82,.84,.84,.82,.84,.82,.80,.82][id]??.83
  rig.head.scale.x*=headGain
- rig.head.scale.y*=.91
- rig.head.scale.z*=.92
+ rig.head.scale.y*=.94
+ rig.head.scale.z*=.95
  rig.head.position.y-=.004
  const eyes=id===0?linFace(c,rig.head):addFace(c,rig.head)
  fitSamples(rig.head.getObjectByName('面部 • 骨相').material.map,id)
