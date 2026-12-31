@@ -55,7 +55,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
  // keeping the shared endpoint at the skull so the jaw becomes a continuous
  // oval arc instead of a flat shelf.
  const jawInset=[6.40,0,0,0,0,0,6.10,0][id]||0
- const jawFade=(id===0||id===6)?4.6:2.6
+ const jawFade=[4.6,3.8,4.0,3.8,4.0,4.0,4.6,4.0][id]||4
  const profile=interpolator([
   [-36,86.8],[-23,90],[-13,root+2.55],[-4,root+.34],[.5,root],
   [6.5,root+1.5],[.70*h,tip-5.25],[h-4.8,tip-.86],[h-1.4,tip],[h+1.55,tip-.18],[h+3.9,tip-1.56],
