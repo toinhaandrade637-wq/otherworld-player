@@ -796,8 +796,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 18985,
-    "sha256": "286f1d0478bed0d135b68633c749b92ae3dca87ae3d6508429e80b0271110da1"
+    "bytes": 19846,
+    "sha256": "f94852bf96c6a340c26381e1fd0167b8b0bf199588840b39ea5928265fe14329"
   },
   {
     "path": "src/live-camera.js",
@@ -806,8 +806,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 113951,
-    "sha256": "3696a2c1b669bc59a240632ebd391bb2656aeb0230d503dd56e2cd8488879e6c"
+    "bytes": 116792,
+    "sha256": "f17d10ab5600d372db82ea717560537161e1d845bbac1466166a243661b0eb68"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -1096,8 +1096,8 @@
   },
   {
     "path": "src/visual-grade.js",
-    "bytes": 43802,
-    "sha256": "fc0484ad55ba3a392d084921f3553b88e538c0f4d5004e8bbe2f2d7bf04c7add"
+    "bytes": 43881,
+    "sha256": "3375a90c88c81112df61a58f371891b97df98f0a0abbec7f33f3dea386418314"
   },
   {
     "path": "src/visual-grade3.js",
@@ -1146,7 +1146,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 205945,
-    "sha256": "7087ef2575e478248e3ec3794be0678b1b8d17b54626cb0a0f28dec4fd236b98"
+    "bytes": 207138,
+    "sha256": "64f98836f123435e2d4b787ca55fa73896b285c5e13aba315fd0b2c29458126a"
   }
 ]

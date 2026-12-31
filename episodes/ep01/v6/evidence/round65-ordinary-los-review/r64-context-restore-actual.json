@@ -1,0 +1,2501 @@
+{
+  "scope": "单次实际 WebGL 上下文丢失/恢复实验；仅静态观察，不代表画质恢复或实体玩法验收",
+  "state": "redrawn",
+  "failure": null,
+  "before": {
+    "storyMode": true,
+    "storyT": -21,
+    "storyPlaying": false,
+    "clockOn": false,
+    "liveMode": false,
+    "coldOpen": true,
+    "activeCamId": "window",
+    "game": {
+      "phase": "idle",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 10,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 1
+    },
+    "director": {
+      "t": -21,
+      "players": {
+        "aye": {
+          "p": [
+            -4.028,
+            3.4410000000000003
+          ],
+          "kind": "crouch",
+          "target": null
+        },
+        "zhou": {
+          "p": [
+            -4.0889999999999995,
+            3.46
+          ],
+          "kind": "idle",
+          "target": null
+        },
+        "cheng": {
+          "p": [
+            -3.928,
+            3.466
+          ],
+          "kind": "point",
+          "target": null
+        },
+        "ji": {
+          "p": [
+            -4.066,
+            3.431
+          ],
+          "kind": "kneel",
+          "target": null
+        },
+        "chen": {
+          "p": [
+            -4.0009999999999994,
+            3.456
+          ],
+          "kind": "listen",
+          "target": null
+        },
+        "lin": {
+          "p": [
+            -3.969,
+            3.434
+          ],
+          "kind": "idle",
+          "target": null
+        }
+      },
+      "props": {
+        "spool": [
+          -3.796,
+          2.764
+        ],
+        "chips": [
+          [
+            -3.94,
+            0.35
+          ],
+          [
+            4.52,
+            1.3
+          ],
+          [
+            1.2,
+            1.68
+          ]
+        ]
+      },
+      "cat": {
+        "p": [
+          -3.9979999999999998,
+          3.3120000000000003
+        ],
+        "yaw": 1.5707963267948966,
+        "moving": false,
+        "lookDown": 0.87
+      }
+    },
+    "camera": {
+      "position": [
+        2.8,
+        1.55,
+        0.9
+      ],
+      "quaternion": [
+        -0.02267005643576689,
+        0.642654898042618,
+        0.019029950872169948,
+        0.7655838370373517
+      ],
+      "target": [
+        -8,
+        0.9,
+        -1
+      ],
+      "fov": 62,
+      "near": 0.045,
+      "far": 300
+    }
+  },
+  "events": [
+    {
+      "type": "before",
+      "at": 97170.5,
+      "contextLost": false,
+      "visible": true,
+      "drawingBuffer": [
+        1363,
+        936
+      ],
+      "recoveryState": "idle",
+      "generation": 0,
+      "attempts": 0,
+      "snapshot": {
+        "storyMode": true,
+        "storyT": -21,
+        "storyPlaying": false,
+        "clockOn": false,
+        "liveMode": false,
+        "coldOpen": true,
+        "activeCamId": "window",
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "director": {
+          "t": -21,
+          "players": {
+            "aye": {
+              "p": [
+                -4.028,
+                3.4410000000000003
+              ],
+              "kind": "crouch",
+              "target": null
+            },
+            "zhou": {
+              "p": [
+                -4.0889999999999995,
+                3.46
+              ],
+              "kind": "idle",
+              "target": null
+            },
+            "cheng": {
+              "p": [
+                -3.928,
+                3.466
+              ],
+              "kind": "point",
+              "target": null
+            },
+            "ji": {
+              "p": [
+                -4.066,
+                3.431
+              ],
+              "kind": "kneel",
+              "target": null
+            },
+            "chen": {
+              "p": [
+                -4.0009999999999994,
+                3.456
+              ],
+              "kind": "listen",
+              "target": null
+            },
+            "lin": {
+              "p": [
+                -3.969,
+                3.434
+              ],
+              "kind": "idle",
+              "target": null
+            }
+          },
+          "props": {
+            "spool": [
+              -3.796,
+              2.764
+            ],
+            "chips": [
+              [
+                -3.94,
+                0.35
+              ],
+              [
+                4.52,
+                1.3
+              ],
+              [
+                1.2,
+                1.68
+              ]
+            ]
+          },
+          "cat": {
+            "p": [
+              -3.9979999999999998,
+              3.3120000000000003
+            ],
+            "yaw": 1.5707963267948966,
+            "moving": false,
+            "lookDown": 0.87
+          }
+        },
+        "camera": {
+          "position": [
+            2.8,
+            1.55,
+            0.9
+          ],
+          "quaternion": [
+            -0.02267005643576689,
+            0.642654898042618,
+            0.019029950872169948,
+            0.7655838370373517
+          ],
+          "target": [
+            -8,
+            0.9,
+            -1
+          ],
+          "fov": 62,
+          "near": 0.045,
+          "far": 300
+        }
+      },
+      "sameInspection": true,
+      "extension": "WEBGL_lose_context"
+    },
+    {
+      "type": "contextlost",
+      "at": 97452.39999999851,
+      "contextLost": true,
+      "visible": true,
+      "drawingBuffer": [
+        0,
+        0
+      ],
+      "recoveryState": "lost",
+      "generation": 1,
+      "attempts": 0,
+      "snapshot": {
+        "storyMode": true,
+        "storyT": -21,
+        "storyPlaying": false,
+        "clockOn": false,
+        "liveMode": false,
+        "coldOpen": true,
+        "activeCamId": "window",
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "director": {
+          "t": -21,
+          "players": {
+            "aye": {
+              "p": [
+                -4.028,
+                3.4410000000000003
+              ],
+              "kind": "crouch",
+              "target": null
+            },
+            "zhou": {
+              "p": [
+                -4.0889999999999995,
+                3.46
+              ],
+              "kind": "idle",
+              "target": null
+            },
+            "cheng": {
+              "p": [
+                -3.928,
+                3.466
+              ],
+              "kind": "point",
+              "target": null
+            },
+            "ji": {
+              "p": [
+                -4.066,
+                3.431
+              ],
+              "kind": "kneel",
+              "target": null
+            },
+            "chen": {
+              "p": [
+                -4.0009999999999994,
+                3.456
+              ],
+              "kind": "listen",
+              "target": null
+            },
+            "lin": {
+              "p": [
+                -3.969,
+                3.434
+              ],
+              "kind": "idle",
+              "target": null
+            }
+          },
+          "props": {
+            "spool": [
+              -3.796,
+              2.764
+            ],
+            "chips": [
+              [
+                -3.94,
+                0.35
+              ],
+              [
+                4.52,
+                1.3
+              ],
+              [
+                1.2,
+                1.68
+              ]
+            ]
+          },
+          "cat": {
+            "p": [
+              -3.9979999999999998,
+              3.3120000000000003
+            ],
+            "yaw": 1.5707963267948966,
+            "moving": false,
+            "lookDown": 0.87
+          }
+        },
+        "camera": {
+          "position": [
+            2.8,
+            1.55,
+            0.9
+          ],
+          "quaternion": [
+            -0.02267005643576689,
+            0.642654898042618,
+            0.019029950872169948,
+            0.7655838370373517
+          ],
+          "target": [
+            -8,
+            0.9,
+            -1
+          ],
+          "fov": 62,
+          "near": 0.045,
+          "far": 300
+        }
+      },
+      "sameInspection": true,
+      "trusted": true,
+      "defaultPrevented": true
+    },
+    {
+      "type": "restore-request",
+      "at": 104933.80000000075,
+      "contextLost": true,
+      "visible": true,
+      "drawingBuffer": [
+        0,
+        0
+      ],
+      "recoveryState": "lost",
+      "generation": 1,
+      "attempts": 0,
+      "snapshot": {
+        "storyMode": true,
+        "storyT": -21,
+        "storyPlaying": false,
+        "clockOn": false,
+        "liveMode": false,
+        "coldOpen": true,
+        "activeCamId": "window",
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "director": {
+          "t": -21,
+          "players": {
+            "aye": {
+              "p": [
+                -4.028,
+                3.4410000000000003
+              ],
+              "kind": "crouch",
+              "target": null
+            },
+            "zhou": {
+              "p": [
+                -4.0889999999999995,
+                3.46
+              ],
+              "kind": "idle",
+              "target": null
+            },
+            "cheng": {
+              "p": [
+                -3.928,
+                3.466
+              ],
+              "kind": "point",
+              "target": null
+            },
+            "ji": {
+              "p": [
+                -4.066,
+                3.431
+              ],
+              "kind": "kneel",
+              "target": null
+            },
+            "chen": {
+              "p": [
+                -4.0009999999999994,
+                3.456
+              ],
+              "kind": "listen",
+              "target": null
+            },
+            "lin": {
+              "p": [
+                -3.969,
+                3.434
+              ],
+              "kind": "idle",
+              "target": null
+            }
+          },
+          "props": {
+            "spool": [
+              -3.796,
+              2.764
+            ],
+            "chips": [
+              [
+                -3.94,
+                0.35
+              ],
+              [
+                4.52,
+                1.3
+              ],
+              [
+                1.2,
+                1.68
+              ]
+            ]
+          },
+          "cat": {
+            "p": [
+              -3.9979999999999998,
+              3.3120000000000003
+            ],
+            "yaw": 1.5707963267948966,
+            "moving": false,
+            "lookDown": 0.87
+          }
+        },
+        "camera": {
+          "position": [
+            2.8,
+            1.55,
+            0.9
+          ],
+          "quaternion": [
+            -0.02267005643576689,
+            0.642654898042618,
+            0.019029950872169948,
+            0.7655838370373517
+          ],
+          "target": [
+            -8,
+            0.9,
+            -1
+          ],
+          "fov": 62,
+          "near": 0.045,
+          "far": 300
+        }
+      },
+      "sameInspection": true
+    },
+    {
+      "type": "contextrestored",
+      "at": 105002.60000000149,
+      "contextLost": false,
+      "visible": true,
+      "drawingBuffer": [
+        1363,
+        936
+      ],
+      "recoveryState": "pending",
+      "generation": 1,
+      "attempts": 0,
+      "snapshot": {
+        "storyMode": true,
+        "storyT": -21,
+        "storyPlaying": false,
+        "clockOn": false,
+        "liveMode": false,
+        "coldOpen": true,
+        "activeCamId": "window",
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "director": {
+          "t": -21,
+          "players": {
+            "aye": {
+              "p": [
+                -4.028,
+                3.4410000000000003
+              ],
+              "kind": "crouch",
+              "target": null
+            },
+            "zhou": {
+              "p": [
+                -4.0889999999999995,
+                3.46
+              ],
+              "kind": "idle",
+              "target": null
+            },
+            "cheng": {
+              "p": [
+                -3.928,
+                3.466
+              ],
+              "kind": "point",
+              "target": null
+            },
+            "ji": {
+              "p": [
+                -4.066,
+                3.431
+              ],
+              "kind": "kneel",
+              "target": null
+            },
+            "chen": {
+              "p": [
+                -4.0009999999999994,
+                3.456
+              ],
+              "kind": "listen",
+              "target": null
+            },
+            "lin": {
+              "p": [
+                -3.969,
+                3.434
+              ],
+              "kind": "idle",
+              "target": null
+            }
+          },
+          "props": {
+            "spool": [
+              -3.796,
+              2.764
+            ],
+            "chips": [
+              [
+                -3.94,
+                0.35
+              ],
+              [
+                4.52,
+                1.3
+              ],
+              [
+                1.2,
+                1.68
+              ]
+            ]
+          },
+          "cat": {
+            "p": [
+              -3.9979999999999998,
+              3.3120000000000003
+            ],
+            "yaw": 1.5707963267948966,
+            "moving": false,
+            "lookDown": 0.87
+          }
+        },
+        "camera": {
+          "position": [
+            2.8,
+            1.55,
+            0.9
+          ],
+          "quaternion": [
+            -0.02267005643576689,
+            0.642654898042618,
+            0.019029950872169948,
+            0.7655838370373517
+          ],
+          "target": [
+            -8,
+            0.9,
+            -1
+          ],
+          "fov": 62,
+          "near": 0.045,
+          "far": 300
+        }
+      },
+      "sameInspection": true,
+      "trusted": true
+    },
+    {
+      "type": "redrawn",
+      "at": 142114.30000000075,
+      "contextLost": false,
+      "visible": true,
+      "drawingBuffer": [
+        1363,
+        936
+      ],
+      "recoveryState": "redrawn",
+      "generation": 1,
+      "attempts": 1,
+      "snapshot": {
+        "storyMode": true,
+        "storyT": -21,
+        "storyPlaying": false,
+        "clockOn": false,
+        "liveMode": false,
+        "coldOpen": true,
+        "activeCamId": "window",
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "director": {
+          "t": -21,
+          "players": {
+            "aye": {
+              "p": [
+                -4.028,
+                3.4410000000000003
+              ],
+              "kind": "crouch",
+              "target": null
+            },
+            "zhou": {
+              "p": [
+                -4.0889999999999995,
+                3.46
+              ],
+              "kind": "idle",
+              "target": null
+            },
+            "cheng": {
+              "p": [
+                -3.928,
+                3.466
+              ],
+              "kind": "point",
+              "target": null
+            },
+            "ji": {
+              "p": [
+                -4.066,
+                3.431
+              ],
+              "kind": "kneel",
+              "target": null
+            },
+            "chen": {
+              "p": [
+                -4.0009999999999994,
+                3.456
+              ],
+              "kind": "listen",
+              "target": null
+            },
+            "lin": {
+              "p": [
+                -3.969,
+                3.434
+              ],
+              "kind": "idle",
+              "target": null
+            }
+          },
+          "props": {
+            "spool": [
+              -3.796,
+              2.764
+            ],
+            "chips": [
+              [
+                -3.94,
+                0.35
+              ],
+              [
+                4.52,
+                1.3
+              ],
+              [
+                1.2,
+                1.68
+              ]
+            ]
+          },
+          "cat": {
+            "p": [
+              -3.9979999999999998,
+              3.3120000000000003
+            ],
+            "yaw": 1.5707963267948966,
+            "moving": false,
+            "lookDown": 0.87
+          }
+        },
+        "camera": {
+          "position": [
+            2.8,
+            1.55,
+            0.9
+          ],
+          "quaternion": [
+            -0.02267005643576689,
+            0.642654898042618,
+            0.019029950872169948,
+            0.7655838370373517
+          ],
+          "target": [
+            -8,
+            0.9,
+            -1
+          ],
+          "fov": 62,
+          "near": 0.045,
+          "far": 300
+        }
+      },
+      "sameInspection": true,
+      "rendererReturned": true,
+      "drawReturnedAt": 123068.39999999851,
+      "drawCalls": 1
+    }
+  ],
+  "recovery": {
+    "scope": "opt-in static-view GPU resource restore; not live/QA continuity or actual appearance proof",
+    "state": "redrawn",
+    "generation": 1,
+    "attempts": 1,
+    "environment": {
+      "uuid": "d9f1c62d-de92-41d0-b812-bbb5e133db74",
+      "width": 768,
+      "height": 1024,
+      "type": 1016,
+      "format": 1023,
+      "mapping": 306,
+      "colorSpace": "srgb-linear",
+      "version": 0,
+      "sourceVersion": 0
+    },
+    "events": [
+      {
+        "type": "contextlost",
+        "at": 97452,
+        "generation": 1
+      },
+      {
+        "type": "contextrestored",
+        "at": 105002.30000000075,
+        "generation": 1
+      }
+    ],
+    "receipt": {
+      "generation": 1,
+      "attempt": 1,
+      "began": 105011.19999999925,
+      "priorEnvironment": {
+        "uuid": "ddb6d941-cf7a-4feb-9c65-281b411bfed6",
+        "width": 768,
+        "height": 1024,
+        "type": 1016,
+        "format": 1023,
+        "mapping": 306,
+        "colorSpace": "srgb-linear",
+        "version": 0,
+        "sourceVersion": 0
+      },
+      "rendererReturned": true,
+      "catCPU": {
+        "meshes": 1,
+        "attrs": 3,
+        "textures": 3,
+        "missing": [],
+        "native": [
+          {
+            "name": "fixed_authored_grab3d_shortcoat_mesh",
+            "geometry": "af7189ce-64d7-4ff3-8e59-1d2d9323deeb",
+            "attributes": {
+              "position": {
+                "count": 212806,
+                "bytes": 2553672
+              },
+              "normal": {
+                "count": 212806,
+                "bytes": 2553672
+              },
+              "uv": {
+                "count": 212806,
+                "bytes": 1702448
+              }
+            },
+            "index": {
+              "count": 1147515,
+              "bytes": 4590060
+            },
+            "materials": [
+              {
+                "uuid": "a0866aff-cb87-4149-b82c-405b2045b373",
+                "textures": {
+                  "map": {
+                    "uuid": "c2fc52e8-ef14-4395-9ac7-360fb2bc6de1",
+                    "width": 1024,
+                    "height": 1024,
+                    "type": 1009,
+                    "format": 1023,
+                    "mapping": 300,
+                    "colorSpace": "srgb",
+                    "version": 1,
+                    "sourceVersion": 1,
+                    "source": "b40d9924-ae04-4b25-988c-176ba2fdf09f"
+                  },
+                  "roughnessMap": {
+                    "uuid": "c8eb6993-056c-42b6-be0a-dc3e9cc64282",
+                    "width": 1024,
+                    "height": 1024,
+                    "type": 1009,
+                    "format": 1023,
+                    "mapping": 300,
+                    "colorSpace": "",
+                    "version": 1,
+                    "sourceVersion": 1,
+                    "source": "5b829a5b-fa71-4c8b-b594-6cddf3ecfb53"
+                  },
+                  "metalnessMap": {
+                    "uuid": "c8eb6993-056c-42b6-be0a-dc3e9cc64282",
+                    "width": 1024,
+                    "height": 1024,
+                    "type": 1009,
+                    "format": 1023,
+                    "mapping": 300,
+                    "colorSpace": "",
+                    "version": 1,
+                    "sourceVersion": 1,
+                    "source": "5b829a5b-fa71-4c8b-b594-6cddf3ecfb53"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "pmrem": {
+        "kind": "float16",
+        "samples": [
+          {
+            "lod": 0,
+            "row": 0,
+            "xy": [
+              128,
+              128
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 0,
+            "row": 0,
+            "xy": [
+              384,
+              128
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 0,
+            "row": 0,
+            "xy": [
+              640,
+              128
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 0,
+            "row": 1,
+            "xy": [
+              128,
+              128
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 0,
+            "row": 1,
+            "xy": [
+              384,
+              128
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 0,
+            "row": 1,
+            "xy": [
+              640,
+              128
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 1,
+            "row": 0,
+            "xy": [
+              64,
+              576
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 1,
+            "row": 0,
+            "xy": [
+              192,
+              576
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 1,
+            "row": 0,
+            "xy": [
+              320,
+              576
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 1,
+            "row": 1,
+            "xy": [
+              64,
+              576
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 1,
+            "row": 1,
+            "xy": [
+              192,
+              576
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 1,
+            "row": 1,
+            "xy": [
+              320,
+              576
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 2,
+            "row": 0,
+            "xy": [
+              32,
+              800
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 2,
+            "row": 0,
+            "xy": [
+              96,
+              800
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 2,
+            "row": 0,
+            "xy": [
+              160,
+              800
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 2,
+            "row": 1,
+            "xy": [
+              32,
+              800
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 2,
+            "row": 1,
+            "xy": [
+              96,
+              800
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 2,
+            "row": 1,
+            "xy": [
+              160,
+              800
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 3,
+            "row": 0,
+            "xy": [
+              16,
+              912
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 3,
+            "row": 0,
+            "xy": [
+              48,
+              912
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 3,
+            "row": 0,
+            "xy": [
+              80,
+              912
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 3,
+            "row": 1,
+            "xy": [
+              16,
+              912
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 3,
+            "row": 1,
+            "xy": [
+              48,
+              912
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 3,
+            "row": 1,
+            "xy": [
+              80,
+              912
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 4,
+            "row": 0,
+            "xy": [
+              8,
+              968
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 4,
+            "row": 0,
+            "xy": [
+              24,
+              968
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 4,
+            "row": 0,
+            "xy": [
+              40,
+              968
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 4,
+            "row": 1,
+            "xy": [
+              8,
+              968
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 4,
+            "row": 1,
+            "xy": [
+              24,
+              968
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 4,
+            "row": 1,
+            "xy": [
+              40,
+              968
+            ],
+            "rgb": [
+              0.1441650390625,
+              0.12213134765625,
+              0.09759521484375
+            ],
+            "luminance": 0.12504420166015626
+          },
+          {
+            "lod": 5,
+            "row": 0,
+            "xy": [
+              56,
+              968
+            ],
+            "rgb": [
+              0.1519775390625,
+              0.129150390625,
+              0.10308837890625
+            ],
+            "luminance": 0.13212176513671875
+          },
+          {
+            "lod": 5,
+            "row": 0,
+            "xy": [
+              72,
+              968
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 5,
+            "row": 0,
+            "xy": [
+              88,
+              968
+            ],
+            "rgb": [
+              0.144287109375,
+              0.1221923828125,
+              0.09765625
+            ],
+            "luminance": 0.125118212890625
+          },
+          {
+            "lod": 5,
+            "row": 1,
+            "xy": [
+              56,
+              968
+            ],
+            "rgb": [
+              0.1519775390625,
+              0.129150390625,
+              0.10308837890625
+            ],
+            "luminance": 0.13212176513671875
+          },
+          {
+            "lod": 5,
+            "row": 1,
+            "xy": [
+              72,
+              968
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 5,
+            "row": 1,
+            "xy": [
+              88,
+              968
+            ],
+            "rgb": [
+              0.144287109375,
+              0.1221923828125,
+              0.09765625
+            ],
+            "luminance": 0.125118212890625
+          },
+          {
+            "lod": 6,
+            "row": 0,
+            "xy": [
+              104,
+              968
+            ],
+            "rgb": [
+              0.208740234375,
+              0.1802978515625,
+              0.1435546875
+            ],
+            "luminance": 0.183691845703125
+          },
+          {
+            "lod": 6,
+            "row": 0,
+            "xy": [
+              120,
+              968
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 6,
+            "row": 0,
+            "xy": [
+              136,
+              968
+            ],
+            "rgb": [
+              0.152587890625,
+              0.1297607421875,
+              0.1036376953125
+            ],
+            "luminance": 0.1327277099609375
+          },
+          {
+            "lod": 6,
+            "row": 1,
+            "xy": [
+              104,
+              968
+            ],
+            "rgb": [
+              0.208740234375,
+              0.1802978515625,
+              0.1435546875
+            ],
+            "luminance": 0.183691845703125
+          },
+          {
+            "lod": 6,
+            "row": 1,
+            "xy": [
+              120,
+              968
+            ],
+            "rgb": [
+              1.2998046875,
+              1.1650390625,
+              0.9208984375
+            ],
+            "luminance": 1.1760632812499998
+          },
+          {
+            "lod": 6,
+            "row": 1,
+            "xy": [
+              136,
+              968
+            ],
+            "rgb": [
+              0.152587890625,
+              0.1297607421875,
+              0.1036376953125
+            ],
+            "luminance": 0.1327277099609375
+          },
+          {
+            "lod": 7,
+            "row": 0,
+            "xy": [
+              152,
+              968
+            ],
+            "rgb": [
+              0.29736328125,
+              0.26025390625,
+              0.2066650390625
+            ],
+            "luminance": 0.26427424316406245
+          },
+          {
+            "lod": 7,
+            "row": 0,
+            "xy": [
+              168,
+              968
+            ],
+            "rgb": [
+              1.2939453125,
+              1.162109375,
+              0.92138671875
+            ],
+            "luminance": 1.1727575195312498
+          },
+          {
+            "lod": 7,
+            "row": 0,
+            "xy": [
+              184,
+              968
+            ],
+            "rgb": [
+              0.1802978515625,
+              0.1566162109375,
+              0.1275634765625
+            ],
+            "luminance": 0.1595533203125
+          },
+          {
+            "lod": 7,
+            "row": 1,
+            "xy": [
+              152,
+              968
+            ],
+            "rgb": [
+              0.29736328125,
+              0.26025390625,
+              0.2066650390625
+            ],
+            "luminance": 0.26427424316406245
+          },
+          {
+            "lod": 7,
+            "row": 1,
+            "xy": [
+              168,
+              968
+            ],
+            "rgb": [
+              1.2939453125,
+              1.162109375,
+              0.92138671875
+            ],
+            "luminance": 1.1727575195312498
+          },
+          {
+            "lod": 7,
+            "row": 1,
+            "xy": [
+              184,
+              968
+            ],
+            "rgb": [
+              0.1802978515625,
+              0.1566162109375,
+              0.1275634765625
+            ],
+            "luminance": 0.1595533203125
+          },
+          {
+            "lod": 8,
+            "row": 0,
+            "xy": [
+              200,
+              968
+            ],
+            "rgb": [
+              0.351318359375,
+              0.308837890625,
+              0.244873046875
+            ],
+            "luminance": 0.3132509765625
+          },
+          {
+            "lod": 8,
+            "row": 0,
+            "xy": [
+              216,
+              968
+            ],
+            "rgb": [
+              1.265625,
+              1.142578125,
+              0.9169921875
+            ],
+            "luminance": 1.1524505859375
+          },
+          {
+            "lod": 8,
+            "row": 0,
+            "xy": [
+              232,
+              968
+            ],
+            "rgb": [
+              0.2239990234375,
+              0.2000732421875,
+              0.16748046875
+            ],
+            "luminance": 0.20280666503906253
+          },
+          {
+            "lod": 8,
+            "row": 1,
+            "xy": [
+              200,
+              968
+            ],
+            "rgb": [
+              0.351318359375,
+              0.308837890625,
+              0.244873046875
+            ],
+            "luminance": 0.3132509765625
+          },
+          {
+            "lod": 8,
+            "row": 1,
+            "xy": [
+              216,
+              968
+            ],
+            "rgb": [
+              1.265625,
+              1.142578125,
+              0.9169921875
+            ],
+            "luminance": 1.1524505859375
+          },
+          {
+            "lod": 8,
+            "row": 1,
+            "xy": [
+              232,
+              968
+            ],
+            "rgb": [
+              0.2239990234375,
+              0.2000732421875,
+              0.16748046875
+            ],
+            "luminance": 0.20280666503906253
+          },
+          {
+            "lod": 9,
+            "row": 0,
+            "xy": [
+              248,
+              968
+            ],
+            "rgb": [
+              0.394775390625,
+              0.34814453125,
+              0.27587890625
+            ],
+            "luminance": 0.352840673828125
+          },
+          {
+            "lod": 9,
+            "row": 0,
+            "xy": [
+              264,
+              968
+            ],
+            "rgb": [
+              1.2255859375,
+              1.1142578125,
+              0.90478515625
+            ],
+            "luminance": 1.12280224609375
+          },
+          {
+            "lod": 9,
+            "row": 0,
+            "xy": [
+              280,
+              968
+            ],
+            "rgb": [
+              0.309814453125,
+              0.281005859375,
+              0.2364501953125
+            ],
+            "luminance": 0.28391364746093745
+          },
+          {
+            "lod": 9,
+            "row": 1,
+            "xy": [
+              248,
+              968
+            ],
+            "rgb": [
+              0.394775390625,
+              0.34814453125,
+              0.27587890625
+            ],
+            "luminance": 0.352840673828125
+          },
+          {
+            "lod": 9,
+            "row": 1,
+            "xy": [
+              264,
+              968
+            ],
+            "rgb": [
+              1.2255859375,
+              1.1142578125,
+              0.90478515625
+            ],
+            "luminance": 1.12280224609375
+          },
+          {
+            "lod": 9,
+            "row": 1,
+            "xy": [
+              280,
+              968
+            ],
+            "rgb": [
+              0.309814453125,
+              0.281005859375,
+              0.2364501953125
+            ],
+            "luminance": 0.28391364746093745
+          },
+          {
+            "lod": 10,
+            "row": 0,
+            "xy": [
+              296,
+              968
+            ],
+            "rgb": [
+              0.40234375,
+              0.35498046875,
+              0.28125
+            ],
+            "luminance": 0.3597265625
+          },
+          {
+            "lod": 10,
+            "row": 0,
+            "xy": [
+              312,
+              968
+            ],
+            "rgb": [
+              1.1962890625,
+              1.095703125,
+              0.900390625
+            ],
+            "luminance": 1.1029861328125001
+          },
+          {
+            "lod": 10,
+            "row": 0,
+            "xy": [
+              328,
+              968
+            ],
+            "rgb": [
+              0.359375,
+              0.330078125,
+              0.28125
+            ],
+            "luminance": 0.33278125000000003
+          },
+          {
+            "lod": 10,
+            "row": 1,
+            "xy": [
+              296,
+              968
+            ],
+            "rgb": [
+              0.40234375,
+              0.35498046875,
+              0.28125
+            ],
+            "luminance": 0.3597265625
+          },
+          {
+            "lod": 10,
+            "row": 1,
+            "xy": [
+              312,
+              968
+            ],
+            "rgb": [
+              1.1962890625,
+              1.095703125,
+              0.900390625
+            ],
+            "luminance": 1.1029861328125001
+          },
+          {
+            "lod": 10,
+            "row": 1,
+            "xy": [
+              328,
+              968
+            ],
+            "rgb": [
+              0.359375,
+              0.330078125,
+              0.28125
+            ],
+            "luminance": 0.33278125000000003
+          }
+        ],
+        "min": 0.12504420166015626,
+        "max": 1.1760632812499998
+      },
+      "ltc": {
+        "changed": true,
+        "tables": [
+          {
+            "before": {
+              "uuid": "7e9dd0ad-7889-4738-90b8-4b4bf9e63c5f",
+              "width": 64,
+              "height": 64,
+              "type": 1015,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 65536,
+              "byteFNV": "3066d7f0",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1015,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "after": {
+              "uuid": "7f66bb0b-20d6-42c5-adc5-caf964c59723",
+              "width": 64,
+              "height": 64,
+              "type": 1015,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 65536,
+              "byteFNV": "3066d7f0",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1015,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "before": {
+              "uuid": "0b618b33-c4b6-46c5-b677-b4200c468cb7",
+              "width": 64,
+              "height": 64,
+              "type": 1015,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 65536,
+              "byteFNV": "d7b65e32",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1015,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "after": {
+              "uuid": "536d5ec7-3473-41a3-9bde-54808d208c57",
+              "width": 64,
+              "height": 64,
+              "type": 1015,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 65536,
+              "byteFNV": "d7b65e32",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1015,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "before": {
+              "uuid": "d0985eb2-c92c-42d7-b226-594cfc1ef397",
+              "width": 64,
+              "height": 64,
+              "type": 1016,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 32768,
+              "byteFNV": "e4c65695",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1016,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "after": {
+              "uuid": "57eb778d-873c-4fb8-a290-870eb42c3f15",
+              "width": 64,
+              "height": 64,
+              "type": 1016,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 32768,
+              "byteFNV": "e4c65695",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1016,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "before": {
+              "uuid": "c8e89cfc-5758-47c7-b690-4ff8a44dc324",
+              "width": 64,
+              "height": 64,
+              "type": 1016,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 32768,
+              "byteFNV": "46ca24a3",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1016,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "after": {
+              "uuid": "c160e5d0-e335-4547-94a3-ee02b3be24c2",
+              "width": 64,
+              "height": 64,
+              "type": 1016,
+              "format": 1023,
+              "mapping": 300,
+              "colorSpace": "",
+              "version": 1,
+              "sourceVersion": 1,
+              "byteLength": 32768,
+              "byteFNV": "46ca24a3",
+              "sampler": [
+                1001,
+                1001,
+                1006,
+                1003,
+                false,
+                false,
+                false,
+                1,
+                null,
+                1,
+                300,
+                1016,
+                1023,
+                "",
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                0,
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "photo": {
+        "depth": true,
+        "prior": {
+          "color": "12b25556-dbe3-438b-b65c-9e03217ff889",
+          "depth": "fa11aff5-359c-4d9e-8c57-91b0e2c1c016"
+        },
+        "color": "79dd0f6c-aa4e-470c-913f-d2da200a8231",
+        "depthTexture": "6cda7436-6670-41fe-9edc-6f9ed5570a74"
+      },
+      "shadows": [
+        {
+          "name": "",
+          "mapSize": [
+            2048,
+            2048
+          ],
+          "autoUpdate": true,
+          "hadMap": true
+        },
+        {
+          "name": "",
+          "mapSize": [
+            512,
+            512
+          ],
+          "autoUpdate": true,
+          "hadMap": true
+        },
+        {
+          "name": "EP01Grade3_hallCeilingFixture",
+          "mapSize": [
+            512,
+            512
+          ],
+          "autoUpdate": true,
+          "hadMap": true
+        }
+      ],
+      "newEnvironment": {
+        "uuid": "d9f1c62d-de92-41d0-b812-bbb5e133db74",
+        "width": 768,
+        "height": 1024,
+        "type": 1016,
+        "format": 1023,
+        "mapping": 306,
+        "colorSpace": "srgb-linear",
+        "version": 0,
+        "sourceVersion": 0
+      },
+      "rebuiltAt": 107072.89999999851,
+      "drawReturnedAt": 123068.39999999851,
+      "drawInfo": {
+        "frame": 36,
+        "calls": 1,
+        "triangles": 2,
+        "points": 0,
+        "lines": 0
+      }
+    }
+  }
+}

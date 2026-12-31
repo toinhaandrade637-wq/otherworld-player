@@ -398,14 +398,14 @@
       // entire 1m bark image stretched onto a 58mm slat. Isolate material
       // so other unnamed objects sharing archWood are not unexpectedly changed.
       if(/deskStoneSlab|deskStonePedestal/.test(name)&&mats.length===1&&!isProtected(mats[0])){const independent=mats[0].clone();o.material=independent;mats=[independent];}
-      const woodObj=/entryWoodSlat|eastPanelStile|consoleWoodDoor|consoleLowerPanel|consoleTop|consoleDivider|ceilingSoffit|deskDoorWood/.test(name);
+      const woodObj=/entryWoodSlat|eastPanelStile|consoleWoodDoor|consoleLowerPanel|consoleTop|consoleDivider|consoleSpeaker(Case|StandBase|StandPost|StandTop)|ceilingSoffit|deskDoorWood/.test(name);
       if(woodObj&&!o.isInstancedMesh&&mats.length===1&&mats[0].map&&tx.v6floorColor&&!isProtected(mats[0])){
         const original=mats[0];let wm=woodCache.get(original);
         if(!wm){wm=original.clone();wm.map=remap(T,tx.v6floorColor,'joinery-grain',(r,g,b)=>[r*.90+30,g*.94+28,b*.94+24],cache);wm.map.repeat.set(1,1);
           wm.normalMap=assignRepeat(tx.v6floorNormal,1,1);wm.roughnessMap=remap(T,tx.v6floorRough,'wood-finish',(r,g,b)=>[105+r*.45,105+g*.45,105+b*.45],cache,false);wm.roughnessMap.repeat.set(1,1);wm.normalScale.set(.36,.36);wm.bumpMap=null;wm.roughness=.98;wm.envMapIntensity=.38;wm.color.lerp(new T.Color(0xffffff),.13);woodCache.set(original,wm);}
         // Only these shallow geometry primitives carry the new UVs.
         if(o.geometry.userData.ep01WoodWorldUV)o.geometry=o.geometry.clone();o.geometry.userData.ep01WoodWorldUV=true;
-        if(physicalWoodUV(T,o,/Slat|Stile|Door|Divider/.test(name))){o.material=wm;mats=[wm];info.wood++;seen.add(wm);}
+        if(physicalWoodUV(T,o,/Slat|Stile|Door|Divider|SpeakerCase|SpeakerStandPost/.test(name))){o.material=wm;mats=[wm];info.wood++;seen.add(wm);}
       }
       if(o.geometry.type==='PlaneGeometry'&&mats[0].isMeshBasicMaterial&&mats[0].transparent&&mats[0].map&&p.y>.010&&p.y<.016&&!name.includes('brownSweptBand')){
         o.userData.nonSolidDecal=true;o.castShadow=false;o.receiveShadow=false;

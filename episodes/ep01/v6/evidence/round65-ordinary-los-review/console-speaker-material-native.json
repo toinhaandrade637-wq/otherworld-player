@@ -1,0 +1,379 @@
+{
+  "scope": "actual authored console speaker data, actual board PBR asset bytes and Grade1 named joinery mapping; no WebGL",
+  "sourceSHA": "64f98836f123435e2d4b787ca55fa73896b285c5e13aba315fd0b2c29458126a",
+  "gradeSHA": "3375a90c88c81112df61a58f371891b97df98f0a0abbec7f33f3dea386418314",
+  "assets": {
+    "v6oakColor": {
+      "sha": "1249dde1249ab5b4b9a844cb98e99c46c3f16eaf7d74029b964697f8bb661229",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "v6oakNormal": {
+      "sha": "f07ebcecf4cba09b235d67f42312a4d424328c83d6416d36c1035ece2cec4c1f",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "v6oakRough": {
+      "sha": "0d4c0d8030e190e036b9522513e9a0a0e6c0404f47a6a3ab10b6399e7445d991",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "v6floorColor": {
+      "sha": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448",
+      "dimensions": [
+        131,
+        2048
+      ]
+    },
+    "v6floorNormal": {
+      "sha": "51a8e396aa825d3a62d6b72c2cfab4e0575acb173dd3099fc5c43870816ee997",
+      "dimensions": [
+        131,
+        2048
+      ]
+    },
+    "v6floorRough": {
+      "sha": "fbc4f77fb0c645466454a7bba429e1cc83f5be984aa1b7006e6f9ab6acf618a3",
+      "dimensions": [
+        131,
+        2048
+      ]
+    }
+  },
+  "rows": [
+    {
+      "name": "consoleSpeakerStandBase",
+      "span": {
+        "0": {
+          "u": 0.3333333432674408,
+          "v": 0.26428574323654175
+        },
+        "1": {
+          "u": 3.0833334922790527,
+          "v": 0.3285714387893677
+        },
+        "2": {
+          "u": 0.3333333432674408,
+          "v": 0.3285714387893677
+        }
+      },
+      "size": {
+        "width": 0.46,
+        "height": 0.04,
+        "depth": 0.37,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.3177986350898224,
+        0.22523168836916338,
+        0.17739784049874563
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerStandPost",
+      "span": {
+        "0": {
+          "u": 1.500000074505806,
+          "v": 0.12214285135269165
+        },
+        "1": {
+          "u": 1.500000074505806,
+          "v": 0.1428571343421936
+        },
+        "2": {
+          "u": 1.6666666269302368,
+          "v": 0.12214285135269165
+        }
+      },
+      "size": {
+        "width": 0.2,
+        "height": 0.171,
+        "depth": 0.18,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.3177986350898224,
+        0.22523168836916338,
+        0.17739784049874563
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerStandTop",
+      "span": {
+        "0": {
+          "u": 0.21666666865348816,
+          "v": 0.2000000011175871
+        },
+        "1": {
+          "u": 2.3333333134651184,
+          "v": 0.2499999888241291
+        },
+        "2": {
+          "u": 0.21666666865348816,
+          "v": 0.2499999888241291
+        }
+      },
+      "size": {
+        "width": 0.35,
+        "height": 0.026,
+        "depth": 0.28,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.3177986350898224,
+        0.22523168836916338,
+        0.17739784049874563
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerCase",
+      "span": {
+        "0": {
+          "u": 1.9999999105930328,
+          "v": 0.37857139855623245
+        },
+        "1": {
+          "u": 1.9999999105930328,
+          "v": 0.22857141657732427
+        },
+        "2": {
+          "u": 2.666666626930237,
+          "v": 0.37857139855623245
+        }
+      },
+      "size": {
+        "width": 0.32,
+        "height": 0.53,
+        "depth": 0.24,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.4617536299372477,
+        0.2993175124750324,
+        0.21096129766906724
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerStandBase",
+      "span": {
+        "0": {
+          "u": 0.3333333134651184,
+          "v": 0.26428574323654175
+        },
+        "1": {
+          "u": 3.083333373069763,
+          "v": 0.3285714387893677
+        },
+        "2": {
+          "u": 0.3333333134651184,
+          "v": 0.3285714387893677
+        }
+      },
+      "size": {
+        "width": 0.46,
+        "height": 0.04,
+        "depth": 0.37,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.3177986350898224,
+        0.22523168836916338,
+        0.17739784049874563
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerStandPost",
+      "span": {
+        "0": {
+          "u": 1.5000000596046448,
+          "v": 0.12214285135269165
+        },
+        "1": {
+          "u": 1.5000000596046448,
+          "v": 0.1428571343421936
+        },
+        "2": {
+          "u": 1.6666666865348816,
+          "v": 0.12214285135269165
+        }
+      },
+      "size": {
+        "width": 0.2,
+        "height": 0.171,
+        "depth": 0.18,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.3177986350898224,
+        0.22523168836916338,
+        0.17739784049874563
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerStandTop",
+      "span": {
+        "0": {
+          "u": 0.21666668355464935,
+          "v": 0.2000000011175871
+        },
+        "1": {
+          "u": 2.333333373069763,
+          "v": 0.2499999888241291
+        },
+        "2": {
+          "u": 0.21666668355464935,
+          "v": 0.2499999888241291
+        }
+      },
+      "size": {
+        "width": 0.35,
+        "height": 0.026,
+        "depth": 0.28,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.3177986350898224,
+        0.22523168836916338,
+        0.17739784049874563
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    },
+    {
+      "name": "consoleSpeakerCase",
+      "span": {
+        "0": {
+          "u": 1.9999999403953552,
+          "v": 0.37857139855623245
+        },
+        "1": {
+          "u": 1.9999999403953552,
+          "v": 0.22857141657732427
+        },
+        "2": {
+          "u": 2.666666626930237,
+          "v": 0.37857139855623245
+        }
+      },
+      "size": {
+        "width": 0.32,
+        "height": 0.53,
+        "depth": 0.24,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "roughness": 0.98,
+      "normalScale": [
+        0.36,
+        0.36
+      ],
+      "materialColor": [
+        0.4617536299372477,
+        0.2993175124750324,
+        0.21096129766906724
+      ],
+      "map": [
+        66,
+        1024
+      ],
+      "mapHash": "d9fbf59c3380a0a26cb858b00450a4fd5567b241ab9368e45bb83c6cdb6c2291",
+      "sourceNormalSame": true
+    }
+  ]
+}

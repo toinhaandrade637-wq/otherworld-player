@@ -1,0 +1,1971 @@
+{
+  "scope": "Independent source checkpoint assumes already observed reflection; actual short controller route and supported Chen lace diagnostic with visible WebGL draws and two strictly increasing visible parent RAF opportunities per receipt. No normal completion, key/hook/score, pre-station lace acquisition or post-release gravity claim.",
+  "checkpoint": {
+    "checkpoint": true,
+    "assumedPrerequisite": "already-observed-reflection; not an upstream optical proof",
+    "checkpointPosition": [
+      4.237979999999999,
+      1.6043397459621558
+    ],
+    "station": [
+      4.24698,
+      1.6170000000000002
+    ],
+    "hook": {
+      "caught": false,
+      "released": false,
+      "tugged": false,
+      "wristFree": false,
+      "open": 0
+    },
+    "chips": [
+      false,
+      false,
+      false
+    ],
+    "key": {
+      "inserted": false,
+      "holder": null,
+      "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+      "visible": true,
+      "position": [
+        -3.72,
+        0.012060000000000001,
+        2.86
+      ],
+      "orientation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "setupDraws": [
+    {
+      "kind": "checkpoint",
+      "draw": {
+        "actualVisibleMesh": false,
+        "actualMeshInFrustum": false,
+        "serial": 1,
+        "drawMs": 3320.300000000745,
+        "width": 1363,
+        "height": 719,
+        "contextOK": true,
+        "visibleCanvas": true,
+        "proof": null,
+        "verified": 0,
+        "status": "approach",
+        "hook": {
+          "caught": false,
+          "released": false,
+          "tugged": false,
+          "wristFree": false,
+          "open": 0
+        },
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "key": {
+          "inserted": false,
+          "holder": null,
+          "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "visible": true,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "orientation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.237979999999999,1.6043397459621558],\"chenYaw\":0.5235987755982988,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "contextEpoch": 0,
+        "childVisibilityEpoch": 0
+      },
+      "observedParentRAF": {
+        "first": 65552.16,
+        "second": 70817,
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.237979999999999,1.6043397459621558],\"chenYaw\":0.5235987755982988,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "drawSerial": 1,
+        "parentEpoch": 0,
+        "childVisibilityEpoch": 0,
+        "contextEpoch": 0
+      },
+      "expected": {
+        "parentEpoch": 0,
+        "childVisibilityEpoch": 0,
+        "contextEpoch": 0,
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.237979999999999,1.6043397459621558],\"chenYaw\":0.5235987755982988,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "drawSerial": 1
+      }
+    },
+    {
+      "kind": "approach-command",
+      "draw": {
+        "actualVisibleMesh": false,
+        "actualMeshInFrustum": false,
+        "serial": 2,
+        "drawMs": 45,
+        "width": 1363,
+        "height": 719,
+        "contextOK": true,
+        "visibleCanvas": true,
+        "proof": null,
+        "verified": 0,
+        "status": "approach",
+        "hook": {
+          "caught": false,
+          "released": false,
+          "tugged": false,
+          "wristFree": false,
+          "open": 0
+        },
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "key": {
+          "inserted": false,
+          "holder": null,
+          "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "visible": true,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "orientation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.237979999999999,1.6043397459621558],\"chenYaw\":0.5235987755982988,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "contextEpoch": 0,
+        "childVisibilityEpoch": 0
+      },
+      "observedParentRAF": {
+        "first": 72916.5,
+        "second": 72933.1,
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.237979999999999,1.6043397459621558],\"chenYaw\":0.5235987755982988,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "drawSerial": 2,
+        "parentEpoch": 0,
+        "childVisibilityEpoch": 0,
+        "contextEpoch": 0
+      },
+      "expected": {
+        "parentEpoch": 0,
+        "childVisibilityEpoch": 0,
+        "contextEpoch": 0,
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.237979999999999,1.6043397459621558],\"chenYaw\":0.5235987755982988,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "drawSerial": 2
+      }
+    }
+  ],
+  "approach": [
+    {
+      "position": [
+        4.238651751442126,
+        1.605011497404283
+      ],
+      "queued": 2,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.014597394237645262,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 3,
+          "drawMs": 362.9000000022352,
+          "width": 1363,
+          "height": 719,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.01,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.238651751442126,1.605011497404283],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 75316,
+          "second": 75332.7,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.01,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.238651751442126,1.605011497404283],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 3,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.01,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.238651751442126,1.605011497404283],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 3
+        }
+      }
+    },
+    {
+      "position": [
+        4.239323502884254,
+        1.6056832488464101
+      ],
+      "queued": 2,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.01366348435633116,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 4,
+          "drawMs": 28.5,
+          "width": 1363,
+          "height": 719,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.02,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.239323502884254,1.6056832488464101],\"chenYaw\":0.7853981633979441,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 77132.2,
+          "second": 77148.9,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.02,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.239323502884254,1.6056832488464101],\"chenYaw\":0.7853981633979441,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 4,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.02,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.239323502884254,1.6056832488464101],\"chenYaw\":0.7853981633979441,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 4
+        }
+      }
+    },
+    {
+      "position": [
+        4.239995254326381,
+        1.6063550002885374
+      ],
+      "queued": 2,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.012731955505034654,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 5,
+          "drawMs": 40.099999997764826,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.03,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.239995254326381,1.6063550002885374],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 78765.2,
+          "second": 78798.6,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.03,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.239995254326381,1.6063550002885374],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 5,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.03,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.239995254326381,1.6063550002885374],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 5
+        }
+      }
+    },
+    {
+      "position": [
+        4.2406670057685085,
+        1.6070267517306644
+      ],
+      "queued": 2,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.011803371433986581,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 6,
+          "drawMs": 36.69999999925494,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.04,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2406670057685085,1.6070267517306644],\"chenYaw\":0.7853981633979441,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 80331.5,
+          "second": 80348.2,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.04,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2406670057685085,1.6070267517306644],\"chenYaw\":0.7853981633979441,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 6,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.04,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2406670057685085,1.6070267517306644],\"chenYaw\":0.7853981633979441,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 6
+        }
+      }
+    },
+    {
+      "position": [
+        4.241338757210635,
+        1.6076985031727917
+      ],
+      "queued": 2,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.010878486265796607,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 7,
+          "drawMs": 28.099999997764826,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.05,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.241338757210635,1.6076985031727917],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 82297.8,
+          "second": 82331.1,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.05,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.241338757210635,1.6076985031727917],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 7,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.05,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.241338757210635,1.6076985031727917],\"chenYaw\":0.7853981633971178,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 7
+        }
+      }
+    },
+    {
+      "position": [
+        4.24198,
+        1.6083397459621558
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.009999999999999983,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 8,
+          "drawMs": 32,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.060000000000000005,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24198,1.6083397459621558],\"chenYaw\":0.7853981633977946,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 84080.7,
+          "second": 84114.1,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.060000000000000005,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24198,1.6083397459621558],\"chenYaw\":0.7853981633977946,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 8,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.060000000000000005,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24198,1.6083397459621558],\"chenYaw\":0.7853981633977946,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 8
+        }
+      }
+    },
+    {
+      "position": [
+        4.242455,
+        1.609162470095751
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.009050000000000119,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 9,
+          "drawMs": 26.600000001490116,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.07,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.242455,1.609162470095751],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 85980.4,
+          "second": 86046.9,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.07,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.242455,1.609162470095751],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 9,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.07,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.242455,1.609162470095751],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 9
+        }
+      }
+    },
+    {
+      "position": [
+        4.242929999999999,
+        1.6099851942293462
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.008100000000000253,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 10,
+          "drawMs": 53.400000002235174,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.08,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.242929999999999,1.6099851942293462],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 88813,
+          "second": 88846.4,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.08,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.242929999999999,1.6099851942293462],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 10,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.08,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.242929999999999,1.6099851942293462],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 10
+        }
+      }
+    },
+    {
+      "position": [
+        4.243404999999999,
+        1.6108079183629413
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.007150000000000387,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 11,
+          "drawMs": 25.099999997764826,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.09,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.243404999999999,1.6108079183629413],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 90845.9,
+          "second": 90879.3,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.09,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.243404999999999,1.6108079183629413],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 11,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.09,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.243404999999999,1.6108079183629413],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 11
+        }
+      }
+    },
+    {
+      "position": [
+        4.243879999999999,
+        1.6116306424965365
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.006200000000000522,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 12,
+          "drawMs": 42.399999998509884,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.09999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.243879999999999,1.6116306424965365],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 92878.8,
+          "second": 92912.1,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.09999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.243879999999999,1.6116306424965365],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 12,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.09999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.243879999999999,1.6116306424965365],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 12
+        }
+      }
+    },
+    {
+      "position": [
+        4.244354999999999,
+        1.6124533666301317
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.005250000000000656,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 13,
+          "drawMs": 40,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.10999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.244354999999999,1.6124533666301317],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 95078.3,
+          "second": 95095,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.10999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.244354999999999,1.6124533666301317],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 13,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.10999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.244354999999999,1.6124533666301317],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 13
+        }
+      }
+    },
+    {
+      "position": [
+        4.2448299999999985,
+        1.613276090763727
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.004300000000000792,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 14,
+          "drawMs": 48,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.11999999999999998,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2448299999999985,1.613276090763727],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 98294.2,
+          "second": 98477.5,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.11999999999999998,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2448299999999985,1.613276090763727],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 14,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.11999999999999998,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2448299999999985,1.613276090763727],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 14
+        }
+      }
+    },
+    {
+      "position": [
+        4.245304999999998,
+        1.614098814897322
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.003350000000000927,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 15,
+          "drawMs": 33.69999999925494,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.12999999999999998,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.245304999999998,1.614098814897322],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 101443.6,
+          "second": 101543.6,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.12999999999999998,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.245304999999998,1.614098814897322],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 15,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.12999999999999998,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.245304999999998,1.614098814897322],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 15
+        }
+      }
+    },
+    {
+      "position": [
+        4.245779999999999,
+        1.614921539030917
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.0024000000000008095,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 16,
+          "drawMs": 37.19999999925494,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.13999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.245779999999999,1.614921539030917],\"chenYaw\":0.5235987755990413,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 104059.6,
+          "second": 104093,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.13999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.245779999999999,1.614921539030917],\"chenYaw\":0.5235987755990413,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 16,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.13999999999999999,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.245779999999999,1.614921539030917],\"chenYaw\":0.5235987755990413,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 16
+        }
+      }
+    },
+    {
+      "position": [
+        4.246254999999999,
+        1.6157442631645123
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.0014500000000009447,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 17,
+          "drawMs": 35.19999999925494,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.15,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.246254999999999,1.6157442631645123],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 106692.4,
+          "second": 106742.4,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.15,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.246254999999999,1.6157442631645123],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 17,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.15,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.246254999999999,1.6157442631645123],\"chenYaw\":0.5235987755981149,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 17
+        }
+      }
+    },
+    {
+      "position": [
+        4.2467299999999994,
+        1.6165669872981072
+      ],
+      "queued": 1,
+      "moving": true,
+      "routeOutcome": {
+        "status": "pending",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0.0005000000000008277,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 18,
+          "drawMs": 55.80000000074506,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.16,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2467299999999994,1.6165669872981072],\"chenYaw\":0.5235987755990413,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 109575.1,
+          "second": 109641.8,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.16,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2467299999999994,1.6165669872981072],\"chenYaw\":0.5235987755990413,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 18,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.16,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.2467299999999994,1.6165669872981072],\"chenYaw\":0.5235987755990413,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 18
+        }
+      }
+    },
+    {
+      "position": [
+        4.24698,
+        1.6170000000000002
+      ],
+      "queued": 0,
+      "moving": true,
+      "routeOutcome": {
+        "status": "arrived",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 19,
+          "drawMs": 49,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.17,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 112574.4,
+          "second": 112607.7,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.17,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 19,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.17,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 19
+        }
+      }
+    },
+    {
+      "position": [
+        4.24698,
+        1.6170000000000002
+      ],
+      "queued": 0,
+      "moving": false,
+      "routeOutcome": {
+        "status": "arrived",
+        "target": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "error": 0,
+        "reason": null,
+        "shaftTarget": null,
+        "shaftError": null
+      },
+      "receipt": {
+        "kind": "approach",
+        "draw": {
+          "actualVisibleMesh": false,
+          "actualMeshInFrustum": false,
+          "serial": 20,
+          "drawMs": 62.69999999925494,
+          "width": 1363,
+          "height": 621,
+          "contextOK": true,
+          "visibleCanvas": true,
+          "proof": null,
+          "verified": 0,
+          "status": "approach",
+          "hook": {
+            "caught": false,
+            "released": false,
+            "tugged": false,
+            "wristFree": false,
+            "open": 0
+          },
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "key": {
+            "inserted": false,
+            "holder": null,
+            "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+            "visible": true,
+            "position": [
+              -3.72,
+              0.012060000000000001,
+              2.86
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "contextEpoch": 0,
+          "childVisibilityEpoch": 0
+        },
+        "observedParentRAF": {
+          "first": 115707,
+          "second": 115840.4,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 20,
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0
+        },
+        "expected": {
+          "parentEpoch": 0,
+          "childVisibilityEpoch": 0,
+          "contextEpoch": 0,
+          "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+          "drawSerial": 20
+        }
+      }
+    }
+  ],
+  "frames": [],
+  "result": "incomplete",
+  "failure": {
+    "reason": "Error: 缺少当帧原鞋带实体诊断源，不使用旧包围盒",
+    "error": "Error: 缺少当帧原鞋带实体诊断源，不使用旧包围盒",
+    "lastSimulation": {
+      "elapsed": 0.18000000000000002,
+      "phase": "running",
+      "mode": "third",
+      "hook": {
+        "caught": false,
+        "released": false,
+        "tugged": false,
+        "wristFree": false,
+        "open": 0
+      },
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "key": {
+        "inserted": false,
+        "holder": null,
+        "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "visible": true,
+        "position": [
+          -3.72,
+          0.012060000000000001,
+          2.86
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "chenPosition": [
+        4.24698,
+        1.6170000000000002
+      ],
+      "chenYaw": 0.5235987755980488,
+      "diagnosticStatus": null,
+      "diagnosticReason": null,
+      "verified": 0,
+      "index": null,
+      "requested": null,
+      "lastVerified": null,
+      "token": null,
+      "proofIndex": null,
+      "proofMeshUuid": null,
+      "proofIdentity": null,
+      "proof": null
+    },
+    "lastSimulationReceipt": {
+      "kind": "approach",
+      "draw": {
+        "actualVisibleMesh": false,
+        "actualMeshInFrustum": false,
+        "serial": 20,
+        "drawMs": 62.69999999925494,
+        "width": 1363,
+        "height": 621,
+        "contextOK": true,
+        "visibleCanvas": true,
+        "proof": null,
+        "verified": 0,
+        "status": "approach",
+        "hook": {
+          "caught": false,
+          "released": false,
+          "tugged": false,
+          "wristFree": false,
+          "open": 0
+        },
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "key": {
+          "inserted": false,
+          "holder": null,
+          "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "visible": true,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "orientation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "contextEpoch": 0,
+        "childVisibilityEpoch": 0
+      }
+    },
+    "lastObserved": {
+      "kind": "approach",
+      "draw": {
+        "actualVisibleMesh": false,
+        "actualMeshInFrustum": false,
+        "serial": 20,
+        "drawMs": 62.69999999925494,
+        "width": 1363,
+        "height": 621,
+        "contextOK": true,
+        "visibleCanvas": true,
+        "proof": null,
+        "verified": 0,
+        "status": "approach",
+        "hook": {
+          "caught": false,
+          "released": false,
+          "tugged": false,
+          "wristFree": false,
+          "open": 0
+        },
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "key": {
+          "inserted": false,
+          "holder": null,
+          "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "visible": true,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "orientation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "contextEpoch": 0,
+        "childVisibilityEpoch": 0
+      },
+      "observedParentRAF": {
+        "first": 115707,
+        "second": 115840.4,
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "drawSerial": 20,
+        "parentEpoch": 0,
+        "childVisibilityEpoch": 0,
+        "contextEpoch": 0
+      },
+      "expected": {
+        "parentEpoch": 0,
+        "childVisibilityEpoch": 0,
+        "contextEpoch": 0,
+        "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+        "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+        "drawSerial": 20
+      }
+    },
+    "gate": {
+      "parentVisible": true,
+      "parentEpoch": 0,
+      "parentIncident": null,
+      "childVisible": true,
+      "childIncident": null,
+      "contextOK": true,
+      "contextEpoch": 0,
+      "childVisibilityEpoch": 0,
+      "currentSource": true,
+      "sourceId": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r63-20261231&qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed#28283.699999999255#0be71b81-da58-46e7-bc23-eaf0855a727a",
+      "sourceStamp": "{\"elapsed\":0.18000000000000002,\"phase\":\"running\",\"mode\":\"third\",\"hook\":{\"caught\":false,\"released\":false,\"tugged\":false,\"wristFree\":false,\"open\":0},\"chips\":[false,false,false],\"key\":{\"inserted\":false,\"holder\":null,\"uuid\":\"0be71b81-da58-46e7-bc23-eaf0855a727a\",\"visible\":true,\"position\":[-3.72,0.012060000000000001,2.86],\"orientation\":[0,0,0,1]},\"chenPosition\":[4.24698,1.6170000000000002],\"chenYaw\":0.5235987755980488,\"diagnosticStatus\":null,\"diagnosticReason\":null,\"verified\":0,\"index\":null,\"requested\":null,\"lastVerified\":null,\"token\":null,\"proofIndex\":null,\"proofMeshUuid\":null,\"proofIdentity\":null}",
+      "drawSerial": 20,
+      "latestSimulation": {
+        "elapsed": 0.18000000000000002,
+        "phase": "running",
+        "mode": "third",
+        "hook": {
+          "caught": false,
+          "released": false,
+          "tugged": false,
+          "wristFree": false,
+          "open": 0
+        },
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "key": {
+          "inserted": false,
+          "holder": null,
+          "uuid": "0be71b81-da58-46e7-bc23-eaf0855a727a",
+          "visible": true,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "orientation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "chenPosition": [
+          4.24698,
+          1.6170000000000002
+        ],
+        "chenYaw": 0.5235987755980488,
+        "diagnosticStatus": null,
+        "diagnosticReason": null,
+        "verified": 0,
+        "index": null,
+        "requested": null,
+        "lastVerified": null,
+        "token": null,
+        "proofIndex": null,
+        "proofMeshUuid": null,
+        "proofIdentity": null,
+        "proof": null
+      }
+    },
+    "unchanged": {
+      "hook": true,
+      "chips": true,
+      "key": true
+    }
+  }
+}

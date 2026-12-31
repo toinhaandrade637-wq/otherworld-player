@@ -1,0 +1,263 @@
+{
+  "scope": "R64 native exact static mesh/plan proof and real licensed board texture Grade1 material; no actual visual or keyboard acceptance; reference perspective-relative placement candidate held",
+  "defaultAndOptionUnaffectedCount": 1872,
+  "unaffectedSHA": "d15fd62ee1ff00ae47fd85fed55e84b8f4c07c01c4721a7f59bfc955d43b9570",
+  "routeRows": [
+    {
+      "mode": "human",
+      "route": {
+        "first": {
+          "count": 330,
+          "samples": 401,
+          "sha": "13046feb9066647502a240e7be2d705028bc227976d085820528e3057943d5d2"
+        },
+        "second": {
+          "count": 330,
+          "samples": 401,
+          "sha": "c4e3534818606af63d8c4674e136e75aa19abf3a7810c7f6e69a90483294b2a5"
+        },
+        "third": {
+          "count": 319,
+          "samples": 401,
+          "sha": "b8f3de513e80b00e37670b2b602a948a26913f15cd5ca58d512fbe8aaf0c6d1b"
+        },
+        "rescue": {
+          "count": 256,
+          "samples": 401,
+          "sha": "62752b89067d6caa4c4bb55c4bd5f8a94f63c6fa74a70b32ee3e5edb026fd521"
+        }
+      },
+      "northCorridor": {
+        "count": 1432,
+        "samples": 1501,
+        "sha": "9efaa6d531273523618fa41529ca507f2853167ec93fdfc948f31e43cbc3e7b7"
+      }
+    },
+    {
+      "mode": "micro",
+      "route": {
+        "first": {
+          "count": 401,
+          "samples": 401,
+          "sha": "b95e48aabf58d02dcd52eebdcc7d21bc6881e87fd59c1143439a9979116f6643"
+        },
+        "second": {
+          "count": 401,
+          "samples": 401,
+          "sha": "b95e48aabf58d02dcd52eebdcc7d21bc6881e87fd59c1143439a9979116f6643"
+        },
+        "third": {
+          "count": 401,
+          "samples": 401,
+          "sha": "b95e48aabf58d02dcd52eebdcc7d21bc6881e87fd59c1143439a9979116f6643"
+        },
+        "rescue": {
+          "count": 401,
+          "samples": 401,
+          "sha": "b95e48aabf58d02dcd52eebdcc7d21bc6881e87fd59c1143439a9979116f6643"
+        }
+      },
+      "northCorridor": {
+        "count": 1476,
+        "samples": 1501,
+        "sha": "80c82ea4b8ab347505dc219065e17ad7a8e44535d6c6814b93cf76a2c364245c"
+      }
+    }
+  ],
+  "planAudit": {
+    "routes": {
+      "first": {
+        "length": 7.514850909799588,
+        "furniture": 0.15899999999999997,
+        "belt": 1.0472421153223939,
+        "pass": true
+      },
+      "second": {
+        "length": 23.44741880546523,
+        "furniture": 0.04085411762986413,
+        "belt": 0.2719354643728211,
+        "pass": true
+      },
+      "third": {
+        "length": 15.657862283713753,
+        "furniture": 0.04085411762986413,
+        "belt": 1.0472421153223939,
+        "pass": true
+      },
+      "rescue": {
+        "length": 0.8856635930193819,
+        "furniture": 0.039999999999999425,
+        "belt": 0.3835056812949291,
+        "pass": true
+      }
+    },
+    "patrol": {
+      "length": 20.530077168970724,
+      "minClearance": 0.4500016490062868,
+      "pass": true
+    },
+    "personRadius": 0.012,
+    "beltRadius": 0.225,
+    "robotRadius": 0.17
+  },
+  "stands": [
+    {
+      "position": [
+        -6.35,
+        0,
+        -4.245
+      ],
+      "bounds": {
+        "min": [
+          -6.580000004172325,
+          4.470348362317633e-10,
+          -4.430000002384186
+        ],
+        "max": [
+          -6.1199999958276745,
+          0.7649999856948853,
+          -4.059999997615814
+        ],
+        "span": [
+          0.46000000834465027,
+          0.7649999852478504,
+          0.3700000047683716
+        ]
+      },
+      "caseToGrilleGap": 2.466141957313539e-09,
+      "driverGaps": [
+        -0.00020000024214361645,
+        -0.00020000024214361645
+      ],
+      "consoleClearance": 0.4200000911951065,
+      "otherIntersection": [],
+      "positiveCombinedBlocks": 50,
+      "surfaceOnlyLegal": 25,
+      "beltMinimum": 1.1198048222437942,
+      "contactRangesMm": {
+        "floor": {
+          "valid": 25,
+          "minGapMm": 4.470348362317633e-07,
+          "maxGapMm": 4.470348362317633e-07
+        },
+        "post": {
+          "valid": 25,
+          "minGapMm": -1.4603138004387617e-06,
+          "maxGapMm": -1.4603138004387617e-06
+        },
+        "top": {
+          "valid": 25,
+          "minGapMm": -2.0000021755697817,
+          "maxGapMm": -2.0000021755697817
+        },
+        "case": {
+          "valid": 25,
+          "minGapMm": 1.4036893647428883e-05,
+          "maxGapMm": 1.4036893647428883e-05
+        }
+      }
+    },
+    {
+      "position": [
+        4.7,
+        0,
+        -4.245
+      ],
+      "bounds": {
+        "min": [
+          4.469999995827675,
+          4.470348362317633e-10,
+          -4.430000002384186
+        ],
+        "max": [
+          4.930000004172325,
+          0.7649999856948853,
+          -4.059999997615814
+        ],
+        "span": [
+          0.46000000834465027,
+          0.7649999852478504,
+          0.3700000047683716
+        ]
+      },
+      "caseToGrilleGap": 2.466141957313539e-09,
+      "driverGaps": [
+        -0.00020000024214361645,
+        -0.00020000024214361645
+      ],
+      "consoleClearance": 0.4700000911951068,
+      "otherIntersection": [],
+      "positiveCombinedBlocks": 50,
+      "surfaceOnlyLegal": 25,
+      "beltMinimum": 1.3651257805324264,
+      "contactRangesMm": {
+        "floor": {
+          "valid": 25,
+          "minGapMm": 4.470348362317633e-07,
+          "maxGapMm": 4.470348362317633e-07
+        },
+        "post": {
+          "valid": 25,
+          "minGapMm": -1.4603138004387617e-06,
+          "maxGapMm": -1.4603138004387617e-06
+        },
+        "top": {
+          "valid": 25,
+          "minGapMm": -2.0000021755697817,
+          "maxGapMm": -2.0000021755697817
+        },
+        "case": {
+          "valid": 25,
+          "minGapMm": 1.4036893647428883e-05,
+          "maxGapMm": 1.4036893647428883e-05
+        }
+      }
+    }
+  ],
+  "defaultSpeakerMeshPositions": [
+    {
+      "min": [
+        -5.519999996423722,
+        0.5925000143051147,
+        -4.439999997317791
+      ],
+      "max": [
+        -5.200000003576279,
+        1.1224999856948852,
+        -4.200000002682209
+      ],
+      "span": [
+        0.3199999928474426,
+        0.5299999713897705,
+        0.23999999463558197
+      ]
+    },
+    {
+      "min": [
+        3.520000003576279,
+        0.5925000143051147,
+        -4.439999997317791
+      ],
+      "max": [
+        3.8399999964237215,
+        1.1224999856948852,
+        -4.200000002682209
+      ],
+      "span": [
+        0.3199999928474426,
+        0.5299999713897705,
+        0.23999999463558197
+      ]
+    }
+  ],
+  "priorConsolePlinthGapMm": [
+    4.999999850988389,
+    7.0999998509874604
+  ],
+  "evidenceSHA": {
+    "default.json": "f0e30b9599d86ed431111f7da2037d1279b181d2210c4eeed1b34f4cb99680d8",
+    "option.json": "138123a394ebad09445bde6961b7249410e5359324f5cde4d14da20c11cce2e5",
+    "r64-base.json": "7ec4399b241f0ecc5e807095b8a0153d3df6fe21b9017663b5d7b1e54d56afc8",
+    "material.json": "5be8d7ec83c91371559eec28e2f2fcfb2b305c941865cabd88503687c85ed2f2"
+  }
+}

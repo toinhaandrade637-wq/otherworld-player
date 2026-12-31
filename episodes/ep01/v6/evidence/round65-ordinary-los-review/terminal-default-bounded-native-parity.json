@@ -1,0 +1,29 @@
+{
+  "scope": "Original full-tree vs explicit bounded ordinary LOS, actual native terminal geometry/contact controller at explicit 3-chip checkpoint; no browser/render, full game or FPS claim",
+  "sourceHashes": {
+    "main.js": "f17d10ab5600d372db82ea717560537161e1d845bbac1466166a243661b0eb68",
+    "stage-view.js": "65308c31e7e44dadbae0ebff8e67a906e55596731b7e17f8c94917b582ab8b39",
+    "first-live.js": "bc73d20562a64c54b914491d71068a58340fa5cd8765325fa4b26c010314fd14",
+    "final-live.js": "f7a9f09f2f375bd9accbf9b2f0a743d6dad65cdae9e333da7f0f4540bfafae44",
+    "palm-surface-contact.js": "129c97509632e61e8b805969bb3c92f1a46cdbcbfe0f2d791ee45696dd53ce83"
+  },
+  "inputEvidenceSHA256": {
+    "default": "8dc109d3a935d2cc4846fba112581a66633410b137f5cb43d5699e865fe19d06",
+    "bounded": "7a725ef02f77e27423b34581881c8bfba6dbd2e1f1d7456cf47361611603affa"
+  },
+  "exactResultAndEventParityAfterNormalizingIndependentSameKeyUUID": true,
+  "normalizedResultSHA256": "6158f0c15d4a3f8a5974b98d8a4293c4114a0fb6ff5e3b93679a548b064047ad",
+  "normalizedEventsSHA256": "680ec8ea44781f04a8be1e1083d6e83c19a77344cb5bcd3849ccff295d8a48fb",
+  "clockAudit": {
+    "manualSeconds": 28.1309999999998,
+    "actualGameSeconds": 18.08100000000003,
+    "manualGameSeconds": 18.08100000000003,
+    "maxError": 1.0685896612017132e-15
+  },
+  "drawAudit": {
+    "scope": "native controller/geometry only; no GPU draw claim",
+    "count": 0,
+    "wallMs": 21838.058745999995,
+    "frames": []
+  }
+}

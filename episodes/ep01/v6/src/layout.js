@@ -66,6 +66,13 @@
     { id: 'robot_vacuum', type: 'circle', x: 2.99, z: 3.25, r: 0.17, dynamic: true }
   ];
 
+  // Stand-alone speaker pair visible beside, not on top of, the console
+  // in the room reference. Diagnostic only: exact measured relative
+  // spacing is a conservative interpretation of the perspective image.
+  const speakerQuery=new URLSearchParams(globalThis.location?.search||''),speakerValues=speakerQuery.getAll('consoleSpeakerStands');
+  const CONSOLE_SPEAKERS={enabled:speakerValues.length===1&&speakerValues[0]==='separate'&&speakerQuery.get('consoleProps')!=='legacy',centers:[-6.35,4.70],z:-4.245,baseW:.46,baseD:.37,topY:.235};
+  if(CONSOLE_SPEAKERS.enabled)for(const x of CONSOLE_SPEAKERS.centers)OBSTACLES.push({id:'console_speaker_'+(x<0?'left':'right'),type:'rect',x0:x-CONSOLE_SPEAKERS.baseW/2,x1:x+CONSOLE_SPEAKERS.baseW/2,z0:CONSOLE_SPEAKERS.z-CONSOLE_SPEAKERS.baseD/2,z1:CONSOLE_SPEAKERS.z+CONSOLE_SPEAKERS.baseD/2});
+
   // 关键点（路线/机关端点）。全部是 0.03 m 小人可站立的脚点。
   const POINTS = {
     w_green:  { x: -3.72, z: 2.86 },   // 绿垫中心
@@ -209,5 +216,5 @@
     {id:'hook',label:'16 椅脚木刺 / 布环',camera:'cat_hook',time:1157,studioReview:true},
     {id:'slots',label:'17 三芯归槽、钥匙、六掌',camera:'green_slots',time:1797,studioReview:true}
   ];
-  return { REVIEW_STATIONS, ROOM, ENTRY, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, CHAIR_HOOK, PALM_BOX, CAMERAS };
+  return { REVIEW_STATIONS, ROOM, ENTRY, CONSOLE_SPEAKERS, SCALE, ZONES, OBSTACLES, POINTS, ROUTES, CHIPS, GREEN_MAT, POD, CHAIR_HOOK, PALM_BOX, CAMERAS };
 });

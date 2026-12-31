@@ -427,17 +427,56 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     return mats.some(m=>m&&(!m.transparent||m.opacity>.45));
   }
   function belongs(o,g){for(let p=o;p;p=p.parent)if(p===g)return true;return false}
+  // Native raycasters emit hits owned by the traversed object. Skip only
+  // meshes whose results the existing ordinary LOS predicate would reject.
+  // The scene's authored custom decal/whisker raycasts are literal empty
+  // arrow functions. Any other custom method retains the original whole
+  // query (custom code could inspect accumulated hits). Guard Three version.
+  // No cached scene geometry or transforms.
+  const ordinaryLOSValues=new URLSearchParams(location.search).getAll('ordinaryLOS');
+  const ordinaryLOSBounded=ordinaryLOSValues.length===1&&ordinaryLOSValues[0]==='bounded';
+  const ordinaryLOSRaycasts=new Set([T.Mesh.prototype.raycast,T.SkinnedMesh.prototype.raycast,T.InstancedMesh.prototype.raycast,T.Line.prototype.raycast,T.Points.prototype.raycast,T.Sprite.prototype.raycast]);
+  function ordinaryLOSIntersections(ray,root,accept){
+    if(String(T.REVISION)!=='160')return ray.intersectObject(root,true).filter(h=>accept(h.object));
+    const list=[];let fallback=false;
+    // The actual 51,584-triangle woven rug has no native local bbox by
+    // default, so its tall bounding sphere can trigger a full triangle
+    // scan even for a ray wholly above it. Read the current vertices (no
+    // cached bounds, no geometry mutation) and reject only a finite ray
+    // segment provably disjoint from the transformed current geometry.
+    const segment=new T.Box3().setFromPoints([ray.ray.at(ray.near,new T.Vector3()),ray.ray.at(ray.far,new T.Vector3())]).expandByScalar(1e-9);
+    const rugMiss=o=>{
+      const g=o.geometry,p=g?.attributes?.position;
+      if(o.name!=='rug'||g?.type!=='PlaneGeometry'||!p||o.isSkinnedMesh||o.isInstancedMesh||g.morphAttributes?.position?.length||o.raycast!==T.Mesh.prototype.raycast||o.getVertexPosition!==T.Mesh.prototype.getVertexPosition||!o.matrixWorld.elements.every(Number.isFinite))return false;
+      const box=new T.Box3().setFromBufferAttribute(p).applyMatrix4(o.matrixWorld);
+      if(!box.min.toArray().every(Number.isFinite)||!box.max.toArray().every(Number.isFinite))return false;
+      return !box.intersectsBox(segment);
+    };
+    // Pre-scan before firing any raycast: unknown methods may read/mutate
+    // earlier intersections. The only non-native method omitted is the
+    // exact authored empty arrow used on decorative non-solid meshes.
+    root.traverse(o=>{const method=o.raycast;if(method===T.Object3D.prototype.raycast)return;
+      if(!ordinaryLOSRaycasts.has(method)){
+       if(typeof method==='function'&&Function.prototype.toString.call(method).replace(/\s/g,'')==='()=>{}')return;
+       fallback=true;return;
+      }
+      if(accept(o)&&!rugMiss(o))list.push(o);
+    });
+    return (fallback?ray.intersectObject(root,true):ray.intersectObjects(list,false)).filter(h=>accept(h.object));
+  }
   function actualVisible(id,point,tag){
     const a=stageView.actors[id];if(!a)return false;
     scene.updateMatrixWorld(true);const origin=new T.Vector3(a.position.x,a.position.y+.027,a.position.z),end=worldV(point),v=end.clone().sub(origin),len=v.length();
     if(len<1e-6)return true;liveRay.set(origin,v.normalize());liveRay.near=.0005;liveRay.far=Math.max(.0005,len-.003);
-    // Ray uses actual scene geometry. The target surface itself is not an obstruction;
-    // translucent glass and the user's own body are excluded, all other opaque meshes counted.
-    const hits=liveRay.intersectObject(world.root,true).filter(h=>opaqueHit(h.object)&&!belongs(h.object,a)&&(['notch','cupSight','loopAbility'].includes(tag)||!belongs(h.object,hooks.cat)&&!belongs(h.object,hooks.people))
-      &&!(['takeChip','passChip','deposit'].includes(tag)&&belongs(h.object,stageView.chipGroups[0]))&&!(['takeSecond','passSecond','depositSecond'].includes(tag)&&belongs(h.object,stageView.chipGroups[1]))&&!(['takeThird','passThird','depositThird'].includes(tag)&&belongs(h.object,stageView.chipGroups[2]))
-      &&!(tag==='cupSight'&&belongs(h.object,world.root.getObjectByName('A15.06_Cup')))
-      &&!(tag==='loopAbility'&&belongs(h.object,stageView.thirdView?.ring))
-      &&!(['takePhysicalKey','handoffPhysicalKey','insertPhysicalKey'].includes(tag)&&belongs(h.object,stageView.key)));
+    // Preserve the exact original opaque/native blocker predicate. Special
+    // optics include actual cat/characters and keep the original recursive query.
+    const special=['notch','cupSight','loopAbility'].includes(tag);
+    const accept=o=>opaqueHit(o)&&!belongs(o,a)&&(special||!belongs(o,hooks.cat)&&!belongs(o,hooks.people))
+      &&!(['takeChip','passChip','deposit'].includes(tag)&&belongs(o,stageView.chipGroups[0]))&&!(['takeSecond','passSecond','depositSecond'].includes(tag)&&belongs(o,stageView.chipGroups[1]))&&!(['takeThird','passThird','depositThird'].includes(tag)&&belongs(o,stageView.chipGroups[2]))
+      &&!(tag==='cupSight'&&belongs(o,world.root.getObjectByName('A15.06_Cup')))
+      &&!(tag==='loopAbility'&&belongs(o,stageView.thirdView?.ring))
+      &&!(['takePhysicalKey','handoffPhysicalKey','insertPhysicalKey'].includes(tag)&&belongs(o,stageView.key));
+    const hits=!ordinaryLOSBounded||special?liveRay.intersectObject(world.root,true).filter(h=>accept(h.object)):ordinaryLOSIntersections(liveRay,world.root,accept);
     if(hits.length)live.lastBlock={tag,object:hits[0].object.name||hits[0].object.parent?.name||'mesh',distance:hits[0].distance,total:len};
     return !hits.length;
   }

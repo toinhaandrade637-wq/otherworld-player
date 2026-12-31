@@ -1805,10 +1805,29 @@
           for(let k=0;k<3;k++)box(.27,.018,.16,M([0xa69e8e,0x606453,0xb8a27d][k],.9),x+.22,(physicalConsole ? lowerSurface+.018/2 : .124)+k*.018,z+.052,.025*k);
         }
       }
-      // Two actual speaker cases sit within the cabinet footprint, not on the walking path.
-      const speakerSeat=physicalConsole?topSurface-(.852-.53/2):0;
-      for(let x of [con.x0+.34,con.x1-.32]){box(.32,.53,.24,archWood,x,.852+speakerSeat,-4.32);box(.27,.46,.014,M(0x292827,.96),x,.852+speakerSeat,-4.193);
-        for(let yy of [.77,.95]){cyl(.066,.066,.006,M(0x282525,.88),x,yy+speakerSeat,physicalConsole?-4.193+.014/2+.006/2-.0002:-4.182,30).rotation.x=PI/2;}
+      // Diagnostic: original cases and front faces on real independent
+      // floor stands, outside the cabinet. Entire stand footprint remains
+      // behind the cabinet-front plane; shared layout supplies collision.
+      if(physicalConsole&&L.CONSOLE_SPEAKERS?.enabled){
+        const st=L.CONSOLE_SPEAKERS;
+        for(const x of st.centers){
+          const g=new T.Group();g.name='consoleInsetSpeakerStructure';g.position.set(x,window.EP01Story?.floorHeight([x,st.z])??0,st.z);add(g);
+          const stand=archWood.clone();stand.color.setHex(0x805d42);
+          box(st.baseW,.04,st.baseD,stand,0,.02,0,0,g).name='consoleSpeakerStandBase';
+          box(.20,.171,.18,stand,0,.1255,0,0,g).name='consoleSpeakerStandPost';
+          box(.35,.026,.28,stand,0,st.topY-.013,0,0,g).name='consoleSpeakerStandTop';
+          const cy=st.topY+.53/2;
+          box(.32,.53,.24,archWood,0,cy,0,0,g).name='consoleSpeakerCase';
+          box(.27,.46,.014,M(0x292827,.96),0,cy,.127,0,g).name='consoleSpeakerGrille';
+          for(let dy of [-.082,.098])cyl(.066,.066,.006,M(0x282525,.88),0,cy+dy,.127+.014/2+.006/2-.0002,30,g).rotation.x=PI/2;
+        }
+      }else{
+        // Original console-supported cases, unchanged for normal and
+        // legacy diagnostic routes.
+        const speakerSeat=physicalConsole?topSurface-(.852-.53/2):0;
+        for(let x of [con.x0+.34,con.x1-.32]){box(.32,.53,.24,archWood,x,.852+speakerSeat,-4.32);box(.27,.46,.014,M(0x292827,.96),x,.852+speakerSeat,-4.193);
+          for(let yy of [.77,.95]){cyl(.066,.066,.006,M(0x282525,.88),x,yy+speakerSeat,physicalConsole?-4.193+.014/2+.006/2-.0002:-4.182,30).rotation.x=PI/2;}
+        }
       }
 
 
