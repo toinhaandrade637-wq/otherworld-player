@@ -189,7 +189,7 @@ export function addFace(c,head){
  // experiment. Every other cast stays on procedural neutral albedo.
  // Keep every cast on the procedural albedo. The atlas charts carry baked
  // eye/cheek blocks that become planar seams in profile.
- skinMat.map=complexionMap
+ skinMat.map=null
  skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00028;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
@@ -313,14 +313,14 @@ export function addFace(c,head){
   const a=u*2-1,b=v*2-1
   const x=a*(3.05+.78*(1-b*b)),y=ny-18.5+b*24.5
   const dome=Math.sqrt(max(0,1-a*a))*Math.sin(PI*v)
-  const z=surface(x,y)+.58*dome*dome
+  const z=surface(x,y)+.42*dome*dome
   return [x,y,z,noseTint.clone().multiplyScalar(.96+.08*dome)]
  })
  patch(h,'鼻尖 · 鼻翼体积',noseMat,28,16,(u,v)=>{
   const a=u*2-1,b=v*2-1
   const x=a*8.8,y=ny-1.6+b*5.2
   const dome=Math.sqrt(max(0,1-a*a))*Math.sqrt(max(0,1-b*b))
-  const z=surface(x,y)+1.18*dome
+  const z=surface(x,y)+1.02*dome
   const c=noseTint.clone().multiplyScalar(.93+.12*dome)
   c.r*=1+.06*(1-b);c.b*=1-.05*(1-b)
   return [x,y,z,c]
