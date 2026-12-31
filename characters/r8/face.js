@@ -200,7 +200,7 @@ export function addFace(c,head){
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
   const cheek=cheekRadius(i,y,herm(1)+jawWidth(i,y))
-  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):i===1?.92-.04*sat((-y-8)/84):i===2?.94-.035*sat((-y-8)/84):i===3?.95-.03*sat((-y-8)/84):1
+  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):i===1?.92-.04*sat((-y-8)/84):i===2?.90-.065*sat((-y-8)/84):i===3?.95-.03*sat((-y-8)/84):1
   return [cheek*narrow,herm(2),herm(3)]
  }
  const my=ny-33-(i===3?2:0)
@@ -297,7 +297,7 @@ export function addFace(c,head){
   const centre=lipCentre(t),thickness=upper?3.0:3.45
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+(i===1||i===2||i===6?1.35:.92)+.52*sin(PI*v)*edge
+  const z=surface(x,y)+(i===1||i===2||i===6?1.62:.92)+.52*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -311,14 +311,14 @@ export function addFace(c,head){
  const noseTint=C(c.skin)
  patch(h,'鼻梁 · 连续体积',noseMat,22,34,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*(3.05+.78*(1-b*b)),y=ny-18.5+b*24.5
+  const x=a*(4.45+.92*(1-b*b)),y=ny-18.5+b*24.5
   const dome=Math.sqrt(max(0,1-a*a))*Math.sin(PI*v)
   const z=surface(x,y)+.42*dome*dome
   return [x,y,z,noseTint.clone().multiplyScalar(.96+.08*dome)]
  })
  patch(h,'鼻尖 · 鼻翼体积',noseMat,28,16,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*8.8,y=ny-1.6+b*5.2
+  const x=a*8.4,y=ny-1.6+b*5.0
   const dome=Math.sqrt(max(0,1-a*a))*Math.sqrt(max(0,1-b*b))
   const z=surface(x,y)+1.02*dome
   const c=noseTint.clone().multiplyScalar(.93+.12*dome)
