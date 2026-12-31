@@ -170,8 +170,11 @@ export function addFace(c,head){
   const cheek=(2.78+ch*.38+(i===1?.65:0))*ga((b-8)/23)*ga((y+(i===1?19:22))/18)-(f?.42:.81)*ga((b-14)/16)*ga((y+51)/20)
   const brow=(i===7?4.8:f?2.1:3.84)*ga(b/24)*ga((y-15)/8.1)
   const bridge=(10*ga((y+13)/26)+4.5*ga((y+26)/18))*ga(x/12.3)
-  const tip=(i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+4.2*ga(x/4.4)*ga((ay+7)/5.1)
-  const wing=6.86*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
+  // Xu's reference has a short, rounded nasal tip. The generic relief was
+  // projecting a sharp triangular wedge in profile, so keep the bridge while
+  // lowering only the tip and alar lobe for this cast.
+  const tip=(i===6?6.6:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+3.1*ga(x/4.4)*ga((ay+7)/5.1)
+  const wing=(i===6?5.2:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
   const chin=(i===7?4.7:i===1?2.15:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
   const muzzle=(i===1?3.85:5.1)*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
   const t=x/mw,py=my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
