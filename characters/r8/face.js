@@ -143,6 +143,9 @@ export function addFace(c,head){
   side:T.DoubleSide,clearcoat:.006,clearcoatRoughness:.52,ior:1.39,
   specularIntensity:.12,sheen:.028,sheenRoughness:.72
  })
+ // The hero atlas is intentionally disabled to remove its broad UV cheek blocks.
+ // Keep the measured cast complexion as the physical base beneath the vertex tint.
+ skinMat.color.copy(skin)
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
  // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
