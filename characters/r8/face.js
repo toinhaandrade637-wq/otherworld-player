@@ -289,7 +289,7 @@ export function addFace(c,head){
  })
  lipMat.color.set(f?0xb46b73:0x955257)
  lipMat.sheenColor?.setRGB(.56,.12,.13)
- const lipTone=C(f?0xa15f67:0x9f595f),lipShadow=C(f?0x743d45:0x6d353d)
+ const lipTone=C(f?0xb86d76:0xa95b62),lipShadow=C(f?0x743d45:0x6d353d)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
@@ -297,7 +297,7 @@ export function addFace(c,head){
   const centre=lipCentre(t),thickness=upper?3.0:3.45
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+(i===1||i===2||i===6?1.62:.92)+.52*sin(PI*v)*edge
+  const z=surface(x,y)+(i===1||i===2||i===6?2.05:.92)+.52*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -308,7 +308,7 @@ export function addFace(c,head){
  // Continuous nasal tissue volumes keep the bridge, alar wings and tip readable
  // from 0/45/90 degrees. Boundaries collapse into the same head surface.
  const noseMat=skinMat
- const noseTint=C(c.skin)
+ const noseTint=skin.clone().lerp(C(f?0xd9938c:0xb56d67),.18)
  patch(h,'鼻梁 · 连续体积',noseMat,22,34,(u,v)=>{
   const a=u*2-1,b=v*2-1
   const x=a*(5.4+1.18*(1-b*b)),y=ny-18.5+b*24.5
