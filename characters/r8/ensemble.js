@@ -39,7 +39,8 @@ export function performer(id=0,world=0){
  // bringing the skull back to an adult head-to-shoulder ratio.
  const headGain=[.82,.78,.80,.82,.84,.82,.74,.82][id]??.82
  rig.head.scale.x*=headGain
- const headY=[.94,.90,.90,.93,.94,.93,.88,.92][id]??.92\n rig.head.scale.y*=headY
+ const headY=[.94,.90,.90,.93,.94,.93,.88,.92][id]??.92
+ rig.head.scale.y*=headY
  const depthGain=.95
  rig.head.scale.z*=depthGain
  rig.head.position.y-=.004
