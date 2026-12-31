@@ -61,8 +61,8 @@
       "sha256": "1ef46adbedd91fcf9cbc8b69f7a437e7c123cb06ed1011a38bb7519fbb31d2e6"
     },
     "r8/castGaze.js": {
-      "bytes": 7527,
-      "sha256": "3b1ce0248d96d7b785fabf0a969d40691523aeb7685c7179e190cf1eb963015d"
+      "bytes": 9262,
+      "sha256": "2d959279fd0c9a411cfebbf256195a296cb05f748220e95efaf7d41e160a22bd"
     },
     "r8/collision.js": {
       "bytes": 9142,
@@ -85,8 +85,8 @@
       "sha256": "4b5c66c1e89315a6bd883900198e8d65875c849e58817b6d7fc6b942aea76995"
     },
     "r8/ensemble.js": {
-      "bytes": 4481,
-      "sha256": "d67dce2b62ebb02fe38383123c1bf55f49eb5b52ae834c6d7314b3a497252f68"
+      "bytes": 4566,
+      "sha256": "75d03493591858ff0bf304e4ec1b24d0eca124668522e508f21ee2b3871e1658"
     },
     "r8/epidermis.js": {
       "bytes": 1443,
@@ -97,16 +97,16 @@
       "sha256": "01bb11caa729dcf42bdd77677250f8dae0c7a18cef93f470c6780f10c204c29f"
     },
     "r8/eyeOptics.js": {
-      "bytes": 4474,
-      "sha256": "b0ab8aa1a4ca75cc15796ce766ccb5e1d0b869484d524327b1db3160b4e4de40"
+      "bytes": 4918,
+      "sha256": "749dfb2af8f769198ebdbf86452f775d6410d949df8e0216ba8e945e3b831b9f"
     },
     "r8/face.js": {
-      "bytes": 18903,
-      "sha256": "9d22646b3c9fddcd9b2ae3cc819a83990d0f0cd07e878bc1a8f52f1c707ccac6"
+      "bytes": 23754,
+      "sha256": "a5dd54e535eeabc55346953994cc78b67a53f8a8a8ec4fe78248e29995fbddf3"
     },
     "r8/faceSamples.js": {
-      "bytes": 4983,
-      "sha256": "60056f86bf4e89f1b1026741892814ac444258ddff11b1f01d021c15b0e58cb5"
+      "bytes": 5118,
+      "sha256": "c3e1a33def2f9c2c7f94b462116fcad8122c6e91de53a2b9b32a396d343b9532"
     },
     "r8/field.js": {
       "bytes": 17574,
@@ -129,8 +129,8 @@
       "sha256": "82fcd3ef0ebed640f3bd6f413fae8280f1d6e63e9ae2e722c70c8124c3b71f2e"
     },
     "r8/hair.js": {
-      "bytes": 79706,
-      "sha256": "110a6f83568034958a9973b6f1b08b8cff1c496c00e36aaf27111d23d5996af3"
+      "bytes": 80180,
+      "sha256": "5704562e6f5b7eeab7b962f3747082cc1116e389e96247959f9c24b9954fef7b"
     },
     "r8/hairLight.js": {
       "bytes": 5244,
@@ -153,8 +153,8 @@
       "sha256": "d348c2387abe70b2f67b730e9587493a339a4fa442c20fd2e85f32ce6f91d91a"
     },
     "r8/linFace.js": {
-      "bytes": 11306,
-      "sha256": "bf3d8184dc92ce055a1836d77aa26ec78a2e318a492690d3b811e09e898ae6be"
+      "bytes": 11515,
+      "sha256": "6e4e7e65df80638467bd2035838dcb0e509a474ce504f3419108cbafe7792827"
     },
     "r8/linHairFlow.js": {
       "bytes": 28136,
@@ -185,8 +185,8 @@
       "sha256": "0db1e4f16d58b61796b9e89150edbdf767ee838fe61c049ee7e755d464f6feb5"
     },
     "r8/neck.js": {
-      "bytes": 12112,
-      "sha256": "befb8e473e14e7de0178c517e6684ff91258fee56308dc7854362818ff6ac0b2"
+      "bytes": 12309,
+      "sha256": "3edcb65aecfcc7370058d7598f9767f761382dea22e2815fe50d2c55d3f4cfad"
     },
     "r8/portraitFit.js": {
       "bytes": 799,
@@ -333,8 +333,8 @@
       "sha256": "d9d350afb80c6edd24e248049dd1d48b0d1c73c7d2377b9729fec7caf909b059"
     },
     "r8/profile.js": {
-      "bytes": 7910,
-      "sha256": "a591ee3bd773ee047e93203aa46e940836140b11f2d33952223b39b99cdb4ebb"
+      "bytes": 8435,
+      "sha256": "cf7118b70a4108ad64d1a8530a5167b7eceeb9a3163b4c5344ee7e026c9949a0"
     },
     "r8/realism.js": {
       "bytes": 8141,
