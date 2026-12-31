@@ -14,7 +14,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
  sclera.name='眼表 · 角膜'
  sclera.map=irisTex(who,skinMat.map,ex)
  const edges=mat('眼睑 · 水线',.47),root=mat('上睑缘',.61)
- root.transparent=true;root.opacity=.69;root.depthWrite=false;root.forceSinglePass=true
+ root.transparent=true;root.opacity=.80;root.depthWrite=false;root.forceSinglePass=true
  // The reflection cards sit on the corneal surface. A physical, translucent
  // film keeps the catchlight rounded and prevents the old unlit white discs
  // from reading as floating decals in a close portrait.
@@ -59,7 +59,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
    const q=2*u-1,k=max(0,1-q*q),[a,b]=yEye(q,d)
    const x=local(u,d),end=a-.39,edge=b-(b-end)*lid
    const y=edge-.08+v*(b+1.54-edge)
-   const z=surface(x,y)+.128+.56*k*ga(y/3.65)+.46*sin(PI*v)*k
+   const z=surface(x,y)+.24+.64*k*ga(y/3.65)+.54*sin(PI*v)*k
    return [x,y,z,new T.Color( .869,.779,.765).multiplyScalar(.74+.257*v),...chart(x*.946,-16.1+6.9*v+q*.68)]
   }
   const close=patch(h,'睑板 · 闭合',skinMat,n,8,fold,d<0)
@@ -68,13 +68,13 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
   const line=(u,v)=>{
    const q=2*u-1,[a,b]=yEye(q,d),x=local(u,d),w=Math.pow(max(0,sin(PI*u)),.4)
    const y=b-(b-a+.53)*lid+w*(-.14+.66*v)
-   return [x,y,surface(x,y)+.34+.65*(1-q*q)*ga(y/3.75),C(0x402723).multiplyScalar(.75+.8*v)]
+   return [x,y,surface(x,y)+.44+.72*(1-q*q)*ga(y/3.75),C(0x402723).multiplyScalar(.75+.8*v)]
   }
   const lash=lashes(h,who,d,line)
   const seam=patch(h,'睑缘 · 睫毛根',root,n,2,line,d<0)
   const rim=patch(h,'下睑缘',edges,n,2,(u,v)=>{
    const q=2*u-1,[a,b]=yEye(q,d),x=local(u,d),y=a-.17+.26*v*(1-q*q)
-   return [x,y,surface(x,y)+.28+.17*sin(v*PI),C(0xc08376).multiplyScalar(.7+.28*v)]
+   return [x,y,surface(x,y)+.38+.22*sin(v*PI),C(0xc08376).multiplyScalar(.7+.28*v)]
   },d<0)
   rim.castShadow=seam.castShadow=false
   function light(w,len,offX,offY,color){
