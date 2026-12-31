@@ -24,7 +24,7 @@ try{
   const asset=await loadCat();const rig=asset.build(T);scene.add(rig.group);rig.group.updateMatrixWorld(true);
   const target=new T.Vector3(0,.48,.24);
   camera.position.copy(target).add(new T.Vector3(0,.015,.78));camera.lookAt(target);
-  status.textContent='Grab3D 真实短毛狸花猫 · 固定原始头骨与眼眶 · 无程序脸覆盖';
+  status.textContent='真实短毛狸花猫 · 固定原始头骨与眼眶 · 无程序脸覆盖';
   function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   addEventListener('resize',resize);resize();
   function frame(){requestAnimationFrame(frame);renderer.render(scene,camera)}frame();

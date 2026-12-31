@@ -38,7 +38,9 @@ export async function loadCat(){
     group.name='fixed_authored_grab3d_shortcoat_tabby_cat';
     const holder=new Three.Group();
     holder.name='fixed_authored_skull_eye_sockets_body';
-    // Grab3D source bounds are Y-up with minY=0 and height=0.500016 m.
+    // Grab3D is authored Z-up with the face toward -Y. Rotate once into the
+    // project's Y-up, +Z-facing convention before freezing the source mesh.
+    holder.rotation.x=-Math.PI/2;
     // Scale to a normal ~0.65 m domestic cat while keeping paws on y=0.
     holder.scale.setScalar(1.3);
     holder.position.y=0;
