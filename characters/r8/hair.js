@@ -841,7 +841,7 @@ export function addHair(c,head,torso){
      [s*35,-42+7*z,-95],[s*13,-58,-107]]
     // Keep the crown in real clumps rather than broad laminated ribbons.
     // The fine bridge pass below fills the inter-lock gaps at the scalp.
-    lock(path,R(6.6,9.1),R(2.2,3.35),{tone:hair,n:25,fine:2,around:7,power:R(.84,1.3)})
+    lock(path,R(5.0,7.2),R(1.7,2.65),{tone:hair,n:25,fine:2,around:7,power:R(.84,1.3)})
     if([1,2,4,5,6,7,10,13].includes(j)&&(s>0||j===2||j===6||j===13)){
      for(let k=0;k<(s>0&&(j===5||j===6)?6:2);k++){
       const amount=R(4.6,7.1),tilt=R(-2.3,2.3)
@@ -893,8 +893,8 @@ export function addHair(c,head,torso){
   // part reads as layered hair with visible roots instead of a bald cap or a
   // row of glossy ribbons in three-quarter view.
   for(const s of [-1,1]){
-   for(let j=0;j<10;j++){
-    const u=j/9,theta=mix(1.02,-.64,u),z=sin(theta),y=cos(theta)
+   for(let j=0;j<16;j++){
+    const u=j/15,theta=mix(1.02,-.64,u),z=sin(theta),y=cos(theta)
     const path=[[-5+s*R(-.7,.7),15+108*y,-9+92*z],
      [s*(7+9*u)-5,20+113*y,-9+97*z],
      [s*(21+21*u)-4,20+104*y,-9+91*z],
@@ -911,7 +911,7 @@ export function addHair(c,head,torso){
     [33*q,-133,-146+22*v],[36*q+4,-193,-157+24*v],[37*q-3,-255,-163+26*v],
     [37*q+12,-end*.82,-166+24*v],[30*q+R(-2,12),-end,-165+26*v]]
    if(j===7||j===14||j===18)lock(path.map(([x,y,z],i)=>[x+2,y+1,z-5*ease(0,3,i)]),.73,.59,{bundle,n:24,tone:ash,power:.8})
-   lock(path,R(6.7,10.4),R(3.7,6.6),{bundle,n:20,fine:2,tail:.68,tone:hair,power:R(.75,1.17)})
+   lock(path,R(5.3,8.4),R(2.6,4.8),{bundle,n:20,fine:2,tail:.68,tone:hair,power:R(.75,1.17)})
   }
  }else{
   // The older brother has a generous swept back crown, with one broken
@@ -1115,7 +1115,7 @@ export function addHair(c,head,torso){
   name:'头皮发丝 · 根部曲线',color:hair,roughness:.82,metalness:0,
   clearcoat:.012,clearcoatRoughness:.55,specularIntensity:.10,side:T.FrontSide
  })
- const strandCount=studio?(id===6?48:24):retro?18:12
+ const strandCount=studio?(id===6?72:24):retro?18:12
  for(let k=0;k<strandCount;k++){
   const a=(k/strandCount-.5)*TAU+R(-.035,.035)
   const drift=(id===1?.18:id===6?-.12:id===7?.14:.07)*sin(a)
