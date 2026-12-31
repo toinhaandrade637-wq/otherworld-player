@@ -44,6 +44,7 @@ function refine(group,c){
  const old=group.children.find(o=>o.isMesh)
  if(!old)return
  const f=c.female?.96:c.id===4?1.07:1
+ const sideDepth=c.id===6?.88:c.id===0?.91:1
  // The first neck pass left a long, nearly constant barrel between the
  // clavicles and jaw. Bring the upper insert down by about 8 mm and keep a
  // broader lower trapezius so the neck reads as tissue joining the shoulder.
@@ -54,6 +55,10 @@ function refine(group,c){
  const replacement=loft(group,old.material,rows,76,{steps:6,warp:(p,dx,dz)=>{
   p[0]*=f
   const x=p[0],y=p[1]
+   // The hero head has a narrower side-depth fit. Match only the upper neck
+   // to that plane and fade to the authored torso depth before the clavicles,
+   // avoiding a triangular cheek-to-neck intersection at yaw 90 degrees.
+   p[2]*=1-(1-sideDepth)*fade(.40,.57,y)
   // Let the lower third flare laterally into the clavicle instead of ending
   // as a perfectly round tube under the collar.
   const base=fade(.458,.535,y)
