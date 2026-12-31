@@ -40,7 +40,8 @@ export function performer(id=0,world=0){
  const headGain=[.82,.84,.84,.82,.84,.82,.80,.82][id]??.83
  rig.head.scale.x*=headGain
  rig.head.scale.y*=.94
- // The front-to-back skull depth was still reading as a doll-like block in the strict side plate.\n // Keep the vertical eye line and front width stable while shortening only the hero depth.\n const depthFit=[.86,.91,.90,.90,.90,.90,.84,.88][id]??.90\n rig.head.scale.z*=depthFit
+ const depthGain=[.88,.95,.95,.93,.95,.93,.88,.92][id]??.93
+ rig.head.scale.z*=depthGain
  rig.head.position.y-=.004
  const eyes=id===0?linFace(c,rig.head):addFace(c,rig.head)
  fitSamples(rig.head.getObjectByName('面部 • 骨相').material.map,id)
