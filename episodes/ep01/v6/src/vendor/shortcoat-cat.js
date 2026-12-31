@@ -1,7 +1,7 @@
 import * as T from './three.module.min.js';
 import {GLTFLoader} from './loaders/GLTFLoader.js';
 
-// Production uses one complete, authored American Shorthair silver-tabby mesh.
+// Production uses one complete, authored Grab3D domestic short-haired tabby mesh.
 // The runtime never creates facial geometry or applies a procedural face overlay.
 function validGLB(bytes){
   if(bytes.byteLength<20)return false;
@@ -15,19 +15,19 @@ async function sha256Hex(bytes){
   return [...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
 async function fetchAuthoredCat(){
-  const manifest=await readResponse('assets/models/american-shorthair-cat.parts.json').then(bytes=>JSON.parse(new TextDecoder().decode(bytes)));
-  if(!Array.isArray(manifest.parts)||!manifest.bytes||!manifest.sha256)throw Error('American Shorthair manifest is incomplete');
+  const manifest=await readResponse('assets/models/grab3d-cat-light.parts.json').then(bytes=>JSON.parse(new TextDecoder().decode(bytes)));
+  if(!Array.isArray(manifest.parts)||!manifest.bytes||!manifest.sha256)throw Error('Grab3D tabby manifest is incomplete');
   const parts=await Promise.all(manifest.parts.map(async part=>{
     const bytes=await readResponse('assets/models/'+part.file);
-    if(bytes.byteLength!==part.bytes)throw Error('American Shorthair part truncated '+part.file);
-    if(part.sha256&&await sha256Hex(bytes)!==part.sha256)throw Error('American Shorthair part hash mismatch '+part.file);
+    if(bytes.byteLength!==part.bytes)throw Error('Grab3D tabby part truncated '+part.file);
+    if(part.sha256&&await sha256Hex(bytes)!==part.sha256)throw Error('Grab3D tabby part hash mismatch '+part.file);
     return bytes;
   }));
   const bytes=new Uint8Array(manifest.bytes);let offset=0;
   for(const part of parts){bytes.set(part,offset);offset+=part.byteLength;}
-  if(await sha256Hex(bytes)!==manifest.sha256)throw Error('American Shorthair GLB hash mismatch');
-  if(!validGLB(bytes))throw Error('American Shorthair GLB failed validation');
-  return {bytes,source:'american-shorthair-cat.glb'};
+  if(await sha256Hex(bytes)!==manifest.sha256)throw Error('Grab3D tabby GLB hash mismatch');
+  if(!validGLB(bytes))throw Error('Grab3D tabby GLB failed validation');
+  return {bytes,source:'grab3d-cat-light.glb'};
 }
 
 export async function loadCat(){
@@ -35,23 +35,23 @@ export async function loadCat(){
   const gltf=await new GLTFLoader().parseAsync(authored.bytes.buffer,'assets/models/');
   return {build(Three){
     const group=new Three.Group();
-    group.name='fixed_authored_american_shorthair_tabby_cat';
+    group.name='fixed_authored_grab3d_shortcoat_tabby_cat';
     const holder=new Three.Group();
     holder.name='fixed_authored_skull_eye_sockets_body';
-    holder.scale.setScalar(.34);
-    // American Shorthair source bounds: minY=-0.9229502678 m. Keep paws on y=0.
-    holder.position.y=.9229502678*.34;
+    // Grab3D source bounds are Y-up with minY=0 and height=0.500016 m.
+    // Scale to a normal ~0.65 m domestic cat while keeping paws on y=0.
+    holder.scale.setScalar(1.3);
+    holder.position.y=0;
     holder.add(gltf.scene);group.add(holder);
     const bones={};let meshCount=0;
     gltf.scene.traverse(o=>{
       if(o.isBone)bones[o.name]=o;
       if(!o.isMesh)return;
-      if(o.name==='Icosphere'||o.name.toLowerCase().includes('icosphere')){o.visible=false;return;}
-      meshCount++;o.name='fixed_authored_american_shorthair_mesh';o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
+      meshCount++;o.name='fixed_authored_grab3d_shortcoat_mesh';o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
     });
     if(meshCount!==1)throw Error('fixed authored cat must contain one visible mesh');
-    group.userData={fixedSkull:true,fixedEyeSockets:true,shortCoat:true,sourceAsset:authored.source,proceduralFace:false,staticAuthoredMesh:true,breed:'American Shorthair silver tabby'};
+    group.userData={fixedSkull:true,fixedEyeSockets:true,shortCoat:true,sourceAsset:authored.source,proceduralFace:false,staticAuthoredMesh:true,breed:'domestic short-haired tabby',triangles:382505};
     const update=()=>{};
-    return {group,update,bones,toe:null,pressToeY:0,pressProof:()=>null,firstPressProof:()=>null,scale:.34,contactDisc:()=>null,walkProof:()=>({enabled:false,reason:'fixed authored static cat'}),setWalkSupportEnabled:()=>{}};
+    return {group,update,bones,toe:null,pressToeY:0,pressProof:()=>null,firstPressProof:()=>null,scale:1.3,contactDisc:()=>null,walkProof:()=>({enabled:false,reason:'fixed authored static cat'}),setWalkSupportEnabled:()=>{}};
   }};
 }

@@ -1,0 +1,32 @@
+{
+  "candidate": "Grab3D Domestic Short-Haired Tabby Cat light",
+  "source": "Grab3D CC0",
+  "sourceUrl": "https://grab3d.com/models/animals/cat/",
+  "downloadUrl": "https://grab3d.com/dl/cat/cat-light.glb",
+  "assetBytes": 11706732,
+  "assetSha256": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+  "glbHeaderLength": 11706732,
+  "meshCount": 1,
+  "nodeCount": 1,
+  "vertexCount": 212806,
+  "triangleCount": 382505,
+  "embeddedImages": 3,
+  "boundsYUp": {"min": [-0.1867496669, 0, -0.2072836310], "max": [0.1867325604, 0.5000162721, 0.2073020637]},
+  "runtimeScale": 1.3,
+  "runtimeFloorOffset": 0,
+  "qa": {
+    "blenderImport": "pass",
+    "singleVisibleMesh": "pass",
+    "frontFace": "pass",
+    "sideNoseAndJaw": "pass",
+    "eyeSocketSymmetry": "pass",
+    "fourPawsAndTail": "pass",
+    "legacyV37": "not used",
+    "proceduralFace": "not used"
+  },
+  "proof": {
+    "headClose": "grab-tabby-head-close.png",
+    "fullBody": "grab-tabby-light-proof.png",
+    "method": "Blender render from the same complete GLB with embedded PBR materials"
+  }
+}
