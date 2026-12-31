@@ -49,7 +49,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
  // generic chin knots left a short, flat shelf before the neck return. Keep
  // the endpoint shared with the skull, then inset only the mental arc and
  // widen its final fade so the chin rounds into the throat continuously.
- const jawInset=[1.20,0,0,0,0,0,1.80,0][id]||0
+ const jawInset=[2.80,0,0,0,0,0,3.40,0][id]||0
  const jawFade=(id===0||id===6)?4.6:2.6
  const profile=interpolator([
   [-36,86.8],[-23,90],[-13,root+2.55],[-4,root+.34],[.5,root],
