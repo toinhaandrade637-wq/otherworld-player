@@ -155,7 +155,7 @@ export function addFace(c,head){
  // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
  // become a visible planar patch at yaw 90. Vertex pigment plus physical
  // roughness/bump maps gives every cast a continuous complexion.
- skinMat.map=(i===1||i===2)?tintMap(i):complexionMap
+ skinMat.map=null
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size),albedo=new Uint8Array(size*size*4)
  let state=98731+i
  const byte=v=>Math.max(0,Math.min(255,Math.round(v)))
@@ -189,7 +189,7 @@ export function addFace(c,head){
  // experiment. Every other cast stays on procedural neutral albedo.
  // Keep every cast on the procedural albedo. The atlas charts carry baked
  // eye/cheek blocks that become planar seams in profile.
- skinMat.map=null
+ skinMat.map=(i===1||i===2)?tintMap(i):complexionMap
  skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00028;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
