@@ -28,7 +28,13 @@ export function cheekRadius(id,y,raw){
  const radius=(b*b*b*profile[max(0,j-1)]+(4-6*t*t+3*t*t*t)*profile[j]+
   (1+3*t+3*t*t-3*t*t*t)*profile[j+1]+t*t*t*profile[min(11,j+2)])/6
  const k=smooth((-y-4)/13)*smooth((y+109)/36)
- return raw+(radius-raw)*k+portraitFit(id,y)
+ // Lin's reference narrows continuously from the masseter into a rounded
+ // mental pad. The shared cheek envelope held too much lower-jaw width and
+ // produced a straight, square ear-to-chin line in side view. Keep the upper
+ // cheek unchanged and taper only the lower third by a measured, sub-8%
+ // amount so the neck join stays registered.
+ const jawTaper=id===0?1-.075*smooth((-y-58)/45):1
+ return raw+(radius*jawTaper-raw)*k+portraitFit(id,y)
 }
 // Soft tissue in depth. The cheek pad is strongest below the orbital rim
 // and anterior to the masseter. The latter broadens toward the lower ramus,
