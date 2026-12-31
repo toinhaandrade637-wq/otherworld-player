@@ -87,3 +87,19 @@ html:where([data-portal-scene=overview]) .welcome:before{background:url(episodes
 @media(max-width:940px){.quicklinks{grid-template-columns:repeat(2,minmax(0,1fr))}.quick img{width:32%}.quick strong{font-size:15px}}
 @media(max-width:580px){.welcome{padding:190px 18px 24px;gap:30px}.welcome:after{background:linear-gradient(0deg,#0c090b 0%,#10090bba 41%,transparent 72%,#0c0809a3)}html .welcome:before{background-size:auto 66%;background-position:50% 0}.quick{gap:8px}.quick img{width:35%;aspect-ratio:.89}.quick strong{font-size:12px;letter-spacing:0}.quick small{font-size:9px;letter-spacing:0}.welcome p{font-size:12px;letter-spacing:0}.enter{margin-top:18px}}
 @media(max-height:530px) and (min-width:600px){.welcome{padding:78px 26px 15px;gap:16px}.quicklinks{grid-template-columns:repeat(4,minmax(0,1fr))}.enter{margin-top:12px}.quick strong{font-size:12px}}
+
+/* Studio header and narrow screens */
+#quality-current{font-size:12px;color:var(--gold);max-width:5em;overflow:hidden;text-overflow:ellipsis}
+#quality-current:empty{display:none}
+#quality-menu{width:min(198px,60vw);max-height:min(66vh,390px);overflow:auto}
+#quality-menu .light-choice{min-height:43px;white-space:normal}
+.quality-note{color:#c4d0d6;font-size:12px;line-height:1.55;padding:6px 12px;margin:0}
+#quality-menu :focus-visible,#studio-quality:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@media(max-width:610px){#quality-current,#quality-control .quality svg,#quality-control .quality i{display:none}#quality-control .quality{padding:0 9px;font-size:13px}}
+@media(max-width:520px){.top-actions .light span,.top-actions .light i{display:none}.top-actions .light{padding:0}}
+@media(max-width:359px){.studio-header .brand .game-mark{width:76px}.studio-header .top-actions{gap:4px}}
+html[data-portal-scene=ep04] :is(.studio-footer,#studio-tools,.studio-shade){display:none!important}
+.quick[data-scene=ep04]{background:linear-gradient(120deg,#263838,#69503d)}
+.quick[data-scene=ep04] img:not([src]){display:none}
+.quick[data-scene=ep04]::before{content:"";width:32%;height:2em;flex-shrink:0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23e6cd9d' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M5 23c5-4 0-16 11-16s6 12 11 16zM13 25q3 6 6 0M16 7V3M10 19h12'/%3E%3C/svg%3E")}
+@media(min-width:1280px){.welcome .quicklinks:has(>a:nth-child(10)){grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -17,6 +17,7 @@ function locate(frame,kind){
    if(inner&&inner.contentWindow){w=inner.contentWindow;continue;}
    if(kind==='ep07'&&(w.ep07||d.querySelector('[data-cam]')))return {win:w,doc:d};
    if(kind==='ep02'&&(w.EP02||d.querySelector('#hud canvas,canvas#view')&&d.getElementById('lookMode')))return {win:w,doc:d};
+   if(kind==='ep04'&&w.__ZERO_BELL__?.scene)return {win:w,doc:d};
    if(kind==='ep05'&&w.EP05)return {win:w,doc:d};
    if(kind==='ep08'&&w.EP08)return {win:w,doc:d};
    if(kind==='ep06'&&w.EP06)return {win:w,doc:d};
@@ -212,7 +213,7 @@ function ep07Adapter(where,outerFrame){
   add(rule,'rule:walk',$('walk'),{label:'分站交接训练',before(){if(!walkActive())toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
   add(rule,'rule:campaign',$('campaign'),{before(){toggleNativePanel(true,'rule');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
   add(rule,'rule:terminalwalk',$('walkTerminal'),{label:'终局越界校验',before(){toggleNativePanel(true,'walk');},after(){modeModule()?.setGameplay?.(walkActive()?true:null);}});
-  add(rule,'rule:variant',$('variant'),{label:'剧本规则版本',description:'不同剧本版本独立保存进度',after(){camKey='dock';modified=false;}});
+  add(rule,'rule:variant',$('variant'),{label:'预演版本',description:'各版本独立保存进度',after(){camKey='dock';modified=false;}});
   add(rule,'rule:manual',$('manual'),{before(){toggleNativePanel(true,'rule');},description:'导演与正式试炼分别保留进度'});
   return {groups:G.filter(x=>x.items.length),actions};
  }
@@ -227,6 +228,257 @@ function ep07Adapter(where,outerFrame){
  function dispose(){disposed=true;document.removeEventListener('keydown',toggleCast49);d.removeEventListener('click',onNativeClick);d.removeEventListener('pointermove',onMove);modeModule()?.detach?.();}
  return {ready,boot,snapshot,setCamera,invoke,toggleNativePanel,returnDirector,dispose,refocusWalk:()=>freeWalk()&&!walkPending()?focusWalkCanvas():false};
 }
+// Display-only adapters. Work with the one iframe mounted by the portal.
+function campusDisplay({win:w,doc:d}){
+ const {scene,camera}=w.__ZERO_BELL__,canvas=d.getElementById('view');
+ d.title='人间乐园 · 归铃校园 · EP04';
+ const css=d.createElement('style');
+ css.textContent=`header{top:82px;justify-content:flex-end}.brand{display:none}.panel{top:132px;max-height:calc(100vh - 224px);overflow:auto}
+ html.clean #hud{display:none}
+ @media(max-width:820px){header{top:114px}.panel{top:158px;max-height:max(60px,calc(100vh - 252px))}}`;
+ d.head.append(css);
+ const sync=()=>d.documentElement.classList.toggle('clean',document.body.classList.contains('studio-clean'));
+ const observer=new MutationObserver(sync);
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});sync();
+ scene.traverse(mesh=>{
+  const geo=mesh.geometry,p=geo?.parameters,lamp=mesh.name==='tube-light';
+  if(!(lamp||mesh.name==='bell-frame-leg')||!p?.depth?.isMaterial)return;
+  mesh.material=p.depth;
+  mesh.geometry=new geo.constructor(p.width,p.height,lamp ? .10 : p.width);
+  geo.dispose();mesh.castShadow=!lamp;mesh.visible=true;
+ });
+ const options=[{value:'standard',label:'标准'},{value:'fine',label:'精细'},{value:'fast',label:'流畅'}];
+ const exposures=[['real','实景',.86],['soft','低照',.65],['bright','提亮',1.15]];
+ let rendering='standard',lighting='real',renderer;
+ const before=scene.onBeforeRender;
+ function connect(...args){
+  scene.onBeforeRender=before;
+  before.apply(this,args);
+  renderer=args[0];
+  w.__OWCapture={kind:'ep04',ready:true,capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')}};
+  queueMicrotask(()=>publish(true));
+ }
+ scene.onBeforeRender=connect;
+ return {
+  ready:()=>!!renderer,
+  snapshot:()=>({cameras:[],readout:{mode:'walk'},groups:[
+   {id:'light',label:'光照',items:exposures.map(([key,label])=>({id:'light:'+key,label,type:'button',active:lighting===key}))},
+   {id:'settings',label:'显示',items:[{id:'settings:quality',label:'画质',type:'select',options,value:rendering}]}
+  ]}),
+  invoke(id,value){
+   if(id==='settings:quality'&&options.some(q=>q.value===value)){
+    const dpr=w.devicePixelRatio;
+    renderer.setPixelRatio(value==='fast'?Math.min(.8,dpr):value==='fine'?Math.min(2,Math.max(1.35,dpr)):Math.min(dpr,1.75));
+    rendering=value;return true
+   }
+   const item=exposures.find(([key])=>id==='light:'+key);
+   if(!item)return false;
+   lighting=item[0];renderer.toneMappingExposure=item[2];return true
+  },
+  dispose(){observer.disconnect();css.remove();if(scene.onBeforeRender===connect)scene.onBeforeRender=before}
+ };
+}
+function courtDisplay(w,base){
+ const {snapshot,invoke}=base;
+ let startup=null;
+const options=[{value:'auto',label:'自动'},{value:'high',label:'精细'},{value:'eco',label:'兼容'},{value:'fast',label:'流畅'}];
+function settings(state){return state.groups.find(g=>g.id==='settings').items}
+function actual(state){
+ const items=settings(state);
+ const on=key=>!!items.find(i=>i.id==='settings:'+key)?.active;
+ return {fast:on('fast'),eco:on('eco'),adaptive:on('adaptive')};
+}
+
+let automatic=!['full','fast'].some(key=>new URLSearchParams(w.location.search).has(key));
+const level=s=>s.fast?'fast':s.eco?'eco':'high';
+const selected=s=>automatic?'auto':level(s);
+function setQuality(value){
+ if(!options.some(o=>o.value===value))return false;
+ const cur=actual(snapshot());
+ automatic=value==='auto';
+ const target=automatic?startup:{fast:value==='fast',eco:value==='eco',adaptive:false};
+ for(const k of ['adaptive','eco','fast'])if(cur[k]!==target[k])invoke('settings:'+k);
+ return selected(actual(snapshot()))===value;
+}
+const status=()=>{
+ const state=snapshot(),flags=actual(state),label=options.find(q=>q.value===level(flags)).label;
+ settings(state).unshift({id:'settings:quality',type:'select',label:'画质',value:selected(flags),options,
+  description:automatic?'自动 · 当前'+label+'，移动中按负载调节。':'精细保留反射与阴影，兼容降低分辨率，流畅简化材质。'});
+ return state;
+};
+function manual(id){if(['settings:fast','settings:eco','settings:adaptive'].includes(id))automatic=false}
+
+ return {...base,snapshot(){
+  if(!startup)startup=actual(snapshot());
+  return status();
+ },invoke(id,value){
+  if(!startup)startup=actual(snapshot());
+  manual(id);
+  return id==='settings:quality'?setQuality(value):invoke(id,value);
+ }};
+}
+function forestDisplay(w,d,base){
+ const menu=d.getElementById('menu'),tier=d.getElementById('tier');
+ if(!menu||!tier||d.getElementById('forest-quality'))return base;
+ const group=d.createElement('div'),picker=d.createElement('select'),css=d.createElement('style');
+ group.id='forest-controls';picker.id='forest-quality';picker.setAttribute('aria-label','画质');
+ picker.add(new w.Option('画质 · 精细','fine'));picker.add(new w.Option('画质 · 流畅','fast'));
+ const mark=d.createElement('img');mark.src=new URL('assets/brand/the-human-game.svg',document.baseURI).href;
+ mark.alt='人间乐园 · THE HUMAN GAME';mark.width=77;mark.height=34;
+ const caret=menu.querySelector('svg');menu.replaceChildren(mark);if(caret)menu.append(caret);
+ menu.before(group);group.append(menu,picker);
+ css.textContent=`#forest-controls{display:flex;align-items:center;gap:8px}
+ #forest-quality{height:42px;padding:0 10px;border-radius:24px;background:var(--panel);border:1px solid var(--edge)}
+ #forest-quality option{background:var(--bg);color:var(--fg)}
+ body[data-mode=map] #forest-quality{display:none}
+ @media(max-width:440px){#forest-controls{flex-direction:column;align-items:flex-start;gap:6px}
+ body[data-mode=model] #drawer{max-height:calc(100dvh - var(--top) - 136px)}
+ #readout{max-width:calc(100vw - 2 * var(--pad) - 125px)}}`;
+ d.head.append(css);
+ const sync=()=>{
+  const state=w.EP03?.diagnostics();
+  picker.disabled=tier.disabled=typeof state?.quality!=='boolean';
+  if(!picker.disabled){
+   picker.value=state.quality?'fine':'fast';
+   const label=state.quality?'切至流畅':'切至精细';
+   if(tier.textContent!==label)tier.textContent=label;
+  }
+ };
+ const update=()=>w.requestAnimationFrame(sync);
+ const observer=new MutationObserver(update);
+ for(const el of [d.getElementById('load'),tier,d.getElementById('toast')])if(el)observer.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']});
+ picker.onfocus=sync;picker.onkeydown=e=>e.stopPropagation();
+ picker.onchange=()=>{if(w.EP03.diagnostics().quality!==(picker.value==='fine'))tier.onclick();update()};
+ sync();
+ return {...base,dispose(){observer.disconnect();group.replaceWith(menu);css.remove();base.dispose?.()}};
+}
+function propDisplay(w,d,base){
+ const canvas=d.querySelector('canvas#view');
+ if(!canvas)return base;
+ const scales={auto:1,fine:1.3,fast:.7};
+ let value='auto';
+ return {...base,snapshot(){
+  const state=base.snapshot();
+  if((state.groups||[]).some(g=>g.items?.some(i=>i.id==='props:quality')))return state;
+  state.groups=[...(state.groups||[]),{id:'settings',label:'显示',items:[{id:'props:quality',label:'画质',type:'select',value,
+   options:[{value:'auto',label:'自动'},{value:'fine',label:'精细'},{value:'fast',label:'流畅'}]}]}];
+  return state;
+ },invoke(id,next){
+  if(id!=='props:quality'||base.snapshot().groups?.some(g=>g.items?.some(i=>i.id==='props:quality')))return base.invoke(id,next);
+  if(!Object.hasOwn(scales,next))return false;
+  const scale=scales[next];
+  canvas.style.width=canvas.style.height=scale*100+'%';
+  canvas.style.transformOrigin='0 0';canvas.style.transform='scale('+(1/scale)+')';
+  d.body.style.overflow='hidden';w.dispatchEvent(new w.Event('resize'));value=next;return true
+ }};
+}
+function displayAdapter(where,scene,base){
+ const w=where.win,d=where.doc;
+ if(scene==='ep00')return courtDisplay(w,base);
+ if(scene==='ep03')return forestDisplay(w,d,base);
+ if(scene==='props')return propDisplay(w,d,base);
+ if(scene==='ep02'){
+  // Older city builds use a dot in the setting name.
+  return {...base,snapshot(){
+   const s=base.snapshot();
+   for(const g of s.groups||[])for(const i of g.items||[])if(i.id==='settings.quality')i.id='settings:quality';
+   return s
+  },invoke:(id,v)=>base.invoke(id==='settings:quality'?'settings.quality':id,v)};
+ }
+ if(scene==='ep07'){
+  const cpu=()=>base.boot()?.device==='canvas-cpu';
+  const mayRestart=s=>s.scope==='director'&&!s.readout?.walking&&!s.readout?.islandWalkPending&&document.getElementById('pathBar')?.hidden;
+  return {...base,snapshot(){
+   const s=base.snapshot();
+   if(cpu()){
+    const options=[{value:'cpu',label:'流畅预览'},{value:'auto',label:'重开并尝试标准材质',disabled:!mayRestart(s)}];
+    const group=s.groups.find(g=>g.id==='settings')||{id:'settings',label:'显示',items:[]};
+    if(!s.groups.includes(group))s.groups.push(group);
+    group.items=[{id:'settings:quality',label:'画质',type:'select',value:'cpu',options},...group.items.filter(i=>i.id!=='settings:quality')];
+   }
+   return s
+  },invoke(id,value){
+   if(id!=='settings:quality'||!cpu())return base.invoke(id,value);
+   if(value==='cpu')return true;
+   if(value!=='auto'||!mayRestart(base.snapshot()))return false;
+   if(!confirm('标准材质需要重新打开镜像群岛，当前预览会结束。确定重开？'))return true;
+   const url=new URL(location.href);url.searchParams.set('quality','auto');
+   history.replaceState(history.state,'',url);window.OtherworldPortal.reload();return true
+  }};
+ }
+ if(!['ep05','ep06','ep08'].includes(scene))return base;
+ const pairs=scene==='ep05'?[['fast','流畅'],['fine','精细']]:
+  scene==='ep06'?Array.from(d.querySelectorAll('#imagePanel [data-quality]'),b=>[b.dataset.quality,b.textContent.trim()]):
+  [['fast','性能'],['fine','精细'],['native','原生'],['4k','4K']];
+ const options=pairs.map(([value,label])=>({value,label}));
+ function read(s){
+  if(scene!=='ep05')return w.__WORLD__?.quality;
+  const label=(s||base.snapshot()).groups.find(g=>g.id==='settings')?.items.find(i=>i.id==='quality')?.label;
+  return label?.includes('精细')?'fast':label?.includes('流畅')?'fine':null;
+ }
+ return {...base,snapshot(){
+  const s=base.snapshot(),current=read(s);
+  if(!current)return s;
+  const item={id:'settings:quality',type:'select',label:'画质',value:current,options};
+  const settings=s.groups.find(g=>g.id==='settings');
+  if(!settings)s.groups.push({id:'settings',label:'显示',items:[item]});
+  else settings.items=[item,...settings.items.filter(i=>!/^quality(:|$)|^settings:(fast|quality)$/.test(i.id))];
+  return s
+ },invoke(id,value){
+  if(id!=='settings:quality')return base.invoke(id,value);
+  if(!options.some(o=>o.value===value)||!read())return false;
+  if(value===read())return true;
+  if(scene==='ep05')base.invoke('quality');
+  else w.__WORLD__.setQuality(value);
+  return read()===value
+ }};
+}
+function setupDisplay(){
+ const caption=document.querySelector('.quick[data-scene="ep07"] small');
+ if(caption)caption.textContent='EP07　·　预演';
+ const button=document.getElementById('studio-quality'),menu=document.getElementById('quality-menu');
+ if(!button||!menu)return;
+ const current=()=>menu.querySelector('[aria-checked=true]:enabled')||menu.querySelector('button:enabled');
+ function close(){
+  menu.hidden=true;button.setAttribute('aria-expanded','false');
+ }
+ button.parentElement.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!menu.hidden){
+   e.stopPropagation();close();button.focus({preventScroll:true});return;
+  }
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();
+  if(menu.hidden){button.click();current()?.focus();return}
+  const list=[...menu.querySelectorAll('button:enabled')],n=list.length;
+  if(!n)return;
+  const i=list.indexOf(document.activeElement);
+  list[e.key==='Home'?0:e.key==='End'?n-1:i<0?0:(i+(e.key==='ArrowUp'?-1:1)+n)%n].focus();
+ });
+ document.addEventListener('focusin',e=>{if(!button.parentElement.contains(e.target))close()});
+ menu.addEventListener('click',e=>{
+  if(!e.target.closest('button'))return;
+  const at=attached;
+  requestAnimationFrame(()=>{
+   if(attached!==at||!menu.hidden)return;
+   const r=getState().readout;
+   if(r?.freeWalking||r?.walking||r?.mode==='walk'||at?.scene==='ep08')at?.win?.focus();
+   else button.focus({preventScroll:true})
+  });
+ });
+ const stamp=()=>{
+  const state=getState();
+  const all=state.groups||[],explicit=all.filter(g=>/^(graphics-)?quality$/.test(g.id));
+  const source=explicit.length?explicit.flatMap(g=>g.items):all.flatMap(g=>(g.items||[]).filter(i=>/(?:^|:)quality$/.test(i.id)));
+  const values=source.flatMap(i=>i.type==='select'?i.options.map(o=>o.value):[i.value??i.id]);
+  [...menu.children].forEach((el,i)=>{if(values[i]!=null)el.dataset.value=values[i]});
+  if(state.scene==='ep07'&&state.boot?.device==='canvas-cpu'&&!menu.querySelector('.quality-note')){
+   const p=document.createElement('p');p.className='quality-note';p.textContent='退出实走或排演后，可重开场景尝试标准材质。';menu.append(p);
+  }
+ };
+ new MutationObserver(stamp).observe(menu,{childList:true});
+}
+setupDisplay();
+
 function episodeAdapter(where,scene){const w=where.win,api=()=>scene==='ep06'?w.EP06:scene==='ep08'?w.EP08:scene==='ep03'?w.EP03:scene==='ep05'?w.EP05:scene==='ep00'?w.EP00:w.EP01;return {ready:()=>!!api()?.ready,snapshot:()=>api()?.getStudioState?.()||{},setCamera:id=>{const a=api();return scene==='ep01'&&typeof a?.selectStudioCamera==='function'?a.selectStudioCamera(id):a?.setCamera?.(id)},invoke:(id,value)=>api()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function baguaAdapter(where){const w=where.win,model=()=>w.OWBagua;return {ready:()=>!!model()?.ready,snapshot:()=>({...model()?.getState?.(),nativePanel:{available:false,open:false}}),setCamera:id=>model()?.setCamera?.(id),invoke:(id,value)=>model()?.invoke?.(id,value),toggleNativePanel:()=>false,dispose:()=>{}}}
 function disconnect(){const old=attached;attached=null;if(old?.keyHandler)old.doc.removeEventListener('keydown',old.keyHandler,true);if(old?.adapter?.dispose)try{old.adapter.dispose();}catch{}}
@@ -237,7 +489,7 @@ function ensure(){
  if(!where||where.blocked){if(attached)disconnect();return {scene,adapter:null,error:where?.blocked?'当前本地浏览器隔离内层控制。可直接使用场景原生工具，截图功能独立可用。':null};}
  if(attached&&attached.frame===f&&attached.doc===where.doc&&attached.scene===scene)return attached;
  disconnect();let adapter=null;
- try{adapter=scene==='ep07'?ep07Adapter(where,f):['ep00','ep01','ep03','ep05','ep06','ep08'].includes(scene)?episodeAdapter(where,scene):scene==='props'?baguaAdapter(where):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter?.attach)adapter.attach();}
+ try{adapter=scene==='ep04'?campusDisplay(where):scene==='ep07'?ep07Adapter(where,f):['ep00','ep01','ep03','ep05','ep06','ep08'].includes(scene)?episodeAdapter(where,scene):scene==='props'?baguaAdapter(where):window.OWStudioLegacy?.create?.(scene,where.win)||null;if(adapter)adapter=displayAdapter(where,scene,adapter);if(adapter?.attach)adapter.attach();}
  catch(e){return {scene,adapter:null,error:String(e?.message||e)};}
  if(!adapter)return {scene,adapter:null};
  const keyHandler=ev=>{

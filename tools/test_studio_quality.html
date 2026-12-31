@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间乐园 · 画质联动复测</title>
+<style>body{margin:0;background:#15262d;color:#fff;font:14px/1.6 system-ui}iframe{border:none;display:block;width:100%;height:70vh}pre{padding:12px;white-space:pre-wrap}</style>
+<iframe title="当前场景"></iframe><pre role="status">等待三维场景…</pre>
+<script type="module">
+const frame=document.querySelector('iframe'),out=document.querySelector('pre');
+const id=location.hash.slice(1)||'ep00';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function check(ok,reason){if(!ok)throw Error(reason)}
+async function until(fn,reason){
+ const end=performance.now()+100000;
+ while(!fn()){check(performance.now()<end,reason);await sleep(100)}
+}
+async function run(){
+ check(/^(ep0[0-8]|props)$/.test(id),'未知场景');
+ frame.src='../index.html#'+id;
+ const w=frame.contentWindow,$=s=>w.document.querySelector(s);
+ const scene=()=>$('[data-portal-frame]')?.contentWindow;
+ const selector=()=>id==='ep03'?scene()?.document.getElementById('forest-quality'):$('#studio-quality');
+ await until(()=>selector()?.disabled===false&&selector().getBoundingClientRect().width>0,'顶部没有可用画质');
+ const b=selector(),f=scene(),d=f.document;
+ check(w.document.title.includes('人间乐园')&&d.title.includes('人间乐园'),'标题不符');
+ const input=s=>Array.from(s.options||[]).map(o=>o.value);
+ if(id==='ep03'){
+  const options=input(b);check(options.length>1,'缺少森林画质选项');
+  const old=b.value;
+  for(const next of [options.find(o=>o!==old),old]){b.value=next;b.dispatchEvent(new f.Event('change'));await sleep(200);check(b.value===next,'森林切换失败')}
+  return options.join(' / ')
+ }
+ const menu=$('#quality-menu'),choices=()=>[...menu.querySelectorAll('button[role=menuitemradio]')];
+ const current=()=>menu.querySelector('[aria-checked=true]')?.dataset.value;
+ check($('#light-control').nextElementSibling===$('#quality-control'),'画质应跟在光照后面');
+ b.click();check(!menu.hidden&&b.getAttribute('aria-expanded')==='true','画质未展开');
+ const labels=choices().map(i=>i.querySelector('.light-label').textContent);
+ check(labels.length>=2,'档位不足');
+ if(!$('#studio-light').disabled){
+  $('#studio-light').click();check(menu.hidden&&!$('#light-menu').hidden,'菜单未互斥');b.click();
+  check(!menu.hidden&&$('#light-menu').hidden,'光照没有收起');
+ }
+ const old=current();
+ const to=choices().find(c=>!c.disabled&&c.dataset.value!==old&&!/4k/i.test(c.textContent));
+ if(menu.querySelector('.quality-note'))return '流畅预览，未触发重开';
+ if(!to){check(menu.querySelector('.quality-note'),'锁定模式缺少说明');return '锁定模式，未触发重开'}
+ check(old,'缺少选中标记');
+ const before=f.EP00?.inspect(),active=w.OWStudio.getState().activeCamera,target=to.dataset.value;
+ to.click();await until(()=>menu.hidden&&current()===target,'未切到目标画质');
+ check(scene()===f&&w.OWStudio.getState().activeCamera===active,'更换了页面或机位');
+ if(before)check(String(f.EP00.inspect().feet)===String(before.feet)&&w.OWStudio.getState().groups.find(g=>g.id==='settings').items.find(i=>i.id==='settings:quality').value===target,'万界脚点或档位不符');
+ b.click();choices().find(c=>c.dataset.value===old).click();await until(()=>menu.hidden&&current()===old,'画质未还原');
+ check(w.document.querySelectorAll('[data-portal-frame]').length===1,'存在多个活动场景');
+ return labels.join(' / ')
+}
+run().then(s=>{document.body.dataset.result='pass';out.textContent='通过 · '+id+' · '+s})
+ .catch(e=>{document.body.dataset.result='fail';out.textContent='失败 · '+id+' · '+e.message;console.error(e)});
+</script></html>
