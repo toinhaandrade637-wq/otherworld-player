@@ -121,6 +121,7 @@ class FinalStage{
   if(!this.c.can(o.id)||!o.to&&!this.c.hands[o.id]||!this.c.probe(o.id,o.target)||o.to&&(!this.c.can(o.to)||!this.c.hands[o.to]||!this.c.probe(o.to,o.receiverTarget)))return this.cancel('真实接触丢失，实体动作归零');
   if(dt>.75)return this.cancel('观察中断，必须重新接触');
   if(o.action==='pressOwnPalm'&&this.probes.palmBlocked?.(o.id,o.target))return this.cancel('其他鞋底挡住掌印，未计分');
+  if(o.action==='pressOwnPalm'&&this.probes.palmSurface&&this.probes.palmSurface(o.id,o.target)?.ok!==true)return this.cancel('本人掌心与实际感应面接触中断，未计分');
   o.elapsed+=dt;
  }
  afterRender(){
@@ -143,6 +144,7 @@ class FinalStage{
    free:o.action!=='pressOwnPalm'||!this.probes.palmBlocked?.(o.id,o.target),
    custody:o.action==='takePhysicalKey'&&this.probes.keyPhysics?this.supported(this.keyPose()):o.action==='handoffPhysicalKey'?this.keyPose()?.uuid===o.pose.uuid&&dist(this.keyPose().position,o.pose.position)<.002:true,
    seat:o.action!=='insertPhysicalKey'||o.approach&&o.approach.elapsed<o.approach.duration||!!this.probes.keySeated?.()};
+  if(o.action==='pressOwnPalm'&&this.probes.palmSurface)checks.surface=this.probes.palmSurface(o.id,o.target)?.ok===true;
   if(Object.values(checks).some(v=>!v)){if(o.action==='handoffPhysicalKey'&&o.to)this.noteMeetFailure(o.id,o.to);const failed=Object.keys(checks).filter(k=>!checks[k]);this.cancel('未真实接触或被遮挡，不生效（'+failed.join('、')+'）');return this.lastResult={ok:false,reason:'final-contact',checks};}
   if(this.holder&&!game.keyInserted&&!game.out[this.holder]){const p=this.keyPose();if(p)this.lastHeldPose=p;this.holdInvalid=false;}
   if(o.approach){o.approach.safePose=this.keyPose();o.approach.safeHand=this.c.probes.hand?.(o.id,'R');o.approach.safeYaw=o.approach.yaw;}

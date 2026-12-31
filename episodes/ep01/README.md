@@ -1,6 +1,10 @@
-# EP01 巨人住宅 · 三厘米视角 R58（在制）
+# EP01 巨人住宅 · 三厘米视角 R59（在制）
 
-## 当前 R58（在制）
+## 当前 R59（在制）
+R58 优化后 [独立三芯真实动态 QA](v6/qa-chip-safety.html?run=all) 再次 3/3 通过。R59 默认启用经过此验证的有界近处真实支撑退回机制，`chipSafety=legacy` 回到历史逻辑；局部障碍仍阻挡或无法证明支撑时不授予拾取或计分，保留原计时。不代表普通游戏正常通关。
+新增独立真实掌印审查 `directorPalmSurfaceFit=1`（导演实物）与 `livePalmSurfaceFit=1`（交互实体接触）选项，六人实际掌心、前置钥匙、持续0.30秒和负例的原生验证通过，默认旧掌印判定无变化，待真实浏览器验收。另有[独立三秒规则演示及十秒准备](v6/qa-rule-demo.html)，只演示实体关系，不向真实游戏授予芯片或计分。详见[证据](v6/evidence/round59-safety-default-and-palm-review/README.md)。
+
+## R58 已有变化
 R57 [独立三芯实机 QA](v6/qa-chip-safety.html?run=all) 已全部通过，每枚实体身份、实际支撑、行走拾取和接触交接无提前计分，人工持芯检查点不代表完整游戏。R58 针对地板接缝延迟及0.5mm障碍移动漏复核作了原生精确优化，保持八条实际测试落点不变，待实际浏览器再验，默认规则未改。
 R58 提供三项独立实景审查候选：[实体窗帘步行碰撞及真实吊轨](v6/index.html?curtainWalk=solid&curtainRail=mounted)；[装饰玻璃弹珠非金属材质](v6/index.html?shot=understory&marbleDielectric=1)。均保持默认房间布局不变，原生实体结构检查已通过，待实际多视角与步行验证。[证据](v6/evidence/round58-room-detail-review/README.md)
 

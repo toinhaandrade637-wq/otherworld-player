@@ -5,7 +5,7 @@
 'use strict';
 const frame=document.getElementById('stage'),status=document.getElementById('status'),details=document.getElementById('details'),buttons=[...document.querySelectorAll('[data-run]')],save=document.getElementById('save');
 let result=null,running=false;
-const childQuery=new URLSearchParams({v:'ep01-r58-20261231',qa:'1',chipSafety:'nearest'});
+const childQuery=new URLSearchParams({v:'ep01-r59-20261231',qa:'1',chipSafety:'nearest'});
 if(new URLSearchParams(location.search).get('trace')==='1')childQuery.set('renderProbe','1');
 frame.src='index.html?'+childQuery.toString();
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};

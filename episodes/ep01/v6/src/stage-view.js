@@ -6,6 +6,12 @@ function create(T,L,D,world,TX){
  const {root:scene,hooks}=world,A=D.anchors,gm=L.GREEN_MAT,pod=L.POD;
  const cast=hooks.cast,actors=Object.fromEntries(hooks.people.children.map(o=>[o.userData.characterId,o]));
  const stage=new T.Group();stage.name='EP01_v6_physicalProps';scene.add(stage);
+ // Separate opt-in native own-palm contact reviews. Default stays exact;
+ // live scoring requires the independent surface proof in FinalStage.
+ const palmFitParams=new URLSearchParams(root.location?.search||'').getAll('directorPalmSurfaceFit');
+ const directorPalmSurfaceFit=palmFitParams.length===1&&palmFitParams[0]==='1';
+ const livePalmFitParams=new URLSearchParams(root.location?.search||'').getAll('livePalmSurfaceFit');
+ const livePalmSurfaceFit=livePalmFitParams.length===1&&livePalmFitParams[0]==='1';
  const secondView=root.EP01SecondView?.create(T,stage,D);
  const thirdView=root.EP01ThirdView?.create(T,stage,D);
  const mat=(color,r=.8,m=0,extra={})=>new T.MeshStandardMaterial({color,roughness:r,metalness:m,...extra});
@@ -324,12 +330,12 @@ function create(T,L,D,world,TX){
  mesh(new T.PlaneGeometry(.045,.0187),lcdMat,0,0,.00076,clockMount).name='refuge_real_dual_clock_face';
  for(let x of [-.0235,.0235]){let s=cylinder(x,0,.00072,.00062,.00015,steel,clockMount);s.rotation.x=Math.PI/2;}
  let clockKey='';
- function renderClock(q){let main=Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState;if(key===clockKey)return;clockKey=key;
+ function renderClock(q){let main=q.ruleDemo?.active?0:Math.max(0,Math.floor(q.t+1e-6)),key=main+' '+Math.ceil(q.rescue)+' '+q.podState+(q.ruleDemo?.active?' demo':'');if(key===clockKey)return;clockKey=key;
   // Readable monochrome LCD, black segmented numerals and tiny status
   // indicator rather than an oversized neon/game-HUD surface.
   cg.fillStyle='#869287';cg.fillRect(0,0,512,216);
   const g=cg.createLinearGradient(0,0,0,216);g.addColorStop(0,'rgba(255,255,238,.18)');g.addColorStop(.8,'rgba(27,34,29,.12)');cg.fillStyle=g;cg.fillRect(0,0,512,216);
-  cg.strokeStyle='#535d55';cg.lineWidth=2;cg.strokeRect(8,8,496,200);cg.fillStyle='#28322a';cg.font='25px sans-serif';cg.fillText('MASTER',22,39);cg.fillText('RESCUE',280,39);cg.strokeStyle='#657168';cg.beginPath();cg.moveTo(263,24);cg.lineTo(263,186);cg.stroke();
+  cg.strokeStyle='#535d55';cg.lineWidth=2;cg.strokeRect(8,8,496,200);cg.fillStyle='#28322a';cg.font='25px sans-serif';cg.fillText(q.ruleDemo?.active?'DEMO':'MASTER',22,39);cg.fillText('RESCUE',280,39);cg.strokeStyle='#657168';cg.beginPath();cg.moveTo(263,24);cg.lineTo(263,186);cg.stroke();
   cg.font='bold 70px monospace';const f=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');cg.fillText(f(main),17,144);cg.fillText(String(Math.ceil(q.rescue)).padStart(2,'0'),310,144);
   let ok=q.live?q.podState==='green-open':q.t>=765&&q.t<790;
   cg.beginPath();cg.arc(465,173,12,0,Math.PI*2);cg.fillStyle=ok?'#446e4e':q.rescueActive?'#a47c35':'#666c61';cg.fill();cg.font='17px sans-serif';cg.fillStyle='#424d44';cg.fillText(ok?'UNLATCHED':q.rescueActive?'HOLD':'STANDBY',296,179);
@@ -619,7 +625,18 @@ function create(T,L,D,world,TX){
  function setColor(m,hex){m.color.setHex(hex);m.emissive?.setHex(hex);}
  let last=null;
  function render(q){
-  last=q;renderClock(q);updateCupOptics();
+  last=q;
+  let directorPalmId=null;
+  if(directorPalmSurfaceFit&&!q.live&&q.t>=1779.65&&q.t<=1800){
+   directorPalmId=D.order.find(id=>{const p=q.players[id],a=D.palms[id];return p.kind==='floorPress'&&p.hand==='R'&&p.target&&Math.abs(p.target[0]-a[0])<1e-9&&Math.abs(p.target[2]-a[1])<1e-9&&Math.abs(p.target[1]-(gm.h+.003))<1e-9;})||null;
+  }
+  let livePalmId=null;
+  if(livePalmSurfaceFit&&q.live?.final?.inserted&&q.live.final.active?.action==='pressOwnPalm'){
+   const id=q.live.final.active.id,p=q.players[id],mark=D.palms[id];if(mark&&p?.kind==='floorPress'&&p.hand==='R'&&p.target&&Math.abs(p.target[0]-mark[0])<1e-9&&Math.abs(p.target[2]-mark[1])<1e-9&&Math.abs(p.target[1]-(gm.h+.0026))<1e-9)livePalmId=id;
+  }
+  const fitPalmId=directorPalmId||livePalmId;
+  if(fitPalmId){const p=q.players[fitPalmId];q={...q,players:{...q.players,[fitPalmId]:{...p,target:[p.target[0],gm.h+.0026888,p.target[2]]}}};}
+  renderClock(q);updateCupOptics();
   // Contact fitting must sample the current rendered sole, never the shoe
   // visibility left over from the previously scrubbed director time.
   // The director timeline and q.shoe use the same detach/rejoin bounds.
@@ -629,12 +646,16 @@ function create(T,L,D,world,TX){
   const sharedTow=!q.live&&q.t>=1608&&q.t<1631;
   for(let id of D.ids){const a=actors[id],p=q.players[id],target=p.target?V(...p.target):null;
    let yaw=p.yaw;if(target&&!p.faceLocked){let d=target.clone().sub(V(p.p[0],p.y,p.p[1]));yaw=Math.atan2(d.x,d.z);}
-   const rig=cast.native(a);if(rig.ep01KeyHandOverride){rig.handPoseOverride=null;rig.ep01KeyHandOverride=false;}if(p.keyReceiver||p.keyCarry&&(p.moving||p.amount<.949)){rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5)}};rig.ep01KeyHandOverride=true;}
+   const rig=cast.native(a);
+   if(rig.ep01PalmSurfaceOverride){rig.handPoseOverride=null;rig.ep01PalmSurfaceOverride=false;}
+   if(rig.ep01KeyHandOverride){rig.handPoseOverride=null;rig.ep01KeyHandOverride=false;}if(p.keyReceiver||p.keyCarry&&(p.moving||p.amount<.949)){rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5)}};rig.ep01KeyHandOverride=true;}
    if(p.keyReceiver&&q.live?.final?.heldRotation){
     const f=q.live.final,side=f.active?.to===id?1-f.gripSide:f.gripSide,kr=new T.Quaternion(...f.heldRotation),invYaw=new T.Quaternion().setFromAxisAngle(V(0,1,0),-yaw);
     const inward=V(0,0,side?1:-1).applyQuaternion(kr).applyQuaternion(invYaw).normalize(),normal=V(0,1,0).applyQuaternion(kr).applyQuaternion(invYaw).normalize(),fore=inward.clone().negate(),axis=fore.clone().cross(normal).normalize(),up=axis.clone().cross(fore).normalize(),desired=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(axis,fore,up));
     rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5),quaternion:desired,curl:.42}};
-   }rig.lean=p.kind==='reach'?.16:0;
+   }
+   if(id===fitPalmId){rig.handPoseOverride={R:{quaternion:new T.Quaternion().setFromAxisAngle(V(1,0,0),-Math.PI/2).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),-Math.PI/10)),curl:0,elbowPole:V(-.3,1,.1)}};rig.ep01PalmSurfaceOverride=true;}
+   rig.lean=p.kind==='reach'?.16:0;
    const pulse=(t,c,w)=>Math.max(0,1-Math.abs(t-c)/w);
    rig.rescueStrain=q.live?(q.rule.rescue.holder===id?Math.min(.45,q.rule.rescue.progress/45*.4)*(1+.12*Math.sin(q.t*6)):0):id==='chen'&&q.t>=720&&q.t<=765?(.60*pulse(q.t,728,2.7)+.25*pulse(q.t,739,2)+.48*pulse(q.t,751,3)+.07*Math.sin(q.t*13)*pulse(q.t,751,3)):0;
    rig.footLiftR=!q.live&&id==='cheng'&&q.t>=1311&&q.t<1410?.13:0;rig.footLiftL=!q.live&&id==='ji'&&q.t>=1311&&q.t<1410?.20:0;

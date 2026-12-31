@@ -741,8 +741,8 @@
   },
   {
     "path": "src/final-live.js",
-    "bytes": 22208,
-    "sha256": "c07ecc2a64ef6341cd34416a89a88e52469e20f4bf0c90a427ef7badb729518d"
+    "bytes": 22515,
+    "sha256": "4572bd4a0a87c0da8107822f2b2980b134e2943de07a8fb1381d6bbeae6f68d1"
   },
   {
     "path": "src/first-live.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 91670,
-    "sha256": "7fcde95c994161ef52c29a6c2b683b09a6b494c88d038faa67697e4291a5d71b"
+    "bytes": 92239,
+    "sha256": "fd3d0b69d6f322b71daeab696ae81d27dd0a5e3a194b53daaed47546c6c780be"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -808,6 +808,11 @@
     "path": "src/observer-cat-space.js",
     "bytes": 20348,
     "sha256": "530544479fb73e4161dc25d8ccc5d230c5edceb5c5187cd657640b93f03b142d"
+  },
+  {
+    "path": "src/palm-surface-contact.js",
+    "bytes": 8127,
+    "sha256": "129c97509632e61e8b805969bb3c92f1a46cdbcbfe0f2d791ee45696dd53ce83"
   },
   {
     "path": "src/paw-contact.js",
@@ -847,7 +852,12 @@
   {
     "path": "src/qa-chip-safety.js",
     "bytes": 11344,
-    "sha256": "d64f2eafedbebd1b3f73aec634c62374e168d43a7fb6f20641a8768fad179c12"
+    "sha256": "349f7726a714e9163c03384881f66d04d99bea3cdf861e03f69a459bb7ab8f6c"
+  },
+  {
+    "path": "src/qa-rule-demo.js",
+    "bytes": 4747,
+    "sha256": "799dbf39faf360942392b4120b4fc9050ed415084bd7b21d7ecb5b0530a2e415"
   },
   {
     "path": "src/rect-area-ltc-r159.js",
@@ -863,6 +873,11 @@
     "path": "src/residence.js",
     "bytes": 15611,
     "sha256": "6e5ae28a209cd975154cddd5efb82b6b6707a7f296715bac7923b065d5556850"
+  },
+  {
+    "path": "src/rule-demo.js",
+    "bytes": 8253,
+    "sha256": "9d84e20110e19edde7b67e151d9b23b17c5d7d1571cb97daee429bf49ecb38c0"
   },
   {
     "path": "src/second-view.js",
@@ -916,8 +931,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 83782,
-    "sha256": "03671d351685a8253032b3986fcecfc1e879124ba7e2a4ef0f3ce0d0a54d4e58"
+    "bytes": 85634,
+    "sha256": "c650ab97dccde119beca92b8ff608bba667703c364bcf86aa522300ce227cf6a"
   },
   {
     "path": "src/state.js",

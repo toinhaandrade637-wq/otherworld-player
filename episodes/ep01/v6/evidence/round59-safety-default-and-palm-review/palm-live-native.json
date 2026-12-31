@@ -1,0 +1,1597 @@
+{
+  "scope": "Actual R57 final controller, native actual finished inlaid contact and LOS, unchanged authoritative .30s hold, explicit isolated terminal prerequisite rule fixture; no full ordinary play claim",
+  "rows": [
+    {
+      "id": "zhou",
+      "frames": [
+        {
+          "t": 1,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.05,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.1,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.1500000000000001,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.2000000000000002,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.2500000000000002,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.3000000000000003,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208820343
+            ],
+            "skinPair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "zhou/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": {
+            "ok": true
+          },
+          "marker": 8.879999999999999e-05,
+          "credited": 1.3000000000000003
+        }
+      ],
+      "credit": 1.3000000000000003
+    },
+    {
+      "id": "lin",
+      "frames": [
+        {
+          "t": 1.3000000000000003,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015522349e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 83,
+            "clearance": 9.85629015522349e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            }
+          },
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 1.3500000000000003,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015522349e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 83,
+            "clearance": 9.85629015522349e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 1.4000000000000004,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155205727e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.59098562901552,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 87,
+            "clearance": 9.856290155205727e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.59098562901552,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999652e-05,
+          "credited": null
+        },
+        {
+          "t": 1.4500000000000004,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155205727e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.59098562901552,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 87,
+            "clearance": 9.856290155205727e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.59098562901552,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999652e-05,
+          "credited": null
+        },
+        {
+          "t": 1.5000000000000004,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015522349e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 83,
+            "clearance": 9.85629015522349e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 1.5500000000000005,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015522349e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 83,
+            "clearance": 9.85629015522349e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015522,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 1.6000000000000005,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155205727e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208848765
+            ],
+            "skinPair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.59098562901552,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 87,
+            "clearance": 9.856290155205727e-07,
+            "clearancePair": {
+              "hand": "lin/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.59098562901552,
+              "sy": 14.59
+            }
+          },
+          "accept": {
+            "ok": true
+          },
+          "marker": 8.879999999999652e-05,
+          "credited": 1.6000000000000005
+        }
+      ],
+      "credit": 1.6000000000000005
+    },
+    {
+      "id": "cheng",
+      "frames": [
+        {
+          "t": 1.6000000000000005,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.6500000000000006,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.7000000000000006,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.7500000000000007,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.8000000000000007,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.8500000000000008,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 1.9000000000000008,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "cheng/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": {
+            "ok": true
+          },
+          "marker": 8.879999999999999e-05,
+          "credited": 1.9000000000000008
+        }
+      ],
+      "credit": 1.9000000000000008
+    },
+    {
+      "id": "ji",
+      "frames": [
+        {
+          "t": 1.9000000000000008,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 1.9500000000000008,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.000000000000001,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.0500000000000007,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.1000000000000005,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.1500000000000004,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.2,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 114,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "ji/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044654534,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": {
+            "ok": true
+          },
+          "marker": 8.879999999999826e-05,
+          "credited": 2.2
+        }
+      ],
+      "credit": 2.2
+    },
+    {
+      "id": "aye",
+      "frames": [
+        {
+          "t": 2.2,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "marker": 8.880000000000346e-05,
+          "credited": null
+        },
+        {
+          "t": 2.25,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.880000000000346e-05,
+          "credited": null
+        },
+        {
+          "t": 2.3,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.880000000000346e-05,
+          "credited": null
+        },
+        {
+          "t": 2.3499999999999996,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.880000000000346e-05,
+          "credited": null
+        },
+        {
+          "t": 2.3999999999999995,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.880000000000346e-05,
+          "credited": null
+        },
+        {
+          "t": 2.4499999999999993,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.880000000000346e-05,
+          "credited": null
+        },
+        {
+          "t": 2.499999999999999,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.85629015527678e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804691126,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 88,
+            "clearance": 9.85629015527678e-07,
+            "clearancePair": {
+              "hand": "aye/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349976187,
+              "z": 0.4431818044658975,
+              "hy": 14.590985629015528,
+              "sy": 14.59
+            }
+          },
+          "accept": {
+            "ok": true
+          },
+          "marker": 8.880000000000346e-05,
+          "credited": 2.499999999999999
+        }
+      ],
+      "credit": 2.499999999999999
+    },
+    {
+      "id": "chen",
+      "frames": [
+        {
+          "t": 2.499999999999999,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 103,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.549999999999999,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 103,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.5999999999999988,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 103,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.6499999999999986,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155259018e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 95,
+            "clearance": 9.856290155259018e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015526,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999999e-05,
+          "credited": null
+        },
+        {
+          "t": 2.6999999999999984,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 103,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.7499999999999982,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 103,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": null,
+          "marker": 8.879999999999826e-05,
+          "credited": null
+        },
+        {
+          "t": 2.799999999999998,
+          "proof": {
+            "ok": true,
+            "reason": "actual-palm-surface",
+            "skinGap": 9.856290155241254e-07,
+            "skinLocal": [
+              -0.024685468524722864,
+              -0.039000000804662704,
+              -0.017012961208834554
+            ],
+            "skinPair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            },
+            "central": true,
+            "skinOverlap": 103,
+            "clearance": 9.856290155241254e-07,
+            "clearancePair": {
+              "hand": "chen/R palm",
+              "support": "inlaid_palm",
+              "x": 0.4106472349971746,
+              "z": 0.4431818044663416,
+              "hy": 14.590985629015524,
+              "sy": 14.59
+            }
+          },
+          "accept": {
+            "ok": true
+          },
+          "marker": 8.879999999999826e-05,
+          "credited": 2.799999999999998
+        }
+      ],
+      "credit": 2.799999999999998
+    }
+  ],
+  "allCredit": [
+    1.3000000000000003,
+    1.6000000000000005,
+    1.9000000000000008,
+    2.2,
+    2.499999999999999,
+    2.799999999999998
+  ],
+  "negatives": [
+    {
+      "kind": "prior-key-override-cleared-before-fitted-palm",
+      "proof": true,
+      "noScore": true
+    },
+    {
+      "kind": "wrong-owner",
+      "proof": {
+        "ok": false,
+        "reason": "not-current-own-palm"
+      },
+      "noScore": true
+    },
+    {
+      "kind": "actual-skin-raised-after-verified",
+      "proof": {
+        "ok": false,
+        "reason": "no-actual-palm-skin-contact",
+        "skinGap": 0.0005009856290155259,
+        "skinLocal": [
+          -0.024685468524751286,
+          -0.039000000804662704,
+          -0.017012961208834554
+        ],
+        "skinPair": {
+          "hand": "zhou/R palm",
+          "support": "inlaid_palm",
+          "x": 0.41064723499806277,
+          "z": 0.4431818044663416,
+          "hy": 15.090985629015526,
+          "sy": 14.59
+        },
+        "central": true,
+        "skinOverlap": 98
+      },
+      "marker": 0.0005888000000000004,
+      "noScore": true
+    },
+    {
+      "kind": "release-before-hold",
+      "noScore": true
+    },
+    {
+      "kind": "other-shoe-block",
+      "blocked": {
+        "by": "lin",
+        "side": "L"
+      },
+      "denied": {
+        "ok": false,
+        "reason": "别人的鞋底挡住本人感应位，先让开"
+      },
+      "noScore": true
+    },
+    {
+      "kind": "own-shoe-over-sensor-no-palm-action",
+      "overlap": true,
+      "proof": {
+        "ok": false,
+        "reason": "not-current-own-palm"
+      },
+      "white": true,
+      "noScore": true
+    }
+  ],
+  "timingNativeMilliseconds": {
+    "scope": "CPU Node isolated actual fresh geometry verifier call only, not browser or GPU FPS",
+    "freshCount": 44,
+    "freshMax": 68.52581999999893,
+    "freshMedian": 8.6335880000006
+  }
+}

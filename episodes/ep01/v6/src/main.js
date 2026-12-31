@@ -473,7 +473,8 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     }}return null;
   }
   const chipSafetyValues=new URLSearchParams(location.search).getAll('chipSafety');
-  const chipSafetyNearest=chipSafetyValues.length===1&&chipSafetyValues[0]==='nearest';
+  // Verified normal default; explicit legacy, unknown or duplicate values remain legacy.
+  const chipSafetyNearest=chipSafetyValues.length===0||(chipSafetyValues.length===1&&chipSafetyValues[0]==='nearest');
   const live=new window.EP01FirstLive.FirstLive({
     ...(clothCollider?{clothClear:(p,r,from)=>clothCollider.clear(p,r,from)}:{}),
     contact:(id,target,hand)=>stageView.auditContact(id,target,hand),
@@ -498,7 +499,10 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     return tip.distanceTo(target)<.0008&&Math.abs(k.rotation.z+Math.PI/2)<.01;
   }
   const keyPhysics=window.EP01KeyDropPhysics.create(T,stageView.key,()=>[stageView.keyPad,world.hooks.greenMat,world.root.getObjectByName("rug"),world.root.getObjectByName("floor12cmBoards"),world.root.getObjectByName("floorSupport")]);
-  const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated,keyPhysics,keyBodyClear:ids=>keyPhysics.bodyCrossings(stageView.actors,ids).count===0});
+  const livePalmSurfaceParams=new URLSearchParams(location.search).getAll('livePalmSurfaceFit');
+  const livePalmSurfaceFit=livePalmSurfaceParams.length===1&&livePalmSurfaceParams[0]==='1';
+  const palmSurfaceVerifier=livePalmSurfaceFit?window.EP01PalmSurfaceContact?.create(T,world,stageView,Story):null;
+  const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated,keyPhysics,keyBodyClear:ids=>keyPhysics.bodyCrossings(stageView.actors,ids).count===0,...(livePalmSurfaceFit?{palmSurface:(id,target)=>palmSurfaceVerifier?.check(id,target)||{ok:false,reason:'actual-palm-verifier-missing'}}:{})});
   function liveSample(){return finalLive.decorate(live.sample())}
   function liveState(){return {...live.snapshot(),final:finalLive.snapshot()}}
   function liveStep(dt,observed=true){

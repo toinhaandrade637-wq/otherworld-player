@@ -1,0 +1,1121 @@
+{
+  "scope": "isolated V6.1 rule montage native finished stage geometry; no Game instance, no score or main clock mutation; canvas and cat host stub, no browser or final palm green grant",
+  "dropTime": 0.053424997680544234,
+  "chipProof": [
+    {
+      "i": 0,
+      "age": 0,
+      "uuid": "7fc658df-bf35-429e-97bb-61aaa8f51ce0",
+      "die": "die_tiger",
+      "center": [
+        -3.772,
+        0.027200000000000002,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.014024999992799712,
+      "maxGap": 0.014030798549438818,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 0,
+      "age": 0.01,
+      "uuid": "7fc658df-bf35-429e-97bb-61aaa8f51ce0",
+      "die": "die_tiger",
+      "center": [
+        -3.772,
+        0.0267095,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.013534499992799709,
+      "maxGap": 0.013540298549438817,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 0,
+      "age": 0.025,
+      "uuid": "7fc658df-bf35-429e-97bb-61aaa8f51ce0",
+      "die": "die_tiger",
+      "center": [
+        -3.772,
+        0.024134375,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.010959374992799708,
+      "maxGap": 0.010965173549438816,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 0,
+      "age": 0.04,
+      "uuid": "7fc658df-bf35-429e-97bb-61aaa8f51ce0",
+      "die": "die_tiger",
+      "center": [
+        -3.772,
+        0.019352,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.0061769999927997095,
+      "maxGap": 0.006182798549438817,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 0,
+      "age": 0.05242499768054423,
+      "uuid": "7fc658df-bf35-429e-97bb-61aaa8f51ce0",
+      "die": "die_tiger",
+      "center": [
+        -3.772,
+        0.013719194227246143,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.0005441942200458509,
+      "maxGap": 0.0005499927766849551,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 0,
+      "age": 0.054424997680544235,
+      "uuid": "7fc658df-bf35-429e-97bb-61aaa8f51ce0",
+      "die": "die_tiger",
+      "center": [
+        -3.772,
+        0.0132,
+        2.792
+      ],
+      "slottedVisual": true,
+      "minGap": 2.4999992799710005e-05,
+      "maxGap": 3.0798549438814174e-05,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 1,
+      "age": 0,
+      "uuid": "68136cad-cc96-41fd-925e-5679e88f6d70",
+      "die": "die_cloud",
+      "center": [
+        -3.72,
+        0.027200000000000002,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.014024999992799712,
+      "maxGap": 0.014030798549438818,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 1,
+      "age": 0.01,
+      "uuid": "68136cad-cc96-41fd-925e-5679e88f6d70",
+      "die": "die_cloud",
+      "center": [
+        -3.72,
+        0.0267095,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.013534499992799709,
+      "maxGap": 0.013540298549438817,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 1,
+      "age": 0.025,
+      "uuid": "68136cad-cc96-41fd-925e-5679e88f6d70",
+      "die": "die_cloud",
+      "center": [
+        -3.72,
+        0.024134375000000003,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.010959374992799711,
+      "maxGap": 0.010965173549438819,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 1,
+      "age": 0.04,
+      "uuid": "68136cad-cc96-41fd-925e-5679e88f6d70",
+      "die": "die_cloud",
+      "center": [
+        -3.72,
+        0.019352,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.0061769999927997095,
+      "maxGap": 0.006182798549438817,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 1,
+      "age": 0.05242499768054423,
+      "uuid": "68136cad-cc96-41fd-925e-5679e88f6d70",
+      "die": "die_cloud",
+      "center": [
+        -3.72,
+        0.013719194227246143,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.0005441942200458509,
+      "maxGap": 0.0005499927766849551,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 1,
+      "age": 0.054424997680544235,
+      "uuid": "68136cad-cc96-41fd-925e-5679e88f6d70",
+      "die": "die_cloud",
+      "center": [
+        -3.72,
+        0.0132,
+        2.792
+      ],
+      "slottedVisual": true,
+      "minGap": 2.4999992799710005e-05,
+      "maxGap": 3.0798549438814174e-05,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 2,
+      "age": 0,
+      "uuid": "9879ed52-e11f-476d-9315-25b6373a7ac7",
+      "die": "die_double_fish",
+      "center": [
+        -3.668,
+        0.027200000000000002,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.014024999992799712,
+      "maxGap": 0.014030798549438818,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 2,
+      "age": 0.01,
+      "uuid": "9879ed52-e11f-476d-9315-25b6373a7ac7",
+      "die": "die_double_fish",
+      "center": [
+        -3.668,
+        0.0267095,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.013534499992799709,
+      "maxGap": 0.013540298549438817,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 2,
+      "age": 0.025,
+      "uuid": "9879ed52-e11f-476d-9315-25b6373a7ac7",
+      "die": "die_double_fish",
+      "center": [
+        -3.668,
+        0.024134374999999996,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.010959374992799704,
+      "maxGap": 0.010965173549438812,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 2,
+      "age": 0.04,
+      "uuid": "9879ed52-e11f-476d-9315-25b6373a7ac7",
+      "die": "die_double_fish",
+      "center": [
+        -3.668,
+        0.019352000000000008,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.006176999992799718,
+      "maxGap": 0.006182798549438824,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 2,
+      "age": 0.05242499768054423,
+      "uuid": "9879ed52-e11f-476d-9315-25b6373a7ac7",
+      "die": "die_double_fish",
+      "center": [
+        -3.668,
+        0.013719194227246127,
+        2.792
+      ],
+      "slottedVisual": false,
+      "minGap": 0.0005441942200458353,
+      "maxGap": 0.0005499927766849412,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    },
+    {
+      "i": 2,
+      "age": 0.054424997680544235,
+      "uuid": "9879ed52-e11f-476d-9315-25b6373a7ac7",
+      "die": "die_double_fish",
+      "center": [
+        -3.668,
+        0.0132,
+        2.792
+      ],
+      "slottedVisual": true,
+      "minGap": 2.4999992799710005e-05,
+      "maxGap": 3.0798549438814174e-05,
+      "radialClearance": 0.0010999999940395355,
+      "samples": 81
+    }
+  ],
+  "releaseProof": [
+    {
+      "t": 0.7,
+      "visible": false,
+      "hatch": 0,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.7249,
+      "visible": false,
+      "hatch": 0.0003342822665595757,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.7497999999999999,
+      "visible": false,
+      "hatch": 0.001279235632500232,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.7746999999999999,
+      "visible": false,
+      "hatch": 0.002748019947180215,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.7996,
+      "visible": false,
+      "hatch": 0.004653795060000796,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.8245,
+      "visible": false,
+      "hatch": 0.006909720820302673,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.8493999999999999,
+      "visible": false,
+      "hatch": 0.009428957077501493,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.8743,
+      "visible": false,
+      "hatch": 0.012124663680926752,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.8992,
+      "visible": false,
+      "hatch": 0.014910000480002128,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.9240999999999999,
+      "visible": false,
+      "hatch": 0.017698127324052255,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.949,
+      "visible": false,
+      "hatch": 0.0204022040625025,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.9739,
+      "visible": false,
+      "hatch": 0.022935390544678986,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 0.9987999999999999,
+      "visible": false,
+      "hatch": 0.025210846620002413,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 1.0236999999999998,
+      "visible": false,
+      "hatch": 0.027141732137806733,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 1.0486,
+      "visible": false,
+      "hatch": 0.028641206947501666,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 1.0735,
+      "visible": false,
+      "hatch": 0.02962243089843532,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 1.0983999999999998,
+      "visible": false,
+      "hatch": 0.029998563840000065,
+      "keyBottom": 0.012360000024959447,
+      "keyTop": 0.013759999975040557,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.0001000000249594471,
+        0.0001000000249594471
+      ]
+    },
+    {
+      "t": 1.1233,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.012456292068122293,
+      "keyTop": 0.013856292018203403,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.1481999999999999,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.012742897335432973,
+      "keyTop": 0.014142897285514083,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944455,
+        0.00012000002495944455
+      ]
+    },
+    {
+      "t": 1.1730999999999998,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.0131735871333672,
+      "keyTop": 0.01457358708344831,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.621319849875513e-05,
+        9.621319849875513e-05,
+        0.00012000002495944455,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.198,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.013701646555518462,
+      "keyTop": 0.015101646505599572,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.621319849875166e-05,
+        9.621319849875166e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.2228999999999999,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.014280360695463304,
+      "keyTop": 0.015680360645544414,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.2477999999999998,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.014863014646797915,
+      "keyTop": 0.016263014596879025,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944455,
+        0.00012000002495944455
+      ]
+    },
+    {
+      "t": 1.2727,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.015402893503097852,
+      "keyTop": 0.016802893453178962,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.2975999999999999,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.01585328235795859,
+      "keyTop": 0.0172532823080397,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.3224999999999998,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.0161674663049581,
+      "keyTop": 0.01756746625503921,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.62131984987534e-05,
+        9.62131984987534e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    },
+    {
+      "t": 1.3474,
+      "visible": true,
+      "hatch": 0.03,
+      "keyBottom": 0.016298730437687738,
+      "keyTop": 0.017698730387768848,
+      "lidBottom": 0.014099999987771734,
+      "pinGaps": [
+        9.621319849874993e-05,
+        9.621319849874993e-05,
+        0.00012000002495944628,
+        0.00012000002495944628
+      ]
+    }
+  ],
+  "insertion": [
+    {
+      "t": 1.35,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003999999999999997,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.36,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003988525390625018,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.37,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0039550781250000736,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.3800000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0039011230468737196,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.3900000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0038281249999984335,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4000000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003737548828123202,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4100000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003630859374998026,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4200000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0035095214843728975,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4300000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003374999999997824,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4400000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003228759765622799,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4500000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.003072265624997808,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4600000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0029069824218728516,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4700000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0027343749999979294,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.48,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.002555908203123028,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.4900000000000002,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.002373046874998154,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.5,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0021872558593733007,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.51,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0019999999999984683,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.52,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0018127441406236428,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.53,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0016269531249988242,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.54,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0014440917968740127,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.55,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0012656249999992014,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.56,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0010930175781243903,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.57,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0009277343749995656,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.58,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0007712402343747274,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.59,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 0,
+      "minApertureMargin": null,
+      "tipDelta": 0.0006249999999998739,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.6,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 52,
+      "minApertureMargin": 0.0005670129403769764,
+      "tipDelta": 0.0004904785156250018,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.61,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154593565,
+      "tipDelta": 0.0003691406250001094,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.62,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154593565,
+      "tipDelta": 0.00026245117187518284,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.6300000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154593565,
+      "tipDelta": 0.0001718749999983591,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.6400000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154593565,
+      "tipDelta": 9.887695312378424e-05,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.6500000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154593565,
+      "tipDelta": 4.492187499919968e-05,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.6600000000000001,
+      "phase": "keySeat",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154593565,
+      "tipDelta": 1.1474609374608966e-05,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    },
+    {
+      "t": 1.67,
+      "phase": "invalidShoe",
+      "visible": true,
+      "intersectSlabVertices": 114,
+      "minApertureMargin": 0.0005000000154598006,
+      "tipDelta": 1.734723475976807e-18,
+      "rotation": -1.5707963267948966,
+      "uuid": "823d92cb-fb73-4453-ab35-884d482fb5ba"
+    }
+  ],
+  "shoeProof": {
+    "points": 49,
+    "covered": 33,
+    "minGap": 0.0004299999898951471,
+    "maxGap": 0.0007816895522750333,
+    "color": "e9e5d8",
+    "emissive": 0,
+    "supportSamples": 36,
+    "supportMinGap": 5.999993409531827e-05,
+    "supportClosest": [
+      {
+        "x": -3.641982361909795,
+        "z": 2.9439318516525783,
+        "gap": 5.999993409531827e-05,
+        "support": "palm_chen"
+      },
+      {
+        "x": -3.6425,
+        "z": 2.944,
+        "gap": 5.999994846546744e-05,
+        "support": "palm_chen"
+      },
+      {
+        "x": -3.6415,
+        "z": 2.943732050807569,
+        "gap": 5.999997066142432e-05,
+        "support": "palm_chen"
+      },
+      {
+        "x": -3.645397777478867,
+        "z": 2.9412235428646927,
+        "gap": 0.0003322881709047643,
+        "support": "sensor_lacquer_collar"
+      },
+      {
+        "x": -3.645397777478867,
+        "z": 2.9427764571353077,
+        "gap": 0.00033228817090476606,
+        "support": "sensor_lacquer_collar"
+      },
+      {
+        "x": -3.6455,
+        "z": 2.942,
+        "gap": 0.00033228817090476606,
+        "support": "sensor_lacquer_collar"
+      },
+      {
+        "x": -3.645098076211353,
+        "z": 2.9405,
+        "gap": 0.00033228817090476606,
+        "support": "sensor_lacquer_collar"
+      },
+      {
+        "x": -3.6465,
+        "z": 2.942,
+        "gap": 0.0003822879909736888,
+        "support": "sensor_lacquer_collar"
+      }
+    ],
+    "supportPenetration": 0
+  },
+  "palmFrames": [],
+  "final": {
+    "phase": "ownPalm",
+    "seekVerified": false,
+    "continuousVerified": false
+  },
+  "prep": {
+    "demoDuration": 3,
+    "stationarySeconds": 10,
+    "mainClock": 0,
+    "startCue": "startCue",
+    "actualClockCanvas": true,
+    "beforeGameVisualReset": true,
+    "cueSchedule": [
+      {
+        "at": 0,
+        "duration": 0.08
+      },
+      {
+        "at": 0.16,
+        "duration": 0.08
+      },
+      {
+        "at": 13,
+        "duration": 0.65
+      }
+    ],
+    "audioScheduleMock": [
+      [
+        "start",
+        100
+      ],
+      [
+        "stop",
+        100.08
+      ],
+      [
+        "start",
+        100.16
+      ],
+      [
+        "stop",
+        100.24
+      ],
+      [
+        "start",
+        113
+      ],
+      [
+        "stop",
+        113.65
+      ]
+    ]
+  }
+}

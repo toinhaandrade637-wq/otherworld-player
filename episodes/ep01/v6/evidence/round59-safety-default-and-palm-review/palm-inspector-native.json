@@ -1,0 +1,89 @@
+{
+  "scope": "Exact genuine director pose with synthetic demo rule state reset false, read-only actual native own central palm geometry and true key/hatch, no cue/score mutation",
+  "proof": {
+    "ok": true,
+    "reason": "actual-palm-surface",
+    "skinGap": 9.856290155241254e-07,
+    "skinLocal": [
+      -0.024685468524722864,
+      -0.039000000804691126,
+      -0.017012961208820343
+    ],
+    "skinPair": {
+      "hand": "zhou/R palm",
+      "support": "inlaid_palm",
+      "x": 0.4106472349976187,
+      "z": 0.4431818044658975,
+      "hy": 14.590985629015524,
+      "sy": 14.59
+    },
+    "central": true,
+    "skinOverlap": 88,
+    "clearance": 9.856290155241254e-07,
+    "clearancePair": {
+      "hand": "zhou/R palm",
+      "support": "inlaid_palm",
+      "x": 0.4106472349976187,
+      "z": 0.4431818044658975,
+      "hy": 14.590985629015524,
+      "sy": 14.59
+    },
+    "keySeatError": 1.734723475976807e-18,
+    "marker": 0.0003111999999999993
+  },
+  "negatives": [
+    {
+      "name": "other-person",
+      "ok": false,
+      "reason": "not-current-director-own-palm"
+    },
+    {
+      "name": "actual-hatch-closed",
+      "ok": false,
+      "reason": "sensor-shield-not-open",
+      "keySeatError": 1.734723475976807e-18,
+      "marker": 0.0003111999999999993
+    },
+    {
+      "name": "actual-key-unseated",
+      "ok": false,
+      "reason": "director-key-not-seated",
+      "keySeatError": 0.0030000000000000027
+    },
+    {
+      "name": "actual-hand-raised",
+      "ok": false,
+      "reason": "no-actual-palm-skin-contact",
+      "skinGap": 0.0005009856290155259,
+      "skinLocal": [
+        -0.024685468524751286,
+        -0.039000000804662704,
+        -0.017012961208834554
+      ],
+      "skinPair": {
+        "hand": "zhou/R palm",
+        "support": "inlaid_palm",
+        "x": 0.41064723499806277,
+        "z": 0.4431818044663416,
+        "hy": 15.090985629015526,
+        "sy": 14.59
+      },
+      "central": true,
+      "skinOverlap": 98,
+      "keySeatError": 1.734723475976807e-18,
+      "marker": 0.00018880000000000112
+    },
+    {
+      "name": "non-source-target",
+      "ok": false,
+      "reason": "director-source-or-fit-mismatch"
+    },
+    {
+      "name": "outside-authored-press",
+      "ok": false,
+      "reason": "not-current-director-own-palm"
+    }
+  ],
+  "white": true,
+  "originalQUnchanged": true
+}
