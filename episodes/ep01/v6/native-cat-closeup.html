@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>EP01 Fixed American Shorthair Silver-Tabby Close-up</title>
+<title>EP01 Fixed Grab3D Short-Hair Tabby Close-up</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#202124;color:#eee;font:14px system-ui,sans-serif}
 #status{position:fixed;left:18px;top:16px;z-index:2;padding:9px 12px;background:#111b;border:1px solid #fff2;border-radius:8px}
@@ -24,7 +24,7 @@ try{
   const asset=await loadCat();const rig=asset.build(T);scene.add(rig.group);rig.group.updateMatrixWorld(true);
   const target=new T.Vector3(0,.48,.24);
   camera.position.copy(target).add(new T.Vector3(0,.015,.78));camera.lookAt(target);
-  status.textContent='美国短毛银色狸花猫 · 固定原始头骨与眼眶 · 无程序脸覆盖';
+  status.textContent='Grab3D 真实短毛狸花猫 · 固定原始头骨与眼眶 · 无程序脸覆盖';
   function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   addEventListener('resize',resize);resize();
   function frame(){requestAnimationFrame(frame);renderer.render(scene,camera)}frame();
