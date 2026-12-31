@@ -38,7 +38,7 @@ function tintMap(id){
  // triangular UV patch in profile. Keep its fine complexion variation while
  // bringing the low-frequency albedo back toward the cast's measured tone.
  const base=[[222,176,148],[238,188,163],[237,185,164],[219,169,141],[193,142,110],[225,169,130],[224,175,156],[199,148,125]][id]||[224,175,156]
- const atlasMix=id===6?.10:id===0?.40:.58
+ const atlasMix=id===6?.10:id===0?.30:.16
  for(let k=0;k<data.length;k+=4){
   data[k]=Math.round(data[k]*atlasMix+base[0]*(1-atlasMix))
   data[k+1]=Math.round(data[k+1]*atlasMix+base[1]*(1-atlasMix))
@@ -155,7 +155,7 @@ export function addFace(c,head){
  // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
  // become a visible planar patch at yaw 90. Vertex pigment plus physical
  // roughness/bump maps gives every cast a continuous complexion.
- skinMat.map=null
+ skinMat.map=(i===1||i===2)?tintMap(i):complexionMap
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size),albedo=new Uint8Array(size*size*4)
  let state=98731+i
  const byte=v=>Math.max(0,Math.min(255,Math.round(v)))
