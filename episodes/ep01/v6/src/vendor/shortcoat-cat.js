@@ -3,9 +3,14 @@ import {GLTFLoader} from './loaders/GLTFLoader.js';
 
 // Production uses one complete, authored Grab3D domestic short-haired tabby mesh.
 // The runtime never creates facial geometry or applies a procedural face overlay.
+function asArrayBuffer(bytes){
+  if(bytes instanceof ArrayBuffer)return bytes;
+  return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+}
 function validGLB(bytes){
-  if(bytes.byteLength<20)return false;
-  const v=new DataView(bytes);return v.getUint32(0,true)===0x46546c67&&v.getUint32(4,true)===2&&v.getUint32(8,true)===bytes.byteLength;
+  const buffer=asArrayBuffer(bytes);
+  if(buffer.byteLength<20)return false;
+  const v=new DataView(buffer);return v.getUint32(0,true)===0x46546c67&&v.getUint32(4,true)===2&&v.getUint32(8,true)===buffer.byteLength;
 }
 async function readResponse(url){
   const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status);return new Uint8Array(await r.arrayBuffer());
