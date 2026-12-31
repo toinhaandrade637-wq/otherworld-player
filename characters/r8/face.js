@@ -165,10 +165,10 @@ export function addFace(c,head){
   const noise=((state>>>24)&255)-127
   // Neutral low-frequency albedo keeps the c.skin vertex pigment intact and
   // breaks the plastic sheen without reintroducing atlas cheek blocks.
-  const eyeShade=-18*ga((abs(x)-ex)/12)*ga(y/7.2),noseShade=-11*ga(x/10.5)*ga((y-ny)/10),mouthShade=-16*ga(x/(mw*.88))*ga((y-(ny-33))/6.6),cheekGlow=5.2*ga((abs(x)-25)/27)*ga((y+27)/25); const drift=noise*.12+3.8*ga(x/23)*ga((y+34)/28)-1.55*ga((abs(x)-44)/19)*ga((y+20)/20)+eyeShade+noseShade+mouthShade+cheekGlow
-  albedo[k*4]=byte(255+drift)
-  albedo[k*4+1]=byte(255+drift*.8)
-  albedo[k*4+2]=byte(255+drift*.6)
+  const eyeShade=-24*ga((abs(x)-ex)/12)*ga(y/7.2),noseShade=-15*ga(x/10.5)*ga((y-ny)/10),mouthShade=-22*ga(x/(mw*.88))*ga((y-(ny-33))/6.6),cheekGlow=6.5*ga((abs(x)-25)/27)*ga((y+27)/25); const drift=noise*.12+3.8*ga(x/23)*ga((y+34)/28)-1.55*ga((abs(x)-44)/19)*ga((y+20)/20)+eyeShade+noseShade+mouthShade+cheekGlow
+  albedo[k*4]=byte(238+drift*.72)
+  albedo[k*4+1]=byte(230+drift*.64)
+  albedo[k*4+2]=byte(224+drift*.56)
   albedo[k*4+3]=255
   pores[k]=116+(state>>>27)-((state&127)<8?44:0)
   const roughness=229-31*ga(x/16)*ga((y-ny)/23)-53*ga(x/20)*ga((y-ny+33)/8)-17*ga(x/28)*ga((y-12)/27)-11*ga((abs(x)-41)/21)*ga((y+22)/17)+(state>>>28)
@@ -256,7 +256,7 @@ export function addFace(c,head){
   const front=cos(a)>.18&&y<65
   const q=(abs(x)-ex)/15.8
   if(front&&abs(q)<1.2&&abs(y)<15)eyeStrip.push([iy*305+ix,x,y,q,z])
-  const ambient=1.07-.215*ga((y-61)/34)-.262*ga((y+114)/16)-.119*ga((abs(x)-66)/11)-.103*ga((y-20)/22)*ga((abs(x)-39)/32)-.19*ga((abs(x)-71)/14)*ga((z-2)/21)
+  const ambient=.95-.205*ga((y-61)/34)-.262*ga((y+114)/16)-.119*ga((abs(x)-66)/11)-.103*ga((y-20)/22)*ga((abs(x)-39)/32)-.19*ga((abs(x)-71)/14)*ga((z-2)/21)
   // Blend out towards the ipsilateral edge. Interpolating across the atlas
   // here would pull the eyes and mouth over the back of the jaw.
   const mapX=templeUV(a,r[0],i)*(1-.049*ga((y-my)/10)*ga((abs(x)-mw)/10)*sat((z-42)/21))
