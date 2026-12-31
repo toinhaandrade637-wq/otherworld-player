@@ -305,19 +305,19 @@ export function addFace(c,head){
  // Continuous nasal tissue volumes keep the bridge, alar wings and tip readable
  // from 0/45/90 degrees. Boundaries collapse into the same head surface.
  const noseMat=skinMat
- const noseTint=C(c.skin).lerp(C(f?0xc98278:0xb56d66),.12)
+ const noseTint=C(c.skin)
  patch(h,'鼻梁 · 连续体积',noseMat,22,34,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*(3.9+1.1*(1-b*b)),y=ny-18.5+b*24.5
+  const x=a*(3.05+.78*(1-b*b)),y=ny-18.5+b*24.5
   const dome=Math.sqrt(max(0,1-a*a))*Math.sin(PI*v)
-  const z=surface(x,y)+1.72*dome*dome
+  const z=surface(x,y)+.92*dome*dome
   return [x,y,z,noseTint.clone().multiplyScalar(.96+.08*dome)]
  })
  patch(h,'鼻尖 · 鼻翼体积',noseMat,28,16,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*11.4,y=ny-1.6+b*6.2
+  const x=a*8.8,y=ny-1.6+b*5.2
   const dome=Math.sqrt(max(0,1-a*a))*Math.sqrt(max(0,1-b*b))
-  const z=surface(x,y)+3.15*dome
+  const z=surface(x,y)+1.72*dome
   const c=noseTint.clone().multiplyScalar(.93+.12*dome)
   c.r*=1+.06*(1-b);c.b*=1-.05*(1-b)
   return [x,y,z,c]
