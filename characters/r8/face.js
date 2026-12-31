@@ -67,8 +67,11 @@ const prop=[
  [-5, 1,31.3,1.25,10.4,.97,-31,21.2,1.5,1.6,18],
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
- [ 3,-1,31.5,1.9,7.88,1.08,-36,22.5,.2,1.6,16],
- [-6, 0,30.6,.65,10.9,.90,-34,21.0,.05,1.25,19],
+ // Ji Heng has a tighter lower face and a clear brow line in his identity
+ // plate. Keep his eye opening compact while separating him from Lin.
+ [ 2.0,-1.4,31.5,1.9,7.88,1.08,-36,22.5,.2,1.6,16],
+ // Xu's front plate has a composed, slightly hooded eye opening.
+ [-6, 0,30.6,.65,9.25,.90,-34,21.0,.05,1.25,19],
  [ 3,-1,30.95,.72,8.65,1.12,-37,22.5,.15,.94,16]]
 // Physical pores and pigment variation are generated in head coordinates.
 function patch(parent,name,mat,n,m,fn,flip=false){
@@ -128,7 +131,7 @@ export function addFace(c,head){
  mw*=fit.lipWidth
  ns*=fit.noseWing
  jaw+=(fit.mandible-1)*5.2
- h.userData.chin=[.936,.913,.898,.914,.95,.951,.971,.994][i]
+ h.userData.chin=[.936,.913,.898,.914,.95,.946,.936,.994][i]
  const identityAt=(x,y)=>{
   const q=identityDeformation?.(i,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0)
   return q&&Number.isFinite(q.x)&&Number.isFinite(q.z)?q:{x:0,z:0}
@@ -194,7 +197,9 @@ export function addFace(c,head){
   const a=table[max(0,j-2)],b=table[j-1],d=table[j],e=table[min(j+1,table.length-1)]
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
-  return [cheekRadius(i,y,herm(1)+jawWidth(i,y)),herm(2),herm(3)]
+  const cheek=cheekRadius(i,y,herm(1)+jawWidth(i,y))
+  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):1
+  return [cheek*narrow,herm(2),herm(3)]
  }
  const my=ny-33-(i===3?2:0)
  function relief(x,y){
