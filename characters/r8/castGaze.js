@@ -54,6 +54,16 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
    return [x,y,z,c,.5+d*.25+(x-local(.5,d)+.16*d)/80,.5+(y+.12+drop*q)/20]
   },d<0)
   eye.castShadow=false
+  // Give the cornea an actual iris and pupil volume. The generated corneal
+  // chart remains the fine radial detail, while these nested discs provide a
+  // stable limbus, pupil depth and catchlight at portrait distance.
+  const [eyeA,eyeB]=yEye(0,d),eyeY=(eyeA+eyeB)*.5,eyeX=local(.5,d),eyeZ=surface(eyeX,eyeY)+1.08
+  const irisMat=new T.MeshPhysicalMaterial({color:who===1||who===2?0x4b332b:0x3b2a24,roughness:.24,metalness:0,clearcoat:.34,clearcoatRoughness:.08,side:T.DoubleSide})
+  const iris=new T.Mesh(new T.CircleGeometry(3.55,32),irisMat);iris.name='虹膜 · 实体';iris.scale.y=.78;iris.position.set(eyeX,eyeY,eyeZ);iris.renderOrder=2;h.add(iris)
+  const pupilMat=new T.MeshPhysicalMaterial({color:0x08090a,roughness:.2,metalness:0,clearcoat:.22,side:T.DoubleSide})
+  const pupil=new T.Mesh(new T.CircleGeometry(1.52,28),pupilMat);pupil.name='瞳孔 · 实体';pupil.scale.y=.78;pupil.position.set(eyeX,eyeY,eyeZ+.035);pupil.renderOrder=3;h.add(pupil)
+  const catchMat=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82,side:T.DoubleSide,depthWrite:false})
+  const catchlight=new T.Mesh(new T.CircleGeometry(.46,16),catchMat);catchlight.name='角膜 · 高光';catchlight.position.set(eyeX-1.0*d,eyeY+1.25,eyeZ+.08);catchlight.renderOrder=4;h.add(catchlight)
   const uv=eye.geometry.attributes.uv,rest=uv.array.slice()
   const fold=(u,v)=>{
    const q=2*u-1,k=max(0,1-q*q),[a,b]=yEye(q,d)
@@ -100,6 +110,15 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
    update(seam,line,n,2);lash(lid)
   })
   // Fine eyebrow hairs follow the superciliary ridge.
+  const browMaterial=mat('眉弓 · 真实实体',.84)
+  const browY=[16,18.5,18,16,15,16,19,16][who]||16
+  const browTone=C(who===1||who===2?0x332626:0x241d1c)
+  const browPts=[
+   [d*(ex+2),browY-.8,surface(d*(ex+2),browY-.8)+.56],
+   [d*(ex+11),browY+2.15,surface(d*(ex+11),browY+2.15)+.62],
+   [d*(ex+23),browY+1.15,surface(d*(ex+23),browY+1.15)+.58]
+  ]
+  curve(h,'眉弓 · 真实实体',browMaterial,browPts,.30,browTone)
   const fibre=mat('眉毛 · 细毫',.79)
   fibre.transparent=true;fibre.opacity=.68;fibre.depthWrite=false;fibre.forceSinglePass=true
   const count=who===5?96:who===1?42:who===2?54:46
