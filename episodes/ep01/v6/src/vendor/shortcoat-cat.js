@@ -46,7 +46,7 @@ export async function loadCat(){
     holder.name='fixed_authored_skull_eye_sockets_body';
     // Grab3D is authored Z-up with the face toward -Y. Rotate once into the
     // project's Y-up, +Z-facing convention before freezing the source mesh.
-    holder.rotation.x=-Math.PI/2;
+    holder.rotation.x=0;
     // Scale to a normal ~0.65 m domestic cat while keeping paws on y=0.
     holder.scale.setScalar(1.3);
     holder.position.y=0;
