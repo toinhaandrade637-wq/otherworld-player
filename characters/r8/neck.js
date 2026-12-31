@@ -44,7 +44,7 @@ function refine(group,c){
  const old=group.children.find(o=>o.isMesh)
  if(!old)return
  const f=c.female?.96:c.id===4?1.07:1
- const sideDepth=c.id===6?.88:c.id===0?.91:1
+ const sideDepth=c.id===6?.80:c.id===0?.91:1
  // The first neck pass left a long, nearly constant barrel between the
  // clavicles and jaw. Bring the upper insert down by about 8 mm and keep a
  // broader lower trapezius so the neck reads as tissue joining the shoulder.
