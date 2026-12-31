@@ -149,7 +149,7 @@ export function addFace(c,head){
  // The hero atlas is intentionally disabled to remove its broad UV cheek blocks.
  // warm vertex pigment carries the measured cast tone once. Keep material
  // color white so Three.js does not multiply the complexion twice.
- skinMat.color.set(0xffffff)
+ skinMat.color.setRGB(.88,.86,.84)
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
  // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
@@ -311,14 +311,14 @@ export function addFace(c,head){
  const noseTint=C(c.skin)
  patch(h,'鼻梁 · 连续体积',noseMat,22,34,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*(4.45+.92*(1-b*b)),y=ny-18.5+b*24.5
+  const x=a*(5.4+1.18*(1-b*b)),y=ny-18.5+b*24.5
   const dome=Math.sqrt(max(0,1-a*a))*Math.sin(PI*v)
   const z=surface(x,y)+.42*dome*dome
   return [x,y,z,noseTint.clone().multiplyScalar(.96+.08*dome)]
  })
  patch(h,'鼻尖 · 鼻翼体积',noseMat,28,16,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*8.4,y=ny-1.6+b*5.0
+  const x=a*9.2,y=ny-1.6+b*5.4
   const dome=Math.sqrt(max(0,1-a*a))*Math.sqrt(max(0,1-b*b))
   const z=surface(x,y)+1.02*dome
   const c=noseTint.clone().multiplyScalar(.93+.12*dome)
@@ -332,7 +332,7 @@ export function addFace(c,head){
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
- const nostril=mat('鼻孔 · 湿润阴影',.40);nostril.transparent=true;nostril.opacity=f?.58:.82;nostril.depthWrite=false;nostril.forceSinglePass=true
+ const nostril=mat('鼻孔 · 湿润阴影',.40);nostril.transparent=true;nostril.opacity=f?.72:.82;nostril.depthWrite=false;nostril.forceSinglePass=true
  const nostrilTone=C(f?0x86565c:0x43272a)
  // The fitted female albedo already carries a soft alar occlusion. A second
  // dark insert made the nostrils read as two painted bars in the frontal view,
