@@ -229,7 +229,10 @@ function throat(mesh,c,lin,torso){
    }
   }
   if(idx<0)continue
-  // Fade the face-to-throat normal/pigment transfer in over the jaw tail.\n  // Lin's side plate exposed the old hard y=.556 start as a triangular wedge.\n  const joinFade=fade(.548,.580,y)*fade(.646,.610,y)\n  const toward=fade(.0001,0,d2)*joinFade
+  // Fade the face-to-throat normal/pigment transfer in over the jaw tail.
+  // Lin's side plate exposed the old hard y=.556 start as a triangular wedge.
+  const joinFade=fade(.548,.580,y)*fade(.646,.610,y)
+  const toward=fade(.0001,0,d2)*joinFade
   q.fromBufferAttribute(na,idx).applyMatrix3(normalMatrix).normalize()
   v.fromBufferAttribute(n,j)
   // The downward-facing submental patch can be almost orthogonal
