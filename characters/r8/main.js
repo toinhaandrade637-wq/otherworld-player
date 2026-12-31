@@ -573,6 +573,15 @@ bridge.setQuality=value=>{
  field?.syncLighting()
  return value
 }
+// Deterministic review hook for fixed-camera evidence capture. It changes only
+// the camera, never identity geometry or pose, so screenshots are comparable.
+window.reviewCamera=(mode,yaw=0)=>{
+ const next=T.MathUtils.clamp(Math.floor(Number(mode)||0),0,4)
+ angle(next)
+ if(Number.isFinite(Number(yaw)))ang=T.MathUtils.clamp(Number(yaw),-180,180)*Math.PI/180
+ dirty=true;draw()
+ return bridge.diagnostics?.()
+}
 bridge.diagnostics=()=>{
  if(testing)return field.diagnostics()
  const photos=document.body.classList.contains('photos')
