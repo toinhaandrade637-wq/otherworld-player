@@ -256,7 +256,7 @@ export function addFace(c,head){
   const front=cos(a)>.18&&y<65
   const q=(abs(x)-ex)/15.8
   if(front&&abs(q)<1.2&&abs(y)<15)eyeStrip.push([iy*305+ix,x,y,q,z])
-  const ambient=.95-.205*ga((y-61)/34)-.262*ga((y+114)/16)-.119*ga((abs(x)-66)/11)-.103*ga((y-20)/22)*ga((abs(x)-39)/32)-.19*ga((abs(x)-71)/14)*ga((z-2)/21)
+  const ambient=.78-.16*ga((y-61)/34)-.262*ga((y+114)/16)-.119*ga((abs(x)-66)/11)-.103*ga((y-20)/22)*ga((abs(x)-39)/32)-.19*ga((abs(x)-71)/14)*ga((z-2)/21)
   // Blend out towards the ipsilateral edge. Interpolating across the atlas
   // here would pull the eyes and mouth over the back of the jaw.
   const mapX=templeUV(a,r[0],i)*(1-.049*ga((y-my)/10)*ga((abs(x)-mw)/10)*sat((z-42)/21))
