@@ -64,7 +64,7 @@ const prop=[
  // bridge and eye line intact while returning the vermilion to a quieter,
  // adult proportion.
  [-1, 1.2,30.2,.35,8.9,1.02,-34.0,21.2,.45,.9,18.5],
- [-5, 1,31.3,1.25,9.86,.97,-31,21.2,1.5,1.6,18],
+ [-5, 1,31.3,1.25,10.4,.97,-31,21.2,1.5,1.6,18],
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
  [ 3,-1,31.5,1.9,7.88,1.08,-36,22.5,.2,1.6,16],
@@ -216,7 +216,8 @@ export function addFace(c,head){
   const p=max(0,1-t*t),lip=2.35*p*(ga((y-py-2.4)/4.3)+1.21*ga((y-py+3.5)/4.8)-.46*ga((y-py)/1.05))
   const q=b/14.3,k=max(0,1-q*q),lid=y-q*tilt
   const eye=3.54*ga(b/10.3)*ga(lid/8.7)+k*(.58*ga((lid-ap*.52*k)/1.8)+.32*ga((lid+ap*.42*k)/1.94)-.37*ga((lid-ap*.62*k-1.8)/1.28))
-  return brow*.88+socket*.91+cheek+lip+eye+ns*(bridge+tip+wing+(i===4?1.1:0)*ga((a-12)/6)*ga(ay/10))+muzzle+chin
+  const featureVolume=(i===1||i===2||i===6)?1.16:1
+  return brow*.88+socket*.91+cheek+lip+eye+ns*(featureVolume*bridge+tip+featureVolume*wing+(i===4?1.1:0)*ga((a-12)/6)*ga(ay/10))+muzzle+chin
    +.61*ga((a-4.2)/2.9)*ga((y-my-12)/7)-(i===6?1.28:.81)*ga((a-18+ay*.41)/7)*ga((ay+15)/14)
    -.6*sin(x/28)*ga((y+18)/33)
    -1.15*ga((a-10.9)/3.8)*ga((ay+7.5-.19*(a-11))/2.03)
@@ -299,7 +300,7 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityAt(x0,y).x
-  return [x,y,surface(x,y)+.45]
+  return [x,y,surface(x,y)+((i===1||i===2||i===6)?.66:.45)]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
