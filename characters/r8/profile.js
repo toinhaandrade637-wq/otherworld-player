@@ -79,7 +79,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   // generic relief pass was adding a second, stacked muzzle on top of the
   // measured contour. Keep the nose and vermilion readable while reducing
   // that cylindrical projection for the two hero profiles.
-  const frontal=contour*smooth(cs/.76)*([.82,.80,.82,.81,.80,.82,.76,.81][id]||1)
+  const frontal=contour*smooth(cs/.76)*([.70,.68,.70,.69,.68,.70,.66,.68][id]||.69)
   const sideWeight=.68+.32*smooth(cs/.76)
   if(contour===0)return 0
   if(y!==lastY){lastY=y;delta=profile(d)-front-relief(0,y)+identityProfileDelta(id,d)}
