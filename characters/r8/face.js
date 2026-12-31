@@ -165,7 +165,7 @@ export function addFace(c,head){
   const noise=((state>>>24)&255)-127
   // Neutral low-frequency albedo keeps the c.skin vertex pigment intact and
   // breaks the plastic sheen without reintroducing atlas cheek blocks.
-  const eyeShade=-18*ga((abs(x)-ex)/12)*ga(y/7.2),noseShade=-11*ga(x/10.5)*ga((y-ny)/10),mouthShade=-16*ga(x/(mw*.88))*ga((y-my)/6.6),cheekGlow=5.2*ga((abs(x)-25)/27)*ga((y+27)/25); const drift=noise*.12+3.8*ga(x/23)*ga((y+34)/28)-1.55*ga((abs(x)-44)/19)*ga((y+20)/20)+eyeShade+noseShade+mouthShade+cheekGlow
+  const eyeShade=-18*ga((abs(x)-ex)/12)*ga(y/7.2),noseShade=-11*ga(x/10.5)*ga((y-ny)/10),mouthShade=-16*ga(x/(mw*.88))*ga((y-(ny-33))/6.6),cheekGlow=5.2*ga((abs(x)-25)/27)*ga((y+27)/25); const drift=noise*.12+3.8*ga(x/23)*ga((y+34)/28)-1.55*ga((abs(x)-44)/19)*ga((y+20)/20)+eyeShade+noseShade+mouthShade+cheekGlow
   albedo[k*4]=byte(255+drift)
   albedo[k*4+1]=byte(255+drift*.8)
   albedo[k*4+2]=byte(255+drift*.6)
