@@ -291,7 +291,7 @@ export function addFace(c,head){
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
   const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x0=t*mouthHalf
-  const centre=lipCentre(t),thickness=upper?2.75:3.15
+  const centre=lipCentre(t),thickness=upper?3.0:3.45
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
   const z=surface(x,y)+(i===1||i===2||i===6?1.35:.92)+.52*sin(PI*v)*edge
