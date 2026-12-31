@@ -1,0 +1,58 @@
+{
+  "gitCommit": "93f0f8cf4a9f2880a2c94bf7381f9306b1e4f74f",
+  "gitTree": "f8a101eeb3a805ce663b82af04a326956a9c0313",
+  "pagesWorkflow": {
+    "id": 52937406668,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "httpSha256": {
+    "index.html": "f46271ab95950e7b53e3d84b67e79d2386aac63a30094aa80839d560525e35db",
+    "scene-catalog.js": "f32e9a90f34cdeb669cfbba77efdd3f542131edf94a19d6539df5137248a7b5f",
+    "episodes/ep01/v6/index.html": "d3d82a442a78a908d3a303acf9dc7a41de17d70bc4f9239957598947ecf0bd9f",
+    "episodes/ep01/v6/src/world.js": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c",
+    "episodes/ep01/v6/src/main.js": "9bdbe2a0bcb072a4622d01a0aeedb3358969ce1819e75fec491401b2ff5d3929",
+    "episodes/ep01/v6/src/photography.js": "f3d3d1ee86b0a1d30fa8382ae7ab64eef6c50a0f685b68776c690b53a6c55e5b",
+    "episodes/ep01/v6/src/vendor/rewrap-static-r46.js": "955a5bd6e109995d8dd28b623003eae013a6f97d0aedbc307acc63686a65afe2",
+    "episodes/ep01/v6/src/vendor/shortcoat-cat-global-static.js": "7855be5a993eba1e0a371e5b90289dd2aaa918cc5efdca26dfc903791bcccb98"
+  },
+  "controlled": {
+    "actualFirstFrameBoth": true,
+    "sameCanvasCSSPixels": [
+      1363,
+      936
+    ],
+    "sameQuality": "standard",
+    "probeOffBoth": true,
+    "protocol": "Existing native controls, same active camera ID and paused story time per shot, panel collapsed; no lighting controls changed. Actual real screenshots visually reviewed, no pixel equality or exact untraced numerical lens/pose/light readback."
+  },
+  "delivery": "Temporary QA browser tab closed, no public preview, no push/root changes.",
+  "status": "PASS_LOCAL_UNTRACED_VISUAL_AND_MICRO_STEP_NO_REGRESSION",
+  "urls": {
+    "A": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r53-20261231",
+    "B": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r53-20261231&idleLocalShadow=skip"
+  },
+  "order": [
+    "A same healthy default page used for cat A",
+    "B third independent direct child load, only idleLocalShadow query"
+  ],
+  "shots": [
+    {
+      "camera": "dust",
+      "storyTimeUI": -21,
+      "AandB": "Same visible macro cat fur, paws and normally lit surroundings; cold-open local light remains visually active. Existing exact source near .0004."
+    },
+    {
+      "camera": "overview",
+      "storyTimeUI": 0,
+      "AandB": "Same normal room and shadows, props and cat placement intact. Idle observer view no visual anomaly."
+    },
+    {
+      "camera": "desk then native micro walk",
+      "storyTimeUI": 0,
+      "AandB": "Native 3cm exploration enabled; HUD X2.40m Z0.60m at entry and X2.42m Z0.60m after one actual forward step for both, speed displayed 0.10m/s. Paused story t0 clock 00:00 unchanged. Each screenshot after same step shows same underside desk, stone legs, rug and props, same shadow/lighting appearance."
+    }
+  ],
+  "limitations": "HUD values rounded centimetres; no precise camera state or route/collision census. No actual guardedDrawRequests counter read in browser, no measured draw skip, GPU FPS/frame-time/memory, context restoration, live game or reactivation stress. Source native guard proof is separate.",
+  "recommendation": "Only limited actual no-visible-regression and one walk step evidence. Keep opt-in until guard-specific native exact behavior and any required actual performance/active-light checks satisfy adoption bar. Never claim measured performance."
+}

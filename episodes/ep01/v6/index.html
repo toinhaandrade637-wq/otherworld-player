@@ -130,11 +130,12 @@ if(new URLSearchParams(location.search).get('catCoat')==='grey')
     <button data-take="understory">纸老虎</button><button data-take="desk_leaf">书桌</button><button data-take="rescue">救援</button>
     <button data-take="cat_reach">伸爪</button><button data-take="cat_portrait">猫的近景</button><button data-take="cat">抬爪</button><button data-take="relief">三芯</button><button data-take="seal">末掌</button>
   </nav>
-  <h2>分场预演 · 六人统一时间轴</h2>
+  <h2>住宅分场预演 · 六人统一时间轴</h2>
   <div id="storyControls">
     <select id="storyBeat" aria-label="分场" style="width:100%;margin:4px 0"></select>
-    <div style="display:flex;gap:6px;margin:5px 0"><button id="storyPlay" class="act-btn" style="flex:1">▶ 播放场次</button><button id="storyWhole" class="act-btn">连续整场</button><select id="storySpeed" aria-label="播放速度"><option value="1">1× 实时</option><option value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select></div>
+    <div style="display:flex;gap:6px;margin:5px 0"><button id="storyPlay" class="act-btn" style="flex:1">▶ 播放场次</button><button id="storyWhole" class="act-btn">住宅连续预演</button><select id="storySpeed" aria-label="播放速度"><option value="1">1× 实时</option><option value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select></div>
     <input id="storyTime" type="range" min="-21" max="1800" step="0.1" value="-11" style="width:100%">
+    <div style="font-size:11px;color:#d6dbc7;line-height:1.45">当前住宅预演范围：01-01、01-04 至 01-19。跨场 01-02、01-03、01-20 与混合尾声 01-21 待衔接；预演不等于完整实体游戏验收。</div>
     <div id="storyReadout" style="font-variant-numeric:tabular-nums;font-size:11px;color:#d6dbc7"></div>
     <label style="display:block;margin-top:5px"><input type="checkbox" id="storyPaths"> 显示本场六人真实路线</label><label style="display:block;margin-top:5px">角色与机位 <select id="storyActor"><option value="">导演自由机位</option></select></label>
   </div>
@@ -170,7 +171,7 @@ if(new URLSearchParams(location.search).get('catCoat')==='grey')
 <footer id="hud"><span id="summary">未开始</span> <span class="note"> · 拖动旋转 · 滚轮缩放 · 机位在左上面板切换</span></footer>
 
 <script src="src/three.min.js"></script>
-<script src="src/layout.js?v=ep01-r29-review"></script>
+<script src="src/layout.js?v=ep01-r54-portrait-option"></script>
 <script src="src/space.js?v=ep01-r16-physical"></script>
 <script src="src/state.js?v=ep01-r16-physical"></script>
 <script src="src/director-wrapper.js?v=ep01-r16-physical"></script>
@@ -227,10 +228,10 @@ if(new URLSearchParams(location.search).get('catCoat')==='grey')
 <script src="src/sofa-cloth10.js?v=ep01-r16-physical"></script>
 <script src="src/sofa-glass.js?v=ep01-r16-physical"></script>
 <script src="src/residence.js?v=ep01-r42-camera-safe"></script>
-<script src="src/photography.js?v=ep01-r53-idle-shadow-option"></script>
+<script src="src/photography.js?v=ep01-r54-idle-shadow-default"></script>
 <script src="src/graphics-quality.js?v=ep01-r26-startup"></script>
 <script src="src/render-diagnostic.js?v=ep01-r51-render-trace"></script>
-<script src="src/main.js?v=ep01-r53-startup-static-cat-option"></script>
+<script src="src/main.js?v=ep01-r54-namespace-visible-foot"></script>
 
 </body>
 </html>

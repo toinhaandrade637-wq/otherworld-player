@@ -36,7 +36,7 @@ assert.deepEqual(hierarchy(parsed.scene),hierarchy(owned));owned.traverse(o=>ass
 // Exact loader selection gate, from current integrated child source.
 const main=fs.readFileSync(path.join(base,'src/main.js'),'utf8'),ga=main.indexOf('  const catNamespaceParams='),gb=main.indexOf('  const loadRiggedCat=',ga);assert(ga>0&&gb>ga);
 const decide=new Function('location',main.slice(ga,gb)+'\nreturn catGlobalNamespace;');
-const gateCases=[['',false],['?catNamespace=global160',true],['?catNamespace=GLOBAL160',false],['?catNamespace=global160&catNamespace=global160',false],['?catNamespace=global160&catNamespace=legacy159',false],['?catNamespace=legacy159',false],['?catNamespace=',false],['?catnamespace=global160',false],['?catNamespace=global160%20',false],['?catNamespace=global160&renderProbe=1',true],['?catReview=head20e-local',false]];
+const gateCases=[['',true],['?catNamespace=global160',true],['?catNamespace=GLOBAL160',false],['?catNamespace=global160&catNamespace=global160',false],['?catNamespace=global160&catNamespace=legacy159',false],['?catNamespace=legacy159',false],['?catNamespace=',false],['?catnamespace=global160',true],['?catNamespace=global160%20',false],['?catNamespace=global160&renderProbe=1',true],['?catReview=head20e-local',true]];
 for(const [q,want] of gateCases)assert.equal(decide(new URL('https://example.invalid/'+q)),want);
 assert(main.includes('catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-rewrap-r52":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps"'));
 // Rejection cases: do not mutate the actual source parser graph.

@@ -766,8 +766,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 18120,
-    "sha256": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e"
+    "bytes": 18560,
+    "sha256": "af5c0e2ec914ba08150d3ca8ab4590d8bbff610159912586ed2fc2a483e753b6"
   },
   {
     "path": "src/live-camera.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 90316,
-    "sha256": "9bdbe2a0bcb072a4622d01a0aeedb3358969ce1819e75fec491401b2ff5d3929"
+    "bytes": 90849,
+    "sha256": "80decf9508affb11dd360e7a8fb7cdcd5a31df04d92084d89453ae8dff3fb450"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -821,8 +821,8 @@
   },
   {
     "path": "src/photography.js",
-    "bytes": 14561,
-    "sha256": "f3d3d1ee86b0a1d30fa8382ae7ab64eef6c50a0f685b68776c690b53a6c55e5b"
+    "bytes": 14674,
+    "sha256": "85db493d0413b84401fdae98984ba5082200e03de7b4af5a81dea8e1b396c07a"
   },
   {
     "path": "src/physical-optics.js",

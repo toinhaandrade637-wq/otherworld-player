@@ -5,7 +5,8 @@
 'use strict';
 function create(T,scene,renderer,camera,world,renderTrace) {
   const options=new URLSearchParams(location.search);
-  const skipIdleLocalShadow=options.get('idleLocalShadow')==='skip';
+  const idleShadowOptions=options.getAll('idleLocalShadow');
+  const skipIdleLocalShadow=idleShadowOptions.length===0||(idleShadowOptions.length===1&&idleShadowOptions[0]==='skip');
   // Isolate only the extra HDR/depth pass during startup diagnostics.
   const useDepth=renderer.capabilities.isWebGL2 && options.get('quality')!=='lite' && options.get('photoPass')!=='direct'
     && renderer.extensions.has('EXT_color_buffer_float');

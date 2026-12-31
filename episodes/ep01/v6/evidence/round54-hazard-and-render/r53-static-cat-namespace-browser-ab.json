@@ -1,0 +1,112 @@
+{
+  "gitCommit": "93f0f8cf4a9f2880a2c94bf7381f9306b1e4f74f",
+  "gitTree": "f8a101eeb3a805ce663b82af04a326956a9c0313",
+  "pagesWorkflow": {
+    "id": 52937406668,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "httpSha256": {
+    "index.html": "f46271ab95950e7b53e3d84b67e79d2386aac63a30094aa80839d560525e35db",
+    "scene-catalog.js": "f32e9a90f34cdeb669cfbba77efdd3f542131edf94a19d6539df5137248a7b5f",
+    "episodes/ep01/v6/index.html": "d3d82a442a78a908d3a303acf9dc7a41de17d70bc4f9239957598947ecf0bd9f",
+    "episodes/ep01/v6/src/world.js": "484a4150515b237f8e9df92b4feca1d066222da340a0f0c0e8d7788d60b5981c",
+    "episodes/ep01/v6/src/main.js": "9bdbe2a0bcb072a4622d01a0aeedb3358969ce1819e75fec491401b2ff5d3929",
+    "episodes/ep01/v6/src/photography.js": "f3d3d1ee86b0a1d30fa8382ae7ab64eef6c50a0f685b68776c690b53a6c55e5b",
+    "episodes/ep01/v6/src/vendor/rewrap-static-r46.js": "955a5bd6e109995d8dd28b623003eae013a6f97d0aedbc307acc63686a65afe2",
+    "episodes/ep01/v6/src/vendor/shortcoat-cat-global-static.js": "7855be5a993eba1e0a371e5b90289dd2aaa918cc5efdca26dfc903791bcccb98"
+  },
+  "controlled": {
+    "actualFirstFrameBoth": true,
+    "sameCanvasCSSPixels": [
+      1363,
+      936
+    ],
+    "sameQuality": "standard",
+    "probeOffBoth": true,
+    "protocol": "Existing native controls, same active camera ID and paused story time per shot, panel collapsed; no lighting controls changed. Actual real screenshots visually reviewed, no pixel equality or exact untraced numerical lens/pose/light readback."
+  },
+  "delivery": "Temporary QA browser tab closed, no public preview, no push/root changes.",
+  "status": "PASS_STATIC_SOURCE_VISUAL_EQUIVALENCE_WITH_EXISTING_CAMERA_DEFECT",
+  "urls": {
+    "A": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r53-20261231",
+    "B": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r53-20261231&catNamespace=global160"
+  },
+  "order": [
+    "B fresh QA tab",
+    "A second same tab"
+  ],
+  "shots": [
+    {
+      "camera": "dust",
+      "storyTimeUI": -21,
+      "clock": "未计时",
+      "sourceNear": 0.0004,
+      "sourceColdView": "Residence.cameraAt(0) with cold-review local light",
+      "AandB": "Visually same macro below the same striped tabby legs and white belly/paws; warm/cool fur mottling, dark bands, floor chess mat and surrounding furniture normal, no apparent new defects."
+    },
+    {
+      "camera": "cat_reach",
+      "storyTimeUI": -11.3,
+      "sourceReviewTime": -11.27,
+      "clock": "未计时",
+      "sourcePosition": [
+        -3.377,
+        0.207,
+        3.952
+      ],
+      "sourceTarget": [
+        -3.998,
+        0.14,
+        3.278
+      ],
+      "sourceFov": 29,
+      "sourceNear": 0.0005,
+      "AandB": "Visually same large fore/body/paw view with white feet, miniature actors, green mat, vacuum and sofa; no new shape, color or scale change. Static screenshot does not establish correct paw lift/contact."
+    },
+    {
+      "camera": "cat_portrait",
+      "storyTimeUI": 0,
+      "clock": "00:00",
+      "sourcePosition": [
+        0.854,
+        0.32,
+        1.814
+      ],
+      "sourceTarget": [
+        1.166,
+        0.257,
+        1.662
+      ],
+      "sourceFov": 30,
+      "sourceNear": 0.045,
+      "AandB": "Both images show same very close fur/triangle surface, camera inside/too close to model rather than a readable cat face. Existing bad fixed portrait camera, not introduced by B. Must correct camera separately and re-verify; no claim of face closeup acceptance."
+    },
+    {
+      "camera": "overview",
+      "storyTimeUI": 0,
+      "clock": "00:00",
+      "sourcePosition": [
+        0.25,
+        2.55,
+        4.2
+      ],
+      "sourceTarget": [
+        0,
+        0.55,
+        -1
+      ],
+      "sourceFov": 70,
+      "sourceNear": 0.045,
+      "AandB": "Visually same normal-lit entire room, cat at lower right beside chair, tan/black stripe coat and white paws, tail upright, no global blackout, material degradation or furniture displacement."
+    }
+  ],
+  "browserWarnings": "Both sequential page loads showed vendor three.module.min.js multiple instances warning (one each) and PMREM sigmaRadians .065 wanted 32 maximum 20 warning (two each). Existing other ES modules may still import Three; warning not eliminated in actual browser. No inference that blackout root cause is resolved.",
+  "recommendation": "On independent native exact render attributes/identity alias removal passing, local static renderer ownership compatibility may be adopted; no visual degradation observed. Do not claim new dynamic cat movement, all warning removal, or material/portrait/blackout fix. Known portrait camera blocked; separate fix needed.",
+  "notRun": [
+    "Dynamic cat gait/paw contact, actual full story/physical acceptance",
+    "Quantitative pixels or actual raw mesh/material values",
+    "Performance, load time, GL telemetry, blackout reproduction, warning root-cause",
+    "New portrait camera or face acceptance"
+  ]
+}

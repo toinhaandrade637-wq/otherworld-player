@@ -1,0 +1,22 @@
+{
+  "scope": "actual bundled r160 light state, mocked shadow predicate, default equals verified skip, no real GPU or FPS claim",
+  "sourceSHA": "85db493d0413b84401fdae98984ba5082200e03de7b4af5a81dea8e1b396c07a",
+  "results": [
+    {
+      "depth": false,
+      "baselineUpdates": 8,
+      "candidateUpdates": 4,
+      "guardedRequests": 4,
+      "actualR160LightStateEqual": true,
+      "scope": "native actual Three light state + mocked renderer shadow predicate, no GPU/perf claim"
+    },
+    {
+      "depth": true,
+      "baselineUpdates": 8,
+      "candidateUpdates": 4,
+      "guardedRequests": 4,
+      "actualR160LightStateEqual": true,
+      "scope": "native actual Three light state + mocked renderer shadow predicate, no GPU/perf claim"
+    }
+  ]
+}

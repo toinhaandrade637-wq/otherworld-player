@@ -1,0 +1,46 @@
+{
+  "scope": "Actual candidate loader/GLTFLoader object and texture graph, actual integrated world/stage native construction; decoded bitmap dimensions/digests stubbed, no WebGL/pixel proof.",
+  "resourceHashes": {
+    "src/main.js": "80decf9508affb11dd360e7a8fb7cdcd5a31df04d92084d89453ae8dff3fb450",
+    "src/vendor/shortcoat-cat-global-static.js": "7855be5a993eba1e0a371e5b90289dd2aaa918cc5efdca26dfc903791bcccb98",
+    "src/vendor/rewrap-static-r46.js": "955a5bd6e109995d8dd28b623003eae013a6f97d0aedbc307acc63686a65afe2",
+    "index.html": "471eb9d66b7420e199f061e67083819360e8a649d55fb18328b8bea72ec70e30"
+  },
+  "runtime": "160",
+  "vendor": "159",
+  "allAliasCounts": {
+    "objects": 0,
+    "geometries": 0,
+    "materials": 0,
+    "textures": 0,
+    "sources": 0,
+    "skeletons": 0
+  },
+  "sourceImages": [
+    {
+      "width": 1024,
+      "height": 1024,
+      "sha256": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+      "bytes": 283962,
+      "options": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    },
+    {
+      "width": 1024,
+      "height": 1024,
+      "sha256": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+      "bytes": 21197,
+      "options": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    }
+  ],
+  "catGeometryCounts": {
+    "position": 212806,
+    "normal": 212806,
+    "uv": 212806
+  }
+}

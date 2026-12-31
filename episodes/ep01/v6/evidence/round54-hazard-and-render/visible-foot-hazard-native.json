@@ -1,0 +1,262 @@
+{
+  "scope": "actual native stage geometry, canvas pixel and cat host stubs; rigid pose translation near actual belt and actual FirstLive.afterRender guard; no browser movement or full acceptance",
+  "controls": [
+    {
+      "id": "aye",
+      "t": 50,
+      "yaw": 5.890486225480863,
+      "values": [
+        {
+          "trial": "crossing",
+          "fix": {
+            "side": "L",
+            "point": [
+              -5.874863632878264,
+              1.065906885417302
+            ],
+            "clearance": -0.0001363671217363971,
+            "soleY": 0
+          },
+          "truth": {
+            "side": "L",
+            "point": [
+              -5.874863632878264,
+              1.065906885417302
+            ],
+            "clearance": -0.0001363671217363971,
+            "soleY": 0,
+            "name": "aye/L sandal"
+          }
+        },
+        {
+          "trial": "clear",
+          "fix": null,
+          "truth": null
+        },
+        {
+          "trial": "deepCross",
+          "fix": {
+            "side": "L",
+            "point": [
+              -5.865863632878264,
+              1.065906885417302
+            ],
+            "clearance": -0.009136367121736738,
+            "soleY": 0
+          },
+          "truth": {
+            "side": "L",
+            "point": [
+              -5.865863632878264,
+              1.065906885417302
+            ],
+            "clearance": -0.009136367121736738,
+            "soleY": 0,
+            "name": "aye/L sandal"
+          }
+        },
+        {
+          "trial": "raised",
+          "fix": null,
+          "truth": null
+        }
+      ]
+    },
+    {
+      "id": "cheng",
+      "t": 1310,
+      "yaw": 5.105088062083414,
+      "values": [
+        {
+          "trial": "crossing",
+          "fix": {
+            "side": "R",
+            "point": [
+              -5.874901990647351,
+              1.0666667441018727
+            ],
+            "clearance": -0.00009800935264916988,
+            "soleY": 0.0008323863290927625
+          },
+          "truth": {
+            "side": "R",
+            "point": [
+              -5.874901990647351,
+              1.0666667441018727
+            ],
+            "clearance": -0.00009800935264916988,
+            "soleY": 0.0008323863290927625,
+            "name": ""
+          }
+        },
+        {
+          "trial": "clear",
+          "fix": null,
+          "truth": null
+        },
+        {
+          "trial": "deepCross",
+          "fix": {
+            "side": "R",
+            "point": [
+              -5.865901990647351,
+              1.0666667441018727
+            ],
+            "clearance": -0.009098009352649511,
+            "soleY": 0.0008323863290927625
+          },
+          "truth": {
+            "side": "R",
+            "point": [
+              -5.865901990647351,
+              1.0666667441018727
+            ],
+            "clearance": -0.009098009352649511,
+            "soleY": 0.0008323863290927625,
+            "name": ""
+          }
+        },
+        {
+          "trial": "raised",
+          "fix": null,
+          "truth": null
+        }
+      ]
+    },
+    {
+      "id": "ji",
+      "t": 1310,
+      "yaw": 4.71238898038469,
+      "values": [
+        {
+          "trial": "crossing",
+          "fix": {
+            "side": "R",
+            "point": [
+              -5.867922703709011,
+              1.0668851331357356
+            ],
+            "clearance": -0.007077296290989216,
+            "soleY": 0.000009015376593789811
+          },
+          "truth": {
+            "side": "R",
+            "point": [
+              -5.867922703709011,
+              1.0668851331357356
+            ],
+            "clearance": -0.007077296290989216,
+            "soleY": 0.000009015376593789811,
+            "name": "ji/R shoe"
+          }
+        },
+        {
+          "trial": "clear",
+          "fix": null,
+          "truth": null
+        },
+        {
+          "trial": "deepCross",
+          "fix": {
+            "side": "R",
+            "point": [
+              -5.858922703709011,
+              1.0668851331357356
+            ],
+            "clearance": -0.016077296290989557,
+            "soleY": 0.000009015376593789811
+          },
+          "truth": {
+            "side": "R",
+            "point": [
+              -5.858922703709011,
+              1.0668851331357356
+            ],
+            "clearance": -0.016077296290989557,
+            "soleY": 0.000009015376593789811,
+            "name": "ji/R shoe"
+          }
+        },
+        {
+          "trial": "raised",
+          "fix": null,
+          "truth": null
+        }
+      ]
+    }
+  ],
+  "stateControls": [
+    {
+      "id": "aye",
+      "trial": "crossing",
+      "out": true,
+      "eligible": false,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "aye",
+      "trial": "clear",
+      "out": false,
+      "eligible": true,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "aye",
+      "trial": "raised",
+      "out": false,
+      "eligible": true,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "cheng",
+      "trial": "crossing",
+      "out": true,
+      "eligible": false,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "cheng",
+      "trial": "clear",
+      "out": false,
+      "eligible": true,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "cheng",
+      "trial": "raised",
+      "out": false,
+      "eligible": true,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "ji",
+      "trial": "crossing",
+      "out": true,
+      "eligible": false,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "ji",
+      "trial": "clear",
+      "out": false,
+      "eligible": true,
+      "clockUnchanged": true,
+      "chips": 0
+    },
+    {
+      "id": "ji",
+      "trial": "raised",
+      "out": false,
+      "eligible": true,
+      "clockUnchanged": true,
+      "chips": 0
+    }
+  ]
+}
