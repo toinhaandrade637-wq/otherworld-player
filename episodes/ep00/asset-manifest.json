@@ -9,26 +9,17 @@
   "gate": "-Z",
   "dependencies": [
     {
-      "path": "../../assets/props/vendor/three-r170/",
       "license": "MIT",
       "name": "Three.js r170"
     },
     {
-      "path": "../../assets/props/bagua-red/part-00{0..3}.bin",
       "name": "公共道具 Bagua_Red.glb（点选时加载）",
       "sha256": "638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c"
     },
     {
-      "path": "../../assets/brand/the-human-game.svg",
       "name": "人间乐园 · THE HUMAN GAME，项目方提供的展示标志",
       "bytes": 44091,
       "sha256": "af6078fc7162620b59517a8002735474ab06422c7bab9692b1f519503bac9ab3"
-    },
-    {
-      "path": "../../tools/test_ep00_isolation.html",
-      "name": "万界载入与释放复测",
-      "bytes": 3160,
-      "sha256": "553bb7fb0b96a558b355b59a12a612ec2964665886f0c88b299ded78a9b689ee"
     }
   ],
   "stills": [
@@ -219,8 +210,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 25175,
-      "sha256": "2ba4c15c5e8d2907304f5aa5e97b22806da00c94ed32b35fd07541526412e0ff",
+      "bytes": 25149,
+      "sha256": "6c7d3870b3171e13ef066b2935f3350a24b3f2cc8ebef971dc9d2e03f59bb744",
       "kind": "使用与空间说明"
     },
     {
@@ -249,8 +240,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 10820,
-      "sha256": "872f763746f86db04292b8bc49deb6651ee89abacf725d703d1704223dba0042",
+      "bytes": 10822,
+      "sha256": "c06485c83506bb4c5488a6731923f1382dc24a57ae943d80559046acae132047",
       "kind": "路线复测"
     },
     {
@@ -291,8 +282,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8786,
-      "sha256": "ea2d474996616a44fe712fd845f2238acdf7c09e287b299bbf6cdbf8d035fb8f",
+      "bytes": 10169,
+      "sha256": "5756676f07856ea23db57e1a9390698106411d94d10cf16e9b1aabb0f32b0143",
       "kind": "运行入口"
     },
     {
@@ -309,8 +300,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 37241,
-      "sha256": "99462034937cf0bc188d11514778698e409b5851b14a1b99c668306ac53de394",
+      "bytes": 37689,
+      "sha256": "3795af329a710c3f6c59405c8b96173dc870e0d0d7506fc5d7d1467fa0a07f1e",
       "kind": "场景源码"
     },
     {

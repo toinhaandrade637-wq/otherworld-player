@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16110f"><title>万界骰庭 · 人间乐园</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r11","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
+<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r11.1","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r11">
+<link rel="modulepreload" href="./main.js?v=r11.1">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
@@ -13,10 +13,18 @@
      authoritative, including revisions. Keep optional prop loaders on demand. -->
 <script>
 {
+ const shot=new URLSearchParams(location.search).get('shot');
+ const overhead=shot==='cAtlas'||shot==='cZenith';
+ if(overhead&&top===self){
+  const image=document.createElement('link');
+  image.rel='preload';image.as='image';image.href='stills/'+shot+'.webp?v=r11';
+  document.head.append(image);
+ }
  const imports=JSON.parse(document.querySelector('script[type=importmap]').textContent).imports;
  const lib=new URL('.',new URL(imports.three,document.baseURI));
  const extra=['controls/OrbitControls.js','utils/BufferGeometryUtils.js','environments/RoomEnvironment.js'];
  const urls=Object.keys(imports).filter(k=>k!=='three'&&k!=='./main.js').map(k=>imports[k]);
+ if(overhead)urls.unshift('./atlas.js?v=r11');
  for(const href of [...extra.map(k=>new URL(k,lib)),...urls]){
   const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)
  }
@@ -27,6 +35,10 @@
 #view{width:100%;height:100%;display:block;touch-action:none;outline:0}button,select,input{font:inherit;accent-color:#f4c88c;color:inherit;cursor:pointer}
 button,select,.panel{background:#180f0de8;border:1px solid #ffe3b04a;border-radius:9px;padding:7px 12px}button:hover,button:focus-visible,select:hover{background:#583922}button[aria-pressed=true]{background:#deb77c;color:#331e12}
 [hidden]{display:none!important}#load,#note{position:fixed;top:49%;left:50%;transform:translate(-50%,-50%);padding:16px 22px;letter-spacing:2px;text-align:center;max-width:92vw}
+#load.survey{inset:0;transform:none;max-width:none;padding:0;display:grid;place-items:center;background:#0b0909}
+#load.survey img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:.84}
+#load.survey.zenith img{height:min(100vh,129.0323vw);width:auto;max-width:none}
+#introStatus{position:absolute;bottom:8vh;width:max-content;max-width:95vw;background:#130d0aed;border:1px solid #dfbd8352;border-radius:12px;padding:12px 18px;font-size:14px;letter-spacing:1px}
 #note{top:23%;pointer-events:none;font-size:13px}
 header{display:flex;position:fixed;top:14px;left:16px;right:16px;align-items:center;gap:8px;flex-wrap:wrap}
 .game-mark{width:clamp(90px,11vw,132px);height:auto;filter:drop-shadow(0 2px 4px #0009)}
@@ -88,8 +100,16 @@ header button{white-space:nowrap}
 if(self!==top)document.body.classList.add('embed');
 else {
  document.getElementById('menu').insertAdjacentHTML('afterbegin','<img class="game-mark" src="../../assets/brand/the-human-game.svg" width="132" height="59" alt="人间乐园 · THE HUMAN GAME">');
- document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r11)';
+ const shot=new URLSearchParams(location.search).get('shot');
+ if(shot==='cAtlas'||shot==='cZenith'){
+  const overlay=document.getElementById('load'),poster=new Image(),label=document.createElement('span');
+  overlay.className='survey'+(shot==='cZenith'?' zenith':'');
+  poster.src='stills/'+shot+'.webp?v=r11';
+  poster.alt=shot==='cZenith'?'圆庭俯视预览':'三域全景预览';
+  label.id='introStatus';label.setAttribute('role','status');label.textContent='静态预览 · 正在准备三门庭';
+  overlay.replaceChildren(poster,label);
+ }else document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r11)';
 }
 const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top!==self)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
-import('./main.js?v=r11').catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r11.1').catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

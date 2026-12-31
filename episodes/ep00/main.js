@@ -97,18 +97,21 @@ function lensLimits(top){
 }
 async function loadSurvey(id,seq){
  const live=()=>seq===request&&!disposed;
- notify('正在准备俯视机位…',15000);
+ const intro=!isReady&&$('introStatus');
+ if(!intro)notify('正在准备俯视机位…',15000);
  try{
   const lib=await import('./atlas.js?v=r11');
   if(!live())return false;
   section??=lib.createSection(K,renderer,scene,camera,batch,hall);
   for(const wing of wings){
    if(rooms[wing].root)continue;
+   if(intro)intro.textContent='静态预览 · 正在准备'+labels[wing];
    await new Promise(r=>requestAnimationFrame(r));
    if(!live())return false;
    ensureRoom(wing);
   }
   if(!live())return false;
+  if(intro)intro.textContent='静态预览 · 正在绘制俯视画面';
   $('note').hidden=true;
   return show(id)
  }catch(e){
@@ -675,17 +678,22 @@ if(top===self){
  $('action').onchange=e=>{const k=e.target.value;if(k.startsWith('slots'))invoke('space:slots',+k.at(-1));else if(k)invoke(k);e.target.value=''};
  $('shot').onchange=e=>show(e.target.value);$('route').onchange=e=>{if(e.target.value==='crane')playCrane();else if(e.target.value!=='')start(+e.target.value)};
 }
-await waitForArt;
+// Build the wings while the four door maps are decoding on direct survey entry.
+const surveyEntry=['cZenith','cAtlas'].includes(params.get('shot'));
+if(!surveyEntry)await waitForArt;
 checkOpen();
 const firstDraw=performance.now();
 startup.images=Math.round(firstDraw)-startup.build-startup.device-startup.modules;
 layout();
 const preview=params.get('shot')==='cAtlas'&&params.has('crane');
 (await (preview?playCrane():show(params.get('shot')||'court')))||show('court');
+if(surveyEntry)await waitForArt;
 checkOpen();render();
 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 checkOpen();
 startup.draw=Math.round(performance.now()-firstDraw);
-$('load').hidden=true;$('menu').hidden=top!==self;isReady=true;
+$('load').hidden=true;
+if($('introStatus'))$('load').replaceChildren();
+$('menu').hidden=top!==self;isReady=true;
 if(top!==self)parent.postMessage({type:'ep00-ready'},location.origin);
 queueFrame();
