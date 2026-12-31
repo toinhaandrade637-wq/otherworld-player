@@ -34,10 +34,13 @@ export function performer(id=0,world=0){
  // The previous compensation enlarged every skull against the torso and made
  // the neutral characters read as oversized heads. Keep the authored facial
  // landmarks intact while restoring an adult head-to-shoulder proportion.
- const headGain=[.86,.89,.88,.87,.88,.87,.82,.86][id]??.88
+ // The facial plate was still reading as an oversized doll head in the
+ // close profile view. Keep the shoulder and neck measurements fixed while
+ // bringing the skull back to an adult head-to-shoulder ratio.
+ const headGain=[.76,.80,.79,.77,.79,.77,.72,.76][id]??.78
  rig.head.scale.x*=headGain
- rig.head.scale.y*=.94
- rig.head.scale.z*=.95
+ rig.head.scale.y*=.91
+ rig.head.scale.z*=.92
  rig.head.position.y-=.004
  const eyes=id===0?linFace(c,rig.head):addFace(c,rig.head)
  fitSamples(rig.head.getObjectByName('面部 • 骨相').material.map,id)
