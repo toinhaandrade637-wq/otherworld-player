@@ -132,16 +132,20 @@ export function fairSkin(geometry,id,cols,rows,scale,my){
    const n=j*(cols+1)+i,o=n*3,x=xyz[o],d=-xyz[o+1],z=xyz[o+2],a=abs(x)
    // Ease the turn from the angle of the jaw to the anterior pad.
    // Use actual lateral vertex distance rather than a flat jaw plane.
-   if(d>34&&a>16&&d<102){
+   if(d>34&&a>16&&d<114){
     const t=d/scale
+    // Keep the cheek fairing continuous where it returns into the ear and
+    // submental plane. The previous d<102 clamp ended on one vertex row and
+    // left a visible normal ring in a strict side plate.
+    const fairFade=smooth((114-d)/12)
     const under=smooth((54-z)/44)*smooth((t-43)/22)
     const ang=bell((t-76.5)/14.7)
     const support=bell((t-90)/16.5)
     const narrow=[.87,2.41,2.39,1.87,1.45,1.01,1.25,1.36][id]
-    const volume=under*ang*narrow+ang*smooth((a-18)/36)*.45
-    const lift=under*ang*1.65
+    const volume=(under*ang*narrow+ang*smooth((a-18)/36)*.45)*fairFade
+    const lift=under*ang*1.65*fairFade
     p.setX(n,x-Math.sign(x)*volume*smooth((a-12)/22))
-    p.setY(n,-d+lift-.60*support*smooth((a-19)/22)*bell((z-32)/24))
+    p.setY(n,-d+lift-.60*support*fairFade*smooth((a-19)/22)*bell((z-32)/24))
    }
    if(z<51||a>41||d<24||d>-my*scale+drop+10)continue
    const mask=smooth((a-4)/11)*smooth((42-a)/14)
