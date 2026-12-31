@@ -79,7 +79,7 @@ function patch(parent,name,mat,n,m,fn,flip=false){
   ix.push(k,k+1,l,l,k+1,l+1)
  }
  if(flip)ix.reverse()
- if(mat.map){
+ if(mat.map||mat.bumpMap||mat.roughnessMap){
   const uv=new T.BufferAttribute(new Float32Array(2*pos.count),2);g.setAttribute('uv',uv)
  }
  g.setAttribute('position',pos);g.setAttribute('color',rgb);g.setIndex(ix)
@@ -145,7 +145,7 @@ export function addFace(c,head){
  })
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
- skinMat.map=tintMap(i)
+ skinMat.map=i===6?null:tintMap(i)
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
  let state=98731+i
  for(let k=0;k<size*size;k++){
