@@ -25,94 +25,344 @@
     "sha256": "72a10710520e08f23075c798f6b3764bac3526d69a3f885636fcab3eed23b3dc"
   },
   {
-    "path": "assets/models/cat-short-hair-v37-manifest.json",
-    "bytes": 4763,
-    "sha256": "309202c0c3fe6c082ee52f3a9c1e23cf2349e8811e00819d242a66ddb072a2bb"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part00",
-    "bytes": 740000,
-    "sha256": "bc5c03a335dea58a3f08949024487154f616cf24f233a9efcefc53a65cf5d60d"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part01",
-    "bytes": 740000,
-    "sha256": "e5155116afbfffed47f424962400191ea75627bc2c3995bc19cb2de1fddbf02a"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part02",
-    "bytes": 740000,
-    "sha256": "b44dce39d77ab68110d98556abc3ba1eb13a5fb0e436271840eb09a6c1cf2556"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part03",
-    "bytes": 740000,
-    "sha256": "d01da4b33ff2347a6effbcba1f5ef5ba3a9acf91bfd1b7dad25a1a8fe2dc2eb3"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part04",
-    "bytes": 740000,
-    "sha256": "095d6c9104c65173632003046713ddabaad048cc6061f9ee802b843c0f36ddf6"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part05",
-    "bytes": 740000,
-    "sha256": "a1091c1750d256853ec60b3156a164cac8e29bef9f1ebcae46ac7277cbe90adb"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part06",
-    "bytes": 740000,
-    "sha256": "4dc3ec7d5a061b480e4015e7098141d7235db334ba3e605a91fe0cd224e46159"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part07",
-    "bytes": 740000,
-    "sha256": "e17841bfb7fb9e70c507c7e8fe55f9279bcda7f00d5c49d83fbe5d5f29c77456"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part08",
-    "bytes": 740000,
-    "sha256": "1315d941174d23127c3b0c61b9742c974bbc8fa076fc18fb2216dd08c6e9bbd4"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part09",
-    "bytes": 740000,
-    "sha256": "6ef3ba53f77f78d9fdbcb154f6c434021a57f6f6d7096105e029e37ffe3848aa"
-  },
-  {
-    "path": "assets/models/cat-short-hair-v37.glb.gz.part10",
-    "bytes": 376936,
-    "sha256": "324b99e07dd89da2f78dd3d79c155888721eb7912a979736fd8cc4ba0c6656d8"
-  },
-  {
-    "path": "assets/models/cat-shortcoat-delta-manifest.json",
-    "bytes": 1577,
-    "sha256": "0fa051fc7f761eee33ff12ca206d47c335ab38c61ae2dc3d0eabfe19f29b8cd2"
-  },
-  {
-    "path": "assets/models/cat-shortcoat-delta.gz.part00",
-    "bytes": 740000,
-    "sha256": "d60ae8ea481e5ba94a6076bb8097faa1ec593eee8b2376804241aeb408fb1c02"
-  },
-  {
-    "path": "assets/models/cat-shortcoat-delta.gz.part01",
-    "bytes": 740000,
-    "sha256": "6f5c9c4a1858bde8813c8b0d69ed8fa950f7b70c0c2d784807308ed505162233"
-  },
-  {
-    "path": "assets/models/cat-shortcoat-delta.gz.part02",
-    "bytes": 740000,
-    "sha256": "db0477eb6691eb3314c374c77b2f7059f584ada9b6f270491c39b8e53555ef5b"
-  },
-  {
-    "path": "assets/models/cat-shortcoat-delta.gz.part03",
-    "bytes": 237972,
-    "sha256": "e4f4fe0a1a45747cc921116935ff818194f8bb992c85363d98fdd4c9af67f6cb"
-  },
-  {
     "path": "assets/models/desk-details.js",
     "bytes": 266785,
     "sha256": "26955cd6a57a9e0a838b5ce9dc8eceeaa6e0e21765439f9531d8d4e978b9c845"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk00",
+    "bytes": 180000,
+    "sha256": "ae8d8f0f75866069d722ce48491c90a5c424dd7d67006d9828b599e492a0d816"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk01",
+    "bytes": 180000,
+    "sha256": "65db977a7877842d0bb77067d01d5e31403e2f60cecd5a3968f84658b15eb6e6"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk02",
+    "bytes": 180000,
+    "sha256": "f6bf998d1c9773d629f504d2ea8756f52bdeaccb581fdbff9ce5f310a503ab1b"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk03",
+    "bytes": 180000,
+    "sha256": "1db4bb30385c89fcd7071e342b9513687b0af15a12bc48c69a9f5caebe7d4093"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk04",
+    "bytes": 180000,
+    "sha256": "466e285d1828fddf761befa5530490d55f6a9d666e00f52597fe5430e4406ca2"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk05",
+    "bytes": 180000,
+    "sha256": "6e3c40d1aeb693e7a6e0769caeeb5f44ac0c747ab50707b221976bd310c68bce"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk06",
+    "bytes": 180000,
+    "sha256": "00344ded6486a8d9bf93bd2a8456e9862d8a4adfe88e89c93e6016fa43297b68"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk07",
+    "bytes": 180000,
+    "sha256": "00cd274370db073eea65f493eac0f81cea15d9ea36db402f627c9ec0775c0ff8"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk08",
+    "bytes": 180000,
+    "sha256": "eaaee7cc26ba324b476da42c55af42a2e7b8377a009de1dcd58b67450912dbdc"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk09",
+    "bytes": 180000,
+    "sha256": "f11dfc866c6d3c176f8da1786506965a7fbdd1801569d72994b5704c57d6c1b0"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk10",
+    "bytes": 180000,
+    "sha256": "482a1bc2b7ae467afec7890f8c1cd4c3c51c323621b016e965be90bc734c0330"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk11",
+    "bytes": 180000,
+    "sha256": "2d5d2c50e26f8401841748a641e0c9b620ac15bb118a6fc661fb5e634cf520f4"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk12",
+    "bytes": 180000,
+    "sha256": "05b19ddbf4c80fb23f916ccd0404c6b2ce9e6848295c948b2906479f3b867dd4"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk13",
+    "bytes": 180000,
+    "sha256": "1716afa62a979de5460f1dab21bfd3cec470a5ae81f8dd874bdbbe42752bfc00"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk14",
+    "bytes": 180000,
+    "sha256": "3d73baa41c355e042ce63bceaf06d1ed1c95a04ddf1d6a23602ef6988b62b019"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk15",
+    "bytes": 180000,
+    "sha256": "f34b0e479bb215930b996d889efda06a7e9610f3848fd28b03db888b57964344"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk16",
+    "bytes": 180000,
+    "sha256": "501ce5d8a88fd34fdd5c4f9c5f24c26dae01d6e900d2e118bd6ecfe956ecfa2e"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk17",
+    "bytes": 180000,
+    "sha256": "129f53cf8c186d6de8a9b99d3daeeafef4979094ce4b389d1b1bd16120f7ca43"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk18",
+    "bytes": 180000,
+    "sha256": "dc2eae386c242ee2d927f1e7245e87c20bd41bfe78b68cc35d10fb35d5507908"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk19",
+    "bytes": 180000,
+    "sha256": "6c32c3211d3e65e4d6d44fa2098edc46d7bcc6fb05240a168108e4d439de4df0"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk20",
+    "bytes": 180000,
+    "sha256": "8bf66ffa9b32191b3c046c5bf499e12156708a11f738834d18fe829a034817fe"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk21",
+    "bytes": 180000,
+    "sha256": "07891d1a30f26e2e352374247341938810da4c68b9d7c937f57cf80f88a4f364"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk22",
+    "bytes": 180000,
+    "sha256": "540d453f928efb171b14aca5b404707eccbf28aff5581a65d11f9af8182c4d42"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk23",
+    "bytes": 180000,
+    "sha256": "cb4f37069643e4931b146b6a4f82795d8c6f39cbb6faf37877a1b5388c69dad0"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk24",
+    "bytes": 180000,
+    "sha256": "2dce515b2211706d4a3c35fde25ae11fef54b00fdc74f39f02ff22c99cdca8e1"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk25",
+    "bytes": 180000,
+    "sha256": "a903abccbbbf70880fbf09927d87bdd3988b5787c55e689a1cb4c717d05cfc1c"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk26",
+    "bytes": 180000,
+    "sha256": "be4527801545d24976358f1ea6fc3aa4bad2869a5de4c8eeda41b8b043534fd8"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk27",
+    "bytes": 180000,
+    "sha256": "364c274fee4847f290e5806fe9338b6fa793e5ca782cea385c564d4f12491b5e"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk28",
+    "bytes": 180000,
+    "sha256": "f52e0c346106d5764b452fa577d5ca5492e914a15f68cd567c53ad0f00145a59"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk29",
+    "bytes": 180000,
+    "sha256": "081591b9385943bc96acbdd85cd4f0eb6933f657f4de5467571bb82d988156e8"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk30",
+    "bytes": 180000,
+    "sha256": "3be229fd2c4284e09ab8badac4c93462d6eab44e32f179d8356b364754c14613"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk31",
+    "bytes": 180000,
+    "sha256": "b37790c146d907ee1eed8fa1f99c4d286be211b63ecd8a302ce68985259d1ce0"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk32",
+    "bytes": 180000,
+    "sha256": "999717191ad08811bb165701b8aaa1cffe6d01222cd1c757d219961870211372"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk33",
+    "bytes": 180000,
+    "sha256": "fc3a52cf588ca4ba93688bf109f347b37210f04b8829debe3228ff0e89a022ba"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk34",
+    "bytes": 180000,
+    "sha256": "6edf3736dddc8211bd765127795f8acd063b0b43408026622d9d5cf68568b766"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk35",
+    "bytes": 180000,
+    "sha256": "9b458a28ce490e649abe2a681a298cb3fe35fdf90c15274fdec013c7db8ac481"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk36",
+    "bytes": 180000,
+    "sha256": "df6b5a62ef9bf4d0b1f590f3d6ffef2e26f746749bbe56d352cadbddfe7ff32e"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk37",
+    "bytes": 180000,
+    "sha256": "0d31c162259ab8a673df23bce2e18ec0e2d6c0fd797d8d86e27f68ef9bd77e15"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk38",
+    "bytes": 180000,
+    "sha256": "374aeb95b447ac81aff4819f289b8a947431817231333df1554c9eb203e28cce"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk39",
+    "bytes": 180000,
+    "sha256": "86b6c02bf0112e15e3ddf12b79858b09e09dcdd51749299e1d26ee44e3a569a7"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk40",
+    "bytes": 180000,
+    "sha256": "db96c8f7ecf7d29ba7c5ff5ee85e8c33c0a8c9f11b5a3de1063bc7d685c603b1"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk41",
+    "bytes": 180000,
+    "sha256": "93243b85e70299e4a931ff1304ed05021452af3bc0c9dfa426dfa5720c5a1c9e"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk42",
+    "bytes": 180000,
+    "sha256": "bdc6bbdbd0b30e09f9be7b8c0dda842f9539981eb921eba3ff96e6ff9440d316"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk43",
+    "bytes": 180000,
+    "sha256": "c77b42f7031557cbc51c08f5d18b49f333419891ff96d2bc4a56aa69662a4c83"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk44",
+    "bytes": 180000,
+    "sha256": "6c110a0effaa09ec869dc0641cecb9f86e031228a8f5a257040ef6c7cba1f313"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk45",
+    "bytes": 180000,
+    "sha256": "4d243063e919f3905d51d877c232cce49dec7685d51e75bfde245f88f85670e6"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk46",
+    "bytes": 180000,
+    "sha256": "e4d9abb977e5ef5c16c0a8d634f6e9749b84d3cfedada2157fcf4b05968051ad"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk47",
+    "bytes": 180000,
+    "sha256": "a953817e5e2e66bf9dae3da0d4ccdf8c90e92df95e5074218ab3c353da0c34d3"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk48",
+    "bytes": 180000,
+    "sha256": "6b2d26aa2a5a1cd487b29c4100d2f5f7cdf4e2e6075e16a623b407cb12072ed4"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk49",
+    "bytes": 180000,
+    "sha256": "b7dda3cc33f95f48dafb411d4c628ebc742567e53184e7d0653123a4c9213355"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk50",
+    "bytes": 180000,
+    "sha256": "02e9ea25bd557ad3df332f97e00d5935d2972d015b224b6b66731eed19361de9"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk51",
+    "bytes": 180000,
+    "sha256": "6645441e9cab46d2e100558296d577eea58c829aa03bd0223aafa4275cfa9a39"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk52",
+    "bytes": 180000,
+    "sha256": "ae1d39af968efe3fc3986bc18bc55fe09aea424af68f6612070ecf13f3f284ae"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk53",
+    "bytes": 180000,
+    "sha256": "5649e87f305bcd3a510583168dac1b4e0287bf9c474ec82ecb664abf403e9248"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk54",
+    "bytes": 180000,
+    "sha256": "d5fef43faae9f72cc223815052e59b3cbd427a74a0a607750dead456a5cf97b9"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk55",
+    "bytes": 180000,
+    "sha256": "5fb836daf21cc57c775137a7c2139b8b704784f5f0489a41e011f14b8e185372"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk56",
+    "bytes": 180000,
+    "sha256": "63ea84d678566304ca889163fc6b9afd4b626a8977becaebd09aa8be616c4c1c"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk57",
+    "bytes": 180000,
+    "sha256": "cf9e3303b07d58a2b6102f331d99a6e42bf8beea14efcc3060b30c9edd14edc6"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk58",
+    "bytes": 180000,
+    "sha256": "c75de78f570584d5b440d5daec594a8c35f15d4a09612d6d672ba69555496001"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk59",
+    "bytes": 180000,
+    "sha256": "37cf07b8317f9bcaa66fc3cc74e00fce7ccff0e3de3adf2543994d3378590cfe"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk60",
+    "bytes": 180000,
+    "sha256": "9fabf0da596643c924ba62482e99059e35fb2d0236d62bcfda3e1e34a1ab311e"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk61",
+    "bytes": 180000,
+    "sha256": "2ab85cd49b303ef73b590b85b05096e3d501b7539f7434b385bc63400522f0b3"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk62",
+    "bytes": 180000,
+    "sha256": "2b421380e5feebf86877ba391f3b0aa9935bfca860427e684db11968e0329d0b"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk63",
+    "bytes": 180000,
+    "sha256": "271c45c258d3cfa8010fc947cdcfb4477390785aa29c6410b6b5b055bd7927b9"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk64",
+    "bytes": 180000,
+    "sha256": "1d4d8276220c40eb79eb5efb9402aff0544844defc6d9a5b872451645af90d62"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.glb.chunk65",
+    "bytes": 6732,
+    "sha256": "25274fd1632494f807d01ef1f6c37731acc38eb550c1cc2ee3e15e70c34a6d55"
+  },
+  {
+    "path": "assets/models/grab3d-cat-light.parts.json",
+    "bytes": 11228,
+    "sha256": "374e2c66488773d690c80480c7180fdf98a813936762107595f66d0ed8fd7368"
   },
   {
     "path": "assets/models/m4.jpg",
@@ -420,16 +670,6 @@
     "sha256": "95dc9c05f29f36c039aa7f77e45d70052686a0b73d09c92e430b2a1780aeb477"
   },
   {
-    "path": "licenses/CAT-V37-DERIVED-FILELIST.json",
-    "bytes": 2938,
-    "sha256": "9ff662a5e0cd34223f4cc7299ad874473250a7e76ccfa2473e06582e283fa40f"
-  },
-  {
-    "path": "licenses/CAT-V37-PROVENANCE.md",
-    "bytes": 3328,
-    "sha256": "a062cc214193b1c0588d9d301e9d33454a2af0dc647cc9da9a09eeffc56d90b8"
-  },
-  {
     "path": "licenses/Three-MIT.txt",
     "bytes": 1081,
     "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
@@ -443,16 +683,6 @@
     "path": "src/actor-realism.js",
     "bytes": 16581,
     "sha256": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877"
-  },
-  {
-    "path": "src/cat-tabby-grade.js",
-    "bytes": 15541,
-    "sha256": "12066040b5ade001c9f2c9b0e14b7200fc6b8854cb745ff1b3dbff590644447c"
-  },
-  {
-    "path": "src/cat.js",
-    "bytes": 8561,
-    "sha256": "a256ae57dc0aa03efcbb83049c352d9adfba03a31b389298eba5ab8fa9b871a0"
   },
   {
     "path": "src/director-assist-belt.js",
@@ -546,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 92192,
-    "sha256": "ce34031cb9795d08f48f5c234ebe14ff507a5ca6cebf1ac3be90be8ae2b37958"
+    "bytes": 88506,
+    "sha256": "f44e551637d5af76675181f2960ca90f133f4e48989ce0911a7ac96cfd98647c"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -576,8 +806,8 @@
   },
   {
     "path": "src/observer-cat-space.js",
-    "bytes": 19758,
-    "sha256": "00fcdb9bf031232bd3a3fb149508bfe9d5eaf416eb3ce6dc41f791f305e6f9a2"
+    "bytes": 20348,
+    "sha256": "530544479fb73e4161dc25d8ccc5d230c5edceb5c5187cd657640b93f03b142d"
   },
   {
     "path": "src/paw-contact.js",
@@ -626,8 +856,8 @@
   },
   {
     "path": "src/residence.js",
-    "bytes": 14614,
-    "sha256": "0c94c95ac033ec5b006d88f2da5e9c738eae70793c288fa7a1d2257feef3ea70"
+    "bytes": 15243,
+    "sha256": "6afa4108026c10c854c04cec344c52f8fb72282e838c37306db7adc0e2e3a670"
   },
   {
     "path": "src/second-view.js",
@@ -701,8 +931,8 @@
   },
   {
     "path": "src/tabby-domestic.js",
-    "bytes": 18498,
-    "sha256": "910400bcf1b6d931043ae27cf7f627467c9a03f2fe7064328086155673fbe333"
+    "bytes": 20778,
+    "sha256": "8a381695b80a6e5426d3242bda21689b042b5b71a72b9ef2f1622ade0ead9f9d"
   },
   {
     "path": "src/tabby-guard.js",
@@ -711,13 +941,13 @@
   },
   {
     "path": "src/tabby-life.js",
-    "bytes": 13072,
-    "sha256": "7f5de90c53d623394776bf628dfca44a84e0dc5830201adab1eaf72fcb53c4a3"
+    "bytes": 15992,
+    "sha256": "c929de8b3aae7d044c9fd1e637523ff4a09c59f71f3e32064be381f5646a0b01"
   },
   {
     "path": "src/tabby-whiskers.js",
-    "bytes": 6295,
-    "sha256": "c4f0502e3ee112019406b6f7dfd9497c36c3129bc63cccc1155366eabb92d118"
+    "bytes": 6516,
+    "sha256": "5bf7a75c9d0bab2738371e676dee265fa65cd83aad638169295b9aef236c2090"
   },
   {
     "path": "src/third-mechanism.js",
@@ -735,54 +965,9 @@
     "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   },
   {
-    "path": "src/vendor/cat-retarget-support-route-gait.js",
-    "bytes": 15145,
-    "sha256": "0fed822d5dc236b2bc595712f8dbbc85f7eca65c9e6d031f5259c61b56bb5840"
-  },
-  {
-    "path": "src/vendor/cat-retarget-support-route-terminal-plan.js",
-    "bytes": 39671,
-    "sha256": "149f4582d1efe9e4c416099dc5946b43de0b544db08981f52925643218b11d5f"
-  },
-  {
-    "path": "src/vendor/cat-retarget-support-route-terrain-cache.js",
-    "bytes": 31300,
-    "sha256": "ed1746d01c3eaf714be531cd563aa9dfeba2ba5712cdc5fcf7974cd6f56d9c09"
-  },
-  {
-    "path": "src/vendor/cat-retarget-support-route-terrain-rear-clearance.js",
-    "bytes": 39104,
-    "sha256": "1b5390ec68c255a23dae8f27106498c035319c9408526416ea6b42b8039aa862"
-  },
-  {
-    "path": "src/vendor/cat-retarget-support-route-terrain.js",
-    "bytes": 28288,
-    "sha256": "ee0ad6c3186afd2a58f84007b01a99bedafb3fb9449ff345e8458c6215ebbeca"
-  },
-  {
-    "path": "src/vendor/cat-retarget-support-terminal-settle.js",
-    "bytes": 9409,
-    "sha256": "4d0871c9d1d2b40f1e9a9d958e7cdde9c59919693f1e3392f77ae706c4d8eb57"
-  },
-  {
-    "path": "src/vendor/cat-retarget-support.js",
-    "bytes": 8054,
-    "sha256": "643642a47cd301c90d623ac875b4a7871140aaa3b0c95ce04b91b3f26c6afc15"
-  },
-  {
     "path": "src/vendor/cat-retarget-transport.js",
     "bytes": 4964,
     "sha256": "3c4320a9cd240b75df970dd71d78d85cf0f4913ee6a57a92abeb894bd0d8b090"
-  },
-  {
-    "path": "src/vendor/cat-shortcoat.js",
-    "bytes": 10603,
-    "sha256": "36d9435ceaf553992264bd589ee291776ef5efd435b768b90373fa8a783a1465"
-  },
-  {
-    "path": "src/vendor/cat-walk-support.js",
-    "bytes": 7098,
-    "sha256": "2521aa48f514dce362f5f8a69794a02129ac7630b98cdfc939902eda3acedef2"
   },
   {
     "path": "src/vendor/exporters/GLTFExporter.js",
@@ -795,44 +980,9 @@
     "sha256": "58941662b1a7925a06c7889625f919aab30491e4353854ab9cd15f468a96977b"
   },
   {
-    "path": "src/vendor/rigged-cat-short-hair-v37-paper-candidate.js",
-    "bytes": 28458,
-    "sha256": "23c71e4eaaae2ba04d9ad56b19a3f3a96b2d5528c4045426022404ac0758d994"
-  },
-  {
-    "path": "src/vendor/rigged-cat-short-hair-v37-route-gait-candidate.js",
-    "bytes": 29188,
-    "sha256": "8fd76cc438636d1bb81270198936effb74a0018e841917b8126951ae06b7206d"
-  },
-  {
-    "path": "src/vendor/rigged-cat-short-hair-v37-route-terminal-plan-candidate.js",
-    "bytes": 35942,
-    "sha256": "2c879b44225e072cdd9d7e679470c3deafa4a8f0a76217c017fe2050e4d57146"
-  },
-  {
-    "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-candidate.js",
-    "bytes": 30597,
-    "sha256": "076d147f69f5bd19500677e6676d3f1ba1480b869b37aefee0dd4888ea2885f5"
-  },
-  {
-    "path": "src/vendor/rigged-cat-short-hair-v37-route-terrain-rear-clearance-candidate.js",
-    "bytes": 30746,
-    "sha256": "17f14bd844ed5d2833c7048efeb6b29c01dea7e38e5a3a4646bee0a502c27e29"
-  },
-  {
-    "path": "src/vendor/rigged-cat-short-hair-v37-terminal-settle-candidate.js",
-    "bytes": 36823,
-    "sha256": "9d6b996fabc7b555426860ae98d91a5ab9a7509f1cdb9b2939f3c024a2901131"
-  },
-  {
-    "path": "src/vendor/rigged-cat-short-hair-v37-turn-support-candidate.js",
-    "bytes": 29679,
-    "sha256": "52cba33f419664e4ff973a2717bd771aaed69af55ec49726bd8589d5a7295d52"
-  },
-  {
-    "path": "src/vendor/rigged-cat.js",
-    "bytes": 15155,
-    "sha256": "d467c50bd85fa6f5c965fb7a0adb1d4a8ec4d284ad511f76390fd9ab9b5345bf"
+    "path": "src/vendor/shortcoat-cat.js",
+    "bytes": 3660,
+    "sha256": "bfd964dcf8628311c21a2960d35f27178297ef89d9e70bf5e98ac7067f1e2f81"
   },
   {
     "path": "src/vendor/tabby-joints.mjs",
@@ -906,7 +1056,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 191464,
-    "sha256": "aa5737b5b263f9218dd6656056b4fc885cc3c8a7be89101677c39d58808823db"
+    "bytes": 191534,
+    "sha256": "9f4367d000f289253a4d97366df815a88803027737220c76f6aa2384755f8636"
   }
 ]

@@ -38,6 +38,12 @@ async function run(){
   $('#studio-light').click();check(menu.hidden&&!$('#light-menu').hidden,'菜单未互斥');b.click();
   check(!menu.hidden&&$('#light-menu').hidden,'光照没有收起');
  }
+ if(id==='ep01'){
+  const {runEp01QualityWalk}=await import('./test_ep01_quality_walk.mjs');
+  const proof=await runEp01QualityWalk({w,f,d,scene,button:b,menu,choices,current,until});
+  window.EP01QualityProof=proof;
+  return proof.transitions.length+'次真实切档 · 人高/3cm导演步行与实体游戏人高步行 · 保持脚点、方向、相机、模式、游戏状态；主钟按真实帧时间推进';
+ }
  const old=current();
  const to=choices().find(c=>!c.disabled&&c.dataset.value!==old&&!/4k/i.test(c.textContent));
  if(menu.querySelector('.quality-note'))return '流畅预览，未触发重开';

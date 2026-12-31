@@ -1,0 +1,6 @@
+{
+  "scope": "Actual R46 source position array and transform; only conservative unknown-topology miss/block test. Not actual triangle clearance, animation or browser.",
+  "assetSHA": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+  "cases": 4,
+  "passed": true
+}

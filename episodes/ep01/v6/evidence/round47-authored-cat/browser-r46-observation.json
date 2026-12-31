@@ -1,0 +1,28 @@
+{
+  "scope":"Actual ordinary R46 deployed root/child browser session, before any R47 changes. Not a protected login, mocked fixture, GPU performance or formal game test.",
+  "baseCommit":"f8a2af300cf289e5711e028fa1d0cdd81ff39907",
+  "actualSourceHTTP":{
+    "catalog":"9eb7c64fb99a45510ffd9efeaa76f0a2ab36e7bbf680e9920890f57585cf0258",
+    "child":"96749afeabc40cf47d521992203326750a0e6b1e926803fd20b6a5194333bb85",
+    "main":"37c36772dfc9f05499c673a1e3c87775339a36ac4eea3537285a3b13db449dea",
+    "shortcoatLoader":"bfd964dcf8628311c21a2960d35f27178297ef89d9e70bf5e98ac7067f1e2f81",
+    "allHTTP200AndByteEqual":true
+  },
+  "actualFirstFrame":"Static prior poster removed, real 50 viewpoints, quality beside lighting, authored brown and white shortcoat visible at low cold-open camera (flank fills view); actual room bright at entrance TV-wall camera.",
+  "actualHumanWalk":{
+    "camera":"入口 · 电视墙",
+    "startXZ":[-0.48,3.86],
+    "afterForwardXZ":[-0.48,3.60],
+    "qualityBefore":"流畅",
+    "qualityAfter":"标准",
+    "afterQualityXZ":[-0.48,3.60],
+    "sameWalkMode":true,
+    "sameVisualDirectionObserved":true,
+    "nextForwardXZ":[-0.47,3.34],
+    "exitConfirmed":true,
+    "precision":"Visible rounded HUD readings; no exact yaw/pitch or live clock capture. Strict native test and new browser acceptance page separate."
+  },
+  "microEntryLimitation":"Actual walk from low desk-under, desk and cat-paw/third chip camera all defaulted to human 1.55m. Existing native route command selects micro; explicit portal entrance needed.",
+  "catPoseLimitation":"Actual cat paw view depicts current authored stationary white feet; no positive actual live paw gate or third-chip interaction verified. Static loader source lacks skin, motion and contact callbacks. Candidate evidence independent.",
+  "browserClosed":true
+}

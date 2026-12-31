@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间乐园 · 巨人住宅步行入口复测</title>
+<style>body{margin:0;background:#15262d;color:#fff;font:14px/1.6 system-ui}iframe{border:none;display:block;width:768px;height:720px}pre{padding:12px;white-space:pre-wrap}</style>
+<iframe title="EP01 普通制作台"></iframe><pre role="status">等待真实三维场景…</pre>
+<script type="module">
+const shell=document.querySelector('iframe'),out=document.querySelector('pre'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function check(ok,msg){if(!ok)throw Error(msg)}
+async function until(fn,msg){const deadline=performance.now()+100000;while(!fn()){check(performance.now()<deadline,msg);await sleep(100)}}
+async function run(){
+ shell.src='../index.html#ep01';
+ const w=shell.contentWindow,$=id=>w.document.getElementById(id),child=()=>w.document.querySelector('[data-portal-frame]'),state=()=>w.OWStudio?.getState();
+ await until(()=>state()?.ready&&child()?.contentWindow.EP01Boot?.firstFrameRendered&&!$('portal-walk').hidden,'真实三维未就绪');
+ const node=child(),f=node.contentWindow,ep=f.EP01,d=f.document,boot=f.EP01Boot,origin=f.performance.timeOrigin,canvas=ep.renderer.domElement;
+ const human=$('portal-walk'),micro=$('ep01-walk-micro'),note=$('ep01-walk-note'),proof=[];
+ const same=()=>check(child()===node&&f.document===d&&f.EP01===ep&&f.EP01Boot===boot&&f.performance.timeOrigin===origin&&ep.renderer.domElement===canvas,'页面或渲染实例重建');
+ const invoke=async id=>check(await w.OWStudio.invoke(id),'原生路线失败：'+id);
+ const walkItem=id=>state().groups.flatMap(g=>g.items||[]).find(i=>i.id===id);
+ function viewportButton(b){
+  const r=b.getBoundingClientRect(),center=w.document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+  check(r.width>=44&&r.height>=44&&r.left>=0&&r.right<=w.innerWidth+.1&&r.top>=0&&r.bottom<=w.innerHeight+.1,'按钮超出视口或触区不足：'+b.id);
+  check(center===b||b.contains(center),'按钮被其他控件遮盖：'+b.id);
+  return {width:r.width,height:r.height,x:r.x,y:r.y};
+ }
+ async function pair(mode,width){
+  check(await w.OWStudio.setCamera(mode==='human'?'hero':'desk'),'原生机位不可用');
+  await until(()=>!human.hidden&&!human.disabled&&!micro.hidden&&!micro.disabled,'两个步行入口未呈现');
+  check(human.getAttribute('aria-label')==='1.55m人高步行'&&micro.getAttribute('aria-label')==='3cm微观步行','步行尺度名称不明确');
+  const boxes=[viewportButton(human),viewportButton(micro)];
+  (mode==='human'?human:micro).click();
+  await until(()=>ep.walkView.state().active&&ep.walkView.state().mode===mode&&state().readout.walkMode===mode&&human.getAttribute('aria-pressed')==='true','实际步行模式未启用');
+  check(micro.hidden&&human.textContent.includes(mode==='human'?'人高':'3cm'),'当前模式或退出入口未显示');
+  viewportButton(human);same();
+  const start=ep.walkView.state(),expected=mode==='human'?1.55:.027;
+  check(start.height===expected&&Math.abs(ep.camera.position.y-f.EP01Story.floorHeight(start.p)-expected)<1e-8,'实际眼高错误');
+  check(ep.walkView.look(.12,.06),'真实相机不能转向');
+  const turn=ep.walkView.state();check(Math.abs(turn.yaw-start.yaw)>.1&&Math.abs(turn.pitch-start.pitch)>.04,'相机朝向未改变');
+  await invoke('ep01:walk:forward');
+  const after=ep.walkView.state(),dx=after.p[0]-turn.p[0],dz=after.p[1]-turn.p[1];
+  check(Math.hypot(dx,dz)>1e-4&&dx*Math.sin(turn.yaw)-dz*Math.cos(turn.yaw)>1e-4,'不能沿实际朝向行走');
+  check(Math.hypot(after.p[0]-ep.camera.position.x,after.p[1]-ep.camera.position.z)<1e-8,'相机与实际脚点脱节');
+  human.click();await until(()=>!ep.walkView.state().active&&!state().readout.walkMode&&human.getAttribute('aria-pressed')==='false'&&!micro.hidden,'退出步行未恢复两个入口');same();
+  proof.push({width,mode,boxes,foot:after.p,eye:expected,moved:Math.hypot(dx,dz)});
+ }
+ try{
+  for(const width of [320,390,768]){
+   shell.style.width=width+'px';await until(()=>w.innerWidth===width,'测试视口宽度未改变');
+   await pair('human',width);await pair('micro',width);
+  }
+  await invoke('ep01:live:startLocal');await until(()=>ep.getState().phase==='running','实体主钟未开');
+  const native=walkItem('ep01:walk:micro');check(native&&native.disabled===true,'普通实体微观路线未锁定');
+  await until(()=>!micro.hidden&&micro.disabled&&!note.hidden,'标题旁未说明实体微观限制');
+  const prior=ep.getState();micro.click();check(!ep.walkView.state().active,'禁用按钮竟然进入微观');
+  check(ep.getState().phase===prior.phase&&ep.getState().elapsed>=prior.elapsed,'实体主钟被按钮变更');
+  check(await w.OWStudio.setCamera('hero'),'实体人高机位不可用');human.click();
+  await until(()=>ep.walkView.state().active&&ep.walkView.state().mode==='human','实体人高步行不可用');
+  human.click();await until(()=>!ep.walkView.state().active,'实体步行未退出');
+  same();proof.push({live:true,microDisabled:micro.disabled,human:true,phase:ep.getState().phase});
+ }finally{
+  if(child()===node&&f.document===d){if(ep.walkView.state().active)await w.OWStudio.invoke('ep01:walk:stop');if(!d.getElementById('liveBody').hidden)await w.OWStudio.invoke('ep01:live:exit')}
+ }
+ window.EP01WalkEntryProof=proof;
+ return proof;
+}
+run().then(p=>{document.body.dataset.result='pass';out.textContent='通过 · 真实浏览器人高／3cm步行入口、320／390／768px、实体权限\n'+JSON.stringify(p,null,2)})
+.catch(e=>{document.body.dataset.result='fail';out.textContent='失败 · '+e.message;console.error(e)});
+</script></html>

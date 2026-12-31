@@ -157,7 +157,17 @@ class ObserverCatSpace{
   const ok=this.testExact(p,r,h,token);if(this.pose===token&&this.queryCache&&this.nearQuery){if(this.queryCache.size>=4096)this.queryCache.delete(this.queryCache.keys().next().value);this.queryCache.set(key,{ok,last:this.last});}return ok;
  }
  testExact(p,r,h,token){
-  this.last=null;this.nearQuery=false;if(!this.available)return true;const floor=this.story.floorHeight(p),low=floor+.001,high=floor+h+.005,eye=floor+h,x=p[0],z=p[1],miss=box=>x+r<box.min.x||x-r>box.max.x||z+r<box.min.z||z-r>box.max.z||high<box.min.y||low>box.max.y;
+  this.last=null;this.nearQuery=false;const floor=this.story.floorHeight(p),low=floor+.001,high=floor+h+.005,eye=floor+h,x=p[0],z=p[1],miss=box=>x+r<box.min.x||x-r>box.max.x||z+r<box.min.z||z-r>box.max.z||high<box.min.y||low>box.max.y;
+  // R46's visible authored static mesh has no supported skinned topology.
+  // Its conservative world AABB is a miss-only bound, not exact clearance.
+  // Never allow an unverified potential overlap with the visible cat.
+  if(!this.available){
+   if(!this.rig?.group)return true;
+   this.unknownBox??=new this.T.Box3();
+   const unknown=this.unknownBox.setFromObject(this.rig.group);
+   if(!unknown.isEmpty()&&miss(unknown))return true;
+   this.last={kind:'unknown-cat-topology',p:p.slice()};return false;
+  }
   if(!this.ready){if(miss(this.coarseBounds(token))){this.stats.coarseMisses++;this.stats.broadMiss++;return true;}this.prepare();}
   const box=this.bounds(token);
   if(x+r<box.min.x||x-r>box.max.x||z+r<box.min.z||z-r>box.max.z||high<box.min.y||low>box.max.y){this.stats.broadMiss++;return true;}
@@ -177,7 +187,7 @@ class ObserverCatSpace{
   // on the same support level. No legal equal-height point can be closer.
   return Math.max(0,r-Math.sqrt(Math.max(0,min))-.000002);
  }
- info(){return{available:this.available,ready:this.ready,scope:'native posed V37 observer-only cat skin; exact cached clipped XZ band triangles + original vertical closed-surface parity with fine posed clusters; conservative bounds only for broadphase',stats:{...this.stats},weightDeviation:this.weightDeviation,last:this.last,sampledActualBounds:this.actual&&!this.actual.isEmpty()?{min:this.actual.min.toArray(),max:this.actual.max.toArray()}:null,clusterCount:this.groups.length,broad:this.boundsReady?{min:this.box.min.toArray(),max:this.box.max.toArray()}:this.coarseReady?{min:this.coarseBox.min.toArray(),max:this.coarseBox.max.toArray()}:null};}
+ info(){return{available:this.available,ready:this.ready,scope:this.available?'native posed V37 observer-only cat skin; exact cached clipped XZ band triangles + original vertical closed-surface parity with fine posed clusters; conservative bounds only for broadphase':'unknown visible cat topology; conservative world bounds miss-only, potential overlap refused',stats:{...this.stats},weightDeviation:this.weightDeviation,last:this.last,sampledActualBounds:this.actual&&!this.actual.isEmpty()?{min:this.actual.min.toArray(),max:this.actual.max.toArray()}:null,clusterCount:this.groups.length,broad:this.boundsReady?{min:this.box.min.toArray(),max:this.box.max.toArray()}:this.coarseReady?{min:this.coarseBox.min.toArray(),max:this.coarseBox.max.toArray()}:null};}
 }
 const api={ObserverCatSpace};if(typeof module==='object'&&module.exports)module.exports=api;else root.EP01ObserverCatSpace=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

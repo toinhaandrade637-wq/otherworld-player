@@ -1,0 +1,13 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {createRequire} from 'node:module';
+const req=createRequire(import.meta.url),base=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..'),T=await import('../src/vendor/three.module.min.js'),Obs=req('../src/observer-cat-space.js');
+const assets=path.join(base,'assets/models'),manifest=JSON.parse(fs.readFileSync(path.join(assets,'grab3d-cat-light.parts.json'),'utf8'));
+const raw=Buffer.concat(manifest.parts.map(x=>{const b=fs.readFileSync(path.join(assets,x.file));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),x.sha256);return b}));assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),manifest.sha256);
+const n=raw.readUInt32LE(12),j=JSON.parse(raw.subarray(20,20+n).toString()),data=raw.subarray(28+n),a=j.accessors[j.meshes[0].primitives[0].attributes.POSITION],b=j.bufferViews[a.bufferView],offset=(b.byteOffset||0)+(a.byteOffset||0);
+const arr=new Float32Array(data.buffer.slice(data.byteOffset+offset,data.byteOffset+offset+a.count*12)),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(arr,3));assert.equal(a.count,212806);
+const mesh=new T.Mesh(g,new T.MeshBasicMaterial()),group=new T.Group(),holder=new T.Group();holder.scale.setScalar(1.3);holder.add(mesh);group.add(holder);group.position.set(1.2,0,1.68);group.updateMatrixWorld(true);
+const ob=new Obs.ObserverCatSpace(T,{group},{floorHeight:()=>0},{});assert.equal(ob.available,false);const token={};
+assert.equal(ob.test([1.2,1.68],.011,.03,token),false);assert.equal(ob.last.kind,'unknown-cat-topology');
+assert.equal(ob.test([2.5,1.68],.011,.03,token),true);
+group.position.x+=1.5;group.updateMatrixWorld(true);assert.equal(ob.test([1.2,1.68],.011,.03,token),true);assert.equal(ob.test([2.7,1.68],.011,.03,token),false);
+assert.equal(ob.info().scope.includes('potential overlap refused'),true);
+console.log(JSON.stringify({scope:'Actual R46 source position array and transform; only conservative unknown-topology miss/block test. Not actual triangle clearance, animation or browser.',assetSHA:manifest.sha256,cases:4,passed:true},null,2));
