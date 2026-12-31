@@ -37,9 +37,9 @@ export function tintMap(id){
  const w=id?EW:W,h=id?EH:H,data=neutralizeFeatures(atlas[id],w,h)
  const base=[222,176,148]
  for(let k=0;k<data.length;k+=4){
-  data[k]=Math.round(data[k]*.42+base[0]*.58)
-  data[k+1]=Math.round(data[k+1]*.42+base[1]*.58)
-  data[k+2]=Math.round(data[k+2]*.42+base[2]*.58)
+  data[k]=Math.round(data[k]*.88+base[0]*.12)
+  data[k+1]=Math.round(data[k+1]*.88+base[1]*.12)
+  data[k+2]=Math.round(data[k+2]*.88+base[2]*.12)
  }
  const a=new T.DataTexture(data,w,h,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
