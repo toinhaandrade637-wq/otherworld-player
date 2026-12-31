@@ -4,12 +4,14 @@ import {rewrapStaticR46} from './rewrap-static-r46.js';
 
 // Production uses one complete, authored Grab3D domestic short-haired tabby mesh.
 // The runtime never creates facial geometry or applies a procedural face overlay.
-function asArrayBuffer(bytes){
+function asArrayBuffer(bytes, ownedFull=false){
   if(bytes instanceof ArrayBuffer)return bytes;
+  // Only the exact private assembly can safely go straight to the parser.
+  if(ownedFull&&bytes.byteOffset===0&&bytes.byteLength===bytes.buffer.byteLength)return bytes.buffer;
   return bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
 }
-function validGLB(bytes){
-  const buffer=asArrayBuffer(bytes);
+function validGLB(bytes, ownedFull=false){
+  const buffer=asArrayBuffer(bytes, ownedFull);
   if(buffer.byteLength<20)return false;
   const v=new DataView(buffer);return v.getUint32(0,true)===0x46546c67&&v.getUint32(4,true)===2&&v.getUint32(8,true)===buffer.byteLength;
 }
@@ -32,14 +34,14 @@ async function fetchAuthoredCat(){
   const bytes=new Uint8Array(manifest.bytes);let offset=0;
   for(const part of parts){bytes.set(part,offset);offset+=part.byteLength;}
   if(await sha256Hex(bytes)!==manifest.sha256)throw Error('Grab3D tabby GLB hash mismatch');
-  if(!validGLB(bytes))throw Error('Grab3D tabby GLB failed validation');
+  if(!validGLB(bytes,true))throw Error('Grab3D tabby GLB failed validation');
   return {bytes,source:'grab3d-cat-light.glb',sha256:manifest.sha256};
 }
 
 export async function loadCat(){
   const authored=await fetchAuthoredCat();
   if(authored.sha256!=='8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09')throw Error('Static global namespace candidate requires exact R46 authored source');
-  const glbBuffer=authored.bytes.buffer.slice(authored.bytes.byteOffset,authored.bytes.byteOffset+authored.bytes.byteLength);
+  const glbBuffer=asArrayBuffer(authored.bytes,true);
   const gltf=await new GLTFLoader().parseAsync(glbBuffer,'assets/models/');
   const ownedScene=rewrapStaticR46(globalThis.THREE,gltf);
   return {build(Three){

@@ -766,8 +766,8 @@
   },
   {
     "path": "src/layout.js",
-    "bytes": 18594,
-    "sha256": "c94d9d2a9fa3dc028d91e791bcee62ff9e8b5eb3b9e157edfcbcfe66d0287a23"
+    "bytes": 18952,
+    "sha256": "ce563b2b46c71596a065a48461df049133c9b00d6f6708ae48f89b29ebc73546"
   },
   {
     "path": "src/live-camera.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 90849,
-    "sha256": "80decf9508affb11dd360e7a8fb7cdcd5a31df04d92084d89453ae8dff3fb450"
+    "bytes": 90855,
+    "sha256": "7cfd3adb4db42293bcedfc42519a6db7e924ca45f699c9179f3a3c634e12da31"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -986,8 +986,8 @@
   },
   {
     "path": "src/vendor/shortcoat-cat-global-static.js",
-    "bytes": 4081,
-    "sha256": "7855be5a993eba1e0a371e5b90289dd2aaa918cc5efdca26dfc903791bcccb98"
+    "bytes": 4236,
+    "sha256": "422fb2abb9184ab19174da664338e2b880349892993aab9d43c361c76ad0e78f"
   },
   {
     "path": "src/vendor/shortcoat-cat.js",

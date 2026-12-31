@@ -1,0 +1,1143 @@
+{
+  "scope": "Actual static body front48 exact opt-in layout source and current stage/room native source triangle proof; no GPU",
+  "sourceSha": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+  "sourceHashes": {
+    "src/layout.js": "ce563b2b46c71596a065a48461df049133c9b00d6f6708ae48f89b29ebc73546",
+    "src/main.js": "7cfd3adb4db42293bcedfc42519a6db7e924ca45f699c9179f3a3c634e12da31",
+    "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "src/stage-view.js": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6"
+  },
+  "candidate": {
+    "id": "cat_body",
+    "label": "狸花猫 · 身体与毛纹检查",
+    "group": "分区",
+    "pos": [
+      1.52,
+      0.461,
+      2.873
+    ],
+    "target": [
+      1.175,
+      0.305,
+      1.68
+    ],
+    "fov": 48,
+    "near": 0.045
+  },
+  "headLandmarks": {
+    "leftEye": {
+      "source": [
+        -0.11925056453334593,
+        0.35456280205527,
+        0.19369903463781468
+      ],
+      "triangle": 324874
+    },
+    "rightEye": {
+      "source": [
+        -0.06803701217086433,
+        0.3536113302666509,
+        0.17840062182873173
+      ],
+      "triangle": 228928
+    },
+    "nose": {
+      "source": [
+        -0.08891547210835271,
+        0.32408524820991613,
+        0.2059828870629088
+      ],
+      "triangle": 258503
+    },
+    "leftEar": {
+      "source": [
+        -0.15886241323968375,
+        0.429517889594028,
+        0.1751428959311303
+      ],
+      "triangle": 344803
+    },
+    "rightEar": {
+      "source": [
+        -0.042705374574537935,
+        0.4274373860113874,
+        0.13439344372517614
+      ],
+      "triangle": 191349
+    },
+    "leftMuzzle": {
+      "source": [
+        -0.14945371411057817,
+        0.3120757510134482,
+        0.16877216795510463
+      ],
+      "triangle": 361891
+    },
+    "rightMuzzle": {
+      "source": [
+        -0.0513127451545472,
+        0.3131367167245046,
+        0.13562538301651883
+      ],
+      "triangle": 247683
+    },
+    "frontPawA": {
+      "source": [
+        -0.13056247593168513,
+        0.021820157332482323,
+        0.0578145959120826
+      ],
+      "triangle": 326403
+    },
+    "frontPawB": {
+      "source": [
+        -0.054163145935103296,
+        0.021781767801378638,
+        0.10290022928893627
+      ],
+      "triangle": 240742
+    },
+    "rearPawA": {
+      "source": [
+        0.12544128076364514,
+        0.0320843379106418,
+        -0.11119433342420004
+      ],
+      "triangle": 53378
+    },
+    "rearPawB": {
+      "source": [
+        0.019825548891157174,
+        0.023367841467341777,
+        -0.14297072813172562
+      ],
+      "triangle": 134176
+    },
+    "tailTip": {
+      "source": [
+        0.13981394443829087,
+        0.478906480436852,
+        -0.15366473882536114
+      ],
+      "triangle": 27153
+    },
+    "coatTorso": {
+      "source": [
+        0.02795450654849363,
+        0.24132660754817697,
+        0.013463947415252697
+      ],
+      "triangle": 122697
+    },
+    "chest": {
+      "source": [
+        -0.11365845244449779,
+        0.27280828839945437,
+        0.14354627418880628
+      ],
+      "triangle": 286277
+    }
+  },
+  "rows": [
+    {
+      "case": "cat_body",
+      "t": 0,
+      "cat": {
+        "p": [
+          1.2,
+          1.68
+        ],
+        "yaw": 0,
+        "moving": false
+      },
+      "aspect": 1.7777777777777777,
+      "spec": {
+        "id": "cat_body",
+        "label": "狸花猫 · 身体与毛纹检查",
+        "group": "分区",
+        "pos": [
+          1.52,
+          0.461,
+          2.873
+        ],
+        "target": [
+          1.175,
+          0.305,
+          1.68
+        ],
+        "fov": 48,
+        "near": 0.045
+      },
+      "headVertices": 48347,
+      "headVisibleFraction": 1,
+      "headBehind": 0,
+      "headNdc": [
+        [
+          -0.2937393901223735,
+          0.07943567676780479,
+          0.9121163740590721
+        ],
+        [
+          -0.019839702240268386,
+          0.5162953832887801,
+          0.928789381491252
+        ]
+      ],
+      "catVisibleFraction": 1,
+      "catBehind": 0,
+      "catNdc": [
+        [
+          -0.2937393901223735,
+          -0.5904279915738108,
+          0.9121163740590721
+        ],
+        [
+          0.2971733956790749,
+          0.6055516292134806,
+          0.9419479459020771
+        ]
+      ],
+      "lens": [],
+      "groundConnectedLens": [],
+      "nearPrismCat": [],
+      "roomLens": [],
+      "roomNearPrism": [],
+      "face": {
+        "leftEye": {
+          "ndc": [
+            -0.2396467981038427,
+            0.2952081150736037,
+            0.9141135185352328
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEye": {
+          "ndc": [
+            -0.15408172258009634,
+            0.29247487234295316,
+            0.9141782573918995
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "nose": {
+          "ndc": [
+            -0.20268585776389025,
+            0.20634080263392976,
+            0.9122700032072835
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftEar": {
+          "ndc": [
+            -0.28528864190034586,
+            0.5045053292226972,
+            0.9162002107040046
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEar": {
+          "ndc": [
+            -0.09265512971962338,
+            0.4968091180717241,
+            0.9169426503269893
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftMuzzle": {
+          "ndc": [
+            -0.2625441544035402,
+            0.17840563426314737,
+            0.9180740437970697
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightMuzzle": {
+          "ndc": [
+            -0.10401055875161783,
+            0.18184208641414473,
+            0.9185178516005155
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawA": {
+          "ndc": [
+            -0.1611595171186255,
+            -0.48823831097056564,
+            0.9299454046766971
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawB": {
+          "ndc": [
+            -0.08720589413022613,
+            -0.5431217530173145,
+            0.9248351962242333
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawA": {
+          "ndc": [
+            0.2036965763167957,
+            -0.4009276879573127,
+            0.9360322282282968
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawB": {
+          "ndc": [
+            0.0875898881884354,
+            -0.3815533660925096,
+            0.9396030363885682
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "tailTip": {
+          "ndc": [
+            0.23874552684201775,
+            0.5642356155254596,
+            0.9348132819911603
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "coatTorso": {
+          "ndc": [
+            0.05616113097072799,
+            0.01918805731384343,
+            0.9277349962609718
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "chest": {
+          "ndc": [
+            -0.19486247524966704,
+            0.07575578552094203,
+            0.9199600356141389
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        }
+      },
+      "rayGrid": {
+        "catHits": 15,
+        "headHits": 4,
+        "allRays": 165,
+        "roomBlocked": 0,
+        "blockers": {},
+        "minCatRay": 1.0701610038724043
+      }
+    },
+    {
+      "case": "cat_body",
+      "t": 0,
+      "cat": {
+        "p": [
+          1.2,
+          1.68
+        ],
+        "yaw": 0,
+        "moving": false
+      },
+      "aspect": 1.3333333333333333,
+      "spec": {
+        "id": "cat_body",
+        "label": "狸花猫 · 身体与毛纹检查",
+        "group": "分区",
+        "pos": [
+          1.52,
+          0.461,
+          2.873
+        ],
+        "target": [
+          1.175,
+          0.305,
+          1.68
+        ],
+        "fov": 48,
+        "near": 0.045
+      },
+      "headVertices": 48347,
+      "headVisibleFraction": 1,
+      "headBehind": 0,
+      "headNdc": [
+        [
+          -0.3916525201631646,
+          0.07943567676780479,
+          0.9121163740590721
+        ],
+        [
+          -0.026452936320357848,
+          0.5162953832887801,
+          0.928789381491252
+        ]
+      ],
+      "catVisibleFraction": 1,
+      "catBehind": 0,
+      "catNdc": [
+        [
+          -0.3916525201631646,
+          -0.5904279915738108,
+          0.9121163740590721
+        ],
+        [
+          0.39623119423876657,
+          0.6055516292134806,
+          0.9419479459020771
+        ]
+      ],
+      "lens": [],
+      "groundConnectedLens": [],
+      "nearPrismCat": [],
+      "roomLens": [],
+      "roomNearPrism": [],
+      "face": {
+        "leftEye": {
+          "ndc": [
+            -0.31952906413845694,
+            0.2952081150736037,
+            0.9141135185352328
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEye": {
+          "ndc": [
+            -0.20544229677346176,
+            0.29247487234295316,
+            0.9141782573918995
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "nose": {
+          "ndc": [
+            -0.2702478103518537,
+            0.20634080263392976,
+            0.9122700032072835
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftEar": {
+          "ndc": [
+            -0.38038485586712784,
+            0.5045053292226972,
+            0.9162002107040046
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEar": {
+          "ndc": [
+            -0.12354017295949782,
+            0.4968091180717241,
+            0.9169426503269893
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftMuzzle": {
+          "ndc": [
+            -0.35005887253805357,
+            0.17840563426314737,
+            0.9180740437970697
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightMuzzle": {
+          "ndc": [
+            -0.13868074500215707,
+            0.18184208641414473,
+            0.9185178516005155
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawA": {
+          "ndc": [
+            -0.21487935615816736,
+            -0.48823831097056564,
+            0.9299454046766971
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawB": {
+          "ndc": [
+            -0.11627452550696817,
+            -0.5431217530173145,
+            0.9248351962242333
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawA": {
+          "ndc": [
+            0.27159543508906087,
+            -0.4009276879573127,
+            0.9360322282282968
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawB": {
+          "ndc": [
+            0.11678651758458052,
+            -0.3815533660925096,
+            0.9396030363885682
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "tailTip": {
+          "ndc": [
+            0.3183273691226903,
+            0.5642356155254596,
+            0.9348132819911603
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "coatTorso": {
+          "ndc": [
+            0.07488150796097065,
+            0.01918805731384343,
+            0.9277349962609718
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "chest": {
+          "ndc": [
+            -0.2598166336662227,
+            0.07575578552094203,
+            0.9199600356141389
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        }
+      },
+      "rayGrid": {
+        "catHits": 21,
+        "headHits": 4,
+        "allRays": 165,
+        "roomBlocked": 0,
+        "blockers": {},
+        "minCatRay": 1.0306069616410787
+      }
+    },
+    {
+      "case": "cat_body",
+      "t": 0,
+      "cat": {
+        "p": [
+          1.2,
+          1.68
+        ],
+        "yaw": 0,
+        "moving": false
+      },
+      "aspect": 1,
+      "spec": {
+        "id": "cat_body",
+        "label": "狸花猫 · 身体与毛纹检查",
+        "group": "分区",
+        "pos": [
+          1.52,
+          0.461,
+          2.873
+        ],
+        "target": [
+          1.175,
+          0.305,
+          1.68
+        ],
+        "fov": 48,
+        "near": 0.045
+      },
+      "headVertices": 48347,
+      "headVisibleFraction": 1,
+      "headBehind": 0,
+      "headNdc": [
+        [
+          -0.5222033602175528,
+          0.07943567676780479,
+          0.9121163740590721
+        ],
+        [
+          -0.03527058176047713,
+          0.5162953832887801,
+          0.928789381491252
+        ]
+      ],
+      "catVisibleFraction": 1,
+      "catBehind": 0,
+      "catNdc": [
+        [
+          -0.5222033602175528,
+          -0.5904279915738108,
+          0.9121163740590721
+        ],
+        [
+          0.528308258985022,
+          0.6055516292134806,
+          0.9419479459020771
+        ]
+      ],
+      "lens": [],
+      "groundConnectedLens": [],
+      "nearPrismCat": [],
+      "roomLens": [],
+      "roomNearPrism": [],
+      "face": {
+        "leftEye": {
+          "ndc": [
+            -0.4260387521846092,
+            0.2952081150736037,
+            0.9141135185352328
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEye": {
+          "ndc": [
+            -0.27392306236461567,
+            0.29247487234295316,
+            0.9141782573918995
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "nose": {
+          "ndc": [
+            -0.36033041380247155,
+            0.20634080263392976,
+            0.9122700032072835
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftEar": {
+          "ndc": [
+            -0.507179807822837,
+            0.5045053292226972,
+            0.9162002107040046
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEar": {
+          "ndc": [
+            -0.16472023061266372,
+            0.4968091180717241,
+            0.9169426503269893
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftMuzzle": {
+          "ndc": [
+            -0.4667451633840714,
+            0.17840563426314737,
+            0.9180740437970697
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightMuzzle": {
+          "ndc": [
+            -0.18490766000287612,
+            0.18184208641414473,
+            0.9185178516005155
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawA": {
+          "ndc": [
+            -0.2865058082108897,
+            -0.48823831097056564,
+            0.9299454046766971
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawB": {
+          "ndc": [
+            -0.15503270067595756,
+            -0.5431217530173145,
+            0.9248351962242333
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawA": {
+          "ndc": [
+            0.36212724678541447,
+            -0.4009276879573127,
+            0.9360322282282968
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawB": {
+          "ndc": [
+            0.15571535677944068,
+            -0.3815533660925096,
+            0.9396030363885682
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "tailTip": {
+          "ndc": [
+            0.424436492163587,
+            0.5642356155254596,
+            0.9348132819911603
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "coatTorso": {
+          "ndc": [
+            0.09984201061462752,
+            0.01918805731384343,
+            0.9277349962609718
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "chest": {
+          "ndc": [
+            -0.3464221782216302,
+            0.07575578552094203,
+            0.9199600356141389
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        }
+      },
+      "rayGrid": {
+        "catHits": 27,
+        "headHits": 5,
+        "allRays": 165,
+        "roomBlocked": 0,
+        "blockers": {},
+        "minCatRay": 1.0366304360233556
+      }
+    },
+    {
+      "case": "cat_body",
+      "t": 0,
+      "cat": {
+        "p": [
+          1.2,
+          1.68
+        ],
+        "yaw": 0,
+        "moving": false
+      },
+      "aspect": 0.75,
+      "spec": {
+        "id": "cat_body",
+        "label": "狸花猫 · 身体与毛纹检查",
+        "group": "分区",
+        "pos": [
+          1.52,
+          0.461,
+          2.873
+        ],
+        "target": [
+          1.175,
+          0.305,
+          1.68
+        ],
+        "fov": 48,
+        "near": 0.045
+      },
+      "headVertices": 48347,
+      "headVisibleFraction": 1,
+      "headBehind": 0,
+      "headNdc": [
+        [
+          -0.696271146956737,
+          0.07943567676780479,
+          0.9121163740590721
+        ],
+        [
+          -0.047027442347302835,
+          0.5162953832887801,
+          0.928789381491252
+        ]
+      ],
+      "catVisibleFraction": 1,
+      "catBehind": 0,
+      "catNdc": [
+        [
+          -0.696271146956737,
+          -0.5904279915738108,
+          0.9121163740590721
+        ],
+        [
+          0.7044110119800293,
+          0.6055516292134806,
+          0.9419479459020771
+        ]
+      ],
+      "lens": [],
+      "groundConnectedLens": [],
+      "nearPrismCat": [],
+      "roomLens": [],
+      "roomNearPrism": [],
+      "face": {
+        "leftEye": {
+          "ndc": [
+            -0.5680516695794788,
+            0.2952081150736037,
+            0.9141135185352328
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEye": {
+          "ndc": [
+            -0.36523074981948755,
+            0.29247487234295316,
+            0.9141782573918995
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "nose": {
+          "ndc": [
+            -0.4804405517366287,
+            0.20634080263392976,
+            0.9122700032072835
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftEar": {
+          "ndc": [
+            -0.6762397437637826,
+            0.5045053292226972,
+            0.9162002107040046
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEar": {
+          "ndc": [
+            -0.2196269741502183,
+            0.4968091180717241,
+            0.9169426503269893
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftMuzzle": {
+          "ndc": [
+            -0.6223268845120952,
+            0.17840563426314737,
+            0.9180740437970697
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightMuzzle": {
+          "ndc": [
+            -0.24654354667050146,
+            0.18184208641414473,
+            0.9185178516005155
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawA": {
+          "ndc": [
+            -0.38200774428118633,
+            -0.48823831097056564,
+            0.9299454046766971
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawB": {
+          "ndc": [
+            -0.2067102675679434,
+            -0.5431217530173145,
+            0.9248351962242333
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawA": {
+          "ndc": [
+            0.48283632904721935,
+            -0.4009276879573127,
+            0.9360322282282968
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawB": {
+          "ndc": [
+            0.20762047570592088,
+            -0.3815533660925096,
+            0.9396030363885682
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "tailTip": {
+          "ndc": [
+            0.5659153228847826,
+            0.5642356155254596,
+            0.9348132819911603
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "coatTorso": {
+          "ndc": [
+            0.13312268081950335,
+            0.01918805731384343,
+            0.9277349962609718
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "chest": {
+          "ndc": [
+            -0.4618962376288403,
+            0.07575578552094203,
+            0.9199600356141389
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        }
+      },
+      "rayGrid": {
+        "catHits": 36,
+        "headHits": 8,
+        "allRays": 165,
+        "roomBlocked": 0,
+        "blockers": {},
+        "minCatRay": 1.0350322237381342
+      }
+    },
+    {
+      "case": "cat_body",
+      "t": 0,
+      "cat": {
+        "p": [
+          1.2,
+          1.68
+        ],
+        "yaw": 0,
+        "moving": false
+      },
+      "aspect": 0.5625,
+      "spec": {
+        "id": "cat_body",
+        "label": "狸花猫 · 身体与毛纹检查",
+        "group": "分区",
+        "pos": [
+          1.52,
+          0.461,
+          2.873
+        ],
+        "target": [
+          1.175,
+          0.305,
+          1.68
+        ],
+        "fov": 48,
+        "near": 0.045
+      },
+      "headVertices": 48347,
+      "headVisibleFraction": 1,
+      "headBehind": 0,
+      "headNdc": [
+        [
+          -0.9283615292756493,
+          0.07943567676780479,
+          0.9121163740590721
+        ],
+        [
+          -0.06270325646307044,
+          0.5162953832887801,
+          0.928789381491252
+        ]
+      ],
+      "catVisibleFraction": 1,
+      "catBehind": 0,
+      "catNdc": [
+        [
+          -0.9283615292756493,
+          -0.5904279915738108,
+          0.9121163740590721
+        ],
+        [
+          0.9392146826400392,
+          0.6055516292134806,
+          0.9419479459020771
+        ]
+      ],
+      "lens": [],
+      "groundConnectedLens": [],
+      "nearPrismCat": [],
+      "roomLens": [],
+      "roomNearPrism": [],
+      "face": {
+        "leftEye": {
+          "ndc": [
+            -0.7574022261059719,
+            0.2952081150736037,
+            0.9141135185352328
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEye": {
+          "ndc": [
+            -0.48697433309265004,
+            0.29247487234295316,
+            0.9141782573918995
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "nose": {
+          "ndc": [
+            -0.6405874023155049,
+            0.20634080263392976,
+            0.9122700032072835
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftEar": {
+          "ndc": [
+            -0.9016529916850435,
+            0.5045053292226972,
+            0.9162002107040046
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightEar": {
+          "ndc": [
+            -0.29283596553362445,
+            0.4968091180717241,
+            0.9169426503269893
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "leftMuzzle": {
+          "ndc": [
+            -0.8297691793494603,
+            0.17840563426314737,
+            0.9180740437970697
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rightMuzzle": {
+          "ndc": [
+            -0.32872472889400195,
+            0.18184208641414473,
+            0.9185178516005155
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawA": {
+          "ndc": [
+            -0.5093436590415817,
+            -0.48823831097056564,
+            0.9299454046766971
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "frontPawB": {
+          "ndc": [
+            -0.2756136900905912,
+            -0.5431217530173145,
+            0.9248351962242333
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawA": {
+          "ndc": [
+            0.6437817720629591,
+            -0.4009276879573127,
+            0.9360322282282968
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "rearPawB": {
+          "ndc": [
+            0.27682730094122787,
+            -0.3815533660925096,
+            0.9396030363885682
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "tailTip": {
+          "ndc": [
+            0.754553763846377,
+            0.5642356155254596,
+            0.9348132819911603
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "coatTorso": {
+          "ndc": [
+            0.1774969077593378,
+            0.01918805731384343,
+            0.9277349962609718
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        },
+        "chest": {
+          "ndc": [
+            -0.6158616501717871,
+            0.07575578552094203,
+            0.9199600356141389
+          ],
+          "surfaceVisible": true,
+          "roomOccluder": null
+        }
+      },
+      "rayGrid": {
+        "catHits": 49,
+        "headHits": 10,
+        "allRays": 165,
+        "roomBlocked": 0,
+        "blockers": {},
+        "minCatRay": 1.0319903952553569
+      }
+    }
+  ]
+}

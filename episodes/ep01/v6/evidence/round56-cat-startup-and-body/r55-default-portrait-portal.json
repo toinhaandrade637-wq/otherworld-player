@@ -1,0 +1,38 @@
+{
+  "release": {
+    "commit": "066990bb595c0e532200e9c0768514d3281330fe",
+    "tree": "a7783476934482f111178e7a994142b3c76ccec7",
+    "pages_workflow": 52940332711,
+    "status": "completed/success"
+  },
+  "http_sha256_equal_local": {
+    "index.html": "6572007040860a2df595f19a0b7ab570b4b5933bd5e5d3dacc4005f1609cdbd5",
+    "scene-catalog.js": "63da12df36dbbc7c945cebb2053b4cc8383af08ecb0f451248bcd82bc0946c7a",
+    "episodes/ep01/v6/index.html": "56d39e3358fa0d6d570a72d3f55cfd801573f272782a966b7311751a6d562ffd",
+    "episodes/ep01/v6/src/layout.js": "c94d9d2a9fa3dc028d91e791bcee62ff9e8b5eb3b9e157edfcbcfe66d0287a23"
+  },
+  "actual_portal": "https://toinhaandrade637-wq.github.io/otherworld-player/index.html?v=ep01-r55-20261231#ep01",
+  "actual_iframe": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r55-20261231",
+  "actual_runtime": {
+    "posterHidden": true,
+    "quality": "画质· 标准⌄",
+    "releaseLabel": "R55 · 静态猫面部机位修复",
+    "visible_walk_controls": [
+      "人高步行",
+      "3cm步行"
+    ],
+    "renderProbe": false,
+    "catPortraitQuery": false
+  },
+  "actual_portrait": {
+    "selected": "cat_portrait",
+    "shot": "猫 · 胡须与眼神",
+    "visible": "Both eyes, full ears, muzzle/nose, fine whiskers; no visible clipping; dark tabby fur remains somewhat synthetic. Real frame, not historical thumbnail. Historical thumbnail still differs from new live camera."
+  },
+  "actual_overview": {
+    "selected": "overview",
+    "shot": "全屋 · 入口高机位",
+    "visible": "Normal scene, static cat and furniture. No global black frame. Live route/clock not exercised."
+  },
+  "scope": "Ordinary public portal, no diagnostic query. Two real camera selections, standard quality, no animation/performance acceptance, no repeat legacy A/B (already R54). Browser closed."
+}

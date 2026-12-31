@@ -71,7 +71,7 @@
   // Unknown or duplicate explicit values use that legacy path.
   const catNamespaceParams=new URLSearchParams(location.search).getAll('catNamespace');
   const catGlobalNamespace=catNamespaceParams.length===0||(catNamespaceParams.length===1&&catNamespaceParams[0]==='global160');
-  const loadRiggedCat=async()=>await (await import(catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-rewrap-r52":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
+  const loadRiggedCat=async()=>await (await import(catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r55":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;

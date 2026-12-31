@@ -1,0 +1,93 @@
+{
+  "sourceSha256": "ce563b2b46c71596a065a48461df049133c9b00d6f6708ae48f89b29ebc73546",
+  "baselineSha256": "c94d9d2a9fa3dc028d91e791bcee62ff9e8b5eb3b9e157edfcbcfe66d0287a23",
+  "defaultLayoutIdenticalToBaseline": true,
+  "allOtherLayoutFieldsAndCamerasIdenticalForEveryQuery": true,
+  "default": {
+    "id": "cat_body",
+    "label": "狸花猫 · 身体与毛纹检查",
+    "group": "分区",
+    "pos": [
+      0.6,
+      0.35,
+      1.84
+    ],
+    "target": [
+      1.22,
+      0.18,
+      1.69
+    ],
+    "fov": 54
+  },
+  "front48": {
+    "id": "cat_body",
+    "label": "狸花猫 · 身体与毛纹检查",
+    "group": "分区",
+    "pos": [
+      1.52,
+      0.461,
+      2.873
+    ],
+    "target": [
+      1.175,
+      0.305,
+      1.68
+    ],
+    "fov": 48,
+    "near": 0.045
+  },
+  "cases": [
+    {
+      "query": "",
+      "active": false
+    },
+    {
+      "query": "?catBody=front48",
+      "active": true
+    },
+    {
+      "query": "?catNamespace=global160&catBody=front48",
+      "active": true
+    },
+    {
+      "query": "?catPortrait=front35&catBody=front48",
+      "active": true
+    },
+    {
+      "query": "?catPortrait=legacy&catBody=front48",
+      "active": true
+    },
+    {
+      "query": "?catBody=front48&catBody=front48",
+      "active": false
+    },
+    {
+      "query": "?catBody=front48&catBody=legacy",
+      "active": false
+    },
+    {
+      "query": "?catBody=Front48",
+      "active": false
+    },
+    {
+      "query": "?catBody=front45",
+      "active": false
+    },
+    {
+      "query": "?catBody=",
+      "active": false
+    },
+    {
+      "query": "?CatBody=front48",
+      "active": false
+    },
+    {
+      "query": "?catPortrait=front35",
+      "active": false
+    },
+    {
+      "query": "?other=catBody%3Dfront48",
+      "active": false
+    }
+  ]
+}
