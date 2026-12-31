@@ -54,7 +54,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
  // chin seen in a strict side view. Pull the return back progressively while
  // keeping the shared endpoint at the skull so the jaw becomes a continuous
  // oval arc instead of a flat shelf.
- const jawInset=[6.40,0,0,0,0,0,8.20,0][id]||0
+ const jawInset=[6.40,0,2.80,0,0,0,8.20,0][id]||0
  const jawFade=[4.6,3.8,4.0,3.8,4.0,4.0,5.6,4.0][id]||4
  const profile=interpolator([
   [-36,86.8],[-23,90],[-13,root+2.55],[-4,root+.34],[.5,root],
