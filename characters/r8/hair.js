@@ -818,7 +818,9 @@ export function addHair(c,head,torso){
  }else if(id===6){
   // The silver is carried by individual swept fibres on the top layer.
   // A narrow off-centre part leads into a low tie beneath the occiput.
-  const ash=color(0xc1bec5),pewter=color(0x77757e)
+   // Keep the silver streaks in the graphite family. The previous near-white
+   // pigment plus directional cards read as lacquered ribbons in profile.
+   const ash=color(0x9b9aa4),pewter=color(0x66656c)
   for(const s of [-1,1]){
    for(let j=0;j<19;j++){
     const u=j/18,theta=mix(1.067,-.73,u),z=sin(theta),y=cos(theta)
@@ -1092,9 +1094,9 @@ export function addHair(c,head,torso){
  // The previous studio preset made every lock read like lacquered plastic.
  // A rougher, lower-clearcoat cuticle keeps directional highlights while
  // preserving the dry breakup of real hair under a soft key light.
- const cuticle=studio?new T.MeshPhysicalMaterial({...filament,alphaTest:.12,roughness:.69,clearcoat:.025,clearcoatRoughness:.43,specularIntensity:.23}):new T.MeshStandardMaterial({vertexColors:true,roughness:.77,map:tex})
+ const cuticle=studio?new T.MeshPhysicalMaterial({...filament,alphaTest:.12,roughness:.78,clearcoat:.012,clearcoatRoughness:.52,specularIntensity:.15}):new T.MeshStandardMaterial({vertexColors:true,roughness:.77,map:tex})
  const rootMat=shellInk||new T.MeshStandardMaterial({vertexColors:true,roughness:.8,map:tex})
- const strays=studio?new T.MeshPhysicalMaterial({...filament,roughness:.75,specularIntensity:.16}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,side:T.DoubleSide})
+ const strays=studio?new T.MeshPhysicalMaterial({...filament,roughness:.80,specularIntensity:.12}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,side:T.DoubleSide})
  strays.userData.filament=true
  // A groom needs a visible root-to-tip shaft layer in addition to the
  // coverage cards. These narrow tubes are rooted on the same scalp field as
@@ -1103,8 +1105,8 @@ export function addHair(c,head,torso){
  // lightweight. The wide cards below provide density while these curves
  // provide strand scale and a stable root.
  const strandMaterial=new T.MeshPhysicalMaterial({
-  name:'头皮发丝 · 根部曲线',color:hair,roughness:.79,metalness:0,
-  clearcoat:.02,clearcoatRoughness:.45,specularIntensity:.14,side:T.FrontSide
+  name:'头皮发丝 · 根部曲线',color:hair,roughness:.82,metalness:0,
+  clearcoat:.012,clearcoatRoughness:.55,specularIntensity:.10,side:T.FrontSide
  })
  const strandCount=studio?24:retro?18:12
  for(let k=0;k<strandCount;k++){
