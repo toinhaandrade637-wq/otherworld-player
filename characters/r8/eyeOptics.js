@@ -50,7 +50,8 @@ export function irisTex(id,skin,ex){
    const L=data[n]*(1-u)+data[n+4]*u
    const H=data[n+width*4]*(1-u)+data[n+width*4+4]*u
    const ref=L+(H-L)*q
-   const clean=texture+.90*limbus*zone*smooth((ref-90)/90)
+   const chartBlend=id===2?.16:.90
+   const clean=texture+chartBlend*limbus*zone*smooth((ref-90)/90)
    a[i+c]=Math.round(ref+(a[i+c]-ref)*clean)
   }
   a[i+3]=255
