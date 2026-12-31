@@ -81,8 +81,8 @@ export const identityFeatures=[
  {eyeSpacing:.28,eyeTilt:.54,eyeOpen:1.04,lipWidth:.91,noseWing:1.06,mandible:.92},
  {eyeSpacing:.18,eyeTilt:-.24,eyeOpen:.97,lipWidth:.98,noseWing:1.01,mandible:1.02},
  {eyeSpacing:.72,eyeTilt:.16,eyeOpen:.94,lipWidth:1.05,noseWing:1.11,mandible:1.08},
- {eyeSpacing:.42,eyeTilt:.32,eyeOpen:.91,lipWidth:1.01,noseWing:1.04,mandible:1.07},
- {eyeSpacing:-.18,eyeTilt:.08,eyeOpen:1.08,lipWidth:.93,noseWing:.90,mandible:.91},
+ {eyeSpacing:.42,eyeTilt:.32,eyeOpen:.91,lipWidth:1.01,noseWing:1.04,mandible:1.02},
+ {eyeSpacing:-.18,eyeTilt:.08,eyeOpen:.99,lipWidth:.93,noseWing:.90,mandible:.91},
  {eyeSpacing:.56,eyeTilt:-.06,eyeOpen:.95,lipWidth:1.04,noseWing:1.08,mandible:1.12}
 ]
 export function featuresFor(id){return identityFeatures[id]||identityFeatures[0]}
