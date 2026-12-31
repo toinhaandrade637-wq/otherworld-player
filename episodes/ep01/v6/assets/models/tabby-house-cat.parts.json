@@ -1,1 +1,69 @@
-ewogICJ2ZXJzaW9uIjogMSwKICAiYnl0ZXMiOiAyMTA5NDAwLAogICJzaGEyNTYiOiAiYzQ2MmY3MWQ3ZDJhYTFhY2ZhOTJjYTE0YmJkOTY5MzBkZTFmNjIwZTU4NDI4ODk4M2Y3ZjIxMjQwOWEwZGJhMCIsCiAgInBhcnRzIjogWwogICAgewogICAgICAiZmlsZSI6ICJ0YWJieS1ob3VzZS1jYXQuZ2xiLnBhcnQwMCIsCiAgICAgICJieXRlcyI6IDcwMDAwMCwKICAgICAgInNoYTI1NiI6ICI5Mjk0NTBkZmE1ZTJhMTQxY2NiYmQxZTYzNTc3ODQyMjAyMWVmMjY3ZmVkZjFmNWYwMGNkNzU4OWY1ZDBlZjQ4IgogICAgfSwKICAgIHsKICAgICAgImZpbGUiOiAidGFiYnktaG91c2UtY2F0LmdsYi5wYXJ0MDEiLAogICAgICAiYnl0ZXMiOiA3MDAwMDAsCiAgICAgICJzaGEyNTYiOiAiYTI0NTg2YTA5NzMzZDNlYTM1ZjFhOGI5YWFlOGI4ZGZlNzNmODc1MTgyN2IxNzg3NTVmYzgzODU2Yjk0NWU4OSIKICAgIH0sCiAgICB7CiAgICAgICJmaWxlIjogInRhYmJ5LWhvdXNlLWNhdC5nbGIucGFydDAyIiwKICAgICAgImJ5dGVzIjogNzAwMDAwLAogICAgICAic2hhMjU2IjogImE5NTIxODFhZDQ2YTY1YzRjNmVhMmVmMWU0NzIzNGUzZTcyNWU3ZTkzYTQ1ZDY3YWEzZjQyYzMxYjg4NzczYzYiCiAgICB9LAogICAgewogICAgICAiZmlsZSI6ICJ0YWJieS1ob3VzZS1jYXQuZ2xiLnBhcnQwMyIsCiAgICAgICJieXRlcyI6IDk0MDAsCiAgICAgICJzaGEyNTYiOiAiNWJiZWQxZWE4MGU3Mjk4Y2RjMzY0MjJiZWU5ZDllMzA2MzM1MDVmZjY2NDY2MzgxZGI0ZGY3OWNkMjdlYmNjNCIKICAgIH0KICBdLAogICJzb3VyY2VMaWNlbnNlIjogIkNDMC0xLjAiLAogICJzb3VyY2VBdHRyaWJ1dGlvbiI6ICJNaW50IFRhYmJ5IEhvdXNlIENhdCwgaHR0cHM6Ly9taW50LmdnL2ZyZWUtM2QtbW9kZWxzL3RhYmJ5LWhvdXNlLWNhdCIKfQo=
+{
+  "version": 2,
+  "bytes": 2109400,
+  "sha256": "c462f71d7d2aa1acfa92ca14bbd96930de1f620e584288983f7f212409a0dba0",
+  "parts": [
+    {
+      "file": "tabby-house-cat.glb.chunk00",
+      "bytes": 180000,
+      "sha256": "d71c5f2f57cd4ba9f8a38d7e0be50ac31ea976b3d1ef2dac7032b2e253e50076"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk01",
+      "bytes": 180000,
+      "sha256": "5f283cad069e44c150a0912ce5fda2b34e2f50a558c0361b312e0db14a76f4b1"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk02",
+      "bytes": 180000,
+      "sha256": "0d846564e0b9ea276602f17a68bca872126f0731659ac0364c3e6346302cd536"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk03",
+      "bytes": 180000,
+      "sha256": "346f370e3bc706465df2c9e206f584de51622405f199635405ee497dbfbfb47e"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk04",
+      "bytes": 180000,
+      "sha256": "680019c1cb714b9dcccad85495da42b55a1bd1bf30d0fa586ae49df152a5fbc9"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk05",
+      "bytes": 180000,
+      "sha256": "e76b360194f7ca0421f41838211084d4dfc02ae69c68d4992eee9cc281ee0e11"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk06",
+      "bytes": 180000,
+      "sha256": "9dd51daa15e1732c2a938bff929535aeab96a8ebdb22130f9b21815d173fdb7f"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk07",
+      "bytes": 180000,
+      "sha256": "dc2aa53a7aa6907c670dfc3272c726a1f9ebefa70c0438f5ddeaf8943ae5026b"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk08",
+      "bytes": 180000,
+      "sha256": "ed75f4973b9f360f1df578d2c03776e8f442d6a246deda177182ba9014d552e6"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk09",
+      "bytes": 180000,
+      "sha256": "c52898d40f7213fa7ebb632b008f1710b8960b0c18aea6a714934a87993a7c4f"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk10",
+      "bytes": 180000,
+      "sha256": "d49cb4c3f7a60ba301ba9495cd9d1c1717f578775c81db2c92450e979bd5e2c9"
+    },
+    {
+      "file": "tabby-house-cat.glb.chunk11",
+      "bytes": 129400,
+      "sha256": "65e7fc0be75d9b8ddb84212967d071d8f632ce46f04fa42a3c17ba36ffa81579"
+    }
+  ],
+  "sourceLicense": "CC0-1.0",
+  "sourceAttribution": "Mint Tabby House Cat, https://mint.gg/free-3d-models/tabby-house-cat"
+}
