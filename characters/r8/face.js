@@ -198,7 +198,7 @@ export function addFace(c,head){
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
   const cheek=cheekRadius(i,y,herm(1)+jawWidth(i,y))
-  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):1
+  const narrow=i===6?.94+.025*sat((-y-8)/82):i===5?.965+.015*sat((-y-8)/82):i===1?.955-.045*sat((-y-8)/84):i===2?.96-.04*sat((-y-8)/84):i===3?.97-.03*sat((-y-8)/84):1
   return [cheek*narrow,herm(2),herm(3)]
  }
  const my=ny-33-(i===3?2:0)
@@ -319,7 +319,7 @@ export function addFace(c,head){
   const q=u*2-1,nx=f?8.9:9.5,nw=f?1.85:3.15,x=side*(nx+q*nw),y=ny-2.4+(v-.5)*(f?1.75:2.45)
   const z=surface(x,y)+(f?1.12:.43)+.24*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
-  return [x,y,z,nostrilTone.clone().multiplyScalar((.56+.22*v)*edge)]
+  return [x,y,z,nostrilTone.clone().multiplyScalar((f?.24+.12*v:.56+.22*v)*edge)]
  },side<0)
 
  for(const sign of [-1,1]){
