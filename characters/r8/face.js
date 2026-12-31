@@ -145,10 +145,7 @@ export function addFace(c,head){
  })
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
- // Director Xu's atlas cheek block creates a visible triangle in strict
- // profile. Let the physical vertex colour and pore response carry the skin
- // on this cast until the calibrated face plate replaces that atlas.
- skinMat.map=i===6?null:tintMap(i)
+ skinMat.map=tintMap(i)
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
  let state=98731+i
  for(let k=0;k<size*size;k++){
