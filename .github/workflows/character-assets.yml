@@ -53,7 +53,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          chromium_bin="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux/chrome' -print -quit)"
+          chromium_bin="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux*/chrome' -print -quit)"
           test -x "$chromium_bin"
           CHROMIUM_BIN="$chromium_bin" \
           HERO_EVIDENCE_DIR="$GITHUB_WORKSPACE/artifacts/characters-hero-evidence" \
