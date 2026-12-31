@@ -49,7 +49,12 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
  // generic chin knots left a short, flat shelf before the neck return. Keep
  // the endpoint shared with the skull, then inset only the mental arc and
  // widen its final fade so the chin rounds into the throat continuously.
- const jawInset=[2.80,0,0,0,0,0,3.40,0][id]||0
+ // The lower profile still held a nearly constant anterior value from the
+ // mental point into the throat. That creates the square, mannequin-like
+ // chin seen in a strict side view. Pull the return back progressively while
+ // keeping the shared endpoint at the skull so the jaw becomes a continuous
+ // oval arc instead of a flat shelf.
+ const jawInset=[6.40,0,0,0,0,0,6.10,0][id]||0
  const jawFade=(id===0||id===6)?4.6:2.6
  const profile=interpolator([
   [-36,86.8],[-23,90],[-13,root+2.55],[-4,root+.34],[.5,root],
