@@ -35,6 +35,12 @@ function neutralizeFeatures(source,w,h){
 }
 export function tintMap(id){
  const w=id?EW:W,h=id?EH:H,data=neutralizeFeatures(atlas[id],w,h)
+ const base=[222,176,148]
+ for(let k=0;k<data.length;k+=4){
+  data[k]=Math.round(data[k]*.42+base[0]*.58)
+  data[k+1]=Math.round(data[k+1]*.42+base[1]*.58)
+  data[k+2]=Math.round(data[k+2]*.42+base[2]*.58)
+ }
  const a=new T.DataTexture(data,w,h,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
  a.generateMipmaps=true;a.anisotropy=1;a.colorSpace=T.SRGBColorSpace;a.needsUpdate=true
