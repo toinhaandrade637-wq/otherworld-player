@@ -1787,7 +1787,14 @@
       const darkWood=M(0x3a281c,.83);
       // Open shelves at sides, centre flush sliding doors, continuous framed top.
       const z=-4.275,dep=.435,yFloor=.09,carcH=.47,cTop=.575,topSurface=cTop+.035/2,lowerSurface=yFloor+.035/2;
+      // Diagnostic: a real inset continuous 5mm levelling board bears
+      // the cabinet on the crowns of the wooden floor. The original
+      // plinth/props stay exact. Its rear edge clears the existing rear
+      // skirting rather than enlarging that old joint's intersection.
+      const plinthValues=new URLSearchParams(globalThis.location?.search||'').getAll('consolePlinth');
+      const seatedPlinth=physicalConsole&&plinthValues.length===1&&plinthValues[0]==='seated';
       box(cw-.09,.07,.345,darkWood,ccx,.04,z-.029).name='consoleInsetPlinth';
+      if(seatedPlinth)box(cw-.13,.005,.28,darkWood,ccx,.0025,z-.015).name='consoleInsetPlinthLeveler';
       box(cw,.035,dep,archWood,ccx,yFloor,z).name='consoleLowerPanel';
       box(cw,.035,dep,archWood,ccx,cTop,z).name='consoleTop';
       box(cw,.47,.022,darkWood,ccx,.33,-4.475).name='consoleBacking';

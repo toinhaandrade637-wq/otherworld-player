@@ -1,0 +1,134 @@
+{
+  "scope": "exact native R65 full authored world/floor contact and static plan; approximate construction visual only, no GPU/structural rating",
+  "baseline": "579b5c05ce8012575fa689496a3a2c7ef8cd3e62",
+  "gateCases": 8,
+  "existingRearSkirtingOverlapMm": 26.499998956919235,
+  "newLevelerSkirtingClearanceMm": 19.999999850988104,
+  "levelerBounds": {
+    "min": [
+      -5.634999847412109,
+      5.5879354528970415e-11,
+      -4.4300000005960465
+    ],
+    "max": [
+      3.9349998474121093,
+      0.004999999944120646,
+      -4.149999999403954
+    ],
+    "span": [
+      9.569999694824219,
+      0.004999999888241291,
+      0.2800000011920929
+    ]
+  },
+  "contactAreaM2": 2.63278252479235,
+  "contactRatio": 0.9825282122479525,
+  "boardRectangles": 89,
+  "actualFloorRays": {
+    "count": 873,
+    "boards": {
+      "count": 844,
+      "min": 5.5879354528970415e-08,
+      "max": 5.5879354528970415e-08
+    },
+    "seams": {
+      "count": 29,
+      "min": 2.100000055878371,
+      "max": 2.1000000558784326
+    }
+  },
+  "plinthLevelerContactRays": {
+    "valid": 105,
+    "min": -9.313225711460316e-08,
+    "max": -9.313225711460316e-08
+  },
+  "preservedCabinetJoint": {
+    "valid": 105,
+    "min": -2.500000223517429,
+    "max": -2.500000223517429
+  },
+  "oneAddedMeshTriangles": 12,
+  "allExistingMeshHashParity": {
+    "default": {
+      "count": 1880,
+      "sha": "f1680d39db6669aba8898880124f46cba44253fd6b6c309843c8e659d10a8f7f"
+    },
+    "seated": {
+      "count": 1880,
+      "sha": "f1680d39db6669aba8898880124f46cba44253fd6b6c309843c8e659d10a8f7f"
+    },
+    "speakers-default": {
+      "count": 1886,
+      "sha": "1736dba455577ca3d2a6b2a303bdda551d19ac101807b0a4ece3fd8efc057668"
+    },
+    "speakers-seated": {
+      "count": 1886,
+      "sha": "1736dba455577ca3d2a6b2a303bdda551d19ac101807b0a4ece3fd8efc057668"
+    },
+    "r65-base": {
+      "count": 1880,
+      "sha": "f1680d39db6669aba8898880124f46cba44253fd6b6c309843c8e659d10a8f7f"
+    },
+    "r65-speakers": {
+      "count": 1886,
+      "sha": "1736dba455577ca3d2a6b2a303bdda551d19ac101807b0a4ece3fd8efc057668"
+    }
+  },
+  "localGridParity": {
+    "seated": [
+      {
+        "mode": "human",
+        "count": 6622,
+        "combinedLegal": 2806,
+        "combinedSHA": "4722215408f34ea4a5f351b803bbdf11b4a9a8964805434cc74a496dab64dfdb",
+        "physicalOnlySHA": "1ac7a8d86f2abb0923ee1e89c6ed3af55c2814a103de53c57fd332e00993c549",
+        "physicalOnlyLegal": 3303,
+        "physicalOutsidePlinthSHA": "d4f9da729e82623b9a26508048b6c0e3feaffd76465b2d92ed3ad3b273cdc34d",
+        "plinthInteriorSamples": 1544
+      },
+      {
+        "mode": "micro",
+        "count": 6622,
+        "combinedLegal": 4267,
+        "combinedSHA": "da7bc2206ec510cb88a92c8f8db44855c06df5e9321e222b8e4524b4b20b7611",
+        "physicalOnlySHA": "f738a143cbacd713dccc94926b32a3c534923f83c4f5154118f816c961b78403",
+        "physicalOnlyLegal": 4683,
+        "physicalOutsidePlinthSHA": "be0d0c30bd84333616cf5dfc3754bc341e3a6f45a6740a4023ddcf15f3ef1609",
+        "plinthInteriorSamples": 1544
+      }
+    ],
+    "speakers-seated": [
+      {
+        "mode": "human",
+        "count": 6622,
+        "combinedLegal": 2444,
+        "combinedSHA": "bfc5a4cf8e50580d35216e58770cbe8f9dad7bf47f16c5c3b1449cbdf7d18f7b",
+        "physicalOnlySHA": "f04acb9dcdc276b6e4147ac636a64d50dd8507631bf22045032e869854a44665",
+        "physicalOnlyLegal": 2869,
+        "physicalOutsidePlinthSHA": "418b0785ed53f7ff6a57f166a3121e099b8bada40f1f84669de922b899c5e224",
+        "plinthInteriorSamples": 1544
+      },
+      {
+        "mode": "micro",
+        "count": 6622,
+        "combinedLegal": 4087,
+        "combinedSHA": "5961d58c1ef0a6fa2ce4e19c77bb230db481848cef6360ded931feab1a3b8b51",
+        "physicalOnlySHA": "e917e85a1337019fc378ed6bfdc629ed5d64c9ee911f6bb1e59a5f072c862828",
+        "physicalOnlyLegal": 4665,
+        "physicalOutsidePlinthSHA": "f645bf15e7fe9a3550a6d813f6f7d7524a69bcbe65e3f53862c829dc5e45bfac",
+        "plinthInteriorSamples": 1544
+      }
+    ]
+  },
+  "allFourRoutesAndPlanParity": true,
+  "speakerOptionParity": true,
+  "defaultExactR65": true,
+  "evidenceSHA": {
+    "default": "221db173ee1faae5c3866b17586de6f6ae2759eb429db62d85138ae282ff6bf3",
+    "seated": "618e33e6f651638227290b0a4c9593904fb11c7f3a01f45a7a51c51a9e9b6304",
+    "speakers-default": "047ea16da8d90d0bc000fff3c0e1836d8afdfc927b2aa01cec9af5fe17c43613",
+    "speakers-seated": "42986ec0f11bf6673a35ea4da6554d01478185b9730a8d7b780f5ff03014af46",
+    "r65-base": "b824fb0fb16311b78d02a36d5de4449dfca46293e2c50c5edc892bd0f0ad038d",
+    "r65-speakers": "88d8898a83c355f6c4d7663d4732754a5a8070e57e40926c9d9d3504a42c8f84"
+  }
+}

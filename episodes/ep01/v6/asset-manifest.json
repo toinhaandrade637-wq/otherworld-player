@@ -806,8 +806,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 116792,
-    "sha256": "f17d10ab5600d372db82ea717560537161e1d845bbac1466166a243661b0eb68"
+    "bytes": 122961,
+    "sha256": "a07abff06342c3e494cd0f5f04e64422cfbf1b4d9d090ed1673e55a6374d8e2b"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -876,8 +876,8 @@
   },
   {
     "path": "src/prop-finishes.js",
-    "bytes": 24062,
-    "sha256": "6bf0e5c4b244faf46b3c385de9b1f2c3cff46e00058b379ba20dedb150fc22ea"
+    "bytes": 24078,
+    "sha256": "7fb206dfa7619e6d889362751c306029d3e64b43570249359b6d3476ee9ce9b9"
   },
   {
     "path": "src/qa-chen-snag.js",
@@ -888,6 +888,11 @@
     "path": "src/qa-chip-safety.js",
     "bytes": 11344,
     "sha256": "349f7726a714e9163c03384881f66d04d99bea3cdf861e03f69a459bb7ab8f6c"
+  },
+  {
+    "path": "src/qa-ordinary-los.js",
+    "bytes": 10420,
+    "sha256": "4808456d9be34b1949f6ba66ac0825cd159f0868d86548f300433dabde16e882"
   },
   {
     "path": "src/qa-rule-demo.js",
@@ -1060,6 +1065,11 @@
     "sha256": "955a5bd6e109995d8dd28b623003eae013a6f97d0aedbc307acc63686a65afe2"
   },
   {
+    "path": "src/vendor/shortcoat-cat-eye-brdf-review.js",
+    "bytes": 4916,
+    "sha256": "4ed945e89e8fd832c3e75c26791eaca1b949a63ab48acd3fa372bcf32a1c5f17"
+  },
+  {
     "path": "src/vendor/shortcoat-cat-global-static.js",
     "bytes": 5053,
     "sha256": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310"
@@ -1146,7 +1156,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 207138,
-    "sha256": "64f98836f123435e2d4b787ca55fa73896b285c5e13aba315fd0b2c29458126a"
+    "bytes": 207723,
+    "sha256": "c65c84ce43a69883a039a9421022c9a7712b2a29d5d64dcb507d64c8fa001de3"
   }
 ]

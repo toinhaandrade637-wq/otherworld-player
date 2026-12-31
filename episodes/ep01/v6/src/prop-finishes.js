@@ -289,8 +289,8 @@ function palmBank(T,view,pad,metal,sheet){
   shutters.push({capMesh,x,z});
  }
  const hatch=pad.getObjectByName('keySlidingHatch'),render=view.render;
- view.render=function(q){
-  const result=render.call(this,q);sheet(q);
+ view.render=function(q,...args){
+  const result=render.call(this,q,...args);sheet(q);
   const travel=Math.max(0,Math.min(1,hatch.position.x/.03));
   for(const {capMesh,x} of shutters)capMesh.position.x=x+.008*travel;
   return result;

@@ -1,0 +1,36 @@
+{
+  "scope": "Native Mesa EGL/GLES3 syntax+link contract of actual modified r160 shader chunks with standard roughness/metalness macros and minimal enclosing vertex+fragment harness; not full Three WebGLRenderer program, actual scene image or GPU performance",
+  "EGL": "1.5",
+  "GLVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "rows": {
+    "baseline": {
+      "vert": {
+        "compiled": true,
+        "log": "",
+        "sha": "ecea326340dfbfa559ce3fe52875a2f197449d2a8621a58d6c2e5f8c43d8d043"
+      },
+      "frag": {
+        "compiled": true,
+        "log": "",
+        "sha": "22d1089e8324acc6efe0e61e1cd56a91aa17032c9c25aa107d29a0bc5960c780"
+      },
+      "linked": true,
+      "linkLog": ""
+    },
+    "candidate": {
+      "vert": {
+        "compiled": true,
+        "log": "",
+        "sha": "0dd890f58fb7bcf84040b645a7b9157a8e219fb18b6a2abbdeefd0f09cd8e9dd"
+      },
+      "frag": {
+        "compiled": true,
+        "log": "",
+        "sha": "97be36fbc9434db63d13462cf3c90015e2a0cad9a2fd4089ace279435a7052d7"
+      },
+      "linked": true,
+      "linkLog": ""
+    }
+  }
+}

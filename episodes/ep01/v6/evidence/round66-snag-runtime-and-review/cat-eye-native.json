@@ -1,0 +1,175 @@
+{
+  "scope": "exact R65 optional eye BRDF native source decoder/geometry/shader source verification; not actual GL compile or appearance; no new optical geometry",
+  "baselineMainSHA": "6aad02bc6f873686cb3aa4b2b7bcba2690fb2a33990954fa378da2d12cd0a5c4",
+  "candidateMainSHA": "a07abff06342c3e494cd0f5f04e64422cfbf1b4d9d090ed1673e55a6374d8e2b",
+  "baselineLoaderSHA": "115ba879a80e26717eadd8bbef0f0b50d74f26199319b07b7d8b7d0ee7ba7310",
+  "candidateLoaderSHA": "4ed945e89e8fd832c3e75c26791eaca1b949a63ab48acd3fa372bcf32a1c5f17",
+  "sourceSHA": "8ea4b332421972870000da7374e54c0d3f3b47c588e0b7a656ea37a3a3114a09",
+  "gateCases": 18,
+  "actualSelectorImports": [
+    {
+      "query": "",
+      "spec": "./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r56-dielectric-review"
+    },
+    {
+      "query": "?catEye=wet140",
+      "spec": "./vendor/shortcoat-cat-eye-brdf-review.js?v=source-eye-wet140-review-r65"
+    }
+  ],
+  "defaultEyeVendorNotImported": true,
+  "negative": [
+    "double build",
+    "shader missing roughness include",
+    "shader duplicate roughness include",
+    "foreign shader version",
+    "corrupt actual source manifest"
+  ],
+  "images": [
+    {
+      "sha256": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+      "decodedRGBA": "5bb2b35e1ff89f0f51087a2fb493abe20893f2ceaa35db66379dd6ce2c066fa1",
+      "bytes": 21197,
+      "width": 1024,
+      "height": 1024,
+      "opts": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    },
+    {
+      "sha256": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+      "decodedRGBA": "17f77df9f2b1715278c9c958f7e073120f3380d62df0d64d14b25628c814ff6d",
+      "bytes": 283962,
+      "width": 1024,
+      "height": 1024,
+      "opts": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    },
+    {
+      "sha256": "e168666093666f443d69b391fa580bb07a71ee322672cb52d2346d5bb1ae5dc2",
+      "decodedRGBA": "17f77df9f2b1715278c9c958f7e073120f3380d62df0d64d14b25628c814ff6d",
+      "bytes": 283962,
+      "width": 1024,
+      "height": 1024,
+      "opts": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    },
+    {
+      "sha256": "04f2da669fec815614da5a54930c34fc8ed8535d23bb1308902ac67e737d94e4",
+      "decodedRGBA": "5bb2b35e1ff89f0f51087a2fb493abe20893f2ceaa35db66379dd6ce2c066fa1",
+      "bytes": 21197,
+      "width": 1024,
+      "height": 1024,
+      "opts": {
+        "premultiplyAlpha": "none",
+        "colorSpaceConversion": "none"
+      }
+    }
+  ],
+  "requestCount": 67,
+  "additionalRequests": 0,
+  "geometryUnchanged": true,
+  "materialRenderPropertiesUnchanged": true,
+  "textureSourcesUnchanged": true,
+  "additionalTextureCount": 0,
+  "additionalGeometryCount": 0,
+  "materialPropertyCount": 75,
+  "sourceShaderChunkSHA": {
+    "roughnessmap_fragment": "50e4b8ecae91bb4585ed6a84dc8d20c4abce3a97a08e71841bbfbbfe03b3d8e3",
+    "metalnessmap_fragment": "2f7f39fe9a9106cff4961d5053d6a896d29b77147d43e374aaff50fea1152a59",
+    "lights_physical_fragment": "935ef1ac2d0b3d5522e1775ca12aa432c42d5190bc5c5bfb219240d4303333db"
+  },
+  "patchedVertexSHA": "2547c168387788a182c9c5f2b44bb875e0e2b0b7099c157114843bebd19803e3",
+  "patchedFragmentSHA": "8487c26d0d4013f20bf7c1eb7d5ea2051127b06bc969fbd47e793d24fb080993",
+  "onlyShaderHookAndKey": true,
+  "unrecognizedShaderFallbackByteIdentical": true,
+  "poses": [
+    {
+      "t": 0,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 35,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 50,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 87,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 88,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 120,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 403,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 480.8,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 495,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 536,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 1390,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 1613,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    },
+    {
+      "t": 1700,
+      "vertices": 212806,
+      "maxWorldDelta": 0
+    }
+  ],
+  "maxWorldDelta": 0,
+  "eyeReview": {
+    "shaderStatus": "patched-source-shader",
+    "scope": "opaque effective interface on existing source low-roughness eye patches only",
+    "effectiveIOR": 1.4,
+    "dielectricF0": 0.027777777777777766,
+    "roughnessMultiplier": 0.9,
+    "rawSpatialInnerOuter": [
+      0.009,
+      0.012
+    ],
+    "sourceRoughnessInnerOuter": [
+      0.3,
+      0.46
+    ],
+    "newTextures": 0,
+    "newGeometry": 0
+  }
+}

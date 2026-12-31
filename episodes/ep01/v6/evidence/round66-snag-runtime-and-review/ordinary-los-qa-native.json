@@ -1,0 +1,261 @@
+{
+  "scope": "Actual current native room/stage ray geometry and source hook, mock browser renderer/context gate only; not an observed browser receipt.",
+  "candidateSha": "a07abff06342c3e494cd0f5f04e64422cfbf1b4d9d090ed1673e55a6374d8e2b",
+  "gateNegative": 8,
+  "exactBrowserSuiteNative": [
+    {
+      "t": 70,
+      "id": "aye",
+      "tag": "takeChip",
+      "k": "chip1",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 70,
+      "id": "aye",
+      "tag": "takeChip",
+      "k": "down",
+      "hitCount": 3,
+      "ok": false,
+      "firstBlock": {
+        "tag": "takeChip",
+        "object": "rug",
+        "distance": 0.02699999999999998,
+        "total": 0.078
+      },
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 70,
+      "id": "aye",
+      "tag": "takeChip",
+      "k": "near",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 70,
+      "id": "aye",
+      "tag": "notch",
+      "k": "sofa",
+      "hitCount": 1,
+      "ok": false,
+      "firstBlock": {
+        "tag": "notch",
+        "object": "A15.03_underside",
+        "distance": 0.041651448098879135,
+        "total": 0.04499730432425588
+      },
+      "originalPath": "special-full-tree",
+      "boundedPath": "special-full-tree"
+    },
+    {
+      "t": 720,
+      "id": "chen",
+      "tag": "pressRescue",
+      "k": "lever",
+      "hitCount": 3,
+      "ok": false,
+      "firstBlock": {
+        "tag": "pressRescue",
+        "object": "rescueLeverPivot",
+        "distance": 0.01713215588241226,
+        "total": 0.030364452901377792
+      },
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 720,
+      "id": "chen",
+      "tag": "takeSecond",
+      "k": "chip2",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 720,
+      "id": "chen",
+      "tag": "takeSecond",
+      "k": "near",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1200,
+      "id": "cheng",
+      "tag": "cupSight",
+      "k": "cups",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "special-full-tree",
+      "boundedPath": "special-full-tree"
+    },
+    {
+      "t": 1200,
+      "id": "ji",
+      "tag": "loopAbility",
+      "k": "hook",
+      "hitCount": 1,
+      "ok": false,
+      "firstBlock": {
+        "tag": "loopAbility",
+        "object": "laceReleaseHook",
+        "distance": 3.3047702962696013,
+        "total": 3.3172713184181957
+      },
+      "originalPath": "special-full-tree",
+      "boundedPath": "special-full-tree"
+    },
+    {
+      "t": 1200,
+      "id": "cheng",
+      "tag": "takeThird",
+      "k": "chip3",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1755,
+      "id": "cheng",
+      "tag": "depositThird",
+      "k": "slot2",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1755,
+      "id": "zhou",
+      "tag": "takePhysicalKey",
+      "k": "key",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1755,
+      "id": "zhou",
+      "tag": "takePhysicalKey",
+      "k": "near",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1762.98,
+      "id": "lin",
+      "tag": "handoffPhysicalKey",
+      "k": "key",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1762.98,
+      "id": "lin",
+      "tag": "handoffPhysicalKey",
+      "k": "near",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1766.84,
+      "id": "lin",
+      "tag": "insertPhysicalKey",
+      "k": "lock",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1766.84,
+      "id": "lin",
+      "tag": "insertPhysicalKey",
+      "k": "down",
+      "hitCount": 6,
+      "ok": false,
+      "firstBlock": {
+        "tag": "insertPhysicalKey",
+        "object": "rubber_pad_with_recesses",
+        "distance": 0.02709999999646097,
+        "total": 0.0864
+      },
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1780,
+      "id": "zhou",
+      "tag": "pressOwnPalm",
+      "k": "palm",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    },
+    {
+      "t": 1780,
+      "id": "zhou",
+      "tag": "pressOwnPalm",
+      "k": "near",
+      "hitCount": 0,
+      "ok": true,
+      "firstBlock": null,
+      "originalPath": "original-full-tree",
+      "boundedPath": "bounded-native"
+    }
+  ],
+  "actualSceneInventory": {
+    "threeRevision": "160",
+    "authoredNoop": [],
+    "unknown": [],
+    "cat": "f27bbecb-a51e-498a-a927-5fd404bef95c",
+    "people": "0e77d68c-8256-484d-9bca-45ac9f53902e",
+    "root": "0dba6b8e-498d-4a76-a88b-3a0cc9e8841e"
+  },
+  "actualOriginal": {
+    "path": "original-full-tree",
+    "hits": 0
+  },
+  "actualBounded": {
+    "path": "bounded-native",
+    "hits": 0
+  },
+  "specialOriginalPath": "special-full-tree",
+  "specialBoundedPath": "special-full-tree",
+  "allSortedHitFieldsEqual": true,
+  "stateAndRayRestored": true
+}

@@ -77,7 +77,9 @@
   const catDielectric0=catGlobalNamespace&&catMaterialParams.length===1&&catMaterialParams[0]==='dielectric0';
   const catNormalParams=new URLSearchParams(location.search).getAll('catNormal');
   const catSourceNormal1k=catGlobalNamespace&&catNormalParams.length===1&&catNormalParams[0]==='source1k';
-  const loadRiggedCat=async()=>await (await import(catSourceNormal1k?"./vendor/shortcoat-cat-source-normal-review.js?v=source-normal-vector1k-review-r60":catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r56-dielectric-review":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat(...(catDielectric0?[{dielectric0:true}]:[]));
+  const catEyeParams=new URLSearchParams(location.search).getAll('catEye');
+  const catEyeWet140=catGlobalNamespace&&catMaterialParams.length===0&&catNormalParams.length===0&&catEyeParams.length===1&&catEyeParams[0]==='wet140';
+  const loadRiggedCat=async()=>await (await import(catEyeWet140?"./vendor/shortcoat-cat-eye-brdf-review.js?v=source-eye-wet140-review-r65":catSourceNormal1k?"./vendor/shortcoat-cat-source-normal-review.js?v=source-normal-vector1k-review-r60":catGlobalNamespace?"./vendor/shortcoat-cat-global-static.js?v=static-global160-owned-buffer-r56-dielectric-review":"./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat(...(catDielectric0?[{dielectric0:true}]:[]));
   // Opt-in network scheduling test only: both exact payloads are still
   // required before world construction. Observe early rejections immediately.
   const earlyTextureLoad=bootOverlap?loadTextures():null;
@@ -165,7 +167,7 @@
   stageView.thirdView?.bind?.(stageView,world);
   window.EP01VisualGrade?.apply(T,world,scene,renderer,{textures:TX,stage:stageView.stage});
   await bootStage('cat-coat','正在配置狸花猫表面与毛发…');
-const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness,globalMaterial:m instanceof T.Material,textureOwnership:Object.fromEntries(Object.entries(m).filter(([,v])=>v?.isTexture).map(([k,v])=>[k,{texture:v instanceof T.Texture,source:v.source instanceof T.Source}]))}));meshes.push({name:o.name,visible,globalObject:o instanceof T.Object3D,globalGeometry:o.geometry instanceof T.BufferGeometry,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed Grab3D domestic short-haired tabby CC0 source mesh",namespaceMode:catGlobalNamespace?"global160":"legacy159",sourceAsset:"grab3d-cat-light.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes,...(catSourceNormal1k?{sourceNormalReview:hooks.catRig?.group?.userData?.sourceNormalReview??null}:{})};})();
+const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isMesh)return;let visible=true;for(let p=o;p;p=p.parent)visible=visible&&p.visible;const materials=(Array.isArray(o.material)?o.material:[o.material]).map(m=>({name:m.name,map:!!m.map,normalMap:!!m.normalMap,roughness:m.roughness,metalness:m.metalness,globalMaterial:m instanceof T.Material,textureOwnership:Object.fromEntries(Object.entries(m).filter(([,v])=>v?.isTexture).map(([k,v])=>[k,{texture:v instanceof T.Texture,source:v.source instanceof T.Source}]))}));meshes.push({name:o.name,visible,globalObject:o instanceof T.Object3D,globalGeometry:o.geometry instanceof T.BufferGeometry,vertices:o.geometry.attributes.position?.count??0,triangles:o.geometry.index?.count?o.geometry.index.count/3:0,materials});});return{ok:meshes.length===1&&meshes[0].visible,mode:"fixed Grab3D domestic short-haired tabby CC0 source mesh",namespaceMode:catGlobalNamespace?"global160":"legacy159",sourceAsset:"grab3d-cat-light.glb",faceFrozen:true,eyeSocketsFrozen:true,proceduralFace:false,skins:meshes,...(catSourceNormal1k?{sourceNormalReview:hooks.catRig?.group?.userData?.sourceNormalReview??null}:{}),...(catEyeWet140?{sourceEyeReview:hooks.catRig?.group?.userData?.sourceEyeReview??null}:{})};})();
   // Current WIP: physically sampled architectural area light; retain
   // grade=2 as the stable comparison/fallback in demanding environments.
   const useAreaLighting=new URLSearchParams(location.search).get('grade')!=='2';
@@ -436,8 +438,8 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const ordinaryLOSValues=new URLSearchParams(location.search).getAll('ordinaryLOS');
   const ordinaryLOSBounded=ordinaryLOSValues.length===1&&ordinaryLOSValues[0]==='bounded';
   const ordinaryLOSRaycasts=new Set([T.Mesh.prototype.raycast,T.SkinnedMesh.prototype.raycast,T.InstancedMesh.prototype.raycast,T.Line.prototype.raycast,T.Points.prototype.raycast,T.Sprite.prototype.raycast]);
-  function ordinaryLOSIntersections(ray,root,accept){
-    if(String(T.REVISION)!=='160')return ray.intersectObject(root,true).filter(h=>accept(h.object));
+  function ordinaryLOSIntersections(ray,root,accept,review=null){
+    if(String(T.REVISION)!=='160'){if(review)review.path='revision-full-tree';return ray.intersectObject(root,true).filter(h=>accept(h.object));}
     const list=[];let fallback=false;
     // The actual 51,584-triangle woven rug has no native local bbox by
     // default, so its tall bounding sphere can trigger a full triangle
@@ -462,9 +464,11 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
       }
       if(accept(o)&&!rugMiss(o))list.push(o);
     });
+    if(review)review.path=fallback?'unknown-custom-full-tree':'bounded-native';
     return (fallback?ray.intersectObject(root,true):ray.intersectObjects(list,false)).filter(h=>accept(h.object));
   }
-  function actualVisible(id,point,tag){
+  function actualVisible(id,point,tag,review=null){
+    const start=review?performance.now():0;
     const a=stageView.actors[id];if(!a)return false;
     scene.updateMatrixWorld(true);const origin=new T.Vector3(a.position.x,a.position.y+.027,a.position.z),end=worldV(point),v=end.clone().sub(origin),len=v.length();
     if(len<1e-6)return true;liveRay.set(origin,v.normalize());liveRay.near=.0005;liveRay.far=Math.max(.0005,len-.003);
@@ -476,9 +480,58 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
       &&!(tag==='cupSight'&&belongs(o,world.root.getObjectByName('A15.06_Cup')))
       &&!(tag==='loopAbility'&&belongs(o,stageView.thirdView?.ring))
       &&!(['takePhysicalKey','handoffPhysicalKey','insertPhysicalKey'].includes(tag)&&belongs(o,stageView.key));
-    const hits=!ordinaryLOSBounded||special?liveRay.intersectObject(world.root,true).filter(h=>accept(h.object)):ordinaryLOSIntersections(liveRay,world.root,accept);
+    const bounded=review?review.bounded:ordinaryLOSBounded;
+    if(review)review.path=special?'special-full-tree':'original-full-tree';
+    const hits=!bounded||special?liveRay.intersectObject(world.root,true).filter(h=>accept(h.object)):ordinaryLOSIntersections(liveRay,world.root,accept,review);
+    if(review){review.ms=performance.now()-start;review.hits=hits;}
     if(hits.length)live.lastBlock={tag,object:hits[0].object.name||hits[0].object.parent?.name||'mesh',distance:hits[0].distance,total:len};
     return !hits.length;
+  }
+  // Explicit same-origin, standalone read-only ordinary LOS benchmark.
+  // No live or score commands, no scene additions, no per-frame hooks.
+  let qaOrdinaryLOS=false;
+  try{
+    const parentURL=new URL(window.parent.location.href),expected=new URL('qa-ordinary-los.html',location.href);
+    const one=(p,k,v)=>p.getAll(k).length===1&&p.get(k)===v;
+    qaOrdinaryLOS=qaManual&&window.self!==window.top&&parentURL.origin===location.origin&&parentURL.pathname===expected.pathname&&
+      one(finishQuery,'qa','1')&&one(finishQuery,'ordinaryLosQA','1')&&one(parentURL.searchParams,'ordinaryLosQA','1')&&
+      !finishQuery.has('ordinaryLOS')&&!finishQuery.has('stills')&&!finishQuery.has('ruleDemoDraw')&&!finishQuery.has('keyTerminalDraw')&&!finishQuery.has('snagDiagnosticDraw')&&!finishQuery.has('renderProbe')&&!finishQuery.has('renderWatch');
+  }catch(_){}
+  let losQAContextEpoch=0,losQAVisibilityEpoch=0;
+  if(qaOrdinaryLOS){
+    renderer.domElement.addEventListener('webglcontextlost',()=>{losQAContextEpoch++;});
+    renderer.domElement.addEventListener('webglcontextrestored',()=>{losQAContextEpoch++;});
+    document.addEventListener('visibilitychange',()=>{losQAVisibilityEpoch++;});
+  }
+  const losQATags=['takeChip','passChip','deposit','pressRescue','takeSecond','passSecond','depositSecond','takeThird','passThird','depositThird','takePhysicalKey','handoffPhysicalKey','insertPhysicalKey','pressOwnPalm','notch','cupSight','loopAbility'];
+  const losQASpecial=['notch','cupSight','loopAbility'];
+  function losQAState(){
+    const gl=renderer.getContext(),size=renderer.getDrawingBufferSize(new T.Vector2()),rect=renderer.domElement.getBoundingClientRect(),q=stageView.last();
+    return {contextOK:!!gl&&!gl.isContextLost(),contextEpoch:losQAContextEpoch,visibilityEpoch:losQAVisibilityEpoch,visible:!document.hidden&&document.visibilityState==='visible',bootReady:!!window.EP01Boot?.firstFrameRendered,bootAt:window.EP01Boot?.at,
+      buffer:[size.x,size.y],canvas:[rect.width,rect.height],quality:graphicsQuality.state().mode,pixelRatio:renderer.getPixelRatio(),renderCalls:renderer.info.render.calls,renderFrame:renderer.info.render.frame,storyT,storyMode,storyPlaying,liveMode,clockOn,walking:!!walkView?.active,preview:!!preview,dirty,game:game.getState(),liveRule:live.game.getState(),
+      key:{uuid:stageView.key.uuid,visible:stageView.key.visible,position:stageView.key.position.toArray(),quaternion:stageView.key.quaternion.toArray()},directorT:q?.t,actors:Story.ids.map(id=>{const a=stageView.actors[id];return{id,uuid:a.uuid,position:a.position.toArray(),quaternion:a.quaternion.toArray()};}),camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),fov:camera.fov,near:camera.near,far:camera.far},lastBlock:live.lastBlock??null};
+  }
+  function losQARequire(){
+    const s=losQAState();
+    if(!qaOrdinaryLOS||!s.bootReady||!s.contextOK||!s.visible||s.dirty||s.liveMode||!s.storyMode||s.storyPlaying||s.clockOn||s.walking||s.preview||!s.buffer.every(x=>x>0)||!s.canvas.every(x=>x>0)||rendererRecovery?.blocking())throw Error('独立静止真实场景不可用');
+    return s;
+  }
+  function losQAInventory(){
+    losQARequire();const noop=[],unknown=[];world.root.traverse(o=>{const m=o.raycast;if(m===T.Object3D.prototype.raycast||ordinaryLOSRaycasts.has(m))return;const row={uuid:o.uuid,name:o.name,type:o.type};(typeof m==='function'&&Function.prototype.toString.call(m).replace(/\s/g,'')==='()=>{}'?noop:unknown).push(row);});
+    return {threeRevision:T.REVISION,authoredNoop:noop,unknown,cat:hooks.cat?.uuid||null,people:hooks.people?.uuid||null,root:world.root.uuid};
+  }
+  function losQAQuery(id,point,tag,mode){
+    const before=losQARequire();if(!Story.ids.includes(id)||!losQATags.includes(tag)||!Array.isArray(point)||point.length!==3||!point.every(Number.isFinite)||!['original','bounded'].includes(mode))throw Error('无效只读射线请求');
+    const a=stageView.actors[id],origin=[a.position.x,a.position.y+.027,a.position.z];
+    if(Math.hypot(...point.map((x,i)=>x-origin[i]))<1e-6)throw Error('射线长度不足');
+    const was=live.lastBlock,ray=liveRay.ray.clone(),near=liveRay.near,far=liveRay.far,review={bounded:mode==='bounded'};
+    let result;
+    try{live.lastBlock=null;const ok=actualVisible(id,point,tag,review);
+      result={ok,block:live.lastBlock?{...live.lastBlock}:null,path:review.path,ms:review.ms,origin,point:point.slice(),hits:review.hits.map(h=>({uuid:h.object.uuid,name:h.object.name,parent:h.object.parent?.name??null,distance:h.distance,point:h.point.toArray(),faceIndex:h.faceIndex??null,instanceId:h.instanceId??null,uv:h.uv?.toArray()??null,uv1:h.uv1?.toArray()??null,normal:h.normal?.toArray()??null,face:h.face?{a:h.face.a,b:h.face.b,c:h.face.c,normal:h.face.normal.toArray(),materialIndex:h.face.materialIndex}:null}))};
+    }finally{live.lastBlock=was;liveRay.ray.copy(ray);liveRay.near=near;liveRay.far=far;}
+    const after=losQARequire();if(JSON.stringify(before)!==JSON.stringify(after))throw Error('射线诊断改变场景/规则/绘制状态');
+    if(!Number.isFinite(result.ms)||result.ms<0||!result.hits.every(h=>Number.isFinite(h.distance)&&h.point.every(Number.isFinite)))throw Error('实际射线结果无效');
+    return result;
   }
   // First mechanism geometric local optics: a reachable reflective tab
   // outside the sofa shadow; the curved glass solver lives in third-view.js.
@@ -1267,6 +1320,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
     ...(qaRuleDraw?{ruleDemoDraw:drawObservedRuleFrame}:{}),
+    ...(qaOrdinaryLOS?{ordinaryLosQA:{state:losQAState,inventory:losQAInventory,query:losQAQuery}}:{}),
     ...(qaKeyDraw?{keyTerminalDraw:drawObservedKeyFrame}:{}),
     ...(qaKeyDraw?{keyTerminalDrawReceipt:()=>qaKeyLastReceipt?JSON.parse(JSON.stringify(qaKeyLastReceipt)):null}:{}),
     ...(qaSnagDraw?{snagDiagnosticQA:{checkpoint:snagReviewCheckpoint,approach:snagReviewApproach,start:snagReviewStart,stepAndDraw:snagReviewStepAndDraw,draw:drawObservedSnagFrame,observedState:snagObservedState}}:{}),
