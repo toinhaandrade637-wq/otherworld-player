@@ -1,3 +1,4 @@
+import {lines} from './blocking.js';
 import * as T from 'three';
 // Reuse the studio's exact public Bagua_Red. It loads only on request.
 export async function originalDie(root){
@@ -28,8 +29,7 @@ export function approaches(K,root){
  const {group,box,cyl,ring,rod,ball,mat}=K,g=group(root),m=mat('入场铜嵌条',0xb23924,.48,.37);
  const ink=new T.MeshBasicMaterial({color:0xffb366});
  for(const s of [-1,1])for(let i=0;i<3;i++){
-  const x=s*(2+3*i),z=1.7*(1-i),u=s*(2.73+i*1.1);
-  const p=[[x,7.5],[u,4.42],[u,z+1.05],[s*2.71,z]];
+  const z=1.7*(1-i),p=lines[(s===1?3:0)+i].arrive.points;
   for(let j=1;j<p.length;j++)rod(g,m,[p[j-1][0],.016,p[j-1][1]],[p[j][0],.016,p[j][1]],.022,.022,6);
   ring(g,ink,s*2.71,.026,z,.312,.015).rotation.x=Math.PI/2;
   rod(g,ink,[s*2.71,.06,z],[s*2.71,1.64,z],.009);ball(g,ink,s*2.71,1.64,z,.042)

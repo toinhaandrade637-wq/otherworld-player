@@ -21,7 +21,7 @@ function track(points) {
 export const lines=[];
 for(const side of [-1,1])for(let i=0;i<3;i++){
  const s=side,z=1.7*(1-i),u=s*(2.73+i*1.1),mark=[s*2.71,z];
- const arrive=track([[s*(2+3*i),7.5],[u,4.42],[u,z+1.05],mark]);
+ const arrive=track([[s*[2,5,7.1][i],7.5],[u,4.42],[u,z+1.05],mark]);
  const stepIn=track([mark,[mark[0],z+.84],[s*1.17,z+.84],[s*1.17,z]]);
  const depart=track([mark,[s*2.71,z-2.9],[s*2.71,-6.1+z],[s*.95,-9+z],[s*.95,-12.17+z]]);
  lines.push({arrive,stepIn,depart});
@@ -55,8 +55,8 @@ export function checkBlocking(rooms){
  // Check the ray to each head against a padded envelope around the ring
  // and its three hangers. This is independent of actor-to-actor spacing.
  const box=(x,y,z,w,h,d)=>new T.Box3(new T.Vector3(x-w,y,z-d),new T.Vector3(x+w,y+h,z+d));
- const hardware=[box(0,3.54,-.74,1.98,.85,.87),box(0,3.94,-.15,.12,7.3,.12),
-  ...[-1.028,1.028].map(x=>box(x,3.94,-.74,.12,7.3,.12))];
+ const hardware=[box(0,3.70,0,.99,.96,.5),box(0,4.47,.315,.10,6.9,.10),
+  ...[-.533,.533].map(x=>box(x,3.84,-.315,.10,7.5,.10))];
  const ray=new T.Ray(),v=new T.Vector3();
  const views=[21/9,16/9,4/3,9/16].map(a=>new T.PerspectiveCamera(51,a,.083,204));
  let min=Infinity,previous;

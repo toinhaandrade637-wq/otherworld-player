@@ -86,8 +86,8 @@ export function finish(renderer,scene,camera,K){
  };
 }
 // A separate, obliquely clipped reflection camera for the oxblood floor.
-export function polish(scene,K){
- const g=new T.Shape([[-4.5,-15.5],[4.5,-15.5],[7.8,-12.5],[10,-8],[11,-4.3],[11,4.3],[9,8],[5,11.5],[2.18,11.5],[2.18,24],[-2.18,24],[-2.18,11.5],[-5,11.5],[-9,8],[-11,4.3],[-11,-4.3],[-10,-8],[-7.8,-12.5]].map(([x,z])=>new T.Vector2(x,-z)));
+export function polish(scene,K,outline){
+ const g=new T.Shape(outline.map(([x,z])=>new T.Vector2(x,-z)));
  const target=new T.WebGLRenderTarget(576,320,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),mirror=new T.PerspectiveCamera(),matrix=new T.Matrix4();
  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{reflectMap:{value:target.texture},vp:{value:matrix}},
  vertexShader:`varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,

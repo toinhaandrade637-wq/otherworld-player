@@ -106,6 +106,8 @@ const fragmentShader=`
    vec2 delta=abs(q)-vec2(9.7,3.2);
    float torch=exp(-.3*sq(delta)) +exp(-.27*sq(vec2(abs(p.x)-3.4,p.z+14.3)));
    float key=exp(-.062*sq(q));
+   torch+=.78*exp(-.36*sq(vec2(abs(p.x)-3.65,p.z+10.)));
+   torch+=.63*exp(-.61*sq(vec2(abs(p.x)-2.99,p.z-9.67)));
    float ca=exp(-1.36*sq(abs(q)-vec2(9.98,3.19)))+exp(-1.35*sq(vec2(abs(p.x)-3.49,p.z+14.33)));
    if(p.z>11.5)torch+=.68*exp(-.83*sq(vec2(abs(p.x)-2.,mod(p.z+1.2,3.17)-1.58)));
    if(p.z>24.)torch+=.42*exp(-.52*pow(abs(length(q-vec2(0.,36.))-10.),2.));
@@ -128,7 +130,18 @@ const fragmentShader=`
     float stress=field(q*2.+field(q*6.))*.51+.49*field(q*.75);
     c*=.64+.64*stress;
     c+=vec3(.038,.018,.012)*pow(1.-abs(stress-.47),48.);
-    c+=vec3(.74,.42,.23)*rim*.27+vec3(1.,.68,.49)*shine*(.51+field(q*.85)*.52);
+    // Inlaid compass. Four narrow spokes meet each division in
+    // the second ring. The angular width is constant in metres.
+    float spokes=sin(12.*angle)*r/12.;
+    float tick=stroke(spokes,.011,px)*smoothstep(2.8,3.1,r)*(1.-smoothstep(9.7,10.5,r));
+    float dots=length(vec2(spokes,min(abs(r-5.75),abs(r-9.68))));
+    tick+=stroke(dots,.049,px);
+    float vein=field(2.7*q+.48*field(q*1.3));
+    float fleck=smoothstep(.74,.845,field(q*30.))*.115;
+    c*=vec3(.71,.8,.9)*(.84+.32*vein);
+    c+=vec3(.8,.57,.35)*(rim*.37+.35*tick+fleck);
+    c+=vec3(.83,.69,.63)*shine*(.61+field(q*.85)*.49);
+    c+=vec3(.048,.042,.046)*exp(-.62*sq(vec2(abs(q.x)-1.34,q.y*.49)));
    }
   }
   if(h>3.2&&h<4.6&&length(q)<2.1&&surface.x>.48)c*=vec3(.76,.61,.51);
@@ -158,28 +171,45 @@ function sectionKit(K,batch,hall){
   for(const k of [-1,1])box(o,edge,0,y+.006,k*(d*.5-.063),w+.035,.028,.044);
   return o
  };
- const corners=hall.outline;
- corners.forEach(([x,z],i)=>{
-  const [u,v]=corners[(i+1)%corners.length],w=Math.hypot(u-x,v-z),opening=([0,4,7,10].includes(i));
-  const o=wall(x,z,u,v,6.42,.55,ashlar,bronze);
-  if(!opening){
-   const n=Math.ceil(w/.46);
-   for(let j=0;j<n;j++)box(o,wood,w*((j+.5)/n-.5),3.07,-.56,.25,6.21,.63);
-   box(o,bronze,0,1.47,.24,w*.92,.18,.17);
-   box(o,glow,0,1.49,.33,w*.84,.122,.064);
-  }else if(i!==7){
-   box(o,wood,0,6.29,-.29,5.24,.36,1.05);
-   for(const r of [2.4,2.64])box(o,rim,0,6.484,-.31,2*r,.035,r===2.4?.06:.027);
-  }
-  for(const s of opening?[-1,1]:[-1]){
-   const x=s*(opening?(i===0?3.7:i===7?3.55:3.4):w/2),z=opening?.35:.07;
-   for(const [r,h,m] of [[.55,6.19,wood],[.52,6.31,bronze],[.458,6.4,ashlar],[.28,6.47,wood]])
-    cyl(o,m,x,h,z,r,r,.08,16);
-   trim(o,rim,x,6.49,z,.34,.021);
-  }
- });
+ // Section plane through the continuous ring beam, independently of the
+ // depth of the vestibule or the flat chord required for a swinging leaf.
+ const {R,zn,zs,north,south,gateZ,arcs}=hall.rotunda;
+ const radius=R+.1;
+ const beam=(r,w,y,h,m)=>{
+  const o=K.mesh(root,new T.CylinderGeometry(r,r,h,192,1,true),m,0,y,0);
+  const lip=K.mesh(root,new T.RingGeometry(r-w,r,192),m,0,y+h*.5,0);
+  lip.rotation.x=-Math.PI/2;
+  K.mesh(root,new T.CylinderGeometry(r-w,r-w,h,192,1,true,0,-tau),m,0,y,0);
+ };
+ beam(radius+.326,.652,6.255,.384,wood);
+ beam(radius+.354,.708,6.413,.064,bronze);
+ // Individual radial voussoirs with open joints and a narrow brass filet.
+ const blocks=96;
+ for(let i=0;i<blocks;i++){
+  const a=i*tau/blocks;
+  const g=new T.RingGeometry(radius-.309,radius+.309,4,1,.00115,tau/blocks-.0023);
+  const tile=K.mesh(root,g,i%12===0?rim:ashlar,0,6.454,0);
+  tile.rotation.order='YXZ';tile.rotation.y=a;tile.rotation.x=-Math.PI/2;
+ }
+ for(const r of [radius-.316,radius+.316])trim(root,rim,0,6.46,0,r,.025);
+ function top(x,z,s=1){
+   const o=group(root,x,0,z);
+   for(const [r,h,m] of [[.517,6.19,wood],[.5,6.31,bronze],[.451,6.4,ashlar],[.298,6.47,wood]])
+    cyl(o,m,0,h,0,r*s,r*s,.084,24);
+   trim(o,rim,0,6.493,0,.339*s,.023);
+ }
+ for(const [a,b] of arcs){
+   top((R-.21)*Math.sin((a+b)/2),-(R-.21)*Math.cos((a+b)/2),.71);
+ }
+ for(const s of [-1,1]){
+   for(const k of [-1,1])top(k*10.55,s*3.28,.93);
+   top(s*3.7,gateZ+.35);top(s*(north-.3),zn+.055,.94);
+   top(s*(R-.34)*Math.sin(.302),(R-.34)*Math.cos(.302));
+   wall(s*north,gateZ,s*north,zn,6.409,.49,ashlar,bronze);
+ }
+ wall(-north,gateZ,north,gateZ,6.405,.61,ashlar,bronze);
  for(const k of [-1,1]){
-  wall(k*2.4,11.65,k*2.4,24.24,3.88,.48,ashlar,bronze);
+  wall(k*(south+.15),zs,k*2.4,24.24,3.88,.48,ashlar,bronze);
   wall(11.25,k*5.5,17,k*5.5,4.48,.59,slate,iron);
   wall(11.25,k*3.88,11.25,k*5.5,4.48,.56,slate,iron);
   wall(17,k*5.5,17,k*10.4,4.48,.58,slate,iron);
@@ -408,8 +438,8 @@ export function createSection(K,renderer,scene,camera,batch,hall){
  // Heights of the frame at floor level, in metres. Each pose can be
  // evaluated independently, including when reversing or seeking.
  const keys=[
-  [0,0,-.58,9,8,'点名长桌'],
-  [5,0,-1,39,31,'三门庭'],
+  [0,0,0,8.1,6.2,'点名长桌'],
+  [5,0,0,40,31,'三门庭'],
   [11,-32,0,34,40,'蟠桃仙树'],
   [16,-10,0,48,74,'白玉阶与三门庭'],
   [22,28,0,29,39,'钟表大厅'],
@@ -422,7 +452,7 @@ export function createSection(K,renderer,scene,camera,batch,hall){
   const lerp=j=>a[j]+(b[j]-a[j])*u;
   // Approach the well vertically so the inner edges of both turns
   // separate in perspective. Keep the framing at floor level unchanged.
-  const altitude=k=>k[0]===27?25:master.pos[1];
+  const altitude=k=>k[0]===27?25:k[0]===5?40:k[0]===0?30:master.pos[1];
   const y=altitude(a)*Math.pow(altitude(b)/altitude(a),u);
   camera.position.set(lerp(1),y,lerp(2));
   camera.rotation.set(-Math.PI/2,0,0);

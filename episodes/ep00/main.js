@@ -82,7 +82,7 @@ const hall=ensureRoom('court');
 // shader is allocated on the normal entry path.
 shots.splice(1,0,
  {key:'cAtlas',label:'三域俯瞰',id:'court',pos:[0,156,10.5],look:[0,0,10.5],span:127,depth:81.5},
- {key:'cZenith',label:'三门庭 · 垂直俯视',id:'court',pos:[0,62,-1],look:[0,0,-1],span:40,depth:45.5});
+ {key:'cZenith',label:'三门庭 · 垂直俯视',id:'court',pos:[0,40,0],look:[0,0,0],span:31,depth:40});
 let section,request=0;
 const overhead=()=>mode==='crane'||mode==='orbit'&&!!current()?.span;
 function lensLimits(top){
@@ -99,7 +99,7 @@ async function loadSurvey(id,seq){
  const live=()=>seq===request&&!disposed;
  notify('正在准备俯视机位…',15000);
  try{
-  const lib=await import('./atlas.js?v=r10');
+  const lib=await import('./atlas.js?v=r11');
   if(!live())return false;
   section??=lib.createSection(K,renderer,scene,camera,batch,hall);
   for(const wing of wings){
@@ -118,7 +118,7 @@ async function loadSurvey(id,seq){
 }
 if(autoTier&&performance.now()-building>1100)K.fast=true;
 for(const [id,list] of Object.entries(cameraIndex))for(const [key,label] of list)shots.push({key,label,id});
-const reflection=polish(hall.root,K),landings=approaches(K,hall.root);
+const reflection=polish(hall.root,K,hall.polished),landings=approaches(K,hall.root);
 // Keep the backs of the two working doors visible from their respective halls.
 const portals=['garden','museum'].map(id=>{const g=hall.root.getObjectByName('portal-'+id);scene.attach(g);return {id,g}});
 
@@ -162,7 +162,7 @@ function blocking(){
  figures??=createFigures(K,hall.root);figures.group.visible=true;
  oldMarks=landings.visible;landings.visible=true;restoreSeat=subject;
  chair=subject=0;hall.seats(0);playhead=0;pause=false;mode='blocking';dir=1;pace=1;
- layout();blockPose();sync();focus();return true
+ layout();sync();focus();return true
 }
 let planOpen=false;
 function togglePlan(){planOpen=!planOpen;sync()}
@@ -205,7 +205,10 @@ function shotFov(shot){
  return camera.aspect<1.18?Math.min(98,shot.fov*1.29):shot.fov
 }
 function layout(){
- resize();if(mode==='crane')return cranePose();camera.fov=mode==='orbit'?shotFov(current()):camera.aspect<1?82:66;
+ resize();
+ if(mode==='crane')return cranePose();
+ if(mode==='blocking')return blockPose();
+ camera.fov=mode==='orbit'?shotFov(current()):camera.aspect<1?82:66;
  camera.updateProjectionMatrix();dirty=true;
 }
 function togglePortal(id){
@@ -366,7 +369,7 @@ function paceMotion(now){
   else if(elapsed<25){quick++;streak=0}
   else streak=quick=0;
   if(autoTier&&adaptive&&!K.fast&&streak>=2&&elapsed>240){
-   K.fast=true;layout();notify('移动较慢，已开启流畅走位。可在设置中切换。')
+   K.fast=true;layout();notify('移动较慢，已开启流畅走位。可在顶部「画质」切换。')
   }
   // Another burst of slow frames must never raise the raster size.
   if(streak>=3){budget=Math.min(budget,elapsed>110?.62:Math.max(.72,budget-.14));streak=0}
@@ -544,9 +547,40 @@ function invoke(id,value){
  }
  dirty=true;return true
 }
+// Exercise the production collision solver without moving the current camera.
+function verifyCircle(){
+ const hall=rooms.court,{R,arcs}=hall.rotunda,closed={museum:0,garden:0};
+ const require=(ok,msg)=>{if(!ok)throw Error('圆庭 · '+msg)};
+ const rim=hall.outline.filter(([x,z])=>Math.abs(Math.hypot(x,z)-R)<1e-6);
+ require(rim.length===arcs.length*33,'弧段端点未共圆');
+ let sag=0,steps=0;
+ for(let i=0;i<rim.length;i++){
+  if(!(i%33))continue;
+  const [x,z]=rim[i],[a,b]=rim[i-1];
+  sag=Math.max(sag,R-Math.hypot(x+a,z+b)*.5);
+ }
+ for(const r of [4.1,-6.4]){
+  let cur=[0,0,Math.abs(r)];
+  for(let i=1;i<=1440;i++){
+   const a=i*Math.PI/720;
+   cur=travel(rooms,cur,r*Math.sin(a)-cur[0],Math.abs(r)*Math.cos(a)-cur[2],closed,false);
+   require(cur,'环行受阻 '+r+' / '+i);
+   steps++;
+  }
+  require(Math.hypot(cur[0],cur[2]-Math.abs(r))<1e-6,'环行未闭合');
+ }
+ const can=(x,z,dx,dz)=>travel(rooms,[x,0,z],dx,dz,closed,false);
+ for(const s of [-1,1]){
+  require(!can(s*9,0,s*3,0),'可穿越关闭的侧门');
+  require(!can(0,5,s*13,0),'可穿越外墙');
+  require(can(s*1,9,0,4)&&can(s*1,13,0,-4),'走廊交界断开');
+  require(can(s*1,-6,0,-8.7)&&!can(s*1,-6,0,-10),'正门边界错误');
+ }
+ return {radius:R,vertices:rim.length,sag,steps}
+}
 function snapshot(){
  const button=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
- const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v=r2'}));
+ const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v=r11'}));
  return {cameras,activeCamera:active,cameraModified:modified,nativePanel:{available:false,open:false},
   readout:{canFreeWalk:mode!=='blocking'&&mode!=='crane',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?stateZone():'',touring:mode==='tour'},
   groups:[
@@ -568,7 +602,7 @@ function snapshot(){
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
  inspect:()=>({active,area,mode,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,crane:mode==='crane'?filmTime:null,zone:mode==='crane'?$('where').textContent:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
- verifyView:()=>verifyView(guides),
+ verifyCircle,verifyView:()=>verifyView(guides),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
  __OWCapture:{kind:'ep00',ready:()=>isReady,capture}});
@@ -607,7 +641,7 @@ window.addEventListener('keydown',e=>{
  }
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();drag=null});
-window.addEventListener('resize',()=>{layout();if(mode==='blocking')blockPose()});
+window.addEventListener('resize',layout);
 $('reverse').onclick=()=>{dir*=-1;pause=false;if(mode==='tour')tourPose();sync()};
 $('pause').onclick=()=>{const b=mode==='blocking',film=mode==='crane',pos=film?filmTime:b?playhead:metres,len=film?section.length:b?duration:path.length;if(pause&&(dir>0?pos>=len:pos<=0))dir*=-1;pause=!pause;sync()};
 $('pace').onclick=()=>{pace=pace===1?2:pace===2?4:1;sync()};
@@ -619,7 +653,24 @@ if(top===self){
  $('route').add(new Option('俯视长镜头 · 34 秒','crane'));
  for(const p of guides)$('route').add(new Option(p.name,p.id));
  $('action').add(new Option('空间与设置',''));
- for(const group of snapshot().groups.slice(1))for(const a of group.items)if(a.type==='button'&&a.id!=='space:crane')$('action').add(new Option(a.label,a.id));
+ // Only direct visits have a local toolbar. The studio supplies its own in an iframe.
+ const initial={fast:K.fast,eco:K.eco},quality=$('quality'),lighting=$('lighting');
+ quality.value=autoTier?'auto':K.fast?'fast':K.eco?'eco':'high';
+ quality.onchange=()=>{
+  const level=quality.value;
+  autoTier=adaptive=level==='auto';
+  K.fast=autoTier?initial.fast:level==='fast';
+  K.eco=autoTier?initial.eco:level==='eco';
+  budget=1;quick=streak=0;
+  layout();renderer.shadowMap.needsUpdate=true;dirty=true;
+  focus();
+ };
+ for(const group of snapshot().groups.slice(1))for(const a of group.items){
+  if(a.type!=='button')continue;
+  if(group.id==='light')lighting.add(new Option('光照 · '+a.label,a.id,false,a.active));
+  else if(!['space:crane','settings:fast','settings:adaptive','settings:eco'].includes(a.id))$('action').add(new Option(a.label,a.id));
+ }
+ lighting.onchange=()=>{invoke(lighting.value);focus()};
  for(let n=0;n<=7;n++)$('action').add(new Option('试灯 · '+n+' / 7','slots'+n));
  $('action').onchange=e=>{const k=e.target.value;if(k.startsWith('slots'))invoke('space:slots',+k.at(-1));else if(k)invoke(k);e.target.value=''};
  $('shot').onchange=e=>show(e.target.value);$('route').onchange=e=>{if(e.target.value==='crane')playCrane();else if(e.target.value!=='')start(+e.target.value)};

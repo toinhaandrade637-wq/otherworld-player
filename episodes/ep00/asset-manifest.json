@@ -219,8 +219,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 23445,
-      "sha256": "e5a1215cfdd2f2ea3bbf4a90d210a0cb77065e0526fa14205a4787a13da677bf",
+      "bytes": 25175,
+      "sha256": "2ba4c15c5e8d2907304f5aa5e97b22806da00c94ed32b35fd07541526412e0ff",
       "kind": "使用与空间说明"
     },
     {
@@ -249,20 +249,20 @@
     },
     {
       "path": "audit.html",
-      "bytes": 10318,
-      "sha256": "82ee1adb3d3f2358aaa8c33a68b84fd91ee7c846c4dfd08bb3454ef2b7cd65e7",
+      "bytes": 10820,
+      "sha256": "872f763746f86db04292b8bc49deb6651ee89abacf725d703d1704223dba0042",
       "kind": "路线复测"
     },
     {
       "path": "blocking.js",
-      "bytes": 6915,
-      "sha256": "dbc536ab89441f1120b4b0d438224ac3bc171629556f4811cf5a3b8ea7b1bd62",
+      "bytes": 6914,
+      "sha256": "b36e14d4e337d2a0cb3ccfe6ad37a0a36820160711242da133fe2e284f954622",
       "kind": "场景源码"
     },
     {
       "path": "court.js",
-      "bytes": 44567,
-      "sha256": "26cfbfc3e0f2a5822fdb3602c05d69802c7abbf4898ae13b0f09bbb7d24568f5",
+      "bytes": 48213,
+      "sha256": "364d9a01f4806bc2b96306be236567c1ecf67f0df9b884cb8e121a5e9d6e744d",
       "kind": "场景源码"
     },
     {
@@ -279,8 +279,8 @@
     },
     {
       "path": "finish.js",
-      "bytes": 6923,
-      "sha256": "9fd8784bb28e5717a46b8585b10cea2518b9b75b0c5c7497bc4374d7d4c6727b",
+      "bytes": 6752,
+      "sha256": "bef6cec93595cf1c622cf108ccf021037d643742d8c7e65c58a0da3fb5356f58",
       "kind": "场景源码"
     },
     {
@@ -291,8 +291,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7795,
-      "sha256": "6d1ac635ceaa7c6d482b1ce810814dae0d8c4d1c680c712d0702ca1b77dd64eb",
+      "bytes": 8786,
+      "sha256": "ea2d474996616a44fe712fd845f2238acdf7c09e287b299bbf6cdbf8d035fb8f",
       "kind": "运行入口"
     },
     {
@@ -309,8 +309,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 35194,
-      "sha256": "3c7ebd8a894fdd3dbb8cdd54a7c891b2393568d699b1eaf4356597611ebb9f0a",
+      "bytes": 37241,
+      "sha256": "99462034937cf0bc188d11514778698e409b5851b14a1b99c668306ac53de394",
       "kind": "场景源码"
     },
     {
@@ -339,8 +339,8 @@
     },
     {
       "path": "props.js",
-      "bytes": 2318,
-      "sha256": "af6de0a470c6b92f953f785357c22e9a05ed82d4ecdf7fb8ca6136831a888631",
+      "bytes": 2311,
+      "sha256": "7075a76b179d44ee85831ccb40aa8b160792fa5ef399d172b968c908ce290034",
       "kind": "场景源码"
     },
     {
@@ -351,8 +351,8 @@
     },
     {
       "path": "stills/cBack.webp",
-      "bytes": 7364,
-      "sha256": "e01c5c6b78d3b5945e429dad7f1c1f0beae405822693de70fb1df3ab04c56760",
+      "bytes": 9062,
+      "sha256": "717b4156f6bd635abd0c0e6ad60750c0f722c36350c973a943bf55f133adb064",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -369,20 +369,20 @@
     },
     {
       "path": "stills/cGallery.webp",
-      "bytes": 7822,
-      "sha256": "d1b1de0e7a1711c7c8d85a7e76de4a9ac868fe4ee54e397892dfa2bf86e76683",
+      "bytes": 8886,
+      "sha256": "fca464884147a48bcdcdd21b0ce3cc54fac8d39ecebf4b45f2781807a78abb70",
       "kind": "WebGL 实景截帧"
     },
     {
       "path": "stills/cGarden.webp",
-      "bytes": 11202,
-      "sha256": "d15e7a08d9341b4a00e7d9f1384cea9d47b013cae2ccdc2130236d8b62c3c6f4",
+      "bytes": 12340,
+      "sha256": "b7df3c466375ba33db31e970ff49aed9c8b4557a0b51d1e05c3f5e9916d947e2",
       "kind": "WebGL 实景截帧"
     },
     {
       "path": "stills/cHigh.webp",
-      "bytes": 9748,
-      "sha256": "4ad4032fc325f08921ea769bb76bbb967487e00f1ce4552ea3186a5a1d5492cc",
+      "bytes": 11622,
+      "sha256": "e481401daa810856837c258d64934e226e7e9441e27d9e1ce63c29da6b16bfa1",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -399,14 +399,14 @@
     },
     {
       "path": "stills/cMain.webp",
-      "bytes": 9236,
-      "sha256": "eae4e51de09c91550c6bfe5bf2f0f79bb7f829226612f554fea065fa66d3a030",
+      "bytes": 11014,
+      "sha256": "530e6bd4623af244df73894d28ca07e139eaf864972f217353302f8669744896",
       "kind": "WebGL 实景截帧"
     },
     {
       "path": "stills/cMuseum.webp",
-      "bytes": 11620,
-      "sha256": "5e8e3c68b62990a7cd9bc445c55623127b318e35b6f84f2434c48a199d58cdd0",
+      "bytes": 12992,
+      "sha256": "29bb61410bdc200711d5ff813324ebeda6c4a30d4a8008912da73a1423234f54",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -417,14 +417,14 @@
     },
     {
       "path": "stills/cRegistry.webp",
-      "bytes": 9530,
-      "sha256": "0231474099f434b3a17b029b36941e5dbbc43998ee4b637cbe38701c37f0052a",
+      "bytes": 10672,
+      "sha256": "893a5a465e629efa748ed349e28e26bb6ce0ee645a6b1cc5d13ac7649cd227a3",
       "kind": "WebGL 实景截帧"
     },
     {
       "path": "stills/cSnake.webp",
-      "bytes": 9454,
-      "sha256": "48dd3295904e621677c14e84f1b5df6153e0e88aba2c23b11a4763e98391763f",
+      "bytes": 13102,
+      "sha256": "4a2e6d802e2e73faccdf34c04b5e2d5bc4bd952504cab46fdd205ea892740d0c",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -441,8 +441,8 @@
     },
     {
       "path": "stills/court.webp",
-      "bytes": 8940,
-      "sha256": "26ab95c35af57e13d7a54227d38087c7570e8bf1cc0e7626b4b5bdb5fe9772a5",
+      "bytes": 10626,
+      "sha256": "3030b29152dc144968ad8f1fe2ec660b9b9d4595fdc4de20a8284cb71a71809d",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -507,8 +507,8 @@
     },
     {
       "path": "stills/hero.webp",
-      "bytes": 110322,
-      "sha256": "5d144cb0235222899f9a27a362310ceb5ada1cfecde8eb61d2b9c43f292edf40",
+      "bytes": 78528,
+      "sha256": "b0805aa2c1fa6646f3ec9d0ee3bb3b7a81547fc21b4767a93ad65301942d8c81",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -609,20 +609,20 @@
     },
     {
       "path": "atlas.js",
-      "bytes": 19351,
-      "sha256": "9f21c8694e2ecf5cee7d8daca941e74e96011b7808c829e2577db90ad59b0460",
+      "bytes": 20899,
+      "sha256": "216f7dec69f65b384179122672c1cb98486c85b9ed03c8a695378b878274f218",
       "kind": "场景源码"
     },
     {
       "path": "stills/cAtlas.webp",
-      "bytes": 21266,
-      "sha256": "09801fd2bc6c4574e35e00e21eab3c5e1ed033f8b99030fd2ffdaeeaedd34e71",
+      "bytes": 24164,
+      "sha256": "c4b4b32d013a188a2ab4b4b79dd0f72369ecc5f39e105b39be206414e240c649",
       "kind": "WebGL 实景截帧"
     },
     {
       "path": "stills/cZenith.webp",
-      "bytes": 27230,
-      "sha256": "d47108527a64f352a57232f2b6c4f87023dc7cbf5fff3a76f1437e1371799336",
+      "bytes": 30780,
+      "sha256": "18172c7a6ae64e5b783ce40ddfb5f66c50f057f196b3ffae19ba683ae546f0c3",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -630,6 +630,24 @@
       "bytes": 269328,
       "sha256": "3b0d231c094dc28a5258a589f4620f438dba5982e9b75476574dc4ebb7f79758",
       "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/zenith-r11.webp",
+      "bytes": 390394,
+      "sha256": "162e7542ab3a47e1be0b60c316fb6d59674896d60b8907024d932b1270ba7069",
+      "kind": "WebGL 圆庭实景截帧，仅文档使用"
+    },
+    {
+      "path": "stills/portrait-r11.webp",
+      "bytes": 342980,
+      "sha256": "40cfcd8efa1f71d592aef8cba3be51a8a11cfbd359cee132333be393385b29a1",
+      "kind": "WebGL 圆庭实景截帧，仅文档使用"
+    },
+    {
+      "path": "stills/atlas-r11.webp",
+      "bytes": 275330,
+      "sha256": "f141c3633fde312b63c9428326b69ece401a909455bcf0fae7ddf944978eb615",
+      "kind": "WebGL 圆庭实景截帧，仅文档使用"
     }
   ]
 }

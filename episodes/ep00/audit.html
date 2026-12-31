@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r10"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r11"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r8';
@@ -46,6 +46,8 @@ try {
  check(api?.ready,'图形环境不可用，或 120 秒内未完成加载');
  const view=api.verifyView();
  check(view.samples===39008&&view.peak<3&&view.lift<.031&&view.maxFrame<=6,'镜头连续性复测异常');
+ const circle=api.verifyCircle();
+ check(circle.radius===11.5&&circle.vertices===132&&circle.sag<.002&&circle.steps===2880,'圆弧或环行测试异常');
  const block=api.verifyBlocking();
  check(block.samples===8646&&block.spacing>=.64&&block.aspects===4,'六人走位间距不足');
  const {cameras,groups}=api.getStudioState();
@@ -94,6 +96,7 @@ try {
   check(await api.setCamera(id),'无法切入 '+id);
   api.capture();
   const q=api.inspect();
+  if(id==='cZenith')check(Math.hypot(q.eye[0],q.eye[2])<.001&&Math.abs(q.eye[1]-40)<.001,'主轴偏离桌心');
   check(q.looking[1]<-.9999&&q.built.length===3&&Object.values(q.doors).every(v=>v===0),'机位未垂直或门位异常');
   api.invoke('light:.73');api.invoke('settings:fast');api.capture();
   check(api.inspect().eye.every((v,i)=>Math.abs(q.eye[i]-v)<.001),'切换画质或光照时俯视机位漂移');
@@ -159,6 +162,7 @@ try {
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
  el.textContent=['通过 · 35 个机位编号、三域俯视与步行切换、34 秒长镜头定位及倒放、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ '圆墙半径 '+circle.radius+' 米，弧段采样 '+circle.vertices+' 点，最大弦高 '+(circle.sag*1000).toFixed(2)+' 毫米。正反环行共 '+circle.steps+' 步，检查两侧闭门、前厅止步与走廊双向通行。','',
  '七条路线正反向每 4 厘米测一次，共 '+view.samples+' 段。最大视线变化 '+view.peak+'°，最大视高变化 '+(view.lift*100).toFixed(2)+' 厘米。模拟长帧快进，最大转角 '+view.maxFrame+'°。涉水低头、抬头均保持原脚点。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';

@@ -108,53 +108,122 @@ export function build(K) {
   }
   function swag(p,w){let a=mesh(p,loop,wine,0,0,.17);a.scale.x=w;}
   const H=7.5;
-  // Chords of a vaulted rotunda; portal chords stay planar for the paired leaves.
-  const pts=[[-4.5,-15.5],[4.5,-15.5],[7.8,-12.5],[10,-8],[11,-4.3],[11,4.3],[9,8],[5,11.5],[-5,11.5],[-9,8],[-11,4.3],[-11,-4.3],[-10,-8],[-7.8,-12.5]];
+  // The four openings are chords in a single rotunda. The gate sits at
+  // the back of a short vestibule, outside the circular spring line.
+  const R=11.5,north=4.5,south=2.25,gateZ=-15.5;
+  const N=Math.asin(north/R),E=Math.asin(11/R),S=Math.asin(south/R);
+  const zn=-sqrt(R*R-north*north),zs=sqrt(R*R-south*south),side=sqrt(R*R-121);
+  const arcs=[[N,E],[pi-E,pi-S],[pi+S,pi+E],[tau-E,tau-N]];
+  const at=(a,r=R)=>[r*sin(a),-r*cos(a)];
+  const pts=[[-north,gateZ],[north,gateZ]];
+  let throat;
+  for(const [i,[a,b]] of arcs.entries()){
+    for(let j=0;j<=32;j++)pts.push(at(a+(b-a)*j/32));
+    if(i===1){
+      throat=pts.length;
+      pts.push([south,R],[-south,R]);
+    }
+  }
+  const polished=[...pts.slice(0,throat),[south,R],[2.18,R],[2.18,24],[-2.18,24],[-2.18,R],[-south,R],...pts.slice(throat+2)];
   const court=group(root);
-  function bay(parent,w,open=0,h=H){
-    if(open){
-      const span=w/2-open;
-      for(let s of [-1,1])box(parent,wall,s*(open+span*.5),h*.5,-.16,span+.01,h,.32);
-      const y=open===2.1?5:open===2.4?5.6:5.8;
-      box(parent,wall,0,(y+h)*.5,-.144,open*2+(open===2.4?.46:0),h-y,.32);
-    }else{
-      box(parent,wall,0,h*.5,-.16,w+.06,h,.32);
-      box(parent,stone,0,.78,.03,w,1.56,.16);
-      for(let j=-1;j<=1;j++) {
-        const x=j*w/3;
-        box(parent,wood,x,.77,.12,w/3-.14,1.06,.055);
-        box(parent,stone,x,.77,.151,w/3-.22,.97,.035);
-        for(let s of [-1,1])box(parent,bronze,x+s*(w/6-.083),.77,.153,.023,1.04,.018);
-      }
-      for(let y of [.09,.2,1.34,1.58,1.66,h-.29])box(parent,y===1.58?gold:bronze,0,y,.122,w,.042,.152);
-      box(parent,warm,0,1.47,.12,w-.16,.148,.032);
-      if(h>7)swag(parent,w);
-      bounce(parent,0,1.52,.23,w*1.36,3.1);
-      light(parent,0,1.6,.58,0xff8636,5,3.2);
+  // Form curved strips in a local tangent frame. Rotate each vertex normal
+  // with its section, including on the rolled metal edges.
+  const radial=(a,r=R)=>group(court,r*sin(a),0,-r*cos(a),-a);
+  function bend(g,offset=0){
+    const p=g.attributes.position,n=g.attributes.normal;
+    for(let i=0;i<p.count;i++){
+      const t=(p.getX(i)+offset)/R,r=R-p.getZ(i),x=n.getX(i),z=n.getZ(i);
+      p.setXYZ(i,r*sin(t),p.getY(i),R-r*cos(t));
+      n.setXYZ(i,x*cos(t)-z*sin(t),n.getY(i),x*sin(t)+z*cos(t))
     }
-    box(parent,col,0,h-.12,0,w+.09,.24,.44);
-    for(let y of [h-.233,h-.055])box(parent,bronze,0,y,.18,w+.15,.042,.17);
+    return g
   }
-  const shell=[];
-  for(let i=0;i<pts.length;i++) {
-    const [x,z]=pts[i],[u,v]=pts[(i+1)%pts.length],w=hypot(u-x,v-z),a=-Math.atan2(v-z,u-x);
-    let q=group(court,(x+u)/2,0,(z+v)/2,a);
-    const opening=i===0?2.4:i===4||i===10?2.1:i===7?2.25:0;
-    const draped=[1,3,5,9,11,13].includes(i);
-    bay(q,w,opening);shell.push({x,z,dx:(u-x)/w,dz:(v-z)/w,opening,inset:draped ? .91 : opening ? .84 : .76});
-    if(opening){
-      for(let d of [-1,1]) {
-        column(q,d*(opening+1.3),.35);
-        curtain(q,d*(opening+1.83),.04,d*.86);
-        candles(q,d*(opening+1.09),1.12,1.12);
-        bounce(q,d*(opening+.996),1.962,.485,3.12,4.5);
-        let piece=group(q,d*(opening+1.04),0,.11);swag(piece,2.48);
-      }
-    }else{
-      column(q,-w/2,.07,H,.68);
-      if(draped)curtain(q,.01,.11);
+  function band(q,m,w,y,z,h,d,x=0) {
+    const g=new T.BoxGeometry(w,h,d,Math.max(4,Math.ceil(w/.32)),1,1);
+    g.translate(0,0,z);mesh(q,bend(g,x),m,0,y,0);
+  }
+  // The arc abuts the flat side frames exactly at x = ±11.
+  for(const [a,b] of arcs){
+    const q=radial((a+b)/2),w=R*(b-a);
+    band(q,wall,w+.012,H/2,-.16,H,.32);
+    band(q,stone,w,.78,.03,1.56,.16);
+    for(const y of [.09,.2,1.34,1.58,1.66,H-.29])band(q,y===1.58?gold:bronze,w,y,.122,.042,.155);
+    const n=8,dx=w/n;
+    for(let j=0;j<n;j++){
+      const x=(j+.5-n/2)*dx;
+      band(q,wood,dx-.073,.77,.122,1.07,.052,x);
+      band(q,stone,dx-.156,.77,.153,.97,.035,x);
+      for(const k of [-1,1])band(q,bronze,.021,.77,.168,1.055,.02,x+k*(dx-.117)/2);
     }
+    for(const d of [-1,1]){
+      const x=w*d/4;
+      band(q,warm,w/2-.49,1.47,.145,.143,.032,x);
+      const sw=loop.clone();sw.scale(w/2,1,1);sw.translate(0,0,.18);
+      mesh(q,bend(sw,x),wine);
+      const pool=radial((a+b)/2+d*(b-a)/4);
+      bounce(pool,0,1.52,.255,w*.62,3.1);
+      light(pool,0,1.6,.58,0xff8636,5,3.2);
+      curtain(q,d*.51,.074,d*.69);
+    }
+    column(q,0,.21,H,.71);
   }
+  function framed(x,z,rot,w,open,top,height=H) {
+    const q=group(court,x,0,z,rot),panel=w/2-open;
+    for(const d of [-1,1]){
+      if(panel>0)box(q,wall,d*(open+panel/2),height/2,-.16,panel+.018,height,.32);
+    }
+    box(q,wall,0,(top+height)*.5,-.16,open*2+.04,height-top,.32);
+    box(q,col,0,height-.12,0,w+.09,.24,.44);
+    for(const y of [height-.233,height-.055])box(q,bronze,0,y,.18,w+.15,.042,.17);
+    return q;
+  }
+  const northGate=framed(0,gateZ,0,2*north,2.4,5.6,9.18);
+  for(const d of [-1,1]){
+    const q=framed(11*d,0,-d*pi/2,side*2,2.1,5);
+    for(const s of [-1,1]){
+      column(q,s*3.28,.45,H,.93);
+      candles(q,s*3.19,1.13,1.09);
+      bounce(q,s*3.09,1.93,.431,2.95,4.5);
+      swag(group(q,2.95*s,0,.11),2.04);
+      curtain(radial(d*pi/2+s*.371),0,.13,s*.72);
+    }
+    column(northGate,d*3.7,.35,9.08);
+    curtain(northGate,d*4.12,.055,d*.75);
+    candles(northGate,d*3.49,1.12,1.12);
+    bounce(northGate,d*3.396,1.962,.485,3.12,4.5);
+    swag(group(northGate,d*3.44,0,.11),2.21);
+    // A high coffer clears the rising seven-slot mechanism at 8.60 m.
+    const depth=zn-gateZ;
+    const aisle=group(court,north*d,0,(zn+gateZ)/2,-d*pi/2);
+    box(aisle,wall,0,4.59,-.16,depth+.03,9.18,.32);
+    box(aisle,stone,0,.695,.07,depth,1.39,.14);
+    for(const y of [.12,1.28,1.45,6.27,7.42])box(aisle,bronze,0,y,.14,depth,.055,.12);
+    box(aisle,warm,0,1.37,.147,depth-.3,.079,.034);
+    for(const x of [-1.94,0,1.94])column(aisle,x,.13,7.5,.65);
+    column(court,d*(north-.3),zn+.055,H,.94);
+    curtain(court,d*(north-.92),zn-.142,d*.75);
+    candles(court,d*3.65,zn+.59,.99);
+    box(court,bronze,d*2.66,.002,(zn+gateZ)/2,.023,.004,depth);
+    box(court,wall,d*(south+.14),H/2,(R+zs)/2,.28,H,R-zs+.05);
+    const port=radial(pi+d*.302);
+    column(port,0,.34);
+    curtain(port,d*.63,.18,d*.85);
+    candles(port,0,1.1,1.06);
+    bounce(port,0,1.89,.445,2.78,4.1);
+  }
+  framed(0,R,pi,2*south,south,5.8);
+  box(court,dark,0,9.24,(gateZ+zn)/2,north*2,.18,zn-gateZ+.24);
+  // Transition above the gate from the cylindrical spring to the raised soffit.
+  const lintel=radial(0);
+  band(lintel,wall,2*R*N,7.99,-.14,2.42,.32);
+  for(const y of [6.87,7.04,7.34])band(lintel,bronze,2*R*N,y,.068,.064,.19);
+  for(const z of [zn-.88,gateZ+1.0])box(court,wood,0,9.05,z,north*2,.16,.16);
+  for(const d of [-1,1]){
+    const q=radial(d*pi/2);
+    // Seal the narrow crescent between the straight lintel and the dome.
+    box(q,dark,0,7.474,.21,side*2,.093,.79);
+  }
+  box(court,dark,0,7.477,R-.12,4.62,.09,.4);
   // The three-dimensional flooring only fills the wall polygon, avoiding overlap with adjacent rooms.
   function slab(parent,outline,material,y,d) {
     const s=new T.Shape(outline.map(([x,z])=>new T.Vector2(x,-z)));
@@ -208,20 +277,17 @@ export function build(K) {
     };
   }
   engrave(floor);
-  // Ribbed vault with a single crown oculus. Each crown rib follows its own wall chord.
-  function ceilingPoint(i,u,v){
-    let [x,z]=pts[i],[a,b]=pts[(i+1)%pts.length],r=(1-v);
-    let px=x*(1-u)+a*u,pz=z*(1-u)+b*u,d=hypot(px,pz);
-    let s=(1-v)**1.53+v*1.27/d;
-    return [px*s,H+3.8*(1-r**2.2),pz*s];
+  // One circular spring line and a concentric oculus at the crown.
+  function crown(a,v){
+    const r=1.27+(R+.17-1.27)*(1-v)**1.53;
+    return [r*sin(a),H+3.8*(1-(1-v)**2.2),-r*cos(a)];
   }
-  for(let i=0;i<pts.length;i++){
-    mesh(court,patch(8,14,(u,v)=>ceilingPoint(i,u,v)),dark);
-    for(let k=0;k<6;k++){
-      let path=Array.from({length:10},(_,j)=>ceilingPoint(i,k/6,j/9));
-      tube(court,k===0?bronze:wood,path,k===0?.088:.061,16,6);
-    }
+  mesh(court,patch(160,18,(u,v)=>crown(u*tau,v)),dark);
+  for(let i=0;i<80;i++){
+    const path=Array.from({length:13},(_,j)=>crown(i*tau/80,j/12));
+    tube(court,i%4===0?bronze:wood,path,i%4===0?.087:.052,16,6);
   }
+  for(const [r,y,w] of [[R-.14,7.22,.082],[R-.08,7.38,.105],[R,7.49,.104]])flat(court,bronze,0,y,0,r,w,160);
   cyl(court,new T.MeshBasicMaterial({color:0xfff2da}),0,11.28,0,1.3,1.3,.04,64);
   for(let r of [1.25,1.4,1.6])flat(court,bronze,0,11.2,0,r,.07);
   glow(court,0,11.17,0,0xffe1aa,4,.27);
@@ -438,7 +504,7 @@ export function build(K) {
   ring(mirror,gold,0,2.944,.036,.149,.021);
   ball(mirror,bronze,0,2.949,.018,.073,.117,.049);light(registry,0,2.543,.681,0xffba7b,5.7,3.8);
   // Two intertwined repoussé snakes form the suspended loop. Individually modelled eyes, scales, jaw hoops, links.
-  const sn=group(court,0,3.96,-.74);
+  const sn=group(court,0,3.96,0);
   const scales=tex(1024,128,(g,w,h)=>{
     g.fillStyle='#593320';g.fillRect(0,0,w,h);
     for(let i=-1;i<33;i++)for(let j=-1;j<9;j++){
@@ -452,9 +518,15 @@ export function build(K) {
   scales.repeat.set(3,1);scales.wrapS=T.RepeatWrapping;
   for(let d of [-1,1]){
     let body=group(sn,0,0,0,d===1?0:pi);
-    const path=[[1.314,.021,.001],[1.18,.086,-.192],[.75,.197,-.471],[.039,.125,-.585],[-.639,-.116,-.647],[-1.103,-.117,-.279],[-1.091,.059,.138],[-.51,.186,.261],[.103,.074,.242],[.697,-.139,.125],[1.195,-.036,-.002]];
-    tube(body,snakeSkin,path,.113,120,12);
-    let head=group(body,1.466,.015,.072*d,-.286*d);
+    // Both animals turn through a common horizontal figure eight. Their
+    // spines separate vertically at the crossing by more than two radii.
+    const path=Array.from({length:49},(_,i)=>{
+      const a=pi*i/48;
+      return [.754*cos(a),.04*cos(a)**2-d*.095*sin(a),-d*.315*sin(2*a)];
+    });
+    tube(body,snakeSkin,path,.065,128,12);
+    let head=group(body,.757,.081,d*.037,-1.47*d);
+    head.scale.setScalar(.54);
     ball(head,bronze,-.043,.024,0,.245,.113,.153,22);
     ball(head,trim,.11,.023,.002,.203,.072,.137,18);
     ball(head,dark,.126,-.032,.003,.201,.032,.125,16);
@@ -469,12 +541,18 @@ export function build(K) {
       cyl(head,bone,.212,-.069,s*.094,.016,.002,.088,8);
     }
     ring(head,gold,.284,-.163,.003,.161,.016,36).scale.x*=.768;
-    cyl(sn,bronze,d*1.028,3.65,0,.015,.015,7.25,10);
-    cyl(sn,gold,d*1.028,.253,0,.024,.032,.19,10);
-    ring(sn,trim,d*1.028,.126,0,.086,.014,18);
+    const x=d*.533,y=d===1?-.047:.087;
+    // The back pair carry the two lobes. The front hanger forks below
+    // its coupling, clear of the crossover and of both readers.
+    rod(sn,bronze,[x,y,-.315],[x,7.32,-.315],.011);
+    cyl(sn,gold,x,y+.136,-.315,.023,.043,.16,10);
+    ring(sn,trim,x,y+.019,-.315,.089,.012,24).rotation.y=-d*.29;
+    rod(sn,bronze,[0,.598,.315],[x,.069-y,.315],.009);
+    ring(sn,bronze,x,.041-y,.315,.086,.011,22);
   }
-  cyl(sn,bronze,0,3.65,.59,.014,.014,7.24,10);
-  ring(sn,bronze,0,.097,.59,.111,.012,24).rotation.y=pi/2;
+  cyl(sn,bronze,0,3.96,.315,.011,.011,6.72,10);
+  cyl(sn,gold,0,.665,.315,.032,.052,.15,12);
+  ring(sn,trim,0,.603,.315,.063,.012,18);
   light(sn,.42,.86,1.01,0xffd9a1,3.1,3.4);
   light(court,0,3,1.3,0xffe2c9,7.5,7.8);
   // Axial return gallery, 4.5 m wide. Repeated pointed ribs stay clear of the walking envelope.
@@ -739,23 +817,24 @@ export function build(K) {
   }
   const deskCos=cos(deskAngle),deskSin=sin(deskAngle);
   // Floor height is measured at the feet. Leave 30 cm body radius plus a small step tolerance.
+  const candleX=(R-1.1)*sin(.302),candleZ=(R-1.1)*cos(.302);
   function ground(x,z) {
     const ax=abs(x),az=abs(z);
     if(z<11.5){
       if(z>11.04&&ax>=1.585)return null;
       if(z< -14.8||ax>11.00001)return null;
-      for(const p of shell) {
-        const inset=(z-p.z)*p.dx-(x-p.x)*p.dz;
-        if(p.opening){
-          const offset=p.opening===2.1?az:ax;
-          if(offset<p.opening-.33){
-            if(inset<-.0001)return null;
-            continue;
-          }
-          if(inset<1.62&&offset<p.opening+1.91)return null;
-        }
-        if(inset<p.inset)return null;
-      }
+      // Union the disc with four clear thresholds. A convex half-plane
+      // test across the entire outline would amputate the vestibule.
+      const radius=hypot(x,z);
+      const sideDoor=az<1.77&&ax<=11.00001;
+      const northDoor=z<zn+1.12&&ax<3.68;
+      const corridor=z>zs-1.08&&ax<1.585;
+      if(!sideDoor&&!northDoor&&!corridor&&radius>R-.88)return null;
+      if(ax>9.38&&az>=1.77&&az<4.35)return null;
+      if(z>9.46&&ax>=1.585&&ax<4.41)return null;
+      if(z<zn+1.22&&ax>=2.94)return null;
+      if(z< -13.88&&ax>=2.07)return null;
+      if(hypot(ax-candleX,z-candleZ)<.61||hypot(ax-3.65,z-zn-.59)<.61)return null;
       if(ax<1.077&&az<3.055)return null;
       if(abs(ax-1.2-pull)<.59&&Math.min(az,abs(az-1.7))<.59)return null;
       const a=(x-deskX)*deskCos+(z-deskZ)*deskSin,b=-(x-deskX)*deskSin+(z-deskZ)*deskCos;
@@ -792,7 +871,7 @@ export function build(K) {
     ['cBack','长桌回望',[0,1.92,-4.67],[0,1.808,8],48],
     ['cTable','名册与红笔',[.344,1.236,2.131],[.002,.789,1.453],31],
     ['cPaper','桌脚折纸',[1.016,.102,2.804],[.606,.056,2.497],29],
-    ['cSnake','双头蛇环',[0,4.336,3.19],[0,3.966,-.739],35.5],
+    ['cSnake','双头蛇环',[0,4.89,1.93],[0,3.99,0],34],
     ['cRegistry','观察侧',[2.272,1.886,-3.38],[6.651,1.519,-5.644],46],
     ['cMain','七槽出发门',[0,2.62,-6.1],[0,3.345,-15.51],48],
     ['cGarden','左门 · 万象花园',[-4.07,2.172,0],[-11,2.743,0],51],
@@ -811,5 +890,5 @@ export function build(K) {
     {name:'长桌至博物馆右门',points:[anchor,[2.86,0,3.498],[4.453,0,0],[8,0,0],[11,0,0]]},
     {name:'骰台环行至留声机',points:[entrance,[0,0,29.988],[0,-.145,30.48],...Array.from({length:31},(_,i)=>[-4.52*sin(tau*i/40),-.29,36-4.52*cos(tau*i/40)]),[5.52,-.145,36],[5.99,0,36]]},
   ];
-  return {root,shots,paths,ground,zone,doors,seats,furnish,outline:pts};
+  return {root,shots,paths,ground,zone,doors,seats,furnish,outline:pts,polished,rotunda:{R,zn,zs,north,south,side,gateZ,arcs}};
 }
