@@ -34,6 +34,15 @@ function tintMap(id){
   data[k+2]=Math.round(data[k+2]*(1-m)+b/n*m)
   data[k+3]=255
  }
+ // The source atlas carries broad cheek blocks that become visible as a
+ // triangular UV patch in profile. Keep its fine complexion variation while
+ // bringing the low-frequency albedo back toward the cast's measured tone.
+ const base=[[222,176,148],[238,188,163],[237,185,164],[219,169,141],[193,142,110],[225,169,130],[224,175,156],[199,148,125]][id]||[224,175,156]
+ for(let k=0;k<data.length;k+=4){
+  data[k]=Math.round(data[k]*.42+base[0]*.58)
+  data[k+1]=Math.round(data[k+1]*.42+base[1]*.58)
+  data[k+2]=Math.round(data[k+2]*.42+base[2]*.58)
+ }
  const a=new T.DataTexture(data,W,H,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
  a.generateMipmaps=true;a.anisotropy=4;a.colorSpace=T.SRGBColorSpace;a.needsUpdate=true
@@ -223,7 +232,11 @@ export function addFace(c,head){
   const eyeFit=[0,.39,.72,.3,.74,.76,.37,.4][i]*q*ga((q/1.12)**4)*ga(y/9)*sat((z-35)/20)
   return [x,mandible(x,palate(i,x,y,z,h.userData.chin),z,f,i,warm),z,warm,(mapX+80)/160,min(.994,(y+lipFit+eyeFit+120)/190)]
  })
- fairSkin(skull.geometry,i,304,272,h.userData.chin,my)
+ // Xu's side reference has a clean continuous cheek plane. The generic
+ // fairing pass creates a visible triangular normal break under the ear when
+ // the narrowed head depth is applied, so keep her cheek on the sculpted
+ // surface and reserve fairing for the other casts.
+ if(i!==6)fairSkin(skull.geometry,i,304,272,h.userData.chin,my)
  const {position,uv}=skull.geometry.attributes
 
  // Give the mouth a small, continuous volume. The old relief-only lips were
