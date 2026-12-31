@@ -68,9 +68,7 @@ const prop=[
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
  [ 3,-1,31.5,1.9,7.88,1.08,-36,22.5,.2,1.6,16],
- // Xu's front plate has a composed, slightly hooded eye opening. Keep the
- // upper lid from reading oversized while preserving her narrow spacing.
- [-6, 0,30.6,.65,9.25,.90,-34,21.0,.05,1.25,19],
+ [-6, 0,30.6,.65,10.9,.90,-34,21.0,.05,1.25,19],
  [ 3,-1,30.95,.72,8.65,1.12,-37,22.5,.15,.94,16]]
 // Physical pores and pigment variation are generated in head coordinates.
 function patch(parent,name,mat,n,m,fn,flip=false){
@@ -130,9 +128,7 @@ export function addFace(c,head){
  mw*=fit.lipWidth
  ns*=fit.noseWing
  jaw+=(fit.mandible-1)*5.2
- // Shorten Xu's lower third to the supplied adult oval and keep the neck
- // attachment registered after the jaw taper.
- h.userData.chin=[.936,.913,.898,.914,.95,.951,.936,.994][i]
+ h.userData.chin=[.936,.913,.898,.914,.95,.951,.971,.994][i]
  const identityAt=(x,y)=>{
   const q=identityDeformation?.(i,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0)
   return q&&Number.isFinite(q.x)&&Number.isFinite(q.z)?q:{x:0,z:0}
@@ -198,11 +194,7 @@ export function addFace(c,head){
   const a=table[max(0,j-2)],b=table[j-1],d=table[j],e=table[min(j+1,table.length-1)]
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
-  const cheek=cheekRadius(i,y,herm(1)+jawWidth(i,y))
-  // Xu's zygoma was the widest part of the generic envelope. Narrow it
-  // progressively through the lower cheek while retaining the chin return.
-  const narrow=i===6?.94+.025*sat((-y-8)/82):1
-  return [cheek*narrow,herm(2),herm(3)]
+  return [cheekRadius(i,y,herm(1)+jawWidth(i,y)),herm(2),herm(3)]
  }
  const my=ny-33-(i===3?2:0)
  function relief(x,y){
@@ -212,12 +204,12 @@ export function addFace(c,head){
   const brow=(i===7?4.8:f?2.1:3.84)*ga(b/24)*ga((y-15)/8.1)
   // Xu's supplied profile has a compact bridge and a soft, rounded tip.
   // Reduce the generic anterior wedge only for this cast.
-  const bridge=((i===6?8.4:10)*ga((y+13)/26)+(i===6?3.8:4.5)*ga((y+26)/18))*ga(x/12.3)
+  const bridge=((i===6?7.2:10)*ga((y+13)/26)+(i===6?3.1:4.5)*ga((y+26)/18))*ga(x/12.3)
   // Xu's reference has a short, rounded nasal tip. The generic relief was
   // projecting a sharp triangular wedge in profile, so keep the bridge while
   // lowering only the tip and alar lobe for this cast.
-  const tip=(i===6?4.8:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+(i===6?2.4:3.1)*ga(x/4.4)*ga((ay+7)/5.1)
-  const wing=(i===6?4.3:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
+  const tip=(i===6?3.9:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+(i===6?2.0:3.1)*ga(x/4.4)*ga((ay+7)/5.1)
+  const wing=(i===6?3.6:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
   const chin=(i===7?4.7:i===1?2.15:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
   const muzzle=(i===1?3.85:5.1)*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
   const t=x/mw,py=my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
@@ -234,7 +226,14 @@ export function addFace(c,head){
  function surface(x,y,r=envelope(y),cs=sqrt(max(0,1-sq(x/r[0])))){
   const [w,front,back]=r,rad=(front-back)/2
   const identity=identityAt(x,y)
-  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+identity.z+(cs>0?(relief(x,y)+cheekPad(i,x,y))*sat(cs*1.8)**2*(3-2*sat(cs*1.8)):0)
+  const faceWeight=cs>0?sat(cs*1.8)**2*(3-2*sat(cs*1.8)):0
+  // The relief is continuous, but a front-facing key can still wash out the
+  // nose bridge on a neutral expression. Add a restrained, front-only tissue
+  // volume so the bridge and alar wings remain readable at 0/45 degrees
+  // while the 90-degree silhouette stays governed by the fitted profile.
+  const noseVolume=(i===6?1.65:2.25)*ga(x/10.5)*ga((y-ny)/16)
+    +(i===6?.72:1.05)*ga((abs(x)-10.2)/5.2)*ga((y-ny+1)/8)
+  return profile(x,y,front,cs)+front-rad*(1-cs)+rad*sq(x/w)*(.32-.13*ga((y+72)/40))*anterior(cs)+identity.z+(relief(x,y)+cheekPad(i,x,y)+noseVolume)*faceWeight
  }
 
  const eyeStrip=[],chalk=C(0xffffff)
@@ -289,7 +288,7 @@ export function addFace(c,head){
   const centre=lipCentre(t),thickness=upper?2.75:3.15
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+.34+.34*sin(PI*v)*edge
+  const z=surface(x,y)+.42+.34*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
