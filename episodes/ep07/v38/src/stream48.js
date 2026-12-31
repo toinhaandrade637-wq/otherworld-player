@@ -60,7 +60,27 @@ if(typeof document==='undefined'){
   for(const c of columns)g[c]=c==='idx'?new Uint32Array(g[c]):new Float64Array(g[c]);
   return g;
  }
+ // Use a short-lived worker for the automatic choice. Opening a context
+ // on a blocked software driver can stall the UI before a timeout can fire.
+ // Only a boolean leaves the worker, never the GPU name or pixels.
+ function previewGPU(){
+  let gl;
+  try{
+   gl=new OffscreenCanvas(32,32).getContext('webgl2',{antialias:true,failIfMajorPerformanceCaveat:true,powerPreference:'high-performance'});
+   if(!gl)return false;
+   const info=gl.getExtension('WEBGL_debug_renderer_info');
+   const name=info&&gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+   if(!name||/swiftshader|llvmpipe|softpipe|virtualbox|vmware|virgl|virtual gpu|software|microsoft basic|warp rasterizer/i.test(name))return false;
+   if(!/nvidia|geforce|quadro|intel|radeon|amd|apple|adreno|mali|powervr|xclipse|tegra|qualcomm|videocore|arm |snapdragon/i.test(name))return false;
+   const pixel=new Uint8Array(4);
+   gl.clearColor(0,1,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+   return pixel[1]===255&&gl.getError()===gl.NO_ERROR&&!gl.isContextLost();
+  }catch{return false}
+  finally{try{gl?.getExtension('WEBGL_lose_context')?.loseContext()}catch{}}
+ }
  self.onmessage=async({data:{key}})=>{
+  if(key==='previewGPU'){self.postMessage({key,ok:previewGPU()});return}
   try{
    const db=await openDB();
    let data=await get(db,key),cached=valid(key,data);
@@ -150,8 +170,34 @@ function discardTextures(){
   if(i>=0){queue.splice(i,1);jobs.get(key)?.resolve(false);jobs.delete(key)}
  }
 }
-window.EP07Stream48={stats,prepare,take,warm,pause,discardTextures,option,graphicsLoss};
-// No procedural textures are submitted to the canvas-only fallback.
-if((window.WebGLRenderingContext||window.WebGL2RenderingContext)&&option!=='cpu'){prepare('pbr');prepare('hull')}
+function chooseGraphics(){
+ // Explicit quality and remembered recovery already resolve the choice.
+ if(option)return Promise.resolve(option);
+ if(disabled||!window.OffscreenCanvas||!window.WebGL2RenderingContext)return Promise.resolve('cpu');
+ return new Promise(resolve=>{
+  let worker,settled=false;
+  const timer=setTimeout(()=>finish(false),1250);
+  function finish(ok){
+   if(settled)return;settled=true;clearTimeout(timer);
+   worker?.terminate();resolve(ok?null:'cpu');
+  }
+  try{
+   worker=new Worker(script,{name:'EP07 graphics'});
+   worker.onerror=worker.onmessageerror=()=>finish(false);
+   worker.onmessage=({data})=>finish(data?.key==='previewGPU'&&data.ok===true);
+   worker.postMessage({key:'previewGPU'});
+  }catch{finish(false)}
+ });
+}
+// Overlap the probe with the script downloads and first island. In particular
+// don't allocate the full PBR maps, hull and coast tiles on the CPU path.
+const graphicsReady=chooseGraphics().then(choice=>{
+ option=choice;
+ if(choice!=='cpu'&&(window.WebGLRenderingContext||window.WebGL2RenderingContext)){
+  prepare('pbr');prepare('hull');
+ }
+ return choice;
+});
+window.EP07Stream48={stats,prepare,take,warm,pause,discardTextures,get option(){return option},graphicsReady,graphicsLoss};
 warm(1);
 })();

@@ -1,22 +1,22 @@
 {
-  "version": "51",
+  "version": "51.1",
   "scope": "Changed EP07 runtime, source tests and chapter notes. Relative to this folder, excluding the manifest itself and shared entry points.",
   "provenance": "Local procedural geometry and existing licensed resources. No new external media.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 30689,
-      "sha256": "342477f0022d2c58e2aab64464dd936f115e6f997e651932f8ab58d46f6d6e82"
+      "bytes": 30701,
+      "sha256": "02581a9242b2c84d79b7aed68fc2f892f2a44b34f560018903b0865b92241141"
     },
     {
       "path": "README.md",
-      "bytes": 15222,
-      "sha256": "ee470fa207cdc17bdcf8793462340c109f81c1e4d2cb3905efc830f4b7fef351"
+      "bytes": 15735,
+      "sha256": "b1c8868c36e0f211647df24e2fb1c1e67468b5804d1249bbe088aafa47f71ef5"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3758,
-      "sha256": "0e723208f52e7e2e2e98c44f4e50404464fb871080b4c8bbb54668b5a2918cba"
+      "bytes": 4164,
+      "sha256": "e878bd0eeccc58420b57cbfade61f21f1cc4aecbf2006d8760ea32183269f0e7"
     },
     {
       "path": "src/cabin49.js",
@@ -65,8 +65,8 @@
     },
     {
       "path": "src/main.js",
-      "bytes": 324646,
-      "sha256": "bf1cc16003fd7c7c3201bff9a7833c89189d7d87bc54adc3ba51afe2bfaef24b"
+      "bytes": 324877,
+      "sha256": "074072136c857dafa6e139a5bdf0cd16cacfe3b7fda2f6669909910f09fc8193"
     },
     {
       "path": "src/mechanisms.js",
@@ -105,8 +105,8 @@
     },
     {
       "path": "src/stream48.js",
-      "bytes": 7393,
-      "sha256": "0e1737eebe718b32d15a9cd7f99877f7ffab79dec2d8457a9a49ffab59eca281"
+      "bytes": 9612,
+      "sha256": "3129b2ad32c2aebb6d7811ddabe3cd81dd7332362017bcead3372dd91c36c280"
     },
     {
       "path": "src/terrain_clip.js",
@@ -152,6 +152,11 @@
       "path": "src/qa/shore51.cjs",
       "bytes": 2435,
       "sha256": "d78ef97200acccfdfc5dc6210a26015efac3a9e555c52fb5d908515223cd9733"
+    },
+    {
+      "path": "src/qa/graphics51.cjs",
+      "bytes": 3182,
+      "sha256": "64d149681f8ad3a3eba124f0036915ac4a72b01eef40cb81542715e7582ff348"
     }
   ]
 }

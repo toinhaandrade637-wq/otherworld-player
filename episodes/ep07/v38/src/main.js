@@ -154,6 +154,10 @@ async function ship48(ctx){
 }
 
 let renderer;
+if(stream48?.graphicsReady){
+ progress48('检查图形设备，准备首岛');
+ await stream48.graphicsReady;
+}
 const requestedQuality48=stream48?.option||new URLSearchParams(location.search).get('quality');
 const explicitGL48=['fast','high','auto'].includes(requestedQuality48);
 try{
@@ -168,8 +172,9 @@ try{
  renderer=window.EP07CanvasView(T);bootStatus.device='canvas-cpu';stream48?.discardTextures();
 }
 markBoot('rendererCreated');
-const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||requestedQuality48==='fast'||liteMode;
+const light38=renderer.isSoftware38||bootStatus.device==='software-confirmed'||!requestedQuality48||requestedQuality48==='fast'||liteMode;
 if(light38)$('quality').value='fast';
+else if(requestedQuality48==='high')$('quality').value='high';
 let viewportRevision=0,resizeRedrawPending=false,initialFrameWaiting=false,captureBufferTemporary38=false;
 function bootFrameWait(gl,initial=true){if(renderer.isSoftware38)return Promise.resolve();
  if(!gl.fenceSync||!gl.clientWaitSync){gl.finish();return Promise.resolve();}
@@ -214,7 +219,7 @@ function redrawAfterResize(){
   const gl=renderer.getContext();try{resizeGLCheck(gl);draw38(cam);markResizeFrame();markPhotoFrame();}catch(e){resizeFailure(viewportRevision,e);}
  });
 }
-renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0xa8b8c1,.00130);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=!liteMode,dive=null,viewFree=false;await stage48('准备船体与海面材质');
+renderer.setClearColor(0x78919b);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.00;renderer.shadowMap.enabled=!light38;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.prepend(renderer.domElement);scene.fog=new T.FogExp2(0xa8b8c1,.00130);const cam=new T.PerspectiveCamera(52,1,.08,2600);let adaptiveScale=1,mode='upper', camKey='dock',selected=1,target=V(0,0,0),quality=light38?'fast':requestedQuality48==='high'?'high':'auto',lastInput=performance.now(),drag=null,playing=false,automatic=true,routeOn=false,peopleOn=!liteMode,dive=null,viewFree=false;await stage48('准备船体与海面材质');
 if(!liteMode&&!renderer.isSoftware38&&stream48){
  await stream48.prepare('pbr');window.EP07Prefill48=stream48.take('pbr')?.maps;
  stream48.prepare('coast');
