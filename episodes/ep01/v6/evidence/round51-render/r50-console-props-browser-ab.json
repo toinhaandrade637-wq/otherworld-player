@@ -1,0 +1,54 @@
+{
+  "status": "HOLD_GLOBAL_RENDER_MISMATCH",
+  "scope": "Actual screenshots from two fixed native camera presets of exact deployed R50 direct child. Single QA tab sequential loads, only consoleProps query differs. Candidate had persistent scene-wide dark/corrupted PBR rendering; not a valid material A/B. Composition described only where silhouettes remained visible.",
+  "gitCommit": "f723ceedab55ac8787c98d117ef79a6c267fa7e4",
+  "gitTree": "71f9c424aafe6c74fd59991573cf8e0c5d651c19",
+  "pagesWorkflow": {"id":52931633367,"status":"completed","conclusion":"success"},
+  "httpSha256": {
+    "index.html":"7c301bebdbae2a77d0318f9c71a6abf74a75cb040331d96100db4af6f19ae8b9",
+    "scene-catalog.js":"c2f398519c42be46d091d1b24530a8a74f88cb6618786649df6adf290b9bc0e6",
+    "episodes/ep01/v6/index.html":"bf3eeedc828dff841831d9ef7c18f1b50f230d2ab6640c33ac3e81dac0be9bfd",
+    "episodes/ep01/v6/src/world.js":"2ca8dc5b40afc277dd502798d9b5734c0d5d88afe626d665629148f509a374ab"
+  },
+  "urls": {
+    "A":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r50-20261231",
+    "B":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r50-20261231&consoleProps=physical"
+  },
+  "controlled": {
+    "loadingOverlayHiddenAndRealSceneVisibleBoth": true,
+    "canvasCSSPixelsBoth": [1363,936],
+    "qualityBoth":"standard",
+    "storyTimeSliderBoth":-21,
+    "clockBoth":"未计时",
+    "HUDsBoth":"地板冷开 · 尚未计时 · EP01-01 · 准备 21s · 芯 0/3 · 掌 0/6",
+    "cameraMethod":"Same existing native fixed camera selected for each A/B pair, panel closed, no orbit/zoom/lighting/timeline adjustments; candidate was then switched back once.",
+    "lightAndLens":"Same UI settings and source defaults; console and hero source near .045, fixed camera not in local sun group. Effective visual illumination did not remain equal due to unexplained candidate-session global rendering anomaly. No measured GPU light-field equality."
+  },
+  "pairs": [
+    {
+      "camera":"console","label":"装饰柜墙","sourcePosition":[0.3,1.45,0.4],"sourceTarget":[-0.2,1.3,-4.5],"sourceFovDegrees":50,"sourceNearMetres":0.045,
+      "A":"Normally illuminated gray concrete wall, visible brown wood shelf top and fronts, floor planks, paintings, books and coarse-sided pots.",
+      "B":"Pots have more distinct dark openings and smoother rounded shoulders; books stay in broadly same stacked arrangement. However cabinet surface/front, floor, and much of wall become nearly black with grainy bright highlights. Paintings, ceiling and pot color partly remain visible. This is a scene-wide rendering mismatch, not a credible same-light material comparison. Rightmost speaker/end pots beyond crop.",
+      "result":"HOLD"
+    },
+    {
+      "camera":"hero","label":"入口 · 电视墙","sourcePosition":[-0.48,1.33,3.86],"sourceTarget":[-0.39,0.66,-0.85],"sourceFovDegrees":60,"sourceNearMetres":0.045,
+      "A":"Full cabinet visible. Far-right brown vase projected directly in front of and overlapping the right speaker; small cream vase stands to left.",
+      "B":"Far-right brown vase now left of the speaker; speaker face no longer hidden by vase. Adjacent cream vessel still visibly separate. This confirms a useful silhouette/placement change, not millimetre contact. Unrelated floor, wall, sofa, cabinet almost entirely black, and orange table appears black/metallic mirror-like instead of orange; pictures and ceiling lights still bright.",
+      "result":"HOLD"
+    },
+    {
+      "camera":"console-return","B":"After changing to hero and back to the original fixed cabinet camera once, same dark wall/floor/cabinet persisted, more than a single transient screenshot. No repeated load used.",
+      "result":"PERSISTENT_GLOBAL_MISMATCH"
+    }
+  ],
+  "diagnostics": {
+    "recentAppWarnings":["PMREM sigmaRadians 0.065 requested 32 samples vs permitted 20 (observed in both sequential loads)","Multiple instances of Three.js being imported (observed in both sequential loads)"],
+    "recentAppGlShaderContextError":"No explicit app GL/shader/context error in the 30 returned warnings/errors. This bounded log is not proof of no errors.",
+    "other":"Browser extension metadata errors occurred; sanitized and excluded from conclusions. AX tool timeouts during both loads do not diagnose the scene.",
+    "rootCause":"UNKNOWN. The changed console-prop geometry may be associated, or the second heavy scene load/browser context may have rendering state/resource issues. Do not attribute to console geometry, UV, lighting, or GPU failure without controlled repeat/diagnostic."
+  },
+  "recommendation":"Keep consoleProps opt-in. Do not promote to default on this evidence. Need clean verified same-light A/B, preferably fresh isolated rendering context and app-side texture/PMREM/light/GL state census, before default adoption. Local composition correction is promising.",
+  "notMeasured":["app full error trace and texture/GL/PMREM state","vessel wall thickness, speaker/book support/contact or actual clearance in browser","GPU FPS, memory, frame-time","full view/reference, route, game and material acceptance"],
+  "delivery":"QA browser tab closed, no public preview or persistent page. Only derived observations recorded."
+}

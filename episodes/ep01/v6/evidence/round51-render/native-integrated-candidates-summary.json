@@ -1,0 +1,38 @@
+{
+  "scope": "independent opt-in native fixture tests of same integrated source; actual GPU visual acceptance and default adoption are not implied",
+  "worldSHA": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+  "tests": [
+    {
+      "test": "deskStone",
+      "actualCombinedSourceSHA": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+      "scope": "current exact desk block and native Grade5 generated stone maps; actual original oak images decoded; UV metric area/principal stretch, no GPU image/perf",
+      "nativeAssertionsPassed": true
+    },
+    {
+      "test": "sofaUV",
+      "actualCombinedSourceSHA": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+      "scope": "exact authored sofa/floor/rug and actual Grade6/Cloth10 generated material maps, UV metric native area/principal stretch; no GPU",
+      "nativeAssertionsPassed": true
+    },
+    {
+      "test": "consoleProps",
+      "actualCombinedSourceSHA": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+      "scope": "actual production cabinet-wall section, true source helpers, actual ray hits and triangle-vs-speaker collision, native only; no WebGL",
+      "nativeAssertionsPassed": true
+    },
+    {
+      "test": "tableNoise",
+      "actualCombinedSourceSHA": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+      "scope": "exact production table section/helpers and actual Grade2 material pass, true Canvas texture pixel histograms, exact mixed-radix periodic FFT with Parseval check; no rendered WebGL/performance claim",
+      "nativeAssertionsPassed": true
+    },
+    {
+      "test": "tableUV",
+      "actualCombinedSourceSHA": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+      "scope": "exact current production table section and source helpers; original generated Canvas texture bytes, actual triangles/normal float arrays and native UV-area Jacobian; no GPU image/perf claim",
+      "nativeAssertionsPassed": true
+    }
+  ],
+  "renderProbeControllerNativePass": true,
+  "renderTraceMockFramebufferPass": true
+}

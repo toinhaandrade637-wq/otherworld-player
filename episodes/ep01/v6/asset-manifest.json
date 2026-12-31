@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 88506,
-    "sha256": "f44e551637d5af76675181f2960ca90f133f4e48989ce0911a7ac96cfd98647c"
+    "bytes": 89580,
+    "sha256": "9b8137382fc45c41f6a26d37d2d4bc0b8f01a75665da93687bc6843ef38b2f4f"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -821,8 +821,8 @@
   },
   {
     "path": "src/photography.js",
-    "bytes": 12635,
-    "sha256": "5b36dfef7a13e8a1f0ddae3a8aeeaecd7f11b43a86ab32b70cc558ed3cb6113b"
+    "bytes": 12895,
+    "sha256": "b7cf55df7b30051f333db4cbb40ea10594b427752b2a59f66471b3b1c0dd45c3"
   },
   {
     "path": "src/physical-optics.js",
@@ -851,8 +851,8 @@
   },
   {
     "path": "src/render-diagnostic.js",
-    "bytes": 2296,
-    "sha256": "d749392c028cdf99509c9a76c06575d903e06a085da5657e0639e521f42bc0d1"
+    "bytes": 13715,
+    "sha256": "499f22de11a60f48a18d4fcd15b8f568a95d413b262c0c080977abe1bb9ba3e3"
   },
   {
     "path": "src/residence.js",
@@ -1056,7 +1056,7 @@
   },
   {
     "path": "src/world.js",
-    "bytes": 195459,
-    "sha256": "2ca8dc5b40afc277dd502798d9b5734c0d5d88afe626d665629148f509a374ab"
+    "bytes": 203258,
+    "sha256": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0"
   }
 ]

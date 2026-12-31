@@ -1,0 +1,1795 @@
+{
+  "scope": "exact production table section/helpers and actual Grade2 material pass, true Canvas texture pixel histograms, exact mixed-radix periodic FFT with Parseval check; no rendered WebGL/performance claim",
+  "sourceSHA": "1aac3c3c65042e489616415ef35b5b3c71c776648b43296f9d2b7de1f97a9809",
+  "gradeSHA": "fc0484ad55ba3a392d084921f3553b88e538c0f4d5004e8bbe2f2d7bf04c7add",
+  "baselineSourceSHA": "2ca8dc5b40afc277dd502798d9b5734c0d5d88afe626d665629148f509a374ab",
+  "actualOriginalDefaultEqualsCandidateDefault": true,
+  "baseline": {
+    "meshes": 251,
+    "geometryAndMaterialValueSHA": "56cc67ed1c78466cf130140a19560c6615d0dac25120f80798e4aeda6ce06f67",
+    "uniqueTargetTextures": 9,
+    "unaffectedTextureCount": 7,
+    "unaffectedTextureSHA": "0d7942e2045de6e4f45a058b65bfd1a3883ed148633119e3d3015ed102399555",
+    "lattice": [
+      {
+        "nx": 7,
+        "ny": 9,
+        "seed": 9,
+        "nearestX": 0.9906147100325096,
+        "nearestY": 0.5107015396793592,
+        "diagonal": 0.5116092838217075
+      },
+      {
+        "nx": 104,
+        "ny": 96,
+        "seed": 19,
+        "nearestX": 0.8900565791255877,
+        "nearestY": 0.21096436377551778,
+        "diagonal": 0.20445832483922835
+      },
+      {
+        "nx": 161,
+        "ny": 142,
+        "seed": 31,
+        "nearestX": 0.8968517480239455,
+        "nearestY": 0.21554183952193123,
+        "diagonal": 0.20788959936112766
+      },
+      {
+        "nx": 28,
+        "ny": 12,
+        "seed": 37,
+        "nearestX": 0.9471083092463061,
+        "nearestY": 0.2206919835249221,
+        "diagonal": 0.23001680791709667
+      },
+      {
+        "nx": 11,
+        "ny": 58,
+        "seed": 61,
+        "nearestX": 0.9729167954171873,
+        "nearestY": 0.19291868897463255,
+        "diagonal": 0.20440667309688668
+      },
+      {
+        "nx": 154,
+        "ny": 5,
+        "seed": 89,
+        "nearestX": 0.8920834829588502,
+        "nearestY": 0.15162864388342723,
+        "diagonal": 0.1456338193029773
+      }
+    ],
+    "objects": [
+      {
+        "name": "orangeTablePaintedSolidTop",
+        "geomSHA": "2ba65ceb4ad63744f8489d87181e592ef43f3bba71f7465e966e1b8037dee535",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.44,
+          0.432,
+          0.29,
+          1
+        ],
+        "scalars": {
+          "name": "ochreTableLacquer",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.7,
+          "clearcoat": 0.24,
+          "clearcoatRoughness": 0.36,
+          "envMapIntensity": 0.48,
+          "normalScale": [
+            0.53,
+            0.53
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.461968954248366,
+        "effectiveRoughnessRMS": 0.039668963372055076,
+        "textureSHA": {
+          "color": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+          "normal": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "rough": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183"
+        }
+      },
+      {
+        "name": "orangeTablePaintedPedestal",
+        "geomSHA": "f5468e49b0460e675598623ab0df138ac2879375e52252d021c5ef14725979e6",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.44,
+          0.0149,
+          0.29,
+          1
+        ],
+        "scalars": {
+          "name": "ochreTableLacquer",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.7,
+          "clearcoat": 0.24,
+          "clearcoatRoughness": 0.36,
+          "envMapIntensity": 0.48,
+          "normalScale": [
+            0.53,
+            0.53
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.461968954248366,
+        "effectiveRoughnessRMS": 0.039668963372055076,
+        "textureSHA": {
+          "color": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+          "normal": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "rough": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183"
+        }
+      },
+      {
+        "name": "blackSideTableFormedDrum",
+        "geomSHA": "5fa3adfec538bb8aeeb5e6309ec332b229ace5e093e26a4dbb33744e7a889439",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.82,
+          0.006,
+          -0.6,
+          1
+        ],
+        "scalars": {
+          "name": "blackTableSatinEnamel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 0.94,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.21,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.4932312091503268,
+        "effectiveRoughnessRMS": 0.03728882556973177,
+        "textureSHA": {
+          "color": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "normal": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "rough": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04"
+        }
+      },
+      {
+        "name": "blackSideTableRolledRim",
+        "geomSHA": "70ff1f490821303a47eb83d5a74c0584cd542ba3700b6f7d23d2642b00fd0d2f",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          2.220446049250313e-16,
+          1,
+          0,
+          0,
+          -1,
+          2.220446049250313e-16,
+          0,
+          -0.82,
+          0.437,
+          -0.6,
+          1
+        ],
+        "scalars": {
+          "name": "blackTableOxidisedRolledSteel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 0.81,
+          "metalness": 0.78,
+          "specularIntensity": 1,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "envMapIntensity": 0.62,
+          "normalScale": [
+            0.38,
+            0.38
+          ],
+          "anisotropy": 0.34,
+          "anisotropyRotation": 1.5707963267948966
+        },
+        "effectiveRoughnessMean": 0.3614889705882353,
+        "effectiveRoughnessRMS": 0.032131860331364615,
+        "textureSHA": {
+          "color": "36e22f5d9234626a63bfe1731926efb55e56c2565cf6397f117050200a5150f7",
+          "normal": "c254e9ffd624c84dcadddb3a3e2849ba3ef0116771e07102d8b68a7997c61494",
+          "rough": "b2d5eed04d94b5d8d736d5310d54f7742a3a157896a88ed6b8a2f3c765631a4e"
+        }
+      },
+      {
+        "name": "fruitTrayPedestal",
+        "geomSHA": "5cc4a4e95a82730ef821f4c1c28e83e67347737941e1f98d2d3e4ca21f28b5be",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1.1,
+          0.09,
+          1.55,
+          1
+        ],
+        "scalars": {
+          "name": "fruitPedestalBlackSatinEnamel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.12,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.5247140522875817,
+        "effectiveRoughnessRMS": 0.039668963372055076,
+        "textureSHA": {
+          "color": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "normal": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "rough": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04"
+        }
+      },
+      {
+        "name": "fruitTrayFormedBasin",
+        "geomSHA": "c782244e3a36014b4ccba1fe42214c5a9518f124b59c28487083e9f535dd8550",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1.1,
+          0.17,
+          1.55,
+          1
+        ],
+        "scalars": {
+          "name": "fruitTrayDarkHonedEnamel",
+          "color": [
+            0.6866853124288864,
+            0.6653872982754769,
+            0.6307571363387763
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.16,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.5247140522875817,
+        "effectiveRoughnessRMS": 0.039668963372055076,
+        "textureSHA": {
+          "color": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "normal": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "rough": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04"
+        }
+      },
+      {
+        "name": "fruitTrayPedestalLowerFlange",
+        "geomSHA": "5ccfd421678dfe740ae85b276a2ad86eced1790a149075cdbcdf5669d6157b45",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1.1,
+          0.012,
+          1.55,
+          1
+        ],
+        "scalars": {
+          "name": "fruitPedestalBlackSatinEnamel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.12,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.5247140522875817,
+        "effectiveRoughnessRMS": 0.039668963372055076,
+        "textureSHA": {
+          "color": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+          "normal": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+          "rough": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04"
+        }
+      }
+    ],
+    "uniqueMapReports": {
+      "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482": {
+        "sha": "c6805851bbc43a9634829fc05151cc45100c14cbcbbb94060b195b10345ba482",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "srgb",
+        "channels": [
+          {
+            "mean": 170.46495903862848,
+            "rms": 1.7049496138353177
+          },
+          {
+            "mean": 62.32195366753472,
+            "rms": 1.1901627777428971
+          },
+          {
+            "mean": 30.203633626302082,
+            "rms": 0.767211071072267
+          }
+        ],
+        "quantiles": [
+          [
+            168,
+            171,
+            173
+          ],
+          [
+            60,
+            62,
+            64
+          ],
+          [
+            29,
+            30,
+            31
+          ]
+        ],
+        "linearMeans": [
+          0.40447763218803817,
+          0.04868272981307321,
+          0.01313425494757494
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.007721538264579079,
+            0.01394259558932034,
+            0.03926680937901105,
+            0.2598810174041609,
+            0.6220118867790954,
+            0.03360036714568048,
+            0.016744779547868405,
+            0.006831005890276921
+          ],
+          "largestSector": 0.6220118867790954,
+          "peakMode": [
+            0,
+            1
+          ],
+          "peakModeShare": 0.28383025777038173,
+          "parsevalVariance": 1.4164874375234395
+        }
+      },
+      "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e": {
+        "sha": "006fbbc869a659892ad7d8242f95d12a95c3db7ff37f56d89270f89240ada86e",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          2,
+          2
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 127.99965413411458,
+            "rms": 0.7755127110571925
+          },
+          {
+            "mean": 128.0015123155382,
+            "rms": 2.1878141248189724
+          },
+          {
+            "mean": 255,
+            "rms": 0
+          }
+        ],
+        "quantiles": [
+          [
+            127,
+            128,
+            129
+          ],
+          [
+            124,
+            128,
+            132
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "slopeRMS": {
+          "x": 0.0072355830485870505,
+          "y": 0.017604384563433655,
+          "combined": 0.01903333964158204
+        }
+      },
+      "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183": {
+        "sha": "f5e4b779bc8db03243ced1a8525668f500ca7e7d2f00811dd740871173e54183",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 117.80208333333333,
+            "rms": 10.115585659874045
+          },
+          {
+            "mean": 117.80208333333333,
+            "rms": 10.115585659874045
+          },
+          {
+            "mean": 117.80208333333333,
+            "rms": 10.115585659874045
+          }
+        ],
+        "quantiles": [
+          [
+            99,
+            119,
+            133
+          ],
+          [
+            99,
+            119,
+            133
+          ],
+          [
+            99,
+            119,
+            133
+          ]
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.005072787474256873,
+            0.006117872369121924,
+            0.016495583023444498,
+            0.07489570610397586,
+            0.8738974804741182,
+            0.012498856115598941,
+            0.007902508818245026,
+            0.003119205621226435
+          ],
+          "largestSector": 0.8738974804741182,
+          "peakMode": [
+            0,
+            2
+          ],
+          "peakModeShare": 0.19448241630744525,
+          "parsevalVariance": 102.32507324218759
+        }
+      },
+      "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb": {
+        "sha": "287e02b48bbb88b4568fd2f3c4cd1ae5f50dfe807d3cebb561c897f9f01508eb",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "srgb",
+        "channels": [
+          {
+            "mean": 41.46495903862847,
+            "rms": 1.7049496138353177
+          },
+          {
+            "mean": 38.447062174479164,
+            "rms": 1.6356255824080919
+          },
+          {
+            "mean": 36.42572021484375,
+            "rms": 1.5535167403826347
+          }
+        ],
+        "quantiles": [
+          [
+            39,
+            42,
+            44
+          ],
+          [
+            36,
+            39,
+            41
+          ],
+          [
+            34,
+            37,
+            39
+          ]
+        ],
+        "linearMeans": [
+          0.022662069993864373,
+          0.019816757962488617,
+          0.018033072902699444
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.006150005568772419,
+            0.012063220730158511,
+            0.038370036597355384,
+            0.25870317832045636,
+            0.6300573515027933,
+            0.033633907542547546,
+            0.015829703184845337,
+            0.0051925965530708025
+          ],
+          "largestSector": 0.6300573515027933,
+          "peakMode": [
+            0,
+            1
+          ],
+          "peakModeShare": 0.2915071053429692,
+          "parsevalVariance": 2.6752710458304745
+        }
+      },
+      "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04": {
+        "sha": "0b29c3f46dee23ed5dbecab4b95467b6bef169395d82f70ffc732b58c1e34c04",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 133.80208333333334,
+            "rms": 10.115585659874045
+          },
+          {
+            "mean": 133.80208333333334,
+            "rms": 10.115585659874045
+          },
+          {
+            "mean": 133.80208333333334,
+            "rms": 10.115585659874045
+          }
+        ],
+        "quantiles": [
+          [
+            115,
+            135,
+            149
+          ],
+          [
+            115,
+            135,
+            149
+          ],
+          [
+            115,
+            135,
+            149
+          ]
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.005072787474256873,
+            0.006117872369121924,
+            0.016495583023444498,
+            0.07489570610397586,
+            0.8738974804741182,
+            0.012498856115598941,
+            0.007902508818245026,
+            0.003119205621226435
+          ],
+          "largestSector": 0.8738974804741182,
+          "peakMode": [
+            0,
+            2
+          ],
+          "peakModeShare": 0.19448241630744525,
+          "parsevalVariance": 102.32507324218759
+        }
+      },
+      "36e22f5d9234626a63bfe1731926efb55e56c2565cf6397f117050200a5150f7": {
+        "sha": "36e22f5d9234626a63bfe1731926efb55e56c2565cf6397f117050200a5150f7",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "srgb",
+        "channels": [
+          {
+            "mean": 61.46495903862847,
+            "rms": 1.7049496138353177
+          },
+          {
+            "mean": 57.447062174479164,
+            "rms": 1.6356255824080919
+          },
+          {
+            "mean": 53.42572021484375,
+            "rms": 1.5535167403826347
+          }
+        ],
+        "quantiles": [
+          [
+            59,
+            62,
+            64
+          ],
+          [
+            55,
+            58,
+            60
+          ],
+          [
+            51,
+            54,
+            56
+          ]
+        ],
+        "linearMeans": [
+          0.04740273187949311,
+          0.04157252389828713,
+          0.03617861874598632
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.006150005568772419,
+            0.012063220730158511,
+            0.038370036597355384,
+            0.25870317832045636,
+            0.6300573515027933,
+            0.033633907542547546,
+            0.015829703184845337,
+            0.0051925965530708025
+          ],
+          "largestSector": 0.6300573515027933,
+          "peakMode": [
+            0,
+            1
+          ],
+          "peakModeShare": 0.2915071053429692,
+          "parsevalVariance": 2.6752710458304745
+        }
+      },
+      "c254e9ffd624c84dcadddb3a3e2849ba3ef0116771e07102d8b68a7997c61494": {
+        "sha": "c254e9ffd624c84dcadddb3a3e2849ba3ef0116771e07102d8b68a7997c61494",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          2,
+          2
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 128.012451171875,
+            "rms": 0.5029153535810478
+          },
+          {
+            "mean": 128.00461154513889,
+            "rms": 0.6916446257573512
+          },
+          {
+            "mean": 255,
+            "rms": 0
+          }
+        ],
+        "quantiles": [
+          [
+            127,
+            128,
+            129
+          ],
+          [
+            127,
+            128,
+            129
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "slopeRMS": {
+          "x": 0.005631405627860053,
+          "y": 0.006714958196459849,
+          "combined": 0.008763754499392654
+        }
+      },
+      "b2d5eed04d94b5d8d736d5310d54f7742a3a157896a88ed6b8a2f3c765631a4e": {
+        "sha": "b2d5eed04d94b5d8d736d5310d54f7742a3a157896a88ed6b8a2f3c765631a4e",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 113.80208333333333,
+            "rms": 10.115585659874045
+          },
+          {
+            "mean": 113.80208333333333,
+            "rms": 10.115585659874045
+          },
+          {
+            "mean": 113.80208333333333,
+            "rms": 10.115585659874045
+          }
+        ],
+        "quantiles": [
+          [
+            95,
+            115,
+            129
+          ],
+          [
+            95,
+            115,
+            129
+          ],
+          [
+            95,
+            115,
+            129
+          ]
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.005072787474256873,
+            0.006117872369121924,
+            0.016495583023444498,
+            0.07489570610397586,
+            0.8738974804741182,
+            0.012498856115598941,
+            0.007902508818245026,
+            0.003119205621226435
+          ],
+          "largestSector": 0.8738974804741182,
+          "peakMode": [
+            0,
+            2
+          ],
+          "peakModeShare": 0.19448241630744525,
+          "parsevalVariance": 102.32507324218759
+        }
+      }
+    }
+  },
+  "candidate": {
+    "meshes": 251,
+    "geometryAndMaterialValueSHA": "56cc67ed1c78466cf130140a19560c6615d0dac25120f80798e4aeda6ce06f67",
+    "uniqueTargetTextures": 9,
+    "unaffectedTextureCount": 7,
+    "unaffectedTextureSHA": "0d7942e2045de6e4f45a058b65bfd1a3883ed148633119e3d3015ed102399555",
+    "lattice": [
+      {
+        "nx": 7,
+        "ny": 9,
+        "seed": 9,
+        "nearestX": -0.1553653380578035,
+        "nearestY": -0.24786392917208566,
+        "diagonal": -0.03016631699142777
+      },
+      {
+        "nx": 104,
+        "ny": 96,
+        "seed": 19,
+        "nearestX": -0.013425615218772098,
+        "nearestY": -0.002163721243800346,
+        "diagonal": -0.003483152082909838
+      },
+      {
+        "nx": 161,
+        "ny": 142,
+        "seed": 31,
+        "nearestX": -0.0031874256156033376,
+        "nearestY": 0.009761261093464587,
+        "diagonal": -0.00389161010659318
+      },
+      {
+        "nx": 28,
+        "ny": 12,
+        "seed": 37,
+        "nearestX": -0.017777100086419754,
+        "nearestY": -0.07679169230358955,
+        "diagonal": -0.0017718611014018119
+      },
+      {
+        "nx": 11,
+        "ny": 58,
+        "seed": 61,
+        "nearestX": -0.04917815349492739,
+        "nearestY": -0.03890823663341084,
+        "diagonal": -0.04349769495448456
+      },
+      {
+        "nx": 154,
+        "ny": 5,
+        "seed": 89,
+        "nearestX": 0.005054020770934404,
+        "nearestY": -0.0013331142157757443,
+        "diagonal": 0.02172063130844048
+      }
+    ],
+    "objects": [
+      {
+        "name": "orangeTablePaintedSolidTop",
+        "geomSHA": "2ba65ceb4ad63744f8489d87181e592ef43f3bba71f7465e966e1b8037dee535",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.44,
+          0.432,
+          0.29,
+          1
+        ],
+        "scalars": {
+          "name": "ochreTableLacquer",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.7,
+          "clearcoat": 0.24,
+          "clearcoatRoughness": 0.36,
+          "envMapIntensity": 0.48,
+          "normalScale": [
+            0.53,
+            0.53
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.4619717467064951,
+        "effectiveRoughnessRMS": 0.039670131314336506,
+        "textureSHA": {
+          "color": "65aa57824efde16ea89869219f89b5b18adf2bcf6b54b2f2c0b6c0b2a78085cb",
+          "normal": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+          "rough": "6b089a469029fa8c56e5a4dde3b7f90539d107e563d279485a879052feff7773"
+        }
+      },
+      {
+        "name": "orangeTablePaintedPedestal",
+        "geomSHA": "f5468e49b0460e675598623ab0df138ac2879375e52252d021c5ef14725979e6",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.44,
+          0.0149,
+          0.29,
+          1
+        ],
+        "scalars": {
+          "name": "ochreTableLacquer",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.7,
+          "clearcoat": 0.24,
+          "clearcoatRoughness": 0.36,
+          "envMapIntensity": 0.48,
+          "normalScale": [
+            0.53,
+            0.53
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.4619717467064951,
+        "effectiveRoughnessRMS": 0.039670131314336506,
+        "textureSHA": {
+          "color": "65aa57824efde16ea89869219f89b5b18adf2bcf6b54b2f2c0b6c0b2a78085cb",
+          "normal": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+          "rough": "6b089a469029fa8c56e5a4dde3b7f90539d107e563d279485a879052feff7773"
+        }
+      },
+      {
+        "name": "blackSideTableFormedDrum",
+        "geomSHA": "5fa3adfec538bb8aeeb5e6309ec332b229ace5e093e26a4dbb33744e7a889439",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -0.82,
+          0.006,
+          -0.6,
+          1
+        ],
+        "scalars": {
+          "name": "blackTableSatinEnamel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 0.94,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.21,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.493233859060117,
+        "effectiveRoughnessRMS": 0.03728993257227722,
+        "textureSHA": {
+          "color": "2574e35289a6f1714ef30b05c5fe7edfd9e1064e06f42e5ee7288f4b2fd24775",
+          "normal": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+          "rough": "73a9fadc1dd43967edc3fefc9ffe178a8edd206e42559c563bb08ac82c369a9f"
+        }
+      },
+      {
+        "name": "blackSideTableRolledRim",
+        "geomSHA": "70ff1f490821303a47eb83d5a74c0584cd542ba3700b6f7d23d2642b00fd0d2f",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          2.220446049250313e-16,
+          1,
+          0,
+          0,
+          -1,
+          2.220446049250313e-16,
+          0,
+          -0.82,
+          0.437,
+          -0.6,
+          1
+        ],
+        "scalars": {
+          "name": "blackTableOxidisedRolledSteel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 0.81,
+          "metalness": 0.78,
+          "specularIntensity": 1,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "envMapIntensity": 0.62,
+          "normalScale": [
+            0.38,
+            0.38
+          ],
+          "anisotropy": 0.34,
+          "anisotropyRotation": 1.5707963267948966
+        },
+        "effectiveRoughnessMean": 0.3614912324793199,
+        "effectiveRoughnessRMS": 0.032132806364612576,
+        "textureSHA": {
+          "color": "1e7f44d6d8caf8d72646a65b9face2e113f68828f69f4b20fbeb080b9c76bce9",
+          "normal": "9d033fd2f7c260643a627a98d7728fa8167a9b8219267f685271a877a5a51520",
+          "rough": "5aee7da9b413b336826b19b6237395999959b15e1fcfd2578c7d617df103bc34"
+        }
+      },
+      {
+        "name": "fruitTrayPedestal",
+        "geomSHA": "5cc4a4e95a82730ef821f4c1c28e83e67347737941e1f98d2d3e4ca21f28b5be",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1.1,
+          0.09,
+          1.55,
+          1
+        ],
+        "scalars": {
+          "name": "fruitPedestalBlackSatinEnamel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.12,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.5247168713405501,
+        "effectiveRoughnessRMS": 0.039670141034337476,
+        "textureSHA": {
+          "color": "2574e35289a6f1714ef30b05c5fe7edfd9e1064e06f42e5ee7288f4b2fd24775",
+          "normal": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+          "rough": "73a9fadc1dd43967edc3fefc9ffe178a8edd206e42559c563bb08ac82c369a9f"
+        }
+      },
+      {
+        "name": "fruitTrayFormedBasin",
+        "geomSHA": "c782244e3a36014b4ccba1fe42214c5a9518f124b59c28487083e9f535dd8550",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1.1,
+          0.17,
+          1.55,
+          1
+        ],
+        "scalars": {
+          "name": "fruitTrayDarkHonedEnamel",
+          "color": [
+            0.6866853124288864,
+            0.6653872982754769,
+            0.6307571363387763
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.16,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.5247168713405501,
+        "effectiveRoughnessRMS": 0.039670141034337476,
+        "textureSHA": {
+          "color": "2574e35289a6f1714ef30b05c5fe7edfd9e1064e06f42e5ee7288f4b2fd24775",
+          "normal": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+          "rough": "73a9fadc1dd43967edc3fefc9ffe178a8edd206e42559c563bb08ac82c369a9f"
+        }
+      },
+      {
+        "name": "fruitTrayPedestalLowerFlange",
+        "geomSHA": "5ccfd421678dfe740ae85b276a2ad86eced1790a149075cdbcdf5669d6157b45",
+        "matrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1.1,
+          0.012,
+          1.55,
+          1
+        ],
+        "scalars": {
+          "name": "fruitPedestalBlackSatinEnamel",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "ior": 1.5,
+          "roughness": 1,
+          "metalness": 0,
+          "specularIntensity": 0.78,
+          "clearcoat": 0.12,
+          "clearcoatRoughness": 0.35,
+          "envMapIntensity": 0.49,
+          "normalScale": [
+            0.46,
+            0.46
+          ],
+          "anisotropy": 0,
+          "anisotropyRotation": 0
+        },
+        "effectiveRoughnessMean": 0.5247168713405501,
+        "effectiveRoughnessRMS": 0.039670141034337476,
+        "textureSHA": {
+          "color": "2574e35289a6f1714ef30b05c5fe7edfd9e1064e06f42e5ee7288f4b2fd24775",
+          "normal": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+          "rough": "73a9fadc1dd43967edc3fefc9ffe178a8edd206e42559c563bb08ac82c369a9f"
+        }
+      }
+    ],
+    "uniqueMapReports": {
+      "65aa57824efde16ea89869219f89b5b18adf2bcf6b54b2f2c0b6c0b2a78085cb": {
+        "sha": "65aa57824efde16ea89869219f89b5b18adf2bcf6b54b2f2c0b6c0b2a78085cb",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "srgb",
+        "channels": [
+          {
+            "mean": 170.46883816189236,
+            "rms": 1.7057486706782476
+          },
+          {
+            "mean": 62.323764377170136,
+            "rms": 1.1945666611153103
+          },
+          {
+            "mean": 30.196058485243057,
+            "rms": 0.762402645231277
+          }
+        ],
+        "quantiles": [
+          [
+            168,
+            171,
+            173
+          ],
+          [
+            60,
+            62,
+            64
+          ],
+          [
+            29,
+            30,
+            31
+          ]
+        ],
+        "linearMeans": [
+          0.40449811053401213,
+          0.048685656589867586,
+          0.013128779507238097
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.08116870121257187,
+            0.09401057584490476,
+            0.1552833181085145,
+            0.10620688101609427,
+            0.19778811795162887,
+            0.1087642127677494,
+            0.19089378220942568,
+            0.06588441088912618
+          ],
+          "largestSector": 0.19778811795162887,
+          "peakMode": [
+            0,
+            -3
+          ],
+          "peakModeShare": 0.048700500807764016,
+          "parsevalVariance": 1.4269895078499237
+        }
+      },
+      "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2": {
+        "sha": "281d64bc89dacecc04eade14d4481ec2a8c893d5f3c9566575eecb72e42ccae2",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          2,
+          2
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 128.0001424153646,
+            "rms": 1.7088513033686905
+          },
+          {
+            "mean": 128.0004408094618,
+            "rms": 1.5958654842414806
+          },
+          {
+            "mean": 255,
+            "rms": 0
+          }
+        ],
+        "quantiles": [
+          [
+            125,
+            128,
+            131
+          ],
+          [
+            125,
+            128,
+            131
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "slopeRMS": {
+          "x": 0.013965003135790424,
+          "y": 0.013117579993538082,
+          "combined": 0.019159650765913295
+        }
+      },
+      "6b089a469029fa8c56e5a4dde3b7f90539d107e563d279485a879052feff7773": {
+        "sha": "6b089a469029fa8c56e5a4dde3b7f90539d107e563d279485a879052feff7773",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 117.80279541015625,
+            "rms": 10.115883485155809
+          },
+          {
+            "mean": 117.80279541015625,
+            "rms": 10.115883485155809
+          },
+          {
+            "mean": 117.80279541015625,
+            "rms": 10.115883485155809
+          }
+        ],
+        "quantiles": [
+          [
+            101,
+            118,
+            134
+          ],
+          [
+            101,
+            118,
+            134
+          ],
+          [
+            101,
+            118,
+            134
+          ]
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.12440697477700283,
+            0.10137576040094445,
+            0.15561735871098012,
+            0.05683056441641333,
+            0.20439098935535507,
+            0.07407697293890918,
+            0.1804463121691812,
+            0.10285506723121676
+          ],
+          "largestSector": 0.20439098935535507,
+          "peakMode": [
+            0,
+            3
+          ],
+          "peakModeShare": 0.05907577899638085,
+          "parsevalVariance": 102.33109868524866
+        }
+      },
+      "2574e35289a6f1714ef30b05c5fe7edfd9e1064e06f42e5ee7288f4b2fd24775": {
+        "sha": "2574e35289a6f1714ef30b05c5fe7edfd9e1064e06f42e5ee7288f4b2fd24775",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "srgb",
+        "channels": [
+          {
+            "mean": 41.468838161892364,
+            "rms": 1.7057486706782476
+          },
+          {
+            "mean": 38.45048692491319,
+            "rms": 1.6392696638790636
+          },
+          {
+            "mean": 36.426513671875,
+            "rms": 1.5583662814126795
+          }
+        ],
+        "quantiles": [
+          [
+            39,
+            42,
+            44
+          ],
+          [
+            36,
+            38,
+            41
+          ],
+          [
+            34,
+            36,
+            39
+          ]
+        ],
+        "linearMeans": [
+          0.022665931622378965,
+          0.019820029430731263,
+          0.018033954978789603
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.08058310917274637,
+            0.09281158794381845,
+            0.15616464672659627,
+            0.10561249099496725,
+            0.19795872237979978,
+            0.1087055545495695,
+            0.19240744206658597,
+            0.06575644616590928
+          ],
+          "largestSector": 0.19795872237979978,
+          "peakMode": [
+            0,
+            -3
+          ],
+          "peakModeShare": 0.04970306648514691,
+          "parsevalVariance": 2.687205030916272
+        }
+      },
+      "73a9fadc1dd43967edc3fefc9ffe178a8edd206e42559c563bb08ac82c369a9f": {
+        "sha": "73a9fadc1dd43967edc3fefc9ffe178a8edd206e42559c563bb08ac82c369a9f",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 133.80280219184027,
+            "rms": 10.115885963756057
+          },
+          {
+            "mean": 133.80280219184027,
+            "rms": 10.115885963756057
+          },
+          {
+            "mean": 133.80280219184027,
+            "rms": 10.115885963756057
+          }
+        ],
+        "quantiles": [
+          [
+            117,
+            134,
+            150
+          ],
+          [
+            117,
+            134,
+            150
+          ],
+          [
+            117,
+            134,
+            150
+          ]
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.12440723496159586,
+            0.10137573462439228,
+            0.1556164645163577,
+            0.05683096549421541,
+            0.2043900948903819,
+            0.07407741523831017,
+            0.1804468872766728,
+            0.10285520299806826
+          ],
+          "largestSector": 0.2043900948903819,
+          "peakMode": [
+            0,
+            3
+          ],
+          "peakModeShare": 0.05907550928244797,
+          "parsevalVariance": 102.33114883174845
+        }
+      },
+      "1e7f44d6d8caf8d72646a65b9face2e113f68828f69f4b20fbeb080b9c76bce9": {
+        "sha": "1e7f44d6d8caf8d72646a65b9face2e113f68828f69f4b20fbeb080b9c76bce9",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "srgb",
+        "channels": [
+          {
+            "mean": 61.468838161892364,
+            "rms": 1.7057486706782476
+          },
+          {
+            "mean": 57.45048692491319,
+            "rms": 1.6392696638790636
+          },
+          {
+            "mean": 53.426513671875,
+            "rms": 1.5583662814126795
+          }
+        ],
+        "quantiles": [
+          [
+            59,
+            62,
+            64
+          ],
+          [
+            55,
+            57,
+            60
+          ],
+          [
+            51,
+            53,
+            56
+          ]
+        ],
+        "linearMeans": [
+          0.0474086375033757,
+          0.041577487216453476,
+          0.03617986016349728
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.08058310917274637,
+            0.09281158794381845,
+            0.15616464672659627,
+            0.10561249099496725,
+            0.19795872237979978,
+            0.1087055545495695,
+            0.19240744206658597,
+            0.06575644616590928
+          ],
+          "largestSector": 0.19795872237979978,
+          "peakMode": [
+            0,
+            -3
+          ],
+          "peakModeShare": 0.04970306648514691,
+          "parsevalVariance": 2.687205030916272
+        }
+      },
+      "9d033fd2f7c260643a627a98d7728fa8167a9b8219267f685271a877a5a51520": {
+        "sha": "9d033fd2f7c260643a627a98d7728fa8167a9b8219267f685271a877a5a51520",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          2,
+          2
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 128.00054931640625,
+            "rms": 0.7966747923256894
+          },
+          {
+            "mean": 128.00014919704861,
+            "rms": 0.36340953825826877
+          },
+          {
+            "mean": 255,
+            "rms": 0
+          }
+        ],
+        "quantiles": [
+          [
+            127,
+            128,
+            129
+          ],
+          [
+            127,
+            128,
+            129
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "slopeRMS": {
+          "x": 0.007379389162666707,
+          "y": 0.004848909550885244,
+          "combined": 0.008829909866281137
+        }
+      },
+      "5aee7da9b413b336826b19b6237395999959b15e1fcfd2578c7d617df103bc34": {
+        "sha": "5aee7da9b413b336826b19b6237395999959b15e1fcfd2578c7d617df103bc34",
+        "size": [
+          384,
+          384
+        ],
+        "repeat": [
+          1,
+          1
+        ],
+        "colorSpace": "",
+        "channels": [
+          {
+            "mean": 113.80279541015625,
+            "rms": 10.115883485155809
+          },
+          {
+            "mean": 113.80279541015625,
+            "rms": 10.115883485155809
+          },
+          {
+            "mean": 113.80279541015625,
+            "rms": 10.115883485155809
+          }
+        ],
+        "quantiles": [
+          [
+            97,
+            114,
+            130
+          ],
+          [
+            97,
+            114,
+            130
+          ],
+          [
+            97,
+            114,
+            130
+          ]
+        ],
+        "spectrum": {
+          "sectorFraction": [
+            0.12440697477700283,
+            0.10137576040094445,
+            0.15561735871098012,
+            0.05683056441641333,
+            0.20439098935535507,
+            0.07407697293890918,
+            0.1804463121691812,
+            0.10285506723121676
+          ],
+          "largestSector": 0.20439098935535507,
+          "peakMode": [
+            0,
+            3
+          ],
+          "peakModeShare": 0.05907577899638085,
+          "parsevalVariance": 102.33109868524866
+        }
+      }
+    }
+  }
+}

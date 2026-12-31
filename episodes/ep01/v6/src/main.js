@@ -62,6 +62,8 @@
     const el = $('loadText'); if (el) el.textContent = '设备未能建立 WebGL 图形环境。';
     throw e;
   }
+  const renderTrace=window.EP01RenderDiagnostic.telemetry({renderer,enabled:new URLSearchParams(location.search).get('renderProbe')==='1'});
+  renderTrace.mark?.('renderer-created');
   const bootOverlap=new URLSearchParams(location.search).get("bootOverlap")==="1";
   const catQuery=new URLSearchParams(location.search);
   const loadRiggedCat=async()=>await (await import("./vendor/shortcoat-cat.js?v=A31-fixed-source-maps")).loadCat();
@@ -89,7 +91,13 @@
   envBox(0xd7e4ed,4.5,-5,1.8,0,7,3,Math.PI/2);
   envBox(0xfff3db,1.3,0,3,0,12,8,0,Math.PI/2);
   envBox(0xc7bba7,.8,0,1.5,-5,12,3,0);
-  const pmrem=new T.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(lightEnv,.065).texture;pmrem.dispose();
+  {
+    const pmrem=new T.PMREMGenerator(renderer),envTarget=pmrem.fromScene(lightEnv,.065);
+    scene.environment=envTarget.texture;pmrem.dispose();
+    // Six face centres of the real PMREM LOD0 cubeUV atlas. Other atlas
+    // regions can be unused; do not mistake their black texels for failure.
+    if(renderTrace.enabled)renderTrace.sampleTarget('pmrem-initial',envTarget,[.125,.375].flatMap(y=>[1/6,.5,5/6].map(x=>[x,y])));
+  }
   const camera = new T.PerspectiveCamera(60, 1, 0.012, 80);
 
   /* ---------- 光照（V2：暖阳光 + 环境反射 + 灯具点光） ---------- */
@@ -121,6 +129,7 @@
   }
   async function bootStage(id,label){
     setBootLabel(id,label);
+    renderTrace.mark?.('boot:'+id);
     if(new URLSearchParams(location.search).get('bootStageYield')!=='0')
       await new Promise(resolve=>setTimeout(resolve,0));
   }
@@ -217,8 +226,8 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const Residence=window.EP01Residence;
   const firstGlass=window.EP01SofaGlass.mount(T,world,stageView.foil);
   const interior=Residence.fitOut(T,world,stageView,TX);
-  const photo=window.EP01Photography.create(T,scene,renderer,camera,world);
-  const renderDiagnostic=window.EP01RenderDiagnostic.create({scene,photo,enabled:finishQuery.get('renderProbe')==='1',onChange:()=>{dirty=true;}});
+  const photo=window.EP01Photography.create(T,scene,renderer,camera,world,renderTrace);
+  const renderDiagnostic=window.EP01RenderDiagnostic.create({scene,photo,enabled:finishQuery.get('renderProbe')==='1',onChange:()=>{renderTrace.request?.('mode:'+renderDiagnostic.state().mode);dirty=true;}});
   // Photography calibrates the actual existing point intensity/range. Sync
   // its numeric shade transmission uniforms to the final source, not the
   // old pre-Photography values; no extra lamp or illumination.
@@ -935,8 +944,8 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     if(graphicsQuality.beforeFrame(movingWalk,rawDt*1000,renderMs))dirty=true;
     if (dirty) {
       const t=performance.now(),boot=window.EP01Boot;
-      try{updateNativeContact();photo.draw();renderMs=performance.now()-t;finishInitialDraw(boot,renderMs);}
-      catch(err){if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
+      try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();renderTrace.finish?.();renderMs=performance.now()-t;finishInitialDraw(boot,renderMs);}
+      catch(err){renderTrace.finish?.(err);if(!boot||boot.firstFrameRendered)throw err;failInitialDraw(boot,'draw-exception','首个真实三维画面未能完成，可刷新后重试。',err);}
       if(boot?.firstDrawFailed&&!boot.firstFrameRendered){dirty=false;return;}
       graphicsQuality.recordFrame(Math.max(renderMs,rawDt*1000));dirty = false;
     }
@@ -1026,6 +1035,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     getSummary: () => game.getSummaryText(),
     getStudioState: studioState,
     graphicsQuality:{set:setGraphicsQuality,state:()=>graphicsQuality.state()},
+    ...(renderTrace.enabled?{renderDiagnostic:{state:renderDiagnostic.state,report:renderTrace.report,request:()=>{renderTrace.request('requested');dirty=true;}}}:{}),
     selectStudioCamera,
     setCamera: id => { if (!CAMERAS.some(c => c.id === id)) return false; applyCameraPreset(id); return true; },
     invoke,
@@ -1037,6 +1047,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
 
   /* ---------- 启动 ---------- */
   buildCams(); buildActions(); initGraphicsQuality(); resize(); refreshUI(); initStory(); initLive();
+  if(renderTrace.enabled)window.EP01RenderDiagnostic.mount({document,controls:renderDiagnostic,trace:renderTrace,requestDraw:()=>{renderTrace.request('requested');dirty=true;}});
   const requested=finishQuery.get('shot');
   if(requested)reviewStation(requested);
   if((requested||innerWidth<1060) && window.self===window.top)document.body.classList.add('collapsed');

@@ -526,6 +526,54 @@
        Shape the actual stuffed volume and its sewing seams.  All layouts
        retain the original metric furniture centres and walking clearances. */
     const spow=(x,p)=>Math.sign(x)*Math.pow(Math.abs(x),p);
+    const metricSofaUV=new URLSearchParams(globalThis.location?.search||'').get('sofaUV')==='metric';
+    // UV charts may split vertices only where cloth panels actually meet.
+    // Copy every original mesh attribute exactly and keep its indexed face
+    // sequence; this is a textile sampling candidate, not a shape change.
+    function sofaChartUV(g,chart){
+      const attrs=Object.entries(g.attributes),original=g.index.array,arrays=Object.fromEntries(attrs.map(([k])=>[k,[]])),indices=[],lookup=new Map();
+      for(let i=0;i<original.length;i+=3){
+        const face=[original[i],original[i+1],original[i+2]];
+        for(const j of face){const [tag,u,v]=chart(i/3,face,j),key=tag+':'+j;let index=lookup.get(key);
+          if(index===undefined){index=lookup.size;lookup.set(key,index);
+            for(const [name,at] of attrs){if(name==='uv'){arrays.uv.push(u,v);continue;}for(let k=0;k<at.itemSize;k++)arrays[name].push(at.array[j*at.itemSize+k]);}
+          }indices.push(index);
+        }
+      }
+      for(const [name,at] of attrs)g.setAttribute(name,new T.BufferAttribute(new at.array.constructor(arrays[name]),at.itemSize,at.normalized));
+      g.setIndex(indices);g.computeBoundingBox();g.computeBoundingSphere();
+    }
+    // Swept sofa upholstery: measured long and cross-section arclengths,
+    // seamless integer cross-section repeat and separate real end panels.
+    function sofaSweepMetricUV(g,rows,radial){
+      const p=g.attributes.position,uv=g.attributes.uv,stride=radial+1,regular=(rows+1)*stride,long=[],crossArc=[],total=[],A=new T.Vector3(),B=new T.Vector3(),
+        distance=(i,j)=>A.fromBufferAttribute(p,i).distanceTo(B.fromBufferAttribute(p,j));
+      for(let j=0;j<=rows;j++){const a=[],b=[];for(let k=0;k<=radial;k++){const i=j*stride+k;a.push(j?long[j-1][k]+distance(i,i-stride):0);b.push(k?b[k-1]+distance(i,i-1):0);}long.push(a);crossArc.push(b);total.push(b[radial]);}
+      const turns=Math.max(1,Math.round(total.slice().sort((a,b)=>a-b)[Math.floor(total.length/2)]/.18)),offset=uv.getX(0),meanLong=long.map(row=>row.slice(0,radial).reduce((a,v)=>a+v,0)/radial),
+        centers=[regular,regular+1],bases=[0,rows*stride],normals=bases.map(i=>new T.Vector2(p.getX(i)-p.getX(i+radial/2),p.getZ(i)-p.getZ(i+radial/2)).normalize());
+      sofaChartUV(g,(f,face,j)=>{
+        if(f<rows*radial*2){const r=Math.floor(j/stride),k=j%stride;return[0,offset+meanLong[r]/.18,crossArc[r][k]/total[r]*turns];}
+        const cap=f<rows*radial*2+radial?0:1,c=centers[cap],n=normals[cap];
+        return[cap+1,.5+((p.getX(j)-p.getX(c))*n.x+(p.getZ(j)-p.getZ(c))*n.y)/.18,.5+(p.getY(j)-p.getY(c))/.18];
+      });
+    }
+    // One real thread-piped seam joins the upper and lower padded panels.
+    // Flatten each separate panel radially by measured meridian distance;
+    // neither pole is a longitude singularity in the cloth texture.
+    function sofaSeatMetricUV(g){
+      const p=g.attributes.position,stride=57,equator=19,last=38,axis=[],upper=[],lower=[],A=new T.Vector3(),B=new T.Vector3(),
+        distance=(i,j)=>A.fromBufferAttribute(p,i).distanceTo(B.fromBufferAttribute(p,j));
+      for(let k=0;k<stride;k++){
+        const m=equator*stride+k,n=new T.Vector2(p.getX(m),p.getZ(m)).normalize();axis.push(n);let a=[],b=[];
+        for(let r=0;r<=equator;r++){const i=r*stride+k;a[r]=r?a[r-1]+distance(i,i-stride):0;}
+        for(let r=last;r>=equator;r--){const i=r*stride+k;b[r]=r<last?b[r+1]+distance(i,i+stride):0;}
+        upper.push(a);lower.push(b);
+      }
+      sofaChartUV(g,(f,face,j)=>{
+        const above=face.every(i=>Math.floor(i/stride)<=equator),r=Math.floor(j/stride),k=j%stride,d=(above?upper:lower)[k][r]/.18,n=axis[k];
+        return[above?0:1,.5+n.x*d,.5+n.y*d];
+      });
+    }
     function paddedCushion(w,h,d,mat,x,y,z,yaw=0,lean=0,parent=root,opts={}){
       const g=new T.SphereGeometry(1,56,38),a=g.attributes.position,uv=g.attributes.uv,cols=[];
       const ex=opts.ex??.43,ey=opts.ey??.47,ez=opts.ez??.43,phase=opts.phase??0;
@@ -668,7 +716,7 @@
       for(const j of [0,N]){let a=j*(R+1),center=pos.length/3,xx=0,yy=0,zz=0;for(let k=0;k<R;k++){xx+=pos[(a+k)*3];yy+=pos[(a+k)*3+1];zz+=pos[(a+k)*3+2];}
         pos.push(xx/R,yy/R,zz/R);uv.push(j?25:0,.5);
         for(let k=0;k<R;k++){if(j)idx.push(center,a+k,a+k+1);else idx.push(center,a+k+1,a+k);}}
-      const foundationGeo=new T.BufferGeometry();foundationGeo.setAttribute('position',new T.Float32BufferAttribute(pos,3));foundationGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));foundationGeo.setIndex(idx);foundationGeo.computeVertexNormals();
+      const foundationGeo=new T.BufferGeometry();foundationGeo.setAttribute('position',new T.Float32BufferAttribute(pos,3));foundationGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));foundationGeo.setIndex(idx);foundationGeo.computeVertexNormals();if(metricSofaUV)sofaSweepMetricUV(foundationGeo,N,R);
       baseFabric.side=T.DoubleSide;const foundation=new T.Mesh(foundationGeo,baseFabric);foundation.name='sofaUpholsteryBase';foundation.castShadow=true;foundation.receiveShadow=true;sofa.add(foundation);
       // A real sewn seat pad sits on the separate continuous upholstered
       // foundation. Follow the actual deformed equator, NOT an idealized
@@ -704,6 +752,7 @@
         const len=Math.min(1.02,(dp+dn)*.517+.055+(i===0?.09:0)),w=o.r*(i===0?1.91:1.89),h=i===0?.446:.411,y=.295+(i%3)*.003;
         const cushion=paddedCushion(w,h,len,redFabric,o.x,y,o.z,yaw,0,sofa,{name:'sofaUpholsterySeat',phase:i*1.8,ex:.36,ey:.49,ez:.39,seatOnPlinth:true,metricSofaNap:physicalPile,uTiles:(w+len)*2/.18,vTiles:(h+len)/.18});
         seatPiping(cushion);if(i===0||i===supports.length-1)endSeatLoadWing(cushion);
+        if(metricSofaUV)sofaSeatMetricUV(cushion.geometry);
       }
       // The reference shows an upholstered continuous, curved backrest,
       // stitched into three long panels, rather than seven hard rolls.
@@ -728,7 +777,7 @@
           positions.push(x/radial,y/radial,z/radial);tex.push(0,0);cols.push(1,1,1);
           for(let k=0;k<radial;k++){if(i)indices.push(c,ix+k,ix+k+1);else indices.push(c,ix+k+1,ix+k);}
         }
-        const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(tex,2));geo.setAttribute('color',new T.Float32BufferAttribute(cols,3));geo.setIndex(indices);geo.computeVertexNormals();
+        const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(tex,2));geo.setAttribute('color',new T.Float32BufferAttribute(cols,3));geo.setIndex(indices);geo.computeVertexNormals();if(metricSofaUV)sofaSweepMetricUV(geo,longitudinal,radial);
         backFabric.side=T.DoubleSide;const m=new T.Mesh(geo,backFabric);m.name='sofaTailoredBackPanel'+id;m.castShadow=m.receiveShadow=true;sofa.add(m);
       }
       backPanel(0,.333,1);backPanel(.333,.666,2);backPanel(.666,1,3);
@@ -871,12 +920,32 @@
       const tablesCandidate=new URLSearchParams(globalThis.location?.search||'').get('tables')!=='0';
       function tableFinishMaps(kind){
         const N=384,field=new Float32Array(N*N),color=new Float32Array(N*N),rough=new Float32Array(N*N),red=kind==='red',metal=kind==='rim';
-        const hash=(x,y,s)=>{let h=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d)^Math.imul(s|0,0x165667b1);return((h^(h>>>16))>>>0)/4294967295;};
+        const decorrelated=new URLSearchParams(globalThis.location?.search||'').get('tableNoise')==='decorrelated';
+        const hash=(x,y,s)=>{let h=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d)^Math.imul(s|0,0x165667b1);
+          if(decorrelated){h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);}
+          return((h^(h>>>16))>>>0)/4294967295;};
         const noise=(u,v,nx,ny,seed)=>{let x=u*nx,y=v*ny,i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b);const at=(i,j)=>hash((i%nx+nx)%nx,(j%ny+ny)%ny,seed);return(at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b;};
         for(let y=0;y<N;y++)for(let x=0;x<N;x++){let u=x/N,v=y/N,k=y*N+x,cloud=noise(u,v,7,9,9),fine=noise(u,v,104,96,19),pin=noise(u,v,161,142,31),polish=noise(u,v,28,12,37),wipe=noise(u,v,11,58,61);
           color[k]=5*(cloud-.5)+2.7*(fine-.5)+1.8*(pin-.5);
           field[k]=metal?.000025*(noise(u,v,154,5,89)-.5)+.000013*(pin-.5):.000052*(fine-.5)+.000021*(pin-.5)+.000011*(wipe-.5);
           rough[k]=(red?116:metal?112:132)+28*(cloud-.5)+19*(polish-.5)+11*(fine-.5);}
+        if(decorrelated){
+          // The original XOR-only lattice had near-neighbour horizontal
+          // correlation .89–.99, creating visible bands in the actual
+          // lacquer colour/roughness. Match its measured unquantized mean and
+          // RMS amplitudes, rather than brighten or matte the finish.
+          // Rebalance actual central-difference slope RMS, preserving the
+          // original micro-normal energy as we remove the accidental bands.
+          const moment=a=>{let m=0,s=0;for(const x of a)m+=x;m/=a.length;for(const x of a)s+=(x-m)*(x-m);return[m,Math.sqrt(s/a.length)];};
+          const match=(a,mean,rms)=>{const [m,s]=moment(a);for(let i=0;i<a.length;i++)a[i]=mean+(a[i]-m)*rms/s;};
+          match(color,.4692525628452249,1.6820656600217778);
+          match(rough,(red?116:metal?112:132)+1.8028690782893,10.111765640211592);
+          const at=(x,y)=>field[((y+N)%N)*N+(x+N)%N];let energy=0;
+          for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=(at(x+1,y)-at(x-1,y))/(.12/N*2),dy=(at(x,y+1)-at(x,y-1))/(.12/N*2);energy+=dx*dx+dy*dy;}
+          const [mean]=moment(field),targetMean=metal?5.338463354613394e-7:8.738032851210804e-9,
+            targetSlope=metal?.006408935295427708:.018139049348091046,factor=targetSlope/Math.sqrt(energy/field.length);
+          for(let i=0;i<field.length;i++)field[i]=targetMean+(field[i]-mean)*factor;
+        }
         function mk(mode){const t=canvasTex(N,N,(g,w,h)=>{let im=g.createImageData(w,h),a=im.data,at=(x,y)=>field[((y+N)%N)*N+(x+N)%N];for(let y=0;y<N;y++)for(let x=0;x<N;x++){let k=y*N+x,i=k*4,d=color[k];
           if(mode==='color'){let c=red?[170,62,30]:metal?[61,57,53]:[41,38,36];a[i]=c[0]+d;a[i+1]=c[1]+d*(red?.69:.96);a[i+2]=c[2]+d*(red?.42:.91);}
           else if(mode==='normal'){let dx=(at(x+1,y)-at(x-1,y))/(.12/N*2),dy=(at(x,y+1)-at(x,y-1))/(.12/N*2),q=1/Math.hypot(dx,dy,1);a[i]=128-127*dx*q;a[i+1]=128-127*dy*q;a[i+2]=128+127*q;}
@@ -1343,6 +1412,34 @@
           // edge, not a floating bright or black ring. Geometry unchanged.
           const tone=.93+.07*Math.min(1,Math.max(0,y/.012));col.push(tone,tone,tone);}
         g.setAttribute('color',new T.Float32BufferAttribute(col,3));u.needsUpdate=true;
+        if(new URLSearchParams(globalThis.location?.search||'').get('deskStoneUV')==='metric'){
+          // Grade5 honed-stone maps are calibrated to .42 x .31m.
+          // Keep a continuous cylindrical column chart and planar cap
+          // charts separate, instead of mixing incompatible UVs at a
+          // shared bevel vertex. Use three complete circumferential tiles
+          // across the profile's .174–.266m column radii, and true axial
+          // meridian length over the flare. The original mesh remains.
+          const tileU=.42,tileV=.31,turns=3,profile=g.parameters.points,len=profile.length,arc=[0];
+          for(let j=1;j<len;j++)arc.push(arc[j-1]+Math.hypot(profile[j].x-profile[j-1].x,profile[j].y-profile[j-1].y));
+          const original=g.index.array,positions=[],normals=[],uvs=[],colors=[],indices=[],lookup=new Map(),
+            A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3(),cross=new T.Vector3();
+          for(let i=0;i<original.length;i+=3){
+            A.fromBufferAttribute(p,original[i]);B.fromBufferAttribute(p,original[i+1]);C.fromBufferAttribute(p,original[i+2]);
+            cross.subVectors(B,A).cross(C.sub(A));
+            const planar=cross.lengthSq()<1e-20||Math.abs(cross.y)/Math.sqrt(cross.lengthSq())>.70710678;
+            for(let k=0;k<3;k++){const j=original[i+k],key=2*j+Number(planar);let index=lookup.get(key);
+              if(index===undefined){
+                index=positions.length/3;lookup.set(key,index);
+                positions.push(p.getX(j),p.getY(j),p.getZ(j));normals.push(n.getX(j),n.getY(j),n.getZ(j));colors.push(col[j*3],col[j*3+1],col[j*3+2]);
+                if(planar)uvs.push(p.getX(j)/tileU+.23+b*.11,p.getZ(j)/tileV+.17);
+                else uvs.push(Math.floor(j/len)/g.parameters.segments*turns+.23+b*.11,arc[j%len]/tileV+.17);
+              }
+              indices.push(index);
+            }
+          }
+          g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+          g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeBoundingBox();g.computeBoundingSphere();
+        }
       }
       // Retire the damaged monolithic AI reconstruction: use separately
       // grounded, coherent books, papers, lamp and glued wooden model house.

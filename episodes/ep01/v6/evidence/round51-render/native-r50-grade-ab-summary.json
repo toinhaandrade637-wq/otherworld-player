@@ -1,0 +1,42 @@
+{
+  "scope": "native exact R50 world and authored GLB geo + cast + Grade2/3 etc actual room pipeline, placeholder texture/canvas & PMREM; no actual GL/shader or visual claim",
+  "R50BaselineCommit": "f723ceedab55ac8787c98d117ef79a6c267fa7e4",
+  "queryA": "",
+  "queryB": "?consoleProps=physical",
+  "grade3": {
+    "ranges": {
+      "window": [
+        0.035,
+        1
+      ],
+      "ceiling": [
+        0.035,
+        1
+      ],
+      "ambient": [
+        0.3880662794370777,
+        1
+      ]
+    },
+    "masked": 98,
+    "budget": 0,
+    "occluders": 1285
+  },
+  "equalCounts": {
+    "mesh": 2559,
+    "material": 830,
+    "visibleShaderMask": 112,
+    "missingMaskAttr": 0,
+    "wrongMaskCount": 0,
+    "nonfiniteMask": 0
+  },
+  "textureHandles": 450,
+  "uniqueTextureSources": 173,
+  "equalExposure": 0.96,
+  "lightsCount": 13,
+  "selectedMaterialCount": 6,
+  "lightsAndSelectedMaterialsExactEqual": true,
+  "indexDelta": 24480,
+  "vertexDelta": 4392,
+  "conclusion": "no simple global CPU lighting or mask mutation in tested actual native grade chain; GPU/render cause still unverified"
+}

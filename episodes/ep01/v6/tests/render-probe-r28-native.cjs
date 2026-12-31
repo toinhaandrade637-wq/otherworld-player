@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const root=process.env.EP01_ROOT||path.resolve(__dirname,'../../../work/otherworld-player/episodes/ep01/v6'), candidate=process.env.CANDIDATE||path.resolve(__dirname,'../src');
+const root=process.env.EP01_ROOT||path.resolve(__dirname,'..'), candidate=process.env.CANDIDATE||path.resolve(__dirname,'../src');
 const T=require(path.join(root,'src/three.min.js')),G=require(path.join(candidate,'render-diagnostic.js'));
 const scene=new T.Scene(),oldEnv=new T.Texture(),explicitMap=new T.Texture(),floorMat=new T.MeshStandardMaterial({envMap:explicitMap,roughness:.8,color:0xdadada}),floor=new T.Mesh(new T.BoxGeometry(),floorMat);
 const west=new T.RectAreaLight(0xffffff,5.7,2,3),ceiling=new T.RectAreaLight(0xffffff,.29,4,5),otherArea=new T.RectAreaLight(0xffffff,1,1,1),point=new T.PointLight(0xffffff,.34);west.name='EP01Grade3_westSkyAperture';ceiling.name='EP01Grade3_ceilingArea';point.name=west.name;ceiling.visible=false;scene.environment=oldEnv;scene.add(west,ceiling,otherArea,point,floor);
@@ -18,7 +18,7 @@ assert(p.set('baseline'));assert.deepEqual(capture(),original);assert.equal(even
 const noDepth=G.create({scene,photo:{depth:false},enabled:true});assert.equal(noDepth.set('direct'),false);
 const photoText=fs.readFileSync(path.join(candidate,'photography.js'),'utf8'),mainText=fs.readFileSync(path.join(candidate,'main.js'),'utf8');
 const directSource=photoText.slice(photoText.indexOf('  function drawDirect()'),photoText.indexOf('  // Three does not apply an output transform'));
-let prep=0,restore=0,render=0;const renderer={render(s,c){assert.equal(s,scene);assert.equal(c,'camera');render++;}},ctx={scene,camera:'camera',renderer,useDepth:false,prepare:()=>++prep,restore:w=>{assert.equal(w,prep);restore++;}};vm.createContext(ctx);
+let prep=0,restore=0,render=0;const renderer={render(s,c){assert.equal(s,scene);assert.equal(c,'camera');render++;}},ctx={scene,renderTrace:undefined,camera:'camera',renderer,useDepth:false,prepare:()=>++prep,restore:w=>{assert.equal(w,prep);restore++;}};vm.createContext(ctx);
 vm.runInContext('function make(){'+directSource+'}; make().draw()',ctx);assert.equal(render,1);assert.equal(prep,1);assert.equal(restore,1);
 assert(photoText.includes('if(diagnosticDirect)return drawDirect();'));
 assert(photoText.includes('const useDepth=renderer.capabilities.isWebGL2'));

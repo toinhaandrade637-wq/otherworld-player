@@ -3,7 +3,7 @@
  * No image cards or eye-space masks for the performers. */
 (function(root){
 'use strict';
-function create(T,scene,renderer,camera,world) {
+function create(T,scene,renderer,camera,world,renderTrace) {
   const options=new URLSearchParams(location.search);
   // Isolate only the extra HDR/depth pass during startup diagnostics.
   const useDepth=renderer.capabilities.isWebGL2 && options.get('quality')!=='lite' && options.get('photoPass')!=='direct'
@@ -113,7 +113,7 @@ function create(T,scene,renderer,camera,world) {
     if(small)small.visible=was;
   }
   scene.background=new T.Color(0xdce5e8);
-  function drawDirect(){const was=prepare();try{renderer.render(scene,camera)}finally{restore(was)}}
+  function drawDirect(){const was=prepare();try{renderer.render(scene,camera);renderTrace?.pixels?.('direct-display',renderer.domElement.width,renderer.domElement.height);}finally{restore(was)}}
   if(!useDepth)return {draw:drawDirect,depth:false};
 
   // Three does not apply an output transform to an offscreen linear target.
@@ -222,9 +222,9 @@ function create(T,scene,renderer,camera,world) {
     const h=Math.tan(camera.fov*Math.PI/360);
     uniforms.lens.value.set(camera.near,camera.far,h*camera.aspect,h);
     const old=renderer.getRenderTarget(),was=prepare();
-    try{renderer.setRenderTarget(target);renderer.render(scene,camera);}
+    try{renderer.setRenderTarget(target);renderer.render(scene,camera);renderTrace?.pixels?.('linear-hdr',target.width,target.height);}
     finally{renderer.setRenderTarget(old);restore(was);}
-    renderer.render(out,cam);
+    renderer.render(out,cam);renderTrace?.pixels?.('lens-display',renderer.domElement.width,renderer.domElement.height);
   }
   return {draw,depth:true,setDiagnosticDirect};
 }
