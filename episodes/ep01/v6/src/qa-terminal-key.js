@@ -40,19 +40,29 @@ function setStage(c,name){c.stage=name;c.say(name);}
 function state(c){return c.C.game.getState()}
 function clockAudit(c){return {manualSeconds:c.manual,actualGameSeconds:c.C.game.elapsed,manualGameSeconds:c.manualGame,maxError:c.maxClockError};}
 const stageWallLimit=45*60*1000; // Safety only; original bounded simulation steps remain authoritative.
-function drawAudit(c){return {scope:c.requireDraw?'actual photo renderer + WebGL finish, then two visible compositor RAF opportunities; not measured display pixels/FPS':'native controller/geometry only; no GPU draw claim',count:c.drawRows.length,wallMs:performance.now()-c.wallStarted,frames:c.drawRows};}
+function drawAudit(c){
+ let observer=null;try{observer=c.draw.report?.()||null;}catch(e){observer={reportError:String(e?.message||e)};}
+ return {scope:c.requireDraw?'actual photo renderer + WebGL finish, then two visible compositor RAF opportunities; not measured display pixels/FPS':'native controller/geometry only; no GPU draw claim',count:c.drawRows.length,wallMs:performance.now()-c.wallStarted,frames:c.drawRows,...(observer?{observer}:{}),...(c.frameFailure?{frameFailure:c.frameFailure}:{})};
+}
 function pose(c){const p=c.K.capture();assert(p&&p.uuid===c.keyUUID,'同一实体钥匙身份丢失');return p}
 function noPalms(c){assert(ids.every(id=>c.C.game.palms[id]===null),'检查点意外授予掌印');}
 async function frame(c){
- const before=c.C.game.elapsed,prep=c.C.game.prepLeft,gap=c.C.game.gapLeft,phase=c.C.game.phase;
- const proof=await c.draw();
- assert(Math.abs(c.C.game.elapsed-before)<eps&&Math.abs(c.C.game.prepLeft-prep)<eps&&Math.abs(c.C.game.gapLeft-gap)<eps&&c.C.game.phase===phase,'真实绘制等待中有额外时钟推进');
- if(c.requireDraw){
-  assert(proof?.contextOK===true&&proof.visibleCanvas===true&&Number.isInteger(proof.serial)&&proof.serial>0&&Number.isFinite(proof.drawMs)&&proof.drawMs>=0&&proof.width>0&&proof.height>0&&proof.paintOpportunity===true,'缺少实际已完成的 WebGL 绘制证据');
-  assert(c.lastSerial===null||proof.serial===c.lastSerial+1,'实际绘制帧序号不连续');
-  assert(proof.elapsed===before&&proof.prepLeft===prep&&proof.gapLeft===gap&&proof.phase===phase&&proof.keyUUID===c.keyUUID,'实际绘制不是当前同一终端状态');
-  c.lastSerial=proof.serial;c.drawRows.push({stage:c.stage,manual:c.manual,...proof});
-  c.say(c.stage+' · 已观察帧 '+c.drawRows.length+' · 实体局钟 '+before.toFixed(3)+'s · 实际等待 '+((performance.now()-c.wallStarted)/1000).toFixed(1)+'s');
+ const before=c.C.game.elapsed,prep=c.C.game.prepLeft,gap=c.C.game.gapLeft,phase=c.C.game.phase;let proof=null;
+ try{
+  proof=await c.draw();
+  assert(Math.abs(c.C.game.elapsed-before)<eps&&Math.abs(c.C.game.prepLeft-prep)<eps&&Math.abs(c.C.game.gapLeft-gap)<eps&&c.C.game.phase===phase,'真实绘制等待中有额外时钟推进');
+  if(c.requireDraw){
+   assert(proof?.contextOK===true&&proof.visibleCanvas===true&&Number.isInteger(proof.serial)&&proof.serial>0&&Number.isFinite(proof.drawMs)&&proof.drawMs>=0&&proof.width>0&&proof.height>0&&proof.paintOpportunity===true,'缺少实际已完成的 WebGL 绘制证据');
+   assert(c.lastSerial===null||proof.serial===c.lastSerial+1,'实际绘制帧序号不连续');
+   assert(proof.elapsed===before&&proof.prepLeft===prep&&proof.gapLeft===gap&&proof.phase===phase&&proof.keyUUID===c.keyUUID,'实际绘制不是当前同一终端状态');
+   c.lastSerial=proof.serial;c.drawRows.push({stage:c.stage,manual:c.manual,...proof});
+   c.say(c.stage+' · 已观察帧 '+c.drawRows.length+' · 实体局钟 '+before.toFixed(3)+'s · 实际等待 '+((performance.now()-c.wallStarted)/1000).toFixed(1)+'s');
+  }
+ }catch(e){
+  // Preserve the actual unaccepted simulation checkpoint. No retry,
+  // rewind, fabricated receipt, additional tick or contact credit.
+  c.frameFailure={stage:c.stage,manual:c.manual,expected:{elapsed:before,prepLeft:prep,gapLeft:gap,phase,keyUUID:c.keyUUID,previousSerial:c.lastSerial},actual:{elapsed:c.C.game.elapsed,prepLeft:c.C.game.prepLeft,gapLeft:c.C.game.gapLeft,phase:c.C.game.phase,keyUUID:c.V.key.uuid},proof,error:String(e?.message||e)};
+  throw e;
  }
 }
 async function step(c,dt,draw=true){
@@ -211,39 +221,108 @@ async function execute(c,which){
   return {passed:true,requested:which,result:out,events:c.events,clockAudit:clockAudit(c),drawAudit:drawAudit(c),cpuStepMs:{scope:'actual manual tick/geometry/probes only, not GPU FPS',count:c.timings.length,median:c.timings.slice().sort((a,b)=>a-b)[Math.floor(c.timings.length/2)],max:Math.max(...c.timings)}};
  }catch(e){return {passed:false,requested:which,error:String(e.message||e),stage:c.stage,events:c.events,clockAudit:clockAudit(c),drawAudit:drawAudit(c),keyUUID:c.keyUUID,collision:c.collision||null,state:c.I.state()};}
 }
+/* The parent observer records the actual failed draw attempt rather than
+ * silently retaining only successful paint gates. No additional frame,
+ * retry, game step, GL error consumption or pixel read is introduced. */
+function createObservedDraw(w,frame,child,api,{watchMode=null}={}){
+ let attempts=0,epoch=0,last=null,closed=false;const events=[],listeners=[],canvas=api.renderer.domElement;
+ const num=v=>Number.isFinite(v)?v:null,now=win=>{try{return num(win.performance?.now?.());}catch(_){return null;}};
+ const rect=o=>{const r=o?.getBoundingClientRect?.();return r?{left:num(r.left),top:num(r.top),right:num(r.right),bottom:num(r.bottom),width:num(r.width),height:num(r.height)}:null;};
+ const doc=win=>({hidden:win.document.hidden===true,visibilityState:win.document.visibilityState??null,hasFocus:typeof win.document.hasFocus==='function'?win.document.hasFocus():null,now:now(win),timeOrigin:num(win.performance?.timeOrigin),viewport:[num(win.innerWidth),num(win.innerHeight)]});
+ const intersects=(r,win)=>!!r&&r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<win.innerHeight&&r.left<win.innerWidth;
+ function snapshot(){
+  const unavailable=e=>({available:false,lost:null,error:String(e?.message||e)});
+  let parent,inner,box,surface,context,iframe,canvasState;
+  try{parent=doc(w);}catch(e){parent={hidden:null,error:String(e?.message||e)};}
+  try{inner=doc(child);}catch(e){inner={hidden:null,error:String(e?.message||e)};}
+  try{box=rect(frame);iframe={rect:box,intersectsViewport:intersects(box,w),connected:frame.isConnected!==false};}catch(e){iframe={intersectsViewport:false,connected:false,error:String(e?.message||e)};}
+  try{surface=rect(canvas);canvasState={rect:surface,intersectsViewport:intersects(surface,child),connected:canvas?.isConnected!==false,intrinsic:[num(canvas?.width),num(canvas?.height)],pixelRatio:num(api.renderer.getPixelRatio?.())};}catch(e){canvasState={intersectsViewport:false,connected:false,error:String(e?.message||e)};}
+  try{const gl=api.renderer.getContext();context={available:!!gl,lost:gl?gl.isContextLost():null,drawingBuffer:[num(gl?.drawingBufferWidth),num(gl?.drawingBufferHeight)]};}
+  catch(e){context=unavailable(e);}
+  return {parent,child:inner,iframe,canvas:canvasState,context,eventEpoch:epoch};
+ }
+ function event(type,source,e,interrupt){if(closed)return;if(interrupt)epoch++;let parentHidden=null,childHidden=null;try{parentHidden=w.document.hidden===true;}catch(_){}try{childHidden=child.document.hidden===true;}catch(_){}events.push({type,source,at:now(w),childAt:now(child),epoch,parentHidden,childHidden,...(e?.statusMessage?{statusMessage:String(e.statusMessage).slice(0,200)}:{})});if(events.length>48)events.shift();}
+ function listen(target,type,fn){target?.addEventListener?.(type,fn);listeners.push([target,type,fn]);}
+ listen(w.document,'visibilitychange',e=>event('visibilitychange','parent',e,w.document.hidden===true));
+ listen(child.document,'visibilitychange',e=>event('visibilitychange','child',e,child.document.hidden===true));
+ listen(canvas,'webglcontextlost',e=>event('webglcontextlost','canvas',e,true));
+ listen(canvas,'webglcontextrestored',e=>event('webglcontextrestored','canvas',e,true));
+ listen(w,'pagehide',e=>event('pagehide','parent',e,true));
+ listen(child,'pagehide',e=>event('pagehide','child',e,true));
+ function fail(receipt,code,msg){receipt.failureCode=code;throw Error(msg+' ['+code+']');}
+ function rafVisible(receipt,label){return new Promise((resolve,reject)=>{
+  const row={label,requestedAt:now(w),requested:snapshot(),status:'requested'};receipt.raf.push(row);
+  const rejectAt=(code,msg)=>{row.status=code;row.finishedAt=now(w);row.after=snapshot();receipt.failureCode=code;reject(Error(msg+' ['+code+']'));};
+  if(w.document.hidden){rejectAt('parent-hidden-before-raf','观察页已隐藏，停止真实绘制');return;}
+  let id,timer,settled=false;const cleanup=()=>{w.clearTimeout(timer);w.document.removeEventListener('visibilitychange',hidden);};
+  const stop=(code,msg)=>{if(settled)return;settled=true;w.cancelAnimationFrame(id);cleanup();rejectAt(code,msg);};
+  const hidden=()=>{if(w.document.hidden)stop('parent-hidden-during-raf','观察页已隐藏，停止真实绘制');};
+  w.document.addEventListener('visibilitychange',hidden);
+  timer=w.setTimeout(()=>stop('raf-timeout','观察页未获得可见绘制机会'),5*60*1000);
+  id=w.requestAnimationFrame(t=>{if(settled)return;settled=true;cleanup();row.stamp=num(t);row.stampFinite=Number.isFinite(t);row.stampType=typeof t;if(!row.stampFinite)row.stampRaw=String(t).slice(0,40);row.finishedAt=now(w);row.after=snapshot();
+   if(w.document.hidden){rejectAt('parent-hidden-at-raf','观察页已隐藏，停止真实绘制');return;}row.status='callback';resolve(t);
+  });
+ });}
+ function childReceipt(){try{return api.keyTerminalDrawReceipt?.()??null;}catch(e){return{receiptError:String(e?.message||e)};}}
+ const observedDraw=async()=>{
+  const receipt={attempt:++attempts,startedAt:now(w),epochStart:epoch,paintGatePassed:false,stage:'pre-draw',raf:[]};last=receipt;
+  try{
+   const pre=receipt.pre=snapshot();
+   if(pre.parent.hidden!==false)fail(receipt,'parent-hidden-before-draw','真实场景嵌入页不可见');
+   if(pre.child.hidden!==false)fail(receipt,'child-hidden-before-draw','真实场景嵌入页不可见');
+   if(!pre.iframe.intersectsViewport||!pre.iframe.connected)fail(receipt,'iframe-not-visible-before-draw','真实场景嵌入页不可见');
+   if(!pre.context.available||pre.context.lost!==false)fail(receipt,'context-unavailable-before-draw','实际绘制上下文不可用');
+   receipt.stage='child-renderer';
+   receipt.previousChildAttempt=childReceipt()?.attempt??null;
+   const proof=api.keyTerminalDraw(); // synchronous actual photo draw + GL finish; no dirty-flag fallback
+   receipt.rendererProof=clone(proof);receipt.childDraw=childReceipt();receipt.afterRenderer=snapshot();
+   if(!receipt.childDraw?.rendererAcknowledged||receipt.childDraw.serial!==proof.serial||!Number.isInteger(receipt.childDraw.attempt)||receipt.previousChildAttempt!==null&&receipt.childDraw.attempt<=receipt.previousChildAttempt)fail(receipt,'child-draw-receipt-stale-or-missing','真实绘制缺少当前子页回执');
+
+   receipt.stage='paint-raf-1';const paintRAF1=await rafVisible(receipt,'raf1');
+   receipt.stage='paint-raf-2';const paintRAF2=await rafVisible(receipt,'raf2');
+   receipt.stage='post-paint';const post=receipt.post=snapshot();
+   // These are the exact original failure alternatives, now separated.
+   if(post.child.hidden!==false)fail(receipt,'child-hidden-after-raf','真实绘制后未获得连续可见刷新机会');
+   if(!post.context.available)fail(receipt,'context-unavailable-after-raf','真实绘制后未获得连续可见刷新机会');
+   if(post.context.lost!==false)fail(receipt,'context-lost-after-raf','真实绘制后未获得连续可见刷新机会');
+   if(!Number.isFinite(paintRAF1)||!Number.isFinite(paintRAF2))fail(receipt,'raf-stamp-nonfinite','真实绘制后未获得连续可见刷新机会');
+   if(!(paintRAF2>paintRAF1))fail(receipt,'raf-stamp-not-increasing','真实绘制后未获得连续可见刷新机会');
+   // Additional fail-closed continuity checks: a temporary hidden/lost
+   // state cannot be redeemed by becoming visible again before the final
+   // callback. No additional RAF is requested to salvage a failed step.
+   if(post.parent.hidden!==false||epoch!==receipt.epochStart||receipt.raf.some(r=>r.after?.child.hidden!==false||r.after?.context.lost!==false)||receipt.afterRenderer.child.hidden!==false||receipt.afterRenderer.context.lost!==false)fail(receipt,'observation-interrupted','真实绘制观察连续性中断');
+   if(!post.iframe.intersectsViewport||!post.iframe.connected||!post.canvas.intersectsViewport||!post.canvas.connected)fail(receipt,'canvas-or-iframe-not-visible-after-raf','真实绘制后场景画布不可见');
+   receipt.paintGatePassed=true;receipt.stage='paint-gate-passed';
+   return {...proof,paintOpportunity:true,paintRAF1,paintRAF2,observerAttempt:receipt.attempt,observation:{pre:receipt.pre,afterRenderer:receipt.afterRenderer,raf:receipt.raf,post:receipt.post,childDraw:receipt.childDraw}};
+  }catch(e){receipt.error=String(e?.message||e);if(!receipt.failureCode)receipt.failureCode=receipt.stage==='child-renderer'?'child-draw-rejected':'observer-exception';if(!receipt.childDraw&&receipt.stage!=='pre-draw')receipt.childDraw=childReceipt();if(receipt.childDraw?.attempt!=null&&receipt.previousChildAttempt!=null&&receipt.childDraw.attempt<=receipt.previousChildAttempt)receipt.childReceiptStale=true;try{receipt.post=receipt.post||snapshot();}catch(_){}throw e;}
+  finally{receipt.finishedAt=now(w);receipt.epochEnd=epoch;receipt.totalMs=receipt.finishedAt-receipt.startedAt;}
+ };
+ observedDraw.report=()=>{let watcher=null;if(watchMode){try{watcher=api.renderWatch?.report?.()??null;}catch(e){watcher={reportError:String(e?.message||e)};}}return {scope:'QA parent receipt; actual WebGL return and visible RAF opportunities, not displayed pixel proof',attempts,lastAttempt:last,events:events.slice(),watchMode,...(watchMode?{watcher}: {})};};
+ observedDraw.dispose=()=>{if(closed)return;closed=true;for(const [target,type,fn] of listeners)target?.removeEventListener?.(type,fn);};
+ return observedDraw;
+}
 function mount(w){
  const frame=w.document.getElementById('stage'),status=w.document.getElementById('status'),details=w.document.getElementById('details'),buttons=[...w.document.querySelectorAll('[data-run]')],save=w.document.getElementById('save');
  let running=false,result=null;
  const values=new URLSearchParams(w.location.search),isExact=(name,want)=>{const v=values.getAll(name);return v.length===1&&v[0]===want;};
- const query=new URLSearchParams({v:'ep01-r61-20261231',qa:'1',livePalmSurfaceFit:'1',keySupportRay:'bounded',keyMeetClear:'1',keyTerminalDraw:'observed'});
+ const query=new URLSearchParams({v:'ep01-r63-20261231',qa:'1',livePalmSurfaceFit:'1',keySupportRay:'bounded',keyMeetClear:'1',keyTerminalDraw:'observed'});
+ const watchMode=isExact('renderWatch','state')?'state':isExact('renderWatch','async')?'async':null;
+ if(watchMode)query.set('renderWatch',watchMode);
  const wait=ms=>new Promise(r=>w.setTimeout(r,ms));
- const rafVisible=()=>new Promise((resolve,reject)=>{
-  if(w.document.hidden){reject(Error('观察页已隐藏，停止真实绘制'));return;}
-  let id,timer;const cleanup=()=>{w.clearTimeout(timer);w.document.removeEventListener('visibilitychange',hidden);},hidden=()=>{if(w.document.hidden){w.cancelAnimationFrame(id);cleanup();reject(Error('观察页已隐藏，停止真实绘制'));}};
-  w.document.addEventListener('visibilitychange',hidden);timer=w.setTimeout(()=>{w.cancelAnimationFrame(id);cleanup();reject(Error('观察页未获得可见绘制机会'));},5*60*1000);
-  id=w.requestAnimationFrame(t=>{cleanup();if(w.document.hidden)reject(Error('观察页已隐藏，停止真实绘制'));else resolve(t);});
- });
- const observedDraw=({child,api})=>async()=>{
-  const box=frame.getBoundingClientRect();assert(!w.document.hidden&&!child.document.hidden&&box.width>0&&box.height>0&&box.bottom>0&&box.right>0&&box.top<w.innerHeight&&box.left<w.innerWidth,'真实场景嵌入页不可见');
-  const proof=api.keyTerminalDraw(); // synchronous real draw + WebGL finish, not a dirty flag
-  const paintRAF1=await rafVisible(),paintRAF2=await rafVisible();
-  assert(!child.document.hidden&&!api.renderer.getContext().isContextLost()&&Number.isFinite(paintRAF1)&&Number.isFinite(paintRAF2)&&paintRAF2>paintRAF1,'真实绘制后未获得连续可见刷新机会');
-  return {...proof,paintOpportunity:true,paintRAF1,paintRAF2};
- };
  const say=(msg,obj)=>{status.textContent=msg;if(obj!==undefined)details.textContent=JSON.stringify(obj,null,2)};
  if(!isExact('keySupportRay','bounded')||!isExact('keyMeetClear','1')){say('须明确选择两个独立真实候选参数：keySupportRay=bounded&keyMeetClear=1');return;}frame.src='index.html?'+query;
- async function ready(){for(let i=0;i<2400;i++){const child=frame.contentWindow,api=child?.EP01,boot=child?.EP01Boot;if(boot?.firstDrawFailed)throw Error(boot.firstDrawFailure||'实际场景首帧失败');if(api?.ready&&boot?.firstFrameRendered){assert(typeof api.keyTerminalDraw==='function','当前页面缺少真实终端绘制握手；不自动改用 RAF');makeContext(child,api);return{child,api};}await wait(250);}throw Error('实际场景初始化超时');}
+ async function ready(){for(let i=0;i<2400;i++){const child=frame.contentWindow,api=child?.EP01,boot=child?.EP01Boot;if(boot?.firstDrawFailed)throw Error(boot.firstDrawFailure||'实际场景首帧失败');if(api?.ready&&boot?.firstFrameRendered){assert(typeof api.keyTerminalDraw==='function'&&typeof api.keyTerminalDrawReceipt==='function','当前页面缺少真实终端绘制握手／失败回执；不自动改用 RAF');if(watchMode)assert(typeof api.renderWatch?.report==='function','明确选择的渲染监视未加载');makeContext(child,api);return{child,api};}await wait(250);}throw Error('实际场景初始化超时');}
  async function run(which){if(running)return;running=true;buttons.forEach(b=>b.disabled=true);save.disabled=true;
   const scope='Standalone explicit terminal prerequisite QA. Production iframe actual controller/renderer/probes; never full ordinary progression. No fallback or score grants except labelled checkpoint.';
-  try{const {child,api}=await ready();const ctx=makeContext(child,api,{draw:observedDraw({child,api}),say,requireDraw:true});result={scope,started:new Date().toISOString(),childUrl:child.location.href,sourceEntries:[...child.document.querySelectorAll('script[src]')].map(e=>e.getAttribute('src')).filter(v=>/stage-view|first-live|final-live|palm-surface|main\.js/.test(v)),...await execute(ctx,which)};
-   say(result.passed?'独立终端 QA 通过（非全流程验收）':'独立终端 QA 失败／停止：'+result.error,{requested:which,stage:result.stage,clockAudit:result.clockAudit,phase:result.result?.phase,proofCount:result.result?.palms?.length,drawCount:result.drawAudit?.count,wallMs:result.drawAudit?.wallMs});
-  }catch(e){result={scope,requested:which,passed:false,error:String(e.message||e)};say('独立终端 QA 失败／停止：'+result.error);}
-  finally{result.finished=new Date().toISOString();w.QA_TERMINAL_KEY_RESULT=clone(result);running=false;buttons.forEach(b=>b.disabled=false);save.disabled=false;}
+  let observer=null;try{const {child,api}=await ready();observer=createObservedDraw(w,frame,child,api,{watchMode});const ctx=makeContext(child,api,{draw:observer,say,requireDraw:true});result={scope,started:new Date().toISOString(),childUrl:child.location.href,sourceEntries:[...child.document.querySelectorAll('script[src]')].map(e=>e.getAttribute('src')).filter(v=>/stage-view|first-live|final-live|palm-surface|main\.js/.test(v)),...await execute(ctx,which)};
+   say(result.passed?'独立终端 QA 通过（非全流程验收）':'独立终端 QA 失败／停止：'+result.error,{requested:which,stage:result.stage,clockAudit:result.clockAudit,phase:result.result?.phase,proofCount:result.result?.palms?.length,drawCount:result.drawAudit?.count,wallMs:result.drawAudit?.wallMs,failedObservation:result.drawAudit?.observer?.lastAttempt?.failureCode??null});
+  }catch(e){result={scope,requested:which,passed:false,error:String(e.message||e),...(observer?{observer:observer.report()}: {})};say('独立终端 QA 失败／停止：'+result.error);}
+  finally{observer?.dispose();result.finished=new Date().toISOString();w.QA_TERMINAL_KEY_RESULT=clone(result);running=false;buttons.forEach(b=>b.disabled=false);save.disabled=false;}
  }
  buttons.forEach(b=>b.onclick=()=>run('key'));
  save.onclick=()=>{if(!result)return;const a=w.document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));a.download='ep01-terminal-key-qa.json';a.click();w.setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
  ready().then(()=>{buttons.forEach(b=>b.disabled=false);say('实际场景已就绪，请明确选择独立人工检查点。');const q=queryRun();if(q==='key')run(q);}).catch(e=>say('无法启动：'+e.message));
  function queryRun(){return new URLSearchParams(w.location.search).get('run');}
 }
-return {makeContext,execute,mount};
+return {makeContext,execute,createObservedDraw,frame,drawAudit,mount};
 });

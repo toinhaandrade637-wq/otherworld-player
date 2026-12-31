@@ -351,6 +351,18 @@ function create(T,L,D,world,TX){
  box(-.008,.0002,0,.011,.0024,.008,wood,hook);box(-.012,.004,0,.008,.003,.006,brass,hook);
  box(-.012,.004,-.0036,.003,.0015,.0020,brass,hook);const releasePin=cylinder(-.012,.004,-.0045,.0012,.003,steel,hook);releasePin.name='ThirdLaceReleasePin';
  for(let x of [-.004,.003])cylinder(x,.0016,0,.00075,.00035,steel,hook);
+ // HELD explicit diagnostic only. This replaces, rather than overlays, the
+ // old rigid hook in live opt-in review. Default director/game stays exact.
+ const snagParams=new URLSearchParams(root.location?.search||'').getAll('physicalSnagDiagnostic');
+ const snagOptIn=snagParams.length===1&&snagParams[0]==='1'&&root.EP01PhysicalSnagHeld&&thirdView;
+ let snagProvider=null,snagLink=null;
+ if(snagOptIn){
+  snagLink=root.EP01PhysicalSnagHeld.releaseLinkage(T,{trimGround:true,hookNotch:true,notchWall:-.0011,notchSweptOutlet:true,notchLipTip:.0011});
+  snagLink.root.position.set(A.hook[0],.006,A.hook[1]);snagLink.root.visible=false;stage.add(snagLink.root);
+  snagProvider=root.EP01PhysicalSnagHeld.createProvider(T,D,cast,actors.chen,snagLink,scene);
+  Object.assign(thirdView,{physicalSnagEnabled:snagProvider.enabled,physicalSnagBegin:snagProvider.begin,physicalSnagPlan:snagProvider.plan,physicalSnagAfterRender:snagProvider.afterRender,physicalSnagCancel:snagProvider.cancel,physicalSnagReset:snagProvider.dispose,physicalSnagObservedProof:()=>snagProvider.active?.last?.proof||null,physicalSnagObservedMesh:()=>snagProvider.ropeMesh});
+ }
+
  // Sofa opening has a 50×8mm throat. The 6mm axis is geometrically able
  // to pass; the 30mm player cannot. Reference paper tiger on independent board.
  const sf=A.sofa, baseY=floor(sf);
@@ -624,7 +636,21 @@ function create(T,L,D,world,TX){
  function setLace(a,b){let pts=[a,b.clone().add(V(.0014,.0006,-.00035)),b.clone().add(V(.0011,-.0010,.001)),b.clone().add(V(-.0005,-.0012,.001)),b.clone().add(V(-.0023,-.0018,.0001))];for(let k=0;k<laceSegments.length;k++){let seg=laceSegments[k],x=pts[k],y=pts[k+1],d=y.clone().sub(x);seg.position.copy(x.clone().add(y).multiplyScalar(.5));seg.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());seg.scale.set(1,d.length(),1);}}
  function setColor(m,hex){m.color.setHex(hex);m.emissive?.setHex(hex);}
  let last=null;
- function render(q){
+ // EP01-only native digit articulation for one isolated montage shot.
+ // Clone the original palm geometry, preserve topology/material/length and
+ // restore its original identity before every normal actor update/seek.
+ function restoreDemoKeyDigits(rig,reuse){const d=rig.ep01DemoKeyDigits;if(!d)return;if(d.mesh.geometry===d.clone)d.mesh.geometry=d.original;if(!reuse){d.clone.dispose();delete rig.ep01DemoKeyDigits;}}
+ function fitDemoKeyDigits(rig,spec){
+  const mesh=window.EP01MechanicalContact?.armMeshes(rig,'R')?.find(o=>o.name==='lin/R palm');if(!mesh)throw Error('demo native Lin palm unavailable');
+  let d=rig.ep01DemoKeyDigits;if(!d){const original=mesh.geometry,p=original.attributes.position,ix=original.index;if(p.count!==338||ix?.count!==1848)throw Error('demo native digit topology changed');
+   const parents=Array.from({length:p.count},(_,i)=>i),find=i=>{while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i];}return i;},join=(a,b)=>{parents[find(a)]=find(b);};for(let i=0;i<ix.count;i+=3){join(ix.getX(i),ix.getX(i+1));join(ix.getX(i),ix.getX(i+2));}
+   const groups=new Map();for(let i=0;i<p.count;i++){const k=find(i),list=groups.get(k)||[];list.push(i);groups.set(k,list);}const comp=[...groups.values()];if(comp.map(x=>x.length).join(',')!=='108,55,55,60,45,15')throw Error('demo native anatomical components changed');
+   d={mesh,original,clone:original.clone(),positions:Float32Array.from(p.array),thumb:[...comp[1],...comp[4]],index:[...comp[2],...comp[3]],base:[...comp[0],...comp[5]]};rig.ep01DemoKeyDigits=d;
+  }if(d.mesh!==mesh||mesh.geometry!==d.original)throw Error('demo native palm identity changed');mesh.geometry=d.clone;const p=d.clone.attributes.position,v=new T.Vector3(),rad=Math.PI/180;p.array.set(d.positions);
+  for(const [ids,pivot,angles] of [[d.thumb,V(.019,-.032,-.003),spec.thumb],[d.index,V(.028,-.088,0),spec.index]]){const Q=new T.Quaternion().setFromEuler(new T.Euler(...angles.map(x=>x*rad),'XYZ'));for(const i of ids){v.fromArray(d.positions,3*i).sub(pivot).applyQuaternion(Q).add(pivot);p.setXYZ(i,v.x,v.y,v.z);}}
+  p.needsUpdate=true;d.clone.computeVertexNormals();d.clone.computeBoundingBox();d.clone.computeBoundingSphere();mesh.updateWorldMatrix(true,true);
+ }
+ function render(q,runtime=null){
   last=q;
   let directorPalmId=null;
   if(directorPalmSurfaceFit&&!q.live&&q.t>=1779.65&&q.t<=1800){
@@ -654,6 +680,14 @@ function create(T,L,D,world,TX){
     const inward=V(0,0,side?1:-1).applyQuaternion(kr).applyQuaternion(invYaw).normalize(),normal=V(0,1,0).applyQuaternion(kr).applyQuaternion(invYaw).normalize(),fore=inward.clone().negate(),axis=fore.clone().cross(normal).normalize(),up=axis.clone().cross(fore).normalize(),desired=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(axis,fore,up));
     rig.handPoseOverride={R:{elbowPole:V(-1,-.4,-.5),quaternion:desired,curl:.42}};
    }
+   // Standalone rule illustration only: actual connected thumb/index
+   // pinch at the exposed ring, not the old key-centre marker.
+   const demoKeyGrip=!q.live&&q.ruleDemo?.phase==='keySeat'&&q.ruleDemo.rimGrip&&id==='lin'?q.ruleDemo.rimGrip:null;
+   restoreDemoKeyDigits(rig,!!demoKeyGrip);
+   if(demoKeyGrip){
+    const kr=new T.Quaternion().setFromAxisAngle(V(0,0,1),q.ruleDemo.keyPose.rotation),invYaw=new T.Quaternion().setFromAxisAngle(V(0,1,0),-yaw),localQ=new T.Quaternion(...demoKeyGrip.keyLocalQuat);
+    rig.handPoseOverride={R:{elbowPole:V(...demoKeyGrip.pole),quaternion:invYaw.multiply(kr).multiply(localQ),curl:demoKeyGrip.curl}};rig.ep01KeyHandOverride=true;
+   }
    if(id===fitPalmId){rig.handPoseOverride={R:{quaternion:new T.Quaternion().setFromAxisAngle(V(1,0,0),-Math.PI/2).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),-Math.PI/10)),curl:0,elbowPole:V(-.3,1,.1)}};rig.ep01PalmSurfaceOverride=true;}
    rig.lean=p.kind==='reach'?.16:0;
    const pulse=(t,c,w)=>Math.max(0,1-Math.abs(t-c)/w);
@@ -674,7 +708,18 @@ function create(T,L,D,world,TX){
    // the existing native palm precision loop back in as Cheng takes over.
    const handoffCal=pose._ep01ShoeHandoffCal;
    if(!q.live&&!target&&pose.handTargetsWorld?.L&&(handoffCal??1)>1e-6&&((id==='aye'&&q.t>=1372&&q.t<1628)||(id==='cheng'&&q.t>=1630&&q.t<1759)||Number.isFinite(handoffCal))){const goal=pose.handTargetsWorld.L,command=goal.clone();for(let n=0;n<5;n++){const h=cast.handWorld(a,'L');if(!h)break;const e=goal.clone().sub(h);if(e.length()<.0002||e.length()>.009)break;command.addScaledVector(e,handoffCal??1);const d=command.clone().sub(goal);if(d.length()>.006)command.copy(goal).add(d.setLength(.006));cast.update(a,{...pose,handTargetsWorld:{...pose.handTargetsWorld,L:command}});}}
-   window.EP01ActorRealism?.finish(T,D,q,id,cast,a,pose);window.EP01ShoulderContact?.apply(T,q,id,cast,a);if(id==='aye'&&!q.live)directorEvidence?.supportOwnPalmBlock?.(q);
+   window.EP01ActorRealism?.finish(T,D,q,id,cast,a,pose);window.EP01ShoulderContact?.apply(T,q,id,cast,a);if(id==='aye'&&!q.live)directorEvidence?.supportOwnPalmBlock?.(q);if(demoKeyGrip)fitDemoKeyDigits(rig,demoKeyGrip);
+  }
+  if(snagProvider){
+   const reviewLive=q.live?.mode==='third',h=reviewLive?q.live.third?.physicalSnagDiagnostic:null,p=q.players.chen;
+   snagLink.root.visible=reviewLive;hook.visible=!reviewLive;
+   if(!reviewLive&&snagProvider.active)snagProvider.dispose();
+   if(snagProvider.ropeMesh)snagProvider.ropeMesh.visible=reviewLive&&!!h;
+   if(!h&&reviewLive&&p&&!p.moving&&typeof runtime?.physicalSnagAvailable==='function')snagProvider.prepareStation(p.p,p.yaw,runtime.physicalSnagAvailable,p.charges);else if(!h)snagProvider.clearPrepared();
+   if(h&&p&&typeof runtime?.physicalSnagAvailable==='function'){
+    if(h.status==='running'&&h.awaiting)snagProvider.render(h.token,h.index,p.p,p.yaw,runtime.physicalSnagAvailable);
+    else snagProvider.hold(h.token,p.p,p.yaw,runtime.physicalSnagAvailable);
+   }
   }
   // Stage time drives geometry; repeat/scrub never leaves a stale transform.
   const ps=q.props.spool;let beltPath=null;
@@ -741,7 +786,7 @@ function create(T,L,D,world,TX){
   }else {
    // The authored physical key transform uses the same measured grip and
    // seat as live play, with a native-audited two-hand overlap.
-   const k=D.directorKeyPose(q.t,q.key,cast.handWorld(actors.zhou,'R')?.toArray(),cast.handWorld(actors.lin,'R')?.toArray());
+   const k=q.ruleDemo?.phase==='keySeat'&&q.ruleDemo.rimGrip?q.ruleDemo.keyPose:D.directorKeyPose(q.t,q.key,cast.handWorld(actors.zhou,'R')?.toArray(),cast.handWorld(actors.lin,'R')?.toArray());
    liftKey(k.reveal);hatch.position.x=.030*k.hatch;key.visible=k.visible;key.rotation.set(0,0,k.rotation);key.position.set(...k.p);
   }
   const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};

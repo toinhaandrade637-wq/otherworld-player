@@ -1,0 +1,131 @@
+{
+  "scope": "R62 actual healthy same-camera material A/B supports default metric only. R63 exact native source no WebGL proof yet; physical pose correction isolated rule demo only, no force simulation or ordinary game success.",
+  "release": "93380a51356315132e5f262fa4d8846f3e5deabe",
+  "actualControlledCamera": {
+    "nativeCamera": "door_clearance",
+    "nativeCameraLabel": "东南门 · 门框与入口净空",
+    "storyTimeSeconds": -21,
+    "quality": "standard",
+    "viewportCSS": [
+      1363,
+      936
+    ],
+    "lightAndPose": "both ordinary default state, door closed",
+    "renderWatchOrProbe": false,
+    "onlyFactor": "doorWoodUV"
+  },
+  "candidateActualObservation": "healthy full scene, normal brown walnut-like wood, visibly fuller knot and grain scale",
+  "legacyActualObservation": "healthy full scene, noticeably elongated vertical grain and narrower knots",
+  "conclusion": "Actual healthy matched camera pair modestly favors metric UV for material-scale correctness. Central decorative pattern, both shut leaves, handles and frame visually unchanged. Still synthetic material, not final realism nor motif fidelity claim. No door operation, new route/physics proof, measured performance, shader/pixel proof or context restoration claim from this pair.",
+  "defaultNative": {
+    "selector": "absent or exact single metric: metric; legacy, unknown and duplicate: original",
+    "frontAnisotropyBefore": [
+      2.692703209345363,
+      2.692703209345363
+    ],
+    "frontAnisotropyAfter": [
+      1.0000010180884744,
+      1.0000021320968262
+    ],
+    "worstRatioBefore": 41.307206386235556,
+    "worstRatioAfter": 1.000003724746584,
+    "closedDoor": 0,
+    "doorGapM": 0.003999984264373757,
+    "route": [
+      {
+        "mode": "human",
+        "leaf": 0,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "human",
+        "leaf": 1,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "human",
+        "safeOpenClose": true
+      },
+      {
+        "mode": "micro",
+        "leaf": 0,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "micro",
+        "leaf": 1,
+        "blockedMidSweep": true,
+        "openCloseGuard": true
+      },
+      {
+        "mode": "micro",
+        "safeOpenClose": true
+      }
+    ]
+  },
+  "demoNative": {
+    "denseFrames": 47,
+    "collisionFrames": 0,
+    "ordinaryPoseExact": true,
+    "originalPalmGeometryRestored": true,
+    "neighborRows": [
+      {
+        "t": 0,
+        "source": -10,
+        "phase": "chipDrop",
+        "sourcePoseExact": true
+      },
+      {
+        "t": 0.7,
+        "source": 1755,
+        "phase": "keyRelease",
+        "sourcePoseExact": true
+      },
+      {
+        "t": 1.349999,
+        "source": 1755.649999,
+        "phase": "keyRelease",
+        "sourcePoseExact": true
+      },
+      {
+        "t": 1.67,
+        "source": 1797.2,
+        "phase": "invalidShoe",
+        "sourcePoseExact": true
+      },
+      {
+        "t": 2.28,
+        "source": 1780,
+        "phase": "ownPalm",
+        "sourcePoseExact": true
+      }
+    ],
+    "thumbOutwardNormalDotKeyDescent": 0.5637736117541821,
+    "sourceHashes": {
+      "stage-view.js": "65308c31e7e44dadbae0ebff8e67a906e55596731b7e17f8c94917b582ab8b39",
+      "story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+      "rule-demo.js": "768cc7c90951e4ad66e80457c78677c197f0f721b65a1fcd4fe70725a597018c",
+      "actor-realism.js": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877",
+      "key-drop-physics.js": "9913d195ae0895f7bcac4391cbdd42d9a9afdcc0ef0dfe871b2436831ceeb04b"
+    },
+    "observedSourceFrames": 133,
+    "phaseCounts": {
+      "chipDrop": 29,
+      "keyRelease": 21,
+      "keySeat": 11,
+      "invalidShoe": 14,
+      "ownPalm": 17,
+      "preparation": 40,
+      "startCue": 1
+    },
+    "sourceEnd": 13,
+    "mainClock": 0,
+    "greenFrames": 10,
+    "legacyNativeRegressionPass": true,
+    "schedulerFixtureMissingRimAbort": 1.349999,
+    "schedulerFixtureScope": "Mock DOM/timing only, no contact or GPU claim"
+  }
+}

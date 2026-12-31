@@ -57,6 +57,7 @@ async function render(time,epoch){
  const previous=stats.observations[0]?.actual,GM=ctx.L.GREEN_MAT,D=ctx.D;
  if(previous&&(previous.key.uuid!==actual.key.uuid||previous.chips.some((c,i)=>c.uuid!==actual.chips[i].uuid)))throw Error('实体道具身份改变');
  if(phase==='chipDrop')for(let i=0;i<3;i++){const age=sourceTime-ctx.demo.phases.RELEASES[i];if(age<0)continue;const at=D.anchors.slot[i],y=GM.h+.0012+Math.max(0,.014-.5*9.81*age*age),p=actual.chips[i].position;if(Math.hypot(p[0]-at[0],p[1]-y,p[2]-at[1])>1e-7)throw Error('真实芯片落点／高度不符');}
+ if(phase==='keySeat'){const p=visual?.rimProof,g=p?.opposing;if(!p?.opposingGripVerified||!g||g.thumb.gap>.00002||g.index.gap>.00002||g.dot>-.2||g.separation<.0006||p.bodyCount!==0||p.marker>.00002||p.targetError>1e-12)throw Error('实际拇指／食指对向金属缘接触未通过');}
  if(phase==='invalidShoe'){const ring=actual.rings[D.order.indexOf('chen')];if(ring.color!=='e9e5d8'||ring.emissive!==0)throw Error('鞋底示例异常计分灯态');}
  if(phase==='ownPalm'){const ring=actual.rings[D.order.indexOf('zhou')];if(ring.color!==(visual.ownPalmVerified?'45c680':'e9e5d8')||ring.emissive!==(visual.ownPalmVerified?.13:0))throw Error('本人掌面观测与灯态不一致');}
  if(phase==='preparation'||phase==='startCue'){if(actual.key.visible||actual.key.hatch!==0||D.ids.some(id=>q.players[id].moving))throw Error('准备阶段出现实际开钟／人物步行动作');}
@@ -64,9 +65,10 @@ async function render(time,epoch){
  t=sourceTime;stats.frames++;stats.actualDraws+=draws.length;if(visual?.reusedStagePose)stats.reusedStagePoses++;
  if(visual?.ownPalmVerified)stats.greenFrames++;
  stats.phaseFrames[phase]=(stats.phaseFrames[phase]||0)+1;
+ if(visual?.rimProof)stats.lastRimProof=visual.rimProof;
  if(visual?.palmProof?.ok)stats.lastPalmProof={skinGap:visual.palmProof.skinGap,clearance:visual.palmProof.clearance,marker:visual.palmProof.marker,keySeatError:visual.palmProof.keySeatError,heldSeconds:visual.heldSeconds};
- stats.observations.push({source:t,phase,shot:visual?.shot||null,draws,stepWallMs:performance.now()-started,green:!!visual?.ownPalmVerified,held:visual?.heldSeconds||0,stageReused:!!visual?.reusedStagePose,actual});
- const text=phase==='ownPalm'?(visual.ownPalmVerified?'本人掌面真实连续观察，视觉绿灯':'本人掌面待当前真实证明，保持白色'):phase==='invalidShoe'?'实际鞋底遮挡：白色、不计分':phase==='preparation'?'完整准备阶段：人物未步行':phase==='startCue'?'起始长信号边界：正常游戏未启动':phase;
+ stats.observations.push({source:t,phase,shot:visual?.shot||null,draws,stepWallMs:performance.now()-started,green:!!visual?.ownPalmVerified,held:visual?.heldSeconds||0,stageReused:!!visual?.reusedStagePose,rimProof:visual?.rimProof||null,editorialCut:visual?.editorialCut||null,actual});
+ const text=phase==='ownPalm'?(visual.ownPalmVerified?'本人掌面真实连续观察，视觉绿灯':'本人掌面待当前真实证明，保持白色'):phase==='keySeat'?'实际拇指／食指对向金属缘接触（几何证明，非受力仿真）':phase==='invalidShoe'?'实际鞋底遮挡：白色、不计分':phase==='preparation'?'完整准备阶段：人物未步行':phase==='startCue'?'起始长信号边界：正常游戏未启动':phase;
  const progress={isolatedSourceSeconds:+t.toFixed(6),mainClock:'00:00',demoDuration:3,preparationSeconds:10,visualPalmProof:!!visual?.ownPalmVerified,phase,frames:stats.frames,totalFrames:stats.totalFrames,quality:ctx.a.graphicsQuality.state().mode,draws:stats.actualDraws,greenFrames:stats.greenFrames,mode:'逐帧源时间审核；图形慢时源钟暂停'};
  window.QA_RULE_DEMO_PROGRESS=progress;say(text,progress);return q;
 }

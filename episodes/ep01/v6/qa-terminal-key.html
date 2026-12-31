@@ -9,11 +9,11 @@
 <header>
 <h1>独立终端 QA · 实体钥匙与本人掌印（非正常游戏通关）</h1>
 <p>仅独立人工三芯检查点，六人全部保留原始起点。随后真实步行、取钥、交接、接收者取消重试、实体插锁、六人本人连续按掌。接收者走位每25ms做实际全身／真实鞋底检查，错误立即停止，不自动替代、不向正常页面授予分数。本页不是完整普通通关。</p>
-<p>独立候选需要地址明确包含 keySupportRay=bounded&amp;keyMeetClear=1；不自动改变原游戏默认设置。</p>
+<p>独立候选需要地址明确包含 keySupportRay=bounded&amp;keyMeetClear=1；不自动改变原游戏默认设置。可明确附加 renderWatch=state（只读状态）或 renderWatch=async（异步像素，仅支持设备），失败时导出当前未通过的真实观察回执。</p>
 <button data-run="key" disabled>三芯检查点 → 实体钥匙＋六掌</button>
 <button id="save" disabled>导出本次证据 JSON</button>
 </header>
 <iframe id="stage" title="当前 EP01 原三维入口 · 独立终端 QA"></iframe>
 <footer><div id="status" role="status" aria-live="polite">等待实际三维场景首帧…</div><pre id="details"></pre></footer>
-<script src="src/qa-terminal-key.js?v=ep01-r61-terminal-key-qa"></script>
+<script src="src/qa-terminal-key.js?v=ep01-r63-terminal-observer"></script>
 </html>

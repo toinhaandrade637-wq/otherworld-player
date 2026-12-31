@@ -179,7 +179,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const concealedPivot=doorRevision==='4'&&recessedPull&&doorQuery.get('hinge')==='1'?window.EP01ConcealedPivotDoor?.apply(T,world,{finishes:doorQuery.get('doorFinish')==='1'}):null;
   const doorSeal=doorRevision==='4'&&doorQuery.get('seal')==='1'?window.EP01DoorMeetingSeal?.apply(T,world):null;
   const doorUVFlags=doorQuery.getAll('doorWoodUV');
-  const doorWoodUV=doorUVFlags.length===1&&doorUVFlags[0]==='metric'?window.EP01DoorRecessedPull?.fitWoodUV(T,world):null;
+  const doorWoodUV=(doorUVFlags.length===0||(doorUVFlags.length===1&&doorUVFlags[0]==='metric'))?window.EP01DoorRecessedPull?.fitWoodUV(T,world):null;
 
   const finishQuery=new URLSearchParams(location.search);
   await bootStage('materials','正在生成木纹、织物与墙面材质…');
@@ -396,6 +396,15 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
       !finishQuery.has('stills')&&!finishQuery.has('ruleDemoDraw')&&one(parentURL.searchParams,'keySupportRay','bounded')&&one(parentURL.searchParams,'keyMeetClear','1');
   }catch(_){}
 
+  // Separate noindex observed physical-lace review. Exact same-origin
+  // sibling and explicit single query values; never an ordinary game path.
+  let qaSnagDraw=false;
+  try{
+    const one=(params,name,value)=>{const v=params.getAll(name);return v.length===1&&v[0]===value;},parentURL=new URL(window.parent.location.href),expected=new URL('qa-chen-snag.html',location.href);
+    qaSnagDraw=qaManual&&window.self!==window.top&&parentURL.origin===location.origin&&parentURL.pathname===expected.pathname&&
+      one(finishQuery,'qa','1')&&one(finishQuery,'physicalSnagDiagnostic','1')&&one(finishQuery,'snagDiagnosticDraw','observed')&&one(parentURL.searchParams,'physicalSnagDiagnostic','1')&&
+      !finishQuery.has('stills')&&!finishQuery.has('ruleDemoDraw')&&!finishQuery.has('keyTerminalDraw');
+  }catch(_){}
   let liveMode=false,liveActor='aye',liveReceiver='zhou',liveEnabled=true;
   let storyMode=true,storyT=-11,storyEnd=1800,storyPlaying=false,storyActor="",coldOpen=false;
   function clearScout(){preview=null;if(scoutLine){scene.remove(scoutLine);scoutLine.geometry.dispose();scoutLine.material.dispose();scoutLine=null;}}
@@ -513,7 +522,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     returnFitMeasure:()=>stageView.returnFit?.measure(),
     returnFitDrop:()=>stageView.returnFit?.drop(),
     returnFitLanded:()=>stageView.returnFit?.landed(),
-    ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','shoeLightActual','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','footLandingPlan','groundShoePlan','groundShoeContact','footCatch','padLandingPlan','padSupport','padCurrent'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
+    ...Object.fromEntries(['cupReflection','shoeEye','shoeLight','shoeLightActual','thirdPaw','loopSeated','laceCatch','laceAlign','hookLace','physicalSnagEnabled','physicalSnagBegin','physicalSnagPlan','physicalSnagAfterRender','physicalSnagCancel','physicalSnagReset','footLandingPlan','groundShoePlan','groundShoeContact','footCatch','padLandingPlan','padSupport','padCurrent'].map(name=>[name,(...args)=>stageView.thirdView?.[name]?.(...args)])),
     hand:(id,hand)=>stageView.cast.handWorld(stageView.actors[id],hand)?.toArray()
   });
 
@@ -556,7 +565,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     hooks.robot.rotation.y=motion?.yaw||0;
     if(hooks.robotBrush)hooks.robotBrush.rotation.y=t*9;
   }
-  function liveRender(visual=true){let q=liveSample();if(chipSafetyNearest)syncVacuum(q.t);stageView.render(q);if(!chipSafetyNearest)syncVacuum(q.t);scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
+  function liveRender(visual=true){let q=liveSample();if(chipSafetyNearest)syncVacuum(q.t);if(live.mode==='third'&&stageView.thirdView?.physicalSnagEnabled?.())stageView.render(q,{physicalSnagAvailable:p=>live.available('chen',p)});else stageView.render(q);if(!chipSafetyNearest)syncVacuum(q.t);scene.updateMatrixWorld(true);let r=live.afterRender(),f=finalLive.afterRender();if(visual)followLiveActor(q);dirty=true;return r||f}
   function clearLivePaths(){
    if(livePathGroup){scene.remove(livePathGroup);livePathGroup.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});livePathGroup=null;}
   }
@@ -979,7 +988,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     // exits without drawing or starting any game clock. Post-ready behavior
     // stays on the original continuous render/update route.
     if(window.EP01Boot?.firstDrawFailed&&!window.EP01Boot?.firstFrameRendered)return;
-    if(!qaRuleDraw&&!qaKeyDraw)requestAnimationFrame(frame);
+    if(!qaRuleDraw&&!qaKeyDraw&&!qaSnagDraw)requestAnimationFrame(frame);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
     if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
     if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=!$('storyPaths').checked && storyLens(stageView.last())!==storyLens(sampleStory(next));seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
@@ -1016,19 +1025,105 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   }
 
   let qaKeyFrameSerial=0;
+  let qaKeyAttemptSerial=0,qaKeyLastReceipt=null;
   function drawObservedKeyFrame(){
-    const boot=window.EP01Boot,gl=renderer.getContext?.();
-    if(!qaKeyDraw||!boot?.firstFrameRendered||document.hidden||!liveMode||storyPlaying||clockOn||preview||walkView?.active||!gl||gl.isContextLost())throw Error('isolated terminal live draw unavailable');
-    const size=renderer.getDrawingBufferSize(new T.Vector2()),rect=renderer.domElement.getBoundingClientRect();
-    if(size.x<=0||size.y<=0||rect.width<=0||rect.height<=0)throw Error('isolated terminal draw has empty visible canvas');
+    const boot=window.EP01Boot,canvas=renderer.domElement,attempt=++qaKeyAttemptSerial,started=performance.now();let gl=null;
     const stamp=()=>({elapsed:live.game.elapsed,prepLeft:live.game.prepLeft,gapLeft:live.game.gapLeft,phase:live.game.phase,keyUUID:stageView.key.uuid});
-    const before=stamp(),started=performance.now();
-    try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();gl.finish();renderTrace.finish?.();}
-    catch(err){renderTrace.finish?.(err);throw err;}
-    if(gl.isContextLost()||document.hidden)throw Error('isolated terminal draw lost context or visibility');
-    const after=stamp();if(Object.keys(before).some(k=>before[k]!==after[k]))throw Error('isolated terminal draw changed live clock or identity');
+    const observation=()=>({at:performance.now(),hidden:document.hidden,visibilityState:document.visibilityState??null,contextLost:gl?gl.isContextLost():null,buffer:[gl?.drawingBufferWidth??null,gl?.drawingBufferHeight??null],canvas:[canvas?.width??null,canvas?.height??null],lastAcceptedSerial:qaKeyFrameSerial});
+    const receipt={attempt,rendererAcknowledged:false,stage:'context-acquire',checks:{qaKeyDraw,firstFrameRendered:!!boot?.firstFrameRendered,liveMode,storyPlaying,clockOn,preview:!!preview,walking:!!walkView?.active},timing:{started}};
+    qaKeyLastReceipt=receipt;
+    try{
+      gl=renderer.getContext?.();receipt.pre=observation();receipt.stage='preconditions';
+      if(!qaKeyDraw||!boot?.firstFrameRendered||receipt.pre.hidden||!liveMode||storyPlaying||clockOn||preview||walkView?.active||!gl||receipt.pre.contextLost)throw Error('isolated terminal live draw unavailable');
+      receipt.stage='visible-canvas';
+      const size=renderer.getDrawingBufferSize(new T.Vector2()),rect=canvas.getBoundingClientRect();
+      receipt.preCanvas={drawingBuffer:[size.x,size.y],rect:{width:rect.width,height:rect.height,left:rect.left??null,top:rect.top??null}};
+      if(size.x<=0||size.y<=0||rect.width<=0||rect.height<=0)throw Error('isolated terminal draw has empty visible canvas');
+      const before=stamp(),drawStarted=performance.now();receipt.before=before;receipt.timing.drawStarted=drawStarted;
+      try{
+        receipt.stage='trace-begin';renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);receipt.timing.traceBeginEnd=performance.now();
+        receipt.stage='native-contact';updateNativeContact();receipt.timing.contactEnd=performance.now();
+        receipt.stage='photo-draw';photo.draw();receipt.timing.photoEnd=performance.now();
+        receipt.stage='webgl-finish';gl.finish();receipt.timing.glFinishEnd=performance.now();
+        receipt.stage='trace-finish';renderTrace.finish?.();receipt.timing.traceFinishEnd=performance.now();
+      }
+      catch(err){renderTrace.finish?.(err);throw err;}
+      receipt.stage='post-context-visibility';receipt.post=observation();
+      if(receipt.post.contextLost||receipt.post.hidden)throw Error('isolated terminal draw lost context or visibility');
+      receipt.stage='post-clock-identity';const after=stamp();receipt.after=after;
+      if(Object.keys(before).some(k=>before[k]!==after[k]))throw Error('isolated terminal draw changed live clock or identity');
+      dirty=false;renderMs=performance.now()-drawStarted;graphicsQuality.recordFrame(renderMs);
+      receipt.stage='child-draw-complete';receipt.rendererAcknowledged=true;receipt.serial=++qaKeyFrameSerial;receipt.drawMs=renderMs;
+      return {serial:receipt.serial,drawMs:renderMs,width:size.x,height:size.y,pixelRatio:renderer.getPixelRatio(),contextOK:true,visibleCanvas:true,...after};
+    }catch(e){receipt.error=String(e?.message||e);throw e;}
+    finally{receipt.timing.finished=performance.now();receipt.timing.totalMs=receipt.timing.finished-started;if(!receipt.post)try{receipt.post=observation();}catch(e){receipt.post={error:String(e?.message||e)};}}
+  }
+
+
+  let qaSnagFrameSerial=0,qaSnagHalted=false,qaSnagCheckpointSet=false,qaSnagContextEpoch=0,qaSnagVisibilityEpoch=0,qaSnagIncident=null;
+  function snagIncident(reason){if(!qaSnagIncident)qaSnagIncident={reason,at:performance.now(),drawSerial:qaSnagFrameSerial};qaSnagHalted=true;return qaSnagIncident;}
+  if(qaSnagDraw){
+    renderer.domElement.addEventListener('webglcontextlost',()=>{qaSnagContextEpoch++;snagIncident('context-lost');});
+    renderer.domElement.addEventListener('webglcontextrestored',()=>{qaSnagContextEpoch++;snagIncident('context-restored');});
+    document.addEventListener('visibilitychange',()=>{qaSnagVisibilityEpoch++;if(document.hidden||document.visibilityState!=='visible')snagIncident('hidden');});
+  }
+  function snagKeyState(){const k=stageView.key;k.updateWorldMatrix(true,false);return{inserted:!!live.game.keyInserted,holder:finalLive.holder??null,uuid:k.uuid,visible:k.visible,position:k.getWorldPosition(new T.Vector3()).toArray(),orientation:k.getWorldQuaternion(new T.Quaternion()).toArray()};}
+  function snagObservedState(){
+    const boot=window.EP01Boot,gl=renderer.getContext?.(),visible=!document.hidden&&document.visibilityState==='visible',contextOK=!!gl&&!gl.isContextLost();
+    if(qaSnagDraw&&!visible)snagIncident('hidden');
+    if(qaSnagDraw&&!contextOK)snagIncident('context-lost');
+    const h=live.third.physicalSnagDiagnostic,proof=stageView.thirdView?.physicalSnagObservedProof?.()||null,hook={...live.third.hook},chips=live.game.getState().chips.slice(),key=snagKeyState();
+    const chen=live.actors.chen,source={elapsed:live.game.elapsed,phase:live.game.phase,mode:live.mode,hook,chips,key,chenPosition:chen.p.slice(),chenYaw:chen.yaw,diagnosticStatus:h?.status||null,diagnosticReason:h?.reason||null,verified:h?.verified||0,index:h?.index??null,requested:h?.requested||null,lastVerified:h?.lastVerified||null,token:h?.token||null,proofIndex:proof?.index??null,proofMeshUuid:proof?.actualMeshUuid||null,proofIdentity:proof?.identity||null};
+    return{sourceId:location.href+'#'+(boot?.at??'unbooted')+'#'+key.uuid,sourceStamp:JSON.stringify(source),drawSerial:qaSnagFrameSerial,contextEpoch:qaSnagContextEpoch,visibilityEpoch:qaSnagVisibilityEpoch,contextOK,visible,bootReady:!!boot?.firstFrameRendered,halted:qaSnagHalted,incident:qaSnagIncident,latestSimulation:{...source,proof}};
+  }
+  function requireSnagReview(){
+    const state=snagObservedState(),gl=renderer.getContext?.();
+    if(!qaSnagDraw||state.halted||!state.bootReady||!state.visible||storyPlaying||clockOn||preview||walkView?.active||!state.contextOK)throw Error(state.incident?.reason||'独立鞋带观察绘制不可用');
+    return gl;
+  }
+  function snagReviewCheckpoint(){
+    requireSnagReview();if(qaSnagCheckpointSet)throw Error('请刷新独立检查点后重试');
+    if(!startLive('third')||!live.thirdMechanism.physicalSnagEnabled())throw Error('实体鞋带独立诊断模块未加载');
+    const a=live.actors.chen,g=live.thirdMechanism.physicalSnagStation(),p=[g[0]-.009,g[1]-.005*Math.sqrt(3)-.004];
+    if(!live.available('chen',p))throw Error('邻近独立检查点不合法');
+    // An explicit QA checkpoint, not movement from the room start or an
+    // actual reflection/cat event. No chips, hook, skill or score is granted.
+    live.third.lightEver=true;a.p=p.slice();a.yaw=Math.PI/6;a.path=[];a.moving=false;a.walkDistance=0;a.lastSafe=p.slice();a.routeOutcome={status:'arrived',target:p.slice(),error:0,reason:null};
+    liveCommand('actor','chen');liveRender();if(!liveFocus)liveCommand('focus');
+    qaSnagCheckpointSet=true;
+    return {checkpoint:true,assumedPrerequisite:'already-observed-reflection; not an upstream optical proof',checkpointPosition:p,station:g,hook:{...live.third.hook},chips:live.game.getState().chips.slice(),key:snagKeyState()};
+  }
+  function snagReviewApproach(){
+    requireSnagReview();if(!qaSnagCheckpointSet||live.mode!=='third'||live.third.physicalSnagDiagnostic)throw Error('独立检查点尚未准备或诊断已开始');
+    if(!liveCommand('thirdHook'))throw Error(live.message||'合法近距步行被拒绝');
+    return liveState();
+  }
+  function snagReviewStart(){
+    requireSnagReview();if(!qaSnagCheckpointSet||live.mode!=='third'||live.actors.chen.path.length||live.actors.chen.moving)throw Error('实际步行尚未停稳');
+    if(!liveCommand('testSnag'))throw Error(live.message||'原鞋带实体诊断被拒绝');
+    return liveState();
+  }
+  function drawObservedSnagFrame(){
+    const gl=requireSnagReview();
+    if(!qaSnagCheckpointSet||!liveMode||live.mode!=='third')throw Error('非独立第三芯检查点');
+    const size=renderer.getDrawingBufferSize(new T.Vector2()),rect=renderer.domElement.getBoundingClientRect();
+    if(size.x<=0||size.y<=0||rect.width<=0||rect.height<=0)throw Error('实际可见画布为空');
+    const before=snagObservedState(),started=performance.now();
+    try{if(gl.getError()!==gl.NO_ERROR)throw Error('绘制前已有 WebGL 错误');renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();gl.finish();renderTrace.finish?.();if(gl.getError()!==gl.NO_ERROR)throw Error('实体诊断绘制 WebGL 错误');}
+    catch(err){renderTrace.finish?.(err);snagIncident('draw-failed:'+String(err));throw err;}
+    const after=snagObservedState();if(after.halted||!after.contextOK||!after.visible||after.contextEpoch!==before.contextEpoch||after.visibilityEpoch!==before.visibilityEpoch||after.sourceStamp!==before.sourceStamp){snagIncident('draw-continuity-lost');throw Error('观察绘制失去上下文、可见性或改变规则状态');}
     dirty=false;renderMs=performance.now()-started;graphicsQuality.recordFrame(renderMs);
-    return {serial:++qaKeyFrameSerial,drawMs:renderMs,width:size.x,height:size.y,pixelRatio:renderer.getPixelRatio(),contextOK:true,visibleCanvas:true,...after};
+    const h=live.third.physicalSnagDiagnostic,proof=stageView.thirdView?.physicalSnagObservedProof?.()||null;
+    let actualVisibleMesh=false,actualMeshInFrustum=false;
+    if(h?.verified){const mesh=stageView.thirdView?.physicalSnagObservedMesh?.();actualVisibleMesh=!!mesh&&mesh.uuid===proof?.actualMeshUuid;for(let o=mesh;o;o=o.parent)if(!o.visible)actualVisibleMesh=false;camera.updateMatrixWorld(true);mesh?.updateWorldMatrix(true,false);if(mesh){const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));actualMeshInFrustum=frustum.intersectsObject(mesh);}
+     if(!proof||proof.token!==h.token||proof.index!==h.lastVerified?.index||!actualVisibleMesh||!actualMeshInFrustum){snagIncident('draw-source-or-frustum-mismatch');throw Error('实际绘制证据、原鞋带可见网格或摄像机视锥不一致');}}
+    qaSnagFrameSerial++;const observed=snagObservedState();return {actualVisibleMesh,actualMeshInFrustum,serial:qaSnagFrameSerial,drawMs:renderMs,width:size.x,height:size.y,contextOK:true,visibleCanvas:true,proof,verified:h?.verified||0,status:h?.status||'approach',hook:{...live.third.hook},chips:live.game.getState().chips.slice(),key:snagKeyState(),sourceId:observed.sourceId,sourceStamp:observed.sourceStamp,contextEpoch:observed.contextEpoch,childVisibilityEpoch:observed.visibilityEpoch};
+  }
+  function snagReviewStepAndDraw(){
+    requireSnagReview();if(!qaSnagCheckpointSet||live.mode!=='third')throw Error('无独立检查点');
+    const n=live.third.physicalSnagDiagnostic?.verified||0;liveStep(.01);
+    const h=live.third.physicalSnagDiagnostic;if(h?.verified>n+1){snagIncident('multiple-source-frames');throw Error('一个观察绘制跨越了多个诊断证据帧');}
+    return {state:liveState(),draw:drawObservedSnagFrame()};
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
@@ -1109,6 +1204,8 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
     ...(qaRuleDraw?{ruleDemoDraw:drawObservedRuleFrame}:{}),
     ...(qaKeyDraw?{keyTerminalDraw:drawObservedKeyFrame}:{}),
+    ...(qaKeyDraw?{keyTerminalDrawReceipt:()=>qaKeyLastReceipt?JSON.parse(JSON.stringify(qaKeyLastReceipt)):null}:{}),
+    ...(qaSnagDraw?{snagDiagnosticQA:{checkpoint:snagReviewCheckpoint,approach:snagReviewApproach,start:snagReviewStart,stepAndDraw:snagReviewStepAndDraw,draw:drawObservedSnagFrame,observedState:snagObservedState}}:{}),
     story: {seek:seekStory,select:selectBeat,sample:sampleStory,actors:stageView.actors,view:stageView,beats:Story.beats},
     walkView:{invoke:walkCommand,state:()=>walkView.state(),look:(yaw,pitch)=>walkView.look(yaw,pitch),step:(f,s,m)=>walkView.translate(f,s,m),canStand:p=>walkView.legal(p),actualOccupancy:()=>roomOccupancy.info(),catObserver:()=>observerCat?.info()??null,entryAllowed:p=>entrySurvey(p,walkView.radius)},
     entryDoor:{invoke:doorCommand,state:()=>entryDoorView.state()},

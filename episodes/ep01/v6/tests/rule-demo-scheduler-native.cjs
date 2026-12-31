@@ -6,7 +6,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const modulePath=process.env.EP01_DEMO_MODULE_JS||path.join(base,'src/rule-demo.js'),qaPath=process.env.EP01_DEMO_QA_JS||path.join(base,'src/qa-rule-demo.js');
 const moduleCode=fs.readFileSync(modulePath,'utf8'),qaCode=fs.readFileSync(qaPath,'utf8');
 const tick=()=>new Promise(r=>setImmediate(r));
-async function fixture({interruptAt=null,duplicateAt=null}={}){
+async function fixture({interruptAt=null,duplicateAt=null,missingRimProof=false}={}){
  let now=0,serial=0,drawAttempts=0,source=null,drawAtPrepare=null,prepared=null,hold=0,prior=null,mode='auto',events=[],audioEvents=[],listeners={},state={phase:'idle',score:0,elapsed:0},live={pending:null};
  const node=()=>({disabled:true,textContent:'',value:'0',checked:false,classList:{add(){},toggle(){}}}),ids=Object.fromEntries(['stage','play','step','reset','stop','seek','checkpoint','palmRun','quality','sound','status','details'].map(x=>[x,node()]));
  ids.quality.value='auto';ids.sound.checked=true;
@@ -26,7 +26,7 @@ async function fixture({interruptAt=null,duplicateAt=null}={}){
  const demo={phases:{RELEASES:[0,.22,.44]},resetHold(){hold=0;prior=null;prepared=null;},prepareFrame(t){if(prepared)hold=0;apply(t);drawAtPrepare=serial;prepared=qFor(t);events.push(['prepare',t]);return prepared;},observeFrame(q){assert.equal(q,prepared);assert(serial>drawAtPrepare,'source must be drawn before observation');prepared=null;let t=q.t;
  if(phase(t)==='ownPalm'){if(prior!==null&&t>prior&&t-prior<=.075+1e-9)hold+=t-prior;else hold=0;prior=t;q.ruleDemo.heldSeconds=hold;q.ruleDemo.ownPalmVerified=hold>=.30-1e-9;
  if(q.ruleDemo.ownPalmVerified){rings[0].material.hex='45c680';rings[0].material.emissiveIntensity=.13;}}
- else{hold=0;prior=null;}
+ else{hold=0;prior=null;if(phase(t)==='keySeat'&&!missingRimProof)q.ruleDemo.rimProof={opposingGripVerified:true,opposing:{thumb:{gap:.00001},index:{gap:.00001},dot:-.5,separation:.001},bodyCount:0,marker:0,targetError:0};}
  events.push(['observe',t]);return q;},confirmGreen(q){assert(q.ruleDemo.ownPalmVerified);assert(serial>=drawAtPrepare+2);events.push(['confirm',q.t]);return true;},preparation:t=>qFor(t+3)};
  const api={ready:true,story:{view},game:{getState:()=>state},firstLive:{state:()=>live},setCamera:()=>true,graphicsQuality:{set:m=>(mode=m,true),state:()=>({mode})},
  ruleDemoDraw(){drawAttempts++;now+=4000;
@@ -51,5 +51,6 @@ async function fixture({interruptAt=null,duplicateAt=null}={}){
  await f.ids.palmRun.onclick();let p=f.stats();assert(p.passed&&!p.fullSequence&&p.sourceStart===2.28&&p.sourceEnd===2.58);assert.equal(p.observations.at(-1).green,true);assert(p.observations.slice(0,-1).every(x=>!x.green));
  let hidden=await fixture({interruptAt:4});await hidden.ids.play.onclick();assert(!hidden.stats().completed&&hidden.stats().frames===2&&hidden.stats().sourceEnd<.1);
  let dup=await fixture({duplicateAt:4});await dup.ids.play.onclick();assert(!dup.stats().completed&&dup.stats().frames===2&&/顺序/.test(dup.stats().error));
- console.log(JSON.stringify({scope:'mock wall/DOM/renderer timing for actual isolated page JS; no GPU/contact/audio claim',frames:r.frames,draws:r.actualDraws,wallSeconds:r.actualWallElapsed,sourceEnd:r.sourceEnd,sourceCueEvents:r.audioEvents,palmFrames:p.frames,firstGreen:p.observations.at(-1).source,hiddenAbort:hidden.stats().frames,duplicateAckAbort:dup.stats().frames},null,2));
+ const missing=await fixture({missingRimProof:true});await missing.ids.play.onclick();assert(!missing.stats().completed&&missing.stats().sourceEnd<1.35&&/对向金属缘/.test(missing.stats().error));
+ console.log(JSON.stringify({scope:'mock wall/DOM/renderer timing for actual isolated page JS; synthetic rim proof for scheduling only; no GPU/contact/audio claim',missingRimAbort:missing.stats().sourceEnd,frames:r.frames,draws:r.actualDraws,wallSeconds:r.actualWallElapsed,sourceEnd:r.sourceEnd,sourceCueEvents:r.audioEvents,palmFrames:p.frames,firstGreen:p.observations.at(-1).source,hiddenAbort:hidden.stats().frames,duplicateAckAbort:dup.stats().frames},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

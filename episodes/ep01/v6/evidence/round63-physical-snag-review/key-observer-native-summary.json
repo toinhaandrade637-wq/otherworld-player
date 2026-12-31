@@ -1,0 +1,336 @@
+{
+  "scope": "Actual R61 untouched browser failure export used as observed prior; controlled branch conditions mock visibility and GL, not diagnosis of prior exact failed branch. No relaxation or retry. Exact current native terminal controller geometry also passes, no actual browser pass.",
+  "actualPrior": {
+    "provided": true,
+    "sha": "d024dff302b477c4ebc3ed3b5eb359f08ab0c9761cd1d5710a0c00d265c77fbf",
+    "lastSerial": 35,
+    "lastElapsed": 1.2759999999999996,
+    "nextUnaccepted": 1.3509999999999995,
+    "priorClock": {
+      "manualSeconds": 11.350999999999987,
+      "actualGameSeconds": 1.3509999999999995,
+      "manualGameSeconds": 1.3509999999999995,
+      "maxError": 4.163336342344337e-17
+    }
+  },
+  "controlledFailureCases": [
+    {
+      "code": "child-hidden-after-raf",
+      "opt": {
+        "childHiddenAfter": 2
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": false,
+      "childHidden": true
+    },
+    {
+      "code": "context-lost-after-raf",
+      "opt": {
+        "contextLostAfter": 2
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": true,
+      "childHidden": false
+    },
+    {
+      "code": "context-unavailable-after-raf",
+      "opt": {
+        "contextUnavailableAfter": 2
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": null,
+      "childHidden": false
+    },
+    {
+      "code": "raf-stamp-nonfinite",
+      "opt": {
+        "stamps": [
+          null,
+          337600
+        ]
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": null,
+      "stamp2": 337600,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "raf-stamp-nonfinite",
+      "opt": {
+        "stamps": [
+          337580,
+          null
+        ]
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337580,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "raf-stamp-not-increasing",
+      "opt": {
+        "stamps": [
+          337580,
+          337580
+        ]
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337580,
+      "stamp2": 337580,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "raf-stamp-not-increasing",
+      "opt": {
+        "stamps": [
+          337590,
+          337580
+        ]
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337590,
+      "stamp2": 337580,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "observation-interrupted",
+      "opt": {
+        "contextTransientAt": 1
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "observation-interrupted",
+      "opt": {
+        "childHiddenTransientAt": 1
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "canvas-or-iframe-not-visible-after-raf",
+      "opt": {
+        "canvasInvisibleAfter": 2
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "canvas-or-iframe-not-visible-after-raf",
+      "opt": {
+        "iframeInvisibleAfter": 2
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": 337691.80000000005,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "parent-hidden-during-raf",
+      "opt": {
+        "parentHiddenAt": 1
+      },
+      "draws": 1,
+      "raf": 1,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "raf-timeout",
+      "opt": {
+        "timeoutAt": 2
+      },
+      "draws": 1,
+      "raf": 2,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": 337675.10000000003,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "child-draw-rejected",
+      "opt": {
+        "drawRejected": true
+      },
+      "draws": 1,
+      "raf": 0,
+      "failedAttempt": 1,
+      "childSerial": null,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "child-draw-receipt-stale-or-missing",
+      "opt": {
+        "staleReceipt": true
+      },
+      "draws": 1,
+      "raf": 0,
+      "failedAttempt": 1,
+      "childSerial": 36,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "parent-hidden-before-draw",
+      "opt": {
+        "preParentHidden": true
+      },
+      "draws": 0,
+      "raf": 0,
+      "failedAttempt": 1,
+      "childSerial": null,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "child-hidden-before-draw",
+      "opt": {
+        "preChildHidden": true
+      },
+      "draws": 0,
+      "raf": 0,
+      "failedAttempt": 1,
+      "childSerial": null,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": true
+    },
+    {
+      "code": "iframe-not-visible-before-draw",
+      "opt": {
+        "preInvisible": true
+      },
+      "draws": 0,
+      "raf": 0,
+      "failedAttempt": 1,
+      "childSerial": null,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": false,
+      "childHidden": false
+    },
+    {
+      "code": "context-unavailable-before-draw",
+      "opt": {
+        "preLost": true
+      },
+      "draws": 0,
+      "raf": 0,
+      "failedAttempt": 1,
+      "childSerial": null,
+      "stamp1": null,
+      "stamp2": null,
+      "contextLost": true,
+      "childHidden": false
+    }
+  ],
+  "retainedUnaccepted": {
+    "previousCount": 35,
+    "expected": {
+      "elapsed": 1.3509999999999995,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "phase": "running",
+      "keyUUID": "fixture-key",
+      "previousSerial": 35
+    },
+    "actual": {
+      "elapsed": 1.3509999999999995,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "phase": "running",
+      "keyUUID": "fixture-key"
+    },
+    "childSerial": 36,
+    "code": "context-lost-after-raf"
+  },
+  "watchForwarding": "exact state/async only, omitted/invalid/duplicate absent",
+  "nativeKey": {
+    "passed": true,
+    "receiverDenseFrames": 70,
+    "clockAudit": {
+      "manualSeconds": 28.1309999999998,
+      "actualGameSeconds": 18.08100000000003,
+      "manualGameSeconds": 18.08100000000003,
+      "maxError": 1.0685896612017132e-15
+    },
+    "nativeDrawCount": 0,
+    "sourceHashes": {
+      "main.js": "1564b8306c48ddee73cc255ca752d4b567f7696d60f6f0b9e918fd25f89ce4a6",
+      "stage-view.js": "65308c31e7e44dadbae0ebff8e67a906e55596731b7e17f8c94917b582ab8b39",
+      "first-live.js": "bc73d20562a64c54b914491d71068a58340fa5cd8765325fa4b26c010314fd14",
+      "final-live.js": "f7a9f09f2f375bd9accbf9b2f0a743d6dad65cdae9e333da7f0f4540bfafae44",
+      "palm-surface-contact.js": "129c97509632e61e8b805969bb3c92f1a46cdbcbfe0f2d791ee45696dd53ce83"
+    },
+    "receiverDenseFramesSameAsR61": true
+  }
+}

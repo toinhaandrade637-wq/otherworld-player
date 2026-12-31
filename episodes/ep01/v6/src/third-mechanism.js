@@ -23,11 +23,57 @@
     loop:{p:LOOP_START.slice(),moving:false,fall:false,seated:false,pathIndex:0,path:null},shoe:{detached:false,holder:null,world:null,flight:null,caught:false,returned:false,jiPad:false,padWorld:null},light:null,lightEver:false,lightAt:null,
     hook:{caught:false,released:false,tugged:false,wristFree:false,open:0},paw:0,pawAudit:null,catReady:mode==='third',pulses:0,pulseProgress:0,drive:null,held:{},path:null};
   }
+  physicalSnagEnabled(){return this.c.mode==='third'&&this.c.probes.physicalSnagEnabled?.()===true||!!this.s?.physicalSnagDiagnostic}
+  physicalSnagStation(){return[A.hook[0]-.02802,A.hook[1]-.003]}
+  physicalSnagWalkBlock(id){
+   const h=this.s.physicalSnagDiagnostic;
+   if(id!=='chen'||!h||!this.physicalSnagEnabled())return null;
+   if(h.status==='running')this.physicalSnagStop('walk-interrupted');
+   return '实体鞋带诊断姿势保持，需重置独立诊断后再移动；未挂钩、未计分';
+  }
+  physicalSnagStop(reason){
+   const h=this.s.physicalSnagDiagnostic;if(!h||h.status!=='running')return;
+   h.status='interrupted';h.reason=reason;h.awaiting=false;this.c.actors.chen.moving=false;
+   this.c.probes.physicalSnagCancel?.(h.token,reason);
+   this.c.log('physical-snag-diagnostic-interrupted',{reason,index:h.index,verified:h.verified});
+  }
+  physicalSnagStart(id){
+   const c=this.c,s=this.s,a=c.actors[id],goal=this.physicalSnagStation();
+   if(!s.lightEver||s.hook.caught||s.hook.released||s.physicalSnagDiagnostic||d(a.p,goal)>1e-7||Math.abs(Math.atan2(Math.sin(a.yaw-Math.PI/6),Math.cos(a.yaw-Math.PI/6)))>1e-5||c.handBusy(id))return c.reject('实体诊断需要正确合法站位、朝向、空手及已确认反光',id,'testSnag');
+   const start=c.probes.physicalSnagBegin?.(id,a.p.slice(),a.yaw,c.charges[id]);
+   if(!start||typeof start.token!=='string'||start.identity!=='chen-left-lace'||start.frames!==61)return c.reject('缺少当帧原鞋带实体诊断源，不使用旧包围盒',id,'testSnag');
+   s.physicalSnagDiagnostic={status:'running',token:start.token,identity:start.identity,frames:start.frames,index:0,verified:0,awaiting:false,progress:0,meshUuid:null,lastVerified:null,reason:null};
+   return c.ok('开始原鞋带实体步行动作诊断；只记录实物接触，未挂钩、未计分','physical-snag-diagnostic-start',{id});
+  }
+  physicalSnagTick(){
+   const c=this.c,s=this.s,h=s.physicalSnagDiagnostic,a=c.actors.chen;
+   if(h?.status!=='running'||!this.physicalSnagEnabled())return;
+   if(!c.can('chen')||!s.lightEver||c.game.phase!=='running'||a.path.length||c.handBusy('chen')){this.physicalSnagStop('actor-or-rule-interrupted');return;}
+   if(h.awaiting)return; // advance only after the observed native render proof
+   const p=c.probes.physicalSnagPlan?.(h.token,h.index);
+   if(!p||p.index!==h.index||!Array.isArray(p.center)||p.center.length!==2||!p.center.every(Number.isFinite)||!Number.isFinite(p.yaw)||d(p.center,a.p)>.001||!c.available('chen',p.center,false,true,a.p)||!c.clearSegment('chen',a.p,p.center,false)){this.physicalSnagStop('actual-route-blocked');return;}
+   const delta=d(p.center,a.p);a.p=p.center.slice();a.yaw=p.yaw;a.moving=delta>1e-9;a.walkDistance=(a.walkDistance||0)+delta;a.lastSafe=a.p.slice();h.awaiting=true;h.requested={index:h.index,p:a.p.slice(),yaw:a.yaw};
+  }
+  physicalSnagAfter(){
+   const c=this.c,s=this.s,h=s.physicalSnagDiagnostic,a=c.actors.chen;
+   if(h?.status!=='running'||!this.physicalSnagEnabled())return;
+   if(!c.can('chen')||c.game.phase!=='running'||!s.lightEver){this.physicalSnagStop('actor-or-rule-interrupted');return;}
+   if(!h.awaiting)return;
+   const p=c.probes.physicalSnagAfterRender?.(h.token,h.index,a.p.slice(),a.yaw);
+   const current=p?.frameCurrent===true&&p.token===h.token&&p.index===h.index&&p.identity===h.identity&&Array.isArray(p.nativePosition)&&d(p.nativePosition,a.p)<1e-7&&Math.abs(Math.atan2(Math.sin(p.nativeYaw-a.yaw),Math.cos(p.nativeYaw-a.yaw)))<1e-5;
+   const proper=current&&p.actualHardPairs===0&&p.selfPairs===0&&p.groundPenetration===0&&p.bodySupport===true&&Number.isFinite(p.fullLengthMm)&&Math.abs(p.fullLengthMm-43.4946988172606)<1e-7&&Number.isFinite(p.actualMeshLengthMm)&&Math.abs(p.actualMeshLengthMm-p.fullLengthMm)<.001&&Number.isFinite(p.materialStepMm)&&p.materialStepMm<=.5&&typeof p.actualMeshUuid==='string'&&(!h.meshUuid||h.meshUuid===p.actualMeshUuid)&&Number.isFinite(p.progress)&&p.progress>=h.progress-1e-8&&p.progress<=1+1e-8&&Number.isFinite(p.contactGapMm)&&p.contactGapMm<=.008;
+   const first=h.index!==0||p?.pocketSections===0&&p.groundSupportVertices>0&&p.contactNormal?.[1]>.5&&Math.abs(p.progress)<1e-8;
+   const final=h.index!==h.frames-1||p?.pocketSections>=8&&p.contactNormal?.[0]>.8&&p.progress>1-1e-8;
+   if(!proper||!first||!final){this.physicalSnagStop('actual-render-proof-missing-or-invalid');return;}
+   h.meshUuid=p.actualMeshUuid;h.verified++;h.progress=p.progress;h.lastVerified={index:h.index,p:a.p.slice(),yaw:a.yaw,sections:p.pocketSections,contactGapMm:p.contactGapMm};h.awaiting=false;
+   if(h.verified===h.frames){h.status='diagnostic-complete';a.moving=false;c.ok('原鞋带实体步行动作诊断完成；未授予挂钩状态或积分','physical-snag-diagnostic-complete',{id:'chen',frames:h.verified});}
+   else h.index++;
+  }
   eligible(){return this.c.mode==='third'||this.c.mode==='full'||this.c.game.getState().chips[0]&&this.c.game.getState().chips[1]}
   activate(){this.s.active=true}
   pos(){const s=this.s;if(s.state==='onAxle')return this.c.chipPosition();if(s.state==='held')return s.world?xz(s.world):this.c.actors[s.owner].p.slice();return s.p.slice()}
   bodyEye(id){const p=this.c.actors[id].p;return[p[0],F(p)+.027,p[1]]}
-  release(id){const s=this.s;if(this.c.skill?.id===id&&this.c.skill.kind==='loop')this.c.skill=null;if(id==='ji'&&this.returnFlow?.state?.owner){this.returnFlow.release(this.c.probes.returnFitDrop?.());this.syncReturnFit();}delete s.held[id];if(s.drive&&(s.drive.id===id||s.drive.to===id)){if(this.c.hands[s.drive.id]?.action===s.drive.action)delete this.c.hands[s.drive.id];if(s.drive.to&&this.c.hands[s.drive.to]?.action===s.drive.action)delete this.c.hands[s.drive.to];s.drive=null;this.c.log('third-pause',{id,stage:s.stage})}}
+  release(id){const s=this.s;if(id==='chen'&&s.physicalSnagDiagnostic?.status==='running'&&this.physicalSnagEnabled())this.physicalSnagStop('release-interrupted');if(this.c.skill?.id===id&&this.c.skill.kind==='loop')this.c.skill=null;if(id==='ji'&&this.returnFlow?.state?.owner){this.returnFlow.release(this.c.probes.returnFitDrop?.());this.syncReturnFit();}delete s.held[id];if(s.drive&&(s.drive.id===id||s.drive.to===id)){if(this.c.hands[s.drive.id]?.action===s.drive.action)delete this.c.hands[s.drive.id];if(s.drive.to&&this.c.hands[s.drive.to]?.action===s.drive.action)delete this.c.hands[s.drive.to];s.drive=null;this.c.log('third-pause',{id,stage:s.stage})}}
   blockedWalk(id){return id==='chen'&&this.s.hook.caught&&!this.s.hook.released}
   footFor(id,where){
    const s=this.s,c=this.c;
@@ -35,6 +81,7 @@
    if(where==='thirdCup')return CUP_FOOT.slice();
    if(where==='thirdRing')return ZONE.ji.slice();
    if(where==='thirdLight')return[.99,1.49];
+   if(where==='thirdHook'&&id==='chen'&&this.physicalSnagEnabled())return this.physicalSnagStation();
    if(where==='thirdHook')return id==='chen'?[A.hook[0]-.032,A.hook[1]-.0018]:s.hook.wristFree?[A.hook[0]+.001,A.hook[1]-.0161]:[A.hook[0]-.032,A.hook[1]-.030];
    if(where==='thirdSlot')return[A.slot[2][0],A.slot[2][1]+.013];
    if(where==='thirdPullPoint'){let t=PULL[id]||PULL.aye;return[t[0]-.015,t[2]];}
@@ -84,6 +131,7 @@
    return c.walk(id,path);
   }
   moveTo(id,where){const c=this.c,s=this.s,a=c.actors[id]?.p;if(!a||!c.can(id))return c.reject('not-eligible',id,where);
+   const diagBlock=this.physicalSnagWalkBlock(id);if(diagBlock)return c.reject(diagBlock,id,where);
    if(this.blockedWalk(id))return c.reject('陈默鞋带仍实际挂在钩上，先解扣',id,where);
    if(!this.eligible()&&!s.active)return c.reject('需进入全局或第三芯独立试演',id,where);if(where==='thirdZone'||where==='thirdCup')this.activate();
    if(where==='thirdPadStep'){if(id!=='cheng'||!s.shoe.jiPad||s.shoe.padFlight||!s.shoe.padPlan?.plannedFoot)return c.reject('没有可复位的垫脚鞋或人物不符',id,where);let goal=s.shoe.padPlan.plannedFoot,path=this.closestPath(id,goal,true);if(!path?.length)return c.reject('route-blocked',id,where);let r=c.walk(id,path);if(r.ok)s.shoe.padAlign=true;return r;}
@@ -108,6 +156,7 @@
    let goal=this.footFor(id,where);if(goal)c.actors[id].routeIntent=goal.slice();if(!goal)return c.reject('unknown-action',id,where);
    let path;
    if(where==='thirdHook'&&id==='chen'){
+    if(this.physicalSnagEnabled()){const staging=[goal[0]-.005,goal[1]-.005*Math.sqrt(3)],pre=this.closestPath(id,staging,true),post=c.localPath(id,staging,goal);path=pre?.length&&post?.length?[...pre,...post]:null;return this.sendPath(id,path,where);}
     // Approach westward (trailing lace points back east). If a measured
     // shoe/keeper miss remains, a second approach corrects the lane from
     // the real rendered lace; no automatic snag or enlarged trigger.
@@ -181,7 +230,9 @@
     if(c.probes.shoeLightActual){s.lightCandidate=optical;s.light=null;s.lightAt=c.actors[id].p.slice();return c.ok('先转动实际鞋眼，待渲染金属光路确认','shoe-light-pending',{id});}s.light=optical;s.lightEver=true;s.lightAt=c.actors[id].p.slice();s.stage=s.hook.released?'paw-lifting':'half-paw';
     return c.ok('鞋眼金属反射实体受光面；猫自行察觉光点，异能未操控活物','shoe-light',{optical});
    }
+   if(this.physicalSnagEnabled()&&['wristPull','freeWrist','laceUnlock','thirdHold','thirdPull','takeThird','passThird','depositThird'].includes(action))return c.reject('实体鞋带诊断模式不推进机关或积分',id,action);
    if(action==='testSnag'){
+    if(this.physicalSnagEnabled())return this.physicalSnagStart(id);
     if(!s.lightEver||s.hook.released||d(c.actors[id].p,A.hook)>.045||!c.probes.laceCatch?.(id,s))return c.reject('陈默需实际鞋带碰到挡板外浅钩，不是离线出局',id,action);
     s.hook.caught=true;s.stage='snagged';return c.ok('鞋带实际挂住浅钩，腕环仍绿','lace-snag',{id});
    }
@@ -231,6 +282,7 @@
   }
   holds(id,action){const c=this.c,h=c.hands[id];return this.s.held[id]===action&&h?.action===action&&c.can(id)&&c.probe(id,h.target,h.hand||'R')}
   after(id,action,target,to){const c=this.c,s=this.s,shoe=s.shoe;
+   if(this.physicalSnagEnabled()&&['wristPull','freeWrist','laceUnlock','thirdHold','thirdPull','takeThird','passThird','depositThird'].includes(action)){delete c.hands[id];if(to)delete c.hands[to];return c.reject('实体诊断不推进机关或积分',id,action); }
    if(action==='loopAbility'){
     // The legacy command id is kept for saved rehearsals. This is a
     // physical grip, never telekinesis, and uses no personal charge.
@@ -303,7 +355,7 @@
    else if(st.world)c.hands.ji={kind:'floorPress',action:'returnPad',target:st.world.slice(),hand:'L'};
   }
   afterRender(){
-   const c=this.c,s=this.s;if(!s.active)return;this.returnFitAfter();
+   const c=this.c,s=this.s;if(!s.active)return;this.physicalSnagAfter();this.returnFitAfter();
    if(s.state==='held'&&s.owner){let h=c.probes.hand?.(s.owner,'R');if(h)s.world=h.slice()}
    if(s.shoe.holder&&!s.shoe.flight){let h=c.probes.hand?.(s.shoe.holder,s.shoe.holder==='aye'?'L':'R');if(h)s.shoe.world=h.slice()}
    const shoe=s.shoe;
@@ -329,11 +381,11 @@
     else{s.stage='loop-loose';s.loop.seated=false;s.loop.fall=true;c.message='未套稳，待布环落下后重新握住';}
    }
    if(s.loop.seated&&!c.probes.loopSeated?.(s.loop.p,LOOP_SEAT)){s.loop.seated=false;s.loop.fall=true;s.stage='loop-loose';}
-   if(c.probes.shoeLightActual&&s.drive?.action==='thirdPull'&&s.drive.opticalDt>0){const drive=s.drive,t=drive.opticalDt;drive.opticalDt=0;this.advancePull(drive,t);}
+   if(!this.physicalSnagEnabled()&&c.probes.shoeLightActual&&s.drive?.action==='thirdPull'&&s.drive.opticalDt>0){const drive=s.drive,t=drive.opticalDt;drive.opticalDt=0;this.advancePull(drive,t);}
   }
   pathAt(s,x){for(let i=1;i<s.path.length;i++){let a=s.path[i-1],b=s.path[i],l=d(a,b);if(x<=l)return mix(a,b,x/(l||1));x-=l}return s.path.at(-1).slice()}
   tick(t){
-   const c=this.c,s=this.s;if(!s.active||c.game.phase!=='running')return;
+   const c=this.c,s=this.s;if(!s.active||c.game.phase!=='running')return;this.physicalSnagTick();
    const catBusy=!!(c.reflect||c.catLeaving||c.catRoute.length);
    if(catBusy){s.catReady=false;s.light=null;s.lightCandidate=null;s.paw=0;}
    else {
@@ -378,6 +430,7 @@
    const wanted=s.light?(s.hook.released?.66:.04):0;
    s.paw+=Math.max(-.22*t,Math.min(.35*t,wanted-s.paw));
    let drive=s.drive;if(!drive)return;let {id,action}=drive,h=c.hands[id];
+   if(this.physicalSnagEnabled()&&['laceUnlock','thirdPull'].includes(action)){s.drive=null;if(c.hands[id]?.action===action)delete c.hands[id];return;}
    if(!c.can(id)||!h||h.action!==action||!c.probe(id,h.target,h.hand||'R')){s.drive=null;if(c.hands[id]?.action===action)delete c.hands[id];if(drive.to&&c.hands[drive.to]?.action===action)delete c.hands[drive.to];c.message='第三芯实际接触中断，保留实物位置';return}
    if(action==='returnShoe'){if(!c.can(drive.to)||c.hands[drive.to]?.action!=='returnShoe'||c.actors[drive.to].moving||c.actors[drive.to].path.length||!c.probe(drive.to,drive.target)){s.drive=null;if(c.hands[id]?.action===action)delete c.hands[id];if(c.hands[drive.to]?.action===action)delete c.hands[drive.to];return}if((drive.time-=t)<=0){shoe.holder=drive.to;shoe.world=drive.target.slice();s.drive=null;delete c.hands[id];delete c.hands[drive.to];c.ok('两掌实体交回原鞋','return-shoe')}}
    if(action==='laceUnlock'){

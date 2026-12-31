@@ -35,6 +35,7 @@
  class FirstLive{
   constructor(probes={}){this.probes=probes;this.game=new Game();this.reset('local')}
   reset(mode='local'){
+   if(this.thirdMechanism?.physicalSnagEnabled?.())this.probes.physicalSnagReset?.();
    this.mode=mode;this.game.reset();this.game.startPrep();if(mode!=='full')this.game.tick(10);
    this.actors=Object.fromEntries(ids.map(id=>[id,{p:(mode==='third'?Third.ZONE[id]:actorAnchor(id,mode==='desk'?630:mode==='local'?71:-11).p).slice(),yaw:-Math.PI/2,path:[],moving:false,walkDistance:0}]));
    if(mode==='local')this.actors.lin.p=[-3.825,.438];
@@ -195,6 +196,7 @@
   }
   walk(id,path,allowDanger=false){
    let err=this.check(id,'walk');if(err)return err;
+   const diagBlock=this.thirdMechanism?.physicalSnagWalkBlock?.(id);if(diagBlock)return this.reject(diagBlock,id,'walk');
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    if(this.pending||this.transfer&&(this.transfer.from===id||this.transfer.to===id)||this.depositing?.id===id)return this.reject('busy',id,'walk');
    if(!Array.isArray(path)||!path.length||path.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v))))return this.reject('route-blocked',id,'walk');
@@ -224,6 +226,7 @@
    if(['dockSofa','dockDesk','dockThird'].includes(where))return this.dock(id,where);
    if(this.spool.holder===id&&['sofa','desk','thirdZone'].includes(where))return this.dock(id,where==='sofa'?'dockSofa':where==='desk'?'dockDesk':'dockThird');
    if(Third.moves.some(x=>x[0]===where))return this.thirdMechanism.moveTo(id,where);
+   const diagBlock=this.thirdMechanism?.physicalSnagWalkBlock?.(id);if(diagBlock)return this.reject(diagBlock,id,'walk');
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    let path=[];
    if(where==='sofa'){
@@ -300,6 +303,7 @@
   // A selected actor can click on the physical floor. Deliberate crossings
   // are adjudicated before any interaction, not auto-corrected to success.
   clickWalk(id,p){
+   const diagBlock=this.thirdMechanism?.physicalSnagWalkBlock?.(id);if(diagBlock)return this.reject(diagBlock,id,'walk');
    if(this.thirdMechanism?.blockedWalk(id))return this.reject('鞋带仍实际挂住，不能拉着走',id,'walk');
    if(this.spool.holder===id){let err=this.check(id,'walk');if(err)return err;if((this.spool.gripU||0)<1)return this.reject('busy',id,'grip-raising');
     if(!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)))return this.reject('route-blocked',id,'walk');this.spool.dockYaw=null;this.spool.dockTarget=null;this.actors[id].path=[p.slice()];this.actors[id].allowDanger=true;this.routeStart(id,[p],add(this.spool.p,[p[0]-this.actors[id].p[0],p[1]-this.actors[id].p[1]]));return this.ok('继续握布环，按实际点击点移动','transport-click',{id,p});}
@@ -608,6 +612,7 @@
    if(this.first.state==='held'&&this.first.owner){const hand=this.probes.hand?.(this.first.owner,'R');if(hand)this.first.world=hand.slice()}
    if(this.second.state==='held'&&this.second.owner){const hand=this.probes.hand?.(this.second.owner,'R');if(hand)this.second.world=hand.slice()}
    this.thirdMechanism.afterRender();
+   if((this.depositing?.chip===3||this.transfer?.chip===3)&&this.thirdMechanism.physicalSnagEnabled?.()){if(this.depositing?.chip===3){delete this.hands[this.depositing.id];this.depositing=null;}if(this.transfer?.chip===3){delete this.hands[this.transfer.from];delete this.hands[this.transfer.to];this.transfer=null;}}
    if(this.transfer?.ready){let h=this.transfer,c=this.chip(h.chip||1);if(this.can(h.from)&&this.can(h.to)&&c.owner===h.from&&this.probe(h.from,h.target)&&this.probe(h.to,h.target)&&this.handoffClear(h.from,h.to,h.target,['','passChip','passSecond','passThird'][h.chip||1])){c.owner=h.to;c.world=h.target.slice();this.ok('双方手掌同位接触后完成交接，尚未计分。','chip-handoff',{id:h.from,to:h.to});}delete this.hands[h.from];delete this.hands[h.to];this.transfer=null;}
    if(this.depositing?.ready){let h=this.depositing,i=h.chip||1,c=this.chip(i);if(c.owner===h.id&&this.can(h.id)&&this.probe(h.id,h.target)&&c.world&&d(c.world,h.target)<=.002){let r=this.game.deliverChip(i,h.id);if(r.ok){c.state='slotted';if(i!==1)c.stage='slotted';c.owner=null;c.p=A.slot[i-1].slice();c.world=null;this.ok('第'+(i===1?'一':i===2?'二':'三')+'芯真正进入对应槽位，芯片计数 '+this.game.getState().chipsIn+'/3。','socket-entry',{id:h.id,chip:i});}}delete this.hands[h.id];this.depositing=null;}
    if(!this.pending)return null;

@@ -1,0 +1,36 @@
+{
+  "scope": "Actual same-instance state receipts, not pixel validity proof or universal cause.",
+  "release": {
+    "commit": "93380a51356315132e5f262fa4d8846f3e5deabe",
+    "tree": "48d48cc9e22c9b525b96ce43805d08e443e69082",
+    "pages_workflow": 52955476054,
+    "status": "completed/success"
+  },
+  "context": {
+    "mode": "state",
+    "asyncSupported": false,
+    "generation": 1,
+    "lost": false,
+    "events": [
+      {
+        "type": "contextlost",
+        "at": 102443.19999999925,
+        "generation": 1
+      },
+      {
+        "type": "contextrestored",
+        "at": 104995.59999999776,
+        "generation": 1
+      }
+    ],
+    "pending": 0,
+    "dropped": 0
+  },
+  "conclusion": "First direct same-instance documented context loss + restoration associated with blank and then selective corrupt PBR render. State-only receipts actual, no framebuffer readback/pixel validity. Environment-off and direct HDR bypass not cures; area light off alters specular symptom but diffuse remains black. Null badPrograms and same CPU maps/LTC do not prove GPU contents. Context-restoration candidate should regenerate/validate resources, not hide light or assume program-only cause. Does not prove every earlier R50/R59 black frame shares cause. No timing/FPS claim. Browser restored baseline and closed.",
+  "controlledResults": {
+    "environmentOff": "same selective black/silver",
+    "areaOff": "white speckle/reflection reduced but dark room not recovered",
+    "directHDRBypass": "same corruption",
+    "restoredBaseline": "same corruption"
+  }
+}

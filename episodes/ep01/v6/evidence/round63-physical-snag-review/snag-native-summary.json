@@ -1,0 +1,142 @@
+{
+  "scope": "Actual native current source controller & stage bundle isolated diagnostic; reflection precondition explicitly assumed, no real upstream optical/cartoon event or browser proof. No hook caught, no release/score, ordinary game unchanged. Before-station loose rope acquisition and after-release gravity separate.",
+  "nativeProofs": 61,
+  "actualMeshSameUUID": true,
+  "maxActorFixtureHardPairs": 0,
+  "maxSelfPairs": 0,
+  "maxGroundPenetration": 0,
+  "sourceLengthMM": 43.49469881726097,
+  "maxActualMeshLengthErrorMM": 0.00023222378071352523,
+  "maxMaterialStepMM": 0.4065902229247617,
+  "initialActualPocketCuts": 0,
+  "finalActualPocketCuts": 48,
+  "actualContactGapMM": [
+    0.0014662468012774758,
+    0.003349966390648401
+  ],
+  "unchangedHook": {
+    "caught": false,
+    "released": false,
+    "tugged": false,
+    "wristFree": false,
+    "open": 0
+  },
+  "unchangedChips": [
+    false,
+    false,
+    false
+  ],
+  "negative": {
+    "unpreparedStation": true,
+    "staleNativeFoot": true,
+    "terminal": true,
+    "reset": true,
+    "wrongLane": true,
+    "blockedRoute": {
+      "status": "interrupted",
+      "reason": "actual-route-blocked",
+      "verified": 8
+    },
+    "release": {
+      "status": "interrupted",
+      "verified": 9
+    },
+    "missingRender": {
+      "status": "interrupted",
+      "verified": 0
+    }
+  },
+  "longRouteNative": {
+    "origin": [
+      0.922,
+      1.626
+    ],
+    "arrived": [
+      4.24698,
+      1.6170000000000002
+    ],
+    "yaw": 0.5235987755987149,
+    "waypoints": 9,
+    "ticks": 2211,
+    "scope": "controller locomotion only; no pre-station rope claim"
+  },
+  "controlledBrowserContinuityFixture": {
+    "scope": "Controlled native observer helper only; no actual browser/GL claim. Source snapshot retained on every failed gate, no retry or simulation advancement.",
+    "positive": {
+      "first": 10,
+      "second": 20
+    },
+    "negativeCases": [
+      {
+        "name": "equal timestamps",
+        "code": "parent-raf-not-strictly-increasing",
+        "noRetry": true
+      },
+      {
+        "name": "regressing timestamps",
+        "code": "parent-raf-not-strictly-increasing",
+        "noRetry": true
+      },
+      {
+        "name": "nonfinite timestamp",
+        "code": "parent-raf-nonfinite-timestamp",
+        "noRetry": true
+      },
+      {
+        "name": "previous observed timestamp repeated",
+        "code": "parent-raf-not-strictly-increasing",
+        "noRetry": true
+      },
+      {
+        "name": "parent hidden between opportunities",
+        "code": "parent-hidden",
+        "noRetry": true
+      },
+      {
+        "name": "parent hidden then restored between opportunities",
+        "code": "parent-hidden",
+        "noRetry": true
+      },
+      {
+        "name": "child hidden then restored",
+        "code": "child-hidden",
+        "noRetry": true
+      },
+      {
+        "name": "context lost",
+        "code": "child-context-lost",
+        "noRetry": true
+      },
+      {
+        "name": "context lost and restored before second",
+        "code": "child-context-lost",
+        "noRetry": true
+      },
+      {
+        "name": "context epoch changed without incident",
+        "code": "child-context-epoch-changed",
+        "noRetry": true
+      },
+      {
+        "name": "source proof changed",
+        "code": "child-source-frame-changed",
+        "noRetry": true
+      },
+      {
+        "name": "source replaced",
+        "code": "child-source-replaced",
+        "noRetry": true
+      },
+      {
+        "name": "source draw serial changed",
+        "code": "child-draw-receipt-changed",
+        "noRetry": true
+      },
+      {
+        "name": "no second RAF timeout",
+        "code": "parent-raf-observation-timeout",
+        "noRetry": true
+      }
+    ]
+  }
+}

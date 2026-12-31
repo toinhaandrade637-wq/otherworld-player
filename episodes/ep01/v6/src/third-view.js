@@ -366,7 +366,7 @@
   if(sh.jiPad&&sh.padWorld){placeShoe(ji,sh.padWorld,null,sh.padOrientation||null);if(!sh.padFlight)lastPadSupport=padSupport(true);}
   else if(ji){ji.original.visible=true;ji.bare.visible=false;ji.prop.visible=false;}
   if(s.light?.hit){glow.position.copy(V(s.light.hit).addScaledVector(V(s.light.hitNormal),.0002));glow.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),V(s.light.hitNormal));glow.visible=true;}
-  if(s.lightEver&&!s.hook.caught&&!s.hook.released){let pts=loosePoints();if(pts)drawRope(looseLace,pts);}
+  if(s.lightEver&&!s.hook.caught&&!s.hook.released&&!s.physicalSnagDiagnostic){let pts=loosePoints();if(pts)drawRope(looseLace,pts);}
  }
  return{group,ring,bind,render,renderDirectorOptics,directorOpticsAudit:()=>directorOpticsAudit,shoeAudit:()=>lastShoeAudit,cupReflection:solveCup,shoeEye,shoeLight,shoeLightActual,thirdPaw,loopSeated,laceCatch,laceAlign,hookLace,footLandingPlan,groundShoePlan,groundShoeContact,footCatch,padLandingPlan,padSupport,padCurrent:()=>lastPadSupport};
  }

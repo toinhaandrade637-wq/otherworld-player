@@ -766,8 +766,8 @@
   },
   {
     "path": "src/first-live.js",
-    "bytes": 93902,
-    "sha256": "8b41452121eee5fbb1fe7816adb366a63dae0ab699fefd67da3e6b7b714d2d77"
+    "bytes": 94673,
+    "sha256": "bc73d20562a64c54b914491d71068a58340fa5cd8765325fa4b26c010314fd14"
   },
   {
     "path": "src/generate_rug.py",
@@ -796,8 +796,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 98222,
-    "sha256": "eb16bb6167e0e9cce3990b0ebd9faecb40cd9776be2e21687f42757872668131"
+    "bytes": 109294,
+    "sha256": "1564b8306c48ddee73cc255ca752d4b567f7696d60f6f0b9e918fd25f89ce4a6"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -870,19 +870,29 @@
     "sha256": "6bf0e5c4b244faf46b3c385de9b1f2c3cff46e00058b379ba20dedb150fc22ea"
   },
   {
+    "path": "src/qa-chen-snag.js",
+    "bytes": 8040,
+    "sha256": "0d2077a6e1af7bee7f9ce1d28786551a5de845a9f60bc8d37a95c8341bac4dd4"
+  },
+  {
     "path": "src/qa-chip-safety.js",
     "bytes": 11344,
     "sha256": "349f7726a714e9163c03384881f66d04d99bea3cdf861e03f69a459bb7ab8f6c"
   },
   {
     "path": "src/qa-rule-demo.js",
-    "bytes": 11545,
-    "sha256": "4555324745a845483b7a284ccc2e8664c999e642de897077d3cfb1db7bcacd7f"
+    "bytes": 12062,
+    "sha256": "b1accb3e2fc454071035be6f817d9320f28447bd1fca36ab1479ebc57dfb4425"
+  },
+  {
+    "path": "src/qa-snag-observed-continuity.js",
+    "bytes": 3042,
+    "sha256": "69a9214c6bb4a6ca109df63007ae47d7a7ea17b41b2cc478ef1c0dacf2f4f63a"
   },
   {
     "path": "src/qa-terminal-key.js",
-    "bytes": 28040,
-    "sha256": "2835e87bc531d55f4f8e0f64d631f66e37bb3b08370b275b4db703fa21ab55b2"
+    "bytes": 37184,
+    "sha256": "f5ab4bde9405417680d2863c5c31002179b227b4f5afc7f5f7adeecc31cbcb4f"
   },
   {
     "path": "src/qa-terminal-palm.js",
@@ -906,8 +916,8 @@
   },
   {
     "path": "src/rule-demo.js",
-    "bytes": 11072,
-    "sha256": "7b6ba57ad167df3f37b95ce8930923e9e71c00a57e3920e8514edcce0a9b8c51"
+    "bytes": 16639,
+    "sha256": "768cc7c90951e4ad66e80457c78677c197f0f721b65a1fcd4fe70725a597018c"
   },
   {
     "path": "src/second-view.js",
@@ -961,8 +971,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 85634,
-    "sha256": "c650ab97dccde119beca92b8ff608bba667703c364bcf86aa522300ce227cf6a"
+    "bytes": 90644,
+    "sha256": "65308c31e7e44dadbae0ebff8e67a906e55596731b7e17f8c94917b582ab8b39"
   },
   {
     "path": "src/state.js",
@@ -1000,14 +1010,19 @@
     "sha256": "5bf7a75c9d0bab2738371e676dee265fa65cd83aad638169295b9aef236c2090"
   },
   {
+    "path": "src/third-chen-snag-diagnostic-held.js",
+    "bytes": 64005,
+    "sha256": "3978cbda2f4667f24a7c0116e53f61977647fa61248c2b5099df8619ac4cfca2"
+  },
+  {
     "path": "src/third-mechanism.js",
-    "bytes": 46455,
-    "sha256": "771934b39a14c2d0646c0516cb9202665777f3e893dc65839263f37c3f2cd9ba"
+    "bytes": 52676,
+    "sha256": "0732f82800238cb9f314555fa01e514d96aedc7f2779739d86ca8e330c7b54c3"
   },
   {
     "path": "src/third-view.js",
-    "bytes": 43249,
-    "sha256": "9769f282c71672790fe6f0b045e97efaa21e27d17fe49f23c9b88f0102bdcea8"
+    "bytes": 43276,
+    "sha256": "a1c7c10ae51c4b6d5a2a323cb38a2886b64944088477c3c0242195a7bf2a408c"
   },
   {
     "path": "src/three.min.js",
